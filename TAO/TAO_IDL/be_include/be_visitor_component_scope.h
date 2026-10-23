@@ -55,7 +55,7 @@ protected:
 protected:
   be_component *node_ {};
   TAO_OutStream &os_;
-  std::string export_macro_;
+  ACE_CString export_macro_;
   bool in_ext_port_ {};
 };
 

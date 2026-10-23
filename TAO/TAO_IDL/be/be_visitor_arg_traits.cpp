@@ -44,7 +44,7 @@
 be_visitor_arg_traits::be_visitor_arg_traits (std::string const& S,
                                               be_visitor_context *ctx)
   : be_visitor_scope (ctx),
-    S_ (S)
+    S_ (ACE::strnew (S))
 {
 }
 

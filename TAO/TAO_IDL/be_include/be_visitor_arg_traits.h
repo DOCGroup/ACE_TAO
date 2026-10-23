@@ -59,7 +59,7 @@ private:
   std::string insert_policy () const;
 
 private:
-  std::string S_;
+  char *S_;
   bool fixed_generated_ {};
 };
 

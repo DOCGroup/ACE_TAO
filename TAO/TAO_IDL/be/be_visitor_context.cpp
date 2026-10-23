@@ -10,7 +10,10 @@
 #include "be_extern.h"
 #include "be_helper.h"
 
-be_visitor_context::be_visitor_context () = default;
+be_visitor_context::be_visitor_context ()
+  : ast_visitor_context ()
+{
+}
 
 be_visitor_context::be_visitor_context (be_visitor_context const&) = default;
 
