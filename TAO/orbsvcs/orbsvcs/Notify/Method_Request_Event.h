@@ -44,7 +44,7 @@ public:
 
 public:
   /// Destructor
-  virtual ~TAO_Notify_Method_Request_Event () = default;
+  virtual ~TAO_Notify_Method_Request_Event ();
 
   TAO_Notify_Event const * event() const;
   void complete ();
