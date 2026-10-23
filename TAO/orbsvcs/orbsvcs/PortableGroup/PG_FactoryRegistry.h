@@ -53,11 +53,7 @@ namespace TAO
       ACE_CString type_id_;
       PortableGroup::FactoryInfos infos_;
 
-      RoleInfo(size_t estimated_number_entries = 5);
-      RoleInfo (RoleInfo const &) = delete;
-      RoleInfo (RoleInfo &&) = delete;
-      RoleInfo & operator= (RoleInfo const &) = delete;
-      RoleInfo & operator= (RoleInfo &&) = delete;
+      explicit RoleInfo (size_t estimated_number_entries = 5);
     };
     using MapMutex = ACE_Null_Mutex;
     using RegistryType = ACE_Hash_Map_Manager<ACE_CString, RoleInfo *, MapMutex>;
@@ -65,7 +61,10 @@ namespace TAO
     using RegistryType_Iterator = ACE_Hash_Map_Iterator<ACE_CString, RoleInfo *, MapMutex>;
 
   public:
-    PG_FactoryRegistry (char const * name = "FactoryRegistry");
+    /// Constructor
+    explicit PG_FactoryRegistry (char const * name = "FactoryRegistry");
+
+    /// virtual Destructor
     ~PG_FactoryRegistry () override;
     PG_FactoryRegistry (PG_FactoryRegistry const &) = delete;
     PG_FactoryRegistry (PG_FactoryRegistry &&) = delete;
