@@ -162,14 +162,14 @@ protected:
   /// Exceptions raised.
   UTL_ExceptList_Owner pd_exceptions;
 
-  /// Number of arguments.
   int argument_count_ {-1};
+  // Number of arguments.
 
-  /// Whether any arguments are IN or INOUT.
   bool has_in_arguments_ {};
+  // True if any arguments are IN or INOUT
 
-  /// Whether an argument or the return value has a native type.
-  bool has_native_ {};
+  int has_native_ {};
+  // Is any argument of type native.
 
   // Operations.
 

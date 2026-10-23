@@ -179,14 +179,14 @@ private:
   /// Count the number of members.
   int compute_member_count ();
 
-  /// Number of members.
   int member_count_ {-1};
+  // Number of members.
 
-  /// Whether this structure contains a local type.
   int local_struct_ {-1};
+  // We also need to determine whether we contain any local type.
 
-  /// The forward declaration this structure may have been created from.
   AST_StructureFwd *fwd_decl_ {};
+  // The forward declaration we may have been created from.
 };
 
 #endif           // _AST_STRUCTURE_AST_STRUCTURE_HH

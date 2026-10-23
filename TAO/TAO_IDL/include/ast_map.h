@@ -151,11 +151,15 @@ private:
   /// Value type for the map.
   AST_Type *value_pd_type;
 
-  /// Whether the map is unbounded.
   bool unbounded_ {true};
+  // Whether we are bounded or unbounded.
 
-  std::unique_ptr<AST_Type> owned_key_type_;
-  std::unique_ptr<AST_Type> owned_value_type_;
+  bool owns_key_type_ {};
+  // If our key type is anonymous array or map, we're
+  // responsible for destroying it.
+  bool owns_value_type_ {};
+  // If our value type is anonymous array or map, we're
+  // responsible for destroying it.
 
   /// Annotations on the key type.
   AST_Annotation_Appls key_type_annotations_;

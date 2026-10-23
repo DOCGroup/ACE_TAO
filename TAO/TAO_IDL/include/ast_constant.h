@@ -127,8 +127,8 @@ protected:
   /// The expression type.
   AST_Expression::ExprType pd_et;
 
-  /// Whether this node has been added to the IFR.
   bool ifr_added_ {};
+  // Has this node been added to the IFR?
 };
 
 #endif           // _AST_CONSTANT_AST_CONSTANT_HH
