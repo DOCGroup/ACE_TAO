@@ -42,10 +42,10 @@ public:
   CosProperty_Hash_Key ();
   // Default constructor.
 
-  CosProperty_Hash_Key (char const * & name);
+  explicit CosProperty_Hash_Key (char const * & name);
   // Constructor from a const string.
 
-  CosProperty_Hash_Key (CosPropertyService::PropertyName const & name);
+  explicit CosProperty_Hash_Key (CosPropertyService::PropertyName const & name);
   // Costructor that takes PropertyName.
 
   CosProperty_Hash_Key (CosProperty_Hash_Key const & hash_key);
@@ -180,7 +180,7 @@ public:
                    CosPropertyService::Properties const allowed_properties);
   // Init values that the PropertySetFactory will want to specify.
 
-  TAO_PropertySet (CosPropertyService::Properties const initial_properties);
+  explicit TAO_PropertySet (CosPropertyService::Properties const initial_properties);
   // PropertySetFactory needs this constructor.
 
   TAO_PropertySet (CosPropertyService::PropertyTypes const allowed_property_types,
@@ -275,7 +275,7 @@ public:
                       CosPropertyService::PropertyDefs const allowed_property);
   // The factory uses this constructor.
 
-  TAO_PropertySetDef (CosPropertyService::PropertyDefs const initial_property_defs);
+  explicit TAO_PropertySetDef (CosPropertyService::PropertyDefs const initial_property_defs);
   // This is also for the factory.
   ~TAO_PropertySetDef () override;
   // Destructor.
@@ -324,6 +324,34 @@ class TAO_Property_Serv_Export TAO_PropertyNamesIterator
   : public virtual POA_CosPropertyService::PropertyNamesIterator
 {
 public:
+  explicit TAO_PropertyNamesIterator (TAO_PropertySet &property_set);
+  // Constructor.
+
+  ~TAO_PropertyNamesIterator () override;
+  // Destructor.
+
+  void reset () override;
+  // The reset operation resets the position in an iterator to the
+  // first property name, if one exists.
+
+  CORBA::Boolean next_one (CORBA::String_out property_name) override;
+  // The next_one operation returns true if an item exists at the
+  // current position in the iterator with an output parameter of a
+  // property name. A return of false signifies no more items in the iterator.
+
+
+  CORBA::Boolean next_n (CORBA::ULong how_many,
+                         CosPropertyService::PropertyNames_out property_names) override;
+  // The next_n operation returns true if an item exists at the
+  // current position in the iterator and the how_many parameter was
+  // set greater than zero. The output is a PropertyNames sequence
+  // with at most the how_many number of names. A return of false
+  // signifies no more items in the iterator.
+
+  void destroy () override;
+  // Destroys the iterator.
+
+private:
   TAO_PropertyNamesIterator (TAO_PropertyNamesIterator const &) = delete;
   TAO_PropertyNamesIterator (TAO_PropertyNamesIterator &&) = delete;
   TAO_PropertyNamesIterator &operator= (TAO_PropertyNamesIterator const &) = delete;
@@ -364,6 +392,33 @@ class TAO_Property_Serv_Export TAO_PropertiesIterator
   : public virtual POA_CosPropertyService::PropertiesIterator
 {
 public:
+  explicit TAO_PropertiesIterator (TAO_PropertySet &property_set);
+  // Constructor.
+
+  ~TAO_PropertiesIterator () override;
+  // Destructor.
+
+  void reset () override;
+  // Resets the position in an iterator to the first property, if one exists.
+
+  CORBA::Boolean next_one (CosPropertyService::Property_out aproperty) override;
+  // The next_one operation returns true if an item exists at the
+  // current position in the iterator with an output parameter of a
+  // property. A return of false signifies no more items in the
+  // iterator.
+
+  CORBA::Boolean next_n (CORBA::ULong how_many,
+                         CosPropertyService::Properties_out nproperties) override;
+  // The next_n operation returns true if an item exists at the
+  // current position in the iterator and the how_many parameter was
+  // set greater than zero. The output is a properties sequence with
+  // at most the how_many number of properties. A return of false
+  // signifies no more items in the iterator.
+
+  void destroy () override;
+  // Destroys the iterator.
+
+private:
   TAO_PropertiesIterator (TAO_PropertiesIterator const &) = delete;
   TAO_PropertiesIterator (TAO_PropertiesIterator &&) = delete;
   TAO_PropertiesIterator &operator= (TAO_PropertiesIterator const &) = delete;
