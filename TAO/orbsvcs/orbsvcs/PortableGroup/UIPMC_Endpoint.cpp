@@ -175,7 +175,7 @@ TAO_UIPMC_Endpoint::preferred_interfaces (TAO_ORB_Core *oc)
             && this->object_addr_.get_type () == AF_INET6)
         {
           latest->preferred_if_ = CORBA::string_dup (preferred[i].c_str() + 3);
-          latest->preferred_path_.host = static_cast<char const *> (nullptr);
+          latest->preferred_path_.host = static_cast<const char *> (nullptr);
           if (TAO_debug_level > 3)
             ORBSVCS_DEBUG ((LM_DEBUG,
                       "TAO (%P|%t) - TAO_UIPMC_Endpoint::preferred_interfaces, setting network interface name <%C>"
@@ -222,7 +222,7 @@ TAO_UIPMC_Endpoint::preferred_interfaces (TAO_ORB_Core *oc)
           return count;
         }
 
-      latest->next_->preferred_path_.host = static_cast<char const *> (nullptr);
+      latest->next_->preferred_path_.host = static_cast<const char *> (nullptr);
       ++count;
     }
 
