@@ -21,11 +21,8 @@ class be_visitor_valuetype : public be_visitor_scope
 public:
   explicit be_visitor_valuetype (be_visitor_context *ctx);
 
+  /// destructor
   ~be_visitor_valuetype () override;
-  be_visitor_valuetype (be_visitor_valuetype const &) = delete;
-  be_visitor_valuetype (be_visitor_valuetype &&) = delete;
-  be_visitor_valuetype &operator= (be_visitor_valuetype const &) = delete;
-  be_visitor_valuetype &operator= (be_visitor_valuetype &&) = delete;
 
 public:
   /// visit the scope of the valuetype node

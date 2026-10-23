@@ -21,10 +21,6 @@ public:
   explicit be_visitor_valuetype_cs (be_visitor_context *ctx);
 
   ~be_visitor_valuetype_cs () override;
-  be_visitor_valuetype_cs (be_visitor_valuetype_cs const &) = delete;
-  be_visitor_valuetype_cs (be_visitor_valuetype_cs &&) = delete;
-  be_visitor_valuetype_cs &operator= (be_visitor_valuetype_cs const &) = delete;
-  be_visitor_valuetype_cs &operator= (be_visitor_valuetype_cs &&) = delete;
 
   int visit_valuetype (be_valuetype *node) override;
   int visit_eventtype (be_eventtype *node) override;

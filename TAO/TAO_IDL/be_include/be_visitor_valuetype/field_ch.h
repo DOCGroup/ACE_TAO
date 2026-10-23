@@ -23,11 +23,8 @@ class be_visitor_valuetype_field_ch : public be_visitor_decl
 public:
   explicit be_visitor_valuetype_field_ch (be_visitor_context *ctx);
 
+  /// destructor
   ~be_visitor_valuetype_field_ch () override;
-  be_visitor_valuetype_field_ch (be_visitor_valuetype_field_ch const &) = delete;
-  be_visitor_valuetype_field_ch (be_visitor_valuetype_field_ch &&) = delete;
-  be_visitor_valuetype_field_ch &operator= (be_visitor_valuetype_field_ch const &) = delete;
-  be_visitor_valuetype_field_ch &operator= (be_visitor_valuetype_field_ch &&) = delete;
 
   /// visit the field node
   int visit_field (be_field *node) override;

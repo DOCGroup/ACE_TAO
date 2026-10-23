@@ -22,6 +22,7 @@ be_visitor_valuetype_obv_ci::be_visitor_valuetype_obv_ci (
 
 be_visitor_valuetype_obv_ci::~be_visitor_valuetype_obv_ci () = default;
 
+
 // OBV_ class must be in OBV_ namespace
 int
 be_visitor_valuetype_obv_ci::visit_valuetype (be_valuetype *node)

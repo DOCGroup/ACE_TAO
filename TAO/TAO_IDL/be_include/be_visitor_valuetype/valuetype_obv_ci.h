@@ -26,11 +26,8 @@ class be_visitor_valuetype_obv_ci : public be_visitor_valuetype
 public:
   explicit be_visitor_valuetype_obv_ci (be_visitor_context *ctx);
 
+  /// destructor
   ~be_visitor_valuetype_obv_ci () override;
-  be_visitor_valuetype_obv_ci (be_visitor_valuetype_obv_ci const &) = delete;
-  be_visitor_valuetype_obv_ci (be_visitor_valuetype_obv_ci &&) = delete;
-  be_visitor_valuetype_obv_ci &operator= (be_visitor_valuetype_obv_ci const &) = delete;
-  be_visitor_valuetype_obv_ci &operator= (be_visitor_valuetype_obv_ci &&) = delete;
 
   int visit_valuetype (be_valuetype *node) override;
   int visit_eventtype (be_eventtype *node) override;
