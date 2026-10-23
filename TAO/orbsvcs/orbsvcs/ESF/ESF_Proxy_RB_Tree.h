@@ -28,7 +28,7 @@ public:
                                                 ACE_Less_Than<PROXY *>,
                                                 ACE_Null_Mutex>;
 
-  TAO_ESF_Proxy_RB_Tree_Iterator (Implementation const &i);
+  explicit TAO_ESF_Proxy_RB_Tree_Iterator (const Implementation &i);
 
   bool operator == (TAO_ESF_Proxy_RB_Tree_Iterator<PROXY> const &rhs) const;
   bool operator != (TAO_ESF_Proxy_RB_Tree_Iterator<PROXY> const &rhs) const;

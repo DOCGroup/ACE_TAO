@@ -35,7 +35,7 @@ class TAO_ESF_RefCount_Guard
 {
 public:
   /// Constructor
-  TAO_ESF_RefCount_Guard (T &refcount);
+  explicit TAO_ESF_RefCount_Guard (T &refcount);
 
   ~TAO_ESF_RefCount_Guard ();
 
