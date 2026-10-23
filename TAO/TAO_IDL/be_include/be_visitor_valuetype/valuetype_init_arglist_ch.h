@@ -20,11 +20,8 @@ class be_visitor_valuetype_init_arglist_ch : public be_visitor_scope
 public:
   explicit be_visitor_valuetype_init_arglist_ch (be_visitor_context *ctx);
 
+  /// destructor
   ~be_visitor_valuetype_init_arglist_ch () override;
-  be_visitor_valuetype_init_arglist_ch (be_visitor_valuetype_init_arglist_ch const &) = delete;
-  be_visitor_valuetype_init_arglist_ch (be_visitor_valuetype_init_arglist_ch &&) = delete;
-  be_visitor_valuetype_init_arglist_ch &operator= (be_visitor_valuetype_init_arglist_ch const &) = delete;
-  be_visitor_valuetype_init_arglist_ch &operator= (be_visitor_valuetype_init_arglist_ch &&) = delete;
 
   /// visit factory construct
   int visit_factory (be_factory *node) override;

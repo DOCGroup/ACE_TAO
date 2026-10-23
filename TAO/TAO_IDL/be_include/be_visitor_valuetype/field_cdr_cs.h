@@ -21,11 +21,8 @@ class be_visitor_valuetype_field_cdr_cs : public be_visitor_decl
 public:
   explicit be_visitor_valuetype_field_cdr_cs (be_visitor_context *ctx);
 
+  /// destructor
   ~be_visitor_valuetype_field_cdr_cs () override;
-  be_visitor_valuetype_field_cdr_cs (be_visitor_valuetype_field_cdr_cs const &) = delete;
-  be_visitor_valuetype_field_cdr_cs (be_visitor_valuetype_field_cdr_cs &&) = delete;
-  be_visitor_valuetype_field_cdr_cs &operator= (be_visitor_valuetype_field_cdr_cs const &) = delete;
-  be_visitor_valuetype_field_cdr_cs &operator= (be_visitor_valuetype_field_cdr_cs &&) = delete;
 
   /// visit the field node
   int visit_field (be_field *node) override;

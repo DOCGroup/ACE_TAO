@@ -24,11 +24,8 @@ class be_visitor_valuetype_ch : public be_visitor_valuetype
 public:
   explicit be_visitor_valuetype_ch (be_visitor_context *ctx);
 
+  /// destructor
   ~be_visitor_valuetype_ch () override;
-  be_visitor_valuetype_ch (be_visitor_valuetype_ch const &) = delete;
-  be_visitor_valuetype_ch (be_visitor_valuetype_ch &&) = delete;
-  be_visitor_valuetype_ch &operator= (be_visitor_valuetype_ch const &) = delete;
-  be_visitor_valuetype_ch &operator= (be_visitor_valuetype_ch &&) = delete;
 
   int visit_valuetype (be_valuetype *node) override;
   int visit_eventtype (be_eventtype *node) override;

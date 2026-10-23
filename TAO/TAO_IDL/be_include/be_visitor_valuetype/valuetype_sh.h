@@ -20,11 +20,8 @@ class be_visitor_valuetype_sh : public be_visitor_valuetype
 public:
   explicit be_visitor_valuetype_sh (be_visitor_context *ctx);
 
+  /// destructor
   ~be_visitor_valuetype_sh () override;
-  be_visitor_valuetype_sh (be_visitor_valuetype_sh const &) = delete;
-  be_visitor_valuetype_sh (be_visitor_valuetype_sh &&) = delete;
-  be_visitor_valuetype_sh &operator= (be_visitor_valuetype_sh const &) = delete;
-  be_visitor_valuetype_sh &operator= (be_visitor_valuetype_sh &&) = delete;
 
   int visit_valuetype (be_valuetype *node) override;
   int visit_eventtype (be_eventtype *node) override;
