@@ -173,7 +173,7 @@ ACE_DynScheduler::anomaly_severity (ACE_DynScheduler::status_t status)
 ACE_DynScheduler::Scheduling_Anomaly *
 ACE_DynScheduler::create_anomaly (ACE_DynScheduler::status_t status)
 {
-  ACE_DynScheduler::Scheduling_Anomaly * anomaly {};
+  ACE_DynScheduler::Scheduling_Anomaly * anomaly;
   ACE_NEW_RETURN (anomaly, ACE_DynScheduler::Scheduling_Anomaly, nullptr);
 
   anomaly->severity = anomaly_severity (status);
@@ -190,23 +190,11 @@ ACE_DynScheduler::ACE_DynScheduler ()
                                                        ACE_SCOPE_PROCESS))
   , maximum_priority_ (ACE_Sched_Params::priority_max (ACE_SCHED_FIFO,
                                                        ACE_SCOPE_PROCESS))
-  , task_entries_ (0)
-  , ordered_task_entries_ (0)
-  , thread_delineators_ (0)
-  , ordered_thread_dispatch_entries_ (0)
-  , dispatch_entries_ (0)
-  , config_info_entries_ (0)
-  , expanded_dispatches_ (0)
-  , ordered_dispatch_entries_ (0)
   , dispatch_entry_count_ (0)
   , threads_ (0)
-  , timeline_ (0)
   , lock_ ()
   , rt_info_entries_ ()
   , handles_ (0)
-  , runtime_filename_ (0)
-  , rt_info_filename_ (0)
-  , timeline_filename_ (0)
   , tasks_ (0)
   , status_ (NOT_SCHEDULED)
   , output_level_ (0)
@@ -232,8 +220,8 @@ ACE_DynScheduler::~ACE_DynScheduler ()
 void
 ACE_DynScheduler::init (const OS_Priority minimum_priority,
                      const OS_Priority maximum_priority,
-                     char const *runtime_filename,
-                     char const *rt_info_filename,
+                     const char *runtime_filename,
+                     const char *rt_info_filename,
                      char const *timeline_filename)
 {
   minimum_priority_ = minimum_priority;
@@ -573,7 +561,7 @@ ACE_DynScheduler::reset ()
     delete [] ordered_thread_dispatch_entries_;
     ordered_thread_dispatch_entries_ = nullptr;
 
-    if (dispatch_entries_)
+    if (dispatch_entries_ != nullptr)
     {
       // free all the dispatch entries in the list, then the list itself
       ACE_Unbounded_Set_Iterator <Dispatch_Entry *> iter (*dispatch_entries_);
@@ -589,7 +577,7 @@ ACE_DynScheduler::reset ()
       dispatch_entries_ = nullptr;
     }
 
-    if (config_info_entries_)
+    if (config_info_entries_ != nullptr)
     {
       // free all the config info entries in the list, then the list itself
       ACE_Unbounded_Set_Iterator <Config_Info *> iter (*config_info_entries_);
@@ -606,7 +594,7 @@ ACE_DynScheduler::reset ()
     }
 
 
-    if (expanded_dispatches_)
+    if (expanded_dispatches_ != nullptr)
     {
       // free all the dispatch entries in the list, then the list itself
       ACE_Unbounded_Set_Iterator <Dispatch_Entry *> expanded_iter (*expanded_dispatches_);
@@ -639,7 +627,7 @@ ACE_DynScheduler::reset ()
     minimum_priority_queue_ = 0;
     minimum_guaranteed_priority_queue_ = -1;
 
-    if (timeline_)
+    if (timeline_ != nullptr)
     {
       // iterate over and delete the set of timeline entries
       ACE_Ordered_MultiSet_Iterator <TimeLine_Entry_Link> t_iter (*timeline_);
