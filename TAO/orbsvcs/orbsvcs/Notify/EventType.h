@@ -31,8 +31,8 @@ class TAO_Notify_Serv_Export TAO_Notify_EventType : public TAO_Notify::Topology_
 {
 public:
   TAO_Notify_EventType ();
-  TAO_Notify_EventType (char const *domain_name, char const *type_name);
-  TAO_Notify_EventType (CosNotification::EventType const& event_type);
+  TAO_Notify_EventType (const char* domain_name, const char* type_name);
+  explicit TAO_Notify_EventType (const CosNotification::EventType& event_type);
   // Constructor
 
   virtual ~TAO_Notify_EventType ();

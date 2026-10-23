@@ -28,12 +28,11 @@ class TAO_Notify_ProxyConsumer;
 class TAO_Notify_Serv_Export TAO_Notify_SequencePushSupplier : public TAO_Notify_Supplier
 {
 public:
-  TAO_Notify_SequencePushSupplier (TAO_Notify_ProxyConsumer* proxy);
-  ~TAO_Notify_SequencePushSupplier () override;
-  TAO_Notify_SequencePushSupplier (TAO_Notify_SequencePushSupplier const &) = delete;
-  TAO_Notify_SequencePushSupplier (TAO_Notify_SequencePushSupplier &&) = delete;
-  TAO_Notify_SequencePushSupplier &operator= (TAO_Notify_SequencePushSupplier const &) = delete;
-  TAO_Notify_SequencePushSupplier &operator= (TAO_Notify_SequencePushSupplier &&) = delete;
+  /// Constructor
+  explicit TAO_Notify_SequencePushSupplier (TAO_Notify_ProxyConsumer* proxy);
+
+  /// Destructor
+  virtual ~TAO_Notify_SequencePushSupplier ();
 
   /// Init
   void init (CosNotifyComm::SequencePushSupplier_ptr push_supplier);

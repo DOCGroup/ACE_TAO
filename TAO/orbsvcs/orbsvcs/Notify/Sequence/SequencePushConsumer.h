@@ -34,12 +34,9 @@ class TAO_Notify_Serv_Export TAO_Notify_SequencePushConsumer
   : public TAO_Notify_Consumer
 {
 public:
-  TAO_Notify_SequencePushConsumer (TAO_Notify_ProxySupplier* proxy);
-  ~TAO_Notify_SequencePushConsumer () override;
-  TAO_Notify_SequencePushConsumer (TAO_Notify_SequencePushConsumer const &) = delete;
-  TAO_Notify_SequencePushConsumer (TAO_Notify_SequencePushConsumer &&) = delete;
-  TAO_Notify_SequencePushConsumer &operator= (TAO_Notify_SequencePushConsumer const &) = delete;
-  TAO_Notify_SequencePushConsumer &operator= (TAO_Notify_SequencePushConsumer &&) = delete;
+  explicit TAO_Notify_SequencePushConsumer (TAO_Notify_ProxySupplier* proxy);
+
+  virtual ~TAO_Notify_SequencePushConsumer ();
 
   /// Init the Consumer
   void init (CosNotifyComm::SequencePushConsumer_ptr push_consumer);

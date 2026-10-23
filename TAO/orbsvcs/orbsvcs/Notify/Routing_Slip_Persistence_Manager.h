@@ -52,7 +52,10 @@ public:
   /// A code to indicate the type of block in persistent storage.
   using Block_Type = ACE_UINT16;
 
-  Routing_Slip_Persistence_Manager(Standard_Event_Persistence_Factory* factory);
+  /// The constructor.
+  explicit Routing_Slip_Persistence_Manager(Standard_Event_Persistence_Factory* factory);
+
+  /// The destructor.
   ~Routing_Slip_Persistence_Manager();
   Routing_Slip_Persistence_Manager (Routing_Slip_Persistence_Manager const &) = delete;
   Routing_Slip_Persistence_Manager (Routing_Slip_Persistence_Manager &&) = delete;
@@ -128,7 +131,7 @@ private:
       BT_Overflow
       };
 
-    Block_Header(Header_Type type);
+    explicit Block_Header(Header_Type type);
     virtual ~Block_Header ();
     virtual size_t extract_header(Persistent_Storage_Block& psb,
       size_t offset = 0);

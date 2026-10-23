@@ -32,9 +32,9 @@ class TAO_Notify_Serv_Export TAO_Notify_EventTypeSeq
 public:
   /// Constructor
   TAO_Notify_EventTypeSeq ();
-  TAO_Notify_EventTypeSeq (CosNotification::EventTypeSeq const& event_type_seq);
-  TAO_Notify_EventTypeSeq (TAO_Notify_EventTypeSeq const & rhs);
-  TAO_Notify_EventTypeSeq & operator = (TAO_Notify_EventTypeSeq const & rhs);
+  explicit TAO_Notify_EventTypeSeq (const CosNotification::EventTypeSeq& event_type_seq);
+  TAO_Notify_EventTypeSeq (const TAO_Notify_EventTypeSeq & rhs);
+  TAO_Notify_EventTypeSeq & operator = (const TAO_Notify_EventTypeSeq & rhs);
 
   /// Preprocess the types added and removed.
   void add_and_remove (TAO_Notify_EventTypeSeq& added, TAO_Notify_EventTypeSeq& removed);

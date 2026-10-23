@@ -29,12 +29,11 @@ class TAO_Notify_StructuredEvent;
 class TAO_Notify_Serv_Export TAO_Notify_StructuredEvent_No_Copy : public TAO_Notify_Event
 {
 public:
-  TAO_Notify_StructuredEvent_No_Copy (CosNotification::StructuredEvent const& notification);
-  ~TAO_Notify_StructuredEvent_No_Copy () override;
-  TAO_Notify_StructuredEvent_No_Copy (TAO_Notify_StructuredEvent_No_Copy const &) = delete;
-  TAO_Notify_StructuredEvent_No_Copy (TAO_Notify_StructuredEvent_No_Copy &&) = delete;
-  TAO_Notify_StructuredEvent_No_Copy &operator= (TAO_Notify_StructuredEvent_No_Copy const &) = delete;
-  TAO_Notify_StructuredEvent_No_Copy &operator= (TAO_Notify_StructuredEvent_No_Copy &&) = delete;
+  /// Constructor
+  explicit TAO_Notify_StructuredEvent_No_Copy (const CosNotification::StructuredEvent& notification);
+
+  /// Destructor
+  virtual ~TAO_Notify_StructuredEvent_No_Copy ();
 
   /// marshal this event into a CDR buffer (for persistence)
   void marshal (TAO_OutputCDR & cdr) const override;
@@ -85,12 +84,12 @@ protected:
 class TAO_Notify_Serv_Export TAO_Notify_StructuredEvent : public TAO_Notify_StructuredEvent_No_Copy
 {
 public:
-  TAO_Notify_StructuredEvent (CosNotification::StructuredEvent const& notification);
-  ~TAO_Notify_StructuredEvent () override;
-  TAO_Notify_StructuredEvent (TAO_Notify_StructuredEvent const &) = delete;
-  TAO_Notify_StructuredEvent (TAO_Notify_StructuredEvent &&) = delete;
-  TAO_Notify_StructuredEvent &operator= (TAO_Notify_StructuredEvent const &) = delete;
-  TAO_Notify_StructuredEvent &operator= (TAO_Notify_StructuredEvent &&) = delete;
+  /// Constructor
+  explicit TAO_Notify_StructuredEvent (const CosNotification::StructuredEvent& notification);
+
+  /// Destructor
+  virtual ~TAO_Notify_StructuredEvent ();
+
 
 protected:
   /// Copy of the Event.

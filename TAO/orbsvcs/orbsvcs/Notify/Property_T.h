@@ -35,7 +35,7 @@ public:
   TAO_Notify_PropertyBase_T (char const *name, TYPE const& initial);
 
   /// Constructor
-  TAO_Notify_PropertyBase_T (char const* name);
+  explicit TAO_Notify_PropertyBase_T (const char* name);
 
   /// Copy Constructor
   TAO_Notify_PropertyBase_T (TAO_Notify_PropertyBase_T const &rhs);
@@ -91,7 +91,7 @@ public:
   TAO_Notify_Property_T (char const *name, TYPE const& initial);
 
   /// Constructor
-  TAO_Notify_Property_T (char const* name);
+  explicit TAO_Notify_Property_T (const char* name);
 
   /// Init this Property from the sequence.
   /// Returns 0 on success, -1 on error
@@ -115,7 +115,7 @@ public:
   TAO_Notify_StructProperty_T (char const *name, TYPE const& initial);
 
   /// Constructor
-  TAO_Notify_StructProperty_T (char const* name);
+  explicit TAO_Notify_StructProperty_T (const char* name);
 
   /// Init this Property from the sequence.
   /// Returns 0 on success, -1 on error

@@ -47,7 +47,7 @@ namespace TAO_Notify
 
   public:
     /// Constructor
-    Reconnection_Registry (Topology_Parent & parent);
+    explicit Reconnection_Registry (Topology_Parent & parent);
 
     /// Destructor
     ~Reconnection_Registry () override;

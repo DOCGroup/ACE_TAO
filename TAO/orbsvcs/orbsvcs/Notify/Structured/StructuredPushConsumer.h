@@ -28,7 +28,8 @@ class TAO_Notify_ProxySupplier;
 class TAO_Notify_Serv_Export TAO_Notify_StructuredPushConsumer : public TAO_Notify_Consumer
 {
 public:
-  TAO_Notify_StructuredPushConsumer (TAO_Notify_ProxySupplier* proxy);
+  /// Constructor
+  explicit TAO_Notify_StructuredPushConsumer (TAO_Notify_ProxySupplier* proxy);
 
   /// Init the Consumer
   void init (CosNotifyComm::StructuredPushConsumer_ptr push_consumer);

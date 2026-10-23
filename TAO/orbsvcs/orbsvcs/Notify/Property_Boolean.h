@@ -32,7 +32,7 @@ public:
   TAO_Notify_Property_Boolean (char const *name, CORBA::Boolean initial);
 
   /// Constructor
-  TAO_Notify_Property_Boolean (char const* name);
+  explicit TAO_Notify_Property_Boolean (const char* name);
 
   /// Assignment from TAO_Notify_Property_Boolean
   TAO_Notify_Property_Boolean& operator= (TAO_Notify_Property_Boolean const& rhs);

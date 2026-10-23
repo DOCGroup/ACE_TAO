@@ -27,12 +27,9 @@ class XML_Saver : public Topology_Saver
 public:
   /// Construct an XML_Saver.
   /// Initialization is deferred to "open()"
-  XML_Saver (bool timestamp = true);
-  ~XML_Saver () override;
-  XML_Saver (XML_Saver const &) = delete;
-  XML_Saver (XML_Saver &&) = delete;
-  XML_Saver &operator= (XML_Saver const &) = delete;
-  XML_Saver &operator= (XML_Saver &&) = delete;
+  explicit XML_Saver (bool timestamp = true);
+
+  virtual ~XML_Saver ();
 
   /// Open the output file.
   /// \param file_name the fully qualified file name
