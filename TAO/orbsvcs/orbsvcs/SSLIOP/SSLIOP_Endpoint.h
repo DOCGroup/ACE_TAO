@@ -181,7 +181,7 @@ namespace TAO
       TAO::SSLIOP::OwnCredentials_var credentials_;
 
       /// A flag indicating that credentials_ was explicitly initialized
-      int credentials_set_;
+      bool credentials_set_ {};
     };
 
     /**

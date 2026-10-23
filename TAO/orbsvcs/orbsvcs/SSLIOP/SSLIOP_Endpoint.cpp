@@ -27,8 +27,7 @@ TAO_SSLIOP_Endpoint::TAO_SSLIOP_Endpoint (::SSLIOP::SSL const *ssl_component,
     // Some compilers don't like the initialization
     trust_ (),
 #endif /* !VXWORKS && !__QNX__ */
-    credentials_ (),
-    credentials_set_ (0)
+    credentials_ ()
 {
   if (ssl_component != nullptr)
     {
@@ -78,8 +77,8 @@ TAO_SSLIOP_Endpoint::TAO_SSLIOP_Endpoint (::SSLIOP::SSL const *ssl_component,
   // Invalidate the Addr until the first attempt to use it is made.
   this->object_addr_.set_type (-1);
 
-  this->trust_.trust_in_target = 1;
-  this->trust_.trust_in_client = 1;
+  this->trust_.trust_in_target = true;
+  this->trust_.trust_in_client = true;
 }
 
 TAO_SSLIOP_Endpoint &
@@ -186,7 +185,7 @@ TAO_SSLIOP_Endpoint::duplicate ()
   // @@ We need to set the priority of the newly formed endpoint. It
   // shouldnt be a problem as long as SSL is not used with RTCORBA.
   ACE_NEW_RETURN (endpoint,
-                  TAO_SSLIOP_Endpoint (std::addressof (this->ssl_component_),
+                  TAO_SSLIOP_Endpoint (&this->ssl_component_,
                                          nullptr),
                   nullptr);
 
@@ -303,7 +302,7 @@ TAO_SSLIOP_Endpoint::set_sec_attrs (::Security::QOP q,
   this->qop_ = q;
   this->trust_ = t;
   this->credentials_ = TAO::SSLIOP::OwnCredentials::_duplicate (c);
-  this->credentials_set_ = 1;
+  this->credentials_set_ = true;
 
   // reset the hash value to force a recomputation.
   this->hash_val_ = 0;
@@ -321,7 +320,7 @@ TAO_SSLIOP_Synthetic_Endpoint::TAO_SSLIOP_Synthetic_Endpoint (::SSLIOP::SSL cons
 }
 
 TAO_SSLIOP_Synthetic_Endpoint::TAO_SSLIOP_Synthetic_Endpoint (TAO_IIOP_Endpoint *iiop_endp)
-  : TAO_SSLIOP_Endpoint ((const ::SSLIOP::SSL *)0, iiop_endp)
+  : TAO_SSLIOP_Endpoint (nullptr, iiop_endp)
 {
    this->ssl_component_.port = iiop_endp->port ();
 }
