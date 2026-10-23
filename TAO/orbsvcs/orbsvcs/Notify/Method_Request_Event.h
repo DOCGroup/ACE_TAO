@@ -43,7 +43,8 @@ public:
     TAO_Notify_Event const * event);
 
 public:
-  virtual ~TAO_Notify_Method_Request_Event ();
+  /// Destructor
+  virtual ~TAO_Notify_Method_Request_Event () = default;
 
   TAO_Notify_Event const * event() const;
   void complete ();
@@ -78,7 +79,7 @@ public:
     TAO_Notify::Delivery_Request_Ptr & request);
 
   /// Destructor
-  ~TAO_Notify_Method_Request_Event_Queueable () override;
+  ~TAO_Notify_Method_Request_Event_Queueable () override = default;
 
   /// satisfy the pure virtual method.  Should never be called.
   int execute () override;

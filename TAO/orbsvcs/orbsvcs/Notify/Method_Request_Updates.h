@@ -40,7 +40,7 @@ public:
   TAO_Notify_Method_Request_Updates (TAO_Notify_EventTypeSeq const& added, TAO_Notify_EventTypeSeq const& removed, TAO_Notify_Proxy* proxy);
 
   /// Destructor
-  ~TAO_Notify_Method_Request_Updates () override;
+  ~TAO_Notify_Method_Request_Updates () override = default;
 
   /// Execute the Request
   int execute () override;
@@ -66,7 +66,7 @@ public:
   TAO_Notify_Method_Request_Updates_No_Copy (TAO_Notify_EventTypeSeq const& added, TAO_Notify_EventTypeSeq const& removed, TAO_Notify_Proxy* proxy);
 
   /// Destructor
-  ~TAO_Notify_Method_Request_Updates_No_Copy () override;
+  ~TAO_Notify_Method_Request_Updates_No_Copy () override = default;
 
   /// Create a copy of this object.
   TAO_Notify_Method_Request_Queueable* copy () override;

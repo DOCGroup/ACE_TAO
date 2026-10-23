@@ -60,7 +60,7 @@ public:
 
 public:
   /// Destructor
-  ~TAO_Notify_Method_Request_Dispatch () override;
+  virtual ~TAO_Notify_Method_Request_Dispatch () = default;
 
   /// Static method used to reconstruct a Method Request Dispatch
   static TAO_Notify_Method_Request_Dispatch_Queueable * unmarshal (
@@ -108,7 +108,7 @@ public:
     bool filtering);
 
   /// Destructor
-  ~TAO_Notify_Method_Request_Dispatch_Queueable () override;
+  ~TAO_Notify_Method_Request_Dispatch_Queueable () override = default;
 
   /// Execute the Request
   int execute () override;
@@ -135,7 +135,7 @@ public:
     bool filtering);
 
   /// Destructor
-  ~TAO_Notify_Method_Request_Dispatch_No_Copy () override;
+  ~TAO_Notify_Method_Request_Dispatch_No_Copy () override = default;
 
   /// Execute the Request
   int execute () override;

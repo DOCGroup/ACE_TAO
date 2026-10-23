@@ -37,7 +37,8 @@ public:
                                        SEQ_PARAM removed,
                                        PROXY_PARAM proxy);
 
-  virtual ~TAO_Notify_Method_Request_Updates_T ();
+  /// Destructor
+  virtual ~TAO_Notify_Method_Request_Updates_T () = default;
 
   /// Execute the Request
   int execute_i ();

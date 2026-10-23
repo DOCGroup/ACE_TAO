@@ -10,10 +10,6 @@ TAO_Notify_Method_Request_Updates::TAO_Notify_Method_Request_Updates (TAO_Notify
 {
 }
 
-TAO_Notify_Method_Request_Updates::~TAO_Notify_Method_Request_Updates ()
-{
-}
-
 int
 TAO_Notify_Method_Request_Updates::execute ()
 {
@@ -23,10 +19,6 @@ TAO_Notify_Method_Request_Updates::execute ()
 TAO_Notify_Method_Request_Updates_No_Copy::TAO_Notify_Method_Request_Updates_No_Copy (TAO_Notify_EventTypeSeq const& added
                                                                               , TAO_Notify_EventTypeSeq const& removed, TAO_Notify_Proxy* proxy)
   : TAO_Notify_Method_Request_Updates_No_Copy_Base (added, removed, proxy)
-{
-}
-
-TAO_Notify_Method_Request_Updates_No_Copy::~TAO_Notify_Method_Request_Updates_No_Copy ()
 {
 }
 
