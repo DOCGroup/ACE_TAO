@@ -10,11 +10,10 @@ static bool initialized = false;
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_FT_ClientService_Activate::TAO_FT_ClientService_Activate ()
-{
-}
+TAO_FT_ClientService_Activate::TAO_FT_ClientService_Activate () = default;
 
 TAO_FT_ClientService_Activate::~TAO_FT_ClientService_Activate () = default;
+
 
 TAO_Service_Callbacks *
 TAO_FT_ClientService_Activate::activate_services (TAO_ORB_Core *orb_core)
