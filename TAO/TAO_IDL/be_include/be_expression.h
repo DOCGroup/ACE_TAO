@@ -18,6 +18,7 @@ class be_visitor;
 class be_expression : public virtual AST_Expression
 {
 public:
+  // Constructors.
   explicit be_expression (UTL_ScopedName *n);
 
   be_expression (AST_Expression *b,
@@ -40,8 +41,9 @@ public:
   be_expression (ACE_CDR::ULong l,
                  AST_Expression::ExprType t);
 
-  explicit be_expression (std::string s);
-  be_expression (std::string s, AST_Expression::ExprType t);
+  explicit be_expression (UTL_String *s);
+
+  explicit be_expression (char *s);
 
   explicit be_expression (ACE_CDR::Char c);
 
@@ -49,7 +51,7 @@ public:
 
   explicit be_expression (ACE_CDR::Double d);
 
-  explicit be_expression (ACE_CDR::Fixed const &f);
+  explicit be_expression (const ACE_CDR::Fixed &f);
 
   // Visiting.
   virtual int accept (be_visitor *visitor);
