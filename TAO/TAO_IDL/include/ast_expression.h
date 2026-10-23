@@ -235,12 +235,15 @@ public:
 
   explicit AST_Expression (ACE_CDR::Octet o);
 
-  explicit AST_Expression (std::string s);
-  AST_Expression (std::string s, ExprType t);
+  explicit AST_Expression (UTL_String *s);
+
+  explicit AST_Expression (char *s);
 
   explicit AST_Expression (UTL_ScopedName *n);
 
   explicit AST_Expression (ACE_CDR::Fixed const& f);
+
+  // Destructor.
   virtual ~AST_Expression ();
 
   // Data Accessors.
