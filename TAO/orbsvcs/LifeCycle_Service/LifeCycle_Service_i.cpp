@@ -12,8 +12,7 @@
 #include "LifeCycle_Service_i.h"
 
 Life_Cycle_Service_i::Life_Cycle_Service_i (int debug_level)
-  : factory_trader_ptr_ (nullptr),
-    debug_level_ (debug_level)
+  : debug_level_ (debug_level)
 {
 }
 
@@ -24,7 +23,7 @@ Life_Cycle_Service_i::~Life_Cycle_Service_i () = default;
 CORBA::Boolean
 Life_Cycle_Service_i::supports (CosLifeCycle::Key const &)
 {
-  return 0;
+  return false;
 }
 
 CORBA::Object_ptr

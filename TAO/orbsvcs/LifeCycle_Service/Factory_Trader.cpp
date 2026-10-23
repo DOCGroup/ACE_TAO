@@ -22,10 +22,7 @@ char const * Factory_Trader::GENERIC_FACTORY_INTERFACE_REPOSITORY_ID =
 
 
 Factory_Trader::Factory_Trader (int debug_level)
-  : trader_ptr_(nullptr),
-    trading_Components_ptr_ (nullptr),
-    support_Attributes_ptr_(nullptr),
-    debug_level_ (debug_level)
+  : debug_level_ (debug_level)
 {
   try
     {

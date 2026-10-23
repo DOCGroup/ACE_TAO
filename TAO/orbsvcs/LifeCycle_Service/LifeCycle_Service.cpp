@@ -10,11 +10,7 @@
 #include "ace/Argv_Type_Converter.h"
 #include "ace/OS_main.h"
 
-Life_Cycle_Service_Server::Life_Cycle_Service_Server ()
-  : life_Cycle_Service_i_ptr_ (nullptr),
-    debug_level_ (1)
-{
-}
+Life_Cycle_Service_Server::Life_Cycle_Service_Server () = default;
 
 Life_Cycle_Service_Server::~Life_Cycle_Service_Server ()
 {
