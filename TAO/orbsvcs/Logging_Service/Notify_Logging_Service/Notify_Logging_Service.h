@@ -68,7 +68,7 @@ protected:
   CosNotifyChannelAdmin::EventChannelFactory_var notify_factory_;
   // The Factory.
 
-  TAO_NotifyLogFactory_i * notify_log_factory_;
+  TAO_NotifyLogFactory_i * notify_log_factory_ {};
   // The Notify Log Factory.
 
   CORBA::ORB_var orb_;
@@ -80,16 +80,16 @@ protected:
   CosNaming::NamingContext_var naming_;
   // A naming context.
 
-  ACE_CString service_name_;
+  ACE_CString service_name_ {NOTIFY_KEY};
   // The name we use to bind with the NameService
 
-  ACE_TCHAR const * ior_file_name_;
+  ACE_TCHAR const * ior_file_name_ {};
   // The name of the file where we output the factory IOR.
 
-  ACE_TCHAR const * pid_file_name_;
+  ACE_TCHAR const * pid_file_name_ {};
   // The name of the file where we output the process id.
 
-  bool bind_to_naming_service_;
+  bool bind_to_naming_service_ {true};
   // If true, bind to naming service
 
   int nthreads_ {};

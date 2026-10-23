@@ -58,7 +58,7 @@ protected:
   int svc () override;
 
   // = Data members
-  TAO_EventLogFactory_i * event_log_factory_;
+  TAO_EventLogFactory_i * event_log_factory_ {};
   // The Event Log Factory.
 
   /// The ORB used by this service.
@@ -71,19 +71,19 @@ protected:
 
   CosNaming::NamingContext_var naming_;
 
-  ACE_CString service_name_;
+  ACE_CString service_name_ {"EventLogFactory"};
   // The name we use to bind with the NameService
 
-  ACE_TCHAR const * ior_file_name_;
+  ACE_TCHAR const * ior_file_name_ {};
   // The name of the file where we output the factory IOR.
 
-  ACE_TCHAR const * pid_file_name_;
+  ACE_TCHAR const * pid_file_name_ {};
   // The name of the file where we output the process id.
 
-  bool bind_to_naming_service_;
+  bool bind_to_naming_service_ {true};
   // If true, bind to naming service
 
-  int nthreads_;
+  int nthreads_ {};
   // Number of worker threads.
 };
 #endif /* EVENT_LOGGING_SERVICE_H */
