@@ -247,10 +247,6 @@ TAO::SSLIOP::Protocol_Factory::Protocol_Factory ()
 {
 }
 
-TAO::SSLIOP::Protocol_Factory::~Protocol_Factory ()
-{
-}
-
 int
 TAO::SSLIOP::Protocol_Factory::match_prefix (const ACE_CString &prefix)
 {

@@ -97,7 +97,7 @@ namespace TAO
        * Protected destructor to force deallocation by the reference
        * counting mechanism.
        */
-      ~Server_Invocation_Interceptor () override;
+      ~Server_Invocation_Interceptor () override = default;
 
     public:
       Server_Invocation_Interceptor (Server_Invocation_Interceptor const &) = delete;
