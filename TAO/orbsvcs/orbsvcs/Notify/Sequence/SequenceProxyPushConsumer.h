@@ -39,7 +39,7 @@ public:
   TAO_Notify_SequenceProxyPushConsumer ();
 
   /// Destructor
-  ~TAO_Notify_SequenceProxyPushConsumer () override;
+  ~TAO_Notify_SequenceProxyPushConsumer () override = default;
 
   const char * get_proxy_type_name () const override;
 
