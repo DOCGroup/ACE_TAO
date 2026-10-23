@@ -830,8 +830,8 @@ public:
    */
   void dump_ast ();
 
-  /// @name Flags for types of declarations seen while parsing
-  /// @{
+  /// flags for types of declarations seen while parsing.
+  ///{
   bool abstract_iface_seen_ {};
   bool abstractbase_seen_ {};
   bool aggregate_seen_ {};
@@ -892,10 +892,9 @@ public:
   bool vt_seq_seen_ {};
   bool wchar_seq_seen_ {};
   bool wstring_seq_seen_ {};
-  bool wstring_seen_ {};
   bool dds_connector_seen_ {};
   bool ami_connector_seen_ {};
-  /// @}
+  ///}
 
   /// flag to force generation of skeleton includes (see bug #2419).
   bool need_skeleton_includes_ {};
