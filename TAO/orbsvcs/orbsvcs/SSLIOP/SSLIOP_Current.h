@@ -59,9 +59,8 @@ namespace TAO
       using _var_type = Current_var;
       using _out_type = Current_out;
 
-      Current (TAO_ORB_Core *orb_core);
-      Current (Current &&) = delete;
-      Current &operator= (Current &&) = delete;
+      /// Constructor.
+      explicit Current (TAO_ORB_Core *orb_core);
 
       /// Return the peer certificate associated with the current
       /// request.
@@ -124,6 +123,12 @@ namespace TAO
 
       /// Return the TSS SSLIOP::Current implementation.
       Current_Impl *implementation ();
+
+    private:
+      Current (Current const &) = delete;
+      Current (Current &&) = delete;
+      void operator= (Current const &) = delete;
+      void operator= (Current &&) = delete;
 
     private:
       /// TSS slot assigned to this object.

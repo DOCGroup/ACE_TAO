@@ -73,6 +73,12 @@ namespace TAO
       CORBA::ULong tag () const override;
 
     private:
+      Current_Impl (Current_Impl const &) = delete;
+      Current_Impl (Current_Impl &&) = delete;
+      void operator= (Current_Impl const &) = delete;
+      void operator= (Current_Impl &&) = delete;
+
+    private:
       /// The SSL session state corresponding to the current upcall.
       SSL *ssl_ {};
     };
