@@ -10,10 +10,6 @@ TAO_ECG_Simple_Address_Server::TAO_ECG_Simple_Address_Server ()
 {
 }
 
-TAO_ECG_Simple_Address_Server::~TAO_ECG_Simple_Address_Server ()
-{
-}
-
 int
 TAO_ECG_Simple_Address_Server::init (char const *mcast_addr)
 {

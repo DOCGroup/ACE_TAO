@@ -74,7 +74,7 @@ public:
                                         CORBA::ORB_ptr orb);
 
   /// Destructor.
-  virtual ~TAO_ECG_Reconnect_ConsumerEC_Control () override;
+  virtual ~TAO_ECG_Reconnect_ConsumerEC_Control () override = default;
 
   /// Receive the timeout from the adapter
   void handle_timeout (ACE_Time_Value const &tv, void const *arg);

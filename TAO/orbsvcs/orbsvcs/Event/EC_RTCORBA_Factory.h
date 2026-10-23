@@ -39,7 +39,7 @@ public:
                           RTCORBA::ThreadpoolLanes const &lanes);
 
   /// destructor...
-  ~TAO_EC_RTCORBA_Factory () override;
+  virtual ~TAO_EC_RTCORBA_Factory () = default;
 
   // Decorated methods...
   int init (int argc, ACE_TCHAR* argv[]) override;

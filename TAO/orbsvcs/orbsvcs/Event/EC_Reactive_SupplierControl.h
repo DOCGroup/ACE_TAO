@@ -84,7 +84,7 @@ public:
                                    CORBA::ORB_ptr orb);
 
   /// Destructor.
-  virtual ~TAO_EC_Reactive_SupplierControl () override;
+  virtual ~TAO_EC_Reactive_SupplierControl () override = default;
 
   /// Receive the timeout from the adapter
   void handle_timeout (ACE_Time_Value const &tv,

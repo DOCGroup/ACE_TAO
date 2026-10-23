@@ -39,7 +39,7 @@ public:
   explicit TAO_EC_Prefix_Filter_Builder (TAO_EC_Event_Channel_Base* ec);
 
   /// destructor...
-  virtual ~TAO_EC_Prefix_Filter_Builder () override;
+  virtual ~TAO_EC_Prefix_Filter_Builder () override = default;
 
   /// @name The TAO_EC_Filter_Builder methods
   /// @{

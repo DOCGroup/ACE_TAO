@@ -99,7 +99,7 @@ public:
 
 protected:
   //Protected so can't be put on stack; must be dynamically allocated
-  virtual ~TAO_EC_Kokyu_Shutdown_Command () override;
+  virtual ~TAO_EC_Kokyu_Shutdown_Command () override = default;
 };
 
 class TAO_RTKokyuEvent_Export TAO_EC_Kokyu_Push_Command : public Kokyu::Dispatch_Command
