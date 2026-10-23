@@ -40,7 +40,7 @@ class TAO_RTEvent_Serv_Export TAO_EC_Gateway
 {
 public:
   /// Default constructor.
-  TAO_EC_Gateway ();
+  TAO_EC_Gateway () = default;
 
   /// Destructor
   virtual ~TAO_EC_Gateway () = default;
