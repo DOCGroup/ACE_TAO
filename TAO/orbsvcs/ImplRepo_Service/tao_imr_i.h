@@ -224,7 +224,7 @@ protected:
 class TAO_IMR_Op_List : public TAO_IMR_Op
 {
 public:
-  TAO_IMR_Op_List ();
+  TAO_IMR_Op_List () = default;
 
   int parse (int argc, ACE_TCHAR **argv) override;
   int run () override;
@@ -237,16 +237,16 @@ protected:
   ACE_CString server_name_;
 
   /// If true, more server information is displayed.
-  int verbose_server_information_;
+  bool verbose_server_information_ {};
 
   /// If true, only show servers that are currently active.
-  int list_only_active_servers_;
+  bool list_only_active_servers_ {};
 
   /// retrieve no more than this number of entries at a time
   CORBA::ULong how_many_ {};
 
   /// If true, use minimum formatting.
-  int terse_;
+  bool terse_ {};
 
   /// Prints out the information contained in a ServerInformation structure.
   /// Specialized to only print server information
@@ -301,7 +301,7 @@ protected:
 class TAO_IMR_Op_ShutdownRepo : public TAO_IMR_Op
 {
 public:
-  TAO_IMR_Op_ShutdownRepo();
+  TAO_IMR_Op_ShutdownRepo () = default;
   int parse (int argc, ACE_TCHAR **argv) override;
   int run () override;
 
@@ -322,7 +322,7 @@ protected:
 class TAO_IMR_Op_Register : public TAO_IMR_Op
 {
 public:
-  TAO_IMR_Op_Register(bool is_add);
+  explicit TAO_IMR_Op_Register(bool is_add);
 
   int parse (int argc, ACE_TCHAR **argv) override;
   int run () override;
