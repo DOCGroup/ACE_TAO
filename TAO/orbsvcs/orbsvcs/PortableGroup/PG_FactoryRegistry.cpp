@@ -47,7 +47,7 @@ TAO::PG_FactoryRegistry::PG_FactoryRegistry (char const *name)
   , ns_name_("")
   , naming_context_(nullptr)
   , this_name_(1)
-  , quit_on_idle_(0)
+  , quit_on_idle_ (false)
   , quit_state_(LIVE)
   , linger_(0)
 {
@@ -79,7 +79,7 @@ int TAO::PG_FactoryRegistry::parse_args (int argc, ACE_TCHAR *argv[])
       }
       case 'q':
       {
-        this->quit_on_idle_ = 1;
+        this->quit_on_idle_ = true;
         break;
       }
 
