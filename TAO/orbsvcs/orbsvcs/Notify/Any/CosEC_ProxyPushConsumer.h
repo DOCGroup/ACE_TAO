@@ -39,7 +39,7 @@ public:
   TAO_Notify_CosEC_ProxyPushConsumer ();
 
   /// Destructor
-  ~TAO_Notify_CosEC_ProxyPushConsumer () override;
+  ~TAO_Notify_CosEC_ProxyPushConsumer () override = default;
 
 
   char const * get_proxy_type_name () const override;

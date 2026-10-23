@@ -29,11 +29,9 @@ class TAO_Notify_Serv_Export TAO_Notify_PushSupplier : public TAO_Notify_Supplie
 {
 public:
   TAO_Notify_PushSupplier (TAO_Notify_ProxyConsumer* proxy);
-  ~TAO_Notify_PushSupplier () override;
-  TAO_Notify_PushSupplier (TAO_Notify_PushSupplier const &) = delete;
-  TAO_Notify_PushSupplier (TAO_Notify_PushSupplier &&) = delete;
-  TAO_Notify_PushSupplier &operator= (TAO_Notify_PushSupplier const &) = delete;
-  TAO_Notify_PushSupplier &operator= (TAO_Notify_PushSupplier &&) = delete;
+
+  /// Destructor
+  ~TAO_Notify_PushSupplier () override = default;
 
   /// Init
   void init (CosEventComm::PushSupplier_ptr push_supplier);

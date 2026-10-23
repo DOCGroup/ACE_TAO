@@ -49,7 +49,8 @@ public:
   TAO_Notify_ProxyPushSupplier &operator= (TAO_Notify_ProxyPushSupplier const &) = delete;
   TAO_Notify_ProxyPushSupplier &operator= (TAO_Notify_ProxyPushSupplier &&) = delete;
 
-  const char * get_proxy_type_name () const override;
+  /// Destructor
+  ~TAO_Notify_ProxyPushSupplier () override = default;
 
   void load_attrs (const TAO_Notify::NVPList& attrs) override;
   void validate () override;

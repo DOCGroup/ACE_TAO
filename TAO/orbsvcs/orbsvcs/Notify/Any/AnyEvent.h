@@ -30,12 +30,11 @@ class TAO_Notify_Serv_Export TAO_Notify_AnyEvent_No_Copy : public TAO_Notify_Eve
 {
   friend class TAO_Notify_Builder;
 public:
-  TAO_Notify_AnyEvent_No_Copy (CORBA::Any const &event);
-  ~TAO_Notify_AnyEvent_No_Copy () override;
-  TAO_Notify_AnyEvent_No_Copy (TAO_Notify_AnyEvent_No_Copy const &) = delete;
-  TAO_Notify_AnyEvent_No_Copy (TAO_Notify_AnyEvent_No_Copy &&) = delete;
-  TAO_Notify_AnyEvent_No_Copy &operator= (TAO_Notify_AnyEvent_No_Copy const &) = delete;
-  TAO_Notify_AnyEvent_No_Copy &operator= (TAO_Notify_AnyEvent_No_Copy &&) = delete;
+  /// Constructor
+  TAO_Notify_AnyEvent_No_Copy (const CORBA::Any &event);
+
+  /// Destructor
+  ~TAO_Notify_AnyEvent_No_Copy () override = default;
 
   /// Get the event type.
   TAO_Notify_EventType const &type () const override;
@@ -93,7 +92,7 @@ public:
   explicit TAO_Notify_AnyEvent (const CORBA::Any &event);
 
   /// Destructor
-  virtual ~TAO_Notify_AnyEvent ();
+  ~TAO_Notify_AnyEvent () override = default;
 
 protected:
   /// Copy of the Event.
