@@ -18,6 +18,7 @@
 class be_visitor_scope : public be_visitor_decl
 {
 public:
+  /// constructor
   explicit be_visitor_scope (be_visitor_context *ctx);
 
   ~be_visitor_scope () override;
