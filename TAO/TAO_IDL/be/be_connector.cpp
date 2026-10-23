@@ -48,7 +48,7 @@ be_connector::be_connector (
                   base_connector,
                   AST_Type_List {},
                   0,
-                  AST_Interface_List {},
+                  nullptr,
                   0)
 {
   if (! this->imported ())

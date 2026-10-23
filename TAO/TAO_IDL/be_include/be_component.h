@@ -70,13 +70,14 @@ private:
 
 private:
   /// Used by visitors to reduce footprint.
-  size_t n_provides_ {};
-  size_t n_remote_provides_ {};
-  size_t n_uses_ {};
+  ACE_CDR::ULong n_provides_ {};
+  ACE_CDR::ULong n_remote_provides_ {};
+  ACE_CDR::ULong n_uses_ {};
+  ACE_CDR::ULong n_remote_uses_ {};
   bool has_uses_multiple_ {};
-  size_t n_publishes_ {};
-  size_t n_consumes_ {};
-  size_t n_emits_ {};
+  ACE_CDR::ULong n_publishes_ {};
+  ACE_CDR::ULong n_consumes_ {};
+  ACE_CDR::ULong n_emits_ {};
 };
 
 #endif  // if !defined

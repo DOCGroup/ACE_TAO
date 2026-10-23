@@ -164,20 +164,10 @@ private:
   bool var_out_seq_decls_gen_ {};
 
   /// To differentiate from the interface skeleton name.
-  mutable std::string full_obv_skel_name_;
+  char *full_obv_skel_name_ {};
 
   /// Flag used by default constructor generator.
   bool is_amh_excep_holder_ {};
-
-  /// Cache operation lookup after the IDL scope is complete.
-  bool have_operation_computed_ {};
-  bool have_operation_cache_ {};
-  mutable bool has_supported_interface_computed_ {};
-  mutable bool has_supported_interface_cache_ {};
-  bool obv_need_ref_counter_computed_ {};
-  bool obv_need_ref_counter_cache_ {};
-  bool obv_have_ref_counter_computed_ {};
-  bool obv_have_ref_counter_cache_ {};
 };
 
 #endif  // if !defined
