@@ -83,6 +83,9 @@ private:
   /// IR object scope stack.
   ACE_Unbounded_Stack<CORBA::Container_ptr> ifr_scopes_;
 
+  /// Name of the IDL file we are processing.
+  char *filename_ {};
+
   /// Option to lock at the IDL file level.
   bool enable_locking_ {};
 

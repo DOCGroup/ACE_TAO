@@ -44,6 +44,10 @@ be_util::usage ()
 std::unique_ptr<AST_Generator>
 be_util::generator_init ()
 {
-  return std::unique_ptr<AST_Generator> (new (std::nothrow) AST_Generator);
+  AST_Generator *gen = nullptr;
+  ACE_NEW_RETURN (gen,
+                  AST_Generator,
+                  nullptr);
+  return gen;
 }
 
