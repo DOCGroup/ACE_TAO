@@ -91,7 +91,8 @@ private:
 class TAO_RTKokyuEvent_Export TAO_EC_Kokyu_Shutdown_Command : public Kokyu::Dispatch_Command
 {
 public:
-  TAO_EC_Kokyu_Shutdown_Command (ACE_Allocator *allocator);
+  /// Constructor
+  explicit TAO_EC_Kokyu_Shutdown_Command (ACE_Allocator *allocator);
 
   /// Command callback
   virtual int execute () override;
