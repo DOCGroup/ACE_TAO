@@ -183,8 +183,8 @@ namespace TAO
       ::CosNotifyChannelAdmin::ProxyID proxyId_ {};
       ::CosNotifyChannelAdmin::ProxySupplier_var proxyVar_;
 
-      ProxyInfo ();
-      ProxyInfo (ProxyInfo const & rhs);
+      ProxyInfo () = default;
+      ProxyInfo (ProxyInfo const &) = default;
       ProxyInfo & operator= (ProxyInfo const &) = default;
     };
 
