@@ -40,7 +40,7 @@ class TAO_FT_Request_Duration_Policy
 {
 public:
   /// Constructor.
-  TAO_FT_Request_Duration_Policy (TimeBase::TimeT const& relative_expiry);
+  explicit TAO_FT_Request_Duration_Policy (TimeBase::TimeT const &relative_expiry);
 
   /// Copy constructor.
   TAO_FT_Request_Duration_Policy (TAO_FT_Request_Duration_Policy const &rhs);
@@ -84,10 +84,12 @@ class TAO_FT_Heart_Beat_Policy
     public ::CORBA::LocalObject
 {
 public:
+  /// Constructor.
   TAO_FT_Heart_Beat_Policy (CORBA::Boolean const boolean,
                             TimeBase::TimeT const &interval,
                             TimeBase::TimeT const &timeout);
 
+  /// Copy constructor.
   TAO_FT_Heart_Beat_Policy (TAO_FT_Heart_Beat_Policy const &rhs);
 
   /// Helper method for the implementation of
