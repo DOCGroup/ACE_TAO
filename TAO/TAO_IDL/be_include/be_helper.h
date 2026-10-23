@@ -72,7 +72,7 @@ extern const TAO_UNINDENT be_uidt_nl;
 // conditionally output a newline and some form of "ACE_CHECK".
 struct TAO_ACE_CHECK
 {
-  TAO_ACE_CHECK (char const *retval = nullptr,
+  TAO_ACE_CHECK (const char *retval = nullptr,
                  bool do_return = false);
 
   char const *retval_;
@@ -163,9 +163,9 @@ public:
   int print (char const *format, ...)
     ACE_GCC_FORMAT_ATTRIBUTE (printf, 2, 3);
 
-  /// Generate a \#if !defined, \#define macro
-  int gen_ifdef_macro (std::string const& flat_name,
-                       std::string const& suffix = {},
+  /// Generate a #if !defined, #defined macro
+  int gen_ifdef_macro (const char *flat_name,
+                       const char *suffix = nullptr,
                        bool add_stream_type_suffix = true);
 
   /// Generate an endif statement
