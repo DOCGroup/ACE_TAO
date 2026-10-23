@@ -8,8 +8,6 @@
 
 AST_Annotation_Appls::AST_Annotation_Appls () = default;
 
-AST_Annotation_Appls::AST_Annotation_Appls (AST_Annotation_Appls const &other) = default;
-
 AST_Annotation_Appls::~AST_Annotation_Appls () = default;
 
 AST_Annotation_Appls &
