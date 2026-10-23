@@ -78,8 +78,8 @@ public:
 
   /// @}
 private:
-  std::string pre_op_ {};
-  std::string post_op_ {};
+  char const *pre_op_ {};
+  char const *post_op_ {};
   AST_Field::Visibility visibility_;
 };
 

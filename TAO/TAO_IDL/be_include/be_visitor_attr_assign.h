@@ -43,8 +43,8 @@ public:
   void attr_name (std::string const& name);
 
 private:
-  std::string attr_name_;
-  std::string attr_name_string_;
+  const char *attr_name_ {};
+  ACE_CString attr_name_string_;
 };
 
 #endif /* BE_VISITOR_ATTR_ASSIGN_H */
