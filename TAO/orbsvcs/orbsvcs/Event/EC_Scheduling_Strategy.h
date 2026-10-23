@@ -43,7 +43,8 @@ class TAO_EC_QOS_Info;
 class TAO_RTEvent_Serv_Export TAO_EC_Scheduling_Strategy
 {
 public:
-  virtual ~TAO_EC_Scheduling_Strategy ();
+  /// Destructor
+  virtual ~TAO_EC_Scheduling_Strategy () = default;
 
   /// Add all the dependencies between @a supplier and @a consumer
   virtual void add_proxy_supplier_dependencies (

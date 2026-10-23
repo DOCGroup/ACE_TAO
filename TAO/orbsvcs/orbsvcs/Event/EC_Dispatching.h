@@ -41,7 +41,8 @@ class TAO_EC_ProxyPushSupplier;
 class TAO_RTEvent_Serv_Export TAO_EC_Dispatching
 {
 public:
-  virtual ~TAO_EC_Dispatching ();
+  /// Destructor...
+  virtual ~TAO_EC_Dispatching () = default;
 
   /// Initialize all the data structures, activate any internal threads,
   /// etc.

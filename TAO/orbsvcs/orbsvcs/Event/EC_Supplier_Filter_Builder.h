@@ -37,7 +37,8 @@ class TAO_EC_ProxyPushConsumer;
 class TAO_RTEvent_Serv_Export TAO_EC_Supplier_Filter_Builder
 {
 public:
-  virtual ~TAO_EC_Supplier_Filter_Builder ();
+  /// Destructor...
+  virtual ~TAO_EC_Supplier_Filter_Builder () = default;
 
   /**
    * Create the filter. The consumer is bound to the returned
