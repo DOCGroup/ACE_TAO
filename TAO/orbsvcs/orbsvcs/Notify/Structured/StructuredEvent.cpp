@@ -34,10 +34,6 @@ TAO_Notify_StructuredEvent_No_Copy::type () const
   return this->type_;
 }
 
-TAO_Notify_StructuredEvent_No_Copy::~TAO_Notify_StructuredEvent_No_Copy ()
-{
-}
-
 void
 TAO_Notify_StructuredEvent_No_Copy::marshal (TAO_OutputCDR & cdr) const
 {
@@ -137,10 +133,6 @@ TAO_Notify_StructuredEvent::TAO_Notify_StructuredEvent (CosNotification::Structu
     , notification_copy (notification)
 {
   this->notification_ = std::addressof (notification_copy);
-}
-
-TAO_Notify_StructuredEvent::~TAO_Notify_StructuredEvent ()
-{
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

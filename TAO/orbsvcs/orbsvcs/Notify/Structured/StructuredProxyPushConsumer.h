@@ -40,7 +40,7 @@ public:
   TAO_Notify_StructuredProxyPushConsumer ();
 
   /// Destructor
-  ~TAO_Notify_StructuredProxyPushConsumer () override;
+  ~TAO_Notify_StructuredProxyPushConsumer () override = default;
 
 
   void load_attrs (TAO_Notify::NVPList const &attrs) override;

@@ -29,7 +29,7 @@ public:
   TAO_Notify_RT_StructuredProxyPushSupplier ();
 
   /// Destructor
-  ~TAO_Notify_RT_StructuredProxyPushSupplier () override;
+  ~TAO_Notify_RT_StructuredProxyPushSupplier () override = default;
 
   /// Activate this object and obtain the Event_Forwarder interface.
   CORBA::Object_ptr activate (PortableServer::Servant servant) override;

@@ -50,8 +50,12 @@ public:
   TAO_Notify_StructuredProxyPushSupplier &operator= (TAO_Notify_StructuredProxyPushSupplier const &) = delete;
   TAO_Notify_StructuredProxyPushSupplier &operator= (TAO_Notify_StructuredProxyPushSupplier &&) = delete;
 
-  void load_attrs (TAO_Notify::NVPList const &attrs) override;
-  void validate () override;
+  /// Destructor
+  ~TAO_Notify_StructuredProxyPushSupplier () override = default;
+
+
+  virtual void load_attrs (const TAO_Notify::NVPList& attrs);
+  virtual void validate ();
 
   /// = Servant methods
   // = interface methods

@@ -34,11 +34,8 @@ public:
   /// Init the Consumer
   void init (CosNotifyComm::StructuredPushConsumer_ptr push_consumer);
 
-  ~TAO_Notify_StructuredPushConsumer () override;
-  TAO_Notify_StructuredPushConsumer (TAO_Notify_StructuredPushConsumer const &) = delete;
-  TAO_Notify_StructuredPushConsumer (TAO_Notify_StructuredPushConsumer &&) = delete;
-  TAO_Notify_StructuredPushConsumer &operator= (TAO_Notify_StructuredPushConsumer const &) = delete;
-  TAO_Notify_StructuredPushConsumer &operator= (TAO_Notify_StructuredPushConsumer &&) = delete;
+  /// Destructor
+  ~TAO_Notify_StructuredPushConsumer () override = default;
 
   /// Push <event> to this consumer.
 //  virtual void push_i (const TAO_Notify_Event* event);
