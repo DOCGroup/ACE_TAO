@@ -38,9 +38,8 @@ namespace TAO
     class Current_Impl : public TAO::SL3::SecurityCurrent_Impl
     {
     public:
-      Current_Impl (const Current_Impl &) = delete;
-      void operator= (const Current_Impl &) = delete;
-      Current_Impl ();
+      /// Constructor.
+      Current_Impl () = default;
 
       /// Destructor
       ~Current_Impl () override = default;
