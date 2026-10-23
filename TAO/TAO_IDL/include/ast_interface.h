@@ -198,10 +198,10 @@ protected:
   /// Queue of dequeued nodes searched for the multiple-inheritance case.
   std::deque<AST_Type *> del_queue;
 
-  /// Whether this is the equivalent interface of a home.
+  // Are we the equivalent interface of a home?
   bool home_equiv_ {};
 
-  /// The forward declaration this interface may have been created from.
+  // The forward declaration we may have been created from.
   AST_InterfaceFwd *fwd_decl_ {};
 
   /// Base interface placeholders are kept separately for destruction;

@@ -6,7 +6,9 @@
 
 #include "ast_visitor_context.h"
 
-ast_visitor_context::ast_visitor_context () = default;
+ast_visitor_context::ast_visitor_context ()
+{
+}
 
 ast_visitor_context::ast_visitor_context (ast_visitor_context const &) = default;
 

@@ -389,14 +389,14 @@ protected:
   // be_predefined_type' constructor and can be called
   // from be_decl.
 
-  /// Repository ID.
-  mutable std::string repoID_;
+  char *repoID_ {};
+  // Repository ID.
 
-  /// Flattened fully scoped name.
-  mutable std::string flat_name_;
+  char *flat_name_ {};
+  // Flattened fully scoped name.
 
-  /// Whether this scope contains a wstring at some level.
   int contains_wstring_ {-1};
+  // If we are a scope, do we contain a wstring at some level?
 
   void dump_i (ACE_OSTREAM_TYPE &o, std::string const& s) const;
 
@@ -413,7 +413,7 @@ protected:
   static std::string node_type_to_string (NodeType nt);
 
   /// Annotations applied to this IDL element
-  std::unique_ptr<AST_Annotation_Appls> annotation_appls_;
+  AST_Annotation_Appls *annotation_appls_ {};
 
   /// Whether this declaration was defined using idl_global->eval().
   bool builtin_;
@@ -439,32 +439,32 @@ private:
   /// File defined in.
   std::string pd_file_name;
 
-  std::unique_ptr<UTL_ScopedName> pd_name;
+  UTL_ScopedName *pd_name {};
 
   /// Name in scope.
   std::unique_ptr<Identifier> pd_local_name;
 
-  /// Local name with any _cxx_ prefix removed.
-  std::string pd_original_local_name;
+  Identifier *pd_original_local_name {};
+  // _cxx_ removed if any.
 
-  /// Full scoped name.
-  std::string full_name_;
+  char *full_name_ {};
+  // Our full scoped name.
 
-  /// Repository ID prefix.
-  std::string prefix_;
+  char *prefix_ {};
+  // The repository ID prefix.
 
-  /// Version set by \#pragma version.
-  mutable std::string version_;
+  char *version_ {};
+  // Set by #pragma version.
 
   /// Whether this is an anonymous type without a repository ID.
   bool anonymous_;
 
-  /// Whether the repository ID was set by a typeId declaration.
   bool typeid_set_ {};
+  // Has our repo id been set by a typeId declaration?
 
-  /// Most recent reference name; its top-level component is added to
-  /// pd_name_referenced.
-  std::unique_ptr<UTL_ScopedName> last_referenced_as_;
+  UTL_ScopedName *last_referenced_as_ {};
+  // Temporary holder of the most recent way we were reference.
+  // The top level component of this is added to pd_name_referenced.
 
   // The scope in which our prefix, if any, was assigned.
   UTL_Scope *prefix_scope_ {};

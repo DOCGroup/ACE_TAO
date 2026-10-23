@@ -178,8 +178,8 @@ private:
   /// Default value, if any.
   DefaultValue default_value_;
 
-  /// Default label index, using zero-based indexing.
   int default_index_ {-2};
+  // Default label index (zero based indexing).
 
   /// Annotations on the discriminator.
   AST_Annotation_Appls disc_annotations_;

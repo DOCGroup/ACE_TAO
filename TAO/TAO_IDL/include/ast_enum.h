@@ -111,11 +111,11 @@ public:
 private:
   friend class tao_yy::parser;
 
-  /// Value for the next enumerator.
   unsigned long pd_enum_counter {};
+  // Value for next enumerator.
 
-  /// Number of members.
   int member_count_ {-1};
+  // Number of members.
 
   /// Count the number of members.
   int compute_member_count ();

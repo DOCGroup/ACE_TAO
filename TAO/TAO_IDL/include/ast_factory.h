@@ -114,11 +114,11 @@ protected:
   /// Exception count.
   size_t pd_n_exceptions {};
 
-  /// Number of arguments.
   int argument_count_ {-1};
+  // Number of arguments.
 
-  /// Whether any argument has a native type.
-  bool has_native_ {};
+  int has_native_ {};
+  // Is any argument of type native.
 
 private:
   // Operations.

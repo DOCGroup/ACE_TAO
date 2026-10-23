@@ -121,6 +121,7 @@ AST_Operation::AST_Operation (AST_Type *rt,
     UTL_Scope(AST_Decl::NT_op),
     pd_return_type (rt),
     pd_flags (fl),
+    pd_context (nullptr),
     pd_exceptions (nullptr)
 {
   // Check that if the operation is oneway, the return type must be void.

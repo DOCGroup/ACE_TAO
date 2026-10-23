@@ -134,10 +134,12 @@ private:
   /// Sequence base type.
   AST_Type *pd_base_type;
 
-  /// Whether the sequence is unbounded.
   bool unbounded_ {true};
+  // Whether we are bounded or unbounded.
 
-  std::unique_ptr<AST_Type> owned_base_type_;
+  bool owns_base_type_ {};
+  // If our base type is anonymous array or sequence, we're
+  // responsible for destroying it.
 
   /// Annotations on the base type.
   AST_Annotation_Appls base_type_annotations_;

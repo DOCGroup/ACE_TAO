@@ -20,7 +20,7 @@ AST_Template_Module_Ref::AST_Template_Module_Ref (
     AST_Field (AST_Decl::NT_module,
                ref,
                n),
-    param_refs_ (std::move (param_refs))
+    param_refs_ (param_refs)
 {
 }
 

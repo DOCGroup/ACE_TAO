@@ -175,8 +175,11 @@ protected:
   // should be included by value or by reference.
   bool has_constructor_ {};
 
+  // For the corresponding method.
+  char *nested_type_name_ {};
+
   // Storage once the value has been computed.
-  Recursion_State in_recursion_ {Recursion_State::unknown};
+  long in_recursion_ {-1};
 
   // Node-specific flag to abort recursion in legal_for_primary_key().
   mutable bool recursing_in_legal_pk_ {};

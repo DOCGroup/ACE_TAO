@@ -348,8 +348,8 @@ private:
   /// Propagates the aliased constant type.
   AST_Decl *tdef;
 
-  /// Non-null if created from a reference to a template parameter.
   AST_Param_Holder *param_holder_ {};
+  // Non-zero if we were created from a reference template param.
 
   /// Fill out the line, filename and definition scope details.
   void fill_definition_details ();

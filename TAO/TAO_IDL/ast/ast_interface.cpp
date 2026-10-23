@@ -121,7 +121,8 @@ AST_Interface::AST_Interface (UTL_ScopedName *n,
     UTL_Scope (AST_Decl::NT_interface),
     pd_inherits (ih),
     pd_n_inherits (nih),
-    pd_inherits_flat (ih_flat)
+    pd_inherits_flat (ih_flat),
+    pd_n_inherits_flat (nih_flat)
 {
   ACE_UNUSED_ARG (nih_flat);
 

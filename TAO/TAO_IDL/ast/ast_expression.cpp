@@ -524,9 +524,14 @@ AST_Expression::AST_Expression (ACE_CDR::Octet ov)
   this->pd_ev->u.oval = ov;
 }
 
-// An AST_Expression denoting a string literal.
-AST_Expression::AST_Expression (std::string sv)
-  : AST_Expression (std::move (sv), EV_string)
+// An AST_Expression denoting a string (char * encapsulated as a String).
+AST_Expression::AST_Expression (UTL_String *sv)
+  : pd_ec (EC_none),
+    pd_ev (nullptr),
+    pd_v1 (nullptr),
+    pd_v2 (nullptr),
+    pd_n (nullptr),
+    tdef (nullptr)
 {
 }
 
