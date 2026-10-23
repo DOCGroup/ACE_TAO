@@ -46,7 +46,7 @@ public:
   TAO_Multi_Priority_Mapping (int base_native_priority,
                               int base_corba_priority,
                               int priority_spacing = 1,
-                              int priorities_contiguous = 1,
+                              bool priorities_contiguous = true,
                               int policy = ACE_SCHED_FIFO);
 
   ~TAO_Multi_Priority_Mapping () override = default;
@@ -63,8 +63,8 @@ private:
   int base_native_priority_;
   int base_corba_priority_;
 
-  int const priority_spacing_;
-  int const priorities_contiguous_;
+  const int priority_spacing_;
+  bool const priorities_contiguous_;
 
   /// The scheduling policy
   int policy_;
