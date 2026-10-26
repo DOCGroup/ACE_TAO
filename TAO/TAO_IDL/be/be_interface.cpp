@@ -561,7 +561,11 @@ be_interface::gen_var_out_seq_decls ()
   this->var_out_seq_decls_gen_ = true;
 }
 
+// ****************************************************************
+
 TAO_IDL_Inheritance_Hierarchy_Worker::~TAO_IDL_Inheritance_Hierarchy_Worker () = default;
+
+// =================================================================
 
 class TAO_IDL_Gen_OpTable_Worker
   : public TAO_IDL_Inheritance_Hierarchy_Worker
