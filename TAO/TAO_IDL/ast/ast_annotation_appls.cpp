@@ -3,8 +3,7 @@
 #include "global_extern.h"
 #include "utl_scope.h"
 
-#include <memory>
-#include <string>
+AST_Annotation_Appls::AST_Annotation_Appls () = default;
 
 AST_Annotation_Appls::AST_Annotation_Appls () = default;
 
