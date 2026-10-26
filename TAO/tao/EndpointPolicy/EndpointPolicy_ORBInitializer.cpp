@@ -26,8 +26,7 @@ TAO_EndpointPolicy_ORBInitializer::register_policy_factories (
 {
   TAO_ORBInitInfo * local_info = dynamic_cast <TAO_ORBInitInfo *> (info);
 
-  if (!local_info)
-  {
+  if (local_info == nullptr)
     throw CORBA::INTERNAL ();
   }
 
