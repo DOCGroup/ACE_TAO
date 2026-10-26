@@ -37,9 +37,11 @@ class TAO_BidirectionalPolicy
   , public virtual ::CORBA::LocalObject
 {
 public:
+  /// Constructor.
   explicit TAO_BidirectionalPolicy (BiDirPolicy::BidirectionalPolicyValue val);
-  TAO_BidirectionalPolicy () = delete;
-  TAO_BidirectionalPolicy (TAO_BidirectionalPolicy const &rhs);
+
+  /// Copy constructor.
+  TAO_BidirectionalPolicy (TAO_BidirectionalPolicy const& rhs);
 
   /// Returns a copy of this.
   TAO_BidirectionalPolicy *clone () const;

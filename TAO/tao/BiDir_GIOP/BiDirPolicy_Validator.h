@@ -33,7 +33,6 @@ class TAO_BIDIRGIOP_Export TAO_BiDirPolicy_Validator : public TAO_Policy_Validat
 {
 public:
   explicit TAO_BiDirPolicy_Validator (TAO_ORB_Core &orb_core);
-  TAO_BiDirPolicy_Validator () = delete;
 
   void validate_impl (TAO_Policy_Set &policies) override;
 
