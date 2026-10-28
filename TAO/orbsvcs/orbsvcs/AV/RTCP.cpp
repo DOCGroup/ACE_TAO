@@ -514,8 +514,6 @@ TAO_AV_RTCP_Object::ts_offset (ACE_UINT32 ts_offset)
 
 // TAO_AV_RTCP_Callback
 TAO_AV_RTCP_Callback::TAO_AV_RTCP_Callback ()
-  :is_initial_timeout_(1),
-   packet_size_(0)
 {
   char cname[256];
   char host[256];
