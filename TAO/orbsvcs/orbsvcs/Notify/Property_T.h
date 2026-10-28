@@ -41,7 +41,7 @@ public:
   TAO_Notify_PropertyBase_T (TAO_Notify_PropertyBase_T const &rhs);
 
   /// Destructor
-  ~TAO_Notify_PropertyBase_T ();
+  ~TAO_Notify_PropertyBase_T () = default;
 
   /// Equality comparison operator.
   bool operator== (TYPE const &rhs) const;
@@ -75,7 +75,7 @@ protected:
   TYPE value_ {};
 
   /// Is the value valid
-  CORBA::Boolean valid_ {};
+  CORBA::Boolean valid_ = false;
 };
 
 /**
@@ -138,7 +138,7 @@ protected:
   TYPE value_ {};
 
   /// Is the value valid
-  CORBA::Boolean valid_ {};
+  CORBA::Boolean valid_ = false;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL
