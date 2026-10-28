@@ -18,6 +18,7 @@ TAO_Notify_Constraint_Expr::TAO_Notify_Constraint_Expr ()
 
 TAO_Notify_Constraint_Expr::~TAO_Notify_Constraint_Expr () = default;
 
+
 void
 TAO_Notify_Constraint_Expr::save_persistent (TAO_Notify::Topology_Saver &saver)
 {
