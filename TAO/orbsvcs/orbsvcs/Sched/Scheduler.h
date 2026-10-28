@@ -279,9 +279,15 @@ private:
   u_int tasks_ {};
   u_int threads_ {};
 
-  mode_t mode_;
-  status_t status_;
-  u_int output_level_;
+  mode_t mode_ {};
+  status_t status_ {NOT_SCHEDULED};
+  u_int output_level_ {};
+
+  // the following functions are not implememented
+  ACE_Scheduler (const ACE_Scheduler &) = delete;
+  ACE_Scheduler (ACE_Scheduler &&) = delete;
+  ACE_Scheduler &operator= (const ACE_Scheduler &) = delete;
+  ACE_Scheduler &operator= (ACE_Scheduler &&) = delete;
 };
 
 using Scheduler = ACE_Scheduler;

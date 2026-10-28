@@ -468,15 +468,15 @@ private:
 
   u_int tasks_ {};
 
-  status_t status_;
+  status_t status_ {NOT_SCHEDULED};
 
   u_int output_level_ {};
 
     /// minimum frame size for all tasks
-  u_long frame_size_; /* 100 nanosec */
+  u_long frame_size_ {1}; /* 100 nanosec */
 
     /// minimum frame size for guaranteed schedulable tasks
-  u_long critical_set_frame_size_; /* 100 nanosec */
+  u_long critical_set_frame_size_ {}; /* 100 nanosec */
 
     /// total utilization for all tasks
   double utilization_ {};
@@ -497,7 +497,7 @@ private:
      * the maximum priority dispatch queue is always 0, -1 indicates none can
      * be guaranteed.
      */
-  Preemption_Priority minimum_guaranteed_priority_queue_;
+  Preemption_Priority minimum_guaranteed_priority_queue_ {-1};
 
     /// indicates whether the a valid schedule has been generated since the last
     /// relevant change (addition, alteration or removal of an RT_Info, etc.)
