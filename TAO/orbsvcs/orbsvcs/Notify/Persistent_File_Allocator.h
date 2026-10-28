@@ -91,7 +91,7 @@ public:
 
 private:
   /// Our raw data.
-  unsigned char* data_;
+  unsigned char* data_ {};
   /// The block number corresponding to our data.
   size_t block_number_;
   /// Are we a no-op with just a callback?
