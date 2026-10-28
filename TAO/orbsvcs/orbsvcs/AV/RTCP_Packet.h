@@ -69,7 +69,7 @@ protected:
   RTCP_Common_Header chd_;
 
   /// Buffer to hold byte representation of the RTCP packet.
-  char *packet_data_;
+  char *packet_data_ {};
 
   /// Used to create the byte representation of the RTCP packet.
   /// Defined in child class.
@@ -120,7 +120,7 @@ private:
   void build_packet () override;
 
   /// List of synchronization source ids that are leaving the session.
-  ACE_UINT32 *ssrc_list_;
+  ACE_UINT32 *ssrc_list_ {};
 
   /// The number of ssrc's that are leaving the session (1 for non-mixers).
   unsigned char ssrc_list_length_ {};
@@ -206,7 +206,7 @@ private:
   ACE_UINT32 ssrc_;
 
   /// A linked list of the receiver report block(s) being sent.
-  RR_Block *rr_;
+  RR_Block *rr_ {};
 };
 
 struct sdesItem_s;
@@ -336,7 +336,7 @@ private:
 //  unsigned long num_items_;
 
   /// A linked list of chunks for this packet (only 1 for non-mixers).
-  sdesChunk_t *chunk_;
+  sdesChunk_t *chunk_ {};
 };
 
 /**
@@ -406,7 +406,7 @@ private:
   ACE_UINT32 osent_;
 
   /// A linked list of receiver report blocks.
-  RR_Block *rr_;
+  RR_Block *rr_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL
