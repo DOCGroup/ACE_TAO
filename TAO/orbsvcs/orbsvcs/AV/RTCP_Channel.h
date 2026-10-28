@@ -103,7 +103,7 @@ private:
 
   /// Used for jitter calculations.
   /// Flag to indicate the first data packet received.
-  char first_data_packet_;
+  char first_data_packet_ {1};
 
   /// The first timestamp received.
   ACE_UINT32 init_time_stamp_ {};
@@ -128,7 +128,7 @@ private:
   ACE_UINT32 last_sr_time_ {};
 
   /// Flag to indicate whether or not the source is active.
-  int active_;
+  int active_ {};
 
   /// This is a counter to indicate the number of reporting intervals that have
   /// passed since data has been received.  After 32, declare the source inactive.
@@ -136,7 +136,7 @@ private:
 
   /// This flag indicates that data has been received since the last report was
   /// sent.
-  char data_since_last_report_;
+  char data_since_last_report_ {};
 
   /// The RTP payload type.
   int payload_type_ {};
