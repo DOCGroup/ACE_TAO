@@ -165,10 +165,8 @@ Routing_Slip::set_rspm (Routing_Slip_Persistence_Manager * rspm)
 }
 
 Routing_Slip::Routing_Slip(
-      TAO_Notify_Event::Ptr const& event)
-  : is_safe_ (false)
-  , until_safe_ (internals_)
-  , this_ptr_ (0)
+      const TAO_Notify_Event::Ptr& event)
+  : until_safe_ (internals_)
   , event_(event)
   , state_ (rssCREATING)
   , complete_requests_ (0)
