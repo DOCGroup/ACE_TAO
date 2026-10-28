@@ -505,6 +505,7 @@ TAO_AV_Transport::TAO_AV_Transport ()
 {
 }
 
+// Virtual destructor.
 TAO_AV_Transport::~TAO_AV_Transport () = default;
 
 ACE_Addr*

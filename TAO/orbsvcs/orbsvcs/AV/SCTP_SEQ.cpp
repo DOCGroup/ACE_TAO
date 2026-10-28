@@ -608,6 +608,7 @@ TAO_AV_SCTP_SEQ_Factory::TAO_AV_SCTP_SEQ_Factory ()
 
 TAO_AV_SCTP_SEQ_Factory::~TAO_AV_SCTP_SEQ_Factory () = default;
 
+
 int
 TAO_AV_SCTP_SEQ_Factory::match_protocol (char const *protocol_string)
 {
