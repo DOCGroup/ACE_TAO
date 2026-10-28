@@ -17,17 +17,6 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template <typename ProxyPushSupplier>
-TAO_MonitorProxySupplier_T<ProxyPushSupplier>::TAO_MonitorProxySupplier_T ()
-  : queue_item_stat_name_ ()
-  , overflow_stat_name_ ()
-  , queue_item_count_ (0)
-  , overflows_ (0)
-  , event_channel_ (0)
-  , admin_ (0)
-{
-}
-
-template <typename ProxyPushSupplier>
 TAO_MonitorProxySupplier_T<ProxyPushSupplier>::~TAO_MonitorProxySupplier_T ()
 {
   if (this->admin_ != nullptr)
