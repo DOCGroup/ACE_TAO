@@ -91,7 +91,7 @@ public:
                                                         TAO_Base_StreamEndPoint *endpoint,
                                                         TAO_AV_Flow_Handler *handler,
                                                         TAO_AV_Transport *transport);
-  virtual char const *control_flow_factory ();
+  virtual const char *control_flow_factory ();
   int ref_count {};
 };
 

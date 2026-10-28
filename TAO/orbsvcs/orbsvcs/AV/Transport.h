@@ -141,10 +141,10 @@ public:
   virtual int change_qos (AVStreams::QoS);
 
 protected:
-  TAO_AV_Transport *transport_;
+  TAO_AV_Transport *transport_ {};
   TAO_AV_Callback *callback_ {};
   TAO_AV_Protocol_Object *protocol_object_ {};
-  long timer_id_;
+  long timer_id_ {-1};
   ACE_Reactor *reactor_ {};
   void *timeout_arg_ {};
 };
