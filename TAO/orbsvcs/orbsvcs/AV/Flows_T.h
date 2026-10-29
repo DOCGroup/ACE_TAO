@@ -26,7 +26,7 @@ public:
   TAO_FDev ();
 
   /// constructor taking a flowname.
-  TAO_FDev (char const *flowname);
+  explicit TAO_FDev (char const *flowname);
 
   ~TAO_FDev () override;
   TAO_FDev (TAO_FDev const &) = delete;

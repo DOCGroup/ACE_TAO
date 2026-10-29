@@ -44,7 +44,7 @@ public:
   RTCP_Packet();
 
   /// Constructor for incoming RTCP packets.
-  RTCP_Packet(char *buffer);
+  explicit RTCP_Packet(char *buffer);
 
   virtual ~RTCP_Packet();
   RTCP_Packet (RTCP_Packet const &) = delete;
