@@ -238,10 +238,6 @@ TAO::PG_Object_Group_Storable::PG_Object_Group_Storable (
   , group_previously_stored_(false)
   , group_id_previously_stored_(0)
   , storable_factory_ (storable_factory)
-  , last_changed_ (0)
-  , loaded_from_stream_ (false)
-  , destroyed_ (false)
-  , write_occurred_ (false)
 {
   // Create a temporary stream simply to check if a readable
   // version already exists.
@@ -278,10 +274,6 @@ TAO::PG_Object_Group_Storable::PG_Object_Group_Storable (
   , group_previously_stored_(true)
   , group_id_previously_stored_(group_id)
   , storable_factory_ (storable_factory)
-  , last_changed_ (0)
-  , loaded_from_stream_ (false)
-  , destroyed_ (false)
-  , write_occurred_ (false)
 {
   // Create a temporary stream to simply to check if a readable
   // version already exists.
