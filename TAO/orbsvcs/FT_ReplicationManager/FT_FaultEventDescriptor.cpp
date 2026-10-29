@@ -18,12 +18,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO::FT_FaultEventDescriptor::FT_FaultEventDescriptor ()
-  : all_at_location_failed (0)
-  , all_of_type_at_location_failed (0)
-  , object_at_location_failed (0)
-  , object_is_primary (0)
-  , type_id (CORBA::string_dup (""))
-  , object_group_id (PortableGroup::ObjectGroupId (0))
+  : type_id (CORBA::string_dup (""))
 {
 }
 
