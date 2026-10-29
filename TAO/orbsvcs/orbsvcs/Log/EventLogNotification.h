@@ -39,11 +39,10 @@ class TAO_EventLog_Serv_Export TAO_EventLogNotification :
   public POA_CosEventComm::PushSupplier
 {
 public:
-  TAO_EventLogNotification (TAO_EventLogNotification const &) = delete;
-  TAO_EventLogNotification (TAO_EventLogNotification &&) = delete;
-  TAO_EventLogNotification & operator= (TAO_EventLogNotification const &) = delete;
-  TAO_EventLogNotification & operator= (TAO_EventLogNotification &&) = delete;
-  TAO_EventLogNotification (CosEventChannelAdmin::EventChannel_ptr event_channel);
+  /// Constructor.
+  explicit TAO_EventLogNotification (CosEventChannelAdmin::EventChannel_ptr event_channel);
+
+  /// Destructor.
   ~TAO_EventLogNotification () override;
 
   /// The skeleton methods.

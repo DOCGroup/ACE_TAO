@@ -48,11 +48,10 @@ class TAO_EventLogFactory_i;
 class TAO_Event_LogConsumer : public virtual POA_CosEventComm::PushConsumer
 {
 public:
-  TAO_Event_LogConsumer (TAO_Event_LogConsumer const &) = delete;
-  TAO_Event_LogConsumer (TAO_Event_LogConsumer &&) = delete;
-  TAO_Event_LogConsumer & operator= (TAO_Event_LogConsumer const &) = delete;
-  TAO_Event_LogConsumer & operator= (TAO_Event_LogConsumer &&) = delete;
-  TAO_Event_LogConsumer (TAO_EventLog_i * log);
+  /// Constructor.
+  explicit TAO_Event_LogConsumer (TAO_EventLog_i * log);
+
+  /// Destructor.
   ~TAO_Event_LogConsumer () override;
 
   /// Connect to EventLog.

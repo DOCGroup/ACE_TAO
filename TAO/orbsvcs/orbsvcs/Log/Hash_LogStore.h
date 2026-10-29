@@ -35,11 +35,10 @@ class TAO_Log_Serv_Export TAO_Hash_LogStore
   : public TAO_LogStore
 {
 public:
-  TAO_Hash_LogStore (TAO_Hash_LogStore const &) = delete;
-  TAO_Hash_LogStore (TAO_Hash_LogStore &&) = delete;
-  TAO_Hash_LogStore &operator= (TAO_Hash_LogStore const &) = delete;
-  TAO_Hash_LogStore &operator= (TAO_Hash_LogStore &&) = delete;
-  TAO_Hash_LogStore (TAO_LogMgr_i * mgr);
+  /// Constructor.
+  explicit TAO_Hash_LogStore (TAO_LogMgr_i * mgr);
+
+  /// Destructor.
   ~TAO_Hash_LogStore () override;
 
   /// Lists all logs created by the log factory.

@@ -48,7 +48,10 @@ public:
   /// Constructor - default.
   TAO_NotifyLogFactory_i ();
 
-  TAO_NotifyLogFactory_i (CosNotifyChannelAdmin::EventChannelFactory_ptr ecf);
+  /// Constructor.
+  explicit TAO_NotifyLogFactory_i (CosNotifyChannelAdmin::EventChannelFactory_ptr ecf);
+
+  /// Destructor.
   ~TAO_NotifyLogFactory_i () override;
   /// @}
 
