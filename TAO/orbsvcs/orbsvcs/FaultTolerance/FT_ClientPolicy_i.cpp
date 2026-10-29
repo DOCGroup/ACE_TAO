@@ -27,9 +27,8 @@ TAO_FT_Request_Duration_Policy::policy_type ()
 CORBA::Policy_ptr
 TAO_FT_Request_Duration_Policy::create (CORBA::Any const &val)
 {
-  TimeBase::TimeT value {};
-  if ((val >>= value) == 0)
-  {
+  TimeBase::TimeT value;
+  if (!(val >>= value))
     throw CORBA::PolicyError (CORBA::BAD_POLICY_VALUE);
   }
 
@@ -100,8 +99,7 @@ CORBA::Policy_ptr
 TAO_FT_Heart_Beat_Policy::create (CORBA::Any const &val)
 {
   FT::HeartbeatPolicyValue const *value {};
-  if ((val >>= value) == 0)
-  {
+  if (!(val >>= value))
     throw CORBA::PolicyError (CORBA::BAD_POLICY_VALUE);
   }
 
