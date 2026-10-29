@@ -136,8 +136,7 @@ TAO_CEC_ProxyPullSupplier::consumer_non_existent (
 void
 TAO_CEC_ProxyPullSupplier::push (CORBA::Any const &event)
 {
-  if (this->is_connected () == 0)
-  {
+  if (!this->is_connected ())
     return;
   }
 
@@ -152,8 +151,7 @@ TAO_CEC_ProxyPullSupplier::push (CORBA::Any const &event)
 CORBA::Any *
 TAO_CEC_ProxyPullSupplier::pull ()
 {
-  if (this->is_connected () == 0)
-  {
+  if (!this->is_connected ())
     throw CosEventComm::Disconnected ();
   }
 
@@ -173,9 +171,8 @@ TAO_CEC_ProxyPullSupplier::pull ()
 CORBA::Any *
 TAO_CEC_ProxyPullSupplier::try_pull (CORBA::Boolean_out has_event)
 {
-  has_event = 0;
-  if (this->is_connected () == 0)
-  {
+  has_event = false;
+  if (!this->is_connected ())
     throw CosEventComm::Disconnected ();
   }
 
@@ -191,7 +188,7 @@ TAO_CEC_ProxyPullSupplier::try_pull (CORBA::Boolean_out has_event)
     {
       throw CORBA::INTERNAL ();
     }
-  has_event = 1;
+  has_event = true;
   return new CORBA::Any (any);
 }
 
