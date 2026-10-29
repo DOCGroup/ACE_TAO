@@ -27,7 +27,7 @@ class TAO_FTEC_Event_Channel_Impl : public TAO_EC_Event_Channel_Base
                              , public TAO_FTEC_Group_Manager
 {
 public:
-  TAO_FTEC_Event_Channel_Impl(TAO_EC_Event_Channel_Attributes const& attributes);
+  explicit TAO_FTEC_Event_Channel_Impl(TAO_EC_Event_Channel_Attributes const &attributes);
 
   ~TAO_FTEC_Event_Channel_Impl() override;
 
