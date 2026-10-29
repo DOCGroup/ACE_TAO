@@ -35,7 +35,11 @@ namespace TAO
     /**
     * Default constructor.
     */
-    FT_FaultAnalyzer ();
+    FT_FaultAnalyzer () = default;
+
+    /**
+    * Destructor.
+    */
     virtual ~FT_FaultAnalyzer ();
 
   public:

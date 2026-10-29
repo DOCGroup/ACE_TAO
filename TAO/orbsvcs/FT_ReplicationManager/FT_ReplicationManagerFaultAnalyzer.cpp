@@ -365,7 +365,7 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::is_primary_member (
   // those of the primary.  If they match, it was a primary fault.
 
   int result {};
-  object_is_primary = 0;
+  object_is_primary = false;
 
   try
   {
