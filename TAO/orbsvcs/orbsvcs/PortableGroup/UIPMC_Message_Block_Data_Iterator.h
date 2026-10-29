@@ -49,7 +49,7 @@ private:
   {
     INTER_BLOCK,
     INTRA_BLOCK
-  } state_;
+  } state_ {State::INTER_BLOCK};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL
