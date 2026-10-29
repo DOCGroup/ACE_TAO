@@ -35,7 +35,9 @@ public:
   TAO_CEC_TypedConsumerAdmin &operator= (TAO_CEC_TypedConsumerAdmin const &) = delete;
   TAO_CEC_TypedConsumerAdmin &operator= (TAO_CEC_TypedConsumerAdmin &&) = delete;
   // Constructor
-  TAO_CEC_TypedConsumerAdmin (TAO_CEC_TypedEventChannel* typed_event_channel);
+  explicit TAO_CEC_TypedConsumerAdmin (TAO_CEC_TypedEventChannel* typed_event_channel);
+
+  // Destructor
   ~TAO_CEC_TypedConsumerAdmin () override = default;
 
   /// For each elements call <worker->work()>.

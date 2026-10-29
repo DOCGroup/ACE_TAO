@@ -354,7 +354,9 @@ private:
 
 class TAO_Event_Serv_Export TAO_CEC_Operation_Params
 {
-  TAO_CEC_Operation_Params (CORBA::ULong num_params);
+  /// constructor
+  explicit TAO_CEC_Operation_Params (CORBA::ULong num_params);
+  /// destructor
   ~TAO_CEC_Operation_Params ();
 
 public:
