@@ -87,8 +87,11 @@ struct ACE_Export ACE_Sub_Barrier
 class ACE_Export ACE_Barrier
 {
 public:
-  void operator= (const ACE_Barrier &) = delete;
-  ACE_Barrier (const ACE_Barrier &) = delete;
+  ACE_Barrier (ACE_Barrier const &) = delete;
+  ACE_Barrier (ACE_Barrier &&) = delete;
+  ACE_Barrier &operator= (ACE_Barrier const &) = delete;
+  ACE_Barrier &operator= (ACE_Barrier &&) = delete;
+
   /// Initialize the barrier to synchronize @a count threads.
   ACE_Barrier (unsigned int count,
                ACE_TCHAR const *name = nullptr,
