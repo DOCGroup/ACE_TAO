@@ -43,7 +43,7 @@ public:
 
   /// Open the directory @a dir and populate the current list of names with
   /// directory entries that match the @a selector and @a comparator.
-  int open (ACE_TCHAR const *dir,
+  int open (const ACE_TCHAR *dir,
             ACE_SCANDIR_SELECTOR selector = nullptr,
             ACE_SCANDIR_COMPARATOR comparator = nullptr);
 

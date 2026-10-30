@@ -123,10 +123,10 @@ public:
    * words, once the collection reports deadlock, it is out of our
    * hands.
    */
-  int acquire (int notify = 0,
-               void (*sleep_hook)(void *) = nullptr,
-               ACE_Synch_Options &options =
-               ACE_Synch_Options::defaults) override;
+  virtual int acquire (int notify = 0,
+                       void (*sleep_hook)(void *) = nullptr,
+                       ACE_Synch_Options &options =
+                       ACE_Synch_Options::defaults);
 
   /// Acquire the token corresponding to @a token_name.  The other
   /// parameters are passed to <token>::acquire.
@@ -137,10 +137,10 @@ public:
                        ACE_Synch_Options::defaults);
 
   /// Try to acquire all tokens in collection.
-  int tryacquire (void (*sleep_hook)(void *) = nullptr) override;
+  virtual int tryacquire (void (*sleep_hook)(void *) = nullptr);
 
   /// Try to acquire @a token_name.
-  virtual int tryacquire (ACE_TCHAR const *token_name,
+  virtual int tryacquire (const ACE_TCHAR *token_name,
                           void (*sleep_hook)(void *) = nullptr);
 
   /**
