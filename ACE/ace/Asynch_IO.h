@@ -279,8 +279,11 @@ class ACE_Asynch_Read_Stream_Impl;
 class ACE_Export ACE_Asynch_Read_Stream : public ACE_Asynch_Operation
 {
 public:
-  void operator= (const ACE_Asynch_Read_Stream &) = delete;
-  ACE_Asynch_Read_Stream (const ACE_Asynch_Read_Stream &) = delete;
+  ACE_Asynch_Read_Stream (ACE_Asynch_Read_Stream const &) = delete;
+  ACE_Asynch_Read_Stream (ACE_Asynch_Read_Stream &&) = delete;
+  ACE_Asynch_Read_Stream &operator= (ACE_Asynch_Read_Stream const &) = delete;
+  ACE_Asynch_Read_Stream &operator= (ACE_Asynch_Read_Stream &&) = delete;
+
   /// A do nothing constructor.
   ACE_Asynch_Read_Stream ();
   ~ACE_Asynch_Read_Stream () override;
@@ -419,8 +422,11 @@ class ACE_Asynch_Write_Stream_Result_Impl;
 class ACE_Export ACE_Asynch_Write_Stream : public ACE_Asynch_Operation
 {
 public:
-  void operator= (const ACE_Asynch_Write_Stream &) = delete;
-  ACE_Asynch_Write_Stream (const ACE_Asynch_Write_Stream &) = delete;
+  ACE_Asynch_Write_Stream (ACE_Asynch_Write_Stream const &) = delete;
+  ACE_Asynch_Write_Stream (ACE_Asynch_Write_Stream &&) = delete;
+  ACE_Asynch_Write_Stream &operator= (ACE_Asynch_Write_Stream const &) = delete;
+  ACE_Asynch_Write_Stream &operator= (ACE_Asynch_Write_Stream &&) = delete;
+
   /// A do nothing constructor.
   ACE_Asynch_Write_Stream ();
   ~ACE_Asynch_Write_Stream () override;
@@ -572,8 +578,11 @@ class ACE_Asynch_Read_File_Result_Impl;
 class ACE_Export ACE_Asynch_Read_File : public ACE_Asynch_Read_Stream
 {
 public:
-  void operator= (const ACE_Asynch_Read_File &) = delete;
-  ACE_Asynch_Read_File (const ACE_Asynch_Read_File &) = delete;
+  ACE_Asynch_Read_File (ACE_Asynch_Read_File const &) = delete;
+  ACE_Asynch_Read_File (ACE_Asynch_Read_File &&) = delete;
+  ACE_Asynch_Read_File &operator= (ACE_Asynch_Read_File const &) = delete;
+  ACE_Asynch_Read_File &operator= (ACE_Asynch_Read_File &&) = delete;
+
   /// A do nothing constructor.
   ACE_Asynch_Read_File ();
   ~ACE_Asynch_Read_File () override;
@@ -718,8 +727,11 @@ class ACE_Asynch_Write_File_Result_Impl;
 class ACE_Export ACE_Asynch_Write_File : public ACE_Asynch_Write_Stream
 {
 public:
-  void operator= (const ACE_Asynch_Write_File &) = delete;
-  ACE_Asynch_Write_File (const ACE_Asynch_Write_File &) = delete;
+  ACE_Asynch_Write_File (ACE_Asynch_Write_File const &) = delete;
+  ACE_Asynch_Write_File (ACE_Asynch_Write_File &&) = delete;
+  ACE_Asynch_Write_File &operator= (ACE_Asynch_Write_File const &) = delete;
+  ACE_Asynch_Write_File &operator= (ACE_Asynch_Write_File &&) = delete;
+
   /// A do nothing constructor.
   ACE_Asynch_Write_File ();
   ~ACE_Asynch_Write_File () override;
@@ -847,8 +859,11 @@ class ACE_Asynch_Accept_Impl;
 class ACE_Export ACE_Asynch_Accept : public ACE_Asynch_Operation
 {
 public:
-  void operator= (const ACE_Asynch_Accept &) = delete;
-  ACE_Asynch_Accept (const ACE_Asynch_Accept &) = delete;
+  ACE_Asynch_Accept (ACE_Asynch_Accept const &) = delete;
+  ACE_Asynch_Accept (ACE_Asynch_Accept &&) = delete;
+  ACE_Asynch_Accept &operator= (ACE_Asynch_Accept const &) = delete;
+  ACE_Asynch_Accept &operator= (ACE_Asynch_Accept &&) = delete;
+
   /// A do nothing constructor.
   ACE_Asynch_Accept ();
   ~ACE_Asynch_Accept () override;
@@ -978,8 +993,11 @@ class ACE_Asynch_Connect_Impl;
 class ACE_Export ACE_Asynch_Connect : public ACE_Asynch_Operation
 {
 public:
-  void operator= (const ACE_Asynch_Connect &) = delete;
-  ACE_Asynch_Connect (const ACE_Asynch_Connect &) = delete;
+  ACE_Asynch_Connect (ACE_Asynch_Connect const &) = delete;
+  ACE_Asynch_Connect (ACE_Asynch_Connect &&) = delete;
+  ACE_Asynch_Connect &operator= (ACE_Asynch_Connect const &) = delete;
+  ACE_Asynch_Connect &operator= (ACE_Asynch_Connect &&) = delete;
+
   /// A do nothing constructor.
   ACE_Asynch_Connect ();
   ~ACE_Asynch_Connect () override;
@@ -1077,8 +1095,11 @@ class ACE_Asynch_Transmit_File_Impl;
 class ACE_Export ACE_Asynch_Transmit_File : public ACE_Asynch_Operation
 {
 public:
-  void operator= (const ACE_Asynch_Transmit_File &) = delete;
-  ACE_Asynch_Transmit_File (const ACE_Asynch_Transmit_File &) = delete;
+  ACE_Asynch_Transmit_File (ACE_Asynch_Transmit_File const &) = delete;
+  ACE_Asynch_Transmit_File (ACE_Asynch_Transmit_File &&) = delete;
+  ACE_Asynch_Transmit_File &operator= (ACE_Asynch_Transmit_File const &) = delete;
+  ACE_Asynch_Transmit_File &operator= (ACE_Asynch_Transmit_File &&) = delete;
+
   // Forward declarations
   class Header_And_Trailer;
 
@@ -1277,8 +1298,11 @@ class ACE_Addr;
 class ACE_Export ACE_Asynch_Read_Dgram : public ACE_Asynch_Operation
 {
 public:
-  void operator= (const ACE_Asynch_Read_Dgram &) = delete;
-  ACE_Asynch_Read_Dgram (const ACE_Asynch_Read_Dgram &) = delete;
+  ACE_Asynch_Read_Dgram (ACE_Asynch_Read_Dgram const &) = delete;
+  ACE_Asynch_Read_Dgram (ACE_Asynch_Read_Dgram &&) = delete;
+  ACE_Asynch_Read_Dgram &operator= (ACE_Asynch_Read_Dgram const &) = delete;
+  ACE_Asynch_Read_Dgram &operator= (ACE_Asynch_Read_Dgram &&) = delete;
+
   /// A do nothing constructor.
   ACE_Asynch_Read_Dgram ();
   ~ACE_Asynch_Read_Dgram () override;
@@ -1406,8 +1430,11 @@ class ACE_Asynch_Write_Dgram_Result_Impl;
 class ACE_Export ACE_Asynch_Write_Dgram : public ACE_Asynch_Operation
 {
 public:
-  void operator= (const ACE_Asynch_Write_Dgram &) = delete;
-  ACE_Asynch_Write_Dgram (const ACE_Asynch_Write_Dgram &) = delete;
+  ACE_Asynch_Write_Dgram (ACE_Asynch_Write_Dgram const &) = delete;
+  ACE_Asynch_Write_Dgram (ACE_Asynch_Write_Dgram &&) = delete;
+  ACE_Asynch_Write_Dgram &operator= (ACE_Asynch_Write_Dgram const &) = delete;
+  ACE_Asynch_Write_Dgram &operator= (ACE_Asynch_Write_Dgram &&) = delete;
+
   /// A do nothing constructor.
   ACE_Asynch_Write_Dgram ();
   ~ACE_Asynch_Write_Dgram () override;
@@ -1523,8 +1550,11 @@ public:
 class ACE_Export ACE_Handler
 {
 public:
-  ACE_Handler (const ACE_Handler &) = delete;
-  ACE_Handler operator= (const ACE_Handler &) = delete;
+  ACE_Handler (ACE_Handler const &) = delete;
+  ACE_Handler (ACE_Handler &&) = delete;
+  ACE_Handler &operator= (ACE_Handler const &) = delete;
+  ACE_Handler &operator= (ACE_Handler &&) = delete;
+
   /// A do nothing constructor.
   ACE_Handler ();
 
