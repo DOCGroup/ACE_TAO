@@ -50,8 +50,10 @@ namespace CORBA
   class TAO_DynamicInterface_Export ServerRequest
   {
   public:
-    ServerRequest () = delete;
-    ServerRequest (TAO_ServerRequest &orb_server_request);
+    /// Constructor.
+    explicit ServerRequest (TAO_ServerRequest &orb_server_request);
+
+    /// Destructor.
     ~ServerRequest ();
     ServerRequest (ServerRequest const &) = delete;
     ServerRequest &operator= (ServerRequest const &) = delete;
