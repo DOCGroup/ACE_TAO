@@ -409,8 +409,9 @@ TAO::PG_Object_Group_Storable::minimum_populate ()
   this->write (fg.peer ());
 }
 
-int
-TAO::PG_Object_Group_Storable::has_member_at (PortableGroup::Location const &location)
+bool
+TAO::PG_Object_Group_Storable::has_member_at (
+  PortableGroup::Location const &location)
 {
   Object_Group_File_Guard fg (*this, SFG::ACCESSOR);
   return PG_Object_Group::has_member_at (location);
