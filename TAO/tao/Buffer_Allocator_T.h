@@ -33,7 +33,7 @@ namespace TAO
       TAO_Buffer_Allocator () = delete;
       using HANDLER_TYPE = handler_type;
       using ALLOC_TYPE = alloc_type;
-      TAO_Buffer_Allocator (alloc_type *allocator);
+      explicit TAO_Buffer_Allocator (alloc_type *allocator);
 
       handler_type *allocate () override;
       void release (handler_type *ptr) override;
