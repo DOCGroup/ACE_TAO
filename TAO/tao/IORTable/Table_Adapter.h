@@ -25,12 +25,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_IORTable_Export TAO_Table_Adapter : public TAO_Adapter
 {
 public:
-  TAO_Table_Adapter () = delete;
-  TAO_Table_Adapter (TAO_Table_Adapter const &) = delete;
-  TAO_Table_Adapter &operator= (TAO_Table_Adapter const &) = delete;
-  TAO_Table_Adapter (TAO_Table_Adapter &&) = delete;
-  TAO_Table_Adapter &operator= (TAO_Table_Adapter &&) = delete;
-  TAO_Table_Adapter (TAO_ORB_Core &orb_core);
+  /// Constructor
+  explicit TAO_Table_Adapter (TAO_ORB_Core &orb_core);
+
+  /// Destructor
   ~TAO_Table_Adapter () override;
 
   // = The TAO_Adapter methods, please check tao/Adapter.h for the
