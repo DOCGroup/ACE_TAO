@@ -40,6 +40,8 @@ private:
   Implementation impl_;
 };
 
+// ****************************************************************
+
 /// Concrete Proxy collection based on ACE_RB_Tree
 /**
  * The Event Service Framework provides several alternatives for the
