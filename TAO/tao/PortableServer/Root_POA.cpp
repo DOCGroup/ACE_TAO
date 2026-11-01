@@ -1825,8 +1825,8 @@ TAO_Root_POA::set_id (TAO_Root_POA *parent)
     }
 }
 
-int
-TAO_Root_POA::is_poa_generated_id (PortableServer::ObjectId const &id)
+bool
+TAO_Root_POA::is_poa_generated_id (const PortableServer::ObjectId &id)
 {
 #if defined (POA_NAME_IN_POA_GENERATED_ID)
 
@@ -1842,7 +1842,7 @@ TAO_Root_POA::is_poa_generated_id (PortableServer::ObjectId const &id)
 #else /* POA_NAME_IN_POA_GENERATED_ID */
 
   ACE_UNUSED_ARG (id);
-  return 1;
+  return true;
 
 #endif /* POA_NAME_IN_POA_GENERATED_ID */
 }
