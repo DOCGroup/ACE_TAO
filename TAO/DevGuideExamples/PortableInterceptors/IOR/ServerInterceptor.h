@@ -16,6 +16,10 @@ class ServerInterceptor
   ServerInterceptor &operator= (ServerInterceptor const &) = delete;
   ServerInterceptor &operator= (ServerInterceptor &&) = delete;
 
+  explicit ServerInterceptor (IOP::CodecFactory_var);
+
+  ~ServerInterceptor () override = default;
+
   char * name () override;
 
   void destroy () override;

@@ -18,6 +18,10 @@ class ClientInterceptor:
   ClientInterceptor &operator= (ClientInterceptor const &) = delete;
   ClientInterceptor &operator= (ClientInterceptor &&) = delete;
 
+  explicit ClientInterceptor (IOP::CodecFactory_var);
+
+  ~ClientInterceptor () override = default;
+
   char * name () override;
 
   void destroy () override;
