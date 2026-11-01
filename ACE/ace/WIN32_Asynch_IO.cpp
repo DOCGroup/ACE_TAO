@@ -208,6 +208,8 @@ ACE_WIN32_Asynch_Operation::ACE_WIN32_Asynch_Operation (ACE_WIN32_Proactor *win3
 
 ACE_WIN32_Asynch_Operation::~ACE_WIN32_Asynch_Operation () = default;
 
+// ************************************************************
+
 size_t
 ACE_WIN32_Asynch_Read_Stream_Result::bytes_to_read () const
 {
@@ -1459,6 +1461,7 @@ ACE_WIN32_Asynch_Read_File::readv (ACE_Message_Block &message_block,
 #endif /* ACE_WIN32_OVERLAPPED_IO */
 }
 
+
 ACE_WIN32_Asynch_Read_File::~ACE_WIN32_Asynch_Read_File () = default;
 
 int
@@ -1912,6 +1915,7 @@ ACE_WIN32_Asynch_Write_File::writev (ACE_Message_Block &message_block,
 
 #endif /* ACE_HAS_WIN32_OVERLAPPED_IO */
 }
+
 
 ACE_WIN32_Asynch_Write_File::~ACE_WIN32_Asynch_Write_File () = default;
 
@@ -3365,6 +3369,8 @@ ACE_WIN32_Asynch_Read_Dgram_Result::~ACE_WIN32_Asynch_Read_Dgram_Result ()
   delete this->remote_address_;
 }
 
+//***************************************************************************
+
 ACE_WIN32_Asynch_Read_Dgram::~ACE_WIN32_Asynch_Read_Dgram () = default;
 
 ssize_t
@@ -3699,6 +3705,9 @@ ACE_WIN32_Asynch_Write_Dgram_Result::complete (size_t bytes_transferred,
 }
 
 ACE_WIN32_Asynch_Write_Dgram_Result::~ACE_WIN32_Asynch_Write_Dgram_Result () = default;
+
+
+//***********************************************
 
 ACE_WIN32_Asynch_Write_Dgram::~ACE_WIN32_Asynch_Write_Dgram () = default;
 

@@ -1625,6 +1625,8 @@ ACE_Local_Mutex::create_token (ACE_TCHAR const *name)
 
 ACE_Local_Mutex::~ACE_Local_Mutex () = default;
 
+// ************************************************************
+
 ACE_Local_RLock::~ACE_Local_RLock () = default;
 
 ACE_Tokens *
@@ -1654,6 +1656,8 @@ ACE_Local_RLock::clone () const
                   nullptr);
   return temp;
 }
+
+// ************************************************************
 
 ACE_Local_WLock::~ACE_Local_WLock () = default;
 
