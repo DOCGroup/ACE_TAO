@@ -51,12 +51,7 @@ namespace TAO
   class LocateRequest_Invocation_Adapter
   {
   public:
-    LocateRequest_Invocation_Adapter () = delete;
-    LocateRequest_Invocation_Adapter (LocateRequest_Invocation_Adapter const &) = delete;
-    LocateRequest_Invocation_Adapter &operator= (LocateRequest_Invocation_Adapter const &) = delete;
-    LocateRequest_Invocation_Adapter (LocateRequest_Invocation_Adapter &&) = delete;
-    LocateRequest_Invocation_Adapter &operator= (LocateRequest_Invocation_Adapter &&) = delete;
-    LocateRequest_Invocation_Adapter (CORBA::Object_ptr target);
+    explicit LocateRequest_Invocation_Adapter (CORBA::Object_ptr target);
 
     /// Start the invocation on the target
     void invoke ();

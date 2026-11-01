@@ -45,8 +45,10 @@ class TAO_Transport;
 class TAO_Export TAO_Incoming_Message_Queue
 {
 public:
-  TAO_Incoming_Message_Queue () = delete;
-  TAO_Incoming_Message_Queue (TAO_ORB_Core *orb_core);
+  /// Constructor.
+  explicit TAO_Incoming_Message_Queue (TAO_ORB_Core *orb_core);
+
+  /// Destructor.
   ~TAO_Incoming_Message_Queue ();
   TAO_Incoming_Message_Queue (TAO_Incoming_Message_Queue const &) = delete;
   TAO_Incoming_Message_Queue &operator= (TAO_Incoming_Message_Queue const &) = delete;

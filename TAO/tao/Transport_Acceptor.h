@@ -65,7 +65,7 @@ CORBA::ULong const TAO_ORB_TYPE = 0x54414f00U;
 class TAO_Export TAO_Acceptor
 {
 public:
-  TAO_Acceptor (CORBA::ULong tag);
+  explicit TAO_Acceptor (CORBA::ULong tag);
 
   virtual ~TAO_Acceptor ();
 
