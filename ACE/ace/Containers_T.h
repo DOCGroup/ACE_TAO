@@ -129,17 +129,19 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns 1 if the container is empty, 0 otherwise.
+  // = Check boundary conditions.
+
+  /// Returns true if the container is empty.
   /**
    * Performs constant time check to determine if the stack is empty.
    */
-  int is_empty () const;
+  bool is_empty () const;
 
-  /// Returns 1 if the container is full, 0 otherwise.
+  /// Returns true if the container is full.
   /**
    * Performs constant time check to determine if the stack is at capacity.
    */
-  int is_full () const;
+  bool is_full () const;
 
   /// The number of items in the stack.
   /**
@@ -257,17 +259,19 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns 1 if the container is empty, 0 otherwise.
+  // = Check boundary conditions.
+
+  /// Returns true if the container is empty.
   /**
    * Performs constant time check to see if stack is empty.
    */
-  int is_empty () const;
+  bool is_empty () const;
 
-  /// Returns 1 if the container is full, 0 otherwise.
+  /// Returns true if the container is full.
   /**
    * Performs constant time check to see if stack is full.
    */
-  int is_full () const;
+  bool is_full () const;
 
   /// The number of items in the stack.
   /**
@@ -429,20 +433,21 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns 1 if the container is empty, 0 otherwise.
+  // = Check boundary conditions.
+
+  /// Returns true if the container is empty.
   /**
    * Constant time check to see if the stack is empty.
    */
-  int is_empty () const;
+  bool is_empty () const;
 
-  /// Returns 1 if the container is full, 0 otherwise.
+  /// Returns true if the container is full.
   /**
    * Always resturns 0 since the stack is unbounded.
    */
-  int is_full () const;
-  /// @}
-  /// @name Auxiliary methods (not strictly part of the Stack ADT)
-  /// @{
+  bool is_full () const;
+
+  // = Auxiliary methods (not strictly part of the Stack ADT).
 
   ///Linear Insert of an item.
   /**
@@ -857,20 +862,19 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns 1 if the container is empty, 0 otherwise.
+  /// Returns true if the container is empty.
   /**
    * Performs constant time check to determine if the list is empty.
    */
-  int is_empty () const;
+  bool is_empty () const;
 
-  /// The list is unbounded, so this always returns 0.
+  /// The list is unbounded, so this always returns false.
   /**
-   * Since the list is unbounded, the method simply returns 0.
+   * Since the list is unbounded, the method simply returns false.
    */
-  int is_full () const;
-  /// @}
-  /// @name Classic queue operations
-  /// @{
+  bool is_full () const;
+
+  // = Classic queue operations.
 
   /// Adds @a new_item to the tail of the list. Returns the new item
   /// that was inserted.
@@ -1417,20 +1421,19 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns 1 if the container is empty, 0 otherwise.
+  /// Returns true if the container is empty.
   /**
    * Performs constant time check to determine if a set is empty.
    */
-  int is_empty () const;
+  bool is_empty () const;
 
-  /// Returns 1 if the container is full, 0 otherwise.
+  /// Returns true if the container is full.
   /**
    * Performs a constant time check to see if the set is full.
    */
-  int is_full () const;
-  /// @}
-  /// @name Classic unordered set operations
-  /// @{
+  bool is_full () const;
+
+  // = Classic unordered set operations.
 
   ///Linear time insertion of an item unique to the set.
   /**
@@ -1619,22 +1622,21 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns 1 if the container is empty, 0 otherwise.
+  /// Returns true if the container is empty.
   /**
    * A constant time check is performed to determine if the Bounded_Set is
    * empty.
    */
-  int is_empty () const;
+  bool is_empty () const;
 
-  /// Returns 1 if the container is full, 0 otherwise.
+  /// Returns true if the container is full.
   /**
    * Performs a constant time check to determine if the Bounded_Set is at
    * capacity.
    */
-  int is_full () const;
-  /// @}
-  /// @name Classic unordered set operations
-  /// @{
+  bool is_full () const;
+
+  // = Classic unordered set operations.
 
   ///Inserts a new element unique to the set.
   /**
@@ -1822,11 +1824,11 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns 1 if the container is empty, 0 otherwise.
+  /// Returns true if the container is empty.
   /**
    * Constant time check to determine if the set is empty.
    */
-  int is_empty () const;
+  bool is_empty () const;
 
   /// Size of the set.
   /**
