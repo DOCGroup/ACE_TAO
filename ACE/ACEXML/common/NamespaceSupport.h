@@ -192,7 +192,7 @@ public:
   int processName (ACEXML_Char const *qName,
                    ACEXML_Char const *&uri,
                    ACEXML_Char const *&name,
-                   int is_attribute) const;
+                   bool is_attribute) const;
 
   /**
    * Start a new Namespace context.  Prefixes defined in previous
