@@ -236,7 +236,8 @@ public:
   class TAO_PortableServer_Export Active_Hint_Strategy : public Hint_Strategy
   {
   public:
-    Active_Hint_Strategy (CORBA::ULong map_size);
+    explicit Active_Hint_Strategy (CORBA::ULong map_size);
+
     ~Active_Hint_Strategy () override = default;
 
     int find_persistent_poa (poa_name const &system_name, TAO_Root_POA *&poa) override;
