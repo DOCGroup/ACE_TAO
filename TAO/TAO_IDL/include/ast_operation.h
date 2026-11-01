@@ -130,9 +130,10 @@ public:
    */
   int count_arguments_with_direction (int direction_mask);
 
-  /// Check whether an argument or the return value has a native type,
-  /// for which stub code should not be generated.
   virtual bool has_native ();
+  // Any of the arguments or the return value is a <native> type.
+  // This is important because in that case no code should be
+  // generated for the stubs.
 
   void dump (ACE_OSTREAM_TYPE &o) override;
 
@@ -168,8 +169,8 @@ protected:
   /// Whether any arguments are IN or INOUT.
   bool has_in_arguments_ {};
 
-  /// Whether an argument or the return value has a native type.
   bool has_native_ {};
+  // Is any argument of type native.
 
   // Operations.
 
