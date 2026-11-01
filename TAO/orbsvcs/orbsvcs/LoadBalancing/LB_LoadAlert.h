@@ -53,7 +53,7 @@ public:
    * Protected destructor to enforce correct memory management via
    * reference counting.
    */
-  ~TAO_LB_LoadAlert () override;
+  ~TAO_LB_LoadAlert () override = default;
 
 private:
   /// Has this LoadAlert servant been alerted of a high load condition
