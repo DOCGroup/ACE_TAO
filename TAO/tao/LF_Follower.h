@@ -37,12 +37,10 @@ class TAO_Export TAO_LF_Follower
   : public ACE_Intrusive_List_Node<TAO_LF_Follower>
 {
 public:
-  TAO_LF_Follower () = delete;
-  TAO_LF_Follower (TAO_LF_Follower const &) = delete;
-  TAO_LF_Follower &operator= (TAO_LF_Follower const &) = delete;
-  TAO_LF_Follower (TAO_LF_Follower &&) = delete;
-  TAO_LF_Follower &operator= (TAO_LF_Follower &&) = delete;
-  TAO_LF_Follower (TAO_Leader_Follower &leader_follower);
+  /// Constructor
+  explicit TAO_LF_Follower (TAO_Leader_Follower &leader_follower);
+
+  /// Destructor
   ~TAO_LF_Follower ();
 
   /// Access the leader follower that owns this follower

@@ -286,12 +286,7 @@ private:
   : public ACE_Intrusive_List_Node<Deferred_Event>
   {
   public:
-    Deferred_Event (Deferred_Event const &) = delete;
-    Deferred_Event &operator= (Deferred_Event const &) = delete;
-    Deferred_Event (Deferred_Event &&) = delete;
-    Deferred_Event &operator= (Deferred_Event &&) = delete;
-    Deferred_Event () = delete;
-    Deferred_Event (ACE_Event_Handler* h);
+    explicit Deferred_Event (ACE_Event_Handler* h);
 
     ACE_Event_Handler* handler () const;
   private:
@@ -306,12 +301,10 @@ private:
 class TAO_Export TAO_LF_Client_Thread_Helper
 {
 public:
-  TAO_LF_Client_Thread_Helper () = delete;
-  TAO_LF_Client_Thread_Helper (TAO_LF_Client_Thread_Helper const &) = delete;
-  TAO_LF_Client_Thread_Helper &operator= (TAO_LF_Client_Thread_Helper const &) = delete;
-  TAO_LF_Client_Thread_Helper (TAO_LF_Client_Thread_Helper &&) = delete;
-  TAO_LF_Client_Thread_Helper &operator= (TAO_LF_Client_Thread_Helper &&) = delete;
-  TAO_LF_Client_Thread_Helper (TAO_Leader_Follower &leader_follower);
+  /// Constructor
+  explicit TAO_LF_Client_Thread_Helper (TAO_Leader_Follower &leader_follower);
+
+  /// Destructor
   ~TAO_LF_Client_Thread_Helper ();
 
 private:
@@ -322,12 +315,10 @@ private:
 class TAO_Export TAO_LF_Client_Leader_Thread_Helper
 {
 public:
-  TAO_LF_Client_Leader_Thread_Helper () = delete;
-  TAO_LF_Client_Leader_Thread_Helper (TAO_LF_Client_Leader_Thread_Helper const &) = delete;
-  TAO_LF_Client_Leader_Thread_Helper &operator= (TAO_LF_Client_Leader_Thread_Helper const &) = delete;
-  TAO_LF_Client_Leader_Thread_Helper (TAO_LF_Client_Leader_Thread_Helper &&) = delete;
-  TAO_LF_Client_Leader_Thread_Helper &operator= (TAO_LF_Client_Leader_Thread_Helper &&) = delete;
-  TAO_LF_Client_Leader_Thread_Helper (TAO_Leader_Follower &leader_follower);
+  /// Constructor
+  explicit TAO_LF_Client_Leader_Thread_Helper (TAO_Leader_Follower &leader_follower);
+
+  /// Destructor
   ~TAO_LF_Client_Leader_Thread_Helper ();
 
 private:
