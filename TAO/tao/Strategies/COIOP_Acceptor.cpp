@@ -151,8 +151,8 @@ TAO_COIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
   return 0;
 }
 
-int
-TAO_COIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
+bool
+TAO_COIOP_Acceptor::is_collocated (const TAO_Endpoint *endpoint)
 {
   TAO_COIOP_Endpoint const *endp =
     dynamic_cast<TAO_COIOP_Endpoint const *> (endpoint);

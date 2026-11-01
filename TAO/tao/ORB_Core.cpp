@@ -2259,8 +2259,8 @@ TAO_ORB_Core::is_collocation_enabled (TAO_ORB_Core *orb_core,
   return true;
 }
 
-int
-TAO_ORB_Core::is_collocated (TAO_MProfile const& mprofile)
+bool
+TAO_ORB_Core::is_collocated (const TAO_MProfile& mprofile)
 {
   // @@ Lots of issues arise when dealing with collocation.  What about
   //    forwarding or what if this is a multi-profile IOR where the order is

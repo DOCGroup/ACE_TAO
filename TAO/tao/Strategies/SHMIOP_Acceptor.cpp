@@ -143,22 +143,18 @@ TAO_SHMIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
     }
 }
 
-int
-TAO_SHMIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
+bool
+TAO_SHMIOP_Acceptor::is_collocated (const TAO_Endpoint *endpoint)
 {
   TAO_SHMIOP_Endpoint const *endp =
     dynamic_cast <TAO_SHMIOP_Endpoint const *> (endpoint);
 
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
-  {
-    return 0;
-  }
+    return false;
 
   if (endp->port () != this->address_.get_port_number ())
-  {
-    return 0;
-  }
+    return false;
 
   return this->address_.same_host (endp->object_addr ());
 }

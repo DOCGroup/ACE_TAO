@@ -219,17 +219,15 @@ TAO_DIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
   return 0;
 }
 
-int
-TAO_DIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
+bool
+TAO_DIOP_Acceptor::is_collocated (const TAO_Endpoint *endpoint)
 {
   TAO_DIOP_Endpoint const *endp =
     dynamic_cast<TAO_DIOP_Endpoint const *> (endpoint);
 
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
-    {
-      return 0;
-    }
+    return false;
 
   for (CORBA::ULong i = 0; i < this->endpoint_count_; ++i)
     {
@@ -240,11 +238,11 @@ TAO_DIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
       // https://github.com/DOCGroup/bugzilla/issues/1220
       //
       if (endp->port () == this->addrs_[i].get_port_number ()
-          && std::strcmp (endp->host (), this->hosts_[i]) == 0)
-        return 1;  // Collocated
+          && ACE_OS::strcmp (endp->host (), this->hosts_[i]) == 0)
+        return true;  // Collocated
     }
 
-  return 0;  // Not collocated
+  return false;  // Not collocated
 }
 
 int

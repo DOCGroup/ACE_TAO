@@ -159,24 +159,20 @@ TAO_UIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
     }
 }
 
-int
-TAO_UIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
+bool
+TAO_UIOP_Acceptor::is_collocated (const TAO_Endpoint *endpoint)
 {
   TAO_UIOP_Endpoint const *endp =
     dynamic_cast<TAO_UIOP_Endpoint const *> (endpoint);
 
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
-    {
-      return 0;
-    }
+    return false;
 
   // For UNIX Files this is relatively cheap.
   ACE_UNIX_Addr address;
   if (this->base_acceptor_.acceptor ().get_local_addr (address) == -1)
-    {
-      return 0;
-    }
+    return false;
 
   return endp->object_addr () == address;
 }
