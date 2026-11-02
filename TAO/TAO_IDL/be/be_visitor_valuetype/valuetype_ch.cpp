@@ -61,9 +61,9 @@ be_visitor_valuetype_ch::visit_valuetype (be_valuetype *node)
   *os << be_idt_nl << ": " << be_idt;
 
   long i;  // loop index
-  be_valuetype *inherited {};
-  long const n_inherits = node->n_inherits ();
-  bool inherits_eventtype {};
+  be_valuetype *inherited = nullptr;
+  long n_inherits = node->n_inherits ();
+  bool inherits_eventtype = false;
 
   if (n_inherits > 0)
     {

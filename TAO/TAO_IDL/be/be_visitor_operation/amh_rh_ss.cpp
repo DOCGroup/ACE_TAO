@@ -104,7 +104,7 @@ be_visitor_amh_rh_operation_ss::visit_operation (be_operation *node)
                         -1);
     }
 
-  bool is_an_exception_reply {};
+  bool is_an_exception_reply = false;
 
   // Find out if the operation is one of the *_excep() operations, the
   // conditions are:
