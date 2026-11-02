@@ -741,14 +741,11 @@ TAO_OutStream::print (AST_Expression *expr)
 
 void TAO_OutStream::insert_comment (char const *file, int line)
 {
+  *this << be_nl;
   if (be_global->gen_source_info ())
     {
-      *this << be_nl << "// TAO_IDL - Generated from" << be_nl
+      *this << "// TAO_IDL - Generated from" << be_nl
             << "// " << file << ':' << static_cast<ACE_CDR::ULong> (line);
-      *this << be_nl_2;
     }
-  else
-    {
-      *this << be_nl;
-    }
+  *this << be_nl_2;
 }
