@@ -113,9 +113,9 @@ TAO_CEC_Dispatching_Task::invoke (TAO_CEC_ProxyPushSupplier *proxy,
 }
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
-TAO_CEC_Dispatch_Command::~TAO_CEC_Dispatch_Command ()
-{
-}
+// ****************************************************************
+
+// ****************************************************************
 
 int
 TAO_CEC_Shutdown_Task_Command::execute ()

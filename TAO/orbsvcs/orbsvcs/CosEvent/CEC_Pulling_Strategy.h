@@ -33,7 +33,7 @@ class TAO_Event_Serv_Export TAO_CEC_Pulling_Strategy
 {
 public:
   /// destructor...
-  virtual ~TAO_CEC_Pulling_Strategy ();
+  virtual ~TAO_CEC_Pulling_Strategy () = default;
 
   /// Initialize all the data structures, activate any internal threads,
   /// etc.
