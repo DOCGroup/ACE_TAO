@@ -55,9 +55,12 @@ namespace TAO
 
       using CONNECT_CREATION_STRATEGY = TAO_Connect_Creation_Strategy<Connection_Handler>;
 
-      /// @name Initialization and termination
-      /// @{
-      Connector (ACE::HTBP::Environment *ht_env);
+      /// Initialization and termination methods.
+      /// Constructor.
+      /// {@
+      explicit Connector (ACE::HTBP::Environment *ht_env);
+
+      /// Destructor.
       ~Connector () override;
       Connector (Connector const&) = delete;
       Connector (Connector&&) = delete;
