@@ -271,6 +271,7 @@ TAO_Import_Attributes_i (TAO_Lockable &locker)
 {
 }
 
+
 TAO_Import_Attributes_i::~TAO_Import_Attributes_i () = default;
 
 CORBA::ULong
