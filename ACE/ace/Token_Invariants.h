@@ -51,7 +51,7 @@ public:
   ACE_Mutex_Invariants (ACE_Mutex_Invariants const &rhs) = default;
 
   /// Copy.
-  ACE_Mutex_Invariants &operator= (ACE_Mutex_Invariants const &rhs) = default;
+  ACE_Mutex_Invariants &operator= (const ACE_Mutex_Invariants &rhs) = default;
 
   /// Dump the state of the class.
   void dump () const;
@@ -93,7 +93,7 @@ public:
   ACE_RWLock_Invariants (ACE_RWLock_Invariants const &rhs) = default;
 
   /// Copy.
-  ACE_RWLock_Invariants &operator= (ACE_RWLock_Invariants const &rhs) = default;
+  ACE_RWLock_Invariants &operator= (const ACE_RWLock_Invariants &rhs) = default;
 
   /// Dump the state of the class.
   void dump () const;
