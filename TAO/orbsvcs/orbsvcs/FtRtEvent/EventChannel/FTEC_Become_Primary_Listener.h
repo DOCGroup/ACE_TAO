@@ -16,6 +16,10 @@ class TAO_FTRTEC_Export TAO_FTEC_Become_Primary_Listener
 {
 public:
   virtual ~TAO_FTEC_Become_Primary_Listener();
+  TAO_FTEC_Become_Primary_Listener (TAO_FTEC_Become_Primary_Listener const &) = delete;
+  TAO_FTEC_Become_Primary_Listener (TAO_FTEC_Become_Primary_Listener &&) = delete;
+  TAO_FTEC_Become_Primary_Listener & operator= (TAO_FTEC_Become_Primary_Listener const &) = delete;
+  TAO_FTEC_Become_Primary_Listener & operator= (TAO_FTEC_Become_Primary_Listener &&) = delete;
   virtual void become_primary () = 0;
 };
 
