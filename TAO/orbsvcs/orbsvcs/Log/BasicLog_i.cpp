@@ -14,10 +14,7 @@ TAO_BasicLog_i::TAO_BasicLog_i (CORBA::ORB_ptr orb,
 {
 }
 
-TAO_BasicLog_i::~TAO_BasicLog_i ()
-{
-  // No-Op.
-}
+TAO_BasicLog_i::~TAO_BasicLog_i () = default;
 
 DsLogAdmin::Log_ptr
 TAO_BasicLog_i::copy (DsLogAdmin::LogId_out id)
