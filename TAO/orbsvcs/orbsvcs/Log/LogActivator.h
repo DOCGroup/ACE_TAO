@@ -38,7 +38,9 @@ public:
   TAO_LogActivator &operator= (TAO_LogActivator const &) = delete;
   TAO_LogActivator &operator= (TAO_LogActivator &&) = delete;
   ///
-  TAO_LogActivator (TAO_LogMgr_i & logmgr_i);
+  explicit TAO_LogActivator (TAO_LogMgr_i & logmgr_i);
+
+  /// @brief Destructor
   ///
   ~TAO_LogActivator () override;
 

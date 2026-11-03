@@ -47,11 +47,8 @@ class TAO_Notify_LogConsumer :
   public virtual POA_CosNotifyComm::PushConsumer
 {
 public:
-  TAO_Notify_LogConsumer (TAO_Notify_LogConsumer const &) = delete;
-  TAO_Notify_LogConsumer (TAO_Notify_LogConsumer &&) = delete;
-  TAO_Notify_LogConsumer & operator= (TAO_Notify_LogConsumer const &) = delete;
-  TAO_Notify_LogConsumer & operator= (TAO_Notify_LogConsumer &&) = delete;
-  TAO_Notify_LogConsumer (TAO_NotifyLog_i * log);
+  /// Constructor.
+  explicit TAO_Notify_LogConsumer (TAO_NotifyLog_i * log);
 
   /// Connect to NotifyLog.
   void connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin);
