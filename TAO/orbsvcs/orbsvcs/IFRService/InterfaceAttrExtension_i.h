@@ -26,6 +26,7 @@ class TAO_IFRService_Export TAO_InterfaceAttrExtension_i
   : public virtual TAO_IRObject_i
 {
 public:
+  /// Constructor
   explicit TAO_InterfaceAttrExtension_i (TAO_Repository_i *repo);
 
   ~TAO_InterfaceAttrExtension_i () override;

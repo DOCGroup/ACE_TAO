@@ -28,6 +28,7 @@ class TAO_IFRService_Export TAO_ExtAttributeDef_i
   : public virtual TAO_AttributeDef_i
 {
 public:
+  /// Constructor
   explicit TAO_ExtAttributeDef_i (TAO_Repository_i *repo);
 
   ~TAO_ExtAttributeDef_i () override;

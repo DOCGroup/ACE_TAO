@@ -28,6 +28,7 @@ class TAO_IFRService_Export TAO_ValueBoxDef_i : public virtual TAO_TypedefDef_i
 {
 public:
 public:
+  /// Constructor
   explicit TAO_ValueBoxDef_i (TAO_Repository_i *repo);
 
   ~TAO_ValueBoxDef_i () override;

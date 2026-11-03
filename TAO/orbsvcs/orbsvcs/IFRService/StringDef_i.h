@@ -32,6 +32,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_IFRService_Export TAO_StringDef_i : public virtual TAO_IDLType_i
 {
 public:
+  /// Constructor.
   explicit TAO_StringDef_i (TAO_Repository_i *repoy);
 
   ~TAO_StringDef_i () override;

@@ -30,6 +30,7 @@ class TAO_IFRService_Export TAO_TypedefDef_i : public virtual TAO_Contained_i,
                                                public virtual TAO_IDLType_i
 {
 public:
+  /// Constructor
   explicit TAO_TypedefDef_i (TAO_Repository_i *repo);
 
   ~TAO_TypedefDef_i () override;

@@ -31,6 +31,7 @@ class TAO_IFRService_Export TAO_EventPortDef_i
   : public virtual TAO_Contained_i
 {
 public:
+  //// Constructor
   explicit TAO_EventPortDef_i (TAO_Repository_i *repo);
 
   ~TAO_EventPortDef_i () override;

@@ -35,6 +35,7 @@ class TAO_Repository_i;
 class TAO_IFRService_Export TAO_IDLType_i : public virtual TAO_IRObject_i
 {
 public:
+  /// Constructor.
   explicit TAO_IDLType_i (TAO_Repository_i *repo);
 
   ~TAO_IDLType_i () override;

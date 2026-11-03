@@ -27,6 +27,7 @@ class TAO_IFRService_Export TAO_StructDef_i : public virtual TAO_TypedefDef_i,
                                               public virtual TAO_Container_i
 {
 public:
+  /// Constructor
   explicit TAO_StructDef_i (TAO_Repository_i *repo);
 
   ~TAO_StructDef_i () override;
