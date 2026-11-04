@@ -21,7 +21,6 @@ Client_Task::Client_Task (ACE_TCHAR const *ior,
     , input_ (ior)
     , simple_test_input_ (simple_test_ior)
     , corb_ (CORBA::ORB::_duplicate (corb))
-    , error_count_ (0)
 {
 }
 
