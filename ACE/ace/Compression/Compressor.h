@@ -113,6 +113,11 @@ private:
 
   ACE_UINT64          compressed_bytes_ {};
   ACE_UINT64          uncompressed_bytes_ {};
+
+  ACE_Compressor (ACE_Compressor const &) = delete;
+  ACE_Compressor (ACE_Compressor &&) = delete;
+  ACE_Compressor &operator= (ACE_Compressor const &) = delete;
+  ACE_Compressor &operator= (ACE_Compressor &&) = delete;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL
