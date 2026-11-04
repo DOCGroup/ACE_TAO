@@ -144,7 +144,7 @@ protected:
   bool separate_dispatching_orb_ {};
 
   /// True if updates are enabled (default).
-  CORBA::Boolean updates_;
+  CORBA::Boolean updates_ {true};
 
   /// The Update period for updates.
   ACE_Time_Value update_period_ {};
@@ -165,10 +165,12 @@ protected:
   CosNotification::QoSProperties pc_qos_;
 
   /// The default consumer admin filter operator.
-  CosNotifyChannelAdmin::InterFilterGroupOperator defaultConsumerAdminFilterOp_;
+  CosNotifyChannelAdmin::InterFilterGroupOperator defaultConsumerAdminFilterOp_
+    {CosNotifyChannelAdmin::OR_OP};
 
   /// The default supplier admin filter operator.
-  CosNotifyChannelAdmin::InterFilterGroupOperator defaultSupplierAdminFilterOp_;
+  CosNotifyChannelAdmin::InterFilterGroupOperator defaultSupplierAdminFilterOp_
+    {CosNotifyChannelAdmin::OR_OP};
 };
 
 /**
