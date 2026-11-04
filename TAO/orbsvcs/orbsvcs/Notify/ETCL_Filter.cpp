@@ -85,10 +85,9 @@ TAO_Notify_Constraint_Expr::release ()
 }
 
 TAO_Notify_ETCL_Filter::TAO_Notify_ETCL_Filter (PortableServer::POA_ptr poa,
-                                                char const *constraint_grammar,
-                                                TAO_Notify_Object::ID const& id)
-  :constraint_expr_ids_ (0),
-   poa_ (PortableServer::POA::_duplicate (poa)),
+                                                const char *constraint_grammar,
+                                                const TAO_Notify_Object::ID& id)
+  : poa_ (PortableServer::POA::_duplicate (poa)),
    id_ (id),
    grammar_ (constraint_grammar)
 {
