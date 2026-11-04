@@ -131,7 +131,7 @@ private:
   struct Tuple
   {
     /// Pointer to the object that is registered.
-    void const *this_ {};
+    const void *this_ {};
 
     /// Smart pointer to the ACE_Dumpable object associated with this_.
     /// This uses an ACE_Dumpable_Ptr, instead of a bare pointer, to
@@ -141,9 +141,7 @@ private:
     /// subobject corresponding to the base class is destroyed (hence
     /// on destruction of the subobject its handle won't exist anymore
     /// and we'll have to check for that).
-    ACE_Dumpable_Ptr const dumper_ {};
-
-    Tuple () : this_ (0), dumper_(0) {}
+    const ACE_Dumpable_Ptr dumper_ {};
   };
 
   /// Singleton instance of this class.
