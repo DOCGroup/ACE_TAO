@@ -65,7 +65,7 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
   /// Pointer to the argument.
-  CHAR_TYPE const * arg_ {};
+  const CHAR_TYPE * arg_ {};
 
   /// The argument need to be quoted while adding to the vector.
   bool quote_arg_ {};
