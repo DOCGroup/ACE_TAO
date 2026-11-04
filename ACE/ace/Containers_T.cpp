@@ -148,15 +148,11 @@ ACE_Unbounded_Stack<T>::dump () const
 
 template<class T>
 ACE_Unbounded_Stack<T>::ACE_Unbounded_Stack (ACE_Allocator *alloc)
-  : head_ (0),
-    cur_size_ (0),
-    allocator_ (alloc)
+  : allocator_ (alloc)
 {
   //  ACE_TRACE ("ACE_Unbounded_Stack<T>::ACE_Unbounded_Stack");
   if (this->allocator_ == nullptr)
-    {
-      this->allocator_ = ACE_Allocator::instance ();
-    }
+    this->allocator_ = ACE_Allocator::instance ();
 
   ACE_NEW_MALLOC (this->head_,
                   (ACE_Node<T> *) this->allocator_->malloc (sizeof (ACE_Node<T>)),
@@ -206,15 +202,11 @@ ACE_Unbounded_Stack<T>::copy_all_nodes (ACE_Unbounded_Stack<T> const &s)
 }
 
 template<class T>
-ACE_Unbounded_Stack<T>::ACE_Unbounded_Stack (ACE_Unbounded_Stack<T> const &s)
-  : head_ (0),
-    cur_size_ (0),
-    allocator_ (s.allocator_)
+ACE_Unbounded_Stack<T>::ACE_Unbounded_Stack (const ACE_Unbounded_Stack<T> &s)
+  : allocator_ (s.allocator_)
 {
   if (this->allocator_ == nullptr)
-    {
-      this->allocator_ = ACE_Allocator::instance ();
-    }
+    this->allocator_ = ACE_Allocator::instance ();
 
   ACE_NEW_MALLOC (this->head_,
                   (ACE_Node<T> *) this->allocator_->malloc (sizeof (ACE_Node<T>)),
@@ -945,8 +937,6 @@ ACE_Fixed_Set<T, ACE_SIZE>::operator= (ACE_Fixed_Set<T, ACE_SIZE> const &fs)
 
 template <class T, size_t ACE_SIZE>
 ACE_Fixed_Set<T, ACE_SIZE>::ACE_Fixed_Set ()
-  : cur_size_ (0),
-    max_size_ (ACE_SIZE)
 {
   ACE_TRACE ("ACE_Fixed_Set<T, ACE_SIZE>::ACE_Fixed_Set");
   for (size_t i = 0; i < this->max_size_; i++)
@@ -1235,8 +1225,7 @@ ACE_Bounded_Set<T>::~ACE_Bounded_Set ()
 
 template <class T>
 ACE_Bounded_Set<T>::ACE_Bounded_Set ()
-  : cur_size_ (0),
-    max_size_ (static_cast<size_t> (ACE_Bounded_Set<T>::DEFAULT_SIZE))
+  : max_size_ (static_cast<size_t> (ACE_Bounded_Set<T>::DEFAULT_SIZE))
 {
   ACE_TRACE ("ACE_Bounded_Set<T>::ACE_Bounded_Set");
 
@@ -1255,9 +1244,8 @@ ACE_Bounded_Set<T>::size () const
 }
 
 template <class T>
-ACE_Bounded_Set<T>::ACE_Bounded_Set (ACE_Bounded_Set<T> const &bs)
-  : cur_size_ (bs.cur_size_),
-    max_size_ (bs.max_size_)
+ACE_Bounded_Set<T>::ACE_Bounded_Set (const ACE_Bounded_Set<T> &bs)
+  : max_size_ (bs.max_size_)
 {
   ACE_TRACE ("ACE_Bounded_Set<T>::ACE_Bounded_Set");
 
@@ -1296,8 +1284,7 @@ ACE_Bounded_Set<T>::operator= (ACE_Bounded_Set<T> const &bs)
 
 template <class T>
 ACE_Bounded_Set<T>::ACE_Bounded_Set (size_t size)
-  : cur_size_ (0),
-    max_size_ (size)
+  : max_size_ (size)
 {
   ACE_TRACE ("ACE_Bounded_Set<T>::ACE_Bounded_Set");
   ACE_NEW (this->search_structure_,
