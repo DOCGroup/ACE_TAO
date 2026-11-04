@@ -56,7 +56,12 @@ public:
 
 
   /// to shutup g++.
-  virtual ~ACE_QoS_Session () {};
+  virtual ~ACE_QoS_Session () = default;
+
+  ACE_QoS_Session (ACE_QoS_Session const &) = delete;
+  ACE_QoS_Session &operator= (ACE_QoS_Session const &) = delete;
+  ACE_QoS_Session (ACE_QoS_Session &&) = delete;
+  ACE_QoS_Session &operator= (ACE_QoS_Session &&) = delete;
 
   /// Open a QoS session [dest IP, dest port, Protocol ID].
   virtual int open (ACE_INET_Addr dest_addr,
@@ -149,7 +154,7 @@ protected:
   ACE_INET_Addr dest_addr_ {};
 
   /// Source address for this session.
-  ACE_INET_Addr* src_addr_;
+  ACE_INET_Addr *src_addr_ {};
 
   /// Is this a TCP or a UDP session.
   ACE_Protocol_ID protocol_id_ {};
@@ -158,9 +163,9 @@ protected:
   ACE_QoS qos_ {};
 
   /// Specifies if this is a sending/receiving/both session.
-  ACE_End_Point_Type flags_;
+  ACE_End_Point_Type flags_ {ACE_QOS_SENDER};
 
-  RSVP_Event_Type rsvp_event_type_;
+  RSVP_Event_Type rsvp_event_type_ {RSVP_PATH_EVENT};
   //Has the last rsvp event that occurred
 };
 
