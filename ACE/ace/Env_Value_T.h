@@ -65,7 +65,7 @@ public:
 private:
   void fetch_value ();
 
-  ACE_TCHAR const *varname_ {};
+  const ACE_TCHAR *varname_ {};
   T value_ {};
 };
 
