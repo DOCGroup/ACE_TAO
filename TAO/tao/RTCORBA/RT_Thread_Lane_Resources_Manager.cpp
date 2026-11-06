@@ -16,11 +16,13 @@ TAO_RT_Thread_Lane_Resources_Manager::TAO_RT_Thread_Lane_Resources_Manager (TAO_
   : TAO_Thread_Lane_Resources_Manager (orb_core)
 {
   // Create the default resources.
-  ACE_NEW (this->default_lane_resources_,
+  TAO_Thread_Lane_Resources *default_lane_resources {};
+  ACE_NEW (default_lane_resources,
            TAO_Thread_Lane_Resources (orb_core));
 
   // Create the thread-pool manager.
-  ACE_NEW (this->tp_manager_,
+  TAO_Thread_Pool_Manager *tp_manager {};
+  ACE_NEW (tp_manager,
            TAO_Thread_Pool_Manager (orb_core));
 }
 

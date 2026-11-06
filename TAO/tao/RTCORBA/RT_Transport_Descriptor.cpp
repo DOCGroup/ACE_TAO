@@ -40,7 +40,7 @@ TAO_RT_Transport_Descriptor::duplicate ()
     return nullptr;
   }
 
-  TAO_RT_Transport_Descriptor *new_descriptor = nullptr;
+  TAO_RT_Transport_Descriptor *new_descriptor {};
 
   ACE_NEW_RETURN (new_descriptor,
                   TAO_RT_Transport_Descriptor (endpoint, 1),

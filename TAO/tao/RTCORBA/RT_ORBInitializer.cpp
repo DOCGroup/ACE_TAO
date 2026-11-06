@@ -159,11 +159,6 @@ TAO_RT_ORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr info)
   // Set the Priority_Mapping_Manager
   TAO_Network_Priority_Mapping_Manager * network_manager {};
 
-  // @@ There is a potential memory leak here.  If the new() below
-  //    throws an exception, the memory for the network priority
-  //    mapping allocated above will be leaked.  Use an auto_ptr<> or
-  //    the appropriate memory management tool.
-
   ACE_NEW_THROW_EX (network_manager,
                     TAO_Network_Priority_Mapping_Manager (npm),
                     CORBA::NO_MEMORY (

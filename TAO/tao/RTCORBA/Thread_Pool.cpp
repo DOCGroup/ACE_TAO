@@ -441,7 +441,7 @@ TAO_Thread_Lane::create_threads_i (TAO_Thread_Pool_Threads &thread_pool,
   int force_active = 1;
 
   // Default parameters.
-  int const default_grp_id = -1;
+  int default_grp_id = -1;
   ACE_Task_Base *default_task {};
   ACE_hthread_t *default_thread_handles {};
   void **default_stack {};
