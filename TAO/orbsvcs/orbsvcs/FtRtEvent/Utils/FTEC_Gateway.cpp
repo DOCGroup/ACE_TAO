@@ -180,7 +180,7 @@ FTEC_Gateway::activate(PortableServer::POA_ptr root_poa)
   PortableServer::POAManager_var mgr;
 
   if (impl_->local_orb) {
-    int argc {};
+    int argc = 0;
     char** argv {};
     impl_->orb = CORBA::ORB_init(argc, argv, "FTEC_GatewayORB");
 
