@@ -455,7 +455,7 @@ namespace TAO
     Cache_ExtId key (prop);
     HASH_MAP_ENTRY *entry {};
     busy_count = 0;
-    int cache_status {};
+    int cache_status = 0;
     HASH_MAP_ENTRY *found_entry {};
 
     // loop until we find a usable transport, or until we've checked
