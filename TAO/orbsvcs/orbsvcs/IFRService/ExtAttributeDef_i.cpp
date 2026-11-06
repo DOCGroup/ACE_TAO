@@ -29,7 +29,7 @@ TAO_ExtAttributeDef_i::get_exceptions ()
 CORBA::ExcDescriptionSeq *
 TAO_ExtAttributeDef_i::get_exceptions_i ()
 {
-  CORBA::ExcDescriptionSeq *retval {};
+  CORBA::ExcDescriptionSeq *retval = {};
   ACE_NEW_RETURN (retval,
                   CORBA::ExcDescriptionSeq,
                   0);
@@ -71,7 +71,7 @@ TAO_ExtAttributeDef_i::set_exceptions ()
 CORBA::ExcDescriptionSeq *
 TAO_ExtAttributeDef_i::set_exceptions_i ()
 {
-  CORBA::ExcDescriptionSeq *retval {};
+  CORBA::ExcDescriptionSeq *retval = {};
   ACE_NEW_RETURN (retval,
                   CORBA::ExcDescriptionSeq,
                   0);
@@ -113,7 +113,7 @@ TAO_ExtAttributeDef_i::describe_attribute ()
 CORBA::ExtAttributeDescription *
 TAO_ExtAttributeDef_i::describe_attribute_i ()
 {
-  CORBA::ExtAttributeDescription *retval {};
+  CORBA::ExtAttributeDescription *retval = {};
   ACE_NEW_RETURN (retval,
                   CORBA::ExtAttributeDescription,
                   0);
@@ -172,6 +172,7 @@ TAO_ExtAttributeDef_i::fill_exceptions (CORBA::ExcDescriptionSeq &exceptions,
                                              "count",
                                              count);
   exceptions.length (count);
+  char *stringified = {};
   ACE_TString holder;
   ACE_Configuration_Section_Key except_key;
 
@@ -225,7 +226,7 @@ TAO_ExtAttributeDef_i::exceptions (char const *sub_section,
   this->repo_->config ()->set_integer_value (new_key,
                                              "count",
                                              count);
-  char *stringified {};
+  char *stringified = {};
   ACE_TString path;
 
   for (CORBA::ULong i {}; i < count; ++i)

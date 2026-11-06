@@ -454,7 +454,7 @@ CORBA::ContainedSeq *
 TAO_Container_i::contents_i (CORBA::DefinitionKind limit_type,
                              CORBA::Boolean exclude_inherited)
 {
-  CORBA::ContainedSeq *contents {};
+  CORBA::ContainedSeq *contents = {};
   ACE_NEW_THROW_EX (contents,
                     CORBA::ContainedSeq,
                     CORBA::NO_MEMORY ());
@@ -706,7 +706,7 @@ TAO_Container_i::describe_contents_i (CORBA::DefinitionKind limit_type,
   ACE_Configuration_Section_Key contained_key;
   PortableServer::ObjectId_var oid;
   CORBA::String_var tmp;
-  TAO_Contained_i *impl {};
+  TAO_Contained_i *impl = {};
 
   for (CORBA::ULong i {}; i < ret_len; ++i)
     {
@@ -818,7 +818,7 @@ TAO_Container_i::create_constant_i (char const *id,
                                             type_path);
 
   // Store the value.
-  ACE_Message_Block *mb {};
+  ACE_Message_Block *mb = {};
   TAO::Any_Impl *impl = value.impl ();
 
   if (impl->encoded ())
@@ -921,6 +921,8 @@ TAO_Container_i::create_struct_i (char const *id,
   this->repo_->config ()->set_integer_value (refs_key,
                                              "count",
                                              count);
+  char *member_path = {};
+
   // Create a section for each member. We just store the
   // member name and the path to its database entry.
   for (CORBA::ULong i {}; i < count; ++i)
@@ -1028,7 +1030,7 @@ TAO_Container_i::create_union_i (char const *id,
   this->repo_->config ()->set_integer_value (refs_key,
                                              "count",
                                              count);
-  char *member_path {};
+  char *member_path = {};
 
   // Create a section for each member. We store the member
   // name, its label value, and the path to its database entry.
@@ -1253,6 +1255,8 @@ TAO_Container_i::create_interface_i (char const *id,
                                             "inherited",
                                             1,
                                             inherited_key);
+      char *inherited_path = {};
+
       // Store the path to each base interface.
       for (CORBA::ULong i {}; i < length; ++i)
         {
@@ -1447,7 +1451,7 @@ TAO_Container_i::create_exception_i (char const *id,
   this->repo_->config ()->set_integer_value (refs_key,
                                              "count",
                                              count);
-  char *member_path {};
+  char *member_path = {};
 
   // Create a section for each member. We just store the
   // member name and the path to its database entry.
@@ -1572,7 +1576,7 @@ TAO_Container_i::create_abstract_interface_i (
                                             "inherited",
                                             1,
                                             inherited_key);
-      char *inherited_path {};
+      char *inherited_path = {};
 
       // Store the path to each base interface.
       for (CORBA::ULong i {}; i < length; ++i)
@@ -1645,7 +1649,7 @@ TAO_Container_i::create_local_interface_i (
                                             "inherited",
                                             1,
                                             inherited_key);
-      char *inherited_path {};
+      char *inherited_path = {};
 
       // Store the path to each base interface.
       for (CORBA::ULong i {}; i < length; ++i)
@@ -1738,6 +1742,8 @@ TAO_Container_i::create_ext_value_i (
   if (length > 0)
     {
       ACE_Configuration_Section_Key initializers_key, initializer_key;
+      char *stringified = {};
+
       this->repo_->config ()->open_section (new_key,
                                             "initializers",
                                             0,
@@ -2392,7 +2398,8 @@ TAO_Container_i::create_value_common (
                                                  length);
 
       ACE_TString base_id;
-      char *stringified {};
+      char const *base_path = {};
+      char *stringified = {};
 
       for (CORBA::ULong i {}; i < length; ++i)
         {
@@ -2440,6 +2447,7 @@ TAO_Container_i::create_value_common (
                                                  "count",
                                                  length);
       ACE_TString supported_id;
+      char const *supported_path = {};
       CORBA::ULong kind = 0;
       bool concrete_seen = false;
       CORBA::DefinitionKind def_kind;

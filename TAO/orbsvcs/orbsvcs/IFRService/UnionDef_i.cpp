@@ -231,7 +231,7 @@ TAO_UnionDef_i::members_i ()
 
   CORBA::ULong size = static_cast<CORBA::ULong> (key_queue.size ());
 
-  CORBA::UnionMemberSeq *members {};
+  CORBA::UnionMemberSeq *members = {};
   ACE_NEW_THROW_EX (members,
                     CORBA::UnionMemberSeq (size),
                     CORBA::NO_MEMORY ());
@@ -242,7 +242,7 @@ TAO_UnionDef_i::members_i ()
   ACE_TString name, path;
   ACE_Configuration_Section_Key next_key, entry_key;
   CORBA::Object_var obj;
-  TAO_IDLType_i *impl {};
+  TAO_IDLType_i *impl = {};
 
   // Store to replace below.
   ACE_Configuration_Section_Key key_holder = this->section_key_;
@@ -317,6 +317,8 @@ TAO_UnionDef_i::members_i (CORBA::UnionMemberSeq const &members)
   this->repo_->config ()->set_integer_value (refs_key,
                                              "count",
                                              count);
+  char *member_path = {};
+
   // Create a section for each member. We store the member
   // name, its label value, and the path to its database entry.
   for (CORBA::ULong i {}; i < count; ++i)
@@ -404,7 +406,7 @@ TAO_UnionDef_i::fetch_label (ACE_Configuration_Section_Key const member_key,
       TAO_OutputCDR cdr;
       cdr.write_ulong (static_cast<CORBA::ULong> (value));
       TAO_InputCDR in_cdr (cdr);
-      TAO::Unknown_IDL_Type *impl {};
+      TAO::Unknown_IDL_Type *impl = {};
       ACE_NEW (impl,
                TAO::Unknown_IDL_Type (tc.in (),
                                       in_cdr));
