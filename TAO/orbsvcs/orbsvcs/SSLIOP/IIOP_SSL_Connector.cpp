@@ -35,7 +35,7 @@ TAO::IIOP_SSL_Connector::open (TAO_ORB_Core *orb_core)
   }
 
   // Our connect creation strategy
-  CONNECT_CREATION_STRATEGY *connect_creation_strategy {};
+  CONNECT_CREATION_STRATEGY *connect_creation_strategy = {};
 
   ACE_NEW_RETURN (connect_creation_strategy,
                   CONNECT_CREATION_STRATEGY (orb_core->thr_mgr (),
@@ -43,7 +43,7 @@ TAO::IIOP_SSL_Connector::open (TAO_ORB_Core *orb_core)
                   -1);
 
   // Our activation strategy
-  CONNECT_CONCURRENCY_STRATEGY *concurrency_strategy {};
+  CONNECT_CONCURRENCY_STRATEGY *concurrency_strategy = {};
 
   ACE_NEW_RETURN (concurrency_strategy,
                   CONNECT_CONCURRENCY_STRATEGY (orb_core),
@@ -144,7 +144,7 @@ TAO::IIOP_SSL_Connector::make_connection (
     }
 
 
-  IIOP_SSL_Connection_Handler *svc_handler {};
+  IIOP_SSL_Connection_Handler *svc_handler = {};
 
   // Connect.
   int result =
