@@ -247,7 +247,7 @@ TAO_GIOP_Message_Base::dump_consolidated_msg (TAO_OutputCDR &stream)
   // Check whether the output cdr stream is build up of multiple
   // messageblocks. If so, consolidate them to one block that can be
   // dumped
-  ACE_Message_Block* consolidated_block = nullptr;
+  ACE_Message_Block* consolidated_block {};
   char *buf = const_cast <char*> (stream.buffer ());
   size_t const total_len = stream.total_length ();
   if (stream.begin()->cont () != nullptr)
@@ -1578,7 +1578,7 @@ TAO_GIOP_Message_Base::dump_msg (char const *label,
     // request/reply id.
     CORBA::ULong tmp {};
     CORBA::ULong *id = std::addressof(tmp);
-    char *tmp_id = nullptr;
+    char *tmp_id {};
 
     if (ptr[TAO_GIOP_MESSAGE_TYPE_OFFSET] == GIOP::Request ||
         ptr[TAO_GIOP_MESSAGE_TYPE_OFFSET] == GIOP::Reply ||
