@@ -443,7 +443,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
 
   while (arg_shifter.is_anything_left ())
     {
-      ACE_TCHAR const *current_arg {};
+      const ACE_TCHAR *current_arg {};
 
       ////////////////////////////////////////////////////////////////
       // begin with the 'parameterless' flags                       //
@@ -3767,7 +3767,7 @@ TAO_ORB_Core_instance ()
 
           try
             {
-              int argc {};
+              int argc = 0;
               ACE_TCHAR **const argv {};
               CORBA::ORB_var orb =
                 CORBA::ORB_init (argc, argv);
