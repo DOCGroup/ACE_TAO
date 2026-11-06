@@ -254,8 +254,7 @@ CORBA::Any*
 TAO_Property_Evaluator::property_value (int index)
 {
   CORBA::Any* prop_val {};
-  CORBA::Boolean in_cache =
-    this->dp_cache_ != nullptr && this->dp_cache_[index] != nullptr;
+  bool const in_cache = this->dp_cache_[index] != nullptr;
 
   int dynamic = this->is_dynamic_property (index);
 
@@ -396,7 +395,7 @@ is_dynamic_property(char const *property_name)
 CORBA::Any*
 TAO_Property_Evaluator_By_Name::property_value (char const *property_name)
 {
-  int index {};
+  int index = 0;
   CORBA::Any* prop_value {};
   CORBA::String_var prop_name (property_name);
 
@@ -431,7 +430,7 @@ TAO_Property_Evaluator_By_Name::property_type (char const *property_name)
 CosTrading::Property const*
 TAO_Property_Evaluator_By_Name::get_property (char const* property_name)
 {
-  int index {};
+  int index = 0;
   CosTrading::Property* property {};
   CORBA::String_var prop_name (property_name);
 
@@ -1252,7 +1251,7 @@ TAO_Offer_Modifier::affect_change (CosTrading::PropertySeq const& modifies)
   for (i = 0; i < original_length; i++)
     {
       CosTrading::Property* prop_value {};
-      char const *name = this->offer_->properties[i].name;
+      const char* name = this->offer_->properties[i].name;
       CORBA::String_var prop_name (name);
       if (this->props_.unbind (prop_name, prop_value) == 0)
       {
@@ -1263,7 +1262,7 @@ TAO_Offer_Modifier::affect_change (CosTrading::PropertySeq const& modifies)
   for (i = 0; i < merge_length; i++)
     {
       CosTrading::Property* prop_value {};
-      char const *name = modifies[i].name;
+      const char* name = modifies[i].name;
       CORBA::String_var prop_name (name);
       if (this->props_.unbind (prop_name, prop_value) == 0)
       {

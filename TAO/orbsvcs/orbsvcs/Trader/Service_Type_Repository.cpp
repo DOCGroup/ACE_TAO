@@ -340,7 +340,7 @@ TAO_Service_Type_Repository::unmask_type (char const *name)
 
   // Make sure the type exists.
   CORBA::String_var type_name (name);
-  Service_Type_Map::ENTRY* type_entry {};
+      Service_Type_Map::ENTRY* type_entry {};
   if (this->type_map_.find (type_name,
                             type_entry) != -1)
   {
@@ -380,11 +380,8 @@ fully_describe_type_i (CosTradingRepos::ServiceTypeRepository::TypeStruct const 
        iterator.done () == 0;
        iterator.advance ())
     {
-      char** next_type_name = nullptr;
       Service_Type_Map::ENTRY* type_entry {};
-
-      iterator.next (next_type_name);
-      CORBA::String_var hash_key (const_cast<const char *> (*next_type_name));
+      CORBA::String_var hash_key (next_type_name.c_str ());
       this->type_map_.find (hash_key,
                             type_entry);
 
@@ -411,11 +408,8 @@ fully_describe_type_i (CosTradingRepos::ServiceTypeRepository::TypeStruct const 
        iterator.done () == 0;
        iterator.advance ())
     {
-      char** next_type_name = nullptr;
       Service_Type_Map::ENTRY* type_entry {};
-
-      iterator.next (next_type_name);
-      CORBA::String_var hash_key (const_cast<const char *> (*next_type_name));
+      CORBA::String_var hash_key (next_type_name.c_str ());
       this->type_map_.find (hash_key,
                             type_entry);
 

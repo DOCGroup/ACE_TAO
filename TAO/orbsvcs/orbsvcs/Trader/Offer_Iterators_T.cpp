@@ -53,7 +53,8 @@ next_n (CORBA::ULong n,
     (n <  this->offer_ids_.size ()) ? n :
        static_cast<CORBA::ULong> (this->offer_ids_.size ());
 
-  ACE_NEW_THROW_EX (offers,
+  CosTrading::OfferSeq* raw_offer_sequence {};
+  ACE_NEW_THROW_EX (raw_offer_sequence,
                     CosTrading::OfferSeq,
                     CORBA::NO_MEMORY ());
 
