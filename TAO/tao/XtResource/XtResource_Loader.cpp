@@ -8,7 +8,7 @@ namespace TAO
 {
   XtResource_Loader::XtResource_Loader (XtAppContext context)
   {
-    XtResource_Factory *tmp = nullptr;
+    XtResource_Factory *tmp {};
 
     ACE_NEW (tmp,
              XtResource_Factory (context));
