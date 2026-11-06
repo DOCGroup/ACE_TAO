@@ -125,7 +125,7 @@ TAO::PG_Object_Group * TAO::PG_Group_Factory::create_group (
     throw PortableGroup::ObjectNotCreated();
   }
 
-  TAO::PG_Object_Group * objectGroup = nullptr;
+  TAO::PG_Object_Group * object_group {};
 
   if (this->use_persistence_)
     {
@@ -340,8 +340,11 @@ TAO::PG_Group_Factory::set_object_group_storable_factory (
   TAO::Storable_Factory * factory)
 {
   this->use_persistence_ = true;
-  this->storable_factory_  = factory;
-  ACE_NEW_THROW_EX (this->list_store_,
+  this->list_store_.reset ();
+  if (this->storable_factory_.get () != factory)
+    this->storable_factory_.reset (factory);
+  PG_Group_List_Store *list_store {};
+  ACE_NEW_THROW_EX (list_store,
                     TAO::PG_Group_List_Store (*this->storable_factory_),
                     CORBA::NO_MEMORY ());
 }
@@ -382,7 +385,6 @@ TAO::PG_Group_Factory::get_group_map ()
           for (PG_Group_List_Store::Group_Id_Const_Iterator it = groups_added.begin ();
               it != groups_added.end (); ++it)
             {
-              PortableGroup::ObjectGroupId group_id = *it;
               TAO::PG_Object_Group * objectGroup {};
               objectGroup = this->restore_persistent_group (
                 group_id,
@@ -402,7 +404,6 @@ TAO::PG_Group_Factory::get_group_map ()
           for (PG_Group_List_Store::Group_Id_Const_Iterator it = groups_removed.begin ();
                it != groups_removed.end (); ++it)
             {
-              PortableGroup::ObjectGroupId group_id = *it;
               PG_Object_Group * group {};
               int result = (this->get_group_map ().unbind (group_id, group) == 0);
               if (result)

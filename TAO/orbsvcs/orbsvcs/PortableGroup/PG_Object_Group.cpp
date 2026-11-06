@@ -339,7 +339,7 @@ TAO::PG_Object_Group::set_primary_member (
                     guard,
                     this->internals_,
                     0);
-  int result = 1;
+  int result { 1 };
   MemberInfo * info {};
   if (this->members_.find (the_location, info) == 0)
     {

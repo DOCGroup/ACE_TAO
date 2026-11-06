@@ -39,7 +39,7 @@ TAO_UIPMC_Connection_Handler::TAO_UIPMC_Connection_Handler (TAO_ORB_Core *orb_co
     dscp_codepoint_ (IPDSFIELD_DSCP_DEFAULT << 2),
     send_hi_water_mark_ (0u)
 {
-  TAO_UIPMC_Transport* specific_transport {};
+  TAO_UIPMC_Transport *specific_transport {};
   ACE_NEW(specific_transport,
           TAO_UIPMC_Transport (this, orb_core));
 

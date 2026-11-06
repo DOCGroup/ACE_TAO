@@ -8,11 +8,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_PG_Object_Adapter_Factory::TAO_PG_Object_Adapter_Factory ()
 {
-}
-
-TAO_Adapter*
-TAO_PG_Object_Adapter_Factory::create (TAO_ORB_Core *orb_core)
-{
   TAO_Object_Adapter *object_adapter {};
   ACE_NEW_RETURN (object_adapter,
                   TAO_Object_Adapter (orb_core->server_factory ()->

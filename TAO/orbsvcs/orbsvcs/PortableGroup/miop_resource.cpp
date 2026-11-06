@@ -337,7 +337,8 @@ TAO_MIOP_Resource_Factory::fragments_cleanup_strategy () const
             bound = TAO_DEFAULT_MIOP_FRAGMENTS_CLEANUP_DELAY;
           }
 
-          ACE_NEW_RETURN (this->fragments_cleanup_strategy_,
+          TAO_PG::Time_Bound_Fragments_Cleanup_Strategy *strategy {};
+          ACE_NEW_RETURN (strategy,
                           TAO_PG::Time_Bound_Fragments_Cleanup_Strategy (
                             bound),
                           0);
@@ -351,7 +352,8 @@ TAO_MIOP_Resource_Factory::fragments_cleanup_strategy () const
             bound = TAO_DEFAULT_MIOP_FRAGMENTS_CLEANUP_NUMBER;
           }
 
-          ACE_NEW_RETURN (this->fragments_cleanup_strategy_,
+          TAO_PG::Number_Bound_Fragments_Cleanup_Strategy *strategy {};
+          ACE_NEW_RETURN (strategy,
                           TAO_PG::Number_Bound_Fragments_Cleanup_Strategy (
                             bound),
                           0);
@@ -365,7 +367,8 @@ TAO_MIOP_Resource_Factory::fragments_cleanup_strategy () const
             bound = TAO_DEFAULT_MIOP_FRAGMENTS_CLEANUP_MEMORY;
           }
 
-          ACE_NEW_RETURN (this->fragments_cleanup_strategy_,
+          TAO_PG::Memory_Bound_Fragments_Cleanup_Strategy *strategy {};
+          ACE_NEW_RETURN (strategy,
                           TAO_PG::Memory_Bound_Fragments_Cleanup_Strategy (
                             bound),
                           0);
