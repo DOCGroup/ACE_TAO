@@ -79,12 +79,12 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
       // service and under what name...
       ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("n:o:p:xrtdb"));
       int opt;
-      ACE_TCHAR const *service_name = ACE_TEXT ("CosEventService");
+      ACE_TCHAR const *service_name = ACE_TEXT("CosEventService");
       ACE_TCHAR const *ior_file {};
       ACE_TCHAR const *pid_file {};
-      this->bind_to_naming_service_ = 1;
-      int use_rebind = 0;
-      int disconnect_callbacks = 0;
+      this->bind_to_naming_service_ = true;
+      bool use_rebind = false;
+      bool disconnect_callbacks = false;
 
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
       // Flag to create a typed event channel
