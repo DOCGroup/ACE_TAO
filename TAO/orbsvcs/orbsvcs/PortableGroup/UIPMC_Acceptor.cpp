@@ -199,7 +199,8 @@ TAO_UIPMC_Acceptor::open (
                   ACE_INET_Addr[this->endpoint_count_],
                   -1);
 
-  ACE_NEW_RETURN (this->hosts_,
+  char **hosts {};
+  ACE_NEW_RETURN (hosts,
                   char *[this->endpoint_count_],
                   -1);
 
