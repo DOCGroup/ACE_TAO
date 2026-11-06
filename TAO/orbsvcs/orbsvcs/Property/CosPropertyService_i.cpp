@@ -102,8 +102,8 @@ TAO_PropertySetFactory::create_constrained_propertyset (
   CosPropertyService::PropertyTypes const &allowed_property_types,
   CosPropertyService::Properties const &allowed_properties)
 {
-  TAO_PropertySet *new_set = nullptr;
-  CosPropertyService::PropertySet_ptr propset_ptr {};
+  TAO_PropertySet *new_set {};
+  CosPropertyService::PropertySet_ptr propset_ptr = nullptr;
 
   try
     {
@@ -147,8 +147,8 @@ CosPropertyService::PropertySet_ptr
 TAO_PropertySetFactory::create_initial_propertyset (
   CosPropertyService::Properties const &initial_properties)
 {
-  TAO_PropertySet *new_set = nullptr;
-  CosPropertyService::PropertySet_ptr propset_ptr {};
+  TAO_PropertySet *new_set {};
+  CosPropertyService::PropertySet_ptr propset_ptr = nullptr;
 
   try
     {
@@ -224,8 +224,8 @@ TAO_PropertySetDefFactory::create_constrained_propertysetdef (
   CosPropertyService::PropertyTypes const &allowed_property_types,
   CosPropertyService::PropertyDefs const &allowed_property_defs)
 {
-  TAO_PropertySetDef *new_set = nullptr;
-  CosPropertyService::PropertySetDef_ptr propsetdef_ptr {};
+  TAO_PropertySetDef *new_set {};
+  CosPropertyService::PropertySetDef_ptr propsetdef_ptr = nullptr;
 
   try
     {
@@ -269,8 +269,8 @@ CosPropertyService::PropertySetDef_ptr
 TAO_PropertySetDefFactory::create_initial_propertysetdef (
   CosPropertyService::PropertyDefs const &initial_property_defs)
 {
-  TAO_PropertySetDef *new_set = nullptr;
-  CosPropertyService::PropertySetDef_ptr propsetdef_ptr {};
+  TAO_PropertySetDef *new_set {};
+  CosPropertyService::PropertySetDef_ptr propsetdef_ptr = nullptr;
 
   try
     {
