@@ -29,7 +29,7 @@ namespace TAO_Notify
   Topology_Saver*
   XML_Topology_Factory::create_saver ()
   {
-    XML_Saver *saver {};
+    XML_Saver *saver = {};
 
     ACE_NEW_RETURN (saver, XML_Saver (this->timestamp_), nullptr);
 
@@ -45,8 +45,9 @@ namespace TAO_Notify
   Topology_Loader*
   XML_Topology_Factory::create_loader()
   {
-    XML_Loader *loader {};
-    ACE_NEW_NORETURN(loader, XML_Loader);
+    XML_Loader *loader = {};
+    ACE_NEW_RETURN (loader, XML_Loader, nullptr);
+    std::unique_ptr<XML_Loader> loader_guard (loader);
 
     if (! loader->open(this->load_base_path_))
     {

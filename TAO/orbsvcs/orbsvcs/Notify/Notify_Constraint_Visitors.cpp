@@ -250,7 +250,7 @@ TAO_Notify_Constraint_Visitor::visit_union_pos (ETCL_Union_Pos *union_pos)
                 TAO_OutputCDR cdr;
                 cdr.write_ulong ((CORBA::ULong) disc_val);
                 TAO_InputCDR in_cdr (cdr);
-                TAO::Unknown_IDL_Type *unk {};
+                TAO::Unknown_IDL_Type *unk = {};
                 ACE_NEW_RETURN (unk,
                                 TAO::Unknown_IDL_Type (disc_tc.in (),
                                 in_cdr),
@@ -288,8 +288,8 @@ TAO_Notify_Constraint_Visitor::visit_union_pos (ETCL_Union_Pos *union_pos)
             char const *name = static_cast<char const *> (disc_val);
             CORBA::ULong count = tc->member_count ();
 
-            const char *member_name = nullptr;
-            CORBA::ULong i {};
+            const char *member_name = {};
+            CORBA::ULong i = 0;
 
             for (i = 0; i < count; ++i)
               {
@@ -444,7 +444,7 @@ TAO_Notify_Constraint_Visitor::visit_component_assoc (ETCL_Component_Assoc *asso
   }
 
   ETCL_Constraint *comp = assoc->component ();
-  CORBA::Any *any_ptr {};
+  CORBA::Any *any_ptr = {};
 
   if (comp == nullptr)
     {
@@ -634,7 +634,7 @@ TAO_Notify_Constraint_Visitor::visit_component (ETCL_Component *component)
   ACE_CString component_name (identifier->value (),
                               0,
                               false);
-  CORBA::Any *any_ptr {};
+  CORBA::Any *any_ptr = {};
   int result =
     this->implicit_ids_.find (component_name, this->implicit_id_);
 
@@ -791,8 +791,8 @@ TAO_Notify_Constraint_Visitor::visit_exist (ETCL_Exist *exist)
 
   if (component->accept (this) == 0)
     {
-      char const *value {};
-      CORBA::Boolean result {};
+      const char *value = {};
+      CORBA::Boolean result = false;
 
       // For the two cases below, we don't want the item at the top of
       // the queue, because it's the result of a hash table
@@ -1365,7 +1365,7 @@ TAO_Notify_Constraint_Visitor::union_does_contain (CORBA::Any const *any, TAO_ET
 CORBA::Boolean
 TAO_Notify_Constraint_Visitor::any_does_contain (CORBA::Any const *any, TAO_ETCL_Literal_Constraint &item)
 {
-  CORBA::Any const *result {};
+  const CORBA::Any *result = {};
   *any >>= result;
 
   TAO_ETCL_Literal_Constraint element (const_cast<CORBA::Any *>(result));

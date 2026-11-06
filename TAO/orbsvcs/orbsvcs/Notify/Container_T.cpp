@@ -68,7 +68,9 @@ TAO_Notify_Container_T<TYPE>::init ()
   TAO_Notify_Factory* factory = TAO_Notify_PROPERTIES::instance ()->factory ();
 
   // Init variables
-  factory->create (this->collection_);
+  COLLECTION *collection = {};
+  factory->create (collection);
+  this->collection_.reset (collection);
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

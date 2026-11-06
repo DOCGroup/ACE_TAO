@@ -24,8 +24,10 @@ Persistent_Storage_Block::Persistent_Storage_Block(size_t const block_number,
   , callback_(nullptr)
   , allocator_owns_(true)
 {
-  ACE_NEW(this->data_, unsigned char[this->block_size_]);
-  ACE_OS::memset(this->data_, 0, this->block_size_);
+  unsigned char *data = {};
+  ACE_NEW (data, unsigned char[this->block_size_]);
+  this->data_.reset (data);
+  std::memset (this->data_.get (), 0, this->block_size_);
 }
 
 Persistent_Storage_Block::Persistent_Storage_Block(
@@ -37,14 +39,36 @@ Persistent_Storage_Block::Persistent_Storage_Block(
   , callback_(psb.callback_)
   , allocator_owns_(psb.allocator_owns_)
 {
-  ACE_NEW(this->data_, unsigned char[this->block_size_]);
-  ACE_OS::memcpy(this->data_, psb.data(), this->block_size_);
+  if (psb.data () != nullptr)
+    {
+      unsigned char *data = {};
+      ACE_NEW (data, unsigned char[this->block_size_]);
+      this->data_.reset (data);
+      std::memcpy (this->data_.get (), psb.data (), this->block_size_);
+    }
 }
 
 Persistent_Storage_Block::~Persistent_Storage_Block()
 {
-  delete [] this->data_;
-  this->data_ = nullptr;
+  if (this != &psb)
+    {
+      unsigned char *data = {};
+      if (psb.data () != nullptr)
+        {
+          data = new unsigned char[psb.block_size_];
+          std::memcpy (data, psb.data (), psb.block_size_);
+        }
+
+      this->data_.reset (data);
+      this->block_number_ = psb.block_number_;
+      this->no_write_ = psb.no_write_;
+      this->sync_ = psb.sync_;
+      this->block_size_ = psb.block_size_;
+      this->callback_ = psb.callback_;
+      this->allocator_owns_ = psb.allocator_owns_;
+    }
+
+  return *this;
 }
 
 void
@@ -153,8 +177,8 @@ Persistent_File_Allocator::shutdown()
 Persistent_Storage_Block*
 Persistent_File_Allocator::allocate()
 {
-  Persistent_Storage_Block* result {};
-  size_t block_number {};
+  Persistent_Storage_Block* result = {};
+  size_t block_number = 0;
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, 0);
   if (!this->allocate_block(block_number))
   {
@@ -173,7 +197,7 @@ Persistent_File_Allocator::allocate()
 Persistent_Storage_Block*
 Persistent_File_Allocator::allocate_at(size_t block_number)
 {
-  Persistent_Storage_Block* result {};
+  Persistent_Storage_Block* result = {};
   this->used(block_number);
   if (DEBUG_LEVEL > 0) ORBSVCS_DEBUG ((LM_DEBUG,
     ACE_TEXT ("(%P|%t) Persistent_File_Allocator::allocate at : %B\n"),
@@ -189,7 +213,7 @@ Persistent_File_Allocator::allocate_at(size_t block_number)
 Persistent_Storage_Block*
 Persistent_File_Allocator::allocate_nowrite()
 {
-  Persistent_Storage_Block* result {};
+  Persistent_Storage_Block* result = {};
   ACE_NEW_RETURN (result,
                   Persistent_Storage_Block (static_cast<size_t> (~0), 0),
                   nullptr);
@@ -344,7 +368,7 @@ Persistent_File_Allocator::run()
   while (do_more_work)
   {
     do_more_work = false;
-    Persistent_Storage_Block * blk {};
+    Persistent_Storage_Block * blk = {};
     {
       ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->queue_lock_);
       while (this->block_queue_.is_empty() && !terminate_thread_)
@@ -367,7 +391,7 @@ Persistent_File_Allocator::run()
         pstore_.write(blk->block_number(), blk->data(), blk->get_sync());
       }
       {
-        Persistent_Storage_Block * blk2 {};
+        Persistent_Storage_Block * blk2 = {};
         ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->queue_lock_);
         this->block_queue_.dequeue_head (blk2);
         // if this triggers, someone pushed onto the head of the queue

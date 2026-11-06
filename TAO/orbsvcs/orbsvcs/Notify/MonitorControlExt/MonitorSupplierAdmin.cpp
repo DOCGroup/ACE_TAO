@@ -63,7 +63,7 @@ void
 TAO_MonitorSupplierAdmin::register_stats_controls (TAO_MonitorEventChannel* mec, ACE_CString const &base)
 {
   this->control_name_ = base;
-  SupplierAdminControl* control {};
+  SupplierAdminControl* control = {};
   ACE_NEW_THROW_EX (control,
                     SupplierAdminControl (mec,
                                           this->control_name_.c_str (),

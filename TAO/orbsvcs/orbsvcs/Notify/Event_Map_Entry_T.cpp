@@ -27,7 +27,9 @@ TAO_Notify_Event_Map_Entry_T<PROXY>::init ()
 {
   TAO_Notify_Factory* factory = TAO_Notify_PROPERTIES::instance ()->factory ();
 
-  factory->create (collection_);
+  COLLECTION *collection = {};
+  factory->create (collection);
+  this->collection_.reset (collection);
 }
 
 template <class PROXY> void
