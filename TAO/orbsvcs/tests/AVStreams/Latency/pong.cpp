@@ -126,7 +126,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TAO_AV_CORE::instance ()->init (orb.in (),
                                       poa.in ());
 
-      Reactive_Strategy *reactive_strategy = nullptr;
+      Reactive_Strategy *reactive_strategy {};
       ACE_NEW_RETURN (reactive_strategy,
                       Reactive_Strategy,
                       1);

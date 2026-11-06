@@ -110,7 +110,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                       poa.in ());
 
       // Register the video mmdevice object with the ORB
-      Reactive_Strategy *reactive_strategy = nullptr;
+      Reactive_Strategy *reactive_strategy {};
       ACE_NEW_RETURN (reactive_strategy,
                       Reactive_Strategy,
                       1);
