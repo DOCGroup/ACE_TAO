@@ -175,8 +175,8 @@ TAO_EC_Gateway_IIOP_Factory::create_consumerec_control (TAO_EC_Gateway_IIOP* gat
     }
   else if (this->consumer_ec_control_ == 1)
     {
-      int argc {};
-      ACE_TCHAR **argv {};
+      int argc = 0;
+      ACE_TCHAR **argv = {};
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv, this->orbid_.c_str ());
       ACE_Time_Value const rate (0, this->consumer_ec_control_period_);
@@ -184,8 +184,8 @@ TAO_EC_Gateway_IIOP_Factory::create_consumerec_control (TAO_EC_Gateway_IIOP* gat
     }
   else if (this->consumer_ec_control_ == 2)
     {
-      int argc {};
-      ACE_TCHAR **argv {};
+      int argc = 0;
+      ACE_TCHAR **argv = {};
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv, this->orbid_.c_str ());
       ACE_Time_Value const rate (0, this->consumer_ec_control_period_);

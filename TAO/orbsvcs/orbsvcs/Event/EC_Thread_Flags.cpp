@@ -58,9 +58,12 @@ TAO_EC_Thread_Flags::parse_symbols (char const *syms)
   if (s == nullptr)
     return;
 
-  char const* SEPARATORS = " |"; // this should probably be at class level
-  char* ptr {};
-  char* tok = ACE_OS::strtok_r (s, SEPARATORS, &ptr);
+  constexpr size_t num_flags = sizeof(supported_flags_)/sizeof(Supported_Flag);
+  std::string s (syms);
+
+  char const * const SEPARATORS = " |"; // this should probably be at class level
+  char* ptr = {};
+  char* tok = ACE_OS::strtok_r (s.data (), SEPARATORS, &ptr);
   while (tok != nullptr)
     {
       // This would allow for easy accomodation of flags that

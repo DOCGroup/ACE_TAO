@@ -105,8 +105,8 @@ TAO_EC_Basic_ObserverStrategy::create_observer_list (
   ACE_GUARD_THROW_EX (ACE_Lock, ace_mon, *this->lock_,
                  RtecEventChannelAdmin::EventChannel::SYNCHRONIZATION_ERROR());
 
-  int const size = static_cast<int> (this->observers_.current_size ());
-  RtecEventChannelAdmin::Observer_var *tmp {};
+  int size = static_cast<int> (this->observers_.current_size ());
+  RtecEventChannelAdmin::Observer_var *tmp = {};
   ACE_NEW_RETURN (tmp,
                   RtecEventChannelAdmin::Observer_var[size],
                   0);
@@ -153,7 +153,7 @@ TAO_EC_Basic_ObserverStrategy::supplier_qos_update (
   RtecEventChannelAdmin::SupplierQOS s_qos;
   this->fill_qos (s_qos);
 
-  RtecEventChannelAdmin::Observer_var *tmp {};
+  RtecEventChannelAdmin::Observer_var *tmp = {};
   int size = this->create_observer_list (tmp);
   std::unique_ptr<RtecEventChannelAdmin::Observer_var[]> copy (tmp);
 
@@ -197,7 +197,7 @@ TAO_EC_Basic_ObserverStrategy::consumer_qos_update (
   RtecEventChannelAdmin::ConsumerQOS c_qos;
   this->fill_qos (c_qos);
 
-  RtecEventChannelAdmin::Observer_var *tmp {};
+  RtecEventChannelAdmin::Observer_var *tmp = {};
   int size = this->create_observer_list (tmp);
   std::unique_ptr<RtecEventChannelAdmin::Observer_var[]> copy (tmp);
 

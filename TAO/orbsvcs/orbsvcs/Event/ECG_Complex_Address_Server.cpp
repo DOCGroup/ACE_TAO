@@ -29,8 +29,8 @@ TAO_ECG_Complex_Address_Server::init (char const *arg)
   while (*data != '\0')
     {
       // Extract lookup value (it is followed by '@').
-      char const * location {};
-      location = ACE_OS::strchr (data, '@');
+      char const *location = {};
+      location = std::strchr (data, '@');
       if (!location)
         {
           ORBSVCS_ERROR_RETURN ((LM_ERROR,
@@ -90,8 +90,8 @@ TAO_ECG_Complex_Address_Server::add_entry (char const *key, char const *mcast_ad
     }
 
   // Convert strings to values.
-  char * endptr {};
-  CORBA::Long const header_value = ACE_OS::strtol (key, &endptr, 0);
+  char * endptr = {};
+  CORBA::Long header_value = ACE_OS::strtol (key, &endptr, 0);
   if (*endptr != '\0')
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR, "Unable to initialize: invalid "
@@ -132,7 +132,7 @@ TAO_ECG_Complex_Address_Server::get_addr (RtecEventComm::EventHeader const &head
     key = header.type;
   }
 
-  MAP::ENTRY * mapping_entry {};
+  MAP::ENTRY * mapping_entry = {};
   if (this->mcast_mapping_.find (key, mapping_entry) == -1)
     {
       // Key was not found in the mapping.  Use default.
@@ -173,7 +173,7 @@ TAO_ECG_Complex_Address_Server::get_address (
     key = header.type;
   }
 
-  MAP::ENTRY * mapping_entry {};
+  MAP::ENTRY * mapping_entry = {};
   ACE_INET_Addr &src_addr =
     (this->mcast_mapping_.find (key, mapping_entry) == -1) ?
     this->default_addr_ : mapping_entry->int_id_;
