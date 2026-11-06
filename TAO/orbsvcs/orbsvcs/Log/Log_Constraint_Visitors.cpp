@@ -218,8 +218,8 @@ TAO_Log_Constraint_Visitor::visit_union_pos (
                 CORBA::ULong count =
                   tc->member_count ();
 
-                const char *member_name = nullptr;
-                CORBA::ULong i {};
+                char const *member_name {};
+                CORBA::ULong i = 0;
 
                 for (i = 0; i < count; ++i)
                   {
