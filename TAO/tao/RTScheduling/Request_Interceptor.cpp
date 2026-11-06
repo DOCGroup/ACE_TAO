@@ -298,7 +298,7 @@ Server_Interceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr 
     }
 
   RTScheduling::Current::IdType_var guid_var;
-  char *name = nullptr;
+  char *name {};
   CORBA::Policy_var sched_param = nullptr;
   CORBA::Policy_var implicit_sched_param = nullptr;
 
