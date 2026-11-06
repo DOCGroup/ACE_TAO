@@ -8,8 +8,8 @@
 #include "ace/Dynamic_Service.h"
 #include <memory>
 
-static const ACE_TCHAR *supplierec = 0;
-static const ACE_TCHAR *consumerec = 0;
+static ACE_TCHAR const *supplierec {};
+static ACE_TCHAR const *consumerec {};
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])

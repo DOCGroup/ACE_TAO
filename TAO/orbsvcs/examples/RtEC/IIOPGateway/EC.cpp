@@ -8,7 +8,7 @@
 #include "ace/Arg_Shifter.h"
 #include <memory>
 
-static const ACE_TCHAR *ecname = 0;
+static ACE_TCHAR const *ecname {};
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
