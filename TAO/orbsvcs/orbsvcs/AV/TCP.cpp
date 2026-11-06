@@ -175,11 +175,8 @@ TAO_AV_TCP_Factory::match_protocol (char const *protocol_string)
 TAO_AV_Acceptor*
 TAO_AV_TCP_Factory::make_acceptor ()
 {
-  if (TAO_debug_level > 0)
-  {
-    ORBSVCS_DEBUG ((LM_DEBUG,"TAO_AV_TCP_Factory::make_acceptor "));
-  }
-  TAO_AV_Acceptor *acceptor {};
+  if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"TAO_AV_TCP_Factory::make_acceptor "));
+  TAO_AV_Acceptor *acceptor = {};
   ACE_NEW_RETURN (acceptor,
                   TAO_AV_TCP_Acceptor,
                   nullptr);
@@ -189,11 +186,8 @@ TAO_AV_TCP_Factory::make_acceptor ()
 TAO_AV_Connector*
 TAO_AV_TCP_Factory::make_connector ()
 {
-  if (TAO_debug_level > 0)
-  {
-    ORBSVCS_DEBUG ((LM_DEBUG,"TAO_AV_TCP_Factory::make_connector "));
-  }
-  TAO_AV_Connector *connector {};
+  if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"TAO_AV_TCP_Factory::make_connector "));
+  TAO_AV_Connector *connector = {};
   ACE_NEW_RETURN (connector,
                   TAO_AV_TCP_Connector,
                   nullptr);
@@ -291,13 +285,13 @@ TAO_AV_TCP_Flow_Factory::make_protocol_object (TAO_FlowSpec_Entry *entry,
                                                TAO_AV_Flow_Handler *handler,
                                                TAO_AV_Transport *transport)
 {
-  TAO_AV_Callback *callback {};
+  TAO_AV_Callback *callback = {};
   if (endpoint->get_callback (entry->flowname (), callback))
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR, "(%N,%l) Invalid callback\n"), 0);
     }
 
-  TAO_AV_TCP_Object *object {};
+  TAO_AV_TCP_Object *object = {};
   ACE_NEW_RETURN (object,
                   TAO_AV_TCP_Object (callback,
                                      transport),
@@ -429,7 +423,7 @@ TAO_AV_TCP_Connector::connect (TAO_FlowSpec_Entry *entry,
   }
   ACE_Addr *remote_addr = entry->address ();
   ACE_INET_Addr *inet_addr = dynamic_cast<ACE_INET_Addr *> (remote_addr);
-  TAO_AV_TCP_Flow_Handler *handler {};
+  TAO_AV_TCP_Flow_Handler *handler = {};
   int result = this->connector_.connector_connect (handler,
                                                    *inet_addr);
   if (result < 0)
@@ -600,7 +594,7 @@ TAO_AV_TCP_Acceptor::open_default (TAO_Base_StreamEndPoint *endpoint,
       this->flowname_ = entry->flowname ();
     }
 
-  ACE_INET_Addr *address {};
+  ACE_INET_Addr *address = {};
   ACE_NEW_RETURN (address,
                   ACE_INET_Addr ("0"),
                   -1);
