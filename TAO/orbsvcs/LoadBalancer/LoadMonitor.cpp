@@ -12,11 +12,11 @@
 #include "ace/OS_main.h"
 #include "ace/OS_NS_strings.h"
 
-static ACE_TCHAR const * location_id = nullptr;
-static ACE_TCHAR const * location_kind = nullptr;
+static ACE_TCHAR const * location_id {};
+static ACE_TCHAR const * location_kind {};
 static ACE_TCHAR const * mtype = ACE_TEXT("CPU");
 static ACE_TCHAR const * mstyle = ACE_TEXT("PUSH");
-static ACE_TCHAR const * custom_monitor_ior = nullptr;
+static ACE_TCHAR const * custom_monitor_ior {};
 
 // For the sake of consistency, make default push monitoring interval
 // the same as the pull monitoring interval.
@@ -46,8 +46,8 @@ parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("l:k:t:s:i:m:h"));
 
-  int c {};
-  ACE_TCHAR const * s = nullptr;
+  int c = 0;
+  ACE_TCHAR const * s {};
 
   while ((c = get_opts ()) != -1)
     {
