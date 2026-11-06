@@ -16,9 +16,9 @@ double calc_cpu_loading ()
   static unsigned long prev_idle {};
   static double prev_total {};
 
-  FILE *file_ptr = nullptr;
-  char *item = nullptr;
-  char *arg = nullptr;
+  FILE *file_ptr {};
+  char *item {};
+  char *arg {};
   unsigned long delta_idle = 0;
   unsigned long user = 0;
   unsigned long nice = 0;
