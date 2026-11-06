@@ -249,8 +249,8 @@ private:
   /// We are part of a doubly-linked list
   Routing_Slip_Persistence_Manager* prev_manager_;
   Routing_Slip_Persistence_Manager* next_manager_;
-  ACE_Unbounded_Stack<size_t> allocated_event_blocks_;
-  ACE_Unbounded_Stack<size_t> allocated_routing_slip_blocks_;
+  std::vector<size_t> allocated_event_blocks_;
+  std::vector<size_t> allocated_routing_slip_blocks_;
   Persistent_Callback* callback_ {};
 
   /// If these are non-zero we own 'em

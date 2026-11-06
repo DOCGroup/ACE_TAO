@@ -51,7 +51,7 @@ private:
 private:
   /// A stream representing our current output.
   FILE * output_ {};
-  bool close_out_ {};
+  bool close_out_ = false;
 
   /// the name of the output file
   ACE_TString base_name_;
