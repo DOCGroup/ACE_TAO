@@ -21,7 +21,8 @@ TAO_EventLog_i::TAO_EventLog_i (CORBA::ORB_ptr orb,
   TAO_CEC_EventChannel_Attributes attr (this->poa_.in(),
                                         this->poa_.in());
 
-  ACE_NEW_THROW_EX (this->event_channel_,
+  TAO_CEC_EventChannel * event_channel {};
+  ACE_NEW_THROW_EX (event_channel,
                     TAO_CEC_EventChannel(attr),
                     CORBA::NO_MEMORY ());
 }
