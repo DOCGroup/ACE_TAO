@@ -24,7 +24,7 @@ int
 Timer_Helper::handle_timeout (ACE_Time_Value const &,
                               void const *)
 {
-  int no_of_servers = 0;
+  int no_of_servers {};
   CORBA::ULongLong sum {};
 
   // The following are used to keep a track of the inaccuracy
