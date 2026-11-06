@@ -45,14 +45,15 @@ TAO::HTIOP::Connector::open (TAO_ORB_Core *orb_core)
   }
 
   /// Our connect creation strategy
-  ACE_NEW_RETURN (this->connect_creation_strategy_,
+  CONNECT_CREATION_STRATEGY *connect_creation_strategy {};
+  ACE_NEW_RETURN (connect_creation_strategy,
                   CONNECT_CREATION_STRATEGY
                       (orb_core->thr_mgr (),
                        orb_core),
                   -1);
 
-
-  ACE_NEW_RETURN (this->concurrency_strategy_,
+  CONNECT_CONCURRENCY_STRATEGY *concurrency_strategy {};
+  ACE_NEW_RETURN (concurrency_strategy,
                   CONNECT_CONCURRENCY_STRATEGY (orb_core),
                   -1);
 

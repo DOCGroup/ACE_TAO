@@ -47,10 +47,10 @@ int
 TAO::HTIOP::Protocol_Factory::init (int argc,
                                   ACE_TCHAR* argv[])
 {
-  ACE_TCHAR const * config_file {};
-  ACE_TCHAR const * persist_file {};
-  unsigned proxy_port {};
-  ACE_TCHAR const * proxy_host {};
+  const ACE_TCHAR * config_file {};
+  const ACE_TCHAR * persist_file {};
+  unsigned proxy_port = 0;
+  const ACE_TCHAR * proxy_host {};
 
   ACE_stat statbuf;
   int use_registry = 0;
@@ -102,7 +102,8 @@ TAO::HTIOP::Protocol_Factory::init (int argc,
         }
     }
 
-  ACE_NEW_RETURN (this->ht_env_,
+  ACE::HTBP::Environment *ht_env {};
+  ACE_NEW_RETURN (ht_env,
                   ACE::HTBP::Environment(0,
                                        use_registry,
                                        persist_file),
