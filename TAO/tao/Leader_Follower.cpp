@@ -219,12 +219,10 @@ TAO_Leader_Follower::defer_event (ACE_Event_Handler *eh)
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock (), -1);
 
   if (TAO_debug_level > 7)
-    {
-      TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO (%P|%t) - TAO_Leader_Follower::defer_event, ")
-                  ACE_TEXT ("deferring event handler[%H]\n"),
-                  eh->get_handle ()));
-    }
+    TAOLIB_DEBUG ((LM_DEBUG,
+                ACE_TEXT ("TAO (%P|%t) - TAO_Leader_Follower::defer_event, ")
+                ACE_TEXT ("deferring event handler[%d]\n"),
+                eh->get_handle ()));
   Deferred_Event* ptr {};
   ACE_NEW_RETURN (ptr,
                   Deferred_Event (eh),

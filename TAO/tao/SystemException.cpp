@@ -235,7 +235,7 @@ CORBA::SystemException::_info () const
   if (VMCID == TAO::VMCID)
     {
       // @@ Move the following code to a subroutine, it is too long already!
-      char const *location {};
+      const char *location {};
       switch (this->minor () & 0x00000F80u)
         {
         case TAO_INVOCATION_LOCATION_FORWARD_MINOR_CODE:
@@ -302,7 +302,7 @@ CORBA::SystemException::_info () const
           location = "unknown location";
         }
 
-      char const *errno_indication {};
+      const char *errno_indication {};
       char unknown_errno [255];
       CORBA::ULong const minor_code = this->minor () & 0x7FU;
       switch (minor_code)
@@ -404,7 +404,7 @@ CORBA::SystemException::_info () const
     {
       CORBA::ULong const minor_code = this->minor () & 0xFFFU;
 
-      char const *minor_description {};
+      const char *minor_description {};
 
       if (minor_code > 0)
         {

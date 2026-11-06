@@ -29,7 +29,7 @@ TAO::Storable_File_Guard::
 void
 TAO::Storable_File_Guard::init_no_load (Method_Type method_type)
 {
-  ACE_CString mode;
+  char const *mode {};
   this->rwflags_ = 0;
   switch (method_type)
     {

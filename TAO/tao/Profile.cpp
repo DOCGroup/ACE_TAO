@@ -243,9 +243,9 @@ TAO_Profile::create_tagged_profile ()
   // .. DCL
   if (!this->tagged_profile_created_)
     {
-      ACE_NEW_RETURN (this->tagged_profile_,
-                      IOP::TaggedProfile,
-                      nullptr);
+      IOP::TaggedProfile *tagged_profile {};
+      ACE_NEW_RETURN (tagged_profile, IOP::TaggedProfile, nullptr);
+      this->tagged_profile_.reset (tagged_profile);
 
       // As we have not created we will now create the TaggedProfile
       this->tagged_profile_->tag = this->tag_;

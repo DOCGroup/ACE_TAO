@@ -926,7 +926,7 @@ namespace
 
     while (arg_shifter.is_anything_left ())
       {
-        ACE_TCHAR const *current_arg {};
+        const ACE_TCHAR *current_arg {};
         if (0 == arg_shifter.cur_arg_strncasecmp
             (ACE_TEXT ("-ORBSkipServiceConfigOpen")))
           {

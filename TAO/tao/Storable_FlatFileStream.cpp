@@ -171,13 +171,11 @@ int
 TAO::Storable_FlatFileStream::open()
 {
   // For now, three flags exist "r", "w",  and "c"
-  int flags {};
-  char const *fdmode {};
-  if( ACE_OS::strchr(mode_.c_str(), 'r') )
-    if( ACE_OS::strchr(mode_.c_str(), 'w') )
-      {
-        flags = O_RDWR, fdmode = "w+";
-      }
+  int flags = 0;
+  const char *fdmode {};
+  if( std::strchr(mode_.c_str(), 'r') )
+    if( std::strchr(mode_.c_str(), 'w') )
+      flags = O_RDWR, fdmode = "w+";
     else
       {
         flags = O_RDONLY, fdmode = "r";
@@ -762,10 +760,10 @@ TAO::Storable_FlatFileFactory::is_nfs (const ACE_CString& directory)
       ACE_OS::strcpy (pos,directory.c_str());
       dir = rpath;
     }
-  size_t match {};
-  size_t const dirlen = std::strlen(dir);
-  struct mntent *ent = nullptr;
-  char const *fname = "/etc/mtab";
+  size_t match = 0;
+  size_t dirlen = std::strlen(dir);
+  struct mntent *ent {};
+  const char *fname = "/etc/mtab";
   FILE *mt = ::setmntent(fname,"r");
   if (mt == nullptr)
     {
@@ -815,7 +813,7 @@ TAO::Storable_Base *
 TAO::Storable_FlatFileFactory::create_stream (const ACE_CString & file, char const *mode, bool )
 {
   TAO::Storable_Base *stream {};
-  ACE_CString path = this->directory_ + "/" + file;
+  std::string path = this->directory_ + "/" + file;
   ACE_NEW_RETURN (stream,
                   TAO::Storable_FlatFileStream(path,
                                                mode,
