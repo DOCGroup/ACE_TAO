@@ -122,7 +122,7 @@ TAO_FT_Naming_Server::update_info (FT_Naming::UpdateInfoSeq &infos)
 {
   CORBA::ULong count = infos.length();
   FT_Naming::UpdateInfo* guts = infos.get_buffer(true);
-  FT_Naming::UpdateInfoSeq_var block = 0;
+  FT_Naming::UpdateInfoSeq* block {};
   ACE_NEW (block, FT_Naming::UpdateInfoSeq (count,count,guts,true));
   {
     ACE_GUARD(TAO_SYNCH_MUTEX, guard, this->info_lock_);
@@ -175,7 +175,9 @@ TAO_FT_Naming_Server::init_with_orb (int argc,
                                      ACE_TCHAR *argv [],
                                      CORBA::ORB_ptr orb)
 {
-  ACE_NEW_RETURN (this->replicator_, TAO_FT_Naming_Replication_Manager (*this), -1);
+  TAO_FT_Naming_Replication_Manager *replicator {};
+  ACE_NEW_RETURN (replicator, TAO_FT_Naming_Replication_Manager (*this), -1);
+  this->replicator_.reset (replicator);
 
   // Invoke the base class initialization to setup the naming service
   // What follows after that are the initialization steps to support

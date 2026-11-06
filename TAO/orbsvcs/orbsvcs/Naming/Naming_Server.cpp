@@ -41,7 +41,9 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 TAO_Naming_Server::TAO_Naming_Server (size_t bsize)
   : bundle_size_ (bsize)
 {
-  ACE_NEW (iors_, IOR_Bundle[bsize]);
+  IOR_Bundle* iors {};
+  ACE_NEW (iors, IOR_Bundle[bsize]);
+  this->iors_.reset (iors);
 }
 
 TAO_Naming_Server::TAO_Naming_Server (CORBA::ORB_ptr orb,
@@ -61,7 +63,9 @@ TAO_Naming_Server::TAO_Naming_Server (CORBA::ORB_ptr orb,
   , use_storable_context_ (use_storable_context)
 #endif /* CORBA_E_MICRO */
 {
-  ACE_NEW (iors_, IOR_Bundle[bsize]);
+  IOR_Bundle* iors {};
+  ACE_NEW (iors, IOR_Bundle[bsize]);
+  this->iors_.reset (iors);
   if (this->init (orb,
                   poa,
                   context_size,
@@ -469,7 +473,7 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
           // of this Reader and Writer, let's just take something off the
           // command line for now.
           TAO::Storable_Factory* pf {};
-          ACE_CString directory (ACE_TEXT_ALWAYS_CHAR (persistence_location));
+          std::string directory (ACE_TEXT_ALWAYS_CHAR (persistence_location));
           ACE_NEW_RETURN (pf, TAO::Storable_FlatFileFactory (directory), -1);
           std::unique_ptr<TAO::Storable_Factory> persFactory(pf);
 
@@ -573,7 +577,8 @@ TAO_Naming_Server::init_new_naming (CORBA::ORB_ptr orb,
           }
 
           // Allocate and initialize Persistent Context Index.
-          ACE_NEW_RETURN (this->context_index_,
+          TAO_Persistent_Context_Index* context_index {};
+          ACE_NEW_RETURN (context_index,
                           TAO_Persistent_Context_Index (orb, poa, naming_context_factory),
                           -1);
 
