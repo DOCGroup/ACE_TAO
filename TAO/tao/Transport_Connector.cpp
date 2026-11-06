@@ -505,7 +505,7 @@ TAO_Connector::connect (TAO::Profile_Transport_Resolver *r,
       // Find a connection in the cache
       // If transport found, reference count is incremented on assignment
       TAO_Transport *base_transport {};
-      size_t busy_count {};
+      size_t busy_count = 0;
       TAO::Transport_Cache_Manager::Find_Result found =
           tcm.find_transport (desc,
                               base_transport,
