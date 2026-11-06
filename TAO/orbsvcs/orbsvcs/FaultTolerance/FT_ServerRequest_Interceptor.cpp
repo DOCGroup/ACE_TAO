@@ -150,7 +150,7 @@ namespace TAO
         CORBA::String_var orb_id =
           ri->orb_id ();
 
-        int argc {};
+        int argc = 0;
         ACE_TCHAR **argv {};
 
         this->orb_ =
