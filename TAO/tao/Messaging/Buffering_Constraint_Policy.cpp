@@ -41,11 +41,9 @@ TAO_Buffering_Constraint_Policy::policy_type ()
 CORBA::Policy_ptr
 TAO_Buffering_Constraint_Policy::create (CORBA::Any const &val)
 {
-  TAO::BufferingConstraint const *buffering_constraint {};
-  if (!(val >>= buffering_constraint))
-    {
-      throw ::CORBA::PolicyError (CORBA::BAD_POLICY_VALUE);
-    }
+  const TAO::BufferingConstraint *buffering_constraint {};
+  if ((val >>= buffering_constraint) == 0)
+    throw ::CORBA::PolicyError (CORBA::BAD_POLICY_VALUE);
 
   TAO_Buffering_Constraint_Policy *servant {};
   ACE_NEW_THROW_EX (servant,
