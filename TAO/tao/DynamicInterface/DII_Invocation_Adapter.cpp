@@ -54,7 +54,8 @@ namespace TAO
     // Convert DII exception list to a form the invocation can use
     // to filter raised user exceptions.
     ex_count = this->exception_list_->count ();
-    ACE_NEW_THROW_EX (this->ex_data_,
+    TAO::Exception_Data *exception_data {};
+    ACE_NEW_THROW_EX (exception_data,
                       TAO::Exception_Data[ex_count],
                       CORBA::NO_MEMORY ());
     for (unsigned long l=0; l<ex_count ;++l)

@@ -136,8 +136,8 @@ TAO_DynamicImplementation::_dispatch (
     }
 
   // Create DSI request object.
-  CORBA::ServerRequest *dsi_request = nullptr;
-  ACE_NEW (dsi_request,
+  CORBA::ServerRequest *dsi_request_ptr {};
+  ACE_NEW (dsi_request_ptr,
            CORBA::ServerRequest (request));
 
   try

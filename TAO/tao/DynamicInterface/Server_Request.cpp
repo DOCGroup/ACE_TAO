@@ -117,7 +117,8 @@ CORBA::ServerRequest::set_result (CORBA::Any const& value)
       throw ::CORBA::BAD_INV_ORDER (CORBA::OMGVMCID | 8, CORBA::COMPLETED_NO);
     }
 
-  ACE_NEW_THROW_EX (this->retval_,
+  CORBA::Any *retval {};
+  ACE_NEW_THROW_EX (retval,
                     CORBA::Any (value),
                     CORBA::NO_MEMORY ());
 }
@@ -144,7 +145,8 @@ CORBA::ServerRequest::set_exception (CORBA::Any const& value)
       throw ::CORBA::BAD_PARAM (CORBA::OMGVMCID | 21, CORBA::COMPLETED_MAYBE);
     }
 
-  ACE_NEW_THROW_EX (this->exception_,
+  CORBA::Any *exception {};
+  ACE_NEW_THROW_EX (exception,
                     CORBA::Any (value),
                     CORBA::NO_MEMORY ());
 
