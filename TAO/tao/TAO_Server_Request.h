@@ -295,7 +295,7 @@ private:
   TAO_GIOP_Message_Base *mesg_base_ {};
 
   /// Operation name.
-  char const* operation_ {};
+  char const *operation_ {};
 
   /// Operation length.
   size_t operation_len_ {};
@@ -337,7 +337,7 @@ private:
   CORBA::Boolean is_dsi_ {};
 
   /// Reply status (will be NO_EXCEPTION in the majority of the cases).
-  GIOP::ReplyStatusType reply_status_;
+  GIOP::ReplyStatusType reply_status_ {GIOP::NO_EXCEPTION};
 
   /// A pointer to the ORB Core for the context where the request was
   /// created.
@@ -367,7 +367,7 @@ private:
    * which indicates that we have some data that needs to be sent back
    * to the client.
    */
-  CORBA::Boolean argument_flag_;
+  CORBA::Boolean argument_flag_ {true};
 
 #if TAO_HAS_INTERCEPTORS == 1
   /// The number of interceptors pushed on to the current interceptor
@@ -382,7 +382,7 @@ private:
   CORBA::Exception * caught_exception_ {};
 
   /// Reply status for the current request.
-  PortableInterceptor::ReplyStatus pi_reply_status_;
+  PortableInterceptor::ReplyStatus pi_reply_status_ {-1};
 #endif  /* TAO_HAS_INTERCEPTORS == 1 */
 
   ///// Transport class.

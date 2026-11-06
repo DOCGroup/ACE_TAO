@@ -5,33 +5,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 /// This constructor is used by the CSD clone.
 ACE_INLINE
 TAO_ServerRequest::TAO_ServerRequest ()
-  : mesg_base_ (0),
-    operation_ (0),
-    operation_len_ (0),
-    release_operation_ (false),
-    is_forwarded_ (false),
-    incoming_ (0),
-    outgoing_ (0),
-    response_expected_ (false),
-    deferred_reply_ (false),
-    sync_with_server_ (false),
-    is_queued_ (false),
-    is_dsi_ (false),
-    reply_status_ (GIOP::NO_EXCEPTION),
-    orb_core_ (0),
-    request_id_ (0),
-    profile_ (0),
-    requesting_principal_ (0),
-    dsi_nvlist_align_ (0),
-    operation_details_ (0),
-    argument_flag_ (true)
+  : profile_ (nullptr),
+    requesting_principal_ (nullptr)
 #if TAO_HAS_INTERCEPTORS == 1
-  , interceptor_count_ (0)
-  , rs_pi_current_ ()
-  , caught_exception_ (0)
   , pi_reply_status_ (-1)
 #endif  /* TAO_HAS_INTERCEPTORS == 1 */
-  ,  transport_(nullptr)
+  , transport_ (nullptr)
 {
 }
 
