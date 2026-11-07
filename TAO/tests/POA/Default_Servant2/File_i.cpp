@@ -6,6 +6,7 @@
  *
  *  @author  Irfan Pyarali
  */
+//=============================================================================
 
 #include "File_i.h"
 #include "ace/OS_NS_stdio.h"
@@ -26,10 +27,6 @@ FileImpl::System::System (CORBA::ORB_ptr orb, PortableServer::POA_ptr poa)
   poa->set_servant (std::addressof (this->fd_servant_));
 }
 
-FileImpl::System::~System ()
-{
-}
-
 PortableServer::POA_ptr
 FileImpl::System::_default_POA ()
 {
@@ -41,9 +38,9 @@ FileImpl::System::open (char const *file_name,
                         CORBA::Long flags)
 {
   // Do an ACE_OS::open
-  ACE_HANDLE file_descriptor = ACE_OS::open (file_name,
-                                             flags,
-                                             ACE_DEFAULT_FILE_PERMS);
+  ACE_HANDLE const file_descriptor = ACE_OS::open (file_name,
+                                                   flags,
+                                                   ACE_DEFAULT_FILE_PERMS);
 
   if (file_descriptor == ACE_INVALID_HANDLE)
     {
@@ -83,10 +80,6 @@ FileImpl::System::shutdown ()
 // IDL File::Descriptor constructor
 FileImpl::Descriptor::Descriptor (PortableServer::POA_ptr poa)
   : poa_ (PortableServer::POA::_duplicate (poa))
-{
-}
-
-FileImpl::Descriptor::~Descriptor ()
 {
 }
 
@@ -153,11 +146,11 @@ FileImpl::Descriptor::write (const File::Descriptor::DataBuffer &buffer)
 {
   ACE_HANDLE const file_descriptor = this->fd ();
 
-  const CORBA::Octet *data = &buffer[0];
+  CORBA::Octet const *data = &buffer[0];
 
-  ssize_t len = ACE_OS::write (file_descriptor,
-                               data,
-                               buffer.length ());
+  ssize_t const len = ACE_OS::write (file_descriptor,
+                                     data,
+                                     buffer.length ());
   if (len > 0)
   {
     return len;
