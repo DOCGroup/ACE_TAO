@@ -8,6 +8,7 @@
  *
  *  @author Peter E Mellquist
  */
+//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996
@@ -82,6 +83,10 @@ class SIPAddress;
 
 // TODO:
 // class AtmE164Address;
+
+//--------------------------------------------------------------------
+//----[ Address class ]-----------------------------------------------
+//--------------------------------------------------------------------
 /**
  * @class Address
  *
@@ -177,6 +182,10 @@ protected:
   /// a reused trimm white space method
   void trim_white_space( char * ptr);
 };
+
+//-----------------------------------------------------------------------
+//---------[ IPv4 Address Class ]----------------------------------------
+//-----------------------------------------------------------------------
 /**
  * @class IpAddress
  *
@@ -245,13 +254,13 @@ public:
   void to_octet(OctetStr& octet) const override;
 
 protected:
-  char output_buffer[MAX_DISPLAY_SZ] {};           // output buffer
+  char output_buffer[MAX_DISPLAY_SZ] {};        // output buffer
 
   /// friendly name storage
   char iv_friendly_name_[MAX_DISPLAY_SZ] {};
 
   /// did resolver call work? some addrs won't resolve
-  int  iv_friendly_name_status_ {};
+  int iv_friendly_name_status_ {};
 
   /// redefined parse address
   /// specific to IP addresses
@@ -373,6 +382,10 @@ protected:
   /// specific to IP addresses
   void format_output() override;
 };
+
+//-------------------------------------------------------------------------
+//---------[ 802.3 MAC Address Class ]-------------------------------------
+//-------------------------------------------------------------------------
 /**
  * @class MacAddress
  *
@@ -477,7 +490,7 @@ public:
    void to_octet(OctetStr& octet) const override;
 
 protected:
-  void InitNBAddr(char const *inaddr);
+  void InitNBAddr(const char *inaddr);
   char output_buffer[MAX_DISPLAY_SZ] {};
 
   /// output buffer to hold string representation
@@ -643,6 +656,10 @@ protected:
   /// uses same separator as when constructed
   void format_output() override;
 };
+
+//------------------------------------------------------------------------
+//---------[ IpxSock Address Class ]--------------------------------------
+//------------------------------------------------------------------------
 /**
  * @class IpxSockAddress
  *
