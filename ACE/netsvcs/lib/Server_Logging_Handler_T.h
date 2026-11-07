@@ -159,7 +159,7 @@ public:
   ACE_Server_Logging_Handler (ACE_Thread_Manager *,
                               LOG_MESSAGE_RECEIVER const &receiver);
 
-  virtual int open (void* = nullptr);
+  virtual int open (void* = nullptr) override;
 };
 
 #if defined (ACE_HAS_THREADS)
@@ -186,9 +186,9 @@ class ACE_Thr_Server_Logging_Handler : public ACE_Server_Logging_Handler_T<LOGGI
 public:
   ACE_Thr_Server_Logging_Handler (ACE_Thread_Manager * = nullptr);
   ACE_Thr_Server_Logging_Handler (ACE_Thread_Manager *,
-                                  LOG_MESSAGE_RECEIVER const &receiver);
-  int open (void * = nullptr) override;
-  int svc () override;
+                                  const LOG_MESSAGE_RECEIVER &receiver);
+  virtual int open (void * = nullptr) override;
+  virtual int svc () override;
 };
 
 #include "Server_Logging_Handler_T.cpp"

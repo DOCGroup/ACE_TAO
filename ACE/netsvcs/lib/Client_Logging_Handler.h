@@ -52,7 +52,7 @@ public:
 
   /// Activate this instance of the ACE_Client_Logging_Handler
   /// (called by the ACE_Client_Logging_Acceptor).
-  int open (void * = nullptr) override;
+  virtual int open (void * = nullptr) override;
 
   /// Return the handle of the IPC endpoint.
   ACE_HANDLE get_handle () const override;

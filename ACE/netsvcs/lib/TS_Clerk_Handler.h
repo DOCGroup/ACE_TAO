@@ -92,7 +92,7 @@ public:
 
   /// Activate this instance of the <ACE_TS_Clerk_Handler>
   /// (called by the <ACE_TS_Clerk_Processor>).
-  int open (void * = nullptr) override;
+  virtual int open (void * = nullptr) override;
 
   /// Return the handle of the message_fifo_;
   ACE_HANDLE get_handle () const override;

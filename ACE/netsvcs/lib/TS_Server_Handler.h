@@ -35,7 +35,7 @@ public:
 
   /// Activate this instance of the <ACE_TS_Server_Handler> (called by the
   /// <ACE_Strategy_Acceptor>).
-  int open (void * = nullptr) override;
+  virtual int open (void * = nullptr) override;
 
 protected:
   /// Must be allocated dynamically.
