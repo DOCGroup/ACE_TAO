@@ -43,10 +43,6 @@ public:
   /// Gets the ior of the cubit servant in this task.
   char* get_servant_ior (u_int index);
 
-protected:
-  /// No-op constructor.
-  Cubit_Task ();
-
 private:
   /// Initialize the ORB, and POA.
   int initialize_orb ();
@@ -55,7 +51,7 @@ private:
   int create_servants ();
 
   /// All cubit objects will have this as prefix to its key.
-  char const *key_;
+  char const *key_ {"Cubit"};
 
   /// Name of the ORB.
   char const *orbname_ {};

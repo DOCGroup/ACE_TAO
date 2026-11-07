@@ -111,13 +111,13 @@ public:
   ACE_Barrier *barrier_ {};
 
   /// All cubit objects will have this as prefix to its key.
-  char const *key_;
+  char const *key_ {"Cubit"};
 
   /// Number of times to loop, making calls.
-  u_int loop_count_;
+  u_int loop_count_ {1000};
 
   /// Number of concurrent clients to create.
-  u_int thread_count_;
+  u_int thread_count_ {2};
 
   /// Array to store the latency for every client, indexed by
   /// thread-id.
@@ -127,13 +127,13 @@ public:
   int *ave_latency_ {};
 
   /// Which datatype to use to make the calls.
-  Cubit_Datatypes datatype_;
+  Cubit_Datatypes datatype_ {CB_OCTET};
 
   /// Lock to protect access to this object.
   TAO_SYNCH_MUTEX lock_;
 
   /// Flag for the thread_per_rate test.
-  u_int thread_per_rate_;
+  u_int thread_per_rate_ {};
 
   /// This array stores the latency seen by each client for each
   /// request, to be used later to compute jitter.
@@ -145,28 +145,28 @@ public:
 
   /// Flag that indicates if we are going to call the shutdown methos
   /// for the servant.
-  u_int shutdown_;
+  u_int shutdown_ {};
 
   /// Flag that indicates if we are going to use oneway calls instead
   /// of two-way.
-  u_int oneway_;
+  u_int oneway_ {};
 
   /// Ior array used if utilization test is run.
   char *one_ior_ {};
 
   /// indicates whether we are running the "1 to n" test, which has 1
   /// low priority servant and n low priority clients.
-  u_int one_to_n_test_;
+  u_int one_to_n_test_ {};
 
   /// flag to run context switch test
-  u_int context_switch_test_;
+  u_int context_switch_test_ {};
 
   /// Array of pointers used to hold the ior strings read from the ior file
   /// that the server created.
   char **iors_ {};
 
   /// count on the number of iors
-  int iors_count_;
+  int iors_count_ {};
 
   /// Name of the filename that the server used to store the iors.
   ACE_TCHAR *ior_file_ {};
@@ -176,14 +176,14 @@ public:
    * value of 5 represents that we will take time every 5 requests,
    * instead of the default of every request (1).
    */
-  u_int granularity_;
+  u_int granularity_ {1};
 
   /**
    * flag to indicate we are to use the utilization test.  By default
    * we do not use it, because it can cause starvation with real-time
    * threads
    */
-  u_int use_utilization_test_;
+  u_int use_utilization_test_ {};
 
   /**
    * Number of times the high priority looped.  We are going to loop
@@ -191,7 +191,7 @@ public:
    * maintain high priority traffic as long as low priority traffic is
    * going through.
    */
-  u_int high_priority_loop_count_;
+  u_int high_priority_loop_count_ {};
 
   /**
    * semaphore in order for the high priority client to keep running
@@ -205,14 +205,14 @@ public:
    * priority clients.  By default we use only one priority for all
    * client threads.
    */
-  u_int use_multiple_priority_;
+  u_int use_multiple_priority_ {};
 
   /// global timer to be started by the utilization task.
   ACE_High_Res_Timer timer_;
 
   /// ready flag used by the high priority thread to wake up the low
   /// priority threads after it's parsed the arguments.
-  int ready_;
+  int ready_ {};
 
   /// mutex for the condition variable.
   TAO_SYNCH_MUTEX ready_mtx_;
@@ -223,10 +223,10 @@ public:
 
   /// flag to indicate whether we make remote versus local invocations
   /// to calculate accurately the ORB overhead.
-  u_int remote_invocations_;
+  u_int remote_invocations_ {1};
 
   /// holds the total time for the utilization test to complete.
-  ACE_timer_t util_test_time_;
+  ACE_timer_t util_test_time_ {};
 };
 
 /**
