@@ -485,14 +485,19 @@ struct Tester
     CHECK_EQUAL (CORBA::Octet ('t'), moved[0]);
     CHECK_EQUAL (CORBA::ULong (0), a.length ());
 
-    char const upperbuf[] = "THIS IS A TEST";
-    size_t const n = sizeof (upperbuf);
-    ACE_Message_Block_Unique_Ptr const upper_mb {new ACE_Message_Block (n)};
-    // Copy the string into the Message_Block and update the write pointer.
-    upper_mb->copy (upperbuf, n);
-    moved.replace (n, upper_mb.get ());
-    CHECK_EQUAL(CORBA::Octet( 'T'), moved[0]);
-    CHECK_EQUAL(CORBA::Octet( 'S'), moved[6]);
+    char upperbuf[256];
+    ACE_OS::sprintf (upperbuf, "%s", "THIS IS A TEST");
+    size_t n = (ACE_OS::strlen (upperbuf) + 1) * sizeof (char);
+    ACE_Message_Block * upper_mb {};
+    ACE_NEW_RETURN (upper_mb,
+        ACE_Message_Block (n), 1);
+    // Copy buf into the Message_Block and update the wr_ptr ().
+    upper_mb->copy ((char *) upperbuf, n);
+    a.replace (n, upper_mb);
+    CHECK_EQUAL(CORBA::Octet( 'T'), a[0]);
+    CHECK_EQUAL(CORBA::Octet( 'S'), a[6]);
+    delete upper_mb;
+    delete mb;
 #endif
     return 0;
   }
