@@ -2593,7 +2593,7 @@ Admin_Client::move_test ()
 
   ACE_TEST_ASSERT (length == 2);
 
-  CORBA::ULong i {};
+  CORBA::ULong i = 0;
   char const *tmp {};
 
   for (i = 0; i < length; ++i)
