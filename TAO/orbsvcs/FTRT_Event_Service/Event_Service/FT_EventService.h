@@ -37,7 +37,12 @@ private:
                       FtRtecEventChannelAdmin::EventChannel_ptr ec);
   void become_primary () override;
 
-  int global_scheduler_;
+  FT_EventService (FT_EventService const &) = delete;
+  FT_EventService &operator= (FT_EventService const &) = delete;
+  FT_EventService (FT_EventService &&) = delete;
+  FT_EventService &operator= (FT_EventService &&) = delete;
+
+  bool global_scheduler_ {};
   // Should we use a global scheduler or a local one?
   POA_RtecScheduler::Scheduler *sched_impl_;
   // The Scheduler implementation.
