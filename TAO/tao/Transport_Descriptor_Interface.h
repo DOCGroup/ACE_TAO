@@ -80,7 +80,7 @@ protected:
 
   /// Is the endpoint allocated on the heap? If so, we will have to
   /// delete it when we destruct ourselves.
-  CORBA::Boolean release_;
+  CORBA::Boolean release_ {};
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL
