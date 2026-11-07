@@ -21,8 +21,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template <class HANDLER>
 ACE_Asynch_Connector<HANDLER>::ACE_Asynch_Connector ()
-  : pass_addresses_ (false),
-    validate_new_connection_ (false)
+  : pass_addresses_ {},
+    validate_new_connection_ {}
 {
 }
 

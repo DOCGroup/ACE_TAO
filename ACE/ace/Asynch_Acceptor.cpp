@@ -24,12 +24,12 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template <class HANDLER>
 ACE_Asynch_Acceptor<HANDLER>::ACE_Asynch_Acceptor ()
-  : addr_family_ (0),
-    listen_handle_ (ACE_INVALID_HANDLE),
-    pass_addresses_ (false),
-    validate_new_connection_ (false),
-    reissue_accept_ (1),
-    bytes_to_read_ (0)
+  : addr_family_ {},
+    listen_handle_ {ACE_INVALID_HANDLE},
+    pass_addresses_ {},
+    validate_new_connection_ {},
+    reissue_accept_ {true},
+    bytes_to_read_ {}
 {
 }
 
