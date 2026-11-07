@@ -176,7 +176,7 @@ MIF_Scheduler::begin_new_scheduling_segment (RTScheduling::Current::IdType const
   if (desired_priority != 100)
     {
       //NOT Main Thread
-      DT* new_dt {};
+      DT *new_dt {};
       ACE_NEW (new_dt,
                DT (this->lock_,
                    count));
@@ -227,7 +227,7 @@ MIF_Scheduler::update_scheduling_segment (RTScheduling::Current::IdType const &/
                   desired_priority));
     }
 
-  DT* new_dt {};
+  DT *new_dt {};
   ACE_NEW (new_dt,
            DT (this->lock_,
                count));
@@ -276,8 +276,8 @@ MIF_Scheduler::end_scheduling_segment (RTScheduling::Current::IdType const &guid
 
   if (ready_que_.message_count () > 0)
     {
-      DT* run_dt {};
-      ACE_Message_Block* msg {};
+      DT *run_dt {};
+      ACE_Message_Block *msg {};
       ready_que_.dequeue_head (msg);
       run_dt = dynamic_cast<DT*> (msg);
       lock_.acquire ();
@@ -373,8 +373,8 @@ MIF_Scheduler::send_request (PortableInterceptor::ClientRequestInfo_ptr request_
                       priority));
         }
 
-      DT* run_dt {};
-      ACE_Message_Block* msg {};
+      DT *run_dt {};
+      ACE_Message_Block *msg {};
       ready_que_.dequeue_head (msg);
       run_dt = dynamic_cast<DT*> (msg);
       run_dt->resume ();
@@ -476,8 +476,8 @@ MIF_Scheduler::send_reply (PortableInterceptor::ServerRequestInfo_ptr)
 
   if (ready_que_.message_count () > 0)
     {
-      DT* run_dt {};
-      ACE_Message_Block* msg {};
+      DT *run_dt {};
+      ACE_Message_Block *msg {};
       ready_que_.dequeue_head (msg);
       run_dt = dynamic_cast<DT*> (msg);
       lock_.acquire ();
@@ -492,8 +492,8 @@ MIF_Scheduler::send_exception (PortableInterceptor::ServerRequestInfo_ptr)
 {
   if (ready_que_.message_count () > 0)
     {
-      DT* run_dt {};
-      ACE_Message_Block* msg {};
+      DT *run_dt {};
+      ACE_Message_Block *msg {};
       ready_que_.dequeue_head (msg);
       run_dt = dynamic_cast<DT*> (msg);
       lock_.acquire ();
@@ -656,7 +656,7 @@ MIF_Scheduler::receive_other (PortableInterceptor::ClientRequestInfo_ptr)
                   guid->get_buffer (),
                   guid->length ());
 
-  DT* new_dt {};
+  DT *new_dt {};
   ACE_NEW (new_dt,
            DT (this->lock_,
                gu_id));
