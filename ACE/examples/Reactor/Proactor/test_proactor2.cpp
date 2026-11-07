@@ -551,7 +551,7 @@ void Sender::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
     }
 
   {
-    ACE_GUARD_RETURN (MyMutex, locker, m_Mtx);
+    ACE_GUARD (MyMutex, locker, m_Mtx);
     --nIOCount;
   }
 }
