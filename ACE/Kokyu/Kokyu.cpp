@@ -35,13 +35,17 @@ Dispatcher*
 Dispatcher_Factory::
 create_dispatcher (Dispatcher_Attributes const &attrs)
 {
-  Dispatcher* disp = 0;
-  Dispatcher_Impl* tmp = 0;
-  ACE_NEW_RETURN (tmp, Default_Dispatcher_Impl, 0);
-  ACE_NEW_RETURN (disp, Dispatcher, 0);
-  disp->implementation (tmp);
-  tmp->init (attrs);
-  return disp;
+  Dispatcher_Impl *raw_impl {};
+  ACE_NEW_RETURN (raw_impl, Default_Dispatcher_Impl, nullptr);
+  std::unique_ptr<Dispatcher_Impl> impl (raw_impl);
+
+  Dispatcher *raw_dispatcher {};
+  ACE_NEW_RETURN (raw_dispatcher, Dispatcher, nullptr);
+  std::unique_ptr<Dispatcher> dispatcher (raw_dispatcher);
+
+  dispatcher->implementation (impl.release ());
+  raw_impl->init (attrs);
+  return dispatcher.release ();
 }
 
 }
