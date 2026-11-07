@@ -88,7 +88,7 @@ QUEUE *squeue (ALLOCATOR *shmem_allocator)
   return static_cast<QUEUE *> (queue);
 }
 
-static ALLOCATOR * g_shmem_allocator {};
+static ALLOCATOR *g_shmem_allocator {};
 
 // Listing 4 code/ch17
 int processRecord (ALLOCATOR *shmem_allocator)

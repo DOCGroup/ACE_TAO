@@ -152,7 +152,7 @@ int handle_child ()
 
   ACE_GUARD_RETURN (ACE_Process_Mutex, ace_mon, coordMutex, -1);
 
-  ALLOCATOR * shmem_allocator = nullptr;
+  ALLOCATOR *allocator {};
   ACE_MMAP_Memory_Pool_Options options
     (ACE_DEFAULT_BASE_ADDR,
      ACE_MMAP_Memory_Pool_Options::ALWAYS_FIXED);
@@ -184,7 +184,7 @@ int handle_parent (ACE_TCHAR *cmdLine)
 {
   ACE_TRACE ("handle_parent");
 
-  ALLOCATOR * shmem_allocator = nullptr;
+  ALLOCATOR *allocator {};
   ACE_MMAP_Memory_Pool_Options options
     (ACE_DEFAULT_BASE_ADDR,
      ACE_MMAP_Memory_Pool_Options::ALWAYS_FIXED);

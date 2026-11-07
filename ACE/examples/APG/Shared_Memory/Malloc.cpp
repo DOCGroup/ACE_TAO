@@ -45,7 +45,7 @@ void showRecords ()
   {
     MALLOC_LIFO_ITERATOR iter (*g_allocator);
 
-    for (void *temp = nullptr; iter.next (temp) != 0; iter.advance ())
+    for (void *temp {}; iter.next (temp) != 0; iter.advance ())
       {
         Record *record =
           reinterpret_cast<Record *> (temp);
@@ -93,7 +93,8 @@ int addRecords ()
 
 int ACE_TMAIN (int argc, ACE_TCHAR *[])
 {
-  ACE_NEW_RETURN (g_allocator,
+  ALLOCATOR *allocator {};
+  ACE_NEW_RETURN (allocator,
                   ALLOCATOR (BACKING_STORE),
                   -1);
   if (argc > 1)

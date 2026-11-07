@@ -22,7 +22,18 @@ public:
     ACE_OS::strcpy (recName_, rec.name_);
     this->name_ = recName_;
   }
-  Record (int id1, int id2, char *name)
+  Record &operator= (Record const &rec)
+  {
+    if (this != &rec)
+      {
+        this->id1_ = rec.id1_;
+        this->id2_ = rec.id2_;
+        ACE_OS::strcpy (this->recName_, rec.name_);
+        this->name_ = this->recName_;
+      }
+    return *this;
+  }
+  Record (int id1, int id2, char const *name)
     : id1_(id1), id2_(id2)
   {
     ACE_OS::strcpy (recName_, name);
