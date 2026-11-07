@@ -947,10 +947,10 @@ public:
     create_deadline_message_queue (size_t hwm = ACE_Message_Queue_Base::DEFAULT_HWM,
                                    size_t lwm = ACE_Message_Queue_Base::DEFAULT_LWM,
                                    ACE_Notification_Strategy * = nullptr,
-                                   u_long static_bit_field_mask = 0x3FFUL,
-                                   u_long static_bit_field_shift = 10,
-                                   u_long dynamic_priority_max = 0x3FFFFFUL,
-                                   u_long dynamic_priority_offset =  0x200000UL);
+                                   u_long static_bit_field_mask = 0x3FFUL,        // 2^(10) - 1
+                                   u_long static_bit_field_shift = 10,            // 10 low order bits
+                                   u_long dynamic_priority_max = 0x3FFFFFUL,      // 2^(22)-1
+                                   u_long dynamic_priority_offset =  0x200000UL); // 2^(22-1)
 
   /// Factory method for a dynamically prioritized (by laxity) ACE_Dynamic_Message_Queue
   /// @param hwm The high water mark for queued messages.
@@ -964,10 +964,10 @@ public:
     create_laxity_message_queue (size_t hwm = ACE_Message_Queue_Base::DEFAULT_HWM,
                                  size_t lwm = ACE_Message_Queue_Base::DEFAULT_LWM,
                                  ACE_Notification_Strategy * = nullptr,
-                                 u_long static_bit_field_mask = 0x3FFUL,
-                                 u_long static_bit_field_shift = 10,
-                                 u_long dynamic_priority_max = 0x3FFFFFUL,
-                                 u_long dynamic_priority_offset =  0x200000UL);
+                                 u_long static_bit_field_mask = 0x3FFUL,        // 2^(10) - 1
+                                 u_long static_bit_field_shift = 10,            // 10 low order bits
+                                 u_long dynamic_priority_max = 0x3FFFFFUL,      // 2^(22)-1
+                                 u_long dynamic_priority_offset =  0x200000UL); // 2^(22-1)
 
 
 #if defined (ACE_VXWORKS)

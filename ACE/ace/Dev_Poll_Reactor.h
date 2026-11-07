@@ -707,7 +707,7 @@ public:
    * wasn't found.
    */
   int cancel_timer (long timer_id,
-                            void const **arg = nullptr,
+                            const void **arg = nullptr,
                             int dont_call_handle_close = 1) override;
 
   /// @}

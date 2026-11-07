@@ -80,6 +80,8 @@ public:
   ACE_Arg_Shifter_T (int &argc,
                      CHAR_TYPE **argv,
                      CHAR_TYPE **temp = nullptr);
+
+  /// Destructor.
   ~ACE_Arg_Shifter_T ();
 
   /// Get the current head of the vector.

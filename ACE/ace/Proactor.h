@@ -310,7 +310,7 @@ public:
    * wasn't found.
    */
   int cancel_timer (long timer_id,
-                    void const **act = nullptr,
+                    const void **act = nullptr,
                     int dont_call_handle_close = 1);
   /// @}
 

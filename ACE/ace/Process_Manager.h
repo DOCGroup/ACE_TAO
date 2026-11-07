@@ -373,7 +373,6 @@ protected:
    * HANDLE of the Process that exited, so we can do all our work here
    */
   int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override;
-  /// @}
 
 private:
   /**

@@ -34,7 +34,7 @@ public:
   /// Initialize the semaphore, with an initial value of @a count,
   /// maximum value of @a max, and unlocked by default.
   ACE_Thread_Semaphore (unsigned int count = 1, // By default make this unlocked.
-                        ACE_TCHAR const *name = nullptr,
+                        const ACE_TCHAR *name = nullptr,
                         void * = nullptr,
                         int max = 0x7FFFFFFF);
 
