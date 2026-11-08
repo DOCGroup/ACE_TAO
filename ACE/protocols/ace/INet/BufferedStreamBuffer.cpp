@@ -19,7 +19,7 @@ namespace ACE
         mode_ (mode),
         interceptor_ (nullptr)
       {
-        char_type* p = 0;
+        char_type* p {};
         ACE_NEW_NORETURN (p, char_type [bufsz]);
         this->buffer_.reset (p);
 

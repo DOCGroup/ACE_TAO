@@ -94,7 +94,7 @@ namespace ACE
             INET_HEX_DUMP (11, (LM_DEBUG, buffer, bytes_in, DLINFO
                                 ACE_TEXT ("ACE_IOS_StreamHandler::handle_input_i <--")));
 
-            ACE_Message_Block *mb = 0;
+            ACE_Message_Block *mb {};
             ACE_NEW_RETURN (mb, ACE_Message_Block (bytes_in), -1);
             mb->copy (buffer, bytes_in);
             ACE_Time_Value nowait (ACE_OS::gettimeofday ());
@@ -143,7 +143,7 @@ namespace ACE
       {
         INET_TRACE ("ACE_IOS_StreamHandler::handle_output_i");
 
-        ACE_Message_Block *mb = 0;
+        ACE_Message_Block *mb {};
         ACE_Time_Value nowait (ACE_OS::gettimeofday ());
         size_t bytes_out = 0;
         if (-1 != this->getq (mb, std::addressof (nowait)))
@@ -338,7 +338,7 @@ namespace ACE
         while (!this->msg_queue ()->is_empty () && char_length > 0)
           {
             ACE_Message_Block *mb {};
-            if (this->getq (mb, std::addressof (wait)) == -1)
+            if (this->getq (mb, &wait) == -1)
               {
                 if (ACE_OS::last_error () == EWOULDBLOCK)
                   break; // timeout; queue still empty
@@ -352,7 +352,7 @@ namespace ACE
               {
                 if ((mb_remain->length () + mb->length ()) < char_size)
                   {
-                    ACE_Message_Block *mb_new = 0;
+                    ACE_Message_Block *mb_new {};
                     ACE_NEW_NORETURN (mb,
                                       ACE_Message_Block (mb_remain->length () + mb->length ()));
                     if (mb_new == 0)
@@ -460,7 +460,7 @@ namespace ACE
                                                 std::addressof (this->notification_strategy_) : 0);
 
         size_t datasz = length * char_size;
-        ACE_Message_Block *mb = 0;
+        ACE_Message_Block *mb {};
         ACE_NEW_RETURN (mb, ACE_Message_Block (datasz), -1);
         mb->copy (static_cast<char const *> (buf), datasz);
         ACE_Time_Value nowait (ACE_OS::gettimeofday ());
