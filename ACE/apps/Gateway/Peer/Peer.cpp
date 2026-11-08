@@ -121,7 +121,7 @@ Peer_Handler::transmit_stdin ()
   int result {};
   if (this->connection_id_ != -1)
     {
-      ACE_Message_Block *mb = 0;
+      ACE_Message_Block *mb {};
 
       ACE_NEW_RETURN (mb,
                       ACE_Message_Block (sizeof (Event)),
@@ -573,7 +573,7 @@ Peer_Handler::await_connection_id ()
 int
 Peer_Handler::subscribe ()
 {
-  ACE_Message_Block *mb = 0;
+  ACE_Message_Block *mb {};
 
   ACE_NEW_RETURN (mb,
                   ACE_Message_Block (sizeof (Event)),

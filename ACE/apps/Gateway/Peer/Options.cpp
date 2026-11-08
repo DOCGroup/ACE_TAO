@@ -9,7 +9,7 @@
 #include "Options.h"
 
 // Static initialization.
-Options *Options::instance_ = 0;
+Options *Options::instance_ {};
 
 void
 Options::print_usage_and_die ()
