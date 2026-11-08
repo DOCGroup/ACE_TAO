@@ -171,9 +171,9 @@ TAO_RT_Invocation_Endpoint_Selector::endpoint_from_profile (
   bool all_endpoints_are_valid {};
   bool match_priority {};
   bool match_bands {};
-  CORBA::Short client_thread_priority {};
-  CORBA::Short min_priority {};
-  CORBA::Short max_priority {};
+  CORBA::Short client_thread_priority = 0;
+  CORBA::Short min_priority = 0;
+  CORBA::Short max_priority = 0;
 
   // If the priority model policy is not set.
   if (CORBA::is_nil (priority_model_policy.in ()))
@@ -204,7 +204,7 @@ TAO_RT_Invocation_Endpoint_Selector::endpoint_from_profile (
 
       if (protocol_hooks != nullptr)
         {
-          CORBA::Short server_priority {};
+          CORBA::Short server_priority = 0;
           CORBA::Boolean is_client_propagated {};
 
           // Check the priority model policy to see if it is client
