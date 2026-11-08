@@ -192,7 +192,7 @@ TAO_ClientRequestInfo::get_effective_component (IOP::ComponentId id)
   IOP::MultipleComponentProfile &components = ecs.components ();
 
   CORBA::ULong const len = components.length ();
-  for (CORBA::ULong i = 0; i < len; ++i)
+  for (CORBA::ULong i {}; i < len; ++i)
     {
       if (components[i].tag == id)
         {
@@ -236,8 +236,8 @@ TAO_ClientRequestInfo::get_effective_components (IOP::ComponentId id)
   IOP::TaggedComponentSeq *tagged_components {};
   IOP::TaggedComponentSeq_var safe_tagged_components;
 
-  CORBA::ULong const len = components.length ();
-  for (CORBA::ULong i = 0; i < len; ++i)
+  const CORBA::ULong len = components.length ();
+  for (CORBA::ULong i {}; i < len; ++i)
     {
       if (components[i].tag == id)
         {
@@ -476,7 +476,7 @@ TAO_ClientRequestInfo::exception_list (Dynamic::ExceptionList &exception_list)
     {
       exception_list.length (this->invocation_->operation_details ().ex_count ());
 
-      for (CORBA::ULong i = 0;
+      for (CORBA::ULong i {};
            i != this->invocation_->operation_details ().ex_count ();
            ++i)
         {
