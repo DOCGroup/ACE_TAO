@@ -193,7 +193,7 @@ TAO_DynUnion_i::set_from_any (CORBA::Any const& any)
   CORBA::ULong const count = unaliased->member_count ();
 
   CORBA::Boolean match {};
-  CORBA::ULong i {};
+  CORBA::ULong i;
 
   // Get the index.
   for (i = 0; i < count; ++i)

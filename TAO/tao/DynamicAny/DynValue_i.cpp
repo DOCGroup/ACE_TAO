@@ -403,7 +403,7 @@ TAO_DynValue_i::set_members_as_dyn_any (
     }
 
   // Check each member typecodes match.
-  CORBA::ULong i = 0u;
+  CORBA::ULong i {};
   for (; i < length; ++i)
     {
       CORBA::TypeCode_var
@@ -768,7 +768,7 @@ TAO_DynValue_i::to_outputCDR (TAO_OutputCDR &out_cdr)
       // order. NOTE these type_ids are the real / full /
       // non-dealliased versions not the dealliased ones that
       // are stored in the da_base_types_[] list.
-      CORBA::ULong i= 0u;
+      CORBA::ULong i {};
       for (CORBA::TypeCode_var
              next (CORBA::TypeCode::_duplicate (this->type_.in ()));
            i < trunc_ids;
