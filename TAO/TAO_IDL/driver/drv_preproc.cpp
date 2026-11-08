@@ -101,7 +101,7 @@ constexpr unsigned long DRV_MAX_ARGCOUNT = 1024;
 std::vector<std::basic_string<ACE_TCHAR>> DRV_arglist;
 
 static std::basic_string<ACE_TCHAR> output_arg_format;
-static size_t output_arg_index {};
+static std::size_t output_arg_index {};
 
 constexpr ACE_TCHAR TCHAR_DIR_DOT[] = ACE_TEXT(".");
 
@@ -288,8 +288,8 @@ DRV_cpp_init ()
   ACE_ARGV direct_input_arglist (
     ACE_TEXT_CHAR_TO_TCHAR (ACE_CC_PREPROCESSOR_DIRECT_INPUT_ARGS));
 
-  for (size_t i {};
-       i < static_cast<size_t> (direct_input_arglist.argc ());
+  for (std::size_t i {};
+       i < static_cast<std::size_t> (direct_input_arglist.argc ());
        ++i)
     {
       DRV_cpp_putarg (ACE_TEXT_ALWAYS_CHAR (direct_input_arglist[i]));
@@ -380,8 +380,8 @@ DRV_cpp_init ()
   ACE_ARGV platform_arglist (
     ACE_TEXT_CHAR_TO_TCHAR (platform_cpp_args.c_str ()));
 
-  for (size_t i {};
-       i < static_cast<size_t> (platform_arglist.argc ());
+  for (std::size_t i {};
+       i < static_cast<std::size_t> (platform_arglist.argc ());
        ++i)
     {
       // Check for an argument that specifies
@@ -446,7 +446,7 @@ DRV_sweep_dirs (std::string const& rel_path,
                             -1);
         }
 
-      size_t len {};
+      std::size_t len {};
 
       switch (stat_buf.st_mode & S_IFMT)
         {
