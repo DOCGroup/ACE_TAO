@@ -94,7 +94,7 @@ AST_EventType::dump (ACE_OSTREAM_TYPE &o)
     {
       this->dump_i (o, "supports ");
 
-      for (size_t i {}; i < this->pd_supports.size (); ++i)
+      for (std::size_t i {}; i < this->pd_supports.size (); ++i)
         {
           this->pd_supports[i]->local_name ()->dump (o);
 

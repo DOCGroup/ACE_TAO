@@ -102,8 +102,8 @@ AST_UnionBranch::~AST_UnionBranch () = default;
 void
 AST_UnionBranch::dump (ACE_OSTREAM_TYPE &o)
 {
-  size_t const l = this->label_list_length ();
-  for (size_t i {}; i < l; ++i)
+  std::size_t const l = this->label_list_length ();
+  for (std::size_t i {}; i < l; ++i)
     {
       this->dump_i (o, "case ");
 
@@ -157,7 +157,7 @@ AST_UnionBranch::labels () const
 AST_UnionLabel *
 AST_UnionBranch::label (size_t index)
 {
-  size_t i {};
+  std::size_t i {};
 
   for (UTL_LabellistActiveIterator iter (this->pd_ll.get ());
        !iter.is_done ();
@@ -179,7 +179,7 @@ AST_UnionBranch::label (size_t index) const
 {
   UTL_LabelList const *labels = this->pd_ll.get ();
 
-  for (size_t i {}; labels != nullptr; ++i)
+  for (std::size_t i {}; labels != nullptr; ++i)
     {
       if (i == index)
         {
@@ -255,7 +255,7 @@ AST_UnionBranch::add_labels (AST_Union *u)
 void
 AST_UnionBranch::coerce_labels (AST_Union *u)
 {
-  for (size_t i {}; i < this->label_list_length (); ++i)
+  for (std::size_t i {}; i < this->label_list_length (); ++i)
     {
       AST_UnionLabel * const ul = this->label (i);
 

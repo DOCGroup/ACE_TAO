@@ -120,7 +120,7 @@ AST_Array::compute_dims (UTL_ExprList *ds,
 
   UTL_ExprlistActiveIterator iter (ds);
 
-  for (size_t i {};
+  for (std::size_t i {};
        !iter.is_done () && i < nds;
        iter.next (), ++i)
     {
@@ -155,7 +155,7 @@ AST_Array::dump (ACE_OSTREAM_TYPE &o)
 
   this->local_name ()->dump (o);
 
-  for (size_t i {}; i < this->n_dims (); ++i)
+  for (std::size_t i {}; i < this->n_dims (); i++)
     {
       this->dump_i (o, "[");
 

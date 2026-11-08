@@ -600,7 +600,7 @@ AST_Structure::operator[] (size_t const index)
     {
       return nullptr;
     }
-  size_t i {};
+  std::size_t i {};
   for (UTL_ScopeActiveIterator si (this, UTL_Scope::IK_decls);
        !si.is_done ();
        si.next ())

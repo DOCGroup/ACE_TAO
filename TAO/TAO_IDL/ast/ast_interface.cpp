@@ -407,7 +407,7 @@ AST_Interface::redef_clash_populate_r (AST_Type *t)
       AST_Type_List const& parents = i->inherits ();
       size_t const n_parents = parents.size ();
 
-      for (size_t j {}; j < n_parents; ++j)
+      for (std::size_t j {}; j < n_parents; ++j)
         {
           this->redef_clash_populate_r (parents[j]);
         }
@@ -419,7 +419,7 @@ AST_Interface::redef_clash_populate_r (AST_Type *t)
       AST_Type_List const& supports = v->supports ();
       size_t const n_supports = supports.size ();
 
-      for (size_t i {}; i < n_supports; ++i)
+      for (std::size_t i {}; i < n_supports; ++i)
         {
           this->redef_clash_populate_r (supports[i]);
         }
@@ -430,7 +430,7 @@ AST_Interface::redef_clash_populate_r (AST_Type *t)
       AST_Type_List const& supports = c->supports ();
       size_t const n_supports = supports.size ();
 
-      for (size_t j {}; j < n_supports; ++j)
+      for (std::size_t j {}; j < n_supports; ++j)
         {
           this->redef_clash_populate_r (supports[j]);
         }
@@ -591,7 +591,7 @@ AST_Interface::redef_clash ()
   AST_Decl *group2_member_item {};
 
   // Now compare all pairs.
-  for (size_t i {}; i < this->insert_queue.size (); ++i)
+  for (std::size_t i {}; i < this->insert_queue.size (); ++i)
     {
       AST_Type *group1_member = this->insert_queue[i];
       UTL_Scope *s = DeclAsScope (group1_member);
@@ -707,7 +707,7 @@ AST_Interface::look_in_inherited (UTL_ScopedName *e,
   // (Don't leave the inheritance hierarchy, no module or global ...)
   // Find all and report ambiguous results as error.
 
-  for (size_t j {}; j < inherited.size (); ++j)
+  for (std::size_t j {}; j < inherited.size (); ++j)
     {
       AST_Interface *i = dynamic_cast<AST_Interface*> (inherited[j]);
 
@@ -773,7 +773,7 @@ AST_Interface::look_in_inherited_local (Identifier *e,
   AST_Type_List const& inherited = this->inherits ();
 
   /// OK, loop through inherited interfaces.
-  for (size_t j {}; j < inherited.size (); ++j)
+  for (std::size_t j {}; j < inherited.size (); ++j)
     {
       AST_Interface *i = dynamic_cast<AST_Interface*> (inherited[j]);
 
@@ -823,7 +823,7 @@ AST_Interface::lookup_for_add (AST_Decl *d)
         }
     }
 
-  for (size_t j {}; j < inherited.size (); ++j)
+  for (std::size_t j {}; j < inherited.size (); ++j)
     {
       prev = inherited[j]->lookup_by_name_local (id, false);
 
