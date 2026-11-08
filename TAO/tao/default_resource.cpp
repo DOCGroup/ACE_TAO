@@ -188,7 +188,7 @@ TAO_Default_Resource_Factory::init (int argc, ACE_TCHAR *argv[])
 
   this->parser_names_count_ = 0;
 
-  int curarg = 0;
+  int curarg {};
 
   for (curarg = 0; curarg < argc; ++curarg)
     {

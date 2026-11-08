@@ -241,7 +241,7 @@ int
 TAO_MProfile::remove_profile (TAO_Profile const *pfile)
 {
   TAO_PHandle h;
-  int found = 0;
+  int found {};
   for (h = 0; h < this->last_; ++h)
     {
       if (this->pfiles_[h]->is_equivalent (pfile))

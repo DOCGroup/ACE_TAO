@@ -1370,7 +1370,7 @@ CORBA::ORB_init (int &argc, ACE_TCHAR *argv[], char const *orbid)
   TAO::ORBInitializer_Registry_Adapter * orbinitializer_registry =
     oc.get ()->orbinitializer_registry ();
 
-  PortableInterceptor::SlotId slotid = 0;
+  PortableInterceptor::SlotId slotid {};
   size_t pre_init_count {};
 
   if (orbinitializer_registry != nullptr)
@@ -1672,7 +1672,7 @@ CORBA::ORB::ior_string_to_object (char const *str)
   ACE_CDR::mb_align (std::addressof (mb));
 
   char *buffer = mb.rd_ptr ();
-  char const *tmp = str;
+  const char *tmp = str;
   size_t len {};
 
   while (tmp [0] && tmp [1])
