@@ -455,7 +455,7 @@ namespace TAO
     Cache_ExtId key (prop);
     HASH_MAP_ENTRY *entry {};
     busy_count = 0;
-    int cache_status = 0;
+    int cache_status {};
     HASH_MAP_ENTRY *found_entry {};
 
     // loop until we find a usable transport, or until we've checked
@@ -745,7 +745,7 @@ namespace TAO
     {
       ACE_MT (ACE_GUARD_RETURN (ACE_Lock, ace_mon, *this->cache_lock_, 0));
 
-      DESCRIPTOR_SET sorted_set = nullptr;
+      DESCRIPTOR_SET sorted_set {};
       int const sorted_size = this->fill_set_i (sorted_set);
 
       // Only call close_entries () if sorted_set != 0.  It takes
@@ -768,7 +768,7 @@ namespace TAO
                 sorted_size));
             }
 
-          int count = 0;
+          int count {};
 
           for (int i = 0; count < amount && i < sorted_size; ++i)
             {
@@ -884,7 +884,7 @@ namespace TAO
   Transport_Cache_Manager_T<TT, TRDT, PSTRAT>::
     fill_set_i (DESCRIPTOR_SET& sorted_set)
   {
-    int current_size = 0;
+    int current_size {};
     int const cache_maximum = this->purging_strategy_->cache_maximum ();
 
     // set sorted_set to 0.  This signifies nothing to purge.
