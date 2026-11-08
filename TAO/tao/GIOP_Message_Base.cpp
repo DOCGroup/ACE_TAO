@@ -1744,7 +1744,7 @@ TAO_GIOP_Message_Base::parse_request_id (TAO_Queued_Data const *qd,
   // we pass it on to the higher layers of the ORB. So we dont to any
   // copies at all here. The same is also done in the higher layers.
 
-  ACE_Message_Block::Message_Flags flg = 0;
+  ACE_Message_Block::Message_Flags flg {};
   ACE_Data_Block *db {};
 
   // Get the flag in the message block

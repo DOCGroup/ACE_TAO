@@ -1263,8 +1263,8 @@ TAO_IIOP_Acceptor::parse_options (char const *str)
   ACE_CString **argv = nullptr;
   ACE_NEW_RETURN (argv, ACE_CString*[argc],-1);
 
-  ACE_CString::size_type begin = 0;
-  ACE_CString::size_type end = 0;
+  ACE_CString::size_type begin {};
+  ACE_CString::size_type end {};
   int result {};
   for (int j = 0; j < argc; ++j)
     {

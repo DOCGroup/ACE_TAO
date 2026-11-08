@@ -2921,8 +2921,8 @@ TAO_ORB_Core::resolve_rir (char const *name)
   // Check if a DefaultInitRef was specified.
   if (std::strlen (default_init_ref.in ()) != 0)
     {
-      static char const corbaloc_prefix[] = "corbaloc:";
-      static char const mcast_prefix[] = "mcast:";
+      static const char corbaloc_prefix[] = "corbaloc:";
+      static const char mcast_prefix[] = "mcast:";
       char object_key_delimiter {};
 
       ACE_CString list_of_profiles (default_init_ref.in ());
@@ -3767,7 +3767,7 @@ TAO_ORB_Core_instance ()
 
           try
             {
-              int argc = 0;
+              int argc {};
               ACE_TCHAR **const argv {};
               CORBA::ORB_var orb =
                 CORBA::ORB_init (argc, argv);
