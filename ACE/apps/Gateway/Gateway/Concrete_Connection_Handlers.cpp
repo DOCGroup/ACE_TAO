@@ -671,7 +671,7 @@ Thr_Consumer_Handler::svc ()
       // Since this method runs in its own thread it is OK to block on
       // output.
 
-      for (ACE_Message_Block *mb = 0;
+      for (ACE_Message_Block *mb {};
            this->msg_queue ()->dequeue_head (mb) != -1;
            )
         if (this->send (mb) == -1)

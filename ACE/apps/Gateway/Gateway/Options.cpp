@@ -9,7 +9,7 @@
 #include "ace/os_include/os_fcntl.h"
 
 // Static initialization.
-Options *Options::instance_ = 0;
+Options *Options::instance_ {};
 
 // Let's have a usage prompt.
 void

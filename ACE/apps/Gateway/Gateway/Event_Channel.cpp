@@ -49,7 +49,7 @@ Event_Channel::compute_performance_statistics ()
   // Iterate through the connection map summing up the number of bytes
   // sent/received.
 
-  for (CONNECTION_MAP_ENTRY *me = 0;
+  for (CONNECTION_MAP_ENTRY *me {};
        cmi.next (me) != 0;
        cmi.advance ())
     {
@@ -200,7 +200,7 @@ Event_Channel::routing_event (Event_Key *forwarding_address,
           // multi-threaded configuration.
           data->locking_strategy (Options::instance ()->locking_strategy ());
 
-          for (Connection_Handler **connection_handler = 0;
+          for (Connection_Handler **connection_handler {};
                dsi.next (connection_handler) != 0;
                dsi.advance ())
             {
@@ -369,7 +369,7 @@ Event_Channel::initiate_connector ()
       // Iterate through the Consumer Map connecting all the
       // Connection_Handlers.
 
-      for (CONNECTION_MAP_ENTRY *me = 0;
+      for (CONNECTION_MAP_ENTRY *me {};
            cmi.next (me) != 0;
            cmi.advance ())
         {
@@ -458,7 +458,7 @@ Event_Channel::close (u_long)
 
     // Iterate over all the handlers and shut them down.
 
-    for (CONNECTION_MAP_ENTRY *me = 0; // It's safe to reset me to 0.
+    for (CONNECTION_MAP_ENTRY *me {}; // It's safe to reset me to nullptr.
          cmi.next (me) != 0;
          cmi.advance ())
       {
@@ -493,7 +493,7 @@ Event_Channel::close (u_long)
   {
     CONNECTION_MAP_ITERATOR cmi (this->connection_map_);
 
-    for (CONNECTION_MAP_ENTRY *me = 0; // It's safe to reset me to 0.
+    for (CONNECTION_MAP_ENTRY *me {}; // It's safe to reset me to nullptr.
          cmi.next (me) != 0;
          cmi.advance ())
       {
