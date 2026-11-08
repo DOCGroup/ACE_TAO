@@ -71,7 +71,7 @@ TAO_Valuetype_Adapter_Impl::vf_map_rebind (char const *repo_id,
 }
 
 int
-TAO_Valuetype_Adapter_Impl::vf_map_unbind (char const *repo_id)
+TAO_Valuetype_Adapter_Impl::vf_map_unbind (const char *repo_id)
 {
   CORBA::ValueFactory factory {};
   int const result = map_.unbind (repo_id, factory);
