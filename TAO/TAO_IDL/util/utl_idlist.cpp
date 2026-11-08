@@ -315,7 +315,7 @@ UTL_IdList::get_string_copy () const
   size_t const delimiter_start = is_absolute () ? 1 : 0;
 
   std::string result;
-  size_t n {};
+  std::size_t n {};
   UTL_IdList const *item_list = this;
   while (item_list != nullptr)
     {
