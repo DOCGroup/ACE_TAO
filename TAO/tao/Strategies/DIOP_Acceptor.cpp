@@ -1124,8 +1124,8 @@ TAO_DIOP_Acceptor::parse_options (char const *str)
   //    `option1=foo'
   //    `option2=bar'
 
-  ACE_CString::size_type begin = 0;
-  ACE_CString::size_type end = 0;
+  ACE_CString::size_type begin {};
+  ACE_CString::size_type end {};
 
   for (CORBA::ULong j = 0; j < option_count;)
     {

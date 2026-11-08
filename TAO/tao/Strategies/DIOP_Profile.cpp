@@ -330,7 +330,7 @@ TAO_DIOP_Profile::hash (CORBA::ULong max)
 {
   // Get the hashvalue for all endpoints.
   CORBA::ULong hashval {};
-  for (TAO_DIOP_Endpoint *endp = std::addressof (this->endpoint_);
+  for (TAO_DIOP_Endpoint *endp = &this->endpoint_;
        endp != nullptr;
        endp = endp->next_)
     {

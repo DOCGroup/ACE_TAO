@@ -870,7 +870,7 @@ TAO_SCIOP_Acceptor::parse_multiple_hostnames (char const *hostnames,
 
   // Count the number of hostnames separated by "+"
   size_t num_hostnames {};
-  char *last = nullptr;
+  char *last {};
   const char* hostname = ACE_OS::strtok_r (hostnames_copy, "+", &last);
 
   while (hostname != nullptr) {
@@ -1008,8 +1008,8 @@ TAO_SCIOP_Acceptor::parse_options (char const *str)
   //    `option1=foo'
   //    `option2=bar'
 
-  ACE_CString::size_type begin = 0;
-  ACE_CString::size_type end = 0;
+  ACE_CString::size_type begin {};
+  ACE_CString::size_type end {};
 
   for (CORBA::ULong j = 0; j < option_count; ++j)
     {

@@ -269,7 +269,7 @@ TAO_SCIOP_Profile::hash (CORBA::ULong max)
 {
   // Get the hash value for all endpoints.
   CORBA::ULong hashval {};
-  for (TAO_SCIOP_Endpoint *endp = std::addressof (this->endpoint_);
+  for (TAO_SCIOP_Endpoint *endp = &this->endpoint_;
        endp != nullptr;
        endp = endp->next_)
     {

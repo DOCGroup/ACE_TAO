@@ -448,7 +448,7 @@ TAO_SHMIOP_Acceptor::parse_options (char const *str)
         ++option_count;
       }
 
-  ACE_CString::size_type const begin = 0;
+  ACE_CString::size_type const begin {};
   ACE_CString::size_type const end = (option_count > 1) ? options.find (option_delimiter, begin) : len;
 
   if (end == begin)
