@@ -36,9 +36,7 @@ size_t
 TAO_Acceptor_Registry::endpoint_count ()
 {
   size_t count {};
-  const TAO_AcceptorSetIterator end = this->end ();
-
-  for (TAO_AcceptorSetIterator i = this->begin (); i != end; ++i)
+  for (std::unique_ptr<TAO_Acceptor> const& acceptor : this->acceptors_)
     {
       count += (*i)->endpoint_count ();
     }
@@ -128,11 +126,7 @@ TAO_Acceptor_Registry::open (TAO_ORB_Core *orb_core,
   // Count the maximum number of endpoints in the set.  This will be
   // the maximum number of acceptors that need to be created.
   size_t acceptor_count {};
-  TAO_EndpointSetIterator endpts (endpoint_set);
-
-  for (ACE_CString *ep = nullptr;
-       endpts.next (ep) != 0;
-       endpts.advance ())
+  for (ACE_CString const& iop : endpoint_set)
     {
       const ACE_CString &iop = (*ep);
 

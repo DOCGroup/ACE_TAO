@@ -65,7 +65,10 @@ TAO_Adapter_Registry::check_close (int wait_for_completion)
 void
 TAO_Adapter_Registry::insert (TAO_Adapter *adapter)
 {
-  if (this->adapters_capacity_ == this->adapters_count_)
+  int const priority = adapter->priority ();
+  adapter_container_type::difference_type insertion_offset {};
+  adapter_container_type::const_iterator position = this->adapters_.begin ();
+  for (; position != this->adapters_.end (); ++position, ++insertion_offset)
     {
       this->adapters_capacity_ *= 2;
       TAO_Adapter **tmp = nullptr;

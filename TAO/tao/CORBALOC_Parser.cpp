@@ -137,11 +137,7 @@ TAO_CORBALOC_Parser::parse_string (char const *ior, CORBA::ORB_ptr orb)
     size_t ndx = endpoints.size();
     endpoints.size(ndx+1);
     bool uiop_compatible {};
-    TAO_ConnectorSetIterator conn_iter = nullptr;
-    for (conn_iter = conn_reg->begin();
-         conn_iter != conn_reg->end() &&
-           endpoints[ndx].profile_ == nullptr;
-         conn_iter ++)
+    for (std::unique_ptr<TAO_Connector> const& connector : *conn_reg)
       {
         endpoints[ndx].profile_ =
           (*conn_iter)->corbaloc_scan(ior,len);

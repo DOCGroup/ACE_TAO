@@ -227,7 +227,7 @@ int
 TAO_OutputCDR::offset (char* pos)
 {
   int offset {};
-  ACE_Message_Block const * cur_mb = this->begin ();
+  const ACE_Message_Block * cur_mb = this->begin ();
   char* wr_ptr = this->current ()->wr_ptr ();
   bool found {};
 

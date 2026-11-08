@@ -35,9 +35,7 @@ TAO_Service_Context_Registry::generate_service_context (
   TAO_OutputCDR &msg)
 {
   int result {};
-  for (Table::iterator x = this->registry_.begin ();
-       x != this->registry_.end ();
-       ++x)
+  for (Table::value_type const &entry : this->registry_)
     {
       if ((*x).second->generate_service_context (
         stub, transport, opdetails, spec, msg) == -1)

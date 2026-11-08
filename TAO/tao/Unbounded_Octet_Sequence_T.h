@@ -276,8 +276,8 @@ public:
       }
     else
       {
-        size_t offset = 0;
-        for (ACE_Message_Block const *i = rhs.mb_; i != nullptr; i = i->cont ())
+        size_t offset {};
+        for (const ACE_Message_Block *i = rhs.mb_; i != nullptr; i = i->cont ())
           {
             ACE_OS::memcpy (tmp.buffer_ + offset,
                             i->rd_ptr (),

@@ -171,7 +171,7 @@ int
 TAO::Storable_FlatFileStream::open()
 {
   // For now, three flags exist "r", "w",  and "c"
-  int flags = 0;
+  int flags {};
   const char *fdmode {};
   if( std::strchr(mode_.c_str(), 'r') )
     if( std::strchr(mode_.c_str(), 'w') )
@@ -339,7 +339,7 @@ TAO::Storable_FlatFileStream::funlock (int whence, int start, int len)
 time_t
 TAO::Storable_FlatFileStream::last_changed ()
 {
-  time_t mtime = 0;
+  time_t mtime {};
   int result = -1;
   if (filelock_.handle_ != ACE_INVALID_HANDLE)
     {
@@ -436,8 +436,8 @@ TAO::Storable_Base &
 TAO::Storable_FlatFileStream::operator >> (ACE_CString& str)
 {
   int bufSize {};
-  ACE_CString::size_type const max_buf_len =
-    ACE_Numeric_Limits<ACE_CString::size_type>::max ();
+  std::string::size_type const max_buf_len =
+    ACE_Numeric_Limits<std::string::size_type>::max ();
   int const max_int = ACE_Numeric_Limits<int>::max ();
   switch (fscanf(fl_, "%d\n", std::addressof (bufSize)))
     {
@@ -760,7 +760,7 @@ TAO::Storable_FlatFileFactory::is_nfs (const ACE_CString& directory)
       ACE_OS::strcpy (pos,directory.c_str());
       dir = rpath;
     }
-  size_t match = 0;
+  size_t match {};
   size_t dirlen = std::strlen(dir);
   struct mntent *ent {};
   const char *fname = "/etc/mtab";
