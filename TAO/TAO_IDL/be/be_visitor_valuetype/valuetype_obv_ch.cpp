@@ -85,6 +85,7 @@ be_visitor_valuetype_obv_ch::visit_valuetype (be_valuetype *node)
       //
 
       int i {};
+      AST_Type *inherited {};
 
       for (; i < node->n_inherits (); ++i)
         {

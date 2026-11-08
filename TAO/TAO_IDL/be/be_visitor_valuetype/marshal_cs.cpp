@@ -300,7 +300,7 @@ int
 be_visitor_valuetype_marshal_cs::gen_fields (be_valuetype *node,
                                              be_visitor_context &ctx)
 {
-  size_t n_processed {};
+  std::size_t n_processed {};
   TAO_OutStream *os = ctx.stream ();
   this->elem_number_ = 0;
 
