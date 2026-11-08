@@ -219,7 +219,7 @@ FE_InterfaceHeader::compile_one_inheritance (AST_Type *i)
       AST_Interface_List const& parents = iface->inherits_flat ();
       size_t const num_parents = parents.size ();
 
-      for (size_t j {}; j < num_parents; ++j)
+      for (std::size_t j {}; j < num_parents; ++j)
         {
           AST_Interface *tmp =
             dynamic_cast<AST_Interface*> (parents[j]);
@@ -423,7 +423,7 @@ FE_InterfaceHeader::already_seen (AST_Type *ip)
   AST_Param_Holder *ph =
     dynamic_cast<AST_Param_Holder*> (ip);
 
-  for (size_t i {}; i < this->iseen_.size (); ++i)
+  for (std::size_t i {}; i < this->iseen_.size (); ++i)
     {
       AST_Param_Holder *tmp =
         dynamic_cast<AST_Param_Holder*> (this->iseen_[i]);
@@ -452,7 +452,7 @@ FE_InterfaceHeader::already_seen (AST_Type *ip)
 bool
 FE_InterfaceHeader::already_seen_flat (AST_Interface *ip)
 {
-  for (size_t i {}; i < this->iseen_flat_.size (); ++i)
+  for (std::size_t i {}; i < this->iseen_flat_.size (); ++i)
     {
       if (this->iseen_flat_[i] == ip)
         {

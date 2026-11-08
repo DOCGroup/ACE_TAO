@@ -167,7 +167,11 @@ FE_OBVHeader::compile_supports (UTL_NameList *supports)
       return;
     }
 
-  size_t i {};
+  AST_Decl *d {};
+  UTL_ScopedName *item {};
+  AST_Interface *iface {};
+  AST_Type *t {};
+  std::size_t i {};
 
   for (UTL_NamelistActiveIterator l (supports); !l.is_done (); l.next ())
     {
@@ -290,7 +294,11 @@ FE_OBVHeader::check_concrete_supported_inheritance (AST_Interface *d)
       return true;
     }
 
-  for (size_t i {}; i < this->iseen_.size (); ++i)
+  AST_ValueType *vt {};
+  AST_Type *concrete {};
+  AST_Interface *ancestor {};
+
+  for (std::size_t i {}; i < this->iseen_.size (); ++i)
     {
       AST_ValueType * const vt = dynamic_cast<AST_ValueType*> (this->iseen_[i]);
       AST_Type * const concrete = vt->supports_concrete ();
@@ -305,7 +313,7 @@ FE_OBVHeader::check_concrete_supported_inheritance (AST_Interface *d)
           return true;
         }
 
-      for (size_t j {}; j < d->n_inherits_flat (); ++j)
+      for (std::size_t j {}; j < d->n_inherits_flat (); ++j)
         {
           AST_Interface * const ancestor = d->inherits_flat ()[j];
 
