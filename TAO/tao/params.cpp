@@ -230,7 +230,7 @@ TAO_ORB_Parameters::check_preferred_interfaces_string (char const *s)
   // treated as wildcards.
   bool expect_assign {};
   bool expect_comma {};
-  bool expect_wild = true;
+  bool expect_wild {true};
   bool found_remote {};
 
   for (char const *p = s; *p; ++p) switch (*p)
