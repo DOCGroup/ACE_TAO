@@ -173,7 +173,7 @@ Fixed_Priority_Scheduler::receive_request (PortableInterceptor::ServerRequestInf
 
       DT_TEST::instance ()->dt_creator ()->log_msg (ACE_TEXT_ALWAYS_CHAR(msg));
 
-      RTScheduling::Current::IdType* guid = 0;
+      RTScheduling::Current::IdType *guid {};
       ACE_NEW (guid,
                RTScheduling::Current::IdType);
 
