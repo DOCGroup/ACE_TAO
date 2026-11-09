@@ -294,7 +294,7 @@ Event_Channel::complete_connection_connection (Connection_Handler *connection_ha
 
   // Send the connection id to the peerd.
 
-  ssize_t const n = connection_handler->peer ().send ((const void *) &id,
+  ssize_t const n = connection_handler->peer ().send (&id,
                                                 sizeof id);
 
   if (n != (ssize_t) sizeof id)

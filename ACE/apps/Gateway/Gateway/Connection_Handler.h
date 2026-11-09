@@ -37,7 +37,7 @@ public:
   Connection_Handler ();
 
   /// Real constructor.
-  Connection_Handler (Connection_Config_Info const &);
+  explicit Connection_Handler (Connection_Config_Info const &);
   Connection_Handler (Connection_Handler const &) = delete;
   Connection_Handler (Connection_Handler &&) = delete;
   Connection_Handler &operator= (Connection_Handler const &) = delete;
@@ -116,13 +116,13 @@ protected:
   size_t total_bytes_ {};
 
   /// The current state of the proxy.
-  State state_;
+  State state_ {Connection_Handler::IDLE};
 
   /// Amount of time to wait between reconnection attempts.
-  long timeout_;
+  long timeout_ {1};
 
   /// Maximum amount of time to wait between reconnection attempts.
-  long max_timeout_;
+  long max_timeout_ {1};
 
   /// Indicates which role the proxy plays ('S' == Supplier and 'C' ==
   /// Consumer).
@@ -145,8 +145,8 @@ protected:
 class Connection_Handler_Factory
 {
 public:
-  /// Make the appropriate type of @c Connection_Handler, based on the
-  /// @c Connection_Config_Info parameter.
+  /// Make the appropriate type of <Connection_Handler>, based on the
+  /// <Connection_Config_Info> parameter.
   Connection_Handler *make_connection_handler (Connection_Config_Info const &);
 };
 

@@ -67,8 +67,8 @@ public:
                   Connection_Handler *&);
   /// @}
 
-  /// Subscribe the @c Consumer_Dispatch_Set to receive events that
-  /// match @c Event_Key.
+  /// Subscribe the <Consumer_Dispatch_Set> to receive events that
+  /// match <Event_Key>.
   int subscribe (Event_Key const &event_addr,
                  Consumer_Dispatch_Set *cds);
 
