@@ -5,13 +5,32 @@
 #include "ace/Task.h"
 #include <iostream>
 
+class MessengerShutdownTimer;
+
 class MessengerServer
 {
 public:
-  //Constructor
-  MessengerServer (CORBA::ORB_ptr orb);
-  //Destructor
-  virtual ~MessengerServer ();
+  struct Options
+  {
+    enum class ShutdownMethod
+    {
+      client_call,
+      polling_loop,
+      timer,
+      console_input,
+      run_time_value
+    };
+
+    ShutdownMethod shutdown_method {ShutdownMethod::client_call};
+    ACE_TString ior_output_file {ACE_TEXT ("test.ior")};
+    int loop_iterations {};
+    int timeout {};
+  };
+
+  explicit MessengerServer (CORBA::ORB_ptr orb);
+
+  ~MessengerServer ();
+
   MessengerServer (MessengerServer const &) = delete;
   MessengerServer (MessengerServer &&) = delete;
   MessengerServer &operator= (MessengerServer const &) = delete;

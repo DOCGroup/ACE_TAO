@@ -16,7 +16,6 @@ MessengerServer::ShutdownMethod s_method = MessengerServer::s_client_call;
 int loop_iterations;
 int timeout;
 
-// Constructor.
 MessengerServer::MessengerServer (CORBA::ORB_ptr orb)
   : orb_(CORBA::ORB::_duplicate(orb))
   , monitor_(0)
