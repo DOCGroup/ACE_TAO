@@ -4,11 +4,6 @@
 #include "tao/Exception.h"
 
 
-Server_ORBInitializer2::Server_ORBInitializer2 ()
-  : sri_ (0)
-{
-}
-
 void
 Server_ORBInitializer2::pre_init (PortableInterceptor::ORBInitInfo_ptr)
 {
@@ -31,9 +26,9 @@ Server_ORBInitializer2::register_server_request_interceptors (PortableIntercepto
   // The ServerRequestInterceptor_var adopts the ACE_NEW_THROW_EX allocation.
   PortableInterceptor::ServerRequestInterceptor_var
     server_interceptor = sri;
-  this->sri_ = sri;
 
   info->add_server_request_interceptor (server_interceptor.in ());
+  this->sri_ = sri;
 }
 
 void
