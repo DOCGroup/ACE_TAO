@@ -130,21 +130,22 @@ protected:
 
   /// Pointer-to-member-function for the current action to run in this
   /// state.  This points to one of the preceding 3 methods.
-  int (Peer_Handler::*do_action_)();
+  int (Peer_Handler::*do_action_)() {};
 
   /// Connection ID of the peer, which is obtained from the gatewayd.
-  CONNECTION_ID connection_id_;
+  CONNECTION_ID connection_id_ {-1};
 
   /// Keep track of event fragments that arrive in non-blocking recv's
   /// from the gatewayd.
-  ACE_Message_Block *msg_frag_;
+  /// This handler owns the fragment until it is released or passed on.
+  ACE_Message_Block *msg_frag_ {};
 
   /// The total number of bytes sent/received to the gatewayd thus far.
   size_t total_bytes_ {};
 
   /// Used to call register_stdin_handle only once.  Otherwise, thread
   /// leak will occur on Win32.
-  int first_time_;
+  bool first_time_ {true};
 };
 
 #if defined ACE_HAS_EXPLICIT_TEMPLATE_INSTANTIATION_EXPORT
@@ -181,7 +182,7 @@ private:
   /// Factor out common code for initializing the @c Peer_Acceptor.
   int open_acceptor (u_short port);
 
-  /// Pointer to <Peer_Handler> allocated just once.
+  /// Pointer to <Peer_Handler> allocated once and destroyed by ACE_Acceptor.
   Peer_Handler *peer_handler_ {};
 
   /// Our acceptor addr.
