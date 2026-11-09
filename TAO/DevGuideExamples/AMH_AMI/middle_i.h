@@ -30,8 +30,10 @@ private:
 class  Middle_i : public virtual POA_Middle
 {
 public:
-  //Constructor
-  Middle_i (Inner_ptr inner);
+  explicit Middle_i (Inner_ptr inner);
+
+  char *get_the_answer (char const *question) override;
+
   Middle_i (Middle_i const &) = delete;
   Middle_i (Middle_i &&) = delete;
   Middle_i &operator= (Middle_i const &) = delete;

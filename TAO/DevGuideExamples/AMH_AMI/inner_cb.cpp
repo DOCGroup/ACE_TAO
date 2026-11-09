@@ -1,8 +1,7 @@
 #include "amh_ami_pch.h"
 #include "inner_cb.h"
 #include <iostream>
-#include <memory>
-// Implementation skeleton constructor
+
 Inner_callback_i::Inner_callback_i (PortableServer::POA_ptr p,
                                     AMH_MiddleResponseHandler_ptr rh)
   : poa_ (PortableServer::POA::_duplicate (p)),
