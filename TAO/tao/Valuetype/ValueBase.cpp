@@ -1223,7 +1223,7 @@ CORBA::ValueBase::_tao_read_repository_id (TAO_InputCDR& strm,
 {
   CORBA::ULong length {};
 
-  size_t const buffer_size = strm.length();
+  std::size_t const buffer_size = strm.length();
 
   if (!strm.read_ulong (length))
     {
@@ -1315,7 +1315,7 @@ CORBA::ValueBase::_tao_read_codebase_url (TAO_InputCDR& strm,
 {
   CORBA::ULong length {};
 
-  size_t const buffer_size = strm.length();
+  std::size_t const buffer_size = strm.length();
 
   if (!strm.read_ulong (length))
     {
