@@ -34,8 +34,7 @@ public:
                     INT_ID item_array [],
                     int order_index []);
 
-  /// Destructor.
-  ~ACE_RB_Tree_Test ();
+  ~ACE_RB_Tree_Test () = default;
 
   /// Run the individual interface and iteration tests in order.
   void run_test ();
