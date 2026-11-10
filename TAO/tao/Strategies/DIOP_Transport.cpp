@@ -49,10 +49,8 @@ TAO_DIOP_Transport::send (iovec *iov, int iovcnt,
   ACE_INET_Addr const &addr = this->connection_handler_->addr ();
 
   ssize_t bytes_to_send {};
-  for (int i = 0; i < iovcnt; i++)
-    {
-      bytes_to_send += iov[i].iov_len;
-    }
+  for (int i {}; i < iovcnt; ++i)
+     bytes_to_send += iov[i].iov_len;
 
   this->connection_handler_->peer ().send (iov, iovcnt, addr);
 

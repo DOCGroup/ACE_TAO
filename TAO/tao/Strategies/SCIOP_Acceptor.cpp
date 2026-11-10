@@ -385,7 +385,8 @@ TAO_SCIOP_Acceptor::open (TAO_ORB_Core *orb_core,
       }
 
     // Put secondary ip address into the array
-    secondary_ip_addrs[i++] = temp_addr.get_ip_address();
+    secondary_ip_addrs[i] = temp_addr.get_ip_address();
+    ++i;
   }
 
   // Populate our ACE_Multihomed_INET_Addr with all the right
@@ -557,7 +558,7 @@ TAO_SCIOP_Acceptor::open_i (ACE_Multihomed_INET_Addr const& addr,
       bool found_a_port {};
       ACE_UINT32 const last_port = (std::min) (requested_port + this->port_span_ - 1, ACE_MAX_DEFAULT_PORT);
 
-      for (ACE_UINT32 p = requested_port; p <= last_port; p++)
+      for (ACE_UINT32 p = requested_port; p <= last_port; ++p)
         {
           if (TAO_debug_level > 5)
             {
@@ -897,7 +898,8 @@ TAO_SCIOP_Acceptor::parse_multiple_hostnames (char const *hostnames,
 
   while (index < num_hostnames) {
     ACE_CString hostname_object(hostname);
-    hostnames_out.set(hostname_object, index++);
+    hostnames_out.set (hostname_object, index);
+    ++index;
 
     hostname = ACE_OS::strtok_r (0, "+", &last);
   }
