@@ -74,8 +74,10 @@ public:
 
   /// Constructor used if create_related is used to create the lock
   /// set.
-  CC_LockSet (CosConcurrencyControl::LockSet_ptr related);
-  ~CC_LockSet () override;
+  explicit CC_LockSet (CosConcurrencyControl::LockSet_ptr related);
+
+  ~CC_LockSet () override = default;
+
   CC_LockSet (CC_LockSet const &) = delete;
   CC_LockSet &operator = (CC_LockSet const &) = delete;
   CC_LockSet (CC_LockSet &&) = delete;
@@ -125,11 +127,6 @@ private:
   /// not. Returns 1 if the semaphore should be locked.
   int lock_i (CC_LockModeEnum lm);
 
-  // int unlock_i (CosConcurrencyControl::lock_mode lm);
-  // This function is not necessary because we lock access to the data
-  // and unlocks the semaphore until an invalid lock mode is first on
-  // the queue. Thereafter we release the lock.
-
   /// Locks the access to the data and determines whether to return
   /// true or false. Returns 1 if true should be returned.
   int try_lock_i (CC_LockModeEnum lm);
@@ -156,10 +153,14 @@ private:
    */
   ACE_Token semaphore_;
 
-  // A related lock set could be tracked by a pointer. Transactions are
-  // not supported, so there should be no reason to drop lock sets
-  // together. LockSetCoordinator, which would drop the locks, is not
-  // implemented.
+  /**
+   * If this lock set is related to another lock set, this is the
+   * pointer to the related lock set. This is a really simple
+   * solution, but since transactions are not supported in the first
+   * version there should be no reason to drop lock sets together. The
+   * <LockSetCoordinator> is not implemented (it has the
+   * responsibilities of dropping the locks).
+   */
   /// Mapping between requested and held lock modes. Used by compatible
   /// (...).  Uses the internal enumeration as indices.
   static CORBA::Boolean const compatible_[NUMBER_OF_LOCK_MODES][NUMBER_OF_LOCK_MODES];
