@@ -47,13 +47,14 @@ class TAO_LB_ORBInitializer
     public virtual ::CORBA::LocalObject
 {
 public:
+  TAO_LB_ORBInitializer (CORBA::StringSeq const & object_groups,
+                         CORBA::StringSeq const & repository_ids,
+                         char const * location);
+
   TAO_LB_ORBInitializer (TAO_LB_ORBInitializer const &) = delete;
   TAO_LB_ORBInitializer (TAO_LB_ORBInitializer &&) = delete;
   TAO_LB_ORBInitializer & operator= (TAO_LB_ORBInitializer const &) = delete;
   TAO_LB_ORBInitializer & operator= (TAO_LB_ORBInitializer &&) = delete;
-  TAO_LB_ORBInitializer (CORBA::StringSeq const & object_groups,
-                         CORBA::StringSeq const & repository_ids,
-                         char const * location);
 
   /**
    * @name PortableInterceptor::ORBInitializer Methods
