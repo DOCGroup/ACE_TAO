@@ -482,8 +482,8 @@ TAO_PropertySet::is_type_allowed (CORBA::TypeCode_ptr type)
     return true;
 
   // Check in the allowed_property_types sequence.
-  CORBA::Boolean ret_val = false;
-  for (CORBA::ULong ti = 0;
+  CORBA::Boolean ret_val {};
+  for (CORBA::ULong ti {};
        ti < this->allowed_property_types_.length ();
        ti++)
     {
