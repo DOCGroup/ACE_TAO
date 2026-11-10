@@ -87,7 +87,7 @@ TAO_IOR_Manipulation_impl::merge_iors (TAO_IOP::TAO_IOR_Manipulation::IORList co
   TAO_Stub_Auto_Ptr safe_stub (stub);
 
   // Create the CORBA level proxy
-  CORBA::Object_ptr temp_obj = CORBA::Object::_nil ();
+  CORBA::Object_ptr temp_obj {};
   ACE_NEW_THROW_EX (temp_obj,
                     CORBA::Object (safe_stub.get ()),
                     CORBA::NO_MEMORY ());
@@ -172,7 +172,7 @@ TAO_IOR_Manipulation_impl::remove_profiles (
   TAO_Stub_Auto_Ptr safe_stub (stub);
 
   // Create the CORBA level proxy
-  CORBA::Object_ptr temp_obj = CORBA::Object::_nil ();
+  CORBA::Object_ptr temp_obj {};
   ACE_NEW_THROW_EX (temp_obj,
                     CORBA::Object (safe_stub.get ()),
                     CORBA::NO_MEMORY ());

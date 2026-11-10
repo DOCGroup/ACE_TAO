@@ -33,7 +33,7 @@ TAO_IORManip_Filter::sanitize (CORBA::Object_ptr object, TAO_Profile *guideline)
   CORBA::String_var id =
       CORBA::string_dup (object->_stubobj ()->type_id.in ());
 
-  TAO_ORB_Core *orb_core = object->_stubobj ()->orb_core ();
+  TAO_ORB_Core *orb_core {object->_stubobj ()->orb_core ()};
   if (orb_core == nullptr)
     {
       orb_core = TAO_ORB_Core_instance ();
@@ -47,7 +47,7 @@ TAO_IORManip_Filter::sanitize (CORBA::Object_ptr object, TAO_Profile *guideline)
   TAO_Stub_Auto_Ptr safe_stub (stub);
 
   // Create the CORBA level proxy
-  CORBA::Object_ptr temp_obj = CORBA::Object::_nil ();
+  CORBA::Object_ptr temp_obj {};
   ACE_NEW_THROW_EX (temp_obj,
                     CORBA::Object (safe_stub.get ()),
                     CORBA::NO_MEMORY ());
