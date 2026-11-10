@@ -15,10 +15,6 @@ TAO_Security_Current::TAO_Security_Current (size_t tss_slot,
 {
 }
 
-TAO_Security_Current::~TAO_Security_Current ()
-{
-}
-
 Security::AttributeList *
 TAO_Security_Current::get_attributes (Security::AttributeTypeList const & attributes)
 {

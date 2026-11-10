@@ -33,11 +33,7 @@ namespace TAO
         public virtual ::CORBA::LocalObject
     {
     public:
-      SecurityManager (SecurityManager const &) = delete;
-      SecurityManager (SecurityManager &&) = delete;
-      SecurityManager &operator= (SecurityManager const &) = delete;
-      SecurityManager &operator= (SecurityManager &&) = delete;
-      SecurityManager (SecurityLevel3::CredentialsCurator_ptr cc);
+      explicit SecurityManager (SecurityLevel3::CredentialsCurator_ptr cc);
 
       /**
        * @name SecurityLevel3::SecurityManager Methods

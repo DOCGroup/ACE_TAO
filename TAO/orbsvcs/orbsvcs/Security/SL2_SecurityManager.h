@@ -145,10 +145,6 @@ namespace TAO
         public virtual ::CORBA::LocalObject
     {
     public:
-      SecurityManager (SecurityManager const &) = delete;
-      SecurityManager (SecurityManager &&) = delete;
-      SecurityManager &operator= (SecurityManager const &) = delete;
-      SecurityManager &operator= (SecurityManager &&) = delete;
       SecurityManager (/* not sure what's needed yet */);
 
       /**
