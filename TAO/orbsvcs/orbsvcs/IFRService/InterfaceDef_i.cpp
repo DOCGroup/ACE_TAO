@@ -1038,6 +1038,7 @@ TAO_InterfaceDef_i::inherited_attributes (std::deque<ACE_Configuration_Section_K
 
   size_t size = path_queue.size ();
   ACE_Configuration_Section_Key base_key, attrs_key, attr_key;
+  int status {};
   ACE_TString path_name;
   u_int count {};
 

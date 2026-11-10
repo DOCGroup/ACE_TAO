@@ -178,8 +178,8 @@ TAO_ComponentDef_i::describe_i ()
     }
 
   cd.supported_interfaces.length (count);
-  char *stringified = {};
-  CORBA::ULong i = 0;
+  char *stringified {};
+  CORBA::ULong i {};
 
   for (i = 0; i < count; ++i)
     {
