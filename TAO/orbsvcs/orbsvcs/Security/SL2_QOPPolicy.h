@@ -45,11 +45,7 @@ namespace TAO
         public virtual ::CORBA::LocalObject
     {
     public:
-      QOPPolicy (::Security::QOP qop);
-      QOPPolicy (QOPPolicy const &) = delete;
-      QOPPolicy (QOPPolicy &&) = delete;
-      QOPPolicy &operator= (QOPPolicy const &) = delete;
-      QOPPolicy &operator= (QOPPolicy &&) = delete;
+      explicit QOPPolicy (::Security::QOP qop);
 
       /**
        * @name CORBA::Policy Methods
