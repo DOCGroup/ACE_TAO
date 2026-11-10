@@ -14,15 +14,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO::HTIOP::Protocol_Factory::Protocol_Factory ()
   : TAO_Protocol_Factory (OCI_TAG_HTIOP_PROFILE),
-     ht_env_ (nullptr),
-     inside_ (-1)
+    inside_ {-1}
 {
 }
 
-TAO::HTIOP::Protocol_Factory::~Protocol_Factory ()
-{
-  delete this->ht_env_;
-}
+TAO::HTIOP::Protocol_Factory::~Protocol_Factory () = default;
 
 int
 TAO::HTIOP::Protocol_Factory::match_prefix (const ACE_CString &prefix)
@@ -47,15 +43,15 @@ int
 TAO::HTIOP::Protocol_Factory::init (int argc,
                                   ACE_TCHAR* argv[])
 {
-  const ACE_TCHAR * config_file {};
-  const ACE_TCHAR * persist_file {};
-  unsigned proxy_port = 0;
-  const ACE_TCHAR * proxy_host {};
+  ACE_TCHAR const *config_file {};
+  ACE_TCHAR const *persist_file {};
+  unsigned proxy_port {};
+  ACE_TCHAR const *proxy_host {};
 
   ACE_stat statbuf;
   int use_registry = 0;
 
-  for (int i = 0; i < argc; i++)
+  for (int i {}; i < argc; ++i)
     {
       if (ACE_OS::strcasecmp(argv[i], ACE_TEXT("-config")) == 0)
         {

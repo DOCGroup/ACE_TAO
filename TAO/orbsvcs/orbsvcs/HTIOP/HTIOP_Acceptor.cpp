@@ -730,13 +730,7 @@ TAO::HTIOP::Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
   size_t lo_cnt {};  // Loopback interface count
   for (size_t j = 0; j < if_cnt; ++j)
     if (inet_addrs[j].is_loopback ())
-    {
-      lo_cnt++;
-    }
-
-  // The instantiation for this template is in
-  // HTIOP/HTIOP_Connector.cpp.
-  std::unique_ptr<ACE_INET_Addr[]> safe_if_addrs (inet_addrs);
+      ++lo_cnt;
 
   // If the loopback interface is the only interface then include it
   // in the list of interfaces to query for a hostname, otherwise
@@ -810,7 +804,7 @@ TAO::HTIOP::Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
         return -1;
       }
 
-      host_cnt++;
+      ++host_cnt;
     }
 
   return 0;
@@ -902,9 +896,7 @@ TAO::HTIOP::Acceptor::parse_options (char const *str)
   // before the object key.
   for (size_t i = 0; i < len; ++i)
     if (options[i] == option_delimiter)
-    {
-      option_count++;
-    }
+      ++option_count;
 
   // The idea behind the following loop is to split the options into
   // (option, name) pairs.
