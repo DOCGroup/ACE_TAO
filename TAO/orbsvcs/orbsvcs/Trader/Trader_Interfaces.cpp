@@ -740,6 +740,7 @@ seen_request_id (TAO_Policies& policies,
                  CosTrading::Admin::OctetSeq const*& seq)
 {
   CORBA::Boolean return_value {};
+  std::unique_ptr<CosTrading::Admin::OctetSeq const> request_id;
 
   seq = policies.request_id ();
 
