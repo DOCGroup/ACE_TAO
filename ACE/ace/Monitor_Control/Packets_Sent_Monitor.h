@@ -68,8 +68,6 @@ namespace ACE
       /// Overridden reset, calls platform-specific reset.
       void clear_i () override;
 
-    private:
-      static const char* default_name_;
     };
   }
 }

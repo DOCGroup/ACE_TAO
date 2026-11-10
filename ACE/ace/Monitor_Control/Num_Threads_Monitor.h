@@ -52,9 +52,6 @@ namespace ACE
       /// Overridden reset, calls platform-specific reset.
       void clear_i () override;
 
-    private:
-      static const char* default_name_;
-
 #if defined (ACE_LINUX)
       FILE *file_ptr_;
       char buf_[1024];
