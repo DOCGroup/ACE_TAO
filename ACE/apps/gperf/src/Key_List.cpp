@@ -1545,26 +1545,17 @@ Key_List::output_hash_function ()
 
               // Break these options up for speed (gee, is this misplaced efficiency or what?!
               if (option[STRCASECMP])
+
                 for (i = max_key_len; i > 0; --i)
-                  {
-                    ACE_OS::printf ("      case %d:\n        hval += asso_values[static_cast<unsigned char> "
-                                    "(charmap[static_cast<unsigned char> (str[%d])]) %% asso_values.size ()];\n",
-                                    i, i - 1);
-                    if (i > 1)
-                      {
-                        ACE_OS::printf ("        [[fallthrough]];\n");
-                      }
-                  }
+                  ACE_OS::printf ("      case %d:\n        hval += asso_values[static_cast<unsigned char> "
+                                  "(charmap[static_cast<unsigned char> (str[%d])]) %% asso_values.size ()];\n",
+                                  i, i - 1);
+
               else
+
                 for (i = max_key_len; i > 0; --i)
-                  {
-                    ACE_OS::printf ("      case %d:\n        hval += asso_values[static_cast<unsigned char> "
-                                    "(str[%d]) %% asso_values.size ()];\n", i, i - 1);
-                    if (i > 1)
-                      {
-                        ACE_OS::printf ("        [[fallthrough]];\n");
-                      }
-                  }
+                  ACE_OS::printf ("      case %d:\n        hval += asso_values[static_cast<unsigned char> "
+                                  "(str[%d]) %% asso_values.size ()];\n", i, i - 1);
 
               ACE_OS::printf ("    }\n  return hval;\n}\n\n");
             }
@@ -1799,9 +1790,7 @@ Key_List::output_lookup_array ()
       // Calculate maximum number of digits required for LOOKUP_ARRAY_SIZE.
 
       for (Key_List::field_width = 2; (count /= 10) > 0; ++Key_List::field_width)
-        {
-          continue;
-        }
+        continue;
 
       int const max_column = 15;
       int column = 0;
