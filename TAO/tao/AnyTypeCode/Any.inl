@@ -8,10 +8,7 @@ CORBA::Any::impl () const
 
 // Inline operations for class CORBA::Any_var
 ACE_INLINE
-CORBA::Any_var::Any_var ()
-  : ptr_ (nullptr)
-{
-}
+CORBA::Any_var::Any_var () = default;
 
 ACE_INLINE
 CORBA::Any_var::Any_var (CORBA::Any *p)
