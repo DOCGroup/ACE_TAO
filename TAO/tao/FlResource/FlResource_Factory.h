@@ -34,11 +34,7 @@ namespace TAO
   class TAO_FlResource_Export FlResource_Factory : public GUIResource_Factory
   {
   public:
-    FlResource_Factory (FlResource_Factory const &) = delete;
-    FlResource_Factory &operator= (FlResource_Factory const &) = delete;
-    FlResource_Factory (FlResource_Factory &&) = delete;
-    FlResource_Factory &operator= (FlResource_Factory &&) = delete;
-    FlResource_Factory ();
+    FlResource_Factory () = default;
 
   protected:
     /// Create or obtain current reactor implementation
