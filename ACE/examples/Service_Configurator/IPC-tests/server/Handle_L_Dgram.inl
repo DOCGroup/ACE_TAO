@@ -117,10 +117,8 @@ Handle_L_Dgram::handle_input (int)
   ACE_OS::puts ("----------------------------------------");
   ACE_OS::write (ACE_STDOUT, buf, n);
 
-  if (buf[n - 1] != '\n')
-    {
-      putchar ('\n');
-    }
+  if (n > 0 && buf[n - 1] != '\n')
+    putchar ('\n');
 
   ACE_OS::puts ("----------------------------------------");
 

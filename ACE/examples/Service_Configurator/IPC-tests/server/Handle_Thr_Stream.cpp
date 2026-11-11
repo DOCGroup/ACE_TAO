@@ -25,12 +25,6 @@
 template <class SVH, PR_AC_1>
 Handle_Thr_Acceptor<SVH, PR_AC_2>::~Handle_Thr_Acceptor () = default;
 
-template <class SVH, PR_AC_1>
-Handle_Thr_Acceptor<SVH, PR_AC_2>::Handle_Thr_Acceptor ()
-  : thr_flags_ (THR_DETACHED | THR_NEW_LWP)
-{
-}
-
 template <class SVH, PR_AC_1> int
 Handle_Thr_Acceptor<SVH, PR_AC_2>::info (ACE_TCHAR **strp,
                                          size_t length) const
@@ -62,7 +56,7 @@ template <class SVH, PR_AC_1> int
 Handle_Thr_Acceptor<SVH, PR_AC_2>::init (int argc, ACE_TCHAR *argv[])
 {
   ACE_INET_Addr local_addr (ACE_DEFAULT_THR_PORT);
-  int n_threads = ACE_DEFAULT_THREADS;
+  int n_threads { ACE_DEFAULT_THREADS };
 
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("p:t:"), 0);
 

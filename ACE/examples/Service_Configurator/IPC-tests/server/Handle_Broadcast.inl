@@ -120,10 +120,8 @@ Handle_Broadcast::handle_input (ACE_HANDLE)
   ACE_OS::puts (ACE_TEXT ("----------------------------------------"));
   ACE_OS::write (ACE_STDOUT, buf, n);
 
-  if (buf[n - 1] != '\n')
-    {
-      putchar ('\n');
-    }
+  if (n > 0 && buf[n - 1] != '\n')
+    putchar ('\n');
 
   ACE_OS::puts (ACE_TEXT ("----------------------------------------"));
 

@@ -36,7 +36,7 @@ private:
   int handle_close (int fd, ACE_Reactor_Mask) override;
 
   ACE_TCHAR rendezvous[MAXPATHLEN + 1] {};
-  static ACE_TCHAR const *DEFAULT_RENDEZVOUS;
+  static const ACE_TCHAR *DEFAULT_RENDEZVOUS;
 };
 
 extern ACE_Service_Object_Type ld;

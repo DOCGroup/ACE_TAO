@@ -40,7 +40,7 @@ private:
   char *upper_case (char s[], int n);
 
   ACE_TCHAR rendezvous[MAXPATHLEN + 1] {};
-  static ACE_TCHAR const *DEFAULT_RENDEZVOUS;
+  static const ACE_TCHAR *DEFAULT_RENDEZVOUS;
 };
 
 extern ACE_Service_Object_Type lp;
