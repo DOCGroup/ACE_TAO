@@ -151,8 +151,7 @@ TAO_DynAny_i::set_to_default_value (CORBA::TypeCode_ptr tc)
       break;
     case CORBA::tk_wstring:
       {
-        CORBA::WChar wstr[1];
-        wstr[0] = 0;
+        CORBA::WChar wstr[1] {};
         this->any_ <<= wstr;
         break;
       }
