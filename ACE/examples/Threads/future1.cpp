@@ -325,7 +325,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_NEW_RETURN (matias, Scheduler ("matias", andres), -1);
   matias->open ();
 
-  for (size_t i = 0; i < n_loops; i++)
+  for (size_t i = 0; i < n_loops; ++i)
     {
       {
         ACE_Future<u_long> fresulta, fresultb, fresultc, fresultd, fresulte;

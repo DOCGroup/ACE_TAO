@@ -115,7 +115,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_NEW_RETURN (task_arr, Test_Task *[num_tasks], -1);
 
-  for (int i = 0; i < MAX_ITERATIONS; i++)
+  for (int i = 0; i < MAX_ITERATIONS; ++i)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "(%t) ********* iteration %d **********\n"
@@ -124,10 +124,17 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   Test_Task::max_count_.value ()));
       Test_Task::max_count_ = 0;
 
-      for (int j = 0; j < num_tasks; j++)
+      for (int j = 0; j < num_tasks; ++j)
         {
-          ACE_NEW_RETURN (task_arr[j], Test_Task, -1);
-          task_arr[j]->open (task_arr[j]);
+          Test_Task *task {};
+          ACE_NEW_RETURN (task, Test_Task, -1);
+          task_arr[j].reset (task);
+        }
+
+      for (int j = 0; j < num_tasks; ++j)
+        {
+          if (task_arr[j]->open (task_arr[j].get ()) == -1)
+            ACE_ERROR_RETURN ((LM_ERROR, "failed to start Test_Task thread\n"), -1);
         }
 
       ACE_DEBUG ((LM_DEBUG, "(%t) waiting for first thread started\n"));

@@ -62,7 +62,7 @@ worker (void *c)
                   "ACE_Thread::setspecific"));
     }
 
-  for (intptr_t i = 0; i < count; i++)
+  for (intptr_t i = 0; i < count; ++i)
     {
       if (ACE_Thread::keycreate (&key, cleanup) == -1)
         {
