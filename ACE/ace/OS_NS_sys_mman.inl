@@ -240,7 +240,7 @@ ACE_OS::shm_open (ACE_TCHAR const *filename,
   ACE_OS::sprintf (buf,
                    ACE_TEXT ("%s"),
                    filename);
-  for (size_t i = 1; i < MAXPATHLEN + 1; i++)
+  for (size_t i = 1; i < MAXPATHLEN + 1; ++i)
     {
       if (buf[i] == '/')
         {
@@ -268,7 +268,7 @@ ACE_OS::shm_unlink (ACE_TCHAR const *path)
   ACE_OS::sprintf (buf,
                    ACE_TEXT ("%s"),
                    path);
-  for (size_t i = 1; i < MAXPATHLEN + 1; i++)
+  for (size_t i = 1; i < MAXPATHLEN + 1; ++i)
     {
       if (buf[i] == '/')
         {

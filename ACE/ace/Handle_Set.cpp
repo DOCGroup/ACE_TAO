@@ -140,11 +140,10 @@ ACE_Handle_Set::sync (int width)
   fd_mask * const maskp = reinterpret_cast<fd_mask *> (this->mask_.fds_bits);
   this->size_ = 0;
 
-  if (width < 0)
-    {
-      this->reset ();
-      return;
-    }
+  for (int i = ACE_DIV_BY_WORDSIZE (max - 1);
+       i >= 0;
+       --i)
+    this->size_ += ACE_Handle_Set::count_bits (maskp[i]);
 
   // A zero width rescans the full bitmap (select() with width 0 leaves the sets untouched).
   width = width == 0 ? ACE_Handle_Set::MAXSIZE : (std::min) (width, ACE_Handle_Set::MAXSIZE);
@@ -199,17 +198,13 @@ ACE_Handle_Set::set_max (int width)
     }
   else
     {
-      int i = (width - 1) / WORDSIZE;
-      for (; i >= 0 && maskp[i] == 0; --i)
-        {
-          continue;
-        }
-      if (i < 0)
-        {
-          this->reset ();
-          return;
-        }
-      this->max_handle_ = i * WORDSIZE;
+      int i;
+
+      for (i = ACE_DIV_BY_WORDSIZE (current_max - 1);
+           maskp[i] == 0;
+           --i)
+        continue;
+      this->max_handle_ = ACE_MULT_BY_WORDSIZE (i);
       for (fd_mask val = maskp[i];
            (val & ~1) != 0; // This obscure code is needed since "bit 0" is in location 1...
            val = (val >> 1) & ACE_MSB_MASK)
@@ -313,8 +308,9 @@ ACE_Handle_Set_Iterator::operator () ()
           // and then loop until we've found the first non-zero bit or
           // we run past the <maxhandlep1> of the bitset.
 
-          for (this->handle_index_ = ++this->word_num_ * ACE_Handle_Set::WORDSIZE;
-               this->handle_index_ < maxhandlep1 && maskp[this->word_num_] == 0;
+          for (this->handle_index_ = ACE_MULT_BY_WORDSIZE(++this->word_num_);
+               this->handle_index_ < maxhandlep1
+                 && maskp[this->word_num_] == 0;
                ++this->word_num_)
             this->handle_index_ += ACE_Handle_Set::WORDSIZE;
 
@@ -339,7 +335,9 @@ ACE_Handle_Set_Iterator::operator () ()
       // bit enabled, keeping track of which <handle_index> this
       // represents (this information is used by subsequent calls to
       // <operator()>).
-      for (; ACE_BIT_DISABLED (this->word_val_, 1); ++this->handle_index_)
+      for (;
+           ACE_BIT_DISABLED (this->word_val_, 1);
+           ++this->handle_index_)
         this->word_val_ = (this->word_val_ >> 1) & ACE_MSB_MASK;
 
       return result;
@@ -382,9 +380,7 @@ ACE_Handle_Set_Iterator::operator () ()
 
        // Move index to least significative bit.
        while (lsb >>= 1)
-         {
-           ++this->handle_index_;
-         }
+         ++this->handle_index_;
      }
    else
      {
@@ -444,16 +440,14 @@ ACE_Handle_Set_Iterator::ACE_Handle_Set_Iterator (ACE_Handle_Set const &hs)
       this->handle_index_ = maxhandlep1;
     }
   else
-    {
-      // Loop until we get <word_val_> to have its least significant bit
-      // enabled, keeping track of which <handle_index> this represents
-      // (this information is used by <operator()>).
-      for (this->word_val_ = maskp[this->word_num_];
-           ACE_BIT_DISABLED (this->word_val_, 1)
-             && this->handle_index_ < maxhandlep1;
-           ++this->handle_index_)
-        this->word_val_ = (this->word_val_ >> 1) & ACE_MSB_MASK;
-    }
+    // Loop until we get <word_val_> to have its least significant bit
+    // enabled, keeping track of which <handle_index> this represents
+    // (this information is used by <operator()>).
+    for (this->word_val_ = maskp[this->word_num_];
+         ACE_BIT_DISABLED (this->word_val_, 1)
+           && this->handle_index_ < maxhandlep1;
+               ++this->handle_index_)
+      this->word_val_ = (this->word_val_ >> 1) & ACE_MSB_MASK;
 #elif !defined (ACE_HANDLE_SET_USES_FD_ARRAY) && defined (ACE_HAS_BIG_FD_SET)
     if (this->word_max_==0)
       {
@@ -505,16 +499,14 @@ ACE_Handle_Set_Iterator::reset_state ()
       this->handle_index_ = maxhandlep1;
     }
   else
-    {
-      // Loop until we get <word_val_> to have its least significant bit
-      // enabled, keeping track of which <handle_index> this represents
-      // (this information is used by <operator()>).
-      for (this->word_val_ = maskp[this->word_num_];
-           ACE_BIT_DISABLED (this->word_val_, 1)
-             && this->handle_index_ < maxhandlep1;
-           ++this->handle_index_)
-        this->word_val_ = (this->word_val_ >> 1) & ACE_MSB_MASK;
-    }
+    // Loop until we get <word_val_> to have its least significant bit
+    // enabled, keeping track of which <handle_index> this represents
+    // (this information is used by <operator()>).
+    for (this->word_val_ = maskp[this->word_num_];
+         ACE_BIT_DISABLED (this->word_val_, 1)
+           && this->handle_index_ < maxhandlep1;
+         ++this->handle_index_)
+      this->word_val_ = (this->word_val_ >> 1) & ACE_MSB_MASK;
 #elif !defined (ACE_HANDLE_SET_USES_FD_ARRAY) && defined (ACE_HAS_BIG_FD_SET)
     if (this->word_max_==0)
       {
