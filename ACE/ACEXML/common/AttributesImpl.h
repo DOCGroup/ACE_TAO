@@ -139,9 +139,9 @@ public:
   /**
    * Initialize an AttributesImpl that holds @a size attributes.
    */
-  ACEXML_AttributesImpl (int size = ACEXML_AttributesImpl_Default_Size);
-  ACEXML_AttributesImpl (ACEXML_AttributesImpl const &attrs);
-  ~ACEXML_AttributesImpl () override;
+  explicit ACEXML_AttributesImpl (int size = ACEXML_AttributesImpl_Default_Size);
+  ACEXML_AttributesImpl (const ACEXML_AttributesImpl &attrs);
+  virtual ~ACEXML_AttributesImpl ();
 
   /**
    * Add a new attribute using the argument(s) supplied.
