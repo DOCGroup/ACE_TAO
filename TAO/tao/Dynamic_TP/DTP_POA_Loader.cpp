@@ -14,10 +14,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_DTP_POA_Loader::~TAO_DTP_POA_Loader () = default;
-
-TAO_DTP_POA_Loader::TAO_DTP_POA_Loader () = default;
-
 int
 TAO_DTP_POA_Loader::init (int argc, ACE_TCHAR* argv[])
 {
@@ -170,6 +166,8 @@ TAO_DTP_POA_Loader::report_option_value_error (ACE_TCHAR const *name, ACE_TCHAR 
                  value, name));
     }
 }
+
+/////////////////////////////////////////////////////////////////////
 
 ACE_FACTORY_DEFINE (TAO_Dynamic_TP, TAO_DTP_POA_Loader)
 ACE_STATIC_SVC_DEFINE (TAO_DTP_POA_Loader,

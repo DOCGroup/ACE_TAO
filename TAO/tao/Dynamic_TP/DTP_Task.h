@@ -63,7 +63,8 @@ public:
   TAO_DTP_Task (TAO_DTP_Task &&) = delete;
   TAO_DTP_Task &operator= (TAO_DTP_Task &&) = delete;
   TAO_DTP_Task();
-  ~TAO_DTP_Task () override;
+
+  ~TAO_DTP_Task () override = default;
 
   struct Open_Args {
     TAO_DTP_Definition task_thread_config;

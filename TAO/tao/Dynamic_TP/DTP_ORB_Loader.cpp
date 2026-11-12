@@ -14,10 +14,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_DTP_ORB_Loader::~TAO_DTP_ORB_Loader () = default;
-
-TAO_DTP_ORB_Loader::TAO_DTP_ORB_Loader () = default;
-
 int
 TAO_DTP_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
 {
@@ -90,6 +86,8 @@ TAO_DTP_ORB_Loader::init (int argc, ACE_TCHAR* argv[])
 
   return 0;
 }
+
+/////////////////////////////////////////////////////////////////////
 
 ACE_FACTORY_DEFINE (TAO_Dynamic_TP, TAO_DTP_ORB_Loader)
 ACE_STATIC_SVC_DEFINE (TAO_DTP_ORB_Loader,

@@ -10,16 +10,10 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_DTP_Config_Registry::~TAO_DTP_Config_Registry () = default;
-TAO_DTP_Config::~TAO_DTP_Config () = default;
-
 TAO_DTP_Config_Registry_Installer::TAO_DTP_Config_Registry_Installer ()
 {
   ACE_Service_Config::process_directive (ace_svc_desc_TAO_DTP_Config_Registry);
 }
-
-
-TAO_DTP_Config_Registry::TAO_DTP_Config_Registry () = default;
 
 int
 TAO_DTP_Config_Registry::init (int, ACE_TCHAR* [])
@@ -47,10 +41,6 @@ TAO_DTP_Config_Registry::rebind (const ACE_CString& name,
 {
   return registry_.rebind (name, entry);
 }
-
-//-------------------------------------------------------------------------
-
-TAO_DTP_Config::TAO_DTP_Config () = default;
 
 int
 TAO_DTP_Config::init (int argc, ACE_TCHAR* argv[])
@@ -290,6 +280,8 @@ TAO_DTP_Config::report_option_value_error (ACE_TCHAR const *option_name, ACE_TCH
                  option_value, option_name));
     }
 }
+
+/////////////////////////////////////////////////////////////////////
 
 ACE_FACTORY_DEFINE (TAO_Dynamic_TP, TAO_DTP_Config_Registry)
 ACE_STATIC_SVC_DEFINE (TAO_DTP_Config_Registry,
