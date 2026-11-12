@@ -1,3 +1,4 @@
+// -*- C++ -*-
 /**
  *  @file CSD_TP_Queue.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
