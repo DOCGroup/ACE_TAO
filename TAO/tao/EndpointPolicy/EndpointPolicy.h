@@ -1,7 +1,10 @@
+// -*- C++ -*-
+
 /**
  *  @file EndpointPolicy.h
  *  @author  Yan Dai <dai_y@ociweb.com>
  */
+
 
 #ifndef TAO_ENDPOINTPOLICY_H
 #define TAO_ENDPOINTPOLICY_H

@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file Endpoint_Acceptor_Filter.h
  *
@@ -6,6 +8,7 @@
  *
  *  @author  Yan Dai <dai_y@ociweb.com>
  */
+
 
 #ifndef TAO_ENDPOINT_ACCEPTOR_FILTER_H
 #define TAO_ENDPOINT_ACCEPTOR_FILTER_H

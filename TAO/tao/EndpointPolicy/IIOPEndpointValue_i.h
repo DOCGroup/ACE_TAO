@@ -1,3 +1,4 @@
+// -*- C++ -*-
 /**
  *  @file IIOPEndpointValue_i.h
  *  @brief Implementation of the IIOP-Specific endpoint policy value
