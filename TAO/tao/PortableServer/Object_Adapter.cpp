@@ -436,7 +436,7 @@ TAO_Object_Adapter::activate_poa (poa_name const &folded_name,
 
       try
         {
-          current = parent->find_POA_i (*iterator, 1);
+          current = parent->find_POA_i (*iterator, true);
         }
       catch (PortableServer::POA::AdapterNonExistent const&)
         {
