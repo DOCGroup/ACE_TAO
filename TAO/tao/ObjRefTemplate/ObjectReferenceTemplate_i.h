@@ -89,7 +89,7 @@ namespace TAO
      * Protected destructor to enforce proper memory management via
      * reference counting.
      */
-    ~ObjectReferenceTemplate () override;
+    ~ObjectReferenceTemplate () override = default;
 
   private:
     const char *server_id_;
