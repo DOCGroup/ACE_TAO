@@ -47,8 +47,11 @@ namespace TAO
       /// target the supplied servant.
       explicit TP_Cancel_Visitor(PortableServer::Servant servant);
 
-      /// Virtual Destructor.
-      ~TP_Cancel_Visitor() override;
+      ~TP_Cancel_Visitor() override = default;
+      TP_Cancel_Visitor (TP_Cancel_Visitor const &) = delete;
+      TP_Cancel_Visitor &operator= (TP_Cancel_Visitor const &) = delete;
+      TP_Cancel_Visitor (TP_Cancel_Visitor &&) = delete;
+      TP_Cancel_Visitor &operator= (TP_Cancel_Visitor &&) = delete;
 
       /// Returns true to continue visitation.  Returns false to stop
       /// visitation.  Sets the remove_flag to true if the request should

@@ -74,8 +74,8 @@ namespace TAO
       TP_Task (TP_Task &&) = delete;
       TP_Task &operator= (TP_Task &&) = delete;
       TP_Task();
-      ~TP_Task() override;
 
+      ~TP_Task() override = default;
       /// Put a request object on to the request queue.
       /// Returns true if successful, false otherwise (it has been "rejected").
       bool add_request(TP_Request* request);
