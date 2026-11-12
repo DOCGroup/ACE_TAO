@@ -38,10 +38,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Strategies_Export TAO_UIOP_Acceptor : public TAO_Acceptor
 {
 public:
-  TAO_UIOP_Acceptor (TAO_UIOP_Acceptor const &) = delete;
-  TAO_UIOP_Acceptor &operator= (TAO_UIOP_Acceptor const &) = delete;
-  TAO_UIOP_Acceptor (TAO_UIOP_Acceptor &&) = delete;
-  TAO_UIOP_Acceptor &operator= (TAO_UIOP_Acceptor &&) = delete;
   /// Create Acceptor object using addr.
   TAO_UIOP_Acceptor ();
   ~TAO_UIOP_Acceptor () override;

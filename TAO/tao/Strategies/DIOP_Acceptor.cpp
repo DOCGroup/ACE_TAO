@@ -50,9 +50,6 @@ TAO_DIOP_Acceptor::~TAO_DIOP_Acceptor ()
   delete [] this->hosts_;
 }
 
-// TODO =
-//    2) For V1.[1,2] there are tagged components
-
 int
 TAO_DIOP_Acceptor::create_profile (TAO::ObjectKey const & object_key,
                                    TAO_MProfile &mprofile,

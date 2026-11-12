@@ -33,7 +33,12 @@ class TAO_Strategies_Export TAO_FIFO_Connection_Purging_Strategy:
                             public TAO_Connection_Purging_Strategy
 {
 public:
-  TAO_FIFO_Connection_Purging_Strategy () = delete;
+  explicit TAO_FIFO_Connection_Purging_Strategy (int cache_maximum);
+
+  /// Called when accessing an item from the cache
+  void update_item (TAO_Transport& transport) override;
+
+private:
   TAO_FIFO_Connection_Purging_Strategy (TAO_FIFO_Connection_Purging_Strategy const &) = delete;
   TAO_FIFO_Connection_Purging_Strategy &operator= (
     TAO_FIFO_Connection_Purging_Strategy const &) = delete;
