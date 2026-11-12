@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file RT_Protocols_Hooks.h
  *  @author Priyanka Gontla <pgontla@ece.uci.edu>

@@ -1,9 +1,12 @@
+// -*- C++ -*-
+
 /**
  *  @file RT_Endpoint_Utils.h
  *  @brief Commonly used utility methods used by RT_Endpoint_Selectors.
  *  @author Angelo Corsaro <corsaro@cs.wustl.edu>
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
+
 
 #ifndef RT_ENDPOINT_UTILS_H
 #define RT_ENDPOINT_UTILS_H

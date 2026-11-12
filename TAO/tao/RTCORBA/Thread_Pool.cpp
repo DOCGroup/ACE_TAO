@@ -438,7 +438,7 @@ TAO_Thread_Lane::create_threads_i (TAO_Thread_Pool_Threads &thread_pool,
                                    long thread_flags)
 {
   // Overwritten parameters.
-  int force_active = 1;
+  int const force_active {1};
 
   // Default parameters.
   int const default_grp_id = -1;

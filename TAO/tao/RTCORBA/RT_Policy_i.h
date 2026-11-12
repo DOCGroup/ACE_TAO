@@ -1,7 +1,9 @@
+/* -*- C++ -*- */
 /**
  *  @file RT_Policy_i.h
  *  @author Marina Spivak (marina@cs.wustl.edu)
  */
+
 
 #ifndef TAO_RT_POLICY_I_H
 #define TAO_RT_POLICY_I_H
@@ -97,6 +99,7 @@ private:
   RTCORBA::Priority server_priority_ {};
 };
 
+
 /**
  * @class TAO_ThreadpoolPolicy
  *
@@ -141,6 +144,7 @@ private:
   RTCORBA::ThreadpoolId id_;
 };
 
+
 /**
  * @class TAO_PrivateConnectionPolicy
  *
@@ -180,6 +184,7 @@ protected:
   /// reference counted object.
   ~TAO_PrivateConnectionPolicy () override;
 };
+
 
 /**
  * @class TAO_PriorityBandedConnectionPolicy
@@ -251,6 +256,7 @@ private:
   RTCORBA::PriorityBands priority_bands_;
 };
 
+
 /**
  * @class TAO_ServerProtocolPolicy
  *
@@ -302,6 +308,7 @@ private:
   /// Attribute.
   RTCORBA::ProtocolList protocols_;
 };
+
 
 /**
  * @class TAO_ClientProtocolPolicy
@@ -366,6 +373,7 @@ private:
   RTCORBA::ProtocolList protocols_;
 };
 
+
 /**
  * @class TAO_TCP_Protocol_Properties
  *
@@ -429,6 +437,7 @@ private:
   CORBA::Boolean enable_network_priority_;
 };
 
+
 /**
  * @class TAO_UnixDomain_Protocol_Properties
  *
@@ -482,6 +491,7 @@ private:
   CORBA::Long recv_buffer_size_;
 };
 
+
 /**
  * @class TAO_SharedMemory_Protocol_Properties
  *
@@ -504,8 +514,6 @@ public:
                                         char const *mmap_filename,
                                         char const *mmap_lockname);
 
-  /// @name IDL interface methods
-  /// @{
   CORBA::Long send_buffer_size () override;
 
   void send_buffer_size (CORBA::Long send_buffer_size) override;
@@ -575,6 +583,7 @@ private:
   ACE_CString mmap_lockname_;
 };
 
+
 /**
  * @class TAO_UserDatagram_Protocol_Properties
  *
@@ -620,6 +629,7 @@ private:
 
   CORBA::Boolean enable_network_priority_;
 };
+
 
 /**
  * @class TAO_StreamControl_Protocol_Properties
@@ -684,13 +694,12 @@ private:
   CORBA::Boolean enable_network_priority_;
 };
 
+
 class TAO_RTCORBA_Export TAO_GIOP_Protocol_Properties
   : public RTCORBA::GIOPProtocolProperties,
     public ::CORBA::LocalObject
 {
 public:
-  /// @name CDR encoder and decoder methods
-  /// @{
   CORBA::Boolean _tao_encode (TAO_OutputCDR &out_cdr) override;
   CORBA::Boolean _tao_decode (TAO_InputCDR &in_cdr) override;
   /// @}
@@ -703,6 +712,7 @@ protected:
   friend class TAO_Protocol_Properties_Factory;
   TAO_GIOP_Protocol_Properties () = default;
 };
+
 
 class TAO_RTCORBA_Export TAO_Protocol_Properties_Factory
 {

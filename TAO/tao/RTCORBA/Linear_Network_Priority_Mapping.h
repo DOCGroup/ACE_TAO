@@ -1,8 +1,12 @@
+// -*- C++ -*-
+
+
 /**
  *  @file Linear_Network_Priority_Mapping.h
  * @brief Declares the Linear_Network_Priority_Mapping interface,
  *  @author Yamuna Krishnamurthy (yamuna@oomworks.com)
  */
+
 
 #ifndef TAO_LINEAR_NETWORK_PRIORITY_MAPPING_H
 #define TAO_LINEAR_NETWORK_PRIORITY_MAPPING_H

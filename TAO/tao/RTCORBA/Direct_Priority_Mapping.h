@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file Direct_Priority_Mapping.h
  *

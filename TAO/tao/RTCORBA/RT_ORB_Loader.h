@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file RT_ORB_Loader.h
  *   @brief Header file for Loading RT_ORB.

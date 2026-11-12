@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file RTCORBA.h
  *   @brief Takes care of the RT ORB loading on static build.

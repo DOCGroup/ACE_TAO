@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file Continuous_Priority_Mapping.h
  *  @author Irfan Pyarali

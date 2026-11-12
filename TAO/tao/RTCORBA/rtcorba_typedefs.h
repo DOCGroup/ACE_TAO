@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file rtcorba_typedefs.h
  *  @brief TAO specific typedef's moved away from the generated code.

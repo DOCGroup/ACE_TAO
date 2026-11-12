@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file RT_Endpoint_Selector_Factory.h
  *
@@ -6,6 +8,7 @@
  *
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
+
 
 #ifndef RT_ENDPOINT_SELECTOR_FACTORY_H
 #define RT_ENDPOINT_SELECTOR_FACTORY_H
