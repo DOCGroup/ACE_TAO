@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file AMH_DSI_Response_Handler.h
  *  @brief Handle the Response appropriately.

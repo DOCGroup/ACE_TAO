@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file DII_Invocation.h
  *  @brief The DII invocation classes.

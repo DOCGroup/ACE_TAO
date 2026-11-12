@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file DII_CORBA_methods.h
  *  @brief Declarations of DII methods in the CORBA namespace.

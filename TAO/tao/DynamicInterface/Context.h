@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file Context.h
  *  @brief Header file for CORBA Context class.

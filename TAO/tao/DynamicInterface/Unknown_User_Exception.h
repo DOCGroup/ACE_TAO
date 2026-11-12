@@ -1,9 +1,12 @@
+// -*- C++ -*-
+
 /**
  *  @file Unknown_User_Exception.h
  *  @brief Defines the way an exception is reported by a DII request.
  *  @author  Portions Copyright 1994-1995 by Sun Microsystems Inc.
  *  @author  Portions Copyright 1997-2003 by Washington University
  */
+
 
 #ifndef TAO_UNKNOWN_USER_EXCEPTION_H
 #define TAO_UNKNOWN_USER_EXCEPTION_H

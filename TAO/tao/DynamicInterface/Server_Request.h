@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file Server_Request.h
  *
