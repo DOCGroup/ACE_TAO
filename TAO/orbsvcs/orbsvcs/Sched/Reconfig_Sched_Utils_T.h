@@ -25,6 +25,14 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
  * derived classes may call to pass them in.
  */
 
+/**
+ * A base class for scheduler entry visitors that use a
+ * dependency map to traverse a dependency graph over entries.
+ *
+ * This class holds the maps and a constructor that
+ * derived classes may call to pass them in.
+ */
+
 template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK>
 class TAO_RSE_Dependency_Visitor :
   public TAO_Reconfig_Sched_Entry_Visitor
@@ -100,6 +108,14 @@ protected:
  * as appropriate according to DFS state markers.
  */
 
+/**
+ * A scheduler entry visitor that marks nodes with DFS start
+ * and finish times.
+ *
+ * This class does DFS traversal marking of each node it visits,
+ * as appropriate according to DFS state markers.
+ */
+
 template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK>
 class TAO_RSE_DFS_Visitor :
   public TAO_RSE_Dependency_Visitor<RECONFIG_SCHED_STRATEGY, ACE_LOCK>
@@ -141,6 +157,14 @@ private:
   /// Keeps track of DFS start and finish times.
   int DFS_time_;
 };
+
+/**
+ * A scheduler entry visitor that checks for cycles in the graph.
+ *
+ * This class, when applied to nodes in the transpose of the DFS graph as
+ * ordered for the strongly connected components algorithm, will
+ * flag cycles in the graph.
+ */
 
 /**
  * A scheduler entry visitor that checks for cycles in the graph.
@@ -255,6 +279,15 @@ protected:
                           TAO_Reconfig_Scheduler_Entry &successor,
                           RtecScheduler::Dependency_Info const &di) override;
 };
+
+/**
+ * A scheduler entry visitor that propagates effective periods and
+ * execution time multipliers between nodes in a topologically
+ * ordered graph.
+ *
+ * This class computes the effective period of each node, according to
+ * its dependencies, and the period and threads it specifies.
+ */
 
 /**
  * A scheduler entry visitor that propagates effective periods and
