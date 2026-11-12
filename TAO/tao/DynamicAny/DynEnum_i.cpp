@@ -15,6 +15,8 @@ TAO_DynEnum_i::TAO_DynEnum_i (CORBA::Boolean allow_truncation)
 {
 }
 
+TAO_DynEnum_i::~TAO_DynEnum_i () = default;
+
 void
 TAO_DynEnum_i::init_common ()
 {
