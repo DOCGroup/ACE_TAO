@@ -28,8 +28,7 @@ public:
   /// Constructor
   explicit TAO_Table_Adapter (TAO_ORB_Core &orb_core);
 
-  /// Destructor
-  ~TAO_Table_Adapter () override;
+  ~TAO_Table_Adapter () override = default;
 
   // = The TAO_Adapter methods, please check tao/Adapter.h for the
   // documentation
