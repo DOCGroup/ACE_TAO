@@ -113,10 +113,8 @@ TAO_IOR_Manipulation_impl::add_profiles (
     CORBA::Object_ptr ior2)
 {
   // Get an estimate of the number of profiles
-  CORBA::Object_ptr buffer [2];
-  buffer [0] = ior1;
-  buffer [1] = ior2;
-  TAO_IOP::TAO_IOR_Manipulation::IORList iors (2, 2, buffer, 0);
+  CORBA::Object_ptr buffer [2] {ior1, ior2};
+  TAO_IOP::TAO_IOR_Manipulation::IORList iors (2, 2, buffer, false);
   return this->merge_iors (iors);
 }
 
