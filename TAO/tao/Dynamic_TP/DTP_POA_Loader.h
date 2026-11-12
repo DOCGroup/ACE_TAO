@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file DTP_POA_Loader.h
  *   @brief Header file for Loading DynamicTP.

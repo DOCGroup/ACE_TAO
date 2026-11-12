@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file DTP_POA_Strategy.h
  *  @author  Marc Neeley <neeleym@ociweb.com>

@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file DTP_ORB_Loader.h
  *   @brief Header file for Loading DynamicTP.

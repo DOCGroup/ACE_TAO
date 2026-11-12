@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file
  *   @brief Header file for Loading DynamicTP Configurations.
