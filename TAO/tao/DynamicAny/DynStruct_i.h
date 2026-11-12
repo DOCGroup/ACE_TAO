@@ -34,7 +34,10 @@ class TAO_DynamicAny_Export TAO_DynStruct_i
     public virtual ::CORBA::LocalObject
 {
 public:
-  // = Use copy() or assign() instead of these.
+  explicit TAO_DynStruct_i (CORBA::Boolean allow_truncation = true);
+
+  ~TAO_DynStruct_i () override = default;
+
   TAO_DynStruct_i (TAO_DynStruct_i const &src) = delete;
   TAO_DynStruct_i &operator= (TAO_DynStruct_i const &src) = delete;
   TAO_DynStruct_i (TAO_DynStruct_i &&) = delete;

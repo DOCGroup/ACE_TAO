@@ -34,7 +34,10 @@ class TAO_DynamicAny_Export TAO_DynEnum_i
     public virtual ::CORBA::LocalObject
 {
 public:
-  // = Use copy() or assign() instead of these.
+  explicit TAO_DynEnum_i (CORBA::Boolean allow_truncation = true);
+
+  ~TAO_DynEnum_i () override = default;
+
   TAO_DynEnum_i (TAO_DynEnum_i const &src) = delete;
   TAO_DynEnum_i &operator= (TAO_DynEnum_i const &src) = delete;
   TAO_DynEnum_i (TAO_DynEnum_i &&) = delete;

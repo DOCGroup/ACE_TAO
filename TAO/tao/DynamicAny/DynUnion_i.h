@@ -33,7 +33,10 @@ class TAO_DynamicAny_Export TAO_DynUnion_i
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Use copy() or assign() instead of these.
+  explicit TAO_DynUnion_i (CORBA::Boolean allow_truncation = true);
+
+  ~TAO_DynUnion_i () override = default;
+
   TAO_DynUnion_i (TAO_DynUnion_i const &src) = delete;
   TAO_DynUnion_i &operator= (TAO_DynUnion_i const &src) = delete;
   TAO_DynUnion_i (TAO_DynUnion_i &&) = delete;
