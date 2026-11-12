@@ -46,7 +46,7 @@ TAO_RT_Invocation_Endpoint_Selector::select_endpoint (
             return;
           }
         }
-      while (r->stub ()->next_profile_retry () != 0);
+      while (r->stub ()->next_profile_retry ());
 
       // If we get here, we completely failed to find an endpoint
       // that we know how to use. We used to throw an exception
