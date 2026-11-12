@@ -38,10 +38,6 @@ namespace TAO
     class TAO_CSD_FW_Export Strategy_Proxy
     {
     public:
-      Strategy_Proxy (Strategy_Proxy const &) = delete;
-      Strategy_Proxy &operator= (Strategy_Proxy const &) = delete;
-      Strategy_Proxy (Strategy_Proxy &&) = delete;
-      Strategy_Proxy &operator= (Strategy_Proxy &&) = delete;
       Strategy_Proxy() = default;
       ~Strategy_Proxy();
 

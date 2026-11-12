@@ -66,8 +66,10 @@ TAO_CSD_Strategy_Repository::Strategy_Node::Strategy_Node (ACE_CString const &na
 
 TAO_CSD_Strategy_Repository::Strategy_Node::~Strategy_Node ()
 {
-  if (this->next_)
-    delete this->next_;
+  if (this->next_ != nullptr)
+    this->next_->add_node (std::move (node));
+  else
+    this->next_ = std::move (node);
 }
 
 void
@@ -84,8 +86,8 @@ TAO_CSD_Strategy_Repository::Strategy_Node::find(ACE_CString const &name)
 {
   if (this->poa_name_ == name)
     return this;
-  if (this->next_)
-    return this->next_->find(name);
+  if (this->next_ != nullptr)
+    return this->next_->find (name);
   return nullptr;
 }
 

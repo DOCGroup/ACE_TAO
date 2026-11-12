@@ -32,12 +32,7 @@ TAO_CSD_POA::TAO_CSD_POA (String const &name,
                     CORBA::NO_MEMORY ());
 }
 
-
-// Implementation skeleton destructor
-TAO_CSD_POA::~TAO_CSD_POA ()
-{
-  delete this->sds_proxy_;
-}
+TAO_CSD_POA::~TAO_CSD_POA () = default;
 
 void TAO_CSD_POA::set_csd_strategy (::CSD_Framework::Strategy_ptr strategy)
 {
@@ -71,10 +66,10 @@ TAO_CSD_POA::new_POA (String const &name,
                              object_adapter),
                     CORBA::NO_MEMORY ());
 
-  TAO_CSD_Strategy_Repository *repo =
+  TAO_CSD_Strategy_Repository * const repo =
     ACE_Dynamic_Service<TAO_CSD_Strategy_Repository>::instance ("TAO_CSD_Strategy_Repository");
 
-  if (repo)
+  if (repo != nullptr)
     {
       CSD_Framework::Strategy_var strategy = repo->find (name);
 
