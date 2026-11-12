@@ -283,8 +283,8 @@ class ACE_Export ACE_Equal_To<char const *>
 {
 public:
   /// Simply calls std::strcmp
-  int operator () (char const *lhs,
-                   char const *rhs) const;
+  int operator () (const char *lhs,
+                   const char *rhs) const;
 };
 
 /**
@@ -296,8 +296,8 @@ class ACE_Export ACE_Equal_To<char *>
 {
 public:
   /// Simply calls std::strcmp
-  int operator () (char const *lhs,
-                   char const *rhs) const;
+  int operator () (const char *lhs,
+                   const char *rhs) const;
 };
 
 /**
@@ -374,8 +374,8 @@ class ACE_Export ACE_Less_Than<char const *>
 {
 public:
   /// Simply calls std::strcmp
-  int operator () (char const *lhs,
-                   char const *rhs) const;
+  int operator () (const char *lhs,
+                   const char *rhs) const;
 };
 
 /**
@@ -387,8 +387,8 @@ class ACE_Export ACE_Less_Than<char *>
 {
 public:
   /// Simply calls std::strcmp
-  int operator () (char const *lhs,
-                   char const *rhs) const;
+  int operator () (const char *lhs,
+                   const char *rhs) const;
 };
 
 #if defined (ACE_HAS_WCHAR)
