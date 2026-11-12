@@ -153,7 +153,7 @@ private:
   /// Mutex to ensure the AMH-RH method call is thread-safe.
   TAO_SYNCH_MUTEX mutex_;
 
-  /// Non-owning allocator used to release this object; nullptr means heap allocation.
+  /// Allocator used to release this object; nullptr means heap allocation.
   TAO_AMH_BUFFER_ALLOCATOR* allocator_ {};
 };
 
