@@ -58,11 +58,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Dynamic_TP_Export TAO_DTP_Task : public ACE_Task_Base
 {
 public:
-  TAO_DTP_Task (TAO_DTP_Task const &) = delete;
-  TAO_DTP_Task &operator= (TAO_DTP_Task const &) = delete;
-  TAO_DTP_Task (TAO_DTP_Task &&) = delete;
-  TAO_DTP_Task &operator= (TAO_DTP_Task &&) = delete;
   TAO_DTP_Task();
+
   ~TAO_DTP_Task () override;
 
   struct Open_Args {
