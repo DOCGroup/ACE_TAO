@@ -7,6 +7,8 @@
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
 
+#ifndef TAO_AVSTREAMS_SIMPLE_TWO_STAGE_SENDER_H
+#define TAO_AVSTREAMS_SIMPLE_TWO_STAGE_SENDER_H
 
 #include "orbsvcs/Naming/Naming_Client.h"
 #include "orbsvcs/AV/AVStreams_i.h"
@@ -128,3 +130,5 @@ private:
 
   long max_frame_count_;
 };
+
+#endif /* TAO_AVSTREAMS_SIMPLE_TWO_STAGE_SENDER_H */

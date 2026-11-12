@@ -81,7 +81,7 @@ Sender::parse_args (int argc,
           this->frame_rate_ = static_cast<double> (ACE_OS::atoi (opts.opt_arg ()));
           break;
         case 'd':
-          TAO_debug_level++;
+          ++TAO_debug_level;
           break;
         case 'b':
           mb_.size (ACE_OS::atoi (opts.opt_arg ()));

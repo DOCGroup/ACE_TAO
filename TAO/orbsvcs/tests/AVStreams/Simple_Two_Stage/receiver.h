@@ -7,6 +7,8 @@
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
 
+#ifndef TAO_AVSTREAMS_SIMPLE_TWO_STAGE_RECEIVER_H
+#define TAO_AVSTREAMS_SIMPLE_TWO_STAGE_RECEIVER_H
 
 #include "orbsvcs/Naming/Naming_Client.h"
 #include "orbsvcs/AV/AVStreams_i.h"
@@ -38,7 +40,8 @@ public:
   /// Close down the connection when the sender finishes.
   int handle_destroy () override;
 
-  void dump_samples (const char* file);
+  /// Write collected samples to a file.
+  int dump_samples (ACE_TCHAR const *file);
 
 private:
   /// Keeping a count of the incoming frames.
@@ -57,7 +60,13 @@ private:
 class Receiver_StreamEndPoint : public TAO_Server_StreamEndPoint
 {
 public:
-  // Create a receiver application callback.
+  Receiver_StreamEndPoint () = default;
+  Receiver_StreamEndPoint (Receiver_StreamEndPoint const &) = delete;
+  Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint const &) = delete;
+  Receiver_StreamEndPoint (Receiver_StreamEndPoint &&) = delete;
+  Receiver_StreamEndPoint &operator= (Receiver_StreamEndPoint &&) = delete;
+
+  /// Return the receiver's application callback.
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
@@ -99,3 +108,5 @@ protected:
   /// Receiver MMDevice.
   TAO_MMDevice *mmdevice_ {};
 };
+
+#endif /* TAO_AVSTREAMS_SIMPLE_TWO_STAGE_RECEIVER_H */
