@@ -17,14 +17,22 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "Kokyu_defs.h"
+#include <memory>
 
 namespace Kokyu
 {
 class Dispatch_Queue_Item : public ACE_Message_Block
 {
 public:
-  Dispatch_Queue_Item (Dispatch_Command const *cmd, QoSDescriptor const &qos_info,
-                       ACE_Allocator* mb_allocator = nullptr);
+  Dispatch_Queue_Item (Dispatch_Queue_Item const &) = delete;
+  Dispatch_Queue_Item (Dispatch_Queue_Item &&) = delete;
+  Dispatch_Queue_Item &operator= (Dispatch_Queue_Item const &) = delete;
+  Dispatch_Queue_Item &operator= (Dispatch_Queue_Item &&) = delete;
+
+  Dispatch_Queue_Item (
+        Dispatch_Command const *cmd,
+        QoSDescriptor const &qos_info,
+        ACE_Allocator *mb_allocator = nullptr);
 
   Dispatch_Queue_Item (
         Dispatch_Command const *cmd,
@@ -43,6 +51,8 @@ private:
   void init_i (QoSDescriptor const &);
 
 private:
+  // The caller retains ownership when can_be_deleted() is false; otherwise
+  // the worker destroys the command after execution.
   Dispatch_Command const *command_;
   QoSDescriptor qos_info_;
 };
@@ -56,14 +66,16 @@ private:
 class Dispatcher_Task : public ACE_Task<ACE_SYNCH>
 {
 public:
-  Dispatcher_Task (ConfigInfo const& config_info,
-                   ACE_Thread_Manager* thr_manager = nullptr);
-  ~Dispatcher_Task () override;
+  explicit Dispatcher_Task (ConfigInfo const &config_info,
+                            ACE_Thread_Manager *thr_manager = nullptr);
+
+  ~Dispatcher_Task () override = default;
   Dispatcher_Task (Dispatcher_Task const &) = delete;
   Dispatcher_Task (Dispatcher_Task &&) = delete;
   Dispatcher_Task &operator= (Dispatcher_Task const &) = delete;
   Dispatcher_Task &operator= (Dispatcher_Task &&) = delete;
-  int initialize();
+
+  int initialize ();
 
   int enqueue (Dispatch_Command const *cmd, QoSDescriptor const &qos_info);
 
@@ -74,22 +86,17 @@ public:
   Priority_t preemption_priority () const;
 
 private:
-  static int get_native_prio();
+  static constexpr int ALLOC_POOL_CHUNKS = 200;
 
-private:
   ConfigInfo curr_config_info_;
 
-  ACE_Allocator *allocator_;
-  int own_allocator_;
+  std::unique_ptr<ACE_Allocator> owned_allocator_;
+  ACE_Allocator *allocator_; // Borrowed unless owned_allocator_ owns it.
 
   /// Helper data structure to minimize memory allocations...
   ACE_Locked_Data_Block<ACE_Lock_Adapter<ACE_SYNCH_MUTEX> > data_block_;
-
-  /// The queue
-  ACE_Message_Queue<ACE_SYNCH>* the_queue_;
-
-  ACE_Deadline_Message_Strategy deadline_msg_strategy_;
-  ACE_Laxity_Message_Strategy laxity_msg_strategy_;
+  // Destroy the queue before its data block and allocator.
+  std::unique_ptr<ACE_Message_Queue<ACE_SYNCH> > owned_queue_;
 };
 } //end of namespace
 

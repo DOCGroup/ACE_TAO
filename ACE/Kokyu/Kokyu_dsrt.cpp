@@ -57,10 +57,8 @@ DSRT_Dispatcher<DSRT_Scheduler_Traits>*
 DSRT_Dispatcher_Factory<DSRT_Scheduler_Traits>::
 create_DSRT_dispatcher (DSRT_ConfigInfo const &config_info)
 {
-  ACE_UNUSED_ARG ((config_info));
-
-  DSRT_Dispatcher_Impl<DSRT_Scheduler_Traits>* tmp;
-  DSRT_Dispatcher<DSRT_Scheduler_Traits>* disp;
+  DSRT_Dispatcher_Impl<DSRT_Scheduler_Traits> *tmp {};
+  DSRT_Dispatcher<DSRT_Scheduler_Traits> *disp {};
 
   switch (config_info.impl_type_)
     {
@@ -69,7 +67,7 @@ create_DSRT_dispatcher (DSRT_ConfigInfo const &config_info)
                       DSRT_Direct_Dispatcher_Impl<DSRT_Scheduler_Traits> (
                       config_info.sched_policy_,
                       config_info.sched_scope_),
-                      0);
+                      nullptr);
       break;
 
     case DSRT_CV_BASED:
@@ -82,8 +80,8 @@ create_DSRT_dispatcher (DSRT_ConfigInfo const &config_info)
       break;
     }
 
-  ACE_ASSERT (tmp != 0);
-  ACE_NEW_RETURN (disp, DSRT_Dispatcher<DSRT_Scheduler_Traits>, 0);
+  ACE_ASSERT (tmp != nullptr);
+  ACE_NEW_RETURN (disp, DSRT_Dispatcher<DSRT_Scheduler_Traits>, nullptr);
   disp->implementation (tmp);
   tmp->init (config_info);
   return disp;
