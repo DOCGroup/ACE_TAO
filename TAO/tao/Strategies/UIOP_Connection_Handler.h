@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file UIOP_Connection_Handler.h
  *  @author Originally by Ossama Othman <ossama@ece.uci.edu> as
@@ -24,6 +26,7 @@
 #include "ace/Reactor.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
+
 
 /**
  * @class TAO_UIOP_Connection_Handler

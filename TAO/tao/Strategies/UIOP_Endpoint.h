@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  * @file UIOP_Endpoint.h
  * @brief UIOP implementation of PP Framework Endpoint interface.
@@ -60,8 +62,6 @@ public:
   CORBA::ULong hash () override;
   /// @}
 
-  /// @name UIOP-specific methods
-  /// @{
 
   /// Return a reference to the @c object_addr.
   ACE_UNIX_Addr const &object_addr () const;

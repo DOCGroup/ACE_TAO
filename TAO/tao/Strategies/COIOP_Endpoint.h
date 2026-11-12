@@ -1,8 +1,11 @@
+// -*- C++ -*-
+
 /**
  *  @file COIOP_Endpoint.h
  *   @brief COIOP implementation of PP Framework Endpoint interface.
  *  @author  Johnny Willemsen <jwillemsen@remedy.nl>
  */
+
 
 #ifndef TAO_COIOP_ENDPOINT_H
 #define TAO_COIOP_ENDPOINT_H
@@ -64,7 +67,8 @@ public:
 
   /// Return a hash value for this object.
   CORBA::ULong hash () override;
-  /// @}
+  //@}
+
 
   /// Return a pointer to the host string.  This object maintains
   /// ownership of this string.

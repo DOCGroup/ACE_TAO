@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file COIOP_Acceptor.h
  *  @brief COIOP specific acceptor processing

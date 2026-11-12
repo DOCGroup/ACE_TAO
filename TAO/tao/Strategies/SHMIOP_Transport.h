@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file SHMIOP_Transport.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>

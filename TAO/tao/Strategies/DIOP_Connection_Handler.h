@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file DIOP_Connection_Handler.h
  *  @author  Michael Kircher
@@ -25,6 +27,7 @@
 #include "ace/Acceptor.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
+
 
 /**
  * @class TAO_DIOP_Connection_Handler

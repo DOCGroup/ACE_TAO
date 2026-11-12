@@ -1,7 +1,10 @@
+// -*- C++ -*-
+
 /**
  *  @file DIOP_Factory.h
  *  @author  Michael Kircher
  */
+
 
 #ifndef TAO_DIOP_FACTORY_H
 #define TAO_DIOP_FACTORY_H

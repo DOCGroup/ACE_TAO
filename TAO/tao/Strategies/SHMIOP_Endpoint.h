@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  * @file SHMIOP_Endpoint.h
  * @brief SHMIOP implementation of PP Framework Endpoint interface.
@@ -82,8 +84,6 @@ public:
   CORBA::ULong hash () override;
   /// @}
 
-  /// @name SHMIOP-specific methods
-  /// @{
 
   /// Return a reference to the @c object_addr.
   ACE_INET_Addr const &object_addr () const;

@@ -1,7 +1,10 @@
+// -*- C++ -*-
+
 /**
  *  @file UIOP_Factory.h
  *  @author Fred Kuhns <fredk@cs.wustl.edu>Ossama Othman <othman@cs.wustl.edu>
  */
+
 
 #ifndef TAO_UIOP_FACTORY_H
 #define TAO_UIOP_FACTORY_H

@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file SCIOP_Connection_Handler.h
  *  @author  Jason Cohen, Lockheed Martin ATL  <jcohen@atl.lmco.com>
@@ -35,6 +37,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 /// Service handler type for the SCIOP transport.
 using TAO_SCIOP_SVC_HANDLER =
   ACE_Svc_Handler<ACE_SOCK_SEQPACK_ASSOCIATION, ACE_NULL_SYNCH>;
+
 
 /**
  * @class TAO_SCIOP_Connection_Handler

@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file SHMIOP_Connection_Handler.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
@@ -21,6 +23,7 @@
 #include "tao/Wait_Strategy.h"
 #include "tao/Connection_Handler.h"
 #include "tao/Strategies/SHMIOP_Transport.h"
+
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

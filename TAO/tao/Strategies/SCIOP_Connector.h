@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file SCIOP_Connector.h
  *  @brief SCIOP specific connector processing
@@ -27,6 +29,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_SCIOP_Endpoint;
 
+
 /**
  * @class TAO_SCIOP_Connector
  *
@@ -46,9 +49,6 @@ public:
   TAO_SCIOP_Connector ();
   ~TAO_SCIOP_Connector () override;
 
-  /// @name TAO_Connector methods
-  /// See Transport_Connector.h for their documentation.
-  /// @{
   int open (TAO_ORB_Core *orb_core) override;
   int close () override;
   TAO_Profile *create_profile (TAO_InputCDR &cdr) override;
@@ -72,9 +72,6 @@ public:
                                                            ACE_SOCK_SEQPACK_CONNECTOR>;
 
 protected:
-  /// @name Protected TAO_Connector methods
-  /// See Transport_Connector.h for their documentation.
-  /// @{
   int set_validate_endpoint (TAO_Endpoint *ep) override;
 
   TAO_Transport *make_connection (TAO::Profile_Transport_Resolver *r,

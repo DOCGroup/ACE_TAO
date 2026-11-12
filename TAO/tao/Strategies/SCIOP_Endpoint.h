@@ -1,9 +1,12 @@
+// -*- C++ -*-
+
 /**
  *  @file SCIOP_Endpoint.h
  *  @brief SCIOP implementation of PP Framework Endpoint interface.
  *  @author  Jason Cohen, Lockheed Martin ATL  <jcohen@atl.lmco.com>
  *  @author  Keith O'Hara, Lockheed Martin ATL
  */
+
 
 #ifndef TAO_SCIOP_ENDPOINT_H
 #define TAO_SCIOP_ENDPOINT_H
@@ -62,9 +65,10 @@ public:
                      CORBA::Short priority);
   ~TAO_SCIOP_Endpoint () override = default;
 
-  /// @name TAO_Endpoint methods
-  /// Please check the documentation in Endpoint.h for details.
-  /// @{
+  ~TAO_SCIOP_Endpoint () = default;
+
+  /// Implements TAO_Endpoint methods documented in Endpoint.h.
+
   TAO_Endpoint *next () override;
   int addr_to_string (char *buffer, size_t length) override;
   TAO_Endpoint *duplicate () override;
@@ -77,8 +81,6 @@ public:
   CORBA::ULong hash () override;
   /// @}
 
-  /// @name SCIOP-specific methods
-  /// @{
 
   /// Return a reference to the @c object_addr.
   ACE_INET_Addr const &object_addr () const;

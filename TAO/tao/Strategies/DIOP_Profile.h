@@ -1,8 +1,11 @@
+// -*- C++ -*-
+
 /**
  *  @file DIOP_Profile.h
  *   @brief DIOP profile specific processing
  *  @author  Michael Kircher
  */
+
 
 #ifndef TAO_DIOP_PROFILE_H
 #define TAO_DIOP_PROFILE_H

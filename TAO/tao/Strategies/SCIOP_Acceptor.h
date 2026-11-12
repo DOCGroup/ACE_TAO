@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /*
  *  @file SCIOP_Acceptor.h
  *

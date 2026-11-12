@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file SCIOP_Transport.h
  *  @author  Jason Cohen, Lockheed Martin ATL  <jcohen@atl.lmco.com>

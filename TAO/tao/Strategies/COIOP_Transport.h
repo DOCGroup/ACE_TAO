@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file COIOP_Transport.h
  *  @author  Johnny Willemsen <jwillemsen@remedy.nl>
