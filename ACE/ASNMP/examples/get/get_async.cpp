@@ -78,7 +78,7 @@ getapp::getapp(int argc, char *argv[]): valid_(0)
      return;
    }
 
-   address_ = argv[argc - 1];
+   address_ = UdpAddress (argv[argc - 1]);
    if (!address_.valid ()) {
       cout << "ERROR: Invalid IPv4 address or DNS hostname: " \
      << argv[argc] << "\n";

@@ -80,12 +80,13 @@ trapapp::trapapp(int argc, char *argv[]): valid_(0)
    if ( argc < 2)  // hostname mandatory
      return;
 
-   address_ = argv[argc - 1];
-   if ( !address_.valid()) {
-      cout << "ERROR: Invalid IPv4 address or DNS hostname: " \
-     << argv[argc] << "\n";
-      return;
-   }
+   address_ = UdpAddress (argv[argc - 1]);
+   if (!address_.valid ())
+     {
+       cout << "ERROR: Invalid IPv4 address or DNS hostname: "
+            << argv[argc - 1] << "\n";
+       return;
+     }
 
    ACE_Argv_Type_Converter to_tchar (argc, argv);
    ACE_Get_Opt get_opt (argc,

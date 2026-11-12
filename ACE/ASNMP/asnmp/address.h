@@ -203,7 +203,8 @@ public:
   IpAddress( IpAddress const  &ipaddr);
 
   /// construct an IP address with a GenAddress
-  IpAddress( GenAddress const &genaddr);
+  explicit IpAddress (GenAddress const &genaddr);
+
   /// destructor (ensure that SnmpSyntax::~SnmpSyntax() is overridden)
   ~IpAddress() override;
 
@@ -330,17 +331,18 @@ class  ASNMP_Export UdpAddress : public IpAddress
 {
 public:
   /// default constructor with a dotted string in the form of addr:port
-  UdpAddress (char const *inaddr = "");
+  explicit UdpAddress (char const *inaddr = "");
 
   /// construct an Udp address with another Udp address
   UdpAddress( UdpAddress const &udpaddr);
 
   /// construct a Udp address with a GenAddress
-  UdpAddress( GenAddress const &genaddr);
+  explicit UdpAddress (GenAddress const &genaddr);
 
   /// construct a Udp address with an IpAddress
   /// default port # to zero
-  UdpAddress( IpAddress const &ipaddr);
+  explicit UdpAddress (IpAddress const &ipaddr);
+
   ~UdpAddress() override;
 
   /// syntax type
@@ -403,7 +405,8 @@ public:
   MacAddress( MacAddress const  &macaddr);
 
   /// construct a MacAddress with a GenAddress
-  MacAddress( GenAddress const &genaddr);
+  explicit MacAddress (GenAddress const &genaddr);
+
   ~MacAddress() override;
 
   /// syntax type
@@ -461,7 +464,8 @@ public:
    NetbiosAddress( NetbiosAddress const& nbaddr);
 
    /// construct with a GenAddress
-   NetbiosAddress( GenAddress const& genaddr);
+   explicit NetbiosAddress (GenAddress const &genaddr);
+
    ~NetbiosAddress() override;
 
    char const *to_string() override;
@@ -513,7 +517,8 @@ public:
   DecNetAddress( DecNetAddress const& decaddr);
 
   /// construct with a GenAddress
-  DecNetAddress( GenAddress const& genaddr);
+  explicit DecNetAddress (GenAddress const &genaddr);
+
   ~DecNetAddress() override;
 
   char const *to_string() override;
@@ -556,7 +561,8 @@ public:
   AppleTalkAddress( AppleTalkAddress const& atkaddr);
 
   /// construct with a GenAddress
-  AppleTalkAddress( GenAddress const& genaddr);
+  explicit AppleTalkAddress (GenAddress const &genaddr);
+
   ~AppleTalkAddress() override;
 
   char const *to_string() override;
@@ -612,7 +618,8 @@ public:
   IpxAddress( IpxAddress const  &ipxaddr);
 
   /// construct with a GenAddress
-  IpxAddress( GenAddress const &genaddr);
+  explicit IpxAddress (GenAddress const &genaddr);
+
   ~IpxAddress() override;
 
   /// syntax type
@@ -676,10 +683,11 @@ public:
   IpxSockAddress( IpxSockAddress const &ipxaddr);
 
   ///constructor with a GenAddress
-  IpxSockAddress( GenAddress const &genaddr);
+  explicit IpxSockAddress (GenAddress const &genaddr);
 
   /// default socket # is 0
-  IpxSockAddress( IpxAddress const &ipxaddr);
+  explicit IpxSockAddress (IpxAddress const &ipxaddr);
+
   ~IpxSockAddress() override;
 
   /// syntax type
@@ -733,7 +741,7 @@ public:
   GenAddress (char const *addr = "");
 
   /// constructor with an Address
-  GenAddress( Address const &addr);
+  explicit GenAddress (Address const &addr);
 
   /// constructor with another GenAddress
   GenAddress( GenAddress const &addr);

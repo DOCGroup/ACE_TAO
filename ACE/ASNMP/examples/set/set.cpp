@@ -79,14 +79,14 @@ set::set(int argc, char *argv[]): valid_(0)
    if ( argc < 2)
    {
      return;
-   }
-   target_.get_write_community(community_);
-   address_ = argv[argc - 1];
-   if ( !address_.valid()) {
-      cout << "ERROR: Invalid IPv4 address or DNS hostname: " \
-     << argv[argc] << "\n";
-      return;
-   }
+   target_.get_write_community (community_);
+   address_ = UdpAddress (argv[argc - 1]);
+   if (!address_.valid ())
+     {
+       cout << "ERROR: Invalid IPv4 address or DNS hostname: "
+            << argv[argc - 1] << "\n";
+       return;
+     }
 
    ACE_Argv_Type_Converter to_tchar (argc, argv);
    ACE_Get_Opt get_opt (argc,

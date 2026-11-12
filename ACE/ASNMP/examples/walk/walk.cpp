@@ -57,9 +57,72 @@ private:
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   ACE_Argv_Type_Converter atc (argc, argv);
-  walkapp get (atc.get_argc (), atc.get_ASCII_argv ());
-  if (get.valid())
-     return get.run();
+  walkapp app (atc.get_argc (), atc.get_ASCII_argv ());
+  if (!app.valid ())
+    {
+      walkapp::usage ();
+      return 1;
+    }
+  return app.run ();
+}
+
+bool walkapp::valid () const
+{
+  return this->valid_;
+}
+
+walkapp::walkapp (int argc, char *argv[])
+{
+  Oid req {};
+  Oid const def_oid ("1.3.6.1.2.1.1.1.0"); // default begin walk with MIBII
+  if (argc < 2)
+    return;
+
+  address_ = UdpAddress (argv[argc - 1]);
+  if (!address_.valid ())
+    {
+      cout << "ERROR: Invalid IPv4 address or DNS hostname: "
+           << argv[argc - 1] << "\n";
+      return;
+    }
+
+  ACE_Argv_Type_Converter to_tchar (argc, argv);
+  ACE_Get_Opt get_opt (argc,
+                       to_tchar.get_TCHAR_argv (),
+                       ACE_TEXT ("o:c:r:t:"));
+  for (int option = get_opt (); option != -1; option = get_opt ())
+    switch (option)
+      {
+      case 'o':
+        {
+          char const * const oid_arg = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ());
+          req = oid_arg;
+          if (!req.valid ())
+            cout << "ERROR: oid value: " << oid_arg
+                 << " is not valid. using default.\n";
+        }
+        break;
+
+      case 'c':
+        community_ = ACE_TEXT_ALWAYS_CHAR (get_opt.opt_arg ());
+        target_.set_read_community (community_);
+        break;
+
+      case 'r':
+        target_.set_retry (ACE_OS::atoi (get_opt.opt_arg ()));
+        break;
+
+      case 't':
+        target_.set_timeout (ACE_OS::atoi (get_opt.opt_arg ()));
+        break;
+
+      default:
+        break;
+      }
+
+  Vb vb {}; // construct a Vb object
+  if (req.valid ())
+    vb.set_oid (req); // set the Oid portion of the Vb
   else
     walkapp::usage ();
   return 1;

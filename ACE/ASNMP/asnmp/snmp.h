@@ -67,8 +67,9 @@ class ASNMP_Export Snmp : public transaction_result
   Pdu * pdu_ {};
   unsigned hold_req_id_ {};
 public:
-  Snmp(unsigned short port = INADDR_ANY);
-  ~Snmp() override;
+  explicit Snmp (unsigned short port = INADDR_ANY);
+  ~Snmp () override;
+  Snmp (Snmp const &) = delete;
   Snmp (Snmp &&) = delete;
   Snmp &operator= (Snmp const &) = delete;
   Snmp &operator= (Snmp &&) = delete;
