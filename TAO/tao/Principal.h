@@ -78,6 +78,12 @@ namespace CORBA
     ~Principal ();
 
   private:
+    Principal (Principal const &) = delete;
+    Principal &operator= (Principal const &) = delete;
+    Principal (Principal &&) = delete;
+    Principal &operator= (Principal &&) = delete;
+
+  private:
     /// Reference counter.
     std::atomic<uint32_t> refcount_ {};
   };

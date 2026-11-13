@@ -89,15 +89,7 @@ namespace CORBA
 
     virtual ~Exception () = default;
 
-    /// @name Throwing
-    /// @{
-
     virtual void _raise () const = 0;
-
-    /// @}
-
-    /// @name Narrowing
-    /// @{
 
     static Exception * _downcast (Exception * x);
     static Exception const * _downcast (Exception const * x);
@@ -109,9 +101,6 @@ namespace CORBA
 
     /// Return the name of the Exception.
     virtual char const *_name () const;
-
-    /// @name TAO-specific extensions
-    /// @{
 
     /// Will be overridden in the concrete derived classes.
     virtual CORBA::TypeCode_ptr _tao_type () const = 0;
