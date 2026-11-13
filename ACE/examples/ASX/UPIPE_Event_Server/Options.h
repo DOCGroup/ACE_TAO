@@ -1,4 +1,4 @@
-// Option manager for Event Server.
+/* -*- C++ -*- */
 
 #ifndef DEVICE_OPTIONS_H
 #define DEVICE_OPTIONS_H
@@ -69,19 +69,19 @@ public:
 private:
   /// Process timer.
   ACE_Profile_Timer itimer_;
-  size_t        thr_count_;             // Number of threads to spawn.
-  long          t_flags_;               // Flags to thr_create().
-  size_t        high_water_mark_;       // ACE_Task high water mark.
-  size_t        low_water_mark_;        // ACE_Task low water mark.
-  size_t        message_size_;          // Size of a message.
-  size_t        initial_queue_length_ {};  // Initial number of items in the queue.
-  size_t        iterations_;            // Number of iterations to run the test program.
-  int           debugging_;             // Extra debugging info.
-  int           verbosity_;             // Extra verbose messages.
-  const ACE_TCHAR *consumer_port_;      // Port that the Consumer_Router is using.
-  const ACE_TCHAR *supplier_port_;      // Port that the Supplier_Router is using.
-  const ACE_TCHAR *consumer_file_;      // file that the Consumer_Router is using.
-  const ACE_TCHAR *supplier_file_;      // file that the Supplier_Router is using.
+  size_t thr_count_ {4};
+  long t_flags_ {THR_DETACHED};
+  size_t high_water_mark_ {8 * 1024};
+  size_t low_water_mark_ {1024};
+  size_t message_size_ {128};
+  size_t initial_queue_length_ {};
+  size_t iterations_ {100000};
+  bool debugging_ {};
+  bool verbosity_ {};
+  std::basic_string<ACE_TCHAR> consumer_port_ {ACE_TEXT ("-p 10000")};
+  std::basic_string<ACE_TCHAR> supplier_port_ {ACE_TEXT ("-p 10001")};
+  std::basic_string<ACE_TCHAR> consumer_file_ {ACE_TEXT ("-f/tmp/conupipe")};
+  std::basic_string<ACE_TCHAR> supplier_file_ {ACE_TEXT ("-f/tmp/supupipe")};
 };
 
 extern Options options;
