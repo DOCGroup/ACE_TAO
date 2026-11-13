@@ -238,6 +238,8 @@ public:
   operator CORBA::Any const* () const;
   /// @}
 
+  // Return the type represented by this MysteryOperand.
+
   friend TAO_Trading_Serv_Export bool
     operator< (TAO_Literal_Constraint const& left,
                TAO_Literal_Constraint const& right);

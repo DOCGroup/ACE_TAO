@@ -282,13 +282,14 @@ public:
 
   CORBA::ULong return_card () const;
 
-  /// The "use_modifiable_properties" policy indicates whether the
-  /// trader should consider offers which have modifiable properties
-  /// when constructing the set of offers to which type conformance and
-  /// constraint processing should be applied. If the value of this
-  /// policy is TRUE, then such offers will be included; if FALSE, they
-  /// will not. If this policy is not specified, such offers will be
-  /// included.
+  // BEGIN SPEC
+  // The "return_card" policy indicates to the trader the maximum
+  // number of matching offers to return as a result of this
+  // query. The lesser of this value and the trader's max_return_card
+  // attribute is used by the trader. If this policy is not specified,
+  // then the value of the trader's def_return_card attribute is
+  // used.
+  // END SPEC
 
   CORBA::Boolean use_modifiable_properties () const;
 
@@ -324,8 +325,6 @@ public:
   // type; if not (and by default), then any offer of a type
   // conformant to the importer's service type is considered.
   // END SPEC
-
-  // = Federated trader policies (not implemented yet)
 
   /**
    * BEGIN SPEC
@@ -437,13 +436,6 @@ public:
   TAO_Policy_Creator& operator= (TAO_Policy_Creator&&) = delete;
   TAO_Policy_Creator (int num_policies = 0);
 
-  // = Routines to set policies.
-
-  /// @name Query cardinalities
-  /// @note The specification implies that these limits apply to all offers
-  /// on linked traders. Since a trader cannot return the number of offers it
-  /// searched or matched to the calling trader, limits apply per trader.
-  /// @{
   /// Set the maximum number of offers searched for the query.
   void search_card (CORBA::ULong scard);
 
@@ -659,7 +651,6 @@ class TAO_Property_Filter
 public:
   using SPECIFIED_PROPS = CosTrading::Lookup::SpecifiedProps;
 
-  /// An accomplice to g++'s insane lust for copy constructors.
   TAO_Property_Filter () : policy_ (CosTrading::Lookup::all) {}
 
   /// Verify that the specified properties are correct.

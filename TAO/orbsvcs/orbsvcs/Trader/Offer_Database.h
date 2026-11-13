@@ -90,7 +90,10 @@ public:
                                                   ACE_Null_Mutex>;
 
 private:
-  /// Lookup an offer whose type is @a type and ID is @a id. Return 0 on
+  // The map stores entries by pointer because entries contain lock types
+  // that are not copyable.
+
+  /// Lookup an offer whose type is @ type and id, @a id. Return 0 on
   /// failure.
   CosTrading::Offer* lookup_offer (char const *type, CORBA::ULong id);
 

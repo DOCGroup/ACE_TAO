@@ -121,8 +121,6 @@ public:
    */
   int validate (TAO_Constraint* root);
 
-  /// @name Visitor methods
-  /// @{
   int visit_constraint (TAO_Unary_Constraint* constraint) override;
 
   int visit_with (TAO_Unary_Constraint* unary_with) override;
@@ -299,11 +297,8 @@ public:
   int visit_property (TAO_Property_Constraint* literal) override;
 
 private:
-  class TAO_Trading_Serv_Export Operand_Queue :
-    public ACE_Unbounded_Queue <TAO_Literal_Constraint>
-  // = TITLE
-  // A queue adapter with methods to setting and getting operands
-  // from the expression evaluation results.
+  /// A queue adapter for setting and getting expression operands.
+  class TAO_Trading_Serv_Export Operand_Queue
   {
   public:
     Operand_Queue ();

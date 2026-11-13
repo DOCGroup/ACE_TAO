@@ -17,6 +17,10 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
+  // *************************************************************
+  // TAO_Offer_Iterator
+  // *************************************************************
+
 /**
  * @brief Implements the CosTrading::OfferIterator IDL interface.
  *
@@ -82,6 +86,10 @@ public:
   TAO_Property_Filter pfilter_;
 };
 
+  // *************************************************************
+  // TAO_Query_Only_Offer_Iterator
+  // *************************************************************
+
 /**
  * @brief Implements an OfferIterator for a query-only trader.
  *
@@ -98,6 +106,10 @@ public:
   TAO_Query_Only_Offer_Iterator& operator= (TAO_Query_Only_Offer_Iterator&&) = delete;
   TAO_Query_Only_Offer_Iterator (TAO_Property_Filter const& pfilter);
   ~TAO_Query_Only_Offer_Iterator () override;
+
+  explicit TAO_Query_Only_Offer_Iterator (TAO_Property_Filter const& pfilter);
+
+  ~TAO_Query_Only_Offer_Iterator () override = default;
 
   /// Deposit at most n offers into the return sequence and return true,
   /// or return false if the iterator is done and no offers are returned.
@@ -116,6 +128,10 @@ private:
   /// to iterate over.
   ACE_Unbounded_Queue <CosTrading::Offer *> offers_;
 };
+
+  // *************************************************************
+  // TAO_Offer_Iterator_Collection
+  // *************************************************************
 
 /**
  * @brief Collects several offer iterators into one iterator.
@@ -158,6 +174,10 @@ private:
   /// The iterator collection.
   Offer_Iters iters_;
 };
+
+  // *************************************************************
+  // TAO_Offer_Id_Iterator
+  // *************************************************************
 
 /**
  * @brief Stores the overflow of offer IDs from the Admin list_offers method.

@@ -84,9 +84,7 @@ private:
 
   void parse_args (int& argc, ACE_TCHAR** argv);
 
-  // = Command line configurable parameters.
-
-  Conformance conformance_;
+  Conformance conformance_ {TAO_TRADER_LINKED};
   CORBA::Boolean threadsafe_ {};
   CORBA::Boolean supports_dynamic_properties_;
   CORBA::Boolean supports_modifiable_properties_;
@@ -145,8 +143,6 @@ public:
   TAO_Support_Attributes_i (TAO_Lockable &locker);
   ~TAO_Support_Attributes_i ();
 
-  /// @name Trading service property accessors
-  /// @{
   CORBA::Boolean supports_modifiable_properties () const;
   void supports_modifiable_properties (CORBA::Boolean);
 
@@ -201,8 +197,6 @@ public:
   TAO_Link_Attributes_i (TAO_Lockable &locker);
   ~TAO_Link_Attributes_i ();
 
-  // = Accessor methods.
-
   CosTrading::FollowOption max_link_follow_policy () const;
   void  max_link_follow_policy (CosTrading::FollowOption);
 
@@ -232,8 +226,6 @@ public:
   TAO_Import_Attributes_i& operator= (TAO_Import_Attributes_i&&) = delete;
   TAO_Import_Attributes_i (TAO_Lockable &locker);
   ~TAO_Import_Attributes_i ();
-
-  // = Accessor methods.
 
   CORBA::ULong def_search_card () const;
   void def_search_card (CORBA::ULong);
@@ -424,7 +416,7 @@ public:
 
   TAO_Link_Attributes_i &link_attributes ();
 
-  TAO_Link_Attributes_i const &link_attributes () const;
+  const TAO_Link_Attributes_i &link_attributes () const;
 
   /**
    * Determine whether the identifier is a valid one (i.e., if the
@@ -479,8 +471,6 @@ using TAO_Offer_Map = ACE_Hash_Map_Manager_Ex<CORBA::ULong,
                                                ACE_Null_Mutex>;
 using TAO_String_Set = ACE_Unbounded_Set<CORBA::String_var>;
 using TAO_String_Queue = ACE_Unbounded_Queue<char*>;
-
-// = Helpful operators.
 
 bool
 operator> (CosTradingRepos::ServiceTypeRepository::IncarnationNumber const &l,

@@ -51,8 +51,6 @@ public:
   TAO_Trader& operator= (TAO_Trader const&) = delete;
   TAO_Trader (TAO_Trader&&) = delete;
   TAO_Trader& operator= (TAO_Trader&&) = delete;
-  // The desired combination of interfaces to be passed to the
-  // TAO_Trader constructor.
 
   /// Offer Database Trait.
   using Offer_Database = TAO_Offer_Database<MAP_LOCK_TYPE>;
@@ -98,8 +96,8 @@ public:
   TAO_Trader_Components& operator= (TAO_Trader_Components&&) = delete;
   TAO_Trader_Components (TAO_Trading_Components_i const& comps);
 
-  /// @name CosTrading::TraderComponents operations
-  /// @{
+  explicit TAO_Trader_Components (TAO_Trading_Components_i const& comps);
+
   /// Returns an object reference to the Lookup interface of the trader.
   /// Returns nil if the trader does not support Lookup interface.
   CosTrading::Lookup_ptr lookup_if () override;
@@ -135,8 +133,6 @@ public:
   TAO_Support_Attributes& operator= (TAO_Support_Attributes&&) = delete;
   TAO_Support_Attributes (const TAO_Support_Attributes_i& attrs);
 
-  // = CosTrading::SupportAttributes methods.
-
   CORBA::Boolean supports_modifiable_properties () override;
 
   CORBA::Boolean supports_dynamic_properties () override;
@@ -159,10 +155,6 @@ public:
   TAO_Import_Attributes& operator= (TAO_Import_Attributes&&) = delete;
   TAO_Import_Attributes (const TAO_Import_Attributes_i& attrs);
 
-  // = CosTrading::ImportAttributes methods.
-
-  /// Search cardinality determines the maximum number of offers searched
-  /// before not considering other offers.
   CORBA::ULong def_search_card () override;
 
   CORBA::ULong max_search_card () override;
@@ -203,7 +195,6 @@ public:
   TAO_Link_Attributes& operator= (TAO_Link_Attributes&&) = delete;
   TAO_Link_Attributes (const TAO_Link_Attributes_i& attrs);
 
-  // = CosTrading::LinkAttributes methods
   CosTrading::FollowOption max_link_follow_policy () override;
 
 private:
