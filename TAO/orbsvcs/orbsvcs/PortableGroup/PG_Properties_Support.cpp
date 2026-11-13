@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file PG_Properties_Support.cpp
  *  @brief This file implements classes to help manage PortableGroup::Properties

@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file UIPMC_Acceptor.h
  *  @brief MIOP specific acceptor processing

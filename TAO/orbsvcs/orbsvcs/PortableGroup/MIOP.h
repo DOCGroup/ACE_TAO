@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file MIOP.h
  *  @author Bala Natarajan

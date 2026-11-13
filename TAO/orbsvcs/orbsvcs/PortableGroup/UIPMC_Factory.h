@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file UIPMC_Factory.h
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
@@ -33,7 +35,8 @@ public:
   TAO_UIPMC_Protocol_Factory & operator= (TAO_UIPMC_Protocol_Factory const &) = delete;
   TAO_UIPMC_Protocol_Factory & operator= (TAO_UIPMC_Protocol_Factory &&) = delete;
 
-  // = Service Configurator hooks.
+  /// @name Service Configurator hooks
+  /// @{
   /// Dynamic linking hook
   int init (int argc, ACE_TCHAR* argv[]) override;
 
@@ -46,11 +49,14 @@ public:
   /// Return the character used to mark where an endpoint ends and
   /// where its options begin.
   char options_delimiter () const override;
+  /// @}
 
-  // = Check Protocol_Factory.h for a description of these methods.
+  /// @name TAO_Protocol_Factory methods
+  /// @{
   TAO_Acceptor  *make_acceptor () override;
   TAO_Connector *make_connector  () override;
   int requires_explicit_endpoint () const override;
+  /// @}
 
 private:
   /// Changing the version number can be used to provide backwards

@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  * @file PG_Property_Utils.h
  * @author Ossama Othman <ossama@uci.edu>

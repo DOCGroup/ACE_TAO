@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file PG_Properties_Encoder.h
  *  @brief This file declares a class to help manage PortableGroup::Properties

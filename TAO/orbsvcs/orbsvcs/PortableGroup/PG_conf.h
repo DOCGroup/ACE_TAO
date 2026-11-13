@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  * @file PG_conf.h
  * @author Ossama Othman <ossama@uci.edu>

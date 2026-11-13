@@ -6,7 +6,7 @@
 #include "tao/Tagged_Components.h"
 #include "tao/CDR.h"
 
-#include "ace/OS_NS_string.h"
+#include <cstring>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

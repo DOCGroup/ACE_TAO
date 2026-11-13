@@ -1,4 +1,5 @@
-#include <memory>
+// -*- C++ -*-
+
 /**
  *  @file PG_Properties_Encoder.inl
  *  @author Dale Wilson <wilson_d@ociweb.com>

@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file PG_Servant_Dispatcher.h
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>

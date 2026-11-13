@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  * @file PG_Group_Factory.h
  * @author Dale Wilson <wilson_d@ociweb.com>

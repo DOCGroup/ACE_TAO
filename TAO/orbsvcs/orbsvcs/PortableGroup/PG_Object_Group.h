@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file PG_Object_Group.h
  *
@@ -239,7 +241,6 @@ namespace TAO
      */
     virtual int has_member_at (PortableGroup::Location const & location );
 
-
     /**
      * Tell the object group that it should distribute updates to the object
      * group state.
@@ -300,7 +301,6 @@ namespace TAO
     int empty_;
 
     ACE_CString role_;
-
 
     PortableGroup::TypeId_var type_id_;
 

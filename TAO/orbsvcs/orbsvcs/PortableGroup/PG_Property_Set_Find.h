@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file PG_Property_Set_Find.h
  *  @brief Typed lookup helper for a property set.

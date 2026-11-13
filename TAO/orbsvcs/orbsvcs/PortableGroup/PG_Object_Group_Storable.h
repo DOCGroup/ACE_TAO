@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file PG_Object_Group_Storable.h
  * @brief Contains declaration for class PG_Object_Group_Storable.

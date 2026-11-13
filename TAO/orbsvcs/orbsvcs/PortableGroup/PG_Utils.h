@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file PG_Utils.h
  *  @brief Utility methods

@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file miopconf.h
  *  @brief Build configuration file.

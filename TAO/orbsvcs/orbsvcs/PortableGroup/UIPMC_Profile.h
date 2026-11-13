@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file UIPMC_Profile.h
  *  @brief UIPMC profile specific processing

@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file GOA.h
  *  @brief Header file for Group Object Adapter

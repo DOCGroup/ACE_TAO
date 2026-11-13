@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file UIPMC_Endpoint.h
  *  @brief UIPMC implementation of PP Framework Endpoint interface.

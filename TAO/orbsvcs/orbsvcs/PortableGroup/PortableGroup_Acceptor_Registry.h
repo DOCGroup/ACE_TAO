@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file PortableGroup_Acceptor_Registry.h
  *  @brief Registry for dynamically created acceptors.

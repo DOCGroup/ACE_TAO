@@ -106,7 +106,6 @@ TAO_PG_PropertyManager::get_type_properties (
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->lock_, nullptr);
 
-
   Type_Prop_Table::ENTRY * entry {};
   PortableGroup::Properties * type_properties {};
 

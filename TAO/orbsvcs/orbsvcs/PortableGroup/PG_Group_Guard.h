@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  * @file PG_Group_Guard.h
  * @author Ossama Othman <ossama@uci.edu>

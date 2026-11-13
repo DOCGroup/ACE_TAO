@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file Fragments_Cleanup_Strategy.h
  *  @author Vladimir Zykov <vz@prismtech.com>

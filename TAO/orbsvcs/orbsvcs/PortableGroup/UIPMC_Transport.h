@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file UIPMC_Transport.h
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>

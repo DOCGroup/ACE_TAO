@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file PortableGroup_Loader.h
  *  @brief Loads and initializes the PortableGroup extensions to TAO.

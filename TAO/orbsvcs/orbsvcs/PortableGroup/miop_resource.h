@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file miop_resource.h
  *  @author Vladimir Zykov <vz@prismtech.com>

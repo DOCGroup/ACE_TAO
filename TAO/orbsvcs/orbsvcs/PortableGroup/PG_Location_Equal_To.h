@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file PG_Location_Equal_To.h
  *  @author  Ossama Othman <ossama@uci.edu>

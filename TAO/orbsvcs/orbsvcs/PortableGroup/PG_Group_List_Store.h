@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  * @file PG_Group_List_Store.h
  * @author Byron Harris <harrisb@ociweb.com>

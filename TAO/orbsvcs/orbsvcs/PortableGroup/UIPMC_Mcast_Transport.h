@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file UIPMC_Mcast_Transport.h
  *  @author Vladimir Zykov <vz@prismtech.com>
