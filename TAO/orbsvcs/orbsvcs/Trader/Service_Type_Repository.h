@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file Service_Type_Repository.h
  *  @author Marina Spivak <marina@cs.wustl.edu>

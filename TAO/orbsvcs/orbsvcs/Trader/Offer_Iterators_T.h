@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file Offer_Iterators_T.h
  *  @author Marina Spivak <marina@cs.wustl.edu>

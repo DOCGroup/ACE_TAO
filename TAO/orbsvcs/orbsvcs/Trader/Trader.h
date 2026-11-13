@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  * @file Trader.h
  * @author Marina Spivak <marina@cs.wustl.edu>
