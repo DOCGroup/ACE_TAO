@@ -634,13 +634,16 @@ public:
 
   ACE_Schedule_All_Reactive_Strategy (SVC_HANDLER * = nullptr);
 
-  // = Scheduling methods
+  /// @name Scheduling methods
+  /// @{
 
   /// Suspend hook.
   int suspend () override;
 
   /// Resume hook.
   int resume () override;
+
+  /// @}
 
   /// Dump the state of the object.
   void dump () const override;
@@ -669,13 +672,16 @@ public:
 
   ACE_Schedule_All_Threaded_Strategy (SVC_HANDLER * = nullptr);
 
-  // = Scheduling methods
+  /// @name Scheduling methods
+  /// @{
 
   /// Suspend hook.
   int suspend () override;
 
   /// Resume hook.
   int resume () override;
+
+  /// @}
 
   /// Dump the state of the object.
   void dump () const override;
@@ -969,8 +975,11 @@ protected:
   /// Table that maintains the cache of connected SVC_HANDLERs.
   CONNECTION_MAP connection_map_;
 
-  /// Mutual exclusion for this object.
-  MUTEX *lock_;
+  /// @name Owned strategy objects
+  /// @{
+
+  /// Mutex ownership follows its conditional deleter.
+  mutex_ptr lock_;
 
   /// Mutual exclusion for this object.
   bool delete_lock_;
@@ -980,26 +989,10 @@ protected:
 
   // = Strategy objects.
 
-  /// Creation strategy for an <Connector>.
-  CREATION_STRATEGY *creation_strategy_;
+  /// Recycling strategy for an <Connector>; ownership follows its deleter.
+  recycling_strategy_ptr recycling_strategy_;
 
-  /// true if <Connector> created the creation strategy and thus should
-  /// delete it, else false.
-  bool delete_creation_strategy_;
-
-  /// Concurrency strategy for an <Connector>.
-  CONCURRENCY_STRATEGY *concurrency_strategy_;
-
-  /// true if <Connector> created the concurrency strategy and thus should
-  /// delete it, else false.
-  bool delete_concurrency_strategy_;
-
-  /// Recycling strategy for an <Connector>.
-  RECYCLING_STRATEGY *recycling_strategy_;
-
-  /// true if <Connector> created the recycling strategy and thus should
-  /// delete it, else false.
-  bool delete_recycling_strategy_;
+  /// @}
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL
