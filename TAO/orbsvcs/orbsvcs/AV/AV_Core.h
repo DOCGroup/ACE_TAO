@@ -16,6 +16,8 @@
 #include "ace/Unbounded_Set.h"
 #include "ace/Null_Mutex.h"
 
+#include <memory>
+
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Reactor;
 ACE_END_VERSIONED_NAMESPACE_DECL
@@ -39,7 +41,7 @@ using TAO_AV_FlowSpecSetItor = ACE_Unbounded_Set_Iterator<TAO_FlowSpec_Entry*>;
 using TAO_AV_TransportFactorySet = ACE_Unbounded_Set<TAO_AV_Transport_Item *>;
 using TAO_AV_TransportFactorySetItor = ACE_Unbounded_Set_Iterator<TAO_AV_Transport_Item*>;
 
-// typedefs for containers containing the list of loaded Flow_Protocol factories.
+/// Container for the loaded flow protocol factories.
 using TAO_AV_Flow_ProtocolFactorySet = ACE_Unbounded_Set<TAO_AV_Flow_Protocol_Item *>;
 using TAO_AV_Flow_ProtocolFactorySetItor =
   ACE_Unbounded_Set_Iterator<TAO_AV_Flow_Protocol_Item*>;
@@ -135,16 +137,16 @@ public:
 protected:
   /// The connector registry which all active connecters must register
   /// themselves with.
-  TAO_AV_Connector_Registry *connector_registry_;
+  std::unique_ptr<TAO_AV_Connector_Registry> connector_registry_;
 
   /// The registry which maintains a list of acceptor factories for each
   /// loaded protocol.
-  TAO_AV_Acceptor_Registry *acceptor_registry_;
+  std::unique_ptr<TAO_AV_Acceptor_Registry> acceptor_registry_;
 
-  /// Pointer to the list of transports loaded into this AV_Core instance.
+  /// Owned transport items; each item's factory pointer follows its ref_count.
   TAO_AV_TransportFactorySet transport_factories_;
 
-  /// Pointer to the list of flow protocol loaded into this AV_Core instance.
+  /// Owned flow protocol items; each item's factory pointer follows its ref_count.
   TAO_AV_Flow_ProtocolFactorySet flow_protocol_factories_;
 
   ACE_Reactor *reactor_ {};

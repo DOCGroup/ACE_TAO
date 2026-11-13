@@ -21,7 +21,9 @@ class TAO_AV_Endpoint_Reactive_Strategy
 : public TAO_AV_Endpoint_Strategy
 {
 protected:
-  TAO_AV_Endpoint_Reactive_Strategy ();
+
+  TAO_AV_Endpoint_Reactive_Strategy () = default;
+
   ~TAO_AV_Endpoint_Reactive_Strategy () override;
 public:
   TAO_AV_Endpoint_Reactive_Strategy (TAO_AV_Endpoint_Reactive_Strategy const &) = delete;

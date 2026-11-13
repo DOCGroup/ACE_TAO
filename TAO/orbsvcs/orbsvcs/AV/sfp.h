@@ -84,13 +84,12 @@ public:
 
   /// InputCDR used to decode the message.
   TAO_InputCDR cdr;
-  // This is the InputCDR that will be used to decode the message.
   flowProtocol::frameHeader frame_header_;
   flowProtocol::fragment fragment_;
   flowProtocol::frame frame_;
-  CORBA::Boolean more_fragments_;
+  /// Indicates whether additional fragments follow.
+  bool more_fragments_ {};
   ACE_Message_Block *frame_block_ {};
-  // boolean flags indicating that there are more fragments.
   ACE_Message_Block static_frame_;
   TAO_SFP_Fragment_Table_Map fragment_table_map_;
 };
@@ -115,14 +114,14 @@ public:
   static const char TAO_SFP_CREDIT_MAGIC_NUMBER[];
   static const char TAO_SFP_STARTREPLY_MAGIC_NUMBER[];
 
-  // SFP version 1.0
-  static const unsigned char TAO_SFP_MAJOR_VERSION;
-  static const unsigned char TAO_SFP_MINOR_VERSION;
+  /// SFP version 1.0.
+  static constexpr unsigned char TAO_SFP_MAJOR_VERSION = 1;
+  static constexpr unsigned char TAO_SFP_MINOR_VERSION = 0;
 
-  // lengths of various SFP headers
-  static const unsigned char TAO_SFP_FRAME_HEADER_LEN;
-  static const unsigned char TAO_SFP_MESSAGE_SIZE_OFFSET;
-  static const unsigned char TAO_SFP_FRAGMENT_SIZE_OFFSET;
+  /// Lengths of SFP headers and offsets within them.
+  static constexpr unsigned char TAO_SFP_FRAME_HEADER_LEN = 12;
+  static constexpr unsigned char TAO_SFP_MESSAGE_SIZE_OFFSET = 8;
+  static constexpr unsigned char TAO_SFP_FRAGMENT_SIZE_OFFSET = 16;
   static u_int frame_header_len;
   static u_int start_reply_len;
   static u_int start_len;

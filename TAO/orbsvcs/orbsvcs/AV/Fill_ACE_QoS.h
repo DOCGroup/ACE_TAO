@@ -61,8 +61,7 @@ private:
   /// The Service Provider is currently null for all ACE_QoS values.
   static const iovec iov_;
 
-  // A NO_TRAFFIC flow spec. Senders set the receiving qos to this
-  // while the receivers set the sending qos to this.
+  /// NO_TRAFFIC flow spec used for sender receive QoS and receiver send QoS.
   ACE_Flow_Spec *default_traffic_;
 
   /// Flow specs indexed by flow spec name.
