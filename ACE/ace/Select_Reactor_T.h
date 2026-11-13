@@ -128,6 +128,9 @@ public:
   ACE_Select_Reactor_T (ACE_Select_Reactor_T &&) = delete;
   ACE_Select_Reactor_T &operator= (ACE_Select_Reactor_T &&) = delete;
 
+  /// @name Event loop drivers
+  /// @{
+
   /**
    * Returns non-zero if there are I/O events "ready" for dispatching,
    * but does not actually dispatch the event handlers.  By default,
@@ -169,6 +172,11 @@ public:
   int handle_events (ACE_Time_Value &max_wait_time) override;
   int alertable_handle_events (ACE_Time_Value &max_wait_time) override;
 
+  /// @}
+
+  /// @name Event handling control
+  /// @{
+
   /**
    * Return the status of Reactor.  If this function returns 0, the reactor is
    * actively handling events.  If it returns non-zero, @c handling_events and
@@ -182,6 +190,11 @@ public:
    * is in active state and can be deactivated/reactived as wish.
    */
   void deactivate (int do_stop) override;
+
+  /// @}
+
+  /// @name Register and remove handlers
+  /// @{
 
   /**
    * Register a @a eh with a particular @a mask.  Note that the
@@ -284,6 +297,11 @@ public:
   int remove_handler (ACE_Sig_Set const &sigset) override;
   /// @}
 
+  /// @}
+
+  /// @name Suspend and resume handlers
+  /// @{
+
   /// Temporarily suspend the <Event_Handler> associated with @a eh.
   int suspend_handler (ACE_Event_Handler *eh) override;
 
@@ -319,6 +337,9 @@ public:
    * always return false.
    */
   bool uses_event_associations () override;
+
+  /// @name Timer management
+  /// @{
 
   /**
    * Schedule an ACE_Event_Handler that will expire after an amount
@@ -376,6 +397,11 @@ public:
                             void const **arg = nullptr,
                             int dont_call_handle_close = 1) override;
 
+  /// @}
+
+  /// @name High-level event handler scheduling operations
+  /// @{
+
   /// ADD the dispatch MASK "bit" bound with the @a eh and the @a mask.
   int schedule_wakeup (ACE_Event_Handler *eh,
                                ACE_Reactor_Mask mask) override;
@@ -391,6 +417,11 @@ public:
   /// CLR the dispatch MASK "bit" bound with the @a handle and the @a mask.
   int cancel_wakeup (ACE_HANDLE handle,
                              ACE_Reactor_Mask mask) override;
+
+  /// @}
+
+  /// @name Notification methods
+  /// @{
 
   /**
    * Called by a thread when it wants to unblock the Select_Reactor.
@@ -441,6 +472,11 @@ public:
   /// list of waiters during a @c notify callback.
   int requeue_position () override;
 
+  /// @}
+
+  /// @name Low-level wait_set mask manipulation methods
+  /// @{
+
   /// GET/SET/ADD/CLR the dispatch mask "bit" bound with the @a eh and
   /// @a mask.
   int mask_ops (ACE_Event_Handler *eh,
@@ -452,6 +488,11 @@ public:
   int mask_ops (ACE_HANDLE handle,
                         ACE_Reactor_Mask mask,
                         int ops) override;
+
+  /// @}
+
+  /// @name Low-level ready_set mask manipulation methods
+  /// @{
 
   /// GET/SET/ADD/CLR the ready "bit" bound with the @a eh and @a mask.
   int ready_ops (ACE_Event_Handler *eh,
@@ -468,11 +509,20 @@ public:
   /// Wake up all threads in waiting in the event loop
   void wakeup_all_threads () override;
 
+  /// @name Thread ownership
+  /// @brief Only the owner thread can perform handle_events().
+  /// @{
+
   /// Set the new owner of the thread and return the old owner.
   int owner (ACE_thread_t n_id, ACE_thread_t *o_id = nullptr) override;
 
   /// Return the current owner of the thread.
   int owner (ACE_thread_t *) override;
+
+  /// @}
+
+  /// @name Miscellaneous handler operations
+  /// @{
 
   /**
    * Return the Event_Handler associated with @a handle.  Return 0 if
@@ -522,6 +572,8 @@ public:
   /// @}
 
 protected:
+  /// @name Internal methods
+  /// @{
 
   // All of these methods assume that the token
   // lock is held by the public methods that call down to them.
@@ -587,6 +639,11 @@ protected:
   /// Wait for events to occur.
   virtual int wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &,
                                         ACE_Time_Value *);
+
+  /// @}
+
+  /// @name Dispatching methods
+  /// @{
 
   /**
    * Template Method that dispatches ACE_Event_Handlers for time

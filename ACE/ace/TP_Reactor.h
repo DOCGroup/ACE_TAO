@@ -229,6 +229,9 @@ public:
 
 protected:
 
+  /// @name Internal methods
+  /// @{
+
   /// Template method from the base class.
   void clear_dispatch_mask (ACE_HANDLE handle,
                                     ACE_Reactor_Mask mask) override;
