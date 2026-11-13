@@ -36,6 +36,7 @@ namespace TAO
     class TAO_Security_Export CredentialsAcquirerFactory
     {
     public:
+      CredentialsAcquirerFactory () = default;
       virtual ~CredentialsAcquirerFactory ();
 
       /// Create a TAO::SL3::CredentialsAcquirerFactory.
