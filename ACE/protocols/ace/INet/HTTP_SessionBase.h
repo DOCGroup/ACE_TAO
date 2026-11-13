@@ -37,7 +37,13 @@ namespace ACE
               SessionBase (u_short port,
                            ACE_Time_Value const& timeout,
                            bool keep_alive = false,
-                           ACE_Time_Value const* alive_timeout = nullptr);
+                           const ACE_Time_Value* alive_timeout = nullptr);
+
+              SessionBase (SessionBase const&) = delete;
+              SessionBase& operator= (SessionBase const&) = delete;
+              SessionBase (SessionBase&&) = delete;
+              SessionBase& operator= (SessionBase&&) = delete;
+
               virtual ~SessionBase ();
               SessionBase (SessionBase const&) = delete;
               SessionBase& operator= (SessionBase const&) = delete;
@@ -109,8 +115,10 @@ namespace ACE
               u_short proxy_target_port_ {};
 
               bool reactive_ {};
-              IStream* in_stream_;
-              OStream* out_stream_;
+              /// Owned by this session and released by close_streams ().
+              IStream* in_stream_ {};
+              /// Owned by this session and released by close_streams ().
+              OStream* out_stream_ {};
               ACE_Time_Value http_timeout_;
               ACE_Time_Value keep_alive_timeout_;
               ACE_Time_Value reconnect_timer_;
