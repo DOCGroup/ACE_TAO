@@ -42,11 +42,14 @@ class TAO_Notify_Serv_Export TAO_Notify_FilterAdmin
   /// See if any of the filters match.
   CORBA::Boolean match (TAO_Notify_Event::Ptr const &event);
 
+  /// @name Matching operations
+  /// @{
   /// See if any of the filters match.
   CORBA::Boolean match (const TAO_Notify_Event::Ptr &event);
 
   /// See if any of the filters match.
   CORBA::Boolean match (const TAO_Notify_Event* event);
+  /// @}
 
   virtual CosNotifyFilter::FilterID add_filter (CosNotifyFilter::Filter_ptr new_filter);
 
