@@ -19,6 +19,7 @@ static void end_reactor_event_loop (int, siginfo_t *, ucontext_t *)
   ACE_Reactor::end_event_loop ();
 }
 
+
 /**
  * @class Event_Server
  * @brief Runs the Event Server and handles clean shutdown.
@@ -40,12 +41,10 @@ public:
 
   /// Run the event loop for the Event Server.
   int svc ();
-  // Run the event-loop for the event server.
 
 private:
+  /// Handle input when the user types something on stdin to stop the program.
   int handle_input (ACE_HANDLE handle) override;
-  // Hook method called back when a user types something into the
-  // STDIN in order to shut down the program.
 
   /// Set up the modules in the stream.
   int configure_stream ();

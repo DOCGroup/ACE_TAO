@@ -13,46 +13,54 @@
 #include "Peer_Router.h"
 
 /**
- * @brief Routes messages between consumers and the event server's ACE_Stream.
+ * @class Consumer_Router
+ * @brief Routes messages between Consumers and the Event Server ACE_Stream.
  *
- * On the reader side, the router forwards messages upstream from supplier
- * routers to the connected consumers. If a consumer sends data back, the
- * writer side queues it for delivery downstream to the suppliers. A separate
- * thread handles this uncommon path so it does not delay normal traffic.
+ * The Consumer_Router normally sits above the stream and routes messages from
+ * downstream to Consumers. Messages normally flow up the stream from
+ * Supplier_Routers. If Consumers transmit data to this router, it forwards
+ * those messages to Suppliers through the Supplier_Routers.
  *
- * ACE_Stream invokes the task methods through base-class pointers, so the
- * router can keep those methods protected.
+ * On the reader side, it forwards all messages up the stream. On the writer
+ * side, it queues outgoing messages and sends them to Supplier_Routers on a
+ * separate thread. This path is expected to be uncommon, so the separate
+ * thread avoids taxing the main thread that processes normal messages.
+ * ACE_Stream calls the task hooks through base-class pointers.
  */
 class Consumer_Router : public Peer_Router
 {
 public:
-  Consumer_Router (Peer_Router_Context *prc);
+  /// Construct a router using the shared peer-router context.
+  explicit Consumer_Router (Peer_Router_Context *prc);
   Consumer_Router (Consumer_Router const &) = delete;
   Consumer_Router (Consumer_Router &&) = delete;
   Consumer_Router &operator= (Consumer_Router const &) = delete;
   Consumer_Router &operator= (Consumer_Router &&) = delete;
-  // Initialization method.
 
 protected:
-  // = ACE_Task hooks.
+  /// @name ACE_Task hooks
+  /// @{
+
+  /// Initialize the router when it is added to the stream.
   int open (void *a = nullptr) override;
-  // Called by the Stream to initialize the router.
 
+  /// Shut down the router when it is removed from the stream.
   int close (u_long flags = 0) override;
-  // Called by the Stream to shutdown the router.
 
+  /// Queue a message received from a peer for forwarding up the stream.
   int put (ACE_Message_Block *msg, ACE_Time_Value * = nullptr) override;
-  // Called by the <Peer_Handler> to pass a message to the
-  // <Consumer_Router>.  The <Consumer_Router> queues up this message,
-  // which is then processed in the <svc> method in a separate thread.
 
+  /// Dequeue messages and pass them up the stream.
   int svc () override;
-  // Runs in a separate thread to dequeue messages and pass them up
-  // the stream.
 
-  // = Dynamic linking hooks.
+  /// @}
+
+  /// @name Dynamic linking hooks
+  /// @{
+
   int info (ACE_TCHAR **info_string, size_t length) const override;
-  // Returns information about this service.
+
+  /// @}
 };
 
 #endif /* _CONSUMER_ROUTER_H */
