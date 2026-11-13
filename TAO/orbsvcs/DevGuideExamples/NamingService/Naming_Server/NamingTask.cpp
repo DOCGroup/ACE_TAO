@@ -21,7 +21,7 @@ void NamingTask::waitInit ()
 
 void NamingTask::end ()
 {
-  orb_->shutdown(0);
+  orb_->shutdown (false);
   this->wait ();
 }
 
@@ -32,9 +32,24 @@ int NamingTask::svc ()
     CORBA::Object_var obj = orb_->resolve_initial_references("RootPOA");
     PortableServer::POA_var poa = PortableServer::POA::_narrow(obj.in());
 
-    // Activate POA Manager
-    PortableServer::POAManager_var poaManager = poa->the_POAManager();
-    poaManager->activate();
+      // Activate POA Manager
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
+      poa_manager->activate ();
+
+      // Initialize the naming service without discovering other naming servers.
+      TAO_Naming_Server naming;
+      if (naming.init (orb_.in (),
+                       poa.in (),
+                       ACE_DEFAULT_MAP_SIZE,
+                       nullptr,
+                       false) == 0)
+        {
+          std::cout << "The Naming Service Task is ready." << std::endl;
+          this->initialized_.store (true, std::memory_order_release);
+          orb_->run ();
+          orb_->destroy ();
+          return 0;
+        }
 
     // Initialize the naming service
     // We are not going to look for other naming servers
