@@ -261,8 +261,9 @@ run_main (int argc, ACE_TCHAR *[])
       // high-resolution  timer.  Why does this test require such
       // precision for a 1 second timer is beyond me ...  I think it
       // is a cut&paste error.
-      std::unique_ptr<ACE_Timer_Heap_Variable_Time_Source> tq(
-          new ACE_Timer_Heap_Variable_Time_Source);
+      //
+      std::unique_ptr<ACE_Timer_Heap_Variable_Time_Source> tq =
+        std::make_unique<ACE_Timer_Heap_Variable_Time_Source> ();
       // ... notice how the policy is in the derived timer queue type.
       // The abstract timer queue does not have a time policy ...
       tq->set_time_policy(&ACE_High_Res_Timer::gettimeofday_hr);
@@ -270,8 +271,7 @@ run_main (int argc, ACE_TCHAR *[])
       // Reactor does *not* copy the timers, it just deletes the
       // existing timer queue ....
       r->timer_queue(tq.get());
-      // The reactor borrows the queue. Releasing it here leaves it
-      // allocated for the rest of the process without an owner.
+      // The reactor takes ownership of the timer queue.
       tq.release();
     }
 

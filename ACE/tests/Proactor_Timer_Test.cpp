@@ -323,7 +323,7 @@ run_main (int argc, ACE_TCHAR *[])
       //
       using Timer_Queue = ACE_Timer_Heap_T<ACE_Handler *, ACE_Proactor_Handle_Timeout_Upcall, ACE_MT_SYNCH::RECURSIVE_MUTEX, ACE_FPointer_Time_Policy>;
 
-      std::unique_ptr<Timer_Queue> tq(new Timer_Queue);
+      std::unique_ptr<Timer_Queue> tq = std::make_unique<Timer_Queue> ();
       // ... notice how the policy is in the derived timer queue type.
       // The abstract timer queue does not have a time policy ...
       tq->set_time_policy(&ACE_High_Res_Timer::gettimeofday_hr);
@@ -331,8 +331,7 @@ run_main (int argc, ACE_TCHAR *[])
       // Proactor does *not* copy the timers, it just deletes the
       // existing timer queue ....
       r->timer_queue(tq.get());
-      // The proactor borrows the queue. Releasing it here leaves it
-      // allocated for the rest of the process without an owner.
+      // The proactor takes ownership of the timer queue.
       tq.release();
     }
 
