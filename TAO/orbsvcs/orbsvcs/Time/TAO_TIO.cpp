@@ -9,12 +9,7 @@ TAO_TIO::TAO_TIO (TimeBase::TimeT lower,
   this->attr_time_interval.upper_bound = upper;
 }
 
-// Destructor.
-TAO_TIO::~TAO_TIO ()
-= default;
-
-// This is the get method for the attribute time interval.
-
+/// Returns the time interval.
 TimeBase::IntervalT
 TAO_TIO::time_interval ()
 {
@@ -43,7 +38,6 @@ TAO_TIO::spans (CosTime::UTO_ptr uto,
       TimeBase::TimeT tmp2 = uto->inaccuracy ();
 
       TimeBase::TimeT const lb2 = tmp1 - tmp2;
-
 
       tmp1 = uto->time ();
 
@@ -156,7 +150,6 @@ TAO_TIO::overlaps (CosTime::TIO_ptr tio,
                         TAO_TIO (lb1, up1),
                         CORBA::NO_MEMORY ());
 
-
       overlap = tio_i->_this ();
 
       return CosTime::OTOverlap;
@@ -236,7 +229,6 @@ TAO_TIO::time ()
                              this->time_interval ().lower_bound,
                              0),
                     CORBA::NO_MEMORY ());
-
 
   return uto->_this ();
 }

@@ -22,13 +22,7 @@ TAO_UTO::TAO_UTO (TimeBase::TimeT time,
   this->attr_utc_time_.tdf = tdf;
 }
 
-// Destructor.
-
-TAO_UTO::~TAO_UTO ()
-= default;
-
-// Get Method for the readonly attribute time.
-
+/// Returns the readonly time attribute.
 TimeBase::TimeT
 TAO_UTO::time ()
 {

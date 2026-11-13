@@ -20,25 +20,16 @@ TAO_Time_Service_Clerk::TAO_Time_Service_Clerk (int timer_value,
   // periodically.
 
   if (TAO_ORB_Core_instance ()->reactor ()->schedule_timer
-      (std::addressof (helper_),
+      (&helper_,
        nullptr,
        ACE_Time_Value::zero,
        ACE_Time_Value (timer_value, timer_value_usecs)) == -1)
-    {
-      ORBSVCS_ERROR ((LM_ERROR,
-                  "%p\n",
-                  "schedule_timer ()"));
-    }
+    ORBSVCS_ERROR ((LM_ERROR,
+                "%p\n",
+                "schedule_timer ()"));
 }
 
-// Destructor.
-
-TAO_Time_Service_Clerk::~TAO_Time_Service_Clerk ()
-= default;
-
-// This method returns the global time and an estimate of inaccuracy
-// in a UTO.
-
+/// Returns the global time and an estimate of inaccuracy in a UTO.
 CosTime::UTO_ptr
 TAO_Time_Service_Clerk::universal_time ()
 {
