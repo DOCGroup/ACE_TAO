@@ -32,12 +32,11 @@ void EchoEventConsumer_i::push (RtecEventComm::EventSet const &events)
       out << "  text: "   << eventData;
     }
 
-    ACE_OS::printf("%s\n", out.str().c_str()); // printf is synchronized
-  }
-  if (--event_limit_ <= 0) {
-    supplier_->disconnect_push_supplier();
-    orb_->shutdown(0);
-  }
+  if (--this->event_limit_ <= 0)
+    {
+      this->supplier_->disconnect_push_supplier ();
+      this->orb_->shutdown (false);
+    }
 }
 
 // Implement the disconnect_push_consumer() operation.
