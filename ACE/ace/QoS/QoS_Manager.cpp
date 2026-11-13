@@ -26,10 +26,9 @@ ACE_QoS_Manager::join_qos_session (ACE_QoS_Session *qos_session)
   return 0;
 }
 
-// Returns the QoS session set for this socket.
-
-ACE_Unbounded_Set <ACE_QoS_Session *>
-ACE_QoS_Manager::qos_session_set ()
+/// Returns the QoS session set for this socket.
+ACE_QoS_Manager::ACE_QOS_SESSION_SET
+ACE_QoS_Manager::qos_session_set () const
 {
   return this->qos_session_set_;
 }
