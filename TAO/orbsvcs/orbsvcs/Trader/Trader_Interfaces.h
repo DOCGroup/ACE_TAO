@@ -58,6 +58,74 @@ public:
   TAO_Lookup (TAO_Trader<TRADER_LOCK_TYPE,MAP_LOCK_TYPE> &trader);
   ~TAO_Lookup ();
 
+  /// The query operation is the means by which an object can obtain
+  /// references to other objects that provide services meeting its
+  /// requirements.
+  /// The "type" parameter conveys the required service type. It is key
+  /// to the central purpose of trading: to perform an introduction for
+  /// future type safe interactions between importer and exporter. By
+  /// stating a service type, the importer implies the desired interface
+  /// type and a domain of discourse for talking about properties of the
+  /// service.
+  /// The trader may return a service offer of a subtype of the "type"
+  /// requested. Sub-typing of service types is discussed in "Service
+  /// Types" on page 16-4. A service subtype can be described by the
+  /// properties of its supertypes. This ensures that a well-formed
+  /// query for the "type" is also a well-formed query with respect to
+  /// any subtypes. However, if the importer specifies the policy of
+  /// exact_type_match = TRUE, then only offers with the exact (no
+  /// subtype) service type requested are returned.
+  /// The constraint "constr" is the means by which the importer states
+  /// those requirements of a service that are not captured in the
+  /// signature of the interface. These requirements deal with the
+  /// computational behavior of the desired service, non-functional
+  /// aspects, and non-computational aspects (such as the organization
+  /// owning the objects that provide the service). An importer is
+  /// always guaranteed that any returned offer satisfies the matching
+  /// constraint at the time of import. If the "constr" does not obey
+  /// the syntax rules for a legal constraint expression, then an
+  /// IllegalConstraint exception is raised.
+  /// The "pref" parameter is also used to order those offers that
+  /// match the "constr" so that the offers returned by the trader are
+  /// in the order of greatest interest to the importer. If "pref" does
+  /// not obey the syntax rules for a legal preference expression, then
+  /// an IllegalPreference exception is raised.
+  /// The "policies" parameter allows the importer to specify how the
+  /// search should be performed as opposed to what sort of services
+  /// should be found in the course of the search. This can be viewed
+  /// as parameterizing the algorithms within the trader
+  /// implementation. The "policies" are a sequence of name-value
+  /// pairs. The names available to an importer depend on the
+  /// implementation of the trader. However, some names are
+  /// standardized where they effect the interpretation of other
+  /// parameters or where they may impact linking and federation of
+  /// traders.
+  /// The "desired_props" parameter defines the set of properties
+  /// describing returned offers that are to be returned with the
+  /// object reference. There are three possibilities, the importer
+  /// wants one of the properties, all of the properties (but without
+  /// having to name them), or some properties (the names of which are
+  /// provided).
+  /// The desired_props parameter does not affect whether or not a
+  /// service offer is returned. To avoid "missing" desired properties,
+  /// the importer should specify "exists prop_name" in the
+  /// constraint.
+  /// The returned offers are passed back in one of two ways (or a
+  /// combination of both). The "offers" return result conveys a list
+  /// of offers and the "offer_itr" is a reference to an interface at
+  /// which offers can be obtained. The "how_many" parameter states
+  /// how many offers are to be returned via the "offers" result, any
+  /// remaining offers are available via the iterator interface. If the
+  /// "how_many" exceeds the number of offers to be returned, then the
+  /// "offer_itr" will be nil.
+  /// If any cardinality or other limits were applied by one or more
+  /// traders in responding to a particular query, then the
+  /// "limits_applied" parameter will contain the names of the policies
+  /// which limited the query. The sequence of names returned in
+  /// "limits_applied" from any federated or proxy queries must be
+  /// concatenated onto the names of limits applied locally and
+  /// returned.
+
   void
     query (char const* type,
            char const* constr,
@@ -186,6 +254,51 @@ public:
   TAO_Register& operator= (TAO_Register&&) = delete;
   TAO_Register (TAO_Trader<TRADER_LOCK_TYPE,MAP_LOCK_TYPE> &trader);
   ~TAO_Register () override;
+
+  /// The export operation is the means by which a service is
+  /// advertised, via a trader, to a community of potential
+  /// importers. The OfferId returned is the handle with which the
+  /// exporter can identify the exported offer when attempting to
+  /// access it via other operations. The OfferId is only meaningful in
+  /// the context of the trader that generated it.
+  ///   The "reference" parameter is the information that enables a client
+  /// to interact with a remote server. If a trader implementation chooses
+  /// to consider certain types of object references (e.g., a nil object
+  /// reference) to be unexportable, then it may return the InvalidObjectRef
+  /// exception in such cases.
+  /// The "type" parameter
+  /// identifies the service type, which contains the interface type of
+  /// the "reference" and a set of named property types that may be
+  /// used in further describing this offer (i.e., it restricts what is
+  /// acceptable in the properties parameter).
+  /// If the string
+  /// representation of the "type" does not obey the rules for
+  /// identifiers, then an IllegalServiceType exception is raised. If
+  /// the "type" is correct syntactically but a trader is able to
+  /// unambiguously determine that it is not a recognized service type,
+  /// then an UnknownServiceType exception is raised.
+  /// If the trader
+  /// can determine that the interface type of the "reference"
+  /// parameter is not a subtype of the interface type specified in
+  /// "type," then an InterfaceTypeMismatch exception is raised. The
+  /// "properties" parameter is a list of named values that conform to
+  /// the property value types defined for those names. They describe
+  /// the service being offered. This description typically covers
+  /// behavioral, non-functional, and non-computational aspects of the
+  /// service.
+  /// If any of the property names do not obey the syntax
+  /// rules for PropertyNames, then an IllegalPropertyName exception is
+  /// raised.
+  /// If the type of any of the property values is not the
+  /// same as the declared type (declared in the service type), then a
+  /// PropertyTypeMismatch exception is raised.
+  /// If an attempt is made to assign a dynamic property value to a
+  /// readonly property, then the ReadonlyDynamicProperty exception is
+  /// raised. If the "properties" parameter omits any property
+  /// declared in the service type with a mode of mandatory, then a
+  /// MissingMandatoryProperty exception is raised. If two or more
+  /// properties with the same property name are included in this
+  /// parameter, the DuplicatePropertyName exception is raised.
 
   CosTrading::OfferId _cxx_export (CORBA::Object_ptr reference,
                                    char const* type,
@@ -483,6 +596,14 @@ public:
   /// and the UnknownLinkName exception is raised if the named link is
   /// not in the trader.
 
+  /// The remove_link operation removes all knowledge of the target
+  /// trader. The target trader cannot be used subsequently to resolve,
+  /// forward, or propagate trading operations from this trader.
+  /// The "name" parameter identifies the link to be removed. The
+  /// exception IllegalLinkName is raised if the link is formed poorly
+  /// and the UnknownLinkName exception is raised if the named link is
+  /// not in the trader.
+
   void remove_link (char const* name) override;
 
   /// The describe_link operation returns information on a link held in
@@ -533,29 +654,6 @@ public:
   void modify_link (char const* name,
                     CosTrading::FollowOption def_pass_on_follow_rule,
                     CosTrading::FollowOption limiting_follow_rule) override;
-
-  // BEGIN SPEC
-  // The modify_link operation is used to change the existing link
-  // follow behaviors of an identified link. The Lookup interface
-  // reference of the target trader and the name of the link cannot be
-  // changed.
-
-  // The "name" parameter identifies the link whose follow behaviors
-  // are to be changed. A poorly formed "name" raises the
-  // IllegalLinkName exception. An UnknownLinkName exception is raised
-  // if the link name is not known to the trader.
-
-  // The "def_pass_on_follow_rule" parameter specifies the new default
-  // link behavior for this link. If the "def_pass_on_follow_rule"
-  // exceeds the "limiting_follow_rule" specified in the next
-  // parameter, then a DefaultFollowTooPermissive exception is
-  // raised.
-
-  // The "limiting_follow_rule" parameter specifies the new limit for
-  // the follow behavior of this link. The exception
-  // LimitingFollowTooPermissive is raised if the value exceeds the
-  // current "max_link_follow_policy" of the trader.
-  // END SPEC
 
 private:
   using Links = ACE_Hash_Map_Manager_Ex<CORBA::String_var,
