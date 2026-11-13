@@ -242,14 +242,15 @@ public:
   /// Creates a file for reading.
   ACE_Filecache_Object (ACE_TCHAR const *filename,
                         ACE_SYNCH_RW_MUTEX &lock,
-                        LPSECURITY_ATTRIBUTES sa = 0,
+                        LPSECURITY_ATTRIBUTES sa = LPSECURITY_ATTRIBUTES {},
                         int mapit = 1);
 
   /// Creates a file for writing.
   ACE_Filecache_Object (ACE_TCHAR const *filename,
                         ACE_OFF_T size,
                         ACE_SYNCH_RW_MUTEX &lock,
-                        LPSECURITY_ATTRIBUTES sa = 0);
+                        LPSECURITY_ATTRIBUTES sa = LPSECURITY_ATTRIBUTES {});
+
   /// Only if reference count is zero should this be called.
   ~ACE_Filecache_Object ();
 
@@ -287,9 +288,6 @@ protected:
   /// Prevent from being called.
   ACE_Filecache_Object ();
 
-  /// Common initialization code,
-  void init ();
-
 private:
   /// Internal error logging method, no locking.
   int error_i (int error_value,
@@ -323,7 +321,7 @@ private:
   ACE_Mem_Map mmap_ {};
 
   /// The descriptor to the temporary file.
-  ACE_HANDLE handle_;
+  ACE_HANDLE handle_ {ACE_INVALID_HANDLE};
 
   /// Used to compare against the real file to test if an update is needed.
   ACE_stat stat_ {};
@@ -331,7 +329,7 @@ private:
 
   /// Status indicators.
   int action_ {};
-  int error_;
+  int error_ {ACE_SUCCESS};
 
   /// If set to 1, means the object is flagged for removal.
   int stale_ {};
@@ -343,7 +341,7 @@ private:
   ACE_SYNCH_RW_MUTEX junklock_;
 
   /// Provides a bookkeeping mechanism for users of this object.
-  ACE_SYNCH_RW_MUTEX &lock_;
+  ACE_SYNCH_RW_MUTEX &lock_ {junklock_};
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL
