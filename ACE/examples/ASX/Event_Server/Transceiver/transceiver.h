@@ -16,29 +16,51 @@ public:
   /// Perform the actual initialization.
   Event_Transceiver (int argc, ACE_TCHAR *argv[]);
 
-  // No-op constructor (required by the <ACE_Connector>).
-  Event_Transceiver ();
+  /// No-op constructor required by ACE_Connector.
+  Event_Transceiver () = default;
+
   Event_Transceiver (Event_Transceiver const &) = delete;
   Event_Transceiver (Event_Transceiver &&) = delete;
   Event_Transceiver &operator= (Event_Transceiver const &) = delete;
   Event_Transceiver &operator= (Event_Transceiver &&) = delete;
 
-  // = Svc_Handler hook called by the <ACE_Connector>.
-  // Initialize the transceiver when we are connected.
+  /// @name Service handler hooks
+  /// @{
+
+  /// Initialize the transceiver when it is connected.
   int open (void *) override;
 
-  // = Demultplexing hooks from the <ACE_Reactor>.
-  // Receive data from STDIN or socket.
+  /// @}
+
+  /// @name Reactor hooks
+  /// @{
+
+  /// Receive data from standard input or the socket.
   int handle_input (ACE_HANDLE) override;
 
-  // Close down via SIGINT.
+  /// Close down via SIGINT.
   int handle_signal (int signum, siginfo_t *, ucontext_t *) override;
 
-  // Close down the event loop.
+  /// Close down the event loop.
   int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
 
+  /// @}
+
 private:
-  // Reads data from socket and writes to ACE_STDOUT.
+  enum class Role
+  {
+    Consumer,
+    Supplier
+  };
+
+  struct Options
+  {
+    u_short port_number {ACE_DEFAULT_SERVER_PORT};
+    std::basic_string<ACE_TCHAR> host_name {ACE_DEFAULT_SERVER_HOST};
+    Role role {Role::Supplier};
+  };
+
+  /// Read data from the socket and write it to ACE_STDOUT.
   int receiver ();
 
   /// Write data from ACE_STDIN to the socket.
