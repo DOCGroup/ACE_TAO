@@ -38,6 +38,9 @@ class TAO_Condition
 public:
   using LOCK = MUTEX;
 
+  /// @name Initialization and termination
+  /// @{
+
   /// Initialize the condition variable.
   TAO_Condition (MUTEX &m);
 
@@ -46,6 +49,11 @@ public:
   TAO_Condition ();
   /// Implicitly destroy the condition variable.
   ~TAO_Condition ();
+
+  /// @}
+
+  /// @name Wait and signal operations
+  /// @{
 
   /**
    * Block on condition, or until absolute time-of-day has passed. If
@@ -73,6 +81,11 @@ public:
 
   /// Signal *all* waiting threads.
   int broadcast ();
+
+  /// @}
+
+  /// @name Utility methods
+  /// @{
 
   /// Explicitly destroy the condition variable.
   int remove ();
