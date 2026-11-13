@@ -37,11 +37,8 @@ class TAO_IOR_Parser;
 class TAO_Export TAO_Parser_Registry
 {
 public:
-  TAO_Parser_Registry (TAO_Parser_Registry const &) = delete;
-  TAO_Parser_Registry &operator= (TAO_Parser_Registry const &) = delete;
-  TAO_Parser_Registry (TAO_Parser_Registry &&) = delete;
-  TAO_Parser_Registry &operator= (TAO_Parser_Registry &&) = delete;
   TAO_Parser_Registry ();
+
   ~TAO_Parser_Registry ();
 
   /// Initialize the parser registry with the list of known protocols.
@@ -52,10 +49,9 @@ public:
   /// The lookup is based on the prefix in the string
   TAO_IOR_Parser *match_parser (char const *ior_string);
 
-  // = Iterator.
-  using Parser_Iterator = TAO_IOR_Parser**;
-  Parser_Iterator begin () const;
-  Parser_Iterator end () const;
+  using const_iterator = std::vector<TAO_IOR_Parser *>::const_iterator;
+  const_iterator begin () const;
+  const_iterator end () const;
 
 private:
   /// List of parsers
