@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file Base_Compressor.h
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>

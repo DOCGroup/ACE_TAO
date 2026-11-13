@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file Compression.h
  *  @brief Dynamic loader object for Compression

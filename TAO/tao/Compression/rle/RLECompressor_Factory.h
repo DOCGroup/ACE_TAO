@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file RLECompressor_Factory.h
  *  @author Derek Dominish  <derek.dominish@dsto.defence.gov.au>

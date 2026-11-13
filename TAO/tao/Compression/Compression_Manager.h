@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file Compression_Manager.h
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>

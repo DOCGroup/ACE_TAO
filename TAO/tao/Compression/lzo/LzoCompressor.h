@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file LzoCompressor.h
  *

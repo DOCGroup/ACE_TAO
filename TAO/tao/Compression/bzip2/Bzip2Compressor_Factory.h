@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file Bzip2Compressor_Factory.h
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
