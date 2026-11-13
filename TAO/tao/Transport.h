@@ -90,8 +90,6 @@ namespace TAO
   class Drain_Constraints
   {
   public:
-    Drain_Constraints (Drain_Constraints const &) = delete;
-    Drain_Constraints &operator= (Drain_Constraints const &) = delete;
     Drain_Constraints()
       : timeout_(nullptr)
       , block_on_io_(false)

@@ -52,11 +52,8 @@ using TAO_AcceptorSetIterator = TAO_Acceptor**;
 class TAO_Export TAO_Acceptor_Registry
 {
 public:
-  TAO_Acceptor_Registry (TAO_Acceptor_Registry const &) = delete;
-  TAO_Acceptor_Registry &operator= (TAO_Acceptor_Registry const &) = delete;
-  TAO_Acceptor_Registry (TAO_Acceptor_Registry &&) = delete;
-  TAO_Acceptor_Registry &operator= (TAO_Acceptor_Registry &&) = delete;
-  TAO_Acceptor_Registry () = default;
+  TAO_Acceptor_Registry ();
+
   ~TAO_Acceptor_Registry ();
 
   /// Initialize all registered acceptors.  Return -1 on error.
