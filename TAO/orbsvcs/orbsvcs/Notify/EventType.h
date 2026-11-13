@@ -46,9 +46,7 @@ public:
   /// Assignment operator.
   TAO_Notify_EventType& operator=(TAO_Notify_EventType const& event_type);
 
-  /// @name Comparison operators
-  /// @{
-  bool operator==(TAO_Notify_EventType const& notify_event_type) const;
+  bool operator==(const TAO_Notify_EventType& notify_event_type) const;
 
   /// != operator
   bool operator!=(TAO_Notify_EventType const& notify_event_type) const;
@@ -85,8 +83,6 @@ protected:
   bool domain_is_wildcard (char const *domain) const;
   bool type_is_wildcard (char const *type) const;
 
-  /// @name Data members
-  /// @{
   /// The event_type that we're decorating.
   CosNotification::EventType event_type_;
 

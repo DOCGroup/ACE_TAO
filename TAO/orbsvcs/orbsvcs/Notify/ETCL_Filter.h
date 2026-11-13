@@ -45,8 +45,8 @@ public:
   void save_persistent (
     TAO_Notify::Topology_Saver& saver) override;
 
-
-  void load_attrs(TAO_Notify::NVPList const &attrs) override;
+  void load_attrs(
+    TAO_Notify::NVPList const &attrs) override;
 
   TAO_Notify::Topology_Object* load_child (
     ACE_CString const &type,
@@ -57,7 +57,7 @@ private:
   /// Release this object.
   void release () override;
 
-  /// Constraint expression associated with the interpreter.
+  /// Structure for associating ConstraintInfo with an interpreter.
   CosNotifyFilter::ConstraintExp constr_expr;
 
   /// Interpreter for the constraint expression.

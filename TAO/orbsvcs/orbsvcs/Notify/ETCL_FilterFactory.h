@@ -43,16 +43,18 @@ public:
   /// Destructor
   ~TAO_Notify_ETCL_FilterFactory () override;
 
-  ///= TAO_Notify_FilterFactory methods.
+  TAO_Notify_ETCL_FilterFactory (TAO_Notify_ETCL_FilterFactory const &) = delete;
+  TAO_Notify_ETCL_FilterFactory (TAO_Notify_ETCL_FilterFactory &&) = delete;
+  TAO_Notify_ETCL_FilterFactory &operator= (TAO_Notify_ETCL_FilterFactory const &) = delete;
+  TAO_Notify_ETCL_FilterFactory &operator= (TAO_Notify_ETCL_FilterFactory &&) = delete;
 
   CosNotifyFilter::FilterFactory_ptr create (
       PortableServer::POA_ptr filter_poa) override;
 
   void destroy () override;
 
-  ///= CosNotifyFilter::FilterFactory methods
-
-  CosNotifyFilter::Filter_ptr create_filter (char const *constraint_grammar) override;
+  CosNotifyFilter::Filter_ptr create_filter (
+      const char * constraint_grammar) override;
 
   CosNotifyFilter::MappingFilter_ptr create_mapping_filter (
       char const *constraint_grammar,
@@ -72,7 +74,6 @@ public:
 
   CosNotifyFilter::FilterID get_filterid (CosNotifyFilter::Filter_ptr filter) override;
   CosNotifyFilter::Filter_ptr get_filter (CosNotifyFilter::FilterID id) override;
-
 
 protected:
   CosNotifyFilter::Filter_ptr

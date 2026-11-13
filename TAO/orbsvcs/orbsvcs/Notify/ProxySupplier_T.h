@@ -37,8 +37,6 @@ public:
   virtual void admin_types_changed (CosNotification::EventTypeSeq const &added,
                             CosNotification::EventTypeSeq const &removed);
 
-  /// @name POA_Notify_Internal event-forwarding methods
-  /// @{
   /// POA_Notify_Internal::Event_Forwarder method
   virtual void forward_structured (CosNotification::StructuredEvent const &event);
 
@@ -53,12 +51,10 @@ public:
   /// @}
 
 protected:
-  //= Data Members
   CORBA::Boolean is_suspended_ {};
 
-  // = Interface methods
-  virtual CosNotifyChannelAdmin::ConsumerAdmin_ptr MyAdmin (
-  );
+  // These operations are absent from the CosEvent servant variants.
+  virtual CosNotifyChannelAdmin::ConsumerAdmin_ptr MyAdmin ();
 
   virtual void suspend_connection ();
 

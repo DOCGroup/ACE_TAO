@@ -59,9 +59,7 @@ public:
   /// Count accessor
   int count ();
 
-  /// @name Reference-counting methods
-  /// @{
-  /// Increment the reference count.
+  // Incr the ref count.
   CORBA::ULong _incr_refcnt ();
 
   /// Decrement the reference count and destroy this object when it reaches zero.

@@ -93,8 +93,6 @@ public:
   /// Unmarshal an event from a CDR. (for persistence)
   static TAO_Notify_Event* unmarshal (TAO_InputCDR & cdr);
 
-  /// @name Accessors
-  /// @{
   /// Priority
   TAO_Notify_Property_Short const& priority () const;
 
@@ -109,8 +107,6 @@ public:
   /// @}
 
 protected:
-  /// @name QoS properties
-  /// @{
   /// Priority.
   TAO_Notify_Property_Short priority_;
 

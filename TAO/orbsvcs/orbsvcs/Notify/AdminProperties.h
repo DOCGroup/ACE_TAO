@@ -47,14 +47,11 @@ public:
   /// finish initialization after values are set by topology load
   void init ();
 
-  // = Const Accessors
-  TAO_Notify_Property_Long const& max_global_queue_length () const;
-  TAO_Notify_Property_Long const& max_consumers () const;
-  TAO_Notify_Property_Long const& max_suppliers () const;
-  TAO_Notify_Property_Boolean const& reject_new_events () const;
+  const TAO_Notify_Property_Long& max_global_queue_length () const;
+  const TAO_Notify_Property_Long& max_consumers () const;
+  const TAO_Notify_Property_Long& max_suppliers () const;
+  const TAO_Notify_Property_Boolean& reject_new_events () const;
 
-  /// @name Mutable property and queue accessors
-  /// @{
   TAO_Notify_Property_Long & max_global_queue_length ();
   TAO_Notify_Property_Long & max_consumers ();
   TAO_Notify_Property_Long & max_suppliers ();
@@ -76,9 +73,7 @@ protected:
   // values? Should they be configurable by the user so the resource
   // requirements can be bounded?
 
-  /// @name Admin properties
-  /// @{
-  /// A default value of zero means no limit for these properties.
+  // A default value of zero means no limit for these properties.
   /**
    * The maximum number of events that will be queued by the channel before
    * the channel begins discarding events or rejecting new events upon

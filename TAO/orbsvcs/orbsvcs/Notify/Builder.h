@@ -45,8 +45,6 @@ public:
 
   virtual ~TAO_Notify_Builder ();
 
-  /// @name Factory methods
-  /// @{
   /// Build EventChannel Factory.
   virtual CosNotifyChannelAdmin::EventChannelFactory_ptr
   build_event_channel_factory (PortableServer::POA_ptr poa

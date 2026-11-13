@@ -118,8 +118,6 @@ private:
 
   void save_attrs(TAO_Notify::NVPList& attrs) override;
 
-  /// @name Data members
-  /// @{
   /// The parent object.
   TAO_Notify_EventChannelFactory::Ptr ecf_;
 
@@ -133,7 +131,6 @@ private:
   /// @}
 
 protected:
-  /// =CosNotifyChannelAdmin::EventChannel methods
 
   ::CosNotifyChannelAdmin::EventChannelFactory_ptr MyFactory () override;
 

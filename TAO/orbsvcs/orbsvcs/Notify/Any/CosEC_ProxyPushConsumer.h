@@ -47,7 +47,6 @@ public:
   virtual void configure (TAO_Notify_SupplierAdmin &admin, CosNotifyChannelAdmin::ProxyID_out proxy_id);
 
 protected:
-  ///= CosNotifyChannelAdmin::ProxyPushConsumer methods
 
   void push (const CORBA::Any & data) override;
 

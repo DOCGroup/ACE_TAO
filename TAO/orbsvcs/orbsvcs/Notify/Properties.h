@@ -44,8 +44,6 @@ public:
 
   static void close ();
 
-  /// @name Property accessors
-  /// @{
   TAO_Notify_Factory* factory ();
   void factory (TAO_Notify_Factory* factory);
 

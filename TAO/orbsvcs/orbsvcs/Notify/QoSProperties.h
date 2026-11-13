@@ -45,9 +45,8 @@ public:
   /// Populate @a qos_properties with properties that can be transfered.Returns -1 on error.
   int transfer (TAO_Notify_QoSProperties& qos_properties);
 
-  ///= Accessors
-  TAO_Notify_Property_ThreadPool const& thread_pool () const;
-  TAO_Notify_Property_ThreadPoolLanes const& thread_pool_lane () const;
+  const TAO_Notify_Property_ThreadPool& thread_pool () const;
+  const TAO_Notify_Property_ThreadPoolLanes& thread_pool_lane () const;
 
   TAO_Notify_Property_Short const& event_reliability () const;
   TAO_Notify_Property_Short const& connection_reliability () const;
@@ -80,10 +79,8 @@ protected:
 
   enum {UNSUPPORTED_PROPERTY_COUNT = 1};
 
-  ///= Unsupported Properties.
   ACE_CString unsupported_[UNSUPPORTED_PROPERTY_COUNT];
 
-  ///= Supported standard properties
   TAO_Notify_Property_Short event_reliability_;
   TAO_Notify_Property_Short connection_reliability_;
   TAO_Notify_Property_Short priority_;
