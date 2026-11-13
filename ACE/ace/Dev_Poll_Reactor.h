@@ -3,6 +3,7 @@
  *  @brief @c /dev/poll (or Linux @c sys_epoll) based Reactor implementation.
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
+// =========================================================================
 
 #ifndef ACE_DEV_POLL_REACTOR_H
 #define ACE_DEV_POLL_REACTOR_H
@@ -280,6 +281,7 @@ class ACE_Export ACE_Dev_Poll_Reactor : public ACE_Reactor_Impl
     ACE_ALLOC_HOOK_DECLARE;
   };
 
+  // ---------------------------------------------------------------------
 
   /**
    * @class Handler_Repository
@@ -448,9 +450,6 @@ public:
   /// Close down and release all resources.
   int close () override;
 
-  /// @name Event loop drivers
-  /// @{
-
   /**
    * Returns non-zero if there are I/O events "ready" for dispatching,
    * but does not actually dispatch the event handlers.  By default,
@@ -502,11 +501,6 @@ public:
   int handle_events (ACE_Time_Value &max_wait_time) override;
   int alertable_handle_events (ACE_Time_Value &max_wait_time) override;
 
-  /// @}
-
-  /// @name Event handling control
-  /// @{
-
   /**
    * @return The status of Reactor.  If this function returns 0, the
    *         reactor is actively handling events.  If it returns
@@ -522,11 +516,6 @@ public:
    * deactivated/reactived as desired.
    */
   void deactivate (int do_stop) override;
-
-  /// @}
-
-  /// @name Handler registration and removal
-  /// @{
 
   /// Register @a event_handler with @a mask.  The I/O handle will
   /// always come from get_handle on the event_handler.
@@ -613,11 +602,6 @@ public:
   /// Calls @c remove_handler for every signal in @a sigset.
   int remove_handler (ACE_Sig_Set const &sigset) override;
 
-  /// @}
-
-  /// @name Suspending and resuming handlers
-  /// @{
-
   /// Suspend event_handler temporarily.  Use
   /// ACE_Event_Handler::get_handle() to get the handle.
   int suspend_handler (ACE_Event_Handler *event_handler) override;
@@ -652,11 +636,6 @@ public:
   /// Return true if we any event associations were made by the reactor
   /// for the handles that it waits on, false otherwise.
   bool uses_event_associations () override;
-
-  /// @}
-
-  /// @name Timer management
-  /// @{
 
   /**
    * Schedule an ACE_Event_Handler that will expire after an amount
@@ -710,11 +689,6 @@ public:
                             void const **arg = nullptr,
                             int dont_call_handle_close = 1) override;
 
-  /// @}
-
-  /// @name High-level event handler scheduling
-  /// @{
-
   /// Add @a masks_to_be_added to the @a event_handler's entry.
   /// @a event_handler must already have been registered.
   int schedule_wakeup (ACE_Event_Handler *event_handler,
@@ -732,11 +706,6 @@ public:
   /// Clear @a masks_to_be_cleared from the @a handle's entry.
   int cancel_wakeup (ACE_HANDLE handle,
                              ACE_Reactor_Mask masks_to_be_cleared) override;
-
-  /// @}
-
-  /// @name Notification methods
-  /// @{
 
   /**
    * Notify @a event_handler of @a mask event.  The ACE_Time_Value
@@ -1022,7 +991,6 @@ protected:
 #else
   /// The pollfd array that `/dev/poll' will feed its results to.
   struct pollfd *dp_fds_ {};
-
 
   /// Pointer to the next pollfd array element that contains the next
   /// event to be dispatched.

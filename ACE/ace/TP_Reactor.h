@@ -18,6 +18,7 @@
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef ACE_TP_REACTOR_H
 #define ACE_TP_REACTOR_H
@@ -227,8 +228,6 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 protected:
-  /// @name Internal methods
-  /// @{
 
   /// Template method from the base class.
   void clear_dispatch_mask (ACE_HANDLE handle,
