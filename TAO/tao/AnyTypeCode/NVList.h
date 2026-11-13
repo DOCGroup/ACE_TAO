@@ -93,13 +93,21 @@ namespace CORBA
     static NamedValue * _nil ();
     /// @}
 
+    NamedValue (NamedValue const &) = delete;
+    NamedValue (NamedValue &&) = delete;
+    NamedValue &operator= (NamedValue const &) = delete;
+    NamedValue &operator= (NamedValue &&) = delete;
+
     /// @name Reference counting
     /// @{
+
     ULong _incr_refcount ();
     ULong _decr_refcount ();
     /// @}
 
-    /// Type aliases for template programming.
+    /// @}
+
+    // Useful for template programming.
     using _ptr_type = NamedValue_ptr;
     using _var_type = NamedValue_var;
     using _out_type = NamedValue_out;
@@ -194,9 +202,19 @@ namespace CORBA
     /// @name Reference counting
     /// @{
 
+    /// @name Reference counting
+    /// @{
+
     ULong _incr_refcount ();
     ULong _decr_refcount ();
     /// @}
+
+    /// @}
+
+    NVList (NVList const &) = delete;
+    NVList (NVList &&) = delete;
+    NVList &operator= (NVList const &) = delete;
+    NVList &operator= (NVList &&) = delete;
 
     /// @name TAO extensions
     /// @{
@@ -234,7 +252,7 @@ namespace CORBA
 
     /// @}
 
-    /// Type aliases for template programming.
+    // Useful for template programming.
     using _ptr_type = NVList_ptr;
     using _var_type = NVList_var;
     using _out_type = NVList_out;
