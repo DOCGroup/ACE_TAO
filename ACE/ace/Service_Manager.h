@@ -92,6 +92,9 @@ protected:
   /// @name Demultiplexing hooks
   /// @{
 
+  /// @name Demultiplexing hooks
+  /// @{
+
   ACE_HANDLE get_handle () const override;
   int handle_input (ACE_HANDLE fd) override;
   int handle_close (ACE_HANDLE fd, ACE_Reactor_Mask) override;

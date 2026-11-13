@@ -345,6 +345,11 @@ public:
   /// Remove all ACE_HANDLE and ACE_Event_Handler tuples.
   int unbind_all ();
 
+  /// @}
+
+  /// @name Handle validation
+  /// @{
+
   // Check the @a handle to make sure it's a valid @c ACE_HANDLE that
   // is within the range of legal handles (i.e., >= 0 && < max_size_).
   bool invalid_handle (ACE_HANDLE handle);
@@ -354,6 +359,11 @@ public:
   /// @c max_handlep1_).
   bool handle_in_range (ACE_HANDLE handle);
 
+  /// @}
+
+  /// @name Repository accessors
+  /// @{
+
   /// Returns the current table size.
   size_type size () const;
 
@@ -361,6 +371,7 @@ public:
   max_handlep1_type max_handlep1 () const;
 
   /// @}
+
   /// Dump the state of an object.
   void dump () const;
 
@@ -406,6 +417,9 @@ public:
 
   explicit ACE_Select_Reactor_Handler_Repository_Iterator (
     ACE_Select_Reactor_Handler_Repository const * s);
+
+  /// @name Iteration methods
+  /// @{
 
   /// Pass back the @a next_item that hasn't been seen in the Set.
   /// Returns @c false when all items have been seen, else @c true.
