@@ -37,7 +37,7 @@ public:
   char *token ();
 
   /// Number of tokens.
-  int num_tokens ();
+  int num_tokens () const;
 
   char const *operator [] (size_t index) const;
 
