@@ -259,7 +259,7 @@ public:
    * static initialization problem when the ACE_Log_Category
    * is created in static storage.
    */
-  ACE_Log_Category(char const* name);
+  explicit ACE_Log_Category(const char* name);
   ~ACE_Log_Category();
   ACE_Log_Category (ACE_Log_Category &&) = delete;
   ACE_Log_Category &operator= (ACE_Log_Category &&) = delete;

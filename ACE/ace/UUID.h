@@ -84,7 +84,7 @@ namespace ACE_Utils
 
 #ifndef ACE_LACKS_SSCANF
     /// Constructs a UUID from a string representation.
-    UUID (ACE_CString const& uuidString);
+    explicit UUID (const ACE_CString& uuidString);
 #endif
 
     UUID (UUID const &right);

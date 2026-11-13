@@ -35,7 +35,7 @@ namespace ACE
     {
     public:
       Size_Monitor ();
-      Size_Monitor (char const* name);
+      explicit Size_Monitor (const char* name);
       ~Size_Monitor () override = default;
 
       /// Implemented by the most-derived class. Does the actual
