@@ -116,6 +116,7 @@ Scheduler_Generic::lookup_config_info (Preemption_Priority priority,
   }
 }
 
+
 Scheduler::status_t
 Scheduler_Generic::register_task (RT_Info *rt_info [],
                                    const u_int number_of_modes,

@@ -35,12 +35,12 @@ struct TAO_RTSched_Export TAO_RT_Info_Ex
 {
   TAO_RT_Info_Ex ();
 
-  TAO_RT_Info_Ex (RtecScheduler::RT_Info const &);
-  // Constructor from an RT_Info
-  // (also serves as a copy constructor).
-  virtual ~TAO_RT_Info_Ex ();
-  // Destructor.
+  /// Constructs from an RT_Info and also serves as a copy constructor.
+  explicit TAO_RT_Info_Ex (RtecScheduler::RT_Info const &);
 
+  virtual ~TAO_RT_Info_Ex () = default;
+
+  /// Assigns from an RT_Info.
   void operator = (RtecScheduler::RT_Info const &);
 
   /// Resets output data members to initial values and removes tuples
@@ -51,7 +51,7 @@ struct TAO_RTSched_Export TAO_RT_Info_Ex
   virtual void enabled_state (RtecScheduler::RT_Info_Enabled_Type_t);
 
   /// Returns the info's enable state.
-  virtual RtecScheduler::RT_Info_Enabled_Type_t enabled_state ();
+  virtual RtecScheduler::RT_Info_Enabled_Type_t enabled_state () const;
 };
 
 /**
@@ -80,20 +80,20 @@ struct TAO_RTSched_Export TAO_RT_Info_Tuple
   TAO_RT_Info_Tuple ();
   // Default Constructor.
 
-  TAO_RT_Info_Tuple (RtecScheduler::RT_Info const &);
-  // Constructor from an RT_Info.
-  // (also serves as a copy constructor).
+  /// Constructs from an RT_Info and also serves as a copy constructor.
+  explicit TAO_RT_Info_Tuple (RtecScheduler::RT_Info const &);
+
   ~TAO_RT_Info_Tuple () override;
   // Destructor.
 
+  /// Assigns from an RT_Info.
   void operator = (RtecScheduler::RT_Info const &);
-  // Assignment operator with an RT_Info on the RHS.
 
-  bool operator < (TAO_RT_Info_Tuple const &t);
-  // Less-than comparison operator: orders tuples by ascending rate (descending period).
+  /// Orders tuples by ascending rate (descending period).
+  bool operator < (TAO_RT_Info_Tuple const &t) const;
 
+  /// Index of the tuple in the operation's ordered available rates.
   u_long rate_index {};
-  // Index of the tuple in the operation's ordered available rates
 };
 
 /**

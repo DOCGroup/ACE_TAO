@@ -101,11 +101,15 @@ public:
   // public member functions //
   /////////////////////////////
 
-    /// public dtor
   virtual ~ACE_DynScheduler ();
 
-  // = Utility function for outputting the textual
-  //   representation of a status_t value.
+  ACE_DynScheduler (ACE_DynScheduler const &) = delete;
+  ACE_DynScheduler (ACE_DynScheduler &&) = delete;
+  ACE_DynScheduler &operator= (ACE_DynScheduler const &) = delete;
+  ACE_DynScheduler &operator= (ACE_DynScheduler &&) = delete;
+
+  /// Utility function for outputting the textual
+  /// representation of a status_t value.
   static char const * status_message (status_t status);
 
   /// Utility function for creating an entry for determining
@@ -115,6 +119,7 @@ public:
   /// Utility function for creating an entry for the
   /// log of anomalies detected during scheduling.
   static Scheduling_Anomaly * create_anomaly (status_t status);
+
 
   /// Initialize the scheduler.
   /**
@@ -194,6 +199,7 @@ public:
 
   /// this prints the entire set of timeline outputs to the specified file
   status_t output_timeline (char const *filename, char const *heading);
+
 
   /// Access a thread priority.
   /**
@@ -279,6 +285,10 @@ protected:
 
   /// Set the current scheduler status.
   void status (const status_t new_status);
+
+  /////////////////////////////////////////////
+  // protected pure virtual member functions //
+  /////////////////////////////////////////////
 
   /// determine the minimum critical priority number
   virtual Preemption_Priority minimum_critical_priority () = 0;

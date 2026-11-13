@@ -91,12 +91,12 @@ public:
   ACE_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
   virtual ~ACE_Scheduler_Strategy ();
 
-    /**
-     * = Compares two dispatch entries in strategy specific high to low
-     *   priority ordering: returns -1 if the first Dispatch_Entry is greater
-     *   in the order, 0 if they are equivalent, or 1 if the second
-     *   Dispatch_Entry is greater in the order.
-     */
+  /**
+   * Compares two dispatch entries in strategy specific high to low
+   *   priority ordering: returns -1 if the first Dispatch_Entry is greater
+   *   in the order, 0 if they are equivalent, or 1 if the second
+   *   Dispatch_Entry is greater in the order.
+   */
   virtual int priority_comp (Dispatch_Entry const &first_entry,
                              Dispatch_Entry const &second_entry) = 0;
 
@@ -171,7 +171,7 @@ public:
   ACE_MUF_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
   ~ACE_MUF_Scheduler_Strategy () override;
 
-    /// = Returns an instance of the strategy.
+  /// Returns an instance of the strategy.
   static ACE_MUF_Scheduler_Strategy *instance ();
 
   /**
@@ -213,10 +213,10 @@ protected:
                                 Dispatch_Entry const &second_entry) override;
 
 private:
-    // = Comparison function to pass to qsort: calls instance ()->sort_comp ().
-  static int sort_function (void *arg1, void *arg2);
+  /// Comparison function to pass to qsort: calls instance ()->sort_comp ().
+  static int sort_function (void const *arg1, void const *arg2);
 
-    /// Instance of the strategy.
+  /// Instance of the strategy.
   static ACE_MUF_Scheduler_Strategy *instance_;
 };
 
@@ -238,7 +238,7 @@ public:
   ACE_RMS_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
   ~ACE_RMS_Scheduler_Strategy () override;
 
-    /// Returns an instance of the strategy.
+  /// Returns an instance of the strategy.
   static ACE_RMS_Scheduler_Strategy *instance ();
 
   /**
@@ -272,10 +272,10 @@ protected:
                                 Dispatch_Entry const &second_entry) override;
 
 private:
-    /// = Comparison function to pass to qsort: calls instance ()->sort_comp ().
-  static int sort_function (void *arg1, void *arg2);
+  /// Comparison function to pass to qsort: calls instance ()->sort_comp ().
+  static int sort_function (void const *arg1, void const *arg2);
 
-    /// = Instance of the strategy.
+  /// Instance of the strategy.
   static ACE_RMS_Scheduler_Strategy *instance_;
 };
 
@@ -297,7 +297,7 @@ public:
   ACE_MLF_Scheduler_Strategy (ACE_DynScheduler::Preemption_Priority minimum_critical_priority = 0);
   ~ACE_MLF_Scheduler_Strategy () override;
 
-    /// = Returns an instance of the strategy.
+  /// Returns an instance of the strategy.
   static ACE_MLF_Scheduler_Strategy *instance ();
 
   /// Just returns 0, as all dispatch entries are of equivalent
@@ -332,10 +332,10 @@ protected:
                                 Dispatch_Entry const &second_entry) override;
 
 private:
-    /// = Comparison function to pass to qsort: calls instance ()->sort_comp ().
-  static int sort_function (void *arg1, void *arg2);
+  /// Comparison function to pass to qsort: calls instance ()->sort_comp ().
+  static int sort_function (void const *arg1, void const *arg2);
 
-    /// = Instance of the strategy
+  /// Instance of the strategy
   static ACE_MLF_Scheduler_Strategy *instance_;
 };
 
@@ -385,6 +385,7 @@ protected:
     long dynamic_subpriority (Dispatch_Entry &entry,
                               RtecScheduler::Time current_time) override;
 
+
   /**
    * Orders two dispatch entries by ascending time to deadline: returns -1
    *   if the first Dispatch_Entry is greater in the order, 0 if they're
@@ -395,10 +396,10 @@ protected:
      Dispatch_Entry const &second_entry) override;
 
 private:
-    /// = Comparison function to pass to qsort: calls instance ()->sort_comp ().
-  static int sort_function (void *arg1, void *arg2);
+  /// Comparison function to pass to qsort: calls instance ()->sort_comp ().
+  static int sort_function (void const *arg1, void const *arg2);
 
-    /// = Instance of the strategy.
+  /// Instance of the strategy.
   static ACE_EDF_Scheduler_Strategy *instance_;
 };
 
@@ -456,10 +457,10 @@ protected:
      Dispatch_Entry const &second_entry) override;
 
 private:
-    /// = Comparison function to pass to qsort: calls instance ()->sort_comp ().
-  static int sort_function (void *arg1, void *arg2);
+  /// Comparison function to pass to qsort: calls instance ()->sort_comp ().
+  static int sort_function (void const *arg1, void const *arg2);
 
-    /// = Instance of the strategy.
+  /// Instance of the strategy.
   static ACE_Criticality_Scheduler_Strategy *instance_;
 };
 

@@ -90,9 +90,9 @@ public:
 
   virtual ~ACE_Scheduler ();
 
-  // = Utility function for outputting the textual representation of a
-  //   status_t value to a FILE.
-  static void output (FILE *, const status_t);
+  /// Utility function for outputting the textual representation of a
+  /// status_t value to a FILE.
+  static void output (FILE *, status_t);
 
   /// Initialize the scheduler.
   /**
@@ -165,6 +165,7 @@ public:
   virtual status_t lookup_config_info (Preemption_Priority priority,
                                        Config_Info* &config_info) = 0;
 
+
   /// Computes the schedule.
   /// This actually generates the files.
   virtual status_t
@@ -207,7 +208,7 @@ public:
   mode_t mode () const { return mode_; }
 
   /// Set the current mode.
-  void mode (const mode_t mode) { mode_ = mode; }
+  void mode (mode_t mode) { mode_ = mode; }
 
   /// Access the current scheduler status.
   status_t status () const { return status_; }
@@ -238,21 +239,21 @@ public:
 protected:
   ACE_Scheduler ();
 
-  // = Set the minimum priority value.
-  void minimum_priority_queue (const u_int minimum_priority_queue_number)
+  /// Set the minimum priority value.
+  void minimum_priority_queue (u_int minimum_priority_queue_number)
     { minimum_priority_queue_ = minimum_priority_queue_number; }
 
   /// Set the number of modes.
-  void modes (const u_int modes) { modes_ = modes; }
+  void modes (u_int modes) { modes_ = modes; }
 
   /// Set the number of tasks.
-  void tasks (const u_int tasks) { tasks_ = tasks; }
+  void tasks (u_int tasks) { tasks_ = tasks; }
 
   /// Set the number of threads.
-  void threads (const u_int threads) { threads_ = threads; }
+  void threads (u_int threads) { threads_ = threads; }
 
   /// Set the current scheduler status.
-  void status (const status_t new_status) { status_ = new_status; }
+  void status (status_t new_status) { status_ = new_status; }
 
 private:
   using EXT = ACE_CString;

@@ -31,13 +31,6 @@ ACE_Strategy_Scheduler::ACE_Strategy_Scheduler (ACE_Scheduler_Strategy &strategy
 {
 }
 
-
-// = Virtual destructor.
-
-ACE_Strategy_Scheduler::~ACE_Strategy_Scheduler ()
-{
-}
-
 /// Sets up the schedule in the order generated
 /// by the strategy's comparison operators.
 
@@ -190,6 +183,7 @@ ACE_Strategy_Scheduler::assign_priorities (
 
   return status;
 }
+
 
 /// Assigns dynamic and static sub-priorities to the sorted dispatch
 /// schedule, according to the strategy's subpriority comparisons.
@@ -403,6 +397,7 @@ ACE_Strategy_Scheduler::minimum_critical_priority ()
   return strategy_.minimum_critical_priority ();
 }
 
+
 /// Schedules a dispatch entry into the timeline being created.
 
 ACE_DynScheduler::status_t
@@ -566,6 +561,11 @@ ACE_Strategy_Scheduler::schedule_timeline_entry (
   return status;
 }
 
+
+////////////////////////////////////////////////////////////////////
+// class template ACE_Strategy_Scheduler_Factory member functions //
+////////////////////////////////////////////////////////////////////
+
 /// Constructs and returns a scheduler strategized with
 /// an instance of the the parameterized strategy type.
 
@@ -585,10 +585,6 @@ ACE_Strategy_Scheduler_Factory<STRATEGY>::create (RtecScheduler::Preemption_Prio
 ACE_Scheduler_Strategy::ACE_Scheduler_Strategy (
   ACE_DynScheduler::Preemption_Priority minimum_critical_priority)
   : minimum_critical_priority_ (minimum_critical_priority)
-{
-}
-
-ACE_Scheduler_Strategy::~ACE_Scheduler_Strategy ()
 {
 }
 
@@ -661,6 +657,7 @@ ACE_Scheduler_Strategy::static_subpriority_comp (
   }
 }
 
+
 /// Base class supplies default behavior: returns 0
 /// for minimum critical priority number.
 
@@ -681,7 +678,7 @@ ACE_MUF_Scheduler_Strategy *ACE_MUF_Scheduler_Strategy::instance_ = nullptr;
 // class ACE_MUF_Scheduler_Strategy member functions //
 ///////////////////////////////////////////////////////
 
-// = Returns an instance of the strategy.
+/// Returns an instance of the strategy.
 
 ACE_MUF_Scheduler_Strategy *
 ACE_MUF_Scheduler_Strategy::instance ()
@@ -720,6 +717,7 @@ ACE_MUF_Scheduler_Strategy::priority_comp (Dispatch_Entry const &first_entry,
   }
 }
 
+
 /// Sorts the dispatch entry pointer array in descending urgency order.
 
 void
@@ -734,13 +732,6 @@ ACE_MUF_Scheduler_Strategy::sort (Dispatch_Entry **dispatch_entries, u_int size)
 ACE_MUF_Scheduler_Strategy::ACE_MUF_Scheduler_Strategy (
   ACE_DynScheduler::Preemption_Priority minimum_critical_priority)
   :ACE_Scheduler_Strategy (minimum_critical_priority)
-{
-}
-
-
-// = Virtual destructor.
-
-ACE_MUF_Scheduler_Strategy::~ACE_MUF_Scheduler_Strategy ()
 {
 }
 
@@ -760,6 +751,7 @@ ACE_MUF_Scheduler_Strategy::dynamic_subpriority (Dispatch_Entry &entry,
 
   return (laxity > 0) ? LONG_MAX - laxity : laxity;
 }
+
 
 /// Orders two dispatch entries by ascending laxity: returns -1 if the
 /// first Dispatch_Entry is greater in the order, 0 if they're equivalent,
@@ -794,7 +786,7 @@ ACE_MUF_Scheduler_Strategy::dynamic_subpriority_comp
 }
 
 
-// = Comparison function to pass to qsort.
+/// Comparison function to pass to qsort.
 
 int
 ACE_MUF_Scheduler_Strategy::sort_function (void *arg1, void *arg2)
@@ -805,13 +797,14 @@ ACE_MUF_Scheduler_Strategy::sort_function (void *arg1, void *arg2)
 }
 
 
-// = Returns the minimum critical priority number.
+/// Returns the minimum critical priority number.
 
 ACE_DynScheduler::Preemption_Priority
 ACE_MUF_Scheduler_Strategy::minimum_critical_priority ()
 {
   return minimum_critical_priority_;
 }
+
 
 /// Provides the dispatching queue type for the given dispatch entry.
 
@@ -833,7 +826,7 @@ ACE_RMS_Scheduler_Strategy *ACE_RMS_Scheduler_Strategy::instance_ = nullptr;
 // class ACE_RMS_Scheduler_Strategy member functions //
 ///////////////////////////////////////////////////////
 
-// = Returns an instance of the strategy.
+/// Returns an instance of the strategy.
 
 ACE_RMS_Scheduler_Strategy *
 ACE_RMS_Scheduler_Strategy::instance ()
@@ -872,6 +865,7 @@ ACE_RMS_Scheduler_Strategy::priority_comp (Dispatch_Entry const &first_entry,
   }
 }
 
+
 /// Sorts the dispatch entry pointer array in descending RMS (rate) order.
 
 void
@@ -890,13 +884,6 @@ ACE_RMS_Scheduler_Strategy::ACE_RMS_Scheduler_Strategy (
 {
 }
 
-
-// = Virtual destructor.
-
-ACE_RMS_Scheduler_Strategy::~ACE_RMS_Scheduler_Strategy ()
-{
-}
-
 /// All entries have the same dynamic subpriority value.
 
 long
@@ -906,6 +893,7 @@ ACE_RMS_Scheduler_Strategy::dynamic_subpriority (
 {
   return 0;
 }
+
 
 /// All tasks in a given priority level have the same dynamic
 /// subpriority under RMS.
@@ -930,13 +918,14 @@ ACE_RMS_Scheduler_Strategy::sort_function (void *arg1, void *arg2)
 }
 
 
-// = Returns minimum critical priority number.
+/// Returns minimum critical priority number.
 
 ACE_DynScheduler::Preemption_Priority
 ACE_RMS_Scheduler_Strategy::minimum_critical_priority ()
 {
   return minimum_critical_priority_;
 }
+
 
 /// Provide the dispatching queue type for the given dispatch entry.
 
@@ -957,7 +946,7 @@ ACE_MLF_Scheduler_Strategy *ACE_MLF_Scheduler_Strategy::instance_ = nullptr;
 // class ACE_MLF_Scheduler_Strategy member functions //
 ///////////////////////////////////////////////////////
 
-// = Returns an instance of the strategy.
+/// Returns an instance of the strategy.
 
 ACE_MLF_Scheduler_Strategy *
 ACE_MLF_Scheduler_Strategy::instance ()
@@ -971,6 +960,7 @@ ACE_MLF_Scheduler_Strategy::instance ()
   return ACE_MLF_Scheduler_Strategy::instance_;
 }
 
+
 /// Just returns 0, as all dispatch entries are of equivalent
 /// static priority under MLF.
 
@@ -980,6 +970,7 @@ ACE_MLF_Scheduler_Strategy::priority_comp (Dispatch_Entry const & /* first_entry
 {
   return 0;
 }
+
 
 /// Sorts the dispatch entry pointer array in ascending laxity order.
 
@@ -999,13 +990,6 @@ ACE_MLF_Scheduler_Strategy::ACE_MLF_Scheduler_Strategy (
 {
 }
 
-
-// = Virtual destructor
-
-ACE_MLF_Scheduler_Strategy::~ACE_MLF_Scheduler_Strategy ()
-{
-}
-
 /// Returns a dynamic subpriority value for the given entry and the
 /// current time relative to its arrival.
 
@@ -1019,6 +1003,7 @@ ACE_MLF_Scheduler_Strategy::dynamic_subpriority (Dispatch_Entry &entry,
 
   return (laxity > 0) ? LONG_MAX - laxity : laxity;
 }
+
 
 /// Orders two dispatch entries by ascending laxity: returns -1 if the
 /// first Dispatch_Entry is greater in the order, 0 if they're equivalent,
@@ -1053,7 +1038,7 @@ ACE_MLF_Scheduler_Strategy::dynamic_subpriority_comp
 }
 
 
-// = Comparison function to pass to qsort.
+/// Comparison function to pass to qsort.
 
 int
 ACE_MLF_Scheduler_Strategy::sort_function (void *arg1, void *arg2)
@@ -1064,7 +1049,7 @@ ACE_MLF_Scheduler_Strategy::sort_function (void *arg1, void *arg2)
 }
 
 
-// = Provides the dispatching queue type for the given dispatch entry.
+/// Provides the dispatching queue type for the given dispatch entry.
 
 ACE_DynScheduler::Dispatching_Type
 ACE_MLF_Scheduler_Strategy::dispatch_type (Dispatch_Entry const & /* entry */)
@@ -1083,7 +1068,7 @@ ACE_EDF_Scheduler_Strategy *ACE_EDF_Scheduler_Strategy::instance_ = nullptr;
 // class ACE_EDF_Scheduler_Strategy member functions //
 ///////////////////////////////////////////////////////
 
-// = Returns an instance of the strategy.
+/// Returns an instance of the strategy.
 
 ACE_EDF_Scheduler_Strategy *
 ACE_EDF_Scheduler_Strategy::instance ()
@@ -1107,6 +1092,7 @@ ACE_EDF_Scheduler_Strategy::priority_comp (Dispatch_Entry const & /* first_entry
   return 0;
 }
 
+
 /// Sort the dispatch entry pointer array in ascending deadline (period) order.
 
 void
@@ -1125,13 +1111,6 @@ ACE_EDF_Scheduler_Strategy::ACE_EDF_Scheduler_Strategy (
 {
 }
 
-
-// = Virtual destructor.
-
-ACE_EDF_Scheduler_Strategy::~ACE_EDF_Scheduler_Strategy ()
-{
-}
-
 /// Returns a dynamic subpriority value for the given entry and the
 /// current time relative to its arrival.
 
@@ -1145,6 +1124,7 @@ ACE_EDF_Scheduler_Strategy::dynamic_subpriority (Dispatch_Entry &entry,
   return (time_to_deadline > 0)
          ? LONG_MAX - time_to_deadline : time_to_deadline;
 }
+
 
 /// Orders two dispatch entries by ascending time to deadline: returns -1 if
 /// the first Dispatch_Entry is greater in the order, 0 if they're equivalent,
@@ -1173,7 +1153,7 @@ ACE_EDF_Scheduler_Strategy::dynamic_subpriority_comp
 }
 
 
-// = Comparison function to pass to qsort.
+/// Comparison function to pass to qsort.
 
 int
 ACE_EDF_Scheduler_Strategy::sort_function (void *arg1, void *arg2)
@@ -1183,7 +1163,7 @@ ACE_EDF_Scheduler_Strategy::sort_function (void *arg1, void *arg2)
                       ** static_cast<Dispatch_Entry **> (arg2));
 }
 
-// = Provides the dispatching queue type for the given dispatch entry.
+/// Provides the dispatching queue type for the given dispatch entry.
 
 ACE_DynScheduler::Dispatching_Type
 ACE_EDF_Scheduler_Strategy::dispatch_type (Dispatch_Entry const & /* entry */)
@@ -1262,13 +1242,6 @@ ACE_Criticality_Scheduler_Strategy::ACE_Criticality_Scheduler_Strategy (
 {
 }
 
-
-// = Virtual destructor.
-
-ACE_Criticality_Scheduler_Strategy::~ACE_Criticality_Scheduler_Strategy ()
-{
-}
-
 /// All entries have the same dynamic subpriority value.
 
 long
@@ -1278,6 +1251,7 @@ ACE_Criticality_Scheduler_Strategy::dynamic_subpriority (
 {
   return 0;
 }
+
 
 /// All tasks in a given priority level have the same dynamic
 /// subpriority under this strategy.
@@ -1291,7 +1265,7 @@ ACE_Criticality_Scheduler_Strategy::dynamic_subpriority_comp
 }
 
 
-// = Comparison function to pass to qsort.
+/// Comparison function to pass to qsort.
 
 int
 ACE_Criticality_Scheduler_Strategy::sort_function (void *arg1, void *arg2)
@@ -1302,7 +1276,7 @@ ACE_Criticality_Scheduler_Strategy::sort_function (void *arg1, void *arg2)
 }
 
 
-// = Returns minimum critical priority number.
+/// Returns minimum critical priority number.
 
 ACE_DynScheduler::Preemption_Priority
 ACE_Criticality_Scheduler_Strategy::minimum_critical_priority ()

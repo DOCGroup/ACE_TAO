@@ -14,6 +14,11 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
+//////////////////////
+// Helper Functions //
+//////////////////////
+
+
 /// Forward declaration of classes.
 class Task_Entry;
 class Task_Entry_Link;
@@ -97,9 +102,9 @@ public:
   Task_Entry &operator= (Task_Entry const &) = delete;
   Task_Entry &operator= (Task_Entry &&) = delete;
 
-  // Merges dispatches according to info type, update
-  // relevant scheduling characteristics for this entry.
-  // Returns 0 if all is well, or -1 if an error occurred.
+  /// Merges dispatches according to info type, update
+  /// relevant scheduling characteristics for this entry.
+  /// Returns 0 if all is well, or -1 if an error occurred.
   Propagation_Status merge_dispatches (
     ACE_Unbounded_Set <Dispatch_Entry *> &dispatch_entries,
     ACE_CString & unresolved_locals,
@@ -135,23 +140,23 @@ public:
   /// Gets DFS traversal status of the node.
   DFS_Status dfs_status () const;
 
-  // Sets a flag indicating whether node is a thread delineator.
-  void is_thread_delineator (int i);
+  /// Sets a flag indicating whether node is a thread delineator.
+  void is_thread_delineator (bool value);
 
-  // Gets the flag indicating whether node is a thread delineator.
-  int is_thread_delineator () const;
+  /// Gets the flag indicating whether node is a thread delineator.
+  bool is_thread_delineator () const;
 
-  // Sets a flag indicating whether node has unresolved remote dependencies.
-  void has_unresolved_remote_dependencies (int i);
+  /// Sets a flag indicating whether node has unresolved remote dependencies.
+  void has_unresolved_remote_dependencies (bool value);
 
-  // Gets the flag indicating whether node has unresolved remote dependencies.
-  int has_unresolved_remote_dependencies () const;
+  /// Gets the flag indicating whether node has unresolved remote dependencies.
+  bool has_unresolved_remote_dependencies () const;
 
-  // Sets a flag indicating whether node has unresolved local dependencies.
-  void has_unresolved_local_dependencies (int i);
+  /// Sets a flag indicating whether node has unresolved local dependencies.
+  void has_unresolved_local_dependencies (bool value);
 
-  // Gets the flag indicating whether node has unresolved local dependencies.
-  int has_unresolved_local_dependencies () const;
+  /// Gets the flag indicating whether node has unresolved local dependencies.
+  bool has_unresolved_local_dependencies () const;
 
   /// Gets the set of links to Task Entries which this entry calls.
   ACE_Unbounded_Set <Task_Entry_Link *> & calls ();
@@ -226,41 +231,42 @@ private:
                            u_long number_of_calls = 1,
                            u_long starting_dest_sub_frame = 0);
 
-  // A pointer to the underlying RT_Info.
+  /// A pointer to the underlying RT_Info.
   RT_Info *rt_info_ {};
 
-  // The effective period for the task entry.
+  /// The effective period for the task entry.
   u_long effective_period_ {};
 
   /// The set of arrivals in the entry's effective period.
   ACE_Ordered_MultiSet<Dispatch_Entry_Link> dispatches_;
 
-  // Depth-first-search status of the entry.
-  DFS_Status dfs_status_;
+  /// Depth-first-search status of the entry.
+  DFS_Status dfs_status_ {NOT_VISITED};
 
-  // Depth-first-search discovery order of the entry.
-  long discovered_;
+  /// Depth-first-search discovery order of the entry.
+  long discovered_ {-1};
 
-  // Depth-first-search completion order of the entry.
-  long finished_;
+  /// Depth-first-search completion order of the entry.
+  long finished_ {-1};
 
-  // Flag identifying threads in the call graph.
-  int is_thread_delineator_;
+  /// Flag identifying threads in the call graph.
+  bool is_thread_delineator_ {};
 
-  // Flag indicating whether or not there are unresolved remote
-  // dependencies in the entry's dependency call chain.
-  int has_unresolved_remote_dependencies_;
+  /// Flag indicating whether or not there are unresolved remote
+  /// dependencies in the entry's dependency call chain.
+  bool has_unresolved_remote_dependencies_ {};
 
-  // Flag indicating whether or not there are unresolved local
-  // dependencies in the entry's dependency call chain.
-  int has_unresolved_local_dependencies_;
+  /// Flag indicating whether or not there are unresolved local
+  /// dependencies in the entry's dependency call chain.
+  bool has_unresolved_local_dependencies_ {};
 
-  // Set of links to Task Entries which this entry calls.
+  /// Set of links to Task Entries which this entry calls.
   ACE_Unbounded_Set <Task_Entry_Link *> calls_;
 
-  // Set of links to Task Entries which call this entry.
+  /// Set of links to Task Entries which call this entry.
   ACE_Unbounded_Set <Task_Entry_Link *> callers_;
 };
+
 
 /// Wrapper for dependencies between RT_Infos
 class TAO_RTSched_Export Task_Entry_Link
@@ -408,8 +414,8 @@ private:
   /// stores the id of the related task entry
   Task_Entry &task_entry_;
 
-  // stores a pointer to the original dispatch entry if this
-  // is a dispatch generated by expanding the original frame
+  /// stores a pointer to the original dispatch entry if this
+  /// is a dispatch generated by expanding the original frame
   Dispatch_Entry *original_dispatch_;
 };
 
@@ -556,7 +562,7 @@ public:
   bool operator < (TimeLine_Entry const &) const;
 
 private:
-  // the dispatch entry to which the time slice corresponds
+  /// the dispatch entry to which the time slice corresponds
   Dispatch_Entry &dispatch_entry_;
 
   /// priority time slice times (100 nanoseconds)
@@ -565,7 +571,7 @@ private:
   Time arrival_;
   Time deadline_;
 
-  // next and previous priority time slices for this dispatch entry
+  /// next and previous priority time slices for this dispatch entry
   TimeLine_Entry *next_;
   TimeLine_Entry *prev_;
 };
@@ -584,8 +590,7 @@ public:
   using Info_Type = RtecScheduler::Info_Type_t;
   using Dependency_Type = RtecScheduler::Dependency_Type_t;
 
-  /// ctor
-  TimeLine_Entry_Link  (TimeLine_Entry &t);
+  explicit TimeLine_Entry_Link (TimeLine_Entry &t);
 
   /// accessor for the underlying entry
   TimeLine_Entry &entry () const;
