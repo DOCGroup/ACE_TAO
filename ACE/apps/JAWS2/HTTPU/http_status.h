@@ -75,7 +75,7 @@ protected:
 
 public:
   /// Return the reason string corresponding to a status code number.
-  char const * operator[] (int) const;
+  const char * operator[] (int) const;
 
   /// Return the singleton instance.
   static HTTP_SCode *instance ();

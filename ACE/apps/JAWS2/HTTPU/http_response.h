@@ -26,7 +26,6 @@ public:
 
   /// Return the parsed response line.
   Parse_HTTP_Response *response_line ();
-  // Returns the parsed response line.
 
   void dump ();
 
@@ -37,7 +36,6 @@ protected:
 private:
   Parse_HTTP_Response response_;
 };
-
 #if defined (ACE_HAS_INLINED_OSCALLS)
 #   if defined (ACE_INLINE)
 #     undef ACE_INLINE
