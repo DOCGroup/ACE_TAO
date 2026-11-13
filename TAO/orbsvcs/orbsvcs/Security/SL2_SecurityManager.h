@@ -34,18 +34,15 @@ namespace TAO
   // would prefer SL2, but all the other SL2 stuff is in the Security namespace
   namespace Security
   {
+    // This should move out of here probably, but it's easier to stick it
+    // here for the moment...(CJC)
     class AccessDecision
       : public virtual TAO::SL2::AccessDecision,
         public virtual ::CORBA::LocalObject
     {
     public:
-      AccessDecision (AccessDecision const &) = delete;
-      AccessDecision (AccessDecision &&) = delete;
-      AccessDecision &operator= (AccessDecision const &) = delete;
-      AccessDecision &operator= (AccessDecision &&) = delete;
-      /*! Constructor */
-      AccessDecision ();
-      ~AccessDecision () override;
+      AccessDecision () = default;
+      ~AccessDecision () override = default;
 
       ::CORBA::Boolean access_allowed (
         ::SecurityLevel2::CredentialsList const & cred_list,
