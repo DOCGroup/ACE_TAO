@@ -28,7 +28,7 @@ public:
   void const *act_ {};
 
   /// Flag to check if the timer is recurring.
-  int recurring_timer_;
+  bool recurring_timer_ {};
 };
 
 /**
@@ -46,6 +46,8 @@ public:
   ACE_Timer_Node_T (ACE_Timer_Node_T &&) = delete;
   ACE_Timer_Node_T &operator= (ACE_Timer_Node_T const &) = delete;
   ACE_Timer_Node_T &operator= (ACE_Timer_Node_T &&) = delete;
+
+  ~ACE_Timer_Node_T ();
 
   using DISPATCH_INFO = ACE_Timer_Node_Dispatch_Info_T<TYPE>;
 
@@ -65,9 +67,6 @@ public:
             ACE_Timer_Node_T<TYPE> *p,
             ACE_Timer_Node_T<TYPE> *n,
             long timer_id);
-
-  /// @name Accessors
-  /// @{
 
   /// Get the type.
   TYPE &get_type ();
