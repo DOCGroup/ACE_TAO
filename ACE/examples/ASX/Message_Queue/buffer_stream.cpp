@@ -21,6 +21,8 @@
 
 #if defined (ACE_HAS_THREADS)
 
+using Message_Block_Owner = ACE_Message_Block_Unique_Ptr;
+
 using MT_Stream = ACE_Stream<ACE_MT_SYNCH>;
 using MT_Module = ACE_Module<ACE_MT_SYNCH>;
 using MT_Task = ACE_Task<ACE_MT_SYNCH>;
@@ -38,11 +40,14 @@ public:
   Common_Task &operator= (Common_Task const &) = delete;
   Common_Task &operator= (Common_Task &&) = delete;
 
+  /// @name ACE_Task hooks
+  /// @{
+
   //FUZZ: disable check_for_lack_ACE_OS
-  // ACE_Task hooks
   int open (void * = nullptr) override;
   int close (u_long = 0) override;
   //FUZZ: enable check_for_lack_ACE_OS
+  /// @}
 };
 
 /// Reads standard input and passes messages to the consumer.
@@ -72,15 +77,15 @@ public:
   Consumer &operator= (Consumer const &) = delete;
   Consumer &operator= (Consumer &&) = delete;
 
+  /// Enqueue a message for processing by svc().
   int put (ACE_Message_Block *mb,
            ACE_Time_Value *tv = nullptr) override;
-  // Enqueue the message on the ACE_Message_Queue for subsequent
-  // handling in the svc() method.
 
+  /// Receive messages from the producer and write them to standard output.
   int svc () override;
-  // Receive message from producer and print to stdout.
 
 private:
+  /// Timeout used while waiting for the next message.
   ACE_Time_Value timeout_ {};
 };
 
@@ -89,9 +94,6 @@ private:
  * @brief Prepends a line number to each input line.
  */
 class Filter : public MT_Task
-  // = TITLE
-  //    Defines a Filter that prepends a line number in front of each
-  //    line.
 {
 public:
   Filter (): count_ (1) {}
@@ -100,13 +102,13 @@ public:
   Filter &operator= (Filter const &) = delete;
   Filter &operator= (Filter &&) = delete;
 
-  virtual int put (ACE_Message_Block *mb,
-                   ACE_Time_Value *tv = nullptr);
-  // Change the size of the message before passing it downstream.
+  /// Change the message size before passing it downstream.
+  int put (ACE_Message_Block *mb,
+           ACE_Time_Value *tv = nullptr) override;
 
 private:
-  size_t count_;
-  // Count the number of lines passing through the filter.
+  /// Number of lines passed through the filter.
+  size_t count_ {1};
 };
 
 // Spawn off a new thread.

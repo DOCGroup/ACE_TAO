@@ -12,6 +12,21 @@
 
 #if defined (ACE_HAS_THREADS)
 
+using Message_Block_Owner = ACE_Message_Block_Unique_Ptr;
+
+struct Allocated_Buffer_Release
+{
+  ACE_Allocator *allocator {};
+
+  void operator() (char *buffer) const
+  {
+    if (buffer != nullptr)
+      this->allocator->free (buffer);
+  }
+};
+
+using Allocated_Buffer_Owner = std::unique_ptr<char, Allocated_Buffer_Release>;
+
 // Global thread manager.
 static ACE_Thread_Manager thr_mgr;
 
