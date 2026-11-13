@@ -52,9 +52,9 @@ public:
    * subscribe to multiple QoS sessions by calling this method multiple
    * times with different session objects.
    *
-   * The @a net_if interface is hardware specific, e.g., use "netstat
-   * -i" to find the interface name, such as "le0". If @a net_if is
-   * @c nullptr, @c subscribe() uses the default multicast
+   * The <net_if> interface is hardware specific, e.g., use "netstat
+   * -i" to find whether your interface is, such as "le0" or something
+   * else.  If @a net_if is @c nullptr, <subscribe> uses the default mcast
    * interface.  Returns: -1 if the call fails.
    *
    * @note Some platforms, such as pSoS, support only number, not
