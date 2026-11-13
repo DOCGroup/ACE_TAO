@@ -16,10 +16,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // TAO_AV_Endpoint_Strategy
 
-// Constructor
-TAO_AV_Endpoint_Strategy::TAO_AV_Endpoint_Strategy ()
-{
-}
+TAO_AV_Endpoint_Strategy::TAO_AV_Endpoint_Strategy () = default;
 
 // Destructor.
 TAO_AV_Endpoint_Strategy::~TAO_AV_Endpoint_Strategy () = default;
