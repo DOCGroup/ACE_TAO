@@ -1,5 +1,5 @@
 /// @file Framework_Component_Test.cpp
-/// @brief This program tests both the ACE_Framework_Compondent and ACE_Repository.
+/// This program tests both the ACE_Framework_Compondent and ACE_Repository.
 /// Since Framework Components are singletons that can live in dlls loaded
 /// via the Service Configurator framework, this test uses that framework
 /// to load services from a dll that has a singleton based on ACE_DLL_Singleton.

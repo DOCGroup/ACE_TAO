@@ -1,6 +1,6 @@
 /// @file ARGV_Test.cpp
-/// @brief This simple test illustrates how to use advanced features of
-/// @c ACE_ARGV.
+/// This simple test illustrates how to use advanced features of
+/// <ACE_ARGV>.
 ///
 /// @author Suresh Kannan <kannan@uav.ae.gatech.edu> and
 /// @author Duane Binder <duane.binder@veritas.com>

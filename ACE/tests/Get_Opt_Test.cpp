@@ -1,6 +1,6 @@
 /// @file Get_Opt_Test.cpp
-/// @brief This program tests both the short and long option support in
-/// @c ACE_Get_Opt, and demonstrates how to use it.
+/// This program tests both the short and long option support in
+/// <ACE_Get_Opt>, and demonstrates how to use it.
 ///
 /// @author Don Hinton <dhinton@dresystems.com>
 

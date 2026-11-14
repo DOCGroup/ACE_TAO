@@ -1,5 +1,5 @@
 /// @file Bug_3912_Regression_Test.cpp
-/// @brief This test asserts that close is called on Modules during
+/// This test asserts that close is called on Modules during
 /// ACE_Service_Repository shutdown
 ///
 /// @author Chad Beaulac <chad@objectivesolutions.com>

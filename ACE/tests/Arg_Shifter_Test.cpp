@@ -1,5 +1,5 @@
 /// @file Arg_Shifter_Test.cpp
-/// @brief This program exercises the ACE_Arg_Shifter class.
+/// This program exercises the ACE_Arg_Shifter class.
 ///
 /// @author Steve Huston  <shuston@riverace.com>
 

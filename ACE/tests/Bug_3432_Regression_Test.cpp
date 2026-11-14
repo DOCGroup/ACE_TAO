@@ -1,5 +1,5 @@
 /// @file Bug_3432_Regression_Test.cpp
-/// @brief Test ACE_OS::strptime
+/// Test ACE_OS::strptime
 ///
 /// @author Johnny Willemsen
 

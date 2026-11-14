@@ -1,5 +1,5 @@
 /// @file Env_Value_Test.cpp
-/// @brief This is a simple test to make sure the Env_Value template is
+/// This is a simple test to make sure the Env_Value template is
 /// working correctly.
 ///
 /// @author Chris Cleeland <cleeland@cs.wustl.edu>
