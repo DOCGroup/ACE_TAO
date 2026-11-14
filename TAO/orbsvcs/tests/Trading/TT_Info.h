@@ -12,8 +12,9 @@
 class TAO_TTest_Export TT_Info
 {
 public:
-  static void dump_properties (CosTrading::PropertySeq const & prop_seq, CORBA::Boolean print_dynamic = 1);
-  // Dump the contents of this property sequence.
+  static void dump_properties (const CosTrading::PropertySeq& prop_seq,
+                               CORBA::Boolean print_dynamic = 1);
+  /// Dump the contents of this property sequence.
 
   enum INTERFACES
   {
@@ -33,10 +34,9 @@ public:
   public:
     Remote_Output () {}
 
+    /// Confirm that the importer received a valid reference to the exported object.
     void confirm () override
       {}
-    // Method to test that the importer received a valid reference to
-    // the exported object.
   };
 
   class TAO_TTest_Export Printer :
@@ -45,10 +45,9 @@ public:
   public:
     Printer () {}
 
+    /// Confirm that the importer received a valid reference to the exported object.
     void confirm () override
       {}
-    // Method to test that the importer received a valid reference to
-    // the exported object.
   };
 
   class TAO_TTest_Export Plotter :
@@ -57,10 +56,9 @@ public:
   public:
     Plotter () {}
 
+    /// Confirm that the importer received a valid reference to the exported object.
     void confirm () override
       {}
-    // Method to test that the importer received a valid reference to
-    // the exported object.
   };
 
   class TAO_TTest_Export File_System :
@@ -69,10 +67,9 @@ public:
   public:
     File_System () {}
 
+    /// Confirm that the importer received a valid reference to the exported object.
     void confirm () override
       {}
-    // Method to test that the importer received a valid reference to
-    // the exported object.
   };
 
   class TAO_TTest_Export PostScript_Printer :
@@ -81,10 +78,9 @@ public:
   public:
     PostScript_Printer () {}
 
+    /// Confirm that the importer received a valid reference to the exported object.
     void confirm () override
       {}
-    // Method to test that the importer received a valid reference to
-    // the exported object.
   };
   ///@}
 
@@ -104,8 +100,8 @@ public:
     MISCELLANEOUS
   };
 
-  static char const *REMOTE_IO_NAME;
-  static char const *REMOTE_IO_PROPERTY_NAMES[];
+  static const char* REMOTE_IO_NAME;
+  static const char* REMOTE_IO_PROPERTY_NAMES[];
   ///@}
 
   ///@name Plotter property descriptions
@@ -121,8 +117,8 @@ public:
     PLOTTER_FILE_SIZES_PENDING
   };
 
-  static char const *PLOTTER_NAME;
-  static char const *PLOTTER_PROPERTY_NAMES[];
+  static const char* PLOTTER_NAME;
+  static const char* PLOTTER_PROPERTY_NAMES[];
   ///@}
 
   ///@name Printer property descriptions
@@ -139,8 +135,8 @@ public:
     PRINTER_FILE_SIZES_PENDING
   };
 
-  static char const *PRINTER_NAME;
-  static char const *PRINTER_PROPERTY_NAMES[];
+  static const char* PRINTER_NAME;
+  static const char* PRINTER_PROPERTY_NAMES[];
   ///@}
 
   ///@name File system property descriptions
@@ -153,8 +149,8 @@ public:
     PERMISSION_LEVEL
   };
 
-  static char const *FILESYSTEM_NAME;
-  static char const *FILESYSTEM_PROPERTY_NAMES[];
+  static const char* FILESYSTEM_NAME;
+  static const char* FILESYSTEM_PROPERTY_NAMES[];
   ///@}
 
   ///@name PostScript printer property descriptions
@@ -165,24 +161,24 @@ public:
     VERSION
   };
 
-  static char const *PS_PRINTER_NAME;
-  static char const *PS_PRINTER_PROPERTY_NAMES[];
+  static const char* PS_PRINTER_NAME;
+  static const char* PS_PRINTER_PROPERTY_NAMES[];
   ///@}
 
   ///@name Offer information
   ///@{
 
 #define NUM_OFFERS 15
-  static char const *LOCATIONS[];
-  static char const *USERS[];
-  static char const *MODEL_NUMBERS[];
+  static const char* LOCATIONS[];
+  static const char* USERS[];
+  static const char* MODEL_NUMBERS[];
   ///@}
 
   ///@name Query information
   ///@{
 
   static const int NUM_QUERIES;
-  static char const *QUERIES[][4];
+  static const char* QUERIES[][4];
   ///@}
 };
 
@@ -194,16 +190,14 @@ class TAO_TTest_Export TT_Parse_Args
 
   ~TT_Parse_Args ();
 
+  /// Whether the test should exercise federated trading features.
   int federated () const;
-  // True if the test should test the federated features of the trading
-  // service.
 
+  /// Whether to limit output to essential test information.
   int quiet () const;
-  // True if the tests should supress all but the most essential output.
 
   /// Explicit IOR supplied by the user, or null if none was supplied.
   char* ior () const;
-  // Not null if the test user supplied an explicit ior.
 
   private:
   int federated_, quiet_;

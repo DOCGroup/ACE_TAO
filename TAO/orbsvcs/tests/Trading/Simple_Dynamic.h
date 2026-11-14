@@ -9,7 +9,7 @@
 #endif /* _MSC_VER */
 
 /// Implements a dynamic property whose value is supplied at construction.
-template <class T>
+template<class T>
 class TAO_Simple_Dynamic_Property : public TAO_Dynamic_Property
 {
 public:

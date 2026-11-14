@@ -23,14 +23,14 @@ public:
 
   /// Send a query to a trader two graph edges from the bootstrapped trader.
   void perform_directed_queries ();
-  // Direct a query to a trader two graph edges distant from the
-  // bootstrapped-to trader.
 
 private:
-  void perform_queries_with_policies (TAO_Policy_Creator const & policy_manager);
+  /// Query the bootstrapped trader using the supplied policies.
+  void perform_queries_with_policies (const TAO_Policy_Creator& policy_manager);
 
   /// Display query results.
-  void display_results (CosTrading::OfferSeq const & offer_seq, CosTrading::OfferIterator_ptr offer_iterator) const;
+  void display_results (const CosTrading::OfferSeq& offer_seq,
+                        CosTrading::OfferIterator_ptr offer_iterator) const;
 
   /// Whether to display the contents of each returned offer.
   CORBA::Boolean verbose_;
