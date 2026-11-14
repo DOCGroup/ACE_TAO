@@ -89,6 +89,7 @@ public:
   /// @name Priority accessors.
   /// @{
 
+
   /// Get the priority of the Event_Handler.
   /// @note Priorities run from MIN_PRIORITY (which is the "lowest priority")
   /// to MAX_PRIORITY (which is the "highest priority").
