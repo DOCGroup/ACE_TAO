@@ -12,9 +12,9 @@
 
 #include "UDPC.h"
 
-/// Encapsulates the UDP client in an ACE task.
-class UDP_Client_i
-: public ACE_Task_Base
+/// UDP client interface subclass.
+/// Wraps the client functionality in one class.
+class UDP_Client_i : public ACE_Task_Base
 {
 public:
   UDP_Client_i (CORBA::ORB_ptr orb,
@@ -31,7 +31,7 @@ public:
   ~UDP_Client_i () override = default;
 
 private:
-  // Runs in a separate thread.
+  /// Runs in a separate thread.
   int svc () override;
 
 private:

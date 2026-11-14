@@ -11,6 +11,9 @@ typedef string<TAO_MAXLOGMSGLEN> TAO_log_string;
 /// ACE_Log_Msg.
 interface Logger
 {
+  /// Logs messages to a server through a CORBA wrapper around
+  /// ACE_Log_Msg.
+
   enum Log_Priority
   {
     /// Shutdown the logger.
@@ -101,6 +104,8 @@ interface Logger
 /// Creates a Logger of the specified name.
 interface Logger_Factory
 {
+  /// Creates a Logger of the specified name.
+
   /// Returns a new Logger if name is unique, or the existing Logger
   /// with that name.
   Logger make_logger (in string name);
