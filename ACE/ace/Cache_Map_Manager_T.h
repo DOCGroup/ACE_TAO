@@ -54,12 +54,11 @@ template <class KEY, class VALUE, class CMAP_TYPE, class ITERATOR_IMPL, class RE
 class ACE_Cache_Map_Manager
 {
 public:
-  void operator= (
-    const ACE_Cache_Map_Manager<KEY, VALUE, CMAP_TYPE, ITERATOR_IMPL, REVERSE_ITERATOR_IMPL, CACHING_STRATEGY,
-      ATTRIBUTES> &) = delete;
-  ACE_Cache_Map_Manager (
-    const ACE_Cache_Map_Manager<KEY, VALUE, CMAP_TYPE, ITERATOR_IMPL, REVERSE_ITERATOR_IMPL, CACHING_STRATEGY,
-      ATTRIBUTES> &) = delete;
+  ACE_Cache_Map_Manager (ACE_Cache_Map_Manager const &) = delete;
+  ACE_Cache_Map_Manager (ACE_Cache_Map_Manager &&) = delete;
+  ACE_Cache_Map_Manager &operator= (ACE_Cache_Map_Manager const &) = delete;
+  ACE_Cache_Map_Manager &operator= (ACE_Cache_Map_Manager &&) = delete;
+
   /// @name Traits
   /// @{
   using key_type = KEY;
@@ -204,7 +203,6 @@ public:
 
   /// @name STL-style iterator factory functions
   /// @{
-
   /// Return forward iterator.
   ITERATOR begin ();
   ITERATOR end ();
@@ -245,8 +243,7 @@ class ACE_Cache_Map_Iterator
 public:
   /// @name Traits
   /// @{
-
-  /// The actual value mapped to the key in the cache. The @c attributes
+  /// The actual value mapped to the key in the cache. The <attributes>
   /// are used by the strategy and is transparent to the cache user.
   using value_type = ACE_Reference_Pair<KEY, VALUE>;
   using CACHE_VALUE = std::pair <VALUE, ATTRIBUTES>;
@@ -254,12 +251,16 @@ public:
 
   /// @name Initialization and termination methods
   /// @{
-  ACE_Cache_Map_Iterator (IMPLEMENTATION const &iterator_impl);
+  ACE_Cache_Map_Iterator (const IMPLEMENTATION &iterator_impl);
+
+  ACE_Cache_Map_Iterator (const ACE_Cache_Map_Iterator<KEY, VALUE, IMPLEMENTATION, CACHING_STRATEGY, ATTRIBUTES> &rhs);
 
   ACE_Cache_Map_Iterator (ACE_Cache_Map_Iterator<KEY, VALUE, IMPLEMENTATION, CACHING_STRATEGY, ATTRIBUTES> const &rhs);
   virtual ~ACE_Cache_Map_Iterator () = default;
   /// @}
 
+  /// @name Iteration methods
+  /// @{
   ACE_Cache_Map_Iterator <KEY, VALUE, IMPLEMENTATION,
                           CACHING_STRATEGY, ATTRIBUTES> &operator=
       (ACE_Cache_Map_Iterator<KEY, VALUE, IMPLEMENTATION,
@@ -279,7 +280,6 @@ public:
 
   /// @name STL-style iteration, comparison, and reference functions
   /// @{
-
   /// Prefix advance
   ACE_Cache_Map_Iterator<KEY, VALUE, IMPLEMENTATION, CACHING_STRATEGY, ATTRIBUTES> &operator++ ();
 
@@ -323,8 +323,7 @@ class ACE_Cache_Map_Reverse_Iterator
 public:
   /// @name Traits
   /// @{
-
-  /// The actual value mapped to the key in the cache. The @c attributes
+  /// The actual value mapped to the key in the cache. The <attributes>
   /// are used by the strategy and is transparent to the cache user.
   using value_type = ACE_Reference_Pair<KEY, VALUE>;
   using CACHE_VALUE = std::pair <VALUE, ATTRIBUTES>;
@@ -332,12 +331,16 @@ public:
 
   /// @name Initialization and termination methods
   /// @{
-  ACE_Cache_Map_Reverse_Iterator (REVERSE_IMPLEMENTATION const &iterator_impl);
+  ACE_Cache_Map_Reverse_Iterator (const REVERSE_IMPLEMENTATION &iterator_impl);
+
+  ACE_Cache_Map_Reverse_Iterator (const ACE_Cache_Map_Reverse_Iterator<KEY, VALUE, REVERSE_IMPLEMENTATION, CACHING_STRATEGY, ATTRIBUTES> &rhs);
 
   ACE_Cache_Map_Reverse_Iterator (ACE_Cache_Map_Reverse_Iterator<KEY, VALUE, REVERSE_IMPLEMENTATION, CACHING_STRATEGY, ATTRIBUTES> const &rhs);
   ~ACE_Cache_Map_Reverse_Iterator () = default;
   /// @}
 
+  /// @name Iteration methods
+  /// @{
   ACE_Cache_Map_Reverse_Iterator <KEY, VALUE, REVERSE_IMPLEMENTATION,
                                   CACHING_STRATEGY, ATTRIBUTES> &operator=
      (ACE_Cache_Map_Reverse_Iterator<KEY, VALUE, REVERSE_IMPLEMENTATION,
@@ -357,7 +360,6 @@ public:
 
   /// @name STL-style iteration, comparison, and reference functions
   /// @{
-
   /// Prefix advance
   ACE_Cache_Map_Reverse_Iterator<KEY, VALUE, REVERSE_IMPLEMENTATION, CACHING_STRATEGY, ATTRIBUTES> &operator++ ();
 

@@ -58,8 +58,8 @@ public:
   /// one specified by the invoking entity, then calls the corresponding
   /// method in ACE_Hash_Map_Manager to do the actual work.
   /// @{
-  int bind (EXT_ID const &,
-            INT_ID const &,
+  int bind (const EXT_ID &,
+            const INT_ID &,
             ACE_Allocator *alloc);
 
   int unbind (EXT_ID const &,
