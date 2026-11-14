@@ -1,5 +1,7 @@
+// -*- C++ -*-
+
 /// @file EC_Mcast.h
-/// @brief Test communication between UDP Event Channels using multicast.
+/// Test communication between UDP Event Channels using multicast.
 ///
 /// The test reads a configuration file describing the events received by
 /// each federation. Each process is given its local federations on the
@@ -65,30 +67,29 @@ public:
   ECM_Federation& operator= (ECM_Federation&&) = delete;
   // Dtor
 
+  /// Returns the federation name.
   char const* name () const;
-  // The name of the federation....
 
   /// Returns the multicast port used to receive messages.
   CORBA::UShort mcast_port () const;
-  // The port used by this federation to receive mcast messages.
 
-  int supplier_types () const;
-  // The number of different event types published by this federation.
+  /// Returns the number of event types published by this federation.
+  size_t supplier_types () const;
 
-  char const* supplier_name (CORBA::ULong i) const;
-  // The name (mcast addr in A.B.C.D format) of the event type <i>
+  /// Returns the multicast address name for supplier event type @a i.
+  char const* supplier_name (size_t i) const;
 
-  CORBA::ULong supplier_ipaddr (CORBA::ULong i) const;
-  // The ipaddr (in host byte order) of the event type <i>
+  /// Returns the host-byte-order IP address for supplier event type @a i.
+  CORBA::ULong supplier_ipaddr (size_t i) const;
 
-  int consumer_types () const;
-  // The number of different event types consumed by this federation.
+  /// Returns the number of event types consumed by this federation.
+  size_t consumer_types () const;
 
-  char const* consumer_name (CORBA::ULong i) const;
-  // The name (mcast addr in A.B.C.D format) of the event type <i>
+  /// Returns the multicast address name for consumer event type @a i.
+  char const* consumer_name (size_t i) const;
 
-  CORBA::ULong consumer_ipaddr (CORBA::ULong i) const;
-  // The ipaddr (in host byte order) of the event type <i>
+  /// Returns the host-byte-order IP address for consumer event type @a i.
+  CORBA::ULong consumer_ipaddr (size_t i) const;
 
   /// Connects the UDP sender to the Event Channel.
   void open (TAO_ECG_UDP_Out_Endpoint *endoint,
@@ -96,7 +97,6 @@ public:
 
   /// Closes the UDP sender and disconnects it from the Event Channel.
   void close ();
-  // Close the UDP sender, disconnect from the EC
 
   /// Returns the sender's local address.
   int sender_local_addr (ACE_INET_Addr& addr);
@@ -104,8 +104,6 @@ public:
   /// Returns the address server that maps event headers (type, source) to
   /// UDP addresses (IP address, port).
   RtecUDPAdmin::AddrServer_ptr addr_server ();
-  // This address server can be used to convert event headers
-  // (type,source) to UDP addresses (ipaddr,port)
 
 private:
   char* name_;
@@ -125,8 +123,6 @@ private:
   /// Resolves event headers (type, source) to UDP addresses (IP address,
   /// port).
   TAO_EC_Simple_AddrServer addr_server_;
-  // Resolve event headers (type,source) to UDP addresses
-  // (ipaddr,port)
 };
 
 class ECM_Local_Federation;
@@ -143,6 +139,7 @@ public:
   ECM_Supplier& operator= (ECM_Supplier const&) = delete;
   ECM_Supplier& operator= (ECM_Supplier&&) = delete;
 
+  /// Connects the supplier to the Event Channel.
   void open (char const* name,
              RtecEventChannelAdmin::EventChannel_ptr event_channel);
 
@@ -164,6 +161,7 @@ public:
   void disconnect_push_supplier () override;
 
 private:
+  /// Borrowed; ECM_Driver owns the local federation.
   ECM_Local_Federation* federation_;
 
   /// ID generated from the supplier name.
@@ -190,6 +188,7 @@ public:
   ECM_Consumer& operator= (ECM_Consumer const&) = delete;
   ECM_Consumer& operator= (ECM_Consumer&&) = delete;
 
+  /// Connects the consumer to the Event Channel.
   void open (char const* name,
              RtecEventChannelAdmin::EventChannel_ptr event_channel,
              unsigned int *seed);
@@ -206,6 +205,7 @@ public:
   void disconnect_push_consumer () override;
 
 private:
+  /// Borrowed; ECM_Driver owns the local federation.
   ECM_Local_Federation* federation_;
 
   /// Proxy used to receive events from the Event Channel.
@@ -259,27 +259,29 @@ public:
 
   /// Reports the results to the user.
   void dump_results () const;
-  // Report the results back to the user...
 
-  void subscribed_bit (int i, CORBA::Boolean x);
-  CORBA::Boolean subscribed_bit (int i) const;
-  // Set&Get the subscribed bit; this defines the subset of events
-  // that we actually publish.
+  /// Sets the subscription bit for event type @a i.
+  void subscribed_bit (size_t i, CORBA::Boolean x);
+  /// Returns the subscription bit for event type @a i.
+  CORBA::Boolean subscribed_bit (size_t i) const;
 
-  // = Delegate on the federation description
+  /// @name Accessors delegated to the federation description
+  /// @{
   char const* name () const;
   CORBA::UShort mcast_port () const;
-  int supplier_types () const;
-  char const* supplier_name (CORBA::ULong i) const;
-  CORBA::ULong supplier_ipaddr (CORBA::ULong i) const;
-  int consumer_types () const;
-  char const* consumer_name (CORBA::ULong i) const;
-  CORBA::ULong consumer_ipaddr (CORBA::ULong i) const;
+  size_t supplier_types () const;
+  char const* supplier_name (size_t i) const;
+  CORBA::ULong supplier_ipaddr (size_t i) const;
+  size_t consumer_types () const;
+  char const* consumer_name (size_t i) const;
+  CORBA::ULong consumer_ipaddr (size_t i) const;
+  /// @}
 
 private:
+  /// Borrowed; ECM_Driver owns the federation description.
   ECM_Federation* federation_;
-  // The description of the events we send and receive.
 
+  /// Borrowed; ECM_Driver owns this local federation.
   ECM_Driver *driver_;
 
   /// Supplier and consumer helpers that forward events to the federation.
@@ -304,44 +306,28 @@ private:
 
   /// Number of messages to send before stopping the simulation.
   int event_count_;
-  // How many messages will we send before stop the simulation.
-
-  ACE_Time_Value last_publication_change_;
-  // The last time we changed our publication list, we don't change it
-  // too often.
 
   /// Last time the publication changed, to avoid changing it too often.
   ACE_Time_Value last_subscription_change_;
-  // The last time we changed our publication, so we don't change too
-  // often.
 
   /// Reads events and pushes them into the Event Channel; it can receive
   /// events from multiple Event Handlers.
   PortableServer::Servant_var<TAO_ECG_UDP_Receiver> receiver_;
-  // This object reads the events and pushes them into the EC. Notice
-  // that it can receive events from multiple Event Handlers.
 
-  TAO_ECG_Mcast_EH* mcast_eh_;
-  // The event handler, it receives callbacks from the reactor
-  // whenever an event is available in some of the multicast groups,
-  // it then forwards to the <mcast_recv_> object for processing and
-  // dispatching of the event.
-  // @@ TODO Eventually we may need several of this objects to handle
-  // OS limitations on the number of multicast groups per socket.
+  /// Receives reactor callbacks when multicast events arrive and forwards
+  /// them to the receiver for processing and dispatch.
+  /// @todo More event handlers may be needed to handle operating-system
+  /// limits on the number of multicast groups per socket.
+  std::unique_ptr<TAO_ECG_Mcast_EH> mcast_eh_;
 
   /// Seed for the random number generator.
   unsigned int seed_;
-  // The seed for a random number generator.
 
   /// Average period between subscription changes, in microseconds.
   CORBA::ULong subscription_change_period_;
-  // The (average) period between subscription changes, in usecs
 
-  CORBA::ULong publication_change_period_;
-  // The (average) period between publication changes, in usecs
-
-  CORBA::Boolean* subscription_subset_;
-  // The events we are actually subscribed to.
+  /// Event types to which this federation is subscribed.
+  std::vector<CORBA::Boolean> subscription_subset_;
 };
 
 /// Demonstrates the UDP Gateways and their companion classes.
@@ -397,74 +383,62 @@ private:
 
   /// Closes all receivers and cleans up their resources.
   void close_receivers ();
-  // Close all the receivers to cleanup resources.
-
-  int shutdown ();
-  // Called when the main thread.
 
   /// Parses command-line arguments.
   int parse_args (int argc, ACE_TCHAR* argv[]);
-  // parse the command line arguments
 
   /// Parses the configuration file.
   int parse_config_file ();
-  // parse the command line arguments
 
-  int parse_name_list (FILE* file, int n, char** names, char const *error_msg);
+  /// Parses one list of names in the federation definition.
+  int parse_name_list (FILE *file,
+                       size_t count,
+                       std::vector<std::string> &names,
+                       char const *error_msg);
 
   /// Skips blank characters in the file.
   int skip_blanks (FILE* file,
                    char const* error_msg);
-  // skip the blanks in the file.
 
   /// Dumps results to standard output.
   void dump_results ();
-  // Dump the results to the standard output.
 
 private:
-  int event_period_;
-  // The events are generated using this interval, in microseconds.
+  /// Interval between generated events, in microseconds.
+  int event_period_ {250000};
 
-  int event_count_;
-  // How many events will the suppliers send
+  /// Number of events suppliers send.
+  int event_count_ {100};
 
-  ACE_TCHAR* config_filename_;
-  // The name of the file where we read the configuration.
+  /// Name of the configuration file.
+  ACE_TString config_filename_ {};
 
-  const ACE_TCHAR* pid_filename_;
-  // The name of a file where the process stores its pid
+  /// Name of the file where the process stores its process ID.
+  ACE_TString pid_filename_ {};
 
-  int local_federations_count_;
-  // How many federations are running in this process (or, if you
-  // prefer, in how many federations does this process participate).
+  /// ORB kept alive longer than the federations that use it.
+  CORBA::ORB_var orb_ {};
 
-  ECM_Local_Federation* local_federations_[MAX_LOCAL_FEDERATIONS];
-  // The local federations.
-
-  char* local_names_[MAX_LOCAL_FEDERATIONS];
-  // The names of the local federations.
-
-  int all_federations_count_;
-  // The total number of federations we belong to.
-
-  ECM_Federation* all_federations_[MAX_FEDERATIONS];
-  // All the federations.
-
-  ACE_Atomic_Op<TAO_SYNCH_MUTEX,CORBA::ULong> federations_running_;
-  // Keep track of how many federations are active so we can shutdown
-  // once they are all destroyed.
-
-  ACE_hrtime_t test_start_;
-  ACE_hrtime_t test_stop_;
-  // Measure the test elapsed time as well as mark the beginning of
-  // the frames.
-
-  CORBA::ORB_var orb_;
-  // The ORB, so we can shut it down.
-
+  /// Socket shared by all federations to send multicast events.
   TAO_ECG_UDP_Out_Endpoint endpoint_;
-  // This socket is shared by all the federations to send the
-  // multicast events.
+
+  /// Total number of federations in which this process participates.
+  size_t all_federations_count_ {};
+
+  /// All federations outlive the local federations that borrow them.
+  std::array<std::unique_ptr<ECM_Federation>, MAX_FEDERATIONS> all_federations_ {};
+
+  /// Number of federations running in this process.
+  size_t local_federations_count_ {};
+
+  /// Local federations.
+  std::array<std::unique_ptr<ECM_Local_Federation>, MAX_LOCAL_FEDERATIONS> local_federations_ {};
+
+  /// Names of the local federations.
+  std::array<std::string, MAX_LOCAL_FEDERATIONS> local_names_ {};
+
+  /// Tracks active federations so the test can shut down after all finish.
+  std::atomic<CORBA::ULong> federations_running_ {0};
 };
 
 #if defined (__ACE_INLINE__)
