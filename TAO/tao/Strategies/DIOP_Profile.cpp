@@ -302,9 +302,7 @@ TAO_DIOP_Profile::do_is_equivalent (TAO_Profile const *other_profile)
 
   // Make sure we have a TAO_DIOP_Profile.
   if (op == nullptr)
-  {
-    return 0;
-  }
+    return false;
 
   // Check endpoints equivalence.
   TAO_DIOP_Endpoint const *other_endp = std::addressof (op->endpoint_);
