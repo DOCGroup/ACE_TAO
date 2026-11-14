@@ -55,7 +55,6 @@ class TAO_RTEC_COSEC_Export CosEC_ServantBase :
   /// Deactivates the CosEC and friends with the POA.
   void deactivate ();
 
-  // =  POA_CosEventChannelAdmin::EventChannel methods.
   CosEventChannelAdmin::ConsumerAdmin_ptr for_consumers () override;
 
   CosEventChannelAdmin::SupplierAdmin_ptr for_suppliers () override;
@@ -64,7 +63,6 @@ class TAO_RTEC_COSEC_Export CosEC_ServantBase :
   void destroy () override;
 
  protected:
-  // = RtEC creation, activation and deactivation methods.
   /// Create a local rtec.
   virtual POA_RtecEventChannelAdmin::EventChannel_ptr create_rtec ();
 

@@ -4,9 +4,6 @@ void
 Consumer::open (CosEventChannelAdmin::EventChannel_ptr event_channel,
                      CORBA::ORB_ptr orb)
 {
-  this->orb_ = orb;
-
-  // = Connect as a consumer.
   this->consumer_admin_ =
     event_channel->for_consumers ();
 }

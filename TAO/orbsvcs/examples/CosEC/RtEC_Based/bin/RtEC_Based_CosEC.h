@@ -3,6 +3,7 @@
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  * @brief The COS Event Channel service.
  */
+//=============================================================================
 
 #ifndef RTEC_BASED_COSEC_H
 #define RTEC_BASED_COSEC_H
@@ -48,8 +49,6 @@ class RtEC_Based_CosEC : public CosEC_ServantBase
   void shutdown ();
 
 protected:
-  /// @name CosEC_ServantBase hooks
-  /// @{
   /// Create a local rtec.
   POA_RtecEventChannelAdmin::EventChannel_ptr create_rtec () override;
 

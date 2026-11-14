@@ -18,8 +18,7 @@ class Supplier : public POA_CosEventComm::PushSupplier,
                  public Multiple
 {
 public:
-  // = Initializatiopn and termination methods.
-  Supplier ();
+  Supplier () = default;
   Supplier (Supplier const &) = delete;
   Supplier (Supplier &&) = delete;
   Supplier &operator= (Supplier const &) = delete;

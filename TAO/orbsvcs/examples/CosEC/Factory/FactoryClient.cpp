@@ -2,7 +2,13 @@
 #include "orbsvcs/CosNamingC.h"
 #include "ace/Log_Msg.h"
 
-/// Client for testing the CosEvent channel factory.
+#include <array>
+
+/**
+ * @brief A simple client to test the CosEC factory.
+ *
+ * Test client for the CosEC factory.
+ */
 class FactoryClient
 {
 public:
@@ -21,19 +27,16 @@ public:
 
   /// Gets hold of a running naming service.
   void resolve_naming_service ();
-  // Try to get hold of a running naming service.
 
   /// Resolves the factory from the Naming service.
   void resolve_factory ();
-  // Try to resolve the factory from the Naming service.
 
-  /// Creates a local factory and sets @c factory_.
+  /// Creates a local factory and sets <factory_>.
   CosEventChannelFactory::ChannelFactory_ptr
   create_factory ();
-  // Create a local Factory and also set the <factory_>.
 
-  virtual void run_test ();
-  // Runs a couple of tests to check if the factory behaves correctly.
+  /// Runs tests to check if the factory behaves correctly.
+  void run_test ();
 
 protected:
   /// Creates a channel.
@@ -50,21 +53,20 @@ protected:
   /// Finds the ID of a channel.
   void find_channel_id (CosEventChannelAdmin::EventChannel_ptr channel);
 
-  // = Protected Data members.
-  char const* factory_name_;
-  // The name of the factory registered with the naming service.
+  /// The name of the factory registered with the naming service.
+  char const *const factory_name_ {"CosEC_Factory"};
 
+  /// The ORB used by this client.
   CORBA::ORB_var orb_ {};
-  // The ORB that we use.
 
+  /// Handle to the name service.
   CosNaming::NamingContext_var naming_context_ {};
-  // Handle to the name service.
 
+  /// Object resolved from the naming service.
   CosEventChannelFactory::ChannelFactory_var factory_ {};
-  // object from naming service.
 
-  int use_naming_service;
-  // flag to indicate if the naming service should be used.
+  /// Whether to use the naming service.
+  bool use_naming_service_ {};
 };
 
 FactoryClient::FactoryClient ()

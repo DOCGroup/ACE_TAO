@@ -27,13 +27,11 @@ public:
   TAO_CosEC_PushConsumerWrapper (TAO_CosEC_PushConsumerWrapper &&) = delete;
   TAO_CosEC_PushConsumerWrapper &operator= (TAO_CosEC_PushConsumerWrapper const &) = delete;
   TAO_CosEC_PushConsumerWrapper &operator= (TAO_CosEC_PushConsumerWrapper &&) = delete;
-  // Destructor.
-
+  /// Receives data supplied by the RT Event Channel.
   void push (RtecEventComm::EventSet const &data) override;
 
   /// Disconnects the consumer from the event channel.
   void disconnect_push_consumer () override;
-  // Disconnects the consumer from the event channel.
 
 private:
   /// The Cos PushConsumer being proxied.

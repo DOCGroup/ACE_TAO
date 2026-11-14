@@ -17,16 +17,8 @@
  */
 class Multiple
 {
- public:
-  // = TITLE
-  //   class Multiple
-  //
-  // = DESCRIPTION
-  //   Base class for suppliers and consumers to send/receive events
-  //   via the Cos Event Service.
- public:
-  Multiple ();
-  virtual ~Multiple ();
+public:
+  Multiple () = default;
   Multiple (Multiple const &) = delete;
   Multiple (Multiple &&) = delete;
   Multiple &operator= (Multiple const &) = delete;
