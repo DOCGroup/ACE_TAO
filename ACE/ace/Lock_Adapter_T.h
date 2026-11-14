@@ -46,7 +46,14 @@ public:
   /// deleted.
   ~ACE_Lock_Adapter () override;
 
-  // = Lock accessors.
+  ACE_Lock_Adapter (ACE_Lock_Adapter const &) = delete;
+  ACE_Lock_Adapter &operator= (ACE_Lock_Adapter const &) = delete;
+  ACE_Lock_Adapter (ACE_Lock_Adapter &&) = delete;
+  ACE_Lock_Adapter &operator= (ACE_Lock_Adapter &&) = delete;
+  /// @}
+
+  /// @name Lock accessors
+  /// @{
   /// Block the thread until the lock is acquired.
   int acquire () override;
 

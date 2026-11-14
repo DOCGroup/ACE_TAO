@@ -39,7 +39,6 @@ public:
 
   /// @name Send and receive operations
   /// @{
-
   /// send upto @a n bytes in @a buf.
   ssize_t send (void const *buf, size_t n) const;
 
@@ -156,9 +155,8 @@ public:
   void dump () const;
 
   /// @name Connector compatibility accessors
-  /// These methods are no-ops to keep ACE_Connector happy.
   /// @{
-
+  /// These methods are no-ops to keep ACE_Connector happy.
   /// Return the local endpoint address.
   int get_local_addr (ACE_DEV_Addr &) const;
 
