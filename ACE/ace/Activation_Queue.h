@@ -74,7 +74,13 @@ public:
                         ACE_Allocator *db_alloc = nullptr);
   virtual ~ACE_Activation_Queue ();
 
-  // = Activate Queue operations.
+  ACE_Activation_Queue (ACE_Activation_Queue const &) = delete;
+  ACE_Activation_Queue &operator= (ACE_Activation_Queue const &) = delete;
+  ACE_Activation_Queue (ACE_Activation_Queue &&) = delete;
+  ACE_Activation_Queue &operator= (ACE_Activation_Queue &&) = delete;
+
+  /// @name Queue operations
+  /// @{
 
   /// Dequeue the next available ACE_Method_Request.
   /**
@@ -118,8 +124,9 @@ public:
   /// Returns 1 if the queue is empty, 0 otherwise.
   int is_empty () const;
 
-  /// Returns 1 if the queue is full, 0 otherwise.
-  int is_full () const;
+  /// Returns true if the queue is full, false otherwise.
+  bool is_full () const;
+  /// @}
 
   /// Dump the state of an request.
   void dump () const;

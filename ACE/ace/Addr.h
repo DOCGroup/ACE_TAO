@@ -59,11 +59,13 @@ public:
   /// @name Address comparison
   /// @{
 
+  /// @name Address comparison
+  /// @{
   /// Check for address equality.
   bool operator == (ACE_Addr const &sap) const;
 
   /// Check for address inequality.
-  bool operator != (ACE_Addr const &sap) const;
+  bool operator != (const ACE_Addr &sap) const;
   /// @}
 
   /// Initializes instance variables.
