@@ -112,7 +112,7 @@ public:
 
   /// Break any association of name.  Returns the value of pointer in
   /// case the caller needs to deallocate memory.
-  virtual int unbind (char const *name, void *&pointer) = 0;
+  virtual int unbind (const char *name, void *&pointer) = 0;
   /// @}
 
   /** @name Memory protection and synchronization
