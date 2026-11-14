@@ -455,29 +455,35 @@ public:
   ACE_Client_Logging_Acceptor ();
 
 protected:
-  // = Dynamic linking hooks.
-  int init (int argc, ACE_TCHAR *argv[]) override;
-  // Called when service is linked.
+  /// @name Dynamic linking hooks.
+  /// @{
 
-  int fini () override;
-  // Called when service is unlinked.
+  /// Called when service is linked.
+  virtual int init (int argc, ACE_TCHAR *argv[]) override;
 
-  int info (ACE_TCHAR **strp, size_t length) const override;
-  // Called to determine info about the service.
+  /// Called when service is unlinked.
+  virtual int fini () override;
 
-  int make_svc_handler (ACE_Client_Logging_Handler *&sh) override;
-  // Factory that always returns the <handler_>.
+  /// Called to determine info about the service.
+  virtual int info (ACE_TCHAR **strp, size_t length) const override;
 
-  // = Scheduling hooks.
-  int suspend () override;
-  int resume () override;
+  /// Factory that always returns the handler_.
+  virtual int make_svc_handler (ACE_Client_Logging_Handler *&sh) override;
+  /// @}
+
+  /// @name Scheduling hooks.
+  /// @{
+
+  virtual int suspend () override;
+  virtual int resume () override;
+  /// @}
 
 private:
   /// Parse svc.conf arguments.
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
   /// Host where the logging server is located.
-  ACE_TCHAR const *server_host_;
+  const ACE_TCHAR *server_host_;
 
   /// Port number where the logging server is listening for connections.
   u_short server_port_;
@@ -491,7 +497,7 @@ private:
 
   /// Communication endpoint where the client logging daemon listens for
   /// connections from clients.
-  ACE_TCHAR const *logger_key_;
+  const ACE_TCHAR *logger_key_;
 
   /// Singleton handler that receives messages from clients and forwards
   /// them to the server.
