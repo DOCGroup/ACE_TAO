@@ -28,7 +28,7 @@ Nestea_Client_i::parse_args ()
     switch (c)
       {
       case 'd':  // debug flag
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'k':  // ior provide on command line
         delete [] this->server_key_;

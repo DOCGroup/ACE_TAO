@@ -152,7 +152,7 @@ Client::handle_timeout (ACE_Time_Value const &, void const *)
   ACE_DEBUG ((LM_INFO,
               ACE_TEXT ("(%t) Expected client timeout occurred at: %T\n")));
 
-  this->call_count_++;
+  ++this->call_count_;
 
   int const status = this->handle_output (this->get_handle ());
   if (status == -1 || this->call_count_ > 10)
@@ -283,7 +283,7 @@ Server::handle_timeout (ACE_Time_Value const &,
 //               this->get_handle ()));
 
 
-  this->call_count_++;
+  ++this->call_count_;
 
   if (this->call_count_ > 10)
     {

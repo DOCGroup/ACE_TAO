@@ -54,7 +54,7 @@ consumer (void *args)
         break;
       }
 
-      local_count++;
+      ++local_count;
 
       size_t const length = mb->length ();
 

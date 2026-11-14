@@ -62,7 +62,7 @@ Session::svc ()
 
       {
         ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mutex_, -1);
-        this->active_thread_count_--;
+        --this->active_thread_count_;
         if (this->more_work ())
           {
             return 0;
@@ -115,8 +115,8 @@ Session::start (Test::Session_List const &other_sessions)
               }
             else
               {
-                this->running_ = 1;
-                this->active_thread_count_++;
+                this->running_ = true;
+                ++this->active_thread_count_;
               }
           }
         catch (CORBA::Exception const &ex)
@@ -161,7 +161,7 @@ Session::echo_payload (Test::Payload const &the_payload)
   {
     ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->mutex_,
                       retval._retn ());
-    this->expected_messages_--;
+    --this->expected_messages_;
 
     int verbose = 0;
 #if 0

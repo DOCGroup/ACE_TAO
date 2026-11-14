@@ -432,7 +432,7 @@ int OctetStr::left_comparison( const long n, OctetStr const &o) const
             return -1;                          // less than
       if ( smival.value.string.ptr[z] > o.smival.value.string.ptr[z])
             return 1;                           // greater than
-      z++;
+      ++z;
    }
 
    if (( z == 0) &&
@@ -572,11 +572,11 @@ char const *OctetStr::to_string_hex ()
       if (ACE_OS::ace_isprint(*bytes))
         ACE_OS::sprintf(buf_ptr, "%c", *bytes);
       else
-        ACE_OS::sprintf(buf_ptr, ".");
-      bytes++;
-      buf_ptr++;
+        std::sprintf (buf_ptr, ".");
+      ++bytes;
+      ++buf_ptr;
     }
-    cnt++;
+    ++cnt;
 
        /*----------------------------------------------------------*/
        /* this is to make sure that the ASCII displays line up for */

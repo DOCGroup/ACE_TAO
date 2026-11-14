@@ -190,7 +190,7 @@ test (ACE_Configuration *config,
           }
           found[2] = 1;
         }
-      index++;
+      ++index;
     }
 
   // Make sure we got three values.
@@ -267,7 +267,7 @@ test (ACE_Configuration *config,
           }
           found[2] = 1;
         }
-      index++;
+      ++index;
     }
 
   if (index != 3 || !found[0] || !found[1] || !found[2])
@@ -1298,7 +1298,7 @@ iniCompare (ACE_Configuration_Heap& fromFile, ACE_Configuration_Heap& original)
                                            valueName.c_str ());
                 }// end else if values match.
 
-              valueIndex++;
+              ++valueIndex;
             }// end value while loop
 
           // at this point the original should have no values.  look
@@ -1309,9 +1309,7 @@ iniCompare (ACE_Configuration_Heap& fromFile, ACE_Configuration_Heap& original)
                                               valueIndex,
                                               valueName,
                                               originalType)))
-          {
-            valueIndex++;
-          }
+            ++valueIndex;
 
           // having a value indicates a mismatch
           rc = valueIndex == 0;

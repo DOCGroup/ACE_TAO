@@ -159,7 +159,7 @@ count_files ()
         }
       else
         {
-          i++;
+          ++i;
           ACE_OS::fclose (stream);
         }
 

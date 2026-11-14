@@ -19,8 +19,8 @@ gen_wstring (CORBA::ULong max_length)
       CORBA::WChar wc = ACE_OS::rand () % limit;
       if (wc)
         {
-          buf[i] = wc;
-          i++;
+          buf.get ()[i] = wc;
+          ++i;
         }
     }
 

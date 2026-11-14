@@ -14,7 +14,7 @@ Echo::Echo (CORBA::ORB_ptr orb, int abort_counter)
 void
 Echo::echo_payload (Test::Payload const &)
 {
-  this->abort_counter_--;
+  --this->abort_counter_;
 
   if (this->abort_counter_ == 0)
     {

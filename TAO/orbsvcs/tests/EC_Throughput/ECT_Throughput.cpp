@@ -301,7 +301,7 @@ ECT_Throughput::shutdown_consumer (void*)
   // ACE_DEBUG ((LM_DEBUG, "(%t) events received by consumer %d\n", ID));
 
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
-  this->active_count_--;
+  --this->active_count_;
   if (this->active_count_ <= 0)
     {
       ACE_DEBUG ((LM_DEBUG,

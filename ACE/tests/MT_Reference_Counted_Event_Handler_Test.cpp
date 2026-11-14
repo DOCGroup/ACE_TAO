@@ -511,7 +511,7 @@ Receiver::handle_input (ACE_HANDLE handle)
       if (this->thr_count () == 0 &&
           this->nested_upcalls_)
         {
-          this->nested_upcalls_level_++;
+          ++this->nested_upcalls_level_;
 
           if (debug)
             {
@@ -526,7 +526,7 @@ Receiver::handle_input (ACE_HANDLE handle)
               global_event_loop_thread_variable->svc ();
             }
 
-          this->nested_upcalls_level_--;
+          --this->nested_upcalls_level_;
           return 0;
         }
       else

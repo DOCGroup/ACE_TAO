@@ -39,11 +39,8 @@ TP_Logging_Handler::handle_close (ACE_HANDLE handle,
     }
   } else {
     ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, lock_, -1);
-    queued_count_--;
-    if (queued_count_ == 0)
-    {
-      close_now = deferred_close_;
-    }
+    --queued_count_;
+    if (queued_count_ == 0) close_now = deferred_close_;
   }
 
   if (close_now)

@@ -162,9 +162,7 @@ Svc_Handler::recv_data ()
                   t = ACE_ALPHABET;
                 }
               else
-              {
-                t++;
-              }
+                ++t;
             }
 
           if (r_bytes == 0)

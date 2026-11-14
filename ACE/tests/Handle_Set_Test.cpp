@@ -610,9 +610,7 @@ test_performance (size_t max_handles,
 
       // Only iterate up to <handle_set.max_set ()>.
       while (iter () != ACE_INVALID_HANDLE)
-        {
-          ++count;
-        }
+        ++count;
     }
 
   timer.stop ();

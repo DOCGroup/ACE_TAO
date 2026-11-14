@@ -933,7 +933,7 @@ Nread (ACE_SOCK_Stream &s, void *buf, int count)
 int
 Nwrite (ACE_SOCK_Stream &s, void *buf, int count)
 {
-  numCalls++;
+  ++numCalls;
   return s.send (buf, count);
 }
 

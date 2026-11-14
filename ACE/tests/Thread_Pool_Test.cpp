@@ -242,9 +242,7 @@ Thread_Pool::test_queue_deactivation_shutdown ()
               n = 1; // Indicate that we need to shut down.
             }
           else
-          {
-            count++;
-          }
+            ++count;
 
           if (count == 0 || (count % 20 == 0))
           {
@@ -339,9 +337,7 @@ Thread_Pool::test_empty_message_shutdown ()
               n = 1; // Indicate that we need to shut down.
             }
           else
-          {
-            count++;
-          }
+            ++count;
 
           if (count == 0 || (count % 20 == 0))
           {

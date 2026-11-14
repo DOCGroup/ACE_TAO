@@ -60,7 +60,7 @@ MessageLog::register_message_send (int message_num)
     }
   else
     {
-      this->overdoseS_++;
+      ++this->overdose_sent_;
     }
 
   if (!this->supress_)
@@ -81,7 +81,7 @@ MessageLog::register_message_recv (int message_num)
     }
   else
     {
-      this->overdoseR_++;
+      ++this->overdose_received_;
     }
 
   if (!this->supress_)

@@ -647,10 +647,8 @@ Log::parse_handler_open_i (bool is_ssl)
   c = ACE_OS::strstr(c+1,"on ");
   c += 3;
   if (*c == '[')
-  {
-    c++;
-  }
-  long handle = ACE_OS::strtol(c,nullptr,10);
+    ++c;
+  long handle = std::strtol (c, nullptr, 10);
   PeerProcess *pp = this->thr_->peek_new_connection();
   if (this->conn_waiters_.size() > 0)
     {

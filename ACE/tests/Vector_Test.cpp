@@ -55,11 +55,9 @@ int run_main (int, ACE_TCHAR *[])
                       iter_count));
         }
       if (*p_item != iter_count)
-        {
-          ACE_ERROR ((LM_ERROR, ACE_TEXT ("Iter pass %d got %d\n"),
-                      iter_count, *p_item));
-        }
-      iter_count++;
+        ACE_ERROR ((LM_ERROR, ACE_TEXT ("Iter pass %B got %B\n"),
+                    iter_count, *p_item));
+      ++iter_count;
       iter.advance();
     }
   if (iter_count != TOP)

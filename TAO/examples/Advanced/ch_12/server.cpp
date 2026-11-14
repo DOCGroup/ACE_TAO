@@ -510,7 +510,7 @@ find (CCS::Controller::SearchSeq & slist)
                   slist[len].key = slist[i].key;
                   slist[len].device = make_dref (m_poa.in (), where->first);
                 }
-              num_found++;
+              ++num_found;
 
               // Find next matching device with this key.
               where = find_if (++where, m_assets.end (),

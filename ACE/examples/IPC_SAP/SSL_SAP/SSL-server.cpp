@@ -137,7 +137,7 @@ twoway_server (void *arg)
         }
 
       total_bytes += size_t (r_bytes);
-      message_count++;
+      ++message_count;
 
       delete [] request;
       request = nullptr;
@@ -253,7 +253,7 @@ oneway_server (void *arg)
         }
 
       total_bytes += size_t (r_bytes);
-      message_count++;
+      ++message_count;
 
       delete [] request;
       request = nullptr;

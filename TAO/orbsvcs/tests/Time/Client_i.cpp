@@ -211,44 +211,35 @@ Client_i::parse_args ()
   int c;
   int result;
 
-   while ((c = get_opts ()) != -1)
-     // ACE_DEBUG((LM_DEBUG,"bal =1%c",c
-     //            ));
-     switch (c)
-       {
-       case 'd':  // debug flag
-         TAO_debug_level++;
-         break;
-       case 'n':  // loop count
-         this->loop_count_ = static_cast<u_int> (ACE_OS::atoi (get_opts.opt_arg ()));
-         break;
-       case 'k':  // ior provide on command line
-         this->ior_ = ACE_OS::strdup (ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ()));
-         break;
-       case 'f': // read the IOR from the file.
-         result = this->read_ior (get_opts.opt_arg ());
-         if (result < 0)
-           ACE_ERROR_RETURN ((LM_ERROR,
-                              "[CLIENT] Process/Thread Id : (%P/%t) Unable to read ior from %s : %p\n",
-                              get_opts.opt_arg ()),
-                             -1);
-         break;
-       case 'x':
-         this->shutdown_ = 1;
-         break;
-       case '?':
-       default:
-         ACE_ERROR_RETURN ((LM_ERROR,
-                            "usage:  %s"
-                           " [-d]"
-                            " [-n loopcount]"
-                            " [-f ior-file]"
-                           " [-k ior]"
-                            " [-x]"
-                           "\n",
-                            this->argv_ [0]),
-                           -1);
-       }
+  while ((c = get_opts ()) != -1)
+    switch (c)
+      {
+      case 'd':
+        ++TAO_debug_level;
+        break;
+      case 'n':
+        this->loop_count_ = static_cast<u_int> (ACE_OS::atoi (get_opts.opt_arg ()));
+        break;
+      case 'k':
+        this->ior_ = ACE_TEXT_ALWAYS_CHAR (get_opts.opt_arg ());
+        break;
+      case 'f':
+        if (this->read_ior (get_opts.opt_arg ()) != 0)
+          ACE_ERROR_RETURN ((LM_ERROR,
+                             ACE_TEXT ("[CLIENT] Process/Thread Id : (%P/%t) Unable to read ior from %s : %p\n"),
+                             get_opts.opt_arg ()),
+                            -1);
+        break;
+      case 'x':
+        this->shutdown_ = true;
+        break;
+      case '?':
+      default:
+        ACE_ERROR_RETURN ((LM_ERROR,
+                           ACE_TEXT ("usage:  %s [-d] [-n loopcount] [-f ior-file] [-k ior] [-x]\n"),
+                           argv[0]),
+                          -1);
+      }
 
   // Indicates successful parsing of command line.
   return 0;

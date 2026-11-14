@@ -84,7 +84,7 @@ MT_Server::parse_args ()
     switch (c)
       {
       case 'd':  // debug flag.
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'h': // read the IOR from the file.
         int result;

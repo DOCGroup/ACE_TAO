@@ -119,7 +119,7 @@ PP_Test_Client::parse_args ()
         this->only_oneway_ = 1;
         break;
       case 'd':  // debug flag
-        TAO_debug_level++;
+        ++TAO_debug_level;
         break;
       case 'n':                 // loop count
         this->loop_count_ =
@@ -178,7 +178,7 @@ PP_Test_Client::send_oneway ()
     {
       ex._tao_print_exception ("from send_oneway");
 
-      this->error_count_++;
+      ++this->error_count_;
     }
 }
 
@@ -197,7 +197,7 @@ PP_Test_Client::send_void ()
     {
       ex._tao_print_exception ("from send_void");
 
-      this->error_count_++;
+      ++this->error_count_;
     }
 }
 

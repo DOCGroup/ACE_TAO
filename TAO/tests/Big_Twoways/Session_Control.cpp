@@ -48,7 +48,7 @@ Session_Control::session_finished (CORBA::Boolean success)
   if (success == 0)
     this->success_ = 0;
 
-  this->session_count_--;
+  --this->session_count_;
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) Session_Control::session_finished, "
               "%d sessions to go\n",
