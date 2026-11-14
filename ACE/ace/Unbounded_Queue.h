@@ -57,6 +57,7 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
+  /// @}
 
 private:
   /// Pointer to the current node in the iteration.
@@ -101,6 +102,7 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
+  /// @}
 
 private:
   /// Pointer to the current node in the iteration.
@@ -158,7 +160,7 @@ public:
   /**
    * Initialize an empty queue using the strategy provided.
    */
-  ACE_Unbounded_Queue (ACE_Allocator *alloc = nullptr);
+  explicit ACE_Unbounded_Queue (ACE_Allocator *alloc = nullptr);
 
   /**
    * Initialize the queue to be a copy of the provided queue.
