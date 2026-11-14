@@ -37,6 +37,7 @@ namespace TAO
   }
 }
 
+
 /// @name OMG-defined TypeCode constants
 /// @{
 
