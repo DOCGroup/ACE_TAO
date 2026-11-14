@@ -74,7 +74,7 @@ public:
   /// This method acts as a notification about the CONTAINERs rebind
   /// method call
   virtual int notify_rebind (int result,
-                             ATTRIBUTES const &attr) = 0;
+                             const ATTRIBUTES &attr) = 0;
   /// @}
 
   /// Purge the cache.
@@ -146,7 +146,7 @@ public:
   /// This method acts as a notification about the CONTAINERs rebind
   /// method call
   int notify_rebind (int result,
-                     ATTRIBUTES const &attr) override;
+                     const ATTRIBUTES &attr) override;
   /// @}
 
   /// Accessor to the implementation.
@@ -252,7 +252,7 @@ public:
   /// This method acts as a notification about the CONTAINERs rebind
   /// method call
   int notify_rebind (int result,
-                     ATTRIBUTES const &attr);
+                     const ATTRIBUTES &attr);
   /// @}
 
   /// Purge the cache.
@@ -359,7 +359,7 @@ public:
   /// This method acts as a notification about the CONTAINERs rebind
   /// method call
   int notify_rebind (int result,
-                     ATTRIBUTES const &attr);
+                     const ATTRIBUTES &attr);
   /// @}
 
   /// Purge the cache.
@@ -456,7 +456,7 @@ public:
 
   /// Notification for an item getting bound again into the cache.
   int notify_rebind (int result,
-                     ATTRIBUTES const &attr);
+                     const ATTRIBUTES &attr);
   /// @}
 
   /// Purge the cache.
@@ -540,7 +540,7 @@ public:
 
   /// Notification for an item getting bound again into the cache.
   int notify_rebind (int result,
-                     ATTRIBUTES const &attr);
+                     const ATTRIBUTES &attr);
   /// @}
 
   /// Purge the cache.
