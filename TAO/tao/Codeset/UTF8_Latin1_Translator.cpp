@@ -84,7 +84,8 @@ TAO_UTF8_Latin1_Translator::read_string (ACE_InputCDR &cdr,
       ACE_CDR::ULong incr = 1;
       for (ACE_CDR::ULong i = 0; incr > 0 && i < len; i += incr)
         {
-          incr = this->read_char_i(cdr,x[pos++]);
+          incr = this->read_char_i (cdr, buffer_guard[pos]);
+          ++pos;
         }
       if (incr > 0)
         return 1;
@@ -136,7 +137,8 @@ TAO_UTF8_Latin1_Translator::read_string (ACE_InputCDR &cdr,
       ACE_CDR::ULong incr = 1;
       for (ACE_CDR::ULong i = 0; incr > 0 && i < len; i += incr)
         {
-          incr = this->read_char_i(cdr,x[pos++]);
+          incr = this->read_char_i(cdr,x[pos]);
+          ++pos;
         }
       if (incr > 0)
       {
