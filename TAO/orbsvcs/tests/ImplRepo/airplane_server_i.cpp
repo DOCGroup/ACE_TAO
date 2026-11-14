@@ -207,7 +207,7 @@ Airplane_Server_i::run ()
 
       ACE_Time_Value tvEnd = ACE_OS::gettimeofday();
 
-      this->root_poa_->destroy(1, 1);
+      this->root_poa_->destroy (true, true);
       this->orb_->destroy ();
 
       if (tvEnd - tvStart > tv - ACE_Time_Value(5))

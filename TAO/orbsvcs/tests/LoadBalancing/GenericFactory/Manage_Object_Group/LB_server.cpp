@@ -17,7 +17,8 @@ LB_server::destroy ()
     {
       this->lm_->delete_object (this->basic_fcid_.in ());
 
-      this->lm_->delete_object (this->simple_fcid_.in ());
+      if (!CORBA::is_nil (this->root_poa_.in ()))
+        this->root_poa_->destroy (true, true);
 
       this->root_poa_->destroy (1, 1);
 

@@ -137,10 +137,8 @@ DllORB::fini ()
 {
   try
     {
-      mv_poaManager_->deactivate (1, 1);
-      mv_poaManager_ = PortableServer::POAManager::_nil ();
-
-      // attempt to protect against sporadic BAD_INV_ORDER exceptions
+      this->poa_manager_->deactivate (true, true);
+      this->poa_manager_ = PortableServer::POAManager::_nil ();
       ACE_OS::sleep (ACE_Time_Value (0, 500));
 
       mv_orb_->shutdown (true);

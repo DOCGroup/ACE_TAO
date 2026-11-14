@@ -52,10 +52,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->run ();
 
-    poa->destroy(1, 1);
-    orb->destroy ();
-    return 0;
-  }
+      poa->destroy (true, true);
+      orb->destroy ();
+      return 0;
+    }
   catch (CORBA::Exception const &ex)
   {
     cerr << "Manager: " << ex << endl;
