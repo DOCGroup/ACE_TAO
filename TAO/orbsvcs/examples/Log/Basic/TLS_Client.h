@@ -17,23 +17,22 @@
  */
 class TLS_Client
 {
- public:
-  TLS_Client ();
-  ~TLS_Client ();
+public:
+  TLS_Client () = default;
+
   TLS_Client (TLS_Client const &) = delete;
   TLS_Client (TLS_Client &&) = delete;
   TLS_Client &operator= (TLS_Client const &) = delete;
   TLS_Client &operator= (TLS_Client &&) = delete;
 
+  /// Initializes the client.
   void init (int argc, ACE_TCHAR *argv []);
 
   /// Runs the tests.
   void run_tests ();
 
  protected:
-  void init_ORB (int argc, ACE_TCHAR *argv []);
-  // Initializes the ORB.
-
+  /// Gets hold of a running naming service.
   void resolve_naming_service ();
 
   /// Resolves the TLS factory from the Naming service.

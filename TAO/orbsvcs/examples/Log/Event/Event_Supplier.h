@@ -30,13 +30,11 @@ public:
   Supplier &operator= (Supplier &&) = delete;
   // Constructor
 
-  int run (int argc, ACE_TCHAR* argv[]);
-  // Run the test
+  /// Run the test.
+  int run (int argc, ACE_TCHAR *argv[]);
 
-  // = The CosEventComm::PushSupplier methods
-
+  /// The skeleton method.
   void disconnect_push_supplier () override;
-  // The skeleton methods.
 
 private:
   /// The ORB used by this supplier.
