@@ -36,7 +36,7 @@ private:
   /// Creates the requested handler type.
   int create_handler (ACE_SSL_SOCK_Acceptor &acceptor,
                       Handler *(*handler_factory) (ACE_SSL_SOCK_Stream *),
-                      char const *handler_type);
+                      const char *handler_type);
 
   /// Creates a twoway handler.
   static Handler *make_twoway_handler (ACE_SSL_SOCK_Stream *);
@@ -55,15 +55,14 @@ private:
 class Handler : public ACE_Svc_Handler<ACE_SSL_SOCK_Stream, ACE_NULL_SYNCH>
 {
   friend class Handler_Factory;
-  // The factory has special permission. (to access svc ()).
 
 public:
   //FUZZ: disable check_for_lack_ACE_OS
+  /// Generic initialization method.
   int open (void * = nullptr) override;
-  // Generic initialization method.
 
+  /// Closes down and deletes this handler.
   int close (u_long) override;
-  // Close down and delete this.
   //FUZZ: enable check_for_lack_ACE_OS
 
 protected:
@@ -75,11 +74,9 @@ protected:
 
   /// Protocol hook called by the svc template method.
   virtual int run () = 0;
-  // Hook method called by the <svc> template method to do the actual
-  // protocol.  Must be overridden by the subclass.
 
+  /// Entry point into the handler task.
   int svc () override;
-  // Template method entry point into the handler task.
 
   /// Prints the results.
   virtual void print_results ();
