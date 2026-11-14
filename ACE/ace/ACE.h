@@ -328,7 +328,7 @@ namespace ACE
                                     ACE_Time_Value const *timeout = nullptr,
                                     size_t *bytes_transferred = nullptr);
 
-  /// @}
+  /// File system I/O functions (these don't support timeouts).
 
   /// @name File system I/O functions (these don't support timeouts)
   /// @{
@@ -554,6 +554,9 @@ namespace ACE
     ACE_TCHAR const pathname[] = ACE_TEXT ("/"),
     bool close_all_handles = ACE_DEFAULT_CLOSE_ALL_HANDLES,
     ACE_TCHAR const program_name[] = ACE_TEXT ("<unknown>"));
+
+  /// @name Miscellaneous functions.
+  /// @{
 
   /// @name Miscellaneous functions.
   /// @{
