@@ -295,7 +295,8 @@ TAO_IIOP_Connector::make_parallel_connection (
         {
           if (errno == EWOULDBLOCK)
             {
-              mev.add_event(shlist[count++]);
+              mev.add_event(shlist[count]);
+              ++count;
               if (ep->next() != nullptr)
                 {
                   struct timespec const nsleep = {sec_stagger, ns_stagger};

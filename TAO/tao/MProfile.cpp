@@ -186,7 +186,8 @@ TAO_MProfile::add_profile (TAO_Profile *pfile)
         }
     }
 
-  pfiles_[last_++] = pfile;
+  pfiles_[last_] = pfile;
+  ++last_;
 
   if (pfile && pfile->_incr_refcnt () == 0)
     {
