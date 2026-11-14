@@ -35,12 +35,11 @@ public:
   };
   /// @}
 
-  int open (const int port, char const* mcast_addr);
-  // Subscribe to a given UDP multicast group
+  /// Subscribes to a UDP multicast group.
+  int open (int port, char const *mcast_addr);
 
   /// Sends a string to the logger.
   int log_message (Log_Priority type, char *message);
-  // send a string to the logger
 
   /// @name Logging record format
   /// @{
@@ -58,13 +57,12 @@ public:
 private:
   /// Server address where records are logged.
   ACE_INET_Addr server_;
-  // Server address where records are logged.
 
+  /// Sequence number for log records.
   u_long sequence_number_ {};
-  // Keep track of the sequence.
 
+  /// One record reused for multiple log messages.
   Log_Record log_msg_ {};
-  // One record used for many log messages.
 
   /// Multicast logger socket.
   ACE_SOCK_Dgram_Mcast logger_;
