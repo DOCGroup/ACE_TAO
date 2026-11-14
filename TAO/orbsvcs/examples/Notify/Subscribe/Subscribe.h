@@ -132,7 +132,7 @@ public:
   /// Accessor for the Proxy that we're connected to.
   CosNotifyChannelAdmin::StructuredProxyPushSupplier_ptr get_proxy_supplier ();
 
-  // public data member for evaluating the results of subscription.
+  /// Public data member for evaluating the results of subscription.
   CosNotification::EventTypeSeq expected_subscription_ {};
 protected:
   /// The proxy that we are connected to.
@@ -144,17 +144,10 @@ protected:
   /// callback <done>
   Subscribe* subscribe_ {};
 
-  // = Methods
-  ~Subscribe_StructuredPushConsumer () override;
+  void offer_change (CosNotification::EventTypeSeq const &added,
+                     CosNotification::EventTypeSeq const &removed) override;
 
-  // = NotifyPublish method
-    void offer_change (
-        const CosNotification::EventTypeSeq & added,
-        const CosNotification::EventTypeSeq & removed) override;
-
-  // = StructuredPushSupplier methods
-  void push_structured_event (
-        const CosNotification::StructuredEvent & notification) override;
+  void push_structured_event (CosNotification::StructuredEvent const &notification) override;
 
   void disconnect_structured_push_consumer () override;
 };
@@ -190,15 +183,9 @@ protected:
   /// This supplier's id.
   CosNotifyChannelAdmin::ProxyID proxy_consumer_id_ {};
 
-  // = Protected Methods
-  ~Subscribe_StructuredPushSupplier () override;
+  void subscription_change (CosNotification::EventTypeSeq const &added,
+                            CosNotification::EventTypeSeq const &removed) override;
 
-  // = NotifySubscribe
-  void subscription_change (
-        CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const &removed) override;
-
-  // = StructuredPushSupplier method
   void disconnect_structured_push_supplier () override;
 };
 
