@@ -758,8 +758,9 @@ TAO::Storable_FlatFileFactory::is_nfs (const ACE_CString& directory)
           return ret;
         }
       char *pos = rpath + rootlen;
-      *pos++ = '/';
-      ACE_OS::strcpy (pos,directory.c_str());
+      *pos = '/';
+      ++pos;
+      std::strcpy (pos, directory.c_str ());
       dir = rpath;
     }
   size_t match {};
