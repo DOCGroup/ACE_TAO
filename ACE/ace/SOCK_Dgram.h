@@ -82,8 +82,8 @@ public:
 
   /// @name Data transfer
   /// @{
-  /// Send an @a n byte @a buf to the datagram socket (uses @c sendto()).
-  ssize_t send (void const *buf,
+  /// Send an @a n byte @a buf to the datagram socket (uses <sendto(3)>).
+  ssize_t send (const void *buf,
                 size_t n,
                 ACE_Addr const &addr,
                 int flags = 0) const;

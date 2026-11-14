@@ -63,7 +63,7 @@ public:
   bool operator == (ACE_SPIPE_Addr const &SAP) const;
 
   /// Check for inequality
-  bool operator != (ACE_SPIPE_Addr const &SAP) const;
+  bool operator != (const ACE_SPIPE_Addr &SAP) const;
   /// @}
 
   /// @name SPIPE address operations

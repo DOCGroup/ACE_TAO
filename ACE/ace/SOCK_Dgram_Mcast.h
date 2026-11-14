@@ -286,8 +286,8 @@ public:
    * leave() replaces unsubscribe() and uses mcast_addr to determine
    * protocol_family, and protocol which we always pass as 0 anyway.
    */
-  int leave (ACE_INET_Addr const &mcast_addr,
-             ACE_TCHAR const *net_if = nullptr);
+  int leave (const ACE_INET_Addr &mcast_addr,
+             const ACE_TCHAR *net_if = nullptr);
   /// @}
 
   /// @name Data transfer
