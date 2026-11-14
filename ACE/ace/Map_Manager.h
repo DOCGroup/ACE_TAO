@@ -286,8 +286,9 @@ public:
 
 protected:
   /// @name Internal map operations
-  /// These methods assume that the locks are held by the private methods.
   /// @{
+
+  /// These methods assume that the locks are held by the private methods.
 
   /// Performs the binding of @a ext_id to @a int_id.  Must be called
   /// with locks held.
@@ -464,8 +465,8 @@ public:
   ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>& map ();
 
   /// Check if two iterators point to the same position
-  bool operator== (ACE_Map_Iterator_Base<EXT_ID, INT_ID, ACE_LOCK> const &) const;
-  bool operator!= (ACE_Map_Iterator_Base<EXT_ID, INT_ID, ACE_LOCK> const &) const;
+  bool operator== (const ACE_Map_Iterator_Base<EXT_ID, INT_ID, ACE_LOCK> &) const;
+  bool operator!= (const ACE_Map_Iterator_Base<EXT_ID, INT_ID, ACE_LOCK> &) const;
   /// @}
 
   /// Declare the dynamic allocation hooks.
@@ -524,8 +525,8 @@ public:
   ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK> const & map () const;
 
   /// Check if two iterators point to the same position
-  bool operator== (ACE_Map_Const_Iterator_Base<EXT_ID, INT_ID, ACE_LOCK> const &) const;
-  bool operator!= (ACE_Map_Const_Iterator_Base<EXT_ID, INT_ID, ACE_LOCK> const &) const;
+  bool operator== (const ACE_Map_Const_Iterator_Base<EXT_ID, INT_ID, ACE_LOCK> &) const;
+  bool operator!= (const ACE_Map_Const_Iterator_Base<EXT_ID, INT_ID, ACE_LOCK> &) const;
   /// @}
 
   /// Declare the dynamic allocation hooks.
@@ -579,6 +580,7 @@ public:
 
   /// Dump the state of an object.
   void dump () const;
+  /// @}
 
   /// @name STL styled iteration, comparison, and reference functions
   /// @{
@@ -628,6 +630,7 @@ public:
 
   /// Dump the state of an object.
   void dump () const;
+  /// @}
 
   /// @name STL styled iteration, comparison, and reference functions
   /// @{
@@ -678,6 +681,7 @@ public:
 
   /// Dump the state of an object.
   void dump () const;
+  /// @}
 
   /// @name STL styled iteration, comparison, and reference functions
   /// @{
