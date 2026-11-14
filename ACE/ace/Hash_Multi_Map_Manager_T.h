@@ -399,8 +399,7 @@ public:
   /// Dump the state of an object.
   void dump () const;
 
-  /// @name STL styled iterator factory functions.
-  /// @{
+  /// STL styled iterator factory functions.
 
   /// Return forward iterator.
   ACE_Hash_Multi_Map_Iterator<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> begin ();
@@ -415,6 +414,8 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 protected:
+  /// The following methods do the actual work.
+
   /// Returns 1 if @a id1 == @a id2, else 0.  This is defined as a
   /// separate method to facilitate template specialization.
   int equal (EXT_ID const &id1, EXT_ID const &id2);
@@ -423,8 +424,7 @@ protected:
   /// separate method to facilitate template specialization.
   u_long hash (EXT_ID const &ext_id);
 
-  /// @name Methods called with locks held
-  /// @{
+  /// These methods assume locks are held by private methods.
 
   /// Performs bind.  Must be called with locks held.
   int bind_i (EXT_ID const &ext_id,
@@ -743,8 +743,7 @@ public:
   /// Dump the state of an object.
   void dump () const;
 
-  /// @name STL styled iteration, compare, and reference functions.
-  /// @{
+  /// STL styled iteration, compare, and reference functions.
 
   /// Prefix advance.
   ACE_Hash_Multi_Map_Iterator<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> &operator++ ();
@@ -791,8 +790,7 @@ public:
   /// Dump the state of an object.
   void dump () const;
 
-  /// @name STL styled iteration, compare, and reference functions.
-  /// @{
+  /// STL styled iteration, compare, and reference functions.
 
   /// Prefix advance.
   ACE_Hash_Multi_Map_Const_Iterator<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> &operator++ ();
@@ -839,8 +837,7 @@ public:
                                       EXT_ID const &ext_id,
                                       int tail = 0);
 
-  /// @name STL styled iteration, compare, and reference functions.
-  /// @{
+  /// STL styled iteration, compare, and reference functions.
 
   /// Prefix advance.
   ACE_Hash_Multi_Map_Bucket_Iterator<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> &operator++ ();
@@ -917,8 +914,7 @@ public:
   /// Dump the state of an object.
   void dump () const;
 
-  /// @name STL styled iteration, compare, and reference functions.
-  /// @{
+  /// STL styled iteration, compare, and reference functions.
 
   /// Prefix reverse.
   ACE_Hash_Multi_Map_Reverse_Iterator<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> &operator++ ();
