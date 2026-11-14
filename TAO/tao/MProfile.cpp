@@ -290,11 +290,9 @@ TAO_MProfile::is_equivalent (TAO_MProfile const *rhs)
   for (TAO_PHandle h1 = 0; h1 < this->last_; ++h1)
     for (TAO_PHandle h2 = 0; h2 < rhs->last_; ++h2)
       if (this->pfiles_[h1]->is_equivalent (rhs->pfiles_[h2]))
-        {
-          return 1;
-        }
+        return true;
 
-  return 0;
+  return false;
 }
 
 CORBA::ULong
