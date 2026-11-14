@@ -19,6 +19,13 @@ private:
   // Port number;
 };
 
+/**
+ * @brief Receives messages from remote clients.
+ *
+ * This class demonstrates how to receive messages from remote clients using
+ * the notification mechanisms in the ACE_Reactor. It also illustrates how
+ * to use the ACE_Reactor timer mechanisms.
+ */
 class Logging_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>
 {
 public:
@@ -28,18 +35,22 @@ public:
   Logging_Handler &operator= (Logging_Handler const &) = delete;
   Logging_Handler &operator= (Logging_Handler &&) = delete;
 
-  // = Hooks for opening and closing handlers.
+  /// @name Hooks for opening and closing handlers
+  /// @{
   int open (void *) override;
+  /// @}
 
 protected:
-  // = Demultiplexing hooks.
+  /// @name Demultiplexing hooks
+  /// @{
   int handle_input (ACE_HANDLE) override;
   int handle_timeout (ACE_Time_Value const &tv,
                       void const *arg) override;
+  /// @}
 
 private:
-  char peer_name_[MAXHOSTNAMELEN + 1];
-  // Host we are connected to.
+  /// Host we are connected to.
+  std::string peer_name_;
 };
 
 #endif /* __SERVER_LOGGERD_H */
