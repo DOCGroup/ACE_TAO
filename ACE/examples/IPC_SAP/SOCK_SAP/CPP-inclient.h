@@ -1,7 +1,7 @@
 /**
  * @file CPP-inclient.h
  *
- * @brief Defines the CPP-inclient Options class. IBM's C++ template auto-instantiator
+ * Defines the CPP-inclient Options class. IBM's C++ template auto-instantiator
  * requires this class to be in a separate file.
  */
 
@@ -24,19 +24,19 @@ public:
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
   /// Returns the delay used to control the message transmission rate.
-  ACE_Time_Value const &sleep_time () const;
+  const ACE_Time_Value &sleep_time () const;
 
   /// Returns the server port.
   u_short port () const;
 
   /// Returns the server host.
-  ACE_TCHAR const *host () const;
+  const ACE_TCHAR *host () const;
 
   /// Returns the number of client threads.
   size_t threads () const;
 
   /// Returns the string that shuts down the client and server.
-  ACE_TCHAR const *quit_string () const;
+  const ACE_TCHAR *quit_string () const;
 
   /// Reads data from the selected source.
   ssize_t read (void *buf, size_t len, size_t &iterations);
@@ -45,7 +45,7 @@ public:
   size_t message_len () const;
 
   /// Returns the message buffer.
-  void const *message_buf () const;
+  const void *message_buf () const;
 
   /// Returns the client thread entry point.
   ACE_THR_FUNC thr_func ();
@@ -65,7 +65,7 @@ private:
   static void *oneway_client_test (void *);
 
   /// Server host.
-  ACE_TCHAR const *host_;
+  const ACE_TCHAR *host_;
 
   /// Server port.
   u_short port_;
@@ -77,7 +77,7 @@ private:
   size_t threads_;
 
   /// String that shuts down the client and server.
-  ACE_TCHAR const *quit_string_;
+  const ACE_TCHAR *quit_string_;
 
   /// Size of the message sent to the server.
   size_t message_len_;
