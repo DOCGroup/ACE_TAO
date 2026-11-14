@@ -72,6 +72,7 @@ public:
 
   /// Dump the state of an object.
   void dump () const;
+  /// @}
 
   /// @name STL styled iteration, comparison, and reference functions
   /// @{
@@ -86,8 +87,8 @@ public:
   T& operator* ();
 
   /// Check if two iterators point to the same position
-  bool operator== (ACE_Unbounded_Set_Ex_Iterator<T, C> const &) const;
-  bool operator!= (ACE_Unbounded_Set_Ex_Iterator<T, C> const &) const;
+  bool operator== (const ACE_Unbounded_Set_Ex_Iterator<T, C> &) const;
+  bool operator!= (const ACE_Unbounded_Set_Ex_Iterator<T, C> &) const;
   /// @}
 
   /// Declare the dynamic allocation hooks.
@@ -145,6 +146,7 @@ public:
 
   /// Dump the state of an object.
   void dump () const;
+  /// @}
 
   /// @name STL styled iteration, comparison, and reference functions
   /// @{
@@ -159,8 +161,8 @@ public:
   T& operator* ();
 
   /// Check if two iterators point to the same position
-  bool operator== (ACE_Unbounded_Set_Ex_Const_Iterator<T, C> const &) const;
-  bool operator!= (ACE_Unbounded_Set_Ex_Const_Iterator<T, C> const &) const;
+  bool operator== (const ACE_Unbounded_Set_Ex_Const_Iterator<T, C> &) const;
+  bool operator!= (const ACE_Unbounded_Set_Ex_Const_Iterator<T, C> &) const;
   /// @}
 
   /// Declare the dynamic allocation hooks.
@@ -262,8 +264,6 @@ public:
    * Perform a deep copy of the rhs into the lhs.
    */
   ACE_Unbounded_Set_Ex<T, C> & operator= (ACE_Unbounded_Set_Ex<T, C> const &);
-
-  /// Destructor.
   /**
    * Destroy the nodes of the set.
    */
