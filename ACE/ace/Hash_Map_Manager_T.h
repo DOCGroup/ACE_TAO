@@ -132,24 +132,21 @@ public:
   using lock_type = ACE_LOCK;
   using ENTRY = ACE_Hash_Map_Entry<EXT_ID, INT_ID>;
 
-  /// @name ACE-style iterator typedefs
-  /// @{
+  /// ACE-style iterator typedefs.
   using ITERATOR = ACE_Hash_Map_Iterator_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>;
   using CONST_ITERATOR = ACE_Hash_Map_Const_Iterator_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>;
   using REVERSE_ITERATOR = ACE_Hash_Map_Reverse_Iterator_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>;
   using CONST_REVERSE_ITERATOR = ACE_Hash_Map_Const_Reverse_Iterator_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>;
   /// @}
 
-  /// @name STL-style iterator typedefs
-  /// @{
+  /// STL-style iterator typedefs.
   using iterator = ACE_Hash_Map_Iterator_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>;
   using const_iterator = ACE_Hash_Map_Const_Iterator_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>;
   using reverse_iterator = ACE_Hash_Map_Reverse_Iterator_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>;
   using const_reverse_iterator = ACE_Hash_Map_Const_Reverse_Iterator_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>;
   /// @}
 
-  /// @name STL-style typedefs and traits
-  /// @{
+  /// STL-style typedefs/traits.
   using key_type = EXT_ID;
   using data_type = INT_ID;
   using value_type = ACE_Hash_Map_Entry<EXT_ID, INT_ID>;
@@ -402,8 +399,7 @@ public:
   /// Dump the state of an object.
   void dump () const;
 
-  /// @name STL styled iterator factory functions.
-  /// @{
+  /// STL styled iterator factory functions.
 
   /// Return forward iterator.
   iterator begin ();
@@ -422,7 +418,9 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 protected:
-  /// Returns 1 if @c id1 == @c id2, else 0.  This is defined as a
+  /// The following methods do the actual work.
+
+  /// Returns 1 if <id1> == <id2>, else 0.  This is defined as a
   /// separate method to facilitate template specialization.
   int equal (EXT_ID const &id1, EXT_ID const &id2);
 
@@ -430,8 +428,7 @@ protected:
   /// separate method to facilitate template specialization.
   u_long hash (EXT_ID const &ext_id);
 
-  /// @name Methods called with locks held
-  /// @{
+  /// These methods assume locks are held by private methods.
 
   /// Performs bind.  Must be called with locks held.
   int bind_i (EXT_ID const &ext_id,
@@ -584,8 +581,7 @@ public:
   /// STL-style typedefs/traits.
   using container_type = ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>;
 
-  /// @name std::iterator_traits typedefs and traits
-  /// @{
+  /// std::iterator_traits typedefs/traits.
   using value_type = typename container_type::value_type;
   using reference = typename container_type::reference;
   using pointer = typename container_type::pointer;
@@ -681,8 +677,7 @@ public:
   /// STL-style typedefs/traits.
   using container_type = ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>;
 
-  /// @name std::iterator_traits typedefs and traits
-  /// @{
+  /// std::iterator_traits typedefs/traits.
   using value_type = typename container_type::value_type;
   using reference = typename container_type::const_reference;
   using pointer = typename container_type::const_pointer;
@@ -792,8 +787,7 @@ public:
   /// Dump the state of an object.
   void dump () const;
 
-  /// @name STL styled iteration, compare, and reference functions.
-  /// @{
+  /// STL styled iteration, compare, and reference functions.
 
   /// Prefix advance.
   ACE_Hash_Map_Iterator_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> &operator++ ();
@@ -850,8 +844,7 @@ public:
   /// Dump the state of an object.
   void dump () const;
 
-  /// @name STL styled iteration, compare, and reference functions.
-  /// @{
+  /// STL styled iteration, compare, and reference functions.
 
   /// Prefix advance.
   ACE_Hash_Map_Const_Iterator_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> &operator++ ();
@@ -908,8 +901,7 @@ public:
                                 EXT_ID const &ext_id,
                                 int tail = 0);
 
-  /// @name STL styled iteration, compare, and reference functions.
-  /// @{
+  /// STL styled iteration, compare, and reference functions.
 
   /// Prefix advance.
   ACE_Hash_Map_Bucket_Iterator<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> &operator++ ();
@@ -978,8 +970,7 @@ public:
   /// STL-style traits/typedefs
   using container_type = typename ACE_Hash_Map_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::container_type;
 
-  /// @name std::iterator_traits typedefs
-  /// @{
+  /// std::iterator_traits typedefs
   using iterator_category = std::bidirectional_iterator_tag;
   using value_type = typename container_type::value_type;
   using reference = typename container_type::reference;
@@ -998,8 +989,7 @@ public:
   /// Dump the state of an object.
   void dump () const;
 
-  /// @name STL styled iteration, compare, and reference functions.
-  /// @{
+  /// STL styled iteration, compare, and reference functions.
 
   /// Prefix reverse.
   ACE_Hash_Map_Reverse_Iterator_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> &operator++ ();
@@ -1038,8 +1028,7 @@ public:
   /// STL-style traits/typedefs
   using container_type = typename ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::container_type;
 
-  /// @name std::iterator_traits typedefs
-  /// @{
+  /// std::iterator_traits typedefs
   using iterator_category = std::bidirectional_iterator_tag;
   using value_type = typename container_type::value_type;
   using reference = typename container_type::reference;
@@ -1048,7 +1037,7 @@ public:
   /// @}
 
   /// Initialization method.
-  ACE_Hash_Map_Const_Reverse_Iterator_Ex (ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> const &mm,
+  ACE_Hash_Map_Const_Reverse_Iterator_Ex (const ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> &mm,
                                           bool head = false);
 
   /// Move forward by one element in the set.  Returns 0 when all the
@@ -1058,8 +1047,7 @@ public:
   /// Dump the state of an object.
   void dump () const;
 
-  /// @name STL styled iteration, compare, and reference functions.
-  /// @{
+  /// STL styled iteration, compare, and reference functions.
 
   /// Prefix reverse.
   ACE_Hash_Map_Const_Reverse_Iterator_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> &operator++ ();
@@ -1155,8 +1143,8 @@ public:
 
   /// The following two are necessary for template specialization of
   /// ACE_Hash_Map_Manager to work.
-  int equal (EXT_ID const &id1, EXT_ID const &id2);
-  u_long hash (EXT_ID const &ext_id);
+  int equal (const EXT_ID &id1, const EXT_ID &id2);
+  u_long hash (const EXT_ID &ext_id);
 };
 
 /**
@@ -1205,8 +1193,7 @@ public:
   /// STL-style traits/typedefs
   using container_type = typename ACE_Hash_Map_Const_Iterator_Ex<EXT_ID, INT_ID, ACE_Hash<EXT_ID>, ACE_Equal_To<EXT_ID>, ACE_LOCK>::container_type;
 
-  /// @name std::iterator_traits typedefs
-  /// @{
+  /// std::iterator_traits typedefs
   using iterator_category = typename ACE_Hash_Map_Const_Iterator_Ex<EXT_ID, INT_ID, ACE_Hash<EXT_ID>, ACE_Equal_To<EXT_ID>, ACE_LOCK>::iterator_category;
 
   using value_type = typename ACE_Hash_Map_Const_Iterator_Ex<EXT_ID, INT_ID, ACE_Hash<EXT_ID>, ACE_Equal_To<EXT_ID>, ACE_LOCK>::value_type;
@@ -1242,8 +1229,7 @@ public:
   /// STL-style traits/typedefs
   using container_type = typename ACE_Hash_Map_Reverse_Iterator_Ex<EXT_ID, INT_ID, ACE_Hash<EXT_ID>, ACE_Equal_To<EXT_ID>, ACE_LOCK>::container_type;
 
-  /// @name std::iterator_traits typedefs
-  /// @{
+  /// std::iterator_traits typedefs
   using iterator_category = typename ACE_Hash_Map_Reverse_Iterator_Ex<EXT_ID, INT_ID, ACE_Hash<EXT_ID>, ACE_Equal_To<EXT_ID>, ACE_LOCK>::iterator_category;
 
   using value_type = typename ACE_Hash_Map_Reverse_Iterator_Ex<EXT_ID, INT_ID, ACE_Hash<EXT_ID>, ACE_Equal_To<EXT_ID>, ACE_LOCK>::value_type;
