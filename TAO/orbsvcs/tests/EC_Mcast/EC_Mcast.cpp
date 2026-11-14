@@ -746,13 +746,6 @@ ECM_Consumer::open (char const*,
                     RtecEventChannelAdmin::EventChannel_ptr ec,
                     unsigned int *seed)
 {
-  // The worst case execution time is far less than 2
-  // milliseconds, but that is a safe estimate....
-  ACE_Time_Value tv (0, 2000);
-  TimeBase::TimeT time;
-  ORBSVCS_Time::Time_Value_to_TimeT (time, tv);
-
-  // = Connect as a consumer.
   this->consumer_admin_ = ec->for_consumers ();
 
   this->connect (seed);
