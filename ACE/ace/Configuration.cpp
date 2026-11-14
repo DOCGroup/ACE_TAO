@@ -207,7 +207,7 @@ ACE_Configuration::operator== (ACE_Configuration const & rhs) const
       // find that section in the rhs object
       if (nonconst_rhs.open_section (rhsRoot,
                                      sectionName.c_str (),
-                                     0,
+                                     false,
                                      rhsSection) != 0)
         {
           // If the rhs object does not contain the section then we are
@@ -216,7 +216,7 @@ ACE_Configuration::operator== (ACE_Configuration const & rhs) const
         }
       else if (nonconst_this->open_section (this->root_,
                                             sectionName.c_str (),
-                                            0,
+                                            false,
                                             thisSection) != 0)
         {
           // if there is some error opening the section in this object
@@ -389,7 +389,7 @@ ACE_Configuration::operator== (ACE_Configuration const & rhs) const
       // find the section in this
       if (nonconst_this->open_section (this->root_,
                                        sectionName.c_str (),
-                                       0,
+                                       false,
                                        thisSection) != 0)
         {
           // if there is some error opening the section in this object
@@ -397,7 +397,7 @@ ACE_Configuration::operator== (ACE_Configuration const & rhs) const
         }
       else if (nonconst_rhs.open_section (rhsRoot,
                                           sectionName.c_str (),
-                                          0,
+                                          false,
                                           rhsSection) != 0)
         {
           // If the rhs object does not contain the section then we
@@ -539,10 +539,8 @@ ACE_Configuration_Win32Registry::remove_section (ACE_Configuration_Section_Key c
   if (recursive)
     {
       ACE_Configuration_Section_Key section;
-      if (open_section (key, sub_section, 0, section))
-        {
-          return -1;
-        }
+      if (open_section (key, sub_section, false, section))
+        return -1;
 
       HKEY sub_key;
       if (load_key (section, sub_key))
@@ -1651,10 +1649,8 @@ ACE_Configuration_Heap::remove_section (ACE_Configuration_Section_Key const & ke
   if (recursive)
     {
       ACE_Configuration_Section_Key recursive_section;
-      if (open_section (key, sub_section, 0, recursive_section))
-        {
-          return -1;
-        }
+      if (open_section (key, sub_section, false, recursive_section))
+        return -1;
 
       int index = 0;
       ACE_TString name;
