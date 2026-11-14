@@ -3,6 +3,7 @@
  *  @brief tests fixed size arrays
  *  @author   Aniruddha Gokhale
  */
+//=============================================================================
 
 #include "helper.h"
 #include <cstring>

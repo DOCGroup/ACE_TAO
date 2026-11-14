@@ -367,7 +367,6 @@ run_main (int argc, ACE_TCHAR *argv[])
     filename.set (fn);
   }
 
-
   ACE_FILE_Connector connector;
   ACE_FILE_IO file;
 

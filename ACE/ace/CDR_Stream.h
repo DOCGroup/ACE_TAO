@@ -574,7 +574,8 @@ private:
                                 size_t align,
                                 ACE_CDR::ULong length);
 
-  ACE_CDR::Boolean write_wchar_array_i (ACE_CDR::WChar const * x, ACE_CDR::ULong length);
+  ACE_CDR::Boolean write_wchar_array_i (const ACE_CDR::WChar* x,
+                                        ACE_CDR::ULong length);
 
   /**
    * Grow the CDR stream. When it returns @a buf contains a pointer to
@@ -655,6 +656,8 @@ protected:
    */
   static size_t wchar_maxbytes_;
 };
+
+// ****************************************************************
 
 /**
  * @class ACE_InputCDR

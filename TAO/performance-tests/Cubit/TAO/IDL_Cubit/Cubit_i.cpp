@@ -3,6 +3,7 @@
  *  @author Andy Gokhale
  *  @author Sumedh Mungee and Sergio Flores-Gaitan
  */
+//=============================================================================
 
 #include "Cubit_Client.h"
 #include "Cubit_i.h"
@@ -106,7 +107,9 @@ Cubit_Factory_i::Cubit_Factory_i (CORBA::ORB_ptr orb)
 {
 }
 
-Cubit_Factory_i::~Cubit_Factory_i () = default;
+Cubit_Factory_i::~Cubit_Factory_i ()
+{
+}
 
 Cubit_ptr
 Cubit_Factory_i::make_cubit ()
@@ -125,7 +128,9 @@ Cubit_i::Cubit_i (CORBA::ORB_ptr orb)
 {
 }
 
-Cubit_i::~Cubit_i () = default;
+Cubit_i::~Cubit_i ()
+{
+}
 
 PortableServer::POA_ptr
 Cubit_i::_default_POA ()

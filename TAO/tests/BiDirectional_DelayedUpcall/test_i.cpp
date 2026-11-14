@@ -28,6 +28,8 @@ Callback_i::callback_method ()
   }
 }
 
+// ****************************************************************
+
 int
 Simple_Server_i::handle_timeout (ACE_Time_Value const &,
                                  void const *)

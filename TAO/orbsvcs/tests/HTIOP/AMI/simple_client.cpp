@@ -4,6 +4,7 @@
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
+//=============================================================================
 
 #include "../test_config.h"
 
@@ -14,7 +15,7 @@
 #include "ami_testC.h"
 #include "ami_testS.h"
 
-ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
+const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
 int niterations = 5;
 int shutdown_flag = 0;
 int debug = 0;
@@ -58,11 +59,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class Handler : public POA_A::AMI_AMI_TestHandler
 {
 public:
-  /// Constructor.
   Handler () {};
 
-  /// Destructor.
-    ~Handler () override {};
+    ~Handler () {};
 
   void foo (CORBA::Long ami_return_val,
             CORBA::Long out_l) override
@@ -97,7 +96,7 @@ public:
         }
     };
 
-  void get_yadda (CORBA::Long result) override
+  void get_yadda (CORBA::Long result)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Callback method <get_yadda> called: result <%d>\n",

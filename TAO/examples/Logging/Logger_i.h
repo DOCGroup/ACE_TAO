@@ -4,6 +4,7 @@
  *  @author Sergio Flores-Gaitan <sergio@cs.wustl.edu>
  *  @author and Matthew Braun <mjb2@cec.wustl.edu>
  */
+//=============================================================================
 
 #ifndef TAO_ORBSVCS_LOGGER_I_H
 #define TAO_ORBSVCS_LOGGER_I_H
@@ -27,6 +28,10 @@ public:
   Logger_i (Logger_i&&) = delete;
   Logger_i& operator= (Logger_i const&) = delete;
   Logger_i& operator= (Logger_i&&) = delete;
+
+  explicit Logger_i (char const *name);
+
+  ~Logger_i () override = default;
 
   /// Writes the <log_rec> to the standard output.
   void log (const Logger::Log_Record &log_rec) override;
@@ -82,6 +87,10 @@ public:
   Logger_Factory_i (Logger_Factory_i&&) = delete;
   Logger_Factory_i& operator= (Logger_Factory_i const&) = delete;
   Logger_Factory_i& operator= (Logger_Factory_i&&) = delete;
+
+  Logger_Factory_i () = default;
+
+  ~Logger_Factory_i () override = default;
 
   /**
    * This function returns a logger with name @a name. If @a name is

@@ -7,6 +7,7 @@
  *
  *  @author John Aughey (jha@aughey.com)
  */
+//=============================================================================
 
 #include "test_config.h"
 #include <cstring>

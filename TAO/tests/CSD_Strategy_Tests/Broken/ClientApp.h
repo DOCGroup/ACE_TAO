@@ -23,6 +23,11 @@ class ClientApp : public TestAppBase
   protected:
     int run_i(int argc, ACE_TCHAR* argv[]) override;
 
+    ClientApp (ClientApp const &) = delete;
+    ClientApp (ClientApp &&) = delete;
+    ClientApp & operator= (ClientApp const &) = delete;
+    ClientApp & operator= (ClientApp &&) = delete;
+
   private:
     /// These are all called, in order, by the run_i() method.
     int init(int argc, ACE_TCHAR* argv[]);
@@ -43,7 +48,8 @@ class ClientApp : public TestAppBase
     void usage_statement();
     int arg_dependency_checks();
 
-    PortableServer::POA_ptr create_poa(CORBA::ORB_ptr orb, char const *poa_name);
+    PortableServer::POA_ptr create_poa(CORBA::ORB_ptr orb,
+                                       const char* poa_name);
 
     using ServantListType = ServantList<Callback_i>;
 

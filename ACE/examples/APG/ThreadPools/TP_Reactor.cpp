@@ -39,7 +39,6 @@ static size_t cli_req_no = 5;
 // Delay before a thread sending the next request (in msec.)
 static int req_delay = 50;
 
-
 using ACCEPTOR = ACE_Strategy_Acceptor<Request_Handler, ACE_SOCK_ACCEPTOR>;
 
 Request_Handler::Request_Handler (ACE_Thread_Manager *thr_mgr)

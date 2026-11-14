@@ -6,6 +6,7 @@
  *
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef MAGAZINE_H
 #define MAGAZINE_H

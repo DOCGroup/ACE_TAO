@@ -3,6 +3,7 @@
  *   @brief Tests fixed size array
  *  @author   Aniruddha Gokhale
  */
+//=============================================================================
 
 #ifndef PARAM_TEST_FIXED_ARRAY_H
 #define PARAM_TEST_FIXED_ARRAY_H

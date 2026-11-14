@@ -3,6 +3,7 @@
  *  @brief tests unbounded struct sequences
  *  @author   Aniruddha Gokhale
  */
+//=============================================================================
 
 #include "helper.h"
 #include <cstring>
@@ -209,6 +210,7 @@ Test_Struct_Sequence::print_sequence (const Param_Test::StructSeq &s)
     }
 }
 
+// ************************************************************************
 //               Test_Unbounded_Struct_Sequence
 
 Test_Unbounded_Struct_Sequence::Test_Unbounded_Struct_Sequence ()

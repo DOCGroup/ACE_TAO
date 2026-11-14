@@ -5,6 +5,7 @@
  *  @author Reading
  *  @author MA.Modified for TAO by Mike Moran <mm4@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef _ICP_H
 #define _ICP_H

@@ -434,7 +434,7 @@ protected:
   /// Process the internal results queue
   int process_result_queue ();
 
-  /// This class takes care of doing @c accept when we use
+  /// This class takes care of doing <accept> when we use
   /// AIO_CONTROL_BLOCKS strategy.
   ACE_AIOCB_Notify_Pipe_Manager *aiocb_notify_pipe_manager_ {};
 

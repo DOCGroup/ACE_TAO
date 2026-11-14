@@ -8,7 +8,6 @@
 #include "ace/OS_NS_string.h"
 #include "test_config.h"
 
-
 /*
  * Ultra-basic test of stack trace.
  *

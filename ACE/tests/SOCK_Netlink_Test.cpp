@@ -7,6 +7,7 @@
  *  @author Robert Iakobashvili
  *  @author coroberti@gmail.com
  */
+//=============================================================================
 
 #include "test_config.h"
 
@@ -25,7 +26,6 @@
 #include <memory>
 
 #include <linux/rtnetlink.h>
-
 
 /**
  * NETLINK SOCKET INTERFACE is a socket API communication

@@ -89,7 +89,7 @@ Thread_Task::perform_task ()
   return 0;
 }
 
-char const *
+const char*
 Thread_Task::job ()
 {
   return job_name_.in ();

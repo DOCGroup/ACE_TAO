@@ -178,7 +178,8 @@ int TAO::Object_Group_Creator::create_detector_for_replica (
   return result;
 }
 
-CORBA::Object_ptr TAO::Object_Group_Creator::create_infrastructure_managed_group (char const *type_id)
+CORBA::Object_ptr TAO::Object_Group_Creator::create_infrastructure_managed_group (
+    const char * type_id)
 {
   CORBA::Object_var group = CORBA::Object::_nil ();
 

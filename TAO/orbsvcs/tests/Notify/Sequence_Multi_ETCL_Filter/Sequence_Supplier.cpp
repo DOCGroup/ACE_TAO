@@ -73,7 +73,6 @@ public:
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 
-
 int
 Supplier_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
@@ -180,6 +179,7 @@ create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
   supplier_1->connect (admin);
 }
 
+// ******************************************************************
 // Main Section
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])

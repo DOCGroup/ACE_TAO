@@ -116,7 +116,8 @@ namespace FTRTEC
     replication_strategy->check_validity();
   }
 
-  void Replication_Service::replicate_request(FtRtecEventChannelAdmin::Operation const& update,
+  void Replication_Service::replicate_request(
+    FtRtecEventChannelAdmin::Operation const& update,
     RollbackOperation rollback)
   {
     TAO_OutputCDR cdr;

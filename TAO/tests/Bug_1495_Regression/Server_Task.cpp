@@ -12,6 +12,7 @@
 
 #include "ace/Manual_Event.h"
 
+#include <memory>
 
 Server_Task::Server_Task (ACE_TCHAR const *output,
                           CORBA::ORB_ptr sorb,

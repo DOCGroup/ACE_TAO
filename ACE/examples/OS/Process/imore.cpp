@@ -12,6 +12,7 @@
  *
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_errno.h"
@@ -24,7 +25,6 @@
 #include "ace/Log_Msg.h"
 #include "ace/Process.h"
 #include "ace/Signal.h"
-
 
 #if defined (ACE_WIN32)
 static ACE_TCHAR const *executable = ACE_TEXT("MORE.COM");

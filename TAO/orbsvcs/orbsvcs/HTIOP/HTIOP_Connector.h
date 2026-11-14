@@ -3,6 +3,7 @@
  *  @brief HTIOP specific connector processing
  *  @author Priyanka Gontla <gontla_p@ociweb.com>
  */
+//=============================================================================
 
 #ifndef HTIOP_CONNECTOR_H
 #define HTIOP_CONNECTOR_H
@@ -55,14 +56,15 @@ namespace TAO
 
       using CONNECT_CREATION_STRATEGY = TAO_Connect_Creation_Strategy<Connection_Handler>;
 
-      /// @name Initialization and termination
-      /// @{
-      Connector (ACE::HTBP::Environment *ht_env);
-      ~Connector () override;
+      /// Initialization and termination methods.
+      /// {@
+      explicit Connector (ACE::HTBP::Environment *ht_env);
       Connector (Connector const&) = delete;
       Connector (Connector&&) = delete;
       Connector& operator= (Connector const&) = delete;
       Connector& operator= (Connector&&) = delete;
+
+      ~Connector () override;
 
       /// @}
 

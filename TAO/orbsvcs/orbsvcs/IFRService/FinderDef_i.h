@@ -1,8 +1,12 @@
+// -*- C++ -*-
+
+//=============================================================================
 /**
  *  @file FinderDef_i.h
  *  @brief FinderDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef TAO_FINDERDEF_I_H
 #define TAO_FINDERDEF_I_H

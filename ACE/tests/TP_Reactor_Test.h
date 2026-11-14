@@ -4,6 +4,7 @@
  *  @author Alexander Libman <alibman@ihug.com.au>
  *  @author <alexl@rumblgroup.com>
  */
+//=============================================================================
 
 #ifndef ACE_TESTS_TP_REACTOR_TEST_H
 #define ACE_TESTS_TP_REACTOR_TEST_H
@@ -20,6 +21,7 @@
 const  size_t MAX_SENDERS = 1000;
 const  size_t MAX_RECEIVERS = 1000;
 
+// *************************************************************
 //   Receiver and Acceptor
 // forward declaration
 class Acceptor;
@@ -93,6 +95,7 @@ private:
   void on_delete_receiver (Receiver & rcvr);
 };
 
+// *******************************************
 //   Sender
 
 class Connector;

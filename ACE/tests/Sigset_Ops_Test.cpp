@@ -7,6 +7,7 @@
  *
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include "ace/OS_NS_signal.h"

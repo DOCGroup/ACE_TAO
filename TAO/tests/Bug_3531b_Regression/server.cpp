@@ -64,7 +64,6 @@ public:
   virtual int execute (Worker *) = 0;
 };
 
-
 //////////////////////////////////////////////////////////////////////
 // NOTE: Do *NOT* put the same msg into the msg queue more than once.
 // This will confuse the msg queue and result it in dropping messages

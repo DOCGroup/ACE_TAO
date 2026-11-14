@@ -4,9 +4,8 @@
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
 
-
-#ifndef RECONNECTNG_SUPPLIER_H
-#define RECONNECTNG_SUPPLIER_H
+#ifndef RECONNECTING_SUPPLIER_H
+#define RECONNECTING_SUPPLIER_H
 
 #include "orbsvcs/CosNotifyChannelAdminC.h"
 #include "orbsvcs/CosNamingC.h"
@@ -168,5 +167,4 @@ class Supplier_Main
   bool reconnecting_ {};
 };
 
-
-#endif /* RECONNECTNG_SUPPLIER_H */
+#endif /* RECONNECTING_SUPPLIER_H */

@@ -2,6 +2,7 @@
  *  @file Dump_T.h
  *  @author Doug Schmidt
  */
+//=============================================================================
 
 #ifndef ACE_DUMP_T_H
 #define ACE_DUMP_T_H

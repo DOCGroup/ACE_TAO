@@ -1007,7 +1007,6 @@ ACE_WIN32_Asynch_Write_Stream::writev (ACE_Message_Block &message_block,
                         -1);
     }
 
-
   ACE_WIN32_Asynch_Write_Stream_Result *result {};
   ACE_NEW_RETURN (result,
                   ACE_WIN32_Asynch_Write_Stream_Result (this->handler_proxy_,
@@ -1313,7 +1312,6 @@ ACE_WIN32_Asynch_Read_File::read (ACE_Message_Block &message_block,
           ACE_TEXT ("Attempt to read 0 bytes or no space in the message block\n")),
          -1);
     }
-
 
   ACE_WIN32_Asynch_Read_File_Result *result {};
   ACE_NEW_RETURN (result,
@@ -3699,6 +3697,8 @@ ACE_WIN32_Asynch_Write_Dgram_Result::complete (size_t bytes_transferred,
 }
 
 ACE_WIN32_Asynch_Write_Dgram_Result::~ACE_WIN32_Asynch_Write_Dgram_Result () = default;
+
+//***********************************************
 
 ACE_WIN32_Asynch_Write_Dgram::~ACE_WIN32_Asynch_Write_Dgram () = default;
 

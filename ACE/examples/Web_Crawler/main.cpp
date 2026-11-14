@@ -6,6 +6,7 @@
  *
  *  @author Doug Schmidt <d.schmidt@vanderbilt.edu>
  */
+//=============================================================================
 
 #include "ace/OS_main.h"
 #include "ace/Signal.h"

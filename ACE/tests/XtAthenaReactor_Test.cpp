@@ -14,6 +14,7 @@
  *
  *  @author Kirill Rybaltchenko <Kirill.Rybaltchenko@cern.ch>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include "ace/XtReactor/XtReactor.h"

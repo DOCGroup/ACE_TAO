@@ -1,7 +1,11 @@
+// -*- C++ -*-
+
+//=============================================================================
 /**
  *  @file Scheduler_Factory.h
  *  @author  Chris Gill <cdgill@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef ACE_SCHEDULER_FACTORY_H
 #define ACE_SCHEDULER_FACTORY_H
@@ -67,7 +71,6 @@ public:
     RtecScheduler::RT_Info_Enabled_Type_t enabled;
   };
 
-  /// Plain Old Data representation of dependencies between RT_Infos.
   struct POD_Dependency_Info
   {
     RtecScheduler::Dependency_Type_t dependency_type;

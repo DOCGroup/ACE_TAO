@@ -3,6 +3,7 @@
  *  @brief Simple test of NDDS_Timer. Copied from NDDS_Timer_Test.
  *  @author Marcel Smit <msmit@remedy.nl>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include "ace/Log_Msg.h"

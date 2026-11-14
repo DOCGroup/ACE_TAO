@@ -3,6 +3,7 @@
  *  @brief This class implements the Time_Date IDL interface.
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu> and Michael Kircher.
  */
+//=============================================================================
 
 #ifndef TIME_DATE_I_H
 #define TIME_DATE_I_H

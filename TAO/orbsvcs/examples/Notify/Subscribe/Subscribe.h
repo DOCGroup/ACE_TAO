@@ -115,7 +115,8 @@ class Subscribe_StructuredPushConsumer
   : public POA_CosNotifyComm::StructuredPushConsumer
 {
 public:
-  Subscribe_StructuredPushConsumer (Subscribe* subscribe);
+  explicit Subscribe_StructuredPushConsumer (Subscribe *subscribe);
+  ~Subscribe_StructuredPushConsumer () override = default;
   Subscribe_StructuredPushConsumer (Subscribe_StructuredPushConsumer const &) = delete;
   Subscribe_StructuredPushConsumer &operator= (Subscribe_StructuredPushConsumer const &) = delete;
   Subscribe_StructuredPushConsumer (Subscribe_StructuredPushConsumer &&) = delete;
@@ -165,7 +166,8 @@ class Subscribe_StructuredPushSupplier
   : public POA_CosNotifyComm::StructuredPushSupplier
 {
 public:
-  Subscribe_StructuredPushSupplier ();
+  Subscribe_StructuredPushSupplier () = default;
+  ~Subscribe_StructuredPushSupplier () override = default;
   Subscribe_StructuredPushSupplier (Subscribe_StructuredPushSupplier const &) = delete;
   Subscribe_StructuredPushSupplier &operator= (Subscribe_StructuredPushSupplier const &) = delete;
   Subscribe_StructuredPushSupplier (Subscribe_StructuredPushSupplier &&) = delete;

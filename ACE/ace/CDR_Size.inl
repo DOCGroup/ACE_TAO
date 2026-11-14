@@ -305,6 +305,8 @@ ACE_SizeCDR::write_longdouble_array (ACE_CDR::LongDouble const * x, ACE_CDR::ULo
                             length);
 }
 
+// ****************************************************************
+
 ACE_INLINE ACE_CDR::Boolean
 operator<< (ACE_SizeCDR &ss, ACE_CDR::Char x)
 {

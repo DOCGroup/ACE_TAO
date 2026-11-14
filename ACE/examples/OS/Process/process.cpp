@@ -6,6 +6,7 @@
  *
  *  @author Tim Harrison <harrison@cs.wustl.edu>.
  */
+//=============================================================================
 
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_fcntl.h"
@@ -20,7 +21,6 @@
 #include "ace/SString.h"
 #include "ace/Truncate.h"
 #include "ace/Tokenizer_T.h"
-
 
 #if defined (ACE_WIN32)
 #define EXEC_NAME ACE_TEXT ("MORE.COM")

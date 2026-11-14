@@ -79,7 +79,7 @@ HTTP_Hdr_Node HTTP_HCodes::A ("<A", "<A %s>");
 HTTP_Hdr_Node HTTP_HCodes::SCRIPT ("<SCRIPT", "<SCRIPT %s>");
 HTTP_Hdr_Node HTTP_HCodes::APPLET ("<APPLET", "<APPLET %s>");
 
-int const &HTTP_HCodes::NUM_HEADER_STRINGS
+const int &HTTP_HCodes::NUM_HEADER_STRINGS
   = HTTP_Header_Nodes_Singleton::instance ()->num_header_strings_;
 
 HTTP_Header_Nodes::HTTP_Header_Nodes ()

@@ -5,14 +5,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "tao/TAO_Singleton_Manager.h"
 
-
-DllORB::DllORB ()
- : failPrePostInit_ (3),
-   mp_barrier_ (0),
-   mv_orb_ (),
-   mv_rootPOA_ ()
-{
-}
+DllORB::DllORB () = default;
 
 DllORB::~DllORB ()
 {

@@ -44,10 +44,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
-int dead_member_rr_test (CORBA::ORB_ptr orb,
-                         const ACE_TCHAR* group_ior,
-                         Test::Simple_ptr direct_simple)
+static int dead_member_rr_test (CORBA::ORB_ptr orb,
+                                Client_Options const &options,
+                                Test::Simple_ptr direct_simple)
 {
   int status {};
 
@@ -119,10 +118,9 @@ int dead_member_rr_test (CORBA::ORB_ptr orb,
   return status;
 }
 
-
-int hang_member_rr_test (CORBA::ORB_ptr orb,
-                         const ACE_TCHAR* group_ior,
-                         Test::Simple_ptr /*direct_simple*/)
+static int hang_member_rr_test (CORBA::ORB_ptr orb,
+                                Client_Options const &options,
+                                Test::Simple_ptr /*direct_simple*/)
 {
   int status {};
 
@@ -209,10 +207,9 @@ int hang_member_rr_test (CORBA::ORB_ptr orb,
   return status;
 }
 
-
-int dead_member_rand_test (CORBA::ORB_ptr orb,
-                           const ACE_TCHAR* group_ior,
-                           Test::Simple_ptr /*direct_simple*/)
+static int dead_member_rand_test (CORBA::ORB_ptr orb,
+                                 Client_Options const &options,
+                                 Test::Simple_ptr /*direct_simple*/)
 {
   int status {};
 
@@ -288,10 +285,9 @@ int dead_member_rand_test (CORBA::ORB_ptr orb,
   return status;
 }
 
-
-int hang_member_rand_test (CORBA::ORB_ptr orb,
-                           const ACE_TCHAR* group_ior,
-                           Test::Simple_ptr /*direct_simple*/)
+static int hang_member_rand_test (CORBA::ORB_ptr orb,
+                                 Client_Options const &options,
+                                 Test::Simple_ptr /*direct_simple*/)
 {
   int status {};
 

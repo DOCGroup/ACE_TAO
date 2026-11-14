@@ -16,6 +16,7 @@
  *  @author David L. Levine <levine@cs.wustl.edu>
  *  @author and Douglas C. Schmidt <schmidt@vanderbilt.edu>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include <cstring>
@@ -35,8 +36,7 @@
 #include "ace/OS_NS_unistd.h"
 #include <memory>
 
-
-ACE_TCHAR const usage[] = ACE_TEXT ("usage: Message_Queue_Test <number of messages>\n");
+const ACE_TCHAR usage[] = ACE_TEXT ("usage: Message_Queue_Test <number of messages>\n");
 
 using QUEUE = ACE_Message_Queue<ACE_NULL_SYNCH>;
 using ITERATOR = ACE_Message_Queue_Iterator<ACE_NULL_SYNCH>;

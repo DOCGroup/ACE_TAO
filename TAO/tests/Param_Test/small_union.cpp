@@ -3,6 +3,7 @@
  *  @brief tests Small_Unions
  *  @author   Aniruddha Gokhale
  */
+//=============================================================================
 
 #include "helper.h"
 #include "small_union.h"

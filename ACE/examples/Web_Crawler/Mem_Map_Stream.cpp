@@ -71,8 +71,7 @@ Mem_Map_Stream::recv (size_t &len)
     return nullptr;
   }
 
-
-  char const *s = this->recv_pos_;
+  const char *s = this->recv_pos_;
   ACE_OFF_T olen = static_cast <ACE_OFF_T> (len);
   this->seek (olen, SEEK_CUR);
   len = this->get_pos_ - s;

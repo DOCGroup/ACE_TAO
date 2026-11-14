@@ -18,7 +18,7 @@
 #include "ace/Reactor.h"
 #include <memory>
 
-
+//***************************************************************//
 extern "C" void handler (int)
 {
   ACE_Service_Config::reconfig_occurred (1);

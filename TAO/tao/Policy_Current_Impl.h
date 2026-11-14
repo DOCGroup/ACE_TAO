@@ -3,6 +3,7 @@
  * @brief An implementation for the CORBA::PolicyManager interface.
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
+//=============================================================================
 
 #ifndef TAO_POLICY_CURRENT_IMPL_H
 #define TAO_POLICY_CURRENT_IMPL_H

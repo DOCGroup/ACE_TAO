@@ -28,6 +28,8 @@ public:
   UDP_Client_i &operator= (UDP_Client_i const &) = delete;
   UDP_Client_i &operator= (UDP_Client_i &&) = delete;
 
+  ~UDP_Client_i () override = default;
+
 private:
   // Runs in a separate thread.
   int svc () override;

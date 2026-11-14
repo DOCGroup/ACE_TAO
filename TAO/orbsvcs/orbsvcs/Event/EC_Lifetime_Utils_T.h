@@ -32,6 +32,8 @@ void activate (T & obj_ref,
                PortableServer::ServantBase * servant,
                TAO_EC_Object_Deactivator & object_deactivator);
 
+//***************************************************************************
+
 /**
  * @class TAO_EC_Auto_Command<COMMAND>
  *
@@ -65,6 +67,8 @@ private:
   T command_;
   bool allow_command_;
 };
+
+//***************************************************************************
 
 template <class T>
 class TAO_EC_Shutdown_Command

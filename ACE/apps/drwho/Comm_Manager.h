@@ -2,6 +2,7 @@
  *  @file Comm_Manager.h
  *  @author Douglas C. Schmidt
  */
+//=============================================================================
 
 #ifndef _COMM_MANAGER_H
 #define _COMM_MANAGER_H

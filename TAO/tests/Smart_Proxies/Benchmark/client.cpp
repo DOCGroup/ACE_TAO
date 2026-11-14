@@ -3,6 +3,7 @@
  *   @brief This is the client program that tests TAO's Smart Proxy extension.
  *  @author  Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "testC.h"
 #include "Smart_Proxy_Impl.h"
@@ -44,9 +45,8 @@ class Marker
   ACE_Throughput_Stats throughput_;
 };
 
-
-int
-parse_args (int argc, ACE_TCHAR *argv[])
+static int
+parse_args (Options &options, int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("i:n:r:"));
   int c;

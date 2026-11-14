@@ -103,7 +103,6 @@ ImR_Utils::stringToEnvList(ACE_CString const& s,
       }
       ret[idx].name = entry.substr (start, pos - start).c_str();
 
-
       if ((start = entry.find (VALTAG, pos)) == ACE_CString::npos)
       {
         continue;

@@ -2,6 +2,7 @@
  *  @file Svc_Conf.h
  *  @author Doug Schmidt
  */
+//=============================================================================
 
 #ifndef ACE_SVC_CONF_H
 #define ACE_SVC_CONF_H
@@ -91,7 +92,7 @@ ace_create_service_type (ACE_TCHAR const *,
                          int,
                          void *,
                          unsigned int,
-                         ACE_Service_Object_Exterminator = nullptr);
+                         ACE_Service_Object_Exterminator = 0);
 
 ACE_END_VERSIONED_NAMESPACE_DECL
 

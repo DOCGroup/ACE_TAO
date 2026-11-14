@@ -14,7 +14,6 @@
 #include "ace/Process_Mutex.h"
 #include "ace/Malloc_T.h"
 
-
 // Strategic typedefs for memory allocation.
 
 using L_ALLOCATOR = ACE_Malloc <ACE_LOCAL_MEMORY_POOL, ACE_SYNCH_MUTEX>;

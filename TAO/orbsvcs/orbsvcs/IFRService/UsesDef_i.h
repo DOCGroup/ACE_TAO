@@ -1,8 +1,12 @@
+// -*- C++ -*-
+
+//=============================================================================
 /**
  *  @file UsesDef_i.h
  *  @brief UsesDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef TAO_USESDEF_I_H
 #define TAO_USESDEF_I_H

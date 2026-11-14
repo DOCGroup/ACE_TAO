@@ -51,10 +51,6 @@ class TAO_EventLog_i :
   public POA_DsEventLogAdmin::EventLog
 {
 public:
-  TAO_EventLog_i (TAO_EventLog_i const &) = delete;
-  TAO_EventLog_i (TAO_EventLog_i &&) = delete;
-  TAO_EventLog_i & operator= (TAO_EventLog_i const &) = delete;
-  TAO_EventLog_i & operator= (TAO_EventLog_i &&) = delete;
   TAO_EventLog_i (CORBA::ORB_ptr orb,
                   PortableServer::POA_ptr poa,
                   PortableServer::POA_ptr log_poa,

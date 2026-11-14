@@ -21,6 +21,7 @@ public:
   Receiver_i (CORBA::ORB_ptr orb,
               Test::Sender_ptr sender,
               CORBA::ULong iter);
+
   ~Receiver_i () override;
   Receiver_i (Receiver_i const &) = delete;
   Receiver_i (Receiver_i &&) = delete;

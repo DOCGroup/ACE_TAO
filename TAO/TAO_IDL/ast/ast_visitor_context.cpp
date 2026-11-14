@@ -3,6 +3,7 @@
  *   @brief Maintains the context information for visitors
  *  @author Jeff Parsons & Aniruddha Gokhale
  */
+//=============================================================================
 
 #include "ast_visitor_context.h"
 

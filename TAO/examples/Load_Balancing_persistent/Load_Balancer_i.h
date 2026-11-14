@@ -3,6 +3,7 @@
  *  @brief Defines classes that implement interfaces in Load_Balancer.idl
  *  @author Marina Spivak <marina@cs.wustl.edu> with modifications by Bala Natarajan <bala@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef LOAD_BALANCER_I_H_
 #define LOAD_BALANCER_I_H_
@@ -39,7 +40,9 @@ class Object_Group_Factory_i :
 public:
   Object_Group_Factory_i (CORBA::ORB_ptr orb,
                           PortableServer::POA_ptr poa);
-  ~Object_Group_Factory_i () override;
+
+  ~Object_Group_Factory_i () override = default;
+
   Object_Group_Factory_i (Object_Group_Factory_i const &) = delete;
   Object_Group_Factory_i (Object_Group_Factory_i &&) = delete;
   Object_Group_Factory_i &operator= (Object_Group_Factory_i const &) = delete;
@@ -163,8 +166,9 @@ class Object_Group_i
 
 {
 public:
-  Object_Group_i (char const * id,
+  Object_Group_i (char const *id,
                   PortableServer::POA_ptr poa);
+
   ~Object_Group_i () override;
   Object_Group_i (Object_Group_i const &) = delete;
   Object_Group_i (Object_Group_i &&) = delete;

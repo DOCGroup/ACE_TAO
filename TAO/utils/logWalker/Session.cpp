@@ -12,7 +12,6 @@ Session::tao_version_ = 220;
 AltAddresses
 Session::alt_addrs_;
 
-
 Session::Session ()
   : split_details_ (false)
 {

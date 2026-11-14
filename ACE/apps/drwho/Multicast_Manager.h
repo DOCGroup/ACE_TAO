@@ -2,6 +2,7 @@
  *  @file Multicast_Manager.h
  *  @author Douglas C. Schmidt
  */
+//=============================================================================
 
 #ifndef _MULTICAST_MANAGER_H
 #define _MULTICAST_MANAGER_H

@@ -6,6 +6,7 @@
  *
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "ace/Get_Opt.h"
 
@@ -43,7 +44,9 @@ extern FILE *ace_cc_yyin;
 class CC_Client
 {
 public:
-  CC_Client ();
+  /// Default constructor.
+  CC_Client () = default;
+
   ~CC_Client ();
   CC_Client (CC_Client const &) = delete;
   CC_Client (CC_Client &&) = delete;

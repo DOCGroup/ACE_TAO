@@ -8,12 +8,7 @@ class Manager
   : public virtual POA_Test::Manager
 {
 public:
-  Manager (CORBA::ORB_ptr orb);
-  Manager (Manager const &) = delete;
-  Manager (Manager &&) = delete;
-  Manager &operator= (Manager const &) = delete;
-  Manager &operator= (Manager &&) = delete;
-  // Constructor
+  explicit Manager (CORBA::ORB_ptr orb);
 
   // = The skeleton methods
   void start_workers (CORBA::Short worker_count,

@@ -12,18 +12,6 @@
 #include "tao/PI/PI.h"
 #include "tao/CSD_ThreadPool/CSD_ThreadPool.h"
 
-
-ServerApp::ServerApp()
-: synch_with_server_ (0)
-{
-}
-
-
-ServerApp::~ServerApp()
-{
-}
-
-
 int
 ServerApp::run (int argc, ACE_TCHAR* argv[])
 {

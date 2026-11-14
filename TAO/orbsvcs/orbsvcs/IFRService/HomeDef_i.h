@@ -1,8 +1,12 @@
+// -*- C++ -*-
+
+//=============================================================================
 /**
  *  @file HomeDef_i.h
  *  @brief HomeDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef TAO_HOMEDEF_I_H
 #define TAO_HOMEDEF_I_H

@@ -27,6 +27,7 @@
  *
  *  @author Marek Brudka <mbrudka@elka.pw.edu.pl>
  */
+//=============================================================================
 
 #include "test_config.h"
 

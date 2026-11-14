@@ -11,8 +11,8 @@
 class  simple_i : public virtual POA_simple
 {
 public:
-  //Constructor
-  simple_i ();
+  simple_i () = default;
+
   ~simple_i () override = default;
   simple_i (simple_i const&) = delete;
   simple_i (simple_i&&) = delete;

@@ -53,7 +53,12 @@ class Server_Request_Interceptor
     public virtual ::CORBA::LocalObject
 {
 public:
-  Server_Request_Interceptor ();
+  Server_Request_Interceptor () = default;
+
+  /// Set the references to which requests will be forwarded.
+  void forward_references (CORBA::Object_ptr obj1,
+                           CORBA::Object_ptr obj2) override;
+
   Server_Request_Interceptor (Server_Request_Interceptor const &) = delete;
   Server_Request_Interceptor (Server_Request_Interceptor &&) = delete;
   Server_Request_Interceptor & operator = (Server_Request_Interceptor const &) = delete;
@@ -91,7 +96,7 @@ public:
   //@}
 
 protected:
-  ~Server_Request_Interceptor () override;
+  ~Server_Request_Interceptor () override = default;
 
 private:
   /// The number of requests intercepted by this interceptor.

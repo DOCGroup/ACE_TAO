@@ -2,7 +2,6 @@
 #include "AppHelper.h"
 #include "TestAppExceptionC.h"
 
-
 template <typename T>
 ServantList<T>::ServantList()
 {

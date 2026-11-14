@@ -117,7 +117,7 @@ public:
 
 protected:
   /// This is called when an outstanding accept completes.
-  void handle_connect (ACE_Asynch_Connect::Result const &result) override;
+  void handle_connect (const ACE_Asynch_Connect::Result &result) override;
 
   /// This parses the address from read buffer.
   void parse_address (ACE_Asynch_Connect::Result const &result,

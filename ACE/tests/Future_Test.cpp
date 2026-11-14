@@ -56,7 +56,7 @@ class Prime_Scheduler : public ACE_Task_Base
   friend class Method_Request_name;
   friend class Method_Request_end;
 public:
-  Prime_Scheduler (ACE_TCHAR const *,
+  Prime_Scheduler (const ACE_TCHAR *,
                    Prime_Scheduler * = nullptr);
 
   //FUZZ: disable check_for_lack_ACE_OS

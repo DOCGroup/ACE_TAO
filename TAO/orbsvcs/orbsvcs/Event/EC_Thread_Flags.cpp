@@ -6,6 +6,7 @@
 #include "orbsvcs/Log_Macros.h"
 #include "ace/Sched_Params.h"
 
+#include <string>
 
 #define TETFSF(flag)  { #flag, flag }
 TAO_EC_Thread_Flags::Supported_Flag TAO_EC_Thread_Flags::supported_flags_[] = {

@@ -16,8 +16,8 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-/// The default UDP multicast port number for locating the TAO Naming
-/// Service.
+// The default UDP multicast port number for locating the TAO Naming
+// Service.
 #if !defined (TAO_DEFAULT_NAME_SERVER_REQUEST_PORT)
 #define TAO_DEFAULT_NAME_SERVER_REQUEST_PORT 10013
 #endif /* TAO_DEFAULT_NAME_SERVER_REQUEST_PORT */

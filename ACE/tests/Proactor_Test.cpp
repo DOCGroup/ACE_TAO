@@ -143,6 +143,7 @@ disable_signal (int sigmin, int sigmax)
   return 0;
 }
 
+// *************************************************************
 //  MyTask is ACE_Task resposible for :
 //  1. creation and deletion of
 //     Proactor and Proactor thread pool

@@ -3,6 +3,7 @@
  *   @brief Tests object references
  *  @author   Aniruddha Gokhale
  */
+//=============================================================================
 
 #ifndef PARAM_TEST_OBJREF_H
 #define PARAM_TEST_OBJREF_H

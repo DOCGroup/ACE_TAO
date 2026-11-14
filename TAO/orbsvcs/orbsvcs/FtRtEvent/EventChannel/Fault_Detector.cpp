@@ -18,11 +18,6 @@ Fault_Detector::ReactorTask::svc ()
   return 0;
 }
 
-
-Fault_Detector::~Fault_Detector()
-{
-}
-
 FTRT::Location const& Fault_Detector::my_location() const
 {
   return location_;

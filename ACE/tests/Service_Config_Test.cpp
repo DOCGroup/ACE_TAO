@@ -405,7 +405,7 @@ testUnloadingACELoggingStrategy (int, ACE_TCHAR *[])
   }
 }
 
-/// @brief The size of a repository is unlimited and can be exceeded
+// @brief The size of a repository is unlimited and can be exceeded
 void
 testLimits (int , ACE_TCHAR *[])
 {

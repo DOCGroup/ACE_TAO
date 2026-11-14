@@ -165,6 +165,7 @@ private:
   T *stack_;
 };
 
+//----------------------------------------
 
 /**
  * @class ACE_Fixed_Stack
@@ -398,9 +399,8 @@ public:
    * Destroy the underlying list for the stack.
    */
   ~ACE_Unbounded_Stack ();
-  /// @}
-  /// @name Classic Stack operations
-  /// @{
+
+  // = Classic Stack operations.
 
   ///Push an element onto the top of stack.
   /**

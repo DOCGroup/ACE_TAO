@@ -78,6 +78,8 @@ public:
   ArrayTest_i (ArrayTest_i &&) = delete;
   ArrayTest_i &operator= (ArrayTest_i &&) = delete;
 
+  ~ArrayTest_i () override;
+
   ::LongArray_slice * longArrayOp (
       const ::LongArray p1,
       ::LongArray p2,

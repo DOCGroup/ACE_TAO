@@ -12,11 +12,9 @@ StubFaultAnalyzer::StubFaultAnalyzer ()
 {
 }
 
-
 StubFaultAnalyzer::~StubFaultAnalyzer ()
 {
 }
-
 
 int StubFaultAnalyzer::parse_args (int argc, ACE_TCHAR * argv[])
 {

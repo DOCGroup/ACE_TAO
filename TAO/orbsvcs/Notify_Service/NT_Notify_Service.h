@@ -5,6 +5,7 @@
  *  @author Mike Vitalo <mvitalo@infoglide.com>
  *  @author David Robison <drrobison@openroadsconsulting.com>
  */
+//=============================================================================
 
 #ifndef TAO_NT_NOTIFY_SERVICE_H
 #define TAO_NT_NOTIFY_SERVICE_H

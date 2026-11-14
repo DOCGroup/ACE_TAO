@@ -755,8 +755,7 @@ public:
   virtual int alertable_handle_events (ACE_Time_Value &max_wait_time);
   /// @}
 
-  /// @name Event handling control
-  /// @{
+  // = Event handling control.
 
   /**
    * Return the status of Reactor.  If this function returns 0, the reactor is

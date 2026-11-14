@@ -7,10 +7,9 @@ static size_t leadin_len_1_5 = 15;
 static const char *size_leadin_1_6 = "GIOP message v1."; //2, ";
 static size_t leadin_len_1_6 = 19;
 
-
-char const *GIOP_Buffer::size_leadin = 0;
-size_t GIOP_Buffer::leadin_len = 0;
-size_t const GIOP_Buffer::giop_header_len = 12;
+const char *GIOP_Buffer::size_leadin = nullptr;
+size_t GIOP_Buffer::leadin_len {};
+const size_t GIOP_Buffer::giop_header_len = 12;
 
 void
 GIOP_Buffer::init_leadin (int version)

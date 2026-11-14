@@ -2,6 +2,7 @@
  *  @file param_test_i.cpp
  *  @author Aniruddha Gokhale
  */
+//=============================================================================
 
 #include "param_test_i.h"
 
@@ -17,7 +18,9 @@ Coffee_i::Coffee_i (char const *name)
 {
 }
 
-Coffee_i::~Coffee_i () = default;
+Coffee_i::~Coffee_i ()
+{
+}
 
 // get attribute
 Coffee::Desc *
@@ -38,14 +41,16 @@ Coffee_i::description (Coffee::Desc const & description
 
 // ********* class Param_Test_i ****************
 
-Param_Test_i::Param_Test_i (char const *coffee_name,
+Param_Test_i::Param_Test_i (const char *coffee_name,
                             CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb)),
     obj_ (coffee_name)
 {
 }
 
-Param_Test_i::~Param_Test_i () = default;
+Param_Test_i::~Param_Test_i ()
+{
+}
 
 // test shorts
 CORBA::Short

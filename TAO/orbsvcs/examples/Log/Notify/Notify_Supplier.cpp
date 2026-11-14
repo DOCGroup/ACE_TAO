@@ -227,15 +227,6 @@ Supplier::run (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
-Filter_StructuredPushSupplier::Filter_StructuredPushSupplier  ()
-{
-}
-
-Filter_StructuredPushSupplier::~Filter_StructuredPushSupplier ()
-{
-}
-
 void
 Filter_StructuredPushSupplier::connect (CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin)
 {

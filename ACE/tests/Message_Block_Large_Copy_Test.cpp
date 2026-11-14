@@ -3,6 +3,7 @@
  *  @brief This test program tests large Message Block duplication and cloning.
  *  @author Phillip LaBanca <labancap@ociweb.com>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include "ace/Message_Block.h"

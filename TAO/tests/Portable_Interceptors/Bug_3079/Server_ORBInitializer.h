@@ -29,7 +29,12 @@ class Server_ORBInitializer :
   public virtual ::CORBA::LocalObject
 {
 public:
-  Server_ORBInitializer ();
+  Server_ORBInitializer () = default;
+
+  void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
+
+  void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
+
   Server_ORBInitializer (Server_ORBInitializer const &) = delete;
   Server_ORBInitializer (Server_ORBInitializer &&) = delete;
   Server_ORBInitializer &operator= (Server_ORBInitializer const &) = delete;

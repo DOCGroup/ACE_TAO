@@ -242,7 +242,7 @@ public:
   /// This method acts as a notification about the CONTAINERs unbind
   /// method call
   int notify_unbind (int result,
-                     ATTRIBUTES const &attr);
+                     const ATTRIBUTES &attr);
 
   /// This method acts as a notification about the CONTAINERs trybind
   /// method call

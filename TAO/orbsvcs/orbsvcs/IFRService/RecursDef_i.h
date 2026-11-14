@@ -1,8 +1,12 @@
+// -*- C++ -*-
+
+//=============================================================================
 /**
  *  @file RecursDef_i.h
  *  @brief StructDef & UnionDef support class.
  *  @author Simon Massey <sma@prismtech.com>
  */
+//=============================================================================
 
 #ifndef TAO_RECURSDEF_I_H
 #define TAO_RECURSDEF_I_H

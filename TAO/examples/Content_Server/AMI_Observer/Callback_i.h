@@ -3,6 +3,7 @@
  *   @brief Header file for the Web_Server::Callback implementation.
  *  @author  Ossama Othman <ossama@uci.edu>
  */
+//=============================================================================
 
 #ifndef CALLBACK_I_H
 #define CALLBACK_I_H
@@ -43,6 +44,8 @@ public:
   Callback_i (Callback_i&&) = delete;
   Callback_i& operator= (Callback_i const&) = delete;
   Callback_i& operator= (Callback_i&&) = delete;
+
+  explicit Callback_i (std::atomic<int>& request_count);
 
   /// This operation returns the next <chunk> of the file starting at
   /// <offset>.  If there are no more bindings, false is returned.

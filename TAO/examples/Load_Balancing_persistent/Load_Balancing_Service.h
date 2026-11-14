@@ -3,6 +3,7 @@
  *  @brief Driver for Load Balancing service.
  *  @author Marina Spivak <marina@cs.wustl.edu> with modifications by Bala Natarajan <bala@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef LOAD_BALANCING_SERVICE_H_
 #define LOAD_BALANCING_SERVICE_H_
@@ -23,8 +24,11 @@
 class Load_Balancing_Service
 {
 public:
-  Load_Balancing_Service ();
-  ~Load_Balancing_Service ();
+  /// Default constructor.
+  Load_Balancing_Service () = default;
+
+  ~Load_Balancing_Service () = default;
+
   Load_Balancing_Service (Load_Balancing_Service const &) = delete;
   Load_Balancing_Service (Load_Balancing_Service &&) = delete;
   Load_Balancing_Service &operator= (Load_Balancing_Service const &) = delete;

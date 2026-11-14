@@ -2,6 +2,7 @@
  *  @file FIFO.h
  *  @author Doug Schmidt
  */
+//==========================================================================
 
 #ifndef ACE_FIFO_H
 #define ACE_FIFO_H

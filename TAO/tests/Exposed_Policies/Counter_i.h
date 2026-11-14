@@ -3,6 +3,7 @@
  *   @brief This class implements the Counter IDL interface.
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef COUNTER_I_H_
 #define COUNTER_I_H_

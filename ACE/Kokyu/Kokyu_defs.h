@@ -133,7 +133,8 @@ namespace Kokyu
 
     void destroy ();
   protected:
-    /// Commands are heap allocated because they can be handed to another thread.
+    // only inheritance is possible and object should be on heap,
+    // since object could be handed over to a different thread.
     virtual ~Dispatch_Command ();
 
   private:

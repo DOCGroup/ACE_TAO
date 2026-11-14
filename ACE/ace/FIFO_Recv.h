@@ -2,6 +2,7 @@
  *  @file FIFO_Recv.h
  *  @author Doug Schmidt
  */
+//==========================================================================
 
 #ifndef ACE_FIFO_RECV_H
 #define ACE_FIFO_RECV_H

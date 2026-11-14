@@ -1,8 +1,12 @@
+// -*- C++ -*-
+
+//=============================================================================
 /**
  *  @file FixedDef_i.h
  *  @brief FixedDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef TAO_FIXEDDEF_I_H
 #define TAO_FIXEDDEF_I_H

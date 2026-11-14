@@ -2,6 +2,7 @@
  *  @file Stats.h
  *  @author David L. Levine
  */
+//==========================================================================
 
 #ifndef ACE_STATS_H
 #define ACE_STATS_H

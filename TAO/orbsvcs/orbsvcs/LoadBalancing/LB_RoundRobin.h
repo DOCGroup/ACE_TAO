@@ -2,6 +2,7 @@
  *  @file LB_RoundRobin.h
  *  @author Ossama Othman <ossama@uci.edu>
  */
+//=============================================================================
 
 #ifndef LB_ROUND_ROBIN_H
 #define LB_ROUND_ROBIN_H
@@ -18,7 +19,6 @@
 
 #include "orbsvcs/CosLoadBalancingS.h"
 #include "ace/Vector_T.h"
-
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

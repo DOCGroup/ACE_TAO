@@ -40,13 +40,10 @@ class TAO_Log_Serv_Export TAO_BasicLogFactory_i :
   public TAO_LogMgr_i
 {
 public:
-  TAO_BasicLogFactory_i (TAO_BasicLogFactory_i const &) = delete;
-  TAO_BasicLogFactory_i (TAO_BasicLogFactory_i &&) = delete;
-  TAO_BasicLogFactory_i &operator= (TAO_BasicLogFactory_i const &) = delete;
-  TAO_BasicLogFactory_i &operator= (TAO_BasicLogFactory_i &&) = delete;
-  /// @name Initialization and termination
-  /// @{
+  //= Initialization and termination code.
+
   TAO_BasicLogFactory_i ();
+
   ~TAO_BasicLogFactory_i () override;
   /// @}
 

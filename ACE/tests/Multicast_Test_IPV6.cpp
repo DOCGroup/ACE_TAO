@@ -548,7 +548,6 @@ MCT_Event_Handler::~MCT_Event_Handler ()
     }
 }
 
-
 ACE_SOCK_Dgram_Mcast *
 MCT_Event_Handler::mcast ()
 {
@@ -914,8 +913,7 @@ int producer (MCT_Config &config)
     }
 #endif /* ACE_HAS_IPV6 */
 
-
-  int const iterations = config.iterations ();
+  int iterations = config.iterations ();
   // we add an extra 5 groups for noise.
   int const groups = config.groups () + 5;
   for (int i = 0; (i < iterations || iterations == 0) && !finished; ++i)

@@ -63,7 +63,6 @@ TAO::CSD::FW_Server_Request_Wrapper::~FW_Server_Request_Wrapper()
     }
 }
 
-
 // Assumes that the servant argument is not a NULL pointer.
 void
 TAO::CSD::FW_Server_Request_Wrapper::dispatch (
@@ -389,7 +388,6 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details const *& from,
                                         0,
                                         0),
                   false);
-
 
   // DATA MEMBER: const char *opname_;
   // DATA MEMBER: CORBA::ULong opname_len_;

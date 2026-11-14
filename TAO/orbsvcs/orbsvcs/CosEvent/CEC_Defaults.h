@@ -6,6 +6,7 @@
  *
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
+//=============================================================================
 
 #ifndef TAO_CEC_DEFAULTS_H
 #define TAO_CEC_DEFAULTS_H

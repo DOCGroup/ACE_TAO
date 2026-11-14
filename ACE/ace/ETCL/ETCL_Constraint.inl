@@ -16,6 +16,8 @@ ETCL_Identifier::value () const
   return this->string_.c_str ();
 }
 
+// ****************************************************************
+
 ACE_INLINE
 ETCL_Union_Value::ETCL_Union_Value (int sign,
                                     ETCL_Constraint *integer)

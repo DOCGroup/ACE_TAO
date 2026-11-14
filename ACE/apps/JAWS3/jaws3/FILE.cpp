@@ -9,7 +9,6 @@
 
 #include "jaws3/FILE.h"
 
-
 JAWS_FILE::JAWS_FILE ()
   : map_ (0)
   , can_map_ (0)

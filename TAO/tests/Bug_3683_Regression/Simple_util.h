@@ -3,6 +3,7 @@
  *  @brief The classe define the templates for the client and server.
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef TAO_UTIL_H
 #define TAO_UTIL_H
@@ -27,12 +28,9 @@ template <class Servant>
 class Server
 {
 public:
-  Server (Server const &) = delete;
-  Server (Server &&) = delete;
-  Server &operator= (Server const &) = delete;
-  Server &operator= (Server &&) = delete;
   Server ();
-  ~Server ();
+
+  ~Server () = default;
 
   /// Initialize the Server state - parsing arguments and waiting.
   /// interface_name is the name used to register the Servant.
@@ -88,11 +86,8 @@ template <class ServerInterface>
 class Client
 {
 public:
-  Client (Client const &) = delete;
-  Client (Client &&) = delete;
-  Client &operator= (Client const &) = delete;
-  Client &operator= (Client &&) = delete;
-  Client ();
+  Client () = default;
+
   ~Client ();
 
   /// Initialize the client communication endpoint with server.

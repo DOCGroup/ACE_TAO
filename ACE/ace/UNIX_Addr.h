@@ -2,6 +2,7 @@
  *  @file UNIX_Addr.h
  *  @author Doug Schmidt
  */
+//=============================================================================
 
 #ifndef ACE_UNIX_ADDR_H
 #define ACE_UNIX_ADDR_H

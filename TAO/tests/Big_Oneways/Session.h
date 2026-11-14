@@ -27,8 +27,7 @@ public:
   Session &operator= (Session const &) = delete;
   Session &operator= (Session &&) = delete;
 
-  /// Destructor
-  ~Session () override;
+  ~Session () override = default;
 
   /// Run one of the experiment threads
   int svc ();

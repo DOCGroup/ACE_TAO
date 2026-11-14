@@ -6,6 +6,7 @@
  *
  *  @author Gonzalo Diethelm and Steve Huston
  */
+//=============================================================================
 
 #ifndef NTSVC_H_
 #define NTSVC_H_

@@ -2,6 +2,7 @@
  *  @file Throughput.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef NOTIFY_Throughput_H
 #define NOTIFY_Throughput_H
@@ -55,7 +56,8 @@ class Throughput_StructuredPushConsumer
   : public TAO_Notify_Tests_StructuredPushConsumer
 {
 public:
-  Throughput_StructuredPushConsumer (Notify_Throughput *test_client);
+  explicit Throughput_StructuredPushConsumer (Notify_Throughput& test_client);
+
   Throughput_StructuredPushConsumer (Throughput_StructuredPushConsumer const&) = delete;
   Throughput_StructuredPushConsumer (Throughput_StructuredPushConsumer&&) = delete;
   Throughput_StructuredPushConsumer& operator= (Throughput_StructuredPushConsumer const&) = delete;
@@ -93,8 +95,10 @@ class Throughput_StructuredPushSupplier
     public ACE_Task_Base
 {
 public:
-  Throughput_StructuredPushSupplier (Notify_Throughput * test_client);
-  ~Throughput_StructuredPushSupplier () override;
+  explicit Throughput_StructuredPushSupplier (Notify_Throughput& test_client);
+
+  ~Throughput_StructuredPushSupplier () override = default;
+
   Throughput_StructuredPushSupplier (Throughput_StructuredPushSupplier const&) = delete;
   Throughput_StructuredPushSupplier (Throughput_StructuredPushSupplier&&) = delete;
   Throughput_StructuredPushSupplier& operator= (Throughput_StructuredPushSupplier const&) = delete;

@@ -3,6 +3,8 @@
  *  @brief Printing the results
  *  @author Aniruddha Gokhale
  */
+//=============================================================================
+
 #ifndef RESULTS_H
 #define RESULTS_H
 
@@ -28,8 +30,11 @@ public:
   /// ctor
   Results ();
 
-  /// destructor
-  ~Results ();
+  ~Results () = default;
+  Results (Results const &) = delete;
+  Results (Results &&) = delete;
+  Results &operator= (Results const &) = delete;
+  Results &operator= (Results &&) = delete;
 
   /// prints the time stats
   void print_stats ();

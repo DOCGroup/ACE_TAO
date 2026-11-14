@@ -241,6 +241,7 @@ public:
   explicit AST_Expression (UTL_ScopedName *n);
 
   explicit AST_Expression (ACE_CDR::Fixed const& f);
+
   virtual ~AST_Expression ();
 
   // Data Accessors.

@@ -2,6 +2,7 @@
  *  @file Push_Handler.h
  *  @author  Ossama Othman <ossama@uci.edu>
  */
+//=======================================================================
 
 #ifndef TAO_LB_PUSH_HANDLER_H
 #define TAO_LB_PUSH_HANDLER_H
@@ -29,10 +30,6 @@
 class TAO_LB_Push_Handler : public ACE_Event_Handler
 {
 public:
-  TAO_LB_Push_Handler (TAO_LB_Push_Handler const &) = delete;
-  TAO_LB_Push_Handler (TAO_LB_Push_Handler &&) = delete;
-  TAO_LB_Push_Handler & operator= (TAO_LB_Push_Handler const &) = delete;
-  TAO_LB_Push_Handler & operator= (TAO_LB_Push_Handler &&) = delete;
   TAO_LB_Push_Handler (CosLoadBalancing::LoadMonitor_ptr monitor,
                        PortableGroup::Location const & location,
                        CosLoadBalancing::LoadManager_ptr manager);

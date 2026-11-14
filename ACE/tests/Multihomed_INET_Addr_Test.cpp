@@ -7,6 +7,7 @@
  *
  *  @author Edward Mulholland (emulholl@atl.lmco.com)
  */
+//=============================================================================
 
 #include "test_config.h"
 #include <cstring>

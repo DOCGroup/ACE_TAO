@@ -2,6 +2,7 @@
  *  @file Hash_Table.h
  *  @author Douglas C. Schmidt
  */
+//=============================================================================
 
 #ifndef _HASH_TABLE_H
 #define _HASH_TABLE_H

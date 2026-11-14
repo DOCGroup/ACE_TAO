@@ -6,6 +6,7 @@
  *
  *  @author Doug Schmidt
  */
+//=============================================================================
 
 #ifndef ACE_GATEWAY
 #define ACE_GATEWAY

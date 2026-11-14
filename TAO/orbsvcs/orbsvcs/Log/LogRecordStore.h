@@ -31,10 +31,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Log_Serv_Export TAO_LogRecordStore
 {
 public:
-  TAO_LogRecordStore (TAO_LogRecordStore const &) = delete;
-  TAO_LogRecordStore (TAO_LogRecordStore &&) = delete;
-  TAO_LogRecordStore &operator= (TAO_LogRecordStore const &) = delete;
-  TAO_LogRecordStore &operator= (TAO_LogRecordStore &&) = delete;
   virtual ~TAO_LogRecordStore ();
 
   /// Initialization.
@@ -43,8 +39,8 @@ public:
   /// Close the record store.
   virtual int close () = 0;
 
-  /// @name Log parameters
-  /// @{
+  // = Log Parameters
+
   /// Gets the administrative state of the log
   virtual DsLogAdmin::AdministrativeState
     get_administrative_state () const = 0;
@@ -117,8 +113,8 @@ public:
     set_week_mask (DsLogAdmin::WeekMask const &masks) = 0;
   /// @}
 
-  /// @name LogRecordStore status methods
-  /// @{
+  // = LogRecordStore status methods
+
   /// Gets the current size of the log data.
   virtual CORBA::ULongLong
     get_current_size () = 0;
@@ -128,8 +124,8 @@ public:
     get_n_records () = 0;
   /// @}
 
-  /// @name LogRecordStore gauge
-  /// @{
+  // = LogRecordStore gauge
+
   /// Gets the current value of the "gauge" that measures the total
   /// size of the records written to the log.
   virtual CORBA::ULongLong
@@ -140,8 +136,8 @@ public:
     reset_gauge() = 0;
   /// @}
 
-  /// @name Record logging, retrieval, update and removal methods
-  /// @{
+  // = Record logging, retrieval, update and removal methods.
+
   /// Insert rec into storage.
   /// Returns 0 on success -1 on failure and 1 if the log is full.
   virtual int
@@ -203,6 +199,12 @@ public:
 
 protected:
   TAO_LogRecordStore ();
+
+private:
+  TAO_LogRecordStore (TAO_LogRecordStore const &) = delete;
+  TAO_LogRecordStore (TAO_LogRecordStore &&) = delete;
+  TAO_LogRecordStore &operator= (TAO_LogRecordStore const &) = delete;
+  TAO_LogRecordStore &operator= (TAO_LogRecordStore &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

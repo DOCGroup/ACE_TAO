@@ -3,6 +3,7 @@
  *  @brief tests bounded struct sequences
  *  @author   Aniruddha Gokhale
  */
+//=============================================================================
 
 #include "helper.h"
 #include "bd_struct_seq.h"

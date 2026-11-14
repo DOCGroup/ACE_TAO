@@ -6,26 +6,13 @@
  *
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "CC_naming_service.h"
 #include "ace/OS_NS_string.h"
 #include "ace/Log_Msg.h"
 
-
-CC_naming_service::CC_naming_service (CORBA::ORB_var orb)
-  : cc_factory_key_ (0),
-    orb_ (0),
-    factory_ (0)
-{
-  this->Init(orb);
-
-  instance_ = this;
-}
-
-CC_naming_service::CC_naming_service()
-  : cc_factory_key_ (0),
-    orb_ (0),
-    factory_ (0)
+CC_naming_service::CC_naming_service (CORBA::ORB_ptr orb)
 {
 }
 

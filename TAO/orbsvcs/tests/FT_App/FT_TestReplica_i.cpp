@@ -126,7 +126,7 @@ FT_TestReplica_i::~FT_TestReplica_i ()
 //  cout << name_.c_str() << '@' << this->factory_->location() << '#' << this->factory_id_ << " Destruct" << endl;
 }
 
-void FT_TestReplica_i::suicide(char const *note)
+void FT_TestReplica_i::suicide(const char * note)
 {
   ACE_OS::fprintf (stdout, "%s@%s#%lu Simulate FAULT_CODE fault: %s\n",
                    name_.c_str(), this->factory_->location(), this->factory_id_, note);

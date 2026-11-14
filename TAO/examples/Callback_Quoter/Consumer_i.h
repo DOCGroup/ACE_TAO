@@ -3,6 +3,7 @@
  *  @brief Defines the implementation header for the Consumer interface.
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef CONSUMER_I_H
 #define CONSUMER_I_H
@@ -27,6 +28,8 @@ public:
   Consumer_i &operator= (Consumer_i const &) = delete;
   Consumer_i (Consumer_i &&) = delete;
   Consumer_i &operator= (Consumer_i &&) = delete;
+
+  ~Consumer_i () = default;
 
   /// Gets the stock information from the Notifier.
   void push (Callback_Quoter::Info const &data) override;

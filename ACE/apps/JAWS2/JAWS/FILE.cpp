@@ -2,7 +2,6 @@
 
 #include "JAWS/FILE.h"
 
-
 JAWS_FILE::JAWS_FILE ()
   : map_ (0)
 {

@@ -3,6 +3,7 @@
  * @brief Class to demo structured event filtering.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef NOTIFY_FILTER_CLIENT_H
 #define NOTIFY_FILTER_CLIENT_H
@@ -157,7 +158,7 @@ class FilterClient
 class Filter_StructuredPushConsumer : public POA_CosNotifyComm::StructuredPushConsumer
 {
 public:
-  Filter_StructuredPushConsumer (FilterClient* filter, char const *my_name);
+  Filter_StructuredPushConsumer (FilterClient* filter, const char *my_name);
 
   /// Connect the Consumer to the EventChannel.
   /// Creates a new proxy supplier and connects to it.
@@ -183,6 +184,7 @@ protected:
   CosNotifyChannelAdmin::ProxyID proxy_supplier_id_;
   /// @}
 
+  // = Methods
   virtual ~Filter_StructuredPushConsumer ();
 
   // = NotifyPublish method
@@ -207,7 +209,7 @@ protected:
 class Filter_StructuredPushSupplier : public POA_CosNotifyComm::StructuredPushSupplier
 {
 public:
-  Filter_StructuredPushSupplier (char const *my_name);
+  Filter_StructuredPushSupplier (const char* my_name);
 
   /// Connect the Supplier to the EventChannel.
   /// Creates a new proxy supplier and connects to it.
@@ -232,6 +234,7 @@ protected:
   CosNotifyChannelAdmin::ProxyID proxy_consumer_id_;
   /// @}
 
+  // = Protected Methods
   virtual ~Filter_StructuredPushSupplier ();
 
   // = NotifySubscribe

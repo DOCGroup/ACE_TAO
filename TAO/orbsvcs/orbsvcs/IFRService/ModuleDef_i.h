@@ -1,8 +1,12 @@
+// -*- C++ -*-
+
+//=============================================================================
 /**
  *  @file ModuleDef_i.h
  *  @brief ModuleDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef TAO_MODULEDEF_I_H
 #define TAO_MODULEDEF_I_H

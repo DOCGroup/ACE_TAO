@@ -36,8 +36,7 @@ namespace TAO
   public:
     IIOP_SSL_Connector ();
 
-    /// Destructor.
-    ~IIOP_SSL_Connector () override;
+    ~IIOP_SSL_Connector () override = default;
 
     int open (TAO_ORB_Core *orb_core) override;
     int close () override;

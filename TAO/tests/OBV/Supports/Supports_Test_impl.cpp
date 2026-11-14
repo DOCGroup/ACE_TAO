@@ -53,26 +53,6 @@ vt_graph_impl::print ()
     nodes_ ()[i]->print ();
 }
 
-CORBA::ValueBase *
-vt_graph_impl::_copy_value ()
-{
-  vt_graph_impl *copy {};
-  ACE_NEW_THROW_EX (copy, vt_graph_impl, CORBA::NO_MEMORY ());
-  CORBA::ValueBase_var owner (copy);
-  Node_Copy_Map copies;
-  Supports_Test::Node_List const& source_nodes = this->nodes_ ();
-  Supports_Test::Node_List nodes;
-  nodes.length (source_nodes.length ());
-  for (CORBA::ULong i {}; i < nodes.length (); ++i)
-    {
-      node_impl const * const node =
-        dynamic_cast<node_impl const *> (source_nodes[i]);
-      nodes[i] = node_impl::copy_node (node, copies);
-    }
-  copy->nodes_ (nodes);
-  return owner._retn ();
-}
-
 /* vt_graph_init_impl - factory operations */
 
 Supports_Test::vt_graph *
@@ -90,7 +70,6 @@ vt_graph_init_impl::create_for_unmarshal ()
   ACE_NEW_RETURN (ret_val, vt_graph_impl, 0);
   return ret_val;
 }
-
 
 /* test_impl */
 
@@ -172,7 +151,6 @@ test_impl::finish ()
 {
   this->orb_->shutdown (false);
 }
-
 
 /* node_impl */
 

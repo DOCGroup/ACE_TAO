@@ -2,6 +2,7 @@
  *  @file SOCK_CODgram.h
  *  @author Doug Schmidt
  */
+//=============================================================================
 
 #ifndef ACE_SOCK_CODGRAM_H
 #define ACE_SOCK_CODGRAM_H

@@ -23,8 +23,11 @@
 class Airplane_Server_i
 {
 public:
-  Airplane_Server_i ();
-  ~Airplane_Server_i ();
+  /// Default constructor
+  Airplane_Server_i () = default;
+
+  ~Airplane_Server_i () = default;
+
   Airplane_Server_i (Airplane_Server_i const &) = delete;
   Airplane_Server_i &operator= (Airplane_Server_i const &) = delete;
   Airplane_Server_i (Airplane_Server_i &&) = delete;

@@ -43,7 +43,7 @@ GroupInfoPublisherBase::successor() const
   return info_->successor;
 }
 
-GroupInfoPublisherBase::BackupList const&
+const GroupInfoPublisherBase::BackupList&
 GroupInfoPublisherBase::backups() const
 {
   return info_->backups;

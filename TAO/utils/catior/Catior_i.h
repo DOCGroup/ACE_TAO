@@ -7,6 +7,7 @@
  *  @author   Jeff Hopper <jrhopper@cts.com>   SCIOP and Tagged component modifications by:   Jason Cohen
  *  @author Lockheed Martin ATL <jcohen@atl.lmco.com>   Split into a separate library by:   Chad Elliott <elliott_c@ociweb.com>
  */
+//=============================================================================
 
 #include "catior_export.h"
 #include "ace/String_Base.h"
@@ -28,7 +29,6 @@ public:
 private:
   /// These methods used to be functions in catior.cpp
   CORBA::Boolean catiiop (char* string);
-
 
   CORBA::Boolean catior (char const* str);
 

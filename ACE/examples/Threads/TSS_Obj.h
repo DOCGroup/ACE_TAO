@@ -7,8 +7,7 @@
  *  @author Prashant Jain and Doug Schmidt
  */
 
-#include "ace/Atomic_Op.h"
-#include "ace/Synch_Traits.h"
+#include <atomic>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once

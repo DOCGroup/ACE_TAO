@@ -3,6 +3,7 @@
  *   @brief Tests sequences of wide strings
  *  @author   Jeff Parsons
  */
+//=============================================================================
 
 #ifndef PARAM_TEST_UNBOUNDED_WSTRING_SEQUENCE_H
 #define PARAM_TEST_UNBOUNDED_WSTRING_SEQUENCE_H

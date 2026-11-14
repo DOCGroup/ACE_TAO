@@ -13,7 +13,6 @@
 #include "Malloc.h"
 #include "Options.h"
 
-
 static int
 gen_size ()
 {

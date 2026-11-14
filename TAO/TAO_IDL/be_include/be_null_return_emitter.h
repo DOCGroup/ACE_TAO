@@ -6,6 +6,7 @@
  *
  *  @author Jeff Parsons
  */
+//=============================================================================
 
 #ifndef TAO_BE_NULL_RETURN_EMITTER_H
 #define TAO_BE_NULL_RETURN_EMITTER_H

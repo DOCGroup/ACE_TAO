@@ -5,10 +5,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-////////////////////////////
-// Class ACE_DynScheduler //
-////////////////////////////
-
 /// This is intended for use by the Event Channel, so it can determine the
 /// number of priority dispatch queues to create.
 ACE_INLINE ACE_DynScheduler::Preemption_Priority

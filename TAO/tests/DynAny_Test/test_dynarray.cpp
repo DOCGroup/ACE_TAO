@@ -3,6 +3,7 @@
  *  @brief Implementation of the DynArray test
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "test_dynarray.h"
 #include "da_testsC.h"

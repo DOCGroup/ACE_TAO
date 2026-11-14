@@ -3,6 +3,7 @@
  *  @brief tests unbounded wide string sequences
  *  @author   Jeff Parsons
  */
+//=============================================================================
 
 #include "helper.h"
 #include "ub_wstr_seq.h"

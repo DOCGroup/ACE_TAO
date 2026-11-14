@@ -1,8 +1,12 @@
+// -*- C++ -*-
+
+//=============================================================================
 /**
  *  @file EmitsDef_i.h
  *  @brief EmitsDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef TAO_EMITSDEF_I_H
 #define TAO_EMITSDEF_I_H

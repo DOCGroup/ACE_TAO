@@ -3,6 +3,7 @@
  *  @brief Generates valuetype factory definitions in client stubs.
  *  @author Boris Kolpackov <bosk@ipmce.ru>
  */
+//=============================================================================
 
 #ifndef _BE_VALUETYPE_VALUETYPE_INIT_CS_H_
 #define _BE_VALUETYPE_VALUETYPE_INIT_CS_H_

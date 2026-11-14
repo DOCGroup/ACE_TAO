@@ -3,6 +3,7 @@
  *  @brief Concrete visitor for the Structure class
  *  @author Aniruddha Gokhale
  */
+//=============================================================================
 
 #ifndef TAO_BE_VISITOR_STRUCTURE_H
 #define TAO_BE_VISITOR_STRUCTURE_H

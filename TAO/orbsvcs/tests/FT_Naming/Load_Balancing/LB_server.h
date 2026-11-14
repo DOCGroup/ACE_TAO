@@ -4,6 +4,8 @@
  *  @author Ossama Othman <ossama@uci.edu>
  */
 
+#ifndef FT_NAMING_LOAD_BALANCING_LB_SERVER_H
+#define FT_NAMING_LOAD_BALANCING_LB_SERVER_H
 
 #include "orbsvcs/FT_NamingManagerC.h"
 #include "orbsvcs/PortableGroupC.h"

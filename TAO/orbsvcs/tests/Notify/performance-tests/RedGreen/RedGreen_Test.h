@@ -36,7 +36,8 @@ class RedGreen_Test_StructuredPushSupplier;
 class Worker : public ACE_Task_Base
 {
 public:
-  Worker ();
+  Worker () = default;
+
   Worker (Worker const&) = delete;
   Worker (Worker&&) = delete;
   Worker& operator= (Worker const&) = delete;
@@ -165,7 +166,8 @@ class RedGreen_Test_StructuredPushConsumer
   : public POA_CosNotifyComm::StructuredPushConsumer
 {
 public:
-  RedGreen_Test_StructuredPushConsumer (RedGreen_Test* RedGreen_Test);
+  explicit RedGreen_Test_StructuredPushConsumer (RedGreen_Test& test_client);
+
   RedGreen_Test_StructuredPushConsumer (RedGreen_Test_StructuredPushConsumer const&) = delete;
   RedGreen_Test_StructuredPushConsumer (RedGreen_Test_StructuredPushConsumer&&) = delete;
   RedGreen_Test_StructuredPushConsumer& operator= (RedGreen_Test_StructuredPushConsumer const&) = delete;
@@ -208,7 +210,7 @@ protected:
   ACE_Throughput_Stats throughput_;
 
   // = Methods
-  ~RedGreen_Test_StructuredPushConsumer () override;
+  ~RedGreen_Test_StructuredPushConsumer () override = default;
 
   // = NotifyPublish method
   void offer_change (
@@ -239,7 +241,8 @@ class RedGreen_Test_StructuredPushSupplier
   : public POA_CosNotifyComm::StructuredPushSupplier
 {
 public:
-  RedGreen_Test_StructuredPushSupplier ();
+  explicit RedGreen_Test_StructuredPushSupplier (RedGreen_Test& test_client);
+
   RedGreen_Test_StructuredPushSupplier (RedGreen_Test_StructuredPushSupplier const&) = delete;
   RedGreen_Test_StructuredPushSupplier (RedGreen_Test_StructuredPushSupplier&&) = delete;
   RedGreen_Test_StructuredPushSupplier& operator= (RedGreen_Test_StructuredPushSupplier const&) = delete;
@@ -274,7 +277,7 @@ protected:
   ACE_Throughput_Stats throughput_;
 
   // = Protected Methods
-  ~RedGreen_Test_StructuredPushSupplier () override;
+  ~RedGreen_Test_StructuredPushSupplier () override = default;
 
   // = NotifyRedGreen_Test
   void subscription_change (

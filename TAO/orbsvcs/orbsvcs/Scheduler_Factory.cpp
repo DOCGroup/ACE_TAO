@@ -330,7 +330,6 @@ int ACE_Scheduler_Factory::dump_schedule
                        "(RtecScheduler::RT_Info_Enabled_Type_t) %d } /* [RT_INFO_DISABLED = 0, RT_INFO_ENABLED = 1, RT_INFO_NON_VOLATILE = 2] */\n";
     }
 
-
   // Default format for printing dependency output.
   if (dependency_format == nullptr)
     {
@@ -508,7 +507,6 @@ int ACE_Scheduler_Factory::dump_schedule
   {
     ACE_OS::fprintf (file, "%s", end_dependencies_empty);
   }
-
 
   // Print out queue configuration info.
   ACE_OS::fprintf (file, "%s", start_configs);

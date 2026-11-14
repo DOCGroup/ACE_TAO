@@ -2,11 +2,7 @@
 #include "URL_Visitor_Factory.h"
 #include "Web_Crawler.h"
 
-
-Web_Crawler::~Web_Crawler ()
-{
-  delete this->url_visitor_factory_;
-}
+Web_Crawler::~Web_Crawler () = default;
 
 Web_Crawler::Web_Crawler ()
   : url_visitor_factory_ {}

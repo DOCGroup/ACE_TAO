@@ -27,8 +27,10 @@ template <class Servant>
 class Server
 {
 public:
-  Server ();
-  ~Server ();
+  Server () = default;
+
+  ~Server () = default;
+
   Server (Server const&) = delete;
   Server (Server&&) = delete;
   Server& operator= (Server const&) = delete;
@@ -87,7 +89,8 @@ template <class InterfaceObj, class Var>
 class Client
 {
 public:
-  Client ();
+  Client () = default;
+
   ~Client ();
   Client (Client const&) = delete;
   Client (Client&&) = delete;

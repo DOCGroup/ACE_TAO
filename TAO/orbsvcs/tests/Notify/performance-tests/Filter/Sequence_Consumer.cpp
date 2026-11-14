@@ -29,7 +29,6 @@ public:
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 
-
 int
 Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
@@ -78,8 +77,7 @@ create_consumeradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
     ec->new_for_consumers (CosNotifyChannelAdmin::AND_OP,
                            adminid);
 
-
-  if (filter)
+  if (filter_enabled)
     {
       ACE_DEBUG((LM_DEBUG, "\nConsumer filter enabled.\n"));
 

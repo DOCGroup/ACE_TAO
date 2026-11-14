@@ -3,6 +3,7 @@
  *  @brief Server for the Quoter Factory Finder
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
+//=============================================================================
 
 #include "ace/Get_Opt.h"
 
@@ -24,7 +25,9 @@
 class Quoter_Factory_Finder_Server
 {
 public:
-  Quoter_Factory_Finder_Server ();
+  /// Default constructor
+  Quoter_Factory_Finder_Server () = default;
+
   ~Quoter_Factory_Finder_Server ();
   Quoter_Factory_Finder_Server (Quoter_Factory_Finder_Server const &) = delete;
   Quoter_Factory_Finder_Server &operator= (Quoter_Factory_Finder_Server const &) = delete;

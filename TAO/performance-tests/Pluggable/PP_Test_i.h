@@ -2,6 +2,7 @@
  *  @file PP_Test_i.h
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef _PP_TEST_I_H
 #define _PP_TEST_I_H
@@ -20,12 +21,13 @@
 class PP_Test_i : public POA_Pluggable_Test
 {
 public:
-  PP_Test_i (CORBA::ORB_ptr orb);
-  ~PP_Test_i ();
+  explicit PP_Test_i (CORBA::ORB_ptr orb);
   PP_Test_i (PP_Test_i const &) = delete;
   PP_Test_i (PP_Test_i &&) = delete;
   PP_Test_i &operator= (PP_Test_i const &) = delete;
   PP_Test_i &operator= (PP_Test_i &&) = delete;
+
+  ~PP_Test_i () = default;
 
   /// Test a oneway call.
   void send_oneway () override;
@@ -51,12 +53,13 @@ protected:
 class Pluggable_Test_Factory_i: public POA_Pluggable_Test_Factory
 {
 public:
-  Pluggable_Test_Factory_i (CORBA::ORB_ptr orb);
-  ~Pluggable_Test_Factory_i ();
+  explicit Pluggable_Test_Factory_i (CORBA::ORB_ptr orb);
   Pluggable_Test_Factory_i (Pluggable_Test_Factory_i const &) = delete;
   Pluggable_Test_Factory_i (Pluggable_Test_Factory_i &&) = delete;
   Pluggable_Test_Factory_i &operator= (Pluggable_Test_Factory_i const &) = delete;
   Pluggable_Test_Factory_i &operator= (Pluggable_Test_Factory_i &&) = delete;
+
+  ~Pluggable_Test_Factory_i () = default;
 
   /// Make a Pluggable Test object.
   Pluggable_Test_ptr make_pluggable_test () override;

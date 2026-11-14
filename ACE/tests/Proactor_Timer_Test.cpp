@@ -9,6 +9,7 @@
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author and Miljenko Norsic <Miljenko.Norsic@etk.ericsson.se>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include "ace/Trace.h"

@@ -3,6 +3,7 @@
  *  @brief Implementation of the DynStruct basic test
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "test_dynstruct.h"
 #include <cstring>
@@ -193,8 +194,7 @@ Test_DynStruct::run_test ()
       ACE_DEBUG ((LM_DEBUG,
                   "testing: constructor(TypeCode alias)/from_any/to_any\n"));
 
-
-      DynAnyTests::test_struct const *ts_out2 {};
+      DynAnyTests::test_struct const* ts_out2 {};
       CORBA::Any_var out_any2 ;
       DynamicAny::DynStruct_var ftc2;
 

@@ -3,6 +3,7 @@
  *  @brief Implementation of the server running the UDP object.
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
+//=============================================================================
 
 #include "UDP_i.h"
 
@@ -77,8 +78,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       policies[1] =
         root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
-
-      PortableServer::POA_var persistent_poa =
+      PortableServer::POA_var const persistent_poa =
         root_poa->create_POA ("persistent",
                              poa_manager.in (),
                              policies);

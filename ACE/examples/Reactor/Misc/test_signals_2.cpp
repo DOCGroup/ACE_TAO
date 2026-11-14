@@ -101,7 +101,6 @@
 #include "ace/Signal.h"
 #include <memory>
 
-
 class Sig_Handler_1 : public ACE_Event_Handler
 {
 public:

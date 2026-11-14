@@ -3,6 +3,7 @@
  *   @brief Helper class for the server application.
  *  @author  Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef SERVER_MANAGER_H
 #define SERVER_MANAGER_H

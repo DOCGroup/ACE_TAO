@@ -2,6 +2,7 @@
  *  @file demux_test_client.cpp
  *  @author Aniruddha Gokhale
  */
+//=============================================================================
 
 #include "demux_test_client.h"
 #include "tao/debug.h"
@@ -94,8 +95,6 @@ Demux_Test_Client::init (int argc, ACE_TCHAR *argv [])
               CORBA::Object_var objref = this->orb_->string_to_object (str);
 
               // now narrow to Demux_Test object
-
-              this->demux_test_[i * j] = Demux_Test::_narrow (objref.in ());
 
             if (CORBA::is_nil (this->demux_test_[i * j].in ()))
               {

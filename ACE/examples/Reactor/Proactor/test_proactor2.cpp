@@ -9,6 +9,7 @@
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu> and Alexander Libman <Alibman@baltimore.com>.
  */
+//=============================================================================
 
 #include "ace/Signal.h"
 #include <cstring>
@@ -30,7 +31,6 @@
 
 #include "ace/Task.h"
 #include "ace/OS_main.h"
-
 
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO) || defined (ACE_HAS_AIO_CALLS)
   // This only works on Win32 platforms and on Unix platforms supporting
@@ -202,7 +202,6 @@ int Receiver::initiate_read_stream ()
   // <write> data asynchronously to the file.
   ACE_DEBUG ((LM_DEBUG,
               "initiate_read_stream called\n"));
-
 
   ACE_Message_Block *mb {};
   ACE_NEW_RETURN (mb,
@@ -492,7 +491,6 @@ int Sender::initiate_read_stream ()
   ACE_DEBUG ((LM_DEBUG,
               "initiate_read_stream called\n"));
 
-
   ACE_Message_Block *mb {};
   ACE_NEW_RETURN (mb,
                   ACE_Message_Block (BUFSIZ + 1),
@@ -512,7 +510,8 @@ int Sender::initiate_read_stream ()
   return 0;
 }
 
-void Sender::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
+void Sender::handle_write_stream (const ACE_Asynch_Write_Stream::Result
+                                  &result)
 {
   ACE_DEBUG ((LM_DEBUG,
               "handle_write_stream called\n"));

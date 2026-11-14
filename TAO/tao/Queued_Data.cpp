@@ -172,7 +172,6 @@ TAO_Queued_Data::duplicate (TAO_Queued_Data &sqd)
     (void) TAO_Queued_Data::replace_data_block (*sqd.msg_block_);
   }
 
-
   TAO_Queued_Data *qd {};
 
   if (sqd.allocator_)

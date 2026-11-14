@@ -8,6 +8,7 @@
  *  @author async
  *  @author rework for ACE
  */
+//=============================================================================
 
 #include "ace/Reactor.h"
 #include "asnmp/transaction.h"
@@ -156,7 +157,7 @@ ACE_INET_Addr const &transaction::get_from_addr () const
   return receive_addr_;
 }
 
-/// Decode the received PDU and return its community and source address.
+// return pdu to caller
 int transaction::result (Pdu &pdu, char *comm_str, ACE_INET_Addr *from)
 {
   // TODO: check to see the sender matches the receiver address..

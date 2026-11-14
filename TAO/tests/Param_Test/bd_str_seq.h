@@ -3,6 +3,7 @@
  *   @brief Tests bounded sequences of strings
  *  @author   Aniruddha Gokhale
  */
+//=============================================================================
 
 #ifndef PARAM_TEST_BOUNDED_STRING_SEQUENCE_H
 #define PARAM_TEST_BOUNDED_STRING_SEQUENCE_H

@@ -2,6 +2,7 @@
  *  @file Local_Locator.h
  *  @author Nanbor Wang
  */
+//=============================================================================
 
 #ifndef ACE_LOCAL_LOCATOR_H
 #define ACE_LOCAL_LOCATOR_H
@@ -45,7 +46,7 @@ public:
   bool operator== (ACE_URL_Record const &rhs) const;
 
   /// Unequal, complement of equal.
-  bool operator!= (ACE_URL_Record const &rhs) const;
+  bool operator!= (const ACE_URL_Record &rhs) const;
 
 private:
   /// Default ctor.  This is put here to prevent users from

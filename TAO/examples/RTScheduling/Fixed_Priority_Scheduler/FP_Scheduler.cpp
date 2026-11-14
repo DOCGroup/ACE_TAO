@@ -177,7 +177,6 @@ Fixed_Priority_Scheduler::receive_request (PortableInterceptor::ServerRequestInf
       ACE_NEW (guid,
                RTScheduling::Current::IdType);
 
-
       // Generate GUID.
       guid->length (sizeof(size_t));
 

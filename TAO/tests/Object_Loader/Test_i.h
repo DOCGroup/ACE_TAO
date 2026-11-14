@@ -2,6 +2,7 @@
  *  @file Test_i.h
  *  @author Carlos O'Ryan
  */
+//=============================================================================
 
 #ifndef TAO_OBJECT_LOADER_TEST_I_H
 #define TAO_OBJECT_LOADER_TEST_I_H

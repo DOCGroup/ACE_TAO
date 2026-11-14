@@ -3,6 +3,7 @@
  *   @brief Tests nested structures
  *  @author   Aniruddha Gokhale
  */
+//=============================================================================
 
 #ifndef PARAM_TEST_NESTED_STRUCT_H
 #define PARAM_TEST_NESTED_STRUCT_H

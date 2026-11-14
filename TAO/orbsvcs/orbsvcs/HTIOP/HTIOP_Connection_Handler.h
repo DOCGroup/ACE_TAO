@@ -42,14 +42,15 @@ namespace TAO
     public:
       Connection_Handler (ACE_Thread_Manager* t = nullptr);
 
-      Connection_Handler (TAO_ORB_Core *orb_core);
-      ~Connection_Handler () override;
+      explicit Connection_Handler (TAO_ORB_Core *orb_core);
       Connection_Handler (Connection_Handler const&) = delete;
       Connection_Handler (Connection_Handler&&) = delete;
       Connection_Handler& operator= (Connection_Handler const&) = delete;
       Connection_Handler& operator= (Connection_Handler&&) = delete;
 
-      /// Called by @c Strategy_Acceptor when the handler is completely
+      ~Connection_Handler () override;
+
+      /// Called by the <Strategy_Acceptor> when the handler is completely
       /// connected.  Argument is unused.
       int open (void *) override;
 
@@ -99,8 +100,10 @@ namespace TAO
       int set_dscp_codepoint (CORBA::Boolean set_network_priority) override;
       int set_dscp_codepoint (CORBA::Long dscp) override;
 
-      /// @name TAO_Connection_Handler overloads
-      /// @{
+      //@{
+      /**
+       * @name TAO_Connection Handler overloads
+       */
       int release_os_resources () override;
       int handle_write_ready (ACE_Time_Value const *timeout) override;
       /// @}

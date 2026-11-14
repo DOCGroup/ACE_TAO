@@ -2,6 +2,7 @@
  *  @file RB_Tree.h
  *  @author  Chris Gill
  */
+//=============================================================================
 
 #ifndef ACE_RB_TREE_H
 #define ACE_RB_TREE_H

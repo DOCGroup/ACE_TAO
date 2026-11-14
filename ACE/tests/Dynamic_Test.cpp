@@ -3,6 +3,7 @@
  *  @brief This tests the ACE_Dynamic class
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include "ace/OS_NS_string.h"

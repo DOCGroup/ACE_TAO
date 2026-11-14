@@ -1,8 +1,12 @@
+// -*- C++ -*-
+
+//=============================================================================
 /**
  *  @file UnionDef_i.h
  *  @brief UnionDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef TAO_UNIONDEF_I_H
 #define TAO_UNIONDEF_I_H

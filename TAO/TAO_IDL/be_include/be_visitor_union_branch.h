@@ -3,6 +3,7 @@
  *  @brief Concrete visitor for the base "BE_Union_Branch" node
  *  @author Aniruddha Gokhale
  */
+//=============================================================================
 
 #ifndef TAO_BE_VISITOR_UNION_BRANCH_H
 #define TAO_BE_VISITOR_UNION_BRANCH_H

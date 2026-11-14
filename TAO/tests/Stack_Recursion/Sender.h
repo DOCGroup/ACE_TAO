@@ -12,7 +12,7 @@ class Sender
   : public virtual POA_Test::Sender
 {
 public:
-  Sender (CORBA::ORB_ptr orb);
+  explicit Sender (CORBA::ORB_ptr orb);
   Sender (Sender const &) = delete;
   Sender (Sender &&) = delete;
   Sender &operator= (Sender const &) = delete;

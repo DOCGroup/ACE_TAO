@@ -7,6 +7,7 @@
  *
  *  @author Dale Wilson <wilsond@ociweb.com>
  */
+//=============================================================================
 
 #ifndef SINK_I_H
 #define SINK_I_H

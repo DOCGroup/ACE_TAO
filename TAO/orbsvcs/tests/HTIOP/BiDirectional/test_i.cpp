@@ -25,6 +25,8 @@ Callback_i::callback_method ()
   }
 }
 
+// ****************************************************************
+
 CORBA::Long
 Simple_Server_i::test_method (CORBA::Boolean do_callback)
 {

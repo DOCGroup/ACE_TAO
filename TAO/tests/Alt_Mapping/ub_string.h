@@ -3,6 +3,7 @@
  *   @brief Tests unbounded string
  *  @author   Aniruddha Gokhale
  */
+//=============================================================================
 
 #ifndef PARAM_TEST_UNBOUNDED_STRING_H
 #define PARAM_TEST_UNBOUNDED_STRING_H

@@ -2,6 +2,7 @@
  *  @file MEM_IO.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef ACE_MEM_IO_H
 #define ACE_MEM_IO_H
@@ -250,7 +251,7 @@ public:
   ssize_t recv (void *buf,
                 size_t n,
                 int flags,
-                ACE_Time_Value const *timeout);
+                const ACE_Time_Value *timeout);
 
   /// Dump the state of an object.
   void dump () const;

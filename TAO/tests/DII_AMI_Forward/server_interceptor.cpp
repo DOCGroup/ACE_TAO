@@ -83,8 +83,6 @@ ForwardTest_Request_Interceptor::receive_request_service_contexts (
         CORBA::Object::_duplicate (this->forward_location_.in ()));
     }
 
-}
-
 void
 ForwardTest_Request_Interceptor::receive_request (
     PortableInterceptor::ServerRequestInfo_ptr)

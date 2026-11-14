@@ -11,6 +11,7 @@
  *
  *  @author Edward Mulholland (emulholl@atl.lmco.com)
  */
+//=============================================================================
 
 #include "ace/SOCK_SEQPACK_Association.h"
 #include "ace/SOCK_SEQPACK_Connector.h"

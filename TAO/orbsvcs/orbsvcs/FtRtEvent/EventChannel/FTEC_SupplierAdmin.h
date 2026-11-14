@@ -53,8 +53,10 @@ public:
   TAO_FTEC_SupplierAdmin& operator=(TAO_FTEC_SupplierAdmin const&) = delete;
   TAO_FTEC_SupplierAdmin& operator=(TAO_FTEC_SupplierAdmin&&) = delete;
 
-  /// @name RtecEventChannelAdmin::SupplierAdmin methods
-  /// @{
+  /// destructor...
+  ~TAO_FTEC_SupplierAdmin () override = default;
+
+  // = The RtecEventChannelAdmin::SupplierAdmin methods...
   RtecEventChannelAdmin::ProxyPushConsumer_ptr
       obtain_push_consumer () override;
 

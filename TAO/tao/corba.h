@@ -9,6 +9,7 @@
  *  @author  Chris Cleeland
  *  @author  Douglas C. Schmidt
  */
+//=============================================================================
 
 #ifndef TAO_MASTER_CORBA_H
 #define TAO_MASTER_CORBA_H

@@ -9,7 +9,8 @@ class Startup_Callback
   : public virtual POA_Test::Startup_Callback
 {
 public:
-  Startup_Callback ();
+  Startup_Callback () = default;
+
   Startup_Callback (Startup_Callback const &) = delete;
   Startup_Callback (Startup_Callback &&) = delete;
   Startup_Callback &operator= (Startup_Callback const &) = delete;

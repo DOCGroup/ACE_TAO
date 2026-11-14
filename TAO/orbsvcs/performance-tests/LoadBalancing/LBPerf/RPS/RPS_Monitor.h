@@ -2,6 +2,7 @@
  *  @file RPS_Monitor.h
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
+//=============================================================================
 
 #ifndef TAO_RPS_MONITOR_H
 #define TAO_RPS_MONITOR_H
@@ -26,7 +27,7 @@ class RPS_Monitor
   : public virtual POA_CosLoadBalancing::LoadMonitor
 {
 public:
-  RPS_Monitor (ServerRequestInterceptor * interceptor);
+  explicit RPS_Monitor (ServerRequestInterceptor *interceptor);
   RPS_Monitor (RPS_Monitor const &) = delete;
   RPS_Monitor (RPS_Monitor &&) = delete;
   RPS_Monitor &operator= (RPS_Monitor const &) = delete;

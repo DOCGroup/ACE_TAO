@@ -6,6 +6,7 @@
  *
  *  @author Chris Gill (cdgill@cs.wustl.edu) Adapted from the orginal DOVE simulation event supplier written by Michael Kircher (mk1@cs.wustl.edu)
  */
+//=============================================================================
 
 #ifndef DUALEC_SUP_H
 #define DUALEC_SUP_H

@@ -20,6 +20,61 @@
 #  include "ace/Null_Mutex.h"
 #endif /* ACE_HAS_THREADS */
 
+// ==========================================================================//
+//------------- General Requirements on a Log Message Receiver --------------//
+// ==========================================================================//
+//  The requirements on a log manager receiver, T, are quite simple.
+//  1: There must exist one "log_record" member function with the following
+//     prototype:
+//        void log_record(const ACE_TCHAR *hostname,
+//                        ACE_Log_Record &record);
+//
+//  2: There must exist a public destructor.
+//  3: There must exist a public copy constructor.
+//  4: There must exist a default constructor. (for now)
+//
+//  The semantics are also simple. A log message receiver should
+//  behave as an accessor object (smart pointer or envelope class).
+//  It should be very cheap to copy and the should be no noticeable
+//  difference when using either the new copy or the old log message
+//  receiver.
+//
+//  Methods:
+//    void log_record(const ACE_TCHAR* hostname,
+//                    ACE_Log_Record& record)
+//  Description:
+//    Processes the log record "record" from the host "hostname"
+//  Precondition:
+//    hostname != 0;
+//  Requirements:
+//    Record must be a valid ACE_Log_Record.
+//
+// ==========================================================================//
+
+// ==========================================================================//
+// ------------ General Description of a Log Message Receiver -------------- //
+// ==========================================================================//
+//  Log Message Receivers, LRMs, are processing log records. It is the
+//  LRM that writes a log message to stderr, stdout, a log file and maybee
+//  converts some of the log messages to notifications, warnings, alarms
+//  and forwards them to some operation and maintenance system (PATROL).
+//
+//  The client logging handler and server logging handler are responsible
+//  for forwarding, receiving, framing, processing log records.
+//  That is a very usable service, but it should also be possible to change
+//  how log records are processed without having to rewrite code in
+//  the server log handler. This code should instead be written as a
+//  separate entity, a Log Message Receiver.
+//
+//  A simple LMR should be very easy to write but it should also
+//  be possible to write more complex LMRs, like one that creates
+//  a new log file each day or keeps a fixed size, round robin,
+//  log file. It should also be possible to have separate LMRs
+//  of the same type that uses different log files.
+//
+// ==========================================================================//
+
+// Type based log message receiver
 /**
  * @class Static_Log_Message_Receiver
  *
@@ -45,6 +100,15 @@ public:
                          ACE_Log_Record &record,
                          ostream *output);
 };
+
+// Instance based log message receiver
+
+// ------------------------ Log_Message_Receiver --------------------------- //
+//  Log_Message_Receiver is little more complicated log message receiver.
+//  It is instance based and have a reference counted implementation.
+//  Log_Message_Receiver is the envelope class for Log_Message_Receiver_Impl.
+//
+// ------------------------------------------------------------------------- //
 
 //Forward declaration
 template<ACE_SYNCH_DECL> class Log_Message_Receiver_Impl;

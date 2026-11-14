@@ -35,8 +35,11 @@
 class Identity_Client
 {
 public:
-  Identity_Client ();
-  ~Identity_Client ();
+  /// Default constructor.
+  Identity_Client () = default;
+
+  ~Identity_Client () = default;
+
   Identity_Client (Identity_Client const &) = delete;
   Identity_Client (Identity_Client &&) = delete;
   Identity_Client &operator= (Identity_Client const &) = delete;

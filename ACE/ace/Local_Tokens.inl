@@ -233,6 +233,8 @@ ACE_Local_WLock::ACE_Local_WLock (ACE_TCHAR const *token_name,
   this->open (token_name, ignore_deadlock, debug);
 }
 
+// ************************************************************
+
 ACE_INLINE void
 ACE_Token_Name::operator= (ACE_Token_Name const &rhs)
 {

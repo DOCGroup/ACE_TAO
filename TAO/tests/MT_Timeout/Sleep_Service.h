@@ -9,11 +9,8 @@ class Sleep_Service
   : public virtual POA_Test::Sleep_Service
 {
 public:
-  Sleep_Service (CORBA::ORB_ptr orb);
-  Sleep_Service (Sleep_Service const&) = delete;
-  Sleep_Service (Sleep_Service&&) = delete;
-  Sleep_Service& operator= (Sleep_Service const&) = delete;
-  Sleep_Service& operator= (Sleep_Service&&) = delete;
+  explicit Sleep_Service (CORBA::ORB_ptr orb);
+  ~Sleep_Service () override = default;
 
   // = The skeleton methods
   void go_to_sleep (CORBA::ULong microseconds) override;

@@ -13,6 +13,7 @@
  *
  *  @author Steve Huston <shuston@riverace.com>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include "ace/OS_NS_sys_wait.h"
@@ -24,7 +25,6 @@
 #include "ace/SOCK_Acceptor.h"
 #include "ace/SOCK_Stream.h"
 #include <memory>
-
 
 // Change to non-zero if test fails
 static int Test_Result = 0;
@@ -42,8 +42,7 @@ size_t const Test3_Send_Size = 4*1024;
 size_t const Test3_Loops = 10;
 size_t const Test3_Total_Size = Test3_Send_Size * Test3_Loops;
 
-
-ACE_THR_FUNC_RETURN
+void *
 client (void *arg)
 {
   ACE_INET_Addr *remote_addr = reinterpret_cast<ACE_INET_Addr *> (arg);

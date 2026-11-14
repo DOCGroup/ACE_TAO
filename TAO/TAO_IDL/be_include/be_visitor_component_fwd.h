@@ -3,6 +3,7 @@
  *  @brief Concrete visitor for the forward declared component class.
  *  @author Jeff Parsons
  */
+//=============================================================================
 
 #ifndef TAO_BE_VISITOR_COMPONENT_FWD_H
 #define TAO_BE_VISITOR_COMPONENT_FWD_H

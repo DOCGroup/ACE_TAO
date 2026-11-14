@@ -2,6 +2,7 @@
  *  @file PMS_Ruser.h
  *  @author Douglas C. Schmidt
  */
+//=============================================================================
 
 #ifndef _PMS_RUSER_H
 #define _PMS_RUSER_H

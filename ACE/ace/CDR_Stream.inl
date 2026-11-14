@@ -615,7 +615,7 @@ ACE_OutputCDR::get_version (ACE_CDR::Octet &major, ACE_CDR::Octet &minor)
   minor = this->minor_version_;
 }
 
-ACE_INLINE ACE_Message_Block const *
+ACE_INLINE const ACE_Message_Block*
 ACE_OutputCDR::begin () const
 {
   return std::addressof (this->start_);

@@ -37,7 +37,6 @@ template <class ACCEPTOR> int
 Reactor_Logging_Server_Adapter<ACCEPTOR>::fini ()
 { (static_cast<ACCEPTOR *> (server_))->handle_close (); server_ = nullptr; return 0; }
 
-
 template <class ACCEPTOR> int
 Reactor_Logging_Server_Adapter<ACCEPTOR>::info
   (ACE_TCHAR **bufferp, size_t length) const {

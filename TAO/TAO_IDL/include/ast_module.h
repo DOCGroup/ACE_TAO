@@ -85,6 +85,7 @@ public:
   static AST_Decl::NodeType const NT;
 
   explicit AST_Module (UTL_ScopedName *n, AST_Module *prev = nullptr);
+
   ~AST_Module () override;
 
   void destroy () override;

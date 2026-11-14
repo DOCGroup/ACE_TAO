@@ -138,7 +138,6 @@ private:
    */
   ACE_Vector < char const * > iorReplicaFiles_;
 
-
   ACE_Vector < FT::PullMonitorable_var > replicas_;
   /**
    * A name to be used to register with the name service.

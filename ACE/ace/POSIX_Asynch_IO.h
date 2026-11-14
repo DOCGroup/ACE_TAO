@@ -1153,6 +1153,8 @@ protected:
   ACE_POSIX_Asynch_Write_Dgram ();
 };
 
+/*****************************************************/
+
 /**
  * @class ACE_POSIX_Asynch_Read_Dgram_Result
  *

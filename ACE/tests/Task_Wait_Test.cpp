@@ -6,6 +6,7 @@
  *
  *  @author Steve Huston <shuston@riverace.com>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include "ace/Event.h"

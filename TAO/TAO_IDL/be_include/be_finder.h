@@ -6,6 +6,7 @@
  *
  *  @author Jeff Parsons
  */
+//=============================================================================
 
 #ifndef BE_FINDER_H
 #define BE_FINDER_H

@@ -49,7 +49,6 @@ public:
   }
 };
 
-
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {

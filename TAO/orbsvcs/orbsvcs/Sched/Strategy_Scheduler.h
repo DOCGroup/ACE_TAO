@@ -385,7 +385,6 @@ protected:
     long dynamic_subpriority (Dispatch_Entry &entry,
                               RtecScheduler::Time current_time) override;
 
-
   /**
    * Orders two dispatch entries by ascending time to deadline: returns -1
    *   if the first Dispatch_Entry is greater in the order, 0 if they're

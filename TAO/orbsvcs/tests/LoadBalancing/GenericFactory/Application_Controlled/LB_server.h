@@ -4,6 +4,8 @@
  *  @author Ossama Othman <ossama@uci.edu>
  */
 
+#ifndef TAO_LOADBALANCING_APPLICATION_CONTROLLED_SERVER_H
+#define TAO_LOADBALANCING_APPLICATION_CONTROLLED_SERVER_H
 
 #include "orbsvcs/CosLoadBalancingC.h"
 #include "orbsvcs/PortableGroupC.h"

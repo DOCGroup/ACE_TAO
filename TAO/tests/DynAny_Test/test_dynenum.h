@@ -3,6 +3,7 @@
  *  @brief Header file for class to test DynEnum.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #if !defined (TEST_DYNENUM_H)
 #define TEST_DYNENUM_H

@@ -7,7 +7,6 @@
 #include "jaws3/Task_Timer.h"
 #include "jaws3/Timer_Helpers.h"
 
-
 JAWS_Task_Timer::JAWS_Task_Timer ()
 {
   this->timer_queue_.activate ();

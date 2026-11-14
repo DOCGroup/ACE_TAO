@@ -7,6 +7,7 @@
  *
  *  @author Carlos O'Ryan <coryan@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include "ace/Task.h"

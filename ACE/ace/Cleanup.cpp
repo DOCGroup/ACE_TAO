@@ -72,6 +72,8 @@ ACE_Cleanup_Info_Node::operator!= (ACE_Cleanup_Info_Node const &o) const
   return !(*this == o);
 }
 
+/*****************************************************************************/
+
 int
 ACE_OS_Exit_Info::at_exit_i (void *object, ACE_CLEANUP_FUNC cleanup_hook, void *param, char const * name)
 {

@@ -7,6 +7,7 @@
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "ace/OS_main.h"
 #include "ace/Log_Msg.h"
@@ -14,7 +15,6 @@
 #include "ace/Log_Record.h"
 #include <memory>
 #include "ace/OS_NS_stdio.h"
-
 
 /**
  * @class Logger

@@ -2,6 +2,7 @@
  *  @file Supplier.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
+//=============================================================================
 
 #ifndef EC_SUPPLIER_H
 #define EC_SUPPLIER_H

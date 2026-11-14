@@ -9,6 +9,7 @@
  *  @author Michael R. MacFaden re-worked api
  *  @author use ACE APIPeter E Mellquist wrote original class snmpmsg
  */
+//=============================================================================
 
 #include "ace/config-all.h"
 

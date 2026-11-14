@@ -14,8 +14,7 @@ class Factory
   : public virtual POA_Test::Factory
 {
 public:
-  /// Constructor
-  Factory (CORBA::ORB_ptr orb);
+  explicit Factory (CORBA::ORB_ptr orb);
 
   /// The skeleton methods
 

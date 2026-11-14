@@ -21,11 +21,12 @@
 class TAO_Notify_ORB_Objects
 {
 public:
-  /// Constructor
-  TAO_Notify_ORB_Objects ();
-
-  /// Destructor
-  ~TAO_Notify_ORB_Objects ();
+  TAO_Notify_ORB_Objects () = default;
+  ~TAO_Notify_ORB_Objects () = default;
+  TAO_Notify_ORB_Objects (TAO_Notify_ORB_Objects const&) = delete;
+  TAO_Notify_ORB_Objects& operator= (TAO_Notify_ORB_Objects const&) = delete;
+  TAO_Notify_ORB_Objects (TAO_Notify_ORB_Objects&&) = delete;
+  TAO_Notify_ORB_Objects& operator= (TAO_Notify_ORB_Objects&&) = delete;
 
   /// Resolves all the references.
   void init (CORBA::ORB_var& orb);

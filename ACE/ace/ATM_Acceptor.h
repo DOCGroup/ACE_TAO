@@ -2,6 +2,7 @@
  *  @file ATM_Acceptor.h
  *  @author Joe Hoffert
  */
+//=============================================================================
 
 #ifndef ACE_ATM_ACCEPTOR_H
 #define ACE_ATM_ACCEPTOR_H

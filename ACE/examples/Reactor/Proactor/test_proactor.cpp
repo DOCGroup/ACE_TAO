@@ -7,9 +7,8 @@
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
+//=============================================================================
 
-#include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_main.h"
 #include "ace/Service_Config.h"
 #include "ace/Proactor.h"
@@ -29,7 +28,6 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_fcntl.h"
 #include <memory>
-
 
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO) || defined (ACE_HAS_AIO_CALLS)
   // This only works on Win32 platforms and on Unix platforms supporting

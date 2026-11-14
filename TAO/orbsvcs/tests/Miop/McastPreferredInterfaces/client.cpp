@@ -2,8 +2,7 @@
 #include "ace/Get_Opt.h"
 #include "TestC.h"
 
-
-ACE_TCHAR const *ior_server {};
+const ACE_TCHAR *ior_server = 0;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

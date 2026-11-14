@@ -13,8 +13,8 @@
 class test_i : public virtual POA_Collocated_ForwardRequestTest::test
 {
 public:
-  test_i (CORBA::Short id,
-          CORBA::ORB_ptr orb);
+  explicit test_i (CORBA::Short id);
+
   test_i (test_i const &) = delete;
   test_i (test_i &&) = delete;
   test_i &operator= (test_i const &) = delete;

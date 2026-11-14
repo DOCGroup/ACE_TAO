@@ -179,8 +179,7 @@ TAO_FT_IOGR_Property::set_primary (
   CORBA::ULong count =
     ior2->_stubobj ()->base_profiles ().profile_count ();
 
-
-  for (CORBA::ULong ctr = 0;
+  for (CORBA::ULong ctr {};
        ctr < count;
        ctr ++)
     {

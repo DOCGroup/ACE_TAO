@@ -1,8 +1,12 @@
+// -*- C++ -*-
+
+//=============================================================================
 /**
  *  @file StructDef_i.h
  *  @brief StructDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef TAO_STRUCTDEF_I_H
 #define TAO_STRUCTDEF_I_H

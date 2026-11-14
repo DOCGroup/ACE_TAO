@@ -1,8 +1,12 @@
+// -*- C++ -*-
+
+//=============================================================================
 /**
  *  @file IRObject_i.h
  *  @brief IRObject servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef TAO_IROBJECT_I_H
 #define TAO_IROBJECT_I_H

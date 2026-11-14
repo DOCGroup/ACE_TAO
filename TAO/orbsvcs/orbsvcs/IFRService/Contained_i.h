@@ -1,8 +1,12 @@
+// -*- C++ -*-
+
+//=============================================================================
 /**
  *  @file Contained_i.h
  *  @brief Contained servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef TAO_CONTAINED_I_H
 #define TAO_CONTAINED_I_H

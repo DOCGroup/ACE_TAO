@@ -39,8 +39,7 @@ class  Test_i
   : public virtual POA_Test
 {
 public:
-  // Constructor
-  Test_i (CORBA::ORB_ptr o);
+  explicit Test_i (CORBA::ORB_ptr const orb);
 
   ~Test_i () override = default;
   Test_i (Test_i const &) = delete;

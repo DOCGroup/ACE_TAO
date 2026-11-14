@@ -3,6 +3,7 @@
  *    @brief This class implements a Concurrency_Service object.
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "orbsvcs/Log_Macros.h"
 #include "Concurrency_Service.h"

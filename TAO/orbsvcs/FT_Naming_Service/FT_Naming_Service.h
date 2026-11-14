@@ -6,6 +6,7 @@
  *
  *  @author Kevin Stanley <stanleyk@ociweb.com>
  */
+//==========================================================================
 
 #ifndef TAO_FT_NAMING_SERVICE_H
 #define TAO_FT_NAMING_SERVICE_H

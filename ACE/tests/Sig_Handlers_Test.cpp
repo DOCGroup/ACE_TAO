@@ -8,6 +8,7 @@
  *
  *  @author Douglas C. Schmidt <schmidt@dre.vanderbilt.edu> and Andreas Drescher <ace at anticat dot ch>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include "ace/Reactor.h"
@@ -18,7 +19,6 @@
 #include "ace/Assert.h"
 #include "ace/SString.h"
 #include <memory>
-
 
 class Test_SIGINT_Handler : public ACE_Event_Handler
 {

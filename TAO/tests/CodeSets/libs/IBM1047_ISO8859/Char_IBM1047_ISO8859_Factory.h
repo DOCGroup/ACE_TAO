@@ -7,6 +7,7 @@
  *
  *  @author   Phil Mesnier <mesnier_p@ociweb.com>
  */
+//=============================================================================
 
 #ifndef CHAR_IBM1047_ISO8859_FACTORY_H
 #define CHAR_IBM1047_ISO8859_FACTORY_H

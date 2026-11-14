@@ -1105,7 +1105,6 @@ ACE_Message_Block::duplicate () const
                                                     current->data_block ()->data_block_allocator (),
                                                     current->message_block_allocator_));
 
-
       // If allocation failed above, release everything done so far and return NULL
       if (cur_dup == nullptr)
         {

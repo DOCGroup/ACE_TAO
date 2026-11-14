@@ -74,7 +74,7 @@ public:
                     ACE_Reactor_Mask mask = 0) override;
 };
 
-ClientSvcHandler::ClientSvcHandler (ACE_INET_Addr const &addr, int echo_cnt)
+ClientSvcHandler::ClientSvcHandler (const ACE_INET_Addr &addr, int echo_cnt)
   : ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>(),
     server_addr_ (addr),
     echo_cnt_ (ACE_OS::strlen (ClientSvcHandler::send_str) * echo_cnt),

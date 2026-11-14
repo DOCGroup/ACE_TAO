@@ -54,9 +54,9 @@ AsyncLocatorTask::locate (char const *id)
   return 0;
 }
 
-
-AsyncLocatorTask::AsyncLocatorTask (CORBA::ORB_ptr orb)
-  : orb_ (CORBA::ORB::_duplicate (orb))
+AsyncLocatorTask::AsyncLocatorTask (CORBA::ORB_ptr orb, std::string const &test_ior)
+  : orb_ (CORBA::ORB::_duplicate (orb)),
+    test_ior_ (test_ior)
 {
 }
 

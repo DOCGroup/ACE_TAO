@@ -33,11 +33,8 @@ class TAO_Log_Serv_Export TAO_LogMgr_i
   : public virtual POA_DsLogAdmin::LogMgr
 {
 public:
-  TAO_LogMgr_i (TAO_LogMgr_i const &) = delete;
-  TAO_LogMgr_i (TAO_LogMgr_i &&) = delete;
-  TAO_LogMgr_i &operator= (TAO_LogMgr_i const &) = delete;
-  TAO_LogMgr_i &operator= (TAO_LogMgr_i &&) = delete;
   TAO_LogMgr_i ();
+
   ~TAO_LogMgr_i () override;
 
   /// Lists all log object references.

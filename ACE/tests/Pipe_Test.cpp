@@ -3,6 +3,7 @@
  *  @brief Tests the construction of multiple pipes in a process.
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include "ace/Pipe.h"

@@ -49,8 +49,6 @@ private:
   ACE_Locked_Free_List<ACE_Cached_Mem_Pool_Node<T>, ACE_LOCK> free_list_;
 };
 
-/// Caches dynamically allocated objects of fixed size in a thread-specific
-/// pool of @c n_chunks chunks, each sized for @c T.
 template <class T>
 class JAWS_TSS_Cached_Allocator : public ACE_New_Allocator
 {

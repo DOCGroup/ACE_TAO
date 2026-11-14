@@ -3,6 +3,7 @@
  *  @brief tests unbounded struct sequences
  *  @author   Aniruddha Gokhale
  */
+//=============================================================================
 
 #include "helper.h"
 #include "ub_struct_seq.h"

@@ -5,6 +5,7 @@
  *  @author Jeff Parsons
  *  @author Frank Buschmann
  */
+//=============================================================================
 
 #include "helper.h"
 #include <cstring>

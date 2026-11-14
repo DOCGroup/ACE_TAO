@@ -3,6 +3,7 @@
  *   @brief This is the client program that tests TAO's Smart Proxy extension.
  *  @author  Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
+//=============================================================================
 
 #define ACE_BUILD_SVC_DLL
 #include "ace/Get_Opt.h"

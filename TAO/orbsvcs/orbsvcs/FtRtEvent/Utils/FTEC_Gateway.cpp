@@ -284,7 +284,6 @@ void FTEC_Gateway::push(RtecEventChannelAdmin::ProxyPushConsumer_ptr proxy_consu
   impl_->ftec->push(**result, data);
 }
 
-
 /// FTEC_Gateway_ConsumerAdmin
 
 FTEC_Gateway_ConsumerAdmin::FTEC_Gateway_ConsumerAdmin (FTEC_Gateway_Impl *impl)
@@ -364,10 +363,7 @@ FTEC_Gateway_ProxyPushSupplier::FTEC_Gateway_ProxyPushSupplier (FTEC_Gateway_Imp
 {
 }
 
-FTEC_Gateway_ProxyPushSupplier::~FTEC_Gateway_ProxyPushSupplier()
-{
-}
-
+// = The RtecEventChannelAdmin::ProxyPushSupplier methods...
 void FTEC_Gateway_ProxyPushSupplier::connect_push_consumer (
   RtecEventComm::PushConsumer_ptr push_consumer,
   RtecEventChannelAdmin::ConsumerQOS const &qos)
@@ -401,11 +397,6 @@ FTEC_Gateway_ProxyPushConsumer::FTEC_Gateway_ProxyPushConsumer (FTEC_Gateway_Imp
   : impl_ (impl)
 {
 }
-
-FTEC_Gateway_ProxyPushConsumer::~FTEC_Gateway_ProxyPushConsumer()
-{
-}
-
 
 // = The RtecEventChannelAdmin::ProxyPushConsumer methods...
 

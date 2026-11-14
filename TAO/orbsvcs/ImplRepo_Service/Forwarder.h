@@ -63,6 +63,7 @@ private:
   TAO_AMH_DSI_Response_Handler_var resp_;
 };
 
+//---------------------------------------------------------------------------
 /**
  * @class ImR_Forwarder
  *

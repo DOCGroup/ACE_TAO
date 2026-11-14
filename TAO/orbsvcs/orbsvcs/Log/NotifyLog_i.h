@@ -49,10 +49,6 @@ class TAO_NotifyLog_Serv_Export TAO_NotifyLog_i :
   public POA_DsNotifyLogAdmin::NotifyLog
 {
 public:
-  TAO_NotifyLog_i (TAO_NotifyLog_i const &) = delete;
-  TAO_NotifyLog_i (TAO_NotifyLog_i &&) = delete;
-  TAO_NotifyLog_i & operator= (TAO_NotifyLog_i const &) = delete;
-  TAO_NotifyLog_i & operator= (TAO_NotifyLog_i &&) = delete;
   TAO_NotifyLog_i (CORBA::ORB_ptr orb,
                    PortableServer::POA_ptr poa,
                    TAO_LogMgr_i &logmgr_i,
@@ -60,6 +56,7 @@ public:
                    CosNotifyChannelAdmin::EventChannelFactory_ptr ecf,
                    TAO_LogNotification * log_notifier,
                    DsLogAdmin::LogId id);
+
   ~TAO_NotifyLog_i () override;
 
   /// Duplicate the log.

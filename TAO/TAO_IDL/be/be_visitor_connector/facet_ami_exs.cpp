@@ -243,9 +243,7 @@ be_visitor_facet_ami_exs::gen_reply_handler_class ()
 
   this->init ();
   if (this->sync_)
-    {
-      return 0;
-    }
+    return 0;
 
   std::string const suffix = "_reply_handler";
   UTL_Scope *s = this->iface_->defined_in ();

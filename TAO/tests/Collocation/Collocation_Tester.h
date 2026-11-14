@@ -3,6 +3,8 @@
  *   @brief Server class to perform testing of TAO's collocation mechanism.
  *  @author  Nanbor Wang
  */
+//=============================================================================
+
 #if !defined (TAO_COLLOCATION_TEST_H)
 #define TAO_COLLOCATION_TEST_H
 

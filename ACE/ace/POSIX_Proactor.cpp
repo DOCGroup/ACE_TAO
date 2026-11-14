@@ -35,7 +35,7 @@ public:
                                int signal_number = ACE_SIGRTMIN);
   ~ACE_POSIX_Wakeup_Completion () override;
 
-  /// This method calls the @c handler's @c handle_wakeup method.
+  /// This method calls the <handler>'s <handle_wakeup> method.
   void complete (size_t bytes_transferred = 0,
                          int success = 1,
                          void const *completion_key = nullptr,
@@ -696,7 +696,6 @@ ACE_AIOCB_Notify_Pipe_Manager::handle_read_stream
                 ACE_TEXT ("ACE_AIOCB_Notify_Pipe_Manager::handle_read_stream:")
                 ACE_TEXT ("Read from pipe failed")));
 
-
   // 2. Do the upcalls
   // this->posix_aiocb_proactor_->process_result_queue ();
 }
@@ -1017,7 +1016,6 @@ ACE_POSIX_AIOCB_Proactor::putq_result (ACE_POSIX_Asynch_Result *result)
 ACE_POSIX_Asynch_Result * ACE_POSIX_AIOCB_Proactor::getq_result ()
 {
   ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->mutex_, nullptr));
-
 
   ACE_POSIX_Asynch_Result* result {};
 
@@ -1534,6 +1532,8 @@ ACE_POSIX_AIOCB_Proactor::cancel_aiocb (ACE_POSIX_Asynch_Result * result)
     return 2;
 }
 
+// *********************************************************************
+
 #if defined(ACE_HAS_POSIX_REALTIME_SIGNALS)
 
 ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor (size_t max_aio_operations)
@@ -1948,6 +1948,8 @@ ACE_POSIX_Asynch_Timer::complete (size_t       /* bytes_transferred */,
       handler->handle_time_out (this->time_, this->act ());
     }
 }
+
+// *********************************************************************
 
 ACE_POSIX_Wakeup_Completion::ACE_POSIX_Wakeup_Completion
   (ACE_Handler::Proxy_Ptr const &handler_proxy,

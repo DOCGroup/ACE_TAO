@@ -26,6 +26,7 @@
  *
  *  @author   Irfan Pyarali <irfan@cs.wustl.edu> and   Nanbor Wang <nanbor@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include "ace/OS_NS_string.h"
@@ -37,7 +38,6 @@
 #include "ace/Thread_Manager.h"
 #include "ace/TP_Reactor.h"
 #include <memory>
-
 
 #if defined (ACE_HAS_THREADS) && !defined ACE_LACKS_ACCEPT
 

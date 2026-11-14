@@ -27,7 +27,6 @@ public:
 
 using IncidentList = ACE_Unbounded_Queue<Incident>;
 
-
 class Log
 {
 public:

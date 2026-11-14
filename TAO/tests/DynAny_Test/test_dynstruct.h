@@ -3,6 +3,7 @@
  *  @brief Header file for class to test DynStruct.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #if !defined (TEST_DYNSTRUCT_H)
 #define TEST_DYNSTRUCT_H

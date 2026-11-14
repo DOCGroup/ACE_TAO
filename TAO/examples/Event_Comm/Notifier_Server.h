@@ -2,6 +2,7 @@
  *  @file Notifier_Server.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef _NOTIFIER_SERVER_H
 #define _NOTIFIER_SERVER_H
@@ -20,8 +21,10 @@
 class Notifier_Server
 {
 public:
-  Notifier_Server ();
-  ~Notifier_Server ();
+  Notifier_Server () = default;
+
+  ~Notifier_Server () = default;
+
   Notifier_Server (Notifier_Server const &) = delete;
   Notifier_Server &operator= (Notifier_Server const &) = delete;
   Notifier_Server (Notifier_Server &&) = delete;

@@ -6,6 +6,7 @@
  *
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de> derived from be_visitor_union_branch/public_ch.h
  */
+//=============================================================================
 
 #ifndef _BE_VISITOR_VALUETYPE_FIELD_CH_H_
 #define _BE_VISITOR_VALUETYPE_FIELD_CH_H_

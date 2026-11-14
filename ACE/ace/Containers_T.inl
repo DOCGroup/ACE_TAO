@@ -312,6 +312,10 @@ ACE_Array<T>::operator!= (ACE_Array<T> const &s) const
   return !(*this == s);
 }
 
+// ****************************************************************
+
+// ****************************************************************
+
 template <class T> ACE_INLINE void
 ACE_DLList<T>::operator= (ACE_DLList<T> const &l)
 {

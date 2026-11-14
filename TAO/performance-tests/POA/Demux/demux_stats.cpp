@@ -3,10 +3,6 @@
  *  @author Vishal Kachroo
  */
 
-
-// FUZZ: disable check_for_math_include
-#include <math.h>
-#include <cstring>
 #include "ace/Get_Opt.h"
 #include "tao/corba.h"
 

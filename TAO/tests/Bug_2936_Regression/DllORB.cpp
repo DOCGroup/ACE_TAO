@@ -5,18 +5,12 @@
 #include "ace/OS_NS_unistd.h"
 #include "tao/TAO_Singleton_Manager.h"
 
-
 DllORB::DllORB ()
   : failPrePostInit_ (3)
 {
 }
 
-
-DllORB::~DllORB ()
-{
-  delete mp_barrier_;
-}
-
+DllORB::~DllORB () = default;
 
 int
 DllORB::init (int argc, ACE_TCHAR *argv[])
@@ -199,7 +193,8 @@ DllORB::fini ()
   return 0;
 }
 
-int DllORB::svc ()
+int
+DllORB::svc ()
 {
   mp_barrier_->wait ();
 

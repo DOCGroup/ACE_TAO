@@ -186,7 +186,7 @@ ACE_Parse_Node::ACE_Parse_Node ()
   ACE_TRACE ("ACE_Parse_Node::ACE_Parse_Node");
 }
 
-ACE_Parse_Node::ACE_Parse_Node (ACE_TCHAR const *nm)
+ACE_Parse_Node::ACE_Parse_Node (const ACE_TCHAR *nm)
   : name_ (ACE::strnew (nm)),
     next_ (nullptr)
 {

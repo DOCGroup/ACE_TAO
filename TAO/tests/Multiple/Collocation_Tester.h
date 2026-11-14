@@ -6,6 +6,7 @@
  *
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  */
+//=============================================================================
 
 // -- Custom App. Include --
 #include "MultipleC.h"
@@ -33,7 +34,6 @@ public:
   // -- Command --
   /// Runs the test.
   void run ();
-
 
 private:
   // -- Helper Methods --

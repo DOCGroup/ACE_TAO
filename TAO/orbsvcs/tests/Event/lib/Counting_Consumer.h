@@ -2,6 +2,7 @@
  *  @file Counting_Consumer.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
+//=============================================================================
 
 #ifndef EC_COUNTING_CONSUMER_H
 #define EC_COUNTING_CONSUMER_H
@@ -25,7 +26,7 @@
 class EC_Test_Export EC_Counting_Consumer : public POA_RtecEventComm::PushConsumer
 {
 public:
-  EC_Counting_Consumer (char const *name);
+  EC_Counting_Consumer (const char* name);
 
   /// Simple connect/disconnect methods..
   void connect (RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin,

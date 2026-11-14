@@ -6,6 +6,7 @@
  *
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "CC_tests.h"
 #include "ace/Log_Msg.h"

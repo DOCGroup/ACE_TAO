@@ -194,7 +194,6 @@ namespace ACE_RMCast
         ACE_OS::abort ();
       }
 
-
       if (queue_.is_empty ())
         {
           // Remove data from the pipe.

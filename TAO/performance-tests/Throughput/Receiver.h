@@ -15,7 +15,7 @@ class Receiver
   : public virtual POA_Test::Receiver
 {
 public:
-  Receiver ();
+  Receiver () = default;
   Receiver (Receiver const &) = delete;
   Receiver (Receiver &&) = delete;
   Receiver &operator= (Receiver const &) = delete;

@@ -3,6 +3,7 @@
  *  @brief tests bounded wide string sequences
  *  @author   Jeff Parsons
  */
+//=============================================================================
 
 #include "helper.h"
 #include "bd_wstr_seq.h"

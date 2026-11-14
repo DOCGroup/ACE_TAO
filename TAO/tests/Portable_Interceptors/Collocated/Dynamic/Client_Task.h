@@ -14,7 +14,7 @@
 class Client_Task : public ACE_Task_Base
 {
 public:
-  Client_Task (const ACE_TCHAR *input,
+  Client_Task (ACE_TString const &input,
                CORBA::ORB_ptr corb,
                ACE_Thread_Manager *thr_mgr);
   Client_Task (Client_Task const &) = delete;

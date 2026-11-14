@@ -260,9 +260,7 @@ TAO_EC_Basic_ObserverStrategy::fill_qos (
     }
 }
 
-TAO_EC_Reactive_ObserverStrategy::~TAO_EC_Reactive_ObserverStrategy ()
-{
-}
+// ****************************************************************
 
 void
 TAO_EC_Reactive_ObserverStrategy::supplier_qos_update (

@@ -4,7 +4,6 @@
 #include "ace/OS_NS_unistd.h"
 #include <memory>
 
-
 AppShutdown::AppShutdown()
   : num_clients_(0),
     num_clients_shutdown_(0)

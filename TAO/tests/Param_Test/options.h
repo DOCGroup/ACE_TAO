@@ -3,6 +3,7 @@
  *  @brief Options for the Param_Test application
  *  @author Aniruddha Gokhale
  */
+//=============================================================================
 
 #ifndef OPTIONS_H
 #define OPTIONS_H
@@ -69,7 +70,6 @@ public:
 
   Options ();
 
-  /// destructor
   ~Options ();
 
   /// Parses the arguments passed on the command line.

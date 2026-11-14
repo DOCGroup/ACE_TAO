@@ -5,6 +5,7 @@
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  *  @author David A. Hanvey <d.hanvey@qub.ac.uk>
  */
+//=============================================================================
 
 #ifndef TAO_TLS_LOG_I_H
 #define TAO_TLS_LOG_I_H
@@ -40,15 +41,12 @@ class TAO_LogMgr_i;
 class TAO_Log_Serv_Export TAO_Log_i : public virtual POA_DsLogAdmin::Log
 {
 public:
-  TAO_Log_i (TAO_Log_i const &) = delete;
-  TAO_Log_i (TAO_Log_i &&) = delete;
-  TAO_Log_i &operator= (TAO_Log_i const &) = delete;
-  TAO_Log_i &operator= (TAO_Log_i &&) = delete;
   TAO_Log_i (CORBA::ORB_ptr orb,
              TAO_LogMgr_i & logmgr_i,
              DsLogAdmin::LogMgr_ptr factory,
              DsLogAdmin::LogId id,
              TAO_LogNotification *log_notifier);
+
   ~TAO_Log_i () override;
 
   /// Initlialize the Log.

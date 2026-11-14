@@ -78,9 +78,9 @@ public:
   virtual ~ACE_Name_Space ();
 
   /// Bind a new name to a naming context (Wide character strings).
-  virtual int bind (ACE_NS_WString const &name_in,
-                    ACE_NS_WString const &value_in,
-                    char const *type_in = "") = 0;
+  virtual int bind (const ACE_NS_WString &name_in,
+                    const ACE_NS_WString &value_in,
+                    const char *type_in = "") = 0;
 
   /**
    * Overwrite the value or type of an existing name in a

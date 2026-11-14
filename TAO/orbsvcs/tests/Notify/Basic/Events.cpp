@@ -3,6 +3,8 @@
 #include "tao/debug.h"
 #include "Events.h"
 
+/***************************************************************************/
+
 Event_StructuredPushConsumer::Event_StructuredPushConsumer (Events *test_client)
   : test_client_ (test_client)
 {

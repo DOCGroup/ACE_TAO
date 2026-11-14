@@ -10,6 +10,7 @@
  *
  *  @author Detlef Becker <Detlef.Becker@med.siemens.de>
  */
+//=============================================================================
 
 #include "ace/OS_main.h"
 #include "ace/Service_Config.h"

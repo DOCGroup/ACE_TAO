@@ -2,6 +2,7 @@
  *  @file test_i.h
  *  @author Carlos O'Ryan
  */
+//=============================================================================
 
 #ifndef TAO_OCTETSEQ_TEST_I_H
 #define TAO_OCTETSEQ_TEST_I_H

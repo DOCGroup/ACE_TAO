@@ -45,6 +45,8 @@ TAO_Notify_PropertyBase_T<TYPE>:: assign (TYPE const& value)
   this->valid_ = 1;
 }
 
+/******************************************************************************/
+
 template <class TYPE> ACE_INLINE
 char const *
 TAO_Notify_StructProperty_T<TYPE>::name () const

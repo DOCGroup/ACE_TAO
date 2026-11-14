@@ -3,6 +3,7 @@
  *  @brief Concrete visitor for the Valuebox class
  *  @author Gary Maxey
  */
+//=============================================================================
 
 #ifndef TAO_BE_VISITOR_VALUEBOX_H
 #define TAO_BE_VISITOR_VALUEBOX_H

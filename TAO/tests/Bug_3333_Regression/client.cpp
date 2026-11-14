@@ -6,7 +6,6 @@ ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 ACE_TCHAR const *loop_forever_ior = ACE_TEXT ("file://forward_forever.ior");
 bool shutdown_only = false;
 
-
 int
 parse_args (int argc, ACE_TCHAR * argv[])
 {

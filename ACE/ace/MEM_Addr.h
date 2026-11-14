@@ -2,6 +2,7 @@
  *  @file MEM_Addr.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
+//==========================================================================
 
 #ifndef ACE_MEM_ADDR_H
 #define ACE_MEM_ADDR_H

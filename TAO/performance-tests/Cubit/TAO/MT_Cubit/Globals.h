@@ -9,6 +9,7 @@
  *
  *  @author Nagarajan Surendran <naga@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "ace/config-all.h"
 
@@ -166,11 +167,9 @@ using GLOBALS = ACE_Singleton<Globals, ACE_Null_Mutex>;
 class MT_Priority
 {
 public:
-  /// constructor.
-  MT_Priority ();
+  MT_Priority () = default;
 
-  /// Destructor.
-  virtual ~MT_Priority ();
+  virtual ~MT_Priority () = default;
 
   /// Sets the priority of the high priority thread.
   virtual ACE_Sched_Priority get_high_priority ();

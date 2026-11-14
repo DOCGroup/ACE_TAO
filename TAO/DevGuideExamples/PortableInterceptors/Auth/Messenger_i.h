@@ -29,5 +29,4 @@ public:
   CORBA::Boolean send_message (char const * user_name, char const *subject, char *&message) override;
 };
 
-
 #endif /* MESSENGERI_H_  */

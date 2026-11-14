@@ -2,6 +2,7 @@
  *  @file LSOCK_Stream.h
  *  @author Doug Schmidt
  */
+//=============================================================================
 
 #ifndef ACE_LOCAL_SOCK_STREAM_H
 #define ACE_LOCAL_SOCK_STREAM_H

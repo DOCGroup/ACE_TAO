@@ -38,6 +38,7 @@
  *  @author   Alexander Libman <alibman@ihug.com.au>
  *  @author <alexl@rumblgroup.com>
  */
+//=============================================================================
 
 #include "test_config.h"
 
@@ -619,7 +620,6 @@ Receiver::handle_output (ACE_HANDLE h)
           this->total_snd_ += res;
         }
 
-
       if (loglevel == 0 || res <= 0 || err!= 0)
         {
           LogLocker log_lock;
@@ -1111,6 +1111,7 @@ Sender::handle_output (ACE_HANDLE h)
   return check_destroy ();
 }
 
+// *************************************************************
 //   Configuration helpers
 int
 print_usage (int /* argc */, ACE_TCHAR *argv[])

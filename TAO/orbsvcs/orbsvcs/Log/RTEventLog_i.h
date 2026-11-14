@@ -48,10 +48,6 @@ class TAO_RTEventLog_Serv_Export TAO_RTEventLog_i :
   public POA_RTEventLogAdmin::EventLog
 {
 public:
-  TAO_RTEventLog_i (TAO_RTEventLog_i const &) = delete;
-  TAO_RTEventLog_i (TAO_RTEventLog_i &&) = delete;
-  TAO_RTEventLog_i & operator= (TAO_RTEventLog_i const &) = delete;
-  TAO_RTEventLog_i & operator= (TAO_RTEventLog_i &&) = delete;
   TAO_RTEventLog_i (CORBA::ORB_ptr orb,
                     PortableServer::POA_ptr poa,
                     PortableServer::POA_ptr log_poa,
@@ -59,6 +55,7 @@ public:
                     DsLogAdmin::LogMgr_ptr factory,
                     TAO_LogNotification * log_notifier,
                     DsLogAdmin::LogId id);
+
   ~TAO_RTEventLog_i () override;
 
   /// Duplicate the log.

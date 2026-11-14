@@ -6,6 +6,7 @@
  *
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
+//=============================================================================
 
 #include "Generic_Factory_i.h"
 #include "QuoterC.h"

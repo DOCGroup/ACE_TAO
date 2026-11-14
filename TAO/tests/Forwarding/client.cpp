@@ -45,12 +45,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class Worker : public ACE_Task_Base
 {
 public:
-  Worker (CORBA::ORB_ptr orb);
-  Worker (Worker const &) = delete;
-  Worker (Worker &&) = delete;
-  Worker &operator= (Worker const &) = delete;
-  Worker &operator= (Worker &&) = delete;
-  // Constructor
+  Worker (CORBA::ORB_ptr orb, Client_Options const &options);
 
   virtual void run_test ();
   // The actual implementation of the test

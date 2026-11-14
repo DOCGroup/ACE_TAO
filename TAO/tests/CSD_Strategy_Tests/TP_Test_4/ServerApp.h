@@ -34,7 +34,7 @@ class ServerApp : public TestAppBase
     bool check_validity ();
     void cleanup();
 
-    /// Helper methods used by the methods above.
+    // Helper methods used by the methods above.
     int parse_args(int argc, ACE_TCHAR* argv[]);
 
     int set_arg(unsigned&   value, ACE_TCHAR const *arg, char        opt, char const *name, int         min = 0);
@@ -42,7 +42,8 @@ class ServerApp : public TestAppBase
     void usage_statement();
     int arg_dependency_checks();
 
-    PortableServer::POA_ptr create_poa(CORBA::ORB_ptr orb, char const *poa_name);
+    PortableServer::POA_ptr create_poa(CORBA::ORB_ptr orb,
+                                       const char* poa_name);
 
     using ServantListType = ServantList<Foo_C_i>;
 

@@ -3,6 +3,7 @@
  *   @brief Tests bounded sequences of wide strings
  *  @author   Jeff Parsons
  */
+//=============================================================================
 
 #ifndef PARAM_TEST_BOUNDED_WSTRING_SEQUENCE_H
 #define PARAM_TEST_BOUNDED_WSTRING_SEQUENCE_H

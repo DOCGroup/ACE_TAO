@@ -18,7 +18,8 @@
 class Job_i : public POA_Job
 {
  public:
-  Job_i ();
+  Job_i () = default;
+
   Job_i (Job_i const &) = delete;
   Job_i (Job_i &&) = delete;
   Job_i &operator= (Job_i const &) = delete;

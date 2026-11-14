@@ -2,6 +2,7 @@
  *  @file BS_Client.h
  *  @author Douglas C. Schmidt
  */
+//=============================================================================
 
 #ifndef _BS_CLIENT_H
 #define _BS_CLIENT_H

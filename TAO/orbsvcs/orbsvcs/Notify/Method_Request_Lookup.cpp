@@ -162,6 +162,8 @@ TAO_Notify_Method_Request_Lookup::unmarshal (
   return result;
 }
 
+/****************************************************************/
+
 TAO_Notify_Method_Request_Lookup_Queueable::TAO_Notify_Method_Request_Lookup_Queueable (
       TAO_Notify_Event::Ptr const& event,
       TAO_Notify_ProxyConsumer* proxy_consumer)
@@ -179,11 +181,6 @@ TAO_Notify_Method_Request_Lookup_Queueable::TAO_Notify_Method_Request_Lookup_Que
   , TAO_Notify_Method_Request_Queueable (request->event ().get ())
   , event_var_ (request->event ())
   , proxy_guard_ (proxy_consumer)
-{
-}
-
-
-TAO_Notify_Method_Request_Lookup_Queueable::~TAO_Notify_Method_Request_Lookup_Queueable ()
 {
 }
 

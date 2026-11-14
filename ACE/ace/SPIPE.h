@@ -2,6 +2,7 @@
  *  @file SPIPE.h
  *  @author Doug Schmidt
  */
+//=============================================================================
 
 #ifndef ACE_SPIPE_H
 #define ACE_SPIPE_H

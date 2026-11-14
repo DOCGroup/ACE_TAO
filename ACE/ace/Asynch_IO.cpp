@@ -689,6 +689,8 @@ ACE_Asynch_Accept::Result::implementation () const
   return this->implementation_;
 }
 
+// *********************************************************************
+
 ACE_Asynch_Connect::ACE_Asynch_Connect ()
   : implementation_ (nullptr)
 {
@@ -1151,6 +1153,8 @@ ACE_Service_Handler::open (ACE_HANDLE,
 {
 }
 
+// ************************************************************
+
 ACE_Asynch_Read_Dgram::ACE_Asynch_Read_Dgram ()
   : implementation_ (nullptr)
 {
@@ -1257,6 +1261,8 @@ ACE_Asynch_Read_Dgram::Result::implementation () const
 {
   return this->implementation_;
 }
+
+// ************************************************************
 
 ACE_Asynch_Write_Dgram::ACE_Asynch_Write_Dgram ()
   : implementation_ (nullptr)

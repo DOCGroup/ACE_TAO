@@ -4,6 +4,8 @@
  *  @author Ossama Othman <ossama@uci.edu>
  */
 
+#ifndef LB_FACTORY_SERVER_H
+#define LB_FACTORY_SERVER_H
 
 #include "orbsvcs/CosLoadBalancingC.h"
 #include "orbsvcs/PortableGroupC.h"

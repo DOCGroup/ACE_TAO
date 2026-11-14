@@ -6,6 +6,7 @@
  *
  *  @author Michael R. MacFaden rework the class api and impl using ACEPeter E Mellquist  implementation/code from snmp++ snmpmsg class
  */
+//=============================================================================
 
 #include "asnmp/wpdu.h"
 #include "ace/Log_Msg.h"
@@ -364,12 +365,6 @@ void wpdu::free_smival_descriptor (SmiVALUE *smival)
     break;
   }
   smival->syntax = sNMP_SYNTAX_NULL;
-}
-
-
-wpdu::~wpdu()
-{
-  delete [] (char*) iovec_.iov_base;
 }
 
 iovec const &wpdu::get_buffer () const

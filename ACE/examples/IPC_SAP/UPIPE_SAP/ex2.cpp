@@ -6,6 +6,7 @@
  *
  *  @author Gerhard Lenzer and Douglas C. Schmidt
  */
+//=============================================================================
 
 #include "ace/OS_main.h"
 #include "ace/UPIPE_Connector.h"

@@ -2,6 +2,7 @@
  *  @file test_i.h
  *  @author Carlos O'Ryan
  */
+//=============================================================================
 
 #ifndef TAO_FAILURE_TEST_I_H
 #define TAO_FAILURE_TEST_I_H

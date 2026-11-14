@@ -4,6 +4,7 @@
  *  @author   Jeff Hopper <jrhopper@cts.com>   SCIOP and Tagged component modifications by:   Jason Cohen
  *  @author Lockheed Martin ATL <jcohen@atl.lmco.com>   Split into a separate library by:   Chad Elliott <elliott_c@ociweb.com>
  */
+//=============================================================================
 
 #include "Catior_i.h"
 #include <cstring>
@@ -33,7 +34,6 @@ Catior_i::Catior_i()
    buffer_()
 {
 }
-
 
 CORBA::Boolean
 Catior_i::decode (const ACE_CString& aString, ACE_CString& output)

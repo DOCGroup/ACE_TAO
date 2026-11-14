@@ -6,6 +6,7 @@
  *
  *  @author Steve Totten <totten_s@ociweb.com>
  */
+//=============================================================================
 
 #ifndef FT_REPLICATION_MANAGER_FAULT_ANALYZER_H_
 #define FT_REPLICATION_MANAGER_FAULT_ANALYZER_H_
@@ -144,9 +145,9 @@ namespace TAO
       TAO::FT_FaultEventDescriptor & fault_event_desc,
       PortableGroup::ObjectGroup_out new_iogr);
 
-    /// Choose a new primary member for the ObjectGroup.
-    /// Sets @a new_iogr and returns 0 on success.
-    /// Returns -1 on failure.
+    // Choose a new primary member for the ObjectGroup.
+    // Sets <new_iogr> and returns 0 on success.
+    // Returns -1 on failure.
     int set_new_primary (
       PortableGroup::ObjectGroup_ptr iogr,
       TAO::FT_FaultEventDescriptor & fault_event_desc,

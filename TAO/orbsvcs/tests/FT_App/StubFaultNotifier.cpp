@@ -12,7 +12,9 @@ StubFaultNotifier::StubFaultNotifier ()
 {
 }
 
-StubFaultNotifier::~StubFaultNotifier () = default;
+StubFaultNotifier::~StubFaultNotifier ()
+{
+}
 
 ::PortableServer::POA_ptr StubFaultNotifier::_default_POA ()
 {
@@ -348,7 +350,8 @@ void StubFaultNotifier::push_structured_fault (CosNotification::StructuredEvent 
   }
 }
 
-void StubFaultNotifier::push_sequence_fault (CosNotification::EventBatch const & events)
+void StubFaultNotifier::push_sequence_fault (
+    const CosNotification::EventBatch & events)
 {
   ACE_UNUSED_ARG (events);
   throw CORBA::NO_IMPLEMENT();

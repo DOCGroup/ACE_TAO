@@ -165,7 +165,6 @@ public:
   virtual status_t lookup_config_info (Preemption_Priority priority,
                                        Config_Info* &config_info) = 0;
 
-
   /// Computes the schedule.
   /// This actually generates the files.
   virtual status_t
@@ -233,8 +232,8 @@ public:
 
   /// provide the thread priority and queue type for the given priority level
   virtual int dispatch_configuration (Preemption_Priority const &p_priority,
-                                      OS_Thread_Priority& priority,
-                                      Dispatching_Type & d_type);
+                                      OS_Thread_Priority &priority,
+                                      Dispatching_Type &d_type);
 
 protected:
   ACE_Scheduler ();
@@ -289,3 +288,5 @@ using Scheduler = ACE_Scheduler;
 
 #include /**/ "ace/post.h"
 #endif /* SCHEDULER_H */
+
+// EOF

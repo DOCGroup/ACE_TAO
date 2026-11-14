@@ -7,9 +7,8 @@
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu> and Roger Tragin <r.tragin@computer.org>
  */
+//=============================================================================
 
-#include "ace/OS_NS_string.h"
-#include <cstring>
 #include "ace/OS_main.h"
 #include "ace/Proactor.h"
 #include "ace/Asynch_IO.h"
@@ -18,7 +17,6 @@
 #include "ace/Message_Block.h"
 #include "ace/Get_Opt.h"
 #include "ace/Log_Msg.h"
-
 
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO) || defined (ACE_HAS_AIO_CALLS)
   // This only works on asynch I/O-capable platforms.

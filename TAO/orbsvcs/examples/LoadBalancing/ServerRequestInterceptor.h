@@ -41,8 +41,12 @@ class ServerRequestInterceptor
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
-  ServerRequestInterceptor ();
+  ServerRequestInterceptor () = default;
+
+  ServerRequestInterceptor (ServerRequestInterceptor const &) = delete;
+  ServerRequestInterceptor (ServerRequestInterceptor &&) = delete;
+  ServerRequestInterceptor &operator= (ServerRequestInterceptor const &) = delete;
+  ServerRequestInterceptor &operator= (ServerRequestInterceptor &&) = delete;
 
   /**
    * @name Methods Required by the ServerRequestInterceptor

@@ -3,6 +3,7 @@
  *  @brief Definition of the Chat Client class, Client_i.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef CLIENT_I_H
 #define CLIENT_I_H

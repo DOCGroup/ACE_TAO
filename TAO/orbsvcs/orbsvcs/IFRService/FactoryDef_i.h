@@ -1,8 +1,12 @@
+// -*- C++ -*-
+
+//=============================================================================
 /**
  *  @file FactoryDef_i.h
  *  @brief FactoryDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef TAO_FACTORYDEF_I_H
 #define TAO_FACTORYDEF_I_H

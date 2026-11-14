@@ -6,6 +6,7 @@
  *
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef _CC_LOCK_H
 #define _CC_LOCK_H

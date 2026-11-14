@@ -3,6 +3,8 @@
  *  @brief All the test objects header files included here
  *  @author   Jeff Parsons
  */
+//=============================================================================
+
 #ifndef TESTS_H
 #define TESTS_H
 

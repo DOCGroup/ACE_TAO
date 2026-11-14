@@ -34,6 +34,8 @@ public:
   test_i &operator= (test_i const &) = delete;
   test_i &operator= (test_i &&) = delete;
 
+  ~test_i () override = default;
+
   /// Main servant test method.
   void invoke_me () override;
 

@@ -16,8 +16,6 @@
 
 #include "test_macros.h"
 
-#include <type_traits>
-
 using namespace TAO_VERSIONED_NAMESPACE_NAME::TAO;
 
 using unbounded_bd_sequence = TAO::unbounded_bd_string_sequence<char, 16>;

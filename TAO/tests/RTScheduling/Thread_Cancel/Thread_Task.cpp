@@ -67,7 +67,6 @@ Thread_Task::svc ()
                       id->get_buffer (),
                       id->length ());
 
-
       this->current_->begin_scheduling_segment ("Potter",
                                                 sched_param,
                                                 implicit_sched_param);

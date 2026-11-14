@@ -2,6 +2,7 @@
  * @file FT_Naming_Server.cpp
  * @author Kevin Stanley <stanleyk@ociweb.com>
  */
+//=============================================================================
 
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Naming/FaultTolerant/FT_Naming_Server.h"
@@ -321,7 +322,6 @@ TAO_FT_Naming_Server::init_naming_manager_with_orb (int, ACE_TCHAR *[], CORBA::O
         return -1;
       }
 
-
       this->naming_manager_.initialize (this->orb_.in (),
                                         this->naming_manager_poa_.in ());
     }
@@ -601,14 +601,11 @@ TAO_FT_Naming_Server::parse_args (int argc,
                           -1);
       }
 
-
-  if (f_opt_used + u_opt_used + r_opt_used > 1)
-    {
-      ORBSVCS_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("ERROR: Only one persistence option ")
-                         ACE_TEXT ("can be provided.\n\n")),
-                        -1);
-    }
+  if ((f_opt_used && (u_opt_used || r_opt_used)) || (u_opt_used && r_opt_used))
+    ORBSVCS_ERROR_RETURN ((LM_ERROR,
+                       ACE_TEXT ("ERROR: Only one persistence option ")
+                       ACE_TEXT ("can be provided.\n\n")),
+                      -1);
 
   // If naming context or object group persistence is being used then
   // enable backup/restore compatibility of persistent files.

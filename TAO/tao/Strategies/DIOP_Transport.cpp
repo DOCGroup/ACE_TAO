@@ -151,7 +151,6 @@ TAO_DIOP_Transport::handle_input (TAO_Resume_Handle &rh,
   // Align the message block
   ACE_CDR::mb_align (std::addressof (message_block));
 
-
   // Read the message into the  message block that we have created on
   // the stack.
   ssize_t n = this->recv (message_block.rd_ptr (),

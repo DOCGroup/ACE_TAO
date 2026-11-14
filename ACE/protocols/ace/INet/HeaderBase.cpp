@@ -113,7 +113,7 @@ namespace ACE
         return true;
       }
 
-    void HeaderBase::set (ACE_CString const& name, ACE_CString const& value)
+    void HeaderBase::set (const ACE_CString& name, const ACE_CString& value)
       {
         TNVMap::ITERATOR it (this->header_values_);
         if (this->header_values_.find (NVPair (name), it) == 0)
@@ -140,7 +140,6 @@ namespace ACE
               }
           }
       }
-
 
     NVPair::NVPair () {}
 

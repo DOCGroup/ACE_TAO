@@ -5,7 +5,6 @@
 #include "ace/CORBA_macros.h"
 #include "tao/Environment.h"
 
-
 class Foo_i : public virtual POA_Foo
 {
   public:
@@ -27,7 +26,6 @@ class Foo_i : public virtual POA_Foo
     void op5() override;
 
     void done() override;
-
 
   private:
     CORBA::Long value_;

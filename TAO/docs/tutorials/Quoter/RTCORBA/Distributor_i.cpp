@@ -101,8 +101,7 @@ StockDistributor_i::provide_quoter_info (::Stock::Cookie *ck)
           throw ::Stock::Invalid_Subscription ();
         }
 
-
-      StockQuoter_i *quoter = new StockQuoter_i;
+      StockQuoter_i *const quoter = new StockQuoter_i;
       PortableServer::ServantBase_var owner_transfer (quoter);
       PortableServer::ObjectId *oid =
         this->rt_poa_->activate_object_with_priority (quoter,

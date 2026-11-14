@@ -3,6 +3,7 @@
  * @brief Test connect-disconnect methods of Notify.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef NOTIFY_MULTI_TYPES_H
 #define NOTIFY_MULTI_TYPES_H
@@ -56,6 +57,8 @@ public:
 protected:
   MultiTypes* client_;
 };
+
+/***************************************************************************/
 
 class MultiTypes : public Notify_Test_Client
 {

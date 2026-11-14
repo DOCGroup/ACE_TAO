@@ -2,6 +2,7 @@
  *  @file ATM_Params.h
  *  @author Joe Hoffert <joeh@cs.wustl.edu>
  */
+//==========================================================================
 
 #ifndef ACE_ATM_PARAMS_H
 #define ACE_ATM_PARAMS_H

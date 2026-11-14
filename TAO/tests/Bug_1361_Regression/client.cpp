@@ -14,7 +14,7 @@ parse_args (int argc, ACE_TCHAR *argv[]);
 class Client_Timer : public ACE_Event_Handler
 {
 public:
-  Client_Timer (ACE_Reactor * reactor)
+  explicit Client_Timer (ACE_Reactor *reactor)
     : ACE_Event_Handler (reactor)
   {
     this->reference_counting_policy ().value (

@@ -6,6 +6,7 @@
  *
  *  @author Jim Rogers (jrogers@viasoft.com)
  */
+//=============================================================================
 
 #include "ace/Codeset_IBM1047.h"
 

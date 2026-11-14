@@ -3,6 +3,7 @@
  *  @brief Concrete visitor for the base "BE_Scope" node
  *  @author Aniruddha Gokhale and Carlos O'Ryan
  */
+//=============================================================================
 
 #ifndef TAO_BE_VISITOR_SCOPE_H
 #define TAO_BE_VISITOR_SCOPE_H

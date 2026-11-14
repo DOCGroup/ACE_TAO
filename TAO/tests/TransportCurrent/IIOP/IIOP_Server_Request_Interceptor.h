@@ -29,7 +29,8 @@ namespace Test
     , public virtual ::CORBA::LocalObject
   {
   public:
-    IIOP_Server_Request_Interceptor (char const* orbid, TEST test);
+    IIOP_Server_Request_Interceptor (char const *orbid, TEST test);
+
     ~IIOP_Server_Request_Interceptor () override = default;
     IIOP_Server_Request_Interceptor (IIOP_Server_Request_Interceptor const &) = delete;
     IIOP_Server_Request_Interceptor (IIOP_Server_Request_Interceptor &&) = delete;

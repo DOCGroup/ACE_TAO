@@ -26,9 +26,6 @@ client_thread (void *data)
   if(webserver.connect(u->get_hostname(), cp->tcp_nodelay, cp->sockbufsiz)) return 0;
   // Send the request now.
 
-
-  char request[BUFSIZ];
-
   ACE_Profile_Timer throughput_timer, latency_timer;
   throughput_timer.start();
   latency_timer.start();
@@ -120,8 +117,7 @@ int driver(char *id, int total_num, float requests_sec, char *url1, float p1, ch
   return 0;
 }
 
-
-ACE_TMAIN(int argc, ACE_TCHAR *argv[])
+int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   // This will set the global scale factor if the ACE_SCALE_FACTOR
   // environment variable is set.

@@ -73,8 +73,7 @@ int Logging_Handler::recv_log_record (ACE_Message_Block *&mblk)
   return -1;
 }
 
-
-int Logging_Handler::write_log_record (ACE_Message_Block *mblk)
+int Logging_Handler::write_log_record (ACE_Message_Block const &mblk)
 {
   // Peer hostname is in the <mblk> and the log record data
   // is in its continuation.

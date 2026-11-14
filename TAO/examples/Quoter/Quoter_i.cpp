@@ -83,11 +83,7 @@ Quoter_Factory_i::create_quoter (char const *)
   return my_quoters_[this->next_quoter_]->_this ();
 }
 
-
-// Constructor
-
-Quoter_i::Quoter_i (const char *name,
-                    const unsigned char use_LifeCycle_Service,
+Quoter_i::Quoter_i (bool use_LifeCycle_Service,
                     PortableServer::POA_ptr poa_ptr)
   : use_LifeCycle_Service_ (use_LifeCycle_Service),
     poa_var_ (PortableServer::POA::_duplicate (poa_ptr))

@@ -13,7 +13,6 @@ TAO_FT_Endpoint_Selector_Factory::~TAO_FT_Endpoint_Selector_Factory ()
   delete this->ft_endpoint_selector_;
 }
 
-
 TAO_Invocation_Endpoint_Selector *
 TAO_FT_Endpoint_Selector_Factory::get_selector ()
 {

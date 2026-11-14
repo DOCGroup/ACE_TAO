@@ -1,13 +1,7 @@
 #include "UDP_i.h"
 
-// Constructor
-UDP_i::UDP_i (CORBA::ORB_ptr o) :
-  orb_(CORBA::ORB::_duplicate (o))
-{
-}
-
-// Destructor
-UDP_i::~UDP_i ()
+UDP_i::UDP_i (CORBA::ORB_ptr o)
+  : orb_ (CORBA::ORB::_duplicate (o))
 {
 }
 

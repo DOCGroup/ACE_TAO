@@ -2,6 +2,7 @@
  *  @file IO_Cntl_Msg.h
  *  @author Doug Schmidt
  */
+//==========================================================================
 
 #ifndef ACE_IO_CNTL_MSG_H
 #define ACE_IO_CNTL_MSG_H

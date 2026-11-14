@@ -21,7 +21,9 @@ class Initiator_i : public POA_Initiator
 public:
   Initiator_i (Object_A_ptr object_A_ptr,
                   Object_B_ptr object_B_ptr);
-  ~Initiator_i () override;
+
+  ~Initiator_i () override = default;
+
   Initiator_i (Initiator_i const &) = delete;
   Initiator_i (Initiator_i &&) = delete;
   Initiator_i &operator= (Initiator_i const &) = delete;

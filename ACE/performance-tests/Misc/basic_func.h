@@ -3,6 +3,7 @@
  *  @brief For use with basic_perf.cpp.
  *  @author David Levine
  */
+//=============================================================================
 
 #ifndef BASIC_FUNC_H
 #define BASIC_FUNC_H
@@ -30,7 +31,7 @@ extern int A,BB,C,D,E,F;
 # define DO_SOMETHING
 #endif /* ACE_HAS_OPTIMIZED_NULL_FUNCTIONS */
 
-/// An external (global) function.
+// An external (global) function.
 void func ();
 
 // A class with no virtual functions.

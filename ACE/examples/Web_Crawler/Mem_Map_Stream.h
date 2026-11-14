@@ -2,6 +2,7 @@
  *  @file Mem_Map_Stream.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
+//=============================================================================
 
 #ifndef _MEM_MAP_STREAM_H
 #define _MEM_MAP_STREAM_H
@@ -135,7 +136,6 @@ public:
 
   /// Returns 1 if we're at the end of the HTTP stream, else 0.
   virtual int eof () const;
-
 
   /*
   typedef ACE_NOOP_Creation_Strategy<Svc_Handler>

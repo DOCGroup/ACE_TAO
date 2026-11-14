@@ -517,8 +517,7 @@ Cubit_Client::cube_short (int i)
         ret_short = cubit_->cube_short (arg_short);
       }
 
-
-      this->call_count_++;
+      ++this->call_count_;
 
       if (TAO_debug_level > 2)
         {
@@ -596,8 +595,7 @@ Cubit_Client::cube_octet (int i)
         ret_octet = this->cubit_->cube_octet (arg_octet);
       }
 
-
-      this->call_count_++;
+      ++this->call_count_;
 
       if (TAO_debug_level > 2)
         {
@@ -642,8 +640,7 @@ Cubit_Client::cube_long (int i)
         ret_long = this->cubit_->cube_long (arg_long);
       }
 
-
-      this->call_count_++;
+      ++this->call_count_;
 
       if (TAO_debug_level > 2)
         {

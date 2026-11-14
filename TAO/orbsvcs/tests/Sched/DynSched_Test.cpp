@@ -29,7 +29,6 @@ public:
                                RtecScheduler::RT_Info &info);
   // Registers an RT_Info.
 
-
 #if 0 /* not currently used */
   static void setup_conjunction (RtecScheduler::RT_Info &info,
                                  const char *entry_point);
@@ -47,6 +46,8 @@ public:
                            char const *heading);
   // Creates the schedule, runs timelines.
 };
+
+// Initializes an RT_Info.
 
 void
 DynSched_Test::setup_rt_info (RtecScheduler::RT_Info &info,
@@ -76,6 +77,8 @@ DynSched_Test::setup_rt_info (RtecScheduler::RT_Info &info,
   info.info_type = RtecScheduler::OPERATION;
   info.volatile_token = 0;
 }
+
+// Registers an RT_Info.
 
 int
 DynSched_Test::register_rt_info (ACE_DynScheduler &scheduler,
@@ -121,7 +124,6 @@ DynSched_Test::setup_conjunction (RtecScheduler::RT_Info &info,
   info.volatile_token = 0;
 }
 
-
 // Sets up a disjunction.
 
 void
@@ -148,7 +150,6 @@ DynSched_Test::setup_disjunction (RtecScheduler::RT_Info &info,
   info.volatile_token = 0;
 }
 #endif /* not currently used */
-
 
 // Creates the schedule, runs timelines.
 

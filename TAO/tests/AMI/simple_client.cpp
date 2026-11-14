@@ -4,6 +4,7 @@
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
+//=============================================================================
 
 #include "ace/Get_Opt.h"
 #include <cstring>
@@ -56,7 +57,12 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class Handler : public POA_A::AMI_AMI_TestHandler
 {
 public:
-  Handler () = default;
+  Handler (Client_Options const &options, Client_State &state)
+    : options_ (options)
+    , state_ (state)
+  {
+  }
+
   ~Handler () override = default;
   Handler (Handler const &) = delete;
   Handler &operator= (Handler const &) = delete;

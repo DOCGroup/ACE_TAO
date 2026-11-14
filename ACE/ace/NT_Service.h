@@ -150,8 +150,9 @@ public:
   void svc_handle (const SERVICE_STATUS_HANDLE new_svc_handle);
   /// @}
 
-  /// @name Service Control Manager operations
-  /// @{
+  // = Methods which can be used to do SCP-like functions. The first group
+  // are used to register/insert and remove the service's definition in the
+  // SCM registry.
 
   /// Sets the name and description for the service.
   /// If @a desc is 0, it takes the same value as name.

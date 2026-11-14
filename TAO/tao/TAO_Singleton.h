@@ -6,6 +6,7 @@
  *
  *  @author  Ossama Othman <ossama@uci.edu>
  */
+//=============================================================================
 
 #ifndef TAO_SINGLETON_H
 #define TAO_SINGLETON_H

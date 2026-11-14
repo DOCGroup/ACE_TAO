@@ -2,6 +2,7 @@
  *  @file Select_Manager.h
  *  @author Douglas C. Schmidt
  */
+//=============================================================================
 
 #ifndef _SELECT_MANAGER_H
 #define _SELECT_MANAGER_H

@@ -3,6 +3,7 @@
  *  @brief Utilities associated with UTL_Identifier.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
+//=============================================================================
 
 #ifndef BE_IDENTIFIER_HELPER_H
 #define BE_IDENTIFIER_HELPER_H

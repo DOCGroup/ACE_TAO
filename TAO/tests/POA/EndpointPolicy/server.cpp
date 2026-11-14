@@ -118,8 +118,7 @@ make_ior (CORBA::ORB_ptr orb,
   PortableServer::ObjectId_var oid = poa->activate_object (servant);
   CORBA::Object_var o = poa->id_to_reference (oid.in ());
 
-
-  if (host_form == from_hostname || host_form == use_localhost)
+  if (host_form == HostNameForm::from_hostname || host_form == HostNameForm::use_localhost)
     {
       CORBA::String_var ior =
         orb->object_to_string (o.in ());

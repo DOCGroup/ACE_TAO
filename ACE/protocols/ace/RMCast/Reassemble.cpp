@@ -50,7 +50,6 @@ namespace ACE_RMCast
             ACE_OS::abort ();
           }
 
-
           Data const* data = static_cast<Data const*> (m->find (Data::id));
 
           Data_ptr& new_data = e->int_id_;

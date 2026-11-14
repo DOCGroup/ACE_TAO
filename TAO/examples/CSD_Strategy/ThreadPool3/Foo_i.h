@@ -3,7 +3,6 @@
 
 #include "FooS.h"
 
-
 class Foo_i : public virtual POA_Foo
 {
   public:

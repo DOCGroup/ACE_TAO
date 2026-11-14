@@ -3,17 +3,6 @@
 #include "ace/Get_Opt.h"
 #include "ace/Log_Msg.h"
 
-
-ClientApp::ClientApp()
-{
-}
-
-
-ClientApp::~ClientApp()
-{
-}
-
-
 int
 ClientApp::run (int argc, ACE_TCHAR *argv[])
 {

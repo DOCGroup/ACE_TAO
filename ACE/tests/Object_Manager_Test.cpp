@@ -3,6 +3,7 @@
  *  @brief Tests the basic functions of the ACE_Object_Manager.
  *  @author David L. Levine <levine@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include "ace/Object_Manager.h"

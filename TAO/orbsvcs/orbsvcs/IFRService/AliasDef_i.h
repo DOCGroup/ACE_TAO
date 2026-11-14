@@ -1,8 +1,12 @@
+// -*- C++ -*-
+
+//=============================================================================
 /**
  *  @file AliasDef_i.h
  *  @brief AliasDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef TAO_ALIASDEF_I_H
 #define TAO_ALIASDEF_I_H

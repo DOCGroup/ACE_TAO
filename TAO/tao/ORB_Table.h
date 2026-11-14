@@ -3,6 +3,7 @@
  *  @author Ossama Othman
  *  @author Carlos O'Ryan
  */
+//=============================================================================
 
 #ifndef TAO_ORB_TABLE_H
 #define TAO_ORB_TABLE_H

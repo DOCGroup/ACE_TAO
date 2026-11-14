@@ -8,6 +8,7 @@
  *
  *  @author Chris Cleeland <cleeland@ociweb.com>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include "ace/Task.h"

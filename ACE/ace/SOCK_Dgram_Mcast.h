@@ -267,7 +267,7 @@ public:
    */
   int join (ACE_INET_Addr const &mcast_addr,
             int reuse_addr = 1,               // (see above)
-            ACE_TCHAR const *net_if = nullptr);
+            const ACE_TCHAR *net_if = nullptr);
 
   /// Leave a multicast group on a given interface (or all interfaces, if
   /// supported).

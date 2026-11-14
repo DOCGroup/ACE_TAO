@@ -148,7 +148,8 @@ private:
                                 size_t align,
                                 ACE_CDR::ULong length);
 
-  ACE_CDR::Boolean write_wchar_array_i (ACE_CDR::WChar const * x, ACE_CDR::ULong length);
+  ACE_CDR::Boolean write_wchar_array_i (const ACE_CDR::WChar* x,
+                                        ACE_CDR::ULong length);
 
 private:
   /// Set to false when an error occurs.

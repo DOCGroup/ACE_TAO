@@ -3,6 +3,7 @@
  *  @brief tests unbounded array sequences
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "helper.h"
 #include "ub_array_seq.h"

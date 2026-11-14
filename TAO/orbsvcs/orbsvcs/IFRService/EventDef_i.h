@@ -1,8 +1,12 @@
+// -*- C++ -*-
+
+//=============================================================================
 /**
  *  @file EventDef_i.h
  *  @brief EventDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef TAO_EVENTDEF_I_H
 #define TAO_EVENTDEF_I_H

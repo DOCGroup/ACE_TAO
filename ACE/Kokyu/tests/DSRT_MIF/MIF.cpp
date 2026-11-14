@@ -119,7 +119,7 @@ int MyTask::svc ()
   return 0;
 }
 
-int ACE_TMAIN (int,ACE_TCHAR**)
+int ACE_TMAIN (int, ACE_TCHAR **)
 {
   Kokyu::DSRT_ConfigInfo config_info;
 

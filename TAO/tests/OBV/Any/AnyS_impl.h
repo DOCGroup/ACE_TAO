@@ -2,6 +2,7 @@
  *  @file AnyS_impl.h
  *  @author Boris Kolpackov <bosk@ipmce.ru>
  */
+//=============================================================================
 
 #ifndef TAO_ANY_S_IMPL_H
 #define TAO_ANY_S_IMPL_H

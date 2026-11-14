@@ -55,7 +55,6 @@ INS_Locator::async_locate (::IORTable::Locate_ResponseHandler handler, char cons
     }
 }
 
-
 //----------------------------------------------------------------------------------------
 INS_Loc_ResponseHandler::INS_Loc_ResponseHandler (char const *key,
                             ::IORTable::Locate_ResponseHandler handler)

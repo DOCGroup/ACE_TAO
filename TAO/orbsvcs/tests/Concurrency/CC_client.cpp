@@ -7,6 +7,7 @@
  *
  *  @author   Torben Worm <tworm@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "CC_client.h"
 #include <cstring>
@@ -19,22 +20,6 @@
 #include "ace/OS_NS_ctype.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_fcntl.h"
-
-
-// Constructor.
-CC_Client::CC_Client ()
-  : naming_service_ (0),
-    cc_factory_ior_file_ (0),
-    cc_factory_key_ (0),
-    f_handle_ (ACE_INVALID_HANDLE),
-    shutdown_ (0),
-    use_naming_service_ (1),
-    run_basic_tests_ (0),
-    run_extended_tests_ (0),
-    use_script_file_ (0),
-    script_file_ (0)
-{
-}
 
 CC_Client::~CC_Client ()
 {
@@ -432,7 +417,6 @@ CC_Client::init (int argc, ACE_TCHAR **argv)
                                  this->argv_[0]),
                                 -1);
             }
-
 
           CORBA::Object_var factory_object =
             this->orb_->string_to_object (this->cc_factory_key_);

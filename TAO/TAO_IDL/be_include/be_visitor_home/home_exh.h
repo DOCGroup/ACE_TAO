@@ -6,6 +6,7 @@
  *
  *  @author Jeff Parsons
  */
+//=============================================================================
 
 #ifndef _BE_HOME_HOME_EXH_H_
 #define _BE_HOME_HOME_EXH_H_

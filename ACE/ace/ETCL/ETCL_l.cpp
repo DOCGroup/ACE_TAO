@@ -444,6 +444,7 @@ ACE_END_VERSIONED_NAMESPACE_DECL
  *  @file ETCL_l.cpp
  *  @author Carlos O'Ryan <coryan@uci.edu> based on previous work by Seth Widoff <sbw1@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "ace/ETCL/ETCL_Interpreter.h"
 #include "ace/ETCL/ETCL_y.h"
@@ -1571,7 +1572,6 @@ YY_BUFFER_STATE b;
     yy_load_buffer_state();
   }
   }
-
 
 #ifndef YY_NO_SCAN_BUFFER
 #ifdef YY_USE_PROTOS

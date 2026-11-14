@@ -3,6 +3,7 @@
  * @brief Header file for recursive type Any insertion and extraction test.
  * @author Ossama Othman
  */
+//=============================================================================
 
 #ifndef HELLO_H
 #define HELLO_H
@@ -13,7 +14,7 @@ class Hello
   : public virtual POA_Test::Hello
 {
 public:
-  Hello (CORBA::ORB_ptr orb);
+  explicit Hello (CORBA::ORB_ptr orb);
   Hello (Hello const &) = delete;
   Hello &operator= (Hello const &) = delete;
   Hello (Hello &&) = delete;

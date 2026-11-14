@@ -3,6 +3,7 @@
  *  @brief Concrete visitor for the interface_fwd class
  *  @author Aniruddha Gokhale
  */
+//=============================================================================
 
 #ifndef TAO_BE_VISITOR_INTERFACE_FWD_H
 #define TAO_BE_VISITOR_INTERFACE_FWD_H

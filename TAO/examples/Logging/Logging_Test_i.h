@@ -6,6 +6,7 @@
  *
  *  @author   Sergio Flores-Gaitan <sergio@cs.wustl.edu>   Matt Braun <mjb2@cec.wustl.edu>
  */
+//=============================================================================
 
 #ifndef _LOG_CLIENT_H
 #define _LOG_CLIENT_H
@@ -41,6 +42,10 @@ public:
   Logger_Client (Logger_Client&&) = delete;
   Logger_Client& operator= (Logger_Client const&) = delete;
   Logger_Client& operator= (Logger_Client&&) = delete;
+
+  Logger_Client () = default;
+
+  ~Logger_Client () = default;
 
   /// Initialize the client communication endpoint with server.
   int init (int argc, ACE_TCHAR **argv);

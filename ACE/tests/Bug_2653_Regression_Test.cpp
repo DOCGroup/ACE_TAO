@@ -9,6 +9,7 @@
  *
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include <cstring>
@@ -21,8 +22,7 @@
 #include "ace/OS_NS_unistd.h"
 #include <memory>
 
-
-static char const *message =
+static const char *message =
 "Hello there! Hope you get this message";
 
 class Watchdog : public ACE_Task_Base

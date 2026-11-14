@@ -29,7 +29,6 @@ TAO_FTEC_Event_Channel::~TAO_FTEC_Event_Channel()
     delete ec_impl_;
 }
 
-
 void setup_object_group(TAO_FTEC_Event_Channel* es,
                        CosNaming::NamingContext_ptr naming_context,
                        TAO_FTEC_Event_Channel::MEMBERSHIP membership,
@@ -98,7 +97,6 @@ TAO_FTEC_Event_Channel::activate(TAO_FTEC_Event_Channel::MEMBERSHIP membership)
 
     TAO_EC_Event_Channel_Attributes attr (persistent_poa_.in (),
       persistent_poa_.in ());
-
 
     TAO_FTEC_Event_Channel_Impl* ec {};
     ACE_NEW_THROW_EX (ec,

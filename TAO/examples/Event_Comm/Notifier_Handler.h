@@ -2,6 +2,7 @@
  *  @file Notifier_Handler.h
  *  @author Douglas C. Schmidt (d.schmidt@vanderbilt.edu) and Pradeep Gore (pradeep@cs.wustl.edu)
  */
+//=============================================================================
 
 #ifndef _NOTIFIER_HANDLER_H
 #define _NOTIFIER_HANDLER_H
@@ -27,7 +28,9 @@ public:
   /// This constructor gets the notifier object from the Naming
   /// Service.
   Notifier_Handler () = default;
-  virtual ~Notifier_Handler () = default;
+
+  ~Notifier_Handler () = default;
+
   Notifier_Handler (Notifier_Handler const &) = delete;
   Notifier_Handler &operator= (Notifier_Handler const &) = delete;
   Notifier_Handler (Notifier_Handler &&) = delete;

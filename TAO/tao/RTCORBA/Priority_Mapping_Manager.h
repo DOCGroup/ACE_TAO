@@ -5,7 +5,6 @@
  *  @author Marina Spivak (marina@cs.wustl.edu)
  */
 
-
 #ifndef TAO_PRIORITY_MAPPING_MANAGER_H
 #define TAO_PRIORITY_MAPPING_MANAGER_H
 #include /**/ "ace/pre.h"

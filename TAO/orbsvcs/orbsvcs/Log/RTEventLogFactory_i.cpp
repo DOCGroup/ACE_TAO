@@ -31,8 +31,7 @@ TAO_RTEventLogFactory_i::init (CORBA::ORB_ptr orb,
 {
   TAO_LogMgr_i::init (orb, poa);
 
-
-  PortableServer::POA_var defPOA =
+  PortableServer::POA_var const defPOA =
     this->_default_POA ();
 
   TAO_EC_Event_Channel_Attributes const attr (defPOA.in (), defPOA.in ());

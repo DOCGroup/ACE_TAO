@@ -6,6 +6,7 @@
  *
  *  @author James CE Johnson <jcej@lads.com>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include "ace/Thread.h"

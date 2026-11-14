@@ -4,7 +4,6 @@
 #include "Options.h"
 #include "Supplier_Router.h"
 
-
 #if defined (ACE_HAS_THREADS)
 
 using SUPPLIER_FACTORY = Acceptor_Factory<Supplier_Handler, SUPPLIER_KEY>;

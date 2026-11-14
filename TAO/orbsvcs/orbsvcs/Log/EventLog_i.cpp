@@ -30,9 +30,6 @@ TAO_EventLog_i::~TAO_EventLog_i ()
 {
   this->event_channel_->destroy ();
 
-  delete this->event_channel_;
-}
-
 DsLogAdmin::Log_ptr
 TAO_EventLog_i::copy (DsLogAdmin::LogId &id)
 {

@@ -328,7 +328,6 @@ ACE_ARGV_T<CHAR_TYPE>::~ACE_ARGV_T ()
       ACE_OS::free ((void *) this->argv_[i]);
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
-
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_Allocator::instance()->free (this->argv_);
   ACE_Allocator::instance()->free (this->buf_);

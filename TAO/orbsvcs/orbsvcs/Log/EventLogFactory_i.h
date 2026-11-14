@@ -44,13 +44,10 @@ class TAO_EventLog_Serv_Export TAO_EventLogFactory_i :
 
 {
 public:
-  TAO_EventLogFactory_i (TAO_EventLogFactory_i const &) = delete;
-  TAO_EventLogFactory_i (TAO_EventLogFactory_i &&) = delete;
-  TAO_EventLogFactory_i & operator= (TAO_EventLogFactory_i const &) = delete;
-  TAO_EventLogFactory_i & operator= (TAO_EventLogFactory_i &&) = delete;
-  /// @name Initialization and termination
-  /// @{
+  //= Initialization and termination code.
+
   TAO_EventLogFactory_i ();
+
   ~TAO_EventLogFactory_i () override;
   /// @}
 

@@ -2,6 +2,7 @@
  *  @file Timer_Hash.h
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef ACE_TIMER_HASH_H
 #define ACE_TIMER_HASH_H

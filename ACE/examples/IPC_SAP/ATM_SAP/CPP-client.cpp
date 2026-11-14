@@ -5,7 +5,6 @@
 #include "ace/Log_Msg.h"
 #include <memory>
 
-
 #if defined (ACE_HAS_ATM)
 
 #define MAX_LEAVES  32

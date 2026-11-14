@@ -6,6 +6,7 @@
  *
  * @author Frank Rehberger
  */
+//=========================================================================
 
 #include "ace/Log_Msg.h"
 #include <cstring>

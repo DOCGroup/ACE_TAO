@@ -2,6 +2,7 @@
  *  @file demux_test_server.cpp
  *  @author Aniruddha Gokhale
  */
+//=============================================================================
 
 #include "demux_test_server.h"
 #include "tao/debug.h"
@@ -236,8 +237,7 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
                   CORBA::String_var ior = this->orb_->object_to_string
                     (demux_var.in ());
 
-
-                  ACE_OS::fprintf (this->ior_fp_, "%s\n", ior.in ());
+                  ACE_OS::fprintf (this->ior_fp_.get (), "%s\n", ior.in ());
                 }
               catch (const CORBA::Exception& ex)
                 {
@@ -279,8 +279,7 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
                   CORBA::String_var ior = this->orb_->object_to_string
                     (demux_var.in ());
 
-
-                  ACE_OS::fprintf (this->ior_fp_, "%s\n", ior.in ());
+                  ACE_OS::fprintf (this->ior_fp_.get (), "%s\n", ior.in ());
                 }
               catch (const CORBA::Exception& ex)
                 {

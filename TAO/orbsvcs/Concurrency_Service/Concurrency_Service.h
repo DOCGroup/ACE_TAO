@@ -6,6 +6,7 @@
  *
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef _CONCURRENCY_SERVICE_H
 #define _CONCURRENCY_SERVICE_H
@@ -43,6 +44,7 @@ public:
   /// Constructor taking the command-line arguments.
   Concurrency_Service (int argc,
                        ACE_TCHAR **argv);
+
   ~Concurrency_Service ();
 
   /// Initialize the Concurrency Service with the arguments.

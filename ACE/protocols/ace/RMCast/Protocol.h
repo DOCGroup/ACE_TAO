@@ -745,7 +745,6 @@ namespace ACE_RMCast
 
       size_t addr_size (ss.total_length ());
 
-
       is >> addr;
       is >> port;
 
@@ -930,7 +929,6 @@ namespace ACE_RMCast
       ss << port;
 
       size_t block_size (ss.total_length ());
-
 
       // num_of_blocks = size / block_size
       //

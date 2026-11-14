@@ -232,6 +232,7 @@ ST_AMH_Server::write_ior_to_file (CORBA::String_var iorstr)
   return 0;
 }
 
+// ------------------------------------------------------------------------
 //
 static ACE_THR_FUNC_RETURN start_server(void* _arg)
 {
@@ -260,6 +261,7 @@ static ACE_THR_FUNC_RETURN start_client(void* _arg)
   return ACE_THR_FUNC_RETURN_NULL;
 }
 
+// ------------------------------------------------------------------------
 //
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

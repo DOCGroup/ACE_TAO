@@ -6,6 +6,7 @@
  *
  *  @author Angelo Corsaro
  */
+//=============================================================================
 
 #ifndef _BE_VISITOR_OPERATION_DIRECT_PROXY_IMPL_SS_H_
 #define _BE_VISITOR_OPERATION_DIRECT_PROXY_IMPL_SS_H_

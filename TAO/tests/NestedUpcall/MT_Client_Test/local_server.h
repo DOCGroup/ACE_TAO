@@ -34,7 +34,9 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 class MT_Server
 {
 public:
-  MT_Server ();
+  /// Default constructor
+  MT_Server () = default;
+
   ~MT_Server ();
 
   /// Initialize the MT_Server state - parsing arguments and ...

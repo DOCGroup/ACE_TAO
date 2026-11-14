@@ -182,6 +182,8 @@ TAO_Notify_Method_Request_Dispatch::unmarshal (
 
 ///////////////////////////////////////////////////////////////////////////////
 
+/*******************************************************************/
+
 // Constuct construct from another method request+event
 // event is passed separately because we may be using a copy
 // of the one in the previous method request

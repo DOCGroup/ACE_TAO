@@ -40,6 +40,8 @@ public:
   Airplane_i (Airplane_i &&) = delete;
   Airplane_i &operator= (Airplane_i &&) = delete;
 
+  ~Airplane_i () override = default;
+
   /// Returns a random plane.
   char *get_plane () override;
 };

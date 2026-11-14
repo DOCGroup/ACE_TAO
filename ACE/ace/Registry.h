@@ -2,6 +2,7 @@
  *  @file Registry.h
  *  @author Irfan Pyarali (irfan@cs.wustl.edu)
  */
+//=============================================================================
 
 #ifndef ACE_REGISTRY_H
 #define ACE_REGISTRY_H
@@ -243,9 +244,7 @@ public:
     /// Delete object with @a name in @c this context
     int unbind (ACE_TString const &name);
 
-    /// @}
-    /// @name Naming context operations
-    /// @{
+    // The following interfaces are for Naming Context
 
     /// Create new @c naming_context
     int new_context (Naming_Context &naming_context);

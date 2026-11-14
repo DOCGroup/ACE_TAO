@@ -2,6 +2,7 @@
  *  @file Quoter_i.h
  *  @author Darrell Brunsch <brunsch@uci.edu>
  */
+//=============================================================================
 
 #ifndef QUOTER_IMPL_H
 #define QUOTER_IMPL_H
@@ -28,10 +29,11 @@ class Quoter_i: public POA_Stock::Quoter
 public:
   /// Constructor (use_LifeCycle_Service is true if the LifeCycle_Service should be used
   /// instead of the Quoter Generic_Factory
-  Quoter_i (const char *obj_name = "",
-            const unsigned char use_LifeCycle_Service = 0,
-            PortableServer::POA_ptr poa_ptr = nullptr);
-  ~Quoter_i () override;
+  explicit Quoter_i (bool use_LifeCycle_Service,
+                     PortableServer::POA_ptr poa_ptr = nullptr);
+
+  ~Quoter_i () override = default;
+
   Quoter_i (Quoter_i const &) = delete;
   Quoter_i &operator= (Quoter_i const &) = delete;
   Quoter_i (Quoter_i &&) = delete;
@@ -79,7 +81,9 @@ class Quoter_Factory_i: public POA_Stock::Quoter_Factory
 public:
   /// Constructor that takes in the number of quoters in the pool.
   Quoter_Factory_i (size_t num, PortableServer::POA_ptr poa_ptr);
-  ~Quoter_Factory_i () override;
+
+  ~Quoter_Factory_i () override = default;
+
   Quoter_Factory_i (Quoter_Factory_i const &) = delete;
   Quoter_Factory_i &operator= (Quoter_Factory_i const &) = delete;
   Quoter_Factory_i (Quoter_Factory_i &&) = delete;

@@ -702,11 +702,14 @@ prep_timer ()
   itime0.it_value.tv_sec = 3600;
   itime0.it_value.tv_usec = 0;
 
-
-  getrusage (RUSAGE_SELF, &ru0);
-  fprintf(stdout, "\n");
-  fprintf(stdout, "beginning user time = %d sec and %d usec\n", ru0.ru_utime.tv_sec, ru0.ru_utime.tv_usec);
-  fprintf(stdout, "beginning sys time = %d sec and %d usec\n", ru0.ru_stime.tv_sec, ru0.ru_stime.tv_usec);
+  getrusage (RUSAGE_SELF, std::addressof (ru0));
+  std::fprintf (stdout, "\n");
+  std::fprintf (stdout, "beginning user time = %lld sec and %lld usec\n",
+           static_cast<long long> (ru0.ru_utime.tv_sec),
+           static_cast<long long> (ru0.ru_utime.tv_usec));
+  std::fprintf (stdout, "beginning sys time = %lld sec and %lld usec\n",
+           static_cast<long long> (ru0.ru_stime.tv_sec),
+           static_cast<long long> (ru0.ru_stime.tv_usec));
 
   /* Init REAL Timer */
   if (setitimer (ITIMER_REAL, &itime0, 0))

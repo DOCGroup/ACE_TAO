@@ -24,7 +24,7 @@ class TAO_Notify_Lanes_Consumer
   : public POA_CosNotifyComm::StructuredPushConsumer
 {
 public:
-  TAO_Notify_Lanes_Consumer (TAO_Notify_ORB_Objects& orb_objects);
+  explicit TAO_Notify_Lanes_Consumer (TAO_Notify_ORB_Objects& orb_objects);
   TAO_Notify_Lanes_Consumer (TAO_Notify_Lanes_Consumer const&) = delete;
   TAO_Notify_Lanes_Consumer& operator= (TAO_Notify_Lanes_Consumer const&) = delete;
   TAO_Notify_Lanes_Consumer (TAO_Notify_Lanes_Consumer&&) = delete;
@@ -58,7 +58,7 @@ protected:
   ACE_CString event_type_;
 
   // = Methods
-  ~TAO_Notify_Lanes_Consumer () override;
+  ~TAO_Notify_Lanes_Consumer () override = default;
 
   // = ServantBase operations
   PortableServer::POA_ptr _default_POA () override;

@@ -3,6 +3,7 @@
  * @brief It is only used by Priority_Reactor_Test.cpp.
  *  @author Carlos O'Ryan <coryan@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef ACE_TESTS_PRIORITY_REACTOR_TEST_H
 #define ACE_TESTS_PRIORITY_REACTOR_TEST_H

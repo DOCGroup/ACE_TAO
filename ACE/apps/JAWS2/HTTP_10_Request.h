@@ -3,7 +3,6 @@
 
 #include "HTTPU/http_request.h"
 
-
 class JAWS_HTTP_10_Request : public HTTP_Request, public HTTP_HCodes
 {
 public:

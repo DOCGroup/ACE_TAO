@@ -3,6 +3,7 @@
  *  @author Jeff Parsons <parsons@cs.wustl.edu> based on previous work by
  *  @author Seth Widoff <sbw1@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef ETCL_INTERPRETER_H
 #define ETCL_INTERPRETER_H
@@ -54,7 +55,7 @@ private:
   static ACE_SYNCH_MUTEX parserMutex__;
 };
 
-/// Functions we need for parsing.
+// Functions we need for parsing.
 extern int yyparse ();
 extern void yyrestart (FILE*);
 extern int yylex ();

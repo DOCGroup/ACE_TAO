@@ -3,6 +3,7 @@
  *  @brief This class implements the Event_Types IDL interface.
  *  @author Torsten Kuepper derived from the Echo example TAO/example/Simple/echo of Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef ECHO_I_H
 #define ECHO_I_H
@@ -12,14 +13,15 @@
 class Checkpoint_i : public POA_Checkpoint
 {
 public:
-  Checkpoint_i ();
-  ~Checkpoint_i () override;
+  Checkpoint_i () = default;
   Checkpoint_i (Checkpoint_i const&) = delete;
   Checkpoint_i (Checkpoint_i&&) = delete;
   Checkpoint_i& operator= (Checkpoint_i const&) = delete;
   Checkpoint_i& operator= (Checkpoint_i&&) = delete;
 
-  void put_event (Event * e) override;
+  ~Checkpoint_i () override = default;
+
+  void put_event (Event *event) override;
 
   Event_List *get_critical_events () override;
 

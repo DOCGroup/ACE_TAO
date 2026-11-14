@@ -5,6 +5,7 @@
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  *  @author David A. Hanvey <d.hanvey@qub.ac.uk>
  */
+//=============================================================================
 
 #ifndef TAO_TLS_BASICLOG_I_H
 #define TAO_TLS_BASICLOG_I_H
@@ -43,10 +44,6 @@ class TAO_Log_Serv_Export TAO_BasicLog_i :
   public POA_DsLogAdmin::BasicLog
 {
 public:
-  TAO_BasicLog_i (TAO_BasicLog_i const &) = delete;
-  TAO_BasicLog_i (TAO_BasicLog_i &&) = delete;
-  TAO_BasicLog_i &operator= (TAO_BasicLog_i const &) = delete;
-  TAO_BasicLog_i &operator= (TAO_BasicLog_i &&) = delete;
   TAO_BasicLog_i (CORBA::ORB_ptr orb,
                   PortableServer::POA_ptr poa,
                   TAO_LogMgr_i &logmgr_i,

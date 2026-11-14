@@ -47,6 +47,8 @@ public:
   StockDistributor_i &operator= (StockDistributor_i const &) = delete;
   StockDistributor_i &operator= (StockDistributor_i &&) = delete;
 
+  ~StockDistributor_i () override;
+
   /**
    * Insert StockNameConsumer object and its priority into the StockDistributor
    * object's subscribers' map.
@@ -136,8 +138,10 @@ class  StockQuoter_i
   : public virtual POA_Stock::StockQuoter
 {
 public:
-  StockQuoter_i ();
-  ~StockQuoter_i () override;
+  StockQuoter_i () = default;
+
+  ~StockQuoter_i () override = default;
+
   StockQuoter_i (StockQuoter_i const &) = delete;
   StockQuoter_i (StockQuoter_i &&) = delete;
   StockQuoter_i &operator= (StockQuoter_i const &) = delete;
@@ -174,6 +178,8 @@ public:
   StockDistributorHome_i (StockDistributorHome_i &&) = delete;
   StockDistributorHome_i &operator= (StockDistributorHome_i const &) = delete;
   StockDistributorHome_i &operator= (StockDistributorHome_i &&) = delete;
+
+  ~StockDistributorHome_i () override;
 
   /**
    * Return the StockDistributor object created by the Constructor.

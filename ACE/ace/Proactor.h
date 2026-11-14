@@ -591,7 +591,6 @@ protected:
   /// Mutex to protect work with lists.
   ACE_SYNCH_MUTEX mutex_;
 
-
 private:
   /// Deny access since member-wise won't work...
   ACE_Proactor (const ACE_Proactor &);

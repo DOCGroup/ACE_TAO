@@ -3,6 +3,7 @@
  *   @brief HTIOP implementation of PP Framework Endpoint interface.
  *  @author  Marina Spivak <marina@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef HTIOP_ENDPOINT_H
 #define HTIOP_ENDPOINT_H
@@ -62,8 +63,26 @@ namespace TAO
       Endpoint& operator= (Endpoint const&) = delete;
       Endpoint& operator= (Endpoint&&) = delete;
 
-      /// @name TAO_Endpoint overrides
-      /// @{
+      /// Constructor.  This is the most efficient constructor since it
+      /// does not require any address resolution processing.
+      Endpoint (const char *host,
+                CORBA::UShort port,
+                const char *htid,
+                const ACE::HTBP::Addr &addr);
+
+      Endpoint (const ACE::HTBP::Addr &addr,
+                int use_dotted_decimal_addresses);
+
+      /// Constructor.  This constructor is used when decoding endpoints.
+      Endpoint (const char *host,
+                CORBA::UShort port,
+                const char *htid);
+
+      ~Endpoint () override;
+
+      // = Implementation of abstract TAO_Endpoint methods.  See
+      // Endpoint.h for their documentation.
+
       TAO_Endpoint *next () override;
       int addr_to_string (char *buffer, size_t length) override;
       virtual void reset_hint ();

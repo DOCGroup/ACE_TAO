@@ -34,7 +34,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class ctest_impl : public virtual POA_ctest
 {
 public:
-  ctest_impl (CORBA::ORB_ptr orb)
+  explicit ctest_impl (CORBA::ORB_ptr orb)
     : orb_ (CORBA::ORB::_duplicate (orb))
   {
   }

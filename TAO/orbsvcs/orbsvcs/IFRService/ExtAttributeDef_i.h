@@ -1,8 +1,12 @@
+// -*- C++ -*-
+
+//=============================================================================
 /**
  *  @file ExtAttributeDef_i.h
  *  @brief ExtAttributeDef_i servant class.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
+//=============================================================================
 
 #ifndef TAO_EXTATTRIBUTEDEF_I_H
 #define TAO_EXTATTRIBUTEDEF_I_H

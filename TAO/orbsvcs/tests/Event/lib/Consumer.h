@@ -2,6 +2,7 @@
  *  @file Consumer.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
+//=============================================================================
 
 #ifndef EC_CONSUMER_H
 #define EC_CONSUMER_H

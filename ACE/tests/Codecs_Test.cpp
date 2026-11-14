@@ -3,12 +3,12 @@
  *  @brief Checks the functionality of the ACE Codecs class.
  *  @author Krishnakumar B <kitty@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include "ace/Codecs.h"
 #include <memory>
 #include "ace/ACE.h"
-
 
 // Don't change the strings thinking that they are typos
 
@@ -38,7 +38,6 @@ encode_decode_stream (ACE_Byte const * stream, size_t length)
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Base64 encoded stream = %C\n"),
               encodeBuf));
-
 
   std::unique_ptr<ACE_Byte[]> cleanup_encodeBuf (encodeBuf);
 

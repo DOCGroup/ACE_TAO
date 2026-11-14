@@ -31,7 +31,9 @@ class My_Test_Object :
 public:
   My_Test_Object (CORBA::Short id = 0);
 
-  ~My_Test_Object () override;
+  ~My_Test_Object ();
+
+  // = Interface implementation accessor methods.
 
   /// Sets the test object's id.
   void id (CORBA::Short id) override;
@@ -123,6 +125,7 @@ do_equivalence_objectgroup_test (
   int c_depth,
   int o_breadth);
 
+//==============================================================================
 //
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
@@ -1042,8 +1045,8 @@ do_failover_objectgroup_test (
                           RC_ERROR);
     }
 
-    ACE_TCHAR const *test_group = ACE_TEXT ("test_group");
-    ACE_TCHAR const *policy     = ACE_TEXT ("round");
+    const ACE_TCHAR * test_group = ACE_TEXT ("test_group");
+    const ACE_TCHAR * policy     = ACE_TEXT ("round");
 
     if (RC_SUCCESS != svc.group_create (test_group, policy))
     {
@@ -1073,6 +1076,7 @@ do_failover_objectgroup_test (
   return RC_SUCCESS;
 }
 
+//==============================================================================
 //
 /// Persistence Name Test
 int

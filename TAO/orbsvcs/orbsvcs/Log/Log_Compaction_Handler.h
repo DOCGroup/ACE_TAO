@@ -31,13 +31,10 @@ class TAO_Log_Serv_Export TAO_Log_Compaction_Handler
   : public ACE_Event_Handler
 {
 public:
-  TAO_Log_Compaction_Handler (TAO_Log_Compaction_Handler const &) = delete;
-  TAO_Log_Compaction_Handler (TAO_Log_Compaction_Handler &&) = delete;
-  TAO_Log_Compaction_Handler &operator= (TAO_Log_Compaction_Handler const &) = delete;
-  TAO_Log_Compaction_Handler &operator= (TAO_Log_Compaction_Handler &&) = delete;
   TAO_Log_Compaction_Handler (ACE_Reactor * reactor,
                               TAO_Log_i * log,
                               ACE_Time_Value const & interval);
+
   ~TAO_Log_Compaction_Handler () override;
 
   /// Schedule Timer.

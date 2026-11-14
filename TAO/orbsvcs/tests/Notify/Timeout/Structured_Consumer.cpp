@@ -19,7 +19,6 @@ public:
   int parse_args (int argc, ACE_TCHAR* argv[]) override;
 };
 
-
 int
 Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {

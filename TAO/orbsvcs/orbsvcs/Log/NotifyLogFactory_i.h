@@ -48,7 +48,8 @@ public:
   /// Constructor - default.
   TAO_NotifyLogFactory_i ();
 
-  TAO_NotifyLogFactory_i (CosNotifyChannelAdmin::EventChannelFactory_ptr ecf);
+  explicit TAO_NotifyLogFactory_i (CosNotifyChannelAdmin::EventChannelFactory_ptr ecf);
+
   ~TAO_NotifyLogFactory_i () override;
   /// @}
 
@@ -74,8 +75,7 @@ public:
         CosNotification::QoSProperties const & initial_qos,
         CosNotification::AdminProperties const & initial_admin) override;
 
-  /// @name CosNotifyChannelAdmin::ConsumerAdmin methods
-  /// @{
+  // = Methods from CosNotifyChannelAdmin::ConsumerAdmin.
   CosNotifyChannelAdmin::AdminID MyID () override;
 
   CosNotifyChannelAdmin::EventChannel_ptr MyChannel () override;

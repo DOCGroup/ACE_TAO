@@ -3,6 +3,7 @@
  *   @brief Tests bounded wide string
  *  @author   Jeff Parsons
  */
+//=============================================================================
 
 #ifndef PARAM_TEST_BOUNDED_WSTRING_H
 #define PARAM_TEST_BOUNDED_WSTRING_H

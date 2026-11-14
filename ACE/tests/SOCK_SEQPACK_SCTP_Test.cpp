@@ -198,8 +198,7 @@ Client(void *arg)
                 ACE_TEXT ("Association.disable (ACE_NONBLOCK)")));
   }
 
-
-  if (-1 == Stream.recv_n (&b, 1, std::addressof (tv), &bytes))
+  if (-1 == Stream.recv_n (&b, 1, &tv, &bytes))
   {
     ACE_ERROR ((LM_ERROR,
                 ACE_TEXT ("(%P|%t) %p\n"),

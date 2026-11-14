@@ -6,6 +6,7 @@
  *
  *  @author Douglas C. Schmidt
  */
+//=============================================================================
 
 #ifndef _CM_CLIENT_H
 #define _CM_CLIENT_H

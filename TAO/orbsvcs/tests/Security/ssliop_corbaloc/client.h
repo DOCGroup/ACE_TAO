@@ -223,7 +223,8 @@ public:
   /// Constructor.  Takes in an orb pointer.
   Persistent_Test_Begin (CORBA::ORB_ptr orb,
                          FILE * ior_output_file);
-  ~Persistent_Test_Begin () override;
+
+  ~Persistent_Test_Begin () override = default;
 
   /// Execute the persistent test (part 1) code.
   int execute (TAO_Naming_Client &root_context) override;
@@ -254,8 +255,9 @@ public:
   /// Constructor.  Takes in an orb pointer and the ior received from
   /// @c Persistent_Test_Begin.
   Persistent_Test_End (CORBA::ORB_ptr orb,
-                       ACE_TCHAR const * ior);
-  ~Persistent_Test_End () override;
+                       ACE_TCHAR const *ior);
+
+  ~Persistent_Test_End () override = default;
 
   /// Execute the persistent test (part 2).
   int execute (TAO_Naming_Client &root_context) override;
@@ -284,8 +286,9 @@ private:
 class CosNaming_Client : public ACE_Task_Base
 {
 public:
-  CosNaming_Client ();
-  ~CosNaming_Client ();
+  CosNaming_Client () = default;
+
+  ~CosNaming_Client () = default;
   CosNaming_Client (CosNaming_Client const &) = delete;
   CosNaming_Client (CosNaming_Client &&) = delete;
   CosNaming_Client &operator= (CosNaming_Client const &) = delete;

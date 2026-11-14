@@ -34,7 +34,6 @@
 #include "ace/OS_NS_netdb.h"
 #include <memory>
 
-
 using SVC_HANDLER = ACE_Svc_Handler<ACE_SOCK_Stream, ACE_NULL_SYNCH>;
 
 class Client : public SVC_HANDLER
@@ -282,8 +281,7 @@ Server::handle_timeout (ACE_Time_Value const &,
 //               "SERVER HANDLE = %H\n",
 //               this->get_handle ()));
 
-
-  this->call_count_++;
+  ++this->call_count_;
 
   if (this->call_count_ > 10)
     {

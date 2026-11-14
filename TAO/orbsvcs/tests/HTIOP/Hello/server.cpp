@@ -68,7 +68,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       IORTable::Table_var ior_table =
         IORTable::Table::_narrow(obj.in());
 
-      // Get the NameService root context.
+      //------- Get NameService Root Context
 
       obj =
         orb->resolve_initial_references("NameService");

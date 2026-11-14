@@ -3,6 +3,7 @@
  *  @brief This class implements the interface calls for RMI.
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef GRID_CLIENT_I_H
 #define GRID_CLIENT_I_H
@@ -21,8 +22,10 @@
 class Grid_Client_i
 {
 public:
-  Grid_Client_i ();
-  virtual ~Grid_Client_i ();
+  Grid_Client_i () = default;
+
+  ~Grid_Client_i () = default;
+
   Grid_Client_i (Grid_Client_i const&) = delete;
   Grid_Client_i (Grid_Client_i&&) = delete;
   Grid_Client_i& operator= (Grid_Client_i const&) = delete;

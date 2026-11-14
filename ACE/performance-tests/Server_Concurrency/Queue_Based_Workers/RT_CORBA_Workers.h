@@ -69,6 +69,7 @@ private:
   ACE_Manual_Event event_;
 };
 
+/**************************************************************/
 /**
  * @class Input_Task
  *
@@ -122,6 +123,7 @@ private:
   Synchronisers &synch_;
 };
 
+/**************************************************************/
 /**
  * @class Synchronisers
  *

@@ -1443,7 +1443,6 @@ ACE_CC_YY_BUFFER_STATE b;
   }
   }
 
-
 #ifndef ACE_CC_YY_NO_SCAN_BUFFER
 #ifdef ACE_CC_YY_USE_PROTOS
 ACE_CC_YY_BUFFER_STATE ace_cc_yy_scan_buffer( char *base, ace_cc_yy_size_t size )

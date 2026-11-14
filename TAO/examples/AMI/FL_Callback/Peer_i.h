@@ -2,6 +2,7 @@
  *  @file Peer_i.h
  *  @author Carlos O'Ryan
  */
+//=============================================================================
 
 #ifndef PEER_I_H
 #define PEER_I_H
@@ -38,7 +39,9 @@ class Peer_i : public POA_Peer
 {
 public:
   Peer_i ();
-  ~Peer_i () override;
+
+  ~Peer_i () override = default;
+
   Peer_i (Peer_i const &) = delete;
   Peer_i &operator= (Peer_i const &) = delete;
   Peer_i (Peer_i &&) = delete;

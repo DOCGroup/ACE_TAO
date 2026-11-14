@@ -2,6 +2,7 @@
  *  @file SML_Client.h
  *  @author Douglas C. Schmidt
  */
+//=============================================================================
 
 #ifndef _SML_CLIENT_H
 #define _SML_CLIENT_H

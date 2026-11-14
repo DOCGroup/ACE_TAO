@@ -20,6 +20,7 @@
  *
  *  @author   Torben Worm <tworm@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef _CC_LOCKSET_H
 #define _CC_LOCKSET_H

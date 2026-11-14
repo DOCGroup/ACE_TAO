@@ -7,6 +7,7 @@
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu> modified by  Alexander Libman <alibman@baltimore.com> from original test_proactor.cpp
  */
+//=============================================================================
 
 #include "ace/Signal.h"
 #include <cstring>
@@ -28,7 +29,6 @@
 #include "ace/streams.h"
 
 #include "ace/Task.h"
-
 
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO) || defined (ACE_HAS_AIO_CALLS)
   // This only works on Win32 platforms and on Unix platforms

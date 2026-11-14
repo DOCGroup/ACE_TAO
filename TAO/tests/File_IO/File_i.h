@@ -6,6 +6,7 @@
  *
  *  @author  Irfan Pyarali
  */
+//=============================================================================
 
 #include "FileS.h"
 
@@ -27,12 +28,13 @@ public:
   class Descriptor : public POA_File::Descriptor
   {
   public:
-    Descriptor (PortableServer::POA_ptr poa);
-    ~Descriptor () override;
+    explicit Descriptor (PortableServer::POA_ptr poa);
     Descriptor (Descriptor const &) = delete;
     Descriptor (Descriptor &&) = delete;
     Descriptor &operator= (Descriptor const &) = delete;
     Descriptor &operator= (Descriptor &&) = delete;
+
+    ~Descriptor () override = default;
 
     /// Returns the default POA of this object
     PortableServer::POA_ptr _default_POA () override;
@@ -72,6 +74,8 @@ public:
     System (System &&) = delete;
     System &operator= (System const &) = delete;
     System &operator= (System &&) = delete;
+
+    ~System () override = default;
 
     ///Returns the default POA of this object
     PortableServer::POA_ptr _default_POA () override;

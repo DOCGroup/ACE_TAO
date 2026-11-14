@@ -2,6 +2,7 @@
  *  @file Search_Struct.h
  *  @author Douglas C. Schmidt
  */
+//=============================================================================
 
 #ifndef _SEARCH_STRUCT_H
 #define _SEARCH_STRUCT_H

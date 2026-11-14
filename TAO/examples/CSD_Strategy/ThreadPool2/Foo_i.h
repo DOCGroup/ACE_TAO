@@ -30,7 +30,6 @@ class Foo_i : public virtual POA_Foo
 
     void done() override;
 
-
   private:
     CORBA::Long value_;
 

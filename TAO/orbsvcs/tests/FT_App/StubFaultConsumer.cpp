@@ -9,7 +9,9 @@ StubFaultConsumer::StubFaultConsumer ()
 {
 }
 
-StubFaultConsumer::~StubFaultConsumer () = default;
+StubFaultConsumer::~StubFaultConsumer ()
+{
+}
 
 ::PortableServer::POA_ptr StubFaultConsumer::_default_POA ()
 {

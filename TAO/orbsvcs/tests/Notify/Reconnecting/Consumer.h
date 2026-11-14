@@ -4,9 +4,8 @@
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
 
-
-#ifndef RECONNECTNG_CONSUMER_H
-#define RECONNECTNG_CONSUMER_H
+#ifndef RECONNECTING_CONSUMER_H
+#define RECONNECTING_CONSUMER_H
 
 #include "orbsvcs/CosNotifyChannelAdminC.h"
 #include "orbsvcs/CosNamingC.h"

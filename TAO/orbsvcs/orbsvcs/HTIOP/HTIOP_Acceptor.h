@@ -3,6 +3,7 @@
  *  @brief HTIOP specific acceptor processing
  *  @author Priyanka Gontla <gontla_p@ociweb.com>
  */
+//=============================================================================
 
 #ifndef HTIOP_ACCEPTOR_H
 #define HTIOP_ACCEPTOR_H
@@ -61,6 +62,8 @@ namespace TAO
       Acceptor (Acceptor&&) = delete;
       Acceptor& operator= (Acceptor const&) = delete;
       Acceptor& operator= (Acceptor&&) = delete;
+
+      ~Acceptor () override;
 
       /// @@ Helper method for the implementation repository, should go
       ///    away

@@ -11,6 +11,7 @@
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
+//=============================================================================
 
 #ifndef FAULT_DETECTOR_I_H_
 #define FAULT_DETECTOR_I_H_

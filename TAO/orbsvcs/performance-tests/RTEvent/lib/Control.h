@@ -27,7 +27,6 @@ public:
            CORBA::ORB_ptr orb,
            PortableServer::POA_ptr poa);
 
-  /// Destructor
   ~Control () override;
 
   /// @{

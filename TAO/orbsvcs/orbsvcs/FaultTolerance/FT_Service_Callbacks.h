@@ -59,7 +59,6 @@ public:
   CORBA::ULong hash_ft (TAO_Profile *p,
                         CORBA::ULong m) override;
 
-
   /// Verify condition for  permanent forward is given,
   /// both parameters must provide group attributes.
   CORBA::Boolean is_permanent_forward_condition (

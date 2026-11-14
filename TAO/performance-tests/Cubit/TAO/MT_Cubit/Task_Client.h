@@ -5,6 +5,7 @@
  *  @author Sergio Flores-Gaitan
  *  @author and Nagarajan Surendran.
  */
+//=============================================================================
 
 #ifndef TASK_CLIENT_H
 #define TASK_CLIENT_H
@@ -246,6 +247,7 @@ public:
           int argc,
           ACE_TCHAR **argv,
           u_int id);
+
   ~Client ();
   Client (Client const &) = delete;
   Client (Client &&) = delete;

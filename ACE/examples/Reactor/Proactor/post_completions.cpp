@@ -20,6 +20,7 @@
  *
  *  @author  Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_main.h"
@@ -33,7 +34,6 @@
 
 // Keep track of how many completions are still expected.
 static ACE_Atomic_Op <ACE_SYNCH_MUTEX, size_t> Completions_To_Go;
-
 
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO) || defined (ACE_HAS_AIO_CALLS)
 // This only works on Win32 platforms and on Unix platforms supporting

@@ -4,6 +4,7 @@
  *  @author Gerhard Lenzer
  *  @author and Douglas C. Schmidt
  */
+//=============================================================================
 
 #ifndef ACE_NAME_HANDLER_H
 #define ACE_NAME_HANDLER_H

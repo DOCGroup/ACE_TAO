@@ -5,6 +5,7 @@
  *  @author Sumedh Mungee
  *  @author Sergio Flores-Gaitan and Nagarajan Surendran.
  */
+//=============================================================================
 
 #include "ace/Task.h"
 
@@ -35,7 +36,8 @@ extern "C" STATUS vmeDevCreate (char *);
 class Client_i : public virtual MT_Priority
 {
 public:
-  Client_i ();
+  Client_i () = default;
+
   ~Client_i () override;
   Client_i (Client_i const &) = delete;
   Client_i (Client_i &&) = delete;

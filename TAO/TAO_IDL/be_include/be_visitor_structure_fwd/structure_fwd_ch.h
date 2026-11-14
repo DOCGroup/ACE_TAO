@@ -3,6 +3,7 @@
  *  @brief Concrete visitor for the be_structure_fwd node.
  *  @author Jeff Parsons
  */
+//=============================================================================
 
 #ifndef _BE_INTERFACE_STRUCTURE_FWD_CH_H_
 #define _BE_INTERFACE_STRUCTURE_FWD_CH_H_

@@ -3,6 +3,7 @@
  *  @brief Concrete visitor to generate code for TypeCodes
  *  @author Aniruddha Gokhale
  */
+//=============================================================================
 
 #ifndef TAO_BE_VISITOR_TYPECODE_H
 #define TAO_BE_VISITOR_TYPECODE_H

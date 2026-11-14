@@ -3,6 +3,7 @@
  * @brief Regression test for ACE_Array_Map.
  * @author Ossama Othman
  */
+//=============================================================================
 
 #include "test_config.h"
 

@@ -3,6 +3,7 @@
  *  @brief This class implements the Echo IDL interface.
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef ECHO_I_H
 #define ECHO_I_H

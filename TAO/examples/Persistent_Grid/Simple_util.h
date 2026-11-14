@@ -3,6 +3,7 @@
  *  @brief The classe define the templates for the client and server.
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef TAO_UTIL_H
 #define TAO_UTIL_H
@@ -26,8 +27,10 @@ template <class Servant>
 class Server
 {
 public:
-  Server ();
-  ~Server ();
+  Server () = default;
+
+  ~Server () = default;
+
   Server (Server const&) = delete;
   Server (Server&&) = delete;
   Server& operator= (Server const&) = delete;
@@ -88,8 +91,10 @@ template <class InterfaceObj, class Var>
 class Client
 {
 public:
-  Client ();
-  ~Client ();
+  Client () = default;
+
+  ~Client () = default;
+
   Client (Client const&) = delete;
   Client (Client&&) = delete;
   Client& operator= (Client const&) = delete;

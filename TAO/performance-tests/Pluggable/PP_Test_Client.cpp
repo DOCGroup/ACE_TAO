@@ -50,11 +50,8 @@ ACE_TIMEPROBE_EVENT_DESCRIPTIONS (PP_Test_Client_Timeprobe_Description,
 
 #endif /* ACE_ENABLE_TIMEPROBES */
 
-// Constructor.
-PP_Test_Client::PP_Test_Client (int shutdown)
-  : orb_ (0),
-    factory_key_ (0),
-    loop_count_ (1),
+PP_Test_Client::PP_Test_Client (bool shutdown)
+  : loop_count_ (1),
     shutdown_ (shutdown),
     objref_ (Pluggable_Test::_nil ()),
     call_count_ (0),

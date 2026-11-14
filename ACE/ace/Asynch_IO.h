@@ -239,8 +239,7 @@ public:
    */
   int cancel ();
 
-  /// @name Access methods
-  /// @{
+  // = Access methods.
 
   /// Return the underlying proactor.
   ACE_Proactor* proactor () const;

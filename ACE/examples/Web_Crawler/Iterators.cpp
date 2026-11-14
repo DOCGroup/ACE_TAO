@@ -157,7 +157,7 @@ URL_Download_Iterator::next (ACE_CString &buffer)
 {
   size_t len = BUFSIZ;
 
-  char const *buf = this->url_.stream ().recv (len);
+  const char *buf = this->url_.stream ().recv (len);
 
   if (buf == nullptr)
     {

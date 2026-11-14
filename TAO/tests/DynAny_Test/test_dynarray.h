@@ -3,6 +3,7 @@
  *  @brief Header file for class to test DynArray.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #if !defined (TEST_DYNARRAY_H)
 #define TEST_DYNARRAY_H

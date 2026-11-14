@@ -1,8 +1,12 @@
+// -*- C++ -*-
+
+//=============================================================================
 /**
  *  @file ExtLocalInterfaceDef_i.h
  *  @brief ExtLocalInterfaceDef_i servant class.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
+//=============================================================================
 
 #ifndef TAO_EXTLOCALINTERFACEDEF_I_H
 #define TAO_EXTLOCALINTERFACEDEF_I_H

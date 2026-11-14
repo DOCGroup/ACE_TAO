@@ -3,6 +3,7 @@
  * @brief Tests system and user exceptions
  *  @author Carlos O'Ryan
  */
+//=============================================================================
 
 #ifndef PARAM_TEST_EXCEPTION_H
 #define PARAM_TEST_EXCEPTION_H

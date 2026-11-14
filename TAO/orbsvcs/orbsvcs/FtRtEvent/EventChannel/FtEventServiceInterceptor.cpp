@@ -33,9 +33,9 @@ CachedRequestTable::update (ACE_CString const &client_id,
   return -1;
 }
 
-
-CORBA::Any
-CachedRequestTable::get_result (ACE_CString const &client_id)
+void
+CachedRequestTable::get_result (ACE_CString const &client_id,
+                                CORBA::Any& result)
 {
   TableImpl::ENTRY *entry {};
   if (table_.find(client_id, entry)) {
@@ -95,9 +95,7 @@ retrieve_ft_request_context(
 
   cdr.reset_byte_order (static_cast<int> (byte_order));
 
-
-  if ((cdr >> ft_request_service_context) == 0)
-  {
+  if (!(cdr >> ft_request_service_context))
     throw CORBA::BAD_PARAM ();
   }
 }

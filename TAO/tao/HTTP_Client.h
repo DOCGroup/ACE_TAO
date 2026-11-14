@@ -6,6 +6,7 @@
  *
  *  @author Stoyan Paunov
  */
+//=============================================================================
 
 #ifndef TAO_HTTP_CLIENT_H
 #define TAO_HTTP_CLIENT_H

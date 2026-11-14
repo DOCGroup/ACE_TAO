@@ -4,6 +4,7 @@
  *  @author Sumedh Mungee
  *  @author Sergio Flores-Gaitan and Nagarajan Surendran.
  */
+//=============================================================================
 
 #ifndef _MT_CUBIT_TIMER_H
 #define _MT_CUBIT_TIMER_H

@@ -79,6 +79,8 @@ TAO_EC_Auto_Command<T>::disallow_command ()
   this->allow_command_ = false;
 }
 
+//***************************************************************************
+
 template <class T>
 ACE_INLINE
 TAO_EC_Shutdown_Command<T>::TAO_EC_Shutdown_Command ()

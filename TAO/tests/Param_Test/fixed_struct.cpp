@@ -3,6 +3,7 @@
  *  @brief tests fixed sized structs
  *  @author   Aniruddha Gokhale
  */
+//=============================================================================
 
 #include "helper.h"
 #include "fixed_struct.h"

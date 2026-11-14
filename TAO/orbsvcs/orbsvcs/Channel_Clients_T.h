@@ -1,3 +1,6 @@
+// -*- C++ -*-
+
+//=============================================================================
 /**
  *  @file Channel_Clients_T.h
  *  @author Tim Harrison (harrison@cs.wustl.edu) and Douglas Schmidt (d.schmidt@vanderbilt.edu)
@@ -7,6 +10,7 @@
  *  accomplished with adapters to prevent the use of multiple
  *  inheritance (which is this root of all evil.)
  */
+//=============================================================================
 
 #ifndef ACE_CHANNEL_CLIENTS_T_H
 #define ACE_CHANNEL_CLIENTS_T_H

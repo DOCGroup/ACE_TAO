@@ -226,8 +226,7 @@ Policy_Tester::create_objects ()
                         "Unable to create Object!\n"))
     return -1;
 
-
-  CORBA::String_var o_ior =
+  CORBA::String_var const o_ior =
     this->orb_->object_to_string (over_object.in ());
 
   ACE_DEBUG ((LM_DEBUG,

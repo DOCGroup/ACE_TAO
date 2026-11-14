@@ -8,6 +8,7 @@
  *
  *  @author   Phil Mesnier <mesnier_p@ociweb.com>
  */
+//=============================================================================
 
 #include "Wchar_IBM1047_ISO8859_Factory.h"
 #include "ace/Log_Msg.h"

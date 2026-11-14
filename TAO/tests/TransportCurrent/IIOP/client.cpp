@@ -83,6 +83,8 @@ private:
   int use_dii_too_;
 };
 
+/// Ctor
+
 Worker::Worker (Test::Transport::CurrentTest_ptr server,
                 int niterations,
                 int use_dii_too)
@@ -175,7 +177,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              ior),
                             -1);
         }
-
 
       try
         {

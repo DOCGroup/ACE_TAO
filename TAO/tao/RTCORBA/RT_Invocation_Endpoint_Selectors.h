@@ -9,7 +9,6 @@
  *  @author Priyanka Gontla <pgontla@ece.uci.edu>
  */
 
-
 #ifndef TAO_RT_INVOCATION_ENDPOINT_SELECTOR_H
 #define TAO_RT_INVOCATION_ENDPOINT_SELECTOR_H
 

@@ -176,7 +176,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         retval = 1;
       }
 
-
       if (!test_invalid_compression_factory (manager.in ()))
       {
         retval = 1;

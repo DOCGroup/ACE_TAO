@@ -136,8 +136,7 @@ Multicast_Manager::get_host_entry (char const *host)
       hp = ACE_OS::gethostbyname (host);
     }
 
-
-  return hp == 0 ? 0 : static_cast<hostent *> (ACE_OS::memcpy (std::addressof (host_entry), hp, sizeof *hp));
+  return hp == nullptr ? nullptr : static_cast<hostent *> (std::memcpy (&host_entry, hp, sizeof *hp));
 }
 
 // Adds an additional new host to the list of host machines.

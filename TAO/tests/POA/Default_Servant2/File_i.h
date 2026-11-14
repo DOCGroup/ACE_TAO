@@ -27,8 +27,8 @@ public:
   class Descriptor : public POA_File::Descriptor
   {
   public:
-    Descriptor (PortableServer::POA_ptr poa);
-    ~Descriptor ();
+    explicit Descriptor (PortableServer::POA_ptr poa);
+
     Descriptor (Descriptor const &) = delete;
     Descriptor &operator= (Descriptor const &) = delete;
     Descriptor (Descriptor &&) = delete;

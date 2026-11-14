@@ -3,6 +3,7 @@
  *  @brief Encapsulation of rules for generating null return values
  *  @author Jeff Parsons
  */
+//=============================================================================
 
 #ifndef BE_VISITOR_NULL_RETURN_VALUE_H
 #define BE_VISITOR_NULL_RETURN_VALUE_H

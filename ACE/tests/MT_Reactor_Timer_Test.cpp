@@ -8,13 +8,13 @@
  *
  *  @author Steve Huston <shuston@riverace.com>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include "MT_Reactor_Timer_Test.h"
 #include "ace/ACE.h"
 #include "ace/OS_NS_unistd.h"
 #include <memory>
-
 
 #if defined (ACE_HAS_THREADS)
 

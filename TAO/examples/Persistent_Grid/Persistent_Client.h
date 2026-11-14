@@ -3,6 +3,7 @@
  *  @brief This class implements the interface calls for RMI.
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef PERSISTENT_CLIENT_I_H
 #define PERSISTENT_CLIENT_I_H
@@ -21,8 +22,10 @@
 class Persistent_Client_i
 {
 public:
-  Persistent_Client_i ();
-  virtual ~Persistent_Client_i ();
+  Persistent_Client_i () = default;
+
+  ~Persistent_Client_i () = default;
+
   Persistent_Client_i (Persistent_Client_i const&) = delete;
   Persistent_Client_i (Persistent_Client_i&&) = delete;
   Persistent_Client_i& operator= (Persistent_Client_i const&) = delete;

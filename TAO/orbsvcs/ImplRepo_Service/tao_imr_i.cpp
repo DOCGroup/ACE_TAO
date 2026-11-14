@@ -270,13 +270,10 @@ TAO_IMR_Op::display_server_information (const ImplementationRepository::ServerIn
   ORBSVCS_DEBUG ((LM_DEBUG, "  Activation Mode: %C\n", act));
   ORBSVCS_DEBUG ((LM_DEBUG, "  Number of retries: %d\n%C", limit - 1, locked_out));
 
-
-  for (CORBA::ULong i = 0; i < info.startup.environment.length (); ++i)
-    {
-      ORBSVCS_DEBUG ((LM_DEBUG, "Environment Variable: %C=%C\n",
-      info.startup.environment[i].name.in (),
-      info.startup.environment[i].value.in ()));
-    }
+  for (CORBA::ULong i {}; i < info.startup.environment.length (); ++i)
+    ORBSVCS_DEBUG ((LM_DEBUG, "Environment Variable: %C=%C\n",
+    info.startup.environment[i].name.in (),
+    info.startup.environment[i].value.in ()));
 
   if (info.startup.activation == ImplementationRepository::PER_CLIENT)
     {
@@ -916,6 +913,9 @@ TAO_IMR_Op_Register::parse (int argc, ACE_TCHAR **argv)
     }
   return 0;
 }
+
+// ============================================================================
+// = Run methods
 
 int
 TAO_IMR_Op_Activate::run ()

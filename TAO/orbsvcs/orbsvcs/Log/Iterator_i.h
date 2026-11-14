@@ -38,11 +38,8 @@ class TAO_Log_Serv_Export TAO_Iterator_i
     public ACE_Event_Handler
 {
 public:
-  TAO_Iterator_i (TAO_Iterator_i const &) = delete;
-  TAO_Iterator_i (TAO_Iterator_i &&) = delete;
-  TAO_Iterator_i &operator= (TAO_Iterator_i const &) = delete;
-  TAO_Iterator_i &operator= (TAO_Iterator_i &&) = delete;
   TAO_Iterator_i (PortableServer::POA_ptr poa, ACE_Reactor * reactor);
+
   ~TAO_Iterator_i () override;
 
   /// Gets a list of LogRecords.

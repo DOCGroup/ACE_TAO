@@ -25,7 +25,6 @@ public:
   int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 
-
 int
 Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
@@ -72,6 +71,7 @@ create_consumeradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
   return CosNotifyChannelAdmin::ConsumerAdmin::_duplicate (admin.in ());
 }
 
+using Consumers = std::array<Notify_Structured_Push_Consumer*, max_consumers>;
 
 static void
 create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,

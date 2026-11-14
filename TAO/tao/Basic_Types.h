@@ -2,6 +2,7 @@
  *  @file Basic_Types.h
  *  @authors Jeff Parsons
  */
+//=============================================================================
 
 #ifndef TAO_BASIC_TYPES_H
 #define TAO_BASIC_TYPES_H

@@ -2,6 +2,7 @@
  *  @file MEM_Stream.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef ACE_MEM_STREAM_H
 #define ACE_MEM_STREAM_H

@@ -35,7 +35,7 @@
       ));                     \
     return /* value goes here */
 
-static char const *criterion_initial_value = "INITIAL_VALUE";
+static const char * criterion_initial_value = "INITIAL_VALUE";
 
 //////////////////////////////////////////////////////
 // FT_ReplicaFactory_i  Construction/destruction

@@ -5,7 +5,6 @@
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 
-
 #ifndef TAO_STRATEGIES_ORB_INITIALIZER_H
 #define TAO_STRATEGIES_ORB_INITIALIZER_H
 

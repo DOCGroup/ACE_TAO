@@ -6,6 +6,7 @@
  *
  *  @author Steve Huston <shuston@riverace.com>
  */
+//=============================================================================
 
 #ifndef ACE_TESTS_MEM_STREAM_TEST_H
 #define ACE_TESTS_MEM_STREAM_TEST_H

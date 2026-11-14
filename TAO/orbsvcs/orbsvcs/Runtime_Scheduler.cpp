@@ -302,7 +302,7 @@ ACE_Runtime_Scheduler::set_rt_info_enable_state (RtecScheduler::handle_t handle,
   }
 }
 
-void ACE_Runtime_Scheduler::set_dependency_enable_state_seq (RtecScheduler::Dependency_Set const & dependencies)
+void ACE_Runtime_Scheduler::set_dependency_enable_state_seq (const RtecScheduler::Dependency_Set & dependencies)
   // This method sets the enable state of a sequence of dependencies.
 {
   ACE_UNUSED_ARG (dependencies);

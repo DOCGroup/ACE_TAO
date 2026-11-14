@@ -29,7 +29,10 @@ ACE::HTBP::Stream::dump () const
 {
 }
 
-/// Recv an @a n byte buffer from the connected socket.
+//---------------------------------------------------------------------------
+// = I/O functions.
+
+/// Recv an <n> byte buffer from the connected socket.
 ssize_t
 ACE::HTBP::Stream::recv (void *buf, size_t n, int flags, ACE_Time_Value const* timeout) const
 {

@@ -7,6 +7,7 @@
  *
  *  @author Prashant Jain <pjain@cs.wustl.edu> and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include "ace/Get_Opt.h"

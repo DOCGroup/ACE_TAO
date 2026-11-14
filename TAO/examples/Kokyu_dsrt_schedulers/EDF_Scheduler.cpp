@@ -298,7 +298,6 @@ EDF_Scheduler::send_request (PortableInterceptor::ClientRequestInfo_ptr ri)
   // Add this context to the service context list.
   ri->add_request_service_context (sc, 0);
 
-
 #ifdef KOKYU_DSRT_LOGGING
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t|%T): send_request : ")
@@ -400,7 +399,6 @@ EDF_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr ri,
       ACE_OS::memcpy (&int_guid,
                       guid.get_buffer (),
                       guid.length ());
-
 
 #ifdef KOKYU_DSRT_LOGGING
       ACE_DEBUG ((LM_DEBUG,

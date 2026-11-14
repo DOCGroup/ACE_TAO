@@ -6,6 +6,7 @@
  *
  *  @author Martin Corino <mcorino@remedy.nl>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include "ace/Auto_Event.h"

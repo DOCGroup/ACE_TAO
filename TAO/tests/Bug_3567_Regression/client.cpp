@@ -2,6 +2,7 @@
  *  @file client.cpp
  *  @brief A client which uses the AMI callback model.
  */
+//=============================================================================
 
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"

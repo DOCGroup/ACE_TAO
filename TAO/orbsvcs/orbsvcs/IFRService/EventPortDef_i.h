@@ -1,8 +1,12 @@
+// -*- C++ -*-
+
+//=============================================================================
 /**
  *  @file EventPortDef_i.h
  *  @brief EventPortDef_i servant class.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
+//=============================================================================
 
 #ifndef TAO_EVENTPORTDEF_I_H
 #define TAO_EVENTPORTDEF_I_H

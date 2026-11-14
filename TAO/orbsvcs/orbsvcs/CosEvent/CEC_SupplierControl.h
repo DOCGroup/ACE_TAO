@@ -6,6 +6,7 @@
  *
  * http://doc.ece.uci.edu/~coryan/EC/
  */
+//=============================================================================
 
 #ifndef TAO_CEC_SUPPLIERCONTROL_H
 #define TAO_CEC_SUPPLIERCONTROL_H

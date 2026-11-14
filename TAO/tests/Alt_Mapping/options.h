@@ -3,6 +3,8 @@
  *  @brief Options for the Param_Test application
  *  @author Aniruddha Gokhale
  */
+//=============================================================================
+
 #ifndef OPTIONS_H
 #define OPTIONS_H
 
@@ -38,6 +40,8 @@ public:
   Options (Options &&) = delete;
   Options &operator= (Options const &) = delete;
   Options &operator= (Options &&) = delete;
+
+  ~Options () = default;
 
   /// Parses the arguments passed on the command line.
   int parse_args (int argc, ACE_TCHAR **argv);

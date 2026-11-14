@@ -3,6 +3,8 @@
 #include "tao/debug.h"
 #include "Simple.h"
 
+//***************************************************************************
+
 Event_AnyPushConsumer::Event_AnyPushConsumer (Simple_Test *test_client)
   : test_client_ (test_client)
 {

@@ -43,13 +43,11 @@ public:
     FtRtecEventComm::ObjectId const& supplier_admin_oid,
     FtRtecEventComm::ObjectId const& consumer_admin_oid);
 
-
   // = The RtecEventChannelAdmin::EventChannel methods...
   virtual RtecEventChannelAdmin::ConsumerAdmin_ptr
       for_consumers () override;
 
-
-  virtual RtecEventChannelAdmin::SupplierAdmin_ptr
+  RtecEventChannelAdmin::SupplierAdmin_ptr
       for_suppliers () override;
 
   void get_state (FtRtecEventChannelAdmin::EventChannelState &s) override;
@@ -62,7 +60,7 @@ public:
 
    virtual ::FtRtecEventChannelAdmin::ObjectId * connect_push_consumer (
         RtecEventComm::PushConsumer_ptr push_consumer,
-        RtecEventChannelAdmin::ConsumerQOS const & qos);
+        const RtecEventChannelAdmin::ConsumerQOS & qos);
 
     virtual ::FtRtecEventChannelAdmin::ObjectId * connect_push_supplier (
         RtecEventComm::PushSupplier_ptr push_supplier,
@@ -88,8 +86,8 @@ public:
   /// the activation...
   TAO_FTEC_SupplierAdmin* supplier_admin () const;
 
-  TAO_FTEC_ProxyPushSupplier* find_proxy_push_supplier(FtRtecEventChannelAdmin::ObjectId const& id);
-  TAO_FTEC_ProxyPushConsumer* find_proxy_push_consumer(FtRtecEventChannelAdmin::ObjectId const& id);
+  TAO_FTEC_ProxyPushSupplier* find_proxy_push_supplier(const FtRtecEventChannelAdmin::ObjectId& id);
+  TAO_FTEC_ProxyPushConsumer* find_proxy_push_consumer(const FtRtecEventChannelAdmin::ObjectId& id);
 
   CORBA::Object_var make_iogr(CORBA::Object_ptr obj);
 

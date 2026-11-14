@@ -8,12 +8,7 @@ class AMI_Manager
   : public virtual POA_Test::Manager
 {
 public:
-  AMI_Manager (CORBA::ORB_ptr orb);
-  AMI_Manager (AMI_Manager const &) = delete;
-  AMI_Manager (AMI_Manager &&) = delete;
-  AMI_Manager &operator= (AMI_Manager const &) = delete;
-  AMI_Manager &operator= (AMI_Manager &&) = delete;
-  // Constructor
+  explicit AMI_Manager (CORBA::ORB_ptr orb);
 
   // = The skeleton methods
   void start_workers (CORBA::Short worker_count,
@@ -58,6 +53,12 @@ class Controller_Handler
 public:
   Controller_Handler (TAO_SYNCH_MUTEX *mutex,
                       int *pending_replies);
+
+  void worker_started () override;
+  void worker_started_excep (::Messaging::ExceptionHolder *holder) override;
+  void worker_finished () override;
+  void worker_finished_excep (::Messaging::ExceptionHolder *holder) override;
+
   Controller_Handler (Controller_Handler const &) = delete;
   Controller_Handler (Controller_Handler &&) = delete;
   Controller_Handler &operator= (Controller_Handler const &) = delete;

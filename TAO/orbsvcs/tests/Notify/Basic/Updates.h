@@ -6,6 +6,7 @@
  *
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef NOTIFY_TESTS_UPDATES_H
 #define NOTIFY_TESTS_UPDATES_H
@@ -24,8 +25,7 @@ class Updates;
 class Updates_StructuredPushConsumer : public TAO_Notify_Tests_StructuredPushConsumer
 {
 public:
-  /// Constructor.
-  Updates_StructuredPushConsumer (Updates *test_client);
+  explicit Updates_StructuredPushConsumer (Updates *test_client);
 
   /// Offer change is conveyed here.
   void offer_change (CosNotification::EventTypeSeq const &added, CosNotification::EventTypeSeq const &removed) override;
@@ -37,10 +37,8 @@ protected:
 class Updates_StructuredPushSupplier : public TAO_Notify_Tests_StructuredPushSupplier
 {
 public:
-  /// Constructor.
-  Updates_StructuredPushSupplier (Updates * test_client);
+  explicit Updates_StructuredPushSupplier (Updates *test_client);
 
-  /// Destructor.
   ~Updates_StructuredPushSupplier () override;
 
   /// Subscription change is conveyed here.

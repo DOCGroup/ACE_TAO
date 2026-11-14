@@ -2,6 +2,7 @@
  *  @file SMR_Server.h
  *  @author Douglas C. Schmidt
  */
+//=============================================================================
 
 #ifndef _SMR_SERVER_H
 #define _SMR_SERVER_H

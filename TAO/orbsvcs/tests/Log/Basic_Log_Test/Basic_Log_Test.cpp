@@ -464,14 +464,6 @@ BasicLog_Test::test_retrieval (CORBA::ULong /* numberOfRecordsToWrite */)
 {
   int rc = 0;
 
-  if (!rc)
-    {
-      ACE_DEBUG ((LM_ERROR,"Test of retrieval: succeeded.\n"));
-    }
-
-  return rc;
-}
-
 int
 BasicLog_Test::test_query(CORBA::ULong numberOfRecordsToWrite)
 {

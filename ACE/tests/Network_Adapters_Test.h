@@ -3,6 +3,7 @@
  *  @brief Definitions for Network_Adapters_Test.cpp.
  *  @author Robert S. Iakobashvili <roberti@go-WLAN.com> <coroberti@walla.co.il> Gonzalo A. Diethelm <gonzalo.diethelm@aditiva.com> made aceing
  */
+//=============================================================================
 
 #ifndef ACE_NETWORK_ADAPTERS_TEST_H
 #define ACE_NETWORK_ADAPTERS_TEST_H
@@ -144,8 +145,10 @@ private:
   int connect_to_remote_;
 };
 
-/// Class Stop_Handler - the most important class of the process.
-/// Knows how to stop all this business.
+/*
+ * Class Stop_Handler - the most important class of the process.
+ * Knows how to stop all this business.
+ */
 class Stop_Handler : public ACE_Event_Handler
 {
 public:

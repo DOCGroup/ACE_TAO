@@ -3,6 +3,7 @@
  *  @brief Header file for class containing compiler back end global data.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef TAO_IFR_BE_GLOBAL_H
 #define TAO_IFR_BE_GLOBAL_H
@@ -24,6 +25,12 @@ class AST_Generator;
 class TAO_IFR_BE_Export BE_GlobalData
 {
 public:
+  // = TITLE
+  //    BE_GlobalData
+  //
+  // = DESCRIPTION
+  //    Storage of global data specific to the compiler back end
+  //
   BE_GlobalData ();
   BE_GlobalData (BE_GlobalData const &) = delete;
   BE_GlobalData (BE_GlobalData &&) = delete;

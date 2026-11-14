@@ -69,8 +69,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class Worker : public ACE_Task_Base
 {
 public:
-  Worker (CORBA::ORB_ptr orb);
-  // Constructor
+  Worker (CORBA::ORB_ptr orb, Client_Options const &options);
 
   // = The Task_Base methods
   int svc () override;

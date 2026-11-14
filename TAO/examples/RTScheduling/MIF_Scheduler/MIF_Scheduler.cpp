@@ -159,7 +159,6 @@ MIF_Scheduler::begin_new_scheduling_segment (RTScheduling::Current::IdType const
                   guid->get_buffer (),
                   guid->length ());
 
-
   MIF_Scheduling::SegmentSchedulingParameterPolicy_var sched_param =
     MIF_Scheduling::SegmentSchedulingParameterPolicy::_narrow (sched_policy);
 
@@ -171,7 +170,6 @@ MIF_Scheduler::begin_new_scheduling_segment (RTScheduling::Current::IdType const
                   "%t MIF_Scheduler::begin_scheduling_segment - Importance %d\n",
                   desired_priority));
     }
-
 
   if (desired_priority != 100)
     {
@@ -422,7 +420,6 @@ MIF_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr reque
                   "MIF_Scheduler::receive_request %d\n",
                   gu_id));
 
-
       CORBA::OctetSeq int_buf (sizeof (long));
       int_buf.length (int_buf.maximum ());
       int i = sizeof (long);
@@ -515,7 +512,6 @@ MIF_Scheduler::send_other (PortableInterceptor::ServerRequestInfo_ptr)
                       guid->get_buffer (),
                       guid->length ());
 
-
       ACE_DEBUG ((LM_DEBUG,
                   "MIF_Scheduler::send_other %d\n",
                   count));
@@ -563,7 +559,6 @@ MIF_Scheduler::receive_reply (PortableInterceptor::ClientRequestInfo_ptr)
                   gu_id,
                   importance));
     }
-
 
   DT* new_dt;
   ACE_NEW (new_dt,

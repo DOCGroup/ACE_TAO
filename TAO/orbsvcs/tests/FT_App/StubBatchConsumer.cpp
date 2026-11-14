@@ -7,7 +7,9 @@ StubBatchConsumer::StubBatchConsumer ()
 {
 }
 
-StubBatchConsumer::~StubBatchConsumer () = default;
+StubBatchConsumer::~StubBatchConsumer ()
+{
+}
 
 int StubBatchConsumer::parse_args (int argc, ACE_TCHAR * argv[])
 {

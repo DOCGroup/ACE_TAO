@@ -3,6 +3,7 @@
  *  @brief A tempate instantiation of the codeset translator factory from TAO.
  *  @author   Byron Harris <harrisb@ociweb.com>
  */
+//=============================================================================
 
 #include "UTF16_UCS2_Factory.h"
 

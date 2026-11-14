@@ -5,7 +5,6 @@
  *  @author Yamuna Krishnamurthy (yamuna@oomworks.com)
  */
 
-
 #ifndef TAO_NETWORK_PRIORITY_MAPPING_MANAGER_H
 #define TAO_NETWORK_PRIORITY_MAPPING_MANAGER_H
 #include /**/ "ace/pre.h"

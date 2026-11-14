@@ -1,8 +1,12 @@
+// -*- C++ -*-
+
+//=============================================================================
 /**
  *  @file SequenceDef_i.h
  *  @brief SequenceDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef SEQUENCEDEF_I_H
 #define SEQUENCEDEF_I_H

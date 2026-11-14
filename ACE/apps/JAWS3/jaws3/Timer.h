@@ -47,8 +47,6 @@ public:
   virtual void cancel_timer (long timer_id) = 0;
 };
 
-/// Timer abstraction, corresponding to the left-hand side of the Bridge
-/// pattern.
 class JAWS_Export JAWS_Timer
 {
 public:

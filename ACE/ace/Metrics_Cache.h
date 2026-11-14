@@ -2,6 +2,7 @@
  *  @file Metrics_Cache.h
  *  @author Chris Gill
  */
+//=============================================================================
 
 #ifndef ACE_METRICS_CACHE_H
 #define ACE_METRICS_CACHE_H

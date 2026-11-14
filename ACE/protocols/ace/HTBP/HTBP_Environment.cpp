@@ -60,8 +60,8 @@ ACE::HTBP::Environment::initialize (int use_registry, ACE_TCHAR const* persisten
         }
     }
 
-
-  ACE_NEW_RETURN (this->imp_exp_,
+  ACE_Ini_ImpExp *imp_exp {};
+  ACE_NEW_RETURN (imp_exp,
                   ACE_Ini_ImpExp (*this->config_),
                   -1);
 

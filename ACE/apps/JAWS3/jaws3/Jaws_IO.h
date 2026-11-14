@@ -10,8 +10,6 @@
 class JAWS_IO;
 class JAWS_Event_Completer;
 
-/// I/O interface for the implementation classes on the right-hand side of
-/// the Bridge pattern.
 class JAWS_Export JAWS_IO_Impl
 {
 public:
@@ -119,7 +117,6 @@ public:
                 , ACE_Message_Block *header = nullptr
                 , ACE_Message_Block *trailer = nullptr
                 );
-
 
 private:
   JAWS_IO_Impl *impl_;

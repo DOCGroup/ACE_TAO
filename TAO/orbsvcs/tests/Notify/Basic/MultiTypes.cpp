@@ -3,6 +3,8 @@
 #include "tao/debug.h"
 #include "MultiTypes.h"
 
+//*****************************************************************************************************
+
 MultiTypes_PushConsumer::MultiTypes_PushConsumer (MultiTypes* client)
   :client_ (client)
 {
@@ -64,7 +66,6 @@ MultiTypes::on_received_event (MultiTypes_PushConsumer* consumer)
     ACE_DEBUG ((LM_DEBUG, "PushConsumer received event #%d\n", any_event_count_.value ()));
   }
 
-
   if (disconnect_on_last_event_ == 1)
   {
     consumer->disconnect ();
@@ -86,7 +87,6 @@ MultiTypes::on_received_event (MultiTypes_StructuredPushConsumer* consumer)
     ACE_DEBUG ((LM_DEBUG, "StructuredPushConsumer received event #%d\n", struct_event_count_.value ()));
   }
 
-
   if (disconnect_on_last_event_ == 1)
   {
     consumer->disconnect ();
@@ -107,7 +107,6 @@ MultiTypes::on_received_event (MultiTypes_SequencePushConsumer* consumer)
   {
     ACE_DEBUG ((LM_DEBUG, "SequencePushConsumer received event #%d\n", seq_event_count_.value ()));
   }
-
 
   if (disconnect_on_last_event_ == 1)
   {

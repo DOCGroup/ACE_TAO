@@ -3,6 +3,7 @@
  *  @brief Concrete visitor for the Module class
  *  @author Aniruddha Gokhale
  */
+//=============================================================================
 
 #ifndef TAO_BE_VISITOR_MODULE_H
 #define TAO_BE_VISITOR_MODULE_H

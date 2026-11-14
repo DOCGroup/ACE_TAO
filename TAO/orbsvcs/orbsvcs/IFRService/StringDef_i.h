@@ -1,8 +1,12 @@
+// -*- C++ -*-
+
+//=============================================================================
 /**
  *  @file StringDef_i.h
  *  @brief StringDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef TAO_STRINGDEF_I_H
 #define TAO_STRINGDEF_I_H

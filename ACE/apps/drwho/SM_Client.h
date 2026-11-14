@@ -2,6 +2,7 @@
  *  @file SM_Client.h
  *  @author Douglas C. Schmidt
  */
+//=============================================================================
 
 #ifndef _SM_CLIENT_H
 #define _SM_CLIENT_H

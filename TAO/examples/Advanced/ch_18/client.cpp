@@ -6,6 +6,8 @@
  *  @author MA.Modified for TAO by Mike Moran <mm4@cs.wustl.edu>
  */
 
+#include <cassert>
+#include <iostream>
 
 #include "CCSC.h"        // ORB-specific
 #include "assert.h"

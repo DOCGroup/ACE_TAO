@@ -7,6 +7,7 @@
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de>
  *  @author based on code from Aniruddha Gokhale
  */
+//=============================================================================
 
 #ifndef _BE_VALUETYPE_VALUETYPE_CH_H_
 #define _BE_VALUETYPE_VALUETYPE_CH_H_

@@ -155,7 +155,7 @@ void TAO_FTEC_ProxyPushSupplier::get_state(FtRtecEventChannelAdmin::ProxyPushSup
   }
 }
 
-void TAO_FTEC_ProxyPushSupplier::set_state(FtRtecEventChannelAdmin::ProxyPushSupplierStat const& state)
+void TAO_FTEC_ProxyPushSupplier::set_state(const FtRtecEventChannelAdmin::ProxyPushSupplierStat& state)
 {
   if (!CORBA::is_nil(state.parameter.info().push_consumer.in()))
   {

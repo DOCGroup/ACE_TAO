@@ -23,6 +23,7 @@
  *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include "ace/OS_NS_string.h"
@@ -34,7 +35,6 @@
 #include "ace/Thread_Manager.h"
 #include "ace/TP_Reactor.h"
 #include <memory>
-
 
 #if defined (ACE_HAS_THREADS) && !defined ACE_LACKS_ACCEPT
 
@@ -351,9 +351,8 @@ run_main (int argc, ACE_TCHAR *argv[])
   // Changed the default
   ACE_TP_Reactor sr;
 
-
-  ACE_Reactor new_reactor (std::addressof (sr));
-  ACE_Reactor::instance (std::addressof (new_reactor));
+  ACE_Reactor new_reactor (&sr);
+  ACE_Reactor::instance (&new_reactor);
 
   ACCEPTOR acceptor;
   ACE_INET_Addr accept_addr (rendezvous);

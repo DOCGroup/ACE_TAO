@@ -9,6 +9,7 @@
  *
  * @author  Ossama Othman
  */
+//=============================================================================
 
 #ifndef ACE_ARRAY_MAP_H
 #define ACE_ARRAY_MAP_H

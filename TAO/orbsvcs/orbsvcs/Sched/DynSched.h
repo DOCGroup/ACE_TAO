@@ -19,6 +19,7 @@
 #include "orbsvcs/Sched/SchedEntry.h"
 #include "orbsvcs/Sched/sched_export.h"
 #include "ace/Recursive_Thread_Mutex.h"
+#include <deque>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -96,11 +97,6 @@ public:
     , UNABLE_TO_WRITE_SCHEDULE_FILE
   };
 
-
-  /////////////////////////////
-  // public member functions //
-  /////////////////////////////
-
   virtual ~ACE_DynScheduler ();
 
   ACE_DynScheduler (ACE_DynScheduler const &) = delete;
@@ -119,7 +115,6 @@ public:
   /// Utility function for creating an entry for the
   /// log of anomalies detected during scheduling.
   static Scheduling_Anomaly * create_anomaly (status_t status);
-
 
   /// Initialize the scheduler.
   /**
@@ -199,7 +194,6 @@ public:
 
   /// this prints the entire set of timeline outputs to the specified file
   status_t output_timeline (char const *filename, char const *heading);
-
 
   /// Access a thread priority.
   /**
@@ -286,10 +280,6 @@ protected:
   /// Set the current scheduler status.
   void status (const status_t new_status);
 
-  /////////////////////////////////////////////
-  // protected pure virtual member functions //
-  /////////////////////////////////////////////
-
   /// determine the minimum critical priority number
   virtual Preemption_Priority minimum_critical_priority () = 0;
 
@@ -314,10 +304,6 @@ protected:
     schedule_timeline_entry (Dispatch_Entry &dispatch_entry,
                              ACE_Unbounded_Queue <Dispatch_Entry *>
                                &reschedule_queue) = 0;
-
-  ////////////////////////////
-  // protected data members //
-  ////////////////////////////
 
   /// The minimum OS thread priority value that the application specified (in
   /// its call to init ()).
@@ -448,11 +434,6 @@ private:
 
   /// calculate utilization, frame size, etc.
   status_t calculate_utilization_params ();
-
-private:
-  //////////////////////////
-  // private data members //
-  //////////////////////////
 
   /// This protects access to the scheduler during configuration runs.
   LOCK lock_;

@@ -3,6 +3,7 @@
  *  @brief Define class needed for generating templates.
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
+//=============================================================================
 
 #ifndef ACE_TESTS_BOUND_PTR_TEST_H
 #define ACE_TESTS_BOUND_PTR_TEST_H

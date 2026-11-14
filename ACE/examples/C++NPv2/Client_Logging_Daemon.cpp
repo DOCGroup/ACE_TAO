@@ -210,8 +210,9 @@ ACE_THR_FUNC_RETURN CLD_Handler::forward () {
   return ACE_THR_FUNC_RETURN_NULL;
 }
 
-
-int CLD_Handler::send (ACE_Message_Block *chunk[], size_t &count) {
+int CLD_Handler::send (
+  std::array<ACE_Message_Block_Unique_Ptr, ACE_IOV_MAX> &chunk,
+  size_t &count) {
   iovec iov[ACE_IOV_MAX];
   size_t iov_size;
   int result = 0;
@@ -242,6 +243,8 @@ int CLD_Handler::close () {
   msg_queue_.enqueue_tail (shutdown_message);
   return thr_mgr_.wait ();
 }
+
+/**************************************************************/
 
 int CLD_Acceptor::open (CLD_Handler *handler,
                         ACE_INET_Addr const &local_addr,
@@ -285,6 +288,8 @@ int CLD_Acceptor::handle_close (ACE_HANDLE, ACE_Reactor_Mask) {
   return 0;
 }
 
+/***************************************************/
+
 int CLD_Connector::connect
   (CLD_Handler *handler,
    ACE_INET_Addr const &remote_addr) {
@@ -327,6 +332,8 @@ int CLD_Connector::reconnect () {
   }
   return i == MAX_RETRIES ? -1 : 0;
 }
+
+/*******************************************************/
 
 class Client_Logging_Daemon : public ACE_Service_Object {
 public:

@@ -267,7 +267,6 @@ private:
   ACE_Unbounded_Set <Task_Entry_Link *> callers_;
 };
 
-
 /// Wrapper for dependencies between RT_Infos
 class TAO_RTSched_Export Task_Entry_Link
 {

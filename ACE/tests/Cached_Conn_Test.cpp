@@ -9,8 +9,8 @@
  *
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
+//=============================================================================
 
-#include <memory>
 #ifndef CACHED_CONNECT_TEST
 #define CACHED_CONNECT_TEST
 

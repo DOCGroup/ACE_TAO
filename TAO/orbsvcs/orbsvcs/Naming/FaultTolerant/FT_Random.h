@@ -2,6 +2,7 @@
  *  @file FT_Random.h
  *  @author Kevin Stanley <stanleyk@ociweb.com>
  */
+//=============================================================================
 
 #ifndef FT_RANDOM_H
 #define FT_RANDOM_H

@@ -26,9 +26,9 @@ TAO_DIOP_Profile::object_key_delimiter () const
   return TAO_DIOP_Profile::object_key_delimiter_;
 }
 
-TAO_DIOP_Profile::TAO_DIOP_Profile (ACE_INET_Addr const &addr,
-                                    TAO::ObjectKey const &object_key,
-                                    TAO_GIOP_Message_Version const &version,
+TAO_DIOP_Profile::TAO_DIOP_Profile (const ACE_INET_Addr &addr,
+                                    const TAO::ObjectKey &object_key,
+                                    const TAO_GIOP_Message_Version &version,
                                     TAO_ORB_Core *orb_core)
   : TAO_Profile (TAO_TAG_DIOP_PROFILE,
                  orb_core,

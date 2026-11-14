@@ -3,6 +3,7 @@
  *   @brief Tests bounded string
  *  @author   Carlos O'Ryan
  */
+//=============================================================================
 
 #ifndef PARAM_TEST_BOUNDED_STRING_H
 #define PARAM_TEST_BOUNDED_STRING_H

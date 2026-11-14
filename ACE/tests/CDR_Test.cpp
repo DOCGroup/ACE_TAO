@@ -3,6 +3,7 @@
  *  @brief Checks the functionality of the ACE CDR streams.
  *  @author Istvan Buki <istvan.buki@euronet.be> and Jeff Parsons <parsons@cs.wustl.edu> and Carlos O'Ryan <coryan@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include <cstring>
@@ -15,7 +16,6 @@
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_wchar.h"
-
 
 static int n = 4096;
 static int nloops = 100;
@@ -955,7 +955,6 @@ CDR_Test_Types::test_get_placeholder (ACE_InputCDR &cdr) const
                        ACE_TEXT ("test_get (char) failed\n")),
                       1);
   }
-
 
   if (cdr.read_longlong (xll) == 0)
   {

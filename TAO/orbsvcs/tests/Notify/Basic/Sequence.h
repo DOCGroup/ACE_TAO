@@ -3,6 +3,7 @@
  * @brief Test Sequence support in Notification.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef NOTIFY_TESTS_SEQUENCE_H
 #define NOTIFY_TESTS_SEQUENCE_H
@@ -34,10 +35,8 @@ protected:
 class SequencePushSupplier : public TAO_Notify_Tests_SequencePushSupplier
 {
 public:
-  /// Constructor.
-  SequencePushSupplier (Sequence * test_client);
+  explicit SequencePushSupplier (Sequence *test_client);
 
-  /// Destructor.
   ~SequencePushSupplier () override;
 
 protected:

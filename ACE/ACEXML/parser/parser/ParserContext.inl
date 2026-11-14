@@ -40,7 +40,6 @@ ACEXML_Parser_Context::operator= (const ACEXML_Parser_Context& src)
   return *this;
 }
 
-
 ACEXML_INLINE ACEXML_InputSource*
 ACEXML_Parser_Context::getInputSource ()
 {

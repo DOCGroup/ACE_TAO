@@ -38,7 +38,9 @@ class ORBInitializer
     public virtual ::CORBA::LocalObject
 {
 public:
-  ORBInitializer ();
+  ORBInitializer () = default;
+  ~ORBInitializer () override = default;
+
   ORBInitializer (ORBInitializer const &) = delete;
   ORBInitializer (ORBInitializer &&) = delete;
   ORBInitializer &operator= (ORBInitializer const &) = delete;

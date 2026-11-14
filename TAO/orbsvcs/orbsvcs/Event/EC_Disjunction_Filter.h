@@ -34,6 +34,33 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTEvent_Serv_Export TAO_EC_Disjunction_Filter : public TAO_EC_Filter
 {
 public:
+  /// Constructor. It assumes ownership of both the array and the
+  /// children.
+  TAO_EC_Disjunction_Filter (TAO_EC_Filter* children[],
+                             size_t n);
+
+  ~TAO_EC_Disjunction_Filter () override;
+
+  // = The TAO_EC_Filter methods, please check the documentation in
+  // TAO_EC_Filter.
+  ChildrenIterator begin () const override;
+  ChildrenIterator end () const override;
+  int size () const override;
+  int filter (RtecEventComm::EventSet const &event,
+              TAO_EC_QOS_Info& qos_info) override;
+  int filter_nocopy (RtecEventComm::EventSet& event,
+                     TAO_EC_QOS_Info& qos_info) override;
+  void push (RtecEventComm::EventSet const &event,
+             TAO_EC_QOS_Info& qos_info) override;
+  void push_nocopy (RtecEventComm::EventSet& event,
+                    TAO_EC_QOS_Info& qos_info) override;
+  void clear () override;
+  CORBA::ULong max_event_size () const override;
+  int can_match (RtecEventComm::EventHeader const &header) const override;
+  int add_dependencies (RtecEventComm::EventHeader const &header,
+                        TAO_EC_QOS_Info const &qos_info) override;
+
+private:
   TAO_EC_Disjunction_Filter (TAO_EC_Disjunction_Filter const &) = delete;
   TAO_EC_Disjunction_Filter (TAO_EC_Disjunction_Filter &&) = delete;
   TAO_EC_Disjunction_Filter& operator= (TAO_EC_Disjunction_Filter const &) = delete;

@@ -53,7 +53,6 @@ Supplier_Input_Handler::initialize (Notifier_Handler *notifier)
                       -1);
   }
 
-
   return 0;
 }
 
@@ -92,8 +91,7 @@ Supplier_Input_Handler::handle_input (ACE_HANDLE)
                   buf));
     }
 
-
-  if (ACE_OS::strncmp (buf, "quit", 4) == 0)
+  if (std::strncmp (buf, "quit", 4) == 0)
     // Tell the main event loop to shutdown.
     this->notifier_->shutdown ();
   else

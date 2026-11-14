@@ -5,7 +5,6 @@
 #include "ace/Module.h"
 #include "ace/svc_export.h"
 
-
 using MT_Task = ACE_Task<ACE_SYNCH>;
 using MT_Stream = ACE_Stream<ACE_SYNCH>;
 using MT_Module = ACE_Module<ACE_SYNCH>;

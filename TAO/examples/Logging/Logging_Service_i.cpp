@@ -57,7 +57,6 @@ Logger_Server::init (int argc,
                         -1);
     }
 
-
   this->orb_manager_.activate_poa_manager ();
 
   // Parse the command line arguments.
@@ -90,7 +89,6 @@ Logger_Server::init (int argc,
   else
     return 0;
 }
-
 
 // Initialisation of Naming Service and register IDL_Logger Context
 // and logger_factory object.

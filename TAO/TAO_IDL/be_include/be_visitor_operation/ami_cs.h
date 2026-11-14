@@ -3,6 +3,7 @@
  *  @brief Visitor for generating code for IDL operations in client stubs
  *  @author Aniruddha Gokhale
  */
+//=============================================================================
 
 #ifndef _BE_VISITOR_OPERATION_AMI_CS_H_
 #define _BE_VISITOR_OPERATION_AMI_CS_H_

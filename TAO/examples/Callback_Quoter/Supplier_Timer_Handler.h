@@ -39,6 +39,8 @@ public:
   Supplier_Timer_Handler (Supplier_Timer_Handler &&) = delete;
   Supplier_Timer_Handler &operator= (Supplier_Timer_Handler &&) = delete;
 
+  ~Supplier_Timer_Handler () = default;
+
   /// Method which will be called by the Reactor when timeout occurs.
   int handle_timeout (ACE_Time_Value const &tv, void const *arg = nullptr) override;
 

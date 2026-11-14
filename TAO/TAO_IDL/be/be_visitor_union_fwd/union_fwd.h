@@ -3,6 +3,7 @@
  *  @brief Visitors for generation of code for be_union_fwd
  *  @author Jeff Parsons
  */
+//=============================================================================
 
 #include "be_union_fwd.h"
 #include "be_union.h"

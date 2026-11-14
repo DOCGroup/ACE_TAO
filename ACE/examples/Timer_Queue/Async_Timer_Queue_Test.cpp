@@ -6,6 +6,7 @@
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu> and Sergio Flores-Gaitan <sergio@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "ace/OS_NS_sys_time.h"
 #include "ace/Signal.h"
@@ -13,7 +14,6 @@
 #include "ace/Timer_Queue_Adapters.h"
 
 #include "Async_Timer_Queue_Test.h"
-
 
 // Hook method that is called to handle the expiration of a timer.
 int

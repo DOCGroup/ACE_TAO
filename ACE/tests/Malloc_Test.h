@@ -3,6 +3,7 @@
  *  @brief It is only used by Malloc_Test.cpp.
  *  @author   Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
+//=============================================================================
 
 #ifndef ACE_TESTS_MALLOC_TEST_H
 #define ACE_TESTS_MALLOC_TEST_H

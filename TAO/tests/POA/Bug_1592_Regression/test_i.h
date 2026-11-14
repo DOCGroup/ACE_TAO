@@ -23,7 +23,8 @@ class test_i
   : public virtual POA_test
 {
 public:
-  test_i (CORBA::ORB_ptr orb);
+  explicit test_i (CORBA::ORB_ptr orb);
+
   test_i (test_i const &) = delete;
   test_i &operator= (test_i const &) = delete;
   test_i (test_i &&) = delete;
@@ -35,7 +36,7 @@ public:
   void shutdown () override;
 
 protected:
-  ~test_i () override;
+  ~test_i () override = default;
 
 private:
   /// Pseudo-reference to the ORB.

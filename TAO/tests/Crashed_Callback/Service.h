@@ -9,11 +9,7 @@ class Service
   : public virtual POA_Test::Service
 {
 public:
-  Service ();
-  Service (Service const&) = delete;
-  Service (Service&&) = delete;
-  Service& operator= (Service const&) = delete;
-  Service& operator= (Service&&) = delete;
+  Service () = default;
 
   /// Dump the results.
   /**

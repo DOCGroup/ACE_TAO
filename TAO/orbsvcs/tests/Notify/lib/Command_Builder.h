@@ -39,6 +39,8 @@ public:
   TAO_Notify_Tests_Command_Builder (TAO_Notify_Tests_Command_Builder &&) = delete;
   TAO_Notify_Tests_Command_Builder &operator=(TAO_Notify_Tests_Command_Builder &&) = delete;
 
+  ~TAO_Notify_Tests_Command_Builder ();
+
   /// = Service_Object virtual method overloads.
   int init (int argc, ACE_TCHAR *argv[]) override;
   int fini () override;

@@ -5,6 +5,7 @@
  *  @c ACE_FILE_IO classes work.
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include "ace/OS_NS_string.h"

@@ -2,6 +2,7 @@
  *  @file Loader.h
  *  @author Carlos O'Ryan
  */
+//=============================================================================
 
 #ifndef TAO_OBJECT_LOADER_LOADER_H
 #define TAO_OBJECT_LOADER_LOADER_H

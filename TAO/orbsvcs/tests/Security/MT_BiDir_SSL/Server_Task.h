@@ -21,8 +21,7 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 class Server_Task : public ACE_Task_Base
 {
 public:
-  /// Constructor
-  Server_Task (Sender_i *s,
+  Server_Task (Sender_i &sender,
                ACE_Manual_Event &event,
                int no_iterations,
                CORBA::ORB_ptr orb,

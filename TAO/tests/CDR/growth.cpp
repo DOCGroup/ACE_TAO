@@ -6,6 +6,7 @@
  *
  *  @author Carlos O'Ryan
  */
+//=============================================================================
 
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"

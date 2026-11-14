@@ -2,6 +2,7 @@
  *  @file Server_Logging_Handler.h
  *  @author Doug Schmidt and Per Andersson <Per.Andersson@hfera.ericsson.se>
  */
+//=============================================================================
 
 #ifndef ACE_SERVER_LOGGING_HANDLER_H
 #define ACE_SERVER_LOGGING_HANDLER_H
@@ -60,7 +61,7 @@ using Synch_Logging_Handler_Receiver_Acceptor =
 using Synch_Thr_Logging_Handler_Receiver_Acceptor =
   ACE_Server_Logging_Acceptor_T<Synch_Thr_Logging_Handler_Receiver,
                                 Synch_Receiver,
-                                ACE_Schedule_All_Threaded_Strategy<Synch_Thr_Logging_Handler_Receiver>>;
+                                ACE_Schedule_All_Threaded_Strategy<Synch_Thr_Logging_Handler_Receiver> >;
 
 // Define external acceptors
 

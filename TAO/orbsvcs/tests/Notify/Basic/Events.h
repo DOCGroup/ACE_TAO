@@ -6,6 +6,7 @@
  *
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef NOTIFY_TESTS_EventS_H
 #define NOTIFY_TESTS_EventS_H
@@ -24,8 +25,7 @@ class Events;
 class Event_StructuredPushConsumer : public TAO_Notify_Tests_StructuredPushConsumer
 {
 public:
-  /// Constructor.
-  Event_StructuredPushConsumer (Events *test_client);
+  explicit Event_StructuredPushConsumer (Events *test_client);
 
   // = StructuredPushSupplier methods.
   void push_structured_event (CosNotification::StructuredEvent const &notification) override;
@@ -37,10 +37,8 @@ protected:
 class Event_StructuredPushSupplier : public TAO_Notify_Tests_StructuredPushSupplier
 {
 public:
-  /// Constructor.
-  Event_StructuredPushSupplier (Events * test_client);
+  explicit Event_StructuredPushSupplier (Events *test_client);
 
-  /// Destructor.
   ~Event_StructuredPushSupplier () override;
 
 protected:

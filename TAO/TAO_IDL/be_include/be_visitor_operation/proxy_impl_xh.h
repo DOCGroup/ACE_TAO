@@ -3,6 +3,7 @@
  *  @brief Visitor for generating code for proxy implementations.
  *  @author Angelo Corsaro
  */
+//=============================================================================
 
 #ifndef _BE_VISITOR_OPERATION_PROXY_IMPL_XH_H_
 #define _BE_VISITOR_OPERATION_PROXY_IMPL_XH_H_

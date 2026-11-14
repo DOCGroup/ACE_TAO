@@ -8,6 +8,7 @@
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include "ace/Message_Block.h"
@@ -17,7 +18,6 @@
 #include <cstring>
 #include "ace/Thread_Mutex.h"
 #include <memory>
-
 
 int
 run_main (int, ACE_TCHAR *[])

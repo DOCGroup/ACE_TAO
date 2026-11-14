@@ -58,7 +58,8 @@ My_Test_Object::id (CORBA::Short id)
   id_ = id;
 }
 
-/// Runs the test.
+// This function runs the test.
+
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {

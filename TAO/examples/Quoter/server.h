@@ -36,7 +36,9 @@
 class Quoter_Server
 {
 public:
-  Quoter_Server ();
+  /// Default constructor
+  Quoter_Server () = default;
+
   ~Quoter_Server ();
   Quoter_Server (Quoter_Server const &) = delete;
   Quoter_Server &operator= (Quoter_Server const &) = delete;

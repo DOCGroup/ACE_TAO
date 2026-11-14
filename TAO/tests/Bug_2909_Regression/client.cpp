@@ -6,6 +6,8 @@
  *
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
+//=============================================================================
+
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 #include "ace/Atomic_Op.h"

@@ -7,6 +7,7 @@
 #include "tao/debug.h"
 #include "ace/OS_NS_strings.h"
 
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

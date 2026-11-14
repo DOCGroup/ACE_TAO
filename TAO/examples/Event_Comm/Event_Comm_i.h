@@ -30,7 +30,7 @@
 class ShutdownCallback
 {
 public:
-  virtual ~ShutdownCallback ();
+  virtual ~ShutdownCallback () = default;
 
   /// This method is to be called to shutdown the application.
   virtual void close () = 0;
@@ -44,8 +44,10 @@ public:
 class Consumer_i : public POA_Event_Comm::Consumer
 {
 public:
-  Consumer_i ();
-  ~Consumer_i () override;
+  Consumer_i () = default;
+
+  ~Consumer_i () override = default;
+
   Consumer_i (Consumer_i const &) = delete;
   Consumer_i &operator= (Consumer_i const &) = delete;
   Consumer_i (Consumer_i &&) = delete;

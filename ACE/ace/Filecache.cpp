@@ -204,7 +204,6 @@ ACE_Filecache_Hash::equal (ACE_TCHAR const *const &id1,
 #undef ACE_Filecache_Hash
 #undef ACE_Filecache_Hash_Entry
 
-
 // -------------
 // ACE_Filecache
 

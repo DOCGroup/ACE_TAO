@@ -55,15 +55,12 @@ class TAO_Log_Serv_Export TAO_Hash_LogRecordStore
   : public TAO_LogRecordStore
 {
 public:
-  TAO_Hash_LogRecordStore (TAO_Hash_LogRecordStore const &) = delete;
-  TAO_Hash_LogRecordStore (TAO_Hash_LogRecordStore &&) = delete;
-  TAO_Hash_LogRecordStore &operator= (TAO_Hash_LogRecordStore const &) = delete;
-  TAO_Hash_LogRecordStore &operator= (TAO_Hash_LogRecordStore &&) = delete;
   TAO_Hash_LogRecordStore (TAO_LogMgr_i * logmgr,
                            DsLogAdmin::LogId id,
                            DsLogAdmin::LogFullActionType log_full_action,
                            CORBA::ULongLong max_size,
                            DsLogAdmin::CapacityAlarmThresholdList const * thresholds);
+
   ~TAO_Hash_LogRecordStore () override;
 
   /// Initialization.
@@ -72,8 +69,8 @@ public:
   /// Close the record store.
   int close () override;
 
-  /// @name Log parameters
-  /// @{
+  // = Log Parameters
+
   /// Gets the administrative state of the log
   DsLogAdmin::AdministrativeState get_administrative_state () const override;
 
@@ -138,8 +135,8 @@ public:
   CORBA::ULongLong get_n_records () override;
   /// @}
 
-  /// @name LogRecordStore gauge
-  /// @{
+  // = LogRecordStore gauge
+
   /// Gets the current value of the "gauge" that measures the total
   /// size of the records written to the log.
   CORBA::ULongLong get_gauge () override;

@@ -80,7 +80,6 @@ ACE_MEM_Connector::connect (ACE_MEM_Stream &new_stream,
     this->address_.set_port_number (remote_sap.get_port_number ());
   }
 
-
   ACE_SOCK_Stream temp_stream;
 
   if (ACE_SOCK_Connector::connect (temp_stream,
@@ -94,8 +93,7 @@ ACE_MEM_Connector::connect (ACE_MEM_Stream &new_stream,
                         -1);
     }
 
-
-  ACE_HANDLE const new_handle = temp_stream.get_handle ();
+  ACE_HANDLE new_handle = temp_stream.get_handle ();
   new_stream.set_handle (new_handle);
   new_stream.disable (ACE_NONBLOCK);
   // Do not close the handle.

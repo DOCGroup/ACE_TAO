@@ -686,6 +686,8 @@ ACE_POSIX_Asynch_Write_File::write (ACE_Message_Block &message_block,
                                                      signal_number);
 }
 
+// *********************************************************************
+
 size_t
 ACE_POSIX_Asynch_Accept_Result::bytes_to_read () const
 {
@@ -1324,7 +1326,6 @@ ACE_POSIX_Asynch_Connect::connect (ACE_HANDLE connect_handle,
     result = nullptr;
   }
 
-
   return 0;
 }
 
@@ -1724,6 +1725,8 @@ ACE_POSIX_Asynch_Transmit_File_Result::complete (size_t bytes_transferred,
 }
 
 ACE_POSIX_Asynch_Transmit_File_Result::~ACE_POSIX_Asynch_Transmit_File_Result () = default;
+
+// *********************************************************************
 
 /**
  * @class ACE_POSIX_Asynch_Transmit_Handler

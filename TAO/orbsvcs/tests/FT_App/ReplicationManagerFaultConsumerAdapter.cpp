@@ -19,7 +19,9 @@ ReplicationManagerFaultConsumerAdapter::ReplicationManagerFaultConsumerAdapter()
 {
 }
 
-ReplicationManagerFaultConsumerAdapter::~ReplicationManagerFaultConsumerAdapter() = default;
+ReplicationManagerFaultConsumerAdapter::~ReplicationManagerFaultConsumerAdapter()
+{
+}
 
 size_t ReplicationManagerFaultConsumerAdapter::notifications () const
 {

@@ -3,6 +3,7 @@
  *  @brief This class implements the interface calls for RMI.
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef GRID_CLIENT_I_H
 #define GRID_CLIENT_I_H

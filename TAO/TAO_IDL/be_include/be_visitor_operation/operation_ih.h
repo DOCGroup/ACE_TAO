@@ -3,6 +3,7 @@
  *  @brief Visitor for generating code for IDL operations in implementation header
  *  @author Yamuna Krishnamurthy (yamuna@cs.wustl.edu)
  */
+//=============================================================================
 
 #ifndef _BE_VISITOR_OPERATION_OPERATION_IH_H_
 #define _BE_VISITOR_OPERATION_OPERATION_IH_H_

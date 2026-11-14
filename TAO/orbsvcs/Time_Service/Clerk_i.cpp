@@ -454,7 +454,6 @@ Clerk_i::init (int argc,
         return -1;
       }
 
-
       // Register the clerk with the Naming Service.
       if (!this->ior_file_provided_)
         {

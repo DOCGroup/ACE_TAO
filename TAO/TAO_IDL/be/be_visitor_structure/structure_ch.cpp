@@ -13,6 +13,7 @@ be_visitor_structure_ch::be_visitor_structure_ch (be_visitor_context *ctx)
 {
 }
 
+// Visit the Structure node and its scope.
 int be_visitor_structure_ch::visit_structure (be_structure *node)
 {
   if (node->cli_hdr_gen () || node->imported ())

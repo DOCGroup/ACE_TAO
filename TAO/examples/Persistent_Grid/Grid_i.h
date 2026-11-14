@@ -2,6 +2,7 @@
  *  @file Grid_i.h
  *  @brief This class implements the Grid IDL interface.
  */
+//=============================================================================
 
 #ifndef GRID_I_H
 #define GRID_I_H
@@ -23,7 +24,9 @@ using pool_t = ACE_Malloc<ACE_MMAP_MEMORY_POOL, ACE_Null_Mutex>;
 class Grid_Factory_i : public POA_Grid_Factory
 {
 public:
-  Grid_Factory_i ();
+  Grid_Factory_i () = default;
+
+  /// Out-of-line because grid_owners_ owns the forward-declared Grid_i.
   ~Grid_Factory_i ();
   Grid_Factory_i (Grid_Factory_i const&) = delete;
   Grid_Factory_i (Grid_Factory_i&&) = delete;
@@ -58,7 +61,6 @@ private:
   void operator= (const Grid_Factory_i &);
 };
 
-
 /**
  * @class Grid_i:
  *
@@ -69,10 +71,10 @@ private:
 class Grid_i: public POA_Grid
 {
 public:
-  Grid_i ();
-
   Grid_i (CORBA::Short, CORBA::Short, pool_t *);
-  ~Grid_i () override;
+
+  ~Grid_i () override = default;
+
   Grid_i (Grid_i const&) = delete;
   Grid_i (Grid_i&&) = delete;
   Grid_i& operator= (Grid_i const&) = delete;

@@ -8,11 +8,7 @@
 
 #include "Options.h"
 
-
-/* static */
-Options *Options::instance_ = nullptr;
-
-Options *
+Options &
 Options::instance ()
 {
   if (Options::instance_ == nullptr)

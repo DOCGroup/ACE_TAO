@@ -14,8 +14,6 @@
 
 #include "test_macros.h"
 
-#include <type_traits>
-
 using namespace TAO_VERSIONED_NAMESPACE_NAME::TAO;
 
 struct Tester

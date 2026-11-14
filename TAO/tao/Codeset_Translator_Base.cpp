@@ -6,6 +6,7 @@
  *
  *  @author   Phil Mesnier <mesnier_p@ociweb.com>
  */
+//=============================================================================
 
 #include "tao/Codeset_Translator_Base.h"
 

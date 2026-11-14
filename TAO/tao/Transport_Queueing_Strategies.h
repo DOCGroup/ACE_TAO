@@ -3,6 +3,7 @@
  *  @brief Queueing strategies for the ORB Messaging layer.
  *  @author  Irfan Pyarali
  */
+//=============================================================================
 
 #ifndef TAO_TRANSPORT_QUEUEING_STRATEGIES_H
 #define TAO_TRANSPORT_QUEUEING_STRATEGIES_H

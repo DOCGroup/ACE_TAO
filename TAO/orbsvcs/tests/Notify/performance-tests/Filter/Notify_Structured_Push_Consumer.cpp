@@ -16,12 +16,6 @@ Notify_Structured_Push_Consumer::Notify_Structured_Push_Consumer (
   this->client_.consumer_start (this);
 }
 
-
-Notify_Structured_Push_Consumer::~Notify_Structured_Push_Consumer ()
-{
-}
-
-
 void
 Notify_Structured_Push_Consumer::_connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin)
 {

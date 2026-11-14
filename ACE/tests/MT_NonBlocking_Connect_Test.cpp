@@ -11,6 +11,7 @@
  *
  *  @author Vladimir Zykov <vladimir.zykov@prismtech.com>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include "ace/Reactor.h"

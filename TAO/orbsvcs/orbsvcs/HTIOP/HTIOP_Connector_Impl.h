@@ -82,7 +82,7 @@ namespace TAO
       public ACE_Concurrency_Strategy<SVC_HANDLER>
     {
     public:
-      Connect_Concurrency_Strategy (TAO_ORB_Core *orb_core);
+      explicit Connect_Concurrency_Strategy (TAO_ORB_Core *orb_core);
       Connect_Concurrency_Strategy (Connect_Concurrency_Strategy const&) = delete;
       Connect_Concurrency_Strategy (Connect_Concurrency_Strategy&&) = delete;
       Connect_Concurrency_Strategy& operator= (Connect_Concurrency_Strategy const&) = delete;

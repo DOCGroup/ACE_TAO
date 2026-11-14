@@ -3,6 +3,7 @@
  *   @brief Utility classes for the TAO pluggable messaging framework.
  *  @author  Balachandran Natarajan <bala@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef TAO_PLUGGABLE_MESSAGING_UTILS_H
 #define TAO_PLUGGABLE_MESSAGING_UTILS_H

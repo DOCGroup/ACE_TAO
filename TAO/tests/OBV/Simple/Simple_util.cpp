@@ -249,7 +249,6 @@ Client<InterfaceObj, Var>::init (char const *name,
           CORBA::Object_var server_object =
             this->orb_->string_to_object (this->ior_);
 
-
           if (CORBA::is_nil (server_object.in ()))
             ACE_ERROR_RETURN ((LM_ERROR,
                                "invalid ior <%s>\n",

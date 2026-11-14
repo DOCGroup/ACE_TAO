@@ -2,6 +2,7 @@
  *  @file Driver.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
+//=============================================================================
 
 #ifndef EC_DRIVER_H
 #define EC_DRIVER_H

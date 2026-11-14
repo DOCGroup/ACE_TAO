@@ -25,7 +25,9 @@ public:
   TX_Object_i &operator= (TX_Object_i const &) = delete;
   TX_Object_i &operator= (TX_Object_i &&) = delete;
 
-  void send (DataSeq const & data) override;
+  ~TX_Object_i () override = default;
+
+  void send (const DataSeq & data) override;
 
   void recv (DataSeq_out data) override;
 

@@ -2,6 +2,7 @@
  *  @file Server_Logging_Handler_T.h
  *  @author Doug Schmidt and Per Andersson
  */
+//=============================================================================
 
 #ifndef ACE_SERVER_LOGGING_HANDLER_T_H
 #define ACE_SERVER_LOGGING_HANDLER_T_H
@@ -18,7 +19,6 @@
 #include "ace/Acceptor.h"
 #include "ace/SString.h"
 #include "ace/Atomic_Op.h"
-
 
 #if !defined (__GNUG__)
 #include "Base_Optimizer.h"
@@ -40,7 +40,7 @@ class ACE_Server_Logging_Handler_T : public ACE_Svc_Handler<ACE_PEER_STREAM_2, A
 {
 public:
   ACE_Server_Logging_Handler_T (ACE_Thread_Manager *,
-                                LOG_MESSAGE_RECEIVER const &receiver );
+                                const LOG_MESSAGE_RECEIVER &receiver );
 
   /// Process remote logging records.
   int handle_input (ACE_HANDLE = ACE_INVALID_HANDLE) override;

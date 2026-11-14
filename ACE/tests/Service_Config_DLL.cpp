@@ -18,7 +18,7 @@
 static ACE_THR_FUNC_RETURN
 invoke_service_config (void *arg)
 {
-  ACE_TCHAR const *directive = reinterpret_cast<ACE_TCHAR const *> (arg);
+  const ACE_TCHAR *directive = reinterpret_cast<const ACE_TCHAR *> (arg);
 
   // Process a Service Configurator directive in the current thread.
   if (ACE_Service_Config::process_directive (directive) != 0)
@@ -201,6 +201,8 @@ ACE_STATIC_SVC_DEFINE (Test_Object_2_More,
                        ACE_Service_Type::DELETE_THIS
                        | ACE_Service_Type::DELETE_OBJ,
                        0)
+
+// -----------------------------------------------------------------
 
 // Same factory is used for all service descriptors defined above.
 ACE_FACTORY_DEFINE (Service_Config_DLL, Service_Config_DLL)

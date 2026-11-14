@@ -6,7 +6,6 @@
  *  @author  Michael Kircher
  */
 
-
 #ifndef TAO_DIOP_PROFILE_H
 #define TAO_DIOP_PROFILE_H
 
@@ -64,7 +63,6 @@ public:
                     ACE_INET_Addr const &addr,
                     TAO_GIOP_Message_Version const &version,
                     TAO_ORB_Core *orb_core);
-
 
   explicit TAO_DIOP_Profile (TAO_ORB_Core *orb_core);
   /// Destructor is to be called only through @c _decr_refcnt.

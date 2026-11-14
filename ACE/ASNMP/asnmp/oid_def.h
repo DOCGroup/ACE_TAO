@@ -53,7 +53,7 @@ public:
   linkDownOid(){*this+=".3";};
 };
 
-/// SMI link up OID.
+// SMI LinkUp Oid
 class linkUpOid: public snmpTrapsOid {
 public:
   linkUpOid(){*this+=".4";};

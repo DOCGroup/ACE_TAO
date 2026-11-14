@@ -2,6 +2,7 @@
  *  @file HT_Client.h
  *  @author Douglas C. Schmidt
  */
+//=============================================================================
 
 #ifndef _HT_CLIENT_H
 #define _HT_CLIENT_H

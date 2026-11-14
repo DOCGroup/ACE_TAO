@@ -19,13 +19,6 @@ private:
   // Port number;
 };
 
-/**
- * @brief Receives messages from remote clients.
- *
- * This class demonstrates how to receive messages from remote clients using
- * the notification mechanisms in the ACE_Reactor. It also illustrates how
- * to use the ACE_Reactor timer mechanisms.
- */
 class Logging_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>
 {
 public:

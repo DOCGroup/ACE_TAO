@@ -2,6 +2,7 @@
  *  @file JAWS_IO.h
  *  @author James Hu
  */
+//=============================================================================
 
 #ifndef JAWS_IO_H
 #define JAWS_IO_H
@@ -81,7 +82,7 @@ protected:
 class JAWS_IO_Handler
 {
 public:
-  virtual ~JAWS_IO_Handler ();
+  virtual ~JAWS_IO_Handler () = default;
 
   /// This method is called by the IO class when new client data shows
   /// up.
@@ -229,6 +230,8 @@ protected:
 };
 
 #endif /* ACE_HAS_WIN32_OVERLAPPED_IO */
+
+//-------------------Adding SYNCH IO no Caching
 
 /**
  * @class JAWS_Synch_IO_No_Cache

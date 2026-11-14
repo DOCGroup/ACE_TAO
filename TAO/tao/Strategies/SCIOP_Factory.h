@@ -6,7 +6,6 @@
  *  @author  Keith O'Hara, Lockheed Martin ATL
  */
 
-
 #ifndef TAO_SCIOP_FACTORY_H
 #define TAO_SCIOP_FACTORY_H
 #include /**/ "ace/pre.h"

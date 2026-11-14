@@ -3,6 +3,7 @@
  *  @brief Extension of class AST_Mirror_Port for C++ code generation.
  *  @author Jeff Parsons
  */
+//=============================================================================
 
 #ifndef BE_MIRROR_PORT_H
 #define BE_MIRROR_PORT_H

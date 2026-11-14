@@ -19,7 +19,6 @@ TAO_LogMgr_i::~TAO_LogMgr_i ()
   delete logstore_;
 }
 
-
 void
 TAO_LogMgr_i::init (CORBA::ORB_ptr orb,
                     PortableServer::POA_ptr poa)

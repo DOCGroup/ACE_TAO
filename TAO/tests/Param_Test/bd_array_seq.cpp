@@ -3,6 +3,7 @@
  *  @brief tests bounded array sequences
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "helper.h"
 #include "bd_array_seq.h"

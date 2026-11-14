@@ -9,8 +9,6 @@
  *          <d.schmidt@vanderbilt.edu>, and Alon Diamant <diamant.alon@gmail.com>
  */
 
-
-#include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_sys_time.h"
 #include "ace/Task.h"
 #include "ace/Timer_Heap_T.h"

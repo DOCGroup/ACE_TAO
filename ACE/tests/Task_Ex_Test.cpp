@@ -125,7 +125,6 @@ run_main (int, ACE_TCHAR *[])
                         ACE_TEXT ("main Error opening consumer\n")),-1);
     }
 
-
   int result=ACE_Thread_Manager::instance()->spawn_n (PRODUCER_THREADS_NO,
                                                       ACE_THR_FUNC(producer),
                                                       static_cast<void*> (&c));

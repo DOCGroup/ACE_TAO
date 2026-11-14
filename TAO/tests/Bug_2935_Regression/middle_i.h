@@ -3,6 +3,7 @@
  *  @brief This class implements the Time IDL interface.
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef MIDDLE_I_H
 #define MIDDLE_I_H

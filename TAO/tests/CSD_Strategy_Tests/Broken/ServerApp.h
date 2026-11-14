@@ -43,7 +43,8 @@ class ServerApp : public TestAppBase
     void usage_statement();
     int arg_dependency_checks();
 
-    PortableServer::POA_ptr create_poa(CORBA::ORB_ptr orb, char const *poa_name);
+    PortableServer::POA_ptr create_poa(CORBA::ORB_ptr orb,
+                                       const char* poa_name);
 
     using FooServantListType = ServantList<Foo_B_i>;
     using CallbackServantListType = ServantList<Callback_i>;

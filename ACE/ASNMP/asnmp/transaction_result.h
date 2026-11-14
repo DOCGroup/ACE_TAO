@@ -5,6 +5,7 @@
  *  @brief An object respresenting a request/reply operation between mgr/agent
  *  @author Michael R. MacFaden
  */
+//=============================================================================
 
 class transaction;
 class ASNMP_Export transaction_result

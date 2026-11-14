@@ -28,7 +28,6 @@ public:
   Peer_Base (CORBA::ORB_ptr orb,
              RTServer_Setup &rtserver_setup);
 
-  /// Destructor
   ~Peer_Base () override;
 
   /// @{

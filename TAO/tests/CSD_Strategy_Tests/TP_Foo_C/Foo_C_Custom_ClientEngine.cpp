@@ -38,7 +38,6 @@ Foo_C_Custom_ClientEngine::execute()
       check_validity = false;
     }
 
-
   for (CORBA::Long j = 1; j <= 5; j++)
     {
       this->proxy_.op4(495 + (i * 5) + j);

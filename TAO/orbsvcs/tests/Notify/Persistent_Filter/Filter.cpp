@@ -36,7 +36,9 @@ FilterClient::FilterClient ()
   ifgop_ = CosNotifyChannelAdmin::AND_OP;
 }
 
-FilterClient::~FilterClient () = default;
+FilterClient::~FilterClient ()
+{
+}
 
 int
 FilterClient::parse_args (int argc, ACE_TCHAR *argv[])
@@ -600,7 +602,7 @@ FilterClient::send_events ()
     }
 }
 
-Filter_StructuredPushConsumer::Filter_StructuredPushConsumer (FilterClient* filter, char const *my_name)
+Filter_StructuredPushConsumer::Filter_StructuredPushConsumer (FilterClient* filter, const char* my_name)
   :filter_ (filter),
    my_name_ (my_name)
 {
@@ -674,7 +676,9 @@ Filter_StructuredPushConsumer::disconnect_structured_push_consumer ()
   // No-Op.
 }
 
-Filter_StructuredPushSupplier::Filter_StructuredPushSupplier  (char const* my_name)
+/*****************************************************************/
+
+Filter_StructuredPushSupplier::Filter_StructuredPushSupplier  (const char* my_name)
     :my_name_ (my_name)
 {
 }

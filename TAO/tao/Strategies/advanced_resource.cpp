@@ -691,7 +691,6 @@ TAO_Advanced_Resource_Factory::report_unsupported_error (ACE_TCHAR const *option
                  option_name));
 }
 
-
 ACE_STATIC_SVC_DEFINE (TAO_Advanced_Resource_Factory,
                        ACE_TEXT ("Advanced_Resource_Factory"),
                        ACE_SVC_OBJ_T,

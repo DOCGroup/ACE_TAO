@@ -2,6 +2,7 @@
  *  @file Consumer.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
+//=============================================================================
 
 #ifndef CONSUMER_H
 #define CONSUMER_H
@@ -28,7 +29,7 @@
 class Consumer : public POA_RtecEventComm::PushConsumer
 {
 public:
-  Consumer ();
+  Consumer () = default;
   Consumer (Consumer const &) = delete;
   Consumer (Consumer &&) = delete;
   Consumer &operator= (Consumer const &) = delete;

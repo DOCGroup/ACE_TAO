@@ -3,6 +3,7 @@
  *  @brief test structures containing object references.
  *  @author   Aniruddha Gokhale
  */
+//=============================================================================
 
 #include "helper.h"
 #include <cstring>
@@ -137,7 +138,6 @@ Test_Objref_Struct::check_validity ()
   {
     return 0;
   }
-
 
   try
     {

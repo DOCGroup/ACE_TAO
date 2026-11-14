@@ -34,12 +34,13 @@ typedef ACE_Singleton<Base_Time, TAO_SYNCH_MUTEX> BASE_TIME;
 class Kokyu_DSRT_Schedulers_Export Task_Stats
 {
  public:
-  Task_Stats ();
-  ~Task_Stats ();
+  Task_Stats () = default;
   Task_Stats (Task_Stats const &) = delete;
   Task_Stats &operator= (Task_Stats const &) = delete;
   Task_Stats (Task_Stats &&) = delete;
   Task_Stats &operator= (Task_Stats &&) = delete;
+
+  ~Task_Stats () = default;
 
   /// Init
   int init (size_t max_samples);

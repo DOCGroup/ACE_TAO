@@ -60,7 +60,7 @@ private:
 class Timeout_Consumer : public POA_RtecEventComm::PushConsumer
 {
 public:
-  Timeout_Consumer (Supplier * supplier_impl);
+  explicit Timeout_Consumer (Supplier *supplier_impl);
   Timeout_Consumer (Timeout_Consumer const &) = delete;
   Timeout_Consumer (Timeout_Consumer &&) = delete;
   Timeout_Consumer &operator= (Timeout_Consumer const &) = delete;

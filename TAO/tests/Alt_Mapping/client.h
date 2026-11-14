@@ -3,6 +3,8 @@
  *  @brief Header file for the Alt_Mapping_Test client application.
  *  @author Aniruddha Gokhale
  */
+//=============================================================================
+
 #ifndef ALT_MAPPING_CLIENT_H
 #define ALT_MAPPING_CLIENT_H
 

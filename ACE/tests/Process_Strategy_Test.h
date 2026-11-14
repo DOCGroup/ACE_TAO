@@ -6,6 +6,7 @@
  *
  *  @author Doug Schmidt <d.schmidt@vanderbilt.edu> and Kevin Boyle <kboyle@sanwafp.com>
  */
+//=============================================================================
 
 #ifndef ACE_TESTS_PROCESS_STRATEGY_TEST_H
 #define ACE_TESTS_PROCESS_STRATEGY_TEST_H
@@ -33,8 +34,7 @@
 class Counting_Service : public ACE_Svc_Handler <ACE_SOCK_STREAM, ACE_NULL_SYNCH>
 {
 public:
-  /// Constructor.
-  Counting_Service (ACE_Thread_Manager * = nullptr);
+  Counting_Service (ACE_Thread_Manager * = 0);
 
   /// Hook that is used to initialize the service (called by the
   /// <ACE_Strategy_Acceptor::handle_input> Template Method).

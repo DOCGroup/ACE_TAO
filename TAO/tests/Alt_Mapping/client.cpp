@@ -6,6 +6,7 @@
  *
  *  @author   Jeff Parsons
  */
+//=============================================================================
 
 #ifndef CLIENT_CPP
 #define CLIENT_CPP

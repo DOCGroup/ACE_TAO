@@ -171,6 +171,8 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
         poa->the_POAManager ();
       poa_manager->activate ();
 
+      // ****************************************************************
+
       // Control the event loop
       this->terminate_flag_ = 0;
 

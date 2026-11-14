@@ -25,7 +25,7 @@
 class AddrServer : public POA_RtecUDPAdmin::AddrServer
 {
 public:
-  AddrServer (RtecUDPAdmin::UDP_Addr const& addr);
+  explicit AddrServer (RtecUDPAdmin::UDP_Addr const &addr);
   AddrServer (AddrServer const &) = delete;
   AddrServer (AddrServer &&) = delete;
   AddrServer &operator= (AddrServer const &) = delete;

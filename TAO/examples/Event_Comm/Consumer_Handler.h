@@ -6,6 +6,7 @@
  *
  *  @author Douglas C. Schmidt (d.schmidt@vanderbilt.edu) and Pradeep Gore (pradeep@cs.wustl.edu)
  */
+//=============================================================================
 
 #ifndef _CONSUMER_HANDLER_H
 #define _CONSUMER_HANDLER_H
@@ -26,8 +27,10 @@
 class Consumer_Handler
 {
 public:
-  Consumer_Handler ();
- virtual ~Consumer_Handler () = default;
+  Consumer_Handler () = default;
+
+  ~Consumer_Handler () = default;
+
   Consumer_Handler (Consumer_Handler const &) = delete;
   Consumer_Handler &operator= (Consumer_Handler const &) = delete;
   Consumer_Handler (Consumer_Handler &&) = delete;

@@ -6,6 +6,7 @@
  *
  *  @author Marina Spivak <marina@cs.wustl.edu> with modifications by Bala Natarajan <bala@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef IDENTITY_SERVER_H_
 #define IDENTITY_SERVER_H_
@@ -29,8 +30,11 @@
 class Identity_Server
 {
 public:
-  Identity_Server ();
-  ~Identity_Server ();
+  /// Default constructor.
+  Identity_Server () = default;
+
+  ~Identity_Server () = default;
+
   Identity_Server (Identity_Server const &) = delete;
   Identity_Server (Identity_Server &&) = delete;
   Identity_Server &operator= (Identity_Server const &) = delete;

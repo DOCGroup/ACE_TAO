@@ -10,6 +10,7 @@
  *
  *  @author Irfan Pyarali
  */
+//=============================================================================
 
 #include "ace/OS_main.h"
 
@@ -21,7 +22,6 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_time.h"
 #include <memory>
-
 
 static int concurrent_threads = 1;
 static int number_of_handles = static_cast<int> (ACE_Reactor::instance ()->size ());
@@ -79,6 +79,7 @@ class Task_Handler : public ACE_Task<ACE_NULL_SYNCH>
 public:
   Task_Handler (size_t number_of_handles,
                 size_t concurrent_threads);
+
   ~Task_Handler () override;
   Task_Handler (Task_Handler const &) = delete;
   Task_Handler (Task_Handler &&) = delete;

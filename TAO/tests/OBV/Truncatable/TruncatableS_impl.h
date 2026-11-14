@@ -2,6 +2,7 @@
  *  @file TruncatableS_impl.h
  *  @author Boris Kolpackov <bosk@ipmce.ru>
  */
+//=============================================================================
 
 #ifndef TAO_TRUNCATABLE_S_IMPL_H
 #define TAO_TRUNCATABLE_S_IMPL_H

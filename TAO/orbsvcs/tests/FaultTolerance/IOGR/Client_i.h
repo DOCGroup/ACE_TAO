@@ -3,6 +3,7 @@
  *  @brief A helper class for the client
  *  @author  Bala Natarajan <bala@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef TEST_FT_IOGR_CLIENT_I_H
 #define TEST_FT_IOGR_CLIENT_I_H

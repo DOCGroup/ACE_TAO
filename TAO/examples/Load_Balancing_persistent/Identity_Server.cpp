@@ -118,7 +118,6 @@ Identity_Server::register_groups ()
                         -1);
     }
 
-
   // Unbind the previously registered random group.
   try
     {

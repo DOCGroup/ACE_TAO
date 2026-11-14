@@ -6,7 +6,6 @@
 #include "tao/PortableServer/Servant_Base.h"
 #include "ace/SString.h"
 
-
 class FooServantList
 {
 public:

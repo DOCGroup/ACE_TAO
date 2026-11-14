@@ -7,6 +7,7 @@
  *
  *  @author Marina Spivak <marina@cs.wustl.edu> with modifications by Bala Natarajan <bala@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef IDENTITY_CLIENT_H_
 #define IDENTITY_CLIENT_H_
@@ -35,8 +36,11 @@
 class Identity_Client
 {
 public:
-  Identity_Client ();
-  ~Identity_Client ();
+  /// Default constructor.
+  Identity_Client () = default;
+
+  ~Identity_Client () = default;
+
   Identity_Client (Identity_Client const &) = delete;
   Identity_Client (Identity_Client &&) = delete;
   Identity_Client &operator= (Identity_Client const &) = delete;

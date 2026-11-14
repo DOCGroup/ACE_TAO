@@ -3,6 +3,7 @@
  *  @brief Visitors for generation of code for Arrays in client header.
  *  @author Aniruddha Gokhale
  */
+//=============================================================================
 
 #ifndef _BE_VISITOR_ARRAY_CH_H_
 #define _BE_VISITOR_ARRAY_CH_H_

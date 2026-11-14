@@ -82,6 +82,7 @@ ACE_TP_Token_Guard::is_owner ()
   return this->owner_;
 }
 
+/************************************************************************/
 // Methods for ACE_TP_Reactor
 
 ACE_INLINE void

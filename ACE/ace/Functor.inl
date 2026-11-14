@@ -16,6 +16,7 @@
  * and on STL-style functor implementations originally done by
  * Irfan Pyarali  <irfan@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "ace/ACE.h"
 #include <cstring>

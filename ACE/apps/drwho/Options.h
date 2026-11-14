@@ -2,6 +2,7 @@
  *  @file Options.h
  *  @author Douglas C. Schmidt
  */
+//=============================================================================
 
 #ifndef _OPTIONS_H
 #define _OPTIONS_H

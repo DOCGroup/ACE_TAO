@@ -387,7 +387,8 @@ public:
    * of the message block lengths.
    */
   void message_length (size_t new_length) override;
-  /// @}
+
+  //@}
 
   /** @name Water mark (flow control) methods
    */
@@ -968,7 +969,6 @@ public:
                                  u_long static_bit_field_shift = 10,
                                  u_long dynamic_priority_max = 0x3FFFFFUL,
                                  u_long dynamic_priority_offset =  0x200000UL);
-
 
 #if defined (ACE_VXWORKS)
 

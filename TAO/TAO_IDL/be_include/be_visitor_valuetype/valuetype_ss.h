@@ -3,6 +3,7 @@
  *  @brief Generates server skeletons for valuetypes that support a concrete interface.
  *  @author Jeff Parsons
  */
+//=============================================================================
 
 #ifndef _BE_VALUETYPE_VALUETYPE_SS_H_
 #define _BE_VALUETYPE_VALUETYPE_SS_H_

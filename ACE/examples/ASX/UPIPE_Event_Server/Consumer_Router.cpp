@@ -4,7 +4,6 @@
 #include "Consumer_Router.h"
 #include "Options.h"
 
-
 #if defined (ACE_HAS_THREADS)
 
 using CONSUMER_FACTORY = Acceptor_Factory<Consumer_Handler, CONSUMER_KEY>;

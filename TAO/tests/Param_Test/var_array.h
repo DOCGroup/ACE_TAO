@@ -3,6 +3,7 @@
  *   @brief Tests arrays whose base types are of variable size
  *  @author   Aniruddha Gokhale
  */
+//=============================================================================
 
 #ifndef PARAM_TEST_VAR_ARRAY_H
 #define PARAM_TEST_VAR_ARRAY_H

@@ -1,8 +1,12 @@
+// -*- C++ -*-
+
+//=============================================================================
 /**
  *  @file ValueDef_i.h
  *  @brief ValueDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef TAO_VALUEDEF_I_H
 #define TAO_VALUEDEF_I_H

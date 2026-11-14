@@ -27,6 +27,7 @@
  *
  *  @author David L. Levine
  */
+//=============================================================================
 
 static const char usage [] = "[-? |\n"
                              "       [-c <repeat counter, 0 means forever>]\n"
@@ -58,7 +59,6 @@ static u_int HIGH_PRIORITY;
 static ACE_UINT32 counter = 1;
 static ACE_UINT32 num_iterations = 1000;
 static ACE_UINT32 new_lwp {};
-
 
 ///////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////

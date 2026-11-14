@@ -7,6 +7,7 @@
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
+//=============================================================================
 
 #include "test_config.h"
 #include "ace/OS_NS_string.h"
@@ -21,7 +22,6 @@
 #include "ace/Get_Opt.h"
 #include "ace/ACE.h"
 #include <memory>
-
 
 int number_of_event_loop_threads = 3;
 int number_of_messages = 10;

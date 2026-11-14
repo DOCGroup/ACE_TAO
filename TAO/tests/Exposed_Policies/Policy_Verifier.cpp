@@ -160,12 +160,9 @@ Policy_Verifier::verify_reference (Counter_ptr object,
                       priority
                       ));
 
-
-          if (priority != rt_properties->priority ())
-            {
-              ACE_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("Priority Value Mismatch.\n")));
-            }
+          if (priority != rt_properties.priority ())
+            ACE_DEBUG ((LM_DEBUG,
+                        ACE_TEXT ("Priority Value Mismatch.\n")));
         }
 
       policy_var = object->_get_policy (RTCORBA::PRIORITY_BANDED_CONNECTION_POLICY_TYPE);
@@ -199,10 +196,9 @@ Policy_Verifier::verify_reference (Counter_ptr object,
                               pb[i].high
                               ));
 
-
-                  if ((band_num == rt_properties->priority_bands ().length ()) &&
-                      ((pb[i].low !=  rt_properties->priority_bands ()[i].low) ||
-                       (pb[i].high !=  rt_properties->priority_bands ()[i].high)))
+                  if ((band_num == rt_properties.priority_bands ().length ()) &&
+                      ((pb[i].low != rt_properties.priority_bands ()[i].low) ||
+                       (pb[i].high != rt_properties.priority_bands ()[i].high)))
                     ACE_DEBUG ((LM_DEBUG,
                                 ACE_TEXT ("Mismatching Priority Band Range!\n")));
                 }

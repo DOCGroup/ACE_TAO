@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file Reconfig_Sched_Utils.h
  *  @author  Chris Gill <cdgill@cs.wustl.edu>
@@ -53,16 +55,6 @@ struct TAO_RTSched_Export TAO_RT_Info_Ex
   /// Returns the info's enable state.
   virtual RtecScheduler::RT_Info_Enabled_Type_t enabled_state () const;
 };
-
-/**
- * An implementation class used to wrap available operation descriptors.
- * Each operation may have one or more tuples describing different rates,
- * etc., for the same operation.
- *
- * This class enables admission control within the Reconfig Scheduler,
- * which offers improved performance compared to admission control
- * outside the scheduler.
- */
 
 /**
  * An implementation class used to wrap available operation descriptors.
@@ -404,13 +396,6 @@ public:
   /// Visit a Reconfig Scheduler Entry.
   virtual int visit (TAO_Reconfig_Scheduler_Entry &) = 0;
 };
-
-/**
- * A scheduler entry visitor that resets nodes.
- *
- * This class resets each node it visits to an initial state
- * prior to the first DFS traversal for topological sorting.
- */
 
 /**
  * A scheduler entry visitor that resets nodes.

@@ -3,6 +3,7 @@
  *  @brief IDLType servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
+//=============================================================================
 
 #ifndef TAO_IDLTYPE_I_H
 #define TAO_IDLTYPE_I_H

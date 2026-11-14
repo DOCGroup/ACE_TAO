@@ -3,6 +3,7 @@
  *  @brief Provides the server's binary search lookup table abstraction.
  *  @author Douglas C. Schmidt
  */
+//=============================================================================
 
 #ifndef _BS_SERVER_H
 #define _BS_SERVER_H

@@ -2,6 +2,7 @@
  *  @file Sched_Params.inl
  *  @author David Levine
  */
+//=============================================================================
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 

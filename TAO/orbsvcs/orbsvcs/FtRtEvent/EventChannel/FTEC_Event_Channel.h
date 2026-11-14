@@ -104,8 +104,6 @@ public:
 
   void set_update (FTRT::State const & s) override;
 
-  void oneway_set_update (FTRT::State const & s) override;
-
   CORBA::Boolean start (
         FTRT::FaultListener_ptr listener,
         FTRT::Location_out cur) override;

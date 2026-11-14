@@ -581,7 +581,8 @@ Object_Group_Factory_i::update_objects ()
 
 }
 
-Object_Group_i::Object_Group_i (char const *id, PortableServer::POA_ptr poa)
+Object_Group_i::Object_Group_i (char const *id,
+                                PortableServer::POA_ptr poa)
   :poa_ (PortableServer::POA::_duplicate (poa)),
    member_id_list_ (0),
    members_ (0),
@@ -684,7 +685,6 @@ Object_Group_i::bind (Load_Balancer::Member const &member)
   ACE_OS::strcpy (*id_ptr, member.id);
   ACE_OS::strcpy (ior_ptr, member.obj);
 
-
   // Insert new member into <members_> and check for duplicates/failures.
   int result = this->members_->trybind (*id_ptr,
                                         ior_ptr);
@@ -703,7 +703,6 @@ Object_Group_i::bind (Load_Balancer::Member const &member)
 
   ACE_CString id = dll_name_bind;
   id += this->id ();
-
 
   void *tmp_id_list (nullptr);
 

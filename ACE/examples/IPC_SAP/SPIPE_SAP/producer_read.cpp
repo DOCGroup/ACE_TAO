@@ -4,8 +4,6 @@
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_stdlib.h"
 
-
-
 #if defined (ACE_HAS_STREAM_PIPES)
 
 #include "shared.h"

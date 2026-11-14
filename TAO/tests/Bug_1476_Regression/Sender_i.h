@@ -24,8 +24,7 @@ public:
   /// Constructor
   Sender_i (CORBA::ORB_ptr orb);
 
-  ///Destructor
-  ~Sender_i () override;
+  ~Sender_i () override = default;
   Sender_i (Sender_i const &) = delete;
   Sender_i &operator= (Sender_i const &) = delete;
   Sender_i (Sender_i &&) = delete;

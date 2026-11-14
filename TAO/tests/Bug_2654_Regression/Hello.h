@@ -21,7 +21,6 @@ public:
   void method (CORBA::Short count) override;
 
   void set_callback (Test::CallBack_ptr cb) override;
-  /// @}
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

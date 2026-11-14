@@ -3,8 +3,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 
-
-char const *TT_Info::INTERFACE_NAMES[] =
+const char* TT_Info::INTERFACE_NAMES[] =
 {
   "TAO_Trader_Test::Remote_IO",
   "TAO_Trader_Test::Plotter",

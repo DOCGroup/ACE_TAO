@@ -3,6 +3,7 @@
  *  @brief Concrete visitor for Enums generating code for the Any operators
  *  @author Aniruddha Gokhale
  */
+//=============================================================================
 
 #ifndef _BE_VISITOR_ENUM_ANY_OP_CS_H_
 #define _BE_VISITOR_ENUM_ANY_OP_CS_H_

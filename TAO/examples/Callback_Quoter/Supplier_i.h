@@ -33,12 +33,14 @@ class Supplier_Timer_Handler;
 class Supplier
 {
 public:
-  Supplier ();
-  ~Supplier ();
+  Supplier () = default;
+
   Supplier (Supplier const &) = delete;
   Supplier &operator= (Supplier const &) = delete;
   Supplier (Supplier &&) = delete;
   Supplier &operator= (Supplier &&) = delete;
+
+  ~Supplier ();
 
   /// Execute  the daemon.
   int run ();
