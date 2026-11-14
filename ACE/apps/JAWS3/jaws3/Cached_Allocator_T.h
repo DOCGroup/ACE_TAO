@@ -11,7 +11,7 @@
         JAWS_Cached_Allocator< T, ACE_SYNCH_NULL_MUTEX >
 
 /// Caches dynamically allocated objects of fixed size in a pool of
-/// @c n_chunks chunks, each sized for @c T.
+/// <n_chunks> chunks, each sized for <T>.
 template <class T, class ACE_LOCK>
 class JAWS_Cached_Allocator : public ACE_New_Allocator
 {
@@ -23,11 +23,11 @@ public:
   JAWS_Cached_Allocator &operator= (JAWS_Cached_Allocator const &) = delete;
   JAWS_Cached_Allocator &operator= (JAWS_Cached_Allocator &&) = delete;
 
+  /// Gets a chunk of memory from the free store.
   void* malloc (size_t) override;
 
   /// Returns a chunk of memory to the free store.
   void free (void *) override;
-  // return a chunk of memory back to free store.
 
 protected:
   char * get_next_pool (char *pool);
@@ -49,6 +49,8 @@ private:
   ACE_Locked_Free_List<ACE_Cached_Mem_Pool_Node<T>, ACE_LOCK> free_list_;
 };
 
+/// Caches dynamically allocated objects of fixed size in a thread-specific
+/// pool of <n_chunks> chunks, each sized for <T>.
 template <class T>
 class JAWS_TSS_Cached_Allocator : public ACE_New_Allocator
 {
@@ -60,11 +62,11 @@ public:
   JAWS_TSS_Cached_Allocator &operator= (JAWS_TSS_Cached_Allocator const &) = delete;
   JAWS_TSS_Cached_Allocator &operator= (JAWS_TSS_Cached_Allocator &&) = delete;
 
+  /// Gets a chunk of memory from the free store.
   void * malloc (size_t) override;
 
   /// Returns a chunk of memory to the free store.
   void free (void *) override;
-  // return a chunk of memory back to free store.
 
 protected:
   JAWS_Cached_Allocator<T, ACE_SYNCH_NULL_MUTEX> * ts_allocator ();
