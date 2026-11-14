@@ -394,7 +394,7 @@ TAO_AV_UDP_Acceptor::open (TAO_Base_StreamEndPoint *endpoint,
       }
     }
 
-  int result = this->open_i (inet_addr, 0);
+  int result = this->open_i (inet_addr, false);
 
   if (result < 0)
   {
@@ -427,7 +427,7 @@ TAO_AV_UDP_Acceptor::open_default (TAO_Base_StreamEndPoint *endpoint,
                     -1);
     }
 
-  int result = this->open_i (this->address_, 1);
+  int result = this->open_i (this->address_.get (), true);
   if (result < 0)
   {
     return result;
@@ -478,7 +478,9 @@ TAO_AV_UDP_Acceptor::open_i (ACE_INET_Addr *inet_addr,
           }
 
           local_addr->set (local_addr->get_port_number (),
-                           local_addr->get_host_name ());
+                           local_addr->get_host_name (),
+                           true,
+                           local_addr->get_type ());
 
           if (is_default_addr)
             {
