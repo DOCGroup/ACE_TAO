@@ -257,11 +257,10 @@ ACE_Handle_Set_Iterator::operator () ()
   if (this->handle_index_ < this->handles_.mask_.fd_count)
     {
       // Return the handle and advance the iterator.
-#if defined (ACE_WIN32)
-      return reinterpret_cast<ACE_HANDLE> (this->handles_.mask_.fd_array[this->handle_index_++]);
-#else
-      return static_cast<ACE_HANDLE> (this->handles_.mask_.fd_array[this->handle_index_++]);
-#endif /* ACE_WIN32 */
+      ACE_HANDLE const handle = static_cast<ACE_HANDLE> (
+        this->handles_.mask_.fd_array[this->handle_index_]);
+      ++this->handle_index_;
+      return handle;
     }
   else
     {
