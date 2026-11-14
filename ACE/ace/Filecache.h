@@ -264,7 +264,7 @@ public:
   /// @{
   int error () const;
   int error (int error_value,
-             ACE_TCHAR const *s = ACE_TEXT ("ACE_Filecache_Object"));
+             const ACE_TCHAR *s = ACE_TEXT ("ACE_Filecache_Object"));
   /// @}
 
   /// filename_ accessor
