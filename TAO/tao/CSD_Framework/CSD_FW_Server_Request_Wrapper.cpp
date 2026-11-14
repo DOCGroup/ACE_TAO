@@ -332,7 +332,9 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details const *& from,
             {
               cloned_args[i] = from->args_[i]->clone();
             }
-          num_cloned_args = from->num_args_;
+
+          cloned_args[num_cloned_args] = cloned_arg;
+          ++num_cloned_args;
         }
       else
         {
