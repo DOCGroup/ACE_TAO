@@ -559,7 +559,7 @@ protected:
   void dump_node_i (ACE_RB_Tree_Node<EXT_ID, INT_ID> &node) const;
 
   /// Less than comparison function for keys, using comparison functor.
-  int lessthan (EXT_ID const &k1, EXT_ID const &k2);
+  int lessthan (const EXT_ID &k1, const EXT_ID &k2);
   /// @}
 
 private:
@@ -617,6 +617,7 @@ public:
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
+  /// @}
 
 protected:
   /// Create the singular iterator.  No valid iterator can be equal to
@@ -662,6 +663,7 @@ protected:
 
   /// Dump the state of an object.
   void dump_i () const;
+  /// @}
 
   /// Reference to the ACE_RB_Tree over which we're iterating.
   ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK> const *tree_ {};
@@ -720,6 +722,7 @@ public:
 
   /// Dump the state of an object.
   void dump () const;
+  /// @}
 
   /// @name STL-style iteration methods
   /// @{
@@ -786,7 +789,7 @@ public:
    * Returns 0 if the iterator is positioned over a valid ACE_RB_Tree
    * node, 1 if not.
    */
-  int is_done ();
+  bool is_done ();
   /// @}
 };
 
@@ -841,6 +844,7 @@ public:
 
   /// Dump the state of an object.
   void dump () const;
+  /// @}
 
   /// @name STL-style iteration methods
   /// @{
