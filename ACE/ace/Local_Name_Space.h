@@ -34,7 +34,6 @@ class ACE_Export ACE_NS_String
 public:
   /// @name Initialization
   /// @{
-
   /// Default "no-op" constructor.
   ACE_NS_String ();
 
@@ -44,7 +43,7 @@ public:
                  size_t len);
 
   /// Converts an ACE_NS_WString to an ACE_NS_String;
-  ACE_NS_String (ACE_NS_WString const &);
+  ACE_NS_String (const ACE_NS_WString &);
   /// @}
 
   ~ACE_NS_String ();
