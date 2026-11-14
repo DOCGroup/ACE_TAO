@@ -25,7 +25,6 @@ protected:
 class A_i : public POA_A
 {
 public:
-  // constructor - takes a POA and a value parameter
   A_i (CORBA::Long value,
        PortableServer::POA_ptr poa);
   A_i (A_i const &) = delete;
@@ -52,7 +51,6 @@ public:
   class B_i : public POA_Outer::B
   {
   public:
-    // constructor - takes a POA and a value parameter
     B_i (CORBA::Long value,
          PortableServer::POA_ptr poa);
     B_i (B_i const &) = delete;
@@ -79,7 +77,6 @@ public:
     class C_i : public POA_Outer::Inner::C
     {
     public:
-      // constructor - takes a POA and a value parameter
       C_i (CORBA::Long value,
            PortableServer::POA_ptr poa);
       C_i (C_i const &) = delete;
