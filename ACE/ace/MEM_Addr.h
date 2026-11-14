@@ -68,6 +68,8 @@ public:
 
   /// @}
 
+  /// @}
+
   /// Return a pointer to the underlying network address.
   void *get_addr () const override;
 

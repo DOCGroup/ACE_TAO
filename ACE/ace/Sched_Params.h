@@ -71,13 +71,13 @@ public:
   /// @name Policy accessors
   /// @{
   Policy policy () const;
-  void policy (Policy const);
+  void policy (const Policy);
   /// @}
 
   /// @name Priority accessors
   /// @{
   ACE_Sched_Priority priority () const;
-  void priority (ACE_Sched_Priority const);
+  void priority (const ACE_Sched_Priority);
   /// @}
 
   /// @name Scope accessors
@@ -88,14 +88,14 @@ public:
 
   /// @name Quantum accessors
   /// @{
-  ACE_Time_Value const &quantum () const;
-  void quantum (ACE_Time_Value const &);
+  const ACE_Time_Value &quantum () const;
+  void quantum (const ACE_Time_Value &);
   /// @}
 
   /// @name Accessors for OS-specific priorities
   /// These return priority values for ACE_SCHED_OTHER if the policy is invalid.
   /// @{
-  static int priority_min (Policy const,
+  static int priority_min (const Policy,
                            const int scope = ACE_SCOPE_THREAD);
   static int priority_max (Policy const,
                            const int scope = ACE_SCOPE_THREAD);
