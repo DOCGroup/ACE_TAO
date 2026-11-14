@@ -43,9 +43,12 @@ public:
   ///FUZZ: enable check_for_lack_ACE_OS
   int open (int argc, char *argv[]);
 
-  // = Event_Handler methods.
+  /// @name Event handler callbacks.
+  /// @{
+
   int handle_input (ACE_HANDLE) override;
   int handle_exception (ACE_HANDLE) override;
+  /// @}
 
   using TID = ACE_CString;
 
@@ -59,26 +62,23 @@ private:
   /// Create a proxy to <token> with a <tid> client id.
   ACE_Token_Proxy *create_proxy (const char *token, char type);
 
-  // = Mapping from tid to Token_Collection.
-  /// COLLECTION maintains a mapping from tid to a collection.
+  /// @name Token collections indexed by client ID.
+  /// @{
+
   using COLLECTIONS = ACE_Map_Manager<TID, ACE_Token_Collection *, ACE_Null_Mutex>;
 
-  /// Allows iterations through collections_.
-  typedef ACE_Map_Iterator<TID, ACE_Token_Collection *, ACE_Null_Mutex>
-    COLLECTIONS_ITERATOR;
-
-  /// Allows iterations through collections_.
-  typedef ACE_Map_Entry<TID, ACE_Token_Collection *>
-    COLLECTIONS_ENTRY;
-
+  /// Owns collections whose pointers are stored in collections_.
+  std::vector<std::unique_ptr<ACE_Token_Collection>> owned_collections_;
   /// A collection for each <tid>.
   COLLECTIONS collections_;
+  /// @}
 
-  const char *server_host_;
-  int server_port_;
-  int ignore_deadlock_;
-  int debug_;
-  int remote_;
+  /// Borrowed from argv.
+  ACE_TCHAR const *server_host_ {ACE_DEFAULT_SERVER_HOST};
+  int server_port_ {ACE_DEFAULT_SERVER_PORT};
+  bool ignore_deadlock_ {};
+  bool debug_ {};
+  bool remote_ {};
 };
 
 STDIN_Token::STDIN_Token ()
