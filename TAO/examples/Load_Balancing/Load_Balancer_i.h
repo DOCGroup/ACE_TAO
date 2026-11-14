@@ -19,11 +19,12 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 /**
- * @brief Implements the Load_Balancer::Object_Group_Factory IDL interface.
+ * Implements the Load_Balancer::Object_Group_Factory interface.
  *
- * The factory uses two hash maps to associate group IDs with the object
- * groups it creates. One holds random-selection groups and the other holds
- * round-robin groups.
+ * This implementation uses two ACE_Hash_Map_Manager objects to store
+ * Group_ID to Object_Group associations for all load balancing groups
+ * created by this factory. One map tracks random groups, and the other
+ * tracks round-robin groups.
  */
 class Object_Group_Factory_i :
   public virtual POA_Load_Balancer::Object_Group_Factory
@@ -37,8 +38,6 @@ public:
   Object_Group_Factory_i (Object_Group_Factory_i &&) = delete;
   Object_Group_Factory_i &operator= (Object_Group_Factory_i const &) = delete;
   Object_Group_Factory_i &operator= (Object_Group_Factory_i &&) = delete;
-
-  // = Load_Balancer::Object_Group_Factory idl methods.
 
   /**
    * Creates an @c Object_Group that resolves requests for arbitrary
@@ -81,8 +80,8 @@ public:
    */
   Load_Balancer::Group_List * random_groups () override;
 
-  // = Implementation detail methods.
-
+  /// @name Implementation details
+  /// @{
   /**
    * This method is invoked by an @c Object_Group with group id @c id when it
    * is being destroyed.  The method removes entry corresponding to
@@ -92,11 +91,12 @@ public:
    * group from being included in lists returned from @c random_groups
    * and @c round_robin_groups methods.
    */
-  void remove_group (const ACE_CString &id, int random);
+  void remove_group (std::string const &id, bool random);
+  /// @}
 
 private:
-  // = Helper methods.
-
+  /// @name Helper methods
+  /// @{
   /**
    * This function factors out common code in @c make_round_robin and
    * @c make_random.  Creates a random @c Object_Group if @c random parameter is
@@ -111,7 +111,8 @@ private:
    * groups if @c random parameter is set to true and a sequence of its
    * round robin groups if it is false.
    */
-  Load_Balancer::Group_List * list_groups (int random);
+  Load_Balancer::Group_List * list_groups (bool random);
+  /// @}
 
   /// Typedef for ease of use: hash map associating group ids to
   /// <Object_Group> references.
@@ -144,8 +145,6 @@ public:
   Object_Group_i (Object_Group_i &&) = delete;
   Object_Group_i &operator= (Object_Group_i const &) = delete;
   Object_Group_i &operator= (Object_Group_i &&) = delete;
-
-  // = Load_Balancer::Object_Group idl methods.
 
   /// Get group's id.
   char * id () override;
