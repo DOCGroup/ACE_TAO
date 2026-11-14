@@ -63,6 +63,8 @@ public:
                   ACE_Time_Value const &time_stamp,
                   long pid);
   /// @}
+
+  /// Default dtor.
   ~ACE_Log_Record ();
 
   /// Write the contents of the logging record to the appropriate
