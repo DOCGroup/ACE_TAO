@@ -20,14 +20,14 @@ class Callback_i;
 /// Implements the Web_Server::Iterator_Factory AMI reply handler.
 ///
 /// This class asynchronously registers a reference to the client-side
-/// @c Callback object in the Content Server. Once registered, the @c Callback
+/// <Callback> object in the Content Server. Once registered, the <Callback>
 /// begins receiving chunks pushed from the Content Server.
 ///
 /// Since registration is asynchronous, metadata returned from the
-/// @c Iterator_Factory may arrive after the file content. The @c Callback
+/// <Iterator_Factory> may arrive after the file content. The <Callback>
 /// handles this possibility. The register_callback() reply handler receives
-/// the metadata and passes it to the @c Callback. After the metadata arrives,
-/// this @c Push_Iterator_Handler is no longer needed and is deactivated.
+/// the metadata and passes it to the <Callback>. After the metadata arrives,
+/// this <Push_Iterator_Handler> is no longer needed and is deactivated.
 class Push_Iterator_Handler
   : public virtual POA_Web_Server::AMI_Iterator_FactoryHandler
 {
