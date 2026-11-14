@@ -256,8 +256,9 @@ TAO_MProfile::remove_profile (TAO_Profile const *pfile)
               this->pfiles_[inner] = this->pfiles_[inner + 1];
             }
           // subtract 1 from last_ to indicate we have one fewer profiles
-          this->last_--;
-          found = 1;
+          --this->last_;
+          this->pfiles_[this->last_] = nullptr;
+          found = true;
           break;
         }
     }
