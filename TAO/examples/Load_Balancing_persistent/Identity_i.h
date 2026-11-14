@@ -28,8 +28,7 @@ public:
   /// Returns the name of this object.
   void get_name (CORBA::String_out name) override;
 
-  /// Method for the POA that will return the persistent POA_ptr stored
-  /// in here..
+  /// Returns the persistent POA reference stored in this servant.
   PortableServer::POA_ptr _default_POA () override;
 
 private:

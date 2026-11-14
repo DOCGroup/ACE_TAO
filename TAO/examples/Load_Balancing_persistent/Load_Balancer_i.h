@@ -28,11 +28,11 @@ using ALLOCATOR = ACE_Allocator_Adapter <ACE_Malloc<ACE_MMAP_MEMORY_POOL, TAO_SY
 using HASH_MAP = ACE_Hash_Map_With_Allocator<char *, char *>;
 
 /**
- * @brief Implements the Load_Balancer::Object_Group_Factory IDL interface.
+ * Implements the Load_Balancer::Object_Group_Factory interface.
  *
- * The factory uses two hash maps to associate group IDs with the object
- * groups it creates. One holds random-selection groups and the other holds
- * round-robin groups.
+ * This implementation uses two maps to store Group_ID to Object_Group
+ * associations for all load-balancing groups created by the factory. One
+ * map tracks random groups, and the other tracks round-robin groups.
  */
 class Object_Group_Factory_i :
   public virtual POA_Load_Balancer::Object_Group_Factory
@@ -48,8 +48,7 @@ public:
   Object_Group_Factory_i &operator= (Object_Group_Factory_i const &) = delete;
   Object_Group_Factory_i &operator= (Object_Group_Factory_i &&) = delete;
 
-  /// Method for the POA that will return the persistent POA_ptr stored
-  /// in here..
+  /// Returns the persistent POA reference stored in this servant.
   PortableServer::POA_ptr _default_POA () override;
 
   /**
@@ -163,7 +162,6 @@ private:
  */
 class Object_Group_i
   : public virtual POA_Load_Balancer::Object_Group
-
 {
 public:
   Object_Group_i (char const *id,
@@ -175,8 +173,7 @@ public:
   Object_Group_i &operator= (Object_Group_i const &) = delete;
   Object_Group_i &operator= (Object_Group_i &&) = delete;
 
-  // Persistent POA
-  // Method for the POA
+  /// Returns the persistent POA used by this servant.
   PortableServer::POA_ptr _default_POA () override;
 
   /// Get group's id.
@@ -235,18 +232,17 @@ protected:
   using LIST = ACE_DLList<char *>;
   using ITERATOR = ACE_DLList_Iterator<char *>;
 
+  /**
+   * Member IDs are stored in both the list and map: the list supports
+   * policy-specific resolve operations, while the map supports lookup by ID.
+   */
+  /// These raw pointers refer to map/list structures in the persistent allocator.
+  /// They are rebound from the memory map after restart and do not own that storage.
   /// List of ids of all the members of this group.
   LIST *member_id_list_ {};
 
   /// Mapping of member_id to obj for all the members of this group.
   HASH_MAP *members_ {};
-
-  // Note, we store information redundantly in this implementation,
-  // i.e., both <member_id_list_> and <members_> store member ids.
-  // However, this redundancy eases/speeds up the implementation of
-  // certain operations.  <member_id_list_> is useful for implementing
-  // variations of <resolve> method to implement different policies.
-  // <members_> is useful for doing id-based look-up.
 
   /// This group's id.
   ACE_CString id_;
