@@ -104,7 +104,7 @@ namespace CORBA
   /**
    * @name TypeCode constants for system exceptions
    */
-  //@{
+  /// @{
 #define TAO_SYSTEM_EXCEPTION(name) \
   extern TAO_AnyTypeCode_Export TypeCode_ptr const _tc_ ## name
   TAO_SYSTEM_EXCEPTION_LIST

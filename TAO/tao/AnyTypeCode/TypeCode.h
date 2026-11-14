@@ -137,7 +137,6 @@ namespace CORBA
      * block.
      */
     /// @{
-
     /// Equality of two @c TypeCodes.
     /**
      * @return @c true if and only if the set of legal operations is
@@ -466,6 +465,13 @@ namespace CORBA
     virtual ValueModifier type_modifier_i () const;
     virtual TypeCode_ptr concrete_base_type_i () const;
     /// @}
+
+  private:
+    // Prevent copying and assignment.
+    TypeCode (TypeCode const &) = delete;
+    TypeCode &operator= (TypeCode const &) = delete;
+    TypeCode (TypeCode &&) = delete;
+    TypeCode &operator= (TypeCode &&) = delete;
 
   protected:
     /// The kind of TypeCode, resolved after construction for recursive types.
