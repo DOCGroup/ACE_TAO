@@ -211,7 +211,7 @@ namespace TAO
       this->poa_->key_to_object_params_.set (system_id,
                                              intf,
                                              nullptr,
-                                             1,
+                                             true,
                                              priority,
                                              true);
 
@@ -249,7 +249,7 @@ namespace TAO
       this->poa_->key_to_object_params_.set (system_id,
                                              intf,
                                              servant,
-                                             1,
+                                             true,
                                              priority,
                                              true);
 

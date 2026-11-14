@@ -209,7 +209,7 @@ namespace TAO
           this->poa_->key_to_object_params_.set (system_id,
                                                  servant->_interface_repository_id (),
                                                  servant,
-                                                 1,
+                                                 true,
                                                  priority,
                                                  indirect);
 
@@ -665,7 +665,7 @@ namespace TAO
         system_id,
         servant->_interface_repository_id (),
         servant,
-        1,
+        true,
         priority,
         true);
 
@@ -875,11 +875,11 @@ namespace TAO
 
       // Remember params for potentially invoking <key_to_object> later.
       this->poa_->key_to_object_params_.set (system_id,
-                                       intf,
-                                       nullptr,
-                                       1,
-                                       priority,
-                                       true);
+                                             intf,
+                                             nullptr,
+                                             true,
+                                             priority,
+                                             true);
 
       return this->poa_->invoke_key_to_object_helper_i (intf,
                                                         user_id);
@@ -921,7 +921,7 @@ namespace TAO
       this->poa_->key_to_object_params_.set (system_id,
                                        intf,
                                        servant,
-                                       1,
+                                       true,
                                        priority,
                                        true);
 
