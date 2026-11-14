@@ -162,7 +162,6 @@ protected:
 
   /// @name Queue boundary conditions
   /// @{
-
   /// True if queue is full, else false.
   virtual bool is_full_i ();
 
@@ -171,9 +170,8 @@ protected:
   /// @}
 
   /// @name Queue synchronization helpers
-  /// These methods assume the queue locks are held.
   /// @{
-
+  /// These methods assume the queue locks are held.
   /// Wait for the queue to become non-full.
   virtual int wait_not_full_cond (ACE_Time_Value *tv);
 

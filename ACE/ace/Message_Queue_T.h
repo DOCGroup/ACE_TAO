@@ -387,8 +387,7 @@ public:
    * of the message block lengths.
    */
   void message_length (size_t new_length) override;
-
-  //@}
+  /// @}
 
   /** @name Water mark (flow control) methods
    */
@@ -541,8 +540,9 @@ protected:
   /// @}
 
   /// @name Queue activation implementation
-  /// These methods assume the queue locks are held.
   /// @{
+
+  /// These methods assume the queue locks are held.
 
   /**
    * Notifies all waiting threads that the queue has been deactivated
