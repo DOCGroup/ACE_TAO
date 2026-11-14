@@ -33,19 +33,20 @@ public:
   /// Activates n_threads worker threads in the pool.
   Thread_Pool (ACE_Thread_Manager *thr_mgr,
                int n_threads);
-  // Constructor activates <n_threads> in the thread pool.
+
   ~Thread_Pool () override;
+
   Thread_Pool (Thread_Pool const &) = delete;
   Thread_Pool (Thread_Pool &&) = delete;
   Thread_Pool &operator= (Thread_Pool const &) = delete;
   Thread_Pool &operator= (Thread_Pool &&) = delete;
 
+  /// Processes messages until a zero-length shutdown message is received.
   int svc () override;
 
   /// Passes a message to the thread pool.
   int put (ACE_Message_Block *mb,
                    ACE_Time_Value *tv = nullptr) override;
-  // This allows the producer to pass messages to the <Thread_Pool>.
 
 private:
   //FUZZ: disable check_for_lack_ACE_OS

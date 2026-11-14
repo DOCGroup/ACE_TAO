@@ -47,13 +47,13 @@ public:
                 size_t n_tasks,
                 size_t n_threads,
                 size_t n_iterations);
+  /// Creates n_tasks and waits for them to finish.
+  int svc () override;
+
   Invoker_Task (Invoker_Task const &) = delete;
   Invoker_Task (Invoker_Task &&) = delete;
   Invoker_Task &operator= (Invoker_Task const &) = delete;
   Invoker_Task &operator= (Invoker_Task &&) = delete;
-  /// Creates n_tasks and waits for them to finish.
-  int svc () override;
-  // creats <n_tasks> and wait for them to finish
 
 private:
   /// Number of tasks to start.

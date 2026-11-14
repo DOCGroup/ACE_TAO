@@ -22,11 +22,10 @@
 static ACE_Atomic_Op <ACE_Thread_Mutex, int> amount_of_work = 0;
 
 /**
- * @brief One-shot barrier implemented with an ACE_Manual_Event.
+ * Uses ACE manual-reset events to implement a one-shot pseudo-barrier.
  *
- * The Nth waiter signals the event and releases all waiting threads. The
- * event stays signaled, so later waiters pass immediately. Use ACE_Barrier
- * when the barrier must reset for another round.
+ * All waiters after the Nth waiter are allowed to proceed. The event is not
+ * reset afterward. See ACE_Barrier for a reusable barrier.
  */
 class Pseudo_Barrier
 {
