@@ -20,8 +20,6 @@ class Client_Request_Interceptor
   : public virtual PortableInterceptor::ClientRequestInterceptor,
     public virtual ::CORBA::LocalObject
 {
-  /// Client-side interceptor.  Verifies presence of RTCORBA priority
-  /// context in the reply messages.
 public:
   Client_Request_Interceptor (char const *orb_id);
   // ctor.
@@ -32,8 +30,8 @@ public:
   Client_Request_Interceptor &operator= (Client_Request_Interceptor &&) = delete;
   // dtor.
 
+  /// Returns the canonical interceptor name.
   char * name () override;
-  // Canonical name of the interceptor.
 
   void destroy () override;
 
@@ -50,9 +48,8 @@ public:
 private:
   char const *myname_;
 
-  CORBA::String_var orb_id_;
-  // The ID of the ORB where this interceptor was created, usually
-  // obtained from the ORBInitInfo
+  /// ID of the ORB where this interceptor was created, usually from ORBInitInfo.
+  CORBA::String_var const orb_id_;
 
   CORBA::ORB_var orb_;
 };

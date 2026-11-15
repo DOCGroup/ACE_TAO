@@ -7,25 +7,27 @@
 #include "../check_supported_priorities.cpp"
 #include <memory>
 
-/// Implements the Test interface defined in test.idl.
+/// Implements the Test interface declared in test.idl.
 class Test_i : public POA_Test
 {
 public:
-  Test_i (Test_i const &) = delete;
-  Test_i &operator= (Test_i const &) = delete;
-  Test_i (Test_i &&) = delete;
-  Test_i &operator= (Test_i &&) = delete;
-  Test_i (CORBA::ORB_ptr orb);
-  // ctor
-
-  // = The Test methods.
+  explicit Test_i (CORBA::ORB_ptr orb);
+  /// @name Test operations
+  /// @{
   void test_method (CORBA::Short priority) override;
 
   //FUZZ: disable check_for_lack_ACE_OS
   void shutdown () override;
   //FUZZ: enable check_for_lack_ACE_OS
+  /// @}
 
 private:
+  Test_i (Test_i const &) = delete;
+  Test_i &operator= (Test_i const &) = delete;
+  Test_i (Test_i &&) = delete;
+  Test_i &operator= (Test_i &&) = delete;
+
+  /// ORB used to inspect RTCurrent and shut down the server.
   CORBA::ORB_var orb_;
 };
 
@@ -75,6 +77,11 @@ Test_i::shutdown ()
 }
 
 ACE_TCHAR const *ior_output_file = ACE_TEXT("test.ior");
+
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file {ACE_TEXT("test.ior")};
+};
 
 /// Parses command-line arguments.
 int

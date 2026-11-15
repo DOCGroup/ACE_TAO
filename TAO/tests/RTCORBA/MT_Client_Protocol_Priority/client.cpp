@@ -11,6 +11,12 @@
 #include "tao/Strategies/advanced_resource.h"
 #include <memory>
 
+/**
+ * Runs a client worker thread.
+ *
+ * Sets the ClientProtocolPolicy override and thread priority, synchronizes
+ * with the other workers, then repeatedly invokes the server object.
+ */
 class Worker_Thread : public ACE_Task_Base
 {
   //
@@ -24,21 +30,24 @@ public:
   Worker_Thread &operator= (Worker_Thread const &) = delete;
   Worker_Thread &operator= (Worker_Thread &&) = delete;
 
+  /// Runs the worker's invocation loop.
   int svc () override;
-  // Do work.
 
 private:
-  CORBA::ORB_ptr orb_;
-  // ORB.
+  /// Borrowed ORB reference; the owning task outlives this worker.
+  CORBA::ORB_ptr const orb_;
 
-  Test_ptr server_;
-  // The server.
+  /// Borrowed server reference; the owning task outlives this worker.
+  Test_ptr const server_;
 
   /// Protocol identifier for ClientProtocolPolicy.
   CORBA::ULong protocol_type_;
 
-  ACE_Barrier *synchronizer_;
-  // Mechanism for synchronization with other worker threads.
+  /// Number of server invocations to make.
+  int iterations_;
+
+  /// Synchronizes this worker with the other worker threads.
+  ACE_Barrier * const synchronizer_;
 };
 
 ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");

@@ -8,7 +8,7 @@
 #include "tao/PortableServer/Root_POA.h"
 #include <memory>
 
-/// Implements the Test interface defined in test.idl.
+/// Implements the Test interface declared in test.idl.
 class Test_i : public POA_Test
 {
 public:
@@ -17,8 +17,6 @@ public:
   Test_i (Test_i &&) = delete;
   Test_i &operator= (Test_i const &) = delete;
   Test_i &operator= (Test_i &&) = delete;
-  // ctor
-
   //FUZZ: disable check_for_lack_ACE_OS
   void shutdown () override;
   //FUZZ: enable check_for_lack_ACE_OS
@@ -44,6 +42,13 @@ Test_i::shutdown ()
 ACE_TCHAR const *ior_output_file = ACE_TEXT("test.ior");
 int protocol_chosen = 0;
 CORBA::ULong protocol_type {};
+
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file { ACE_TEXT("test.ior") };
+  bool protocol_chosen {};
+  CORBA::ULong protocol_type {};
+};
 
 /// Parses command-line arguments.
 int

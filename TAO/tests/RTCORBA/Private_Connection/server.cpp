@@ -4,26 +4,33 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 
-/// Implements the Test interface defined in test.idl.
+#include <memory>
+
+/// Implements the Test interface declared in test.idl.
 class Test_i : public POA_Test
 {
 public:
-  Test_i (CORBA::ORB_ptr orb);
+  explicit Test_i (CORBA::ORB_ptr orb);
+  ~Test_i () override = default;
+
   Test_i (Test_i const &) = delete;
   Test_i (Test_i &&) = delete;
   Test_i &operator= (Test_i const &) = delete;
   Test_i &operator= (Test_i &&) = delete;
   // ctor
 
-  // = The Test methods.
+  /// @name Test operations
+  /// @{
   void test_method () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
   void shutdown () override;
   //FUZZ: enable check_for_lack_ACE_OS
+  /// @}
 
 private:
-  CORBA::ORB_var orb_;
+  /// ORB used to shut down the server.
+  CORBA::ORB_var const orb_;
 };
 
 Test_i::Test_i (CORBA::ORB_ptr orb)
@@ -46,6 +53,12 @@ Test_i::shutdown ()
 
 ACE_TCHAR const *ior_output_file1 = ACE_TEXT("test1.ior");
 ACE_TCHAR const *ior_output_file2 = ACE_TEXT("test2.ior");
+
+struct Server_Options
+{
+  ACE_TCHAR const *ior_output_file1 {ACE_TEXT("test1.ior")};
+  ACE_TCHAR const *ior_output_file2 {ACE_TEXT("test2.ior")};
+};
 
 /// Parses command-line arguments.
 int
