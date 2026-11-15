@@ -67,8 +67,10 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class Client : public ACE_Task_Base
 {
 public:
-  /// ctor
-  Client (A::AMI_Test_ptr server, int niterations, A::AMI_AMI_TestHandler_ptr handler);
+  Client (A::AMI_Test_ptr const server,
+          int const niterations,
+          A::AMI_AMI_TestHandler_ptr const handler,
+          Client_State &state);
   Client (Client const &) = delete;
   Client (Client &&) = delete;
   Client &operator= (Client const &) = delete;
