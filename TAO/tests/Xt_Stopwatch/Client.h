@@ -13,10 +13,10 @@ class Control;
 class Client
 {
 public:
-  /// ctor
-  Client (CORBA::ORB_ptr orb);
-  ///Dtor..
-  ~Client ();
+  explicit Client (CORBA::ORB_ptr orb);
+
+  ~Client () = default;
+
   Client (Client const &) = delete;
   Client &operator= (Client const &) = delete;
   Client (Client &&) = delete;
