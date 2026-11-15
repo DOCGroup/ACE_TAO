@@ -66,8 +66,8 @@ private:
 class RedGreen_Test
 {
  public:
-  // = Initialization
-  RedGreen_Test ();
+  RedGreen_Test () = default;
+
   RedGreen_Test (RedGreen_Test const&) = delete;
   RedGreen_Test (RedGreen_Test&&) = delete;
   RedGreen_Test& operator= (RedGreen_Test const&) = delete;
@@ -124,7 +124,9 @@ class RedGreen_Test
   /// send the events.
   void send_events ();
 
-  // = Data Members.
+  /// @name Data members
+  /// @{
+
   /// Reference to the root poa.
   PortableServer::POA_var root_poa_ {};
 
@@ -159,6 +161,12 @@ class RedGreen_Test
   RedGreen_Test_StructuredPushConsumer* slow_consumer_ {};
 
   RedGreen_Test_StructuredPushSupplier* supplier_ {};
+
+  /// @}
+
+private:
+  friend class RedGreen_Test_StructuredPushConsumer;
+  friend class RedGreen_Test_StructuredPushSupplier;
 };
 
 /// A consumer for the RedGreen_Test example.
@@ -191,7 +199,9 @@ public:
                    ACE_High_Res_Timer::global_scale_factor_type gsf);
 
 protected:
-  // = Data members
+  /// @name Data members
+  /// @{
+
   /// The proxy that we are connected to.
   CosNotifyChannelAdmin::StructuredProxyPushSupplier_var proxy_supplier_ {};
 
@@ -209,15 +219,14 @@ protected:
   /// Used for reporting stats
   ACE_Throughput_Stats throughput_;
 
-  // = Methods
+  /// @}
+
   ~RedGreen_Test_StructuredPushConsumer () override = default;
 
-  // = NotifyPublish method
   void offer_change (
       const CosNotification::EventTypeSeq & added,
       const CosNotification::EventTypeSeq & removed) override;
 
-  // = StructuredPushSupplier methods
   void push_structured_event (
       const CosNotification::StructuredEvent & notification) override;
 
@@ -266,7 +275,9 @@ public:
                    ACE_High_Res_Timer::global_scale_factor_type gsf);
 
 protected:
-  // = Data members
+  /// @name Data members
+  /// @{
+
   /// The proxy that we are connected to.
   CosNotifyChannelAdmin::StructuredProxyPushConsumer_var proxy_consumer_ {};
 
@@ -276,15 +287,14 @@ protected:
   /// Measure the elapsed time spent while sending the events.
   ACE_Throughput_Stats throughput_;
 
-  // = Protected Methods
+  /// @}
+
   ~RedGreen_Test_StructuredPushSupplier () override = default;
 
-  // = NotifyRedGreen_Test
   void subscription_change (
       const CosNotification::EventTypeSeq & added,
       const CosNotification::EventTypeSeq & removed) override;
 
-  // = StructuredPushSupplier method
   void disconnect_structured_push_supplier () override;
 };
 
