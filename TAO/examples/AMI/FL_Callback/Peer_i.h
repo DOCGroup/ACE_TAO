@@ -2,7 +2,6 @@
  *  @file Peer_i.h
  *  @author Carlos O'Ryan
  */
-//=============================================================================
 
 #ifndef PEER_I_H
 #define PEER_I_H
