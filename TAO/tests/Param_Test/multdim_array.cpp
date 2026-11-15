@@ -3,7 +3,6 @@
  *  @brief tests multidimensional fixed size arrays
  *  @author   Bala
  */
-//=============================================================================
 
 #include "helper.h"
 #include "multdim_array.h"

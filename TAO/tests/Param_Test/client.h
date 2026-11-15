@@ -3,7 +3,6 @@
  *  @brief Header file for the Param_Test client application.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef PARAM_TEST_CLIENT_H
 #define PARAM_TEST_CLIENT_H
@@ -30,6 +29,7 @@ class Param_Test_Client
 public:
   using TEST_OBJECT = T;
 
+  /// Takes ownership of the test object.
   Param_Test_Client (CORBA::ORB_ptr orb,
                      Param_Test_ptr objref,
                      T *);

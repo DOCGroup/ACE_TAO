@@ -15,7 +15,6 @@ class Test_Unbounded_String
 public:
   Test_Unbounded_String ();
 
-  /// dtor
   ~Test_Unbounded_String ();
 
   /// run the SII test

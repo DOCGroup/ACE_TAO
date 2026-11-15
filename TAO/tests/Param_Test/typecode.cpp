@@ -3,7 +3,6 @@
  *  @brief tests typecodes
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "helper.h"
 #include "typecode.h"

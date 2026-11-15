@@ -3,7 +3,6 @@
  *  @brief tests bounded long sequences
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "helper.h"
 #include "bd_long_seq.h"

@@ -3,7 +3,6 @@
  *  @brief tests nested structs
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "helper.h"
 #include <cstring>

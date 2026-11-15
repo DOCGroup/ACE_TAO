@@ -4,7 +4,6 @@
  *  @author Aniruddha Gokhale
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef PARAM_TEST_RECURSIVE_STRUCT_H
 #define PARAM_TEST_RECURSIVE_STRUCT_H
@@ -19,7 +18,6 @@ class Test_Recursive_Struct
 public:
   Test_Recursive_Struct ();
 
-  /// dtor
   ~Test_Recursive_Struct ();
 
   /// run the SII test

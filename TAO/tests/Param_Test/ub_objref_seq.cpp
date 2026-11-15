@@ -3,7 +3,6 @@
  *  @brief tests unbounded objref sequences
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "helper.h"
 #include <cstring>

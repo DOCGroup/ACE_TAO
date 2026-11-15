@@ -6,7 +6,6 @@
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "helper.h"
 #include "ace/OS_NS_ctype.h"

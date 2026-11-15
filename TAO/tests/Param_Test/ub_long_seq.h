@@ -3,7 +3,6 @@
  *   @brief Tests unbounded long sequences
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef PARAM_TEST_UNBOUNDED_LONG_SEQUENCE_H
 #define PARAM_TEST_UNBOUNDED_LONG_SEQUENCE_H
@@ -17,7 +16,6 @@ class Test_Long_Sequence
 public:
   Test_Long_Sequence ();
 
-  /// dtor
   ~Test_Long_Sequence ();
 
   /// run the SII test

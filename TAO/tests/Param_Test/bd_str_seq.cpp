@@ -3,7 +3,6 @@
  *  @brief tests bounded string sequences
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "helper.h"
 #include <cstring>

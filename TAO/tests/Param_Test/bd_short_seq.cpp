@@ -3,7 +3,6 @@
  *  @brief tests bounded short sequences
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "helper.h"
 #include "bd_short_seq.h"

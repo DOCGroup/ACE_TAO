@@ -3,7 +3,6 @@
  *  @brief tests unbounded string sequences
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "helper.h"
 #include <cstring>

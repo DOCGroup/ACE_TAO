@@ -3,7 +3,6 @@
  *  @brief tests unbounded short sequences
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "helper.h"
 #include "ub_short_seq.h"

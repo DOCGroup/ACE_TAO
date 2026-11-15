@@ -3,7 +3,6 @@
  *  @brief tests bounded wide strings
  *  @author   Jeff Parsons
  */
-//=============================================================================
 
 #include "helper.h"
 #include "bd_wstring.h"

@@ -3,7 +3,6 @@
  *   @brief Tests multi dimensional array
  *  @author Bala
  */
-//=============================================================================
 
 #ifndef PARAM_TEST_MULTDIM_ARRAY_H
 #define PARAM_TEST_MULTDIM_ARRAY_H
@@ -16,7 +15,6 @@ class Test_Multdim_Array
 public:
   Test_Multdim_Array ();
 
-  /// dtor
   ~Test_Multdim_Array ();
 
   /// run the SII test

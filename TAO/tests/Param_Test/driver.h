@@ -3,7 +3,6 @@
  *  @brief Header file for the driver program. The driver is a singleton.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef DRIVER_H
 #define DRIVER_H

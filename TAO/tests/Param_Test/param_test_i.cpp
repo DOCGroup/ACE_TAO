@@ -2,7 +2,6 @@
  *  @file param_test_i.cpp
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "param_test_i.h"
 

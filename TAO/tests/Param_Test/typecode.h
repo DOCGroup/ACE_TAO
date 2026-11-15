@@ -3,7 +3,6 @@
  *   @brief Tests typecodes
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef PARAM_TEST_TYPECODE_H
 #define PARAM_TEST_TYPECODE_H
@@ -16,7 +15,6 @@ class Test_TypeCode
 public:
   Test_TypeCode ();
 
-  /// dtor
   ~Test_TypeCode ();
 
   /// run the SII test

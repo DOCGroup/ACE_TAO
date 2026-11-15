@@ -3,7 +3,6 @@
  *   @brief Tests bounded wide string
  *  @author   Jeff Parsons
  */
-//=============================================================================
 
 #ifndef PARAM_TEST_BOUNDED_WSTRING_H
 #define PARAM_TEST_BOUNDED_WSTRING_H
@@ -16,7 +15,6 @@ class Test_Bounded_WString
 public:
   Test_Bounded_WString ();
 
-  /// dtor
   ~Test_Bounded_WString ();
 
   /// run the SII test

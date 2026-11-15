@@ -3,7 +3,6 @@
  *   @brief Tests bounded array sequence
  *  @author   Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef PARAM_TEST_BOUNDED_ARRAY_SEQUENCE_H
 #define PARAM_TEST_BOUNDED_ARRAY_SEQUENCE_H
@@ -17,7 +16,6 @@ class Test_Bounded_Array_Sequence
 public:
   Test_Bounded_Array_Sequence ();
 
-  /// dtor
   ~Test_Bounded_Array_Sequence ();
 
   /// run the SII test

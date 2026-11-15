@@ -3,7 +3,6 @@
  *   @brief Tests unbounded sequences of object references
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef PARAM_TEST_UNBOUNDED_OBJREF_SEQUENCE_H
 #define PARAM_TEST_UNBOUNDED_OBJREF_SEQUENCE_H
@@ -17,7 +16,6 @@ class Test_ObjRef_Sequence
 public:
   Test_ObjRef_Sequence ();
 
-  /// dtor
   ~Test_ObjRef_Sequence ();
 
   /// run the SII test

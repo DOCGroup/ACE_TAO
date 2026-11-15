@@ -1,9 +1,10 @@
+// -*- C++ -*-
+
 /**
  *  @file ub_struct_seq.cpp
  *  @brief tests unbounded struct sequences
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "helper.h"
 #include <cstring>

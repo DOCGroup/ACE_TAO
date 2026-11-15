@@ -3,7 +3,6 @@
  *   @brief Tests bounded string
  *  @author   Carlos O'Ryan
  */
-//=============================================================================
 
 #ifndef PARAM_TEST_BOUNDED_STRING_H
 #define PARAM_TEST_BOUNDED_STRING_H
@@ -16,7 +15,6 @@ class Test_Bounded_String
 public:
   Test_Bounded_String ();
 
-  /// dtor
   ~Test_Bounded_String ();
 
   /// run the SII test

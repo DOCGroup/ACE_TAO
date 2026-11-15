@@ -3,7 +3,6 @@
  *   @brief Tests Anys
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef PARAM_TEST_SMALL_UNION_H
 #define PARAM_TEST_SMALL_UNION_H
@@ -16,7 +15,6 @@ class Test_Small_Union
 public:
   Test_Small_Union ();
 
-  /// dtor
   ~Test_Small_Union ();
 
   /// run the SII test

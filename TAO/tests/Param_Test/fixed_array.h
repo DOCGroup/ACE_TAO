@@ -3,7 +3,6 @@
  *   @brief Tests fixed size array
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef PARAM_TEST_FIXED_ARRAY_H
 #define PARAM_TEST_FIXED_ARRAY_H
@@ -16,7 +15,6 @@ class Test_Fixed_Array
 public:
   Test_Fixed_Array ();
 
-  /// dtor
   ~Test_Fixed_Array ();
 
   /// run the SII test

@@ -3,7 +3,6 @@
  *  @brief tests shorts
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "helper.h"
 #include "short.h"

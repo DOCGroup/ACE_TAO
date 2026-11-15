@@ -2,7 +2,6 @@
  *  @file param_test_i.h
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef PARAM_TEST_I_H
 #define PARAM_TEST_I_H
@@ -11,7 +10,6 @@
 
 /// Implements the Coffee interface.
 class Coffee_i : public POA_Coffee
-
 {
 public:
   explicit Coffee_i (const char *name);
@@ -22,7 +20,7 @@ public:
 
   ~Coffee_i () override;
 
-  // =methods for the attribute
+  /// Coffee attribute methods.
 
   /// get attribute
   Coffee::Desc * description () override;
@@ -91,8 +89,7 @@ public:
                      Param_Test::Fixed_Struct &s2,
                      Param_Test::Fixed_Struct_out s3) override;
 
-  // = Start of sequences tests...
-  /// = End of sequences tests....
+  /// Sequence test operations.
   CORBA::LongSeq * test_long_sequence (
       CORBA::LongSeq const & s1,
       CORBA::LongSeq & s2,

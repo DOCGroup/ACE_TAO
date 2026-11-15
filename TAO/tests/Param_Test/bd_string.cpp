@@ -3,7 +3,6 @@
  *  @brief tests bounded strings
  *  @author   Carlos O'Ryan
  */
-//=============================================================================
 
 #include "helper.h"
 #include <cstring>

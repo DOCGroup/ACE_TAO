@@ -3,7 +3,6 @@
  *   @brief Tests object references
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef PARAM_TEST_OBJREF_H
 #define PARAM_TEST_OBJREF_H
@@ -16,7 +15,6 @@ class Test_ObjRef
 public:
   Test_ObjRef ();
 
-  /// dtor
   ~Test_ObjRef ();
 
   /// run the SII test

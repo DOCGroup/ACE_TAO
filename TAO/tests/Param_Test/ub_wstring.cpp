@@ -3,7 +3,6 @@
  *  @brief tests unbounded wide strings
  *  @author   Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "helper.h"
 #include "ub_wstring.h"

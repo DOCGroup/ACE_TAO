@@ -3,7 +3,6 @@
  *  @brief tests unbounded long sequences
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "helper.h"
 #include "ub_long_seq.h"

@@ -4,7 +4,6 @@
  *  @author Aniruddha Gokhale
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "recursive_struct.h"
 

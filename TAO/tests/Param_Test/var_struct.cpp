@@ -3,7 +3,6 @@
  *  @brief test variable sized structures
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "helper.h"
 #include <cstring>

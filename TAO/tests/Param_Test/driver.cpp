@@ -3,7 +3,6 @@
  *  @brief Driver program
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "client.h"
 #include "driver.h"

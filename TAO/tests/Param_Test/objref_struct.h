@@ -3,7 +3,6 @@
  *   @brief Tests variable sized structures
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef PARAM_TEST_OBJREF_STRUCT_H
 #define PARAM_TEST_OBJREF_STRUCT_H
@@ -17,7 +16,6 @@ class Test_Objref_Struct
 public:
   Test_Objref_Struct ();
 
-  /// dtor
   ~Test_Objref_Struct ();
 
   /// run the SII test

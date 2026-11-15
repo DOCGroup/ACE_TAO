@@ -3,7 +3,6 @@
  * @brief tests exception
  *  @author Carlos O'Ryan
  */
-//=============================================================================
 
 #include "helper.h"
 #include "except.h"

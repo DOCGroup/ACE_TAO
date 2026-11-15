@@ -3,7 +3,6 @@
  *   @brief Tests unbounded short sequence
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef PARAM_TEST_UNBOUNDED_SHORT_SEQUENCE_H
 #define PARAM_TEST_UNBOUNDED_SHORT_SEQUENCE_H
@@ -17,7 +16,6 @@ class Test_Short_Sequence
 public:
   Test_Short_Sequence ();
 
-  /// dtor
   ~Test_Short_Sequence ();
 
   /// run the SII test

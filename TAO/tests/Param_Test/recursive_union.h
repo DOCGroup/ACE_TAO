@@ -3,7 +3,6 @@
  *  @brief Tests a union that contains a sequence of itself
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef PARAM_TEST_RECURSIVE_UNION_H
 #define PARAM_TEST_RECURSIVE_UNION_H
@@ -18,7 +17,6 @@ class Test_Recursive_Union
 public:
   Test_Recursive_Union ();
 
-  /// dtor
   ~Test_Recursive_Union ();
 
   /// run the SII test

@@ -3,7 +3,6 @@
  *   @brief Tests unbounded wide string
  *  @author   Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef PARAM_TEST_UNBOUNDED_WSTRING_H
 #define PARAM_TEST_UNBOUNDED_WSTRING_H
@@ -16,7 +15,6 @@ class Test_Unbounded_WString
 public:
   Test_Unbounded_WString ();
 
-  /// dtor
   ~Test_Unbounded_WString ();
 
   /// run the SII test

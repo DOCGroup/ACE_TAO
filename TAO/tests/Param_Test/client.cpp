@@ -6,7 +6,6 @@
  *
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef CLIENT_CPP
 #define CLIENT_CPP

@@ -3,7 +3,6 @@
  *  @brief test structures containing object references.
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "helper.h"
 #include <cstring>

@@ -3,7 +3,6 @@
  *   @brief Tests unbounded Any sequences
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef PARAM_TEST_UNBOUNDED_ANY_SEQUENCE_H
 #define PARAM_TEST_UNBOUNDED_ANY_SEQUENCE_H
@@ -16,7 +15,6 @@ class Test_AnySeq
 public:
   Test_AnySeq ();
 
-  /// dtor
   ~Test_AnySeq ();
 
   /// run the SII test
