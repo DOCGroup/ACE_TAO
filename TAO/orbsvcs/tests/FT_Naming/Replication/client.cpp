@@ -33,7 +33,6 @@ public:
 
   /// Gets the object ID.
   CORBA::Short id () override;
-  // Gets id.
 
 private:
   short id_;
@@ -58,8 +57,7 @@ My_Test_Object::id (CORBA::Short id)
   id_ = id;
 }
 
-// This function runs the test.
-
+/// Runs the test.
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
