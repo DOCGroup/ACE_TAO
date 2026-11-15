@@ -1,5 +1,6 @@
 /**
  * @file Sender_i.h
+ *
  * @author Johnny Willemsen <jwillemsen@remedy.nl>
  */
 
@@ -8,12 +9,6 @@
 #include /**/ "ace/pre.h"
 
 #include "TestS.h"
-
-/// Implement the Test::Sender interface
-/**
- * Implements the oneway call send_ready_message. This in turn calls
- * the receiver with two way invocations..
- */
 
 /// Implement the Test::Sender interface
 /// Handles a one-way callback by invoking the receiver synchronously.
