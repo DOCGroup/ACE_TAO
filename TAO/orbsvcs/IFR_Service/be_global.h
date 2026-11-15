@@ -25,12 +25,6 @@ class AST_Generator;
 class TAO_IFR_BE_Export BE_GlobalData
 {
 public:
-  // = TITLE
-  //    BE_GlobalData
-  //
-  // = DESCRIPTION
-  //    Storage of global data specific to the compiler back end
-  //
   BE_GlobalData ();
   BE_GlobalData (BE_GlobalData const &) = delete;
   BE_GlobalData (BE_GlobalData &&) = delete;
