@@ -161,7 +161,7 @@ Test_Any::reset_parameters ()
           }
 
         Param_Test::Fixed_Array array;
-        for (size_t i = 0; i < Param_Test::DIM1; i++)
+        for (size_t i = 0; i < Param_Test::DIM1; ++i)
           array[i] = i;
         if (TAO_debug_level > 0)
         {
@@ -181,7 +181,7 @@ Test_Any::reset_parameters ()
           }
         CORBA::ShortSeq seq;
         seq.length (gen->gen_short () % 16);
-        for (size_t i = 0; i < seq.length (); i++)
+        for (size_t i = 0; i < seq.length (); ++i)
           seq[i] = gen->gen_short ();
         this->in_    <<= seq;
         this->inout_ <<= seq;
@@ -197,7 +197,7 @@ Test_Any::reset_parameters ()
           }
         Param_Test::Bounded_Short_Seq seq;
         seq.length (gen->gen_short () % seq.maximum ());
-        for (size_t i = 0; i < seq.length (); i++)
+        for (size_t i = 0; i < seq.length (); ++i)
           seq[i] = gen->gen_short ();
         this->in_    <<= seq;
         this->inout_ <<= seq;
@@ -348,7 +348,7 @@ Test_Any::check_validity ()
            (this->out_.in () >>= array_out) &&
            (this->ret_.in () >>= array_ret))
     {
-      for (CORBA::ULong i = 0; i < Param_Test::DIM1; i ++)
+      for (CORBA::ULong i = 0; i < Param_Test::DIM1; ++i)
         {
           CORBA::Long const ii = i;
           CORBA::Long const square = i * i;
@@ -367,7 +367,7 @@ Test_Any::check_validity ()
            (this->out_.in () >>= bdss_out) &&
            (this->ret_.in () >>= bdss_ret))
     {
-      for (size_t i = 0; i < bdss_in->length (); i ++)
+      for (size_t i = 0; i < bdss_in->length (); ++i)
         {
           ssize_t const square = i * i;
           if ((*bdss_in)[i] != (*bdss_out)[i] ||
@@ -384,7 +384,7 @@ Test_Any::check_validity ()
            (this->out_.in () >>= ubss_out) &&
            (this->ret_.in () >>= ubss_ret))
     {
-      for (size_t i = 0; i < ubss_in->length (); i ++)
+      for (size_t i = 0; i < ubss_in->length (); ++i)
         {
           ssize_t const square = i * i;
           if ((*ubss_in)[i] != (*ubss_out)[i] ||
