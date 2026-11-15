@@ -367,6 +367,8 @@ public:
 
   /// @}
 
+  /// @}
+
   /// Get current time of day.
   /**
    * @return  Time value representing current time of day.
