@@ -2,8 +2,6 @@
  *  @file ami_test_i.h
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
 #ifndef TAO_AMI_TEST_I_H
 #define TAO_AMI_TEST_I_H
 
@@ -19,7 +17,6 @@
 class AMI_Test_i : public POA_A::AMI_Test
 {
 public:
-  /// ctor
   AMI_Test_i (CORBA::ORB_ptr orb);
 
   /// @name AMI_Test methods
