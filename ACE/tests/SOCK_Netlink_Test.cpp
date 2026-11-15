@@ -648,7 +648,7 @@ Secondary_Ipaddr_Handler::fill_inet_prefix (Inet_Prefix &inet_prefix, char const
 
   char* to_search = ip_buff, *dot = nullptr;
 
-  for (int i = 0; i < 4; i++)
+  for (int i = 0; i < 4; ++i)
     {
       if (i < 3)
         {

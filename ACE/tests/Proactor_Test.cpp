@@ -118,8 +118,7 @@ disable_signal (int sigmin, int sigmax)
                 ACE_TEXT ("sigemptyset failed")));
   }
 
-  for (int i = sigmin; i <= sigmax; i++)
-  {
+  for (int i = sigmin; i <= sigmax; ++i)
     ACE_OS::sigaddset (&signal_set, i);
   }
 
@@ -301,7 +300,7 @@ MyTask::start (int num_threads,
                       -1);
   }
 
-  for (; num_threads > 0; num_threads--)
+  for (; num_threads > 0; --num_threads)
     {
       sem_.acquire ();
     }
@@ -1169,7 +1168,7 @@ Connector::start (ACE_INET_Addr const & addr, int num)
      return rc;
   }
 
-  for (; rc < num;  rc++)
+  for (; rc < num;  ++rc)
     {
       if (this->connect (addr) != 0)
         {

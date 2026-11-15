@@ -200,7 +200,7 @@ CDR_Test<T, H>::CDR_Test (int total, int niter, int use_array)
     {
       // We want to test all the possible loop unrolling deltas.
       int t;
-      for (t = total - 3; t <= total; t++)
+      for (t = total - 3; t <= total; ++t)
         {
           int delta;
           if (sizeof(long) <= H::size ())
@@ -215,10 +215,10 @@ CDR_Test<T, H>::CDR_Test (int total, int niter, int use_array)
           // We want to test all the posible source/destination buffer
           // alignment combinations.
           int sk;
-          for (sk = 0; sk < delta; sk++)
+          for (sk = 0; sk < delta; ++sk)
             {
               int dk;
-              for (dk = 0; dk < delta; dk++)
+              for (dk = 0; dk < delta; ++dk)
                 {
                   int const tdelta = t - mymax(sk, dk);
 
@@ -253,7 +253,7 @@ CDR_Test<T, H>::checkval (int i)
       T v;
       unsigned char* s = reinterpret_cast<unsigned char*> ((&v));
       unsigned int j;
-      for (j = 0; j < H::size (); j++)
+      for (j = 0; j < H::size (); ++j)
         {
           s[j] = (unsigned char) ((j + i * H::size ()) % 256);
         }
@@ -364,7 +364,7 @@ CDR_Test<T, H>::do_test (int total, int niter, int use_array,
 
   {
     int i;
-    for (i = 0; i < total; i++)
+    for (i = 0; i < total; ++i)
       {
         idata[i] = CDR_Test<T, H>::checkval (i);
       }
@@ -379,7 +379,7 @@ CDR_Test<T, H>::do_test (int total, int niter, int use_array,
 
     double totalsecs = 0.0;
     int n;
-    for (n = 0; n < niter; n++)
+    for (n = 0; n < niter; ++n)
       {
         size_t size = H::size () * (dst_offset + total) +
                       ACE_CDR::MAX_ALIGNMENT;
@@ -395,7 +395,7 @@ CDR_Test<T, H>::do_test (int total, int niter, int use_array,
           {
             {
               int i;
-              for (i = 0; i < dst_offset; i++)
+              for (i = 0; i < dst_offset; ++i)
                 {
                   os << T(0);
                 }
@@ -418,7 +418,7 @@ CDR_Test<T, H>::do_test (int total, int niter, int use_array,
         else
           {
             int i = 0;
-            for (; i < dst_offset; i++)
+            for (; i < dst_offset; ++i)
               {
                 os << T(0);
               }
@@ -468,7 +468,7 @@ CDR_Test<T, H>::do_test (int total, int niter, int use_array,
 
   {
     int i;
-    for (i = 0; i < total; i++)
+    for (i = 0; i < total; ++i)
       {
         idata[i] = 0;
       }
@@ -482,7 +482,7 @@ CDR_Test<T, H>::do_test (int total, int niter, int use_array,
   {
     double totalsecs = 0.0;
     int n;
-    for (n = 0; n < niter; n++)
+    for (n = 0; n < niter; ++n)
       {
         ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("====== Read iteration %d\n"), n));
 
@@ -499,7 +499,7 @@ CDR_Test<T, H>::do_test (int total, int niter, int use_array,
           {
             {
               int i;
-              for (i = 0; i < dst_offset; i++)
+              for (i = 0; i < dst_offset; ++i)
                 {
                   T v;
                   is >> v;
@@ -585,7 +585,7 @@ CDR_Test<T, H>::do_test (int total, int niter, int use_array,
 
   {
     int i;
-    for (i = 0; i < total; i++)
+    for (i = 0; i < total; ++i)
       {
         T rv;
 
@@ -911,7 +911,7 @@ run_main (int argc, ACE_TCHAR *argv[])
     {
       int got = 0;
       int i;
-      for (i = 0; i < n; i++)
+      for (i = 0; i < n; ++i)
         {
           if (opts[i].c == opt)
             {
@@ -954,7 +954,7 @@ run_main (int argc, ACE_TCHAR *argv[])
     }
 
   int use_array;
-  for (use_array = 0; use_array < 2; use_array++)
+  for (use_array = 0; use_array < 2; ++use_array)
     {
       {
         CDR_Test<ACE_CDR::LongLong, LongLongHelper>

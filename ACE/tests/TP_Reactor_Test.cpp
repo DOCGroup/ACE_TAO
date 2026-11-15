@@ -202,10 +202,8 @@ MyTask::start (int num_threads)
                         -1);
     }
 
-  for (; num_threads > 0 ; num_threads--)
-    {
-      sem_.acquire ();
-    }
+  for (; num_threads > 0 ; --num_threads)
+    sem_.acquire ();
 
   return 0;
 }
@@ -755,7 +753,7 @@ Connector::start (ACE_INET_Addr const & addr, int num)
 
   int const rc = 0;
 
-  for (int i = 0 ; i < num ; i++)
+  for (int i = 0 ; i < num ; ++i)
     {
       Sender * sender {};
 
@@ -1221,10 +1219,8 @@ disable_signal (int sigmin, int sigmax)
                   ACE_TEXT("sigemptyset failed")));
     }
 
-  for (int i = sigmin; i <= sigmax; i++)
-    {
-      ACE_OS::sigaddset (&signal_set, i);
-    }
+  for (int i = sigmin; i <= sigmax; ++i)
+    ACE_OS::sigaddset (&signal_set, i);
 
   // Put the <signal_set>.
 # if defined (ACE_LACKS_PTHREAD_THR_SIGSETMASK)

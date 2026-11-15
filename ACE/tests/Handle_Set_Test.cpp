@@ -479,7 +479,7 @@ test_duplicates (size_t count)
 
   u_int seed = static_cast<u_int> (ACE_OS::time (nullptr));
 
-  for (size_t i {}; i < count; ++i)
+  for (size_t i = 0; i < count; ++i)
     {
       int const value = ACE_OS::rand_r (&seed) % ACE_Handle_Set::MAXSIZE;
       ACE_HANDLE const handle = make_handle (value);
@@ -554,7 +554,14 @@ test_boundaries ()
 
   // Insert the vector of <ACE_HANDLE>s into the set.
 
-  for (int const value : handle_values)
+#if defined (ACE_WIN64)
+  // The casts below are legit...
+#  pragma warning(push)
+#  pragma warning(disable : 4312)
+#endif /* ACE_WIN64 */
+  for (int i = 0;
+       handle_vector[i] != ACE_INVALID_HANDLE;
+       ++i)
     {
       ACE_HANDLE const value_handle = make_handle (value);
       if (value < ACE_Handle_Set::MAXSIZE)
@@ -595,9 +602,7 @@ test_performance (size_t max_handles,
   size_t i;
 
   for (i = 0; i < max_handles; ++i)
-    {
-      handle_set.set_bit (make_handle (static_cast<int> (i)));
-    }
+    handle_set.set_bit ((ACE_HANDLE) i);
 
   ACE_Profile_Timer timer;
   size_t count = 0;

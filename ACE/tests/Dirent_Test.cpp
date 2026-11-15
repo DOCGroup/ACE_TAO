@@ -165,7 +165,7 @@ dirent_test ()
 
   for (ACE_DIRENT *directory = nullptr;
        (directory = dir.read ()) != nullptr;
-       entrycount++)
+       ++entrycount)
     {
 #if defined (ACE_HAS_TCHAR_DIRENT)
       ACE_DEBUG ((LM_DEBUG,

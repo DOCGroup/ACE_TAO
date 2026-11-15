@@ -78,10 +78,8 @@ client (void *arg)
     handler = static_cast<Handler *> (arg);
   }
 
-  for (int i = 0; i < opt_nloops; i++)
-    {
-      ACE_Reactor::instance ()->notify (handler);
-    }
+  for (int i = 0; i < opt_nloops; ++i)
+    ACE_Reactor::instance ()->notify (handler);
 
   if (--thread_counter == 0)
   {
