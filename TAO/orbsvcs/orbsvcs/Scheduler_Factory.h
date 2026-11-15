@@ -71,6 +71,7 @@ public:
     RtecScheduler::RT_Info_Enabled_Type_t enabled;
   };
 
+  /// Plain Old Data representation of dependencies between RT_Infos.
   struct POD_Dependency_Info
   {
     RtecScheduler::Dependency_Type_t dependency_type;
@@ -97,7 +98,7 @@ public:
   /// Plain Old Data representation of anomalies for runtime schedule output.
   struct POD_Scheduling_Anomaly
   {
-    char const *description;
+    const char* description;
     RtecScheduler::Anomaly_Severity severity;
   };
 
