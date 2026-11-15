@@ -68,14 +68,14 @@ namespace Kokyu
   {
     Priority_t preemption_priority_ {};
 
-    // OS priority of the dispatching thread associated with the queue
+    /// OS priority of the dispatching thread associated with the queue.
     Priority_t thread_priority_ {};
 
-    // type of dispatching queue
-    Dispatching_Type_t dispatching_type_;
+    /// Type of dispatching queue.
+    Dispatching_Type_t dispatching_type_ {FIFO_DISPATCHING};
 
-    //allocator to be used for dynamic memory allocation. If each
-    //thread gets its own memory pool, contention will be less
+    /// Borrowed allocator for dynamic memory; it must outlive tasks using this configuration.
+    /// A separate allocator per thread can reduce contention.
     ACE_Allocator *allocator_ {};
 
     Reordering_Queue_Attributes reordering_flags_;
@@ -122,9 +122,11 @@ namespace Kokyu
     Dispatch_Command (Dispatch_Command &&) = delete;
     Dispatch_Command &operator= (Dispatch_Command const &) = delete;
     Dispatch_Command &operator= (Dispatch_Command &&) = delete;
-    //dont_delete indicates whether this object needs to be deleted once processed.
-    //allocator indicates the ACE_Allocator, if any, from which this object was created.
-    //This same allocator has to be used for the deletion also
+
+    /// @param dont_delete Keeps this object from being deleted after processing.
+    /// @param allocator Allocator used to create and delete this object.
+    explicit Dispatch_Command (bool dont_delete = false,
+                               ACE_Allocator *allocator = nullptr);
 
     /// Command callback
     virtual int execute () = 0;
@@ -133,15 +135,13 @@ namespace Kokyu
 
     void destroy ();
   protected:
-    // only inheritance is possible and object should be on heap,
-    // since object could be handed over to a different thread.
+    /// Commands are heap allocated because they can be handed to another thread.
     virtual ~Dispatch_Command ();
 
   private:
-    int dont_delete_;
+    bool dont_delete_;
+    /// Allocator used by destroy() to deallocate this command.
     ACE_Allocator *allocator_;
-    //if this object has to be deleted, then delete it using the allocator
-    //if one is present.
   };
 
   enum DSRT_Sched_Type_t
@@ -159,14 +159,14 @@ namespace Kokyu
 
   struct Kokyu_Export DSRT_ConfigInfo
   {
-    //not used currently
-    DSRT_Sched_Type_t sched_strategy_;
+    /// Reserved; currently unused.
+    DSRT_Sched_Type_t sched_strategy_ {DSRT_FP};
 
     ACE_Sched_Params::Policy sched_policy_;
     int sched_scope_;
 
-    //type of implementation
-    DSRT_Dispatcher_Impl_t impl_type_;
+    /// Type of implementation.
+    DSRT_Dispatcher_Impl_t impl_type_ {DSRT_CV_BASED};
 
     DSRT_ConfigInfo ();
   };

@@ -197,30 +197,6 @@ dump ()
 {
   ACE_GUARD (ACE_LOCK, mon, lock_);
   ACE_DEBUG ((LM_DEBUG, "(%t|%T):##########################\n"));
-  if (dispatch_items_prio_queue_.current_size ())
-    {
-      PRIO_QUEUE_ITERATOR end_iter = dispatch_items_prio_queue_.end ();
-      PRIO_QUEUE_ITERATOR iter;
-
-      iter = dispatch_items_prio_queue_.begin ();
-      while( iter != end_iter )
-        {
-          PRIO_QUEUE_ENTRY &ent = (*iter);
-          DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits>
-            item_var = ent.item ();
-          /*
-          int guid;
-          ACE_OS::memcpy (&guid,
-                  item_var->guid ().get_buffer (),
-                  item_var->guid ().length ());
-
-          ACE_DEBUG ((LM_DEBUG, "(%t|%T):guid %d, thr_handle = %d\n",
-                      guid, item_var->thread_handle ()));
-          */
-          ++iter;
-        }
-    }
-  ACE_DEBUG ((LM_DEBUG, "(%t|%T):##########################\n"));
 }
 
 template <class DSRT_Scheduler_Traits,
