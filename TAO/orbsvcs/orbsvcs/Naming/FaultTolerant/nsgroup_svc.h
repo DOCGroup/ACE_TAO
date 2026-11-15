@@ -21,7 +21,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class  TAO_FtNaming_Intf_Export NS_group_svc
 {
 public:
-  NS_group_svc (bool quiet = false);
+  explicit NS_group_svc (bool quiet = false);
+
+  NS_group_svc (NS_group_svc const &) = delete;
+  NS_group_svc (NS_group_svc &&) = delete;
+  NS_group_svc &operator= (NS_group_svc const &) = delete;
+  NS_group_svc &operator= (NS_group_svc &&) = delete;
 
   /**
    * The naming service shall provide a command line utility for creating

@@ -88,6 +88,7 @@ namespace TAO
     // non-CORBA interface
   public:
     FT_FaultDetectorFactory_i ();
+
     ~FT_FaultDetectorFactory_i () override;
 
     /**

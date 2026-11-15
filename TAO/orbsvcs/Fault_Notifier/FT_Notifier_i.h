@@ -36,14 +36,8 @@ namespace TAO
     //////////////////////
     // non-CORBA interface
   public:
-    FT_FaultNotifier_i (FT_FaultNotifier_i const &) = delete;
-    FT_FaultNotifier_i (FT_FaultNotifier_i &&) = delete;
-    FT_FaultNotifier_i & operator= (FT_FaultNotifier_i const &) = delete;
-    FT_FaultNotifier_i & operator= (FT_FaultNotifier_i &&) = delete;
-    /**
-     * Default constructor.
-     */
-    FT_FaultNotifier_i ();
+    FT_FaultNotifier_i () = default;
+
     ~FT_FaultNotifier_i () override;
 
     /**
