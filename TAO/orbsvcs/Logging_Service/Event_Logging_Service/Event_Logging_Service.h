@@ -16,6 +16,9 @@
 #include "orbsvcs/DsEventLogAdminC.h"
 #include "orbsvcs/Log/EventLogFactory_i.h"
 
+#include <optional>
+#include <string>
+
 /// Implements the Event Telecom Log Service.
 class Event_Logging_Service
   : public ACE_Task_Base
@@ -57,33 +60,36 @@ protected:
   /// Runs worker threads.
   int svc () override;
 
-  // = Data members
-  TAO_EventLogFactory_i * event_log_factory_;
-  // The Event Log Factory.
+  /// @name Data members
+  /// @{
 
   /// The ORB used by this service.
   CORBA::ORB_var orb_;
-  // The ORB that we use.
 
   /// The root POA.
   PortableServer::POA_var poa_;
-  // Reference to the root poa.
 
+  /// Keeps the factory servant alive while it is active in the POA.
+  PortableServer::ServantBase_var event_log_factory_owner_ {};
+
+  /// A naming context.
   CosNaming::NamingContext_var naming_;
 
-  ACE_CString service_name_;
-  // The name we use to bind with the NameService
+  /// The name used to bind with the NameService.
+  std::string service_name_ {"EventLogFactory"};
 
-  ACE_TCHAR const * ior_file_name_;
-  // The name of the file where we output the factory IOR.
+  /// The name of the file used to output the factory IOR.
+  std::optional<std::basic_string<ACE_TCHAR>> ior_file_name_;
 
-  ACE_TCHAR const * pid_file_name_;
-  // The name of the file where we output the process id.
+  /// The name of the file used to output the process ID.
+  std::optional<std::basic_string<ACE_TCHAR>> pid_file_name_;
 
-  bool bind_to_naming_service_;
-  // If true, bind to naming service
+  /// Whether to bind to the naming service.
+  bool bind_to_naming_service_ {true};
 
-  int nthreads_;
-  // Number of worker threads.
+  /// Number of worker threads.
+  int nthreads_ {};
+
+  /// @}
 };
 #endif /* EVENT_LOGGING_SERVICE_H */

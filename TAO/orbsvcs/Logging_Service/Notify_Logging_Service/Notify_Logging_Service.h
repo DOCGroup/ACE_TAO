@@ -61,38 +61,42 @@ protected:
   /// Runs worker threads.
   int svc () override;
 
-  // = Data members
+  /// @name Data members
+  /// @{
 
-  TAO_Notify_Service * notify_service_ {};
+  /// Borrowed from ACE_Dynamic_Service.
+  TAO_Notify_Service *notify_service_ {};
 
-  CosNotifyChannelAdmin::EventChannelFactory_var notify_factory_;
-  // The Factory.
+  /// The ORB used by this service.
+  CORBA::ORB_var orb_ {};
 
-  TAO_NotifyLogFactory_i * notify_log_factory_;
-  // The Notify Log Factory.
+  /// The root POA.
+  PortableServer::POA_var poa_ {};
 
-  CORBA::ORB_var orb_;
-  // The ORB that we use.
+  /// A naming context.
+  CosNaming::NamingContext_var naming_ {};
 
-  PortableServer::POA_var poa_;
-  // Reference to the root poa.
+  /// The Notification Service event channel factory.
+  CosNotifyChannelAdmin::EventChannelFactory_var notify_factory_ {};
 
-  CosNaming::NamingContext_var naming_;
-  // A naming context.
+  /// Keeps the factory servant alive while it is active in the POA.
+  PortableServer::ServantBase_var notify_log_factory_owner_ {};
 
-  ACE_CString service_name_;
-  // The name we use to bind with the NameService
+  /// The name used to bind with the NameService.
+  std::string service_name_ {"NotifyLogFactory"};
 
-  ACE_TCHAR const * ior_file_name_;
-  // The name of the file where we output the factory IOR.
+  /// The name of the file used to output the factory IOR.
+  std::optional<std::basic_string<ACE_TCHAR>> ior_file_name_ {};
 
-  ACE_TCHAR const * pid_file_name_;
-  // The name of the file where we output the process id.
+  /// The name of the file used to output the process ID.
+  std::optional<std::basic_string<ACE_TCHAR>> pid_file_name_ {};
 
-  bool bind_to_naming_service_;
-  // If true, bind to naming service
+  /// Whether to bind to the naming service.
+  bool bind_to_naming_service_ {true};
 
+  /// Number of worker threads.
   int nthreads_ {};
-  // Number of worker threads.
+
+  /// @}
 };
 #endif /* NOTIFY_LOGGING_SERVICE_H */

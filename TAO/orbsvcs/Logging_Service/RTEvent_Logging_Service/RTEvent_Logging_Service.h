@@ -14,7 +14,10 @@
 #include "orbsvcs/CosNamingC.h"
 #include "orbsvcs/Log/RTEventLogFactory_i.h"
 
-/// Implements the Telecom Log Service using the real-time Event Service.
+#include <optional>
+#include <string>
+
+/// Implements the Telecom Log Service.
 class RTEvent_Logging_Service
   : public ACE_Task_Base
 {
@@ -55,33 +58,37 @@ protected:
   int svc () override;
 
 private:
-  // = Data members
-  TAO_RTEventLogFactory_i * rtevent_log_factory_;
-  // The RTEvent Log Factory.
+  /// @name Data members
+  /// @{
 
-  CORBA::ORB_var orb_;
-  // The ORB that we use.
+  /// The ORB used by this service.
+  CORBA::ORB_var orb_ {};
 
-  PortableServer::POA_var poa_;
-  // Reference to the root poa.
+  /// The root POA.
+  PortableServer::POA_var poa_ {};
 
-  CosNaming::NamingContext_var naming_;
-  // A naming context.
+  /// Keeps the factory servant alive while it is active in the POA.
+  PortableServer::ServantBase_var rtevent_log_factory_owner_ {};
 
-  ACE_CString service_name_;
-  // The name we use to bind with the NameService
+  /// A naming context.
+  CosNaming::NamingContext_var naming_ {};
 
-  ACE_TCHAR const * ior_file_name_;
-  // The name of the file were we output the factory IOR.
+  /// The name used to bind with the NameService.
+  std::string service_name_ {"RTEventLogFactory"};
 
-  ACE_TCHAR const * pid_file_name_;
-  // The name of a file where the process stores its pid
+  /// The name of the file used to output the factory IOR.
+  std::optional<std::basic_string<ACE_TCHAR>> ior_file_name_ {};
 
-  bool bind_to_naming_service_;
-  // If true, bind to naming service
+  /// The name of the file where the process stores its PID.
+  std::optional<std::basic_string<ACE_TCHAR>> pid_file_name_ {};
 
-  int nthreads_;
-  // Number of worker threads.
+  /// Whether to bind to the naming service.
+  bool bind_to_naming_service_ {true};
+
+  /// Number of worker threads.
+  int nthreads_ {};
+
+  /// @}
 };
 
 #endif /* RTEVENT_LOGGING_SERVICE_H */
