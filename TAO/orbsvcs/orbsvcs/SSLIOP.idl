@@ -1,5 +1,6 @@
+/// -*- IDL -*-
 /// @file SSLIOP.idl
-/// @brief Part of the Security Service with additions from the Firewall
+/// Part of the Security Service with additions from the Firewall
 /// specification.
 
 #ifndef _SSLIOP_IDL
@@ -22,7 +23,7 @@ module SSLIOP {
     unsigned short        _port;
   };
 
-  // OMG allocated
+  /// OMG allocated
   // const Firewall::IdTag TAG_ID_SSL_CERT = xx;
 
   /// A DER encoded X.509 certificate.

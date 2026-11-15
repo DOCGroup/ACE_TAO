@@ -1,7 +1,8 @@
 /// @file Event_Types.idl
-/// @brief Simple demonstration of typed events in a distributed system.
+/// Simple demonstration of typed events in a distributed system.
 ///
-/// @author Torsten Kuepper
+/// Author:
+/// Torsten Kuepper
 ///
 
 /// Event inheritance hierarchy
@@ -45,12 +46,13 @@ valuetype Event
 };
 
 /// Derived Events
-///
-/// @note The do_print() method is overridden in the implementation. We can't
-/// tell this in IDL, because operations can't be declared again.
-/// They are implicit assumed to be polymorph.
+
 valuetype Temperature : Event
 {
+  /// do_print () is overridden in the implementation. We can't
+  /// tell this in IDL, because operations can't be declared again.
+  /// They are implicit assumed to be polymorph.
+
   /// Extends Event with the state member for the temperature.
   public float temperature_;
 };
@@ -181,9 +183,8 @@ abstract valuetype Criterion
   boolean is_critical (in Event e);
 };
 
-/// The specialized criterions.
-/// @note A valuetype can only inherit from one non-abstract other
-/// valuetype (which then must be the first
+/// The specialized criterions. Note: A valuetype can only inherit
+/// from one non-abstract other valuetype (which then must be the first
 /// one listed). Further Criterions may only be abstract valuetypes
 /// without the ability to contain state members. (The support of
 /// a CORBA interface is not yet supported.)

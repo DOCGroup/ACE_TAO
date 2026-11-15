@@ -1,3 +1,5 @@
+/// -*- IDL -*-
+
 /**
  * @file test.idl
  * @brief "test" IDL interface for the PolicyFactory test.

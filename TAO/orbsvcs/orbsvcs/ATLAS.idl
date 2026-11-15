@@ -1,3 +1,5 @@
+/// -*- IDL -*-
+
 /**
  *  @file ATLAS.idl
  *  @brief IDL for Authorization Token Layer Acquisition Service (ATLAS).

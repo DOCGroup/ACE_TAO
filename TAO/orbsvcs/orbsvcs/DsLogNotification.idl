@@ -1,3 +1,4 @@
+
 /**
  *  @file DsLogNotification.idl
  *
@@ -49,7 +50,7 @@ module DsLogNotification
   TimeT   time;
   };
 
-  /// @note Cannot say "typedef ObjectCreation ObjectDeletion" because
+  /// NOTE: cannot say "typedef ObjectCreation ObjectDeletion because
   /// type would be lost in current C++ mappings for Anys.
 
   struct ObjectDeletion {

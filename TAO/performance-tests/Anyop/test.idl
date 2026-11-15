@@ -1,3 +1,4 @@
+
 /**
  *  @file test.idl
  *
@@ -27,14 +28,14 @@ interface Coffee
 
 interface Param_Test
 {
-  // Add exceptions to each
+  /// Add exceptions to each
 
   /// primitive types
   short test_short (in short s1,
                     inout short s2,
                     out short s3);
 
-  /// @note  Use unsigned long long instead of long long, because
+  /// NOTE:  use unsigned long long instead of long long, because
   /// unsigned long long has much better support on platforms that
   /// do not have a native 64 bit int type.
   unsigned long long test_ulonglong (in unsigned long long s1,
@@ -288,7 +289,7 @@ interface Param_Test
     case 10:
       Var_Struct the_var_struct;
       // case 12:
-      // Other_Union the_union;
+      /// Other_Union the_union;
     case 11:
       Fixed_Struct the_fixed_struct;
     };
@@ -384,7 +385,7 @@ interface Param_Test
                                     inout Multdim_Array m2,
                                     out Multdim_Array m3);
 
-  // sequence of typecodes
+  /// sequence of typecodes
+  /// TypeCodeSeq test_tcseq (in TypeCodeSeq t1,  inout TypeCodeSeq t2, out TypeCodeSeq t3);
   //  typedef sequence<TypeCode> TypeCodeSeq;
-  //  TypeCodeSeq test_tcseq (in TypeCodeSeq t1,  inout TypeCodeSeq t2, out TypeCodeSeq t3);
 };

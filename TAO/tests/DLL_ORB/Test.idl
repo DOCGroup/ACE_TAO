@@ -1,3 +1,5 @@
+/// -*- IDL -*-
+
 /**
  * @file Test.idl
  * @brief "Test" IDL interface for the DLL_ORB test.

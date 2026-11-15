@@ -1,4 +1,6 @@
-/// @file Messenger.idl
+/* -*- C++ -*-  */
+
+/// @file messenger.idl
 
 interface Messenger
 {

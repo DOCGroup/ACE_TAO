@@ -1,4 +1,5 @@
-/// @file Messenger.idl
+
+/// @file messenger.idl
 
 interface Messenger
 {

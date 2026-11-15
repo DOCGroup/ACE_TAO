@@ -1,3 +1,4 @@
+
 /**
  *  @file valuetype.idl
  *
@@ -16,7 +17,7 @@
 #include "included.idl"
 
 /// A valuetype factory can have exceptions, so the declaration must pull in
-/// an \#include of SystemException.h.
+/// an #include of SystemException.h.
 
 valuetype MyValueType
 {
@@ -153,7 +154,7 @@ union MyValueTypeUnion switch (ValueSort2) {
 /// AST_Field::destroy() which in turn destroyed the member
 /// because it was anonymous. This declaration was copied from
 /// an unautomated TAO/tests directory and authored by Simon McQueen
-/// &lt;sm&#64;prismtechnologies&gt;.
+/// <sm@prismtechnologies>.
 valuetype RecValueType
 {
   private sequence<RecValueType> rec_value_types;

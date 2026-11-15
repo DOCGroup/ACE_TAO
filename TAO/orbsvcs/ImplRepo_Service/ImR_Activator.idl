@@ -1,3 +1,5 @@
+/// -*- IDL -*-
+
 #include "ImplRepo.idl"
 
 module ImplementationRepository

@@ -1,4 +1,4 @@
-/// Creates a Grid of the specified type.
+/// -*- C++ -*-
 interface Grid
 {
   /// Height of the grid.

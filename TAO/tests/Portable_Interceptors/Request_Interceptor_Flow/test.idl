@@ -1,3 +1,5 @@
+/// -*- IDL -*-
+
 /**
  * @file test.idl
  * @brief IDL file to test request interceptor flow.

@@ -1,3 +1,4 @@
+/* -*- IDL -*- */
 /**
  *  @file FT_TestReplica.idl
  *  @brief This file defines an interface used to test Fault Tolerant CORBA.

@@ -1,3 +1,5 @@
+/// -*- IDL -*-
+
 /**
  * @file TX_Object.idl
  * @brief IDL for the SSLIOP Big_Request test.

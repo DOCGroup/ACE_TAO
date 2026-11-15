@@ -1,3 +1,4 @@
+/// -*- IDL -*-
 #include "tao/PI_Server/PI_Server_include.pidl"
 
 module RTTest

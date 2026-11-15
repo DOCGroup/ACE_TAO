@@ -1,3 +1,4 @@
+/* -*- C++ -*- */
 /**
  *  @file AVStreams.idl
  *  @author Sumedh Mungee <sumedh@cs.wustl.edu>
@@ -280,18 +281,18 @@ module AVStreams
       /// Sets the initial configuration to be used for all added peers.
       void set_initial_configuration (in CosPropertyService::Properties initial);
 
-      /// Uses @a format_name standardised by OMG and IETF
+      /// Uses <format_name> standardised by OMG and IETF
       /// Multicasting operations are not supported yet.
       void set_format (in string flowName,
                        in string format_name)
         raises (notSupported);
 
-      /// @note Some of these device params are standardised by OMG.
+      /// Note, some of these device params are standardised by OMG
       /// Multicasting operations are not supported yet.
       void set_dev_params (in string flowName,
                            in CosPropertyService::Properties new_params)
-        // raises (CosPropertyService::PropertyException,
-        // streamOpFailed);
+        /// raises (CosPropertyService::PropertyException,
+        /// streamOpFailed);
         raises (PropertyException,
                 streamOpFailed);
 
@@ -456,7 +457,7 @@ module AVStreams
                        in string format_name)
         raises (notSupported);
 
-      /// @note Some of these device params are standardised by OMG.
+      /// Note, some of these device params are standardised by OMG
       /// Used to set device parameters.
       void set_dev_params (in string flowName,
                            in CosPropertyService::Properties new_params)
@@ -527,7 +528,7 @@ module AVStreams
       /// Remove the StreamEndPoint and the related vdev.
       void destroy (in StreamEndPoint the_ep,
                     in string vdev_name)
-        // ie VDev not found
+        /// ie VDev not found
         raises (notSupported);
 
       /// Not supported in the light profile, raises notsupported.

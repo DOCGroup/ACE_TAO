@@ -1,3 +1,5 @@
+/// -*- IDL -*-
+
 /**
  *  @file CSIIOP.idl
  *  @author Object Management Group
@@ -8,8 +10,8 @@
 
 #include "tao/IOP.pidl"
 #include "CSI.idl"
-// import ::IOP;
-// import ::CSI;
+/// import ::IOP
+/// import ::CSI
 
 module IOP
 {

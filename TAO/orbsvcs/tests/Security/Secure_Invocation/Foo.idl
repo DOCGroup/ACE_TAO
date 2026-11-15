@@ -1,3 +1,5 @@
+/// -*- IDL -*-
+
 /**
  * @file Foo.idl
  * @brief IDL for the Secure_Invocation test.

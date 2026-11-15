@@ -1,3 +1,4 @@
+/* -*- IDL -*- */
 /**
  *  @file FT_NamingManager.idl
  *  @brief This file is part of Fault Tolerant Naming Service.

@@ -1,3 +1,4 @@
+
 /**
  *  @file gperf.idl
  *
@@ -15,7 +16,7 @@
 /// requests on some of the methods, for example
 
 /// TAO_Perfect_Hash_Table:find failed
-/// Bad operation @c ackConfArchData
+/// Bad operation <ackConfArchData>
 
 enum TestEnum
 {
