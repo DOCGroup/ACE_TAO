@@ -24,30 +24,33 @@ public:
   void init (int argc,
              ACE_TCHAR *argv[]);
 
-  // Initialize the ORB, POA etc.
+  int parse_args (int argc, ACE_TCHAR *argv[]);
 
   /// Merges the IORs from the configured servers.
   int make_merged_iors ();
 
   /// Sets the properties for the profiles.
   int set_properties ();
-  // Sets the properties for the profiles
-
-  int run ();
-  // Run the  ORB event loop..
 
   /// Writes the merged IOR to a file.
   int write_to_file ();
-  // Write the merged IOR to a file
 
-  CORBA::ORB_ptr orb ();
-  // Return the pointer to the copy of our ORB
+  /// Returns a pointer to the manager's ORB.
+  CORBA::ORB_ptr orb () const;
+
+  Test_Options const &options () const;
+
 private:
+  /// The manager's ORB.
   CORBA::ORB_var orb_ {};
-  // Our ORB
 
-  CORBA::Object_var merged_set_;
-  // The merged IOR set
+  /// Merged IOR set.
+  CORBA::Object_var merged_set_ {};
+
+  CORBA::Object_var object_primary_ {};
+  CORBA::Object_var object_secondary_ {};
+  TAO_IOP::TAO_IOR_Manipulation_var iorm_ {};
+  Test_Options options_ {};
 };
 
 #endif /* BUG_2247_REGRESSION_MANAGER_H */
