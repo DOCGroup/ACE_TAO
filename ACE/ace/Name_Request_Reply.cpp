@@ -181,7 +181,7 @@ ACE_Name_Request::timeout (ACE_Time_Value const timeout)
   this->transfer_.usec_timeout_ = static_cast<ACE_UINT32> (timeout.usec ());
 }
 
-ACE_WCHAR_T const *
+const ACE_WCHAR_T *
 ACE_Name_Request::name () const
 {
   ACE_TRACE ("ACE_Name_Request::name");
@@ -197,9 +197,7 @@ ACE_Name_Request::name (ACE_WCHAR_T const *t)
                          this->name_len ());
 }
 
-// = Set/get the value
-
-ACE_WCHAR_T const *
+const ACE_WCHAR_T *
 ACE_Name_Request::value () const
 {
   ACE_TRACE ("ACE_Name_Request::value");
@@ -216,9 +214,7 @@ ACE_Name_Request::value (ACE_WCHAR_T const *c)
                          this->value_len());
 }
 
-// = Set/get the type
-
-char const *
+const char *
 ACE_Name_Request::type () const
 {
   ACE_TRACE ("ACE_Name_Request::type");
@@ -481,7 +477,6 @@ ACE_Name_Reply::status (ACE_INT32 s)
     }
 }
 
-// = Set/get the errno of a failed reply.
 ACE_UINT32
 ACE_Name_Reply::errnum () const
 {

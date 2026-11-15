@@ -100,14 +100,14 @@ public:
   ACE_Time_Value timeout () const;
   void timeout (ACE_Time_Value const timeout);
 
-  ACE_WCHAR_T const *name () const;
-  void name (ACE_WCHAR_T const *);
+  const ACE_WCHAR_T *name () const;
+  void name (const ACE_WCHAR_T *);
 
-  ACE_WCHAR_T const *value () const;
-  void value (ACE_WCHAR_T const *);
+  const ACE_WCHAR_T *value () const;
+  void value (const ACE_WCHAR_T *);
 
-  char const *type () const;
-  void type (char const *);
+  const char *type () const;
+  void type (const char *);
 
   ACE_UINT32 name_len () const;
   void name_len (ACE_UINT32);
