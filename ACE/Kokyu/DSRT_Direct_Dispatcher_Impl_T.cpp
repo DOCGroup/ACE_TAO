@@ -99,7 +99,7 @@ DSRT_Direct_Dispatcher_Impl<DSRT_Scheduler_Traits>::svc ()
   ACE_DEBUG ((LM_DEBUG, "(%t): Scheduler thread prio is %d\n", prio));
 #endif /*DSRT_LOGGING*/
 
-  while(1)
+  while (true)
     {
       ACE_GUARD_RETURN (cond_lock_t,
                         mon,
@@ -204,7 +204,7 @@ schedule_i (Guid_t id, DSRT_QoSDescriptor const &qos)
               "(%t|%T):schedule_i enter\n"));
 #endif
 
-  DSRT_Dispatch_Item<DSRT_Scheduler_Traits>* item {};
+  DSRT_Dispatch_Item<DSRT_Scheduler_Traits> *item {};
   ACE_hthread_t thr_handle {};
   ACE_Thread::self (thr_handle);
 
