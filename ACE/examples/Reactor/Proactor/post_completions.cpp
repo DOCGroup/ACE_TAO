@@ -222,7 +222,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   My_Handler handler;
 
   // Create a few MyResult objects and post them to Proactor.
-  size_t const NrCompletions (10);
+  const size_t NrCompletions (10);
   My_Result *result_objects [NrCompletions];
   int signal_number = ACE_SIGRTMAX;
   size_t ri = 0;
