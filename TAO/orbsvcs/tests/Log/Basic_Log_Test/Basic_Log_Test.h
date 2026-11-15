@@ -27,35 +27,22 @@ class BasicLog_Test
 
   int init(int argc, ACE_TCHAR *argv[]);
 
-  int
-  test_CreateLog(CORBA::ULongLong maxSize = MAX_LOG_SIZE);
-  // 1. Test simple create for the log used by the other test
-  //
+  /// Creates the log used by the other tests.
+  int test_CreateLog (CORBA::ULongLong maxSize = MAX_LOG_SIZE);
 
-int display_records ();
+  int display_records ();
 
-int
-delete_records (CORBA::ULongLong numberOfRecords);
+  int delete_records (CORBA::ULongLong numberOfRecords);
 
- int
- test_LogAction ();
-  // Method to test the LogAction operation.
-  // 1. Set the max_size of the log to a value, MAX.
-  // 2. Set the log_full_action to DsLogAdmin::halt
-  // 3. Write MAX+1 records to the Log.
-  // 4. Catch exception DsLogAdmin::LogFull.  Get the number of records.This should be MAX, the MAX+1'th record
-  //    should have been discarded
-  // 5. Get availability status should be log_full
-  // 6. Set the log_full_action to DsLogAdmin::wrap
-  // 7. Write MAX records to the Log.  Previous records should be over written.
+  /// Tests LogAction halt and wrap behavior, including overflow handling,
+  /// record count, and availability status.
+  int test_LogAction ();
 
-  int
-  test_adminState();
-  // 1. set administrative state to DsLogAdmin::locked
-  // 2. get administrative state.Is it locked
-  // 3. write a record to the log.
-  // 4. Catch exception DsLogAdmin::LogLocked
+  /// Verifies that a locked log rejects writes with LogLocked.
+  int test_adminState ();
 
+  /// Checks the current log size and verifies that setting it below the
+  /// current size raises InvalidParam.
   int test_logSize();
 
   /// Checks the record count before and after compaction at the specified
@@ -71,64 +58,44 @@ delete_records (CORBA::ULongLong numberOfRecords);
 
   /// Destroys the log and verifies that it can no longer be written to.
   int test_log_destroy();
-  // 1. destroy the log.
-  // 2. attemp to write to log. Should throw exception (?).
 
   int test_week_mask();
 
   int test_capacity_alarm_threshold();
 
 private:
-  // not implemented
+  int init_factory ();
 
-  BasicLog_Test(const BasicLog_Test&);
-  BasicLog_Test& operator=(const BasicLog_Test&);
-
-  int
-    init_factory ();
-
-  int
-    parse_args(int argc, ACE_TCHAR *argv[]);
-  // command line argument parser
+  /// Parses the command-line arguments.
+  int parse_args (int argc, ACE_TCHAR *argv[]);
 
   /// Writes records until the log is full.
   int write_records(CORBA::ULongLong numberOfRecordsToWrite);
-  // writes enough records to fill the log. Default write enough to fill log. Hopefully, not infinite.
 
-  void
-    resolve_basic_factory ();
-  // resolve log factory
+  /// Resolves the log factory.
+  void resolve_basic_factory ();
 
-  void
-    resolve_naming_service ();
-  // resolve nameing service
+  /// Resolves the naming service.
+  void resolve_naming_service ();
 
-  void
-    destroy_log();
-  // destroys the is log is it exists
+  /// Destroys the log if it exists.
+  void destroy_log ();
 
-  int argc_;
-  ACE_TCHAR **argv_;
-  // command line
+  /// The log used by the tests.
+  DsLogAdmin::BasicLog_var basicLog_ {};
 
-  char* logServiceIor_;
+  /// The logging factory.
+  DsLogAdmin::BasicLogFactory_var factory_ {};
 
-  DsLogAdmin::BasicLog_var basicLog_;
-  // the log used for all of the test
+  /// The ORB.
+  CORBA::ORB_var orb_ {};
 
-  DsLogAdmin::BasicLogFactory_var factory_;
-  // pointer to logging factory
+  /// The naming context.
+  CosNaming::NamingContext_var naming_context_ {};
 
-  CORBA::ORB_var orb_;
-  // pointer to the ORB
-
-  CosNaming::NamingContext_var naming_context_;
-  // naming context
-
-  static const char* basic_log_factory_name_;
-
-  static const char* naming_service_name_;
-  // strings for log factory and naming service
+  /// Names for the log factory and naming service.
+  static constexpr char basic_log_factory_name_[] = "BasicLogFactory";
+  static constexpr char naming_service_name_[] = "NameService";
 };
 
 #endif  /* TAO_BASIC_LOG_TEST_H */
