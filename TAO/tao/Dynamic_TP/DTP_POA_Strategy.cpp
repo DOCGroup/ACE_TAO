@@ -255,8 +255,8 @@ TAO_DTP_POA_Strategy::dispatch_collocated_request_i
   // synchronous request.
   if (!synch_request.is_nil ())
     {
-      int srw = synch_request->wait ();
-      if (srw == false)
+      bool const dispatched = synch_request->wait ();
+      if (!dispatched)
         {
           // Raise exception when request was cancelled.
           throw ::CORBA::NO_IMPLEMENT ();
@@ -264,8 +264,8 @@ TAO_DTP_POA_Strategy::dispatch_collocated_request_i
     }
   else if (!synch_with_server_request.is_nil ())
     {
-      bool swsr = synch_with_server_request->wait();
-      if (swsr == false)
+      bool const dispatched = synch_with_server_request->wait ();
+      if (!dispatched)
         {
           // Raise exception when request was cancelled.
           throw ::CORBA::NO_IMPLEMENT ();
