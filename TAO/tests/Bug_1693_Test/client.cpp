@@ -19,8 +19,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       IOP::CodecFactory_var codec_factory =
         IOP::CodecFactory::_narrow (obj.in ());
 
-      // ----------------------------------------------------------
-
       // Set up a structure that contains information necessary to
       // create a GIOP 1.1 CDR encapsulation Codec.
       IOP::Encoding encoding {};
