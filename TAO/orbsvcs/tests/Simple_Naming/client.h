@@ -1,6 +1,13 @@
+/* -*- C++ -*- */
+
+#ifndef TAO_ORBSVCS_TESTS_SIMPLE_NAMING_CLIENT_H
+#define TAO_ORBSVCS_TESTS_SIMPLE_NAMING_CLIENT_H
+
 /**
  * @file client.h
- * @brief This class tests the facilities to connect to the Naming Service.
+ *
+ * This class tests the facilities to connect to the Naming Service.
+ *
  * @author Marina Spivak <marina@cs.wustl.edu>
  */
 
@@ -334,6 +341,11 @@ public:
 
   /// Initialize the client communication endpoint with server.
   int init (int argc, ACE_TCHAR **argv);
+
+  CosNaming_Client (CosNaming_Client const &) = delete;
+  CosNaming_Client &operator= (CosNaming_Client const &) = delete;
+  CosNaming_Client (CosNaming_Client &&) = delete;
+  CosNaming_Client &operator= (CosNaming_Client &&) = delete;
 
   /// @name Symbolic ids
   /// @{
