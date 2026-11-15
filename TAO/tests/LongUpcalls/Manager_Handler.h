@@ -11,18 +11,16 @@ public:
   Manager_Handler (Test::Manager_ptr manager,
                    Test::Controller_ptr controller);
 
-  // = The skeleton methods
+  /// @name Skeleton methods
+  /// @{
   void start_workers () override;
   void start_workers_excep (::Messaging::ExceptionHolder *holder) override;
+  /// @}
 
   Manager_Handler (Manager_Handler const &) = delete;
   Manager_Handler (Manager_Handler &&) = delete;
   Manager_Handler &operator= (Manager_Handler const &) = delete;
   Manager_Handler &operator= (Manager_Handler &&) = delete;
-
-  // = The skeleton methods
-  void start_workers () override;
-  void start_workers_excep (::Messaging::ExceptionHolder *holder) override;
 
 private:
   /// Manager used to reissue the request from the upcall context.

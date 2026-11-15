@@ -10,11 +10,13 @@ class AMI_Manager
 public:
   explicit AMI_Manager (CORBA::ORB_ptr orb);
 
-  // = The skeleton methods
+  /// @name Skeleton methods
+  /// @{
   void start_workers (CORBA::Short worker_count,
                       CORBA::Long milliseconds,
                       Test::Controller_ptr controller) override;
   void shutdown () override;
+  /// @}
 
 private:
   /// The ORB used to shut down the application.
@@ -28,13 +30,14 @@ public:
           Test::Controller_ptr controller,
           CORBA::Long milliseconds,
           CORBA::ORB_ptr orb);
+
+  /// Run the worker thread.
+  int svc () override;
+
   Worker (Worker const &) = delete;
   Worker (Worker &&) = delete;
   Worker &operator= (Worker const &) = delete;
   Worker &operator= (Worker &&) = delete;
-
-  int svc () override;
-  // The service method
 
 private:
   /// Controller to report worker progress.
@@ -70,11 +73,13 @@ public:
   void worker_finished_excep (::Messaging::ExceptionHolder*) override;
 
 private:
-  TAO_SYNCH_MUTEX *mutex_;
-  int *pending_replies_;
-  // The pending replies is decremented each time a reply is
-  // received.
-  // The mutex is used to protect the access to the flag.
+  /// Non-owning pointer to the mutex owned by the worker.
+  TAO_SYNCH_MUTEX * const mutex_;
+
+  /// Non-owning pointer to the worker's pending-reply counter.
+  /// The worker decrements it after each reply and uses the mutex to
+  /// protect access to the counter.
+  int * const pending_replies_;
 };
 
 #endif /* LONGUPCALLS_AMI_MANAGER_H */

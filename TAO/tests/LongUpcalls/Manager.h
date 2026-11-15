@@ -10,11 +10,13 @@ class Manager
 public:
   explicit Manager (CORBA::ORB_ptr orb);
 
-  // = The skeleton methods
+  /// @name Skeleton methods
+  /// @{
   void start_workers (CORBA::Short worker_count,
                       CORBA::Long milliseconds,
                       Test::Controller_ptr controller) override;
   void shutdown () override;
+  /// @}
 
 private:
   /// The ORB used to shut down the application.
@@ -27,13 +29,14 @@ public:
   Worker (ACE_Thread_Manager *thr_mgr,
           Test::Controller_ptr controller,
           CORBA::Long milliseconds);
+
+  /// Run the worker thread.
+  int svc () override;
+
   Worker (Worker const &) = delete;
   Worker (Worker &&) = delete;
   Worker &operator= (Worker const &) = delete;
   Worker &operator= (Worker &&) = delete;
-
-  int svc () override;
-  // The service method
 
 private:
   /// Controller to report worker progress.
