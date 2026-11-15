@@ -310,7 +310,7 @@ public:
 
   /// Break any association of name.  Returns the value of pointer in
   /// case the caller needs to deallocate memory.
-  int unbind (char const *name, void *&pointer) override;
+  int unbind (const char *name, void *&pointer) override;
   /// @}
 
   /// @name Memory protection and synchronization
@@ -564,7 +564,7 @@ public:
    * memory.  If you want to remove all occurrences of @a name you'll
    * need to call this method multiple times until it fails...
    */
-  int unbind (char const *name, void *&pointer);
+  int unbind (const char *name, void *&pointer);
   /// @}
 
   /// @name Memory protection and synchronization
