@@ -215,8 +215,6 @@ class ACE_Vector_Iterator
 public:
   ACE_Vector_Iterator (ACE_Vector<T, DEFAULT_SIZE> &);
 
-  // = Iteration methods.
-
   /// @name Iteration methods
   /// @{
   /// Pass back the @a next_item that hasn't been seen in the vector.

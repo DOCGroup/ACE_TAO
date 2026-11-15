@@ -39,7 +39,6 @@ public:
 
   /// @name Time format conversions
   /// @{
-
   /// Construct the ACE_Time_Value from a timeval.
   explicit ACE_Time_Value_T (const struct timeval &t)
     : ACE_Time_Value (t) {}
