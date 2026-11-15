@@ -47,15 +47,19 @@ class Worker : public ACE_Task_Base
 public:
   Worker (CORBA::ORB_ptr orb, Client_Options const &options);
 
-  virtual void run_test ();
-  // The actual implementation of the test
+  /// The actual implementation of the test.
+  void run_test ();
 
-  // = The Task_Base methods
+  /// @name ACE_Task_Base methods
+  /// @{
   int svc () override;
+  /// @}
 
 private:
-  CORBA::ORB_var orb_;
-  // The ORB reference
+  /// The ORB reference.
+  CORBA::ORB_var const orb_;
+  std::basic_string<ACE_TCHAR> const ior_;
+  int const iterations_;
 };
 
 int

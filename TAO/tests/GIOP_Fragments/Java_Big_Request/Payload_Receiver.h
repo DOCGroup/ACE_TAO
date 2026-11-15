@@ -14,10 +14,12 @@ class Payload_Receiver
 public:
   Payload_Receiver (CORBA::ORB_ptr orb);
 
-  // = The skeleton methods
-  void more_data (Test::Payload const &payload) override;
+  /// @name Skeleton methods
+  /// @{
+  void more_data (const Test::Payload &payload) override;
 
   void shutdown () override;
+  /// @}
 
   int get_count () const;
 
