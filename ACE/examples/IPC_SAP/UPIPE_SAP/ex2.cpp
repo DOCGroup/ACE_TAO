@@ -28,10 +28,8 @@ supplier (void *)
 
   std::unique_ptr<char[]> mybuf (new char[size]);
 
-  for (int i = 0; i < size; i++)
-    {
-      mybuf[i] = 'a';
-    }
+  for (int i = 0; i < size; ++i)
+    mybuf[i] = 'a';
 
   ACE_DEBUG ((LM_DEBUG,
               "(%t) supplier starting connect thread\n"));
@@ -50,7 +48,7 @@ supplier (void *)
 
   ACE_Message_Block *mb_p {};
 
-  for (int j = 0; j < iterations; j++)
+  for (int j = 0; j < iterations; ++j)
     {
       ACE_NEW_RETURN (mb_p,
                       ACE_Message_Block (size,
