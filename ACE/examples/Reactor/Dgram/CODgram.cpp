@@ -1,5 +1,5 @@
 /// @file CODgram.cpp
-/// @brief Exercise the ACE_SOCK_CODgram wrapper along with the ACE_Reactor.
+/// Exercise the ACE_SOCK_CODgram wrapper along with the ACE_Reactor.
 /// This test simply ping-pongs datagrams back and forth between the
 /// peer1 and peer2 processes. This test can be run in two ways:
 ///
@@ -33,7 +33,7 @@
 #include "ace/Log_Msg.h"
 #include <memory>
 
-// Port used to receive for dgrams.
+/// Port used to receive datagrams.
 static u_short port1 {};
 
 class Dgram_Endpoint : public ACE_Event_Handler
@@ -46,17 +46,19 @@ public:
   Dgram_Endpoint &operator= (Dgram_Endpoint const &) = delete;
   Dgram_Endpoint &operator= (Dgram_Endpoint &&) = delete;
 
-  // = Hook methods inherited from the <ACE_Event_Handler>.
+  /// @name Hook methods inherited from the <ACE_Event_Handler>
+  /// @{
   ACE_HANDLE get_handle () const override;
   int handle_input (ACE_HANDLE handle) override;
   int handle_timeout (ACE_Time_Value const &tv, void const *arg = nullptr) override;
 
   int handle_close (ACE_HANDLE handle,
                     ACE_Reactor_Mask close_mask) override;
+  /// @}
 
   //FUZZ: disable check_for_lack_ACE_OS
+  /// Send the <buf> to the peer.
   int send (char const *buf, size_t len);
-  // Send the <buf> to the peer.
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:
