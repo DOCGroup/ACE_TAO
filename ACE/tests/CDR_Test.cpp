@@ -198,7 +198,7 @@ short_stream ()
                       1);
   }
 
-  for (i = 0; i < len; i++)
+  for (i = 0; i < len; ++i)
     {
       unsigned long const in_chunk =
         static_cast<unsigned long> (* (in_mb->rd_ptr () + i));
@@ -383,7 +383,7 @@ short_stream ()
                       1);
   }
 
-  for (i = 0 ; i < 3; i++)
+  for (i = 0 ; i < 3; ++i)
     if (s_array1[i] != s_array[i])
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -392,7 +392,7 @@ short_stream ()
                         1);
     }
 
-  for (i = 0 ; i < 3; i++)
+  for (i = 0 ; i < 3; ++i)
     if (l_array1[i] != l_array[i])
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -401,7 +401,7 @@ short_stream ()
                         1);
     }
 
-  for (i = 0 ; i < 3; i++)
+  for (i = 0 ; i < 3; ++i)
     if (!ACE::is_equal (f_array1[i], f_array[i]))
     {
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -410,7 +410,7 @@ short_stream ()
                         1);
     }
 
-  for (i = 0 ; i < 3; i++)
+  for (i = 0 ; i < 3; ++i)
     if (!ACE::is_equal (d_array1[i], d_array[i]))
     {
       ACE_ERROR_RETURN ((LM_ERROR,
