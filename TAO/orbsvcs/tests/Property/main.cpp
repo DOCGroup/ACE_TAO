@@ -18,8 +18,6 @@ class TAO_PropertySet_Tester
 public:
   /// Allows the iterator tester to access this tester's PropertySet.
   friend class TAO_PropertyNamesIterator_Tester;
-  // He has to instantiate TAO_NamesIterator class using the instance
-  // of TAO_PropertySet.
 
   TAO_PropertySet_Tester () = default;
 
@@ -62,9 +60,11 @@ private:
 class TAO_PropertyNamesIterator_Tester
 {
 public:
-  TAO_PropertyNamesIterator_Tester (TAO_PropertySet_Tester &propertyset_tester);
-  // Constructor. To make names iterator from the property set object.
-  ~TAO_PropertyNamesIterator_Tester ();
+  /// Creates a names iterator from the PropertySet tester.
+  explicit TAO_PropertyNamesIterator_Tester (
+    TAO_PropertySet_Tester &propertyset_tester);
+
+  ~TAO_PropertyNamesIterator_Tester () = default;
   TAO_PropertyNamesIterator_Tester (TAO_PropertyNamesIterator_Tester const&) = delete;
   TAO_PropertyNamesIterator_Tester& operator= (TAO_PropertyNamesIterator_Tester const&) = delete;
   TAO_PropertyNamesIterator_Tester (TAO_PropertyNamesIterator_Tester&&) = delete;
