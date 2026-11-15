@@ -36,6 +36,11 @@ namespace TAO
   {
   public:
     Any_SystemException () = delete;
+    Any_SystemException (Any_SystemException const &) = delete;
+    Any_SystemException (Any_SystemException &&) = delete;
+    Any_SystemException &operator= (Any_SystemException const &) = delete;
+    Any_SystemException &operator= (Any_SystemException &&) = delete;
+
     Any_SystemException (_tao_destructor destructor,
                          CORBA::TypeCode_ptr,
                          CORBA::SystemException* const);

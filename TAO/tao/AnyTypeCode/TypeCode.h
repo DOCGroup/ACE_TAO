@@ -467,6 +467,14 @@ namespace CORBA
     virtual TypeCode_ptr concrete_base_type_i () const;
     /// @}
 
+  private:
+    // Prevent copying and assignment.
+    TypeCode () = delete;
+    TypeCode (TypeCode const &) = delete;
+    TypeCode &operator= (TypeCode const &) = delete;
+    TypeCode (TypeCode &&) = delete;
+    TypeCode &operator= (TypeCode &&) = delete;
+
   protected:
     /// The kind of TypeCode, resolved after construction for recursive types.
     TCKind const kind_;
