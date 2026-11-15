@@ -1047,6 +1047,8 @@ ACE_TSS_Cleanup::tss_keys ()
 
 #endif /* ACE_WIN32 || ACE_HAS_TSS_EMULATION */
 
+/*****************************************************************************/
+
 // This is necessary to deal with POSIX pthreads insanity.  This
 // guarantees that we've got a "zero'd" thread id even when
 // ACE_thread_t, ACE_hthread_t, and ACE_thread_key_t are implemented
