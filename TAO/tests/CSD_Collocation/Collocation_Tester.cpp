@@ -7,10 +7,6 @@
 #include "Collocation_Tester.h"
 #include <memory>
 
-Collocation_Test::Collocation_Test ()
-{
-}
-
 void
 Collocation_Test::shutdown ()
 {
@@ -63,9 +59,6 @@ Collocation_Test::init (int argc, ACE_TCHAR *argv[])
   // Activate the diamond servant and its base classes under childPOA.
   PortableServer::ObjectId_var id =
     childPOA->activate_object (std::addressof (this->top_servant_));
-
-//    // We only care about the most derived class here.
-//    this->diamond_obj_ = this->diamond_servant_._this ();
 
   id =
     childPOA->activate_object (std::addressof (this->diamond_servant_));
