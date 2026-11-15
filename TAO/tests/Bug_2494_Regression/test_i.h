@@ -20,7 +20,7 @@ public:
 
 private:
   /// The ORB used by this servant.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 };
 
 #if defined(__ACE_INLINE__)

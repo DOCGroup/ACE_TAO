@@ -44,8 +44,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class Worker : public ACE_Task_Base
 {
 public:
-  Worker (CORBA::ORB_ptr orb);
-  // ctor
+  explicit Worker (CORBA::ORB_ptr orb);
 
   Worker (Worker const &) = delete;
   Worker &operator= (Worker const &) = delete;
@@ -57,7 +56,7 @@ public:
 
 private:
   /// The ORB whose event loop runs in this worker.
-  CORBA::ORB_var orb_;
+  CORBA::ORB_var const orb_;
 };
 
 int
