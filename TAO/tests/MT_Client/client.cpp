@@ -55,18 +55,19 @@ public:
   Client &operator= (Client &&) = delete;
   // ctor
 
+  /// Entry point for the client thread.
   int svc () override;
-  // The thread entry point.
 
 private:
-  void validate_connection ();
-  // Validate the connection
+  /// Verifies that the client connection is usable.
+  void validate_connection () const;
 
 private:
-  Simple_Server_var server_;
+  /// Server used by this client.
+  Simple_Server_var const server_;
 
   /// Number of requests made by this client thread.
-  int niterations_;
+  int const niterations_;
 };
 
 int

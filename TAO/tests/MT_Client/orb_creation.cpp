@@ -44,23 +44,22 @@ class Client : public ACE_Task_Base
 {
   /// Runs the client work on a separate thread using `ACE_Task_Base`.
 public:
-  Client (int niterations,
-          const char* ior);
+  Client (int niterations, ACE_TString const &ior);
   Client (Client const &) = delete;
   Client (Client &&) = delete;
   Client &operator= (Client const &) = delete;
   Client &operator= (Client &&) = delete;
   // ctor
 
+  /// Entry point for the client thread.
   int svc () override;
-  // The thread entry point.
 
 private:
-  int niterations_;
-  // The number of iterations on each client thread.
+  /// Number of requests made by this client thread.
+  int const niterations_;
 
-  const char* ior_;
-  // The IOR that we should use.
+  /// IOR used by this client thread.
+  ACE_TString const ior_;
 };
 
 int
