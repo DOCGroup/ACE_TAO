@@ -56,7 +56,7 @@ CORBA::ORB::InvalidName::InvalidName ()
 // Destructor - all members are of self managing types.
 CORBA::ORB::InvalidName::~InvalidName () = default;
 
-CORBA::ORB::InvalidName::InvalidName (CORBA::ORB::InvalidName const &exc)
+CORBA::ORB::InvalidName::InvalidName (const CORBA::ORB::InvalidName &exc)
   : CORBA::UserException (exc._rep_id (),
                           exc._name ())
 {
