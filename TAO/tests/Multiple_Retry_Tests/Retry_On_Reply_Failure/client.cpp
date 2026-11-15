@@ -59,10 +59,10 @@ public:
   Worker &operator= (Worker &&) = delete;
   // Constructor
 
-  // = The Task_Base methods
+  /// Task_Base methods.
   int svc () override;
 
-  // Caught any exception ?
+  /// Returns the kind of exception received by the worker.
   int received_ex_kind () const;
 
   /// Returns the number of exceptions received by the worker.
@@ -77,7 +77,8 @@ public:
 private:
   /// The ORB reference.
   CORBA::ORB_var orb_;
-  // The exceptions caught.
+  ACE_TString ior_;
+  /// The exception kind received by the worker.
   int received_ex_kind_;
   /// The number of exceptions received by the worker.
   int num_received_ex_;
