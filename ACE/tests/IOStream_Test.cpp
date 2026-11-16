@@ -152,8 +152,8 @@ operator<< (ostream &stream, qchar *buf)
 // Our client thread will initiate the test by sending some data to
 // the server.
 
-static ACE_THR_FUNC_RETURN
-client (void *arg = 0)
+static void *
+client (void *arg = nullptr)
 {
   ACE_UNUSED_ARG (arg);
 
@@ -269,8 +269,8 @@ client (void *arg = 0)
 // Test the server's ability to receive data from the client and then
 // begin a two-way conversation.
 
-static ACE_THR_FUNC_RETURN
-server (void *arg = 0)
+static void *
+server (void *arg = nullptr)
 {
   // We don't _need_ to dynamically allocate the ACE_SOCK_IOStream.
   // But if we don't, it doesn't get destroyed on some platforms,
