@@ -14,8 +14,7 @@
 class CSelectNSDialog : public CDialog
 {
 public:
-  /// standard constructor
-  CSelectNSDialog(CWnd* pParent = nullptr);
+  CSelectNSDialog(CWnd* pParent = nullptr);   // standard constructor
 
 // Dialog Data
   //{{AFX_DATA(CSelectNSDialog)

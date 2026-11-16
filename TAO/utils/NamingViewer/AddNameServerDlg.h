@@ -13,8 +13,7 @@
 class CAddNameServerDlg : public CDialog
 {
 public:
-  /// standard constructor
-  CAddNameServerDlg(CWnd* pParent = nullptr);
+  CAddNameServerDlg(CWnd* pParent = nullptr);   // standard constructor
 
 // Dialog Data
   //{{AFX_DATA(CAddNameServerDlg)

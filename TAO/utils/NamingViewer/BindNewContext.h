@@ -13,8 +13,7 @@
 class CBindNewContext : public CDialog
 {
 public:
-  /// standard constructor
-  CBindNewContext(CWnd* pParent = nullptr);
+  CBindNewContext(CWnd* pParent = nullptr);   // standard constructor
 
 // Dialog Data
   //{{AFX_DATA(CBindNewContext)

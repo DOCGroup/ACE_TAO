@@ -14,8 +14,7 @@
 class CBindDialog : public CDialog
 {
 public:
-  /// standard constructor
-  CBindDialog(bool Context, CORBA::ORB_ptr pORB, CWnd* pParent = nullptr);
+  CBindDialog(bool Context, CORBA::ORB_ptr pORB, CWnd* pParent = nullptr);   // standard constructor
 
 // Dialog Data
   //{{AFX_DATA(CBindDialog)

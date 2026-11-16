@@ -13,8 +13,7 @@
 class ViewIORDialog : public CDialog
 {
 public:
-  /// standard constructor
-  ViewIORDialog(CORBA::ORB_ptr pORB, CORBA::Object_ptr pObject, CWnd* pParent = nullptr);
+  ViewIORDialog(CORBA::ORB_ptr pORB, CORBA::Object_ptr pObject, CWnd* pParent = nullptr);   // standard constructor
 
 // Dialog Data
   //{{AFX_DATA(ViewIORDialog)

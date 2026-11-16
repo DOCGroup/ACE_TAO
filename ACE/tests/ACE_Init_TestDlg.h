@@ -8,8 +8,7 @@
 class CACE_Init_TestDlg : public CDialog
 {
 public:
-  /// standard constructor
-  CACE_Init_TestDlg(CWnd* pParent = nullptr);
+  CACE_Init_TestDlg(CWnd* pParent = nullptr);  // standard constructor
 
 // Dialog Data
   //{{AFX_DATA(CACE_Init_TestDlg)

@@ -17,8 +17,7 @@
 class CNamingViewerDlg : public CDialog
 {
 public:
-  /// standard constructor
-  CNamingViewerDlg(CORBA::ORB_ptr pORB, CWnd* pParent = nullptr);
+  CNamingViewerDlg(CORBA::ORB_ptr pORB, CWnd* pParent = nullptr); // standard constructor
 
 // Dialog Data
   //{{AFX_DATA(CNamingViewerDlg)
