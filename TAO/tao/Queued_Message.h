@@ -68,6 +68,11 @@ class TAO_Export TAO_Queued_Message : public TAO_LF_Invocation_Event
 {
 public:
   TAO_Queued_Message () = delete;
+  TAO_Queued_Message (TAO_ORB_Core *oc,
+                      ACE_Allocator *alloc = nullptr,
+                      bool is_heap_allocated = false);
+
+  ~TAO_Queued_Message () override;
   TAO_Queued_Message (TAO_Queued_Message const &) = delete;
   TAO_Queued_Message &operator= (TAO_Queued_Message const &) = delete;
   TAO_Queued_Message (TAO_Queued_Message &&) = delete;
