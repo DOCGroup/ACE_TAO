@@ -27,16 +27,17 @@ public:
   TAO_FTEC_ProxyPushSupplier(TAO_EC_Event_Channel_Base* event_channel,
                            int validate_connection);
     /// Activate in the POA
-  void activate (RtecEventChannelAdmin::ProxyPushSupplier_ptr &proxy) override;
+  void activate (
+    RtecEventChannelAdmin::ProxyPushSupplier_ptr &proxy) override;
   /// @name RtecEventChannelAdmin::ProxyPushSupplier operations
-  /// @{
+  //@{
   void connect_push_consumer (
                 RtecEventComm::PushConsumer_ptr push_consumer,
                 RtecEventChannelAdmin::ConsumerQOS const& qos) override;
   void disconnect_push_supplier () override;
   void suspend_connection () override;
   void resume_connection () override;
-  /// @}
+  //@}
 
   FtRtecEventChannelAdmin::ObjectId const& id() const;
 
