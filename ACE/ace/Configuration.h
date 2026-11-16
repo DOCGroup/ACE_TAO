@@ -677,8 +677,7 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 protected:
-  /// Destructor - will delete the iterators
-  ~ACE_Configuration_Section_Key_Heap () override;
+  ~ACE_Configuration_Section_Key_Heap () override = default;
 
   // Not used
   ACE_Configuration_Section_Key_Heap (ACE_Configuration_Section_Key_Heap const & rhs);
