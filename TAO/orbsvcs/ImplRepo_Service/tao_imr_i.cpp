@@ -914,9 +914,6 @@ TAO_IMR_Op_Register::parse (int argc, ACE_TCHAR **argv)
   return 0;
 }
 
-// ============================================================================
-// = Run methods
-
 int
 TAO_IMR_Op_Activate::run ()
 {

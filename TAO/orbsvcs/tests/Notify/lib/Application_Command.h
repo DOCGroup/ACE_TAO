@@ -56,6 +56,9 @@ protected:
   /// output data file.
   int dump_samples_;
 
+  /// Owns the priority mapping registered as a borrowed pointer with the lookup manager.
+  std::unique_ptr<TAO_Notify_Tests_Priority_Mapping> priority_mapping_;
+
   /// @name Command handlers
   /// @{
   virtual void handle_init ();
