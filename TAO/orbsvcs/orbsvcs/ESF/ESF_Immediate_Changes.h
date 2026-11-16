@@ -28,13 +28,15 @@ public:
   TAO_ESF_Immediate_Changes ();
   TAO_ESF_Immediate_Changes (COLLECTION const &collection);
 
-  // = The TAO_ESF_Proxy methods
+  /// @name The TAO_ESF_Proxy methods
+  /// @{
   void for_each (TAO_ESF_Worker<PROXY> *worker) override;
   void connected (PROXY *proxy) override;
   void reconnected (PROXY *proxy) override;
   void disconnected (PROXY *proxy) override;
   void shutdown () override;
 
+  /// @}
 private:
   COLLECTION collection_;
 
