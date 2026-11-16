@@ -64,7 +64,6 @@ protected:
   int svc () override;
 
 private:
-  // = These are the <Scheduler> implementation details.
   ACE_Activation_Queue activation_queue_;
 };
 
