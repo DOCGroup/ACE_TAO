@@ -43,7 +43,6 @@ public:
   /// Constructor.
   TAO_FT_Request_Duration_Policy (TimeBase::TimeT const& relative_expiry);
 
-  /// Copy constructor.
   TAO_FT_Request_Duration_Policy (TAO_FT_Request_Duration_Policy const &rhs);
 
   /// Helper method for the implementation of
@@ -116,7 +115,7 @@ public:
 private:
   /// @name Attributes
   /// @{
-  /// @c heartbeat_ indicates whether heartbeating is enabled or not.
+  /// <heartbeat_> indicates whether heartbeating is enabled or not.
   CORBA::Boolean heartbeat_;
 
   /// Intervals in which heartbeat messages need to be sent
