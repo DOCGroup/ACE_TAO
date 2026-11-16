@@ -60,7 +60,8 @@ private:
                      ACE_TCHAR const *val,
                      LONG result);
 
-  // = Keep track of the "command-line" arguments.
+  /// @name Command-line arguments
+  //@{
   /// Argument count.
   int argc_ {};
   int argc_save_ {};
@@ -68,6 +69,7 @@ private:
   /// Argument list.
   ACE_TCHAR **argv_ {};
   ACE_TCHAR **argv_save_ {};
+  //@}
 
   friend class ACE_Singleton<TAO_NT_Naming_Service, MUTEX>;
   friend class AutoFinalizer;
