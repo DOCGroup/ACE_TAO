@@ -32,8 +32,7 @@ public:
                 ACE_TCHAR const *path_name,
                 u_short port = ACE_DEFAULT_HTTP_PORT);
 
-  /// Copy constructor.
-  ACE_URL_Addr (ACE_URL_Addr const &addr);
+  ACE_URL_Addr (const ACE_URL_Addr &addr);
 
   /// Essentially the copy constructor.
   int set (ACE_URL_Addr const &addr);
@@ -74,8 +73,7 @@ public:
    */
   virtual ACE_TCHAR const *addr_to_string (int ipaddr_format = 1) const;
 
-  /// Assignment operator.
-  void operator= (ACE_URL_Addr const &addr);
+  void operator= (const ACE_URL_Addr &addr);
 
   /// Destructor.
   ~ACE_URL_Addr ();
