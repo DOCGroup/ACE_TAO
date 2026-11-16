@@ -209,7 +209,6 @@ protected:
 
 /// Sequence of URL offers.
 using ACE_URL_Offer_Seq = ACE_Array<ACE_URL_Offer>;
-// type of URL offer collections.
 
 #if defined (__ACE_INLINE__)
 #include "URL_Properties.inl"

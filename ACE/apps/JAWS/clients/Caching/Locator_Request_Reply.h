@@ -168,7 +168,7 @@ public:
   size_t decode (void *buffer);
 
   /// Accessors for reply fields.
-  const size_t num_offers () const;
+  size_t num_offers () const;
   ACE_URL_Offer const *offer () const;
   ACE_URL_Offer_Seq const *offers () const;
   const u_int opcode () const;
