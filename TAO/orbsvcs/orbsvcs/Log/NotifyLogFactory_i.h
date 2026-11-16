@@ -75,7 +75,8 @@ public:
         CosNotification::QoSProperties const & initial_qos,
         CosNotification::AdminProperties const & initial_admin) override;
 
-  // = Methods from CosNotifyChannelAdmin::ConsumerAdmin.
+  /// @name CosNotifyChannelAdmin::ConsumerAdmin methods
+  /// @{
   CosNotifyChannelAdmin::AdminID MyID () override;
 
   CosNotifyChannelAdmin::EventChannel_ptr MyChannel () override;
