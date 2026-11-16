@@ -123,8 +123,8 @@ protected:
   /// Parses the command line arguments.
   int parse_args (int argc, ACE_TCHAR * argv []);
 
-  // = Data members
-
+  /// @name Data members
+  //@{
   /// true: this service is bootstrappable
   bool bootstrap_ {};
 
@@ -181,7 +181,8 @@ protected:
   bool shutdown_orb_;
 
   /// Shutdown the dispatching ORB?
-  bool shutdown_dispatching_orb_;
+  bool shutdown_dispatching_orb_ {true};
+  //@}
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

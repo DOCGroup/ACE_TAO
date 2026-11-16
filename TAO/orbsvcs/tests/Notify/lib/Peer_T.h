@@ -91,13 +91,13 @@ protected:
   virtual void disconnect_from_proxy () = 0;
 
   /// @name Data members
-  /// @{
+  //@{
   /// The proxy that we are connected to.
    typename Proxy_Traits::VAR proxy_;
 
   /// The ID of @c proxy_.
    typename Proxy_Traits::ID proxy_id_;
-  /// @}
+  //@}
 };
 
 #include "Peer_T.cpp"
