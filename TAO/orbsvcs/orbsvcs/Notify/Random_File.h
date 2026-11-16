@@ -36,9 +36,8 @@ namespace TAO_Notify
 class TAO_Notify_Serv_Export Random_File : public ACE_FILE
 {
 public:
-  Random_File();
-  /// The destructor, which closes the open file.
-  ~Random_File();
+  Random_File ();
+
   Random_File (Random_File const &) = delete;
   Random_File (Random_File &&) = delete;
   Random_File &operator= (Random_File const &) = delete;

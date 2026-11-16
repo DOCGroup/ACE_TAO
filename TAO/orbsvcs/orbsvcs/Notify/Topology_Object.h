@@ -109,7 +109,9 @@ namespace TAO_Notify
     Topology_Object &operator= (Topology_Object const &) = delete;
     Topology_Object &operator= (Topology_Object &&) = delete;
 
-    /// Init this object with data from @a topology_parent.
+    ~Topology_Object () override;
+
+    /// Init this object with data from <rhs>.
     virtual void initialize (Topology_Parent* topology_parent);
 
     /// \brief Create a child of the appropriate type and return it.

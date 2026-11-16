@@ -37,8 +37,7 @@ class TAO_Notify_Serv_Export Bit_Vector
   };
 public:
   Bit_Vector();
-  /// The destructor.
-  ~Bit_Vector();
+  ~Bit_Vector() = default;
 
   /// \brief Determine if a bit at location is set.
   bool is_set(size_t const location) const;
