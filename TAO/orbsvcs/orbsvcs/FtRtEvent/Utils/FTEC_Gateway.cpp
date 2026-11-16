@@ -284,8 +284,6 @@ void FTEC_Gateway::push(RtecEventChannelAdmin::ProxyPushConsumer_ptr proxy_consu
   impl_->ftec->push(**result, data);
 }
 
-/// FTEC_Gateway_ConsumerAdmin
-
 FTEC_Gateway_ConsumerAdmin::FTEC_Gateway_ConsumerAdmin (FTEC_Gateway_Impl *impl)
 : impl_ (impl)
 {
@@ -312,8 +310,6 @@ FTEC_Gateway_ConsumerAdmin::obtain_push_supplier ()
   return result;
 }
 
-/// FTEC_Gateway_SupplierAdmin
-
 FTEC_Gateway_SupplierAdmin::FTEC_Gateway_SupplierAdmin (FTEC_Gateway_Impl *impl)
 : impl_ (impl)
 {
@@ -323,7 +319,6 @@ FTEC_Gateway_SupplierAdmin::~FTEC_Gateway_SupplierAdmin()
 {
 }
 
-// = The RtecEventChannelAdmin::SupplierAdmin methods...
 RtecEventChannelAdmin::ProxyPushConsumer_ptr
 FTEC_Gateway_SupplierAdmin::obtain_push_consumer ()
 {
@@ -356,14 +351,11 @@ get_remote_oid_ptr(CORBA::ORB_ptr orb)
   return result;
 }
 
-/// FTEC_Gateway_ProxyPushSupplier
-
 FTEC_Gateway_ProxyPushSupplier::FTEC_Gateway_ProxyPushSupplier (FTEC_Gateway_Impl *impl)
 : impl_ (impl)
 {
 }
 
-// = The RtecEventChannelAdmin::ProxyPushSupplier methods...
 void FTEC_Gateway_ProxyPushSupplier::connect_push_consumer (
   RtecEventComm::PushConsumer_ptr push_consumer,
   RtecEventChannelAdmin::ConsumerQOS const &qos)
@@ -397,8 +389,6 @@ FTEC_Gateway_ProxyPushConsumer::FTEC_Gateway_ProxyPushConsumer (FTEC_Gateway_Imp
   : impl_ (impl)
 {
 }
-
-// = The RtecEventChannelAdmin::ProxyPushConsumer methods...
 
 void FTEC_Gateway_ProxyPushConsumer::push (RtecEventComm::EventSet const &data)
 {
