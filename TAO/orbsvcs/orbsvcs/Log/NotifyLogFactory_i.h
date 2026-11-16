@@ -39,10 +39,6 @@ class TAO_NotifyLog_Serv_Export TAO_NotifyLogFactory_i :
   public TAO_LogMgr_i
 {
 public:
-  TAO_NotifyLogFactory_i (TAO_NotifyLogFactory_i const &) = delete;
-  TAO_NotifyLogFactory_i (TAO_NotifyLogFactory_i &&) = delete;
-  TAO_NotifyLogFactory_i & operator= (TAO_NotifyLogFactory_i const &) = delete;
-  TAO_NotifyLogFactory_i & operator= (TAO_NotifyLogFactory_i &&) = delete;
   /// @name Initialization and termination
   /// @{
   /// Constructor - default.

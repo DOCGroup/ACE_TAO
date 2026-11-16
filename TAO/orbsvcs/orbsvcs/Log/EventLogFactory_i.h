@@ -44,8 +44,8 @@ class TAO_EventLog_Serv_Export TAO_EventLogFactory_i :
 
 {
 public:
-  //= Initialization and termination code.
-
+  /// @name Initialization and termination
+  /// @{
   TAO_EventLogFactory_i ();
 
   ~TAO_EventLogFactory_i () override;
