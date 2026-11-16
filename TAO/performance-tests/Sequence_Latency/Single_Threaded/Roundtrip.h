@@ -20,8 +20,9 @@ public:
   Roundtrip &operator= (Roundtrip const &) = delete;
   Roundtrip &operator= (Roundtrip &&) = delete;
 
-  // = The skeleton methods
-  Test::Timestamp test_octet_method (Test::octet_load const &ol, Test::Timestamp send_time) override;
+  /// The skeleton methods
+  Test::Timestamp test_octet_method (Test::octet_load const &ol,
+                                     Test::Timestamp send_time) override;
 
   Test::Timestamp test_long_method (Test::long_load const &ol, Test::Timestamp send_time) override;
 

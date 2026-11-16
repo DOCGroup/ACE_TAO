@@ -20,8 +20,8 @@ public:
 
   ~Sender_i () override;
 
-  // = The skeleton methods
-  CORBA::Long receiver_object (Receiver *recv) override;
+  /// The skeleton methods
+  CORBA::Long receiver_object (Receiver_ptr recv) override;
 
   /// Public method defined locally
   void send_message ();
