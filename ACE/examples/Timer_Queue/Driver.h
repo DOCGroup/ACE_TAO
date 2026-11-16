@@ -115,7 +115,8 @@ protected:
   /// timer queue
   TQ timer_queue_ {};
 
-  // = Set of <Command>s to be executed.
+  /// @name Commands to be executed
+  /// @{
 
   /// schedule timer command
   Command<RECEIVER, ACTION> *schedule_cmd_;
@@ -127,7 +128,8 @@ protected:
   Command<RECEIVER, ACTION> *list_cmd_;
 
   /// shutdown the driver.
-  Command<RECEIVER, ACTION> *shutdown_cmd_;
+  std::unique_ptr<Command<RECEIVER, ACTION>> shutdown_cmd_ {};
+  /// @}
 };
 
 #include "Driver.cpp"
