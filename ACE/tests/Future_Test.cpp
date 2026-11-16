@@ -84,7 +84,7 @@ protected:
   /// @name Servant methods
   /// @{
   u_long work_i (u_long, int);
-  ACE_TCHAR const *name_i ();
+  const ACE_TCHAR *name_i ();
   /// @}
 
 private:
