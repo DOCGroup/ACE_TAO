@@ -33,9 +33,10 @@ public:
                      int extra_count,
                      int tolerance);
 
-  // = The RtecEventComm::PushConsumer methods
-
-  void push (RtecEventComm::EventSet const & events) override;
+  /// @name RtecEventComm::PushConsumer operations
+  //@{
+  void push (const RtecEventComm::EventSet& events) override;
+  //@}
 
   /// Number of events of type @c event_base_type_ received.
   CORBA::ULong event_base_count;

@@ -80,7 +80,10 @@ public:
   EC_Observer (EC_Observer &&) = delete;
   EC_Observer &operator= (EC_Observer &&) = delete;
 
-  // = The EC_Driver methods
+  ~EC_Observer () override;
+
+  /// @name EC_Driver operations
+  //@{
   /// add some command line args to enable/disable observerions
   void initialize_orb_and_poa (int& argc, ACE_TCHAR* argv[]) override;
   int parse_args (int& argc, ACE_TCHAR* argv[]) override;
@@ -95,7 +98,9 @@ public:
   void connect_consumer (
     RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin,
     int i) override;
-  void consumer_push (void*, RtecEventComm::EventSet const &) override;
+  void consumer_push (void*,
+                      const RtecEventComm::EventSet&) override;
+  //@}
 
 private:
   EC_Master *master_;
