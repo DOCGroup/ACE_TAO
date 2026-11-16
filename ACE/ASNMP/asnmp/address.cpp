@@ -215,7 +215,7 @@ SmiUINT32 IpAddress::get_syntax()
   return sNMP_SYNTAX_IPADDR;
 }
 
-IpAddress::IpAddress(IpAddress const &ipaddr)
+IpAddress::IpAddress(const IpAddress &ipaddr)
   : Address (ipaddr)
 {
   // always initialize what type this object is
@@ -286,8 +286,8 @@ IpAddress::IpAddress( GenAddress const &genaddr)
   IpAddress::format_output();
 }
 
-//-----[ destructor ]--------------------------------------------------
-IpAddress::~IpAddress() = default;
+IpAddress::~IpAddress()
+= default;
 
 // assumes member data is word aligned to avoid sigbus
 int IpAddress::is_loopback() const
@@ -755,8 +755,7 @@ UdpAddress::UdpAddress( UdpAddress const  &udpaddr):IpAddress(udpaddr)
   format_output();
 }
 
-// default constructor with a dotted string
-UdpAddress::UdpAddress( char const *inaddr):IpAddress()
+UdpAddress::UdpAddress( const char *inaddr):IpAddress()
 {
   if (std::strlen (inaddr) == 0) {
     // Inherits IP Address attributes
@@ -828,10 +827,8 @@ UdpAddress::UdpAddress( IpAddress const &ipaddr):IpAddress(ipaddr)
   format_output();
 }
 
-
-//-----[ destructor ]--------------------------------------------------
-UdpAddress::~UdpAddress() = default;
-
+UdpAddress::~UdpAddress()
+= default;
 
   // copy an instance of this Value
 SnmpSyntax& UdpAddress::operator=( SnmpSyntax &val)
@@ -1173,9 +1170,7 @@ SmiUINT32 IpxAddress::get_syntax()
   return sNMP_SYNTAX_OCTETS;
 }
 
-
-//----------[ default constructor with a string arg ]---------------------------
-IpxAddress::IpxAddress( char const  *inaddr):Address( )
+IpxAddress::IpxAddress( const char  *inaddr):Address( )
 {
   if (std::strlen (inaddr) == 0) {
     // always initialize SMI info
@@ -1198,7 +1193,7 @@ IpxAddress::IpxAddress( char const  *inaddr):Address( )
   IpxAddress::format_output();
 }
 
-IpxAddress::IpxAddress(IpxAddress const &ipxaddr)
+IpxAddress::IpxAddress(const IpxAddress &ipxaddr)
   : Address (ipxaddr)
 {
   // always initialize SMI info
@@ -1246,10 +1241,8 @@ IpxAddress::IpxAddress( GenAddress const &genaddr)
   IpxAddress::format_output();
 }
 
-
-//-----[ destructor ]--------------------------------------------------
-IpxAddress::~IpxAddress() = default;
-
+IpxAddress::~IpxAddress()
+= default;
 
 //-----[ IPX Address general = operator ]-------------------------------
 SnmpSyntax& IpxAddress::operator=( SnmpSyntax &val)
@@ -1614,8 +1607,8 @@ IpxSockAddress::IpxSockAddress( IpxAddress const &ipxaddr):IpxAddress(ipxaddr)
   format_output();
 }
 
-//-----[ destructor ]--------------------------------------------------
-IpxSockAddress::~IpxSockAddress() = default;
+IpxSockAddress::~IpxSockAddress()
+= default;
 
 // copy an instance of this Value
 SnmpSyntax& IpxSockAddress::operator=( SnmpSyntax &val)
@@ -1758,7 +1751,7 @@ SmiUINT32 MacAddress::get_syntax()
   return sNMP_SYNTAX_OCTETS;
 }
 
-MacAddress::MacAddress(MacAddress const &macaddr)
+MacAddress::MacAddress(const MacAddress &macaddr)
   : Address (macaddr)
 {
   // always initialize SMI info
@@ -1774,8 +1767,7 @@ MacAddress::MacAddress(MacAddress const &macaddr)
   format_output();
 }
 
-//---------[ constructor with a string argument ]-------------------------
-MacAddress::MacAddress( char const  *inaddr):Address( )
+MacAddress::MacAddress( const char  *inaddr):Address( )
 {
   if (std::strlen (inaddr) == 0) {
      // always initialize SMI info
@@ -1819,8 +1811,8 @@ MacAddress::MacAddress( GenAddress const &genaddr)
   format_output();
 }
 
-//-----[ destructor ]--------------------------------------------------
-MacAddress::~MacAddress() = default;
+MacAddress::~MacAddress()
+= default;
 
 SnmpSyntax *MacAddress::clone() const
 {
@@ -2023,8 +2015,49 @@ void GenAddress::init_smi()
   smival.value.string.ptr = address_buffer;     // constant
 }
 
-//-----------[ constructor with a string argument ]----------------------
-GenAddress::GenAddress( char const  *addr): address(0)
+template <typename ConcreteAddress>
+static std::unique_ptr<Address> create_address ()
+{
+  std::unique_ptr<Address> result (new (std::nothrow) ConcreteAddress);
+  if (!result)
+  {
+    errno = ENOMEM;
+  }
+  return result;
+}
+
+template <typename ConcreteAddress>
+static std::unique_ptr<Address> create_address (char const *text)
+{
+  std::unique_ptr<Address> result (new (std::nothrow) ConcreteAddress (text));
+  if (!result)
+  {
+    errno = ENOMEM;
+  }
+  return result;
+}
+
+void GenAddress::copy_smi_value ()
+{
+  smival.syntax = sNMP_SYNTAX_NULL;
+  smival.value.string.len = 0;
+  smival.value.string.ptr = address_buffer;
+  if (!valid_flag || !address)
+  {
+    return;
+  }
+
+  OctetStr octets;
+  address->to_octet (octets);
+  smival.syntax = address->get_syntax ();
+  smival.value.string.len = octets.length ();
+  if (smival.value.string.len != 0)
+  {
+    ACE_OS::memcpy (smival.value.string.ptr, octets.data (), smival.value.string.len);
+  }
+}
+
+GenAddress::GenAddress (char const *addr)
 {
   valid_flag = 0;
   // initialize SMI info
@@ -2056,8 +2089,7 @@ GenAddress::GenAddress( char const  *addr): address(0)
   }
 }
 
-//-----------[ constructor with an Address argument ]--------------------
-GenAddress::GenAddress( Address const &addr): address(0)
+GenAddress::GenAddress (Address const &addr)
 {
   valid_flag = 0;
 
@@ -2095,7 +2127,6 @@ GenAddress::GenAddress( Address const &addr): address(0)
   format_output();
 }
 
-//-----------------[ constructor with another GenAddress object ]-------------
 GenAddress::GenAddress (GenAddress const &addr)
   : Address (addr),
     address(0)
@@ -2137,12 +2168,7 @@ GenAddress::GenAddress (GenAddress const &addr)
   format_output();
 }
 
-//----------[ destructor ] ------------------------------------------------
-GenAddress::~GenAddress()
-{
-  if ( address != 0)
-    delete address;
-}
+GenAddress::~GenAddress() = default;
 
 //----------[ create a new instance of this Value ]------------------------
 SnmpSyntax *GenAddress::clone() const

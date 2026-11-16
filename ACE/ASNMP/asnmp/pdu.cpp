@@ -30,17 +30,9 @@
 #include <cstring>
 #include "ace/OS_NS_stdio.h"
 
-//=====================[ constructor no args ]=========================
-Pdu::Pdu(): vb_count_(0), error_status_(0), error_index_(0),
-validity_(0), request_id_(0), pdu_type_(0), notify_timestamp_(0),
-output_(0)
-{
-}
+Pdu::Pdu() = default;
 
-//=====================[ constructor with vbs_ and count ]==============
-Pdu::Pdu( Vb* pvbs, const int pvb_count): vb_count_(0), error_index_(0),
-validity_(0), request_id_(0), pdu_type_(0), notify_timestamp_(0),
-output_(0)
+Pdu::Pdu (Vb *pvbs, int pvb_count)
 {
    int z = 0;  // looping variable
 
@@ -70,22 +62,13 @@ output_(0)
    validity_ = 1;
 }
 
-//=====================[ constructor with another Pdu instance ]========
-Pdu::Pdu( Pdu const &pdu): vb_count_(0),
-error_index_(0), validity_(0), request_id_(0), pdu_type_(0),
-notify_timestamp_(0), output_(0)
+Pdu::Pdu (Pdu const &pdu)
 {
    *this = pdu;
    return;
 }
 
-//=====================[ destructor ]====================================
-Pdu::~Pdu()
-{
-  delete_all_vbs();
-  delete [] output_;
-}
-
+Pdu::~Pdu() = default;
 
 //=====================[ assignment to another Pdu object overloaded ]===
 Pdu &Pdu::operator= (Pdu const &pdu)

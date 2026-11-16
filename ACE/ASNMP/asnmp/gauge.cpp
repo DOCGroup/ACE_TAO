@@ -24,8 +24,8 @@
 #include "asnmp/gauge.h"          // header file for gauge class
 #include <memory>
 
-// constructor with a value
-Gauge32::Gauge32( const unsigned long i):SnmpUInt32(i)
+Gauge32::Gauge32 (unsigned long i)
+  : SnmpUInt32 (i)
 {
   smival.syntax = sNMP_SYNTAX_GAUGE32;
 }

@@ -23,8 +23,8 @@
 #include "asnmp/counter.h"
 #include <memory>
 
-// constructor with a value
-Counter32::Counter32( const unsigned long i):SnmpUInt32(i)
+Counter32::Counter32 (unsigned long i)
+  : SnmpUInt32 (i)
 {
   smival.syntax = sNMP_SYNTAX_CNTR32;
 }

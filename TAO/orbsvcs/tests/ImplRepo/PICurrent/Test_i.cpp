@@ -16,7 +16,9 @@ Test_i::Test_i (Terminator &terminator)
 {
 }
 
-Test_i::~Test_i () = default;
+Test_i::~Test_i ()
+{
+}
 
 CORBA::Boolean
 Test_i::send_message (char const *user_name, char const *subject, char *& message)

@@ -1,12 +1,13 @@
 #include "test_i.h"
 #include "ace/OS_NS_time.h"
 
-// Implementation skeleton constructor
 Test_Dummy_i::Test_Dummy_i ()
 {
 }
 
-Test_Dummy_i::~Test_Dummy_i () = default;
+Test_Dummy_i::~Test_Dummy_i ()
+{
+}
 
 char * Test_Dummy_i::getMessage ()
 {
@@ -18,7 +19,9 @@ Test_Time_i::Test_Time_i ()
 {
 }
 
-Test_Time_i::~Test_Time_i () = default;
+Test_Time_i::~Test_Time_i ()
+{
+}
 
 ::CORBA::Long Test_Time_i::current_time ()
 {

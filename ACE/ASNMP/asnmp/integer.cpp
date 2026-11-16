@@ -25,7 +25,6 @@
 #include <memory>
 #include "ace/OS_NS_stdio.h"
 
-// constructor with value
 SnmpUInt32::SnmpUInt32 (unsigned long const i)
 {
   smival.value.uNumber = i;
@@ -129,7 +128,6 @@ SnmpInt32::SnmpInt32 (long const i)
   valid_flag = 1;
 }
 
-// constructor with value
 SnmpInt32::SnmpInt32 (SnmpInt32 const &c)
   : SnmpSyntax (c)
 {

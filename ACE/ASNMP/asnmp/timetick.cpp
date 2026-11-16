@@ -24,8 +24,8 @@
 #include <memory>
 #include "ace/OS_NS_stdio.h"
 
-// constructor with a value
-TimeTicks::TimeTicks( unsigned long const i):SnmpUInt32(i)
+TimeTicks::TimeTicks (unsigned long const i)
+  : SnmpUInt32 (i)
 {
   smival.syntax = sNMP_SYNTAX_TIMETICKS;
 }
