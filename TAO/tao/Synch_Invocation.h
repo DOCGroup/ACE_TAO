@@ -46,10 +46,6 @@ namespace TAO
   {
   public:
     Synch_Twoway_Invocation () = delete;
-    Synch_Twoway_Invocation (Synch_Twoway_Invocation const &) = delete;
-    Synch_Twoway_Invocation &operator= (Synch_Twoway_Invocation const &) = delete;
-    Synch_Twoway_Invocation (Synch_Twoway_Invocation &&) = delete;
-    Synch_Twoway_Invocation &operator= (Synch_Twoway_Invocation &&) = delete;
     /// Constructor used by TAO::Invocation_Adapter
     /**
      * @param otarget The original target on which this invocation
@@ -142,10 +138,6 @@ namespace TAO
   {
   public:
     Synch_Oneway_Invocation () = delete;
-    Synch_Oneway_Invocation (Synch_Oneway_Invocation const &) = delete;
-    Synch_Oneway_Invocation &operator= (Synch_Oneway_Invocation const &) = delete;
-    Synch_Oneway_Invocation (Synch_Oneway_Invocation &&) = delete;
-    Synch_Oneway_Invocation &operator= (Synch_Oneway_Invocation &&) = delete;
     /// Constructor used by TAO::Invocation_Adapter
     /**
      * @param otarget The original target on which this invocation

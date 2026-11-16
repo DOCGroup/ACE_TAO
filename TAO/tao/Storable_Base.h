@@ -130,7 +130,8 @@ namespace TAO
   class TAO_Export Storable_Exception
   {
   public:
-    explicit Storable_Exception (ACE_CString const &file_name);
+    Storable_Exception () = delete;
+    explicit Storable_Exception (std::string const &file_name);
 
     virtual ~Storable_Exception ();
 

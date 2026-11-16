@@ -41,10 +41,6 @@ namespace TAO
   {
   public:
     Remote_Invocation () = delete;
-    Remote_Invocation (Remote_Invocation const &) = delete;
-    Remote_Invocation &operator= (Remote_Invocation const &) = delete;
-    Remote_Invocation (Remote_Invocation &&) = delete;
-    Remote_Invocation &operator= (Remote_Invocation &&) = delete;
     /**
      * @param otarget The original target on which this invocation
      * was started. This is there to be passed up to its parent
