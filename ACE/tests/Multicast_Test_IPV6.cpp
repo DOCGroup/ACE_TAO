@@ -499,12 +499,6 @@ public:
                       = ACE_SOCK_Dgram_Mcast::DEFOPTS);
   ~MCT_Event_Handler () override;
 
-  int join (ACE_INET_Addr const &mcast_addr,
-            int reuse_addr = 1,
-            ACE_TCHAR const *net_if = nullptr);
-  int leave (ACE_INET_Addr const &mcast_addr,
-             ACE_TCHAR const *net_if = nullptr);
-
   /// @name Event Handler hooks
   /// @{
   int handle_input (ACE_HANDLE handle) override;
@@ -706,10 +700,12 @@ public:
   ~MCT_Task () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  // = Task hooks.
+  /// @name Task hooks
+  /// @{
   int open (void *args = nullptr) override;
-  int svc () override;
   //FUZZ: enable check_for_lack_ACE_OS
+  int svc () override;
+  /// @}
 
 private:
   MCT_Config const &config_;
