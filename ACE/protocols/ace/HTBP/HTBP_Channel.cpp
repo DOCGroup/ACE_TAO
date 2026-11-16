@@ -294,6 +294,10 @@ ACE::HTBP::Channel::consume_error ()
   return 0;
 }
 
+//---------------------------------------------------------------------------
+/// @name I/O functions
+/// @{
+
 /// The ACE::HTBP::Channel is a sibling of the ACE_SOCK_IO class, rather than a
 /// decendant. This is due to the requirement to wrap all messages with
 /// an HTTP request or reply wrapper, and to send application data in only
@@ -600,6 +604,7 @@ ACE::HTBP::Channel::sendv (const iovec iov[], int iovcnt, ACE_Time_Value const* 
   return result;
 }
 
+/// @}
 int
 ACE::HTBP::Channel::enable (int value) const
 {
