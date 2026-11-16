@@ -97,7 +97,7 @@ CServerApp::~CServerApp()
 
       int argc = 0;
       ACE_TCHAR **argv {};
-      ACE_TCHAR const *orb_name = ACE_TEXT("");
+      const ACE_TCHAR *orb_name = ACE_TEXT("");
 
       // Retrieving a reference to the ORB used inside the thread
       the_shutdown_orb =
