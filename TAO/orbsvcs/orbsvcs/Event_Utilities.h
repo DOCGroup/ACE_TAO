@@ -182,7 +182,7 @@ public:
   RtecEventChannelAdmin::ConsumerQOS const &get_ConsumerQOS ();
 
   /// Calls this->get_ConsumerQOS.
-  operator RtecEventChannelAdmin::ConsumerQOS const &();
+  operator const RtecEventChannelAdmin::ConsumerQOS &();
   /// @}
 
   static void debug (RtecEventChannelAdmin::ConsumerQOS const& qos);
