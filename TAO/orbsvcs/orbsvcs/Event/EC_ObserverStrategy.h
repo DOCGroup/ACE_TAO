@@ -87,15 +87,17 @@ class TAO_RTEvent_Serv_Export TAO_EC_Null_ObserverStrategy : public TAO_EC_Obser
 public:
   TAO_EC_Null_ObserverStrategy ();
 
-  // = The TAO_EC_ObserverStrategy methods.
-  virtual RtecEventChannelAdmin::Observer_Handle
+  /// @name The TAO_EC_ObserverStrategy methods
+  /// @{
+  RtecEventChannelAdmin::Observer_Handle
       append_observer (RtecEventChannelAdmin::Observer_ptr) override;
   virtual void remove_observer (
                         RtecEventChannelAdmin::Observer_Handle) override;
-  virtual void connected (TAO_EC_ProxyPushConsumer*) override;
-  virtual void disconnected (TAO_EC_ProxyPushConsumer*) override;
-  virtual void connected (TAO_EC_ProxyPushSupplier*) override;
-  virtual void disconnected (TAO_EC_ProxyPushSupplier*) override;
+  void connected (TAO_EC_ProxyPushConsumer*) override;
+  void disconnected (TAO_EC_ProxyPushConsumer*) override;
+  void connected (TAO_EC_ProxyPushSupplier*) override;
+  void disconnected (TAO_EC_ProxyPushSupplier*) override;
+  /// @}
 };
 
 /**
@@ -123,8 +125,9 @@ public:
   /// Destructor
   virtual ~TAO_EC_Basic_ObserverStrategy () override;
 
-  // = The TAO_EC_ObserverStrategy methods.
-  virtual RtecEventChannelAdmin::Observer_Handle
+  /// @name The TAO_EC_ObserverStrategy methods
+  /// @{
+  RtecEventChannelAdmin::Observer_Handle
       append_observer (RtecEventChannelAdmin::Observer_ptr) override;
   virtual void remove_observer (
                         RtecEventChannelAdmin::Observer_Handle) override;
@@ -156,6 +159,7 @@ public:
 
     /// The observer
     RtecEventChannelAdmin::Observer_var observer;
+  /// @}
   };
 
   struct Header_Compare

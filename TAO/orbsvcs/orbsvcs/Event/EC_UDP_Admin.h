@@ -39,13 +39,15 @@ public:
   /// Destructor
   virtual ~TAO_EC_Simple_AddrServer () override;
 
-  // = The RtecUDPAdmin::AddrServer methods
-  virtual void get_addr (RtecEventComm::EventHeader const& header,
-                         RtecUDPAdmin::UDP_Addr_out addr) override;
+  /// @name The RtecUDPAdmin::AddrServer methods
+  /// @{
+  void get_addr (RtecEventComm::EventHeader const &header,
+                 RtecUDPAdmin::UDP_Addr_out addr) override;
 
   virtual void get_address (RtecEventComm::EventHeader const& header,
                             RtecUDPAdmin::UDP_Address_out addr) override;
 
+  /// @}
 private:
   CORBA::UShort port_;
 };

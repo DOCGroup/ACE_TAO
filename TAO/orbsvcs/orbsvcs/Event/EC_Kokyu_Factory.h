@@ -40,12 +40,15 @@ public:
   /// destructor...
   virtual ~TAO_EC_Kokyu_Factory () override;
 
-  // = The Service_Object entry points
-  virtual int init (int argc, ACE_TCHAR* argv[]) override;
-  virtual int fini () override;
+  /// @name The Service_Object entry points
+  /// @{
+  int init (int argc, ACE_TCHAR* argv[]) override;
+  int fini () override;
 
-  // = The EC_Factory methods
-  virtual TAO_EC_Dispatching*
+  /// @}
+  /// @name The EC_Factory methods
+  /// @{
+  TAO_EC_Dispatching*
       create_dispatching (TAO_EC_Event_Channel_Base*) override;
   virtual TAO_EC_Filter_Builder*
       create_filter_builder (TAO_EC_Event_Channel_Base*) override;
@@ -54,6 +57,7 @@ public:
   virtual TAO_EC_Scheduling_Strategy*
       create_scheduling_strategy (TAO_EC_Event_Channel_Base*) override;
 
+  /// @}
 private:
   int disp_sched_policy_;
   int disp_sched_scope_;

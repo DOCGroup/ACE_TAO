@@ -62,15 +62,17 @@ public:
   /// configurator.
   static int init_svcs ();
 
-  // = The Service_Object entry points
-  virtual int init (int argc, ACE_TCHAR* argv[]) override;
-  virtual int fini () override;
+  /// @name The Service_Object entry points
+  /// @{
+  int init (int argc, ACE_TCHAR* argv[]) override;
+  int fini () override;
 
   virtual int queue_full_action (TAO_EC_Dispatching_Task *task,
                                  TAO_EC_ProxyPushSupplier *proxy,
                                  RtecEventComm::PushConsumer_ptr consumer,
                                  RtecEventComm::EventSet& event) override;
 
+  /// @}
 protected:
   int queue_full_action_return_value_;
 };
@@ -87,9 +89,9 @@ public:
   TAO_EC_Queue& operator= (TAO_EC_Queue&&) = delete;
 
 protected:
-  // = Override the default definition in the Message_Queue, to count
-  // the number of messages (and not their size).
-  virtual bool is_full_i () override;
+  /// Override the default definition in the Message_Queue, to count
+  /// the number of messages (and not their size).
+  bool is_full_i () override;
 };
 
 /**

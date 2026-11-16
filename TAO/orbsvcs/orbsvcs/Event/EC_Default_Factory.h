@@ -57,12 +57,15 @@ public:
   /// configurator.
   static int init_svcs ();
 
-  // = The Service_Object entry points
-  virtual int init (int argc, ACE_TCHAR* argv[]) override;
-  virtual int fini () override;
+  /// @name The Service_Object entry points
+  /// @{
+  int init (int argc, ACE_TCHAR* argv[]) override;
+  int fini () override;
 
-  // = The EC_Factory methods
-  virtual TAO_EC_Dispatching*
+  /// @}
+  /// @name The EC_Factory methods
+  /// @{
+  TAO_EC_Dispatching*
       create_dispatching (TAO_EC_Event_Channel_Base*) override;
   virtual void
       destroy_dispatching (TAO_EC_Dispatching*) override;
@@ -137,6 +140,7 @@ public:
   /// Accessor to ORBid
   ACE_CString const &orb_id () const;
 
+  /// @}
 protected:
   /// Helper for agrument parsing.  Prints out an error message about
   /// unsupported option value.

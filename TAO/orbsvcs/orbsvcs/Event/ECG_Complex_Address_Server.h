@@ -58,16 +58,18 @@ public:
   /// for the expected format.
   int init (char const *arg);
 
-  // = The RtecUDPAdmin::AddrServer methods
-  virtual void get_addr (RtecEventComm::EventHeader const& header,
-                         RtecUDPAdmin::UDP_Addr_out addr) override;
-  virtual void get_address (RtecEventComm::EventHeader const& header,
-                            RtecUDPAdmin::UDP_Address_out addr6) override;
+  /// @name The RtecUDPAdmin::AddrServer methods
+  /// @{
+  void get_addr (RtecEventComm::EventHeader const &header,
+                 RtecUDPAdmin::UDP_Addr_out addr) override;
+  void get_address (RtecEventComm::EventHeader const &header,
+                    RtecUDPAdmin::UDP_Address_out addr6) override;
 
   /// Prints out complete content of the address server. Useful for
   /// debugging.
   void dump_content ();
 
+  /// @}
 protected:
   /// Constructor (protected).  Clients can create new
   /// TAO_ECG_Complex_Address_Server objects using the static create()

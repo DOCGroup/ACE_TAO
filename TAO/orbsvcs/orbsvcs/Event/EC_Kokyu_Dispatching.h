@@ -60,10 +60,11 @@ public:
   TAO_EC_Kokyu_Dispatching &operator= (TAO_EC_Kokyu_Dispatching const &) = delete;
   TAO_EC_Kokyu_Dispatching &operator= (TAO_EC_Kokyu_Dispatching &&) = delete;
 
-  // = The EC_Dispatching methods.
-  virtual void activate () override;
-  virtual void shutdown () override;
-  virtual void push (TAO_EC_ProxyPushSupplier* proxy,
+  /// @name The EC_Dispatching methods
+  /// @{
+  void activate () override;
+  void shutdown () override;
+  void push (TAO_EC_ProxyPushSupplier* proxy,
                      RtecEventComm::PushConsumer_ptr consumer,
                      RtecEventComm::EventSet const & event,
                      TAO_EC_QOS_Info& qos_info) override;
@@ -72,6 +73,7 @@ public:
                             RtecEventComm::EventSet& event,
                             TAO_EC_QOS_Info& qos_info) override;
 
+  /// @}
 private:
   ACE_Allocator *allocator_;
 

@@ -47,8 +47,9 @@ public:
   TAO_EC_Basic_Factory &operator= (TAO_EC_Basic_Factory const &) = delete;
   TAO_EC_Basic_Factory &operator= (TAO_EC_Basic_Factory &&) = delete;
 
-  // = The EC_Factory methods
-  virtual TAO_EC_Dispatching*
+  /// @name The EC_Factory methods
+  /// @{
+  TAO_EC_Dispatching*
       create_dispatching (TAO_EC_Event_Channel_Base*) override;
   virtual void
       destroy_dispatching (TAO_EC_Dispatching*) override;
@@ -110,6 +111,7 @@ public:
       create_supplier_control (TAO_EC_Event_Channel_Base*) override;
   virtual void
       destroy_supplier_control (TAO_EC_SupplierControl*) override;
+  /// @}
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

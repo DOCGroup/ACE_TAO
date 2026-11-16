@@ -56,8 +56,8 @@ public:
   /// Constructor
   TAO_EC_SupplierControl_Adapter (TAO_EC_Reactive_SupplierControl *adaptee);
 
-  // = Documented in ACE_Event_Handler.
-  int handle_timeout (ACE_Time_Value const &tv,
+  /// Documented in ACE_Event_Handler.
+  int handle_timeout (const ACE_Time_Value &tv,
                       void const *arg = nullptr) override;
 
 private:
@@ -90,10 +90,10 @@ public:
   void handle_timeout (ACE_Time_Value const &tv,
                        void const* arg);
 
-  // = Documented in TAO_EC_SupplierControl
-  virtual int activate () override;
-  virtual int shutdown () override;
-  virtual void supplier_not_exist (TAO_EC_ProxyPushConsumer *proxy) override;
+  /// Documented in TAO_EC_SupplierControl
+  int activate () override;
+  int shutdown () override;
+  void supplier_not_exist (TAO_EC_ProxyPushConsumer *proxy) override;
   void system_exception (TAO_EC_ProxyPushConsumer *proxy,
                          CORBA::SystemException &) override;
 

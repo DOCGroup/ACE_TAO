@@ -58,16 +58,14 @@ public:
                        RtecScheduler::Info_Type_t info_type);
   virtual ~TAO_EC_Kokyu_Filter () override;
 
-  // = The TAO_EC_Filter methods, please check the documentation in
-  // TAO_EC_Filter.
-  virtual ChildrenIterator begin () const override;
-  virtual ChildrenIterator end () const override;
-  virtual int size () const override;
-  virtual int filter (const RtecEventComm::EventSet& event,
-                      TAO_EC_QOS_Info& qos_info) override;
-  virtual int filter_nocopy (RtecEventComm::EventSet& event,
-                             TAO_EC_QOS_Info& qos_info) override;
-  virtual void push (const RtecEventComm::EventSet& event,
+  /// @name The TAO_EC_Filter methods
+  /// @{
+  ChildrenIterator begin () const override;
+  ChildrenIterator end () const override;
+  int size () const override;
+  int filter (RtecEventComm::EventSet const &event,
+              TAO_EC_QOS_Info& qos_info) override;
+  int filter_nocopy (RtecEventComm::EventSet& event,
                      TAO_EC_QOS_Info& qos_info) override;
   virtual void push_nocopy (RtecEventComm::EventSet& event,
                             TAO_EC_QOS_Info& qos_info) override;
@@ -78,6 +76,7 @@ public:
                                 const TAO_EC_QOS_Info &qos_info) override;
   virtual void get_qos_info (TAO_EC_QOS_Info& qos_info) override;
 
+  /// @}
 private:
   /// Initialize our RT_Info handle and dependencies
   void init_rt_info ();

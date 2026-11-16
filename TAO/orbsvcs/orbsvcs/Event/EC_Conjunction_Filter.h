@@ -36,6 +36,36 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTEvent_Serv_Export TAO_EC_Conjunction_Filter : public TAO_EC_Filter
 {
 public:
+  /// Constructor. It assumes ownership of both the array and the
+  /// children.
+  TAO_EC_Conjunction_Filter (TAO_EC_Filter* children[],
+                             size_t n);
+
+  ~TAO_EC_Conjunction_Filter () override;
+
+  /// @name The TAO_EC_Filter methods
+  /// @{
+  ChildrenIterator begin () const override;
+  ChildrenIterator end () const override;
+  int size () const override;
+  int filter (RtecEventComm::EventSet const &event,
+              TAO_EC_QOS_Info& qos_info) override;
+  int filter_nocopy (RtecEventComm::EventSet& event,
+                     TAO_EC_QOS_Info& qos_info) override;
+  void push (RtecEventComm::EventSet const &event,
+             TAO_EC_QOS_Info& qos_info) override;
+  void push_nocopy (RtecEventComm::EventSet& event,
+                    TAO_EC_QOS_Info& qos_info) override;
+  void clear () override;
+  CORBA::ULong max_event_size () const override;
+  int can_match (RtecEventComm::EventHeader const &header) const override;
+  int add_dependencies (RtecEventComm::EventHeader const &header,
+                        TAO_EC_QOS_Info const &qos_info) override;
+
+  using Word = unsigned int;
+
+  /// @}
+private:
   TAO_EC_Conjunction_Filter (TAO_EC_Conjunction_Filter const &) = delete;
   TAO_EC_Conjunction_Filter (TAO_EC_Conjunction_Filter &&) = delete;
   TAO_EC_Conjunction_Filter& operator= (TAO_EC_Conjunction_Filter const &) = delete;

@@ -40,14 +40,16 @@ public:
   /// destructor
   virtual ~TAO_EC_Reactive_Timeout_Generator () override;
 
-  // = The TAO_EC_Timeout_Generator methods.
-  virtual void activate () override;
-  virtual void shutdown () override;
+  /// @name The TAO_EC_Timeout_Generator methods
+  /// @{
+  void activate () override;
+  void shutdown () override;
   int schedule_timer (TAO_EC_Timeout_Filter* filter,
                       ACE_Time_Value const & delta,
                       ACE_Time_Value const & interval) override;
   int cancel_timer (TAO_EC_QOS_Info const & info, int id) override;
 
+  /// @}
 private:
   /// The reactor
   ACE_Reactor *reactor_;

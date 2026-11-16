@@ -57,21 +57,28 @@ public:
   /// Callback from the Timeout_Generator
   void push_to_proxy (RtecEventComm::EventSet const &event, TAO_EC_QOS_Info& qos_info);
 
-  // = The TAO_EC_Filter methods, please check the documentation in
-  // TAO_EC_Filter.
-  virtual int filter (RtecEventComm::EventSet const& event,
-                      TAO_EC_QOS_Info& qos_info) override;
-  virtual int filter_nocopy (RtecEventComm::EventSet& event,
-                             TAO_EC_QOS_Info& qos_info) override;
-  virtual void push (RtecEventComm::EventSet const& event,
+  /// @name The TAO_EC_Filter methods
+  /// @{
+  int filter (RtecEventComm::EventSet const &event,
+              TAO_EC_QOS_Info& qos_info) override;
+  int filter_nocopy (RtecEventComm::EventSet& event,
                      TAO_EC_QOS_Info& qos_info) override;
-  virtual void push_nocopy (RtecEventComm::EventSet& event,
-                            TAO_EC_QOS_Info& qos_info) override;
-  virtual void clear () override;
-  virtual CORBA::ULong max_event_size () const override;
-  virtual int can_match (RtecEventComm::EventHeader const& header) const override;
-  virtual int add_dependencies (RtecEventComm::EventHeader const& header,
-                                TAO_EC_QOS_Info const &qos_info) override;
+  void push (RtecEventComm::EventSet const &event,
+             TAO_EC_QOS_Info& qos_info) override;
+  void push_nocopy (RtecEventComm::EventSet& event,
+                    TAO_EC_QOS_Info& qos_info) override;
+  void clear () override;
+  CORBA::ULong max_event_size () const override;
+  int can_match (RtecEventComm::EventHeader const &header) const override;
+  int add_dependencies (RtecEventComm::EventHeader const &header,
+                        TAO_EC_QOS_Info const &qos_info) override;
+
+  /// @}
+private:
+  TAO_EC_Timeout_Filter (TAO_EC_Timeout_Filter const &) = delete;
+  TAO_EC_Timeout_Filter (TAO_EC_Timeout_Filter &&) = delete;
+  TAO_EC_Timeout_Filter& operator= (TAO_EC_Timeout_Filter const &) = delete;
+  TAO_EC_Timeout_Filter& operator= (TAO_EC_Timeout_Filter &&) = delete;
 
 private:
   /// The event channel.
