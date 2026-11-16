@@ -41,8 +41,7 @@ public:
   void dump_throughput ();
 
 protected:
-  // = Methods
-  ~TAO_Notify_ThreadPool_Consumer () override;
+  ~TAO_Notify_ThreadPool_Consumer () override = default;
 
   /// Connect the Consumer to the EventChannel.
   /// Creates a new proxy supplier and connects to it.
@@ -54,22 +53,26 @@ protected:
   /// Deactivate.
   void deactivate ();
 
-  // = ServantBase operations
+  /// @name ServantBase operations
+  /// @{
   PortableServer::POA_ptr _default_POA () override;
+  /// @}
 
-  // = NotifyPublish method
-  void offer_change (
-        CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const& removed) override;
+  /// @name NotifyPublish method
+  /// @{
+  void offer_change (CosNotification::EventTypeSeq const& added,
+                     CosNotification::EventTypeSeq const& removed) override;
+  /// @}
 
-  // = StructuredPushSupplier methods
-  void push_structured_event (
-        CosNotification::StructuredEvent const & notification) override;
+  /// @name StructuredPushConsumer methods
+  /// @{
+  void push_structured_event (CosNotification::StructuredEvent const& notification) override;
 
   void disconnect_structured_push_consumer () override;
+  /// @}
 
-  // = Data members
-
+  /// @name Data members
+  /// @{
   /// Lock
   TAO_SYNCH_MUTEX lock_;
 
@@ -110,6 +113,7 @@ protected:
 
   /// Delay: Sec of wait in each push.
   ACE_Time_Value delay_ {};
+  /// @}
 };
 
 #include /**/ "ace/post.h"
