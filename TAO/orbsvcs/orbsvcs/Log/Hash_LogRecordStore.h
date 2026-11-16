@@ -69,8 +69,8 @@ public:
   /// Close the record store.
   int close () override;
 
-  // = Log Parameters
-
+  /// @name Log parameters
+  /// @{
   /// Gets the administrative state of the log
   DsLogAdmin::AdministrativeState get_administrative_state () const override;
 
@@ -135,8 +135,8 @@ public:
   CORBA::ULongLong get_n_records () override;
   /// @}
 
-  // = LogRecordStore gauge
-
+  /// @name LogRecordStore gauge
+  /// @{
   /// Gets the current value of the "gauge" that measures the total
   /// size of the records written to the log.
   CORBA::ULongLong get_gauge () override;
@@ -198,6 +198,12 @@ public:
   /// Read-Write Lock
   ACE_SYNCH_RW_MUTEX &lock () override;
   /// @}
+
+private:
+  TAO_Hash_LogRecordStore (TAO_Hash_LogRecordStore const &) = delete;
+  TAO_Hash_LogRecordStore (TAO_Hash_LogRecordStore &&) = delete;
+  TAO_Hash_LogRecordStore &operator= (TAO_Hash_LogRecordStore const &) = delete;
+  TAO_Hash_LogRecordStore &operator= (TAO_Hash_LogRecordStore &&) = delete;
 
 public:
 /* protected: */
