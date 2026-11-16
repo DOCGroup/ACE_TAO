@@ -150,7 +150,7 @@ MT_Client::run ()
 {
   try
     {
-      for (unsigned long i = 0; i < this->iterations_; i++)
+      for (unsigned long i = 0; i < this->iterations_; ++i)
         {
 #if 0
           ACE_DEBUG ((LM_DEBUG,

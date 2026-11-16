@@ -240,7 +240,11 @@ int
 Supplier::init (int argc, ACE_TCHAR **argv)
 {
   this->argc_ = argc;
-  this->argv_ = argv;
+  ACE_TCHAR **argv_copy {};
+  ACE_NEW_RETURN (argv_copy, ACE_TCHAR *[argc], -1);
+  this->argv_.reset (argv_copy);
+  for (int i = 0; i < argc; ++i)
+    this->argv_[i] = argv[i];
 
   try
     {

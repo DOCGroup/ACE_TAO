@@ -318,13 +318,8 @@ Quoter_Client::init (int argc, ACE_TCHAR **argv)
   this->argc_ = argc;
   int i;
 
-  // Make a copy of argv since ORB_init will change it.
-  this->argv_ = new ACE_TCHAR *[argc];
-
-  for (i = 0; i < argc; i++)
-    {
-      this->argv_[i] = argv[i];
-    }
+  for (int i = 0; i < argc; ++i)
+    this->argv_[i] = argv[i];
 
   try
     {
@@ -400,14 +395,29 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   int i;
   int threads = 1;
 
-  for (i = 0; i < argc; i++)
-    if (ACE_OS::strcmp (argv[i], ACE_TEXT("-n")) == 0)
-      threads = ACE_OS::atoi (argv[i + 1]);
+  for (int i = 0; i < argc; ++i)
+    if (argv[i] != nullptr && ACE_OS::strcmp (argv[i], ACE_TEXT("-n")) == 0)
+      {
+        if (i + 1 >= argc)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "Missing thread count after -n\n"), -1);
+        }
+        threads = ACE_OS::atoi (argv[i + 1]);
+      }
 
   Quoter_Task **clients = new Quoter_Task*[threads];
 
-  for (i = 0; i < threads; i++)
-    clients[i] = new Quoter_Task (argc, argv);
+  std::vector<std::unique_ptr<Quoter_Task>> clients;
+  try
+    {
+      clients.reserve (threads);
+      for (int i = 0; i < threads; ++i)
+        clients.emplace_back (std::make_unique<Quoter_Task> (argc, argv));
+    }
+  catch (std::bad_alloc const&)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "Unable to allocate Quoter client tasks\n"), -1);
+    }
 
 
   for (i = 0; i < threads; i++)

@@ -164,7 +164,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           payload[j] = j % 256;
         }
 
-      for (ssize_t ni = 0; ni < niterations; ni++)
+      for (ssize_t ni = 0; ni < options.iterations; ++ni)
         {
           if (debug)
             {

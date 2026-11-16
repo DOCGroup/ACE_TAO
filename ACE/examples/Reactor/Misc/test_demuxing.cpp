@@ -322,7 +322,7 @@ Message_Handler::Message_Handler ()
 int
 Message_Handler::svc ()
 {
-  for (int i = 0;; i++)
+  for (int i = 0;; ++i)
     {
       ACE_Message_Block *mb = nullptr;
 

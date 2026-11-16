@@ -43,7 +43,7 @@ UDP_Client_i::svc ()
 
       for (ACE_UINT32 i = 0;
            i < iterations_;
-           i++)
+           ++i)
         {
           udp_->invoke (corba_client_name.in (),
                         udpHandler_.inout (),

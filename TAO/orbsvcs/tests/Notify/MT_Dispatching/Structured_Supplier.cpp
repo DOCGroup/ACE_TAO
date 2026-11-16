@@ -137,7 +137,7 @@ SendEvent (int id)
 
   try
   {
-    for (unsigned int i = 0; i < supplier_count; i++)
+    for (unsigned int i = 0; i < supplier_count; ++i)
     {
       suppliers[i]->send_event (event);
     }
@@ -152,7 +152,7 @@ static void
 create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
                   Notify_Test_Client* client)
 {
-  for (unsigned int i = 0; i < supplier_count; i++)
+  for (unsigned int i = 0; i < supplier_count; ++i)
   {
     ACE_NEW_THROW_EX (suppliers[i],
       TAO_Notify_Tests_StructuredPushSupplier (),

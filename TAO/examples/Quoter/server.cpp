@@ -65,7 +65,11 @@ Quoter_Server::init (int argc,
 
       // Copy them, because parse_args expects them there.
       this->argc_ = argc;
-      int i;
+      ACE_TCHAR **argv_copy {};
+      ACE_NEW_RETURN (argv_copy, ACE_TCHAR *[argc], -1);
+      this->argv_.reset (argv_copy);
+      for (int i = 0; i < argc; ++i)
+        this->argv_[i] = argv[i];
 
       // Make a copy of argv since ORB_init will change it.
       this->argv_ = new ACE_TCHAR *[argc];

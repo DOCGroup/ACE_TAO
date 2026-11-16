@@ -854,10 +854,8 @@ disable_signal (int sigmin, int sigmax)
                   "sigemptyset failed"));
     }
 
-  for (int i = sigmin; i <= sigmax; i++)
-    {
-      ACE_OS::sigaddset (&signal_set, i);
-    }
+  for (int i = sigmin; i <= sigmax; ++i)
+    ACE_OS::sigaddset (&signal_set, i);
 
   //  Put the <signal_set>.
   if (ACE_OS::pthread_sigmask (SIG_BLOCK, &signal_set, 0) != 0)
@@ -891,7 +889,7 @@ print_sigmask ()
                 "Error:(%P | %t):%p\n",
                 "ACE_OS::pthread_sigmask failed"));
   else
-    for (int i = 1; i < 1000; i++)
+    for (int i = 1; i < 1000; ++i)
       {
         member = ACE_OS::sigismember (&mask,i);
 

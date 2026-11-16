@@ -184,7 +184,7 @@ query_aio_completions ()
 {
   for (size_t number_of_compleions = 0;
        number_of_compleions < 3;
-       number_of_compleions ++)
+       ++number_of_compleions)
     {
       // Wait for <milli_seconds> amount of time.  @@ Assigning
       // <milli_seconds> to tv_sec.

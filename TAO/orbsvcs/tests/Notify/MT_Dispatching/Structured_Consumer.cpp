@@ -77,7 +77,7 @@ static void
 create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
                   Notify_Test_Client* client)
 {
-  for (unsigned int i = 0; i < consumer_count; i++)
+  for (unsigned int i = 0; i < options.consumer_count; ++i)
   {
     // startup the consumers
     char name[64] = "";
@@ -98,7 +98,7 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
 static void
 disconnect_consumers ()
 {
-  for (unsigned int i = 0; i < consumer_count; i++)
+  for (unsigned int i = 0; i < consumer_count; ++i)
   {
     consumers[i]->disconnect ();
   }

@@ -281,7 +281,7 @@ void Hello::test_args_3 (
     ERROR_COUNT ("Hello::test_args_3")
   if (ACE_OS::strncmp (arg3.get_buffer (), TEST_STR, std::strlen (TEST_STR)) != 0)
     ERROR_COUNT ("Hello::test_args_3")
-  for (CORBA::ULong i = 0; i != ::Test::VAR_ARRAY_SIZE; i ++)
+  for (CORBA::ULong i = 0; i != ::Test::VAR_ARRAY_SIZE; ++i)
   {
     if (ACE_OS::strncmp (arg4[i].in (), TEST_STR, ACE_OS::strlen (TEST_STR)) != 0)
       ERROR_COUNT ("Hello::test_args_3")
