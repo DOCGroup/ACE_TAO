@@ -75,9 +75,12 @@ private:
   /// Here the actual servicing of all requests is happening..
   int svc () override;
 
-  // = Implementation methods.
-  u_long work_i (u_long, int);
-  char *name_i ();
+  /// @name Implementation methods
+  /// @{
+  u_long work_i (u_long, int) const;
+  std::string name_i () const;
+  int enqueue (std::unique_ptr<ACE_Method_Request> request);
+  /// @}
 
   char *name_;
   ACE_Activation_Queue activation_queue_;

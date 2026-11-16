@@ -33,27 +33,23 @@ public:
   Worker_Task &operator= (Worker_Task const &) = delete;
   Worker_Task &operator= (Worker_Task &&) = delete;
 
+  /// Produces input for workers.
   virtual int producer ();
 
-  virtual int input (ACE_Message_Block *mb);
-  // Fill one message block via a certain input strategy.
+  /// Fills one message block via the selected input strategy.
+  virtual int input (ACE_Message_Block_Unique_Ptr &mb);
 
   /// Forwards one message block via the selected output strategy.
   virtual int output (ACE_Message_Block *mb);
-  // Forward one message block via a certain output strategy to the
-  // next task if any.
 
   /// Performs one message block-dependent service.
   virtual int service (ACE_Message_Block *mb, int iter);
-  // Perform one message block dependant service.
 
 private:
   int put (ACE_Message_Block *mb, ACE_Time_Value *tv=nullptr) override;
 
   /// Prints a message and waits for all other threads on each iteration.
   int svc () override;
-  // Iterate <n_iterations> time printing off a message and "waiting"
-  // for all other threads to complete this iteration.
 
   //FUZZ: disable check_for_lack_ACE_OS
   /// These lifecycle hooks are not needed for this test.
