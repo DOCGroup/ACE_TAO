@@ -34,10 +34,7 @@ namespace TAO
   {
   public:
     LocateRequest_Invocation () = delete;
-    LocateRequest_Invocation (LocateRequest_Invocation const &) = delete;
-    LocateRequest_Invocation &operator= (LocateRequest_Invocation const &) = delete;
-    LocateRequest_Invocation (LocateRequest_Invocation &&) = delete;
-    LocateRequest_Invocation &operator= (LocateRequest_Invocation &&) = delete;
+
     /**
      * @param otarget The target on which this invocation was
      *  started.
