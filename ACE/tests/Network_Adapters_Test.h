@@ -50,8 +50,8 @@ public:
    * ACE::Ping_Socket to the remote address (1), or not (0)
    */
   int open (ACE_Reactor * const    reactor,
-            ACE_Time_Value const & reply_wait,
-            ACE_INET_Addr const &  remote_addr,
+            const ACE_Time_Value & reply_wait,
+            const ACE_INET_Addr &  remote_addr,
             ACE_TCHAR *            success_status = nullptr,
             size_t                 max_attempts_num = 1,
             ACE_Addr const &       local_addr = ACE_Addr::sap_any,
@@ -170,7 +170,8 @@ public:
   int handle_input (ACE_HANDLE) override;
 
   // Dispatches handle_input () notification.
-  int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override;
+  int handle_signal (int signum, siginfo_t * = nullptr,
+                     ucontext_t * = nullptr) override;
 
   int handle_timeout (ACE_Time_Value const & current_time,
                       void const * act = nullptr) override;
