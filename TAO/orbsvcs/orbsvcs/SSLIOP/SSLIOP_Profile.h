@@ -64,7 +64,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       /// connections, pnly.
       TAO_SSLIOP_Profile (TAO_ORB_Core * orb_core, int ssl_only = 0);
 
-
       /// @name Profile.h overrides
       /// @{
       int decode (TAO_InputCDR& cdr) override;

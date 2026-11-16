@@ -80,9 +80,8 @@ namespace TAO
 
       ~Endpoint () override;
 
-      // = Implementation of abstract TAO_Endpoint methods.  See
-      // Endpoint.h for their documentation.
-
+      /// @name TAO_Endpoint overrides
+      /// @{
       TAO_Endpoint *next () override;
       int addr_to_string (char *buffer, size_t length) override;
       virtual void reset_hint ();
@@ -100,8 +99,8 @@ namespace TAO
 
       /// @name HTIOP_Endpoint-specific methods
       /// @{
-      /// Return a reference to @c object_addr_.
-      ACE::HTBP::Addr const &object_addr () const;
+      /// Return a reference to the <object_addr>.
+      const ACE::HTBP::Addr &object_addr () const;
 
       /// Return a pointer to the host string.  This object maintains
       /// ownership of this string.
@@ -123,8 +122,11 @@ namespace TAO
 
       /// Copy the string @a h into @c host_ and return the resulting pointer.
       /// This object maintains ownership of this string.
-      char const *htid (char const *h);
+      const char *htid (const char *h);
       /// @}
+
+      //Connection_Handler *&hint ();
+      // Access to our <hint_>.
 
     private:
       /// Helper method for setting INET_Addr.
