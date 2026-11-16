@@ -29,7 +29,13 @@ public:
 
   ~TAO_CEC_DynamicImplementationServer () override = default;
 
-  // = The DynamicImplementation methods.
+  TAO_CEC_DynamicImplementationServer (TAO_CEC_DynamicImplementationServer const &) = delete;
+  TAO_CEC_DynamicImplementationServer (TAO_CEC_DynamicImplementationServer &&) = delete;
+  TAO_CEC_DynamicImplementationServer &operator= (TAO_CEC_DynamicImplementationServer const &) = delete;
+  TAO_CEC_DynamicImplementationServer &operator= (TAO_CEC_DynamicImplementationServer &&) = delete;
+
+  /// @name The DynamicImplementation methods
+  /// @{
   void invoke (CORBA::ServerRequest_ptr request) override;
 
   CORBA::RepositoryId _primary_interface (
@@ -41,6 +47,7 @@ public:
   /// Handles the _is_a call
   virtual void is_a (CORBA::ServerRequest_ptr request);
 
+  /// @}
 private:
   /// The POA
   PortableServer::POA_var poa_;

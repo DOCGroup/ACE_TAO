@@ -75,7 +75,6 @@ public:
   PortableServer::POA_ptr _default_POA () override;
 
   /// @}
-
 private:
   /// The Event Channel we belong to
   TAO_CEC_TypedEventChannel *typed_event_channel_;
