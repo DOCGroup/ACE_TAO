@@ -103,10 +103,8 @@ protected:
 class Library
 {
 public:
-  Library (const ACE_TCHAR *name = nullptr );
-  /// Constructor is responsible for loading all of the modules related to the
-  /// library
-  ~Library ();
+  explicit Library (ACE_TCHAR const *name = nullptr);
+  ~Library () = default;
   Library (Library const &) = delete;
   Library (Library &&) = delete;
   Library &operator= (Library const &) = delete;
