@@ -68,7 +68,7 @@ RWho_DB_Manager::~RWho_DB_Manager ()
 /// A valid user file is at least MIN_HOST_DATA_SIZE bytes long and was
 /// received within the last MAX_HOST_TIMEOUT seconds.
 /// @return 1 if a valid host was found, 0 if there are no more hosts, or -1
-///         if reading the current time or opening a user file failed.
+///         if opening a user file failed.
 int
 RWho_DB_Manager::get_next_host ()
 {
