@@ -57,6 +57,21 @@ int be_visitor_sequence_ch::visit_sequence (be_sequence *node)
                         -1);
     }
 
+  be_predefined_type *sequence_element_predef {};
+  if (bt->base_node_type () == AST_Type::NT_pre_defined)
+    {
+      be_typedef * const alias = dynamic_cast<be_typedef*> (bt);
+      if (alias == nullptr)
+        {
+          sequence_element_predef = dynamic_cast<be_predefined_type*> (bt);
+        }
+      else
+        {
+          sequence_element_predef =
+            dynamic_cast<be_predefined_type*> (alias->primitive_base_type ());
+        }
+    }
+
   bt->seen_in_sequence (true);
   AST_Decl::NodeType const nt = bt->node_type ();
 
