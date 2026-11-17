@@ -377,8 +377,8 @@ OctetStr& OctetStr::operator+=( const char c)
     if ( smival.value.string.ptr )      // delete the original
       reset_octet_smi(smival);
 
-    smival.value.string.ptr = tmp;      // point to one
-    smival.value.string.len++;          // up the len
+    smival.value.string.ptr = tmp.release ();
+    ++smival.value.string.len;          // up the len
     return *this;
 }
 
