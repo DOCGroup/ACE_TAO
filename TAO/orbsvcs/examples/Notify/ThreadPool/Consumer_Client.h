@@ -52,13 +52,7 @@ protected:
   /// ORB Objects.
   TAO_Notify_ORB_Objects orb_objects_;
 
-  /// Lock to serialize internal state.
-  TAO_SYNCH_MUTEX lock_;
-
-  /// Count how many consumers are done
-  int consumer_done_count_;
-
-  /// The Consumer.
+  /// The POA retains ownership of this servant after implicit activation.
   TAO_Notify_ThreadPool_Consumer* consumer_ {};
 
   /// ProxySuppler Thread count.
