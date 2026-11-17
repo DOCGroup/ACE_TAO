@@ -29,8 +29,9 @@
 class MT_Client
 {
 public:
-  MT_Client ();
-  ~MT_Client ();
+  MT_Client () = default;
+  ~MT_Client () = default;
+
   MT_Client (MT_Client const &) = delete;
   MT_Client (MT_Client &&) = delete;
   MT_Client &operator= (MT_Client const &) = delete;
@@ -97,6 +98,7 @@ public:
 private:
   MT_Client mT_Client_;
   int argc_ {};
+  /// The main thread keeps argv alive until the task manager joins this task.
   ACE_TCHAR **argv_;
 
   /// To determine if we use the first or the second server.
