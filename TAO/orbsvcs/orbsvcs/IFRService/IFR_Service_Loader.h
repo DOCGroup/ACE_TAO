@@ -1,7 +1,11 @@
+// -*- C++ -*-
+
 /**
  * @file IFR_Service_Loader.h
+ *
  * @brief Loads the IFR Service dynamically from a @c svc.conf file or a
  * @c string_to_object call.
+ *
  * @author Jaiganesh Balasubramanian <jai@doc.ece.uci.edu>
  * @author Priyanka Gontla <pgontla@ece.uci.edu>
  */

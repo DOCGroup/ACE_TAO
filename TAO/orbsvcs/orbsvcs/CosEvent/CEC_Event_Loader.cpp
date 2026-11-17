@@ -1,6 +1,8 @@
 /**
  * @file CEC_Event_Loader.cpp
+ *
  * @brief Loads the Event Service dynamically.
+ *
  * @author Priyanka Gontla <pgontla@ece.uci.edu>
  * @author Carlos O'Ryan <coryan@uci.edu>
  * @author Jon Astle <jon@astle45.fsnet.co.uk>
