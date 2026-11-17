@@ -129,8 +129,7 @@ static void TestIpAddress()
 {
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpAddress: Tests\n"));
 
-  // constructors
-  GenAddress const ga("255.255.255.255");
+  GenAddress ga("255.255.255.255");
   IpAddress ia1;
   IpAddress ia2("224.2.3.4");
   ACE_ASSERT(ia2.is_multicast());
