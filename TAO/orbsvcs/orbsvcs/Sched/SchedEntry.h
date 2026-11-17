@@ -52,6 +52,8 @@ public:
   Dispatch_Entry_Link (Dispatch_Entry_Link const &d);
   ~Dispatch_Entry_Link ();
 
+  ~Dispatch_Entry_Link () = default;
+
   /// Less than comparison operator.
   bool operator < (Dispatch_Entry_Link const &d) const;
 
