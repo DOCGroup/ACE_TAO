@@ -73,8 +73,8 @@ namespace TAO
                             ACE_thread_t  thread_names[] = nullptr);
 
       /// Only used when the handler is turned into an active object by
-      /// calling @c activate.  This serves as the event loop in such cases.
-      int svc () override;
+      /// calling <activate>.  This serves as the event loop in such cases.
+      virtual int svc ();
       /// @}
 #endif /* 0 */
 
@@ -100,12 +100,10 @@ namespace TAO
       int set_dscp_codepoint (CORBA::Boolean set_network_priority) override;
       int set_dscp_codepoint (CORBA::Long dscp) override;
 
-      //@{
-      /**
-       * @name TAO_Connection Handler overloads
-       */
+      /// @name TAO_Connection_Handler overloads
+      /// @{
       int release_os_resources () override;
-      int handle_write_ready (ACE_Time_Value const *timeout) override;
+      int handle_write_ready (const ACE_Time_Value *timeout) override;
       /// @}
 
     private:
