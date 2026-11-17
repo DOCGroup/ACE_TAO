@@ -183,6 +183,11 @@ public:
 
   /// @}
 
+  TAO_DTP_Thread_Pool (TAO_DTP_Thread_Pool const &) = delete;
+  TAO_DTP_Thread_Pool &operator= (TAO_DTP_Thread_Pool const &) = delete;
+  TAO_DTP_Thread_Pool (TAO_DTP_Thread_Pool &&) = delete;
+  TAO_DTP_Thread_Pool &operator= (TAO_DTP_Thread_Pool &&) = delete;
+
 private:
   int create_threads_i (size_t count);
 
@@ -250,6 +255,12 @@ public:
   /// @{
   TAO_ORB_Core &orb_core () const;
   /// @}
+
+  TAO_DTP_Thread_Pool_Manager (TAO_DTP_Thread_Pool_Manager const &) = delete;
+  TAO_DTP_Thread_Pool_Manager &operator= (
+    TAO_DTP_Thread_Pool_Manager const &) = delete;
+  TAO_DTP_Thread_Pool_Manager (TAO_DTP_Thread_Pool_Manager &&) = delete;
+  TAO_DTP_Thread_Pool_Manager &operator= (TAO_DTP_Thread_Pool_Manager &&) = delete;
 
 private:
   /// @name Helpers
