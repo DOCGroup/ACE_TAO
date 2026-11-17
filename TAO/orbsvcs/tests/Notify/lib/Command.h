@@ -47,7 +47,7 @@ public:
   virtual char const *get_name () = 0;
 
   /// Each derived type must also implement the following signature:
-  /// \c static char const *name ();
+  /// \c static const char* name ();
 
 protected:
   /// Next command after this one.

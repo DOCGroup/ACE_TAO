@@ -48,7 +48,7 @@ public:
   void _register (TAO_Notify_Tests_Priority_Mapping *priority_mapping);
 
   /// Register Objects with Naming Service
-  void _register(CORBA::Object_ptr obj, char const *obj_name);
+  void _register(CORBA::Object_ptr obj, const char* obj_name);
   /// @}
 
   /// @name Object resolution
@@ -67,17 +67,17 @@ public:
   /// Return the default Naming context.
   void resolve (CosNaming::NamingContextExt_var& naming);
 
-  void resolve (PortableServer::POA_var& poa, char const *poa_name);
-  void resolve (CosNaming::NamingContextExt_var& naming, char const *naming_name);
-  void resolve (CosNotifyChannelAdmin::EventChannelFactory_var& ecf, char const *factory_name);
-  void resolve (CosNotifyChannelAdmin::EventChannel_var& ec, char const *channel_name);
-  void resolve (CosNotifyChannelAdmin::SupplierAdmin_var& sa, char const *admin_name);
-  void resolve (CosNotifyChannelAdmin::ConsumerAdmin_var& ca , char const *admin_name);
-  void resolve (CosNotifyComm::StructuredPushSupplier_var& supplier, char const *supplier_name);
-  void resolve (CosNotifyComm::StructuredPushConsumer_var& consumer, char const *consumer_name);
-  void resolve (CosNotifyFilter::FilterFactory_var& ff, char const *filter_factory_name);
-  void resolve (CosNotifyFilter::Filter_var& filter, char const *filter_name);
-  void resolve (CosNotifyFilter::FilterAdmin_var& filter_admin, char const *filter_admin_name);
+  void resolve (PortableServer::POA_var& poa, const char *poa_name);
+  void resolve (CosNaming::NamingContextExt_var& naming, const char *naming_name);
+  void resolve (CosNotifyChannelAdmin::EventChannelFactory_var& ecf, const char *factory_name);
+  void resolve (CosNotifyChannelAdmin::EventChannel_var& ec, const char *channel_name);
+  void resolve (CosNotifyChannelAdmin::SupplierAdmin_var& sa, const char *admin_name);
+  void resolve (CosNotifyChannelAdmin::ConsumerAdmin_var& ca , const char *admin_name);
+  void resolve (CosNotifyComm::StructuredPushSupplier_var& supplier, const char *supplier_name);
+  void resolve (CosNotifyComm::StructuredPushConsumer_var& consumer, const char *consumer_name);
+  void resolve (CosNotifyFilter::FilterFactory_var& ff, const char *filter_factory_name);
+  void resolve (CosNotifyFilter::Filter_var& filter, const char *filter_name);
+  void resolve (CosNotifyFilter::FilterAdmin_var& filter_admin, const char *filter_admin_name);
   /// @}
 
 protected:
@@ -99,8 +99,8 @@ protected:
   /// A naming context.
   CosNaming::NamingContextExt_var naming_;
 
-  // Priority Mapping.
-  TAO_Notify_Tests_Priority_Mapping *priority_mapping_ {};
+  /// Non-owning registered priority mapping.
+  TAO_Notify_Tests_Priority_Mapping* priority_mapping_ {};
 };
 
 TAO_NOTIFY_TEST_SINGLETON_DECLARE (ACE_Singleton, TAO_Notify_Tests_LookupManager, TAO_SYNCH_MUTEX)

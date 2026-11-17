@@ -62,16 +62,16 @@ public:
   /// Dump status
   void status ();
 
-  /// Accessor for @c proxy_.
+  /// Accessor for <proxy_>.
   Proxy_Traits_PTR get_proxy ();
 
   /// Deactivate the object.
   void deactivate ();
 
   /// @name ServantBase operations
-  //@{
+  /// @{
   PortableServer::POA_ptr _default_POA () override;
-  //@}
+  /// @}
 
 protected:
   /// Activate this object in the default POA.
@@ -93,13 +93,13 @@ protected:
   virtual void disconnect_from_proxy () = 0;
 
   /// @name Data members
-  //@{
+  /// @{
   /// The proxy that we are connected to.
    typename Proxy_Traits::VAR proxy_;
 
   /// The ID of @c proxy_.
    typename Proxy_Traits::ID proxy_id_;
-  //@}
+  /// @}
 };
 
 #include "Peer_T.cpp"
