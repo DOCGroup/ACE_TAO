@@ -43,11 +43,13 @@ class ASNMP_Export Pdu
 public:
   Pdu();
 
-  /// constructor with vbs and count
-  Pdu( Vb* pvbs, const int pvb_count);
+  Pdu (Vb *pvbs, int pvb_count);
 
-  /// constructor with another Pdu instance
-  Pdu( Pdu const &pdu);
+  Pdu (Pdu const &pdu);
+
+  Pdu (Pdu &&) = delete;
+  Pdu &operator= (Pdu &&) = delete;
+
   ~Pdu();
 
   /// assignment to another Pdu object overloaded

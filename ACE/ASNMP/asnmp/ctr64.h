@@ -39,14 +39,12 @@ public:
   /// default constructor
   Counter64 (ACE_UINT64 llw = 0);
 
-  /// constructor with values
   Counter64 (unsigned long hiparm, unsigned long loparm);
 
   /// copy constructor
   Counter64 (Counter64 const &ctr64);
 
-  /// destructor (ensure that SnmpSyntax::~SnmpSyntax() is overridden)
-  ~Counter64() override;
+  ~Counter64 () override = default;
 
   /// syntax type
   SmiUINT32 get_syntax() override;

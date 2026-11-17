@@ -194,8 +194,8 @@ public:
   IpAddress( IpAddress const  &ipaddr);
 
   /// construct an IP address with a GenAddress
-  IpAddress( GenAddress const &genaddr);
-  /// destructor (ensure that SnmpSyntax::~SnmpSyntax() is overridden)
+  explicit IpAddress (GenAddress const &genaddr);
+
   ~IpAddress() override;
 
   /// copy an instance of this Value
@@ -383,11 +383,9 @@ protected:
 class  ASNMP_Export MacAddress : public Address
 {
 public:
-  /// constructor with a string argument
-  MacAddress( char const  *inaddr = "");
+  explicit MacAddress( const char  *inaddr = "");
 
-  /// constructor with another MAC object
-  MacAddress( MacAddress const  &macaddr);
+  MacAddress( const MacAddress  &macaddr);
 
   /// construct a MacAddress with a GenAddress
   MacAddress( GenAddress const &genaddr);
@@ -592,11 +590,9 @@ private:
 class ASNMP_Export IpxAddress : public Address
 {
 public:
-  /// default constructor with a string arg
-  IpxAddress( char const  *inaddr = "");
+  explicit IpxAddress( const char  *inaddr = "");
 
-  /// constructor with another ipx object
-  IpxAddress( IpxAddress const  &ipxaddr);
+  IpxAddress( const IpxAddress  &ipxaddr);
 
   /// construct with a GenAddress
   IpxAddress( GenAddress const &genaddr);
@@ -652,14 +648,11 @@ protected:
 class ASNMP_Export IpxSockAddress : public IpxAddress
 {
 public:
-  /// constructor with a dotted string
-  IpxSockAddress( char const *inaddr = "");
+  explicit IpxSockAddress( const char *inaddr = "");
 
-  /// construct an Udp address with another Udp address
-  IpxSockAddress( IpxSockAddress const &ipxaddr);
+  IpxSockAddress( const IpxSockAddress &ipxaddr);
 
-  ///constructor with a GenAddress
-  IpxSockAddress( GenAddress const &genaddr);
+  explicit IpxSockAddress (GenAddress const &genaddr);
 
   /// default socket # is 0
   IpxSockAddress( IpxAddress const &ipxaddr);
@@ -712,14 +705,13 @@ protected:
 class ASNMP_Export GenAddress : public Address
 {
 public:
-  /// constructor with a string argument
-  GenAddress (char const *addr = "");
+  explicit GenAddress (char const *addr = "");
 
-  /// constructor with an Address
-  GenAddress( Address const &addr);
+  explicit GenAddress (Address const &addr);
 
-  /// constructor with another GenAddress
-  GenAddress( GenAddress const &addr);
+  GenAddress (GenAddress const &addr);
+  GenAddress (GenAddress &&) = delete;
+
   ~GenAddress() override;
 
   /// get the snmp syntax of the contained address

@@ -41,17 +41,17 @@ static void TestGenAddr()
 {
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) GenAddress: Tests: var(expected) [actual]\n"));
 
-  // the constructors and destructors
-  GenAddress *ga1 = new GenAddress("1.2.3.4"); // use ipv4 address
-  ACE_ASSERT(ga1->valid() == 1);
+  std::unique_ptr<GenAddress> ga1 = std::make_unique<GenAddress> ("1.2.3.4");
+  ACE_TEST_ASSERT(ga1->valid() == 1);
   GenAddress ga2(*ga1);
-  ACE_ASSERT(ga2.valid() == 1);
+  ACE_TEST_ASSERT(ga2.valid() == 1);
   GenAddress ga3("localhost");
-  ACE_ASSERT(ga3.valid() == 1);
+  ACE_TEST_ASSERT(ga3.valid() == 1);
   GenAddress ga4;
-  ACE_ASSERT(ga4.valid() == 0);
-  GenAddress ga5; // default constructor
-  ACE_ASSERT(ga5.valid() == 0);
+  ACE_TEST_ASSERT(ga4.valid() == 0);
+  ACE_TEST_ASSERT(std::strcmp (ga4.to_string (), "") == 0);
+  GenAddress ga5;
+  ACE_TEST_ASSERT(ga5.valid() == 0);
   GenAddress ga6("127.0.0.1:7"); // udp address
   ACE_ASSERT(ga6.valid() == 1);
   GenAddress ga7("01234567.89ABcDeF0123"); // ipx address

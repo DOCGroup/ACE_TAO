@@ -44,8 +44,9 @@ public:
   /// copy constructor
   SnmpUInt32 (SnmpUInt32 const &c);
 
-  /// destructor (ensure that SnmpSyntax::~SnmpSyntax() is overridden)
-  ~SnmpUInt32() override;
+  ~SnmpUInt32 () override = default;
+
+  SnmpUInt32 &operator= (SnmpUInt32 &&) = delete;
 
   /// syntax type
   SmiUINT32 get_syntax() override;
@@ -87,14 +88,13 @@ protected:
 class ASNMP_Export SnmpInt32 : public SnmpSyntax
 {
 public:
-  /// constructor with value
-  SnmpInt32 (long const i = 0);
+  explicit SnmpInt32 (long const i = 0);
 
-  /// constructor with value
   SnmpInt32 (SnmpInt32 const &c);
 
-  /// destructor (ensure that SnmpSyntax::~SnmpSyntax() is overridden)
-  ~SnmpInt32() override;
+  ~SnmpInt32 () override = default;
+
+  SnmpInt32 &operator= (SnmpInt32 &&) = delete;
 
   /// syntax type
   SmiUINT32 get_syntax() override;

@@ -46,14 +46,12 @@
 class ASNMP_Export Oid : public  SnmpSyntax
 {
 public:
-  /// constructor using a dotted string
-  Oid (char const * dotted_oid_string = "", size_t size = unsigned(-1));
+  explicit Oid (char const * dotted_oid_string = "", size_t size = unsigned(-1));
 
-  /// constructor using another oid object
-  Oid ( Oid const &oid);
+  Oid ( const Oid &oid);
+  Oid (Oid &&) = delete;
 
-  /// constructor from raw form
-  Oid(unsigned long const *raw_oid, size_t oid_len);
+  Oid(const unsigned long *raw_oid, size_t oid_len);
 
   ~Oid();
 
