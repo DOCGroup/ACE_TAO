@@ -536,7 +536,10 @@ RTCP_SDES_Packet::RTCP_SDES_Packet(char* buffer, int *len):
         }
         ++i; // each chunk ends with a zero (END) item
         // each chunk must end on an even 32 bit boundary
-        while (i%4) i++;
+        while (i % 4)
+        {
+          ++i;
+        }
     }
 
   *len-=(this->chd_.length_+1)*4;
