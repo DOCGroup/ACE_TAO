@@ -167,8 +167,10 @@ reverse_map_effectiveness (test_i *servants)
   // Calculate the effectiveness of the hash.
   for (i = 0; i < iterations; i++)
     {
-      u_long hash_index = ACE_Utils::truncate_cast<u_long> (reinterpret_cast<intptr_t> (std::addressof (servants[i]))) % active_object_map_size;
-      hash_counter[hash_index]++;
+      u_long const hash_index =
+        ACE_Utils::truncate_cast<u_long> (
+          reinterpret_cast<intptr_t> (std::addressof (servants[i]))) % active_object_map_size;
+      ++hash_counter[hash_index];
     }
 
   for (i = 0; i < active_object_map_size; i++)
