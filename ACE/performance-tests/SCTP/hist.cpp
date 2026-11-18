@@ -144,8 +144,8 @@ void record (double point, hist_t *hist)
     bin = (unsigned int)(((point - hist->first)*(hist->num_bins))/(hist->last - hist->first)+1);
   }
 
-  hist->hs[bin]++;
-  hist->num_points++;
+  ++hist->hs[bin];
+  ++hist->num_points;
   hist->sum+=point;
   incsum = point*point;
   hist->sum2 += incsum;
