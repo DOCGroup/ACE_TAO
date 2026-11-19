@@ -13225,3 +13225,317 @@ Review note: `TAO/TAO_IDL`'s `std::optional<UTL_StrList>` state in `IDL_GlobalDa
 
 - Changed 35 standalone postfix increments in ACE and TAO counters, indexes, and object-id octets to prefix form. No old result was consumed. Generated parser outputs were excluded, and the remaining postfix expressions that consume old values were retained.
 - `git diff --check` passed. No build or tests were run for these syntax-only changes.
+
+## 2026-11-18 ACE INET_Addr braces
+
+- Added Allman braces around 17 single-statement branches in `ACE/ace/INET_Addr.cpp`, including multiline error logging and compile-time IPv4/IPv6 branches.
+- `clang-tidy -checks=-*,readability-braces-around-statements` reported no diagnostics for `INET_Addr.cpp`; `git diff --check` passed. The full `ACE/ace` brace audit remains open.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE Message_Block braces
+
+- Added Allman braces around 29 single-statement branches in `ACE/ace/Message_Block.cpp`, including allocator macros, release branches, continuation loops, and constructor error logging.
+- `clang-tidy -checks=-*,readability-braces-around-statements` reported no diagnostics for this translation unit; `git diff --check` passed. The broader ACE core audit remains open.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE Service_Config braces
+
+- Added Allman braces around 11 single-statement branches in `ACE/ace/Service_Config.cpp`, including the option-parsing loop and diagnostic macros.
+- `clang-tidy -checks=-*,readability-braces-around-statements` reported no diagnostics for this translation unit; `git diff --check` passed. The broader ACE core audit remains open.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE service manager braces
+
+- Added Allman braces to the option-parsing loop and request scan in `ACE/ace/Service_Manager.cpp`, plus the debug log branch in `ACE/ace/Service_Object.cpp`.
+- Focused `clang-tidy -checks=-*,readability-braces-around-statements` checks reported no diagnostics for either translation unit; `git diff --check` passed. The broader ACE core audit remains open.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE service type braces
+
+- Added Allman braces around 11 control-flow bodies in `ACE/ace/Service_Types.cpp`, including deleter branches, module lifecycle checks, list traversal loops, and link updates.
+- Focused `clang-tidy -checks=-*,readability-braces-around-statements` and `git diff --check` passed. The broader ACE core audit remains open.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE signal action braces
+
+- Added Allman braces to three null-mask branches and two signal-iteration loops in `ACE/ace/Signal.cpp`.
+- Focused `clang-tidy -checks=-*,readability-braces-around-statements` and `git diff --check` passed. The broader ACE core audit remains open.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE socket braces
+
+- Added Allman braces to four return and logging branches in `ACE/ace/SOCK.cpp`.
+- Focused `clang-tidy -checks=-*,readability-braces-around-statements` and `git diff --check` passed. The broader ACE core audit remains open.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE memory pool and semaphore braces
+
+- Added Allman braces around the error and success branches in `ACE/ace/Sbrk_Memory_Pool.cpp` and the constructor error branch in `ACE/ace/Semaphore.cpp`.
+- Focused `clang-tidy -checks=-*,readability-braces-around-statements` and `git diff --check` passed. The broader ACE core audit remains open.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE select reactor braces
+
+- Added Allman braces around ten iterator, notification, dispatch, and mask-update bodies in `ACE/ace/Select_Reactor_Base.cpp`.
+- Focused `clang-tidy -checks=-*,readability-braces-around-statements` and `git diff --check` passed. The broader ACE core audit remains open.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE socket acceptor braces
+
+- Added Allman braces around fourteen accept, bind, return, and logging bodies in `ACE/ace/SOCK_Acceptor.cpp`.
+- Focused `clang-tidy -checks=-*,readability-braces-around-statements` and `git diff --check` passed. The broader ACE core audit remains open.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE socket I/O braces
+
+- Added Allman braces to six branches in `ACE/ace/SOCK_CODgram.cpp`, `SOCK_IO.cpp`, and `SOCK_Dgram_Mcast.cpp`.
+- Focused `clang-tidy -checks=-*,readability-braces-around-statements` and `git diff --check` passed. The broader ACE core audit remains open.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE string conversion braces
+
+- Added Allman braces around seven conversion, loop, and return bodies in `ACE/ace/SString.cpp`, while retaining the existing conversion logic and loop bounds.
+- Focused `clang-tidy -checks=-*,readability-braces-around-statements` and `git diff --check` passed. The broader ACE core audit remains open.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE datagram braces
+
+- Added Allman braces around eight receive, bind, open, address-family, and constructor-error bodies in `ACE/ace/SOCK_Dgram.cpp`.
+- Focused `clang-tidy -checks=-*,readability-braces-around-statements` and `git diff --check` passed. The broader ACE core audit remains open.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE broadcast datagram braces
+
+- Added Allman braces around nine setup, interface, and send branches in `ACE/ace/SOCK_Dgram_Bcast.cpp`.
+- Focused `clang-tidy -checks=-*,readability-braces-around-statements` and `git diff --check` passed. The broader ACE core audit remains open.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE socket connector braces
+
+- Added Allman braces around ten open, connect, completion, and constructor-error branches in `ACE/ace/SOCK_Connector.cpp`.
+- Focused `clang-tidy -checks=-*,readability-braces-around-statements` and `git diff --check` passed. The broader ACE core audit remains open.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE sequenced packet acceptor braces
+
+- Added Allman braces around seventeen accept, bind, open, and constructor-error bodies in `ACE/ace/SOCK_SEQPACK_Acceptor.cpp`, including the Windows event-association path.
+- Focused `clang-tidy -checks=-*,readability-braces-around-statements` and `git diff --check` passed. The broader ACE core audit remains open.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE sequenced packet connector braces
+
+- Added Allman braces around fourteen open, connect, timeout, and constructor-error bodies in `ACE/ace/SOCK_SEQPACK_Connector.cpp`.
+- Focused `clang-tidy -checks=-*,readability-braces-around-statements` and `git diff --check` passed. The broader ACE core audit remains open.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE service repository and gestalt braces
+
+- Added Allman braces around eleven single-statement branches in `ACE/ace/Service_Repository.cpp` and 33 branches in `ACE/ace/Service_Gestalt.cpp`.
+- Focused `clang-tidy -checks=-*,readability-braces-around-statements` and `git diff --check` passed for both translation units.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE Select_Reactor_T braces
+
+- Added Allman braces around 49 single-statement branches in `ACE/ace/Select_Reactor_T.cpp`; the `handle_error()` branches remain balanced within their preprocessor paths.
+- Focused `clang-tidy -checks=-*,readability-braces-around-statements` and `git diff --check` passed.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE ARGV braces and core scan
+
+- Added Allman braces around 14 single-statement branches in `ACE/ace/ARGV.cpp`; focused `clang-tidy -checks=-*,readability-braces-around-statements` and `git diff --check` passed.
+- Re-scanned all 446 `.cpp` files under `ACE/ace` with focused clang-tidy: 1,834 remaining brace diagnostics across 161 files, with no parse errors. This is a focused scan of ACE/ace, not a full ACE/TAO audit.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE Arg_Shifter braces
+
+- Added Allman braces around eight single-statement branches in `ACE/ace/Arg_Shifter.cpp`.
+- Focused `clang-tidy -checks=-*,readability-braces-around-statements` and `git diff --check` passed.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE Array_Map braces
+
+- Added Allman braces around six single-statement branches in `ACE/ace/Array_Map.cpp`.
+- Focused `clang-tidy -checks=-*,readability-braces-around-statements` and `git diff --check` passed.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE Array_Base braces
+
+- Added Allman braces around twelve single-statement branches in `ACE/ace/Array_Base.cpp`.
+- Focused `clang-tidy -checks=-*,readability-braces-around-statements` and `git diff --check` passed.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE/ace brace audit progress
+
+- A follow-up focused clang-tidy scan of all 446 `ACE/ace/*.cpp` files reports 1,794 brace diagnostics in 157 files, down from 1,834 diagnostics in 161 files in the prior scan; no translation units had parse errors.
+- This scan covers ACE/ace `.cpp` files only; broader ACE/TAO and header audits remain open.
+
+## 2026-11-18 ACE Asynch_Acceptor braces
+
+- Added Allman braces around nine single-statement branches in `ACE/ace/Asynch_Acceptor.cpp`.
+- Focused `clang-tidy -checks=-*,readability-braces-around-statements` and `git diff --check` passed.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE/ace brace audit follow-up
+
+- A focused clang-tidy scan of all 446 `ACE/ace/*.cpp` files now reports 1,785 brace diagnostics in 156 files, with no parse errors.
+- This includes the completed brace fixes in `ARGV.cpp`, `Arg_Shifter.cpp`, `Array_Map.cpp`, `Array_Base.cpp`, and `Asynch_Acceptor.cpp`. The scan is limited to ACE/ace `.cpp` files; full ACE/TAO coverage remains open.
+
+## 2026-11-18 ACE Handle_Set braces and scan
+
+- Added Allman braces around six single-statement branches in `ACE/ace/Handle_Set.cpp`; focused `clang-tidy -checks=-*,readability-braces-around-statements` and `git diff --check` passed.
+- A follow-up scan of all 446 `ACE/ace/*.cpp` files reports 1,779 brace diagnostics in 155 files, with no parse errors. Full ACE/TAO coverage remains open.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE MEM_Connector braces and scan
+
+- Added Allman braces around six single-statement branches in `ACE/ace/MEM_Connector.cpp`; focused `clang-tidy -checks=-*,readability-braces-around-statements` and `git diff --check` passed.
+- A follow-up focused scan of all 446 `ACE/ace/*.cpp` files reports 1,773 brace diagnostics in 154 files, with no parse errors. Broader ACE/TAO coverage remains open.
+- No build or runtime test was run.
+
+## 2026-11-18 ACE Asynch_Pseudo_Task braces and scan
+
+- Added Allman braces around four single-statement branches in `ACE/ace/Asynch_Pseudo_Task.cpp`; focused `clang-tidy -checks=-*,readability-braces-around-statements` and `git diff --check` passed.
+- A follow-up focused scan of all 446 `ACE/ace/*.cpp` files reports 1,769 brace diagnostics in 153 files, with no parse errors. Broader ACE/TAO coverage remains open.
+- No build or runtime test was run.
+
+
+## 2026-11-19 TAO AVStreams Component Switching braces
+
+- Added Allman braces around 28 single-statement control-flow bodies in `Connection_Manager.cpp`, `distributer.cpp`, `receiver.cpp`, and `sender.cpp`.
+- A focused `clang-tidy` scan across all 36 AVStreams translation units reported zero remaining missing-brace warnings. `git diff --check` passed. No build or runtime test was run.
+- Commit `1e0b43e30fc`.
+
+## 2026-11-19 TAO sequence test project spacing
+
+- Removed one redundant blank line in `Sequence_Unit_Tests.mpc`; the existing `valuetype` base and `after += Valuetype` dependency are retained. `git diff --check` passed. No build was run.
+- Commit `b139d08a293`.
+
+
+## 2026-11-19 ACE SSL and utility braces
+
+- Added Allman braces around ten single-statement control-flow bodies in `SSL_Asynch_BIO.cpp`, `SSL_Context.cpp`, `SSL_SOCK_Acceptor.cpp`, `TTY_IO.cpp`, and `XML_Utils/XercesString.cpp`. Focused clang-tidy checks and `git diff --check` passed.
+- A fresh scan of the 342 existing ACE/ace translation units present in the root compile database found 19 remaining warnings in generated `ETCL_l.cpp`, `ETCL_y.cpp`, and `Svc_Conf_y.cpp`; there were zero parse errors. Another 104 ACE/ace `.cpp` files have no compile-database entry and remain unscanned. The generated parser outputs were left untouched.
+- No build or runtime test was run. Commit `c883d988712`.
+
+
+## 2026-11-19 TAO core brace scan and fixes
+
+- Scanned 776 existing translation units from `TAO/tao/compile_commands.json`. The scan found missing braces in handwritten TAO core code; several optional subdirectories could not be parsed because generated headers are absent in this checkout.
+- Added Allman braces in `Asynch_Queued_Message.cpp`, `Storable_Base.cpp`, `Object_Ref_Table.cpp`, `On_Demand_Fragmentation_Strategy.cpp`, `Wait_On_LF_No_Upcall.cpp`, and `Wait_On_Read.cpp`, correcting surrounding indentation in the affected blocks. Focused clang-tidy checks for all six files and `git diff --check` passed. No build or runtime test was run.
+- Commit `645b9f612b2`. The broader TAO/tao brace audit remains open.
+
+
+## 2026-11-19 TAO core invocation and connection braces
+
+- Added Allman braces around single-statement control-flow bodies in `Collocated_Invocation.cpp`, `Exclusive_TMS.cpp`, `GIOP_Message_State.cpp`, and `Connection_Handler.cpp`; normalized affected log-call indentation. Focused clang-tidy checks for all four files and `git diff --check` passed. No build or runtime test was run.
+- Commit `d20e4ff5b40`. The wider TAO/tao brace audit remains open.
+
+
+## 2026-11-19 TAO LocalObject braces
+
+- Added Allman braces around 13 debug-only logging branches in `LocalObject.cpp`, aligning log-call indentation. Focused clang-tidy and `git diff --check` passed. No build or runtime test was run.
+- Commit `db506955fc2`. The broader TAO/tao brace audit remains open.
+
+
+## 2026-11-19 TAO CORBANAME parser braces
+
+- Added Allman braces around the nil-reference error branch in `CORBANAME_Parser.cpp` and aligned the logging macro arguments. Focused clang-tidy and `git diff --check` passed. No build or runtime test was run.
+- Commit `be422f7f9bf`. The broader TAO/tao brace audit remains open.
+
+
+## 2026-11-19 TAO CORBALOC parser brace cleanup
+
+- Added Allman braces and corrected indentation for endpoint parsing, profile ownership, diagnostics, IPv6 separator handling, and canonical-hostname logging in `CORBALOC_Parser.cpp`.
+- Focused `clang-tidy -p TAO/tao --checks=-*,readability-braces-around-statements` reported no diagnostics; `git diff --check` passed. No build or runtime test was run.
+- Commit `83355e84a2f`. The wider TAO/tao brace audit remains open.
+
+
+## 2026-11-19 TAO default client strategy braces
+
+- Added Allman braces around the option-selection and retry-limit branches in `default_client.cpp`.
+- Focused `clang-tidy -p TAO/tao --checks=-*,readability-braces-around-statements` reported no diagnostics; `git diff --check` passed. No build or runtime test was run.
+- Commit `c12c2ab0106`. The wider TAO/tao brace audit remains open.
+
+
+## 2026-11-19 TAO IIOP connector braces
+
+- Added Allman braces around 12 loop, diagnostic, and return bodies in `IIOP_Connector.cpp`, aligning logging macro indentation.
+- Focused `clang-tidy -p TAO/tao --checks=-*,readability-braces-around-statements` reported no diagnostics; `git diff --check` passed. No build or runtime test was run.
+- Commit `782552f9e69`. The wider TAO/tao brace audit remains open.
+
+
+## 2026-11-19 TAO CORBA Object braces
+
+- Added Allman braces around 16 protocol-proxy returns and debug/error diagnostics in `Object.cpp`, aligning ACE log macro indentation.
+- Focused `clang-tidy -p TAO/tao --checks=-*,readability-braces-around-statements` reported no diagnostics; `git diff --check` passed. No build or runtime test was run.
+- Commit `043ba9d10b4`. The wider TAO/tao brace audit remains open.
+
+
+## 2026-11-19 TAO leader-follower braces
+
+- Added Allman braces around 16 wait, diagnostic, and leadership branches in `Leader_Follower.cpp`; corrected the indentation of the newly braced spurious-wakeup loop.
+- Focused `clang-tidy -p TAO/tao --checks=-*,readability-braces-around-statements` reported no diagnostics; `git diff --check` passed. No build or runtime test was run.
+- Commit `9f48d31497c`. The wider TAO/tao brace audit remains open.
+
+
+## 2026-11-19 TAO synchronous invocation braces
+
+- Added Allman braces around 17 interceptor status, retry, exception, and diagnostic branches in `Synch_Invocation.cpp`, aligning logging macro arguments.
+- Focused `clang-tidy -p TAO/tao --checks=-*,readability-braces-around-statements` reported no diagnostics; `git diff --check` passed. No build or runtime test was run.
+- Commit `e03bcc78f6c`. The wider TAO/tao brace audit remains open.
+
+## 2026-11-19 TAO Valuetype brace follow-up
+
+- Added Allman braces to the null-check body in `AbstractBase_T.cpp`.
+- Ran `clang-tidy -p TAO/tao -checks=-*,readability-braces-around-statements` over all 11 `.cpp` files in `TAO/tao/Valuetype`; no diagnostics remained. `git diff --check` passed. No build or runtime test was run.
+- Commit `c7f66075c02`. The wider directory checklist remains partial.
+
+## 2026-11-19 TAO sequence-header braces
+
+- Added Allman braces to two single-statement range checks in `Range_Checking_T.h` and the `release_` check in `Unbounded_Octet_Sequence_T.h`.
+- Focused clang-tidy brace checks and `git diff --check` passed. The Sequence_Unit_Tests compile database failed with stale C++17/overload diagnostics unrelated to these brace edits; no build is claimed.
+- Commit `cfb671e72d8`. The wider TAO/tao brace audit remains open.
+
+
+## 2026-11-19 TAO AnyTypeCode Value TypeCode braces
+
+- Added Allman braces around 16 single-statement branches in `TAO/tao/AnyTypeCode/Value_TypeCode.cpp`.
+- Focused `clang-tidy -p TAO/tao -checks=-*,readability-braces-around-statements` reported no remaining brace diagnostics in that translation unit; `git diff --check` passed. No build or runtime test was run.
+- Commit `0561b416bbf`. The wider AnyTypeCode and TAO/tao modernization audits remain open.
+
+
+## 2026-11-19 TAO AnyTypeCode TypeCode comparison braces
+
+- Added Allman braces to 29 single-statement return and bounds-check branches in `Struct_TypeCode.cpp`, `Union_TypeCode.cpp`, `Enum_TypeCode.cpp`, `Sequence_TypeCode.cpp`, and `TypeCode_Case_Base_T.cpp`. Together with `Value_TypeCode.cpp`, six TypeCode translation units now pass the focused check.
+- Focused `clang-tidy -p TAO/tao -checks=-*,readability-braces-around-statements` reported no remaining brace diagnostics in the five changed translation units; `git diff --check` passed. No build or runtime test was run.
+- Commit `8816e630776`. Other AnyTypeCode sources and the wider TAO/tao modernization audits remain open.
+
+
+## 2026-11-19 TAO AnyTypeCode Any implementation braces
+
+- Added Allman braces to six return branches in `Any_Array_Impl_T.cpp`, `Any_Basic_Impl_T.cpp`, `Any_Dual_Impl_T.cpp`, `Any_Impl_T.cpp`, and `Any_Special_Impl_T.cpp`.
+- Focused `clang-tidy -p TAO/tao -checks=-*,readability-braces-around-statements` reported no remaining brace diagnostics in these five translation units; `git diff --check` passed. No build or runtime test was run.
+- Commit `edb35c58c99`. The AnyTypeCode brace audit and wider TAO/tao modernization audits remain open.
+
+
+## 2026-11-19 TAO AnyTypeCode reference-count policy braces
+
+- Added Allman braces around the zero-reference deletion branch in `True_RefCount_Policy.inl`.
+- Focused `clang-tidy` brace checks through the including translation unit reported no remaining diagnostics for the AnyTypeCode header/inl; `git diff --check` passed. No build or runtime test was run.
+- Commit `e6fa5d72aa1`. The AnyTypeCode brace audit and wider TAO/tao modernization audits remain open.
+
+## 2026-11-19 PR #2642 factory-copy CI correction carried to modernization branch
+
+- Added the application-owned `_copy_value()` implementation to the OBV Factory test's `Value2_impl` and a client check that verifies both inherited and derived state are copied. PR #2642 commit `da74bd747b` was carried here as `af59f0fb86`.
+- This corrects the CI compile failure where generated `Value2` correctly redeclared `_copy_value()` as pure for an application factory implementation.
+
+## 2026-11-19 TAO DynamicAny brace audit
+
+- Scanned all 15 `TAO/tao/DynamicAny/*.cpp` translation units and their directory headers with `clang-tidy`'s `readability-braces-around-statements` check. No missing-brace diagnostics were reported. `git diff --check` passed; no build or runtime test was run.
+- Recorded `BRACES` as complete for DynamicAny; the directory's other modernization categories remain open.
+
+## 2026-11-19 Boolean-argument modernization follow-up
+
+- Added `BOOL_ARGUMENTS` to the task catalog and recorded the tree-wide requirement to pass `true`/`false` to Boolean parameters instead of `1`/`0`.
+- In DynamicAny, reviewed numeric literal arguments and Boolean declarations. `write_ulong(0/1)`, sequence `size(0)`, `seek(0)`, string offsets, and the `CORBA::Long` chunk level are numeric values, not Boolean parameters. No confirmed misuse was found; signature-aware review remains open.
+- `rg -n 'std::move\\s*\\(' TAO/tao/DynamicAny` found no move sites, recorded as not applicable.
