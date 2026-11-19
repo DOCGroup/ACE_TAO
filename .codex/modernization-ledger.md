@@ -13755,3 +13755,114 @@ Review note: `TAO/TAO_IDL`'s `std::optional<UTL_StrList>` state in `IDL_GlobalDa
 - Recorded both directory tasks as `needs-work`: compile-database coverage is
   useful evidence but does not cover files outside those databases. No build or
   tests were run.
+
+## 2026-11-19 ACE core std::move call-site audit
+
+- Reviewed every `std::move` call under `ACE/ace` (seven files): Process,
+  Monitor_Control/Constraint_Interpreter, WFMO_Reactor, XML_Schema_Resolver,
+  XercesString, XSCRT/XML, and XMLSchema/TypeInfo.
+- Process conversion buffers and environment strings transfer ownership into
+  vectors; the source pointers remain owned by those vectors and the moved
+  locals are not reused. The resolver, Xerces string, constraint root, WFMO
+  event, and type-info map transfers likewise use the destination afterward.
+- No moved-from read, borrowed-buffer transfer, or invalid ownership transition
+  was found. No source changes were needed. No build or tests were run.
+
+## 2026-11-19 ACE tests std::move call-site audit
+
+- Reviewed all `std::move` sites in the eight matching ACE test files:
+  Config_Test, DLL_Test_Impl, Handle_Set_Test, Compiler_Features_09_Test,
+  Compiler_Features_27_Test, Priority_Reactor_Test, Notify_Performance_Test,
+  and Reactor_Performance_Test.
+- The ownership transfers are consumed at their destinations, and test cases
+  do not read moved-from objects. The `std::move` of a string literal in the
+  compiler feature probe is intentional overload/forwarding coverage. No
+  source changes were needed. No build or tests were run.
+
+## 2026-11-19 ACE examples std::move call-site audit
+
+- Reviewed all `std::move` sites under ACE/examples (13 files) in APG Naming
+  and Reactor, three QoS examples, Smart_Pointers, Web_Crawler, and Threads.
+- String constructor/member transfers are not reused after the move. QoS
+  examples retain valid raw observers because the pointee is owned by the
+  destination vector. Widget parts transfer between unique owners; the
+  non-owning observer is used only while the widget owns the object. URL
+  command construction consumes its unique pointer. No moved-from reads or
+  ownership errors were found. No source changes/builds/tests were needed.
+
+## 2026-11-19 ACE performance tests std::move call-site audit
+
+- Reviewed the `std::move` sites in ACE performance tests under SCTP and the
+  adaptive-lock benchmark.
+- SCTP streams/buffers transfer through `unique_ptr` into their owning
+  destination and are accessed through that destination. Histogram values
+  move into a `std::list`, whose element addresses remain stable for returned
+  observers. Benchmark `set_lock` moves its parameter into `lock_` and checks
+  only the destination. No moved-from reads or ownership issues were found.
+  No source changes/builds/tests were needed.
+
+## 2026-11-19 ACE application, ASNMP, and protocol move-site review
+
+- Reviewed outstanding ACE move-site groups in Gateway, JAWS Caching, the
+  Tokens manual, ASNMP, and INet protocols. Existing task records already
+  cover ASNMP, INet, JAWS2, soreduce, and websvcs/lib; recorded the previously
+  untracked Gateway, JAWS Caching, and Tokens manual call sites.
+- Gateway subscription and JAWS sequence ownership transfers are consumed by
+  their destinations. Tokens collection ownership is rolled back from the
+  owner vector if the lookup-map bind fails. ASNMP string buffers return the
+  new member buffer; PDU/Vb unique owners move into destination slots, and
+  delete_vb shifts owners then resets the final slot. INet policies and cache
+  key duplicates move into their destination objects. No moved-from reads or
+  ownership errors were found. No source changes/builds/tests were needed.
+
+## 2026-11-19 TAO examples and tests std::move call-site audit
+
+- Reviewed previously untracked move sites across TAO examples, the two
+  Portable Interceptor DevGuide examples, and TAO tests. The ownership moves
+  are consumed by destination members/containers, and code continues through
+  destination owners rather than moved-from locals.
+- Checked the OctetSeq tests specifically: they assert moved-from lengths,
+  verify transferred contents, and verify that a move of a borrowed
+  Message_Block-backed sequence remains valid after the message block scope
+  ends. No moved-from misuse or ownership error was found. No source changes,
+  builds, or tests were run. `TAO/TAO_IDL` remains excluded from source changes
+  per the release-branch boundary.
+
+- Audit-only check of the two remaining `std::move` sites in
+  `TAO/TAO_IDL/driver/drv_preproc.cpp` and `TAO/TAO_IDL/tao_idl.cpp`: the
+  modified preprocessor argument is stored in the destination vector slot,
+  and generator ownership is transferred to `idl_global`; neither source is
+  subsequently read. No IDL compiler source files were changed.
+
+## 2026-11-19 ACE_OS::strncmp conversion candidate review
+
+- Reviewed every `ACE_OS::strncmp` occurrence in ACE and TAO (47 source
+  matches). The ACEXML, Dgram, Log_Msg, configuration, option parsing, and ORB
+  argument cases operate on ACEXML_Char/ACE_TCHAR strings and must retain the
+  ACE wrapper. ACE/tests OS_Test intentionally exercises ACE_OS wrappers.
+  Three TAO retry-test checks compare `ACE_TString` with `ACE_TCHAR` prefixes,
+  so they also retain the wrapper for wide-character builds. No eligible
+  narrow `const char *` conversion was found; no source changes were needed.
+
+## 2026-11-19 ACE_OS::itoa call-site review
+
+- Repository search found only the ACE_OS::itoa narrow/wide implementations
+  and explicit wrapper tests in `ACE/tests/OS_Test.cpp`; all application
+  call sites had already been migrated. Kept the implementation and tests so
+  ACE's API behavior remains covered. No source changes/builds/tests were
+  needed.
+
+## 2026-11-19 ACE examples Boolean-argument modernization
+
+- Reused the repository compilation database with paths redirected to this
+  worktree and a temporary include overlay for the absent local `ace/config.h`.
+  A broad pass over 400 existing ACE example sources encountered unrelated
+  missing generated headers/legacy parse errors, so findings were rechecked on
+  the 16 unique warned sources with C++17 explicitly enabled; that targeted
+  clang-tidy scan completed without errors.
+- Replaced 23 integer literals passed to Boolean parameters in 15 ACE example
+  files, across Timer_Queue, C++NPv2, APG, Web_Crawler, Service_Configurator,
+  and Reactor/Proactor. The follow-up targeted scan has no remaining
+  Boolean-argument findings; only two pre-existing `while (1)` condition
+  warnings remain, outside this call-site task. `git diff --check` passed. No
+  builds or tests were run.
