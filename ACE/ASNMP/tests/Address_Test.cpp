@@ -497,9 +497,6 @@ static void TestUdpAddress()
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) UdpAddress:ua7()(\"localhost/162\") [%s]\n",
     ua7.to_string()));
 
-  delete ua6; // destructor
-
-  // assignment tests.
   ua1 = ua2;
   ACE_ASSERT(ua1 == ua2);
   ACE_ASSERT(ua1.valid() == 1);

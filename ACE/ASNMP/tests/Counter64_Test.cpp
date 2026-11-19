@@ -118,9 +118,8 @@ static void TestCounter64()
   // misc routines
    c1.set_low(1);
    c1.set_high(2);
-   ACE_ASSERT(c1.low() == 1);
-   ACE_ASSERT(c1.high() == 2);
-  // assignment
+   ACE_TEST_ASSERT(c1.low() == 1);
+   ACE_TEST_ASSERT(c1.high() == 2);
   c5 = c4;
   ACE_ASSERT(c5 == c4);
   c4 = c4;
