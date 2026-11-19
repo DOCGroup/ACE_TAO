@@ -87,8 +87,16 @@ TAO_Codeset_Parameters::apply_to (TAO_Codeset_Descriptor_Base *csd)
 void
 TAO_Codeset_Parameters::native (ACE_TCHAR const *n)
 {
-  ACE_OS::free (this->native_);
-  this->native_ = ACE_OS::strdup (n);
+  if (n == nullptr)
+    {
+      this->native_.clear ();
+    }
+  else
+    {
+      this->native_ = n;
+    }
+
+  this->native_set_ = n != nullptr;
 }
 
 void
@@ -160,7 +168,7 @@ TAO_Default_Resource_Factory::~TAO_Default_Resource_Factory ()
 
   this->protocol_factories_.reset ();
 
-  for (int i = 0; i < this->parser_names_count_; ++i)
+  for (int i {}; i < this->parser_names_count_; ++i)
     {
       CORBA::string_free (this->parser_names_[i]);
     }
@@ -337,7 +345,7 @@ TAO_Default_Resource_Factory::init (int argc, ACE_TCHAR *argv[])
                                          ACE_TEXT("null")) == 0)
               {
                 this->connection_purging_type_ =
-                    TAO_Resource_Factory::NOOP;
+                  TAO_Resource_Factory::NOOP;
               }
             else
               {
@@ -1277,8 +1285,8 @@ TAO_Default_Resource_Factory::codeset_manager()
       if (TAO_debug_level >= 2)
         {
           TAOLIB_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("TAO (%P|%t) - Default_Resource_Factory")
-                      ACE_TEXT (" - unable to find codeset manager factory.\n")));
+                         ACE_TEXT ("TAO (%P|%t) - Default_Resource_Factory")
+                         ACE_TEXT (" - unable to find codeset manager factory.\n")));
         }
       return nullptr;
     }
@@ -1290,8 +1298,8 @@ TAO_Default_Resource_Factory::codeset_manager()
       if (TAO_debug_level >= 2)
         {
           TAOLIB_DEBUG ((LM_INFO,
-                      ACE_TEXT ("TAO (%P|%t) - Default_Resource_Factory")
-                      ACE_TEXT (" - unable to create codeset manager.\n")));
+                         ACE_TEXT ("TAO (%P|%t) - Default_Resource_Factory")
+                         ACE_TEXT (" - unable to create codeset manager.\n")));
         }
       return nullptr;
     }
@@ -1301,8 +1309,8 @@ TAO_Default_Resource_Factory::codeset_manager()
   if (TAO_debug_level >= 1)
     {
       TAOLIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("TAO (%P|%t) - Default_Resource_Factory - codeset manager=%@\n"),
-                  mgr));
+                     ACE_TEXT ("TAO (%P|%t) - Default_Resource_Factory - codeset manager=%@\n"),
+                     mgr));
     }
 
   this->char_codeset_parameters_.apply_to (mgr->char_codeset_descriptor());
