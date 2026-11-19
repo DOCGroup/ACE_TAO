@@ -13553,3 +13553,205 @@ Review note: `TAO/TAO_IDL`'s `std::optional<UTL_StrList>` state in `IDL_GlobalDa
 - Ran `clang-tidy` with `modernize-use-bool-literals` across all 50 `TAO/tao/AnyTypeCode` and all 14 `TAO/tao/DynamicAny` translation units. Both focused scans completed without parse errors and produced no Boolean-literal diagnostics. Reviewed numeric argument occurrences; they are not Boolean parameters.
 - Recorded `BOOL_ARGUMENTS` as not applicable in both directories. The broader TAO core scan remains partial because 151 compile-database entries fail on stale paths or missing generated headers. No source edits, builds, or runtime tests were made.
 - Evidence commit: `862f1da9be3`.
+
+
+## 2026-11-19 TAO PortableServer move-site audit
+
+- Reviewed all 12 `std::move` sites in `TAO/tao/PortableServer`: six Active Object Map strategy/map owners transfer into the object, the ObjectId sequence is moved into its output owner and never read again, and Object Adapter moves hint/map owners plus root POA and manager factory ownership for teardown. No moved-from object is read.
+- `clang-tidy` `bugprone-use-after-move` on `Active_Object_Map.cpp` and `Object_Adapter.cpp` produced no findings. No source edits were needed; no build or runtime test was run.
+- Evidence commit: `59014ce2761`.
+
+
+## 2026-11-19 TAO RTScheduling move-site audit
+
+- Reviewed both `std::move` sites in `TAO/tao/RTScheduling/Current.cpp`. `current_owner` transfers into `DTTask` and then its `current_` unique_ptr member. In `svc()`, ownership is released to thread-specific storage before the pointer is used; the moved-from owners are not read.
+- Recorded `MOVE_SITES` as done. `bugprone-use-after-move` could not parse `Current.cpp` because generated `RTSchedulerC.h` is absent in this checkout. No source edits, build, or runtime test were made.
+- Evidence commit: `ec07082e9cd`.
+
+
+## 2026-11-19 TAO CSD move-site audit
+
+- Reviewed three `std::move` sites in `TAO/tao/CSD_Framework`: iterative list destruction safely transfers each `unique_ptr`, and insertion transfers the new node into the list tail. `bugprone-use-after-move` on `CSD_Strategy_Repository.cpp` reported no findings.
+- Reviewed `TAO/tao/CSD_ThreadPool` exception transfer: the moved owner raises the exception, and no later read accesses the moved-from member. Recorded both directories as done. No source edits, build, or runtime test was run.
+- Evidence commit: `de632b1ca42`.
+
+
+## 2026-11-19 TAO core move-site audit follow-up
+
+- Reviewed the remaining `std::move` sites in `TAO/tao/Codeset`,
+  `TAO/tao/Dynamic_TP`, and `TAO/tao/ETCL`. Codeset transfers a local
+  translator node into its vector; Dynamic_TP transfers the by-value config
+  name into an immutable member; ETCL transfers its deep-copied literal
+  variant into `op_`. No moved-from object is read.
+- Recorded `MOVE_SITES` as done for all three directories. No source changes,
+  builds, or runtime tests were needed for this audit.
+- Source evidence commit: `9ce214b363f`.
+
+
+## 2026-11-19 TAO core top-level move-site audit
+
+- Reviewed all 32 `std::move` sites in top-level `TAO/tao` sources. The
+  acceptor and connector/adapter registry moves transfer owners into their
+  final containers; acceptor raw pointers used after transfer remain valid on
+  successful registration, and failure paths return before dereferencing them.
+  Argument clone helpers transfer local buffer/value owners into clone objects;
+  asynchronous-message, policy, and connector-registry moves transfer locals to
+  their destination members or constructors. Sequence move assignment uses a
+  temporary and swap, preserving the borrowed-buffer copy behavior. No moved-from
+  object is read.
+- Recorded `MOVE_SITES` as done. No source changes, builds, or runtime tests
+  were needed for this audit.
+- Source evidence commit: `1482cda66ec`.
+
+
+## 2026-11-19 ACE ASNMP move-site audit
+
+- Reviewed 14 `std::move` sites in `octet.cpp`, `oid.cpp`, `pdu.cpp`, and
+  `vb.cpp`. Formatting-buffer owners move into their output members immediately
+  before the member buffer is used/returned. PDU construction and replacement
+  move newly copied VBs into their slots; replacement arrays transfer into the
+  PDU, and deletion shifts each next VB into the prior slot before resetting
+  the final slot. Vb assignment transfers a cloned `SnmpSyntax` only after the
+  clone succeeds. No moved-from object is read.
+- Recorded `MOVE_SITES` as done. No source changes, builds, or runtime tests
+  were needed for this audit.
+- Source evidence commit: `e7acdabbb94`.
+
+
+## 2026-11-19 Sequence move-test ownership coverage
+
+- Audited all 23 `std::move` sites in `TAO/tests/Sequence_Unit_Tests`. The
+  tests exercise owned and borrowed buffers, and the moved-from inspections are
+  contract assertions. Confirmed `sequence_move_maximum_ut` is built and listed
+  by `run_test.pl`.
+- Found that its maximum assertions moved only default-constructed sequences,
+  bypassing the owning-buffer transfer branch. Updated it to allocate a buffer
+  before move construction and move assignment, then check the destination's
+  maximum and the moved-from sequence's default maximum. This covers all listed
+  bounded/unbounded sequence types.
+- C++17 `-Wall -Wextra -Wpointer-arith` syntax check passed. Runtime execution
+  was unavailable because this clone has no built TAO libraries. `git diff
+  --check` passed; no full build was run.
+- Source evidence commit: `6f1692d80f0`.
+
+
+## 2026-11-19 ACE INet move-site audit
+
+- Reviewed all 11 `std::move` sites in `ConnectionCache.cpp`,
+  `HTTP_IOStream.cpp`, and `HTTP_SessionBase.cpp`. The connection-key copy
+  assignment moves its duplicated key owner into the destination; HTTP stream
+  constructors forward unique-owned policies through their bases to the stream
+  buffer; session request/response setup transfers policies into the selected
+  stream objects. The moved-from locals are not read afterward.
+- Recorded `MOVE_SITES` as done. No source changes, builds, or runtime tests
+  were needed for this audit.
+- Source evidence commit: `5467e71c2bd`.
+
+
+## 2026-11-19 TAO Utils brace formatting follow-up
+
+- Corrected the Allman indentation of the nil-checked ORB destroy branch in
+  `TAO/tao/Utils/ORB_Manager.cpp`. This was a local formatting fix; the full
+  Utils brace audit remains open.
+- `git diff --check` passed. No build or runtime test was run for this
+  formatting-only change.
+- Reviewed local lifetimes across the TAO Utils implementation and headers
+  for `SCOPE_REDUCTION`. Existing locals already stay inside their necessary
+  blocks; ownership guards retain references until cleanup and ORB/POA locals
+  remain alive through teardown. No safe scope changes were identified.
+- Reviewed the Utils directory for `ADDRESSOF`; it contains no object-address
+  expressions, only reference declarations and operators. The whole-tree audit
+  remains open.
+- In `ACE/ace/RB_Tree.inl`, changed the three addresses taken from generic
+  key/item references in deprecated tree and iterator accessors to
+  `std::addressof`, so user-defined `operator&` cannot redirect these results.
+  `RB_Tree.h` already includes `<memory>`. `git diff --check` passed; no test
+  was run. The ACE/ace and repository-wide audits remain open.
+
+
+## 2026-11-19 ACE core addressof audit
+
+- Completed the `ADDRESSOF` audit for `ACE/ace` generic object access. The
+  existing `RB_Tree.inl` conversions were retained, and remaining key/item
+  address operations in `RB_Tree.cpp` and generic singleton accessors in
+  `Singleton.cpp` now use `std::addressof`. This includes the TSS macro path,
+  where the non-threaded expansion takes the address of the user-supplied type.
+- Inspected remaining address-return expressions and the directory's
+  `operator&` declarations; no other generic address-taking required changes.
+  `<memory>` is already included where needed.
+- `git diff --check` passed. No build or test was run. The repository-wide
+  `ADDRESSOF` task remains open in directories without a review record.
+- Source evidence commits: `53a4497f473`, `8bb17b28249`.
+
+
+## 2026-11-19 TAO Utils brace audit
+
+- Ran `clang-tidy` with `readability-braces-around-statements` on all seven
+  `TAO/tao/Utils` translation units using the TAO core compile database. A
+  second pass filtered diagnostics to Utils headers. Both completed without
+  user-code brace diagnostics; warnings were confined to non-user headers.
+- Recorded `BRACES` as done for Utils. The prior Allman indentation fix in
+  `ORB_Manager.cpp` is in commit `20199830a3b`.
+- No source changes or build/runtime tests were needed for this audit.
+
+
+## 2026-11-19 Repository-wide size type and cstddef audit
+
+- Scanned tracked ACE and TAO C/C++ headers and sources: no `std::size_t`
+  uses remain. Reviewed `<cstddef>` includes for direct size-related names and
+  removed seven stale includes from Pdu, the Bug_2925 regression, AVStreams
+  send/receive code, and DII_Deferred_Transient. The remaining includes all
+  accompany a use of a standard size-related declaration.
+- `git diff --check` passed. No build or tests were run.
+
+
+## 2026-11-19 C string and ACE logging formatter audit
+
+- Scanned all ACE/TAO C++ sources for `ACE_OS::strncmp`. Remaining call sites
+  are ACE_TCHAR/ACEXML_Char-width-generic operations or tests that exercise
+  the ACE wrapper itself; no production narrow `const char *` replacement
+  with `std::strncmp` was appropriate.
+- Scanned for `itoa`: production code has no call sites. Remaining calls are
+  in `ACE/tests/OS_Test.cpp`, which directly tests ACE_OS::itoa, so they stay.
+- Parsed ACE/TAO logging macro invocations and found zero uses of
+  `ACE_*_FORMAT_SPECIFIER` macros inside ACE logging calls. Their remaining
+  uses are C printf/output or generated-code formatting contexts.
+- No code changes or tests were needed; repository state was unchanged by the
+  scans.
+
+
+## 2026-11-19 ACE and TAO size_t logging format corrections
+
+- Corrected active ACE logging calls that passed `size_t` values to `%d` in
+  WFMO_Reactor, Service_Repository, and Service_Gestalt. Updated the shared
+  memory segment count to `%B`, and corrected its base pointer (`%@`) and
+  64-bit file offset (`%q`) formatting to avoid truncation.
+- Corrected TAO's ZIOP low-value diagnostic to log the full `size_t`
+  original length with `%B` instead of narrowing it to `unsigned int` for
+  `%u`.
+- Verified the relevant declarations and ACE logger formatter definitions;
+  `git diff --check` passed. No build or tests were run.
+- The repository-wide formatter audit remains open; this batch covers the
+  confirmed ACE core and TAO ZIOP sites found during the current scan.
+
+- Follow-up review of Proactor IPv6 diagnostics found server/client byte totals
+  still using `%d`; those values are `size_t`. Changed both byte-count fields
+  to `%B`, retaining `%d` for the integer operation counts.
+- Corrected three more ACE core diagnostics: POSIX Proactor's `size_t` AIO
+  limit now uses `%B`, Timeprobe's `u_long` count uses `%Q` with an
+  `ACE_UINT64` conversion, and the VxWorks message queue now formats its
+  `tail_` pointer with `%@` and labels it accurately.
+
+
+## 2026-11-19 ACE and TAO core Boolean-argument scan
+
+- Ran `clang-tidy` with `modernize-use-bool-literals` over the available ACE
+  core compile database (307 translation units) and TAO core compile database.
+  The ACE scan produced one warning in generated `Svc_Conf_y.cpp` skeleton
+  output; no hand-written ACE core diagnostics appeared.
+- Filtered the TAO database to the 202 source files present in this checkout;
+  the scan completed without diagnostics or parse errors. The other 38 entries
+  name generated source files absent from the checkout.
+- Recorded both directory tasks as `needs-work`: compile-database coverage is
+  useful evidence but does not cover files outside those databases. No build or
+  tests were run.
