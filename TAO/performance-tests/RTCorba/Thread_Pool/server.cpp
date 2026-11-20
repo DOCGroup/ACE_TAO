@@ -49,12 +49,10 @@ test_i::method (CORBA::ULong work,
                   work));
     }
 
-  for (; work != 0; work--)
-    {
-      ACE::is_prime (prime_number,
-                     2,
-                     prime_number / 2);
-    }
+  for (; work != 0; ++work)
+    ACE::is_prime (prime_number,
+                   2,
+                   prime_number / 2);
 }
 
 PortableServer::POA_ptr
