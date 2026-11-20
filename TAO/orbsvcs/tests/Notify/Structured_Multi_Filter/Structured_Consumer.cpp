@@ -95,8 +95,55 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     int status = client.init (argc, argv);
     if (status != 0)
     {
-      ACE_ERROR((LM_ERROR, "Error: Unable to init consumer.\n"));
-      return 1;
+      Consumer_Client client;
+      if (client.init (argc, argv) != 0)
+        {
+          ACE_ERROR ((LM_ERROR, ACE_TEXT ("Error: Unable to init consumer.\n")));
+          return 1;
+        }
+
+      Consumer_Options const& options = client.options ();
+      CosNotifyChannelAdmin::EventChannel_var ec =
+        client.create_event_channel ("Struct_Multi_Filter", true);
+
+      CosNotifyChannelAdmin::AdminID admin_id {};
+      CosNotifyChannelAdmin::ConsumerAdmin_var consumer_admin =
+        ec->new_for_consumers (options.consumer_filter == NS_FilterType::or_op
+                                 ? CosNotifyChannelAdmin::OR_OP
+                                 : CosNotifyChannelAdmin::AND_OP,
+                               admin_id);
+      ACE_ASSERT (!CORBA::is_nil (consumer_admin.in ()));
+
+      if (options.consumer_filter != NS_FilterType::none)
+        {
+          CosNotifyFilter::FilterFactory_var ffact = ec->default_filter_factory ();
+          CosNotifyFilter::Filter_var filter = ffact->create_filter (grammar);
+          if (CORBA::is_nil (filter.in ()))
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT (" (%P|%t) Consumer unable to initialize filter.\n")));
+              return 1;
+            }
+
+          CosNotifyFilter::ConstraintExpSeq constraint_list (1);
+          constraint_list.length (1);
+          constraint_list[0].event_types.length (0);
+          constraint_list[0].constraint_expr = CORBA::string_dup ("type != 1");
+          filter->add_constraints (constraint_list);
+          consumer_admin->add_filter (filter.in ());
+        }
+
+      CORBA::Object_var const object = client.orb ()->string_to_object (options.ior);
+      sig_var const sig = sig::_narrow (object.in ());
+      ACE_ASSERT (!CORBA::is_nil (sig.in ()));
+
+      create_consumer (consumer_admin.in (), ec.in (), client, options);
+      ACE_DEBUG ((LM_DEBUG, "\nConsumer waiting for events...\n"));
+      sig->go ();
+      client.ORB_run ();
+      ACE_DEBUG ((LM_DEBUG, "\nConsumer done.\n"));
+      sig->done ();
+      return 0;
     }
 
     CosNotifyChannelAdmin::EventChannel_var ec =

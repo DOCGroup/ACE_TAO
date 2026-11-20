@@ -205,14 +205,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CosNotifyChannelAdmin::EventChannel_var ec =
         client.create_event_channel ("MyEventChannel", 0);
 
-      if (use_deadline_ordering)
-      {
-        CosNotification::QoSProperties qos (1);
-        qos.length (1);
-        qos[0].name = CORBA::string_dup (CosNotification::OrderPolicy);
-        qos[0].value <<= static_cast<CORBA::Short> (CosNotification::DeadlineOrder);
-        ec->set_qos (qos);
-      }
+      if (status == 0)
+        {
+          CosNotifyChannelAdmin::EventChannel_var ec =
+            client.create_event_channel ("MyEventChannel", false);
 
       sig_impl.reset( new sig_i(client.orb()));
       sig_var sig = sig_impl->_this ();

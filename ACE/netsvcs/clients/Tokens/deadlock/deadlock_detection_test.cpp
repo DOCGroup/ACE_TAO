@@ -229,7 +229,7 @@ mutex_test ()
   two.first_ = global_mutex;
 
   // Tell the token manager to be verbose when reporting deadlock.
-  ACE_Token_Manager::instance ()->debug (1);
+  ACE_Token_Manager::instance ()->debug (true);
 
   if (thr_mgr.spawn (ACE_THR_FUNC (two_token_thread),
                                    (void *) &one, THR_BOUND) == -1)
@@ -287,7 +287,7 @@ rwlock_test ()
     }
 
   // Tell the token manager to be verbose when reporting deadlock.
-  ACE_Token_Manager::instance ()->debug (1);
+  ACE_Token_Manager::instance ()->debug (true);
 
   if (thr_mgr.spawn (ACE_THR_FUNC (two_token_thread),
                                    (void *) &reader1, THR_BOUND) == -1)

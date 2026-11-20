@@ -220,7 +220,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       add_admin_filter (admin.in (), ec.in ());
     }
 
-    ACE_ASSERT(! CORBA::is_nil (admin.in ()));
+      Supplier_Options const& options = client.options ();
+      CosNotifyChannelAdmin::EventChannel_var ec =
+        client.create_event_channel ("Struct_Multi_Filter", false);
+      ACE_ASSERT (!CORBA::is_nil (ec.in ()));
 
     create_supplier (admin.in(), ec.in(), client.root_poa());
 
