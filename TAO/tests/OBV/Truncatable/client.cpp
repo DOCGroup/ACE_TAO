@@ -18,7 +18,7 @@ int verbose = 0;
 { \
     if ((Condition)==0) \
     { \
-        fail++; \
+        ++fail; \
         if (!verbose) \
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) client - Failure at line %l\n"))); \
     } \

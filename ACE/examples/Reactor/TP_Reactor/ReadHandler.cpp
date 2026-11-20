@@ -20,7 +20,7 @@
   do { \
      if (mInvocationCounter > 0) \
        ACE_ERROR((LM_ERROR, ACE_TEXT("Multiple invocations detected.\n"))); \
-     mInvocationCounter++; } \
+     ++mInvocationCounter; } \
   while (0)
 
 /**
