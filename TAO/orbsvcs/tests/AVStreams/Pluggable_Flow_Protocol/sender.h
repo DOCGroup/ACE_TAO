@@ -67,6 +67,17 @@ private:
 
   /// The endpoint strategy used by the sender.
   SENDER_ENDPOINT_STRATEGY endpoint_strategy_;
+  AVStreams::MMDevice_var receiver_mmdevice_;
+  /// Borrowed from streamctrl_servant_, which owns the servant reference.
+  TAO_StreamCtrl *streamctrl_ {};
+  PortableServer::ServantBase_var streamctrl_servant_;
+  TAO_Naming_Client naming_client_;
+  Options options_;
+  Sender_File_Ptr input_file_ {nullptr, std::fclose};
+  ACE_Message_Block mb_ {BUFSIZ};
+  TAO_AV_Protocol_Object *protocol_object_ {};
+  size_t frame_count_ {};
+};
 
   /// The receiver MMDevice that the sender connects to.
   AVStreams::MMDevice_var receiver_mmdevice_;

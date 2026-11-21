@@ -39,8 +39,9 @@ class Foo_i : public virtual POA_Foo
     unsigned count_op4_;
     unsigned count_op5_;
 
-    ACE_TString     servant_name_;
-    FooServantList* mgr_;
+    ACE_TString const servant_name_;
+    /// Non-owning back-pointer; FooServantList owns this servant and outlives it.
+    FooServantList *const mgr_;
 };
 
 #endif

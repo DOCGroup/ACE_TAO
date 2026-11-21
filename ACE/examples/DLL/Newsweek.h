@@ -30,7 +30,14 @@
 class Newsweek : public Magazine
 {
 public:
-  // This is the abstract class method which describes the magazine.
+  Newsweek () = default;
+
+  Newsweek (Newsweek const &) = delete;
+  Newsweek (Newsweek &&) = delete;
+  Newsweek &operator= (Newsweek const &) = delete;
+  Newsweek &operator= (Newsweek &&) = delete;
+
+  /// This is the abstract class method which describes the magazine.
   void title () override;
 
   /// Overload new and delete so the object uses the memory allocator
