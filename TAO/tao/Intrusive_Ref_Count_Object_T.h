@@ -43,7 +43,16 @@ public:
   OBJ *get () const;
 
 private:
-  OBJ *obj_ {};
+  /// Prevent default constructor used.
+  TAO_Intrusive_Ref_Count_Object () = delete;
+
+  /// Prevent copying/assignment.
+  TAO_Intrusive_Ref_Count_Object (TAO_Intrusive_Ref_Count_Object const &) = delete;
+  TAO_Intrusive_Ref_Count_Object &operator= (TAO_Intrusive_Ref_Count_Object const &) = delete;
+  TAO_Intrusive_Ref_Count_Object (TAO_Intrusive_Ref_Count_Object &&) = delete;
+  TAO_Intrusive_Ref_Count_Object &operator= (TAO_Intrusive_Ref_Count_Object &&) = delete;
+
+  std::unique_ptr<OBJ> obj_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL
