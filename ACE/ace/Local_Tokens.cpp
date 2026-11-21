@@ -1189,8 +1189,7 @@ ACE_Token_Proxy::name () const
 #  pragma warning (disable:4355)  /* Use of 'this' in initializer list */
 #endif
 ACE_Token_Proxy::ACE_Token_Proxy ()
-: token_ (0),
-  waiter_ (this, nullptr)
+  : waiter_ (this, nullptr)
 {
   ACE_TRACE ("ACE_Token_Proxy::ACE_Token_Proxy");
 }
