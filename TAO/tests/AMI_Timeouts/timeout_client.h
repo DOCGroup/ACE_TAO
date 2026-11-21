@@ -29,8 +29,8 @@ private:
   /// Run in a separate thread.
   int svc () override;
 
-  // Wrapps complex invocations logic.
-  void send (CORBA::Boolean async,
+  /// Wrapps complex invocations logic.
+  void send (bool async,
              unsigned long local_timeout,
              unsigned long remote_sleep);
 
@@ -52,13 +52,13 @@ private:
   /// A CORBA object reference to the reply handler
   AMI_TimeoutObjHandler_var replyHandlerObject_;
 
-  // A pointer to the actual C++ reply handler implementation
-  TimeoutHandler_i *timeoutHandler_i_ {};
+  /// The actual C++ reply handler implementation
+  TimeoutHandler_i &timeoutHandler_i_;
 
   /// Remember the policy manager.
   CORBA::PolicyManager_var policy_manager_;
 
-  // Count test local exceptions
+  /// Count test local exceptions
   unsigned short local_reply_excep_counter_ {};
 
   CORBA::Boolean const INVOKE_SYNCH;

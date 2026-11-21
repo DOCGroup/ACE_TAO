@@ -30,8 +30,9 @@ public:
   long get_total_w   () { return this->total_w_; }
   long get_total_r   () { return this->total_r_; }
 
-  // This is called to pass the new connection's addresses.
-  void addresses (ACE_INET_Addr const & peer, ACE_INET_Addr const & local) override;
+  /// This is called to pass the new connection's addresses.
+  void addresses (const ACE_INET_Addr& peer,
+                  const ACE_INET_Addr& local) override;
 
   /// This is called after the new connection has been accepted.
   void open (ACE_HANDLE handle,
