@@ -583,7 +583,7 @@ private:
   /// Current number of entries in the table
   /// @note That this can be larger than total_size_ due to the
   /// bucket chaining).
-  size_t cur_size_;
+  size_t cur_size_ {};
 };
 
 /**
