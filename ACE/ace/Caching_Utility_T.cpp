@@ -250,11 +250,12 @@ ACE_Recyclable_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUT
 ////////////////////////////////////////////////////////////////////////////////
 
 template <class KEY, class VALUE, class CONTAINER, class ITERATOR, class ATTRIBUTES>
-ACE_Refcounted_Recyclable_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUTES>::ACE_Refcounted_Recyclable_Handler_Caching_Utility (ACE_Cleanup_Strategy<KEY, VALUE, CONTAINER> *cleanup_strategy,
-                                                                                                                                                   bool delete_cleanup_strategy)
-  : cleanup_strategy_ (cleanup_strategy),
-    delete_cleanup_strategy_ (delete_cleanup_strategy),
-    marked_as_closed_entries_ (0)
+ACE_Refcounted_Recyclable_Handler_Caching_Utility<
+  KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUTES>::
+ACE_Refcounted_Recyclable_Handler_Caching_Utility (
+  ACE_Cleanup_Strategy<KEY, VALUE, CONTAINER> *cleanup_strategy,
+  bool delete_cleanup_strategy)
+  : cleanup_strategy_ (cleanup_strategy)
 {
   if (cleanup_strategy == nullptr)
     {
