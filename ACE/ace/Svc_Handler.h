@@ -247,7 +247,7 @@ protected:
 
   /// Asynchronous Completion Token (ACT) to be used to when talking to
   /// the recycler.
-  void const *recycling_act_ {};
+  const void *recycling_act_ {};
 };
 
 /**
