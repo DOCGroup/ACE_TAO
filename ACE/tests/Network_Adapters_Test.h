@@ -216,7 +216,7 @@ public:
   int handle_close (ACE_HANDLE handle,
                     ACE_Reactor_Mask close_mask) override;
 
-  // dispatches a new echo-checks series
+  /// dispatches a new echo-checks series
   int handle_timeout (ACE_Time_Value const & current_time,
                       void const * act = nullptr) override;
 
