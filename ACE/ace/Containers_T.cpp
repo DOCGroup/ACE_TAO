@@ -350,8 +350,8 @@ ACE_Unbounded_Stack<T>::remove (T const &item)
 ACE_ALLOC_HOOK_DEFINE_Tc(ACE_Double_Linked_List_Iterator_Base)
 
 template <class T>
-ACE_Double_Linked_List_Iterator_Base<T>::ACE_Double_Linked_List_Iterator_Base (ACE_Double_Linked_List<T> const &dll)
-  : current_ (0), dllist_ (std::addressof (dll))
+ACE_Double_Linked_List_Iterator_Base<T>::ACE_Double_Linked_List_Iterator_Base (const ACE_Double_Linked_List<T> &dll)
+  : dllist_ (std::addressof (dll))
 {
   // Do nothing
 }
