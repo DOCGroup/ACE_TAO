@@ -64,8 +64,14 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 private:
-  ACE_TCHAR const *name_ {};
+  const ACE_TCHAR *name_;
   ACE_Parse_Node *next_ {};
+
+private:
+  ACE_Parse_Node (ACE_Parse_Node const &) = delete;
+  ACE_Parse_Node (ACE_Parse_Node &&) = delete;
+  ACE_Parse_Node &operator= (ACE_Parse_Node const &) = delete;
+  ACE_Parse_Node &operator= (ACE_Parse_Node &&) = delete;
 };
 
 /**
