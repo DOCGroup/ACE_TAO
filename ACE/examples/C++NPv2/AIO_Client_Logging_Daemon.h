@@ -28,7 +28,7 @@ public:
   AIO_Input_Handler &operator= (AIO_Input_Handler const &) = delete;
   AIO_Input_Handler &operator= (AIO_Input_Handler &&) = delete;
 
-  // Called by ACE_Asynch_Acceptor when a client connects.
+  /// Called by ACE_Asynch_Acceptor when a client connects.
   void open (ACE_HANDLE new_handle,
              ACE_Message_Block &message_block) override;
 
@@ -97,7 +97,13 @@ public:
   AIO_CLD_Connector ()
     : retry_delay_ (INITIAL_RETRY_DELAY), ssl_ctx_ (nullptr), ssl_ (nullptr)
   { open (); }
-  // Destructor frees the SSL resources.
+
+  AIO_CLD_Connector (const AIO_CLD_Connector &) = delete;
+  AIO_CLD_Connector (AIO_CLD_Connector &&) = delete;
+  AIO_CLD_Connector &operator= (const AIO_CLD_Connector &) = delete;
+  AIO_CLD_Connector &operator= (AIO_CLD_Connector &&) = delete;
+
+  /// Destructor frees the SSL resources.
   ~AIO_CLD_Connector () override {
     SSL_free (ssl_);
     SSL_CTX_free (ssl_ctx_);
@@ -108,8 +114,8 @@ public:
   AIO_CLD_Connector &operator= (AIO_CLD_Connector const &) = delete;
   AIO_CLD_Connector &operator= (AIO_CLD_Connector &&) = delete;
 
-  // Hook method to detect failure and validate peer before
-  // opening handler.
+  /// Hook method to detect failure and validate peer before
+  /// opening handler.
   int validate_connection
     (ACE_Asynch_Connect::Result const & result,
      ACE_INET_Addr const &remote, ACE_INET_Addr const & local) override;
@@ -118,11 +124,10 @@ public:
   int reconnect () { return connect (remote_addr_); }
 
 protected:
-  // Hook method called on timer expiration - retry connect
-  void handle_time_out
-    (ACE_Time_Value const&, void const *) override;
+  /// Hook method called on timer expiration - retry connect
+  void handle_time_out (const ACE_Time_Value&, const void *) override;
 
-  // Template method to create a new handler
+  /// Template method to create a new handler
   AIO_Output_Handler *make_handler () override
     { return OUTPUT_HANDLER::instance (); }
 
