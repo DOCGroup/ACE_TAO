@@ -174,7 +174,7 @@ public:
    * it when we go away (only the actor that initialized the memory
    * can destroy it).
    */
-  ACE_TCHAR const *lockname_ {};
+  const ACE_TCHAR *lockname_ {};
 #endif /* ACE_MUTEX_USE_PROCESS_LOCK */
 
   /// Mutex type supported by the OS.
