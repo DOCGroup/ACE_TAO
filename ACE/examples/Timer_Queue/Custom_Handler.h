@@ -32,20 +32,18 @@ class Custom_Handler
         Custom_Handler &operator= (Custom_Handler const &) = delete;
         Custom_Handler &operator= (Custom_Handler &&) = delete;
 
-        // Set the custom handler's id
-        void set_id (int id);
-
-        // Call back hook.
-        virtual int on_timeout (ACE_Time_Value const &current_time, void const *arg);
+        /// Call back hook.
+        virtual int on_timeout (ACE_Time_Value const &current_time,
+                                void const *arg);
 
     private:
-        // Store the expected time of expiration, it is used to print a nice
-        // message saying how much delay was at the actual expiration time.
+        /// Store the expected time of expiration, it is used to print a nice
+        /// message saying how much delay was at the actual expiration time.
         ACE_Time_Value expires_ {};
 
-        // Store an "id" for the Handler, which is only use to print better
-        // messages.
-        int id_;
+        /// Store an "id" for the Handler, which is only use to print better
+        /// messages.
+        std::shared_ptr<std::atomic<long>> id_;
 };
 
 /// CWorkItemAndParamTupleUpcall
@@ -69,8 +67,10 @@ class ACE_Svc_Export Custom_Handler_Upcall
         Custom_Handler_Upcall &operator= (Custom_Handler_Upcall const &) = delete;
         Custom_Handler_Upcall &operator= (Custom_Handler_Upcall &&) = delete;
 
-        // This method is called when a timer is registered.
-        int registration (TTimerQueue &timer_queue, Custom_Handler *handler, void const *arg);
+        /// This method is called when a timer is registered.
+        int registration (TTimerQueue &timer_queue,
+                          Custom_Handler *handler,
+                          void const *arg);
 
         /// This method is called before the timer expires.
         int preinvoke (TTimerQueue &timer_queue,
@@ -109,7 +109,9 @@ class ACE_Svc_Export Custom_Handler_Upcall
 
         /// This method is called when the timer queue is destroyed and
         /// the timer is still contained in it
-        int deletion (TTimerQueue &timer_queue, Custom_Handler *handler, void const *arg);
+        int deletion (TTimerQueue &timer_queue,
+                     Custom_Handler *handler,
+                     void const *arg);
 };
 
 #endif
