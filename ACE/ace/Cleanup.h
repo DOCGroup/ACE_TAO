@@ -93,7 +93,7 @@ private:
   void *param_ {};
 
   /// Name of the cleanup object
-  char const *name_ {};
+  const char *name_ {};
 };
 
 using ACE_Cleanup_Info_Node_List = ACE_Intrusive_List<ACE_Cleanup_Info_Node>;
