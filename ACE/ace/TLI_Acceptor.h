@@ -88,7 +88,7 @@ public:
 
 private:
   /// Network "device" we are using.
-  char const *device_ {};
+  const char *device_ {};
 
   /// Number of connections to queue.
   int backlog_ {};
