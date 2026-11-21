@@ -38,8 +38,8 @@ public:
 private:
   ThreeTier_var target_;
 
-  // Number of messages to send (make this configurable)
-  unsigned long counter_;
+  /// Number of messages to send (make this configurable)
+  unsigned long const counter_ {5};
 };
 
 #endif /* SOURCE_I_H */

@@ -29,8 +29,8 @@ private:
 
   CORBA::ORB_var corb_;
 
-  // Boolean to indicate whether the invocation should work or not.
-  CORBA::Boolean result_;
+  /// Boolean to indicate whether the invocation should work or not.
+  bool const result_;
 };
 
 #include /**/ "ace/post.h"
