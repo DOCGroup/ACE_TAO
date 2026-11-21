@@ -28,7 +28,7 @@ public:
 
 private:
   /// These methods used to be functions in catior.cpp
-  CORBA::Boolean catiiop (char* string);
+  CORBA::Boolean catiiop (char const *string);
 
   CORBA::Boolean catior (char const* str);
 
