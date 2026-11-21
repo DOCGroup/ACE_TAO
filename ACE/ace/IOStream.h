@@ -199,7 +199,7 @@ protected:
   void reset_base ();
 
 protected:
-  // = Two pointer sets for manipulating the read/write areas.
+  /// Saved pointers used to manipulate the read/write areas.
   char *eback_saved_ {};
   char *gptr_saved_;
   char *egptr_saved_;
