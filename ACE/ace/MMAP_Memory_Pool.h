@@ -261,7 +261,7 @@ protected:
   int use_fixed_addr_ {ACE_MMAP_Memory_Pool_Options::FIRSTCALL_FIXED};
 
   /// Flags passed into ACE_OS::mmap().
-  int flags_;
+  int flags_ {MAP_SHARED};
 
   /// Should we write a byte to each page to forceably allocate memory
   /// for this backing store?
@@ -284,10 +284,10 @@ protected:
   LPSECURITY_ATTRIBUTES sa_ {};
 
   /// Protection mode for mmaped file.
-  mode_t file_mode_;
+  mode_t file_mode_ {ACE_DEFAULT_FILE_PERMS};
 
   /// Should we install a signal handler
-  bool install_signal_handler_;
+  bool install_signal_handler_ {true};
 };
 
 /**
