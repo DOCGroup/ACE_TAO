@@ -641,6 +641,7 @@ protected:
 
   /// Pointer to previous message in the list.
   ACE_Message_Block *prev_ {};
+  /// @}
 
   /// Misc flags (e.g., DONT_DELETE and USER_FLAGS).
   ACE_Message_Block::Message_Flags flags_ {};
@@ -652,11 +653,6 @@ protected:
   /// The allocator used to destroy ourselves when release is called
   /// and create new message blocks on duplicate.
   ACE_Allocator *message_block_allocator_ {};
-
-private:
-  // = Disallow these operations for now (use <clone> instead).
-  ACE_Message_Block &operator= (const ACE_Message_Block &);
-  ACE_Message_Block (const ACE_Message_Block &);
 };
 
 /**
