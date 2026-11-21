@@ -28,11 +28,14 @@
 #include "asnmp/ASNMP_Export.h"
 #include "ace/os_include/os_stddef.h"
 
+//----[ macros ]-------------------------------------------------------
+
+//======================================================================
 /// SMI value structure conforming with the SMI RFC.
 ///
 /// SMI value portion of a VarBind.
 typedef struct {
-          /// Insert the SNMP_SYNTAX value for the type.
+          /// Insert SNMP_SYNTAX_<type>.
           SmiUINT32 syntax;
         union   {
           /// SNMP_SYNTAX_INT and SNMP_SYNTAX_INT32.
