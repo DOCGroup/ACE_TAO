@@ -488,6 +488,7 @@ protected:
   /// true if {Acceptor} created the scheduling strategy and thus should
   /// delete it, else false.
   bool delete_scheduling_strategy_ {};
+  /// @}
 
   // = Service information objects.
 
