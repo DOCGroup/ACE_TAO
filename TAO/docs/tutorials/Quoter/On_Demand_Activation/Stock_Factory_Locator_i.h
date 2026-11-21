@@ -14,14 +14,14 @@ class Quoter_Stock_Factory_Locator_i : public PortableServer::ServantLocator
   Quoter_Stock_Factory_Locator_i &operator= (Quoter_Stock_Factory_Locator_i const &) = delete;
   Quoter_Stock_Factory_Locator_i &operator= (Quoter_Stock_Factory_Locator_i &&) = delete;
 
-  // Preinvoke function
+  /// Preinvoke function
   PortableServer::Servant preinvoke (PortableServer::ObjectId const &oid,
                                      PortableServer::POA_ptr poa,
                                      char const *operation,
                                      void *&cookie) override;
 
-  // Postinvoke function
-  void postinvoke (const PortableServer::ObjectId & oid,
+  /// Postinvoke function
+  void postinvoke (PortableServer::ObjectId const &oid,
                    PortableServer::POA_ptr poa,
                    const char * operation,
                    void *cookie,

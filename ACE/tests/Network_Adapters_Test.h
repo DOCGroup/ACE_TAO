@@ -145,10 +145,8 @@ private:
   int connect_to_remote_;
 };
 
-/*
- * Class Stop_Handler - the most important class of the process.
- * Knows how to stop all this business.
- */
+/// Class Stop_Handler - the most important class of the process.
+/// Knows how to stop all this business.
 class Stop_Handler : public ACE_Event_Handler
 {
 public:
@@ -165,15 +163,16 @@ public:
   /// Initialization. Registers this for SIGINT, SIGTERM and SIGQUIT.
   virtual int open ();
 
-  // De-registers this from the reactor and stops reactors event_loop.
+  /// De-registers this from the reactor and stops reactors event_loop.
   int handle_close (ACE_HANDLE handle,
                     ACE_Reactor_Mask close_mask) override;
 
-  // Called by reactor from the notification queue.
+  /// Called by reactor from the notification queue.
   int handle_input (ACE_HANDLE) override;
 
-  // Dispatches handle_input () notification.
-  int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override;
+  /// Dispatches handle_input () notification.
+  int handle_signal (int signum, siginfo_t * = nullptr,
+                     ucontext_t * = nullptr) override;
 
   int handle_timeout (ACE_Time_Value const & current_time,
                       void const * act = nullptr) override;
