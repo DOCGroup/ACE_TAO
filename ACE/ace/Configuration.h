@@ -638,10 +638,12 @@ public:
   /// Frees the hash table and all its values
   void free (ACE_Allocator *alloc);
 
-  // = Data Members.
+  /// @name Section maps
+  /// @{
   VALUE_MAP* value_hash_map_ {};
 
   SUBSECTION_MAP* section_hash_map_ {};
+  /// @}
 };
 
 using SECTION_MAP = ACE_Hash_Map_With_Allocator<ACE_Configuration_ExtId, ACE_Configuration_Section_IntId>;
@@ -669,10 +671,10 @@ public:
   ACE_TCHAR* path_;
 
   /// The value iterator
-  VALUE_HASH::ITERATOR* value_iter_;
+  std::unique_ptr<VALUE_HASH::ITERATOR> value_iter_ {};
 
   /// The sub section iterator
-  SUBSECTION_HASH::ITERATOR* section_iter_;
+  std::unique_ptr<SUBSECTION_HASH::ITERATOR> section_iter_ {};
 
   ACE_ALLOC_HOOK_DECLARE;
 
@@ -808,7 +810,7 @@ private:
   ACE_Configuration_Heap (ACE_Configuration_Heap const & rhs);
   ACE_Configuration_Heap& operator= (ACE_Configuration_Heap const & rhs);
 
-  ACE_Allocator *allocator_;
+  std::unique_ptr<ACE_Allocator> allocator_ {};
   SECTION_MAP *index_ {};
   size_t default_map_size_ {};
 };
