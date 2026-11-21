@@ -59,7 +59,7 @@ protected:
   // content - this is mostly a stress test for multithreaded reactor.
   size_t echo_cnt_ {};
   size_t iter_ {};
-  unsigned long timer_;
+  long timer_ {-1};
 };
 
 char const *ClientSvcHandler::send_str =
