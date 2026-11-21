@@ -1,3 +1,4 @@
+// -*- C++ -*-
 /// This file defines the Options class for SSL-client. IBM C++ compiler'd
 /// template auto-instantiator needs this in a separate file.
 
@@ -22,13 +23,13 @@ public:
 
   /// Return the amount of time to sleep in order to implement the
   /// proper transmission rates.
-  ACE_Time_Value const &sleep_time () const;
+  const ACE_Time_Value &sleep_time () const;
 
   /// Port of the server.
   u_short port () const;
 
   /// Host of the server.
-  ACE_TCHAR const *host () const;
+  const ACE_TCHAR *host () const;
 
   /// Number of threads.
   size_t threads () const;
