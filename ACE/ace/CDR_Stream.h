@@ -611,7 +611,7 @@ private:
    * to write on it, even if it is past the start and end of the
    * buffer.
    */
-  bool current_is_writable_;
+  bool current_is_writable_ {true};
 
   /**
    * If not zero swap bytes at writing so the created CDR stream byte
@@ -626,7 +626,7 @@ private:
   bool do_byte_swap_;
 
   /// Set to false when an error ocurrs.
-  bool good_bit_;
+  bool good_bit_ {true};
 
   /// Break-even point for copying.
   size_t const memcpy_tradeoff_;
