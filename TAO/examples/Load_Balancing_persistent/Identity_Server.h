@@ -21,10 +21,10 @@
 /**
  * @class Identity_Server
  *
- * Contacts the @c Object_Group_Factory in the Load Balancing Server
- * to create two @c Object_Groups, one round robin and one random.
- * Then, creates a number of @c Identity objects and registers them with
- * the created @c Object_Groups in a manner specified by the
+ * Contacts the <Object_Group_Factory> in the Load Balancing Server
+ * to create two <Object_Group>s, one round robin and one random.
+ * Then, creates a number of <Identity> objects and registers them with
+ * the created <Object_Group>s in a manner specified by the
  * commandline arguments.
  */
 class Identity_Server

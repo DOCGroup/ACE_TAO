@@ -21,8 +21,8 @@
 /**
  * @class Identity_Client
  *
- * Contacts the @c Object_Group_Factory in th Load Balancing Server
- * to obtain a reference to the type of the @c Object_Group
+ * Contacts the <Object_Group_Factory> in th Load Balancing Server
+ * to obtain a reference to the type of the <Object_Group>
  * specified on the command line.  Then, queries the
  * @c Object_Group for its id and members, and prints that
  * information.  Finally, performs @c number_of_invocations_
