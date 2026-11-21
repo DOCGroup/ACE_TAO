@@ -46,11 +46,9 @@
 /// @{
 #define sNMP_SYNTAX_SEQUENCE  (aSN_CONTEXT | aSN_CONSTRUCTOR | 0x10)
 
-//-------------------------------------------------------------------------
-// These values are used in the "syntax" member
-// of the smiVALUE structure which follows.
-// Note: UInt32 is indistinguishable from Gauge32 per SNMPv2 Draft Standard
-//       NsapAddr is obsoleted as unique SMI type per SNMPv2 Draft Standard
+/// These values are used in the syntax member of the following smiVALUE
+/// structure. UInt32 is indistinguishable from Gauge32 per SNMPv2; NsapAddr
+/// is obsolete as a unique SMI type.
 #define sNMP_SYNTAX_INT         (aSN_UNIVERSAL | aSN_PRIMITIVE | 0x02)
 #define sNMP_SYNTAX_BITS        (aSN_UNIVERSAL | aSN_PRIMITIVE | 0x03)
 #define sNMP_SYNTAX_OCTETS      (aSN_UNIVERSAL | aSN_PRIMITIVE | 0x04)
@@ -74,7 +72,8 @@
 #define sNMP_SYNTAX_ENDOFMIBVIEW    (aSN_CONTEXT | aSN_PRIMITIVE | 0x02)
 /// @}
 
-//--------------[ different types of PDU's ]-------------------------------
+/// @name PDU types.
+/// @{
 #define sNMP_PDU_GET            (aSN_CONTEXT | aSN_CONSTRUCTOR | 0x0)
 #define sNMP_PDU_GETNEXT        (aSN_CONTEXT | aSN_CONSTRUCTOR | 0x1)
 #define sNMP_PDU_RESPONSE       (aSN_CONTEXT | aSN_CONSTRUCTOR | 0x2)
@@ -85,8 +84,9 @@
 #define sNMP_PDU_TRAP       (aSN_CONTEXT | aSN_CONSTRUCTOR | 0x7)
 /// @}
 
-//------[ smi typedefs ]---------------------------------------------------
-// SNMP-related types from RFC1442 (SMI)
+/// @name SMI types.
+/// @{
+/// SNMP-related types from RFC 1442 (SMI).
 
 typedef unsigned char    SmiBYTE,        *SmiLPBYTE;
 
