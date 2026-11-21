@@ -86,9 +86,9 @@ private:
 class ACE_Export ACE_Dumpable_Ptr
 {
 public:
-  ACE_Dumpable_Ptr (ACE_Dumpable const *dumper = nullptr);
-  ACE_Dumpable const *operator->() const;
-  void operator= (ACE_Dumpable const *dumper) const;
+  explicit ACE_Dumpable_Ptr (const ACE_Dumpable *dumper = nullptr);
+  const ACE_Dumpable *operator->() const;
+  void operator= (const ACE_Dumpable *dumper) const;
 
 private:
   /// "Real" pointer to the underlying abstract base class

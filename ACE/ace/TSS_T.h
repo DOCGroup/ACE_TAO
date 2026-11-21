@@ -82,7 +82,7 @@ public:
    *                 threads use the ts_object (TYPE *) method to set
    *                 a specific value.
    */
-  ACE_TSS (TYPE *ts_obj = nullptr);
+  explicit ACE_TSS (TYPE *ts_obj = nullptr);
 
   ACE_TSS (ACE_TSS const &) = delete;
   ACE_TSS (ACE_TSS &&) = delete;
