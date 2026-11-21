@@ -52,8 +52,7 @@ template <class ALLOCATOR>
 class ACE_Name_Space_Map : public MAP_MANAGER
 {
 public:
-  ACE_Name_Space_Map () = delete;
-  ACE_Name_Space_Map (ALLOCATOR *alloc);
+  explicit ACE_Name_Space_Map (ALLOCATOR *alloc);
 
   // = The following methods are Proxies to the underlying methods
   // provided by ACE_Hash_Map_Manager.  When they are called, they

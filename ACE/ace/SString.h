@@ -53,7 +53,7 @@ class ACE_Export ACE_NS_WString : public ACE_WString
 public:
   using ACE_WString::size_type;
 
-  ACE_NS_WString (ACE_Allocator *alloc = nullptr);
+  explicit ACE_NS_WString (ACE_Allocator *alloc = nullptr);
 
   /// Constructor that copies @a s into dynamically allocated memory.
   ACE_NS_WString (char const *s,
@@ -130,7 +130,7 @@ public:
   /// No position constant
   static const size_type npos;
 
-  ACE_SString (ACE_Allocator *alloc = nullptr);
+  explicit ACE_SString (ACE_Allocator *alloc = nullptr);
 
   /// Constructor that copies @a s into dynamically allocated memory.
   ACE_SString (char const *s, ACE_Allocator *alloc = nullptr);
