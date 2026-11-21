@@ -48,8 +48,7 @@ protected:
 class HTML_Body_Iterator : public URL_Iterator
 {
 public:
-  /// Constructor.
-  HTML_Body_Iterator (URL &url);
+  explicit HTML_Body_Iterator (URL &url);
 
   /**
    * Pass back the next @a url that hasn't been seen in the
@@ -71,8 +70,7 @@ private:
 class HTTP_Header_Iterator : public URL_Iterator
 {
 public:
-  /// Constructor.
-  HTTP_Header_Iterator (URL &url);
+  explicit HTTP_Header_Iterator (URL &url);
 
   /**
    * Pass back the next @a line that hasn't been seen in the
@@ -100,8 +98,7 @@ private:
 class URL_Download_Iterator : public URL_Iterator
 {
 public:
-  /// Constructor.
-  URL_Download_Iterator (URL &url);
+  explicit URL_Download_Iterator (URL &url);
 
   /**
    * Pass back the next @a buffer data from the stream, where
