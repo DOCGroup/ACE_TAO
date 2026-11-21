@@ -176,8 +176,8 @@ MibIter::MibIter(Snmp* snmp, Pdu& pdu, UdpTarget *target):
     valid_ = 1;
 }
 
-// return vb of next oid in agent tree, return 1 else return 0, reason set
-int MibIter::next(Vb& vb, char *& reason)
+/// Return 1 for the next OID, 0 on an SNMP error, or -1 for an invalid iterator.
+int MibIter::next (Vb &vb, char const *&reason)
 {
   int rc {};
 
