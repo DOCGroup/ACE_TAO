@@ -39,14 +39,14 @@ protected:
   ~TP_Logging_Handler () override {} // No-op destructor.
 
   /// Number of pointers to this class instance that currently
-  /// reside in the @c TP_LOGGING_TASK singleton's message queue.
+  /// reside in the <TP_LOGGING_TASK> singleton's message queue.
   int queued_count_;
 
-  // Indicates whether <Logging_Event_Handler::handle_close()>
-  // must be called to cleanup and delete this object.
-  int deferred_close_;
+  /// Indicates whether <Logging_Event_Handler::handle_close()>
+  /// must be called to cleanup and delete this object.
+  bool deferred_close_;
 
-  /// Serialize access to @c queued_count_ and @c deferred_close_.
+  /// Serialize access to <queued_count_> and <deferred_close_>.
   ACE_SYNCH_MUTEX lock_;
 
 public:
@@ -59,11 +59,11 @@ public:
   TP_Logging_Handler &operator= (TP_Logging_Handler const &) = delete;
   TP_Logging_Handler &operator= (TP_Logging_Handler &&) = delete;
 
-  // Called when input events occur, e.g., connection or data.
+  /// Called when input events occur, e.g., connection or data.
   int handle_input (ACE_HANDLE) override;
 
-  // Called when this object is destroyed, e.g., when it's
-  // removed from a reactor.
+  /// Called when this object is destroyed, e.g., when it's
+  /// removed from a reactor.
   int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
 };
 
