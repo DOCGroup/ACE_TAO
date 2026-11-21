@@ -61,8 +61,9 @@ public:
   /// An ACE_Intrusive_Auto_Ptr_Rep is created if necessary.
   ACE_Intrusive_Auto_Ptr (ACE_Intrusive_Auto_Ptr<X> const &r);
 
-  // Derived class copy ctor
-  template<class U> ACE_Intrusive_Auto_Ptr(ACE_Intrusive_Auto_Ptr<U> const & rhs);
+  /// Derived class copy ctor
+  template<class U>
+  ACE_Intrusive_Auto_Ptr (ACE_Intrusive_Auto_Ptr<U> const &rhs);
 
   /// Destructor. Releases the reference to the underlying representation.
   /// If the release of that reference causes its reference count to reach 0,
