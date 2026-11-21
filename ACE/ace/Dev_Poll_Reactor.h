@@ -344,9 +344,9 @@ class ACE_Export ACE_Dev_Poll_Reactor : public ACE_Reactor_Impl
      * underlying handler array.
      */
     /// @{
-
-    /// Return true and set errno if @a handle is outside the legal range
-    /// (zero through @c max_size_ minus one).
+    /// Check the @a handle to make sure it's a valid @c ACE_HANDLE that
+    /// within the range of legal handles (i.e., greater than or equal to
+    /// zero and less than @c max_size_).
     bool invalid_handle (ACE_HANDLE handle) const;
 
     /// Check the handle to make sure it's a valid @c ACE_HANDLE that is
