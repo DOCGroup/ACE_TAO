@@ -26,11 +26,9 @@
   derivatives based upon this software code base.
 ============================================================================*/
 
-//-------[ Positive ASNMP Error Return Codes ]------------------------------
-// These values are error status values from RFC 1905
-//
-// The values can be returned via Pdu::get_error_status()
-//
+/// @name Positive ASNMP error return codes.
+/// @{
+/// RFC 1905 error status values returned by Pdu::get_error_status().
 #define SNMP_ERROR_SUCCESS           0   // Success Status
 #define SNMP_ERROR_TOO_BIG           1   // Pdu encoding too big
 #define SNMP_ERROR_NO_SUCH_NAME      2   // No such VB name, see error index
@@ -52,9 +50,11 @@
 #define SNMP_ERROR_INCONSIS_NAME    18   // Inconsistent naming used
 /// @}
 
-//-------[ Negative ASNMP Result/Error Return Codes ]-------------------
+/// @name Negative ASNMP result and error return codes.
+/// @{
 
-// General
+/// @name General errors.
+/// @{
 #define SNMP_CLASS_SUCCESS                 0  // success
 #define SNMP_CLASS_ERROR                  -1  // general error
 #define SNMP_CLASS_RESOURCE_UNAVAIL       -2  // e.g., malloc failed
@@ -95,6 +95,7 @@
 /// @{
 #define SNMP_CLASS_SHUTDOWN               -23 // used for back door shutdown
 #define SNMP_INVALID_ARGS                 -24 // invalid args passed
+/// @}
 /// @}
 
 #ifdef INCLUDE_SNMP_ERR_STRINGS_
