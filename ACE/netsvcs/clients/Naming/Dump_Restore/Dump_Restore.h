@@ -18,8 +18,12 @@ public:
     };
   /// Initializes name options and the naming context.
   Dump_Restore (int argc, ACE_TCHAR *argv[]);
-  // Initialize name options and naming context
+
   ~Dump_Restore ();
+
+  /// Handles user-entered commands.
+  int handle_input (ACE_HANDLE handle) override;
+
   Dump_Restore (Dump_Restore const &) = delete;
   Dump_Restore (Dump_Restore &&) = delete;
   Dump_Restore &operator= (Dump_Restore const &) = delete;
@@ -31,8 +35,8 @@ public:
   void dump ();
 
 private:
-  ACE_TCHAR hostname_[MAXHOSTNAMELEN + 1];
-  // Cache the hostname and port number for remote case
+  /// Cached hostname for the remote naming context.
+  std::basic_string<ACE_TCHAR> hostname_;
 
   /// Displays the user menu.
   void display_menu ();
@@ -67,18 +71,18 @@ private:
   char filename_[MAXPATHLEN + 1];
   char dump_filename_[MAXPATHLEN + 1];
 
+  /// Port on which the server listens.
   u_short port_ {};
-  // port server is listening on
 
-  ACE_Naming_Context *ns_context_;
-  // Current naming context
+  /// Current naming context.
+  std::unique_ptr<ACE_Naming_Context> ns_context_;
 
-  ACE_Naming_Context::Context_Scope_Type ns_scope_;
-  // Defines the scope of the naming context
+  /// Scope of the naming context.
+  ACE_Naming_Context::Context_Scope_Type ns_scope_ {ACE_Naming_Context::PROC_LOCAL};
 
-  FILE *infile_;
-  // input file
+  /// Input file.
+  std::unique_ptr<FILE, int (*) (FILE *)> infile_ {nullptr, ACE_OS::fclose};
 
+  /// Borrowed from ns_context_.
   ACE_Name_Options *name_options_ {};
-  // Name Options associated with the Naming Context
 };
