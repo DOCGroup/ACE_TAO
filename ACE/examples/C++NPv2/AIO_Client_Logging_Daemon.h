@@ -41,9 +41,8 @@ protected:
   /// Asynchronous read factory.
   ACE_Asynch_Read_Stream reader_;
 
-  // Handle input from logging clients.
-  void handle_read_stream
-    (ACE_Asynch_Read_Stream::Result const &result) override;
+  /// Handle input from logging clients.
+  void handle_read_stream (const ACE_Asynch_Read_Stream::Result &result) override;
 };
 
 class AIO_Output_Handler
@@ -57,15 +56,15 @@ public:
   AIO_Output_Handler &operator= (AIO_Output_Handler const &) = delete;
   AIO_Output_Handler &operator= (AIO_Output_Handler &&) = delete;
 
-  // Entry point into the <AIO_Output_Handler>.
+  /// Entry point into the <AIO_Output_Handler>.
   int put (ACE_Message_Block *, ACE_Time_Value * = nullptr) override;
 
-  // Hook method called when server connection is established.
+  /// Hook method called when server connection is established.
   void open (ACE_HANDLE new_handle,
              ACE_Message_Block &message_block) override;
 
-  // A trivial implementation that is needed to suppress compile
-  // warnings/errors.
+  /// A trivial implementation that is needed to suppress compile
+  /// warnings/errors.
   int open (void *args) override
   {
     return ACE_Task<ACE_NULL_SYNCH>::open (args);
@@ -78,16 +77,14 @@ protected:
   ACE_Asynch_Write_Stream writer_;
   int can_write_;    // Safe to begin send a log record?
 
-  // Initiate the send of a log record
+  /// Initiate the send of a log record
   void start_write (ACE_Message_Block *mblk = nullptr);
 
-  // Handle disconnects from the logging server.
-  void handle_read_stream
-    (ACE_Asynch_Read_Stream::Result const &result) override;
+  /// Handle disconnects from the logging server.
+  void handle_read_stream (const ACE_Asynch_Read_Stream::Result &result) override;
 
-  // Handle completed write to logging server.
-  void handle_write_stream
-    (ACE_Asynch_Write_Stream::Result const &result) override;
+  /// Handle completed write to logging server.
+  void handle_write_stream (const ACE_Asynch_Write_Stream::Result &result) override;
 };
 
 using OUTPUT_HANDLER = ACE_Unmanaged_Singleton<AIO_Output_Handler, ACE_Null_Mutex>;

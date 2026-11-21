@@ -18,7 +18,7 @@ private:
   ACE_Time_Value time_of_last_log_record_;
 
   /// Maximum time to wait for a client log record.
-  ACE_Time_Value const max_client_timeout_;
+  const ACE_Time_Value max_client_timeout_;
 
 public:
   using PARENT = Logging_Event_Handler;
@@ -38,16 +38,16 @@ public:
 
   int open () override; // Activate the event handler.
 
-  // Called by a reactor when logging events arrive.
+  /// Called by a reactor when logging events arrive.
   int handle_input (ACE_HANDLE) override;
 
-  // Called when a timeout expires to check if the client has
-  // been idle for an excessive amount of time.
-  int handle_timeout (ACE_Time_Value const &tv,
-                      void const *act) override;
+  /// Called when a timeout expires to check if the client has
+  /// been idle for an excessive amount of time.
+  int handle_timeout (const ACE_Time_Value &tv,
+                      const void *act) override;
 
-  // Called when this object is destroyed, e.g., when it's
-  // removed from a reactor.
+  /// Called when this object is destroyed, e.g., when it's
+  /// removed from a reactor.
   int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
                     ACE_Reactor_Mask = 0) override;
 };
