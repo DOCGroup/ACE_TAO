@@ -35,7 +35,7 @@ public:
   using subscript_type = element_type;
   using const_subscript_type = const_value_type;
 
-  // @copydoc TAO::details::generic_sequence::generic_sequence()
+  /// @copydoc TAO::details::generic_sequence::generic_sequence()
   inline unbounded_basic_string_sequence()
     : impl_()
   {}

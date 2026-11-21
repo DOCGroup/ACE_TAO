@@ -92,7 +92,7 @@ public:
   /// The length is *NOT* stored into the CDR stream.
   /// @name Array write operations
   /// @{
-  ACE_CDR::Boolean write_boolean_array (ACE_CDR::Boolean const *x,
+  ACE_CDR::Boolean write_boolean_array (const ACE_CDR::Boolean *x,
                                         ACE_CDR::ULong length);
   ACE_CDR::Boolean write_char_array (ACE_CDR::Char const *x,
                                      ACE_CDR::ULong length);

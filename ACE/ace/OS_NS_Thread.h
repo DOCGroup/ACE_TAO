@@ -1289,7 +1289,8 @@ namespace ACE_OS {
   extern ACE_Export
   int lwp_setparams (ACE_Sched_Params const &);
 
-  //@{ @name A set of wrappers for mutex locks.
+  /// @name A set of wrappers for mutex locks.
+  /// @{
 
   extern ACE_Export
   int mutex_destroy (ACE_mutex_t *m);
@@ -1420,7 +1421,8 @@ namespace ACE_OS {
 
   /// @}
 
-  //@{ @name A set of wrappers for readers/writer locks.
+  /// @name A set of wrappers for readers/writer locks.
+  /// @{
 
   ACE_NAMESPACE_INLINE_FUNCTION
   int rw_rdlock (ACE_rwlock_t *rw);
