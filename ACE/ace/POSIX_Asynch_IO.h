@@ -131,10 +131,10 @@ protected:
   size_t bytes_transferred_ {};
 
   /// Success indicator.
-  int success_;
+  bool success_ {};
 
   /// ACT associated with handle.
-  void const *completion_key_ {};
+  const void *completion_key_ {};
 
   /// Error if operation failed.
   u_long error_ {};
