@@ -280,11 +280,7 @@ public:
 private:
   friend class ACE_Log_Category_TSS;
 
-  // disable copying
-  ACE_Log_Category(const ACE_Log_Category&);
-  ACE_Log_Category& operator = (const ACE_Log_Category&);
-
-  char const * name_;
+  const char* name_;
   unsigned int id_ {};
   u_long priority_mask_;
 
