@@ -13,8 +13,7 @@ class Terminator;
 class  Test_i : public virtual POA_Messenger
 {
 public:
-  //Constructor
-  Test_i (Terminator &terminator);
+  explicit Test_i (Terminator &terminator);
 
   //Destructor
   ~Test_i () override;

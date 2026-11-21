@@ -82,7 +82,7 @@ class EC_Test_Export EC_Counting_Supplier_Task : public ACE_Task_Base
 {
 public:
   /// Create the task...
-  EC_Counting_Supplier_Task (EC_Counting_Supplier *supplier);
+  explicit EC_Counting_Supplier_Task (EC_Counting_Supplier *supplier);
 
   // = Check the ACE_Task_Base documentation.
   int svc () override;
