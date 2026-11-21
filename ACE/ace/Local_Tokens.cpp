@@ -30,8 +30,6 @@ ACE_Tokens::dump () const
 }
 
 ACE_Tokens::ACE_Tokens ()
-  : visited_ (0),
-    reference_count_ (0)
 {
   ACE_TRACE ("ACE_Tokens::ACE_Tokens");
 }
@@ -84,11 +82,8 @@ ACE_TPQ_Entry::dump () const
 ACE_TPQ_Entry::ACE_TPQ_Entry (ACE_Token_Proxy const *new_proxy,
                               ACE_TCHAR const *client_id)
   : cond_var_ (lock_),
-    next_ (0),
-    // This const typecast is safe.
-    proxy_ (const_cast<ACE_Token_Proxy *> (new_proxy)),
-    nesting_level_ (0),
-    sleep_hook_ (0)
+    // The proxy is logically mutable while the entry is active.
+    proxy_ (const_cast<ACE_Token_Proxy *> (new_proxy))
 {
   ACE_TRACE ("ACE_TPQ_Entry::ACE_TPQ_Entry");
 
@@ -118,10 +113,7 @@ ACE_TPQ_Entry::ACE_TPQ_Entry (ACE_Token_Proxy const *new_proxy,
 }
 
 ACE_TPQ_Entry::ACE_TPQ_Entry ()
-  : cond_var_ (lock_),
-    proxy_ (0),
-    nesting_level_ (0),
-    sleep_hook_ (0)
+  : cond_var_ (lock_)
 {
   ACE_TRACE ("ACE_TPQ_Entry::ACE_TPQ_Entry null const.");
 }
