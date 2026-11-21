@@ -22,8 +22,13 @@ protected:
   ACE_SOCK_Stream logging_peer_;
 
 public:
-  // Initialization and termination methods.
-  Logging_Handler (ACE_FILE_IO &log_file): log_file_ (log_file) {}
+  /// Initialization and termination methods.
+  explicit Logging_Handler (ACE_FILE_IO &log_file): log_file_ (log_file) {}
+  Logging_Handler (Logging_Handler const &) = delete;
+  Logging_Handler (Logging_Handler &&) = delete;
+  Logging_Handler &operator= (Logging_Handler const &) = delete;
+  Logging_Handler &operator= (Logging_Handler &&) = delete;
+
   Logging_Handler (ACE_FILE_IO &log_file,
                    ACE_HANDLE handle): log_file_ (log_file)
   { logging_peer_.set_handle (handle); }
@@ -32,20 +37,20 @@ public:
     : log_file_ (log_file), logging_peer_ (logging_peer) {}
   int close () { return logging_peer_.close (); }
 
-  // Receive one log record from a connected client.   Returns
-  // length of record on success and <mblk> contains the
-  // hostname, <mblk->cont()> contains the log record header
-  // (the byte order and the length) and the data.  Returns -1 on
-  // failure or connection close.
-  int recv_log_record (ACE_Message_Block *&log_record);
+  /// Receive one log record from a connected client.   Returns
+  /// length of record on success and <mblk> contains the
+  /// hostname, <mblk->cont()> contains the log record header
+  /// (the byte order and the length) and the data.  Returns -1 on
+  /// failure or connection close.
+  int recv_log_record (ACE_Message_Block_Unique_Ptr &log_record);
 
-  // Write one record to the log file.  The <mblk> contains the
-  // hostname and the <mblk->cont> contains the log record.
-  // Returns length of record written on success, or -1 on failure.
-  int write_log_record (ACE_Message_Block *log_record);
+  /// Write one record to the log file.  The <mblk> contains the
+  /// hostname and the <mblk->cont> contains the log record.
+  /// Returns length of record written on success, or -1 on failure.
+  int write_log_record (ACE_Message_Block const &log_record);
 
-  /// Log one record by calling @c recv_log_record and
-  /// @c write_log_record.  Returns 0 on success and -1 on failure.
+  /// Log one record by calling <recv_log_record> and
+  /// <write_log_record>.  Returns 0 on success and -1 on failure.
   int log_record ();
 
   /// Accessor method.
