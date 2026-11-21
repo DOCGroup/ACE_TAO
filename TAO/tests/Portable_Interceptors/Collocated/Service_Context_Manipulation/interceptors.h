@@ -32,8 +32,8 @@ public:
   Echo_Client_Request_Interceptor &operator= (Echo_Client_Request_Interceptor &&) = delete;
   // dtor.
 
+  /// Canonical name of the interceptor.
   char * name () override;
-  // Canonical name of the interceptor.
 
   void destroy () override;
 
@@ -75,8 +75,8 @@ public:
   Echo_Server_Request_Interceptor &operator= (Echo_Server_Request_Interceptor &&) = delete;
   // dotr.
 
+  /// Canonical name of the interceptor.
   char * name () override;
-  // Canonical name of the interceptor.
 
   void destroy () override;
 

@@ -29,10 +29,11 @@ public:
   Echo_Server_Request_Interceptor (Echo_Server_Request_Interceptor &&) = delete;
   Echo_Server_Request_Interceptor &operator= (Echo_Server_Request_Interceptor const &) = delete;
   Echo_Server_Request_Interceptor &operator= (Echo_Server_Request_Interceptor &&) = delete;
-  // dotr.
 
+  ~Echo_Server_Request_Interceptor () override = default;
+
+  /// Canonical name of the interceptor.
   char * name () override;
-  // Canonical name of the interceptor.
 
   void destroy () override;
 

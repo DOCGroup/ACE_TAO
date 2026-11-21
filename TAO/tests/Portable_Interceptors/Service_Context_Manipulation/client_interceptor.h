@@ -28,8 +28,8 @@ public:
   ~Echo_Client_Request_Interceptor () override;
   // dtor.
 
+  /// Canonical name of the interceptor.
   char * name () override;
-  // Canonical name of the interceptor.
 
   void destroy () override;
 

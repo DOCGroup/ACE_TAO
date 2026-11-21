@@ -12,8 +12,7 @@ class First_i
   : public virtual POA_Two_Objects_Test::First
 {
 public:
-  // Ctor..
-  First_i (CORBA::ORB_ptr orb, ACE_Auto_Event &two_way_done);
+  explicit First_i (ACE_Auto_Event &two_way_done);
 
   /// Interface methods..
   void oneway_method () override;
