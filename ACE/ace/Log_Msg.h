@@ -647,7 +647,7 @@ private:
 
   /// Indicates whether we should restart system calls that are
   /// interrupted.
-  bool restart_;
+  bool restart_ {true};
 
   /// The ostream where logging messages can be written.
   ACE_OSTREAM_TYPE *ostream_ {};
@@ -657,9 +657,9 @@ private:
   /// If we are reference counting, this points to a shared count that will
   /// be deleted when it reaches zero.  Since we want optional but shared
   /// ownership neither std::unique_ptr nor ACE_Strong_Bound_Ptr have the right
-  /// semantics.  *Bound_Ptr also doesn't take advantage of Atomic_Op.
-  using Atomic_ULong = ACE_Atomic_Op<ACE_MT_SYNCH::MUTEX, unsigned long>;
-  Atomic_ULong *ostream_refcount_;
+  /// semantics.
+  using Ostream_Refcount = std::atomic<unsigned long>;
+  Ostream_Refcount *ostream_refcount_ {};
 
   /// The callback object.
   ACE_Log_Msg_Callback *msg_callback_ {};
@@ -671,7 +671,7 @@ private:
   bool trace_active_ {};
 
   /// Are we allowing tracing in this thread?
-  bool tracing_enabled_;
+  bool tracing_enabled_ {true};
 
   /**
    * If we're running in the context of an ACE_Thread_Manager this
@@ -686,7 +686,7 @@ private:
    * are currently enabled.  Default is for all logging priorities to
    * be disabled.
    */
-  u_long priority_mask_;
+  u_long priority_mask_ {default_priority_mask_};
 
   /// Always timestamp?
   int timestamp_ {};
