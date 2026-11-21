@@ -114,8 +114,6 @@ template<ACE_SYNCH_DECL>
 class Log_Message_Receiver_Impl
 {
 public:
-  void operator= (const Log_Message_Receiver_Impl<ACE_SYNCH_USE> &) = delete;
-  Log_Message_Receiver_Impl (const Log_Message_Receiver_Impl<ACE_SYNCH_USE> &) = delete;
   /// Methods for handling reference count and instance lifetime
   static Log_Message_Receiver_Impl *create ();
   static Log_Message_Receiver_Impl *attach (Log_Message_Receiver_Impl<ACE_SYNCH_USE> *body);
