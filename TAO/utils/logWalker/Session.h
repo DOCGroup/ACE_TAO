@@ -18,6 +18,26 @@ using AltAddresses = ACE_Hash_Map_Manager<const ACE_CString, ACE_CString, ACE_Nu
 class Session
 {
 public:
+  class Output_Stream
+  {
+  public:
+    Output_Stream () = default;
+    explicit Output_Stream (std::ostream *stream);
+    explicit Output_Stream (std::unique_ptr<std::ostream> stream);
+    Output_Stream (Output_Stream &&) = default;
+    Output_Stream &operator= (Output_Stream &&) = default;
+    Output_Stream (Output_Stream const &) = delete;
+    Output_Stream &operator= (Output_Stream const &) = delete;
+
+    std::ostream *get () const;
+    std::ostream &operator* () const;
+
+  private:
+    std::unique_ptr<std::ostream> owned_;
+    /// When owned_ is empty, stream_ refers to a borrowed stream such as stdout.
+    std::ostream *stream_ {};
+  };
+
   Session ();
 
   ~Session ();
@@ -49,6 +69,7 @@ public:
 private:
   HostProcess *find_host_i (const Endpoint &endpoint, bool server);
 
+  /// Processes owns HostProcess pointers; procs_by_name_ is a non-owning index.
   Processes processes_;
   Procs_By_Name procs_by_name_;
   ACE_CString base_dir_;

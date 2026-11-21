@@ -12,12 +12,9 @@
 class Session;
 class Thread;
 
-/*
- * Peer node is an element of the connection list which associates peer
- * processes to the host process by handle. The peer node does not own
- * the reference to the peer process, and the specific peer process may
- * change over time.
- */
+/// A peer node associates a peer process with the host process by handle.
+/// It does not own the peer process reference, and the referenced process
+/// may change over time.
 struct PeerNode
 {
   PeerNode (long h, PeerProcess *p);
