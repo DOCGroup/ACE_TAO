@@ -223,11 +223,6 @@ ACE_TLI_Request_Queue::open (ACE_HANDLE f, int sz)
 }
 
 ACE_TLI_Request_Queue::ACE_TLI_Request_Queue ()
-  : size_ (0),
-    current_count_ (0),
-    base_ (0),
-    tail_ (0),
-    free_list_ (0)
 {
   ACE_TRACE ("ACE_TLI_Request_Queue::ACE_TLI_Request_Queue");
 }
