@@ -257,7 +257,7 @@ private:
   ACE_TCHAR hostname_[MAXHOSTNAMELEN + 1];
 
   /// Holds name of net name server.
-  ACE_TCHAR const *netnameserver_host_ {};
+  const ACE_TCHAR *netnameserver_host_ {};
 
   /// Holds port number of the net name server.
   int netnameserver_port_ {};
