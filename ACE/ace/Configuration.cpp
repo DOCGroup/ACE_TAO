@@ -472,10 +472,10 @@ ACE_Configuration_Win32Registry::open_section (ACE_Configuration_Section_Key con
                                                bool create,
                                                ACE_Configuration_Section_Key& result)
 {
-  if (validate_name (sub_section, 1))
-    {
-      return -1;
-    }
+  if (validate_name (sub_section, true))
+  {
+    return -1;
+  }
 
   HKEY base_key;
   if (load_key (base, base_key))
@@ -1539,8 +1539,10 @@ ACE_Configuration_Heap::open_section (ACE_Configuration_Section_Key const & base
                                       ACE_Configuration_Section_Key& result)
 {
   ACE_ASSERT (this->allocator_);
-  if (validate_name (sub_section, 1))    // 1 == allow_path
-    return -1;
+  if (validate_name (sub_section, true))
+    {
+      return -1;
+    }
 
   result = base;
 
