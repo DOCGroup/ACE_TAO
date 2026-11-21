@@ -105,9 +105,8 @@ protected:
   /// this should be (s+c)*t.
   ACE_Atomic_Op <TAO_SYNCH_MUTEX, int> result_count_;
 
-  int expected_count_ {}; // (s+c)*t
-
-  // = command line params
+  /// Expected count, (s + c) * t.
+  int expected_count_ {};
 
   /// The number of iterations to connect disconnect.
   int count_;
