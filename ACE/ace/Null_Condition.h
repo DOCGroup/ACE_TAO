@@ -66,9 +66,6 @@ public:
   /// Dump the state of an object.
   void dump () const {}
 
-  // ACE_ALLOC_HOOK_DECLARE;
-  // Declare the dynamic allocation hooks.
-
 protected:
   ACE_Null_Mutex &mutex_;
 };
