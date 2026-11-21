@@ -728,8 +728,7 @@ ACE_RW_Token::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-ACE_RW_Token::ACE_RW_Token (ACE_TCHAR const *name)
-: num_writers_ (0)
+ACE_RW_Token::ACE_RW_Token (const ACE_TCHAR *name)
 {
   ACE_TRACE ("ACE_RW_Token::ACE_RW_Token");
 
