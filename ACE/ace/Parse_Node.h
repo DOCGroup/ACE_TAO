@@ -489,6 +489,13 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 private:
+  /// Prevent copying and moving.
+  ACE_Service_Type_Factory (ACE_Service_Type_Factory const &) = delete;
+  ACE_Service_Type_Factory (ACE_Service_Type_Factory &&) = delete;
+  ACE_Service_Type_Factory &operator= (ACE_Service_Type_Factory const &) = delete;
+  ACE_Service_Type_Factory &operator= (ACE_Service_Type_Factory &&) = delete;
+
+private:
   ACE_TString name_;
   int type_;
   std::unique_ptr<ACE_Location_Node> location_;
