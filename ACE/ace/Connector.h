@@ -559,6 +559,7 @@ protected:
   /// True if Connector created the concurrency strategy and thus should
   /// delete it, else false.
   bool delete_concurrency_strategy_ {};
+  /// @}
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL
