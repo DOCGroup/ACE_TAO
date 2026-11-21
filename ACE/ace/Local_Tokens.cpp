@@ -280,9 +280,6 @@ ACE_Token_Proxy_Queue::dump () const
 }
 
 ACE_Token_Proxy_Queue::ACE_Token_Proxy_Queue ()
-  : head_ (0),
-    tail_ (0),
-    size_ (0)
 {
   ACE_TRACE ("ACE_Token_Proxy_Queue::ACE_Token_Proxy_Queue");
 }
