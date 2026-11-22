@@ -185,6 +185,8 @@ ACE_URL_Addr::known_scheme (const ACE_TCHAR *url)
   return 0;
 }
 
+// ****************************************************************
+
 ACE_URL_Addr_Visitor::~ACE_URL_Addr_Visitor () = default;
 
 int
