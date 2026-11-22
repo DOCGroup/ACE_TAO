@@ -36,7 +36,7 @@ TAO_PG_GenericFactory::~TAO_PG_GenericFactory ()
       try
         {
           this->delete_object_i (factory_set,
-                                 1 /* Ignore exceptions */);
+                                 true /* Ignore exceptions */);
         }
       catch (CORBA::Exception const &)
         {
