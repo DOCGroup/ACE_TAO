@@ -78,8 +78,6 @@ protected:
   char output_buffer[INTOUTBUF] {};
 };
 
-
-// 32 bit signed integer class
   /**
    * @class SnmpInt32
    *

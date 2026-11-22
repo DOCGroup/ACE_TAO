@@ -26,11 +26,6 @@
 
 #define TICKOUTBUF 30 // max formatted time string
 
-//------------[ TimeTicks Class ]-----------------------------------
-// The timeticks class allows all the functionality of unsigned
-// integers but is recognized as a distinct SMI type. TimeTicks
-// objects may be get or set into Vb objects.
-//
 /**
  * @class TimeTicks
  *
