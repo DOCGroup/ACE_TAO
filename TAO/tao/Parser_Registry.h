@@ -54,8 +54,11 @@ public:
   const_iterator end () const;
 
 private:
-  /// List of parsers
-  TAO_IOR_Parser **parsers_ {};
+  /// The parser registry should not be copied.
+  TAO_Parser_Registry (TAO_Parser_Registry const &) = delete;
+  TAO_Parser_Registry &operator= (TAO_Parser_Registry const &) = delete;
+  TAO_Parser_Registry (TAO_Parser_Registry &&) = delete;
+  TAO_Parser_Registry &operator= (TAO_Parser_Registry &&) = delete;
 
   /// Number of parsers
   size_t size_ {};

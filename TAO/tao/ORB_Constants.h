@@ -148,8 +148,7 @@ CORBA::ULong const TAO_TAG_NSKFS_PROFILE = 0x00003039U;
 CORBA::ULong const TAO_TAG_NSKPW_PROFILE = 0x0000303AU;
 
 /// Default DiffServ CodePoint.
-int const IPDSFIELD_DSCP_DEFAULT = 0x00;
-/// @}
+const int IPDSFIELD_DSCP_DEFAULT = 0x00;
 
 /**
  * @name Minor Code Encoding
