@@ -70,8 +70,10 @@ TAO_Notify_EventTypeSeq::populate_no_special (CosNotification::EventTypeSeq& eve
   CORBA::ULong i {};
   for (iter.first (); iter.next (event_type); iter.advance (), ++i)
     {
-      if (event_type->is_special () == 0) // if its not the special event type.
-        event_type_seq[i] = event_type->native ();
+      if (!event_type.is_special ()) // if its not the special event type.
+      {
+        event_type_seq[i++] = event_type.native ();
+      }
     }
 }
 
