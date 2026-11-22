@@ -42,7 +42,7 @@ public:
   char * get_the_answer (const char * question) override;
 
 private:
-  PortableServer::POA_var poa_;
+  /// The synchronous servant does not create or activate callback servants.
   Inner_var inner_;
 };
 
