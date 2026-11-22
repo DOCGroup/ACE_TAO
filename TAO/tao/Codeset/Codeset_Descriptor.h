@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file Codeset_Descriptor.h
  *  @author Phil Mesnier

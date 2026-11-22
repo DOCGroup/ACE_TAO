@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file UTF16_BOM_Factory.cpp
  *  @brief Loader for an instance of the UTF16_BOM_Translator.

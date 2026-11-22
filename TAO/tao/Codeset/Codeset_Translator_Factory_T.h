@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file Codeset_Translator_Factory_T.h
  *  @author   Phil Mesnier <mesnier_p@ociweb.com>
