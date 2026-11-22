@@ -388,7 +388,7 @@ spawn (int num_clients)
       ACE_DEBUG((LM_DEBUG, "Spawning server...\n"));
 
       if (ACE_Thread_Manager::instance ()->spawn
-          (ACE_THR_FUNC (server),
+          (server,
            &peer_acceptor,
            THR_BOUND | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
@@ -400,7 +400,7 @@ spawn (int num_clients)
 
       if (ACE_Thread_Manager::instance ()->spawn_n
           (num_clients,
-           ACE_THR_FUNC (client),
+           client,
            &server_addr,
            THR_BOUND | THR_DETACHED) == -1)
         ACE_ERROR ((LM_ERROR,
