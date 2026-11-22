@@ -550,25 +550,18 @@ ECM_Driver::skip_blanks (FILE* file,
 
 ECM_Federation::ECM_Federation (char* name,
                                 CORBA::UShort mcast_port,
-                                int supplier_types,
-                                char** supplier_names,
-                                int consumer_types,
-                                char** consumer_names)
-  :  name_ (name),
-     mcast_port_ (mcast_port),
-     supplier_types_ (supplier_types),
-     supplier_names_ (supplier_names),
-     consumer_types_ (consumer_types),
-     consumer_names_ (consumer_names),
-     addr_server_ (mcast_port)
+                                std::vector<std::string> supplier_names,
+                                std::vector<std::string> consumer_names)
+  : name_ (std::move (name)),
+    mcast_port_ (mcast_port),
+    supplier_names_ (std::move (supplier_names)),
+    supplier_ipaddr_ (supplier_names_.size ()),
+    consumer_names_ (std::move (consumer_names)),
+    consumer_ipaddr_ (consumer_names_.size ()),
+    sender_ (TAO_ECG_UDP_Sender::create (true)),
+    addr_server_ (mcast_port)
 {
-  sender_ = TAO_ECG_UDP_Sender::create (true);
-
-  ACE_NEW (this->supplier_ipaddr_, CORBA::ULong[this->supplier_types_]);
-  ACE_NEW (this->consumer_ipaddr_, CORBA::ULong[this->consumer_types_]);
-
-  int i;
-  for (i = 0; i < this->supplier_types_; ++i)
+  for (size_t i {}; i < this->supplier_names_.size (); ++i)
     {
       ACE_INET_Addr addr (u_short(0), this->supplier_names_[i], AF_INET);
       this->supplier_ipaddr_[i] = addr.get_ip_address ();
@@ -856,23 +849,14 @@ ECM_Local_Federation::ECM_Local_Federation (ECM_Federation *federation,
      event_count_ (0),
      last_publication_change_ (0),
      last_subscription_change_ (0),
+     receiver_ (TAO_ECG_UDP_Receiver::create (true)),
      mcast_eh_ {},
      seed_ (0),
      subscription_change_period_ (10000),
      publication_change_period_ (10000)
 {
-  receiver_ = TAO_ECG_UDP_Receiver::create (true);
-
-  ACE_NEW (mcast_eh_, TAO_ECG_Mcast_EH((&*receiver_)));
-
-  ACE_NEW (this->subscription_subset_,
-           CORBA::Boolean[this->consumer_types ()]);
-}
-
-ECM_Local_Federation::~ECM_Local_Federation ()
-{
-  delete mcast_eh_;
-  delete[] this->subscription_subset_;
+  this->mcast_eh_ = std::make_unique<TAO_ECG_Mcast_EH> (this->receiver_.in ());
+  this->subscription_subset_.resize (this->consumer_types ());
 }
 
 void
