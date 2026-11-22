@@ -102,12 +102,8 @@ private:
     using AssetMap = map<CCS::AssetType, Thermometer_impl *>;
     AssetMap m_assets;
 
-    // Copy and assignment not supported
-    Controller_impl(const Controller_impl &);
-    void operator=(const Controller_impl &);
-
-    // Function object for the find_if algorithm to search for
-    // devices by location and model string.
+    /// Function object for the find_if algorithm to search for
+    /// devices by location and model string.
     class StrFinder {
     public:
         StrFinder(

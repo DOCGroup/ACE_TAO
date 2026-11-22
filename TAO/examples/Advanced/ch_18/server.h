@@ -107,9 +107,9 @@ public:
     bool                exists(CCS::AssetType anum);
 
 private:
-    // Map of existing assets. The servant pointer is null
-    // the corresponding servant is not in memory.
-    using AssetMap = map<CCS::AssetType, Thermometer_impl *>;
+    /// Map of existing assets. The servant pointer is null when
+    /// the corresponding servant is not in memory.
+    using AssetMap = std::map<CCS::AssetType, Thermometer_impl *>;
     AssetMap m_assets;
 
     /// POA for thermometers and thermostats.
@@ -118,12 +118,8 @@ private:
     /// Name of asset number file.
     CORBA::String_var m_asset_file;
 
-    // Copy and assignment not supported
-    Controller_impl(const Controller_impl &);
-    void operator=(const Controller_impl &);
-
-    // Function object for the find_if algorithm to search for
-    // devices by location and model string.
+    /// Function object for the find_if algorithm to search for
+    /// devices by location and model string.
     class StrFinder {
     public:
         StrFinder(

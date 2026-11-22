@@ -103,9 +103,9 @@ private:
 
   static ACE_Scheduler_Factory::POD_RT_Info * pod_rt_info_instance_;
 
-  // Object initialization flags
-  int initialized_;
-  int connected_;
+  /// Object initialization flags.
+  bool initialized_ {};
+  bool connected_ {};
 
   Connection_Params ** connection_params_list_;
   Connection_Params * current_connection_params_ {};

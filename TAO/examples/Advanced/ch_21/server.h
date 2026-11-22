@@ -120,12 +120,8 @@ private:
     /// Name of asset number file.
     CORBA::String_var m_asset_file;
 
-    // Copy and assignment not supported
-    Controller_impl(const Controller_impl &);
-    void operator=(const Controller_impl &);
-
-    // Function object for the find_if algorithm to search for
-    // devices by location and model string.
+    /// Function object for the find_if algorithm to search for
+    /// devices by location and model string.
     class StrFinder {
     public:
         StrFinder (CCS::Controller::SearchCriterion sc, char const *str)

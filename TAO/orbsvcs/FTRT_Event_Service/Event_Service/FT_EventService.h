@@ -37,12 +37,16 @@ private:
                       FtRtecEventChannelAdmin::EventChannel_ptr ec);
   void become_primary () override;
 
-  int global_scheduler_;
-  // Should we use a global scheduler or a local one?
-  POA_RtecScheduler::Scheduler *sched_impl_;
-  // The Scheduler implementation.
-  TAO_FTEC_Event_Channel::MEMBERSHIP membership_;
-  int num_threads_;
+  FT_EventService (FT_EventService const &) = delete;
+  FT_EventService &operator= (FT_EventService const &) = delete;
+  FT_EventService (FT_EventService &&) = delete;
+  FT_EventService &operator= (FT_EventService &&) = delete;
+
+  /// Should we use a global scheduler or a local one?
+  bool global_scheduler_ {};
+  std::unique_ptr<POA_RtecScheduler::Scheduler> sched_impl_ {};
+  TAO_FTEC_Event_Channel::MEMBERSHIP membership_ { TAO_FTEC_Event_Channel::UNSPECIFIED };
+  int num_threads_ { 1 };
   CORBA::ORB_var orb_ {};
   TP_Task task_;
 };
