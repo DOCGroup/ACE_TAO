@@ -62,8 +62,22 @@ public:
   ACE_HANDLE get_handle () const override;
 
 private:
-  /// disallow copy construction
-  transaction(const transaction&);
+  /// ACE_SOCK_Dgram::recv allocates this buffer; release it through the matching allocator.
+  struct Receive_Buffer_Deleter
+  {
+    void operator() (char *buffer) const
+    {
+      if (!buffer)
+        {
+          return;
+        }
+#if defined (ACE_HAS_ALLOC_HOOKS)
+      ACE_Allocator::instance ()->free (buffer);
+#else
+      delete [] buffer;
+#endif
+    }
+  };
 
   /// Wire PDU.
   wpdu wp_;
