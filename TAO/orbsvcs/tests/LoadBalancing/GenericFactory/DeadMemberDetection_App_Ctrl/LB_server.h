@@ -76,6 +76,8 @@ private:
   int write_ior_to_file (char const *);
 
   CORBA::ORB_var orb_;
+  bool object_group_created_ {};
+  /// ORB_init consumes and updates the caller's argument vector.
   int &argc_;
   ACE_TCHAR **&argv_;
   PortableServer::POA_var root_poa_;

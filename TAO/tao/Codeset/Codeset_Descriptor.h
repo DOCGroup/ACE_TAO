@@ -36,7 +36,8 @@ public:
 
   struct Translator_Node
   {
-    ACE_TCHAR *name_ {};
+    std::basic_string<ACE_TCHAR> name_ {};
+    /// Borrowed; the ACE service registry owns the factory.
     TAO_Codeset_Translator_Factory *translator_factory_ {};
     Translator_Node *next_ {};
   };
