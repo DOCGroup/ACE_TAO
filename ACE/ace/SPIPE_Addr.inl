@@ -17,7 +17,7 @@ ACE_SPIPE_Addr::operator != (ACE_SPIPE_Addr const &sap) const
 }
 
 /// Return the path name used for the rendezvous point.
-ACE_INLINE ACE_TCHAR const *
+ACE_INLINE const ACE_TCHAR *
 ACE_SPIPE_Addr::get_path_name () const
 {
   return this->SPIPE_addr_.rendezvous_;
