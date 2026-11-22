@@ -102,7 +102,7 @@ ACE_Semaphore::tryacquire_write ()
   return this->tryacquire ();
 }
 
-/// This is only here to make the @c ACE_Semaphore interface consistent
+/// This is only here to make the <ACE_Semaphore> interface consistent
 /// with the other synchronization APIs. Assumes the caller has already
 /// acquired the semaphore using one of the above calls, and always
 /// returns 0 (success).

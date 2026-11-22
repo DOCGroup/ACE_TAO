@@ -651,10 +651,10 @@ ACE_OS::recursive_mutex_cond_unlock (ACE_recursive_thread_mutex_t *m,
 #endif /* ACE_HAS_THREADS */
 }
 
-// This method is called after waiting on a condition variable when a
-// recursive mutex must be reacquired. If the platform doesn't natively
-// integrate recursive mutexes and condition variables, it's taken care
-// of here (inverse of ACE_OS::recursive_mutex_cond_unlock).
+/// This method reacquires a recursive mutex after waiting on a condition
+/// variable. If the platform doesn't natively integrate recursive
+/// mutexes and condition variables, this method handles that work. It is
+/// the inverse of ACE_OS::recursive_mutex_cond_unlock.
 ACE_INLINE void
 ACE_OS::recursive_mutex_cond_relock (ACE_recursive_thread_mutex_t *m,
                                      ACE_recursive_mutex_state &state)
