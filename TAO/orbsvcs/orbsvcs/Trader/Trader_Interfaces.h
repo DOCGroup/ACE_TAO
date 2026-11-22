@@ -598,14 +598,6 @@ public:
   /// and the UnknownLinkName exception is raised if the named link is
   /// not in the trader.
 
-  /// The remove_link operation removes all knowledge of the target
-  /// trader. The target trader cannot be used subsequently to resolve,
-  /// forward, or propagate trading operations from this trader.
-  /// The "name" parameter identifies the link to be removed. The
-  /// exception IllegalLinkName is raised if the link is formed poorly
-  /// and the UnknownLinkName exception is raised if the named link is
-  /// not in the trader.
-
   void remove_link (char const* name) override;
 
   /// The describe_link operation returns information on a link held in
