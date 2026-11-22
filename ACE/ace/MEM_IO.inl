@@ -75,17 +75,6 @@ ACE_Reactive_MEM_IO::get_buf_len (ACE_OFF_T const off, ACE_MEM_SAP_Node *&buf)
   return retv;
 }
 
-// Send an n byte message to the connected socket.
-ACE_INLINE
-ACE_MEM_IO::ACE_MEM_IO ()
-  : deliver_strategy_ (0),
-    recv_buffer_ (0),
-    buf_size_ (0),
-    cur_offset_ (0)
-{
-  // ACE_TRACE ("ACE_MEM_IO::ACE_MEM_IO");
-}
-
 ACE_INLINE ssize_t
 ACE_MEM_IO::fetch_recv_buf (int flag, ACE_Time_Value const *timeout)
 {
