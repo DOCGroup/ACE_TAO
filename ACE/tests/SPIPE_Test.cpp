@@ -211,13 +211,13 @@ run_main (int, ACE_TCHAR *[])
       server (nullptr);
     }
 #elif defined (ACE_HAS_THREADS)
-  if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (client),
-                                              (void *) 0,
+  if (ACE_Thread_Manager::instance ()->spawn (client,
+                                              nullptr,
                                               THR_NEW_LWP | THR_DETACHED) == -1)
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n%a"), ACE_TEXT ("thread create failed")));
 
-  if (ACE_Thread_Manager::instance ()->spawn (ACE_THR_FUNC (server),
-                                              (void *) 0,
+  if (ACE_Thread_Manager::instance ()->spawn (server,
+                                              nullptr,
                                               THR_NEW_LWP | THR_DETACHED) == -1)
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n%a"), ACE_TEXT ("thread create failed")));
 
