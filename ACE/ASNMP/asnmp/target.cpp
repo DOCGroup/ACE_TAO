@@ -32,12 +32,9 @@ snmp_version SnmpTarget::default_version_ = version1;
 OctetStr UdpTarget::default_rd_community_(READ_COMM_STR);
 OctetStr UdpTarget::default_wr_community_(WRITE_COMM_STR);
 
-//----------------------------------------------------------------------
-//--------[ Abstract SnmpTarget Member Functions ]----------------------
-//----------------------------------------------------------------------
-SnmpTarget::SnmpTarget():
-  validity_(0), timeout_(default_timeout_), retries_(default_retries_),
-  max_pdu_size_ (default_max_pdu_size_), version_ (default_version_)
+SnmpTarget::SnmpTarget ()
+  : timeout_ (default_timeout_), retries_ (default_retries_),
+    max_pdu_size_ (default_max_pdu_size_), version_ (default_version_)
 {
 }
 
@@ -50,26 +47,26 @@ int SnmpTarget::valid () const
 /// Allow destruction of derived classes.
 SnmpTarget::~SnmpTarget() = default;
 
-// set the timeout
-void SnmpTarget::set_timeout( const u_long t)
+/// Set the timeout.
+void SnmpTarget::set_timeout (u_long t)
 {
   timeout_ = t;
 }
 
 /// Set the class-wide default timeout.
-void SnmpTarget::set_default_timeout( const u_long t)
+void SnmpTarget::set_default_timeout (u_long t)
 {
   default_timeout_ = t;
 }
 
 /// Set the retry value.
-void SnmpTarget::set_retry( const int r)
+void SnmpTarget::set_retry (int r)
 {
   retries_ = r;
 }
 
 /// Set the class-wide default retry count.
-void SnmpTarget::set_default_retry( const int r)
+void SnmpTarget::set_default_retry (int r)
 {
   default_retries_ = r;
 }
@@ -168,14 +165,6 @@ bool operator== (SnmpTarget const &lhs, SnmpTarget const &rhs)
   return true;
 }
 
-
-//----------------------------------------------------------------------
-//--------[ IpTarget Member Functions ]----------------------------------
-//----------------------------------------------------------------------
-
-
-//---------[ UdpTarget::UdpTarget() ]----------------------------------
-
 UdpTarget::UdpTarget ()
 {
   validity_ = 0;
@@ -195,7 +184,6 @@ UdpTarget::UdpTarget(UdpAddress const& udp) : udp_address_(udp)
 
 UdpTarget::~UdpTarget() = default;
 
-//-----------[ UdpTarget::clone() ]--------------------------------
 SnmpTarget *UdpTarget::clone () const
 {
   return (SnmpTarget *) new UdpTarget(*this);
@@ -241,8 +229,7 @@ void UdpTarget::get_address (UdpAddress &address) const
   return;
 }
 
-//-------------[ UdpTarget::set_address ]--------------------------------
-// set the address
+/// Set the address.
 int UdpTarget::set_address (UdpAddress &udp_address)
 {
   udp_address_ = udp_address;
@@ -254,7 +241,7 @@ int UdpTarget::set_address (UdpAddress &udp_address)
   return validity_;
 }
 
-// overloaded assignment
+/// Assign from another UDP target.
 UdpTarget &UdpTarget::operator= (UdpTarget const &lhs)
 {
   if (this == std::addressof (lhs))
@@ -284,8 +271,7 @@ char const *UdpTarget::to_string ()
   return output_buffer_;
 }
 
-//=============[ int operator == UdpTarget, UdpTarget ]===============
-// equivlence operator overloaded
+/// Compare UDP targets for equivalence.
 bool operator== (UdpTarget const &lhs, UdpTarget const &rhs)
 {
   // need to compare all the members of a UdpTarget
