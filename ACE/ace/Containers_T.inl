@@ -304,7 +304,7 @@ ACE_Array<T>::operator= (ACE_Array<T> const &s)
     }
 }
 
-/// Compare this array with @a s for inequality.
+/// Compare this array with <s> for inequality.
 
 template <class T> ACE_INLINE bool
 ACE_Array<T>::operator!= (ACE_Array<T> const &s) const
