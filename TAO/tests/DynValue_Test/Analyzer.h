@@ -5,7 +5,10 @@
 #include "tao/DynamicAny/DynAnyFactory.h"
 #include "ace/Array_Base.h"
 
-//============= class DynAnyAnalyzer ============
+#include <cstddef>
+#include <vector>
+
+/// DynAnyAnalyzer class.
 
 class DynAnyAnalyzer
 {

@@ -1,7 +1,8 @@
 #include "Analyzer.h"
 
-//============= Test main() ============
-int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
+/// Test main().
+int
+ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try
     {

@@ -1,12 +1,6 @@
 #include "ValueTypes_impl.h"
 #include "tao/AnyTypeCode/TypeCode.h"
 
-//============= "BaseValue" Value Type implimentation =======
-
-BaseValue_impl::~BaseValue_impl ()
-{
-}
-
 CORBA::ValueBase *
 BaseValue_impl::_copy_value ()
 {
@@ -38,13 +32,8 @@ CORBA::ValueBase * BaseValue_Factory::create_for_unmarshal ()
   return vb;
 }
 
-//============= "Nested" Value Type implimentation =======
-
-NestedValue_impl::~NestedValue_impl ()
-{
-}
-
-CORBA::ValueBase * NestedValue_impl::_copy_value ()
+CORBA::ValueBase *
+NestedValue_impl::_copy_value ()
 {
   CORBA::ValueBase *vb {};
   ACE_NEW_THROW_EX (
@@ -66,13 +55,8 @@ CORBA::ValueBase * NestedValue_Factory::create_for_unmarshal ()
   return vb;
 }
 
-//============= "Null" Value Type implimentation =======
-
-NullValue_impl::~NullValue_impl ()
-{
-}
-
-CORBA::ValueBase * NullValue_impl::_copy_value ()
+CORBA::ValueBase *
+NullValue_impl::_copy_value ()
 {
   CORBA::ValueBase *vb {};
   ACE_NEW_THROW_EX (vb, NullValue_impl (), CORBA::NO_MEMORY ());
@@ -91,13 +75,8 @@ CORBA::ValueBase * NullValue_Factory::create_for_unmarshal ()
   return vb;
 }
 
-//============= "Trunc" Value Type implimentation =======
-
-Trunc_impl::~Trunc_impl ()
-{
-}
-
-CORBA::ValueBase * Trunc_impl::_copy_value ()
+CORBA::ValueBase *
+Trunc_impl::_copy_value ()
 {
   CORBA::ValueBase *vb {};
   ACE_NEW_THROW_EX (
