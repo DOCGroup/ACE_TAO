@@ -36,8 +36,9 @@
 
 //======== Abstract Address Class Implementation ==================
 
-// allow destruction of derived classes
-Address::~Address() = default;
+/// Allow destruction of derived classes.
+Address::~Address()
+= default;
 
 /// Return whether the address object is valid.
 int Address::valid() const
@@ -73,10 +74,8 @@ unsigned char& Address::operator[]( const int position)
     }
 }
 
-
-//-----------------------------------------------------------------------
-// overloaded equivlence operator, are two addresses equal?
-bool operator==( Address const &lhs, Address const &rhs)
+/// Overloaded equivalence operator, are two addresses equal?
+bool operator==( const Address &lhs, const Address &rhs)
 {
   if ( std::strcmp( static_cast<char const *> (lhs), static_cast<char const *> (rhs))==0)
     return true;
@@ -84,17 +83,14 @@ bool operator==( Address const &lhs, Address const &rhs)
     return false;
 }
 
-//-----------------------------------------------------------------------
-// overloaded equivlence operator, are two addresses equal?
-bool operator!=( Address const &lhs, Address const &rhs)
+/// Overloaded inequality operator, are two addresses unequal?
+bool operator!=( const Address &lhs, const Address &rhs)
 {
   return (!( lhs == rhs));
 }
 
-
-//------------------------------------------------------------------
-// overloaded > operator, is a1 > a2
-bool operator>( Address const &lhs, Address const &rhs)
+/// Overloaded > operator, is a1 greater than a2?
+bool operator>( const Address &lhs, const Address &rhs)
 {
   if (std::strcmp( static_cast<char const *> (lhs), static_cast<char const *> (rhs))>0)
     return true;
@@ -102,8 +98,8 @@ bool operator>( Address const &lhs, Address const &rhs)
     return false;
 }
 
-// overloaded >= operator, is a1 > a2
-bool operator>=( Address const &lhs,Address const &rhs)
+/// Overloaded >= operator, is a1 greater than or equal to a2?
+bool operator>=( const Address &lhs,const Address &rhs)
 {
   if (( lhs > rhs) || ( lhs == rhs))
     {
@@ -115,8 +111,8 @@ bool operator>=( Address const &lhs,Address const &rhs)
     }
 }
 
-// overloaded < operator, is a1 <= a2
-bool operator<=( Address const &lhs,Address const &rhs)
+/// Overloaded <= operator, is a1 less than or equal to a2?
+bool operator<=( const Address &lhs,const Address &rhs)
 {
   if (( lhs < rhs) || ( lhs == rhs))
     {
@@ -128,10 +124,8 @@ bool operator<=( Address const &lhs,Address const &rhs)
     }
 }
 
-
-//-----------------------------------------------------------------
-// overloaded < operator, is a1 < a2
-bool operator<( Address const &lhs, Address const &rhs)
+/// Overloaded < operator, is a1 less than a2?
+bool operator<( const Address &lhs, const Address &rhs)
 {
   if (std::strcmp( static_cast<char const *> (lhs), static_cast<char const *> (rhs))<0)
     return true;
@@ -139,9 +133,8 @@ bool operator<( Address const &lhs, Address const &rhs)
     return false;
 }
 
-//------------------------------------------------------------------
-// equivlence operator overloaded, are an address and a string equal?
-bool operator==( Address const &lhs,char const *rhs)
+/// Overloaded equivalence operator, are an address and a string equal?
+bool operator==( const Address &lhs,const char *rhs)
 {
   if (!rhs && !lhs.valid())
   {
@@ -155,16 +148,14 @@ bool operator==( Address const &lhs,char const *rhs)
     return false;
 }
 
-//------------------------------------------------------------------
-// not equal operator overloaded, are an address and a string not equal?
-bool operator!=( Address const &lhs,char const *rhs)
+/// Overloaded inequality operator, are an address and a string unequal?
+bool operator!=( const Address &lhs,const char *rhs)
 {
   return (!( lhs == rhs));
 }
 
-//------------------------------------------------------------------
-// overloaded > , is a > inaddr
-bool operator>( Address const &lhs,char const *rhs)
+/// Overloaded > operator, is an address greater than a string?
+bool operator>( const Address &lhs,const char *rhs)
 {
   if (!rhs)
     return lhs.valid();  // if lhs valid then > 0, else invalid !> 0
@@ -174,9 +165,8 @@ bool operator>( Address const &lhs,char const *rhs)
     return false;
 }
 
-//------------------------------------------------------------------
-// overloaded >= , is a >= inaddr
-bool operator>=( Address const &lhs,char const *rhs)
+/// Overloaded >= operator, is an address greater than or equal to a string?
+bool operator>=( const Address &lhs,const char *rhs)
 {
   if (!rhs)
     return true; // always >= 0
@@ -186,9 +176,8 @@ bool operator>=( Address const &lhs,char const *rhs)
     return false;
 }
 
-//-----------------------------------------------------------------
-// overloaded < , are an address and a string equal?
-bool operator<( Address const &lhs,char const *rhs)
+/// Overloaded < operator, is an address less than a string?
+bool operator<( const Address &lhs,const char *rhs)
 {
   if (!rhs)
     return false; // always >= 0
@@ -198,9 +187,8 @@ bool operator<( Address const &lhs,char const *rhs)
     return false;
 }
 
-//-----------------------------------------------------------------
-// overloaded <= , is a <= inaddr
-bool operator<=( Address const &lhs,char const *rhs)
+/// Overloaded <= operator, is an address less than or equal to a string?
+bool operator<=( const Address &lhs,const char *rhs)
 {
   if (!rhs)
     return !lhs.valid(); // invalid == 0, else valid > 0
@@ -235,7 +223,7 @@ IpAddress::IpAddress(const IpAddress &ipaddr)
 }
 
 /// Default-construct an IP address from a string.
-IpAddress::IpAddress( char const *inaddr): Address()
+IpAddress::IpAddress( const char *inaddr): Address()
 {
   // always initialize what type this object is
   smival.syntax = sNMP_SYNTAX_IPADDR;
