@@ -46,7 +46,7 @@ EC_Wrapper::init (CORBA::ORB_ptr orb,
   TAO_EC_Event_Channel_Attributes attr (poa, poa);
 
   // Allow reconnections - used by some tests.
-  attr.consumer_reconnect = 1;
+  attr.consumer_reconnect = true;
 
   TAO_EC_Event_Channel * impl {};
   ACE_NEW_RETURN (impl,
