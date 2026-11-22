@@ -74,6 +74,30 @@ int NamingTask::svc ()
     }
     else
     {
+      CORBA::Object_var const obj = this->orb_->resolve_initial_references ("RootPOA");
+      PortableServer::POA_var const poa = PortableServer::POA::_narrow (obj.in ());
+
+      PortableServer::POAManager_var const poa_manager = poa->the_POAManager ();
+      poa_manager->activate ();
+
+      // We are not going to look for other naming servers.
+      TAO_Naming_Server naming;
+      if (naming.init (this->orb_.in (),
+                       poa.in (),
+                       ACE_DEFAULT_MAP_SIZE,
+                       0,
+                       false,
+                       0,
+                       TAO_NAMING_BASE_ADDR,
+                       0) == 0)
+        {
+          ACE_DEBUG ((LM_DEBUG, "The Naming Service Task is ready.\n"));
+          this->ior_ = naming.naming_service_ior ();
+          this->initialized_.store (true);
+          this->orb_->run ();
+          return 0;
+        }
+
       ACE_ERROR ((LM_ERROR, "Unable to initialize the Naming Service.\n"));
     }
   }

@@ -25,7 +25,12 @@ create_new_message ()
   ACE_Message_Block mb (block_size);
   mb.wr_ptr (block_size);
 
-  return new TAO_Asynch_Queued_Message (&mb, TAO_ORB_Core_instance (), nullptr, nullptr, 1);
+  // The queue owns this intrusive node and releases it through destroy().
+  return new TAO_Asynch_Queued_Message (&mb,
+                                        TAO_ORB_Core_instance (),
+                                        nullptr,
+                                        nullptr,
+                                        true);
 }
 
 /// Add a new message at the tail of the queue.
