@@ -141,8 +141,7 @@ namespace ACE
           }
       }
 
-
-    NVPair::NVPair () {}
+    NVPair::NVPair () = default;
 
     NVPair::NVPair (ACE_CString const& first)
       : first_ (first)

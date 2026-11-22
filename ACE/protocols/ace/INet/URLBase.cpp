@@ -62,9 +62,7 @@ namespace ACE
 
     ACE_CString const URL_Base::empty_;
 
-    URL_Base::URL_Base ()
-      {
-      }
+    URL_Base::URL_Base () = default;
 
     URL_Base::~URL_Base () = default;
 
