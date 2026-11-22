@@ -70,6 +70,12 @@ public:
 
   static const IOP::ServiceId SchedulingInfo;
 
+  Server_Interceptor () = delete;
+  Server_Interceptor (Server_Interceptor const &) = delete;
+  Server_Interceptor &operator= (Server_Interceptor const &) = delete;
+  Server_Interceptor (Server_Interceptor &&) = delete;
+  Server_Interceptor &operator= (Server_Interceptor &&) = delete;
+
  private:
   TAO_RTScheduler_Current_var current_;
 };

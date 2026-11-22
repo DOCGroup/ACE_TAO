@@ -85,6 +85,12 @@ public:
   /// @}
 
 private:
+  TAO_UIOP_Transport () = delete;
+  TAO_UIOP_Transport (TAO_UIOP_Transport const &) = delete;
+  TAO_UIOP_Transport &operator= (TAO_UIOP_Transport const &) = delete;
+  TAO_UIOP_Transport (TAO_UIOP_Transport &&) = delete;
+  TAO_UIOP_Transport &operator= (TAO_UIOP_Transport &&) = delete;
+
   /// The connection service handler used for accessing lower layer
   /// communication protocols.
   TAO_UIOP_Connection_Handler *connection_handler_;

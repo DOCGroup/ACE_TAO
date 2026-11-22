@@ -132,6 +132,14 @@ protected:
    * currently used for RTCORBA only.
    */
   CORBA::Short priority_;
+
+private:
+  /// Endpoints should not be copied.
+  TAO_Endpoint () = delete;
+  TAO_Endpoint (TAO_Endpoint const &) = delete;
+  TAO_Endpoint &operator= (TAO_Endpoint const &) = delete;
+  TAO_Endpoint (TAO_Endpoint &&) = delete;
+  TAO_Endpoint &operator= (TAO_Endpoint &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

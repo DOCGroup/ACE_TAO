@@ -34,6 +34,14 @@ public:
                 TAO_ServerRequest &request,
                 CORBA::Object_out foward_to) override;
 
+  /// @}
+
+  TAO_Async_Table_Adapter () = delete;
+  TAO_Async_Table_Adapter (TAO_Async_Table_Adapter const &) = delete;
+  TAO_Async_Table_Adapter &operator= (TAO_Async_Table_Adapter const &) = delete;
+  TAO_Async_Table_Adapter (TAO_Async_Table_Adapter &&) = delete;
+  TAO_Async_Table_Adapter &operator= (TAO_Async_Table_Adapter &&) = delete;
+
 protected:
   /// Helper method to find an object bound in the table.
   void find_object (::IORTable::Locate_ResponseHandler rh,

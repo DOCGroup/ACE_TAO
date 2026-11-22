@@ -99,6 +99,13 @@ namespace TAO
     ~PICurrent () override = default;
 
   private:
+    PICurrent () = delete;
+    PICurrent (PICurrent const &) = delete;
+    PICurrent &operator= (PICurrent const &) = delete;
+    PICurrent (PICurrent &&) = delete;
+    PICurrent &operator= (PICurrent &&) = delete;
+
+  private:
     /// Reference to the orb core.
     TAO_ORB_Core &orb_core_;
 

@@ -93,6 +93,12 @@ public:
                     ACE_Time_Value *max_time_wait = nullptr) override;
 
 private:
+  TAO_SHMIOP_Transport () = delete;
+  TAO_SHMIOP_Transport (TAO_SHMIOP_Transport const &) = delete;
+  TAO_SHMIOP_Transport &operator= (TAO_SHMIOP_Transport const &) = delete;
+  TAO_SHMIOP_Transport (TAO_SHMIOP_Transport &&) = delete;
+  TAO_SHMIOP_Transport &operator= (TAO_SHMIOP_Transport &&) = delete;
+
   /// The connection service handler used for accessing lower layer
   /// communication protocols.
   TAO_SHMIOP_Connection_Handler *connection_handler_;

@@ -32,6 +32,8 @@ namespace TAO
   class TAO_FoxResource_Export FoxResource_Factory : public GUIResource_Factory
   {
   public:
+    explicit FoxResource_Factory (FXApp *app);
+
     FoxResource_Factory () = delete;
     FoxResource_Factory (FoxResource_Factory const &) = delete;
     FoxResource_Factory &operator= (FoxResource_Factory const &) = delete;

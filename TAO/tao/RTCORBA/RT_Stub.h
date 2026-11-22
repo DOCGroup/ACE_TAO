@@ -110,6 +110,13 @@ private:
   CORBA::Policy_var client_protocol_policy_;
 
   bool are_policies_parsed_ {};
+
+private:
+  TAO_RT_Stub () = delete;
+  TAO_RT_Stub (TAO_RT_Stub const &) = delete;
+  TAO_RT_Stub (TAO_RT_Stub &&) = delete;
+  TAO_RT_Stub &operator = (TAO_RT_Stub const &) = delete;
+  TAO_RT_Stub &operator = (TAO_RT_Stub &&) = delete;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

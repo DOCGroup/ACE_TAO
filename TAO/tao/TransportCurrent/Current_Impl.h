@@ -44,12 +44,11 @@ namespace TAO
         void operator= (Current_Impl &&) = delete;
         Current_Impl (TAO_ORB_Core* core, size_t tss_slot_id);
 
-        /**
-         * These are methods exposed by the
-         * PortableInterceptor::Current interface.
-         */
-        //@{
-        CORBA::Long id () override;
+      Current_Impl () = delete;
+      Current_Impl (Current_Impl const &) = delete;
+      Current_Impl (Current_Impl &&) = delete;
+      Current_Impl &operator= (Current_Impl const &) = delete;
+      Current_Impl &operator= (Current_Impl &&) = delete;
 
         CounterT bytes_sent () override;
 

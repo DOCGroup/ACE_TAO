@@ -207,6 +207,13 @@ public:
                              CORBA::Policy_ptr implicit_sched_param,
                              RTScheduling::DistributableThread_ptr dt,
                              TAO_RTScheduler_Current_i* prev_current);
+
+  TAO_RTScheduler_Current_i () = delete;
+  TAO_RTScheduler_Current_i (TAO_RTScheduler_Current_i const &) = delete;
+  TAO_RTScheduler_Current_i &operator= (TAO_RTScheduler_Current_i const &) = delete;
+  TAO_RTScheduler_Current_i (TAO_RTScheduler_Current_i &&) = delete;
+  TAO_RTScheduler_Current_i &operator= (TAO_RTScheduler_Current_i &&) = delete;
+
   virtual ~TAO_RTScheduler_Current_i ();
 
   virtual RTScheduling::DistributableThread_ptr
@@ -282,6 +289,17 @@ private:
 class DTTask : public ACE_Task <ACE_SYNCH>
 {
 public:
+  DTTask (TAO_ORB_Core* orb,
+          DT_Hash_Map* ,
+          std::unique_ptr<TAO_RTScheduler_Current_i> current,
+          RTScheduling::ThreadAction_ptr start,
+          CORBA::VoidData data,
+          const char* name,
+          CORBA::Policy_ptr sched_param,
+          CORBA::Policy_ptr implicit_sched_param);
+
+  ~DTTask () override;
+
   DTTask () = delete;
   DTTask (DTTask const &) = delete;
   DTTask &operator= (DTTask const &) = delete;

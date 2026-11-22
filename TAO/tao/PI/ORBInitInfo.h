@@ -219,7 +219,14 @@ protected:
   void check_validity ();
 
 private:
-  /// Reference to the ORB Core.
+  TAO_ORBInitInfo () = delete;
+  TAO_ORBInitInfo (TAO_ORBInitInfo const &) = delete;
+  TAO_ORBInitInfo &operator= (TAO_ORBInitInfo const &) = delete;
+  TAO_ORBInitInfo (TAO_ORBInitInfo &&) = delete;
+  TAO_ORBInitInfo &operator= (TAO_ORBInitInfo &&) = delete;
+
+private:
+  /// Borrowed ORB Core; this object is valid only during ORB initialization.
   TAO_ORB_Core *orb_core_;
 
   /// The number of arguments in the argument vector passed to

@@ -58,7 +58,14 @@ public:
   bool idle_after_reply () override;
   void connection_closed () override;
   bool has_request () override;
-  //@}
+  /// @}
+
+private:
+  TAO_Exclusive_TMS () = delete;
+  TAO_Exclusive_TMS (TAO_Exclusive_TMS const &) = delete;
+  TAO_Exclusive_TMS (TAO_Exclusive_TMS &&) = delete;
+  TAO_Exclusive_TMS &operator= (TAO_Exclusive_TMS const &) = delete;
+  TAO_Exclusive_TMS &operator= (TAO_Exclusive_TMS &&) = delete;
 
 protected:
   /// Used to generate a different request_id on each call to

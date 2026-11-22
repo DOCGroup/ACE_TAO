@@ -96,6 +96,12 @@ public:
   /// @}
 
 private:
+  TAO_SCIOP_Transport () = delete;
+  TAO_SCIOP_Transport (TAO_SCIOP_Transport const &) = delete;
+  TAO_SCIOP_Transport &operator= (TAO_SCIOP_Transport const &) = delete;
+  TAO_SCIOP_Transport (TAO_SCIOP_Transport &&) = delete;
+  TAO_SCIOP_Transport &operator= (TAO_SCIOP_Transport &&) = delete;
+
   /// Set the Bidirectional context info in the service context list
   void set_bidir_context_info (TAO_Operation_Details &opdetails);
 

@@ -47,7 +47,16 @@ public:
                 ACE_CDR::ULong pending_length) override;
 
 private:
-  /// Pointer to the underlying transport object.
+  TAO_On_Demand_Fragmentation_Strategy () = delete;
+  TAO_On_Demand_Fragmentation_Strategy (TAO_On_Demand_Fragmentation_Strategy const &) = delete;
+  TAO_On_Demand_Fragmentation_Strategy &operator= (
+    TAO_On_Demand_Fragmentation_Strategy const &) = delete;
+  TAO_On_Demand_Fragmentation_Strategy (TAO_On_Demand_Fragmentation_Strategy &&) = delete;
+  TAO_On_Demand_Fragmentation_Strategy &operator= (
+    TAO_On_Demand_Fragmentation_Strategy &&) = delete;
+
+private:
+  /// Borrowed pointer to the underlying transport, which must outlive this strategy.
   TAO_Transport * const transport_;
 
   /// Size of GIOP message at which fragmentation will occur.

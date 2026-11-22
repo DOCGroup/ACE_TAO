@@ -72,7 +72,14 @@ protected:
   ~TAO_Priority_Mapping_Manager () override;
 
 private:
-  TAO_Priority_Mapping *mapping_;
+  TAO_Priority_Mapping_Manager () = delete;
+  TAO_Priority_Mapping_Manager (TAO_Priority_Mapping_Manager const &) = delete;
+  TAO_Priority_Mapping_Manager &operator= (TAO_Priority_Mapping_Manager const &) = delete;
+  TAO_Priority_Mapping_Manager (TAO_Priority_Mapping_Manager &&) = delete;
+  TAO_Priority_Mapping_Manager &operator= (TAO_Priority_Mapping_Manager &&) = delete;
+
+private:
+  std::unique_ptr<TAO_Priority_Mapping> mapping_;
 };
 
 class TAO_RTCORBA_Export TAO_Priority_Mapping_Manager_var

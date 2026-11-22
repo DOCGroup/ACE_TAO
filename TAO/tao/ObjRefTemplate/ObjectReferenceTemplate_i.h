@@ -81,8 +81,16 @@ namespace TAO
      * PortableInterceptor::ObjectReferenceFactory ValueType.
      */
     /// @{
-    CORBA::Object_ptr make_object (char const *repository_id, PortableInterceptor::ObjectId const &id) override;
-    //@}
+    CORBA::Object_ptr make_object (
+      char const *repository_id,
+      PortableInterceptor::ObjectId const &id) override;
+    /// @}
+
+    ObjectReferenceTemplate () = delete;
+    ObjectReferenceTemplate (ObjectReferenceTemplate const &) = delete;
+    ObjectReferenceTemplate &operator= (ObjectReferenceTemplate const &) = delete;
+    ObjectReferenceTemplate (ObjectReferenceTemplate &&) = delete;
+    ObjectReferenceTemplate &operator= (ObjectReferenceTemplate &&) = delete;
 
   protected:
     /**

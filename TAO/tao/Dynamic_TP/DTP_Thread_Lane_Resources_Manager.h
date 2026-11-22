@@ -69,6 +69,14 @@ public:
 
   /// @}
 
+  TAO_DTP_Thread_Lane_Resources_Manager () = delete;
+  TAO_DTP_Thread_Lane_Resources_Manager (TAO_DTP_Thread_Lane_Resources_Manager const &) = delete;
+  TAO_DTP_Thread_Lane_Resources_Manager &operator= (
+    TAO_DTP_Thread_Lane_Resources_Manager const &) = delete;
+  TAO_DTP_Thread_Lane_Resources_Manager (TAO_DTP_Thread_Lane_Resources_Manager &&) = delete;
+  TAO_DTP_Thread_Lane_Resources_Manager &operator= (
+    TAO_DTP_Thread_Lane_Resources_Manager &&) = delete;
+
 protected:
   /// Default lane resources.
   TAO_Thread_Lane_Resources *default_lane_resources_ {};

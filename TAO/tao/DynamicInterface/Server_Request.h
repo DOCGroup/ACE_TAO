@@ -55,6 +55,7 @@ namespace CORBA
 
     /// Destructor.
     ~ServerRequest ();
+    ServerRequest () = delete;
     ServerRequest (ServerRequest const &) = delete;
     ServerRequest &operator= (ServerRequest const &) = delete;
     ServerRequest (ServerRequest &&) = delete;

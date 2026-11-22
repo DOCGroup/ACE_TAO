@@ -89,14 +89,17 @@ public:
   TAO_Adapter *find_adapter (char const *name) const;
 
 private:
-  /**
-   * @name A simple array of adapters.
-   */
-  //@{
-  size_t adapters_capacity_;
-  size_t adapters_count_;
-  TAO_Adapter **adapters_;
-  //@}
+  TAO_Adapter_Registry () = delete;
+  TAO_Adapter_Registry (TAO_Adapter_Registry const &) = delete;
+  TAO_Adapter_Registry &operator= (TAO_Adapter_Registry const &) = delete;
+  TAO_Adapter_Registry (TAO_Adapter_Registry &&) = delete;
+  TAO_Adapter_Registry &operator= (TAO_Adapter_Registry &&) = delete;
+
+  using adapter_type = std::unique_ptr<TAO_Adapter>;
+  using adapter_container_type = std::vector<adapter_type>;
+
+  /// The registry owns adapters after a successful insert, ordered by priority.
+  adapter_container_type adapters_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

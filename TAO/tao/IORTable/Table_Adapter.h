@@ -47,6 +47,14 @@ public:
 
   CORBA::Long initialize_collocated_object (TAO_Stub *stub) override;
 
+  /// @}
+
+  TAO_Table_Adapter () = delete;
+  TAO_Table_Adapter (TAO_Table_Adapter const &) = delete;
+  TAO_Table_Adapter &operator= (TAO_Table_Adapter const &) = delete;
+  TAO_Table_Adapter (TAO_Table_Adapter &&) = delete;
+  TAO_Table_Adapter &operator= (TAO_Table_Adapter &&) = delete;
+
 protected:
   static ACE_Lock * create_lock (TAO_SYNCH_MUTEX &l);
 

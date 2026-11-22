@@ -242,8 +242,14 @@ private:
   void set_giop_flags (TAO_OutputCDR & msg) const;
 
 private:
-  /// Cached ORB_Core pointer...
-  TAO_ORB_Core *orb_core_;
+  TAO_GIOP_Message_Base () = delete;
+  TAO_GIOP_Message_Base (TAO_GIOP_Message_Base const &) = delete;
+  TAO_GIOP_Message_Base &operator= (TAO_GIOP_Message_Base const &) = delete;
+  TAO_GIOP_Message_Base (TAO_GIOP_Message_Base &&) = delete;
+  TAO_GIOP_Message_Base &operator= (TAO_GIOP_Message_Base &&) = delete;
+
+  /// Borrowed ORB core pointer.
+  TAO_ORB_Core * const orb_core_;
 
   /// All the implementations of GIOP message generator and parsers
   TAO_GIOP_Message_Generator_Parser_Impl tao_giop_impl_;

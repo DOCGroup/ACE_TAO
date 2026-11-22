@@ -53,6 +53,12 @@ public:
   int signal ();
 
 private:
+  TAO_LF_Follower () = delete;
+  TAO_LF_Follower (TAO_LF_Follower const &) = delete;
+  TAO_LF_Follower &operator= (TAO_LF_Follower const &) = delete;
+  TAO_LF_Follower (TAO_LF_Follower &&) = delete;
+  TAO_LF_Follower &operator= (TAO_LF_Follower &&) = delete;
+
   /// The Leader/Follower set this Follower belongs to
   TAO_Leader_Follower &leader_follower_;
 

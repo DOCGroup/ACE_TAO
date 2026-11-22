@@ -47,6 +47,12 @@ public:
                     TAO_Acceptor **acceptors_end,
                     CORBA::Short priority = TAO_INVALID_PRIORITY) override;
 
+  TAO_Endpoint_Acceptor_Filter () = delete;
+  TAO_Endpoint_Acceptor_Filter (TAO_Endpoint_Acceptor_Filter const &) = delete;
+  TAO_Endpoint_Acceptor_Filter &operator= (TAO_Endpoint_Acceptor_Filter const &) = delete;
+  TAO_Endpoint_Acceptor_Filter (TAO_Endpoint_Acceptor_Filter &&) = delete;
+  TAO_Endpoint_Acceptor_Filter &operator= (TAO_Endpoint_Acceptor_Filter &&) = delete;
+
 private:
   // this is the list of endpoints as obtained from the policy value supplied
   // to the constructor.

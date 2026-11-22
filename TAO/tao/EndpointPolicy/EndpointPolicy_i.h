@@ -40,7 +40,12 @@ public:
   /// Constructor.
   explicit TAO_EndpointPolicy_i (EndpointPolicy::EndpointList const &value);
 
-  TAO_EndpointPolicy_i (TAO_EndpointPolicy_i const& rhs);
+  TAO_EndpointPolicy_i (TAO_EndpointPolicy_i const &rhs);
+
+  TAO_EndpointPolicy_i () = delete;
+  TAO_EndpointPolicy_i (TAO_EndpointPolicy_i &&) = delete;
+  TAO_EndpointPolicy_i &operator= (TAO_EndpointPolicy_i &&) = delete;
+
   ~TAO_EndpointPolicy_i () override = default;
 
   /// Returns a copy of this policy.

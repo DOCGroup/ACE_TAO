@@ -59,6 +59,11 @@ public:
                              ACE_Allocator *alloc,
                              bool is_heap_allocated);
   ~TAO_Asynch_Queued_Message () override;
+  TAO_Asynch_Queued_Message () = delete;
+  TAO_Asynch_Queued_Message (TAO_Asynch_Queued_Message const &) = delete;
+  TAO_Asynch_Queued_Message &operator= (TAO_Asynch_Queued_Message const &) = delete;
+  TAO_Asynch_Queued_Message (TAO_Asynch_Queued_Message &&) = delete;
+  TAO_Asynch_Queued_Message &operator= (TAO_Asynch_Queued_Message &&) = delete;
 
   /**
    * @name Implement the Template Methods from TAO_Queued_Message

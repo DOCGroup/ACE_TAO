@@ -73,7 +73,13 @@ public:
 
   void current_factory (PortableInterceptor::ObjectReferenceFactory *current_factory) override;
 
-  //@}
+  /// @}
+
+  TAO_IORInfo () = delete;
+  TAO_IORInfo (TAO_IORInfo const &) = delete;
+  TAO_IORInfo &operator= (TAO_IORInfo const &) = delete;
+  TAO_IORInfo (TAO_IORInfo &&) = delete;
+  TAO_IORInfo &operator= (TAO_IORInfo &&) = delete;
 
   /// Invalidate this IORInfo instance.
   /**

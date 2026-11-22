@@ -1029,6 +1029,12 @@ protected:
   int notify_reactor_now ();
 
 private:
+  TAO_Transport () = delete;
+  TAO_Transport (TAO_Transport const &) = delete;
+  TAO_Transport (TAO_Transport &&) = delete;
+  TAO_Transport &operator= (TAO_Transport const &) = delete;
+  TAO_Transport &operator= (TAO_Transport &&) = delete;
+
   /// Assume the lock is held
   void send_connection_closed_notifications_i ();
 
@@ -1182,6 +1188,13 @@ private:
     bool acquired () const;
 
   private:
+    /// A guard represents one dispatch and cannot transfer ownership.
+    Active_Request_Guard () = delete;
+    Active_Request_Guard (Active_Request_Guard const &) = delete;
+    Active_Request_Guard &operator= (Active_Request_Guard const &) = delete;
+    Active_Request_Guard (Active_Request_Guard &&) = delete;
+    Active_Request_Guard &operator= (Active_Request_Guard &&) = delete;
+
     /// Transport whose synchronous request is being tracked.
     TAO_Transport &transport_;
 

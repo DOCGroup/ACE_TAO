@@ -42,6 +42,12 @@ public:
   virtual void update_item (TAO_Transport& transport) = 0;
 
 private:
+  TAO_Connection_Purging_Strategy () = delete;
+  TAO_Connection_Purging_Strategy (TAO_Connection_Purging_Strategy const &) = delete;
+  TAO_Connection_Purging_Strategy &operator= (TAO_Connection_Purging_Strategy const &) = delete;
+  TAO_Connection_Purging_Strategy (TAO_Connection_Purging_Strategy &&) = delete;
+  TAO_Connection_Purging_Strategy &operator= (TAO_Connection_Purging_Strategy &&) = delete;
+
   /// The maximum number of cache entries
   int const cache_maximum_;
 };

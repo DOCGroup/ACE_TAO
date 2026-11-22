@@ -188,6 +188,13 @@ public:
   */
 
 private:
+  TAO_ClientRequestInfo () = delete;
+  TAO_ClientRequestInfo (TAO_ClientRequestInfo const &) = delete;
+  TAO_ClientRequestInfo &operator= (TAO_ClientRequestInfo const &) = delete;
+  TAO_ClientRequestInfo (TAO_ClientRequestInfo &&) = delete;
+  TAO_ClientRequestInfo &operator= (TAO_ClientRequestInfo &&) = delete;
+
+private:
   bool parameter_list (Dynamic::ParameterList &param_list);
 
   bool exception_list (Dynamic::ExceptionList &exception_list);

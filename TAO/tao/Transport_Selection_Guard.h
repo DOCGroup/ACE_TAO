@@ -91,9 +91,12 @@ namespace TAO
       return *this;
     }
 
-  Transport_Selection_Guard& operator=(const Transport_Selection_Guard& rhs) {
-    if (this != std::addressof (rhs))
-      {
+  private:
+    Transport_Selection_Guard () = delete;
+    Transport_Selection_Guard (Transport_Selection_Guard const &) = delete;
+    Transport_Selection_Guard (Transport_Selection_Guard &&) = delete;
+    Transport_Selection_Guard &operator= (Transport_Selection_Guard &&) = delete;
+
 #if TAO_HAS_TRANSPORT_CURRENT == 1
         prev_ = rhs.prev_;
 #endif  /* TAO_HAS_TRANSPORT_CURRENT == 1 */

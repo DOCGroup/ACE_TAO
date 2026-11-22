@@ -35,6 +35,8 @@ namespace TAO
   class TAO_QtResource_Export QtResource_Factory : public GUIResource_Factory
   {
   public:
+    explicit QtResource_Factory (QApplication *qapp);
+
     QtResource_Factory () = delete;
     QtResource_Factory (QtResource_Factory const &) = delete;
     QtResource_Factory &operator= (QtResource_Factory const &) = delete;

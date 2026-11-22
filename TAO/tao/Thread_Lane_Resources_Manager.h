@@ -65,6 +65,15 @@ public:
   TAO_LF_Strategy &lf_strategy ();
   /// @}
 
+private:
+  TAO_Thread_Lane_Resources_Manager () = delete;
+  TAO_Thread_Lane_Resources_Manager (TAO_Thread_Lane_Resources_Manager const &) = delete;
+  TAO_Thread_Lane_Resources_Manager &operator= (
+    TAO_Thread_Lane_Resources_Manager const &) = delete;
+  TAO_Thread_Lane_Resources_Manager (TAO_Thread_Lane_Resources_Manager &&) = delete;
+  TAO_Thread_Lane_Resources_Manager &operator= (
+    TAO_Thread_Lane_Resources_Manager &&) = delete;
+
 protected:
   /// The ORB Core.
   TAO_ORB_Core * const orb_core_;

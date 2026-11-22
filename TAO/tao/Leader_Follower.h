@@ -195,6 +195,12 @@ public:
   int defer_event (ACE_Event_Handler *);
 
 private:
+  TAO_Leader_Follower () = delete;
+  TAO_Leader_Follower (TAO_Leader_Follower const &) = delete;
+  TAO_Leader_Follower &operator= (TAO_Leader_Follower const &) = delete;
+  TAO_Leader_Follower (TAO_Leader_Follower &&) = delete;
+  TAO_Leader_Follower &operator= (TAO_Leader_Follower &&) = delete;
+
   /// Shortcut to obtain the TSS resources of the orb core.
   TAO_ORB_Core_TSS_Resources *get_tss_resources () const;
 
@@ -311,6 +317,12 @@ public:
   ~TAO_LF_Client_Thread_Helper ();
 
 private:
+  TAO_LF_Client_Thread_Helper () = delete;
+  TAO_LF_Client_Thread_Helper (TAO_LF_Client_Thread_Helper const &) = delete;
+  TAO_LF_Client_Thread_Helper &operator= (TAO_LF_Client_Thread_Helper const &) = delete;
+  TAO_LF_Client_Thread_Helper (TAO_LF_Client_Thread_Helper &&) = delete;
+  TAO_LF_Client_Thread_Helper &operator= (TAO_LF_Client_Thread_Helper &&) = delete;
+
   /// Reference to leader/followers object.
   TAO_Leader_Follower &leader_follower_;
 };
@@ -325,6 +337,12 @@ public:
   ~TAO_LF_Client_Leader_Thread_Helper ();
 
 private:
+  TAO_LF_Client_Leader_Thread_Helper () = delete;
+  TAO_LF_Client_Leader_Thread_Helper (TAO_LF_Client_Leader_Thread_Helper const &) = delete;
+  TAO_LF_Client_Leader_Thread_Helper &operator= (TAO_LF_Client_Leader_Thread_Helper const &) = delete;
+  TAO_LF_Client_Leader_Thread_Helper (TAO_LF_Client_Leader_Thread_Helper &&) = delete;
+  TAO_LF_Client_Leader_Thread_Helper &operator= (TAO_LF_Client_Leader_Thread_Helper &&) = delete;
+
   /// Reference to leader/followers object.
   TAO_Leader_Follower &leader_follower_;
 };

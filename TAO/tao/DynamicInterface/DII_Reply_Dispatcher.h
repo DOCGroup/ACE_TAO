@@ -36,6 +36,9 @@ class TAO_DynamicInterface_Export TAO_DII_Deferred_Reply_Dispatcher
   : public TAO_Asynch_Reply_Dispatcher_Base
 {
 public:
+  TAO_DII_Deferred_Reply_Dispatcher (CORBA::Request_ptr req,
+                                     TAO_ORB_Core *orb_core);
+
   TAO_DII_Deferred_Reply_Dispatcher () = delete;
   TAO_DII_Deferred_Reply_Dispatcher (TAO_DII_Deferred_Reply_Dispatcher const &) = delete;
   TAO_DII_Deferred_Reply_Dispatcher &operator= (TAO_DII_Deferred_Reply_Dispatcher const &) = delete;
@@ -74,6 +77,10 @@ class TAO_DynamicInterface_Export TAO_DII_Asynch_Reply_Dispatcher
   : public TAO_Asynch_Reply_Dispatcher_Base
 {
 public:
+  TAO_DII_Asynch_Reply_Dispatcher (Messaging::ReplyHandler_ptr const callback,
+                                     TAO_ORB_Core *orb_core);
+  ~TAO_DII_Asynch_Reply_Dispatcher () override;
+
   TAO_DII_Asynch_Reply_Dispatcher () = delete;
   TAO_DII_Asynch_Reply_Dispatcher (TAO_DII_Asynch_Reply_Dispatcher const &) = delete;
   TAO_DII_Asynch_Reply_Dispatcher &operator= (TAO_DII_Asynch_Reply_Dispatcher const &) = delete;

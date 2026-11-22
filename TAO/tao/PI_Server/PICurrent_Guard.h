@@ -73,6 +73,12 @@ namespace TAO
     ~PICurrent_Guard ();
 
   private:
+    PICurrent_Guard () = delete;
+    PICurrent_Guard (PICurrent_Guard const &) = delete;
+    PICurrent_Guard &operator= (PICurrent_Guard const &) = delete;
+    PICurrent_Guard (PICurrent_Guard &&) = delete;
+    PICurrent_Guard &operator= (PICurrent_Guard &&) = delete;
+
     /// Non-owning source PICurrent implementation whose slot table is copied.
     PICurrent_Impl *src_ {};
 

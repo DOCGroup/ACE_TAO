@@ -39,6 +39,12 @@ namespace TAO
 class TAO_ZIOP_Export TAO_ZIOP_Stub : public TAO_Stub
 {
 public:
+  TAO_ZIOP_Stub (char const *repository_id,
+                 TAO_MProfile const &profiles,
+                 TAO_ORB_Core *orb_core);
+
+  ~TAO_ZIOP_Stub () override;
+
   TAO_ZIOP_Stub () = delete;
   TAO_ZIOP_Stub (TAO_ZIOP_Stub const &) = delete;
   TAO_ZIOP_Stub (TAO_ZIOP_Stub &&) = delete;
