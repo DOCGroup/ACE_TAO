@@ -32,5 +32,5 @@ Test_i::send_message (char const *user_name, char const *subject, char *& messag
       ACE_OS::sprintf(mb->wr_ptr (), "0");
       terminator_.putq(mb);
     }
-  return 1;
+  return true;
 }

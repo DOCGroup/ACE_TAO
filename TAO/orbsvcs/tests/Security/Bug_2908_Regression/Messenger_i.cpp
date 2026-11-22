@@ -22,10 +22,10 @@ Messenger_i::send_message (char const *, char const *, char *&)
   // Narrow the Messenger object reference
   Messenger_var messenger = Messenger::_narrow (obj.in ());
   if (CORBA::is_nil (messenger.in ()))
-  {
-    ACE_ERROR ((LM_ERROR, "ERROR: Not a Messenger reference\n"));
-    return 1;
-  }
+    {
+      ACE_ERROR ((LM_ERROR, "ERROR: Not a Messenger reference\n"));
+      return true;
+    }
 
   Client_Task client_task (orb_.in (),
                            messenger.in (),

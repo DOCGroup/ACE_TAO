@@ -1077,8 +1077,10 @@ ECM_Local_Federation::subscribed_bit (int i, CORBA::Boolean x)
 CORBA::Boolean
 ECM_Local_Federation::subscribed_bit (int i) const
 {
-  if (i > this->consumer_types ())
-    return 0;
+  if (i >= this->consumer_types ())
+  {
+    return false;
+  }
   return this->subscription_subset_[i];
 }
 

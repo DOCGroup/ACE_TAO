@@ -128,14 +128,16 @@ Test_Bounded_String::check_validity ()
 {
   CORBA::ULong len = std::strlen (this->in_);
 
-  if (!std::strcmp (this->in_, this->out_) &&
-      !std::strcmp (this->in_, this->ret_) &&
-      std::strlen (this->inout_) == 2*len &&
-      !ACE_OS::strncmp (this->in_, this->inout_, len) &&
-      !ACE_OS::strncmp (this->in_, &this->inout_[len], len))
-    return 1;
+  if (!std::strcmp (this->in_.in (), this->out_.in ()) &&
+      !std::strcmp (this->in_.in (), this->ret_.in ()) &&
+      std::strlen (this->inout_.in ()) == 2*len &&
+      !std::strncmp (this->in_.in (), this->inout_.in (), len) &&
+      !std::strncmp (this->in_.in (), &this->inout_[len], len))
+  {
+    return true;
+  }
 
-  return 0; // otherwise
+  return false; // otherwise
 }
 
 CORBA::Boolean
