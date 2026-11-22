@@ -60,6 +60,7 @@ namespace ACE
       void query ();
 
     private:
+      /// The registry owns this monitor; this query only borrows it.
       Monitor_Base* monitor_ {};
     };
   }

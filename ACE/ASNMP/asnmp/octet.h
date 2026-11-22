@@ -135,9 +135,9 @@ public:
   SnmpSyntax &operator= (SnmpSyntax &val) override;
 
 protected:
-  //----[ instance variables ]
-  char *output_buffer;     // formatted Octet value
-  int validity {};                // validity boolean
+  /// The SmiVALUE C structure owns the octet array through its raw pointer.
+  std::unique_ptr<char[]> output_buffer {};
+  int validity {};
 };
 
 #endif // OCTET_CLS_

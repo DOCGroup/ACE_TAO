@@ -77,13 +77,13 @@ namespace TAO
         /// mechanism.
         ~Current_Impl () override;
 
-      private:
-        // The ORB (core) that owes us.
-        TAO_ORB_Core* core_;
+    private:
+      /// Borrowed from the ORB that owns this Current object.
+      TAO_ORB_Core * const core_;
 
       /// The ORB's TSS slot id for the Transport pointer.
-        size_t tss_slot_id_;
-      };
+      size_t const tss_slot_id_;
+    };
   }
 
 }
