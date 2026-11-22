@@ -38,11 +38,6 @@ Gauge32::Gauge32 (Gauge32 const &g)
      valid_flag = 1;
 }
 
-// destructor
-Gauge32::~Gauge32()
-{
-}
-
 /// Syntax type.
 SmiUINT32 Gauge32::get_syntax()
 {
@@ -56,8 +51,8 @@ Gauge32 &Gauge32::operator= (Gauge32 const &uli)
   return *this;
 }
 
-// overloaded assignment
-Gauge32& Gauge32::operator=( const unsigned long int i)
+/// Overloaded assignment.
+Gauge32 &Gauge32::operator= (unsigned long i)
 {
   smival.value.uNumber = i;
   return *this;
@@ -92,7 +87,7 @@ SnmpSyntax& Gauge32::operator=( SnmpSyntax &in_val)
 }
 
 /// Otherwise, act as an unsigned long.
-Gauge32::operator unsigned long()
+Gauge32::operator unsigned long() const
 {
   return smival.value.uNumber;
 }

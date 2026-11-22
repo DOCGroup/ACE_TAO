@@ -70,8 +70,8 @@ SnmpSyntax& Counter32::operator=( SnmpSyntax &in_val){
   return *this;
 }
 
-// overloaded assignment
-Counter32& Counter32::operator=( const unsigned long int i)
+/// Overloaded assignment.
+Counter32 &Counter32::operator= (unsigned long i)
 {
   this->smival.value.uNumber=i;
   return *this;
@@ -85,7 +85,7 @@ Counter32 &Counter32::operator= (Counter32 const &uli)
 }
 
 /// Otherwise, behave like an unsigned long integer.
-Counter32::operator unsigned long()
+Counter32::operator unsigned long() const
 {
   return this->smival.value.uNumber;
 }
