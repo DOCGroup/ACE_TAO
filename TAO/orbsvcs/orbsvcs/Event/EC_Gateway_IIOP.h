@@ -84,10 +84,10 @@ public:
   /// Disconnect and shutdown the gateway
   int shutdown ();
 
-  // The following methods are documented in the base class.
-  virtual void close () override;
-  virtual void update_consumer (RtecEventChannelAdmin::ConsumerQOS const& sub) override;
-  virtual void update_supplier (RtecEventChannelAdmin::SupplierQOS const& pub) override;
+  /// These methods are documented in the base class.
+  void close () override;
+  void update_consumer (RtecEventChannelAdmin::ConsumerQOS const &sub) override;
+  void update_supplier (RtecEventChannelAdmin::SupplierQOS const &pub) override;
 
   /// Reconnect the gateway to the consumer event channel using the existing QoS.
   void reconnect_consumer_ec();

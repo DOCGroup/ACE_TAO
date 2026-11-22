@@ -157,6 +157,8 @@ public:
   TAO_Import_Attributes& operator= (TAO_Import_Attributes&&) = delete;
   TAO_Import_Attributes (const TAO_Import_Attributes_i& attrs);
 
+  /// Search cardinality determines the maximum number of offers searched
+  /// before not considering other offers.
   CORBA::ULong def_search_card () override;
 
   CORBA::ULong max_search_card () override;

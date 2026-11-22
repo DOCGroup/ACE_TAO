@@ -236,11 +236,9 @@ public:
   operator CORBA::ULongLong () const;
   operator CORBA::LongLong () const;
   operator CORBA::Double () const;
-  operator char const *() const;
-  operator CORBA::Any const* () const;
+  operator const char* () const;
+  operator const CORBA::Any* () const;
   /// @}
-
-  // Return the type represented by this MysteryOperand.
 
   friend TAO_Trading_Serv_Export bool
     operator< (TAO_Literal_Constraint const& left,
