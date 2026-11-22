@@ -211,7 +211,7 @@ namespace TAO
 
     ///// Support for object group persistent /////
 
-    // Lazily read groups from store
+    /// Lazily read groups from store.
     bool groups_read_ {};
     Storable_Factory * storable_factory_ {};
   };

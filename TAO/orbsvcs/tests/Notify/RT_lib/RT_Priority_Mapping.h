@@ -35,7 +35,8 @@ public:
 
 protected:
   /// The Priority Mapping helper.
-  RTCORBA::PriorityMapping *priority_mapping_ {};
+  /// Borrowed from PriorityMappingManager, which owns the mapping.
+  RTCORBA::PriorityMapping* priority_mapping_ {};
 };
 
 #include /**/ "ace/post.h"

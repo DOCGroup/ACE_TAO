@@ -52,14 +52,18 @@ public:
   FLOW_SPEC_HASH_MAP& map ();
 
 private:
-  // The Service Provider is currently set to NULL for all ACE_QoS.
+  using FLOW_SPEC_HASH_MAP =
+    ACE_Hash_Map_Manager<ACE_CString, ACE_Flow_Spec *, ACE_Null_Mutex>;
+
+  /// The Service Provider is currently set to NULL for all ACE_QoS.
   static const iovec iov_;
 
-  // A NO_TRAFFIC flow spec. Senders set the receiving qos to this
-  // while the receivers set the sending qos to this.
-  ACE_Flow_Spec *default_traffic_;
+  /// A NO_TRAFFIC flow spec. Senders set the receiving qos to this
+  /// while the receivers set the sending qos to this.
+  std::unique_ptr<ACE_Flow_Spec> default_traffic_;
 
-  // A list of flowspecs indexed by the flowspec name.
+  /// The map uses borrowed pointers; the vector owns the flow specs.
+  std::vector<std::unique_ptr<ACE_Flow_Spec>> flow_specs_;
   FLOW_SPEC_HASH_MAP flow_spec_map_;
 };
 
