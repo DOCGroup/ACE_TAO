@@ -236,7 +236,7 @@ dirent_count (ACE_TCHAR const *dir_path,
   for (ACE_DIRENT *directory; (directory = dir.read ()) != nullptr;)
     {
       // Skip the ".." and "." files.
-      if (ACE::isdotdir(directory->d_name) == true)
+      if (ACE::isdotdir(directory->d_name))
       {
         continue;
       }
