@@ -326,7 +326,7 @@ spawn (int proto)
             }
 #elif defined (ACE_HAS_THREADS)
           if (ACE_Thread_Manager::instance ()->spawn
-              (ACE_THR_FUNC (server),
+              (server,
                &server_dgram,
                THR_NEW_LWP | THR_DETACHED) == -1)
             ACE_ERROR_RETURN ((LM_ERROR,
@@ -335,7 +335,7 @@ spawn (int proto)
                                1);
 
           if (ACE_Thread_Manager::instance ()->spawn
-              (ACE_THR_FUNC (client),
+              (client,
                &server_addr,
                THR_NEW_LWP | THR_DETACHED) == -1)
             ACE_ERROR_RETURN ((LM_ERROR,
