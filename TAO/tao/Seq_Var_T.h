@@ -78,7 +78,7 @@ public:
   TAO_FixedSeq_Var_T (TAO_FixedSeq_Var_T<T> const &);
 
   /// Fixed-size base types only.
-  TAO_FixedSeq_Var_T (T const &);
+  TAO_FixedSeq_Var_T (const T &);
 
   TAO_FixedSeq_Var_T & operator= (T *);
   TAO_FixedSeq_Var_T & operator= (TAO_FixedSeq_Var_T<T> const &);

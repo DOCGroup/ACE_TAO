@@ -31,9 +31,9 @@ namespace TAO
 
       TAO_Protocol_Item *item = nullptr;
 
-      // If a protocol factory is obtained from the Service
-      // Configurator then do not transfer ownership to the
-      // TAO_Protocol_Item.
+      /// If a protocol factory is obtained from the Service
+      /// Configurator then do not transfer ownership to the
+      /// TAO_Protocol_Item.
       bool transfer_ownership {};
 
       protocol_factory =

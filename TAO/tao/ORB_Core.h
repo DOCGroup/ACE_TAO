@@ -672,7 +672,7 @@ public:
 
   /// Resolve an initial reference via the -ORBInitRef and
   /// -ORBDefaultInitRef options.
-  CORBA::Object_ptr resolve_rir (char const *name);
+  CORBA::Object_ptr resolve_rir (const char *name);
 
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
   /// Resolve the RT ORB reference for this ORB.

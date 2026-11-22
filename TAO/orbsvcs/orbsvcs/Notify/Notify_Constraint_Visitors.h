@@ -80,7 +80,7 @@ protected:
                        int op_type);
 
   /// These use dynamic anys to look inside the ETCL component.
-  CORBA::Boolean sequence_does_contain (CORBA::Any const *any,
+  CORBA::Boolean sequence_does_contain (const CORBA::Any *any,
                                         TAO_ETCL_Literal_Constraint &item);
   CORBA::Boolean array_does_contain (CORBA::Any const *any,
                                      TAO_ETCL_Literal_Constraint &item);

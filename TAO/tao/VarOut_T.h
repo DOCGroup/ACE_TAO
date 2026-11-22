@@ -67,13 +67,13 @@ public:
   TAO_Fixed_Var_T (TAO_Fixed_Var_T<T> const &);
 
   /// Fixed-size types only.
-  TAO_Fixed_Var_T (T const &);
+  TAO_Fixed_Var_T (const T &);
 
   TAO_Fixed_Var_T & operator= (T *);
   TAO_Fixed_Var_T & operator= (TAO_Fixed_Var_T<T> const &);
 
   /// Fixed-size types only.
-  TAO_Fixed_Var_T & operator= (T const &);
+  TAO_Fixed_Var_T & operator= (const T &);
 
   operator T const & () const;
   operator T & ();

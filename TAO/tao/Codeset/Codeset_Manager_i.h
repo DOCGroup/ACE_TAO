@@ -106,10 +106,6 @@ private:
   CONV_FRAME::CodeSetId intersectionOf (CONV_FRAME::CodeSetComponent &,
                                         CONV_FRAME::CodeSetComponent &);
 
-  // determine compatibility between two codesets via the codeset
-  // registry
-  int isCompatible (CONV_FRAME::CodeSetId,  CONV_FRAME::CodeSetId);
-
   /// traverse the list of codeset factories, populating the list of
   /// conversion codeset values with the translated codeset id from
   /// each factory that has a matching native codeset. Those factories

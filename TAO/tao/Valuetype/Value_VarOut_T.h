@@ -71,6 +71,11 @@ public:
   T * ptr () const;
 
 private:
+  /// Prevent widening assignment.
+  TAO_Value_Var_T (TAO_Base_var const &) = delete;
+  void operator= (TAO_Base_var const &) = delete;
+
+private:
   T * ptr_ {};
 };
 
