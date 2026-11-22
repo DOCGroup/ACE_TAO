@@ -70,7 +70,7 @@ run_main (int, ACE_TCHAR *[])
 
   if (ACE_Thread_Manager::instance ()->spawn_n
       (n_threads,
-       ACE_THR_FUNC (worker),
+       worker,
        nullptr,
        THR_NEW_LWP) == -1)
     {
