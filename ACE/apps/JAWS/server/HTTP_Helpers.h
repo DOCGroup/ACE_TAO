@@ -93,7 +93,7 @@ public:
 
 private:
   /// Singleton pattern is afoot here.
-  static char const *Reason[MAX_STATUS_CODE + 1];
+  static const char *Reason[MAX_STATUS_CODE + 1];
   static int instance_;
   static ACE_SYNCH_MUTEX lock_;
 };
