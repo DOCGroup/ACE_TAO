@@ -1,3 +1,5 @@
+// -*- C++ -*-
+
 /**
  *  @file ATM_QoS.h
  *  @author Joe Hoffert
