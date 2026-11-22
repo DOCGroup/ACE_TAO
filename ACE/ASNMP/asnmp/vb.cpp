@@ -35,49 +35,33 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_Memory.h"
 
-//---------------[ Vb::Vb() ]--------------------------------------
-// makes an vb, unitialized
-Vb::Vb(): output_(0), iv_vb_value_(0),
-    exception_status_(SNMP_CLASS_SUCCESS)
+/// Construct an uninitialized variable binding.
+Vb::Vb ()
 {
 }
 
-//---------------[ Vb::Vb( const Oid &oid) ]-----------------------------
-// makes a vb with oid portion initialized
-Vb::Vb( Oid const &oid):  output_(0), iv_vb_oid_(oid), iv_vb_value_(0),
- exception_status_(SNMP_CLASS_SUCCESS)
+/// Construct a variable binding with its OID initialized.
+Vb::Vb (Oid const &oid)
+  : iv_vb_oid_ (oid)
 {
 }
 
-//---------------[ Vb::Vb( const Oid &oid, const SmiSyntax &val) ]-------
-Vb::Vb( Oid const &oid, SnmpSyntax const &val, const SmiUINT32 status):
-  output_(0), iv_vb_oid_(oid), iv_vb_value_(0), exception_status_(status)
+Vb::Vb (Oid const &oid, SnmpSyntax const &val, SmiUINT32 status)
+  : iv_vb_oid_ (oid), iv_vb_value_ (val.clone ()), exception_status_ (status)
 {
   // iv_vb_value_ = recast_smi_object(val);  // allocate and construct object
   iv_vb_value_ = val.clone();
 }
 
-//---------------[ Vb::Vb( const Vb &vb) ]-----------------------------
-// copy constructor
-Vb::Vb( Vb const &vb): output_(0), iv_vb_value_(0)
+Vb::Vb (Vb const &vb)
 {
    *this = vb;
 }
 
-//---------------[ Vb::~Vb() ]------------------------------------------
-// destructor
-// if the vb has a oid or an octect string then
-// the associated memory needs to be freed
-Vb::~Vb()
-{
-  free_vb();
-  delete [] output_; // formatting buffer if it exists
-}
+/// Release the OID and value storage owned by this variable binding.
+Vb::~Vb() = default;
 
-
-//--------------[ Vb::valid() ]-----------------------------------------
-// returns validity of a Vb object
-// must have a valid oid and value
+/// Return whether this variable binding has a valid OID and value.
 int Vb::valid () const
 {
    if ( iv_vb_oid_.valid() && (iv_vb_value_ && iv_vb_value_->valid()) )
@@ -86,11 +70,7 @@ int Vb::valid () const
      return 0;
 }
 
-
-//---------------[ Vb& Vb::operator=( const Vb &vb) ]--------------------
-// overloaded assignment allows assigning one Vb to another
-// this involves deep memory thus target vb needs to be freed
-// before assigning source
+/// Assign another variable binding, cloning its value.
 Vb &Vb::operator= (Vb const &vb)
 {
    free_vb();    // free up target to begin with
@@ -310,8 +290,6 @@ int Vb::get_value (Oid &s)
    }
 }
 
-
-//---------------[ Vb::get_value( Value &val) ]--------
 int Vb::get_value (SnmpSyntax &val)
 {
   if (iv_vb_value_) {
@@ -346,7 +324,7 @@ SmiUINT32 Vb::get_syntax ()
   }
 }
 
-// return the printabel value
+/// Return the printable value.
 char const *Vb::to_string_value ()
 {
   if (iv_vb_value_)
@@ -377,7 +355,7 @@ char const *Vb::to_string ()
 }
 
 /// Set the exception status.
-void set_exception_status( Vb *vb, const SmiUINT32 status)
+void set_exception_status (Vb *vb, SmiUINT32 status)
 {
    vb->exception_status_ = status;
 }
