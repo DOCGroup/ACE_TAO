@@ -53,11 +53,6 @@ Counter64::Counter64 (Counter64 const &ctr64)
   smival.value.hNumber.lopart = ctr64.low();
 }
 
-//------------------[ destructor ]---------------------------------
-Counter64::~Counter64()
-{
-}
-
 /// Return the high part.
 unsigned long Counter64::high() const
 {
@@ -71,13 +66,13 @@ unsigned long Counter64::low() const
 }
 
 /// Set the high part.
-void Counter64::set_high( const unsigned long h)
+void Counter64::set_high (unsigned long h)
 {
   smival.value.hNumber.hipart = h;
 }
 
 /// Set the low part.
-void Counter64::set_low( const unsigned long l)
+void Counter64::set_low (unsigned long l)
 {
   smival.value.hNumber.lopart = l;
 }
@@ -91,10 +86,8 @@ long double Counter64::to_long_double () const
   return ld;
 }
 
-
-//-----------[ ld_to_c64( long double ld) ]----------------------------
-// convert a long double to a Counter64
-// semantics changed from prior version
+/// Convert a long double to a Counter64.
+/// Conversion semantics differ from the prior version.
 Counter64 &Counter64::assign (long double ld)
 {
    smival.syntax = sNMP_SYNTAX_CNTR64;
@@ -139,7 +132,7 @@ SnmpSyntax& Counter64::operator=( SnmpSyntax &val)
 }
 
 /// Overloaded assignment.
-Counter64& Counter64::operator=( const ACE_UINT64 rhs)
+Counter64 &Counter64::operator= (ACE_UINT64 rhs)
 {
    smival.value.hNumber.hipart =  static_cast<unsigned long> (rhs >> 32);
    smival.value.hNumber.lopart = static_cast<unsigned long> (rhs);
@@ -155,7 +148,7 @@ Counter64 &Counter64::operator= (Counter64 const &rhs)
 }
 
 /// Otherwise, behave like an unsigned long integer.
-Counter64::operator ACE_UINT64()
+Counter64::operator ACE_UINT64() const
 {
   ACE_UINT64 val = smival.value.hNumber.hipart;
   val = val << 32; // shift right 4 bytes
