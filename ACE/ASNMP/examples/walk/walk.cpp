@@ -217,26 +217,27 @@ int MibIter::next (Vb &vb, char const *&reason)
 
 int walkapp::run ()
 {
-   //----------[ create a ASNMP session ]-----------------------------------
-   if ( snmp_.valid() != SNMP_CLASS_SUCCESS) {
-      cout << "\nASNMP:ERROR:Create session failed: "<<
-          snmp_.error_string()<< "\n";
+  // Create an ASNMP session.
+  if (snmp_.valid () != SNMP_CLASS_SUCCESS)
+    {
+      cout << "\nASNMP:ERROR:Create session failed: "
+           << snmp_.error_string () << "\n";
       return 1;
     }
 
-   //--------[ build up ASNMP object needed ]-------------------------------
-   if (address_.get_port() == 0)
-   {
-     address_.set_port(DEF_AGENT_PORT);
-   }
-   target_.set_address( address_);         // make a target using the address
+  // Build the required ASNMP objects.
+  if (address_.get_port () == 0)
+  {
+    address_.set_port (DEF_AGENT_PORT);
+  }
+  target_.set_address (address_); // make a target using the address
 
-   //-------[ issue the request, blocked mode ]-----------------------------
-   cout << "\nASNMP:INFO:SNMP Version " << (target_.get_version()+ 1) << \
-       " WALK SAMPLE PROGRAM \nOID: " << oid_.to_string() << "\n";
-   target_.get_address(address_); // target updates port used
-   int rc {};
-   char const *name = address_.resolve_hostname(rc);
+  // Issue the request in blocked mode.
+  cout << "\nASNMP:INFO:SNMP Version " << (target_.get_version () + 1)
+       << " WALK SAMPLE PROGRAM \nOID: " << oid_.to_string () << "\n";
+  target_.get_address (address_); // target updates port used
+  int rc {};
+  char const * const name = address_.resolve_hostname (rc);
 
   cout << "Device: " << address_ << " ";
 
