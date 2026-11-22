@@ -174,8 +174,8 @@ GIOP_Buffer::GIOP_Buffer(const char *text,
       const char *id = ACE_OS::strchr(size_str, '[') + 1;
       this->expected_req_id_ = ACE_OS::strtol(id, nullptr, 10);
     }
-  this->sending_ = ACE_OS::strstr(text,"send") ? 0 : 1;
-  this->expected_type_ = ACE_OS::strstr(text,"Request") ? 0 : 1;
+  this->sending_ = std::strstr (text, "send") == nullptr;
+  this->expected_type_ = std::strstr (text, "Request") ? 0 : 1;
 }
 
 void
