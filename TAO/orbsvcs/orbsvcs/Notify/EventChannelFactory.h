@@ -88,6 +88,7 @@ public:
   /// Use the passed in saver factory to generate topology saver objects.
   /// Does not take ownership.
   void set_topology_factory(TAO_Notify::Topology_Factory* sf);
+  /// @}
 
   //-- Topology_Parent
 
