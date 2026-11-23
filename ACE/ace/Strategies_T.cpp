@@ -378,7 +378,7 @@ ACE_Accept_Strategy<SVC_HANDLER, ACE_PEER_ACCEPTOR_2>::accept_svc_handler
   if (this->peer_acceptor_.accept (svc_handler->peer (), // stream
                                    nullptr, // remote address
                                    nullptr, // timeout
-                                   1, // restart
+                                   true, // restart
                                    reset_new_handle  // reset new handler
                                    ) == -1)
     {
