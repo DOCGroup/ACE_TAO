@@ -82,7 +82,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
  * are reports that the different RDTSC's are not always kept
  * in sync.
  * @note Windows "timer chip" (8254-compatible real-time clock):
- * When @c QueryPerformanceCounter() uses the 8254 it has a
+ * When ::QueryPerformanceCounter() uses the 8254 it has a
  * frequency off about 1.193 Mhz (or sometimes 3.579 Mhz?) and
  * reading it requires some time (several thousand cycles).
  */

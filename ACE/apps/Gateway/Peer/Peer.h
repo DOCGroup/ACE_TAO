@@ -205,7 +205,7 @@ class ACE_Svc_Export Peer_Connector : public ACE_Connector<Peer_Handler, ACE_SOC
 {
 public:
   /**
-   * Initialize the @c Peer_Connector.
+   * Initialize the <Peer_Connector>.
    * @note The arguments are
    * ignored.  They are only provided to avoid a compiler warning
    * about hiding the virtual function ACE_Connector<Peer_Handler,
