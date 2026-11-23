@@ -82,8 +82,8 @@ module DsLogAdmin
   /// `retrieve()`.
   interface Iterator
     {
-      /// Returns a maximum of @a how_many records, starting from
-      /// position @a position
+      /// Returns a maximum of <how_many> records, starting from
+      /// position <position>
       RecordList get(in unsigned long position,
                      in unsigned long how_many) raises(InvalidParam);
 
