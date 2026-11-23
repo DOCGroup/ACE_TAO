@@ -92,7 +92,7 @@ protected:
   /// @name Demultiplexing hooks.
   /// @{
 
-  /// Return the underlying <ACE_HANDLE>.
+  /// Return the underlying @c ACE_HANDLE.
   ACE_HANDLE get_handle () const override;
 
   /// Callback method invoked by the @c ACE_Reactor when client events
