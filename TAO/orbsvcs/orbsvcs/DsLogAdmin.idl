@@ -229,8 +229,8 @@ module DsLogAdmin
                        out Iterator i)
         raises(InvalidGrammar, InvalidConstraint);
 
-      /// Retrieve @a how_many records from time @a from_time using
-      /// iterator @a i. Negative @a how_many indicates backwards
+      /// Retrieve <how_many> records from time <from_time> using
+      /// iterator @a i. Negative <how_many> indicates backwards
       /// retrieval
       RecordList retrieve(in TimeT from_time,
                           in long how_many,
@@ -241,7 +241,8 @@ module DsLogAdmin
                           in Constraint c)
         raises(InvalidGrammar, InvalidConstraint);
 
-      /// Delete records matching constraint @a c.
+      /// Delete records matching constraint @a c or with ids in
+      /// <ids>. Both operations return the number of records deleted
       unsigned long delete_records(in string grammar,
                                    in Constraint c)
         raises(InvalidGrammar, InvalidConstraint);
