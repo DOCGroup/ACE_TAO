@@ -233,8 +233,8 @@ protected:
   ACE_TCHAR const *persistence_dir_ {};
 
   /// Address to be used for memory mapping Naming Service state file,
-  /// identified by the <persistence_file_name_>.
-  void *base_address_;
+  /// identified by the @c persistence_file_name_.
+  void *base_address_ {TAO_NAMING_BASE_ADDR};
 
   /// If not zero use flat file persistence
   int use_storable_context_;

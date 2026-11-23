@@ -192,9 +192,9 @@ public:
   /**
    * Delete the naming context.  The user should take care to @c unbind any
    * bindings in which the given context is bound to some names, to
-   * avoid dangling references when invoking <destroy> operation.
-   * @note <destroy> is a no-op on the root context.
-   * @note after <destroy> is invoked on a Naming Context, all
+   * avoid dangling references when invoking @c destroy operation.
+   * @note @c destroy is a no-op on the root context.
+   * @note after @c destroy is invoked on a Naming Context, all
    * BindingIterators associated with that Naming Context are also destroyed.
    */
   void destroy () override;
@@ -249,9 +249,9 @@ protected:
   PortableServer::POA_var poa_;
 
   /**
-   * ID with which we are registered with <poa_>.
-   * @note if <poa_id_> is equivalent to TAO_ROOT_NAMING_CONTEXT, then this Naming Context
-   * is the root Naming Context for the server, i.e., it is un<destroy>able.
+   * ID with which we are registered with @c poa_.
+   * @note if @c poa_id_ is equivalent to TAO_ROOT_NAMING_CONTEXT, then this Naming Context
+   * is the root Naming Context for the server, i.e., it is un@c destroyable.
    */
   ACE_CString poa_id_;
 };
