@@ -133,7 +133,7 @@ public:
    *    o  If @a whence is @c SEEK_END, the positions are set to the size
    *       of the stream plus @a offset.
    *
-   *  If offset is greater than EOF, both <get> and <recv> are set to EOF.
+   *  If @a offset is greater than EOF, both positions are set to EOF.
    *  @note special return value is returned to indicate this condition.
    */
   virtual ACE_OFF_T seek (ACE_OFF_T offset, int whence = SEEK_CUR);
@@ -161,8 +161,8 @@ private:
   /// Memory-mapped file that we're iterating over.
   ACE_Mem_Map mem_map_;
 
-  /// Pointer to the address where the next <recv> method will start.
-  char *recv_pos_ {};
+  /// Pointer to the address where the next @c recv() call will start.
+  char *recv_pos_;
 
   /**
    *  Pointer to the address where the next @c get_char() call will
