@@ -108,8 +108,8 @@ public:
 
 protected:
   /// Constructor. The @a event argument is not used on POSIX.
-  ACE_POSIX_Asynch_Result (ACE_Handler::Proxy_Ptr const &handler_proxy,
-                           void const * act,
+  ACE_POSIX_Asynch_Result (const ACE_Handler::Proxy_Ptr &handler_proxy,
+                           const void* act,
                            ACE_HANDLE event,
                            u_long offset,
                            u_long offset_high,

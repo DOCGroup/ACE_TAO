@@ -302,7 +302,7 @@ public:
   /// @name Suspend and resume handlers
   /// @{
 
-  /// Temporarily suspend the <Event_Handler> associated with @a eh.
+  /// Temporarily suspend the @c ACE_Event_Handler associated with @a eh.
   int suspend_handler (ACE_Event_Handler *eh) override;
 
   /// Temporarily suspend the Event_Handler associated with @a handle.

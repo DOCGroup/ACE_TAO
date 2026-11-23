@@ -123,7 +123,7 @@ public:
 #endif
 
   /// Send @a len bytes via Win32 @c WriteFile using overlapped I/O.
-  ssize_t send (void const *buf, size_t len, ACE_OVERLAPPED *overlapped) const;
+  ssize_t send (const void *buf, size_t len, ACE_OVERLAPPED *overlapped) const;
 
   /// Recv @a len bytes via Win32 @c ReadFile using overlapped I/O.
   ssize_t recv (void *buf, size_t len, ACE_OVERLAPPED *overlapped) const;

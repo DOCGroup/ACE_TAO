@@ -134,14 +134,11 @@ public:
   ACE_HANDLE max_set () const;
 
   /**
-   * Width argument for a system @c select call using this handle set.
-   *
-   * On bitmap builds this is the highest handle in the set + 1 (0 for an
-   * empty set). On Windows it is always 0, also for a non-empty set,
-   * because Winsock ignores the width. On MQX it is the number of
-   * entries in the descriptor array. The value is therefore only
-   * meaningful as the first argument of @c select() or as the argument
-   * of sync(); do not use it as a handle, a handle count, or a loop bound.
+   * Rescan the underlying @c fd_set up to handle @a max to find the new
+   * <max_handle> (highest bit set) and <size> (how many bits set) values.
+   * This is useful for evaluating the changes after the handle set has
+   * been manipulated in some way other than member functions; for example,
+   * after @c select() modifies @c fd_set.
    */
   int select_width () const;
 

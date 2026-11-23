@@ -107,7 +107,7 @@ public:
 #endif
 
   /// Send @a n bytes via Win32 @c WriteFile using overlapped I/O.
-  ssize_t send (void const *buf,
+  ssize_t send (const void *buf,
                 size_t n,
                 ACE_OVERLAPPED *overlapped) const;
 
