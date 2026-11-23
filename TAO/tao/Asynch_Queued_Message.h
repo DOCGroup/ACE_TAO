@@ -92,6 +92,8 @@ protected:
    * @param abs_timeout The time after which this  message should be expired.
    *
    * @param alloc Allocator used for creating @c this object.
+   *
+   * @param is_heap_allocated Whether this object was allocated from the heap.
    */
   TAO_Asynch_Queued_Message (char *buf,
                              TAO_ORB_Core *oc,
