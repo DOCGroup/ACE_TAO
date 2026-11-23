@@ -1,7 +1,7 @@
 /**
  *  @file Thread_Timer_Queue_Test.cpp
  *
- *    @brief This test exercises the @c ACE_Thread_Timer_Queue_Adapter
+ *    This test exercises the @c ACE_Thread_Timer_Queue_Adapter
  *    using an @c ACE_Timer_Heap.
  *
  *  @author Carlos O'Ryan <coryan@cs.wustl.edu> and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>

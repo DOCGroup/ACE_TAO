@@ -1,7 +1,7 @@
 /**
  *  @file tss2.cpp
  *
- *   @brief This program tests various features of ACE_Thread and the
+ *   This program tests various features of ACE_Thread and the
  *   thread-specific storage variant of @c ACE_Singleton.
  *
  *  @author Prashant Jain and Doug Schmidt

@@ -27,8 +27,9 @@
 class ExitHandler : public ACE_Event_Handler
 {
 public:
-  ExitHandler (char const *name);
-  /// Called when object is removed from the <ACE_Reactor>.
+  explicit ExitHandler (char const *name);
+
+  /// Called when object is removed from the @c ACE_Reactor.
   ~ExitHandler () override;
   ExitHandler (ExitHandler const &) = delete;
   ExitHandler (ExitHandler &&) = delete;

@@ -48,8 +48,8 @@ public:
   Command &operator= (Command const &) = delete;
   Command &operator= (Command &&) = delete;
 
-  /// Invokes the method <action_> from the object <receiver_>.
-  virtual int execute (void *arg);
+  /// Invokes the method @c action_ from the object @c receiver_.
+  int execute (void *arg);
 
 private:
   /// object where the method resides.

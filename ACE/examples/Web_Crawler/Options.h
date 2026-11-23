@@ -61,7 +61,7 @@ public:
 
   /// Return the timeout used to prevent hanging on @c recv and
   /// @c connect calls to broken servers.
-  ACE_Time_Value const *timeout () const;
+  const ACE_Time_Value *timeout () const;
 
   /// @name Command processor
   /// @{
