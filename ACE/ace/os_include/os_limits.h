@@ -7,6 +7,9 @@
  *  @note PATH_MAX is used instead of _POSIX_PATH_MAX because POSIX defines
  *  _POSIX_PATH_MAX as the minimum maximum value for PATH_MAX (256).
  *
+ *  @note PATH_MAX is used instead of _POSIX_PATH_MAX because POSIX defines
+ *  _POSIX_PATH_MAX as the minimum maximum value for PATH_MAX (256).
+ *
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

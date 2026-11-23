@@ -7,6 +7,9 @@
  *  @note AF_ANY must be defined after sys/socket.h is included so the
  *  AF_FILE definition is available on Linux/glibc2.
  *
+ *  @note AF_ANY must be defined after sys/socket.h is included so the
+ *  AF_FILE definition is available on Linux/glibc2.
+ *
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
