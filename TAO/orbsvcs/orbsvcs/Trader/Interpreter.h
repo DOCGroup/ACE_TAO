@@ -46,7 +46,7 @@ public:
   TAO_Interpreter& operator= (TAO_Interpreter&&) = delete;
 
 private:
-  /// This mutex protects the <build_tree> method from reentrance.
+  /// This mutex protects the @c build_tree method from reentrance.
   static TAO_SYNCH_MUTEX parserMutex__;
 };
 

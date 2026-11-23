@@ -41,8 +41,9 @@ class TAO_Naming_Serv_Export TAO_Naming_Context :
   public virtual POA_CosNaming::NamingContextExt
 {
 public:
-  /// Constructor.  Initializes <impl_> with a concrete implementation.
-  TAO_Naming_Context (TAO_Naming_Context_Impl *impl);
+  /// Constructor.  Initializes @c impl_ with a concrete implementation.
+  explicit TAO_Naming_Context (TAO_Naming_Context_Impl *impl);
+
   ~TAO_Naming_Context () override;
   TAO_Naming_Context (TAO_Naming_Context const &) = delete;
   TAO_Naming_Context &operator= (TAO_Naming_Context const &) = delete;
