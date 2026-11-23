@@ -1,3 +1,4 @@
+
 /**
  *  @file Stub.h
  *  @author  Portions Copyright 1994-1995 by Sun Microsystems Inc.

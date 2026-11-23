@@ -1,3 +1,4 @@
+
 /**
  *  @file Struct_TypeCode_Static.h
  *  @brief Header file for static @c tk_struct and @c tk_except

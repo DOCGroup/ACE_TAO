@@ -1,3 +1,4 @@
+
 /**
  *  @file GIOP_Message_Base.h
  *  @author Initially Copyrighted by Sun Microsystems Inc., 1994-1995,

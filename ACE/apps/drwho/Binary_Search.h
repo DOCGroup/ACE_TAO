@@ -1,3 +1,4 @@
+
 /**
  *  @file Binary_Search.h
  *  @brief Defines a binary search abstraction for friend records.

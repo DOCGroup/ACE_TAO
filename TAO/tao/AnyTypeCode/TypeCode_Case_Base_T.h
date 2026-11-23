@@ -1,3 +1,4 @@
+
 /**
  *  @file TypeCode_Case_Base_T.h
  *  @brief Header file for @c TAO::TypeCode::Case type.

@@ -1,3 +1,11 @@
+
+#ifndef TAO_AV_BIDIRECTIONAL_FLOWS_RECEIVER_H
+#define TAO_AV_BIDIRECTIONAL_FLOWS_RECEIVER_H
+
+#include <cstdio>
+#include <memory>
+#include <string>
+
 #include "orbsvcs/Naming/Naming_Client.h"
 #include "orbsvcs/AV/AVStreams_i.h"
 #include "orbsvcs/AV/Endpoint_Strategy.h"

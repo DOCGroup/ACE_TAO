@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file ifr_removing_visitor.h
  *  @brief Header file for class ifr_removing_visitor.

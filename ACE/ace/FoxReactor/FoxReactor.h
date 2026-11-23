@@ -1,3 +1,4 @@
+
 /**
  *  @file FoxReactor.h
  *  @author Dmitriy Nikitinskiy <nick@bel.ru>

@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file be_scope.h
  *  @brief Extension of the UTL_Scope CFE class

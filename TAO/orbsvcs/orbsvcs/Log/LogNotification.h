@@ -1,3 +1,4 @@
+
 /**
  *  @file LogNotification.h
  *  @brief Implementation of the DsLogAdmin::LogNotification interface.

@@ -1,4 +1,5 @@
-ACEXML_INLINE ACEXML_Char const *
+
+ACEXML_INLINE const ACEXML_Char *
 ACEXML_Exception::id () const
 {
   return ACEXML_Exception::exception_name_;

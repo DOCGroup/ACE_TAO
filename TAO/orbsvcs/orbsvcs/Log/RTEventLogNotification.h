@@ -1,3 +1,4 @@
+
 /**
  *  @file RTEventLogNotification.h
  *  @brief Methods to enable log-generated events.

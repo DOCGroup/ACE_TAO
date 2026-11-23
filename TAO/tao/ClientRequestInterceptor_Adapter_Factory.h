@@ -1,3 +1,4 @@
+
 /**
  *  @file ClientRequestInterceptor_Adapter_Factory.h
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>

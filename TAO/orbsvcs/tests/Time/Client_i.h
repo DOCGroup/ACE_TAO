@@ -1,3 +1,7 @@
+
+#ifndef TAO_ORBSVCS_TESTS_TIME_CLIENT_I_H
+#define TAO_ORBSVCS_TESTS_TIME_CLIENT_I_H
+
 /**
  *  @file Client_i.h
  *

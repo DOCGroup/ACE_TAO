@@ -1,3 +1,4 @@
+
 /**
  *  @file Hash_Iterator_i.h
  *  @brief Implementation of the DsLogAdmin::Iterator interface.

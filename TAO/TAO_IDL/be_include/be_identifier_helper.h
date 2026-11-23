@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file be_identifier_helper.h
  *  @brief Utilities associated with UTL_Identifier.

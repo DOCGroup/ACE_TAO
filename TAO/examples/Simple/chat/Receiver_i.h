@@ -1,3 +1,4 @@
+
 /**
  *  @file Receiver_i.h
  *  @brief Defines the implementation header for the Receiver interface.

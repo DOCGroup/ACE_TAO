@@ -1,3 +1,4 @@
+
 /**
  *  @file BiDirGIOP.h
  *  @brief Dynamic loader object for BiDir GIOP

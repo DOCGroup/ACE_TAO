@@ -1,3 +1,4 @@
+
 /**
  *  @file default_resource.h
  *  @author Chris Cleeland

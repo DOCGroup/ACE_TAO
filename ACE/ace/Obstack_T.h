@@ -1,3 +1,4 @@
+
 /**
  *  @file Obstack_T.h
  *  @author Doug Schmidt <d.schmidt@vanderbilt.edu>

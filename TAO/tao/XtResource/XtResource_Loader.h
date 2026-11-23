@@ -1,3 +1,4 @@
+
 /**
  *  @file XtResource_Loader.h
  *  @author Marek Brudka <mbrudka@aster.pl>

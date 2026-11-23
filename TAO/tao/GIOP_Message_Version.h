@@ -1,3 +1,4 @@
+
 /**
  *  @file GIOP_Message_Version.h
  *   @brief GIOP Version utility class definition

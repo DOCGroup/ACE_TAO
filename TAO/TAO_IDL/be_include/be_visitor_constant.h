@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file be_visitor_constant.h
  *  @brief Concrete visitor for the constant class

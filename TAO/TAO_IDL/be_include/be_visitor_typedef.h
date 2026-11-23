@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file be_visitor_typedef.h
  *  @brief Concrete visitor for the Typedef class

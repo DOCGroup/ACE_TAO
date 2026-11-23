@@ -1,3 +1,4 @@
+
 /**
  *  @file SOCK_SEQPACK_Connector.h
  *  @author  Patrick J. Lardieri <plardier@atl.lmco.com>

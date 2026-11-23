@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file public_assign_cs.h
  *  @brief Generates the client stub code that copies the active union branch.

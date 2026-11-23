@@ -1,3 +1,4 @@
+
 /**
  *  @file Manager.h
  *  @brief A manager class that merger IORS and designates primary

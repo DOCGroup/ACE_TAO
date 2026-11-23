@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file operation.h
  *  @brief Visitor for generating code for IDL operations in client stubs

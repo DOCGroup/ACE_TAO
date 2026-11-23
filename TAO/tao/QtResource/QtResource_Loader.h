@@ -1,3 +1,4 @@
+
 /**
  *  @file QtResource_Loader.h
  *  @author Marek Brudka <mbrudka@aster.pl>

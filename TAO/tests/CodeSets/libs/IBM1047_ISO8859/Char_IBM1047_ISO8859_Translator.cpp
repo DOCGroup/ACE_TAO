@@ -1,3 +1,4 @@
+
 /**
  *  @file Char_IBM1047_ISO8859_Translator.cpp
  *

@@ -1,3 +1,4 @@
+
 /**
  * @file Truncate.h
  * @author Steve Huston  <shuston@riverace.com>

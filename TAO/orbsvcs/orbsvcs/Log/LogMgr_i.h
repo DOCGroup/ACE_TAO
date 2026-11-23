@@ -1,3 +1,4 @@
+
 /**
  *  @file LogMgr_i.h
  *  @brief Implementation of the DsLogAdmin::LogMgr interface.

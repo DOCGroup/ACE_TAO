@@ -1,4 +1,3 @@
-// -*- C++ -*-
 /**
  *  @file CSD_TP_Dispatchable_Visitor.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>

@@ -1,3 +1,4 @@
+//=============================================================================
 /**
  *  @file valuetype_init_cs.h
  *  @brief Generates valuetype factory definitions in client stubs.

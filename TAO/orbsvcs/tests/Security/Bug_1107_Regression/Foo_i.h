@@ -1,3 +1,4 @@
+
 /**
  * @file Foo_i.h
  * @brief Implementation header for the Bug_1107_Regression test.

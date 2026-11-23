@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file enum_ch.h
  *  @brief Concrete visitor for Enums generating code in the client header.

@@ -1,3 +1,4 @@
+
 /**
  *  @file Naming_Context.h
  *  @author Gerhard Lenzer

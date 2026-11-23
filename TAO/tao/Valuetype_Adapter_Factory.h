@@ -1,3 +1,4 @@
+
 /**
  *  @file Valuetype_Adapter_Factory.h
  *  @author  Kees van Marle <kvmarle@remedy.nl>

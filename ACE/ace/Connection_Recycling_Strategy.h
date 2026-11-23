@@ -1,3 +1,4 @@
+
 /**
  *  @file Connection_Recycling_Strategy.h
  *  @author Doug Schmidt

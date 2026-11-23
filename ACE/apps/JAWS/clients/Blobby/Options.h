@@ -1,3 +1,4 @@
+
 /**
  *  @file Options.h
  *   @brief Options is an Singleton for blobby

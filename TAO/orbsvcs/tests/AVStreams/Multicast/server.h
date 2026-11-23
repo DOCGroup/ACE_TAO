@@ -1,3 +1,10 @@
+#ifndef TAO_AV_MULTICAST_SERVER_H
+#define TAO_AV_MULTICAST_SERVER_H
+
+#include <cstdio>
+#include <cstddef>
+#include <memory>
+
 #include "ace/Get_Opt.h"
 #include "tao/Strategies/advanced_resource.h"
 #include "orbsvcs/CosNamingC.h"

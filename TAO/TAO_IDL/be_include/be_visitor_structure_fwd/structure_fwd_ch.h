@@ -1,3 +1,4 @@
+//=============================================================================
 /**
  *  @file structure_fwd_ch.h
  *  @brief Concrete visitor for the be_structure_fwd node.

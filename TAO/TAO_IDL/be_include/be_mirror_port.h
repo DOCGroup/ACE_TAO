@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file be_mirror_port.h
  *  @brief Extension of class AST_Mirror_Port for C++ code generation.

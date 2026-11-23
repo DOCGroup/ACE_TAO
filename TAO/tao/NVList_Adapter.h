@@ -1,3 +1,4 @@
+
 /**
  *  @file NVList_Adapter.h
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>

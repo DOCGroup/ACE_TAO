@@ -1,3 +1,4 @@
+
 /**
  *  @file Consumer_i.h
  *  @brief Defines the implementation header for the Consumer interface.

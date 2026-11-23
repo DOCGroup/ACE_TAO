@@ -1,3 +1,6 @@
+
+#include <cstdint>
+
 /**
  * @file tid_to_int.h
  *

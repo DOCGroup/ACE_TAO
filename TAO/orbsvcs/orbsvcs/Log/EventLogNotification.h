@@ -1,3 +1,4 @@
+
 /**
  *  @file EventLogNotification.h
  *  @brief Methods to enable log-generated events.

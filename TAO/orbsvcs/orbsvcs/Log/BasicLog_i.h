@@ -1,3 +1,4 @@
+
 /**
  *  @file BasicLog_i.h
  *  @brief Implementation of the DsLogAdmin::BasicLog interface.

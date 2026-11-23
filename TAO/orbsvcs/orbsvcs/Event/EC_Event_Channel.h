@@ -1,3 +1,4 @@
+
 /**
  *  @file EC_Event_Channel.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)

@@ -1,3 +1,4 @@
+
 /**
  *  @file AccountManager_i.h
  *  @brief This class implements the Bank::AccountManager IDL interface.

@@ -1,13 +1,3 @@
-#include <algorithm>
-
-ACEXML_INLINE
-ACEXML_Parser_Context::ACEXML_Parser_Context()
-  : instream_ (0),
-    locator_ (0)
-{
-
-}
-
 ACEXML_INLINE
 ACEXML_Parser_Context::ACEXML_Parser_Context (ACEXML_InputSource* instream,
                                               ACEXML_LocatorImpl* locator)

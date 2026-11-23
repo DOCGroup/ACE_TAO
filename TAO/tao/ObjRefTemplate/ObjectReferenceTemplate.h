@@ -1,3 +1,4 @@
+
 /**
  * @file ObjectReferenceTemplate.h
  * @brief This is the implementation of the TAO::ORT_Adapter

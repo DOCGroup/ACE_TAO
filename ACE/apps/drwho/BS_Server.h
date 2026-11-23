@@ -1,3 +1,4 @@
+
 /**
  *  @file BS_Server.h
  *  @brief Provides the server's binary search lookup table abstraction.

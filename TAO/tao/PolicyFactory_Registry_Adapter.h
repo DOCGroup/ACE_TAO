@@ -1,3 +1,4 @@
+
 /**
  *  @file PolicyFactory_Registry_Adapter.h
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>

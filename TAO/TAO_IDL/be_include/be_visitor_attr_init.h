@@ -1,3 +1,4 @@
+//=============================================================================
 /**
  *  @file be_visitor_attr_init.h
  *  @brief Encapsulation of rules for generating attribute initializatin

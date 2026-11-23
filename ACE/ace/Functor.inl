@@ -1,3 +1,7 @@
+
+#include <cstring>
+#include <cwchar>
+
 /**
  *  @file Functor.inl
  *

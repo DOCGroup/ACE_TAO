@@ -1,3 +1,4 @@
+//=============================================================================
 /**
  *  @file executor_ex_idl.h
  *  @brief Provides code generation for components in the CIAO executor IDL.

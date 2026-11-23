@@ -1,3 +1,9 @@
+#ifndef TAO_AV_MULTICAST_FULL_PROFILE_SERVER_H
+#define TAO_AV_MULTICAST_FULL_PROFILE_SERVER_H
+
+#include <cstdio>
+#include <memory>
+
 #include "ace/Get_Opt.h"
 #include "orbsvcs/Naming/Naming_Client.h"
 #include "orbsvcs/AV/AVStreams_i.h"

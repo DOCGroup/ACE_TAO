@@ -1,3 +1,4 @@
+
 /**
  *  @file Notifier_i.h
  *  @brief Defines the implementation header for the Supplier interface.

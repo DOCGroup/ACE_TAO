@@ -1,3 +1,4 @@
+
 /**
  *  @file RTEventLog_i.h
  *  @brief Implementation of the RTEventLogAdmin::NotifyLog interface.

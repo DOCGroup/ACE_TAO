@@ -1,3 +1,4 @@
+
 /**
  *  @file LF_Follower_Auto_Ptr.h
  *  @author Carlos O'Ryan <coryan@uci.edu>

@@ -1,3 +1,4 @@
+
 /**
  *  @file XML_Util.h
  * @brief Initially contains a function to escape strings for use in XML files.

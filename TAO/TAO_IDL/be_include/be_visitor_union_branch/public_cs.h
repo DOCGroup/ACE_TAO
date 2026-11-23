@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file public_cs.h
  *  @brief Generates client stub definitions for types declared within a union branch.

@@ -1,3 +1,4 @@
+
 /**
  *  @file UserException.h
  *  @brief CORBA::UserException class header.

@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file struct_typecode.h
  *  @brief Structure TypeCode generation visitor.

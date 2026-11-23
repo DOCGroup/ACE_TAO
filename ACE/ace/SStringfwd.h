@@ -1,3 +1,4 @@
+
 /**
  *  @file SStringfwd.h
  *  @brief Forward declarations and typedefs of ACE string types.

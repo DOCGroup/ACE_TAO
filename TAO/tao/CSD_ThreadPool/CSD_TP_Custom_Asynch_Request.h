@@ -1,4 +1,3 @@
-// -*- C++ -*-
 /**
  *  @file CSD_TP_Custom_Asynch_Request.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>

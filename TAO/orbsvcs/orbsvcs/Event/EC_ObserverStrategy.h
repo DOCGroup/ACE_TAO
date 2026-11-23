@@ -1,3 +1,4 @@
+
 /**
  *  @file EC_ObserverStrategy.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)

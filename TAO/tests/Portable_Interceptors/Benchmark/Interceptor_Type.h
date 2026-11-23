@@ -1,3 +1,4 @@
+
 #ifndef TAO_INTERCEPTOR_TYPE_H
 #define TAO_INTERCEPTOR_TYPE_H
 #include /**/ "ace/pre.h"

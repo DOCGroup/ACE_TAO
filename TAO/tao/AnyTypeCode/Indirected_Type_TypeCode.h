@@ -1,3 +1,4 @@
+
 /**
  *  @file Indirected_Type_TypeCode.h
  *  @brief Header file for a indirected recursive type (@c struct, @c union or

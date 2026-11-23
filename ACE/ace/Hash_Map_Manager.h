@@ -1,3 +1,4 @@
+
 /**
  *  @file Hash_Map_Manager.h
  *  @brief Backward compatibility header.

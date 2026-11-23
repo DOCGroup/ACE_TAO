@@ -1,3 +1,4 @@
+
 /**
  *  @file Recursive_Type_TypeCode.h
  *  @brief Header file for a recursive type (@c struct, @c union or

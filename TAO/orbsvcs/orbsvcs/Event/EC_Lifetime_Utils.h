@@ -1,3 +1,4 @@
+
 /**
  *  @file EC_Lifetime_Utils.h
  *  @author Jody Hagins (jody@atdesk.com)

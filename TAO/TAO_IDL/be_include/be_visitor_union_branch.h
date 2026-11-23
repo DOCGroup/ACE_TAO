@@ -1,3 +1,4 @@
+//=============================================================================
 /**
  *  @file be_visitor_union_branch.h
  *  @brief Concrete visitor for the base "BE_Union_Branch" node

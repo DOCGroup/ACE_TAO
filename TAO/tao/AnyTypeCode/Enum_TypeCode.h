@@ -1,3 +1,4 @@
+
 /**
  *  @file Enum_TypeCode.h
  *  @brief Header file for a @c tk_enum CORBA::TypeCode.

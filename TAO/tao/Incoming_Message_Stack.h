@@ -1,3 +1,4 @@
+
 /**
  *  @file Incoming_Message_Stack.h
  *  @author Frank Rehberger <frehberg@prismtech.com>

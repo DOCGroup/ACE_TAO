@@ -1,3 +1,4 @@
+
 /**
  *  @file Adapter_Registry.h
  *  @author Carlos O'Ryan (coryan@uci.edu)

@@ -1,3 +1,4 @@
+
 /**
  *  @file Intrusive_Auto_Ptr.h
  *  @author Iliyan Jeliazkov <iliyan@ociweb.com>

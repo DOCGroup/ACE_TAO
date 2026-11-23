@@ -1,3 +1,4 @@
+
 /**
  *  @file Log_Message_Receiver.h
  *  @author Per Andersson

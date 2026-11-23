@@ -1,3 +1,4 @@
+
 /**
  *  @file Event_Persistence_Strategy.h
  *  @brief A factory class that creates a Routing_Slip_Persistence_Manager.

@@ -1,22 +1,3 @@
-ACE_INLINE
-ACE_Parsed_Info::ACE_Parsed_Info ()
-  : name_ (0),
-    service_type_ (ACE_Service_Type::INVALID_TYPE),
-    active_ (1),
-    path_ (0),
-    init_func_ (0),
-    init_params_ (0)
-{
-}
-
-ACE_INLINE
-ACE_Parsed_Info::~ACE_Parsed_Info ()
-{
-  delete[] this->name_;
-  delete[] this->path_;
-  delete[] this->init_func_;
-  delete[] this->init_params_;
-}
 
 ACE_INLINE int
 ACE_Parsed_Info::name (ACEXML_Char const *n)

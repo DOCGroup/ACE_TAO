@@ -1,3 +1,4 @@
+
 /**
  *  @file CosEvent_Utilities.h
  *  @brief A few utility classes to make it easier to write EC applications.

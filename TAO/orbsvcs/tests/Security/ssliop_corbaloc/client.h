@@ -1,3 +1,4 @@
+
 /**
  *  @file client.h
  *    @brief This class tests the facilities to connect to the naming service.

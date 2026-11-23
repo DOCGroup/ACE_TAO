@@ -1,3 +1,4 @@
+
 /**
  *  @file Logging_Acceptor.h
  *  @author Doug Schmidt

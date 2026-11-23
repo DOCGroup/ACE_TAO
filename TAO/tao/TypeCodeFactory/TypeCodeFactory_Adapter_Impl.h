@@ -1,3 +1,4 @@
+
 /**
  *  @file TypeCodeFactory_Adapter_Impl.h
  *  @author  Jeff Parsons <parsons@cs.wustl.edu>

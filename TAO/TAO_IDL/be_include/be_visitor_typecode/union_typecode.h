@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file union_typecode.h
  *  @brief Union TypeCode generation visitor.

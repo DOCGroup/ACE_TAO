@@ -1,3 +1,4 @@
+
 /**
  *  @file MFC_Log.h
  *  @author Craig Rodrigues <crodrigu@bbn.com>

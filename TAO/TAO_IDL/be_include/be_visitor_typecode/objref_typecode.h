@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file objref_typecode.h
  *  @brief Object reference TypeCode generation visitor.

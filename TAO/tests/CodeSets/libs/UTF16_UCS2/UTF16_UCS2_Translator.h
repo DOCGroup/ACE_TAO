@@ -1,3 +1,4 @@
+
 /**
  *  @file UTF16_UCS2_Translator.h
  *  @author Iliyan Jeliazkov <jeliazkov_i@ociweb.com>

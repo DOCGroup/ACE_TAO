@@ -1,3 +1,4 @@
+
 /**
  *  @file Atomic_Op_GCC_T.h
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl

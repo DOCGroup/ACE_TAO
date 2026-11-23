@@ -1,4 +1,3 @@
-#include "ace/OS_NS_string.h"
 #include "ace/Truncate.h"
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

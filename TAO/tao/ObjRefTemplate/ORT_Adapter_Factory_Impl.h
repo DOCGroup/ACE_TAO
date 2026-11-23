@@ -1,3 +1,4 @@
+
 /**
  *  @file ORT_Adapter_Factory_Impl.h
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>

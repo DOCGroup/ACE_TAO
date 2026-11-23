@@ -1,3 +1,4 @@
+
 /**
  *  @file BasicLogFactory_i.h
  *  @brief Implementation of the DsLogAdmin::BasicLogFactory interface.

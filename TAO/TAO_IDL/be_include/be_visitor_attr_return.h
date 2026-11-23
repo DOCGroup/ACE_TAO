@@ -1,3 +1,4 @@
+//=============================================================================
 /**
  *  @file be_visitor_attr_return.h
  *  @brief Encapsulation of rules for component attribute accessor.

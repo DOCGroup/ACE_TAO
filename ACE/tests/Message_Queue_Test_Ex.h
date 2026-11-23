@@ -1,3 +1,4 @@
+
 /**
  * @file Message_Queue_Test_Ex.h
  * @brief Define class needed for generating templates.

@@ -1,3 +1,4 @@
+//=============================================================================
 /**
  *  @file be_visitor_field.h
  *  @brief Concrete visitor for the base "BE_Field" node

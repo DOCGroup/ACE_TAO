@@ -1,3 +1,4 @@
+
 /**
  *  @file String_TypeCode_Static.h
  *  @brief Header file for static @c CORBA::tk_string or @c CORBA::tk_wstring

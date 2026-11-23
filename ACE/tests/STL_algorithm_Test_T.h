@@ -1,3 +1,4 @@
+
 /**
  *  @file STL_algorithm_Test_T.h
  *  @brief Test ACE containers compatibility with STL @a algorithm header.

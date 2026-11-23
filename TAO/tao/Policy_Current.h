@@ -1,3 +1,4 @@
+
 /**
  *  @file Policy_Current.h
  * @brief An implementation for the CORBA::PolicyCurrent interface.

@@ -1,3 +1,4 @@
+
 /**
  *  @file middle_i.h
  *  @brief This class implements the Time IDL interface.

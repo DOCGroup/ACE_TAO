@@ -1,3 +1,4 @@
+
 /**
  *  @file os_resource.h
  *  @brief definitions for XSI resource operations

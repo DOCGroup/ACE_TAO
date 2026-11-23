@@ -1,3 +1,4 @@
+
 /**
  *  @file Log_Msg_UNIX_Syslog.h
  *  @author Jerry D. De Master <jdemaster@rite-solutions.com>

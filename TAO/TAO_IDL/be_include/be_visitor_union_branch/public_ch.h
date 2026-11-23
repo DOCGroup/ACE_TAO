@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file public_ch.h
  *  @brief Generates public union branch declarations in the client header.

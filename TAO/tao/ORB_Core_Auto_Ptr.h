@@ -1,3 +1,4 @@
+
 /**
  *  @file ORB_Core_Auto_Ptr.h
  *  @author DOC Center - Washington University at St. Louis

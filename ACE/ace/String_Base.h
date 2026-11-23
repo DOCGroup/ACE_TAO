@@ -1,3 +1,4 @@
+
 /**
  *  @file String_Base.h
  *  @author Douglas C. Schmidt (d.schmidt@vanderbilt.edu)

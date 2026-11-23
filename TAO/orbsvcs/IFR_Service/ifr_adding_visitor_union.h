@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file ifr_adding_visitor_union.h
  *  @brief Header file for class ifr_adding_visitor_union.

@@ -1,3 +1,4 @@
+
 /**
  *  @file NotifyLogConsumer.h
  *

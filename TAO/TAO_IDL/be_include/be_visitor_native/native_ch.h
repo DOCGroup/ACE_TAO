@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file native_ch.h
  *  @brief Concrete visitor for Native generating code in the client header.

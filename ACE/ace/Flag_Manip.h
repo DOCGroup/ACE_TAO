@@ -1,3 +1,4 @@
+
 /**
  *  @file Flag_Manip.h
  *  @brief This class includes the functions used for the Flag Manipulation.

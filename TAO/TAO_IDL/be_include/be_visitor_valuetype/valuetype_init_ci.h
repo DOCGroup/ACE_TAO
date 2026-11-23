@@ -1,3 +1,4 @@
+//=============================================================================
 /**
  *  @file valuetype_init_ci.h
  *  @brief Visitor for valuetype factories in client inline files.

@@ -1,5 +1,4 @@
-#include "ace/OS_NS_string.h"
-#include <memory>
+#include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 

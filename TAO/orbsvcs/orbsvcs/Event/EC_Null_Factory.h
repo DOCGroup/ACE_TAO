@@ -1,3 +1,4 @@
+
 /**
  *  @file EC_Null_Factory.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)

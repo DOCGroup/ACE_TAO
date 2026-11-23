@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file public_reset_cs.h
  *  @brief Emits a case in the client stub that releases the active union branch during @c _reset().

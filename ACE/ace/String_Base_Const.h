@@ -1,3 +1,4 @@
+
 /**
  *  @file String_Base_Const.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>

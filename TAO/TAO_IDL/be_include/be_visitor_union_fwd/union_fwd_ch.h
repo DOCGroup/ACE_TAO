@@ -1,3 +1,4 @@
+//=============================================================================
 /**
  *  @file union_fwd_ch.h
  *  @brief Concrete visitor for the be_union_fwd node.

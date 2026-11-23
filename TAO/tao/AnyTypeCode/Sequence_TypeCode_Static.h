@@ -1,3 +1,4 @@
+
 /**
  *  @file Sequence_TypeCode_Static.h
  *  @brief Header file for static @c tk_sequence and @c tk_array

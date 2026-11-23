@@ -1,3 +1,4 @@
+
 /**
  *  @file Union_TypeCode.h
  *  @brief Header file for a @c tk_union CORBA::TypeCode.

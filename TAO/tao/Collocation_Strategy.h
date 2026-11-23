@@ -1,3 +1,4 @@
+
 /**
  *  @file Collocation_Strategy.h
  *  @author  DOC Group - Wash U and UCI

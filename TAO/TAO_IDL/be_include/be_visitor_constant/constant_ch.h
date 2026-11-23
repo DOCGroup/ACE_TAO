@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file constant_ch.h
  *  @brief Concrete visitor for the constant class generating code in the client header.

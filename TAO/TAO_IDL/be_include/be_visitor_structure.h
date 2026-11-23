@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file be_visitor_structure.h
  *  @brief Concrete visitor for the Structure class

@@ -1,3 +1,4 @@
+
 /**
  *  @file Log_Persistence_Strategy.h
  *  @author Matthew Braun <mjb2@cs.wustl.edu>

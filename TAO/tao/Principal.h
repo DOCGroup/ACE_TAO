@@ -1,3 +1,4 @@
+
 /**
  *  @file Principal.h
  *  @brief The CORBA::Principal pseudo-object implementation.

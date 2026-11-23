@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file ifr_visitor.h
  *  @brief The Interface Repository administration visitor base class.

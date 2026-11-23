@@ -1,3 +1,4 @@
+
 /**
  *  @file Recyclable.h
  *  @author Doug Schmidt

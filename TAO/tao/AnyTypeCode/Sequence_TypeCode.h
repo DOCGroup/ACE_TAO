@@ -1,3 +1,4 @@
+
 /**
  *  @file Sequence_TypeCode.h
  *  @brief Header file for @c tk_sequence and @c tk_array @c CORBA::TypeCodes.

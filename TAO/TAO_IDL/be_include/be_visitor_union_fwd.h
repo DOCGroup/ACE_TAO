@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file be_visitor_union_fwd.h
  *  @brief Concrete visitor for the be_union_fwd class

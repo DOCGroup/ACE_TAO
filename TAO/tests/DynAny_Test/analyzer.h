@@ -1,3 +1,4 @@
+
 /**
  *  @file analyzer.h
  *

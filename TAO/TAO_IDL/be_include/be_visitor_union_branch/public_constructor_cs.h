@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file public_constructor_cs.h
  *  @brief Generates branch initialization for the default constructor in the client stub.

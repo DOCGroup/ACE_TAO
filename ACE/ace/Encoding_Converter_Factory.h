@@ -1,3 +1,4 @@
+
 /**
  * @file Encoding_Converter_Factory.h
  * @brief This class can be used to create encoding converters of various types.

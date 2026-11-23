@@ -1,4 +1,3 @@
-#include "ace/OS_NS_string.h"
 #include <cstring>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)

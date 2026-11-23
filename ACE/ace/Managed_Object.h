@@ -1,3 +1,4 @@
+
 /**
  *  @file Managed_Object.h
  *  @author David L. Levine <levine@cs.wustl.edu>

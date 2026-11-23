@@ -1,3 +1,4 @@
+
 /**
  *  @file target_specification.h
  *  @brief A class that encapsulates the target identification details.

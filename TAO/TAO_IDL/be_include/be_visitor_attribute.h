@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file be_visitor_attribute.h
  *  @brief Concrete visitor for the Attribute class

@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file be_visitor_typecode.h
  *  @brief Concrete visitor to generate code for TypeCodes

@@ -1,3 +1,4 @@
+
 /**
  *  @file Vector_T.h
  *  @author Craig L. Ching <cching@mqsoftware.com>

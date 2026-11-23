@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file enum_typecode.cpp
  *  @brief Enumeration TypeCode generation visitor.

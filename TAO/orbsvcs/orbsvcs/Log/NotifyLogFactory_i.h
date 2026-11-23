@@ -1,3 +1,4 @@
+
 /**
  *  @file NotifyLogFactory_i.h
  *  @brief Implements the Factory for NotifyLog Objects.

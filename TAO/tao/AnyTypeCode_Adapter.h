@@ -1,3 +1,4 @@
+
 /**
  *  @file AnyTypeCode_Adapter.h
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>

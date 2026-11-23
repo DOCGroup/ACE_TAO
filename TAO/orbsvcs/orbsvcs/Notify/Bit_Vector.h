@@ -1,3 +1,4 @@
+
 /**
  *  @file Bit_Vector.h
  *  @brief This is a basic bit vector class.

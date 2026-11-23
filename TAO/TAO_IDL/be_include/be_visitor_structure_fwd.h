@@ -1,3 +1,5 @@
+
+//=============================================================================
 /**
  *  @file be_visitor_structure_fwd.h
  *  @brief Concrete visitor for the be_structure_fwd class
