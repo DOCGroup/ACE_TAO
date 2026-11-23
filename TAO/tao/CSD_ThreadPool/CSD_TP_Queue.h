@@ -41,9 +41,6 @@ namespace TAO
      * The strategy object will employ a set of worker threads that are
      * responsible for "servicing" the servant requests in the queue.
      *
-     * @note This scenario pertains to remote requests. Other types of
-     * requests can also be added to this queue.
-     *
      * @note In the future, support will be added to allow the client
      *       application inject "custom" TP_Request objects into
      *       a TP_Strategy object, causing them to be placed in

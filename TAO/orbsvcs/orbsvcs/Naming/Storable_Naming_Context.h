@@ -319,9 +319,9 @@ public:
   /**
    * Delete the naming context.  The user should take care to @c unbind any
    * bindings in which the given context is bound to some names, to
-   * avoid dangling references when invoking @c destroy operation.
-   * @note @c destroy is a no-op on the root context.
-   * @note After @c destroy is invoked on a Naming Context, all
+   * avoid dangling references when invoking <destroy> operation.
+   * @note <destroy> is a no-op on the root context.
+   * @note after <destroy> is invoked on a Naming Context, all
    * BindingIterators associated with that Naming Context are also destroyed.
    */
   void destroy () override;
