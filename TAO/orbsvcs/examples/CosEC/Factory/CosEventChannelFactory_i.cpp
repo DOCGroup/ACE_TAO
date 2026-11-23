@@ -73,7 +73,7 @@ TAO_CosEventChannelFactory_i::create (char const *channel_id, CORBA::Boolean sto
 
       TAO_CEC_EventChannel *impl {};
       ACE_NEW_THROW_EX (impl,
-                        TAO_CEC_EventChannel (attr, 0, 0),
+                        TAO_CEC_EventChannel (attr, nullptr, false),
                         CORBA::NO_MEMORY ());
 
       std::unique_ptr <TAO_CEC_EventChannel> ec (impl);
