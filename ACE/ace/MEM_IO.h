@@ -277,10 +277,10 @@ private:
   /// Internal pointer for support recv/send.
   ACE_MEM_SAP_Node *recv_buffer_ {};
 
-  /// Record the current total buffer size of <recv_buffer_>.
+  /// Record the current total buffer size of @c recv_buffer_.
   ssize_t buf_size_ {};
 
-  /// Record the current read pointer location in <recv_buffer_>.
+  /// Record the current read pointer location in @c recv_buffer_.
   ssize_t cur_offset_ {};
 };
 

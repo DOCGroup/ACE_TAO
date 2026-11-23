@@ -613,7 +613,7 @@ public:
                               int sigkey = -1) override;
 
   /// Calls @c remove_handler for every signal in @a sigset.
-  int remove_handler (ACE_Sig_Set const &sigset) override;
+  int remove_handler (const ACE_Sig_Set &sigset) override;
 
   /// @}
 

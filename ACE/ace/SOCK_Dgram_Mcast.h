@@ -361,8 +361,8 @@ private:
 
   /// Do unsubscription processing w/out udpating subscription list.
   ///  (Layered method for @c unsubscribe processing).
-  int unsubscribe_i (ACE_INET_Addr const &mcast_addr,
-                     ACE_TCHAR const *net_if = nullptr);
+  int unsubscribe_i (const ACE_INET_Addr &mcast_addr,
+                     const ACE_TCHAR *net_if = nullptr);
 
 protected:
   /// Contains common open functionality so that inheriting classes can

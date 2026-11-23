@@ -125,7 +125,7 @@ public:
 
   /**
    * Cancel the single timer that matches the @a timer_id value (which
-   * was returned from the @c schedule method).  If act is not nullptr
+   * was returned from the @c schedule method).  If act is nullptr
    * then it will be set to point to the ``magic cookie'' argument
    * passed in when the timer was registered.  This makes it possible
    * to free up the memory and avoid memory leaks.  If @c dont_call is
@@ -149,7 +149,7 @@ public:
   void dump () const override;
 
   /// Reschedule an "interval" ACE_Timer_Node_T.  This should be private
-  /// but for now it needs to be public for <ACE_Timer_Hash_T>
+  /// but for now it needs to be public for @c ACE_Timer_Hash_T
   void reschedule (ACE_Timer_Node_T<TYPE> *) override;
 
   /// Reads the earliest node from the queue and returns it.

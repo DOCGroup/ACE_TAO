@@ -245,9 +245,8 @@ public:
                          ACE_Synch_Options::defaults);
 
   /**
-   * Cancel the @a svc_handler that was started asynchronously.
-   *
-   * @note This is the only case when the Connector does not actively close
+   * Cancel the @a svc_handler that was started asynchronously. Note that
+   * this is the only case when the Connector does not actively close
    * the @a svc_handler. It is left up to the caller of @c cancel to
    * decide the fate of the @a svc_handler.
    */
@@ -498,7 +497,7 @@ protected:
   /**
    * Bridge method for connecting the new connection into the
    * SVC_HANDLER.  The default behavior delegates to the
-   * @c PEER_CONNECTOR::connect in the @c Connect_Strategy.
+   * <PEER_CONNECTOR::connect> in the @c Connect_Strategy.
    */
   int connect_svc_handler (SVC_HANDLER *&sh,
                            typename PEER_CONNECTOR::PEER_ADDR const &remote_addr,
@@ -511,7 +510,7 @@ protected:
   /**
    * Bridge method for connecting the new connection into the
    * SVC_HANDLER.  The default behavior delegates to the
-   * @c PEER_CONNECTOR::connect in the @c Connect_Strategy.
+   * <PEER_CONNECTOR::connect> in the @c Connect_Strategy.
    * @a sh_copy is used to obtain a copy of the @a sh pointer, but that
    * can be kept in the stack; the motivation is a bit too long to
    * include here, but basically we want to modify @a sh safely, using

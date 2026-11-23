@@ -176,17 +176,17 @@ public:
 
   /// Initialize the DLL strategy based upon the service's DLL
   /// information contained in the @c svc_dll_info string.
-  ACE_DLL_Strategy (ACE_TCHAR const dll_name[],
-                    ACE_TCHAR const factory_function[],
-                    ACE_TCHAR const svc_name[],
+  ACE_DLL_Strategy (const ACE_TCHAR dll_name[],
+                    const ACE_TCHAR factory_function[],
+                    const ACE_TCHAR svc_name[],
                     ACE_Service_Repository *,
                     ACE_Thread_Manager * = nullptr);
 
   /// Initialize the DLL strategy based upon the service's DLL
   /// information contained in the @c svc_dll_info string.
-  int open (ACE_TCHAR const dll_name[],
-            ACE_TCHAR const factory_function[],
-            ACE_TCHAR const svc_name[],
+  int open (const ACE_TCHAR dll_name[],
+            const ACE_TCHAR factory_function[],
+            const ACE_TCHAR svc_name[],
             ACE_Service_Repository *,
             ACE_Thread_Manager * = nullptr);
 
@@ -296,9 +296,8 @@ public:
 
   ~ACE_Reactive_Strategy () override;
 
-  // = Factory method.
-  /// Activate the @a svc_handler by registering it with the <Reactor>
-  /// and then calling it's <open> hook.
+  /// Activate the @a svc_handler by registering it with the @c Reactor
+  /// and then calling it's @c open hook.
   int activate_svc_handler (SVC_HANDLER *svc_handler,
                             void *arg = nullptr) override;
 
@@ -544,7 +543,7 @@ public:
   virtual ~ACE_Connect_Strategy ();
 
   /// The default behavior delegates to the @c connect method of the
-  /// @c PEER_CONNECTOR::connect.
+  /// <PEER_CONNECTOR::connect>.
   virtual int connect_svc_handler (SVC_HANDLER *&sh,
                                    ACE_PEER_CONNECTOR_ADDR const &remote_addr,
                                    ACE_Time_Value *timeout,
@@ -555,7 +554,7 @@ public:
 
   /**
    * The default behavior delegates to the @c connect method of the
-   * @c PEER_CONNECTOR::connect.
+   * <PEER_CONNECTOR::connect>.
    * Please check the documentation in Connector.h for more details.
    */
   virtual int connect_svc_handler (SVC_HANDLER *&sh,
@@ -864,7 +863,7 @@ public:
   int cache (void const *recycling_act) override;
 
   /// Get/Set @c recycle_state.
-  int recycle_state (void const *recycling_act,
+  int recycle_state (const void *recycling_act,
                              ACE_Recyclable_State new_state) override;
   ACE_Recyclable_State recycle_state (void const *recycling_act) const override;
 
@@ -926,11 +925,11 @@ protected:
   virtual int cache_i (void const *recycling_act);
 
   /// Set @c recycle_state (non-locking version).
-  virtual int recycle_state_i (void const *recycling_act,
+  virtual int recycle_state_i (const void *recycling_act,
                                ACE_Recyclable_State new_state);
 
   /// Get @c recycle_state (non-locking version).
-  virtual ACE_Recyclable_State recycle_state_i (void const *recycling_act) const;
+  virtual ACE_Recyclable_State recycle_state_i (const void *recycling_act) const;
 
   /// Clean up the hint and reset the value pointed to by @a act_holder to
   /// nullptr if @a act_holder is not null.
@@ -984,12 +983,13 @@ protected:
   /// Mutual exclusion for this object.
   bool delete_lock_;
 
-  /// Reverse lock.
-  REVERSE_MUTEX *reverse_lock_;
+  /// Creation strategy for an @c Connector; ownership follows its deleter.
+  creation_strategy_ptr creation_strategy_;
 
-  // = Strategy objects.
+  /// Concurrency strategy for an @c Connector; ownership follows its deleter.
+  concurrency_strategy_ptr concurrency_strategy_;
 
-  /// Recycling strategy for an <Connector>; ownership follows its deleter.
+  /// Recycling strategy for an @c Connector; ownership follows its deleter.
   recycling_strategy_ptr recycling_strategy_;
 
   /// @}

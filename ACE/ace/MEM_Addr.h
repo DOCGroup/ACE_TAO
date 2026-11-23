@@ -64,9 +64,7 @@ public:
 
   /// Uses @c getservbyname to initialize an ACE_MEM_Addr from a
   /// @a port_name, the remote @c host_name, and the @c protocol.
-  int set (ACE_TCHAR const port_name[]);
-
-  /// @}
+  int set (const ACE_TCHAR port_name[]);
 
   /// @}
 

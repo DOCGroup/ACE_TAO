@@ -58,8 +58,8 @@ protected:
   /// Current position in the timing wheel
   u_int spoke_;
 
-  /// Pointer to the position in the the <pos_>th list
-  ACE_Timer_Node_T<TYPE>* current_node_ {};
+  /// Pointer to the position in the the @c pos_th list
+  ACE_Timer_Node_T<TYPE> *current_node_ {};
 private:
   void goto_next(u_int start_spoke);
 };
@@ -141,12 +141,12 @@ public:
   /// the number of timers canceled.
   int expire () override;
 
-  /// Run the <functor> for all timers whose values are <= @a current_time.
-  /// This does not account for <timer_skew>.  Returns the number of
+  /// Run the @c functor for all timers whose values are <= @a current_time.
+  /// This does not account for @c timer_skew. Returns the number of
   /// timers canceled.
   int expire (ACE_Time_Value const &current_time) override;
 
-  /// Returns a pointer to this <ACE_Timer_Queue_T>'s iterator.
+  /// Returns a pointer to this @c ACE_Timer_Queue_T's iterator.
   ACE_Timer_Queue_Iterator_T<TYPE> &iter () override;
 
   /// Removes the earliest node from the queue and returns it

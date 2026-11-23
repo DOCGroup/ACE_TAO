@@ -395,7 +395,7 @@ private:
     /// Contains a valid short option character or zero if it doesn't
     /// have a corresponding short option.  It can also contain a
     /// non-printable value that cannot be passed to @c optstring but
-    /// will be returned by @c operator(). This is handy for
+    /// will be returned by <operator()>.  This is handy for
     /// simplifying long option handling, see tests/Get_Opt_Test.cpp
     /// for an example of this technique.
     int val_;

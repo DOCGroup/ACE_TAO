@@ -445,7 +445,7 @@ public:
   ACE_Message_Block const *end () const;
 
   /// Return the @c current_ message block in chain.
-  ACE_Message_Block const *current () const;
+  const ACE_Message_Block *current () const;
 
   /// Replace the message block chain with a single message block.
   /**

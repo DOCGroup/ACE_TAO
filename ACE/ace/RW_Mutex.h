@@ -79,7 +79,7 @@ public:
   int tryacquire_write_upgrade ();
 
   /**
-   * @note For interface uniformity with other synchronization
+   * Note, for interface uniformity with other synchronization
    * wrappers we include the @c acquire method.  This is implemented as
    * a write-lock to safe...
    */

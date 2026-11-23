@@ -196,9 +196,7 @@ public:
   /**
    * Create a Message Block that assumes it has ownership of @a data,
    * but in reality it doesn't (i.e., cannot delete it since it didn't
-   * malloc it!).
-   *
-   * @note The @c size of the Message_Block will
+   * malloc it!).  Note that the @c size of the Message_Block will
    * be @a size, but the @a length  will be 0 until @c wr_ptr is set.
    */
   int init (char const *data,
@@ -213,8 +211,10 @@ public:
    * this object ceases to exist  (and don't delete it during
    * destruction).  If @a locking_strategy is non-0 then this is used
    * to protect regions of code that access shared state (e.g.,
-   * reference counting) from race conditions. The @a data_block_allocator
-   * is used to allocate the data blocks while the @a allocator_strategy is used
+   * reference counting) from race conditions.  Note that the @a size
+   * of the Message_Block will be @a size, but the @a length will be 0
+   * until @c wr_ptr is set. The @a data_block_allocator is use to
+   * allocate the data blocks while the @a allocator_strategy is used
    * to allocate the buffers contained by those.
    *
    * @note The @c size of the Message_Block will be @a size, but its
@@ -889,7 +889,7 @@ protected:
   /**
    * Reference count for this ACE_Data_Block, which is used to avoid
    * deep copies (i.e., clone()).  Note that this pointer value is
-   * shared by all owners of the <Data_Block>'s data, i.e., all the
+   * shared by all owners of the @c Data_Block's data, i.e., all the
    * ACE_Message_Blocks.
    */
   int reference_count_;

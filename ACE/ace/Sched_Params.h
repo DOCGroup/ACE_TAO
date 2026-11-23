@@ -35,7 +35,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
  * see the note below about combinations of parameters that may not
  * be legal on a particular platform.
  * For the case of thread priorities, it is intended that
- * @c ACE_OS::sched_params usually be called from @c main before
+ * <ACE_OS::sched_params> usually be called from @c main before
  * any threads have been spawned.  If spawned threads inherit
  * their parent's priority (I think that's the default behavior
  * for all of our platforms), then this sets the default base

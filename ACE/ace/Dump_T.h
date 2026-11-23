@@ -45,7 +45,7 @@ public:
 
 private:
   /// Pointer to @c this of @c Concrete.
-  Concrete const *this_;
+  const Concrete *this_;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

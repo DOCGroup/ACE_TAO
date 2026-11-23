@@ -142,6 +142,8 @@ public:
   ACE_Thread_Timer_Queue_Adapter &operator= (ACE_Thread_Timer_Queue_Adapter const &) = delete;
   ACE_Thread_Timer_Queue_Adapter &operator= (ACE_Thread_Timer_Queue_Adapter &&) = delete;
 
+  ~ACE_Thread_Timer_Queue_Adapter () override;
+
   /// Schedule the timer according to the semantics of the @c TQ; wakes
   /// up the dispatching thread.
   long schedule (TYPE handler,

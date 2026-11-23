@@ -154,7 +154,7 @@ private:
   /// changed to be dynamic.
   Tuple object_table_[ACE_ODB::MAX_TABLE_SIZE];
 
-  /// Current size of <object_table_>.
+  /// Current size of @c object_table_.
   int current_size_ {};
 };
 

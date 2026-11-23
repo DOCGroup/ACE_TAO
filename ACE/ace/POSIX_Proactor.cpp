@@ -35,7 +35,7 @@ public:
                                int signal_number = ACE_SIGRTMIN);
   ~ACE_POSIX_Wakeup_Completion () override;
 
-  /// This method calls the <handler>'s <handle_wakeup> method.
+  /// This method calls the @c handler's @c handle_wakeup method.
   void complete (size_t bytes_transferred = 0,
                          int success = 1,
                          void const *completion_key = nullptr,

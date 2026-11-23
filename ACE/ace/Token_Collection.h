@@ -70,10 +70,8 @@ public:
    * the new_proxy until it is removed. Returns: 0
    * on success, -1 on failure with @c errno == problem.  If a token
    * proxy already exists in the collection with the same name, the
-   * insertion will fail. Also, @a token is copied.
-   *
-   * @note Operations performed before insertion are not performed on the
-   * new proxy. During the copy, client IDs are *not* inherited. The client ID of the
+   * insertion will fail.  Also, @c token is copied.  Note that during
+   * the copy, client_id's are *not* inherited.  The client ID of the
    * thread using the collection will be used.  Client ID's can be
    * changed explicitly on each proxy using is_member.
    */
@@ -125,8 +123,8 @@ public:
                ACE_Synch_Options::defaults) override;
 
   /// Acquire the token corresponding to @a token_name.  The other
-  /// parameters are passed to <token>::acquire.
-  virtual int acquire (ACE_TCHAR const *token_name,
+  /// parameters are passed to @c token::acquire.
+  virtual int acquire (const ACE_TCHAR *token_name,
                        int notify = 0,
                        void (*sleep_hook)(void *) = nullptr,
                        ACE_Synch_Options &options =
@@ -151,8 +149,8 @@ public:
              ACE_Synch_Options::defaults) override;
 
   /// Renew the token corresponding to @a token_name.  The other
-  /// parameters are passed to <token>::renew.
-  virtual int renew (ACE_TCHAR const *token_name,
+  /// parameters are passed to @c token::renew.
+  virtual int renew (const ACE_TCHAR *token_name,
                      int requeue_position = 0,
                      ACE_Synch_Options &options =
                      ACE_Synch_Options::defaults);
@@ -167,9 +165,9 @@ public:
   int release (ACE_Synch_Options &options =
                ACE_Synch_Options::defaults) override;
 
-  /// Release the token corresponding to <token_name>.  The other
-  /// parameters are passed to <token>::release.
-  virtual int release (ACE_TCHAR const *token_name,
+  /// Release the token corresponding to @c token_name.  The other
+  /// parameters are passed to @c token::release.
+  virtual int release (const ACE_TCHAR *token_name,
                        ACE_Synch_Options &options =
                        ACE_Synch_Options::defaults);
   /// @}

@@ -109,15 +109,15 @@ public:
                 ACE_Time_Value const *timeout = nullptr) const;
 
   /// Send an @c iovec of size @a n to the datagram socket (uses
-  /// @c sendmsg()).
+  /// <sendmsg(3)>).
   ssize_t send (const iovec iov[],
                 int n,
                 ACE_Addr const &addr,
                 int flags = 0) const;
 
   /// Recv an @c iovec of size @a n to the datagram socket (uses
-  /// @c recvmsg()). The IP destination address will be placed in the object
-  /// pointed to by @a to_addr if it is not null and set_option has been called with
+  /// <recvmsg(3)>).  The IP destination address will be placed in @a
+  /// *to_addr if it is not null and set_option has been called with
   /// 1) level IPPROTO_IP, option ACE_RECVPKTINFO, and value 1 for
   /// IPV4 addresses or 2) IPPROTO_IPV6, option ACE_RECVPKTINFO6, and
   /// value 1 for IPV6 addresses.
@@ -178,7 +178,7 @@ public:
                 ACE_OVERLAPPED_COMPLETION_FUNC func) const;
 
   /// Send an @a n byte @a buf to the datagram socket (uses @c WSASendTo).
-  ssize_t send (void const *buf,
+  ssize_t send (const void *buf,
                 size_t n,
                 ACE_Addr const &addr,
                 int flags,
@@ -210,7 +210,7 @@ public:
 
 protected:
   /// Open is shared by this and by @c LSOCK_Dgram.
-  int shared_open (ACE_Addr const &local,
+  int shared_open (const ACE_Addr &local,
                    int protocol_family,
                    int ipv6_only = 0);
 

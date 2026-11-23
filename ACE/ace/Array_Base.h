@@ -74,12 +74,10 @@ public:
   /**
    * Assignment operator performs an assignment by making an exact
    * copy of the contents of parameter @a s, i.e., *this == s will
-   * return true.
-   *
-   * @note If the @c max_size_ of @c array_ is at least @c s.max_size_,
-   * we can copy it without reallocating.  If @c max_size_ is less than
-   * @c s.max_size_, we must delete the @c array_,
-   * reallocate a new @c array_, and then copy the contents of @a s.
+   * return true.  Note that if the @c max_size_ of @c array_ is >= than
+   * <s.max_size_> we can copy it without reallocating.  However, if
+   * @c max_size_ is < <s.max_size_> we must delete the @c array_,
+   * reallocate a new @c array_, and then copy the contents of <s>.
    */
   void operator= (ACE_Array_Base<T> const &s);
 

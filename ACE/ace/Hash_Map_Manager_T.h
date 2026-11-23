@@ -420,7 +420,7 @@ public:
 protected:
   /// The following methods do the actual work.
 
-  /// Returns 1 if <id1> == <id2>, else 0.  This is defined as a
+  /// Returns 1 if @c id1 == @c id2, else 0.  This is defined as a
   /// separate method to facilitate template specialization.
   int equal (EXT_ID const &id1, EXT_ID const &id2);
 
@@ -561,7 +561,7 @@ private:
   size_t total_size_ {};
 
   /// Current number of entries in the table
-  /// @note That this can be larger than <total_size_> due to the
+  /// @note That this can be larger than @c total_size_ due to the
   /// bucket chaining).
   size_t cur_size_ {};
 };

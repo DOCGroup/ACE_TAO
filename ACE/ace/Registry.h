@@ -225,7 +225,7 @@ public:
                 const Object &object);
 
     /// Update @c object with @a name in @c this context
-    int rebind (ACE_TString const &name,
+    int rebind (const ACE_TString &name,
                 const Object &object);
 
     /// Find @c object with @a name in @c this context
@@ -234,7 +234,7 @@ public:
                  Object &object);
 
     /// Find @c object with @a name in @c this context
-    int resolve (ACE_TString const &name,
+    int resolve (const ACE_TString &name,
                  Object &object);
 
     /// Delete object with @a name in @c this context
@@ -293,7 +293,7 @@ public:
                         /* const */ Naming_Context &naming_context);
 
     /// Rename @c naming_context to @a name
-    int rebind_context (ACE_TString const &name,
+    int rebind_context (const ACE_TString &name,
                         /* const */ Naming_Context &naming_context);
 
     /// Find @c naming_context with @a name in @c this context
@@ -303,7 +303,7 @@ public:
                          u_long security_access = KEY_ALL_ACCESS);
 
     /// Find @c naming_context with @a name in @c this context
-    int resolve_context (ACE_TString const &name,
+    int resolve_context (const ACE_TString &name,
                          Naming_Context &naming_context,
                          u_long security_access = KEY_ALL_ACCESS);
 

@@ -148,14 +148,14 @@ public:
                     ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override;
 
   /// Default behavior when timeouts occur is to close down the
-  /// <Svc_Handler> by calling <handle_close>.
-  int handle_timeout (ACE_Time_Value const &time,
-                      void const *) override;
+  /// @c Svc_Handler by calling @c handle_close.
+  int handle_timeout (const ACE_Time_Value &time,
+                      const void *) override;
 
-  /// Get the underlying handle associated with the <peer_>.
+  /// Get the underlying handle associated with the @c peer_.
   ACE_HANDLE get_handle () const override;
 
-  /// Set the underlying handle associated with the <peer_>.
+  /// Set the underlying handle associated with the @c peer_.
   void set_handle (ACE_HANDLE) override;
   /// @}
 
@@ -243,7 +243,7 @@ protected:
   bool dynamic_;
 
   /// Keeps track of whether we are in the process of closing (required
-  /// to avoid circular calls to <handle_close>).
+  /// to avoid circular calls to @c handle_close).
   bool closing_ {};
 
   /// Pointer to the connection recycler.
@@ -302,9 +302,9 @@ public:
   virtual int flush ();
 
   /// This method is not currently implemented -- this is where the
-  /// integration with the <Reactor> would occur.
-  int handle_timeout (ACE_Time_Value const &time,
-                      void const *) override;
+  /// integration with the @c Reactor would occur.
+  int handle_timeout (const ACE_Time_Value &time,
+                      const void *) override;
 
   /// Dump the state of an object.
   void dump () const;
@@ -319,8 +319,8 @@ protected:
   /// the buffer.
   size_t maximum_buffer_size_;
 
-  /// Current size in bytes of the <Message_Queue> contents.
-  size_t current_buffer_size_ {};
+  /// Current size in bytes of the @c Message_Queue contents.
+  size_t current_buffer_size_;
 
   /// Timeout value used to control when the buffer is flushed.
   ACE_Time_Value next_timeout_;

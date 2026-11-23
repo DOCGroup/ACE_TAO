@@ -185,11 +185,11 @@ template <class T> class ACE_Cleanup_Adapter;
  *
  * Instead of creating a static ACE_Object_Manager, or letting
  * ACE create it on the stack of @c main for you, another
- * alternative is to define
- * @c ACE_DOESNT_INSTANTIATE_NONSTATIC_OBJECT_MANAGER. With that
- * definition, the application must create the ACE_Object_Manager.
- * The recommended way is to call @c ACE::init() at the start of
- * the program, and call @c ACE::fini() at the end.  Alternatively,
+ * alternative is to #define
+ * ACE_DOESNT_INSTANTIATE_NONSTATIC_OBJECT_MANAGER.  With that
+ * #define, the application must create the ACE_Object_Manager.
+ * The recommended way is to call <ACE::init> at the start of
+ * the program, and call <ACE::fini> at the end.  Alternatively,
  * the application could explicity construct an
  * ACE_Object_Manager.
  */

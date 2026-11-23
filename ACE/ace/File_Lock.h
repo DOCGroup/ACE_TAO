@@ -51,7 +51,7 @@ public:
 
   /// Open the @a filename with @a flags and @a mode and set the result to
   /// @c handle_.
-  int open (ACE_TCHAR const *filename,
+  int open (const ACE_TCHAR *filename,
             int flags,
             mode_t mode = 0);
 
@@ -70,7 +70,7 @@ public:
   int acquire (short whence = 0, ACE_OFF_T start = 0, ACE_OFF_T len = 1);
 
   /**
-   * @note For interface uniformity with other synchronization
+   * Note, for interface uniformity with other synchronization
    * wrappers we include the @c tryacquire method.  This is implemented
    * as a write-lock to be on the safe-side...  Returns -1 on failure.
    * If we "failed" because someone else already had the lock, @c errno
@@ -142,7 +142,7 @@ protected:
   /// multiple @c remove calls, e.g., explicitly and implicitly in the
   /// destructor.  This flag isn't protected by a lock, so make sure
   /// that you don't have multiple threads simultaneously calling
-  /// <remove> on the same object, which is a bad idea anyway...
+  /// @c remove on the same object, which is a bad idea anyway...
   bool removed_ {};
 
   /// Keeps track of whether to unlink the underlying file in the

@@ -823,7 +823,7 @@ public:
 
   /// Register @a event_handler with all the @a handles in the
   /// @c Handle_Set.
-  virtual int register_handler (ACE_Handle_Set const &handles,
+  virtual int register_handler (const ACE_Handle_Set &handles,
                                 ACE_Event_Handler *event_handler,
                                 ACE_Reactor_Mask mask);
 
