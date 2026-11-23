@@ -30,11 +30,7 @@ ACE::HTBP::Stream::dump () const
 {
 }
 
-//---------------------------------------------------------------------------
-/// @name I/O functions
-/// @{
-
-/// Recv an <n> byte buffer from the connected socket.
+/// Recv an @a n byte buffer from the connected socket.
 ssize_t
 ACE::HTBP::Stream::recv (void *buf, size_t n, int flags, ACE_Time_Value const* timeout) const
 {
@@ -242,7 +238,6 @@ ACE::HTBP::Stream::sendv_n (const iovec [], int, ACE_Time_Value const*, size_t *
                     -1);
 }
 
-/// @}
 int
 ACE::HTBP::Stream::close_reader ()
 {

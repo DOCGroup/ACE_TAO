@@ -38,9 +38,9 @@ namespace ACE
      * class.
      *
      * @a buf is the buffer to write from or receive into.
-     * <len> is the number of bytes to transfer.
-     * The <timeout> parameter in the following methods indicates how
-     * long to blocking trying to transfer data.  If <timeout> == 0,
+     * @a len is the number of bytes to transfer.
+     * The @a timeout parameter in the following methods indicates how
+     * long to blocking trying to transfer data.  If @a timeout == 0,
      * then the call behaves as a normal send/recv call, i.e., for
      * blocking sockets, the call will block until action is possible;
      * for non-blocking sockets, EWOULDBLOCK will be returned if no
