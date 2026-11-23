@@ -73,16 +73,18 @@ private:
   /// stream
   int parse_magic_bytes (char *buf);
 
-  /// Extracts and validates the version information from the incoming
-  /// stream, then stores it in this object.
-  int get_version_info (char *buf);
+  /// Extracts the version information from the incoming
+  /// stream. Performs a check for whether the version information is
+  /// right and sets the information in @c state.
+  int get_version_info (char const *buf);
 
-  /// Extracts and validates the byte order information from the incoming
-  /// stream, then stores it in this object.
-  int get_byte_order_info (char *buf);
+  /// Extracts the byte order information from the incoming
+  /// stream. Performs a check for whether the byte order information
+  /// is right and sets the information in @c state.
+  int get_byte_order_info (char const *buf);
 
-  /// Gets the payload size and stores it in this object.
-  void get_payload_size (char *buf);
+  /// Gets the size of the payload and sets it in @c state.
+  void get_payload_size (char const *buf);
 
   /// Read the unsigned long from the buffer. The @a buf should just
   /// point to the next 4 bytes data that represent the ULong

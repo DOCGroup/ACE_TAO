@@ -78,6 +78,8 @@ public:
   TAO_Accept_Strategy () = delete;
   TAO_Accept_Strategy (TAO_ORB_Core *orb_core);
 
+  explicit TAO_Accept_Strategy (TAO_ORB_Core *orb_core);
+
   /// Initialize @c peer_acceptor_ with @a local_addr.  If the
   /// process runs out of handles, purge some "old" connections.
   int open (ACE_PEER_ACCEPTOR_ADDR const &local_addr,
