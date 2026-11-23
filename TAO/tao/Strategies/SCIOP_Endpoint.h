@@ -79,7 +79,8 @@ public:
   CORBA::ULong hash () override;
   /// @}
 
-
+  /// @name SCIOP-specific methods
+  /// @{
   /// Return a reference to the @c object_addr.
   ACE_INET_Addr const &object_addr () const;
 

@@ -83,7 +83,8 @@ public:
   CORBA::ULong hash () override;
   /// @}
 
-
+  /// @name SHMIOP-specific methods
+  /// @{
   /// Return a reference to the @c object_addr.
   ACE_INET_Addr const &object_addr () const;
 
