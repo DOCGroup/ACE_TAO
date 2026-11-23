@@ -3,9 +3,12 @@
 #include "Client_ORBInitializer.h"
 #include "tao/ORBInitializer_Registry.h"
 
-const ACE_TCHAR *ior1 = 0;
-const ACE_TCHAR *ior2 = 0;
-const ACE_TCHAR *ior3 = 0;
+struct Options
+{
+  ACE_TString primary_ior {};
+  ACE_TString first_forward_ior {};
+  ACE_TString second_forward_ior {};
+};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

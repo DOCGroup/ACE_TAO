@@ -7,6 +7,11 @@
 const ACE_TCHAR *ior1 = 0;
 bool interceptor_invoked {};
 
+struct Options
+{
+  ACE_TString ior {};
+};
+
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {

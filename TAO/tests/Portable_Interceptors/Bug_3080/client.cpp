@@ -4,7 +4,10 @@
 #include "Client_Request_Interceptor.h"
 #include "tao/ORBInitializer_Registry.h"
 
-const ACE_TCHAR *ior1 = 0;
+struct Options
+{
+  ACE_TString ior {};
+};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

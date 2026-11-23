@@ -6,9 +6,13 @@
 #include "ace/OS_NS_stdio.h"
 #include "CrashPoint.h"
 
-const ACE_TCHAR *ior_file = 0;
-int number {};
-int server_number {};
+struct Options
+{
+  ACE_TString ior_file {};
+  int crash_point {};
+  int number {};
+  int server_number {};
+};
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
