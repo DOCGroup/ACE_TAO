@@ -255,10 +255,10 @@ public:
   int end_server_header ();
 
   /// Put a last \#endif in the server header.
-  int end_implementation_header (std::string const &fname);
+  int end_implementation_header (const std::string &fname);
 
   /// Put a last \#endif in the server header.
-  int end_implementation_skeleton (char const *fname);
+  int end_implementation_skeleton (const char *fname);
 
   /// Put a last \#endif in the server template header.
   int end_server_template_header ();
