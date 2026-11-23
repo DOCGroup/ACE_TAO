@@ -45,9 +45,9 @@ namespace ACE
      * transmission.
      *
      * @a buf is the buffer to write from or receive into.
-     * @a len is the number of bytes to transfer.
-     * The @a timeout parameter in the following methods indicates how
-     * long to blocking trying to transfer data.  If @a timeout == 0,
+     * <len> is the number of bytes to transfer.
+     * The <timeout> parameter in the following methods indicates how
+     * long to blocking trying to transfer data.  If <timeout> == 0,
      * then the call behaves as a normal send/recv call, i.e., for
      * blocking sockets, the call will block until action is possible;
      * for non-blocking sockets, EWOULDBLOCK will be returned if no
@@ -155,7 +155,7 @@ namespace ACE
                     size_t n,
                     ACE_OVERLAPPED *overlapped) const;
 
-      /// Try to recv exactly <len> bytes into <buf> from the
+      /// Try to recv exactly <len> bytes into @a buf from the
       /// connected socket.
       ssize_t recv_n (void *buf,
                       size_t len,
@@ -163,7 +163,7 @@ namespace ACE
                       ACE_Time_Value const *timeout = nullptr,
                       size_t *bytes_transferred = nullptr) const;
 
-      /// Try to recv exactly @a len bytes into @a buf from the
+      /// Try to recv exactly <len> bytes into @a buf from the
       /// connected socket.
       ssize_t recv_n (void *buf,
                       size_t len,
@@ -177,7 +177,7 @@ namespace ACE
                        ACE_Time_Value const *timeout = nullptr,
                        size_t *bytes_transferred = nullptr) const;
 
-      /// Try to send exactly @a len bytes from @a buf to the connection
+      /// Try to send exactly <len> bytes from @a buf to the connection
       /// socket.
       ssize_t send_n (const void *buf,
                       size_t len,
@@ -185,7 +185,7 @@ namespace ACE
                       ACE_Time_Value const *timeout = nullptr,
                       size_t *bytes_transferred = nullptr) const;
 
-      /// Try to send exactly @a len bytes from @a buf to the connected
+      /// Try to send exactly <len> bytes from @a buf to the connected
       /// socket.
       ssize_t send_n (const void *buf,
                       size_t len,
