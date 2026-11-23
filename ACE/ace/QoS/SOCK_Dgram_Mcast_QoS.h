@@ -66,9 +66,9 @@ public:
    * interface.  Returns: -1 if the call fails.
    *
    * @note that some platforms, such as pSoS, support only number, not
-   * names, for network interfaces.  For these platforms, just give
-   * these numbers in alphanumeric form and <subscribe> will convert
-   * them into numbers via <ACE_OS::atoi>.
+   * names, for network interfaces. For these platforms, give the numbers
+   * in alphanumeric form and @c subscribe() converts them via
+   * @c ACE_OS::atoi().
    */
   int subscribe (ACE_INET_Addr const &mcast_addr,
                  ACE_QoS_Params const &qos_params,
@@ -86,8 +86,8 @@ public:
   /// @name Data transfer
   /// @{
 
-  /// Send <buffer_count> worth of @a buffers to @a addr using overlapped
-  /// I/O (uses <WSASentTo>).  Returns 0 on success.
+  /// Send @a buffer_count buffers from @a buffers to @a addr using overlapped
+  /// I/O (uses @c WSASendTo()). Returns 0 on success.
   ssize_t send (iovec const buffers[],
                 int buffer_count,
                 size_t &number_of_bytes_sent,
@@ -96,7 +96,7 @@ public:
                 ACE_OVERLAPPED *overlapped,
                 ACE_OVERLAPPED_COMPLETION_FUNC func) const;
 
-  /// Send an @a n byte @a buf to the datagram socket (uses <WSASentTo>).
+  /// Send @a n bytes from @a buf to the datagram socket (uses @c WSASendTo()).
   ssize_t send (void const *buf,
                 size_t n,
                 ACE_Addr const &addr,

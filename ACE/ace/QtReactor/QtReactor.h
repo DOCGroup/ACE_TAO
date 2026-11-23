@@ -92,10 +92,9 @@ class ACE_QtReactor_Export ACE_QtReactor
     Q_OBJECT
 
 public:
-    /**
-     * Construct a reactor for the Qt application @a qapp, which runs the
-     * event loop. Other arguments are forwarded to @c ACE_Select_Reactor.
-     */
+    /** \brief Constructor follows @c ACE_Select_Reactor.
+        \param qapp Qt application which runs the event loop.
+    */
     explicit ACE_QtReactor (QApplication *qapp = nullptr,
         ACE_Sig_Handler * = nullptr,
         ACE_Timer_Queue * = nullptr,
@@ -104,10 +103,9 @@ public:
         bool mask_signals = true,
         int s_queue = ACE_SELECT_TOKEN::FIFO);
 
-    /**
-     * Construct a reactor for the Qt application @a qapp, which runs the
-     * event loop. Other arguments are forwarded to @c ACE_Select_Reactor.
-     */
+    /** \brief Constructor follows @c ACE_Select_Reactor.
+        \param qapp Qt application which runs the event loop.
+    */
     explicit ACE_QtReactor (size_t size,
         QApplication *qapp = nullptr,
         bool restart = false,
@@ -142,17 +140,16 @@ protected:
         ACE_Event_Handler *handler,
         ACE_Reactor_Mask mask) override;
 
-    /// Register a set of <handlers> with Qt.
+    /// Register the set of @a handles with Qt.
     int register_handler_i (ACE_Handle_Set const &handles,
         ACE_Event_Handler *handler,
         ACE_Reactor_Mask mask) override;
 
-
-    /// Remove the <handler> associated with this @a handle.
+    /// Remove the event handler associated with this @a handle.
     int remove_handler_i (ACE_HANDLE handle,
         ACE_Reactor_Mask mask) override;
 
-    /// Remove a set of <handles>.
+    /// Remove the set of @a handles.
     int remove_handler_i (ACE_Handle_Set const &handles,
         ACE_Reactor_Mask mask) override;
 
