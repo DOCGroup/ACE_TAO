@@ -45,6 +45,20 @@ public:
   TAO_Interpreter (TAO_Interpreter&&) = delete;
   TAO_Interpreter& operator= (TAO_Interpreter&&) = delete;
 
+protected:
+  TAO_Interpreter ();
+
+  ~TAO_Interpreter ();
+
+  /// Using the Yacc generated parser, construct an expression tree
+  /// representing @c constraints from the tokens returned by it.
+  int build_tree (const char* preferences);
+
+  static bool is_empty_string (const char* str);
+
+  /// The root of the expression tree, not equal to null if build_tree
+  /// successfully builds a tree from the constraints.
+  std::unique_ptr<TAO_Constraint> root_;
 private:
   /// This mutex protects the @c build_tree method from reentrance.
   static TAO_SYNCH_MUTEX parserMutex__;
