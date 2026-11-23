@@ -86,7 +86,7 @@ public:
 #endif /* ACE_HAS_STREAM_PIPES */
 
   /// Send iovecs via @c writev().
-  ssize_t send (iovec const iov[], int n) const;
+  ssize_t send (const iovec iov[], int n) const;
 
   /// Recv iovecs via @c readv().
   ssize_t recv (iovec iov[], int n) const;
