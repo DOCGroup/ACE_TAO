@@ -277,7 +277,7 @@ ACE_Service_Repository::~ACE_Service_Repository ()
 /// ignore suspended services a -2 is returned. Must be called with locks
 /// held.
 int
-ACE_Service_Repository::find_i (ACE_TCHAR const name[],
+ACE_Service_Repository::find_i (ACE_TCHAR const service_name[],
                                 size_t &slot,
                                 ACE_Service_Type const **srp,
                                 bool ignore_suspended) const
@@ -288,7 +288,7 @@ ACE_Service_Repository::find_i (ACE_TCHAR const name[],
   for (iter = this->service_array_.begin(); iter != this->service_array_.end(); ++iter)
     {
       if ((*iter).second != nullptr // skip any empty slots
-          && ACE_OS::strcmp (name, (*iter).second->name ()) == 0)
+          && ACE_OS::strcmp (service_name, (*iter).second->name ()) == 0)
       {
         break;
       }
