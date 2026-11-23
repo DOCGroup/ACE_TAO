@@ -156,11 +156,11 @@ Network_Listener::handle_input (ACE_HANDLE handle)
   // associations.
   int const reset_new_handle = this->reactor ()->uses_event_associations ();
 
-  int result = this->acceptor_.accept (stream, // stream
-                                       &remote_address, // remote address
-                                       nullptr, // timeout
-                                       1, // restart
-                                       reset_new_handle);  // reset new handler
+  int const result = this->acceptor_.accept (stream, // stream
+                                             &remote_address, // remote address
+                                             nullptr, // timeout
+                                             true, // restart
+                                             reset_new_handle);  // reset new handler
   ACE_TEST_ASSERT (result == 0);
 
   ACE_DEBUG ((LM_DEBUG, "Remote connection from: "));
