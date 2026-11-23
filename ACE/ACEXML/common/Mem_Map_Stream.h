@@ -133,8 +133,8 @@ public:
    *    o  If @a whence is @c SEEK_END, the positions are set to the size
    *       of the stream plus @a offset.
    *
-   *  If @a offset is greater than EOF, both positions are set to EOF.
-   *  @note Special return value is returned to indicate this condition.
+   *  If offset is greater than EOF, both <get> and <recv> are set to EOF.
+   *  @note special return value is returned to indicate this condition.
    */
   virtual ACE_OFF_T seek (ACE_OFF_T offset, int whence = SEEK_CUR);
 

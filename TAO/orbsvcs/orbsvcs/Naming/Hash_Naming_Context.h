@@ -249,9 +249,9 @@ protected:
   PortableServer::POA_var poa_;
 
   /**
-   * ID with which we are registered with @c poa_.
-   * @note If @c poa_id_ is equivalent to TAO_ROOT_NAMING_CONTEXT, then this Naming Context
-   * is the root Naming Context for the server, i.e., it is un@c destroyable.
+   * ID with which we are registered with <poa_>.
+   * @note if <poa_id_> is equivalent to TAO_ROOT_NAMING_CONTEXT, then this Naming Context
+   * is the root Naming Context for the server, i.e., it is un<destroy>able.
    */
   ACE_CString poa_id_;
 };

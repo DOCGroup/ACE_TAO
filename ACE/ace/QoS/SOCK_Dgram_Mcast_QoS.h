@@ -65,10 +65,10 @@ public:
    * @c nullptr, @c subscribe() uses the default multicast
    * interface.  Returns: -1 if the call fails.
    *
-   * @note Some platforms, such as pSoS, support only number, not
-   * names, for network interfaces. For these platforms, give the numbers
-   * in alphanumeric form and @c subscribe() converts them via
-   * @c ACE_OS::atoi().
+   * @note that some platforms, such as pSoS, support only number, not
+   * names, for network interfaces.  For these platforms, just give
+   * these numbers in alphanumeric form and <subscribe> will convert
+   * them into numbers via <ACE_OS::atoi>.
    */
   int subscribe (ACE_INET_Addr const &mcast_addr,
                  ACE_QoS_Params const &qos_params,
