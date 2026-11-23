@@ -31,10 +31,10 @@
 class CDR_Test
 {
   /// Output the state of a @c CDR_Test object to the @c ostream.
-  friend ostream& operator << (ostream &os, CDR_Test const &t);
+  friend ostream& operator << (ostream &os, const CDR_Test &t);
 
   /// Convert the state of this object into an @c ACE_OutputCDR.
-  friend void operator << (ACE_OutputCDR &os, CDR_Test const &t);
+  friend void operator << (ACE_OutputCDR &os, const CDR_Test &t);
 
   /// Convert the @c ACE_InputCDR into the state of this object.
   friend void operator >> (ACE_InputCDR &is, CDR_Test &);
@@ -50,7 +50,7 @@ public:
             ACE_CDR::Double d);
 
   /// Compare @a rhs for equality with @c this.
-  bool operator == (CDR_Test const &rhs) const;
+  bool operator == (const CDR_Test &rhs) const;
 
 private:
   ACE_CDR::Char char_;

@@ -1,6 +1,8 @@
 /**
- *  @file Process_Mutex_Test.cpp
- *  @brief Tests an @c ACE_Process_Mutex shared between multiple child processes.
+ *  @file    Process_Mutex_Test.cpp
+ *
+ *  Tests an @c ACE_Process_Mutex shared between multiple child processes.
+ *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
 

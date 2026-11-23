@@ -1,7 +1,7 @@
 /**
  *  @file Manual_Event_Test.cpp
  *
- *  @brief This test verifies the functionality of the @c ACE_Manual_Event
+ *  This test verifies the functionality of the @c ACE_Manual_Event
  *  implementation.
  *
  *  @author Martin Corino <mcorino@remedy.nl>

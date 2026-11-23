@@ -1,7 +1,7 @@
 /**
  *  @file Logging_Strategy_Test.cpp
  *
- *   @brief This program tests the @c ACE_Logging_Strategy class in various
+ *   This program tests the @c ACE_Logging_Strategy class in various
  *   ways and also illustrates many of the features of the
  *   @c ACE_Log_Msg.  The test works as follows:
  *   -Load the inserted arguments;

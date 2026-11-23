@@ -56,7 +56,7 @@ protected:
 
   /// @name Reactor and acceptor hooks
   /// @{
-  /// Hook called by the <Reactor> when data arrives from the client.
+  /// Hook called by the @c Reactor when data arrives from the client.
   int handle_input (ACE_HANDLE p = ACE_INVALID_HANDLE) override;
 
   /// Closing down

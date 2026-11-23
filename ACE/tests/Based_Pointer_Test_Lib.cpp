@@ -1,6 +1,8 @@
 /**
- *  @file Based_Pointer_Test_Lib.cpp
- *  @brief This test confirms the function of the Based_Pointer_Repository
+ *  @file    Based_Pointer_Test_Lib.cpp
+ *
+ *  This test confirms the function of the Based_Pointer_Repository
+ *
  *  @author Steve Williams (steve at telxio)
  */
 //=============================================================================

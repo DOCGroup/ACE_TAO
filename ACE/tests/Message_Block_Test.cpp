@@ -1,7 +1,7 @@
 /**
  *  @file Message_Block_Test.cpp
  *
- *    @brief This test program is a torture test that illustrates how
+ *    This test program is a torture test that illustrates how
  *    @c ACE_Message_Block reference counting works in multi-threaded
  *    code.
  *

@@ -1,6 +1,8 @@
 /**
- *  @file DLL_Test.cpp
- *  @brief This test illustrates the use of @c ACE_DLL wrapper class.
+ *  @file    DLL_Test.cpp
+ *
+ *  This test illustrates the use of @c ACE_DLL wrapper class.
+ *
  *  @author Kirthika Parameswaran  <kirthika@cs.wustl.edu>
  */
 
