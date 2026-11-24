@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file Monitor_Control_export.h
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>

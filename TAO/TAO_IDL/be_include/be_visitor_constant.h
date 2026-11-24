@@ -1,11 +1,8 @@
-
-//=============================================================================
 /**
  *  @file be_visitor_constant.h
  *  @brief Concrete visitor for the constant class
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_CONSTANT_H
 #define TAO_BE_VISITOR_CONSTANT_H

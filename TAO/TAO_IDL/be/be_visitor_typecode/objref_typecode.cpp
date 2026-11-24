@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file objref_typecode.cpp
  *  @brief Object reference TypeCode generation visitor.

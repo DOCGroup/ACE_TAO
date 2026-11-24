@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file be_visitor_interface.h
  *  @brief Concrete visitor for the Interface class

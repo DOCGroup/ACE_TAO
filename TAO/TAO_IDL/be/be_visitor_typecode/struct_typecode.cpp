@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file struct_typecode.cpp
  *  @brief Structure TypeCode generation visitor.

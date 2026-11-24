@@ -1,11 +1,8 @@
-
-//=============================================================================
 /**
  *  @file public_cs.h
  *  @brief Generates client stub definitions for types declared within a union branch.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_UNION_BRANCS_PUBLIC_CS_H_
 #define _BE_VISITOR_UNION_BRANCS_PUBLIC_CS_H_

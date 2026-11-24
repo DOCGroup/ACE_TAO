@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file amh_ss.h
  *  @brief Specialized interface visitor for AMH

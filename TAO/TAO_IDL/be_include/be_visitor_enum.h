@@ -1,11 +1,8 @@
-
-//=============================================================================
 /**
  *  @file be_visitor_enum.h
  *  @brief Concrete visitor for the enum class
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_ENUM_H
 #define TAO_BE_VISITOR_ENUM_H

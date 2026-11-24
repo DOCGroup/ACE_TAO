@@ -3,7 +3,6 @@
  *  @brief Visitors for generation of code for Arrays
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_ARRAY_H
 #define TAO_BE_VISITOR_ARRAY_H

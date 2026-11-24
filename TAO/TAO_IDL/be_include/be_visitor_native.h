@@ -1,11 +1,8 @@
-
-//=============================================================================
 /**
  *  @file be_visitor_native.h
  *  @brief Concrete visitor for the native class
  *  @author Johnny Willemsen
  */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_NATIVE_H
 #define TAO_BE_VISITOR_NATIVE_H

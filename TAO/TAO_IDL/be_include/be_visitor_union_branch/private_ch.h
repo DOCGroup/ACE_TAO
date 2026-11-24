@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file private_ch.h
  *  @brief Generates private storage declarations for union branches in the client header.

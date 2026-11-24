@@ -1,11 +1,8 @@
-
-//=============================================================================
 /**
  *  @file enum_ch.h
  *  @brief Concrete visitor for Enums generating code in the client header.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_ENUM_ENUM_CH_H_
 #define _BE_VISITOR_ENUM_ENUM_CH_H_

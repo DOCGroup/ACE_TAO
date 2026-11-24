@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file alias_typecode.h
  *  @brief Alias (typedef) TypeCode generation visitor.

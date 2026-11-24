@@ -3,7 +3,6 @@
  *  @brief Stores global data specific to the compiler back end.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "orbsvcs/Log_Macros.h"
 #include "be_global.h"

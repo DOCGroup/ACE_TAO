@@ -1,11 +1,8 @@
-
-//=============================================================================
 /**
  *  @file be_visitor_exception.h
  *  @brief Concrete visitor for the Exception class
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_EXCEPTION_H
 #define TAO_BE_VISITOR_EXCEPTION_H

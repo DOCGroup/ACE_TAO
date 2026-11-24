@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file MC_Test_Utilities_export.h
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>

@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file be_global.h
  *  @brief Header file for class containing compiler back end global data.

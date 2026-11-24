@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file field_cdr_ch.h
  *  @brief Visitor generating code for Field in the client header file.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_VALUETYPE_FIELD_CDR_CH_H_
 #define _BE_VISITOR_VALUETYPE_FIELD_CDR_CH_H_

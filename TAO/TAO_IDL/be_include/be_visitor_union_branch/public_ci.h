@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file public_ci.h
  *  @brief Generates inline definitions of the union branch accessors.

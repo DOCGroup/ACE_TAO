@@ -6,7 +6,6 @@
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "be_finder.h"
 #include "be_visitor.h"

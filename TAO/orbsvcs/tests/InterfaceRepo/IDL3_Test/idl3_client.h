@@ -1,11 +1,8 @@
-
-//=============================================================================
 /**
  *  @file idl3_client.h
  *  @brief This class tests the IFR support for CCM-related types.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef IDL3_CLIENT_H
 #define IDL3_CLIENT_H

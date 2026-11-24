@@ -1,11 +1,8 @@
-
-//=============================================================================
 /**
  *  @file be_porttype.h
  *  @brief Extension of class AST_PortType for C++ code generation.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef BE_PORTTYPE_H
 #define BE_PORTTYPE_H

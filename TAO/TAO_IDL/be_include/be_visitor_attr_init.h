@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file be_visitor_attr_init.h
  *  @brief Encapsulation of rules for generating attribute initializatin
  *  @author Johnny Willemsen
  */
-//=============================================================================
 
 #ifndef BE_VISITOR_ATTR_INIT_H
 #define BE_VISITOR_ATTR_INIT_H

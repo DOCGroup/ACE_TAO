@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file interface.h
  *  @brief Visitors for generation of code for Interface

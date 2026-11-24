@@ -1,11 +1,8 @@
-
-//=============================================================================
 /**
  *  @file attribute.h
  *  @brief Visitor for the Attribute class.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_ATTRIBUTE_ATTRIBUTE_H
 #define _BE_VISITOR_ATTRIBUTE_ATTRIBUTE_H

@@ -3,7 +3,6 @@
  *  @brief Visitor for generating code for IDL operations in implementation skeleton
  *  @author Yamuna Krishnamurthy (yamuna@cs.wustl.edu)
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_OPERATION_OPERATION_IS_CPP_
 #define _BE_VISITOR_OPERATION_OPERATION_IS_CPP_

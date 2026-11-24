@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file component_ami_rh_ex_base.h
  *
@@ -44,6 +43,7 @@ protected:
   std::string class_name_;
   std::string base_class_name_;
 };
+
 
 /// Worker class passed to traverse_inheritance_graph(),
 /// collects operations and attributes.

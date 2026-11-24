@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file be_visitor_connector.h
  *  @brief Concrete visitors for the Connector

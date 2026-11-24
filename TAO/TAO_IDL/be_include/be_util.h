@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file be_util.h
  *  @brief Static helper methods used by multiple visitors.

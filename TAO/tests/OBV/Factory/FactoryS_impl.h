@@ -3,6 +3,7 @@
  *  @author Boris Kolpackov <bosk@ipmce.ru>
  */
 
+
 #ifndef TAO_FACTORY_S_IMPL_H
 #define TAO_FACTORY_S_IMPL_H
 

@@ -3,7 +3,6 @@
  *  @brief Visitor for generating code for IDL operations in client stubs
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_OPERATION_OPERATION_SMART_PROXY_CS_H_
 #define _BE_VISITOR_OPERATION_OPERATION_SMART_PROXY_CS_H_

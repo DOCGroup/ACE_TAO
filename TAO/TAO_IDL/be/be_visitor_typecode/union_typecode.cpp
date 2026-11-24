@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file union_typecode.cpp
  *  @brief Union TypeCode generation visitor.

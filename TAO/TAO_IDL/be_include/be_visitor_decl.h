@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file be_visitor_decl.h
  *  @brief Concrete visitor for the base "BE_Decl" node

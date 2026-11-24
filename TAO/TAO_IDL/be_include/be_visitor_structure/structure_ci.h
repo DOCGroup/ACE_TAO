@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file structure_ci.h
  *
@@ -8,7 +6,6 @@
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_STRUCTURE_STRUCTURE_CI_H_
 #define _BE_VISITOR_STRUCTURE_STRUCTURE_CI_H_

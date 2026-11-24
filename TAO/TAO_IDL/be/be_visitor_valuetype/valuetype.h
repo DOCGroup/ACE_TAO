@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file valuetype.h
  *  @brief Concrete visitor for the Valuetype class

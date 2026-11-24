@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file facet_ami_exs.h
  *
@@ -49,6 +48,7 @@ private:
   bool for_reply_handler_ {true};
   bool sync_ {};
 };
+
 
 /// Worker class passed to traverse_inheritance_graph(),
 /// collects all operations and attributes.

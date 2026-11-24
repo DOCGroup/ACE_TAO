@@ -3,7 +3,6 @@
  *  @brief Visitors for generation of code for Valuetype_Fwd
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de>
  */
-//=============================================================================
 
 #include "be_valuetype.h"
 #include "be_valuetype_fwd.h"

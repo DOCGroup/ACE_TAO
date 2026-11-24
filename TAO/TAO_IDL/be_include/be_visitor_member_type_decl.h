@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file be_visitor_member_type_decl.h
  *  @brief Encapsulation of rules for declaring C++ class members

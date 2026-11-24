@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file be_visitor_component.h
  *  @brief Concrete visitors for the Component class
