@@ -34,15 +34,15 @@ public:
 
   ~Logger_i () override = default;
 
-  /// Writes the <log_rec> to the standard output.
-  void log (const Logger::Log_Record &log_rec) override;
+  /// Writes the @a log_rec to the standard output.
+  void log (Logger::Log_Record const &log_rec) override;
 
   /// Writes the @a log_rec to the standard output with the given
   /// verbosity level
   void logv (Logger::Log_Record const &log_rec,
              Logger::Verbosity_Level verbosity) override;
 
-  /// Writes the <log_rec> to the standard output.
+  /// Writes the @a log_rec to the standard output.
   void log_twoway (Logger::Log_Record const &log_rec) override;
 
   /// Writes the @a log_rec to the standard output with the given
@@ -102,8 +102,8 @@ public:
 
 private:
   /**
-   * Calls to @c make_logger will create a new instance of @c Logger and
-   * bind into the hash map manager if @c name is unique, else it will
+   * Calls to <make_logger> will create a new instance of @c Logger and
+   * bind into the hash map manager if @a name is unique, else it will
    * return a previously bound entry.
    */
   ACE_Hash_Map_Manager<ACE_CString, Logger_i *, ACE_Null_Mutex> hash_map_;

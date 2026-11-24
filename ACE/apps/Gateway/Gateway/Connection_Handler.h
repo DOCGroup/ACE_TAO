@@ -44,7 +44,7 @@ public:
   Connection_Handler &operator= (Connection_Handler const &) = delete;
   Connection_Handler &operator= (Connection_Handler &&) = delete;
 
-  /// Initialize and activate a single-threaded <Connection_Handler>
+  /// Initialize and activate a single-threaded @c Connection_Handler
   /// (called by <ACE_Connector::handle_output>).
   int open (void * = nullptr) override;
 
@@ -139,15 +139,15 @@ protected:
  *
  * @brief Creates the appropriate type of @c Connection_Handler.
  *
- * @c Connection_Handler objects can include @c Consumer_Handler,
- * @c Supplier_Handler, @c Thr_Consumer_Handler, or
- * @c Thr_Supplier_Handler).
+ * @c Connection_Handler objects can include <Consumer_Handler>,
+ * <Supplier_Handler>, <Thr_Consumer_Handler>, or
+ * <Thr_Supplier_Handler>).
  */
 class Connection_Handler_Factory
 {
 public:
   /// Make the appropriate type of @c Connection_Handler, based on the
-  /// @c Connection_Config_Info parameter.
+  /// <Connection_Config_Info> parameter.
   Connection_Handler *make_connection_handler (Connection_Config_Info const &);
 };
 

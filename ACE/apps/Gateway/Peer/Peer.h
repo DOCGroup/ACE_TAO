@@ -90,7 +90,7 @@ public:
   /// Finish sending a event when flow control conditions abate.
   int handle_output (ACE_HANDLE) override;
 
-  /// Periodically send events via <ACE_Reactor> timer mechanism.
+  /// Periodically send events via @c ACE_Reactor timer mechanism.
   int handle_timeout (ACE_Time_Value const &,
                       void const *arg) override;
 
@@ -101,7 +101,7 @@ public:
 protected:
   using inherited = ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>;
 
-  /// Transmit <mb> to the gatewayd.
+  /// Take ownership of @a mb and transmit it to the gatewayd.
   int transmit (ACE_Message_Block *mb,
                 size_t n,
                 int event_type);
@@ -172,10 +172,10 @@ public:
   /// Start the acceptor on the specified port.
   int start (u_short);
 
-  /// Terminate the <Peer_Acceptor>.
+  /// Terminate the @c Peer_Acceptor.
   int close () override;
 
-  /// Factory method that creates a <Peer_Handler> just once.
+  /// Factory method that creates a @c Peer_Handler just once.
   int make_svc_handler (Peer_Handler *&) override;
 
 private:
@@ -258,8 +258,8 @@ private:
   Peer_Acceptor supplier_acceptor_;
 
   /**
-   * An instance of our @c Peer_Connector.  Note that one
-   * @c Peer_Connector is used to establish @c Peer_Handler objects for both
+   * An instance of our <Peer_Connector>.  Note that one
+   * <Peer_Connector> is used to establish @c Peer_Handler objects for both
    * Consumers and Suppliers.
    */
   Peer_Connector connector_;

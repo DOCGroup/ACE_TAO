@@ -36,11 +36,11 @@ public:
   Connection_Handler_Acceptor &operator= (Connection_Handler_Acceptor const &) = delete;
   Connection_Handler_Acceptor &operator= (Connection_Handler_Acceptor &&) = delete;
 
-  /// Hook method for creating an appropriate <Connection_Handler>.
+  /// Hook method for creating an appropriate @c Connection_Handler.
   int make_svc_handler (Connection_Handler *&ch) override;
 
   /// Hook method for accepting a connection into the
-  /// <Connection_Handler>.
+  /// @c Connection_Handler.
   int accept_svc_handler (Connection_Handler *ch) override;
 
 protected:

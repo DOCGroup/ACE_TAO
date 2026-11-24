@@ -35,10 +35,10 @@ public:
   /// Get the current balance in the account.
   CORBA::Float balance () override;
 
-  /// Get the name of the <Account> holder.
+  /// Get the name of the @c Account holder.
   char *name () override;
 
-  /// Set the name of the <Account> holder.
+  /// Set the name of the @c Account holder.
   void name (char const *name) override;
 
   /// Deposit money in the account.
