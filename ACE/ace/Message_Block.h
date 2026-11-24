@@ -857,7 +857,7 @@ protected:
    * shared by all owners of the <Data_Block>'s data, i.e., all the
    * ACE_Message_Blocks.
    */
-  int reference_count_;
+  int reference_count_ {1};
 
   /// The allocator use to destroy ourselves.
   ACE_Allocator *data_block_allocator_;
