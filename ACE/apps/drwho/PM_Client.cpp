@@ -146,9 +146,4 @@ PM_Client::handle_protocol_entries (char const *cp,
   return (char *) ACE::strend (cp);
 }
 
-PM_Client::PM_Client ()
-  : max_key_length (0)
-{
-}
-
 PM_Client::~PM_Client () = default;
