@@ -1197,9 +1197,8 @@ ACE_Token_Proxy::ACE_Token_Proxy ()
 // be obtained through the token manager.  Also, we don't copy any
 // waiter info.  A copied Proxy does *not* inherit client_id.
 
-ACE_Token_Proxy::ACE_Token_Proxy (ACE_Token_Proxy const &)
-  : token_ (0),
-    waiter_ (this, nullptr)
+ACE_Token_Proxy::ACE_Token_Proxy (const ACE_Token_Proxy &)
+  : waiter_ (this, nullptr)
 {
   ACE_TRACE ("ACE_Token_Proxy::ACE_Token_Proxy");
 }
