@@ -111,9 +111,7 @@ ACE_High_Res_Timer::elapsed_hrtime (ACE_hrtime_t const end,
 }
 
 ACE_INLINE
-ACE_High_Res_Timer::~ACE_High_Res_Timer ()
-{
-}
+ACE_High_Res_Timer::~ACE_High_Res_Timer () = default;
 
 ACE_INLINE void
 ACE_High_Res_Timer::start (ACE_OS::ACE_HRTimer_Op const op)
