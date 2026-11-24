@@ -50,9 +50,8 @@ TAO_ServerRequest::TAO_ServerRequest (TAO_GIOP_Message_Base *mesg_base,
                                       TAO_Transport *transport,
                                       TAO_ORB_Core *orb_core)
   : mesg_base_ (mesg_base),
-    incoming_ (&input),
-    outgoing_ (&output),
-    response_expected_ (false),
+    incoming_ (std::addressof (input)),
+    outgoing_ (std::addressof (output)),
     orb_core_ (orb_core),
     profile_ (orb_core),
     requesting_principal_ (nullptr)
