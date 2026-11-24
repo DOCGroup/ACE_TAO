@@ -194,7 +194,7 @@ public:
   /// Accumulate the throughput statistics into @a throughput
   void accumulate_into (ACE_Throughput_Stats& throughput) const;
 
-  /// Accumulate the throughput statistics into <throughput>
+  /// Accumulate the throughput statistics into @a throughput
   void dump_stats (ACE_TCHAR const* msg,
                    ACE_High_Res_Timer::global_scale_factor_type gsf);
 
@@ -208,8 +208,8 @@ protected:
   /// The proxy_supplier id.
   CosNotifyChannelAdmin::ProxyID proxy_supplier_id_ {};
 
-  /// callback <done>
-  RedGreen_Test* RedGreen_Test_;
+  /// Callback for @c done().
+  RedGreen_Test& test_client_;
 
   /// Protect internal state
   TAO_SYNCH_MUTEX lock_;
@@ -267,10 +267,10 @@ public:
   /// Send one event.
   virtual void send_event (CosNotification::StructuredEvent& event);
 
-  /// Accumulate the throughput statistics into <throughput>
+  /// Accumulate the throughput statistics into @a throughput
   void accumulate_into (ACE_Throughput_Stats& throughput) const;
 
-  /// Accumulate the throughput statistics into <throughput>
+  /// Accumulate the throughput statistics into @a throughput
   void dump_stats (ACE_TCHAR const* msg,
                    ACE_High_Res_Timer::global_scale_factor_type gsf);
 

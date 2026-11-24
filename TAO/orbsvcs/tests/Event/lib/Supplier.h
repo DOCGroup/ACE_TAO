@@ -50,10 +50,11 @@ public:
   void send_event (int event_number);
 
   /// Send @a event to the EC.
-  void send_event (RtecEventComm::EventSet const & event);
+  void send_event (const RtecEventComm::EventSet& event);
 
   /// Set the event type and source in @a event.
-  void send_event (int event_number, RtecEventComm::Event const & event);
+  void send_event (int event_number,
+                   const RtecEventComm::Event& event);
 
   /// Send a shutdown event.
   void send_shutdown ();

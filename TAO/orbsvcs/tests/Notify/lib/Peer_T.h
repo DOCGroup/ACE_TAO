@@ -62,7 +62,7 @@ public:
   /// Dump status
   void status ();
 
-  /// Accessor for <proxy_>.
+  /// Accessor for @c proxy_.
   Proxy_Traits_PTR get_proxy ();
 
   /// Deactivate the object.

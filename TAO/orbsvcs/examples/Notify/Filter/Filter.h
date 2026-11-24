@@ -137,8 +137,8 @@ class Filter_StructuredPushConsumer
   virtual void disconnect ();
 
 protected:
-  /// The callback for <done>
-  FilterClient* filter_ {};
+  /// The callback for @c done().
+  FilterClient *filter_ {};
 
   /// The name of this consumer.
   ACE_CString my_name_ {};

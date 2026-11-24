@@ -141,8 +141,8 @@ protected:
   /// The proxy_supplier id.
   CosNotifyChannelAdmin::ProxyID proxy_supplier_id_ {};
 
-  /// callback <done>
-  Subscribe* subscribe_ {};
+  /// Callback for @c done().
+  Subscribe *subscribe_ {};
 
   void offer_change (CosNotification::EventTypeSeq const &added,
                      CosNotification::EventTypeSeq const &removed) override;

@@ -70,8 +70,8 @@ public:
   int handle_timeout (ACE_Time_Value const &tv, void const *act);
 
   /// PushConsumer methods.
-  //@{
-  /// Update our <heartbeats_> database to reflect newly received heartbeats.
+  /// @{
+  /// Update the @c heartbeats_ database with newly received heartbeats.
   void push (RtecEventComm::EventSet const &events) override;
 
   /// Initiate shutdown().
