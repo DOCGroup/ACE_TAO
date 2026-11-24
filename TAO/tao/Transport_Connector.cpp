@@ -66,9 +66,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Connector
 TAO_Connector::TAO_Connector (CORBA::ULong tag)
-  : active_connect_strategy_ (nullptr),
-    tag_ (tag),
-    orb_core_ (nullptr)
+  : tag_ (tag)
 {
 }
 
