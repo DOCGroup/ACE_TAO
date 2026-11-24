@@ -212,13 +212,10 @@ private:
   /// Actual list of profiles.
   TAO_Profile **pfiles_;
 
-  /// Points to the next profile to be used.  0 ... size_
-  TAO_PHandle current_;
+  /// Points to the next profile to be used.  0 ... pfiles_.size ()
+  TAO_PHandle current_ {};
 
-  /// Max size of array
-  TAO_PHandle size_;
-
-  /// Index plus 1 of last valid entry!  May be < size_.
+  /// Index plus 1 of last valid entry!  May be < pfiles_.size ().
   TAO_PHandle last_ {};
 };
 
