@@ -124,8 +124,29 @@ ACE_OS::strenvdup (ACE_TCHAR const *str)
 #  endif /* ACE_WIN32 */
       size_t buf_len = ACE_OS::strlen (str) + 1;
       if (temp != nullptr)
-        buf_len += ACE_OS::strlen (temp) - var_len;
-      ACE_TCHAR *buf_p =
+      {
+        size_t const replacement_len = ACE_OS::strlen (temp);
+        if (replacement_len >= var_name_len)
+          {
+            size_t const extra_len = replacement_len - var_name_len;
+            if (extra_len > static_cast<size_t> (-1) - buf_len)
+              {
+                errno = ENOMEM;
+                return nullptr;
+              }
+            buf_len += extra_len;
+          }
+        else
+          {
+            buf_len -= var_name_len - replacement_len;
+          }
+      }
+      if (buf_len > static_cast<size_t> (-1) / sizeof (ACE_TCHAR))
+        {
+          errno = ENOMEM;
+          return nullptr;
+        }
+      auto *buf_p =
 #if defined (ACE_HAS_ALLOC_HOOKS)
         static_cast<ACE_TCHAR *> (ACE_Allocator::instance()->malloc (buf_len * sizeof (ACE_TCHAR)));
 #else
