@@ -58,11 +58,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class Handler : public POA_A::AMI_AMI_TestHandler
 {
 public:
-  /// Constructor.
-  Handler () {};
+  Handler () = default;
 
-  /// Destructor.
-    ~Handler () override {};
+  ~Handler () override = default;
 
   void foo (CORBA::Long ami_return_val,
             CORBA::Long out_l) override
