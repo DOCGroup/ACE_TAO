@@ -259,11 +259,15 @@ ACE_Future_Rep<T>::operator T ()
       // Wait ``forever.''
 
       while (this->value_ == nullptr)
-        if (this->value_ready_.wait () == -1)
-          // What to do in this case since we've got to indicate
-          // failure somehow?  Exceptions would be nice, but they're
-          // not portable...
-          return 0;
+        {
+          if (this->value_ready_.wait () == -1)
+            {
+              // What to do in this case since we've got to indicate
+              // failure somehow?  Exceptions would be nice, but they're
+              // not portable...
+              return 0;
+            }
+        }
 
       // Destructor releases the mutex
     }
