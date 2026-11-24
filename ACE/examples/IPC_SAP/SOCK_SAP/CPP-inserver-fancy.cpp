@@ -146,7 +146,8 @@ Options::reply_message_len () const
   return this->reply_message_len_;
 }
 
-Options::~Options () = default;
+Options::~Options ()
+= default;
 
 Options::Options ()
   : verbose_ (0),
