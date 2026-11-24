@@ -76,6 +76,9 @@ namespace TAO
       Profile& operator= (Profile const&) = delete;
       Profile& operator= (Profile&&) = delete;
 
+      /// Destructor is to be called only through @c _decr_refcnt().
+      ~Profile () override;
+
       /**
        * Return a string representation for this profile.
        * client must deallocate memory.

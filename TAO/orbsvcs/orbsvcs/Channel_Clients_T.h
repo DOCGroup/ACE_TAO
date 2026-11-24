@@ -54,8 +54,8 @@ template <class TARGET>
 class ACE_PushSupplier_Adapter : public POA_RtecEventComm::PushSupplier
 {
 public:
-  /// Forwards all calls to <owner>.
-  ACE_PushSupplier_Adapter (TARGET *target);
+/// Forwards all calls to @c target_.
+  explicit ACE_PushSupplier_Adapter (TARGET *target);
 
   /// Forwards to target_.
   void disconnect_push_supplier () override;

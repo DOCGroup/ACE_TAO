@@ -100,7 +100,7 @@ namespace TAO
 
       /// @name HTIOP_Endpoint-specific methods
       /// @{
-      /// Return a reference to the <object_addr>.
+      /// Return a reference to @c object_addr_.
       const ACE::HTBP::Addr &object_addr () const;
 
       /// Return a pointer to the host string.  This object maintains
