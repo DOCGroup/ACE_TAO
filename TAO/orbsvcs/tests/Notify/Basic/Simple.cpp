@@ -31,6 +31,8 @@ Event_AnyPushSupplier::Event_AnyPushSupplier (Simple_Test* test_client)
 
 Event_AnyPushSupplier::~Event_AnyPushSupplier () = default;
 
+//***************************************************************************
+
 Simple_Test::Simple_Test ()
   : event_count_ (5)
 {
