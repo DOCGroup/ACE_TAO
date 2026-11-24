@@ -132,7 +132,7 @@ ACE_Base64::length (ACE_Byte const *input)
     {
       ++ptr;
     }
-  size_t len = ptr - input;
+  auto len = static_cast<size_t> (ptr - input);
   len = ((len + 3) / 4) * 3 + 1 ;
   return len;
 }
@@ -164,7 +164,7 @@ ACE_Base64::decode (ACE_Byte const *input, size_t *output_len)
     {
       ++ptr;
     }
-  size_t input_len = ptr - input;
+  auto const input_len = static_cast<size_t> (ptr - input);
 
   int char_count {};
   int bits {};
