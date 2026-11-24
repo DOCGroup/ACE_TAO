@@ -114,7 +114,7 @@ namespace TAO
     transport_type *transport_ {};
 
     /// The state of the handle
-    Cache_Entries_State recycle_state_;
+    Cache_Entries_State recycle_state_ {ENTRY_UNKNOWN};
 
     /// This is an analog for the transport::is_connected(), which is
     /// guarded by a mutex.
