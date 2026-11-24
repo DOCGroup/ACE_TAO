@@ -104,7 +104,7 @@ protected:
   TAO_InputCDR reply_cdr_;
 
   /// This invocation is using this transport, may change...
-  TAO_Transport *transport_;
+  TAO_Transport *transport_ {};
 
 private:
   /// Lock to protect @c is_reply_dispatched_ flag.
