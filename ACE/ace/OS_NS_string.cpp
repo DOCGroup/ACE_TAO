@@ -40,9 +40,8 @@ ACE_OS::strdup_emulation (char const *s)
 wchar_t *
 ACE_OS::strdup_emulation (const wchar_t *s)
 {
-  wchar_t *buffer =
-    static_cast<wchar_t *> (ACE_OS::malloc ((ACE_OS::strlen (s) + 1)
-                                * sizeof (wchar_t)));
+  auto *buffer = static_cast<wchar_t *> (
+    ACE_OS::malloc ((ACE_OS::strlen (s) + 1) * sizeof (wchar_t)));
   if (buffer == nullptr)
   {
     return nullptr;

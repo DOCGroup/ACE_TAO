@@ -137,7 +137,7 @@ ACE_Handle_Set::sync (int width)
 {
   ACE_TRACE ("ACE_Handle_Set::sync");
 #if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
-  fd_mask * const maskp = reinterpret_cast<fd_mask *> (this->mask_.fds_bits);
+  auto * const maskp = reinterpret_cast<fd_mask *> (this->mask_.fds_bits);
   this->size_ = 0;
 
   if (width < 0)
@@ -191,7 +191,7 @@ ACE_Handle_Set::set_max (int width)
 {
   ACE_TRACE ("ACE_Handle_Set::set_max");
 #if !defined(ACE_HANDLE_SET_USES_FD_ARRAY)
-  fd_mask * const maskp = reinterpret_cast<fd_mask *> (this->mask_.fds_bits);
+  auto * const maskp = reinterpret_cast<fd_mask *> (this->mask_.fds_bits);
 
   if (this->size_ == 0)
     {
