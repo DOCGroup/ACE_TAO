@@ -40,8 +40,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Export TAO_Queued_Data
 {
 public:
-  /// Default Constructor
-  explicit TAO_Queued_Data (ACE_Allocator *alloc = nullptr);
+  TAO_Queued_Data (ACE_Allocator *alloc = nullptr);
 
   /// Constructor.
   explicit TAO_Queued_Data (ACE_Message_Block *mb, ACE_Allocator *alloc = nullptr);
