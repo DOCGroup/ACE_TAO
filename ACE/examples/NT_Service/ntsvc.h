@@ -31,6 +31,8 @@ public:
   Service &operator= (Service const &) = delete;
   Service &operator= (Service &&) = delete;
 
+  ~Service () override;
+
   /// We override @c handle_control() because it handles stop requests
   /// privately.
   void handle_control (DWORD control_code) override;
