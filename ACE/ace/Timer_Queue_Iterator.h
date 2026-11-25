@@ -165,6 +165,12 @@ class ACE_Timer_Queue_Iterator_T
 {
 public:
   ACE_Timer_Queue_Iterator_T () = default;
+
+  ACE_Timer_Queue_Iterator_T (ACE_Timer_Queue_Iterator_T const &) = default;
+  ACE_Timer_Queue_Iterator_T (ACE_Timer_Queue_Iterator_T &&) = default;
+  ACE_Timer_Queue_Iterator_T &operator= (ACE_Timer_Queue_Iterator_T const &) = default;
+  ACE_Timer_Queue_Iterator_T &operator= (ACE_Timer_Queue_Iterator_T &&) = default;
+
   virtual ~ACE_Timer_Queue_Iterator_T ();
 
   /// Positions the iterator at the earliest node in the Timer Queue
