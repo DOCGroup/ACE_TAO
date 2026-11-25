@@ -95,13 +95,12 @@ IPC_Server::init (int argc, ACE_TCHAR *argv[])
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Opening %s\n"), rendezvous_));
 
   // Initialize named pipe listener.
-  if (this->open (ACE_SPIPE_Addr (rendezvous_)) == -1)
+  if (this->open (ACE_SPIPE_Addr (this->rendezvous_.c_str ())) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),
                          ACE_TEXT ("open")), 1);
     }
-
   // Register to receive shutdowns using this handler.
   else if (ACE_Reactor::instance ()->register_handler
       (SIGINT, this) == -1)
@@ -183,13 +182,10 @@ IPC_Server::svc ()
                              ACE_TEXT ("accept")),
                             1);
         }
-
-      // SH's destructor closes the stream implicitly but the
-      // listening endpoint stays open.
       else
         {
           // Run single-threaded.
-          if (n_threads_ <= 1)
+          if (this->n_threads_ <= 1)
             {
               run_reactor_event_loop (nullptr);
             }
