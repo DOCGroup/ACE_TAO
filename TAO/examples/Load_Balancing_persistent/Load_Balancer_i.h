@@ -180,17 +180,17 @@ public:
   char * id () override;
 
   /**
-   * Adds a new <member> to the <Object_Group>.  Note that each
-   * @c Member_ID in an <Object_Group> must be unique.  If the
+   * Adds a new @c member to the @c Object_Group.  Note that each
+   * @c Member_ID in an @c Object_Group must be unique.  If the
    * group already contains a member with the same @c Member_ID, a
-   * <duplicate_member> exceptions is thrown.
+   * @c duplicate_member exceptions is thrown.
    */
   void bind (Load_Balancer::Member const &member) override;
 
   /**
    * Removes a member with the specified @c Member_ID from the
-   * <Object_Group>.  If none of the group's members have a
-   * Member_ID of <id>, <no_such_member> exception is thrown.
+   * @c Object_Group.  If none of the group's members have a
+   * Member_ID of @c id, @c no_such_member exception is thrown.
    */
   void unbind (char const *id) override;
 
@@ -204,8 +204,8 @@ public:
 
   /**
    * Returns an object with the specified @c Member_ID.  If this
-   * <Object_Group> contains no members with the specified
-   * @c Member_ID, <no_such_member> exception is thrown.
+   * @c Object_Group contains no members with the specified
+   * @c Member_ID, @c no_such_member exception is thrown.
    */
   char * resolve_with_id (char const *id) override;
 
@@ -267,7 +267,7 @@ public:
   Random_Object_Group &operator= (Random_Object_Group const &) = delete;
   Random_Object_Group &operator= (Random_Object_Group &&) = delete;
 
-  /// Returns a member object from this <Object_Group> in accordance with
+  /// Returns a member object from this @c Object_Group in accordance with
   /// the "random" load balancing policy.
   char * resolve () override;
 };
