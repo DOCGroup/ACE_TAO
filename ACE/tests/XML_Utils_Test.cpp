@@ -96,9 +96,7 @@ run_main (int, ACE_TCHAR *[])
       ACE_TCHAR const *const filename = ACE_TEXT ("XML_Utils_Test.xml");
       xercesc::DOMDocument *document = helper.create_dom (ACE_TEXT ("root"), ACE_TEXT ("urn:test"));
       ACE_TEST_ASSERT (document != nullptr);
-      xercesc::DOMElement *const document_root = document->getDocumentElement ();
-      ACE_TEST_ASSERT (document_root != nullptr);
-      XSCRT::XML::Element<char> root (document_root);
+      XSCRT::XML::Element<char> root (document->getDocumentElement ());
       XMLSchema::Writer::IDREF<char> writer (root);
       XMLSchema::IDREF<char> const value (std::string ("reference"));
       writer.traverse (value);
@@ -114,9 +112,9 @@ run_main (int, ACE_TCHAR *[])
       xercesc::DOMElement *const parsed_root = parsed->getDocumentElement ();
       ACE_TEST_ASSERT (parsed_root != nullptr);
       ACE_TEST_ASSERT (xercesc::XMLString::equals (
-        parsed_root->getTagName (), XML::XStr (ACE_TEXT ("root"))));
+        parsed->getDocumentElement ()->getTagName (), XML::XStr (ACE_TEXT ("root"))));
       ACE_TEST_ASSERT (xercesc::XMLString::equals (
-        parsed_root->getTextContent (), XML::XStr (ACE_TEXT ("reference"))));
+        parsed->getDocumentElement ()->getTextContent (), XML::XStr (ACE_TEXT ("reference"))));
       ACE_TEST_ASSERT (ACE_OS::unlink (filename) == 0);
     }
 
