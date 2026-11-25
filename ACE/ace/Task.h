@@ -64,8 +64,7 @@ public:
   ACE_Task_Base &operator= (ACE_Task_Base const &) = delete;
   ACE_Task_Base &operator= (ACE_Task_Base &&) = delete;
 
-  /// Constructor.
-  ACE_Task_Base (ACE_Thread_Manager * = 0);
+  ACE_Task_Base (ACE_Thread_Manager * = nullptr);
 
   /// Destructor.
   ~ACE_Task_Base () override;
