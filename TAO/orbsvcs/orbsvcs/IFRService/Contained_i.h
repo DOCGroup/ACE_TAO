@@ -105,7 +105,8 @@ protected:
 
 private:
   /// Check if @a name already exists in our container
-  CORBA::Boolean name_exists (char const *name);
+  CORBA::Boolean name_exists (
+      char const *name);
 
   /// Recursively update the scoped name of our contents.
   void contents_name_update (ACE_TString stem, ACE_Configuration_Section_Key key);
