@@ -21,8 +21,7 @@ TAO_Notify_EventType::special ()
 }
 
 TAO_Notify_EventType::TAO_Notify_EventType ()
-{
-}
+= default;
 
 void
 TAO_Notify_EventType::init_i (char const *domain_name, char const *type_name)
