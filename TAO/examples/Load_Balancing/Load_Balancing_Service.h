@@ -48,8 +48,9 @@ private:
   /// The ORB manager.
   TAO_ORB_Manager orb_manager_;
 
-  /// File to output the <Object_Group_Factory> IOR.
-  FILE *ior_output_file_;
+  /// File to output the @c Object_Group_Factory IOR.
+  using File_Ptr = std::unique_ptr<FILE, int (*) (FILE *)>;
+  File_Ptr ior_output_file_ {nullptr, &std::fclose};
 };
 
 #endif /* LOAD_BALANCING_SERVICE_H_ */

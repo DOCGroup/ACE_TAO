@@ -49,7 +49,7 @@ private:
   /// The ORB manager.
   TAO_ORB_Manager orb_manager_;
 
-  /// File to output the <Object_Group_Factory> IOR.
+  /// File to output the @c Object_Group_Factory IOR.
   FILE *ior_output_file_ {};
 };
 
