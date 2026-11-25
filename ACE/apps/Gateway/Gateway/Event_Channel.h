@@ -117,7 +117,7 @@ private:
   using CONNECTION_MAP_ITERATOR = ACE_Map_Iterator<CONNECTION_ID, Connection_Handler *, MAP_MUTEX>;
   using CONNECTION_MAP_ENTRY = ACE_Map_Entry<CONNECTION_ID, Connection_Handler *>;
 
-  /// Table that maps <CONNECTION_ID>s to @c Connection_Handler *'s.
+  /// Table that maps @c CONNECTION_ID values to @c Connection_Handler *'s.
   CONNECTION_MAP connection_map_;
 
   /// Map that associates an event to a set of @c Consumer_Handler *'s.
