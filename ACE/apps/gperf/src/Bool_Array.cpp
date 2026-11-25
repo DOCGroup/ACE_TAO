@@ -33,16 +33,10 @@ Bool_Array::~Bool_Array ()
     {
       ACE_DEBUG ((LM_DEBUG,
                   "\ndumping boolean array information\n"
-                  "size = %B\niteration number = %B\nend of array dump\n",
-                  static_cast<size_t> (size_),
-                  static_cast<size_t> (generation_number_)));
+                  "size = %Lu\niteration number = %Lu\nend of array dump\n",
+                  size_,
+                  generation_number_));
     }
-}
-
-Bool_Array::Bool_Array ()
-  : generation_number_ (0),
-    size_ (0)
-{
 }
 
 int
@@ -62,8 +56,8 @@ Bool_Array::open (u_long s)
   if (option[DEBUGGING])
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "\nbool array size = %B, total bytes = %B\n",
-                  static_cast<size_t> (size_),
+                  "\nbool array size = %Lu, total bytes = %B\n",
+                  size_,
                   static_cast<size_t> (size_) * sizeof (unsigned long)));
     }
   return 0;
