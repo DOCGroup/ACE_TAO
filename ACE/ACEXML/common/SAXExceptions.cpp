@@ -81,8 +81,7 @@ ACEXML_SAXException::print () const
 }
 
 ACEXML_SAXNotSupportedException::ACEXML_SAXNotSupportedException ()
-{
-}
+= default;
 
 ACEXML_SAXNotSupportedException::ACEXML_SAXNotSupportedException (ACEXML_SAXNotSupportedException const &ex)
   : ACEXML_SAXException (ex)
@@ -135,8 +134,7 @@ ACEXML_SAXNotSupportedException::print () const
 }
 
 ACEXML_SAXNotRecognizedException::ACEXML_SAXNotRecognizedException ()
-{
-}
+= default;
 
 ACEXML_SAXNotRecognizedException::ACEXML_SAXNotRecognizedException (ACEXML_Char const *msg)
   : ACEXML_SAXException (msg)
@@ -188,8 +186,7 @@ ACEXML_SAXNotRecognizedException::print () const
 }
 
 ACEXML_SAXParseException::ACEXML_SAXParseException ()
-{
-}
+= default;
 
 ACEXML_SAXParseException::ACEXML_SAXParseException (ACEXML_Char const *msg)
   : ACEXML_SAXException (msg)

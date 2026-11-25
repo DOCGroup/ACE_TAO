@@ -35,13 +35,9 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_Memory.h"
 
-//---------------[ Vb::Vb() ]--------------------------------------
-// constructor with no arguments
-// makes an vb, unitialized
-Vb::Vb(): output_(0), iv_vb_value_(0),
-    exception_status_(SNMP_CLASS_SUCCESS)
-{
-}
+/// Construct an uninitialized variable binding.
+Vb::Vb ()
+= default;
 
 //---------------[ Vb::Vb( const Oid &oid) ]-----------------------------
 // constructor to initialize the oid

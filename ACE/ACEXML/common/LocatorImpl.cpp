@@ -5,12 +5,7 @@
 #endif /* __ACEXML_INLINE__ */
 
 ACEXML_LocatorImpl::ACEXML_LocatorImpl ()
-  : publicId_ (0),
-    systemId_ (0),
-    lineNumber_ (1),
-    columnNumber_ (0)
-{
-}
+= default;
 
 ACEXML_LocatorImpl::ACEXML_LocatorImpl (ACEXML_Char const *systemId, ACEXML_Char const *publicId)
   : publicId_ (publicId ? ACE::strnew (publicId) : nullptr),

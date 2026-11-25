@@ -13,8 +13,7 @@ static ACEXML_Char const ACEXML_XMLNS_URI_name[] = ACE_TEXT ("http://www.w3.org/
 ACEXML_Char const *ACEXML_NamespaceSupport::XMLNS = ACEXML_XMLNS_URI_name;
 
 ACEXML_Namespace_Context_Stack::ACEXML_Namespace_Context_Stack ()
-{
-}
+= default;
 
 ACEXML_Namespace_Context_Stack::~ACEXML_Namespace_Context_Stack ()
 {

@@ -10,10 +10,7 @@
 #endif /* ACE_USES_WCHAR */
 
 ACEXML_FileCharStream::ACEXML_FileCharStream ()
-  : filename_ (0), encoding_ (0), size_ (0), infile_ (0),
-    close_infile_ (true), peek_ (0)
-{
-}
+= default;
 
 ACEXML_FileCharStream::~ACEXML_FileCharStream ()
 {
