@@ -87,7 +87,6 @@ protected:
 class ASNMP_Export SnmpInt32 : public SnmpSyntax
 {
 public:
-  /// constructor with value
   SnmpInt32 (long const i = 0);
 
   /// constructor with value

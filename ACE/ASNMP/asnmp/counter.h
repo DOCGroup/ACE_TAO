@@ -38,7 +38,7 @@
 class ASNMP_Export Counter32 : public SnmpUInt32
 {
 public:
-  Counter32( const unsigned long i = 0);
+  Counter32 (unsigned long i = 0);
 
   Counter32 (Counter32 const &c);
 

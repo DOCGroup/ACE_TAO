@@ -197,7 +197,7 @@ class ASNMP_Export IpAddress : public Address
 {
 public:
   /// default construct an IP address with a string
-  IpAddress( char const *inaddr = "");
+  IpAddress( const char *inaddr = "");
 
   /// construct an IP address with another IP address
   IpAddress( IpAddress const  &ipaddr);
@@ -331,7 +331,7 @@ class  ASNMP_Export UdpAddress : public IpAddress
 {
 public:
   /// default constructor with a dotted string in the form of addr:port
-  explicit UdpAddress (char const *inaddr = "");
+  UdpAddress (char const *inaddr = "");
 
   /// construct an Udp address with another Udp address
   UdpAddress( UdpAddress const &udpaddr);
@@ -398,8 +398,7 @@ protected:
 class  ASNMP_Export MacAddress : public Address
 {
 public:
-  /// constructor with a string argument
-  MacAddress( char const  *inaddr = "");
+  MacAddress( const char  *inaddr = "");
 
   /// constructor with another MAC object
   MacAddress( MacAddress const  &macaddr);
@@ -455,8 +454,7 @@ protected:
 class  ASNMP_Export NetbiosAddress : public Address
 {
 public:
-   /// default constructor with string arg
-   NetbiosAddress( char const *inaddr = "");
+   NetbiosAddress( const char *inaddr = "");
 
    /// set name and service type
    NetbiosAddress( char const *inaddr, nb_service svc);
@@ -511,8 +509,7 @@ protected:
 class  ASNMP_Export DecNetAddress : public Address
 {
 public:
-  /// default constructor with string arg
-  DecNetAddress( char const *inaddr = "");
+  DecNetAddress( const char *inaddr = "");
 
   DecNetAddress( DecNetAddress const& decaddr);
 
@@ -555,8 +552,7 @@ protected:
 class  ASNMP_Export AppleTalkAddress :  public Address
 {
 public:
-  /// default constructor with string arg
-  AppleTalkAddress( char const *inaddr = "");
+  AppleTalkAddress( const char *inaddr = "");
 
   AppleTalkAddress( AppleTalkAddress const& atkaddr);
 
@@ -611,8 +607,7 @@ private:
 class ASNMP_Export IpxAddress : public Address
 {
 public:
-  /// default constructor with a string arg
-  IpxAddress( char const  *inaddr = "");
+  IpxAddress( const char  *inaddr = "");
 
   /// constructor with another ipx object
   IpxAddress( IpxAddress const  &ipxaddr);
@@ -676,8 +671,7 @@ protected:
 class ASNMP_Export IpxSockAddress : public IpxAddress
 {
 public:
-  /// constructor with a dotted string
-  IpxSockAddress( char const *inaddr = "");
+  IpxSockAddress( const char *inaddr = "");
 
   /// construct an Udp address with another Udp address
   IpxSockAddress( IpxSockAddress const &ipxaddr);
@@ -737,7 +731,6 @@ protected:
 class ASNMP_Export GenAddress : public Address
 {
 public:
-  /// constructor with a string argument
   GenAddress (char const *addr = "");
 
   /// constructor with an Address
