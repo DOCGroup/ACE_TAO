@@ -1,6 +1,8 @@
 /**
- *  @file Servant_Manager.h
- *   @brief Helper class for @c ServantActivator_i and @c ServantLocator_i.
+ *  @file     Servant_Manager.h
+ *
+ *   Helper class for @c ServantActivator_i and @c ServantLocator_i.
+ *
  *  @author  Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
 
