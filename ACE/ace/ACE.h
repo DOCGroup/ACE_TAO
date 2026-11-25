@@ -339,7 +339,7 @@ namespace ACE
                                     ACE_Time_Value const *timeout = nullptr,
                                     size_t *bytes_transferred = nullptr);
 
-  /// File system I/O functions (these don't support timeouts).
+  /// @}
 
   /// @name File system I/O functions (these don't support timeouts)
   /// @{
