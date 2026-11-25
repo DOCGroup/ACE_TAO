@@ -114,7 +114,7 @@ public:
   ACE_Atomic_Op<ACE_Thread_Mutex, long> &operator= (long rhs);
 
   /// Atomically assign @a rhs to @c value_.
-  ACE_Atomic_Op<ACE_Thread_Mutex, long> &operator= (ACE_Atomic_Op<ACE_Thread_Mutex, long> const &rhs);
+  ACE_Atomic_Op<ACE_Thread_Mutex, long> &operator= (const ACE_Atomic_Op<ACE_Thread_Mutex, long> &rhs);
 
   /// Exchange value with @a newval.
   long exchange (long newval);
@@ -209,7 +209,7 @@ public:
   ACE_Atomic_Op<ACE_Thread_Mutex, unsigned long> &operator= (unsigned long rhs);
 
   /// Atomically assign @a rhs to @c value_.
-  ACE_Atomic_Op<ACE_Thread_Mutex, unsigned long> &operator= (ACE_Atomic_Op<ACE_Thread_Mutex, unsigned long> const &rhs);
+  ACE_Atomic_Op<ACE_Thread_Mutex, unsigned long> &operator= (const ACE_Atomic_Op<ACE_Thread_Mutex, unsigned long> &rhs);
 
   /// Exchange value with @a newval.
   unsigned long exchange (unsigned long newval);

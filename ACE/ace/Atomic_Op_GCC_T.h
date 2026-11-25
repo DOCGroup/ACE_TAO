@@ -85,7 +85,7 @@ protected:
   ACE_Atomic_Op_GCC<T> &operator= (T rhs);
 
   /// Atomically assign @a rhs to @c value_.
-  ACE_Atomic_Op_GCC<T> &operator= (ACE_Atomic_Op_GCC<T> const &rhs);
+  ACE_Atomic_Op_GCC<T> &operator= (const ACE_Atomic_Op_GCC<T> &rhs);
 
   /// Initialize @c value_ to 0.
   ACE_Atomic_Op_GCC ();

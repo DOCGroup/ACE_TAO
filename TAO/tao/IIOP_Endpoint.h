@@ -94,7 +94,7 @@ public:
   /// Return a hash value for this object.
   CORBA::ULong hash () override;
 
-  /// Return a reference to the <object_addr>.
+  /// Return a reference to the @c object_addr.
   ACE_INET_Addr const &object_addr () const;
 
   /// Return a pointer to the host string.  This object maintains
