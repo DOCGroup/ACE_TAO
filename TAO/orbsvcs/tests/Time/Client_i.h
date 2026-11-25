@@ -78,8 +78,8 @@ private:
   /// IOR of the obj ref of the server.
   char *ior_;
 
-  /// Number of times to invoke the <time> operation.
-  u_int loop_count_;
+  /// Number of times to invoke the @c time operation.
+  u_int loop_count_ {10};
 
   /// Flag for server shutdown.
   int shutdown_;
