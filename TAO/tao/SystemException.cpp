@@ -58,8 +58,7 @@ CORBA::ULong const TAO_ENOTSUP_MINOR_CODE            = 0x14U;
 // ****************************************************************
 
 CORBA::SystemException::SystemException ()
-{
-}
+= default;
 
 CORBA::SystemException::SystemException (char const *repository_id,
                                          char const *local_name,
