@@ -63,17 +63,17 @@ private:
   /// The ORB manager.
   TAO_ORB_Manager orb_manager_;
 
-  /// The ior of the <Object_Group_Factory> object we shall use to
-  /// create <Object_Group>s to load balance our <Identity> objects.
+  /// The ior of the @c Object_Group_Factory object we shall use to
+  /// create @c Object_Group objects to load balance our @c Identity objects.
   ACE_TCHAR const *group_factory_ior_ {};
 
-  /// Number of <Identity> objects to create for registering with
-  /// the random <Object_Group>.  The default value is 5.
-  size_t random_objects_;
+  /// Number of @c Identity objects to create for registering with
+  /// the random @c Object_Group.  The default value is 5.
+  size_t random_objects_ {5};
 
-  /// Number of <Identity> objects to create for registering with the
-  /// round robin <Object_Group>.  The default value is 5.
-  size_t rr_objects_;
+  /// Number of @c Identity objects to create for registering with the
+  /// round robin @c Object_Group.  The default value is 5.
+  size_t rr_objects_ {5};
 };
 
 #endif /* IDENTITY_SERVER_H_ */
