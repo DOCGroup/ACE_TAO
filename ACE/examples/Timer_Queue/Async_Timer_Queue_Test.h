@@ -95,9 +95,6 @@ private:
   /// Private constructor enforces the Singleton.
   Async_Timer_Queue (ACE_Sig_Set *);
 
-  /// Pointer to the timer queue.
-  static Async_Timer_Queue *instance_;
-
   /// The adapter is instantiated by an @c ACE_Timer_Heap.
   ACE_Async_Timer_Queue_Adapter<ACE_Timer_Heap> tq_;
 };

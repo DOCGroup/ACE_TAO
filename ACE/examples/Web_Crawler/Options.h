@@ -109,7 +109,7 @@ private:
   /// Pointer to the Command_Processor.
   Command_Processor *command_processor_ {};
 
-  /// Pointer to the <URL_Visitor>.
+  /// Pointer to the @c URL_Visitor.
   URL_Visitor *visitor_ {};
 
   /// Port no.
