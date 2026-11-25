@@ -37,8 +37,8 @@ template <class T>
 class ACE_Future_Set : public ACE_Future_Observer<T>
 {
 public:
-  /// Constructor.
-  ACE_Future_Set (ACE_Message_Queue<ACE_SYNCH> *future_notification_queue_ = nullptr);
+  ACE_Future_Set (
+    ACE_Message_Queue<ACE_SYNCH> *future_notification_queue_ = nullptr);
 
   ACE_Future_Set (ACE_Future_Set const &) = delete;
   ACE_Future_Set (ACE_Future_Set &&) = delete;

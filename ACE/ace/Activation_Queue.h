@@ -70,8 +70,9 @@ public:
    *                  Defaults to ACE_Allocator::instance().
    */
   ACE_Activation_Queue (ACE_Message_Queue<ACE_SYNCH> *new_queue = nullptr,
-                        ACE_Allocator *alloc = nullptr,
-                        ACE_Allocator *db_alloc = nullptr);
+                                 ACE_Allocator *alloc = nullptr,
+                                 ACE_Allocator *db_alloc = nullptr);
+
   virtual ~ACE_Activation_Queue ();
 
   // = Activate Queue operations.
