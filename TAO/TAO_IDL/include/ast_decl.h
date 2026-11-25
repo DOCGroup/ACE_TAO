@@ -244,6 +244,7 @@ public:
   Identifier *local_name () const;
   void local_name (Identifier *id);
 
+  /// Return the stringified full name.
   virtual std::string const& full_name () const;
 
   /// Return the flattened full scoped name.
