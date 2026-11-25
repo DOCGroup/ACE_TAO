@@ -9,7 +9,9 @@ class MySignalHandler : public ACE_Event_Handler
 public:
   MySignalHandler (int signum) : signum_(signum)
   { }
+
   ~MySignalHandler () override = default;
+
   MySignalHandler (MySignalHandler const &) = delete;
   MySignalHandler (MySignalHandler &&) = delete;
   MySignalHandler &operator= (MySignalHandler const &) = delete;

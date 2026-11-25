@@ -62,8 +62,13 @@ CORBA::ORB_ptr orb;
 class FooImpl : public POA_Test::Foo
 {
 public:
-  FooImpl() = default;
-  ~FooImpl() override = default;
+  explicit FooImpl (CORBA::ORB_ptr orb)
+    : orb_ (orb)
+  {
+  }
+
+  ~FooImpl () override = default;
+
   FooImpl (FooImpl const &) = delete;
   FooImpl (FooImpl &&) = delete;
   FooImpl & operator= (FooImpl const &) = delete;
