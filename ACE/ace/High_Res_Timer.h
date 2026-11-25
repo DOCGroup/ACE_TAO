@@ -219,12 +219,12 @@ public:
 
   /**
    * @deprecated THIS FUNCTION IS DEPRECATED.  PLEASE USE
-   * <ACE_OS::gettimeofday> INSTEAD!  Calls <ACE_High_Res_Timer::hrtime_to_tv>
-   * passing <ACE_OS::gethrtime>.  This function can be used to parameterize
-   * objects such as <ACE_Timer_Queue::gettimeofday>.  If
+   * @c ACE_OS::gettimeofday INSTEAD!  Calls @c ACE_High_Res_Timer::hrtime_to_tv
+   * passing @c ACE_OS::gethrtime.  This function can be used to parameterize
+   * objects such as @c ACE_Timer_Queue::gettimeofday.  If
    * @c global_scale_factor_ is not set, and we're on a platform that
    * requires @c global_scale_factor_ (e.g., Win32),
-   * ACE_OS::gettimeofday will be used instead of <ACE_OS::gethrtime>.
+   * ACE_OS::gettimeofday will be used instead of @c ACE_OS::gethrtime.
    * This allows applications on Intel to use @c High_Res_Timer even
    * when @c global_scale_factor is not set.  However, setting the
    * @c global_scale_factor_ appropriately will result in the finest
@@ -249,7 +249,7 @@ public:
 private:
   /**
    * For internal use: gets the high-resolution time using
-   * <ACE_OS::gethrtime>.  Except on platforms that require that the
+   * @c ACE_OS::gethrtime.  Except on platforms that require that the
    * @c global_scale_factor_ be set, such as ACE_WIN32, uses the
    * low-resolution clock if the @c global_scale_factor_ has not been
    * set.

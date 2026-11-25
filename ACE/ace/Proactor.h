@@ -176,12 +176,12 @@ public:
   /// @name Proactor event loop management
   /// @{
 
-  /// Run the event loop until the <ACE_Proactor::handle_events> method
+  /// Run the event loop until the @c ACE_Proactor::handle_events method
   /// returns -1 or the @c end_event_loop method is invoked.
   static int run_event_loop ();
 
   /**
-   * Run the event loop until the <ACE_Proactor::handle_events> method
+   * Run the event loop until the @c ACE_Proactor::handle_events method
    * returns -1, the @c end_event_loop method is invoked, or the
    * ACE_Time_Value expires, in which case 0 is returned.
    */
@@ -196,7 +196,7 @@ public:
   static int end_event_loop ();
 
   /**
-   * Resets the <ACE_Proactor::end_event_loop_> static so that the
+   * Resets the @c ACE_Proactor::end_event_loop_ static so that the
    * @c run_event_loop method can be restarted.
    */
   static int reset_event_loop ();
@@ -230,7 +230,7 @@ public:
   // These methods work with an instance of a proactor.
   /**
    * Run the event loop until the
-   * <ACE_Proactor::handle_events>
+   * @c ACE_Proactor::handle_events
    * method returns -1 or the @c end_proactor_event_loop method is invoked.
    */
   int proactor_run_event_loop (PROACTOR_EVENT_HOOK = nullptr);
@@ -255,7 +255,7 @@ public:
   /// Report if the ACE_Proactor event loop is finished.
   int proactor_event_loop_done ();
 
-  /// Resets the <ACE_Proactor::end_event_loop_> static so that the
+  /// Resets the @c ACE_Proactor::end_event_loop_ static so that the
   /// @c run_event_loop method can be restarted.
   int proactor_reset_event_loop ();
 

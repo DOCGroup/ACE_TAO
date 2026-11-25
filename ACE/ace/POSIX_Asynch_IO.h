@@ -419,7 +419,7 @@ protected:
  *     all POSIX implementations of Proactor.
  *
  *     Once @c open is called, multiple asynchronous @c reads can
- *     started using this class.  A <ACE_Asynch_Read_File::Result>
+ *     started using this class.  A @c ACE_Asynch_Read_File::Result
  *     will be passed back to the @c handler when the asynchronous
  *     reads completes through the @c ACE_Handler::handle_read_file
  *     callback.
@@ -472,9 +472,9 @@ private:
  *     asynchronous write.
  *
  *     This class differs slightly from
- *     <ACE_Asynch_Write_Stream::Result> as it calls back
- *     <ACE_Handler::handle_write_file> on the @c handler instead of
- *     <ACE_Handler::handle_write_stream>.  No additional state is
+ *     @c ACE_Asynch_Write_Stream::Result as it calls back
+ *     @c ACE_Handler::handle_write_file on the @c handler instead of
+ *     @c ACE_Handler::handle_write_stream.  No additional state is
  *     required by this class as @c ACE_Asynch_Result can store the
  *     @a offset.
  */
@@ -990,7 +990,7 @@ public:
  *     Once @c open is called, multiple asynchronous @c reads can be
  *     started using this class.  An ACE_Asynch_Read_Dgram::Result
  *     will be passed back to the @c handler when the asynchronous
- *     reads completes through the <ACE_Handler::handle_read_stream>
+ *     reads completes through the @c ACE_Handler::handle_read_stream
  *     callback.
  */
 class ACE_Export ACE_POSIX_Asynch_Read_Dgram : public virtual ACE_Asynch_Read_Dgram_Impl,

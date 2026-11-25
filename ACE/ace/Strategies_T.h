@@ -544,7 +544,7 @@ public:
   virtual ~ACE_Connect_Strategy ();
 
   /// The default behavior delegates to the @c connect method of the
-  /// <PEER_CONNECTOR::connect>.
+  /// @c PEER_CONNECTOR::connect.
   virtual int connect_svc_handler (SVC_HANDLER *&sh,
                                    ACE_PEER_CONNECTOR_ADDR const &remote_addr,
                                    ACE_Time_Value *timeout,
@@ -555,7 +555,7 @@ public:
 
   /**
    * The default behavior delegates to the @c connect method of the
-   * <PEER_CONNECTOR::connect>.
+   * @c PEER_CONNECTOR::connect.
    * Please check the documentation in Connector.h for more details.
    */
   virtual int connect_svc_handler (SVC_HANDLER *&sh,

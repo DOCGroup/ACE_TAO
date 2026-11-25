@@ -30,7 +30,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
  *
  * This clever little helper class is stored in thread-specific
  * storage using the @c ACE_TSS wrapper.  When a thread exits the
- * <ACE_TSS::cleanup> function deletes this object, thereby
+ * @c ACE_TSS::cleanup function deletes this object, thereby
  * closing it down gracefully.
  */
 class ACE_Export ACE_Thread_Exit

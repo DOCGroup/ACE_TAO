@@ -690,9 +690,9 @@ public:
 
   /**
    * Initializes the factory with information which will be used with
-   * each asynchronous call.  If (@a handle == ACE_INVALID_HANDLE),
-   * @c ACE_Handler::handle will be called on the handler referenced by
-   * @a handler_proxy to get the correct handle.
+   * each asynchronous call.  If (<handle> == ACE_INVALID_HANDLE),
+   * @c ACE_Handler::handle will be called on the @a handler to get the
+   * correct handle.
    */
   int open (ACE_Handler::Proxy_Ptr const &handler_proxy,
             ACE_HANDLE handle,
@@ -900,9 +900,9 @@ public:
 
   /**
    * Initializes the factory with information which will be used with
-   * each asynchronous call.  If (@a handle == ACE_INVALID_HANDLE),
-   * @c ACE_Handler::handle will be called on the handler referenced by
-   * @a handler_proxy to get the correct handle.
+   * each asynchronous call.  If (<handle> == ACE_INVALID_HANDLE),
+   * @c ACE_Handler::handle will be called on the @a handler to get the
+   * correct handle.
    */
   int open (ACE_Handler::Proxy_Ptr const &handler_proxy,
             ACE_HANDLE handle,
@@ -1099,9 +1099,9 @@ public:
 
   /**
    * Initializes the factory with information which will be used with
-   * each asynchronous call.  If (@a handle == ACE_INVALID_HANDLE),
-   * @c ACE_Handler::handle will be called on the handler referenced by
-   * @a handler_proxy to get the correct handle.
+   * each asynchronous call.  If (<handle> == ACE_INVALID_HANDLE),
+   * @c ACE_Handler::handle will be called on the @a handler to get the
+   * correct handle.
    */
   int open (ACE_Handler::Proxy_Ptr const &handler_proxy,
             ACE_HANDLE handle,
@@ -1508,9 +1508,9 @@ public:
 
   /**
    * Initializes the factory with information which will be used with
-   * each asynchronous call.  If (@a handle == ACE_INVALID_HANDLE),
-   * @c ACE_Handler::handle will be called on the handler referenced by
-   * @a handler_proxy to get the correct handle.
+   * each asynchronous call.  If (<handle> == ACE_INVALID_HANDLE),
+   * @c ACE_Handler::handle will be called on the @a handler to get the
+   * correct handle.
    */
   int open (ACE_Handler::Proxy_Ptr const &handler_proxy,
             ACE_HANDLE handle,
@@ -1667,7 +1667,7 @@ public:
    * @c message_block->total_size() will be read and stored in the
    * @a message_block.  @a message_block's @c wr_ptr will be updated to reflect
    * the added bytes if the read operation is successfully completed.
-   * Return code of 1 means immediate success and @a number_of_bytes_recvd
+   * Return code of 1 means immediate success and <number_of_bytes_recvd>
    * will contain number of bytes read.  The @c ACE_Handler::handle_read_dgram
    * method will still be called.  Return code of 0 means the IO will
    * complete proactively.  Return code of -1 means there was an error, use
@@ -1694,9 +1694,9 @@ public:
 
   /**
    * Initializes the factory with information which will be used with
-   * each asynchronous call.  If (@a handle == ACE_INVALID_HANDLE),
-   * @c ACE_Handler::handle will be called on the handler referenced by
-   * @a handler_proxy to get the correct handle.
+   * each asynchronous call.  If (<handle> == ACE_INVALID_HANDLE),
+   * @c ACE_Handler::handle will be called on the @a handler to get the
+   * correct handle.
    */
   int open (ACE_Handler::Proxy_Ptr const &handler_proxy,
             ACE_HANDLE handle,
@@ -1850,7 +1850,7 @@ public:
    * @c message_block->total_length() will be sent.  @a message_block's
    * @c rd_ptr will be updated to reflect the sent bytes if the send operation
    * is successfully completed.
-   * Return code of 1 means immediate success and @a number_of_bytes_sent
+   * Return code of 1 means immediate success and <number_of_bytes_sent>
    * is updated to number of bytes sent.  The @c ACE_Handler::handle_write_dgram
    * method will still be called.  Return code of 0 means the IO will
    * complete proactively.  Return code of -1 means there was an error, use
@@ -1878,9 +1878,9 @@ public:
 
   /**
    * Initializes the factory with information which will be used with
-   * each asynchronous call.  If (@a handle == ACE_INVALID_HANDLE),
-   * @c ACE_Handler::handle will be called on the handler referenced by
-   * @a handler_proxy to get the correct handle.
+   * each asynchronous call.  If (<handle> == ACE_INVALID_HANDLE),
+   * @c ACE_Handler::handle will be called on the @a handler to get the
+   * correct handle.
    */
   int open (ACE_Handler::Proxy_Ptr const &handler_proxy,
             ACE_HANDLE handle,
