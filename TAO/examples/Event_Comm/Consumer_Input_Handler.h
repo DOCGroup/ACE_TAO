@@ -55,9 +55,9 @@ public:
   void consumer_initiated_shutdown (int);
 
 private:
-  /// Pointer to the <Consumer_Handler> that receives notifications
-  /// from the <Event_Comm::Notifier>.
-    Consumer_Handler *receiver_handler_ {};
+  /// Pointer to the @c Consumer_Handler that receives notifications
+  /// from the @c Event_Comm::Notifier.
+  Consumer_Handler *receiver_handler_ {};
 
   /// Keep track of whether the Consumer initiated the shutdown.
   int consumer_initiated_shutdown_;
