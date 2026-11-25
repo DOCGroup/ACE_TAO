@@ -133,21 +133,24 @@ public:
   using lock_type = ACE_LOCK;
   using ENTRY = ACE_Hash_Map_Entry<EXT_ID, INT_ID>;
 
-  /// ACE-style iterator typedefs.
+  /// @name ACE-style iterator typedefs
+  /// @{
   using ITERATOR = ACE_Hash_Map_Iterator_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>;
   using CONST_ITERATOR = ACE_Hash_Map_Const_Iterator_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>;
   using REVERSE_ITERATOR = ACE_Hash_Map_Reverse_Iterator_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>;
   using CONST_REVERSE_ITERATOR = ACE_Hash_Map_Const_Reverse_Iterator_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>;
   /// @}
 
-  /// STL-style iterator typedefs.
+  /// @name STL-style iterator typedefs
+  /// @{
   using iterator = ACE_Hash_Map_Iterator_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>;
   using const_iterator = ACE_Hash_Map_Const_Iterator_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>;
   using reverse_iterator = ACE_Hash_Map_Reverse_Iterator_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>;
   using const_reverse_iterator = ACE_Hash_Map_Const_Reverse_Iterator_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>;
   /// @}
 
-  /// STL-style typedefs/traits.
+  /// @name STL-style typedefs and traits
+  /// @{
   using key_type = EXT_ID;
   using data_type = INT_ID;
   using value_type = ACE_Hash_Map_Entry<EXT_ID, INT_ID>;
@@ -581,7 +584,8 @@ public:
   /// STL-style typedefs/traits.
   using container_type = ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>;
 
-  /// std::iterator_traits typedefs/traits.
+  /// @name std::iterator_traits typedefs and traits
+  /// @{
   using value_type = typename container_type::value_type;
   using reference = typename container_type::reference;
   using pointer = typename container_type::pointer;
@@ -677,7 +681,8 @@ public:
   /// STL-style typedefs/traits.
   using container_type = ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>;
 
-  /// std::iterator_traits typedefs/traits.
+  /// @name std::iterator_traits typedefs and traits
+  /// @{
   using value_type = typename container_type::value_type;
   using reference = typename container_type::const_reference;
   using pointer = typename container_type::const_pointer;
@@ -970,7 +975,8 @@ public:
   /// STL-style traits/typedefs
   using container_type = typename ACE_Hash_Map_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::container_type;
 
-  /// std::iterator_traits typedefs
+  /// @name std::iterator_traits typedefs
+  /// @{
   using iterator_category = std::bidirectional_iterator_tag;
   using value_type = typename container_type::value_type;
   using reference = typename container_type::reference;
@@ -1028,7 +1034,8 @@ public:
   /// STL-style traits/typedefs
   using container_type = typename ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>::container_type;
 
-  /// std::iterator_traits typedefs
+  /// @name std::iterator_traits typedefs
+  /// @{
   using iterator_category = std::bidirectional_iterator_tag;
   using value_type = typename container_type::value_type;
   using reference = typename container_type::reference;
@@ -1193,7 +1200,8 @@ public:
   /// STL-style traits/typedefs
   using container_type = typename ACE_Hash_Map_Const_Iterator_Ex<EXT_ID, INT_ID, ACE_Hash<EXT_ID>, ACE_Equal_To<EXT_ID>, ACE_LOCK>::container_type;
 
-  /// std::iterator_traits typedefs
+  /// @name std::iterator_traits typedefs
+  /// @{
   using iterator_category = typename ACE_Hash_Map_Const_Iterator_Ex<EXT_ID, INT_ID, ACE_Hash<EXT_ID>, ACE_Equal_To<EXT_ID>, ACE_LOCK>::iterator_category;
 
   using value_type = typename ACE_Hash_Map_Const_Iterator_Ex<EXT_ID, INT_ID, ACE_Hash<EXT_ID>, ACE_Equal_To<EXT_ID>, ACE_LOCK>::value_type;
@@ -1229,7 +1237,8 @@ public:
   /// STL-style traits/typedefs
   using container_type = typename ACE_Hash_Map_Reverse_Iterator_Ex<EXT_ID, INT_ID, ACE_Hash<EXT_ID>, ACE_Equal_To<EXT_ID>, ACE_LOCK>::container_type;
 
-  /// std::iterator_traits typedefs
+  /// @name std::iterator_traits typedefs
+  /// @{
   using iterator_category = typename ACE_Hash_Map_Reverse_Iterator_Ex<EXT_ID, INT_ID, ACE_Hash<EXT_ID>, ACE_Equal_To<EXT_ID>, ACE_LOCK>::iterator_category;
 
   using value_type = typename ACE_Hash_Map_Reverse_Iterator_Ex<EXT_ID, INT_ID, ACE_Hash<EXT_ID>, ACE_Equal_To<EXT_ID>, ACE_LOCK>::value_type;
