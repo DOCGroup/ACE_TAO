@@ -966,7 +966,9 @@ namespace { // helpers for vsnprintf_emulation
       else if (flags.has (SNPRINTF_SIGN))
         *it++ = '+';
       else if (flags.has (SNPRINTF_SPACE))
-        *it++ = ' ';
+        {
+          *it++ = ' ';
+        }
       bool const has_sign = it > buf;
 
       if (!(val >= -(std::numeric_limits<long double>::max)()
