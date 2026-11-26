@@ -46,9 +46,7 @@ namespace TAO
     using character_type = charT;
     using s_traits = TAO::details::string_traits_base<character_type>;
 
-    inline String_var ()
-    {
-    }
+    String_var () = default;
 
     /// Constructor, owns p.
     inline String_var (character_type *p) : ptr_ (p)
@@ -182,10 +180,7 @@ namespace TAO
     {
     }
 
-    /// Copy constructor.
-    inline String_out (String_out<charT> const &s) : ptr_ (s.ptr_)
-    {
-    }
+    String_out (String_out<charT> const &) = default;
 
     /// Assignment from a string_out.
     inline String_out &operator= (String_out<charT> const &s)
