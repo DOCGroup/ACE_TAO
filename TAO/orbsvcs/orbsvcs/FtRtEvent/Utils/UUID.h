@@ -42,8 +42,8 @@ class TAO_FtRtEvent_Export  UUID
     /// Construct a global unique identifier.
     UUID();
 
-    /* This is used to create an uninitialized UUID. */
-    UUID(int);
+    /// Construct an uninitialized UUID.
+    explicit UUID(int);
 
     /**
      * Construct an UUID from the binary representation. If you want to avoid a memory
@@ -60,7 +60,7 @@ class TAO_FtRtEvent_Export  UUID
      */
     UUID(ACE_TCHAR const *);
 
-    /* Construct an uuid from the string representation. */
+    /// Set the UUID from its string representation.
     bool from_string(char const *string_rep);
 
     bool operator==(UUID const &other) const;
