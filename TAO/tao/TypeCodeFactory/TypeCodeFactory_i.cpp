@@ -551,7 +551,7 @@ TAO_TypeCodeFactory_i::create_union_tc (
       element->type (member.type.in ());
     }
 
-  CORBA::TypeCode_var duped_disc_type (
+  CORBA::TypeCode_var const duped_disc_type (
     CORBA::TypeCode::_duplicate (discriminator_type));
 
   if (is_recursive)
