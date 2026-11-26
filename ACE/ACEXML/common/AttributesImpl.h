@@ -39,6 +39,7 @@ public:
 
   /// Copy constructor.
   ACEXML_Attribute (ACEXML_Attribute const &attr);
+  ACEXML_Attribute (ACEXML_Attribute &&) = default;
 
   /// Initialize all constructor.
   ACEXML_Attribute (ACEXML_Char const *uri,
@@ -89,6 +90,7 @@ public:
 
   /// Assignment operator.
   ACEXML_Attribute &operator= (ACEXML_Attribute const &rhs);
+  ACEXML_Attribute &operator= (ACEXML_Attribute &&) = default;
 
   /// Comparison operator.
   bool operator!= (ACEXML_Attribute const&rhs) const;
