@@ -65,6 +65,8 @@ public:
                        CORBA::Short priority);
   ~TAO_SHMIOP_Endpoint () override;
 
+  ~TAO_SHMIOP_Endpoint () override = default;
+
   // See Endpoint.h for the base interface.
   TAO_Endpoint *next () override;
   int addr_to_string (char *buffer, size_t length) override;
@@ -85,6 +87,7 @@ public:
 
   /// @name SHMIOP-specific methods
   /// @{
+
   /// Return a reference to the @c object_addr.
   ACE_INET_Addr const &object_addr () const;
 

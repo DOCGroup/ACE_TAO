@@ -63,6 +63,7 @@ public:
 
   /// @name UIOP-specific methods
   /// @{
+
   /// Return a reference to the @c object_addr.
   ACE_UNIX_Addr const &object_addr () const;
 
