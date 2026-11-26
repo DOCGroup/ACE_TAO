@@ -93,21 +93,6 @@ namespace ACE
       {
       }
 
-    ConnectionCacheValue::ConnectionCacheValue (const ConnectionCacheValue& cacheval)
-      {
-        *this = cacheval;
-      }
-
-    ConnectionCacheValue& ConnectionCacheValue::operator =(const ConnectionCacheValue& cacheval)
-      {
-        if (this != &cacheval)
-          {
-            this->state_ = cacheval.state ();
-            this->connection_ = const_cast<connection_type*> (cacheval.connection ());
-          }
-        return *this;
-      }
-
     ConnectionCache::ConnectionCache (size_t size)
       : condition_ (lock_),
         cache_map_ (size)
