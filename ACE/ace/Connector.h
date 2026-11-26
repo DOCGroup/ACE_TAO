@@ -361,6 +361,7 @@ protected:
 
   /// @name Dynamic linking hooks
   /// @{
+
   /// Default version does no work and returns -1.  Must be overloaded
   /// by application developer to do anything meaningful.
   int init (int argc, ACE_TCHAR *argv[]) override;
@@ -374,6 +375,7 @@ protected:
 
   /// @name Service management hooks
   /// @{
+
   /// Default version does no work and returns -1.  Must be overloaded
   /// by application developer to do anything meaningful.
   int suspend () override;
