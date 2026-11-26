@@ -78,7 +78,8 @@ public:
   /// Add ourselves to Cache.
   int add_transport_to_cache ();
 
-  // UIPMC Additions - Begin
+  /// @name UIPMC additions
+  /// @{
   ACE_INET_Addr const &addr () const;
 
   void addr (ACE_INET_Addr const &addr);
@@ -93,6 +94,17 @@ public:
   /// Set this to specify ListenerInterfaces pairs
   /// (Same as -ORBPreferredInterfaces but for listeners)
   void listener_interfaces (char const *);
+
+  /// @}
+
+  TAO_UIPMC_Mcast_Connection_Handler (
+    TAO_UIPMC_Mcast_Connection_Handler const &) = delete;
+  TAO_UIPMC_Mcast_Connection_Handler (
+    TAO_UIPMC_Mcast_Connection_Handler &&) = delete;
+  TAO_UIPMC_Mcast_Connection_Handler & operator= (
+    TAO_UIPMC_Mcast_Connection_Handler const &) = delete;
+  TAO_UIPMC_Mcast_Connection_Handler & operator= (
+    TAO_UIPMC_Mcast_Connection_Handler &&) = delete;
 
 protected:
   /// This is always the remote address.
