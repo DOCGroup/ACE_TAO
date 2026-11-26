@@ -176,6 +176,7 @@ namespace ACE_RMCast
           if (timeout)
             {
               if (cond_.wait (std::addressof (abs_time)) != -1)
+              {
                 break;
             }
           else
@@ -248,6 +249,7 @@ namespace ACE_RMCast
           if (timeout)
             {
               if (cond_.wait (std::addressof (abs_time)) != -1)
+              {
                 break;
             }
           else
