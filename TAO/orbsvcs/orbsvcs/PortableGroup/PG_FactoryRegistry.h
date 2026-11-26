@@ -66,7 +66,10 @@ namespace TAO
     using RegistryType_Iterator = ACE_Hash_Map_Iterator<ACE_CString, RoleInfo *, MapMutex>;
 
   public:
-    PG_FactoryRegistry (char const * name = "FactoryRegistry");
+    /// @name Non-CORBA interface
+    /// @{
+    explicit PG_FactoryRegistry (char const * name = "FactoryRegistry");
+
     ~PG_FactoryRegistry () override;
     PG_FactoryRegistry (PG_FactoryRegistry const &) = delete;
     PG_FactoryRegistry (PG_FactoryRegistry &&) = delete;
@@ -118,12 +121,14 @@ namespace TAO
      */
     ::PortableGroup::FactoryRegistry_ptr reference ();
 
+    /// @}
+
     /// Override the servant base reference-counting method.
     void _remove_ref () override;
 
-    //////////////////
-    // CORBA interface
-    // See IDL for documentation
+    /// @name CORBA interface
+    /// See IDL for documentation.
+    /// @{
 
     void register_factory (
         char const *role,
@@ -139,7 +144,9 @@ namespace TAO
 
     ::PortableGroup::FactoryInfos * list_factories_by_role (char const *role, CORBA::String_out type_id) override;
 
-    ::PortableGroup::FactoryInfos * list_factories_by_location (PortableGroup::Location const &location) override;
+    ::PortableGroup::FactoryInfos * list_factories_by_location (
+      PortableGroup::Location const &location) override;
+    /// @}
 
   private:
     /**
