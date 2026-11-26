@@ -246,8 +246,9 @@ public:
                          ACE_Synch_Options::defaults);
 
   /**
-   * Cancel the @a svc_handler that was started asynchronously. Note that
-   * this is the only case when the Connector does not actively close
+   * Cancel the @a svc_handler that was started asynchronously.
+   *
+   * @note This is the only case when the Connector does not actively close
    * the @a svc_handler. It is left up to the caller of @c cancel to
    * decide the fate of the @a svc_handler.
    */
