@@ -424,6 +424,11 @@ public:
   TAO_Policy_Creator& operator= (TAO_Policy_Creator&&) = delete;
   TAO_Policy_Creator (int num_policies = 0);
 
+  /// @name Query cardinalities
+  /// @note The specification implies that these limits apply to all offers
+  /// on linked traders. Since a trader cannot return the number of offers it
+  /// searched or matched to the calling trader, limits apply per trader.
+  /// @{
   /// Set the maximum number of offers searched for the query.
   void search_card (CORBA::ULong scard);
 
