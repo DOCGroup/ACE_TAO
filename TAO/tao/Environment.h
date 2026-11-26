@@ -2,7 +2,7 @@
 /**
  *  @file Environment.h
  *
- * @brief Declare the CORBA::Environment class.
+ * Declare the CORBA::Environment class.
  *
  * @note This header file only requires a few forward declarations of CORBA
  * classes. This is *very* important because even the ORB needs to know about it;
