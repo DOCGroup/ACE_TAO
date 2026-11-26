@@ -6,11 +6,7 @@
 #include "Name.h"
 
 
-TAO_Notify_Tests_Command_Builder::TAO_Notify_Tests_Command_Builder ()
-  : start_command_ (0),
-    last_command_ (0)
-{
-}
+TAO_Notify_Tests_Command_Builder::TAO_Notify_Tests_Command_Builder () = default;
 
 TAO_Notify_Tests_Command_Builder::~TAO_Notify_Tests_Command_Builder () = default;
 
