@@ -76,19 +76,15 @@ protected:
   ACE_Base64 () = default;
 
 private:
-  /// Initialize the tables for encoding/decoding.
-  static void init ();
+  ACE_Base64 (ACE_Base64 const &) = delete;
+  ACE_Base64 & operator= (ACE_Base64 const &) = delete;
 
-private:
   /// Alphabet used for decoding i.e decoder_[alphabet_[i = 0..63]] = i
-  static ACE_Byte decoder_[];
+  static std::array<ACE_Byte, 256> const decoder_;
 
   /// Alphabet used to check valid range of encoded input i.e
   /// member_[alphabet_[0..63]] = 1
-  static ACE_Byte member_[];
-
-  /// Boolean to denote whether initialization is complete
-  static bool init_;
+  static std::array<ACE_Byte, 256> const member_;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

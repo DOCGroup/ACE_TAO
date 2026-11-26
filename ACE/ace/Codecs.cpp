@@ -28,19 +28,30 @@ namespace
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-bool ACE_Base64::init_ = false;
+std::array<ACE_Byte, 256> const ACE_Base64::decoder_ = [] () constexpr
+{
+  std::array<ACE_Byte, 256> result {};
+  for (size_t i {}; i < sizeof (alphabet); ++i)
+    {
+      result[alphabet[i]] = static_cast<ACE_Byte> (i);
+    }
+  return result;
+} ();
 
-ACE_Byte ACE_Base64::decoder_[256];
-
-ACE_Byte ACE_Base64::member_[256];
+std::array<ACE_Byte, 256> const ACE_Base64::member_ = [] () constexpr
+{
+  std::array<ACE_Byte, 256> result {};
+  for (size_t i {}; i < sizeof (alphabet); ++i)
+    {
+      result[alphabet[i]] = 1;
+    }
+  return result;
+} ();
 
 ACE_Byte *
 ACE_Base64::encode (ACE_Byte const *input, size_t const input_len, size_t *output_len, bool is_chunked)
 {
-  if (!ACE_Base64::init_)
-    ACE_Base64::init();
-
-  if (!input)
+  if (input == nullptr)
   {
     return nullptr;
   }
@@ -122,10 +133,7 @@ ACE_Base64::encode (ACE_Byte const *input, size_t const input_len, size_t *outpu
 size_t
 ACE_Base64::length (ACE_Byte const *input)
 {
-  if (!ACE_Base64::init_)
-    ACE_Base64::init();
-
-  ACE_Byte* ptr = const_cast<ACE_Byte*> (input);
+  ACE_Byte const *ptr = input;
   while (*ptr != 0 &&
          (member_[*(ptr)] == 1 || *ptr == pad
           || ACE_OS::ace_isspace (*ptr)))
@@ -140,10 +148,7 @@ ACE_Base64::length (ACE_Byte const *input)
 ACE_Byte *
 ACE_Base64::decode (ACE_Byte const *input, size_t *output_len)
 {
-  if (!ACE_Base64::init_)
-    ACE_Base64::init();
-
-  if (!input)
+  if (input == nullptr)
   {
     return nullptr;
   }
@@ -243,18 +248,13 @@ ACE_Base64::decode (ACE_Byte const *input, size_t *output_len)
 }
 
 void
-ACE_Base64::init ()
+ACE_Base64::free (ACE_Byte *buffer)
 {
-  if (!ACE_Base64::init_)
-    {
-      for (ACE_Byte i = 0; i < sizeof (alphabet); ++i)
-        {
-          ACE_Base64::decoder_[alphabet[i]] = i;
-          ACE_Base64::member_ [alphabet[i]] = 1;
-        }
-      ACE_Base64::init_ = true;
-    }
-  return;
+#if defined (ACE_HAS_ALLOC_HOOKS)
+  ACE_Allocator::instance ()->free (buffer);
+#else
+  delete[] buffer;
+#endif /* ACE_HAS_ALLOC_HOOKS */
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL
