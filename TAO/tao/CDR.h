@@ -193,7 +193,8 @@ public:
    * These methods are only used when fragmenting outgoing GIOP
    * requests and replies.
    */
-  //@{
+  /// @{
+
   /// Fragment this output CDR stream if necessary.
   /**
    * Fragmentation will done through GIOP fragments when the length of
