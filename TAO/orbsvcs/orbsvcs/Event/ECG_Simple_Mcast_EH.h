@@ -38,11 +38,9 @@ public:
   /// Initialization and termination methods.
   /// @{
   /// Messages received by this EH will be forwarded to @a recv.
-  /*
-   * See comments for @c receiver_ data member on why raw pointer is
-   * used for the @a recv argument.
-   */
-  TAO_ECG_Simple_Mcast_EH (TAO_ECG_Dgram_Handler *recv);
+  /// See comments for @c receiver_ data member on why raw pointer is
+  /// used for the @a recv argument.
+  explicit TAO_ECG_Simple_Mcast_EH (TAO_ECG_Dgram_Handler *recv);
 
   /// Destructor.
   virtual ~TAO_ECG_Simple_Mcast_EH () override;

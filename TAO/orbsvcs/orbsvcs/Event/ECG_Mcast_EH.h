@@ -114,9 +114,11 @@ private:
     void shutdown ();
 
     /// Event Channel Observer methods
-    //@{
-    void update_consumer (RtecEventChannelAdmin::ConsumerQOS const &sub) override;
-    void update_supplier (RtecEventChannelAdmin::SupplierQOS const &pub) override;
+    /// @{
+    void update_consumer (
+        RtecEventChannelAdmin::ConsumerQOS const &sub) override;
+    void update_supplier (
+        RtecEventChannelAdmin::SupplierQOS const &pub) override;
     /// @}
 
   private:
