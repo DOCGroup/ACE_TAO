@@ -72,10 +72,7 @@ namespace TAO_Notify
     bool dispatch_one (Guard & guard);
 
   private:
-    Routing_Slip_Queue (const Routing_Slip_Queue & rhs);
-    Routing_Slip_Queue & operator = (const Routing_Slip_Queue & rhs);
-  private:
-    // configuration setting
+    /// Configuration setting.
     size_t allowed_;
     /// Protection for internal information
     TAO_SYNCH_MUTEX internals_;
