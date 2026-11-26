@@ -60,8 +60,6 @@ public:
   /// @name Address comparison
   /// @{
 
-  /// @name Address comparison
-  /// @{
   /// Check for address equality.
   bool operator == (ACE_Addr const &sap) const;
 
