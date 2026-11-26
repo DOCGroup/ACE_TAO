@@ -101,6 +101,8 @@ namespace TAO
       MemberMapMutex>;
 
   public:
+    /// @name Construction and destruction
+    /// @{
     /**
      * @@TODO DOC
      */
@@ -124,11 +126,8 @@ namespace TAO
     virtual ~PG_Object_Group ();
     PG_Object_Group (PG_Object_Group &&) = delete;
     PG_Object_Group &operator= (PG_Object_Group &&) = delete;
+    /// @}
 
-    /////////////////
-    // public methods
-
-  public:
     /// return a duplicated reference to this group (IOGR)
     PortableGroup::ObjectGroup_ptr reference() const;
 
