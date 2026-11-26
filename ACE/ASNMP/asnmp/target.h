@@ -128,10 +128,13 @@ public:
   friend bool operator== (SnmpTarget const &lhs, SnmpTarget const &rhs);
 
   SnmpTarget &operator= (SnmpTarget const &lhs);
+  SnmpTarget &operator= (SnmpTarget &&) = default;
 
 protected:
   ///     SnmpTarget(const SnmpTarget &);
   SnmpTarget();
+  SnmpTarget (SnmpTarget const &) = default;
+  SnmpTarget (SnmpTarget &&) = default;
 
   /// used by derived class instances
   int validity_;
@@ -172,6 +175,8 @@ class ASNMP_Export UdpTarget : public SnmpTarget
 {
 public:
   UdpTarget();
+  UdpTarget (UdpTarget const &) = default;
+  UdpTarget (UdpTarget &&) = default;
 
   /**
     * constructor with only address
@@ -226,6 +231,7 @@ public:
 
   /// overloaded assignment
   UdpTarget &operator= (UdpTarget const &target);
+  UdpTarget &operator= (UdpTarget &&) = default;
 
   /// compare two C targets
   friend bool operator== (UdpTarget const &lhs, UdpTarget const &rhs);

@@ -29,11 +29,28 @@ SOFTWARE INCLUDING WITHOUT LIMITATION, DIRECT, INDIRECT OR CONSEQUENTIAL
 DAMAGES.
 -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-*/
 
+#include <cstring>
+#include <memory>
+#include <type_traits>
+#include <utility>
 #include "ace/OS_main.h"
 #include "asnmp/octet.h"
 #include "asnmp/target.h"
 #include "test_config.h"
 
+static_assert (std::is_move_constructible_v<OctetStr>
+               && std::is_move_assignable_v<OctetStr>
+               && std::is_move_constructible_v<Oid>
+               && std::is_move_assignable_v<Oid>
+               && std::is_move_constructible_v<Pdu>
+               && std::is_move_assignable_v<Pdu>
+               && std::is_move_constructible_v<Vb>
+               && std::is_move_assignable_v<Vb>
+               && std::is_move_constructible_v<GenAddress>
+               && std::is_move_assignable_v<GenAddress>
+               && std::is_move_constructible_v<UdpTarget>
+               && std::is_move_assignable_v<UdpTarget>,
+               "ASNMP values and targets accept rvalues");
 /*
   Percieved Problems with this CTarget aka UdpTarget Interface:
 
@@ -114,6 +131,15 @@ static void TestSnmpTarget()
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) UdpTarget:c5(\"\") [%s]\n",
     c5->to_string()));
   delete c5;
+
+  c2.set_read_community (rd);
+  UdpTarget moved (std::move (c2));
+  UdpTarget assigned;
+  assigned = std::move (moved);
+  assigned.get_read_community (a);
+  ACE_TEST_ASSERT (assigned.valid () == 1);
+  ACE_TEST_ASSERT (assigned.get_version () == version2c);
+  ACE_TEST_ASSERT (a == rd);
 
 // these are not supported yet
 //   ACE_TEST_ASSERT(c5 == c5);
