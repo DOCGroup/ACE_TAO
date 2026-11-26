@@ -4,10 +4,7 @@
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_string.h"
 
-ACEXML_StrCharStream::ACEXML_StrCharStream ()
-  : start_ (0), ptr_ (0), end_ (0), encoding_ (0), name_ (0)
-{
-}
+ACEXML_StrCharStream::ACEXML_StrCharStream () = default;
 
 
 ACEXML_StrCharStream::~ACEXML_StrCharStream ()

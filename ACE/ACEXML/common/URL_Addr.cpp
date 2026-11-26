@@ -11,12 +11,7 @@
 #include "ace/OS_NS_string.h"
 #include <memory>
 
-ACEXML_URL_Addr::ACEXML_URL_Addr ()
-  : path_name_ (0),
-    addr_string_ (0),
-    addr_string_len_ (0)
-{
-}
+ACEXML_URL_Addr::ACEXML_URL_Addr () = default;
 
 int
 ACEXML_URL_Addr::addr_to_string (ACEXML_Char *s,
@@ -139,10 +134,7 @@ ACEXML_URL_Addr::string_to_addr (ACEXML_Char const* s,
 }
 
 ACEXML_URL_Addr::ACEXML_URL_Addr (ACEXML_URL_Addr const &addr)
-  : ACE_INET_Addr (),
-    path_name_ (0),
-    addr_string_ (0),
-    addr_string_len_ (0)
+  : ACE_INET_Addr ()
 {
   if (this->set (addr) == -1)
     {
@@ -179,10 +171,7 @@ ACEXML_URL_Addr::set (ACEXML_URL_Addr const &addr)
 ACEXML_URL_Addr::ACEXML_URL_Addr (ACEXML_Char const *host_name,
                             ACEXML_Char const *path_name,
                             unsigned short port)
-  : ACE_INET_Addr (port, host_name),
-    path_name_ (ACE_OS::strdup (path_name)),
-    addr_string_ (0),
-    addr_string_len_ (0)
+  : ACE_INET_Addr (port, host_name)
 {
 }
 
