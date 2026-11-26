@@ -5,7 +5,7 @@
 /**
  *  @file Globals.h
  *
- *  @brief All the globally defined classes, functions, types, and macros
+ *  All the globally defined classes, functions, types, and macros
  *  are centralized here.
  *
  *  @author Nagarajan Surendran <naga@cs.wustl.edu>
