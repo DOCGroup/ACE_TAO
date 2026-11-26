@@ -83,18 +83,10 @@ ACEXML_SAXException::print () const
 ACEXML_SAXNotSupportedException::ACEXML_SAXNotSupportedException ()
 = default;
 
-ACEXML_SAXNotSupportedException::ACEXML_SAXNotSupportedException (ACEXML_SAXNotSupportedException const &ex)
-  : ACEXML_SAXException (ex)
-{
-}
+ACEXML_SAXNotSupportedException::ACEXML_SAXNotSupportedException (ACEXML_SAXNotSupportedException const &) = default;
 
 ACEXML_SAXNotSupportedException&
-ACEXML_SAXNotSupportedException::operator= (const
-                                            ACEXML_SAXNotSupportedException &ex)
-{
-  this->ACEXML_SAXException::operator= (ex);
-  return *this;
-}
+ACEXML_SAXNotSupportedException::operator= (ACEXML_SAXNotSupportedException const &) = default;
 
 ACEXML_SAXNotSupportedException*
 ACEXML_SAXNotSupportedException::_downcast (ACEXML_Exception* ex)
@@ -141,17 +133,10 @@ ACEXML_SAXNotRecognizedException::ACEXML_SAXNotRecognizedException (ACEXML_Char 
 {
 }
 
-ACEXML_SAXNotRecognizedException::ACEXML_SAXNotRecognizedException (ACEXML_SAXNotRecognizedException const &ex)
-  : ACEXML_SAXException (ex)
-{
-}
+ACEXML_SAXNotRecognizedException::ACEXML_SAXNotRecognizedException (ACEXML_SAXNotRecognizedException const &) = default;
 
 ACEXML_SAXNotRecognizedException&
-ACEXML_SAXNotRecognizedException::operator= (ACEXML_SAXNotRecognizedException const &ex)
-{
-  this->ACEXML_SAXException::operator= (ex);
-  return *this;
-}
+ACEXML_SAXNotRecognizedException::operator= (ACEXML_SAXNotRecognizedException const &) = default;
 
 ACEXML_SAXNotRecognizedException*
 ACEXML_SAXNotRecognizedException::_downcast (ACEXML_Exception* ex)
@@ -193,17 +178,10 @@ ACEXML_SAXParseException::ACEXML_SAXParseException (ACEXML_Char const *msg)
 {
 }
 
-ACEXML_SAXParseException::ACEXML_SAXParseException (ACEXML_SAXParseException const &ex)
-  : ACEXML_SAXException (ex)
-{
-}
+ACEXML_SAXParseException::ACEXML_SAXParseException (ACEXML_SAXParseException const &) = default;
 
 ACEXML_SAXParseException&
-ACEXML_SAXParseException::operator= (ACEXML_SAXParseException const &ex)
-{
-  this->ACEXML_SAXException::operator= (ex);
-  return *this;
-}
+ACEXML_SAXParseException::operator= (ACEXML_SAXParseException const &) = default;
 
 ACEXML_SAXParseException*
 ACEXML_SAXParseException::_downcast (ACEXML_Exception* ex)
