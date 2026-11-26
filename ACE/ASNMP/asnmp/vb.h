@@ -76,6 +76,7 @@ public:
 
   /// copy constructor
   Vb (Vb const &vb);
+  Vb (Vb &&) = default;
 
   /**
    * destructor
@@ -89,6 +90,7 @@ public:
 
   /// assignment to another Vb object overloaded
   Vb &operator= (Vb const &vb);
+  Vb &operator= (Vb &&) = default;
 
   /// equivlence operator overloaded
   friend ASNMP_Export bool operator== (Vb const &lhs, Vb const &rhs);
