@@ -37,7 +37,7 @@ public:
    *
    * @return 0 on success, -1 on failure, -2 on bad argument.
    */
- int group_create (ACE_TCHAR const* group, ACE_TCHAR const* policy);
+ int group_create (ACE_TCHAR const *group_name, ACE_TCHAR const *policy);
 
   /**
    *  The naming service shall provide a command line utility for binding an
@@ -48,7 +48,7 @@ public:
    *
    *  @return 0 on success, -1 on failure, -2 on bad argument.
    */
-  int group_bind (ACE_TCHAR const* group, ACE_TCHAR const* path);
+  int group_bind (ACE_TCHAR const *group_name, ACE_TCHAR const *path);
 
   /**
    *  @param path     stringified name in the naming service
@@ -74,7 +74,7 @@ public:
    *
    *  @return 0 on success, -1 on failure, -2 on bad argument.
    */
-  int group_modify (ACE_TCHAR const* group, ACE_TCHAR const* policy);
+  int group_modify (ACE_TCHAR const *group_name, ACE_TCHAR const *policy);
 
   /**
    *  The naming service shall provide a command line utility to remove a
@@ -84,7 +84,7 @@ public:
    *
    *  @return 0 on success, -1 on failure, -2 on bad argument.
    */
-  int group_remove (ACE_TCHAR const* group);
+  int group_remove (ACE_TCHAR const *group_name);
 
   /**
    *  The naming service shall provide a command line utility for adding object
@@ -96,7 +96,9 @@ public:
    *
    *  @return 0 on success, -1 on failure, -2 on bad argument.
    */
-  int member_add (ACE_TCHAR const* group, ACE_TCHAR const *location, ACE_TCHAR const *ior);
+  int member_add (ACE_TCHAR const *group_name,
+                  ACE_TCHAR const *location,
+                  ACE_TCHAR const *ior);
 
   /**
    *  The naming service shall provide a command line utility for displaying all
@@ -106,7 +108,7 @@ public:
    *
    *  @return 0 on success, -1 on failure, -2 on bad argument.
    */
-  int member_list (ACE_TCHAR const* group);
+  int member_list (ACE_TCHAR const *group_name);
 
   /**
    *  The naming service shall provide a command line utility for removing
@@ -117,7 +119,7 @@ public:
    *
    *  @return 0 on success, -1 on failure, -2 on bad argument.
    */
-  int member_remove (ACE_TCHAR const* group, ACE_TCHAR const* location);
+  int member_remove (ACE_TCHAR const *group_name, ACE_TCHAR const *location);
 
   /**
    *  The naming service shall provide a command line utility to display an
@@ -128,7 +130,7 @@ public:
    *
    *  @return zero for success; nonzero for failure.
    */
-  int member_show (ACE_TCHAR const* group, ACE_TCHAR const* location);
+  int member_show (ACE_TCHAR const *group_name, ACE_TCHAR const *location);
 
   /**
    *  @param group_name group name
