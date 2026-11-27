@@ -53,11 +53,11 @@ private:
   /// The allocated buffers.
   char** buffers_;
 
-  /// The size of the <buffers_> array.
-  int max_fragments_;
+  /// The size of the @c buffers_ array.
+  int const max_fragments_;
 
   /// The maximum size of any element of @c buffers_.
-  int max_fragment_size_;
+  int const max_fragment_size_;
 };
 
 int
