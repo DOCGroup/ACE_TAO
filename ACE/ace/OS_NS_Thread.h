@@ -1331,7 +1331,7 @@ namespace ACE_OS {
    * acquired within the given amount of time, then this method
    * returns -1 with an @c ETIME errno on platforms that actually
    * support timed mutexes.  The timeout should be an absolute time.
-   * @note the mutex should not be a recursive one, i.e., it
+   * @note The mutex should not be a recursive one, i.e., it
    * should only be a standard mutex or an error checking mutex since
    * some implementations of this method don't support recursive
    * mutexes.  If you want to use a recursive mutex see the methods
