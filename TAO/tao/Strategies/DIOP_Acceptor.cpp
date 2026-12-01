@@ -881,8 +881,8 @@ TAO_DIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core, int def_type)
 #endif /* ACE_HAS_IPV6 */
 
 #if defined (ACE_HAS_IPV6)
-  bool const ipv4_only = def_type == AF_INET;
-  bool const ipv6_only = (def_type == AF_INET6) ||
+  bool ipv4_only = def_type == AF_INET;
+  bool ipv6_only = (def_type == AF_INET6) ||
     orb_core->orb_params ()->connect_ipv6_only ();
 #if defined (ACE_WIN32)
   if (this->default_address_.get_type () == AF_INET)
