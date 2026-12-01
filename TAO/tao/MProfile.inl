@@ -1,18 +1,6 @@
 #include <memory>
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-ACE_INLINE
-TAO_MProfile::TAO_MProfile (CORBA::ULong sz)
-{
-  this->set (sz);
-}
-
-ACE_INLINE
-TAO_MProfile::TAO_MProfile (TAO_MProfile const &mprofiles)
-{
-  this->set (mprofiles);
-}
-
 ACE_INLINE TAO_MProfile&
 TAO_MProfile::operator= (TAO_MProfile const& rhs)
 {

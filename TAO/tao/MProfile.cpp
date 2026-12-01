@@ -15,6 +15,18 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
+// Defined out of line because constructors instantiate the
+// std::unique_ptr<CORBA::PolicyList> destructor, which needs the complete type.
+TAO_MProfile::TAO_MProfile (CORBA::ULong sz)
+{
+  this->set (sz);
+}
+
+TAO_MProfile::TAO_MProfile (TAO_MProfile const &mprofiles)
+{
+  this->set (mprofiles);
+}
+
 TAO_MProfile::~TAO_MProfile ()
 {
   if (this->policy_list_ != nullptr)
