@@ -2,7 +2,6 @@ eval '(exit $?0)' && eval 'exec perl -S $0 ${1+"$@"}'
     & eval 'exec perl -S $0 $argv:q'
     if 0;
 
-
 use File::Spec qw/ tmpdir /;
 use File::Temp qw/ tempfile tempdir /;
 use POSIX qw/ strftime /;
