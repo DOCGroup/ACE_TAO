@@ -41,14 +41,6 @@ struct tdesc {
 
 using tdesc_t = struct tdesc;
 
-#ifdef ACE_WIN32
-// This arg is ignored on Windows, where ACE_HANDLE is a pointer that
-// cannot be converted to int.
-#define SELECT_WIDTH(x) 0
-#else
-#define SELECT_WIDTH(x) (x)
-#endif
-
 ACE_THR_FUNC_RETURN
 Server (void *arg)
 {
@@ -63,7 +55,8 @@ Server (void *arg)
 
   ACE_Time_Value tv (def_timeout);
 
-  int select_width;
+  // The select width is ignored on Windows.
+  int select_width {};
 
   int result;
 
@@ -89,12 +82,12 @@ Server (void *arg)
                          ACE_TEXT ("(%P|%t) AcceptorSocket handle exceeds FD_SETSIZE\n")),
                         0);
     }
+
+  select_width = acceptor_handle + 1;
 #endif /* ! ACE_WIN32 */
 
   handle_set.reset ();
   handle_set.set_bit (acceptor_handle);
-
-  select_width = SELECT_WIDTH (static_cast<int> (acceptor_handle) + 1);
 
   result = ACE_OS::select(select_width,
                           handle_set,
