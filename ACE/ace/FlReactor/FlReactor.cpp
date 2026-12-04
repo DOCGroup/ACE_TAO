@@ -1,9 +1,36 @@
 #include "ace/FlReactor/FlReactor.h"
+#include "ace/Truncate.h"
 
 #include /**/ <FL/Fl.H>
+#include <cstdint>
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
+
+namespace
+{
+  // FLTK identifies file descriptors by int, while ACE_HANDLE is a
+  // pointer on Windows.
+  int
+  to_fl_fd (ACE_HANDLE handle)
+  {
+#if defined (ACE_WIN32)
+    return ACE_Utils::truncate_cast<int> (reinterpret_cast<intptr_t> (handle));
+#else
+    return handle;
+#endif /* ACE_WIN32 */
+  }
+
+  ACE_HANDLE
+  from_fl_fd (int fd)
+  {
+#if defined (ACE_WIN32)
+    return reinterpret_cast<ACE_HANDLE> (static_cast<intptr_t> (fd));
+#else
+    return fd;
+#endif /* ACE_WIN32 */
+  }
+}
 
 ACE_ALLOC_HOOK_DEFINE (ACE_FlReactor)
 
@@ -106,7 +133,7 @@ void
 ACE_FlReactor::fl_io_proc (int const fd, void *const reactor)
 {
   ACE_FlReactor *const self = static_cast<ACE_FlReactor *> (reactor);
-  ACE_HANDLE const handle = static_cast<ACE_HANDLE> (fd);
+  ACE_HANDLE const handle = from_fl_fd (fd);
 
   ACE_Time_Value const zero (ACE_Time_Value::zero);
 
@@ -205,7 +232,7 @@ ACE_FlReactor::register_handler_i (ACE_HANDLE handle,
 
   if (condition != 0)
     {
-      Fl::add_fd (static_cast<int> (handle),
+      Fl::add_fd (to_fl_fd (handle),
                   condition,
                   ACE_FlReactor::fl_io_proc,
                   this);
@@ -234,7 +261,7 @@ ACE_FlReactor::remove_handler_i (ACE_HANDLE handle,
   // in reverse order.
 
   // First clean up the corresponding FL input handler.
-  Fl::remove_fd (static_cast<int> (handle));
+  Fl::remove_fd (to_fl_fd (handle));
 
   // Now let the reactor do its work.
   return ACE_Select_Reactor::remove_handler_i (handle,

@@ -244,7 +244,7 @@ ACE_FoxReactor::remove_handler_i (ACE_HANDLE handle, ACE_Reactor_Mask mask)
     }
 
   // First clean up the corresponding X11Input.
-  this->fxapp->removeInput (static_cast<int> (handle), condition);
+  this->fxapp->removeInput (handle, condition);
 
   // Now let the reactor do its work.
   return ACE_Select_Reactor::remove_handler_i (handle, mask);
