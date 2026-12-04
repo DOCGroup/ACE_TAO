@@ -991,11 +991,10 @@ Svc_Handler::wait_for_completion(Direction direction)
 
   // Since we're in non-blocking mode we need to use <select> to
   // avoid busy waiting.
-#if defined (ACE_WIN64)
-  int const select_width = 0;
-#else
-  int const select_width = int (handle) + 1;
-#endif /* ACE_WIN64 */
+  int select_width {};
+#if !defined (ACE_WIN32)
+  select_width = handle + 1;
+#endif /* ! ACE_WIN32 */
 
   int const result =
    (direction == READX) ?

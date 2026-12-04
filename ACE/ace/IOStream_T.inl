@@ -72,19 +72,21 @@ ACE_SOCK_Dgram_SC<STREAM>::recv (char *buf,
   if (tv != 0)
     {
       ACE_HANDLE handle = this->get_handle ();
+      int select_width {};
 #if !defined (ACE_WIN32)
       if (handle < 0 || handle >= ACE_FD_SETSIZE)
         {
           errno = EINVAL;
           return -1;
         }
+      select_width = handle + 1;
 #endif /* ! ACE_WIN32 */
 
       ACE_Handle_Set handle_set;
 
       handle_set.set_bit (handle);
 
-      switch (ACE_OS::select (int (handle) + 1,
+      switch (ACE_OS::select (select_width,
                               handle_set.fdset (), // read_fds.
                               nullptr,             // write_fds.
                               nullptr,             // exception_fds.
