@@ -41,9 +41,9 @@ struct tdesc {
 
 using tdesc_t = struct tdesc;
 
-#ifdef ACE_WIN64
-// This arg is ignored on Windows and causes pointer truncation
-// warnings on 64-bit compiled.
+#ifdef ACE_WIN32
+// This arg is ignored on Windows, where ACE_HANDLE is a pointer that
+// cannot be converted to int.
 #define SELECT_WIDTH(x) 0
 #else
 #define SELECT_WIDTH(x) (x)
