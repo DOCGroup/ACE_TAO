@@ -1,6 +1,3 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file   OS_NS_sys_wait.h
  *
@@ -8,7 +5,6 @@
  *  @author Jesper S. M|ller<stophph@diku.dk>
  *  @author and a cast of thousands...
  */
-//=============================================================================
 
 #ifndef ACE_OS_NS_SYS_WAIT_H
 # define ACE_OS_NS_SYS_WAIT_H
@@ -39,7 +35,7 @@ namespace ACE_OS
   pid_t wait (int * = nullptr);
 
   /**
-   * Calls @c ::WaitForSingleObject on Win32 and ACE::waitpid ()
+   * Calls @c WaitForSingleObject() on Win32 and @c ACE::waitpid()
    * otherwise.  Returns the passed in @a pid_t on success and -1 on
    * failure.
    * On Win32, @a pid is ignored if the @a handle is not equal to 0.

@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include <algorithm>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -22,7 +21,7 @@ ACE_Intrusive_List<T>::tail () const
 }
 
 template<class T> ACE_INLINE void
-ACE_Intrusive_List<T>::swap(ACE_Intrusive_List<T> & rhs)
+ACE_Intrusive_List<T>::swap (ACE_Intrusive_List<T> &rhs)
 {
   std::swap(head_, rhs.head_);
   std::swap(tail_, rhs.tail_);
