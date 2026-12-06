@@ -537,8 +537,12 @@ Handler_Factory::handle_events ()
       ACE_Time_Value timeout (ACE_DEFAULT_TIMEOUT);
       fd_set temp = handles;
 
-      int result = ACE_OS::select (int (this->oneway_acceptor_.get_handle ()) + 1,
-                                   (fd_set *) &temp,
+      int select_width {};
+#if !defined (ACE_WIN32)
+      select_width = this->oneway_acceptor_.get_handle () + 1;
+#endif /* ! ACE_WIN32 */
+      int result = ACE_OS::select (select_width,
+                                   &temp,
                                    0,
                                    0,
                                    timeout);

@@ -25,6 +25,8 @@
 #include "ace/SOCK_Acceptor.h"
 #include "ace/Handle_Set.h"
 
+#include <memory>
+
 #if !defined (ACE_LACKS_FORK)
 # include "ace/OS_NS_unistd.h"
 #endif
@@ -112,19 +114,24 @@ server (void *arg)
   const char *t = ACE_ALPHABET;
 
   handle_set.reset ();
-  handle_set.set_bit (peer_acceptor->get_handle ());
+  ACE_HANDLE const acceptor_handle = peer_acceptor->get_handle ();
+#if !defined (ACE_WIN32)
+  if (acceptor_handle < 0 || acceptor_handle >= ACE_FD_SETSIZE)
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) acceptor handle exceeds FD_SETSIZE\n")));
+      return ACE_THR_FUNC_RETURN_NULL;
+    }
+#endif /* ! ACE_WIN32 */
+  handle_set.set_bit (acceptor_handle);
 
-  int select_width;
-#  if defined (ACE_WIN64)
-  // This arg is ignored on Windows and causes pointer truncation
-  // warnings on 64-bit compiles.
-  select_width = 0;
-#  else
-  select_width = int (peer_acceptor->get_handle ()) + 1;
-#  endif /* ACE_WIN64 */
+  int select_width {};
+#  if !defined (ACE_WIN32)
+  select_width = acceptor_handle + 1;
+#  endif /* ! ACE_WIN32 */
   int result = ACE_OS::select (select_width,
                                handle_set,
-                               nullptr, nullptr, &tv);
+                               nullptr, nullptr, std::addressof (tv));
   ACE_TEST_ASSERT (tv == def_timeout);
 
   if (result == -1)
@@ -148,20 +155,26 @@ server (void *arg)
         ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("enable")), 0);
 
       handle_set.reset ();
-      handle_set.set_bit (new_stream.get_handle ());
+      ACE_HANDLE const stream_handle = new_stream.get_handle ();
+#if !defined (ACE_WIN32)
+      if (stream_handle < 0 || stream_handle >= ACE_FD_SETSIZE)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) stream handle exceeds FD_SETSIZE\n")));
+          new_stream.close ();
+          return ACE_THR_FUNC_RETURN_NULL;
+        }
+#endif /* ! ACE_WIN32 */
+      handle_set.set_bit (stream_handle);
 
       // Read data from client (terminate on error).
-      int select_width;
       for (ssize_t r_bytes; ;)
         {
-#  if defined (ACE_WIN64)
-          // This arg is ignored on Windows and causes pointer truncation
-          // warnings on 64-bit compiles.
-          select_width = 0;
-#  else
-          select_width = int (new_stream.get_handle ()) + 1;
-#  endif /* ACE_WIN64 */
-          if (ACE_OS::select (select_width,
+          int stream_select_width {};
+#  if !defined (ACE_WIN32)
+          stream_select_width = stream_handle + 1;
+#  endif /* ! ACE_WIN32 */
+          if (ACE_OS::select (stream_select_width,
                               handle_set,
                               nullptr, nullptr, nullptr) == -1)
             ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("select")), 0);
