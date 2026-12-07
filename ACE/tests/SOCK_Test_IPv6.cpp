@@ -142,6 +142,7 @@ server (void *arg)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) acceptor handle exceeds FD_SETSIZE\n")));
+      peer_acceptor->close ();
       return ACE_THR_FUNC_RETURN_NULL;
     }
 #endif /* ! ACE_WIN32 */

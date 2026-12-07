@@ -849,6 +849,8 @@ Svc_Handler::recv_data ()
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("(%P|%t) %p\n"),
                       ACE_TEXT ("select")));
+          new_stream.close ();
+          return;
         }
       else
         {
