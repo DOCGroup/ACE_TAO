@@ -68,10 +68,11 @@ ACE_TMAIN (int, ACE_TCHAR *[])
                         1);
     }
 #endif /* ! ACE_WIN32 */
-  dummy_handle_set.set_bit (read_handle);
-
   for (int i = 1; i <= iterations; i++)
     {
+      // select modifies the descriptor set, so restore it each time.
+      dummy_handle_set.set_bit (read_handle);
+
       // Note the time before select
       starting_time_of_day = ACE_OS::gettimeofday ();
 
@@ -79,8 +80,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 #if defined (ACE_WIN32)
       int const width = 0;
 #else
-      int const width = ACE_Utils::truncate_cast<int> (
-        static_cast<intptr_t> (read_handle));
+      int const width = read_handle + 1;
 #endif
       result = ACE_OS::select (
         width,
