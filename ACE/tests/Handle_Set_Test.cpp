@@ -20,8 +20,176 @@
 #include "ace/SOCK_Dgram.h"
 #include "ace/Containers.h"
 
+#include <algorithm>
 #include <cstdint>
 #include <utility>
+
+static ACE_HANDLE
+make_handle (int value)
+{
+#if defined (ACE_WIN32)
+  // Array-based sets only store the values, so fake sockets are fine.
+  return reinterpret_cast<ACE_HANDLE> (static_cast<std::uintptr_t> (value + 1));
+#else
+  return static_cast<ACE_HANDLE> (value);
+#endif /* ACE_WIN32 */
+}
+
+// Verify that @a handle_set holds exactly the @a count handles in
+// @a expected, through every observer the class offers.
+static void
+check_contents (ACE_Handle_Set &handle_set,
+                ACE_HANDLE const expected[],
+                size_t count)
+{
+  ACE_TEST_ASSERT (handle_set.num_set () == static_cast<int> (count));
+  ACE_TEST_ASSERT ((handle_set.fdset () == nullptr) == (count == 0));
+  ACE_TEST_ASSERT (static_cast<fd_set *> (handle_set) == handle_set.fdset ());
+  for (size_t i {}; i < count; ++i)
+    {
+      ACE_TEST_ASSERT (handle_set.is_set (expected[i]));
+    }
+
+  bool seen[8] {};
+  ACE_TEST_ASSERT (count <= sizeof seen / sizeof seen[0]);
+  size_t found {};
+  ACE_Handle_Set_Iterator iter (handle_set);
+  for (ACE_HANDLE handle = iter (); handle != ACE_INVALID_HANDLE; handle = iter ())
+    {
+      bool matched = false;
+      for (size_t i {}; i < count; ++i)
+        {
+          if (handle == expected[i])
+            {
+              ACE_TEST_ASSERT (!seen[i]);
+              seen[i] = true;
+              matched = true;
+            }
+        }
+      ACE_TEST_ASSERT (matched);
+      ++found;
+    }
+  ACE_TEST_ASSERT (found == count);
+
+#if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  ACE_HANDLE max_handle = ACE_INVALID_HANDLE;
+  for (size_t i {}; i < count; ++i)
+    {
+      max_handle = (std::max) (max_handle, expected[i]);
+    }
+  ACE_TEST_ASSERT (handle_set.max_set () == max_handle);
+  ACE_TEST_ASSERT (handle_set.select_width () == max_handle + 1);
+#else
+  if (count == 0)
+    {
+      ACE_TEST_ASSERT (handle_set.select_width () == 0);
+    }
+#endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
+
+  // Exercise dump() on every state; it only prints with ACE_HAS_DUMP.
+  handle_set.dump ();
+}
+
+static void
+test_construction_and_copy ()
+{
+  ACE_HANDLE const handles[] = {make_handle (1),
+                                make_handle (5),
+                                make_handle (64),
+                                make_handle (ACE_Handle_Set::MAXSIZE - 1)};
+  size_t const handle_count = sizeof handles / sizeof handles[0];
+
+  // Default construction gives an empty set.
+  ACE_Handle_Set empty;
+  check_contents (empty, nullptr, 0);
+  ACE_TEST_ASSERT (!empty.is_set (handles[0]));
+  ACE_TEST_ASSERT (empty.max_set () == ACE_INVALID_HANDLE);
+
+  ACE_Handle_Set populated;
+  for (ACE_HANDLE handle : handles)
+    {
+      ACE_TEST_ASSERT (populated.set_bit_checked (handle) == 0);
+    }
+  check_contents (populated, handles, handle_count);
+
+  // Construction from a native fd_set, empty and populated.
+  fd_set native;
+  FD_ZERO (&native);
+  ACE_Handle_Set from_empty_native (native);
+  check_contents (from_empty_native, nullptr, 0);
+  ACE_TEST_ASSERT (from_empty_native.max_set () == ACE_INVALID_HANDLE);
+
+  ACE_Handle_Set from_native (*populated.fdset ());
+  check_contents (from_native, handles, handle_count);
+
+#if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  // Bits set directly in the native mask, including handle 0 and a
+  // handle that is not word aligned, must be found by sync().
+  ACE_HANDLE const raw[] = {0, 70, ACE_Handle_Set::MAXSIZE - 1};
+  FD_ZERO (&native);
+  for (ACE_HANDLE handle : raw)
+    {
+      FD_SET (handle, &native);
+    }
+  ACE_Handle_Set from_raw (native);
+  check_contents (from_raw, raw, sizeof raw / sizeof raw[0]);
+#endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
+
+  // Copy construction is a deep, independent copy.
+  ACE_Handle_Set copy (populated);
+  check_contents (copy, handles, handle_count);
+  copy.clr_bit (handles[0]);
+  check_contents (copy, handles + 1, handle_count - 1);
+  check_contents (populated, handles, handle_count);
+
+  ACE_Handle_Set copy_of_empty (empty);
+  check_contents (copy_of_empty, nullptr, 0);
+
+  // A set emptied with clr_bit() can be copied and reused; only the new
+  // bit may show up afterwards.
+  ACE_Handle_Set emptied (populated);
+  for (ACE_HANDLE handle : handles)
+    {
+      emptied.clr_bit (handle);
+    }
+  check_contents (emptied, nullptr, 0);
+  ACE_Handle_Set copy_of_emptied (emptied);
+  check_contents (copy_of_emptied, nullptr, 0);
+  ACE_TEST_ASSERT (copy_of_emptied.set_bit_checked (handles[1]) == 0);
+  check_contents (copy_of_emptied, handles + 1, 1);
+
+  // A lower handle than any set before must still be iterated.
+  ACE_TEST_ASSERT (copy_of_emptied.set_bit_checked (handles[0]) == 0);
+  check_contents (copy_of_emptied, handles, 2);
+
+  // Copy assignment onto an empty and onto a populated target.
+  ACE_Handle_Set assigned;
+  assigned = populated;
+  check_contents (assigned, handles, handle_count);
+  assigned = empty;
+  check_contents (assigned, nullptr, 0);
+  ACE_TEST_ASSERT (assigned.max_set () == ACE_INVALID_HANDLE);
+  assigned = populated;
+  ACE_Handle_Set const &self = assigned;
+  assigned = self;
+  check_contents (assigned, handles, handle_count);
+
+  // Move construction and move assignment keep the contents.
+  ACE_Handle_Set moved (std::move (assigned));
+  check_contents (moved, handles, handle_count);
+  ACE_Handle_Set move_assigned;
+  ACE_TEST_ASSERT (move_assigned.set_bit_checked (handles[2]) == 0);
+  move_assigned = std::move (moved);
+  check_contents (move_assigned, handles, handle_count);
+
+  // reset() returns to the default-constructed state, after which a low
+  // handle is iterated again.
+  move_assigned.reset ();
+  check_contents (move_assigned, nullptr, 0);
+  ACE_TEST_ASSERT (move_assigned.max_set () == ACE_INVALID_HANDLE);
+  ACE_TEST_ASSERT (move_assigned.set_bit_checked (handles[0]) == 0);
+  check_contents (move_assigned, handles, 1);
+}
 
 static void
 test_checked_operations ()
@@ -333,6 +501,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 {
   ACE_START_TEST (ACE_TEXT ("Handle_Set_Test"));
 
+  test_construction_and_copy ();
   test_checked_operations ();
   test_select_timeout ();
 

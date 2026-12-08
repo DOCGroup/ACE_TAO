@@ -8,7 +8,6 @@
 #endif /* __ACE_INLINE__ */
 
 #include <algorithm>
-#include <cstring>
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -105,19 +104,10 @@ char const ACE_Handle_Set::nbits_[256] =
   3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 5, 6, 5, 6, 6, 7,
   4, 5, 5, 6, 5, 6, 6, 7, 5, 6, 6, 7, 6, 7, 7, 8};
 
-// Constructor, initializes the bitmask to all 0s.
-
-ACE_Handle_Set::ACE_Handle_Set ()
-{
-  ACE_TRACE ("ACE_Handle_Set::ACE_Handle_Set");
-  this->reset ();
-}
-
 ACE_Handle_Set::ACE_Handle_Set (fd_set const &fd_mask)
+  : mask_ (fd_mask)
 {
   ACE_TRACE ("ACE_Handle_Set::ACE_Handle_Set");
-  this->reset ();
-  std::memcpy (std::addressof (this->mask_), std::addressof (fd_mask), sizeof this->mask_);
 #if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
   this->sync (ACE_Handle_Set::MAXSIZE);
 #endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */

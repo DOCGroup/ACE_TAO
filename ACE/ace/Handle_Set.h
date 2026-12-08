@@ -155,16 +155,8 @@ public:
   /// there are no handle bits set (@c num_set() == 0).
   fd_set *fdset ();
 
-#if defined (ACE_HAS_BIG_FD_SET)
-  /// Assignment operator optimizes for cases where size_ == 0.
-  ACE_Handle_Set &operator= (ACE_Handle_Set const &rhs);
-  /// Copy constructor optimizes for cases where size_ == 0
-  ACE_Handle_Set (ACE_Handle_Set const &rhs);
-#else
   ACE_Handle_Set &operator= (ACE_Handle_Set const &) = default;
   ACE_Handle_Set (ACE_Handle_Set const &) = default;
-#endif /* ACE_HAS_BIG_FD_SET */
-
   ACE_Handle_Set &operator= (ACE_Handle_Set &&) = default;
   ACE_Handle_Set (ACE_Handle_Set &&) = default;
 
@@ -181,18 +173,19 @@ private:
 #if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
   /// Size of the set, i.e., a count of the number of enabled bits.
   /// Array-based sets use the native @c fd_count instead.
-  int size_;
+  int size_ {};
 #endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
 
   /// Current max handle.
-  ACE_HANDLE max_handle_;
+  ACE_HANDLE max_handle_ {ACE_INVALID_HANDLE};
 
 #if defined (ACE_HAS_BIG_FD_SET)
   /// Current min handle.
-  ACE_HANDLE min_handle_;
+  ACE_HANDLE min_handle_ {NUM_WORDS * WORDSIZE};
 #endif /* ACE_HAS_BIG_FD_SET */
 
-  /// Bitmask.
+  /// Bitmask. Not value-initialized: FD_ZERO is much cheaper than
+  /// zeroing an array-based fd_set.
   fd_set mask_;
 
   static constexpr int WORDSIZE = NFDBITS;
