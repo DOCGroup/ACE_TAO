@@ -2565,8 +2565,7 @@ ACE::handle_timed_complete (ACE_HANDLE h,
 # if defined (ACE_HAS_POLL)
     need_to_check = (fds.revents & POLLIN) && !(fds.revents & POLLOUT);
 # else
-    need_to_check = rd_handles.is_set_checked (h) == 1
-                    && wr_handles.is_set_checked (h) == 0;
+    need_to_check = rd_handles.is_set_checked (h) == 1 && wr_handles.is_set_checked (h) == 0;
 # endif /* ACE_HAS_POLL */
 
   else
