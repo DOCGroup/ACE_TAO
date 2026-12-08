@@ -19,7 +19,9 @@ ACE_Handle_Set::reset ()
 #if defined (ACE_HAS_BIG_FD_SET)
   this->min_handle_ = NUM_WORDS * WORDSIZE;
 #endif /* ACE_HAS_BIG_FD_SET */
+#if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
   this->size_ = 0;
+#endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
   // #if !defined (ACE_HAS_BIG_FD_SET)      Why is this here?  -Steve Huston
   FD_ZERO (std::addressof (this->mask_));
   // #endif /* ACE_HAS_BIG_FD_SET */
@@ -150,7 +152,6 @@ ACE_Handle_Set::set_bit (ACE_HANDLE handle)
 #if defined (ACE_HANDLE_SET_USES_FD_ARRAY)
       FD_SET ((SOCKET) handle,
               std::addressof (this->mask_));
-      ++this->size_;
 #else /* ACE_HANDLE_SET_USES_FD_ARRAY */
 #if defined (ACE_HAS_BIG_FD_SET)
       if (this->size_ == 0)
@@ -211,9 +212,9 @@ ACE_Handle_Set::clr_bit (ACE_HANDLE handle)
     {
       FD_CLR ((ACE_SOCKET) handle,
               std::addressof (this->mask_));
-      --this->size_;
 
 #if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+      --this->size_;
       if (handle == this->max_handle_)
         {
           this->set_max (this->max_handle_);

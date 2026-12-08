@@ -41,7 +41,11 @@ ACE_Handle_Set::dump () const
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
 
+#if defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nfd_count = %d"), this->num_set ()));
+#else
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nsize_ = %d"), this->size_));
+#endif /* ACE_HANDLE_SET_USES_FD_ARRAY */
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nmax_handle_ = %H"), this->max_handle_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\n[ ")));
 

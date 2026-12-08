@@ -40,6 +40,10 @@
 # define ACE_HANDLE_SET_USES_FD_ARRAY
 #endif
 
+#if defined (ACE_HANDLE_SET_USES_FD_ARRAY) && defined (ACE_HAS_BIG_FD_SET)
+# error ACE_HAS_BIG_FD_SET is not supported with array-based fd_set implementations
+#endif
+
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**
@@ -174,8 +178,11 @@ private:
   /// Returns zero when @a handle is valid, otherwise an errno value.
   static int handle_error (ACE_HANDLE handle);
 
+#if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
   /// Size of the set, i.e., a count of the number of enabled bits.
+  /// Array-based sets use the native @c fd_count instead.
   int size_;
+#endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
 
   /// Current max handle.
   ACE_HANDLE max_handle_;
