@@ -305,15 +305,11 @@ run_event_loop (u_short port)
       ACE_Time_Value timeout (ACE_DEFAULT_TIMEOUT);
       ACE_Handle_Set temp = handle_set;
 
-      int maxfd = 0;
+      int select_width {};
 #if !defined (ACE_WIN32)
-      maxfd = oneway_handle;
-      if (maxfd < twoway_handle)
-        {
-          maxfd = twoway_handle;
-        }
-#  endif /* ACE_WIN32 */
-      int result = ACE_OS::select (maxfd + 1,
+      select_width = handle_set.max_set () + 1;
+#endif /* ! ACE_WIN32 */
+      int result = ACE_OS::select (select_width,
                                    temp.fdset (),
                                    0,
                                    0,
@@ -327,7 +323,7 @@ run_event_loop (u_short port)
                     "(%P|%t) select timed out\n"));
       else
         {
-          if (temp.is_set (twoway_acceptor.get_handle ()))
+          if (temp.is_set (twoway_handle))
             {
               int r = twoway_acceptor.accept (new_stream);
               while (r == -1 && errno == EAGAIN)
@@ -346,7 +342,7 @@ run_event_loop (u_short port)
               // Run the twoway server.
               twoway_server (new_stream);
             }
-          if (temp.is_set (oneway_acceptor.get_handle ()))
+          if (temp.is_set (oneway_handle))
             {
               if (oneway_acceptor.accept (new_stream) == -1)
                 {
