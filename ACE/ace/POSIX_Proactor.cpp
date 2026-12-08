@@ -566,6 +566,9 @@ public:
   /// Destructor.
   ~ACE_AIOCB_Notify_Pipe_Manager () override;
 
+  /// Finish the internal read before releasing its message block.
+  int stop ();
+
   /// Send the result pointer through the notification pipe.
   int notify ();
 
@@ -637,26 +640,40 @@ ACE_AIOCB_Notify_Pipe_Manager::ACE_AIOCB_Notify_Pipe_Manager (ACE_POSIX_AIOCB_Pr
 
 ACE_AIOCB_Notify_Pipe_Manager::~ACE_AIOCB_Notify_Pipe_Manager ()
 {
-  // 1. try to cancel pending aio
+  this->pipe_.close ();
+}
+
+int
+ACE_AIOCB_Notify_Pipe_Manager::stop ()
+{
   this->read_stream_.cancel ();
+  // Slot zero is reserved for the notification read. Cancellation can
+  // leave a running read in progress. Supply its byte even on systems
+  // where ACE_Pipe uses datagrams and closing the writer cannot signal EOF.
+  aiocb *request = this->posix_aiocb_proactor_->aiocb_list_[0];
+  if (request != nullptr && ::aio_error (request) == EINPROGRESS)
+    {
+      char const wakeup {};
+      ssize_t written;
+      do
+        {
+          written = ACE_OS::write (this->pipe_.write_handle (), &wakeup, sizeof wakeup);
+        }
+      while (written == -1 && errno == EINTR);
+      if (written == -1 && errno != EAGAIN && errno != EWOULDBLOCK)
+        {
+          return -1;
+        }
 
-  // 2. close both handles
-  // Destuctor of ACE_Pipe does not close handles.
-  // We can not use ACE_Pipe::close() as it
-  // closes  read_handle and than write_handle.
-  // In some systems close() may wait for
-  // completion for all asynch. pending requests.
-  // So we should close write_handle firstly
-  // to force read completion ( if 1. does not help )
-  // and then read_handle and not vice versa
-
-  ACE_HANDLE h = this->pipe_.write_handle ();
-  if (h != ACE_INVALID_HANDLE)
-     ACE_OS::closesocket (h);
-
-  h = this->pipe_.read_handle ();
-  if ( h != ACE_INVALID_HANDLE)
-     ACE_OS::closesocket (h);
+      while (::aio_error (request) == EINPROGRESS)
+        {
+          if (::aio_suspend (&request, 1, nullptr) == -1 && errno != EINTR)
+            {
+              return -1;
+            }
+        }
+    }
+  return 0;
 }
 
 
@@ -774,11 +791,16 @@ ACE_POSIX_AIOCB_Proactor::close ()
   // stop asynch accept task
   this->get_asynch_pseudo_task().stop ();
 
-  this->delete_notify_manager ();
+  if (this->aiocb_notify_pipe_manager_ != nullptr
+      && this->aiocb_notify_pipe_manager_->stop () == -1)
+    {
+      return -1;
+    }
 
   this->clear_result_queue ();
-
-  return this->delete_result_aiocb_list ();
+  int const result = this->delete_result_aiocb_list ();
+  this->delete_notify_manager ();
+  return result;
 }
 
 void ACE_POSIX_AIOCB_Proactor::set_notify_handle (ACE_HANDLE h)
@@ -1504,7 +1526,7 @@ ACE_POSIX_AIOCB_Proactor::cancel_aiocb (ACE_POSIX_Asynch_Result * result)
 {
   // This method is called from cancel_aio
   // to cancel a previously submitted AIO request
-  int rc = ::aio_cancel (0, result);
+  int rc = ::aio_cancel (result->aio_fildes, result);
 
   // Check the return value and return 0/1/2 appropriately.
   if (rc == AIO_CANCELED)

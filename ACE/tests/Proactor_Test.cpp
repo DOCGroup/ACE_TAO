@@ -27,6 +27,9 @@
 #include "ace/Get_Opt.h"
 
 #include "ace/Proactor.h"
+#include <chrono>
+#include <future>
+#include <utility>
 #include "ace/Asynch_Pseudo_Task.h"
 #include "ace/Asynch_Acceptor.h"
 #include "ace/Asynch_Connector.h"
@@ -1862,9 +1865,32 @@ test_pending_connect_cancellation ()
                   ACE_TEST_ASSERT (reactor->find_handler (handle) == nullptr);
                 }
             }
+          if (cancel_during_post != nullptr)
+            {
+              ACE_Asynch_Connect * const operation = cancel_during_post;
+              cancel_during_post = nullptr;
+              std::promise<void> started;
+              std::future<void> entering_cancel = started.get_future ();
+              second_cancel = std::async (std::launch::async, [operation, started = std::move (started)] () mutable {
+                started.set_value ();
+                return operation->cancel ();
+              });
+              entering_cancel.get ();
+              ACE_TEST_ASSERT (second_cancel.wait_for (std::chrono::milliseconds (100))
+                               == std::future_status::timeout);
+            }
         }
       return Backend::post_completion (result);
     }
+    int close () override
+    {
+      int const result = Backend::close ();
+      ACE_TEST_ASSERT (result == 0);
+      return result;
+    }
+
+    std::future<int> second_cancel;
+    ACE_Asynch_Connect *cancel_during_post {};
     ACE_Reactor *reactor {};
     ACE_HANDLE sockets[3] {ACE_INVALID_HANDLE, ACE_INVALID_HANDLE, ACE_INVALID_HANDLE};
   } implementation;
@@ -1927,7 +1953,19 @@ test_pending_connect_cancellation ()
           if (i == 1)
             {
               int const expected = handler.expected_error[0] || handler.expected_error[1] ? 0 : 1;
+              if (expected == 0)
+                {
+                  implementation.cancel_during_post = &operation;
+                }
               ACE_TEST_ASSERT (operation.cancel () == expected);
+              if (implementation.second_cancel.valid ())
+                {
+                  // The first batch is complete. Let the other caller
+                  // acquire the reactor before submitting the third connect.
+                  ACE_TEST_ASSERT (guard.release () == 0);
+                  ACE_TEST_ASSERT (implementation.second_cancel.get () == 1);
+                  ACE_TEST_ASSERT (guard.acquire () != -1);
+                }
               ACE_TEST_ASSERT (operation.cancel () == 1);
               ACE_TEST_ASSERT (reactor.find_handler (handler.sockets[0]) == nullptr);
               ACE_TEST_ASSERT (reactor.find_handler (handler.sockets[1]) == nullptr);
