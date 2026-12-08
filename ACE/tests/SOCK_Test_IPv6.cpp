@@ -156,6 +156,7 @@ server (void *arg)
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("(%P|%t) %p\n"),
                       ACE_TEXT ("set_bit_checked")));
+          ACE_TEST_ASSERT (0);
           return ACE_THR_FUNC_RETURN_NULL;
         }
       result = ACE_OS::select (select_width, handle_set, nullptr, nullptr, std::addressof (tv));
@@ -213,6 +214,7 @@ server (void *arg)
                   ACE_ERROR ((LM_ERROR,
                               ACE_TEXT ("(%P|%t) %p\n"),
                               ACE_TEXT ("set_bit_checked")));
+                  ACE_TEST_ASSERT (0);
                   return ACE_THR_FUNC_RETURN_NULL;
                 }
               select_result = ACE_OS::select (stream_select_width, handle_set, nullptr, nullptr, nullptr);

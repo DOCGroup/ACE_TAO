@@ -654,11 +654,16 @@ ACE_QtReactor::QtWaitForMultipleEvents (int width,
 
   // Now actually read the result needed by the <Select_Reactor> using
   // <select>.
-  return ACE_OS::select (width,
-                        orig_wait_set.rd_mask_,
-                        orig_wait_set.wr_mask_,
-                        orig_wait_set.ex_mask_,
-                        &zero);
+  int const result = ACE_OS::select (width,
+                                     orig_wait_set.rd_mask_,
+                                     orig_wait_set.wr_mask_,
+                                     orig_wait_set.ex_mask_,
+                                     &zero);
+  if (result != -1)
+    {
+      wait_set = orig_wait_set;
+    }
+  return result;
 }
 
 // mbrudka: who needs wait_for_multiple_events? It seems it's cargo load now!
