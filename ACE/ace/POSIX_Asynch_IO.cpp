@@ -1410,11 +1410,21 @@ ACE_POSIX_Asynch_Connect::cancel_uncompleted (bool closing)
 {
   ACE_TRACE ("ACE_POSIX_Asynch_Connect::cancel_uncompleted");
 
+  ACE_POSIX_Proactor * const backend = this->posix_proactor ();
+  if (backend == nullptr)
+    {
+      return 1; // No pending connects.
+    }
+
+  // Serialize cancellation through the last completion post. The reactor
+  // token outlives the connect operation and precedes the result-map lock.
+  ACE_Asynch_Pseudo_Task &task = backend->get_asynch_pseudo_task ();
+  ACE_GUARD_RETURN (ACE_Lock, reactor_guard, task.reactor_lock (), -1);
   ACE_POSIX_Asynch_Connect_Result *pending {};
   ACE_POSIX_Proactor *proactor;
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
-    proactor = this->flg_open_ ? this->posix_proactor () : nullptr;
+    proactor = this->flg_open_ ? backend : nullptr;
     if (closing)
       {
         this->flg_open_ = false;
@@ -1439,7 +1449,6 @@ ACE_POSIX_Asynch_Connect::cancel_uncompleted (bool closing)
   // watches before posting anything, then use only the detached results.
   if (proactor != nullptr)
     {
-      ACE_Asynch_Pseudo_Task &task = proactor->get_asynch_pseudo_task ();
       for (ACE_POSIX_Asynch_Connect_Result *result = pending; result != nullptr; result = result->next_cancelled_)
         {
           task.remove_io_handler (result->connect_handle ());
