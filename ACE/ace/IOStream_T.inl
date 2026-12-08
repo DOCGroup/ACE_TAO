@@ -78,10 +78,7 @@ ACE_SOCK_Dgram_SC<STREAM>::recv (char *buf,
           return -1;
         }
 
-      int select_width {};
-#if !defined (ACE_WIN32)
-      select_width = handle + 1;
-#endif /* ! ACE_WIN32 */
+      int const select_width = handle_set.select_width ();
 
       switch (ACE_OS::select (select_width,
                               handle_set.fdset (), // read_fds.

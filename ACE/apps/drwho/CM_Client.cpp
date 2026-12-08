@@ -38,10 +38,7 @@ CM_Client::receive (int timeout)
       return -1;
     }
 
-  int select_width {};
-#if !defined (ACE_WIN32)
-  select_width = socket_handle + 1;
-#endif /* ! ACE_WIN32 */
+  int const select_width = this->read_handles_.select_width ();
 
   if (timeout > 0)
     {

@@ -1143,7 +1143,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::work_pending
   bool const timers_pending =
     this_timeout != nullptr && *this_timeout != mwt;
 
-  int const width = this->handler_rep_.select_width ();
+  int const width = this->wait_set_.select_width ();
 
   ACE_Select_Reactor_Handle_Set fds;
   fds.rd_mask_ = this->wait_set_.rd_mask_;
@@ -1189,7 +1189,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::wait_for_multiple_events
           this_timeout =
             this->timer_queue_->calculate_timeout (max_wait_time,
                                                    &timer_buf);
-          int const width = this->handler_rep_.select_width ();
+          int const width = this->wait_set_.select_width ();
 
           dispatch_set.rd_mask_ = this->wait_set_.rd_mask_;
           dispatch_set.wr_mask_ = this->wait_set_.wr_mask_;
@@ -1625,13 +1625,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::check_handles ()
           return -1;
         }
 
-#  if defined (ACE_WIN32)
-      // This arg is ignored on Windows and causes pointer truncation
-      // warnings on 64-bit compiles.
-      int select_width = 0;
-#  else
-      int select_width = int (h) + 1;
-#  endif /* ACE_WIN32 */
+      int const select_width = rd_mask.select_width ();
 
       if (ACE_OS::select (select_width,
                           rd_mask, 0, 0,

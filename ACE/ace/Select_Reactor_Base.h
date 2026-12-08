@@ -61,6 +61,9 @@ class ACE_Sig_Handler;
 class ACE_Export ACE_Select_Reactor_Handle_Set
 {
 public:
+  /// Width argument for a system @c select call using these handle sets.
+  int select_width () const;
+
   /// Read events (e.g., input pending, accept pending).
   ACE_Handle_Set rd_mask_;
 
@@ -366,11 +369,7 @@ public:
   /// Maximum ACE_HANDLE value, plus 1.
   max_handlep1_type max_handlep1 () const;
 
-  /// Width argument for a system @c select call.
-  int select_width () const;
-
   /// @}
-
   /// Dump the state of an object.
   void dump () const;
 

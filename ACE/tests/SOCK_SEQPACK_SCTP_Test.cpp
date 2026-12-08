@@ -55,9 +55,6 @@ Server (void *arg)
 
   ACE_Time_Value tv (def_timeout);
 
-  // The select width is ignored on Windows.
-  int select_width {};
-
   int result;
 
   //
@@ -84,9 +81,7 @@ Server (void *arg)
       return nullptr;
     }
 
-#if !defined (ACE_WIN32)
-  select_width = acceptor_handle + 1;
-#endif /* ! ACE_WIN32 */
+  int const select_width = handle_set.select_width ();
 
   result = ACE_OS::select(select_width,
                           handle_set,

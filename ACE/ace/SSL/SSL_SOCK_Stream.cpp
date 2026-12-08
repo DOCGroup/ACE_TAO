@@ -135,10 +135,7 @@ ACE_SSL_SOCK_Stream::recvv (iovec *io_vec,
 
   io_vec->iov_base = nullptr;
 
-  int select_width {};
-#if !defined (ACE_WIN32)
-  select_width = handle + 1;
-#endif /* ACE_WIN32 */
+  int const select_width = handle_set.select_width ();
 
   // Check the status of the current socket.
   switch (

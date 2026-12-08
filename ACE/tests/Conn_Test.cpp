@@ -152,10 +152,7 @@ Svc_Handler::recv_data ()
     {
       // Since we're in non-blocking mode we need to use <select> to
       // avoid busy waiting.
-      int select_width {};
-#if !defined (ACE_WIN32)
-      select_width = handle + 1;
-#endif /* ! ACE_WIN32 */
+      int const select_width = handle_set.select_width ();
       int result;
       do
         {

@@ -116,7 +116,7 @@ server (void *arg)
                   ACE_TEXT ("set_bit_checked")));
       return nullptr;
     }
-  if (ACE::select (h.max_set () + 1, h, &delay) == -1)
+  if (ACE::select (h.select_width (), h, &delay) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%P|%t) server %p\n"),
                          ACE_TEXT ("select")),

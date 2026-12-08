@@ -126,6 +126,9 @@ public:
   /// Returns the number of the large bit.
   ACE_HANDLE max_set () const;
 
+  /// Width argument for a system @c select call using this handle set.
+  int select_width () const;
+
   /**
    * Rescan the underlying @c fd_set up to handle @a max to find the new
    * @c max_handle (highest bit set) and @c size (how many bits set) values.

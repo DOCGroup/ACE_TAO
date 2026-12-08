@@ -68,11 +68,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
       starting_time_of_day = ACE_OS::gettimeofday ();
 
       // Wait for timeout
-#if defined (ACE_WIN32)
-      int const width = 0;
-#else
-      int const width = read_handle + 1;
-#endif
+      int const width = dummy_handle_set.select_width ();
       result = ACE_OS::select (width, dummy_handle_set, nullptr, nullptr, std::addressof (timeout));
       ACE_ASSERT (result == 0);
 

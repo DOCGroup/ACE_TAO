@@ -146,10 +146,7 @@ server (void *arg)
       ACE_TEST_ASSERT (0);
       return ACE_THR_FUNC_RETURN_NULL;
     }
-  int select_width {};
-#  if !defined (ACE_WIN32)
-  select_width = acceptor_handle + 1;
-#  endif /* ! ACE_WIN32 */
+  int const select_width = handle_set.select_width ();
   int result;
   do
     {
@@ -206,10 +203,7 @@ server (void *arg)
       // Read data from client (terminate on error).
       for (ssize_t r_bytes; ;)
         {
-          int stream_select_width {};
-#  if !defined (ACE_WIN32)
-          stream_select_width = stream_handle + 1;
-#  endif /* ! ACE_WIN32 */
+          int const stream_select_width = handle_set.select_width ();
           int select_result;
           do
             {
