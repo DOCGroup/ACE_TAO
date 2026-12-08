@@ -303,6 +303,30 @@ test_partial_sync ()
       ACE_TEST_ASSERT (handle_set.num_set () == 2 && handle_set.is_set (word_bits));
     }
 
+  // Every bit of a native bitmap word is counted, including the upper
+  // half of a 64-bit word.
+  int const word_handles[] = {word_bits / 2 - 1, word_bits / 2, word_bits / 2 + 8, word_bits - 1};
+  for (int value : word_handles)
+    {
+      if (value < ACE_Handle_Set::MAXSIZE)
+        {
+          ACE_Handle_Set handle_set;
+          ACE_TEST_ASSERT (handle_set.set_bit_checked (value) == 0);
+          handle_set.sync (handle_set.select_width ());
+          check_consistent (handle_set);
+          ACE_TEST_ASSERT (handle_set.num_set () == 1 && handle_set.is_set (value));
+          ACE_TEST_ASSERT (handle_set.select_width () == value + 1);
+        }
+    }
+  ACE_Handle_Set full_word;
+  for (int value {}; value < word_bits && value < ACE_Handle_Set::MAXSIZE; ++value)
+    {
+      ACE_TEST_ASSERT (full_word.set_bit_checked (value) == 0);
+    }
+  full_word.sync (0);
+  check_consistent (full_word);
+  ACE_TEST_ASSERT (full_word.num_set () == (std::min) (word_bits, static_cast<int> (ACE_Handle_Set::MAXSIZE)));
+
   // Whatever the width, the result is consistent and every handle below
   // the width survives.
   ACE_HANDLE spread[4] {};
@@ -421,12 +445,19 @@ test_checked_operations ()
 #endif /* ACE_HANDLE_SET_USES_FD_ARRAY */
 }
 
+#if !defined (ACE_LACKS_SELECT)
 static void
 test_select_timeout ()
 {
   ACE_SOCK_Dgram socket;
   ACE_INET_Addr const address (u_short {}, static_cast<ACE_UINT32> (INADDR_LOOPBACK));
-  ACE_TEST_ASSERT (socket.open (address) == 0);
+  if (socket.open (address) != 0)
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("No loopback UDP socket (%p), skipping the select timeout test\n"),
+                  ACE_TEXT ("open")));
+      return;
+    }
   ACE_HANDLE const handle = socket.get_handle ();
   ACE_Handle_Set original;
   ACE_TEST_ASSERT (original.set_bit_checked (handle) == 0);
@@ -448,6 +479,7 @@ test_select_timeout ()
   ACE_TEST_ASSERT (except_set.num_set () == 0 && except_set.select_width () == 0);
   ACE_TEST_ASSERT (socket.close () == 0);
 }
+#endif /* !ACE_LACKS_SELECT */
 
 static void
 test_duplicates (size_t count)
@@ -503,10 +535,9 @@ test_duplicates (size_t count)
 }
 
 // This is the vector of handles to test.  These numbers are chosen to
-// test for boundaries conditions.  Note that if
-// <ACE_DEFAULT_SELECT_REACTOR_SIZE> is less than any of these
-// <HANDLE> values, the logic in <test_boundaries> will simply ignore
-// these values.
+// test for boundaries conditions.  Values at or above
+// <ACE_Handle_Set::MAXSIZE> (the native fd_set capacity) are ignored by
+// <test_boundaries>.
 #if defined (ACE_WIN64)
   // The casts below are legit...
 #  pragma warning(push)
@@ -526,8 +557,8 @@ static ACE_HANDLE handle_vector[] =
   (ACE_HANDLE) 129,
   (ACE_HANDLE) 254,
   (ACE_HANDLE) 255,
-  (ACE_HANDLE) (ACE_DEFAULT_SELECT_REACTOR_SIZE - 1),
-  (ACE_HANDLE) ACE_DEFAULT_SELECT_REACTOR_SIZE,
+  (ACE_HANDLE) (ACE_Handle_Set::MAXSIZE - 1),
+  (ACE_HANDLE) ACE_Handle_Set::MAXSIZE,
   ACE_INVALID_HANDLE
 };
 #if defined (ACE_WIN64)
@@ -553,8 +584,8 @@ test_boundaries ()
     }
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("ACE_DEFAULT_SELECT_REACTOR_SIZE %d\n"),
-              ACE_DEFAULT_SELECT_REACTOR_SIZE));
+              ACE_TEXT ("ACE_Handle_Set::MAXSIZE %d\n"),
+              ACE_Handle_Set::MAXSIZE));
 
   // Insert the vector of <ACE_HANDLE>s into the set.
 
@@ -567,11 +598,17 @@ test_boundaries ()
        handle_vector[i] != ACE_INVALID_HANDLE;
        ++i)
     {
-      if (handle_vector[i] < (ACE_HANDLE) ACE_DEFAULT_SELECT_REACTOR_SIZE)
+      if (handle_vector[i] < (ACE_HANDLE) ACE_Handle_Set::MAXSIZE)
         {
-          handle_set.set_bit (handle_vector[i]);
+          ACE_TEST_ASSERT (handle_set.set_bit_checked (handle_vector[i]) == 0);
           set.insert (handle_vector[i]);
         }
+#if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+      else
+        {
+          ACE_TEST_ASSERT (handle_set.set_bit_checked (handle_vector[i]) == -1);
+        }
+#endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
     }
 #if defined (ACE_WIN64)
 #  pragma warning(pop)
@@ -653,7 +690,9 @@ run_main (int argc, ACE_TCHAR *argv[])
   test_partial_sync ();
 #endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
   test_checked_operations ();
+#if !defined (ACE_LACKS_SELECT)
   test_select_timeout ();
+#endif /* !ACE_LACKS_SELECT */
 
   int const count = argc > 1
     ? ACE_OS::atoi (argv[1])

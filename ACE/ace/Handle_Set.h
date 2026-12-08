@@ -195,10 +195,8 @@ private:
 #if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
   static constexpr int NUM_WORDS = howmany (MAXSIZE, NFDBITS);
 #endif /* ACE_HANDLE_SET_USES_FD_ARRAY */
-  static constexpr int NBITS = 256;
 
-  /// Counts the number of bits enabled in N.  Uses a table lookup to
-  /// speed up the count.
+  /// Counts the number of bits enabled in N.
   static int count_bits (u_long n);
 
 #if defined (ACE_HAS_BIG_FD_SET)
@@ -209,10 +207,6 @@ private:
   /// Resets the @c max_handle_ after a clear of the original
   /// @c max_handle_.
   void set_max (ACE_HANDLE max);
-
-  /// Table that maps bytes to counts of the enabled bits in each value
-  /// from 0 to 255.
-  static char const nbits_[NBITS];
 };
 
 /**

@@ -8,6 +8,8 @@
 #endif /* __ACE_INLINE__ */
 
 #include <algorithm>
+#include <bitset>
+#include <limits>
 #include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -73,37 +75,6 @@ ACE_Handle_Set::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-// Table that maps bytes to counts of the enabled bits in each value
-// from 0 to 255,
-//
-// nbits_[0] == 0
-//
-// because there are no bits enabled for the value 0.
-//
-// nbits_[5] == 2
-//
-// because there are 2 bits enabled in the value 5, i.e., it's
-// 101 in binary.
-
-char const ACE_Handle_Set::nbits_[256] =
-{
-  0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4,
-  1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5,
-  1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5,
-  2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6,
-  1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5,
-  2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6,
-  2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6,
-  3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 5, 6, 5, 6, 6, 7,
-  1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5,
-  2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6,
-  2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6,
-  3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 5, 6, 5, 6, 6, 7,
-  2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6,
-  3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 5, 6, 5, 6, 6, 7,
-  3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 5, 6, 5, 6, 6, 7,
-  4, 5, 5, 6, 5, 6, 6, 7, 5, 6, 6, 7, 6, 7, 7, 8};
-
 ACE_Handle_Set::ACE_Handle_Set (fd_set const &fd_mask)
   : mask_ (fd_mask)
 {
@@ -119,27 +90,9 @@ ACE_Handle_Set::ACE_Handle_Set (fd_set const &fd_mask)
 int
 ACE_Handle_Set::count_bits (u_long n)
 {
- ACE_TRACE ("ACE_Handle_Set::count_bits");
-#if defined (ACE_HAS_HANDLE_SET_OPTIMIZED_FOR_SELECT)
-  int rval {};
-
-  // Count the number of enabled bits in <n>.  This algorithm is very
-  // fast, i.e., O(enabled bits in n).
-
-  for (u_long m = n;
-       m != 0;
-       m &= m - 1)
-    {
-      ++rval;
-    }
-
-  return rval;
-#else
-   return (ACE_Handle_Set::nbits_[n & 0xff]
-          + ACE_Handle_Set::nbits_[(n >> 8) & 0xff]
-          + ACE_Handle_Set::nbits_[(n >> 16) & 0xff]
-          + ACE_Handle_Set::nbits_[(n >> 24) & 0xff]);
-#endif /* ACE_HAS_HANDLE_SET_OPTIMIZED_FOR_SELECT */
+  ACE_TRACE ("ACE_Handle_Set::count_bits");
+  // Counts every bit of the word, whatever the width of u_long.
+  return static_cast<int> (std::bitset<std::numeric_limits<u_long>::digits> (n).count ());
 }
 
 #if defined (ACE_HAS_BIG_FD_SET)
