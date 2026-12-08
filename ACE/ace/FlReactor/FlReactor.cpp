@@ -43,6 +43,7 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
 {
   ACE_TRACE ("ACE_FlReactor::wait_for_multiple_events");
   int nfound;
+  int width {};
 
   do
     {
@@ -79,7 +80,8 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
 
       // Now actually read the result needed by the <Select_Reactor>
       // using <select>.
-      nfound = ACE_OS::select (handle_set.select_width (),
+      width = handle_set.select_width ();
+      nfound = ACE_OS::select (width,
                                handle_set.rd_mask_,
                                handle_set.wr_mask_,
                                handle_set.ex_mask_,
@@ -89,9 +91,9 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
   if (nfound > 0)
     {
 #if !defined (ACE_WIN32)
-      handle_set.rd_mask_.sync (this->handler_rep_.max_handlep1 ());
-      handle_set.wr_mask_.sync (this->handler_rep_.max_handlep1 ());
-      handle_set.ex_mask_.sync (this->handler_rep_.max_handlep1 ());
+      handle_set.rd_mask_.sync (width);
+      handle_set.wr_mask_.sync (width);
+      handle_set.ex_mask_.sync (width);
 #endif /* ACE_WIN32 */
     }
   return nfound; // Timed out or input available

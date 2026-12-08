@@ -25,6 +25,9 @@ test_checked_operations ()
 {
   ACE_Handle_Set handle_set;
   ACE_TEST_ASSERT (handle_set.select_width () == 0);
+  handle_set.sync (0);
+  ACE_TEST_ASSERT (handle_set.num_set () == 0);
+  ACE_TEST_ASSERT (handle_set.select_width () == 0);
 
   ACE_TEST_ASSERT (handle_set.set_bit_checked (ACE_INVALID_HANDLE) == -1);
   ACE_TEST_ASSERT (ACE_OS::last_error () == EBADF);

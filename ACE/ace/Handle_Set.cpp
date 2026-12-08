@@ -211,6 +211,12 @@ ACE_Handle_Set::sync (ACE_HANDLE max)
   fd_mask * const maskp = reinterpret_cast<fd_mask *> (this->mask_.fds_bits);
   this->size_ = 0;
 
+  if (max <= 0)
+    {
+      this->max_handle_ = ACE_INVALID_HANDLE;
+      return;
+    }
+
   for (int i = ACE_DIV_BY_WORDSIZE (max - 1);
        i >= 0;
        --i)

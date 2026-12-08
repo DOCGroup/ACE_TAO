@@ -1,5 +1,6 @@
 // -*- C++ -*-
 #include "ace/Reactor.h"
+#include <algorithm>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -26,18 +27,9 @@ ACE_Select_Reactor_Handler_Repository::max_handlep1 () const
 ACE_INLINE int
 ACE_Select_Reactor_Handle_Set::select_width () const
 {
-  int width = this->rd_mask_.select_width ();
-  int const write_width = this->wr_mask_.select_width ();
-  if (width < write_width)
-    {
-      width = write_width;
-    }
-  int const exception_width = this->ex_mask_.select_width ();
-  if (width < exception_width)
-    {
-      width = exception_width;
-    }
-  return width;
+  return (std::max) ({this->rd_mask_.select_width (),
+                      this->wr_mask_.select_width (),
+                      this->ex_mask_.select_width ()});
 }
 
 ACE_INLINE int
