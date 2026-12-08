@@ -23,6 +23,16 @@ ACE_Select_Reactor_Handler_Repository::max_handlep1 () const
 }
 
 ACE_INLINE int
+ACE_Select_Reactor_Handler_Repository::select_width () const
+{
+#if defined (ACE_WIN32)
+  return 0;
+#else
+  return this->max_handlep1 ();
+#endif /* ACE_WIN32 */
+}
+
+ACE_INLINE int
 ACE_Select_Reactor_Handler_Repository::unbind (ACE_HANDLE handle,
                                                ACE_Reactor_Mask mask)
 {

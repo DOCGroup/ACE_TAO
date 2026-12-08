@@ -99,6 +99,7 @@ ACE_SOCK_Dgram_SC<STREAM>::recv (char *buf,
         {
         case 0:
           errno = ETIME;
+          [[fallthrough]];
         case -1:
           return -1;
         default:

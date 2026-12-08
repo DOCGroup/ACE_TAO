@@ -5,7 +5,6 @@
 #include "ace/Thread_Manager.h"
 #include "ace/Handle_Set.h"
 #include "ace/CDR_Stream.h"
-#include "ace/Truncate.h"
 
 #include <memory>
 #include <new>

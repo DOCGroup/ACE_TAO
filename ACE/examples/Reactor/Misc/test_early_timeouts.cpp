@@ -14,7 +14,6 @@
 #include "ace/Time_Value.h"
 #include "ace/OS_NS_sys_time.h"
 #include "ace/OS_NS_sys_select.h"
-#include "ace/Truncate.h"
 
 #include <memory>
 
@@ -67,6 +66,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   for (int i = 1; i <= iterations; ++i)
     {
       // select modifies the descriptor set, so restore it each time.
+      dummy_handle_set.reset ();
       dummy_handle_set.set_bit (read_handle);
 
       // Note the time before select
