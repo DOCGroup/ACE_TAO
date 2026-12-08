@@ -28,6 +28,12 @@ test_checked_operations ()
   handle_set.sync (0);
   ACE_TEST_ASSERT (handle_set.num_set () == 0);
   ACE_TEST_ASSERT (handle_set.select_width () == 0);
+#if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  ACE_TEST_ASSERT (handle_set.set_bit_checked (0) == 0);
+  handle_set.sync (0);
+  ACE_TEST_ASSERT (handle_set.num_set () == 0);
+  ACE_TEST_ASSERT (!handle_set.is_set (0));
+#endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
 
   ACE_TEST_ASSERT (handle_set.set_bit_checked (ACE_INVALID_HANDLE) == -1);
   ACE_TEST_ASSERT (ACE_OS::last_error () == EBADF);

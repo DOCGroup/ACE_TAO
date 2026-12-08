@@ -213,7 +213,7 @@ ACE_Handle_Set::sync (ACE_HANDLE max)
 
   if (max <= 0)
     {
-      this->max_handle_ = ACE_INVALID_HANDLE;
+      this->reset ();
       return;
     }
 

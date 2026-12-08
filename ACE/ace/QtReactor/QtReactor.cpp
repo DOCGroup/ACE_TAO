@@ -158,7 +158,10 @@ ACE_QtReactor::read_event (ACE_QT_HANDLE_TYPE p_handle)
   // The core of read event handling
   ACE_Select_Reactor_Handle_Set dispatch_set;
 
-  (void) dispatch_set.rd_mask_.set_bit_checked (handle);
+  if (dispatch_set.rd_mask_.set_bit_checked (handle) == -1)
+    {
+      return;
+    }
   this->dispatch (1, dispatch_set);
 
 #ifdef ACE_QTREACTOR_CLEAR_PENDING_EVENTS
@@ -633,8 +636,8 @@ ACE_QtReactor::QtWaitForMultipleEvents (int width,
   this->qapp_->processOneEvent ();
 #endif
 
-  // Reset the width, in case it changed during the upcalls.
-  width = this->wait_set_.select_width ();
+  // Use the width of the snapshot passed to select().
+  width = orig_wait_set.select_width ();
 
   // Now actually read the result needed by the <Select_Reactor> using
   // <select>.
