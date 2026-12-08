@@ -1295,11 +1295,12 @@ public:
   ACE_Proactor* proactor () const;
 
 private:
-  int connect_i (ACE_WIN32_Asynch_Connect_Result *result,
-                 const ACE_Addr &remote_sap,
-                 const ACE_Addr &local_sap,
-                 int reuse_addr);
+  virtual int connect_i (ACE_WIN32_Asynch_Connect_Result *result,
+                         const ACE_Addr &remote_sap,
+                         const ACE_Addr &local_sap,
+                         int reuse_addr);
 
+  /// Return 0 for a registered watch, 1 for a map error to post, or -1 on failure.
   int register_connect (ACE_WIN32_Asynch_Connect_Result *result,
                         ACE_WIN32_Proactor *proactor);
 

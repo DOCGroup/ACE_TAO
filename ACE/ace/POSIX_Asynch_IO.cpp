@@ -1245,18 +1245,17 @@ ACE_POSIX_Asynch_Connect::connect (ACE_HANDLE connect_handle,
                     -1);
   }
 
-  int rc = connect_i (result,
-                      remote_sap,
-                      local_sap,
-                      reuse_addr);
+  int const rc = connect_i (result, remote_sap, local_sap, reuse_addr);
 
-  if (rc == 0 && this->register_connect (result, proactor) == 0)
-    {
-      return 0;
-    }
-
+  bool registration_failed {};
   if (rc == 0)
     {
+      int const registration = this->register_connect (result, proactor);
+      if (registration == 0)
+        {
+          return 0;
+        }
+      registration_failed = registration < 0;
       result->set_error (EFAULT);
     }
   {
@@ -1267,7 +1266,7 @@ ACE_POSIX_Asynch_Connect::connect (ACE_HANDLE connect_handle,
       }
   }
   int const posted = post_result (result, proactor);
-  return rc == 0 ? -1 : posted;
+  return registration_failed ? -1 : posted;
 }
 
 int
@@ -1280,9 +1279,13 @@ ACE_POSIX_Asynch_Connect::register_connect (ACE_POSIX_Asynch_Connect_Result *res
   ACE_GUARD_RETURN (ACE_Lock, reactor_guard, task.reactor_lock (), -1);
   ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, map_guard, this->lock_, -1));
   ACE_HANDLE const handle = result->connect_handle ();
-  if (!this->flg_open_ || this->result_map_.bind (handle, result) != 0)
+  if (!this->flg_open_)
     {
       return -1;
+    }
+  if (this->result_map_.bind (handle, result) != 0)
+    {
+      return 1; // Report the insertion error through the completion.
     }
   if (task.register_io_handler (handle, this, ACE_Event_Handler::CONNECT_MASK, 0) == -1)
     {

@@ -29,6 +29,7 @@
 #include "ace/Proactor.h"
 #include <chrono>
 #include <future>
+#include <thread>
 #include <utility>
 #include "ace/Asynch_Pseudo_Task.h"
 #include "ace/Asynch_Acceptor.h"
@@ -1845,15 +1846,41 @@ test_pending_connect_cancellation (ACE_Asynch_Connect &survivor)
 #if defined (ACE_WIN32)
   using Backend = ACE_WIN32_Proactor;
   using Result = ACE_WIN32_Asynch_Result;
+  using Connect = ACE_WIN32_Asynch_Connect;
+  using Connect_Result = ACE_WIN32_Asynch_Connect_Result;
   constexpr u_long cancelled = ERROR_OPERATION_ABORTED;
 #else
   using Backend = ACE_POSIX_AIOCB_Proactor;
   using Result = ACE_POSIX_Asynch_Result;
+  using Connect = ACE_POSIX_Asynch_Connect;
+  using Connect_Result = ACE_POSIX_Asynch_Connect_Result;
   constexpr u_long cancelled = ECANCELED;
 #endif
+  // Control only the OS connect outcome. The backend still registers the
+  // watch, owns the result and posts the real completion.
+  struct Pending_Connect : Connect
+  {
+    using Connect::Connect;
+
+    int connect_i (Connect_Result *, ACE_Addr const &, ACE_Addr const &, int) override
+    {
+      return 0; // Connect in progress.
+    }
+  };
+
   struct Checking_Proactor : Backend
   {
     using Backend::get_asynch_pseudo_task;
+
+    bool force_pending {true};
+    ACE_Asynch_Connect_Impl *create_asynch_connect () override
+    {
+      if (force_pending)
+        {
+          return new Pending_Connect (this);
+        }
+      return Backend::create_asynch_connect ();
+    }
 
     int post_completion (Result *result) override
     {
@@ -1871,15 +1898,28 @@ test_pending_connect_cancellation (ACE_Asynch_Connect &survivor)
             {
               ACE_Asynch_Connect * const operation = cancel_during_post;
               cancel_during_post = nullptr;
-              std::promise<void> started;
-              std::future<void> entering_cancel = started.get_future ();
-              second_cancel = std::async (std::launch::async, [operation, started = std::move (started)] () mutable {
-                started.set_value ();
-                return operation->cancel ();
-              });
-              entering_cancel.get ();
-              ACE_TEST_ASSERT (second_cancel.wait_for (std::chrono::milliseconds (100))
-                               == std::future_status::timeout);
+              second_cancel = std::async (std::launch::async, [operation] { return operation->cancel (); });
+#if defined (ACE_MT_SAFE) && ACE_MT_SAFE != 0
+              // Only the pseudo-task worker and the second cancel can queue
+              // behind our token. Observe both queued before allowing the post.
+              struct Token_Probe : ACE_Select_Reactor
+              {
+                static int waiters (ACE_Select_Reactor &impl)
+                {
+                  return (impl.*(&Token_Probe::token_)).waiters ();
+                }
+              };
+              ACE_Select_Reactor &impl = *static_cast<ACE_Select_Reactor *> (reactor->implementation ());
+              ACE_TEST_ASSERT (reactor->notify () == 0);
+              std::chrono::steady_clock::time_point const deadline =
+                std::chrono::steady_clock::now () + std::chrono::seconds (5);
+              while (Token_Probe::waiters (impl) < 2)
+                {
+                  ACE_TEST_ASSERT (second_cancel.wait_for (std::chrono::seconds (0)) != std::future_status::ready);
+                  ACE_TEST_ASSERT (std::chrono::steady_clock::now () < deadline);
+                  std::this_thread::yield ();
+                }
+#endif
             }
         }
       return Backend::post_completion (result);
@@ -1906,6 +1946,14 @@ test_pending_connect_cancellation (ACE_Asynch_Connect &survivor)
   {
     void handle_connect (ACE_Asynch_Connect::Result const &result) override
     {
+      if (result.act () == this)
+        {
+          ACE_TEST_ASSERT (!duplicate_received);
+          ACE_TEST_ASSERT (result.connect_handle () == sockets[1]);
+          ACE_TEST_ASSERT (result.error () == EFAULT);
+          duplicate_received = true;
+          return;
+        }
       for (size_t i = 0; i < 5; ++i)
         {
           if (result.connect_handle () == sockets[i])
@@ -1921,6 +1969,7 @@ test_pending_connect_cancellation (ACE_Asynch_Connect &survivor)
       ACE_TEST_ASSERT (false);
     }
     ACE_HANDLE sockets[5] {};
+    bool duplicate_received {};
     bool received[5] {};
     u_long expected_error[5] {};
     size_t count {};
@@ -1947,36 +1996,28 @@ test_pending_connect_cancellation (ACE_Asynch_Connect &survivor)
           handler.sockets[i] = socket;
           implementation.sockets[i] = socket;
           ACE_TEST_ASSERT (operation.connect (socket, address, ACE_Addr::sap_any, 0) == 0);
-          // A synchronous loopback connect has already posted success.
-          if (reactor.handler (socket, ACE_Event_Handler::WRITE_MASK) == 0)
+          ACE_TEST_ASSERT (reactor.handler (socket, ACE_Event_Handler::WRITE_MASK) == 0);
+          handler.expected_error[i] = cancelled;
+          if (i < 2)
             {
-              handler.expected_error[i] = cancelled;
-              if (i < 2)
-                {
-                  // Keep these connects pending when the test releases the token.
-                  ACE_TEST_ASSERT (task.suspend_io_handler (socket) == 0);
-                }
+              ACE_TEST_ASSERT (task.suspend_io_handler (socket) == 0);
             }
           if (i == 1)
             {
-              int const expected = handler.expected_error[0] || handler.expected_error[1] ? 0 : 1;
-              if (expected == 0)
-                {
-                  implementation.cancel_during_post = &operation;
-                }
+              // Submitting the same handle twice fails insertion into the map.
+              // Its EFAULT completion must leave the original request pending.
+              ACE_TEST_ASSERT (operation.connect (socket, address, ACE_Addr::sap_any, 0, &handler) == 0);
+              implementation.cancel_during_post = &operation;
               ACE_TEST_ASSERT (guard.release () == 0);
-              ACE_TEST_ASSERT (operation.cancel () == expected);
-              if (implementation.second_cancel.valid ())
-                {
-                  ACE_TEST_ASSERT (implementation.second_cancel.get () == 1);
-                }
+              ACE_TEST_ASSERT (operation.cancel () == 0);
+              ACE_TEST_ASSERT (implementation.second_cancel.get () == 1);
               ACE_TEST_ASSERT (guard.acquire () != -1);
               ACE_TEST_ASSERT (operation.cancel () == 1);
               ACE_TEST_ASSERT (reactor.find_handler (handler.sockets[0]) == nullptr);
               ACE_TEST_ASSERT (reactor.find_handler (handler.sockets[1]) == nullptr);
             }
         }
-      // Destruction calls the backend's close() and cancels the third request if pending.
+      // Destruction calls the backend's close() and cancels the third pending request.
     }
     ACE_TEST_ASSERT (reactor.find_handler (handler.sockets[2]) == nullptr);
 
@@ -1989,8 +2030,8 @@ test_pending_connect_cancellation (ACE_Asynch_Connect &survivor)
     handler.sockets[3] = socket;
     ACE_TEST_ASSERT (task.register_io_handler (socket, &probe, ACE_Event_Handler::READ_MASK, 0) == 0);
     int const status = operation.connect (socket, address, ACE_Addr::sap_any, 0);
-    ACE_TEST_ASSERT (status == -1 || status == 0);
-    handler.expected_error[3] = status == -1 ? EFAULT : 0;
+    ACE_TEST_ASSERT (status == -1);
+    handler.expected_error[3] = EFAULT;
     ACE_TEST_ASSERT (operation.cancel () == 1);
     ACE_TEST_ASSERT (reactor.find_handler (socket) == &probe);
     ACE_TEST_ASSERT (task.remove_io_handler (socket) == 0);
@@ -1998,11 +2039,12 @@ test_pending_connect_cancellation (ACE_Asynch_Connect &survivor)
 
   ACE_Time_Value timeout (5);
   // This operation outlives the backend after its last completion is dispatched.
+  implementation.force_pending = false;
   ACE_TEST_ASSERT (survivor.open (handler, ACE_INVALID_HANDLE, nullptr, &proactor) == 0);
   handler.sockets[4] = ACE_OS::socket (AF_INET, SOCK_STREAM, 0);
   ACE_TEST_ASSERT (handler.sockets[4] != ACE_INVALID_HANDLE);
   ACE_TEST_ASSERT (survivor.connect (handler.sockets[4], address, ACE_Addr::sap_any, 0) == 0);
-  while (handler.count < 5)
+  while (handler.count < 5 || !handler.duplicate_received)
     {
       ACE_TEST_ASSERT (proactor.handle_events (timeout) > 0);
     }
