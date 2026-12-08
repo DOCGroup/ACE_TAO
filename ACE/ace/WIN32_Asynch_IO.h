@@ -1298,7 +1298,8 @@ private:
                  const ACE_Addr &local_sap,
                  int reuse_addr);
 
-  int register_connect (ACE_WIN32_Asynch_Connect_Result *result);
+  int register_connect (ACE_WIN32_Asynch_Connect_Result *result,
+                        ACE_WIN32_Proactor *proactor);
 
   static int post_result (ACE_WIN32_Asynch_Connect_Result *result, ACE_WIN32_Proactor *proactor);
 

@@ -1190,6 +1190,7 @@ ACE_POSIX_Asynch_Connect::open (const ACE_Handler::Proxy_Ptr &handler_proxy,
                                 ACE_Proactor *proactor)
 {
   ACE_TRACE ("ACE_POSIX_Asynch_Connect::open");
+  ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
 
   if (this->flg_open_)
     return -1;
@@ -1220,45 +1221,59 @@ ACE_POSIX_Asynch_Connect::connect (ACE_HANDLE connect_handle,
 {
   ACE_TRACE ("ACE_POSIX_Asynch_Connect::connect");
 
-  if (this->flg_open_ == 0)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT("%N:%l:ACE_POSIX_Asynch_Connect::connect")
-                       ACE_TEXT("connector was not opened before\n")),
-                      -1);
+  ACE_POSIX_Proactor *proactor;
+  ACE_POSIX_Asynch_Connect_Result *result {};
+  {
+    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+    if (!this->flg_open_)
+      {
+        ACELIB_ERROR_RETURN ((LM_ERROR,
+                              ACE_TEXT ("%N:%l:ACE_POSIX_Asynch_Connect::connect: ")
+                              ACE_TEXT ("connector was not opened before\n")),
+                             -1);
+      }
 
-  // Common code for both WIN and POSIX.
-  // Create future Asynch_Connect_Result
-  ACE_POSIX_Asynch_Connect_Result *result = nullptr;
-  ACE_NEW_RETURN (result,
-                  ACE_POSIX_Asynch_Connect_Result (this->handler_proxy_,
-                                                   connect_handle,
-                                                   act,
-                                                   this->posix_proactor ()->get_handle (),
-                                                   priority,
-                                                   signal_number),
-                  -1);
+    proactor = this->posix_proactor ();
+    ACE_NEW_RETURN (result,
+                    ACE_POSIX_Asynch_Connect_Result (this->handler_proxy_,
+                                                     connect_handle,
+                                                     act,
+                                                     proactor->get_handle (),
+                                                     priority,
+                                                     signal_number),
+                    -1);
+  }
 
   int rc = connect_i (result,
                       remote_sap,
                       local_sap,
                       reuse_addr);
 
-  if (rc != 0)
-    return post_result (result, this->flg_open_ ? this->posix_proactor () : nullptr);
+  if (rc == 0 && this->register_connect (result, proactor) == 0)
+    {
+      return 0;
+    }
 
-  if (this->register_connect (result) == -1)
+  if (rc == 0)
     {
       result->set_error (EFAULT);
-      post_result (result, this->flg_open_ ? this->posix_proactor () : nullptr);
-      return -1;
     }
-  return 0;
+  {
+    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, post_result (result, nullptr)));
+    if (!this->flg_open_)
+      {
+        proactor = nullptr;
+      }
+  }
+  int const posted = post_result (result, proactor);
+  return rc == 0 ? -1 : posted;
 }
 
 int
-ACE_POSIX_Asynch_Connect::register_connect (ACE_POSIX_Asynch_Connect_Result *result)
+ACE_POSIX_Asynch_Connect::register_connect (ACE_POSIX_Asynch_Connect_Result *result,
+                                          ACE_POSIX_Proactor *proactor)
 {
-  ACE_Asynch_Pseudo_Task &task = this->posix_proactor ()->get_asynch_pseudo_task ();
+  ACE_Asynch_Pseudo_Task &task = proactor->get_asynch_pseudo_task ();
   // Reactor upcalls take the reactor token before the result-map lock.
   // Keep the map entry private until its watch is registered.
   ACE_GUARD_RETURN (ACE_Lock, reactor_guard, task.reactor_lock (), -1);
@@ -1483,12 +1498,17 @@ ACE_POSIX_Asynch_Connect::handle_output (ACE_HANDLE fd)
 {
   ACE_TRACE ("ACE_POSIX_Asynch_Connect::handle_output");
 
-  ACE_POSIX_Asynch_Connect_Result* result = nullptr;
-
+  ACE_POSIX_Asynch_Connect_Result *result {};
+  ACE_POSIX_Proactor *backend;
+  ACE_POSIX_Proactor *proactor;
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
-    if (this->result_map_.unbind (fd, result) != 0) // not found
-      return -1;
+    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+    backend = this->posix_proactor ();
+    proactor = this->flg_open_ ? backend : nullptr;
+    if (this->result_map_.unbind (fd, result) != 0)
+      {
+        return -1;
+      }
   }
 
   int sockerror  = 0 ;
@@ -1508,8 +1528,8 @@ ACE_POSIX_Asynch_Connect::handle_output (ACE_HANDLE fd)
   // the application's completion handler, so don't count on 'this' being
   // legitimate on return from post_result().
   // remove_io_handler() contains flag DONT_CALL
-  this->posix_proactor ()->get_asynch_pseudo_task ().remove_io_handler (fd);
-  post_result (result, this->flg_open_ ? this->posix_proactor () : nullptr);
+  backend->get_asynch_pseudo_task ().remove_io_handler (fd);
+  post_result (result, proactor);
   return 0;
 }
 
@@ -1519,22 +1539,25 @@ ACE_POSIX_Asynch_Connect::handle_close (ACE_HANDLE fd, ACE_Reactor_Mask)
 {
   ACE_TRACE ("ACE_POSIX_Asynch_Connect::handle_close");
 
-  ACE_Asynch_Pseudo_Task &task =
-         this->posix_proactor ()->get_asynch_pseudo_task ();
-
-  task.remove_io_handler (fd);
-
-  ACE_POSIX_Asynch_Connect_Result* result = nullptr;
-
+  ACE_POSIX_Asynch_Connect_Result *result {};
+  ACE_POSIX_Proactor *backend;
+  ACE_POSIX_Proactor *proactor;
+  int unbound;
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
-    if (this->result_map_.unbind (fd, result) != 0) // not found
-      return -1;
+    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+    backend = this->posix_proactor ();
+    proactor = this->flg_open_ ? backend : nullptr;
+    unbound = this->result_map_.unbind (fd, result);
   }
+  backend->get_asynch_pseudo_task ().remove_io_handler (fd);
+  if (unbound != 0)
+    {
+      return -1;
+    }
 
   result->set_bytes_transferred (0);
   result->set_error (ECANCELED);
-  post_result (result, this->flg_open_ ? this->posix_proactor () : nullptr);
+  post_result (result, proactor);
 
   return 0;
 }

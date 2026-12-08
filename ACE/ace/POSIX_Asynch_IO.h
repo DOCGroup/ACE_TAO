@@ -862,7 +862,8 @@ private:
                  const ACE_Addr & local_sap,
                  int reuse_addr);
 
-  int register_connect (ACE_POSIX_Asynch_Connect_Result *result);
+  int register_connect (ACE_POSIX_Asynch_Connect_Result *result,
+                        ACE_POSIX_Proactor *proactor);
 
   static int post_result (ACE_POSIX_Asynch_Connect_Result *result, ACE_POSIX_Proactor *proactor);
 
