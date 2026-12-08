@@ -2190,6 +2190,14 @@ ACE::handle_ready (ACE_HANDLE handle,
                    bool write_ready,
                    bool exception_ready)
 {
+  // Reject an invalid handle the same way on every platform; poll()
+  // would otherwise ignore it and wait for the (possibly infinite) timeout.
+  if (handle == ACE_INVALID_HANDLE)
+    {
+      errno = EBADF;
+      return -1;
+    }
+
 #if defined (ACE_HAS_POLL)
   ACE_UNUSED_ARG (exception_ready);
 

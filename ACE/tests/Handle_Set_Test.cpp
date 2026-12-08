@@ -482,6 +482,51 @@ test_select_timeout ()
 #endif /* !ACE_LACKS_SELECT */
 
 static void
+test_handle_ready ()
+{
+  // An invalid handle fails at once with EBADF on every platform, also
+  // without a timeout (which would otherwise block forever).
+  ACE_Time_Value const zero = ACE_Time_Value::zero;
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_read_ready (ACE_INVALID_HANDLE, &zero) == -1);
+  ACE_TEST_ASSERT (errno == EBADF);
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_write_ready (ACE_INVALID_HANDLE, nullptr) == -1);
+  ACE_TEST_ASSERT (errno == EBADF);
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_exception_ready (ACE_INVALID_HANDLE, nullptr) == -1);
+  ACE_TEST_ASSERT (errno == EBADF);
+
+#if !defined (ACE_HAS_POLL) && !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  // select() based builds cannot represent a handle past the fd_set and
+  // must reject it instead of writing outside the set.
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_read_ready (ACE_Handle_Set::MAXSIZE, &zero) == -1);
+  ACE_TEST_ASSERT (errno == EINVAL);
+#endif /* !ACE_HAS_POLL && !ACE_HANDLE_SET_USES_FD_ARRAY */
+
+#if defined (ACE_HAS_POLL) || !defined (ACE_LACKS_SELECT)
+  // A valid handle behaves as before: an idle UDP socket is writable and
+  // times out for reading.
+  ACE_SOCK_Dgram socket;
+  ACE_INET_Addr const address (u_short {}, static_cast<ACE_UINT32> (INADDR_LOOPBACK));
+  if (socket.open (address) != 0)
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("No loopback UDP socket (%p), skipping the valid handle_ready checks\n"),
+                  ACE_TEXT ("open")));
+      return;
+    }
+  ACE_HANDLE const handle = socket.get_handle ();
+  ACE_TEST_ASSERT (ACE::handle_write_ready (handle, &zero) == 1);
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_read_ready (handle, &zero) == -1);
+  ACE_TEST_ASSERT (errno == ETIME);
+  ACE_TEST_ASSERT (socket.close () == 0);
+#endif /* ACE_HAS_POLL || !ACE_LACKS_SELECT */
+}
+
+static void
 test_duplicates (size_t count)
 {
   ACE_DEBUG ((LM_DEBUG,
@@ -693,6 +738,7 @@ run_main (int argc, ACE_TCHAR *argv[])
 #if !defined (ACE_LACKS_SELECT)
   test_select_timeout ();
 #endif /* !ACE_LACKS_SELECT */
+  test_handle_ready ();
 
   int const count = argc > 1
     ? ACE_OS::atoi (argv[1])
