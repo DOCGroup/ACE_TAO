@@ -68,14 +68,16 @@ test_checked_operations ()
                      excess_handle) == -1);
   ACE_TEST_ASSERT (ACE_OS::last_error () == ENOSPC);
 #else
-  ACE_HANDLE const handle = ACE_Handle_Set::MAXSIZE - 1;
+  ACE_HANDLE const handle = ACE_FD_SETSIZE - 1;
   ACE_TEST_ASSERT (handle_set.set_bit_checked (handle) == 0);
-  ACE_TEST_ASSERT (handle_set.select_width () == ACE_Handle_Set::MAXSIZE);
+  ACE_TEST_ASSERT (handle_set.select_width () == ACE_FD_SETSIZE);
+  handle_set.sync (ACE_FD_SETSIZE + 1);
+  ACE_TEST_ASSERT (handle_set.num_set () == 1);
   ACE_TEST_ASSERT (handle_set.is_set_checked (handle) == 1);
   ACE_TEST_ASSERT (handle_set.clr_bit_checked (handle) == 0);
   ACE_TEST_ASSERT (handle_set.is_set_checked (handle) == 0);
 
-  ACE_HANDLE const out_of_range = ACE_Handle_Set::MAXSIZE;
+  ACE_HANDLE const out_of_range = ACE_FD_SETSIZE;
   ACE_TEST_ASSERT (handle_set.set_bit_checked (out_of_range) == -1);
   ACE_TEST_ASSERT (ACE_OS::last_error () == EINVAL);
   ACE_TEST_ASSERT (handle_set.is_set_checked (out_of_range) == -1);

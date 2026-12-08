@@ -4,7 +4,8 @@ USER VISIBLE CHANGES BETWEEN ACE-8.0.8 and ACE-8.0.9
 . Added the checked `ACE_Handle_Set::set_bit_checked()`,
   `clr_bit_checked()`, and `is_set_checked()` operations. Also added
   `ACE_Handle_Set::select_width()` to centralize the platform-specific width
-  passed to `select()`.
+  passed to `select()`. The handle-set capacity follows the native
+  `FD_SETSIZE`, independently of the default select reactor size.
 
 USER VISIBLE CHANGES BETWEEN ACE-8.0.7 and ACE-8.0.8
 ====================================================

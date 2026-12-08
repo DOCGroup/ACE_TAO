@@ -1247,7 +1247,7 @@ ACE_POSIX_Asynch_Connect::connect (ACE_HANDLE connect_handle,
   connect_handle = result->connect_handle ();
 
   if (rc != 0)
-    return post_result (result, true);
+    return post_result (result, this->flg_open_);
 
   //  Enqueue result we will wait for completion
   {
@@ -1261,7 +1261,7 @@ ACE_POSIX_Asynch_Connect::connect (ACE_HANDLE connect_handle,
                      ACE_TEXT ("bind")));
 
         result->set_error (EFAULT);
-        return post_result (result, true);
+        return post_result (result, this->flg_open_);
       }
   }
 
@@ -1277,12 +1277,15 @@ ACE_POSIX_Asynch_Connect::connect (ACE_HANDLE connect_handle,
       {
         ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
 
-        this->result_map_.unbind (connect_handle, result);
+        if (this->result_map_.unbind (connect_handle, result) == -1)
+          {
+            result = nullptr; // Already claimed by cancellation.
+          }
       }
       if (result != nullptr)
         {
           result->set_error (EFAULT);
-          this->post_result (result, true);
+          this->post_result (result, this->flg_open_);
         }
       return -1;
     }
@@ -1296,7 +1299,7 @@ ACE_POSIX_Asynch_Connect::connect (ACE_HANDLE connect_handle,
 int ACE_POSIX_Asynch_Connect::post_result (ACE_POSIX_Asynch_Connect_Result * result,
                                            bool post_enable)
 {
-  if (this->flg_open_ && post_enable != 0)
+  if (post_enable)
     {
       if (this->posix_proactor ()->post_completion (result) == 0)
         return 0;
@@ -1422,111 +1425,61 @@ ACE_POSIX_Asynch_Connect::connect_i (ACE_POSIX_Asynch_Connect_Result *result,
 }
 
 
-//@@ New method cancel_uncompleted
-// It performs cancellation of all pending requests
-//
-// Parameter flg_notify can be
-//     0  - don't send notifications about canceled accepts
-//    !0  - notify user about canceled accepts
-//          according POSIX standards we should receive notifications
-//          on canceled AIO requests
-//
-//  Return value : number of cancelled requests
-//
-
 int
-ACE_POSIX_Asynch_Connect::cancel_uncompleted (bool flg_notify,
-                                              ACE_Handle_Set & set)
+ACE_POSIX_Asynch_Connect::cancel_uncompleted ()
 {
   ACE_TRACE ("ACE_POSIX_Asynch_Connect::cancel_uncompleted");
 
-  int retval = 0;
+  ACE_POSIX_Asynch_Connect_Result *pending {};
+  bool notify;
+  {
+    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+    notify = this->flg_open_;
+    MAP_MANAGER::ITERATOR iter (this->result_map_);
+    MAP_MANAGER::ENTRY *entry {};
+    ACE_POSIX_Asynch_Connect_Result **tail = &pending;
+    for (; iter.next (entry) != 0; iter.advance ())
+      {
+        *tail = entry->int_id_;
+        tail = &entry->int_id_->next_cancelled_;
+      }
+    this->result_map_.unbind_all ();
+  }
 
-  MAP_MANAGER::ITERATOR  iter (result_map_);
-  MAP_MANAGER::ENTRY *   me = nullptr;
-
-  set.reset ();
-
-  int const saved_error = ACE_OS::last_error ();
-  MAP_MANAGER::ITERATOR handle_iter (result_map_);
-  for (; handle_iter.next (me) != 0; handle_iter.advance ())
+  if (pending == nullptr)
     {
-      // An unrepresentable handle must not prevent the remaining
-      // results from being cancelled and posted.
-      (void) set.set_bit_checked (me->ext_id_);
-    }
-  ACE_OS::last_error (saved_error);
-
-  for (; iter.next (me) != 0;  retval++ , iter.advance ())
-    {
-       ACE_POSIX_Asynch_Connect_Result* result = me->int_id_ ;
-
-       result->set_bytes_transferred (0);
-       result->set_error (ECANCELED);
-       this->post_result (result, flg_notify);
+      return 1; // AIO_ALLDONE
     }
 
-  result_map_.unbind_all ();
-
-  return retval;
+  while (pending != nullptr)
+    {
+      ACE_POSIX_Asynch_Connect_Result * const result = pending;
+      pending = result->next_cancelled_;
+      if (notify)
+        {
+          this->posix_proactor ()->get_asynch_pseudo_task ().remove_io_handler (result->connect_handle ());
+        }
+      result->set_bytes_transferred (0);
+      result->set_error (ECANCELED);
+      this->post_result (result, notify);
+    }
+  return 0; // AIO_CANCELED
 }
 
 int
 ACE_POSIX_Asynch_Connect::cancel ()
 {
-  ACE_TRACE ("ACE_POSIX_Asynch_Connect::cancel");
-
-  // Since this is not a real asynch I/O operation, we can't just call
-  // ::aiocancel () or ACE_POSIX_Asynch_Operation::cancel ().
-  // Delegate real cancelation to cancel_uncompleted (1)
-
-  int rc = -1 ;  // ERRORS
-
-  ACE_Handle_Set set;
-  int num_cancelled = 0;
-  {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
-    num_cancelled = cancel_uncompleted (flg_open_, set);
-  }
-  if (num_cancelled == 0)
-    rc = 1 ;        // AIO_ALLDONE
-  else if (num_cancelled > 0)
-    rc = 0 ;        // AIO_CANCELED
-
-  if (!this->flg_open_)
-    return rc ;
-
-  ACE_Asynch_Pseudo_Task & task =
-    this->posix_proactor ()->get_asynch_pseudo_task ();
-
-  task.remove_io_handler (set);
-  return rc;
+  return this->cancel_uncompleted ();
 }
 
 int
 ACE_POSIX_Asynch_Connect::close ()
 {
-  ACE_TRACE ("ACE_POSIX_Asynch_Connect::close");
-
-  ACE_Handle_Set set ;
-  int num_cancelled = 0;
-  {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
-    num_cancelled = cancel_uncompleted (flg_open_, set);
-  }
-
-  if (num_cancelled == 0 || !this->flg_open_)
+  if (this->cancel_uncompleted () == -1)
     {
-      this->flg_open_ = false;
-      return 0;
+      return -1;
     }
-
-  ACE_Asynch_Pseudo_Task & task =
-    this->posix_proactor ()->get_asynch_pseudo_task ();
-
-  task.remove_io_handler (set);
   this->flg_open_ = false;
-
   return 0;
 }
 

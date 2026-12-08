@@ -7,6 +7,7 @@
 #include "ace/Handle_Set.inl"
 #endif /* __ACE_INLINE__ */
 
+#include <algorithm>
 #include <cstring>
 #include <memory>
 
@@ -217,6 +218,7 @@ ACE_Handle_Set::sync (ACE_HANDLE max)
       return;
     }
 
+  max = (std::min) (max, ACE_Handle_Set::MAXSIZE);
   for (int i = ACE_DIV_BY_WORDSIZE (max - 1);
        i >= 0;
        --i)
@@ -328,8 +330,8 @@ ACE_Handle_Set_Iterator::operator () ()
   // the FD_* macros to get the bits right.  On all other systems,
   // this amounts to practically a NOP, since this is what would have
   // been done anyway, without all this type jazz.
-  fd_mask * const maskp =
-    reinterpret_cast<fd_mask *> (this->handles_.mask_.fds_bits);
+  fd_mask const * const maskp =
+    reinterpret_cast<fd_mask const *> (this->handles_.mask_.fds_bits);
 
   if (this->handle_index_ >= maxhandlep1)
     {
@@ -468,8 +470,8 @@ ACE_Handle_Set_Iterator::ACE_Handle_Set_Iterator (ACE_Handle_Set const &hs)
   // No sense searching further than the max_handle_ + 1;
   ACE_HANDLE const maxhandlep1 = this->handles_.max_handle_ + 1;
 
-  fd_mask * const maskp =
-    reinterpret_cast<fd_mask *> (this->handles_.mask_.fds_bits);
+  fd_mask const * const maskp =
+    reinterpret_cast<fd_mask const *> (this->handles_.mask_.fds_bits);
 
   // Loop until we've found the first non-zero bit or we run past the
   // <maxhandlep1> of the bitset.
@@ -529,8 +531,8 @@ ACE_Handle_Set_Iterator::reset_state ()
   // No sense searching further than the max_handle_ + 1;
   ACE_HANDLE const maxhandlep1 = this->handles_.max_handle_ + 1;
 
-  fd_mask * const maskp =
-    reinterpret_cast<fd_mask *> (this->handles_.mask_.fds_bits);
+  fd_mask const * const maskp =
+    reinterpret_cast<fd_mask const *> (this->handles_.mask_.fds_bits);
 
   // Loop until we've found the first non-zero bit or we run past the
   // <maxhandlep1> of the bitset.

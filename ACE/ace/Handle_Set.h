@@ -57,7 +57,7 @@ class ACE_Export ACE_Handle_Set
 public:
   friend class ACE_Handle_Set_Iterator;
 
-  static constexpr int MAXSIZE = ACE_DEFAULT_SELECT_REACTOR_SIZE;
+  static constexpr int MAXSIZE = ACE_FD_SETSIZE;
 
   /// Constructor, initializes the bitmask to all 0s.
   ACE_Handle_Set ();
@@ -74,9 +74,8 @@ public:
   void reset ();
 
   /**
-   * Checks whether @a handle is enabled.  No range checking is
-   * performed so @a handle must be less than
-   * @c ACE_DEFAULT_SELECT_REACTOR_SIZE.
+   * Checks whether @a handle is enabled. On bitmap-based platforms,
+   * @a handle must be in the range [0, ACE_FD_SETSIZE).
    */
   bool is_set (ACE_HANDLE handle) const;
 
@@ -93,8 +92,7 @@ public:
    */
   int is_set_checked (ACE_HANDLE handle) const;
 
-  /// Enables the @a handle.  No range checking is performed so @a handle
-  /// must be less than @c ACE_DEFAULT_SELECT_REACTOR_SIZE.
+  /// Enables @a handle without checking its range or the set capacity.
   void set_bit (ACE_HANDLE handle);
 
   /**
@@ -110,8 +108,7 @@ public:
    */
   int set_bit_checked (ACE_HANDLE handle);
 
-  /// Disables the @a handle.  No range checking is performed so
-  /// @a handle must be less than @c ACE_DEFAULT_SELECT_REACTOR_SIZE.
+  /// Disables @a handle without checking its range.
   void clr_bit (ACE_HANDLE handle);
 
   /**

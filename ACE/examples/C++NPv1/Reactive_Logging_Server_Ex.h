@@ -16,7 +16,6 @@
 #include "Logging_Server.h"
 #include "Logging_Handler.h"
 #include "ace/Null_Mutex.h"
-#include "ace/Truncate.h"
 #include "ace/os_include/os_fcntl.h"
 
 using LOG_MAP = ACE_Hash_Map_Manager<ACE_HANDLE, ACE_FILE_IO *, ACE_Null_Mutex>;
@@ -46,26 +45,28 @@ protected:
 
   virtual int wait_for_multiple_events () {
     active_read_handles_ = master_handle_set_;
-    int width = ACE_Utils::truncate_cast<int> ((intptr_t)active_read_handles_.max_set ()) + 1;
-
-    return ACE::select (width, active_read_handles_);
+    return ACE::select (active_read_handles_.select_width (), active_read_handles_);
   }
 
   virtual int handle_connections () {
     ACE_SOCK_Stream logging_peer;
 
     while (acceptor ().accept (logging_peer) != -1) {
+      if (master_handle_set_.set_bit_checked (logging_peer.get_handle ()) == -1)
+        {
+          logging_peer.close ();
+          continue;
+        }
       ACE_FILE_IO *log_file = new ACE_FILE_IO;
 
       // Use the client's hostname as the logfile name.
-      make_log_file (*log_file, &logging_peer);
-
-      // Add the new <logging_peer>'s handle to the map and
-      // to the set of handles we <select> for input.
-      log_map_.bind (logging_peer.get_handle (), log_file);
-      if (master_handle_set_.set_bit_checked (logging_peer.get_handle ()) == -1)
+      if (make_log_file (*log_file, &logging_peer) == -1
+          || log_map_.bind (logging_peer.get_handle (), log_file) != 0)
         {
-          return -1;
+          master_handle_set_.clr_bit (logging_peer.get_handle ());
+          log_file->close ();
+          delete log_file;
+          logging_peer.close ();
         }
     }
     if (active_read_handles_.clr_bit_checked (acceptor ().get_handle ()) == -1)

@@ -755,6 +755,9 @@ class ACE_Export ACE_POSIX_Asynch_Connect_Result : public virtual ACE_Asynch_Con
   /// Factory classes will have special permissions.
   friend class ACE_POSIX_Asynch_Connect;
 
+  /// Links detached results while their reactor watches are being removed.
+  ACE_POSIX_Asynch_Connect_Result *next_cancelled_ {};
+
   /// The Proactor constructs the Result class for faking results.
   friend class ACE_POSIX_Proactor;
 
@@ -861,16 +864,8 @@ private:
 
   int post_result (ACE_POSIX_Asynch_Connect_Result *result, bool flg_post);
 
-  /// Cancel uncompleted connect operations.
-  /**
-   *  @arg flg_notify  Indicates whether or not we should send notification
-   *                   about canceled accepts.  If this is false, don't send
-   *                   notifications about canceled connects.  If true, notify
-   *                   user about canceled connects according POSIX
-   *                   standards we should receive notifications on canceled
-   *                   AIO requests.
-   */
-  int cancel_uncompleted (bool flg_notify, ACE_Handle_Set &set);
+  /// Detach pending requests and cancel each one outside the map lock.
+  int cancel_uncompleted ();
 
   bool flg_open_ ;
   /// true  - Connect is registered in ACE_Asynch_Pseudo_Task

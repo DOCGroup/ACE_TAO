@@ -248,6 +248,7 @@ ACE_Select_Reactor_Handler_Repository::bind (ACE_HANDLE handle,
       existing_handle = true;
     }
 
+  max_handlep1_type const previous_max_handlep1 = this->max_handlep1_;
   this->event_handlers_[handle] = event_handler;
 
   if (this->max_handlep1_ < handle + 1)
@@ -255,24 +256,20 @@ ACE_Select_Reactor_Handler_Repository::bind (ACE_HANDLE handle,
 
 #endif /* ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */
 
-  if (this->select_reactor_.is_suspended_i (handle))
+  ACE_Select_Reactor_Handle_Set &set = this->select_reactor_.is_suspended_i (handle)
+    ? this->select_reactor_.suspend_set_ : this->select_reactor_.wait_set_;
+  if (this->select_reactor_.bit_ops (handle, mask, set, ACE_Reactor::ADD_MASK) == -1)
     {
-      this->select_reactor_.bit_ops (handle,
-                                     mask,
-                                     this->select_reactor_.suspend_set_,
-                                     ACE_Reactor::ADD_MASK);
-    }
-  else
-    {
-      this->select_reactor_.bit_ops (handle,
-                                     mask,
-                                     this->select_reactor_.wait_set_,
-                                     ACE_Reactor::ADD_MASK);
-
-      // Note the fact that we've changed the state of the <wait_set_>,
-      // which is used by the dispatching loop to determine whether it can
-      // keep going or if it needs to reconsult select().
-      // this->select_reactor_.state_changed_ = 1;
+      if (!existing_handle)
+        {
+#if defined (ACE_SELECT_REACTOR_BASE_USES_HASH_MAP)
+          this->event_handlers_.unbind (handle);
+#else
+          this->event_handlers_[handle] = nullptr;
+          this->max_handlep1_ = previous_max_handlep1;
+#endif
+        }
+      return -1;
     }
 
   // If new entry, call add_reference() if needed.
@@ -1009,89 +1006,81 @@ ACE_Select_Reactor_Impl::bit_ops (ACE_HANDLE handle,
                     this->mask_signals_); // Block out all signals until method returns.
 #endif /* ACE_WIN32 */
 
-  ACE_FDS_PTMF ptmf  = &ACE_Handle_Set::set_bit_checked;
-  u_long omask = ACE_Event_Handler::NULL_MASK;
+  int const reading = handle_set.rd_mask_.is_set_checked (handle);
+  if (reading == -1)
+    {
+      return -1;
+    }
+  ACE_Reactor_Mask const bits[] = {
+    ACE_Event_Handler::READ_MASK, ACE_Event_Handler::WRITE_MASK, ACE_Event_Handler::EXCEPT_MASK
+  };
+  ACE_Handle_Set * const sets[] = {&handle_set.rd_mask_, &handle_set.wr_mask_, &handle_set.ex_mask_};
+  ACE_Reactor_Mask omask = reading ? ACE_Event_Handler::READ_MASK : 0;
+  if (handle_set.wr_mask_.is_set (handle))
+    {
+      omask |= ACE_Event_Handler::WRITE_MASK;
+    }
+  if (handle_set.ex_mask_.is_set (handle))
+    {
+      omask |= ACE_Event_Handler::EXCEPT_MASK;
+    }
 
-  // Find the old reactor masks.  This automatically does the work of
-  // the GET_MASK operation.
-  if (handle_set.rd_mask_.is_set_checked (handle) == 1)
-    ACE_SET_BITS (omask, ACE_Event_Handler::READ_MASK);
-  if (handle_set.wr_mask_.is_set_checked (handle) == 1)
-    ACE_SET_BITS (omask, ACE_Event_Handler::WRITE_MASK);
-  if (handle_set.ex_mask_.is_set_checked (handle) == 1)
-    ACE_SET_BITS (omask, ACE_Event_Handler::EXCEPT_MASK);
+  if (ops == ACE_Reactor::GET_MASK)
+    {
+      return omask;
+    }
 
+  ACE_Reactor_Mask const requested_mask = mask;
+  if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::ACCEPT_MASK))
+    {
+      mask |= ACE_Event_Handler::READ_MASK;
+    }
+  if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::CONNECT_MASK))
+    {
+      mask |= ACE_Event_Handler::READ_MASK | ACE_Event_Handler::WRITE_MASK;
+#if defined (ACE_WIN32)
+      mask |= ACE_Event_Handler::EXCEPT_MASK;
+#endif
+    }
+
+  ACE_Reactor_Mask next;
   switch (ops)
     {
-    case ACE_Reactor::GET_MASK:
-      // The work for this operation is done in all cases at the
-      // beginning of the function.
+    case ACE_Reactor::ADD_MASK:
+      next = omask | mask;
+      break;
+    case ACE_Reactor::SET_MASK:
+      next = mask;
       break;
     case ACE_Reactor::CLR_MASK:
-      ptmf = &ACE_Handle_Set::clr_bit_checked;
-      // State was changed. we need to reflect that change in the
-      // dispatch_mask I assume that only ACE_Reactor::CLR_MASK should
-      // be treated here  which means we need to clear the handle|mask
-      // from the current dispatch handler
-      this->clear_dispatch_mask (handle, mask);
-      ACE_FALLTHROUGH;
-    case ACE_Reactor::SET_MASK:
-      ACE_FALLTHROUGH;
-    case ACE_Reactor::ADD_MASK:
-
-      // The following code is rather subtle...  Note that if we are
-      // doing a ACE_Reactor::SET_MASK then if the bit is not enabled
-      // in the mask we need to clear the bit from the ACE_Handle_Set.
-      // On the other hand, if we are doing a ACE_Reactor::CLR_MASK or
-      // a ACE_Reactor::ADD_MASK we just carry out the operations
-      // specified by the mask.
-
-      // READ, ACCEPT, and CONNECT flag will place the handle in the
-      // read set.
-      if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK)
-          || ACE_BIT_ENABLED (mask, ACE_Event_Handler::ACCEPT_MASK)
-          || ACE_BIT_ENABLED (mask, ACE_Event_Handler::CONNECT_MASK))
-        {
-          if ((handle_set.rd_mask_.*ptmf) (handle) == -1)
-            {
-              return -1;
-            }
-        }
-      else if (ops == ACE_Reactor::SET_MASK)
-        (void) handle_set.rd_mask_.clr_bit_checked (handle);
-
-      // WRITE and CONNECT flag will place the handle in the write set
-      if (ACE_BIT_ENABLED (mask,
-                           ACE_Event_Handler::WRITE_MASK)
-          || ACE_BIT_ENABLED (mask,
-                              ACE_Event_Handler::CONNECT_MASK))
-        {
-          if ((handle_set.wr_mask_.*ptmf) (handle) == -1)
-            {
-              return -1;
-            }
-        }
-      else if (ops == ACE_Reactor::SET_MASK)
-        (void) handle_set.wr_mask_.clr_bit_checked (handle);
-
-      // EXCEPT (and CONNECT on Win32) flag will place the handle in
-      // the except set.
-      if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::EXCEPT_MASK)
-#if defined (ACE_WIN32)
-          || ACE_BIT_ENABLED (mask, ACE_Event_Handler::CONNECT_MASK)
-#endif /* ACE_WIN32 */
-          )
-        {
-          if ((handle_set.ex_mask_.*ptmf) (handle) == -1)
-            {
-              return -1;
-            }
-        }
-      else if (ops == ACE_Reactor::SET_MASK)
-        (void) handle_set.ex_mask_.clr_bit_checked (handle);
+      next = omask & ~mask;
+      this->clear_dispatch_mask (handle, requested_mask);
       break;
     default:
       return -1;
+    }
+
+#if defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  // Validate every insertion before changing any of the three sets.
+  for (size_t i = 0; i < 3; ++i)
+    {
+      if (ACE_BIT_ENABLED (next & ~omask, bits[i]) && sets[i]->num_set () >= ACE_FD_SETSIZE)
+        {
+          ACE_OS::last_error (ENOSPC);
+          return -1;
+        }
+    }
+#endif
+  for (size_t i = 0; i < 3; ++i)
+    {
+      if (ACE_BIT_ENABLED (next & ~omask, bits[i]))
+        {
+          sets[i]->set_bit (handle);
+        }
+      else if (ACE_BIT_ENABLED (omask & ~next, bits[i]))
+        {
+          sets[i]->clr_bit (handle);
+        }
     }
   return omask;
 }

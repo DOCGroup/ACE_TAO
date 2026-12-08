@@ -36,15 +36,7 @@ protected:
 
   virtual int wait_for_multiple_events () {
     active_handles_ = master_handle_set_;
-    int const width = active_handles_.select_width ();
-    if (select (width,
-                active_handles_.fdset (),
-                0,        // no write_fds
-                0,        // no except_fds
-                0) == -1) // no timeout
-      return -1;
-    active_handles_.sync (width);
-    return 0;
+    return ACE::select (active_handles_.select_width (), active_handles_);
   }
 
   virtual int handle_connections () {
@@ -61,7 +53,7 @@ protected:
             if (master_handle_set_.set_bit_checked
                   (logging_handler ().peer ().get_handle ()) == -1)
               {
-                return -1;
+                logging_handler ().peer ().close ();
               }
           }
 

@@ -686,6 +686,10 @@ protected:
   sig_atomic_t deactivated_;
 
 private:
+  int move_handle (ACE_HANDLE handle,
+                   ACE_Select_Reactor_Handle_Set &source,
+                   ACE_Select_Reactor_Handle_Set &destination);
+
   ACE_Select_Reactor_T (const ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN> &) = delete;
   ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN> &operator=  (const ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN> &) = delete;
 };
