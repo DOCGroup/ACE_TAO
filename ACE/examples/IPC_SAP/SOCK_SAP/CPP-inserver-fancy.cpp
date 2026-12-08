@@ -528,9 +528,11 @@ Handler_Factory::handle_events ()
 #if !defined (ACE_WIN32)
   if (twoway_handle < 0 || twoway_handle >= ACE_FD_SETSIZE
       || oneway_handle < 0 || oneway_handle >= ACE_FD_SETSIZE)
-    ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("acceptor handle exceeds FD_SETSIZE\n")),
-                      -1);
+    {
+      ACE_ERROR_RETURN ((LM_ERROR,
+                         ACE_TEXT ("acceptor handle exceeds FD_SETSIZE\n")),
+                        -1);
+    }
 #endif /* ! ACE_WIN32 */
 
   ACE_Handle_Set handles;
@@ -550,22 +552,30 @@ Handler_Factory::handle_events ()
 #endif /* ! ACE_WIN32 */
       int const result = ACE_OS::select (select_width, temp.fdset (), nullptr, nullptr, timeout);
       if (result == -1)
-        ACE_ERROR ((LM_ERROR,
-                    "(%P|%t) %p\n",
-                    "select"));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "(%P|%t) %p\n",
+                      "select"));
+        }
       else if (result == 0 && OPTIONS::instance ()->verbose ())
-        ACE_DEBUG ((LM_DEBUG,
-                    "(%P|%t) select timed out\n"));
+        {
+          ACE_DEBUG ((LM_DEBUG,
+                      "(%P|%t) select timed out\n"));
+        }
       else
         {
           if (temp.is_set (twoway_handle))
-            this->create_handler (this->twoway_acceptor_,
-                                  &Handler_Factory::make_twoway_handler,
-                                  "twoway");
+            {
+              this->create_handler (this->twoway_acceptor_,
+                                    &Handler_Factory::make_twoway_handler,
+                                    "twoway");
+            }
           if (temp.is_set (oneway_handle))
-            this->create_handler (this->oneway_acceptor_,
-                                  &Handler_Factory::make_oneway_handler,
-                                  "oneway");
+            {
+              this->create_handler (this->oneway_acceptor_,
+                                    &Handler_Factory::make_oneway_handler,
+                                    "oneway");
+            }
         }
     }
 

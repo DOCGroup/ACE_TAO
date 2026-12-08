@@ -913,8 +913,6 @@ Svc_Handler::wait_for_completion(Direction direction)
 #if !defined (ACE_WIN32)
   if (handle < 0 || handle >= ACE_FD_SETSIZE)
     {
-      ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) stream handle exceeds FD_SETSIZE\n")));
       errno = EINVAL;
       return false;
     }

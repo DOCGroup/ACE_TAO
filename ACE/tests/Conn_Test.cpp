@@ -209,9 +209,13 @@ Svc_Handler::recv_data ()
                 ACE_DEBUG ((LM_DEBUG,
                             ACE_TEXT ("(%P|%t) no input available, going back to reading\n")));
               else
-                ACE_ERROR ((LM_ERROR,
-                            ACE_TEXT ("(%P|%t) %p\n"),
-                            ACE_TEXT ("recv_n")));
+                {
+                  ACE_ERROR ((LM_ERROR,
+                              ACE_TEXT ("(%P|%t) %p\n"),
+                              ACE_TEXT ("recv_n")));
+                  new_stream.close ();
+                  return;
+                }
             }
         }
     }

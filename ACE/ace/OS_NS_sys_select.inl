@@ -25,7 +25,11 @@ ACE_OS::select (int width,
       timep = std::addressof (copy);
     }
 #else
-  const timeval *timep = (timeout == 0 ? (const timeval *)0 : *timeout);
+  timeval const *timep = nullptr;
+  if (timeout != nullptr)
+    {
+      timep = *timeout;
+    }
 #endif /* ACE_HAS_NONCONST_SELECT_TIMEVAL */
 #if defined (ACE_LACKS_SELECT)
   ACE_UNUSED_ARG (width);
@@ -55,7 +59,7 @@ ACE_OS::select (int width,
   timeval copy = timeout;
 #else
 # define ___ACE_TIMEOUT timep
-  const timeval *timep = timeout;
+  timeval const *timep = timeout;
 #endif /* ACE_HAS_NONCONST_SELECT_TIMEVAL */
 #if defined (ACE_LACKS_SELECT)
   ACE_UNUSED_ARG (width);
