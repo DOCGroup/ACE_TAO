@@ -938,29 +938,31 @@ test_suspended_notifiers (ACE_QtReactor &reactor)
   ACE_TEST_ASSERT (socket.close () == 0);
 }
 
+enum class Read_Interest { keep, suspend, withdraw };
+
 static void
-test_withdrawn_read_interest (ACE_QtReactor &reactor, bool suspend)
+test_readable_datagram (ACE_QtReactor &reactor, Read_Interest interest)
 {
   struct Handler : ACE_Event_Handler
   {
-    Handler (ACE_QtReactor &r, bool suspend) : qt (r), suspend_self (suspend) {}
+    Handler (ACE_QtReactor &r, Read_Interest interest) : qt (r), interest (interest) {}
     int handle_input (ACE_HANDLE handle) override
     {
       ++calls;
-      if (suspend_self)
+      if (interest == Read_Interest::suspend)
         {
           ACE_TEST_ASSERT (qt.suspend_handler (handle) == 0);
         }
-      else
+      else if (interest == Read_Interest::withdraw)
         {
           ACE_TEST_ASSERT (qt.mask_ops (handle, ACE_Event_Handler::READ_MASK, ACE_Reactor::CLR_MASK) != -1);
         }
       return 0; // Leave the datagram readable.
     }
     ACE_QtReactor &qt;
-    bool const suspend_self;
+    Read_Interest const interest;
     int calls {};
-  } handler (reactor, suspend);
+  } handler (reactor, interest);
 
   ACE_SOCK_Dgram socket;
   ACE_INET_Addr address (static_cast<u_short> (0), INADDR_LOOPBACK);
@@ -973,7 +975,12 @@ test_withdrawn_read_interest (ACE_QtReactor &reactor, bool suspend)
   ACE_Time_Value timeout (2);
   ACE_TEST_ASSERT (reactor.handle_events (timeout) >= 0);
   ACE_TEST_ASSERT (handler.calls == 1);
-  if (suspend)
+  if (interest == Read_Interest::keep)
+    {
+      ACE_TEST_ASSERT (reactor.handle_events (timeout) >= 0);
+      ACE_TEST_ASSERT (handler.calls == 2);
+    }
+  if (interest == Read_Interest::suspend)
     {
       for (QSocketNotifier *notifier : reactor.findChildren<QSocketNotifier *> ())
         {
@@ -997,8 +1004,9 @@ void testQtReactor (int argc, ACE_TCHAR *argv[])
 
   ACE_QtReactor    qtReactor (&app);
   test_suspended_notifiers (qtReactor);
-  test_withdrawn_read_interest (qtReactor, false);
-  test_withdrawn_read_interest (qtReactor, true);
+  test_readable_datagram (qtReactor, Read_Interest::keep);
+  test_readable_datagram (qtReactor, Read_Interest::withdraw);
+  test_readable_datagram (qtReactor, Read_Interest::suspend);
   ACE_Reactor      reactor (&qtReactor);
   HandlersRegister handlersRegister (&reactor);
   ACE_Time_Value   testTime (TotalTestTime / 1000, (TotalTestTime % 1000) * 1000);

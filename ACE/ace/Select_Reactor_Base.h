@@ -482,6 +482,10 @@ protected:
                        ACE_Select_Reactor_Handle_Set &handle_set,
                        int ops);
 
+  /// Apply mask changes with the reactor token already held.
+  virtual int bit_ops_i (ACE_HANDLE handle, ACE_Reactor_Mask mask,
+                         ACE_Select_Reactor_Handle_Set &handle_set, int ops);
+
   /// Enqueue ourselves into the list of waiting threads at the
   /// appropriate point specified by <requeue_position_>.
   virtual void renew () = 0;

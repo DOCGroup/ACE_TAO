@@ -241,7 +241,7 @@ ACE_QtReactor::restore_active_notifiers (ACE_HANDLE handle)
 {
   ACE_GUARD (ACE_Lock, guard, this->lock ());
   // An upcall can suspend itself. Only interests in the wait set are active.
-  int const mask = ACE_Select_Reactor::bit_ops (handle, 0, this->wait_set_, ACE_Reactor::GET_MASK);
+  int const mask = ACE_Select_Reactor::bit_ops_i (handle, 0, this->wait_set_, ACE_Reactor::GET_MASK);
   if (mask > 0)
     {
       this->set_enable_flag_by_mask (1, handle, mask);
@@ -289,13 +289,13 @@ ACE_QtReactor::set_enable_flag_by_mask (int flag_value,
 }
 
 int
-ACE_QtReactor::bit_ops (ACE_HANDLE handle,
+ACE_QtReactor::bit_ops_i (ACE_HANDLE handle,
                         ACE_Reactor_Mask mask,
                         ACE_Select_Reactor_Handle_Set &handle_set,
                         int ops)
 {
   ACE_Select_Reactor_Handle_Set const previous = handle_set;
-  int const result = ACE_Select_Reactor::bit_ops (handle, mask, handle_set, ops);
+  int const result = ACE_Select_Reactor::bit_ops_i (handle, mask, handle_set, ops);
   if (result == -1 || ops == ACE_Reactor::GET_MASK)
     {
       return result;
@@ -306,7 +306,7 @@ ACE_QtReactor::bit_ops (ACE_HANDLE handle,
   ACE_Reactor_Mask enabled {};
   if (&handle_set == &this->wait_set_)
     {
-      enabled = ACE_Select_Reactor::bit_ops (handle, 0, handle_set, ACE_Reactor::GET_MASK);
+      enabled = ACE_Select_Reactor::bit_ops_i (handle, 0, handle_set, ACE_Reactor::GET_MASK);
     }
   else if (&handle_set != &this->suspend_set_ || ops == ACE_Reactor::CLR_MASK)
     {

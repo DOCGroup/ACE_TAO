@@ -486,10 +486,16 @@ protected:
 private:
   // Only the AIOCB backend waits on a snapshot. Serialize waiting and
   // reaping so a request in aio_suspend() cannot be freed by another waiter.
-  std::timed_mutex wait_lock_;
+  ACE_MT (std::timed_mutex wait_lock_;)
   std::vector<aiocb const *> wait_list_;
-  size_t next_slot_ {};
-  bool notify_on_submission_ {}; // Protected by mutex_.
+  std::vector<ACE_POSIX_Asynch_Result *> completed_;
+  bool closing_ {};
+  ACE_POSIX_Asynch_Result *find_completed_aio_i (int &error, size_t &transferred,
+                                                 size_t &index, size_t &count);
+
+protected:
+  /// Protected by mutex_. A worker needs a wakeup when a new AIO misses its snapshot.
+  bool notify_on_submission_ {};
 };
 
 #if defined(ACE_HAS_POSIX_REALTIME_SIGNALS)

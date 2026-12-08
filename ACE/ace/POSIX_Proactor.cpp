@@ -14,6 +14,7 @@
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/OS_NS_signal.h"
 #include "ace/OS_NS_unistd.h"
+#include <algorithm>
 #include <chrono>
 
 // *********************************************************************
@@ -570,6 +571,8 @@ public:
   /// Finish the internal read before releasing its message block.
   int stop ();
 
+  int wake_for_close ();
+
   /// Send the result pointer through the notification pipe.
   int notify ();
 
@@ -652,24 +655,14 @@ ACE_AIOCB_Notify_Pipe_Manager::stop ()
   // leave a running read in progress. Supply its byte even on systems
   // where ACE_Pipe uses datagrams and closing the writer cannot signal EOF.
   int error {};
-  aiocb *request = this->posix_aiocb_proactor_->aiocb_list_[0];
+  aiocb *request;
+  {
+    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->posix_aiocb_proactor_->mutex_, -1));
+    request = this->posix_aiocb_proactor_->aiocb_list_[0];
+  }
   if (request != nullptr && ::aio_error (request) == EINPROGRESS)
     {
-      char const wakeup {};
-      ssize_t written;
-      do
-        {
-          written = ACE_OS::write (this->pipe_.write_handle (), &wakeup, sizeof wakeup);
-        }
-      while (written == -1 && errno == EINTR);
-      if (written == -1 && errno != EAGAIN && errno != EWOULDBLOCK)
-        {
-          error = errno;
-          // Wake a socket reader by shutting it down, or a pipe reader by
-          // closing its writer. Its message block must survive until completion.
-          ACE_OS::shutdown (this->pipe_.read_handle (), ACE_SHUTDOWN_READ);
-          this->pipe_.close_write ();
-        }
+      error = this->wake_for_close ();
 
       while (::aio_error (request) == EINPROGRESS)
         {
@@ -691,6 +684,25 @@ ACE_AIOCB_Notify_Pipe_Manager::stop ()
   return 0;
 }
 
+
+int
+ACE_AIOCB_Notify_Pipe_Manager::wake_for_close ()
+{
+  int status;
+  do
+    {
+      status = this->notify ();
+    }
+  while (status == -1 && errno == EINTR);
+  if (status == -1 && errno != EAGAIN && errno != EWOULDBLOCK)
+    {
+      int const error = errno;
+      ACE_OS::shutdown (this->pipe_.read_handle (), ACE_SHUTDOWN_READ);
+      this->pipe_.close_write ();
+      return error;
+    }
+  return 0;
+}
 
 int
 ACE_AIOCB_Notify_Pipe_Manager::notify ()
@@ -732,7 +744,7 @@ ACE_AIOCB_Notify_Pipe_Manager::handle_read_stream
   if (-1 == this->read_stream_.read (this->message_block_,
                                      1,   // enough to read 1 byte
                                      nullptr,   // ACT
-                                     0))  // Priority
+                                     0) && errno != ECANCELED)
     ACELIB_ERROR ((LM_ERROR,
                 ACE_TEXT ("%N:%l:(%P | %t):%p\n"),
                 ACE_TEXT ("ACE_AIOCB_Notify_Pipe_Manager::handle_read_stream:")
@@ -758,6 +770,7 @@ ACE_POSIX_AIOCB_Proactor::ACE_POSIX_AIOCB_Proactor (size_t max_aio_operations)
   check_max_aio_num ();
 
   this->wait_list_.reserve (this->aiocb_list_max_size_);
+  this->completed_.reserve (this->aiocb_list_max_size_);
   this->create_result_aiocb_list ();
 
   this->create_notify_manager ();
@@ -804,10 +817,18 @@ ACE_POSIX_AIOCB_Proactor::get_impl_type ()
 int
 ACE_POSIX_AIOCB_Proactor::close ()
 {
-  // stop asynch accept task
-  this->get_asynch_pseudo_task().stop ();
-
   int notify_error {};
+  {
+    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, -1));
+    if (!this->closing_ && this->notify_on_submission_)
+      {
+        notify_error = this->aiocb_notify_pipe_manager_->wake_for_close ();
+      }
+    this->closing_ = true;
+  }
+  ACE_MT (std::lock_guard<std::timed_mutex> waiter (this->wait_lock_);)
+  this->get_asynch_pseudo_task ().stop ();
+
   if (this->aiocb_notify_pipe_manager_ != nullptr
       && this->aiocb_notify_pipe_manager_->stop () == -1)
     {
@@ -815,6 +836,7 @@ ACE_POSIX_AIOCB_Proactor::close ()
     }
 
   this->clear_result_queue ();
+  ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, -1));
   int const result = this->delete_result_aiocb_list ();
   this->delete_notify_manager ();
   if (notify_error != 0)
@@ -1030,6 +1052,11 @@ ACE_POSIX_AIOCB_Proactor::post_completion (ACE_POSIX_Asynch_Result *result)
 {
   ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->mutex_, -1));
 
+  if (this->closing_)
+    {
+      errno = ECANCELED;
+      return -1;
+    }
   int ret_val = this->putq_result (result);
 
   return ret_val;
@@ -1064,6 +1091,12 @@ ACE_POSIX_Asynch_Result * ACE_POSIX_AIOCB_Proactor::getq_result ()
 
   ACE_POSIX_Asynch_Result* result = nullptr;
 
+  if (!this->completed_.empty ())
+    {
+      result = this->completed_.back ();
+      this->completed_.pop_back ();
+      return result;
+    }
   if (this->result_queue_.dequeue_head (result) != 0)
     return nullptr;
 
@@ -1113,27 +1146,40 @@ int ACE_POSIX_AIOCB_Proactor::process_result_queue ()
 int
 ACE_POSIX_AIOCB_Proactor::handle_events_i (u_long milli_seconds)
 {
-  std::unique_lock<std::timed_mutex> waiter (this->wait_lock_, std::defer_lock);
+  ACE_MT (std::unique_lock<std::timed_mutex> waiter (this->wait_lock_, std::defer_lock);)
   timespec timeout {};
   if (milli_seconds == ACE_INFINITE)
     {
-      waiter.lock ();
+      ACE_MT (waiter.lock ());
     }
   else
     {
       ACE_Time_Value remaining;
       remaining.set_msec (milli_seconds);
       ACE_Countdown_Time countdown (&remaining);
+#if defined (ACE_MT_SAFE) && ACE_MT_SAFE != 0
       if (!waiter.try_lock_for (std::chrono::milliseconds (milli_seconds)))
         {
           return 0;
         }
+#endif
       countdown.update ();
       timeout = remaining;
     }
 
   {
-    ACE_GUARD_RETURN (ACE_Thread_Mutex, guard, this->mutex_, -1);
+    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, -1));
+    if (this->closing_)
+      {
+        errno = ECANCELED;
+        return -1;
+      }
+    if (!this->completed_.empty ())
+      {
+        ACE_MT (guard.release ());
+        ACE_MT (waiter.unlock ());
+        return this->process_result_queue () > 0;
+      }
     this->wait_list_.clear ();
     for (size_t i {}; i < this->aiocb_list_max_size_; ++i)
       {
@@ -1149,34 +1195,52 @@ ACE_POSIX_AIOCB_Proactor::handle_events_i (u_long milli_seconds)
                                     static_cast<int> (this->wait_list_.size ()),
                                     milli_seconds == ACE_INFINITE ? nullptr : &timeout);
   int const wait_error = status == -1 ? errno : 0;
+  ACE_POSIX_Asynch_Result *notification {};
   {
-    ACE_GUARD_RETURN (ACE_Thread_Mutex, guard, this->mutex_, -1);
+    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, -1));
     this->notify_on_submission_ = false;
+    if (this->closing_)
+      {
+        errno = ECANCELED;
+        return -1;
+      }
+    if (status == 0)
+      {
+        size_t index {};
+        size_t count = this->aiocb_list_max_size_;
+        while (count != 0)
+          {
+            int error {};
+            size_t transferred {};
+            ACE_POSIX_Asynch_Result *result = this->find_completed_aio_i (error, transferred, index, count);
+            if (result == nullptr)
+              {
+                break;
+              }
+            result->set_bytes_transferred (transferred);
+            result->set_error (error);
+            if (result->aio_fildes == this->notify_pipe_read_handle_)
+              {
+                notification = result;
+              }
+            else
+              {
+                this->completed_.push_back (result);
+              }
+          }
+        std::reverse (this->completed_.begin (), this->completed_.end ());
+      }
   }
 
   int dispatched {};
-  ACE_POSIX_Asynch_Result *result {};
-  int error {};
-  size_t transferred {};
-  if (status == 0)
+  if (notification != nullptr)
     {
-      size_t count = this->aiocb_list_max_size_;
-      result = this->find_completed_aio (error, transferred, this->next_slot_, count);
-      if (result != nullptr && result->aio_fildes == this->notify_pipe_read_handle_)
-        {
-          // Rearm the notification read before the next waiter takes its snapshot.
-          this->application_specific_code (result, transferred, nullptr, error);
-          result = nullptr;
-          ++dispatched;
-        }
-    }
-  waiter.unlock ();
-
-  if (result != nullptr)
-    {
-      this->application_specific_code (result, transferred, nullptr, error);
+      // Rearm the internal read before releasing the snapshot to another worker.
+      this->application_specific_code (notification, notification->bytes_transferred (),
+                                       nullptr, notification->error ());
       ++dispatched;
     }
+  ACE_MT (waiter.unlock ());
   dispatched += this->process_result_queue ();
   if (wait_error != 0 && wait_error != EAGAIN && wait_error != EINTR)
     {
@@ -1220,6 +1284,13 @@ ACE_POSIX_AIOCB_Proactor::find_completed_aio (int &error_status,
 
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->mutex_, nullptr));
 
+  return this->find_completed_aio_i (error_status, transfer_count, index, count);
+}
+
+ACE_POSIX_Asynch_Result *
+ACE_POSIX_AIOCB_Proactor::find_completed_aio_i (int &error_status, size_t &transfer_count,
+                                                size_t &index, size_t &count)
+{
   ACE_POSIX_Asynch_Result *asynch_result = nullptr;
 
   if (num_started_aio_ == 0)  // save time
@@ -1267,6 +1338,11 @@ ACE_POSIX_AIOCB_Proactor::start_aio (ACE_POSIX_Asynch_Result *result,
 
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->mutex_, -1));
 
+  if (this->closing_)
+    {
+      errno = ECANCELED;
+      return -1;
+    }
   int ret_val = (aiocb_list_cur_size_ >= aiocb_list_max_size_) ? -1 : 0;
 
   if (result == nullptr) // Just check the status of the list
@@ -1522,6 +1598,10 @@ ACE_POSIX_AIOCB_Proactor::cancel_aio (ACE_HANDLE handle)
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->mutex_, -1));
 
+    if (this->aiocb_list_ == nullptr)
+      {
+        return 1;
+      }
     size_t ai = 0;
 
     for (ai = 0; ai < this->aiocb_list_max_size_; ai++)

@@ -998,13 +998,20 @@ ACE_Select_Reactor_Impl::bit_ops (ACE_HANDLE handle,
                                   int ops)
 {
   ACE_TRACE ("ACE_Select_Reactor_Impl::bit_ops");
-  if (this->handler_rep_.handle_in_range (handle) == 0)
-    return -1;
-
 #if !defined (ACE_WIN32)
   ACE_Sig_Guard sb (nullptr,
                     this->mask_signals_); // Block out all signals until method returns.
 #endif /* ACE_WIN32 */
+
+  return this->bit_ops_i (handle, mask, handle_set, ops);
+}
+
+int
+ACE_Select_Reactor_Impl::bit_ops_i (ACE_HANDLE handle, ACE_Reactor_Mask mask,
+                                    ACE_Select_Reactor_Handle_Set &handle_set, int ops)
+{
+  if (this->handler_rep_.handle_in_range (handle) == 0)
+    return -1;
 
   int const reading = handle_set.rd_mask_.is_set_checked (handle);
   if (reading == -1)

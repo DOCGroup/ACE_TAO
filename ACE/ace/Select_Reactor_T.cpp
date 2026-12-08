@@ -948,7 +948,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::move_handle (
     {
       mask |= ACE_Event_Handler::EXCEPT_MASK;
     }
-  if (this->bit_ops (handle, mask, destination, ACE_Reactor::ADD_MASK) == -1)
+  if (this->bit_ops_i (handle, mask, destination, ACE_Reactor::ADD_MASK) == -1)
     {
       return -1;
     }

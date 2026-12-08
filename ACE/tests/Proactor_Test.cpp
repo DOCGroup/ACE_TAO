@@ -1840,6 +1840,78 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
+#if !defined (ACE_WIN32)
+static void
+test_aiocb_batch_and_close ()
+{
+  struct Backend : ACE_POSIX_AIOCB_Proactor
+  {
+    // No dispatch thread is running yet. Wait for the OS reads to finish
+    // without reaping them so one handle_events call sees the entire batch.
+    void wait_for_reads (ACE_HANDLE handle)
+    {
+      size_t reads {};
+      for (size_t i = 0; i < this->aiocb_list_max_size_; ++i)
+        {
+          aiocb const *request = this->aiocb_list_[i];
+          if (request != nullptr && request->aio_fildes == handle)
+            {
+              timespec const timeout {5, 0};
+              while (::aio_error (request) == EINPROGRESS)
+                {
+                  int const status = ::aio_suspend (&request, 1, &timeout);
+                  ACE_TEST_ASSERT (status == 0 || errno == EINTR);
+                }
+              ++reads;
+            }
+        }
+      ACE_TEST_ASSERT (reads == 2);
+    }
+
+    bool waiting_on_snapshot ()
+    {
+      ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, false);
+      return this->notify_on_submission_;
+    }
+  } backend;
+  ACE_Proactor proactor (&backend);
+  struct Handler : ACE_Handler
+  {
+    void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result) override
+    {
+      ACE_TEST_ASSERT (result.success () && result.bytes_transferred () == 1);
+      ++reads;
+    }
+    int reads {};
+  } handler;
+  ACE_Pipe pipe;
+  ACE_TEST_ASSERT (pipe.open () == 0);
+  ACE_Asynch_Read_Stream reader;
+  ACE_TEST_ASSERT (reader.open (handler, pipe.read_handle (), nullptr, &proactor) == 0);
+  ACE_Message_Block first (1), second (1);
+  ACE_TEST_ASSERT (reader.read (first, 1) == 0);
+  ACE_TEST_ASSERT (reader.read (second, 1) == 0);
+  ACE_TEST_ASSERT (ACE_OS::write (pipe.write_handle (), "a", 1) == 1);
+  ACE_TEST_ASSERT (ACE_OS::write (pipe.write_handle (), "b", 1) == 1);
+  backend.wait_for_reads (pipe.read_handle ());
+  ACE_Time_Value poll = ACE_Time_Value::zero;
+  ACE_TEST_ASSERT (backend.handle_events (poll) == 1);
+  ACE_TEST_ASSERT (handler.reads == 2);
+
+  std::future<int> waiter = std::async (std::launch::async, [&backend] { return backend.handle_events (); });
+  std::chrono::steady_clock::time_point const deadline =
+    std::chrono::steady_clock::now () + std::chrono::seconds (5);
+  while (!backend.waiting_on_snapshot ())
+    {
+      ACE_TEST_ASSERT (std::chrono::steady_clock::now () < deadline);
+      std::this_thread::yield ();
+    }
+  ACE_TEST_ASSERT (backend.close () == 0);
+  ACE_TEST_ASSERT (waiter.get () == -1);
+  ACE_TEST_ASSERT (pipe.close () == 0);
+}
+#endif
+
 static void
 test_pending_connect_cancellation (ACE_Asynch_Connect &survivor)
 {
@@ -1924,13 +1996,6 @@ test_pending_connect_cancellation (ACE_Asynch_Connect &survivor)
         }
       return Backend::post_completion (result);
     }
-    int close () override
-    {
-      int const result = Backend::close ();
-      ACE_TEST_ASSERT (result == 0);
-      return result;
-    }
-
     std::future<int> second_cancel;
     ACE_Asynch_Connect *cancel_during_post {};
     ACE_Reactor *reactor {};
@@ -2072,7 +2137,13 @@ run_main (int argc, ACE_TCHAR *argv[])
   disable_signal (ACE_SIGRTMIN, ACE_SIGRTMAX);
   disable_signal (SIGPIPE, SIGPIPE);
 
+#if !defined (ACE_WIN32)
+  if (proactor_type == AIOCB)
+#endif
   {
+#if !defined (ACE_WIN32)
+    test_aiocb_batch_and_close ();
+#endif
     ACE_Asynch_Connect survivor;
     test_pending_connect_cancellation (survivor);
     ACE_TEST_ASSERT (survivor.cancel () == 1);

@@ -165,10 +165,10 @@ protected:
         ACE_Select_Reactor_Handle_Set &wait_set,
         ACE_Time_Value *max_wait_time);
 
-    virtual int bit_ops (ACE_HANDLE handle,
+    int bit_ops_i (ACE_HANDLE handle,
         ACE_Reactor_Mask mask,
         ACE_Select_Reactor_Handle_Set &handle_set,
-        int ops);
+        int ops) override;
 
 #ifdef ACE_QTREACTOR_CLEAR_PENDING_EVENTS
     void restore_active_notifiers (ACE_HANDLE handle);
