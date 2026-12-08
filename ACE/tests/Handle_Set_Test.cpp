@@ -90,14 +90,45 @@ check_contents (ACE_Handle_Set &handle_set,
   handle_set.dump ();
 }
 
+// Append make_handle (@a value) to @a out when it fits in the set and is
+// not already present. Keeps the test independent of the set capacity.
+static void
+add_unique (ACE_HANDLE out[], size_t &count, size_t capacity, int value)
+{
+  if (value < 0 || value >= ACE_Handle_Set::MAXSIZE || count == capacity)
+    {
+      return;
+    }
+  ACE_HANDLE const handle = make_handle (value);
+  for (size_t i {}; i < count; ++i)
+    {
+      if (out[i] == handle)
+        {
+          return;
+        }
+    }
+  out[count++] = handle;
+}
+
+#if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+// Number of handles in one word of the native bitmap.
+static int const word_bits = NFDBITS;
+#endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
+
 static void
 test_construction_and_copy ()
 {
-  ACE_HANDLE const handles[] = {make_handle (1),
-                                make_handle (5),
-                                make_handle (64),
-                                make_handle (ACE_Handle_Set::MAXSIZE - 1)};
-  size_t const handle_count = sizeof handles / sizeof handles[0];
+  // Ascending, distinct handles that fit: low values, the first handle of
+  // the second bitmap word when there is one, and the largest handle.
+  ACE_HANDLE handles[4] {};
+  size_t handle_count {};
+  add_unique (handles, handle_count, 4, 1);
+  add_unique (handles, handle_count, 4, 5);
+#if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  add_unique (handles, handle_count, 4, word_bits);
+#endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
+  add_unique (handles, handle_count, 4, ACE_Handle_Set::MAXSIZE - 1);
+  ACE_TEST_ASSERT (handle_count >= 2);
 
   // Default construction gives an empty set.
   ACE_Handle_Set empty;
@@ -125,14 +156,18 @@ test_construction_and_copy ()
 #if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
   // Bits set directly in the native mask, including handle 0 and a
   // handle that is not word aligned, must be found by sync().
-  ACE_HANDLE const raw[] = {0, 70, ACE_Handle_Set::MAXSIZE - 1};
+  ACE_HANDLE raw[3] {};
+  size_t raw_count {};
+  add_unique (raw, raw_count, 3, 0);
+  add_unique (raw, raw_count, 3, word_bits + 6);
+  add_unique (raw, raw_count, 3, ACE_Handle_Set::MAXSIZE - 1);
   FD_ZERO (&native);
-  for (ACE_HANDLE handle : raw)
+  for (size_t i {}; i < raw_count; ++i)
     {
-      FD_SET (handle, &native);
+      FD_SET (raw[i], &native);
     }
   ACE_Handle_Set from_raw (native);
-  check_contents (from_raw, raw, sizeof raw / sizeof raw[0]);
+  check_contents (from_raw, raw, raw_count);
 #endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
 
   // Copy construction is a deep, independent copy.
@@ -178,7 +213,7 @@ test_construction_and_copy ()
   ACE_Handle_Set moved (std::move (assigned));
   check_contents (moved, handles, handle_count);
   ACE_Handle_Set move_assigned;
-  ACE_TEST_ASSERT (move_assigned.set_bit_checked (handles[2]) == 0);
+  ACE_TEST_ASSERT (move_assigned.set_bit_checked (handles[handle_count - 1]) == 0);
   move_assigned = std::move (moved);
   check_contents (move_assigned, handles, handle_count);
 
@@ -190,6 +225,100 @@ test_construction_and_copy ()
   ACE_TEST_ASSERT (move_assigned.set_bit_checked (handles[0]) == 0);
   check_contents (move_assigned, handles, 1);
 }
+
+#if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+// Every handle the set reports as present must be counted, iterated and
+// covered by max_set(), whatever sync() was given.
+static void
+check_consistent (ACE_Handle_Set &handle_set)
+{
+  int members {};
+  ACE_HANDLE highest = ACE_INVALID_HANDLE;
+  for (ACE_HANDLE handle {}; handle < ACE_Handle_Set::MAXSIZE; ++handle)
+    {
+      if (handle_set.is_set (handle))
+        {
+          ++members;
+          highest = handle;
+        }
+    }
+  ACE_TEST_ASSERT (handle_set.num_set () == members);
+  ACE_TEST_ASSERT (handle_set.max_set () == highest);
+
+  int iterated {};
+  ACE_Handle_Set_Iterator iter (handle_set);
+  while (iter () != ACE_INVALID_HANDLE)
+    {
+      ++iterated;
+    }
+  ACE_TEST_ASSERT (iterated == members);
+}
+
+static void
+test_partial_sync ()
+{
+  // A handle in a word above the requested width is discarded rather than
+  // left behind uncounted, and can be added again afterwards.
+  ACE_HANDLE const high = ACE_Handle_Set::MAXSIZE - 1;
+  if (high >= word_bits)
+    {
+      ACE_Handle_Set handle_set;
+      ACE_TEST_ASSERT (handle_set.set_bit_checked (high) == 0);
+      handle_set.sync (1);
+      check_consistent (handle_set);
+      ACE_TEST_ASSERT (handle_set.num_set () == 0 && !handle_set.is_set (high));
+      ACE_TEST_ASSERT (handle_set.set_bit_checked (high) == 0);
+      check_consistent (handle_set);
+      ACE_TEST_ASSERT (handle_set.num_set () == 1);
+      ACE_TEST_ASSERT (handle_set.select_width () == high + 1);
+    }
+
+  // The word holding the last handle below the width is kept whole, so the
+  // older sync (max_set ()) idiom does not drop the highest handle.
+  if (ACE_Handle_Set::MAXSIZE > 7)
+    {
+      ACE_Handle_Set handle_set;
+      ACE_TEST_ASSERT (handle_set.set_bit_checked (3) == 0);
+      ACE_TEST_ASSERT (handle_set.set_bit_checked (7) == 0);
+      handle_set.sync (handle_set.max_set ());
+      check_consistent (handle_set);
+      ACE_TEST_ASSERT (handle_set.num_set () == 2 && handle_set.is_set (7));
+    }
+
+  // Whatever the width, the result is consistent and every handle below
+  // the width survives.
+  ACE_HANDLE spread[4] {};
+  size_t spread_count {};
+  add_unique (spread, spread_count, 4, 0);
+  add_unique (spread, spread_count, 4, word_bits - 1);
+  add_unique (spread, spread_count, 4, word_bits + 1);
+  add_unique (spread, spread_count, 4, ACE_Handle_Set::MAXSIZE - 1);
+  ACE_Handle_Set source;
+  for (size_t i {}; i < spread_count; ++i)
+    {
+      ACE_TEST_ASSERT (source.set_bit_checked (spread[i]) == 0);
+    }
+  int const widths[] = {-1, 0, 1, word_bits, word_bits + 1, word_bits + 2,
+                        ACE_Handle_Set::MAXSIZE, ACE_Handle_Set::MAXSIZE + 5};
+  for (int width : widths)
+    {
+      ACE_Handle_Set handle_set (source);
+      handle_set.sync (width);
+      check_consistent (handle_set);
+      for (size_t i {}; i < spread_count; ++i)
+        {
+          if (width == 0 || spread[i] < width)
+            {
+              ACE_TEST_ASSERT (handle_set.is_set (spread[i]));
+            }
+        }
+      if (width < 0)
+        {
+          ACE_TEST_ASSERT (handle_set.num_set () == 0);
+        }
+    }
+}
+#endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
 
 static void
 test_checked_operations ()
@@ -502,6 +631,9 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_START_TEST (ACE_TEXT ("Handle_Set_Test"));
 
   test_construction_and_copy ();
+#if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  test_partial_sync ();
+#endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
   test_checked_operations ();
   test_select_timeout ();
 

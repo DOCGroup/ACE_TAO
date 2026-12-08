@@ -195,10 +195,20 @@ ACE_Handle_Set::sync (ACE_HANDLE max)
 
   // A zero width rescans the full bitmap (select() with width 0 leaves the sets untouched).
   max = max == 0 ? ACE_Handle_Set::MAXSIZE : (std::min) (max, ACE_Handle_Set::MAXSIZE);
+  int const last_word = (max - 1) / WORDSIZE;
+
+  // Discard the words above the scanned range so membership always
+  // matches the count. The last scanned word is kept and counted whole,
+  // which also keeps the older sync (max_set ()) idiom working.
+  for (int i = last_word + 1; i < NUM_WORDS; ++i)
+    {
+      maskp[i] = 0;
+    }
+
 #if defined (ACE_HAS_BIG_FD_SET)
   this->min_handle_ = NUM_WORDS * WORDSIZE;
 #endif
-  for (int i = (max - 1) / WORDSIZE;
+  for (int i = last_word;
        i >= 0;
        --i)
     {

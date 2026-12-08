@@ -137,11 +137,14 @@ public:
   int select_width () const;
 
   /**
-   * Rescan the underlying @c fd_set up to handle @a max to find the new
-   * @c max_handle (highest bit set) and @c size (how many bits set) values.
-   * This is useful for evaluating the changes after the handle set has
-   * been manipulated in some way other than member functions; for example,
-   * after @c select() modifies the @c fd_set. A zero width rescans the full bitmap.
+   * Rescan the underlying @c fd_set up to the select width @a max (highest
+   * handle + 1) to find the new @c max_handle (highest bit set) and
+   * @c size (how many bits set) values. Bits in words above the one that
+   * holds handle @a max - 1 are cleared, so the set never contains a
+   * handle it does not count. This is useful for evaluating the changes
+   * after the handle set has been manipulated in some way other than
+   * member functions; for example, after @c select() modifies the
+   * @c fd_set. A zero width rescans the full bitmap.
    */
   void sync (ACE_HANDLE max);
 
