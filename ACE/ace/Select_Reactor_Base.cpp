@@ -1030,7 +1030,6 @@ ACE_Select_Reactor_Impl::bit_ops (ACE_HANDLE handle,
       return omask;
     }
 
-  ACE_Reactor_Mask const requested_mask = mask;
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::ACCEPT_MASK))
     {
       mask |= ACE_Event_Handler::READ_MASK;
@@ -1054,7 +1053,7 @@ ACE_Select_Reactor_Impl::bit_ops (ACE_HANDLE handle,
       break;
     case ACE_Reactor::CLR_MASK:
       next = omask & ~mask;
-      this->clear_dispatch_mask (handle, requested_mask);
+      this->clear_dispatch_mask (handle, mask);
       break;
     default:
       return -1;

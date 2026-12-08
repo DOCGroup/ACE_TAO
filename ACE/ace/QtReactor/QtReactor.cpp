@@ -254,8 +254,7 @@ ACE_QtReactor::set_enable_flag_by_mask (int flag_value,
 {
   QSocketNotifier *qs_not;
 
-  if (ACE_BIT_ENABLED(mask, ACE_Event_Handler::READ_MASK) ||
-      ACE_BIT_ENABLED( mask, ACE_Event_Handler::ACCEPT_MASK))
+  if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK))
     {
       // Find the current notifier
       qs_not = 0;
@@ -265,9 +264,7 @@ ACE_QtReactor::set_enable_flag_by_mask (int flag_value,
       qs_not->setEnabled (flag_value);
     }
 
-  if (ACE_BIT_ENABLED( mask, ACE_Event_Handler::WRITE_MASK) ||
-      ACE_BIT_ENABLED( mask, ACE_Event_Handler::ACCEPT_MASK) ||
-      ACE_BIT_ENABLED( mask, ACE_Event_Handler::CONNECT_MASK))
+  if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::WRITE_MASK))
     {
       qs_not = 0;
       if ((this->write_notifier_.find (handle, qs_not) == -1))
@@ -295,50 +292,31 @@ ACE_QtReactor::bit_ops (ACE_HANDLE handle,
                         ACE_Select_Reactor_Handle_Set &handle_set,
                         int ops)
 {
-  int result;
-  ACE_Select_Reactor_Handle_Set preserved_handle_set = handle_set;
-
-  // Call regular bit_ops
-  if ((result = ACE_Select_Reactor::bit_ops (handle, mask, handle_set, ops)) == -1)
-    return -1;
-
-  // disable or enable the notifiers based on handle_set and mask
-  int enableFlag = -1;
-  if (&handle_set == &this->suspend_set_)
-    enableFlag = 0;
-  else if (&handle_set == &this->wait_set_)
-    enableFlag = 1;
-  else
-    // We have no work to do here, so just return
-    return result;
-
-  switch (ops)
+  ACE_Select_Reactor_Handle_Set const previous = handle_set;
+  int const result = ACE_Select_Reactor::bit_ops (handle, mask, handle_set, ops);
+  if (result == -1 || ops == ACE_Reactor::GET_MASK)
     {
-    case ACE_Reactor::SET_MASK:
-    case ACE_Reactor::ADD_MASK:
-      // Enable or disable notifiers based on the specified masks
-      if (this->set_enable_flag_by_mask (enableFlag, handle, mask) == -1)
-        {
-          // We can't just return -1 here because we'll have half-changed things.
-          // So, we need to restore the old handle_set, then return -1.
-          handle_set = preserved_handle_set;
-          return -1;
-        }
-      break;
-
-    case ACE_Reactor::CLR_MASK:
-      if (this->set_enable_flag_by_mask (!enableFlag, handle, mask) == -1)
-        {
-          handle_set = preserved_handle_set;
-          return -1;
-        }
-      break;
-
-    default:
-      // we take no action for any other operations
-      break;
+      return result;
     }
 
+  // Use the effective read/write/exception interests from the select
+  // reactor, which also handles the platform-specific CONNECT mapping.
+  ACE_Reactor_Mask enabled {};
+  if (&handle_set == &this->wait_set_)
+    {
+      enabled = ACE_Select_Reactor::bit_ops (handle, 0, handle_set, ACE_Reactor::GET_MASK);
+    }
+  else if (&handle_set != &this->suspend_set_ || ops == ACE_Reactor::CLR_MASK)
+    {
+      return result;
+    }
+
+  if (this->set_enable_flag_by_mask (0, handle, ACE_Event_Handler::RWE_MASK & ~enabled) == -1
+      || this->set_enable_flag_by_mask (1, handle, enabled) == -1)
+    {
+      handle_set = previous;
+      return -1;
+    }
   return result;
 }
 
@@ -613,12 +591,6 @@ ACE_QtReactor::QtWaitForMultipleEvents (int width,
                                         ACE_Select_Reactor_Handle_Set &wait_set,
                                         ACE_Time_Value * /*max_wait_time*/)
 {
-  // Keep a copy of the wait set in case the wait_set be changed
-  // between the two select calls in this function. It could happen
-  // while waiting for an event, another event is handled and dispatched
-  // which changes the dispatch_set_/wait_set.
-  ACE_Select_Reactor_Handle_Set orig_wait_set = wait_set;
-
   // Check to make sure our handle's are all usable.
   ACE_Select_Reactor_Handle_Set temp_set = wait_set;
 
@@ -636,18 +608,15 @@ ACE_QtReactor::QtWaitForMultipleEvents (int width,
   this->qapp_->processOneEvent ();
 #endif
 
-  // Now actually read the result needed by the <Select_Reactor> using
-  // <select>.
-  int const result = ACE_OS::select(width,
-                                    orig_wait_set.rd_mask_,
-                                    orig_wait_set.wr_mask_,
-                                    orig_wait_set.ex_mask_,
-                                    (ACE_Time_Value *) &ACE_Time_Value::zero);
-  if (result != -1)
+  // Qt callbacks can clear interests in the caller's dispatch set. Poll
+  // the remaining interests so select returns the matching count and bits.
+  if (wait_set.rd_mask_.num_set () == 0 && wait_set.wr_mask_.num_set () == 0
+      && wait_set.ex_mask_.num_set () == 0)
     {
-      wait_set = orig_wait_set;
+      return 0;
     }
-  return result;
+  return ACE_OS::select (width, wait_set.rd_mask_, wait_set.wr_mask_,
+                         wait_set.ex_mask_, ACE_Time_Value::zero);
 }
 
 // mbrudka: who needs wait_for_multiple_events? It seems it's cargo load now!

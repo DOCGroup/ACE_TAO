@@ -1840,10 +1840,34 @@ static void
 test_pending_connect_cancellation ()
 {
 #if defined (ACE_WIN32)
-  ACE_WIN32_Proactor implementation;
+  using Backend = ACE_WIN32_Proactor;
+  using Result = ACE_WIN32_Asynch_Result;
+  constexpr u_long cancelled = ERROR_OPERATION_ABORTED;
 #else
-  ACE_POSIX_AIOCB_Proactor implementation;
+  using Backend = ACE_POSIX_AIOCB_Proactor;
+  using Result = ACE_POSIX_Asynch_Result;
+  constexpr u_long cancelled = ECANCELED;
 #endif
+  struct Checking_Proactor : Backend
+  {
+    int post_completion (Result *result) override
+    {
+      if (result->error () == cancelled)
+        {
+          // A callback can run as soon as the first completion is posted.
+          for (ACE_HANDLE handle : sockets)
+            {
+              if (handle != ACE_INVALID_HANDLE)
+                {
+                  ACE_TEST_ASSERT (reactor->find_handler (handle) == nullptr);
+                }
+            }
+        }
+      return Backend::post_completion (result);
+    }
+    ACE_Reactor *reactor {};
+    ACE_HANDLE sockets[3] {ACE_INVALID_HANDLE, ACE_INVALID_HANDLE, ACE_INVALID_HANDLE};
+  } implementation;
   ACE_Proactor proactor (&implementation);
   ACE_SOCK_Acceptor listener;
   ACE_INET_Addr address (static_cast<u_short> (0), INADDR_LOOPBACK);
@@ -1854,15 +1878,11 @@ test_pending_connect_cancellation ()
   {
     void handle_connect (ACE_Asynch_Connect::Result const &result) override
     {
-#if defined (ACE_WIN32)
-      ACE_TEST_ASSERT (result.error () == ERROR_OPERATION_ABORTED);
-#else
-      ACE_TEST_ASSERT (result.error () == ECANCELED);
-#endif
       for (size_t i = 0; i < 3; ++i)
         {
           if (result.connect_handle () == sockets[i])
             {
+              ACE_TEST_ASSERT (result.error () == (pending[i] ? cancelled : 0));
               ACE_TEST_ASSERT (!received[i]);
               received[i] = true;
               ++count;
@@ -1874,6 +1894,7 @@ test_pending_connect_cancellation ()
     }
     ACE_HANDLE sockets[3] {};
     bool received[3] {};
+    bool pending[3] {};
     size_t count {};
   } handler;
 
@@ -1884,6 +1905,7 @@ test_pending_connect_cancellation ()
   ACE_TEST_ASSERT (task.register_io_handler (listener.get_handle (), &probe,
                                              ACE_Event_Handler::READ_MASK, 0) == 0);
   ACE_Reactor &reactor = *probe.reactor ();
+  implementation.reactor = &reactor;
   {
     ACE_GUARD_REACTION (ACE_Lock, guard, reactor.lock (), ACE_TEST_ASSERT (false));
     ACE_TEST_ASSERT (task.remove_io_handler (listener.get_handle ()) == 0);
@@ -1895,17 +1917,20 @@ test_pending_connect_cancellation ()
           ACE_HANDLE const socket = ACE_OS::socket (AF_INET, SOCK_STREAM, 0);
           ACE_TEST_ASSERT (socket != ACE_INVALID_HANDLE);
           handler.sockets[i] = socket;
+          implementation.sockets[i] = socket;
           ACE_TEST_ASSERT (operation.connect (socket, address, ACE_Addr::sap_any, 0) == 0);
-          ACE_TEST_ASSERT (reactor.handler (socket, ACE_Event_Handler::WRITE_MASK) == 0);
+          // A synchronous loopback connect has already posted success.
+          handler.pending[i] = reactor.handler (socket, ACE_Event_Handler::WRITE_MASK) == 0;
           if (i == 1)
             {
-              ACE_TEST_ASSERT (operation.cancel () == 0);
+              int const expected = handler.pending[0] || handler.pending[1] ? 0 : 1;
+              ACE_TEST_ASSERT (operation.cancel () == expected);
               ACE_TEST_ASSERT (operation.cancel () == 1);
               ACE_TEST_ASSERT (reactor.find_handler (handler.sockets[0]) == nullptr);
               ACE_TEST_ASSERT (reactor.find_handler (handler.sockets[1]) == nullptr);
             }
         }
-      // Destruction calls the backend's close() with the third request pending.
+      // Destruction calls the backend's close() and cancels the third request if pending.
     }
     ACE_TEST_ASSERT (reactor.find_handler (handler.sockets[2]) == nullptr);
   }

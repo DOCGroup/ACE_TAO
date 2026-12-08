@@ -862,10 +862,10 @@ private:
                  const ACE_Addr & local_sap,
                  int reuse_addr);
 
-  int post_result (ACE_POSIX_Asynch_Connect_Result *result, bool flg_post);
+  static int post_result (ACE_POSIX_Asynch_Connect_Result *result, ACE_POSIX_Proactor *proactor);
 
   /// Detach pending requests and cancel each one outside the map lock.
-  int cancel_uncompleted ();
+  int cancel_uncompleted (bool closing);
 
   bool flg_open_ ;
   /// true  - Connect is registered in ACE_Asynch_Pseudo_Task

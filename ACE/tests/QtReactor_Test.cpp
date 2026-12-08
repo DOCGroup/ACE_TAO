@@ -890,31 +890,83 @@ test_suspended_notifiers (ACE_QtReactor &reactor)
   ACE_INET_Addr const address (static_cast<u_short> (0), INADDR_LOOPBACK);
   ACE_TEST_ASSERT (socket.open (address) == 0);
   ACE_HANDLE const handle = socket.get_handle ();
-  ACE_TEST_ASSERT (reactor.register_handler (handle, &handler, ACE_Event_Handler::RWE_MASK) == 0);
-
-  QList<QSocketNotifier *> notifiers;
-  for (QSocketNotifier *notifier : reactor.findChildren<QSocketNotifier *> ())
+  ACE_Reactor_Mask const masks[] = {ACE_Event_Handler::RWE_MASK,
+                                    ACE_Event_Handler::ACCEPT_MASK,
+                                    ACE_Event_Handler::CONNECT_MASK};
+  for (ACE_Reactor_Mask mask : masks)
     {
-      if (notifier->socket () == ACE_QT_HANDLE_TYPE (handle))
+      ACE_TEST_ASSERT (reactor.register_handler (handle, &handler, mask) == 0);
+      QList<QSocketNotifier *> notifiers;
+      for (QSocketNotifier *notifier : reactor.findChildren<QSocketNotifier *> ())
         {
-          notifiers.append (notifier);
-          ACE_TEST_ASSERT (notifier->isEnabled ());
+          if (notifier->socket () == ACE_QT_HANDLE_TYPE (handle))
+            {
+              notifiers.append (notifier);
+            }
         }
+      ACE_TEST_ASSERT (notifiers.size () == 3);
+
+      for (int pass = 0; pass < 2; ++pass)
+        {
+          for (QSocketNotifier *notifier : notifiers)
+            {
+              bool enabled = mask == ACE_Event_Handler::RWE_MASK
+                || notifier->type () == QSocketNotifier::Read;
+              if (mask == ACE_Event_Handler::CONNECT_MASK)
+                {
+#if defined (ACE_WIN32)
+                  enabled = true;
+#else
+                  enabled = notifier->type () != QSocketNotifier::Exception;
+#endif
+                }
+              ACE_TEST_ASSERT (notifier->isEnabled () == enabled);
+            }
+          if (pass == 0)
+            {
+              ACE_TEST_ASSERT (reactor.suspend_handler (handle) == 0);
+              for (QSocketNotifier *notifier : notifiers)
+                {
+                  ACE_TEST_ASSERT (!notifier->isEnabled ());
+                }
+              ACE_TEST_ASSERT (reactor.resume_handler (handle) == 0);
+            }
+        }
+      ACE_TEST_ASSERT (reactor.remove_handler (handle, ACE_Event_Handler::ALL_EVENTS_MASK
+                                                       | ACE_Event_Handler::DONT_CALL) == 0);
     }
-  ACE_TEST_ASSERT (notifiers.size () == 3);
-  ACE_TEST_ASSERT (reactor.suspend_handler (handle) == 0);
-  for (QSocketNotifier *notifier : notifiers)
+  ACE_TEST_ASSERT (socket.close () == 0);
+}
+
+static void
+test_withdrawn_read_interest (ACE_QtReactor &reactor)
+{
+  struct Handler : ACE_Event_Handler
+  {
+    explicit Handler (ACE_QtReactor &r) : qt (r) {}
+    int handle_input (ACE_HANDLE handle) override
     {
-      ACE_TEST_ASSERT (!notifier->isEnabled ());
+      ++calls;
+      ACE_TEST_ASSERT (qt.mask_ops (handle, ACE_Event_Handler::READ_MASK, ACE_Reactor::CLR_MASK) != -1);
+      return 0; // Leave the datagram readable.
     }
-  ACE_TEST_ASSERT (reactor.resume_handler (handle) == 0);
-  for (QSocketNotifier *notifier : notifiers)
-    {
-      ACE_TEST_ASSERT (notifier->isEnabled ());
-    }
+    ACE_QtReactor &qt;
+    int calls {};
+  } handler (reactor);
+
+  ACE_SOCK_Dgram socket;
+  ACE_INET_Addr address (static_cast<u_short> (0), INADDR_LOOPBACK);
+  ACE_TEST_ASSERT (socket.open (address) == 0);
+  ACE_TEST_ASSERT (socket.get_local_addr (address) == 0);
+  ACE_HANDLE const handle = socket.get_handle ();
+  ACE_TEST_ASSERT (reactor.register_handler (handle, &handler, ACE_Event_Handler::READ_MASK
+                                                             | ACE_Event_Handler::EXCEPT_MASK) == 0);
+  ACE_TEST_ASSERT (socket.send ("x", 1, address) == 1);
+  ACE_Time_Value timeout (2);
+  ACE_TEST_ASSERT (reactor.handle_events (timeout) >= 0);
+  ACE_TEST_ASSERT (handler.calls == 1);
   ACE_TEST_ASSERT (reactor.remove_handler (handle, ACE_Event_Handler::ALL_EVENTS_MASK
                                                    | ACE_Event_Handler::DONT_CALL) == 0);
-  ACE_TEST_ASSERT (socket.close () == 0);
 }
 
 void testQtReactor (int argc, ACE_TCHAR *argv[])
@@ -927,6 +979,7 @@ void testQtReactor (int argc, ACE_TCHAR *argv[])
 
   ACE_QtReactor    qtReactor (&app);
   test_suspended_notifiers (qtReactor);
+  test_withdrawn_read_interest (qtReactor);
   ACE_Reactor      reactor (&qtReactor);
   HandlersRegister handlersRegister (&reactor);
   ACE_Time_Value   testTime (TotalTestTime / 1000, (TotalTestTime % 1000) * 1000);

@@ -2464,7 +2464,7 @@ ACE_WIN32_Asynch_Connect::connect (ACE_HANDLE connect_handle,
   connect_handle = result->connect_handle ();
 
   if (rc != 0)
-    return post_result (result, this->flg_open_);
+    return post_result (result, this->flg_open_ ? this->win32_proactor_ : nullptr);
 
   //  Enqueue result we will wait for completion
   {
@@ -2476,7 +2476,7 @@ ACE_WIN32_Asynch_Connect::connect (ACE_HANDLE connect_handle,
                     ACE_TEXT ("ACE_WIN32_Asynch_Connect::connect: %p\n"),
                     ACE_TEXT ("bind")));
         result->set_error (EFAULT);
-        return post_result (result, this->flg_open_);
+        return post_result (result, this->flg_open_ ? this->win32_proactor_ : nullptr);
       }
   }
 
@@ -2496,7 +2496,7 @@ ACE_WIN32_Asynch_Connect::connect (ACE_HANDLE connect_handle,
       if (result != 0)
         {
           result->set_error (EFAULT);
-          this->post_result (result, this->flg_open_);
+          post_result (result, this->flg_open_ ? this->win32_proactor_ : nullptr);
         }
     }
 
@@ -2504,15 +2504,15 @@ ACE_WIN32_Asynch_Connect::connect (ACE_HANDLE connect_handle,
 }
 
 int ACE_WIN32_Asynch_Connect::post_result (ACE_WIN32_Asynch_Connect_Result * result,
-                                           bool post_enable)
+                                           ACE_WIN32_Proactor *proactor)
 {
   ACE_HANDLE handle = result->connect_handle ();
-  if (post_enable)
+  if (proactor != nullptr)
     {
       // NOTE: result is invalid after post_completion(). It's either deleted
       // or will be shortly via the proactor dispatch, regardless of success
       // or fail of the call.
-      if (this->win32_proactor_ ->post_completion (result) == 0)
+      if (proactor->post_completion (result) == 0)
         return 0;
 
       ACELIB_ERROR ((LM_ERROR,
@@ -2634,15 +2634,19 @@ ACE_WIN32_Asynch_Connect::connect_i (ACE_WIN32_Asynch_Connect_Result *result,
 
 
 int
-ACE_WIN32_Asynch_Connect::cancel_uncompleted ()
+ACE_WIN32_Asynch_Connect::cancel_uncompleted (bool closing)
 {
   ACE_TRACE ("ACE_WIN32_Asynch_Connect::cancel_uncompleted");
 
   ACE_WIN32_Asynch_Connect_Result *pending {};
-  bool notify;
+  ACE_WIN32_Proactor *proactor;
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
-    notify = this->flg_open_;
+    proactor = this->flg_open_ ? this->win32_proactor_ : nullptr;
+    if (closing)
+      {
+        this->flg_open_ = false;
+      }
     MAP_MANAGER::ITERATOR iter (this->result_map_);
     MAP_MANAGER::ENTRY *entry {};
     ACE_WIN32_Asynch_Connect_Result **tail = &pending;
@@ -2659,17 +2663,24 @@ ACE_WIN32_Asynch_Connect::cancel_uncompleted ()
       return 1; // AIO_ALLDONE
     }
 
+  // A completion can destroy this operation. Remove all its reactor
+  // watches before posting anything, then use only the detached results.
+  if (proactor != nullptr)
+    {
+      ACE_Asynch_Pseudo_Task &task = proactor->get_asynch_pseudo_task ();
+      for (ACE_WIN32_Asynch_Connect_Result *result = pending; result != nullptr; result = result->next_cancelled_)
+        {
+          task.remove_io_handler (result->connect_handle ());
+        }
+    }
+
   while (pending != nullptr)
     {
       ACE_WIN32_Asynch_Connect_Result * const result = pending;
       pending = result->next_cancelled_;
-      if (notify)
-        {
-          this->win32_proactor_->get_asynch_pseudo_task ().remove_io_handler (result->connect_handle ());
-        }
       result->set_bytes_transferred (0);
       result->set_error (ERROR_OPERATION_ABORTED);
-      this->post_result (result, notify);
+      post_result (result, proactor);
     }
   return 0; // AIO_CANCELED
 }
@@ -2677,18 +2688,13 @@ ACE_WIN32_Asynch_Connect::cancel_uncompleted ()
 int
 ACE_WIN32_Asynch_Connect::cancel ()
 {
-  return this->cancel_uncompleted ();
+  return this->cancel_uncompleted (false);
 }
 
 int
 ACE_WIN32_Asynch_Connect::close ()
 {
-  if (this->cancel_uncompleted () == -1)
-    {
-      return -1;
-    }
-  this->flg_open_ = false;
-  return 0;
+  return this->cancel_uncompleted (true) == -1 ? -1 : 0;
 }
 
 int
@@ -2736,7 +2742,7 @@ ACE_WIN32_Asynch_Connect::handle_output (ACE_HANDLE fd)
 
   result->set_bytes_transferred (0);
   result->set_error (sockerror);
-  this->post_result (result, this->flg_open_);
+  post_result (result, this->flg_open_ ? this->win32_proactor_ : nullptr);
   return 0;
 }
 
@@ -2760,7 +2766,7 @@ ACE_WIN32_Asynch_Connect::handle_close (ACE_HANDLE fd, ACE_Reactor_Mask)
 
   result->set_bytes_transferred (0);
   result->set_error (ERROR_OPERATION_ABORTED);
-  this->post_result (result, this->flg_open_);
+  post_result (result, this->flg_open_ ? this->win32_proactor_ : nullptr);
 
   return 0;
 }
