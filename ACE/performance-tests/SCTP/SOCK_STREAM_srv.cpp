@@ -368,11 +368,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
 #if !defined (ACE_WIN32)
     select_width = acceptor_handle + 1;
 #endif /* ! ACE_WIN32 */
-    int result = ACE_OS::select (select_width,
-                                temp.fdset (),
-                                nullptr,
-                                nullptr,
-                                timeout);
+    int result = ACE_OS::select (select_width, temp.fdset (), nullptr, nullptr, timeout);
 
     // check that select did not end with an error.
     if (result == -1)

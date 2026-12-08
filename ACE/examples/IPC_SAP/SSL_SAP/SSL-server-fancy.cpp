@@ -576,12 +576,7 @@ Handler_Factory::handle_events ()
 #if !defined (ACE_WIN32)
       select_width = handles.max_set () + 1;
 #endif /* ! ACE_WIN32 */
-      int result =
-        ACE_OS::select (select_width,
-                        temp.fdset (),
-                        nullptr,
-                        nullptr,
-                        timeout);
+      int result = ACE_OS::select (select_width, temp.fdset (), nullptr, nullptr, timeout);
       if (result == -1)
         {
           ACE_ERROR ((LM_ERROR,
