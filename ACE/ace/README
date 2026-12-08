@@ -239,10 +239,6 @@ ACE_HAS_GETIFADDRS                      This platform has ifaddrs.h and
                                         the SIOCGIFCONF ioctl call, since
                                         it is much simpler and supports
                                         IPv6 and non-IP interfaces better.
-ACE_HAS_HANDLE_SET_OPTIMIZED_FOR_SELECT Optimize
-                                        ACE_Handle_Set::count_bits for
-                                        select() operations (common
-                                        case)
 ACE_HAS_LLSEEK                          Platform supports llseek.
 ACE_HAS_HI_RES_TIMER                    Compiler/platform supports
                                         SunOS high resolution timers
