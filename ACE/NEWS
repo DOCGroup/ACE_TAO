@@ -7,8 +7,6 @@ USER VISIBLE CHANGES BETWEEN ACE-8.0.8 and ACE-8.0.9
   passed to `select()`. The handle-set capacity follows the native
   `FD_SETSIZE`, independently of the default select reactor size.
 
-. Removed the unused ACE_FDS_PTMF alias from Select_Reactor_Base.h.
-
 USER VISIBLE CHANGES BETWEEN ACE-8.0.7 and ACE-8.0.8
 ====================================================
 
