@@ -165,11 +165,7 @@ ACE_QtReactor::read_event (ACE_QT_HANDLE_TYPE p_handle)
   this->dispatch (1, dispatch_set);
 
 #ifdef ACE_QTREACTOR_CLEAR_PENDING_EVENTS
-  // enable socket notifier according to current mask
-  ACE_Reactor_Mask mask = 0;
-  mask = mask_ops( handle, mask, ACE_Reactor::GET_MASK );
-  if ( -1 != mask )
-        set_enable_flag_by_mask ( 1, handle, mask);
+  this->restore_active_notifiers (handle);
 #endif /* ACE_QTREACTOR_CLEAR_PENDING_EVENTS  */
 }
 
@@ -202,11 +198,7 @@ ACE_QtReactor::write_event (ACE_QT_HANDLE_TYPE p_handle)
   this->dispatch (1, dispatch_set);
 
 #ifdef ACE_QTREACTOR_CLEAR_PENDING_EVENTS
-  // enable socket notifier according to current mask
-  ACE_Reactor_Mask mask = 0;
-  mask = mask_ops( handle, mask, ACE_Reactor::GET_MASK );
-  if ( -1 != mask )
-        set_enable_flag_by_mask ( 1, handle, mask);
+  this->restore_active_notifiers (handle);
 #endif /* ACE_QTREACTOR_CLEAR_PENDING_EVENTS  */
 }
 
@@ -239,13 +231,23 @@ ACE_QtReactor::exception_event (ACE_QT_HANDLE_TYPE p_handle)
   dispatch (1, dispatch_set);
 
 #ifdef ACE_QTREACTOR_CLEAR_PENDING_EVENTS
-  // enable socket notifier according to current mask
-  ACE_Reactor_Mask mask = 0;
-  mask = mask_ops( handle, mask, ACE_Reactor::GET_MASK );
-  if ( -1 != mask )
-        set_enable_flag_by_mask ( 1, handle, mask);
+  this->restore_active_notifiers (handle);
 #endif /* ACE_QTREACTOR_CLEAR_PENDING_EVENTS  */
 }
+
+#ifdef ACE_QTREACTOR_CLEAR_PENDING_EVENTS
+void
+ACE_QtReactor::restore_active_notifiers (ACE_HANDLE handle)
+{
+  ACE_GUARD (ACE_Lock, guard, this->lock ());
+  // An upcall can suspend itself. Only interests in the wait set are active.
+  int const mask = ACE_Select_Reactor::bit_ops (handle, 0, this->wait_set_, ACE_Reactor::GET_MASK);
+  if (mask > 0)
+    {
+      this->set_enable_flag_by_mask (1, handle, mask);
+    }
+}
+#endif
 
 int
 ACE_QtReactor::set_enable_flag_by_mask (int flag_value,

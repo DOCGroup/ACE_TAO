@@ -33,6 +33,9 @@ public:
   int start ();
   int stop ();
 
+  /// Synchronize a registration transaction with reactor upcalls.
+  ACE_Lock &reactor_lock ();
+
   int register_io_handler (ACE_HANDLE handle,
                            ACE_Event_Handler *handler,
                            ACE_Reactor_Mask mask,

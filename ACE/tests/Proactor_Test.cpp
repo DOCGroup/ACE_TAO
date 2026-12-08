@@ -1878,11 +1878,11 @@ test_pending_connect_cancellation ()
   {
     void handle_connect (ACE_Asynch_Connect::Result const &result) override
     {
-      for (size_t i = 0; i < 3; ++i)
+      for (size_t i = 0; i < 4; ++i)
         {
           if (result.connect_handle () == sockets[i])
             {
-              ACE_TEST_ASSERT (result.error () == (pending[i] ? cancelled : 0));
+              ACE_TEST_ASSERT (result.error () == expected_error[i]);
               ACE_TEST_ASSERT (!received[i]);
               received[i] = true;
               ++count;
@@ -1892,9 +1892,9 @@ test_pending_connect_cancellation ()
         }
       ACE_TEST_ASSERT (false);
     }
-    ACE_HANDLE sockets[3] {};
-    bool received[3] {};
-    bool pending[3] {};
+    ACE_HANDLE sockets[4] {};
+    bool received[4] {};
+    u_long expected_error[4] {};
     size_t count {};
   } handler;
 
@@ -1920,10 +1920,13 @@ test_pending_connect_cancellation ()
           implementation.sockets[i] = socket;
           ACE_TEST_ASSERT (operation.connect (socket, address, ACE_Addr::sap_any, 0) == 0);
           // A synchronous loopback connect has already posted success.
-          handler.pending[i] = reactor.handler (socket, ACE_Event_Handler::WRITE_MASK) == 0;
+          if (reactor.handler (socket, ACE_Event_Handler::WRITE_MASK) == 0)
+            {
+              handler.expected_error[i] = cancelled;
+            }
           if (i == 1)
             {
-              int const expected = handler.pending[0] || handler.pending[1] ? 0 : 1;
+              int const expected = handler.expected_error[0] || handler.expected_error[1] ? 0 : 1;
               ACE_TEST_ASSERT (operation.cancel () == expected);
               ACE_TEST_ASSERT (operation.cancel () == 1);
               ACE_TEST_ASSERT (reactor.find_handler (handler.sockets[0]) == nullptr);
@@ -1933,10 +1936,25 @@ test_pending_connect_cancellation ()
       // Destruction calls the backend's close() and cancels the third request if pending.
     }
     ACE_TEST_ASSERT (reactor.find_handler (handler.sockets[2]) == nullptr);
+
+    // Reserve the registration for another handler. A pending connect
+    // must report the registration failure and leave the original watch intact.
+    ACE_Asynch_Connect operation;
+    ACE_TEST_ASSERT (operation.open (handler, ACE_INVALID_HANDLE, nullptr, &proactor) == 0);
+    ACE_HANDLE const socket = ACE_OS::socket (AF_INET, SOCK_STREAM, 0);
+    ACE_TEST_ASSERT (socket != ACE_INVALID_HANDLE);
+    handler.sockets[3] = socket;
+    ACE_TEST_ASSERT (task.register_io_handler (socket, &probe, ACE_Event_Handler::READ_MASK, 0) == 0);
+    int const status = operation.connect (socket, address, ACE_Addr::sap_any, 0);
+    ACE_TEST_ASSERT (status == -1 || status == 0);
+    handler.expected_error[3] = status == -1 ? EFAULT : 0;
+    ACE_TEST_ASSERT (operation.cancel () == 1);
+    ACE_TEST_ASSERT (reactor.find_handler (socket) == &probe);
+    ACE_TEST_ASSERT (task.remove_io_handler (socket) == 0);
   }
 
   ACE_Time_Value timeout (5);
-  while (handler.count < 3)
+  while (handler.count < 4)
     {
       ACE_TEST_ASSERT (proactor.handle_events (timeout) > 0);
     }

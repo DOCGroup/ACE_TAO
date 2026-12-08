@@ -2460,46 +2460,36 @@ ACE_WIN32_Asynch_Connect::connect (ACE_HANDLE connect_handle,
                       local_sap,
                       reuse_addr);
 
-  // update handle
-  connect_handle = result->connect_handle ();
-
   if (rc != 0)
     return post_result (result, this->flg_open_ ? this->win32_proactor_ : nullptr);
 
-  //  Enqueue result we will wait for completion
-  {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
-
-    if (this->result_map_.bind (connect_handle, result) == -1)
-      {
-        ACELIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("ACE_WIN32_Asynch_Connect::connect: %p\n"),
-                    ACE_TEXT ("bind")));
-        result->set_error (EFAULT);
-        return post_result (result, this->flg_open_ ? this->win32_proactor_ : nullptr);
-      }
-  }
-
-  ACE_Asynch_Pseudo_Task & task =
-    this->win32_proactor_->get_asynch_pseudo_task ();
-
-  if (-1 == task.register_io_handler (connect_handle,
-                                      this,
-                                      ACE_Event_Handler::CONNECT_MASK,
-                                      0))  // not to suspend after register
+  if (this->register_connect (result) == -1)
     {
-      result = 0;
-      {
-        ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
-        this->result_map_.unbind (connect_handle, result);
-      }
-      if (result != 0)
-        {
-          result->set_error (EFAULT);
-          post_result (result, this->flg_open_ ? this->win32_proactor_ : nullptr);
-        }
+      result->set_error (EFAULT);
+      post_result (result, this->flg_open_ ? this->win32_proactor_ : nullptr);
+      return -1;
     }
+  return 0;
+}
 
+int
+ACE_WIN32_Asynch_Connect::register_connect (ACE_WIN32_Asynch_Connect_Result *result)
+{
+  ACE_Asynch_Pseudo_Task &task = this->win32_proactor_->get_asynch_pseudo_task ();
+  // Reactor upcalls take the reactor token before the result-map lock.
+  // Keep the map entry private until its watch is registered.
+  ACE_GUARD_RETURN (ACE_Lock, reactor_guard, task.reactor_lock (), -1);
+  ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, map_guard, this->lock_, -1));
+  ACE_HANDLE const handle = result->connect_handle ();
+  if (!this->flg_open_ || this->result_map_.bind (handle, result) != 0)
+    {
+      return -1;
+    }
+  if (task.register_io_handler (handle, this, ACE_Event_Handler::CONNECT_MASK, 0) == -1)
+    {
+      this->result_map_.unbind (handle);
+      return -1;
+    }
   return 0;
 }
 

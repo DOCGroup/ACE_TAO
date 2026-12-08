@@ -939,20 +939,28 @@ test_suspended_notifiers (ACE_QtReactor &reactor)
 }
 
 static void
-test_withdrawn_read_interest (ACE_QtReactor &reactor)
+test_withdrawn_read_interest (ACE_QtReactor &reactor, bool suspend)
 {
   struct Handler : ACE_Event_Handler
   {
-    explicit Handler (ACE_QtReactor &r) : qt (r) {}
+    Handler (ACE_QtReactor &r, bool suspend) : qt (r), suspend_self (suspend) {}
     int handle_input (ACE_HANDLE handle) override
     {
       ++calls;
-      ACE_TEST_ASSERT (qt.mask_ops (handle, ACE_Event_Handler::READ_MASK, ACE_Reactor::CLR_MASK) != -1);
+      if (suspend_self)
+        {
+          ACE_TEST_ASSERT (qt.suspend_handler (handle) == 0);
+        }
+      else
+        {
+          ACE_TEST_ASSERT (qt.mask_ops (handle, ACE_Event_Handler::READ_MASK, ACE_Reactor::CLR_MASK) != -1);
+        }
       return 0; // Leave the datagram readable.
     }
     ACE_QtReactor &qt;
+    bool const suspend_self;
     int calls {};
-  } handler (reactor);
+  } handler (reactor, suspend);
 
   ACE_SOCK_Dgram socket;
   ACE_INET_Addr address (static_cast<u_short> (0), INADDR_LOOPBACK);
@@ -965,6 +973,16 @@ test_withdrawn_read_interest (ACE_QtReactor &reactor)
   ACE_Time_Value timeout (2);
   ACE_TEST_ASSERT (reactor.handle_events (timeout) >= 0);
   ACE_TEST_ASSERT (handler.calls == 1);
+  if (suspend)
+    {
+      for (QSocketNotifier *notifier : reactor.findChildren<QSocketNotifier *> ())
+        {
+          if (notifier->socket () == ACE_QT_HANDLE_TYPE (handle))
+            {
+              ACE_TEST_ASSERT (!notifier->isEnabled ());
+            }
+        }
+    }
   ACE_TEST_ASSERT (reactor.remove_handler (handle, ACE_Event_Handler::ALL_EVENTS_MASK
                                                    | ACE_Event_Handler::DONT_CALL) == 0);
 }
@@ -979,7 +997,8 @@ void testQtReactor (int argc, ACE_TCHAR *argv[])
 
   ACE_QtReactor    qtReactor (&app);
   test_suspended_notifiers (qtReactor);
-  test_withdrawn_read_interest (qtReactor);
+  test_withdrawn_read_interest (qtReactor, false);
+  test_withdrawn_read_interest (qtReactor, true);
   ACE_Reactor      reactor (&qtReactor);
   HandlersRegister handlersRegister (&reactor);
   ACE_Time_Value   testTime (TotalTestTime / 1000, (TotalTestTime % 1000) * 1000);
