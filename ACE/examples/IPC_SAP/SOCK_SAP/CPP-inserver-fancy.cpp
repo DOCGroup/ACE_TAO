@@ -558,14 +558,14 @@ Handler_Factory::handle_events ()
 
   for (;;)
     {
-      ACE_Time_Value timeout (ACE_DEFAULT_TIMEOUT);
+      ACE_Time_Value const timeout (ACE_DEFAULT_TIMEOUT);
       ACE_Handle_Set temp = handles;
 
       int select_width {};
 #if !defined (ACE_WIN32)
       select_width = handles.max_set () + 1;
 #endif /* ! ACE_WIN32 */
-      int result = ACE_OS::select (select_width, temp.fdset (), 0, 0, timeout);
+      int const result = ACE_OS::select (select_width, temp.fdset (), nullptr, nullptr, timeout);
       if (result == -1)
         {
           ACE_ERROR ((LM_ERROR,

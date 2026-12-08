@@ -345,7 +345,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
   handle_set.set_bit (acceptor_handle);
 
   for (;;){
-    ACE_Time_Value timeout(ACE_DEFAULT_TIMEOUT);
+    ACE_Time_Value const timeout (ACE_DEFAULT_TIMEOUT);
     ACE_Handle_Set temp = handle_set;
 
     // wait for connect() call from client. In the original test there
@@ -353,11 +353,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
     // services. So select was needed to wait on both sockets
     // simultaneously. In this test we could just call accept on the
     // one socket.
-    int select_width = 0;
+    int select_width {};
 #if !defined (ACE_WIN32)
     select_width = acceptor_handle + 1;
 #endif /* ! ACE_WIN32 */
-    int result = ACE_OS::select (select_width, temp.fdset (), 0, 0, timeout);
+    int const result = ACE_OS::select (select_width, temp.fdset (), nullptr, nullptr, timeout);
 
     // check that select did not end with an error.
     if (result == -1)

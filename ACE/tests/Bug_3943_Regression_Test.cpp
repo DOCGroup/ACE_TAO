@@ -1004,8 +1004,8 @@ Svc_Handler::wait_for_completion(Direction direction)
       handle_set.set_bit (handle);
       result =
         (direction == READX) ?
-        ACE_OS::select (select_width, handle_set, nullptr, nullptr, &DEFAULT_TIME_VALUE) :
-        ACE_OS::select (select_width, nullptr, handle_set, nullptr, &DEFAULT_TIME_VALUE);
+        ACE_OS::select (select_width, handle_set, nullptr, nullptr, std::addressof (DEFAULT_TIME_VALUE)) :
+        ACE_OS::select (select_width, nullptr, handle_set, nullptr, std::addressof (DEFAULT_TIME_VALUE));
     }
   while (result == -1 && errno == EINTR);
 

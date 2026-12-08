@@ -28,7 +28,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   constexpr int iterations = runtime_in_seconds * 10;
 
   // 100 millisecond timeout
-  ACE_Time_Value timeout (0, 100000);
+  ACE_Time_Value const timeout (0, 100000);
 
   // Time before starting select
   ACE_Time_Value starting_time_of_day;

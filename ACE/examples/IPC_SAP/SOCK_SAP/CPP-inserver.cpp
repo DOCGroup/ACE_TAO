@@ -348,10 +348,10 @@ run_event_loop (u_short port)
 
   for (;;)
     {
-      ACE_Time_Value timeout (ACE_DEFAULT_TIMEOUT);
+      ACE_Time_Value const timeout (ACE_DEFAULT_TIMEOUT);
       ACE_Handle_Set temp = handle_set;
 
-      int select_width = 0;
+      int select_width {};
 #if !defined (ACE_WIN32)
       select_width = handle_set.max_set () + 1;
 #endif /* ! ACE_WIN32 */
@@ -369,7 +369,7 @@ run_event_loop (u_short port)
         }
       else
         {
-          if (temp.is_set (twoway_acceptor.get_handle ()))
+          if (temp.is_set (twoway_handle))
             {
               if (twoway_acceptor.accept (new_stream) == -1)
                 {
@@ -388,7 +388,7 @@ run_event_loop (u_short port)
               run_server (twoway_server,
                           new_stream.get_handle ());
             }
-          if (temp.is_set (oneway_acceptor.get_handle ()))
+          if (temp.is_set (oneway_handle))
             {
               if (oneway_acceptor.accept (new_stream) == -1)
                 {
