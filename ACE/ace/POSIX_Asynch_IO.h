@@ -37,10 +37,12 @@
 #endif
 
 #include "ace/Null_Mutex.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Forward declarations
+class ACE_Asynch_Pseudo_Task;
 class ACE_POSIX_Proactor;
 class ACE_Proactor_Impl;
 class ACE_Handle_Set;
@@ -870,9 +872,11 @@ private:
   /// Detach pending requests and cancel each one outside the map lock.
   int cancel_uncompleted (bool closing);
 
-  bool flg_open_ ;
-  /// true  - Connect is registered in ACE_Asynch_Pseudo_Task
-  /// false - Aceept is deregisted in ACE_Asynch_Pseudo_Task
+  /// Whether this operation accepts new connects.
+  bool flg_open_;
+
+  /// Retain access to the reactor lock only while its task exists.
+  std::weak_ptr<ACE_Asynch_Pseudo_Task> connect_task_;
 
   using MAP_MANAGER = ACE_Map_Manager<ACE_HANDLE, ACE_POSIX_Asynch_Connect_Result *, ACE_MT_SYNCH::NULL_MUTEX>;
 

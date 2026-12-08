@@ -1840,7 +1840,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 static void
-test_pending_connect_cancellation ()
+test_pending_connect_cancellation (ACE_Asynch_Connect &survivor)
 {
 #if defined (ACE_WIN32)
   using Backend = ACE_WIN32_Proactor;
@@ -1853,6 +1853,8 @@ test_pending_connect_cancellation ()
 #endif
   struct Checking_Proactor : Backend
   {
+    using Backend::get_asynch_pseudo_task;
+
     int post_completion (Result *result) override
     {
       if (result->error () == cancelled)
@@ -1904,7 +1906,7 @@ test_pending_connect_cancellation ()
   {
     void handle_connect (ACE_Asynch_Connect::Result const &result) override
     {
-      for (size_t i = 0; i < 4; ++i)
+      for (size_t i = 0; i < 5; ++i)
         {
           if (result.connect_handle () == sockets[i])
             {
@@ -1918,9 +1920,9 @@ test_pending_connect_cancellation ()
         }
       ACE_TEST_ASSERT (false);
     }
-    ACE_HANDLE sockets[4] {};
-    bool received[4] {};
-    u_long expected_error[4] {};
+    ACE_HANDLE sockets[5] {};
+    bool received[5] {};
+    u_long expected_error[5] {};
     size_t count {};
   } handler;
 
@@ -1995,7 +1997,12 @@ test_pending_connect_cancellation ()
   }
 
   ACE_Time_Value timeout (5);
-  while (handler.count < 4)
+  // This operation outlives the backend after its last completion is dispatched.
+  ACE_TEST_ASSERT (survivor.open (handler, ACE_INVALID_HANDLE, nullptr, &proactor) == 0);
+  handler.sockets[4] = ACE_OS::socket (AF_INET, SOCK_STREAM, 0);
+  ACE_TEST_ASSERT (handler.sockets[4] != ACE_INVALID_HANDLE);
+  ACE_TEST_ASSERT (survivor.connect (handler.sockets[4], address, ACE_Addr::sap_any, 0) == 0);
+  while (handler.count < 5)
     {
       ACE_TEST_ASSERT (proactor.handle_events (timeout) > 0);
     }
@@ -2023,7 +2030,11 @@ run_main (int argc, ACE_TCHAR *argv[])
   disable_signal (ACE_SIGRTMIN, ACE_SIGRTMAX);
   disable_signal (SIGPIPE, SIGPIPE);
 
-  test_pending_connect_cancellation ();
+  {
+    ACE_Asynch_Connect survivor;
+    test_pending_connect_cancellation (survivor);
+    ACE_TEST_ASSERT (survivor.cancel () == 1);
+  }
 
   MyTask    task1;
   TestData  test;

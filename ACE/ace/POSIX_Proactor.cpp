@@ -650,6 +650,7 @@ ACE_AIOCB_Notify_Pipe_Manager::stop ()
   // Slot zero is reserved for the notification read. Cancellation can
   // leave a running read in progress. Supply its byte even on systems
   // where ACE_Pipe uses datagrams and closing the writer cannot signal EOF.
+  int error {};
   aiocb *request = this->posix_aiocb_proactor_->aiocb_list_[0];
   if (request != nullptr && ::aio_error (request) == EINPROGRESS)
     {
@@ -662,16 +663,29 @@ ACE_AIOCB_Notify_Pipe_Manager::stop ()
       while (written == -1 && errno == EINTR);
       if (written == -1 && errno != EAGAIN && errno != EWOULDBLOCK)
         {
-          return -1;
+          error = errno;
+          // Wake a socket reader by shutting it down, or a pipe reader by
+          // closing its writer. Its message block must survive until completion.
+          ACE_OS::shutdown (this->pipe_.read_handle (), ACE_SHUTDOWN_READ);
+          this->pipe_.close_write ();
         }
 
       while (::aio_error (request) == EINPROGRESS)
         {
           if (::aio_suspend (&request, 1, nullptr) == -1 && errno != EINTR)
             {
-              return -1;
+              if (error == 0)
+                {
+                  error = errno;
+                }
+              ACE_OS::sleep (ACE_Time_Value (0, 1000));
             }
         }
+    }
+  if (error != 0)
+    {
+      errno = error;
+      return -1;
     }
   return 0;
 }
@@ -791,15 +805,21 @@ ACE_POSIX_AIOCB_Proactor::close ()
   // stop asynch accept task
   this->get_asynch_pseudo_task().stop ();
 
+  int notify_error {};
   if (this->aiocb_notify_pipe_manager_ != nullptr
       && this->aiocb_notify_pipe_manager_->stop () == -1)
     {
-      return -1;
+      notify_error = errno;
     }
 
   this->clear_result_queue ();
   int const result = this->delete_result_aiocb_list ();
   this->delete_notify_manager ();
+  if (notify_error != 0)
+    {
+      errno = notify_error;
+      return -1;
+    }
   return result;
 }
 

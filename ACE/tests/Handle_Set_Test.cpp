@@ -34,8 +34,14 @@ test_checked_operations ()
 #if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
   ACE_TEST_ASSERT (handle_set.set_bit_checked (0) == 0);
   handle_set.sync (0);
-  ACE_TEST_ASSERT (handle_set.num_set () == 0);
-  ACE_TEST_ASSERT (!handle_set.is_set (0));
+  ACE_TEST_ASSERT (handle_set.is_set (0));
+  ACE_TEST_ASSERT (handle_set.num_set () == 1);
+  ACE_TEST_ASSERT (handle_set.select_width () == 1);
+  ACE_TEST_ASSERT (handle_set.set_bit_checked (ACE_FD_SETSIZE - 1) == 0);
+  handle_set.sync (0);
+  ACE_TEST_ASSERT (handle_set.num_set () == 2);
+  ACE_TEST_ASSERT (handle_set.select_width () == ACE_FD_SETSIZE);
+  handle_set.reset ();
 #endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
 
   ACE_TEST_ASSERT (handle_set.set_bit_checked (ACE_INVALID_HANDLE) == -1);

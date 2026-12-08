@@ -137,7 +137,7 @@ public:
    * @c max_handle (highest bit set) and @c size (how many bits set) values.
    * This is useful for evaluating the changes after the handle set has
    * been manipulated in some way other than member functions; for example,
-   * after @c select() modifies the @c fd_set.
+   * after @c select() modifies the @c fd_set. A zero width rescans the full bitmap.
    */
   void sync (ACE_HANDLE max);
 

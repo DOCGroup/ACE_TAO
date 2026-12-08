@@ -1288,6 +1288,7 @@ ACE_POSIX_Asynch_Connect::register_connect (ACE_POSIX_Asynch_Connect_Result *res
       this->result_map_.unbind (handle);
       return -1;
     }
+  this->connect_task_ = proactor->pseudo_task_;
   return 0;
 }
 
@@ -1425,25 +1426,27 @@ ACE_POSIX_Asynch_Connect::cancel_uncompleted (bool closing)
 {
   ACE_TRACE ("ACE_POSIX_Asynch_Connect::cancel_uncompleted");
 
-  ACE_POSIX_Proactor * const backend = this->posix_proactor ();
-  if (backend == nullptr)
-    {
-      return 1; // No pending connects.
-    }
-
-  // Serialize cancellation through the last completion post. The reactor
-  // token outlives the connect operation and precedes the result-map lock.
-  ACE_Asynch_Pseudo_Task &task = backend->get_asynch_pseudo_task ();
-  ACE_GUARD_RETURN (ACE_Lock, reactor_guard, task.reactor_lock (), -1);
-  ACE_POSIX_Asynch_Connect_Result *pending {};
-  ACE_POSIX_Proactor *proactor;
+  std::shared_ptr<ACE_Asynch_Pseudo_Task> task;
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
-    proactor = this->flg_open_ ? backend : nullptr;
     if (closing)
       {
         this->flg_open_ = false;
       }
+    task = this->connect_task_.lock ();
+    if (!task)
+      {
+        return 1; // No live reactor watch or callback.
+      }
+  }
+
+  // Wait even when an upcall or another cancel has taken the last result.
+  ACE_GUARD_RETURN (ACE_Lock, reactor_guard, task->reactor_lock (), -1);
+  ACE_POSIX_Asynch_Connect_Result *pending {};
+  ACE_POSIX_Proactor *proactor;
+  {
+    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+    proactor = this->posix_proactor ();
     MAP_MANAGER::ITERATOR iter (this->result_map_);
     MAP_MANAGER::ENTRY *entry {};
     ACE_POSIX_Asynch_Connect_Result **tail = &pending;
@@ -1466,7 +1469,7 @@ ACE_POSIX_Asynch_Connect::cancel_uncompleted (bool closing)
     {
       for (ACE_POSIX_Asynch_Connect_Result *result = pending; result != nullptr; result = result->next_cancelled_)
         {
-          task.remove_io_handler (result->connect_handle ());
+          task->remove_io_handler (result->connect_handle ());
         }
     }
 
@@ -1499,12 +1502,10 @@ ACE_POSIX_Asynch_Connect::handle_output (ACE_HANDLE fd)
   ACE_TRACE ("ACE_POSIX_Asynch_Connect::handle_output");
 
   ACE_POSIX_Asynch_Connect_Result *result {};
-  ACE_POSIX_Proactor *backend;
   ACE_POSIX_Proactor *proactor;
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
-    backend = this->posix_proactor ();
-    proactor = this->flg_open_ ? backend : nullptr;
+    proactor = this->posix_proactor ();
     if (this->result_map_.unbind (fd, result) != 0)
       {
         return -1;
@@ -1528,7 +1529,7 @@ ACE_POSIX_Asynch_Connect::handle_output (ACE_HANDLE fd)
   // the application's completion handler, so don't count on 'this' being
   // legitimate on return from post_result().
   // remove_io_handler() contains flag DONT_CALL
-  backend->get_asynch_pseudo_task ().remove_io_handler (fd);
+  proactor->get_asynch_pseudo_task ().remove_io_handler (fd);
   post_result (result, proactor);
   return 0;
 }
@@ -1540,16 +1541,14 @@ ACE_POSIX_Asynch_Connect::handle_close (ACE_HANDLE fd, ACE_Reactor_Mask)
   ACE_TRACE ("ACE_POSIX_Asynch_Connect::handle_close");
 
   ACE_POSIX_Asynch_Connect_Result *result {};
-  ACE_POSIX_Proactor *backend;
   ACE_POSIX_Proactor *proactor;
   int unbound;
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
-    backend = this->posix_proactor ();
-    proactor = this->flg_open_ ? backend : nullptr;
+    proactor = this->posix_proactor ();
     unbound = this->result_map_.unbind (fd, result);
   }
-  backend->get_asynch_pseudo_task ().remove_io_handler (fd);
+  proactor->get_asynch_pseudo_task ().remove_io_handler (fd);
   if (unbound != 0)
     {
       return -1;

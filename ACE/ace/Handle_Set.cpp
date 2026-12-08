@@ -200,13 +200,14 @@ ACE_Handle_Set::sync (ACE_HANDLE max)
   fd_mask * const maskp = reinterpret_cast<fd_mask *> (this->mask_.fds_bits);
   this->size_ = 0;
 
-  if (max <= 0)
+  if (max < 0)
     {
       this->reset ();
       return;
     }
 
-  max = (std::min) (max, ACE_Handle_Set::MAXSIZE);
+  // A zero select width leaves all native bits untouched.
+  max = max == 0 ? ACE_Handle_Set::MAXSIZE : (std::min) (max, ACE_Handle_Set::MAXSIZE);
   for (int i = (max - 1) / WORDSIZE;
        i >= 0;
        --i)

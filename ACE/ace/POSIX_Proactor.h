@@ -30,6 +30,7 @@
 #include "ace/Pipe.h"
 #include "ace/POSIX_Asynch_IO.h"
 #include "ace/Asynch_Pseudo_Task.h"
+#include <memory>
 
 #define ACE_AIO_MAX_SIZE     2048
 #define ACE_AIO_DEFAULT_SIZE 1024
@@ -297,8 +298,10 @@ protected:
   int os_id_;
 
 private:
+  friend class ACE_POSIX_Asynch_Connect;
+
   /// Task to process pseudo-asynchronous accept/connect
-  ACE_Asynch_Pseudo_Task  pseudo_task_;
+  std::shared_ptr<ACE_Asynch_Pseudo_Task> const pseudo_task_ {std::make_shared<ACE_Asynch_Pseudo_Task> ()};
 };
 
 // Forward declarations.

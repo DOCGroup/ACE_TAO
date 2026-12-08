@@ -935,8 +935,20 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::move_handle (
       return -1;
     }
 
-  int const mask = this->bit_ops (handle, 0, source, ACE_Reactor::GET_MASK);
-  if (mask == -1 || this->bit_ops (handle, mask, destination, ACE_Reactor::ADD_MASK) == -1)
+  ACE_Reactor_Mask mask {};
+  if (source.rd_mask_.is_set (handle))
+    {
+      mask |= ACE_Event_Handler::READ_MASK;
+    }
+  if (source.wr_mask_.is_set (handle))
+    {
+      mask |= ACE_Event_Handler::WRITE_MASK;
+    }
+  if (source.ex_mask_.is_set (handle))
+    {
+      mask |= ACE_Event_Handler::EXCEPT_MASK;
+    }
+  if (this->bit_ops (handle, mask, destination, ACE_Reactor::ADD_MASK) == -1)
     {
       return -1;
     }
