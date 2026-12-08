@@ -181,8 +181,8 @@ ACE_XtReactor::XtWaitForMultipleEvents (int width,
   // Wait for something to happen.
   ::XtAppProcessEvent (this->context_, XtIMAll);
 
-  // Reset the width, in case it changed during the upcalls.
-  width = this->wait_set_.select_width ();
+  // Use the width of the snapshot passed to select().
+  width = wait_set.select_width ();
 
   // Now actually read the result needed by the <Select_Reactor> using
   // <select>.

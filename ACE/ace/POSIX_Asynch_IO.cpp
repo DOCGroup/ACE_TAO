@@ -1574,14 +1574,15 @@ ACE_POSIX_Asynch_Connect::cancel_uncompleted (bool flg_notify,
 
   set.reset ();
 
+  int const saved_error = ACE_OS::last_error ();
   MAP_MANAGER::ITERATOR handle_iter (result_map_);
   for (; handle_iter.next (me) != 0; handle_iter.advance ())
     {
-      if (set.set_bit_checked (me->ext_id_) == -1)
-        {
-          return -1;
-        }
+      // An unrepresentable handle must not prevent the remaining
+      // results from being cancelled and posted.
+      (void) set.set_bit_checked (me->ext_id_);
     }
+  ACE_OS::last_error (saved_error);
 
   for (; iter.next (me) != 0; ++retval, iter.advance ())
     {

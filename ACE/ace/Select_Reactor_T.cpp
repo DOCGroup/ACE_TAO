@@ -10,6 +10,7 @@
 #include "ace/ACE.h"
 #include "ace/Guard_T.h"
 #include "ace/Log_Category.h"
+#include "ace/OS_Errno.h"
 #include "ace/Signal.h"
 #include "ace/Sig_Handler.h"
 #include "ace/Thread.h"
@@ -955,6 +956,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::handler_i
    ACE_Event_Handler **eh)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::handler_i");
+  ACE_Errno_Guard error (errno);
   ACE_Event_Handler *event_handler = this->handler_rep_.find (handle);
 
   if (event_handler == nullptr)
@@ -1077,6 +1079,7 @@ template <class ACE_SELECT_REACTOR_TOKEN> bool
 ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::is_suspended_i (ACE_HANDLE handle)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::is_suspended_i");
+  ACE_Errno_Guard error (errno);
   if (this->handler_rep_.find (handle) == nullptr)
     {
       return false;

@@ -649,8 +649,8 @@ ACE_QtReactor::QtWaitForMultipleEvents (int width,
   this->qapp_->processOneEvent ();
 #endif
 
-  // Reset the width, in case it changed during the upcalls.
-  width = this->wait_set_.select_width ();
+  // Use the width of the snapshot passed to select().
+  width = orig_wait_set.select_width ();
 
   // Now actually read the result needed by the <Select_Reactor> using
   // <select>.

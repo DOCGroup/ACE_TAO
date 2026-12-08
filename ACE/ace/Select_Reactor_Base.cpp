@@ -6,6 +6,7 @@
 #include "ace/SOCK_Connector.h"
 #include "ace/Timer_Queue.h"
 #include "ace/Log_Category.h"
+#include "ace/OS_Errno.h"
 #include "ace/Signal.h"
 #include "ace/OS_NS_fcntl.h"
 
@@ -306,6 +307,7 @@ ACE_Select_Reactor_Handler_Repository::unbind (
   ACE_Reactor_Mask mask)
 {
   ACE_TRACE ("ACE_Select_Reactor_Handler_Repository::unbind");
+  ACE_Errno_Guard error (errno);
 
   // Retrieve event handler before unbinding it from the map.  The
   // iterator pointing to it will no longer be valid once the handler
