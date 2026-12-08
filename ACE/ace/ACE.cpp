@@ -171,23 +171,29 @@ ACE::select (int width,
              ACE_Handle_Set *readfds,
              ACE_Handle_Set *writefds,
              ACE_Handle_Set *exceptfds,
-             const ACE_Time_Value *timeout)
+             ACE_Time_Value const *timeout)
 {
-  int result = ACE_OS::select (width,
-                               readfds ? readfds->fdset () : nullptr,
-                               writefds ? writefds->fdset () : nullptr,
-                               exceptfds ? exceptfds->fdset () : nullptr,
-                               timeout);
+  int const result = ACE_OS::select (width,
+                                     readfds ? readfds->fdset () : nullptr,
+                                     writefds ? writefds->fdset () : nullptr,
+                                     exceptfds ? exceptfds->fdset () : nullptr,
+                                     timeout);
   if (result > 0)
     {
 # if !defined (ACE_WIN32)
       // This isn't needed for Windows... it's a no-op anyway.
       if (readfds)
-        readfds->sync ((ACE_HANDLE) width);
+        {
+          readfds->sync ((ACE_HANDLE) width);
+        }
       if (writefds)
-        writefds->sync ((ACE_HANDLE) width);
+        {
+          writefds->sync ((ACE_HANDLE) width);
+        }
       if (exceptfds)
-        exceptfds->sync ((ACE_HANDLE) width);
+        {
+          exceptfds->sync ((ACE_HANDLE) width);
+        }
 #endif /* ACE_WIN32 */
     }
   return result;
@@ -196,17 +202,19 @@ ACE::select (int width,
 int
 ACE::select (int width,
              ACE_Handle_Set &readfds,
-             const ACE_Time_Value *timeout)
+             ACE_Time_Value const *timeout)
 {
-  int result = ACE_OS::select (width,
-                               readfds.fdset (),
-                               nullptr,
-                               nullptr,
-                               timeout);
+  int const result = ACE_OS::select (width,
+                                     readfds.fdset (),
+                                     nullptr,
+                                     nullptr,
+                                     timeout);
 
 #if !defined (ACE_WIN32)
   if (result > 0)
-    readfds.sync ((ACE_HANDLE) width);
+    {
+      readfds.sync ((ACE_HANDLE) width);
+    }
 #endif /* ACE_WIN32 */
   return result;
 }
