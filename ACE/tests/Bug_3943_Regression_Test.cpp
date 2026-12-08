@@ -914,6 +914,7 @@ Svc_Handler::wait_for_completion(Direction direction)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) stream handle exceeds FD_SETSIZE\n")));
+      errno = EINVAL;
       return false;
     }
 #endif /* ! ACE_WIN32 */
