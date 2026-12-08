@@ -1949,6 +1949,11 @@ test_pending_connect_cancellation ()
           if (reactor.handler (socket, ACE_Event_Handler::WRITE_MASK) == 0)
             {
               handler.expected_error[i] = cancelled;
+              if (i < 2)
+                {
+                  // Keep these connects pending when the test releases the token.
+                  ACE_TEST_ASSERT (task.suspend_io_handler (socket) == 0);
+                }
             }
           if (i == 1)
             {
@@ -1957,15 +1962,13 @@ test_pending_connect_cancellation ()
                 {
                   implementation.cancel_during_post = &operation;
                 }
+              ACE_TEST_ASSERT (guard.release () == 0);
               ACE_TEST_ASSERT (operation.cancel () == expected);
               if (implementation.second_cancel.valid ())
                 {
-                  // The first batch is complete. Let the other caller
-                  // acquire the reactor before submitting the third connect.
-                  ACE_TEST_ASSERT (guard.release () == 0);
                   ACE_TEST_ASSERT (implementation.second_cancel.get () == 1);
-                  ACE_TEST_ASSERT (guard.acquire () != -1);
                 }
+              ACE_TEST_ASSERT (guard.acquire () != -1);
               ACE_TEST_ASSERT (operation.cancel () == 1);
               ACE_TEST_ASSERT (reactor.find_handler (handler.sockets[0]) == nullptr);
               ACE_TEST_ASSERT (reactor.find_handler (handler.sockets[1]) == nullptr);

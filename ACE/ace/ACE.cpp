@@ -178,7 +178,7 @@ ACE::select (int width,
                                      writefds ? writefds->fdset () : nullptr,
                                      exceptfds ? exceptfds->fdset () : nullptr,
                                      timeout);
-  if (result > 0)
+  if (result >= 0)
     {
 # if !defined (ACE_WIN32)
       // This isn't needed for Windows... it's a no-op anyway.
@@ -211,7 +211,7 @@ ACE::select (int width,
                                      timeout);
 
 #if !defined (ACE_WIN32)
-  if (result > 0)
+  if (result >= 0)
     {
       readfds.sync ((ACE_HANDLE) width);
     }

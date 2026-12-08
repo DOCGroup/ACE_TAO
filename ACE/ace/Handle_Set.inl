@@ -256,14 +256,7 @@ ACE_Handle_Set::operator fd_set *()
 {
   ACE_TRACE ("ACE_Handle_Set::operator fd_set *");
 
-  if (this->size_ > 0)
-    {
-      return std::addressof (this->mask_);
-    }
-  else
-    {
-      return nullptr;
-    }
+  return this->fdset ();
 }
 
 /// Returns a pointer to the underlying fd_set.
@@ -272,14 +265,7 @@ ACE_Handle_Set::fdset ()
 {
   ACE_TRACE ("ACE_Handle_Set::fdset");
 
-  if (this->size_ > 0)
-    {
-      return std::addressof (this->mask_);
-    }
-  else
-    {
-      return nullptr;
-    }
+  return this->num_set () > 0 ? std::addressof (this->mask_) : nullptr;
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL

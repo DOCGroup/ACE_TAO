@@ -144,11 +144,11 @@ public:
   /// @}
 
   /// Returns a pointer to the underlying @c fd_set.  Returns nullptr if
-  /// there are no handle bits set (@c size_ == 0).
+  /// there are no handle bits set (@c num_set() == 0).
   operator fd_set *();
 
   /// Returns a pointer to the underlying @c fd_set.  Returns nullptr if
-  /// there are no handle bits set (@c size_ == 0).
+  /// there are no handle bits set (@c num_set() == 0).
   fd_set *fdset ();
 
 #if defined (ACE_HAS_BIG_FD_SET)
