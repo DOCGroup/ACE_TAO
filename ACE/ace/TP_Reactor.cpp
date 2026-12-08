@@ -432,9 +432,18 @@ ACE_TP_Reactor::get_event_for_dispatching (ACE_Time_Value *max_wait_time)
   else
     {
       // Refresh the cached counts from the ready bitmaps.
-      this->ready_set_.rd_mask_.sync (this->ready_set_.rd_mask_.select_width ());
-      this->ready_set_.wr_mask_.sync (this->ready_set_.wr_mask_.select_width ());
-      this->ready_set_.ex_mask_.sync (this->ready_set_.ex_mask_.select_width ());
+      if (this->ready_set_.rd_mask_.num_set () > 0)
+        {
+          this->ready_set_.rd_mask_.sync (this->ready_set_.rd_mask_.select_width ());
+        }
+      if (this->ready_set_.wr_mask_.num_set () > 0)
+        {
+          this->ready_set_.wr_mask_.sync (this->ready_set_.wr_mask_.select_width ());
+        }
+      if (this->ready_set_.ex_mask_.num_set () > 0)
+        {
+          this->ready_set_.ex_mask_.sync (this->ready_set_.ex_mask_.select_width ());
+        }
     }
 #endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
 

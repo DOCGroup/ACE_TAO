@@ -120,9 +120,6 @@ ACE_Handle_Set::ACE_Handle_Set (fd_set const &fd_mask)
   std::memcpy (std::addressof (this->mask_), std::addressof (fd_mask), sizeof this->mask_);
 #if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
   this->sync (ACE_Handle_Set::MAXSIZE);
-#if defined (ACE_HAS_BIG_FD_SET)
-  this->min_handle_ = 0;
-#endif /* ACE_HAS_BIG_FD_SET */
 #endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
 }
 
@@ -208,11 +205,20 @@ ACE_Handle_Set::sync (ACE_HANDLE max)
 
   // A zero width rescans the full bitmap (select() with width 0 leaves the sets untouched).
   max = max == 0 ? ACE_Handle_Set::MAXSIZE : (std::min) (max, ACE_Handle_Set::MAXSIZE);
+#if defined (ACE_HAS_BIG_FD_SET)
+  this->min_handle_ = NUM_WORDS * WORDSIZE;
+#endif
   for (int i = (max - 1) / WORDSIZE;
        i >= 0;
        --i)
     {
-      this->size_ += ACE_Handle_Set::count_bits (maskp[i]);
+      if (maskp[i] != 0)
+        {
+          this->size_ += ACE_Handle_Set::count_bits (maskp[i]);
+#if defined (ACE_HAS_BIG_FD_SET)
+          this->min_handle_ = i * WORDSIZE;
+#endif
+        }
     }
 
   this->set_max (max);
