@@ -72,7 +72,6 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
     {
       max_wait_time = this->timer_queue_->calculate_timeout (max_wait_time);
 
-      int const width = this->wait_set_.select_width ();
       handle_set.rd_mask_ = this->wait_set_.rd_mask_;
       handle_set.wr_mask_ = this->wait_set_.wr_mask_;
       handle_set.ex_mask_ = this->wait_set_.ex_mask_;
@@ -81,7 +80,7 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
       ACE_Select_Reactor_Handle_Set temp_set = handle_set;
 
       ACE_Time_Value const zero (ACE_Time_Value::zero);
-      if (ACE_OS::select (width,
+      if (ACE_OS::select (temp_set.select_width (),
                           temp_set.rd_mask_,
                           temp_set.wr_mask_,
                           temp_set.ex_mask_,
@@ -105,12 +104,9 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
           t = Fl::wait (t);
         }
 
-      // Reset the width, in case it changed during the upcalls.
-      int const updated_width = this->wait_set_.select_width ();
-
       // Now actually read the result needed by the <Select_Reactor>
       // using <select>.
-      nfound = ACE_OS::select (updated_width,
+      nfound = ACE_OS::select (handle_set.select_width (),
                                handle_set.rd_mask_,
                                handle_set.wr_mask_,
                                handle_set.ex_mask_,
