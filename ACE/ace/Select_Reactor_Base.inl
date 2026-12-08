@@ -24,13 +24,20 @@ ACE_Select_Reactor_Handler_Repository::max_handlep1 () const
 }
 
 ACE_INLINE int
-ACE_Select_Reactor_Handler_Repository::select_width () const
+ACE_Select_Reactor_Handle_Set::select_width () const
 {
-#if defined (ACE_WIN32)
-  return 0;
-#else
-  return this->max_handlep1 ();
-#endif /* ACE_WIN32 */
+  int width = this->rd_mask_.select_width ();
+  int const write_width = this->wr_mask_.select_width ();
+  if (width < write_width)
+    {
+      width = write_width;
+    }
+  int const exception_width = this->ex_mask_.select_width ();
+  if (width < exception_width)
+    {
+      width = exception_width;
+    }
+  return width;
 }
 
 ACE_INLINE int

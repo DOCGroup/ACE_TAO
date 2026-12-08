@@ -11,7 +11,6 @@
 #include "ace/Log_Record.h"
 #include "ace/Handle_Set.h"
 #include "ace/Basic_Types.h"
-#include "ace/Truncate.h"
 #include "ace/os_include/os_fcntl.h"
 #include "Iterative_Logging_Server.h"
 
@@ -37,15 +36,14 @@ protected:
 
   virtual int wait_for_multiple_events () {
     active_handles_ = master_handle_set_;
-    int width = ACE_Utils::truncate_cast<int> ((intptr_t)active_handles_.max_set ()) + 1;
+    int const width = active_handles_.select_width ();
     if (select (width,
                 active_handles_.fdset (),
                 0,        // no write_fds
                 0,        // no except_fds
                 0) == -1) // no timeout
       return -1;
-    active_handles_.sync
-      ((ACE_HANDLE) ((intptr_t) active_handles_.max_set () + 1));
+    active_handles_.sync (width);
     return 0;
   }
 

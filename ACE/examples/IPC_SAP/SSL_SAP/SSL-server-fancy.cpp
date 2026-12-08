@@ -552,10 +552,7 @@ Handler_Factory::handle_events ()
       ACE_Time_Value const timeout (ACE_DEFAULT_TIMEOUT);
       ACE_Handle_Set temp = handles;
 
-      int select_width {};
-#if !defined (ACE_WIN32)
-      select_width = handles.max_set () + 1;
-#endif /* ! ACE_WIN32 */
+      int const select_width = handles.select_width ();
       int const result = ACE_OS::select (select_width, temp.fdset (), nullptr, nullptr, timeout);
       if (result == -1)
         {

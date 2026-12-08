@@ -308,10 +308,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
     // services. So select was needed to wait on both sockets
     // simultaneously. In this test we could just call accept on the
     // one socket.
-    int select_width {};
-#if !defined (ACE_WIN32)
-    select_width = acceptor_handle + 1;
-#endif /* ! ACE_WIN32 */
+    int const select_width = temp.select_width ();
     int const result = ACE_OS::select (select_width, temp.fdset (), nullptr, nullptr, timeout);
 
     // check that select did not end with an error.

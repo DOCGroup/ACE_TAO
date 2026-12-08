@@ -72,6 +72,27 @@ ACE_Handle_Set::max_set () const
   return this->max_handle_;
 }
 
+ACE_INLINE int
+ACE_Handle_Set::select_width () const
+{
+#if defined (ACE_WIN32)
+  return 0;
+#elif defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  int width {};
+  for (u_int i {}; i < this->mask_.fd_count; ++i)
+    {
+      int const candidate_width = this->mask_.fd_array[i] + 1;
+      if (width < candidate_width)
+        {
+          width = candidate_width;
+        }
+    }
+  return width;
+#else
+  return this->max_set () + 1;
+#endif /* ACE_WIN32 */
+}
+
 /// Checks whether handle is enabled.
 ACE_INLINE bool
 ACE_Handle_Set::is_set (ACE_HANDLE handle) const

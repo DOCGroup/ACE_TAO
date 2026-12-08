@@ -299,10 +299,7 @@ run_event_loop (u_short port)
       ACE_Time_Value const timeout (ACE_DEFAULT_TIMEOUT);
       ACE_Handle_Set temp = handle_set;
 
-      int select_width {};
-#if !defined (ACE_WIN32)
-      select_width = handle_set.max_set () + 1;
-#endif /* ! ACE_WIN32 */
+      int const select_width = handle_set.select_width ();
       int const result = ACE_OS::select (select_width, temp.fdset (), nullptr, nullptr, timeout);
       if (result == -1)
         ACE_ERROR ((LM_ERROR,

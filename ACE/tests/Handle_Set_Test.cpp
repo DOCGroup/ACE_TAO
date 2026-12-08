@@ -24,6 +24,7 @@ static void
 test_checked_operations ()
 {
   ACE_Handle_Set handle_set;
+  ACE_TEST_ASSERT (handle_set.select_width () == 0);
 
   ACE_TEST_ASSERT (handle_set.set_bit_checked (ACE_INVALID_HANDLE) == -1);
   ACE_TEST_ASSERT (ACE_OS::last_error () == EBADF);
@@ -44,6 +45,11 @@ test_checked_operations ()
       ACE_TEST_ASSERT (handle_set.set_bit_checked (handle) == 0);
     }
 #if defined (ACE_WIN32)
+  ACE_TEST_ASSERT (handle_set.select_width () == 0);
+#else
+  ACE_TEST_ASSERT (handle_set.select_width () == ACE_FD_SETSIZE);
+#endif /* ACE_WIN32 */
+#if defined (ACE_WIN32)
   ACE_HANDLE const excess_handle = reinterpret_cast<ACE_HANDLE> (
     static_cast<std::uintptr_t> (ACE_FD_SETSIZE + 1));
 #else
@@ -55,6 +61,7 @@ test_checked_operations ()
 #else
   ACE_HANDLE const handle = ACE_Handle_Set::MAXSIZE - 1;
   ACE_TEST_ASSERT (handle_set.set_bit_checked (handle) == 0);
+  ACE_TEST_ASSERT (handle_set.select_width () == ACE_Handle_Set::MAXSIZE);
   ACE_TEST_ASSERT (handle_set.is_set_checked (handle) == 1);
   ACE_TEST_ASSERT (handle_set.clr_bit_checked (handle) == 0);
   ACE_TEST_ASSERT (handle_set.is_set_checked (handle) == 0);

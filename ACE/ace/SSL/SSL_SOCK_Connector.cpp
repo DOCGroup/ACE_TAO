@@ -164,10 +164,12 @@ ACE_SSL_SOCK_Connector::ssl_connect (ACE_SSL_SOCK_Stream &new_stream,
           ACE_ASSERT (rd_handle.num_set () == 1 || wr_handle.num_set () == 1);
 
           // Block indefinitely if the timeout pointer is null.
-          int select_width {};
-#if !defined (ACE_WIN32)
-          select_width = handle + 1;
-#endif /* ACE_WIN32 */
+          int select_width = rd_handle.select_width ();
+          int const write_width = wr_handle.select_width ();
+          if (select_width < write_width)
+            {
+              select_width = write_width;
+            }
           status = ACE::select (select_width,
                                 &rd_handle,
                                 &wr_handle,

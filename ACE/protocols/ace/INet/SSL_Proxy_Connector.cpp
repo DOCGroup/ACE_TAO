@@ -148,10 +148,12 @@ namespace ACE
                 ACE_ASSERT (rd_handle.num_set () == 1 || wr_handle.num_set () == 1);
 
                 // Block indefinitely if timeout pointer is zero.
-                int select_width = 0;
-#if !defined (ACE_WIN32)
-                select_width = handle + 1;
-#endif /* ACE_WIN32 */
+                int select_width = rd_handle.select_width ();
+                int const write_width = wr_handle.select_width ();
+                if (select_width < write_width)
+                  {
+                    select_width = write_width;
+                  }
                 status = ACE::select (select_width,
                                       &rd_handle,
                                       &wr_handle,
