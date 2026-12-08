@@ -342,11 +342,7 @@ run_event_loop (u_short port)
 #if !defined (ACE_WIN32)
       select_width = handle_set.max_set () + 1;
 #endif /* ! ACE_WIN32 */
-      int result = ACE_OS::select (select_width,
-                                   temp.fdset (),
-                                   nullptr,
-                                   nullptr,
-                                   timeout);
+      int result = ACE_OS::select (select_width, temp.fdset (), nullptr, nullptr, timeout);
       if (result == -1)
         ACE_ERROR ((LM_ERROR,
                     "(%P|%t) %p\n",

@@ -130,9 +130,7 @@ server (void *arg)
 #  if !defined (ACE_WIN32)
   select_width = acceptor_handle + 1;
 #  endif /* ! ACE_WIN32 */
-  int result = ACE_OS::select (select_width,
-                               handle_set,
-                               nullptr, nullptr, std::addressof (tv));
+  int result = ACE_OS::select (select_width, handle_set, nullptr, nullptr, std::addressof (tv));
   ACE_TEST_ASSERT (tv == def_timeout);
 
   if (result == -1)
@@ -175,9 +173,7 @@ server (void *arg)
 #  if !defined (ACE_WIN32)
           stream_select_width = stream_handle + 1;
 #  endif /* ! ACE_WIN32 */
-          if (ACE_OS::select (stream_select_width,
-                              handle_set,
-                              nullptr, nullptr, nullptr) == -1)
+          if (ACE_OS::select (stream_select_width, handle_set, nullptr, nullptr, nullptr) == -1)
             ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("select")), 0);
 
           while ((r_bytes = new_stream.recv (buf, 1)) > 0)

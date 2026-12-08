@@ -82,12 +82,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 #else
       int const width = read_handle + 1;
 #endif
-      result = ACE_OS::select (
-        width,
-        dummy_handle_set,
-        nullptr,
-        nullptr,
-        std::addressof (timeout));
+      result = ACE_OS::select (width, dummy_handle_set, nullptr, nullptr, std::addressof (timeout));
       ACE_ASSERT (result == 0);
 
       // Note the time after select
