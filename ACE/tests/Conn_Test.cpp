@@ -144,8 +144,6 @@ Svc_Handler::recv_data ()
       return;
     }
 #endif /* ! ACE_WIN32 */
-  handle_set.set_bit (handle);
-
   char const *t = ACE_ALPHABET;
 
   // Read data from client (terminate on error).
@@ -158,11 +156,22 @@ Svc_Handler::recv_data ()
 #if !defined (ACE_WIN32)
       select_width = handle + 1;
 #endif /* ! ACE_WIN32 */
-      if (ACE_OS::select (select_width, handle_set) == -1)
+      int result;
+      do
+        {
+          handle_set.reset ();
+          handle_set.set_bit (handle);
+          result = ACE_OS::select (select_width, handle_set);
+        }
+      while (result == -1 && errno == EINTR);
+
+      if (result == -1)
         {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("(%P|%t) %p\n"),
                       ACE_TEXT ("select")));
+          new_stream.close ();
+          return;
         }
       else
         {
