@@ -137,9 +137,9 @@ test_construction_and_copy ()
   ACE_TEST_ASSERT (empty.max_set () == ACE_INVALID_HANDLE);
 
   ACE_Handle_Set populated;
-  for (ACE_HANDLE handle : handles)
+  for (size_t i {}; i < handle_count; ++i)
     {
-      ACE_TEST_ASSERT (populated.set_bit_checked (handle) == 0);
+      ACE_TEST_ASSERT (populated.set_bit_checked (handles[i]) == 0);
     }
   check_contents (populated, handles, handle_count);
 
@@ -183,9 +183,9 @@ test_construction_and_copy ()
   // A set emptied with clr_bit() can be copied and reused; only the new
   // bit may show up afterwards.
   ACE_Handle_Set emptied (populated);
-  for (ACE_HANDLE handle : handles)
+  for (size_t i {}; i < handle_count; ++i)
     {
-      emptied.clr_bit (handle);
+      emptied.clr_bit (handles[i]);
     }
   check_contents (emptied, nullptr, 0);
   ACE_Handle_Set copy_of_emptied (emptied);
@@ -273,8 +273,9 @@ test_partial_sync ()
       ACE_TEST_ASSERT (handle_set.select_width () == high + 1);
     }
 
-  // The word holding the last handle below the width is kept whole, so the
-  // older sync (max_set ()) idiom does not drop the highest handle.
+  // The word holding handle width - 1 is kept whole. A width one short of
+  // the highest handle therefore keeps that handle when it shares a word
+  // with a lower handle...
   if (ACE_Handle_Set::MAXSIZE > 7)
     {
       ACE_Handle_Set handle_set;
@@ -283,6 +284,23 @@ test_partial_sync ()
       handle_set.sync (handle_set.max_set ());
       check_consistent (handle_set);
       ACE_TEST_ASSERT (handle_set.num_set () == 2 && handle_set.is_set (7));
+    }
+
+  // ...but not when it is the first handle of a new word. Callers that
+  // want to keep the highest handle must pass select_width ().
+  if (ACE_Handle_Set::MAXSIZE > word_bits)
+    {
+      ACE_Handle_Set handle_set;
+      ACE_TEST_ASSERT (handle_set.set_bit_checked (3) == 0);
+      ACE_TEST_ASSERT (handle_set.set_bit_checked (word_bits) == 0);
+      ACE_Handle_Set short_width (handle_set);
+      short_width.sync (short_width.max_set ());
+      check_consistent (short_width);
+      ACE_TEST_ASSERT (short_width.num_set () == 1 && !short_width.is_set (word_bits));
+
+      handle_set.sync (handle_set.select_width ());
+      check_consistent (handle_set);
+      ACE_TEST_ASSERT (handle_set.num_set () == 2 && handle_set.is_set (word_bits));
     }
 
   // Whatever the width, the result is consistent and every handle below

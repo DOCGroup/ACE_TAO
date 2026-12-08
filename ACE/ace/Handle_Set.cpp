@@ -198,8 +198,9 @@ ACE_Handle_Set::sync (ACE_HANDLE max)
   int const last_word = (max - 1) / WORDSIZE;
 
   // Discard the words above the scanned range so membership always
-  // matches the count. The last scanned word is kept and counted whole,
-  // which also keeps the older sync (max_set ()) idiom working.
+  // matches the count. The last scanned word is kept and counted whole.
+  // Pass select_width () (highest handle + 1) to keep the highest handle;
+  // a smaller width drops it whenever it starts a new word.
   for (int i = last_word + 1; i < NUM_WORDS; ++i)
     {
       maskp[i] = 0;
