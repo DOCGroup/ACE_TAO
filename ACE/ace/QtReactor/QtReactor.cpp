@@ -670,13 +670,14 @@ ACE_QtReactor::wait_for_multiple_events (
   ACE_TRACE ("ACE_QtReactor::wait_for_multiple_events");
 
   int nfound {};
+  int width {};
   do
   {
     max_wait_time = this->timer_queue_->calculate_timeout (max_wait_time);
-    int const width = this->wait_set_.select_width ();
     handle_set.rd_mask_ = this->wait_set_.rd_mask_;
     handle_set.wr_mask_ = this->wait_set_.wr_mask_;
     handle_set.ex_mask_ = this->wait_set_.ex_mask_;
+    width = handle_set.select_width ();
 
     nfound = QtWaitForMultipleEvents (width,
                                       handle_set,
@@ -686,9 +687,9 @@ ACE_QtReactor::wait_for_multiple_events (
   if (nfound > 0)
   {
 #if !defined (ACE_WIN32)
-    handle_set.rd_mask_.sync (this->handler_rep_.max_handlep1 ());
-    handle_set.wr_mask_.sync (this->handler_rep_.max_handlep1 ());
-    handle_set.ex_mask_.sync (this->handler_rep_.max_handlep1 ());
+    handle_set.rd_mask_.sync (width);
+    handle_set.wr_mask_.sync (width);
+    handle_set.ex_mask_.sync (width);
 #endif /* ACE_WIN32 */
   }
 

@@ -1,5 +1,6 @@
 #include "ace/Log_Category.h"
 #include "ace/OS_NS_errno.h"
+#include <algorithm>
 #include <memory>
 
 #if defined (ACE_HAS_STRINGS)
@@ -81,10 +82,7 @@ ACE_Handle_Set::select_width () const
   for (u_int i {}; i < this->mask_.fd_count; ++i)
     {
       int const candidate_width = this->mask_.fd_array[i] + 1;
-      if (width < candidate_width)
-        {
-          width = candidate_width;
-        }
+      width = (std::max) (width, candidate_width);
     }
   return width;
 #else
