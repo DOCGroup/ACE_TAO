@@ -202,7 +202,7 @@ ACE_Handle_Set::sync (ACE_HANDLE max)
       return;
     }
 
-  // A zero select width leaves all native bits untouched.
+  // A zero width rescans the full bitmap (select() with width 0 leaves the sets untouched).
   max = max == 0 ? ACE_Handle_Set::MAXSIZE : (std::min) (max, ACE_Handle_Set::MAXSIZE);
   for (int i = (max - 1) / WORDSIZE;
        i >= 0;
