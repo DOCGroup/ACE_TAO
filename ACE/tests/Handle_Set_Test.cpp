@@ -15,7 +15,114 @@
 #include "ace/OS_NS_stdlib.h"
 #include "ace/Profile_Timer.h"
 #include "ace/Handle_Set.h"
+#include "ace/ACE.h"
+#include "ace/INET_Addr.h"
+#include "ace/SOCK_Dgram.h"
 #include "ace/Containers.h"
+
+#include <cstdint>
+#include <utility>
+
+static void
+test_checked_operations ()
+{
+  ACE_Handle_Set handle_set;
+  ACE_TEST_ASSERT (handle_set.select_width () == 0);
+  handle_set.sync (0);
+  ACE_TEST_ASSERT (handle_set.num_set () == 0);
+  ACE_TEST_ASSERT (handle_set.select_width () == 0);
+#if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  ACE_TEST_ASSERT (handle_set.set_bit_checked (0) == 0);
+  handle_set.sync (0);
+  ACE_TEST_ASSERT (handle_set.is_set (0));
+  ACE_TEST_ASSERT (handle_set.num_set () == 1);
+  ACE_TEST_ASSERT (handle_set.select_width () == 1);
+  ACE_TEST_ASSERT (handle_set.set_bit_checked (ACE_FD_SETSIZE - 1) == 0);
+  handle_set.sync (0);
+  ACE_TEST_ASSERT (handle_set.num_set () == 2);
+  ACE_TEST_ASSERT (handle_set.select_width () == ACE_FD_SETSIZE);
+  handle_set.reset ();
+#endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
+
+  ACE_TEST_ASSERT (handle_set.set_bit_checked (ACE_INVALID_HANDLE) == -1);
+  ACE_TEST_ASSERT (ACE_OS::last_error () == EBADF);
+  ACE_TEST_ASSERT (handle_set.is_set_checked (ACE_INVALID_HANDLE) == -1);
+  ACE_TEST_ASSERT (ACE_OS::last_error () == EBADF);
+  ACE_TEST_ASSERT (handle_set.clr_bit_checked (ACE_INVALID_HANDLE) == -1);
+  ACE_TEST_ASSERT (ACE_OS::last_error () == EBADF);
+
+#if defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  for (int i = 0; i < ACE_FD_SETSIZE; ++i)
+    {
+#if defined (ACE_WIN32)
+      ACE_HANDLE const handle = reinterpret_cast<ACE_HANDLE> (
+        static_cast<std::uintptr_t> (i + 1));
+#else
+      ACE_HANDLE const handle = static_cast<ACE_HANDLE> (i);
+#endif /* ACE_WIN32 */
+      ACE_TEST_ASSERT (handle_set.set_bit_checked (handle) == 0);
+    }
+#if defined (ACE_WIN32)
+  ACE_TEST_ASSERT (handle_set.select_width () == 0);
+#else
+  ACE_TEST_ASSERT (handle_set.select_width () == ACE_FD_SETSIZE);
+#endif /* ACE_WIN32 */
+#if defined (ACE_WIN32)
+  ACE_HANDLE const excess_handle = reinterpret_cast<ACE_HANDLE> (
+    static_cast<std::uintptr_t> (ACE_FD_SETSIZE + 1));
+#else
+  ACE_HANDLE const excess_handle = static_cast<ACE_HANDLE> (ACE_FD_SETSIZE);
+#endif /* ACE_WIN32 */
+  ACE_TEST_ASSERT (handle_set.set_bit_checked (
+                     excess_handle) == -1);
+  ACE_TEST_ASSERT (ACE_OS::last_error () == ENOSPC);
+#else
+  ACE_HANDLE const handle = ACE_FD_SETSIZE - 1;
+  ACE_TEST_ASSERT (handle_set.set_bit_checked (handle) == 0);
+  ACE_TEST_ASSERT (handle_set.select_width () == ACE_FD_SETSIZE);
+  handle_set.sync (ACE_FD_SETSIZE + 1);
+  ACE_TEST_ASSERT (handle_set.num_set () == 1);
+  ACE_TEST_ASSERT (handle_set.is_set_checked (handle) == 1);
+  ACE_TEST_ASSERT (handle_set.clr_bit_checked (handle) == 0);
+  ACE_TEST_ASSERT (handle_set.is_set_checked (handle) == 0);
+
+  ACE_HANDLE const out_of_range = ACE_FD_SETSIZE;
+  ACE_TEST_ASSERT (handle_set.set_bit_checked (out_of_range) == -1);
+  ACE_TEST_ASSERT (ACE_OS::last_error () == EINVAL);
+  ACE_TEST_ASSERT (handle_set.is_set_checked (out_of_range) == -1);
+  ACE_TEST_ASSERT (ACE_OS::last_error () == EINVAL);
+  ACE_TEST_ASSERT (handle_set.clr_bit_checked (out_of_range) == -1);
+  ACE_TEST_ASSERT (ACE_OS::last_error () == EINVAL);
+#endif /* ACE_HANDLE_SET_USES_FD_ARRAY */
+}
+
+static void
+test_select_timeout ()
+{
+  ACE_SOCK_Dgram socket;
+  ACE_INET_Addr const address (static_cast<u_short> (0), INADDR_LOOPBACK);
+  ACE_TEST_ASSERT (socket.open (address) == 0);
+  ACE_HANDLE const handle = socket.get_handle ();
+  ACE_Handle_Set original;
+  ACE_TEST_ASSERT (original.set_bit_checked (handle) == 0);
+
+  ACE_Handle_Set read_set (*original.fdset ());
+  fd_set *native = read_set;
+  ACE_TEST_ASSERT (native != nullptr && native == read_set.fdset ());
+  ACE_TEST_ASSERT (read_set.num_set () == 1 && read_set.is_set (handle));
+  ACE_TEST_ASSERT (ACE::select (read_set.select_width (), read_set,
+                                &ACE_Time_Value::zero) == 0);
+  ACE_TEST_ASSERT (!read_set.is_set (handle) && read_set.num_set () == 0);
+  ACE_TEST_ASSERT (read_set.select_width () == 0 && read_set.fdset () == nullptr);
+
+  ACE_Handle_Set except_set (original);
+  read_set = original;
+  ACE_TEST_ASSERT (ACE::select (read_set.select_width (), &read_set, nullptr,
+                                &except_set, &ACE_Time_Value::zero) == 0);
+  ACE_TEST_ASSERT (read_set.num_set () == 0 && read_set.select_width () == 0);
+  ACE_TEST_ASSERT (except_set.num_set () == 0 && except_set.select_width () == 0);
+  ACE_TEST_ASSERT (socket.close () == 0);
+}
 
 static void
 test_duplicates (size_t count)
@@ -31,14 +138,16 @@ test_duplicates (size_t count)
 
   u_int seed = (u_int) ACE_OS::time (nullptr);
 
-  for (size_t i = 0; i < count; i++)
+  for (size_t i {}; i < count; ++i)
     {
       size_t const handle = static_cast<size_t> (ACE_OS::rand_r (&seed) % ACE_Handle_Set::MAXSIZE);
 
       if (ACE_ODD (handle))
         {
           if (handle_set.is_set ((ACE_HANDLE) handle))
-            ++duplicates;
+            {
+              ++duplicates;
+            }
 
           handle_set.set_bit ((ACE_HANDLE) handle);
           ++sets;
@@ -46,7 +155,9 @@ test_duplicates (size_t count)
       else
         {
           if (handle_set.is_set ((ACE_HANDLE) handle))
-            --duplicates;
+            {
+              --duplicates;
+            }
 
           handle_set.clr_bit ((ACE_HANDLE) handle);
           ++clears;
@@ -59,10 +170,10 @@ test_duplicates (size_t count)
   ACE_Handle_Set copy_set (handle_set);
   ACE_TEST_ASSERT (copy_set.num_set () + duplicates == sets);
 
-  ACE_Handle_Set move_set (std::move(handle_set));
+  ACE_Handle_Set const move_set (std::move (handle_set));
   ACE_TEST_ASSERT (move_set.num_set () + duplicates == sets);
 
-  ACE_Handle_Set move_assign = std::move(copy_set);
+  ACE_Handle_Set const move_assign = std::move (copy_set);
   ACE_TEST_ASSERT (move_assign.num_set () + duplicates == sets);
 }
 
@@ -129,7 +240,7 @@ test_boundaries ()
 #endif /* ACE_WIN64 */
   for (int i = 0;
        handle_vector[i] != ACE_INVALID_HANDLE;
-       i++)
+       ++i)
     {
       if (handle_vector[i] < (ACE_HANDLE) ACE_DEFAULT_SELECT_REACTOR_SIZE)
         {
@@ -148,11 +259,11 @@ test_boundaries ()
        )
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("obtained handle %d\n"),
+                  ACE_TEXT ("obtained handle %H\n"),
                   handle));
       int const done = set.remove (handle);
       ACE_TEST_ASSERT (done == 0);
-      count++;
+      ++count;
     }
 
   ACE_TEST_ASSERT (count == handle_set.num_set ());
@@ -165,21 +276,25 @@ test_performance (size_t max_handles,
   ACE_Handle_Set handle_set;
   size_t i;
 
-  for (i = 0; i < max_handles; i++)
-    handle_set.set_bit ((ACE_HANDLE) i);
+  for (i = 0; i < max_handles; ++i)
+    {
+      handle_set.set_bit ((ACE_HANDLE) i);
+    }
 
   ACE_Profile_Timer timer;
   size_t count = 0;
 
   timer.start ();
 
-  for (i = 0; i < max_iterations; i++)
+  for (i = 0; i < max_iterations; ++i)
     {
       ACE_Handle_Set_Iterator iter (handle_set);
 
       // Only iterate up to <handle_set.max_set ()>.
       while (iter () != ACE_INVALID_HANDLE)
-        count++;
+        {
+          ++count;
+        }
     }
 
   timer.stop ();
@@ -198,7 +313,7 @@ test_performance (size_t max_handles,
               et.system_time));
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("time per each of the %d calls = %f usecs\n"),
+              ACE_TEXT ("time per each of the %B calls = %f usecs\n"),
               count,
               et.real_time / double (count) * 1000000));
 }
@@ -208,14 +323,17 @@ run_main (int argc, ACE_TCHAR *argv[])
 {
   ACE_START_TEST (ACE_TEXT ("Handle_Set_Test"));
 
-  int count = argc > 1
+  test_checked_operations ();
+  test_select_timeout ();
+
+  int const count = argc > 1
     ? ACE_OS::atoi (argv[1])
     : ACE_Handle_Set::MAXSIZE;
-  size_t max_handles =
+  size_t const max_handles =
     argc > 2
     ? ACE_OS::atoi (argv[2])
     : ACE_Handle_Set::MAXSIZE;
-  size_t max_iterations =
+  size_t const max_iterations =
     argc > 3
     ? ACE_OS::atoi (argv[3])
     : ACE_MAX_ITERATIONS;
