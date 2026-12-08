@@ -297,6 +297,7 @@ spawn ()
                       1));
           /* NOTREACHED */
         case 0:
+          peer_acceptor.close ();
           client (std::addressof (server_addr));
           ACE_OS::exit (0);
           /* NOTREACHED */
