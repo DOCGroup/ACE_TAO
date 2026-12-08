@@ -917,8 +917,6 @@ Svc_Handler::wait_for_completion(Direction direction)
       return false;
     }
 #endif /* ! ACE_WIN32 */
-  handle_set.set_bit (handle);
-
   // Since we're in non-blocking mode we need to use <select> to
   // avoid busy waiting.
   int select_width {};
@@ -926,10 +924,18 @@ Svc_Handler::wait_for_completion(Direction direction)
   select_width = handle + 1;
 #endif /* ! ACE_WIN32 */
 
-  int result =
-   (direction == READX) ?
-    ACE_OS::select (select_width, handle_set, nullptr, nullptr, &DEFAULT_TIME_VALUE) :
-    ACE_OS::select (select_width, nullptr, handle_set, nullptr, &DEFAULT_TIME_VALUE);
+  int result;
+  do
+    {
+      handle_set.reset ();
+      handle_set.set_bit (handle);
+      result =
+        (direction == READX) ?
+        ACE_OS::select (select_width, handle_set, nullptr, nullptr, &DEFAULT_TIME_VALUE) :
+        ACE_OS::select (select_width, nullptr, handle_set, nullptr, &DEFAULT_TIME_VALUE);
+    }
+  while (result == -1 && errno == EINTR);
+
   return result != -1;
 }
 
