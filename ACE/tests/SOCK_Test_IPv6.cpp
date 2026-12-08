@@ -115,16 +115,15 @@ server (void *arg)
 
   handle_set.reset ();
   ACE_HANDLE const acceptor_handle = peer_acceptor->get_handle ();
-#if !defined (ACE_WIN32)
-  if (acceptor_handle < 0 || acceptor_handle >= ACE_FD_SETSIZE)
+  if (handle_set.set_bit_checked (acceptor_handle) == -1)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) acceptor handle exceeds FD_SETSIZE\n")));
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("set_bit_checked")));
       peer_acceptor->close ();
       ACE_TEST_ASSERT (0);
       return ACE_THR_FUNC_RETURN_NULL;
     }
-#endif /* ! ACE_WIN32 */
   int select_width {};
 #  if !defined (ACE_WIN32)
   select_width = acceptor_handle + 1;
@@ -133,7 +132,13 @@ server (void *arg)
   do
     {
       handle_set.reset ();
-      handle_set.set_bit (acceptor_handle);
+      if (handle_set.set_bit_checked (acceptor_handle) == -1)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) %p\n"),
+                      ACE_TEXT ("set_bit_checked")));
+          return ACE_THR_FUNC_RETURN_NULL;
+        }
       result = ACE_OS::select (select_width, handle_set, nullptr, nullptr, std::addressof (tv));
     }
   while (result == -1 && errno == EINTR);
@@ -162,15 +167,14 @@ server (void *arg)
 
       handle_set.reset ();
       ACE_HANDLE const stream_handle = new_stream.get_handle ();
-#if !defined (ACE_WIN32)
-      if (stream_handle < 0 || stream_handle >= ACE_FD_SETSIZE)
+      if (handle_set.set_bit_checked (stream_handle) == -1)
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("(%P|%t) stream handle exceeds FD_SETSIZE\n")));
+                      ACE_TEXT ("(%P|%t) %p\n"),
+                      ACE_TEXT ("set_bit_checked")));
           new_stream.close ();
           return ACE_THR_FUNC_RETURN_NULL;
         }
-#endif /* ! ACE_WIN32 */
       // Read data from client (terminate on error).
       for (ssize_t r_bytes; ;)
         {
@@ -182,7 +186,13 @@ server (void *arg)
           do
             {
               handle_set.reset ();
-              handle_set.set_bit (stream_handle);
+              if (handle_set.set_bit_checked (stream_handle) == -1)
+                {
+                  ACE_ERROR ((LM_ERROR,
+                              ACE_TEXT ("(%P|%t) %p\n"),
+                              ACE_TEXT ("set_bit_checked")));
+                  return ACE_THR_FUNC_RETURN_NULL;
+                }
               select_result = ACE_OS::select (stream_select_width, handle_set, nullptr, nullptr, nullptr);
             }
           while (select_result == -1 && errno == EINTR);

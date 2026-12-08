@@ -1,8 +1,10 @@
 USER VISIBLE CHANGES BETWEEN ACE-8.0.8 and ACE-8.0.9
 ====================================================
 
-. Added `ACE_Select_Reactor_Handler_Repository::select_width()` to centralize
-  the platform-specific width passed to `select()`
+. Added the checked `ACE_Handle_Set::set_bit_checked()`,
+  `clr_bit_checked()`, and `is_set_checked()` operations. Also added
+  `ACE_Select_Reactor_Handler_Repository::select_width()` to centralize the
+  platform-specific width passed to `select()`.
 
 USER VISIBLE CHANGES BETWEEN ACE-8.0.7 and ACE-8.0.8
 ====================================================

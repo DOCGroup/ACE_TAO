@@ -112,12 +112,18 @@ ACE_XtReactor::InputCallbackProc (XtPointer closure,
   // Deal with one file event.
 
   // - read which kind of event
-  if (self->wait_set_.rd_mask_.is_set (handle))
-    wait_set.rd_mask_.set_bit (handle);
-  if (self->wait_set_.wr_mask_.is_set (handle))
-    wait_set.wr_mask_.set_bit (handle);
-  if (self->wait_set_.ex_mask_.is_set (handle))
-    wait_set.ex_mask_.set_bit (handle);
+  if (self->wait_set_.rd_mask_.is_set_checked (handle) == 1)
+    {
+      (void) wait_set.rd_mask_.set_bit_checked (handle);
+    }
+  if (self->wait_set_.wr_mask_.is_set_checked (handle) == 1)
+    {
+      (void) wait_set.wr_mask_.set_bit_checked (handle);
+    }
+  if (self->wait_set_.ex_mask_.is_set_checked (handle) == 1)
+    {
+      (void) wait_set.ex_mask_.set_bit_checked (handle);
+    }
 
   int result = ACE_OS::select (*source + 1,
                                wait_set.rd_mask_,
@@ -129,12 +135,18 @@ ACE_XtReactor::InputCallbackProc (XtPointer closure,
   // - Use only that one file event (removes events for other files).
   if (result > 0)
     {
-      if (wait_set.rd_mask_.is_set (handle))
-        dispatch_set.rd_mask_.set_bit (handle);
-      if (wait_set.wr_mask_.is_set (handle))
-        dispatch_set.wr_mask_.set_bit (handle);
-      if (wait_set.ex_mask_.is_set (handle))
-        dispatch_set.ex_mask_.set_bit (handle);
+      if (wait_set.rd_mask_.is_set_checked (handle) == 1)
+        {
+          (void) dispatch_set.rd_mask_.set_bit_checked (handle);
+        }
+      if (wait_set.wr_mask_.is_set_checked (handle) == 1)
+        {
+          (void) dispatch_set.wr_mask_.set_bit_checked (handle);
+        }
+      if (wait_set.ex_mask_.is_set_checked (handle) == 1)
+        {
+          (void) dispatch_set.ex_mask_.set_bit_checked (handle);
+        }
 
       self->dispatch (1, dispatch_set);
     }

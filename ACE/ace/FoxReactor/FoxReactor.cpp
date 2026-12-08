@@ -116,18 +116,18 @@ long ACE_FoxReactor::onFileEvents(FXObject* /* ob */, FXSelector se, void* handl
   ACE_Select_Reactor_Handle_Set dispatch_set;
   bool f=false;
   if(sel==SEL_IO_READ){
-    dispatch_set.rd_mask_.set_bit(ACE_HANDLE(reinterpret_cast<FXival>(handle)));
-    f=true;
+    f = dispatch_set.rd_mask_.set_bit_checked (
+      ACE_HANDLE(reinterpret_cast<FXival>(handle))) == 0;
   }
   else
   if(sel==SEL_IO_WRITE){
-    dispatch_set.wr_mask_.set_bit(ACE_HANDLE(reinterpret_cast<FXival>(handle)));
-    f=true;
+    f = dispatch_set.wr_mask_.set_bit_checked (
+      ACE_HANDLE(reinterpret_cast<FXival>(handle))) == 0;
   }
   else
   if(sel==SEL_IO_EXCEPT){
-    dispatch_set.ex_mask_.set_bit(ACE_HANDLE(reinterpret_cast<FXival>(handle)));
-    f=true;
+    f = dispatch_set.ex_mask_.set_bit_checked (
+      ACE_HANDLE(reinterpret_cast<FXival>(handle))) == 0;
   };
   if(f) dispatch (1, dispatch_set);
 

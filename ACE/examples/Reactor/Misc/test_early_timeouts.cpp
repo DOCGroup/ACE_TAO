@@ -59,19 +59,14 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_ASSERT (result == 0);
   ACE_UNUSED_ARG (result); // To avoid compile warning with ACE_NDEBUG.
   ACE_HANDLE const read_handle = dummy_pipe.read_handle ();
-#if !defined (ACE_WIN32)
-  if (read_handle < 0 || read_handle >= ACE_FD_SETSIZE)
-    {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("pipe handle exceeds FD_SETSIZE\n")),
-                        1);
-    }
-#endif /* ! ACE_WIN32 */
   for (int i = 1; i <= iterations; ++i)
     {
       // select modifies the descriptor set, so restore it each time.
       dummy_handle_set.reset ();
-      dummy_handle_set.set_bit (read_handle);
+      if (dummy_handle_set.set_bit_checked (read_handle) == -1)
+        {
+          ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "set_bit_checked"), 1);
+        }
 
       // Note the time before select
       starting_time_of_day = ACE_OS::gettimeofday ();

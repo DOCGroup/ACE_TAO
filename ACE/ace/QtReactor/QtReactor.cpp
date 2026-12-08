@@ -158,7 +158,7 @@ ACE_QtReactor::read_event (ACE_QT_HANDLE_TYPE p_handle)
   // The core of read event handling
   ACE_Select_Reactor_Handle_Set dispatch_set;
 
-  dispatch_set.rd_mask_.set_bit ( handle );
+  (void) dispatch_set.rd_mask_.set_bit_checked (handle);
   this->dispatch (1, dispatch_set);
 
 #ifdef ACE_QTREACTOR_CLEAR_PENDING_EVENTS
@@ -192,7 +192,10 @@ ACE_QtReactor::write_event (ACE_QT_HANDLE_TYPE p_handle)
   // The core of write event handling
   ACE_Select_Reactor_Handle_Set dispatch_set;
 
-  dispatch_set.wr_mask_.set_bit( handle );
+  if (dispatch_set.wr_mask_.set_bit_checked (handle) == -1)
+    {
+      return;
+    }
   this->dispatch (1, dispatch_set);
 
 #ifdef ACE_QTREACTOR_CLEAR_PENDING_EVENTS
@@ -226,7 +229,10 @@ ACE_QtReactor::exception_event (ACE_QT_HANDLE_TYPE p_handle)
   // The core of exception event handling
   ACE_Select_Reactor_Handle_Set dispatch_set;
 
-  dispatch_set.ex_mask_.set_bit( handle );
+  if (dispatch_set.ex_mask_.set_bit_checked (handle) == -1)
+    {
+      return;
+    }
   dispatch (1, dispatch_set);
 
 #ifdef ACE_QTREACTOR_CLEAR_PENDING_EVENTS

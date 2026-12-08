@@ -824,7 +824,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::notify_handle
   if (status < 0)
     this->remove_handler_i (handle, mask);
   else if (status > 0)
-    ready_mask.set_bit (handle);
+    (void) ready_mask.set_bit_checked (handle);
 
   // Call remove_reference() if needed.
   if (reference_counting_required)
@@ -894,13 +894,13 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::handler_i
     {
       if ((ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK)
            || ACE_BIT_ENABLED (mask, ACE_Event_Handler::ACCEPT_MASK))
-          && this->wait_set_.rd_mask_.is_set (handle) == 0)
+          && this->wait_set_.rd_mask_.is_set_checked (handle) != 1)
         return -1;
       if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::WRITE_MASK)
-          && this->wait_set_.wr_mask_.is_set (handle) == 0)
+          && this->wait_set_.wr_mask_.is_set_checked (handle) != 1)
         return -1;
       if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::EXCEPT_MASK)
-          && this->wait_set_.ex_mask_.is_set (handle) == 0)
+          && this->wait_set_.ex_mask_.is_set_checked (handle) != 1)
         return -1;
     }
 
@@ -922,20 +922,29 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::resume_i (ACE_HANDLE handle)
   if (this->handler_rep_.find (handle) == 0)
     return -1;
 
-  if (this->suspend_set_.rd_mask_.is_set (handle))
+  if (this->suspend_set_.rd_mask_.is_set_checked (handle) == 1)
     {
-      this->wait_set_.rd_mask_.set_bit (handle);
-      this->suspend_set_.rd_mask_.clr_bit (handle);
+      if (this->wait_set_.rd_mask_.set_bit_checked (handle) == -1
+          || this->suspend_set_.rd_mask_.clr_bit_checked (handle) == -1)
+        {
+          return -1;
+        }
     }
-  if (this->suspend_set_.wr_mask_.is_set (handle))
+  if (this->suspend_set_.wr_mask_.is_set_checked (handle) == 1)
     {
-      this->wait_set_.wr_mask_.set_bit (handle);
-      this->suspend_set_.wr_mask_.clr_bit (handle);
+      if (this->wait_set_.wr_mask_.set_bit_checked (handle) == -1
+          || this->suspend_set_.wr_mask_.clr_bit_checked (handle) == -1)
+        {
+          return -1;
+        }
     }
-  if (this->suspend_set_.ex_mask_.is_set (handle))
+  if (this->suspend_set_.ex_mask_.is_set_checked (handle) == 1)
     {
-      this->wait_set_.ex_mask_.set_bit (handle);
-      this->suspend_set_.ex_mask_.clr_bit (handle);
+      if (this->wait_set_.ex_mask_.set_bit_checked (handle) == -1
+          || this->suspend_set_.ex_mask_.clr_bit_checked (handle) == -1)
+        {
+          return -1;
+        }
     }
   return 0;
 }
@@ -949,20 +958,29 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::suspend_i (ACE_HANDLE handle)
   if (this->handler_rep_.find (handle) == 0)
     return -1;
 
-  if (this->wait_set_.rd_mask_.is_set (handle))
+  if (this->wait_set_.rd_mask_.is_set_checked (handle) == 1)
     {
-      this->suspend_set_.rd_mask_.set_bit (handle);
-      this->wait_set_.rd_mask_.clr_bit (handle);
+      if (this->suspend_set_.rd_mask_.set_bit_checked (handle) == -1
+          || this->wait_set_.rd_mask_.clr_bit_checked (handle) == -1)
+        {
+          return -1;
+        }
     }
-  if (this->wait_set_.wr_mask_.is_set (handle))
+  if (this->wait_set_.wr_mask_.is_set_checked (handle) == 1)
     {
-      this->suspend_set_.wr_mask_.set_bit (handle);
-      this->wait_set_.wr_mask_.clr_bit (handle);
+      if (this->suspend_set_.wr_mask_.set_bit_checked (handle) == -1
+          || this->wait_set_.wr_mask_.clr_bit_checked (handle) == -1)
+        {
+          return -1;
+        }
     }
-  if (this->wait_set_.ex_mask_.is_set (handle))
+  if (this->wait_set_.ex_mask_.is_set_checked (handle) == 1)
     {
-      this->suspend_set_.ex_mask_.set_bit (handle);
-      this->wait_set_.ex_mask_.clr_bit (handle);
+      if (this->suspend_set_.ex_mask_.set_bit_checked (handle) == -1
+          || this->wait_set_.ex_mask_.clr_bit_checked (handle) == -1)
+        {
+          return -1;
+        }
     }
 
   // Kobi: we need to remove that handle from the
@@ -981,9 +999,9 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::is_suspended_i (ACE_HANDLE handl
   if (this->handler_rep_.find (handle) == 0)
     return 0;
 
-  return this->suspend_set_.rd_mask_.is_set (handle) ||
-         this->suspend_set_.wr_mask_.is_set (handle) ||
-         this->suspend_set_.ex_mask_.is_set (handle);
+  return this->suspend_set_.rd_mask_.is_set_checked (handle) == 1 ||
+         this->suspend_set_.wr_mask_.is_set_checked (handle) == 1 ||
+         this->suspend_set_.ex_mask_.is_set_checked (handle) == 1;
 }
 
 // Must be called with locks held
@@ -1478,10 +1496,20 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::check_handles ()
   ACE_Handle_Set check_set (this->wait_set_.rd_mask_);
   ACE_Handle_Set_Iterator wr_iter (this->wait_set_.wr_mask_);
   while ((h = wr_iter ()) != ACE_INVALID_HANDLE)
-    check_set.set_bit (h);
+    {
+      if (check_set.set_bit_checked (h) == -1)
+        {
+          return -1;
+        }
+    }
   ACE_Handle_Set_Iterator ex_iter (this->wait_set_.ex_mask_);
   while ((h = ex_iter ()) != ACE_INVALID_HANDLE)
-    check_set.set_bit (h);
+    {
+      if (check_set.set_bit_checked (h) == -1)
+        {
+          return -1;
+        }
+    }
 
   ACE_Handle_Set_Iterator check_iter (check_set);
   while ((h = check_iter ()) != ACE_INVALID_HANDLE)
@@ -1494,7 +1522,10 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::check_handles ()
       // pSOS needs to do it this way because file handles and socket handles
       // are maintained by separate pieces of the system.  VxWorks needs the select
       // variant since fstat always returns an error on socket FDs.
-      rd_mask.set_bit (h);
+      if (rd_mask.set_bit_checked (h) == -1)
+        {
+          return -1;
+        }
 
 #  if defined (ACE_WIN32)
       // This arg is ignored on Windows and causes pointer truncation
@@ -1510,11 +1541,11 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::check_handles ()
         {
           result = 1;
           this->remove_handler_i (h, ACE_Event_Handler::ALL_EVENTS_MASK);
-          this->wait_set_.rd_mask_.clr_bit (h);
-          this->wait_set_.wr_mask_.clr_bit (h);
-          this->wait_set_.ex_mask_.clr_bit (h);
+          (void) this->wait_set_.rd_mask_.clr_bit_checked (h);
+          (void) this->wait_set_.wr_mask_.clr_bit_checked (h);
+          (void) this->wait_set_.ex_mask_.clr_bit_checked (h);
         }
-      rd_mask.clr_bit (h);
+      (void) rd_mask.clr_bit_checked (h);
 #else /* !ACE_WIN32 && !MVS && !VXWORKS */
       struct stat temp;
 

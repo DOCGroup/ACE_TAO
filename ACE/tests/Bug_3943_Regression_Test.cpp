@@ -910,13 +910,10 @@ Svc_Handler::wait_for_completion(Direction direction)
 
   ACE_Handle_Set handle_set;
   ACE_HANDLE const handle = new_stream.get_handle ();
-#if !defined (ACE_WIN32)
-  if (handle < 0 || handle >= ACE_FD_SETSIZE)
+  if (handle_set.set_bit_checked (handle) == -1)
     {
-      errno = EINVAL;
       return false;
     }
-#endif /* ! ACE_WIN32 */
   // Since we're in non-blocking mode we need to use <select> to
   // avoid busy waiting.
   int select_width {};
@@ -928,7 +925,10 @@ Svc_Handler::wait_for_completion(Direction direction)
   do
     {
       handle_set.reset ();
-      handle_set.set_bit (handle);
+      if (handle_set.set_bit_checked (handle) == -1)
+        {
+          return false;
+        }
       result =
         (direction == READX) ?
         ACE_OS::select (select_width, handle_set, nullptr, nullptr, std::addressof (DEFAULT_TIME_VALUE)) :

@@ -1307,8 +1307,7 @@ ACE_Process_Options::command_line_argv ()
 int
 ACE_Process_Options::pass_handle (ACE_HANDLE h)
 {
-  this->handles_passed_.set_bit (h);
-  return 0;
+  return this->handles_passed_.set_bit_checked (h);
 }
 
 // Get a copy of the handles the ACE_Process_Options duplicated

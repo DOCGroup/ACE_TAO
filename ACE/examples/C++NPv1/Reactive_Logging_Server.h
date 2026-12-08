@@ -27,7 +27,10 @@ protected:
 
   virtual int open (u_short logger_port) {
     Iterative_Logging_Server::open (logger_port);
-    master_handle_set_.set_bit (acceptor ().get_handle ());
+    if (master_handle_set_.set_bit_checked (acceptor ().get_handle ()) == -1)
+      {
+        return -1;
+      }
     acceptor ().enable (ACE_NONBLOCK);
     return 0;
   }
@@ -47,14 +50,29 @@ protected:
   }
 
   virtual int handle_connections () {
-    if (active_handles_.is_set (acceptor ().get_handle ())) {
-      while (acceptor ().accept (logging_handler ().peer ()) == 0)
-        master_handle_set_.set_bit
-          (logging_handler ().peer ().get_handle ());
+    int const is_acceptor_set =
+      active_handles_.is_set_checked (acceptor ().get_handle ());
+    if (is_acceptor_set == -1)
+      {
+        return -1;
+      }
+    if (is_acceptor_set == 1)
+      {
+        while (acceptor ().accept (logging_handler ().peer ()) == 0)
+          {
+            if (master_handle_set_.set_bit_checked
+                  (logging_handler ().peer ().get_handle ()) == -1)
+              {
+                return -1;
+              }
+          }
 
-      // Remove acceptor handle from further consideration.
-      active_handles_.clr_bit (acceptor ().get_handle ());
-    }
+        // Remove acceptor handle from further consideration.
+        if (active_handles_.clr_bit_checked (acceptor ().get_handle ()) == -1)
+          {
+            return -1;
+          }
+      }
     return 0;
   }
 
@@ -67,7 +85,10 @@ protected:
       logging_handler ().peer ().set_handle (handle);
       if (logging_handler ().log_record () == -1) {
         // Handle connection shutdown or comm failure.
-        master_handle_set_.clr_bit (handle);
+        if (master_handle_set_.clr_bit_checked (handle) == -1)
+          {
+            return -1;
+          }
         logging_handler ().close ();
       }
     }

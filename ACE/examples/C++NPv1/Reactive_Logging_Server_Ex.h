@@ -36,7 +36,10 @@ protected:
 
   virtual int open (u_short port) {
     Logging_Server::open (port);
-    master_handle_set_.set_bit (acceptor ().get_handle ());
+    if (master_handle_set_.set_bit_checked (acceptor ().get_handle ()) == -1)
+      {
+        return -1;
+      }
     acceptor ().enable (ACE_NONBLOCK);
     return 0;
   }
@@ -60,9 +63,15 @@ protected:
       // Add the new <logging_peer>'s handle to the map and
       // to the set of handles we <select> for input.
       log_map_.bind (logging_peer.get_handle (), log_file);
-      master_handle_set_.set_bit (logging_peer.get_handle ());
+      if (master_handle_set_.set_bit_checked (logging_peer.get_handle ()) == -1)
+        {
+          return -1;
+        }
     }
-    active_read_handles_.clr_bit (acceptor ().get_handle ());
+    if (active_read_handles_.clr_bit_checked (acceptor ().get_handle ()) == -1)
+      {
+        return -1;
+      }
     return 0;
   }
 
@@ -78,7 +87,10 @@ protected:
 
       if (logging_handler.log_record () == -1) {
         logging_handler.close ();
-        master_handle_set_.clr_bit (handle);
+        if (master_handle_set_.clr_bit_checked (handle) == -1)
+          {
+            return -1;
+          }
         log_map_.unbind (handle);
         log_file->close ();
         delete log_file;

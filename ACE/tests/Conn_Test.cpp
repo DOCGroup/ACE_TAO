@@ -134,15 +134,14 @@ Svc_Handler::recv_data ()
 
   ACE_Handle_Set handle_set;
   ACE_HANDLE const handle = new_stream.get_handle ();
-#if !defined (ACE_WIN32)
-  if (handle < 0 || handle >= ACE_FD_SETSIZE)
+  if (handle_set.set_bit_checked (handle) == -1)
     {
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%P|%t) stream handle exceeds FD_SETSIZE\n")));
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("set_bit_checked")));
       new_stream.close ();
       return;
     }
-#endif /* ! ACE_WIN32 */
   const char *t = ACE_ALPHABET;
 
   // Read data from client (terminate on error).
@@ -159,7 +158,14 @@ Svc_Handler::recv_data ()
       do
         {
           handle_set.reset ();
-          handle_set.set_bit (handle);
+          if (handle_set.set_bit_checked (handle) == -1)
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("(%P|%t) %p\n"),
+                          ACE_TEXT ("set_bit_checked")));
+              new_stream.close ();
+              return;
+            }
           result = ACE_OS::select (select_width, handle_set);
         }
       while (result == -1 && errno == EINTR);

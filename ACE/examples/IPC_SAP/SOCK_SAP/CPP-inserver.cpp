@@ -312,23 +312,17 @@ run_event_loop (u_short port)
 
   ACE_HANDLE const twoway_handle = twoway_acceptor.get_handle ();
   ACE_HANDLE const oneway_handle = oneway_acceptor.get_handle ();
-#if !defined (ACE_WIN32)
-  if (twoway_handle < 0 || twoway_handle >= ACE_FD_SETSIZE ||
-      oneway_handle < 0 || oneway_handle >= ACE_FD_SETSIZE)
-    {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("acceptor handle exceeds FD_SETSIZE\n")),
-                        1);
-    }
-#endif /* ! ACE_WIN32 */
 
   // Keep these objects out here to prevent excessive constructor
   // calls within the loop.
   ACE_SOCK_Stream new_stream;
 
   ACE_Handle_Set handle_set;
-  handle_set.set_bit (twoway_handle);
-  handle_set.set_bit (oneway_handle);
+  if (handle_set.set_bit_checked (twoway_handle) == -1
+      || handle_set.set_bit_checked (oneway_handle) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "set_bit_checked"), 1);
+    }
 
   // Performs the iterative server activities.
 
@@ -351,7 +345,7 @@ run_event_loop (u_short port)
                     "(%P|%t) select timed out\n"));
       else
         {
-          if (temp.is_set (twoway_handle))
+          if (temp.is_set_checked (twoway_handle) == 1)
             {
               if (twoway_acceptor.accept (new_stream) == -1)
                 {
@@ -368,7 +362,7 @@ run_event_loop (u_short port)
               run_server (twoway_server,
                           new_stream.get_handle ());
             }
-          if (temp.is_set (oneway_handle))
+          if (temp.is_set_checked (oneway_handle) == 1)
             {
               if (oneway_acceptor.accept (new_stream) == -1)
                 {
