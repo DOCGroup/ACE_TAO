@@ -27,6 +27,7 @@
 #include "ace/Acceptor.h"
 #include "ace/Handle_Set.h"
 #include "ace/Connector.h"
+#include "ace/Countdown_Time.h"
 #include "ace/OS_NS_sys_select.h"
 #include "ace/OS_NS_sys_wait.h"
 #include "ace/OS_NS_unistd.h"
@@ -917,6 +918,8 @@ Svc_Handler::wait_for_completion(Direction direction)
   // Since we're in non-blocking mode we need to use <select> to
   // avoid busy waiting.
   int const select_width = handle_set.select_width ();
+  ACE_Time_Value timeout (DEFAULT_TIME_VALUE);
+  ACE_Countdown_Time countdown (std::addressof (timeout));
 
   int result;
   do
@@ -928,8 +931,12 @@ Svc_Handler::wait_for_completion(Direction direction)
         }
       result =
         (direction == READX) ?
-        ACE_OS::select (select_width, handle_set, nullptr, nullptr, std::addressof (DEFAULT_TIME_VALUE)) :
-        ACE_OS::select (select_width, nullptr, handle_set, nullptr, std::addressof (DEFAULT_TIME_VALUE));
+        ACE_OS::select (select_width, handle_set, nullptr, nullptr, std::addressof (timeout)) :
+        ACE_OS::select (select_width, nullptr, handle_set, nullptr, std::addressof (timeout));
+      if (result == -1 && errno == EINTR)
+        {
+          countdown.update ();
+        }
     }
   while (result == -1 && errno == EINTR);
 
