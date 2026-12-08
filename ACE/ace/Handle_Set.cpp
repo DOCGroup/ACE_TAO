@@ -289,11 +289,9 @@ ACE_Handle_Set_Iterator::operator () ()
     {
       // Return the handle and advance the iterator.
 #if defined (ACE_WIN32)
-      return reinterpret_cast<ACE_HANDLE> (
-        this->handles_.mask_.fd_array[this->handle_index_++]);
+      return reinterpret_cast<ACE_HANDLE> (this->handles_.mask_.fd_array[this->handle_index_++]);
 #else
-      return static_cast<ACE_HANDLE> (
-        this->handles_.mask_.fd_array[this->handle_index_++]);
+      return static_cast<ACE_HANDLE> (this->handles_.mask_.fd_array[this->handle_index_++]);
 #endif /* ACE_WIN32 */
     }
   else
@@ -315,8 +313,7 @@ ACE_Handle_Set_Iterator::operator () ()
   // the FD_* macros to get the bits right.  On all other systems,
   // this amounts to practically a NOP, since this is what would have
   // been done anyway, without all this type jazz.
-  fd_mask const * const maskp =
-    reinterpret_cast<fd_mask const *> (this->handles_.mask_.fds_bits);
+  fd_mask const * const maskp = reinterpret_cast<fd_mask const *> (this->handles_.mask_.fds_bits);
 
   if (this->handle_index_ >= maxhandlep1)
     {
@@ -343,8 +340,7 @@ ACE_Handle_Set_Iterator::operator () ()
           // we run past the <maxhandlep1> of the bitset.
 
           for (this->handle_index_ = ++this->word_num_ * ACE_Handle_Set::WORDSIZE;
-               this->handle_index_ < maxhandlep1
-                 && maskp[this->word_num_] == 0;
+               this->handle_index_ < maxhandlep1 && maskp[this->word_num_] == 0;
                ++this->word_num_)
             this->handle_index_ += ACE_Handle_Set::WORDSIZE;
 
@@ -369,9 +365,7 @@ ACE_Handle_Set_Iterator::operator () ()
       // bit enabled, keeping track of which <handle_index> this
       // represents (this information is used by subsequent calls to
       // <operator()>).
-      for (;
-           ACE_BIT_DISABLED (this->word_val_, 1);
-           ++this->handle_index_)
+      for (; ACE_BIT_DISABLED (this->word_val_, 1); ++this->handle_index_)
         this->word_val_ = (this->word_val_ >> 1) & ACE_MSB_MASK;
 
       return result;
