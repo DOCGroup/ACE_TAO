@@ -176,9 +176,6 @@ ACE_TkReactor::TkWaitForMultipleEvents (int width,
   // Wait for something to happen.
   ::Tcl_DoOneEvent (0);
 
-  // Use the width of the snapshot passed to select().
-  width = wait_set.select_width ();
-
   // Now actually read the result needed by the <Select_Reactor> using
   // <select>.
   return ACE_OS::select (width,

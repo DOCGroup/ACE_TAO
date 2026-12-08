@@ -636,9 +636,6 @@ ACE_QtReactor::QtWaitForMultipleEvents (int width,
   this->qapp_->processOneEvent ();
 #endif
 
-  // Use the width of the snapshot passed to select().
-  width = orig_wait_set.select_width ();
-
   // Now actually read the result needed by the <Select_Reactor> using
   // <select>.
   int const result = ACE_OS::select(width,
