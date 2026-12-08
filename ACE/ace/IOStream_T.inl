@@ -74,7 +74,12 @@ ACE_SOCK_Dgram_SC<STREAM>::recv (char *buf,
       ACE_HANDLE handle = this->get_handle ();
       int select_width {};
 #if !defined (ACE_WIN32)
-      if (handle < 0 || handle >= ACE_FD_SETSIZE)
+      if (handle < 0)
+        {
+          errno = EBADF;
+          return -1;
+        }
+      if (handle >= ACE_FD_SETSIZE)
         {
           errno = EINVAL;
           return -1;

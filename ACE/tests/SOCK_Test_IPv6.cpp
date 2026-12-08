@@ -192,8 +192,6 @@ server (void *arg)
           return ACE_THR_FUNC_RETURN_NULL;
         }
 #endif /* ! ACE_WIN32 */
-      handle_set.set_bit (stream_handle);
-
       // Read data from client (terminate on error).
       for (ssize_t r_bytes; ;)
         {
@@ -201,7 +199,16 @@ server (void *arg)
 #  if !defined (ACE_WIN32)
           stream_select_width = stream_handle + 1;
 #  endif /* ! ACE_WIN32 */
-          if (ACE_OS::select (stream_select_width, handle_set, nullptr, nullptr, nullptr) == -1)
+          int select_result;
+          do
+            {
+              handle_set.reset ();
+              handle_set.set_bit (stream_handle);
+              select_result = ACE_OS::select (stream_select_width, handle_set, nullptr, nullptr, nullptr);
+            }
+          while (select_result == -1 && errno == EINTR);
+
+          if (select_result == -1)
             {
               ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("select")));
               return ACE_THR_FUNC_RETURN_NULL;

@@ -2,6 +2,7 @@
 #include "Multicast_Manager.h"
 #include "CM_Client.h"
 #include "ace/Log_Msg.h"
+#include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/OS_NS_sys_select.h"
 #include "ace/OS_NS_netdb.h"
@@ -30,8 +31,21 @@ CM_Client::open (short port_number)
 int
 CM_Client::receive (int timeout)
 {
-  FD_ZERO (std::addressof (this->read_fd_));
-  FD_SET (Comm_Manager::sokfd_, std::addressof (this->read_fd_));
+  ACE_HANDLE const socket_handle = Comm_Manager::sokfd_;
+  int select_width {};
+#if !defined (ACE_WIN32)
+  if (socket_handle < 0)
+    {
+      errno = EBADF;
+      return -1;
+    }
+  if (socket_handle >= ACE_FD_SETSIZE)
+    {
+      errno = EINVAL;
+      return -1;
+    }
+  select_width = socket_handle + 1;
+#endif /* ! ACE_WIN32 */
 
   if (timeout > 0)
     {
@@ -42,8 +56,10 @@ CM_Client::receive (int timeout)
 
   while (Multicast_Manager::outstanding_hosts_remain ())
     {
-      if (ACE_OS::select (Comm_Manager::sokfd_ + 1,
-                          std::addressof (this->read_fd_),
+      this->read_handles_.reset ();
+      this->read_handles_.set_bit (socket_handle);
+      if (ACE_OS::select (select_width,
+                          this->read_handles_.fdset (),
                           nullptr,
                           nullptr,
                           this->top_) <= 0)
