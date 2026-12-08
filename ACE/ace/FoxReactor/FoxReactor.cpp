@@ -54,28 +54,26 @@ ACE_FoxReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_
   ACE_TRACE( "ACE_FoxReactor::wait_for_multiple_events" );
 
   int nfound = 0;
-  int width {};
   do
   {
     max_wait_time = this->timer_queue_->calculate_timeout (max_wait_time);
     handle_set.rd_mask_ = this->wait_set_.rd_mask_;
     handle_set.wr_mask_ = this->wait_set_.wr_mask_;
     handle_set.ex_mask_ = this->wait_set_.ex_mask_;
-    width = handle_set.select_width ();
+    int const width = handle_set.select_width ();
 
     nfound = FoxWaitForMultipleEvents (width,
                                       handle_set,
                                       max_wait_time);
-  } while( nfound == -1 && this->handle_error () > 0 );
-
-  if (nfound > 0)
-  {
 #if !defined (ACE_WIN32)
-    handle_set.rd_mask_.sync (width);
-    handle_set.wr_mask_.sync (width);
-    handle_set.ex_mask_.sync (width);
+    if (nfound > 0)
+      {
+        handle_set.rd_mask_.sync (width);
+        handle_set.wr_mask_.sync (width);
+        handle_set.ex_mask_.sync (width);
+      }
 #endif /* ACE_WIN32 */
-  }
+  } while( nfound == -1 && this->handle_error () > 0 );
 
   return nfound;
   // Timed out or input available
@@ -98,9 +96,6 @@ ACE_FoxReactor::FoxWaitForMultipleEvents (int width,
 
   // Qt processing.
   this->fxapp->runOneEvent () ;
-
-  // Use the width of the snapshot passed to select().
-  width = wait_set.select_width ();
 
   // Now actually read the result needed by the <Select_Reactor> using
   // <select>.
