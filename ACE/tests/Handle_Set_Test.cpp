@@ -100,7 +100,7 @@ static void
 test_select_timeout ()
 {
   ACE_SOCK_Dgram socket;
-  ACE_INET_Addr const address (static_cast<u_short> (0), INADDR_LOOPBACK);
+  ACE_INET_Addr const address (u_short {}, static_cast<ACE_UINT32> (INADDR_LOOPBACK));
   ACE_TEST_ASSERT (socket.open (address) == 0);
   ACE_HANDLE const handle = socket.get_handle ();
   ACE_Handle_Set original;
