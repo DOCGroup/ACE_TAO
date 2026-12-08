@@ -2483,8 +2483,7 @@ ACE::handle_timed_complete (ACE_HANDLE h,
 #else
   ACE_Handle_Set rd_handles;
   ACE_Handle_Set wr_handles;
-  if (rd_handles.set_bit_checked (h) == -1
-      || wr_handles.set_bit_checked (h) == -1)
+  if (rd_handles.set_bit_checked (h) == -1 || wr_handles.set_bit_checked (h) == -1)
     {
       return ACE_INVALID_HANDLE;
     }
