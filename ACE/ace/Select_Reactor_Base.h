@@ -367,6 +367,9 @@ public:
   /// Maximum ACE_HANDLE value, plus 1.
   max_handlep1_type max_handlep1 () const;
 
+  /// Width argument for a system @c select call.
+  int select_width () const;
+
   /// Dump the state of an object.
   void dump () const;
 

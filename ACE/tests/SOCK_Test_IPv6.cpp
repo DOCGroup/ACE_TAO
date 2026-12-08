@@ -121,16 +121,23 @@ server (void *arg)
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) acceptor handle exceeds FD_SETSIZE\n")));
       peer_acceptor->close ();
+      ACE_TEST_ASSERT (0);
       return ACE_THR_FUNC_RETURN_NULL;
     }
 #endif /* ! ACE_WIN32 */
-  handle_set.set_bit (acceptor_handle);
-
   int select_width {};
 #  if !defined (ACE_WIN32)
   select_width = acceptor_handle + 1;
 #  endif /* ! ACE_WIN32 */
-  int result = ACE_OS::select (select_width, handle_set, nullptr, nullptr, std::addressof (tv));
+  int result;
+  do
+    {
+      handle_set.reset ();
+      handle_set.set_bit (acceptor_handle);
+      result = ACE_OS::select (select_width, handle_set, nullptr, nullptr, std::addressof (tv));
+    }
+  while (result == -1 && errno == EINTR);
+
   ACE_TEST_ASSERT (tv == def_timeout);
 
   if (result == -1)
