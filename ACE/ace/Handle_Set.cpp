@@ -46,10 +46,17 @@ ACE_Handle_Set::dump () const
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\n[ ")));
 
 #if defined (ACE_HANDLE_SET_USES_FD_ARRAY)
-  for (size_t i {}; i < static_cast<size_t> (this->mask_.fd_count) + 1; ++i)
+  for (size_t i {}; i < static_cast<size_t> (this->mask_.fd_count); ++i)
     {
+#if defined (ACE_WIN32)
+      ACE_HANDLE const handle =
+        reinterpret_cast<ACE_HANDLE> (this->mask_.fd_array[i]);
+#else
+      ACE_HANDLE const handle =
+        static_cast<ACE_HANDLE> (this->mask_.fd_array[i]);
+#endif /* ACE_WIN32 */
       ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT (" %H "),
-                     this->mask_.fd_array[i]));
+                     handle));
     }
 #else /* !ACE_HANDLE_SET_USES_FD_ARRAY */
   for (ACE_HANDLE i {}; i < this->max_handle_ + 1; ++i)
@@ -286,8 +293,13 @@ ACE_Handle_Set_Iterator::operator () ()
   if (this->handle_index_ < this->handles_.mask_.fd_count)
     {
       // Return the handle and advance the iterator.
+#if defined (ACE_WIN32)
+      return reinterpret_cast<ACE_HANDLE> (
+        this->handles_.mask_.fd_array[this->handle_index_++]);
+#else
       return static_cast<ACE_HANDLE> (
         this->handles_.mask_.fd_array[this->handle_index_++]);
+#endif /* ACE_WIN32 */
     }
   else
     {
