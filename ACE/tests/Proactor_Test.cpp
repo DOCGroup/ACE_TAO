@@ -27,6 +27,7 @@
 #include "ace/Get_Opt.h"
 
 #include "ace/Proactor.h"
+#include "ace/Asynch_Pseudo_Task.h"
 #include "ace/Asynch_Acceptor.h"
 #include "ace/Asynch_Connector.h"
 #include "ace/Task.h"
@@ -1835,6 +1836,98 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
+static void
+test_pending_connect_cancellation ()
+{
+#if defined (ACE_WIN32)
+  ACE_WIN32_Proactor implementation;
+#else
+  ACE_POSIX_AIOCB_Proactor implementation;
+#endif
+  ACE_Proactor proactor (&implementation);
+  ACE_SOCK_Acceptor listener;
+  ACE_INET_Addr address (static_cast<u_short> (0), INADDR_LOOPBACK);
+  ACE_TEST_ASSERT (listener.open (address) == 0);
+  ACE_TEST_ASSERT (listener.get_local_addr (address) == 0);
+
+  struct Completion_Handler : ACE_Handler
+  {
+    void handle_connect (ACE_Asynch_Connect::Result const &result) override
+    {
+#if defined (ACE_WIN32)
+      ACE_TEST_ASSERT (result.error () == ERROR_OPERATION_ABORTED);
+#else
+      ACE_TEST_ASSERT (result.error () == ECANCELED);
+#endif
+      for (size_t i = 0; i < 3; ++i)
+        {
+          if (result.connect_handle () == sockets[i])
+            {
+              ACE_TEST_ASSERT (!received[i]);
+              received[i] = true;
+              ++count;
+              ACE_TEST_ASSERT (ACE_OS::closesocket (sockets[i]) == 0);
+              return;
+            }
+        }
+      ACE_TEST_ASSERT (false);
+    }
+    ACE_HANDLE sockets[3] {};
+    bool received[3] {};
+    size_t count {};
+  } handler;
+
+  // Acquire the pseudo-task reactor's token before starting the connects.
+  // This keeps the watches pending even when loopback is immediately writable.
+  struct Probe : ACE_Event_Handler {} probe;
+  ACE_Asynch_Pseudo_Task &task = implementation.get_asynch_pseudo_task ();
+  ACE_TEST_ASSERT (task.register_io_handler (listener.get_handle (), &probe,
+                                             ACE_Event_Handler::READ_MASK, 0) == 0);
+  ACE_Reactor &reactor = *probe.reactor ();
+  {
+    ACE_GUARD_REACTION (ACE_Lock, guard, reactor.lock (), ACE_TEST_ASSERT (false));
+    ACE_TEST_ASSERT (task.remove_io_handler (listener.get_handle ()) == 0);
+    {
+      ACE_Asynch_Connect operation;
+      ACE_TEST_ASSERT (operation.open (handler, ACE_INVALID_HANDLE, nullptr, &proactor) == 0);
+      for (size_t i = 0; i < 3; ++i)
+        {
+          ACE_HANDLE const socket = ACE_OS::socket (AF_INET, SOCK_STREAM, 0);
+          ACE_TEST_ASSERT (socket != ACE_INVALID_HANDLE);
+          handler.sockets[i] = socket;
+          ACE_TEST_ASSERT (operation.connect (socket, address, ACE_Addr::sap_any, 0) == 0);
+          ACE_TEST_ASSERT (reactor.handler (socket, ACE_Event_Handler::WRITE_MASK) == 0);
+          if (i == 1)
+            {
+              ACE_TEST_ASSERT (operation.cancel () == 0);
+              ACE_TEST_ASSERT (operation.cancel () == 1);
+              ACE_TEST_ASSERT (reactor.find_handler (handler.sockets[0]) == nullptr);
+              ACE_TEST_ASSERT (reactor.find_handler (handler.sockets[1]) == nullptr);
+            }
+        }
+      // Destruction calls the backend's close() with the third request pending.
+    }
+    ACE_TEST_ASSERT (reactor.find_handler (handler.sockets[2]) == nullptr);
+  }
+
+  ACE_Time_Value timeout (5);
+  while (handler.count < 3)
+    {
+      ACE_TEST_ASSERT (proactor.handle_events (timeout) > 0);
+    }
+  // Drain any queued wakeups as well. A second connect callback for any
+  // socket fails the per-socket assertion in handle_connect().
+  ACE_Time_Value poll = ACE_Time_Value::zero;
+  int dispatched;
+  do
+    {
+      dispatched = proactor.handle_events (poll);
+    }
+  while (dispatched > 0);
+  ACE_TEST_ASSERT (dispatched == 0);
+  ACE_TEST_ASSERT (listener.close () == 0);
+}
+
 int
 run_main (int argc, ACE_TCHAR *argv[])
 {
@@ -1845,6 +1938,8 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   disable_signal (ACE_SIGRTMIN, ACE_SIGRTMAX);
   disable_signal (SIGPIPE, SIGPIPE);
+
+  test_pending_connect_cancellation ();
 
   MyTask    task1;
   TestData  test;

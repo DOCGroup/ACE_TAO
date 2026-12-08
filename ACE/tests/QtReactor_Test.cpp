@@ -57,7 +57,7 @@
 */
 
 QTestApplication::QTestApplication (int argc, char *argv[]):
-  QApplication (argc, argv, FALSE) /* do not enable GUI */
+  QApplication (argc, argv, false) /* do not enable GUI */
 {
   //FUZZ: disable check_for_lack_ACE_OS
   connect (&finishTimer_, SIGNAL (timeout ()), this, SLOT (finishTest ()));
@@ -74,7 +74,7 @@ void QTestApplication::exec (int msec)
   finishTimer_.stop ();
   if (0 < msec )
   {
-    finishTimer_.setSingleShot (TRUE);
+    finishTimer_.setSingleShot (true);
     finishTimer_.start (msec);
   }
   inherited::exec ();
@@ -882,6 +882,41 @@ void testNativeReactor (int, ACE_TCHAR *[])
     }
 }
 
+static void
+test_suspended_notifiers (ACE_QtReactor &reactor)
+{
+  struct Handler : ACE_Event_Handler {} handler;
+  ACE_SOCK_Dgram socket;
+  ACE_INET_Addr const address (static_cast<u_short> (0), INADDR_LOOPBACK);
+  ACE_TEST_ASSERT (socket.open (address) == 0);
+  ACE_HANDLE const handle = socket.get_handle ();
+  ACE_TEST_ASSERT (reactor.register_handler (handle, &handler, ACE_Event_Handler::RWE_MASK) == 0);
+
+  QList<QSocketNotifier *> notifiers;
+  for (QSocketNotifier *notifier : reactor.findChildren<QSocketNotifier *> ())
+    {
+      if (notifier->socket () == ACE_QT_HANDLE_TYPE (handle))
+        {
+          notifiers.append (notifier);
+          ACE_TEST_ASSERT (notifier->isEnabled ());
+        }
+    }
+  ACE_TEST_ASSERT (notifiers.size () == 3);
+  ACE_TEST_ASSERT (reactor.suspend_handler (handle) == 0);
+  for (QSocketNotifier *notifier : notifiers)
+    {
+      ACE_TEST_ASSERT (!notifier->isEnabled ());
+    }
+  ACE_TEST_ASSERT (reactor.resume_handler (handle) == 0);
+  for (QSocketNotifier *notifier : notifiers)
+    {
+      ACE_TEST_ASSERT (notifier->isEnabled ());
+    }
+  ACE_TEST_ASSERT (reactor.remove_handler (handle, ACE_Event_Handler::ALL_EVENTS_MASK
+                                                   | ACE_Event_Handler::DONT_CALL) == 0);
+  ACE_TEST_ASSERT (socket.close () == 0);
+}
+
 void testQtReactor (int argc, ACE_TCHAR *argv[])
 {
   // Qt specific code
@@ -891,6 +926,7 @@ void testQtReactor (int argc, ACE_TCHAR *argv[])
   QTestApplication app (argc, ct.get_ASCII_argv ());
 
   ACE_QtReactor    qtReactor (&app);
+  test_suspended_notifiers (qtReactor);
   ACE_Reactor      reactor (&qtReactor);
   HandlersRegister handlersRegister (&reactor);
   ACE_Time_Value   testTime (TotalTestTime / 1000, (TotalTestTime % 1000) * 1000);

@@ -167,6 +167,71 @@ test (ACE_Reactor_Impl &reactor_impl,
   reactor.run_reactor_event_loop ();
 }
 
+static void
+test_registered_masks ()
+{
+  struct Handler : ACE_Event_Handler
+  {
+    int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override
+    {
+      ++closes;
+      return 0;
+    }
+    int closes {};
+  } handler;
+
+  ACE_Select_Reactor reactor;
+  ACE_Pipe pipe;
+  ACE_TEST_ASSERT (pipe.open () == 0);
+  ACE_HANDLE const handle = pipe.read_handle ();
+  int const read = ACE_Event_Handler::READ_MASK;
+  int const write = ACE_Event_Handler::WRITE_MASK;
+  int const except = ACE_Event_Handler::EXCEPT_MASK;
+  int const accept = ACE_Event_Handler::ACCEPT_MASK;
+  int const connect = ACE_Event_Handler::CONNECT_MASK;
+#if defined (ACE_WIN32)
+  int const connect_bits = read | write | except;
+#else
+  int const connect_bits = read | write;
+#endif
+
+  int const all = read | write | except;
+  struct Mask_Case
+  {
+    int requested;
+    int bits;
+  };
+  Mask_Case const cases[] = {
+    {read, read}, {write, write}, {except, except}, {accept, read}, {connect, connect_bits}
+  };
+  ACE_TEST_ASSERT (reactor.register_handler (handle, &handler, all) == 0);
+  for (Mask_Case const &mask : cases)
+    {
+      ACE_TEST_ASSERT (reactor.mask_ops (handle, mask.requested, ACE_Reactor::CLR_MASK) == all);
+      ACE_TEST_ASSERT (reactor.mask_ops (handle, 0, ACE_Reactor::GET_MASK) == (all & ~mask.bits));
+      ACE_TEST_ASSERT (reactor.mask_ops (handle, mask.requested, ACE_Reactor::ADD_MASK) == (all & ~mask.bits));
+      ACE_TEST_ASSERT (reactor.mask_ops (handle, mask.requested, ACE_Reactor::SET_MASK) == all);
+      ACE_TEST_ASSERT (reactor.mask_ops (handle, all, ACE_Reactor::SET_MASK) == mask.bits);
+    }
+  ACE_TEST_ASSERT (reactor.mask_ops (handle, connect, ACE_Reactor::SET_MASK) == all);
+
+  ACE_TEST_ASSERT (reactor.suspend_handler (handle) == 0);
+  ACE_TEST_ASSERT (reactor.handler (handle, connect_bits) == -1);
+  ACE_TEST_ASSERT (reactor.mask_ops (handle, 0, ACE_Reactor::GET_MASK) == connect_bits);
+  ACE_TEST_ASSERT (reactor.resume_handler (handle) == 0);
+  ACE_TEST_ASSERT (reactor.handler (handle, connect_bits) == 0);
+  ACE_TEST_ASSERT (reactor.mask_ops (handle, 0, ACE_Reactor::GET_MASK) == connect_bits);
+
+  // Leave the closed socket registered in multiple masks. Recovery must
+  // remove the handler and invoke handle_close exactly once.
+  ACE_TEST_ASSERT (pipe.close_read () == 0);
+  ACE_Time_Value poll = ACE_Time_Value::zero;
+  ACE_TEST_ASSERT (reactor.handle_events (poll) >= 0);
+  ACE_TEST_ASSERT (reactor.find_handler (handle) == nullptr);
+  ACE_TEST_ASSERT (handler.closes == 1);
+  ACE_TEST_ASSERT (pipe.close_write () == 0);
+}
+
 #if defined (ACE_WIN32)
 static void
 test_mask_capacity ()
@@ -215,6 +280,8 @@ int
 run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Reactor_Registration_Test"));
+
+  test_registered_masks ();
 
 #if defined (ACE_WIN32)
   test_mask_capacity ();
