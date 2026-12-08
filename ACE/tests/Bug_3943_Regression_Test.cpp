@@ -31,6 +31,7 @@
 #include "ace/OS_NS_sys_wait.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/os_include/os_netdb.h"
+#include <memory>
 
 // The following works around bugs with some operating systems, which
 // don't allow multiple threads/process to call accept() on the same
@@ -290,7 +291,7 @@ int
 Svc_Handler::open (void *)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) opening Svc_Handler %@ with handle %d\n"),
+              ACE_TEXT ("(%P|%t) opening Svc_Handler %@ with handle %H\n"),
               this,
               this->peer ().get_handle ()));
   // Enable non-blocking I/O.
@@ -932,8 +933,8 @@ Svc_Handler::wait_for_completion(Direction direction)
       handle_set.set_bit (handle);
       result =
         (direction == READX) ?
-        ACE_OS::select (select_width, handle_set, nullptr, nullptr, &DEFAULT_TIME_VALUE) :
-        ACE_OS::select (select_width, nullptr, handle_set, nullptr, &DEFAULT_TIME_VALUE);
+        ACE_OS::select (select_width, handle_set, nullptr, nullptr, std::addressof (DEFAULT_TIME_VALUE)) :
+        ACE_OS::select (select_width, nullptr, handle_set, nullptr, std::addressof (DEFAULT_TIME_VALUE));
     }
   while (result == -1 && errno == EINTR);
 

@@ -26,13 +26,13 @@ int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {
   // Mumber of seconds this test should run
-  int runtime_in_seconds = 10;
+  constexpr int runtime_in_seconds = 10;
 
   // Iterations
-  int iterations = runtime_in_seconds * 10;
+  constexpr int iterations = runtime_in_seconds * 10;
 
   // 100 millisecond timeout
-  ACE_Time_Value timeout (0, 100000);
+  ACE_Time_Value const timeout (0, 100000);
 
   // Time before starting select
   ACE_Time_Value starting_time_of_day;
@@ -41,7 +41,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   ACE_Time_Value ending_time_of_day;
 
   // Number of times the timer expired early
-  int no_of_early_timers = 0;
+  int no_of_early_timers {};
 
   // Maximum early timeout
   ACE_Time_Value maximum_early_timeout;
@@ -68,7 +68,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
                         1);
     }
 #endif /* ! ACE_WIN32 */
-  for (int i = 1; i <= iterations; i++)
+  for (int i = 1; i <= iterations; ++i)
     {
       // select modifies the descriptor set, so restore it each time.
       dummy_handle_set.set_bit (read_handle);
@@ -89,17 +89,17 @@ ACE_TMAIN (int, ACE_TCHAR *[])
       ending_time_of_day = ACE_OS::gettimeofday ();
 
       // Expected ending time
-      ACE_Time_Value expected_ending_time_of_day =
+      ACE_Time_Value const expected_ending_time_of_day =
         starting_time_of_day + timeout;
 
       // If the timer expired early
       if (ending_time_of_day < expected_ending_time_of_day)
         {
           // How early
-          ACE_Time_Value early_timeout = expected_ending_time_of_day - ending_time_of_day;
+          ACE_Time_Value const early_timeout = expected_ending_time_of_day - ending_time_of_day;
 
           // Increment number of early timers
-          no_of_early_timers++;
+          ++no_of_early_timers;
 
           // Check max early timeout
           if (early_timeout > maximum_early_timeout)

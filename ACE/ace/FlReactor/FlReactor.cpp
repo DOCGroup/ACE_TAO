@@ -1,6 +1,7 @@
 #include "ace/FlReactor/FlReactor.h"
 
 #include /**/ <FL/Fl.H>
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -55,13 +56,15 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
       // Check to make sure our handle's are all usable.
       ACE_Select_Reactor_Handle_Set temp_set = handle_set;
 
-      ACE_Time_Value zero = ACE_Time_Value::zero;
+      ACE_Time_Value const zero (ACE_Time_Value::zero);
       if (ACE_OS::select (width,
                           temp_set.rd_mask_,
                           temp_set.wr_mask_,
                           temp_set.ex_mask_,
-                          &zero) == -1)
-        return -1; // Bad file arguments...
+                          std::addressof (zero)) == -1)
+        {
+          return -1; // Bad file arguments...
+        }
 
       // Instead of waiting using <select>, just use the Fl mechanism
       // to wait for one or more events...
@@ -80,12 +83,11 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
 
       // Now actually read the result needed by the <Select_Reactor>
       // using <select>.
-      zero = ACE_Time_Value::zero;
       nfound = ACE_OS::select (updated_width,
                                handle_set.rd_mask_,
                                handle_set.wr_mask_,
                                handle_set.ex_mask_,
-                               &zero);
+                               std::addressof (zero));
     } while (nfound == -1 && this->handle_error () > 0);
 
   if (nfound > 0)
