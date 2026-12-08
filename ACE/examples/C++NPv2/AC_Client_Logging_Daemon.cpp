@@ -288,8 +288,7 @@ int AC_Input_Handler::open (void *) {
   {
     return -1;
   }
-  connected_clients_.set_bit (handle);
-  return 0;
+  return connected_clients_.set_bit_checked (handle);
 }
 
 int AC_Input_Handler::close (u_long) {
@@ -328,7 +327,10 @@ int AC_Input_Handler::handle_input (ACE_HANDLE handle) {
 
 int AC_Input_Handler::handle_close (ACE_HANDLE handle,
                                     ACE_Reactor_Mask) {
-  connected_clients_.clr_bit (handle);
+  if (connected_clients_.clr_bit_checked (handle) == -1)
+    {
+      return -1;
+    }
   return ACE_OS::closesocket (handle);
 }
 

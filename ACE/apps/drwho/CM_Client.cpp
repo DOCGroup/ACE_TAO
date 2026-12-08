@@ -32,18 +32,14 @@ int
 CM_Client::receive (int timeout)
 {
   ACE_HANDLE const socket_handle = Comm_Manager::sokfd_;
+  this->read_handles_.reset ();
+  if (this->read_handles_.set_bit_checked (socket_handle) == -1)
+    {
+      return -1;
+    }
+
   int select_width {};
 #if !defined (ACE_WIN32)
-  if (socket_handle < 0)
-    {
-      errno = EBADF;
-      return -1;
-    }
-  if (socket_handle >= ACE_FD_SETSIZE)
-    {
-      errno = EINVAL;
-      return -1;
-    }
   select_width = socket_handle + 1;
 #endif /* ! ACE_WIN32 */
 
@@ -57,7 +53,11 @@ CM_Client::receive (int timeout)
   while (Multicast_Manager::outstanding_hosts_remain ())
     {
       this->read_handles_.reset ();
-      this->read_handles_.set_bit (socket_handle);
+      if (this->read_handles_.set_bit_checked (socket_handle) == -1)
+        {
+          return -1;
+        }
+
       if (ACE_OS::select (select_width,
                           this->read_handles_.fdset (),
                           nullptr,

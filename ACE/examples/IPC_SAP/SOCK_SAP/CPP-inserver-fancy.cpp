@@ -540,19 +540,12 @@ Handler_Factory::handle_events ()
 
   ACE_HANDLE const twoway_handle = this->twoway_acceptor_.get_handle ();
   ACE_HANDLE const oneway_handle = this->oneway_acceptor_.get_handle ();
-#if !defined (ACE_WIN32)
-  if (twoway_handle < 0 || twoway_handle >= ACE_FD_SETSIZE
-      || oneway_handle < 0 || oneway_handle >= ACE_FD_SETSIZE)
-    {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("acceptor handle exceeds FD_SETSIZE\n")),
-                        -1);
-    }
-#endif /* ! ACE_WIN32 */
-
   ACE_Handle_Set handles;
-  handles.set_bit (twoway_handle);
-  handles.set_bit (oneway_handle);
+  if (handles.set_bit_checked (twoway_handle) == -1
+      || handles.set_bit_checked (oneway_handle) == -1)
+    {
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "set_bit_checked"), -1);
+    }
 
   // Performs the iterative server activities.
 
@@ -579,13 +572,13 @@ Handler_Factory::handle_events ()
         }
       else
         {
-          if (temp.is_set (twoway_handle))
+          if (temp.is_set_checked (twoway_handle) == 1)
             {
               this->create_handler (this->twoway_acceptor_,
                                     &Handler_Factory::make_twoway_handler,
                                     "twoway");
             }
-          if (temp.is_set (oneway_handle))
+          if (temp.is_set_checked (oneway_handle) == 1)
             {
               this->create_handler (this->oneway_acceptor_,
                                     &Handler_Factory::make_oneway_handler,

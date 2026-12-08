@@ -2311,7 +2311,10 @@ ACE_OS::sema_wait (ACE_sema_t *s, ACE_Time_Value &tv)
     {
       ACE_Handle_Set  fds_;
 
-      fds_.set_bit (s->fd_[0]);
+      if (fds_.set_bit_checked (s->fd_[0]) == -1)
+        {
+          return -1;
+        }
       rc = ACE_OS::select (ACE_Handle_Set::MAXSIZE, fds_, 0, 0, timeout);
       if (rc != 1)
         {

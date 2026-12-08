@@ -135,9 +135,17 @@ Handle_Events::Handle_Events (u_short udp_port,
 
   if (!QUIET)
     {
-      this->handle_set_.set_bit (0);
+      if (this->handle_set_.set_bit_checked (0) == -1)
+        {
+          ACE_OS::perror ("can't add stdin handle");
+          ACE_OS::exit (1);
+        }
     }
-  this->handle_set_.set_bit (this->mcast_.get_handle ());
+  if (this->handle_set_.set_bit_checked (this->mcast_.get_handle ()) == -1)
+    {
+      ACE_OS::perror ("can't add multicast handle");
+      ACE_OS::exit (1);
+    }
 
   // Register callbacks with the ACE_Reactor.
   if (reactor.register_handler (this->handle_set_,

@@ -46,16 +46,11 @@ protected:
 
   int open (u_short port) override {
     Logging_Server::open (port);
-    ACE_HANDLE const handle = acceptor ().get_handle ();
-#if !defined (ACE_WIN32)
-    if (handle < 0 || handle >= ACE_FD_SETSIZE)
+    if (master_handle_set_.set_bit_checked (acceptor ().get_handle ()) == -1)
       {
-        errno = EINVAL;
         acceptor ().close ();
         return -1;
       }
-#endif /* ! ACE_WIN32 */
-    master_handle_set_.set_bit (handle);
     acceptor ().enable (ACE_NONBLOCK);
     return 0;
   }
@@ -77,14 +72,6 @@ protected:
 
     while (acceptor ().accept (logging_peer) != -1) {
       ACE_HANDLE const handle = logging_peer.get_handle ();
-#if !defined (ACE_WIN32)
-      if (handle < 0 || handle >= ACE_FD_SETSIZE)
-        {
-          errno = EINVAL;
-          logging_peer.close ();
-          continue;
-        }
-#endif /* ! ACE_WIN32 */
 
       std::unique_ptr<ACE_FILE_IO> log_file (
         new (std::nothrow) ACE_FILE_IO);
@@ -104,11 +91,18 @@ protected:
       // to the set of handles we <select> for input.
       if (log_map_.bind (handle, log_file.get ()) == 0)
         {
+          if (master_handle_set_.set_bit_checked (handle) == -1)
+            {
+              log_map_.unbind (handle);
+              return -1;
+            }
           log_file.release ();
-          master_handle_set_.set_bit (handle);
         }
     }
-    active_read_handles_.clr_bit (acceptor ().get_handle ());
+    if (active_read_handles_.clr_bit_checked (acceptor ().get_handle ()) == -1)
+      {
+        return -1;
+      }
     return 0;
   }
 
@@ -121,14 +115,17 @@ protected:
       ACE_FILE_IO *log_file {};
       if (log_map_.find (handle, log_file) == -1 || log_file == nullptr)
         {
-          master_handle_set_.clr_bit (handle);
+          (void) master_handle_set_.clr_bit_checked (handle);
           continue;
         }
       Logging_Handler logging_handler (*log_file, handle);
 
       if (logging_handler.log_record () == -1) {
         logging_handler.close ();
-        master_handle_set_.clr_bit (handle);
+        if (master_handle_set_.clr_bit_checked (handle) == -1)
+          {
+            return -1;
+          }
         if (log_map_.unbind (handle) == 0)
           {
             std::unique_ptr<ACE_FILE_IO> log_file_owner (log_file);

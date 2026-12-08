@@ -14,7 +14,57 @@
 #include "ace/Handle_Set.h"
 #include "ace/Containers.h"
 
+#include <cstdint>
 #include <utility>
+
+static void
+test_checked_operations ()
+{
+  ACE_Handle_Set handle_set;
+
+  ACE_TEST_ASSERT (handle_set.set_bit_checked (ACE_INVALID_HANDLE) == -1);
+  ACE_TEST_ASSERT (ACE_OS::last_error () == EBADF);
+  ACE_TEST_ASSERT (handle_set.is_set_checked (ACE_INVALID_HANDLE) == -1);
+  ACE_TEST_ASSERT (ACE_OS::last_error () == EBADF);
+  ACE_TEST_ASSERT (handle_set.clr_bit_checked (ACE_INVALID_HANDLE) == -1);
+  ACE_TEST_ASSERT (ACE_OS::last_error () == EBADF);
+
+#if defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  for (int i = 0; i < ACE_FD_SETSIZE; ++i)
+    {
+#if defined (ACE_WIN32)
+      ACE_HANDLE const handle = reinterpret_cast<ACE_HANDLE> (
+        static_cast<std::uintptr_t> (i + 1));
+#else
+      ACE_HANDLE const handle = static_cast<ACE_HANDLE> (i);
+#endif /* ACE_WIN32 */
+      ACE_TEST_ASSERT (handle_set.set_bit_checked (handle) == 0);
+    }
+#if defined (ACE_WIN32)
+  ACE_HANDLE const excess_handle = reinterpret_cast<ACE_HANDLE> (
+    static_cast<std::uintptr_t> (ACE_FD_SETSIZE + 1));
+#else
+  ACE_HANDLE const excess_handle = static_cast<ACE_HANDLE> (ACE_FD_SETSIZE);
+#endif /* ACE_WIN32 */
+  ACE_TEST_ASSERT (handle_set.set_bit_checked (
+                     excess_handle) == -1);
+  ACE_TEST_ASSERT (ACE_OS::last_error () == ENOSPC);
+#else
+  ACE_HANDLE const handle = ACE_Handle_Set::MAXSIZE - 1;
+  ACE_TEST_ASSERT (handle_set.set_bit_checked (handle) == 0);
+  ACE_TEST_ASSERT (handle_set.is_set_checked (handle) == 1);
+  ACE_TEST_ASSERT (handle_set.clr_bit_checked (handle) == 0);
+  ACE_TEST_ASSERT (handle_set.is_set_checked (handle) == 0);
+
+  ACE_HANDLE const out_of_range = ACE_Handle_Set::MAXSIZE;
+  ACE_TEST_ASSERT (handle_set.set_bit_checked (out_of_range) == -1);
+  ACE_TEST_ASSERT (ACE_OS::last_error () == EINVAL);
+  ACE_TEST_ASSERT (handle_set.is_set_checked (out_of_range) == -1);
+  ACE_TEST_ASSERT (ACE_OS::last_error () == EINVAL);
+  ACE_TEST_ASSERT (handle_set.clr_bit_checked (out_of_range) == -1);
+  ACE_TEST_ASSERT (ACE_OS::last_error () == EINVAL);
+#endif /* ACE_HANDLE_SET_USES_FD_ARRAY */
+}
 
 static void
 test_duplicates (size_t count)
@@ -30,16 +80,16 @@ test_duplicates (size_t count)
 
   u_int seed = (u_int) ACE_OS::time (nullptr);
 
-  for (size_t i = 0; i < count; ++i)
+  for (size_t i {}; i < count; ++i)
     {
       size_t const handle = static_cast<size_t> (ACE_OS::rand_r (&seed) % ACE_Handle_Set::MAXSIZE);
 
       if (ACE_ODD (handle))
         {
           if (handle_set.is_set ((ACE_HANDLE) handle))
-          {
-            ++duplicates;
-          }
+            {
+              ++duplicates;
+            }
 
           handle_set.set_bit ((ACE_HANDLE) handle);
           ++sets;
@@ -47,9 +97,9 @@ test_duplicates (size_t count)
       else
         {
           if (handle_set.is_set ((ACE_HANDLE) handle))
-          {
-            --duplicates;
-          }
+            {
+              --duplicates;
+            }
 
           handle_set.clr_bit ((ACE_HANDLE) handle);
           ++clears;
@@ -215,7 +265,9 @@ run_main (int argc, ACE_TCHAR *argv[])
 {
   ACE_START_TEST (ACE_TEXT ("Handle_Set_Test"));
 
-  const int count = argc > 1
+  test_checked_operations ();
+
+  int const count = argc > 1
     ? ACE_OS::atoi (argv[1])
     : ACE_Handle_Set::MAXSIZE;
   size_t const max_handles =

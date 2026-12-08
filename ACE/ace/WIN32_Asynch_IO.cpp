@@ -2748,12 +2748,18 @@ ACE_WIN32_Asynch_Connect::cancel_uncompleted (bool flg_notify,
 
   set.reset ();
 
+  MAP_MANAGER::ITERATOR handle_iter (result_map_);
+  for (; handle_iter.next (me) != 0; handle_iter.advance ())
+    {
+      if (set.set_bit_checked (me->ext_id_) == -1)
+        {
+          return -1;
+        }
+    }
+
   for (; iter.next (me) != 0; ++retval, iter.advance ())
     {
-       ACE_HANDLE handle = me->ext_id_;
        ACE_WIN32_Asynch_Connect_Result* result = me->int_id_ ;
-
-       set.set_bit (handle);
 
        result->set_bytes_transferred (0);
        result->set_error (ERROR_OPERATION_ABORTED);

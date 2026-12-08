@@ -1,4 +1,5 @@
 #include "ace/Log_Category.h"
+#include "ace/OS_NS_errno.h"
 #include <memory>
 
 #if defined (ACE_HAS_STRINGS)
@@ -87,6 +88,37 @@ ACE_Handle_Set::is_set (ACE_HANDLE handle) const
   return ret;
 }
 
+ACE_INLINE int
+ACE_Handle_Set::handle_error (ACE_HANDLE handle)
+{
+#if defined (ACE_WIN32)
+  return handle == ACE_INVALID_HANDLE ? EBADF : 0;
+#elif defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  return handle < 0 ? EBADF : 0;
+#else
+  if (handle < 0)
+    {
+      return EBADF;
+    }
+  return handle < ACE_Handle_Set::MAXSIZE ? 0 : EINVAL;
+#endif /* ACE_WIN32 */
+}
+
+ACE_INLINE int
+ACE_Handle_Set::is_set_checked (ACE_HANDLE handle) const
+{
+  ACE_TRACE ("ACE_Handle_Set::is_set_checked");
+
+  int const error = ACE_Handle_Set::handle_error (handle);
+  if (error != 0)
+    {
+      ACE_OS::last_error (error);
+      return -1;
+    }
+
+  return this->is_set (handle);
+}
+
 /// Enables the handle.
 ACE_INLINE void
 ACE_Handle_Set::set_bit (ACE_HANDLE handle)
@@ -124,6 +156,30 @@ ACE_Handle_Set::set_bit (ACE_HANDLE handle)
     }
 }
 
+ACE_INLINE int
+ACE_Handle_Set::set_bit_checked (ACE_HANDLE handle)
+{
+  ACE_TRACE ("ACE_Handle_Set::set_bit_checked");
+
+  int const error = ACE_Handle_Set::handle_error (handle);
+  if (error != 0)
+    {
+      ACE_OS::last_error (error);
+      return -1;
+    }
+
+#if defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  if (!this->is_set (handle) && this->num_set () >= ACE_FD_SETSIZE)
+    {
+      ACE_OS::last_error (ENOSPC);
+      return -1;
+    }
+#endif /* ACE_HANDLE_SET_USES_FD_ARRAY */
+
+  this->set_bit (handle);
+  return 0;
+}
+
 /// Disables the handle.
 ACE_INLINE void
 ACE_Handle_Set::clr_bit (ACE_HANDLE handle)
@@ -144,6 +200,22 @@ ACE_Handle_Set::clr_bit (ACE_HANDLE handle)
         }
 #endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
     }
+}
+
+ACE_INLINE int
+ACE_Handle_Set::clr_bit_checked (ACE_HANDLE handle)
+{
+  ACE_TRACE ("ACE_Handle_Set::clr_bit_checked");
+
+  int const error = ACE_Handle_Set::handle_error (handle);
+  if (error != 0)
+    {
+      ACE_OS::last_error (error);
+      return -1;
+    }
+
+  this->clr_bit (handle);
+  return 0;
 }
 
 /// Returns a count of the number of enabled bits.

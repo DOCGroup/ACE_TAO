@@ -43,10 +43,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
  *
  * @brief C++ wrapper facade for the socket @c fd_set abstraction.
  *
- * This abstraction is a very efficient wrapper facade over
- * @c fd_set.  In particular, no range checking is performed, so
- * it's important not to set or clear bits that are outside the
- * @c ACE_DEFAULT_SELECT_REACTOR_SIZE.
+ * This abstraction is a very efficient wrapper facade over @c fd_set.
+ * The legacy set_bit(), clr_bit(), and is_set() operations do not perform
+ * range checking. The corresponding checked operations reject handles that
+ * cannot be represented without accessing the @c fd_set.
  */
 class ACE_Export ACE_Handle_Set
 {
@@ -63,10 +63,8 @@ public:
    * Constructor, initializes the handle set from a given mask.
    */
   explicit ACE_Handle_Set (fd_set const &mask);
-
   /// @name Methods for manipulating bitsets
   /// @{
-
   /// Initialize the bitmask to all 0s and reset the associated fields.
   void reset ();
 
@@ -76,14 +74,51 @@ public:
    * @c ACE_DEFAULT_SELECT_REACTOR_SIZE.
    */
   bool is_set (ACE_HANDLE handle) const;
+  /**
+   * Checks whether @a handle is enabled after validating that it can be
+   * represented by this handle set.
+   *
+   * @retval 1 The handle is enabled.
+   * @retval 0 The handle is not enabled.
+   * @retval -1 The handle is invalid.
+   *
+   * On failure, errno is set to @c EBADF for an invalid handle or @c EINVAL
+   * when the handle is outside the range represented by this set.
+   */
+  int is_set_checked (ACE_HANDLE handle) const;
 
   /// Enables the @a handle.  No range checking is performed so @a handle
   /// must be less than @c ACE_DEFAULT_SELECT_REACTOR_SIZE.
   void set_bit (ACE_HANDLE handle);
 
+  /**
+   * Enables @a handle after validating that it can be represented by this
+   * handle set.
+   *
+   * @retval 0 Success.
+   * @retval -1 The handle is invalid or the handle set is full.
+   *
+   * On failure, errno is set to @c EBADF for an invalid handle, @c EINVAL
+   * when the handle is outside the range represented by this set, or
+   * @c ENOSPC when an array-based handle set is full.
+   */
+  int set_bit_checked (ACE_HANDLE handle);
+
   /// Disables the @a handle.  No range checking is performed so
   /// @a handle must be less than @c ACE_DEFAULT_SELECT_REACTOR_SIZE.
   void clr_bit (ACE_HANDLE handle);
+
+  /**
+   * Disables @a handle after validating that it can be represented by this
+   * handle set.
+   *
+   * @retval 0 Success.
+   * @retval -1 The handle is invalid.
+   *
+   * On failure, errno is set to @c EBADF for an invalid handle or @c EINVAL
+   * when the handle is outside the range represented by this set.
+   */
+  int clr_bit_checked (ACE_HANDLE handle);
 
   /// Returns a count of the number of enabled bits.
   int num_set () const;
@@ -120,7 +155,7 @@ public:
   ACE_Handle_Set (ACE_Handle_Set const &) = default;
 #endif /* ACE_HAS_BIG_FD_SET */
 
-  ACE_Handle_Set & operator= (ACE_Handle_Set &&) = default;
+  ACE_Handle_Set &operator= (ACE_Handle_Set &&) = default;
   ACE_Handle_Set (ACE_Handle_Set &&) = default;
 
   /// Dump the state of an object.
@@ -130,6 +165,9 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 private:
+  /// Returns zero when @a handle is valid, otherwise an errno value.
+  static int handle_error (ACE_HANDLE handle);
+
   /// Size of the set, i.e., a count of the number of enabled bits.
   int size_;
 
@@ -186,9 +224,9 @@ public:
 
   /**
    * "Next" operator.  Returns the next unseen ACE_HANDLE in the
-   * @c Handle_Set up to <handle_set_.max_handle_>).  When all the
-   * handles have been seen returns @c ACE_INVALID_HANDLE.  Advances
-   * the iterator automatically, so you need not call <operator++>
+   * @c Handle_Set up to @c handle_set_.max_handle_. When all the
+   * handles have been seen returns @c ACE_INVALID_HANDLE. Advances
+   * the iterator automatically, so you need not call @c operator++
    * (which is now obsolete).
    */
   ACE_HANDLE operator () ();

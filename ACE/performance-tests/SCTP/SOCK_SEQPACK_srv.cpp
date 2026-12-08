@@ -334,15 +334,10 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
   ACE_Handle_Set handle_set;
   // add the acceptor socket to the file descriptor set.
   ACE_HANDLE const acceptor_handle = acceptor_socket.get_handle ();
-#if !defined (ACE_WIN32)
-  if (acceptor_handle < 0 || acceptor_handle >= ACE_FD_SETSIZE)
+  if (handle_set.set_bit_checked (acceptor_handle) == -1)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("acceptor handle exceeds FD_SETSIZE\n")),
-                        1);
+      ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "set_bit_checked"), 1);
     }
-#endif /* ! ACE_WIN32 */
-  handle_set.set_bit (acceptor_handle);
 
   for (;;){
     ACE_Time_Value const timeout (ACE_DEFAULT_TIMEOUT);
@@ -370,7 +365,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
                   ACE_TEXT ("(%P|%t) select timed out\n")));
     }
     else { // case where a file descriptor was actually set
-      if (!(temp.is_set(acceptor_socket.get_handle()))){
+      if (temp.is_set_checked (acceptor_socket.get_handle ()) != 1){
         // CANNOT BE REACHED
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) %p\n"),

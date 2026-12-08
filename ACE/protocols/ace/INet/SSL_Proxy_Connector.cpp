@@ -100,13 +100,11 @@ namespace ACE
                 break;                    // Done
 
               case SSL_ERROR_WANT_WRITE:
-                wr_handle.set_bit (handle);
-                status = 1;
+                status = wr_handle.set_bit_checked (handle) == 0 ? 1 : -1;
                 break;
 
               case SSL_ERROR_WANT_READ:
-                rd_handle.set_bit (handle);
-                status = 1;
+                status = rd_handle.set_bit_checked (handle) == 0 ? 1 : -1;
                 break;
 
               case SSL_ERROR_ZERO_RETURN:
@@ -134,11 +132,13 @@ namespace ACE
                     status = 1;               // Wait for more activity
                     if (SSL_want_write (ssl))
                       {
-                        wr_handle.set_bit (handle);
+                        if (wr_handle.set_bit_checked (handle) == -1)
+                          status = -1;
                       }
                     else if (SSL_want_read (ssl))
                       {
-                        rd_handle.set_bit (handle);
+                        if (rd_handle.set_bit_checked (handle) == -1)
+                          status = -1;
                       }
                     else
                       {

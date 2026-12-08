@@ -75,19 +75,18 @@ Server (void *arg)
   // Set up select to wait for I/O events.
   //
   ACE_HANDLE const acceptor_handle = AcceptorSocket->get_handle ();
-#if !defined (ACE_WIN32)
-  if (acceptor_handle < 0 || acceptor_handle >= ACE_FD_SETSIZE)
+  handle_set.reset ();
+  if (handle_set.set_bit_checked (acceptor_handle) == -1)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("(%P|%t) AcceptorSocket handle exceeds FD_SETSIZE\n")),
-                        0);
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("set_bit_checked")));
+      return nullptr;
     }
 
+#if !defined (ACE_WIN32)
   select_width = acceptor_handle + 1;
 #endif /* ! ACE_WIN32 */
-
-  handle_set.reset ();
-  handle_set.set_bit (acceptor_handle);
 
   result = ACE_OS::select(select_width,
                           handle_set,

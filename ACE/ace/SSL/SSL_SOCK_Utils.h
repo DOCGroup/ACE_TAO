@@ -34,16 +34,7 @@ namespace ACE_SSL_SOCK_Utils
   inline bool set_handle_bit (ACE_HANDLE handle,
                               ACE_Handle_Set &handles)
   {
-#if !defined (ACE_WIN32)
-    if (handle >= ACE_FD_SETSIZE)
-      {
-        errno = EINVAL;
-        return false;
-      }
-#endif /* !ACE_WIN32 */
-
-    handles.set_bit (handle);
-    return true;
+    return handles.set_bit_checked (handle) == 0;
   }
 
   inline bool set_wanted_handle_bit (SSL *session,

@@ -109,16 +109,13 @@ server (void *arg)
   errno = 0;
   ACE_Handle_Set h;
   ACE_Time_Value delay (10);
-  ACE_HANDLE const handle = fifo->get_handle ();
-#if !defined (ACE_WIN32)
-  if (handle < 0 || handle >= ACE_FD_SETSIZE)
+  if (h.set_bit_checked (fifo->get_handle ()) == -1)
     {
-      ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("(%P|%t) FIFO handle exceeds FD_SETSIZE\n")),
-                        0);
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) server %p\n"),
+                  ACE_TEXT ("set_bit_checked")));
+      return nullptr;
     }
-#endif /* ! ACE_WIN32 */
-  h.set_bit (handle);
   if (ACE::select (h.max_set () + 1, h, &delay) == -1)
     {
       ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%P|%t) server %p\n"),

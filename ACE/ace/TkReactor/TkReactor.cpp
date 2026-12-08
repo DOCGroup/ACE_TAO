@@ -121,17 +121,17 @@ ACE_TkReactor::InputCallbackProc (ClientData cd,
   // Deal with one file event.
 
   // - read which kind of event
-  if (self->wait_set_.rd_mask_.is_set (handle))
+  if (self->wait_set_.rd_mask_.is_set_checked (handle) == 1)
     {
-      wait_set.rd_mask_.set_bit (handle);
+      (void) wait_set.rd_mask_.set_bit_checked (handle);
     }
-  if (self->wait_set_.wr_mask_.is_set (handle))
+  if (self->wait_set_.wr_mask_.is_set_checked (handle) == 1)
     {
-      wait_set.wr_mask_.set_bit (handle);
+      (void) wait_set.wr_mask_.set_bit_checked (handle);
     }
-  if (self->wait_set_.ex_mask_.is_set (handle))
+  if (self->wait_set_.ex_mask_.is_set_checked (handle) == 1)
     {
-      wait_set.ex_mask_.set_bit (handle);
+      (void) wait_set.ex_mask_.set_bit_checked (handle);
     }
 
   int const result = ACE_OS::select (handle + 1,
@@ -145,17 +145,17 @@ ACE_TkReactor::InputCallbackProc (ClientData cd,
   // - Use only that one file event (removes events for other files).
   if (result > 0)
     {
-      if (wait_set.rd_mask_.is_set (handle))
+      if (wait_set.rd_mask_.is_set_checked (handle) == 1)
         {
-          dispatch_set.rd_mask_.set_bit (handle);
+          (void) dispatch_set.rd_mask_.set_bit_checked (handle);
         }
-      if (wait_set.wr_mask_.is_set (handle))
+      if (wait_set.wr_mask_.is_set_checked (handle) == 1)
         {
-          dispatch_set.wr_mask_.set_bit (handle);
+          (void) dispatch_set.wr_mask_.set_bit_checked (handle);
         }
-      if (wait_set.ex_mask_.is_set (handle))
+      if (wait_set.ex_mask_.is_set_checked (handle) == 1)
         {
-          dispatch_set.ex_mask_.set_bit (handle);
+          (void) dispatch_set.ex_mask_.set_bit_checked (handle);
         }
 
       self->dispatch (1, dispatch_set);

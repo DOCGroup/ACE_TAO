@@ -46,7 +46,7 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Add useful typedefs to simplify the following code.
-using ACE_FDS_PTMF = void (ACE_Handle_Set::*) (ACE_HANDLE);
+using ACE_FDS_PTMF = int (ACE_Handle_Set::*) (ACE_HANDLE);
 using ACE_EH_PTMF = int (ACE_Event_Handler::*) (ACE_HANDLE);
 
 // Forward declaration.

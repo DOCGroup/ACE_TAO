@@ -121,18 +121,15 @@ long ACE_FoxReactor::onFileEvents (FXObject * /* ob */, FXSelector se, void *han
 
   if (sel == SEL_IO_READ)
     {
-      dispatch_set.rd_mask_.set_bit (ace_handle);
-      recognized = true;
+      recognized = dispatch_set.rd_mask_.set_bit_checked (ace_handle) == 0;
     }
   else if (sel == SEL_IO_WRITE)
     {
-      dispatch_set.wr_mask_.set_bit (ace_handle);
-      recognized = true;
+      recognized = dispatch_set.wr_mask_.set_bit_checked (ace_handle) == 0;
     }
   else if (sel == SEL_IO_EXCEPT)
     {
-      dispatch_set.ex_mask_.set_bit (ace_handle);
-      recognized = true;
+      recognized = dispatch_set.ex_mask_.set_bit_checked (ace_handle) == 0;
     }
 
   if (recognized)

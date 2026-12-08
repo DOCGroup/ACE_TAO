@@ -46,7 +46,7 @@ ACE_Handle_Set::dump () const
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\n[ ")));
 
 #if defined (ACE_HANDLE_SET_USES_FD_ARRAY)
-  for (size_t i {}; i < (size_t) this->mask_.fd_count + 1; ++i)
+  for (size_t i {}; i < static_cast<size_t> (this->mask_.fd_count) + 1; ++i)
     {
       ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT (" %H "),
                      this->mask_.fd_array[i]));
@@ -246,9 +246,9 @@ ACE_Handle_Set::set_max (ACE_HANDLE current_max)
 
   // Do some sanity checking...
   if (this->max_handle_ >= ACE_Handle_Set::MAXSIZE)
-  {
-    this->max_handle_ = ACE_Handle_Set::MAXSIZE - 1;
-  }
+    {
+      this->max_handle_ = ACE_Handle_Set::MAXSIZE - 1;
+    }
 #else
   ACE_UNUSED_ARG (current_max);
 #endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
@@ -286,7 +286,8 @@ ACE_Handle_Set_Iterator::operator () ()
   if (this->handle_index_ < this->handles_.mask_.fd_count)
     {
       // Return the handle and advance the iterator.
-      return (ACE_HANDLE) this->handles_.mask_.fd_array[this->handle_index_++];
+      return static_cast<ACE_HANDLE> (
+        this->handles_.mask_.fd_array[this->handle_index_++]);
     }
   else
     {
@@ -307,7 +308,8 @@ ACE_Handle_Set_Iterator::operator () ()
   // the FD_* macros to get the bits right.  On all other systems,
   // this amounts to practically a NOP, since this is what would have
   // been done anyway, without all this type jazz.
-  fd_mask * const maskp = reinterpret_cast<fd_mask *> (this->handles_.mask_.fds_bits);
+  fd_mask * const maskp =
+    reinterpret_cast<fd_mask *> (this->handles_.mask_.fds_bits);
 
   if (this->handle_index_ >= maxhandlep1)
     {
@@ -377,9 +379,9 @@ ACE_Handle_Set_Iterator::operator () ()
          {
            // We have exceeded the word count in Handle_Set?
            if (++this->word_num_ >= this->word_max_)
-           {
-             return ACE_INVALID_HANDLE;
-           }
+             {
+               return ACE_INVALID_HANDLE;
+             }
 
            lsb = this->handles_.mask_.fds_bits[this->word_num_];
          }
@@ -446,7 +448,8 @@ ACE_Handle_Set_Iterator::ACE_Handle_Set_Iterator (ACE_Handle_Set const &hs)
   // No sense searching further than the max_handle_ + 1;
   ACE_HANDLE const maxhandlep1 = this->handles_.max_handle_ + 1;
 
-  fd_mask * const maskp = reinterpret_cast<fd_mask *> (this->handles_.mask_.fds_bits);
+  fd_mask * const maskp =
+    reinterpret_cast<fd_mask *> (this->handles_.mask_.fds_bits);
 
   // Loop until we've found the first non-zero bit or we run past the
   // <maxhandlep1> of the bitset.
@@ -506,7 +509,8 @@ ACE_Handle_Set_Iterator::reset_state ()
   // No sense searching further than the max_handle_ + 1;
   ACE_HANDLE const maxhandlep1 = this->handles_.max_handle_ + 1;
 
-  fd_mask * const maskp = reinterpret_cast<fd_mask *> (this->handles_.mask_.fds_bits);
+  fd_mask * const maskp =
+    reinterpret_cast<fd_mask *> (this->handles_.mask_.fds_bits);
 
   // Loop until we've found the first non-zero bit or we run past the
   // <maxhandlep1> of the bitset.
