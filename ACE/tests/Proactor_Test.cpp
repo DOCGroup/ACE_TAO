@@ -2049,8 +2049,11 @@ run_main (int argc, ACE_TCHAR *argv[])
 
       if (both != 0 || host == nullptr) // Acceptor
         {
-          // Simplify, initial read with zero size
-          if (acceptor.open (addr, 0, true) == 0)
+          // In the combined test every client connects once. Posting exactly
+          // that many accepts lets their callbacks release all message blocks.
+          int const initial_accepts = both ? (clients < 0 ? 1 : clients) : -1;
+          if (acceptor.open (addr, 0, true, ACE_DEFAULT_ASYNCH_BACKLOG, 1,
+                             nullptr, false, !both, initial_accepts) == 0)
             rc = 1;
         }
 

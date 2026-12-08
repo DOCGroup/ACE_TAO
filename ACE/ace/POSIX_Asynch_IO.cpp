@@ -111,7 +111,8 @@ ACE_POSIX_Asynch_Result::ACE_POSIX_Asynch_Result
    u_long offset_high,
    int priority,
    int signal_number)
-  : handler_proxy_ (handler_proxy),
+  : aiocb {},
+    handler_proxy_ (handler_proxy),
     act_ (act),
     bytes_transferred_ (0),
     success_ (0),

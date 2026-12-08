@@ -14,6 +14,7 @@
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/OS_NS_signal.h"
 #include "ace/OS_NS_unistd.h"
+#include <chrono>
 
 // *********************************************************************
 
@@ -756,6 +757,7 @@ ACE_POSIX_AIOCB_Proactor::ACE_POSIX_AIOCB_Proactor (size_t max_aio_operations)
   // Check for correct value for max_aio_operations
   check_max_aio_num ();
 
+  this->wait_list_.reserve (this->aiocb_list_max_size_);
   this->create_result_aiocb_list ();
 
   this->create_notify_manager ();
@@ -1111,66 +1113,78 @@ int ACE_POSIX_AIOCB_Proactor::process_result_queue ()
 int
 ACE_POSIX_AIOCB_Proactor::handle_events_i (u_long milli_seconds)
 {
-  int result_suspend = 0;
-  int retval= 0;
-
+  std::unique_lock<std::timed_mutex> waiter (this->wait_lock_, std::defer_lock);
+  timespec timeout {};
   if (milli_seconds == ACE_INFINITE)
-    // Indefinite blocking.
-    result_suspend = aio_suspend (aiocb_list_,
-                                  aiocb_list_max_size_,
-                                  nullptr);
-  else
     {
-      // Block on <aio_suspend> for <milli_seconds>
-      timespec timeout;
-      timeout.tv_sec = milli_seconds / 1000;
-      timeout.tv_nsec = (milli_seconds - (timeout.tv_sec * 1000)) * 1000000;
-      result_suspend = aio_suspend (aiocb_list_,
-                                    aiocb_list_max_size_,
-                                    &timeout);
-    }
-
-  // Check for errors
-  if (result_suspend == -1)
-    {
-      if (errno != EAGAIN &&   // Timeout
-          errno != EINTR )    // Interrupted call
-          ACELIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("%N:%l:(%P|%t)::%p\n"),
-                      ACE_TEXT ("handle_events: aio_suspend failed")));
-      // let continue work
-      // we should check "post_completed" queue
+      waiter.lock ();
     }
   else
     {
-      size_t index = 0;
-      size_t count = aiocb_list_max_size_;  // max number to iterate
-      int error_status = 0;
-      size_t transfer_count = 0;
-
-      for (;; retval++)
+      ACE_Time_Value remaining;
+      remaining.set_msec (milli_seconds);
+      ACE_Countdown_Time countdown (&remaining);
+      if (!waiter.try_lock_for (std::chrono::milliseconds (milli_seconds)))
         {
-          ACE_POSIX_Asynch_Result *asynch_result =
-            find_completed_aio (error_status,
-                                transfer_count,
-                                index,
-                                count);
+          return 0;
+        }
+      countdown.update ();
+      timeout = remaining;
+    }
 
-          if (asynch_result == nullptr)
-            break;
+  {
+    ACE_GUARD_RETURN (ACE_Thread_Mutex, guard, this->mutex_, -1);
+    this->wait_list_.clear ();
+    for (size_t i {}; i < this->aiocb_list_max_size_; ++i)
+      {
+        if (this->aiocb_list_[i] != nullptr)
+          {
+            this->wait_list_.push_back (this->aiocb_list_[i]);
+          }
+      }
+    this->notify_on_submission_ = true;
+  }
 
-          // Call the application code.
-          this->application_specific_code (asynch_result,
-                                           transfer_count,
-                                           nullptr,             // No completion key.
-                                           error_status);
+  int const status = ::aio_suspend (this->wait_list_.data (),
+                                    static_cast<int> (this->wait_list_.size ()),
+                                    milli_seconds == ACE_INFINITE ? nullptr : &timeout);
+  int const wait_error = status == -1 ? errno : 0;
+  {
+    ACE_GUARD_RETURN (ACE_Thread_Mutex, guard, this->mutex_, -1);
+    this->notify_on_submission_ = false;
+  }
+
+  int dispatched {};
+  ACE_POSIX_Asynch_Result *result {};
+  int error {};
+  size_t transferred {};
+  if (status == 0)
+    {
+      size_t count = this->aiocb_list_max_size_;
+      result = this->find_completed_aio (error, transferred, this->next_slot_, count);
+      if (result != nullptr && result->aio_fildes == this->notify_pipe_read_handle_)
+        {
+          // Rearm the notification read before the next waiter takes its snapshot.
+          this->application_specific_code (result, transferred, nullptr, error);
+          result = nullptr;
+          ++dispatched;
         }
     }
+  waiter.unlock ();
 
-  // process post_completed results
-  retval += this->process_result_queue ();
-
-  return retval > 0 ? 1 : 0;
+  if (result != nullptr)
+    {
+      this->application_specific_code (result, transferred, nullptr, error);
+      ++dispatched;
+    }
+  dispatched += this->process_result_queue ();
+  if (wait_error != 0 && wait_error != EAGAIN && wait_error != EINTR)
+    {
+      errno = wait_error;
+      ACELIB_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%N:%l:(%P|%t)::%p\n"),
+                            ACE_TEXT ("handle_events: aio_suspend failed")), -1);
+    }
+  return dispatched > 0 ? 1 : 0;
 }
 
 int
@@ -1300,6 +1314,21 @@ ACE_POSIX_AIOCB_Proactor::start_aio (ACE_POSIX_Asynch_Result *result,
     {
     case 0:     // started OK
       aiocb_list_[index] = result;
+      if (this->notify_on_submission_)
+        {
+          // The active snapshot predates this submission. Wake its pipe read
+          // so the next wait includes the new request.
+          int notified;
+          do
+            {
+              notified = this->aiocb_notify_pipe_manager_->notify ();
+            }
+          while (notified == -1 && errno == EINTR);
+          if (notified == 0 || errno == EAGAIN || errno == EWOULDBLOCK)
+            {
+              this->notify_on_submission_ = false;
+            }
+        }
       return 0;
 
     case 1:     // OS AIO queue overflow
@@ -1675,7 +1704,7 @@ ACE_POSIX_SIG_Proactor::notify_completion (int sig_num)
                       -1);
 
   // Set the signal information.
-  sigval value;
+  sigval value {};
 #if defined (ACE_HAS_SIGVAL_SIGVAL_INT)
   value.sigval_int = -1;
 #else

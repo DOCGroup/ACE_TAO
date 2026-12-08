@@ -31,6 +31,8 @@
 #include "ace/POSIX_Asynch_IO.h"
 #include "ace/Asynch_Pseudo_Task.h"
 #include <memory>
+#include <mutex>
+#include <vector>
 
 #define ACE_AIO_MAX_SIZE     2048
 #define ACE_AIO_DEFAULT_SIZE 1024
@@ -480,6 +482,14 @@ protected:
 
   /// Queue which keeps "post_completed" ACE_POSIX_Asynch_Result's
   ACE_Unbounded_Queue<ACE_POSIX_Asynch_Result *> result_queue_;
+
+private:
+  // Only the AIOCB backend waits on a snapshot. Serialize waiting and
+  // reaping so a request in aio_suspend() cannot be freed by another waiter.
+  std::timed_mutex wait_lock_;
+  std::vector<aiocb const *> wait_list_;
+  size_t next_slot_ {};
+  bool notify_on_submission_ {}; // Protected by mutex_.
 };
 
 #if defined(ACE_HAS_POSIX_REALTIME_SIGNALS)
