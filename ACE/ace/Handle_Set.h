@@ -133,7 +133,16 @@ public:
   /// Returns the number of the large bit.
   ACE_HANDLE max_set () const;
 
-  /// Width argument for a system @c select call using this handle set.
+  /**
+   * Width argument for a system @c select call using this handle set.
+   *
+   * On bitmap builds this is the highest handle in the set + 1 (0 for an
+   * empty set). On Windows it is always 0, also for a non-empty set,
+   * because Winsock ignores the width; on other fd_array builds it is
+   * the highest handle in the array + 1. The value is therefore only
+   * meaningful as the first argument of @c select() or as the argument
+   * of sync(); do not use it as a handle, a handle count, or a loop bound.
+   */
   int select_width () const;
 
   /**
@@ -148,7 +157,13 @@ public:
    * Bits in words above the one that holds handle @a width - 1 are
    * cleared, so the set never contains a handle it does not count; a
    * width that is too small therefore drops the highest handle whenever
-   * it starts a new word. A zero width rescans the full bitmap.
+   * it starts a new word.
+   *
+   * A zero width does not empty the set: it rescans the full bitmap and
+   * keeps all of its bits, matching @c select() with width 0, which leaves
+   * the sets untouched. A negative width resets the set. On fd_array
+   * builds (Windows, MQX) the set is maintained by the array itself and
+   * sync() ignores @a width.
    */
   void sync (int width);
 

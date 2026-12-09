@@ -76,7 +76,9 @@ public:
   ACE_Handle_Set ex_mask_;
 
   /// Width argument for a system @c select call using these three
-  /// handle sets: the widest of their select_width() values.
+  /// handle sets: the widest of their ACE_Handle_Set::select_width()
+  /// values. Like that function it returns 0 on Windows and is only
+  /// meaningful as a @c select() or ACE_Handle_Set::sync() width.
   int select_width () const;
 };
 

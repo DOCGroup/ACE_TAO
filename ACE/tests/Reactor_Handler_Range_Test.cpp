@@ -111,6 +111,9 @@ test_handler_range (ACE_Reactor_Impl &reactor_impl,
         }
     }
 
+  // Close the reactor while the stack handlers still exist, so a handler
+  // left registered on an error path is not touched after destruction.
+  reactor.close ();
   first.close ();
   second.close ();
   return errors;
