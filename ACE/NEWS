@@ -20,6 +20,11 @@ USER VISIBLE CHANGES BETWEEN ACE-8.0.8 and ACE-8.0.9
   On builds without `poll()` a handle that does not fit in an `fd_set`
   returns -1 with `errno` set to `EINVAL`.
 
+. The select-based handler repository keeps a handler registered without
+  any mask bits (e.g. with `NULL_MASK`) within range when a higher handle is
+  removed. Before, `find()`, `remove_handler()`, and `close()` could no
+  longer reach such a handler.
+
 . Removed the unused `ACE_HAS_HANDLE_SET_OPTIMIZED_FOR_SELECT`.
 
 USER VISIBLE CHANGES BETWEEN ACE-8.0.7 and ACE-8.0.8

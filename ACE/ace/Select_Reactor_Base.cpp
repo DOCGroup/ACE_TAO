@@ -342,36 +342,15 @@ ACE_Select_Reactor_Handler_Repository::unbind (
         {
           // We've deleted the last entry, so we need to figure out
           // the last valid place in the array that is worth looking
-          // at.
-          ACE_HANDLE const wait_rd_max =
-            this->select_reactor_.wait_set_.rd_mask_.max_set ();
-          ACE_HANDLE const wait_wr_max =
-            this->select_reactor_.wait_set_.wr_mask_.max_set ();
-          ACE_HANDLE const wait_ex_max =
-            this->select_reactor_.wait_set_.ex_mask_.max_set ();
-
-          ACE_HANDLE const suspend_rd_max =
-            this->select_reactor_.suspend_set_.rd_mask_.max_set ();
-          ACE_HANDLE const suspend_wr_max =
-            this->select_reactor_.suspend_set_.wr_mask_.max_set ();
-          ACE_HANDLE const suspend_ex_max =
-            this->select_reactor_.suspend_set_.ex_mask_.max_set ();
-
-          // Compute the maximum of six values.
-          this->max_handlep1_ = wait_rd_max;
-          if (this->max_handlep1_ < wait_wr_max)
-            this->max_handlep1_ = wait_wr_max;
-          if (this->max_handlep1_ < wait_ex_max)
-            this->max_handlep1_ = wait_ex_max;
-
-          if (this->max_handlep1_ < suspend_rd_max)
-            this->max_handlep1_ = suspend_rd_max;
-          if (this->max_handlep1_ < suspend_wr_max)
-            this->max_handlep1_ = suspend_wr_max;
-          if (this->max_handlep1_ < suspend_ex_max)
-            this->max_handlep1_ = suspend_ex_max;
-
-          ++this->max_handlep1_;
+          // at.  Use the table itself rather than the handle sets: a
+          // handler bound without any mask bits (e.g. NULL_MASK) is in
+          // no set but must stay within range for find() and iteration.
+          ACE_HANDLE last = handle;
+          while (last > 0 && this->event_handlers_[last - 1] == nullptr)
+            {
+              --last;
+            }
+          this->max_handlep1_ = last;
         }
 
 #endif /* ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */

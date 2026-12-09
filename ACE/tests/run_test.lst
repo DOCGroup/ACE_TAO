@@ -208,6 +208,7 @@ Reactor_Disp_Order_Test
 Reactor_Disp_Order_Test_Dev_Poll:
 Reactor_Exceptions_Test
 Reactor_Fairness_Test: !FIXED_BUGS_ONLY
+Reactor_Handler_Range_Test
 Reactor_Notify_Test: !ST !ACE_FOR_TAO
 Reactor_Notification_Queue_Test
 Reactor_Performance_Test: !ACE_FOR_TAO

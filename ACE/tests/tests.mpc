@@ -2118,6 +2118,13 @@ project(Timer Queue Reference Counting Test) : acetest {
   }
 }
 
+project(Reactor Handler Range Test) : acetest {
+  exename = Reactor_Handler_Range_Test
+  Source_Files {
+    Reactor_Handler_Range_Test.cpp
+  }
+}
+
 project(Reactor Registration Test) : acetest {
   exename = Reactor_Registration_Test
   Source_Files {
