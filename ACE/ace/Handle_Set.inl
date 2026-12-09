@@ -146,7 +146,9 @@ ACE_Handle_Set::set_bit_checked (ACE_HANDLE handle)
     }
 
 #if defined (ACE_HANDLE_SET_USES_FD_ARRAY)
-  if (!this->is_set (handle) && this->num_set () >= ACE_FD_SETSIZE)
+  // Check the capacity first: membership of an array-based set needs a
+  // scan, which set_bit() repeats, so only pay for it when the set is full.
+  if (this->num_set () >= ACE_FD_SETSIZE && !this->is_set (handle))
     {
       ACE_OS::last_error (ENOSPC);
       return -1;

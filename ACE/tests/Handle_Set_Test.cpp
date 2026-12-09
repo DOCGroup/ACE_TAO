@@ -422,9 +422,24 @@ test_checked_operations ()
 #else
   ACE_HANDLE const excess_handle = static_cast<ACE_HANDLE> (ACE_FD_SETSIZE);
 #endif /* ACE_WIN32 */
+  // Reinserting a handle that is already in a full set succeeds and
+  // leaves the set unchanged.
+#if defined (ACE_WIN32)
+  ACE_HANDLE const existing_handle = reinterpret_cast<ACE_HANDLE> (
+    static_cast<std::uintptr_t> (1));
+#else
+  ACE_HANDLE const existing_handle = static_cast<ACE_HANDLE> (0);
+#endif /* ACE_WIN32 */
+  ACE_TEST_ASSERT (handle_set.set_bit_checked (existing_handle) == 0);
+  ACE_TEST_ASSERT (handle_set.num_set () == ACE_FD_SETSIZE);
+  ACE_TEST_ASSERT (handle_set.is_set (existing_handle));
+
+  // A new handle does not fit.
   ACE_TEST_ASSERT (handle_set.set_bit_checked (
                      excess_handle) == -1);
   ACE_TEST_ASSERT (ACE_OS::last_error () == ENOSPC);
+  ACE_TEST_ASSERT (handle_set.num_set () == ACE_FD_SETSIZE);
+  ACE_TEST_ASSERT (!handle_set.is_set (excess_handle));
 #else
   ACE_HANDLE const handle = ACE_FD_SETSIZE - 1;
   ACE_TEST_ASSERT (handle_set.set_bit_checked (handle) == 0);
