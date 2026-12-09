@@ -52,13 +52,22 @@ test_handler_range (ACE_Reactor_Impl &reactor_impl,
   // notification handles.
   ACE_INET_Addr const address (u_short {}, static_cast<ACE_UINT32> (INADDR_LOOPBACK));
   ACE_SOCK_Dgram first;
-  ACE_SOCK_Dgram second;
-  if (first.open (address) != 0 || second.open (address) != 0)
+  if (first.open (address) != 0)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("No loopback UDP sockets (%p), skipping %C\n"),
+                  ACE_TEXT ("No loopback UDP socket (%p), skipping %C\n"),
                   ACE_TEXT ("open"),
                   reactor_type));
+      return 0;
+    }
+  ACE_SOCK_Dgram second;
+  if (second.open (address) != 0)
+    {
+      ACE_DEBUG ((LM_DEBUG,
+                  ACE_TEXT ("No second loopback UDP socket (%p), skipping %C\n"),
+                  ACE_TEXT ("open"),
+                  reactor_type));
+      first.close ();
       return 0;
     }
   bool const first_is_lower = first.get_handle () < second.get_handle ();
