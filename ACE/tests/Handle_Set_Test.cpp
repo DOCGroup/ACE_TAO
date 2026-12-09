@@ -477,6 +477,23 @@ test_select_timeout ()
                                 &except_set, &ACE_Time_Value::zero) == 0);
   ACE_TEST_ASSERT (read_set.num_set () == 0 && read_set.select_width () == 0);
   ACE_TEST_ASSERT (except_set.num_set () == 0 && except_set.select_width () == 0);
+
+  // A populated set passed with a width of 0: POSIX select() leaves the
+  // sets untouched, so ACE::select() must still clear them on the
+  // timeout.  Cover both overloads.
+  read_set = original;
+  ACE_TEST_ASSERT (ACE::select (0, read_set, &ACE_Time_Value::zero) == 0);
+  ACE_TEST_ASSERT (read_set.num_set () == 0 && !read_set.is_set (handle));
+  ACE_TEST_ASSERT (read_set.select_width () == 0);
+
+  read_set = original;
+  except_set = original;
+  ACE_TEST_ASSERT (ACE::select (0, &read_set, nullptr, &except_set,
+                                &ACE_Time_Value::zero) == 0);
+  ACE_TEST_ASSERT (read_set.num_set () == 0 && !read_set.is_set (handle));
+  ACE_TEST_ASSERT (read_set.select_width () == 0);
+  ACE_TEST_ASSERT (except_set.num_set () == 0 && !except_set.is_set (handle));
+  ACE_TEST_ASSERT (except_set.select_width () == 0);
   ACE_TEST_ASSERT (socket.close () == 0);
 }
 #endif /* !ACE_LACKS_SELECT */
@@ -495,6 +512,10 @@ test_handle_ready ()
   ACE_TEST_ASSERT (errno == EBADF);
   errno = 0;
   ACE_TEST_ASSERT (ACE::handle_exception_ready (ACE_INVALID_HANDLE, nullptr) == -1);
+  ACE_TEST_ASSERT (errno == EBADF);
+  // A finite timeout makes a regression fail promptly instead of hanging.
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_timed_complete (ACE_INVALID_HANDLE, &zero) == ACE_INVALID_HANDLE);
   ACE_TEST_ASSERT (errno == EBADF);
 
 #if !defined (ACE_HAS_POLL) && !defined (ACE_HANDLE_SET_USES_FD_ARRAY)

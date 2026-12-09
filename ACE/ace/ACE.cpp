@@ -166,6 +166,32 @@ ACE::debug (bool onoff)
   ACE::debug_ = onoff;
 }
 
+#if !defined (ACE_WIN32)
+namespace
+{
+  /// Bring @a fds in line with a select() that returned @a result for
+  /// @a width.  On a timeout no handle is ready, so the set is reset
+  /// rather than synced: select() with a width of 0 leaves the sets
+  /// untouched and sync(0) would keep every handle.
+  void
+  update_after_select (ACE_Handle_Set *fds, int result, int width)
+  {
+    if (fds == nullptr || result < 0)
+      {
+        return;
+      }
+    if (result == 0)
+      {
+        fds->reset ();
+      }
+    else
+      {
+        fds->sync (static_cast<ACE_HANDLE> (width));
+      }
+  }
+}
+#endif /* !ACE_WIN32 */
+
 int
 ACE::select (int width,
              ACE_Handle_Set *readfds,
@@ -180,27 +206,9 @@ ACE::select (int width,
                                      timeout);
 # if !defined (ACE_WIN32)
   // This isn't needed for Windows... it's a no-op anyway.
-  // On a timeout no handle is ready.  Reset rather than sync, because
-  // select() with a width of 0 leaves the sets untouched and sync(0)
-  // would keep every handle.
-  auto const update = [result, width] (ACE_Handle_Set *fds)
-    {
-      if (fds == nullptr || result < 0)
-        {
-          return;
-        }
-      if (result == 0)
-        {
-          fds->reset ();
-        }
-      else
-        {
-          fds->sync ((ACE_HANDLE) width);
-        }
-    };
-  update (readfds);
-  update (writefds);
-  update (exceptfds);
+  update_after_select (readfds, result, width);
+  update_after_select (writefds, result, width);
+  update_after_select (exceptfds, result, width);
 #endif /* ACE_WIN32 */
   return result;
 }
@@ -217,15 +225,7 @@ ACE::select (int width,
                                      timeout);
 
 #if !defined (ACE_WIN32)
-  // See above: on a timeout no handle is ready.
-  if (result == 0)
-    {
-      readfds.reset ();
-    }
-  else if (result > 0)
-    {
-      readfds.sync ((ACE_HANDLE) width);
-    }
+  update_after_select (&readfds, result, width);
 #endif /* ACE_WIN32 */
   return result;
 }
