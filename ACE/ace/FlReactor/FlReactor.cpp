@@ -75,8 +75,11 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
         t = Fl::wait (t);
       }
 
-      // Reset the width, in case it changed during the upcalls.
-      width = this->wait_set_.select_width ();
+      // The upcalls may have registered or removed handles. Poll the
+      // current interest set, so a removed (possibly closed) handle is
+      // not passed to select() and a newly registered one is not missed.
+      handle_set = this->wait_set_;
+      width = handle_set.select_width ();
 
       // Now actually read the result needed by the <Select_Reactor>
       // using <select>.

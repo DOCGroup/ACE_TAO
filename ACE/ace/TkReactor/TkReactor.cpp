@@ -163,8 +163,12 @@ ACE_TkReactor::TkWaitForMultipleEvents (int width,
   // Wait for something to happen.
   ::Tcl_DoOneEvent (0);
 
-  // Reset the width, in case it changed during the upcalls.
-  width = this->wait_set_.select_width ();
+  // The upcalls may have registered or removed handles. Poll the current
+  // interest set, so a removed (possibly closed) handle is not passed to
+  // select() and a newly registered one is not missed, and return the
+  // readiness bits of that poll to the caller.
+  wait_set = this->wait_set_;
+  width = wait_set.select_width ();
 
   // Now actually read the result needed by the <Select_Reactor> using
   // <select>.
