@@ -194,6 +194,11 @@ private:
   static constexpr int WORDSIZE = NFDBITS;
 #if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
   static constexpr int NUM_WORDS = howmany (MAXSIZE, NFDBITS);
+  // sync() and the iterators index every word below NUM_WORDS; a
+  // FD_SETSIZE larger than the native fd_set (e.g. on Darwin) would
+  // make them access memory past mask_.
+  static_assert (NUM_WORDS * sizeof (fd_mask) <= sizeof (fd_set),
+                 "FD_SETSIZE is larger than the native fd_set");
 #endif /* ACE_HANDLE_SET_USES_FD_ARRAY */
 
   /// Counts the number of bits enabled in N.

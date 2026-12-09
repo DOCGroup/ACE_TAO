@@ -178,24 +178,30 @@ ACE::select (int width,
                                      writefds ? writefds->fdset () : nullptr,
                                      exceptfds ? exceptfds->fdset () : nullptr,
                                      timeout);
-  if (result >= 0)
-    {
 # if !defined (ACE_WIN32)
-      // This isn't needed for Windows... it's a no-op anyway.
-      if (readfds)
+  // This isn't needed for Windows... it's a no-op anyway.
+  // On a timeout no handle is ready.  Reset rather than sync, because
+  // select() with a width of 0 leaves the sets untouched and sync(0)
+  // would keep every handle.
+  auto const update = [result, width] (ACE_Handle_Set *fds)
+    {
+      if (fds == nullptr || result < 0)
         {
-          readfds->sync ((ACE_HANDLE) width);
+          return;
         }
-      if (writefds)
+      if (result == 0)
         {
-          writefds->sync ((ACE_HANDLE) width);
+          fds->reset ();
         }
-      if (exceptfds)
+      else
         {
-          exceptfds->sync ((ACE_HANDLE) width);
+          fds->sync ((ACE_HANDLE) width);
         }
+    };
+  update (readfds);
+  update (writefds);
+  update (exceptfds);
 #endif /* ACE_WIN32 */
-    }
   return result;
 }
 
@@ -211,7 +217,12 @@ ACE::select (int width,
                                      timeout);
 
 #if !defined (ACE_WIN32)
-  if (result >= 0)
+  // See above: on a timeout no handle is ready.
+  if (result == 0)
+    {
+      readfds.reset ();
+    }
+  else if (result > 0)
     {
       readfds.sync ((ACE_HANDLE) width);
     }
@@ -2479,6 +2490,14 @@ ACE::handle_timed_complete (ACE_HANDLE h,
                             int is_tli)
 {
   ACE_TRACE ("ACE::handle_timed_complete");
+
+  // Reject an invalid handle the same way on every platform; poll()
+  // would otherwise ignore it and wait for the (possibly infinite) timeout.
+  if (h == ACE_INVALID_HANDLE)
+    {
+      errno = EBADF;
+      return ACE_INVALID_HANDLE;
+    }
 
 #if !defined (ACE_WIN32) && defined (ACE_HAS_POLL)
 

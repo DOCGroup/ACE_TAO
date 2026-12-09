@@ -11,6 +11,7 @@
 #include <bitset>
 #include <limits>
 #include <memory>
+#include <type_traits>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -168,7 +169,10 @@ ACE_Handle_Set::sync (ACE_HANDLE max)
     {
       if (maskp[i] != 0)
         {
-          this->size_ += ACE_Handle_Set::count_bits (maskp[i]);
+          // Widen through the unsigned word type; a signed fd_mask with
+          // the top bit set would otherwise sign-extend into u_long.
+          this->size_ += ACE_Handle_Set::count_bits (
+            static_cast<std::make_unsigned_t<fd_mask>> (maskp[i]));
 #if defined (ACE_HAS_BIG_FD_SET)
           this->min_handle_ = i * WORDSIZE;
 #endif
@@ -348,7 +352,10 @@ ACE_Handle_Set_Iterator::operator () ()
                return ACE_INVALID_HANDLE;
              }
 
-           lsb = this->handles_.mask_.fds_bits[this->word_num_];
+           // Widen through the unsigned word type so a signed fd_mask
+           // with the top bit set does not sign-extend into u_long.
+           lsb = static_cast<std::make_unsigned_t<fd_mask>> (
+             this->handles_.mask_.fds_bits[this->word_num_]);
          }
        while (lsb == 0);
 

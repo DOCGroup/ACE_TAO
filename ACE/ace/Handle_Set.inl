@@ -68,12 +68,7 @@ ACE_Handle_Set::is_set (ACE_HANDLE handle) const
   ACE_TRACE ("ACE_Handle_Set::is_set");
 
   fd_set *set = const_cast<fd_set *> (std::addressof (this->mask_));
-  bool ret = FD_ISSET (handle, set);
-
-#if defined (ACE_VXWORKS) && ACE_VXWORKS >= 0x690
-  ret = ret != 0;
-#endif
-  return ret;
+  return FD_ISSET (handle, set);
 }
 
 ACE_INLINE int
