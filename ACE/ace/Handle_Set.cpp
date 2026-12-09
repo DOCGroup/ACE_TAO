@@ -241,7 +241,9 @@ ACE_Handle_Set_Iterator::dump () const
 #endif /* ACE_HANDLE_SET_USES_FD_ARRAY */
 #elif defined(ACE_HAS_BIG_FD_SET)
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nword_max_ = %d"), this->word_max_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nword_val_ = %d"), this->word_val_));
+  // word_val_ is a u_long; widen it explicitly so %Q reads the full value.
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nword_val_ = %Q"),
+                 static_cast<ACE_UINT64> (this->word_val_)));
 #endif
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nword_num_ = %d"), this->word_num_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
