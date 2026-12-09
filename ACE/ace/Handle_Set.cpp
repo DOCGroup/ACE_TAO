@@ -134,22 +134,22 @@ ACE_Handle_Set::bitpos (u_long bit)
 // Synchronize the underlying FD_SET with the MAX_FD and the SIZE.
 
 void
-ACE_Handle_Set::sync (ACE_HANDLE max)
+ACE_Handle_Set::sync (int width)
 {
   ACE_TRACE ("ACE_Handle_Set::sync");
 #if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
   fd_mask * const maskp = reinterpret_cast<fd_mask *> (this->mask_.fds_bits);
   this->size_ = 0;
 
-  if (max < 0)
+  if (width < 0)
     {
       this->reset ();
       return;
     }
 
   // A zero width rescans the full bitmap (select() with width 0 leaves the sets untouched).
-  max = max == 0 ? ACE_Handle_Set::MAXSIZE : (std::min) (max, ACE_Handle_Set::MAXSIZE);
-  int const last_word = (max - 1) / WORDSIZE;
+  width = width == 0 ? ACE_Handle_Set::MAXSIZE : (std::min) (width, ACE_Handle_Set::MAXSIZE);
+  int const last_word = (width - 1) / WORDSIZE;
 
   // Discard the words above the scanned range so membership always
   // matches the count. The last scanned word is kept and counted whole.
@@ -179,16 +179,16 @@ ACE_Handle_Set::sync (ACE_HANDLE max)
         }
     }
 
-  this->set_max (max);
+  this->set_max (width);
 #else
-  ACE_UNUSED_ARG (max);
+  ACE_UNUSED_ARG (width);
 #endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
 }
 
 // Resets the MAX_FD after a clear of the original MAX_FD.
 
 void
-ACE_Handle_Set::set_max (ACE_HANDLE current_max)
+ACE_Handle_Set::set_max (int width)
 {
   ACE_TRACE ("ACE_Handle_Set::set_max");
 #if !defined(ACE_HANDLE_SET_USES_FD_ARRAY)
@@ -200,7 +200,7 @@ ACE_Handle_Set::set_max (ACE_HANDLE current_max)
     }
   else
     {
-      int i = (current_max - 1) / WORDSIZE;
+      int i = (width - 1) / WORDSIZE;
       for (; maskp[i] == 0; --i)
         {
           continue;
@@ -220,7 +220,7 @@ ACE_Handle_Set::set_max (ACE_HANDLE current_max)
       this->max_handle_ = ACE_Handle_Set::MAXSIZE - 1;
     }
 #else
-  ACE_UNUSED_ARG (current_max);
+  ACE_UNUSED_ARG (width);
 #endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
 }
 

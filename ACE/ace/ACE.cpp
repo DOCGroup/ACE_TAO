@@ -186,7 +186,7 @@ namespace
       }
     else
       {
-        fds->sync (static_cast<ACE_HANDLE> (width));
+        fds->sync (width);
       }
   }
 }

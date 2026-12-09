@@ -137,16 +137,20 @@ public:
   int select_width () const;
 
   /**
-   * Rescan the underlying @c fd_set up to the select width @a max (highest
-   * handle + 1) to find the new @c max_handle (highest bit set) and
-   * @c size (how many bits set) values. Bits in words above the one that
-   * holds handle @a max - 1 are cleared, so the set never contains a
-   * handle it does not count. This is useful for evaluating the changes
-   * after the handle set has been manipulated in some way other than
-   * member functions; for example, after @c select() modifies the
-   * @c fd_set. A zero width rescans the full bitmap.
+   * Rescan the underlying @c fd_set up to the select @a width to find the
+   * new @c max_handle (highest bit set) and @c size (how many bits set)
+   * values. This is useful for evaluating the changes after the handle
+   * set has been manipulated in some way other than member functions; for
+   * example, after @c select() modifies the @c fd_set.
+   *
+   * @a width is a select width (highest handle + 1), not a handle: pass
+   * select_width() (or the width given to @c select()), never max_set().
+   * Bits in words above the one that holds handle @a width - 1 are
+   * cleared, so the set never contains a handle it does not count; a
+   * width that is too small therefore drops the highest handle whenever
+   * it starts a new word. A zero width rescans the full bitmap.
    */
-  void sync (ACE_HANDLE max);
+  void sync (int width);
 
   /// @}
 
@@ -210,8 +214,8 @@ private:
 #endif /* ACE_HAS_BIG_FD_SET */
 
   /// Resets the @c max_handle_ after a clear of the original
-  /// @c max_handle_.
-  void set_max (ACE_HANDLE max);
+  /// @c max_handle_, scanning down from the select @a width.
+  void set_max (int width);
 };
 
 /**
