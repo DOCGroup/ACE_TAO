@@ -20,6 +20,13 @@ USER VISIBLE CHANGES BETWEEN ACE-8.0.8 and ACE-8.0.9
   On builds without `poll()` a handle that does not fit in an `fd_set`
   returns -1 with `errno` set to `EINVAL`.
 
+. Removed `ACE_Select_Reactor_Handler_Repository::max_handlep1()`. On
+  hash-map builds (Windows, MQX) it returned the number of registered
+  handlers rather than a handle bound. The select-based reactors (including
+  the Fl, Fox, Qt, Tk, and Xt reactors) now pass the width of their wait set,
+  from the new `ACE_Select_Reactor_Handle_Set::select_width()`, to `select()`
+  and `sync()`.
+
 . The select-based handler repository keeps a handler registered without
   any mask bits (e.g. with `NULL_MASK`) within range when a higher handle is
   removed. Before, `find()`, `remove_handler()`, and `close()` could no

@@ -47,7 +47,7 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
     {
       max_wait_time = this->timer_queue_->calculate_timeout (max_wait_time);
 
-      size_t width = this->handler_rep_.max_handlep1 ();
+      int width = this->wait_set_.select_width ();
       handle_set.rd_mask_ = this->wait_set_.rd_mask_;
       handle_set.wr_mask_ = this->wait_set_.wr_mask_;
       handle_set.ex_mask_ = this->wait_set_.ex_mask_;
@@ -76,7 +76,7 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
       }
 
       // Reset the width, in case it changed during the upcalls.
-      width = this->handler_rep_.max_handlep1 ();
+      width = this->wait_set_.select_width ();
 
       // Now actually read the result needed by the <Select_Reactor>
       // using <select>.
@@ -91,9 +91,9 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
   if (nfound > 0)
     {
 #if !defined (ACE_WIN32)
-      handle_set.rd_mask_.sync (this->handler_rep_.max_handlep1 ());
-      handle_set.wr_mask_.sync (this->handler_rep_.max_handlep1 ());
-      handle_set.ex_mask_.sync (this->handler_rep_.max_handlep1 ());
+      handle_set.rd_mask_.sync (this->wait_set_.select_width ());
+      handle_set.wr_mask_.sync (this->wait_set_.select_width ());
+      handle_set.ex_mask_.sync (this->wait_set_.select_width ());
 #endif /* ACE_WIN32 */
     }
   return nfound; // Timed out or input available

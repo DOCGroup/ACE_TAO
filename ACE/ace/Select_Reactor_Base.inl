@@ -13,14 +13,14 @@ ACE_Select_Reactor_Handler_Repository::size () const
 #endif  /* ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */
 }
 
-ACE_INLINE ACE_Select_Reactor_Handler_Repository::max_handlep1_type
-ACE_Select_Reactor_Handler_Repository::max_handlep1 () const
+ACE_INLINE int
+ACE_Select_Reactor_Handle_Set::select_width () const
 {
-#ifdef ACE_SELECT_REACTOR_BASE_USES_HASH_MAP
-  return this->event_handlers_.current_size ();
-#else
-  return this->max_handlep1_;
-#endif  /* ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */
+  int const rd_width = this->rd_mask_.select_width ();
+  int const wr_width = this->wr_mask_.select_width ();
+  int const ex_width = this->ex_mask_.select_width ();
+  int const width = rd_width > wr_width ? rd_width : wr_width;
+  return width > ex_width ? width : ex_width;
 }
 
 ACE_INLINE int
@@ -76,7 +76,7 @@ ACE_Select_Reactor_Handler_Repository_Iterator::done () const
   return this->current_ == this->rep_->event_handlers_.end ();
 #else
   return this->current_ == (this->rep_->event_handlers_.begin ()
-                            + this->rep_->max_handlep1 ());
+                            + this->rep_->max_handlep1_);
 #endif /* ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */
 }
 

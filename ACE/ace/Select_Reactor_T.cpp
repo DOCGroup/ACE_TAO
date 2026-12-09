@@ -1040,13 +1040,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::work_pending
   bool const timers_pending =
     (this_timeout != nullptr && *this_timeout != mwt ? true : false);
 
-#ifdef ACE_WIN32
-  // This arg is ignored on Windows and causes pointer truncation
-  // warnings on 64-bit compiles.
-  int const width = 0;
-#else
-  int const width = this->handler_rep_.max_handlep1 ();
-#endif  /* ACE_WIN32 */
+  int const width = this->wait_set_.select_width ();
 
   ACE_Select_Reactor_Handle_Set fds;
   fds.rd_mask_ = this->wait_set_.rd_mask_;
@@ -1082,6 +1076,8 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::wait_for_multiple_events
 
   if (number_of_active_handles == 0)
     {
+      // Width of the last select(), reused to resynchronize the sets.
+      int width = 0;
       do
         {
           if (this->timer_queue_ == 0)
@@ -1090,13 +1086,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::wait_for_multiple_events
           this_timeout =
             this->timer_queue_->calculate_timeout (max_wait_time,
                                                    &timer_buf);
-#ifdef ACE_WIN32
-          // This arg is ignored on Windows and causes pointer
-          // truncation warnings on 64-bit compiles.
-          int const width = 0;
-#else
-          int const width = this->handler_rep_.max_handlep1 ();
-#endif  /* ACE_WIN32 */
+          width = this->wait_set_.select_width ();
 
           dispatch_set.rd_mask_ = this->wait_set_.rd_mask_;
           dispatch_set.wr_mask_ = this->wait_set_.wr_mask_;
@@ -1113,9 +1103,9 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::wait_for_multiple_events
         {
 #if !defined (ACE_WIN32)
           // Resynchronize the fd_sets so their "max" is set properly.
-          dispatch_set.rd_mask_.sync (this->handler_rep_.max_handlep1 ());
-          dispatch_set.wr_mask_.sync (this->handler_rep_.max_handlep1 ());
-          dispatch_set.ex_mask_.sync (this->handler_rep_.max_handlep1 ());
+          dispatch_set.rd_mask_.sync (width);
+          dispatch_set.wr_mask_.sync (width);
+          dispatch_set.ex_mask_.sync (width);
 #endif /* ACE_WIN32 */
         }
       else if (number_of_active_handles == -1)
