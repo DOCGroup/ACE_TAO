@@ -1973,6 +1973,13 @@ project(FlReactor Test) : acetest, ace_flreactor {
   }
 }
 
+project(FlReactor Wakeup Test) : acetest, ace_flreactor {
+  exename = FlReactor_Wakeup_Test
+  Source_Files {
+    FlReactor_Wakeup_Test.cpp
+  }
+}
+
 project(TkReactor Test) : acetest,ace_tkreactor {
   exename   = TkReactor_Test
 

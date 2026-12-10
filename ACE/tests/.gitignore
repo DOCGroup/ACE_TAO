@@ -115,6 +115,7 @@
 /Env_Value_Test
 /FIFO_Test
 /FlReactor_Test
+/FlReactor_Wakeup_Test
 /Framework_Component_Test
 /Future_Set_Test
 /Future_Stress_Test

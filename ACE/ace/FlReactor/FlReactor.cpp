@@ -6,31 +6,54 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_ALLOC_HOOK_DEFINE (ACE_FlReactor)
 
+namespace
+{
+  ACE_Reactor_Mask
+  active_mask (ACE_Select_Reactor_Handle_Set const &set, ACE_HANDLE handle)
+  {
+    ACE_Reactor_Mask mask = ACE_Event_Handler::NULL_MASK;
+    if (set.rd_mask_.is_set (handle))
+      mask |= ACE_Event_Handler::READ_MASK;
+    if (set.wr_mask_.is_set (handle))
+      mask |= ACE_Event_Handler::WRITE_MASK;
+    if (set.ex_mask_.is_set (handle))
+      mask |= ACE_Event_Handler::EXCEPT_MASK;
+    return mask;
+  }
+
+  int
+  fl_events (ACE_Reactor_Mask mask)
+  {
+    int events {};
+    if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK))
+      events |= FL_READ;
+    if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::WRITE_MASK))
+      events |= FL_WRITE;
+    if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::EXCEPT_MASK))
+      events |= FL_EXCEPT;
+    return events;
+  }
+}
+
 // Must be called with lock held
 ACE_FlReactor::ACE_FlReactor (size_t size,
                               bool restart,
                               ACE_Sig_Handler *h)
   : ACE_Select_Reactor (size, restart, h)
 {
-  // When the ACE_Select_Reactor is constructed it creates the notify
-  // pipe and registers it with the register_handler_i() method. The
-  // FlReactor overloads this method BUT because the
-  // register_handler_i occurs when constructing the base class
-  // ACE_Select_Reactor, the ACE_Select_Reactor register_handler_i()
-  // is called not the FlReactor register_handler_i().  This means
-  // that the notify pipe is registered with the ACE_Select_Reactor
-  // event handling code not the FlReactor and so notfications don't
-  // work.  To get around this we simply close and re-opened the
-  // notification handler in the constructor of the FlReactor.
-
-#if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
-  this->notify_handler_->close ();
-  this->notify_handler_->open (this, 0);
-#endif /* ACE_MT_SAFE */
+  // The base constructor registers the notification pipe before virtual
+  // calls can reach our bit_ops(). Install its existing read watch now.
+  ACE_Handle_Set_Iterator iter (this->wait_set_.rd_mask_);
+  for (ACE_HANDLE handle = iter (); handle != ACE_INVALID_HANDLE; handle = iter ())
+    {
+      this->update_watch (handle, 0, ACE_Event_Handler::READ_MASK);
+    }
 }
 
 ACE_FlReactor::~ACE_FlReactor ()
 {
+  // Unbind while bit_ops() can still remove our FLTK callbacks.
+  this->close ();
 }
 
 // This is just the <wait_for_multiple_events> from ace/Reactor.cpp
@@ -96,11 +119,15 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
   return nfound; // Timed out or input available
 }
 
-void
-ACE_FlReactor::fl_io_proc (int fd, void* reactor)
+template <typename FD> void
+ACE_FlReactor::fl_io_proc (FD fd, void* reactor)
 {
   ACE_FlReactor *self = static_cast<ACE_FlReactor *> (reactor);
-  ACE_HANDLE handle = (ACE_HANDLE)fd; //reinterpret_cast<ACE_HANDLE> (fd);
+#if defined (ACE_WIN32)
+  ACE_HANDLE const handle = reinterpret_cast<ACE_HANDLE> (static_cast<ACE_SOCKET> (fd));
+#else
+  ACE_HANDLE const handle = fd;
+#endif
 
   // my copy isn't const.
   ACE_Time_Value zero = ACE_Time_Value::zero;
@@ -117,7 +144,7 @@ ACE_FlReactor::fl_io_proc (int fd, void* reactor)
   if (self->wait_set_.ex_mask_.is_set (handle))
     wait_set.ex_mask_.set_bit (handle);
 
-  int result = ACE_OS::select (fd + 1,
+  int result = ACE_OS::select (wait_set.select_width (),
                                wait_set.rd_mask_,
                                wait_set.wr_mask_,
                                wait_set.ex_mask_, &zero);
@@ -150,77 +177,56 @@ ACE_FlReactor::fl_timeout_proc (void* reactor)
 }
 
 
-int
-ACE_FlReactor::register_handler_i (ACE_HANDLE handle,
-                                   ACE_Event_Handler *handler,
-                                   ACE_Reactor_Mask mask)
+void
+ACE_FlReactor::update_watch (ACE_HANDLE handle, ACE_Reactor_Mask previous, ACE_Reactor_Mask current)
 {
-  ACE_TRACE ("ACE_FlReactor::register_handler_i");
+  if (previous == current)
+    return;
 
-  int result = ACE_Select_Reactor::register_handler_i (handle,
-                                                       handler, mask);
-  if (result == -1)
+#if defined (ACE_WIN32)
+  ACE_SOCKET const fd = reinterpret_cast<ACE_SOCKET> (handle);
+#else
+  ACE_HANDLE const fd = handle;
+#endif
+  if (previous != 0)
+    Fl::remove_fd (fd, fl_events (previous));
+  if (current != 0)
+    Fl::add_fd (fd, fl_events (current), ACE_FlReactor::fl_io_proc, this);
+}
+
+int
+ACE_FlReactor::bit_ops (ACE_HANDLE handle, ACE_Reactor_Mask mask,
+                        ACE_Select_Reactor_Handle_Set &sets, int ops)
+{
+  int const previous = ACE_Select_Reactor::bit_ops (handle, mask, sets, ops);
+  if (previous != -1 && ops != ACE_Reactor::GET_MASK && &sets == &this->wait_set_)
+    this->update_watch (handle, previous, active_mask (sets, handle));
+  return previous;
+}
+
+int
+ACE_FlReactor::suspend_i (ACE_HANDLE handle)
+{
+  if (this->handler_rep_.find (handle) == nullptr)
     return -1;
 
-  int condition = 0;
-
-  if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK))
-    ACE_SET_BITS (condition, FL_READ);
-  if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::WRITE_MASK))
-    ACE_SET_BITS (condition, FL_WRITE);
-  if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::EXCEPT_MASK))
-    ACE_SET_BITS (condition, FL_EXCEPT);
-  if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::ACCEPT_MASK))
-    ACE_SET_BITS (condition, FL_READ);
-  if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::CONNECT_MASK))
-    {
-      ACE_SET_BITS (condition, FL_WRITE); // connected, you may write
-      ACE_SET_BITS (condition, FL_READ);  // connected, you have data/err
-    }
-
-  if (condition != 0)
-    {
-      Fl::add_fd ((int)handle, // reinterpret_cast<int> (handle),
-                  ACE_FlReactor::fl_io_proc,
-                  this);
-    }
-  return 0;
+  ACE_Reactor_Mask const previous = active_mask (this->wait_set_, handle);
+  int const result = ACE_Select_Reactor::suspend_i (handle);
+  if (result == 0)
+    this->update_watch (handle, previous, 0);
+  return result;
 }
 
 int
-ACE_FlReactor::register_handler_i (const ACE_Handle_Set &handles,
-                                   ACE_Event_Handler *handler,
-                                   ACE_Reactor_Mask mask)
+ACE_FlReactor::resume_i (ACE_HANDLE handle)
 {
-  return ACE_Select_Reactor::register_handler_i (handles,
-                                                 handler,
-                                                 mask);
-}
+  if (!this->is_suspended_i (handle))
+    return ACE_Select_Reactor::resume_i (handle);
 
-int
-ACE_FlReactor::remove_handler_i (ACE_HANDLE handle,
-                                 ACE_Reactor_Mask mask)
-{
-  ACE_TRACE ("ACE_FlReactor::remove_handler_i");
-
-  // In the registration phase we registered first with
-  // ACE_Select_Reactor and then with X.  Now we are now doing things
-  // in reverse order.
-
-  // First clean up the corresponding X11Input.
-  Fl::remove_fd ((int)handle); // reinterpret_cast<int> (handle);
-
-  // Now let the reactor do its work.
-  return ACE_Select_Reactor::remove_handler_i (handle,
-                                               mask);
-}
-
-int
-ACE_FlReactor::remove_handler_i (const ACE_Handle_Set &handles,
-                                 ACE_Reactor_Mask mask)
-{
-  return ACE_Select_Reactor::remove_handler_i (handles,
-                                               mask);
+  int const result = ACE_Select_Reactor::resume_i (handle);
+  if (result == 0)
+    this->update_watch (handle, 0, active_mask (this->wait_set_, handle));
+  return result;
 }
 
 // The following function ensures there's an Fl timeout for the first

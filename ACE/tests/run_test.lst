@@ -127,6 +127,7 @@ Dynamic_Test
 Enum_Interfaces_Test: !NO_NETWORK !LynxOS
 Env_Value_Test: !LabVIEW_RT
 FIFO_Test: !ACE_FOR_TAO
+FlReactor_Wakeup_Test: FL
 Framework_Component_Test: !STATIC
 Future_Set_Test: !ACE_FOR_TAO
 Future_Test: !ACE_FOR_TAO
