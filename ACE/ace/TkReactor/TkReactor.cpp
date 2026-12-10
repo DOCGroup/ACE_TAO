@@ -102,12 +102,10 @@ void
 ACE_TkReactor::InputCallbackProc (ClientData cd,
                                   int /* mask */)
 {
-  ACE_TkReactor_Input_Callback *callback = (ACE_TkReactor_Input_Callback *) cd;
+  ACE_TkReactor_Input_Callback *callback = static_cast<ACE_TkReactor_Input_Callback *> (cd);
   ACE_TkReactor *self = callback->reactor_;
   ACE_HANDLE handle = callback->handle_;
 
-  // my copy isn't const.
-  ACE_Time_Value zero = ACE_Time_Value::zero;
 
   ACE_Select_Reactor_Handle_Set wait_set;
 
@@ -124,7 +122,7 @@ ACE_TkReactor::InputCallbackProc (ClientData cd,
   int result = ACE_OS::select (wait_set.select_width (),
                                wait_set.rd_mask_,
                                wait_set.wr_mask_,
-                               wait_set.ex_mask_, &zero);
+                               wait_set.ex_mask_, &ACE_Time_Value::zero);
 
   ACE_Select_Reactor_Handle_Set dispatch_set;
 

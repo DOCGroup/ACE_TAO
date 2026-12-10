@@ -23,7 +23,7 @@ ACE_ALLOC_HOOK_DEFINE(ACE_Handle_Set)
    //  Do we have an fd_mask?
 #  define ACE_MSB_MASK (~(1 << (NFDBITS - 1)))
 #else  /* ! ACE_HANDLE_SET_USES_FD_ARRAY */
-#  define ACE_MSB_MASK (~((fd_mask) 1 << (NFDBITS - 1)))
+#  define ACE_MSB_MASK (~(fd_mask {1} << (NFDBITS - 1)))
 #endif /* ! ACE_HANDLE_SET_USES_FD_ARRAY */
 
 #if defined (ACE_LINUX) && __GLIBC__ > 1 && __GLIBC_MINOR__ >= 1 && !defined (_XOPEN_SOURCE)

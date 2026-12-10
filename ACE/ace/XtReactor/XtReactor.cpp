@@ -83,7 +83,7 @@ ACE_XtReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
 void
 ACE_XtReactor::TimerCallbackProc (XtPointer closure, XtIntervalId * /* id */)
 {
-  ACE_XtReactor *self = (ACE_XtReactor *) closure;
+  ACE_XtReactor *self = static_cast<ACE_XtReactor *> (closure);
   self->timeout_ = 0;
 
   // Deal with any timer events
@@ -101,11 +101,8 @@ ACE_XtReactor::InputCallbackProc (XtPointer closure,
                                   int *source,
                                   XtInputId *)
 {
-  ACE_XtReactor *self = (ACE_XtReactor *) closure;
-  ACE_HANDLE handle = (ACE_HANDLE) *source;
-
-  // my copy isn't const.
-  ACE_Time_Value zero = ACE_Time_Value::zero;
+  ACE_XtReactor *self = static_cast<ACE_XtReactor *> (closure);
+  ACE_HANDLE const handle = reinterpret_cast<ACE_HANDLE> (*source);
 
   ACE_Select_Reactor_Handle_Set wait_set;
 
@@ -122,7 +119,7 @@ ACE_XtReactor::InputCallbackProc (XtPointer closure,
   int result = ACE_OS::select (wait_set.select_width (),
                                wait_set.rd_mask_,
                                wait_set.wr_mask_,
-                               wait_set.ex_mask_, &zero);
+                               wait_set.ex_mask_, &ACE_Time_Value::zero);
 
   ACE_Select_Reactor_Handle_Set dispatch_set;
 

@@ -76,10 +76,6 @@
 /* The GPERF utility is compiled for this platform */
 #define ACE_HAS_GPERF 1
 
-/* Optimize ACE_Handle_Set::count_bits for select() operations (common case)
-   */
-#define ACE_HAS_HANDLE_SET_OPTIMIZED_FOR_SELECT 1
-
 /* Defined to 1 if platform supports ICMP over raw sockets */
 #define ACE_HAS_ICMP_SUPPORT 1
 

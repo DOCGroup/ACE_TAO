@@ -535,30 +535,31 @@ test_duplicates (size_t count)
 
   ACE_Handle_Set handle_set;
 
-  u_int seed = (u_int) ACE_OS::time (nullptr);
+  u_int seed = static_cast<u_int> (ACE_OS::time (nullptr));
 
   for (size_t i {}; i < count; ++i)
     {
-      size_t const handle = static_cast<size_t> (ACE_OS::rand_r (&seed) % ACE_Handle_Set::MAXSIZE);
+      int const value = ACE_OS::rand_r (&seed) % ACE_Handle_Set::MAXSIZE;
+      ACE_HANDLE const handle = make_handle (value);
 
-      if (ACE_ODD (handle))
+      if (ACE_ODD (value))
         {
-          if (handle_set.is_set ((ACE_HANDLE) handle))
+          if (handle_set.is_set (handle))
             {
               ++duplicates;
             }
 
-          handle_set.set_bit ((ACE_HANDLE) handle);
+          handle_set.set_bit (handle);
           ++sets;
         }
       else
         {
-          if (handle_set.is_set ((ACE_HANDLE) handle))
+          if (handle_set.is_set (handle))
             {
               --duplicates;
             }
 
-          handle_set.clr_bit ((ACE_HANDLE) handle);
+          handle_set.clr_bit (handle);
           ++clears;
         }
     }
@@ -576,36 +577,16 @@ test_duplicates (size_t count)
   ACE_TEST_ASSERT (move_assign.num_set () + duplicates == sets);
 }
 
-// This is the vector of handles to test.  These numbers are chosen to
-// test for boundaries conditions.  Values at or above
-// <ACE_Handle_Set::MAXSIZE> (the native fd_set capacity) are ignored by
-// <test_boundaries>.
-#if defined (ACE_WIN64)
-  // The casts below are legit...
-#  pragma warning(push)
-#  pragma warning(disable : 4312)
-#endif /* ACE_WIN64 */
-static ACE_HANDLE handle_vector[] =
+// These handle values are chosen to test boundary conditions.  Values
+// at or above <ACE_Handle_Set::MAXSIZE> (the native fd_set capacity)
+// are rejected by <set_bit_checked> on bitmap builds and skipped by
+// <test_boundaries> otherwise.
+static int const handle_values[] =
 {
-  (ACE_HANDLE) 0,
-  (ACE_HANDLE) 1,
-  (ACE_HANDLE) 31,
-  (ACE_HANDLE) 32,
-  (ACE_HANDLE) 63,
-  (ACE_HANDLE) 64,
-  (ACE_HANDLE) 65,
-  (ACE_HANDLE) 127,
-  (ACE_HANDLE) 128,
-  (ACE_HANDLE) 129,
-  (ACE_HANDLE) 254,
-  (ACE_HANDLE) 255,
-  (ACE_HANDLE) (ACE_Handle_Set::MAXSIZE - 1),
-  (ACE_HANDLE) ACE_Handle_Set::MAXSIZE,
-  ACE_INVALID_HANDLE
+  0, 1, 31, 32, 63, 64, 65, 127, 128, 129, 254, 255,
+  ACE_Handle_Set::MAXSIZE - 1,
+  ACE_Handle_Set::MAXSIZE
 };
-#if defined (ACE_WIN64)
-#  pragma warning(pop)
-#endif /* ACE_WIN64 */
 
 static void
 test_boundaries ()
@@ -631,30 +612,21 @@ test_boundaries ()
 
   // Insert the vector of <ACE_HANDLE>s into the set.
 
-#if defined (ACE_WIN64)
-  // The casts below are legit...
-#  pragma warning(push)
-#  pragma warning(disable : 4312)
-#endif /* ACE_WIN64 */
-  for (int i = 0;
-       handle_vector[i] != ACE_INVALID_HANDLE;
-       ++i)
+  for (int const value : handle_values)
     {
-      if (handle_vector[i] < (ACE_HANDLE) ACE_Handle_Set::MAXSIZE)
+      ACE_HANDLE const value_handle = make_handle (value);
+      if (value < ACE_Handle_Set::MAXSIZE)
         {
-          ACE_TEST_ASSERT (handle_set.set_bit_checked (handle_vector[i]) == 0);
-          set.insert (handle_vector[i]);
+          ACE_TEST_ASSERT (handle_set.set_bit_checked (value_handle) == 0);
+          set.insert (value_handle);
         }
 #if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
       else
         {
-          ACE_TEST_ASSERT (handle_set.set_bit_checked (handle_vector[i]) == -1);
+          ACE_TEST_ASSERT (handle_set.set_bit_checked (value_handle) == -1);
         }
 #endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
     }
-#if defined (ACE_WIN64)
-#  pragma warning(pop)
-#endif /* ACE_WIN64 */
 
   int count = 0;
 
@@ -682,7 +654,7 @@ test_performance (size_t max_handles,
 
   for (i = 0; i < max_handles; ++i)
     {
-      handle_set.set_bit ((ACE_HANDLE) i);
+      handle_set.set_bit (make_handle (static_cast<int> (i)));
     }
 
   ACE_Profile_Timer timer;

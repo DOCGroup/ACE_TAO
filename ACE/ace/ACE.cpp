@@ -168,12 +168,12 @@ ACE::debug (bool onoff)
 
 namespace
 {
-#if !defined (ACE_WIN32)
-  /// Bring @a fds in line with a select() that returned @a result for
-  /// @a width.  On a timeout select() cleared every bit below @a width,
-  /// so the set is reset rather than synced: sync(0) would keep every
-  /// handle.  A width of 0 means select() did not look at the sets, so
-  /// they are left untouched.
+#if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  /// Bring the cached state of @a fds in line with a select() that
+  /// returned @a result for @a width.  On a timeout select() cleared
+  /// every bit below @a width, so the set is reset instead of rescanned.
+  /// A width of 0 means select() did not look at the sets, so they are
+  /// left untouched.
   void
   update_after_select (ACE_Handle_Set *fds, int result, int width)
   {
@@ -190,7 +190,7 @@ namespace
         fds->sync (width);
       }
   }
-#endif /* !ACE_WIN32 */
+#endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
 }
 
 int
@@ -205,12 +205,12 @@ ACE::select (int width,
                                      writefds ? writefds->fdset () : nullptr,
                                      exceptfds ? exceptfds->fdset () : nullptr,
                                      timeout);
-# if !defined (ACE_WIN32)
-  // This isn't needed for Windows... it's a no-op anyway.
+#if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  // Array-based sets (Windows, MQX) keep no cached state to update.
   update_after_select (readfds, result, width);
   update_after_select (writefds, result, width);
   update_after_select (exceptfds, result, width);
-#endif /* ACE_WIN32 */
+#endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
   return result;
 }
 
@@ -225,9 +225,9 @@ ACE::select (int width,
                                      nullptr,
                                      timeout);
 
-#if !defined (ACE_WIN32)
+#if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
   update_after_select (&readfds, result, width);
-#endif /* ACE_WIN32 */
+#endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
   return result;
 }
 
@@ -2225,9 +2225,9 @@ ACE::handle_ready (ACE_HANDLE handle,
   // Wait for data or for the timeout to elapse.
   int const select_width = handle_set.select_width ();
   int result = ACE_OS::select (select_width,
-                               read_ready ? handle_set.fdset () : 0, // read_fds.
-                               write_ready ? handle_set.fdset () : 0, // write_fds.
-                               exception_ready ? handle_set.fdset () : 0, // exception_fds.
+                               read_ready ? handle_set.fdset () : nullptr, // read_fds.
+                               write_ready ? handle_set.fdset () : nullptr, // write_fds.
+                               exception_ready ? handle_set.fdset () : nullptr, // exception_fds.
                                timeout);
 
 #endif /* ACE_HAS_POLL */
@@ -2509,7 +2509,7 @@ ACE::handle_timed_complete (ACE_HANDLE h,
 
 #if defined (ACE_WIN32)
   int n = ACE_OS::select (wr_handles.select_width (),
-                          0,
+                          nullptr,
                           wr_handles,
                           ex_handles,
                           timeout);
@@ -2524,13 +2524,13 @@ ACE::handle_timed_complete (ACE_HANDLE h,
     n = ACE_OS::select (wr_handles.select_width (),
                         rd_handles,
                         wr_handles,
-                        0,
+                        nullptr,
                         timeout);
   else
     n = ACE_OS::select (wr_handles.select_width (),
-                        0,
+                        nullptr,
                         wr_handles,
-                        0,
+                        nullptr,
                         timeout);
 # endif /* ACE_HAS_POLL */
 #endif /* ACE_WIN32 */
@@ -2669,7 +2669,7 @@ ACE::handle_timed_accept (ACE_HANDLE listener,
 #else
       int const select_width = rd_handle.select_width ();
       int n = ACE_OS::select (select_width,
-                              rd_handle, 0, 0,
+                              rd_handle, nullptr, nullptr,
                               timeout);
 #endif /* ACE_HAS_POLL */
 

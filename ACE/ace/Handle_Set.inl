@@ -80,6 +80,18 @@ ACE_Handle_Set::handle_error (ACE_HANDLE handle)
 #endif /* ACE_WIN32 */
 }
 
+#if defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+ACE_INLINE SOCKET
+ACE_Handle_Set::to_socket (ACE_HANDLE handle)
+{
+#if defined (ACE_WIN32)
+  return reinterpret_cast<SOCKET> (handle);
+#else
+  return static_cast<SOCKET> (handle);
+#endif /* ACE_WIN32 */
+}
+#endif /* ACE_HANDLE_SET_USES_FD_ARRAY */
+
 ACE_INLINE int
 ACE_Handle_Set::is_set_checked (ACE_HANDLE handle) const
 {
@@ -104,7 +116,7 @@ ACE_Handle_Set::set_bit (ACE_HANDLE handle)
       && (!this->is_set (handle)))
     {
 #if defined (ACE_HANDLE_SET_USES_FD_ARRAY)
-      FD_SET ((SOCKET) handle,
+      FD_SET (ACE_Handle_Set::to_socket (handle),
               std::addressof (this->mask_));
 #else /* ACE_HANDLE_SET_USES_FD_ARRAY */
 #if defined (ACE_HAS_BIG_FD_SET)
@@ -161,8 +173,13 @@ ACE_Handle_Set::clr_bit (ACE_HANDLE handle)
   if ((handle != ACE_INVALID_HANDLE) &&
       (this->is_set (handle)))
     {
-      FD_CLR ((ACE_SOCKET) handle,
+#if defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+      FD_CLR (ACE_Handle_Set::to_socket (handle),
               std::addressof (this->mask_));
+#else
+      FD_CLR (handle,
+              std::addressof (this->mask_));
+#endif /* ACE_HANDLE_SET_USES_FD_ARRAY */
 
 #if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
       --this->size_;

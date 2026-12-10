@@ -55,12 +55,11 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
       // Check to make sure our handle's are all usable.
       ACE_Select_Reactor_Handle_Set temp_set = handle_set;
 
-      ACE_Time_Value zero = ACE_Time_Value::zero;
       if (ACE_OS::select (width,
                           temp_set.rd_mask_,
                           temp_set.wr_mask_,
                           temp_set.ex_mask_,
-                          &zero) == -1)
+                          &ACE_Time_Value::zero) == -1)
         return -1; // Bad file arguments...
 
       // Instead of waiting using <select>, just use the Fl mechanism
@@ -80,12 +79,11 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
 
       // Now actually read the result needed by the <Select_Reactor>
       // using <select>.
-      zero = ACE_Time_Value::zero;
       nfound = ACE_OS::select (width,
                                handle_set.rd_mask_,
                                handle_set.wr_mask_,
                                handle_set.ex_mask_,
-                               &zero);
+                               &ACE_Time_Value::zero);
     } while (nfound == -1 && this->handle_error () > 0);
 
   if (nfound > 0)
@@ -103,10 +101,7 @@ void
 ACE_FlReactor::fl_io_proc (int fd, void* reactor)
 {
   ACE_FlReactor *self = static_cast<ACE_FlReactor *> (reactor);
-  ACE_HANDLE handle = (ACE_HANDLE)fd; //reinterpret_cast<ACE_HANDLE> (fd);
-
-  // my copy isn't const.
-  ACE_Time_Value zero = ACE_Time_Value::zero;
+  ACE_HANDLE const handle = reinterpret_cast<ACE_HANDLE> (fd);
 
   ACE_Select_Reactor_Handle_Set wait_set;
 
@@ -123,7 +118,7 @@ ACE_FlReactor::fl_io_proc (int fd, void* reactor)
   int result = ACE_OS::select (wait_set.select_width (),
                                wait_set.rd_mask_,
                                wait_set.wr_mask_,
-                               wait_set.ex_mask_, &zero);
+                               wait_set.ex_mask_, &ACE_Time_Value::zero);
 
   ACE_Select_Reactor_Handle_Set dispatch_set;
 

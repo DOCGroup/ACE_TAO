@@ -1499,7 +1499,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::check_handles ()
       rd_mask.set_bit (h);
 
       if (ACE_OS::select (rd_mask.select_width (),
-                          rd_mask, 0, 0,
+                          rd_mask, nullptr, nullptr,
                           &time_poll) < 0)
         {
           result = 1;

@@ -192,6 +192,12 @@ private:
   /// Returns zero when @a handle is valid, otherwise an errno value.
   static int handle_error (ACE_HANDLE handle);
 
+#if defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  /// Converts @a handle to the socket type stored in the native
+  /// @c fd_array.
+  static SOCKET to_socket (ACE_HANDLE handle);
+#endif /* ACE_HANDLE_SET_USES_FD_ARRAY */
+
 #if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
   /// Size of the set, i.e., a count of the number of enabled bits.
   /// Array-based sets use the native @c fd_count instead.
