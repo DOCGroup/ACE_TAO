@@ -604,12 +604,6 @@ ACE_QtReactor::QtWaitForMultipleEvents (int width,
                                         ACE_Select_Reactor_Handle_Set &wait_set,
                                         ACE_Time_Value * /*max_wait_time*/)
 {
-  // Keep a copy of the wait set in case the wait_set be changed
-  // between the two select calls in this function. It could happen
-  // while waiting for an event, another event is handled and dispatched
-  // which changes the dispatch_set_/wait_set.
-  ACE_Select_Reactor_Handle_Set orig_wait_set = wait_set;
-
   // Check to make sure our handle's are all usable.
   ACE_Select_Reactor_Handle_Set temp_set = wait_set;
 
@@ -627,15 +621,19 @@ ACE_QtReactor::QtWaitForMultipleEvents (int width,
   this->qapp_->processOneEvent ();
 #endif
 
-  // Reset the width, in case it changed during the upcalls.
-  width = static_cast<int> (handler_rep_.max_handlep1 ());
+  // The upcalls may have registered or removed handles. Poll the current
+  // interest set, so a removed (possibly closed) handle is not passed to
+  // select() and a newly registered one is not missed, and return the
+  // readiness bits of that poll to the caller.
+  wait_set = this->wait_set_;
+  width = wait_set.select_width ();
 
   // Now actually read the result needed by the <Select_Reactor> using
   // <select>.
   return ACE_OS::select(width,
-                        orig_wait_set.rd_mask_,
-                        orig_wait_set.wr_mask_,
-                        orig_wait_set.ex_mask_,
+                        wait_set.rd_mask_,
+                        wait_set.wr_mask_,
+                        wait_set.ex_mask_,
                         (ACE_Time_Value *) &ACE_Time_Value::zero);
 }
 
@@ -651,12 +649,12 @@ ACE_QtReactor::wait_for_multiple_events (
   do
   {
     max_wait_time = this->timer_queue_->calculate_timeout (max_wait_time);
-    size_t width = this->handler_rep_.max_handlep1 ();
+    int width = this->wait_set_.select_width ();
     handle_set.rd_mask_ = this->wait_set_.rd_mask_;
     handle_set.wr_mask_ = this->wait_set_.wr_mask_;
     handle_set.ex_mask_ = this->wait_set_.ex_mask_;
 
-    nfound = QtWaitForMultipleEvents (static_cast<int> (width),
+    nfound = QtWaitForMultipleEvents (width,
                                       handle_set,
                                       max_wait_time);
   } while( nfound == -1 && this->handle_error () > 0 );
@@ -664,9 +662,9 @@ ACE_QtReactor::wait_for_multiple_events (
   if (nfound > 0)
   {
 #if !defined (ACE_WIN32)
-    handle_set.rd_mask_.sync (this->handler_rep_.max_handlep1 ());
-    handle_set.wr_mask_.sync (this->handler_rep_.max_handlep1 ());
-    handle_set.ex_mask_.sync (this->handler_rep_.max_handlep1 ());
+    handle_set.rd_mask_.sync (this->wait_set_.select_width ());
+    handle_set.wr_mask_.sync (this->wait_set_.select_width ());
+    handle_set.ex_mask_.sync (this->wait_set_.select_width ());
 #endif /* ACE_WIN32 */
   }
 

@@ -1,6 +1,26 @@
 USER VISIBLE CHANGES BETWEEN ACE-8.0.8 and ACE-8.0.9
 ====================================================
 
+. Added the checked `ACE_Handle_Set::set_bit_checked()`,
+  `clr_bit_checked()`, and `is_set_checked()` operations. Also added
+  `ACE_Handle_Set::select_width()` to centralize the platform-specific width
+  passed to `select()`: the highest handle + 1 on bitmap builds and 0 on
+  Windows, also for a non-empty set, because Winsock ignores the width. Use
+  it only as a `select()` or `sync()` width. The handle-set capacity
+  follows the native `FD_SETSIZE`, independently of the default select
+  reactor size.
+
+. `ACE_Handle_Set::sync()` now takes an `int` select width instead of an
+  `ACE_HANDLE`, and clears the bitmap words above the one that holds
+  handle `width - 1`, so a set never contains a handle it does not count.
+  Pass `select_width()` to keep the highest handle; the older
+  `sync (max_set ())` idiom drops it when it is the first handle of a word.
+  `sync (0)` does not empty the set: it rescans the full bitmap and keeps
+  its bits. On fd_array builds (Windows, MQX) `sync()` ignores the width.
+
+. On POSIX, both `ACE::select()` overloads clear the supplied handle sets
+  on timeout. Restore the interest sets before using them for another wait.
+
 USER VISIBLE CHANGES BETWEEN ACE-8.0.7 and ACE-8.0.8
 ====================================================
 
