@@ -121,7 +121,7 @@ ACE_TkReactor::InputCallbackProc (ClientData cd,
   if (self->wait_set_.ex_mask_.is_set (handle))
     wait_set.ex_mask_.set_bit (handle);
 
-  int result = ACE_OS::select (handle + 1,
+  int result = ACE_OS::select (wait_set.select_width (),
                                wait_set.rd_mask_,
                                wait_set.wr_mask_,
                                wait_set.ex_mask_, &zero);

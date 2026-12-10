@@ -5,6 +5,7 @@
 #ifndef _REACTIVE_LOGGING_SERVER_EX_H
 #define _REACTIVE_LOGGING_SERVER_EX_H
 
+#include <new>
 #include "ace/ACE.h"
 #include "ace/FILE_IO.h"
 #include "ace/Handle_Set.h"
@@ -34,10 +35,10 @@ protected:
   ACE_Handle_Set active_read_handles_;
 
   virtual int open (u_short port) {
-    Logging_Server::open (port);
-    master_handle_set_.set_bit (acceptor ().get_handle ());
-    acceptor ().enable (ACE_NONBLOCK);
-    return 0;
+    if (Logging_Server::open (port) == -1
+        || master_handle_set_.set_bit_checked (acceptor ().get_handle ()) == -1)
+      return -1;
+    return acceptor ().enable (ACE_NONBLOCK);
   }
 
   virtual int wait_for_multiple_events () {
@@ -49,15 +50,22 @@ protected:
     ACE_SOCK_Stream logging_peer;
 
     while (acceptor ().accept (logging_peer) != -1) {
-      ACE_FILE_IO *log_file = new ACE_FILE_IO;
+      ACE_HANDLE const handle = logging_peer.get_handle ();
+      if (master_handle_set_.set_bit_checked (handle) == -1) {
+        logging_peer.close ();
+        continue;
+      }
 
       // Use the client's hostname as the logfile name.
-      make_log_file (*log_file, &logging_peer);
-
-      // Add the new <logging_peer>'s handle to the map and
-      // to the set of handles we <select> for input.
-      log_map_.bind (logging_peer.get_handle (), log_file);
-      master_handle_set_.set_bit (logging_peer.get_handle ());
+      ACE_FILE_IO *log_file = new (std::nothrow) ACE_FILE_IO;
+      if (log_file == nullptr || make_log_file (*log_file, &logging_peer) == -1
+          || log_map_.bind (handle, log_file) != 0) {
+        if (log_file != nullptr && log_file->get_handle () != ACE_INVALID_HANDLE)
+          log_file->close ();
+        delete log_file;
+        master_handle_set_.clr_bit (handle);
+        logging_peer.close ();
+      }
     }
     active_read_handles_.clr_bit (acceptor ().get_handle ());
     return 0;

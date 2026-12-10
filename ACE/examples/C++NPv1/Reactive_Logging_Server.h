@@ -25,10 +25,10 @@ protected:
   ACE_Handle_Set active_handles_;
 
   virtual int open (u_short logger_port) {
-    Iterative_Logging_Server::open (logger_port);
-    master_handle_set_.set_bit (acceptor ().get_handle ());
-    acceptor ().enable (ACE_NONBLOCK);
-    return 0;
+    if (Iterative_Logging_Server::open (logger_port) == -1
+        || master_handle_set_.set_bit_checked (acceptor ().get_handle ()) == -1)
+      return -1;
+    return acceptor ().enable (ACE_NONBLOCK);
   }
 
   virtual int wait_for_multiple_events () {
@@ -46,9 +46,11 @@ protected:
 
   virtual int handle_connections () {
     if (active_handles_.is_set (acceptor ().get_handle ())) {
-      while (acceptor ().accept (logging_handler ().peer ()) == 0)
-        master_handle_set_.set_bit
-          (logging_handler ().peer ().get_handle ());
+      ACE_SOCK_Stream &peer = logging_handler ().peer ();
+      while (acceptor ().accept (peer) == 0) {
+        if (master_handle_set_.set_bit_checked (peer.get_handle ()) == -1)
+          peer.close ();
+      }
 
       // Remove acceptor handle from further consideration.
       active_handles_.clr_bit (acceptor ().get_handle ());
