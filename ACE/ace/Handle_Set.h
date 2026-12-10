@@ -70,7 +70,7 @@ public:
   /**
    * Constructor, initializes the handle set from a given mask.
    */
-  explicit ACE_Handle_Set (fd_set const &mask);
+  ACE_Handle_Set (fd_set const &mask);
 
   /// @name Methods for manipulating bitsets
   /// @{
@@ -138,8 +138,8 @@ public:
    *
    * On bitmap builds this is the highest handle in the set + 1 (0 for an
    * empty set). On Windows it is always 0, also for a non-empty set,
-   * because Winsock ignores the width; on other fd_array builds it is
-   * the highest handle in the array + 1. The value is therefore only
+   * because Winsock ignores the width. On MQX it is the number of
+   * entries in the descriptor array. The value is therefore only
    * meaningful as the first argument of @c select() or as the argument
    * of sync(); do not use it as a handle, a handle count, or a loop bound.
    */
