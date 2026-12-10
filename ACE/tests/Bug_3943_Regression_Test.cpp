@@ -396,7 +396,14 @@ Svc_Handler::send_data ()
         IovecGuard all(2, IovecGuard::ALL_SLOTS, underThreshold);
         send_desc = ACE_TEXT ("2 iovecs combined to be too large");
         result = this->send(all, send_desc, true);
-        if (win32_test && static_cast<u_long>(result) != underThreshold)
+        if (!(result > 0))
+          {
+            ACE_ERROR ((LM_ERROR,
+                        ACE_TEXT ("(%P|%t) %s: expected > 0, got %d\n"),
+                        send_desc, result));
+            successful = false;
+          }
+        else if (win32_test && static_cast<u_long>(result) != underThreshold)
           {
             successful = false;
             ACE_ERROR ((LM_ERROR,
