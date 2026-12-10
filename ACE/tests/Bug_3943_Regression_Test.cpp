@@ -314,11 +314,19 @@ Svc_Handler::send_data ()
     {
       buffer_len tryThreshold = 0x7fff;
       ssize_t thresholdActualSend = -1;
+#if defined (ACE_WIN32)
       const ssize_t MAX =
         static_cast<ssize_t>(
           (static_cast<unsigned long long>(1) <<
             (static_cast<unsigned long long>(sizeof(ssize_t) * 8) -
              static_cast<unsigned long long>(1))) - 1);
+#else
+      // Only Winsock has the ENOBUFS limit this probe searches for.
+      // Elsewhere sendv() keeps sending more than half of each buffer,
+      // so an unbounded probe grows to tens of gigabytes. Stop at 8 MB,
+      // which is well past any socket buffer.
+      const ssize_t MAX = 0x7fffff;
+#endif /* ACE_WIN32 */
       const unsigned int startShift = 4;
       unsigned int shift = startShift;
       unsigned int trailingMask = 0xffff;
