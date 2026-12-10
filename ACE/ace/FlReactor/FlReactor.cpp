@@ -10,9 +10,19 @@ ACE_ALLOC_HOOK_DEFINE (ACE_FlReactor)
 
 namespace
 {
-  // An installed idle callback makes Fl::wait poll instead of blocking.
-  void poll_for_deferred_timer (void *)
+  void end_timer_poll (void *reactor);
+
+  // An idle callback makes the native wait poll. If a modal loop keeps
+  // running, remove the callback on its next iteration so it can sleep.
+  void poll_after_timer (void *reactor)
   {
+    Fl::add_timeout (0, end_timer_poll, reactor);
+  }
+
+  void end_timer_poll (void *reactor)
+  {
+    Fl::remove_idle (poll_after_timer, reactor);
+    Fl::remove_timeout (end_timer_poll, reactor);
   }
 
   ACE_Reactor_Mask
@@ -77,6 +87,7 @@ ACE_FlReactor::close ()
   this->remove_watches (this->wait_set_.wr_mask_, ACE_Event_Handler::WRITE_MASK);
   this->remove_watches (this->wait_set_.ex_mask_, ACE_Event_Handler::EXCEPT_MASK);
   Fl::remove_timeout (ACE_FlReactor::fl_timeout_proc, this);
+  end_timer_poll (this);
   this->timeout_needs_rearm_ = false;
   return 0;
 }
@@ -106,6 +117,11 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
           if (budget != nullptr && remaining == ACE_Time_Value::zero)
             return 0;
         }
+      if (this->timer_queue_ == nullptr)
+        {
+          errno = ESHUTDOWN;
+          return -1;
+        }
       ACE_Time_Value timer_timeout;
       ACE_Time_Value const *timeout = this->timer_queue_->calculate_timeout (budget, &timer_timeout);
 
@@ -134,9 +150,22 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
         timeout->sec () + timeout->usec () / 1000000.0;
       {
         ACE_Auto_IncDec<unsigned int> waiting (this->wait_depth_);
+        unsigned int const before = this->callback_dispatches_;
         double const result = Fl::wait (seconds);
         if (this->wait_depth_ == 1)
-          Fl::remove_idle (poll_for_deferred_timer, this);
+          end_timer_poll (this);
+        if (this->timer_queue_ == nullptr)
+          {
+            errno = ESHUTDOWN;
+            return -1;
+          }
+        if (this->callback_dispatches_ != before)
+          {
+            // The callbacks already dispatched the ready handles. An
+            // additional poll could dispatch a level-triggered fd twice.
+            this->wait_dispatches_ = this->callback_dispatches_ - before;
+            return 0;
+          }
         if (result < 0)
           {
             nfound = -1;
@@ -181,9 +210,6 @@ ACE_FlReactor::fl_io_proc (FD fd, void* reactor)
   ACE_HANDLE const handle = fd;
 #endif
 
-  if (self->wait_depth_ != 0)
-    return; // The enclosing ACE wait polls the current interests after FLTK returns.
-
   // my copy isn't const.
   ACE_Time_Value zero = ACE_Time_Value::zero;
 
@@ -216,7 +242,9 @@ ACE_FlReactor::fl_io_proc (FD fd, void* reactor)
       if (wait_set.ex_mask_.is_set (handle))
         dispatch_set.ex_mask_.set_bit (handle);
 
-      self->dispatch (1, dispatch_set);
+      int const dispatched = self->dispatch (1, dispatch_set);
+      if (dispatched > 0)
+        self->callback_dispatches_ += dispatched;
     }
 }
 
@@ -226,23 +254,22 @@ ACE_FlReactor::fl_timeout_proc (void* reactor)
   ACE_FlReactor *self = static_cast<ACE_FlReactor *> (reactor);
 
   self->timeout_needs_rearm_ = true;
-  if (self->wait_depth_ != 0)
-    {
-      // FLTK can run this callback before entering its native wait.
-      // Return to ACE dispatch even if the original wait was indefinite.
-      if (!Fl::has_idle (poll_for_deferred_timer, self))
-        Fl::add_idle (poll_for_deferred_timer, self);
-      return;
-    }
-
   ACE_Select_Reactor_Handle_Set handle_set;
-  self->dispatch (0, handle_set);
+  int const dispatched = self->dispatch (0, handle_set);
+  if (dispatched > 0)
+    self->callback_dispatches_ += dispatched;
+
+  // FLTK can run this callback before entering its native wait.
+  if (self->wait_depth_ != 0 && !Fl::has_idle (poll_after_timer, self))
+    Fl::add_idle (poll_after_timer, self);
 }
 
 
 int
 ACE_FlReactor::dispatch_timer_handlers (int &number_dispatched)
 {
+  number_dispatched += this->wait_dispatches_;
+  this->wait_dispatches_ = 0;
   int const previous = number_dispatched;
   int const result = ACE_Select_Reactor::dispatch_timer_handlers (number_dispatched);
   if (this->timeout_needs_rearm_ || number_dispatched != previous)
@@ -319,6 +346,8 @@ ACE_FlReactor::reset_timeout ()
 {
   Fl::remove_timeout (ACE_FlReactor::fl_timeout_proc, this);
   this->timeout_needs_rearm_ = false;
+  if (this->timer_queue_ == nullptr)
+    return;
   ACE_Time_Value *max_wait_time =
     this->timer_queue_->calculate_timeout (0);
 

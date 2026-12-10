@@ -160,6 +160,7 @@ run_main (int, ACE_TCHAR *[])
       ACE_TEST_ASSERT (reactor.register_handler (&handler, ACE_Event_Handler::READ_MASK) == -1);
       ACE_TEST_ASSERT (errno == EINVAL);
       ACE_TEST_ASSERT (reactor.find_handler (handler.get_handle ()) == nullptr);
+      ACE_TEST_ASSERT (reactor.schedule_wakeup (handler.get_handle (), ACE_Event_Handler::NULL_MASK) == -1);
     }
   else
     {

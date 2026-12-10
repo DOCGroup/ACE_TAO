@@ -83,8 +83,10 @@ protected:
                                         ACE_Time_Value *);
 
 private:
-  // During an ACE wait the enclosing dispatch() delivers and counts handlers.
+  // FLTK callbacks also run in nested GUI loops during an ACE wait.
   unsigned int wait_depth_ {};
+  unsigned int callback_dispatches_ {};
+  unsigned int wait_dispatches_ {};
   bool timeout_needs_rearm_ {};
 
   void remove_watches (ACE_Handle_Set &handles, ACE_Reactor_Mask mask);

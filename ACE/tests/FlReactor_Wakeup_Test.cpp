@@ -89,6 +89,46 @@ namespace
     ACE_TEST_ASSERT (handler.timers_ == 1 && dispatched == 1);
   }
 
+  struct Nested_Loop
+  {
+    ACE_FlReactor &reactor;
+    ACE_SOCK_Dgram &socket;
+    ACE_INET_Addr const &address;
+    Handler &handler;
+
+    static void run (void *arg)
+    {
+      Nested_Loop &loop = *static_cast<Nested_Loop *> (arg);
+      ACE_TEST_ASSERT (loop.socket.send ("x", 1, loop.address) == 1);
+      long const timer = loop.reactor.schedule_timer (&loop.handler, nullptr, ACE_Time_Value::zero,
+                                                      ACE_Time_Value (0, 10000));
+      ACE_TEST_ASSERT (timer != -1);
+      // A modal loop must consume I/O and rearm a recurring ACE timer
+      // before returning to the surrounding handle_events().
+      for (int i = 0; i < 100 && (loop.handler.reads_ == 0 || loop.handler.timers_ < 2); ++i)
+        Fl::wait (0.02);
+      ACE_TEST_ASSERT (loop.handler.reads_ == 1 && loop.handler.timers_ >= 2);
+      ACE_TEST_ASSERT (loop.reactor.cancel_timer (timer) == 0);
+    }
+  };
+
+  void test_nested_loop (ACE_SOCK_Dgram &socket, ACE_INET_Addr const &address)
+  {
+    Handler handler;
+    handler.consume_ = true;
+    ACE_FlReactor reactor;
+    ACE_TEST_ASSERT (reactor.register_handler (socket.get_handle (), &handler, ACE_Event_Handler::READ_MASK) == 0);
+    Nested_Loop loop {reactor, socket, address, handler};
+    Fl::add_timeout (0, Nested_Loop::run, &loop);
+    ACE_Time_Value limit (1);
+    int const dispatched = reactor.handle_events (limit);
+    ACE_TEST_ASSERT (dispatched == handler.reads_ + handler.timers_);
+    ACE_TEST_ASSERT (reactor.close () == 0);
+    ACE_TEST_ASSERT (reactor.cancel_timer (&handler) == 0);
+    ACE_TEST_ASSERT (reactor.cancel_timer (1L) == 0);
+    ACE_TEST_ASSERT (reactor.handle_events (limit) == -1);
+  }
+
 #if defined (ACE_LINUX)
   volatile sig_atomic_t interrupted {};
 
@@ -214,6 +254,7 @@ run_main (int, ACE_TCHAR *[])
 #endif
   ACE_TEST_ASSERT (reactor.close () == 0);
   test_deferred_timer ();
+  test_nested_loop (socket, address);
   test_handlerless_close (fd, true);
   test_handlerless_close (fd, false);
 #if defined (ACE_LINUX)
