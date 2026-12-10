@@ -10,6 +10,7 @@
 #include "ace/Profile_Timer.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_sys_select.h"
+#include "ace/Handle_Set.h"
 
 #include "CPP-inserver-fancy.h"
 
@@ -522,26 +523,22 @@ Handler_Factory::handle_events ()
   if (this->init_acceptors () == -1)
     return -1;
 
-  fd_set handles;
-
-  FD_ZERO (&handles);
-  FD_SET ((ACE_SOCKET) this->twoway_acceptor_.get_handle (),
-          &handles);
-  FD_SET ((ACE_SOCKET) this->oneway_acceptor_.get_handle (),
-          &handles);
+  ACE_Handle_Set handles;
+  handles.set_bit (this->twoway_acceptor_.get_handle ());
+  handles.set_bit (this->oneway_acceptor_.get_handle ());
 
   // Performs the iterative server activities.
 
   for (;;)
     {
       ACE_Time_Value timeout (ACE_DEFAULT_TIMEOUT);
-      fd_set temp = handles;
+      ACE_Handle_Set temp = handles;
 
-      int result = ACE_OS::select (int (this->oneway_acceptor_.get_handle ()) + 1,
-                                   (fd_set *) &temp,
-                                   0,
-                                   0,
-                                   timeout);
+      int const result = ACE_OS::select (temp.select_width (),
+                                         temp,
+                                         nullptr,
+                                         nullptr,
+                                         timeout);
       if (result == -1)
         ACE_ERROR ((LM_ERROR,
                     "(%P|%t) %p\n",
@@ -551,13 +548,11 @@ Handler_Factory::handle_events ()
                     "(%P|%t) select timed out\n"));
       else
         {
-          if (FD_ISSET ((ACE_SOCKET) this->twoway_acceptor_.get_handle (),
-                        &temp))
+          if (temp.is_set (this->twoway_acceptor_.get_handle ()))
             this->create_handler (this->twoway_acceptor_,
                                   &Handler_Factory::make_twoway_handler,
                                   "twoway");
-          if (FD_ISSET ((ACE_SOCKET) this->oneway_acceptor_.get_handle (),
-                        &temp))
+          if (temp.is_set (this->oneway_acceptor_.get_handle ()))
             this->create_handler (this->oneway_acceptor_,
                                   &Handler_Factory::make_oneway_handler,
                                   "oneway");
