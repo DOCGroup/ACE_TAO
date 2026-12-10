@@ -10,6 +10,11 @@ ACE_ALLOC_HOOK_DEFINE (ACE_FlReactor)
 
 namespace
 {
+  // An installed idle callback makes Fl::wait poll instead of blocking.
+  void poll_for_deferred_timer (void *)
+  {
+  }
+
   ACE_Reactor_Mask
   active_mask (ACE_Select_Reactor_Handle_Set const &set, ACE_HANDLE handle)
   {
@@ -129,7 +134,10 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
         timeout->sec () + timeout->usec () / 1000000.0;
       {
         ACE_Auto_IncDec<unsigned int> waiting (this->wait_depth_);
-        if (Fl::wait (seconds) < 0)
+        double const result = Fl::wait (seconds);
+        if (this->wait_depth_ == 1)
+          Fl::remove_idle (poll_for_deferred_timer, this);
+        if (result < 0)
           {
             nfound = -1;
             continue;
@@ -219,7 +227,13 @@ ACE_FlReactor::fl_timeout_proc (void* reactor)
 
   self->timeout_needs_rearm_ = true;
   if (self->wait_depth_ != 0)
-    return;
+    {
+      // FLTK can run this callback before entering its native wait.
+      // Return to ACE dispatch even if the original wait was indefinite.
+      if (!Fl::has_idle (poll_for_deferred_timer, self))
+        Fl::add_idle (poll_for_deferred_timer, self);
+      return;
+    }
 
   ACE_Select_Reactor_Handle_Set handle_set;
   self->dispatch (0, handle_set);

@@ -58,6 +58,37 @@ namespace
     int notifications_ {};
   };
 
+  struct Deferred_Timer
+  {
+    ACE_FlReactor &reactor;
+    Handler &handler;
+
+    static void schedule (void *arg)
+    {
+      Deferred_Timer &timer = *static_cast<Deferred_Timer *> (arg);
+      ACE_TEST_ASSERT (timer.reactor.schedule_timer (&timer.handler, nullptr, ACE_Time_Value::zero,
+                                                     ACE_Time_Value::zero) != -1);
+    }
+  };
+
+  void test_deferred_timer ()
+  {
+    Handler handler;
+    ACE_FlReactor reactor;
+    Deferred_Timer timer {reactor, handler};
+    Fl::add_timeout (0, Deferred_Timer::schedule, &timer);
+
+    // Begin an indefinite ACE wait with only an FLTK timeout queued.
+    int dispatched {};
+    while (handler.timers_ == 0)
+      {
+        int const result = reactor.handle_events ();
+        ACE_TEST_ASSERT (result >= 0);
+        dispatched += result;
+      }
+    ACE_TEST_ASSERT (handler.timers_ == 1 && dispatched == 1);
+  }
+
 #if defined (ACE_LINUX)
   volatile sig_atomic_t interrupted {};
 
@@ -182,6 +213,7 @@ run_main (int, ACE_TCHAR *[])
   ACE_TEST_ASSERT (handler.notifications_ == 1);
 #endif
   ACE_TEST_ASSERT (reactor.close () == 0);
+  test_deferred_timer ();
   test_handlerless_close (fd, true);
   test_handlerless_close (fd, false);
 #if defined (ACE_LINUX)
