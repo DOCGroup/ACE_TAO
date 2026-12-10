@@ -106,7 +106,6 @@ ACE_TkReactor::InputCallbackProc (ClientData cd,
   ACE_TkReactor *self = callback->reactor_;
   ACE_HANDLE handle = callback->handle_;
 
-
   ACE_Select_Reactor_Handle_Set wait_set;
 
   // Deal with one file event.

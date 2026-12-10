@@ -67,10 +67,10 @@ ACE_Handle_Set::is_set (ACE_HANDLE handle) const
 ACE_INLINE int
 ACE_Handle_Set::handle_error (ACE_HANDLE handle)
 {
-#if defined (ACE_WIN32)
+#if defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  // Array-based sets (Windows, MQX) store socket values as is. MQX RTCS
+  // handles are addresses, so a valid handle can be negative as an int.
   return handle == ACE_INVALID_HANDLE ? EBADF : 0;
-#elif defined (ACE_HANDLE_SET_USES_FD_ARRAY)
-  return handle < 0 ? EBADF : 0;
 #else
   if (handle < 0)
     {
