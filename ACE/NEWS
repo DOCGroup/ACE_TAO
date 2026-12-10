@@ -21,6 +21,8 @@ USER VISIBLE CHANGES BETWEEN ACE-8.0.8 and ACE-8.0.9
 . `ACE::handle_ready()`, `handle_read_ready()`, `handle_write_ready()`, and
   `handle_exception_ready()` return -1 with `errno` set to `EBADF` for
   `ACE_INVALID_HANDLE` on all platforms instead of waiting for the timeout.
+  POSIX builds also report `EBADF` for other negative descriptors and
+  for descriptors that `poll()` reports as invalid.
   On builds without `poll()` a handle that does not fit in an `fd_set`
   returns -1 with `errno` set to `EINVAL`.
 
@@ -34,7 +36,8 @@ USER VISIBLE CHANGES BETWEEN ACE-8.0.8 and ACE-8.0.9
 . The select-based handler repository keeps a handler registered without
   any mask bits (e.g. with `NULL_MASK`) within range when a higher handle is
   removed. Before, `find()`, `remove_handler()`, and `close()` could no
-  longer reach such a handler.
+  longer reach such a handler. Bitmap-based select reactors reject a
+  descriptor at or above `FD_SETSIZE` even with a larger repository.
 
 . Removed the unused `ACE_HAS_HANDLE_SET_OPTIMIZED_FOR_SELECT`.
 

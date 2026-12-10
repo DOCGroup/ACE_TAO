@@ -528,6 +528,11 @@ test_handle_ready ()
   errno = 0;
   ACE_TEST_ASSERT (ACE::handle_exception_ready (ACE_INVALID_HANDLE, nullptr) == -1);
   ACE_TEST_ASSERT (errno == EBADF);
+#if !defined (ACE_WIN32)
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_read_ready (-2, &zero) == -1);
+  ACE_TEST_ASSERT (errno == EBADF);
+#endif
   // A finite timeout makes a regression fail promptly instead of hanging.
   errno = 0;
   ACE_TEST_ASSERT (ACE::handle_timed_complete (ACE_INVALID_HANDLE, &zero) == ACE_INVALID_HANDLE);
@@ -559,6 +564,11 @@ test_handle_ready ()
   ACE_TEST_ASSERT (ACE::handle_read_ready (handle, &zero) == -1);
   ACE_TEST_ASSERT (errno == ETIME);
   ACE_TEST_ASSERT (socket.close () == 0);
+#if defined (ACE_HAS_POLL)
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_read_ready (handle, &zero) == -1);
+  ACE_TEST_ASSERT (errno == EBADF);
+#endif
 #endif /* ACE_HAS_POLL || !ACE_LACKS_SELECT */
 }
 

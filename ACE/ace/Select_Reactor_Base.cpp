@@ -45,6 +45,7 @@ ACE_Select_Reactor_Handler_Repository::invalid_handle (ACE_HANDLE handle)
   if (handle == ACE_INVALID_HANDLE)
 #else /* !ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */
   if (handle < 0
+      || handle >= ACE_Handle_Set::MAXSIZE
       || static_cast<size_type> (handle) >= this->event_handlers_.size ())
 #endif /* ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */
     {

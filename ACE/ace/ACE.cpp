@@ -2203,7 +2203,11 @@ ACE::handle_ready (ACE_HANDLE handle,
 {
   // Reject an invalid handle the same way on every platform; poll()
   // would otherwise ignore it and wait for the (possibly infinite) timeout.
+#if defined (ACE_WIN32)
   if (handle == ACE_INVALID_HANDLE)
+#else
+  if (handle < 0)
+#endif
     {
       errno = EBADF;
       return -1;
@@ -2225,6 +2229,11 @@ ACE::handle_ready (ACE_HANDLE handle,
   fds.revents = 0;
 
   int const result = ACE_OS::poll (&fds, 1, timeout);
+  if (result > 0 && (fds.revents & POLLNVAL) != 0)
+    {
+      errno = EBADF;
+      return -1;
+    }
 #else
   ACE_Handle_Set handle_set;
   if (handle_set.set_bit_checked (handle) == -1)

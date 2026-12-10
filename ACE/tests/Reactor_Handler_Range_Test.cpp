@@ -14,6 +14,7 @@
 //=============================================================================
 
 #include "test_config.h"
+#include "ace/ACE.h"
 #include "ace/Reactor.h"
 #include "ace/Select_Reactor.h"
 #include "ace/TP_Reactor.h"
@@ -134,6 +135,23 @@ run_main (int, ACE_TCHAR *[])
   ACE_START_TEST (ACE_TEXT ("Reactor_Handler_Range_Test"));
 
   int errors {};
+#if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  if (ACE::max_handles () > ACE_Handle_Set::MAXSIZE)
+    {
+      // The repository has room for this handle, but the bitmap does not.
+      Range_Handler handler (ACE_Handle_Set::MAXSIZE);
+      ACE_Select_Reactor reactor (ACE_Handle_Set::MAXSIZE + 1);
+      ACE_TEST_ASSERT (reactor.initialized ());
+      errno = 0;
+      ACE_TEST_ASSERT (reactor.register_handler (&handler, ACE_Event_Handler::READ_MASK) == -1);
+      ACE_TEST_ASSERT (errno == EINVAL);
+      ACE_TEST_ASSERT (reactor.find_handler (handler.get_handle ()) == nullptr);
+    }
+  else
+    {
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Descriptor limit too low for the oversized reactor test\n")));
+    }
+#endif
   {
     ACE_Select_Reactor select_reactor;
     errors += test_handler_range (select_reactor, "ACE_Select_Reactor");
