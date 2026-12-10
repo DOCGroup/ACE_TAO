@@ -166,9 +166,33 @@ ACE::debug (bool onoff)
   ACE::debug_ = onoff;
 }
 
-#if !defined (ACE_WIN32)
 namespace
 {
+  bool
+  invalid_wait_handle (ACE_HANDLE handle)
+  {
+#if defined (ACE_WIN32)
+    return handle == ACE_INVALID_HANDLE;
+#else
+    return handle < 0;
+#endif
+  }
+
+#if defined (ACE_HAS_POLL)
+  int
+  poll_one_handle (pollfd &fds, ACE_Time_Value const *timeout)
+  {
+    int const result = ACE_OS::poll (&fds, 1, timeout);
+    if (result > 0 && (fds.revents & POLLNVAL) != 0)
+      {
+        errno = EBADF;
+        return -1;
+      }
+    return result;
+  }
+#endif
+
+#if !defined (ACE_WIN32)
   /// Bring @a fds in line with a select() that returned @a result for
   /// @a width.  On a timeout no handle is ready, so the set is reset
   /// rather than synced: select() with a width of 0 leaves the sets
@@ -189,8 +213,8 @@ namespace
         fds->sync (width);
       }
   }
-}
 #endif /* !ACE_WIN32 */
+}
 
 int
 ACE::select (int width,
@@ -2203,11 +2227,7 @@ ACE::handle_ready (ACE_HANDLE handle,
 {
   // Reject an invalid handle the same way on every platform; poll()
   // would otherwise ignore it and wait for the (possibly infinite) timeout.
-#if defined (ACE_WIN32)
-  if (handle == ACE_INVALID_HANDLE)
-#else
-  if (handle < 0)
-#endif
+  if (invalid_wait_handle (handle))
     {
       errno = EBADF;
       return -1;
@@ -2228,12 +2248,7 @@ ACE::handle_ready (ACE_HANDLE handle,
 
   fds.revents = 0;
 
-  int const result = ACE_OS::poll (&fds, 1, timeout);
-  if (result > 0 && (fds.revents & POLLNVAL) != 0)
-    {
-      errno = EBADF;
-      return -1;
-    }
+  int const result = poll_one_handle (fds, timeout);
 #else
   ACE_Handle_Set handle_set;
   if (handle_set.set_bit_checked (handle) == -1)
@@ -2502,7 +2517,7 @@ ACE::handle_timed_complete (ACE_HANDLE h,
 
   // Reject an invalid handle the same way on every platform; poll()
   // would otherwise ignore it and wait for the (possibly infinite) timeout.
-  if (h == ACE_INVALID_HANDLE)
+  if (invalid_wait_handle (h))
     {
       errno = EBADF;
       return ACE_INVALID_HANDLE;
@@ -2548,7 +2563,7 @@ ACE::handle_timed_complete (ACE_HANDLE h,
 #else
 # if defined (ACE_HAS_POLL)
 
-  int n = ACE_OS::poll (&fds, 1, timeout);
+  int n = poll_one_handle (fds, timeout);
 
 # else
   int n = 0;
@@ -2673,8 +2688,11 @@ ACE::handle_timed_accept (ACE_HANDLE listener,
 {
   ACE_TRACE ("ACE::handle_timed_accept");
   // Make sure we don't bomb out on erroneous values.
-  if (listener == ACE_INVALID_HANDLE)
-    return -1;
+  if (invalid_wait_handle (listener))
+    {
+      errno = EBADF;
+      return -1;
+    }
 
 #if defined (ACE_HAS_POLL)
 
@@ -2699,7 +2717,7 @@ ACE::handle_timed_accept (ACE_HANDLE listener,
     {
 #if defined (ACE_HAS_POLL)
 
-      int n = ACE_OS::poll (&fds, 1, timeout);
+      int n = poll_one_handle (fds, timeout);
 
 #else
       int const select_width = rd_handle.select_width ();

@@ -63,17 +63,11 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
                           &zero) == -1)
         return -1; // Bad file arguments...
 
-      // Instead of waiting using <select>, just use the Fl mechanism
-      // to wait for one or more events...
-
-      // Wait for something to happen.
-      double t = 0;
-      if (max_wait_time != 0)
-        t = max_wait_time->sec () + max_wait_time->usec () / 1000000.0F;
-
-      while (t > 0) {
-        t = Fl::wait (t);
-      }
+      // FLTK uses 1e20 seconds for an indefinite wait. The no-argument
+      // overload returns immediately when there are no windows.
+      double const timeout = max_wait_time == nullptr ? 1e20 :
+        max_wait_time->sec () + max_wait_time->usec () / 1000000.0;
+      Fl::wait (timeout);
 
       // The upcalls may have registered or removed handles. Poll the
       // current interest set, so a removed (possibly closed) handle is

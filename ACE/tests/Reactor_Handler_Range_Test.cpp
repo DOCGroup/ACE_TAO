@@ -121,6 +121,20 @@ test_handler_range (ACE_Reactor_Impl &reactor_impl,
         }
     }
 
+  if (errors == 0)
+    {
+      ACE_TEST_ASSERT (reactor.register_handler (&active, ACE_Event_Handler::READ_MASK) == 0);
+      ACE_TEST_ASSERT (reactor.schedule_wakeup (idle.get_handle (), ACE_Event_Handler::WRITE_MASK) == 0);
+      ACE_TEST_ASSERT (reactor.remove_handler (&active, ACE_Event_Handler::ALL_EVENTS_MASK) == 0);
+      // check_handles() must still be able to clear a handlerless wakeup
+      // after the highest registered handler has been removed.
+      ACE_TEST_ASSERT (reactor.mask_ops (idle.get_handle (), 0, ACE_Reactor::GET_MASK)
+                       == ACE_Event_Handler::WRITE_MASK);
+      ACE_TEST_ASSERT (reactor.remove_handler (idle.get_handle (), ACE_Event_Handler::ALL_EVENTS_MASK) == -1);
+      ACE_Time_Value zero;
+      ACE_TEST_ASSERT (reactor.work_pending (zero) == 0);
+    }
+
   // Close the reactor while the stack handlers still exist, so a handler
   // left registered on an error path is not touched after destruction.
   reactor.close ();

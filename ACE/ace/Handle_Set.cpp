@@ -201,9 +201,14 @@ ACE_Handle_Set::set_max (int width)
   else
     {
       int i = (width - 1) / WORDSIZE;
-      for (; maskp[i] == 0; --i)
+      for (; i >= 0 && maskp[i] == 0; --i)
         {
           continue;
+        }
+      if (i < 0)
+        {
+          this->reset ();
+          return;
         }
       this->max_handle_ = i * WORDSIZE;
       for (fd_mask val = maskp[i];

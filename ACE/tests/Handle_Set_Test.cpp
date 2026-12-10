@@ -318,6 +318,14 @@ test_partial_sync ()
           ACE_TEST_ASSERT (handle_set.select_width () == value + 1);
         }
     }
+  // A native call can clear bits before the cached count is refreshed.
+  ACE_Handle_Set stale;
+  stale.set_bit (0);
+  stale.set_bit (1);
+  FD_CLR (0, stale.fdset ());
+  stale.clr_bit (1);
+  ACE_TEST_ASSERT (stale.num_set () == 0 && stale.max_set () == ACE_INVALID_HANDLE);
+
   ACE_Handle_Set full_word;
   for (int value {}; value < word_bits && value < ACE_Handle_Set::MAXSIZE; ++value)
     {
@@ -518,7 +526,7 @@ test_handle_ready ()
 {
   // An invalid handle fails at once with EBADF on every platform, also
   // without a timeout (which would otherwise block forever).
-  ACE_Time_Value const zero = ACE_Time_Value::zero;
+  ACE_Time_Value zero = ACE_Time_Value::zero;
   errno = 0;
   ACE_TEST_ASSERT (ACE::handle_read_ready (ACE_INVALID_HANDLE, &zero) == -1);
   ACE_TEST_ASSERT (errno == EBADF);
@@ -531,6 +539,17 @@ test_handle_ready ()
 #if !defined (ACE_WIN32)
   errno = 0;
   ACE_TEST_ASSERT (ACE::handle_read_ready (-2, &zero) == -1);
+  ACE_TEST_ASSERT (errno == EBADF);
+#endif
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_timed_accept (ACE_INVALID_HANDLE, &zero, false) == -1);
+  ACE_TEST_ASSERT (errno == EBADF);
+#if !defined (ACE_WIN32)
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_timed_accept (-2, &zero, false) == -1);
+  ACE_TEST_ASSERT (errno == EBADF);
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_timed_complete (-2, &zero) == ACE_INVALID_HANDLE);
   ACE_TEST_ASSERT (errno == EBADF);
 #endif
   // A finite timeout makes a regression fail promptly instead of hanging.
@@ -567,6 +586,12 @@ test_handle_ready ()
 #if defined (ACE_HAS_POLL)
   errno = 0;
   ACE_TEST_ASSERT (ACE::handle_read_ready (handle, &zero) == -1);
+  ACE_TEST_ASSERT (errno == EBADF);
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_timed_complete (handle, &zero) == ACE_INVALID_HANDLE);
+  ACE_TEST_ASSERT (errno == EBADF);
+  errno = 0;
+  ACE_TEST_ASSERT (ACE::handle_timed_accept (handle, &zero, false) == -1);
   ACE_TEST_ASSERT (errno == EBADF);
 #endif
 #endif /* ACE_HAS_POLL || !ACE_LACKS_SELECT */

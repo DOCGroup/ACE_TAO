@@ -341,13 +341,12 @@ ACE_Select_Reactor_Handler_Repository::unbind (
 
       if (this->max_handlep1_ == handle + 1)
         {
-          // We've deleted the last entry, so we need to figure out
-          // the last valid place in the array that is worth looking
-          // at.  Use the table itself rather than the handle sets: a
-          // handler bound without any mask bits (e.g. NULL_MASK) is in
-          // no set but must stay within range for find() and iteration.
+          // A scheduled wakeup can have mask bits without a handler.
+          // A handler registered with NULL_MASK can have no bits at all.
+          int const mask_width = (std::max) (this->select_reactor_.wait_set_.select_width (),
+                                             this->select_reactor_.suspend_set_.select_width ());
           ACE_HANDLE last = handle;
-          while (last > 0 && this->event_handlers_[last - 1] == nullptr)
+          while (last > mask_width && this->event_handlers_[last - 1] == nullptr)
             {
               --last;
             }

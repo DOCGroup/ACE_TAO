@@ -234,6 +234,14 @@ int run_main (int argc, ACE_TCHAR *argv[])
   ACE_FlReactor reactor;
   ACE_Reactor r (&reactor);
 
+  // With no ACE timer or timeout, an FLTK event must still wake the reactor.
+  bool dispatched {};
+  Fl_Idle_Handler const on_idle = [] (void *arg) { *static_cast<bool *> (arg) = true; };
+  Fl::add_idle (on_idle, &dispatched);
+  int const result = r.handle_events ();
+  Fl::remove_idle (on_idle, &dispatched);
+  ACE_TEST_ASSERT (result >= 0 && dispatched);
+
   Fl_Box *box = new Fl_Box (FL_UP_BOX, 10, 40,
                             window.w () - 20, 30,
                             "Setting up");
