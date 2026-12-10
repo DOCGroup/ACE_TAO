@@ -18,12 +18,6 @@ USER VISIBLE CHANGES BETWEEN ACE-8.0.8 and ACE-8.0.9
   `sync (0)` does not empty the set: it rescans the full bitmap and keeps
   its bits. On fd_array builds (Windows, MQX) `sync()` ignores the width.
 
-. On builds where the handle set is a bitmap (not Windows or MQX), both
-  `ACE::select()` overloads clear the supplied handle sets when `select()`
-  times out with a width greater than 0, so their cached counts match the
-  bits `select()` cleared. Restore the interest sets before using them for
-  another wait. With a width of 0 the sets are left untouched.
-
 . The select-based reactors now reject handles at or above `FD_SETSIZE`
   (`ACE_Handle_Set::MAXSIZE`) on builds where the handle set is a bitmap.
   `register_handler()` fails with `EINVAL` for such a handle, and

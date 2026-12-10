@@ -166,33 +166,6 @@ ACE::debug (bool onoff)
   ACE::debug_ = onoff;
 }
 
-namespace
-{
-#if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
-  /// Bring the cached state of @a fds in line with a select() that
-  /// returned @a result for @a width.  On a timeout select() cleared
-  /// every bit below @a width, so the set is reset instead of rescanned.
-  /// A width of 0 means select() did not look at the sets, so they are
-  /// left untouched.
-  void
-  update_after_select (ACE_Handle_Set *fds, int result, int width)
-  {
-    if (fds == nullptr || result < 0 || width <= 0)
-      {
-        return;
-      }
-    if (result == 0)
-      {
-        fds->reset ();
-      }
-    else
-      {
-        fds->sync (width);
-      }
-  }
-#endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
-}
-
 int
 ACE::select (int width,
              ACE_Handle_Set *readfds,
@@ -205,12 +178,18 @@ ACE::select (int width,
                                      writefds ? writefds->fdset () : nullptr,
                                      exceptfds ? exceptfds->fdset () : nullptr,
                                      timeout);
-#if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
-  // Array-based sets (Windows, MQX) keep no cached state to update.
-  update_after_select (readfds, result, width);
-  update_after_select (writefds, result, width);
-  update_after_select (exceptfds, result, width);
-#endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
+  if (result > 0)
+    {
+#if !defined (ACE_WIN32)
+      // This isn't needed for Windows... it's a no-op anyway.
+      if (readfds)
+        readfds->sync (width);
+      if (writefds)
+        writefds->sync (width);
+      if (exceptfds)
+        exceptfds->sync (width);
+#endif /* ACE_WIN32 */
+    }
   return result;
 }
 
@@ -225,9 +204,10 @@ ACE::select (int width,
                                      nullptr,
                                      timeout);
 
-#if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
-  update_after_select (&readfds, result, width);
-#endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
+#if !defined (ACE_WIN32)
+  if (result > 0)
+    readfds.sync (width);
+#endif /* ACE_WIN32 */
   return result;
 }
 
