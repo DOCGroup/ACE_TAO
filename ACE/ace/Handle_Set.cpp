@@ -85,8 +85,7 @@ ACE_Handle_Set::ACE_Handle_Set (fd_set const &fd_mask)
 #endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
 }
 
-// Counts the number of bits enabled in N.  Uses a table lookup to
-// speed up the count.
+// Counts the number of bits enabled in N.
 
 int
 ACE_Handle_Set::count_bits (u_long n)

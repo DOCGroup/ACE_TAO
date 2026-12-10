@@ -502,22 +502,22 @@ test_select_timeout ()
   ACE_TEST_ASSERT (except_set.num_set () == 0 && except_set.select_width () == 0);
 
 #if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
-  // A populated set passed with a width of 0: POSIX select() leaves the
-  // sets untouched, so ACE::select() must still clear them on the
-  // timeout.  Cover both overloads.
+  // A populated set passed with a width of 0: select() does not look at
+  // the sets, so ACE::select() leaves them as they were.  Cover both
+  // overloads.
   read_set = original;
   ACE_TEST_ASSERT (ACE::select (0, read_set, &ACE_Time_Value::zero) == 0);
-  ACE_TEST_ASSERT (read_set.num_set () == 0 && !read_set.is_set (handle));
-  ACE_TEST_ASSERT (read_set.select_width () == 0);
+  ACE_TEST_ASSERT (read_set.num_set () == 1 && read_set.is_set (handle));
+  ACE_TEST_ASSERT (read_set.select_width () == original.select_width ());
 
   read_set = original;
   except_set = original;
   ACE_TEST_ASSERT (ACE::select (0, &read_set, nullptr, &except_set,
                                 &ACE_Time_Value::zero) == 0);
-  ACE_TEST_ASSERT (read_set.num_set () == 0 && !read_set.is_set (handle));
-  ACE_TEST_ASSERT (read_set.select_width () == 0);
-  ACE_TEST_ASSERT (except_set.num_set () == 0 && !except_set.is_set (handle));
-  ACE_TEST_ASSERT (except_set.select_width () == 0);
+  ACE_TEST_ASSERT (read_set.num_set () == 1 && read_set.is_set (handle));
+  ACE_TEST_ASSERT (read_set.select_width () == original.select_width ());
+  ACE_TEST_ASSERT (except_set.num_set () == 1 && except_set.is_set (handle));
+  ACE_TEST_ASSERT (except_set.select_width () == original.select_width ());
 #endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
   ACE_TEST_ASSERT (socket.close () == 0);
 }

@@ -19,7 +19,15 @@ USER VISIBLE CHANGES BETWEEN ACE-8.0.8 and ACE-8.0.9
   its bits. On fd_array builds (Windows, MQX) `sync()` ignores the width.
 
 . On POSIX, both `ACE::select()` overloads clear the supplied handle sets
-  on timeout. Restore the interest sets before using them for another wait.
+  when `select()` times out with a width greater than 0, so their cached
+  counts match the bits `select()` cleared. Restore the interest sets before
+  using them for another wait. With a width of 0 the sets are left untouched.
+
+. The select-based reactors now reject handles at or above `FD_SETSIZE`
+  (`ACE_Handle_Set::MAXSIZE`) on builds where the handle set is a bitmap.
+  `register_handler()`, `schedule_wakeup()` and related calls fail with
+  `EINVAL` for such handles, even when the reactor was opened with a larger
+  size. Before, the handle was accepted and overflowed the `fd_set`.
 
 USER VISIBLE CHANGES BETWEEN ACE-8.0.7 and ACE-8.0.8
 ====================================================

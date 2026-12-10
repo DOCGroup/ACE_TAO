@@ -170,13 +170,14 @@ namespace
 {
 #if !defined (ACE_WIN32)
   /// Bring @a fds in line with a select() that returned @a result for
-  /// @a width.  On a timeout no handle is ready, so the set is reset
-  /// rather than synced: select() with a width of 0 leaves the sets
-  /// untouched and sync(0) would keep every handle.
+  /// @a width.  On a timeout select() cleared every bit below @a width,
+  /// so the set is reset rather than synced: sync(0) would keep every
+  /// handle.  A width of 0 means select() did not look at the sets, so
+  /// they are left untouched.
   void
   update_after_select (ACE_Handle_Set *fds, int result, int width)
   {
-    if (fds == nullptr || result < 0)
+    if (fds == nullptr || result < 0 || width <= 0)
       {
         return;
       }
@@ -2219,10 +2220,7 @@ ACE::handle_ready (ACE_HANDLE handle,
   int const result = ACE_OS::poll (&fds, 1, timeout);
 #else
   ACE_Handle_Set handle_set;
-  if (handle_set.set_bit_checked (handle) == -1)
-    {
-      return -1;
-    }
+  handle_set.set_bit (handle);
 
   // Wait for data or for the timeout to elapse.
   int const select_width = handle_set.select_width ();
@@ -2494,10 +2492,8 @@ ACE::handle_timed_complete (ACE_HANDLE h,
 #else
   ACE_Handle_Set rd_handles;
   ACE_Handle_Set wr_handles;
-  if (rd_handles.set_bit_checked (h) == -1 || wr_handles.set_bit_checked (h) == -1)
-    {
-      return ACE_INVALID_HANDLE;
-    }
+  rd_handles.set_bit (h);
+  wr_handles.set_bit (h);
 #endif /* !ACE_WIN32 && ACE_HAS_POLL */
 
 #if defined (ACE_WIN32)
@@ -2505,10 +2501,7 @@ ACE::handle_timed_complete (ACE_HANDLE h,
   // unlike other platforms, where the write bit is set for both success
   // and fail.
   ACE_Handle_Set ex_handles;
-  if (ex_handles.set_bit_checked (h) == -1)
-    {
-      return ACE_INVALID_HANDLE;
-    }
+  ex_handles.set_bit (h);
 #endif /* ACE_WIN32 */
 
   bool need_to_check = false;
@@ -2566,7 +2559,7 @@ ACE::handle_timed_complete (ACE_HANDLE h,
   // On Win32, ex_handle set indicates a failure. We'll do the check
   // to try and get an errno value, but the connect failed regardless of
   // what getsockopt says about the error.
-  if (ex_handles.is_set_checked (h) == 1)
+  if (ex_handles.is_set (h))
     {
       need_to_check = true;
       known_failure = true;
@@ -2576,7 +2569,7 @@ ACE::handle_timed_complete (ACE_HANDLE h,
 # if defined (ACE_HAS_POLL)
     need_to_check = (fds.revents & POLLIN) && !(fds.revents & POLLOUT);
 # else
-    need_to_check = rd_handles.is_set_checked (h) == 1 && wr_handles.is_set_checked (h) == 0;
+    need_to_check = rd_handles.is_set (h) && !wr_handles.is_set (h);
 # endif /* ACE_HAS_POLL */
 
   else
@@ -2662,10 +2655,7 @@ ACE::handle_timed_accept (ACE_HANDLE listener,
 #else
   // Use the select() implementation rather than poll().
   ACE_Handle_Set rd_handle;
-  if (rd_handle.set_bit_checked (listener) == -1)
-    {
-      return -1;
-    }
+  rd_handle.set_bit (listener);
 #endif /* ACE_HAS_POLL */
 
   // We need a loop here if <restart> is enabled.

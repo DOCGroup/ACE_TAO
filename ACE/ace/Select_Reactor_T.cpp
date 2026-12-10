@@ -1498,15 +1498,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::check_handles ()
       // variant since fstat always returns an error on socket FDs.
       rd_mask.set_bit (h);
 
-#  if defined (ACE_WIN32)
-      // This arg is ignored on Windows and causes pointer truncation
-      // warnings on 64-bit compiles.
-      int select_width = 0;
-#  else
-      int select_width = int (h) + 1;
-#  endif /* ACE_WIN32 */
-
-      if (ACE_OS::select (select_width,
+      if (ACE_OS::select (rd_mask.select_width (),
                           rd_mask, 0, 0,
                           &time_poll) < 0)
         {

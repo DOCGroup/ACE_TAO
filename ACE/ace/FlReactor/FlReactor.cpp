@@ -75,9 +75,8 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
         t = Fl::wait (t);
       }
 
-      // GUI callbacks may have changed the registered interests.
-      handle_set = this->wait_set_;
-      width = handle_set.select_width ();
+      // Reset the width, in case it changed during the upcalls.
+      width = this->wait_set_.select_width ();
 
       // Now actually read the result needed by the <Select_Reactor>
       // using <select>.

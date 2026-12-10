@@ -154,7 +154,7 @@ ACE_TkReactor::TkWaitForMultipleEvents (int width,
                       temp_set.rd_mask_,
                       temp_set.wr_mask_,
                       temp_set.ex_mask_,
-                      (ACE_Time_Value *) &ACE_Time_Value::zero) == -1)
+                      &ACE_Time_Value::zero) == -1)
     return -1; // Bad file arguments...
 
   // Instead of waiting using <select>, just use the Tk mechanism to
@@ -163,12 +163,8 @@ ACE_TkReactor::TkWaitForMultipleEvents (int width,
   // Wait for something to happen.
   ::Tcl_DoOneEvent (0);
 
-  // The upcalls may have registered or removed handles. Poll the current
-  // interest set, so a removed (possibly closed) handle is not passed to
-  // select() and a newly registered one is not missed, and return the
-  // readiness bits of that poll to the caller.
-  wait_set = this->wait_set_;
-  width = wait_set.select_width ();
+  // Reset the width, in case it changed during the upcalls.
+  width = this->wait_set_.select_width ();
 
   // Now actually read the result needed by the <Select_Reactor> using
   // <select>.
@@ -176,7 +172,7 @@ ACE_TkReactor::TkWaitForMultipleEvents (int width,
                          wait_set.rd_mask_,
                          wait_set.wr_mask_,
                          wait_set.ex_mask_,
-                         (ACE_Time_Value *) &ACE_Time_Value::zero);
+                         &ACE_Time_Value::zero);
 }
 
 int
