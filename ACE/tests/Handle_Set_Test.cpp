@@ -13,6 +13,7 @@
 
 #include "test_config.h"
 #include "ace/OS_NS_stdlib.h"
+#include "ace/OS_NS_sys_select.h"
 #include "ace/Profile_Timer.h"
 #include "ace/Handle_Set.h"
 #include "ace/ACE.h"
@@ -484,6 +485,10 @@ test_select_timeout ()
   ACE_HANDLE const handle = socket.get_handle ();
   ACE_Handle_Set original;
   ACE_TEST_ASSERT (original.set_bit_checked (handle) == 0);
+
+  // A writable socket lets the default (indefinite) wait complete immediately.
+  ACE_Handle_Set writable (original);
+  ACE_TEST_ASSERT (ACE_OS::select (writable.select_width (), nullptr, writable.fdset ()) == 1);
 
   ACE_Handle_Set read_set (*original.fdset ());
   fd_set *native = read_set;

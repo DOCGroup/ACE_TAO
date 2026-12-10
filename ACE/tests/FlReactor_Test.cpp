@@ -215,6 +215,12 @@ Acceptor::make_svc_handler (Connection_Handler *&sh)
   return 0;
 }
 
+static void
+on_idle (void *arg)
+{
+  *static_cast<bool *> (arg) = true;
+}
+
 int run_main (int argc, ACE_TCHAR *argv[])
 {
   ACE_START_TEST (ACE_TEXT ("FlReactor_Test"));
@@ -236,7 +242,6 @@ int run_main (int argc, ACE_TCHAR *argv[])
 
   // With no ACE timer or timeout, an FLTK event must still wake the reactor.
   bool dispatched {};
-  Fl_Idle_Handler const on_idle = [] (void *arg) { *static_cast<bool *> (arg) = true; };
   Fl::add_idle (on_idle, &dispatched);
   int const result = r.handle_events ();
   Fl::remove_idle (on_idle, &dispatched);

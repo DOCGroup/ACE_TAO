@@ -40,6 +40,13 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
  * to add file descriptors to the event demuxing set or timeout
  * events.  This class adapts this simple mechanisms so they are
  * compatible with ACE's Reactor.
+ *
+ * @note Construct, run, and close this reactor on the FLTK event-loop thread.
+ * Register and remove handlers, change masks (including schedule_wakeup(),
+ * cancel_wakeup(), suspend and resume), and manage timers on that thread.
+ * These operations modify FLTK's callback tables. Worker threads can use
+ * notify() with an enabled notification pipe and perform the change in
+ * the notified handler on the FLTK thread.
  */
 class ACE_FlReactor_Export ACE_FlReactor : public ACE_Select_Reactor
 {
@@ -48,6 +55,7 @@ public:
                  bool restart = false,
                  ACE_Sig_Handler * = 0);
   virtual ~ACE_FlReactor ();
+  int close () override;
 
   // = Timer operations.
   virtual long schedule_timer (ACE_Event_Handler *event_handler,
@@ -68,11 +76,19 @@ protected:
   int suspend_i (ACE_HANDLE handle) override;
   int resume_i (ACE_HANDLE handle) override;
 
+  int dispatch_timer_handlers (int &number_dispatched) override;
+
   /// Wait for events to occur.
   virtual int wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &,
                                         ACE_Time_Value *);
 
 private:
+  // During an ACE wait the enclosing dispatch() delivers and counts handlers.
+  unsigned int wait_depth_ {};
+  bool timeout_needs_rearm_ {};
+
+  void remove_watches (ACE_Handle_Set &handles, ACE_Reactor_Mask mask);
+
   /// Replace the FLTK watch when the active read/write/exception interests change.
   void update_watch (ACE_HANDLE handle, ACE_Reactor_Mask previous, ACE_Reactor_Mask current);
 

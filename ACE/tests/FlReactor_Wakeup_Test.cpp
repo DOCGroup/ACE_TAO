@@ -10,6 +10,11 @@
 #include "ace/FlReactor/FlReactor.h"
 #include "ace/INET_Addr.h"
 #include "ace/SOCK_Dgram.h"
+#include "ace/OS_NS_sys_socket.h"
+#if defined (ACE_LINUX)
+# include "ace/OS_NS_unistd.h"
+# include "ace/Signal.h"
+#endif
 #include <FL/Fl.H>
 
 namespace
@@ -17,8 +22,13 @@ namespace
   class Handler : public ACE_Event_Handler
   {
   public:
-    int handle_input (ACE_HANDLE) override
+    int handle_input (ACE_HANDLE fd) override
     {
+      if (consume_)
+        {
+          char data;
+          ACE_TEST_ASSERT (ACE_OS::recv (fd, &data, 1) == 1);
+        }
       ++reads_;
       return 0;
     }
@@ -35,10 +45,90 @@ namespace
       return 0;
     }
 
+    int handle_timeout (ACE_Time_Value const &, void const *) override
+    {
+      ++timers_;
+      return 0;
+    }
+
+    bool consume_ {};
+    int timers_ {};
     int reads_ {};
     int writes_ {};
     int notifications_ {};
   };
+
+#if defined (ACE_LINUX)
+  volatile sig_atomic_t interrupted {};
+
+  void alarm_handler (int)
+  {
+    interrupted = 1;
+  }
+
+  void test_interrupted_wait (bool restart)
+  {
+    ACE_FlReactor reactor (ACE_Select_Reactor::DEFAULT_SIZE, restart);
+    ACE_Sig_Action action (alarm_handler);
+    ACE_Sig_Action original;
+    ACE_TEST_ASSERT (action.register_action (SIGALRM, &original) == 0);
+
+    ACE_Time_Value remaining (0, 250000);
+    interrupted = 0;
+    ACE_OS::ualarm (30000);
+    int const result = reactor.handle_events (remaining);
+    int const error = errno;
+    ACE_OS::ualarm (0);
+    ACE_TEST_ASSERT (action.restore_action (SIGALRM, original) == 0);
+
+    ACE_TEST_ASSERT (interrupted == 1);
+    if (restart)
+      {
+        ACE_TEST_ASSERT (result == 0 && remaining < ACE_Time_Value (0, 10000));
+      }
+    else
+      {
+        ACE_TEST_ASSERT (result == -1 && error == EINTR);
+      }
+  }
+#endif
+
+  class Close_Test_Reactor : public ACE_FlReactor
+  {
+  public:
+    bool watches_write (ACE_HANDLE fd) const { return this->wait_set_.wr_mask_.is_set (fd); }
+  };
+
+  void test_handlerless_close (ACE_HANDLE fd, bool explicit_close)
+  {
+    Handler handler;
+    ACE_INET_Addr const address (u_short {}, static_cast<ACE_UINT32> (INADDR_LOOPBACK));
+    ACE_SOCK_Dgram higher;
+    ACE_TEST_ASSERT (higher.open (address) == 0);
+    {
+      Close_Test_Reactor reactor;
+      ACE_TEST_ASSERT (reactor.register_handler (higher.get_handle (), &handler, ACE_Event_Handler::NULL_MASK) == 0);
+      ACE_TEST_ASSERT (reactor.schedule_wakeup (fd, ACE_Event_Handler::WRITE_MASK) == 0);
+      ACE_TEST_ASSERT (reactor.watches_write (fd));
+      ACE_TEST_ASSERT (reactor.schedule_timer (&handler, nullptr, ACE_Time_Value::zero,
+                                              ACE_Time_Value::zero) != -1);
+      if (explicit_close)
+        {
+          ACE_TEST_ASSERT (reactor.close () == 0);
+          ACE_TEST_ASSERT (!reactor.watches_write (fd));
+        }
+    }
+    // Closing also cancels the queued FLTK timer.
+#if defined (ACE_LINUX)
+    // An open, writable socket would immediately wake the FLTK poll.
+    ACE_TEST_ASSERT (Fl::wait (0) == 0);
+#else
+    Fl::wait (0);
+#endif
+    ACE_TEST_ASSERT (handler.timers_ == 0);
+    ACE_TEST_ASSERT (higher.close () == 0);
+  }
+
 }
 
 int
@@ -76,12 +166,27 @@ run_main (int, ACE_TCHAR *[])
   ACE_TEST_ASSERT (reactor.resume_handler (fd) == 0);
   Fl::wait (0);
   ACE_TEST_ASSERT (handler.reads_ == 3);
+  // The pending datagram is consumed during this call. Count it once.
+  handler.consume_ = true;
+  ACE_TEST_ASSERT (reactor.handle_events () == 1);
+  ACE_TEST_ASSERT (handler.reads_ == 4);
+  ACE_TEST_ASSERT (reactor.schedule_timer (&handler, nullptr, ACE_Time_Value::zero,
+                                          ACE_Time_Value::zero) != -1);
+  ACE_TEST_ASSERT (reactor.handle_events () == 1);
+  ACE_TEST_ASSERT (handler.timers_ == 1);
   ACE_TEST_ASSERT (reactor.remove_handler (fd, ACE_Event_Handler::ALL_EVENTS_MASK) == 0);
 
 #if ACE_DISABLE_NOTIFY_PIPE_DEFAULT == 0
   ACE_TEST_ASSERT (reactor.notify (&handler, ACE_Event_Handler::EXCEPT_MASK) == 0);
   Fl::wait (0);
   ACE_TEST_ASSERT (handler.notifications_ == 1);
+#endif
+  ACE_TEST_ASSERT (reactor.close () == 0);
+  test_handlerless_close (fd, true);
+  test_handlerless_close (fd, false);
+#if defined (ACE_LINUX)
+  test_interrupted_wait (false);
+  test_interrupted_wait (true);
 #endif
   ACE_TEST_ASSERT (socket.close () == 0);
   ACE_END_TEST;

@@ -1,4 +1,6 @@
 #include "ace/FlReactor/FlReactor.h"
+#include "ace/Auto_IncDec_T.h"
+#include "ace/Countdown_Time.h"
 
 #include /**/ <FL/Fl.H>
 
@@ -56,6 +58,24 @@ ACE_FlReactor::~ACE_FlReactor ()
   this->close ();
 }
 
+int
+ACE_FlReactor::close ()
+{
+  ACE_MT (ACE_GUARD_RETURN (ACE_Select_Reactor_Token, guard, this->token_, -1));
+  int const result = ACE_Select_Reactor::close ();
+  if (result == -1)
+    return -1;
+
+  // A scheduled wakeup need not have an entry in the handler repository.
+  // Remove any interests left over after the registered handlers unbind.
+  this->remove_watches (this->wait_set_.rd_mask_, ACE_Event_Handler::READ_MASK);
+  this->remove_watches (this->wait_set_.wr_mask_, ACE_Event_Handler::WRITE_MASK);
+  this->remove_watches (this->wait_set_.ex_mask_, ACE_Event_Handler::EXCEPT_MASK);
+  Fl::remove_timeout (ACE_FlReactor::fl_timeout_proc, this);
+  this->timeout_needs_rearm_ = false;
+  return 0;
+}
+
 // This is just the <wait_for_multiple_events> from ace/Reactor.cpp
 // but we use the Fl functions to wait for an event, not <select>
 
@@ -64,11 +84,25 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
                                          ACE_Time_Value *max_wait_time)
 {
   ACE_TRACE ("ACE_FlReactor::wait_for_multiple_events");
-  int nfound;
+  // handle_events() updates the caller's timeout. Use a separate budget
+  // here so interrupted waits retry only for the time still available.
+  ACE_Time_Value remaining;
+  if (max_wait_time != nullptr)
+    remaining = *max_wait_time;
+  ACE_Time_Value * const budget = max_wait_time == nullptr ? nullptr : &remaining;
+  ACE_Countdown_Time countdown (budget);
+  int nfound {};
 
   do
     {
-      max_wait_time = this->timer_queue_->calculate_timeout (max_wait_time);
+      if (nfound == -1)
+        {
+          countdown.update ();
+          if (budget != nullptr && remaining == ACE_Time_Value::zero)
+            return 0;
+        }
+      ACE_Time_Value timer_timeout;
+      ACE_Time_Value const *timeout = this->timer_queue_->calculate_timeout (budget, &timer_timeout);
 
       int width = this->wait_set_.select_width ();
       handle_set.rd_mask_ = this->wait_set_.rd_mask_;
@@ -84,13 +118,23 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
                           temp_set.wr_mask_,
                           temp_set.ex_mask_,
                           &zero) == -1)
-        return -1; // Bad file arguments...
+        {
+          nfound = -1;
+          continue;
+        }
 
       // FLTK uses 1e20 seconds for an indefinite wait. The no-argument
       // overload returns immediately when there are no windows.
-      double const timeout = max_wait_time == nullptr ? 1e20 :
-        max_wait_time->sec () + max_wait_time->usec () / 1000000.0;
-      Fl::wait (timeout);
+      double const seconds = timeout == nullptr ? 1e20 :
+        timeout->sec () + timeout->usec () / 1000000.0;
+      {
+        ACE_Auto_IncDec<unsigned int> waiting (this->wait_depth_);
+        if (Fl::wait (seconds) < 0)
+          {
+            nfound = -1;
+            continue;
+          }
+      }
 
       // The upcalls may have registered or removed handles. Poll the
       // current interest set, so a removed (possibly closed) handle is
@@ -128,6 +172,9 @@ ACE_FlReactor::fl_io_proc (FD fd, void* reactor)
 #else
   ACE_HANDLE const handle = fd;
 #endif
+
+  if (self->wait_depth_ != 0)
+    return; // The enclosing ACE wait polls the current interests after FLTK returns.
 
   // my copy isn't const.
   ACE_Time_Value zero = ACE_Time_Value::zero;
@@ -170,12 +217,33 @@ ACE_FlReactor::fl_timeout_proc (void* reactor)
 {
   ACE_FlReactor *self = static_cast<ACE_FlReactor *> (reactor);
 
-  // Deal with any timer events
+  self->timeout_needs_rearm_ = true;
+  if (self->wait_depth_ != 0)
+    return;
+
   ACE_Select_Reactor_Handle_Set handle_set;
   self->dispatch (0, handle_set);
-  self->reset_timeout ();
 }
 
+
+int
+ACE_FlReactor::dispatch_timer_handlers (int &number_dispatched)
+{
+  int const previous = number_dispatched;
+  int const result = ACE_Select_Reactor::dispatch_timer_handlers (number_dispatched);
+  if (this->timeout_needs_rearm_ || number_dispatched != previous)
+    this->reset_timeout ();
+  return result;
+}
+
+void
+ACE_FlReactor::remove_watches (ACE_Handle_Set &handles, ACE_Reactor_Mask mask)
+{
+  ACE_Handle_Set_Iterator iter (handles);
+  for (ACE_HANDLE handle = iter (); handle != ACE_INVALID_HANDLE; handle = iter ())
+    this->update_watch (handle, mask, 0);
+  handles.reset ();
+}
 
 void
 ACE_FlReactor::update_watch (ACE_HANDLE handle, ACE_Reactor_Mask previous, ACE_Reactor_Mask current)
@@ -235,6 +303,8 @@ ACE_FlReactor::resume_i (ACE_HANDLE handle)
 void
 ACE_FlReactor::reset_timeout ()
 {
+  Fl::remove_timeout (ACE_FlReactor::fl_timeout_proc, this);
+  this->timeout_needs_rearm_ = false;
   ACE_Time_Value *max_wait_time =
     this->timer_queue_->calculate_timeout (0);
 
