@@ -23,7 +23,7 @@ ACE_ALLOC_HOOK_DEFINE(ACE_Handle_Set)
    //  Do we have an fd_mask?
 #  define ACE_MSB_MASK (~(1 << (NFDBITS - 1)))
 #else  /* ! ACE_HANDLE_SET_USES_FD_ARRAY */
-#  define ACE_MSB_MASK (~((fd_mask) 1 << (NFDBITS - 1)))
+#  define ACE_MSB_MASK (~(fd_mask {1} << (NFDBITS - 1)))
 #endif /* ! ACE_HANDLE_SET_USES_FD_ARRAY */
 
 #if defined (ACE_LINUX) && __GLIBC__ > 1 && __GLIBC_MINOR__ >= 1 && !defined (_XOPEN_SOURCE)
@@ -85,8 +85,7 @@ ACE_Handle_Set::ACE_Handle_Set (fd_set const &fd_mask)
 #endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
 }
 
-// Counts the number of bits enabled in N.  Uses a table lookup to
-// speed up the count.
+// Counts the number of bits enabled in N.
 
 int
 ACE_Handle_Set::count_bits (u_long n)

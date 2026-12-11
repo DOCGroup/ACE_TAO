@@ -49,14 +49,6 @@ struct tdesc {
 
 using tdesc_t = struct tdesc;
 
-#ifdef ACE_WIN64
-// This arg is ignored on Windows and causes pointer truncation
-// warnings on 64-bit compiled.
-#define SELECT_WIDTH(x) 0
-#else
-#define SELECT_WIDTH(x) (x)
-#endif
-
 ACE_THR_FUNC_RETURN
 Server (void *arg)
 {
@@ -90,7 +82,7 @@ Server (void *arg)
   handle_set.reset ();
   handle_set.set_bit (AcceptorSocket->get_handle ());
 
-  select_width = SELECT_WIDTH(int (AcceptorSocket->get_handle ()) + 1);
+  select_width = handle_set.select_width ();
 
   result = ACE_OS::select(select_width,
                           handle_set,

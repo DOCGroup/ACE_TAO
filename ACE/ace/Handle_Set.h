@@ -52,9 +52,11 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
  * @brief C++ wrapper facade for the socket @c fd_set abstraction.
  *
  * This abstraction is a very efficient wrapper facade over @c fd_set.
- * The legacy set_bit(), clr_bit(), and is_set() operations do not perform
- * range checking. The corresponding checked operations reject handles that
- * cannot be represented without accessing the @c fd_set.
+ * The legacy set_bit(), clr_bit(), and is_set() operations silently ignore
+ * handles that cannot be represented by the @c fd_set: is_set() returns
+ * false and set_bit() and clr_bit() leave the set unchanged. The
+ * corresponding checked operations reject such handles and report the
+ * error.
  */
 class ACE_Export ACE_Handle_Set
 {
@@ -70,7 +72,7 @@ public:
   /**
    * Constructor, initializes the handle set from a given mask.
    */
-  explicit ACE_Handle_Set (fd_set const &mask);
+  ACE_Handle_Set (fd_set const &mask);
 
   /// @name Methods for manipulating bitsets
   /// @{
@@ -78,8 +80,8 @@ public:
   void reset ();
 
   /**
-   * Checks whether @a handle is enabled. On bitmap-based platforms,
-   * @a handle must be in the range [0, ACE_FD_SETSIZE).
+   * Checks whether @a handle is enabled. On bitmap-based platforms a
+   * handle outside the range [0, ACE_FD_SETSIZE) is never enabled.
    */
   bool is_set (ACE_HANDLE handle) const;
 
@@ -96,7 +98,8 @@ public:
    */
   int is_set_checked (ACE_HANDLE handle) const;
 
-  /// Enables @a handle without checking its range or the set capacity.
+  /// Enables @a handle. An invalid or out-of-range handle is ignored;
+  /// the set capacity is not checked.
   void set_bit (ACE_HANDLE handle);
 
   /**
@@ -112,7 +115,7 @@ public:
    */
   int set_bit_checked (ACE_HANDLE handle);
 
-  /// Disables @a handle without checking its range.
+  /// Disables @a handle. An invalid or out-of-range handle is ignored.
   void clr_bit (ACE_HANDLE handle);
 
   /**
@@ -138,8 +141,8 @@ public:
    *
    * On bitmap builds this is the highest handle in the set + 1 (0 for an
    * empty set). On Windows it is always 0, also for a non-empty set,
-   * because Winsock ignores the width; on other fd_array builds it is
-   * the highest handle in the array + 1. The value is therefore only
+   * because Winsock ignores the width. On MQX it is the number of
+   * entries in the descriptor array. The value is therefore only
    * meaningful as the first argument of @c select() or as the argument
    * of sync(); do not use it as a handle, a handle count, or a loop bound.
    */
@@ -191,6 +194,21 @@ public:
 private:
   /// Returns zero when @a handle is valid, otherwise an errno value.
   static int handle_error (ACE_HANDLE handle);
+
+  /// @name Unvalidated operations
+  /// The public operations validate @a handle with handle_error() once
+  /// and then use these.
+  /// @{
+  bool is_set_i (ACE_HANDLE handle) const;
+  void set_bit_i (ACE_HANDLE handle);
+  void clr_bit_i (ACE_HANDLE handle);
+  /// @}
+
+#if defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  /// Converts @a handle to the socket type stored in the native
+  /// @c fd_array.
+  static SOCKET to_socket (ACE_HANDLE handle);
+#endif /* ACE_HANDLE_SET_USES_FD_ARRAY */
 
 #if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
   /// Size of the set, i.e., a count of the number of enabled bits.

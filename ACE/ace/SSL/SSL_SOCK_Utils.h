@@ -19,31 +19,24 @@ namespace ACE_SSL_SOCK_Utils
 {
   inline bool valid_handle (ACE_HANDLE const handle)
   {
-#if !defined (ACE_WIN32)
+#if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
     if (handle < 0)
       {
         errno = EINVAL;
         return false;
       }
 #else
+    // Array-based handle sets (Windows, MQX) accept any socket value;
+    // MQX RTCS handles are addresses and can be negative as an int.
     ACE_UNUSED_ARG (handle);
-#endif /* !ACE_WIN32 */
+#endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
     return true;
   }
 
   inline bool set_handle_bit (ACE_HANDLE handle,
                               ACE_Handle_Set &handles)
   {
-#if !defined (ACE_WIN32)
-    if (handle >= ACE_FD_SETSIZE)
-      {
-        errno = EINVAL;
-        return false;
-      }
-#endif /* !ACE_WIN32 */
-
-    handles.set_bit (handle);
-    return true;
+    return handles.set_bit_checked (handle) == 0;
   }
 
   inline bool set_wanted_handle_bit (SSL *session,
