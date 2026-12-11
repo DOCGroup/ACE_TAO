@@ -152,6 +152,7 @@ CORBA::Request::invoke ()
 
     this->response_received_ = true;
     this->deferred_exception_.reset ();
+    this->deferred_no_memory_ = false;
   }
 
   // If this request was created by a gateway, then result_
@@ -198,6 +199,7 @@ CORBA::Request::send_deferred ()
 
     this->response_received_ = false;
     this->deferred_exception_.reset ();
+    this->deferred_no_memory_ = false;
   }
   CORBA::Boolean const argument_flag = this->args_->count () ? true : false;
 
@@ -310,6 +312,11 @@ CORBA::Request::get_response ()
     ACE_GUARD (TAO_SYNCH_MUTEX,
                ace_mon,
                this->lock_);
+
+    if (this->deferred_no_memory_)
+      {
+        throw CORBA::NO_MEMORY (0, CORBA::COMPLETED_MAYBE);
+      }
 
     if (this->deferred_exception_)
       {
@@ -531,6 +538,9 @@ CORBA::Request::deferred_exception (std::unique_ptr<CORBA::Exception> exception)
              ace_mon,
              this->lock_);
 
+  // A missing exception means it couldn't be allocated, remember that
+  // without allocating so get_response() still reports a failure.
+  this->deferred_no_memory_ = !exception;
   this->deferred_exception_ = std::move (exception);
   this->response_received_ = true;
 }

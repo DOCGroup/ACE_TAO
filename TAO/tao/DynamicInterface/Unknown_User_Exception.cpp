@@ -22,8 +22,9 @@ CORBA::UnknownUserException::UnknownUserException (CORBA::Any &ex)
   : CORBA::UserException ("IDL:omg.org/CORBA/UnknownUserException:1.0",
                          "UnknownUserException")
 {
-  ACE_NEW (this->exception_,
-           CORBA::Any (ex));
+  ACE_NEW_THROW_EX (this->exception_,
+                    CORBA::Any (ex),
+                    CORBA::NO_MEMORY ());
 }
 
 CORBA::UnknownUserException::UnknownUserException (
@@ -32,8 +33,9 @@ CORBA::UnknownUserException::UnknownUserException (
   : CORBA::UserException (e._rep_id (),
                          e._name ())
 {
-  ACE_NEW (this->exception_,
-           CORBA::Any (*e.exception_));
+  ACE_NEW_THROW_EX (this->exception_,
+                    CORBA::Any (*e.exception_),
+                    CORBA::NO_MEMORY ());
 }
 
 CORBA::UnknownUserException::~UnknownUserException ()

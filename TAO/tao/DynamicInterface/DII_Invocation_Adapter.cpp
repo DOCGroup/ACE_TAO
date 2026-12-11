@@ -245,7 +245,11 @@ namespace TAO
     if (max_wait_time != nullptr && this->rd_.get () != nullptr)
       {
         this->rd_->transport (transport);
-        this->rd_->schedule_timer (op.request_id (), *max_wait_time);
+        if (this->rd_->schedule_timer (op.request_id (), *max_wait_time) == -1)
+          {
+            // Don't send a request we can't enforce the timeout for.
+            throw CORBA::NO_RESOURCES (0, CORBA::COMPLETED_NO);
+          }
       }
 
     TAO::DII_Deferred_Invocation synch (

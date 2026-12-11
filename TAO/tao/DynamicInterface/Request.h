@@ -271,6 +271,10 @@ namespace CORBA
     /// Exception received for a deferred request.
     std::unique_ptr<CORBA::Exception> deferred_exception_;
 
+    /// Set when the deferred request failed but its exception couldn't
+    /// be allocated.
+    bool deferred_no_memory_ {};
+
     /// Can be reset by a gateway when passing along a request.
     int byte_order_ {TAO_ENCAP_BYTE_ORDER};
 

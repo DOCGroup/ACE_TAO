@@ -72,6 +72,13 @@ private:
   /// Cancel and release the reply timeout timer, if any.
   void cancel_timer ();
 
+  /// Let the transport mux strategy know the reply has been handled.
+  void idle_after_reply ();
+
+  /// Complete the request with @a ex, @a location is used for logging.
+  void report_exception (CORBA::SystemException const &ex,
+                         char const *location);
+
   /// Where the reply needs to go.
   CORBA::Request_var req_;
 
