@@ -22,6 +22,12 @@
 using MT_Stream = ACE_Stream<ACE_MT_SYNCH>;
 using MT_Module = ACE_Module<ACE_MT_SYNCH>;
 
+static void
+end_event_loop_handler (int, siginfo_t *, ucontext_t *)
+{
+  ACE_Reactor::end_event_loop ();
+}
+
 // Handle SIGINT and terminate the entire application.
 
 class Quit_Handler : public ACE_Sig_Adapter
@@ -32,7 +38,7 @@ public:
 };
 
 Quit_Handler::Quit_Handler ()
-  : ACE_Sig_Adapter (ACE_Sig_Handler_Ex (ACE_Reactor::end_event_loop))
+  : ACE_Sig_Adapter (end_event_loop_handler)
 {
   // Register to trap input from the user.
   if (ACE_Event_Handler::register_stdin_handler (this,

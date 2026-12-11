@@ -20,6 +20,12 @@
 
 #include "Connection_Handler.h"
 
+static void
+end_reactor_event_loop (int, siginfo_t *, ucontext_t *)
+{
+  ACE_Reactor::end_event_loop ();
+}
+
 int
 Connection_Handler::open (void *)
 {
@@ -188,7 +194,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   Connection_Acceptor peer_acceptor;
 
   // Create an adapter to end the event loop.
-  ACE_Sig_Adapter sa ((ACE_Sig_Handler_Ex) ACE_Reactor::end_event_loop);
+  ACE_Sig_Adapter sa (end_reactor_event_loop);
 
   // Register the signal handler adapter.
   if (ACE_Reactor::instance ()->register_handler (SIGINT, &sa) == -1)
