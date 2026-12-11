@@ -1,6 +1,3 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file    os_pthread.h
  *
@@ -9,7 +6,6 @@
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_PTHREAD_H
 #define ACE_OS_INCLUDE_OS_PTHREAD_H
@@ -137,9 +133,9 @@
    typedef pthread_t ACE_hthread_t;
    typedef pthread_t ACE_thread_t;
 
-   // native TSS key type
+   /// Native TSS key type.
    typedef pthread_key_t ACE_OS_thread_key_t;
-   // TSS key type to be used by application
+   /// TSS key type to be used by applications.
 #  if defined (ACE_HAS_TSS_EMULATION)
      typedef u_int ACE_thread_key_t;
 #  else  /* ! ACE_HAS_TSS_EMULATION */
@@ -229,7 +225,7 @@
  *
  * @brief This is used to implement semaphores for platforms that support
  * POSIX pthreads, but do *not* support POSIX semaphores, i.e.,
- * it's a different type than the POSIX <sem_t>.
+ * it's a different type than the POSIX @c sem_t.
  */
 class ACE_Export ACE_sema_t
 {
@@ -243,7 +239,7 @@ public:
   /// Count of the semaphore.
   u_long count_;
 
-  /// Number of threads that have called <ACE_OS::sema_wait>.
+  /// Number of threads that have called @c ACE_OS::sema_wait.
   u_long waiters_;
 };
 #    endif /* !ACE_HAS_POSIX_SEM */

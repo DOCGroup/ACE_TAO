@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 // Current program version number.
 
 /**
@@ -24,6 +22,5 @@
  */
 
 #include "ace/Version.h"
-
 
 char const *version_string = ACE_VERSION;

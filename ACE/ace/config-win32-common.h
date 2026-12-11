@@ -1,5 +1,3 @@
-/* -*- C++ -*- */
-
 #ifndef ACE_CONFIG_WIN32_COMMON_H
 #define ACE_CONFIG_WIN32_COMMON_H
 #include /**/ "ace/pre.h"
@@ -183,7 +181,6 @@
 #define FD_SETSIZE 1024
 #endif /* FD_SETSIZE */
 
-
 // Windows doesn't like 65536 ;-) If 65536 is specified, it is
 // silently ignored by the OS, i.e., setsockopt does not fail, and you
 // get stuck with the default size of 8k.
@@ -302,9 +299,6 @@
 #define ACE_MKDIR_LACKS_MODE
 
 #define ACE_SIZEOF_LONG_LONG 8
-
-// Optimize ACE_Handle_Set for select().
-#define ACE_HAS_HANDLE_SET_OPTIMIZED_FOR_SELECT
 
 // Win32 has wide-char support. Use of the compiler-defined wchar_t type
 // is controlled in compiler configs since it's a compiler switch.
@@ -426,7 +420,6 @@
 #if !defined(ACE_HAS_WINSOCK1)
 # define ACE_HAS_WINSOCK1 0
 #endif /* !defined(ACE_HAS_WINSOCK1) */
-
 
 #if defined (ACE_HAS_WINSOCK2) && (ACE_HAS_WINSOCK2 != 0)
 # define ACE_HAS_ICMP_SUPPORT 1

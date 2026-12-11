@@ -2,8 +2,6 @@ eval '(exit $?0)' && eval 'exec perl -S $0 ${1+"$@"}'
      & eval 'exec perl -S $0 $argv:q'
      if 0;
 
-# -*- perl -*-
-
 use lib "$ENV{ACE_ROOT}/bin";
 use PerlACE::TestTarget;
 
@@ -18,7 +16,7 @@ foreach $i (@ARGV) {
         $debug_level = '10';
     }
     if ($i eq '-d') {
-        $debug_client = "-n";
+        $debug_client = "-d";
     }
 }
 

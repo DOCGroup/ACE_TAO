@@ -19,5 +19,5 @@ Echo::echo_operation(char const * the_input)
 void
 Echo::shutdown()
 {
-  this->orb_->shutdown(0);
+  this->orb_->shutdown(false);
 }

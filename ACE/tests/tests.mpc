@@ -1294,6 +1294,13 @@ project(Notify Performance Test) : acetest {
   }
 }
 
+project(Null_Mutex_Guard_Test) : acetest {
+  exename = Null_Mutex_Guard_Test
+  Source_Files {
+    Null_Mutex_Guard_Test.cpp
+  }
+}
+
 project(Object Manager Test) : acetest {
   exename = Object_Manager_Test
   Source_Files {
@@ -1926,6 +1933,13 @@ project(Thread Pool Reactor Resume Test) : acetest {
 
   Source_Files {
     Thread_Pool_Reactor_Resume_Test.cpp
+  }
+}
+
+project(XML Utils Test) : acetest, ace_xml_utils {
+  exename = XML_Utils_Test
+  Source_Files {
+    XML_Utils_Test.cpp
   }
 }
 

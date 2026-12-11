@@ -43,7 +43,7 @@ struct TAO_NL_2
  * Operates like a manipulator, increasing the indentation level.
  *
  * Increase the indentation level, if the "do_now" parameter is
- * true then the <indent> method is called on the stream.
+ * true then the @c indent() method is called on the stream.
  */
 struct TAO_INDENT
 {
@@ -56,7 +56,7 @@ struct TAO_INDENT
  * Operates like a manipulator, decreasing the indentation level.
  *
  * Decrease the indentation level, if the "do_now" parameter is
- * true then the <indent> method is called on the stream.
+ * true then the @c indent() method is called on the stream.
  */
 struct TAO_UNINDENT
 {
@@ -167,7 +167,7 @@ public:
   int print (const char *format, ...)
     ACE_GCC_FORMAT_ATTRIBUTE (printf, 2, 3);
 
-  /// Generate a #if !defined, #defined macro
+  /// Generate a \#if !defined, \#define macro
   int gen_ifdef_macro (std::string const& flat_name,
                        std::string const& suffix = {},
                        bool add_stream_type_suffix = true);
@@ -175,14 +175,16 @@ public:
   /// Generate an endif statement
   int gen_endif ();
 
-  // =overloaded operators
-  // Avoid duplication for the underlying type of std::size_t
+  /// @name Stream operators
+  /// @{
+
+  // Avoid duplication for the underlying type of size_t
   template <typename Dummy = TAO_OutStream &>
   typename std::enable_if<std::is_same<Dummy, TAO_OutStream &>::value &&
-                          !std::is_same<ACE_CDR::ULongLong, std::size_t>::value &&
-                          !std::is_same<ACE_CDR::ULong, std::size_t>::value,
+                          !std::is_same<ACE_CDR::ULongLong, size_t>::value &&
+                          !std::is_same<ACE_CDR::ULong, size_t>::value,
                           TAO_OutStream &>::type
-  operator << (std::size_t const num)
+  operator << (size_t const num)
   {
     this->flush_pending_whitespace ();
     std::fprintf (this->fp_,
@@ -203,12 +205,17 @@ public:
   TAO_OutStream &operator<< (const ACE_CDR::ULongLong num);
   TAO_OutStream &operator<< (const ACE_CDR::LongLong num);
 
-  // = MANIPULATORS
+  /// @}
+
+  /// @name Stream manipulators
+  /// @{
 
   TAO_OutStream &operator<< (const TAO_NL& nl);
   TAO_OutStream &operator<< (const TAO_NL_2& nl_twice);
   TAO_OutStream &operator<< (const TAO_INDENT& i);
   TAO_OutStream &operator<< (const TAO_UNINDENT& i);
+
+  /// @}
 
   // The following will be provided by specialized classes
 

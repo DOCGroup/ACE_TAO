@@ -55,8 +55,10 @@
  */
 
 #include "tao/Range_Checking_T.h"
+#include <memory>
 
 #include <algorithm>
+#include <utility>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -80,7 +82,7 @@ public:
     : maximum_(allocation_traits::default_maximum())
     , length_(0)
     , buffer_(allocation_traits::default_buffer_allocation())
-    , release_(buffer_ != 0)
+    , release_(buffer_ != nullptr)
   {
   }
 
@@ -109,10 +111,10 @@ public:
   generic_sequence(generic_sequence const & rhs)
     : maximum_(0)
     , length_(0)
-    , buffer_(0)
+    , buffer_(nullptr)
     , release_(false)
   {
-    if (rhs.maximum_ == 0 || rhs.buffer_ == 0)
+    if (rhs.maximum_ == 0 || rhs.buffer_ == nullptr)
     {
       maximum_ = rhs.maximum_;
       length_ = rhs.length_;
@@ -136,6 +138,40 @@ public:
     generic_sequence tmp(rhs);
     swap(tmp);
     return * this;
+  }
+
+  generic_sequence (generic_sequence &&rhs)
+    : maximum_ (allocation_traits::default_maximum ())
+    , length_ (0)
+    , buffer_ (nullptr)
+    , release_ (false)
+  {
+    if (rhs.release_)
+      {
+        maximum_ = rhs.maximum_;
+        length_ = rhs.length_;
+        buffer_ = rhs.buffer_;
+        release_ = true;
+        rhs.maximum_ = allocation_traits::default_maximum ();
+        rhs.length_ = 0;
+        rhs.buffer_ = nullptr;
+        rhs.release_ = false;
+      }
+    else
+      {
+        generic_sequence tmp (static_cast<generic_sequence const &> (rhs));
+        this->swap (tmp);
+      }
+  }
+
+  generic_sequence &operator= (generic_sequence &&rhs)
+  {
+    if (this != std::addressof (rhs))
+      {
+        generic_sequence tmp (std::move (rhs));
+        this->swap (tmp);
+      }
+    return *this;
   }
 
   /// Destructor.
@@ -170,7 +206,7 @@ public:
   {
     if (length <= maximum_)
     {
-      if (buffer_ == 0)
+      if (buffer_ == nullptr)
         {
           buffer_ = allocbuf(maximum_);
           release_ = true;
@@ -255,7 +291,7 @@ public:
    */
   value_type const * get_buffer() const
   {
-    if (buffer_ == 0)
+    if (buffer_ == nullptr)
     {
       buffer_ = allocbuf(maximum_);
       release_ = true;
@@ -295,9 +331,9 @@ public:
   {
     if (orphan && !release_)
     {
-      return 0;
+      return nullptr;
     }
-    if (buffer_ == 0)
+    if (buffer_ == nullptr)
     {
       buffer_ = allocbuf(maximum_);
       if (!orphan)

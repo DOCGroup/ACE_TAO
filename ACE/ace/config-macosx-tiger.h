@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 // This configuration file is designed to work with the MacOS X operating system.
 
 #ifndef ACE_CONFIG_MACOSX_TIGER_H
@@ -41,7 +40,6 @@
 #define ACE_HAS_WCHAR
 #define ACE_SIZEOF_WCHAR 4
 
-
 #define ACE_HAS_3_PARAM_WCSTOK
 #define ACE_LACKS_ITOW
 #define ACE_LACKS_WCSICMP
@@ -68,9 +66,6 @@
 
 #define ACE_LACKS_GETPGID
 #define ACE_LACKS_RWLOCK_T
-
-// Optimize ACE_Handle_Set for select().
-#define ACE_HAS_HANDLE_SET_OPTIMIZED_FOR_SELECT
 
 #define ACE_HAS_NONCONST_SELECT_TIMEVAL
 

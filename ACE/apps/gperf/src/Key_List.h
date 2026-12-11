@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 /**
  * Copyright (C) 1989 Free Software Foundation, Inc.
  * written by Douglas C. Schmidt (d.schmidt@vanderbilt.edu)
@@ -35,7 +33,7 @@
 /**
  * Describes a duplicate entry.
  *
- * This is used for generating code by the <Key_List>.
+ * This is used for generating code by @c Key_List.
  */
 class Duplicate_Entry
 {
@@ -89,7 +87,7 @@ public:
   int total_duplicates {};
 
 private:
-  // = Make hash table 10 times larger than # of keyword entries.
+  // Make hash table 10 times larger than # of keyword entries.
   enum
   {
     TABLE_MULTIPLE = 10
@@ -112,7 +110,6 @@ private:
   int output_binary_search_function();
   int output_linear_search_function ();
   int output_lookup_array ();
-  void output_strcasecmp ();
   int output_types ();
   void dump ();
   bool array_type (std::string& result);

@@ -1,6 +1,3 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file    SSL_SOCK_Acceptor.h
  *
@@ -8,7 +5,6 @@
  *  @author Chris Zimman
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #ifndef ACE_SSL_SOCK_ACCEPTOR_H
 #define ACE_SSL_SOCK_ACCEPTOR_H
@@ -49,10 +45,13 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_SSL_Export ACE_SSL_SOCK_Acceptor : public ACE_SSL_SOCK
 {
 public:
-  /// Default constructor.
+  ACE_SSL_SOCK_Acceptor (ACE_SSL_SOCK_Acceptor const &) = delete;
+  ACE_SSL_SOCK_Acceptor &operator= (ACE_SSL_SOCK_Acceptor const &) = delete;
+  ACE_SSL_SOCK_Acceptor (ACE_SSL_SOCK_Acceptor &&) = delete;
+  ACE_SSL_SOCK_Acceptor &operator= (ACE_SSL_SOCK_Acceptor &&) = delete;
+
   ACE_SSL_SOCK_Acceptor ();
 
-  /// Default destructor.
   ~ACE_SSL_SOCK_Acceptor ();
 
   /**
@@ -64,13 +63,20 @@ public:
    *                   was selected, call this object's
    *                   @c ACE_SOCK::get_local_addr(ACE_Addr&) method
    *                   upon return.
+   * @param reuse_addr If non-zero, enable @c SO_REUSEADDR.
+   * @param protocol_family The protocol family for the listening socket.
+   * @param backlog The maximum length of the queue of pending connections.
+   * @param protocol The protocol to use when creating the socket; 0 selects
+   *                 the default protocol.
+   * @param ipv6_only If non-zero, accept only IPv6 connections on an IPv6
+   *                  socket.
    */
-  ACE_SSL_SOCK_Acceptor (const ACE_Addr &local_sap,
-                         int reuse_addr = 0,
-                         int protocol_family = PF_UNSPEC,
-                         int backlog = ACE_DEFAULT_BACKLOG,
-                         int protocol = 0,
-                         int ipv6_only = 0);
+  explicit ACE_SSL_SOCK_Acceptor (const ACE_Addr &local_sap,
+                                  int reuse_addr = 0,
+                                  int protocol_family = PF_UNSPEC,
+                                  int backlog = ACE_DEFAULT_BACKLOG,
+                                  int protocol = 0,
+                                  int ipv6_only = 0);
 
   /**
    * Initiate a passive-mode QoS-enabled acceptor socket.
@@ -81,6 +87,16 @@ public:
    *                   was selected, call this object's
    *                   @c ACE_SOCK::get_local_addr(ACE_Addr&) method
    *                   upon return.
+   * @param protocolinfo Protocol information used when creating the socket.
+   * @param g Socket group used for QoS.
+   * @param flags Flags passed when creating the QoS-enabled socket.
+   * @param reuse_addr If non-zero, enable @c SO_REUSEADDR.
+   * @param protocol_family The protocol family for the listening socket.
+   * @param backlog The maximum length of the queue of pending connections.
+   * @param protocol The protocol to use when creating the socket; 0 selects
+   *                 the default protocol.
+   * @param ipv6_only If non-zero, accept only IPv6 connections on an IPv6
+   *                  socket.
    */
   ACE_SSL_SOCK_Acceptor (const ACE_Addr &local_sap,
                          ACE_Protocol_Info *protocolinfo,
@@ -101,6 +117,13 @@ public:
    *                   was selected, call this object's
    *                   @c ACE_SOCK::get_local_addr(ACE_Addr&) method
    *                   upon return.
+   * @param reuse_addr If non-zero, enable @c SO_REUSEADDR.
+   * @param protocol_family The protocol family for the listening socket.
+   * @param backlog The maximum length of the queue of pending connections.
+   * @param protocol The protocol to use when creating the socket; 0 selects
+   *                 the default protocol.
+   * @param ipv6_only If non-zero, accept only IPv6 connections on an IPv6
+   *                  socket.
    *
    * @return 0 if success; -1 for failure (errno contains error code).
    */
@@ -119,7 +142,7 @@ public:
    *
    * These are the canonical methods exposed by the Acceptor pattern.
    */
-  //@{
+  /// @{
   /**
    * Accept a new ACE_SSL_SOCK_Stream connection. On successful return,
    * the socket has been accepted and the SSL handshake has been completed.
@@ -132,6 +155,8 @@ public:
    *                    block forever, a timeout of {0, 0} means poll.
    * @param restart     1 means "restart if interrupted," that is,
    *                    if errno == EINTR.
+   * @param reset_new_handle If true, reset event associations on the accepted
+   *                         handle.
    *
    * @return 0 if success; -1 for failure (errno contains error code).
    */
@@ -146,6 +171,7 @@ public:
    * information in qos_params.
    * @param new_stream  The @c ACE_SSL_SOCK_Stream object that will receive
    *                    the new SSL socket.
+   * @param qos_params QoS parameters used for accepting the connection.
    * @param remote_addr Pointer to an @c ACE_INET_Addr object that will
    *                    receive the address of the peer that connected.
    * @param timeout     The maximum time to wait for the combined socket
@@ -153,6 +179,8 @@ public:
    *                    block forever, a timeout of {0, 0} means poll.
    * @param restart     1 means "restart if interrupted," that is,
    *                    if errno == EINTR.
+   * @param reset_new_handle If true, reset event associations on the accepted
+   *                         handle.
    *
    * @return 0 if success; -1 for failure (errno contains error code).
    */
@@ -162,13 +190,13 @@ public:
               ACE_Time_Value *timeout = nullptr,
               bool restart = true,
               bool reset_new_handle = false) const;
-  //@}
+  /// @}
 
   /// Meta-type info
-  //@{
+  /// @{
   using PEER_ADDR = ACE_INET_Addr;
   using PEER_STREAM = ACE_SSL_SOCK_Stream;
-  //@}
+  /// @}
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;

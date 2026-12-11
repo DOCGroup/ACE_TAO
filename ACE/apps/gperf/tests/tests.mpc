@@ -19,6 +19,7 @@ project(cinset): gperf_test {
   }
 
   Source_Files {
+    test_cinset.cpp
     c.cpp
   }
 }
@@ -43,6 +44,7 @@ project(adainset): gperf_test {
   }
 
   Source_Files {
+    test_adainset.cpp
     ada.cpp
   }
 }
@@ -67,7 +69,261 @@ project(cppinset): gperf_test {
   }
 
   Source_Files {
+    test_cppinset.cpp
     cpp.cpp
+  }
+}
+
+project(optinset): gperf_test {
+  exename = optout
+
+  verbatim(gnuace, bottom) {
+    all: runtests
+
+    runtests: optout$(EXEEXT)
+    "	@echo "Testing optout"
+    "	./optout -v < optimize.gperf > optout.out
+    "	diff -b optimize.exp optout.out"
+
+    endif # CROSS-COMPILE
+  }
+
+  GPERF_Files {
+    commandflags += -O
+    optimize.gperf
+  }
+
+  Source_Files {
+    test_optinset.cpp
+    optimize.cpp
+  }
+}
+
+project(opt_d_inset): gperf_test {
+  exename = opt_d_out
+
+  verbatim(gnuace, bottom) {
+    all: runtests
+
+    runtests: opt_d_out$(EXEEXT)
+    "	@echo "Testing optimized duplicate output""
+    "	./opt_d_out -v < optimize.gperf > opt_d.out"
+    "	diff -b optimize.exp opt_d.out"
+
+    endif # CROSS-COMPILE
+  }
+
+  GPERF_Files {
+    gendir = opt_d_gen
+    commandflags += -O -D
+    optimize.gperf
+  }
+
+  Source_Files {
+    test_opt_d_inset.cpp
+    opt_d_gen/optimize.cpp
+  }
+}
+
+project(switchinset): gperf_test {
+  exename = switchout
+
+  verbatim(gnuace, bottom) {
+    all: runtests
+
+    runtests: switchout$(EXEEXT)
+    "	@echo Testing switch output -S1"
+    "	./switchout -v < switch.in > switch.out"
+    "	diff -b switch.exp switch.out"
+
+    endif # CROSS-COMPILE
+  }
+
+  GPERF_Files {
+    commandflags += -S1
+    switch.gperf
+  }
+
+  Source_Files {
+    test_switchinset.cpp
+    switch.cpp
+  }
+}
+
+project(switch_ci_inset): gperf_test {
+  exename = switch_ci_out
+
+  verbatim(gnuace, bottom) {
+    all: runtests
+
+    runtests: switch_ci_out$(EXEEXT)
+    "	@echo Testing switch output -S1 -I"
+    "	./switch_ci_out -v < switch.in > switch_ci.out"
+    "	diff -b switch_ci.exp switch_ci.out"
+
+    endif # CROSS-COMPILE
+  }
+
+  GPERF_Files {
+    gendir = switch_ci_gen
+    commandflags += -S1 -I
+    switch.gperf
+  }
+
+  Source_Files {
+    test_switch_ci_inset.cpp
+    switch_ci_gen/switch.cpp
+  }
+}
+
+project(switch_comp_inset): gperf_test {
+  exename = switch_comp_out
+
+  verbatim(gnuace, bottom) {
+    all: runtests
+
+    runtests: switch_comp_out$(EXEEXT)
+    "	@echo Testing switch output -S1 -c"
+    "	./switch_comp_out -v < switch.in > switch_comp.out"
+    "	diff -b switch_comp.exp switch_comp.out"
+
+    endif # CROSS-COMPILE
+  }
+
+  GPERF_Files {
+    gendir = switch_comp_gen
+    commandflags += -S1 -c
+    switch.gperf
+  }
+  Source_Files {
+    test_switch_comp_inset.cpp
+    switch_comp_gen/switch.cpp
+  }
+}
+
+project(switch_ci_comp_inset): gperf_test {
+  exename = switch_ci_comp_out
+
+  verbatim(gnuace, bottom) {
+    all: runtests
+
+    runtests: switch_ci_comp_out$(EXEEXT)
+    "	@echo Testing switch output -S1 -I -c"
+    "	./switch_ci_comp_out -v < switch.in > switch_ci_comp.out"
+    "	diff -b switch_ci_comp.exp switch_ci_comp.out"
+
+    endif # CROSS-COMPILE
+  }
+
+  GPERF_Files {
+    gendir = switch_ci_comp_gen
+    commandflags += -S1 -I -c
+    switch.gperf
+  }
+  Source_Files {
+    test_switch_ci_comp_inset.cpp
+    switch_ci_comp_gen/switch.cpp
+  }
+}
+
+project(hash_prefix_inset): gperf_test {
+  exename = hash_prefix_out
+  verbatim(gnuace, bottom) {
+    all: runtests
+
+    runtests: hash_prefix_out$(EXEEXT)
+    "	@echo Testing hash prefix comparison -c"
+    "	./hash_prefix_out -v < switch.in > hash_prefix.out"
+    "	diff -b hash_prefix.exp hash_prefix.out"
+
+    endif # CROSS-COMPILE
+  }
+
+  GPERF_Files {
+    gendir = hash_prefix_gen
+    commandflags += -c
+    switch.gperf
+  }
+
+  Source_Files {
+    test_hash_prefix_inset.cpp
+    hash_prefix_gen/switch.cpp
+  }
+}
+
+project(hash_prefix_duplicate_inset): gperf_test {
+  exename = hash_prefix_duplicate_out
+  verbatim(gnuace, bottom) {
+    all: runtests
+
+    runtests: hash_prefix_duplicate_out$(EXEEXT)
+    "	@echo Testing duplicate hash prefix comparisons -I -c -D"
+    "	./hash_prefix_duplicate_out -v < duplicates.in > duplicates.out"
+    "	diff -b duplicates.exp duplicates.out"
+
+    endif # CROSS-COMPILE
+  }
+
+  GPERF_Files {
+    gendir = hash_prefix_duplicate_gen
+    commandflags += -I -c -D -k1
+    duplicates.gperf
+  }
+
+  Source_Files {
+    test_hash_prefix_duplicate_inset.cpp
+    hash_prefix_duplicate_gen/duplicates.cpp
+  }
+}
+
+project(allchars_duplicate_inset): gperf_test {
+  exename = allchars_duplicate_out
+
+  verbatim(gnuace, bottom) {
+    all: runtests
+
+    runtests: allchars_duplicate_out$(EXEEXT)
+    "	@echo Testing duplicate signatures with all key positions"
+    "	./allchars_duplicate_out -v < allchars_duplicates.in > allchars_duplicates.out"
+    "	diff -b allchars_duplicates.exp allchars_duplicates.out"
+
+    endif # CROSS-COMPILE
+  }
+
+  GPERF_Files {
+    gendir = allchars_duplicate_gen
+    commandflags += -D -k"*"
+    allchars_duplicates.gperf
+  }
+
+  Source_Files {
+    test_allchars_duplicate_inset.cpp
+    allchars_duplicate_gen/allchars_duplicates.cpp
+  }
+}
+
+project(switch_ci_comp_lentable_dup_inset): gperf_test {
+  exename = switch_ci_comp_lentable_dup_out
+  verbatim(gnuace, bottom) {
+    all: runtests
+
+    runtests: switch_ci_comp_lentable_dup_out$(EXEEXT)
+    "	@echo Testing duplicate switch comparisons -S1 -I -c -l -D"
+    "	./switch_ci_comp_lentable_dup_out -v < switch.in > switch_ci_comp_lentable_dup.out"
+    "	diff -b switch_ci_comp.exp switch_ci_comp_lentable_dup.out"
+
+    endif # CROSS-COMPILE
+  }
+
+  GPERF_Files {
+    gendir = switch_ci_comp_lentable_dup_gen
+    commandflags += -S1 -I -c -l -D
+    switch.gperf
+  }
+
+  Source_Files {
+    test_switch_ci_comp_lentable_dup_inset.cpp
+    switch_ci_comp_lentable_dup_gen/switch.cpp
   }
 }
 
@@ -91,6 +347,7 @@ project(preinset): gperf_test {
   }
 
   Source_Files {
+    test_preinset.cpp
     adadefs.cpp
   }
 }
@@ -115,6 +372,7 @@ project(m3inset): gperf_test {
   }
 
   Source_Files {
+    test_m3inset.cpp
     modula3.cpp
   }
 }
@@ -139,6 +397,7 @@ project(pinset): gperf_test {
   }
 
   Source_Files {
+    test_pinset.cpp
     pascal.cpp
   }
 }
@@ -163,6 +422,7 @@ project(iinset): gperf_test {
   }
 
   Source_Files {
+    test_iinset.cpp
     idl.cpp
   }
 }
@@ -189,6 +449,7 @@ project(iinset2): gperf_test {
   }
 
   Source_Files {
+    test_iinset2.cpp
     iout2_gen/idl.cpp
   }
 }
@@ -213,6 +474,7 @@ project(tinset): gperf_test {
   }
 
   Source_Files {
+    test_tinset.cpp
     corba.cpp
   }
 }
@@ -237,6 +499,7 @@ project(taoinset): gperf_test {
   }
 
   Source_Files {
+    test_taoinset.cpp
     tao.cpp
   }
 }

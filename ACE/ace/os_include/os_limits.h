@@ -1,15 +1,14 @@
-// -*- C++ -*-
-
-//=============================================================================
 /**
  *  @file    os_limits.h
  *
  *  implementation-defined constants
  *
+ *  @note PATH_MAX is used instead of _POSIX_PATH_MAX because POSIX defines
+ *  _POSIX_PATH_MAX as the minimum maximum value for PATH_MAX (256).
+ *
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */
-//=============================================================================
 
 #ifndef ACE_OS_INCLUDE_OS_LIMITS_H
 #define ACE_OS_INCLUDE_OS_LIMITS_H
@@ -65,9 +64,6 @@ extern "C"
 #  define HOST_NAME_MAX 256
 #endif /* !HOST_NAME_MAX */
 
-// Note that we are using PATH_MAX instead of _POSIX_PATH_MAX, since
-// _POSIX_PATH_MAX is the *minimum* maximum value for PATH_MAX and is
-// defined by POSIX as 256.
 #if !defined (PATH_MAX)
 #  if defined (_MAX_PATH)
 #    define PATH_MAX _MAX_PATH
@@ -106,10 +102,8 @@ extern "C"
 #endif /* PIPE_BUF */
 
 #if defined (ACE_HAS_POSIX_REALTIME_SIGNALS)
-  // = Giving unique ACE scoped names for some important
-  // RTSignal-Related constants. Because sometimes, different
-  // platforms use different names for these constants.
-
+  /// Gives ACE-scoped names to real-time signal constants that vary by
+  /// platform.
   // Number of realtime signals provided in the system.
   // _POSIX_RTSIG_MAX is the upper limit on the number of real time
   // signals supported in a posix-4 compliant system.

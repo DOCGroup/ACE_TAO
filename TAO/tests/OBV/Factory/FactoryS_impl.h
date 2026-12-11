@@ -1,11 +1,8 @@
-
-//=============================================================================
 /**
  *  @file   FactoryS_impl.h
  *
  *  @author Boris Kolpackov <bosk@ipmce.ru>
  */
-//=============================================================================
 
 
 #ifndef TAO_FACTORY_S_IMPL_H
@@ -27,13 +24,13 @@ public:
   /// ctor
   Test_impl (CORBA::ORB_ptr orb);
 
-  virtual OBV_FactoryTest::BaseValue * get_base_value ();
+  OBV_FactoryTest::BaseValue *get_base_value () override;
 
-  virtual OBV_FactoryTest::Value1 * get_value1 ();
+  OBV_FactoryTest::Value1 *get_value1 () override;
 
-  virtual OBV_FactoryTest::Value2 * get_value2 ();
+  OBV_FactoryTest::Value2 *get_value2 () override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   /// The ORB
