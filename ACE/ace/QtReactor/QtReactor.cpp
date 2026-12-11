@@ -617,7 +617,7 @@ ACE_QtReactor::QtWaitForMultipleEvents (int width,
                       temp_set.rd_mask_,
                       temp_set.wr_mask_,
                       temp_set.ex_mask_,
-                      (ACE_Time_Value *) &ACE_Time_Value::zero ) == -1)
+                      &ACE_Time_Value::zero ) == -1)
     return -1; // Bad file arguments...
 
   // Qt processing.
@@ -628,7 +628,7 @@ ACE_QtReactor::QtWaitForMultipleEvents (int width,
 #endif
 
   // Reset the width, in case it changed during the upcalls.
-  width = static_cast<int> (handler_rep_.max_handlep1 ());
+  width = this->wait_set_.select_width ();
 
   // Now actually read the result needed by the <Select_Reactor> using
   // <select>.
@@ -636,7 +636,7 @@ ACE_QtReactor::QtWaitForMultipleEvents (int width,
                         orig_wait_set.rd_mask_,
                         orig_wait_set.wr_mask_,
                         orig_wait_set.ex_mask_,
-                        (ACE_Time_Value *) &ACE_Time_Value::zero);
+                        &ACE_Time_Value::zero);
 }
 
 // mbrudka: who needs wait_for_multiple_events? It seems it's cargo load now!
@@ -651,12 +651,12 @@ ACE_QtReactor::wait_for_multiple_events (
   do
   {
     max_wait_time = this->timer_queue_->calculate_timeout (max_wait_time);
-    size_t width = this->handler_rep_.max_handlep1 ();
+    int width = this->wait_set_.select_width ();
     handle_set.rd_mask_ = this->wait_set_.rd_mask_;
     handle_set.wr_mask_ = this->wait_set_.wr_mask_;
     handle_set.ex_mask_ = this->wait_set_.ex_mask_;
 
-    nfound = QtWaitForMultipleEvents (static_cast<int> (width),
+    nfound = QtWaitForMultipleEvents (width,
                                       handle_set,
                                       max_wait_time);
   } while( nfound == -1 && this->handle_error () > 0 );
@@ -664,9 +664,9 @@ ACE_QtReactor::wait_for_multiple_events (
   if (nfound > 0)
   {
 #if !defined (ACE_WIN32)
-    handle_set.rd_mask_.sync (this->handler_rep_.max_handlep1 ());
-    handle_set.wr_mask_.sync (this->handler_rep_.max_handlep1 ());
-    handle_set.ex_mask_.sync (this->handler_rep_.max_handlep1 ());
+    handle_set.rd_mask_.sync (this->wait_set_.select_width ());
+    handle_set.wr_mask_.sync (this->wait_set_.select_width ());
+    handle_set.ex_mask_.sync (this->wait_set_.select_width ());
 #endif /* ACE_WIN32 */
   }
 
