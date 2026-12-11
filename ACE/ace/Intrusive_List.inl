@@ -6,7 +6,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 template<class T> ACE_INLINE bool
 ACE_Intrusive_List<T>::is_empty () const
 {
-  return this->head_ == 0;
+  return this->head_ == nullptr;
 }
 
 template<class T> ACE_INLINE T *
