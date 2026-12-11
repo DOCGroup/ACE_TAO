@@ -80,10 +80,10 @@ private:
   /// POA pointer.
   PortableServer::POA_var poa_;
 
-  typedef TAO_Intrusive_Ref_Count_Handle<Account_i> Account_i_var;
-  typedef ACE_Hash_Map_Manager<ACE_CString,
-                               Account_i_var,
-                               ACE_Null_Mutex> MAP_MANAGER_TYPE;
+  using Account_i_var = TAO_Intrusive_Ref_Count_Handle<Account_i>;
+  using MAP_MANAGER_TYPE = ACE_Hash_Map_Manager<ACE_CString,
+                                                Account_i_var,
+                                                ACE_Null_Mutex>;
 
   /**
    * Calls to <open> will create a new instance of <Account_i> and

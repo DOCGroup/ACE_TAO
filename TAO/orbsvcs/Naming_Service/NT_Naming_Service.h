@@ -31,7 +31,7 @@
 class TAO_NT_Naming_Service : public ACE_NT_Service
 {
 public:
-  typedef TAO_SYNCH_RECURSIVE_MUTEX MUTEX;
+  using MUTEX = TAO_SYNCH_RECURSIVE_MUTEX;
 
   TAO_NT_Naming_Service ();
   virtual ~TAO_NT_Naming_Service ();
@@ -89,7 +89,7 @@ private:
 };
 
 
-typedef ACE_Singleton<TAO_NT_Naming_Service, TAO_NT_Naming_Service::MUTEX> SERVICE;
+using SERVICE = ACE_Singleton<TAO_NT_Naming_Service, TAO_NT_Naming_Service::MUTEX>;
 
 #endif /* ACE_WIN32 && !ACE_LACKS_WIN32_SERVICES */
 #endif /* TAO_NT_NAMING_SERVER_H */

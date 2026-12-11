@@ -15,7 +15,7 @@ class DatabaseImpl
 {
 public:
   //typedef ACE_Malloc<ACE_MMAP_MEMORY_POOL, ACE_Null_Mutex> DATABASE_MALLOC;
-  typedef ACE_Malloc<ACE_LOCAL_MEMORY_POOL, ACE_Null_Mutex> DATABASE_MALLOC;
+  using DATABASE_MALLOC = ACE_Malloc<ACE_LOCAL_MEMORY_POOL, ACE_Null_Mutex>;
 
   class Simpler_Database_Malloc : public DATABASE_MALLOC
   {
@@ -24,7 +24,7 @@ public:
     ~Simpler_Database_Malloc ();
   };
 
-  typedef ACE_Singleton<Simpler_Database_Malloc, ACE_Null_Mutex> DATABASE;
+  using DATABASE = ACE_Singleton<Simpler_Database_Malloc, ACE_Null_Mutex>;
   //typedef ACE_Malloc_Iterator<ACE_MMAP_MEMORY_POOL, ACE_Null_Mutex> DATABASE_ITERATOR;
   typedef ACE_Malloc_Iterator<ACE_LOCAL_MEMORY_POOL, ACE_Null_Mutex> DATABASE_ITERATOR;
 

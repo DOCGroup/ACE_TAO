@@ -62,7 +62,7 @@ private:
   int parse_args ();
 
   /// A holder of the servant that does ref counting for him.
-  typedef TAO_Intrusive_Ref_Count_Handle<Servant> Servant_var;
+  using Servant_var = TAO_Intrusive_Ref_Count_Handle<Servant>;
   Servant_var servant_;
 
   /// The ORB manager - a helper class for accessing the POA and
@@ -150,7 +150,7 @@ private:
   ACE_CString ior_;
 
   /// Server object
-  typedef TAO_Intrusive_Ref_Count_Handle<ServerInterface> ServerInterface_var;
+  using ServerInterface_var = TAO_Intrusive_Ref_Count_Handle<ServerInterface>;
   ServerInterface_var server_;
 
   /// Flag to use the naming service

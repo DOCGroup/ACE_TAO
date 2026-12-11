@@ -122,6 +122,6 @@ protected:
   int active_job_count_;
 };
 
-typedef ACE_Singleton<Activity, ACE_Null_Mutex> ACTIVITY;
+using ACTIVITY = ACE_Singleton<Activity, ACE_Null_Mutex>;
 
 #endif /* ACTIVITY_H */

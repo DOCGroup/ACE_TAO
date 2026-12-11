@@ -11,15 +11,15 @@
 
 struct EDF_Scheduler_Traits
 {
-  typedef RTScheduling::Current::IdType Guid_t;
+  using Guid_t = RTScheduling::Current::IdType;
 
-  typedef TimeBase::TimeT Time_t;
+  using Time_t = TimeBase::TimeT;
 
   struct _QoSDescriptor_t
   {
-    typedef long Importance_t;
+    using Importance_t = long;
 
-    typedef TimeBase::TimeT Time_t;
+    using Time_t = TimeBase::TimeT;
 
     Importance_t importance_;
     Time_t deadline_;
@@ -27,9 +27,9 @@ struct EDF_Scheduler_Traits
     int task_id_;
   };
 
-  typedef _QoSDescriptor_t QoSDescriptor_t;
+  using QoSDescriptor_t = _QoSDescriptor_t;
 
-  typedef Kokyu::EDF_Comparator<QoSDescriptor_t> QoSComparator_t;
+  using QoSComparator_t = Kokyu::EDF_Comparator<QoSDescriptor_t>;
 
   class _Guid_Hash
   {
@@ -40,7 +40,7 @@ struct EDF_Scheduler_Traits
                               id.length ());
       }
   };
-  typedef _Guid_Hash Guid_Hash;
+  using Guid_Hash = _Guid_Hash;
 };
 
 class Kokyu_DSRT_Schedulers_Export EDF_Sched_Param_Policy:

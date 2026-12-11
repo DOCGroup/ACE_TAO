@@ -117,7 +117,7 @@ public:
     ACE_Mutex m_assets_mutex;
 
 private:
-    typedef set<CCS::AssetType> AssetSet;
+    using AssetSet = set<CCS::AssetType>;
     AssetSet m_assets;
 
     // POA for thermometers and thermostats
@@ -184,9 +184,8 @@ public:
 private:
     Controller_impl *                   m_ctrl;
 
-    typedef list<Thermometer_impl *>    EvictorQueue;
-    typedef map<CCS::AssetType, EvictorQueue::iterator>
-                                        ActiveObjectMap;
+    using EvictorQueue = list<Thermometer_impl *>;
+    using ActiveObjectMap = map<CCS::AssetType, EvictorQueue::iterator>;
 
     static const unsigned int           MAX_EQ_SIZE;// = 100;
     EvictorQueue                        m_eq;

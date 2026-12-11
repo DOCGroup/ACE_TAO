@@ -57,7 +57,7 @@ namespace ACE
       {
         INET_TRACE ("ACE_HTTP_Session::connect_i");
 
-        typedef ACE_Connector<connection_type, ACE_SOCK_CONNECTOR> connector_type;
+        using connector_type = ACE_Connector<connection_type, ACE_SOCK_CONNECTOR>;
 
         connector_type connector;
 

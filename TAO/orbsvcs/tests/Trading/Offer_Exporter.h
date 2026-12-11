@@ -54,7 +54,7 @@ private:
   void export_to (CosTrading::Register_ptr reg);
   // Export the offers to the give Register interface.
 
-  typedef ACE_Unbounded_Queue<TAO_Dynamic_Property*> DP_Queue;
+  using DP_Queue = ACE_Unbounded_Queue<TAO_Dynamic_Property*>;
 
   CORBA::Boolean verbose_;
   // True if the user wants verbose output.

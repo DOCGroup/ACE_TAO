@@ -38,8 +38,8 @@ class ACEXML_DefaultHandler;
 class XML_Backing_Store : public Locator_Repository
 {
 public:
-  typedef std::pair<ACE_CString, ACE_CString> NameValue;
-  typedef std::vector<NameValue> NameValues;
+  using NameValue = std::pair<ACE_CString, ACE_CString>;
+  using NameValues = std::vector<NameValue>;
   XML_Backing_Store (const Options& opts,
                      CORBA::ORB_ptr orb,
                      bool suppress_erase = false);

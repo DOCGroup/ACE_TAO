@@ -67,7 +67,7 @@
 #endif
 
 size_t MULTIPLY_FACTOR = 10;
-typedef double (*Profiler)(size_t);
+using Profiler = double (*) (size_t);
 static bool do_exec_after_fork = false;
 
 /// do nothing thread function

@@ -79,9 +79,9 @@ namespace ACE
 
         if (this->is_proxy_connection ())
           {
-            typedef ACE::IOS::StreamHandler<ACE_SOCK_STREAM, ACE_SYNCH_USE> proxy_connection_type;
-            typedef ACE_Connector<proxy_connection_type, ACE_SOCK_CONNECTOR> proxy_connector_type;
-            typedef ACE::IOS::Sock_IOStreamBase<ACE_SYNCH_USE> proxy_stream_type;
+            using proxy_connection_type = ACE::IOS::StreamHandler<ACE_SOCK_STREAM, ACE_SYNCH_USE>;
+            using proxy_connector_type = ACE_Connector<proxy_connection_type, ACE_SOCK_CONNECTOR>;
+            using proxy_stream_type = ACE::IOS::Sock_IOStreamBase<ACE_SYNCH_USE>;
 
             proxy_connection_type proxy_connection(sync_opt);
             proxy_connector_type proxy_connector;
@@ -162,7 +162,7 @@ namespace ACE
                 ::SSL_set_SSL_CTX (ssl_ptr, this->context_->ssl_context ().context ());
               }
 #endif
-            typedef ACE_Connector<connection_type, ACE_SSL_SOCK_Connector> connector_type;
+            using connector_type = ACE_Connector<connection_type, ACE_SSL_SOCK_Connector>;
 
             connector_type connector;
 

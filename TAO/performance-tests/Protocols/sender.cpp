@@ -204,7 +204,7 @@ private:
   CORBA::ULong missed_start_deadlines_;
   CORBA::ULong missed_end_deadlines_;
 
-  typedef ACE_Array_Base<CORBA::ULong> Missed_Invocations;
+  using Missed_Invocations = ACE_Array_Base<CORBA::ULong>;
   Missed_Invocations missed_start_invocations_;
   Missed_Invocations missed_end_invocations_;
 

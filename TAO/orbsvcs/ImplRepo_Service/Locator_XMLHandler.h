@@ -28,8 +28,8 @@ class XML_Backing_Store;
 class Locator_XMLHandler : public ACEXML_DefaultHandler
 {
 public:
-  typedef std::pair<ACE_CString, ACE_CString> NameValue;
-  typedef std::vector<NameValue> NameValues;
+  using NameValue = std::pair<ACE_CString, ACE_CString>;
+  using NameValues = std::vector<NameValue>;
   // XML ELEMENT names
   static const ACE_TCHAR* ROOT_TAG;
   static const ACE_TCHAR* SERVER_INFO_TAG;
@@ -59,8 +59,8 @@ public:
     bool operator!=(const EnvVar&) const; // To allow Vector explicit instantiation
   };
 
-  typedef std::vector<EnvVar> EnvList;
-  typedef std::vector<ACE_CString> PeerList;
+  using EnvList = std::vector<EnvVar>;
+  using PeerList = std::vector<ACE_CString>;
 
   /// constructor
   /// @param repo the repo to update based on XML

@@ -140,11 +140,8 @@ namespace ACE
               static void deregister_factory (Factory* url_factory);
 
             private:
-              typedef ACE_Map_Manager<ACE_CString,
-                                      Factory*,
-                                      ACE_SYNCH::MUTEX> TURLFactoryMap;
-              typedef ACE_Singleton<TURLFactoryMap,
-                                    ACE_SYNCH::NULL_MUTEX> TURLFactorySingleton;
+              using TURLFactoryMap = ACE_Map_Manager<ACE_CString, Factory*, ACE_SYNCH::MUTEX>;
+              using TURLFactorySingleton = ACE_Singleton<TURLFactoryMap, ACE_SYNCH::NULL_MUTEX>;
               static TURLFactoryMap* factories_;
           };
 
@@ -230,11 +227,8 @@ namespace ACE
               static bool authenticate (AuthenticationBase& authentication);
 
             private:
-              typedef ACE_Refcounted_Auto_Ptr<AuthenticatorBase,
-                                              ACE_SYNCH::NULL_MUTEX> authenticator_ptr;
-              typedef ACE_Map_Manager<ACE_CString,
-                                      authenticator_ptr,
-                                      ACE_SYNCH::RECURSIVE_MUTEX>  authenticator_map;
+              using authenticator_ptr = ACE_Refcounted_Auto_Ptr<AuthenticatorBase, ACE_SYNCH::NULL_MUTEX>;
+              using authenticator_map = ACE_Map_Manager<ACE_CString, authenticator_ptr, ACE_SYNCH::RECURSIVE_MUTEX>;
 
               static authenticator_map authenticators_;
           };

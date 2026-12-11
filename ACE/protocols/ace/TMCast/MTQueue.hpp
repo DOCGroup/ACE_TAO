@@ -158,13 +158,10 @@ namespace ACE_TMCast
     MutexType& mutex_;
     QueueType queue_;
 
-    typedef
-    ACE_Unbounded_Set<ConditionalType*>
-    ConditionalSet_;
+    using ConditionalSet_ = ACE_Unbounded_Set<ConditionalType*>;
 
-    typedef
-    ACE_Unbounded_Set_Const_Iterator<ConditionalType*>
-    ConditionalSetConstIterator_;
+    using ConditionalSetConstIterator_ =
+      ACE_Unbounded_Set_Const_Iterator<ConditionalType*>;
 
     ConditionalSet_ cond_set_;
 

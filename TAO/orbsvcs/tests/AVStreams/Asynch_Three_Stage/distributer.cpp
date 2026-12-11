@@ -2,7 +2,7 @@
 #include "ace/Get_Opt.h"
 #include "orbsvcs/AV/Protocol_Factory.h"
 
-typedef ACE_Unmanaged_Singleton<Distributer, ACE_Null_Mutex> DISTRIBUTER;
+using DISTRIBUTER = ACE_Unmanaged_Singleton<Distributer, ACE_Null_Mutex>;
 
 int
 Distributer_Sender_StreamEndPoint::get_callback (const char *,

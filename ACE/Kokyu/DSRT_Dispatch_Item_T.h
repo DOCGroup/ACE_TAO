@@ -27,11 +27,9 @@ namespace Kokyu
   template <class DSRT_Scheduler_Traits>
   class DSRT_Dispatch_Item
   {
-    typedef typename
-    DSRT_Scheduler_Traits::Guid_t Guid_t;
+    using Guid_t = typename DSRT_Scheduler_Traits::Guid_t;
 
-    typedef typename
-    DSRT_Scheduler_Traits::QoSDescriptor_t DSRT_QoSDescriptor;
+    using DSRT_QoSDescriptor = typename DSRT_Scheduler_Traits::QoSDescriptor_t;
 
   protected:
     ACE_hthread_t thr_handle_;

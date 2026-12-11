@@ -62,9 +62,7 @@ namespace ACE_RMCast
 
   struct Profile;
 
-  typedef
-  ACE_Strong_Bound_Ptr<Profile, Mutex>
-  Profile_ptr;
+  using Profile_ptr = ACE_Strong_Bound_Ptr<Profile, Mutex>;
 
   struct Profile
   {
@@ -235,15 +233,11 @@ namespace ACE_RMCast
   //
   class Message;
 
-  typedef
-  ACE_Strong_Bound_Ptr<Message, Mutex>
-  Message_ptr;
+  using Message_ptr = ACE_Strong_Bound_Ptr<Message, Mutex>;
 
   class Message
   {
-    typedef
-    ACE_Hash_Map_Manager<u16, Profile_ptr, ACE_Null_Mutex>
-    Profiles;
+    using Profiles = ACE_Hash_Map_Manager<u16, Profile_ptr, ACE_Null_Mutex>;
 
   public:
     Message ()
@@ -313,9 +307,7 @@ namespace ACE_RMCast
       return e->int_id_.get ();
     }
 
-    typedef
-    Profiles::const_iterator
-    ProfileIterator;
+    using ProfileIterator = Profiles::const_iterator;
 
     ProfileIterator
     begin () const
@@ -368,9 +360,7 @@ namespace ACE_RMCast
   //
   struct From;
 
-  typedef
-  ACE_Strong_Bound_Ptr<From, Mutex>
-  From_ptr;
+  using From_ptr = ACE_Strong_Bound_Ptr<From, Mutex>;
 
   struct From : Profile
   {
@@ -453,9 +443,7 @@ namespace ACE_RMCast
   //
   struct To;
 
-  typedef
-  ACE_Strong_Bound_Ptr<To, Mutex>
-  To_ptr;
+  using To_ptr = ACE_Strong_Bound_Ptr<To, Mutex>;
 
   struct To : Profile
   {
@@ -538,9 +526,7 @@ namespace ACE_RMCast
   //
   struct Data;
 
-  typedef
-  ACE_Strong_Bound_Ptr<Data, Mutex>
-  Data_ptr;
+  using Data_ptr = ACE_Strong_Bound_Ptr<Data, Mutex>;
 
   struct Data : Profile
   {
@@ -672,9 +658,7 @@ namespace ACE_RMCast
   //
   struct SN;
 
-  typedef
-  ACE_Strong_Bound_Ptr<SN, Mutex>
-  SN_ptr;
+  using SN_ptr = ACE_Strong_Bound_Ptr<SN, Mutex>;
 
   struct SN : Profile
   {
@@ -743,9 +727,7 @@ namespace ACE_RMCast
   //
   class NAK;
 
-  typedef
-  ACE_Strong_Bound_Ptr<NAK, Mutex>
-  NAK_ptr;
+  using NAK_ptr = ACE_Strong_Bound_Ptr<NAK, Mutex>;
 
   class NAK : public Profile
   {
@@ -939,9 +921,7 @@ namespace ACE_RMCast
   //
   struct NRTM;
 
-  typedef
-  ACE_Strong_Bound_Ptr<NRTM, Mutex>
-  NRTM_ptr;
+  using NRTM_ptr = ACE_Strong_Bound_Ptr<NRTM, Mutex>;
 
   struct NRTM : Profile
   {
@@ -1096,13 +1076,11 @@ namespace ACE_RMCast
     }
 
   private:
-    typedef
-    ACE_Hash_Map_Manager_Ex<Address,
-                            u64,
-                            AddressHasher,
-                            ACE_Equal_To<Address>,
-                            ACE_Null_Mutex>
-    Map;
+    using Map = ACE_Hash_Map_Manager_Ex<Address,
+                                        u64,
+                                        AddressHasher,
+                                        ACE_Equal_To<Address>,
+                                        ACE_Null_Mutex>;
 
     Map map_;
   };
@@ -1113,9 +1091,7 @@ namespace ACE_RMCast
   //
   struct NoData;
 
-  typedef
-  ACE_Strong_Bound_Ptr<NoData, Mutex>
-  NoData_ptr;
+  using NoData_ptr = ACE_Strong_Bound_Ptr<NoData, Mutex>;
 
   struct NoData : Profile
   {
@@ -1170,9 +1146,7 @@ namespace ACE_RMCast
   //
   struct Part;
 
-  typedef
-  ACE_Strong_Bound_Ptr<Part, Mutex>
-  Part_ptr;
+  using Part_ptr = ACE_Strong_Bound_Ptr<Part, Mutex>;
 
   struct Part : Profile
   {

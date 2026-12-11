@@ -17,13 +17,10 @@ namespace ACE_TMCast
     ~Message () {}
   };
 
-  typedef
-  ACE_Strong_Bound_Ptr<Message, ACE_SYNCH_MUTEX>
-  MessagePtr;
+  using MessagePtr = ACE_Strong_Bound_Ptr<Message, ACE_SYNCH_MUTEX>;
 
-  typedef
-  MTQueue<MessagePtr, ACE_Thread_Mutex, ACE_Condition<ACE_Thread_Mutex> >
-  MessageQueue;
+  using MessageQueue =
+    MTQueue<MessagePtr, ACE_Thread_Mutex, ACE_Condition<ACE_Thread_Mutex>>;
 
   struct MessageQueueAutoLock
   {

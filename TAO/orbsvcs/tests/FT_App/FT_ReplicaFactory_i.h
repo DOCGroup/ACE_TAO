@@ -43,8 +43,8 @@ class  FT_ReplicaFactory_i
 //FT_TEST::ReplicaFactory
   : public virtual POA_PortableGroup::GenericFactory
 {
-  typedef ACE_Vector<FT_TestReplica_i *> ReplicaVec;
-  typedef ACE_Vector<ACE_CString> StringVec;
+  using ReplicaVec = ACE_Vector<FT_TestReplica_i *>;
+  using StringVec = ACE_Vector<ACE_CString>;
 
   //////////////////////
   // non-CORBA interface

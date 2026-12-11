@@ -4,7 +4,7 @@
 #include "ace/OS_NS_math.h"
 #include "ace/OS_NS_stdlib.h"
 
-typedef ACE_Array_Base<CORBA::ULong> ULong_Array;
+using ULong_Array = ACE_Array_Base<CORBA::ULong>;
 
 int
 get_priority_bands (const char *test_type,

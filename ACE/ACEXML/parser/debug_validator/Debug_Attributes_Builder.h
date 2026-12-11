@@ -89,26 +89,26 @@ private:
   ACEXML_STRING_QUEUE att_value_queue_;
 };
 
-typedef ACE_Hash_Map_Entry<ACEXML_String,
-                           ACEXML_Debug_Attribute_Builder> ACEXML_ATT_MAP_ENTRY;
+using ACEXML_ATT_MAP_ENTRY = ACE_Hash_Map_Entry<ACEXML_String,
+                                                 ACEXML_Debug_Attribute_Builder>;
 
-typedef ACE_Hash_Map_Manager_Ex <ACEXML_String,
-                                 ACEXML_Debug_Attribute_Builder,
-                                 ACE_Hash<ACEXML_String>,
-                                 ACE_Equal_To<ACEXML_String>,
-                                 ACE_Null_Mutex> ACEXML_ATT_MAP;
+using ACEXML_ATT_MAP = ACE_Hash_Map_Manager_Ex<ACEXML_String,
+                                               ACEXML_Debug_Attribute_Builder,
+                                               ACE_Hash<ACEXML_String>,
+                                               ACE_Equal_To<ACEXML_String>,
+                                               ACE_Null_Mutex>;
 
-typedef ACE_Hash_Map_Iterator_Ex<ACEXML_String,
-                                 ACEXML_Debug_Attribute_Builder,
-                                 ACE_Hash<ACEXML_String>,
-                                 ACE_Equal_To<ACEXML_String>,
-                                 ACE_Null_Mutex> ACEXML_ATT_MAP_ITER;
+using ACEXML_ATT_MAP_ITER = ACE_Hash_Map_Iterator_Ex<ACEXML_String,
+                                                     ACEXML_Debug_Attribute_Builder,
+                                                     ACE_Hash<ACEXML_String>,
+                                                     ACE_Equal_To<ACEXML_String>,
+                                                     ACE_Null_Mutex>;
 
-typedef ACE_Hash_Map_Reverse_Iterator_Ex<ACEXML_String,
-                                         ACEXML_Debug_Attribute_Builder,
-                                         ACE_Hash<ACEXML_String>,
-                                         ACE_Equal_To<ACEXML_String>,
-                                         ACE_Null_Mutex> ACEXML_ATT_MAP_REVERSE_ITER;
+using ACEXML_ATT_MAP_REVERSE_ITER = ACE_Hash_Map_Reverse_Iterator_Ex<ACEXML_String,
+                                                                     ACEXML_Debug_Attribute_Builder,
+                                                                     ACE_Hash<ACEXML_String>,
+                                                                     ACE_Equal_To<ACEXML_String>,
+                                                                     ACE_Null_Mutex>;
 
 /**
  * @class ACEXML_Debug_Attributes_Builder Debug_Attributes_Builder.h "parser/debug_validator/Debug_Attributes_Builder.h"

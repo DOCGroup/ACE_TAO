@@ -90,7 +90,7 @@ public:
 private:
   CORBA::ORB_var orb_;
   PortableServer::POA_var poa_;
-  typedef ACE_Array_Base<CORBA::Boolean> Invocations;
+  using Invocations = ACE_Array_Base<CORBA::Boolean>;
   Invocations invocations_received_;
   ACE_hrtime_t time_of_last_call_;
   ACE_hrtime_t test_start_;

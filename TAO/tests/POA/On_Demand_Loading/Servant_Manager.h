@@ -40,9 +40,8 @@ class ServantManager_i
 public:
   /// This typedef is used to typecast the void* obtained when finding
   /// a symbol in the DLL.
-   typedef PortableServer::Servant
-           (*SERVANT_FACTORY) (CORBA::ORB_ptr orb,
-                               PortableServer::POA_ptr poa);
+   using SERVANT_FACTORY = PortableServer::Servant (*) (CORBA::ORB_ptr orb,
+                                                       PortableServer::POA_ptr poa);
 
   /// Initialization.
   ServantManager_i (CORBA::ORB_ptr orb);
@@ -95,12 +94,11 @@ public:
   /// pointer.
   ACE_TString create_symbol_;
 
-  typedef ACE_Hash_Map_Manager_Ex<PortableServer::ObjectId,
-                                  ACE_DLL *,
-                                  TAO_ObjectId_Hash,
-                                  ACE_Equal_To<PortableServer::ObjectId>,
-                                  ACE_Null_Mutex>
-          SERVANT_MAP;
+  using SERVANT_MAP = ACE_Hash_Map_Manager_Ex<PortableServer::ObjectId,
+                                              ACE_DLL *,
+                                              TAO_ObjectId_Hash,
+                                              ACE_Equal_To<PortableServer::ObjectId>,
+                                              ACE_Null_Mutex>;
 
   /**
    * This is the hash map object. The hash map is used to provide

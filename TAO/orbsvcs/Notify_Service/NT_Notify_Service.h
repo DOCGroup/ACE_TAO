@@ -32,7 +32,7 @@
 class TAO_NT_Notify_Service : public ACE_NT_Service
 {
 public:
-  typedef TAO_SYNCH_RECURSIVE_MUTEX MUTEX;
+  using MUTEX = TAO_SYNCH_RECURSIVE_MUTEX;
 
   TAO_NT_Notify_Service ();
   virtual ~TAO_NT_Notify_Service ();
@@ -73,7 +73,8 @@ private:
   friend class ACE_Singleton<TAO_NT_Notify_Service, MUTEX>;
 };
 
-typedef ACE_Singleton<TAO_NT_Notify_Service, TAO_NT_Notify_Service::MUTEX> SERVICE;
+using SERVICE = ACE_Singleton<TAO_NT_Notify_Service,
+                              TAO_NT_Notify_Service::MUTEX>;
 
 #endif /* ACE_WIN32 && !ACE_LACKS_WIN32_SERVICES */
 #endif /* TAO_NT_NOTIFY_SERVER_H */

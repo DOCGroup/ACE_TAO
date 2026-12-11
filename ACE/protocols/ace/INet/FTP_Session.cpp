@@ -111,7 +111,7 @@ namespace ACE
       {
         INET_TRACE ("ACE_FTP_Session::connect");
 
-        typedef ACE_Connector<connection_type, ACE_SOCK_CONNECTOR> connector_type;
+        using connector_type = ACE_Connector<connection_type, ACE_SOCK_CONNECTOR>;
 
         this->close ();
 
@@ -176,7 +176,7 @@ namespace ACE
           }
         else
           {
-            typedef ACE_Connector<connection_type, ACE_SOCK_CONNECTOR> connector_type;
+            using connector_type = ACE_Connector<connection_type, ACE_SOCK_CONNECTOR>;
 
             connector_type connector;
             if (connector.connect (connection,
