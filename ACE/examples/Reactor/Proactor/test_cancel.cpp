@@ -62,7 +62,7 @@ Receiver::Receiver ()
 Receiver::~Receiver ()
 {
   ACE_DEBUG ((LM_DEBUG,
-              "Receiver: Closing down Remote connection:%d\n",
+              "Receiver: Closing down Remote connection:%H\n",
               this->handle_));
 
   ACE_OS::closesocket (this->handle_);
@@ -109,7 +109,7 @@ Receiver::handle_read_stream (const ACE_Asynch_Read_Stream::Result &result)
 
   ACE_DEBUG ((LM_DEBUG, "********************\n"));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_to_read", result.bytes_to_read ()));
-  ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "handle", result.handle ()));
+  ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "handle", result.handle ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_transfered", result.bytes_transferred ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "act", (uintptr_t) result.act ()));
   ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "success", result.success ()));

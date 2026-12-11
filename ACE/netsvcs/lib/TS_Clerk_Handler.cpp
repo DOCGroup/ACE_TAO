@@ -118,7 +118,7 @@ ACE_TS_Clerk_Handler::open (void *)
                        -1);
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("TS Clerk Daemon connected to port %d on handle %d\n"),
+              ACE_TEXT ("TS Clerk Daemon connected to port %d on handle %H\n"),
               server_addr.get_port_number (),
               this->peer ().get_handle ()));
 
@@ -139,7 +139,7 @@ ACE_TS_Clerk_Handler::handle_close (ACE_HANDLE,
   ACE_TRACE ("ACE_TS_Clerk_Handler::handle_close");
   ACE_UNUSED_ARG (mask);
 
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) shutting down on handle %d\n"),
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) shutting down on handle %H\n"),
               this->get_handle ()));
 
   return this->reinitiate_connection ();
@@ -553,7 +553,7 @@ ACE_TS_Clerk_Processor::initiate_connection (ACE_TS_Clerk_Handler *handler,
   else
     {
       handler->state (ACE_TS_Clerk_Handler::ESTABLISHED);
-      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) connected to %s on %d\n"),
+      ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) connected to %s on %H\n"),
                   buf, handler->get_handle ()));
     }
   return 0;

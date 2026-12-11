@@ -202,7 +202,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                       -1);
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) opening %s on handle %d.\n"),
+              ACE_TEXT ("(%P|%t) opening %s on handle %H.\n"),
               this->filename_,
               this->file_lock_.get_handle ()));
 
@@ -282,7 +282,7 @@ Counting_Service::read ()
   ACE_READ_GUARD_RETURN (ACE_File_Lock, ace_mon, OPTIONS::instance ()->file_lock (), -1);
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) reading on handle %d.\n"),
+              ACE_TEXT ("(%P|%t) reading on handle %H.\n"),
               OPTIONS::instance ()->file_lock ().get_handle ()));
 
   int count;
@@ -318,7 +318,7 @@ Counting_Service::inc ()
                           OPTIONS::instance ()->file_lock (), -1);
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) incrementing on handle %d.\n"),
+              ACE_TEXT ("(%P|%t) incrementing on handle %H.\n"),
               OPTIONS::instance ()->file_lock ().get_handle ()));
 
   int count;
@@ -358,7 +358,7 @@ Counting_Service::handle_input (ACE_HANDLE)
   ACE_Time_Value* timeout = nullptr;
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) reading from peer on %d\n"),
+              ACE_TEXT ("(%P|%t) reading from peer on %H\n"),
               this->peer ().get_handle ()));
   size_t len;
   // Read the PDU length first.
@@ -376,7 +376,7 @@ Counting_Service::handle_input (ACE_HANDLE)
     {
       buf[len] = '\0';
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) %d bytes of input on %d is %*s\n"),
+                  ACE_TEXT ("(%P|%t) %d bytes of input on %H is %*s\n"),
                   bytes,
                   this->peer ().get_handle (),
                   bytes,

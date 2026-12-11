@@ -132,7 +132,7 @@ Request_Handler::handle_input (ACE_HANDLE fd)
       ++this->nr_msgs_rcvd_;
 
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t) svr input; fd: 0x%x; input: %s\n",
+                  "(%t) svr input; fd: %H; input: %s\n",
                   fd,
                   buffer));
       if (ACE_OS::strcmp (buffer, ACE_TEXT ("shutdown")) == 0)
@@ -141,7 +141,7 @@ Request_Handler::handle_input (ACE_HANDLE fd)
     }
   else
     ACE_DEBUG ((LM_DEBUG,
-                "(%t) Request_Handler: 0x%x peer closed (0x%x)\n",
+                "(%t) Request_Handler: 0x%x peer closed (%H)\n",
                 this, fd));
   return -1;
 }
@@ -150,7 +150,7 @@ int
 Request_Handler::handle_close (ACE_HANDLE fd, ACE_Reactor_Mask)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "(%t) svr close; fd: 0x%x, rcvd %d msgs\n",
+              "(%t) svr close; fd: %H, rcvd %d msgs\n",
               fd,
               this->nr_msgs_rcvd_));
   if (this->nr_msgs_rcvd_ != cli_req_no)
@@ -214,7 +214,7 @@ cli_worker (void *arg)
       for (size_t j = 0; j < cli_req_no; j++)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      "(%t) conn_worker handle 0x%x, req %d\n",
+                      "(%t) conn_worker handle %H, req %d\n",
                       stream.get_handle (),
                       j+1));
           if (stream.send_n (arg,
@@ -268,7 +268,7 @@ worker (void *)
   const ACE_TCHAR *sbuf = ACE_TEXT ("\011shutdown");
 
   ACE_DEBUG ((LM_DEBUG,
-              "shutdown stream handle = %x\n",
+              "shutdown stream handle = %H\n",
               stream.get_handle ()));
 
   if (stream.send_n (sbuf, (ACE_OS::strlen (sbuf) + 1) * sizeof (ACE_TCHAR)) == -1)

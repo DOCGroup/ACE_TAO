@@ -700,7 +700,7 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::close ()
       if (handler == nullptr)
         {
           ACELIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("%t: Connector::close h %d, no handler\n"),
+                      ACE_TEXT ("%t: Connector::close h %H, no handler\n"),
                       *handle));
           // Remove handle from the set of non-blocking handles.
           this->non_blocking_handles ().remove (*handle);
@@ -713,7 +713,7 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::close ()
       if (nbch == 0)
         {
           ACELIB_ERROR ((LM_ERROR,
-                      ACE_TEXT ("%t: Connector::close h %d handler %@ ")
+                      ACE_TEXT ("%t: Connector::close h %H handler %@ ")
                       ACE_TEXT ("not a legit handler\n"),
                       *handle,
                       handler));

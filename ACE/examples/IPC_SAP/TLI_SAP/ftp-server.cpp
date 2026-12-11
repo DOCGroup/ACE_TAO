@@ -21,7 +21,7 @@ read_file (void *fd)
   // as a long on all current ACE platforms.
   stream.set_handle ((int) (long) fd);
 
-  ACE_DEBUG((LM_DEBUG, "start (tid = %t, fd = %d)\n",
+  ACE_DEBUG((LM_DEBUG, "start (tid = %t, fd = %H)\n",
              stream.get_handle ()));
 
   while ((n = stream.recv (buf, sizeof buf, &flags)) > 0)
@@ -29,7 +29,7 @@ read_file (void *fd)
 
   ACE_UNUSED_ARG (n);
 
-  ACE_DEBUG ((LM_DEBUG,"finish (tid = %t, fd = %d)\n",
+  ACE_DEBUG ((LM_DEBUG,"finish (tid = %t, fd = %H)\n",
               stream.get_handle ()));
 
   if (stream.close () == -1)

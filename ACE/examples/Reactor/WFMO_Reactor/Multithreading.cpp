@@ -128,9 +128,9 @@ Task_Handler::Task_Handler (size_t number_of_handles,
     if (ACE_Reactor::instance ()->register_handler (this,
                                                     this->events_[i].handle ()) == -1)
       ACE_ERROR ((LM_ERROR,
-                  "%p\t cannot register handle %d with Reactor\n",
+                  "%p\t cannot register handle %H with Reactor\n",
                   "Task_Handler::Task_Handler",
-                  i));
+                  this->events_[i].handle ()));
 
   // Make us an active object.
   if (this->activate (THR_NEW_LWP,
@@ -153,7 +153,7 @@ Task_Handler::handle_signal (int, siginfo_t *siginfo, ucontext_t *)
   // This will force Reactor to update its internal handle tables
 
   ACE_DEBUG ((LM_DEBUG,
-              "(%t) calls handle_signal for handle %d\n",
+              "(%t) calls handle_signal for handle %H\n",
               siginfo->si_handle_));
 
   if (ACE_Reactor::instance ()->remove_handler (siginfo->si_handle_,
@@ -178,7 +178,7 @@ int
 Task_Handler::handle_close (ACE_HANDLE handle,
                             ACE_Reactor_Mask)
 {
-  ACE_DEBUG ((LM_DEBUG, "(%t) handle_close() called: handle value = %d\n",
+  ACE_DEBUG ((LM_DEBUG, "(%t) handle_close() called: handle value = %H\n",
               handle));
   return 0;
 }

@@ -88,7 +88,7 @@ int
 Svc_Handler::close (u_long)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "%t close connection on handle %d.\n",
+              "%t close connection on handle %H.\n",
               this->get_handle ()));
   return 0;
 }
@@ -110,7 +110,7 @@ Concurrency_Strategy<SVC_HANDLER>::
   if (++count % 4 == 0)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "%t connection on handle %d has artificially failed.\n",
+                  "%t connection on handle %H has artificially failed.\n",
                   svc_handler->get_handle ()));
       return -1;
     }
@@ -219,7 +219,7 @@ Connect_Thread::svc ()
                                            ACE_Event_Handler::READ_MASK);
 
           ACE_DEBUG ((LM_DEBUG,
-                      "%t connection for %s completed on handle %d.\n",
+                      "%t connection for %s completed on handle %H.\n",
                       hosts[i],
                       svc_handler->get_handle ()));
           // We are connected successfully. Close the connection.

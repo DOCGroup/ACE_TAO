@@ -61,7 +61,7 @@ Time_Handler::handle_close (ACE_HANDLE handle,
                             ACE_Reactor_Mask close_mask)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("[%x] handle = %d, close_mask = %d, timer id = %d\n"),
+              ACE_TEXT ("[%x] handle = %H, close_mask = %d, timer id = %d\n"),
               this,
               handle,
               close_mask,

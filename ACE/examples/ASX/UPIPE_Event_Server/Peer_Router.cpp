@@ -120,7 +120,7 @@ Peer_Handler<ROUTER, KEY>::open (void *a)
 
   if (this->router_task_->info (&p, sizeof buf) != -1)
     ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%t) creating handler for %s, fd = %d, this = %@\n"),
+                ACE_TEXT ("(%t) creating handler for %s, fd = %H, this = %@\n"),
                 buf, this->get_handle (), a));
   else
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("info")), -1);
@@ -139,7 +139,7 @@ Peer_Handler<ROUTER, KEY>::open (void *a)
 template <class ROUTER, class KEY> int
 Peer_Handler<ROUTER, KEY>::handle_input (ACE_HANDLE h)
 {
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) input arrived on sd %d\n"), h));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) input arrived on sd %H\n"), h));
 //  ACE_Reactor::instance ()->remove_handler(h,
 //                                          ACE_Event_Handler::ALL_EVENTS_MASK
 //                                          |ACE_Event_Handler::DONT_CALL);
@@ -191,7 +191,7 @@ Peer_Router<PH, PK>::send_peers (ACE_Message_Block *mb)
        map_iter.advance ())
     {
       if (options.debug ())
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) sending to peer via sd %d\n"),
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) sending to peer via sd %H\n"),
                     ss->ext_id_));
 
       iterations++;
@@ -258,7 +258,7 @@ Peer_Router<PH, PK>::init (int argc, ACE_TCHAR *argv[])
 
       if (pa.get_local_addr (addr) != -1)
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%t) initializing %s, file = %s, fd = %d, this = %@\n"),
+                    ACE_TEXT ("(%t) initializing %s, file = %s, fd = %H, this = %@\n"),
                     this->name (), addr.get_path_name (), pa.get_handle (), this));
       else
         ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),

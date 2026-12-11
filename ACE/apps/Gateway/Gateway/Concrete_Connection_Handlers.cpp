@@ -82,7 +82,7 @@ Consumer_Handler::nonblk_put (ACE_Message_Block *event)
       // things up.
 
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t) queueing activated on handle %d to routing id %d\n",
+                  "(%t) queueing activated on handle %H to routing id %d\n",
                   this->get_handle (),
                   this->connection_id ()));
 
@@ -146,7 +146,7 @@ Consumer_Handler::handle_output (ACE_HANDLE)
   ACE_Message_Block *event = 0;
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT("(%t) Receiver signalled 'resume transmission' %d\n"),
+              ACE_TEXT("(%t) Receiver signalled 'resume transmission' %H\n"),
               this->get_handle ()));
 
   // WIN32 Notes: When the receiver blocked, we started adding to the
@@ -223,7 +223,7 @@ Consumer_Handler::handle_output (ACE_HANDLE)
               ACE_TEXT ("%D Sent all messages from consumers message Q\n")));
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) queueing deactivated on handle %d to routing id %d\n"),
+              ACE_TEXT ("(%t) queueing deactivated on handle %H to routing id %d\n"),
               this->get_handle (),
               this->connection_id ()));
 #else /* !defined (ACE_WIN32) */
@@ -264,7 +264,7 @@ Consumer_Handler::handle_output (ACE_HANDLE)
           if (this->msg_queue ()->is_empty ())
             {
               ACE_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("(%t) queueing deactivated on handle %d to routing id %d\n"),
+                          ACE_TEXT ("(%t) queueing deactivated on handle %H to routing id %d\n"),
                           this->get_handle (),
                           this->connection_id ()));
 
@@ -643,7 +643,7 @@ Thr_Consumer_Handler::svc ()
   for (in_thread_ = 1;;)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t) Thr_Consumer_Handler's handle = %d\n",
+                  "(%t) Thr_Consumer_Handler's handle = %H\n",
                   this->peer ().get_handle ()));
 
       // Since this method runs in its own thread it is OK to block on
@@ -660,7 +660,7 @@ Thr_Consumer_Handler::svc ()
       ACE_ASSERT (errno == ESHUTDOWN);
 
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t) shutting down threaded Consumer_Handler %d on handle %d\n",
+                  "(%t) shutting down threaded Consumer_Handler %d on handle %H\n",
                   this->connection_id (),
                   this->get_handle ()));
 
@@ -753,7 +753,7 @@ Thr_Supplier_Handler::svc ()
   for (in_thread_ = 1;;)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t) Thr_Supplier_Handler's handle = %d\n",
+                  "(%t) Thr_Supplier_Handler's handle = %H\n",
                  this->peer ().get_handle ()));
 
       // Since this method runs in its own thread and processes events
@@ -765,7 +765,7 @@ Thr_Supplier_Handler::svc ()
         continue;
 
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t) shutting down threaded Supplier_Handler %d on handle %d\n",
+                  "(%t) shutting down threaded Supplier_Handler %d on handle %H\n",
                   this->connection_id (),
                   this->get_handle ()));
 

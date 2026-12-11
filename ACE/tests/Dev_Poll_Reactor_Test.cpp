@@ -123,7 +123,7 @@ Client::handle_output (ACE_HANDLE)
             {
               ACE_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("(%t) Client::handle_output; server ")
-                          ACE_TEXT ("closed handle %d\n"),
+                          ACE_TEXT ("closed handle %H\n"),
                           this->peer ().get_handle ()));
               return -1;
             }
@@ -174,7 +174,7 @@ Client::handle_close (ACE_HANDLE handle,
 {
   ACE_DEBUG ((LM_INFO,
               ACE_TEXT ("(%t) Client Svc_Handler closed ")
-              ACE_TEXT ("handle <%d> with reactor mask <0x%x>.\n"),
+              ACE_TEXT ("handle <%H> with reactor mask <0x%x>.\n"),
               handle,
               mask));
 
@@ -261,7 +261,7 @@ Server::handle_timeout (const ACE_Time_Value &,
 //     return -1;
 
 //   ACE_DEBUG ((LM_INFO,
-//               "SERVER HANDLE = %d\n",
+//               "SERVER HANDLE = %H\n",
 //               this->get_handle ()));
 
 
@@ -292,7 +292,7 @@ Server::handle_close (ACE_HANDLE handle,
     {
       ACE_DEBUG ((LM_INFO,
                   ACE_TEXT ("(%t) Server Svc_Handler closing ")
-                  ACE_TEXT ("handle <%d,%d> with reactor mask <0x%x>.\n"),
+                  ACE_TEXT ("handle <%H,%H> with reactor mask <0x%x>.\n"),
                   handle,
                   this->get_handle (),
                   mask));
@@ -327,7 +327,7 @@ public:
 
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("(%t) Accepted connection.  ")
-                ACE_TEXT ("Stream handle: <%d>\n"),
+                ACE_TEXT ("Stream handle: <%H>\n"),
                 handler->get_handle ()));
 
 //     if (handler->handle_input (handler->get_handle ()) == -1
