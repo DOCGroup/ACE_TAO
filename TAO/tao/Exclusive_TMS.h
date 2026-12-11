@@ -39,8 +39,9 @@ class TAO_Reply_Dispatcher;
  * or its timeout, calls idle_after_reply(). With asynchronous replies
  * these paths race, so the transport is returned only once both have
  * completed, in whichever order that happens. Without a bound
- * dispatcher, for example a oneway or a request whose dispatcher has
- * been unbound, each call returns the transport. This class isn't
+ * dispatcher, for example a oneway, an AMI request with a nil reply
+ * handler or a request whose dispatcher has been unbound, each call
+ * returns the transport. This class isn't
  * thread safe, TAO_Exclusive_TMS serializes the calls.
  */
 class TAO_Exclusive_TMS_Idle_State
@@ -164,9 +165,15 @@ private:
   /// Return the transport to the cache.
   void make_idle ();
 
-  /// Protect idle_state_, the send and reply paths run in different
-  /// threads for asynchronous requests.
-  TAO_SYNCH_MUTEX idle_lock_;
+  /// Take the dispatcher bound for @a request_id, an empty pointer
+  /// when another path already took it. @a caller is used for logging.
+  ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> claim_dispatcher (
+    CORBA::ULong request_id,
+    char const *caller);
+
+  /// Protect request_id_, rd_ and idle_state_, the send, reply and
+  /// timeout paths run in different threads for asynchronous requests.
+  TAO_SYNCH_MUTEX lock_;
 
   /// Make sure the transport is returned to the cache only once per
   /// request.
