@@ -98,23 +98,35 @@ namespace TAO
               throw ::CORBA::INTERNAL (TAO::VMCID, CORBA::COMPLETED_NO);
             }
 
-          // Now that we have bound the reply dispatcher to the map, just
-          // loose ownership of the reply dispatcher.
-          this->safe_rd_.release ();
-
-          // Do not unbind during destruction. We need the entry to be
-          // there in the map since the reply dispatcher depends on
-          // that. This is also a trigger to loose the ownership of the
-          // reply dispatcher.
-          dispatch_guard.status (TAO_Bind_Dispatcher_Guard::NO_UNBIND);
-
           // Send it as a oneway request. It will make all the required
           // paraphernalia within the ORB to fire, like buffering if
           // send blocks etc.
-          s = this->send_message (cdr,
-                                  TAO_Message_Semantics (TAO_Message_Semantics::TAO_ONEWAY_REQUEST,
-                                                         TAO_Message_Semantics::TAO_ASYNCH_CALLBACK),
-                                  max_wait_time);
+          try
+            {
+              s = this->send_message (cdr,
+                                      TAO_Message_Semantics (TAO_Message_Semantics::TAO_ONEWAY_REQUEST,
+                                                             TAO_Message_Semantics::TAO_ASYNCH_CALLBACK),
+                                      max_wait_time);
+            }
+          catch (...)
+            {
+              this->unbind_after_failed_send (dispatch_guard);
+              throw;
+            }
+
+          if (s == TAO_INVOKE_SUCCESS)
+            {
+              // Do not unbind during destruction. We need the entry to
+              // be there in the map since the reply dispatcher depends
+              // on that. Its reply, timeout or close callback releases
+              // the reference we hand over with the binding.
+              dispatch_guard.status (TAO_Bind_Dispatcher_Guard::NO_UNBIND);
+              this->safe_rd_.release ();
+            }
+          else
+            {
+              this->unbind_after_failed_send (dispatch_guard);
+            }
         } // CDR_Byte_Order_Guard
 
         ace_mon.release();
@@ -177,6 +189,19 @@ namespace TAO
 #endif /* TAO_HAS_INTERCEPTORS */
 
     return s;
+  }
+
+  void
+  Asynch_Remote_Invocation::unbind_after_failed_send (
+    TAO_Bind_Dispatcher_Guard &guard)
+  {
+    // No reply will arrive for a request that wasn't sent. When the
+    // binding is gone, a callback already took it together with our
+    // reference, so we don't own that anymore.
+    if (guard.unbind_dispatcher () != 0)
+      {
+        this->safe_rd_.release ();
+      }
   }
 }
 

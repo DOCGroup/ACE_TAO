@@ -192,15 +192,8 @@ CORBA::Request::send_oneway ()
 void
 CORBA::Request::send_deferred ()
 {
-  {
-    ACE_GUARD (TAO_SYNCH_MUTEX,
-               ace_mon,
-               this->lock_);
+  this->reset_deferred_response ();
 
-    this->response_received_ = false;
-    this->deferred_exception_.reset ();
-    this->deferred_no_memory_ = false;
-  }
   CORBA::Boolean const argument_flag = this->args_->count () ? true : false;
 
   TAO::NamedValue_Argument _tao_retval (this->result_);
@@ -475,6 +468,18 @@ CORBA::Request::handle_response (TAO_InputCDR &incoming,
                      reply_status));
       this->deferred_exception (CORBA::UNKNOWN (0, CORBA::COMPLETED_MAYBE));
     }
+}
+
+void
+CORBA::Request::reset_deferred_response ()
+{
+  ACE_GUARD (TAO_SYNCH_MUTEX,
+             ace_mon,
+             this->lock_);
+
+  this->response_received_ = false;
+  this->deferred_exception_.reset ();
+  this->deferred_no_memory_ = false;
 }
 
 void

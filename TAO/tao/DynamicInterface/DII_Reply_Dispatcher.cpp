@@ -69,11 +69,26 @@ TAO_DII_Deferred_Reply_Dispatcher::idle_after_reply ()
 }
 
 void
+TAO_DII_Deferred_Reply_Dispatcher::abandon ()
+{
+  if (this->try_dispatch_reply ())
+    {
+      this->cancel_timer (true);
+    }
+}
+
+void
 TAO_DII_Deferred_Reply_Dispatcher::complete_locally (
   CORBA::SystemException const &ex)
 {
+  // Each binding holds a reference that its single callback releases,
+  // also when the reply was already dispatched or the dispatcher has
+  // been abandoned.
   if (!this->try_dispatch_reply ())
-    return;
+    {
+      this->intrusive_remove_ref (this);
+      return;
+    }
 
   this->cancel_timer (true);
 
@@ -89,9 +104,13 @@ TAO_DII_Deferred_Reply_Dispatcher::dispatch_reply (
     TAO_Pluggable_Reply_Params &params)
 {
   // Only the callback that wins the dispatch may touch the timer, a
-  // concurrent timeout releases it itself.
+  // concurrent timeout releases it itself. A losing callback still
+  // releases the reference of its binding.
   if (!this->try_dispatch_reply ())
-    return 0;
+    {
+      this->intrusive_remove_ref (this);
+      return 0;
+    }
 
   this->cancel_timer (true);
 
@@ -181,7 +200,17 @@ void
 TAO_DII_Deferred_Reply_Dispatcher::reply_timed_out ()
 {
   if (!this->try_dispatch_reply ())
-    return;
+    {
+      // The reactor already dropped its reference on the fired timer,
+      // release ours and the reference of the binding.
+      TAO_Asynch_Timeout_Handler * const handler = this->take_timer (true);
+      if (handler != nullptr)
+        {
+          handler->remove_reference ();
+        }
+      this->intrusive_remove_ref (this);
+      return;
+    }
 
   // The reactor already dropped its reference on the fired timer, we
   // only have to release ours.
@@ -285,6 +314,15 @@ int
 TAO_DII_Asynch_Reply_Dispatcher::dispatch_reply (
     TAO_Pluggable_Reply_Params &params)
 {
+  // With Asynch requests the invocation handler can't call
+  // idle_after_reply () since it does not handle the reply. So we have
+  // to do that here in case f.i. the Exclusive TMS left the transport
+  // busy after the send.
+  if (this->transport_ != nullptr)
+    {
+      this->transport_->tms ()->idle_after_reply ();
+    }
+
   this->reply_status_ = params.reply_status ();
   this->locate_reply_status_ = params.locate_reply_status ();
 

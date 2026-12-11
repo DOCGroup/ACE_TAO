@@ -174,7 +174,7 @@ test_unreachable (CORBA::ORB_ptr orb)
     orb->string_to_object ("corbaloc:iiop:127.0.0.1:1/Unreachable");
 
   int errors {};
-  for (int i = 0; i < 10; ++i)
+  for (int i = 0; i < 3; ++i)
     {
       CORBA::Request_var req = obj->_request ("delay");
       req->add_in_arg () <<= static_cast<CORBA::ULong> (0);

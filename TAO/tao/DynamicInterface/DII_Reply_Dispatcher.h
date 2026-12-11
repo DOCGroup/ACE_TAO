@@ -61,8 +61,13 @@ public:
                        ACE_Time_Value const &max_wait_time) override;
 
   /// Complete the request with @a ex when it is still pending, used
-  /// when the invocation can't wait for the reply anymore.
+  /// when the invocation can't wait for the reply anymore. Releases
+  /// the reference of the binding.
   void complete_locally (CORBA::SystemException const &ex);
+
+  /// The invocation retries the request with another dispatcher, a
+  /// later callback of this one mustn't complete the request anymore.
+  void abandon ();
 
 protected:
   /// Destructor.

@@ -176,23 +176,8 @@ namespace TAO
       TAO::Exception_Data const* ex,
       unsigned long ex_count)
   {
-    // New reply dispatcher on the heap, because we will go out of
-    // scope and hand over the reply dispatcher to the ORB.
-    // Manage it in a reference counting Auto_Functor based autopointer
-    // to prevent memory leaks. The invoke may encounter errors
-    // before being able to handover the dispatcher to the invocation
-    // using and managing it.
-    TAO_DII_Deferred_Reply_Dispatcher *new_rd = nullptr;
-    ACE_NEW_THROW_EX (new_rd,
-        TAO_DII_Deferred_Reply_Dispatcher (this->request_,
-                                           this->orb_core_),
-                      CORBA::NO_MEMORY ());
-
-    // rd_ owns the initial reference. Each remote attempt hands its
-    // own reference to the invocation in invoke_twoway(), so a failure
-    // before that, f.i. an unreachable endpoint, can't leak one.
-    this->rd_.reset (new_rd);
-
+    // Each remote attempt creates its own reply dispatcher in
+    // invoke_twoway().
     Invocation_Adapter::invoke (ex, ex_count);
   }
 
@@ -252,8 +237,30 @@ namespace TAO
         deadline = ACE_High_Res_Timer::gettimeofday_hr () + *max_wait_time;
       }
 
+    // A previous attempt failed and is retried. Its dispatcher can
+    // still be bound, f.i. when an interceptor forwarded the request
+    // after sending it, or already completed the request, f.i. when
+    // the failed send closed the connection. Make sure it doesn't
+    // complete the retried request.
+    if (this->rd_.get () != nullptr)
+      {
+        this->rd_->abandon ();
+        this->request_->reset_deferred_response ();
+      }
+
+    // New reply dispatcher on the heap, because we will go out of
+    // scope and hand over the reply dispatcher to the ORB. rd_ owns
+    // the initial reference.
+    TAO_DII_Deferred_Reply_Dispatcher *new_rd = nullptr;
+    ACE_NEW_THROW_EX (new_rd,
+        TAO_DII_Deferred_Reply_Dispatcher (this->request_,
+                                           this->orb_core_),
+                      CORBA::NO_MEMORY ());
+    this->rd_.reset (new_rd);
+
     // The invocation takes ownership of this reference, it releases it
-    // on failure or hands it over to the dispatch of the reply.
+    // on failure or hands it over to the binding of the reply
+    // dispatcher.
     TAO_Asynch_Reply_Dispatcher_Base::intrusive_add_ref (this->rd_.get ());
 
     TAO::DII_Deferred_Invocation synch (

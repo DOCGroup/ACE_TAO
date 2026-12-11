@@ -45,6 +45,11 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
+namespace TAO
+{
+  class DII_Deferred_Invocation_Adapter;
+}
+
 namespace CORBA
 {
   class NVList;
@@ -147,7 +152,9 @@ namespace CORBA
     CORBA::Boolean poll_response ();
     //@}
 
-    /// Callback method for deferred synchronous requests.
+    /// Callback method for deferred synchronous requests. A
+    /// LOCATION_FORWARD reply isn't followed, it completes the request
+    /// with CORBA::TRANSIENT.
     void handle_response (TAO_InputCDR &incoming, GIOP::ReplyStatusType reply_status);
 
     /// Complete a deferred synchronous request with a locally detected
@@ -201,6 +208,7 @@ namespace CORBA
 
   private:
     friend class ::TAO_Dynamic_Adapter_Impl;
+    friend class TAO::DII_Deferred_Invocation_Adapter;
 
     // The following are not allowed except when called from the
     // friend class.
@@ -229,6 +237,10 @@ namespace CORBA
     /// Decode a GIOP::USER_EXCEPTION reply body into the matching
     /// exception for a deferred request.
     void deferred_user_exception (TAO_InputCDR &incoming);
+
+    /// Forget the outcome of a deferred request, f.i. when a failed
+    /// attempt is retried.
+    void reset_deferred_response ();
 
   private:
     /// Target object.
