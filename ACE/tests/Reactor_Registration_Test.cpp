@@ -171,6 +171,20 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Reactor_Registration_Test"));
 
+#if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  if (ACE::max_handles () > ACE_Handle_Set::MAXSIZE)
+    {
+      // A larger handler repository cannot extend the native bitmap.
+      ACE_Select_Reactor reactor (ACE_Handle_Set::MAXSIZE + 1);
+      class Handler : public ACE_Event_Handler {} handler;
+      ACE_TEST_ASSERT (reactor.initialized ());
+      ACE_TEST_ASSERT (reactor.register_handler (ACE_Handle_Set::MAXSIZE, &handler,
+                                                 ACE_Event_Handler::NULL_MASK) == -1);
+      ACE_TEST_ASSERT (errno == EINVAL);
+      ACE_TEST_ASSERT (reactor.schedule_wakeup (ACE_Handle_Set::MAXSIZE, ACE_Event_Handler::NULL_MASK) == -1);
+    }
+#endif
+
   iteration = 1;
   ACE_Select_Reactor select_reactor;
   test (select_reactor, "ACE_Select_Reactor");
