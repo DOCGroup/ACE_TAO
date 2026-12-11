@@ -95,9 +95,6 @@
 
 #define ACE_HAS_CONSISTENT_SIGNAL_PROTOTYPES
 
-// Optimize ACE_Handle_Set for select().
-#define ACE_HAS_HANDLE_SET_OPTIMIZED_FOR_SELECT
-
 #define ACE_HAS_IP_MULTICAST
 
 #define ACE_HAS_BIG_FD_SET

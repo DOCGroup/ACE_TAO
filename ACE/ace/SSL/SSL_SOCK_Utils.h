@@ -19,15 +19,17 @@ namespace ACE_SSL_SOCK_Utils
 {
   inline bool valid_handle (ACE_HANDLE const handle)
   {
-#if !defined (ACE_WIN32)
+#if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
     if (handle < 0)
       {
         errno = EINVAL;
         return false;
       }
 #else
+    // Array-based handle sets (Windows, MQX) accept any socket value;
+    // MQX RTCS handles are addresses and can be negative as an int.
     ACE_UNUSED_ARG (handle);
-#endif /* !ACE_WIN32 */
+#endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
     return true;
   }
 

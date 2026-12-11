@@ -4,8 +4,29 @@ USER VISIBLE CHANGES BETWEEN ACE-8.0.8 and ACE-8.0.9
 . Added the checked `ACE_Handle_Set::set_bit_checked()`,
   `clr_bit_checked()`, and `is_set_checked()` operations. Also added
   `ACE_Handle_Set::select_width()` to centralize the platform-specific width
-  passed to `select()`. The handle-set capacity follows the native
-  `FD_SETSIZE`, independently of the default select reactor size.
+  passed to `select()`. It returns the highest handle + 1 on bitmap builds,
+  the number of entries on MQX, and 0 on Windows, where Winsock ignores it. Use
+  it only as a `select()` or `sync()` width. The handle-set capacity
+  follows the native `FD_SETSIZE`, independently of the default select
+  reactor size.
+
+. `ACE_Handle_Set::sync()` now takes an `int` select width instead of an
+  `ACE_HANDLE`, and clears the bitmap words above the one that holds
+  handle `width - 1`, so a set never contains a handle it does not count.
+  Pass `select_width()` to keep the highest handle; the older
+  `sync (max_set ())` idiom drops it when it is the first handle of a word.
+  `sync (0)` does not empty the set: it rescans the full bitmap and keeps
+  its bits. On fd_array builds (Windows, MQX) `sync()` ignores the width.
+
+. The select-based reactors now reject handles at or above `FD_SETSIZE`
+  (`ACE_Handle_Set::MAXSIZE`) on builds where the handle set is a bitmap.
+  `register_handler()` fails with `EINVAL` for such a handle, and
+  `schedule_wakeup()`, `mask_ops()` and the other mask operations return -1,
+  even when the reactor was opened with a larger size. Before, the handle
+  was accepted and overflowed the `fd_set`.
+
+. `ACE_HAS_HANDLE_SET_OPTIMIZED_FOR_SELECT` is obsolete and has been removed
+  from the ACE config files; `ACE_Handle_Set` no longer uses it.
 
 USER VISIBLE CHANGES BETWEEN ACE-8.0.7 and ACE-8.0.8
 ====================================================
