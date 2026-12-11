@@ -115,6 +115,7 @@
 /Env_Value_Test
 /FIFO_Test
 /FlReactor_Test
+/FlReactor_Wakeup_Test
 /Framework_Component_Test
 /Future_Set_Test
 /Future_Stress_Test
@@ -200,6 +201,7 @@
 /Reactor_Disp_Order_Test_Dev_Poll
 /Reactor_Exceptions_Test
 /Reactor_Fairness_Test
+/Reactor_Handler_Range_Test
 /Reactor_Notification_Queue_Test
 /Reactor_Notify_Test
 /Reactor_Performance_Test

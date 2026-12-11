@@ -305,7 +305,6 @@ public:
                                            std::equal_to<key_type>,
                                            ACE_Null_Mutex>;
 
-  using max_handlep1_type = map_type::size_type;
 #else
   /**
    * The UNIX version implements this via a dynamically allocated
@@ -313,7 +312,6 @@ public:
    * the @c ACE_HANDLE value.
    */
   using map_type = ACE_Array_Base<value_type>;
-  using max_handlep1_type = ACE_HANDLE;
 #endif  /* ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */
 
   using size_type = map_type::size_type;
@@ -370,9 +368,6 @@ public:
   /// Returns the current table size.
   size_type size () const;
 
-  /// Maximum ACE_HANDLE value, plus 1.
-  max_handlep1_type max_handlep1 () const;
-
   /// Dump the state of an object.
   void dump () const;
 
@@ -397,9 +392,9 @@ private:
   ACE_Select_Reactor_Impl &select_reactor_;
 
 #ifndef ACE_SELECT_REACTOR_BASE_USES_HASH_MAP
-  /// The highest currently active handle, plus 1 (ranges between 0 and
-  /// @c max_size_.
-  max_handlep1_type max_handlep1_;
+  /// The highest currently registered handle, plus 1 (ranges between 0
+  /// and @c max_size_).
+  ACE_HANDLE max_handlep1_;
 #endif  /* !ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */
 
   /// Underlying table of event handlers.

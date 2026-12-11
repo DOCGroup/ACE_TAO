@@ -83,7 +83,7 @@ ACE_XtReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
 void
 ACE_XtReactor::TimerCallbackProc (XtPointer closure, XtIntervalId * /* id */)
 {
-  ACE_XtReactor *self = static_cast<ACE_XtReactor *> (closure);
+  ACE_XtReactor *self = (ACE_XtReactor *) closure;
   self->timeout_ = 0;
 
   // Deal with any timer events
@@ -101,8 +101,11 @@ ACE_XtReactor::InputCallbackProc (XtPointer closure,
                                   int *source,
                                   XtInputId *)
 {
-  ACE_XtReactor *self = static_cast<ACE_XtReactor *> (closure);
-  ACE_HANDLE const handle = reinterpret_cast<ACE_HANDLE> (*source);
+  ACE_XtReactor *self = (ACE_XtReactor *) closure;
+  ACE_HANDLE handle = (ACE_HANDLE) *source;
+
+  // my copy isn't const.
+  ACE_Time_Value zero = ACE_Time_Value::zero;
 
   ACE_Select_Reactor_Handle_Set wait_set;
 
@@ -116,10 +119,10 @@ ACE_XtReactor::InputCallbackProc (XtPointer closure,
   if (self->wait_set_.ex_mask_.is_set (handle))
     wait_set.ex_mask_.set_bit (handle);
 
-  int result = ACE_OS::select (wait_set.select_width (),
+  int result = ACE_OS::select (*source + 1,
                                wait_set.rd_mask_,
                                wait_set.wr_mask_,
-                               wait_set.ex_mask_, &ACE_Time_Value::zero);
+                               wait_set.ex_mask_, &zero);
 
   ACE_Select_Reactor_Handle_Set dispatch_set;
 
@@ -152,7 +155,7 @@ ACE_XtReactor::XtWaitForMultipleEvents (int width,
                       temp_set.rd_mask_,
                       temp_set.wr_mask_,
                       temp_set.ex_mask_,
-                      &ACE_Time_Value::zero) == -1)
+                      (ACE_Time_Value *) &ACE_Time_Value::zero) == -1)
     return -1; // Bad file arguments...
 
   // Instead of waiting using <select>, just use the Xt mechanism to
@@ -161,8 +164,12 @@ ACE_XtReactor::XtWaitForMultipleEvents (int width,
   // Wait for something to happen.
   ::XtAppProcessEvent (this->context_, XtIMAll);
 
-  // Reset the width, in case it changed during the upcalls.
-  width = this->wait_set_.select_width ();
+  // The upcalls may have registered or removed handles. Poll the current
+  // interest set, so a removed (possibly closed) handle is not passed to
+  // select() and a newly registered one is not missed, and return the
+  // readiness bits of that poll to the caller.
+  wait_set = this->wait_set_;
+  width = wait_set.select_width ();
 
   // Now actually read the result needed by the <Select_Reactor> using
   // <select>.
@@ -170,7 +177,7 @@ ACE_XtReactor::XtWaitForMultipleEvents (int width,
                          wait_set.rd_mask_,
                          wait_set.wr_mask_,
                          wait_set.ex_mask_,
-                         &ACE_Time_Value::zero);
+                         (ACE_Time_Value *) &ACE_Time_Value::zero);
 }
 
 XtAppContext

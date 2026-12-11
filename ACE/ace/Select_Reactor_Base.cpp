@@ -331,38 +331,16 @@ ACE_Select_Reactor_Handler_Repository::unbind (
 
       if (this->max_handlep1_ == handle + 1)
         {
-          // We've deleted the last entry, so we need to figure out
-          // the last valid place in the array that is worth looking
-          // at.
-          ACE_HANDLE const wait_rd_max =
-            this->select_reactor_.wait_set_.rd_mask_.max_set ();
-          ACE_HANDLE const wait_wr_max =
-            this->select_reactor_.wait_set_.wr_mask_.max_set ();
-          ACE_HANDLE const wait_ex_max =
-            this->select_reactor_.wait_set_.ex_mask_.max_set ();
-
-          ACE_HANDLE const suspend_rd_max =
-            this->select_reactor_.suspend_set_.rd_mask_.max_set ();
-          ACE_HANDLE const suspend_wr_max =
-            this->select_reactor_.suspend_set_.wr_mask_.max_set ();
-          ACE_HANDLE const suspend_ex_max =
-            this->select_reactor_.suspend_set_.ex_mask_.max_set ();
-
-          // Compute the maximum of six values.
-          this->max_handlep1_ = wait_rd_max;
-          if (this->max_handlep1_ < wait_wr_max)
-            this->max_handlep1_ = wait_wr_max;
-          if (this->max_handlep1_ < wait_ex_max)
-            this->max_handlep1_ = wait_ex_max;
-
-          if (this->max_handlep1_ < suspend_rd_max)
-            this->max_handlep1_ = suspend_rd_max;
-          if (this->max_handlep1_ < suspend_wr_max)
-            this->max_handlep1_ = suspend_wr_max;
-          if (this->max_handlep1_ < suspend_ex_max)
-            this->max_handlep1_ = suspend_ex_max;
-
-          ++this->max_handlep1_;
+          // A scheduled wakeup can have mask bits without a handler.
+          // A handler registered with NULL_MASK can have no bits at all.
+          int const mask_width = (std::max) (this->select_reactor_.wait_set_.select_width (),
+                                             this->select_reactor_.suspend_set_.select_width ());
+          ACE_HANDLE last = handle;
+          while (last > mask_width && this->event_handlers_[last - 1] == nullptr)
+            {
+              --last;
+            }
+          this->max_handlep1_ = last;
         }
 
 #endif /* ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */
@@ -402,7 +380,7 @@ ACE_Select_Reactor_Handler_Repository_Iterator::ACE_Select_Reactor_Handler_Repos
   // Don't use ACE_Array_Base::end() since it may be larger than
   // event_handlers[max_handlep1_].
   const_base_iterator const end =
-    &this->rep_->event_handlers_[this->rep_->max_handlep1 ()];
+    &this->rep_->event_handlers_[this->rep_->max_handlep1_];
 
   // Advance to the next element containing a non-zero event handler.
   // There's no need to do this for the Windows case since the hash
@@ -442,7 +420,7 @@ ACE_Select_Reactor_Handler_Repository_Iterator::advance ()
   // Don't use ACE_Array_Base::end() since it may be larger than
   // event_handlers[max_handlep1_].
   const_base_iterator const end =
-    &this->rep_->event_handlers_[this->rep_->max_handlep1 ()];
+    &this->rep_->event_handlers_[this->rep_->max_handlep1_];
 #endif  /* ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */
 
   if (this->current_ != end)
@@ -487,18 +465,16 @@ ACE_Select_Reactor_Handler_Repository::dump () const
 
 # ifdef ACE_SELECT_REACTOR_BASE_USES_HASH_MAP
 #  define ACE_HANDLE_FORMAT_SPECIFIER ACE_TEXT("%@")
-#  define ACE_MAX_HANDLEP1_FORMAT_SPECIFIER ACE_TEXT("%u")
 # else
 #  define ACE_HANDLE_FORMAT_SPECIFIER ACE_TEXT("%d")
-#  define ACE_MAX_HANDLEP1_FORMAT_SPECIFIER ACE_TEXT("%d")
 # endif  /* ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
+# ifndef ACE_SELECT_REACTOR_BASE_USES_HASH_MAP
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("max_handlep1_ = ")
-              ACE_MAX_HANDLEP1_FORMAT_SPECIFIER
-              ACE_TEXT ("\n"),
-              this->max_handlep1 ()));
+              ACE_TEXT ("max_handlep1_ = %d\n"),
+              this->max_handlep1_));
+# endif  /* !ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("[")));
 
   ACE_Event_Handler *event_handler = nullptr;

@@ -1973,6 +1973,13 @@ project(FlReactor Test) : acetest, ace_flreactor {
   }
 }
 
+project(FlReactor Wakeup Test) : acetest, ace_flreactor {
+  exename = FlReactor_Wakeup_Test
+  Source_Files {
+    FlReactor_Wakeup_Test.cpp
+  }
+}
+
 project(TkReactor Test) : acetest,ace_tkreactor {
   exename   = TkReactor_Test
 
@@ -2115,6 +2122,13 @@ project(Timer Queue Reference Counting Test) : acetest {
     Timer_Queue_Reference_Counting_Test.cpp
   }
   Header_Files {
+  }
+}
+
+project(Reactor Handler Range Test) : acetest {
+  exename = Reactor_Handler_Range_Test
+  Source_Files {
+    Reactor_Handler_Range_Test.cpp
   }
 }
 
