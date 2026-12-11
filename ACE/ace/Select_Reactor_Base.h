@@ -61,9 +61,6 @@ class ACE_Sig_Handler;
 class ACE_Export ACE_Select_Reactor_Handle_Set
 {
 public:
-  /// Width argument for a system @c select call using these handle sets.
-  int select_width () const;
-
   /// Read events (e.g., input pending, accept pending).
   ACE_Handle_Set rd_mask_;
 
@@ -73,6 +70,12 @@ public:
 
   /// Exception events (e.g., SIG_URG).
   ACE_Handle_Set ex_mask_;
+
+  /// Width argument for a system @c select call using these three
+  /// handle sets: the widest of their ACE_Handle_Set::select_width()
+  /// values. Like that function it returns 0 on Windows and is only
+  /// meaningful as a @c select() or ACE_Handle_Set::sync() width.
+  int select_width () const;
 };
 
 /**

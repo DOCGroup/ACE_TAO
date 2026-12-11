@@ -17,7 +17,6 @@
 #include "Logging_Server.h"
 #include "Logging_Handler.h"
 #include "ace/Null_Mutex.h"
-#include "ace/Truncate.h"
 #include "ace/os_include/os_fcntl.h"
 #include <memory>
 #include <new>
@@ -57,14 +56,7 @@ protected:
 
   int wait_for_multiple_events () override {
     active_read_handles_ = master_handle_set_;
-#if defined (ACE_WIN32)
-    int const width = 0;
-#else
-    int const width = ACE_Utils::truncate_cast<int> (
-      static_cast<intptr_t> (active_read_handles_.max_set ())) + 1;
-#endif
-
-    return ACE::select (width, active_read_handles_);
+    return ACE::select (active_read_handles_.select_width (), active_read_handles_);
   }
 
   int handle_connections () override {

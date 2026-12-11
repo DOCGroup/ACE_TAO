@@ -143,7 +143,6 @@ Svc_Handler::recv_data ()
       new_stream.close ();
       return;
     }
-#endif /* ! ACE_WIN32 */
   char const *t = ACE_ALPHABET;
 
   // Read data from client (terminate on error).

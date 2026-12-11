@@ -191,15 +191,15 @@ ACE::select (int width,
       // This isn't needed for Windows... it's a no-op anyway.
       if (readfds)
         {
-          readfds->sync ((ACE_HANDLE) width);
+          readfds->sync (width);
         }
       if (writefds)
         {
-          writefds->sync ((ACE_HANDLE) width);
+          writefds->sync (width);
         }
       if (exceptfds)
         {
-          exceptfds->sync ((ACE_HANDLE) width);
+          exceptfds->sync (width);
         }
 #endif /* ACE_WIN32 */
     }
@@ -220,7 +220,7 @@ ACE::select (int width,
 #if !defined (ACE_WIN32)
   if (result > 0)
     {
-      readfds.sync ((ACE_HANDLE) width);
+      readfds.sync (width);
     }
 #endif /* ACE_WIN32 */
   return result;

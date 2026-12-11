@@ -1,8 +1,12 @@
+/* -*- C++ -*- */
+
+//=============================================================================
 /**
  *  @file    Handle_Set.h
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
+//=============================================================================
 
 #ifndef ACE_HANDLE_SET_H
 #define ACE_HANDLE_SET_H
@@ -36,6 +40,10 @@
 # define ACE_HANDLE_SET_USES_FD_ARRAY
 #endif
 
+#if defined (ACE_HANDLE_SET_USES_FD_ARRAY) && defined (ACE_HAS_BIG_FD_SET)
+# error ACE_HAS_BIG_FD_SET is not supported with array-based fd_set implementations
+#endif
+
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**
@@ -44,16 +52,18 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
  * @brief C++ wrapper facade for the socket @c fd_set abstraction.
  *
  * This abstraction is a very efficient wrapper facade over @c fd_set.
- * The legacy set_bit(), clr_bit(), and is_set() operations do not perform
- * range checking. The corresponding checked operations reject handles that
- * cannot be represented without accessing the @c fd_set.
+ * The legacy set_bit(), clr_bit(), and is_set() operations silently ignore
+ * handles that cannot be represented by the @c fd_set: is_set() returns
+ * false and set_bit() and clr_bit() leave the set unchanged. The
+ * corresponding checked operations reject such handles and report the
+ * error.
  */
 class ACE_Export ACE_Handle_Set
 {
 public:
   friend class ACE_Handle_Set_Iterator;
 
-  static constexpr int MAXSIZE = ACE_DEFAULT_SELECT_REACTOR_SIZE;
+  static constexpr int MAXSIZE = ACE_FD_SETSIZE;
 
   /// Constructor, initializes the bitmask to all 0s.
   ACE_Handle_Set ();
@@ -62,18 +72,19 @@ public:
   /**
    * Constructor, initializes the handle set from a given mask.
    */
-  explicit ACE_Handle_Set (fd_set const &mask);
+  ACE_Handle_Set (fd_set const &mask);
+
   /// @name Methods for manipulating bitsets
   /// @{
   /// Initialize the bitmask to all 0s and reset the associated fields.
   void reset ();
 
   /**
-   * Checks whether @a handle is enabled.  No range checking is
-   * performed so @a handle must be less than
-   * @c ACE_DEFAULT_SELECT_REACTOR_SIZE.
+   * Checks whether @a handle is enabled. On bitmap-based platforms a
+   * handle outside the range [0, ACE_FD_SETSIZE) is never enabled.
    */
   bool is_set (ACE_HANDLE handle) const;
+
   /**
    * Checks whether @a handle is enabled after validating that it can be
    * represented by this handle set.
@@ -87,8 +98,8 @@ public:
    */
   int is_set_checked (ACE_HANDLE handle) const;
 
-  /// Enables the @a handle.  No range checking is performed so @a handle
-  /// must be less than @c ACE_DEFAULT_SELECT_REACTOR_SIZE.
+  /// Enables @a handle. An invalid or out-of-range handle is ignored;
+  /// the set capacity is not checked.
   void set_bit (ACE_HANDLE handle);
 
   /**
@@ -104,8 +115,7 @@ public:
    */
   int set_bit_checked (ACE_HANDLE handle);
 
-  /// Disables the @a handle.  No range checking is performed so
-  /// @a handle must be less than @c ACE_DEFAULT_SELECT_REACTOR_SIZE.
+  /// Disables @a handle. An invalid or out-of-range handle is ignored.
   void clr_bit (ACE_HANDLE handle);
 
   /**
@@ -126,38 +136,52 @@ public:
   /// Returns the number of the large bit.
   ACE_HANDLE max_set () const;
 
-  /// Width argument for a system @c select call using this handle set.
+  /**
+   * Width argument for a system @c select call using this handle set.
+   *
+   * On bitmap builds this is the highest handle in the set + 1 (0 for an
+   * empty set). On Windows it is always 0, also for a non-empty set,
+   * because Winsock ignores the width. On MQX it is the number of
+   * entries in the descriptor array. The value is therefore only
+   * meaningful as the first argument of @c select() or as the argument
+   * of sync(); do not use it as a handle, a handle count, or a loop bound.
+   */
   int select_width () const;
 
   /**
-   * Rescan the underlying @c fd_set up to handle @a max to find the new
-   * @c max_handle (highest bit set) and @c size (how many bits set) values.
-   * This is useful for evaluating the changes after the handle set has
-   * been manipulated in some way other than member functions; for example,
-   * after @c select() modifies @c fd_set.
+   * Rescan the underlying @c fd_set up to the select @a width to find the
+   * new @c max_handle (highest bit set) and @c size (how many bits set)
+   * values. This is useful for evaluating the changes after the handle
+   * set has been manipulated in some way other than member functions; for
+   * example, after @c select() modifies the @c fd_set.
+   *
+   * @a width is a select width (highest handle + 1), not a handle: pass
+   * select_width() (or the width given to @c select()), never max_set().
+   * Bits in words above the one that holds handle @a width - 1 are
+   * cleared, so the set never contains a handle it does not count; a
+   * width that is too small therefore drops the highest handle whenever
+   * it starts a new word.
+   *
+   * A zero width does not empty the set: it rescans the full bitmap and
+   * keeps all of its bits, matching @c select() with width 0, which leaves
+   * the sets untouched. A negative width resets the set. On fd_array
+   * builds (Windows, MQX) the set is maintained by the array itself and
+   * sync() ignores @a width.
    */
-  void sync (ACE_HANDLE max);
+  void sync (int width);
 
   /// @}
 
   /// Returns a pointer to the underlying @c fd_set.  Returns nullptr if
-  /// there are no handle bits set (@c size_ == 0).
+  /// there are no handle bits set (@c num_set() == 0).
   operator fd_set *();
 
   /// Returns a pointer to the underlying @c fd_set.  Returns nullptr if
-  /// there are no handle bits set (@c size_ == 0).
+  /// there are no handle bits set (@c num_set() == 0).
   fd_set *fdset ();
 
-#if defined (ACE_HAS_BIG_FD_SET)
-  /// Assignment operator optimizes for cases where size_ == 0.
-  ACE_Handle_Set &operator= (ACE_Handle_Set const &rhs);
-  /// Copy constructor optimizes for cases where size_ == 0
-  ACE_Handle_Set (ACE_Handle_Set const &rhs);
-#else
   ACE_Handle_Set &operator= (ACE_Handle_Set const &) = default;
   ACE_Handle_Set (ACE_Handle_Set const &) = default;
-#endif /* ACE_HAS_BIG_FD_SET */
-
   ACE_Handle_Set &operator= (ACE_Handle_Set &&) = default;
   ACE_Handle_Set (ACE_Handle_Set &&) = default;
 
@@ -171,28 +195,50 @@ private:
   /// Returns zero when @a handle is valid, otherwise an errno value.
   static int handle_error (ACE_HANDLE handle);
 
+  /// @name Unvalidated operations
+  /// The public operations validate @a handle with handle_error() once
+  /// and then use these.
+  /// @{
+  bool is_set_i (ACE_HANDLE handle) const;
+  void set_bit_i (ACE_HANDLE handle);
+  void clr_bit_i (ACE_HANDLE handle);
+  /// @}
+
+#if defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  /// Converts @a handle to the socket type stored in the native
+  /// @c fd_array.
+  static SOCKET to_socket (ACE_HANDLE handle);
+#endif /* ACE_HANDLE_SET_USES_FD_ARRAY */
+
+#if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
   /// Size of the set, i.e., a count of the number of enabled bits.
-  int size_;
+  /// Array-based sets use the native @c fd_count instead.
+  int size_ {};
+#endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
 
   /// Current max handle.
-  ACE_HANDLE max_handle_;
+  ACE_HANDLE max_handle_ {ACE_INVALID_HANDLE};
 
 #if defined (ACE_HAS_BIG_FD_SET)
   /// Current min handle.
-  ACE_HANDLE min_handle_;
+  ACE_HANDLE min_handle_ {NUM_WORDS * WORDSIZE};
 #endif /* ACE_HAS_BIG_FD_SET */
 
-  /// Bitmask.
+  /// Bitmask. Not value-initialized: FD_ZERO is much cheaper than
+  /// zeroing an array-based fd_set.
   fd_set mask_;
 
   static constexpr int WORDSIZE = NFDBITS;
 #if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
   static constexpr int NUM_WORDS = howmany (MAXSIZE, NFDBITS);
+  // sync() and the iterators index every word below NUM_WORDS; a
+  // FD_SETSIZE larger than the native fd_set (e.g. on Darwin) would
+  // make them access memory past mask_.
+  static_assert (NUM_WORDS * sizeof (fd_mask) <= sizeof (fd_set),
+                 "FD_SETSIZE is larger than the native fd_set");
 #endif /* ACE_HANDLE_SET_USES_FD_ARRAY */
-  static constexpr int NBITS = 256;
 
-  /// Counts the number of bits enabled in N.  Uses a table lookup to
-  /// speed up the count.
+  /// Counts the number of bits enabled in N.
   static int count_bits (u_long n);
 
 #if defined (ACE_HAS_BIG_FD_SET)
@@ -201,12 +247,8 @@ private:
 #endif /* ACE_HAS_BIG_FD_SET */
 
   /// Resets the @c max_handle_ after a clear of the original
-  /// @c max_handle_.
-  void set_max (ACE_HANDLE max);
-
-  /// Table that maps bytes to counts of the enabled bits in each value
-  /// from 0 to 255.
-  static char const nbits_[NBITS];
+  /// @c max_handle_, scanning down from the select @a width.
+  void set_max (int width);
 };
 
 /**
@@ -217,6 +259,7 @@ private:
 class ACE_Export ACE_Handle_Set_Iterator
 {
 public:
+  /// Constructor.
   ACE_Handle_Set_Iterator (ACE_Handle_Set const &hs);
   ACE_Handle_Set_Iterator () = delete;
   ~ACE_Handle_Set_Iterator () = default;

@@ -7,8 +7,11 @@
 #include "ace/Handle_Set.inl"
 #endif /* __ACE_INLINE__ */
 
-#include <cstring>
+#include <algorithm>
+#include <bitset>
+#include <limits>
 #include <memory>
+#include <type_traits>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -20,7 +23,7 @@ ACE_ALLOC_HOOK_DEFINE(ACE_Handle_Set)
    //  Do we have an fd_mask?
 #  define ACE_MSB_MASK (~(1 << (NFDBITS - 1)))
 #else  /* ! ACE_HANDLE_SET_USES_FD_ARRAY */
-#  define ACE_MSB_MASK (~((fd_mask) 1 << (NFDBITS - 1)))
+#  define ACE_MSB_MASK (~(fd_mask {1} << (NFDBITS - 1)))
 #endif /* ! ACE_HANDLE_SET_USES_FD_ARRAY */
 
 #if defined (ACE_LINUX) && __GLIBC__ > 1 && __GLIBC_MINOR__ >= 1 && !defined (_XOPEN_SOURCE)
@@ -40,23 +43,23 @@ ACE_Handle_Set::dump () const
 
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
 
+#if defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nfd_count = %d"), this->num_set ()));
+#else
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nsize_ = %d"), this->size_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nmax_handle_ = %H"),
-                 this->max_handle_));
+#endif /* ACE_HANDLE_SET_USES_FD_ARRAY */
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nmax_handle_ = %H"), this->max_handle_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\n[ ")));
 
 #if defined (ACE_HANDLE_SET_USES_FD_ARRAY)
   for (size_t i {}; i < static_cast<size_t> (this->mask_.fd_count); ++i)
     {
 #if defined (ACE_WIN32)
-      ACE_HANDLE const handle =
-        reinterpret_cast<ACE_HANDLE> (this->mask_.fd_array[i]);
+      ACE_HANDLE const handle = reinterpret_cast<ACE_HANDLE> (this->mask_.fd_array[i]);
 #else
-      ACE_HANDLE const handle =
-        static_cast<ACE_HANDLE> (this->mask_.fd_array[i]);
+      ACE_HANDLE const handle = static_cast<ACE_HANDLE> (this->mask_.fd_array[i]);
 #endif /* ACE_WIN32 */
-      ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT (" %H "),
-                     handle));
+      ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT (" %H "), handle));
     }
 #else /* !ACE_HANDLE_SET_USES_FD_ARRAY */
   for (ACE_HANDLE i {}; i < this->max_handle_ + 1; ++i)
@@ -73,83 +76,23 @@ ACE_Handle_Set::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-// Table that maps bytes to counts of the enabled bits in each value
-// from 0 to 255,
-//
-// nbits_[0] == 0
-//
-// because there are no bits enabled for the value 0.
-//
-// nbits_[5] == 2
-//
-// because there are 2 bits enabled in the value 5, i.e., it's
-// 101 in binary.
-
-char const ACE_Handle_Set::nbits_[256] =
-{
-  0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4,
-  1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5,
-  1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5,
-  2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6,
-  1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5,
-  2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6,
-  2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6,
-  3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 5, 6, 5, 6, 6, 7,
-  1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5,
-  2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6,
-  2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6,
-  3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 5, 6, 5, 6, 6, 7,
-  2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6,
-  3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 5, 6, 5, 6, 6, 7,
-  3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 5, 6, 5, 6, 6, 7,
-  4, 5, 5, 6, 5, 6, 6, 7, 5, 6, 6, 7, 6, 7, 7, 8};
-
-ACE_Handle_Set::ACE_Handle_Set ()
-{
-  ACE_TRACE ("ACE_Handle_Set::ACE_Handle_Set");
-  this->reset ();
-}
-
 ACE_Handle_Set::ACE_Handle_Set (fd_set const &fd_mask)
+  : mask_ (fd_mask)
 {
   ACE_TRACE ("ACE_Handle_Set::ACE_Handle_Set");
-  this->reset ();
-  std::memcpy (std::addressof (this->mask_), std::addressof (fd_mask), sizeof this->mask_);
 #if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
   this->sync (ACE_Handle_Set::MAXSIZE);
-#if defined (ACE_HAS_BIG_FD_SET)
-  this->min_handle_ = 0;
-#endif /* ACE_HAS_BIG_FD_SET */
 #endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
 }
 
-// Counts the number of bits enabled in N.  Uses a table lookup to
-// speed up the count.
+// Counts the number of bits enabled in N.
 
 int
 ACE_Handle_Set::count_bits (u_long n)
 {
- ACE_TRACE ("ACE_Handle_Set::count_bits");
-#if defined (ACE_HAS_HANDLE_SET_OPTIMIZED_FOR_SELECT)
-  int rval {};
-
-  // Count the number of enabled bits in <n>.  This algorithm is very
-  // fast, i.e., O(enabled bits in n).
-
-  for (u_long m = n;
-       m != 0;
-       m &= m - 1)
-    {
-      ++rval;
-    }
-
-  return rval;
-#else
-   return (ACE_Handle_Set::nbits_[n & 0xff]
-          + ACE_Handle_Set::nbits_[(n >> 8) & 0xff]
-          + ACE_Handle_Set::nbits_[(n >> 16) & 0xff]
-          + ACE_Handle_Set::nbits_[(n >> 24) & 0xff]);
-#endif /* ACE_HAS_HANDLE_SET_OPTIMIZED_FOR_SELECT */
+  ACE_TRACE ("ACE_Handle_Set::count_bits");
+  // Counts every bit of the word, whatever the width of u_long.
+  return static_cast<int> (std::bitset<std::numeric_limits<u_long>::digits> (n).count ());
 }
 
 #if defined (ACE_HAS_BIG_FD_SET)
@@ -189,49 +132,62 @@ ACE_Handle_Set::bitpos (u_long bit)
 
 // Synchronize the underlying FD_SET with the MAX_FD and the SIZE.
 
-#if defined (ACE_USE_SHIFT_FOR_EFFICIENCY)
-// These don't work because shifting right 3 bits is not the same as
-// dividing by 3, e.g., dividing by 8 requires shifting right 3 bits.
-// In order to do the shift, we need to calculate the number of bits
-// at some point.
-#define ACE_DIV_BY_WORDSIZE(x) ((x) >> ((int) ACE_Handle_Set::WORDSIZE))
-#define ACE_MULT_BY_WORDSIZE(x) ((x) << ((int) ACE_Handle_Set::WORDSIZE))
-#else
-#define ACE_DIV_BY_WORDSIZE(x) ((x) / ((int) ACE_Handle_Set::WORDSIZE))
-#define ACE_MULT_BY_WORDSIZE(x) ((x) * ((int) ACE_Handle_Set::WORDSIZE))
-#endif /* ACE_USE_SHIFT_FOR_EFFICIENCY */
-
 void
-ACE_Handle_Set::sync (ACE_HANDLE max)
+ACE_Handle_Set::sync (int width)
 {
   ACE_TRACE ("ACE_Handle_Set::sync");
 #if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
   fd_mask * const maskp = reinterpret_cast<fd_mask *> (this->mask_.fds_bits);
   this->size_ = 0;
 
-  if (max <= 0)
+  if (width < 0)
     {
       this->reset ();
       return;
     }
 
-  for (int i = ACE_DIV_BY_WORDSIZE (max - 1);
+  // A zero width rescans the full bitmap (select() with width 0 leaves the sets untouched).
+  width = width == 0 ? ACE_Handle_Set::MAXSIZE : (std::min) (width, ACE_Handle_Set::MAXSIZE);
+  int const last_word = (width - 1) / WORDSIZE;
+
+  // Discard the words above the scanned range so membership always
+  // matches the count. The last scanned word is kept and counted whole.
+  // Pass select_width () (highest handle + 1) to keep the highest handle;
+  // a smaller width drops it whenever it starts a new word.
+  for (int i = last_word + 1; i < NUM_WORDS; ++i)
+    {
+      maskp[i] = 0;
+    }
+
+#if defined (ACE_HAS_BIG_FD_SET)
+  this->min_handle_ = NUM_WORDS * WORDSIZE;
+#endif
+  for (int i = last_word;
        i >= 0;
        --i)
     {
-      this->size_ += ACE_Handle_Set::count_bits (maskp[i]);
+      if (maskp[i] != 0)
+        {
+          // Widen through the unsigned word type; a signed fd_mask with
+          // the top bit set would otherwise sign-extend into u_long.
+          this->size_ += ACE_Handle_Set::count_bits (
+            static_cast<std::make_unsigned_t<fd_mask>> (maskp[i]));
+#if defined (ACE_HAS_BIG_FD_SET)
+          this->min_handle_ = i * WORDSIZE;
+#endif
+        }
     }
 
-  this->set_max (max);
+  this->set_max (width);
 #else
-  ACE_UNUSED_ARG (max);
+  ACE_UNUSED_ARG (width);
 #endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
 }
 
 // Resets the MAX_FD after a clear of the original MAX_FD.
 
 void
-ACE_Handle_Set::set_max (ACE_HANDLE current_max)
+ACE_Handle_Set::set_max (int width)
 {
   ACE_TRACE ("ACE_Handle_Set::set_max");
 #if !defined(ACE_HANDLE_SET_USES_FD_ARRAY)
@@ -243,12 +199,17 @@ ACE_Handle_Set::set_max (ACE_HANDLE current_max)
     }
   else
     {
-      int i = ACE_DIV_BY_WORDSIZE (current_max - 1);
-      for (; maskp[i] == 0; --i)
+      int i = (width - 1) / WORDSIZE;
+      for (; i >= 0 && maskp[i] == 0; --i)
         {
           continue;
         }
-      this->max_handle_ = ACE_MULT_BY_WORDSIZE (i);
+      if (i < 0)
+        {
+          this->reset ();
+          return;
+        }
+      this->max_handle_ = i * WORDSIZE;
       for (fd_mask val = maskp[i];
            (val & ~1) != 0; // This obscure code is needed since "bit 0" is in location 1...
            val = (val >> 1) & ACE_MSB_MASK)
@@ -263,7 +224,7 @@ ACE_Handle_Set::set_max (ACE_HANDLE current_max)
       this->max_handle_ = ACE_Handle_Set::MAXSIZE - 1;
     }
 #else
-  ACE_UNUSED_ARG (current_max);
+  ACE_UNUSED_ARG (width);
 #endif /* !ACE_HANDLE_SET_USES_FD_ARRAY */
 }
 
@@ -284,7 +245,9 @@ ACE_Handle_Set_Iterator::dump () const
 #endif /* ACE_HANDLE_SET_USES_FD_ARRAY */
 #elif defined(ACE_HAS_BIG_FD_SET)
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nword_max_ = %d"), this->word_max_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nword_val_ = %d"), this->word_val_));
+  // word_val_ is a u_long; widen it explicitly so %Q reads the full value.
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nword_val_ = %Q"),
+                 static_cast<ACE_UINT64> (this->word_val_)));
 #endif
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nword_num_ = %d"), this->word_num_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_END_DUMP));
@@ -300,11 +263,9 @@ ACE_Handle_Set_Iterator::operator () ()
     {
       // Return the handle and advance the iterator.
 #if defined (ACE_WIN32)
-      return reinterpret_cast<ACE_HANDLE> (
-        this->handles_.mask_.fd_array[this->handle_index_++]);
+      return reinterpret_cast<ACE_HANDLE> (this->handles_.mask_.fd_array[this->handle_index_++]);
 #else
-      return static_cast<ACE_HANDLE> (
-        this->handles_.mask_.fd_array[this->handle_index_++]);
+      return static_cast<ACE_HANDLE> (this->handles_.mask_.fd_array[this->handle_index_++]);
 #endif /* ACE_WIN32 */
     }
   else
@@ -326,8 +287,7 @@ ACE_Handle_Set_Iterator::operator () ()
   // the FD_* macros to get the bits right.  On all other systems,
   // this amounts to practically a NOP, since this is what would have
   // been done anyway, without all this type jazz.
-  fd_mask * const maskp =
-    reinterpret_cast<fd_mask *> (this->handles_.mask_.fds_bits);
+  fd_mask const * const maskp = reinterpret_cast<fd_mask const *> (this->handles_.mask_.fds_bits);
 
   if (this->handle_index_ >= maxhandlep1)
     {
@@ -353,9 +313,8 @@ ACE_Handle_Set_Iterator::operator () ()
           // and then loop until we've found the first non-zero bit or
           // we run past the <maxhandlep1> of the bitset.
 
-          for (this->handle_index_ = ACE_MULT_BY_WORDSIZE(++this->word_num_);
-               this->handle_index_ < maxhandlep1
-                 && maskp[this->word_num_] == 0;
+          for (this->handle_index_ = ++this->word_num_ * ACE_Handle_Set::WORDSIZE;
+               this->handle_index_ < maxhandlep1 && maskp[this->word_num_] == 0;
                ++this->word_num_)
             this->handle_index_ += ACE_Handle_Set::WORDSIZE;
 
@@ -380,9 +339,7 @@ ACE_Handle_Set_Iterator::operator () ()
       // bit enabled, keeping track of which <handle_index> this
       // represents (this information is used by subsequent calls to
       // <operator()>).
-      for (;
-           ACE_BIT_DISABLED (this->word_val_, 1);
-           ++this->handle_index_)
+      for (; ACE_BIT_DISABLED (this->word_val_, 1); ++this->handle_index_)
         this->word_val_ = (this->word_val_ >> 1) & ACE_MSB_MASK;
 
       return result;
@@ -401,12 +358,15 @@ ACE_Handle_Set_Iterator::operator () ()
                return ACE_INVALID_HANDLE;
              }
 
-           lsb = this->handles_.mask_.fds_bits[this->word_num_];
+           // Widen through the unsigned word type so a signed fd_mask
+           // with the top bit set does not sign-extend into u_long.
+           lsb = static_cast<std::make_unsigned_t<fd_mask>> (
+             this->handles_.mask_.fds_bits[this->word_num_]);
          }
        while (lsb == 0);
 
        // Set index to word boundary.
-       this->handle_index_ = ACE_MULT_BY_WORDSIZE (this->word_num_);
+       this->handle_index_ = this->word_num_ * ACE_Handle_Set::WORDSIZE;
 
        // Put new word_val.
        this->word_val_ = lsb;
@@ -458,7 +418,7 @@ ACE_Handle_Set_Iterator::ACE_Handle_Set_Iterator (ACE_Handle_Set const &hs)
 #elif defined (ACE_HAS_BIG_FD_SET)
     word_max_ (hs.max_handle_ == ACE_INVALID_HANDLE
                ? 0
-               : ((ACE_DIV_BY_WORDSIZE (hs.max_handle_)) + 1))
+               : hs.max_handle_ / ACE_Handle_Set::WORDSIZE + 1)
 #endif /* ACE_HAS_BIG_FD_SET */
 {
   ACE_TRACE ("ACE_Handle_Set_Iterator::ACE_Handle_Set_Iterator");
@@ -466,8 +426,8 @@ ACE_Handle_Set_Iterator::ACE_Handle_Set_Iterator (ACE_Handle_Set const &hs)
   // No sense searching further than the max_handle_ + 1;
   ACE_HANDLE const maxhandlep1 = this->handles_.max_handle_ + 1;
 
-  fd_mask * const maskp =
-    reinterpret_cast<fd_mask *> (this->handles_.mask_.fds_bits);
+  fd_mask const * const maskp =
+    reinterpret_cast<fd_mask const *> (this->handles_.mask_.fds_bits);
 
   // Loop until we've found the first non-zero bit or we run past the
   // <maxhandlep1> of the bitset.
@@ -502,7 +462,7 @@ ACE_Handle_Set_Iterator::ACE_Handle_Set_Iterator (ACE_Handle_Set const &hs)
       }
     else
       {
-        this->word_num_ = ACE_DIV_BY_WORDSIZE (this->handles_.min_handle_) - 1;
+        this->word_num_ = this->handles_.min_handle_ / ACE_Handle_Set::WORDSIZE - 1;
         this->word_val_ = 0;
       }
 #endif /* !ACE_HANDLE_SET_USES_FD_ARRAY && !ACE_HAS_BIG_FD_SET */
@@ -520,15 +480,15 @@ ACE_Handle_Set_Iterator::reset_state ()
   this->oldlsb_ = 0;
   this->word_max_  =
     this->handles_.max_handle_ == ACE_INVALID_HANDLE  ? 0
-    : ((ACE_DIV_BY_WORDSIZE (this->handles_.max_handle_)) + 1);
+    : this->handles_.max_handle_ / ACE_Handle_Set::WORDSIZE + 1;
 #endif /* ACE_HAS_BIG_FD_SET */
 
 #if !defined (ACE_HANDLE_SET_USES_FD_ARRAY) && !defined (ACE_HAS_BIG_FD_SET)
   // No sense searching further than the max_handle_ + 1;
   ACE_HANDLE const maxhandlep1 = this->handles_.max_handle_ + 1;
 
-  fd_mask * const maskp =
-    reinterpret_cast<fd_mask *> (this->handles_.mask_.fds_bits);
+  fd_mask const * const maskp =
+    reinterpret_cast<fd_mask const *> (this->handles_.mask_.fds_bits);
 
   // Loop until we've found the first non-zero bit or we run past the
   // <maxhandlep1> of the bitset.
@@ -564,7 +524,7 @@ ACE_Handle_Set_Iterator::reset_state ()
     else
       {
         this->word_num_ =
-          ACE_DIV_BY_WORDSIZE (this->handles_.min_handle_) - 1;
+          this->handles_.min_handle_ / ACE_Handle_Set::WORDSIZE - 1;
         this->word_val_ = 0;
       }
 #endif /* !ACE_HANDLE_SET_USES_FD_ARRAY && !ACE_HAS_BIG_FD_SET */
