@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 #include "tao/GIOP_Message_Version.h"
 
 class mock_transport;

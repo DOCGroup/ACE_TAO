@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 /**
  *  @file   ECG_ConsumerEC_Control.h
  *

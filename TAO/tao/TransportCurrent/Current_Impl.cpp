@@ -1,5 +1,3 @@
-/* -*- C++ -*- */
-
 /**
  * @file Current_Impl.cpp
  *

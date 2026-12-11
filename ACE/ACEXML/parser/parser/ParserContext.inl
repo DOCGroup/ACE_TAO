@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include <algorithm>
 
 ACEXML_INLINE

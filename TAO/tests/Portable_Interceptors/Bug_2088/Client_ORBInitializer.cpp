@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "Client_ORBInitializer.h"
 
 Client_ORBInitializer::Client_ORBInitializer () :

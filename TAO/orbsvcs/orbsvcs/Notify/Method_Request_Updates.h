@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 /**
  *  @file Method_Request_Updates.h
  *

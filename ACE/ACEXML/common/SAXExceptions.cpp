@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 #include "ACEXML/common/SAXExceptions.h"
 #include "ace/Log_Msg.h"
 #include "ace/ACE.h"

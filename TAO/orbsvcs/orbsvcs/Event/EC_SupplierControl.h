@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 /**
  *  @file   EC_SupplierControl.h
  *

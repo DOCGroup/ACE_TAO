@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 /**
  *  @file ThreadPool_Task.h
  *

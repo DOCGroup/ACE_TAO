@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 /**
  *  @file   AMH_Response_Handler.h
  *
