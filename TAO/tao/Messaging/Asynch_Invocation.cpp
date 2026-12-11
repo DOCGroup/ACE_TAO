@@ -88,16 +88,19 @@ namespace TAO
             this->safe_rd_.get (),
             transport->tms ());
 
-          // Now that we have bound the reply dispatcher to the map, just
-          // loose ownership of the reply dispatcher.
-          this->safe_rd_.release ();
-
           if (dispatch_guard.status () != 0)
             {
+              // The reply dispatcher couldn't be bound, so no reply,
+              // timeout or close will release our reference to it,
+              // safe_rd_ does that while unwinding.
               // @@ What is the right way to handle this error? Do we need
               // to call the interceptors in this case?
               throw ::CORBA::INTERNAL (TAO::VMCID, CORBA::COMPLETED_NO);
             }
+
+          // Now that we have bound the reply dispatcher to the map, just
+          // loose ownership of the reply dispatcher.
+          this->safe_rd_.release ();
 
           // Do not unbind during destruction. We need the entry to be
           // there in the map since the reply dispatcher depends on
