@@ -20,7 +20,7 @@ ACE_FILE_Addr::ACE_FILE_Addr ()
 }
 
 int
-ACE_FILE_Addr::set (const ACE_FILE_Addr &sa)
+ACE_FILE_Addr::set (ACE_FILE_Addr const &sa)
 {
   if (sa.get_type () == AF_ANY)
     {
@@ -66,14 +66,14 @@ ACE_FILE_Addr::set (const ACE_FILE_Addr &sa)
 
 // Copy constructor.
 
-ACE_FILE_Addr::ACE_FILE_Addr (const ACE_FILE_Addr &sa)
+ACE_FILE_Addr::ACE_FILE_Addr (ACE_FILE_Addr const &sa)
   : ACE_Addr (AF_FILE, sizeof this->filename_)
 {
   this->set (sa);
 }
 
 int
-ACE_FILE_Addr::set (const ACE_TCHAR *filename)
+ACE_FILE_Addr::set (ACE_TCHAR const *filename)
 {
   this->ACE_Addr::base_set (AF_FILE,
                             static_cast<int> (ACE_OS::strlen (filename) + 1));
@@ -84,7 +84,7 @@ ACE_FILE_Addr::set (const ACE_TCHAR *filename)
 }
 
 ACE_FILE_Addr &
-ACE_FILE_Addr::operator= (const ACE_FILE_Addr &sa)
+ACE_FILE_Addr::operator= (ACE_FILE_Addr const &sa)
 {
   if (this != &sa)
     this->set (sa);
@@ -93,7 +93,7 @@ ACE_FILE_Addr::operator= (const ACE_FILE_Addr &sa)
 
 // Create a ACE_Addr from a ACE_FILE pathname.
 
-ACE_FILE_Addr::ACE_FILE_Addr (const ACE_TCHAR *filename)
+ACE_FILE_Addr::ACE_FILE_Addr (ACE_TCHAR const *filename)
 {
   this->set (filename);
 }

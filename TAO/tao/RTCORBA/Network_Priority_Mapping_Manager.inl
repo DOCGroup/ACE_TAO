@@ -53,7 +53,7 @@ TAO_Network_Priority_Mapping_Manager_var::operator= (const ::TAO_Network_Priorit
 }
 
 ACE_INLINE
-TAO_Network_Priority_Mapping_Manager_var::operator const ::TAO_Network_Priority_Mapping_Manager_ptr &() const // cast
+TAO_Network_Priority_Mapping_Manager_var::operator ::TAO_Network_Priority_Mapping_Manager_ptr const &() const // cast
 {
   return this->ptr_;
 }

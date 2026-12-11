@@ -6,7 +6,7 @@
 #include "tao/AnyTypeCode/AnyTypeCode_Adapter_Impl.h"
 #include "ace/OS_NS_string.h"
 
-Client_Request_Interceptor::Client_Request_Interceptor (const char *name)
+Client_Request_Interceptor::Client_Request_Interceptor (char const *name)
   : Request_Interceptor (name)
 {
 }

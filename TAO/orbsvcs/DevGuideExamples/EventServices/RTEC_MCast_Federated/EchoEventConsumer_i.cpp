@@ -25,7 +25,7 @@ void EchoEventConsumer_i::push (RtecEventComm::EventSet const & events)
   for (u_int i = 0; i < events.length (); ++i) {
     //ACE_OS::printf(".");
     // Extract event data from the any.
-    const char* eventData;
+    char const* eventData;
     std::ostringstream out;
     out << "Received event,"
          << "  type: "   << events[i].header.type

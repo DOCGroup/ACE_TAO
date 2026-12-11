@@ -26,13 +26,13 @@ class Dispatch_Queue_Item : public ACE_Message_Block
 {
 public:
   Dispatch_Queue_Item (
-        const Dispatch_Command* cmd,
-        const QoSDescriptor& qos_info,
+        Dispatch_Command const* cmd,
+        QoSDescriptor const& qos_info,
         ACE_Allocator* mb_allocator =0);
 
   Dispatch_Queue_Item (
-        const Dispatch_Command* cmd,
-        const QoSDescriptor& qos_info,
+        Dispatch_Command const* cmd,
+        QoSDescriptor const& qos_info,
         ACE_Data_Block* data_block,
         int flags,
         ACE_Allocator* mb_allocator =0);
@@ -40,10 +40,10 @@ public:
   Dispatch_Command* command ();
 
 private:
-  void init_i(const QoSDescriptor&);
+  void init_i(QoSDescriptor const&);
 
 private:
-  const Dispatch_Command* command_;
+  Dispatch_Command const* command_;
   QoSDescriptor qos_info_;
 };
 
@@ -57,20 +57,20 @@ class Dispatcher_Task : public ACE_Task<ACE_SYNCH>
 {
 public:
   /// Constructor
-  Dispatcher_Task (const ConfigInfo& config_info,
+  Dispatcher_Task (ConfigInfo const& config_info,
                    ACE_Thread_Manager* thr_manager = 0);
 
 
   ~Dispatcher_Task ();
   int initialize();
 
-  int enqueue (const Dispatch_Command* cmd,
-           const QoSDescriptor& qos_info);
+  int enqueue (Dispatch_Command const* cmd,
+           QoSDescriptor const& qos_info);
 
   /// Process the events in the queue.
   int svc ();
 
-  const ConfigInfo& get_curr_config_info() const;
+  ConfigInfo const& get_curr_config_info() const;
   Priority_t preemption_priority() const;
 
 private:

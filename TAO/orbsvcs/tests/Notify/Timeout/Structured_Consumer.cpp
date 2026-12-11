@@ -115,7 +115,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Consumer done.\n"));
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
     {
       e._tao_print_exception ("Consumer Error: ");
       status = 1;

@@ -130,11 +130,11 @@ public:
 
 #if !defined (CORBA_E_MICRO)
   PortableServer::POA_ptr create_POA (
-      const char *adapter_name,
+      char const *adapter_name,
       PortableServer::POAManager_ptr poa_manager,
-      const CORBA::PolicyList &policies);
+      CORBA::PolicyList const &policies);
 
-  PortableServer::POA_ptr find_POA (const char *adapter_name,
+  PortableServer::POA_ptr find_POA (char const *adapter_name,
                                     CORBA::Boolean activate_it);
 #endif
 
@@ -196,12 +196,12 @@ public:
 
   /// Store the given TaggedComponent for eventual insertion into all
   /// object reference profiles.
-  void save_ior_component (const IOP::TaggedComponent &component);
+  void save_ior_component (IOP::TaggedComponent const &component);
 
   /// Store the given TaggedComponent for eventual insertion into all
   /// object reference profiles with the given ProfileId.
   void save_ior_component_and_profile_id (
-    const IOP::TaggedComponent &component,
+    IOP::TaggedComponent const &component,
     IOP::ProfileId profile_id);
 
 #if (TAO_HAS_MINIMUM_POA == 0) && !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
@@ -220,17 +220,17 @@ public:
 
   PortableServer::ObjectId *activate_object (PortableServer::Servant p_servant);
 
-  void activate_object_with_id (const PortableServer::ObjectId &id,
+  void activate_object_with_id (PortableServer::ObjectId const &id,
                                 PortableServer::Servant p_servant);
 
-  void deactivate_object (const PortableServer::ObjectId &oid);
+  void deactivate_object (PortableServer::ObjectId const &oid);
 
-  CORBA::Object_ptr create_reference (const char *intf);
+  CORBA::Object_ptr create_reference (char const *intf);
 
 #if !defined (CORBA_E_MICRO)
   CORBA::Object_ptr create_reference_with_id (
-      const PortableServer::ObjectId &oid,
-      const char *intf);
+      PortableServer::ObjectId const &oid,
+      char const *intf);
 #endif
 
   PortableServer::ObjectId *servant_to_id (PortableServer::Servant p_servant);
@@ -243,9 +243,9 @@ public:
 
   PortableServer::ObjectId *reference_to_id (CORBA::Object_ptr reference);
 
-  PortableServer::Servant id_to_servant (const PortableServer::ObjectId &oid);
+  PortableServer::Servant id_to_servant (PortableServer::ObjectId const &oid);
 
-  CORBA::Object_ptr id_to_reference (const PortableServer::ObjectId &oid);
+  CORBA::Object_ptr id_to_reference (PortableServer::ObjectId const &oid);
 
   CORBA::OctetSeq *id ();
 
@@ -260,9 +260,9 @@ public:
   virtual CORBA::PolicyList *client_exposed_policies (
       CORBA::Short object_priority);
 
-  TAO_Root_POA (const String &name,
+  TAO_Root_POA (String const &name,
                 PortableServer::POAManager_ptr poa_manager,
-                const TAO_POA_Policy_Set &policies,
+                TAO_POA_Policy_Set const &policies,
                 TAO_Root_POA *parent,
                 ACE_Lock &lock,
                 TAO_SYNCH_MUTEX &thread_lock,
@@ -279,12 +279,12 @@ public:
 
   static CORBA::Octet const objectkey_prefix[TAO_OBJECTKEY_PREFIX_SIZE];
 
-  const TAO_Object_Adapter::poa_name &folded_name () const;
+  TAO_Object_Adapter::poa_name const &folded_name () const;
 
-  const TAO_Object_Adapter::poa_name &system_name () const;
+  TAO_Object_Adapter::poa_name const &system_name () const;
 
   static void check_for_valid_wait_for_completions (
-      const TAO_ORB_Core &orb_core,
+      TAO_ORB_Core const &orb_core,
       CORBA::Boolean wait_for_completion);
 
   /// ORB Core for POA.
@@ -301,7 +301,7 @@ public:
   CORBA::Boolean cleanup_in_progress ();
 
   /// Calls protected static method used when POACurrent is not appropriate.
-  static int parse_ir_object_key (const TAO::ObjectKey &object_key,
+  static int parse_ir_object_key (TAO::ObjectKey const &object_key,
                                   PortableServer::ObjectId &user_id);
 
   TAO_Object_Adapter &object_adapter ();
@@ -310,8 +310,8 @@ public:
 
   /// Create the correct stub, properly initialized with the
   /// attributes and policies attached to the current POA.
-  TAO_Stub* key_to_stub (const TAO::ObjectKey &key,
-                         const char *type_id,
+  TAO_Stub* key_to_stub (TAO::ObjectKey const &key,
+                         char const *type_id,
                          CORBA::Short priority);
 
   /// Accessor methods to POA state.
@@ -327,19 +327,19 @@ public:
 
   CORBA::ULong outstanding_requests () const;
 
-  const ACE_CString &name () const;
+  ACE_CString const &name () const;
 
   CORBA::Boolean waiting_destruction () const;
 
-  static void ort_adapter_factory_name (const char *name);
+  static void ort_adapter_factory_name (char const *name);
 
-  static const char *ort_adapter_factory_name ();
+  static char const *ort_adapter_factory_name ();
 
   /// Sets the value of TAO_POA_Static_Resources::imr_client_adapter_name_.
-  static void imr_client_adapter_name (const char *name);
+  static void imr_client_adapter_name (char const *name);
 
   /// Gets the value of TAO_POA_Static_Resources::imr_client_adapter_name_.
-  static const char *imr_client_adapter_name ();
+  static char const *imr_client_adapter_name ();
 
   CORBA::Object_ptr invoke_key_to_object ();
 
@@ -364,8 +364,8 @@ public:
 
   int rebind_using_user_id_and_system_id (
     PortableServer::Servant servant,
-    const PortableServer::ObjectId &user_id,
-    const PortableServer::ObjectId &system_id,
+    PortableServer::ObjectId const &user_id,
+    PortableServer::ObjectId const &system_id,
     TAO::Portable_Server::Servant_Upcall &servant_upcall);
 
   CORBA::Boolean servant_has_remaining_activations (
@@ -379,7 +379,7 @@ public:
     PortableServer::Servant servant,
     bool &wait_occurred_restart_call);
 
-  void deactivate_object_i (const PortableServer::ObjectId &oid);
+  void deactivate_object_i (PortableServer::ObjectId const &oid);
 
   CORBA::Boolean is_persistent () const;
 
@@ -387,14 +387,14 @@ public:
 
   bool has_system_id () const;
 
-  PortableServer::Servant find_servant (const PortableServer::ObjectId &system_id);
+  PortableServer::Servant find_servant (PortableServer::ObjectId const &system_id);
 
   TAO_Servant_Location servant_present (
-    const PortableServer::ObjectId &system_id,
+    PortableServer::ObjectId const &system_id,
     PortableServer::Servant &servant);
 
   PortableServer::Servant find_servant (
-        const PortableServer::ObjectId &system_id,
+        PortableServer::ObjectId const &system_id,
         TAO::Portable_Server::Servant_Upcall &servant_upcall,
         TAO::Portable_Server::POA_Current_Impl &poa_current_impl);
 
@@ -407,43 +407,43 @@ public:
    * servant exists and priority successfully retrieved.
    */
   int find_servant_priority (
-        const PortableServer::ObjectId &system_id,
+        PortableServer::ObjectId const &system_id,
         CORBA::Short &priority);
 
-  int unbind_using_user_id (const PortableServer::ObjectId &user_id);
+  int unbind_using_user_id (PortableServer::ObjectId const &user_id);
 
   void cleanup_servant (
     PortableServer::Servant servant,
-    const PortableServer::ObjectId &user_id);
+    PortableServer::ObjectId const &user_id);
 
   void post_invoke_servant_cleanup(
-    const PortableServer::ObjectId &system_id,
-    const TAO::Portable_Server::Servant_Upcall &servant_upcall);
+    PortableServer::ObjectId const &system_id,
+    TAO::Portable_Server::Servant_Upcall const &servant_upcall);
 
    bool validate_lifespan (
     CORBA::Boolean is_persistent,
-    const TAO::Portable_Server::Temporary_Creation_Time& creation_time) const;
+    TAO::Portable_Server::Temporary_Creation_Time const& creation_time) const;
 
   PortableServer::ObjectId *activate_object_i (
       PortableServer::Servant p_servant,
       CORBA::Short priority,
       bool &wait_occurred_restart_call);
 
-  CORBA::Object_ptr id_to_reference_i (const PortableServer::ObjectId &oid,
+  CORBA::Object_ptr id_to_reference_i (PortableServer::ObjectId const &oid,
                                        bool indirect);
 
   PortableServer::ObjectId *servant_to_id_i (PortableServer::Servant servant);
 
   TAO_SYNCH_CONDITION &servant_deactivation_condition ();
 
-  int is_poa_generated_id (const PortableServer::ObjectId &id);
+  int is_poa_generated_id (PortableServer::ObjectId const &id);
 
   /// Check the state of this POA
   void check_state ();
 
-  int delete_child (const String &child);
+  int delete_child (String const &child);
 
-  PortableServer::Servant user_id_to_servant_i (const PortableServer::ObjectId &oid);
+  PortableServer::Servant user_id_to_servant_i (PortableServer::ObjectId const &oid);
 
   virtual CORBA::ORB_ptr _get_orb ();
 
@@ -458,11 +458,11 @@ public:
 
   /// Hook - A servant has been activated.
   virtual void servant_activated_hook (PortableServer::Servant servant,
-                               const PortableServer::ObjectId& oid);
+                               PortableServer::ObjectId const& oid);
 
   /// Hook - A servant has been deactivated.
   virtual void servant_deactivated_hook (PortableServer::Servant servant,
-                                 const PortableServer::ObjectId& oid);
+                                 PortableServer::ObjectId const& oid);
 
 protected:
 #if (TAO_HAS_MINIMUM_POA == 0)
@@ -473,9 +473,9 @@ protected:
 
 #if ! defined (CORBA_E_MICRO)
   /// Template method for creating new POA's of this type.
-  virtual TAO_Root_POA *new_POA (const String &name,
+  virtual TAO_Root_POA *new_POA (String const &name,
                             PortableServer::POAManager_ptr poa_manager,
-                            const TAO_POA_Policy_Set &policies,
+                            TAO_POA_Policy_Set const &policies,
                             TAO_Root_POA *parent,
                             ACE_Lock &lock,
                             TAO_SYNCH_MUTEX &thread_lock,
@@ -483,15 +483,15 @@ protected:
                             TAO_Object_Adapter *object_adapter);
 
   PortableServer::POA_ptr create_POA_i (
-      const char *adapter_name,
+      char const *adapter_name,
       PortableServer::POAManager_ptr poa_manager,
-      const CORBA::PolicyList &policies);
+      CORBA::PolicyList const &policies);
 
-  PortableServer::POA_ptr create_POA_i (const String &adapter_name,
+  PortableServer::POA_ptr create_POA_i (String const &adapter_name,
                                         PortableServer::POAManager_ptr poa_manager,
-                                        const TAO_POA_Policy_Set &policies);
+                                        TAO_POA_Policy_Set const &policies);
 
-  TAO_Root_POA *find_POA_i (const ACE_CString &child_name,
+  TAO_Root_POA *find_POA_i (ACE_CString const &child_name,
                             CORBA::Boolean activate_it);
 #endif
 
@@ -510,35 +510,35 @@ protected:
   /// Method to notify the IOR Interceptors when there is a state
   /// changed not related to POAManager.
   void adapter_state_changed (
-      const TAO::ORT_Array &array_obj_ref_template,
+      TAO::ORT_Array const &array_obj_ref_template,
       PortableInterceptor::AdapterState state);
 
   /// Add the given tagged component to all profiles.
   void add_ior_component (TAO_MProfile & mprofile,
-                          const IOP::TaggedComponent & component);
+                          IOP::TaggedComponent const & component);
 
   /// Add the given tagged component to all profiles matching the given
   /// ProfileId.
   void add_ior_component_to_profile (TAO_MProfile & mprofile,
-                                     const IOP::TaggedComponent & component,
+                                     IOP::TaggedComponent const & component,
                                      IOP::ProfileId profile_id);
 
   /// Wrapper for the ORB's key_to_object that will alter the object pointer
   /// if the ImplRepo is used.
-  CORBA::Object_ptr key_to_object (const TAO::ObjectKey &key,
-                                   const char *type_id,
+  CORBA::Object_ptr key_to_object (TAO::ObjectKey const &key,
+                                   char const *type_id,
                                    TAO_ServantBase *servant,
                                    CORBA::Boolean collocated,
                                    CORBA::Short priority,
                                    bool indirect);
 
   /// Like key_to_stub() but assume that the ORB is not shutting down.
-  virtual TAO_Stub* key_to_stub_i (const TAO::ObjectKey &key,
-                                   const char *type_id,
+  virtual TAO_Stub* key_to_stub_i (TAO::ObjectKey const &key,
+                                   char const *type_id,
                                    CORBA::Short priority);
 
-  TAO_Stub *create_stub_object (const TAO::ObjectKey &object_key,
-                                const char *type_id,
+  TAO_Stub *create_stub_object (TAO::ObjectKey const &object_key,
+                                char const *type_id,
                                 CORBA::PolicyList *policy_list,
                                 TAO_Acceptor_Filter *filter,
                                 TAO_Acceptor_Registry &acceptor_registry);
@@ -546,7 +546,7 @@ protected:
   PortableServer::Servant get_servant_i ();
 
 protected:
-  void activate_object_with_id_i (const PortableServer::ObjectId &id,
+  void activate_object_with_id_i (PortableServer::ObjectId const &id,
                                   PortableServer::Servant p_servant,
                                   CORBA::Short priority,
                                   bool &wait_occurred_restart_call);
@@ -560,19 +560,19 @@ protected:
 
   void wait_for_completions (CORBA::Boolean wait_for_completion);
 
-  CORBA::Object_ptr create_reference_i (const char *intf,
+  CORBA::Object_ptr create_reference_i (char const *intf,
                                         CORBA::Short priority);
 
   CORBA::Object_ptr create_reference_with_id_i (
-      const PortableServer::ObjectId &oid,
-      const char *intf,
+      PortableServer::ObjectId const &oid,
+      char const *intf,
       CORBA::Short priority);
 
   PortableServer::Servant reference_to_servant_i (CORBA::Object_ptr reference);
 
   CORBA::Object_ptr servant_to_reference_i (PortableServer::Servant p_servant);
 
-  PortableServer::Servant id_to_servant_i (const PortableServer::ObjectId &oid);
+  PortableServer::Servant id_to_servant_i (PortableServer::ObjectId const &oid);
 
   /// Call the IORInterceptor::establish_components() method on all
   /// registered IORInterceptors.
@@ -592,9 +592,9 @@ protected:
 
   void set_id (TAO_Root_POA *parent);
 
-  TAO::ObjectKey *create_object_key (const PortableServer::ObjectId &id);
+  TAO::ObjectKey *create_object_key (PortableServer::ObjectId const &id);
 
-  static int parse_key (const TAO::ObjectKey &key,
+  static int parse_key (TAO::ObjectKey const &key,
                         TAO_Object_Adapter::poa_name &poa_system_name,
                         PortableServer::ObjectId &system_id,
                         CORBA::Boolean &is_root,
@@ -618,12 +618,12 @@ protected:
     PortableInterceptor::ObjectReferenceFactory *current_factory);
 
 
-  TAO_Servant_Location locate_servant_i (const PortableServer::ObjectId &id,
+  TAO_Servant_Location locate_servant_i (PortableServer::ObjectId const &id,
                                          PortableServer::Servant &servant);
 
   PortableServer::Servant locate_servant_i (
-      const char *operation,
-      const PortableServer::ObjectId &id,
+      char const *operation,
+      PortableServer::ObjectId const &id,
       TAO::Portable_Server::Servant_Upcall &servant_upcall,
       TAO::Portable_Server::POA_Current_Impl &poa_current_impl,
       bool &wait_occurred_restart_call);
@@ -631,8 +631,8 @@ protected:
 public:
   /// @todo Temporarily for servant retention
   CORBA::Object_ptr
-  invoke_key_to_object_helper_i (const char * repository_id,
-                                 const PortableServer::ObjectId & id);
+  invoke_key_to_object_helper_i (char const * repository_id,
+                                 PortableServer::ObjectId const & id);
 protected:
   /// Get the ORT adapter, in case there is no adapter yet, this method will
   /// try to create one and hold the POA lock
@@ -754,14 +754,14 @@ public:
   struct Key_To_Object_Params
   {
     PortableServer::ObjectId_var *system_id_ {};
-    const char *type_id_ {};
+    char const *type_id_ {};
     TAO_ServantBase *servant_ {};
     CORBA::Boolean collocated_ {false};
     CORBA::Short priority_ {TAO_INVALID_PRIORITY};
     bool indirect_ {false};
 
     void set (PortableServer::ObjectId_var &system_id,
-              const char *type_id,
+              char const *type_id,
               TAO_ServantBase *servant,
               CORBA::Boolean collocated,
               CORBA::Short priority,

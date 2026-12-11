@@ -18,7 +18,7 @@ ACE_ALLOC_HOOK_DEFINE (ACE_Message_Block)
 
 #if defined (ACE_ENABLE_TIMEPROBES)
 
-static const char *ACE_MB_Timeprobe_Description[] =
+static char const *ACE_MB_Timeprobe_Description[] =
 {
   "Message_Block::init_i - enter",
   "Message_Block::init_i - leave",
@@ -71,7 +71,7 @@ ACE_Message_Block::data_block (ACE_Data_Block *db)
 }
 
 int
-ACE_Message_Block::copy (const char *buf, size_t n)
+ACE_Message_Block::copy (char const *buf, size_t n)
 {
   ACE_TRACE ("ACE_Message_Block::copy");
 
@@ -95,7 +95,7 @@ ACE_Message_Block::copy (const char *buf, size_t n)
 }
 
 int
-ACE_Message_Block::copy (const char *buf)
+ACE_Message_Block::copy (char const *buf)
 {
   ACE_TRACE ("ACE_Message_Block::copy");
 
@@ -256,7 +256,7 @@ ACE_Message_Block::total_size_and_length (size_t &mb_size,
 {
   ACE_TRACE ("ACE_Message_Block::total_size_and_length");
 
-  for (const ACE_Message_Block *i = this;
+  for (ACE_Message_Block const *i = this;
        i != nullptr;
        i = i->cont ())
     {
@@ -271,7 +271,7 @@ ACE_Message_Block::total_size () const
   ACE_TRACE ("ACE_Message_Block::total_size");
 
   size_t size = 0;
-  for (const ACE_Message_Block *i = this;
+  for (ACE_Message_Block const *i = this;
        i != nullptr;
        i = i->cont ())
     size += i->size ();
@@ -285,7 +285,7 @@ ACE_Message_Block::total_length () const
   ACE_TRACE ("ACE_Message_Block::total_length");
 
   size_t length = 0;
-  for (const ACE_Message_Block *i = this;
+  for (ACE_Message_Block const *i = this;
        i != nullptr;
        i = i->cont ())
     length += i->length ();
@@ -300,7 +300,7 @@ ACE_Message_Block::total_capacity () const
 
   size_t size = 0;
 
-  for (const ACE_Message_Block *i = this;
+  for (ACE_Message_Block const *i = this;
        i != nullptr;
        i = i->cont ())
     size += i->capacity ();
@@ -331,7 +331,7 @@ ACE_Data_Block::ACE_Data_Block ()
 
 ACE_Data_Block::ACE_Data_Block (size_t size,
                                 ACE_Message_Block::ACE_Message_Type msg_type,
-                                const char *msg_data,
+                                char const *msg_data,
                                 ACE_Allocator *allocator_strategy,
                                 ACE_Lock *locking_strategy,
                                 ACE_Message_Block::Message_Flags flags,
@@ -382,7 +382,7 @@ ACE_Data_Block::ACE_Data_Block (size_t size,
   this->cur_size_ = this->max_size_ = size;
 }
 
-ACE_Message_Block::ACE_Message_Block (const char *data,
+ACE_Message_Block::ACE_Message_Block (char const *data,
                                       size_t size,
                                       unsigned long priority)
   : flags_ (0),
@@ -433,12 +433,12 @@ ACE_Message_Block::ACE_Message_Block (ACE_Allocator *message_block_allocator)
 ACE_Message_Block::ACE_Message_Block (size_t size,
                                       ACE_Message_Type msg_type,
                                       ACE_Message_Block *msg_cont,
-                                      const char *msg_data,
+                                      char const *msg_data,
                                       ACE_Allocator *allocator_strategy,
                                       ACE_Lock *locking_strategy,
                                       unsigned long priority,
-                                      const ACE_Time_Value &execution_time,
-                                      const ACE_Time_Value &deadline_time,
+                                      ACE_Time_Value const &execution_time,
+                                      ACE_Time_Value const &deadline_time,
                                       ACE_Allocator *data_block_allocator,
                                       ACE_Allocator *message_block_allocator)
   :flags_ (0),
@@ -467,12 +467,12 @@ int
 ACE_Message_Block::init (size_t size,
                          ACE_Message_Type msg_type,
                          ACE_Message_Block *msg_cont,
-                         const char *msg_data,
+                         char const *msg_data,
                          ACE_Allocator *allocator_strategy,
                          ACE_Lock *locking_strategy,
                          unsigned long priority,
-                         const ACE_Time_Value &execution_time,
-                         const ACE_Time_Value &deadline_time,
+                         ACE_Time_Value const &execution_time,
+                         ACE_Time_Value const &deadline_time,
                          ACE_Allocator *data_block_allocator,
                          ACE_Allocator *message_block_allocator)
 {
@@ -494,7 +494,7 @@ ACE_Message_Block::init (size_t size,
 }
 
 int
-ACE_Message_Block::init (const char *data, size_t size)
+ACE_Message_Block::init (char const *data, size_t size)
 {
   ACE_TRACE ("ACE_Message_Block::init");
   // Should we also initialize all the other fields, as well?
@@ -517,13 +517,13 @@ ACE_Message_Block::init (const char *data, size_t size)
 ACE_Message_Block::ACE_Message_Block (size_t size,
                                       ACE_Message_Type msg_type,
                                       ACE_Message_Block *msg_cont,
-                                      const char *msg_data,
+                                      char const *msg_data,
                                       ACE_Allocator *allocator_strategy,
                                       ACE_Lock *locking_strategy,
                                       Message_Flags flags,
                                       unsigned long priority,
-                                      const ACE_Time_Value &execution_time,
-                                      const ACE_Time_Value &deadline_time,
+                                      ACE_Time_Value const &execution_time,
+                                      ACE_Time_Value const &deadline_time,
                                       ACE_Data_Block *db,
                                       ACE_Allocator *data_block_allocator,
                                       ACE_Allocator *message_block_allocator)
@@ -574,7 +574,7 @@ ACE_Message_Block::ACE_Message_Block (ACE_Data_Block *data_block,
                 ACE_TEXT ("ACE_Message_Block")));
 }
 
-ACE_Message_Block::ACE_Message_Block (const ACE_Message_Block &mb,
+ACE_Message_Block::ACE_Message_Block (ACE_Message_Block const &mb,
                                       size_t align)
   :flags_ (0),
    data_block_ (nullptr)
@@ -669,13 +669,13 @@ int
 ACE_Message_Block::init_i (size_t size,
                            ACE_Message_Type msg_type,
                            ACE_Message_Block *msg_cont,
-                           const char *msg_data,
+                           char const *msg_data,
                            ACE_Allocator *allocator_strategy,
                            ACE_Lock *locking_strategy,
                            Message_Flags flags,
                            unsigned long priority,
-                           const ACE_Time_Value &execution_time,
-                           const ACE_Time_Value &deadline_time,
+                           ACE_Time_Value const &execution_time,
+                           ACE_Time_Value const &deadline_time,
                            ACE_Data_Block *db,
                            ACE_Allocator *data_block_allocator,
                            ACE_Allocator *message_block_allocator)
@@ -1012,7 +1012,7 @@ ACE_Message_Block::duplicate () const
 
   ACE_Message_Block *nb_top = nullptr;
   ACE_Message_Block *nb = nullptr;
-  const ACE_Message_Block *current = this;
+  ACE_Message_Block const *current = this;
 
   // Increment the reference counts of all the continuation messages.
   while (current)
@@ -1102,7 +1102,7 @@ ACE_Message_Block::duplicate () const
 }
 
 ACE_Message_Block *
-ACE_Message_Block::duplicate (const ACE_Message_Block *mb)
+ACE_Message_Block::duplicate (ACE_Message_Block const *mb)
 {
   ACE_TRACE ("ACE_Message_Block::duplicate");
   if (mb == nullptr)
@@ -1142,8 +1142,8 @@ ACE_Data_Block::clone_nocopy (ACE_Message_Block::Message_Flags mask,
 
   // You always want to clear this one to prevent memory leaks but you
   // might add some others later.
-  const ACE_Message_Block::Message_Flags always_clear = ACE_Message_Block::DONT_DELETE;
-  const size_t newsize = max_size == 0 ? this->max_size_ : max_size;
+  ACE_Message_Block::Message_Flags const always_clear = ACE_Message_Block::DONT_DELETE;
+  size_t const newsize = max_size == 0 ? this->max_size_ : max_size;
   ACE_Data_Block *nb = nullptr;
 
   ACE_NEW_MALLOC_RETURN (nb,
@@ -1179,7 +1179,7 @@ ACE_Message_Block::clone (Message_Flags mask) const
 {
   ACE_TRACE ("ACE_Message_Block::clone");
 
-  const ACE_Message_Block *old_message_block = this;
+  ACE_Message_Block const *old_message_block = this;
   ACE_Message_Block *new_message_block {};
   ACE_Message_Block *new_previous_message_block {};
   ACE_Message_Block *new_root_message_block {};

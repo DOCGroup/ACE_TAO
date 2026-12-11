@@ -51,7 +51,7 @@ public:
 
   /// constructor...
   TAO_CEC_ProxyPushConsumer (TAO_CEC_EventChannel* event_channel,
-                             const ACE_Time_Value &timeout);
+                             ACE_Time_Value const &timeout);
 
   /// destructor...
   ~TAO_CEC_ProxyPushConsumer () override;

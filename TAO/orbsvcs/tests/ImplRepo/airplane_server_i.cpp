@@ -176,7 +176,7 @@ Airplane_Server_i::init (int argc, ACE_TCHAR** argv)
           ACE_OS::fclose (this->pid_output_file_);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Airplane_Server_i::init");
       throw;
@@ -203,7 +203,7 @@ Airplane_Server_i::run ()
       if (tvEnd - tvStart > tv - ACE_Time_Value(5))
         return 1;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Airplane_Server_i::run");
       throw;

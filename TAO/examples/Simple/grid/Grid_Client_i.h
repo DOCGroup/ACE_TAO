@@ -35,7 +35,7 @@ public:
   ~Grid_Client_i ();
 
   /// Execute the methods.
-  int run (const char *, int, ACE_TCHAR *[]);
+  int run (char const *, int, ACE_TCHAR *[]);
 
   /// Parses the command line arguments.
   int parse_args (int argc, ACE_TCHAR *argv[]);

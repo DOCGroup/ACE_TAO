@@ -55,7 +55,7 @@ TAO_EC_Kokyu_Dispatching::setup_lanes ()
     {
       this->scheduler_->get_config_infos(configs.out());
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       // Ignore exceptions..
     }
@@ -104,7 +104,7 @@ TAO_EC_Kokyu_Dispatching::shutdown ()
 void
 TAO_EC_Kokyu_Dispatching::push (TAO_EC_ProxyPushSupplier* proxy,
                                 RtecEventComm::PushConsumer_ptr consumer,
-                                const RtecEventComm::EventSet& event,
+                                RtecEventComm::EventSet const& event,
                                 TAO_EC_QOS_Info&     qos_info)
 {
   RtecEventComm::EventSet event_copy = event;
@@ -182,7 +182,7 @@ TAO_EC_Kokyu_Push_Command::execute ()
       this->proxy_->push_to_consumer (this->consumer_.in (),
                                       this->event_);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       return -1;
     }

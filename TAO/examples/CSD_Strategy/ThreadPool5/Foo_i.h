@@ -25,32 +25,32 @@ class Foo_i : public virtual POA_Foo
     virtual void op5();
 
     virtual CORBA::Boolean op6 (
-        const char * user_name,
+        char const * user_name,
         char *& message);
 
     virtual void test_unbounded_string_arg (
-        const char * message);
+        char const * message);
 
     virtual void test_bounded_string_arg (
-        const char * message);
+        char const * message);
 
     virtual void test_fixed_array_arg (
-        const ::Fixed_Array message);
+        ::Fixed_Array const message);
 
     virtual void test_var_array_arg (
-        const ::Var_Array messages);
+        ::Var_Array const messages);
 
     virtual void test_bounded_var_size_arg (
-        const ::Bounded_Var_Size & message);
+        ::Bounded_Var_Size const & message);
 
     virtual void test_unbounded_var_size_arg (
-        const ::Unbounded_Var_Size & message);
+        ::Unbounded_Var_Size const & message);
 
     virtual void test_fixed_size_arg (
-        const ::TimeOfDay & t);
+        ::TimeOfDay const & t);
 
     virtual void test_fixed_size_arg_two_way (
-        const ::TimeOfDay & t);
+        ::TimeOfDay const & t);
 
     virtual void test_special_basic_arg (
         ::CORBA::Boolean value);

@@ -43,6 +43,6 @@ class ConfigValueFactory : public CORBA::ValueFactoryBase
 class ConfigValueImpl : public ::OBV_demo::value::idl::ConfigValue
 {
 public:
-  ConfigValueImpl (const char* name, const char* value);
+  ConfigValueImpl (char const* name, char const* value);
 };
 

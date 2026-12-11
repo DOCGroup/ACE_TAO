@@ -19,7 +19,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Constuct from event
 TAO_Notify_Method_Request_Dispatch::TAO_Notify_Method_Request_Dispatch (
-      const TAO_Notify_Event * event,
+      TAO_Notify_Event const * event,
       TAO_Notify_ProxySupplier* proxy_supplier,
       bool filtering)
   : TAO_Notify_Method_Request_Event (event)
@@ -30,7 +30,7 @@ TAO_Notify_Method_Request_Dispatch::TAO_Notify_Method_Request_Dispatch (
 
 // Construct from a delivery rquest
 TAO_Notify_Method_Request_Dispatch::TAO_Notify_Method_Request_Dispatch (
-      const TAO_Notify::Delivery_Request_Ptr & delivery,
+      TAO_Notify::Delivery_Request_Ptr const & delivery,
       TAO_Notify_ProxySupplier* proxy_supplier,
       bool filtering)
   : TAO_Notify_Method_Request_Event (delivery)
@@ -43,8 +43,8 @@ TAO_Notify_Method_Request_Dispatch::TAO_Notify_Method_Request_Dispatch (
 // event is passed separately because we may be using a copy
 // of the one in the previous method request
 TAO_Notify_Method_Request_Dispatch::TAO_Notify_Method_Request_Dispatch (
-      const TAO_Notify_Method_Request_Event & request,
-      const TAO_Notify_Event * event,
+      TAO_Notify_Method_Request_Event const & request,
+      TAO_Notify_Event const * event,
       TAO_Notify_ProxySupplier* proxy_supplier,
       bool filtering)
   : TAO_Notify_Method_Request_Event (request, event)
@@ -89,7 +89,7 @@ int TAO_Notify_Method_Request_Dispatch::execute_i ()
           consumer->deliver (this);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       if (TAO_debug_level > 0)
         ex._tao_print_exception (
@@ -182,7 +182,7 @@ TAO_Notify_Method_Request_Dispatch::unmarshal (
 // event is passed separately because we may be using a copy
 // of the one in the previous method request
 TAO_Notify_Method_Request_Dispatch_Queueable::TAO_Notify_Method_Request_Dispatch_Queueable (
-      const TAO_Notify_Method_Request_Event & request,
+      TAO_Notify_Method_Request_Event const & request,
       TAO_Notify_Event::Ptr & event,
       TAO_Notify_ProxySupplier* proxy_supplier,
       bool filtering)
@@ -195,7 +195,7 @@ TAO_Notify_Method_Request_Dispatch_Queueable::TAO_Notify_Method_Request_Dispatch
   /// Constuct construct from Delivery Request
   /// should ONLY be used by unmarshall
 TAO_Notify_Method_Request_Dispatch_Queueable::TAO_Notify_Method_Request_Dispatch_Queueable (
-        const TAO_Notify::Delivery_Request_Ptr & request,
+        TAO_Notify::Delivery_Request_Ptr const & request,
         TAO_Notify_ProxySupplier* proxy_supplier,
         bool filtering)
   : TAO_Notify_Method_Request_Dispatch (request, request->event ().get (), proxy_supplier, filtering)
@@ -219,7 +219,7 @@ TAO_Notify_Method_Request_Dispatch_Queueable::execute ()
 
   /// Constuct construct from another method request
 TAO_Notify_Method_Request_Dispatch_No_Copy::TAO_Notify_Method_Request_Dispatch_No_Copy (
-      const TAO_Notify_Method_Request_Event & request,
+      TAO_Notify_Method_Request_Event const & request,
       TAO_Notify_ProxySupplier* proxy_supplier,
       bool filtering)
   : TAO_Notify_Method_Request_Dispatch (request, request.event (), proxy_supplier, filtering)

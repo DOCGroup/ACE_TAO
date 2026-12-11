@@ -6,7 +6,7 @@
 #include "Stopwatch_display.h"
 #include "timer.h"
 
-const ACE_TCHAR *ior_output_file = 0;
+ACE_TCHAR const *ior_output_file = 0;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -124,7 +124,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       orb->run ();
 #endif /*ACE_HAS_THREADS*/
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

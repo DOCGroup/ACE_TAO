@@ -66,7 +66,7 @@ public:
 
   virtual void add_interceptor (
       PortableInterceptor::IORInterceptor_ptr interceptor,
-      const CORBA::PolicyList& policies) = 0;
+      CORBA::PolicyList const& policies) = 0;
 
   virtual void destroy_interceptors () = 0;
 
@@ -85,11 +85,11 @@ public:
   virtual void components_established (PortableInterceptor::IORInfo_ptr info) = 0;
 
   virtual void adapter_state_changed (
-      const TAO::ObjectReferenceTemplate_Array &array_obj_ref_template,
+      TAO::ObjectReferenceTemplate_Array const &array_obj_ref_template,
       PortableInterceptor::AdapterState state) = 0;
 
   virtual void adapter_manager_state_changed (
-      const char * id,
+      char const * id,
       PortableInterceptor::AdapterState state) = 0;
 };
 

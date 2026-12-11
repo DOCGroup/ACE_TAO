@@ -86,7 +86,7 @@ public:
   virtual ~Acceptor ();
 
   void stop ();
-  int start (const ACE_INET_Addr & addr);
+  int start (ACE_INET_Addr const & addr);
 
   // virtual from ACE_Acceptor<Receiver,ACE_SOCK_ACCEPTOR>
   virtual int make_svc_handler (Receiver * & sh);
@@ -169,7 +169,7 @@ public:
   virtual ~Connector ();
 
   void stop ();
-  int  start (const ACE_INET_Addr & addr , int num);
+  int  start (ACE_INET_Addr const & addr , int num);
 
   // virtual from ACE_Connector<>
   virtual int make_svc_handler (Sender * & sh);

@@ -113,13 +113,13 @@ public:
   void destroy ();
 
   /// CosNotifyComm::NotifySubscribe.
-  void subscription_change (const CosNotification::EventTypeSeq& added,
-                            const CosNotification::EventTypeSeq& removed);
+  void subscription_change (CosNotification::EventTypeSeq const& added,
+                            CosNotification::EventTypeSeq const& removed);
 
   /// CosNotification::QoSAdmin.
   CosNotification::QoSProperties* get_qos ();
-  void set_qos (const CosNotification::QoSProperties&);
-  void validate_qos (const CosNotification::QoSProperties&,
+  void set_qos (CosNotification::QoSProperties const&);
+  void validate_qos (CosNotification::QoSProperties const&,
                      CosNotification::NamedPropertyRangeSeq_out);
 
   /// CosNotifyFilter::FilterAdmin.

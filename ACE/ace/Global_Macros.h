@@ -123,7 +123,7 @@
 #endif /* !ACE_GUARD_RETURN */
 #if !defined (ACE_GUARD_CONST_ACTION)
 #define ACE_GUARD_CONST_ACTION(MUTEX, OBJ, LOCK, ACTION, REACTION) \
-   const ACE_Guard< MUTEX > OBJ (LOCK); \
+   ACE_Guard< MUTEX > const OBJ (LOCK); \
    if (OBJ.locked () != 0) { ACTION; } \
    else { REACTION; }
 #endif /* !ACE_GUARD_CONST_ACTION */

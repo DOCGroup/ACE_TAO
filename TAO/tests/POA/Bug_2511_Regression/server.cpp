@@ -62,14 +62,14 @@ class Servant_Locator :
 public:
   Servant_Locator (PortableServer::POA_ptr poa);
 
-  ::PortableServer::Servant preinvoke (const PortableServer::ObjectId &,
+  ::PortableServer::Servant preinvoke (PortableServer::ObjectId const &,
                                        PortableServer::POA_ptr,
-                                       const char *,
+                                       char const *,
                                        PortableServer::ServantLocator::Cookie &);
 
-  void postinvoke (const PortableServer::ObjectId &,
+  void postinvoke (PortableServer::ObjectId const &,
                    PortableServer::POA_ptr,
-                   const char *,
+                   char const *,
                    PortableServer::ServantLocator::Cookie,
                    PortableServer::Servant);
 
@@ -82,9 +82,9 @@ Servant_Locator::Servant_Locator (PortableServer::POA_ptr poa)
 }
 
 ::PortableServer::Servant
-Servant_Locator::preinvoke (const PortableServer::ObjectId &oid,
+Servant_Locator::preinvoke (PortableServer::ObjectId const &oid,
                             PortableServer::POA_ptr,
-                            const char *op,
+                            char const *op,
                             PortableServer::ServantLocator::Cookie &)
 {
   CORBA::String_var name =
@@ -112,9 +112,9 @@ Servant_Locator::preinvoke (const PortableServer::ObjectId &oid,
 }
 
 void
-Servant_Locator::postinvoke (const PortableServer::ObjectId &oid,
+Servant_Locator::postinvoke (PortableServer::ObjectId const &oid,
                              PortableServer::POA_ptr,
-                             const char *op,
+                             char const *op,
                              PortableServer::ServantLocator::Cookie,
                              PortableServer::Servant)
 {
@@ -192,7 +192,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
           testObject->exceptional();
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           ACE_DEBUG ((LM_DEBUG, "exceptional() yielded exception\n"));
           caught = true;
@@ -204,7 +204,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
           testObject->notexisting();
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           ACE_DEBUG ((LM_DEBUG, "notexisting() yielded exception\n"));
           caught = true;
@@ -213,7 +213,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught");
       ++errorCount;

@@ -23,7 +23,7 @@ Server_Task::svc ()
           Test::Payload_var result =
             this->echo_->echo_payload (pload);
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           stop_loop = 1;
         }

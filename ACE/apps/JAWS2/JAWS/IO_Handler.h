@@ -149,21 +149,21 @@ public:
 
   /// This method will be called when an asynchronous read completes on
   /// a stream.
-  virtual void handle_read_stream (const ACE_Asynch_Read_Stream::Result
+  virtual void handle_read_stream (ACE_Asynch_Read_Stream::Result const
                                    &result);
 
   /// This method will be called when an asynchronous write completes
   /// on a stream.
-  virtual void handle_write_stream (const ACE_Asynch_Write_Stream::Result
+  virtual void handle_write_stream (ACE_Asynch_Write_Stream::Result const
                                     &result);
 
   /// This method will be called when an asynchronous transmit file
   /// completes.
-  virtual void handle_transmit_file (const ACE_Asynch_Transmit_File::Result
+  virtual void handle_transmit_file (ACE_Asynch_Transmit_File::Result const
                                      &result);
 
   /// This method will be called when an asynchronous accept completes.
-  virtual void handle_accept (const ACE_Asynch_Accept::Result &result);
+  virtual void handle_accept (ACE_Asynch_Accept::Result const &result);
 
   virtual void handler (JAWS_Asynch_IO_Handler *ioh);
   virtual JAWS_Asynch_IO_Handler * handler ();
@@ -174,7 +174,7 @@ public:
   virtual void open (ACE_HANDLE h, ACE_Message_Block &mb);
 
   /// Receives the ACT.
-  virtual void act (const void *act_ref);
+  virtual void act (void const *act_ref);
 
   //virtual ACE_HANDLE handle () const;
 

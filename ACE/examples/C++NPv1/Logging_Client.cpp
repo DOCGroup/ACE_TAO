@@ -30,12 +30,12 @@ public:
   ACE_SOCK_Stream &peer () { return logging_peer_; }
 
   //FUZZ: disable check_for_lack_ACE_OS
-  int send (const ACE_Log_Record &log_record) {
+  int send (ACE_Log_Record const &log_record) {
   //FUZZ: enable check_for_lack_ACE_OS
 
     // Serialize the log record using a CDR stream, allocate
     // enough space for the complete <ACE_Log_Record>.
-    const size_t max_payload_size =
+    size_t const max_payload_size =
      4 // type()
      + 8 // timestamp
      + 4 // process id

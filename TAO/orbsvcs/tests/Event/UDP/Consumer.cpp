@@ -52,7 +52,7 @@ Consumer::disconnect ()
       // Disconnect from the proxy
       this->proxy_->disconnect_push_supplier ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       // Ignore exceptions
     }
@@ -69,7 +69,7 @@ Consumer::disconnect ()
 }
 
 void
-Consumer::push (const RtecEventComm::EventSet& events)
+Consumer::push (RtecEventComm::EventSet const& events)
 {
   if (events.length () == 0)
     {
@@ -101,7 +101,7 @@ Consumer::push (const RtecEventComm::EventSet& events)
         }
       else
         {
-          const char* mystring = 0;
+          char const* mystring = 0;
           if (events[i].data.any_value >>= mystring)
             {
               ACE_DEBUG ((LM_DEBUG, "Consumer (%P|%t): Received message <%d>: %C\n",

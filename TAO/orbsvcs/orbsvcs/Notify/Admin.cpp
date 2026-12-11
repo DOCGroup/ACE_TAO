@@ -126,7 +126,7 @@ TAO_Notify_Admin::save_persistent (TAO_Notify::Topology_Saver& saver)
       TAO_Notify::NVPList attrs;
       this->save_attrs(attrs);
 
-      const char* type = this->get_admin_type_name();
+      char const* type = this->get_admin_type_name();
 
       bool want_all_children =
         saver.begin_object(this->id(), type, attrs, changed);
@@ -161,10 +161,10 @@ TAO_Notify_Admin::save_attrs (TAO_Notify::NVPList& attrs)
 }
 
 void
-TAO_Notify_Admin::load_attrs(const TAO_Notify::NVPList& attrs)
+TAO_Notify_Admin::load_attrs(TAO_Notify::NVPList const& attrs)
 {
   TAO_Notify_Object::load_attrs (attrs);
-  const char* value = nullptr;
+  char const* value = nullptr;
   if (attrs.find ("InterFilterGroupOperator", value))
     {
       this->filter_operator_ = static_cast <CosNotifyChannelAdmin::InterFilterGroupOperator> (ACE_OS::atoi (value));
@@ -177,9 +177,9 @@ TAO_Notify_Admin::load_attrs(const TAO_Notify::NVPList& attrs)
 }
 
 TAO_Notify::Topology_Object*
-TAO_Notify_Admin::load_child (const ACE_CString &type,
+TAO_Notify_Admin::load_child (ACE_CString const &type,
                               CORBA::Long id,
-                              const TAO_Notify::NVPList& attrs)
+                              TAO_Notify::NVPList const& attrs)
 {
   ACE_UNUSED_ARG (attrs);
   TAO_Notify::Topology_Object* result = this;

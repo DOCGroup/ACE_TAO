@@ -62,7 +62,7 @@ TAO_Concurrency_Server::init (CORBA::ORB_ptr orb,
                   "listening as object <%s>\n",
                   str.in ()));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Concurrency Service");
       return CORBA::Object::_nil ();
@@ -81,7 +81,7 @@ TAO_Concurrency_Server::fini ()
 
       this->poa_->deactivate_object (id.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       if (TAO_debug_level > 0)
         {

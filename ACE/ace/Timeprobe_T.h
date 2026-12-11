@@ -84,10 +84,10 @@ public:
   void timeprobe (u_long event);
 
   /// Record a time. @a id is used to describe this time probe.
-  void timeprobe (const char *id);
+  void timeprobe (char const *id);
 
   /// Record event descriptions.
-  int event_descriptions (const char **descriptions,
+  int event_descriptions (char const **descriptions,
                           u_long minimum_id);
 
   /// Print the time probes.
@@ -102,7 +102,7 @@ public:
   void increase_size (u_long size);
 
   /// Not implemented (stupid MSVC won't let it be protected).
-  ACE_Timeprobe_Ex (const ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR> &);
+  ACE_Timeprobe_Ex (ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR> const &);
 
   // = (Somewhat private) Accessors
 
@@ -113,7 +113,7 @@ public:
   ACE_Unbounded_Set<ACE_Event_Descriptions> &sorted_event_descriptions ();
 
   /// Find description of event @a i
-  const char *find_description_i (u_long i);
+  char const *find_description_i (u_long i);
 
   /// Sort event descriptions
   void sort_event_descriptions_i ();

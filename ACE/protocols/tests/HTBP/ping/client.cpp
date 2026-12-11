@@ -14,8 +14,8 @@
 #include "ace/HTBP/HTBP_ID_Requestor.h"
 #include "ace/HTBP/HTBP_Environment.h"
 
-const ACE_TCHAR * remote_host = 0;
-const ACE_TCHAR * config_file = 0;
+ACE_TCHAR const * remote_host = 0;
+ACE_TCHAR const * config_file = 0;
 unsigned int remote_port = 8088;
 
 int

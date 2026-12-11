@@ -42,7 +42,7 @@ public:
   };
 
   /// Human Readable operation name.
-  static const char * const opname[];
+  static char const * const opname[];
 
   // = Specify how to select offers.
   enum ACE_Selection_Criteria
@@ -53,7 +53,7 @@ public:
     INVALID_SELECTION           // Invalid.
   };
 
-  static const char * const selection_name[];
+  static char const * const selection_name[];
 
     /// errno will set to one of these value.
   enum ACE_URL_Locator_Error
@@ -70,7 +70,7 @@ public:
   // Possible error code of URL_Locator.
 
   /// Human readable error status.
-  static const char * const err_name[];
+  static char const * const err_name[];
 
   /// Default destructor.
   virtual ~ACE_URL_Locator () = 0;
@@ -82,8 +82,8 @@ public:
    * <offer> so users must deallocate it after use.
    */
   virtual int url_query (const ACE_Selection_Criteria how,
-                         const ACE_URL_Property_Seq *pseq,
-                         const size_t how_many,
+                         ACE_URL_Property_Seq const *pseq,
+                         size_t const how_many,
                          size_t &num_query,
                          ACE_URL_Offer_Seq *offer) = 0;
 
@@ -92,20 +92,20 @@ public:
                             ACE_WString &offer_id) = 0;
 
   /// Withdraw an offer.  return 0 if succeed, -1 otherwise.
-  virtual int withdraw_offer (const ACE_WString &offer_id) = 0;
+  virtual int withdraw_offer (ACE_WString const &offer_id) = 0;
 
   /// Query a specific offer.
-  virtual int describe_offer (const ACE_WString &offer_id,
+  virtual int describe_offer (ACE_WString const &offer_id,
                               ACE_URL_Offer *offer) = 0;
 
   /// Modify a previously registered offer.
-  virtual int modify_offer (const ACE_WString &offer_id,
-                            const ACE_WString *url = 0,
-                            const ACE_URL_Property_Seq *del = 0,
-                            const ACE_URL_Property_Seq *modify = 0) = 0;
+  virtual int modify_offer (ACE_WString const &offer_id,
+                            ACE_WString const *url = 0,
+                            ACE_URL_Property_Seq const *del = 0,
+                            ACE_URL_Property_Seq const *modify = 0) = 0;
 
   /// Provide a human readable error status.
-  virtual const char *error_status ();
+  virtual char const *error_status ();
 };
 
 #endif /* ACE_WEB_LOCATOR_H */

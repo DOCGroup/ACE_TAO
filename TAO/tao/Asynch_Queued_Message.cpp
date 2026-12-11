@@ -46,7 +46,7 @@ TAO_Asynch_Queued_Message::TAO_Asynch_Queued_Message (
 TAO_Asynch_Queued_Message::TAO_Asynch_Queued_Message (char *buf,
                                                       TAO_ORB_Core *oc,
                                                       size_t size,
-                                                      const ACE_Time_Value &abs_timeout,
+                                                      ACE_Time_Value const &abs_timeout,
                                                       ACE_Allocator *alloc,
                                                       bool is_heap_allocated)
   : TAO_Queued_Message (oc, alloc, is_heap_allocated)

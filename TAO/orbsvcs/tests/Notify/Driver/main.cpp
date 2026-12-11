@@ -17,7 +17,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       driver.run ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (ACE_TEXT("Error:\n"));
       return 1;

@@ -87,12 +87,12 @@ public:
 
   ImR_Activator_i ();
 
-  void start_server (const char* name,
-                     const char* cmdline,
-                     const char* dir,
+  void start_server (char const* name,
+                     char const* cmdline,
+                     char const* dir,
                      const ImplementationRepository::EnvironmentList & env);
 
-  CORBA::Boolean kill_server (const char* name, CORBA::Long pid, CORBA::Short signum);
+  CORBA::Boolean kill_server (char const* name, CORBA::Long pid, CORBA::Short signum);
 
   CORBA::Boolean still_alive (CORBA::Long pid);
 
@@ -104,7 +104,7 @@ public:
   /// Cleans up any state created by init*.
   int fini ();
 
-  int handle_timeout (const ACE_Time_Value &, const void *tok);
+  int handle_timeout (ACE_Time_Value const &, void const *tok);
 
   /// Runs the orb.
   int run ();
@@ -122,7 +122,7 @@ private:
   int handle_exit (ACE_Process * process);
   int handle_exit_i (pid_t pid);
 
-  bool still_running_i (const char *name, pid_t& pid);
+  bool still_running_i (char const *name, pid_t& pid);
 
   bool in_upcall ();
 

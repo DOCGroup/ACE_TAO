@@ -51,7 +51,7 @@ public:
   virtual ~File_Parser ();
 
   // = Open and Close the file specified
-  int open (const ACE_TCHAR filename[]);
+  int open (ACE_TCHAR const filename[]);
   int close ();
 
   virtual FPRT::Return_Type read_entry (ENTRY &entry,

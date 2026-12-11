@@ -28,9 +28,9 @@ public:
 
   virtual void send_message (
     DevGuide::AMH_MessengerResponseHandler_ptr _tao_rh,
-    const char * user_name,
-    const char * subject,
-    const char * message
+    char const * user_name,
+    char const * subject,
+    char const * message
   );
 };
 

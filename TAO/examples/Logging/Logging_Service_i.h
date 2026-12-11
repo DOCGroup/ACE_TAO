@@ -57,7 +57,7 @@ public:
 
   /// This function creates and returns a logger with the given <name>.
   /// Currently, <name> is unused.
-  Logger_ptr make_logger (const char *name);
+  Logger_ptr make_logger (char const *name);
 
 private:
   /// Parses the commandline arguments.
@@ -87,7 +87,7 @@ private:
 
   /// The id to give the Logger_Factory instance (defaults to
   /// "LoggingService")
-  const ACE_TCHAR* service_name_;
+  ACE_TCHAR const* service_name_;
 };
 
 #endif /* _LOG_SERVER_H */

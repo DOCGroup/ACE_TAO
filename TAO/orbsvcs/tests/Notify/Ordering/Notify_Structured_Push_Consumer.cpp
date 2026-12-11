@@ -9,7 +9,7 @@
 #include "ace/OS_NS_unistd.h"
 
 Notify_Structured_Push_Consumer::Notify_Structured_Push_Consumer (
-                                            const char* name,
+                                            char const* name,
                                             CORBA::Short policy,
                                             bool use_ordering,
                                             int expected,
@@ -61,7 +61,7 @@ Notify_Structured_Push_Consumer::_connect (
 
 void
 Notify_Structured_Push_Consumer::push_structured_event (
-                          const CosNotification::StructuredEvent& event)
+                          CosNotification::StructuredEvent const& event)
 {
   ACE_DEBUG((LM_DEBUG, "-"));
   if (count_ == 0)

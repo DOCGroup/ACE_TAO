@@ -25,7 +25,7 @@ TAO_Notify_CosEC_ProxyPushConsumer::release ()
 }
 
 void
-TAO_Notify_CosEC_ProxyPushConsumer::push (const CORBA::Any& any)
+TAO_Notify_CosEC_ProxyPushConsumer::push (CORBA::Any const& any)
 {
   // Check if we should proceed at all.
   if (this->admin_properties().reject_new_events () == 1
@@ -65,7 +65,7 @@ TAO_Notify_CosEC_ProxyPushConsumer::disconnect_push_consumer ()
   this->destroy ();
 }
 
-const char *
+char const *
 TAO_Notify_CosEC_ProxyPushConsumer::get_proxy_type_name () const
 {
   return "ec_proxy_push_consumer";

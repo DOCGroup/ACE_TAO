@@ -15,8 +15,8 @@ class Message_Data
 {
 public:
   Message_Data (long p = -1,
-                const char user[] = "",
-                const char text[] = ""): pid_ (p)
+                char const user[] = "",
+                char const text[] = ""): pid_ (p)
   {
     ACE_OS::strncpy (this->username_, user, 9);
     ACE_OS::strncpy (this->mtext_, text, MSGSZ);
@@ -47,8 +47,8 @@ class Message_Block : public ACE_SV_Message, public Message_Data
 public:
   Message_Block (long t,
                  long p = 0,
-                 const char login[] = "",
-                 const char message[] = "")
+                 char const login[] = "",
+                 char const message[] = "")
   : ACE_SV_Message (t),
     Message_Data (p, login, message)
   {}

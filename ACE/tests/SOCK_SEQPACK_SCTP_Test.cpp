@@ -59,7 +59,7 @@ Server (void *arg)
 
   ACE_Handle_Set handle_set;
 
-  const ACE_Time_Value def_timeout (ACE_DEFAULT_TIMEOUT);
+  ACE_Time_Value const def_timeout (ACE_DEFAULT_TIMEOUT);
 
   ACE_Time_Value tv (def_timeout);
 
@@ -241,7 +241,7 @@ spawn_test(bool ipv6_test)
 
   ACE_SOCK_SEQPACK_Acceptor AcceptorSocket;
 
-  const ACE_TCHAR *addrstr =
+  ACE_TCHAR const *addrstr =
 #ifdef ACE_HAS_IPV6
     ipv6_test ? ACE_IPV6_LOCALHOST : ACE_LOCALHOST;
 #else

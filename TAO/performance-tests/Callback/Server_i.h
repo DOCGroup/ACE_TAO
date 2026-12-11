@@ -18,7 +18,7 @@ public:
   void set_callback (Test::Callback_ptr callback);
 
   void request (Test::TimeStamp,
-                const Test::Payload &);
+                Test::Payload const &);
 
   void shutdown ();
 

@@ -417,8 +417,8 @@ TAO_IIOP_Connection_Handler::handle_output (ACE_HANDLE handle)
 
 
 int
-TAO_IIOP_Connection_Handler::handle_timeout (const ACE_Time_Value &,
-                                             const void *)
+TAO_IIOP_Connection_Handler::handle_timeout (ACE_Time_Value const &,
+                                             void const *)
 {
   // Using this to ensure this instance will be deleted (if necessary)
   // only after reset_state(). Without this, when this refcount==1 -
@@ -677,7 +677,7 @@ TAO_IIOP_Connection_Handler::abort ()
 }
 
 int
-TAO_IIOP_Connection_Handler::handle_write_ready (const ACE_Time_Value *timeout)
+TAO_IIOP_Connection_Handler::handle_write_ready (ACE_Time_Value const *timeout)
 {
   return ACE::handle_write_ready (this->peer ().get_handle (), timeout);
 }

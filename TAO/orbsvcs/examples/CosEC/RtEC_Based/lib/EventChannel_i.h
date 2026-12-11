@@ -43,8 +43,8 @@ public:
 
   /// Activates the ConsumerAdmin and SupplierAdmin servants.  Returns
   /// -1 on error, 0 on success.
-  int init (const RtecEventChannelAdmin::ConsumerQOS &consumerqos,
-            const RtecEventChannelAdmin::SupplierQOS &supplierqos,
+  int init (RtecEventChannelAdmin::ConsumerQOS const &consumerqos,
+            RtecEventChannelAdmin::SupplierQOS const &supplierqos,
             RtecEventChannelAdmin::EventChannel_ptr rtec);
 
   /// The for_consumers method will return the same ConsumerAdmin_ptr

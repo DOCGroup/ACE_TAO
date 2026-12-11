@@ -5,7 +5,7 @@
 #include "orbsvcs/SecurityC.h"
 #include "ace/SString.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 const char *cert_file = "cacert.pem";
 
 int
@@ -53,7 +53,7 @@ insecure_invocation_test (CORBA::ORB_ptr orb,
       // exception.
       server->baz ();
     }
-  catch (const CORBA::NO_PERMISSION&)
+  catch (CORBA::NO_PERMISSION const&)
     {
       ACE_DEBUG ((LM_INFO,
                   "(%P|%t) Received CORBA::NO_PERMISSION from "
@@ -180,7 +180,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       "secure_invocation_test returned <%d>\n",
                       status));
         }
-      catch (const CORBA::Exception &ex)
+      catch (CORBA::Exception const &ex)
         {
           if (set_cert_file)
             {
@@ -199,7 +199,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception in main:");
       return 1;

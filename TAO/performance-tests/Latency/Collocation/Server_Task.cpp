@@ -67,7 +67,7 @@ Server_Task::svc ()
 
      this->sorb_->destroy ();
    }
- catch (const CORBA::Exception& ex)
+ catch (CORBA::Exception const& ex)
    {
      ex._tao_print_exception ("Exception caught:");
      return 1;

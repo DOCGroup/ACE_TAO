@@ -38,8 +38,8 @@ public:
   virtual int handle_signal (int signum,
                              siginfo_t * = 0,
                              ucontext_t * = 0);
-  virtual int handle_timeout (const ACE_Time_Value &time,
-                              const void *);
+  virtual int handle_timeout (ACE_Time_Value const &time,
+                              void const *);
 protected:
   // = These methods implement the State pattern.
   int uninitialized ();

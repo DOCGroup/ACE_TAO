@@ -152,7 +152,7 @@ ACE_SOCK_SEQPACK_Acceptor::dump () const
 }
 
 int
-ACE_SOCK_SEQPACK_Acceptor::shared_open (const ACE_Addr &local_sap,
+ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Addr const &local_sap,
                                 int protocol_family,
                                 int backlog)
 {
@@ -230,7 +230,7 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (const ACE_Addr &local_sap,
 // Multihomed version of same.
 
 int
-ACE_SOCK_SEQPACK_Acceptor::shared_open (const ACE_Multihomed_INET_Addr &local_sap,
+ACE_SOCK_SEQPACK_Acceptor::shared_open (ACE_Multihomed_INET_Addr const &local_sap,
                                         int protocol_family,
                                         int backlog)
 {
@@ -421,7 +421,7 @@ ACE_SOCK_SEQPACK_Acceptor::shared_open (const ACE_Multihomed_INET_Addr &local_sa
 }
 
 int
-ACE_SOCK_SEQPACK_Acceptor::open (const ACE_Addr &local_sap,
+ACE_SOCK_SEQPACK_Acceptor::open (ACE_Addr const &local_sap,
                          ACE_Protocol_Info *protocolinfo,
                          ACE_SOCK_GROUP g,
                          u_long flags,
@@ -451,7 +451,7 @@ ACE_SOCK_SEQPACK_Acceptor::open (const ACE_Addr &local_sap,
     return this->shared_open (local_sap, protocol_family, backlog);
 }
 
-ACE_SOCK_SEQPACK_Acceptor::ACE_SOCK_SEQPACK_Acceptor (const ACE_Addr &local_sap,
+ACE_SOCK_SEQPACK_Acceptor::ACE_SOCK_SEQPACK_Acceptor (ACE_Addr const &local_sap,
                                       ACE_Protocol_Info *protocolinfo,
                                       ACE_SOCK_GROUP g,
                                       u_long flags,
@@ -477,7 +477,7 @@ ACE_SOCK_SEQPACK_Acceptor::ACE_SOCK_SEQPACK_Acceptor (const ACE_Addr &local_sap,
 // General purpose routine for performing server ACE_SOCK creation.
 
 int
-ACE_SOCK_SEQPACK_Acceptor::open (const ACE_Addr &local_sap,
+ACE_SOCK_SEQPACK_Acceptor::open (ACE_Addr const &local_sap,
                          int reuse_addr,
                          int protocol_family,
                          int backlog,
@@ -514,7 +514,7 @@ ACE_SOCK_SEQPACK_Acceptor::open (const ACE_Addr &local_sap,
 // Multihomed version of same.
 
 int
-ACE_SOCK_SEQPACK_Acceptor::open (const ACE_Multihomed_INET_Addr &local_sap,
+ACE_SOCK_SEQPACK_Acceptor::open (ACE_Multihomed_INET_Addr const &local_sap,
                          int reuse_addr,
                          int protocol_family,
                          int backlog,
@@ -550,7 +550,7 @@ ACE_SOCK_SEQPACK_Acceptor::open (const ACE_Multihomed_INET_Addr &local_sap,
 
 // General purpose routine for performing server ACE_SOCK creation.
 
-ACE_SOCK_SEQPACK_Acceptor::ACE_SOCK_SEQPACK_Acceptor (const ACE_Addr &local_sap,
+ACE_SOCK_SEQPACK_Acceptor::ACE_SOCK_SEQPACK_Acceptor (ACE_Addr const &local_sap,
                                       int reuse_addr,
                                       int protocol_family,
                                       int backlog,
@@ -569,7 +569,7 @@ ACE_SOCK_SEQPACK_Acceptor::ACE_SOCK_SEQPACK_Acceptor (const ACE_Addr &local_sap,
 
 // Multihomed version of same.
 
-ACE_SOCK_SEQPACK_Acceptor::ACE_SOCK_SEQPACK_Acceptor (const ACE_Multihomed_INET_Addr &local_sap,
+ACE_SOCK_SEQPACK_Acceptor::ACE_SOCK_SEQPACK_Acceptor (ACE_Multihomed_INET_Addr const &local_sap,
                                       int reuse_addr,
                                       int protocol_family,
                                       int backlog,

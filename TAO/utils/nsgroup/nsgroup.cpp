@@ -94,11 +94,11 @@ public:
   /// Display command line interface usage
   int show_usage();
 
-  const ACE_TCHAR * group_arg() const { return group_arg_; }
-  const ACE_TCHAR * policy_arg() const { return policy_arg_; }
-  const ACE_TCHAR * location_arg() const { return location_arg_; }
-  const ACE_TCHAR * ior_arg() const { return ior_arg_; }
-  const ACE_TCHAR * namepath_arg() const { return namepath_arg_; }
+  ACE_TCHAR const * group_arg() const { return group_arg_; }
+  ACE_TCHAR const * policy_arg() const { return policy_arg_; }
+  ACE_TCHAR const * location_arg() const { return location_arg_; }
+  ACE_TCHAR const * ior_arg() const { return ior_arg_; }
+  ACE_TCHAR const * namepath_arg() const { return namepath_arg_; }
 
 private:
   /// parse command line arguments
@@ -114,11 +114,11 @@ private:
   NSGROUP_COMMAND nsgroup_cmd_;
 
   /// parsed command line arguments
-  const ACE_TCHAR *group_arg_;
-  const ACE_TCHAR *policy_arg_;
-  const ACE_TCHAR *location_arg_;
-  const ACE_TCHAR *ior_arg_;
-  const ACE_TCHAR *namepath_arg_;
+  ACE_TCHAR const *group_arg_;
+  ACE_TCHAR const *policy_arg_;
+  ACE_TCHAR const *location_arg_;
+  ACE_TCHAR const *ior_arg_;
+  ACE_TCHAR const *namepath_arg_;
 };
 
 
@@ -497,7 +497,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
 
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("Unable to run %s\n"),

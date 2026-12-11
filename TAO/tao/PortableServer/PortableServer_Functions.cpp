@@ -8,7 +8,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace PortableServer
 {
   PortableServer::ObjectId *
-  string_to_ObjectId (const char *string)
+  string_to_ObjectId (char const *string)
   {
     // Passing in a nil pointer is illegal so throw an exception to
     // indicate that
@@ -44,7 +44,7 @@ namespace PortableServer
   }
 
   char *
-  ObjectId_to_string (const PortableServer::ObjectId &id)
+  ObjectId_to_string (PortableServer::ObjectId const &id)
   {
     // Create space
     char * string = CORBA::string_alloc (id.length ());

@@ -38,11 +38,11 @@ namespace ACE
 
     ACE::INet::ConnectionHolder*
     ClientRequestHandler::SessionFactory::create_connection (
-        const ACE::INet::ConnectionKey& key) const
+        ACE::INet::ConnectionKey const& key) const
       {
         INET_TRACE ("FTP::ClientRequestHandler::SessionFactory::create_connection");
 
-        const INetConnectionKey& ikey = dynamic_cast<const INetConnectionKey&> (key);
+        INetConnectionKey const& ikey = dynamic_cast<INetConnectionKey const&> (key);
 
         SessionHolder* session_holder = 0;
         ACE_NEW_RETURN (session_holder,
@@ -61,7 +61,7 @@ namespace ACE
       }
 
     ClientRequestHandler::Authentication::Authentication (
-        const ACE_CString& realm,
+        ACE_CString const& realm,
         ACE_CString& user,
         ACE_CString& pw)
       : ACE::INet::AuthenticationBase (),
@@ -73,38 +73,38 @@ namespace ACE
 
     ClientRequestHandler::Authentication::~Authentication () {}
 
-    const ACE_CString& ClientRequestHandler::Authentication::scheme () const
+    ACE_CString const& ClientRequestHandler::Authentication::scheme () const
       {
         return URL::protocol ();
       }
 
-    const ACE_CString& ClientRequestHandler::Authentication::realm () const
+    ACE_CString const& ClientRequestHandler::Authentication::realm () const
       {
         return this->realm_;
       }
 
-    const ACE_CString& ClientRequestHandler::Authentication::user () const
+    ACE_CString const& ClientRequestHandler::Authentication::user () const
       {
         return this->user_;
       }
 
-    void ClientRequestHandler::Authentication::user (const ACE_CString& usr)
+    void ClientRequestHandler::Authentication::user (ACE_CString const& usr)
       {
         this->user_ = usr;
       }
 
-    const ACE_CString& ClientRequestHandler::Authentication::password () const
+    ACE_CString const& ClientRequestHandler::Authentication::password () const
       {
         return this->password_;
       }
 
-    void ClientRequestHandler::Authentication::password (const ACE_CString& pw)
+    void ClientRequestHandler::Authentication::password (ACE_CString const& pw)
       {
         this->password_ = pw;
       }
 
-    const ACE_CString ClientRequestHandler::anonymous_user_ = "anonymous";
-    const ACE_CString ClientRequestHandler::empty_;
+    ACE_CString const ClientRequestHandler::anonymous_user_ = "anonymous";
+    ACE_CString const ClientRequestHandler::empty_;
 
     ClientRequestHandler::ClientRequestHandler (bool passive_mode)
       : session_ (0),
@@ -131,14 +131,14 @@ namespace ACE
       }
 
     std::istream& ClientRequestHandler::handle_open_request (
-        const ACE::INet::URL_Base& url)
+        ACE::INet::URL_Base const& url)
       {
-        const URL& ftp_url = dynamic_cast<const URL&> (url);
+        URL const& ftp_url = dynamic_cast<URL const&> (url);
         return this->handle_get_request (ftp_url);
       }
 
     std::istream& ClientRequestHandler::handle_get_request (
-        const URL& ftp_url,
+        URL const& ftp_url,
         bool binary)
       {
         if (this->initialize_connection (ftp_url.get_host (),
@@ -200,7 +200,7 @@ namespace ACE
         this->finish_transfer ();
       }
 
-    bool ClientRequestHandler::initialize_connection (const ACE_CString& host,
+    bool ClientRequestHandler::initialize_connection (ACE_CString const& host,
                                                       u_short port)
       {
         static const SessionFactory session_factory;
@@ -217,7 +217,7 @@ namespace ACE
           return false;
       }
 
-    bool ClientRequestHandler::handle_credentials (const URL& url,
+    bool ClientRequestHandler::handle_credentials (URL const& url,
                                                    ACE_CString& user,
                                                    ACE_CString& password)
       {
@@ -227,11 +227,11 @@ namespace ACE
         return URL::authenticate (authentication);
       }
 
-    void ClientRequestHandler::handle_request_error (const URL& /*url*/)
+    void ClientRequestHandler::handle_request_error (URL const& /*url*/)
       {
       }
 
-    void ClientRequestHandler::handle_connection_error (const URL& /*url*/)
+    void ClientRequestHandler::handle_connection_error (URL const& /*url*/)
       {
       }
 
@@ -285,8 +285,8 @@ namespace ACE
         return rc;
       }
 
-    bool ClientRequestHandler::login (const ACE_CString& user,
-                                      const ACE_CString& password)
+    bool ClientRequestHandler::login (ACE_CString const& user,
+                                      ACE_CString const& password)
       {
         // read startup message
         this->session ()->receive_response (this->response_);
@@ -302,18 +302,18 @@ namespace ACE
         return this->response_.is_completed_ok ();
       }
 
-    bool ClientRequestHandler::is_valid_path (const ACE_CString& path)
+    bool ClientRequestHandler::is_valid_path (ACE_CString const& path)
       {
         return this->process_command (Request::FTP_STAT, path) == Response::COMPLETED_OK;
       }
 
-    bool ClientRequestHandler::is_file (const ACE_CString& path)
+    bool ClientRequestHandler::is_file (ACE_CString const& path)
       {
         return (this->is_valid_path (path) &&
                     this->process_command (Request::FTP_CWD, path) != Response::COMPLETED_OK);
       }
 
-    bool ClientRequestHandler::is_dir (const ACE_CString& path)
+    bool ClientRequestHandler::is_dir (ACE_CString const& path)
       {
         return (this->is_valid_path (path) &&
                     this->process_command (Request::FTP_CWD, path) == Response::COMPLETED_OK);
@@ -325,7 +325,7 @@ namespace ACE
       }
 
     ClientRequestHandler::stream_type*
-    ClientRequestHandler::start_download (const ACE_CString& path, bool binary)
+    ClientRequestHandler::start_download (ACE_CString const& path, bool binary)
       {
         if (path.empty () || this->is_dir (path))
           {
@@ -345,7 +345,7 @@ namespace ACE
       }
 
     ClientRequestHandler::stream_type*
-    ClientRequestHandler::start_upload (const ACE_CString& path, bool binary)
+    ClientRequestHandler::start_upload (ACE_CString const& path, bool binary)
       {
         if (this->set_filetype (binary))
           {
@@ -414,8 +414,8 @@ namespace ACE
       }
 
     Response::StatusType
-    ClientRequestHandler::process_command (const ACE_CString& cmd,
-                                           const ACE_CString& arg)
+    ClientRequestHandler::process_command (ACE_CString const& cmd,
+                                           ACE_CString const& arg)
       {
         if (this->session ()->send_request (this->request_(cmd) << arg))
           {
@@ -429,8 +429,8 @@ namespace ACE
       }
 
     ClientRequestHandler::stream_type*
-    ClientRequestHandler::open_data_connection (const ACE_CString& cmd,
-                                                const ACE_CString& arg)
+    ClientRequestHandler::open_data_connection (ACE_CString const& cmd,
+                                                ACE_CString const& arg)
       {
         if (this->use_passive_mode_)
           {
@@ -594,9 +594,9 @@ namespace ACE
       }
 
     bool
-    ClientRequestHandler::parse_address (const ACE_CString& str, ACE_INET_Addr& addr)
+    ClientRequestHandler::parse_address (ACE_CString const& str, ACE_INET_Addr& addr)
       {
-        static const int eof_ = std::char_traits<char>::eof ();
+        static int const eof_ = std::char_traits<char>::eof ();
 
         ACE::IOS::CString_OStream sos_host;
         u_short port_hi = 0, port_lo = 0;
@@ -637,9 +637,9 @@ namespace ACE
       }
 
     bool
-    ClientRequestHandler::parse_ext_address (const ACE_CString& str, ACE_INET_Addr& addr)
+    ClientRequestHandler::parse_ext_address (ACE_CString const& str, ACE_INET_Addr& addr)
       {
-        static const int eof_ = std::char_traits<char>::eof ();
+        static int const eof_ = std::char_traits<char>::eof ();
 
         ACE::IOS::CString_IStream sis (str);
         sis.ignore (str.length (), '(');
@@ -661,7 +661,7 @@ namespace ACE
       }
 
     bool
-    ClientRequestHandler::send_active_address (const ACE_INET_Addr& addr)
+    ClientRequestHandler::send_active_address (ACE_INET_Addr const& addr)
       {
         ACE::IOS::CString_OStream arg;
         char ip_buf[128];

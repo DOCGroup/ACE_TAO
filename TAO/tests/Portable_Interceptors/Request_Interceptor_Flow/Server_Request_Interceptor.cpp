@@ -5,7 +5,7 @@
 #include "tao/AnyTypeCode/TypeCode.h"
 #include "ace/OS_NS_string.h"
 
-Server_Request_Interceptor::Server_Request_Interceptor (const char *name)
+Server_Request_Interceptor::Server_Request_Interceptor (char const *name)
   : Request_Interceptor (name),
     scenario_ (0)
 {

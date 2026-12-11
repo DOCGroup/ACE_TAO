@@ -33,7 +33,7 @@ public:
   virtual ~Receiver_i ();
 
   /// Receives a message string.
-  virtual void message (const char *msg);
+  virtual void message (char const *msg);
 
   /**
    * Called when the chat server is going away.  The client

@@ -6,7 +6,7 @@
 #include "ace/OS_NS_unistd.h"
  #include "../check_supported_priorities.cpp"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://ior_1");
+ACE_TCHAR const *ior = ACE_TEXT("file://ior_1");
 int iterations = 6;
 int shutdown_server = 0;
 
@@ -104,7 +104,7 @@ Task::svc ()
           test->shutdown ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -163,7 +163,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

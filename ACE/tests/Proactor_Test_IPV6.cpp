@@ -68,7 +68,7 @@ static size_t max_aio_operations = 0;
 static int both = 0;
 
 // Host that we're connecting to.
-static const ACE_TCHAR *host = nullptr;
+static ACE_TCHAR const *host = nullptr;
 
 // number of Client instances
 static int clients = 1;
@@ -711,7 +711,7 @@ Server::cancel ()
 
 
 void
-Server::addresses (const ACE_INET_Addr& peer, const ACE_INET_Addr&)
+Server::addresses (ACE_INET_Addr const& peer, ACE_INET_Addr const&)
 {
   ACE_TCHAR str[256];
   if (0 == peer.addr_to_string (str, sizeof (str) / sizeof (ACE_TCHAR)))
@@ -837,7 +837,7 @@ Server::initiate_write_stream (ACE_Message_Block &mb, size_t nbytes)
 }
 
 void
-Server::handle_read_stream (const ACE_Asynch_Read_Stream::Result &result)
+Server::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
 {
   {
     ACE_GUARD (ACE_SYNCH_MUTEX, monitor, this->lock_ );
@@ -937,7 +937,7 @@ Server::handle_read_stream (const ACE_Asynch_Read_Stream::Result &result)
 }
 
 void
-Server::handle_write_stream (const ACE_Asynch_Write_Stream::Result &result)
+Server::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
 {
   {
     ACE_GUARD (ACE_SYNCH_MUTEX, monitor, this->lock_);
@@ -1042,7 +1042,7 @@ public:
   Connector (TestData *tester);
   ~Connector () override;
 
-  int  start (const ACE_INET_Addr &addr, int num);
+  int  start (ACE_INET_Addr const &addr, int num);
 
   // Virtual from ACE_Asynch_Connector
   Client *make_handler () override;
@@ -1071,7 +1071,7 @@ Connector::make_handler ()
 
 
 int
-Connector::start (const ACE_INET_Addr& addr, int num)
+Connector::start (ACE_INET_Addr const& addr, int num)
 {
   if (num > MAX_CLIENTS)
     num = MAX_CLIENTS;
@@ -1200,7 +1200,7 @@ Client::close ()
 
 
 void
-Client::addresses (const ACE_INET_Addr& peer, const ACE_INET_Addr& local)
+Client::addresses (ACE_INET_Addr const& peer, ACE_INET_Addr const& local)
 {
   char my_name[256];
   char peer_name[256];
@@ -1303,7 +1303,7 @@ Client::initiate_write_stream ()
       this->handle_ == ACE_INVALID_HANDLE)
     return -1;
 
-  static const size_t complete_message_length = ACE_OS::strlen (complete_message);
+  static size_t const complete_message_length = ACE_OS::strlen (complete_message);
 
 #if defined (ACE_WIN32)
   ACE_Message_Block *mb1 = 0,
@@ -1382,7 +1382,7 @@ Client::initiate_read_stream ()
   if (this->flg_cancel_ != 0 || this->handle_ == ACE_INVALID_HANDLE)
     return -1;
 
-  static const size_t complete_message_length =
+  static size_t const complete_message_length =
     ACE_OS::strlen (complete_message);
 
 #if defined (ACE_WIN32)
@@ -1475,7 +1475,7 @@ Client::initiate_read_stream ()
 }
 
 void
-Client::handle_write_stream (const ACE_Asynch_Write_Stream::Result &result)
+Client::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
 {
   {
     ACE_GUARD (ACE_SYNCH_MUTEX, monitor, this->lock_);
@@ -1618,7 +1618,7 @@ Client::handle_write_stream (const ACE_Asynch_Write_Stream::Result &result)
 }
 
 void
-Client::handle_read_stream (const ACE_Asynch_Read_Stream::Result &result)
+Client::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
 {
   {
     ACE_GUARD (ACE_SYNCH_MUTEX, monitor, this->lock_);
@@ -1770,7 +1770,7 @@ print_usage (int /* argc */, ACE_TCHAR *argv[])
 }
 
 static int
-set_proactor_type (const ACE_TCHAR *ptype)
+set_proactor_type (ACE_TCHAR const *ptype)
 {
   if (!ptype)
     return 0;

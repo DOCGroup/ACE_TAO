@@ -212,7 +212,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         break;
     }
   }
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const& ex) {
     std::cerr << "CORBA exception: " << ex << std::endl;
     return 1;
   }

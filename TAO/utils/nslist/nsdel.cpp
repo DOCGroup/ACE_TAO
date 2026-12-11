@@ -73,8 +73,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         failed = false,
         quiet = false,
         destroy = false;
-      const ACE_TCHAR *const pname = argv[0];
-      const ACE_TCHAR *nameService = 0;
+      ACE_TCHAR const *const pname = argv[0];
+      ACE_TCHAR const *nameService = 0;
       ACE_TCHAR kindsep = ACE_TEXT('.');
       ACE_TCHAR ctxsep[] = ACE_TEXT("/");
       ACE_TCHAR *name = 0;

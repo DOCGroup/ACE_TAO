@@ -61,8 +61,8 @@ public:
 
   /// Init
   void init (TAO_Notify_EventChannelFactory* ecf
-             , const CosNotification::QoSProperties & initial_qos
-             , const CosNotification::AdminProperties & initial_admin);
+             , CosNotification::QoSProperties const & initial_qos
+             , CosNotification::AdminProperties const & initial_admin);
 
   /// Init (for reload)
   void init (TAO_Notify::Topology_Parent * parent);
@@ -80,9 +80,9 @@ public:
   // TAO_Notify::Topology_Parent
 
   virtual void save_persistent (TAO_Notify::Topology_Saver& saver);
-  virtual TAO_Notify::Topology_Object* load_child (const ACE_CString &type,
+  virtual TAO_Notify::Topology_Object* load_child (ACE_CString const &type,
                                                    CORBA::Long id,
-                                                   const TAO_Notify::NVPList& attrs);
+                                                   TAO_Notify::NVPList const& attrs);
   virtual void reconnect ();
   virtual void validate ();
 
@@ -98,7 +98,7 @@ public:
 
   /// Shutdown
   virtual int shutdown ();
-  virtual void load_attrs(const TAO_Notify::NVPList& attrs);
+  virtual void load_attrs(TAO_Notify::NVPList const& attrs);
 
   /// TAO_Notify_Container_T requires a destroy method
   virtual void destroy ();
@@ -154,14 +154,14 @@ protected:
 
   virtual ::CosNotification::QoSProperties * get_qos ();
 
-  virtual void set_qos (const CosNotification::QoSProperties & qos);
+  virtual void set_qos (CosNotification::QoSProperties const & qos);
 
-  virtual void validate_qos (const CosNotification::QoSProperties & required_qos,
+  virtual void validate_qos (CosNotification::QoSProperties const & required_qos,
                              CosNotification::NamedPropertyRangeSeq_out available_qos);
 
   virtual ::CosNotification::AdminProperties * get_admin ();
 
-  virtual void set_admin (const CosNotification::AdminProperties & admin);
+  virtual void set_admin (CosNotification::AdminProperties const & admin);
 
   virtual ::CosEventChannelAdmin::ConsumerAdmin_ptr for_consumers ();
 

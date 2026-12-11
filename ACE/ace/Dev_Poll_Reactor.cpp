@@ -886,7 +886,7 @@ ACE_Dev_Poll_Reactor::close ()
 }
 
 int
-ACE_Dev_Poll_Reactor::work_pending (const ACE_Time_Value & max_wait_time)
+ACE_Dev_Poll_Reactor::work_pending (ACE_Time_Value const & max_wait_time)
 {
   ACE_TRACE ("ACE_Dev_Poll_Reactor::work_pending");
 
@@ -1097,7 +1097,7 @@ ACE_Dev_Poll_Reactor::dispatch_notification_handlers (
   // enabled.  We'll handle all these threads and notifications, and
   // then break out to continue the event loop.
 
-  const int n =
+  int const n =
     this->notify_handler_->dispatch_notifications (number_of_active_handles,
                                                    dispatch_set.rd_mask_);
 
@@ -1117,10 +1117,10 @@ ACE_Dev_Poll_Reactor::dispatch_io_event (Token_Guard &guard)
 
   // Define bits to check for while dispatching.
 #if defined (ACE_HAS_EVENT_POLL)
-  const ACE_UINT32 out_event = EPOLLOUT;
-  const ACE_UINT32 exc_event = EPOLLPRI;
-  const ACE_UINT32 in_event  = EPOLLIN;
-  const ACE_UINT32 err_event = EPOLLHUP | EPOLLERR;
+  ACE_UINT32 const out_event = EPOLLOUT;
+  ACE_UINT32 const exc_event = EPOLLPRI;
+  ACE_UINT32 const in_event  = EPOLLIN;
+  ACE_UINT32 const err_event = EPOLLHUP | EPOLLERR;
 #else
   const short out_event = POLLOUT;
   const short exc_event = POLLPRI;
@@ -1132,7 +1132,7 @@ ACE_Dev_Poll_Reactor::dispatch_io_event (Token_Guard &guard)
   // epoll_wait() pulls one event which is stored in event_. If the handle
   // is invalid, there's no event there. Else process it. In any event, we
   // have the event, so clear event_ for the next thread.
-  const ACE_HANDLE handle = this->event_.data.fd;
+  ACE_HANDLE const handle = this->event_.data.fd;
   ACE_UINT32 revents      = this->event_.events;
   this->event_.data.fd = ACE_INVALID_HANDLE;
   this->event_.events = 0;
@@ -1155,7 +1155,7 @@ ACE_Dev_Poll_Reactor::dispatch_io_event (Token_Guard &guard)
   // Notice that pfds only contains file descriptors that have
   // received events.
   struct pollfd *& pfds = this->start_pfds_;
-  const ACE_HANDLE handle = pfds->fd;
+  ACE_HANDLE const handle = pfds->fd;
   short &revents          = pfds->revents;
   if (pfds < this->end_pfds_)
 #endif /* ACE_HAS_EVENT_POLL */
@@ -1508,7 +1508,7 @@ ACE_Dev_Poll_Reactor::register_handler (
 }
 
 int
-ACE_Dev_Poll_Reactor::register_handler (const ACE_Handle_Set &handle_set,
+ACE_Dev_Poll_Reactor::register_handler (ACE_Handle_Set const &handle_set,
                                         ACE_Event_Handler *event_handler,
                                         ACE_Reactor_Mask mask)
 {
@@ -1549,7 +1549,7 @@ ACE_Dev_Poll_Reactor::register_handler (int signum,
 }
 
 int
-ACE_Dev_Poll_Reactor::register_handler (const ACE_Sig_Set &sigset,
+ACE_Dev_Poll_Reactor::register_handler (ACE_Sig_Set const &sigset,
                                         ACE_Event_Handler *new_sh,
                                         ACE_Sig_Action *new_disp)
 {
@@ -1644,7 +1644,7 @@ ACE_Dev_Poll_Reactor::remove_handler_i (ACE_HANDLE handle,
 }
 
 int
-ACE_Dev_Poll_Reactor::remove_handler (const ACE_Handle_Set &handle_set,
+ACE_Dev_Poll_Reactor::remove_handler (ACE_Handle_Set const &handle_set,
                                       ACE_Reactor_Mask mask)
 {
   ACE_TRACE ("ACE_Dev_Poll_Reactor::remove_handler");
@@ -1676,7 +1676,7 @@ ACE_Dev_Poll_Reactor::remove_handler (int signum,
 }
 
 int
-ACE_Dev_Poll_Reactor::remove_handler (const ACE_Sig_Set &sigset)
+ACE_Dev_Poll_Reactor::remove_handler (ACE_Sig_Set const &sigset)
 {
   ACE_TRACE ("ACE_Dev_Poll_Reactor::remove_handler");
 
@@ -1727,7 +1727,7 @@ ACE_Dev_Poll_Reactor::suspend_handler (ACE_HANDLE handle)
 }
 
 int
-ACE_Dev_Poll_Reactor::suspend_handler (const ACE_Handle_Set &handles)
+ACE_Dev_Poll_Reactor::suspend_handler (ACE_Handle_Set const &handles)
 {
   ACE_TRACE ("ACE_Dev_Poll_Reactor::suspend_handler");
 
@@ -1838,7 +1838,7 @@ ACE_Dev_Poll_Reactor::resume_handler (ACE_HANDLE handle)
 }
 
 int
-ACE_Dev_Poll_Reactor::resume_handler (const ACE_Handle_Set &handles)
+ACE_Dev_Poll_Reactor::resume_handler (ACE_Handle_Set const &handles)
 {
   ACE_TRACE ("ACE_Dev_Poll_Reactor::resume_handler");
 
@@ -1946,9 +1946,9 @@ ACE_Dev_Poll_Reactor::uses_event_associations ()
 
 long
 ACE_Dev_Poll_Reactor::schedule_timer (ACE_Event_Handler *event_handler,
-                                      const void *arg,
-                                      const ACE_Time_Value &delay,
-                                      const ACE_Time_Value &interval)
+                                      void const *arg,
+                                      ACE_Time_Value const &delay,
+                                      ACE_Time_Value const &interval)
 {
   ACE_TRACE ("ACE_Dev_Poll_Reactor::schedule_timer");
 
@@ -1967,7 +1967,7 @@ ACE_Dev_Poll_Reactor::schedule_timer (ACE_Event_Handler *event_handler,
 
 int
 ACE_Dev_Poll_Reactor::reset_timer_interval (long timer_id,
-                                            const ACE_Time_Value &interval)
+                                            ACE_Time_Value const &interval)
 {
   ACE_TRACE ("ACE_Dev_Poll_Reactor::reset_timer_interval");
 
@@ -1996,7 +1996,7 @@ ACE_Dev_Poll_Reactor::cancel_timer (ACE_Event_Handler *handler,
 
 int
 ACE_Dev_Poll_Reactor::cancel_timer (long timer_id,
-                                    const void **arg,
+                                    void const **arg,
                                     int dont_call_handle_close)
 {
   ACE_TRACE ("ACE_Dev_Poll_Reactor::cancel_timer");

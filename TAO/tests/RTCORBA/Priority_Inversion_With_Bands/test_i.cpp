@@ -36,7 +36,7 @@ test_i::test_i (CORBA::ORB_ptr orb,
 
 void
 test_i::method (CORBA::ULong work,
-                const char * iteration)
+                char const * iteration)
 {
   // Get the ORB_Core's TSS resources.
   TAO_ORB_Core_TSS_Resources *tss =
@@ -49,7 +49,7 @@ test_i::method (CORBA::ULong work,
   RTCORBA::Priority current_priority =
     this->rt_current_->the_priority ();
 
-  const char *priority_string = 0;
+  char const *priority_string = 0;
   if (current_priority == this->low_priority_)
     priority_string = "low";
   else if (current_priority == this->high_priority_)

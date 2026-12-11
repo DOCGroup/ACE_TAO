@@ -41,7 +41,7 @@ DLL_ORB::svc ()
       // Run the ORB event loop in its own thread.
       this->orb_->run ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception in DLL_ORB::svc");
       return -1;
@@ -102,7 +102,7 @@ DLL_ORB::init (int argc, ACE_TCHAR *argv[])
       return 0;
 #endif /* ACE_HAS_THREADS */
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("DLL_ORB::init");
     }
@@ -220,7 +220,7 @@ Time_Date_Servant::init (int argc, ACE_TCHAR *argv[])
           ACE_OS::fclose (output_file);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("DLL_ORB::init");
       return -1;

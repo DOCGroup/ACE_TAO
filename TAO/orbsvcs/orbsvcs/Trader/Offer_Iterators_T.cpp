@@ -8,7 +8,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 template <class MAP_LOCK_TYPE>
 TAO_Register_Offer_Iterator<MAP_LOCK_TYPE>::
 TAO_Register_Offer_Iterator (TAO_Offer_Database<MAP_LOCK_TYPE> &db,
-                             const TAO_Property_Filter& pfilter)
+                             TAO_Property_Filter const& pfilter)
   : TAO_Offer_Iterator (pfilter),
     db_ (db)
 {
@@ -30,7 +30,7 @@ TAO_Register_Offer_Iterator<MAP_LOCK_TYPE>::
 template <class MAP_LOCK_TYPE> void
 TAO_Register_Offer_Iterator<MAP_LOCK_TYPE>::
 add_offer (CosTrading::OfferId id,
-           const CosTrading::Offer* /* offer */)
+           CosTrading::Offer const* /* offer */)
 {
   this->offer_ids_.enqueue_tail (id);
 }

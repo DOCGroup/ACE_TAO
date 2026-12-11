@@ -14,7 +14,7 @@ namespace CosNotifyCommImpl{
     virtual ~ StructuredPushConsumer () {};
 
     void push_structured_event(
-      const CosNotification::StructuredEvent &event)
+      CosNotification::StructuredEvent const &event)
     {
       received_ = true;
       std::cout << "Received an event...," << std::endl;
@@ -30,8 +30,8 @@ namespace CosNotifyCommImpl{
     {};
 
     void offer_change (
-      const CosNotification::EventTypeSeq &,
-      const CosNotification::EventTypeSeq &)
+      CosNotification::EventTypeSeq const &,
+      CosNotification::EventTypeSeq const &)
     {};
 
     bool received_events ()
@@ -167,7 +167,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       std::cerr << "CosEventChannelAdmin::AlreadyConnected" << std::endl;
       throw;
     }
-    catch (const CORBA::SystemException& se)
+    catch (CORBA::SystemException const& se)
     {
       std::cerr << "System exception occurred during connect: " <<
         se << std::endl;
@@ -190,7 +190,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       std::cerr << "Test passed - did not receive test events as expected." << std::endl;
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("Consumer: ");
     return 1;

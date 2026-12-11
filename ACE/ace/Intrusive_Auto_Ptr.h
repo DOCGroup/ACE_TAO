@@ -65,10 +65,10 @@ public:
   /// Copy constructor binds the new ACE_Intrusive_Auto_Ptr to the
   /// representation object referenced by @a r.
   /// An ACE_Intrusive_Auto_Ptr_Rep is created if necessary.
-  ACE_Intrusive_Auto_Ptr (const ACE_Intrusive_Auto_Ptr<X> &r);
+  ACE_Intrusive_Auto_Ptr (ACE_Intrusive_Auto_Ptr<X> const &r);
 
   // Derived class copy ctor
-  template<class U> ACE_Intrusive_Auto_Ptr(const ACE_Intrusive_Auto_Ptr<U> & rhs);
+  template<class U> ACE_Intrusive_Auto_Ptr(ACE_Intrusive_Auto_Ptr<U> const & rhs);
 
   /// Destructor. Releases the reference to the underlying representation.
   /// If the release of that reference causes its reference count to reach 0,
@@ -78,7 +78,7 @@ public:
   /// Assignment operator that binds the current object and @a r to the same
   /// ACE_Intrusive_Auto_Ptr_Rep. An ACE_Intrusive_Auto_Ptr_Rep
   /// is created if necessary.
-  void operator = (const ACE_Intrusive_Auto_Ptr<X> &r);
+  void operator = (ACE_Intrusive_Auto_Ptr<X> const &r);
 
   /// Redirection operator
   X *operator-> () const;

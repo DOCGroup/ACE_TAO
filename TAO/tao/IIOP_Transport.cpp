@@ -44,7 +44,7 @@ TAO_IIOP_Transport::connection_handler_i ()
 ssize_t
 TAO_IIOP_Transport::send (iovec *iov, int iovcnt,
                           size_t &bytes_transferred,
-                          const ACE_Time_Value *max_wait_time)
+                          ACE_Time_Value const *max_wait_time)
 {
   ssize_t const retval =
     this->connection_handler_->peer ().sendv (iov,
@@ -150,7 +150,7 @@ TAO_IIOP_Transport::sendfile (TAO_MMAP_Allocator * allocator,
 ssize_t
 TAO_IIOP_Transport::recv (char *buf,
                           size_t len,
-                          const ACE_Time_Value *max_wait_time)
+                          ACE_Time_Value const *max_wait_time)
 {
   this->connection_closed_on_read_ = false;
 
@@ -343,7 +343,7 @@ TAO_IIOP_Transport::get_listen_point (
     return -1;
 
   // Get the array of endpoints serviced by TAO_IIOP_Acceptor
-  const ACE_INET_Addr *endpoint_addr =
+  ACE_INET_Addr const *endpoint_addr =
     iiop_acceptor->endpoints ();
   size_t count = iiop_acceptor->endpoint_count ();
 

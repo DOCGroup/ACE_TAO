@@ -53,13 +53,13 @@ Time_Handler::setup ()
   ACE_Reactor *r = ACE_Reactor::instance ();
 
   this->timer_id_[2] = r->schedule_timer (this,
-                                          (const void *) 2,
+                                          (void const *) 2,
                                           ACE_Time_Value (3));
   this->timer_id_[3] = r->schedule_timer (this,
-                                          (const void *) 3,
+                                          (void const *) 3,
                                           ACE_Time_Value (4));
   this->timer_id_[4] = r->schedule_timer (this,
-                                          (const void *) 4,
+                                          (void const *) 4,
                                           ACE_Time_Value (5));
   return;
 }
@@ -90,7 +90,7 @@ Time_Handler::svc ()
   this->timer_id_[2] = Time_Handler::TIMER_CANCELLED;
 
   this->timer_id_[1] = r->schedule_timer(this,
-                                         (const void *) 1,
+                                         (void const *) 1,
                                          ACE_Time_Value (2));
   // This one may get the callback before we return, so serialize.
   this->lock_.acquire ();
@@ -101,10 +101,10 @@ Time_Handler::svc ()
   ACE_OS::sleep(3);
 
   this->timer_id_[5] = r->schedule_timer(this,
-                                         (const void *)5,
+                                         (void const *)5,
                                          ACE_Time_Value (10));
   this->timer_id_[6] = r->schedule_timer(this,
-                                         (const void *)6,
+                                         (void const *)6,
                                          ACE_Time_Value (12));
 
   ACE_TEST_ASSERT (r->cancel_timer (this->timer_id_[4]) == 1);
@@ -119,8 +119,8 @@ Time_Handler::svc ()
 }
 
 int
-Time_Handler::handle_timeout (const ACE_Time_Value &tv,
-                              const void *arg)
+Time_Handler::handle_timeout (ACE_Time_Value const &tv,
+                              void const *arg)
 {
   long time_tag = static_cast <long> (reinterpret_cast <size_t> (arg));
   ACE_UNUSED_ARG(tv);
@@ -225,8 +225,8 @@ Dispatch_Count_Handler::handle_exception (ACE_HANDLE h)
 }
 
 int
-Dispatch_Count_Handler::handle_timeout (const ACE_Time_Value &tv,
-                                        const void *arg)
+Dispatch_Count_Handler::handle_timeout (ACE_Time_Value const &tv,
+                                        void const *arg)
 {
   ACE_UNUSED_ARG (tv);
 
@@ -290,7 +290,7 @@ run_main (int, ACE_TCHAR *[])
   for (int i = ACE_MAX_TIMERS; i > 0; i--)
     // Schedule a timeout to expire immediately.
     if (r->schedule_timer (&callback,
-                           reinterpret_cast <const void *> (static_cast <size_t> (i)),
+                           reinterpret_cast <void const *> (static_cast <size_t> (i)),
                            ACE_Time_Value (0)) == -1)
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),

@@ -49,7 +49,7 @@ ImR_DSI_Forwarder::init (CORBA::ORB_ptr orb)
       this->poa_current_var_ =
         PortableServer::Current::_narrow (tmp.in ());
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
   ACE_ASSERT (!CORBA::is_nil (this->poa_current_var_.in ()));
@@ -86,7 +86,7 @@ ImR_DSI_Forwarder::_dispatch (TAO_ServerRequest &request,
       // Delegate to user.
       this->invoke (dsi_request, rh.in());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       // Only if the client is waiting.
       if (request.response_expected () && !request.sync_with_server ())
@@ -160,8 +160,8 @@ ImR_DSI_Forwarder::invoke_primary_interface(CORBA::ServerRequest_ptr )
 
 //--------------------------------------------------------------------
 
-ImR_DSI_ResponseHandler::ImR_DSI_ResponseHandler (const char *key,
-                                            const char *server_name,
+ImR_DSI_ResponseHandler::ImR_DSI_ResponseHandler (char const *key,
+                                            char const *server_name,
                                             CORBA::ORB_ptr orb,
                                             TAO_AMH_DSI_Response_Handler_ptr resp)
   :key_str_ (key),
@@ -176,7 +176,7 @@ ImR_DSI_ResponseHandler::~ImR_DSI_ResponseHandler ()
 }
 
 void
-ImR_DSI_ResponseHandler::send_ior (const char *pior)
+ImR_DSI_ResponseHandler::send_ior (char const *pior)
 {
   ACE_CString ior = pior;
 

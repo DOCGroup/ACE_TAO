@@ -17,16 +17,16 @@
 static const ACEXML_Char default_attribute_type[] = ACE_TEXT ("CDATA");
 static const ACEXML_Char empty_string[] = { 0 };
 
-const ACEXML_Char
+ACEXML_Char const
 ACEXML_Parser::simple_parsing_feature_[] = ACE_TEXT ("Simple");
 
-const ACEXML_Char
+ACEXML_Char const
 ACEXML_Parser::namespaces_feature_[] = ACE_TEXT ("http://xml.org/sax/features/namespaces");
 
-const ACEXML_Char
+ACEXML_Char const
 ACEXML_Parser::namespace_prefixes_feature_[] = ACE_TEXT ("http://xml.org/sax/features/namespace-prefixes");
 
-const ACEXML_Char
+ACEXML_Char const
 ACEXML_Parser::validation_feature_[] = ACE_TEXT ("http://xml.org/sax/features/validation");
 
 ACEXML_Parser::ACEXML_Parser ()
@@ -82,7 +82,7 @@ ACEXML_Parser::initialize(ACEXML_InputSource* input)
 }
 
 void
-ACEXML_Parser::parse (const ACEXML_Char *systemId)
+ACEXML_Parser::parse (ACEXML_Char const *systemId)
 {
   ACEXML_InputSource* input = 0;
   ACE_NEW (input, ACEXML_InputSource (systemId));
@@ -657,7 +657,7 @@ ACEXML_Parser::parse_external_id (ACEXML_Char *&publicId,
 }
 
 ACEXML_Char*
-ACEXML_Parser::normalize_systemid (const ACEXML_Char* systemId)
+ACEXML_Parser::normalize_systemid (ACEXML_Char const* systemId)
 {
   if (ACE_OS::strstr (systemId, ACE_TEXT("ftp://")) != 0 ||
       ACE_OS::strstr (systemId, ACE_TEXT ("http://")) != 0 ||
@@ -666,9 +666,9 @@ ACEXML_Parser::normalize_systemid (const ACEXML_Char* systemId)
   else
     {
       ACEXML_Char* normalized_uri = 0;
-      const ACEXML_Char* baseURI = this->current_->getLocator()->getSystemId();
+      ACEXML_Char const* baseURI = this->current_->getLocator()->getSystemId();
       ACE_ASSERT (baseURI);
-      const ACEXML_Char* temp = 0;
+      ACEXML_Char const* temp = 0;
       if (ACE_OS::strstr (baseURI, ACE_TEXT ("http://")) != 0)
         {
           // baseURI is a HTTP URL and systemId is relative. Note that this
@@ -703,7 +703,7 @@ void
 ACEXML_Parser::parse_element (int is_root)
 {
   // Parse STag.
-  const ACEXML_Char *startname = this->parse_name ();
+  ACEXML_Char const *startname = this->parse_name ();
   if (startname == 0)
     {
       this->fatal_error (ACE_TEXT ("Unexpected end-of-file"));
@@ -720,8 +720,8 @@ ACEXML_Parser::parse_element (int is_root)
   int ns_flag = 0;   // Push only one namespace context onto the stack
                      // if there are multiple namespaces declared.
 
-  const ACEXML_Char* ns_uri = 0;
-  const ACEXML_Char* ns_lname = 0; // namespace URI and localName
+  ACEXML_Char const* ns_uri = 0;
+  ACEXML_Char const* ns_lname = 0; // namespace URI and localName
   for (int start_element_done = 0; start_element_done == 0;)
     {
       ch = this->skip_whitespace ();
@@ -788,7 +788,7 @@ ACEXML_Parser::parse_element (int is_root)
                       }
 
                     ACEXML_Char* name = ACE_OS::strchr (attname, ':');
-                    const ACEXML_Char* ns_name = (name == 0)?
+                    ACEXML_Char const* ns_name = (name == 0)?
                                                  empty_string:name+1;
                     if (this->xml_namespace_.declarePrefix (ns_name,
                                                             attvalue) == -1)
@@ -824,7 +824,7 @@ ACEXML_Parser::parse_element (int is_root)
               }
             else
               {
-                const ACEXML_Char *uri, *lName;
+                ACEXML_Char const *uri, *lName;
                 this->xml_namespace_.processName (attname, uri, lName, 1);
                 if (attributes.addAttribute (uri, lName, attname,
                                              default_attribute_type,
@@ -843,9 +843,9 @@ ACEXML_Parser::parse_element (int is_root)
 }
 
 int
-ACEXML_Parser::parse_content (const ACEXML_Char* startname,
-                              const ACEXML_Char*& ns_uri,
-                              const ACEXML_Char*& ns_lname, int ns_flag)
+ACEXML_Parser::parse_content (ACEXML_Char const* startname,
+                              ACEXML_Char const*& ns_uri,
+                              ACEXML_Char const*& ns_lname, int ns_flag)
 {
   ACEXML_Char *cdata;
   size_t cdata_length = 0;
@@ -2009,7 +2009,7 @@ ACEXML_Parser::parse_entity_reference ()
     this->fatal_error (ACE_TEXT ("EntityRef refers to unparsed entity"));
   }
   // Look in the internal general entities set first.
-  const ACEXML_Char* entity = this->internal_GE_.resolve_entity(replace);
+  ACEXML_Char const* entity = this->internal_GE_.resolve_entity(replace);
 
   // Look in the predefined entities.
   if (!entity)
@@ -2131,7 +2131,7 @@ ACEXML_Parser::parse_PE_reference ()
     }
 
   // Look in the internal general entities set first.
-  const ACEXML_Char* entity = this->internal_PE_.resolve_entity(replace);
+  ACEXML_Char const* entity = this->internal_PE_.resolve_entity(replace);
 
   if (!entity &&                     // No match in internal
       (!this->external_dtd_ ||       // or No External DTDs
@@ -2168,7 +2168,7 @@ ACEXML_Parser::parse_PE_reference ()
       ACEXML_String str (entity);
       if (this->ref_state_ != ACEXML_ParserInt::IN_ENTITY_VALUE)
         {
-          const ACEXML_Char* ch = ACE_TEXT (" ");
+          ACEXML_Char const* ch = ACE_TEXT (" ");
           str = ch + str + ch;
         }
       //  ACE_DEBUG ((LM_DEBUG,
@@ -2367,7 +2367,7 @@ ACEXML_Parser::parse_version_num (ACEXML_Char*& str)
 int
 ACEXML_Parser::parse_system_literal (ACEXML_Char*& str)
 {
-  const ACEXML_Char quote = this->get();
+  ACEXML_Char const quote = this->get();
   if (quote != '\'' && quote != '"')  // Not a quoted string.
     return -1;
   while (1)
@@ -2400,7 +2400,7 @@ ACEXML_Parser::parse_system_literal (ACEXML_Char*& str)
 int
 ACEXML_Parser::parse_pubid_literal (ACEXML_Char*& str)
 {
-  const ACEXML_Char quote = this->get();
+  ACEXML_Char const quote = this->get();
   if (quote != '\'' && quote != '"')  // Not a quoted string.
     return -1;
   while (1)
@@ -2421,7 +2421,7 @@ ACEXML_Parser::parse_pubid_literal (ACEXML_Char*& str)
 int
 ACEXML_Parser::parse_encname (ACEXML_Char*& str)
 {
-  const ACEXML_Char quote = this->get ();
+  ACEXML_Char const quote = this->get ();
   if (quote != '\'' && quote != '"')  // Not a quoted string.
     return -1;
   int numchars = 0;
@@ -2484,13 +2484,13 @@ ACEXML_Parser::parse_sddecl (ACEXML_Char*& str)
 }
 
 void
-ACEXML_Parser::prefix_mapping (const ACEXML_Char* prefix,
-                               const ACEXML_Char* uri,
+ACEXML_Parser::prefix_mapping (ACEXML_Char const* prefix,
+                               ACEXML_Char const* uri,
                                int start)
 {
   if (this->namespaces_)
     {
-      const ACEXML_Char* temp = (prefix == 0) ? empty_string : prefix;
+      ACEXML_Char const* temp = (prefix == 0) ? empty_string : prefix;
       if (start) {
         this->content_handler_->startPrefixMapping (temp, uri);
       }
@@ -2503,8 +2503,8 @@ ACEXML_Parser::prefix_mapping (const ACEXML_Char* prefix,
 
 int
 ACEXML_Parser::switch_input (ACEXML_CharStream* cstream,
-                             const ACEXML_Char* systemId,
-                             const ACEXML_Char* publicId)
+                             ACEXML_Char const* systemId,
+                             ACEXML_Char const* publicId)
 {
   ACEXML_InputSource* input = 0;
   ACE_NEW_RETURN (input, ACEXML_InputSource (cstream), -1);
@@ -2513,8 +2513,8 @@ ACEXML_Parser::switch_input (ACEXML_CharStream* cstream,
 
 int
 ACEXML_Parser::switch_input (ACEXML_InputSource* input,
-                             const ACEXML_Char* systemId,
-                             const ACEXML_Char* publicId)
+                             ACEXML_Char const* systemId,
+                             ACEXML_Char const* publicId)
 {
   ACEXML_LocatorImpl* locator = 0;
   if (!systemId)
@@ -2590,7 +2590,7 @@ ACEXML_Parser::pop_context (int GE_ref)
 }
 
 int
-ACEXML_Parser::getFeature (const ACEXML_Char *name)
+ACEXML_Parser::getFeature (ACEXML_Char const *name)
 {
   if (ACE_OS::strcmp (name, ACEXML_Parser::simple_parsing_feature_) == 0)
     {
@@ -2614,7 +2614,7 @@ ACEXML_Parser::getFeature (const ACEXML_Char *name)
 
 
 void
-ACEXML_Parser::setFeature (const ACEXML_Char *name, int boolean_value)
+ACEXML_Parser::setFeature (ACEXML_Char const *name, int boolean_value)
 {
   if (ACE_OS::strcmp (name, ACEXML_Parser::simple_parsing_feature_) == 0)
     {
@@ -2642,19 +2642,19 @@ ACEXML_Parser::setFeature (const ACEXML_Char *name, int boolean_value)
 }
 
 void *
-ACEXML_Parser::getProperty (const ACEXML_Char *name)
+ACEXML_Parser::getProperty (ACEXML_Char const *name)
 {
   throw ACEXML_SAXNotSupportedException (name);
 }
 
 void
-ACEXML_Parser::setProperty (const ACEXML_Char *name, void *)
+ACEXML_Parser::setProperty (ACEXML_Char const *name, void *)
 {
   throw ACEXML_SAXNotSupportedException (name);
 }
 
 void
-ACEXML_Parser::error (const ACEXML_Char* msg)
+ACEXML_Parser::error (ACEXML_Char const* msg)
 {
   ACEXML_SAXParseException exception(msg);
   if (this->error_handler_)
@@ -2664,7 +2664,7 @@ ACEXML_Parser::error (const ACEXML_Char* msg)
 }
 
 void
-ACEXML_Parser::warning (const ACEXML_Char* msg)
+ACEXML_Parser::warning (ACEXML_Char const* msg)
 {
   ACEXML_SAXParseException exception(msg);
   if (this->error_handler_)
@@ -2672,7 +2672,7 @@ ACEXML_Parser::warning (const ACEXML_Char* msg)
 }
 
 void
-ACEXML_Parser::fatal_error (const ACEXML_Char* msg)
+ACEXML_Parser::fatal_error (ACEXML_Char const* msg)
 {
   ACEXML_SAXParseException exception(msg);
   if (this->error_handler_)
@@ -2709,7 +2709,7 @@ ACEXML_Parser::parse_encoding_decl ()
     {
       this->fatal_error (ACE_TEXT ("Invalid EncodingDecl specification"));
     }
-  const ACEXML_Char* encoding = this->current_->getInputSource()->getEncoding();
+  ACEXML_Char const* encoding = this->current_->getInputSource()->getEncoding();
   if (encoding != 0 && ACE_OS::strcasecmp (astring, encoding) != 0)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("Detected Encoding is %s ")
@@ -2828,7 +2828,7 @@ ACEXML_Parser::parse_comment ()
 int
 ACEXML_Parser::parse_processing_instruction ()
 {
-  const ACEXML_Char *pitarget = this->parse_name ();
+  ACEXML_Char const *pitarget = this->parse_name ();
   ACEXML_Char *instruction = 0;
 
   if (!ACE_OS::strcasecmp (ACE_TEXT ("xml"), pitarget))

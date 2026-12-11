@@ -67,7 +67,7 @@ TAO_Policy_Creator::use_proxy_offers (CORBA::Boolean prox_offs)
 }
 
 void
-TAO_Policy_Creator::starting_trader (const CosTrading::TraderName& name)
+TAO_Policy_Creator::starting_trader (CosTrading::TraderName const& name)
 {
   CosTrading::Policy& policy =
     this->fetch_next_policy (TAO_Policies::STARTING_TRADER);
@@ -108,19 +108,19 @@ TAO_Policy_Creator::exact_type_match (CORBA::Boolean exact_type)
 }
 
 void
-TAO_Policy_Creator::request_id (const CosTrading::Admin::OctetSeq& request_id)
+TAO_Policy_Creator::request_id (CosTrading::Admin::OctetSeq const& request_id)
 {
   CosTrading::Policy& policy =
     this->fetch_next_policy (TAO_Policies::REQUEST_ID);
   policy.value <<= request_id;
 }
 
-TAO_Policy_Creator::operator const CosTrading::PolicySeq& () const
+TAO_Policy_Creator::operator CosTrading::PolicySeq const& () const
 {
   return this->policies_;
 }
 
-const CosTrading::PolicySeq&
+CosTrading::PolicySeq const&
 TAO_Policy_Creator::policy_seq () const
 {
   return this->policies_;
@@ -186,7 +186,7 @@ TAO_Policy_Creator::fetch_next_policy (TAO_Policies::POLICY_TYPE pol_type)
 // Constructor
 
 TAO_Property_Evaluator::
-TAO_Property_Evaluator(const CosTrading::PropertySeq& props,
+TAO_Property_Evaluator(CosTrading::PropertySeq const& props,
                        CORBA::Boolean supports_dp)
   : props_ (props),
     supports_dp_ (supports_dp),
@@ -232,7 +232,7 @@ TAO_Property_Evaluator::is_dynamic_property (int index)
   if (index >= 0 && index < num_properties)
     {
       // Obtain the value of the property at index <index>.
-      const CORBA::Any& value = this->props_[index].value;
+      CORBA::Any const& value = this->props_[index].value;
       CORBA::TypeCode_var type = value.type ();
 
       // @@ Seth, this will not work on platforms using environment variable.
@@ -262,8 +262,8 @@ TAO_Property_Evaluator::property_value (int index)
     {
       // Property is defined at this point.
       CosTradingDynamic::DynamicProp const* dp_struct = nullptr;
-      const CORBA::String_var name = this->props_[index].name.in ();
-      const CORBA::Any& value = this->props_[index].value;
+      CORBA::String_var const name = this->props_[index].name.in ();
+      CORBA::Any const& value = this->props_[index].value;
 
       // Extract the DP_Struct.
       value >>= dp_struct;
@@ -281,7 +281,7 @@ TAO_Property_Evaluator::property_value (int index)
       else
         {
           CORBA::TypeCode* type = dp_struct->returned_type.in ();
-          const CORBA::Any& info = dp_struct->extra_info;
+          CORBA::Any const& info = dp_struct->extra_info;
 
           try
             {
@@ -291,7 +291,7 @@ TAO_Property_Evaluator::property_value (int index)
               if (this->dp_cache_ != nullptr)
                 this->dp_cache_[index] = prop_val;
             }
-          catch (const CORBA::SystemException&)
+          catch (CORBA::SystemException const&)
             {
               throw
                 (CosTradingDynamic::DPEvalFailure (name, type, info));
@@ -311,7 +311,7 @@ TAO_Property_Evaluator::property_type (int index)
   if (this->is_dynamic_property (index))
     {
       // Extract type information from the DP_Struct.
-      const CORBA::Any& value = this->props_[index].value;
+      CORBA::Any const& value = this->props_[index].value;
       CosTradingDynamic::DynamicProp const* dp_struct = nullptr;
       value >>= dp_struct;
 
@@ -326,7 +326,7 @@ TAO_Property_Evaluator::property_type (int index)
 }
 
 TAO_Property_Evaluator_By_Name::
-TAO_Property_Evaluator_By_Name (const CosTrading::PropertySeq& properties
+TAO_Property_Evaluator_By_Name (CosTrading::PropertySeq const& properties
 ,
                                 CORBA::Boolean supports_dp)
     : TAO_Property_Evaluator (properties, supports_dp)
@@ -335,7 +335,7 @@ TAO_Property_Evaluator_By_Name (const CosTrading::PropertySeq& properties
 
   for (int i = 0; i < length; i++)
     {
-      const CosTrading::Property& prop = this->props_[i];
+      CosTrading::Property const& prop = this->props_[i];
 
       if (! TAO_Trader_Base::is_valid_property_name (prop.name))
         throw CosTrading::IllegalPropertyName (prop.name);
@@ -355,14 +355,14 @@ TAO_Property_Evaluator_By_Name(CosTrading::Offer& offer,
 
   for (int i = 0; i < length; i++)
     {
-      CORBA::String_var prop_name = (const char*) this->props_[i].name;
+      CORBA::String_var prop_name = (char const*) this->props_[i].name;
       this->table_.bind (prop_name, i);
     }
 }
 
 int
 TAO_Property_Evaluator_By_Name::
-is_dynamic_property(const char* property_name)
+is_dynamic_property(char const* property_name)
 {
   int predicate = 0;
   int index = 0;
@@ -377,7 +377,7 @@ is_dynamic_property(const char* property_name)
 }
 
 CORBA::Any*
-TAO_Property_Evaluator_By_Name::property_value (const char* property_name)
+TAO_Property_Evaluator_By_Name::property_value (char const* property_name)
 {
   int index = 0;
   CORBA::Any* prop_value = nullptr;
@@ -395,7 +395,7 @@ TAO_Property_Evaluator_By_Name::property_value (const char* property_name)
 }
 
 CORBA::TypeCode_ptr
-TAO_Property_Evaluator_By_Name::property_type (const char* property_name)
+TAO_Property_Evaluator_By_Name::property_type (char const* property_name)
 {
   int index = 0;
   CORBA::String_var prop_name (property_name);
@@ -409,8 +409,8 @@ TAO_Property_Evaluator_By_Name::property_type (const char* property_name)
   return prop_type;
 }
 
-const CosTrading::Property*
-TAO_Property_Evaluator_By_Name::get_property (const char* property_name)
+CosTrading::Property const*
+TAO_Property_Evaluator_By_Name::get_property (char const* property_name)
 {
   int index = 0;
   CosTrading::Property* property = nullptr;
@@ -428,9 +428,9 @@ TAO_Dynamic_Property::~TAO_Dynamic_Property ()
 
 CosTradingDynamic::DynamicProp*
 TAO_Dynamic_Property::
-construct_dynamic_prop (const char* name,
+construct_dynamic_prop (char const* name,
                         CORBA::TypeCode_ptr returned_type,
-                        const CORBA::Any& extra_info)
+                        CORBA::Any const& extra_info)
 {
   ACE_UNUSED_ARG (name);
 
@@ -474,7 +474,7 @@ TAO_Dynamic_Property::destroy ()
     }
 }
 
-const char* TAO_Policies::POLICY_NAMES[] =
+char const* TAO_Policies::POLICY_NAMES[] =
 {
   "starting_trader",
   "exact_type_match",
@@ -490,7 +490,7 @@ const char* TAO_Policies::POLICY_NAMES[] =
 };
 
 TAO_Policies::TAO_Policies (TAO_Trader_Base& trader,
-                            const CosTrading::PolicySeq& policies)
+                            CosTrading::PolicySeq const& policies)
   : trader_ (trader)
 {
   for (int i = 0; i < TAO_NUM_POLICIES; i++)
@@ -559,7 +559,7 @@ CORBA::ULong
 TAO_Policies::ulong_prop (POLICY_TYPE pol) const
 {
   CORBA::ULong return_value = 0, max_value = 0;
-  const TAO_Import_Attributes_i& import_attrs =
+  TAO_Import_Attributes_i const& import_attrs =
     this->trader_.import_attributes ();
 
   // Discover the default values for each of the possible cardinality
@@ -701,7 +701,7 @@ TAO_Policies::exact_type_match () const
 }
 
 
-const CosTrading::TraderName*
+CosTrading::TraderName const*
 TAO_Policies::starting_trader () const
 {
   CosTrading::TraderName const* trader_name = nullptr;
@@ -760,7 +760,7 @@ TAO_Policies::link_follow_rule () const
 }
 
 CosTrading::FollowOption
-TAO_Policies::link_follow_rule (const CosTrading::Link::LinkInfo& link_info) const
+TAO_Policies::link_follow_rule (CosTrading::Link::LinkInfo const& link_info) const
 {
   CosTrading::FollowOption return_value = CosTrading::local_only;
   CosTrading::FollowOption trader_max_follow_policy =
@@ -786,7 +786,7 @@ TAO_Policies::hop_count () const
   return this->ulong_prop (HOP_COUNT);
 }
 
-const CosTrading::Admin::OctetSeq*
+CosTrading::Admin::OctetSeq const*
 TAO_Policies::request_id () const
 {
   CosTrading::Admin::OctetSeq const* request_id = nullptr;
@@ -812,7 +812,7 @@ TAO_Policies::request_id () const
 void
 TAO_Policies::
 copy_in_follow_option (CosTrading::PolicySeq& policy_seq,
-                       const CosTrading::Link::LinkInfo& link_info) const
+                       CosTrading::Link::LinkInfo const& link_info) const
 {
   CosTrading::FollowOption follow_option = CosTrading::local_only;
   CosTrading::FollowOption trader_max_follow_policy =
@@ -858,7 +858,7 @@ copy_in_follow_option (CosTrading::PolicySeq& policy_seq,
 void
 TAO_Policies::
 copy_to_pass (CosTrading::PolicySeq& policy_seq,
-              const CosTrading::Admin::OctetSeq& request_id) const
+              CosTrading::Admin::OctetSeq const& request_id) const
 {
   CORBA::ULong counter = 0;
   CosTrading::Policy* policy_buffer =
@@ -908,7 +908,7 @@ copy_to_pass (CosTrading::PolicySeq& policy_seq,
 
 void
 TAO_Policies::copy_to_forward (CosTrading::PolicySeq& policy_seq,
-                               const CosTrading::TraderName& trader_name) const
+                               CosTrading::TraderName const& trader_name) const
 {
   // Create a new policy sequence, shortening the starting trader
   // policy by one link.
@@ -971,13 +971,13 @@ TAO_Policies::copy_to_forward (CosTrading::PolicySeq& policy_seq,
 }
 
 TAO_Offer_Modifier::
-TAO_Offer_Modifier (const char* type_name,
-                    const CosTradingRepos::ServiceTypeRepository::TypeStruct& type_struct,
+TAO_Offer_Modifier (char const* type_name,
+                    CosTradingRepos::ServiceTypeRepository::TypeStruct const& type_struct,
                     CosTrading::Offer* offer)
   : type_ (type_name),
     offer_ (offer)
 {
-  const CosTradingRepos::ServiceTypeRepository::PropStructSeq&
+  CosTradingRepos::ServiceTypeRepository::PropStructSeq const&
     pstructs = type_struct.props;
   CosTrading::PropertySeq& prop_seq = this->offer_->properties;
   CORBA::ULong pstructs_length = pstructs.length (),
@@ -996,7 +996,7 @@ TAO_Offer_Modifier (const char* type_name,
   // Separate the type defined properties into mandatory and readonly
   for (i = 0; i < pstructs_length; i++)
     {
-      const char* pname = pstructs[i].name;
+      char const* pname = pstructs[i].name;
 
       if (pstructs[i].mode ==
           CosTradingRepos::ServiceTypeRepository::PROP_MANDATORY)
@@ -1016,7 +1016,7 @@ TAO_Offer_Modifier (const char* type_name,
   for (i = 0; i < props_length; i++)
     {
       CORBA::String_var prop_name =
-        static_cast<const char*> (prop_seq[i].name);
+        static_cast<char const*> (prop_seq[i].name);
       this->props_.bind (prop_name, &prop_seq[i]);
     }
 }
@@ -1034,7 +1034,7 @@ TAO_Offer_Modifier::~TAO_Offer_Modifier ()
 
 void
 TAO_Offer_Modifier::
-delete_properties (const CosTrading::PropertyNameSeq& deletes)
+delete_properties (CosTrading::PropertyNameSeq const& deletes)
 {
   // Validate that the listed property names can be deleted
   CORBA::ULong i = 0,
@@ -1043,7 +1043,7 @@ delete_properties (const CosTrading::PropertyNameSeq& deletes)
 
   for (i = 0; i < length; i++)
     {
-      const char* dname = static_cast<const char*> (deletes[i]);
+      char const* dname = static_cast<char const*> (deletes[i]);
       if (! TAO_Trader_Base::is_valid_property_name (dname))
         throw CosTrading::IllegalPropertyName (dname);
       else
@@ -1062,14 +1062,14 @@ delete_properties (const CosTrading::PropertyNameSeq& deletes)
   for (i = 0; i < length; i++)
     {
       CORBA::String_var prop_name =
-        static_cast<const char *> (deletes[i]);
+        static_cast<char const *> (deletes[i]);
       this->props_.unbind (prop_name);
     }
 }
 
 void
 TAO_Offer_Modifier::
-merge_properties (const CosTrading::PropertySeq& modifies)
+merge_properties (CosTrading::PropertySeq const& modifies)
 {
   int i = 0, length = 0;
   TAO_String_Set modify_me;
@@ -1079,7 +1079,7 @@ merge_properties (const CosTrading::PropertySeq& modifies)
   TAO_Property_Evaluator prop_eval (modifies);
   for (i = 0, length = modifies.length (); i < length; i++)
     {
-      const char* mname = modifies[i].name;
+      char const* mname = modifies[i].name;
       if (TAO_Trader_Base::is_valid_property_name (mname))
         {
           CORBA::String_var prop_name (mname);
@@ -1127,7 +1127,7 @@ merge_properties (const CosTrading::PropertySeq& modifies)
 }
 
 void
-TAO_Offer_Modifier::affect_change (const CosTrading::PropertySeq& modifies)
+TAO_Offer_Modifier::affect_change (CosTrading::PropertySeq const& modifies)
 {
   // Create a new property list reflecting the deletes, modifies, and
   // add operations performed, and place this property list in the
@@ -1164,7 +1164,7 @@ TAO_Offer_Modifier::affect_change (const CosTrading::PropertySeq& modifies)
   for (i = 0; i < original_length; i++)
     {
       CosTrading::Property* prop_value = nullptr;
-      const char* name = this->offer_->properties[i].name;
+      char const* name = this->offer_->properties[i].name;
       CORBA::String_var prop_name (name);
       if (this->props_.unbind (prop_name, prop_value) == 0)
         prop_seq[num_modified++] = *prop_value;
@@ -1173,7 +1173,7 @@ TAO_Offer_Modifier::affect_change (const CosTrading::PropertySeq& modifies)
   for (i = 0; i < merge_length; i++)
     {
       CosTrading::Property* prop_value = nullptr;
-      const char* name = modifies[i].name;
+      char const* name = modifies[i].name;
       CORBA::String_var prop_name (name);
       if (this->props_.unbind (prop_name, prop_value) == 0)
         prop_seq[num_modified++] = *prop_value;
@@ -1224,7 +1224,7 @@ configure_type (CosTradingRepos::ServiceTypeRepository::TypeStruct* type_struct)
       if (mode == CosTradingRepos::ServiceTypeRepository::PROP_MANDATORY_READONLY ||
           mode == CosTradingRepos::ServiceTypeRepository::PROP_READONLY)
         {
-          CORBA::String_var prop_name ((const char*) prop_seq[i].name);
+          CORBA::String_var prop_name ((char const*) prop_seq[i].name);
           this->not_mod_props_.insert (prop_name);
         }
     }
@@ -1254,7 +1254,7 @@ TAO_Offer_Filter::ok_to_consider (CosTrading::Offer* offer)
             {
               // Determine if this property name is found in the set
               // of modifiable properties for the type being considered.
-              CORBA::String_var prop_name ((const char*) offer->properties[i].name);
+              CORBA::String_var prop_name ((char const*) offer->properties[i].name);
               if (this->not_mod_props_.find (prop_name) == -1)
                 {
                   this->limits_.insert (use_mods);
@@ -1353,18 +1353,18 @@ TAO_Offer_Filter::limits_applied ()
 }
 
 TAO_Property_Filter::
-TAO_Property_Filter (const SPECIFIED_PROPS& desired_props)
+TAO_Property_Filter (SPECIFIED_PROPS const& desired_props)
   : policy_  (desired_props._d ())
 {
   if (this->policy_ == CosTrading::Lookup::some)
     {
-      const CosTrading::PropertyNameSeq&
+      CosTrading::PropertyNameSeq const&
         prop_seq = desired_props.prop_names ();
       int length = prop_seq.length ();
 
       for (int i = 0; i < length; i++)
         {
-          const char* pname = prop_seq[i];
+          char const* pname = prop_seq[i];
 
           // Check for errors or duplicates
           if (TAO_Trader_Base::is_valid_property_name (pname))
@@ -1398,7 +1398,7 @@ TAO_Property_Filter::filter_offer (CosTrading::Offer* source,
             prop_queue.enqueue_tail (&s_props[i]);
           else
             {
-              const char* p_name = s_props[i].name;
+              char const* p_name = s_props[i].name;
               CORBA::String_var prop_name (p_name);
 
               // Save those property that match.

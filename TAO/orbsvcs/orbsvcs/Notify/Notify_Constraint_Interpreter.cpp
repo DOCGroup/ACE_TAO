@@ -16,7 +16,7 @@ TAO_Notify_Constraint_Interpreter::~TAO_Notify_Constraint_Interpreter ()
 
 void
 TAO_Notify_Constraint_Interpreter::build_tree (
-    const char *constraints)
+    char const *constraints)
 {
   if (ETCL_Interpreter::is_empty_string (constraints))
     {
@@ -37,7 +37,7 @@ TAO_Notify_Constraint_Interpreter::build_tree (
 
 void
 TAO_Notify_Constraint_Interpreter::build_tree (
-    const CosNotifyFilter::ConstraintExp& exp)
+    CosNotifyFilter::ConstraintExp const& exp)
 {
   ACE_CString exp_str;
   ACE_CString et_exp;

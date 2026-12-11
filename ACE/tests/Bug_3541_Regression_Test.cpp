@@ -26,7 +26,7 @@ run_main (int, ACE_TCHAR *[])
 
   // ACE_OS::event_init()
 
-  const ACE_TCHAR *eventName = ACE_TEXT ("Bug3541_Event");
+  ACE_TCHAR const *eventName = ACE_TEXT ("Bug3541_Event");
 
   ACE_Event event0(0,             // int manual_reset = 0
                    0,             // int initial_state = 0
@@ -70,7 +70,7 @@ run_main (int, ACE_TCHAR *[])
 
   // ACE_OS::sema_init
 
-  const ACE_TCHAR *semaphoreName = ACE_TEXT ("Bug3541_Semaphore");
+  ACE_TCHAR const *semaphoreName = ACE_TEXT ("Bug3541_Semaphore");
 
   ACE_Semaphore semaphore0(1,               // int count = 1
                            USYNC_PROCESS,   // int type = USYNC_THREAD
@@ -78,7 +78,7 @@ run_main (int, ACE_TCHAR *[])
 
   lastError = ACE_OS::last_error();
 
-  const ACE_sema_t &semaphoreLock = semaphore0.lock();
+  ACE_sema_t const &semaphoreLock = semaphore0.lock();
   if ((semaphoreLock == ACE_INVALID_HANDLE) ||
       (lastError != 0))
   {
@@ -96,7 +96,7 @@ run_main (int, ACE_TCHAR *[])
 
     lastError = ACE_OS::last_error();
 
-    const ACE_sema_t &semaphoreLock = semaphore1.lock();
+    ACE_sema_t const &semaphoreLock = semaphore1.lock();
 
     if ((semaphoreLock == ACE_INVALID_HANDLE) ||
         (lastError != ERROR_ALREADY_EXISTS))
@@ -111,14 +111,14 @@ run_main (int, ACE_TCHAR *[])
 
   // ACE_OS::mutex_init()
 
-  const ACE_TCHAR *mutexName = ACE_TEXT ("Bug3541_Mutex");
+  ACE_TCHAR const *mutexName = ACE_TEXT ("Bug3541_Mutex");
 
   ACE_Mutex mutex0(USYNC_PROCESS,  // int type = USYNC_THREAD
                    mutexName);     // const ACE_TCHAR *name = 0
 
   lastError = ACE_OS::last_error();
 
-  const ACE_mutex_t &mutexLock = mutex0.lock();
+  ACE_mutex_t const &mutexLock = mutex0.lock();
 
   if ((mutexLock.proc_mutex_ == ACE_INVALID_HANDLE) ||
       (lastError != 0))
@@ -136,7 +136,7 @@ run_main (int, ACE_TCHAR *[])
 
     lastError = ACE_OS::last_error();
 
-    const ACE_mutex_t &mutexLock = mutex1.lock();
+    ACE_mutex_t const &mutexLock = mutex1.lock();
 
     if ((mutexLock.proc_mutex_ == ACE_INVALID_HANDLE) ||
         (lastError != ERROR_ALREADY_EXISTS))

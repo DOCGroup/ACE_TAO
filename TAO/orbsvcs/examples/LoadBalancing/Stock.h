@@ -9,8 +9,8 @@ class Stock
   : public POA_Test::Stock
 {
 public:
-  Stock (const char *symbol,
-         const char *full_name,
+  Stock (char const *symbol,
+         char const *full_name,
          CORBA::Double price);
 
   char *symbol ();

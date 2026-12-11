@@ -2,10 +2,10 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template <class TYPE> ACE_INLINE void
-ACE_Timer_Node_T<TYPE>::set (const TYPE &type,
-                             const void *a,
-                             const ACE_Time_Value &t,
-                             const ACE_Time_Value &i,
+ACE_Timer_Node_T<TYPE>::set (TYPE const &type,
+                             void const *a,
+                             ACE_Time_Value const &t,
+                             ACE_Time_Value const &i,
                              ACE_Timer_Node_T<TYPE> *n,
                              long timer_id)
 {
@@ -18,10 +18,10 @@ ACE_Timer_Node_T<TYPE>::set (const TYPE &type,
 }
 
 template <class TYPE> ACE_INLINE void
-ACE_Timer_Node_T<TYPE>::set (const TYPE &type,
-                             const void *a,
-                             const ACE_Time_Value &t,
-                             const ACE_Time_Value &i,
+ACE_Timer_Node_T<TYPE>::set (TYPE const &type,
+                             void const *a,
+                             ACE_Time_Value const &t,
+                             ACE_Time_Value const &i,
                              ACE_Timer_Node_T<TYPE> *p,
                              ACE_Timer_Node_T<TYPE> *n,
                              long timer_id)
@@ -47,7 +47,7 @@ ACE_Timer_Node_T<TYPE>::set_type (TYPE &type)
   this->type_ = type;
 }
 
-template <class TYPE> ACE_INLINE const void *
+template <class TYPE> ACE_INLINE void const *
 ACE_Timer_Node_T<TYPE>::get_act ()
 {
   return this->act_;
@@ -59,26 +59,26 @@ ACE_Timer_Node_T<TYPE>::set_act (void *act)
   this->act_ = act;
 }
 
-template <class TYPE> ACE_INLINE const ACE_Time_Value &
+template <class TYPE> ACE_INLINE ACE_Time_Value const &
 ACE_Timer_Node_T<TYPE>::get_timer_value () const
 {
   return this->timer_value_;
 }
 
 template <class TYPE> ACE_INLINE void
-ACE_Timer_Node_T<TYPE>::set_timer_value (const ACE_Time_Value &timer_value)
+ACE_Timer_Node_T<TYPE>::set_timer_value (ACE_Time_Value const &timer_value)
 {
   this->timer_value_ = timer_value;
 }
 
-template <class TYPE> ACE_INLINE const ACE_Time_Value &
+template <class TYPE> ACE_INLINE ACE_Time_Value const &
 ACE_Timer_Node_T<TYPE>::get_interval () const
 {
   return this->interval_;
 }
 
 template <class TYPE> ACE_INLINE void
-ACE_Timer_Node_T<TYPE>::set_interval (const ACE_Time_Value &interval)
+ACE_Timer_Node_T<TYPE>::set_interval (ACE_Time_Value const &interval)
 {
   this->interval_ = interval;
 }

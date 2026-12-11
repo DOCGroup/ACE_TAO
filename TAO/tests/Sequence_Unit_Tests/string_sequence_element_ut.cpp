@@ -406,7 +406,7 @@ int ACE_TMAIN (int, ACE_TCHAR*[])
       Tester <char> wchar_tester;
       status += wchar_tester.test_all ();
     }
-  catch (const ::CORBA::Exception& ex)
+  catch (::CORBA::Exception const& ex)
     {
       ex._tao_print_exception("ERROR : unexpected CORBA exception caugth :");
       ++status;

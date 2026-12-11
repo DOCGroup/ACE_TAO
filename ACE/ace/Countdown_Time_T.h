@@ -41,9 +41,9 @@ public:
   ACE_Countdown_Time_T (ACE_Time_Value *max_wait_time,
                         TIME_POLICY const & time_policy = TIME_POLICY());
 
-  ACE_Countdown_Time_T (const ACE_Countdown_Time_T &) = delete;
+  ACE_Countdown_Time_T (ACE_Countdown_Time_T const &) = delete;
   ACE_Countdown_Time_T (ACE_Countdown_Time_T &&) = delete;
-  ACE_Countdown_Time_T &operator= (const ACE_Countdown_Time_T &) = delete;
+  ACE_Countdown_Time_T &operator= (ACE_Countdown_Time_T const &) = delete;
   ACE_Countdown_Time_T &operator= (ACE_Countdown_Time_T &&) = delete;
 
 

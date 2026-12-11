@@ -8,7 +8,7 @@
 
 int dont_crash = 1;
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("inner.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT ("inner.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -77,7 +77,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     return 0;
   }
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const& ex) {
     std::cerr << "CORBA exception: " << ex << std::endl;
   }
 

@@ -56,8 +56,8 @@ private:
   // Add all types to a sepcified service type repository reference.
 
   void
-  dump_typestruct (const char* type_name,
-                   const CosTradingRepos::ServiceTypeRepository::TypeStruct& type_struct) const;
+  dump_typestruct (char const* type_name,
+                   CosTradingRepos::ServiceTypeRepository::TypeStruct const& type_struct) const;
   // Dump the contents of a service type description to standard
   // output.
 

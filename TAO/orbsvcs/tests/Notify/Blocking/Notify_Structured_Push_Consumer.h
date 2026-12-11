@@ -21,7 +21,7 @@ class Notify_Structured_Push_Consumer: public TAO_Notify_Tests_StructuredPushCon
 {
 public:
   Notify_Structured_Push_Consumer (
-                        const char* name,
+                        char const* name,
                         TimeBase::TimeT blocking,
                         unsigned int expected,
                         Notify_Test_Client& client);
@@ -29,7 +29,7 @@ public:
   void _connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin);
 
 protected:
-  void push_structured_event (const CosNotification::StructuredEvent&);
+  void push_structured_event (CosNotification::StructuredEvent const&);
 
   ACE_CString name_;
   TimeBase::TimeT blocking_timeout_;

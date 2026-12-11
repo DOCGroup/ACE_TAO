@@ -73,7 +73,7 @@ public:
   void set_mode (CosConcurrencyControl::lock_mode mode);
 
   /// Returns true if this lock is compatible with the other lock.
-  CORBA::Boolean Compatible (const CC_Lock &other);
+  CORBA::Boolean Compatible (CC_Lock const &other);
 
   /// Returns true is this lock is compatible with the referenced mode.
   CORBA::Boolean Compatible (CosConcurrencyControl::lock_mode mode);

@@ -46,10 +46,10 @@ private:
 
   /// Writes the server ior to a file, for the clients to pick up
   /// later.
-  int write_IOR (const char *ior);
+  int write_IOR (char const *ior);
 
   /// The file name to save the ior to.
-  const ACE_TCHAR *ior_file_name_;
+  ACE_TCHAR const *ior_file_name_;
 
   /// The tao orb manager object.
   TAO_ORB_Manager orb_manager_;

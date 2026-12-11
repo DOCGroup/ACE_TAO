@@ -25,7 +25,7 @@ public:
   void dump_results ();
 
   // = The skeleton methods
-  virtual void receive_data (const Test::Payload &payload);
+  virtual void receive_data (Test::Payload const &payload);
   virtual CORBA::Long get_event_count ();
 
   virtual void shutdown ();

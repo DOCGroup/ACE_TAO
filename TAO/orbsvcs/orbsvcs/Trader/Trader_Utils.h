@@ -86,7 +86,7 @@ protected:
 
   /// The offer from which the TAO_Property_Evaluator extracts property
   /// information.
-  const CosTrading::PropertySeq& props_;
+  CosTrading::PropertySeq const& props_;
 
   int supports_dp_;
 
@@ -138,23 +138,23 @@ public:
    * defined and dynamic. If the property is undefined, this method
    * will throw a Property_Undefined exception with impunity.
    */
-  int is_dynamic_property(const char* property_name);
+  int is_dynamic_property(char const* property_name);
 
   /**
     * This method is identical to its counterpart in
     * TAO_Property_Evaluator, except property_value first discovers the
     * index through a string matching lookup.
     */
-  CORBA::Any* property_value(const char* property_name);
+  CORBA::Any* property_value(char const* property_name);
 
   /**
    * This method is identical to its counterpart in
    * TAO_Property_Evaluator, exception property_type first discovers
    * the index through a string matching lookup.
    */
-  CORBA::TypeCode_ptr property_type(const char* property_name);
+  CORBA::TypeCode_ptr property_type(char const* property_name);
 
-  const CosTrading::Property* get_property (const char* property_name);
+  CosTrading::Property const* get_property (char const* property_name);
 
 private:
   TAO_Property_Evaluator_By_Name (TAO_Property_Evaluator_By_Name const&) = delete;
@@ -190,9 +190,9 @@ public:
   /// Method to construct a dynamic property structure suitable for
   /// exporting in a CosTrading::PropertyStruct to the Trading Service.
   CosTradingDynamic::DynamicProp*
-  construct_dynamic_prop (const char* name,
+  construct_dynamic_prop (char const* name,
                           CORBA::TypeCode_ptr returned_type,
-                          const CORBA::Any& extra_info);
+                          CORBA::Any const& extra_info);
 
 private:
   CosTradingDynamic::DynamicPropEval_var prop_;
@@ -237,10 +237,10 @@ public:
     REQUEST_ID
   };
 
-  static const char * POLICY_NAMES[];
+  static char const * POLICY_NAMES[];
 
   TAO_Policies (TAO_Trader_Base& trader,
-                const CosTrading::PolicySeq& policies);
+                CosTrading::PolicySeq const& policies);
 
   // BEGIN SPEC
   // The "policies" parameter allows the importer to specify how the
@@ -364,7 +364,7 @@ public:
    * "starting_trader" policy with the first component removed.
    * END SPEC
    */
-  const CosTrading::TraderName* starting_trader () const;
+  CosTrading::TraderName const* starting_trader () const;
 
   /// Determine the link follow policy for this query overall.
   CosTrading::FollowOption link_follow_rule () const;
@@ -386,7 +386,7 @@ public:
    * else min(trader.max_follow_policy, link.limiting_follow_rule,
    *          trader.def_follow_policy)
    */
-  CosTrading::FollowOption link_follow_rule (const CosTrading::Link::LinkInfo& link_info) const;
+  CosTrading::FollowOption link_follow_rule (CosTrading::Link::LinkInfo const& link_info) const;
 
   CORBA::ULong hop_count () const;
 
@@ -404,15 +404,15 @@ public:
 
   /// Return the request_id passed to the query method across a link to
   /// another trader.
-  const CosTrading::Admin::OctetSeq* request_id () const;
+  CosTrading::Admin::OctetSeq const* request_id () const;
 
   /// Policies to forward to the next trader in a federated query.
   void copy_to_pass (CosTrading::PolicySeq& policy_seq,
-                     const CosTrading::Admin::OctetSeq& request_id) const;
+                     CosTrading::Admin::OctetSeq const& request_id) const;
 
   /// Policies to forward to the next trader in a directed query.
   void copy_to_forward (CosTrading::PolicySeq& policy_seq,
-                        const CosTrading::TraderName& name) const;
+                        CosTrading::TraderName const& name) const;
 
   /**
    * Determine the link follow policy to pass down the link with <link_name>.
@@ -425,7 +425,7 @@ public:
    *                  trader.max_follow_policy)
    */
   void copy_in_follow_option (CosTrading::PolicySeq& policy_seq,
-                              const CosTrading::Link::LinkInfo& link_info) const;
+                              CosTrading::Link::LinkInfo const& link_info) const;
 
 private:
   /// Reconclile a ULong property with its default.
@@ -486,7 +486,7 @@ public:
   void use_proxy_offers (CORBA::Boolean prox_offs);
 
   /// Designate a trader at which to begin the query.
-  void starting_trader (const CosTrading::TraderName& name); // Copy
+  void starting_trader (CosTrading::TraderName const& name); // Copy
   void starting_trader (CosTrading::TraderName* name); // Own
 
   /// Specify under what conditions a federated query is appropriate.
@@ -496,17 +496,17 @@ public:
   void hop_count (CORBA::ULong hop_count);
 
   /// Set the identifier for this query (clients shouldn't use this).
-  void request_id (const CosTrading::Admin::OctetSeq& request_id);
+  void request_id (CosTrading::Admin::OctetSeq const& request_id);
 
   /// Search only the designated type --- not it's subtypes.
   void exact_type_match (CORBA::Boolean exact_type);
 
   /// Return the constructed policy sequence.
-  operator const CosTrading::PolicySeq& () const;
+  operator CosTrading::PolicySeq const& () const;
 
   /// Return a PolicySeq suitable for passing to the query method of
   /// the Lookup interface.
-  const CosTrading::PolicySeq& policy_seq () const;
+  CosTrading::PolicySeq const& policy_seq () const;
 
 private:
   TAO_Policy_Creator (TAO_Policy_Creator const&) = delete;
@@ -540,15 +540,15 @@ class TAO_Offer_Modifier
 public:
   /// Modify an @a offer of type @a type, whose properties are described
   /// by @a type_struct
-  TAO_Offer_Modifier (const char* type,
-                      const CosTradingRepos::ServiceTypeRepository::TypeStruct& type_struct,
+  TAO_Offer_Modifier (char const* type,
+                      CosTradingRepos::ServiceTypeRepository::TypeStruct const& type_struct,
                       CosTrading::Offer* offer);
 
   ~TAO_Offer_Modifier ();
 
   /// Delete the properties whose names were given to the
   /// constructor. Ensure we don't delete mandatory properties.
-  void delete_properties (const CosTrading::PropertyNameSeq& deletes);
+  void delete_properties (CosTrading::PropertyNameSeq const& deletes);
 
   /**
    * Copy to the destination the union of the source and destination
@@ -556,10 +556,10 @@ public:
    * destination with the source's value. This class claims the memory
    * in the modifies sequence.
    */
-  void merge_properties (const CosTrading::PropertySeq& modifies);
+  void merge_properties (CosTrading::PropertySeq const& modifies);
 
   /// Return a reference to the Offer with the changes affected.
-  void affect_change (const CosTrading::PropertySeq& modifies);
+  void affect_change (CosTrading::PropertySeq const& modifies);
 
 private:
   TAO_Offer_Modifier (TAO_Offer_Modifier const&) = delete;

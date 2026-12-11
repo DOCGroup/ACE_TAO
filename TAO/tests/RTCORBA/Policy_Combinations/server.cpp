@@ -132,7 +132,7 @@ parse_args (int argc, ACE_TCHAR **argv)
 static void
 write_iors_to_file (CORBA::Object_ptr object,
                     CORBA::ORB_ptr orb,
-                    const char *filename)
+                    char const *filename)
 {
   FILE *file =
     ACE_OS::fopen (filename, "w");
@@ -167,48 +167,48 @@ public:
   typedef void (server::*test_function) (CORBA::PolicyList &policies,
                                          CORBA::Short server_priority,
                                          CORBA::Short client_priority,
-                                         const char *test_name);
+                                         char const *test_name);
 
   void test_default_pool_poa (CORBA::Short server_priority,
                               CORBA::Short client_priority,
                               server::test_function function,
-                              const char *test_name);
+                              char const *test_name);
 
   void test_bands_poa (CORBA::PolicyList &policies,
                        CORBA::Short server_priority,
                        CORBA::Short client_priority,
                        server::test_function function,
-                       const char *test_name);
+                       char const *test_name);
 
   void test_no_lanes_poa (CORBA::Short server_priority,
                           CORBA::Short client_priority,
                           server::test_function function,
-                          const char *test_name);
+                          char const *test_name);
 
   void test_lanes_poa (CORBA::Short server_priority,
                        CORBA::Short client_priority,
                        server::test_function function,
-                       const char *test_name);
+                       char const *test_name);
 
   void test_no_bands_client_propagated_poa (CORBA::PolicyList &policies,
                                             CORBA::Short server_priority,
                                             CORBA::Short client_priority,
-                                            const char *test_name);
+                                            char const *test_name);
 
   void test_bands_client_propagated_poa (CORBA::PolicyList &policies,
                                          CORBA::Short server_priority,
                                          CORBA::Short client_priority,
-                                         const char *test_name);
+                                         char const *test_name);
 
   void test_no_bands_server_declared_poa (CORBA::PolicyList &policies,
                                           CORBA::Short server_priority,
                                           CORBA::Short client_priority,
-                                          const char *test_name);
+                                          char const *test_name);
 
   void test_bands_server_declared_poa (CORBA::PolicyList &policies,
                                        CORBA::Short server_priority,
                                        CORBA::Short client_priority,
-                                       const char *test_name);
+                                       char const *test_name);
 
   void test_default_pool_no_bands_client_propagated_poa ();
 
@@ -318,7 +318,7 @@ void
 server::test_default_pool_poa (CORBA::Short server_priority,
                                CORBA::Short client_priority,
                                server::test_function function,
-                               const char *test_name)
+                               char const *test_name)
 {
   CORBA::PolicyList empty_policies;
   (this->*function) (empty_policies,
@@ -332,7 +332,7 @@ server::test_bands_poa (CORBA::PolicyList &policies,
                         CORBA::Short server_priority,
                         CORBA::Short client_priority,
                         server::test_function function,
-                        const char *test_name)
+                        char const *test_name)
 {
   RTCORBA::PriorityBands bands;
   bands.length (3);
@@ -358,7 +358,7 @@ void
 server::test_no_lanes_poa (CORBA::Short server_priority,
                            CORBA::Short client_priority,
                            server::test_function function,
-                           const char *test_name)
+                           char const *test_name)
 {
   RTCORBA::ThreadpoolId threadpool_id =
     this->rt_orb_->create_threadpool (stacksize,
@@ -387,7 +387,7 @@ void
 server::test_lanes_poa (CORBA::Short server_priority,
                         CORBA::Short client_priority,
                         server::test_function function,
-                        const char *test_name)
+                        char const *test_name)
 {
   RTCORBA::ThreadpoolLanes lanes;
   lanes.length (3);
@@ -430,7 +430,7 @@ void
 server::test_no_bands_client_propagated_poa (CORBA::PolicyList &policies,
                                              CORBA::Short server_priority,
                                              CORBA::Short client_priority,
-                                             const char *test_name)
+                                             char const *test_name)
 {
   policies.length (policies.length () + 1);
   policies[policies.length () - 1] =
@@ -470,7 +470,7 @@ void
 server::test_bands_client_propagated_poa (CORBA::PolicyList &policies,
                                           CORBA::Short server_priority,
                                           CORBA::Short client_priority,
-                                          const char *test_name)
+                                          char const *test_name)
 {
   this->test_bands_poa (policies,
                         server_priority,
@@ -537,7 +537,7 @@ void
 server::test_no_bands_server_declared_poa (CORBA::PolicyList &policies,
                                            CORBA::Short server_priority,
                                            CORBA::Short client_priority,
-                                           const char *test_name)
+                                           char const *test_name)
 {
   policies.length (policies.length () + 1);
   policies[policies.length () - 1] =
@@ -578,7 +578,7 @@ void
 server::test_bands_server_declared_poa (CORBA::PolicyList &policies,
                                         CORBA::Short server_priority,
                                         CORBA::Short client_priority,
-                                        const char *test_name)
+                                        char const *test_name)
 {
   this->test_bands_poa (policies,
                         server_priority,
@@ -752,7 +752,7 @@ Task::svc ()
 
       this->orb_->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;
@@ -816,7 +816,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

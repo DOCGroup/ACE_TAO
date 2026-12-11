@@ -212,7 +212,7 @@ TAO::Storable_File_Guard::load ()
       // Attempt to load from the stream from the primary.
       result = this->load_from_stream ();
     }
-  catch (const Storable_Read_Exception &ex)
+  catch (Storable_Read_Exception const &ex)
     { // Failed to load from primary.
       ACE_CString state_str = Storable_Base::state_as_string (ex.get_state());
 
@@ -237,7 +237,7 @@ TAO::Storable_File_Guard::load ()
             { // Load the data from the newly restored primary.
               result = this->load_from_stream ();
             }
-          catch (const Storable_Read_Exception&)
+          catch (Storable_Read_Exception const&)
             { // Still having trouble reading from the file. Time to bail.
               TAOLIB_ERROR ((LM_ERROR,
                              ACE_TEXT ("TAO: (%P|%t) ERROR: Unable to restore ")

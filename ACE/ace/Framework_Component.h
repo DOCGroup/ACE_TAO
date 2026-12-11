@@ -62,12 +62,12 @@ public:
 
   /// Constructor.
   ACE_Framework_Component (void *_this,
-                           const ACE_TCHAR *dll_name = nullptr,
-                           const ACE_TCHAR *name = nullptr);
+                           ACE_TCHAR const *dll_name = nullptr,
+                           ACE_TCHAR const *name = nullptr);
 
-  ACE_Framework_Component (const ACE_Framework_Component &) = delete;
+  ACE_Framework_Component (ACE_Framework_Component const &) = delete;
   ACE_Framework_Component (ACE_Framework_Component &&) = delete;
-  ACE_Framework_Component &operator= (const ACE_Framework_Component &) = delete;
+  ACE_Framework_Component &operator= (ACE_Framework_Component const &) = delete;
   ACE_Framework_Component &operator= (ACE_Framework_Component &&) = delete;
 
   /// Close the contained singleton.
@@ -79,13 +79,13 @@ protected:
 
 private:
   /// Pointer to the actual component.
-  const void *this_;
+  void const *this_;
 
   /// Library associated with this component
-  const ACE_TCHAR *dll_name_;
+  ACE_TCHAR const *dll_name_;
 
   /// Component name
-  const ACE_TCHAR *name_;
+  ACE_TCHAR const *name_;
 };
 
 /**
@@ -105,9 +105,9 @@ public:
 
   static constexpr int DEFAULT_SIZE = ACE_DEFAULT_FRAMEWORK_REPOSITORY_SIZE;
 
-  ACE_Framework_Repository (const ACE_Framework_Repository &) = delete;
+  ACE_Framework_Repository (ACE_Framework_Repository const &) = delete;
   ACE_Framework_Repository (ACE_Framework_Repository &&) = delete;
-  ACE_Framework_Repository &operator= (const ACE_Framework_Repository &) = delete;
+  ACE_Framework_Repository &operator= (ACE_Framework_Repository const &) = delete;
   ACE_Framework_Repository &operator= (ACE_Framework_Repository &&) = delete;
 
   /// Close down the repository and free up dynamically allocated
@@ -136,10 +136,10 @@ public:
 
   /// Remove a component.  Returns -1 on error or if component not found
   /// and 0 on success.
-  int remove_component (const ACE_TCHAR *name);
+  int remove_component (ACE_TCHAR const *name);
 
   /// Remove all components associated with a particular dll.
-  int remove_dll_components (const ACE_TCHAR *dll_name);
+  int remove_dll_components (ACE_TCHAR const *dll_name);
 
   /// Return the current size of the repository.
   int current_size () const;
@@ -159,7 +159,7 @@ protected:
 
 private:
   /// Actually removes the dll components, must be called with locks held.
-  int remove_dll_components_i (const ACE_TCHAR *dll_name);
+  int remove_dll_components_i (ACE_TCHAR const *dll_name);
 
   /// Compact component_vector_ after components have been removed__maintains
   /// order.

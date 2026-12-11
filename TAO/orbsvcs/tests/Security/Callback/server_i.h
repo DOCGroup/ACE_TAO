@@ -29,7 +29,7 @@ public:
 
   virtual void set_client (client_ptr c);
 
-  virtual void test_request (const char *msg);
+  virtual void test_request (char const *msg);
 
   virtual void shutdown ();
 

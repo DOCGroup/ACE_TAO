@@ -38,10 +38,10 @@ public:
   TAO_Notify_Find_Worker_T ();
 
   /// Find the Type.
-  TYPE* find (const TAO_Notify_Object::ID id, CONTAINER& container);
+  TYPE* find (TAO_Notify_Object::ID const id, CONTAINER& container);
 
   /// Find and resolve to the Interface.
-  INTERFACE_PTR resolve (const TAO_Notify_Object::ID id, CONTAINER& container);
+  INTERFACE_PTR resolve (TAO_Notify_Object::ID const id, CONTAINER& container);
 
 protected:
   ///= TAO_ESF_Worker method

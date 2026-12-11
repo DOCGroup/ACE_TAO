@@ -43,7 +43,7 @@ public:
   Connection_Handler ();
 
   /// Real constructor.
-  Connection_Handler (const Connection_Config_Info &);
+  Connection_Handler (Connection_Config_Info const &);
 
   /// Initialize and activate a single-threaded <Connection_Handler>
   /// (called by <ACE_Connector::handle_output>).
@@ -65,11 +65,11 @@ public:
 
   // = Set/get remote INET addr.
   void remote_addr (ACE_INET_Addr &);
-  const ACE_INET_Addr &remote_addr () const;
+  ACE_INET_Addr const &remote_addr () const;
 
   // = Set/get local INET addr.
   void local_addr (ACE_INET_Addr &);
-  const ACE_INET_Addr &local_addr () const;
+  ACE_INET_Addr const &local_addr () const;
 
   // = Set/get connection id.
   void connection_id (CONNECTION_ID);
@@ -99,7 +99,7 @@ public:
   size_t total_bytes () const;
 
   /// Perform timer-based Connection_Handler reconnection.
-  virtual int handle_timeout (const ACE_Time_Value &, const void *arg);
+  virtual int handle_timeout (ACE_Time_Value const &, void const *arg);
 
   /// Perform Connection_Handler termination.
   virtual int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
@@ -150,7 +150,7 @@ class Connection_Handler_Factory
 public:
   /// Make the appropriate type of <Connection_Handler>, based on the
   /// <Connection_Config_Info> parameter.
-  Connection_Handler *make_connection_handler (const Connection_Config_Info &);
+  Connection_Handler *make_connection_handler (Connection_Config_Info const &);
 };
 
 #endif /* _CONNECTION_HANDLER */

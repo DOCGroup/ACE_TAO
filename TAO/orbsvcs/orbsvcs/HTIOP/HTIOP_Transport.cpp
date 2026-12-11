@@ -49,7 +49,7 @@ TAO::HTIOP::Transport::connection_handler_i ()
 ssize_t
 TAO::HTIOP::Transport::send (iovec *iov, int iovcnt,
                             size_t &bytes_transferred,
-                            const ACE_Time_Value *max_wait_time)
+                            ACE_Time_Value const *max_wait_time)
 {
   ssize_t retval = this->connection_handler_->peer ().sendv (iov, iovcnt,
                                                              max_wait_time);
@@ -64,7 +64,7 @@ TAO::HTIOP::Transport::send (iovec *iov, int iovcnt,
 ssize_t
 TAO::HTIOP::Transport::recv (char *buf,
                              size_t len,
-                             const ACE_Time_Value *max_wait_time)
+                             ACE_Time_Value const *max_wait_time)
 {
   ssize_t n = this->connection_handler_->peer ().recv (buf,
                                                        len,
@@ -273,7 +273,7 @@ TAO::HTIOP::Transport::get_listen_point (::HTIOP::ListenPointList &lp_list,
     dynamic_cast<TAO::HTIOP::Acceptor *> (acceptor );
 
   // Get the array of endpoints serviced by TAO::HTIOP::Acceptor
-  const ACE::HTBP::Addr *endpoint_addr =
+  ACE::HTBP::Addr const *endpoint_addr =
     htiop_acceptor->endpoints ();
 
   // Get the endpoint count

@@ -45,7 +45,7 @@ public:
 
 private:
   /// The IP address used to broadcast
-  const ACE_TCHAR *bcast_address_;
+  ACE_TCHAR const *bcast_address_;
 
   /// The port used to send and receive bcast messages...
   u_short bcast_port_;

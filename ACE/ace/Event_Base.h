@@ -73,7 +73,7 @@ public:
   /// Same as wait() above, but this one can be timed
   /// @a abstime is absolute time-of-day if if @a use_absolute_time
   /// is non-0, else it is relative time.
-  int wait (const ACE_Time_Value *abstime,
+  int wait (ACE_Time_Value const *abstime,
             int use_absolute_time = 1);
 
   /**

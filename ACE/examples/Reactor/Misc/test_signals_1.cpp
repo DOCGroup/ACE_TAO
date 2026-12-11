@@ -38,12 +38,12 @@ public:
     return 0;
   }
 
-  int handle_timeout (const ACE_Time_Value &,
-                              const void *arg) override
+  int handle_timeout (ACE_Time_Value const &,
+                              void const *arg) override
   {
     ACE_DEBUG ((LM_DEBUG,
                 "%s\n",
-                (const char *) arg));
+                (char const *) arg));
     return 0;
   }
 };

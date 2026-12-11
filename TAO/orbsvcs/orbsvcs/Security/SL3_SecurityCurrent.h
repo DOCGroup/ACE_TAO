@@ -118,7 +118,7 @@ namespace TAO
 
     private:
       /// Thread-specific storage slot assigned to this object.
-      const size_t tss_slot_;
+      size_t const tss_slot_;
 
       /// Pointer to the ORB Core corresponding to the ORB with which
       /// this object is registered.

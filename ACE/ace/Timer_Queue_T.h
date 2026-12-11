@@ -43,9 +43,9 @@ public:
   // Constructor
   explicit ACE_Timer_Queue_Upcall_Base(FUNCTOR * upcall_functor = nullptr);
 
-  ACE_Timer_Queue_Upcall_Base (const ACE_Timer_Queue_Upcall_Base &) = delete;
+  ACE_Timer_Queue_Upcall_Base (ACE_Timer_Queue_Upcall_Base const &) = delete;
   ACE_Timer_Queue_Upcall_Base (ACE_Timer_Queue_Upcall_Base &&) = delete;
-  ACE_Timer_Queue_Upcall_Base &operator= (const ACE_Timer_Queue_Upcall_Base &) = delete;
+  ACE_Timer_Queue_Upcall_Base &operator= (ACE_Timer_Queue_Upcall_Base const &) = delete;
   ACE_Timer_Queue_Upcall_Base &operator= (ACE_Timer_Queue_Upcall_Base &&) = delete;
 
   /// Destructor
@@ -97,17 +97,17 @@ public:
    * Implement ACE_Abstract_Timer_Queue<TYPE>::schedule () with the right
    * locking strategy.
    */
-  virtual long schedule (const TYPE &type,
-                         const void *act,
-                         const ACE_Time_Value &future_time,
-                         const ACE_Time_Value &interval = ACE_Time_Value::zero);
+  virtual long schedule (TYPE const &type,
+                         void const *act,
+                         ACE_Time_Value const &future_time,
+                         ACE_Time_Value const &interval = ACE_Time_Value::zero);
 
   //@{
   /**
    * Implement ACE_Abstract_Timer_Queue<TYPE>::expire () with the right
    * locking strategy.
    */
-  virtual int expire (const ACE_Time_Value &current_time);
+  virtual int expire (ACE_Time_Value const &current_time);
   virtual int expire ();
   virtual int expire_single(ACE_Command_Base & pre_dispatch_command);
   //@}
@@ -118,7 +118,7 @@ public:
    * there is a node whose value <= @a current_time else returns a 0.
    *
    */
-  virtual int dispatch_info (const ACE_Time_Value &current_time,
+  virtual int dispatch_info (ACE_Time_Value const &current_time,
                              ACE_Timer_Node_Dispatch_Info_T<TYPE> &info);
   //@{
   /**
@@ -160,10 +160,10 @@ public:
   //@}
 
   /// Set the timer skew for the Timer_Queue.
-  void timer_skew (const ACE_Time_Value &skew);
+  void timer_skew (ACE_Time_Value const &skew);
 
   /// Get the timer skew for the Timer_Queue.
-  const ACE_Time_Value &timer_skew () const;
+  ACE_Time_Value const &timer_skew () const;
 
   /// Synchronization variable used by the queue
   ACE_LOCK &mutex ();
@@ -177,24 +177,24 @@ public:
 
   /// This method will call the preinvoke() on <functor>.
   void preinvoke (ACE_Timer_Node_Dispatch_Info_T<TYPE> &info,
-                  const ACE_Time_Value &cur_time,
-                  const void *&upcall_act);
+                  ACE_Time_Value const &cur_time,
+                  void const *&upcall_act);
 
   /// This method will call the timeout() on <functor>.
   void upcall (ACE_Timer_Node_Dispatch_Info_T<TYPE> &info,
-               const ACE_Time_Value &cur_time);
+               ACE_Time_Value const &cur_time);
 
   /// This method will call the postinvoke() on <functor>.
   void postinvoke (ACE_Timer_Node_Dispatch_Info_T<TYPE> &info,
-                   const ACE_Time_Value &cur_time,
-                   const void *upcall_act);
+                   ACE_Time_Value const &cur_time,
+                   void const *upcall_act);
 
 protected:
   /// Schedule a timer.
-  virtual long schedule_i (const TYPE &type,
-                           const void *act,
-                           const ACE_Time_Value &future_time,
-                           const ACE_Time_Value &interval) = 0;
+  virtual long schedule_i (TYPE const &type,
+                           void const *act,
+                           ACE_Time_Value const &future_time,
+                           ACE_Time_Value const &interval) = 0;
 
   /// Reschedule an "interval" ACE_Timer_Node.
   virtual void reschedule (ACE_Timer_Node_T<TYPE> *) = 0;
@@ -206,12 +206,12 @@ protected:
   virtual void free_node (ACE_Timer_Node_T<TYPE> *);
 
   /// Non-locking version of dispatch_info ()
-  virtual int dispatch_info_i (const ACE_Time_Value &current_time,
+  virtual int dispatch_info_i (ACE_Time_Value const &current_time,
                                ACE_Timer_Node_Dispatch_Info_T<TYPE> &info);
 
   /// Recompute when the next time is that this interval timer should fire.
   void recompute_next_abs_interval_time (ACE_Timer_Node_T<TYPE>* expired,
-                                         const ACE_Time_Value &cur_time);
+                                         ACE_Time_Value const &cur_time);
 
   /// Synchronization variable for ACE_Timer_Queue.
   /// @note The right name would be lock_, but HP/C++ will choke on that!

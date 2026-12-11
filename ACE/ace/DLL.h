@@ -54,7 +54,7 @@ public:
   explicit ACE_DLL (bool close_handle_on_destruction = true);
 
   /// Allow assignment
-  ACE_DLL& operator= (const ACE_DLL &rhs);
+  ACE_DLL& operator= (ACE_DLL const &rhs);
 
 
   /**
@@ -76,12 +76,12 @@ public:
    *        is controlled in a scope other than that of this ACE_DLL object.
    *        For example, termination by ACE_DLL_Manager via ACE::fini().
    */
-  explicit ACE_DLL (const ACE_TCHAR *dll_name,
+  explicit ACE_DLL (ACE_TCHAR const *dll_name,
                     int open_mode = ACE_DEFAULT_SHLIB_MODE,
                     bool close_handle_on_destruction = true);
 
   /// Copy constructor.
-  ACE_DLL (const ACE_DLL &);
+  ACE_DLL (ACE_DLL const &);
 
   /**
    * This method opens and dynamically links a specified DLL.
@@ -126,7 +126,7 @@ public:
    * @retval -1 On failure
    * @retval 0 On success.
    */
-  int open (const ACE_TCHAR *dll_name,
+  int open (ACE_TCHAR const *dll_name,
             int open_mode = ACE_DEFAULT_SHLIB_MODE,
             bool close_handle_on_destruction = true);
 
@@ -150,7 +150,7 @@ public:
    * @return Returns the value of @a symbol_name if it is a valid symbol
    *        in the DLL. Otherwise, returns 0.
    */
-  void *symbol (const ACE_TCHAR *symbol_name, int ignore_errors = 0);
+  void *symbol (ACE_TCHAR const *symbol_name, int ignore_errors = 0);
 
   /// Returns a pointer to a string explaining that an error occurred.  You
   /// will need to consult the error log for the actual error string
@@ -171,7 +171,7 @@ public:
                   bool close_handle_on_destruction = true);
 
 private:
-  int open_i (const ACE_TCHAR *dll_name,
+  int open_i (ACE_TCHAR const *dll_name,
               int open_mode = ACE_DEFAULT_SHLIB_MODE,
               bool close_handle_on_destruction = true,
               ACE_SHLIB_HANDLE handle = 0);

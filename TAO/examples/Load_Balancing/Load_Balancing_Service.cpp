@@ -88,7 +88,7 @@ Load_Balancing_Service::init (int argc,
                     "Load_Balancer: Object Group Factory ior is %C\n",
                     ior.in ()));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Load_Balancing_Service::init");
       return -1;
@@ -135,7 +135,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     {
       result = factory.run ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Load_Balancing_Service");
       return 1;

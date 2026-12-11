@@ -25,7 +25,7 @@ namespace TAO
     IIOP_Current_Impl::handler ()
     {
 #if defined (TAO_HAS_IIOP) && (TAO_HAS_IIOP != 0)
-      const TAO_Transport* t = this->transport ();
+      TAO_Transport const* t = this->transport ();
       if (t == nullptr)
         throw NoContext ();
 

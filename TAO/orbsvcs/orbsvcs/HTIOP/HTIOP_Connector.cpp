@@ -85,7 +85,7 @@ TAO::HTIOP::Connector::set_validate_endpoint (TAO_Endpoint *endpoint)
   if (htiop_endpoint == nullptr)
     return -1;
 
-   const ACE::HTBP::Addr &remote_address =
+   ACE::HTBP::Addr const &remote_address =
      htiop_endpoint->object_addr ();
 
    // Verify that the remote ACE::HTBP::Addr was initialized properly.
@@ -359,13 +359,13 @@ TAO::HTIOP::Connector::make_profile ()
 }
 
 int
-TAO::HTIOP::Connector::check_prefix (const char *endpoint)
+TAO::HTIOP::Connector::check_prefix (char const *endpoint)
 {
   // Check for a valid string
   if (!endpoint || !*endpoint)
     return -1;  // Failure
 
-  const char *protocol[] = { "htiop" };
+  char const *protocol[] = { "htiop" };
 
   size_t slot = ACE_OS::strchr (endpoint, ':') - endpoint;
 

@@ -10,15 +10,15 @@ public:
   Single_Query_Stock_Handler_i (int *response_count);
 
   void get_price_and_names (CORBA::Double ami_return_val,
-                           const char *symbol,
-                           const char *full_name);
+                           char const *symbol,
+                           char const *full_name);
 
   void get_price_and_names_excep (::Messaging::ExceptionHolder *);
 
-  void get_symbol(const char *);
+  void get_symbol(char const *);
   void get_symbol_excep (::Messaging::ExceptionHolder *);
 
-  void get_full_name (const char *);
+  void get_full_name (char const *);
   void get_full_name_excep (::Messaging::ExceptionHolder *);
 
   void price (double);

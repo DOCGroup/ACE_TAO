@@ -27,7 +27,7 @@ Test_Consumer::Test_Consumer (ECT_Driver *driver,
 
 void
 Test_Consumer::connect (RtecScheduler::Scheduler_ptr scheduler,
-                        const char* name,
+                        char const* name,
                         int type_start,
                         int type_count,
                         RtecEventChannelAdmin::EventChannel_ptr ec)
@@ -90,7 +90,7 @@ Test_Consumer::disconnect ()
 }
 
 void
-Test_Consumer::dump_results (const ACE_TCHAR* name,
+Test_Consumer::dump_results (ACE_TCHAR const* name,
                              ACE_Basic_Stats::scale_factor_type gsf)
 {
   this->throughput_.dump_results (name, gsf);
@@ -103,7 +103,7 @@ Test_Consumer::accumulate (ACE_Throughput_Stats& stats) const
 }
 
 void
-Test_Consumer::push (const RtecEventComm::EventSet& events)
+Test_Consumer::push (RtecEventComm::EventSet const& events)
 {
   if (events.length () == 0)
     {
@@ -139,7 +139,7 @@ Test_Consumer::push (const RtecEventComm::EventSet& events)
 
   for (u_int i = 0; i < events.length (); ++i)
     {
-      const RtecEventComm::Event& e = events[i];
+      RtecEventComm::Event const& e = events[i];
 
       if (e.header.type == ACE_ES_EVENT_SHUTDOWN)
         {
@@ -157,7 +157,7 @@ Test_Consumer::push (const RtecEventComm::EventSet& events)
           ORBSVCS_Time::TimeT_to_hrtime (creation,
                                          e.header.creation_time);
 
-          const ACE_hrtime_t now = ACE_OS::gethrtime ();
+          ACE_hrtime_t const now = ACE_OS::gethrtime ();
           this->throughput_.sample (now - this->first_event_,
                                     now - creation);
         }

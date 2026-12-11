@@ -53,8 +53,8 @@ public:
   ACE_HANDLE get_handle () const override;
   int handle_input (ACE_HANDLE) override;
   int handle_output (ACE_HANDLE) override;
-  int handle_timeout (const ACE_Time_Value &,
-                              const void *) override;
+  int handle_timeout (ACE_Time_Value const &,
+                              void const *) override;
   int handle_close (ACE_HANDLE handle,
                             ACE_Reactor_Mask close_mask) override;
 private:
@@ -178,8 +178,8 @@ Ping_Pong::handle_output (ACE_HANDLE)
 }
 
 int
-Ping_Pong::handle_timeout (const ACE_Time_Value &,
-                           const void *)
+Ping_Pong::handle_timeout (ACE_Time_Value const &,
+                           void const *)
 {
   this->set (1);
   return 0;
@@ -189,7 +189,7 @@ Ping_Pong::handle_timeout (const ACE_Time_Value &,
 static ACE_TCHAR *string_name;
 
 // Wait for 10 seconds and then shut down.
-static const ACE_Time_Value SHUTDOWN_TIME (10);
+static ACE_Time_Value const SHUTDOWN_TIME (10);
 
 static void
 run_svc (ACE_HANDLE handle)

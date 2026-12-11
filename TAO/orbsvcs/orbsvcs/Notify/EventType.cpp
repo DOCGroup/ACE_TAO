@@ -23,7 +23,7 @@ TAO_Notify_EventType::TAO_Notify_EventType ()
 }
 
 void
-TAO_Notify_EventType::init_i (const char* domain_name, const char* type_name)
+TAO_Notify_EventType::init_i (char const* domain_name, char const* type_name)
 {
   this->event_type_.domain_name = domain_name;
   this->event_type_.type_name = type_name;
@@ -37,14 +37,14 @@ TAO_Notify_EventType::init_i (const char* domain_name, const char* type_name)
   this->recompute_hash ();
 }
 
-TAO_Notify_EventType::TAO_Notify_EventType (const char* domain_name,
-                                            const char* type_name)
+TAO_Notify_EventType::TAO_Notify_EventType (char const* domain_name,
+                                            char const* type_name)
 {
   this->init_i (domain_name, type_name);
 }
 
 TAO_Notify_EventType::TAO_Notify_EventType (
-    const CosNotification::EventType& event_type
+    CosNotification::EventType const& event_type
   )
 {
   this->init_i (event_type.domain_name.in (), event_type.type_name.in ());
@@ -74,7 +74,7 @@ TAO_Notify_EventType::recompute_hash ()
 }
 
 TAO_Notify_EventType&
-TAO_Notify_EventType::operator=(const CosNotification::EventType& event_type)
+TAO_Notify_EventType::operator=(CosNotification::EventType const& event_type)
 {
   this->init_i (event_type.domain_name.in (),event_type.type_name.in ());
 
@@ -82,7 +82,7 @@ TAO_Notify_EventType::operator=(const CosNotification::EventType& event_type)
 }
 
 TAO_Notify_EventType&
-TAO_Notify_EventType::operator=(const TAO_Notify_EventType& event_type)
+TAO_Notify_EventType::operator=(TAO_Notify_EventType const& event_type)
 {
   if (this == &event_type)
     return *this;
@@ -93,7 +93,7 @@ TAO_Notify_EventType::operator=(const TAO_Notify_EventType& event_type)
 }
 
 bool
-TAO_Notify_EventType::operator==(const TAO_Notify_EventType& event_type) const
+TAO_Notify_EventType::operator==(TAO_Notify_EventType const& event_type) const
 {
   return (ACE_OS::strcmp (this->event_type_.domain_name,
                           event_type.event_type_.domain_name) == 0 ||
@@ -106,7 +106,7 @@ TAO_Notify_EventType::operator==(const TAO_Notify_EventType& event_type) const
 }
 
 bool
-TAO_Notify_EventType::operator!=(const TAO_Notify_EventType& event_type) const
+TAO_Notify_EventType::operator!=(TAO_Notify_EventType const& event_type) const
 {
   return !(*this == event_type);
 }
@@ -128,7 +128,7 @@ TAO_Notify_EventType::dump () const
 }
 
 /// Initialize from an NVPList, return false on failure
-bool TAO_Notify_EventType::init(const TAO_Notify::NVPList& attrs)
+bool TAO_Notify_EventType::init(TAO_Notify::NVPList const& attrs)
 {
   bool result = false;
 

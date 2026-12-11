@@ -33,7 +33,7 @@ TAO_ESF_Delayed_Changes<PROXY,COLLECTION,ITERATOR,ACE_SYNCH_USE>::
 
 template<class PROXY, class COLLECTION, class ITERATOR, ACE_SYNCH_DECL>
 TAO_ESF_Delayed_Changes<PROXY,COLLECTION,ITERATOR,ACE_SYNCH_USE>::
-    TAO_ESF_Delayed_Changes (const COLLECTION &collection)
+    TAO_ESF_Delayed_Changes (COLLECTION const &collection)
       :  collection_ (collection),
          lock_ (this),
          busy_cond_ (busy_lock_),

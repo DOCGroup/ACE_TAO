@@ -79,7 +79,7 @@ Server_i::add_IOR_to_table (CORBA::String_var ior)
 
       adapter->bind (this->ins_, ior.in ());
     }
-  catch (const CORBA::SystemException& ex)
+  catch (CORBA::SystemException const& ex)
     {
       ex._tao_print_exception ("Exception caugh in add_IOR_to_table");
     }
@@ -142,7 +142,7 @@ Server_i::init (int argc,
         }
 
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "\tException in activation of POA");

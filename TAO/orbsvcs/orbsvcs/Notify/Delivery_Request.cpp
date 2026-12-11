@@ -23,7 +23,7 @@ namespace TAO_Notify
 {
 ///////////////////
 // Delivery_Request
-Delivery_Request::Delivery_Request (const Routing_Slip_Ptr & routing_slip, size_t request_id)
+Delivery_Request::Delivery_Request (Routing_Slip_Ptr const & routing_slip, size_t request_id)
   : routing_slip_ (routing_slip)
   , request_id_ (request_id)
   , delivery_type_ (0)
@@ -50,7 +50,7 @@ Delivery_Request::complete ()
 
 // DO NOT INLINE THIS.  It uses the Routing_Slip_Ptr which cannot be declared at
 // the time Delivery_Request.inl is compiled.
-const TAO_Notify_Event::Ptr &
+TAO_Notify_Event::Ptr const &
 Delivery_Request::event () const
 {
   return this->routing_slip_->event ();
@@ -93,7 +93,7 @@ Delivery_Request::dispatch (
   this->routing_slip_->dispatch (proxy_supplier, filter);
 }
 
-const Routing_Slip_Ptr &
+Routing_Slip_Ptr const &
 Delivery_Request::routing_slip () const
 {
   return this->routing_slip_;

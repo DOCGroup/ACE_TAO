@@ -88,7 +88,7 @@ namespace TAO
     virtual void mark_object_current ();
 
     /// Indicate when the object in memory has last changed
-    virtual void set_object_last_changed (const time_t & time) = 0;
+    virtual void set_object_last_changed (time_t const & time) = 0;
 
     /// Load object from file to memory. Return 0 on success.
     virtual int load_from_stream () = 0;
@@ -96,7 +96,7 @@ namespace TAO
     /// Answer if object has been loaded from file
     virtual bool is_loaded_from_stream () = 0;
 
-    virtual Storable_Base * create_stream (const char * mode) = 0;
+    virtual Storable_Base * create_stream (char const * mode) = 0;
 
     /// The pointer to the actual file I/O (bridge pattern)
     Storable_Base *fl_;

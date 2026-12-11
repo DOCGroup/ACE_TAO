@@ -9,8 +9,8 @@
 #include "tao/AnyTypeCode/AnyTypeCode_Adapter_Impl.h"
 #include "ace/OS_NS_stdio.h"
 
-const ACE_TCHAR *ior1_file = 0;
-const ACE_TCHAR *ior2_file = 0;
+ACE_TCHAR const *ior1_file = 0;
+ACE_TCHAR const *ior2_file = 0;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -186,7 +186,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Event loop finished.\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return -1;

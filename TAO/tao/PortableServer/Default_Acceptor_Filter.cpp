@@ -7,7 +7,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 int
-TAO_Default_Acceptor_Filter::fill_profile (const TAO::ObjectKey &object_key,
+TAO_Default_Acceptor_Filter::fill_profile (TAO::ObjectKey const &object_key,
                                            TAO_MProfile &mprofile,
                                            TAO_Acceptor **acceptors_begin,
                                            TAO_Acceptor **acceptors_end,

@@ -20,7 +20,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Notify_Method_Request_Lookup::TAO_Notify_Method_Request_Lookup (
-      const TAO_Notify_Event * event,
+      TAO_Notify_Event const * event,
       TAO_Notify_ProxyConsumer * proxy)
   : TAO_Notify_Method_Request_Event (event)
   , proxy_consumer_ (proxy)
@@ -28,7 +28,7 @@ TAO_Notify_Method_Request_Lookup::TAO_Notify_Method_Request_Lookup (
 }
 
 TAO_Notify_Method_Request_Lookup::TAO_Notify_Method_Request_Lookup (
-      const TAO_Notify::Delivery_Request_Ptr& delivery,
+      TAO_Notify::Delivery_Request_Ptr const& delivery,
       TAO_Notify_ProxyConsumer * proxy)
   : TAO_Notify_Method_Request_Event (delivery)
   , proxy_consumer_ (proxy)
@@ -161,7 +161,7 @@ TAO_Notify_Method_Request_Lookup::unmarshal (
 /****************************************************************/
 
 TAO_Notify_Method_Request_Lookup_Queueable::TAO_Notify_Method_Request_Lookup_Queueable (
-      const TAO_Notify_Event::Ptr& event,
+      TAO_Notify_Event::Ptr const& event,
       TAO_Notify_ProxyConsumer* proxy_consumer)
   : TAO_Notify_Method_Request_Lookup (event.get (), proxy_consumer)
   , TAO_Notify_Method_Request_Queueable (event.get ())
@@ -194,7 +194,7 @@ TAO_Notify_Method_Request_Lookup_Queueable::execute ()
 /******************************************************************************************************/
 
 TAO_Notify_Method_Request_Lookup_No_Copy::TAO_Notify_Method_Request_Lookup_No_Copy (
-        const TAO_Notify_Event* event,
+        TAO_Notify_Event const* event,
         TAO_Notify_ProxyConsumer* proxy_consumer)
   : TAO_Notify_Method_Request_Lookup (event, proxy_consumer)
 {

@@ -20,7 +20,7 @@ public:
       : secure(sec), non_secure(nsec), successful(false) { }
   };
 
-  ClientTest (CORBA::ORB_ptr orb, const ACE_TCHAR* ior);
+  ClientTest (CORBA::ORB_ptr orb, ACE_TCHAR const* ior);
 
   /*!
    * Creates a Security::QOPPolicy with the Quality-of-Protection set
@@ -31,14 +31,14 @@ public:
   bool non_secure_invocation ();
   bool secure_invocation ();
 
-  Results run(const Results& expected_results);
+  Results run(Results const& expected_results);
 
 private:
   CORBA::ORB_var orb_;
   Foo::Bar_var obj_;
 };
 
-ClientTest::ClientTest (CORBA::ORB_ptr orb, const ACE_TCHAR* ior)
+ClientTest::ClientTest (CORBA::ORB_ptr orb, ACE_TCHAR const* ior)
   : orb_(CORBA::ORB::_duplicate (orb))
 {
   CORBA::Object_var o = this->orb_->string_to_object (ior);
@@ -49,7 +49,7 @@ ClientTest::ClientTest (CORBA::ORB_ptr orb, const ACE_TCHAR* ior)
 }
 
 ClientTest::Results
-ClientTest::run (const ClientTest::Results& expected)
+ClientTest::run (ClientTest::Results const& expected)
 {
   Results actual;
 #if 1
@@ -111,7 +111,7 @@ ClientTest::non_secure_invocation ()
       server->baz ();
       ACE_DEBUG ((LM_DEBUG, "mixed_security/client: non-secured invocation succeeded\n"));
     }
-  catch (const CORBA::NO_PERMISSION& )
+  catch (CORBA::NO_PERMISSION const& )
     {
       ACE_DEBUG ((LM_DEBUG,
                   "ClientTest::non_secure_invocation: got NO_PERMISSION\n"));
@@ -134,7 +134,7 @@ ClientTest::secure_invocation ()
       this->obj_->baz ();
       ACE_DEBUG ((LM_DEBUG, "mixed_security/client: secured invocation succeeded\n"));
     }
-  catch (const CORBA::NO_PERMISSION&)
+  catch (CORBA::NO_PERMISSION const&)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "ClientTest::secure_invocation: got NO_PERMISSION\n"));
@@ -195,7 +195,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception
         (ACE_TEXT ("mixed_security/client: caught unexpected exception "));

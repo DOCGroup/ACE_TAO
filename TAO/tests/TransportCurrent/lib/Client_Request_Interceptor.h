@@ -52,7 +52,7 @@ namespace Test
   {
  public:
     /// Constructor.
-    Client_Request_Interceptor (const char *orb_id,
+    Client_Request_Interceptor (char const *orb_id,
                                 TEST test);
     /**
      * @name Methods Required by the Client Request Interceptor
@@ -85,7 +85,7 @@ namespace Test
   private:
     // Implementation method, every inteception point will have to
     // call it, supplying a name.
-    void test_transport_current (const ACE_TCHAR* amethod);
+    void test_transport_current (ACE_TCHAR const* amethod);
 
   private:
     ///The ID of the ORB this interceptor is registered with.

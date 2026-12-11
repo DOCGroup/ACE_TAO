@@ -54,7 +54,7 @@ public:
   char object_key_delimiter () const override;
 
   /// Return the char string prefix.
-  static const char *prefix ();
+  static char const *prefix ();
 
   /// Profile constructor, default. Used when the profile contents
   /// are not yet known or when it is being decoded from an IOR.
@@ -62,7 +62,7 @@ public:
 
   /// Profile constructor, same as above except the object_key has
   /// already been marshaled.
-  TAO_UIPMC_Profile (const ACE_INET_Addr &addr,
+  TAO_UIPMC_Profile (ACE_INET_Addr const &addr,
                      TAO_ORB_Core *orb_core);
 
   /// Destructor is to be called only through _decr_refcnt.
@@ -74,7 +74,7 @@ public:
   /// in UIPMC there is no object key marshalled and we do not implement
   /// a useable decode_endpoints
   int decode (TAO_InputCDR &cdr) override;
-  void parse_string (const char *string) override;
+  void parse_string (char const *string) override;
   char * to_string () const override;
   int encode_endpoints () override;
   virtual void encodeAddressInfo (TAO_OutputCDR &stream) const;
@@ -87,12 +87,12 @@ public:
     TAO_Target_Specification::TAO_Target_Address r);
   int supports_multicast () const override;
   void addressing_mode (CORBA::Short addr_mode) override;
-  static int extract_group_component (const IOP::TaggedProfile &profile,
+  static int extract_group_component (IOP::TaggedProfile const &profile,
                                       PortableGroup::TagGroupTaggedComponent &group);
 
   /// Add the mandatory group component to this profile.
   void set_group_info (GIOP::Version const &component_version,
-                       const char *domain_id,
+                       char const *domain_id,
                        PortableGroup::ObjectGroupId group_id,
                        bool has_ref_version,
                        PortableGroup::ObjectGroupRefVersion ref_version);
@@ -100,9 +100,9 @@ protected:
   /// Template methods, please see documentation in tao/Profile.h
   int decode_profile (TAO_InputCDR& cdr) override;
   int decode_endpoints () override;
-  void parse_string_i (const char *) override;
+  void parse_string_i (char const *) override;
   void create_profile_body (TAO_OutputCDR &cdr) const override;
-  CORBA::Boolean do_is_equivalent (const TAO_Profile *other_profile) override;
+  CORBA::Boolean do_is_equivalent (TAO_Profile const *other_profile) override;
   virtual void update_cached_group_component ();
 
 protected:

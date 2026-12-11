@@ -17,8 +17,8 @@
 class Logging_Process : public ACE_Process
 {
 public:
-  Logging_Process (const char *prog_name,
-                   const ACE_SOCK_Stream &logging_peer);
+  Logging_Process (char const *prog_name,
+                   ACE_SOCK_Stream const &logging_peer);
 
   virtual int prepare (ACE_Process_Options &options);
   virtual void unmanage ();

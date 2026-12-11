@@ -14,7 +14,7 @@ public:
   ~ClientAcceptor () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  int open (const ACE_INET_Addr &listen_addr);
+  int open (ACE_INET_Addr const &listen_addr);
   //FUZZ: enable check_for_lack_ACE_OS
 
   // Get this handler's I/O handle.
@@ -77,7 +77,7 @@ ClientAcceptor::~ClientAcceptor ()
 
 // Listing 2 code/ch07
 int
-ClientAcceptor::open (const ACE_INET_Addr &listen_addr)
+ClientAcceptor::open (ACE_INET_Addr const &listen_addr)
 {
   if (this->acceptor_.open (listen_addr, 1) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,

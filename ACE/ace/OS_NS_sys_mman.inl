@@ -37,7 +37,7 @@ ACE_OS::mmap (void *addr,
               ACE_OFF_T off,
               ACE_HANDLE *file_mapping,
               LPSECURITY_ATTRIBUTES sa,
-              const ACE_TCHAR *file_mapping_name)
+              ACE_TCHAR const *file_mapping_name)
 {
   ACE_OS_TRACE ("ACE_OS::mmap");
 #if !defined (ACE_WIN32)
@@ -84,10 +84,10 @@ ACE_OS::mmap (void *addr,
                                                      &sd_buffer);
 
 #  ifdef ACE_WIN64
-      const DWORD len_low = static_cast<DWORD>(len),
+      DWORD const len_low = static_cast<DWORD>(len),
         len_high = static_cast<DWORD>(len >> 32);
 #  else
-      const DWORD len_low = static_cast<DWORD>(len), len_high = 0;
+      DWORD const len_low = static_cast<DWORD>(len), len_high = 0;
 #  endif
 
       *file_mapping = ACE_TEXT_CreateFileMapping (file_handle,
@@ -209,7 +209,7 @@ ACE_OS::munmap (void *addr, size_t len)
 }
 
 ACE_INLINE ACE_HANDLE
-ACE_OS::shm_open (const ACE_TCHAR *filename,
+ACE_OS::shm_open (ACE_TCHAR const *filename,
                   int mode,
                   mode_t perms,
                   LPSECURITY_ATTRIBUTES sa)
@@ -241,7 +241,7 @@ ACE_OS::shm_open (const ACE_TCHAR *filename,
 }
 
 ACE_INLINE int
-ACE_OS::shm_unlink (const ACE_TCHAR *path)
+ACE_OS::shm_unlink (ACE_TCHAR const *path)
 {
   ACE_OS_TRACE ("ACE_OS::shm_unlink");
 #if defined (ACE_HAS_SHM_OPEN)

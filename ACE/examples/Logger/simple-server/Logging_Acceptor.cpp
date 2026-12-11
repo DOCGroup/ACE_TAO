@@ -7,7 +7,7 @@
 
 // Initialize peer_acceptor object.
 int
-Logging_Acceptor::open (const ACE_INET_Addr &addr)
+Logging_Acceptor::open (ACE_INET_Addr const &addr)
 {
   // Reuse addr if already in use.
   if (this->peer_acceptor_.open (addr, 1) == -1)

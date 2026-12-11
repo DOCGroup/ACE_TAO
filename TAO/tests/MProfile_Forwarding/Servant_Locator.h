@@ -37,14 +37,14 @@ public:
   /// for MyFoo object that is not currently active.
   virtual PortableServer::Servant preinvoke (const PortableServer::ObjectId &oid,
                                              PortableServer::POA_ptr adapter,
-                                             const char *operation,
+                                             char const *operation,
                                              PortableServer::ServantLocator::Cookie &the_cookie);
 
   /// This method is invoked whenever a MyFooServant completes a
   /// request.
   virtual void postinvoke (const PortableServer::ObjectId &oid,
                            PortableServer::POA_ptr adapter,
-                           const char *operation,
+                           char const *operation,
                            PortableServer::ServantLocator::Cookie the_cookie,
                            PortableServer::Servant the_servant);
 

@@ -23,7 +23,7 @@ DllOrb::init (int argc, ACE_TCHAR *argv[])
   try
   {
     ACE_Arg_Shifter as (argc, argv);
-    const ACE_TCHAR *currentArg = 0;
+    ACE_TCHAR const *currentArg = 0;
     while (as.is_anything_left ())
     {
       if (0 != (currentArg = as.get_the_parameter (ACE_TEXT ("-NumThreads"))))
@@ -64,7 +64,7 @@ DllOrb::init (int argc, ACE_TCHAR *argv[])
 
     mv_poaManager_->activate ();
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("DllOrb::init: ");
     return -1;
@@ -110,7 +110,7 @@ DllOrb::fini ()
 
     ma_barrier_.reset ();
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("DllOrb::fini: ");
     return -1;
@@ -126,7 +126,7 @@ DllOrb::fini ()
     mv_orb_->destroy ();
     mv_orb_ = CORBA::ORB::_nil ();
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("Exception caught:");
     return -1;
@@ -151,8 +151,8 @@ int DllOrb::svc ()
     }
     catch(CORBA::BAD_INV_ORDER const & rc_ex)
     {
-      const CORBA::ULong VMCID = rc_ex.minor() & 0xFFFFF000U;
-      const CORBA::ULong minorCode = rc_ex.minor() & 0xFFFU;
+      CORBA::ULong const VMCID = rc_ex.minor() & 0xFFFFF000U;
+      CORBA::ULong const minorCode = rc_ex.minor() & 0xFFFU;
       if (VMCID == CORBA::OMGVMCID && minorCode == 4)
       {
         ACE_DEBUG ((LM_INFO, ACE_TEXT ("ignored 'CORBA::BAD_INV_ORDER: ORB has shutdown.'\n")));
@@ -164,7 +164,7 @@ int DllOrb::svc ()
     }
     ACE_DEBUG ((LM_INFO, ACE_TEXT ("mv_orb->run done\n")));
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("DllOrb::svc: ");
     return -1;

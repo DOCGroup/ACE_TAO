@@ -86,7 +86,7 @@ public:
 
   /// Create an initialized module with @a module_name as its identity
   /// and @a reader and @a writer as its tasks.
-  ACE_Module (const ACE_TCHAR *module_name,
+  ACE_Module (ACE_TCHAR const *module_name,
               ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *writer = nullptr,
               ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *reader = nullptr,
               void *args = nullptr,
@@ -99,7 +99,7 @@ public:
    * value of flags_.  Should not be called from within
    * <ACE_Task::module_closed>.
    */
-  int open (const ACE_TCHAR *module_name,
+  int open (ACE_TCHAR const *module_name,
             ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *writer = nullptr,
             ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *reader = nullptr,
             void *a = nullptr,
@@ -144,10 +144,10 @@ public:
 
   // = Identify the module
   /// Get the module name.
-  const ACE_TCHAR *name () const;
+  ACE_TCHAR const *name () const;
 
   /// Set the module name.
-  void name (const ACE_TCHAR *);
+  void name (ACE_TCHAR const *);
 
   // = Argument to the Tasks.
   /// Get the argument passed to the tasks.

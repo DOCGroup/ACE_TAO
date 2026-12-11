@@ -140,7 +140,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
@@ -200,7 +200,7 @@ run_one_iteration (int i,
           shutdown_helper->shutdown ();
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
 
@@ -209,7 +209,7 @@ run_one_iteration (int i,
 
 /// Helper routine to set breakpoints during failures
 void
-call_failed (const CORBA::SystemException &ex)
+call_failed (CORBA::SystemException const &ex)
 {
   failed_calls++;
 
@@ -231,21 +231,21 @@ run_test_sync_with_target (Test::Oneway_Receiver_ptr oneway_receiver)
         {
           run_one_iteration (i, oneway_receiver, shutdown_helper.in ());
         }
-      catch (const CORBA::NO_PERMISSION& ex)
+      catch (CORBA::NO_PERMISSION const& ex)
         {
           if (server_status == ALIVE)
             successful_calls++;
           else
             call_failed (ex);
         }
-      catch (const CORBA::OBJECT_NOT_EXIST& ex)
+      catch (CORBA::OBJECT_NOT_EXIST const& ex)
         {
           if (server_status == DESTROYED)
             successful_calls++;
           else
             call_failed (ex);
         }
-      catch (const CORBA::COMM_FAILURE& ex)
+      catch (CORBA::COMM_FAILURE const& ex)
         {
           if (server_status == SHUTDOWN && had_comm_failure == 0)
             successful_calls++;
@@ -253,14 +253,14 @@ run_test_sync_with_target (Test::Oneway_Receiver_ptr oneway_receiver)
             call_failed (ex);
           had_comm_failure = 1;
         }
-      catch (const CORBA::TRANSIENT& ex)
+      catch (CORBA::TRANSIENT const& ex)
         {
           if (server_status == SHUTDOWN)
             successful_calls++;
           else
             call_failed (ex);
         }
-      catch (const CORBA::SystemException& ex)
+      catch (CORBA::SystemException const& ex)
         {
           call_failed (ex);
         }
@@ -288,18 +288,18 @@ run_test_sync_with_server (Test::Oneway_Receiver_ptr oneway_receiver)
           else
             successful_calls++;
         }
-      catch (const CORBA::NO_PERMISSION& ex)
+      catch (CORBA::NO_PERMISSION const& ex)
         {
           call_failed (ex);
         }
-      catch (const CORBA::OBJECT_NOT_EXIST& ex)
+      catch (CORBA::OBJECT_NOT_EXIST const& ex)
         {
           if (server_status == DESTROYED)
             successful_calls++;
           else
             call_failed (ex);
         }
-      catch (const CORBA::COMM_FAILURE& ex)
+      catch (CORBA::COMM_FAILURE const& ex)
         {
           if (server_status == SHUTDOWN && had_comm_failure == 0)
             successful_calls++;
@@ -307,14 +307,14 @@ run_test_sync_with_server (Test::Oneway_Receiver_ptr oneway_receiver)
             call_failed (ex);
           had_comm_failure = 1;
         }
-      catch (const CORBA::TRANSIENT& ex)
+      catch (CORBA::TRANSIENT const& ex)
         {
           if (server_status == SHUTDOWN)
             successful_calls++;
           else
             call_failed (ex);
         }
-      catch (const CORBA::SystemException& ex)
+      catch (CORBA::SystemException const& ex)
         {
           call_failed (ex);
         }
@@ -366,19 +366,19 @@ run_test_unreliable (Test::Oneway_Receiver_ptr oneway_receiver)
           else
             successful_calls++;
         }
-      catch (const CORBA::NO_PERMISSION& ex)
+      catch (CORBA::NO_PERMISSION const& ex)
         {
           call_failed (ex);
         }
-      catch (const CORBA::OBJECT_NOT_EXIST& ex)
+      catch (CORBA::OBJECT_NOT_EXIST const& ex)
         {
           call_failed (ex);
         }
-      catch (const CORBA::COMM_FAILURE& ex)
+      catch (CORBA::COMM_FAILURE const& ex)
         {
           call_failed (ex);
         }
-      catch (const CORBA::TRANSIENT& ex)
+      catch (CORBA::TRANSIENT const& ex)
         {
           if (server_status == SHUTDOWN)
             successful_calls++;
@@ -386,7 +386,7 @@ run_test_unreliable (Test::Oneway_Receiver_ptr oneway_receiver)
             call_failed (ex);
           had_transient = 1;
         }
-      catch (const CORBA::SystemException& ex)
+      catch (CORBA::SystemException const& ex)
         {
           call_failed (ex);
         }

@@ -21,7 +21,7 @@ testReusingGlobals (int , ACE_TCHAR *[])
     one->process_directive (ace_svc_desc_TAO_CORBANAME_Parser);
     one->process_directive (ace_svc_desc_TAO_CORBALOC_Parser);
 
-    const ACE_TCHAR *svcname = ACE_TEXT ("IIOP_Factory");
+    ACE_TCHAR const *svcname = ACE_TEXT ("IIOP_Factory");
     TAO_Protocol_Factory* p1 = ACE_Dynamic_Service<TAO_Protocol_Factory>::instance (one.get (), svcname);
 
     if (p1 != 0)
@@ -53,7 +53,7 @@ testReusingGlobals (int , ACE_TCHAR *[])
   ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> two (new ACE_Service_Gestalt_Test (10));
   //  ACE_Service_Gestalt_Test two; // Use the ACE_Service_Repository::instance ()
 
-  const ACE_TCHAR *svcname = ACE_TEXT ("IIOP_Factory");
+  ACE_TCHAR const *svcname = ACE_TEXT ("IIOP_Factory");
   TAO_Protocol_Factory* p1 = ACE_Dynamic_Service<TAO_Protocol_Factory>::instance (two.get (), svcname);
 
   if (p1 != 0)

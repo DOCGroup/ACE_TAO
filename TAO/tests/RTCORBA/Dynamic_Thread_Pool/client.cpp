@@ -6,7 +6,7 @@
 #include "ace/OS_NS_unistd.h"
  #include "../check_supported_priorities.cpp"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://ior_1");
+ACE_TCHAR const *ior = ACE_TEXT("file://ior_1");
 int iterations = 6;
 int shutdown_server = 0;
 bool decreased = false;
@@ -139,7 +139,7 @@ Task::svc ()
           ACE_ERROR ((LM_ERROR, "Dynamic thread count should be 0, not %d\n", end));
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -216,7 +216,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           }
       }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

@@ -47,7 +47,7 @@ TAO_SCIOP_Acceptor::~TAO_SCIOP_Acceptor ()
 // TODO =
 //    2) For V1.[1,2] there are tagged components
 int
-TAO_SCIOP_Acceptor::create_profile (const TAO::ObjectKey &object_key,
+TAO_SCIOP_Acceptor::create_profile (TAO::ObjectKey const &object_key,
                                    TAO_MProfile &mprofile,
                                    CORBA::Short priority)
 {
@@ -70,7 +70,7 @@ TAO_SCIOP_Acceptor::create_profile (const TAO::ObjectKey &object_key,
 }
 
 int
-TAO_SCIOP_Acceptor::create_new_profile (const TAO::ObjectKey &object_key,
+TAO_SCIOP_Acceptor::create_new_profile (TAO::ObjectKey const &object_key,
                                         TAO_MProfile &mprofile,
                                         CORBA::Short priority)
 {
@@ -112,7 +112,7 @@ TAO_SCIOP_Acceptor::create_new_profile (const TAO::ObjectKey &object_key,
 }
 
 int
-TAO_SCIOP_Acceptor::create_shared_profile (const TAO::ObjectKey &object_key,
+TAO_SCIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
                                            TAO_MProfile &mprofile,
                                            CORBA::Short priority)
 {
@@ -168,10 +168,10 @@ TAO_SCIOP_Acceptor::create_shared_profile (const TAO::ObjectKey &object_key,
 }
 
 int
-TAO_SCIOP_Acceptor::is_collocated (const TAO_Endpoint *endpoint)
+TAO_SCIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
 {
-  const TAO_SCIOP_Endpoint *endp =
-    dynamic_cast<const TAO_SCIOP_Endpoint *> (endpoint);
+  TAO_SCIOP_Endpoint const *endp =
+    dynamic_cast<TAO_SCIOP_Endpoint const *> (endpoint);
 
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
@@ -204,8 +204,8 @@ TAO_SCIOP_Acceptor::open (TAO_ORB_Core *orb_core,
                          ACE_Reactor *reactor,
                          int,
                          int,
-                         const char *address,
-                         const char *options)
+                         char const *address,
+                         char const *options)
 {
   this->orb_core_ = orb_core;
 
@@ -229,7 +229,7 @@ TAO_SCIOP_Acceptor::open (TAO_ORB_Core *orb_core,
 
   ACE_Multihomed_INET_Addr addr;
 
-  const char *port_separator_loc = std::strchr (address, ':');
+  char const *port_separator_loc = std::strchr (address, ':');
   std::unique_ptr<char[]> tmp_host_auto;
 
   if (port_separator_loc == address)
@@ -267,7 +267,7 @@ TAO_SCIOP_Acceptor::open (TAO_ORB_Core *orb_core,
   if (port_separator_loc != nullptr) {
     // Port separator was found.  Check that the next character is
     // not the terminator.
-    const char *port_loc = port_separator_loc;
+    char const *port_loc = port_separator_loc;
     ++port_loc;
   if (port_loc == nullptr) {
       TAOLIB_ERROR_RETURN ((LM_ERROR,
@@ -322,7 +322,7 @@ TAO_SCIOP_Acceptor::open (TAO_ORB_Core *orb_core,
     // Obtain a char* for the primary hostname.
     ACE_CString & primary_hostname_obj = hostnames[0];
     std::unique_ptr<char[]> primary_hostname_auto(primary_hostname_obj.rep());
-    const char* primary_hostname = primary_hostname_auto.get();
+    char const* primary_hostname = primary_hostname_auto.get();
 
     // Convert the primary hostname to ACE_UINT32
     ACE_INET_Addr temp_addr;
@@ -350,7 +350,7 @@ TAO_SCIOP_Acceptor::open (TAO_ORB_Core *orb_core,
     // Obtain a char* for a single secondary hostname.
     ACE_CString & hostname_obj = hostnames[i + 1];
     std::unique_ptr<char[]> hostname_auto(hostname_obj.rep());
-    const char* hostname = hostname_auto.get();
+    char const* hostname = hostname_auto.get();
 
     // Obtain the ip address for this secondary hostname.
     if (temp_addr.set((u_short) 0, hostname) != 0)
@@ -417,7 +417,7 @@ TAO_SCIOP_Acceptor::open (TAO_ORB_Core *orb_core,
       // Obtain a char* for the hostname.
       ACE_CString & hostname_obj = hostnames[i];
       std::unique_ptr<char[]> hostname_auto(hostname_obj.rep());
-      const char* hostname = hostname_auto.get();
+      char const* hostname = hostname_auto.get();
 
       if (this->hostname (orb_core,
                           this->addrs_[i],
@@ -439,7 +439,7 @@ TAO_SCIOP_Acceptor::open_default (TAO_ORB_Core *orb_core,
                                  ACE_Reactor *reactor,
                                  int,
                                  int,
-                                 const char *options)
+                                 char const *options)
 {
   this->orb_core_ = orb_core;
 
@@ -477,7 +477,7 @@ TAO_SCIOP_Acceptor::open_default (TAO_ORB_Core *orb_core,
 }
 
 int
-TAO_SCIOP_Acceptor::open_i (const ACE_Multihomed_INET_Addr& addr,
+TAO_SCIOP_Acceptor::open_i (ACE_Multihomed_INET_Addr const& addr,
                            ACE_Reactor *reactor)
 {
   ACE_NEW_RETURN (this->creation_strategy_,
@@ -604,7 +604,7 @@ int
 TAO_SCIOP_Acceptor::hostname (TAO_ORB_Core *orb_core,
                              ACE_INET_Addr &addr,
                              char *&host,
-                             const char *specified_hostname)
+                             char const *specified_hostname)
 {
   if (orb_core->orb_params ()->use_dotted_decimal_addresses ())
     {
@@ -788,7 +788,7 @@ TAO_SCIOP_Acceptor::probe_interfaces (TAO_ORB_Core *orb_core)
 }
 
 int
-TAO_SCIOP_Acceptor::parse_multiple_hostnames (const char *hostnames,
+TAO_SCIOP_Acceptor::parse_multiple_hostnames (char const *hostnames,
                                               ACE_Array<ACE_CString> &hostnames_out)
 {
   // Make a copy of hostnames string
@@ -903,7 +903,7 @@ TAO_SCIOP_Acceptor::object_key (IOP::TaggedProfile &profile,
 }
 
 int
-TAO_SCIOP_Acceptor::parse_options (const char *str)
+TAO_SCIOP_Acceptor::parse_options (char const *str)
 {
   if (str == nullptr)
     return 0;  // No options to parse.  Not a problem.
@@ -915,7 +915,7 @@ TAO_SCIOP_Acceptor::parse_options (const char *str)
 
   size_t len = options.length ();
 
-  const char option_delimiter = '&';
+  char const option_delimiter = '&';
 
   // Count the number of options.
 

@@ -37,7 +37,7 @@ TAO_EC_Thread_Flags::~TAO_EC_Thread_Flags ()
 }
 
 void
-TAO_EC_Thread_Flags::parse_symbols (const char* syms)
+TAO_EC_Thread_Flags::parse_symbols (char const* syms)
 {
   // PRE: we assume nothing other than that syms is valid
   // POST:
@@ -60,7 +60,7 @@ TAO_EC_Thread_Flags::parse_symbols (const char* syms)
   if (s == nullptr)
     return;
 
-  const char* SEPARATORS = " |"; // this should probably be at class level
+  char const* SEPARATORS = " |"; // this should probably be at class level
   char* ptr = nullptr;
   char* tok = ACE_OS::strtok_r (s, SEPARATORS, &ptr);
   while (tok != nullptr)

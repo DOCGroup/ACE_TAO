@@ -106,7 +106,7 @@ Supplier_Input_Handler::handle_input (ACE_HANDLE)
           // Forward <Event> to all <Consumers>.
           notifier->push (event);
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("Unexpected Error\n");
         }

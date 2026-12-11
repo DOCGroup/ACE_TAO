@@ -35,7 +35,7 @@ DSI_Simple_Server::invoke (CORBA::ServerRequest_ptr request)
       // Updates the byte order state, if necessary.
       target_request->invoke ();
     }
-  catch (const CORBA::UNKNOWN&)
+  catch (CORBA::UNKNOWN const&)
     {
       // Outgoing reply must have the same byte order as the incoming one.
       request->_tao_reply_byte_order (target_request->_tao_byte_order ());
@@ -55,7 +55,7 @@ DSI_Simple_Server::invoke (CORBA::ServerRequest_ptr request)
 }
 
 CORBA::RepositoryId
-DSI_Simple_Server::_primary_interface (const PortableServer::ObjectId &,
+DSI_Simple_Server::_primary_interface (PortableServer::ObjectId const &,
                                        PortableServer::POA_ptr)
 {
   return CORBA::string_dup ("IDL:Simple_Server:1.0");

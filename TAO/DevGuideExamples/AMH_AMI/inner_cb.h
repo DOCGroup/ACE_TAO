@@ -15,7 +15,7 @@ public:
   //Destructor
   virtual ~Inner_callback_i();
 
-  virtual void answer (const char * ami_return_val);
+  virtual void answer (char const * ami_return_val);
 
   virtual void answer_excep (Messaging::ExceptionHolder * excep_holder);
 

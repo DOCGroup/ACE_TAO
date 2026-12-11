@@ -28,7 +28,7 @@ Throughput_StructuredPushConsumer::accumulate_into (
 
 void
 Throughput_StructuredPushConsumer::dump_stats (
-  const ACE_TCHAR* msg,
+  ACE_TCHAR const* msg,
   ACE_High_Res_Timer::global_scale_factor_type gsf)
 {
   this->throughput_.dump_results (msg, gsf);
@@ -36,11 +36,11 @@ Throughput_StructuredPushConsumer::dump_stats (
 
 void
 Throughput_StructuredPushConsumer::push_structured_event (
-    const CosNotification::StructuredEvent & notification
+    CosNotification::StructuredEvent const & notification
   )
 {
   // Extract payload.
-  const char* msg;
+  char const* msg;
   CORBA::Boolean ok = (notification.remainder_of_body >>= msg);
 
   if (!ok)
@@ -108,7 +108,7 @@ Throughput_StructuredPushSupplier::accumulate_into (
 
 void
 Throughput_StructuredPushSupplier::dump_stats (
-  const ACE_TCHAR* msg,
+  ACE_TCHAR const* msg,
   ACE_High_Res_Timer::global_scale_factor_type gsf)
 {
   this->throughput_.dump_results (msg, gsf);
@@ -297,7 +297,7 @@ Notify_Throughput::parse_args(int argc, ACE_TCHAR *argv[])
 {
     ACE_Arg_Shifter arg_shifter (argc, argv);
 
-    const ACE_TCHAR* current_arg = 0;
+    ACE_TCHAR const* current_arg = 0;
     while (arg_shifter.is_anything_left ())
     {
       if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-collocated_ec")) == 0)
@@ -562,7 +562,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "ending main...\n"));
     }
-  catch (const CORBA::Exception& se)
+  catch (CORBA::Exception const& se)
     {
       se._tao_print_exception ("Error: ");
       return 1;

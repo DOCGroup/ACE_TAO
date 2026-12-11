@@ -57,7 +57,7 @@ Consumer_Signal_Handler::quit_on_signal ()
         }
       this->consumer_handler_->consumer_servant_->shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Consumer_Input_Handler::quit_consumer_process()");

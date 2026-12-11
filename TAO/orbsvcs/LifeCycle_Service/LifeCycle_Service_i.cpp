@@ -85,7 +85,7 @@ Life_Cycle_Service_i::create_object (CosLifeCycle::Key const & factory_key,
               genericFactory_var =
                 CosLifeCycle::GenericFactory::_narrow (genericFactoryObj_ptr);
             }
-          catch (const CORBA::Exception&)
+          catch (CORBA::Exception const&)
             {
               // see if there is an exception, if yes then throw the
               // NoFactory exception throw a NoFactory exception
@@ -127,9 +127,9 @@ Life_Cycle_Service_i::create_object (CosLifeCycle::Key const & factory_key,
 }
 
 void
-Life_Cycle_Service_i::register_factory (const char * name,
-                                        const char * location,
-                                        const char * description,
+Life_Cycle_Service_i::register_factory (char const * name,
+                                        char const * location,
+                                        char const * description,
                                         CORBA::Object_ptr object)
 {
   if (factory_trader_ptr_ == nullptr)

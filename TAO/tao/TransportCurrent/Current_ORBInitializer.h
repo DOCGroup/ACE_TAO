@@ -31,7 +31,7 @@ namespace TAO
       : public Current_ORBInitializer_Base
     {
     public:
-      Current_ORBInitializer (const ACE_TCHAR* id);
+      Current_ORBInitializer (ACE_TCHAR const* id);
 
     protected:
       TAO::Transport::Current_ptr

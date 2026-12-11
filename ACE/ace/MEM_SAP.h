@@ -82,7 +82,7 @@ public:
    * Initialize the MEM_SAP object.
    */
   virtual int init (ACE_HANDLE handle,
-                    const ACE_TCHAR *name,
+                    ACE_TCHAR const *name,
                     MALLOC_OPTIONS *options) = 0;
 
   /**
@@ -98,7 +98,7 @@ public:
    */
   virtual ssize_t recv_buf (ACE_MEM_SAP_Node *&buf,
                             int flags,
-                            const ACE_Time_Value *timeout) = 0;
+                            ACE_Time_Value const *timeout) = 0;
 
   /**
    * Wait to to @a timeout amount of time to send @a buf.  If <send>
@@ -106,11 +106,11 @@ public:
    * the number of bytes sent is returned.  */
   virtual ssize_t send_buf (ACE_MEM_SAP_Node *buf,
                             int flags,
-                            const ACE_Time_Value *timeout) = 0;
+                            ACE_Time_Value const *timeout) = 0;
 
   /// request a buffer of size @a size.  Return 0 if the <shm_malloc_> is
   /// not initialized.
-  ACE_MEM_SAP_Node *acquire_buffer (const ssize_t size);
+  ACE_MEM_SAP_Node *acquire_buffer (ssize_t const size);
 
   /// release a buffer pointed by @a buf.  Return -1 if the <shm_malloc_>
   /// is not initialized.
@@ -131,7 +131,7 @@ protected:
    * class that wants to create a new memory pool for inter process
    * communication.
    */
-  int create_shm_malloc (const ACE_TCHAR *name,
+  int create_shm_malloc (ACE_TCHAR const *name,
                          MALLOC_OPTIONS *options);
 
   /// Close down the share memory pool.  Clean up the

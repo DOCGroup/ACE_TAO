@@ -20,7 +20,7 @@ Notify_Test_Client::~Notify_Test_Client ()
         root_poa_->destroy(true, true);
         orb_->destroy();
       }
-      catch (const CORBA::Exception& e)
+      catch (CORBA::Exception const& e)
       {
         e._tao_print_exception ("\nError: ");
       }
@@ -181,7 +181,7 @@ Notify_Test_Client::notify_factory ()
 }
 
 CosNotifyChannelAdmin::EventChannel_ptr
-Notify_Test_Client::create_event_channel (const char* cname, bool resolve)
+Notify_Test_Client::create_event_channel (char const* cname, bool resolve)
 {
   CosNotifyChannelAdmin::EventChannel_var ec;
   CosNaming::Name name (1);

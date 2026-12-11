@@ -22,7 +22,7 @@ Thread_Task::activate_task (CORBA::ORB_ptr orb)
 
       this->current_ = RTScheduling::Current::_narrow (current_obj.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception:");
     }
@@ -50,7 +50,7 @@ Thread_Task::svc ()
 {
   try
     {
-      const char * name = 0;
+      char const * name = 0;
       CORBA::Policy_ptr sched_param = 0;
       CORBA::Policy_ptr implicit_sched_param = 0;
 
@@ -105,7 +105,7 @@ Thread_Task::svc ()
 
       this->current_->end_scheduling_segment (name);
     }
-  catch (const CORBA::THREAD_CANCELLED& )
+  catch (CORBA::THREAD_CANCELLED const& )
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Distributable Thread Cancelled - Expected Exception\n"));
@@ -118,7 +118,7 @@ Thread_Task::svc ()
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
     }

@@ -46,7 +46,7 @@ private:
   u_short port_number_;
 
   // Name of event server.
-  const ACE_TCHAR *host_name_;
+  ACE_TCHAR const *host_name_;
 
   // Are we playing the Consumer or Supplier role?
   const ACE_TCHAR *role_;

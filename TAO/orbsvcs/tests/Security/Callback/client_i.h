@@ -29,7 +29,7 @@ public:
   client_i (server_ptr s);
   virtual ~client_i ();
 
-  virtual void test_reply (const char *msg);
+  virtual void test_reply (char const *msg);
 
 private:
   server_var server_;

@@ -34,7 +34,7 @@ Smart_Test_Proxy::can_convert_to_ior () const
 
 char*
 Smart_Test_Proxy::convert_to_ior (bool,
-                                  const char*) const
+                                  char const*) const
 {
   // If this implementation wasn't provided, the ORB would provide
   // a stringified representation of this object.
@@ -52,7 +52,7 @@ Smart_Test_Proxy::method (CORBA::Short boo)
     {
       retval = TAO_Test_Smart_Proxy_Base::method (boo);
     }
-  catch (const Test::Oops& reason)
+  catch (Test::Oops const& reason)
     {
       reason._tao_print_exception ("User Exception");
       return -1;
@@ -61,7 +61,7 @@ Smart_Test_Proxy::method (CORBA::Short boo)
   return retval;
 }
 
-const ACE_CString&
+ACE_CString const&
 Smart_Test_Proxy::fake_ior ()
 {
   return fake_ior_;

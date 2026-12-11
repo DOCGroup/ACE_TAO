@@ -121,7 +121,7 @@ CC_Lock::set_mode (CosConcurrencyControl::lock_mode mode)
 }
 
 CORBA::Boolean
-CC_Lock::Compatible (const CC_Lock &other)
+CC_Lock::Compatible (CC_Lock const &other)
 {
   return this->Compatible (other.mode_);
 }

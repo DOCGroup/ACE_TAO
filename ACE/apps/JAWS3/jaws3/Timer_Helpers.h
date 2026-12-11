@@ -23,7 +23,7 @@ public:
   {
   }
 
-  int handle_timeout (const ACE_Time_Value &tv, const void *act);
+  int handle_timeout (ACE_Time_Value const &tv, void const *act);
   // Called when timer expires.
 
   int handle_close (ACE_HANDLE h, ACE_Reactor_Mask m);

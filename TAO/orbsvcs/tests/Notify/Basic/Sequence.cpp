@@ -14,7 +14,7 @@ SequencePushConsumer::SequencePushConsumer (Sequence *test_client)
 
 void
 SequencePushConsumer::push_structured_events (
-    const CosNotification::EventBatch &batch)
+    CosNotification::EventBatch const &batch)
 {
   this->test_client_->events_received_ += batch.length ();
 
@@ -337,7 +337,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       events.ORB_run();
     }
-  catch (const CORBA::Exception& se)
+  catch (CORBA::Exception const& se)
     {
       se._tao_print_exception ("Error: ");
       return 1;
@@ -349,7 +349,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     {
       status = events.check_results ();
     }
-  catch (const CORBA::Exception& se)
+  catch (CORBA::Exception const& se)
     {
       se._tao_print_exception ("Error: ");
       status = 1;

@@ -32,7 +32,7 @@ public:
    * side.  Since we *know* we are going to find the name we use the
    * traditional binary search.
    */
-  virtual Protocol_Record *insert (const char *key_name,
+  virtual Protocol_Record *insert (char const *key_name,
                                    int max_len = MAXUSERIDNAMELEN);
 
   /**

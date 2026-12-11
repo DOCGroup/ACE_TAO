@@ -57,9 +57,9 @@ public:
                                         ACE_CDR::WChar);
   virtual ACE_CDR::Boolean write_wstring (ACE_OutputCDR &,
                                           ACE_CDR::ULong,
-                                          const ACE_CDR::WChar *);
+                                          ACE_CDR::WChar const *);
   virtual ACE_CDR::Boolean write_wchar_array (ACE_OutputCDR &,
-                                              const ACE_CDR::WChar *,
+                                              ACE_CDR::WChar const *,
                                               ACE_CDR::ULong);
   virtual ACE_CDR::ULong ncs () {return 0x00010109;}
   virtual ACE_CDR::ULong tcs () {return this->tcs_;}
@@ -71,11 +71,11 @@ private:
                                        int adjust_len = 0);
 
   ACE_CDR::Boolean write_wchar_array_i (ACE_OutputCDR &,
-                                        const ACE_CDR::WChar *,
+                                        ACE_CDR::WChar const *,
                                         ACE_CDR::ULong);
 
   ACE_CDR::Boolean write_swapped_wchar_array_i (ACE_OutputCDR & cdr,
-                                                const ACE_CDR::WChar *x,
+                                                ACE_CDR::WChar const *x,
                                                 ACE_CDR::ULong length);
 
 

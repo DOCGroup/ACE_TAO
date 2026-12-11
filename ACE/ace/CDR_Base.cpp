@@ -84,9 +84,9 @@ ACE_CDR::swap_2_array (char const * orig, char* target, size_t n)
         {
 #if defined (ACE_HAS_INTEL_ASSEMBLY)
           unsigned int a =
-            * reinterpret_cast<const unsigned int*> (orig);
+            * reinterpret_cast<unsigned int const*> (orig);
           unsigned int b =
-            * reinterpret_cast<const unsigned int*> (orig + 4);
+            * reinterpret_cast<unsigned int const*> (orig + 4);
           asm ( "bswap %1"      : "=r" (a) : "0" (a) );
           asm ( "bswap %1"      : "=r" (b) : "0" (b) );
           asm ( "rol $16, %1"   : "=r" (a) : "0" (a) );
@@ -117,8 +117,8 @@ ACE_CDR::swap_2_array (char const * orig, char* target, size_t n)
 
           * reinterpret_cast<unsigned long*> (target) = a;
 #else
-          ACE_UINT32 const a = *reinterpret_cast<const ACE_UINT32 *> (orig);
-          ACE_UINT32 const b = *reinterpret_cast<const ACE_UINT32 *> (orig + 4);
+          ACE_UINT32 const a = *reinterpret_cast<ACE_UINT32 const *> (orig);
+          ACE_UINT32 const b = *reinterpret_cast<ACE_UINT32 const *> (orig + 4);
 
           ACE_UINT32 const a1 = (a & 0x00ff00ffU) << 8;
           ACE_UINT32 const b1 = (b & 0x00ff00ffU) << 8;
@@ -139,9 +139,9 @@ ACE_CDR::swap_2_array (char const * orig, char* target, size_t n)
         {
 #if defined (ACE_HAS_INTEL_ASSEMBLY)
           unsigned int a =
-            * reinterpret_cast<const unsigned int*> (orig);
+            * reinterpret_cast<unsigned int const*> (orig);
           unsigned int b =
-            * reinterpret_cast<const unsigned int*> (orig + 4);
+            * reinterpret_cast<unsigned int const*> (orig + 4);
           asm ( "bswap %1" : "=r" (a) : "0" (a) );
           asm ( "bswap %1" : "=r" (b) : "0" (b) );
           // We're little endian.
@@ -197,8 +197,8 @@ ACE_CDR::swap_2_array (char const * orig, char* target, size_t n)
           * reinterpret_cast<ACE_UINT16*> (target + 6) = b4;
 #endif
 #else
-          ACE_UINT32 a = * reinterpret_cast<const ACE_UINT32*> (orig);
-          ACE_UINT32 b = * reinterpret_cast<const ACE_UINT32*> (orig + 4);
+          ACE_UINT32 a = * reinterpret_cast<ACE_UINT32 const*> (orig);
+          ACE_UINT32 b = * reinterpret_cast<ACE_UINT32 const*> (orig + 4);
 
           ACE_UINT32 a1 = (a & 0x00ff00ff) << 8;
           ACE_UINT32 b1 = (b & 0x00ff00ff) << 8;
@@ -287,8 +287,8 @@ ACE_CDR::swap_4_array (char const * orig, char* target, size_t n)
     {
       while (orig < end)
         {
-          unsigned long a = * reinterpret_cast<const long*> (orig);
-          unsigned long b = * reinterpret_cast<const long*> (orig + 8);
+          unsigned long a = * reinterpret_cast<long const*> (orig);
+          unsigned long b = * reinterpret_cast<long const*> (orig + 8);
 
 #if defined(ACE_HAS_INTEL_ASSEMBLY)
           asm ("bswapq %1" : "=r" (a) : "0" (a));
@@ -321,8 +321,8 @@ ACE_CDR::swap_4_array (char const * orig, char* target, size_t n)
       // We are out of luck, we have to write in 4 byte chunks.
       while (orig < end)
         {
-          unsigned long a = * reinterpret_cast<const long*> (orig);
-          unsigned long b = * reinterpret_cast<const long*> (orig + 8);
+          unsigned long a = * reinterpret_cast<long const*> (orig);
+          unsigned long b = * reinterpret_cast<long const*> (orig + 8);
 
 #if defined(ACE_HAS_INTEL_ASSEMBLY)
           asm ("bswapq %1" : "=r" (a) : "0" (a));
@@ -369,10 +369,10 @@ ACE_CDR::swap_4_array (char const * orig, char* target, size_t n)
   while (orig < end)
     {
 #if defined (ACE_HAS_PENTIUM) && defined (__GNUG__)
-      unsigned int a = *reinterpret_cast<const unsigned int*> (orig);
-      unsigned int b = *reinterpret_cast<const unsigned int*> (orig + 4);
-      unsigned int c = *reinterpret_cast<const unsigned int*> (orig + 8);
-      unsigned int d = *reinterpret_cast<const unsigned int*> (orig + 12);
+      unsigned int a = *reinterpret_cast<unsigned int const*> (orig);
+      unsigned int b = *reinterpret_cast<unsigned int const*> (orig + 4);
+      unsigned int c = *reinterpret_cast<unsigned int const*> (orig + 8);
+      unsigned int d = *reinterpret_cast<unsigned int const*> (orig + 12);
 
       asm ("bswap %1" : "=r" (a) : "0" (a));
       asm ("bswap %1" : "=r" (b) : "0" (b));
@@ -401,10 +401,10 @@ ACE_CDR::swap_4_array (char const * orig, char* target, size_t n)
       __asm mov 8[esi], ebx
       __asm mov 12[esi], eax
 #else
-      ACE_UINT32 a = * reinterpret_cast<const ACE_UINT32*> (orig);
-      ACE_UINT32 b = * reinterpret_cast<const ACE_UINT32*> (orig + 4);
-      ACE_UINT32 c = * reinterpret_cast<const ACE_UINT32*> (orig + 8);
-      ACE_UINT32 d = * reinterpret_cast<const ACE_UINT32*> (orig + 12);
+      ACE_UINT32 a = * reinterpret_cast<ACE_UINT32 const*> (orig);
+      ACE_UINT32 b = * reinterpret_cast<ACE_UINT32 const*> (orig + 4);
+      ACE_UINT32 c = * reinterpret_cast<ACE_UINT32 const*> (orig + 8);
+      ACE_UINT32 d = * reinterpret_cast<ACE_UINT32 const*> (orig + 12);
 
       // Expect the optimizer reordering this A LOT.
       // We leave it this way for clarity.
@@ -525,12 +525,12 @@ ACE_CDR::grow (ACE_Message_Block *mb, size_t minsize)
 }
 
 size_t
-ACE_CDR::total_length (const ACE_Message_Block* begin,
-                       const ACE_Message_Block* end)
+ACE_CDR::total_length (ACE_Message_Block const* begin,
+                       ACE_Message_Block const* end)
 {
   size_t l = 0;
   // Compute the total size.
-  for (const ACE_Message_Block *i = begin;
+  for (ACE_Message_Block const *i = begin;
        i != end;
        i = i->cont ())
     l += i->length ();
@@ -539,7 +539,7 @@ ACE_CDR::total_length (const ACE_Message_Block* begin,
 
 int
 ACE_CDR::consolidate (ACE_Message_Block *dst,
-                      const ACE_Message_Block *src)
+                      ACE_Message_Block const *src)
 {
   if (src == nullptr)
     return 0;
@@ -565,7 +565,7 @@ ACE_CDR::consolidate (ACE_Message_Block *dst,
   dst->wr_ptr (dst->rd_ptr ());
 #endif /* ACE_CDR_IGNORE_ALIGNMENT */
 
-  for (const ACE_Message_Block* i = src;
+  for (ACE_Message_Block const* i = src;
        i != nullptr;
        i = i->cont ())
     {
@@ -581,7 +581,7 @@ ACE_CDR::consolidate (ACE_Message_Block *dst,
 
 #if defined (NONNATIVE_LONGDOUBLE)
 ACE_CDR::LongDouble&
-ACE_CDR::LongDouble::assign (const ACE_CDR::LongDouble::NativeImpl& rhs)
+ACE_CDR::LongDouble::assign (ACE_CDR::LongDouble::NativeImpl const& rhs)
 {
   ACE_OS::memset (this->ld, 0, sizeof (this->ld));
 
@@ -591,17 +591,17 @@ ACE_CDR::LongDouble::assign (const ACE_CDR::LongDouble::NativeImpl& rhs)
       static constexpr size_t byte_zero = 1;
       static constexpr size_t byte_one = 0;
       char rhs_ptr[16];
-      ACE_CDR::swap_8 (reinterpret_cast<const char*> (&rhs), rhs_ptr);
+      ACE_CDR::swap_8 (reinterpret_cast<char const*> (&rhs), rhs_ptr);
 #else
       static constexpr size_t byte_zero = 0;
       static constexpr size_t byte_one = 1;
-      const char* rhs_ptr = reinterpret_cast<const char*> (&rhs);
+      char const* rhs_ptr = reinterpret_cast<char const*> (&rhs);
 #endif
       ACE_INT16 sign  = static_cast<ACE_INT16> (
                           static_cast<signed char> (rhs_ptr[0])) & 0x8000;
       ACE_INT16 exponent = ((rhs_ptr[0] & 0x7f) << 4) |
                            ((rhs_ptr[1] >> 4) & 0xf);
-      const char* exp_ptr = reinterpret_cast<const char*> (&exponent);
+      char const* exp_ptr = reinterpret_cast<char const*> (&exponent);
 
       // Infinity and NaN have an exponent of 0x7ff in 64-bit IEEE
       if (exponent == 0x7ff)
@@ -646,13 +646,13 @@ ACE_CDR::LongDouble::assign (const ACE_CDR::LongDouble::NativeImpl& rhs)
   else
     {
       ACE_OS::memcpy(this->ld,
-                     reinterpret_cast<const char*> (&rhs), sizeof (rhs));
+                     reinterpret_cast<char const*> (&rhs), sizeof (rhs));
     }
   return *this;
 }
 
 ACE_CDR::LongDouble&
-ACE_CDR::LongDouble::assign (const ACE_CDR::LongDouble& rhs)
+ACE_CDR::LongDouble::assign (ACE_CDR::LongDouble const& rhs)
 {
   if (this != &rhs)
     *this = rhs;
@@ -660,13 +660,13 @@ ACE_CDR::LongDouble::assign (const ACE_CDR::LongDouble& rhs)
 }
 
 bool
-ACE_CDR::LongDouble::operator== (const ACE_CDR::LongDouble &rhs) const
+ACE_CDR::LongDouble::operator== (ACE_CDR::LongDouble const &rhs) const
 {
   return ACE_OS::memcmp (this->ld, rhs.ld, 16) == 0;
 }
 
 bool
-ACE_CDR::LongDouble::operator!= (const ACE_CDR::LongDouble &rhs) const
+ACE_CDR::LongDouble::operator!= (ACE_CDR::LongDouble const &rhs) const
 {
   return ACE_OS::memcmp (this->ld, rhs.ld, 16) != 0;
 }
@@ -686,7 +686,7 @@ ACE_CDR::LongDouble::operator ACE_CDR::LongDouble::NativeImpl () const
 #else
       static constexpr size_t byte_zero = 0;
       static constexpr size_t byte_one = 1;
-      const char* copy = this->ld;
+      char const* copy = this->ld;
 #endif
       ACE_INT16 exponent = 0;
       char* exp_ptr = reinterpret_cast<char*> (&exponent);
@@ -762,8 +762,8 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_integer (ACE_CDR::LongLong val)
   int idx = 15;
   while (true)
     {
-      const int mod = static_cast<int> (val % 10);
-      const unsigned int digit = (mod < 0) ? -mod : mod;
+      int const mod = static_cast<int> (val % 10);
+      unsigned int const digit = (mod < 0) ? -mod : mod;
       if (high)
         f.value_[idx--] |= digit << 4;
       else
@@ -790,7 +790,7 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_integer (ACE_CDR::ULongLong val)
   int idx = 15;
   while (true)
     {
-      const unsigned int digit = val % 10;
+      unsigned int const digit = val % 10;
       if (high)
         f.value_[idx--] |= digit << 4;
       else
@@ -827,7 +827,7 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_floating (LongDouble val)
     }
 
   // How many digits are to the left of the decimal point?
-  const size_t digits_left =
+  size_t const digits_left =
     static_cast<size_t> (1 + ((val > 0) ? std::log10 (val) : 0));
   if (digits_left > MAX_DIGITS)
     {
@@ -898,13 +898,13 @@ void ACE_CDR::Fixed::normalize (UShort min_scale)
   this->digits_ -= nibbles;
 }
 
-ACE_CDR::Fixed ACE_CDR::Fixed::from_string (const char *str)
+ACE_CDR::Fixed ACE_CDR::Fixed::from_string (char const *str)
 {
-  const bool negative = *str == '-';
+  bool const negative = *str == '-';
   if (negative || *str == '+')
     ++str;
 
-  const size_t span = ACE_OS::strspn (str, ".0123456789");
+  size_t const span = ACE_OS::strspn (str, ".0123456789");
 
   Fixed f;
   f.value_[15] = negative ? NEGATIVE : POSITIVE;
@@ -922,7 +922,7 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_string (const char *str)
             break; // skip '.'
         }
 
-      const unsigned int digit = str[iter - 1] - '0';
+      unsigned int const digit = str[iter - 1] - '0';
       if (high)
         f.value_[idx--] |= digit << 4;
       else
@@ -938,7 +938,7 @@ ACE_CDR::Fixed ACE_CDR::Fixed::from_string (const char *str)
   return f;
 }
 
-ACE_CDR::Fixed ACE_CDR::Fixed::from_octets (const Octet *array, int len,
+ACE_CDR::Fixed ACE_CDR::Fixed::from_octets (Octet const *array, int len,
   unsigned int scale)
 {
   Fixed f;
@@ -990,7 +990,7 @@ ACE_CDR::Fixed ACE_CDR::Fixed::round (UShort scale) const
       for (UShort i = 0; i < f.scale_ - scale; ++i)
         f.digit (i, 0);
       f.normalize (scale);
-      const bool negative = f.sign ();
+      bool const negative = f.sign ();
       if (negative)
         f.value_[15] = (f.value_[15] & 0xf0) | POSITIVE;
       if (this->digit (this->scale_ - scale - 1) >= 5)
@@ -1038,7 +1038,7 @@ namespace {
     }
 
     char *const buffer_;
-    const size_t buffer_size_;
+    size_t const buffer_size_;
     size_t idx_;
   };
 }
@@ -1048,7 +1048,7 @@ bool ACE_CDR::Fixed::to_string (char *buffer, size_t buffer_size) const
   if (!buffer || buffer_size < 2)
     return false;
 
-  const bool negative = this->sign ();
+  bool const negative = this->sign ();
   if (negative)
     *buffer = '-';
   BufferAppender ba (buffer + negative, buffer_size - negative);
@@ -1092,18 +1092,18 @@ bool ACE_CDR::Fixed::to_string (char *buffer, size_t buffer_size) const
   return true;
 }
 
-const ACE_CDR::Octet *ACE_CDR::Fixed::to_octets (int &n) const
+ACE_CDR::Octet const *ACE_CDR::Fixed::to_octets (int &n) const
 {
   n = (this->digits_ + 2) / 2;
-  return 16 - n + reinterpret_cast<const Octet *> (this->value_);
+  return 16 - n + reinterpret_cast<Octet const *> (this->value_);
 }
 
-ACE_CDR::Fixed::ConstIterator ACE_CDR::Fixed::pre_add (const ACE_CDR::Fixed &f)
+ACE_CDR::Fixed::ConstIterator ACE_CDR::Fixed::pre_add (ACE_CDR::Fixed const &f)
 {
   ConstIterator rhs_iter = f.begin ();
   if (f.scale_ > this->scale_)
     {
-      const int scale_diff = f.scale_ - this->scale_;
+      int const scale_diff = f.scale_ - this->scale_;
       rhs_iter += scale_diff - this->lshift (scale_diff);
     }
 
@@ -1123,7 +1123,7 @@ ACE_CDR::Fixed::ConstIterator ACE_CDR::Fixed::pre_add (const ACE_CDR::Fixed &f)
   return rhs_iter;
 }
 
-ACE_CDR::Fixed &ACE_CDR::Fixed::operator+= (const Fixed &rhs)
+ACE_CDR::Fixed &ACE_CDR::Fixed::operator+= (Fixed const &rhs)
 {
   Fixed result = *this;
   if (!result.sign () && rhs.sign ())
@@ -1221,7 +1221,7 @@ int ACE_CDR::Fixed::lshift (int digits)
   return shifted;
 }
 
-ACE_CDR::Fixed &ACE_CDR::Fixed::operator-= (const Fixed &rhs)
+ACE_CDR::Fixed &ACE_CDR::Fixed::operator-= (Fixed const &rhs)
 {
   if (!this->sign () && rhs.sign ())
     return *this += -rhs;
@@ -1269,7 +1269,7 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator-= (const Fixed &rhs)
   return *this;
 }
 
-ACE_CDR::Fixed &ACE_CDR::Fixed::operator*= (const Fixed &rhs)
+ACE_CDR::Fixed &ACE_CDR::Fixed::operator*= (Fixed const &rhs)
 {
   Fixed result = *this;
   if (!result.sign () && rhs.sign ())
@@ -1324,7 +1324,7 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator*= (const Fixed &rhs)
   return *this = result;
 }
 
-ACE_CDR::Fixed &ACE_CDR::Fixed::operator/= (const Fixed &rhs)
+ACE_CDR::Fixed &ACE_CDR::Fixed::operator/= (Fixed const &rhs)
 {
   if (!rhs)
     return *this;
@@ -1409,7 +1409,7 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator/= (const Fixed &rhs)
       break;
     }
 
-  const bool neg = this->sign ();
+  bool const neg = this->sign ();
   if (neg)
     this->value_[15] = (this->value_[15] & 0xf0) | POSITIVE;
 
@@ -1423,7 +1423,7 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator/= (const Fixed &rhs)
     return *this;
   }
 
-  const int shift = q.lshift (MAX_DIGITS);
+  int const shift = q.lshift (MAX_DIGITS);
   if (shift)
     {
       const Octet scale = static_cast<Octet> (r.lshift (shift));
@@ -1439,7 +1439,7 @@ ACE_CDR::Fixed &ACE_CDR::Fixed::operator/= (const Fixed &rhs)
   return *this;
 }
 
-ACE_CDR::Fixed ACE_CDR::Fixed::div_helper2 (const Fixed &rhs, Fixed &r) const
+ACE_CDR::Fixed ACE_CDR::Fixed::div_helper2 (Fixed const &rhs, Fixed &r) const
 {
   if (this->digits_ < rhs.digits_)
     r = *this;
@@ -1455,7 +1455,7 @@ ACE_CDR::Fixed ACE_CDR::Fixed::div_helper2 (const Fixed &rhs, Fixed &r) const
     return this->div_helper1 (rhs, r);
   else
     {
-      const int dig = this->digits_ - rhs.digits_ - 1;
+      int const dig = this->digits_ - rhs.digits_ - 1;
       Fixed top = *this, bot = *this; // split with bot having dig digits
       for (int i = 0; i < dig; ++i)
         top.digit (i, 0);
@@ -1474,7 +1474,7 @@ ACE_CDR::Fixed ACE_CDR::Fixed::div_helper2 (const Fixed &rhs, Fixed &r) const
   return from_integer ();
 }
 
-ACE_CDR::Fixed ACE_CDR::Fixed::div_helper1 (const Fixed &rhs, Fixed &r) const
+ACE_CDR::Fixed ACE_CDR::Fixed::div_helper1 (Fixed const &rhs, Fixed &r) const
 {
   static const Fixed ten = from_integer (LongLong (10));
   if (*this >= rhs * ten)
@@ -1496,7 +1496,7 @@ ACE_CDR::Fixed ACE_CDR::Fixed::div_helper1 (const Fixed &rhs, Fixed &r) const
   return from_integer (LongLong (q));
 }
 
-ACE_CDR::Fixed ACE_CDR::Fixed::join (int digits, const Fixed &bot) const
+ACE_CDR::Fixed ACE_CDR::Fixed::join (int digits, Fixed const &bot) const
 {
   Fixed res = bot;
   res.digits_ = static_cast<Octet> (this->digits_ + digits);
@@ -1569,7 +1569,7 @@ bool ACE_CDR::Fixed::operator! () const
   return 0 == ACE_OS::memcmp (this->value_, ZERO, sizeof ZERO);
 }
 
-ACE_OSTREAM_TYPE &operator<< (ACE_OSTREAM_TYPE &lhs, const ACE_CDR::Fixed &rhs)
+ACE_OSTREAM_TYPE &operator<< (ACE_OSTREAM_TYPE &lhs, ACE_CDR::Fixed const &rhs)
 {
   char digits[ACE_CDR::Fixed::MAX_STRING_SIZE];
   rhs.to_string (digits, sizeof digits);
@@ -1594,9 +1594,9 @@ std::istream &operator>> (std::istream &lhs, ACE_CDR::Fixed &rhs)
 }
 #endif
 
-bool ACE_CDR::Fixed::less (const ACE_CDR::Fixed &rhs) const
+bool ACE_CDR::Fixed::less (ACE_CDR::Fixed const &rhs) const
 {
-  const Fixed &lhs = *this;
+  Fixed const &lhs = *this;
   if (lhs.sign () != rhs.sign ())
     return lhs.sign ();
 
@@ -1604,13 +1604,13 @@ bool ACE_CDR::Fixed::less (const ACE_CDR::Fixed &rhs) const
   // if positive, |lhs| < |rhs|
   // if negative, |rhs| < |lhs|
   // 'a' will refer to the value left of < and 'b' to the value to the right
-  const ACE_CDR::Fixed &a = lhs.sign () ? rhs : lhs,
+  ACE_CDR::Fixed const &a = lhs.sign () ? rhs : lhs,
     &b = lhs.sign () ? lhs : rhs;
 
   if (a.scale_ == b.scale_)
     return ACE_OS::memcmp (a.value_, b.value_, sizeof a.value_) < 0;
 
-  const int a_int_dig = a.digits_ - a.scale_, b_int_dig = b.digits_ - b.scale_;
+  int const a_int_dig = a.digits_ - a.scale_, b_int_dig = b.digits_ - b.scale_;
 
   if (a_int_dig > b_int_dig)
     {
@@ -1625,7 +1625,7 @@ bool ACE_CDR::Fixed::less (const ACE_CDR::Fixed &rhs) const
           return true;
     }
 
-  const int common_frac = (std::min) (a.scale_, b.scale_),
+  int const common_frac = (std::min) (a.scale_, b.scale_),
     common_dig = (std::min) (a_int_dig, b_int_dig) + common_frac,
     a_off = a.scale_ - common_frac, // a's offset (more scale than b)
     b_off = b.scale_ - common_frac; // b's offset (more scale than a)
@@ -1645,19 +1645,19 @@ bool ACE_CDR::Fixed::less (const ACE_CDR::Fixed &rhs) const
   return false;
 }
 
-bool ACE_CDR::Fixed::equal (const ACE_CDR::Fixed &rhs) const
+bool ACE_CDR::Fixed::equal (ACE_CDR::Fixed const &rhs) const
 {
-  const Fixed &lhs = *this;
+  Fixed const &lhs = *this;
   if (lhs.sign () != rhs.sign ())
     return false;
 
   if (lhs.scale_ == rhs.scale_)
     return 0 == ACE_OS::memcmp (lhs.value_, rhs.value_, sizeof lhs.value_);
 
-  const ACE_CDR::Fixed &more = (lhs.scale_ > rhs.scale_) ? lhs : rhs,
+  ACE_CDR::Fixed const &more = (lhs.scale_ > rhs.scale_) ? lhs : rhs,
     &fewer = (lhs.scale_ > rhs.scale_) ? rhs : lhs;
 
-  const ACE_CDR::Octet scale_diff = more.scale_ - fewer.scale_;
+  ACE_CDR::Octet const scale_diff = more.scale_ - fewer.scale_;
 
   ACE_CDR::Fixed::ConstIterator more_iter = more.begin (),
     more_end = more.end ();

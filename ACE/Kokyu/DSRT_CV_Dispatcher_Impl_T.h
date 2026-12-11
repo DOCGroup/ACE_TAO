@@ -34,19 +34,19 @@ namespace Kokyu
     DSRT_CV_Dispatcher_Impl (ACE_Sched_Params::Policy sched_policy,
                              int sched_scope);
 
-    DSRT_CV_Dispatcher_Impl (const DSRT_CV_Dispatcher_Impl &) = delete;
+    DSRT_CV_Dispatcher_Impl (DSRT_CV_Dispatcher_Impl const &) = delete;
     DSRT_CV_Dispatcher_Impl (DSRT_CV_Dispatcher_Impl &&) = delete;
-    DSRT_CV_Dispatcher_Impl &operator= (const DSRT_CV_Dispatcher_Impl &) = delete;
+    DSRT_CV_Dispatcher_Impl &operator= (DSRT_CV_Dispatcher_Impl const &) = delete;
     DSRT_CV_Dispatcher_Impl &operator= (DSRT_CV_Dispatcher_Impl &&) = delete;
 
-    int init_i (const DSRT_ConfigInfo&);
+    int init_i (DSRT_ConfigInfo const&);
 
     /// Schedule a thread dynamically based on the qos info supplied.
-    int schedule_i (Guid_t, const DSRT_QoSDescriptor&);
+    int schedule_i (Guid_t, DSRT_QoSDescriptor const&);
 
     /// Update the schedule for a thread. This could alter the current
     /// schedule.
-    int update_schedule_i (Guid_t, const DSRT_QoSDescriptor&);
+    int update_schedule_i (Guid_t, DSRT_QoSDescriptor const&);
 
     /// Inform the scheduler that the caller thread is about to
     /// block. This could alter the current schedule.

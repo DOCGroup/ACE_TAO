@@ -64,7 +64,7 @@ public:
 
   /// Mark as closed (non-locking version). This is used during the cleanup of the
   /// connections purged.
-  virtual int mark_as_closed_i (const void *recycling_act);
+  virtual int mark_as_closed_i (void const *recycling_act);
 
   /**
    * Since g++ version < 2.8 arent happy with templates, this special
@@ -96,25 +96,25 @@ protected:
             ACE_Hash_Map_Entry<ACE_Refcounted_Hash_Recyclable<ACE_PEER_CONNECTOR_ADDR>, std::pair<SVC_HANDLER *, ATTRIBUTES> > *&entry);
 
   /// Remove from cache (non-locking version).
-  virtual int purge_i (const void *recycling_act);
+  virtual int purge_i (void const *recycling_act);
 
   /// Add to cache (non-locking version).
-  virtual int cache_i (const void *recycling_act);
+  virtual int cache_i (void const *recycling_act);
 
   /// Get/Set recycle_state (non-locking version).
-  virtual int recycle_state_i (const void *recycling_act,
+  virtual int recycle_state_i (void const *recycling_act,
                                ACE_Recyclable_State new_state);
-  virtual ACE_Recyclable_State recycle_state_i (const void *recycling_act) const;
+  virtual ACE_Recyclable_State recycle_state_i (void const *recycling_act) const;
 
   /// Cleanup hint and reset @c *act_holder to zero if @a act_holder != 0.
-  virtual int cleanup_hint_i (const void *recycling_act,
+  virtual int cleanup_hint_i (void const *recycling_act,
                               void **act_holder);
 
   // = Helpers
   int check_hint_i (SVC_HANDLER *&sh,
-                    const ACE_PEER_CONNECTOR_ADDR &remote_addr,
+                    ACE_PEER_CONNECTOR_ADDR const &remote_addr,
                     ACE_Time_Value *timeout,
-                    const ACE_PEER_CONNECTOR_ADDR &local_addr,
+                    ACE_PEER_CONNECTOR_ADDR const &local_addr,
                     bool reuse_addr,
                     int flags,
                     int perms,
@@ -122,9 +122,9 @@ protected:
                     int &found);
 
   virtual int find_or_create_svc_handler_i (SVC_HANDLER *&sh,
-                                    const ACE_PEER_CONNECTOR_ADDR &remote_addr,
+                                    ACE_PEER_CONNECTOR_ADDR const &remote_addr,
                                     ACE_Time_Value *timeout,
-                                    const ACE_PEER_CONNECTOR_ADDR &local_addr,
+                                    ACE_PEER_CONNECTOR_ADDR const &local_addr,
                                     bool reuse_addr,
                                     int flags,
                                     int perms,
@@ -132,9 +132,9 @@ protected:
                                     int &found);
 
   virtual int connect_svc_handler_i (SVC_HANDLER *&sh,
-                                     const ACE_PEER_CONNECTOR_ADDR &remote_addr,
+                                     ACE_PEER_CONNECTOR_ADDR const &remote_addr,
                                      ACE_Time_Value *timeout,
-                                     const ACE_PEER_CONNECTOR_ADDR &local_addr,
+                                     ACE_PEER_CONNECTOR_ADDR const &local_addr,
                                      bool reuse_addr,
                                      int flags,
                                      int perms,
@@ -150,9 +150,9 @@ protected:
    * succeed.
    */
   virtual int cached_connect (SVC_HANDLER *&sh,
-                              const ACE_PEER_CONNECTOR_ADDR &remote_addr,
+                              ACE_PEER_CONNECTOR_ADDR const &remote_addr,
                               ACE_Time_Value *timeout,
-                              const ACE_PEER_CONNECTOR_ADDR &local_addr,
+                              ACE_PEER_CONNECTOR_ADDR const &local_addr,
                               bool reuse_addr,
                               int flags,
                               int perms);
@@ -213,9 +213,9 @@ public:
 
 protected:
   virtual int find_or_create_svc_handler_i (SVC_HANDLER *&sh,
-                                            const ACE_PEER_CONNECTOR_ADDR &remote_addr,
+                                            ACE_PEER_CONNECTOR_ADDR const &remote_addr,
                                             ACE_Time_Value *timeout,
-                                            const ACE_PEER_CONNECTOR_ADDR &local_addr,
+                                            ACE_PEER_CONNECTOR_ADDR const &local_addr,
                                             bool reuse_addr,
                                             int flags,
                                             int perms,

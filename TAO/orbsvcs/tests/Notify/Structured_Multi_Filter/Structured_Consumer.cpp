@@ -12,7 +12,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_strings.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://messenger.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://messenger.ior");
 static NS_FilterType consumerFilter = None;
 static NS_FilterType supplierFilter = None;
 static int numEvents = 90; // Must be multiple of 9

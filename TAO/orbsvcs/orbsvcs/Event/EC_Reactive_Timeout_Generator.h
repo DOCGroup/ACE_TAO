@@ -48,9 +48,9 @@ public:
   virtual void activate () override;
   virtual void shutdown () override;
   virtual int schedule_timer (TAO_EC_Timeout_Filter* filter,
-                              const ACE_Time_Value& delta,
-                              const ACE_Time_Value& interval);
-  virtual int cancel_timer (const TAO_EC_QOS_Info& info,
+                              ACE_Time_Value const& delta,
+                              ACE_Time_Value const& interval);
+  virtual int cancel_timer (TAO_EC_QOS_Info const& info,
                             int id);
 
 private:

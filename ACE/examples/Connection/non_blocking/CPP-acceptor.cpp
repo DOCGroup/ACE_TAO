@@ -90,8 +90,8 @@ Svc_Handler<PEER_STREAM>::handle_input (ACE_HANDLE)
 }
 
 template <typename PEER_STREAM> int
-Svc_Handler<PEER_STREAM>::handle_timeout (const ACE_Time_Value &,
-                                      const void *)
+Svc_Handler<PEER_STREAM>::handle_timeout (ACE_Time_Value const &,
+                                      void const *)
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%p\n"), ACE_TEXT ("handle_timeout")));
   return 0;
@@ -100,7 +100,7 @@ Svc_Handler<PEER_STREAM>::handle_timeout (const ACE_Time_Value &,
 template <typename SVC_HANDLER, typename PEER_ACCEPTOR> int
 IPC_Server<SVC_HANDLER, PEER_ACCEPTOR>::init (int argc, ACE_TCHAR *argv[])
 {
-  const ACE_TCHAR *local_addr = argc > 1
+  ACE_TCHAR const *local_addr = argc > 1
     ? argv[1]
     : ACE_DEFAULT_SERVER_PORT_STR;
   ACE_Time_Value timeout (argc > 2

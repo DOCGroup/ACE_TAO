@@ -58,15 +58,15 @@ namespace FTAPP
     ////////////////////
     // forbidden methods
    private:
-      FT_Creator (const FT_Creator & rhs);
-      FT_Creator & operator = (const FT_Creator & rhs);
+      FT_Creator (FT_Creator const & rhs);
+      FT_Creator & operator = (FT_Creator const & rhs);
 
     ////////////////
     // Data members
    private:
     TAO::Object_Group_Creator creator_;
     CORBA::ORB_var orb_;
-    const ACE_TCHAR * registry_ior_;
+    ACE_TCHAR const * registry_ior_;
     StringVec create_roles_;
     StringVec unregister_roles_;
 

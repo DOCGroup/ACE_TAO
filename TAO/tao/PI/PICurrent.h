@@ -73,7 +73,7 @@ namespace TAO
 
     /// Set information in the slot table at the given SlotId.
     void set_slot (PortableInterceptor::SlotId identifier,
-                   const CORBA::Any & data) override;
+                   CORBA::Any const & data) override;
     //@}
 
     CORBA::ORB_ptr _get_orb () override;
@@ -86,7 +86,7 @@ namespace TAO
     PICurrent_Impl * tsc ();
 
     /// Verify the validity of the given SlotId.
-    void check_validity (const PortableInterceptor::SlotId &identifier);
+    void check_validity (PortableInterceptor::SlotId const &identifier);
 
     /// Initialize the PICurrent object.
     void initialize (PortableInterceptor::SlotId sc);

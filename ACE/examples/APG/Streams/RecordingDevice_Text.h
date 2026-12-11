@@ -59,7 +59,7 @@ class TextListener : public RecordingDevice
 public:
   TextListener (TextListenerAcceptor *acceptor);
 
-  virtual const ACE_TCHAR *get_name () const;
+  virtual ACE_TCHAR const *get_name () const;
 
   int answer_call ();
 

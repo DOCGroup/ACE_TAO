@@ -26,7 +26,7 @@ Hello::request_callback (Test::Hello_ptr call_me)
     {
       CORBA::String_var result = call_me->get_string ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Exception attempting to callback client obj ref:\n");

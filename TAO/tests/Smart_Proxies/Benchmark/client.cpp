@@ -21,7 +21,7 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_errno.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 int niterations = 5;
 int register_smart_proxy = 1;
 
@@ -33,7 +33,7 @@ class Marker
       // Accumulate the throughput statistics into <throughput>
       throughput.accumulate (this->throughput_);
     }
-  void dump_stats (const ACE_TCHAR* msg,
+  void dump_stats (ACE_TCHAR const* msg,
                    ACE_High_Res_Timer::global_scale_factor_type gsf)
     {
       // Print stats
@@ -229,7 +229,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       */
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Client-side exception:");
       return 1;

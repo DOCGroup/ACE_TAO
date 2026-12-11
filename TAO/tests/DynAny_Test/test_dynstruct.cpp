@@ -30,7 +30,7 @@ Test_DynStruct::~Test_DynStruct ()
   this->test_name_ = 0;
 }
 
-const char*
+char const*
 Test_DynStruct::test_name () const
 {
   return this->test_name_;
@@ -181,7 +181,7 @@ Test_DynStruct::run_test ()
       CORBA::Any_var out_any1 =
         ftc1->to_any ();
 
-      const DynAnyTests::test_struct* ts_out = 0;
+      DynAnyTests::test_struct const* ts_out = 0;
       out_any1.in () >>= ts_out;
 
       if (ts_out->es.s == data.m_short1)
@@ -198,7 +198,7 @@ Test_DynStruct::run_test ()
                   "testing: constructor(TypeCode alias)/from_any/to_any\n"));
 
 
-      const DynAnyTests::test_struct *ts_out2 = 0;
+      DynAnyTests::test_struct const *ts_out2 = 0;
       CORBA::Any_var out_any2 ;
       DynamicAny::DynStruct_var ftc2;
 
@@ -237,7 +237,7 @@ Test_DynStruct::run_test ()
               ts_out2 = 0;
             }
         }
-      catch (const CORBA::TypeCode::BadKind& )
+      catch (CORBA::TypeCode::BadKind const& )
         {
         }
 
@@ -368,7 +368,7 @@ Test_DynStruct::run_test ()
         ++this->error_count_;
       }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("test_dynstruct::run_test");
       ++this->error_count_;

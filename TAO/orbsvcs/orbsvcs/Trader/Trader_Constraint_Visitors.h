@@ -32,7 +32,7 @@ class TAO_Trading_Serv_Export TAO_Trader_Constraint_Validator
    * it. The map allows O(lg n) associative access, rather than the
    * O(n) sequential lookup from the CORBA data structures.
    */
-  TAO_Trader_Constraint_Validator (const CosTradingRepos::ServiceTypeRepository::TypeStruct&
+  TAO_Trader_Constraint_Validator (CosTradingRepos::ServiceTypeRepository::TypeStruct const&
                                    type_struct);
 
   /// Desctructor.

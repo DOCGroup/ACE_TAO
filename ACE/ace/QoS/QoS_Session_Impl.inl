@@ -19,7 +19,7 @@ ACE_RAPI_Session::qos () const
 // Overloaded method to set the QoS for this session object. Does not
 // interfere with the underlying socket QoS.
 ACE_INLINE void
-ACE_RAPI_Session::qos (const ACE_QoS &ace_qos)
+ACE_RAPI_Session::qos (ACE_QoS const &ace_qos)
 {
   this->qos_ = ace_qos;
 }
@@ -78,7 +78,7 @@ ACE_RAPI_Session::dest_addr () const
 
 // Set the destination address for this RAPI session.
 ACE_INLINE void
-ACE_RAPI_Session::dest_addr (const ACE_INET_Addr &dest_addr)
+ACE_RAPI_Session::dest_addr (ACE_INET_Addr const &dest_addr)
 {
   this->dest_addr_ = dest_addr;
 }
@@ -134,7 +134,7 @@ ACE_GQoS_Session::qos () const
 // Overloaded method to set the QoS for this session object. Does not
 // interfere with the underlying socket QoS.
 ACE_INLINE void
-ACE_GQoS_Session::qos (const ACE_QoS &ace_qos)
+ACE_GQoS_Session::qos (ACE_QoS const &ace_qos)
 {
   this->qos_ = ace_qos;
 }
@@ -185,7 +185,7 @@ ACE_GQoS_Session::dest_addr () const
 
 // Set the destination address for this GQoS session.
 ACE_INLINE void
-ACE_GQoS_Session::dest_addr (const ACE_INET_Addr &dest_addr)
+ACE_GQoS_Session::dest_addr (ACE_INET_Addr const &dest_addr)
 {
   this->dest_addr_ = dest_addr;
 }

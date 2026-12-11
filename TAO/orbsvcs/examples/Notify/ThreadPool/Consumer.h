@@ -59,12 +59,12 @@ protected:
 
   // = NotifyPublish method
   virtual void offer_change (
-        const CosNotification::EventTypeSeq & added,
-        const CosNotification::EventTypeSeq & removed);
+        CosNotification::EventTypeSeq const & added,
+        CosNotification::EventTypeSeq const & removed);
 
   // = StructuredPushSupplier methods
   virtual void push_structured_event (
-        const CosNotification::StructuredEvent & notification);
+        CosNotification::StructuredEvent const & notification);
 
   virtual void disconnect_structured_push_consumer ();
 

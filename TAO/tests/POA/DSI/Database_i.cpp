@@ -47,7 +47,7 @@ DatabaseImpl::Entry::invoke (CORBA::ServerRequest_ptr request)
     PortableServer::ObjectId_to_string (oid.in ());
 
   // Get the operation name for this request
-  const char *operation =
+  char const *operation =
     request->operation ();
 
   if (ACE_OS::strcmp (operation,
@@ -77,10 +77,10 @@ DatabaseImpl::Entry::is_a (CORBA::ServerRequest_ptr request)
   CORBA::NamedValue_ptr nv = list->item (0);
 
   CORBA::Any_ptr ap = nv->value ();
-  const char *value;
+  char const *value;
   *ap >>= value;
 
-  const char *object_id =
+  char const *object_id =
     CORBA::_tc_Object->id ();
 
   CORBA::Boolean result;
@@ -99,7 +99,7 @@ DatabaseImpl::Entry::is_a (CORBA::ServerRequest_ptr request)
 }
 
 CORBA::RepositoryId
-DatabaseImpl::Entry::_primary_interface (const PortableServer::ObjectId &/*oid*/,
+DatabaseImpl::Entry::_primary_interface (PortableServer::ObjectId const &/*oid*/,
                                          PortableServer::POA_ptr)
 {
   return 0;
@@ -126,21 +126,21 @@ DatabaseImpl::Agent::~Agent ()
 }
 
 Database::Entry_ptr
-DatabaseImpl::Agent::create_entry (const char *key,
-                                   const char *entry_type,
-                                   const Database::NVPairSequence &initial_attributes)
+DatabaseImpl::Agent::create_entry (char const *key,
+                                   char const *entry_type,
+                                   Database::NVPairSequence const &initial_attributes)
 {
   // Create a new entry in the database:
   if (ACE_OS::strcmp (entry_type, "Employee") != 0
       || initial_attributes.length () != 2)
     throw Database::Unknown_Type ();
 
-  const char *name = 0;
+  char const *name = 0;
   CORBA::Long id = 0;
 
-  const Database::NamedValue &first =
+  Database::NamedValue const &first =
     initial_attributes[0];
-  const Database::NamedValue &second =
+  Database::NamedValue const &second =
     initial_attributes[1];
 
   if (ACE_OS::strcmp (first.name.in (), "name") != 0
@@ -185,8 +185,8 @@ DatabaseImpl::Agent::create_entry (const char *key,
 }
 
 Database::Entry_ptr
-DatabaseImpl::Agent::find_entry (const char *key,
-                                 const char *entry_type)
+DatabaseImpl::Agent::find_entry (char const *key,
+                                 char const *entry_type)
 {
   if (ACE_OS::strcmp (entry_type,
                       "Employee") != 0)
@@ -230,8 +230,8 @@ DatabaseImpl::Agent::find_entry (const char *key,
 }
 
 void
-DatabaseImpl::Agent::destroy_entry (const char *key,
-                                    const char *entry_type)
+DatabaseImpl::Agent::destroy_entry (char const *key,
+                                    char const *entry_type)
 {
   if (ACE_OS::strcmp (entry_type, "Employee") != 0)
     throw Database::Unknown_Type ();
@@ -273,7 +273,7 @@ DatabaseImpl::Agent::_default_POA ()
 }
 
 char *
-DatabaseImpl::entry_type_to_repository_id (const char *entry_type)
+DatabaseImpl::entry_type_to_repository_id (char const *entry_type)
 {
   static const char *prefix = "IDL:Database/";
   static int prefix_length = ACE_OS::strlen (prefix);
@@ -295,7 +295,7 @@ DatabaseImpl::entry_type_to_repository_id (const char *entry_type)
   return result;
 }
 
-DatabaseImpl::Employee::Employee (const char* name,
+DatabaseImpl::Employee::Employee (char const* name,
                                   CORBA::Long id)
   : id_ (id),
     name_ (0)
@@ -308,14 +308,14 @@ DatabaseImpl::Employee::~Employee ()
   DATABASE::instance ()->free (this->name_);
 }
 
-const char *
+char const *
 DatabaseImpl::Employee::name () const
 {
   return this->name_;
 }
 
 void
-DatabaseImpl::Employee::name (const char* name)
+DatabaseImpl::Employee::name (char const* name)
 {
   DATABASE::instance ()->free (this->name_);
 
@@ -352,13 +352,13 @@ DatabaseImpl::Employee::operator delete (void *pointer)
 
   /// Overloaded new operator, nothrow_t variant.
 void *
-DatabaseImpl::Employee::operator new (size_t size, const std::nothrow_t &)
+DatabaseImpl::Employee::operator new (size_t size, std::nothrow_t const &)
 {
   return DATABASE::instance ()->malloc (size);
 }
 
 void
-DatabaseImpl::Employee::operator delete (void *ptr, const std::nothrow_t&) noexcept
+DatabaseImpl::Employee::operator delete (void *ptr, std::nothrow_t const&) noexcept
 {
   DATABASE::instance ()->free (ptr);
 }

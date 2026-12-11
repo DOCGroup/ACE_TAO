@@ -40,8 +40,8 @@ public:
   virtual void execute_i ();
 
   /// Name of object
-  virtual const char* get_name ();
-  static const char* name ();
+  virtual char const* get_name ();
+  static char const* name ();
 
 protected:
   enum COMMAND

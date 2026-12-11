@@ -29,7 +29,7 @@ XML_Backing_Store::~XML_Backing_Store()
 }
 
 int
-XML_Backing_Store::persistent_remove (const ACE_CString& , bool )
+XML_Backing_Store::persistent_remove (ACE_CString const& , bool )
 {
   // one big XML file, need to persist everything
   return persist();
@@ -86,7 +86,7 @@ XML_Backing_Store::persist ()
 }
 
 namespace {
-  ACE_CString ACEXML_escape_cstring (const ACE_CString &str)
+  ACE_CString ACEXML_escape_cstring (ACE_CString const &str)
   {
     return ACE_TEXT_ALWAYS_CHAR (ACEXML_escape_string (
       ACE_TEXT_CHAR_TO_TCHAR (str.c_str ())).c_str ());
@@ -96,7 +96,7 @@ namespace {
 void
 XML_Backing_Store::persist (FILE* fp,
                             const Server_Info& info,
-                            const char* tag_prepend,
+                            char const* tag_prepend,
                             const NameValues& name_values)
 {
   ACE_CString server_id = ACEXML_escape_cstring (info.server_id);
@@ -175,7 +175,7 @@ XML_Backing_Store::persist (FILE* fp,
 void
 XML_Backing_Store::persist (FILE* fp,
                             const Activator_Info& info,
-                            const char* tag_prepend,
+                            char const* tag_prepend,
                             const NameValues& name_values)
 {
   ACE_OS::fprintf (fp,"%s<%s", tag_prepend,
@@ -203,7 +203,7 @@ XML_Backing_Store::init_repo (PortableServer::POA_ptr )
 }
 
 int
-XML_Backing_Store::load_file (const ACE_TString& filename, FILE* open_file)
+XML_Backing_Store::load_file (ACE_TString const& filename, FILE* open_file)
 {
   Locator_XMLHandler xml_handler (*this);
   return XML_Backing_Store::load_file (filename, xml_handler,
@@ -212,7 +212,7 @@ XML_Backing_Store::load_file (const ACE_TString& filename, FILE* open_file)
 
 /* static */
 int
-XML_Backing_Store::load_file (const ACE_TString& filename,
+XML_Backing_Store::load_file (ACE_TString const& filename,
                               ACEXML_DefaultHandler& xml_handler,
                               unsigned int debug,
                               FILE* open_file)
@@ -278,7 +278,7 @@ XML_Backing_Store::load_file (const ACE_TString& filename,
   return 0;
 }
 
-const ACE_TCHAR*
+ACE_TCHAR const*
 XML_Backing_Store::repo_mode() const
 {
   return this->filename_.c_str();
@@ -315,9 +315,9 @@ XML_Backing_Store::create_server (bool server_started,
 }
 
 void
-XML_Backing_Store::load_activator (const ACE_CString& activator_name,
+XML_Backing_Store::load_activator (ACE_CString const& activator_name,
                                    long token,
-                                   const ACE_CString& ior,
+                                   ACE_CString const& ior,
                                    const NameValues& )
 {
   Activator_Info *ai = nullptr;

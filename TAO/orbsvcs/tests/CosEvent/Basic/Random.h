@@ -34,7 +34,7 @@ public:
   /// Constructor
   RND_Consumer (RND_Driver *driver);
 
-  void push (const CORBA::Any &event);
+  void push (CORBA::Any const &event);
   void disconnect_push_consumer ();
 
   void connect (CosEventChannelAdmin::ConsumerAdmin_ptr admin);
@@ -106,10 +106,10 @@ public:
   int run (int argc, ACE_TCHAR *argv[]);
 
   /// The main timer has expired
-  void timer (const CORBA::Any &e);
+  void timer (CORBA::Any const &e);
 
   /// One of the consumers has received an event
-  void event (const CORBA::Any &e);
+  void event (CORBA::Any const &e);
 
 private:
   RND_Driver (const RND_Driver &);

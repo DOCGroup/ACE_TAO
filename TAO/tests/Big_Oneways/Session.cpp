@@ -72,7 +72,7 @@ Session::svc ()
       }
       this->terminate (1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ACE_ERROR ((LM_ERROR,
                           "(%P|%t) ERROR: Session::svc, "
@@ -98,7 +98,7 @@ Session::validate_connections ()
             {
               this->other_sessions_[j]->ping ();
             }
-          catch (const CORBA::Exception&)
+          catch (CORBA::Exception const&)
             {
             }
         }
@@ -106,7 +106,7 @@ Session::validate_connections ()
 }
 
 void
-Session::start (const Test::Session_List &other_sessions)
+Session::start (Test::Session_List const &other_sessions)
 {
   if (other_sessions.length () == 0)
     throw Test::No_Peers ();
@@ -128,7 +128,7 @@ Session::start (const Test::Session_List &other_sessions)
                 this->active_thread_count_++;
               }
           }
-        catch (const CORBA::Exception& ex)
+        catch (CORBA::Exception const& ex)
           {
             ex._tao_print_exception ("Session::start, ignored");
           }
@@ -156,7 +156,7 @@ Session::ping ()
 }
 
 void
-Session::receive_payload (const Test::Payload &the_payload)
+Session::receive_payload (Test::Payload const &the_payload)
 {
   if (the_payload.length () != this->payload_size_)
     {
@@ -227,7 +227,7 @@ Session::terminate (CORBA::Boolean success)
     {
       this->control_->session_finished (success);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Session::terminate, ignored");
     }

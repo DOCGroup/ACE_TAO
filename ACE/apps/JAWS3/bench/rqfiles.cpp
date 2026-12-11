@@ -67,9 +67,9 @@ class HTTP_Make_Request_Event_Handler
   : public ACE_Event_Handler
 {
 public:
-  HTTP_Make_Request_Event_Handler (const ACE_Time_Value &request_rate,
+  HTTP_Make_Request_Event_Handler (ACE_Time_Value const &request_rate,
                                    int number_of_requests = -1,
-                                   const char *website = 0)
+                                   char const *website = 0)
     : number_of_requests_ (number_of_requests)
     , addr_ (website ? website : "localhost:5432")
   {
@@ -78,7 +78,7 @@ public:
       = ACE_Reactor::instance ()->schedule_timer (this, 0, 0, request_rate);
   }
 
-  int handle_timeout (const ACE_Time_Value &, const void *)
+  int handle_timeout (ACE_Time_Value const &, void const *)
   {
     if (this->number_of_requests_ > 0)
       this->number_of_requests_--;

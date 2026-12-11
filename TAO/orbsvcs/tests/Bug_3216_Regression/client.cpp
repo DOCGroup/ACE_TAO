@@ -58,7 +58,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           orb2 =
             CORBA::ORB_init (three, argv2, "orb2");
         }
-      catch (const CORBA::BAD_PARAM&)
+      catch (CORBA::BAD_PARAM const&)
         {
           ACE_DEBUG ((LM_ERROR, "Error - REGRESSION - ORB doesn't even accept the config option\n"));
           return 1;
@@ -110,7 +110,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
           hello->check_extended_context ();
         }
-      catch (const Test::MyException&)
+      catch (Test::MyException const&)
         {
           ACE_DEBUG ((LM_ERROR, "Error - REGRESSION - extended format service context not transmitted\n"));
           result = 1;

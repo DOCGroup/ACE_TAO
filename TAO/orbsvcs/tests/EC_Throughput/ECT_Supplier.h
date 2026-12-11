@@ -37,7 +37,7 @@ public:
   // Run the test, just forwards to the driver
 
   void connect (RtecScheduler::Scheduler_ptr scheduler,
-                const char* name,
+                char const* name,
                 int burst_count,
                 int burst_size,
                 int event_size,
@@ -60,7 +60,7 @@ public:
   // We talk to the EC (as a supplier) using this proxy, no duplicates
   // are done here...
 
-  void dump_results (const ACE_TCHAR* name,
+  void dump_results (ACE_TCHAR const* name,
                      ACE_Basic_Stats::scale_factor_type global_scale_factor);
   // Dump the results...
 

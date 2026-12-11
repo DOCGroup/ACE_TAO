@@ -82,7 +82,7 @@ protected:
 
 private:
   /// Write servant IOR to file specified with the '-o' option
-  int write_ior_to_file (const char * ior);
+  int write_ior_to_file (char const * ior);
 };
 
 #if defined (__ACE_INLINE__)

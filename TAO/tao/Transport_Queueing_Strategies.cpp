@@ -28,7 +28,7 @@ namespace TAO
     size_t ,
     size_t ,
     bool &must_flush,
-    const ACE_Time_Value &,
+    ACE_Time_Value const &,
     bool &set_timer,
     ACE_Time_Value &) const
   {

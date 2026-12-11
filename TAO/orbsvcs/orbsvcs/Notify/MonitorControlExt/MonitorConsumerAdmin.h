@@ -47,13 +47,13 @@ public:
 
   /// Register our statistic and control objects.
   void register_stats_controls (TAO_MonitorEventChannel* mec,
-                                const ACE_CString& name);
+                                ACE_CString const& name);
 
   virtual CosNotifyChannelAdmin::ProxySupplier_ptr
   obtain_named_notification_push_supplier (
     CosNotifyChannelAdmin::ClientType ctype,
     CosNotifyChannelAdmin::ProxyID_out proxy_id,
-    const char * name);
+    char const * name);
 
   virtual CosNotifyChannelAdmin::ProxySupplier_ptr
   obtain_notification_push_supplier (
@@ -63,7 +63,7 @@ public:
 
   TAO_MonitorEventChannel* get_ec () const;
 
-  const ACE_CString & stat_name () const;
+  ACE_CString const & stat_name () const;
 
 
   /// Receive the queue count and store the approximated queue size in

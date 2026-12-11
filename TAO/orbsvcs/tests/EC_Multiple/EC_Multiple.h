@@ -46,21 +46,21 @@ class Test_Supplier : public POA_RtecEventComm::PushSupplier
 public:
   Test_Supplier (Test_ECG* test, void* cookie);
 
-  void open (const char* name,
+  void open (char const* name,
              int event_a, int event_b,
              int message_count,
-             const RtecScheduler::Period_t& rate,
+             RtecScheduler::Period_t const& rate,
              RtecEventChannelAdmin::EventChannel_ptr ec);
   // This method connects the supplier to the EC.
 
   void close ();
   // Disconnect from the EC.
 
-  void activate (const char* name,
-                 const RtecScheduler::Period_t& rate,
+  void activate (char const* name,
+                 RtecScheduler::Period_t const& rate,
                  RtecEventChannelAdmin::EventChannel_ptr ec);
 
-  void push (const RtecEventComm::EventSet& events);
+  void push (RtecEventComm::EventSet const& events);
   void disconnect_push_consumer ();
   // Implement the callbacks for our consumer personality.
 
@@ -113,7 +113,7 @@ class Test_Consumer : public POA_RtecEventComm::PushConsumer
 public:
   Test_Consumer (Test_ECG* test, void *cookie);
 
-  void open (const char* name,
+  void open (char const* name,
              int event_a, int event_b,
              RtecEventChannelAdmin::EventChannel_ptr ec);
   // This method connects the consumer to the EC.
@@ -121,7 +121,7 @@ public:
   void close ();
   // Disconnect from the EC.
 
-  void push (const RtecEventComm::EventSet& events) override;
+  void push (RtecEventComm::EventSet const& events) override;
   void disconnect_push_consumer () override;
   // The skeleton methods.
 
@@ -176,7 +176,7 @@ public:
 
   void push_supplier (void* supplier_cookie,
                       RtecEventChannelAdmin::ProxyPushConsumer_ptr consumer,
-                      const RtecEventComm::EventSet &events);
+                      RtecEventComm::EventSet const &events);
   // Callback method for suppliers, we push for them to their
   // consumers and take statistics on the way.
   // It is possible that we ignore the <consumer> parameter when
@@ -184,7 +184,7 @@ public:
 
   void push_consumer (void* consumer_cookie,
                       ACE_hrtime_t arrival,
-                      const RtecEventComm::EventSet& events);
+                      RtecEventComm::EventSet const& events);
   // Callback method for consumers, if any of our consumers has
   // received events it will invoke this method.
 
@@ -195,7 +195,7 @@ public:
 private:
   RtecEventChannelAdmin::EventChannel_ptr
     get_ec (CosNaming::NamingContext_ptr naming_context,
-            const char* ec_name);
+            char const* ec_name);
   // Helper routine to obtain an EC given its name.
 
   void connect_suppliers (RtecEventChannelAdmin::EventChannel_ptr local_ec);
@@ -229,7 +229,7 @@ private:
   // Block event delivery until all the consumers are ready.
 
   struct Stats;
-  void dump_results (const ACE_TCHAR* name, Stats& stats);
+  void dump_results (ACE_TCHAR const* name, Stats& stats);
   // Dump the results for a particular consumer.
 
   int local_source (RtecEventComm::EventSourceID id) const;
@@ -329,7 +329,7 @@ private:
   // Ask the schedule to compute and dump its schedule after the test
   // execution.
 
-  const ACE_TCHAR* pid_file_name_;
+  ACE_TCHAR const* pid_file_name_;
   // The name of a file where the process stores its pid
 
   struct Stats {

@@ -45,7 +45,7 @@ public:
    * at a time.  The <metadata> reports information about the
    * <contents>.
    */
-  virtual void get_iterator (const char *pathname,
+  virtual void get_iterator (char const *pathname,
                              Web_Server::Content_Iterator_out contents,
                              Web_Server::Metadata_Type_out metadata);
 

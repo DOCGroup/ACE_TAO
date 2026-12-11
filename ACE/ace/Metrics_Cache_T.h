@@ -62,24 +62,24 @@ public:
 
   /// Default constructor: plugs in the above event descriptions.
   ACE_Metrics_Timeprobe (u_int id = 0,
-                         const char *name = nullptr,
+                         char const *name = nullptr,
                          u_long size = METRICS_DEFAULT_TIMEPROBE_TABLE_SIZE);
 
   /// Constructor with allocator: plugs in the above event descriptions.
   ACE_Metrics_Timeprobe (ALLOCATOR *allocatorPtr,
                          u_int id = 0,
-                         const char *name = nullptr,
+                         char const *name = nullptr,
                          u_long size = METRICS_DEFAULT_TIMEPROBE_TABLE_SIZE);
 
   /// Destructor.
   virtual ~ACE_Metrics_Timeprobe ();
 
   /// Returns true if a timeprobe event matches the passed id.
-  int is_event (const ACE_METRICS_TIMEPROBE_DATA_TYPE &t,
+  int is_event (ACE_METRICS_TIMEPROBE_DATA_TYPE const &t,
                 ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::event_id id);
 
   /// Accessor and mutator for probe name.
-  const char * probe_name ();
+  char const * probe_name ();
   void probe_name (char * name);
 
   /// Accessor for probe id.

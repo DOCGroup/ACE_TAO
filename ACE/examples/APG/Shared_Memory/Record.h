@@ -16,7 +16,7 @@ public:
   Record () = default;
   ~Record () = default;
 
-  Record (const Record& rec)
+  Record (Record const& rec)
     : id1_(rec.id1_), id2_(rec.id2_)
   {
     ACE_OS::strcpy (recName_, rec.name_);

@@ -13,7 +13,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 using TAO_CEC_Unlock = ACE_Reverse_Lock<ACE_Lock>;
 
 TAO_CEC_ProxyPullSupplier::TAO_CEC_ProxyPullSupplier
-(TAO_CEC_EventChannel* ec, const ACE_Time_Value &timeout)
+(TAO_CEC_EventChannel* ec, ACE_Time_Value const &timeout)
   : event_channel_ (ec),
     timeout_ (timeout),
     refcount_ (1),
@@ -43,7 +43,7 @@ TAO_CEC_ProxyPullSupplier::activate (
     {
       result = this->_this ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       result = CosEventChannelAdmin::ProxyPullSupplier::_nil ();
     }
@@ -61,7 +61,7 @@ TAO_CEC_ProxyPullSupplier::deactivate ()
         poa->servant_to_id (this);
       poa->deactivate_object (id.in ());
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       // Exceptions here should not be propagated.  They usually
       // indicate that an object is being disconnected twice, or some
@@ -95,7 +95,7 @@ TAO_CEC_ProxyPullSupplier::shutdown ()
     {
       consumer->disconnect_pull_consumer ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       // Ignore exceptions, we must isolate other clients from
       // problems on this one.
@@ -133,7 +133,7 @@ TAO_CEC_ProxyPullSupplier::consumer_non_existent (
 }
 
 void
-TAO_CEC_ProxyPullSupplier::push (const CORBA::Any &event)
+TAO_CEC_ProxyPullSupplier::push (CORBA::Any const &event)
 {
   if (this->is_connected () == 0)
     return;
@@ -319,7 +319,7 @@ TAO_CEC_ProxyPullSupplier::disconnect_pull_supplier ()
         {
           consumer->disconnect_pull_consumer ();
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           // Ignore exceptions, we must isolate other clients from
           // problems on this one.

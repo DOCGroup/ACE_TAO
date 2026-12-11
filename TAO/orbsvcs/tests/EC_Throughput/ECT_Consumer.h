@@ -43,7 +43,7 @@ public:
                  int stall_length = 0);
 
   void connect (RtecScheduler::Scheduler_ptr scheduler,
-                const char* name,
+                char const* name,
                 int type_start,
                 int type_count,
                 RtecEventChannelAdmin::EventChannel_ptr ec);
@@ -52,14 +52,14 @@ public:
   void disconnect ();
   // Disconnect from the EC.
 
-  void dump_results (const ACE_TCHAR* name,
+  void dump_results (ACE_TCHAR const* name,
                      ACE_Basic_Stats::scale_factor_type global_scale_factor);
   // Print out the results
 
   void accumulate (ACE_Throughput_Stats& stats) const;
   // Add our throughput and latency statistics to <stats>
 
-  void push (const RtecEventComm::EventSet& events) override;
+  void push (RtecEventComm::EventSet const& events) override;
   void disconnect_push_consumer () override;
   // The skeleton methods.
 

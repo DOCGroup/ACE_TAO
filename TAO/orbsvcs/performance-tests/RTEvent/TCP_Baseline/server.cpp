@@ -75,7 +75,7 @@ Svc_Handler::Svc_Handler (ACE_Reactor * reactor)
 int
 Svc_Handler::handle_input(ACE_HANDLE h)
 {
-  const size_t bufsize = BUFSIZ;
+  size_t const bufsize = BUFSIZ;
   char buf[bufsize];
 
   while(1)

@@ -145,8 +145,8 @@ class Reactor_Timer_Handler : public ACE_Event_Handler
 public:
   /// Hook method that is called by the reactor when a timer expires.
   /// It prints the timer ID and the time it expired.
-  virtual int handle_timeout (const ACE_Time_Value &tv,
-                              const void *);
+  virtual int handle_timeout (ACE_Time_Value const &tv,
+                              void const *);
 
   /// Sets the timer id for this handler <tid_> to <tid>
   void set_timer_id (long tid);

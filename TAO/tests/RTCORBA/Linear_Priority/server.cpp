@@ -63,11 +63,11 @@ static CORBA::ULong max_buffered_requests = 0;
 static CORBA::ULong max_request_buffer_size = 0;
 static CORBA::Boolean allow_borrowing = 0;
 
-static const ACE_TCHAR *ior = ACE_TEXT("ior");
+static ACE_TCHAR const *ior = ACE_TEXT("ior");
 static int debug = 1;
 
-static const ACE_TCHAR *bands_file = ACE_TEXT ("bands");
-static const ACE_TCHAR *lanes_file = ACE_TEXT ("lanes");
+static ACE_TCHAR const *bands_file = ACE_TEXT ("bands");
+static ACE_TCHAR const *lanes_file = ACE_TEXT ("lanes");
 
 static int
 parse_args (int argc, ACE_TCHAR **argv)
@@ -113,7 +113,7 @@ parse_args (int argc, ACE_TCHAR **argv)
 static void
 write_iors_to_file (CORBA::Object_ptr object,
                     CORBA::ORB_ptr orb,
-                    const ACE_TCHAR *filename)
+                    ACE_TCHAR const *filename)
 {
   FILE *file =
     ACE_OS::fopen (filename, "w");
@@ -246,7 +246,7 @@ Task::svc ()
 
       this->orb_->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;
@@ -310,7 +310,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

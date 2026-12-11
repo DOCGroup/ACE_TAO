@@ -78,7 +78,7 @@ protected:
   virtual void disconnect_push_consumer ();
 
   /// Default does nothing.
-  void push (const CORBA::Any & data);
+  void push (CORBA::Any const & data);
 };
 
 #if defined (__ACE_INLINE__)

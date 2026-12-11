@@ -36,10 +36,10 @@ public:
   JAWS_IO_Acceptor ();
   virtual ~JAWS_IO_Acceptor ();
 
-  virtual int open (const ACE_INET_Addr &address, int backlog = 20);
+  virtual int open (ACE_INET_Addr const &address, int backlog = 20);
   // Initiate a passive mode socket.
 
-  virtual int open (const ACE_HANDLE &socket);
+  virtual int open (ACE_HANDLE const &socket);
   // Initiate a passive mode socket.
 
   virtual int accept (ACE_SOCK_Stream &new_stream,
@@ -49,7 +49,7 @@ public:
                       int reset_new_handle = 0) const;
   // Synchronously accept the connection
 
-  virtual int accept (size_t bytes_to_read = 0, const void *act = 0);
+  virtual int accept (size_t bytes_to_read = 0, void const *act = 0);
   // This initiates a new asynchronous accept through the AcceptEx call.
 
   virtual ACE_HANDLE get_handle ();
@@ -83,7 +83,7 @@ public:
   // Get the listener's handle
 
 private:
-  virtual int accept (size_t bytes_to_read = 0, const void *act = 0);
+  virtual int accept (size_t bytes_to_read = 0, void const *act = 0);
 
 private:
   JAWS_IO_SOCK_Acceptor acceptor_;
@@ -96,13 +96,13 @@ public:
   JAWS_IO_Asynch_Acceptor ();
   virtual ~JAWS_IO_Asynch_Acceptor ();
 
-  virtual int open (const ACE_INET_Addr &address, int backlog = 20);
+  virtual int open (ACE_INET_Addr const &address, int backlog = 20);
   // Initiate an asynchronous passive connection
 
-  virtual int open (const ACE_HANDLE &socket);
+  virtual int open (ACE_HANDLE const &socket);
   // Initiate an asynchronous passive connection
 
-  virtual int accept (size_t bytes_to_read = 0, const void *act = 0);
+  virtual int accept (size_t bytes_to_read = 0, void const *act = 0);
   // This initiates a new asynchronous accept through the AcceptEx call.
 
   virtual ACE_HANDLE get_handle ();

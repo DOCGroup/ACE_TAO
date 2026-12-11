@@ -17,7 +17,7 @@ ACE_URL_Addr::addr_to_string (ACE_TCHAR *s,
                               size_t size,
                               int ipaddr_format) const
 {
-  const size_t total_len =
+  size_t const total_len =
     ACE_OS::strlen (ipaddr_format == 0 ?
                     this->get_host_name () :
                     this->get_host_addr ())
@@ -41,7 +41,7 @@ ACE_URL_Addr::addr_to_string (ACE_TCHAR *s,
     }
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 ACE_URL_Addr::addr_to_string (int ipaddr_format) const
 {
   ACE_URL_Addr *this_ptr = const_cast<ACE_URL_Addr *> (this);
@@ -75,7 +75,7 @@ ACE_URL_Addr::addr_to_string (int ipaddr_format) const
 }
 
 int
-ACE_URL_Addr::string_to_addr (const ACE_TCHAR *s,
+ACE_URL_Addr::string_to_addr (ACE_TCHAR const *s,
                               int /* address_family */)
 {
   int result;
@@ -124,7 +124,7 @@ ACE_URL_Addr::string_to_addr (const ACE_TCHAR *s,
   return result;
 }
 
-ACE_URL_Addr::ACE_URL_Addr (const ACE_URL_Addr &addr)
+ACE_URL_Addr::ACE_URL_Addr (ACE_URL_Addr const &addr)
   : ACE_INET_Addr (),
     path_name_ (0),
     addr_string_ (0),
@@ -137,7 +137,7 @@ ACE_URL_Addr::ACE_URL_Addr (const ACE_URL_Addr &addr)
 }
 
 int
-ACE_URL_Addr::set (const ACE_URL_Addr &addr)
+ACE_URL_Addr::set (ACE_URL_Addr const &addr)
 {
   ACE_OS::free (reinterpret_cast<void *> (const_cast<ACE_TCHAR *>
                                                       (this->path_name_)));
@@ -162,7 +162,7 @@ ACE_URL_Addr::set (const ACE_URL_Addr &addr)
 }
 
 void
-ACE_URL_Addr::operator= (const ACE_URL_Addr &addr)
+ACE_URL_Addr::operator= (ACE_URL_Addr const &addr)
 {
   if (this->set (addr) == -1)
     ACE_ERROR ((LM_ERROR,
@@ -180,7 +180,7 @@ ACE_URL_Addr::hash () const
 }
 
 bool
-ACE_URL_Addr::operator== (const ACE_URL_Addr &addr) const
+ACE_URL_Addr::operator== (ACE_URL_Addr const &addr) const
 {
   return ACE_OS::strcmp (addr.get_path_name (),
                          this->get_path_name ()) == 0
@@ -189,13 +189,13 @@ ACE_URL_Addr::operator== (const ACE_URL_Addr &addr) const
 }
 
 bool
-ACE_URL_Addr::operator!= (const ACE_URL_Addr &addr) const
+ACE_URL_Addr::operator!= (ACE_URL_Addr const &addr) const
 {
   return !(*this == addr);
 }
 
-ACE_URL_Addr::ACE_URL_Addr (const ACE_TCHAR *host_name,
-                            const ACE_TCHAR *path_name,
+ACE_URL_Addr::ACE_URL_Addr (ACE_TCHAR const *host_name,
+                            ACE_TCHAR const *path_name,
                             u_short port)
   : ACE_INET_Addr (port, host_name),
     path_name_ (ACE_OS::strdup (path_name)),
@@ -204,7 +204,7 @@ ACE_URL_Addr::ACE_URL_Addr (const ACE_TCHAR *host_name,
 {
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 ACE_URL_Addr::get_path_name () const
 {
   return this->path_name_;

@@ -18,7 +18,7 @@ FTP_Client_StreamEndPoint::FTP_Client_StreamEndPoint ()
 }
 
 int
-FTP_Client_StreamEndPoint::get_callback (const char *,
+FTP_Client_StreamEndPoint::get_callback (char const *,
                                          TAO_AV_Callback *&callback)
 {
   // Create and return the clienmt application callback and return to the AVStreams
@@ -28,7 +28,7 @@ FTP_Client_StreamEndPoint::get_callback (const char *,
 }
 
 int
-FTP_Client_StreamEndPoint::set_protocol_object (const char *,
+FTP_Client_StreamEndPoint::set_protocol_object (char const *,
                                                 TAO_AV_Protocol_Object *object)
 {
   // Set the client protocol object corresponding to the transport protocol selected.
@@ -385,7 +385,7 @@ Client::pace_data ()
       // Shut the orb down.
       TAO_AV_CORE::instance ()->orb ()->shutdown (0);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Client::pace_data Failed");
       return -1;
@@ -431,7 +431,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
 
     {
     ex._tao_print_exception ("Client Failed\n");

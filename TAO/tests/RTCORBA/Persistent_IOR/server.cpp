@@ -55,9 +55,9 @@ test_i::_default_POA ()
   return PortableServer::POA::_duplicate (this->poa_.in ());
 }
 
-static const ACE_TCHAR *persistent_ior = ACE_TEXT ("persistent_ior");
-static const ACE_TCHAR *transient_ior = ACE_TEXT ("transient_ior");
-static const ACE_TCHAR *tp_persistent_ior = ACE_TEXT ("tp_persistent_ior");
+static ACE_TCHAR const *persistent_ior = ACE_TEXT ("persistent_ior");
+static ACE_TCHAR const *transient_ior = ACE_TEXT ("transient_ior");
+static ACE_TCHAR const *tp_persistent_ior = ACE_TEXT ("tp_persistent_ior");
 static int debug = 0;
 
 static CORBA::ULong stacksize = 0;
@@ -113,7 +113,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 static void
 write_iors_to_file (CORBA::Object_ptr object,
                     CORBA::ORB_ptr orb,
-                    const ACE_TCHAR *filename)
+                    ACE_TCHAR const *filename)
 {
   FILE *file =
     ACE_OS::fopen (filename, "w");
@@ -350,7 +350,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::INTERNAL& ex)
+  catch (CORBA::INTERNAL const& ex)
     {
       if ((ex.minor() & 0x1F) == 9) {
         ACE_DEBUG ((LM_DEBUG, "You must be superuser to run "
@@ -362,7 +362,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return -1;
       }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

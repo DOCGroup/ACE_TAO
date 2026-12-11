@@ -62,7 +62,7 @@ Bounded_Packet_Relay_Driver<TQ>::~Bounded_Packet_Relay_Driver ()
 // Parse the input and execute the corresponding command.
 
 template <class TQ> int
-Bounded_Packet_Relay_Driver<TQ>::parse_commands (const char *buf)
+Bounded_Packet_Relay_Driver<TQ>::parse_commands (char const *buf)
 {
   int option;
 

@@ -33,7 +33,7 @@ public:
 
   // = StructuredPushSupplier methods.
   virtual void push_structured_event (
-      const CosNotification::StructuredEvent & notification);
+      CosNotification::StructuredEvent const & notification);
 
 protected:
   Events * test_client_;

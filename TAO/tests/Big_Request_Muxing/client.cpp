@@ -141,7 +141,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     orb->run (tv);
     orb->destroy ();
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ACE_DEBUG ((LM_DEBUG, "(%P) Client: "));
     ex._tao_print_exception ("CORBA Exception caught:");

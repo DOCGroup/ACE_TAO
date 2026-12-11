@@ -160,7 +160,7 @@ TAO_ORB_Core_Static_Resources::TAO_ORB_Core_Static_Resources ()
 }
 
 TAO_ORB_Core_Static_Resources&
-TAO_ORB_Core_Static_Resources::operator=(const TAO_ORB_Core_Static_Resources& other)
+TAO_ORB_Core_Static_Resources::operator=(TAO_ORB_Core_Static_Resources const& other)
 {
   this->network_priority_protocols_hooks_name_ =
     other.network_priority_protocols_hooks_name_;
@@ -179,7 +179,7 @@ TAO_ORB_Core_Static_Resources::operator=(const TAO_ORB_Core_Static_Resources& ot
 
 // ****************************************************************
 
-TAO_ORB_Core::TAO_ORB_Core (const char *orbid,
+TAO_ORB_Core::TAO_ORB_Core (char const *orbid,
                             ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> gestalt)
   : protocols_hooks_ (nullptr),
     network_priority_protocols_hooks_ (nullptr),
@@ -441,7 +441,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
 
   while (arg_shifter.is_anything_left ())
     {
-      const ACE_TCHAR *current_arg = nullptr;
+      ACE_TCHAR const *current_arg = nullptr;
 
       ////////////////////////////////////////////////////////////////
       // begin with the 'parameterless' flags                       //
@@ -598,7 +598,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
           // objrefs, where the hostname and TCP port number are
           // explicit (and the whole objref is readable by mortals).
           // BEGIN COMMENTS FROM IIOP-1.4
-          const ACE_TCHAR *opt = current_arg;
+          ACE_TCHAR const *opt = current_arg;
           if (ACE_OS::strcasecmp (opt, ACE_TEXT("URL")) == 0)
             use_ior = false;
           else if (ACE_OS::strcasecmp (opt, ACE_TEXT("IOR")) == 0)
@@ -610,7 +610,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
                 (ACE_TEXT("-ORBCollocationStrategy"))))
         {
           // Specify which collocation policy we want to use.
-          const ACE_TCHAR *opt = current_arg;
+          ACE_TCHAR const *opt = current_arg;
           if (ACE_OS::strcasecmp (opt, ACE_TEXT("thru_poa")) == 0)
             {
               this->collocation_strategy_ = TAO_COLLOCATION_THRU_POA;
@@ -633,7 +633,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
           // objects.  Valid arguments are: "global", "no", and "per-orb".
           // Default is global.
 
-          const ACE_TCHAR *opt = current_arg;
+          ACE_TCHAR const *opt = current_arg;
           if (ACE_OS::strcasecmp (opt, ACE_TEXT("global")) == 0)
             {
               this->opt_for_collocation_ = true;
@@ -743,7 +743,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
       else if (nullptr != (current_arg = arg_shifter.get_the_parameter
                 (ACE_TEXT("-ORBInitRef"))))
         {
-          const ACE_TCHAR *pos = ACE_OS::strchr (current_arg, '=');
+          ACE_TCHAR const *pos = ACE_OS::strchr (current_arg, '=');
           if (pos == nullptr)
             {
               TAOLIB_ERROR ((LM_ERROR,
@@ -810,7 +810,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
           // default: if <file> is present     = append
           //          if <file> is not present = create
 
-          const ACE_TCHAR *file_name = current_arg;
+          ACE_TCHAR const *file_name = current_arg;
           arg_shifter.consume_arg ();
 
           // would rather use ACE_OSTREAM_TYPE out here..
@@ -1235,7 +1235,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
         }
     }
 
-  const char *env_endpoint =
+  char const *env_endpoint =
     ACE_OS::getenv ("TAO_ORBENDPOINT");
 
   if (env_endpoint != nullptr)
@@ -1448,7 +1448,7 @@ TAO_ORB_Core::init (int &argc, char *argv[] )
   this->default_sync_scope_ = this->client_factory()->sync_scope ();
 
   // Look in the service repository for an instance of the Protocol Hooks.
-  const char *protocols_hooks_name = this->orb_params ()->protocols_hooks_name ();
+  char const *protocols_hooks_name = this->orb_params ()->protocols_hooks_name ();
 
   this->protocols_hooks_ =
     ACE_Dynamic_Service<TAO_Protocols_Hooks>::instance
@@ -1567,7 +1567,7 @@ TAO_ORB_Core::fini ()
 }
 
 void
-TAO_ORB_Core::set_resource_factory (const char *resource_factory_name)
+TAO_ORB_Core::set_resource_factory (char const *resource_factory_name)
 {
   TAO_ORB_Core_Static_Resources::instance ()->resource_factory_name_ =
     resource_factory_name;
@@ -1590,60 +1590,60 @@ TAO_ORB_Core::set_gui_resource_factory (TAO::GUIResource_Factory *gui_resource_f
 }
 
 void
-TAO_ORB_Core::dynamic_adapter_name (const char *name)
+TAO_ORB_Core::dynamic_adapter_name (char const *name)
 {
   TAO_ORB_Core_Static_Resources::instance ()->dynamic_adapter_name_ = name;
 }
 
-const char *
+char const *
 TAO_ORB_Core::dynamic_adapter_name ()
 {
   return TAO_ORB_Core_Static_Resources::instance ()->dynamic_adapter_name_.c_str();
 }
 
 void
-TAO_ORB_Core::ifr_client_adapter_name (const char *name)
+TAO_ORB_Core::ifr_client_adapter_name (char const *name)
 {
   TAO_ORB_Core_Static_Resources::instance ()->ifr_client_adapter_name_ = name;
 }
 
-const char *
+char const *
 TAO_ORB_Core::ifr_client_adapter_name ()
 {
   return TAO_ORB_Core_Static_Resources::instance ()->ifr_client_adapter_name_.c_str();
 }
 
 void
-TAO_ORB_Core::typecodefactory_adapter_name (const char *name)
+TAO_ORB_Core::typecodefactory_adapter_name (char const *name)
 {
   TAO_ORB_Core_Static_Resources::instance ()->typecodefactory_adapter_name_ = name;
 }
 
-const char *
+char const *
 TAO_ORB_Core::typecodefactory_adapter_name ()
 {
   return TAO_ORB_Core_Static_Resources::instance ()->typecodefactory_adapter_name_.c_str();
 }
 
 void
-TAO_ORB_Core::iorinterceptor_adapter_factory_name (const char *name)
+TAO_ORB_Core::iorinterceptor_adapter_factory_name (char const *name)
 {
   TAO_ORB_Core_Static_Resources::instance ()->iorinterceptor_adapter_factory_name_ = name;
 }
 
-const char *
+char const *
 TAO_ORB_Core::iorinterceptor_adapter_factory_name ()
 {
   return TAO_ORB_Core_Static_Resources::instance ()->iorinterceptor_adapter_factory_name_.c_str();
 }
 
 void
-TAO_ORB_Core::valuetype_adapter_factory_name (const char *name)
+TAO_ORB_Core::valuetype_adapter_factory_name (char const *name)
 {
   TAO_ORB_Core_Static_Resources::instance ()->valuetype_adapter_factory_name_ = name;
 }
 
-const char *
+char const *
 TAO_ORB_Core::valuetype_adapter_factory_name ()
 {
   return TAO_ORB_Core_Static_Resources::instance ()->valuetype_adapter_factory_name_.c_str();
@@ -1685,7 +1685,7 @@ TAO_ORB_Core::thread_lane_resources_manager ()
     return *this->thread_lane_resources_manager_;
 
   // If not, lookup the corresponding factory and ask it to make one.
-  const char *thread_lane_resources_manager_factory_name =
+  char const *thread_lane_resources_manager_factory_name =
     this->orb_params ()->thread_lane_resources_manager_factory_name ();
 
   TAO_Thread_Lane_Resources_Manager_Factory *factory =
@@ -1802,7 +1802,7 @@ TAO_ORB_Core::stub_factory ()
     return this->stub_factory_;
 
   // If not, look in the service repository for an instance.
-  const char *stub_factory_name =
+  char const *stub_factory_name =
     this->orb_params ()->stub_factory_name ();
 
   this->stub_factory_ =
@@ -1821,7 +1821,7 @@ TAO_ORB_Core::endpoint_selector_factory ()
     return this->endpoint_selector_factory_;
 
   // If not, look in the service repository for an instance.
-  const char* endpoint_selector_factory_name =
+  char const* endpoint_selector_factory_name =
     this->orb_params ()->endpoint_selector_factory_name ();
 
   this->endpoint_selector_factory_ =
@@ -1834,7 +1834,7 @@ TAO_ORB_Core::endpoint_selector_factory ()
 
 void
 TAO_ORB_Core::set_network_priority_protocols_hooks (
-  const char *network_priority_protocols_hooks_name)
+  char const *network_priority_protocols_hooks_name)
 {
   // Is synchronization necessary?
   TAO_ORB_Core_Static_Resources::instance ()->
@@ -1986,8 +1986,8 @@ TAO_ORB_Core::poa_adapter ()
 }
 
 TAO_Stub *
-TAO_ORB_Core::create_stub (const char *repository_id,
-                           const TAO_MProfile &profiles)
+TAO_ORB_Core::create_stub (char const *repository_id,
+                           TAO_MProfile const &profiles)
 {
   TAO_Stub *retval =
     this->stub_factory ()->create_stub (repository_id, profiles, this);
@@ -2005,7 +2005,7 @@ TAO_ORB_Core::request_dispatcher (TAO_Request_Dispatcher *request_dispatcher)
 
 TAO_Stub *
 TAO_ORB_Core::create_stub_object (TAO_MProfile &mprofile,
-                                  const char *type_id,
+                                  char const *type_id,
                                   CORBA::PolicyList *policy_list)
 {
   // Add the Polices contained in "policy_list" to each profile so
@@ -2065,7 +2065,7 @@ TAO_ORB_Core::create_object (TAO_Stub *stub)
 {
   // @@ What about forwarding.  With this approach we are never forwarded
   //    when we use collocation!
-  const TAO_MProfile &mprofile = stub->base_profiles ();
+  TAO_MProfile const &mprofile = stub->base_profiles ();
 
   // @@ We should thow CORBA::NO_MEMORY in platforms with exceptions,
   // but we are stuck in platforms without exceptions!
@@ -2118,7 +2118,7 @@ TAO_ORB_Core::initialize_object (TAO_Stub *stub, CORBA::Object_ptr)
 {
   // @@ What about forwarding.  With this approach we are never forwarded
   //    when we use collocation!
-  const TAO_MProfile &mprofile =
+  TAO_MProfile const &mprofile =
     stub->base_profiles ();
 
   return initialize_object_i (stub, mprofile);
@@ -2133,7 +2133,7 @@ TAO_ORB_Core::reinitialize_object (TAO_Stub *stub)
 }
 
 CORBA::Long
-TAO_ORB_Core::initialize_object_i (TAO_Stub *stub, const TAO_MProfile &mprofile)
+TAO_ORB_Core::initialize_object_i (TAO_Stub *stub, TAO_MProfile const &mprofile)
 
 {
   CORBA::Long retval = 0;
@@ -2176,7 +2176,7 @@ TAO_ORB_Core::initialize_object_i (TAO_Stub *stub, const TAO_MProfile &mprofile)
 
 CORBA::Boolean
 TAO_ORB_Core::is_collocation_enabled (TAO_ORB_Core *orb_core,
-                                      const TAO_MProfile &mp)
+                                      TAO_MProfile const &mp)
 {
   TAO_MProfile mp_temp;
 
@@ -2202,7 +2202,7 @@ TAO_ORB_Core::is_collocation_enabled (TAO_ORB_Core *orb_core,
 }
 
 int
-TAO_ORB_Core::is_collocated (const TAO_MProfile& mprofile)
+TAO_ORB_Core::is_collocated (TAO_MProfile const& mprofile)
 {
   // @@ Lots of issues arise when dealing with collocation.  What about
   //    forwarding or what if this is a multi-profile IOR where the order is
@@ -2823,8 +2823,8 @@ TAO_ORB_Core::resolve_monitor_i ()
 }
 
 int
-TAO_ORB_Core::set_endpoint_helper (const ACE_CString &lane,
-                                   const ACE_CString &endpoints)
+TAO_ORB_Core::set_endpoint_helper (ACE_CString const &lane,
+                                   ACE_CString const &endpoints)
 {
   if (this->orb_params ()->add_endpoints (lane, endpoints) != 0)
     {
@@ -2843,7 +2843,7 @@ TAO_ORB_Core::set_endpoint_helper (const ACE_CString &lane,
 }
 
 CORBA::Object_ptr
-TAO_ORB_Core::resolve_rir (const char *name)
+TAO_ORB_Core::resolve_rir (char const *name)
 {
   // Get the table of initial references specified through
   // -ORBInitRef.
@@ -2858,8 +2858,8 @@ TAO_ORB_Core::resolve_rir (const char *name)
   // Check if a DefaultInitRef was specified.
   if (std::strlen (default_init_ref.in ()) != 0)
     {
-      static const char corbaloc_prefix[] = "corbaloc:";
-      static const char mcast_prefix[] = "mcast:";
+      static char const corbaloc_prefix[] = "corbaloc:";
+      static char const mcast_prefix[] = "mcast:";
       char object_key_delimiter = 0;
 
       ACE_CString list_of_profiles (default_init_ref.in ());
@@ -2903,14 +2903,14 @@ CORBA::ORB::ObjectIdList *
 TAO_ORB_Core::list_initial_references ()
 {
   // Unsupported initial services should NOT be included in the below list!
-  static const char *initial_services[] = { TAO_LIST_OF_INITIAL_SERVICES };
+  static char const *initial_services[] = { TAO_LIST_OF_INITIAL_SERVICES };
   // Make sure the "terminating" zero is the last array element so
   // that there is a stop condition when iterating through the list.
 
-  static const size_t initial_services_size =
+  static size_t const initial_services_size =
     sizeof (initial_services) / sizeof (initial_services[0]);
 
-  const size_t total_size =
+  size_t const total_size =
     initial_services_size
     + this->init_ref_map_.size ()
     + this->object_ref_table_.current_size ();
@@ -3480,7 +3480,7 @@ TAO_ORB_Core::add_interceptor (
 void
 TAO_ORB_Core::add_interceptor (
    PortableInterceptor::ClientRequestInterceptor_ptr interceptor,
-   const CORBA::PolicyList& policies)
+   CORBA::PolicyList const& policies)
 {
   if (this->clientrequestinterceptor_adapter_i ())
     {
@@ -3503,7 +3503,7 @@ TAO_ORB_Core::add_interceptor (
 void
 TAO_ORB_Core::add_interceptor (
    PortableInterceptor::ServerRequestInterceptor_ptr interceptor,
-   const CORBA::PolicyList& policies)
+   CORBA::PolicyList const& policies)
 {
   if (this->serverrequestinterceptor_adapter_i ())
     {
@@ -3598,7 +3598,7 @@ TAO_ORB_Core::valuetype_adapter ()
 
 #if !defined(CORBA_E_MICRO)
 CORBA::ValueFactory
-TAO_ORB_Core::register_value_factory (const char *repository_id,
+TAO_ORB_Core::register_value_factory (char const *repository_id,
                                       CORBA::ValueFactory factory)
 {
   if (this->valuetype_adapter ())
@@ -3631,7 +3631,7 @@ TAO_ORB_Core::register_value_factory (const char *repository_id,
 
 #if !defined(CORBA_E_MICRO)
 void
-TAO_ORB_Core::unregister_value_factory (const char *repository_id)
+TAO_ORB_Core::unregister_value_factory (char const *repository_id)
 {
   if (this->valuetype_adapter ())
     {
@@ -3650,7 +3650,7 @@ TAO_ORB_Core::unregister_value_factory (const char *repository_id)
 
 #if !defined(CORBA_E_MICRO)
 CORBA::ValueFactory
-TAO_ORB_Core::lookup_value_factory (const char *repository_id)
+TAO_ORB_Core::lookup_value_factory (char const *repository_id)
 {
   if (this->valuetype_adapter ())
     {

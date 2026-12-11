@@ -37,21 +37,21 @@ public:
   ~TAO_Notify_ProxySupplier_T ();
 
   /// Notification of subscriptions set at the admin.
-  virtual void admin_types_changed (const CosNotification::EventTypeSeq & added,
-                                    const CosNotification::EventTypeSeq & removed);
+  virtual void admin_types_changed (CosNotification::EventTypeSeq const & added,
+                                    CosNotification::EventTypeSeq const & removed);
 
   ///= POA_Notify_Internal methods
   /// POA_Notify_Internal::Event_Forwarder method
-  virtual void forward_structured (const CosNotification::StructuredEvent & event);
+  virtual void forward_structured (CosNotification::StructuredEvent const & event);
 
   /// POA_Notify_Internal::Event_Forwarder method
-  virtual void forward_structured_no_filtering (const CosNotification::StructuredEvent & event);
+  virtual void forward_structured_no_filtering (CosNotification::StructuredEvent const & event);
 
   /// POA_Notify_Internal::Event_Forwarder method
-  virtual void forward_any (const CORBA::Any & event);
+  virtual void forward_any (CORBA::Any const & event);
 
   /// POA_Notify_Internal::Event_Forwarder method
-  virtual void forward_any_no_filtering (const CORBA::Any & event);
+  virtual void forward_any_no_filtering (CORBA::Any const & event);
 protected:
   //= Data Members
   CORBA::Boolean is_suspended_;
@@ -85,8 +85,8 @@ protected:
   );
 
   virtual void subscription_change (
-    const CosNotification::EventTypeSeq & added,
-    const CosNotification::EventTypeSeq & removed
+    CosNotification::EventTypeSeq const & added,
+    CosNotification::EventTypeSeq const & removed
   );
 };
 

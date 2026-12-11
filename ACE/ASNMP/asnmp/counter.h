@@ -52,7 +52,7 @@ public:
   Counter32( const unsigned long i = 0);
 
   /// copy constructor
-  Counter32( const Counter32 &c);
+  Counter32( Counter32 const &c);
 
   /// syntax type
   SmiUINT32 get_syntax();
@@ -64,7 +64,7 @@ public:
   SnmpSyntax& operator=( SnmpSyntax &val);
 
   /// overloaded assignment
-  Counter32& operator=( const Counter32 &uli);
+  Counter32& operator=( Counter32 const &uli);
 
   /// overloaded assignment
   Counter32& operator=( const unsigned long i);

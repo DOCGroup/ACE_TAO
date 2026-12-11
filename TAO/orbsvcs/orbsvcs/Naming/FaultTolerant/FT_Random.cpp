@@ -18,7 +18,7 @@ TAO_FT_Random::next_location (
   PortableGroup::Locations_var locations =
     naming_manager->locations_of_members (object_group);
 
-  const CORBA::ULong len = locations->length ();
+  CORBA::ULong const len = locations->length ();
 
   // No locations exist, so we can't get the next one
   if (len == 0)

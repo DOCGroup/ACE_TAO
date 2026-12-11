@@ -24,7 +24,7 @@
 
 
 TAO_NOTIFY_TEST_Export
-const char* Any_String (const CORBA::Any& any);
+char const* Any_String (CORBA::Any const& any);
 
 #include /**/ "ace/post.h"
 #endif /* TAO_COMMON_H */

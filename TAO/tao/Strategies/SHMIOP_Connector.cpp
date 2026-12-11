@@ -87,7 +87,7 @@ TAO_SHMIOP_Connector::set_validate_endpoint (TAO_Endpoint *endpoint)
   if (shmiop_endpoint == nullptr)
     return -1;
 
-   const ACE_INET_Addr &remote_address =
+   ACE_INET_Addr const &remote_address =
      shmiop_endpoint->object_addr ();
 
    // Verify that the remote ACE_INET_Addr was initialized properly.
@@ -132,7 +132,7 @@ TAO_SHMIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *,
   if (shmiop_endpoint == nullptr)
     return 0;
 
-  const ACE_INET_Addr &remote_address =
+  ACE_INET_Addr const &remote_address =
     shmiop_endpoint->object_addr ();
 
   if (TAO_debug_level > 2)
@@ -292,13 +292,13 @@ TAO_SHMIOP_Connector::make_profile ()
 }
 
 int
-TAO_SHMIOP_Connector::check_prefix (const char *endpoint)
+TAO_SHMIOP_Connector::check_prefix (char const *endpoint)
 {
   // Check for a valid string
   if (!endpoint || !*endpoint)
     return -1;  // Failure
 
-  const char *protocol[] = { "shmiop", "shmioploc" };
+  char const *protocol[] = { "shmiop", "shmioploc" };
 
   size_t const slot = std::strchr (endpoint, ':') - endpoint;
 

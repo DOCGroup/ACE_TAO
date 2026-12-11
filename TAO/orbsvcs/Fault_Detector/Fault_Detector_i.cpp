@@ -39,7 +39,7 @@ TAO::Fault_Detector_i::Fault_Detector_i (
       FT::FaultNotifier_ptr & notifier,
       FT::PullMonitorable_ptr & monitorable,
       FT::FTDomainId domain_id,
-      const PortableGroup::Location & object_location,
+      PortableGroup::Location const & object_location,
       PortableGroup::TypeId object_type,
       PortableGroup::ObjectGroupId group_id
       )
@@ -104,7 +104,7 @@ void TAO::Fault_Detector_i::run()
         this->quit_requested_ = 1;
       }
     }
-    catch (const CORBA::Exception&)// todo refine this
+    catch (CORBA::Exception const&)// todo refine this
     {
       ORBSVCS_ERROR ((LM_ERROR,
         "FaultDetector FAULT: exception.\n"
@@ -170,7 +170,7 @@ void TAO::Fault_Detector_i::notify()
         ));
       }
     }
-    catch (const CORBA::Exception& ex)
+    catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Fault Detector cannot send notification.");
     }

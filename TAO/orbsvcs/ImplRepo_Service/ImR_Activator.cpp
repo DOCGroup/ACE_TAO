@@ -28,7 +28,7 @@ ImR_Activator_Shutdown::operator() (int /*which_signal*/)
   {
     this->act_.shutdown (true);
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("ImR Activator: ");
   }
@@ -63,15 +63,15 @@ run_standalone (Activator_Options& opts)
         }
       return 0;
     }
-  catch (const CORBA::SystemException& sysex)
+  catch (CORBA::SystemException const& sysex)
     {
       sysex._tao_print_exception ("System Exception");
     }
-  catch (const CORBA::UserException& userex)
+  catch (CORBA::UserException const& userex)
     {
       userex._tao_print_exception ("User Exception");
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Unknown Exception");
     }
@@ -133,7 +133,7 @@ run_service_command (Activator_Options& opts)
         if (opts.service_command () == Activator_Options::SC_INSTALL)
           {
             // Must match Locator_NT_Service.h
-            const ACE_TCHAR* DEPENDS_ON = ACE_TEXT("TAOImR");
+            ACE_TCHAR const* DEPENDS_ON = ACE_TEXT("TAOImR");
 
             ret =  SERVICE::instance ()->insert (SERVICE_DEMAND_START,
                                                  SERVICE_ERROR_NORMAL,

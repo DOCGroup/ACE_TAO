@@ -186,7 +186,7 @@ public:
   void accumulate_into (ACE_Throughput_Stats &throughput) const;
 
   /// Accumulate the throughput statistics into <throughput>
-  void dump_stats (const ACE_TCHAR* msg,
+  void dump_stats (ACE_TCHAR const* msg,
                    ACE_High_Res_Timer::global_scale_factor_type gsf);
 
 protected:
@@ -232,7 +232,7 @@ public:
   SlowConsumer (RedGreen_Test* RedGreen_Test);
 
   virtual void push_structured_event (
-      const CosNotification::StructuredEvent & notification);
+      CosNotification::StructuredEvent const & notification);
 };
 
 /*****************************************************************/
@@ -263,7 +263,7 @@ public:
   void accumulate_into (ACE_Throughput_Stats &throughput) const;
 
   /// Accumulate the throughput statistics into <throughput>
-  void dump_stats (const ACE_TCHAR* msg,
+  void dump_stats (ACE_TCHAR const* msg,
                    ACE_High_Res_Timer::global_scale_factor_type gsf);
 
 protected:

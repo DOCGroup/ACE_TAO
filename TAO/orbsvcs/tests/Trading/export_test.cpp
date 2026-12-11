@@ -7,7 +7,7 @@
 #include "orbsvcs/Trader/Service_Type_Repository.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *done_file = ACE_TEXT("export_test_ready");
+ACE_TCHAR const *done_file = ACE_TEXT("export_test_ready");
 
 int
 parse_args_spec (int argc, ACE_TCHAR *argv[], int help)
@@ -155,7 +155,7 @@ int failure = 0;
 
       orb_manager.run ();
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
     {
       e._tao_print_exception ("Trader export test ERROR!");
       failure = 1;

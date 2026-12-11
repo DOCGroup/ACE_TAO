@@ -161,7 +161,7 @@ static_server ()
       ORBSVCS_DEBUG ((LM_DEBUG,
                   ACE_TEXT("ACE_Scheduler_Factory - configured static server\n")));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         ACE_TEXT("ACE_Scheduler_Factory::config_runtime - ")
@@ -180,7 +180,7 @@ ACE_Scheduler_Factory::use_config (CosNaming::NamingContext_ptr naming)
 
 int
 ACE_Scheduler_Factory::use_config (CosNaming::NamingContext_ptr naming,
-                                   const char* name)
+                                   char const* name)
 {
   if (server_ != nullptr || TAO_SF_entry_count != -1)
     // No errors, runtime execution simply takes precedence over
@@ -198,7 +198,7 @@ ACE_Scheduler_Factory::use_config (CosNaming::NamingContext_ptr naming,
       server_ =
         RtecScheduler::Scheduler::_narrow(objref.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       server_ = nullptr;
       ex._tao_print_exception (
@@ -289,14 +289,14 @@ static char end_configs_empty[] =
 "static int configs_size = 0;\n\n";
 
 int ACE_Scheduler_Factory::dump_schedule
-   (const RtecScheduler::RT_Info_Set& infos,
-    const RtecScheduler::Dependency_Set& dependencies,
-    const RtecScheduler::Config_Info_Set& configs,
-    const RtecScheduler::Scheduling_Anomaly_Set& anomalies,
-    const ACE_TCHAR* file_name,
-    const char* rt_info_format,
-    const char* dependency_format,
-    const char* config_info_format,
+   (RtecScheduler::RT_Info_Set const& infos,
+    RtecScheduler::Dependency_Set const& dependencies,
+    RtecScheduler::Config_Info_Set const& configs,
+    RtecScheduler::Scheduling_Anomaly_Set const& anomalies,
+    ACE_TCHAR const* file_name,
+    char const* rt_info_format,
+    char const* dependency_format,
+    char const* config_info_format,
     int dump_disabled_infos,
     int dump_disabled_dependencies)
 {
@@ -350,7 +350,7 @@ int ACE_Scheduler_Factory::dump_schedule
 
   for (i = 0; i < anomalies.length (); ++i)
     {
-      const RtecScheduler::Scheduling_Anomaly& anomaly = anomalies[i];
+      RtecScheduler::Scheduling_Anomaly const& anomaly = anomalies[i];
       switch (anomaly.severity)
         {
           case RtecScheduler::ANOMALY_FATAL:
@@ -372,7 +372,7 @@ int ACE_Scheduler_Factory::dump_schedule
 
       ACE_OS::fprintf (file,
                        "%s\n",
-                       (const char *) anomaly.description);
+                       (char const *) anomaly.description);
     }
 
   // Print out banner indicating which infos are dumped.
@@ -392,7 +392,7 @@ int ACE_Scheduler_Factory::dump_schedule
        i < infos.length ();
        ++i)
     {
-      const RtecScheduler::RT_Info& info = infos[i];
+      RtecScheduler::RT_Info const& info = infos[i];
 
       if (dump_disabled_infos
           || info.enabled == RtecScheduler::RT_INFO_ENABLED
@@ -402,12 +402,12 @@ int ACE_Scheduler_Factory::dump_schedule
         // Finish previous line.
         ACE_OS::fprintf(file, ",\n");
 
-      const RtecScheduler::RT_Info& info = infos[i];
+      RtecScheduler::RT_Info const& info = infos[i];
 
       // Put quotes around the entry point name, exactly as it is stored.
       ACE_OS::sprintf (entry_point,
                        "\"%s\"",
-                       (const char *) info.entry_point);
+                       (char const *) info.entry_point);
 
       // @@ TODO Eventually the TimeT structure will be a 64-bit
       // unsigned int, we will have to change this dump method then.
@@ -456,7 +456,7 @@ int ACE_Scheduler_Factory::dump_schedule
        i < dependencies.length ();
        ++i)
     {
-      const RtecScheduler::Dependency_Info& dep = dependencies[i];
+      RtecScheduler::Dependency_Info const& dep = dependencies[i];
 
       if (dump_disabled_infos
           || dep.enabled == RtecBase::DEPENDENCY_ENABLED
@@ -498,7 +498,7 @@ int ACE_Scheduler_Factory::dump_schedule
         // Finish previous line.
         ACE_OS::fprintf (file, ",\n");
 
-      const RtecScheduler::Config_Info& config = configs[i];
+      RtecScheduler::Config_Info const& config = configs[i];
       ACE_OS::fprintf (file,
                        config_info_format,
                        config.preemption_priority,
@@ -528,7 +528,7 @@ void ACE_Scheduler_Factory::log_scheduling_entry(TAO_Reconfig_Scheduler_Entry * 
    }
 
    // Print out the actual rt_info data
-   const char* rt_info_format = "{%20s, /* entry_point */\n"
+   char const* rt_info_format = "{%20s, /* entry_point */\n"
                                  "%10d, /* handle */\n"
                                  "%10d, /* period */\n"
                                  "%10d, /* criticality */\n"
@@ -554,7 +554,7 @@ void ACE_Scheduler_Factory::log_scheduling_entry(TAO_Reconfig_Scheduler_Entry * 
 
 
    // Print out the current admitted tuple
-   const char* admitted_tuple_format = "             {"
+   char const* admitted_tuple_format = "             {"
                                        "%13d, /* handle */\n"
                                        "%13d, /* rate_index */\n"
                                        "%13d, /* period */\n"
@@ -601,7 +601,7 @@ void ACE_Scheduler_Factory::log_tuple_subset(TUPLE_SET & tuple_subset,
                       FILE* file)
 {
    TAO_RT_Info_Tuple **tuple_ptr_ptr;
-   const char* subset_tuple_format = "             {\n"
+   char const* subset_tuple_format = "             {\n"
                                      "%13d, /* handle */\n"
                                      "%13d, /* rate_index */\n"
                                      "%13d, /* period */\n"
@@ -648,7 +648,7 @@ void ACE_Scheduler_Factory::log_tuple_subset(TUPLE_SET & tuple_subset,
 int
 ACE_Scheduler_Factory::log_scheduling_entries(TAO_Reconfig_Scheduler_Entry ** entry_ptr_array,
                                               long entry_ptr_array_size,
-                                              const char* file_name)
+                                              char const* file_name)
 {
    // Open the file
    FILE* file = stdout;
@@ -678,7 +678,7 @@ void
 ACE_Scheduler_Factory::log_scheduling_tuples(
   TAO_RT_Info_Tuple ** tuple_ptr_array,
   long tuple_ptr_array_size,
-  const char* file_name)
+  char const* file_name)
 {
    // Open the file
    FILE* file = stdout;
@@ -689,7 +689,7 @@ ACE_Scheduler_Factory::log_scheduling_tuples(
         return;
     }
 
-   static const char subset_tuple_format[] =
+   static char const subset_tuple_format[] =
      "             {\n"
      "%13d, /* handle */\n"
      "%13lu, /* rate_index */\n"

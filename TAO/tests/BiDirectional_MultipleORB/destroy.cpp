@@ -19,7 +19,7 @@
 int
 test_with_bidir_poa (int argc,
                      ACE_TCHAR **argv,
-                     const char *orb_name,
+                     char const *orb_name,
                      int destroy_orb)
 {
   try
@@ -72,7 +72,7 @@ test_with_bidir_poa (int argc,
           orb->destroy ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception raised");
     }

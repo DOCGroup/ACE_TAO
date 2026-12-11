@@ -15,7 +15,7 @@ TAO_FTEC_ProxyPushSupplier::TAO_FTEC_ProxyPushSupplier(TAO_EC_Event_Channel_Base
 {
 }
 
-const FtRtecEventChannelAdmin::ObjectId&
+FtRtecEventChannelAdmin::ObjectId const&
 TAO_FTEC_ProxyPushSupplier::id() const
 {
   return object_id_.in();
@@ -33,7 +33,7 @@ TAO_FTEC_ProxyPushSupplier::activate (
     PortableServer::POA_var poa = _default_POA();
     activate_object_with_id(result, poa.in(), this, id());
   }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
   {
     // ignore exceptions
   }
@@ -42,7 +42,7 @@ TAO_FTEC_ProxyPushSupplier::activate (
     // = The RtecEventChannelAdmin::ProxyPushSupplier methods...
 void TAO_FTEC_ProxyPushSupplier::connect_push_consumer (
                 RtecEventComm::PushConsumer_ptr push_consumer,
-                const RtecEventChannelAdmin::ConsumerQOS &qos)
+                RtecEventChannelAdmin::ConsumerQOS const &qos)
 {
   if (Request_Context_Repository().is_executed_request())
     return;
@@ -152,7 +152,7 @@ void TAO_FTEC_ProxyPushSupplier::get_state(FtRtecEventChannelAdmin::ProxyPushSup
 }
 
 
-void TAO_FTEC_ProxyPushSupplier::set_state(const FtRtecEventChannelAdmin::ProxyPushSupplierStat& state)
+void TAO_FTEC_ProxyPushSupplier::set_state(FtRtecEventChannelAdmin::ProxyPushSupplierStat const& state)
 {
   if (!CORBA::is_nil(state.parameter.info().push_consumer.in()))
   {

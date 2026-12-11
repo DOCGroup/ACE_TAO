@@ -28,7 +28,7 @@ public:
   ~MT_AMH_Server ();
 
   // print usage text
-  void usage (const char *message);
+  void usage (char const *message);
 
   // We need to parse an extra thread_count parameter for
   // multi-threraded server.

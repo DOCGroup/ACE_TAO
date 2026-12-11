@@ -86,8 +86,8 @@ public:
   T& operator* ();
 
   /// Check if two iterators point to the same position
-  bool operator== (const ACE_Unbounded_Set_Ex_Iterator<T, C> &) const;
-  bool operator!= (const ACE_Unbounded_Set_Ex_Iterator<T, C> &) const;
+  bool operator== (ACE_Unbounded_Set_Ex_Iterator<T, C> const &) const;
+  bool operator!= (ACE_Unbounded_Set_Ex_Iterator<T, C> const &) const;
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
@@ -118,7 +118,7 @@ public:
   using pointer = typename container_type::const_pointer;
   using difference_type = typename container_type::difference_type;
 
-  ACE_Unbounded_Set_Ex_Const_Iterator (const ACE_Unbounded_Set_Ex<T, C> &s,
+  ACE_Unbounded_Set_Ex_Const_Iterator (ACE_Unbounded_Set_Ex<T, C> const &s,
                                        bool end = false);
 
   // = Iteration methods.
@@ -153,8 +153,8 @@ public:
   T& operator* ();
 
   /// Check if two iterators point to the same position
-  bool operator== (const ACE_Unbounded_Set_Ex_Const_Iterator<T, C> &) const;
-  bool operator!= (const ACE_Unbounded_Set_Ex_Const_Iterator<T, C> &) const;
+  bool operator== (ACE_Unbounded_Set_Ex_Const_Iterator<T, C> const &) const;
+  bool operator!= (ACE_Unbounded_Set_Ex_Const_Iterator<T, C> const &) const;
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
@@ -164,7 +164,7 @@ private:
   ACE_Node<T, C> *current_;
 
   /// Pointer to the set we're iterating over.
-  const ACE_Unbounded_Set_Ex<T, C> *set_;
+  ACE_Unbounded_Set_Ex<T, C> const *set_;
 };
 
 /**
@@ -221,7 +221,7 @@ public:
 
   // = STL typedefs/traits.
   using value_type = T;
-  using const_value_type = const T;
+  using const_value_type = T const;
   using reference = value_type &;
   using const_reference = const_value_type &;
   using pointer = value_type *;
@@ -240,19 +240,19 @@ public:
    * Initialize an empty set using the allocation strategy of the user if
    * provided, and a given comparator functor.
    */
-  ACE_Unbounded_Set_Ex (const C &comparator, ACE_Allocator *alloc = nullptr);
+  ACE_Unbounded_Set_Ex (C const &comparator, ACE_Allocator *alloc = nullptr);
 
   /// Copy constructor.
   /**
    * Initialize this set to be an exact copy of the set provided.
    */
-  ACE_Unbounded_Set_Ex (const ACE_Unbounded_Set_Ex<T, C> &);
+  ACE_Unbounded_Set_Ex (ACE_Unbounded_Set_Ex<T, C> const &);
 
   /// Assignment operator.
   /**
    * Perform a deep copy of the rhs into the lhs.
    */
-  ACE_Unbounded_Set_Ex<T, C> & operator= (const ACE_Unbounded_Set_Ex<T, C> &);
+  ACE_Unbounded_Set_Ex<T, C> & operator= (ACE_Unbounded_Set_Ex<T, C> const &);
 
   /// Destructor.
   /**
@@ -282,14 +282,14 @@ public:
    * Returns -1 if failures occur, 1 if item is already present, else
    * 0.
    */
-  int insert (const T &new_item);
+  int insert (T const &new_item);
 
   /// Insert @a item at the tail of the set (doesn't check for
   /// duplicates).
   /**
    * Constant time insert at the end of the set.
    */
-  int insert_tail (const T &item);
+  int insert_tail (T const &item);
 
   /// Linear remove operation.
   /**
@@ -297,14 +297,14 @@ public:
    * it removes the item, -1 if it can't find the item, and -1 if a
    * failure occurs.
    */
-  int remove (const T &item);
+  int remove (T const &item);
 
   /// Finds if @a item occurs in the set.  Returns 0 if find succeeds,
   /// else -1.
   /**
    * Performs a linear find operation.
    */
-  int find (const T &item) const;
+  int find (T const &item) const;
 
   /// Size of the set.
   /**
@@ -335,7 +335,7 @@ private:
   void delete_nodes ();
 
   /// Copy nodes into this set.
-  void copy_nodes (const ACE_Unbounded_Set_Ex<T, C> &);
+  void copy_nodes (ACE_Unbounded_Set_Ex<T, C> const &);
 
   /// Head of the linked list of Nodes.
   NODE *head_;

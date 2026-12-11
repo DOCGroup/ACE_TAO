@@ -68,7 +68,7 @@ class Callback_Handler
 public:
   /// Constructor that creates a content iterator corresponding to the
   /// name of the file being retrieved from the web server.
-  Callback_Handler (const char *pathname,
+  Callback_Handler (char const *pathname,
                     Web_Server::Callback_ptr callback);
 
   /// The callback for this reply handler.

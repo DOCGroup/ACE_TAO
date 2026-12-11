@@ -35,7 +35,7 @@ ACEXML_HttpCharStream::~ACEXML_HttpCharStream ()
 }
 
 int
-ACEXML_HttpCharStream::open (const ACEXML_Char *url)
+ACEXML_HttpCharStream::open (ACEXML_Char const *url)
 {
   this->url_ = ACE::strnew (url);
 
@@ -388,13 +388,13 @@ ACEXML_HttpCharStream::rewind ()
   this->determine_encoding();
 }
 
-const ACEXML_Char*
+ACEXML_Char const*
 ACEXML_HttpCharStream::getEncoding ()
 {
   return this->encoding_;
 }
 
-const ACEXML_Char*
+ACEXML_Char const*
 ACEXML_HttpCharStream::getSystemId ()
 {
   return this->url_;
@@ -408,7 +408,7 @@ ACEXML_HttpCharStream::read (ACEXML_Char *str,
   if (this->stream_ == 0)
     return -1;
   len = len * sizeof (ACEXML_Char);
-  const char* temp = this->stream_->recv (len);
+  char const* temp = this->stream_->recv (len);
   if (temp == 0)
     return -1;
   ACE_OS::strncpy (str, ACE_TEXT_CHAR_TO_TCHAR (temp), len);

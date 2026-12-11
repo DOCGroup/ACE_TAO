@@ -67,7 +67,7 @@ public:
   ACE_Message_Queue<ACE_SYNCH> *queue_;
 
   /// string of characters to indicate message order
-  const char *order_string_;
+  char const *order_string_;
 
   /// array of message blocks to use
   ACE_Message_Block **array_;
@@ -95,8 +95,8 @@ static const char laxity_receipt_order [] = "hfgedbcapnomljki";
 // Fast and slow execution time values (sec, usec), kept very small to
 // allow comparison of deadline, laxity, and static strategies across
 // a very wide range of message counts.
-static const ACE_Time_Value fast_execution (0, 1);
-static const ACE_Time_Value slow_execution (0, 2);
+static ACE_Time_Value const fast_execution (0, 1);
+static ACE_Time_Value const slow_execution (0, 2);
 
 // Make the queue be capable of being *very* large.
 static const long max_queue = LONG_MAX;
@@ -116,9 +116,9 @@ static int LOAD_STEP = 20;
 // Time offsets for a minute in the past (for the best case test) and
 // two seconds in the future (for the worst case and randomized
 // tests).
-static const ACE_Time_Value far_past_offset (-60, 0);
-static const ACE_Time_Value near_future_offset (2, 0);
-static const ACE_Time_Value offset_step (0, 5);
+static ACE_Time_Value const far_past_offset (-60, 0);
+static ACE_Time_Value const near_future_offset (2, 0);
+static ACE_Time_Value const offset_step (0, 5);
 
 // The order consumer dequeues a message from the passed
 // Message_Queue, and checks its data character against the passed
@@ -136,7 +136,7 @@ order_consumer (void *args)
 
   ACE_Message_Queue<ACE_SYNCH> *msg_queue =
     static_cast<ArgStruct *> (args)->queue_;
-  const char *receipt_order =
+  char const *receipt_order =
     static_cast<ArgStruct *> (args)->order_string_;
   u_int expected_count =
     static_cast<ArgStruct *> (args)->expected_count_;
@@ -149,7 +149,7 @@ order_consumer (void *args)
   // Keep looping, reading a message out of the queue, until we reach
   // the end of the receipt order string, which signals us to quit.
 
-  for (const char *expected = receipt_order;
+  for (char const *expected = receipt_order;
        *expected != '\0';
        ++expected)
   {
@@ -182,7 +182,7 @@ order_producer (void *args)
 
   ACE_Message_Queue<ACE_SYNCH> *msg_queue =
     static_cast<ArgStruct *> (args)->queue_;
-  const char *send_order =
+  char const *send_order =
     static_cast<ArgStruct *> (args)->order_string_;
   ACE_Message_Block **block_array =
     static_cast<ArgStruct *> (args)->array_;
@@ -196,7 +196,7 @@ order_producer (void *args)
   // array, setting the current message block's read pointer to the
   // current position in the send order string.
   int local_count = 0;
-  const char *c;
+  char const *c;
 
   for (local_count = 0, c = send_order; *c != '\0'; ++local_count, ++c)
     {
@@ -222,8 +222,8 @@ order_producer (void *args)
 
 static int
 run_order_test (ACE_Message_Queue<ACE_SYNCH>* msg_queue,
-                const char *send_order,
-                const char *receipt_order)
+                char const *send_order,
+                char const *receipt_order)
 {
   u_int i;
   u_int array_size = ACE_OS::strlen (send_order);

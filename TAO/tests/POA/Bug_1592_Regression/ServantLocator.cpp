@@ -17,9 +17,9 @@ ServantLocator::~ServantLocator ()
 
 PortableServer::Servant
 ServantLocator::preinvoke (
-    const PortableServer::ObjectId & /* oid */,
+    PortableServer::ObjectId const & /* oid */,
     PortableServer::POA_ptr /* adapter */,
-    const char * operation,
+    char const * operation,
     PortableServer::ServantLocator::Cookie & /* the_cookie */)
 {
   if (ACE_OS::strcmp (operation, "shutdown") != 0)
@@ -54,9 +54,9 @@ ServantLocator::preinvoke (
 
 void
 ServantLocator::postinvoke (
-    const PortableServer::ObjectId & /* oid */,
+    PortableServer::ObjectId const & /* oid */,
     PortableServer::POA_ptr /* adapter */,
-    const char * operation,
+    char const * operation,
     PortableServer::ServantLocator::Cookie /* the_cookie */,
     PortableServer::Servant /* the_servant */)
 {

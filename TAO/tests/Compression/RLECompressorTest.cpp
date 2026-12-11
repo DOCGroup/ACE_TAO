@@ -169,8 +169,8 @@ const ACE_Byte comp_129B_out[]  = {0xFF, 0x00, 0x00, comp_129B_char};
 
 struct HRTimer : ACE_High_Res_Timer
 {
-    const ACE_TCHAR* msg_;
-    HRTimer(const ACE_TCHAR* msg) : msg_(msg) {
+    ACE_TCHAR const* msg_;
+    HRTimer(ACE_TCHAR const* msg) : msg_(msg) {
         this->reset(); this->start();
     }
     ~HRTimer() {
@@ -204,7 +204,7 @@ static int init_compressor(::CORBA::ORB_ptr orb)
     return 0;
 }
 
-static int  test256_compressor(const ::Compression::Compressor_var &compressor)
+static int  test256_compressor(::Compression::Compressor_var const &compressor)
 {
     ACE_DEBUG((LM_INFO, ACE_TEXT("\n****---> TEST256 (Compress/Expand Data)\n")));
 
@@ -214,13 +214,13 @@ static int  test256_compressor(const ::Compression::Compressor_var &compressor)
     }
 
     ACE_HEX_DUMP((  LM_INFO,
-                    reinterpret_cast<const char*>(test256_array),
+                    reinterpret_cast<char const*>(test256_array),
                     BUFF_256_SIZE,
                     ACE_TEXT("Original (test256) Buffer")
                     ));
 
     ::CORBA::ULong  in_len = static_cast< CORBA::ULong>(sizeof(test256_array));
-    const ::CORBA::Octet* in_buf = reinterpret_cast<const CORBA::Octet*>(test256_array);
+    ::CORBA::Octet const* in_buf = reinterpret_cast<CORBA::Octet const*>(test256_array);
 
     ::Compression::Buffer in_data(in_len, in_len, const_cast<CORBA::Octet*>(in_buf), false);
 
@@ -234,7 +234,7 @@ static int  test256_compressor(const ::Compression::Compressor_var &compressor)
     }
 
     ACE_HEX_DUMP((  LM_INFO,
-                    reinterpret_cast<const char*>(comp_out.get_buffer()),
+                    reinterpret_cast<char const*>(comp_out.get_buffer()),
                     comp_out.length(),
                     ACE_TEXT("Compressed Buffer")
                     ));
@@ -256,7 +256,7 @@ static int  test256_compressor(const ::Compression::Compressor_var &compressor)
     ACE_ERROR_RETURN((LM_INFO, ACE_TEXT("****---> END TEST256 - OK!\n")), 0);
 }
 
-static int  testArray_compressor(const ::Compression::Compressor_var &compressor)
+static int  testArray_compressor(::Compression::Compressor_var const &compressor)
 {
     ACE_DEBUG((LM_INFO, ACE_TEXT("\n****---> TESTArray (Compress/Expand on Progressive Boundaries)\n")));
 
@@ -317,7 +317,7 @@ static int  testArray_compressor(const ::Compression::Compressor_var &compressor
 
         compressor->compress(in_data, out_data);
 
-        const char *out_ptr = reinterpret_cast<const char*>(out_data.get_buffer());
+        char const *out_ptr = reinterpret_cast<char const*>(out_data.get_buffer());
         int out_len         = int(out_data.length());
 
         if (out_len > 0) { // We expect out_len == 0 when i == 0.
@@ -345,7 +345,7 @@ static int  testArray_compressor(const ::Compression::Compressor_var &compressor
     ACE_ERROR_RETURN((LM_INFO, ACE_TEXT("****---> END TESTArray - OK!\n")), 0);
 }
 
-static int  test128_compressor(const ::Compression::Compressor_var &compressor)
+static int  test128_compressor(::Compression::Compressor_var const &compressor)
 {
     ACE_DEBUG((LM_INFO, ACE_TEXT("\n****---> TEST128 (Compress Boundary)\n")));
 
@@ -359,7 +359,7 @@ static int  test128_compressor(const ::Compression::Compressor_var &compressor)
     ACE_OS::memset(buff_128.get(), 0, BUFF_128_SIZE);  // Set Buffer to zero.
 
     ACE_HEX_DUMP((  LM_INFO,
-                    reinterpret_cast<const char*>(buff_128.get()),
+                    reinterpret_cast<char const*>(buff_128.get()),
                     BUFF_128_SIZE,
                     ACE_TEXT("Original (test128) Buffer")
                     ));
@@ -379,7 +379,7 @@ static int  test128_compressor(const ::Compression::Compressor_var &compressor)
     }
 
     ACE_HEX_DUMP((  LM_INFO,
-                    reinterpret_cast<const char*>(comp_out.get_buffer()),
+                    reinterpret_cast<char const*>(comp_out.get_buffer()),
                     comp_out.length(),
                     ACE_TEXT("Compressed (test128) Buffer")
                     ));
@@ -408,7 +408,7 @@ static int  test128_compressor(const ::Compression::Compressor_var &compressor)
     ACE_ERROR_RETURN((LM_INFO, ACE_TEXT("****---> END TEST128 - OK!\n")), 0);
 }
 
-static int  test129A_compressor(const ::Compression::Compressor_var &compressor)
+static int  test129A_compressor(::Compression::Compressor_var const &compressor)
 {
     ACE_DEBUG((LM_INFO, ACE_TEXT("\n****---> TEST129A (Compress Boundary Extended)\n")));
 
@@ -422,7 +422,7 @@ static int  test129A_compressor(const ::Compression::Compressor_var &compressor)
     ACE_OS::memset(buff_129.get(), 0, BUFF_129_SIZE);  // Set Buffer to zero.
 
     ACE_HEX_DUMP((  LM_INFO,
-                    reinterpret_cast<const char*>(buff_129.get()),
+                    reinterpret_cast<char const*>(buff_129.get()),
                     BUFF_129_SIZE,
                     ACE_TEXT("Original (test129A) Buffer")
                     ));
@@ -442,7 +442,7 @@ static int  test129A_compressor(const ::Compression::Compressor_var &compressor)
     }
 
     ACE_HEX_DUMP((  LM_INFO,
-                reinterpret_cast<const char*>(comp_out.get_buffer()),
+                reinterpret_cast<char const*>(comp_out.get_buffer()),
                 comp_out.length(),
                 ACE_TEXT("Compressed (test129A) Buffer")
                 ));
@@ -471,7 +471,7 @@ static int  test129A_compressor(const ::Compression::Compressor_var &compressor)
     ACE_ERROR_RETURN((LM_INFO, ACE_TEXT("****---> END TEST129A - OK!\n")), 0);
 }
 
-static int  test129B_compressor(const ::Compression::Compressor_var &compressor)
+static int  test129B_compressor(::Compression::Compressor_var const &compressor)
 {
     ACE_DEBUG((LM_INFO, ACE_TEXT("\n****---> TEST129B (Compress Boundary NonExtend)\n")));
 
@@ -487,7 +487,7 @@ static int  test129B_compressor(const ::Compression::Compressor_var &compressor)
     buff_129.get()[128] = comp_129B_char; // Add a non Repeat Character
 
     ACE_HEX_DUMP((  LM_INFO,
-                    reinterpret_cast<const char*>(buff_129.get()),
+                    reinterpret_cast<char const*>(buff_129.get()),
                     BUFF_129_SIZE,
                     ACE_TEXT("Original (test129B) Buffer")
                     ));
@@ -507,7 +507,7 @@ static int  test129B_compressor(const ::Compression::Compressor_var &compressor)
     }
 
     ACE_HEX_DUMP((  LM_INFO,
-                reinterpret_cast<const char*>(comp_out.get_buffer()),
+                reinterpret_cast<char const*>(comp_out.get_buffer()),
                 comp_out.length(),
                 ACE_TEXT("Compressed (test129B) Buffer")
                 ));
@@ -584,7 +584,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         ACE_DEBUG((LM_INFO, ACE_TEXT("TAO::RLECompression Ratio = %f : 1\n"), tao_ratio));
 
         orb->shutdown ();
-    } catch (const CORBA::Exception& ex) {
+    } catch (CORBA::Exception const& ex) {
         ex._tao_print_exception ("RLECompressorTest: UNEXPECTED exception - ");
         return -1;
     }

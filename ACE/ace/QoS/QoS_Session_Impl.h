@@ -57,7 +57,7 @@ public:
   /// this QoS session was subscribed to by the socket.
   virtual int qos (ACE_SOCK *socket,
                    ACE_QoS_Manager *qos_manager,
-                   const ACE_QoS &ace_qos);
+                   ACE_QoS const &ace_qos);
 
   /**
    * Sets the QoS for this session object to ace_qos. Does not interfere with the
@@ -66,7 +66,7 @@ public:
    * the previous qos () method e.g. inside the dgram_mcast.subscribe () where the
    * QoS for the socket is set through ACE_OS::join_leaf ().
    */
-  virtual void qos (const ACE_QoS &ace_qos);
+  virtual void qos (ACE_QoS const &ace_qos);
 
   /**
    * Calls rapi_dispatch () that further triggers the call back function.
@@ -100,7 +100,7 @@ public:
   virtual ACE_INET_Addr dest_addr () const;
 
   /// Set the destination address for this RAPI session.
-  virtual void dest_addr (const ACE_INET_Addr &dest_addr);
+  virtual void dest_addr (ACE_INET_Addr const &dest_addr);
 
   /// Get the source port for this session.
   virtual u_short source_port () const;
@@ -128,17 +128,17 @@ private:
 
   /// Construct a simplified RAPI Sender TSpec object
   /// from an ACE_Flow_Spec object. Used internally by this class.
-  rapi_tspec_t *init_tspec_simplified (const ACE_Flow_Spec &flow_spec);
+  rapi_tspec_t *init_tspec_simplified (ACE_Flow_Spec const &flow_spec);
 
   /// Construct a simplified RAPI Receiver FlowSpec object
   /// from an ACE_Flow_Spec object. Used internally by the class.
-  rapi_flowspec_t *init_flowspec_simplified(const ACE_Flow_Spec &flow_spec);
+  rapi_flowspec_t *init_flowspec_simplified(ACE_Flow_Spec const &flow_spec);
 
   /// Set sending QoS for this RAPI session.
-  int sending_qos (const ACE_QoS &ace_qos);
+  int sending_qos (ACE_QoS const &ace_qos);
 
   /// Set receiving  QoS for this RAPI session.
-  int receiving_qos (const ACE_QoS &ace_qos);
+  int receiving_qos (ACE_QoS const &ace_qos);
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL
@@ -179,7 +179,7 @@ public:
   /// this QoS session was subscribed to by the socket.
   virtual int qos (ACE_SOCK *socket,
                    ACE_QoS_Manager *qos_manager,
-                   const ACE_QoS &ace_qos);
+                   ACE_QoS const &ace_qos);
 
   /**
    * Sets the QoS for this session object to ace_qos. Does not interfere with the
@@ -188,7 +188,7 @@ public:
    * the previous qos () method e.g. inside the dgram_mcast.subscribe () where the
    * QoS for the socket is set through ACE_OS::join_leaf ().
    */
-  virtual void qos (const ACE_QoS &ace_qos);
+  virtual void qos (ACE_QoS const &ace_qos);
 
   /// Calls the ioctl (ACE_SIO_GET_QOS). It is a mechanism of updating the
   /// QoS for this session asynchronously, as RSVP events occur.
@@ -202,7 +202,7 @@ public:
   virtual ACE_INET_Addr dest_addr () const;
 
   /// Set the destination address for this GQoS session.
-  virtual void dest_addr (const ACE_INET_Addr &dest_addr);
+  virtual void dest_addr (ACE_INET_Addr const &dest_addr);
 
   /// Get the source port for this session.
   virtual u_short source_port () const;

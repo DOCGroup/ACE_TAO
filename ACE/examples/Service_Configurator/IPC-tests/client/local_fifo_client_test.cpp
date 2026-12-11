@@ -15,10 +15,10 @@ static ACE_TCHAR *program_name;
 // debug state on or off
 static int debug = 0;
 
-static const ACE_TCHAR *rendezvous_fifo = ACE_TEXT("/tmp/foo_fifo");
+static ACE_TCHAR const *rendezvous_fifo = ACE_TEXT("/tmp/foo_fifo");
 
 // Name of file to send.
-static const ACE_TCHAR *file_name = ACE_TEXT("./local_data");
+static ACE_TCHAR const *file_name = ACE_TEXT("./local_data");
 
 static void
 print_usage_and_die ()

@@ -353,7 +353,7 @@ TAO_OutStream::gen_endif ()
 
 // Printf style variable argument print.
 int
-TAO_OutStream::print (const char *format, ...)
+TAO_OutStream::print (char const *format, ...)
 {
   if (format[0] == '\n')
     {
@@ -378,7 +378,7 @@ TAO_OutStream::print (const char *format, ...)
 }
 
 TAO_OutStream &
-TAO_OutStream::operator<< (const char *str)
+TAO_OutStream::operator<< (char const *str)
 {
   this->write_text (str);
   return *this;
@@ -471,7 +471,7 @@ TAO_OutStream::operator<< (const ACE_CDR::LongLong num)
 }
 
 TAO_OutStream &
-TAO_OutStream::operator<< (const TAO_NL&)
+TAO_OutStream::operator<< (TAO_NL const&)
 {
   this->pending_whitespace_.clear ();
   this->write_newline ();
@@ -481,7 +481,7 @@ TAO_OutStream::operator<< (const TAO_NL&)
 }
 
 TAO_OutStream &
-TAO_OutStream::operator<< (const TAO_NL_2&)
+TAO_OutStream::operator<< (TAO_NL_2 const&)
 {
   this->pending_whitespace_.clear ();
   this->write_newline ();
@@ -491,7 +491,7 @@ TAO_OutStream::operator<< (const TAO_NL_2&)
 }
 
 TAO_OutStream &
-TAO_OutStream::operator<< (const TAO_INDENT& i)
+TAO_OutStream::operator<< (TAO_INDENT const& i)
 {
   this->incr_indent (false);
 
@@ -504,7 +504,7 @@ TAO_OutStream::operator<< (const TAO_INDENT& i)
 }
 
 TAO_OutStream &
-TAO_OutStream::operator<< (const TAO_UNINDENT& i)
+TAO_OutStream::operator<< (TAO_UNINDENT const& i)
 {
   this->decr_indent (false);
 
@@ -585,7 +585,7 @@ TAO_OutStream::print (UTL_IdList *idl)
 
 template <typename IntType>
 void
-signed_int_helper (TAO_OutStream &os, IntType value, IntType min, const char *specifier)
+signed_int_helper (TAO_OutStream &os, IntType value, IntType min, char const *specifier)
 {
   /*
    * It seems that in C/C++ the minus sign and the bare number are parsed
@@ -597,7 +597,7 @@ signed_int_helper (TAO_OutStream &os, IntType value, IntType min, const char *sp
    *
    * Apparently the workaround is to write it as `VALUE_PLUS_ONE - 1`.
    */
-  const bool min_value = value == min;
+  bool const min_value = value == min;
   if (min_value)
     {
       ++value;
@@ -745,7 +745,7 @@ TAO_OutStream::print (AST_Expression *expr)
   return *this;
 }
 
-void TAO_OutStream::insert_comment (const char *file, int line)
+void TAO_OutStream::insert_comment (char const *file, int line)
 {
   if (be_global->gen_source_info ())
     {

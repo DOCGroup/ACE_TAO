@@ -35,21 +35,21 @@ namespace ACE
           {
             public:
               URL ();
-              URL (const ACE_CString& url_string);
-              URL (const URL& url);
+              URL (ACE_CString const& url_string);
+              URL (URL const& url);
               virtual ~URL ();
 
-              URL& operator =(const URL& url);
+              URL& operator =(URL const& url);
 
-              virtual const ACE_CString& get_scheme () const;
+              virtual ACE_CString const& get_scheme () const;
 
               virtual ACE_CString get_request_uri () const;
 
               virtual u_short default_port () const;
 
-              static const char* PROTOCOL;
+              static char const* PROTOCOL;
 
-              static const ACE_CString& protocol ();
+              static ACE_CString const& protocol ();
 
               enum
               {
@@ -66,13 +66,13 @@ namespace ACE
                   public:
                     Factory ();
                     virtual ~Factory ();
-                    virtual const ACE_CString& protocol ();
-                    virtual ACE::INet::URL_Base* create_from_string (const ACE_CString& url_string);
+                    virtual ACE_CString const& protocol ();
+                    virtual ACE::INet::URL_Base* create_from_string (ACE_CString const& url_string);
                 };
 
               typedef ACE_Singleton<Factory,
                                     ACE_Null_Mutex> TURLFactorySingleton;
-              static const Factory& factory_;
+              static Factory const& factory_;
           };
       }
   }

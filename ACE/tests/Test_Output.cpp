@@ -71,7 +71,7 @@ ACE_Test_Output::output_file ()
 }
 
 int
-ACE_Test_Output::set_output (const ACE_TCHAR *filename, int append)
+ACE_Test_Output::set_output (ACE_TCHAR const *filename, int append)
 {
   ACE_TCHAR temp[MAXPATHLEN + 1] = { 0 };
   // Ignore the error value since the directory may already exist.
@@ -134,7 +134,7 @@ ACE_Test_Output::set_output (const ACE_TCHAR *filename, int append)
   if (!this->output_file_->good ())
     return -1;
 #else /* when ACE_LACKS_IOSTREAM_TOTALLY */
-  const ACE_TCHAR *fmode = 0;
+  ACE_TCHAR const *fmode = 0;
   if (append)
     fmode = ACE_TEXT ("a");
   else
@@ -188,13 +188,13 @@ ACE_Test_Output::instance ()
   return ACE_Test_Output::instance_;
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 ACE_Test_Output::dll_name ()
 {
   return ACE_TEXT ("Test_Output");
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 ACE_Test_Output::name ()
 {
   return ACE_TEXT ("ACE_Test_Output");

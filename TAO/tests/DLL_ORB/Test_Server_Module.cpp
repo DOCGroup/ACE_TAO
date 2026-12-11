@@ -137,7 +137,7 @@ Test_Server_Module::init (int argc, ACE_TCHAR *argv[])
 
       this->servant_.orb (this->orb_.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Test_Server_Module::init"));
       return -1;
@@ -201,7 +201,7 @@ Test_Server_Module::svc ()
           this->orb_->destroy ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Test_Server_Module::svc"));
       return -1;

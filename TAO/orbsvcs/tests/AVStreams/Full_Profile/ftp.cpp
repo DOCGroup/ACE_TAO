@@ -64,7 +64,7 @@ FTP_Client_Callback::handle_timeout (void *)
         ACE_ERROR_RETURN ((LM_ERROR,"send failed:%p","FTP_Client_Flow_Handler::send\n"),-1);
       ACE_DEBUG ((LM_DEBUG,"handle_timeout::buffer sent successfully\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "FTP_Client_Callback::handle_timeout Failed");
@@ -87,7 +87,7 @@ FTP_Client_Producer::set_protocol_object (const char *,
 }
 
 int
-FTP_Client_Producer::get_callback (const char *,
+FTP_Client_Producer::get_callback (char const *,
                                    TAO_AV_Callback *&callback)
 {
    ACE_NEW_RETURN (this->callback_,
@@ -177,7 +177,7 @@ Client::protocols ()
   return protocols;
 }
 
-const char *
+char const *
 Client::format ()
 {
   return "UNS:ftp";
@@ -249,7 +249,7 @@ Client::init (int argc, ACE_TCHAR *argv[])
                                        this->filename_), -1);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Client::init\n");
       return -1;
@@ -314,7 +314,7 @@ Client::run ()
 
       ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Client::run\n");
       return -1;

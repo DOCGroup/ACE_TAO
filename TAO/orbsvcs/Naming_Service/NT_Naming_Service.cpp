@@ -67,7 +67,7 @@ TAO_NT_Naming_Service::handle_control (DWORD control_code)
         {
           TAO_ORB_Core_instance ()->orb ()->shutdown (1);
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           // What should we do here? Even the log messages are not
           // showing up, since the thread that runs this is not an ACE
@@ -87,8 +87,8 @@ TAO_NT_Naming_Service::handle_exception (ACE_HANDLE)
 }
 
 void
-TAO_NT_Naming_Service::report_error (const ACE_TCHAR *format,
-                                     const ACE_TCHAR *val,
+TAO_NT_Naming_Service::report_error (ACE_TCHAR const *format,
+                                     ACE_TCHAR const *val,
                                      LONG result)
 {
   ACE_TCHAR msg[100];
@@ -184,7 +184,7 @@ TAO_NT_Naming_Service::arg_manip (char *args, DWORD arglen, bool query)
 }
 
 int
-TAO_NT_Naming_Service::set_args (const ACE_TCHAR *args)
+TAO_NT_Naming_Service::set_args (ACE_TCHAR const *args)
 {
   char argbuf[ACE_DEFAULT_ARGV_BUFSIZ];
   if (args == 0)
@@ -261,7 +261,7 @@ TAO_NT_Naming_Service::svc ()
 
       naming_service.run ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ORBSVCS_DEBUG ((LM_INFO, "Exception in service - exiting\n"));
       ex._tao_print_exception ("TAO NT Naming Service");

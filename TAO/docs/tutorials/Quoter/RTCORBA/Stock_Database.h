@@ -40,7 +40,7 @@ public:
   /// Constructor
   /// @param stockmap  A map containing stocks and initial values.  An initial value
   /// of 0 will be assigned a random start value.
-  Stock_Database (const Init_Map &stockmap, u_int rate = 0);
+  Stock_Database (Init_Map const &stockmap, u_int rate = 0);
 
   typedef std::string Cookie;
 
@@ -66,7 +66,7 @@ public:
       : name_(""), high_ (0), low_ (0), last_ (0)
     {};
 
-    StockInfo (const std::string name)
+    StockInfo (std::string const name)
       : name_ (name), high_ (0), low_(0), last_(0)
     {};
 
@@ -111,7 +111,7 @@ public:
 
 private:
   /// The filname initialized from, if any.
-  const std::string filename_;
+  std::string const filename_;
 
   /// Keep track of the stock names and information about them.
   Stock_Map stock_map_;

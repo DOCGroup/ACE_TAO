@@ -63,9 +63,9 @@ public:
    * @todo I haven't figured out what memory management scheme
    *       we should use for the acquired validator.
    */
-  virtual ACEXML_Validator *getValidator (const ACEXML_Char *namespaceURI,
-                                          const ACEXML_Char *localName,
-                                          const ACEXML_Char *qName);
+  virtual ACEXML_Validator *getValidator (ACEXML_Char const *namespaceURI,
+                                          ACEXML_Char const *localName,
+                                          ACEXML_Char const *qName);
 };
 
 #include /**/ "ace/post.h"

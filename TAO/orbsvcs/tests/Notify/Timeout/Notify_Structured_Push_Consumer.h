@@ -21,14 +21,14 @@ class Notify_Structured_Push_Consumer:
       public TAO_Notify_Tests_StructuredPushConsumer
 {
 public:
-  Notify_Structured_Push_Consumer (const char* name,
+  Notify_Structured_Push_Consumer (char const* name,
                                    unsigned int expected,
                                    Notify_Test_Client& client);
 
   void _connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin);
 
 protected:
-  void push_structured_event (const CosNotification::StructuredEvent&);
+  void push_structured_event (CosNotification::StructuredEvent const&);
 
   ACE_CString name_;
   unsigned int expected_;

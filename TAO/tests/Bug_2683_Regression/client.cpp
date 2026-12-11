@@ -49,7 +49,7 @@ public:
                 target->shutdown ();
               }
           }
-        catch (const CORBA::Exception &ex)
+        catch (CORBA::Exception const &ex)
           {
             ACE_DEBUG ((LM_DEBUG,
                         "(%P|%t) caught an exception - %C\n",ex._name()));
@@ -137,7 +137,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       pinger.wait ();
       ACE_DEBUG ((LM_DEBUG,"(%P|%t) client done\n"));
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_DEBUG ((LM_DEBUG,"Main caught %s\n",ex._name()));
       return 1;

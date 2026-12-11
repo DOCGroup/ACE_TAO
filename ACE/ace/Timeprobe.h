@@ -68,13 +68,13 @@ class ACE_Export ACE_Event_Descriptions
 {
 public:
   /// Event descriptions
-  const char **descriptions_;
+  char const **descriptions_;
 
   /// Minimum id of this description set
   u_long minimum_id_;
 
   /// Comparison
-  bool operator== (const ACE_Event_Descriptions &rhs) const;
+  bool operator== (ACE_Event_Descriptions const &rhs) const;
 };
 
 /**
@@ -89,7 +89,7 @@ public:
   union event
   {
     u_long event_number_;
-    const char *event_description_;
+    char const *event_description_;
   };
 
   /// Type of event.

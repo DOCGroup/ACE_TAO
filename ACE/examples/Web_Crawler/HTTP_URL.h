@@ -35,7 +35,7 @@ public:
    * also keep track of the containing page, if any, which is used to
    * print out more meaningful messages.
    */
-  HTTP_URL (const ACE_URL_Addr &url_addr,
+  HTTP_URL (ACE_URL_Addr const &url_addr,
             HTTP_URL *containing_page = 0);
 
   /**
@@ -50,7 +50,7 @@ public:
   virtual ssize_t send_request ();
 
   /// Returns the URL that we represent.
-  virtual const ACE_URL_Addr &url_addr () const;
+  virtual ACE_URL_Addr const &url_addr () const;
 
   /// Commit suicide
   int destroy ();

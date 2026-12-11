@@ -88,7 +88,7 @@ CC_naming_service::get_obj_from_name (const char *c_name,
         ACE_DEBUG((LM_DEBUG,
                    "OBJ was nill (aieee)\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("CC_Client::get_obj_from_name (...)");
       return obj;
@@ -111,7 +111,7 @@ CC_naming_service::bind_name (const char *n,
       my_name_client_->bind (ns_name,
                              obj);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("CC_Client::bind_name (...)");
     }
@@ -147,7 +147,7 @@ CC_naming_service::init_naming_service ()
                            " could not resolve lock set factory in Naming service\n"),
                           -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("CC_Client::init_naming_service");
       return -1;

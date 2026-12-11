@@ -7,7 +7,7 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE void
-ACE_Date_Time::update (const ACE_Time_Value& timevalue)
+ACE_Date_Time::update (ACE_Time_Value const& timevalue)
 {
   time_t time = timevalue.sec ();
   struct tm tm_time;
@@ -38,7 +38,7 @@ ACE_Date_Time::ACE_Date_Time ()
 }
 
 ACE_INLINE
-ACE_Date_Time::ACE_Date_Time (const ACE_Time_Value& timevalue)
+ACE_Date_Time::ACE_Date_Time (ACE_Time_Value const& timevalue)
 {
   ACE_TRACE ("ACE_Date_Time::ACE_Date_Time: timevalue");
   this->update (timevalue);

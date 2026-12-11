@@ -50,10 +50,10 @@ public:
 
 protected:
   virtual void push_structured_event (
-        const CosNotification::StructuredEvent & notification);
+        CosNotification::StructuredEvent const & notification);
 
-  void handle_start_event (const CosNotification::PropertySeq& prop_seq);
-  void check_priority (const CosNotification::PropertySeq& prop_seq);
+  void handle_start_event (CosNotification::PropertySeq const& prop_seq);
+  void check_priority (CosNotification::PropertySeq const& prop_seq);
 
   /// = Data members.
   /// Serialize state.

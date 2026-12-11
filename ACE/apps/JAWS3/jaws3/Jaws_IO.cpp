@@ -19,7 +19,7 @@ JAWS_IO::JAWS_IO (JAWS_IO_Impl *impl)
 
   if (this->impl_ == 0)
     {
-      const char *io_type = JAWS_Options::instance ()->getenv ("JAWS_IO");
+      char const *io_type = JAWS_Options::instance ()->getenv ("JAWS_IO");
       if (io_type == 0)
         io_type = JAWS_DEFAULT_IO;
 
@@ -78,7 +78,7 @@ void
 JAWS_IO::send ( ACE_HANDLE handle
               , ACE_Message_Block *mb
               , JAWS_Event_Completer *completer
-              , const ACE_Time_Value &tv
+              , ACE_Time_Value const &tv
               , void *act
               )
 {
@@ -90,7 +90,7 @@ void
 JAWS_IO::recv ( ACE_HANDLE handle
               , ACE_Message_Block *mb
               , JAWS_Event_Completer *completer
-              , const ACE_Time_Value &tv
+              , ACE_Time_Value const &tv
               , void *act
               )
 {
@@ -102,7 +102,7 @@ void
 JAWS_IO::transmit ( ACE_HANDLE handle
                   , ACE_HANDLE source
                   , JAWS_Event_Completer *completer
-                  , const ACE_Time_Value &tv
+                  , ACE_Time_Value const &tv
                   , void *act
                   , ACE_Message_Block *header
                   , ACE_Message_Block *trailer

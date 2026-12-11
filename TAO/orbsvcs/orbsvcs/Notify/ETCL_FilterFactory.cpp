@@ -48,7 +48,7 @@ TAO_Notify_ETCL_FilterFactory::create (PortableServer::POA_ptr filter_poa)
         {
           object = filter_poa->servant_to_reference (this);
         }
-      catch (const CORBA::Exception& )
+      catch (CORBA::Exception const& )
         {
          return CosNotifyFilter::FilterFactory::_nil();
         }
@@ -69,14 +69,14 @@ TAO_Notify_ETCL_FilterFactory::destroy ()
         this->filter_poa_->servant_to_id (this);
       this->filter_poa_->deactivate_object (id.in());
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
 
 }
 
 CosNotifyFilter::Filter_ptr
-TAO_Notify_ETCL_FilterFactory::create_filter (const char *constraint_grammar)
+TAO_Notify_ETCL_FilterFactory::create_filter (char const *constraint_grammar)
 {
   // @@: change to "ExTCL" later.
   if (ACE_OS::strcmp (constraint_grammar, "TCL") != 0 &&
@@ -92,8 +92,8 @@ TAO_Notify_ETCL_FilterFactory::create_filter (const char *constraint_grammar)
 
 CosNotifyFilter::Filter_ptr
 TAO_Notify_ETCL_FilterFactory::create_filter (
-  const char *constraint_grammar,
-  const TAO_Notify_Object::ID& id,
+  char const *constraint_grammar,
+  TAO_Notify_Object::ID const& id,
   TAO_Notify_ETCL_Filter*& filter)
 {
   // Create the RefCounted servant.
@@ -125,7 +125,7 @@ TAO_Notify_ETCL_FilterFactory::create_filter (
         {
           oid = this->filter_poa_->servant_to_id (filter);
         }
-      catch (const CORBA::Exception& )
+      catch (CORBA::Exception const& )
         {
           throw CORBA::INTERNAL ();
           return 0;
@@ -138,8 +138,8 @@ TAO_Notify_ETCL_FilterFactory::create_filter (
 }
 
 CosNotifyFilter::MappingFilter_ptr
-TAO_Notify_ETCL_FilterFactory::create_mapping_filter (const char * /*constraint_grammar*/,
-                                                      const CORBA::Any & /*default_value*/)
+TAO_Notify_ETCL_FilterFactory::create_mapping_filter (char const * /*constraint_grammar*/,
+                                                      CORBA::Any const & /*default_value*/)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
@@ -208,15 +208,15 @@ TAO_Notify_ETCL_FilterFactory::save_persistent (TAO_Notify::Topology_Saver& save
 
 
 TAO_Notify::Topology_Object*
-TAO_Notify_ETCL_FilterFactory::load_child (const ACE_CString &type,
-  CORBA::Long id, const TAO_Notify::NVPList& attrs)
+TAO_Notify_ETCL_FilterFactory::load_child (ACE_CString const &type,
+  CORBA::Long id, TAO_Notify::NVPList const& attrs)
 {
   ACE_UNUSED_ARG (id);
 
   TAO_Notify::Topology_Object* result = this;
   if (type == "filter")
   {
-    const char* value = nullptr;
+    char const* value = nullptr;
     if (attrs.find ("FilterId", value))
     {
       TAO_Notify_Object::ID const id = ACE_OS::atoi (value);
@@ -255,7 +255,7 @@ TAO_Notify_ETCL_FilterFactory::get_filter_id (CosNotifyFilter::Filter_ptr filter
 
 
 CosNotifyFilter::Filter_ptr
-TAO_Notify_ETCL_FilterFactory::get_filter (const TAO_Notify_Object::ID& id)
+TAO_Notify_ETCL_FilterFactory::get_filter (TAO_Notify_Object::ID const& id)
 {
   return this->find_filter(id);
 }
@@ -274,7 +274,7 @@ TAO_Notify_ETCL_FilterFactory::get_filter (CosNotifyFilter::FilterID id)
 }
 
 CosNotifyFilter::Filter_ptr
-TAO_Notify_ETCL_FilterFactory::find_filter (const TAO_Notify_Object::ID& id)
+TAO_Notify_ETCL_FilterFactory::find_filter (TAO_Notify_Object::ID const& id)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                     ace_mon,

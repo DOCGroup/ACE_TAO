@@ -24,7 +24,7 @@ class ACE_Null_Barrier
 public:
   /// Initialize the barrier to synchronize <count> threads.
   ACE_Null_Barrier (unsigned int,
-                    const char * = nullptr,
+                    char const * = nullptr,
                     void * = nullptr) {}
 
   /// Default dtor.

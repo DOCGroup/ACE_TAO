@@ -19,7 +19,7 @@
 #include "ace/os_include/os_netdb.h"
 
 unsigned port = 8088;
-const ACE_TCHAR *notifier_file = 0;
+ACE_TCHAR const *notifier_file = 0;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -183,7 +183,7 @@ Stream_Handler::handle_input (ACE_HANDLE h)
               ACE_TEXT (" (%d) read %b:\n%C\n"),
               h, n, buffer));
 
-  const char *tok_loc = ACE_OS::strstr (buffer, "goodbye");
+  char const *tok_loc = ACE_OS::strstr (buffer, "goodbye");
   if (tok_loc != 0)
     this->reactor()->end_event_loop();
   else
@@ -241,7 +241,7 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
   if (notifier_file != 0)
     {
       FILE *f = ACE_OS::fopen (notifier_file,ACE_TEXT("w+"));
-      const char *msg = "server ready";
+      char const *msg = "server ready";
       ACE_OS::fwrite (msg,ACE_OS::strlen(msg),1,f);
       ACE_OS::fclose (f);
     }

@@ -16,12 +16,12 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior_1 = ACE_TEXT ("ior_1");
-const ACE_TCHAR *ior_2 = ACE_TEXT ("ior_2");
-const ACE_TCHAR *ior_3 = ACE_TEXT ("ior_3");
-const ACE_TCHAR *ior_4 = ACE_TEXT ("ior_4");
-const ACE_TCHAR *ior_5 = ACE_TEXT ("ior_5");
-const ACE_TCHAR *ior_6 = ACE_TEXT ("ior_6");
+ACE_TCHAR const *ior_1 = ACE_TEXT ("ior_1");
+ACE_TCHAR const *ior_2 = ACE_TEXT ("ior_2");
+ACE_TCHAR const *ior_3 = ACE_TEXT ("ior_3");
+ACE_TCHAR const *ior_4 = ACE_TEXT ("ior_4");
+ACE_TCHAR const *ior_5 = ACE_TEXT ("ior_5");
+ACE_TCHAR const *ior_6 = ACE_TEXT ("ior_6");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -266,7 +266,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (str);
       return -1;

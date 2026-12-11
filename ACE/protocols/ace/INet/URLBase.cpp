@@ -16,7 +16,7 @@ namespace ACE
 {
   namespace INet
   {
-    URLStream::URLStream (const URLStream& url_stream)
+    URLStream::URLStream (URLStream const& url_stream)
       : request_handler_ref_ (url_stream.request_handler_ref_),
         request_handler_ (url_stream.request_handler_)
       {
@@ -61,7 +61,7 @@ namespace ACE
       {
       }
 
-    const ACE_CString URL_Base::empty_;
+    ACE_CString const URL_Base::empty_;
 
     URL_Base::URL_Base ()
       {
@@ -69,9 +69,9 @@ namespace ACE
 
     URL_Base::~URL_Base () {}
 
-    bool URL_Base::parse (const ACE_CString& url_string)
+    bool URL_Base::parse (ACE_CString const& url_string)
       {
-        static const int eof =
+        static int const eof =
           std::char_traits<ACE::IOS::CString_OStream::char_type>::eof ();
 
         ACE_CString uri = url_string;
@@ -159,7 +159,7 @@ namespace ACE
         return URLStream (rh);
       }
 
-    URL_Base* URL_Base::create_from_string (const ACE_CString& url_string)
+    URL_Base* URL_Base::create_from_string (ACE_CString const& url_string)
       {
         ACE_CString::size_type pos = url_string.find (':');
         if (pos >0 )
@@ -175,7 +175,7 @@ namespace ACE
       }
 
 #if defined (ACE_HAS_WCHAR)
-    bool URL_Base::parse (const ACE_WString& url_string)
+    bool URL_Base::parse (ACE_WString const& url_string)
       {
         return this->parse (ACE_Wide_To_Ascii (url_string.c_str ()).char_rep ());
       }
@@ -185,7 +185,7 @@ namespace ACE
         return ACE_Ascii_To_Wide (this->to_string().c_str ()).wchar_rep ();
       }
 
-    URL_Base* URL_Base::create_from_wstring (const ACE_WString& url_string)
+    URL_Base* URL_Base::create_from_wstring (ACE_WString const& url_string)
       {
         return create_from_string (ACE_Wide_To_Ascii (url_string.c_str ()).char_rep ());
       }
@@ -254,7 +254,7 @@ namespace ACE
                                          std::ostream& os,
                                          int lastch)
       {
-        static const int eof =
+        static int const eof =
           std::char_traits<ACE::IOS::CString_OStream::char_type>::eof ();
 
         ACE::IOS::CString_OStream& sos =
@@ -360,7 +360,7 @@ namespace ACE
 
     int URL_INetAuthBase::parse_authority (std::istream& is)
       {
-        static const int eof =
+        static int const eof =
           std::char_traits<ACE::IOS::CString_OStream::char_type>::eof ();
 
         ACE::IOS::CString_OStream sos;
@@ -390,7 +390,7 @@ namespace ACE
         return ch;
       }
 
-    bool URL_INetAuthBase::add_authenticator (const ACE_CString& auth_id,
+    bool URL_INetAuthBase::add_authenticator (ACE_CString const& auth_id,
                                              AuthenticatorBase* authenticator)
       {
         if (URL_INetAuthBase::authenticators_.find (auth_id) == -1)
@@ -401,12 +401,12 @@ namespace ACE
         return false;
       }
 
-    bool URL_INetAuthBase::has_authenticator (const ACE_CString& auth_id)
+    bool URL_INetAuthBase::has_authenticator (ACE_CString const& auth_id)
       {
         return (URL_INetAuthBase::authenticators_.find (auth_id) == 0);
       }
 
-    AuthenticatorBase* URL_INetAuthBase::remove_authenticator (const ACE_CString& auth_id)
+    AuthenticatorBase* URL_INetAuthBase::remove_authenticator (ACE_CString const& auth_id)
       {
         authenticator_ptr auth;
         if (URL_INetAuthBase::authenticators_.unbind (auth_id, auth) == 0)

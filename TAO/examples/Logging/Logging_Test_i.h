@@ -59,7 +59,7 @@ private:
   /// Prepares the <Log_Record> for logging.
   void init_record (Logger::Log_Record &newrec,
                     Logger::Log_Priority lp,
-                    const char *msg);
+                    char const *msg);
 
   /// Initialises the name server and resolves the logger_factory
   int init_naming_service ();

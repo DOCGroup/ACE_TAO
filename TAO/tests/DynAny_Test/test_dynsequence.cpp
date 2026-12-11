@@ -59,7 +59,7 @@ Test_DynSequence::~Test_DynSequence ()
   this->test_name_ = 0;
 }
 
-const char*
+char const*
 Test_DynSequence::test_name () const
 {
   return this->test_name_;
@@ -152,7 +152,7 @@ Test_DynSequence::run_test ()
           "testing: set_elements_as_dyn_any/get_elements_as_dyn_any/equal\n"
         ));
 
-      static const char *values[] =
+      static char const *values[] =
       {
         "zero",
         "one",
@@ -305,7 +305,7 @@ Test_DynSequence::run_test ()
       CORBA::Any_var out_any1 =
         ftc1->to_any ();
 
-      const DynAnyTests::test_seq *ts_out = 0;
+      DynAnyTests::test_seq const *ts_out = 0;
       out_any1.in () >>= ts_out;
 
       if (!ACE_OS::strcmp ((*ts_out)[0U], data.m_string1))
@@ -362,7 +362,7 @@ Test_DynSequence::run_test ()
 
       ftc1->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("test_dynsequence::run_test");
       ++this->error_count_;

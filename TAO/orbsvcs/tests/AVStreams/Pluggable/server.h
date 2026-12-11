@@ -49,7 +49,7 @@ class FTP_Server_StreamEndPoint : public TAO_Server_StreamEndPoint
 {
 public:
   // Create the server application callback.
-  int get_callback (const char *flowname,
+  int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
 private:

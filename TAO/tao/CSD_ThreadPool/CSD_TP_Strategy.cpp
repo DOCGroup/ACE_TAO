@@ -75,9 +75,9 @@ TAO::CSD::TP_Strategy::poa_deactivated_event_i()
 TAO::CSD::Strategy_Base::DispatchResult
 TAO::CSD::TP_Strategy::dispatch_remote_request_i
                              (TAO_ServerRequest&              server_request,
-                              const PortableServer::ObjectId& object_id,
+                              PortableServer::ObjectId const& object_id,
                               PortableServer::POA_ptr         poa,
-                              const char*                     operation,
+                              char const*                     operation,
                               PortableServer::Servant         servant)
 {
   TP_Servant_State::HandleType servant_state =
@@ -121,9 +121,9 @@ TAO::CSD::TP_Strategy::dispatch_remote_request_i
 TAO::CSD::Strategy_Base::DispatchResult
 TAO::CSD::TP_Strategy::dispatch_collocated_request_i
                              (TAO_ServerRequest&              server_request,
-                              const PortableServer::ObjectId& object_id,
+                              PortableServer::ObjectId const& object_id,
                               PortableServer::POA_ptr         poa,
-                              const char*                     operation,
+                              char const*                     operation,
                               PortableServer::Servant         servant)
 {
   TP_Servant_State::HandleType servant_state =
@@ -214,7 +214,7 @@ TAO::CSD::TP_Strategy::dispatch_collocated_request_i
 void
 TAO::CSD::TP_Strategy::servant_activated_event_i
                                 (PortableServer::Servant servant,
-                                 const PortableServer::ObjectId&)
+                                 PortableServer::ObjectId const&)
 {
   if (this->serialize_servants_)
     {
@@ -227,7 +227,7 @@ TAO::CSD::TP_Strategy::servant_activated_event_i
 void
 TAO::CSD::TP_Strategy::servant_deactivated_event_i
                                 (PortableServer::Servant servant,
-                                 const PortableServer::ObjectId&)
+                                 PortableServer::ObjectId const&)
 {
   // Cancel all requests stuck in the queue for the specified servant.
   this->task_.cancel_servant(servant);

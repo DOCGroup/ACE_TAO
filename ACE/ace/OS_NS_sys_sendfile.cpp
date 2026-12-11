@@ -31,7 +31,7 @@ ACE_OS::sendfile_emulation (ACE_HANDLE out_fd,
   //    the platform so that we don't get a bus error if the mmap()ed
   //    file is truncated.
   void *buf = ACE_OS::mmap (0, count, PROT_READ, MAP_SHARED, in_fd, *offset);
-  const bool use_read = buf == MAP_FAILED && errno == ENODEV;
+  bool const use_read = buf == MAP_FAILED && errno == ENODEV;
   ACE_OFF_T prev_pos = -1;
 
   if (use_read)
@@ -52,7 +52,7 @@ ACE_OS::sendfile_emulation (ACE_HANDLE out_fd,
 
 #if defined (ACE_WIN32)
   ssize_t const r =
-    ACE_OS::send (out_fd, static_cast<const char *> (buf), count);
+    ACE_OS::send (out_fd, static_cast<char const *> (buf), count);
 #else
   ssize_t const r = ACE_OS::write (out_fd, buf, count);
 #endif /* ACE_WIN32 */

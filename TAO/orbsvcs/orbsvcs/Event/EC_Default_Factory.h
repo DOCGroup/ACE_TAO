@@ -138,13 +138,13 @@ public:
   int supplier_filtering () const;
 
   /// Accessor to ORBid
-  const ACE_CString& orb_id () const;
+  ACE_CString const& orb_id () const;
 
 protected:
   /// Helper for agrument parsing.  Prints out an error message about
   /// unsupported option value.
-  void unsupported_option_value (const ACE_TCHAR * option_name,
-                                 const ACE_TCHAR * option_value);
+  void unsupported_option_value (ACE_TCHAR const * option_name,
+                                 ACE_TCHAR const * option_value);
 
 protected:
   /// Several flags to control the kind of object created.
@@ -165,8 +165,8 @@ protected:
   int dispatching_threads_priority_; //! dispatching thread priority; default: TAO_EC_DEFAULT_DISPATCHING_THREADS_PRIORITY
   int dispatching_threads_force_active_; //! create threads with innocuous default values if creation with requested values fails
   ACE_TString queue_full_service_object_name_; //! name of ACE_Service_Object which should be invoked when output queue becomes full
-  TAO_EC_Queue_Full_Service_Object* find_service_object (const ACE_TCHAR* wanted,
-                                                         const ACE_TCHAR* fallback);
+  TAO_EC_Queue_Full_Service_Object* find_service_object (ACE_TCHAR const* wanted,
+                                                         ACE_TCHAR const* fallback);
 
   /// Use this ORB to locate global resources.
   ACE_CString orbid_;

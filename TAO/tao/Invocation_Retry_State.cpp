@@ -114,7 +114,7 @@ TAO::Invocation_Retry_State::forward_on_exception_limit_used () const
 }
 
 bool
-TAO::Invocation_Retry_State::forward_on_exception_increment (const int ef)
+TAO::Invocation_Retry_State::forward_on_exception_increment (int const ef)
 {
   if (!this->forward_on_exception_limit_used_)
     return false;

@@ -26,7 +26,7 @@ enum Test_Type
     LATENCY
   };
 
-static const ACE_TCHAR *ior = ACE_TEXT ("file://distributor.ior");
+static ACE_TCHAR const *ior = ACE_TEXT ("file://distributor.ior");
 static int shutdown_server = 0;
 static CORBA::ULong iterations = 5;
 static CORBA::ULong invocation_rate = 5;
@@ -35,7 +35,7 @@ static ACE_High_Res_Timer::global_scale_factor_type gsf = 0;
 static int do_dump_history = 0;
 static int print_missed_invocations = 0;
 static CORBA::ULong message_size = 0;
-static const ACE_TCHAR *test_protocol = ACE_TEXT ("IIOP");
+static ACE_TCHAR const *test_protocol = ACE_TEXT ("IIOP");
 static int print_statistics = 1;
 static int number_of_connection_attempts = 20;
 static int enable_diffserv_code_points = 0;
@@ -105,7 +105,7 @@ parse_args (int argc, ACE_TCHAR **argv)
 
       default:
         {
-          const ACE_TCHAR *test = 0;
+          ACE_TCHAR const *test = 0;
           switch (test_type)
             {
             case PACED:
@@ -473,7 +473,7 @@ Worker::setup ()
 
           goto test_protocol_success;
         }
-      catch (const CORBA::TRANSIENT&)
+      catch (CORBA::TRANSIENT const&)
         {
           ++j;
 
@@ -514,7 +514,7 @@ Worker::setup ()
 
           goto base_protocol_success;
         }
-      catch (const CORBA::TRANSIENT&)
+      catch (CORBA::TRANSIENT const&)
         {
           ACE_OS::sleep (1);
 
@@ -727,7 +727,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
       ACE_OS::sleep(1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Error!");
       return -1;

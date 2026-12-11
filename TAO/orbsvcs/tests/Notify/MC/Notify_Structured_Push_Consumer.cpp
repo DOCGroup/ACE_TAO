@@ -13,7 +13,7 @@
 // ******************************************************************
 
 Notify_Structured_Push_Consumer::Notify_Structured_Push_Consumer (
-                                            const char* name,
+                                            char const* name,
                                             unsigned int expected,
                                             Notify_Test_Client& client)
  : name_ (name),
@@ -84,10 +84,10 @@ Notify_Structured_Push_Consumer::_connect (
 
 void
 Notify_Structured_Push_Consumer::push_structured_event (
-  const CosNotification::StructuredEvent&)
+  CosNotification::StructuredEvent const&)
 {
   ACE_DEBUG ((LM_DEBUG, "-"));
-  static const ACE_Time_Value sl (0, 2000);
+  static ACE_Time_Value const sl (0, 2000);
 
   this->count_++;
 

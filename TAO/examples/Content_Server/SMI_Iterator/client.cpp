@@ -9,17 +9,17 @@
 #include "ace/OS_NS_string.h"
 
 // Retrieve the data from the server
-int retrieve_data (const char *content_type,
+int retrieve_data (char const *content_type,
                    Web_Server::Content_Iterator_ptr contents);
 
 // Map content type to viewer.
-int external_viewer (const char *content_type,
+int external_viewer (char const *content_type,
                      char *viewer,
                      size_t length);
 
 // Spawn an external viewer
-int spawn_viewer (const char *content_type,
-                  const char *filename);
+int spawn_viewer (char const *content_type,
+                  char const *filename);
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
@@ -101,7 +101,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // orb->destroy ();
     }
-  catch (const Web_Server::Error_Result& exc)
+  catch (Web_Server::Error_Result const& exc)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("Caught Web Server exception ")
@@ -109,7 +109,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                          exc.status),
                         -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Caught unexpected exception:"));
 
@@ -123,14 +123,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 }
 
 
-int retrieve_data (const char *content_type,
+int retrieve_data (char const *content_type,
                    Web_Server::Content_Iterator_ptr iterator)
 {
   Web_Server::Content_Iterator_var contents =
     Web_Server::Content_Iterator::_duplicate (iterator);
 
   // Create a temporary file where the retrieved data will be stored.
-  ACE_FILE_Addr file_addr (ACE_sap_any_cast (const ACE_FILE_Addr &));
+  ACE_FILE_Addr file_addr (ACE_sap_any_cast (ACE_FILE_Addr const &));
   ACE_FILE_IO file_io;
   ACE_FILE_Connector connector;
 
@@ -186,7 +186,7 @@ int retrieve_data (const char *content_type,
   return 0;
 }
 
-int external_viewer (const char *content_type,
+int external_viewer (char const *content_type,
                      char *viewer,
                      size_t length)
 {
@@ -253,8 +253,8 @@ int external_viewer (const char *content_type,
 }
 
 int
-spawn_viewer (const char *content_type,
-              const char *filename)
+spawn_viewer (char const *content_type,
+              char const *filename)
 {
   char viewer[BUFSIZ];
 

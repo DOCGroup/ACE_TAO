@@ -53,12 +53,12 @@ public:
   virtual void _add_ref ();
   virtual void _remove_ref ();
 
-  virtual const char * get_admin_type_name () const;
+  virtual char const * get_admin_type_name () const;
 
   virtual TAO_Notify::Topology_Object* load_child (
-    const ACE_CString &type,
+    ACE_CString const &type,
     CORBA::Long id,
-    const TAO_Notify::NVPList& attrs);
+    TAO_Notify::NVPList const& attrs);
 
   TAO_Notify_ProxySupplier * find_proxy_supplier (
       TAO_Notify::IdVec & id_path,
@@ -71,13 +71,13 @@ protected:
   TAO_Notify::Topology_Object *load_proxy (
     CORBA::Long id,
     CosNotifyChannelAdmin::ClientType ctype,
-    const TAO_Notify::NVPList& attrs);
+    TAO_Notify::NVPList const& attrs);
 
   /// = NotifyExt::ConsumerAdmin methods
   virtual CosNotifyChannelAdmin::ProxySupplier_ptr
   obtain_notification_push_supplier_with_qos (CosNotifyChannelAdmin::ClientType ctype,
                                               CosNotifyChannelAdmin::ProxyID_out proxy_id,
-                                              const CosNotification::QoSProperties & initial_qos);
+                                              CosNotification::QoSProperties const & initial_qos);
 
   /// = CosNotifyChannelAdmin::ConsumerAdmin methods
   virtual CosNotifyChannelAdmin::AdminID MyID ();
@@ -110,13 +110,13 @@ protected:
 
   virtual ::CosNotification::QoSProperties * get_qos ();
 
-  virtual void set_qos (const CosNotification::QoSProperties & qos);
+  virtual void set_qos (CosNotification::QoSProperties const & qos);
 
-  virtual void validate_qos (const CosNotification::QoSProperties & required_qos,
+  virtual void validate_qos (CosNotification::QoSProperties const & required_qos,
                              CosNotification::NamedPropertyRangeSeq_out available_qos);
 
-  virtual void subscription_change (const CosNotification::EventTypeSeq & added,
-                                    const CosNotification::EventTypeSeq & removed);
+  virtual void subscription_change (CosNotification::EventTypeSeq const & added,
+                                    CosNotification::EventTypeSeq const & removed);
 
   virtual CosNotifyFilter::FilterID add_filter (CosNotifyFilter::Filter_ptr new_filter);
 

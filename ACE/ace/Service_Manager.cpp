@@ -53,7 +53,7 @@ ACE_Service_Manager::resume ()
 }
 
 int
-ACE_Service_Manager::open (const ACE_INET_Addr &sia)
+ACE_Service_Manager::open (ACE_INET_Addr const &sia)
 {
   ACE_TRACE ("ACE_Service_Manager::open");
 
@@ -191,7 +191,7 @@ ACE_Service_Manager::list_services ()
   ACE_TRACE ("ACE_Service_Manager::list_services");
   ACE_Service_Repository_Iterator sri (*ACE_Service_Repository::instance (), 0);
 
-  for (const ACE_Service_Type *sr;
+  for (ACE_Service_Type const *sr;
        sri.next (sr) != 0;
        sri.advance ())
     {

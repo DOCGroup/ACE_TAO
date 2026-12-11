@@ -42,16 +42,16 @@ public:
   TAO_AMH_DSI_Response_Handler_var ();
   TAO_AMH_DSI_Response_Handler_var (TAO_AMH_DSI_Response_Handler_ptr);
   TAO_AMH_DSI_Response_Handler_var (
-      const TAO_AMH_DSI_Response_Handler_var &);
+      TAO_AMH_DSI_Response_Handler_var const &);
   ~TAO_AMH_DSI_Response_Handler_var ();
 
   TAO_AMH_DSI_Response_Handler_var &operator= (
       TAO_AMH_DSI_Response_Handler_ptr);
   TAO_AMH_DSI_Response_Handler_var &operator= (
-      const TAO_AMH_DSI_Response_Handler_var &);
+      TAO_AMH_DSI_Response_Handler_var const &);
   TAO_AMH_DSI_Response_Handler_ptr operator-> () const;
 
-  operator const TAO_AMH_DSI_Response_Handler_ptr &() const;
+  operator TAO_AMH_DSI_Response_Handler_ptr const &() const;
   operator TAO_AMH_DSI_Response_Handler_ptr &();
 
   TAO_AMH_DSI_Response_Handler_ptr in () const;
@@ -79,16 +79,16 @@ class TAO_DynamicInterface_Export TAO_AMH_DSI_Exception_Holder_var
 public:
   TAO_AMH_DSI_Exception_Holder_var ();
   TAO_AMH_DSI_Exception_Holder_var (TAO_AMH_DSI_Exception_Holder*);
-  TAO_AMH_DSI_Exception_Holder_var (const TAO_AMH_DSI_Exception_Holder*);
-  TAO_AMH_DSI_Exception_Holder_var (const TAO_AMH_DSI_Exception_Holder_var &);
+  TAO_AMH_DSI_Exception_Holder_var (TAO_AMH_DSI_Exception_Holder const*);
+  TAO_AMH_DSI_Exception_Holder_var (TAO_AMH_DSI_Exception_Holder_var const &);
   ~TAO_AMH_DSI_Exception_Holder_var ();
 
   TAO_AMH_DSI_Exception_Holder_var &operator= (TAO_AMH_DSI_Exception_Holder*);
   TAO_AMH_DSI_Exception_Holder_var &operator= (
-      const TAO_AMH_DSI_Exception_Holder_var &);
+      TAO_AMH_DSI_Exception_Holder_var const &);
   TAO_AMH_DSI_Exception_Holder* operator-> () const;
 
-  operator const TAO_AMH_DSI_Exception_Holder* () const;
+  operator TAO_AMH_DSI_Exception_Holder const* () const;
   operator TAO_AMH_DSI_Exception_Holder*& ();
 
   TAO_AMH_DSI_Exception_Holder* in () const;
@@ -116,11 +116,11 @@ class TAO_DynamicInterface_Export TAO_AMH_DSI_Exception_Holder_out
 public:
   TAO_AMH_DSI_Exception_Holder_out (TAO_AMH_DSI_Exception_Holder* &);
   TAO_AMH_DSI_Exception_Holder_out (TAO_AMH_DSI_Exception_Holder_var &);
-  TAO_AMH_DSI_Exception_Holder_out (const TAO_AMH_DSI_Exception_Holder_out &);
+  TAO_AMH_DSI_Exception_Holder_out (TAO_AMH_DSI_Exception_Holder_out const &);
   TAO_AMH_DSI_Exception_Holder_out &operator= (
-      const TAO_AMH_DSI_Exception_Holder_out &);
+      TAO_AMH_DSI_Exception_Holder_out const &);
   TAO_AMH_DSI_Exception_Holder_out &operator= (
-      const TAO_AMH_DSI_Exception_Holder_var &);
+      TAO_AMH_DSI_Exception_Holder_var const &);
   TAO_AMH_DSI_Exception_Holder_out &operator= (
       TAO_AMH_DSI_Exception_Holder*);
   operator TAO_AMH_DSI_Exception_Holder*& ();
@@ -152,7 +152,7 @@ public:
   static CORBA::Boolean _tao_unmarshal ( TAO_InputCDR &,
                                          TAO_AMH_DSI_Exception_Holder *& );
   char const* _tao_obv_repository_id () const override;
-  static const char* _tao_obv_static_repository_id ();
+  static char const* _tao_obv_static_repository_id ();
 
   static void _tao_any_destructor (void *);
 
@@ -169,8 +169,8 @@ protected:
   CORBA::Boolean _tao_unmarshal_v (TAO_InputCDR &) override;
 
 private:
-  TAO_AMH_DSI_Exception_Holder (const TAO_AMH_DSI_Exception_Holder &);
-  void operator= (const TAO_AMH_DSI_Exception_Holder &);
+  TAO_AMH_DSI_Exception_Holder (TAO_AMH_DSI_Exception_Holder const &);
+  void operator= (TAO_AMH_DSI_Exception_Holder const &);
   CORBA::Exception *exception_ {};
 
 protected:
@@ -253,7 +253,7 @@ protected:
   char const* _interface_repository_id () const override;
 
   /// Simply returns "this"
-  virtual void *_downcast (const char *repository_id);
+  virtual void *_downcast (char const *repository_id);
 
 private:
   TAO_ORB_Core *orb_core_ {};

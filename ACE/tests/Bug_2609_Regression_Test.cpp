@@ -91,7 +91,7 @@ struct My_Task : public ACE_Task_Base
 // event handler used to signal when the reactor started
 struct Timer_Handler : public ACE_Event_Handler
 {
-   int handle_timeout (const ACE_Time_Value&, const void*) override
+   int handle_timeout (ACE_Time_Value const&, void const*) override
    {
      g_semaphore.release (); // signal reactor started
      return 0;
@@ -112,7 +112,7 @@ run_main (int, ACE_TCHAR *[])
 #if defined (ACE_HAS_THREADS) && !defined ACE_LACKS_ACCEPT
 
   My_Acceptor acceptor;
-  if (-1 == acceptor.open (ACE_sap_any_cast (const ACE_INET_Addr &)))
+  if (-1 == acceptor.open (ACE_sap_any_cast (ACE_INET_Addr const &)))
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("%p\n"),
                        ACE_TEXT ("acceptor open")),
@@ -120,10 +120,10 @@ run_main (int, ACE_TCHAR *[])
   ACE_INET_Addr listen_addr;
   acceptor.acceptor ().get_local_addr (listen_addr);
 #if defined (ACE_HAS_IPV6)
-  const ACE_TCHAR *me =
+  ACE_TCHAR const *me =
     listen_addr.get_type () == PF_INET ? ACE_LOCALHOST : ACE_IPV6_LOCALHOST;
 #else
-  const ACE_TCHAR *me = ACE_LOCALHOST;
+  ACE_TCHAR const *me = ACE_LOCALHOST;
 #endif /* ACE_HAS_IPV6 */
   ACE_INET_Addr connect_addr (listen_addr.get_port_number (),
                               me,

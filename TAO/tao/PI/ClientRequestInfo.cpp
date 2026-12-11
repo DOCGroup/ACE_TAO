@@ -233,7 +233,7 @@ TAO_ClientRequestInfo::get_effective_components (IOP::ComponentId id)
   IOP::TaggedComponentSeq *tagged_components = nullptr;
   IOP::TaggedComponentSeq_var safe_tagged_components;
 
-  const CORBA::ULong len = components.length ();
+  CORBA::ULong const len = components.length ();
   for (CORBA::ULong i = 0; i < len; ++i)
     {
       if (components[i].tag == id)
@@ -253,7 +253,7 @@ TAO_ClientRequestInfo::get_effective_components (IOP::ComponentId id)
               safe_tagged_components = tagged_components;
             }
 
-          const CORBA::ULong old_len = safe_tagged_components->length ();
+          CORBA::ULong const old_len = safe_tagged_components->length ();
           safe_tagged_components->length (old_len + 1);
 
           safe_tagged_components[old_len] = components[i];  // Deep copy
@@ -293,7 +293,7 @@ TAO_ClientRequestInfo::get_request_policy (CORBA::PolicyType type)
 
 void
 TAO_ClientRequestInfo::add_request_service_context (
-    const IOP::ServiceContext & service_context,
+    IOP::ServiceContext const & service_context,
     CORBA::Boolean replace)
 {
   this->check_validity ();

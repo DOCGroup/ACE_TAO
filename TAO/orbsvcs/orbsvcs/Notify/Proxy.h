@@ -64,13 +64,13 @@ public:
 
   /// Check if this event passes the admin and proxy filters.
   CORBA::Boolean check_filters (
-      const TAO_Notify_Event* event,
+      TAO_Notify_Event const* event,
       TAO_Notify_FilterAdmin& parent_filter_admin,
       CosNotifyChannelAdmin::InterFilterGroupOperator filter_operator);
 
   /// Inform this proxy that the following types are being advertised.
-  void types_changed (const TAO_Notify_EventTypeSeq& added,
-                      const TAO_Notify_EventTypeSeq& removed);
+  void types_changed (TAO_Notify_EventTypeSeq const& added,
+                      TAO_Notify_EventTypeSeq const& removed);
 
   /// Have updates been turned off.
   CORBA::Boolean updates_off ();
@@ -84,24 +84,24 @@ public:
   /// Implement the Obtain Types.
   virtual CosNotification::EventTypeSeq* obtain_types (
       CosNotifyChannelAdmin::ObtainInfoMode mode,
-      const TAO_Notify_EventTypeSeq& types);
+      TAO_Notify_EventTypeSeq const& types);
 
   /// Notification of subscriptions/offers set at the admin.
-  virtual void admin_types_changed (const CosNotification::EventTypeSeq & added,
-                                    const CosNotification::EventTypeSeq & removed) = 0;
+  virtual void admin_types_changed (CosNotification::EventTypeSeq const & added,
+                                    CosNotification::EventTypeSeq const & removed) = 0;
 
 
   /// Override, TAO_Notify_Object::qos_changed
-  virtual void qos_changed (const TAO_Notify_QoSProperties& qos_properties);
+  virtual void qos_changed (TAO_Notify_QoSProperties const& qos_properties);
 
   // TAO_Notify::Topology_Object
 
   virtual void save_persistent (TAO_Notify::Topology_Saver& saver);
   virtual void save_attrs(TAO_Notify::NVPList& attrs);
-  virtual const char * get_proxy_type_name () const = 0;
+  virtual char const * get_proxy_type_name () const = 0;
 
-  virtual TAO_Notify::Topology_Object* load_child (const ACE_CString &type, CORBA::Long id,
-    const TAO_Notify::NVPList& attrs);
+  virtual TAO_Notify::Topology_Object* load_child (ACE_CString const &type, CORBA::Long id,
+    TAO_Notify::NVPList const& attrs);
 
   virtual void validate () = 0;
 

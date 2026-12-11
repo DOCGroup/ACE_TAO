@@ -40,9 +40,9 @@ private:
   whod host_data;
   int number_of_users;
   int current_user;
-  const int WHOD_HEADER_SIZE;
+  int const WHOD_HEADER_SIZE;
   char original_pathname[MAXPATHLEN + 1];
-  const char *rwho_dir_name;
+  char const *rwho_dir_name;
 
   int get_next_host ();
 };

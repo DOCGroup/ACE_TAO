@@ -6,7 +6,7 @@
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "../check_supported_priorities.cpp"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT("ior");
 int ior_count = 1;
 CORBA::ULong static_threads = 1;
 CORBA::ULong dynamic_threads = 25;
@@ -87,7 +87,7 @@ write_ior_to_file (CORBA::ORB_ptr orb,
 
 int
 create_POA_and_register_servant (CORBA::Policy_ptr threadpool_policy,
-                                 const char *poa_name,
+                                 char const *poa_name,
                                  PortableServer::POAManager_ptr poa_manager,
                                  PortableServer::POA_ptr root_poa,
                                  CORBA::ORB_ptr orb,
@@ -274,7 +274,7 @@ Task::svc ()
 
       this->orb_->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -338,7 +338,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

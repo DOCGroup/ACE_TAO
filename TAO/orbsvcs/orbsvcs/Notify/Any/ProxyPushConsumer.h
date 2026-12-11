@@ -56,7 +56,7 @@ protected:
 
   virtual CosNotifyChannelAdmin::ProxyType MyType ();
 
-  virtual void push (const CORBA::Any & data);
+  virtual void push (CORBA::Any const & data);
 
   virtual void connect_any_push_supplier (CosEventComm::PushSupplier_ptr push_supplier);
 

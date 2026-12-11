@@ -24,7 +24,7 @@ namespace ACE
       }
 
     ACE_INLINE
-    const ACE_CString& ClientRequestHandler::HttpConnectionKey::proxy_target_host () const
+    ACE_CString const& ClientRequestHandler::HttpConnectionKey::proxy_target_host () const
       {
         return this->proxy_target_host_;
       }
@@ -42,7 +42,7 @@ namespace ACE
       }
 
     ACE_INLINE
-    const Request& ClientRequestHandler::request () const
+    Request const& ClientRequestHandler::request () const
       {
         return this->request_;
       }
@@ -54,7 +54,7 @@ namespace ACE
       }
 
     ACE_INLINE
-    const Response& ClientRequestHandler::response () const
+    Response const& ClientRequestHandler::response () const
       {
         return this->response_;
       }

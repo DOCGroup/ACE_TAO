@@ -10,7 +10,7 @@
 
 namespace Kokyu
 {
-int Dispatcher::dispatch (const Dispatch_Command* cmd, const QoSDescriptor& qos)
+int Dispatcher::dispatch (Dispatch_Command const* cmd, QoSDescriptor const& qos)
 {
   return dispatcher_impl_->dispatch (cmd, qos);
 }
@@ -33,7 +33,7 @@ void Dispatcher::implementation (Dispatcher_Impl* impl)
 
 Dispatcher*
 Dispatcher_Factory::
-create_dispatcher(const Dispatcher_Attributes& attrs)
+create_dispatcher(Dispatcher_Attributes const& attrs)
 {
   Dispatcher* disp = 0;
   Dispatcher_Impl* tmp = 0;

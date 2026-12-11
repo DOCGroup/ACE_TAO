@@ -1,7 +1,7 @@
 #include "Client_Task.h"
 #include "testC.h"
 
-Client_Task::Client_Task (const ACE_TCHAR *ior,
+Client_Task::Client_Task (ACE_TCHAR const *ior,
                           CORBA::ORB_ptr corb,
                           ACE_Thread_Manager *thr_mgr,
                           CORBA::Boolean except)
@@ -72,7 +72,7 @@ Client_Task::svc ()
            return 1;
          }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       status = 1;

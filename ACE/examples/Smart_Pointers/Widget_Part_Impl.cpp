@@ -14,7 +14,7 @@
 #include "ace/Unbounded_Queue.h"
 #include "ace/Null_Mutex.h"
 
-Widget_Part_Impl::Widget_Part_Impl (Widget *owner, const char* name, int size)
+Widget_Part_Impl::Widget_Part_Impl (Widget *owner, char const* name, int size)
   : owner_ (owner),
     name_ (ACE::strnew (name)),
     size_ (size)

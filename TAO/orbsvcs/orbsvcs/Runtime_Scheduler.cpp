@@ -24,7 +24,7 @@ ACE_Runtime_Scheduler (int config_count,
 // it's not present.
 
 RtecScheduler::handle_t
-ACE_Runtime_Scheduler::create (const char *entry_point)
+ACE_Runtime_Scheduler::create (char const *entry_point)
 {
   // Just make sure it's there and return its handle.
   for (int i = 0; i < entry_count_; ++i)
@@ -40,7 +40,7 @@ ACE_Runtime_Scheduler::create (const char *entry_point)
 // value if it's not present.
 
 RtecScheduler::handle_t
-ACE_Runtime_Scheduler::lookup (const char * entry_point)
+ACE_Runtime_Scheduler::lookup (char const * entry_point)
 {
   return create (entry_point);
 }
@@ -117,7 +117,7 @@ ACE_Runtime_Scheduler::set (::RtecScheduler::handle_t handle,
       || rt_info_[handle - 1].threads != static_cast<CORBA::Long> (threads))
     ORBSVCS_ERROR ((LM_ERROR,
                 "invalid data for RT_Info: %s\n",
-                (const char*)rt_info_[handle - 1].entry_point));
+                (char const*)rt_info_[handle - 1].entry_point));
   // TODO: throw something here.
 }
 
@@ -141,7 +141,7 @@ ACE_Runtime_Scheduler::reset (RtecScheduler::handle_t handle,
 
 
 void
-ACE_Runtime_Scheduler::set_seq (const RtecScheduler::RT_Info_Set& infos)
+ACE_Runtime_Scheduler::set_seq (RtecScheduler::RT_Info_Set const& infos)
 {
   for (u_int i = 0; i < infos.length (); ++i)
     {
@@ -160,7 +160,7 @@ ACE_Runtime_Scheduler::set_seq (const RtecScheduler::RT_Info_Set& infos)
 }
 
 void
-ACE_Runtime_Scheduler::replace_seq (const RtecScheduler::RT_Info_Set& infos)
+ACE_Runtime_Scheduler::replace_seq (RtecScheduler::RT_Info_Set const& infos)
 {
   for (u_int i = 0; i < infos.length (); ++i)
     {
@@ -180,7 +180,7 @@ ACE_Runtime_Scheduler::replace_seq (const RtecScheduler::RT_Info_Set& infos)
 
 
 void
-ACE_Runtime_Scheduler::reset_seq (const RtecScheduler::RT_Info_Set& infos)
+ACE_Runtime_Scheduler::reset_seq (RtecScheduler::RT_Info_Set const& infos)
 {
   // Just call the set sequence method
   this->set_seq (infos);
@@ -210,7 +210,7 @@ ACE_Runtime_Scheduler::priority (RtecScheduler::handle_t handle,
 // based on its entry point name.
 
 void
-ACE_Runtime_Scheduler::entry_point_priority (const char * entry_point,
+ACE_Runtime_Scheduler::entry_point_priority (char const * entry_point,
                                              RtecScheduler::OS_Priority& priority,
                                              RtecScheduler::Preemption_Subpriority_t& subpriority,
                                              RtecScheduler::Preemption_Priority_t& p_priority)
@@ -253,7 +253,7 @@ ACE_Runtime_Scheduler::add_dependency (RtecScheduler::handle_t handle,
         }
     }
   ORBSVCS_ERROR ((LM_ERROR, "unmatched dependency on %s\n",
-              (const char*)rt_info_[handle - 1]->entry_point));
+              (char const*)rt_info_[handle - 1]->entry_point));
 #endif
 }
 
@@ -299,7 +299,7 @@ ACE_Runtime_Scheduler::set_rt_info_enable_state (RtecScheduler::handle_t handle,
 }
 
 
-void ACE_Runtime_Scheduler::set_dependency_enable_state_seq (const RtecScheduler::Dependency_Set & dependencies)
+void ACE_Runtime_Scheduler::set_dependency_enable_state_seq (RtecScheduler::Dependency_Set const & dependencies)
   // This method sets the enable state of a sequence of dependencies.
 {
   ACE_UNUSED_ARG (dependencies);
@@ -308,7 +308,7 @@ void ACE_Runtime_Scheduler::set_dependency_enable_state_seq (const RtecScheduler
 }
 
 void ACE_Runtime_Scheduler::set_rt_info_enable_state_seq (
-                 const RtecScheduler::RT_Info_Enable_State_Pair_Set &)
+                 RtecScheduler::RT_Info_Enable_State_Pair_Set const &)
 // This method enables or disables a sequence of RT_Infos.
 {
 }

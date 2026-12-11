@@ -42,7 +42,7 @@ public:
    * get a servant.
    */
   typedef PortableServer::Servant
-           (*SERVANT_FACTORY) (const PortableServer::ObjectId &oid,
+           (*SERVANT_FACTORY) (PortableServer::ObjectId const &oid,
                                PortableServer::POA_ptr poa,
                                CORBA::ORB_ptr orb);
 
@@ -52,15 +52,15 @@ public:
    * the servant.
    */
   typedef void
-          (*SERVANT_GARBAGE_COLLECTOR) (const PortableServer::ObjectId &oid,
+          (*SERVANT_GARBAGE_COLLECTOR) (PortableServer::ObjectId const &oid,
                                         PortableServer::POA_ptr,
                                         PortableServer::Servant servant);
 
   /// Constructor.
   ServantLocator (CORBA::ORB_ptr orb,
-                  const ACE_TCHAR *dllname,
-                  const ACE_TCHAR *factory_function,
-                  const ACE_TCHAR *garbage_collection_function);
+                  ACE_TCHAR const *dllname,
+                  ACE_TCHAR const *factory_function,
+                  ACE_TCHAR const *garbage_collection_function);
 
   /**
    * This method is invoked by a POA whenever it receives a request
@@ -73,9 +73,9 @@ public:
    * servant. The cookie helps in marking the servant. This marking is
    * useful while destroying the servant.
    */
-  virtual PortableServer::Servant preinvoke (const PortableServer::ObjectId &oid,
+  virtual PortableServer::Servant preinvoke (PortableServer::ObjectId const &oid,
                                              PortableServer::POA_ptr adapter,
-                                             const char *operation,
+                                             char const *operation,
                                              PortableServer::ServantLocator::Cookie &the_cookie);
 
   /**
@@ -86,9 +86,9 @@ public:
    * appropriate servant is destroyed by verifying the cookie.Again
    * this method is invoked per client request.
    */
-  virtual void postinvoke (const PortableServer::ObjectId &oid,
+  virtual void postinvoke (PortableServer::ObjectId const &oid,
                            PortableServer::POA_ptr adapter,
-                           const char *operation,
+                           char const *operation,
                            PortableServer::ServantLocator::Cookie the_cookie,
                            PortableServer::Servant the_servant);
 

@@ -14,7 +14,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_CEC_EventChannel::
-TAO_CEC_EventChannel (const TAO_CEC_EventChannel_Attributes& attr,
+TAO_CEC_EventChannel (TAO_CEC_EventChannel_Attributes const& attr,
                       TAO_CEC_Factory* factory,
                       int own_factory)
   : supplier_poa_ (PortableServer::POA::_duplicate (attr.supplier_poa)),
@@ -194,7 +194,7 @@ TAO_CEC_EventChannel::destroy ()
 }
 
 CORBA::Policy_ptr TAO_CEC_EventChannel::create_roundtrip_timeout_policy
-(const ACE_Time_Value &timeout)
+(ACE_Time_Value const &timeout)
 {
   return this->factory_->create_roundtrip_timeout_policy (timeout);
 }

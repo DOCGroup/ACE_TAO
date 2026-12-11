@@ -18,7 +18,7 @@ ACE_Asynch_Result::bytes_transferred () const
   return this->implementation ()->bytes_transferred ();
 }
 
-const void *
+void const *
 ACE_Asynch_Result::act () const
 {
   return this->implementation ()->act ();
@@ -30,7 +30,7 @@ ACE_Asynch_Result::success () const
   return this->implementation ()->success ();
 }
 
-const void *
+void const *
 ACE_Asynch_Result::completion_key () const
 {
   return this->implementation ()->completion_key ();
@@ -93,7 +93,7 @@ ACE_Asynch_Result::implementation () const
 int
 ACE_Asynch_Operation::open (ACE_Handler &handler,
                             ACE_HANDLE handle,
-                            const void *completion_key,
+                            void const *completion_key,
                             ACE_Proactor *proactor)
 {
   return this->implementation ()->open (handler.proxy (),
@@ -156,7 +156,7 @@ ACE_Asynch_Read_Stream::~ACE_Asynch_Read_Stream ()
 int
 ACE_Asynch_Read_Stream::open (ACE_Handler &handler,
                               ACE_HANDLE handle,
-                              const void *completion_key,
+                              void const *completion_key,
                               ACE_Proactor *proactor)
 {
   // Get a proactor for/from the user.
@@ -176,7 +176,7 @@ ACE_Asynch_Read_Stream::open (ACE_Handler &handler,
 int
 ACE_Asynch_Read_Stream::read (ACE_Message_Block &message_block,
                               size_t bytes_to_read,
-                              const void *act,
+                              void const *act,
                               int priority,
                               int signal_number)
 {
@@ -196,7 +196,7 @@ ACE_Asynch_Read_Stream::read (ACE_Message_Block &message_block,
 int
 ACE_Asynch_Read_Stream::readv (ACE_Message_Block &message_block,
                                size_t bytes_to_read,
-                               const void *act,
+                               void const *act,
                                int priority,
                                int signal_number)
 {
@@ -274,7 +274,7 @@ ACE_Asynch_Write_Stream::~ACE_Asynch_Write_Stream ()
 int
 ACE_Asynch_Write_Stream::open (ACE_Handler &handler,
                                ACE_HANDLE handle,
-                               const void *completion_key,
+                               void const *completion_key,
                                ACE_Proactor *proactor)
 {
   // Get a proactor for/from the user.
@@ -294,7 +294,7 @@ ACE_Asynch_Write_Stream::open (ACE_Handler &handler,
 int
 ACE_Asynch_Write_Stream::write (ACE_Message_Block &message_block,
                                 size_t bytes_to_write,
-                                const void *act,
+                                void const *act,
                                 int priority,
                                 int signal_number)
 {
@@ -314,7 +314,7 @@ ACE_Asynch_Write_Stream::write (ACE_Message_Block &message_block,
 int
 ACE_Asynch_Write_Stream::writev (ACE_Message_Block &message_block,
                                  size_t bytes_to_write,
-                                 const void *act,
+                                 void const *act,
                                  int priority,
                                  int signal_number)
 {
@@ -392,7 +392,7 @@ ACE_Asynch_Read_File::~ACE_Asynch_Read_File ()
 int
 ACE_Asynch_Read_File::open (ACE_Handler &handler,
                             ACE_HANDLE handle,
-                            const void *completion_key,
+                            void const *completion_key,
                             ACE_Proactor *proactor)
 {
   // Get a proactor for/from the user.
@@ -414,7 +414,7 @@ ACE_Asynch_Read_File::read (ACE_Message_Block &message_block,
                             size_t bytes_to_read,
                             unsigned long offset,
                             unsigned long offset_high,
-                            const void *act,
+                            void const *act,
                             int priority,
                             int signal_number)
 {
@@ -438,7 +438,7 @@ ACE_Asynch_Read_File::readv (ACE_Message_Block &message_block,
                              size_t bytes_to_read,
                              unsigned long offset,
                              unsigned long offset_high,
-                             const void *act,
+                             void const *act,
                              int priority,
                              int signal_number)
 {
@@ -500,7 +500,7 @@ ACE_Asynch_Write_File::~ACE_Asynch_Write_File ()
 int
 ACE_Asynch_Write_File::open (ACE_Handler &handler,
                              ACE_HANDLE handle,
-                             const void *completion_key,
+                             void const *completion_key,
                              ACE_Proactor *proactor)
 {
   // Get a proactor for/from the user.
@@ -522,7 +522,7 @@ ACE_Asynch_Write_File::write (ACE_Message_Block &message_block,
                               size_t bytes_to_write,
                               unsigned long offset,
                               unsigned long offset_high,
-                              const void *act,
+                              void const *act,
                               int priority,
                               int signal_number)
 {
@@ -546,7 +546,7 @@ ACE_Asynch_Write_File::writev (ACE_Message_Block &message_block,
                                size_t bytes_to_write,
                                unsigned long offset,
                                unsigned long offset_high,
-                               const void *act,
+                               void const *act,
                                int priority,
                                int signal_number)
 {
@@ -608,7 +608,7 @@ ACE_Asynch_Accept::~ACE_Asynch_Accept ()
 int
 ACE_Asynch_Accept::open (ACE_Handler &handler,
                          ACE_HANDLE handle,
-                         const void *completion_key,
+                         void const *completion_key,
                          ACE_Proactor *proactor)
 {
   // Get a proactor for/from the user.
@@ -629,7 +629,7 @@ int
 ACE_Asynch_Accept::accept (ACE_Message_Block &message_block,
                            size_t bytes_to_read,
                            ACE_HANDLE accept_handle,
-                           const void *act,
+                           void const *act,
                            int priority,
                            int signal_number,
                            int addr_family)
@@ -716,7 +716,7 @@ ACE_Asynch_Connect::~ACE_Asynch_Connect ()
 int
 ACE_Asynch_Connect::open (ACE_Handler &handler,
                           ACE_HANDLE handle,
-                          const void *completion_key,
+                          void const *completion_key,
                           ACE_Proactor *proactor)
 {
   // Get a proactor for/from the user.
@@ -735,10 +735,10 @@ ACE_Asynch_Connect::open (ACE_Handler &handler,
 
 int
 ACE_Asynch_Connect::connect (ACE_HANDLE connect_handle,
-                             const ACE_Addr & remote_sap,
-                             const ACE_Addr & local_sap,
+                             ACE_Addr const & remote_sap,
+                             ACE_Addr const & local_sap,
                              int  reuse_addr,
-                             const void *act,
+                             void const *act,
                              int priority,
                              int signal_number)
 {
@@ -806,7 +806,7 @@ ACE_Asynch_Transmit_File::~ACE_Asynch_Transmit_File ()
 int
 ACE_Asynch_Transmit_File::open (ACE_Handler &handler,
                                 ACE_HANDLE handle,
-                                const void *completion_key,
+                                void const *completion_key,
                                 ACE_Proactor *proactor)
 {
   // Get a proactor for/from the user.
@@ -831,7 +831,7 @@ ACE_Asynch_Transmit_File::transmit_file (ACE_HANDLE file,
                                          unsigned long offset_high,
                                          size_t bytes_per_send,
                                          unsigned long flags,
-                                         const void *act,
+                                         void const *act,
                                          int priority,
                                          int signal_number)
 {
@@ -1062,53 +1062,53 @@ ACE_Handler::~ACE_Handler ()
 }
 
 void
-ACE_Handler::handle_read_stream (const ACE_Asynch_Read_Stream::Result & /* result */)
+ACE_Handler::handle_read_stream (ACE_Asynch_Read_Stream::Result const & /* result */)
 {
 }
 
 void
-ACE_Handler::handle_write_stream (const ACE_Asynch_Write_Stream::Result & /* result */)
+ACE_Handler::handle_write_stream (ACE_Asynch_Write_Stream::Result const & /* result */)
 {
 }
 
 void
-ACE_Handler::handle_write_dgram (const ACE_Asynch_Write_Dgram::Result & /* result */)
+ACE_Handler::handle_write_dgram (ACE_Asynch_Write_Dgram::Result const & /* result */)
 {
 }
 
 void
-ACE_Handler::handle_read_dgram (const ACE_Asynch_Read_Dgram::Result & /* result */)
+ACE_Handler::handle_read_dgram (ACE_Asynch_Read_Dgram::Result const & /* result */)
 {
 }
 
 void
-ACE_Handler::handle_accept (const ACE_Asynch_Accept::Result & /* result */)
+ACE_Handler::handle_accept (ACE_Asynch_Accept::Result const & /* result */)
 {
 }
 
 void
-ACE_Handler::handle_connect (const ACE_Asynch_Connect::Result & /* result */)
+ACE_Handler::handle_connect (ACE_Asynch_Connect::Result const & /* result */)
 {
 }
 
 void
-ACE_Handler::handle_transmit_file (const ACE_Asynch_Transmit_File::Result & /* result */)
+ACE_Handler::handle_transmit_file (ACE_Asynch_Transmit_File::Result const & /* result */)
 {
 }
 
 void
-ACE_Handler::handle_read_file (const ACE_Asynch_Read_File::Result & /* result */)
+ACE_Handler::handle_read_file (ACE_Asynch_Read_File::Result const & /* result */)
 {
 }
 
 void
-ACE_Handler::handle_write_file (const ACE_Asynch_Write_File::Result & /* result */)
+ACE_Handler::handle_write_file (ACE_Asynch_Write_File::Result const & /* result */)
 {
 }
 
 void
-ACE_Handler::handle_time_out (const ACE_Time_Value & /* tv */,
-                              const void *           /* act */)
+ACE_Handler::handle_time_out (ACE_Time_Value const & /* tv */,
+                              void const *           /* act */)
 {
 }
 
@@ -1154,13 +1154,13 @@ ACE_Service_Handler::ACE_Service_Handler () = default;
 ACE_Service_Handler::~ACE_Service_Handler () = default;
 
 void
-ACE_Service_Handler::addresses (const ACE_INET_Addr & /* remote_address */,
-                                const ACE_INET_Addr & /* local_address */ )
+ACE_Service_Handler::addresses (ACE_INET_Addr const & /* remote_address */,
+                                ACE_INET_Addr const & /* local_address */ )
 {
 }
 
 void
-ACE_Service_Handler::act (const void *)
+ACE_Service_Handler::act (void const *)
 {
 }
 
@@ -1188,7 +1188,7 @@ ACE_Asynch_Read_Dgram::~ACE_Asynch_Read_Dgram ()
 int
 ACE_Asynch_Read_Dgram::open (ACE_Handler &handler,
                              ACE_HANDLE handle,
-                             const void *completion_key,
+                             void const *completion_key,
                              ACE_Proactor *proactor)
 {
   // Get a proactor for/from the user.
@@ -1210,7 +1210,7 @@ ACE_Asynch_Read_Dgram::recv (ACE_Message_Block *message_block,
                              size_t &number_of_bytes_recvd,
                              int flags,
                              int protocol_family,
-                             const void *act,
+                             void const *act,
                              int priority,
                              int signal_number)
 {
@@ -1298,7 +1298,7 @@ ACE_Asynch_Write_Dgram::~ACE_Asynch_Write_Dgram ()
 int
 ACE_Asynch_Write_Dgram::open (ACE_Handler &handler,
                               ACE_HANDLE handle,
-                              const void *completion_key,
+                              void const *completion_key,
                               ACE_Proactor *proactor)
 {
   // Get a proactor for/from the user.
@@ -1319,8 +1319,8 @@ ssize_t
 ACE_Asynch_Write_Dgram::send (ACE_Message_Block *message_block,
                               size_t &number_of_bytes_sent,
                               int flags,
-                              const ACE_Addr& remote_addr,
-                              const void *act,
+                              ACE_Addr const& remote_addr,
+                              void const *act,
                               int priority,
                               int signal_number)
 {

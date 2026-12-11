@@ -40,7 +40,7 @@ FileImpl::System::_default_POA ()
 }
 
 File::Descriptor_ptr
-FileImpl::System::open (const char *file_name,
+FileImpl::System::open (char const *file_name,
                         CORBA::Long flags)
 {
   // Do an ACE_OS::open

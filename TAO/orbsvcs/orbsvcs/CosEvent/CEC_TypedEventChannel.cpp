@@ -19,7 +19,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Implementation skeleton constructor
 TAO_CEC_TypedEventChannel::
-TAO_CEC_TypedEventChannel (const TAO_CEC_TypedEventChannel_Attributes& attr,
+TAO_CEC_TypedEventChannel (TAO_CEC_TypedEventChannel_Attributes const& attr,
                            TAO_CEC_Factory* factory,
                            int own_factory)
   : typed_supplier_poa_ (PortableServer::POA::_duplicate (attr.typed_supplier_poa)),
@@ -88,7 +88,7 @@ namespace
       : orb_ (CORBA::ORB::_duplicate (orb)) {}
     CORBA::ORB_var orb_;
 
-    int handle_timeout (const ACE_Time_Value&, const void*) override
+    int handle_timeout (ACE_Time_Value const&, void const*) override
     {
       orb_->shutdown (true);
       return 0;
@@ -175,7 +175,7 @@ TAO_CEC_TypedEventChannel::disconnected (TAO_CEC_ProxyPushSupplier* supplier)
 
 // Find from the ifr cache the operation and return the parameter array pointer.
 TAO_CEC_Operation_Params *
-TAO_CEC_TypedEventChannel::find_from_ifr_cache (const char *operation)
+TAO_CEC_TypedEventChannel::find_from_ifr_cache (char const *operation)
 {
   TAO_CEC_Operation_Params *found = 0;
 
@@ -186,7 +186,7 @@ TAO_CEC_TypedEventChannel::find_from_ifr_cache (const char *operation)
 
 // Insert the operation and its parameters into the ifr cache.
 int
-TAO_CEC_TypedEventChannel::insert_into_ifr_cache (const char *operation_,
+TAO_CEC_TypedEventChannel::insert_into_ifr_cache (char const *operation_,
                                                   TAO_CEC_Operation_Params *parameters_)
 {
   // Make sure that the supplied Object reference is valid,
@@ -244,7 +244,7 @@ TAO_CEC_TypedEventChannel::clear_ifr_cache ()
 // All the operations and their parameters are then inserted in the ifr cache.
 // Function returns 0 if successful or -1 on a failure.
 int
-TAO_CEC_TypedEventChannel::cache_interface_description (const char *interface_)
+TAO_CEC_TypedEventChannel::cache_interface_description (char const *interface_)
 {
   try
     {
@@ -347,7 +347,7 @@ TAO_CEC_TypedEventChannel::cache_interface_description (const char *interface_)
             }
         }
     }
-  catch (const CORBA::SystemException& sysex)
+  catch (CORBA::SystemException const& sysex)
     {
       if (TAO_debug_level >= 4)
         {
@@ -356,7 +356,7 @@ TAO_CEC_TypedEventChannel::cache_interface_description (const char *interface_)
         }
       return -1;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       if (TAO_debug_level >= 4)
         {
@@ -377,7 +377,7 @@ TAO_CEC_TypedEventChannel::cache_interface_description (const char *interface_)
 // If neither a consumer nor a supplier has registered an interface,
 // the function calls cache_interface_description and returns 0 if successful.
 int
-TAO_CEC_TypedEventChannel::consumer_register_uses_interace (const char *uses_interface)
+TAO_CEC_TypedEventChannel::consumer_register_uses_interace (char const *uses_interface)
 {
   // Check if a consumer has already registered an interface with the typed EC
   if (this->uses_interface_.length() > 0)
@@ -439,7 +439,7 @@ TAO_CEC_TypedEventChannel::consumer_register_uses_interace (const char *uses_int
 // If neither a consumer nor a supplier has registered an interface,
 // the function calls cache_interface_description and returns 0 if successful.
 int
-TAO_CEC_TypedEventChannel::supplier_register_supported_interface (const char *supported_interface)
+TAO_CEC_TypedEventChannel::supplier_register_supported_interface (char const *supported_interface)
 {
   // Check if a supplier has already registered an interface with the typed EC
   if (this->supported_interface_.length() > 0)
@@ -542,7 +542,7 @@ TAO_CEC_TypedEventChannel::destroy ()
 }
 
 CORBA::Policy_ptr
-TAO_CEC_TypedEventChannel::create_roundtrip_timeout_policy (const ACE_Time_Value &timeout)
+TAO_CEC_TypedEventChannel::create_roundtrip_timeout_policy (ACE_Time_Value const &timeout)
 {
   return this->factory_->create_roundtrip_timeout_policy (timeout);
 }

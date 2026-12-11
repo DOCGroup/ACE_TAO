@@ -13,7 +13,7 @@ public:
   {}
 
   virtual CORBA::Boolean
-  send_message (const char *user_name, const char *subject, char *&message);
+  send_message (char const *user_name, char const *subject, char *&message);
 
 private:
   int count_;

@@ -73,16 +73,16 @@ using Ptr = TAO_Notify_Refcountable_Guard_T< TAO_Notify_Consumer >;
   void deliver (TAO_Notify_Method_Request_Event * request);
 
   /// Push @a event to this consumer.
-  virtual void push (const CORBA::Any& event) = 0;
+  virtual void push (CORBA::Any const& event) = 0;
 
   /// Push @a event to this consumer.
-  virtual void push (const CosNotification::StructuredEvent& event) = 0;
+  virtual void push (CosNotification::StructuredEvent const& event) = 0;
 
   /// Push a batch of events to this consumer.
-  virtual void push (const CosNotification::EventBatch& event) = 0;
+  virtual void push (CosNotification::EventBatch const& event) = 0;
 
   /// Dispatch the batch of events to the attached consumer
-  DispatchStatus dispatch_batch (const CosNotification::EventBatch& batch);
+  DispatchStatus dispatch_batch (CosNotification::EventBatch const& batch);
 
   /// Dispatch the pending events
   void dispatch_pending ();
@@ -104,7 +104,7 @@ using Ptr = TAO_Notify_Refcountable_Guard_T< TAO_Notify_Consumer >;
   virtual void reconnect_from_consumer (TAO_Notify_Consumer* old_consumer) = 0;
 
   /// Override, Peer::qos_changed
-  virtual void qos_changed (const TAO_Notify_QoSProperties& qos_properties);
+  virtual void qos_changed (TAO_Notify_QoSProperties const& qos_properties);
 
   /// Take the pending queue from the rhs, cancel it's timer and
   /// schedule our timer.  The caller should have locked the proxy lock
@@ -154,15 +154,15 @@ protected:
     TAO_Notify_Method_Request_Event * request);
 
   // Dispatch updates
-  virtual void dispatch_updates_i (const CosNotification::EventTypeSeq& added,
-                                   const CosNotification::EventTypeSeq& removed);
+  virtual void dispatch_updates_i (CosNotification::EventTypeSeq const& added,
+                                   CosNotification::EventTypeSeq const& removed);
 
   /// Get the shared Proxy Lock
   TAO_SYNCH_MUTEX* proxy_lock ();
 
 protected:
-  virtual int handle_timeout (const ACE_Time_Value& current_time,
-                              const void* act = nullptr);
+  virtual int handle_timeout (ACE_Time_Value const& current_time,
+                              void const* act = nullptr);
 
 
   /// Schedule timer
@@ -186,7 +186,7 @@ protected:
   bool have_not_yet_verified_publish_;
 
   /// The Pacing Interval
-  const TAO_Notify_Property_Time & pacing_;
+  TAO_Notify_Property_Time const & pacing_;
 
   /// Max. batch size.
   TAO_Notify_Property_Long max_batch_size_;

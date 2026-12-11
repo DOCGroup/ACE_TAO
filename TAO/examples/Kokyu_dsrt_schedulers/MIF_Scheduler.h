@@ -25,9 +25,9 @@ struct MIF_Scheduler_Traits
   class _Guid_Hash
   {
   public:
-    u_long operator () (const Guid_t& id)
+    u_long operator () (Guid_t const& id)
       {
-        return ACE::hash_pjw ((const char *) id.get_buffer (),
+        return ACE::hash_pjw ((char const *) id.get_buffer (),
                               id.length ());
       }
   };
@@ -41,11 +41,11 @@ public MIF_Scheduling::SchedulingParameterPolicy,
 {
  public:
      MIF_Sched_Param_Policy ();
-     MIF_Sched_Param_Policy (const MIF_Sched_Param_Policy &rhs);
+     MIF_Sched_Param_Policy (MIF_Sched_Param_Policy const &rhs);
 
     MIF_Scheduling::SchedulingParameter value ();
 
-    void value (const MIF_Scheduling::SchedulingParameter & value);
+    void value (MIF_Scheduling::SchedulingParameter const & value);
 
      virtual CORBA::Policy_ptr copy ();
 
@@ -71,30 +71,30 @@ public ::CORBA::LocalObject
 
 
   virtual MIF_Scheduling::SchedulingParameterPolicy_ptr
-    create_scheduling_parameter (const MIF_Scheduling::SchedulingParameter & value);
+    create_scheduling_parameter (MIF_Scheduling::SchedulingParameter const & value);
 
   void shutdown ();
 
-  virtual void begin_new_scheduling_segment (const RTScheduling::Current::IdType & guid,
-                                             const char * name,
+  virtual void begin_new_scheduling_segment (RTScheduling::Current::IdType const & guid,
+                                             char const * name,
                                              CORBA::Policy_ptr sched_param,
                                              CORBA::Policy_ptr implicit_sched_param);
 
-  virtual void begin_nested_scheduling_segment (const RTScheduling::Current::IdType & guid,
-                                                const char * name,
+  virtual void begin_nested_scheduling_segment (RTScheduling::Current::IdType const & guid,
+                                                char const * name,
                                                 CORBA::Policy_ptr sched_param,
                                                 CORBA::Policy_ptr implicit_sched_param);
 
-  virtual void update_scheduling_segment (const RTScheduling::Current::IdType & guid,
-                                          const char * name,
+  virtual void update_scheduling_segment (RTScheduling::Current::IdType const & guid,
+                                          char const * name,
                                           CORBA::Policy_ptr sched_param,
                                           CORBA::Policy_ptr implicit_sched_param);
 
-  virtual void end_scheduling_segment (const RTScheduling::Current::IdType & guid,
-                                       const char * name);
+  virtual void end_scheduling_segment (RTScheduling::Current::IdType const & guid,
+                                       char const * name);
 
-  virtual void end_nested_scheduling_segment (const RTScheduling::Current::IdType & guid,
-                                              const char * name,
+  virtual void end_nested_scheduling_segment (RTScheduling::Current::IdType const & guid,
+                                              char const * name,
                                               CORBA::Policy_ptr outer_sched_param);
 
   virtual void send_request (PortableInterceptor::ClientRequestInfo_ptr ri);
@@ -119,21 +119,21 @@ public ::CORBA::LocalObject
 
   virtual void receive_other (PortableInterceptor::ClientRequestInfo_ptr ri);
 
-  virtual void cancel (const RTScheduling::Current::IdType & guid);
+  virtual void cancel (RTScheduling::Current::IdType const & guid);
 
   virtual CORBA::PolicyList * scheduling_policies ();
 
-  virtual void scheduling_policies (const CORBA::PolicyList & scheduling_policies);
+  virtual void scheduling_policies (CORBA::PolicyList const & scheduling_policies);
 
   virtual CORBA::PolicyList * poa_policies ();
 
   virtual char * scheduling_discipline_name ();
 
-  virtual RTScheduling::ResourceManager_ptr create_resource_manager (const char * name,
+  virtual RTScheduling::ResourceManager_ptr create_resource_manager (char const * name,
                                                                      CORBA::Policy_ptr scheduling_parameter);
 
   virtual void set_scheduling_parameter (PortableServer::Servant & resource,
-                                         const char * name,
+                                         char const * name,
                                          CORBA::Policy_ptr scheduling_parameter);
 
  private:

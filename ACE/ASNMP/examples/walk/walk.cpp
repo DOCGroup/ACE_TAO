@@ -41,7 +41,7 @@ public:
   static void usage();           // operator help message
 
 private:
-  walkapp(const walkapp&);
+  walkapp(walkapp const&);
 
   UdpAddress address_;
   Pdu pdu_;                                // construct a request Pdu
@@ -226,7 +226,7 @@ int walkapp::run()
        " WALK SAMPLE PROGRAM \nOID: " << oid_.to_string() << "\n";
    target_.get_address(address_); // target updates port used
    int rc;
-   const char *name = address_.resolve_hostname(rc);
+   char const *name = address_.resolve_hostname(rc);
 
    cout << "Device: " << address_ << " ";
 

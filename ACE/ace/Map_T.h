@@ -60,7 +60,7 @@ public:
   int operator () (T &t);
 
   /// Returns the current value.
-  const T& current_value () const;
+  T const& current_value () const;
 
 protected:
   /// Current value.
@@ -85,7 +85,7 @@ public:
   virtual ACE_Iterator_Impl<T> *clone () const = 0;
 
   /// Comparison.
-  virtual int compare (const ACE_Iterator_Impl<T> &rhs) const = 0;
+  virtual int compare (ACE_Iterator_Impl<T> const &rhs) const = 0;
 
   /// Dereference.
   virtual T dereference () const = 0;
@@ -115,7 +115,7 @@ public:
   virtual ACE_Reverse_Iterator_Impl<T> *clone () const = 0;
 
   /// Comparison.
-  virtual int compare (const ACE_Reverse_Iterator_Impl<T> &rhs) const = 0;
+  virtual int compare (ACE_Reverse_Iterator_Impl<T> const &rhs) const = 0;
 
   /// Dereference.
   virtual T dereference () const = 0;
@@ -146,17 +146,17 @@ public:
   ACE_Iterator (ACE_Iterator_Impl<T> *impl);
 
   /// Copy constructor.
-  ACE_Iterator (const ACE_Iterator<T> &rhs);
+  ACE_Iterator (ACE_Iterator<T> const &rhs);
 
   /// Destructor.
   ~ACE_Iterator ();
 
   /// Assignment operator.
-  ACE_Iterator<T> &operator= (const ACE_Iterator<T> &rhs);
+  ACE_Iterator<T> &operator= (ACE_Iterator<T> const &rhs);
 
   /// Comparison operators.
-  bool operator== (const ACE_Iterator<T> &rhs) const;
-  bool operator!= (const ACE_Iterator<T> &rhs) const;
+  bool operator== (ACE_Iterator<T> const &rhs) const;
+  bool operator!= (ACE_Iterator<T> const &rhs) const;
 
   /// Dereference operator.
   T operator *() const;
@@ -200,13 +200,13 @@ public:
   ACE_Reverse_Iterator (ACE_Reverse_Iterator_Impl<T> *impl);
 
   /// Copy constructor.
-  ACE_Reverse_Iterator (const ACE_Reverse_Iterator<T> &rhs);
+  ACE_Reverse_Iterator (ACE_Reverse_Iterator<T> const &rhs);
 
   /// Destructor.
   ~ACE_Reverse_Iterator ();
 
   /// Assignment operator.
-  ACE_Reverse_Iterator<T> &operator= (const ACE_Reverse_Iterator<T> &rhs);
+  ACE_Reverse_Iterator<T> &operator= (ACE_Reverse_Iterator<T> const &rhs);
 
   /**
    * @name Comparison Operators
@@ -214,8 +214,8 @@ public:
    * The usual equality operators.
    */
   //@{
-  bool operator== (const ACE_Reverse_Iterator<T> &rhs) const;
-  bool operator!= (const ACE_Reverse_Iterator<T> &rhs) const;
+  bool operator== (ACE_Reverse_Iterator<T> const &rhs) const;
+  bool operator!= (ACE_Reverse_Iterator<T> const &rhs) const;
   //@}
 
   /// Dereference operator.
@@ -255,7 +255,7 @@ public:
   // = Traits.
   using key_type = KEY;
   using mapped_type = VALUE;
-  using value_type = ACE_Reference_Pair<const KEY, VALUE>;
+  using value_type = ACE_Reference_Pair<KEY const, VALUE>;
   using iterator = ACE_Iterator<value_type>;
   using reverse_iterator = ACE_Reverse_Iterator<value_type>;
   using iterator_implementation = ACE_Iterator_Impl<value_type>;
@@ -277,8 +277,8 @@ public:
    * successful addition.  This function fails for maps that do not
    * allow user specified keys. @a key is an "in" parameter.
    */
-  virtual int bind (const KEY &key,
-                    const VALUE &value) = 0;
+  virtual int bind (KEY const &key,
+                    VALUE const &value) = 0;
 
   /**
    * Add @a key / @a value pair to the map.  @a key is an "inout" parameter
@@ -286,7 +286,7 @@ public:
    * information.  To recover original key, call the <recover_key>
    * method.
    */
-  virtual int bind_modify_key (const VALUE &value,
+  virtual int bind_modify_key (VALUE const &value,
                                KEY &key) = 0;
 
   /**
@@ -308,7 +308,7 @@ public:
    * scheme by using user specified keys with keys produced by the key
    * generator.
    */
-  virtual int bind_create_key (const VALUE &value,
+  virtual int bind_create_key (VALUE const &value,
                                KEY &key) = 0;
 
   /**
@@ -320,11 +320,11 @@ public:
    * using user specified keys with keys produced by the key
    * generator.
    */
-  virtual int bind_create_key (const VALUE &value) = 0;
+  virtual int bind_create_key (VALUE const &value) = 0;
 
   /// Recovers the original key potentially modified by the map during
   /// <bind_modify_key>.
-  virtual int recover_key (const KEY &modified_key,
+  virtual int recover_key (KEY const &modified_key,
                            KEY &original_key) = 0;
 
   /**
@@ -333,8 +333,8 @@ public:
    * However, for maps that allow user specified keys, if the key is
    * not in the map, a new @a key / @a value association is created.
    */
-  virtual int rebind (const KEY &key,
-                      const VALUE &value) = 0;
+  virtual int rebind (KEY const &key,
+                      VALUE const &value) = 0;
 
   /**
    * Reassociate @a key with @a value, storing the old value into the
@@ -343,8 +343,8 @@ public:
    * However, for maps that allow user specified keys, if the key is
    * not in the map, a new @a key / @a value association is created.
    */
-  virtual int rebind (const KEY &key,
-                      const VALUE &value,
+  virtual int rebind (KEY const &key,
+                      VALUE const &value,
                       VALUE &old_value) = 0;
 
   /**
@@ -355,8 +355,8 @@ public:
    * specified keys, if the key is not in the map, a new @a key / @a value
    * association is created.
    */
-  virtual int rebind (const KEY &key,
-                      const VALUE &value,
+  virtual int rebind (KEY const &key,
+                      VALUE const &value,
                       KEY &old_key,
                       VALUE &old_value) = 0;
 
@@ -368,22 +368,22 @@ public:
    * attempt is made to bind an existing entry.  This function fails
    * for maps that do not allow user specified keys.
    */
-  virtual int trybind (const KEY &key,
+  virtual int trybind (KEY const &key,
                        VALUE &value) = 0;
 
   /// Locate @a value associated with @a key.
-  virtual int find (const KEY &key,
+  virtual int find (KEY const &key,
                     VALUE &value) = 0;
 
   /// Is @a key in the map?
-  virtual int find (const KEY &key) = 0;
+  virtual int find (KEY const &key) = 0;
 
   /// Remove @a key from the map.
-  virtual int unbind (const KEY &key) = 0;
+  virtual int unbind (KEY const &key) = 0;
 
   /// Remove @a key from the map, and return the @a value associated with
   /// @a key.
-  virtual int unbind (const KEY &key,
+  virtual int unbind (KEY const &key,
                       VALUE &value) = 0;
 
   /// Return the current size of the map.
@@ -410,12 +410,12 @@ protected:
   ACE_Map () = default;
 
   /// Return forward iterator.
-  virtual ACE_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *begin_impl () = 0;
-  virtual ACE_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *end_impl () = 0;
+  virtual ACE_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *begin_impl () = 0;
+  virtual ACE_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *end_impl () = 0;
 
   /// Return reverse iterator.
-  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *rbegin_impl () = 0;
-  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *rend_impl () = 0;
+  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rbegin_impl () = 0;
+  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rend_impl () = 0;
 
 private:
   // = Disallow these operations.
@@ -438,7 +438,7 @@ public:
   using implementation = IMPLEMENTATION;
 
   /// Constructor.
-  ACE_Map_Impl_Iterator_Adapter (const IMPLEMENTATION &impl);
+  ACE_Map_Impl_Iterator_Adapter (IMPLEMENTATION const &impl);
 
   /// Destructor.
   virtual ~ACE_Map_Impl_Iterator_Adapter () = default;
@@ -447,7 +447,7 @@ public:
   virtual ACE_Iterator_Impl<T> *clone () const;
 
   /// Comparison.
-  virtual int compare (const ACE_Iterator_Impl<T> &rhs) const;
+  virtual int compare (ACE_Iterator_Impl<T> const &rhs) const;
 
   /// Dereference.
   virtual T dereference () const;
@@ -481,7 +481,7 @@ public:
   using implementation = IMPLEMENTATION;
 
   /// Constructor.
-  ACE_Map_Impl_Reverse_Iterator_Adapter (const IMPLEMENTATION &impl);
+  ACE_Map_Impl_Reverse_Iterator_Adapter (IMPLEMENTATION const &impl);
 
   /// Destructor.
   virtual ~ACE_Map_Impl_Reverse_Iterator_Adapter ();
@@ -490,7 +490,7 @@ public:
   virtual ACE_Reverse_Iterator_Impl<T> *clone () const;
 
   /// Comparison.
-  virtual int compare (const ACE_Reverse_Iterator_Impl<T> &rhs) const;
+  virtual int compare (ACE_Reverse_Iterator_Impl<T> const &rhs) const;
 
   /// Dereference.
   virtual T dereference () const;
@@ -550,8 +550,8 @@ public:
    * successful addition.  This function fails for maps that do not
    * allow user specified keys. @a key is an "in" parameter.
    */
-  virtual int bind (const KEY &key,
-                    const VALUE &value);
+  virtual int bind (KEY const &key,
+                    VALUE const &value);
 
   /**
    * Add @a key / @a value pair to the map.  @a key is an "inout" parameter
@@ -559,7 +559,7 @@ public:
    * information.  To recover original key, call the <recover_key>
    * method.
    */
-  virtual int bind_modify_key (const VALUE &value,
+  virtual int bind_modify_key (VALUE const &value,
                                KEY &key);
 
   /**
@@ -581,7 +581,7 @@ public:
    * scheme by using user specified keys with keys produced by the key
    * generator.
    */
-  virtual int bind_create_key (const VALUE &value,
+  virtual int bind_create_key (VALUE const &value,
                                KEY &key);
 
   /**
@@ -593,11 +593,11 @@ public:
    * using user specified keys with keys produced by the key
    * generator.
    */
-  virtual int bind_create_key (const VALUE &value);
+  virtual int bind_create_key (VALUE const &value);
 
   /// Recovers the original key potentially modified by the map during
   /// <bind_modify_key>.
-  virtual int recover_key (const KEY &modified_key,
+  virtual int recover_key (KEY const &modified_key,
                            KEY &original_key);
 
   /**
@@ -606,8 +606,8 @@ public:
    * However, for maps that allow user specified keys, if the key is
    * not in the map, a new @a key / @a value association is created.
    */
-  virtual int rebind (const KEY &key,
-                      const VALUE &value);
+  virtual int rebind (KEY const &key,
+                      VALUE const &value);
 
   /**
    * Reassociate @a key with @a value, storing the old value into the
@@ -616,8 +616,8 @@ public:
    * However, for maps that allow user specified keys, if the key is
    * not in the map, a new @a key / @a value association is created.
    */
-  virtual int rebind (const KEY &key,
-                      const VALUE &value,
+  virtual int rebind (KEY const &key,
+                      VALUE const &value,
                       VALUE &old_value);
 
   /**
@@ -628,8 +628,8 @@ public:
    * specified keys, if the key is not in the map, a new @a key / @a value
    * association is created.
    */
-  virtual int rebind (const KEY &key,
-                      const VALUE &value,
+  virtual int rebind (KEY const &key,
+                      VALUE const &value,
                       KEY &old_key,
                       VALUE &old_value);
 
@@ -641,22 +641,22 @@ public:
    * attempt is made to bind an existing entry.  This function fails
    * for maps that do not allow user specified keys.
    */
-  virtual int trybind (const KEY &key,
+  virtual int trybind (KEY const &key,
                        VALUE &value);
 
   /// Locate @a value associated with @a key.
-  virtual int find (const KEY &key,
+  virtual int find (KEY const &key,
                     VALUE &value);
 
   /// Is @a key in the map?
-  virtual int find (const KEY &key);
+  virtual int find (KEY const &key);
 
   /// Remove @a key from the map.
-  virtual int unbind (const KEY &key);
+  virtual int unbind (KEY const &key);
 
   /// Remove @a key from the map, and return the @a value associated with
   /// @a key.
-  virtual int unbind (const KEY &key,
+  virtual int unbind (KEY const &key,
                       VALUE &value);
 
   /// Return the current size of the map.
@@ -678,12 +678,12 @@ protected:
   // = STL styled iterator factory functions.
 
   /// Return forward iterator.
-  virtual ACE_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *begin_impl ();
-  virtual ACE_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *end_impl ();
+  virtual ACE_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *begin_impl ();
+  virtual ACE_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *end_impl ();
 
   /// Return reverse iterator.
-  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *rbegin_impl ();
-  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *rend_impl ();
+  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rbegin_impl ();
+  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rend_impl ();
 
 private:
   // = Disallow these operations.
@@ -706,7 +706,7 @@ public:
   using implementation = typename ACE_Active_Map_Manager<VALUE>::iterator;
 
   /// Constructor.
-  ACE_Active_Map_Manager_Iterator_Adapter (const ACE_Map_Iterator<ACE_Active_Map_Manager_Key, VALUE, ACE_Null_Mutex> &impl);
+  ACE_Active_Map_Manager_Iterator_Adapter (ACE_Map_Iterator<ACE_Active_Map_Manager_Key, VALUE, ACE_Null_Mutex> const &impl);
 
   /// Destructor.
   virtual ~ACE_Active_Map_Manager_Iterator_Adapter () = default;
@@ -715,7 +715,7 @@ public:
   virtual ACE_Iterator_Impl<T> *clone () const;
 
   /// Comparison.
-  virtual int compare (const ACE_Iterator_Impl<T> &rhs) const;
+  virtual int compare (ACE_Iterator_Impl<T> const &rhs) const;
 
   /// Dereference.
   virtual T dereference () const;
@@ -749,7 +749,7 @@ public:
   using implementation = typename ACE_Active_Map_Manager<VALUE>::reverse_iterator;
 
   /// Constructor.
-  ACE_Active_Map_Manager_Reverse_Iterator_Adapter (const ACE_Map_Reverse_Iterator<ACE_Active_Map_Manager_Key, VALUE, ACE_Null_Mutex> &impl);
+  ACE_Active_Map_Manager_Reverse_Iterator_Adapter (ACE_Map_Reverse_Iterator<ACE_Active_Map_Manager_Key, VALUE, ACE_Null_Mutex> const &impl);
 
   /// Destructor.
   virtual ~ACE_Active_Map_Manager_Reverse_Iterator_Adapter ();
@@ -758,7 +758,7 @@ public:
   virtual ACE_Reverse_Iterator_Impl<T> *clone () const;
 
   /// Comparison.
-  virtual int compare (const ACE_Reverse_Iterator_Impl<T> &rhs) const;
+  virtual int compare (ACE_Reverse_Iterator_Impl<T> const &rhs) const;
 
   /// Dereference.
   virtual T dereference () const;
@@ -790,8 +790,8 @@ class ACE_Active_Map_Manager_Adapter : public ACE_Map<KEY, VALUE>
 public:
   // = Traits.
   using expanded_value = std::pair<KEY, VALUE>;
-  using iterator_impl = ACE_Active_Map_Manager_Iterator_Adapter<ACE_Reference_Pair<const KEY, VALUE>, expanded_value>;
-  using reverse_iterator_impl = ACE_Active_Map_Manager_Reverse_Iterator_Adapter<ACE_Reference_Pair<const KEY, VALUE>, expanded_value>;
+  using iterator_impl = ACE_Active_Map_Manager_Iterator_Adapter<ACE_Reference_Pair<KEY const, VALUE>, expanded_value>;
+  using reverse_iterator_impl = ACE_Active_Map_Manager_Reverse_Iterator_Adapter<ACE_Reference_Pair<KEY const, VALUE>, expanded_value>;
   using implementation = ACE_Active_Map_Manager<expanded_value>;
 
   /// Initialize with the ACE_DEFAULT_MAP_SIZE.
@@ -818,8 +818,8 @@ public:
    * successful addition.  This function fails for maps that do not
    * allow user specified keys. @a key is an "in" parameter.
    */
-  virtual int bind (const KEY &key,
-                    const VALUE &value);
+  virtual int bind (KEY const &key,
+                    VALUE const &value);
 
   /**
    * Add @a key / @a value pair to the map.  @a key is an "inout" parameter
@@ -827,7 +827,7 @@ public:
    * information.  To recover original key, call the recover_key()
    * method.
    */
-  virtual int bind_modify_key (const VALUE &value, KEY &key);
+  virtual int bind_modify_key (VALUE const &value, KEY &key);
 
   /**
    * Produce a key and return it through @a key which is an "out"
@@ -848,7 +848,7 @@ public:
    * scheme by using user specified keys with keys produced by the key
    * generator.
    */
-  virtual int bind_create_key (const VALUE &value,
+  virtual int bind_create_key (VALUE const &value,
                                KEY &key);
 
   /**
@@ -860,11 +860,11 @@ public:
    * using user specified keys with keys produced by the key
    * generator.
    */
-  virtual int bind_create_key (const VALUE &value);
+  virtual int bind_create_key (VALUE const &value);
 
   /// Recovers the original key potentially modified by the map during
   /// bind_modify_key().
-  virtual int recover_key (const KEY &modified_key,
+  virtual int recover_key (KEY const &modified_key,
                            KEY &original_key);
 
   /**
@@ -873,8 +873,8 @@ public:
    * However, for maps that allow user specified keys, if the key is
    * not in the map, a new @a key / @a value association is created.
    */
-  virtual int rebind (const KEY &key,
-                      const VALUE &value);
+  virtual int rebind (KEY const &key,
+                      VALUE const &value);
 
   /**
    * Reassociate @a key with @a value, storing the old value into the
@@ -883,8 +883,8 @@ public:
    * However, for maps that allow user specified keys, if the key is
    * not in the map, a new @a key / @a value association is created.
    */
-  virtual int rebind (const KEY &key,
-                      const VALUE &value,
+  virtual int rebind (KEY const &key,
+                      VALUE const &value,
                       VALUE &old_value);
 
   /**
@@ -895,8 +895,8 @@ public:
    * specified keys, if the key is not in the map, a new @a key / @a value
    * association is created.
    */
-  virtual int rebind (const KEY &key,
-                      const VALUE &value,
+  virtual int rebind (KEY const &key,
+                      VALUE const &value,
                       KEY &old_key,
                       VALUE &old_value);
 
@@ -908,22 +908,22 @@ public:
    * attempt is made to bind an existing entry.  This function fails
    * for maps that do not allow user specified keys.
    */
-  virtual int trybind (const KEY &key,
+  virtual int trybind (KEY const &key,
                        VALUE &value);
 
   /// Locate @a value associated with @a key.
-  virtual int find (const KEY &key,
+  virtual int find (KEY const &key,
                     VALUE &value);
 
   /// Is @a key in the map?
-  virtual int find (const KEY &key);
+  virtual int find (KEY const &key);
 
   /// Remove @a key from the map.
-  virtual int unbind (const KEY &key);
+  virtual int unbind (KEY const &key);
 
   /// Remove @a key from the map, and return the @a value associated with
   /// @a key.
-  virtual int unbind (const KEY &key,
+  virtual int unbind (KEY const &key,
                       VALUE &value);
 
   /// Return the current size of the map.
@@ -943,11 +943,11 @@ public:
 
 protected:
   /// Find helper.
-  virtual int find (const KEY &key,
+  virtual int find (KEY const &key,
                     expanded_value *&internal_value);
 
   /// Unbind helper.
-  virtual int unbind (const KEY &key,
+  virtual int unbind (KEY const &key,
                       expanded_value *&internal_value);
 
   /// All implementation details are forwarded to this class.
@@ -959,12 +959,12 @@ protected:
   // = STL styled iterator factory functions.
 
   /// Return forward iterator.
-  virtual ACE_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *begin_impl ();
-  virtual ACE_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *end_impl ();
+  virtual ACE_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *begin_impl ();
+  virtual ACE_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *end_impl ();
 
   /// Return reverse iterator.
-  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *rbegin_impl ();
-  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *rend_impl ();
+  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rbegin_impl ();
+  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rend_impl ();
 
 private:
   // = Disallow these operations.
@@ -987,7 +987,7 @@ public:
   using implementation = typename ACE_Hash_Map_Manager_Ex<KEY, VALUE, HASH_KEY, COMPARE_KEYS, ACE_Null_Mutex>::iterator;
 
   /// Constructor.
-  ACE_Hash_Map_Manager_Ex_Iterator_Adapter (const ACE_Hash_Map_Iterator_Ex<KEY, VALUE, HASH_KEY, COMPARE_KEYS, ACE_Null_Mutex> &impl);
+  ACE_Hash_Map_Manager_Ex_Iterator_Adapter (ACE_Hash_Map_Iterator_Ex<KEY, VALUE, HASH_KEY, COMPARE_KEYS, ACE_Null_Mutex> const &impl);
 
   /// Destructor.
   virtual ~ACE_Hash_Map_Manager_Ex_Iterator_Adapter ();
@@ -996,7 +996,7 @@ public:
   virtual ACE_Iterator_Impl<T> *clone () const;
 
   /// Comparison.
-  virtual int compare (const ACE_Iterator_Impl<T> &rhs) const;
+  virtual int compare (ACE_Iterator_Impl<T> const &rhs) const;
 
   /// Dereference.
   virtual T dereference () const;
@@ -1030,7 +1030,7 @@ public:
   using implementation = typename ACE_Hash_Map_Manager_Ex<KEY, VALUE, HASH_KEY, COMPARE_KEYS, ACE_Null_Mutex>::reverse_iterator;
 
   /// Constructor.
-  ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter (const ACE_Hash_Map_Reverse_Iterator_Ex<KEY, VALUE, HASH_KEY, COMPARE_KEYS, ACE_Null_Mutex> &impl);
+  ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter (ACE_Hash_Map_Reverse_Iterator_Ex<KEY, VALUE, HASH_KEY, COMPARE_KEYS, ACE_Null_Mutex> const &impl);
 
   /// Destructor.
   virtual ~ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter ();
@@ -1039,7 +1039,7 @@ public:
   virtual ACE_Reverse_Iterator_Impl<T> *clone () const;
 
   /// Comparison.
-  virtual int compare (const ACE_Reverse_Iterator_Impl<T> &rhs) const;
+  virtual int compare (ACE_Reverse_Iterator_Impl<T> const &rhs) const;
 
   /// Dereference.
   virtual T dereference () const;
@@ -1070,8 +1070,8 @@ class ACE_Hash_Map_Manager_Ex_Adapter : public ACE_Map<KEY, VALUE>
 {
 public:
   // = Traits.
-  using iterator_impl = ACE_Hash_Map_Manager_Ex_Iterator_Adapter<ACE_Reference_Pair<const KEY, VALUE>, KEY, VALUE, HASH_KEY, COMPARE_KEYS>;
-  using reverse_iterator_impl = ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter<ACE_Reference_Pair<const KEY, VALUE>, KEY, VALUE, HASH_KEY, COMPARE_KEYS>;
+  using iterator_impl = ACE_Hash_Map_Manager_Ex_Iterator_Adapter<ACE_Reference_Pair<KEY const, VALUE>, KEY, VALUE, HASH_KEY, COMPARE_KEYS>;
+  using reverse_iterator_impl = ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter<ACE_Reference_Pair<KEY const, VALUE>, KEY, VALUE, HASH_KEY, COMPARE_KEYS>;
   using implementation = ACE_Hash_Map_Manager_Ex<KEY, VALUE, HASH_KEY, COMPARE_KEYS, ACE_Null_Mutex>;
 
   /// Initialize with the ACE_DEFAULT_MAP_SIZE.
@@ -1098,8 +1098,8 @@ public:
    * successful addition.  This function fails for maps that do not
    * allow user specified keys. @a key is an "in" parameter.
    */
-  virtual int bind (const KEY &key,
-                    const VALUE &value);
+  virtual int bind (KEY const &key,
+                    VALUE const &value);
 
   /**
    * Add @a key / @a value pair to the map.  @a key is an "inout" parameter
@@ -1107,7 +1107,7 @@ public:
    * information.  To recover original key, call the <recover_key>
    * method.
    */
-  virtual int bind_modify_key (const VALUE &value,
+  virtual int bind_modify_key (VALUE const &value,
                                KEY &key);
 
   /**
@@ -1129,7 +1129,7 @@ public:
    * scheme by using user specified keys with keys produced by the key
    * generator.
    */
-  virtual int bind_create_key (const VALUE &value,
+  virtual int bind_create_key (VALUE const &value,
                                KEY &key);
 
   /**
@@ -1141,11 +1141,11 @@ public:
    * using user specified keys with keys produced by the key
    * generator.
    */
-  virtual int bind_create_key (const VALUE &value);
+  virtual int bind_create_key (VALUE const &value);
 
   /// Recovers the original key potentially modified by the map during
   /// bind_modify_key().
-  virtual int recover_key (const KEY &modified_key,
+  virtual int recover_key (KEY const &modified_key,
                            KEY &original_key);
 
   /**
@@ -1154,8 +1154,8 @@ public:
    * However, for maps that allow user specified keys, if the key is
    * not in the map, a new @a key / @a value association is created.
    */
-  virtual int rebind (const KEY &key,
-                      const VALUE &value);
+  virtual int rebind (KEY const &key,
+                      VALUE const &value);
 
   /**
    * Reassociate @a key with @a value, storing the old value into the
@@ -1164,8 +1164,8 @@ public:
    * However, for maps that allow user specified keys, if the key is
    * not in the map, a new @a key / @a value association is created.
    */
-  virtual int rebind (const KEY &key,
-                      const VALUE &value,
+  virtual int rebind (KEY const &key,
+                      VALUE const &value,
                       VALUE &old_value);
 
   /**
@@ -1176,8 +1176,8 @@ public:
    * specified keys, if the key is not in the map, a new @a key / @a value
    * association is created.
    */
-  virtual int rebind (const KEY &key,
-                      const VALUE &value,
+  virtual int rebind (KEY const &key,
+                      VALUE const &value,
                       KEY &old_key,
                       VALUE &old_value);
 
@@ -1189,22 +1189,22 @@ public:
    * attempt is made to bind an existing entry.  This function fails
    * for maps that do not allow user specified keys.
    */
-  virtual int trybind (const KEY &key,
+  virtual int trybind (KEY const &key,
                        VALUE &value);
 
   /// Locate @a value associated with @a key.
-  virtual int find (const KEY &key,
+  virtual int find (KEY const &key,
                     VALUE &value);
 
   /// Is @a key in the map?
-  virtual int find (const KEY &key);
+  virtual int find (KEY const &key);
 
   /// Remove @a key from the map.
-  virtual int unbind (const KEY &key);
+  virtual int unbind (KEY const &key);
 
   /// Remove @a key from the map, and return the @a value associated with
   /// @a key.
-  virtual int unbind (const KEY &key,
+  virtual int unbind (KEY const &key,
                       VALUE &value);
 
   /// Return the current size of the map.
@@ -1232,12 +1232,12 @@ protected:
   // = STL styled iterator factory functions.
 
   /// Return forward iterator.
-  virtual ACE_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *begin_impl ();
-  virtual ACE_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *end_impl ();
+  virtual ACE_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *begin_impl ();
+  virtual ACE_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *end_impl ();
 
   /// Return reverse iterator.
-  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *rbegin_impl ();
-  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *rend_impl ();
+  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rbegin_impl ();
+  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rend_impl ();
 
 private:
   // = Disallow these operations.
@@ -1260,7 +1260,7 @@ public:
   using implementation = typename ACE_Map_Manager<KEY, VALUE, ACE_Null_Mutex>::iterator;
 
   /// Constructor.
-  ACE_Map_Manager_Iterator_Adapter (const ACE_Map_Iterator<KEY, VALUE, ACE_Null_Mutex> &impl);
+  ACE_Map_Manager_Iterator_Adapter (ACE_Map_Iterator<KEY, VALUE, ACE_Null_Mutex> const &impl);
 
   /// Destructor.
   virtual ~ACE_Map_Manager_Iterator_Adapter ();
@@ -1269,7 +1269,7 @@ public:
   virtual ACE_Iterator_Impl<T> *clone () const;
 
   /// Comparison.
-  virtual int compare (const ACE_Iterator_Impl<T> &rhs) const;
+  virtual int compare (ACE_Iterator_Impl<T> const &rhs) const;
 
   /// Dereference.
   virtual T dereference () const;
@@ -1303,7 +1303,7 @@ public:
   using implementation = typename ACE_Map_Manager<KEY, VALUE, ACE_Null_Mutex>::reverse_iterator;
 
   /// Constructor.
-  ACE_Map_Manager_Reverse_Iterator_Adapter (const ACE_Map_Reverse_Iterator<KEY, VALUE, ACE_Null_Mutex> &impl);
+  ACE_Map_Manager_Reverse_Iterator_Adapter (ACE_Map_Reverse_Iterator<KEY, VALUE, ACE_Null_Mutex> const &impl);
 
   /// Destructor.
   virtual ~ACE_Map_Manager_Reverse_Iterator_Adapter ();
@@ -1312,7 +1312,7 @@ public:
   virtual ACE_Reverse_Iterator_Impl<T> *clone () const;
 
   /// Comparison.
-  virtual int compare (const ACE_Reverse_Iterator_Impl<T> &rhs) const;
+  virtual int compare (ACE_Reverse_Iterator_Impl<T> const &rhs) const;
 
   /// Dereference.
   virtual T dereference () const;
@@ -1343,8 +1343,8 @@ class ACE_Map_Manager_Adapter : public ACE_Map<KEY, VALUE>
 {
 public:
   // = Traits.
-  using iterator_impl = ACE_Map_Manager_Iterator_Adapter<ACE_Reference_Pair<const KEY, VALUE>, KEY, VALUE>;
-  using reverse_iterator_impl = ACE_Map_Manager_Reverse_Iterator_Adapter<ACE_Reference_Pair<const KEY, VALUE>, KEY, VALUE>;
+  using iterator_impl = ACE_Map_Manager_Iterator_Adapter<ACE_Reference_Pair<KEY const, VALUE>, KEY, VALUE>;
+  using reverse_iterator_impl = ACE_Map_Manager_Reverse_Iterator_Adapter<ACE_Reference_Pair<KEY const, VALUE>, KEY, VALUE>;
   using implementation = ACE_Map_Manager<KEY, VALUE, ACE_Null_Mutex>;
 
   /// Initialize with the ACE_DEFAULT_MAP_SIZE.
@@ -1371,8 +1371,8 @@ public:
    * successful addition.  This function fails for maps that do not
    * allow user specified keys. @a key is an "in" parameter.
    */
-  virtual int bind (const KEY &key,
-                    const VALUE &value);
+  virtual int bind (KEY const &key,
+                    VALUE const &value);
 
   /**
    * Add @a key / @a value pair to the map.  @a key is an "inout" parameter
@@ -1380,7 +1380,7 @@ public:
    * information.  To recover original key, call the <recover_key>
    * method.
    */
-  virtual int bind_modify_key (const VALUE &value,
+  virtual int bind_modify_key (VALUE const &value,
                                KEY &key);
 
   /**
@@ -1402,7 +1402,7 @@ public:
    * scheme by using user specified keys with keys produced by the key
    * generator.
    */
-  virtual int bind_create_key (const VALUE &value,
+  virtual int bind_create_key (VALUE const &value,
                                KEY &key);
 
   /**
@@ -1414,11 +1414,11 @@ public:
    * using user specified keys with keys produced by the key
    * generator.
    */
-  virtual int bind_create_key (const VALUE &value);
+  virtual int bind_create_key (VALUE const &value);
 
   /// Recovers the original key potentially modified by the map during
   /// <bind_modify_key>.
-  virtual int recover_key (const KEY &modified_key,
+  virtual int recover_key (KEY const &modified_key,
                            KEY &original_key);
 
   /**
@@ -1427,8 +1427,8 @@ public:
    * However, for maps that allow user specified keys, if the key is
    * not in the map, a new @a key / @a value association is created.
    */
-  virtual int rebind (const KEY &key,
-                      const VALUE &value);
+  virtual int rebind (KEY const &key,
+                      VALUE const &value);
 
   /**
    * Reassociate @a key with @a value, storing the old value into the
@@ -1437,8 +1437,8 @@ public:
    * However, for maps that allow user specified keys, if the key is
    * not in the map, a new @a key / @a value association is created.
    */
-  virtual int rebind (const KEY &key,
-                      const VALUE &value,
+  virtual int rebind (KEY const &key,
+                      VALUE const &value,
                       VALUE &old_value);
 
   /**
@@ -1449,8 +1449,8 @@ public:
    * specified keys, if the key is not in the map, a new @a key / @a value
    * association is created.
    */
-  virtual int rebind (const KEY &key,
-                      const VALUE &value,
+  virtual int rebind (KEY const &key,
+                      VALUE const &value,
                       KEY &old_key,
                       VALUE &old_value);
 
@@ -1462,22 +1462,22 @@ public:
    * attempt is made to bind an existing entry.  This function fails
    * for maps that do not allow user specified keys.
    */
-  virtual int trybind (const KEY &key,
+  virtual int trybind (KEY const &key,
                        VALUE &value);
 
   /// Locate @a value associated with @a key.
-  virtual int find (const KEY &key,
+  virtual int find (KEY const &key,
                     VALUE &value);
 
   /// Is @a key in the map?
-  virtual int find (const KEY &key);
+  virtual int find (KEY const &key);
 
   /// Remove @a key from the map.
-  virtual int unbind (const KEY &key);
+  virtual int unbind (KEY const &key);
 
   /// Remove @a key from the map, and return the @a value associated with
   /// @a key.
-  virtual int unbind (const KEY &key,
+  virtual int unbind (KEY const &key,
                       VALUE &value);
 
   /// Return the current size of the map.
@@ -1505,12 +1505,12 @@ protected:
   // = STL styled iterator factory functions.
 
   /// Return forward iterator.
-  virtual ACE_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *begin_impl ();
-  virtual ACE_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *end_impl ();
+  virtual ACE_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *begin_impl ();
+  virtual ACE_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *end_impl ();
 
   /// Return reverse iterator.
-  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *rbegin_impl ();
-  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *rend_impl ();
+  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rbegin_impl ();
+  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rend_impl ();
 
 private:
   // = Disallow these operations.

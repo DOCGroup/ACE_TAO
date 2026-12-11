@@ -950,7 +950,7 @@ Catior_i::cat_tag_ssl_sec_trans (TAO_InputCDR& cdr) {
 }
 
 CORBA::Boolean
-Catior_i::cat_octet_seq (const char *object_name,
+Catior_i::cat_octet_seq (char const *object_name,
                          TAO_InputCDR& stream)
 {
   CORBA::ULong length = 0;
@@ -1240,7 +1240,7 @@ Catior_i::cat_tagged_components (TAO_InputCDR& stream)
 
 CORBA::Boolean
 Catior_i::cat_profile_helper (TAO_InputCDR& stream,
-                              const char *protocol)
+                              char const *protocol)
 {
   // OK, we've got an IIOP profile.  It's going to be
   // encapsulated ProfileData.  Create a new decoding stream and
@@ -1606,7 +1606,7 @@ Catior_i::cat_sciop_profile (TAO_InputCDR& stream)
 
 CORBA::Boolean
 Catior_i::cat_nsk_profile_helper (TAO_InputCDR& stream,
-                                  const char *protocol)
+                                  char const *protocol)
 {
   // OK, we've got an NSK profile.  It's going to be
   // encapsulated ProfileData.  Create a new decoding stream and

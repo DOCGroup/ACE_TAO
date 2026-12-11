@@ -39,7 +39,7 @@ int DllOrb::init (int argc, ACE_TCHAR *argv[])
   try
   {
     ACE_Arg_Shifter as (argc, argv);
-    const ACE_TCHAR *currentArg = 0;
+    ACE_TCHAR const *currentArg = 0;
     while (as.is_anything_left ())
       {
         if (0 != (currentArg = as.get_the_parameter (ACE_TEXT ("-t"))))
@@ -200,8 +200,8 @@ int DllOrb::svc ()
     }
   catch(CORBA::BAD_INV_ORDER const & rc_ex)
     {
-      const CORBA::ULong VMCID = rc_ex.minor() & 0xFFFFF000U;
-      const CORBA::ULong minorCode = rc_ex.minor() & 0xFFFU;
+      CORBA::ULong const VMCID = rc_ex.minor() & 0xFFFFF000U;
+      CORBA::ULong const minorCode = rc_ex.minor() & 0xFFFU;
       if (VMCID != CORBA::OMGVMCID || minorCode != 4)
         ACE_ERROR_RETURN ((LM_ERROR,
                            ACE_TEXT ("(%P|%t) svc exits (-1)\n")),

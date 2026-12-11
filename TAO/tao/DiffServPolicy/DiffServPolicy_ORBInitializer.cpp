@@ -80,7 +80,7 @@ TAO_DiffServPolicy_ORBInitializer::register_policy_factories (
         {
           info->register_policy_factory (*i, this->policy_factory_.in ());
         }
-      catch (const ::CORBA::BAD_INV_ORDER& ex)
+      catch (::CORBA::BAD_INV_ORDER const& ex)
         {
           if (ex.minor () == (CORBA::OMGVMCID | 16))
             {

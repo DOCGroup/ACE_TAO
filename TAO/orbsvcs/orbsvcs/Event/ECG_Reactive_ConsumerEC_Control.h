@@ -44,7 +44,7 @@ public:
   TAO_ECG_Reactive_ConsumerEC_Control_Adapter (TAO_ECG_Reactive_ConsumerEC_Control *adaptee);
 
   // = Documented in ACE_Event_Handler.
-  virtual int handle_timeout (const ACE_Time_Value &tv,
+  virtual int handle_timeout (ACE_Time_Value const &tv,
                               void const *arg = nullptr);
 
 private:
@@ -66,8 +66,8 @@ class TAO_RTEvent_Serv_Export TAO_ECG_Reactive_ConsumerEC_Control
 public:
   /// Constructor.  It does not assume ownership of the @a event_channel
   /// parameter.
-  TAO_ECG_Reactive_ConsumerEC_Control (const ACE_Time_Value &rate,
-                                       const ACE_Time_Value &timeout,
+  TAO_ECG_Reactive_ConsumerEC_Control (ACE_Time_Value const &rate,
+                                       ACE_Time_Value const &timeout,
                                        TAO_EC_Gateway_IIOP* gateway,
                                        CORBA::ORB_ptr orb);
 
@@ -75,8 +75,8 @@ public:
   virtual ~TAO_ECG_Reactive_ConsumerEC_Control () override;
 
   /// Receive the timeout from the adapter
-  void handle_timeout (const ACE_Time_Value &tv,
-                       const void* arg);
+  void handle_timeout (ACE_Time_Value const &tv,
+                       void const* arg);
 
   // = Documented in TAO_EC_ConsumerControl
   virtual int activate () override;

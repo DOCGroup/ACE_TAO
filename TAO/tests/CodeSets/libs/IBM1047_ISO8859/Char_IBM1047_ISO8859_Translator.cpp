@@ -90,13 +90,13 @@ IBM1047_ISO8859::write_char (ACE_OutputCDR& out,
                              ACE_CDR::Char x)
 {
   return this->write_1 (out,
-                        reinterpret_cast<const ACE_CDR::Octet*> (&from_IBM1047[(int) x]));
+                        reinterpret_cast<ACE_CDR::Octet const*> (&from_IBM1047[(int) x]));
 }
 
 ACE_CDR::Boolean
 IBM1047_ISO8859::write_string (ACE_OutputCDR& out,
                                ACE_CDR::ULong len,
-                               const ACE_CDR::Char* x)
+                               ACE_CDR::Char const* x)
 {
   if (out.write_ulong (len + 1))
     {
@@ -108,7 +108,7 @@ IBM1047_ISO8859::write_string (ACE_OutputCDR& out,
 
 ACE_CDR::Boolean
 IBM1047_ISO8859::write_char_array (ACE_OutputCDR& out,
-                                   const ACE_CDR::Char* x,
+                                   ACE_CDR::Char const* x,
                                    ACE_CDR::ULong len)
 {
   char *buf;

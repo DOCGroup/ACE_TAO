@@ -33,25 +33,25 @@ public:
   void test_basic_arg (::CORBA::Long basic);
 
   virtual
-  void test_unbounded_string_arg (const char * message);
+  void test_unbounded_string_arg (char const * message);
 
   virtual
-  void test_bounded_string_arg (const char * message);
+  void test_bounded_string_arg (char const * message);
 
   virtual
-  void test_fixed_array_arg (const ::Test::Fixed_Array message);
+  void test_fixed_array_arg (::Test::Fixed_Array const message);
 
   virtual
-  void test_var_array_arg (const ::Test::Var_Array messages);
+  void test_var_array_arg (::Test::Var_Array const messages);
 
   virtual
-  void test_bounded_var_size_arg (const ::Test::Bounded_Var_Size_Arg & message);
+  void test_bounded_var_size_arg (::Test::Bounded_Var_Size_Arg const & message);
 
   virtual
-  void test_unbounded_var_size_arg (const ::Test::Unbounded_Var_Size_Arg & message);
+  void test_unbounded_var_size_arg (::Test::Unbounded_Var_Size_Arg const & message);
 
   virtual
-  void test_fixed_size_arg (const ::Test::TimeOfDay & t);
+  void test_fixed_size_arg (::Test::TimeOfDay const & t);
 
   virtual
   void test_special_basic_arg (::CORBA::Char value);
@@ -70,22 +70,22 @@ public:
 
   virtual
   void test_args_2 (
-      const char * arg1,
-      const ::Test::Fixed_Array arg2,
-      const ::Test::TimeOfDay & arg3);
+      char const * arg1,
+      ::Test::Fixed_Array const arg2,
+      ::Test::TimeOfDay const & arg3);
 
   virtual
   void test_args_3 (
-      const char * arg1,
-      const ::Test::Bounded_Var_Size_Arg & arg2,
-      const ::Test::Unbounded_Var_Size_Arg & arg3,
-      const ::Test::Var_Array arg4);
+      char const * arg1,
+      ::Test::Bounded_Var_Size_Arg const & arg2,
+      ::Test::Unbounded_Var_Size_Arg const & arg3,
+      ::Test::Var_Array const arg4);
 
   virtual char * get_string ();
 
   virtual
   char * test_unbounded_string (
-      const char * s1,
+      char const * s1,
       char *& s2,
       CORBA::String_out s3);
 

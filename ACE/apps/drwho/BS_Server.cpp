@@ -10,9 +10,9 @@
 // packet.  Note that we assume that the client sends the login names
 // in sorted order, so we don't bother sorting them!
 
-BS_Server::BS_Server (const char *packet)
+BS_Server::BS_Server (char const *packet)
 {
-  const char *buf_ptr = packet + MAXUSERIDNAMELEN;
+  char const *buf_ptr = packet + MAXUSERIDNAMELEN;
 
   this->count_ = ACE_OS::atoi (packet);
   this->buffer_ = buf_ptr;
@@ -51,7 +51,7 @@ BS_Server::BS_Server (const char *packet)
 // up because the whod files tend to cluster userids together. */
 
 Protocol_Record *
-BS_Server::insert (const char *key_name, int max_len)
+BS_Server::insert (char const *key_name, int max_len)
 {
   static char last_lookup[MAXHOSTNAMELEN];
   static int mid = 0;

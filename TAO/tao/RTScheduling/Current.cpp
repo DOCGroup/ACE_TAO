@@ -16,9 +16,9 @@ std::atomic<long> TAO_RTScheduler_Current::guid_counter;
 TAO_RTScheduler_Current::~TAO_RTScheduler_Current () = default;
 
 u_long
-TAO_DTId_Hash::operator () (const IdType &id) const
+TAO_DTId_Hash::operator () (IdType const &id) const
 {
-  return ACE::hash_pjw ((const char *) id.get_buffer (),
+  return ACE::hash_pjw ((char const *) id.get_buffer (),
                         id.length ());
 }
 
@@ -58,7 +58,7 @@ TAO_RTScheduler_Current::dt_hash ()
 
 void
 TAO_RTScheduler_Current::begin_scheduling_segment (
-    const char * name,
+    char const * name,
     CORBA::Policy_ptr sched_param,
     CORBA::Policy_ptr implicit_sched_param)
 {
@@ -84,7 +84,7 @@ TAO_RTScheduler_Current::begin_scheduling_segment (
 }
 
 void
-TAO_RTScheduler_Current::update_scheduling_segment (const char * name,
+TAO_RTScheduler_Current::update_scheduling_segment (char const * name,
                                                     CORBA::Policy_ptr sched_param,
                                                     CORBA::Policy_ptr implicit_sched_param)
 {
@@ -99,7 +99,7 @@ TAO_RTScheduler_Current::update_scheduling_segment (const char * name,
 }
 
 void
-TAO_RTScheduler_Current::end_scheduling_segment (const char * name)
+TAO_RTScheduler_Current::end_scheduling_segment (char const * name)
 {
   TAO_RTScheduler_Current_i *impl = this->implementation ();
 
@@ -115,7 +115,7 @@ TAO_RTScheduler_Current::end_scheduling_segment (const char * name)
 }
 
 RTScheduling::DistributableThread_ptr
-TAO_RTScheduler_Current::lookup(const RTScheduling::Current::IdType & id)
+TAO_RTScheduler_Current::lookup(RTScheduling::Current::IdType const & id)
 {
   RTScheduling::DistributableThread_var DT;
   int result = this->dt_hash_.find (id,
@@ -131,7 +131,7 @@ TAO_RTScheduler_Current::lookup(const RTScheduling::Current::IdType & id)
 RTScheduling::DistributableThread_ptr
 TAO_RTScheduler_Current::spawn (RTScheduling::ThreadAction_ptr start,
                                 CORBA::VoidData data,
-                                const char* name,
+                                char const* name,
                                 CORBA::Policy_ptr sched_param,
                                 CORBA::Policy_ptr implicit_sched_param,
                                 CORBA::ULong stack_size,
@@ -267,7 +267,7 @@ TAO_RTScheduler_Current_i::TAO_RTScheduler_Current_i (
   TAO_ORB_Core* orb,
   DT_Hash_Map* dt_hash,
   RTScheduling::Current::IdType guid,
-  const char * name,
+  char const * name,
   CORBA::Policy_ptr sched_param,
   CORBA::Policy_ptr implicit_sched_param,
   RTScheduling::DistributableThread_ptr dt,
@@ -292,7 +292,7 @@ TAO_RTScheduler_Current_i::~TAO_RTScheduler_Current_i () = default;
 
 void
 TAO_RTScheduler_Current_i::begin_scheduling_segment(
-  const char * name,
+  char const * name,
   CORBA::Policy_ptr sched_param,
   CORBA::Policy_ptr implicit_sched_param)
 {
@@ -376,7 +376,7 @@ TAO_RTScheduler_Current_i::begin_scheduling_segment(
 }
 
 void
-TAO_RTScheduler_Current_i::update_scheduling_segment (const char * name,
+TAO_RTScheduler_Current_i::update_scheduling_segment (char const * name,
                                                       CORBA::Policy_ptr sched_param,
                                                       CORBA::Policy_ptr implicit_sched_param)
 {
@@ -399,7 +399,7 @@ TAO_RTScheduler_Current_i::update_scheduling_segment (const char * name,
 }
 
 void
-TAO_RTScheduler_Current_i::end_scheduling_segment (const char * name)
+TAO_RTScheduler_Current_i::end_scheduling_segment (char const * name)
 {
   // Check if DT has been cancelled
   if (this->dt_->state () == RTScheduling::DistributableThread::CANCELLED)
@@ -438,7 +438,7 @@ TAO_RTScheduler_Current_i::end_scheduling_segment (const char * name)
 RTScheduling::DistributableThread_ptr
 TAO_RTScheduler_Current_i::spawn (RTScheduling::ThreadAction_ptr start,
                                   CORBA::VoidData data,
-                                  const char* name,
+                                  char const* name,
                                   CORBA::Policy_ptr sched_param,
                                   CORBA::Policy_ptr implicit_sched_param,
                                   CORBA::ULong stack_size,
@@ -544,7 +544,7 @@ DTTask::DTTask (TAO_ORB_Core *orb,
                 TAO_RTScheduler_Current_i* new_current,
                 RTScheduling::ThreadAction_ptr start,
                 CORBA::VoidData data,
-                const char *name,
+                char const *name,
                 CORBA::Policy_ptr sched_param,
                 CORBA::Policy_ptr implicit_sched_param)
   :orb_ (orb),
@@ -631,7 +631,7 @@ TAO_RTScheduler_Current_i::current_scheduling_segment_names ()
   return name_list;
 }
 
-const char*
+char const*
 TAO_RTScheduler_Current_i::name ()
 {
   return this->name_.in ();
@@ -710,7 +710,7 @@ TAO_RTScheduler_Current_i::id (RTScheduling::Current::IdType guid)
 }
 
 void
-TAO_RTScheduler_Current_i::name (const char * name)
+TAO_RTScheduler_Current_i::name (char const * name)
 {
   this->name_ = CORBA::string_dup (name);
 }
@@ -755,7 +755,7 @@ TAO_RTScheduler_Current_var::ptr () const
   return this->ptr_;
 }
 
-TAO_RTScheduler_Current_var::TAO_RTScheduler_Current_var (const ::TAO_RTScheduler_Current_var &p)
+TAO_RTScheduler_Current_var::TAO_RTScheduler_Current_var (::TAO_RTScheduler_Current_var const &p)
   : TAO_Base_var (),
     ptr_ (TAO_RTScheduler_Current::_duplicate (p.ptr ()))
 {}
@@ -774,7 +774,7 @@ TAO_RTScheduler_Current_var::operator= (TAO_RTScheduler_Current_ptr p)
 }
 
 TAO_RTScheduler_Current_var &
-TAO_RTScheduler_Current_var::operator= (const ::TAO_RTScheduler_Current_var &p)
+TAO_RTScheduler_Current_var::operator= (::TAO_RTScheduler_Current_var const &p)
 {
   if (this != &p)
   {
@@ -784,7 +784,7 @@ TAO_RTScheduler_Current_var::operator= (const ::TAO_RTScheduler_Current_var &p)
   return *this;
 }
 
-TAO_RTScheduler_Current_var::operator const ::TAO_RTScheduler_Current_ptr &() const
+TAO_RTScheduler_Current_var::operator ::TAO_RTScheduler_Current_ptr const &() const
 {
   return this->ptr_;
 }
@@ -877,7 +877,7 @@ TAO_RTScheduler_Current::_duplicate (TAO_RTScheduler_Current_ptr obj)
   return obj;
 }
 
-const char* TAO_RTScheduler_Current::_interface_repository_id () const
+char const* TAO_RTScheduler_Current::_interface_repository_id () const
 {
   return "IDL:TAO_RTScheduler_Current:1.0";
 }

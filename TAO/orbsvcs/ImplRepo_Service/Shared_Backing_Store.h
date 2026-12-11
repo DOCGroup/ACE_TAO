@@ -70,7 +70,7 @@ public:
   virtual void shutdown ();
 
   /// indicate the persistence mode for the repository
-  virtual const ACE_TCHAR* repo_mode() const;
+  virtual ACE_TCHAR const* repo_mode() const;
 
   /// enum to indicate whether the repo is in-sync, individual
   /// server and/or activator files need to be sync-ed or if
@@ -93,12 +93,12 @@ public:
   /// @param ior the Activator_Info ior
   /// @param extra_params extra name value pairs that
   ///        were reported for the activator
-  virtual void load_activator (const ACE_CString& activator_name,
+  virtual void load_activator (ACE_CString const& activator_name,
                                long token,
-                               const ACE_CString& ior,
+                               ACE_CString const& ior,
                                const NameValues& extra_params);
 
-  virtual void notify_remote_access (const char * id,
+  virtual void notify_remote_access (char const * id,
                                      ImplementationRepository::AAM_Status s);
 
   /// calls Locator_Repository::report_ior with the Fault Tolerant ImR
@@ -126,7 +126,7 @@ protected:
   virtual int persistent_update(const Activator_Info_Ptr& info, bool add);
 
   /// perform persistent remove
-  virtual int persistent_remove(const ACE_CString& name, bool activator);
+  virtual int persistent_remove(ACE_CString const& name, bool activator);
 
   /// perform sync of repo with backing store
   /// uses sync_needed_ and sync_files_ to determine what to update
@@ -134,27 +134,27 @@ protected:
 
   /// create the Fault Tolerant ImR Locator IOR, using the peer_ior and
   /// this ImR Locator's IOR
-  char* locator_service_ior(const char* peer_ior) const;
+  char* locator_service_ior(char const* peer_ior) const;
 
   int connect_replicas ();
 
 private:
   /// map management helper functions
-  void bind_unique_id (const ACE_CString& key,
+  void bind_unique_id (ACE_CString const& key,
                        UniqueIdMap& unique_ids,
                        const UniqueId& id);
 
-  void find_unique_id (const ACE_CString &key,
+  void find_unique_id (ACE_CString const &key,
                        UniqueIdMap &unique_ids,
                        UniqueId &uid);
 
-  void update_unique_id (const ACE_CString &key,
+  void update_unique_id (ACE_CString const &key,
                          UniqueIdMap& unique_ids,
                          Options::ImrType& entry_repo_type,
                          unsigned int& entry_repo_id,
                          UniqueId& uid);
 
-  void verify_unique_id (const ACE_CString& key,
+  void verify_unique_id (ACE_CString const& key,
                          const XML_Backing_Store::NameValues& extra_params,
                          UniqueIdMap& unique_ids);
 
@@ -168,7 +168,7 @@ private:
     /// constructor
     /// @param dir the directory path to add to the server or activator
     ///        filename
-    LocatorListings_XMLHandler(const ACE_TString& dir);
+    LocatorListings_XMLHandler(ACE_TString const& dir);
 
     /// constructor for tracking only changes to what servers and activators
     /// are currently in the repo
@@ -176,7 +176,7 @@ private:
     ///        filename
     /// @param servers a map of servers currently in the repo
     /// @param activators a map of activators currently in the repo
-    LocatorListings_XMLHandler(const ACE_TString& dir,
+    LocatorListings_XMLHandler(ACE_TString const& dir,
                                const Locator_Repository::SIMap& servers,
                                const Locator_Repository::AIMap& activators);
 
@@ -198,11 +198,11 @@ private:
 
     /// the filenames identified in the listings file, if tracking changes
     /// only then only the filenames of the new servers and activators
-    const ACE_Vector<ACE_TString>& filenames() const;
+    ACE_Vector<ACE_TString> const& filenames() const;
 
   private:
     /// the directory to add to the listings file relative filenames
-    const ACE_TString& dir_;
+    ACE_TString const& dir_;
     /// the filenames identified in the listings file (or the new filenames)
     ACE_Vector<ACE_TString> filenames_;
     /// the existing servers in the repo that were not present in the
@@ -212,7 +212,7 @@ private:
     /// listings file
     Locator_Repository::AIMap unmatched_activators_;
     /// indicates if only changes should be tracked
-    const bool only_changes_;
+    bool const only_changes_;
   };
   typedef ACE_Strong_Bound_Ptr
     <LocatorListings_XMLHandler, ACE_Null_Mutex> XMLHandler_Ptr;
@@ -250,7 +250,7 @@ private:
   int connect_replicas(Replica_ptr this_replica);
 
   /// the path and filename for the listings file
-  const ACE_TString listing_file_;
+  ACE_TString const listing_file_;
   /// the imr type of this Shared_Backing_Store
   const Options::ImrType imr_type_;
   /// the current type of sync needed by the repo
@@ -261,7 +261,7 @@ private:
   /// the ior for just this ImR Locator
   CORBA::String_var non_ft_imr_ior_;
   /// an array associating ImrType with the appropriate name
-  const char* IMR_REPLICA[3];
+  char const* IMR_REPLICA[3];
   /// map  for server unique ids
   UniqueIdMap server_uids_;
   /// map  for activator unique ids

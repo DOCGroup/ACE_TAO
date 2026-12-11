@@ -38,11 +38,11 @@ public:
   // bootstrapped-to trader.
 
 private:
-  void perform_queries_with_policies (const TAO_Policy_Creator& policy_manager);
+  void perform_queries_with_policies (TAO_Policy_Creator const& policy_manager);
   // Perform a query on the bootstrapped-to trader given the policies
   // pass in <policy_manager>.
 
-  void display_results (const CosTrading::OfferSeq& offer_seq,
+  void display_results (CosTrading::OfferSeq const& offer_seq,
                         CosTrading::OfferIterator_ptr offer_iterator) const;
   // Display the results of the query to the screen.
 

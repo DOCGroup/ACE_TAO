@@ -53,15 +53,15 @@ public:
   virtual void start ();
 
   /// Register Supplier
-  void _register (TAO_Notify_Tests_Periodic_Supplier* supplier, const char* obj_name);
+  void _register (TAO_Notify_Tests_Periodic_Supplier* supplier, char const* obj_name);
   /// Register Consumer
-  void _register (TAO_Notify_Tests_Periodic_Consumer* consumer, const char* obj_name);
+  void _register (TAO_Notify_Tests_Periodic_Consumer* consumer, char const* obj_name);
 
   /// Resolve Supplier
-  void resolve (TAO_Notify_Tests_Periodic_Supplier*& supplier, const char* obj_name);
+  void resolve (TAO_Notify_Tests_Periodic_Supplier*& supplier, char const* obj_name);
 
   /// Resolve Consumer
-  void resolve (TAO_Notify_Tests_Periodic_Consumer*& consumer, const char* obj_name);
+  void resolve (TAO_Notify_Tests_Periodic_Consumer*& consumer, char const* obj_name);
 
   // Activate the tasks for each supplier.
   int activate_suppliers ();
@@ -83,10 +83,10 @@ public:
   void dump_stats (int dump_samples);
 
   // Returns 0 if the file could be opened for write.
-  int ior_output_file (const ACE_TCHAR *file_name);
+  int ior_output_file (ACE_TCHAR const *file_name);
 
   // Returns 1 if the file could be opened for read.
-  int ior_input_file (const ACE_TCHAR *file_name);
+  int ior_input_file (ACE_TCHAR const *file_name);
 
   void write_ior ();
   void wait_for_start_signal ();

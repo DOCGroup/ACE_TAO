@@ -56,7 +56,7 @@ int parse_args (int argc, ACE_TCHAR *argv[])
         ORBSVCS_ERROR_RETURN((LM_ERROR, "Cannot Find FT_EventService\n"), -1);
     }
   }
-  catch (const CORBA::Exception&){
+  catch (CORBA::Exception const&){
     ORBSVCS_ERROR_RETURN((LM_ERROR, "Cannot Find FT_EventService\n"), -1);
   }
   return 0;
@@ -103,7 +103,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     orb->run();
   }
-  catch (const CORBA::Exception&){
+  catch (CORBA::Exception const&){
     return 1;
   }
   return 0;

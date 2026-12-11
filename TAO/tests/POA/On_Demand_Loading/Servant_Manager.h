@@ -55,8 +55,8 @@ public:
    * to be invoked in the DLL. The application developer can initialise the
    * ServantActivator object by providing the dllname and the factory function.
    */
-  PortableServer::ObjectId_var create_dll_object_id (const char *libname,
-                                                     const char *factory_function);
+  PortableServer::ObjectId_var create_dll_object_id (char const *libname,
+                                                     char const *factory_function);
 
   // @@ *done*Kirthika, please explain what this function is USED for, i.e.,
   // who calls it and why?
@@ -69,13 +69,13 @@ public:
    * servant-specific argument needed to create the servant for this
    * particular use-case.
    */
-  PortableServer::Servant obtain_servant (const ACE_TCHAR *str,
+  PortableServer::Servant obtain_servant (ACE_TCHAR const *str,
                                           PortableServer::POA_ptr poa);
 
   /// The servant is destroyed and the DLL that was dynamically linked
   /// is closed.
   void destroy_servant (PortableServer::Servant servant,
-                        const PortableServer::ObjectId &oid);
+                        PortableServer::ObjectId const &oid);
 
  private:
   /**
@@ -83,7 +83,7 @@ public:
    * symbol that we will used to dynamically obtain the servant
    * pointer.
    */
-  void parse_string (const ACE_TCHAR *s);
+  void parse_string (ACE_TCHAR const *s);
 
   /// A reference to the ORB.
   CORBA::ORB_var orb_;

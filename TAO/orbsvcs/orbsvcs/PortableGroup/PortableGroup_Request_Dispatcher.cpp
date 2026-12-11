@@ -16,7 +16,7 @@ PortableGroup_Request_Dispatcher::dispatch (TAO_ORB_Core *orb_core,
   if (request.profile ().discriminator () == GIOP::ProfileAddr)
     {
       // Get the IOP::Tagged profile.
-      const IOP::TaggedProfile &tagged_profile =
+      IOP::TaggedProfile const &tagged_profile =
         request.profile ().tagged_profile ();
       PortableGroup::TagGroupTaggedComponent group;
 

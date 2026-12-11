@@ -113,12 +113,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             {
               the_string = hello->get_string ();
             }
-          catch (const CORBA::TIMEOUT&)
+          catch (CORBA::TIMEOUT const&)
             {
               ACE_DEBUG ((LM_DEBUG,
                           "(%P|%t) Error: got timeout\n"));
             }
-          catch (const CORBA::COMM_FAILURE&)
+          catch (CORBA::COMM_FAILURE const&)
             {
               ACE_DEBUG ((LM_DEBUG,
                           "(%P|%t) Ok: got comm exception\n"));

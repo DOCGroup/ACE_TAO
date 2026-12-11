@@ -50,38 +50,38 @@ public:
   /// Constructor that specifies a Timer_Hash to call up to
   ACE_Timer_Hash_Upcall (ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK> *timer_hash);
 
-  ACE_Timer_Hash_Upcall (const ACE_Timer_Hash_Upcall &) = delete;
+  ACE_Timer_Hash_Upcall (ACE_Timer_Hash_Upcall const &) = delete;
   ACE_Timer_Hash_Upcall (ACE_Timer_Hash_Upcall &&) = delete;
-  ACE_Timer_Hash_Upcall &operator= (const ACE_Timer_Hash_Upcall &) = delete;
+  ACE_Timer_Hash_Upcall &operator= (ACE_Timer_Hash_Upcall const &) = delete;
   ACE_Timer_Hash_Upcall &operator= (ACE_Timer_Hash_Upcall &&) = delete;
 
   /// This method is called when a timer is registered.
   int registration (TIMER_QUEUE &timer_queue,
                     ACE_Event_Handler *handler,
-                    const void *arg);
+                    void const *arg);
 
   /// This method is called before the timer expires.
   int preinvoke (TIMER_QUEUE &timer_queue,
                  ACE_Event_Handler *handler,
-                 const void *arg,
+                 void const *arg,
                  int recurring_timer,
-                 const ACE_Time_Value &cur_time,
-                 const void *&upcall_act);
+                 ACE_Time_Value const &cur_time,
+                 void const *&upcall_act);
 
   /// This method is called when the timer expires.
   int timeout (TIMER_QUEUE &timer_queue,
                ACE_Event_Handler *handler,
-               const void *arg,
+               void const *arg,
                int recurring_timer,
-               const ACE_Time_Value &cur_time);
+               ACE_Time_Value const &cur_time);
 
   /// This method is called after the timer expires.
   int postinvoke (TIMER_QUEUE &timer_queue,
                   ACE_Event_Handler *handler,
-                  const void *arg,
+                  void const *arg,
                   int recurring_timer,
-                  const ACE_Time_Value &cur_time,
-                  const void *upcall_act);
+                  ACE_Time_Value const &cur_time,
+                  void const *upcall_act);
 
   /// This method is called when a handler is cancelled
   int cancel_type (TIMER_QUEUE &timer_queue,
@@ -99,7 +99,7 @@ public:
   /// the timer is still contained in it
   int deletion (TIMER_QUEUE &timer_queue,
                 ACE_Event_Handler *handler,
-                const void *arg);
+                void const *arg);
 
 private:
   /// Timer Queue to do the calling up to
@@ -203,7 +203,7 @@ public:
 
   /// Returns the time of the earlier node in the <ACE_Timer_Hash>.
   /// Must be called on a non-empty queue.
-  virtual const ACE_Time_Value &earliest_time () const;
+  virtual ACE_Time_Value const &earliest_time () const;
 
   /**
    * Resets the interval of the timer represented by @a timer_id to
@@ -213,7 +213,7 @@ public:
    * timer.  Returns 0 if successful, -1 if not.
    */
   virtual int reset_interval (long timer_id,
-                              const ACE_Time_Value &interval);
+                              ACE_Time_Value const &interval);
 
   /**
    * Cancel all timer associated with @a type.  If <dont_call> is 0
@@ -222,7 +222,7 @@ public:
    * of this instance of ACE_Timer_Hash_T then user will get a memory
    * leak.
    */
-  virtual int cancel (const TYPE &type,
+  virtual int cancel (TYPE const &type,
                       int dont_call_handle_close = 1);
 
   /**
@@ -237,7 +237,7 @@ public:
    * this instance of ACE_Timer_Hash_T then user will get a memory leak.
    */
   virtual int cancel (long timer_id,
-                      const void **act = nullptr,
+                      void const **act = nullptr,
                       int dont_call_handle_close = 1);
 
   /**
@@ -257,7 +257,7 @@ public:
    * This does not account for <timer_skew>.  Returns the number of
    * timers canceled.
    */
-  virtual int expire (const ACE_Time_Value &current_time);
+  virtual int expire (ACE_Time_Value const &current_time);
 
   /// Returns a pointer to this ACE_Timer_Queue's iterator.
   virtual ACE_Timer_Queue_Iterator_T<TYPE> &iter ();
@@ -287,13 +287,13 @@ private:
    * used to cancel the timer before it expires.  Returns -1 on
    * failure.
    */
-  virtual long schedule_i (const TYPE &type,
-                           const void *act,
-                           const ACE_Time_Value &future_time,
-                           const ACE_Time_Value &interval);
+  virtual long schedule_i (TYPE const &type,
+                           void const *act,
+                           ACE_Time_Value const &future_time,
+                           ACE_Time_Value const &interval);
 
   /// Non-locking version of dispatch_info ()
-  virtual int dispatch_info_i (const ACE_Time_Value &current_time,
+  virtual int dispatch_info_i (ACE_Time_Value const &current_time,
                                ACE_Timer_Node_Dispatch_Info_T<TYPE> &info);
 
   /// Reschedule an "interval" ACE_Timer_Node.

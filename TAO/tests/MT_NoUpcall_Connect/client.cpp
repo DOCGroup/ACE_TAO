@@ -41,7 +41,7 @@ public:
       {
         excep->raise_exception ();
       }
-    catch (const CORBA::Exception &)
+    catch (CORBA::Exception const &)
       {
       }
     ACE_DEBUG ((LM_DEBUG, "exception caught on upcall req\n"));
@@ -127,7 +127,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     ACE_DEBUG ((LM_INFO,"(%P|%t) Client Test %C\n",
                 (result == 0 ? "succeeded":"failed")));
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("Error: Exception caught:");
   }

@@ -60,7 +60,7 @@ run_client (CORBA::ORB_ptr orb,
   for (int i = 0; i != iterations; ++i)
     {
       ACE_Time_Value tv (0, 1000 * period);
-      const char* reason = "";
+      char const* reason = "";
       try
         {
           reason = "Exception during ping call";
@@ -80,20 +80,20 @@ run_client (CORBA::ORB_ptr orb,
               server->shutdown ();
             }
         }
-      catch (const CORBA::TRANSIENT&)
+      catch (CORBA::TRANSIENT const&)
         {
           if (TAO_debug_level > 0)
             ACE_DEBUG ((LM_DEBUG, "Ignoring transient exception\n"));
           // ACE_PRINT_EXCEPTION (t, reason);
           ACE_OS::sleep (tv);
         }
-      catch (const CORBA::COMM_FAILURE&)
+      catch (CORBA::COMM_FAILURE const&)
         {
           ACE_DEBUG ((LM_DEBUG, "Ignoring comm failure exception\n"));
           // ACE_PRINT_EXCEPTION (f, reason);
           ACE_OS::sleep (tv);
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception (reason);
           ACE_OS::sleep (tv);
@@ -175,7 +175,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       root_poa->destroy (true, true);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

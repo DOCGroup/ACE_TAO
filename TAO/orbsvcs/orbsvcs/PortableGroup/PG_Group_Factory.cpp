@@ -31,8 +31,8 @@ namespace
   // are missing in set2.
   template <class T>
   void
-  find_missing(const std::set<T> & set1,
-               const std::set<T> & set2,
+  find_missing(std::set<T> const & set1,
+               std::set<T> const & set2,
                std::set<T> & missing_in_2)
   {
     missing_in_2.clear();
@@ -97,9 +97,9 @@ void TAO::PG_Group_Factory::init (
 
 
 TAO::PG_Object_Group * TAO::PG_Group_Factory::create_group (
-    const char * type_id,
-    const PortableGroup::Criteria & the_criteria,
-    const TAO::PG_Property_Set_var & typeid_properties)
+    char const * type_id,
+    PortableGroup::Criteria const & the_criteria,
+    TAO::PG_Property_Set_var const & typeid_properties)
 {
   ///////////////////////////////////
   // Create an empty group reference
@@ -224,7 +224,7 @@ int TAO::PG_Group_Factory::find_group (PortableGroup::ObjectGroup_ptr object_gro
   return result;
 }
 
-int TAO::PG_Group_Factory::find_group_with_name (const char* target_group_name,
+int TAO::PG_Group_Factory::find_group_with_name (char const* target_group_name,
                                                  TAO::PG_Object_Group *& group_target)
 {
   int result = 0;
@@ -238,7 +238,7 @@ int TAO::PG_Group_Factory::find_group_with_name (const char* target_group_name,
     TAO::PG_Object_Group * a_group = (*it).int_id_;
     // If the group has the group name in the property
     //
-    const char* a_group_name = a_group->get_name ();
+    char const* a_group_name = a_group->get_name ();
     if (a_group_name != nullptr && ACE_OS::strcmp (target_group_name, a_group_name) == 0)
       { // This is the group we were looking for
         group_target = a_group;
@@ -291,7 +291,7 @@ int TAO::PG_Group_Factory::destroy_group (PortableGroup::ObjectGroup_ptr object_
 
 PortableGroup::ObjectGroups *
 TAO::PG_Group_Factory::groups_at_location (
-    const PortableGroup::Location & the_location)
+    PortableGroup::Location const & the_location)
 {
   Group_Map & group_map = this->get_group_map ();
   CORBA::ULong const upper_limit = static_cast<CORBA::ULong> (group_map.current_size ());
@@ -377,7 +377,7 @@ TAO::PG_Group_Factory::get_group_map ()
             }
 
           // Get the latest groups from persistent store
-          const PG_Group_List_Store::Group_Ids & persistent_ids =
+          PG_Group_List_Store::Group_Ids const & persistent_ids =
             list_store_->get_group_ids ();
 
           // Find groups added since map was last updated
@@ -437,10 +437,10 @@ TAO::PG_Group_Factory::create_persistent_group (
       PortableGroup::FactoryRegistry_ptr factory_registry,
       TAO::PG_Object_Group_Manipulator & manipulator,
       CORBA::Object_ptr empty_group,
-      const PortableGroup::TagGroupTaggedComponent & tagged_component,
-      const char * type_id,
-      const PortableGroup::Criteria & the_criteria,
-      const TAO::PG_Property_Set_var & type_properties,
+      PortableGroup::TagGroupTaggedComponent const & tagged_component,
+      char const * type_id,
+      PortableGroup::Criteria const & the_criteria,
+      TAO::PG_Property_Set_var const & type_properties,
       TAO::Storable_Factory & storable_factory)
 {
   TAO::PG_Object_Group_Storable * objectGroup = nullptr;

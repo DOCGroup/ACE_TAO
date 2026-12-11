@@ -60,7 +60,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv [])
     orb->destroy();
     std::cout << "Message was sent" << std::endl;
   }
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const& ex) {
     std::cerr << "Client Caught a CORBA exception: " << ex << std::endl;
     return 1;
   }

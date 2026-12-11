@@ -46,9 +46,9 @@ public:
    * servant. The cookie helps in marking the servant. This marking is
    * useful while destroying the servant.
    */
-  virtual PortableServer::Servant preinvoke (const PortableServer::ObjectId &oid,
+  virtual PortableServer::Servant preinvoke (PortableServer::ObjectId const &oid,
                                              PortableServer::POA_ptr adapter,
-                                             const char *operation,
+                                             char const *operation,
                                              PortableServer::ServantLocator::Cookie &the_cookie);
 
   /**
@@ -59,16 +59,16 @@ public:
    * appropriate servant is destroyed by verifying the cookie.Again
    * this method is invoked per client request.
    */
-  virtual void postinvoke (const PortableServer::ObjectId &oid,
+  virtual void postinvoke (PortableServer::ObjectId const &oid,
                            PortableServer::POA_ptr adapter,
-                           const char *operation,
+                           char const *operation,
                            PortableServer::ServantLocator::Cookie the_cookie,
                            PortableServer::Servant the_servant);
 
   /// Returns an ObjectId when given an dll name and the factory method
   /// to be invoked in the dll.
-  PortableServer::ObjectId_var create_dll_object_id (const char *dllname,
-                                                     const char *factory_function);
+  PortableServer::ObjectId_var create_dll_object_id (char const *dllname,
+                                                     char const *factory_function);
 private:
   /**
    * The <ServantManager_i> object that provides utility methods.  The

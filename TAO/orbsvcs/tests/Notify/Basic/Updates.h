@@ -32,8 +32,8 @@ public:
   Updates_StructuredPushConsumer (Updates *test_client);
 
   /// Offer change is conveyed here.
-  virtual void offer_change (const CosNotification::EventTypeSeq & added,
-                             const CosNotification::EventTypeSeq & removed);
+  virtual void offer_change (CosNotification::EventTypeSeq const & added,
+                             CosNotification::EventTypeSeq const & removed);
 
 protected:
   Updates * test_client_;
@@ -52,8 +52,8 @@ public:
 
   /// Subscription change is conveyed here.
   virtual void subscription_change (
-      const CosNotification::EventTypeSeq & added,
-      const CosNotification::EventTypeSeq & removed);
+      CosNotification::EventTypeSeq const & added,
+      CosNotification::EventTypeSeq const & removed);
 
 protected:
   Updates* test_client_;
@@ -75,10 +75,10 @@ public:
   void run_test ();
 
   /// print_event_types
-  void print_event_types (const CosNotification::EventTypeSeq &types);
+  void print_event_types (CosNotification::EventTypeSeq const &types);
 
   /// Invoked by Supplier and Consumer when they receive updates
-  void types_changed (const CosNotification::EventTypeSeq & added, const CosNotification::EventTypeSeq & removed);
+  void types_changed (CosNotification::EventTypeSeq const & added, CosNotification::EventTypeSeq const & removed);
 
   /// Wait for expected count of updates.
   void wait_for_updates (int expected_added, int expected_removed);
@@ -88,7 +88,7 @@ protected:
   void create_EC ();
 
   /// Helper to add types.
-  void add_type (CosNotification::EventTypeSeq& type_seq, const char* type);
+  void add_type (CosNotification::EventTypeSeq& type_seq, char const* type);
 
   // test subscription_change
   void test_subscription_change ();

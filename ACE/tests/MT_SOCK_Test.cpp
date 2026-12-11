@@ -83,7 +83,7 @@ client (void *arg)
 
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) client: Sending data...\n"));
 
-  for (const char *c = ACE_ALPHABET; *c != '\0'; c++)
+  for (char const *c = ACE_ALPHABET; *c != '\0'; c++)
     if (cli_stream.send_n (c, 1) == -1)
       {
         // This is, I believe, more of an issue with WinXP-64 _server_
@@ -159,7 +159,7 @@ server (void *arg)
   // calls...
   ACE_SOCK_Stream new_stream;
   ACE_INET_Addr cli_addr;
-  const ACE_Time_Value def_timeout (ACE_DEFAULT_TIMEOUT);
+  ACE_Time_Value const def_timeout (ACE_DEFAULT_TIMEOUT);
   ACE_Time_Value tv (def_timeout);
 
   // We want some of the clients to get connection failures, but on
@@ -211,7 +211,7 @@ server (void *arg)
       while ((result = peer_acceptor->accept (new_stream,
                                               &cli_addr)) != -1)
         {
-          const char *t = ACE_ALPHABET;
+          char const *t = ACE_ALPHABET;
 
           ++num_clients_connected;
 

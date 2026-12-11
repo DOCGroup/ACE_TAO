@@ -68,7 +68,7 @@ namespace TAO
     // non-CORBA interface
   public:
     /// Constructor
-    PG_FactoryRegistry (const char * name = "FactoryRegistry");
+    PG_FactoryRegistry (char const * name = "FactoryRegistry");
 
     /// virtual Destructor
     ~PG_FactoryRegistry () override;
@@ -110,7 +110,7 @@ namespace TAO
      * Identify this object.
      * @return a string to identify this object for logging/console message purposes.
      */
-    const char * identity () const;
+    char const * identity () const;
 
     /**
      * An object reference to the this object.
@@ -127,26 +127,26 @@ namespace TAO
     // See IDL for documentation
 
     void register_factory (
-        const char * role,
-        const char * type_id,
-        const PortableGroup::FactoryInfo & factory_info) override;
+        char const * role,
+        char const * type_id,
+        PortableGroup::FactoryInfo const & factory_info) override;
 
     void unregister_factory (
-        const char * role,
-        const PortableGroup::Location & location) override;
+        char const * role,
+        PortableGroup::Location const & location) override;
 
-    void unregister_factory_by_role (const char * role) override;
+    void unregister_factory_by_role (char const * role) override;
 
 
     void unregister_factory_by_location (
-      const PortableGroup::Location & location) override;
+      PortableGroup::Location const & location) override;
 
     ::PortableGroup::FactoryInfos * list_factories_by_role (
-        const char * role,
+        char const * role,
         CORBA::String_out type_id) override;
 
     ::PortableGroup::FactoryInfos * list_factories_by_location (
-      const PortableGroup::Location & location) override;
+      PortableGroup::Location const & location) override;
 
     /////////////////////////
     // Implementation methods
@@ -154,7 +154,7 @@ namespace TAO
     /**
      * Write this factory's IOR to a file
      */
-    int write_ior_file (const ACE_TCHAR * outputFile, const char * ior);
+    int write_ior_file (ACE_TCHAR const * outputFile, char const * ior);
 
     ///////////////
     // Data Members

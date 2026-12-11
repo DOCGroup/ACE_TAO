@@ -20,7 +20,7 @@ namespace ACE
       }
 
     ACE_INLINE
-    SSL_X509Cert::SSL_X509Cert (const SSL_X509Cert& cert)
+    SSL_X509Cert::SSL_X509Cert (SSL_X509Cert const& cert)
       {
         *this = cert;
       }
@@ -51,7 +51,7 @@ namespace ACE
       }
 
     ACE_INLINE
-    SSL_X509Cert& SSL_X509Cert::operator= (const SSL_X509Cert& ssl_cert)
+    SSL_X509Cert& SSL_X509Cert::operator= (SSL_X509Cert const& ssl_cert)
       {
         return (*this = &(const_cast<SSL_X509Cert&> (ssl_cert)));
       }

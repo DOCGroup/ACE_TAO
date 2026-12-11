@@ -23,7 +23,7 @@
 
 #if defined (ACE_ENABLE_TIMEPROBES)
 
-static const char * TAO_Server_Request_Timeprobe_Description[] =
+static char const * TAO_Server_Request_Timeprobe_Description[] =
 {
   "TAO_ServerRequest::TAO_ServerRequest - start",
   "TAO_ServerRequest::TAO_ServerRequest - end",
@@ -88,7 +88,7 @@ TAO_ServerRequest::TAO_ServerRequest (TAO_GIOP_Message_Base *mesg_base,
                                       CORBA::Boolean response_expected,
                                       CORBA::Boolean deferred_reply,
                                       TAO::ObjectKey &object_key,
-                                      const char *operation,
+                                      char const *operation,
                                       TAO_OutputCDR &output,
                                       TAO_Transport *transport,
                                       TAO_ORB_Core *orb_core,
@@ -369,7 +369,7 @@ TAO_ServerRequest::tao_send_reply ()
 }
 
 void
-TAO_ServerRequest::tao_send_reply_exception (const CORBA::Exception &ex)
+TAO_ServerRequest::tao_send_reply_exception (CORBA::Exception const &ex)
 {
   if (this->response_expected_ && !this->collocated ())
     {
@@ -451,7 +451,7 @@ TAO_ServerRequest::tao_send_reply_exception (const CORBA::Exception &ex)
                           ACE_TEXT ("could not send exception reply\n")));
             }
         }
-      catch (const ::CORBA::BAD_PARAM &bp_ex)
+      catch (::CORBA::BAD_PARAM const &bp_ex)
         {
           TAOLIB_ERROR ((LM_ERROR,
                       ACE_TEXT ("TAO (%P|%t) - ServerRequest::")

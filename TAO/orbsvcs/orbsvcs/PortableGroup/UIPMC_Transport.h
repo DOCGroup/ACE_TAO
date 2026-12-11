@@ -58,7 +58,7 @@ protected:
   /// Write the complete Message_Block chain to the connection.
   ssize_t send (iovec *iov, int iovcnt,
                         size_t &bytes_transferred,
-                        const ACE_Time_Value *max_wait_time) override;
+                        ACE_Time_Value const *max_wait_time) override;
 
   /// Shouldn't ever be called on the client side (read len bytes into buf).
   ssize_t recv (char *buf,

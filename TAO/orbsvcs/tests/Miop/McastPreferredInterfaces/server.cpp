@@ -4,8 +4,8 @@
 #include "orbsvcs/PortableGroup/GOA.h"
 
 
-const ACE_TCHAR *uipmc_url = 0;
-const ACE_TCHAR *ior_output_file = 0;
+ACE_TCHAR const *uipmc_url = 0;
+ACE_TCHAR const *ior_output_file = 0;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

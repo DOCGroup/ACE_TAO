@@ -43,10 +43,10 @@ public:
   virtual ~TAO_EC_Simple_AddrServer () override;
 
   // = The RtecUDPAdmin::AddrServer methods
-  virtual void get_addr (const RtecEventComm::EventHeader& header,
+  virtual void get_addr (RtecEventComm::EventHeader const& header,
                          RtecUDPAdmin::UDP_Addr_out addr) override;
 
-  virtual void get_address (const RtecEventComm::EventHeader& header,
+  virtual void get_address (RtecEventComm::EventHeader const& header,
                             RtecUDPAdmin::UDP_Address_out addr) override;
 
 private:

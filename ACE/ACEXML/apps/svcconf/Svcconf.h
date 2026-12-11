@@ -26,9 +26,9 @@ public:
 
   virtual ~ACEXML_Svcconf_Parser ();
 
-  virtual int parse_file (const ACE_TCHAR file[]);
+  virtual int parse_file (ACE_TCHAR const file[]);
 
-  virtual int parse_string (const ACE_TCHAR str[]);
+  virtual int parse_string (ACE_TCHAR const str[]);
 
 protected:
   ACEXML_Parser parser_;

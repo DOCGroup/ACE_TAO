@@ -40,9 +40,9 @@ public:
    *
    * @retval 0 if valid, -1 otherwise.
    */
-  virtual int setElementName (const ACEXML_Char *namespaceURI,
-                              const ACEXML_Char *localName,
-                              const ACEXML_Char *qName);
+  virtual int setElementName (ACEXML_Char const *namespaceURI,
+                              ACEXML_Char const *localName,
+                              ACEXML_Char const *qName);
 
   /**
    * Define the content type of the element.
@@ -54,9 +54,9 @@ public:
   /**
    * Insert one more element into Mixed definition.
    */
-  virtual int insertMixedElement (const ACEXML_Char *namespaceURI,
-                                  const ACEXML_Char *localName,
-                                  const ACEXML_Char *qName);
+  virtual int insertMixedElement (ACEXML_Char const *namespaceURI,
+                                  ACEXML_Char const *localName,
+                                  ACEXML_Char const *qName);
 
   /**
    * Start a new group of children.
@@ -93,9 +93,9 @@ public:
    *
    * @retval 0 on success, -1 otherwise.
    */
-  virtual int insertElement  (const ACEXML_Char *namespaceURI,
-                              const ACEXML_Char *localName,
-                              const ACEXML_Char *qName)
+  virtual int insertElement  (ACEXML_Char const *namespaceURI,
+                              ACEXML_Char const *localName,
+                              ACEXML_Char const *qName)
     ;
 
   /**

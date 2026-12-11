@@ -37,13 +37,13 @@
 // Init/setup exception
 struct RirFailedException
 {
-  RirFailedException (const char* token = 0) : token_(token) { }
-  const char* token_;
+  RirFailedException (char const* token = 0) : token_(token) { }
+  char const* token_;
 };
 
 template <typename REALTYPE>
 typename REALTYPE::_ptr_type
-rir(CORBA::ORB_ptr orb, const char* token)
+rir(CORBA::ORB_ptr orb, char const* token)
 {
   if (CORBA::is_nil (orb) || token == 0)
     return REALTYPE::_nil();
@@ -96,7 +96,7 @@ struct IORPublicationException
 };
 
 void
-publish_ior (CORBA::ORB_ptr orb, CORBA::Object_ptr o, const ACE_TCHAR* filename)
+publish_ior (CORBA::ORB_ptr orb, CORBA::Object_ptr o, ACE_TCHAR const* filename)
 {
   if (filename == 0 || CORBA::is_nil (orb) || CORBA::is_nil (o))
     throw IORPublicationException (IORPublicationException::BAD_PARAM);
@@ -182,7 +182,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   "running the orb\n"));
       orb->run ();
     }
-  catch (const RirFailedException& e)
+  catch (RirFailedException const& e)
     {
       ACE_ERROR ((LM_ERROR,
                   "mixed_security/server: resolve_initial_references"
@@ -190,7 +190,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   e.token_));
       return 1;
     }
-  catch (const IORPublicationException& e)
+  catch (IORPublicationException const& e)
     {
       ACE_ERROR ((LM_ERROR,
                   "mixed_security/server: failed to publish IOR (%s)\n",
@@ -198,7 +198,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   (e.why_ == IORPublicationException::IO_FAILURE) ? "IO_FAILURE":
                   "<unknown>"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception
         ("mized_security/server: caught unexpected exception ");

@@ -99,19 +99,19 @@ namespace TAO
       TAO_ORB_Core &orb_core () const;
 
       /// Set the object ID.
-      void object_id (const PortableServer::ObjectId &id);
+      void object_id (PortableServer::ObjectId const &id);
 
       /// Get the object ID.
-      const PortableServer::ObjectId &object_id () const;
+      PortableServer::ObjectId const &object_id () const;
 
       /// Just replace the object id smartly
-      void replace_object_id (const PortableServer::ObjectId &system_id);
+      void replace_object_id (PortableServer::ObjectId const &system_id);
 
       /// Set the object key.
-      void object_key (const TAO::ObjectKey &key);
+      void object_key (TAO::ObjectKey const &key);
 
       /// Get the object key.
-      const TAO::ObjectKey &object_key () const;
+      TAO::ObjectKey const &object_key () const;
 
       /// Set the servant for the current upcall.
       void servant (PortableServer::Servant servant);
@@ -135,7 +135,7 @@ namespace TAO
       void teardown ();
 
       /// Setup the current.
-      void setup (::TAO_Root_POA *impl, const TAO::ObjectKey &key);
+      void setup (::TAO_Root_POA *impl, TAO::ObjectKey const &key);
 
     private:
       // = Hidden because we don't allow these

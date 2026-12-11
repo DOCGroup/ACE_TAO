@@ -33,7 +33,7 @@ Test_WString_Sequence::~Test_WString_Sequence ()
   this->opname_ = 0;
 }
 
-const char *
+char const *
 Test_WString_Sequence::opname () const
 {
   return this->opname_;
@@ -50,7 +50,7 @@ Test_WString_Sequence::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  const CORBA::WStringSeq *tmp = 0;
+  CORBA::WStringSeq const *tmp = 0;
   req->return_value () >>= tmp;
   this->ret_ = new CORBA::WStringSeq (*tmp);
 
@@ -108,7 +108,7 @@ Test_WString_Sequence::run_sii_test (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_WString_Sequence::run_sii_test\n");
     }

@@ -57,9 +57,9 @@ public:
   virtual ACE_CDR::Boolean write_char (ACE_OutputCDR &, ACE_CDR::Char);
   virtual ACE_CDR::Boolean write_string (ACE_OutputCDR &,
                                          ACE_CDR::ULong,
-                                         const ACE_CDR::Char *);
+                                         ACE_CDR::Char const *);
   virtual ACE_CDR::Boolean write_char_array (ACE_OutputCDR &,
-                                             const ACE_CDR::Char *,
+                                             ACE_CDR::Char const *,
                                              ACE_CDR::ULong);
   virtual ACE_CDR::ULong ncs () {return 0x10020417;}
   virtual ACE_CDR::ULong tcs () {return 0x00010001;}

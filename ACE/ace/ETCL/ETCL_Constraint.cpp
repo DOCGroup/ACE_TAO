@@ -54,7 +54,7 @@ ETCL_Literal_Constraint::ETCL_Literal_Constraint (
 }
 
 ETCL_Literal_Constraint::ETCL_Literal_Constraint (
-    const char* str) : type_ (ACE_ETCL_STRING)
+    char const* str) : type_ (ACE_ETCL_STRING)
 {
   this->op_.str_ = ACE::strnew (str);
 }
@@ -153,7 +153,7 @@ ETCL_Literal_Constraint::operator ACE_CDR::Double () const
   }
 }
 
-ETCL_Literal_Constraint::operator const char* () const
+ETCL_Literal_Constraint::operator char const* () const
 {
   switch (this->type_)
   {
@@ -165,7 +165,7 @@ ETCL_Literal_Constraint::operator const char* () const
 }
 
 bool
-ETCL_Literal_Constraint::operator== (const ETCL_Literal_Constraint & rhs)
+ETCL_Literal_Constraint::operator== (ETCL_Literal_Constraint const & rhs)
 {
   bool return_value = false;
   Literal_Type widest_type = this->widest_type (rhs);
@@ -173,7 +173,7 @@ ETCL_Literal_Constraint::operator== (const ETCL_Literal_Constraint & rhs)
   switch (widest_type)
     {
     case ACE_ETCL_STRING:
-      return_value = (ACE_OS::strcmp ((const char*) *this, (const char*) rhs) == 0);
+      return_value = (ACE_OS::strcmp ((char const*) *this, (char const*) rhs) == 0);
       break;
     case ACE_ETCL_DOUBLE:
       return_value = ACE::is_equal ((ACE_CDR::Double) *this, (ACE_CDR::Double) rhs);
@@ -196,7 +196,7 @@ ETCL_Literal_Constraint::operator== (const ETCL_Literal_Constraint & rhs)
 }
 
 bool
-ETCL_Literal_Constraint::operator< (const ETCL_Literal_Constraint & rhs)
+ETCL_Literal_Constraint::operator< (ETCL_Literal_Constraint const & rhs)
 {
   bool return_value = false;
   Literal_Type widest_type = this->widest_type (rhs);
@@ -204,7 +204,7 @@ ETCL_Literal_Constraint::operator< (const ETCL_Literal_Constraint & rhs)
   switch (widest_type)
     {
     case ACE_ETCL_STRING:
-      return_value = (ACE_OS::strcmp ((const char*) *this, (const char*) rhs) < 0);
+      return_value = (ACE_OS::strcmp ((char const*) *this, (char const*) rhs) < 0);
       break;
     case ACE_ETCL_DOUBLE:
       return_value = (ACE_CDR::Double) *this < (ACE_CDR::Double) rhs;
@@ -227,7 +227,7 @@ ETCL_Literal_Constraint::operator< (const ETCL_Literal_Constraint & rhs)
 }
 
 bool
-ETCL_Literal_Constraint::operator> (const ETCL_Literal_Constraint & rhs)
+ETCL_Literal_Constraint::operator> (ETCL_Literal_Constraint const & rhs)
 {
   bool return_value = false;
   Literal_Type widest_type = this->widest_type (rhs);
@@ -235,7 +235,7 @@ ETCL_Literal_Constraint::operator> (const ETCL_Literal_Constraint & rhs)
   switch (widest_type)
     {
     case ACE_ETCL_STRING:
-      return_value = (ACE_OS::strcmp ((const char*) *this, (const char*) rhs) > 0);
+      return_value = (ACE_OS::strcmp ((char const*) *this, (char const*) rhs) > 0);
       break;
     case ACE_ETCL_DOUBLE:
       return_value = (ACE_CDR::Double) *this > (ACE_CDR::Double) rhs;
@@ -255,7 +255,7 @@ ETCL_Literal_Constraint::operator> (const ETCL_Literal_Constraint & rhs)
 }
 
 ETCL_Literal_Constraint
-ETCL_Literal_Constraint::operator+ (const ETCL_Literal_Constraint & rhs)
+ETCL_Literal_Constraint::operator+ (ETCL_Literal_Constraint const & rhs)
 {
   Literal_Type widest_type = this->widest_type (rhs);
 
@@ -283,7 +283,7 @@ ETCL_Literal_Constraint::operator+ (const ETCL_Literal_Constraint & rhs)
 }
 
 ETCL_Literal_Constraint
-ETCL_Literal_Constraint::operator- (const ETCL_Literal_Constraint & rhs)
+ETCL_Literal_Constraint::operator- (ETCL_Literal_Constraint const & rhs)
 {
   Literal_Type widest_type = this->widest_type (rhs);
 
@@ -311,7 +311,7 @@ ETCL_Literal_Constraint::operator- (const ETCL_Literal_Constraint & rhs)
 }
 
 ETCL_Literal_Constraint
-ETCL_Literal_Constraint::operator* (const ETCL_Literal_Constraint & rhs)
+ETCL_Literal_Constraint::operator* (ETCL_Literal_Constraint const & rhs)
 {
   Literal_Type widest_type = this->widest_type (rhs);
 
@@ -339,7 +339,7 @@ ETCL_Literal_Constraint::operator* (const ETCL_Literal_Constraint & rhs)
 }
 
 ETCL_Literal_Constraint
-ETCL_Literal_Constraint::operator/ (const ETCL_Literal_Constraint & rhs)
+ETCL_Literal_Constraint::operator/ (ETCL_Literal_Constraint const & rhs)
 {
   Literal_Type widest_type = this->widest_type (rhs);
 
@@ -393,7 +393,7 @@ ETCL_Literal_Constraint::operator- ()
 }
 
 Literal_Type
-ETCL_Literal_Constraint::widest_type (const ETCL_Literal_Constraint & rhs)
+ETCL_Literal_Constraint::widest_type (ETCL_Literal_Constraint const & rhs)
 {
   Literal_Type rhs_type = rhs.expr_type ();
   Literal_Type return_value = rhs_type;

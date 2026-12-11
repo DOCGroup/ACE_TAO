@@ -48,7 +48,7 @@ Random_File::size() const
 }
 
 bool
-Random_File::open(const ACE_TCHAR* filename, size_t block_size)
+Random_File::open(ACE_TCHAR const* filename, size_t block_size)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, false);
   this->block_size_ = block_size;
@@ -85,7 +85,7 @@ Random_File::open(const ACE_TCHAR* filename, size_t block_size)
 }
 
 bool
-Random_File::write(const size_t block_number, void* buf, bool atomic)
+Random_File::write(size_t const block_number, void* buf, bool atomic)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, false);
   if (DEBUG_LEVEL > 8) ORBSVCS_DEBUG ((LM_DEBUG,
@@ -120,7 +120,7 @@ Random_File::write(const size_t block_number, void* buf, bool atomic)
 }
 
 bool
-Random_File::read(const size_t block_number, void* buf)
+Random_File::read(size_t const block_number, void* buf)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, false);
   if (DEBUG_LEVEL > 8) ORBSVCS_DEBUG ((LM_DEBUG,
@@ -141,7 +141,7 @@ Random_File::read(const size_t block_number, void* buf)
 }
 
 bool
-Random_File::seek(const size_t block_number)
+Random_File::seek(size_t const block_number)
 {
   ssize_t destloc = block_number * this->block_size_;
   bool result = (destloc == this->ACE_FILE::seek(destloc, SEEK_SET));

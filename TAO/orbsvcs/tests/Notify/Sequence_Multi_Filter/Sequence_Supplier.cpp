@@ -26,7 +26,7 @@
 const int PER_BATCH = 4;
 static TAO_Notify_Tests_SequencePushSupplier* supplier_1 = 0;
 static int num_batches = 10;
-static const ACE_TCHAR *ior_output_file = ACE_TEXT ("supplier.ior");
+static ACE_TCHAR const *ior_output_file = ACE_TEXT ("supplier.ior");
 
 // ******************************************************************
 // Subroutine Section
@@ -124,7 +124,7 @@ create_supplieradmin (CosNotifyChannelAdmin::EventChannel_ptr ec)
 static void
 SendEvents (int id)
 {
-  static const char* types[] = { "good", "bad", "ugly" };
+  static char const* types[] = { "good", "bad", "ugly" };
   CosNotification::EventBatch events;
 
   CosNotification::StructuredEvent event;
@@ -168,7 +168,7 @@ SendEvents (int id)
   {
     supplier_1->send_events(events);
   }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
   {
     e._tao_print_exception ("Error: Supplier exception: ");
   }
@@ -257,7 +257,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       }
     }
   }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
   {
     e._tao_print_exception ("Error: Supplier exception: ");
     status = 1;

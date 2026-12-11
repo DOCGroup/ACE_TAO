@@ -73,7 +73,7 @@ EC_Driver::run (int argc, ACE_TCHAR* argv[])
 
       this->run_cleanup ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("EC_Driver::run");
       ++retval;
@@ -674,7 +674,7 @@ EC_Driver::parse_args (int &argc, ACE_TCHAR *argv [])
 
   while (arg_shifter.is_anything_left ())
     {
-      const ACE_TCHAR *arg = arg_shifter.get_current ();
+      ACE_TCHAR const *arg = arg_shifter.get_current ();
 
       if (ACE_OS::strcmp (arg, ACE_TEXT("-verbose")) == 0)
         {
@@ -944,7 +944,7 @@ EC_Driver::decode_supplier_cookie (void* cookie) const
 
 void
 EC_Driver::consumer_push (void*,
-                          const RtecEventComm::EventSet&)
+                          RtecEventComm::EventSet const&)
 {
 }
 

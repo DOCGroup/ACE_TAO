@@ -32,7 +32,7 @@ Client_Task::svc ()
           this->reply_gen_->get_big_reply ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception Caught\n");
       return -1;
@@ -58,7 +58,7 @@ Client_Task::validate_connection ()
         {
           this->reply_gen_->ping ();
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
         }
     }

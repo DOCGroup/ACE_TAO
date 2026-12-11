@@ -97,7 +97,7 @@ Client_Task::narrow_servant (CORBA::ORB_ptr orb)
                             0);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught trying to narrow servant\n");
       return 0;
@@ -123,7 +123,7 @@ Client_Task::run_test ()
 
       test_end = ACE_OS::gethrtime ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       return 0;
     }
@@ -161,7 +161,7 @@ Client_Task::svc ()
           this->latency_.sample (now - start);
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       return 0;
     }
@@ -170,7 +170,7 @@ Client_Task::svc ()
 
 void
 Client_Task::accumulate_and_dump (ACE_Basic_Stats &totals,
-                                  const ACE_TCHAR *msg,
+                                  ACE_TCHAR const *msg,
                                   ACE_High_Res_Timer::global_scale_factor_type gsf)
 {
   totals.accumulate (this->latency_);

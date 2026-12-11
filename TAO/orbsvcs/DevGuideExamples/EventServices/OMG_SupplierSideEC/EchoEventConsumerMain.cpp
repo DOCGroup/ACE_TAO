@@ -29,7 +29,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       try {
         // Find the EchoEventChannel.
         obj = root_context->resolve_str("CosEventService");
-      } catch (const CosNaming::NamingContext::NotFound&) {
+      } catch (CosNaming::NamingContext::NotFound const&) {
         // Sleep for a second and try again
         ACE_OS::sleep(1);
       }
@@ -84,7 +84,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
     return 0;
   }
-  catch(const CORBA::Exception& exc)
+  catch(CORBA::Exception const& exc)
   {
     std::cerr << "Caught CORBA::Exception" << std::endl << exc << std::endl;
   }

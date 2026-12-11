@@ -152,7 +152,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
     }
 
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught in main:");
       return 1;
@@ -202,7 +202,7 @@ Worker::svc ()
                       "(%P|%t) unexpected result = %d\n",
                       r));
       }
-      catch (const CORBA::OBJECT_NOT_EXIST &)
+      catch (CORBA::OBJECT_NOT_EXIST const &)
         {
           ACE_DEBUG ((LM_DEBUG, "(%P|%t)received OBJECT_NOT_EXIST \n"));
           if (!this->done_)
@@ -211,7 +211,7 @@ Worker::svc ()
               received_ex_kind_ |= TAO::FOE_OBJECT_NOT_EXIST;
             }
         }
-      catch (const CORBA::COMM_FAILURE &)
+      catch (CORBA::COMM_FAILURE const &)
         {
           ACE_DEBUG ((LM_DEBUG, "(%P|%t)received COMM_FAILURE \n"));
           if (!this->done_)
@@ -220,7 +220,7 @@ Worker::svc ()
               received_ex_kind_ |= TAO::FOE_COMM_FAILURE;
             }
         }
-      catch (const CORBA::TRANSIENT &)
+      catch (CORBA::TRANSIENT const &)
         {
           ACE_DEBUG ((LM_DEBUG, "(%P|%t)received TRANSIENT \n"));
           if (!this->done_)
@@ -229,7 +229,7 @@ Worker::svc ()
               received_ex_kind_ |= TAO::FOE_TRANSIENT;
             }
         }
-      catch (const CORBA::INV_OBJREF &)
+      catch (CORBA::INV_OBJREF const &)
         {
           ACE_DEBUG ((LM_DEBUG, "(%P|%t)received INV_OBJREF \n"));
           if (!this->done_)
@@ -239,7 +239,7 @@ Worker::svc ()
             }
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Unexpected exception caught");
     }

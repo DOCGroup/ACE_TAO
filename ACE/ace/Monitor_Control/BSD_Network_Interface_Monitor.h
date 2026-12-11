@@ -38,7 +38,7 @@ namespace ACE
     class MONITOR_CONTROL_Export BSD_Network_Interface_Monitor
     {
     protected:
-      BSD_Network_Interface_Monitor (const ACE_TCHAR *lookup_str);
+      BSD_Network_Interface_Monitor (ACE_TCHAR const *lookup_str);
 
       /// Platform-specific implementation.
       void update_i ();

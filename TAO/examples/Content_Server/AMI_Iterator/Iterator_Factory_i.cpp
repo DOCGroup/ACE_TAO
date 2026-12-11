@@ -8,7 +8,7 @@
 #include "ace/OS_NS_string.h"
 
 void
-Iterator_Factory_i::get_iterator (const char *pathname,
+Iterator_Factory_i::get_iterator (char const *pathname,
                                   Web_Server::Content_Iterator_out contents,
                                   Web_Server::Metadata_Type_out metadata)
 {

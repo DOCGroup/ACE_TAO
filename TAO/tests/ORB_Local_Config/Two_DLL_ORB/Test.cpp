@@ -7,7 +7,7 @@
 //the README.
 // #define TEST_WITH_SSLIOP
 
-const ACE_TCHAR*
+ACE_TCHAR const*
 config_file_name ()
 {
   // ASCII (UTF-8) encoded Service Configurator file.

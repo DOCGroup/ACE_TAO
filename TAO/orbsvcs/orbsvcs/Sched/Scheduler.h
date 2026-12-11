@@ -54,7 +54,7 @@ public:
   // Map some types to simplify re-use.
 
   /// Objects are named by unique strings.
-  using Object_Name = const char *;
+  using Object_Name = char const *;
 
   static const mode_t CURRENT_MODE;
 
@@ -118,9 +118,9 @@ public:
    */
   virtual void init (const int minimum_priority,
                      const int maximum_priority,
-                     const char *runtime_filename = nullptr,
-                     const char *rt_info_filename = nullptr,
-                     const char *timeline_filename = nullptr) = 0;
+                     char const *runtime_filename = nullptr,
+                     char const *rt_info_filename = nullptr,
+                     char const *timeline_filename = nullptr) = 0;
 
   // = Registers a task.
   /**
@@ -225,7 +225,7 @@ public:
   void output_level (const u_int level) { output_level_ = level; }
 
   static int add_dependency(RT_Info* rt_info,
-                            const Dependency_Info& d);
+                            Dependency_Info const& d);
 
   static int number_of_dependencies(RT_Info* rt_info);
   static int number_of_dependencies(RT_Info& rt_info);
@@ -234,7 +234,7 @@ public:
   static void export_to_file (RT_Info&, FILE* file);
 
   /// provide the thread priority and queue type for the given priority level
-  virtual int dispatch_configuration (const Preemption_Priority &p_priority,
+  virtual int dispatch_configuration (Preemption_Priority const &p_priority,
                                       OS_Thread_Priority& priority,
                                       Dispatching_Type & d_type);
 

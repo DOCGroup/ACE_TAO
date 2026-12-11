@@ -63,7 +63,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
            << setw (2) << setfill ('0') << tod.minute << ":"
            << setw (2) << setfill ('0') << tod.second << endl;
     }
-  catch  (const CORBA::Exception &x)
+  catch  (CORBA::Exception const &x)
     {
       x._tao_print_exception ("Who is the culprit\n");
       cerr << "Uncaught CORBA exception" << endl;

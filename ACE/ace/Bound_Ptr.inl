@@ -129,7 +129,7 @@ ACE_Strong_Bound_Ptr<X, ACE_LOCK>::ACE_Strong_Bound_Ptr (X *p)
 }
 
 template <class X, class ACE_LOCK> inline
-ACE_Strong_Bound_Ptr<X, ACE_LOCK>::ACE_Strong_Bound_Ptr (const ACE_Strong_Bound_Ptr<X, ACE_LOCK> &r)
+ACE_Strong_Bound_Ptr<X, ACE_LOCK>::ACE_Strong_Bound_Ptr (ACE_Strong_Bound_Ptr<X, ACE_LOCK> const &r)
   : counter_ (r.counter_),
     ptr_ (r.ptr_)
 {
@@ -137,7 +137,7 @@ ACE_Strong_Bound_Ptr<X, ACE_LOCK>::ACE_Strong_Bound_Ptr (const ACE_Strong_Bound_
 }
 
 template <class X, class ACE_LOCK> inline
-ACE_Strong_Bound_Ptr<X, ACE_LOCK>::ACE_Strong_Bound_Ptr (const ACE_Weak_Bound_Ptr<X, ACE_LOCK> &r)
+ACE_Strong_Bound_Ptr<X, ACE_LOCK>::ACE_Strong_Bound_Ptr (ACE_Weak_Bound_Ptr<X, ACE_LOCK> const &r)
   : counter_ (r.counter_),
     ptr_ (r.ptr_)
 {
@@ -160,7 +160,7 @@ ACE_Strong_Bound_Ptr<X, ACE_LOCK>::~ACE_Strong_Bound_Ptr ()
 }
 
 template <class X, class ACE_LOCK> inline void
-ACE_Strong_Bound_Ptr<X, ACE_LOCK>::operator = (const ACE_Strong_Bound_Ptr<X, ACE_LOCK> &rhs)
+ACE_Strong_Bound_Ptr<X, ACE_LOCK>::operator = (ACE_Strong_Bound_Ptr<X, ACE_LOCK> const &rhs)
 {
   // This will work if &r == this, by first increasing the ref count, but
   // why go through all that?
@@ -177,7 +177,7 @@ ACE_Strong_Bound_Ptr<X, ACE_LOCK>::operator = (const ACE_Strong_Bound_Ptr<X, ACE
 }
 
 template <class X, class ACE_LOCK> inline void
-ACE_Strong_Bound_Ptr<X, ACE_LOCK>::operator = (const ACE_Weak_Bound_Ptr<X, ACE_LOCK> &rhs)
+ACE_Strong_Bound_Ptr<X, ACE_LOCK>::operator = (ACE_Weak_Bound_Ptr<X, ACE_LOCK> const &rhs)
 {
   // This will work if &r == this, by first increasing the ref count, but
   // why go through all that?
@@ -204,13 +204,13 @@ ACE_Strong_Bound_Ptr<X, ACE_LOCK>::operator = (const ACE_Weak_Bound_Ptr<X, ACE_L
 }
 
 template <class X, class ACE_LOCK> inline bool
-ACE_Strong_Bound_Ptr<X, ACE_LOCK>::operator== (const ACE_Strong_Bound_Ptr<X, ACE_LOCK> &r) const
+ACE_Strong_Bound_Ptr<X, ACE_LOCK>::operator== (ACE_Strong_Bound_Ptr<X, ACE_LOCK> const &r) const
 {
   return this->ptr_ == r.ptr_;
 }
 
 template <class X, class ACE_LOCK> inline bool
-ACE_Strong_Bound_Ptr<X, ACE_LOCK>::operator== (const ACE_Weak_Bound_Ptr<X, ACE_LOCK> &r) const
+ACE_Strong_Bound_Ptr<X, ACE_LOCK>::operator== (ACE_Weak_Bound_Ptr<X, ACE_LOCK> const &r) const
 {
   // Use the weak pointer's operator== since it will check for null.
   return r == *this;
@@ -223,13 +223,13 @@ ACE_Strong_Bound_Ptr<X, ACE_LOCK>::operator== (X *p) const
 }
 
 template <class X, class ACE_LOCK> inline bool
-ACE_Strong_Bound_Ptr<X, ACE_LOCK>::operator!= (const ACE_Strong_Bound_Ptr<X, ACE_LOCK> &r) const
+ACE_Strong_Bound_Ptr<X, ACE_LOCK>::operator!= (ACE_Strong_Bound_Ptr<X, ACE_LOCK> const &r) const
 {
   return this->ptr_ != r.ptr_;
 }
 
 template <class X, class ACE_LOCK> inline bool
-ACE_Strong_Bound_Ptr<X, ACE_LOCK>::operator!= (const ACE_Weak_Bound_Ptr<X, ACE_LOCK> &r) const
+ACE_Strong_Bound_Ptr<X, ACE_LOCK>::operator!= (ACE_Weak_Bound_Ptr<X, ACE_LOCK> const &r) const
 {
   // Use the weak pointer's operator!= since it will check for null.
   return r != *this;
@@ -284,7 +284,7 @@ ACE_Weak_Bound_Ptr<X, ACE_LOCK>::ACE_Weak_Bound_Ptr (X *p)
 }
 
 template <class X, class ACE_LOCK> inline
-ACE_Weak_Bound_Ptr<X, ACE_LOCK>::ACE_Weak_Bound_Ptr (const ACE_Weak_Bound_Ptr<X, ACE_LOCK> &r)
+ACE_Weak_Bound_Ptr<X, ACE_LOCK>::ACE_Weak_Bound_Ptr (ACE_Weak_Bound_Ptr<X, ACE_LOCK> const &r)
   : counter_ (r.counter_),
     ptr_ (r.ptr_)
 {
@@ -292,7 +292,7 @@ ACE_Weak_Bound_Ptr<X, ACE_LOCK>::ACE_Weak_Bound_Ptr (const ACE_Weak_Bound_Ptr<X,
 }
 
 template <class X, class ACE_LOCK> inline
-ACE_Weak_Bound_Ptr<X, ACE_LOCK>::ACE_Weak_Bound_Ptr (const ACE_Strong_Bound_Ptr<X, ACE_LOCK> &r)
+ACE_Weak_Bound_Ptr<X, ACE_LOCK>::ACE_Weak_Bound_Ptr (ACE_Strong_Bound_Ptr<X, ACE_LOCK> const &r)
   : counter_ (r.counter_),
     ptr_ (r.ptr_)
 {
@@ -306,7 +306,7 @@ ACE_Weak_Bound_Ptr<X, ACE_LOCK>::~ACE_Weak_Bound_Ptr ()
 }
 
 template <class X, class ACE_LOCK> inline void
-ACE_Weak_Bound_Ptr<X, ACE_LOCK>::operator = (const ACE_Weak_Bound_Ptr<X, ACE_LOCK> &rhs)
+ACE_Weak_Bound_Ptr<X, ACE_LOCK>::operator = (ACE_Weak_Bound_Ptr<X, ACE_LOCK> const &rhs)
 {
   // This will work if &rhs == this, by first increasing the ref count
   COUNTER *new_counter = rhs.counter_;
@@ -317,7 +317,7 @@ ACE_Weak_Bound_Ptr<X, ACE_LOCK>::operator = (const ACE_Weak_Bound_Ptr<X, ACE_LOC
 }
 
 template <class X, class ACE_LOCK> inline void
-ACE_Weak_Bound_Ptr<X, ACE_LOCK>::operator = (const ACE_Strong_Bound_Ptr<X, ACE_LOCK> &rhs)
+ACE_Weak_Bound_Ptr<X, ACE_LOCK>::operator = (ACE_Strong_Bound_Ptr<X, ACE_LOCK> const &rhs)
 {
   // This will work if &rhs == this, by first increasing the ref count
   COUNTER *new_counter = rhs.counter_;
@@ -328,7 +328,7 @@ ACE_Weak_Bound_Ptr<X, ACE_LOCK>::operator = (const ACE_Strong_Bound_Ptr<X, ACE_L
 }
 
 template <class X, class ACE_LOCK> inline bool
-ACE_Weak_Bound_Ptr<X, ACE_LOCK>::operator== (const ACE_Weak_Bound_Ptr<X, ACE_LOCK> &r) const
+ACE_Weak_Bound_Ptr<X, ACE_LOCK>::operator== (ACE_Weak_Bound_Ptr<X, ACE_LOCK> const &r) const
 {
   // A weak pointer must behave as though it is automatically set to null
   // if the underlying object has been deleted.
@@ -339,7 +339,7 @@ ACE_Weak_Bound_Ptr<X, ACE_LOCK>::operator== (const ACE_Weak_Bound_Ptr<X, ACE_LOC
 }
 
 template <class X, class ACE_LOCK> inline bool
-ACE_Weak_Bound_Ptr<X, ACE_LOCK>::operator== (const ACE_Strong_Bound_Ptr<X, ACE_LOCK> &r) const
+ACE_Weak_Bound_Ptr<X, ACE_LOCK>::operator== (ACE_Strong_Bound_Ptr<X, ACE_LOCK> const &r) const
 {
   // A weak pointer must behave as though it is automatically set to null
   // if the underlying object has been deleted.
@@ -361,7 +361,7 @@ ACE_Weak_Bound_Ptr<X, ACE_LOCK>::operator== (X *p) const
 }
 
 template <class X, class ACE_LOCK> inline bool
-ACE_Weak_Bound_Ptr<X, ACE_LOCK>::operator!= (const ACE_Weak_Bound_Ptr<X, ACE_LOCK> &r) const
+ACE_Weak_Bound_Ptr<X, ACE_LOCK>::operator!= (ACE_Weak_Bound_Ptr<X, ACE_LOCK> const &r) const
 {
   // A weak pointer must behave as though it is automatically set to null
   // if the underlying object has been deleted.
@@ -372,7 +372,7 @@ ACE_Weak_Bound_Ptr<X, ACE_LOCK>::operator!= (const ACE_Weak_Bound_Ptr<X, ACE_LOC
 }
 
 template <class X, class ACE_LOCK> inline bool
-ACE_Weak_Bound_Ptr<X, ACE_LOCK>::operator!= (const ACE_Strong_Bound_Ptr<X, ACE_LOCK> &r) const
+ACE_Weak_Bound_Ptr<X, ACE_LOCK>::operator!= (ACE_Strong_Bound_Ptr<X, ACE_LOCK> const &r) const
 {
   // A weak pointer must behave as though it is automatically set to null
   // if the underlying object has been deleted.

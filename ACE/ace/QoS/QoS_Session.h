@@ -78,7 +78,7 @@ public:
   /// confirm if this QoS session was subscribed to by the socket.
   virtual int qos (ACE_SOCK *socket,
                    ACE_QoS_Manager *qos_manager,
-                   const ACE_QoS &ace_qos) = 0;
+                   ACE_QoS const &ace_qos) = 0;
 
   /**
    * Sets the QoS for this session object to ace_qos. Does not
@@ -88,7 +88,7 @@ public:
    * method e.g. inside the dgram_mcast.subscribe () where the QoS for
    * the socket is set through ACE_OS::join_leaf ().
    */
-  virtual void qos (const ACE_QoS &ace_qos) = 0;
+  virtual void qos (ACE_QoS const &ace_qos) = 0;
 
   /**
    * This is called from handle_qos () method of the the QoS Event
@@ -123,7 +123,7 @@ public:
   virtual ACE_INET_Addr dest_addr () const = 0;
 
   /// Set the destination address for this session.
-  virtual void dest_addr (const ACE_INET_Addr &dest_addr) = 0;
+  virtual void dest_addr (ACE_INET_Addr const &dest_addr) = 0;
 
   /// Get the source port for this session.
   virtual u_short source_port () const = 0;

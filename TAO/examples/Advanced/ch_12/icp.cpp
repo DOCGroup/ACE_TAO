@@ -27,7 +27,7 @@ enum DeviceType { thermometer, thermostat };
 struct DeviceState
 {                // State for a device
   DeviceType type;
-  const char *model;
+  char const *model;
   string location;
   short nominal_temp;   // For thermostats only
 };
@@ -136,7 +136,7 @@ class ThermostatInSameRoom
 public:
   ThermostatInSameRoom (const StateMap::iterator &pos):
     m_pos (pos) {}
-  bool operator () (pair<const unsigned long, DeviceState> &p) const
+  bool operator () (pair<unsigned long const, DeviceState> &p) const
   {
     return p.second.type == thermostat
       && p.second.location == m_pos->second.location;
@@ -201,7 +201,7 @@ actual_temp (const StateMap::iterator & pos)
 extern "C"
 int
 ICP_get (unsigned long id,
-         const char * attr,
+         char const * attr,
          void *value,
          size_t len)
 {
@@ -257,7 +257,7 @@ ICP_get (unsigned long id,
 
 extern "C"
 int
-ICP_set (unsigned long id, const char * attr, const void * value)
+ICP_set (unsigned long id, char const * attr, void const * value)
 {
   // Look for id in state map
   StateMap::iterator pos = dstate.find (id);
@@ -267,7 +267,7 @@ ICP_set (unsigned long id, const char * attr, const void * value)
   // Change either location or nominal temp, depending on attr.
   if (ACE_OS::strcmp (attr, "location") == 0)
     {
-      pos->second.location.assign ((const char *)value, MAXSTR - 1);
+      pos->second.location.assign ((char const *)value, MAXSTR - 1);
     }
   else if (ACE_OS::strcmp (attr, "nominal_temp") == 0)
     {

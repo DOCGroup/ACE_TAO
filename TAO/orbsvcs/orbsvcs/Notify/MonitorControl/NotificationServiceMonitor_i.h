@@ -38,47 +38,47 @@ public:
 
   /// Get the data from a single statistic
   virtual Monitor::Data*
-  get_statistic (const char* name);
+  get_statistic (char const* name);
 
   /// Get the data from multiple statistic instances
   virtual Monitor::DataList*
-  get_statistics (const Monitor::NameList& names);
+  get_statistics (Monitor::NameList const& names);
 
   /// Get the data from multiple statistic instances and clear them
   /// directly afterward
   virtual Monitor::DataList*
-  get_and_clear_statistics (const Monitor::NameList& names);
+  get_and_clear_statistics (Monitor::NameList const& names);
 
   /// Clear the data from multiple statistic instances
-  virtual void clear_statistics (const Monitor::NameList& names);
+  virtual void clear_statistics (Monitor::NameList const& names);
 
   /// Shut down an event channel by name
-  virtual void shutdown_event_channel (const char* name);
+  virtual void shutdown_event_channel (char const* name);
 
   /// Remove a consumer by name
-  virtual void remove_consumer (const char* name);
+  virtual void remove_consumer (char const* name);
 
   /// Remove a supplier by name
-  virtual void remove_supplier (const char* name);
+  virtual void remove_supplier (char const* name);
 
   /// Remove a consumer admin by name
-  virtual void remove_consumeradmin (const char* name);
+  virtual void remove_consumeradmin (char const* name);
 
   /// Remove a supplier admin by name
-  virtual void remove_supplieradmin (const char* name);
+  virtual void remove_supplieradmin (char const* name);
 
   /// Call shutdown() on the ORB if one was provided during construction
   virtual void shutdown ();
 
 private:
-  void send_control_command (const char* name, const char* cmd);
+  void send_control_command (char const* name, char const* cmd);
 
   void get_data (Monitor_Point_Registry* registry,
-                 const char* name,
+                 char const* name,
                  Monitor::Data& data);
 
   void get_invalid_names (Monitor_Point_Registry* registry,
-                          const Monitor::NameList& names,
+                          Monitor::NameList const& names,
                           Monitor::NameList& invalid);
 
   CORBA::ORB_var orb_;

@@ -8,7 +8,7 @@ const char *UPTIME = "uptime";
 const char *HUMIDITY = "humidity";
 const char *TEMPERATURE = "temperature";
 
-void addCommand (iovec [], const char *)
+void addCommand (iovec [], char const *)
 {}
 
 int ACE_TMAIN (int, ACE_TCHAR *[])

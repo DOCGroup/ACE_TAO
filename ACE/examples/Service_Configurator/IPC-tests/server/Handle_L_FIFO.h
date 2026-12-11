@@ -26,12 +26,12 @@ public:
   virtual int fini ();
 
 private:
-  int open (const ACE_TCHAR *rendezvous_fifo);
+  int open (ACE_TCHAR const *rendezvous_fifo);
   virtual ACE_HANDLE get_handle () const;
   virtual int handle_input (ACE_HANDLE fd);
   virtual int handle_close (ACE_HANDLE fd, ACE_Reactor_Mask);
 
-  static const ACE_TCHAR *DEFAULT_RENDEZVOUS;
+  static ACE_TCHAR const *DEFAULT_RENDEZVOUS;
 };
 
 extern ACE_Service_Object_Type lf;

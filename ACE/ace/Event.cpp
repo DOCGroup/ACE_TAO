@@ -18,7 +18,7 @@ template <class TIME_POLICY>
 ACE_Event_T<TIME_POLICY>::ACE_Event_T (int manual_reset,
                                        int initial_state,
                                        int type,
-                                       const ACE_TCHAR *name,
+                                       ACE_TCHAR const *name,
                                        void *arg,
                                        LPSECURITY_ATTRIBUTES sa)
   : ACE_Event_Base ()

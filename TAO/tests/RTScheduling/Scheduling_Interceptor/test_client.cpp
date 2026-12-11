@@ -80,7 +80,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
           RTScheduling::Current_var current = RTScheduling::Current::_narrow (current_obj.in ());
 
-          const char * name = 0;
+          char const * name = 0;
           CORBA::Policy_ptr sched_param = 0;
           CORBA::Policy_ptr implicit_sched_param = 0;
 
@@ -98,13 +98,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
           current->end_scheduling_segment (name);
         }
-      catch (const CORBA::THREAD_CANCELLED& )
+      catch (CORBA::THREAD_CANCELLED const& )
         {
           ACE_DEBUG ((LM_DEBUG,
             "Distributable Thread Cancelled - Expected Exception\n"));
           server->shutdown ();
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("Caught exception:");
 
@@ -113,7 +113,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught unexpected exception:");
 

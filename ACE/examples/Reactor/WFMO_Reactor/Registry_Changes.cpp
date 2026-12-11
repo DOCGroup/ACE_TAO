@@ -20,7 +20,7 @@
 
 static int stop_test = 0;
 static HKEY context_to_monitor = HKEY_CURRENT_USER;
-static const ACE_TCHAR *temp_context_name = ACE_TEXT ("ACE temporary context");
+static ACE_TCHAR const *temp_context_name = ACE_TEXT ("ACE temporary context");
 
 class Event_Handler : public ACE_Event_Handler
 {

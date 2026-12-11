@@ -8,7 +8,7 @@
 #include "tao/ORB_Constants.h"
 #include "ace/OS_NS_strings.h"
 
-static const char prefix_[] = "uiop";
+static char const prefix_[] = "uiop";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -26,7 +26,7 @@ TAO_UIOP_Protocol_Factory::match_prefix (const ACE_CString &prefix)
   return (ACE_OS::strcasecmp (prefix.c_str (), ::prefix_) == 0);
 }
 
-const char *
+char const *
 TAO_UIOP_Protocol_Factory::prefix () const
 {
   return ::prefix_;

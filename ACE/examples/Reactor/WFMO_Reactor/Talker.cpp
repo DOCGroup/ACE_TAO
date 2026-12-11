@@ -168,14 +168,14 @@ public:
    * out the message and reinitiate a read.  Otherwise, fail.  In both
    * cases, delete the message sent.
    */
-  virtual void handle_read_stream (const ACE_Asynch_Read_Stream::Result &result);
+  virtual void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result);
 
   /**
    * This method will be called when an asynchronous write completes on a strea_m.
    * One of our asynchronous writes to the remote peer has completed.
    * Make sure it succeeded and then delete the message.
    */
-  virtual void handle_write_stream (const ACE_Asynch_Write_Stream::Result &result);
+  virtual void handle_write_stream (ACE_Asynch_Write_Stream::Result const &result);
 
   /**
    * Get the I/O handle used by this <handler>. This method will be
@@ -348,7 +348,7 @@ Peer_Handler::open (void *)
 // Make sure it succeeded and then delete the message.
 
 void
-Peer_Handler::handle_write_stream (const ACE_Asynch_Write_Stream::Result &result)
+Peer_Handler::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
 {
   if (result.bytes_transferred () <= 0)
     ACE_DEBUG ((LM_DEBUG, "(%t) %p bytes = %d\n", "Message failed",
@@ -365,7 +365,7 @@ Peer_Handler::handle_write_stream (const ACE_Asynch_Write_Stream::Result &result
 
 
 void
-Peer_Handler::handle_read_stream (const ACE_Asynch_Read_Stream::Result &result)
+Peer_Handler::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
 {
   if (result.bytes_transferred () > 0 &&
       this->mb_.length () > 0)

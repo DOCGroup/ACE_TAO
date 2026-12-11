@@ -35,7 +35,7 @@ public:
   virtual ~Grid_Client_i ();
 
   /// Execute the methods.
-  virtual int run (const char *, int, ACE_TCHAR *[]);
+  virtual int run (char const *, int, ACE_TCHAR *[]);
 
   /// Parses the command line arguments.
   virtual int parse_args (int argc, ACE_TCHAR *argv[]);

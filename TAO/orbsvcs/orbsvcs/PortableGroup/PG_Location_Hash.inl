@@ -3,7 +3,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE CORBA::ULong
 TAO_PG_Location_Hash::operator() (
-  const PortableGroup::Location &location) const
+  PortableGroup::Location const &location) const
 {
   // @todo Interim implementation until we figure out what to do when a
   //       location has multiple components.

@@ -21,7 +21,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->run();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       ACE_DEBUG ((LM_DEBUG, "server failed to start\n"));
       return 1;

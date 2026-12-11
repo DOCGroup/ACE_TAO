@@ -68,34 +68,34 @@ public:
   /// send header, filename, trailer to the handle.
   virtual void transmit_file (JAWS_IO_Handler *ioh,
                               ACE_HANDLE file,
-                              const char *header,
+                              char const *header,
                               unsigned int header_size,
-                              const char *trailer,
+                              char const *trailer,
                               unsigned int trailer_size) = 0;
 
   /// send header, filename, trailer to the handle.
   virtual void transmit_file (JAWS_IO_Handler *ioh,
-                              const char *filename,
-                              const char *header,
+                              char const *filename,
+                              char const *header,
                               unsigned int header_size,
-                              const char *trailer,
+                              char const *trailer,
                               unsigned int trailer_size) = 0;
 
   /// read data from the handle and store in filename.
   virtual void receive_file (JAWS_IO_Handler *ioh,
-                             const char *filename,
+                             char const *filename,
                              void *initial_data,
                              unsigned int initial_data_length,
                              unsigned int entire_length) = 0;
 
   /// send a confirmation message to the handle.
   virtual void send_confirmation_message (JAWS_IO_Handler *ioh,
-                                          const char *buffer,
+                                          char const *buffer,
                                           unsigned int length) = 0;
 
   /// send an error message to the handle.
   virtual void send_error_message (JAWS_IO_Handler *ioh,
-                                   const char *buffer,
+                                   char const *buffer,
                                    unsigned int length) = 0;
 
 protected:
@@ -127,35 +127,35 @@ public:
 
   virtual void transmit_file (JAWS_IO_Handler *ioh,
                               ACE_HANDLE handle,
-                              const char *header,
+                              char const *header,
                               unsigned int header_size,
-                              const char *trailer,
+                              char const *trailer,
                               unsigned int trailer_size);
 
   virtual void transmit_file (JAWS_IO_Handler *ioh,
-                              const char *filename,
-                              const char *header,
+                              char const *filename,
+                              char const *header,
                               unsigned int header_size,
-                              const char *trailer,
+                              char const *trailer,
                               unsigned int trailer_size);
 
   virtual void receive_file (JAWS_IO_Handler *ioh,
-                             const char *filename,
+                             char const *filename,
                              void *initial_data,
                              unsigned int initial_data_length,
                              unsigned int entire_length);
 
   virtual void send_confirmation_message (JAWS_IO_Handler *ioh,
-                                          const char *buffer,
+                                          char const *buffer,
                                           unsigned int length);
 
   virtual void send_error_message (JAWS_IO_Handler *ioh,
-                                   const char *buffer,
+                                   char const *buffer,
                                    unsigned int length);
 
 protected:
   virtual void send_message (JAWS_IO_Handler *ioh,
-                             const char *buffer,
+                             char const *buffer,
                              unsigned int length);
 };
 
@@ -186,30 +186,30 @@ public:
 
   virtual void transmit_file (JAWS_IO_Handler *ioh,
                               ACE_HANDLE handle,
-                              const char *header,
+                              char const *header,
                               unsigned int header_size,
-                              const char *trailer,
+                              char const *trailer,
                               unsigned int trailer_size);
 
   virtual void transmit_file (JAWS_IO_Handler *ioh,
-                              const char *filename,
-                              const char *header,
+                              char const *filename,
+                              char const *header,
                               unsigned int header_size,
-                              const char *trailer,
+                              char const *trailer,
                               unsigned int trailer_size);
 
   virtual void receive_file (JAWS_IO_Handler *ioh,
-                             const char *filename,
+                             char const *filename,
                              void *initial_data,
                              unsigned int initial_data_length,
                              unsigned int entire_length);
 
   virtual void send_confirmation_message (JAWS_IO_Handler *ioh,
-                                          const char *buffer,
+                                          char const *buffer,
                                           unsigned int length);
 
   virtual void send_error_message (JAWS_IO_Handler *ioh,
-                                   const char *buffer,
+                                   char const *buffer,
                                    unsigned int length);
 
 #ifdef ACE_LYNXOS_MAJOR
@@ -226,7 +226,7 @@ public:
 
 protected:
   virtual void send_message (JAWS_IO_Handler *ioh,
-                             const char *buffer,
+                             char const *buffer,
                              unsigned int length,
                              long act);
 };

@@ -80,8 +80,8 @@ ACE_TPQ_Entry::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-ACE_TPQ_Entry::ACE_TPQ_Entry (const ACE_Token_Proxy *new_proxy,
-                              const ACE_TCHAR *client_id)
+ACE_TPQ_Entry::ACE_TPQ_Entry (ACE_Token_Proxy const *new_proxy,
+                              ACE_TCHAR const *client_id)
   : cond_var_ (lock_),
     next_ (0),
     // This const typecast is safe.
@@ -123,7 +123,7 @@ ACE_TPQ_Entry::ACE_TPQ_Entry ()
   ACE_TRACE ("ACE_TPQ_Entry::ACE_TPQ_Entry null const.");
 }
 
-ACE_TPQ_Entry::ACE_TPQ_Entry (const ACE_TPQ_Entry &rhs)
+ACE_TPQ_Entry::ACE_TPQ_Entry (ACE_TPQ_Entry const &rhs)
 : cond_var_ (lock_)
 {
   ACE_TRACE ("ACE_TPQ_Entry::ACE_TPQ_Entry copy const.");
@@ -136,7 +136,7 @@ ACE_TPQ_Entry::~ACE_TPQ_Entry ()
 }
 
 void
-ACE_TPQ_Entry::operator= (const ACE_TPQ_Entry& rhs)
+ACE_TPQ_Entry::operator= (ACE_TPQ_Entry const& rhs)
 {
   ACE_TRACE ("ACE_TPQ_Entry::operator=");
   if (&rhs == this)
@@ -148,7 +148,7 @@ ACE_TPQ_Entry::operator= (const ACE_TPQ_Entry& rhs)
 }
 
 void
-ACE_TPQ_Entry::client_id (const ACE_TCHAR *id)
+ACE_TPQ_Entry::client_id (ACE_TCHAR const *id)
 {
   ACE_TRACE ("ACE_TPQ_Entry::client_id");
 
@@ -175,8 +175,8 @@ ACE_TSS_TPQ_Entry::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-ACE_TSS_TPQ_Entry::ACE_TSS_TPQ_Entry (const ACE_Token_Proxy *proxy,
-                                      const ACE_TCHAR *client_id)
+ACE_TSS_TPQ_Entry::ACE_TSS_TPQ_Entry (ACE_Token_Proxy const *proxy,
+                                      ACE_TCHAR const *client_id)
 : proxy_ (proxy),
   client_id_ (client_id)
 {
@@ -377,7 +377,7 @@ ACE_Token_Proxy_Queue::member (const ACE_TCHAR *id)
 */
 
 void
-ACE_Token_Proxy_Queue::remove (const ACE_TPQ_Entry *remove_me)
+ACE_Token_Proxy_Queue::remove (ACE_TPQ_Entry const *remove_me)
 {
   ACE_TRACE ("ACE_Token_Proxy_Queue::remove");
   // sanity
@@ -438,7 +438,7 @@ ACE_Mutex_Token::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-ACE_Mutex_Token::ACE_Mutex_Token (const ACE_TCHAR *name)
+ACE_Mutex_Token::ACE_Mutex_Token (ACE_TCHAR const *name)
 {
   ACE_TRACE ("ACE_Mutex_Token::ACE_Mutex_Token");
 
@@ -612,7 +612,7 @@ ACE_Mutex_Token::release (ACE_TPQ_Entry *caller)
 
 int
 ACE_Mutex_Token::owners (OWNER_STACK &stack,
-                         const ACE_TCHAR *id)
+                         ACE_TCHAR const *id)
 {
   ACE_TRACE ("ACE_Mutex_Token::owners");
   if (this->owner () != 0)
@@ -628,7 +628,7 @@ ACE_Mutex_Token::owners (OWNER_STACK &stack,
 }
 
 int
-ACE_Mutex_Token::is_waiting_for (const ACE_TCHAR *id)
+ACE_Mutex_Token::is_waiting_for (ACE_TCHAR const *id)
 {
   ACE_TRACE ("ACE_Mutex_Token::is_waiting_for");
   // If there is no owner, or <id> is the owner, return false.
@@ -650,7 +650,7 @@ ACE_Mutex_Token::is_waiting_for (const ACE_TCHAR *id)
 }
 
 int
-ACE_Mutex_Token::is_owner (const ACE_TCHAR *id)
+ACE_Mutex_Token::is_owner (ACE_TCHAR const *id)
 {
   ACE_TRACE ("ACE_Mutex_Token::is_owner");
   // If there is an owner, return whether it is <id>.
@@ -694,7 +694,7 @@ ACE_RW_Token::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-ACE_RW_Token::ACE_RW_Token (const ACE_TCHAR *name)
+ACE_RW_Token::ACE_RW_Token (ACE_TCHAR const *name)
 : num_writers_ (0)
 {
   ACE_TRACE ("ACE_RW_Token::ACE_RW_Token");
@@ -964,7 +964,7 @@ ACE_RW_Token::notify_new_owner (ACE_TPQ_Entry *old_owner)
 
 int
 ACE_RW_Token::owners (OWNER_STACK &stack,
-                      const ACE_TCHAR *id)
+                      ACE_TCHAR const *id)
 {
   ACE_TRACE ("ACE_RW_Token::owners");
 
@@ -1008,7 +1008,7 @@ ACE_RW_Token::owners (OWNER_STACK &stack,
 }
 
 int
-ACE_RW_Token::is_waiting_for (const ACE_TCHAR *id)
+ACE_RW_Token::is_waiting_for (ACE_TCHAR const *id)
 {
   ACE_TRACE ("ACE_RW_Token::is_waiting_for");
   // If there is no owner, or <id> is the owner, return false.
@@ -1031,7 +1031,7 @@ ACE_RW_Token::is_waiting_for (const ACE_TCHAR *id)
 }
 
 int
-ACE_RW_Token::is_owner (const ACE_TCHAR *id)
+ACE_RW_Token::is_owner (ACE_TCHAR const *id)
 {
   ACE_TRACE ("ACE_RW_Token::is_owner");
   // If there is no owner, return false.
@@ -1081,13 +1081,13 @@ ACE_Token_Proxy::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 ACE_Token_Proxy::client_id () const
 {
   ACE_TRACE ("ACE_Token_Proxy::client_id");
   // Thread-specific.
-  const ACE_TPQ_Entry *temp = this->waiter_.operator->();
-  const ACE_TCHAR *id = temp->client_id ();
+  ACE_TPQ_Entry const *temp = this->waiter_.operator->();
+  ACE_TCHAR const *id = temp->client_id ();
 
   if (id == 0)
     return ACE_TEXT ("ERROR NO CLIENT ID");
@@ -1096,20 +1096,20 @@ ACE_Token_Proxy::client_id () const
 }
 
 void
-ACE_Token_Proxy::client_id (const ACE_TCHAR *client_id)
+ACE_Token_Proxy::client_id (ACE_TCHAR const *client_id)
 {
   ACE_TRACE ("ACE_Token_Proxy::client_id");
   this->waiter_->client_id (client_id);
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 ACE_Token_Proxy::owner_id ()
 {
   ACE_TRACE ("ACE_Token_Proxy::owner_id");
   return this->token_->owner_id ();
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 ACE_Token_Proxy::name () const
 {
   ACE_TRACE ("ACE_Token_Proxy::name");
@@ -1131,7 +1131,7 @@ ACE_Token_Proxy::ACE_Token_Proxy ()
 // be obtained through the token manager.  Also, we don't copy any
 // waiter info.  A copied Proxy does *not* inherit client_id.
 
-ACE_Token_Proxy::ACE_Token_Proxy (const ACE_Token_Proxy &)
+ACE_Token_Proxy::ACE_Token_Proxy (ACE_Token_Proxy const &)
   : token_ (0),
     waiter_ (this, 0)
 {
@@ -1153,7 +1153,7 @@ ACE_Token_Proxy::~ACE_Token_Proxy ()
 }
 
 int
-ACE_Token_Proxy::open (const ACE_TCHAR *token_name,
+ACE_Token_Proxy::open (ACE_TCHAR const *token_name,
                        int ignore_deadlock,
                        int debug)
 {
@@ -1468,13 +1468,13 @@ ACE_Token_Proxy::tryacquire_write (void (*sleep_hook)(void *))
   return this->tryacquire (sleep_hook);
 }
 
-ACE_Token_Name::ACE_Token_Name (const ACE_TCHAR *token_name)
+ACE_Token_Name::ACE_Token_Name (ACE_TCHAR const *token_name)
 {
   ACE_TRACE ("ACE_Token_Name::ACE_Token_Name");
   this->name (token_name);
 }
 
-ACE_Token_Name::ACE_Token_Name (const ACE_Token_Name &rhs)
+ACE_Token_Name::ACE_Token_Name (ACE_Token_Name const &rhs)
 {
   ACE_TRACE ("ACE_Token_Name::ACE_Token_Name");
   this->name (rhs.name ());
@@ -1513,7 +1513,7 @@ ACE_Local_Mutex::clone () const
 }
 
 ACE_Tokens *
-ACE_Local_Mutex::create_token (const ACE_TCHAR *name)
+ACE_Local_Mutex::create_token (ACE_TCHAR const *name)
 {
   ACE_Tokens *temp = nullptr;
   ACE_NEW_RETURN (temp,
@@ -1533,7 +1533,7 @@ ACE_Local_RLock::~ACE_Local_RLock ()
 }
 
 ACE_Tokens *
-ACE_Local_RLock::create_token (const ACE_TCHAR *name)
+ACE_Local_RLock::create_token (ACE_TCHAR const *name)
 {
   ACE_Tokens *temp = nullptr;
   ACE_NEW_RETURN (temp,
@@ -1567,7 +1567,7 @@ ACE_Local_WLock::~ACE_Local_WLock ()
 }
 
 ACE_Tokens *
-ACE_Local_WLock::create_token (const ACE_TCHAR *name)
+ACE_Local_WLock::create_token (ACE_TCHAR const *name)
 {
   ACE_Tokens *temp = nullptr;
   ACE_NEW_RETURN (temp,

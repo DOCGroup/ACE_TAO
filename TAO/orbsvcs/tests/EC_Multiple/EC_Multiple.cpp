@@ -54,7 +54,7 @@ Test_ECG::Test_ECG ()
 }
 
 void
-print_priority_info (const char *const name)
+print_priority_info (char const *const name)
 {
 #if defined (ACE_HAS_PTHREADS)
 #if defined (ACE_HAS_PTHREADS)
@@ -551,11 +551,11 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
       tv.set (5, 0);
       orb->run (&tv);
     }
-  catch (const CORBA::SystemException& sys_ex)
+  catch (CORBA::SystemException const& sys_ex)
     {
       sys_ex._tao_print_exception ("SYS_EX");
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("NON SYS EX");
     }
@@ -564,7 +564,7 @@ Test_ECG::run (int argc, ACE_TCHAR* argv[])
 
 RtecEventChannelAdmin::EventChannel_ptr
 Test_ECG::get_ec (CosNaming::NamingContext_ptr naming_context,
-                  const char* process_name)
+                  char const* process_name)
 {
   const int bufsize = 512;
   char buf[bufsize];
@@ -686,7 +686,7 @@ Test_ECG::activate_suppliers (RtecEventChannelAdmin::EventChannel_ptr local_ec)
                                          local_ec);
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       throw;
     }
@@ -768,7 +768,7 @@ Test_ECG::connect_ecg (RtecEventChannelAdmin::EventChannel_ptr local_ec,
 void
 Test_ECG::push_supplier (void * /* cookie */,
                          RtecEventChannelAdmin::ProxyPushConsumer_ptr consumer,
-                         const RtecEventComm::EventSet &events)
+                         RtecEventComm::EventSet const &events)
 {
   this->wait_until_ready ();
   // ACE_DEBUG ((LM_DEBUG, "(%P|%t) events sent by supplier\n"));
@@ -794,7 +794,7 @@ Test_ECG::push_supplier (void * /* cookie */,
 void
 Test_ECG::push_consumer (void *consumer_cookie,
                          ACE_hrtime_t arrival,
-                         const RtecEventComm::EventSet &events)
+                         RtecEventComm::EventSet const &events)
 {
   int ID =
     (reinterpret_cast<Test_Consumer**> (consumer_cookie)
@@ -819,7 +819,7 @@ Test_ECG::push_consumer (void *consumer_cookie,
 
   for (u_int i = 0; i < events.length (); ++i)
     {
-      const RtecEventComm::Event& e = events[i];
+      RtecEventComm::Event const& e = events[i];
 
       if (e.header.type == ACE_ES_EVENT_SHUTDOWN)
         {
@@ -967,7 +967,7 @@ Test_ECG::dump_results ()
 }
 
 void
-Test_ECG::dump_results (const ACE_TCHAR* name, Stats& stats)
+Test_ECG::dump_results (ACE_TCHAR const* name, Stats& stats)
 {
   // @@ We are reporting the information without specifics about
   double usec = ACE_U64_TO_U32 (stats.total_time_) / 1000.0;
@@ -1183,11 +1183,11 @@ Test_Supplier::Test_Supplier (Test_ECG *test,
 }
 
 void
-Test_Supplier::open (const char* name,
+Test_Supplier::open (char const* name,
                      int event_a,
                      int event_b,
                      int message_count,
-                     const RtecScheduler::Period_t& rate,
+                     RtecScheduler::Period_t const& rate,
                      RtecEventChannelAdmin::EventChannel_ptr ec)
 {
   this->event_a_ = event_a;
@@ -1256,8 +1256,8 @@ Test_Supplier::close ()
 }
 
 void
-Test_Supplier::activate (const char* name,
-                         const RtecScheduler::Period_t& rate,
+Test_Supplier::activate (char const* name,
+                         RtecScheduler::Period_t const& rate,
                          RtecEventChannelAdmin::EventChannel_ptr ec)
 {
   RtecScheduler::Scheduler_ptr server =
@@ -1316,7 +1316,7 @@ Test_Supplier::activate (const char* name,
 }
 
 void
-Test_Supplier::push (const RtecEventComm::EventSet& events)
+Test_Supplier::push (RtecEventComm::EventSet const& events)
 {
 #if 0
    const int bufsize = 128;
@@ -1337,7 +1337,7 @@ Test_Supplier::push (const RtecEventComm::EventSet& events)
 
   for (u_int i = 0; i < events.length (); ++i)
     {
-      const RtecEventComm::Event& e = events[i];
+      RtecEventComm::Event const& e = events[i];
       if (e.header.type != ACE_ES_EVENT_INTERVAL_TIMEOUT)
         continue;
 
@@ -1399,7 +1399,7 @@ Test_Consumer::Test_Consumer (Test_ECG *test,
 }
 
 void
-Test_Consumer::open (const char* name,
+Test_Consumer::open (char const* name,
                      int event_a, int event_b,
                      RtecEventChannelAdmin::EventChannel_ptr ec)
 {
@@ -1455,7 +1455,7 @@ Test_Consumer::close ()
 }
 
 void
-Test_Consumer::push (const RtecEventComm::EventSet& events)
+Test_Consumer::push (RtecEventComm::EventSet const& events)
 {
   ACE_hrtime_t arrival = ACE_OS::gethrtime ();
   this->test_->push_consumer (this->cookie_, arrival, events);

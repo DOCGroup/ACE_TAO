@@ -9,7 +9,7 @@
 
 #include "ace/OS_NS_strings.h"
 
-static const char the_prefix[] = "COIOP";
+static char const the_prefix[] = "COIOP";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -25,7 +25,7 @@ TAO_COIOP_Protocol_Factory::match_prefix (const ACE_CString &prefix)
   return (ACE_OS::strcasecmp (prefix.c_str (), ::the_prefix) == 0);
 }
 
-const char *
+char const *
 TAO_COIOP_Protocol_Factory::prefix () const
 {
   return ::the_prefix;

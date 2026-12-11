@@ -35,7 +35,7 @@ namespace
   /// consumed. This could create problems if
   /// the data that follows the newline is binary.
   template<typename T>
-  void read_integer(const char * format, T & i,
+  void read_integer(char const * format, T & i,
                     TAO::Storable_Base::Storable_State & state,
                     FILE * fl)
   {
@@ -125,7 +125,7 @@ namespace
 }
 
 TAO::Storable_FlatFileStream::Storable_FlatFileStream (const ACE_CString & file,
-                                                       const char * mode,
+                                                       char const * mode,
                                                        bool use_backup,
                                                        bool retry_on_ebadf)
   : Storable_Base(use_backup, retry_on_ebadf)
@@ -177,7 +177,7 @@ TAO::Storable_FlatFileStream::open()
 {
   // For now, three flags exist "r", "w",  and "c"
   int flags = 0;
-  const char *fdmode = nullptr;
+  char const *fdmode = nullptr;
   if( ACE_OS::strchr(mode_.c_str(), 'r') )
     if( ACE_OS::strchr(mode_.c_str(), 'w') )
       flags = O_RDWR, fdmode = "w+";
@@ -536,14 +536,14 @@ TAO::Storable_FlatFileStream::operator >> (ACE_INT64 &i)
 
 
 TAO::Storable_Base &
-TAO::Storable_FlatFileStream::operator << (const TAO_OutputCDR & cdr)
+TAO::Storable_FlatFileStream::operator << (TAO_OutputCDR const & cdr)
 {
   unsigned int const length =
     ACE_Utils::truncate_cast<unsigned int> (cdr.total_length ());
   *this << length;
-  for (const ACE_Message_Block *i = cdr.begin (); i != nullptr; i = i->cont ())
+  for (ACE_Message_Block const *i = cdr.begin (); i != nullptr; i = i->cont ())
     {
-      const char *bytes = i->rd_ptr ();
+      char const *bytes = i->rd_ptr ();
       size_t const len = i->length ();
       this->write (len, bytes);
     }
@@ -551,7 +551,7 @@ TAO::Storable_FlatFileStream::operator << (const TAO_OutputCDR & cdr)
 }
 
 size_t
-TAO::Storable_FlatFileStream::write (size_t size, const char * bytes)
+TAO::Storable_FlatFileStream::write (size_t size, char const * bytes)
 {
   return ACE_OS::fwrite (bytes, size, 1, fl_);
 }
@@ -701,7 +701,7 @@ TAO::Storable_FlatFileFactory::is_nfs (const ACE_CString& directory)
 {
   bool ret = false;
 #if defined (ACE_HAS_MNTENT)
-  const char *dir = directory.c_str();
+  char const *dir = directory.c_str();
   char rpath [PATH_MAX];
   if (*dir != '/')
     {
@@ -737,7 +737,7 @@ TAO::Storable_FlatFileFactory::is_nfs (const ACE_CString& directory)
   size_t match = 0;
   size_t dirlen = ACE_OS::strlen(dir);
   struct mntent *ent = nullptr;
-  const char *fname = "/etc/mtab";
+  char const *fname = "/etc/mtab";
   FILE *mt = ::setmntent(fname,"r");
   if (mt == nullptr)
     {
@@ -787,7 +787,7 @@ TAO::Storable_FlatFileFactory::get_directory () const
 
 TAO::Storable_Base *
 TAO::Storable_FlatFileFactory::create_stream (const ACE_CString & file,
-                                              const char * mode,
+                                              char const * mode,
                                               bool )
 {
   TAO::Storable_Base *stream = nullptr;

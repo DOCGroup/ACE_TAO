@@ -80,7 +80,7 @@ ClientRequestInterceptor::send_request (
         }
 
     }
-  catch (const PortableInterceptor::InvalidSlot& ex)
+  catch (PortableInterceptor::InvalidSlot const& ex)
     {
       ex._tao_print_exception ("Exception thrown in ""send_request()\n");
 

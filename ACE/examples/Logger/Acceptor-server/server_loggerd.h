@@ -40,8 +40,8 @@ public:
 protected:
   // = Demultiplexing hooks.
   virtual int handle_input (ACE_HANDLE);
-  virtual int handle_timeout (const ACE_Time_Value &tv,
-                              const void *arg);
+  virtual int handle_timeout (ACE_Time_Value const &tv,
+                              void const *arg);
 
 private:
   char peer_name_[MAXHOSTNAMELEN + 1];

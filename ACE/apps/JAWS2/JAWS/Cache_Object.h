@@ -20,13 +20,13 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 class JAWS_Cache_Object
 {
 public:
-  JAWS_Cache_Object (const void *, size_t);
+  JAWS_Cache_Object (void const *, size_t);
   virtual ~JAWS_Cache_Object ();
 
   void *internal () const;
   void internal (void *);
 
-  const void *data () const;
+  void const *data () const;
   size_t size () const;
   unsigned int count () const;
 
@@ -53,7 +53,7 @@ protected:
 
 private:
   void *internal_;
-  const void *data_;
+  void const *data_;
   size_t size_;
 
   time_t last_access_;
@@ -66,7 +66,7 @@ private:
 class JAWS_Referenced_Cache_Object : public JAWS_Cache_Object
 {
 public:
-  JAWS_Referenced_Cache_Object (const void *, size_t);
+  JAWS_Referenced_Cache_Object (void const *, size_t);
   virtual ~JAWS_Referenced_Cache_Object ();
 
   virtual ACE_Lock & lock ();
@@ -85,7 +85,7 @@ private:
 class JAWS_Counted_Cache_Object : public JAWS_Cache_Object
 {
 public:
-  JAWS_Counted_Cache_Object (const void *, size_t);
+  JAWS_Counted_Cache_Object (void const *, size_t);
   virtual ~JAWS_Counted_Cache_Object ();
 
   virtual ACE_Lock & lock ();
@@ -111,7 +111,7 @@ public:
 
   int open (ACE_Allocator *alloc = 0);
 
-  virtual JAWS_Cache_Object * create (const void *, size_t) = 0;
+  virtual JAWS_Cache_Object * create (void const *, size_t) = 0;
   virtual void destroy (JAWS_Cache_Object *) = 0;
 
 protected:
@@ -124,7 +124,7 @@ public:
   JAWS_Referenced_Cache_Object_Factory (ACE_Allocator *alloc = 0);
   virtual ~JAWS_Referenced_Cache_Object_Factory ();
 
-  virtual JAWS_Cache_Object * create (const void *, size_t);
+  virtual JAWS_Cache_Object * create (void const *, size_t);
   virtual void destroy (JAWS_Cache_Object *);
 };
 
@@ -134,7 +134,7 @@ public:
   JAWS_Counted_Cache_Object_Factory (ACE_Allocator *alloc = 0);
   virtual ~JAWS_Counted_Cache_Object_Factory ();
 
-  virtual JAWS_Cache_Object * create (const void *, size_t);
+  virtual JAWS_Cache_Object * create (void const *, size_t);
   virtual void destroy (JAWS_Cache_Object *);
 };
 

@@ -51,9 +51,9 @@ public:
   virtual ~TAO_Notify_SequenceProxyPushSupplier ();
 
 
-  virtual const char * get_proxy_type_name () const;
+  virtual char const * get_proxy_type_name () const;
 
-  virtual void load_attrs (const TAO_Notify::NVPList& attrs);
+  virtual void load_attrs (TAO_Notify::NVPList const& attrs);
   virtual void validate ();
 
   virtual void configure(TAO_Notify_ConsumerAdmin & admin, CosNotifyChannelAdmin::ProxyID_out proxy_id);

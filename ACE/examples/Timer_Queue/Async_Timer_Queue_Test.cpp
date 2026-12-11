@@ -21,8 +21,8 @@
 
 // Hook method that is called to handle the expiration of a timer.
 int
-Async_Timer_Handler::handle_timeout (const ACE_Time_Value &tv,
-                                     const void *arg)
+Async_Timer_Handler::handle_timeout (ACE_Time_Value const &tv,
+                                     void const *arg)
 {
   // Print some information here (note that this is not strictly
   // signal-safe since the ACE logging mechanism uses functions that
@@ -112,7 +112,7 @@ Async_Timer_Queue::cancel (long timer_id)
 {
   ACE_DEBUG ((LM_DEBUG, "canceling %d\n", timer_id));
 
-  const void *act = nullptr;
+  void const *act = nullptr;
 
   if (this->tq_.cancel (timer_id, &act) == -1)
     ACE_ERROR ((LM_ERROR, "%p\n", "cancel_timer"));

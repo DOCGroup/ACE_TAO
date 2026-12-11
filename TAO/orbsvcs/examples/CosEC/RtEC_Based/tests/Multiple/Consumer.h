@@ -52,7 +52,7 @@ public:
   void disconnect ();
 
   /// push the event to the consumer.
-  virtual void push (const CORBA::Any &data);
+  virtual void push (CORBA::Any const &data);
 
   /// disconnect the consumer from the EC.
   virtual void disconnect_push_consumer ();

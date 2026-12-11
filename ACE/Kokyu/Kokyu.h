@@ -59,13 +59,13 @@ namespace Kokyu
   {
   public:
     Dispatcher () = default;
-    Dispatcher (const Dispatcher &) = delete;
+    Dispatcher (Dispatcher const &) = delete;
     Dispatcher (Dispatcher &&) = delete;
-    Dispatcher &operator= (const Dispatcher &) = delete;
+    Dispatcher &operator= (Dispatcher const &) = delete;
     Dispatcher &operator= (Dispatcher &&) = delete;
 
     /// Dispatch a command object based on the qos info supplied.
-    int dispatch (const Dispatch_Command*, const QoSDescriptor&);
+    int dispatch (Dispatch_Command const*, QoSDescriptor const&);
 
     /// Shut down the dispatcher. The dispatcher will stop processing requests.
     int shutdown ();
@@ -98,9 +98,9 @@ namespace Kokyu
   class Kokyu_Export Dispatcher_Factory
   {
   public:
-    Dispatcher_Factory (const Dispatcher_Factory &) = delete;
+    Dispatcher_Factory (Dispatcher_Factory const &) = delete;
     Dispatcher_Factory (Dispatcher_Factory &&) = delete;
-    Dispatcher_Factory &operator= (const Dispatcher_Factory &) = delete;
+    Dispatcher_Factory &operator= (Dispatcher_Factory const &) = delete;
     Dispatcher_Factory &operator= (Dispatcher_Factory &&) = delete;
 
     /**
@@ -113,7 +113,7 @@ namespace Kokyu
       * @return pointer to the dispatcher.
       */
     static Dispatcher*
-    create_dispatcher (const Dispatcher_Attributes& attr);
+    create_dispatcher (Dispatcher_Attributes const& attr);
   };
 } //end of namespace
 

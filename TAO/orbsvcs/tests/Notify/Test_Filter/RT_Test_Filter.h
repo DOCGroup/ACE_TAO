@@ -40,12 +40,12 @@ public:
 protected:
   virtual char * constraint_grammar ();
 
-  virtual CosNotifyFilter::ConstraintInfoSeq * add_constraints (const CosNotifyFilter::ConstraintExpSeq & constraint_list);
+  virtual CosNotifyFilter::ConstraintInfoSeq * add_constraints (CosNotifyFilter::ConstraintExpSeq const & constraint_list);
 
-  virtual void modify_constraints (const CosNotifyFilter::ConstraintIDSeq & del_list,
-                                   const CosNotifyFilter::ConstraintInfoSeq & modify_list);
+  virtual void modify_constraints (CosNotifyFilter::ConstraintIDSeq const & del_list,
+                                   CosNotifyFilter::ConstraintInfoSeq const & modify_list);
 
-  virtual CosNotifyFilter::ConstraintInfoSeq * get_constraints (const CosNotifyFilter::ConstraintIDSeq & id_list);
+  virtual CosNotifyFilter::ConstraintInfoSeq * get_constraints (CosNotifyFilter::ConstraintIDSeq const & id_list);
 
   virtual CosNotifyFilter::ConstraintInfoSeq * get_all_constraints ();
 
@@ -53,11 +53,11 @@ protected:
 
   virtual void destroy ();
 
-  virtual CORBA::Boolean match (const CORBA::Any & filterable_data);
+  virtual CORBA::Boolean match (CORBA::Any const & filterable_data);
 
-  virtual CORBA::Boolean match_structured (const CosNotification::StructuredEvent & filterable_data);
+  virtual CORBA::Boolean match_structured (CosNotification::StructuredEvent const & filterable_data);
 
-  virtual CORBA::Boolean match_typed (const CosNotification::PropertySeq & filterable_data);
+  virtual CORBA::Boolean match_typed (CosNotification::PropertySeq const & filterable_data);
 
   virtual CosNotifyFilter::CallbackID attach_callback (CosNotifyComm::NotifySubscribe_ptr callback);
 

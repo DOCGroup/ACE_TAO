@@ -55,7 +55,7 @@ ACE_TMAIN (int, ACE_TCHAR **)
 
       ORBB->destroy();
     }
-  catch(const CORBA::Exception& ex)
+  catch(CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Unhandled exception caught");
       return -1;

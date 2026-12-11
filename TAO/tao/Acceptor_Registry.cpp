@@ -47,7 +47,7 @@ TAO_Acceptor_Registry::endpoint_count ()
 }
 
 bool
-TAO_Acceptor_Registry::is_collocated (const TAO_MProfile &mprofile)
+TAO_Acceptor_Registry::is_collocated (TAO_MProfile const &mprofile)
 {
   TAO_AcceptorSetIterator const end = this->end ();
   CORBA::ULong const count = mprofile.profile_count ();
@@ -58,7 +58,7 @@ TAO_Acceptor_Registry::is_collocated (const TAO_MProfile &mprofile)
     {
       for (TAO_PHandle j = 0; j != count; ++j)
         {
-          const TAO_Profile *profile = mprofile.get_profile (j);
+          TAO_Profile const *profile = mprofile.get_profile (j);
 
           // @@ We need to invoke a nonconst <endpoint> method on
           //    <profile>.  The content of profile/endpoint will not
@@ -107,7 +107,7 @@ TAO_Acceptor_Registry::get_acceptor (CORBA::ULong tag)
 int
 TAO_Acceptor_Registry::open (TAO_ORB_Core *orb_core,
                              ACE_Reactor *reactor,
-                             const TAO_EndpointSet &endpoint_set,
+                             TAO_EndpointSet const &endpoint_set,
                              bool ignore_address)
 {
   if (endpoint_set.is_empty ()
@@ -164,7 +164,7 @@ TAO_Acceptor_Registry::open (TAO_ORB_Core *orb_core,
       // to open explicitly on IPv6 ANY *and* IPv4 ANY.
 
       // Now get the list of available protocol factories.
-      const TAO_ProtocolFactorySetItor end =
+      TAO_ProtocolFactorySetItor const end =
         orb_core->protocol_factories ()->end ();
 
       // extract the protocol prefix
@@ -190,10 +190,10 @@ TAO_Acceptor_Registry::open (TAO_ORB_Core *orb_core,
       // Now count the number of commas.  That number will be the
       // remaining number of endpoints in the current endpoint
       // specification.
-      const char *ep_end =
+      char const *ep_end =
         ep->c_str () + std::strlen (ep->c_str ());
 
-      for (const char *e = std::strchr (ep->c_str (), ',');
+      for (char const *e = std::strchr (ep->c_str (), ',');
            e != nullptr && e != ep_end;
            e = std::strchr (e, ','))
         {
@@ -252,7 +252,7 @@ TAO_Acceptor_Registry::open (TAO_ORB_Core *orb_core,
       //    than protocols.
 
       // Now get the list of available protocol factories.
-      const TAO_ProtocolFactorySetItor end =
+      TAO_ProtocolFactorySetItor const end =
         orb_core->protocol_factories ()->end ();
 
       bool found = false;
@@ -310,7 +310,7 @@ TAO_Acceptor_Registry::open (TAO_ORB_Core *orb_core,
 // server for each protocol.
 int TAO_Acceptor_Registry::open_default (TAO_ORB_Core *orb_core,
                                          ACE_Reactor *reactor,
-                                         const char *options)
+                                         char const *options)
 {
   // Flag that indicates at least one endpoint was opened.  If one
   // wasn't opened then there is a problem.
@@ -332,7 +332,7 @@ int TAO_Acceptor_Registry::open_default (TAO_ORB_Core *orb_core,
       // Number of acceptors to set up
       size_t acceptor_count = 0;
 
-      const TAO_ProtocolFactorySetItor end = pfs->end ();
+      TAO_ProtocolFactorySetItor const end = pfs->end ();
 
       // Loop through all the loaded protocols...
       for (TAO_ProtocolFactorySetItor i = pfs->begin (); i != end; ++i)
@@ -484,7 +484,7 @@ int TAO_Acceptor_Registry::open_default (TAO_ORB_Core *orb_core,
                       -1);
     }
 
-  const TAO_ProtocolFactorySetItor end = pfs->end ();
+  TAO_ProtocolFactorySetItor const end = pfs->end ();
 
   // Loop through all the loaded protocols...
   for (TAO_ProtocolFactorySetItor i = pfs->begin (); i != end; ++i)
@@ -539,7 +539,7 @@ TAO_Acceptor_Registry::open_default (TAO_ORB_Core *orb_core,
                                      int major,
                                      int minor,
                                      TAO_ProtocolFactorySetItor &factory,
-                                     const char *options)
+                                     char const *options)
 {
   // No endpoints were specified, we let each protocol pick its own
   // default endpoint.
@@ -579,7 +579,7 @@ TAO_Acceptor_Registry::open_default_i (TAO_ORB_Core *orb_core,
                                        int minor,
                                        TAO_ProtocolFactorySetItor &factory,
                                        TAO_Acceptor* acceptor,
-                                       const char *options)
+                                       char const *options)
 {
   // Initialize the acceptor to listen on a default endpoint.
   if (acceptor->open_default (orb_core, reactor, major, minor, options) == -1)
@@ -674,7 +674,7 @@ TAO_Acceptor_Registry::open_i (TAO_ORB_Core *orb_core,
   ACE_CString options_tmp;
   this->extract_endpoint_options (addrs, options_tmp, (*factory)->factory ());
 
-  const char *options = nullptr;
+  char const *options = nullptr;
 
   if (options_tmp.length () > 0)
     {
@@ -684,7 +684,7 @@ TAO_Acceptor_Registry::open_i (TAO_ORB_Core *orb_core,
   char *last_addr = nullptr;
   std::unique_ptr<char[]> addr_str (addrs.rep ());
 
-  const char *astr = ACE_OS::strtok_r (addr_str.get (), ",", &last_addr);
+  char const *astr = ACE_OS::strtok_r (addr_str.get (), ",", &last_addr);
 
   // Iterate over the addrs specified in the endpoint.
 

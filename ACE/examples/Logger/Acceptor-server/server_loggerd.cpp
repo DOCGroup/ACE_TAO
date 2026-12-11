@@ -75,8 +75,8 @@ using Logging_Acceptor = ACE_Acceptor<Logging_Handler, ACE_SOCK_ACCEPTOR>;
 Logging_Handler::Logging_Handler () = default;
 
 int
-Logging_Handler::handle_timeout (const ACE_Time_Value &,
-                                 const void *arg)
+Logging_Handler::handle_timeout (ACE_Time_Value const &,
+                                 void const *arg)
 {
 #if defined (ACE_NDEBUG)
   ACE_UNUSED_ARG (arg);

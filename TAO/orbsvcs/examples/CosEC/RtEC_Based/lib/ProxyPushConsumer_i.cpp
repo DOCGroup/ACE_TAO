@@ -70,7 +70,7 @@ TAO_CosEC_PushSupplierWrapper::disconnect_push_supplier ()
   // list.
 }
 
-TAO_CosEC_ProxyPushConsumer_i::TAO_CosEC_ProxyPushConsumer_i (const RtecEventChannelAdmin::SupplierQOS &qos,
+TAO_CosEC_ProxyPushConsumer_i::TAO_CosEC_ProxyPushConsumer_i (RtecEventChannelAdmin::SupplierQOS const &qos,
                                                               RtecEventChannelAdmin::ProxyPushConsumer_ptr proxypushconsumer)
   : qos_ (qos),
     proxypushconsumer_ (RtecEventChannelAdmin::ProxyPushConsumer::_duplicate (proxypushconsumer)),
@@ -83,7 +83,7 @@ TAO_CosEC_ProxyPushConsumer_i::~TAO_CosEC_ProxyPushConsumer_i ()
 }
 
 void
-TAO_CosEC_ProxyPushConsumer_i::push (const CORBA::Any &data)
+TAO_CosEC_ProxyPushConsumer_i::push (CORBA::Any const &data)
 {
   RtecEventComm::Event buffer[1];
   // Create an event set that does not own the buffer....

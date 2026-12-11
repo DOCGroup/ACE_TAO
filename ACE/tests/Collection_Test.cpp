@@ -22,7 +22,7 @@ UglyThing::UglyThing (void* alloc, deletion_func dfunc)
 }
 
 bool
-UglyThing::operator== (const UglyThing& r) const
+UglyThing::operator== (UglyThing const& r) const
 {
   return this->alloc_ == r.alloc_;
 }
@@ -36,7 +36,7 @@ using ARRAY_DATA = int;
 using ARRAY = ACE_Array<ARRAY_DATA>;
 using ARRAY_ITERATOR = ACE_Array_Iterator<ARRAY_DATA>;
 
-void iterate_const(const UNBOUNDED_SET& set)
+void iterate_const(UNBOUNDED_SET const& set)
 {
   {
     UNBOUNDED_SET_CONST_ITERATOR iterator (set);

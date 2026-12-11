@@ -86,7 +86,7 @@ public:
 
   /// Insert a new service record.  Returns -1 when the service repository
   /// is full and 0 on success.
-  int insert (const ACE_Service_Type *sr);
+  int insert (ACE_Service_Type const *sr);
 
   /**
    * Locate a named entry in the service table, optionally ignoring
@@ -104,8 +104,8 @@ public:
    * @retval -2 Named service was found, but is suspended and
    *            @a ignore_suspended is true.
    */
-  int find (const ACE_TCHAR name[],
-            const ACE_Service_Type **srp = 0,
+  int find (ACE_TCHAR const name[],
+            ACE_Service_Type const **srp = 0,
             bool ignore_suspended = true) const;
 
   /// Remove an existing service record. If @a sr == 0, the service record
@@ -113,14 +113,14 @@ public:
   /// the service's record is removed from the repository, but not deleted;
   /// *sr receives the service record pointer and the caller is responsible
   /// for properly disposing of it.
-  int remove (const ACE_TCHAR name[], ACE_Service_Type **sr = 0);
+  int remove (ACE_TCHAR const name[], ACE_Service_Type **sr = 0);
 
   // = Liveness control
   /// Resume a service record.
-  int resume (const ACE_TCHAR name[], const ACE_Service_Type **srp = 0);
+  int resume (ACE_TCHAR const name[], ACE_Service_Type const **srp = 0);
 
   /// Suspend a service record.
-  int suspend (const ACE_TCHAR name[], const ACE_Service_Type **srp = 0);
+  int suspend (ACE_TCHAR const name[], ACE_Service_Type const **srp = 0);
 
   /// Return the current size of the repository.
   size_t current_size () const;
@@ -140,7 +140,7 @@ protected:
   /// Remove an existing service record. It requires @a sr != 0, which
   /// receives the service record pointer and the caller is
   /// responsible for properly disposing of it.
-  int remove_i (const ACE_TCHAR[], ACE_Service_Type **sr);
+  int remove_i (ACE_TCHAR const[], ACE_Service_Type **sr);
 
   /**
    * Locate a named entry in the service table, optionally ignoring
@@ -162,9 +162,9 @@ protected:
    * @retval -2 Named service was found, but is suspended and
    *            @a ignore_suspended is true.
    */
-  int find_i (const ACE_TCHAR service_name[],
+  int find_i (ACE_TCHAR const service_name[],
               size_t &slot,
-              const ACE_Service_Type **srp = 0,
+              ACE_Service_Type const **srp = 0,
               bool ignore_suspended = true) const;
 
   /// @brief Relocate (static) services to another DLL.
@@ -182,7 +182,7 @@ protected:
   /// static ones - but that will cause Very Bad Things (tm) to happen.
   int relocate_i (size_t begin,
                   size_t end,
-                  const ACE_DLL &adll);
+                  ACE_DLL const &adll);
 
   /// The typedef of the array used to store the services.
 #if defined (ACE_HAS_ALLOC_HOOKS)
@@ -191,7 +191,7 @@ protected:
                                    std::equal_to<size_t>,
                                    ACE_Allocator_Std_Adapter<std::pair<size_t, ACE_Service_Type const *>>>;
 #else
-  using array_type = ACE_Array_Map<size_t, const ACE_Service_Type *>;
+  using array_type = ACE_Array_Map<size_t, ACE_Service_Type const *>;
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
   /// Contains all the configured services.
@@ -231,7 +231,7 @@ public:
 
   /// Pass back the @a next_item that hasn't been seen in the repository.
   /// Returns 0 when all items have been seen, else 1.
-  int next (const ACE_Service_Type *&next_item);
+  int next (ACE_Service_Type const *&next_item);
 
   /// Returns 1 when all items have been seen, else 0.
   int done () const;

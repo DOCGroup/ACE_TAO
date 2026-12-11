@@ -14,12 +14,12 @@ test_invalid_compression_factory (Compression::CompressionManager_ptr cm)
       Compression::CompressorFactory_var factory =
         cm->get_factory (100);
     }
-  catch (const Compression::UnknownCompressorId& ex)
+  catch (Compression::UnknownCompressorId const& ex)
     {
       ACE_UNUSED_ARG (ex);
       succeed = true;
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
 
@@ -44,11 +44,11 @@ test_duplicate_compression_factory (
       // Register duplicate
       cm->register_factory (cf);
     }
-  catch (const Compression::FactoryAlreadyRegistered&)
+  catch (Compression::FactoryAlreadyRegistered const&)
     {
       succeed = true;
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
 
@@ -71,14 +71,14 @@ test_register_nil_compression_factory (
       // Register nil factory
       cm->register_factory (Compression::CompressorFactory::_nil());
     }
-  catch (const CORBA::BAD_PARAM& ex)
+  catch (CORBA::BAD_PARAM const& ex)
     {
       if ((ex.minor() & 0xFFFU) == 44)
         {
           succeed = true;
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
 
@@ -175,7 +175,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       retval = 1;

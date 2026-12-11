@@ -22,7 +22,7 @@ testSeparation (int , ACE_TCHAR *[])
   ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> two (new ACE_Service_Gestalt_Test (10));
   two->process_directive (ace_svc_desc_TAO_CORBALOC_Parser);
 
-  const ACE_TCHAR *svcname = ACE_TEXT ("IIOP_Factory");
+  ACE_TCHAR const *svcname = ACE_TEXT ("IIOP_Factory");
 
   TAO_Protocol_Factory* p10 = ACE_Dynamic_Service<TAO_Protocol_Factory>::instance (one.get (), svcname);
   if (p10 != 0)

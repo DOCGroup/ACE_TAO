@@ -43,8 +43,8 @@ Smart_Messenger_Proxy::Smart_Messenger_Proxy(
 
 CORBA::Boolean
 Smart_Messenger_Proxy::send_message (
-  const char * user_name,
-  const char * subject,
+  char const * user_name,
+  char const * subject,
   char *& message)
 {
   logger_->log_message("Before send_message()");

@@ -23,7 +23,7 @@ template <class EXT_ID, class INT_ID>
 class JAWS_Hash_Bucket_Item
 {
 public:
-  JAWS_Hash_Bucket_Item (const EXT_ID &ext_id, const INT_ID &int_id,
+  JAWS_Hash_Bucket_Item (EXT_ID const &ext_id, INT_ID const &int_id,
                          JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *next = 0,
                          JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *prev = 0);
   JAWS_Hash_Bucket_Item (JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *next = 0,
@@ -65,8 +65,8 @@ public:
   int is_empty () const;
   // Returns 1 if the container is empty, otherwise returns 0.
 
-  JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *push (const EXT_ID &ext_id,
-                                              const INT_ID &int_id);
+  JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *push (EXT_ID const &ext_id,
+                                              INT_ID const &int_id);
   // Adds <new_item> to the head of the list.
   // Returns the new item that was inserted.
 
@@ -97,7 +97,7 @@ template <class EXT_ID, class INT_ID>
 class JAWS_Hash_Bucket_DLCStack_Iterator
 {
 public:
-  JAWS_Hash_Bucket_DLCStack_Iterator (const JAWS_HASH_BUCKET_DLCSTACK &dlcstack);
+  JAWS_Hash_Bucket_DLCStack_Iterator (JAWS_HASH_BUCKET_DLCSTACK const &dlcstack);
 
   int first ();
   // Moves to first element in the set, clears done flag.  Returns 0
@@ -132,7 +132,7 @@ public:
   // element.
 
 private:
-  const JAWS_HASH_BUCKET_DLCSTACK &dlcstack_;
+  JAWS_HASH_BUCKET_DLCSTACK const &dlcstack_;
   JAWS_HASH_BUCKET_ITEM *next_;
   JAWS_HASH_BUCKET_ITEM *prev_;
   int done_;
@@ -149,20 +149,20 @@ public:
   ~JAWS_Hash_Bucket_Manager ();
   int close ();
 
-  int find (const EXT_ID &ext_id) const;
-  int find (const EXT_ID &ext_id, INT_ID &int_id) const;
+  int find (EXT_ID const &ext_id) const;
+  int find (EXT_ID const &ext_id, INT_ID &int_id) const;
   // Locate <ext_id> and pass out parameter via <int_id>.  If found,
   // return 0, returns -1 if not found.
 
-  int bind (const EXT_ID &ext_id, const INT_ID &int_id);
-  int trybind (const EXT_ID &ext_id, INT_ID &int_id);
+  int bind (EXT_ID const &ext_id, INT_ID const &int_id);
+  int trybind (EXT_ID const &ext_id, INT_ID &int_id);
   // Associate <ext_id> with <int_id> if and only if <ext_id> is not
   // in the map.  If <ext_id> is already in the map then the <int_id>
   // parameter is assigned the existing value in the map.  Returns 0
   // if a new entry is bound successfully, returns 1 if an attempt is
   // made to bind an existing entry, and returns -1 if failures occur.
 
-  int rebind (const EXT_ID &ext_id, const INT_ID &int_id,
+  int rebind (EXT_ID const &ext_id, INT_ID const &int_id,
               EXT_ID &old_ext_id, INT_ID &old_int_id);
   // Associate <ext_id> with <int_id>.  If <ext_id> is not in the map
   // then behaves just like <bind>.  Otherwise, store the old values
@@ -173,14 +173,14 @@ public:
   // bound successfully, returns 1 if an existing entry was rebound,
   // and returns -1 if failures occur.
 
-  int unbind (const EXT_ID &ext_id);
-  int unbind (const EXT_ID &ext_id, INT_ID &int_id);
+  int unbind (EXT_ID const &ext_id);
+  int unbind (EXT_ID const &ext_id, INT_ID &int_id);
   // Break any association of <ext_id>.  Returns the value of <int_id>
   // in case the caller needs to deallocate memory.  Return value is 0
   // if unbind succeeds, -1 otherwise.
 
 protected:
-  JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *find_i (const EXT_ID &ext_id) const;
+  JAWS_Hash_Bucket_Item<EXT_ID, INT_ID> *find_i (EXT_ID const &ext_id) const;
   // Returns the item associated with ext_id if found in list.
   // Returns NULL if not found.
 

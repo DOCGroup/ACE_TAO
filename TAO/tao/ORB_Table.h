@@ -83,7 +83,7 @@ namespace TAO
     //@{
     iterator begin ();
     iterator end ();
-    int bind (const char *orb_id, ::TAO_ORB_Core *orb_core);
+    int bind (char const *orb_id, ::TAO_ORB_Core *orb_core);
 
     /// Return @c TAO_ORB_Core corresponding to ORB with given @a
     /// orb_id.
@@ -91,9 +91,9 @@ namespace TAO
      * @note The caller must decrease the reference count on the
      *       returned ORB_Core, i.e. the callers "owns" it.
      */
-    ::TAO_ORB_Core* find (const char *orb_id);
+    ::TAO_ORB_Core* find (char const *orb_id);
 
-    int unbind (const char *orb_id);
+    int unbind (char const *orb_id);
     //@}
 
     /// Obtain the first ORB for the @c ORB_Core_instance()

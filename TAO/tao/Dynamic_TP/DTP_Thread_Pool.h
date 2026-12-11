@@ -181,7 +181,7 @@ public:
   /// @name Accessors
   // @{
   bool use_timeouts () const;
-  const ACE_Time_Value& dynamic_thread_time () const;
+  ACE_Time_Value const& dynamic_thread_time () const;
 
   TAO_DTP_Thread_Pool_Manager &manager () const;
   CORBA::ULong id () const;

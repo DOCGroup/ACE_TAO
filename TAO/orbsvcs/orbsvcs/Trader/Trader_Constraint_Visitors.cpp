@@ -14,7 +14,7 @@ TAO_Trader_Constraint_Evaluator (CosTrading::Offer* offer,
   // Create a map of property names to their values.
   for (int i = 0; i < length; i++)
     {
-      CORBA::String_var name = (const char*) offer->properties[i].name;
+      CORBA::String_var name = (char const*) offer->properties[i].name;
       this->props_.bind (name, i);
     }
 }
@@ -25,7 +25,7 @@ visit_property (TAO_Property_Constraint* literal)
 {
   int return_value = -1, prop_index = 0;
   // Handle case where property is not, in fact, mapped to a value
-  CORBA::String_var prop_name ((const char*) literal->name ());
+  CORBA::String_var prop_name ((char const*) literal->name ());
 
   if (this->props_.find (prop_name, prop_index) == 0)
     {
@@ -35,7 +35,7 @@ visit_property (TAO_Property_Constraint* literal)
         {
           value = this->prop_eval_.property_value (prop_index);
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           return -1;
         }
@@ -52,9 +52,9 @@ visit_property (TAO_Property_Constraint* literal)
 
 TAO_Trader_Constraint_Validator::
 TAO_Trader_Constraint_Validator
-(const CosTradingRepos::ServiceTypeRepository::TypeStruct& type_struct)
+(CosTradingRepos::ServiceTypeRepository::TypeStruct const& type_struct)
 {
-  const CosTradingRepos::ServiceTypeRepository::PropStructSeq& prop_seq =
+  CosTradingRepos::ServiceTypeRepository::PropStructSeq const& prop_seq =
     type_struct.props;
   int length = prop_seq.length ();
 
@@ -64,7 +64,7 @@ TAO_Trader_Constraint_Validator
       CORBA::TypeCode_ptr corba_type =
         CORBA::TypeCode::_duplicate (prop_seq[i].value_type.in ());
 
-      CORBA::String_var prop_name_str = (const char*) prop_seq[i].name;
+      CORBA::String_var prop_name_str = (char const*) prop_seq[i].name;
       this->type_map_.bind (prop_name_str, corba_type);
     }
 }

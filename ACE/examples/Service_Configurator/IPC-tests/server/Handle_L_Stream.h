@@ -28,13 +28,13 @@ public:
   virtual int fini ();
 
 private:
-  int open (const ACE_UNIX_Addr &suas, int async = 0);
+  int open (ACE_UNIX_Addr const &suas, int async = 0);
   virtual ACE_HANDLE get_handle () const;
   virtual int handle_input (ACE_HANDLE fd);
   virtual int handle_close (ACE_HANDLE fd, ACE_Reactor_Mask);
 
   ACE_TCHAR rendezvous[MAXPATHLEN + 1];
-  static const ACE_TCHAR *DEFAULT_RENDEZVOUS;
+  static ACE_TCHAR const *DEFAULT_RENDEZVOUS;
   static char *login_name;
   static char login[ACE_MAX_USERID];
 };

@@ -1,6 +1,6 @@
 #include "TestAppBase.h"
 
-TestAppBase::TestAppBase(const char* name)
+TestAppBase::TestAppBase(char const* name)
   : name_(name)
 {
 }

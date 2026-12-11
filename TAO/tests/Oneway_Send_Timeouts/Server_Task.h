@@ -11,7 +11,7 @@
 class Server_Task : public ACE_Task_Base
 {
 public:
-  Server_Task (const std::string& args)
+  Server_Task (std::string const& args)
     : args_ (args)
   {}
   ~Server_Task () { this->force_shutdown (); }

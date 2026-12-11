@@ -37,21 +37,21 @@ public:
   void send ( ACE_HANDLE handle
             , ACE_Message_Block *mb
             , JAWS_Event_Completer *completer
-            , const ACE_Time_Value &tv
+            , ACE_Time_Value const &tv
             , void *act = 0
             );
 
   void recv ( ACE_HANDLE handle
             , ACE_Message_Block *mb
             , JAWS_Event_Completer *completer
-            , const ACE_Time_Value &tv
+            , ACE_Time_Value const &tv
             , void *act = 0
             );
 
   void transmit ( ACE_HANDLE handle
                 , ACE_HANDLE source
                 , JAWS_Event_Completer *completer
-                , const ACE_Time_Value &tv
+                , ACE_Time_Value const &tv
                 , void *act = 0
                 , ACE_Message_Block *header = 0
                 , ACE_Message_Block *trailer = 0

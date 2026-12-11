@@ -4,7 +4,7 @@
 #include "Event_Channel.h"
 #include "Concrete_Connection_Handlers.h"
 
-Consumer_Handler::Consumer_Handler (const Connection_Config_Info &pci)
+Consumer_Handler::Consumer_Handler (Connection_Config_Info const &pci)
   : Connection_Handler (pci)
 {
   this->connection_role_ = 'C';
@@ -300,7 +300,7 @@ Consumer_Handler::put (ACE_Message_Block *event,
       (event, (ACE_Time_Value *) &ACE_Time_Value::zero);
 }
 
-Supplier_Handler::Supplier_Handler (const Connection_Config_Info &pci)
+Supplier_Handler::Supplier_Handler (Connection_Config_Info const &pci)
   : Connection_Handler (pci),
     msg_frag_ (0)
 {
@@ -336,7 +336,7 @@ Supplier_Handler::recv (ACE_Message_Block *&forward_addr)
   Event *event = (Event *) this->msg_frag_->rd_ptr ();
   ssize_t header_received = 0;
 
-  const size_t HEADER_SIZE = sizeof (Event_Header);
+  size_t const HEADER_SIZE = sizeof (Event_Header);
   ssize_t header_bytes_left_to_read =
     HEADER_SIZE - this->msg_frag_->length ();
 
@@ -527,7 +527,7 @@ Supplier_Handler::process (ACE_Message_Block *event_key)
   return this->event_channel_->put (event_key);
 }
 
-Thr_Consumer_Handler::Thr_Consumer_Handler (const Connection_Config_Info &pci)
+Thr_Consumer_Handler::Thr_Consumer_Handler (Connection_Config_Info const &pci)
   : Consumer_Handler (pci)
 {
   // It is not in thread svc() now.
@@ -689,7 +689,7 @@ Thr_Consumer_Handler::svc ()
   ACE_NOTREACHED (return 0;)
 }
 
-Thr_Supplier_Handler::Thr_Supplier_Handler (const Connection_Config_Info &pci)
+Thr_Supplier_Handler::Thr_Supplier_Handler (Connection_Config_Info const &pci)
   : Supplier_Handler (pci)
 {
   // It is not in thread svc() now.

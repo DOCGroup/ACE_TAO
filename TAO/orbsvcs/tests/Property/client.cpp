@@ -147,7 +147,7 @@ Client::test_define_property ()
   // Prepare a String and "define" that in the PropertySet.
   CORBA::String_var strvar (CORBA::string_dup ("Test_String"));
   anyval <<= strvar.in ();
-  const char * newstr;
+  char const * newstr;
   anyval >>= newstr;
   propsetdef_->define_property ("string_property",
                                 anyval);
@@ -196,7 +196,7 @@ Client::test_get_all_property_names ()
           for (CORBA::ULong ni = 0; ni < len; ni++)
             ACE_DEBUG ((LM_DEBUG,
                         "%s\n",
-                        (const char *) names_var [ni]));
+                        (char const *) names_var [ni]));
         }
 
       // Iterate thru and print out the names in the iterator, if any.
@@ -278,7 +278,7 @@ Client::test_get_properties ()
               // Print the name.
               ACE_DEBUG ((LM_DEBUG,
                           "%s : ",
-                          (const char *) properties [pi].property_name.in ()));
+                          (char const *) properties [pi].property_name.in ()));
 
               // Print the value.
               CORBA::Char    char_val;
@@ -286,7 +286,7 @@ Client::test_get_properties ()
               CORBA::ULong  ulong_val;
               CORBA::Float  float_val;
               CORBA::Double double_val;
-              const char *  string_val;
+              char const *  string_val;
 
               if (properties [pi].property_value >>=
                   CORBA::Any::to_char (char_val))
@@ -338,7 +338,7 @@ Client::test_get_number_of_properties ()
 // Test delete_property.
 
 int
-Client::test_delete_property (const char *property_name)
+Client::test_delete_property (char const *property_name)
 {
   try
     {
@@ -346,12 +346,12 @@ Client::test_delete_property (const char *property_name)
 
       this->propsetdef_->delete_property (property_name_var.in ());
     }
-  catch (const CORBA::UserException&)
+  catch (CORBA::UserException const&)
     {
       // For no property, it is ok to get the user exception.
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Not an user exception");
       return -1;
@@ -480,7 +480,7 @@ Client::test_get_all_properties ()
 
               if (properties [pi].property_value.type () == CORBA::_tc_string)
                 {
-                  const char* str;
+                  char const* str;
                   properties [pi].property_value >>= str;
                   ACE_DEBUG ((LM_DEBUG,"%s\n", str));
                 }
@@ -537,7 +537,7 @@ Client::test_get_all_properties ()
 
               if (property->property_value.type () == CORBA::_tc_string)
                 {
-                  const char* str;
+                  char const* str;
                   property->property_value >>= str;
                   ACE_DEBUG ((LM_DEBUG,"%s\n", str));
                 }
@@ -610,7 +610,7 @@ Client::test_define_property_with_mode ()
   // Prepare a String and "define" that in the PropertySet.
   CORBA::String_var strvar (CORBA::string_dup ("Test_String"));
   anyval <<= strvar.in ();
-  const char* newstr;
+  char const* newstr;
   anyval >>= newstr;
 
   propsetdef_->define_property  ("string_property",
@@ -639,7 +639,7 @@ Client::test_get_property_value ()
                            "invalid object reference\n"),
                           -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("get_property_value");
       return -1;
@@ -664,7 +664,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       else
         ACE_DEBUG ((LM_DEBUG, "Test succeeded\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("PropertyService Test : client");
       return -1;

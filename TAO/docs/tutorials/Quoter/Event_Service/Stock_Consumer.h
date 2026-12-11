@@ -15,7 +15,7 @@ public:
   void disconnect ();
   // Disconnect from the event channel.
 
-  void push (const CORBA::Any& data);
+  void push (CORBA::Any const& data);
   void disconnect_push_consumer ();
 
 private:

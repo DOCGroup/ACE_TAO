@@ -12,7 +12,7 @@ Receiver::Receiver ()
 }
 
 void
-Receiver::receive_data (const Test::Message &the_message)
+Receiver::receive_data (Test::Message const &the_message)
 {
   ACE_hrtime_t now = ACE_OS::gethrtime ();
   if (this->message_count_ == 0)
@@ -80,5 +80,5 @@ Receiver::done ()
         poa->servant_to_id (this);
       poa->deactivate_object (oid.in ());
     }
-  catch (const CORBA::Exception&){}
+  catch (CORBA::Exception const&){}
 }

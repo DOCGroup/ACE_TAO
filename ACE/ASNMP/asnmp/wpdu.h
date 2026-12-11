@@ -39,8 +39,8 @@ class ASNMP_Export wpdu
 public:
   /// construct CMU data from HP SNMP++ objects
   /// construct HP SNMP++ objects from raw buffer via CMU SNMP datatypes
-  wpdu(const Pdu& pdu, const UdpTarget& target);
-  wpdu(const iovec& buffer);
+  wpdu(Pdu const& pdu, UdpTarget const& target);
+  wpdu(iovec const& buffer);
   wpdu(); // same as using iovec?
 
   ~wpdu();
@@ -49,21 +49,21 @@ public:
   int valid() const;
 
   /// return raw data stream via CMU code
-  const iovec& get_buffer() const;
+  iovec const& get_buffer() const;
 
   /// return HP SNMP++ pdu
   int get_pdu(Pdu& pdu, snmp_version& version);
 
   /// return community strptr
-  const unsigned char *get_community() const;
+  unsigned char const *get_community() const;
 
 private:
   int convert_vb_to_smival( Vb &tempvb, SmiVALUE *smival );
-  int load_vbs(snmp_pdu *raw_pdu, const Pdu& pdu);
-  int restore_vbs(Pdu& pdu, const snmp_pdu *raw_pdu) const;
+  int load_vbs(snmp_pdu *raw_pdu, Pdu const& pdu);
+  int restore_vbs(Pdu& pdu, snmp_pdu const *raw_pdu) const;
   void free_smival_descriptor( SmiVALUE *smival );
-  static void copy_iovec(iovec& dest, const iovec& src);
-  int set_trap_info(snmp_pdu *raw_pdu, const Pdu& pdu) const;
+  static void copy_iovec(iovec& dest, iovec const& src);
+  int set_trap_info(snmp_pdu *raw_pdu, Pdu const& pdu) const;
 
   /// raw format
   iovec iovec_;

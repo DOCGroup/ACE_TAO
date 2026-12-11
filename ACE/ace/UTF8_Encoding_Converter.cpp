@@ -31,7 +31,7 @@ ACE_UTF8_Encoding_Converter::~ACE_UTF8_Encoding_Converter ()
 }
 
 ACE_UTF8_Encoding_Converter::Result
-ACE_UTF8_Encoding_Converter::to_utf8 (const void* source,
+ACE_UTF8_Encoding_Converter::to_utf8 (void const* source,
                                       size_t source_size,
                                       ACE_Byte* target,
                                       size_t target_size,
@@ -47,7 +47,7 @@ ACE_UTF8_Encoding_Converter::to_utf8 (const void* source,
 }
 
 ACE_UTF8_Encoding_Converter::Result
-ACE_UTF8_Encoding_Converter::from_utf8 (const ACE_Byte* source,
+ACE_UTF8_Encoding_Converter::from_utf8 (ACE_Byte const* source,
                                         size_t source_size,
                                         void* target,
                                         size_t target_size,
@@ -62,14 +62,14 @@ ACE_UTF8_Encoding_Converter::from_utf8 (const ACE_Byte* source,
   ACE_TCHAR* targetStart = static_cast<ACE_TCHAR*> (target);
   ACE_OS::strncpy (targetStart,
                    ACE_TEXT_CHAR_TO_TCHAR (
-                     reinterpret_cast<const char*> (source)),
+                     reinterpret_cast<char const*> (source)),
                    source_size);
   targetStart[source_size] = 0;
   return CONVERSION_OK;
 }
 
 ACE_UTF8_Encoding_Converter*
-ACE_UTF8_Encoding_Converter::encoded (const ACE_Byte* source,
+ACE_UTF8_Encoding_Converter::encoded (ACE_Byte const* source,
                                       size_t source_size)
 {
   for(size_t i = 0; i < source_size; i++)

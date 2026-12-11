@@ -52,8 +52,8 @@ public:
   TAO_Service_Callbacks *service_callback ();
 
 private:
-  void operator= (const TAO_Fault_Tolerance_Service &);
-  TAO_Fault_Tolerance_Service (const TAO_Fault_Tolerance_Service &);
+  void operator= (TAO_Fault_Tolerance_Service const &);
+  TAO_Fault_Tolerance_Service (TAO_Fault_Tolerance_Service const &);
 
 private:
   /// hook to callback on to the service

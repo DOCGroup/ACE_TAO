@@ -55,7 +55,7 @@ Foo_C_ClientEngine::execute()
   {
     this->obj_->op5();
   }
-  catch (const FooException& )
+  catch (FooException const& )
   {
     // Expected
     caught_exception = true;

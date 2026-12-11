@@ -28,8 +28,8 @@ ObjectReferenceFactory::~ObjectReferenceFactory ()
 
 CORBA::Object_ptr
 ObjectReferenceFactory::make_object (
-    const char *repository_id,
-    const PortableInterceptor::ObjectId & id)
+    char const *repository_id,
+    PortableInterceptor::ObjectId const & id)
 {
   ACE_ASSERT (repository_id != 0);
 

@@ -3,13 +3,13 @@
 #include "SimpleAddressServer.h"
 #include "tao/SystemException.h"
 
-SimpleAddressServer::SimpleAddressServer (const ACE_INET_Addr& address)
+SimpleAddressServer::SimpleAddressServer (ACE_INET_Addr const& address)
 {
   this->addr_ = address;
 }
 
 void
-SimpleAddressServer::get_addr (const RtecEventComm::EventHeader&,
+SimpleAddressServer::get_addr (RtecEventComm::EventHeader const&,
                                RtecUDPAdmin::UDP_Addr& address)
 {
 #if defined (ACE_HAS_IPV6)
@@ -21,7 +21,7 @@ SimpleAddressServer::get_addr (const RtecEventComm::EventHeader&,
 }
 
 void
-SimpleAddressServer::get_address (const RtecEventComm::EventHeader& ,
+SimpleAddressServer::get_address (RtecEventComm::EventHeader const& ,
                                   RtecUDPAdmin::UDP_Address_out addr)
 {
 #if defined (ACE_HAS_IPV6)

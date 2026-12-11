@@ -79,7 +79,7 @@ protected:
 
  /// Default does nothing.
   virtual void push_structured_events (
-        const CosNotification::EventBatch & notifications);
+        CosNotification::EventBatch const & notifications);
 };
 
 #if defined (__ACE_INLINE__)

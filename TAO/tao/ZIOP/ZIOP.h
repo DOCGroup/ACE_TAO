@@ -60,7 +60,7 @@ public:
   static int Initializer ();
 
   /// Converts compressor ID to a compressor name.
-  static const char * ziop_compressorid_name (::Compression::CompressorId st);
+  static char const * ziop_compressorid_name (::Compression::CompressorId st);
 
 private:
   TAO_ZIOP_Loader (TAO_ZIOP_Loader const &) = delete;
@@ -72,7 +72,7 @@ private:
   bool initialized_ {false};
 
   /// dump a ZIOP datablock after (de)compression
-  void dump_msg (const char *type,  const u_char *ptr,
+  void dump_msg (char const *type,  u_char const *ptr,
                 size_t len, size_t original_data_length,
                 ::Compression::CompressorId  compressor_id,
                 ::Compression::CompressionLevel compression_level);
@@ -111,17 +111,17 @@ private:
                       ::Compression::CompressionLevel compression_level);
 
   bool compress (Compression::Compressor_ptr compressor,
-                 const ::Compression::Buffer &source,
+                 ::Compression::Buffer const &source,
                  ::Compression::Buffer &target);
 
   bool decompress (Compression::Compressor_ptr compressor,
-                   const ::Compression::Buffer &source,
+                   ::Compression::Buffer const &source,
                    ::Compression::Buffer &target);
 
   ::Compression::CompressionRatio get_ratio (CORBA::OctetSeq& uncompressed,
                           CORBA::OctetSeq& compressed);
 
-  bool check_min_ratio (const ::Compression::CompressionRatio& this_ratio,
+  bool check_min_ratio (::Compression::CompressionRatio const& this_ratio,
                         ::Compression::CompressionRatio overall_ratio,
                         ::Compression::CompressionRatio  min_ratio) const;
 };

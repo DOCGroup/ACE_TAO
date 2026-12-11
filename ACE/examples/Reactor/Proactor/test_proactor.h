@@ -28,7 +28,7 @@ protected:
   // This is called when asynchronous <read> operation from the socket
   // complete.
 
-  virtual void handle_write_file (const ACE_Asynch_Write_File::Result &result);
+  virtual void handle_write_file (ACE_Asynch_Write_File::Result const &result);
   // This is called when an asynchronous <write> to the file
   // completes.
 

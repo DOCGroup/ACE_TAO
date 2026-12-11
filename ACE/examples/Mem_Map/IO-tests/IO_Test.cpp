@@ -8,7 +8,7 @@
 #if !defined(ACE_WIN32)
 
 
-IO_Test::IO_Test (const char *name,
+IO_Test::IO_Test (char const *name,
                   ACE_Profile_Timer &tm)
   : name_ (name), tm_ (tm)
 {
@@ -16,13 +16,13 @@ IO_Test::IO_Test (const char *name,
 
 IO_Test::~IO_Test () = default;
 
-const char *
+char const *
 IO_Test::name ()
 {
   return this->name_;
 }
 
-Slow_Read_Write_Test::Slow_Read_Write_Test (const char *name,
+Slow_Read_Write_Test::Slow_Read_Write_Test (char const *name,
                                             ACE_Profile_Timer &tm)
   : IO_Test (name, tm)
 {
@@ -53,7 +53,7 @@ Slow_Read_Write_Test::run_test (int iterations,
   return 0;
 }
 
-Stdio_Test::Stdio_Test (const char *name,
+Stdio_Test::Stdio_Test (char const *name,
                         ACE_Profile_Timer &tm)
   : IO_Test (name, tm)
 {
@@ -80,7 +80,7 @@ Stdio_Test::run_test (int iterations,
   return 0;
 }
 
-Block_Read_Write_Test::Block_Read_Write_Test (const char *name,
+Block_Read_Write_Test::Block_Read_Write_Test (char const *name,
                                               ACE_Profile_Timer &tm)
   : IO_Test (name, tm)
 {
@@ -114,7 +114,7 @@ Block_Read_Write_Test::run_test (int iterations,
   return 0;
 }
 
-Block_Fread_Fwrite_Test::Block_Fread_Fwrite_Test (const char *name,
+Block_Fread_Fwrite_Test::Block_Fread_Fwrite_Test (char const *name,
                                                   ACE_Profile_Timer &tm)
   : IO_Test (name, tm)
 {
@@ -146,7 +146,7 @@ Block_Fread_Fwrite_Test::run_test (int iterations,
   return 0;
 }
 
-Mmap1_Test::Mmap1_Test (const char *name,
+Mmap1_Test::Mmap1_Test (char const *name,
                         ACE_Profile_Timer &tm)
   : IO_Test (name, tm)
 {
@@ -192,7 +192,7 @@ Mmap1_Test::run_test (int iterations,
     return 0;
 }
 
-Mmap2_Test::Mmap2_Test (const char *name,
+Mmap2_Test::Mmap2_Test (char const *name,
                         ACE_Profile_Timer &tm)
   : IO_Test (name, tm)
 {

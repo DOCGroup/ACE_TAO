@@ -20,30 +20,30 @@ public:
 
   // = The skeleton methods
   void test_octet_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
-                          const Test::octet_load& ol,
+                          Test::octet_load const& ol,
                           Test::Timestamp send_time);
 
 
   void test_long_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
-                         const Test::long_load& ol,
+                         Test::long_load const& ol,
                          Test::Timestamp send_time);
 
   void test_short_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
-                          const Test::short_load& ol,
+                          Test::short_load const& ol,
                           Test::Timestamp send_time);
 
 
   void test_char_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
-                         const Test::char_load& ol,
+                         Test::char_load const& ol,
                          Test::Timestamp send_time);
 
   void test_longlong_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
-                             const Test::longlong_load& ol,
+                             Test::longlong_load const& ol,
                              Test::Timestamp send_time);
 
 
   void test_double_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
-                           const Test::double_load& ol,
+                           Test::double_load const& ol,
                            Test::Timestamp send_time);
 
 

@@ -57,13 +57,13 @@ private:
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
   /// Function to read the server ior from a file.
-  int read_ior (const ACE_TCHAR *filename);
+  int read_ior (ACE_TCHAR const *filename);
 
   /// IOR of the obj ref of the server.
   ACE_CString ior_;
 
   /// The filename that stores the ior of the server
-  const ACE_TCHAR* ior_file_name_;
+  ACE_TCHAR const* ior_file_name_;
 
   /// Nickname of the user chatting.
   ACE_CString nickname_;

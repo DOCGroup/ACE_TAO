@@ -76,7 +76,7 @@ public:
 
   void push_consumer (void* consumer_cookie,
                       ACE_hrtime_t arrival,
-                      const RtecEventComm::EventSet& events);
+                      RtecEventComm::EventSet const& events);
   // Callback method for consumers, if any of our consumers has
   // received events it will invoke this method.
 

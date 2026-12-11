@@ -19,7 +19,7 @@ class CSD_PT_TestInf_Export TestAppBase
 
 
   protected:
-    TestAppBase(const char* name);
+    TestAppBase(char const* name);
 
     // Returns -1 for failure, 0 for success
     virtual int run_i(int argc, ACE_TCHAR* argv[]) = 0;

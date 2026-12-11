@@ -311,7 +311,7 @@ TAO_DynValue_i::set_members (
     }
 
   // Check lengths match.
-  const CORBA::ULong length = values.length ();
+  CORBA::ULong const length = values.length ();
   if (length !=
       static_cast <CORBA::ULong>
         (this->da_members_.size ()))
@@ -713,7 +713,7 @@ TAO_DynValue_i::to_outputCDR (TAO_OutputCDR &out_cdr)
         TAO_OBV_GIOP_Flags::Value_tag_base |
         TAO_OBV_GIOP_Flags::Type_info_single;
 
-      const CORBA::ULong num_ids =
+      CORBA::ULong const num_ids =
           ACE_Utils::truncate_cast<CORBA::ULong> (this->da_base_types_.size ());
       CORBA::ULong trunc_ids;
       for (trunc_ids= 0u; trunc_ids < num_ids - 1u; ++trunc_ids)

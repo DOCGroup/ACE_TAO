@@ -41,7 +41,7 @@ Alt_Mapping_i::test_unbounded_string (const std::string s1,
 // test for struct sequences
 Alt_Mapping::StructSeq
 Alt_Mapping_i::test_struct_sequence (
-  const Alt_Mapping::StructSeq & s1,
+  Alt_Mapping::StructSeq const & s1,
   Alt_Mapping::StructSeq & s2,
   Alt_Mapping::StructSeq & s3)
 {

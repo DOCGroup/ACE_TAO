@@ -69,7 +69,7 @@ private:
 
   /// The ior of the <Object_Group_Factory> object we shall use to
   /// create <Object_Group>s to load balance our <Identity> objects.
-  const ACE_TCHAR *group_factory_ior_;
+  ACE_TCHAR const *group_factory_ior_;
 
   /// Number of <Identity> objects to create for registering with
   /// the random <Object_Group>.  The default value is 5.

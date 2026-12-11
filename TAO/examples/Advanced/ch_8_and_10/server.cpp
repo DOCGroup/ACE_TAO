@@ -25,12 +25,12 @@
 #if 0    //This inserter may or may not be needed for your ORB.
 
 static ostream &
-operator<< (ostream & os, const CORBA::Exception & e)
+operator<< (ostream & os, CORBA::Exception const & e)
 {
     CORBA::Any tmp;
     tmp <<= e;
     CORBA::TypeCode_var tc = tmp.type ();
-    const char * p = tc->name ();
+    char const * p = tc->name ();
     if (*p != '\0')
         os << p;
     else
@@ -83,7 +83,7 @@ get_loc ()
 
 void
 Thermometer_impl::
-set_loc (const char * loc)
+set_loc (char const * loc)
 {
     long result = 0;
     result = ICP_set (m_anum, "location", loc);
@@ -95,7 +95,7 @@ set_loc (const char * loc)
 Thermometer_impl::
 Thermometer_impl (
     CCS::AssetType      anum,
-    const char *        location
+    char const *        location
 ) : m_anum (anum)
 {
     assert (ICP_online (anum) == 0);  // Mark device as on-line
@@ -152,7 +152,7 @@ Thermometer_impl::location ()
 // IDL location attribute modifier.
 
 void
-Thermometer_impl::location (const char * loc)
+Thermometer_impl::location (char const * loc)
 {
     set_loc (loc);
 }
@@ -215,7 +215,7 @@ set_nominal_temp (CCS::TempType new_temp)
 Thermostat_impl::
 Thermostat_impl (
     CCS::AssetType      anum,
-    const char *        location,
+    char const *        location,
     CCS::TempType       nominal_temp
 ) : Thermometer_impl (anum, location)
 {
@@ -289,7 +289,7 @@ Controller_impl::list ()
 void
 Controller_impl::
 change (
-    const CCS::Controller::ThermostatSeq &  tlist,
+    CCS::Controller::ThermostatSeq const &  tlist,
     CORBA::Short                            delta
 )
 {
@@ -309,7 +309,7 @@ change (
         try {
             tlist[i]->set_nominal (tnom);
         }
-        catch (const CCS::Thermostat::BadTemp & bt) {
+        catch (CCS::Thermostat::BadTemp const & bt) {
             // If the update failed because the temperature
             // is out of range, we add the thermostat's info
             // to the errors sequence.
@@ -351,7 +351,7 @@ find (CCS::Controller::SearchSeq & slist)
                 slist[i].device = where->second->_this ();
         } else {
             // Search for model or location string.
-            const char * search_str;
+            char const * search_str;
             if (sc == CCS::Controller::LOCATION)
                 search_str = slist[i].key.loc ();
             else
@@ -434,7 +434,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         // Accept requests
         orb->run ();
     }
-    catch (const CORBA::Exception & e) {
+    catch (CORBA::Exception const & e) {
         std::cerr << "Uncaught CORBA exception: "
                   << e
                   << std::endl;

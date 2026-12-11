@@ -31,14 +31,14 @@ Object_Group_Factory_i::remove_group (const ACE_CString &id,
 }
 
 Load_Balancer::Object_Group_ptr
-Object_Group_Factory_i::make_round_robin (const char * id)
+Object_Group_Factory_i::make_round_robin (char const * id)
 {
   return make_group (0,
                      id);
 }
 
 Load_Balancer::Object_Group_ptr
-Object_Group_Factory_i::make_random (const char * id)
+Object_Group_Factory_i::make_random (char const * id)
 {
   return make_group (1,
                      id);
@@ -46,7 +46,7 @@ Object_Group_Factory_i::make_random (const char * id)
 
 Load_Balancer::Object_Group_ptr
 Object_Group_Factory_i::make_group (int random,
-                                    const char * id)
+                                    char const * id)
 {
   ACE_CString group_id (id);
 
@@ -104,7 +104,7 @@ Object_Group_Factory_i::make_group (int random,
 }
 
 Load_Balancer::Object_Group_ptr
-Object_Group_Factory_i::resolve (const char * id)
+Object_Group_Factory_i::resolve (char const * id)
 {
   ACE_CString group_id (id);
   Load_Balancer::Object_Group_var group;
@@ -168,7 +168,7 @@ Object_Group_Factory_i::random_groups ()
   return list_groups (1);
 }
 
-Object_Group_i::Object_Group_i (const char * id,
+Object_Group_i::Object_Group_i (char const * id,
                                 Object_Group_Factory_i *my_factory)
   : id_ (id),
     my_factory_ (my_factory)
@@ -194,7 +194,7 @@ Object_Group_i::id ()
 }
 
 void
-Object_Group_i::bind (const Load_Balancer::Member & member)
+Object_Group_i::bind (Load_Balancer::Member const & member)
 {
   ACE_CString member_id (member.id);
   CORBA::Object_var obj = CORBA::Object::_duplicate (member.obj.in ());
@@ -225,7 +225,7 @@ Object_Group_i::bind (const Load_Balancer::Member & member)
 }
 
 void
-Object_Group_i::unbind (const char * id)
+Object_Group_i::unbind (char const * id)
 {
   ACE_CString member_id (id);
 
@@ -252,7 +252,7 @@ Object_Group_i::unbind (const char * id)
 }
 
 CORBA::Object_ptr
-Object_Group_i::resolve_with_id (const char * id)
+Object_Group_i::resolve_with_id (char const * id)
 {
   CORBA::Object_var obj;
   ACE_CString member_id (id);
@@ -307,7 +307,7 @@ Object_Group_i::destroy ()
               "with id <%C>\n", id_.c_str ()));
 }
 
-Random_Object_Group::Random_Object_Group (const char *id,
+Random_Object_Group::Random_Object_Group (char const *id,
                                           Object_Group_Factory_i *my_factory)
   : Object_Group_i (id, my_factory)
 {
@@ -354,7 +354,7 @@ Random_Object_Group::resolve ()
   return obj._retn ();
 }
 
-RR_Object_Group::RR_Object_Group (const char *id,
+RR_Object_Group::RR_Object_Group (char const *id,
                                   Object_Group_Factory_i *my_factory)
   : Object_Group_i (id, my_factory),
     next_ (0)
@@ -403,7 +403,7 @@ RR_Object_Group::resolve ()
 }
 
 void
-RR_Object_Group::unbind (const char *id)
+RR_Object_Group::unbind (char const *id)
 {
   ACE_CString member_id (id);
 

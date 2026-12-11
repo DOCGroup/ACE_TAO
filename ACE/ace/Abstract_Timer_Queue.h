@@ -45,7 +45,7 @@ public:
 
   /// Returns the time of the earlier node in the Timer_Queue.  Must
   /// be called on a non-empty queue.
-  virtual const ACE_Time_Value &earliest_time () const = 0;
+  virtual ACE_Time_Value const &earliest_time () const = 0;
 
   /**
    * Schedule @a type that will expire at @a future_time, which is
@@ -62,17 +62,17 @@ public:
    * wrong timer.  Returns -1 on failure (which is guaranteed never to
    * be a valid <timer_id>).
    */
-  virtual long schedule (const TYPE &type,
-                         const void *act,
-                         const ACE_Time_Value &future_time,
-                         const ACE_Time_Value &interval = ACE_Time_Value::zero) = 0;
+  virtual long schedule (TYPE const &type,
+                         void const *act,
+                         ACE_Time_Value const &future_time,
+                         ACE_Time_Value const &interval = ACE_Time_Value::zero) = 0;
 
   /**
    * Run the <functor> for all timers whose values are <= @a current_time.
    * This does not account for <timer_skew>.  Returns the number of
    * timers canceled.
    */
-  virtual int expire (const ACE_Time_Value &current_time) = 0;
+  virtual int expire (ACE_Time_Value const &current_time) = 0;
 
   /**
    * Run the <functor> for all timers whose values are <=
@@ -132,7 +132,7 @@ public:
    * timer.  Returns 0 if successful, -1 if not.
    */
   virtual int reset_interval (long timer_id,
-                              const ACE_Time_Value &interval) = 0;
+                              ACE_Time_Value const &interval) = 0;
 
   /**
    * Cancel all timer associated with @a type.  If
@@ -140,7 +140,7 @@ public:
    * which typically invokes the <handle_close> hook.  Returns number
    * of timers cancelled.
    */
-  virtual int cancel (const TYPE &type,
+  virtual int cancel (TYPE const &type,
                       int dont_call_handle_close = 1) = 0;
 
   /**
@@ -154,7 +154,7 @@ public:
    * cancellation succeeded and 0 if the @a timer_id wasn't found.
    */
   virtual int cancel (long timer_id,
-                      const void **act = nullptr,
+                      void const **act = nullptr,
                       int dont_call_handle_close = 1) = 0;
 
   /**

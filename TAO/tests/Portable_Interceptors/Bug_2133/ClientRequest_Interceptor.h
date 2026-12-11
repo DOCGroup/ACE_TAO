@@ -52,7 +52,7 @@ static CORBA::Boolean success_flag_;
 
 private:
 /// Name of the interceptor
-const char *name_;
+char const *name_;
 };
 #if defined(_MSC_VER)
 #pragma warning(pop)

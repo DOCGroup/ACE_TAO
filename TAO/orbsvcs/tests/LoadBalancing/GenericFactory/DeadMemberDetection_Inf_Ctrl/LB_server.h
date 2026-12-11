@@ -49,7 +49,7 @@ private:
   /// Create the Object Group using the Load Manager Reference.
   int create_object_group (const char *loc_1, const char *loc_2, const char *loc_3);
 
-  int write_ior_to_file (const char * ior, const char * ior_file);
+  int write_ior_to_file (char const * ior, char const * ior_file);
 
 private:
   /// Load Manager

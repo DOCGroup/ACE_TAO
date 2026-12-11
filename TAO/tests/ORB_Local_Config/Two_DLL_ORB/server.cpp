@@ -12,7 +12,7 @@ Server_Worker::Server_Worker ()
 }
 
 //
-const ACE_TCHAR *
+ACE_TCHAR const *
 Server_Worker::kind () const
 {
   return ACE_TEXT ("Server");

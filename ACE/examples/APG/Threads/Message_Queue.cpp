@@ -100,7 +100,7 @@ Message_Receiver::handle_input (ACE_HANDLE)
   ACE_NEW_RETURN
     (mb, ACE_Message_Block (dch.length_ + sizeof dch), -1);
   // Copy the header.
-  mb->copy ((const char*)&dch, sizeof dch);
+  mb->copy ((char const*)&dch, sizeof dch);
   // Copy the payload.
   if (this->copy_payload (mb, dch.length_) < 0)
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"),

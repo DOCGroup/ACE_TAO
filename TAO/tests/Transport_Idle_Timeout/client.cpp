@@ -30,7 +30,7 @@ sleep_with_reactor (CORBA::ORB_ptr orb, int seconds)
 
 /// Verify an expected value and print PASS/FAIL.  Returns false on failure.
 bool
-check (const char *label, size_t got, size_t expected)
+check (char const *label, size_t got, size_t expected)
 {
   if (got == expected)
     {
@@ -57,7 +57,7 @@ cache_size(CORBA::ORB_ptr orb)
 // Argument parsing
 // ---------------------------------------------------------------------------
 
-static const char *ior          = nullptr;
+static char const *ior          = nullptr;
 static int         timeout_sec  = 3;    // must match server svc.conf value
 static int         scan_interval_sec = 2;
 static int         loop_count   = 10;
@@ -210,7 +210,7 @@ tc4_disabled_timeout (CORBA::ORB_ptr orb, Test::Echo_ptr echo)
   ok &= check ("TC-4 after ping (expect 1)", cache_size(orb), 1);
 
   // Wait longer than the enabled Y + X window; both ORBs disable expiry.
-  const int sleep_sec = timeout_sec + scan_interval_sec + 1;
+  int const sleep_sec = timeout_sec + scan_interval_sec + 1;
   ACE_DEBUG ((LM_INFO,
               ACE_TEXT ("(%P|%t)   sleeping %d s (timeout should NOT fire)...\n"),
               sleep_sec));
@@ -268,7 +268,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   all_pass ? "PASS" : "FAIL"));
       return all_pass ? 0 : 1;
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception (ACE_TEXT ("client exception"));
       return 1;

@@ -81,7 +81,7 @@ private:
   Thread_Timer_Queue *queue_;
 
   /// How many micro seconds are in a second.
-  const int usecs_;
+  int const usecs_;
 
   /// The thread timer queue test driver.
   Thread_Timer_Queue_Custom_Handler_Test &driver_;

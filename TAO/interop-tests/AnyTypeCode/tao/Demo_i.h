@@ -42,9 +42,9 @@ public:
 
   virtual ~ATC_Test_i ();
 
-  virtual char * do_union (const ::CORBA::Any & a);
-  virtual char * do_struct (const ::CORBA::Any & a);
-  virtual char * do_value (const ::CORBA::Any & a);
+  virtual char * do_union (::CORBA::Any const & a);
+  virtual char * do_struct (::CORBA::Any const & a);
+  virtual char * do_value (::CORBA::Any const & a);
 
   virtual void shutdown ();
 };

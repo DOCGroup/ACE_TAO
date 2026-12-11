@@ -80,7 +80,7 @@ ACE_Future_Set<T>::insert (ACE_Future<T> &future)
 }
 
 template <class T> void
-ACE_Future_Set<T>::update (const ACE_Future<T> &future)
+ACE_Future_Set<T>::update (ACE_Future<T> const &future)
 {
   ACE_Message_Block *mb = nullptr;
   FUTURE &local_future = const_cast<ACE_Future<T> &> (future);

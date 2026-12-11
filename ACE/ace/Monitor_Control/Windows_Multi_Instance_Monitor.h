@@ -39,7 +39,7 @@ namespace ACE
     class MONITOR_CONTROL_Export Windows_Multi_Instance_Monitor
     {
     protected:
-      Windows_Multi_Instance_Monitor (const ACE_TCHAR *wildcard_path);
+      Windows_Multi_Instance_Monitor (ACE_TCHAR const *wildcard_path);
       virtual ~Windows_Multi_Instance_Monitor ();
 
       /// Platform-specific implementation.

@@ -20,9 +20,9 @@
 // is used to kill the servant.
 
 ServantActivator::ServantActivator (CORBA::ORB_ptr orb,
-                                    const ACE_TCHAR *dllname,
-                                    const ACE_TCHAR *factory_function,
-                                    const ACE_TCHAR *garbage_collection_function)
+                                    ACE_TCHAR const *dllname,
+                                    ACE_TCHAR const *factory_function,
+                                    ACE_TCHAR const *garbage_collection_function)
   : orb_ (CORBA::ORB::_duplicate (orb))
 {
   // The dll is opened using the dllname passed.
@@ -53,7 +53,7 @@ ServantActivator::ServantActivator (CORBA::ORB_ptr orb,
 // This method associates an servant with the ObjectID.
 
 PortableServer::Servant
-ServantActivator::incarnate (const PortableServer::ObjectId &oid,
+ServantActivator::incarnate (PortableServer::ObjectId const &oid,
                              PortableServer::POA_ptr poa)
 {
   // Obtain the servant else exception.
@@ -71,7 +71,7 @@ ServantActivator::incarnate (const PortableServer::ObjectId &oid,
 // entire POA is is deactivated or destroyed.
 
 void
-ServantActivator::etherealize (const PortableServer::ObjectId &oid,
+ServantActivator::etherealize (PortableServer::ObjectId const &oid,
                                PortableServer::POA_ptr poa,
                                PortableServer::Servant servant,
                                CORBA::Boolean,

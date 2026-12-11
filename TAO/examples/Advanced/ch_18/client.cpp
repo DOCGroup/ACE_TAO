@@ -20,16 +20,16 @@ using namespace std;
 
 template<class T>
 typename T::_ptr_type
-resolve_init(CORBA::ORB_ptr orb, const char * id)
+resolve_init(CORBA::ORB_ptr orb, char const * id)
 {
     CORBA::Object_var obj;
     try {
         obj = orb->resolve_initial_references(id);
     }
-    catch (const CORBA::ORB::InvalidName &) {
+    catch (CORBA::ORB::InvalidName const &) {
         throw;
     }
-    catch (const CORBA::Exception & e) {
+    catch (CORBA::Exception const & e) {
         std::cerr << "Cannot get initial reference for "
              << id << ": "
              << e
@@ -42,7 +42,7 @@ resolve_init(CORBA::ORB_ptr orb, const char * id)
     try {
         ref = T::_narrow(obj.in());
     }
-    catch (const CORBA::Exception & e) {
+    catch (CORBA::Exception const & e) {
         std::cerr << "Cannot narrow reference for "
              << id << ": "
              << e
@@ -63,16 +63,16 @@ template<class T>
 typename T::_ptr_type
 resolve_name(
     CosNaming::NamingContext_ptr    nc,
-    const CosNaming::Name &         name)
+    CosNaming::Name const &         name)
 {
     CORBA::Object_var obj;
     try {
         obj = nc->resolve(name);
     }
-    catch (const CosNaming::NamingContext::NotFound &) {
+    catch (CosNaming::NamingContext::NotFound const &) {
         throw;
     }
-    catch (const CORBA::Exception & e) {
+    catch (CORBA::Exception const & e) {
         std::cerr << "Cannot resolve binding: "
                   << e
                   << std::endl;
@@ -87,7 +87,7 @@ resolve_name(
     try {
         ref = T::_narrow(obj.in());
     }
-    catch (const CORBA::Exception & e) {
+    catch (CORBA::Exception const & e) {
         std::cerr << "Cannot narrow reference: "
                   << e
                   << std::endl;
@@ -108,13 +108,13 @@ resolve_name(
 #if 0   // This inserter is not be needed for TAO.
 
 static ostream &
-operator<<(ostream & os, const CORBA::Exception & e)
+operator<<(ostream & os, CORBA::Exception const & e)
 {
     CORBA::Any tmp;
     tmp <<= e;
 
     CORBA::TypeCode_var tc = tmp.type();
-    const char * p = tc->name();
+    char const * p = tc->name();
     if (*p != '\0')
         os << p;
     else
@@ -164,7 +164,7 @@ operator<<(std::ostream &os, CCS::Thermometer_ptr t)
 // Show the information in a BtData struct.
 
 static std::ostream &
-operator<<(std::ostream &os, const CCS::Thermostat::BtData &btd)
+operator<<(std::ostream &os, CCS::Thermostat::BtData const &btd)
 {
     os << "CCS::Thermostat::BtData details:" << std::endl;
     os << "\trequested    : " << btd.requested << std::endl;
@@ -180,7 +180,7 @@ operator<<(std::ostream &os, const CCS::Thermostat::BtData &btd)
 // show the details of each record.
 
 static std::ostream &
-operator<<(std::ostream &os, const CCS::Controller::EChange &ec)
+operator<<(std::ostream &os, CCS::Controller::EChange const &ec)
 {
     for (CORBA::ULong i = 0; i < ec.errors.length(); i++) {
         os << "Change failed:" << std::endl;
@@ -211,7 +211,7 @@ set_temp(CCS::Thermostat_ptr tmstat, CCS::TempType new_temp)
              << old_nominal << std::endl;
         std::cout << "New nominal temperature is: "
              << tmstat->get_nominal() << std::endl;
-    } catch (const CCS::Thermostat::BadTemp &bt) {
+    } catch (CCS::Thermostat::BadTemp const &bt) {
         std::cerr << "Setting of nominal temperature failed." << std::endl;
         std::cerr << bt.details << std::endl;             // Overloaded <<
     }
@@ -246,7 +246,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         CCS::Controller_var ctrl;
         try {
             ctrl = resolve_name<CCS::Controller>(inc.in(), n);
-        } catch (const CosNaming::NamingContext::NotFound &) {
+        } catch (CosNaming::NamingContext::NotFound const &) {
             std::cerr << "No controller in Naming Service" << std::endl;
             throw 0;
         }
@@ -346,10 +346,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         // Try to change all thermostats.
         try {
             ctrl->change(tss, 40);
-        } catch (const CCS::Controller::EChange &ec) {
+        } catch (CCS::Controller::EChange const &ec) {
             std::cerr << ec;                     // Overloaded <<
         }
-    } catch (const CORBA::Exception & e) {
+    } catch (CORBA::Exception const & e) {
         std::cerr << "Uncaught CORBA exception: "
                   << e
                   << std::endl;

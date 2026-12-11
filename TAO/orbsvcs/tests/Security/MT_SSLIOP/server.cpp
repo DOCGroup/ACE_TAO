@@ -3,7 +3,7 @@
 #include "test_i.h"
 #include "Server_Worker.h"
 
-const ACE_TCHAR *ior_output_file = 0;
+ACE_TCHAR const *ior_output_file = 0;
 ACE_TCHAR *another_output_file = 0;
 ACE_CString ior_table_name = "";
 char *another_table_name = 0;
@@ -163,7 +163,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

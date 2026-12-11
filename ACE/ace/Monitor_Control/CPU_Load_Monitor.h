@@ -45,13 +45,13 @@ namespace ACE
 #endif
     {
     public:
-      CPU_Load_Monitor (const char* name);
+      CPU_Load_Monitor (char const* name);
 
       /// Implementation of the pure virtual method.
       virtual void update ();
 
       /// Stores the default name, used if none is supplied by the user.
-      static const char* default_name ();
+      static char const* default_name ();
 
     private:
       /// Overridden reset, calls platform-specific reset.

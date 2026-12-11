@@ -19,7 +19,7 @@ TAO_Notify_ORB_Run_Task::svc ()
 
       this->orb_objects_.orb_->run ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
 

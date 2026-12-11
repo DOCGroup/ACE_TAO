@@ -39,7 +39,7 @@ Supplier::disconnect ()
     {
       this->proxy_->disconnect_push_consumer ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
 
@@ -65,7 +65,7 @@ Supplier::perform_push ()
 
       this->proxy_->push (event);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
 }

@@ -43,7 +43,7 @@ Object_B_i::foo (Object_A_ptr theObject_A_ptr)
 
       ACE_OS::sleep(pause);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("calling the initiator");
     }

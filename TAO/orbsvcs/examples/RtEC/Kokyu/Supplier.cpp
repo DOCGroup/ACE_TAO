@@ -5,7 +5,7 @@
 
 
 Supplier::Supplier (RtecEventComm::EventSourceID id,
-                    const RtecEventChannelAdmin::ProxyPushConsumer_ptr consumer_proxy)
+                    RtecEventChannelAdmin::ProxyPushConsumer_ptr const consumer_proxy)
 :id_ (id),
  consumer_proxy_ (consumer_proxy)
 {
@@ -44,7 +44,7 @@ Timeout_Consumer::Timeout_Consumer (Supplier* supplier)
 }
 
 void
-Timeout_Consumer::push (const RtecEventComm::EventSet& events)
+Timeout_Consumer::push (RtecEventComm::EventSet const& events)
 {
   if (events.length () == 0)
     {

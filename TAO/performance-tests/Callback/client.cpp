@@ -15,7 +15,7 @@
 
 int iterations = 1000;
 int do_dump_history = 0;
-const ACE_TCHAR *ior = ACE_TEXT("file://server.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://server.ior");
 
 /// Parse the arguments.
 static int parse_args (int argc, ACE_TCHAR *argv[]);
@@ -176,7 +176,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       root_poa->deactivate_object (id.in ());
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (argv[0]);
     }
@@ -258,7 +258,7 @@ Task::svc ()
             return 0;
         }
     }
-  catch (const CORBA::SystemException& ex)
+  catch (CORBA::SystemException const& ex)
     {
       ex._tao_print_exception ("Task::svc");
       this->remaining_messages_ = 0;

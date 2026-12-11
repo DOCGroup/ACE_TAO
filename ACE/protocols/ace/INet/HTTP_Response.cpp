@@ -16,18 +16,18 @@ namespace ACE
 {
   namespace HTTP
   {
-    const ACE_CString Response::COOKIE = "Set-Cookie";
+    ACE_CString const Response::COOKIE = "Set-Cookie";
 
     Response::Response()
       {
       }
 
-    Response::Response(const Status& status)
+    Response::Response(Status const& status)
       : status_ (status)
       {
       }
 
-    Response::Response(const ACE_CString& version, const Status& status)
+    Response::Response(ACE_CString const& version, Status const& status)
       : Header (version), status_ (status)
       {
       }
@@ -36,7 +36,7 @@ namespace ACE
       {
       }
 
-    void Response::add_cookie(const ACE_CString & cookie)
+    void Response::add_cookie(ACE_CString const & cookie)
       {
         this->add (COOKIE, cookie);
       }

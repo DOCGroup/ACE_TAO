@@ -50,7 +50,7 @@ public:
   explicit Gauge32( const unsigned long i = 0);
 
   /// copy constructor
-  Gauge32 ( const Gauge32 &g);
+  Gauge32 ( Gauge32 const &g);
 
   /// destructor for a Gauge32 (ensure that Value::~Value() is overridden)
   ~Gauge32();
@@ -62,7 +62,7 @@ public:
   SnmpSyntax *clone() const;
 
   /// overloaded assignment
-  Gauge32& operator=( const Gauge32 &uli);
+  Gauge32& operator=( Gauge32 const &uli);
 
   /// overloaded assignment
   Gauge32& operator=( const unsigned long i);

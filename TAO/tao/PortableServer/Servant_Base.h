@@ -107,7 +107,7 @@ public:
   virtual PortableServer::POA_ptr _default_POA ();
 
   /// Local implementation of the CORBA::Object::_is_a method.
-  virtual CORBA::Boolean _is_a (const char *logical_type_id);
+  virtual CORBA::Boolean _is_a (char const *logical_type_id);
 
 #if (TAO_HAS_MINIMUM_CORBA == 0)
   /// Default _non_existent: always returns false.
@@ -141,17 +141,17 @@ public:
 
   /// Please see documentation in tao/Abstract_Servant_Base.h for
   /// details.
-  virtual int _find (const char *opname,
+  virtual int _find (char const *opname,
                      TAO_Skeleton &skelfunc,
-                     const size_t length = 0);
+                     size_t const length = 0);
 
-  virtual int _find (const char *opname,
+  virtual int _find (char const *opname,
                      TAO_Collocated_Skeleton &skelfunc,
                      TAO::Collocation_Strategy st,
-                     const size_t length = 0);
+                     size_t const length = 0);
 
   /// Get this interface's repository id (TAO specific).
-  virtual const char *_interface_repository_id () const = 0;
+  virtual char const *_interface_repository_id () const = 0;
 
   //@{
   /**
@@ -178,7 +178,7 @@ public:
                                      bool &is_forwarded,
                                      TAO::Argument ** args,
                                      int num_args,
-                                     const char * op,
+                                     char const * op,
                                      size_t op_len,
                                      TAO::Collocation_Strategy strategy);
 
@@ -186,9 +186,9 @@ protected:
   /// Default constructor, only derived classes can be created.
   explicit TAO_ServantBase (TAO_Operation_Table *optable = nullptr);
 
-  TAO_ServantBase (const TAO_ServantBase &);
+  TAO_ServantBase (TAO_ServantBase const &);
 
-  TAO_ServantBase &operator= (const TAO_ServantBase &);
+  TAO_ServantBase &operator= (TAO_ServantBase const &);
 
   void synchronous_upcall_dispatch (
     TAO_ServerRequest & req,

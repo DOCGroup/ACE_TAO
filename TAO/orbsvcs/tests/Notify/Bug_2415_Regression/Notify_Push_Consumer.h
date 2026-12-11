@@ -25,7 +25,7 @@ public:
   int messages_received();
 
 protected:
-  void push_structured_event (const CosNotification::StructuredEvent&);
+  void push_structured_event (CosNotification::StructuredEvent const&);
 
   Notify_Test_Client& client_;
   int messages_received_;

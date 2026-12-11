@@ -79,8 +79,8 @@ ACE_Blob_Reader::ACE_Blob_Reader (ACE_Message_Block * mb,
                                   size_t length,
                                   size_t offset,
                                   ACE_TCHAR *filename,
-                                  const char *request_prefix,
-                                  const char *request_suffix) :
+                                  char const *request_prefix,
+                                  char const *request_suffix) :
   ACE_Blob_Handler (mb, length, offset, filename),
   request_prefix_ (request_prefix),
   request_suffix_ (request_suffix)
@@ -247,8 +247,8 @@ ACE_Blob_Writer::ACE_Blob_Writer (ACE_Message_Block * mb,
                                   size_t length,
                                   size_t offset,
                                   ACE_TCHAR *filename,
-                                  const char *request_prefix,
-                                  const char *request_suffix) :
+                                  char const *request_prefix,
+                                  char const *request_suffix) :
   ACE_Blob_Handler (mb, length, offset, filename),
   request_prefix_ (request_prefix),
   request_suffix_ (request_suffix)

@@ -32,8 +32,8 @@ public:
   Time_Handler ();
 
   /// Handle the timeout.
-  int handle_timeout (const ACE_Time_Value &tv,
-                              const void *arg) override;
+  int handle_timeout (ACE_Time_Value const &tv,
+                              void const *arg) override;
 
   /// Called when <Time_Handler> is removed.
   int handle_close (ACE_HANDLE handle,
@@ -70,8 +70,8 @@ Time_Handler::handle_close (ACE_HANDLE handle,
 }
 
 int
-Time_Handler::handle_timeout (const ACE_Time_Value &tv,
-                              const void *arg)
+Time_Handler::handle_timeout (ACE_Time_Value const &tv,
+                              void const *arg)
 {
   long current_count = static_cast<long> (reinterpret_cast<size_t> (arg));
   if (current_count >= 0)
@@ -129,7 +129,7 @@ test_registering_all_handlers ()
     {
       t_id[i] =
         ACE_Reactor::instance ()->schedule_timer (&rt[i],
-                                                  (const void *) i,
+                                                  (void const *) i,
                                                   std::chrono::seconds {2 * i + 1});
       ACE_TEST_ASSERT (t_id[i] != -1);
       rt[i].timer_id (t_id[i]);
@@ -155,7 +155,7 @@ test_registering_one_handler ()
     {
       t_id[i] =
         ACE_Reactor::instance ()->schedule_timer (&rt[0],
-                                                  (const void *) i,
+                                                  (void const *) i,
                                                   ACE_Time_Value (2 * i + 1));
       ACE_TEST_ASSERT (t_id[i] != -1);
     }
@@ -180,7 +180,7 @@ test_canceling_odd_timers ()
   for (size_t i = 0; i < ACE_MAX_TIMERS; i++)
     {
       t_id[i] = ACE_Reactor::instance ()->schedule_timer (&rt[i],
-                                                          (const void *) i,
+                                                          (void const *) i,
                                                           ACE_Time_Value (2 * i + 1));
       ACE_TEST_ASSERT (t_id[i] != -1);
       rt[i].timer_id (t_id[i]);
@@ -217,7 +217,7 @@ test_resetting_timer_intervals ()
   t_id =
     ACE_Reactor::instance ()->schedule_timer
     (&rt,
-     (const void *) -1,
+     (void const *) -1,
      ACE_Time_Value (1),
      // Start off by making this an interval timer.
      ACE_Time_Value (1));

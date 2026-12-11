@@ -56,19 +56,19 @@ class TAO_FtRtEvent_Export  UUID
      * this class except is_valid() which is only useful if a UUID object is
      * constructed from the string representation.
      */
-    UUID(const unsigned char *buffer);
+    UUID(unsigned char const *buffer);
 
     /*
      * Construct an UUID from the string representation. Use is_valid() to test if the
      * construction is successful or not.
      */
-    UUID(const ACE_TCHAR *);
+    UUID(ACE_TCHAR const *);
 
     /* Construct an uuid from the string representation. */
-    bool from_string(const char *string_rep);
+    bool from_string(char const *string_rep);
 
-    bool operator==(const UUID &other) const;
-    bool operator!=(const UUID &other) const;
+    bool operator==(UUID const &other) const;
+    bool operator!=(UUID const &other) const;
 
     /*
      * Test if the UUID is valid. Used after constructing an UUID from an string

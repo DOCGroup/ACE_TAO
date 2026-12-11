@@ -38,7 +38,7 @@ namespace ACE
     class MONITOR_CONTROL_Export FreeBSD_Network_Interface_Monitor
     {
     protected:
-      FreeBSD_Network_Interface_Monitor (const ACE_TCHAR *lookup_str);
+      FreeBSD_Network_Interface_Monitor (ACE_TCHAR const *lookup_str);
 
       /// Platform-specific implementation.
       void update_i ();

@@ -36,9 +36,9 @@ ACE_Creation_Strategy<SVC_HANDLER>::ACE_Creation_Strategy (ACE_Thread_Manager *t
 }
 
 template <class SVC_HANDLER> ACE_INLINE
-ACE_DLL_Strategy<SVC_HANDLER>::ACE_DLL_Strategy (const ACE_TCHAR dll_name[],
-                                                 const ACE_TCHAR factory_function[],
-                                                 const ACE_TCHAR svc_name[],
+ACE_DLL_Strategy<SVC_HANDLER>::ACE_DLL_Strategy (ACE_TCHAR const dll_name[],
+                                                 ACE_TCHAR const factory_function[],
+                                                 ACE_TCHAR const svc_name[],
                                                  ACE_Service_Repository *svc_rep,
                                                  ACE_Thread_Manager *thr_mgr)
 {
@@ -188,7 +188,7 @@ ACE_Refcounted_Hash_Recyclable<T>::ACE_Refcounted_Hash_Recyclable ()
 }
 
 template <class T> ACE_INLINE
-ACE_Refcounted_Hash_Recyclable<T>::ACE_Refcounted_Hash_Recyclable (const T &t,
+ACE_Refcounted_Hash_Recyclable<T>::ACE_Refcounted_Hash_Recyclable (T const &t,
                                                                    long refcount,
                                                                    ACE_Recyclable_State state)
   : ACE_Refcountable_T<ACE_Null_Mutex> (refcount),
@@ -211,7 +211,7 @@ ACE_Refcounted_Hash_Recyclable<T>::subject ()
 }
 
 template <class T> ACE_INLINE bool
-ACE_Refcounted_Hash_Recyclable<T>::operator== (const ACE_Refcounted_Hash_Recyclable<T> &rhs) const
+ACE_Refcounted_Hash_Recyclable<T>::operator== (ACE_Refcounted_Hash_Recyclable<T> const &rhs) const
 {
   return
     this->recycle_state () == rhs.recycle_state ()
@@ -219,7 +219,7 @@ ACE_Refcounted_Hash_Recyclable<T>::operator== (const ACE_Refcounted_Hash_Recycla
 }
 
 template <class T> ACE_INLINE bool
-ACE_Refcounted_Hash_Recyclable<T>::operator!= (const ACE_Refcounted_Hash_Recyclable<T> &rhs) const
+ACE_Refcounted_Hash_Recyclable<T>::operator!= (ACE_Refcounted_Hash_Recyclable<T> const &rhs) const
 {
   return !this->operator== (rhs);
 }

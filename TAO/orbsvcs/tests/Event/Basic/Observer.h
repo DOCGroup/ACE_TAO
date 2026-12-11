@@ -97,7 +97,7 @@ public:
     RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin,
     int i);
   void consumer_push (void*,
-                      const RtecEventComm::EventSet&);
+                      RtecEventComm::EventSet const&);
 
 private:
   EC_Master *master_;

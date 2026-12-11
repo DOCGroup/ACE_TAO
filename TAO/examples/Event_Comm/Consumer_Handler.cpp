@@ -14,7 +14,7 @@ Consumer_Handler::init (int argc,
                         ACE_TCHAR *argv[],
                         ShutdownCallback *_shutdowncallback)
 {
-  const char *filtering_criteria = "";
+  char const *filtering_criteria = "";
 
    // First see if we have any environment variables.
   filtering_criteria =
@@ -61,7 +61,7 @@ Consumer_Handler::init (int argc,
       this->notifier_->subscribe (this->receiver_.in (),
                                   filtering_criteria);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
    {
      ex._tao_print_exception ("Consumer_Handler::init\n");
      return -1;
@@ -94,7 +94,7 @@ Consumer_Handler::get_notifier ()
       this->notifier_ =
         Event_Comm::Notifier::_narrow (notifier_obj.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Consumer_Handler::get_notifier\n");
       return -1;
@@ -128,7 +128,7 @@ Consumer_Handler::run ()
     {
       this->orb_->run ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
   return 0;

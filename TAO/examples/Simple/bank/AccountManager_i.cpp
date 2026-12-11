@@ -36,7 +36,7 @@ AccountManager_i::set_orb_manager (TAO_ORB_Manager *orb_manager)
 // Open an account for the given name.
 
 Bank::Account_ptr
-AccountManager_i::open (const char *name,
+AccountManager_i::open (char const *name,
                         CORBA::Float initial_balance)
 {
   // If name is already in the map, <find> will assign <result> to the
@@ -107,7 +107,7 @@ AccountManager_i::close (Bank::Account_ptr account)
           poa->deactivate_object (id.in ());
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Unable to close Account\n");
     }

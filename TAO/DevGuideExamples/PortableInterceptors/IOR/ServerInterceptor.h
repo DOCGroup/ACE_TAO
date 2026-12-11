@@ -29,7 +29,7 @@ class ServerInterceptor
   virtual void send_other (PortableInterceptor::ServerRequestInfo_ptr ri);
 
  private:
-  const char *myname_;
+  char const *myname_;
   IOP::Codec_var codec;
 };
 

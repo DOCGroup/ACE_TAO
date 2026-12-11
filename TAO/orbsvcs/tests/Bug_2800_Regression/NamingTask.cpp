@@ -35,7 +35,7 @@ void NamingTask::end()
   this->wait();
 }
 
-const char* NamingTask::ior()
+char const* NamingTask::ior()
 {
   return ior_.in ();
 }

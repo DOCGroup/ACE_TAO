@@ -58,13 +58,13 @@ public:
   using Name = ACE_Unbounded_Set<Name_Component>;
 
   /// Separator for components in a name
-  static const ACE_TCHAR STRING_SEPARATOR[];
+  static ACE_TCHAR const STRING_SEPARATOR[];
 
   /// Convert a @a name to a @c string
   static ACE_TString make_string (const Name &name);
 
   /// Convert a @a string to a @c name
-  static Name make_name (const ACE_TString &string);
+  static Name make_name (ACE_TString const &string);
 
   /// There are two types of bindings
   enum Binding_Type {INVALID, OBJECT, CONTEXT};
@@ -81,7 +81,7 @@ public:
 
     /// Constructor
     /// (String version)
-    Binding (const ACE_TString &binding_name,
+    Binding (ACE_TString const &binding_name,
              Binding_Type binding_type);
 
     bool operator== (const Binding &rhs) const;
@@ -188,7 +188,7 @@ public:
     Naming_Context ();
 
     /// Constructor: key_ will be set to @a key
-    Naming_Context (const HKEY &key);
+    Naming_Context (HKEY const &key);
 
     /// Destructor will call <Naming_Context::close>.
     ~Naming_Context ();
@@ -208,7 +208,7 @@ public:
      * This will fail if @a name already exists
      * (String version)
      */
-    int bind_new (const ACE_TString &name,
+    int bind_new (ACE_TString const &name,
                   const Object &object);
 
     /**
@@ -224,7 +224,7 @@ public:
      * This will not fail if @a name already exists
      * (String version)
      */
-    int bind (const ACE_TString &name,
+    int bind (ACE_TString const &name,
               const Object &object);
 
     /// Update <object> with @a name in @c this context
@@ -233,7 +233,7 @@ public:
                 const Object &object);
 
     /// Update <object> with @a name in @c this context
-    int rebind (const ACE_TString &name,
+    int rebind (ACE_TString const &name,
                 const Object &object);
 
     /// Find <object> with @a name in @c this context
@@ -242,7 +242,7 @@ public:
                  Object &object);
 
     /// Find <object> with @a name in @c this context
-    int resolve (const ACE_TString &name,
+    int resolve (ACE_TString const &name,
                  Object &object);
 
     /// Delete object with @a name in @c this context
@@ -250,7 +250,7 @@ public:
     int unbind (const Name &name);
 
     /// Delete object with @a name in @c this context
-    int unbind (const ACE_TString &name);
+    int unbind (ACE_TString const &name);
 
 
     // The following interfaces are for Naming Context
@@ -271,7 +271,7 @@ public:
 
     /// Insert <naming_context> with @a name relative to @c this context
     /// This will fail if @a name already exists
-    int bind_new_context (const ACE_TString &name,
+    int bind_new_context (ACE_TString const &name,
                           Naming_Context &naming_context,
                           u_long persistence = REG_OPTION_NON_VOLATILE,
                           u_long security_access = KEY_ALL_ACCESS,
@@ -290,7 +290,7 @@ public:
 
     /// Insert or update <naming_context> with @a name relative to @c this context
     /// This will not fail if @a name already exists
-    int bind_context (const ACE_TString &name,
+    int bind_context (ACE_TString const &name,
                       /* const */ Naming_Context &naming_context,
                       u_long persistence = REG_OPTION_NON_VOLATILE,
                       u_long security_access = KEY_ALL_ACCESS,
@@ -302,7 +302,7 @@ public:
                         /* const */ Naming_Context &naming_context);
 
     /// Rename <naming_context> to @a name
-    int rebind_context (const ACE_TString &name,
+    int rebind_context (ACE_TString const &name,
                         /* const */ Naming_Context &naming_context);
 
     /// Find <naming_context> with @a name in @c this context
@@ -312,7 +312,7 @@ public:
                          u_long security_access = KEY_ALL_ACCESS);
 
     /// Find <naming_context> with @a name in @c this context
-    int resolve_context (const ACE_TString &name,
+    int resolve_context (ACE_TString const &name,
                          Naming_Context &naming_context,
                          u_long security_access = KEY_ALL_ACCESS);
 
@@ -321,7 +321,7 @@ public:
     int unbind_context (const Name &name);
 
     /// Remove naming_context with @a name from @c this context
-    int unbind_context (const ACE_TString &name);
+    int unbind_context (ACE_TString const &name);
 
     /// Same as <unbind_context> with @c this as naming_context
     int destroy ();
@@ -382,7 +382,7 @@ public:
 
     /// Set name
     /// (String version)
-    void name (const ACE_TString &name);
+    void name (ACE_TString const &name);
 
   private:
     /// Disallow copy constructors
@@ -541,11 +541,11 @@ public:
    */
   static int connect (ACE_Registry::Naming_Context &naming_context,
                       HKEY predefined = HKEY_LOCAL_MACHINE,
-                      const ACE_TCHAR *machine_name = nullptr);
+                      ACE_TCHAR const *machine_name = nullptr);
 
 private:
   /// Check if @a machine_name is the local host
-  static int is_local_host (const ACE_TCHAR *machine_name);
+  static int is_local_host (ACE_TCHAR const *machine_name);
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

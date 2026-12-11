@@ -54,7 +54,7 @@ Foo_ClientEngine::execute(unsigned num_loops)
       {
         this->obj_->op5();
       }
-      catch (const FooException&)
+      catch (FooException const&)
       {
         // Expected
         caught_exception = true;

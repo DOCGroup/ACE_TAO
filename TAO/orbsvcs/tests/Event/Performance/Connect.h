@@ -85,12 +85,12 @@ public:
 
   virtual void connect (
       RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin,
-      const RtecEventChannelAdmin::ConsumerQOS& qos,
+      RtecEventChannelAdmin::ConsumerQOS const& qos,
       int shutdown_event_type);
   virtual void connect (
-      const RtecEventChannelAdmin::ConsumerQOS& qos,
+      RtecEventChannelAdmin::ConsumerQOS const& qos,
       int shutdown_event_type);
-  virtual void dump_results (const ACE_TCHAR* name,
+  virtual void dump_results (ACE_TCHAR const* name,
                              ACE_High_Res_Timer::global_scale_factor_type global_scale_factor);
 
 private:
@@ -106,12 +106,12 @@ public:
 
   virtual void connect (
         RtecEventChannelAdmin::SupplierAdmin_ptr supplier_admin,
-        const RtecEventChannelAdmin::SupplierQOS& qos,
+        RtecEventChannelAdmin::SupplierQOS const& qos,
         int shutdown_event_type);
   virtual void connect (
-      const RtecEventChannelAdmin::SupplierQOS& qos,
+      RtecEventChannelAdmin::SupplierQOS const& qos,
       int shutdown_event_type);
-  virtual void dump_results (const ACE_TCHAR* name,
+  virtual void dump_results (ACE_TCHAR const* name,
                              ACE_High_Res_Timer::global_scale_factor_type global_scale_factor);
 
 private:

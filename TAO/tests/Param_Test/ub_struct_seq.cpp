@@ -34,7 +34,7 @@ Test_Struct_Sequence::~Test_Struct_Sequence ()
   // (rather than pointers to objects)
 }
 
-const char *
+char const *
 Test_Struct_Sequence::opname () const
 {
   return this->opname_;
@@ -51,7 +51,7 @@ Test_Struct_Sequence::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  const Param_Test::StructSeq *tmp = 0;
+  Param_Test::StructSeq const *tmp = 0;
   req->return_value () >>= tmp;
   this->ret_ = new Param_Test::StructSeq (*tmp);
 
@@ -110,7 +110,7 @@ Test_Struct_Sequence::run_sii_test (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Struct_Sequence::run_sii_test\n");
     }
@@ -230,7 +230,7 @@ Test_Unbounded_Struct_Sequence::~Test_Unbounded_Struct_Sequence ()
   // (rather than pointers to objects)
 }
 
-const char *
+char const *
 Test_Unbounded_Struct_Sequence::opname () const
 {
   return this->opname_;
@@ -247,7 +247,7 @@ Test_Unbounded_Struct_Sequence::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  const Param_Test::PathSpec *tmp = 0;
+  Param_Test::PathSpec const *tmp = 0;
   req->return_value () >>= tmp;
   this->ret_ = new Param_Test::PathSpec (*tmp);
 

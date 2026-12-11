@@ -14,7 +14,7 @@ validate_connection (Test::Controller_ptr controller)
       controller->_is_a ("Not_an_IDL_Type");
 #endif
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
 }
@@ -79,7 +79,7 @@ Worker::svc ()
 
       // ACE_DEBUG ((LM_DEBUG, "Worker completion reported\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception in svc() method\n");
     }

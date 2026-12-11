@@ -135,7 +135,7 @@ namespace TAO
      * Identify this fault detector factory.
      * @return a string to identify this object for logging/console message purposes.
      */
-    const char * identity () const;
+    char const * identity () const;
 
     /**
      * Remove pointer to individual detector; delete Fault_Detector_i.

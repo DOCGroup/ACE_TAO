@@ -54,7 +54,7 @@ public:
   Counter64( unsigned long hiparm, unsigned long loparm);
 
   /// copy constructor
-  Counter64( const Counter64 &ctr64);
+  Counter64( Counter64 const &ctr64);
 
   /// destructor (ensure that SnmpSyntax::~SnmpSyntax() is overridden)
   ~Counter64();
@@ -84,10 +84,10 @@ public:
   Counter64& operator=( const ACE_UINT64 rhs);
 
   /// overloaded assignment
-  Counter64& operator=( const Counter64 &rhs);
+  Counter64& operator=( Counter64 const &rhs);
 
   /// get a printable ASCII representation
-  const char *to_string();
+  char const *to_string();
 
   /// create a new instance of this Value
   SnmpSyntax *clone() const;

@@ -15,7 +15,7 @@ cache_size (CORBA::ORB_ptr orb)
 static bool
 expect_cache (CORBA::ORB_ptr orb, size_t expected)
 {
-  const size_t actual = cache_size (orb);
+  size_t const actual = cache_size (orb);
   if (actual != expected)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) cache size %B, expected %B\n"),
@@ -101,7 +101,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       test->shutdown ();
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

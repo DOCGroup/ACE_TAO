@@ -25,11 +25,11 @@
 class MPC_Generator
 {
 public:
-  MPC_Generator (const ACE_CString& libname);
+  MPC_Generator (ACE_CString const& libname);
   virtual ~MPC_Generator();
 
-  void write_prolog (const ACE_CString& );
-  void write_file (const ACE_CString& );
+  void write_prolog (ACE_CString const& );
+  void write_file (ACE_CString const& );
   void write_epilog ();
 
 protected:
@@ -45,7 +45,7 @@ protected:
 class MPC_ACE_Dep_Lib : public MPC_Generator
 {
 public:
-  MPC_ACE_Dep_Lib (const ACE_CString& libname);
+  MPC_ACE_Dep_Lib (ACE_CString const& libname);
 
 protected:
   virtual void write_baseprojects();
@@ -56,7 +56,7 @@ protected:
 class MPC_TAO_Lib : public MPC_ACE_Dep_Lib
 {
 public:
-  MPC_TAO_Lib (const ACE_CString& libname);
+  MPC_TAO_Lib (ACE_CString const& libname);
 
 protected:
   virtual void write_baseprojects();
@@ -68,7 +68,7 @@ protected:
 class MPC_TAO_Dep_Lib : public MPC_TAO_Lib
 {
 public:
-  MPC_TAO_Dep_Lib (const ACE_CString& );
+  MPC_TAO_Dep_Lib (ACE_CString const& );
 
 protected:
   virtual void write_baseprojects();
@@ -104,7 +104,7 @@ public:
   void load_modules();
 
   // returns the library name
-  const ACE_CString &name () const;
+  ACE_CString const &name () const;
 
   // returns non-zero if the module count is > 0.
   int has_modules () const;

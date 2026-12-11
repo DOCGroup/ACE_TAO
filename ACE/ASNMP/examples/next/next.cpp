@@ -43,7 +43,7 @@ public:
   static void usage();           // operator help message
 
 private:
-  nextapp(const nextapp&);
+  nextapp(nextapp const&);
 
   UdpAddress address_;
   Pdu pdu_;                                // construct a request Pdu
@@ -157,7 +157,7 @@ int nextapp::run()
        " GET_NEXT SAMPLE PROGRAM \nOID: " << oid_.to_string() << "\n";
    target_.get_address(address_); // target updates port used
    int rc;
-   const char *name = address_.resolve_hostname(rc);
+   char const *name = address_.resolve_hostname(rc);
 
    cout << "Device: " << address_ << " ";
 
@@ -185,7 +185,7 @@ int nextapp::run()
      }
    }
    else {
-    const char *ptr = snmp_.error_string();
+    char const *ptr = snmp_.error_string();
     cout << "ASNMP:ERROR: get_next command failed reason: " << ptr << endl;
   }
   cout << "ASNMP:INFO:command completed normally. ACE Rocks...\n"<< endl;

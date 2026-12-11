@@ -22,7 +22,7 @@ TAO_ECG_UDP_Receiver_Disconnect_Command (
 ACE_INLINE
 TAO_ECG_UDP_Receiver_Disconnect_Command::
 TAO_ECG_UDP_Receiver_Disconnect_Command (
-                          const TAO_ECG_UDP_Receiver_Disconnect_Command & rhs)
+                          TAO_ECG_UDP_Receiver_Disconnect_Command const & rhs)
   : proxy_ (RtecEventChannelAdmin::ProxyPushConsumer::_duplicate
             (rhs.proxy_.in ()))
 {
@@ -31,7 +31,7 @@ TAO_ECG_UDP_Receiver_Disconnect_Command (
 ACE_INLINE
 TAO_ECG_UDP_Receiver_Disconnect_Command &
 TAO_ECG_UDP_Receiver_Disconnect_Command::operator= (
-                         const TAO_ECG_UDP_Receiver_Disconnect_Command & rhs)
+                         TAO_ECG_UDP_Receiver_Disconnect_Command const & rhs)
 {
   this->proxy_ =
     RtecEventChannelAdmin::ProxyPushConsumer::_duplicate (rhs.proxy_.in ());
@@ -84,7 +84,7 @@ TAO_ECG_UDP_Receiver::set_handler_shutdown (
 }
 
 ACE_INLINE void
-TAO_ECG_UDP_Receiver::get_addr (const RtecEventComm::EventHeader& header,
+TAO_ECG_UDP_Receiver::get_addr (RtecEventComm::EventHeader const& header,
                                 RtecUDPAdmin::UDP_Addr_out addr)
 {
   if (CORBA::is_nil (this->addr_server_.in ()))
@@ -101,7 +101,7 @@ TAO_ECG_UDP_Receiver::get_addr (const RtecEventComm::EventHeader& header,
 }
 
 ACE_INLINE void
-TAO_ECG_UDP_Receiver::get_address (const RtecEventComm::EventHeader& header,
+TAO_ECG_UDP_Receiver::get_address (RtecEventComm::EventHeader const& header,
                                    RtecUDPAdmin::UDP_Address_out addr)
 {
   if (CORBA::is_nil (this->addr_server_.in ()))

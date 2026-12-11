@@ -14,7 +14,7 @@ JAWS_TPOOL_Concurrency::JAWS_TPOOL_Concurrency ()
   , shutdown_task_ (0)
   , error_ (0)
 {
-  const char *value = JAWS_Options::instance ()->getenv ("JAWS_TPOOL_THREADS");
+  char const *value = JAWS_Options::instance ()->getenv ("JAWS_TPOOL_THREADS");
   if (value != 0)
     this->number_of_threads_ = ACE_OS::atoi (value);
   else

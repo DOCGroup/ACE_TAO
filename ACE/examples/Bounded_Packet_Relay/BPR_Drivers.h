@@ -138,7 +138,7 @@ private:
   // = Transmission Statistics
 
   /// Returns string corresponding to current status.
-  const char *status_msg ();
+  char const *status_msg ();
 
   /// Number of transmissions sent.
   u_long transmission_number_;

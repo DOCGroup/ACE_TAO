@@ -61,11 +61,11 @@ class ACEXML_DEBUG_DTD_MANAGER_Export ACEXML_Element_Tree_Name_Node
 {
 public:
   /// Constructor.
-  ACEXML_Element_Tree_Name_Node (const ACEXML_Char *name,
+  ACEXML_Element_Tree_Name_Node (ACEXML_Char const *name,
                                  int release = 1);
 
   /// Change the name of this node.
-  void set (const ACEXML_Char *name,
+  void set (ACEXML_Char const *name,
             int release = 1);
 
   virtual void dump ();

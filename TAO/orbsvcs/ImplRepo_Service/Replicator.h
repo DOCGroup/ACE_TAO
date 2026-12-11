@@ -83,12 +83,12 @@ public:
   int handle_exception (ACE_HANDLE ) override;
 
   void stop ();
-  void send_access_state (const char *name, ImplementationRepository::AAM_Status state);
+  void send_access_state (char const *name, ImplementationRepository::AAM_Status state);
   void send_entity (ImplementationRepository::UpdateInfo &info);
 
   void init_orb ();
 
-  bool init_peer (const ACE_CString &filename );
+  bool init_peer (ACE_CString const &filename );
   int send_registration (char *&ior );
 
   bool peer_available ();

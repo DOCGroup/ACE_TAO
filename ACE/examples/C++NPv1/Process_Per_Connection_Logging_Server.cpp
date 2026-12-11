@@ -18,8 +18,8 @@ namespace {
 }
 
 
-Logging_Process::Logging_Process (const char *prog_name,
-                                  const ACE_SOCK_Stream &logging_peer)
+Logging_Process::Logging_Process (char const *prog_name,
+                                  ACE_SOCK_Stream const &logging_peer)
     : logging_peer_ (logging_peer.get_handle ())
 {
   ACE_OS::strcpy (prog_name_, prog_name);
@@ -149,9 +149,9 @@ Process_Per_Connection_Logging_Server::run_worker (int, char *argv[])
 #if defined (ACE_WIN32)
   intptr_t client_handle_i = 0;
 #  if defined (ACE_WIN64)
-  const char *fmt = "%I64x";
+  char const *fmt = "%I64x";
 #  else
-  const char *fmt = "%x";
+  char const *fmt = "%x";
 #  endif /* ACE_WIN64 */
 #  if defined (ACE_HAS_TR24731_2005_CRT)
   if (::sscanf_s (argv[2], fmt, &client_handle_i) == 0)

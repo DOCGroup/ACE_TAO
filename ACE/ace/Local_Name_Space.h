@@ -43,11 +43,11 @@ public:
 
   /// Initialization method.
   ACE_NS_String (ACE_WCHAR_T *dst,
-                 const ACE_WCHAR_T *src,
+                 ACE_WCHAR_T const *src,
                  size_t len);
 
   /// Converts an ACE_NS_WString to an ACE_NS_String;
-  ACE_NS_String (const ACE_NS_WString &);
+  ACE_NS_String (ACE_NS_WString const &);
 
   /// Destructor
   ~ACE_NS_String ();
@@ -59,13 +59,13 @@ public:
   char *char_rep () const;
 
   /// Matches on substrings.
-  int strstr (const ACE_NS_String &) const;
+  int strstr (ACE_NS_String const &) const;
 
   /// Compare an ACE_NS_String.
-  bool operator == (const ACE_NS_String &) const;
+  bool operator == (ACE_NS_String const &) const;
 
   /// Compare an ACE_NS_String.
-  bool operator != (const ACE_NS_String &) const;
+  bool operator != (ACE_NS_String const &) const;
 
   /// Returns length of the string
   size_t len () const;
@@ -101,23 +101,23 @@ public:
   ACE_NS_Internal ();
 
   /// Constructor.
-  ACE_NS_Internal (ACE_NS_String &value, const char *type);
+  ACE_NS_Internal (ACE_NS_String &value, char const *type);
 
   /// Compare an ACE_NS_Internal
-  bool operator == (const ACE_NS_Internal &) const;
+  bool operator == (ACE_NS_Internal const &) const;
 
   /// Return value.
   ACE_NS_String value ();
 
   /// Return type.
-  const char *type ();
+  char const *type ();
 
 private:
   /// Contains the value of the string.
   ACE_NS_String value_;
 
   /// Contains the type of the string.
-  const char *type_;
+  char const *type_;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

@@ -30,7 +30,7 @@ Test_DynEnum::~Test_DynEnum ()
   this->test_name_ = 0;
 }
 
-const char*
+char const*
 Test_DynEnum::test_name () const
 {
   return this->test_name_;
@@ -234,7 +234,7 @@ Test_DynEnum::run_test ()
           }
        }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("test_dynenum::run_test");
       ++this->error_count_;

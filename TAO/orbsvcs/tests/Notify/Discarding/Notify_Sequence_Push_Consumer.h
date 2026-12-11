@@ -19,7 +19,7 @@ class Notify_Test_Client;
 class Notify_Sequence_Push_Consumer: public TAO_Notify_Tests_SequencePushConsumer
 {
 public:
-  Notify_Sequence_Push_Consumer (const char* name,
+  Notify_Sequence_Push_Consumer (char const* name,
                                  CORBA::Short policy,
                                  Notify_Test_Client& client,
                                  int sent);
@@ -27,7 +27,7 @@ public:
   void _connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin);
 
 protected:
-  void push_structured_events (const CosNotification::EventBatch&);
+  void push_structured_events (CosNotification::EventBatch const&);
 
   ACE_CString name_;
   CORBA::Short discard_policy_;

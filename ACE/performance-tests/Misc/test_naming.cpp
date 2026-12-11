@@ -147,7 +147,7 @@ void do_testing (int argc, ACE_TCHAR *argv[], int light)
     }
   else  // Use NO-SYNC
     {
-      const ACE_TCHAR *p = ACE::basename (name_options->process_name (),
+      ACE_TCHAR const *p = ACE::basename (name_options->process_name (),
                                           ACE_DIRECTORY_SEPARATOR_CHAR);
       ACE_TCHAR s[5 /* strlen ("light") */ + MAXNAMELEN + 1];
       ACE_OS::sprintf (s, ACE_TEXT("light%s"), p);

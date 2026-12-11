@@ -58,7 +58,7 @@ ACE_DEV_Addr::ACE_DEV_Addr ()
 }
 
 int
-ACE_DEV_Addr::set (const ACE_DEV_Addr &sa)
+ACE_DEV_Addr::set (ACE_DEV_Addr const &sa)
 {
   this->base_set (sa.get_type (), sa.get_size ());
 
@@ -75,7 +75,7 @@ ACE_DEV_Addr::set (const ACE_DEV_Addr &sa)
 
 // Copy constructor.
 
-ACE_DEV_Addr::ACE_DEV_Addr (const ACE_DEV_Addr &sa)
+ACE_DEV_Addr::ACE_DEV_Addr (ACE_DEV_Addr const &sa)
   : ACE_Addr (AF_DEV, sizeof this->devname_)
 {
   ACE_TRACE ("ACE_DEV_Addr::ACE_DEV_Addr");
@@ -83,7 +83,7 @@ ACE_DEV_Addr::ACE_DEV_Addr (const ACE_DEV_Addr &sa)
   this->set (sa);
 }
 
-ACE_DEV_Addr::ACE_DEV_Addr (const ACE_TCHAR *devname)
+ACE_DEV_Addr::ACE_DEV_Addr (ACE_TCHAR const *devname)
   : ACE_Addr (AF_DEV, sizeof this->devname_)
 {
   ACE_TRACE ("ACE_DEV_Addr::ACE_DEV_Addr");
@@ -92,7 +92,7 @@ ACE_DEV_Addr::ACE_DEV_Addr (const ACE_TCHAR *devname)
 }
 
 ACE_DEV_Addr &
-ACE_DEV_Addr::operator= (const ACE_DEV_Addr &sa)
+ACE_DEV_Addr::operator= (ACE_DEV_Addr const &sa)
 {
   ACE_TRACE ("ACE_DEV_Addr::operator=");
 

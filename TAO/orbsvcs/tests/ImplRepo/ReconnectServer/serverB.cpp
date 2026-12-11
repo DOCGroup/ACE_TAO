@@ -5,7 +5,7 @@
 #include <ace/Get_Opt.h>
 #include "ace/OS_NS_unistd.h"
 
-const ACE_TCHAR * ior_output_file = ACE_TEXT ("serverB.ior");
+ACE_TCHAR const * ior_output_file = ACE_TEXT ("serverB.ior");
 // server_notify_delay between resolving RootPOA init ref and create_POA.
 int server_notify_delay = 0;
 
@@ -129,7 +129,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     rootPOA->destroy (1, 1);
     orb->destroy ();
   }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception ("Exception caught by serverB:");
     return 1;

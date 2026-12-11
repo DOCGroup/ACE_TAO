@@ -44,7 +44,7 @@
 static void
 dump_iov (iovec *iov, int iovcnt, size_t id,
           size_t current_transfer,
-          const ACE_TCHAR *location)
+          ACE_TCHAR const *location)
 {
   ACE_GUARD (ACE_Log_Msg, ace_mon, *ACE_Log_Msg::instance ());
 
@@ -273,7 +273,7 @@ TAO_Transport::tear_listen_point_list (TAO_InputCDR &)
 int
 TAO_Transport::send_message_shared (TAO_Stub *stub,
                                     TAO_Message_Semantics message_semantics,
-                                    const ACE_Message_Block *message_block,
+                                    ACE_Message_Block const *message_block,
                                     ACE_Time_Value *max_wait_time)
 {
   int result = 0;
@@ -637,7 +637,7 @@ TAO_Transport::format_queue_message (TAO_OutputCDR &stream,
 }
 
 int
-TAO_Transport::send_message_block_chain (const ACE_Message_Block *mb,
+TAO_Transport::send_message_block_chain (ACE_Message_Block const *mb,
                                          size_t &bytes_transferred,
                                          ACE_Time_Value *max_wait_time)
 {
@@ -652,7 +652,7 @@ TAO_Transport::send_message_block_chain (const ACE_Message_Block *mb,
 }
 
 int
-TAO_Transport::send_message_block_chain_i (const ACE_Message_Block *mb,
+TAO_Transport::send_message_block_chain_i (ACE_Message_Block const *mb,
                                            size_t &bytes_transferred,
                                            TAO::Transport::Drain_Constraints const & dc)
 {
@@ -686,7 +686,7 @@ TAO_Transport::send_message_block_chain_i (const ACE_Message_Block *mb,
 }
 
 int
-TAO_Transport::send_synchronous_message_i (const ACE_Message_Block *mb,
+TAO_Transport::send_synchronous_message_i (ACE_Message_Block const *mb,
                                            ACE_Time_Value *max_wait_time)
 {
   // We are going to block, so there is no need to clone
@@ -781,7 +781,7 @@ TAO_Transport::send_synchronous_message_i (const ACE_Message_Block *mb,
 }
 
 int
-TAO_Transport::send_reply_message_i (const ACE_Message_Block *mb,
+TAO_Transport::send_reply_message_i (ACE_Message_Block const *mb,
                                      ACE_Time_Value *max_wait_time)
 {
   // Don't clone now.. We could be sent in one shot!
@@ -942,8 +942,8 @@ TAO_Transport::cancel_output_i ()
 }
 
 int
-TAO_Transport::handle_timeout (const ACE_Time_Value & /* current_time */,
-                               const void *act)
+TAO_Transport::handle_timeout (ACE_Time_Value const & /* current_time */,
+                               void const *act)
 {
   if (TAO_debug_level > 6)
     {
@@ -1419,7 +1419,7 @@ TAO_Transport::check_buffering_constraints_i (TAO_Stub *stub, bool &must_flush)
 }
 
 void
-TAO_Transport::report_invalid_event_handler (const char *caller)
+TAO_Transport::report_invalid_event_handler (char const *caller)
 {
   if (TAO_debug_level > 0)
     {
@@ -1451,7 +1451,7 @@ TAO_Transport::send_connection_closed_notifications_i ()
 int
 TAO_Transport::send_message_shared_i (TAO_Stub *stub,
                                       TAO_Message_Semantics message_semantics,
-                                      const ACE_Message_Block *message_block,
+                                      ACE_Message_Block const *message_block,
                                       ACE_Time_Value *max_wait_time)
 {
   int ret = 0;
@@ -1488,7 +1488,7 @@ TAO_Transport::send_message_shared_i (TAO_Stub *stub,
 
 int
 TAO_Transport::send_asynchronous_message_i (TAO_Stub *stub,
-                                            const ACE_Message_Block *message_block,
+                                            ACE_Message_Block const *message_block,
                                             ACE_Time_Value *max_wait_time)
 {
   // Let's figure out if the message should be queued without trying
@@ -1669,7 +1669,7 @@ TAO_Transport::send_asynchronous_message_i (TAO_Stub *stub,
       // ... if the queue is full we need to activate the output on the
       // queue ...
       bool must_flush = false;
-      const bool constraints_reached =
+      bool const constraints_reached =
         this->check_buffering_constraints_i (stub,
                                              must_flush);
 
@@ -1738,7 +1738,7 @@ TAO_Transport::send_asynchronous_message_i (TAO_Stub *stub,
 }
 
 int
-TAO_Transport::queue_message_i (const ACE_Message_Block *message_block,
+TAO_Transport::queue_message_i (ACE_Message_Block const *message_block,
                                 ACE_Time_Value *max_wait_time, bool back)
 {
   TAO_Queued_Message *queued_message = nullptr;

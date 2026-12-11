@@ -27,10 +27,10 @@ public:
   virtual CORBA::Short ready ();
 
   /// Passwd sent in the service context list
-  virtual void authenticate (const char * user);
+  virtual void authenticate (char const * user);
 
   virtual CORBA::Long update_records (CORBA::Long id,
-                                      const Test_Interceptors::Secure_Vault::Record & val);
+                                      Test_Interceptors::Secure_Vault::Record const & val);
 
   virtual void shutdown ();
 

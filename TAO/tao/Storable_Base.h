@@ -110,9 +110,9 @@ namespace TAO
     virtual Storable_Base& operator << (ACE_INT64 ) = 0;
     virtual Storable_Base& operator >> (ACE_INT64 &) = 0;
 
-    virtual Storable_Base& operator << (const TAO_OutputCDR & cdr) = 0;
+    virtual Storable_Base& operator << (TAO_OutputCDR const & cdr) = 0;
 
-    virtual size_t write (size_t size, const char * bytes) = 0;
+    virtual size_t write (size_t size, char const * bytes) = 0;
 
     virtual size_t read (size_t size, char * bytes) = 0;
 

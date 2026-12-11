@@ -28,7 +28,7 @@ Signal_Handler::handle_signal (int signum, siginfo_t *, ucontext_t*)
 }
 
 int
-Distributer_Sender_StreamEndPoint::get_callback (const char *flow_name,
+Distributer_Sender_StreamEndPoint::get_callback (char const *flow_name,
                                                  TAO_AV_Callback *&callback)
 {
   /// Create and return the sender application callback to AVStreams
@@ -43,7 +43,7 @@ Distributer_Sender_StreamEndPoint::get_callback (const char *flow_name,
 }
 
 int
-Distributer_Sender_StreamEndPoint::set_protocol_object (const char *flowname,
+Distributer_Sender_StreamEndPoint::set_protocol_object (char const *flowname,
                                                         TAO_AV_Protocol_Object *object)
 {
   Connection_Manager &connection_manager =
@@ -59,7 +59,7 @@ Distributer_Sender_StreamEndPoint::set_protocol_object (const char *flowname,
 }
 
 int
-Distributer_Receiver_StreamEndPoint::get_callback (const char *flow_name,
+Distributer_Receiver_StreamEndPoint::get_callback (char const *flow_name,
                                                    TAO_AV_Callback *&callback)
 {
   /// Create and return the receiver application callback to AVStreams
@@ -73,7 +73,7 @@ Distributer_Receiver_StreamEndPoint::get_callback (const char *flow_name,
 }
 
 int
-Distributer_Receiver_StreamEndPoint::set_protocol_object (const char *,
+Distributer_Receiver_StreamEndPoint::set_protocol_object (char const *,
                                                           TAO_AV_Protocol_Object *)
 {
   /// Increment the stream count.
@@ -139,7 +139,7 @@ Distributer_Receiver_Callback::flowname ()
 }
 
 void
-Distributer_Receiver_Callback::flowname (const ACE_CString &flowname)
+Distributer_Receiver_Callback::flowname (ACE_CString const &flowname)
 {
   this->flowname_ = flowname;
 }
@@ -148,7 +148,7 @@ Distributer_Receiver_Callback::flowname (const ACE_CString &flowname)
 int
 Distributer_Receiver_Callback::receive_frame (ACE_Message_Block *frame,
                                               TAO_AV_frame_info *,
-                                              const ACE_Addr &)
+                                              ACE_Addr const &)
 {
   /// Upcall from the AVStreams when there is data to be received from
   /// the sender.
@@ -198,7 +198,7 @@ Distributer_Sender_Callback::flowname ()
 }
 
 void
-Distributer_Sender_Callback::flowname (const ACE_CString &flowname)
+Distributer_Sender_Callback::flowname (ACE_CString const &flowname)
 {
   this->flowname_ = flowname;
 }
@@ -388,7 +388,7 @@ Distributer::shut_down ()
 
     //  DISTRIBUTER::instance ()->connection_manager ().destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Distributer::shut_down");
     }
@@ -441,7 +441,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 //      orb->shutdown(true);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("main");
       return -1;

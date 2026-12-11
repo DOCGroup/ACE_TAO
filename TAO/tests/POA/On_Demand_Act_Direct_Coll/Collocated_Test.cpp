@@ -5,8 +5,8 @@
 #include "ace/SString.h"
 #include "ace/Manual_Event.h"
 
-const ACE_TCHAR *output = ACE_TEXT("test.ior");
-const ACE_TCHAR *input = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *output = ACE_TEXT("test.ior");
+ACE_TCHAR const *input = ACE_TEXT("file://test.ior");
 CORBA::Boolean exception_occurred = false;
 ACE_CString server_orb;
 ACE_CString client_orb;
@@ -101,7 +101,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           corb->destroy();
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       // Ignore exceptions..
     }

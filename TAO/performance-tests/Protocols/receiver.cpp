@@ -9,7 +9,7 @@
 #include "tao/debug.h"
 #include "testS.h"
 
-static const ACE_TCHAR *ior_file = ACE_TEXT ("receiver.ior");
+static ACE_TCHAR const *ior_file = ACE_TEXT ("receiver.ior");
 static int do_dump_history = 0;
 static int print_missed_invocations = 0;
 static ACE_High_Res_Timer::global_scale_factor_type gsf = 0;
@@ -62,7 +62,7 @@ public:
   ~test_i ();
 
   void start_test (CORBA::Long session_id,
-                   const char *protocol,
+                   char const *protocol,
                    CORBA::ULong invocation_rate,
                    CORBA::ULong message_size,
                    CORBA::ULong iterations);
@@ -75,7 +75,7 @@ public:
 
   void oneway_method (CORBA::Long session_id,
                       CORBA::ULong iteration,
-                      const ::test::octets &payload);
+                      ::test::octets const &payload);
 
   void twoway_method (CORBA::Long &session_id,
                       CORBA::ULong &iteration,
@@ -118,7 +118,7 @@ test_i::~test_i ()
 
 void
 test_i::start_test (CORBA::Long session_id,
-                    const char *protocol,
+                    char const *protocol,
                     CORBA::ULong invocation_rate,
                     CORBA::ULong message_size,
                     CORBA::ULong iterations)
@@ -238,7 +238,7 @@ test_i::twoway_sync ()
 void
 test_i::oneway_method (CORBA::Long session_id,
                        CORBA::ULong iteration,
-                       const ::test::octets &payload)
+                       ::test::octets const &payload)
 {
   if (this->session_id_ != session_id)
     {
@@ -376,7 +376,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       orb->run ();
       ACE_OS::sleep(1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

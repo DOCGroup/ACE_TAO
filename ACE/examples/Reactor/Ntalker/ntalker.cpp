@@ -14,7 +14,7 @@
 // Network interface to subscribe to.  This is hardware specific.  use
 // netstat(1M) to find whether your interface is le0 or ie0
 
-static const ACE_TCHAR *INTERFACE = nullptr;
+static ACE_TCHAR const *INTERFACE = nullptr;
 static const char *MCAST_ADDR = ACE_DEFAULT_MULTICAST_ADDR;
 static const u_short UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;
 
@@ -24,8 +24,8 @@ class Handler : public ACE_Event_Handler
   //     Handle both multicast and stdin events.
 public:
   Handler (u_short udp_port,
-           const char *ip_addr,
-           const ACE_TCHAR *a_interface,
+           char const *ip_addr,
+           ACE_TCHAR const *a_interface,
            ACE_Reactor & );
   // Constructor.
 
@@ -139,8 +139,8 @@ Handler::~Handler ()
 }
 
 Handler::Handler (u_short udp_port,
-                  const char *ip_addr,
-                  const ACE_TCHAR *a_interface,
+                  char const *ip_addr,
+                  ACE_TCHAR const *a_interface,
                   ACE_Reactor &reactor)
 {
   // Create multicast address to listen on.

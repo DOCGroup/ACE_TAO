@@ -135,8 +135,8 @@ Dispatcher_Task::svc ()
 }
 
 int
-Dispatcher_Task::enqueue (const Dispatch_Command* cmd,
-                          const QoSDescriptor& qos_info)
+Dispatcher_Task::enqueue (Dispatch_Command const* cmd,
+                          QoSDescriptor const& qos_info)
 {
   void* buf = this->allocator_->malloc (sizeof (Dispatch_Queue_Item));
 
@@ -179,7 +179,7 @@ int Dispatcher_Task::get_native_prio ()
   return prio;
 }
 
-void Dispatch_Queue_Item::init_i (const QoSDescriptor& qos_info)
+void Dispatch_Queue_Item::init_i (QoSDescriptor const& qos_info)
 {
   this->msg_priority (qos_info.preemption_priority_);
   this->msg_execution_time (qos_info.execution_time_);

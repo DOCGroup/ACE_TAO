@@ -31,7 +31,7 @@
 #include "ace/Barrier.h"
 #include "Message_Queue_Test_Ex.h"    // Declares User_Class
 
-const ACE_TCHAR usage[] =
+ACE_TCHAR const usage[] =
   ACE_TEXT ("usage: Message_Queue_Test_Ex <number of messages>\n");
 
 using QUEUE = ACE_Message_Queue_Ex<User_Class, ACE_NULL_SYNCH>;
@@ -48,7 +48,7 @@ static ACE_High_Res_Timer *timer = nullptr;
 
 // Helper printing function
 static void
-print_message (const ACE_TCHAR *message)
+print_message (ACE_TCHAR const *message)
 {
   ACE_Time_Value tv;
   timer->elapsed_time (tv);
@@ -188,7 +188,7 @@ single_thread_performance_test ()
 {
   const char test_message[] =
     "ACE_Message_Queue_Ex Test Message";
-  const ACE_TCHAR *message =
+  ACE_TCHAR const *message =
     ACE_TEXT ("ACE_Message_Queue_Ex<ACE_NULL_SYNCH>, single thread");
 
   // Create a message queue.
@@ -267,7 +267,7 @@ MQ_Ex_N_Tester::single_thread_performance_test ()
 int
 MQ_Ex_N_Tester::test_enqueue_tail ()
 {
-  const ACE_TCHAR *message =
+  ACE_TCHAR const *message =
     ACE_TEXT ("ACE_Message_Queue_Ex_N<ACE_NULL_SYNCH>, test_enqueue_tail");
 
   // Send_Messages creates messages and deletes them when it gets out of scope
@@ -319,7 +319,7 @@ MQ_Ex_N_Tester::test_enqueue_tail ()
 int
 MQ_Ex_N_Tester::test_enqueue_head ()
 {
-  const ACE_TCHAR *message =
+  ACE_TCHAR const *message =
     ACE_TEXT ("ACE_Message_Queue_Ex_N<ACE_NULL_SYNCH>, test_enqueue_head");
 
   // Send_Messages creates messages and deletes them when it gets out of scope
@@ -421,7 +421,7 @@ static int
 performance_test ()
 {
   Queue_Wrapper queue_wrapper;
-  const ACE_TCHAR *message =
+  ACE_TCHAR const *message =
     ACE_TEXT ("ACE_Message_Queue_Ex<ACE_SYNCH>");
   int i = 0;
 
@@ -478,7 +478,7 @@ performance_test ()
 int
 MQ_Ex_N_Tester::performance_test ()
 {
-  const ACE_TCHAR *message =
+  ACE_TCHAR const *message =
     ACE_TEXT ("ACE_Message_Queue_Ex_N<ACE_SYNCH>");
 
   Send_Messages messages (max_messages, chain_limit);

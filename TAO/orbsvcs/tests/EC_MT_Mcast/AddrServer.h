@@ -26,7 +26,7 @@ class AddrServer : public POA_RtecUDPAdmin::AddrServer
   //   provided at initialization time.
   //
 public:
-  AddrServer (const ACE_INET_Addr &addr);
+  AddrServer (ACE_INET_Addr const &addr);
   // Constructor
 
   // = The RtecUDPAdmin::AddrServer methods

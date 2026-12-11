@@ -185,7 +185,7 @@ TAO_UIPMC_Transport::send (
   iovec *iov,
   int iovcnt,
   size_t &bytes_transferred,
-  const ACE_Time_Value *)
+  ACE_Time_Value const *)
 {
   bytes_transferred = 0u;
 
@@ -405,7 +405,7 @@ TAO_UIPMC_Transport::send (
 }
 
 ssize_t
-TAO_UIPMC_Transport::recv (char *, size_t, const ACE_Time_Value *)
+TAO_UIPMC_Transport::recv (char *, size_t, ACE_Time_Value const *)
 {
   // Shouldn't ever be called on the client side.
   return -1;

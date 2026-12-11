@@ -12,7 +12,7 @@
 // Implementation skeleton constructor
 Stock_StockBroker_i::Stock_StockBroker_i (CORBA::ORB_ptr orb,
                                           Stock::StockDistributor_ptr dist,
-                                          const char *stock_name)
+                                          char const *stock_name)
   : orb_ (CORBA::ORB::_duplicate (orb)),
     quoter_ (Stock::StockQuoter::_nil()),
     consumer_ (0),
@@ -132,7 +132,7 @@ Stock_StockBrokerHome_i::~Stock_StockBrokerHome_i ()
 
 ::Stock::StockBroker_ptr
 Stock_StockBrokerHome_i::create (Stock::StockDistributor_ptr dist,
-                                 const char *stock_name)
+                                 char const *stock_name)
 {
   if (CORBA::is_nil (this->broker_.in ()))
     {

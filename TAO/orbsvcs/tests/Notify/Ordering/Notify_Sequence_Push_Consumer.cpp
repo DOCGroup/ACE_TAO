@@ -8,7 +8,7 @@
 const int BATCH_SIZE = 5;
 
 Notify_Sequence_Push_Consumer::Notify_Sequence_Push_Consumer (
-  const char* name,
+  char const* name,
   CORBA::Short policy,
   bool use_ordering,
   int expected,
@@ -67,7 +67,7 @@ Notify_Sequence_Push_Consumer::_connect (
 
 void
 Notify_Sequence_Push_Consumer::push_structured_events (
-  const CosNotification::EventBatch& events)
+  CosNotification::EventBatch const& events)
 {
   if (count_ == 0)
   {

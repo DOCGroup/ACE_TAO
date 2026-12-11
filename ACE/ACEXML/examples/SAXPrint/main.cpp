@@ -9,11 +9,11 @@
 #include "ace/Log_Msg.h"
 #include "ace/OS_main.h"
 
-static const ACEXML_Char *test_string =
+static ACEXML_Char const *test_string =
 ACE_TEXT ("<?xml version='1.0'?> <ACE_Svc_Conf> <static id=\"ACE_Service_Manager\" params='-d -p 4911'/> <dynamic id=\"Test_Task\" type=\"service_object\"> &#65; &quot; <initializer path=\"CCM_App\" init='_make_Test_Task' params='-p 3000'/> </dynamic> </ACE_Svc_Conf>");
 
 static void
-usage (const ACE_TCHAR* program)
+usage (ACE_TCHAR const* program)
 {
   ACE_ERROR ((LM_ERROR,
               ACE_TEXT ("Usage: %s [-sl] [-f <filename> | -u <url> | -z <ZIP Archive>]\n")
@@ -157,7 +157,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   {
     parser.parse (&input);
   }
-  catch (const ACEXML_Exception& ex)
+  catch (ACEXML_Exception const& ex)
     {
       ex.print();
       ACE_DEBUG ((LM_ERROR, ACE_TEXT ("Exception occurred. Exiting...\n")));
@@ -166,7 +166,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   {
     parser.parse (&input);
   }
-  catch (const ACEXML_SAXException& ex)
+  catch (ACEXML_SAXException const& ex)
     {
       ex.print();
       ACE_DEBUG ((LM_ERROR, ACE_TEXT ("Exception occurred. Exiting...\n")));

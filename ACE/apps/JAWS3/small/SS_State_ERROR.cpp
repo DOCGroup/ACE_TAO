@@ -22,7 +22,7 @@ TeraSS_State_ERROR::service (JAWS_Event_Completer *ec, void *data)
 }
 
 JAWS_Protocol_State *
-TeraSS_State_ERROR::transition (const JAWS_Event_Result &, void *, void *)
+TeraSS_State_ERROR::transition (JAWS_Event_Result const &, void *, void *)
 {
   // In the ERROR state, always transition to DONE.
 

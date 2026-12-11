@@ -62,15 +62,15 @@ namespace CORBA
   {
   public:
     WrongTransaction ();
-    WrongTransaction (const WrongTransaction &);
+    WrongTransaction (WrongTransaction const &);
     ~WrongTransaction ();
 
-    WrongTransaction &operator= (const WrongTransaction &);
+    WrongTransaction &operator= (WrongTransaction const &);
 
     static void _tao_any_destructor (void *);
 
     static WrongTransaction *_downcast (CORBA::Exception *);
-    static const WrongTransaction *_downcast (CORBA::Exception const *);
+    static WrongTransaction const *_downcast (CORBA::Exception const *);
 
     static CORBA::Exception *_alloc ();
 
@@ -108,7 +108,7 @@ namespace TAO
 // TAO_IDL - Generated from
 // be\be_visitor_exception/cdr_op_ch.cpp:52
 
-TAO_Export CORBA::Boolean operator<< (TAO_OutputCDR &, const CORBA::WrongTransaction &);
+TAO_Export CORBA::Boolean operator<< (TAO_OutputCDR &, CORBA::WrongTransaction const &);
 TAO_Export CORBA::Boolean operator>> (TAO_InputCDR &, CORBA::WrongTransaction &);
 
 // TAO_IDL - Generated from

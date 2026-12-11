@@ -44,7 +44,7 @@ TAO_Thread_Per_Connection_Handler::activate_ch (long flags,
       names.push_back ("TAO " + buffer);
     }
 
-  ACE_Vector<const char *> thread_names (n_threads);
+  ACE_Vector<char const *> thread_names (n_threads);
   for (int i = 0; i < n_threads; ++i)
     {
       thread_names.push_back (names[static_cast<size_t> (i)].c_str ());

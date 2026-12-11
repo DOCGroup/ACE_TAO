@@ -95,7 +95,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       run_test (server.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught an exception\n");
       return -1;
@@ -117,7 +117,7 @@ void run_test (Simple_Server_ptr server)
 
           ACE_OS::sleep (25);
         }
-      catch (const CORBA::TRANSIENT& t)
+      catch (CORBA::TRANSIENT const& t)
         {
           if (t.completed () != CORBA::COMPLETED_NO)
             {
@@ -132,13 +132,13 @@ void run_test (Simple_Server_ptr server)
               ACE_OS::sleep (1);
             }
         }
-      catch (const CORBA::COMM_FAILURE& f)
+      catch (CORBA::COMM_FAILURE const& f)
         {
           f._tao_print_exception ("A (sort of) expected COMM_FAILURE");
           ACE_DEBUG ((LM_DEBUG,
                       "Automagically re-issuing request on COMM_FAILURE\n"));
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("Unexpected exception");
           throw;

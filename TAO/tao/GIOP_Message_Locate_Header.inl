@@ -24,7 +24,7 @@ TAO_GIOP_Locate_Request_Header::request_id () const
   return this->request_id_;
 }
 
-ACE_INLINE const TAO::ObjectKey &
+ACE_INLINE TAO::ObjectKey const &
 TAO_GIOP_Locate_Request_Header::object_key () const
 {
   return this->profile_.object_key ();

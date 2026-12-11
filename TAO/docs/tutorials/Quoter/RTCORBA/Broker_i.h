@@ -34,7 +34,7 @@ public:
    */
   Stock_StockBroker_i (CORBA::ORB_ptr orb,
                        Stock::StockDistributor_ptr dist,
-                       const char *stock_name);
+                       char const *stock_name);
 
   /// Destructor
   virtual ~Stock_StockBroker_i ();
@@ -116,7 +116,7 @@ public:
    * @return The StockBroker object created by the Constructor.
    */
   virtual ::Stock::StockBroker_ptr create (Stock::StockDistributor_ptr dist,
-                                           const char *stock_name);
+                                           char const *stock_name);
 
   virtual int handle_signal (int signum,
                              siginfo_t * = 0,

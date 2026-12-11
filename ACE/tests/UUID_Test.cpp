@@ -60,7 +60,7 @@ Tester::test ()
                        -1);
 
 #else
-  const ACE_Utils::UUID &new_uuid = *uuid;
+  ACE_Utils::UUID const &new_uuid = *uuid;
 #endif
 
   // Construct UUID using the copy constructor

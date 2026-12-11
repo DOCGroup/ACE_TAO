@@ -17,7 +17,7 @@
 #include "tao/Codeset/Codeset.h"
 #endif /* TAO_EXPLICIT_NEGOTIATE_CODESETS */
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("IOR");
+ACE_TCHAR const *ior_output_file = ACE_TEXT("IOR");
 int verbose = 0;
 
 int
@@ -118,7 +118,7 @@ ACE_TMAIN( int argc, ACE_TCHAR *argv[] )
         orb->run( );
         orb->destroy( );
       }
-    catch (const CORBA::Exception& ex)
+    catch (CORBA::Exception const& ex)
       {
         ex._tao_print_exception ("uncaught exception");
         return 1;

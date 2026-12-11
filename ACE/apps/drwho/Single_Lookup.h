@@ -23,9 +23,9 @@
 class Single_Lookup : public Search_Struct
 {
 public:
-  Single_Lookup (const char *usr_name);
+  Single_Lookup (char const *usr_name);
   virtual ~Single_Lookup ();
-  virtual Protocol_Record *insert (const char *key_name,
+  virtual Protocol_Record *insert (char const *key_name,
                                    int max_len = MAXUSERIDNAMELEN) = 0;
   virtual Protocol_Record *get_next_entry ();
   virtual Protocol_Record *get_each_entry ();

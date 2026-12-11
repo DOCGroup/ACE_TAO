@@ -18,7 +18,7 @@
 
 #include "Library.h"
 
-MPC_Generator::MPC_Generator (const ACE_CString& libname)
+MPC_Generator::MPC_Generator (ACE_CString const& libname)
   : mpcfile_(),
     libname_(libname),
     mpcfilename_()
@@ -31,13 +31,13 @@ MPC_Generator::~MPC_Generator ()
 }
 
 void
-MPC_Generator::write_file (const ACE_CString& file)
+MPC_Generator::write_file (ACE_CString const& file)
 {
   mpcfile_ << "    " << file << ".cpp" << endl;
 }
 
 void
-MPC_Generator::write_prolog (const ACE_CString& path)
+MPC_Generator::write_prolog (ACE_CString const& path)
 {
   ACE_CString fname (path + "/" + mpcfilename_);
   ACE_DEBUG ((LM_DEBUG, "writing file %s\n",fname.c_str()));
@@ -86,7 +86,7 @@ MPC_Generator::write_projectinfo()
 }
 
 //-----------------------------------------------------------------------------
-MPC_ACE_Dep_Lib::MPC_ACE_Dep_Lib (const ACE_CString& libname)
+MPC_ACE_Dep_Lib::MPC_ACE_Dep_Lib (ACE_CString const& libname)
   : MPC_Generator(libname)
 {}
 
@@ -105,7 +105,7 @@ MPC_ACE_Dep_Lib::write_projectinfo()
 }
 
 //-----------------------------------------------------------------------------
-MPC_TAO_Lib::MPC_TAO_Lib (const ACE_CString& libname)
+MPC_TAO_Lib::MPC_TAO_Lib (ACE_CString const& libname)
   : MPC_ACE_Dep_Lib(libname)
 {}
 
@@ -124,7 +124,7 @@ MPC_TAO_Lib::write_projectinfo()
 }
 
 //-----------------------------------------------------------------------------
-MPC_TAO_Dep_Lib::MPC_TAO_Dep_Lib (const ACE_CString& libname)
+MPC_TAO_Dep_Lib::MPC_TAO_Dep_Lib (ACE_CString const& libname)
   : MPC_TAO_Lib(libname)
 {}
 
@@ -155,7 +155,7 @@ MPC_TAO_Dep_Lib::write_projectinfo()
 
 //-----------------------------------------------------------------------------
 
-Library::Library (const char *name)
+Library::Library (char const *name)
   : name_(name),
     path_(),
     num_modules_(0),
@@ -189,7 +189,7 @@ Library::~Library ()
 }
 
 void
-Library::set_path (const char *p)
+Library::set_path (char const *p)
 {
   char abspath[1000];
   ACE_OS::memset (abspath,0,1000);
@@ -209,7 +209,7 @@ Library::set_path (const char *p)
   }
 }
 
-const ACE_CString &
+ACE_CString const &
 Library::name () const
 {
   return name_;
@@ -223,13 +223,13 @@ Library::has_modules () const
 
 extern "C" {
 static int
-selector (const dirent *d)
+selector (dirent const *d)
 {
   return ACE_OS::strstr (d->d_name, ACE_TEXT (".o")) != 0;
 }
 
 static int
-comparator (const dirent **d1, const dirent **d2)
+comparator (dirent const **d1, dirent const **d2)
 {
   return ACE_OS::strcmp ((*d1)->d_name, (*d2)->d_name);
 }
@@ -265,7 +265,7 @@ Library::resolve (Sig_List &undefs)
   if (num_modules_ < 1)
     return;
 
-  for (const Signature *uname = undefs.first();
+  for (Signature const *uname = undefs.first();
        undefs.hasmore();
        uname = undefs.next()) {
     if (exported_.index_of(uname) != -1) {
@@ -278,7 +278,7 @@ Library::resolve (Sig_List &undefs)
           {
             undefs.remove_current();
             exported_.add (modules_[i]->exports());
-            for (const Signature *needed = modules_[i]->imports().first();
+            for (Signature const *needed = modules_[i]->imports().first();
                  modules_[i]->imports().hasmore();
                  needed = modules_[i]->imports().next())
               if (exported_.index_of(needed) == -1)
@@ -322,7 +322,7 @@ Library::write_export_list (int show_ref_counts)
         ACE_CString fname = rcpath + "/" +  modules_[i]->name();
         ofstream countfile (fname.c_str());
         countfile << "Exported symbols:" << endl;
-        for (const Signature *sig = modules_[i]->exports().first();
+        for (Signature const *sig = modules_[i]->exports().first();
              modules_[i]->exports().hasmore();
              sig = modules_[i]->exports().next())
           {
@@ -330,7 +330,7 @@ Library::write_export_list (int show_ref_counts)
             countfile << sig->used_count() << " " << sig->name() << endl;
           }
         countfile << "\nImported symbols:" << endl;
-        for (const Signature *n_sig = modules_[i]->imports().first();
+        for (Signature const *n_sig = modules_[i]->imports().first();
              modules_[i]->imports().hasmore();
              n_sig = modules_[i]->imports().next())
           countfile << n_sig->name() << endl;

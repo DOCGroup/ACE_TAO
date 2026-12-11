@@ -453,7 +453,7 @@ private:
   int parse_args (int argc, ACE_TCHAR *argv[]);
   // Parse svc.conf arguments.
 
-  const ACE_TCHAR *server_host_;
+  ACE_TCHAR const *server_host_;
   // Host where the logging server is located.
 
   u_short server_port_;
@@ -467,7 +467,7 @@ private:
   // Local IP/port number to use for the connection to the server logging
   // daemon.
 
-  const ACE_TCHAR *logger_key_;
+  ACE_TCHAR const *logger_key_;
   // Communication endpoint where the client logging daemon will
   // listen for connections from clients.
 

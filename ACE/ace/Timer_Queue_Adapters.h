@@ -69,13 +69,13 @@ public:
    * yet.
    */
   long schedule (TYPE type,
-                 const void *act,
-                 const ACE_Time_Value &future_time,
-                 const ACE_Time_Value &interval = ACE_Time_Value::zero);
+                 void const *act,
+                 ACE_Time_Value const &future_time,
+                 ACE_Time_Value const &interval = ACE_Time_Value::zero);
 
   /// Cancel the @a timer_id and pass back the @a act if an address is
   /// passed in.
-  int cancel (long timer_id, const void **act = nullptr);
+  int cancel (long timer_id, void const **act = nullptr);
 
   /// Dispatch all timers with expiry time at or before the current time.
   /// Returns the number of timers expired.
@@ -143,13 +143,13 @@ public:
   /// Schedule the timer according to the semantics of the <TQ>; wakes
   /// up the dispatching thread.
   long schedule (TYPE handler,
-                 const void *act,
-                 const ACE_Time_Value &future_time,
-                 const ACE_Time_Value &interval = ACE_Time_Value::zero);
+                 void const *act,
+                 ACE_Time_Value const &future_time,
+                 ACE_Time_Value const &interval = ACE_Time_Value::zero);
 
   /// Cancel the @a timer_id and return the @a act parameter if an
   /// address is passed in. Also wakes up the dispatching thread.
-  int cancel (long timer_id, const void **act = nullptr);
+  int cancel (long timer_id, void const **act = nullptr);
 
   /// Runs the dispatching thread.
   int svc () override;
@@ -184,7 +184,7 @@ public:
                         void *stack[] = nullptr,
                         size_t stack_size[] = nullptr,
                         ACE_thread_t thread_ids[] = nullptr,
-                        const char* thr_name[] = nullptr) override;
+                        char const* thr_name[] = nullptr) override;
 
 # if defined (ACE_HAS_DEFERRED_TIMER_COMMANDS)
 

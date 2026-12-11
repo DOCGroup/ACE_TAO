@@ -12,7 +12,7 @@ using RECEIVER = ACE_Unmanaged_Singleton<Receiver, ACE_Null_Mutex>;
 //Create a singleton instance of the receiver.
 
 int
-Receiver_StreamEndPoint::get_callback (const char *,
+Receiver_StreamEndPoint::get_callback (char const *,
                                        TAO_AV_Callback *&callback)
 {
   // Return the receiver application callback to the AVStreams for
@@ -23,7 +23,7 @@ Receiver_StreamEndPoint::get_callback (const char *,
 
 
 int
-Receiver_StreamEndPoint::set_protocol_object (const char * flowname,
+Receiver_StreamEndPoint::set_protocol_object (char const * flowname,
                                               TAO_AV_Protocol_Object *object)
 {
   // Set the sender protocol object corresponding to the transport
@@ -42,7 +42,7 @@ Receiver_Callback::Receiver_Callback ()
 int
 Receiver_Callback::receive_frame (ACE_Message_Block *frame,
                                   TAO_AV_frame_info *,
-                                  const ACE_Addr &)
+                                  ACE_Addr const &)
 {
   //
   // Upcall from the AVStreams when there is data to be received from
@@ -118,7 +118,7 @@ Receiver_Callback::handle_destroy ()
         {
           TAO_AV_CORE::instance ()->orb ()->shutdown (0);
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception (
             "Receiver_Callback::handle_destroy Failed\n");
@@ -310,7 +310,7 @@ ACE_TMAIN (int argc,
 
       //orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("receiver::init");
       return -1;

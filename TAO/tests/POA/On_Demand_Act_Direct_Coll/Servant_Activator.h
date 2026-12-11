@@ -29,11 +29,11 @@ public:
    * RETAIN policies, whenever it receives a request for a test object
    * that is not currently active.
    */
-  PortableServer::Servant incarnate (const PortableServer::ObjectId &oid,
+  PortableServer::Servant incarnate (PortableServer::ObjectId const &oid,
                                      PortableServer::POA_ptr poa);
 
   /// This method is invoked whenever a test object is deactivated.
-  void etherealize (const PortableServer::ObjectId &oid,
+  void etherealize (PortableServer::ObjectId const &oid,
                     PortableServer::POA_ptr adapter,
                     PortableServer::Servant servant,
                     CORBA::Boolean cleanup_in_progress,

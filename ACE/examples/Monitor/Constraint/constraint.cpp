@@ -14,7 +14,7 @@ using namespace ACE_VERSIONED_NAMESPACE_NAME::ACE::Monitor_Control;
 
 class Trigger8k : public Control_Action
 {
-  void execute (const char* /* command */) override
+  void execute (char const* /* command */) override
   {
     ACE_DEBUG ((LM_DEBUG, "Total bytes received is above 8k\n"));
   }
@@ -22,7 +22,7 @@ class Trigger8k : public Control_Action
 
 class Trigger16k : public Control_Action
 {
-  void execute (const char* /* command */) override
+  void execute (char const* /* command */) override
   {
     ACE_DEBUG ((LM_DEBUG, "Total bytes received is above 16k\n"));
   }

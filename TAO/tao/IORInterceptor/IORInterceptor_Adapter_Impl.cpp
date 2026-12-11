@@ -63,7 +63,7 @@ TAO_IORInterceptor_Adapter_Impl::establish_components (TAO_Root_POA * poa)
           this->ior_interceptor_list_.interceptor (i)->establish_components (
             info.in ());
         }
-      catch (const ::CORBA::Exception& ex)
+      catch (::CORBA::Exception const& ex)
         {
           // According to the Portable Interceptors specification,
           // IORInterceptor::establish_components() must not throw an
@@ -126,7 +126,7 @@ TAO_IORInterceptor_Adapter_Impl::components_established (
               ior_3_interceptor->components_established (info);
             }
         }
-      catch (const ::CORBA::Exception&)
+      catch (::CORBA::Exception const&)
         {
           throw ::CORBA::OBJ_ADAPTER (CORBA::OMGVMCID | 6,
                                       CORBA::COMPLETED_NO);

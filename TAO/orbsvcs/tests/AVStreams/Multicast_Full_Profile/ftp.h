@@ -17,9 +17,9 @@ class FTP_Client_Producer
 {
 public:
   FTP_Client_Producer ();
-  int get_callback (const char *flowname,
+  int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
-  int set_protocol_object (const char *flowname,
+  int set_protocol_object (char const *flowname,
                            TAO_AV_Protocol_Object *object) override;
 protected:
   FTP_Client_Callback *callback_;
@@ -65,7 +65,7 @@ public:
   char const *address ();
 private:
   int parse_args (int argc, ACE_TCHAR *argv[]);
-  int bind_to_server (const char *name);
+  int bind_to_server (char const *name);
   ENDPOINT_STRATEGY endpoint_strategy_;
   AVStreams::MMDevice_var server_mmdevice_;
   TAO_MMDevice client_mmdevice_;

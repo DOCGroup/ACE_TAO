@@ -25,8 +25,8 @@ public:
                      siginfo_t * = 0,
                      ucontext_t * = 0);
 
-  int handle_timeout (const ACE_Time_Value &tv,
-                      const void *arg = 0);
+  int handle_timeout (ACE_Time_Value const &tv,
+                      void const *arg = 0);
 
   ACE_Auto_Event handle_;
   ACE_Process_Mutex *mutex_;
@@ -69,8 +69,8 @@ Event_Handler::handle_signal (int,
 }
 
 int
-Event_Handler::handle_timeout (const ACE_Time_Value &,
-                               const void *)
+Event_Handler::handle_timeout (ACE_Time_Value const &,
+                               void const *)
 {
   --this->iterations_;
   ACE_DEBUG ((LM_DEBUG,

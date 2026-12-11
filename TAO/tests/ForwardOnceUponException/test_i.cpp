@@ -7,7 +7,7 @@
 extern int raise_exception;
 
 CORBA::Boolean
-Simple_Server_i::test_is_a (const char * /* type */)
+Simple_Server_i::test_is_a (char const * /* type */)
 {
   ++ this->ncalls_;
 

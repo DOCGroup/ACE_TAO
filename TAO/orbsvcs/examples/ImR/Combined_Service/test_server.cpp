@@ -27,7 +27,7 @@ public:
   }
 };
 
-POA_ptr createPersistPOA(const char* name, POA_ptr root_poa, POAManager_ptr poaman) {
+POA_ptr createPersistPOA(char const* name, POA_ptr root_poa, POAManager_ptr poaman) {
   CORBA::PolicyList policies (2);
   policies.length (2);
   policies[0] = root_poa->create_id_assignment_policy(USER_ID);
@@ -83,7 +83,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[]) {
 
     root_poa->destroy(1, 1);
     orb->destroy();
-  } catch (const CORBA::Exception& e) {
+  } catch (CORBA::Exception const& e) {
     e._tao_print_exception ("TestServer::init()");
   }
   return 0;

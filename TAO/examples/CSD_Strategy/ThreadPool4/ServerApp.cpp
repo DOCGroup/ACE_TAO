@@ -252,7 +252,7 @@ ServerApp::parse_args(int argc, ACE_TCHAR* argv[])
 Foo_ptr
 ServerApp::create_foo (
   PortableServer::POA_ptr poa,
-  const char* servant_name)
+  char const* servant_name)
 {
   PortableServer::ServantBase_var servant
     = new Foo_i(servant_name);
@@ -280,7 +280,7 @@ ServerApp::create_foo (
 Callback_ptr
 ServerApp::create_callback(
   PortableServer::POA_ptr poa,
-  const char* servant_name)
+  char const* servant_name)
 {
   PortableServer::ServantBase_var servant
     = new Callback_i();

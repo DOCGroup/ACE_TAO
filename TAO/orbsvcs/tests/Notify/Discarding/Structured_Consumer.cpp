@@ -9,7 +9,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_strings.h"
 
-static const ACE_TCHAR *ior = ACE_TEXT ("file://supplier.ior");
+static ACE_TCHAR const *ior = ACE_TEXT ("file://supplier.ior");
 static CORBA::Short discard_policy = CosNotification::FifoOrder;
 CORBA::Long max_events_per_consumer = 4;
 static Notify_Structured_Push_Consumer* consumer_1;
@@ -36,7 +36,7 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 
       case 'd':
       {
-        const ACE_TCHAR *discard = get_opts.optarg;
+        ACE_TCHAR const *discard = get_opts.optarg;
         if (ACE_OS::strcasecmp (discard, ACE_TEXT ("fifo")) == 0)
           {
             discard_policy = CosNotification::FifoOrder;
@@ -167,7 +167,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
         }
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
     {
       e._tao_print_exception ("Error: ");
       status = 1;

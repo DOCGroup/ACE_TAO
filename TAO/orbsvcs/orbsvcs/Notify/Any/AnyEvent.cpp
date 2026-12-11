@@ -13,7 +13,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Notify_EventType TAO_Notify_AnyEvent_No_Copy::event_type_;
 
-TAO_Notify_AnyEvent_No_Copy::TAO_Notify_AnyEvent_No_Copy (const CORBA::Any &event)
+TAO_Notify_AnyEvent_No_Copy::TAO_Notify_AnyEvent_No_Copy (CORBA::Any const &event)
   : event_ (&event)
 {
 }
@@ -22,7 +22,7 @@ TAO_Notify_AnyEvent_No_Copy::~TAO_Notify_AnyEvent_No_Copy ()
 {
 }
 
-const TAO_Notify_EventType&
+TAO_Notify_EventType const&
 TAO_Notify_AnyEvent_No_Copy::type () const
 {
   return this->event_type_;
@@ -120,7 +120,7 @@ TAO_Notify_AnyEvent_No_Copy::copy () const
 
 /*****************************************************************************/
 
-TAO_Notify_AnyEvent::TAO_Notify_AnyEvent (const CORBA::Any &event)
+TAO_Notify_AnyEvent::TAO_Notify_AnyEvent (CORBA::Any const &event)
   : TAO_Notify_AnyEvent_No_Copy (event)
     , any_copy_ (event)
 {

@@ -39,7 +39,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       ));                             \
   return /* value goes here */
 
-TAO::PG_FactoryRegistry::PG_FactoryRegistry (const char * name)
+TAO::PG_FactoryRegistry::PG_FactoryRegistry (char const * name)
   : identity_(name)
   , orb_ (0)
   , poa_ (0)
@@ -104,7 +104,7 @@ int TAO::PG_FactoryRegistry::parse_args (int argc, ACE_TCHAR * argv[])
   return 0;
 }
 
-const char * TAO::PG_FactoryRegistry::identity () const
+char const * TAO::PG_FactoryRegistry::identity () const
 {
   return this->identity_.c_str();
 }
@@ -274,9 +274,9 @@ TAO::PG_FactoryRegistry::RoleInfo::RoleInfo(size_t estimated_number_entries)
 }
 
 void TAO::PG_FactoryRegistry::register_factory (
-    const char * role,
-    const char * type_id,
-    const PortableGroup::FactoryInfo & factory_info)
+    char const * role,
+    char const * type_id,
+    PortableGroup::FactoryInfo const & factory_info)
 {
   METHOD_ENTRY(TAO::PG_FactoryRegistry::register_factory);
 
@@ -316,7 +316,7 @@ void TAO::PG_FactoryRegistry::register_factory (
           ORBSVCS_ERROR(( LM_ERROR,
                       "%s: Attempt to register duplicate location %s for role: %s\n" ,
                       this->identity_.c_str(),
-                      static_cast<const char *> (info.the_location[0].id),
+                      static_cast<char const *> (info.the_location[0].id),
           role));
       throw PortableGroup::MemberAlreadyPresent();
     }
@@ -335,15 +335,15 @@ void TAO::PG_FactoryRegistry::register_factory (
       this->identity_.c_str(),
       static_cast<int> (length + 1),
       role,
-      static_cast<const char *> (factory_info.the_location[0].id)
+      static_cast<char const *> (factory_info.the_location[0].id)
     ));
 
   METHOD_RETURN(TAO::PG_FactoryRegistry::register_factory);
 }
 
 void TAO::PG_FactoryRegistry::unregister_factory (
-    const char * role,
-    const PortableGroup::Location & location)
+    char const * role,
+    PortableGroup::Location const & location)
 {
   METHOD_ENTRY(TAO::PG_FactoryRegistry::unregister_factory);
 
@@ -364,7 +364,7 @@ void TAO::PG_FactoryRegistry::unregister_factory (
           "%s: Unregistering  factory %s@%s\n",
             this->identity_.c_str(),
             role,
-            static_cast<const char *> (location[0].id)
+            static_cast<char const *> (location[0].id)
           ));
         if (length > 1)
         {
@@ -430,7 +430,7 @@ void TAO::PG_FactoryRegistry::unregister_factory (
 }
 
 void TAO::PG_FactoryRegistry::unregister_factory_by_role (
-    const char * role
+    char const * role
   )
 {
   METHOD_ENTRY(TAO::PG_FactoryRegistry::unregister_factory_by_role);
@@ -475,7 +475,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_role (
 }
 
 void TAO::PG_FactoryRegistry::unregister_factory_by_location (
-    const PortableGroup::Location & location)
+    PortableGroup::Location const & location)
 {
   METHOD_ENTRY(TAO::PG_FactoryRegistry::unregister_factory_by_location);
 
@@ -507,7 +507,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (
           this->identity_.c_str(),
           static_cast<int> (nInfo),
           role.c_str(),
-          static_cast<const char *> (location[0].id)
+          static_cast<char const *> (location[0].id)
           ));
         found = 1;
         if (length > 1)
@@ -585,7 +585,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (
 }
 
 ::PortableGroup::FactoryInfos * TAO::PG_FactoryRegistry::list_factories_by_role (
-    const char * role,
+    char const * role,
     CORBA::String_out type_id)
 {
   METHOD_ENTRY(TAO::PG_FactoryRegistry::list_factories_by_role);
@@ -615,7 +615,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (
 }
 
 ::PortableGroup::FactoryInfos * TAO::PG_FactoryRegistry::list_factories_by_location (
-    const PortableGroup::Location & location
+    PortableGroup::Location const & location
   )
 {
   METHOD_ENTRY(TAO::PG_FactoryRegistry::list_factories_by_location);
@@ -660,7 +660,7 @@ void TAO::PG_FactoryRegistry::unregister_factory_by_location (
 //////////////////////////////
 // Implementation methods
 
-int TAO::PG_FactoryRegistry::write_ior_file(const ACE_TCHAR * outputFile, const char * ior)
+int TAO::PG_FactoryRegistry::write_ior_file(ACE_TCHAR const * outputFile, char const * ior)
 {
   int result = -1;
   FILE* out = ACE_OS::fopen (outputFile, "w");

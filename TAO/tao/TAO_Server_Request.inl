@@ -54,14 +54,14 @@ TAO_ServerRequest::outgoing () const
   return this->outgoing_;
 }
 
-ACE_INLINE const char *
+ACE_INLINE char const *
 TAO_ServerRequest::operation () const
 {
   return (this->operation_ == 0 ? "" : this->operation_);
 }
 
 ACE_INLINE void
-TAO_ServerRequest::operation (const char *operation,
+TAO_ServerRequest::operation (char const *operation,
                               size_t length,
                               int release)
 {
@@ -186,7 +186,7 @@ TAO_ServerRequest::request_id (CORBA::ULong req)
 }
 
 ACE_INLINE void
-TAO_ServerRequest::requesting_principal (const CORBA::OctetSeq &principal)
+TAO_ServerRequest::requesting_principal (CORBA::OctetSeq const &principal)
 {
   this->requesting_principal_ = principal;
 }

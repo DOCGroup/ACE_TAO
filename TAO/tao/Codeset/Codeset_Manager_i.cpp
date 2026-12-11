@@ -168,8 +168,8 @@ TAO_Codeset_Manager_i::process_service_context (TAO_ServerRequest &request)
   if (service_cntx.get_context(context))
     {
       // Convert the Service Context to Codeset Context
-      const char *buffer =
-        reinterpret_cast<const char*> (context.context_data.get_buffer ());
+      char const *buffer =
+        reinterpret_cast<char const*> (context.context_data.get_buffer ());
 
       TAO_InputCDR cdr (buffer,context.context_data.length ());
       CORBA::Boolean byte_order;

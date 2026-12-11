@@ -47,9 +47,9 @@ namespace ACE
 #endif
                          );
 
-              Session_T (const ACE_Time_Value& timeout,
+              Session_T (ACE_Time_Value const& timeout,
                          bool keep_alive = true,
-                         const ACE_Time_Value* alive_timeout = 0
+                         ACE_Time_Value const* alive_timeout = 0
 #if defined (SSL_HAS_SSL_set_SSL_CTX) && (SSL_HAS_SSL_set_SSL_CTX == 1)
                          , Context* ctx = 0
 #endif
@@ -64,7 +64,7 @@ namespace ACE
             protected:
               void close_connection ();
 
-              virtual bool connect_i (const ACE_Synch_Options& sync_opt);
+              virtual bool connect_i (ACE_Synch_Options const& sync_opt);
 
               virtual void close_i ();
 

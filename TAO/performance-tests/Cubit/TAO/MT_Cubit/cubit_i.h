@@ -34,7 +34,7 @@ public:
 
   virtual CORBA::Long cube_long (CORBA::Long l);
 
-  virtual Cubit::Many cube_struct (const Cubit::Many &values);
+  virtual Cubit::Many cube_struct (Cubit::Many const &values);
 
   virtual void noop ();
 

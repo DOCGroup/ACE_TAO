@@ -18,7 +18,7 @@ File_Manager::File_Manager ()
 // entries in the file are returned, i.e., number of friends...
 
 int
-File_Manager::open_file (const char *filename)
+File_Manager::open_file (char const *filename)
 {
   return filename == 0
     ? this->open_passwd_file ()
@@ -28,7 +28,7 @@ File_Manager::open_file (const char *filename)
 // Returns the next LOGIN_NAME and REAL_NAME from the file.
 
 void
-File_Manager::get_login_and_real_name (const char *&login_name, const char *&real_name)
+File_Manager::get_login_and_real_name (char const *&login_name, char const *&real_name)
 {
   char *buf_ptr = this->current_ptr;
 
@@ -114,10 +114,10 @@ File_Manager::open_passwd_file ()
 // space.
 
 int
-File_Manager::open_friends_file (const char *filename)
+File_Manager::open_friends_file (char const *filename)
 {
   char directory[MAXPATHLEN];
-  const char *pathname = directory;
+  char const *pathname = directory;
 
   // See if we've got a filename or a pathname (i.e., directory/filename).
 
@@ -128,7 +128,7 @@ File_Manager::open_friends_file (const char *filename)
     {
       directory[0] = '\0';
 
-      const char *home = ACE_OS::getenv ("HOME");
+      char const *home = ACE_OS::getenv ("HOME");
       if (home != 0)
         {
           ACE_OS::strcat (directory, home);

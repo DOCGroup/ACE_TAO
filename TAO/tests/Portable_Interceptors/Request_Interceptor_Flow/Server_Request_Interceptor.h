@@ -45,7 +45,7 @@ class Server_Request_Interceptor
 {
 public:
   /// Constructor.  Accepts the name of the interceptor.
-  Server_Request_Interceptor (const char *name);
+  Server_Request_Interceptor (char const *name);
 
   /**
    * @name Methods Required by the Server Request Interceptor

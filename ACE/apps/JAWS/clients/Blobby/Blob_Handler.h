@@ -84,14 +84,14 @@ public:
                    size_t length,
                    size_t offset,
                    ACE_TCHAR *filename,
-                   const char *request_prefix = "GET",
-                   const char *request_suffix = "HTTP/1.0\r\n\r\n");
+                   char const *request_prefix = "GET",
+                   char const *request_suffix = "HTTP/1.0\r\n\r\n");
 
 private:
   int send_request ();
   int receive_reply ();
-  const char *request_prefix_;
-  const char *request_suffix_;
+  char const *request_prefix_;
+  char const *request_suffix_;
 };
 
 class ACE_Blob_Writer : public ACE_Blob_Handler
@@ -101,14 +101,14 @@ public:
                    size_t length,
                    size_t offset,
                    ACE_TCHAR *filename,
-                   const char *request_prefix = "PUT",
-                   const char *request_suffix = "HTTP/1.0\nContent-length:");
+                   char const *request_prefix = "PUT",
+                   char const *request_suffix = "HTTP/1.0\nContent-length:");
 
 private:
   int send_request ();
   int receive_reply ();
-  const char *request_prefix_;
-  const char *request_suffix_;
+  char const *request_prefix_;
+  char const *request_suffix_;
 };
 
 #endif /* ACE_BLOB_HANDLER_H */

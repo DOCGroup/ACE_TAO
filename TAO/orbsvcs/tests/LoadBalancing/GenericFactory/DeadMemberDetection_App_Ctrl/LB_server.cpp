@@ -29,7 +29,7 @@ LB_server::destroy ()
 
       this->orb_->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Exception caught while destroying LB_server\n");
@@ -57,7 +57,7 @@ LB_server::load_manager ()
 }
 
 int
-LB_server::write_ior_to_file (const char *ior)
+LB_server::write_ior_to_file (char const *ior)
 {
   FILE *output_file =
     ACE_OS::fopen (group_file, "w");
@@ -108,7 +108,7 @@ LB_server::start_orb_and_poa ()
                            " (%P|%t) Unable to get Load Manager Reference\n"),
                           1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception raised initialising ORB or POA");
       return -1;
@@ -122,7 +122,7 @@ LB_server::create_object_group ()
 {
   try
     {
-      const char *repository_id = "IDL:Test/Basic:1.0";
+      char const *repository_id = "IDL:Test/Basic:1.0";
 
       PortableGroup::Criteria criteria (1);
       criteria.length (1);
@@ -146,7 +146,7 @@ LB_server::create_object_group ()
 
       this->write_ior_to_file (ior.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Exception raised while creating object group");
@@ -164,7 +164,7 @@ LB_server::get_object_group ()
     {
       this->object_group_ = orb_->string_to_object (group_ior);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Exception raised while getting object group");
@@ -192,7 +192,7 @@ LB_server::register_servant (Basic *servant, const char *loc)
                              location,
                              basic.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception raised while registering servant");
       return -1;

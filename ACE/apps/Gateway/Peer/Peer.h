@@ -92,8 +92,8 @@ public:
   virtual int handle_output (ACE_HANDLE);
 
   /// Periodically send events via <ACE_Reactor> timer mechanism.
-  virtual int handle_timeout (const ACE_Time_Value &,
-                              const void *arg);
+  virtual int handle_timeout (ACE_Time_Value const &,
+                              void const *arg);
 
   /// Perform object termination.
   virtual int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,

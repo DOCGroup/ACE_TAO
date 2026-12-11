@@ -15,7 +15,7 @@
 #if defined (ACE_WIN32)
 static const HKEY SERVICE_REG_ROOT = HKEY_LOCAL_MACHINE;
 // This string must agree with the one used in Locator_NT_Service.h
-static const ACE_TCHAR *SERVICE_REG_PATH =
+static ACE_TCHAR const *SERVICE_REG_PATH =
   ACE_TEXT ("SYSTEM\\CurrentControlSet\\Services\\TAOImR\\Parameters");
 #endif /* ACE_WIN32 */
 
@@ -677,7 +677,7 @@ Options::debug () const
   return this->debug_;
 }
 
-const ACE_TString&
+ACE_TString const&
 Options::ior_filename () const
 {
   return this->ior_output_file_;
@@ -695,12 +695,12 @@ Options::service_command() const
   return this->service_command_;
 }
 
-const char*
+char const*
 Options::cmdline() const {
   return this->cmdline_.c_str ();
 }
 
-const ACE_TString&
+ACE_TString const&
 Options::persist_file_name() const {
   return this->persist_file_name_;
 }
@@ -783,7 +783,7 @@ Options::imr_type () const
   return this->imr_type_;
 }
 
-const ACE_CString &
+ACE_CString const &
 Options::ft_endpoint () const
 {
   return this->ft_endpoint_;

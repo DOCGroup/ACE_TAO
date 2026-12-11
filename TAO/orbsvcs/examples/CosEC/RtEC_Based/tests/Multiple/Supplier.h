@@ -46,7 +46,7 @@ public:
   void disconnect ();
 
   /// Send one event.
-  void send_event (const CORBA::Any &data);
+  void send_event (CORBA::Any const &data);
 
   /// The POA_CosEventComm::PushSupplier method.
   virtual void disconnect_push_supplier ();

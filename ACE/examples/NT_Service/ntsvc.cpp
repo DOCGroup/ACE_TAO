@@ -64,8 +64,8 @@ Service::handle_exception (ACE_HANDLE)
 // Beep every two seconds.  This is what this NT service does...
 
 int
-Service::handle_timeout (const ACE_Time_Value &tv,
-                         const void *)
+Service::handle_timeout (ACE_Time_Value const &tv,
+                         void const *)
 {
   ACE_UNUSED_ARG (tv);
   MessageBeep (MB_OK);

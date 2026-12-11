@@ -4,7 +4,7 @@
 #include "Foo_i.h"
 #include "ace/SString.h"
 
-const ACE_TCHAR *ior_output_file = 0;
+ACE_TCHAR const *ior_output_file = 0;
 const char *cert_file = "cacert.pem";
 
 int
@@ -89,7 +89,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Foo::Bar_var server2 =
         server_impl2._this ();
 
-      const CORBA::Boolean equivalent =
+      CORBA::Boolean const equivalent =
         server->_is_equivalent (server2.in ());
 
       if (equivalent)
@@ -129,7 +129,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

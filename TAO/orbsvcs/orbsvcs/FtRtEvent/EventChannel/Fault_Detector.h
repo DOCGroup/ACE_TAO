@@ -35,7 +35,7 @@ public:
   int init(int argc, ACE_TCHAR** argv);
   void stop();
   void set_listener(TAO_FTEC_Fault_Listener*);
-  const FTRT::Location& my_location() const;
+  FTRT::Location const& my_location() const;
   virtual int connect(FTRT::Location const& location) = 0;
 
 private:

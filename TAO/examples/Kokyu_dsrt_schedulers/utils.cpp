@@ -11,7 +11,7 @@ void guid_copy( Kokyu::GuidType& lhs, const RTScheduling::Current::IdType& rhs)
                  rhs.length ());
 }
 
-void guid_copy( RTScheduling::Current::IdType& lhs, const Kokyu::GuidType& rhs)
+void guid_copy( RTScheduling::Current::IdType& lhs, Kokyu::GuidType const& rhs)
 {
   lhs.length(rhs.length ());
   ACE_OS::memcpy(lhs.get_buffer (),

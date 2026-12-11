@@ -13,7 +13,7 @@
 class Manager : public ACE_Process
 {
 public:
-  Manager (const ACE_TCHAR* program_name)
+  Manager (ACE_TCHAR const* program_name)
   {
     ACE_TRACE ("Manager::Manager");
     ACE_OS::strcpy (programName_, program_name);

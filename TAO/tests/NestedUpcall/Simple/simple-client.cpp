@@ -2,7 +2,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 
-static const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
+static ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 // Server IOR.
 
 static int shutdown_server = 0;
@@ -52,7 +52,7 @@ Client_Task::svc ()
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Client_Task::svc");
       return -1;
@@ -161,7 +161,7 @@ ACT_TMAIN (int argc, ACE_TCHAR **argv)
 
       root_poa->destroy (true, true);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("client::main");
       return -1;

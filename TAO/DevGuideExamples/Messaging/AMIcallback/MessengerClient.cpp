@@ -7,7 +7,7 @@
 #include <iostream>
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://MessengerServer.ior");
+ACE_TCHAR const *ior = ACE_TEXT ("file://MessengerServer.ior");
 bool automated = false;
 
 int
@@ -120,7 +120,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 
     orb->destroy();
   }
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const& ex) {
     std::cerr << "Caught a CORBA::Exception: " << ex << std::endl;
     return 1;
   }

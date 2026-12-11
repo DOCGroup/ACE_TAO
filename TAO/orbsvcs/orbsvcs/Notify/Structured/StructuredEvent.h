@@ -32,7 +32,7 @@ class TAO_Notify_Serv_Export TAO_Notify_StructuredEvent_No_Copy : public TAO_Not
 {
 public:
   /// Constructor
-  TAO_Notify_StructuredEvent_No_Copy (const CosNotification::StructuredEvent& notification);
+  TAO_Notify_StructuredEvent_No_Copy (CosNotification::StructuredEvent const& notification);
 
   /// Destructor
   virtual ~TAO_Notify_StructuredEvent_No_Copy ();
@@ -46,7 +46,7 @@ public:
   virtual void convert (CosNotification::StructuredEvent& notification) const;
 
   /// Get the event type.
-  virtual const TAO_Notify_EventType& type () const;
+  virtual TAO_Notify_EventType const& type () const;
 
   /// Push event to consumer
   virtual void push (TAO_Notify_Consumer* consumer) const;
@@ -72,10 +72,10 @@ protected:
   virtual TAO_Notify_Event * copy () const;
 
   /// Structured Event
-  const CosNotification::StructuredEvent* notification_;
+  CosNotification::StructuredEvent const* notification_;
 
   /// Our type.
-  const TAO_Notify_EventType type_;
+  TAO_Notify_EventType const type_;
 };
 
 /*****************************************************************************/
@@ -89,7 +89,7 @@ class TAO_Notify_Serv_Export TAO_Notify_StructuredEvent : public TAO_Notify_Stru
 {
 public:
   /// Constructor
-  TAO_Notify_StructuredEvent (const CosNotification::StructuredEvent& notification);
+  TAO_Notify_StructuredEvent (CosNotification::StructuredEvent const& notification);
 
   /// Destructor
   virtual ~TAO_Notify_StructuredEvent ();

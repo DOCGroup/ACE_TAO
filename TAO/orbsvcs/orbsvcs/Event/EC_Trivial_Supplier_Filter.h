@@ -55,10 +55,10 @@ public:
   virtual void reconnected (TAO_EC_ProxyPushSupplier* supplier) override;
   virtual void disconnected (TAO_EC_ProxyPushSupplier* supplier) override;
   virtual void shutdown () override;
-  virtual void push (const RtecEventComm::EventSet& event,
+  virtual void push (RtecEventComm::EventSet const& event,
                      TAO_EC_ProxyPushConsumer *consumer) override;
   virtual void push_scheduled_event (RtecEventComm::EventSet &event,
-                                     const TAO_EC_QOS_Info &event_info) override;
+                                     TAO_EC_QOS_Info const &event_info) override;
   virtual CORBA::ULong _decr_refcnt () override;
   virtual CORBA::ULong _incr_refcnt () override;
 

@@ -66,10 +66,10 @@ public:
   explicit ETCL_Literal_Constraint (ACE_CDR::Long integer);
   explicit ETCL_Literal_Constraint (ACE_CDR::Boolean boolean);
   explicit ETCL_Literal_Constraint (ACE_CDR::Double doub);
-  explicit ETCL_Literal_Constraint (const char* str);
+  explicit ETCL_Literal_Constraint (char const* str);
 
   /// Copy constructor
-  ETCL_Literal_Constraint (const ETCL_Literal_Constraint& lit);
+  ETCL_Literal_Constraint (ETCL_Literal_Constraint const& lit);
 
   /// Destructor.
   virtual ~ETCL_Literal_Constraint();
@@ -87,43 +87,43 @@ public:
   operator ACE_CDR::ULong () const;
   operator ACE_CDR::Long () const;
   operator ACE_CDR::Double () const;
-  operator const char* () const;
+  operator char const* () const;
 
   // Return the type represented by this MysteryOperand.
 
   // = Boolean operators.
 
   bool
-  operator< (const ETCL_Literal_Constraint& rhs);
+  operator< (ETCL_Literal_Constraint const& rhs);
 
   bool
-  operator<= (const ETCL_Literal_Constraint& rhs);
+  operator<= (ETCL_Literal_Constraint const& rhs);
 
   bool
-  operator> (const ETCL_Literal_Constraint& rhs);
+  operator> (ETCL_Literal_Constraint const& rhs);
 
   bool
-  operator>= (const ETCL_Literal_Constraint& rhs);
+  operator>= (ETCL_Literal_Constraint const& rhs);
 
   bool
-  operator== (const ETCL_Literal_Constraint& rhs);
+  operator== (ETCL_Literal_Constraint const& rhs);
 
   bool
-  operator!= (const ETCL_Literal_Constraint& rhs);
+  operator!= (ETCL_Literal_Constraint const& rhs);
 
   // = Arithmetic operators.
 
   ETCL_Literal_Constraint
-  operator+ (const ETCL_Literal_Constraint& rhs);
+  operator+ (ETCL_Literal_Constraint const& rhs);
 
   ETCL_Literal_Constraint
-  operator- (const ETCL_Literal_Constraint& rhs);
+  operator- (ETCL_Literal_Constraint const& rhs);
 
   ETCL_Literal_Constraint
-  operator* (const ETCL_Literal_Constraint& rhs);
+  operator* (ETCL_Literal_Constraint const& rhs);
 
   ETCL_Literal_Constraint
-  operator/ (const ETCL_Literal_Constraint& rhs);
+  operator/ (ETCL_Literal_Constraint const& rhs);
 
   // Unary minus.
   ETCL_Literal_Constraint
@@ -131,7 +131,7 @@ public:
 
   /// Ensure both operands are of the same simple numeric type.
   virtual Literal_Type
-  widest_type (const ETCL_Literal_Constraint& rhs);
+  widest_type (ETCL_Literal_Constraint const& rhs);
 
 protected:
   /// Private copy method.
@@ -156,10 +156,10 @@ protected:
 class ACE_ETCL_Export ETCL_Identifier : public ETCL_Constraint
 {
 public:
-  ETCL_Identifier (const char *value);
+  ETCL_Identifier (char const *value);
 
   /// Get the value
-  const char *value () const;
+  char const *value () const;
 
   // = The Constraint methods.
   int accept (ETCL_Constraint_Visitor *visitor) override;

@@ -15,8 +15,8 @@
 #include "testC.h"
 #include "Smart_Proxy_Impl.h"
 
-const ACE_TCHAR *ior1 = ACE_TEXT("file://test1.ior");
-const ACE_TCHAR *ior2 = ACE_TEXT("file://test2.ior");
+ACE_TCHAR const *ior1 = ACE_TEXT("file://test1.ior");
+ACE_TCHAR const *ior2 = ACE_TEXT("file://test2.ior");
 int one_shot_factory = 1;
 
 int
@@ -80,7 +80,7 @@ run_test (CORBA::ORB_ptr orb_ptr,
 
       server->shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Client-side exception:");
     }
@@ -121,7 +121,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Client-side exception:");
       return 1;

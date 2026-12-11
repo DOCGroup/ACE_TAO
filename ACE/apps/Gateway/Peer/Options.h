@@ -67,7 +67,7 @@ public:
 
   /// Our connector port host, i.e., the host running the gatewayd
   /// process.
-  const ACE_TCHAR *connector_host () const;
+  ACE_TCHAR const *connector_host () const;
 
   /// Duration between disconnects.
   long timeout () const;
@@ -125,7 +125,7 @@ private:
   u_short consumer_connector_port_;
 
   /// Our connector host, i.e., where the gatewayd process is running.
-  const ACE_TCHAR *connector_host_;
+  ACE_TCHAR const *connector_host_;
 
   /// The amount of time to wait before disconnecting from the Peerd.
   long timeout_;

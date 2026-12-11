@@ -34,11 +34,11 @@ class ACE_Svc_Export ACE_WString_Helper
 public:
   /// Returns the actual size (in bytes) required to contain the
   /// ACE_WString.
-  static size_t size (const ACE_WString &wstr);
+  static size_t size (ACE_WString const &wstr);
 
   /// Encode <wstr> into <buf> for network communication.
   /// Return total octets consumed.
-  static size_t encode (void *buf, const ACE_WString &wstr);
+  static size_t encode (void *buf, ACE_WString const &wstr);
 
   /**
    * This function doesn't relate to ACE_WString directly.
@@ -62,44 +62,44 @@ class ACE_Svc_Export ACE_URL_Property
 {
 public:
   /// Create a new property.
-  ACE_URL_Property (const char *name = 0,
-                    const char *value=0);
+  ACE_URL_Property (char const *name = 0,
+                    char const *value=0);
 
   /// Create a new property using wchar strings.  This is mostly used
   /// to support DBCS or UNICODE.
-  ACE_URL_Property (const ACE_UINT16 *name,
-                    const ACE_UINT16 *value);
+  ACE_URL_Property (ACE_UINT16 const *name,
+                    ACE_UINT16 const *value);
 
   /// Copy constructor.
-  ACE_URL_Property (const ACE_URL_Property &p);
+  ACE_URL_Property (ACE_URL_Property const &p);
 
   /// Destructor.
   ~ACE_URL_Property ();
 
   /// Assignment operator.
-  ACE_URL_Property &operator= (const ACE_URL_Property &rhs);
+  ACE_URL_Property &operator= (ACE_URL_Property const &rhs);
 
   /// Equals operator.
-  bool operator== (const ACE_URL_Property &rhs) const;
+  bool operator== (ACE_URL_Property const &rhs) const;
 
   /// Inequality operator.
-  bool operator!= (const ACE_URL_Property &rhs) const;
+  bool operator!= (ACE_URL_Property const &rhs) const;
 
   // = Query property name.
   ACE_WString &name_rep ();
-  const ACE_WString &name () const;
+  ACE_WString const &name () const;
 
   // = Set property name.
-  void name (const ACE_UINT16 *n);
-  void name (const char *n);
+  void name (ACE_UINT16 const *n);
+  void name (char const *n);
 
   // = Query property value.
   ACE_WString &value_rep ();
-  const ACE_WString &value () const;
+  ACE_WString const &value () const;
 
   // = Set property value.
-  void value (const ACE_UINT16 *v);
-  void value (const char *v);
+  void value (ACE_UINT16 const *v);
+  void value (char const *v);
 
   // = Helper functions for encoding and decoding.
   /// Returns memory size (in bytes) required to encode this object.
@@ -140,37 +140,37 @@ class ACE_Svc_Export ACE_URL_Offer
 {
 public:
   /// Create an offer.
-  ACE_URL_Offer (const size_t size = 1, const char *url = 0);
+  ACE_URL_Offer (const size_t size = 1, char const *url = 0);
 
   /// Copy ctor.
-  ACE_URL_Offer (const ACE_URL_Offer &o);
+  ACE_URL_Offer (ACE_URL_Offer const &o);
 
   /// Default destructor.
   ~ACE_URL_Offer ();
 
   /// Assignment operator.
-  ACE_URL_Offer &operator= (const ACE_URL_Offer &rhs);
+  ACE_URL_Offer &operator= (ACE_URL_Offer const &rhs);
 
   /// Equality operator.
-  bool operator== (const ACE_URL_Offer &rhs) const;
+  bool operator== (ACE_URL_Offer const &rhs) const;
 
   /// Inequality operator.
-  bool operator!= (const ACE_URL_Offer &rhs) const;
+  bool operator!= (ACE_URL_Offer const &rhs) const;
 
   // = Get URL string.
   ACE_WString &url_rep ();
-  const ACE_WString &url () const;
+  ACE_WString const &url () const;
 
   // = Set URL.
-  void url (const char *url);
-  void url (const ACE_UINT16 *url);
+  void url (char const *url);
+  void url (ACE_UINT16 const *url);
 
   /// Get properties of this offer.
   ACE_URL_Property_Seq &url_properties ();
 
   /// Set properties of this offer.  This operation virtually get a
   /// copy of the passed in prop.
-  void url_properties (const ACE_URL_Property_Seq &prop);
+  void url_properties (ACE_URL_Property_Seq const &prop);
 
   // = Helper functions for encoding and decoding.
   /// Returns memory size (in bytes) required to encode this object.

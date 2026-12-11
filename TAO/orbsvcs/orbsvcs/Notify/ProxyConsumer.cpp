@@ -53,7 +53,7 @@ TAO_Notify_ProxyConsumer::init (TAO_Notify::Topology_Parent* topology_parent)
 
   this->filter_admin_.event_channel (this->supplier_admin_->event_channel());
 
-  const CosNotification::QoSProperties &default_ps_qos =
+  CosNotification::QoSProperties const &default_ps_qos =
     TAO_Notify_PROPERTIES::instance ()->default_proxy_consumer_qos_properties ();
 
   {
@@ -70,7 +70,7 @@ TAO_Notify_ProxyConsumer::connect (TAO_Notify_Supplier *supplier)
   std::unique_ptr<TAO_Notify_Supplier> auto_supplier (supplier);
 
   TAO_Notify_Atomic_Property_Long& supplier_count = this->admin_properties().suppliers ();
-  const TAO_Notify_Property_Long& max_suppliers = this->admin_properties().max_suppliers ();
+  TAO_Notify_Property_Long const& max_suppliers = this->admin_properties().max_suppliers ();
 
   if (max_suppliers != 0 && supplier_count >= max_suppliers.value ())
   {
@@ -192,7 +192,7 @@ TAO_Notify_ProxyConsumer::last_ping() const
 
 
 void
-TAO_Notify_ProxyConsumer::last_ping(const ACE_Time_Value& tv)
+TAO_Notify_ProxyConsumer::last_ping(ACE_Time_Value const& tv)
 {
   this->last_ping_ = tv;
 }

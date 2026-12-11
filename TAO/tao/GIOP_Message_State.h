@@ -96,7 +96,7 @@ private:
 
   /// Read the unsigned long from the buffer. The @a buf should just
   /// point to the next 4 bytes data that represent the ULong
-  CORBA::ULong read_ulong (const char *buf) const;
+  CORBA::ULong read_ulong (char const *buf) const;
 
 private:
   /// GIOP version information..

@@ -28,8 +28,8 @@ void PTimer_Dispatcher::wait_for_event ()
 long
 PTimer_Dispatcher::schedule (PCB *cb,
                              void *arg,
-                             const ACE_Time_Value &abs_time,
-                             const ACE_Time_Value &interval)
+                             ACE_Time_Value const &abs_time,
+                             ACE_Time_Value const &interval)
 {
   ACE_TRACE ("PTimer_Dispatcher::schedule_timer");
 
@@ -54,7 +54,7 @@ void PTimer_Dispatcher::set (PTimerQueue *timer_queue)
 
 int
 PTimer_Dispatcher::reset_interval (long timer_id,
-                                   const ACE_Time_Value &interval)
+                                   ACE_Time_Value const &interval)
 {
   ACE_TRACE ("PTimer_Dispatcher::reset_interval");
 

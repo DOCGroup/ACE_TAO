@@ -19,7 +19,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("test.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -58,13 +58,13 @@ public:
   {}
 
   // implementation of corba interface
-  char * op1 (const char * name,
-              const CORBA::Any & inany,
+  char * op1 (char const * name,
+              CORBA::Any const & inany,
               CORBA::Any_out outany)
   {
     ACE_DEBUG ((LM_DEBUG,
                 "Server: bare string: %C\n", name));
-    const char *any_str;
+    char const *any_str;
     inany >>= any_str;
     ACE_DEBUG ((LM_DEBUG,
                 "Server: inserted string: %C\n\n", any_str));
@@ -79,7 +79,7 @@ public:
     return CORBA::string_dup (name);
   };
 
-  ACE_CDR::WChar * op2 (const ACE_CDR::WChar *s1)
+  ACE_CDR::WChar * op2 (ACE_CDR::WChar const *s1)
   {
     return CORBA::wstring_dup (s1);
   };
@@ -166,7 +166,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught in server:");
       return 1;

@@ -19,7 +19,7 @@ private:
   time_t log_time;        // Needed for creating a time stamp.
   ACE_TString log_time_string;  // The time stamp string.
 
-virtual CORBA::Boolean log_message (const char * message);
+virtual CORBA::Boolean log_message (char const * message);
 };
 #endif /* LOGGERI_H_  */
 

@@ -164,7 +164,7 @@ public:
   int nl ();
 
   /// "printf" style variable argument print
-  int print (const char *format, ...)
+  int print (char const *format, ...)
     ACE_GCC_FORMAT_ATTRIBUTE (printf, 2, 3);
 
   /// Generate a \#if !defined, \#define macro
@@ -195,7 +195,7 @@ public:
     return *this;
   }
 
-  TAO_OutStream &operator<< (const char *str);
+  TAO_OutStream &operator<< (char const *str);
   TAO_OutStream &operator<< (char ch);
   TAO_OutStream &operator<< (std::string const &str);
   TAO_OutStream &operator<< (const ACE_CDR::UShort num);
@@ -210,10 +210,10 @@ public:
   /// @name Stream manipulators
   /// @{
 
-  TAO_OutStream &operator<< (const TAO_NL& nl);
-  TAO_OutStream &operator<< (const TAO_NL_2& nl_twice);
-  TAO_OutStream &operator<< (const TAO_INDENT& i);
-  TAO_OutStream &operator<< (const TAO_UNINDENT& i);
+  TAO_OutStream &operator<< (TAO_NL const& nl);
+  TAO_OutStream &operator<< (TAO_NL_2 const& nl_twice);
+  TAO_OutStream &operator<< (TAO_INDENT const& i);
+  TAO_OutStream &operator<< (TAO_UNINDENT const& i);
 
   /// @}
 
@@ -234,7 +234,7 @@ public:
 
   TAO_OutStream &print (AST_Expression *idl);
 
-  void insert_comment (const char *file, int line);
+  void insert_comment (char const *file, int line);
 #define TAO_INSERT_COMMENT(STRM) (STRM)->insert_comment (__FILE__, __LINE__)
 
 protected:

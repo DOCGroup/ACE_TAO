@@ -96,13 +96,13 @@ namespace TAO
       ~Servant_Upcall ();
 
       /// Locate POA and servant.
-      int prepare_for_upcall (const TAO::ObjectKey &key,
-                              const char *operation,
+      int prepare_for_upcall (TAO::ObjectKey const &key,
+                              char const *operation,
                               CORBA::Object_out forward_to);
 
       /// Helper.
-      int prepare_for_upcall_i (const TAO::ObjectKey &key,
-                                const char *operation,
+      int prepare_for_upcall_i (TAO::ObjectKey const &key,
+                                char const *operation,
                                 CORBA::Object_out forward_to,
                                 bool &wait_occurred_restart_call);
 
@@ -116,7 +116,7 @@ namespace TAO
       void post_invoke ();
 
       /// Locate POA.
-      ::TAO_Root_POA *lookup_POA (const TAO::ObjectKey &key);
+      ::TAO_Root_POA *lookup_POA (TAO::ObjectKey const &key);
 
       /// POA accessor.
       ::TAO_Root_POA &poa () const;
@@ -125,12 +125,12 @@ namespace TAO
       TAO_Object_Adapter &object_adapter () const;
 
       /// System ID accessor.
-      const PortableServer::ObjectId &id () const;
+      PortableServer::ObjectId const &id () const;
 
       /// User ID accessors.  This is the same value returned by
       /// PortableServer::Current::get_object_id().
-      void user_id (const PortableServer::ObjectId *);
-      const PortableServer::ObjectId &user_id () const;
+      void user_id (PortableServer::ObjectId const *);
+      PortableServer::ObjectId const &user_id () const;
 
       /// Servant accessor.
       PortableServer::Servant servant () const;
@@ -144,10 +144,10 @@ namespace TAO
       void locator_cookie (void* cookie);
 
       /// Get the operation name.
-      const char *operation () const;
+      char const *operation () const;
 
       /// Set the operation name.
-      void operation (const char *);
+      void operation (char const *);
 
   #endif /* TAO_HAS_MINIMUM_POA == 0 */
 
@@ -222,8 +222,8 @@ namespace TAO
       Pre_Invoke_State pre_invoke_state_;
 
     private:
-      Servant_Upcall (const Servant_Upcall &);
-      void operator= (const Servant_Upcall &);
+      Servant_Upcall (Servant_Upcall const &);
+      void operator= (Servant_Upcall const &);
     };
   }
 }

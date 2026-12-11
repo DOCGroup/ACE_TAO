@@ -2,7 +2,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 int iterations = 2000;
 
 int
@@ -45,7 +45,7 @@ single_iteration (Test::Oneway_Receiver_ptr oneway_receiver)
       ACE_Time_Value tv (0, 40000);
       ACE_OS::sleep (tv);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       return 1;
     }
@@ -103,7 +103,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

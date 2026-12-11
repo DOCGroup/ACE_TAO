@@ -52,7 +52,7 @@ public:
 
   /// Find the parser that can parse @a ior_string
   /// The lookup is based on the prefix in the string
-  TAO_IOR_Parser *match_parser (const char *ior_string);
+  TAO_IOR_Parser *match_parser (char const *ior_string);
 
   // = Iterator.
   using Parser_Iterator = TAO_IOR_Parser**;

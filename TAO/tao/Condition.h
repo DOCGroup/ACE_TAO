@@ -62,7 +62,7 @@ public:
    * != 0 and the call times out before the condition is signaled
    * <wait> returns -1 and sets errno to ETIME.
    */
-  int wait (const ACE_Time_Value *abstime);
+  int wait (ACE_Time_Value const *abstime);
 
   /// Block on condition.
   int wait ();
@@ -75,7 +75,7 @@ public:
    * call times out before the condition is signaled <wait> returns -1
    * and sets errno to ETIME.
    */
-  int wait (MUTEX &mutex, const ACE_Time_Value *abstime = nullptr);
+  int wait (MUTEX &mutex, ACE_Time_Value const *abstime = nullptr);
 
   /// Signal one waiting thread.
   int signal ();
@@ -91,8 +91,8 @@ public:
   MUTEX *mutex ();
 
 private:
-  TAO_Condition (const TAO_Condition<MUTEX> &) = delete;
-  TAO_Condition &operator= (const TAO_Condition<MUTEX> &) = delete;
+  TAO_Condition (TAO_Condition<MUTEX> const &) = delete;
+  TAO_Condition &operator= (TAO_Condition<MUTEX> const &) = delete;
 
   /// Reference to mutex lock.
   MUTEX *mutex_;

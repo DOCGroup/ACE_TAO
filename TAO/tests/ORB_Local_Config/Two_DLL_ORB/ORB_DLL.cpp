@@ -7,7 +7,7 @@
 #include "ace/Arg_Shifter.h"
 #include "ace/Log_Msg.h"
 
-Abstract_Worker::Abstract_Worker (const ACE_TCHAR *s)
+Abstract_Worker::Abstract_Worker (ACE_TCHAR const *s)
   : ior_file_ (s)
 {
 }
@@ -122,7 +122,7 @@ Service_Config_ORB_DLL::svc ()
                 ret));
     return ret;
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (ACE_TEXT("Failure:"));
     ACE_ERROR_RETURN ((LM_ERROR,

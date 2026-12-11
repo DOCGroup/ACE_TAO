@@ -57,9 +57,9 @@ ACEXML_Debug_DTD_Manager::insertAttributes_Definition (ACEXML_Attributes_Def_Bui
 }
 
 ACEXML_Validator *
-ACEXML_Debug_DTD_Manager::getValidator (const ACEXML_Char *,
-                                        const ACEXML_Char *,
-                                        const ACEXML_Char *)
+ACEXML_Debug_DTD_Manager::getValidator (ACEXML_Char const *,
+                                        ACEXML_Char const *,
+                                        ACEXML_Char const *)
 {
   ACEXML_THROW_RETURN (ACEXML_SAXNotSupportedException (ACE_TEXT ("getValidator()")), 0);
 }

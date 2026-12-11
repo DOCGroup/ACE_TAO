@@ -25,7 +25,7 @@ inline void reset_receive_buffer(iovec& io)
   io.iov_len = 0;
 }
 
-transaction::transaction(const Pdu& pdu, const UdpTarget& target,
+transaction::transaction(Pdu const& pdu, UdpTarget const& target,
                          ACE_SOCK_Dgram& io):
                          result_(0),
                          wp_(pdu,target), params_(target), session_(io)
@@ -130,8 +130,8 @@ int transaction::handle_input (ACE_HANDLE)
   return 0;
 }
 
-int transaction::handle_timeout(const ACE_Time_Value &,
-                                const void *)
+int transaction::handle_timeout(ACE_Time_Value const &,
+                                void const *)
 {
     if (this->send() < 0)      // send pkt to agent
         result_->result(this, 0);
@@ -143,7 +143,7 @@ int transaction::handle_timeout(const ACE_Time_Value &,
 }
 
 
-const ACE_INET_Addr& transaction::get_from_addr() const
+ACE_INET_Addr const& transaction::get_from_addr() const
 {
   return receive_addr_;
 }

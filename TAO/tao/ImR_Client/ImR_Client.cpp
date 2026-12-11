@@ -16,11 +16,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace
 {
-  char* find_delimiter (char* const ior, const char delimiter)
+  char* find_delimiter (char* const ior, char const delimiter)
   {
     // Search for "corbaloc:" alone, without the protocol.  This code
     // should be protocol neutral.
-    const char corbaloc[] = "corbaloc:";
+    char const corbaloc[] = "corbaloc:";
     char *pos = ACE_OS::strstr (ior, corbaloc);
     pos = std::strchr (pos + sizeof (corbaloc), ':');
     pos = std::strchr (pos + 1, delimiter);
@@ -29,9 +29,9 @@ namespace
   }
 
   CORBA::Object_ptr combine (TAO_ORB_Core& orb_core,
-                             const TAO_Profile& profile,
-                             const char* const key_str,
-                             const char* type_id)
+                             TAO_Profile const& profile,
+                             char const* const key_str,
+                             char const* type_id)
   {
     CORBA::String_var profile_str = profile.to_string ();
 
@@ -74,11 +74,11 @@ namespace
   class ImRifyProfiles
   {
   public:
-    ImRifyProfiles (const TAO_MProfile& base_profiles,
-                    const TAO_Profile* const profile_in_use,
+    ImRifyProfiles (TAO_MProfile const& base_profiles,
+                    TAO_Profile const* const profile_in_use,
                     TAO_ORB_Core& orb_core,
-                    const char* const key_str,
-                    const char* type_id)
+                    char const* const key_str,
+                    char const* type_id)
     : base_profiles_ (base_profiles),
       profile_in_use_ (profile_in_use),
       orb_core_ (orb_core),
@@ -126,7 +126,7 @@ namespace
         {
           return iorm->merge_iors(ior_list_);
         }
-      catch (const ::CORBA::Exception& )
+      catch (::CORBA::Exception const& )
         {
           return default_obj ("could not ImRify object with all profiles");
         }
@@ -151,16 +151,16 @@ namespace
 
           return true;
         }
-      catch (const ::CORBA::Exception& )
+      catch (::CORBA::Exception const& )
         {
           return false;
         }
     }
 
-    CORBA::Object_ptr default_obj(const char* desc)
+    CORBA::Object_ptr default_obj(char const* desc)
     {
-      const CORBA::ULong pcount = base_profiles_.profile_count ();
-      const char* info = "because couldn't find ImR profile_in_use in profiles";
+      CORBA::ULong const pcount = base_profiles_.profile_count ();
+      char const* info = "because couldn't find ImR profile_in_use in profiles";
 
       // identify the profile in use to see if we can default to
       // that profiles partial ImR-ification
@@ -198,11 +198,11 @@ namespace
       return CORBA::Object::_nil();
     }
 
-    const TAO_MProfile& base_profiles_;
-    const TAO_Profile* const profile_in_use_;
+    TAO_MProfile const& base_profiles_;
+    TAO_Profile const* const profile_in_use_;
     TAO_ORB_Core& orb_core_;
-    const char* const key_str_;
-    const char* const type_id_;
+    char const* const key_str_;
+    char const* const type_id_;
     ACE_Vector<CORBA::Object_var> objs_;
     CORBA::Object_ptr* const list_buffer_;
     TAO_IOP::TAO_IOR_Manipulation::IORList ior_list_;
@@ -464,8 +464,8 @@ namespace TAO
 
     CORBA::Object_ptr
     ImR_Client_Adapter_Impl::imr_key_to_object(TAO_Root_POA* poa,
-                                               const TAO::ObjectKey &key,
-                                               const char* type_id) const
+                                               TAO::ObjectKey const &key,
+                                               char const* type_id) const
     {
       TAO_ORB_Core& orb_core = poa->orb_core ();
       // Check to see if we alter the IOR.
@@ -483,7 +483,7 @@ namespace TAO
           return CORBA::Object::_nil();
         }
 
-      const TAO_MProfile& base_profiles = imr->_stubobj ()->base_profiles ();
+      TAO_MProfile const& base_profiles = imr->_stubobj ()->base_profiles ();
       CORBA::String_var key_str;
       TAO::ObjectKey::encode_sequence_to_string (key_str.inout (), key);
 

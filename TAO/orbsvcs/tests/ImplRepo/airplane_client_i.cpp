@@ -68,7 +68,7 @@ Airplane_Client_i::get_planes (size_t count)
 
           ACE_DEBUG ((LM_DEBUG, "Plane %d is %C\n", i, response.in ()));
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ACE_ERROR ((LM_ERROR, "Plane %d exception:\n", i));
           ex._tao_print_exception ("get_planes");
@@ -128,7 +128,7 @@ Airplane_Client_i::init (int argc, ACE_TCHAR **argv)
         ACE_ERROR_RETURN ((LM_ERROR,
           "Error: invalid server key <%s>\n", this->server_key_), -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Airplane_Client_i::init");
       return -1;

@@ -86,11 +86,11 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 ACE_ALLOC_HOOK_DEFINE(ACE_Get_Opt)
 
 #ifdef ACE_USES_WCHAR
-void ACE_Get_Opt::ACE_Get_Opt_Init (const ACE_TCHAR *optstring)
+void ACE_Get_Opt::ACE_Get_Opt_Init (ACE_TCHAR const *optstring)
 #else
 ACE_Get_Opt::ACE_Get_Opt (int argc,
                           ACE_TCHAR **argv,
-                          const ACE_TCHAR *optstring,
+                          ACE_TCHAR const *optstring,
                           int skip,
                           int report_errors,
                           int ordering,
@@ -120,9 +120,9 @@ ACE_Get_Opt::ACE_Get_Opt (int argc,
   // First check to see if POSIXLY_CORRECT was set.
   // Win32 is the only platform capable of wide-char env var.
 #if defined (ACE_WIN32)
-  const ACE_TCHAR *env_check = ACE_TEXT ("POSIXLY_CORRECT");
+  ACE_TCHAR const *env_check = ACE_TEXT ("POSIXLY_CORRECT");
 #else
-  const char *env_check = "POSIXLY_CORRECT";
+  char const *env_check = "POSIXLY_CORRECT";
 #endif
   if (ACE_OS::getenv (env_check) != nullptr)
     this->ordering_ = REQUIRE_ORDER;
@@ -468,7 +468,7 @@ ACE_Get_Opt::operator () ()
 }
 
 int
-ACE_Get_Opt::long_option (const ACE_TCHAR *name,
+ACE_Get_Opt::long_option (ACE_TCHAR const *name,
                           OPTION_ARG_MODE has_arg)
 {
   ACE_TRACE ("ACE_Get_Opt::long_option (const ACE_TCHAR *name, OPTION_ARG_MODE has_arg)");
@@ -476,7 +476,7 @@ ACE_Get_Opt::long_option (const ACE_TCHAR *name,
 }
 
 int
-ACE_Get_Opt::long_option (const ACE_TCHAR *name,
+ACE_Get_Opt::long_option (ACE_TCHAR const *name,
                           int short_option,
                           OPTION_ARG_MODE has_arg)
 {
@@ -568,7 +568,7 @@ ACE_Get_Opt::long_option (const ACE_TCHAR *name,
   return 0;
 }
 
-const ACE_TCHAR*
+ACE_TCHAR const*
 ACE_Get_Opt::long_option () const
 {
   ACE_TRACE ("ACE_Get_Opt::long_option ()");
@@ -577,14 +577,14 @@ ACE_Get_Opt::long_option () const
   return nullptr;
 }
 
-const ACE_TCHAR*
+ACE_TCHAR const*
 ACE_Get_Opt::last_option () const
 {
   return this->last_option_->c_str ();
 }
 
 void
-ACE_Get_Opt::last_option (const ACE_TString &last_option)
+ACE_Get_Opt::last_option (ACE_TString const &last_option)
 {
   *this->last_option_ = last_option;
 }
@@ -705,14 +705,14 @@ ACE_Get_Opt::permute ()
   return 0;
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 ACE_Get_Opt::optstring () const
 {
   return this->optstring_->c_str ();
 }
 
 ACE_Get_Opt::ACE_Get_Opt_Long_Option::ACE_Get_Opt_Long_Option (
-  const ACE_TCHAR *name,
+  ACE_TCHAR const *name,
   int has_arg,
   int val)
   :  name_ (ACE::strnew (name)),

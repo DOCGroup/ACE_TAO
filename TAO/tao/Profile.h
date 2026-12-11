@@ -55,7 +55,7 @@ public:
   /// Constructor
   TAO_Profile (CORBA::ULong tag,
                TAO_ORB_Core *orb_core,
-               const TAO_GIOP_Message_Version &version);
+               TAO_GIOP_Message_Version const &version);
 
   /**
    * @name Non virtual methods for the profile classes.
@@ -66,7 +66,7 @@ public:
 
   /// Return a pointer to this profile's version.  This object
   /// maintains ownership.
-  const TAO_GIOP_Message_Version &version () const;
+  TAO_GIOP_Message_Version const &version () const;
 
   /// Get a pointer to the TAO_ORB_Core.
   TAO_ORB_Core *orb_core () const;
@@ -86,11 +86,11 @@ public:
 
   /// Access the tagged components, notice that they they could be
   /// empty (or ignored) for non-GIOP protocols (and even for GIOP-1.0)
-  const TAO_Tagged_Components& tagged_components () const;
+  TAO_Tagged_Components const& tagged_components () const;
   TAO_Tagged_Components& tagged_components ();
 
   /// Add the given tagged component to the profile.
-  void add_tagged_component (const IOP::TaggedComponent &component);
+  void add_tagged_component (IOP::TaggedComponent const &component);
 
   /**
    * Return the current addressing mode for this profile.
@@ -99,7 +99,7 @@ public:
   CORBA::Short addressing_mode () const;
 
   /// @deprecated Return a reference to the Object Key.
-  const TAO::ObjectKey &object_key () const;
+  TAO::ObjectKey const &object_key () const;
 
   /// Obtain the object key, return 0 if the profile cannot be parsed.
   /// The memory is owned by the caller!
@@ -175,7 +175,7 @@ public:
 
   /// Initialize this object using the given input string.
   /// Supports URL style of object references
-  virtual void parse_string (const char *string);
+  virtual void parse_string (char const *string);
 
   /// Return a string representation for this profile.  Client must
   /// deallocate memory. Only one endpoint is included into the
@@ -257,13 +257,13 @@ public:
    *
    * @return @c true if this profile is equivalent to @c other_profile.
    */
-  CORBA::Boolean is_equivalent (const TAO_Profile* other_profile);
+  CORBA::Boolean is_equivalent (TAO_Profile const* other_profile);
 
   /**
    * Compare the object key for this profile with that of
    * another. This is weaker than is_equivalent
    */
-  CORBA::Boolean compare_key (const TAO_Profile *other) const;
+  CORBA::Boolean compare_key (TAO_Profile const *other) const;
 
   /// Return a hash value for this object.
   virtual CORBA::ULong hash (CORBA::ULong max) = 0;
@@ -293,14 +293,14 @@ protected:
   virtual int decode_endpoints () = 0;
 
   /// Protocol specific implementation of parse_string ()
-  virtual void parse_string_i (const char *string) = 0;
+  virtual void parse_string_i (char const *string) = 0;
   //@}
 
   /// To be used by inherited classes
   TAO_Profile (CORBA::ULong tag,
                TAO_ORB_Core *orb_core,
-               const TAO::ObjectKey &key,
-               const TAO_GIOP_Message_Version &version);
+               TAO::ObjectKey const &key,
+               TAO_GIOP_Message_Version const &version);
 
   /// Helper method that encodes the endpoints for RTCORBA as
   /// tagged_components.
@@ -311,7 +311,7 @@ protected:
    * TAO_Profile subclasses must implement this template method so
    * that they can apply their own definition of profile equivalence.
    */
-  virtual CORBA::Boolean do_is_equivalent (const TAO_Profile * other) = 0;
+  virtual CORBA::Boolean do_is_equivalent (TAO_Profile const * other) = 0;
 
   /// Allow services to apply their own definition of "equivalence."
   /**
@@ -320,7 +320,7 @@ protected:
    * applicable to all TAO_Profile subclasses.
    */
   virtual TAO_Service_Callbacks::Profile_Equivalence is_equivalent_hook (
-                                            const TAO_Profile * other);
+                                            TAO_Profile const * other);
 
   CORBA::ULong hash_service_i (CORBA::ULong m);
 
@@ -391,7 +391,7 @@ private:
 using TAO_opaque = TAO::unbounded_value_sequence<CORBA::Octet>;
 
 TAO_Export CORBA::Boolean
-operator<< (TAO_OutputCDR&, const TAO_opaque&);
+operator<< (TAO_OutputCDR&, TAO_opaque const&);
 
 TAO_Export CORBA::Boolean
 operator>> (TAO_InputCDR&, TAO_opaque&);
@@ -417,7 +417,7 @@ public:
                        TAO_ORB_Core *orb_core);
 
   // = The TAO_Profile methods look above
-  virtual void parse_string (const char *string);
+  virtual void parse_string (char const *string);
   virtual char object_key_delimiter () const;
   virtual char* to_string () const;
   virtual int decode (TAO_InputCDR& cdr);
@@ -433,9 +433,9 @@ public:
   virtual int decode_endpoints ();
 
 protected:
-  virtual CORBA::Boolean do_is_equivalent (const TAO_Profile* other_profile);
+  virtual CORBA::Boolean do_is_equivalent (TAO_Profile const* other_profile);
   virtual TAO_Service_Callbacks::Profile_Equivalence is_equivalent_hook (
-                                           const TAO_Profile* other_profile);
+                                           TAO_Profile const* other_profile);
 
 private:
   virtual void create_profile_body (TAO_OutputCDR &encap) const;

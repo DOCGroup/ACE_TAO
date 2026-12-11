@@ -45,7 +45,7 @@ public:
   void deliver (TAO_Notify_Method_Request_Dispatch_No_Copy & request);
 
   /// Dispatch Event to consumer, no filtering
-  virtual void push_no_filtering (const TAO_Notify_Event* event);
+  virtual void push_no_filtering (TAO_Notify_Event const* event);
 
 private:
   /// Our ref.

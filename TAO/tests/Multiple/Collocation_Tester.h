@@ -63,9 +63,9 @@ private:
    * is no match (actually 1 is returned if there is
    * no match.
    */
-  int match_answer (const char *actual_answer,
-                     const char *right_answer,
-                     const char *method_name);
+  int match_answer (char const *actual_answer,
+                     char const *right_answer,
+                     char const *method_name);
 
   void shutdown ();
 private:

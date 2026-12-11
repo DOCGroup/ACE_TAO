@@ -27,7 +27,7 @@ TAO_PortableGroup_Acceptor_Registry::~TAO_PortableGroup_Acceptor_Registry ()
 }
 
 void
-TAO_PortableGroup_Acceptor_Registry::open (const TAO_Profile* profile,
+TAO_PortableGroup_Acceptor_Registry::open (TAO_Profile const* profile,
                                            TAO_ORB_Core &orb_core)
 {
   Entry *entry = nullptr;
@@ -71,7 +71,7 @@ TAO_PortableGroup_Acceptor_Registry::open (const TAO_Profile* profile,
 #define MAX_ADDR_LENGTH   (32)
 
 void
-TAO_PortableGroup_Acceptor_Registry::open_i (const TAO_Profile* profile,
+TAO_PortableGroup_Acceptor_Registry::open_i (TAO_Profile const* profile,
                                              TAO_ORB_Core &orb_core,
                                              TAO_ProtocolFactorySetItor &factory)
 {
@@ -81,7 +81,7 @@ TAO_PortableGroup_Acceptor_Registry::open_i (const TAO_Profile* profile,
     {
       // Extract the desired endpoint/protocol version if one
       // exists.
-      const TAO_GIOP_Message_Version &version = profile->version ();
+      TAO_GIOP_Message_Version const &version = profile->version ();
       char buffer [MAX_ADDR_LENGTH];
 
       // Removed the constness of profile.  We're not changing
@@ -155,7 +155,7 @@ TAO_PortableGroup_Acceptor_Registry::open_i (const TAO_Profile* profile,
 }
 
 int
-TAO_PortableGroup_Acceptor_Registry::find (const TAO_Profile* profile,
+TAO_PortableGroup_Acceptor_Registry::find (TAO_Profile const* profile,
                                            Entry *&entry)
 {
   Acceptor_Registry_Iterator iter (this->registry_);

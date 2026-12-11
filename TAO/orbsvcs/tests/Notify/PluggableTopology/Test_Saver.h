@@ -21,12 +21,12 @@ public:
   Test_Saver();
 
    virtual bool begin_object (CORBA::Long id,
-      const ACE_CString &type,
-      const TAO_Notify::NVPList& attrs,
+      ACE_CString const &type,
+      TAO_Notify::NVPList const& attrs,
       bool changed);
 
     virtual void end_object (CORBA::Long id,
-      const ACE_CString &type);
+      ACE_CString const &type);
 };
 
 

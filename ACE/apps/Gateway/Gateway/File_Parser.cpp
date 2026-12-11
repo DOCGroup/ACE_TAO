@@ -18,7 +18,7 @@ File_Parser<ENTRY>::~File_Parser ()
 }
 
 template <class ENTRY> int
-File_Parser<ENTRY>::open (const ACE_TCHAR filename[])
+File_Parser<ENTRY>::open (ACE_TCHAR const filename[])
 {
   this->infile_ = ACE_OS::fopen (filename, ACE_TEXT ("r"));
   if (this->infile_ == 0)

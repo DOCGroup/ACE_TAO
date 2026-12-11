@@ -127,14 +127,14 @@ spawn ()
           ACE_OS::sprintf (msg_size, "%lu",
                            (unsigned long)
                              Options::instance ()->max_msg_size ());
-          const char *cp = nullptr;
+          char const *cp = nullptr;
 
           if (Options::instance ()->debug ())
             cp = "-d";
           else
             cp = "";
 
-          const char *argv[] =
+          char const *argv[] =
           {
             Options::instance ()->slave_name (),
             "-p",

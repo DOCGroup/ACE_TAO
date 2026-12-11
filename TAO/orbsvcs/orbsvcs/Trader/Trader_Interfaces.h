@@ -154,11 +154,11 @@ public:
 private:
   /// Factory method for creating an appropriate Offer Iterator based
   /// on the presence of the Register Interface.
-  TAO_Offer_Iterator* create_offer_iterator (const TAO_Property_Filter&);
+  TAO_Offer_Iterator* create_offer_iterator (TAO_Property_Filter const&);
 
   /// Traverse the type hierarchy to pull the matching offers from all
   /// subtypes of the root type.
-  void lookup_all_subtypes (const char* type,
+  void lookup_all_subtypes (char const* type,
                             CosTradingRepos::ServiceTypeRepository::IncarnationNumber& inc_num,
                             TAO_Offer_Database<MAP_LOCK_TYPE>& offer_database,
                             CosTradingRepos::ServiceTypeRepository_ptr rep,
@@ -168,7 +168,7 @@ private:
 
   /// Check if offers of a type fit the constraints and order them
   /// according to the preferences submitted.
-  void lookup_one_type (const char* type,
+  void lookup_one_type (char const* type,
                         TAO_Offer_Database<MAP_LOCK_TYPE>& offer_database,
                         TAO_Constraint_Interpreter& constr_inter,
                         TAO_Preference_Interpreter& pref_inter,
@@ -181,9 +181,9 @@ private:
    * TAO_Property_Filter to ensure the returned offers contain the
    * properties specified in the desired_props in parameter.
    */
-  int fill_receptacles (const char *,
+  int fill_receptacles (char const *,
                         CORBA::ULong how_many,
-                        const CosTrading::Lookup::SpecifiedProps& desired_props,
+                        CosTrading::Lookup::SpecifiedProps const& desired_props,
                         TAO_Policies& policies,
                         TAO_Preference_Interpreter& pref_inter,
                         CosTrading::OfferSeq& offers,
@@ -191,12 +191,12 @@ private:
 
   /// If a starting_trader policy was specfied, foward the query to the
   /// next link in the sequence.
-  void forward_query (const char* next_hop,
-                      const char *type,
-                      const char *constr,
-                      const char *pref,
-                      const CosTrading::PolicySeq& policy_seq,
-                      const CosTrading::Lookup::SpecifiedProps& desired_props,
+  void forward_query (char const* next_hop,
+                      char const *type,
+                      char const *constr,
+                      char const *pref,
+                      CosTrading::PolicySeq const& policy_seq,
+                      CosTrading::Lookup::SpecifiedProps const& desired_props,
                       CORBA::ULong how_many,
                       CosTrading::OfferSeq_out offers,
                       CosTrading::OfferIterator_out offer_itr,
@@ -217,14 +217,14 @@ private:
    * results of the federated queries into a single set of results
    * suitable for returning to the user.
    */
-  void federated_query (const CosTrading::LinkNameSeq& links,
-                        const TAO_Policies& policies,
-                        const CosTrading::Admin::OctetSeq& request_id,
+  void federated_query (CosTrading::LinkNameSeq const& links,
+                        TAO_Policies const& policies,
+                        CosTrading::Admin::OctetSeq const& request_id,
                         TAO_Preference_Interpreter& pref_inter,
-                        const char *type,
-                        const char *constr,
-                        const char *pref,
-                        const CosTrading::Lookup::SpecifiedProps& desired_props,
+                        char const *type,
+                        char const *constr,
+                        char const *pref,
+                        CosTrading::Lookup::SpecifiedProps const& desired_props,
                         CORBA::ULong how_many,
                         CosTrading::OfferSeq& offers,
                         CosTrading::OfferIterator_ptr& offer_itr,
@@ -235,14 +235,14 @@ private:
                               CosTrading::OfferSeq& offers);
 
   CORBA::Boolean seen_request_id (TAO_Policies& policies,
-                                  const CosTrading::Admin::OctetSeq*& seq);
+                                  CosTrading::Admin::OctetSeq const*& seq);
 
   TAO_Lookup (TAO_Lookup const&) = delete;
   TAO_Lookup& operator= (TAO_Lookup const&) = delete;
   TAO_Lookup (TAO_Lookup&&) = delete;
   TAO_Lookup& operator= (TAO_Lookup&&) = delete;
 
-  const unsigned int IDS_SAVED;
+  unsigned int const IDS_SAVED;
 
   /// A reference to the trader for obtaining offer maps.
   TAO_Trader<TRADER_LOCK_TYPE,MAP_LOCK_TYPE> &trader_;
@@ -471,9 +471,9 @@ public:
   // END SPEC
 
  protected:
-  void validate_properties (const char* type,
-                            const CosTradingRepos::ServiceTypeRepository::TypeStruct* type_struct,
-                            const CosTrading::PropertySeq& properties);
+  void validate_properties (char const* type,
+                            CosTradingRepos::ServiceTypeRepository::TypeStruct const* type_struct,
+                            CosTrading::PropertySeq const& properties);
 
   TAO_Register (TAO_Register const&) = delete;
   TAO_Register& operator= (TAO_Register const&) = delete;

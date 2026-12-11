@@ -23,7 +23,7 @@
 // Accepting end point.  This is actually "localhost:10010", but some
 // platform couldn't resolve the name so we use the IP address
 // directly here.
-static const ACE_TCHAR *rendezvous = ACE_TEXT ("127.0.0.1:10010");
+static ACE_TCHAR const *rendezvous = ACE_TEXT ("127.0.0.1:10010");
 
 // Total number of server threads.
 static size_t svr_thrno = 5;
@@ -144,7 +144,7 @@ class Client: public ACE_Task_Base
     int svc() override
     {
       ACE_OS::sleep (3);
-      const ACE_TCHAR *msg =
+      ACE_TCHAR const *msg =
         ACE_TEXT ("Message from Connection worker");
 
       ACE_TCHAR buf [BUFSIZ];
@@ -210,7 +210,7 @@ class Client: public ACE_Task_Base
                     ACE_TEXT ("(%t) %p Error while connecting\n"),
                     ACE_TEXT ("connect")));
 
-      const ACE_TCHAR *sbuf = ACE_TEXT ("\011shutdown");
+      ACE_TCHAR const *sbuf = ACE_TEXT ("\011shutdown");
 
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("shutdown stream handle = %x\n"),

@@ -423,7 +423,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                             ACE_TEXT("Sched_Conf_Runtime.h"),
                                             format_string);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("SYS_EX");
     }

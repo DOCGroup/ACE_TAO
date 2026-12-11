@@ -13,7 +13,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO::HTIOP::Endpoint::Endpoint (const ACE::HTBP::Addr &addr,
+TAO::HTIOP::Endpoint::Endpoint (ACE::HTBP::Addr const &addr,
                                         int use_dotted_decimal_addresses)
   : TAO_Endpoint (OCI_TAG_HTIOP_PROFILE),
     host_ (),
@@ -26,10 +26,10 @@ TAO::HTIOP::Endpoint::Endpoint (const ACE::HTBP::Addr &addr,
   this->set (addr, use_dotted_decimal_addresses);
 }
 
-TAO::HTIOP::Endpoint::Endpoint (const char *host,
+TAO::HTIOP::Endpoint::Endpoint (char const *host,
                                         CORBA::UShort port,
-                                        const char *htid,
-                                        const ACE::HTBP::Addr &addr)
+                                        char const *htid,
+                                        ACE::HTBP::Addr const &addr)
   : TAO_Endpoint (OCI_TAG_HTIOP_PROFILE),
     host_ (),
     port_ (port),
@@ -55,9 +55,9 @@ TAO::HTIOP::Endpoint::Endpoint ()
 {
 }
 
-TAO::HTIOP::Endpoint::Endpoint (const char *host,
+TAO::HTIOP::Endpoint::Endpoint (char const *host,
                                 CORBA::UShort port,
-                                const char *htid)
+                                char const *htid)
   : TAO_Endpoint (OCI_TAG_HTIOP_PROFILE),
     host_ (),
     port_ (port),
@@ -77,7 +77,7 @@ TAO::HTIOP::Endpoint::~Endpoint ()
 }
 
 int
-TAO::HTIOP::Endpoint::set (const ACE::HTBP::Addr &addr,
+TAO::HTIOP::Endpoint::set (ACE::HTBP::Addr const &addr,
                          int use_dotted_decimal_addresses)
 {
   char tmp_host[MAXHOSTNAMELEN + 1];
@@ -85,7 +85,7 @@ TAO::HTIOP::Endpoint::set (const ACE::HTBP::Addr &addr,
   if (use_dotted_decimal_addresses
       || addr.get_host_name (tmp_host, sizeof (tmp_host)) != 0)
     {
-      const char *tmp = addr.get_host_addr ();
+      char const *tmp = addr.get_host_addr ();
       if (tmp == nullptr)
         {
           if (TAO_debug_level > 0)
@@ -133,16 +133,16 @@ TAO::HTIOP::Endpoint::addr_to_string (char *buffer, size_t length)
   return 0;
 }
 
-const char *
-TAO::HTIOP::Endpoint::host (const char *h)
+char const *
+TAO::HTIOP::Endpoint::host (char const *h)
 {
   this->host_ = h;
 
   return this->host_.in ();
 }
 
-const char *
-TAO::HTIOP::Endpoint::htid (const char *h)
+char const *
+TAO::HTIOP::Endpoint::htid (char const *h)
 {
   this->htid_ = h;
 
@@ -185,7 +185,7 @@ TAO::HTIOP::Endpoint::duplicate ()
 }
 
 CORBA::Boolean
-TAO::HTIOP::Endpoint::is_equivalent (const TAO_Endpoint *other_endpoint)
+TAO::HTIOP::Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
 {
   TAO_Endpoint *endpt =
     const_cast<TAO_Endpoint *> (other_endpoint);

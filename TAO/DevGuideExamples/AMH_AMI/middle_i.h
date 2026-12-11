@@ -17,7 +17,7 @@ public:
   Asynch_Middle_i (PortableServer::POA_ptr poa, Inner_ptr inner);
 
   virtual void get_the_answer (AMH_MiddleResponseHandler_ptr _tao_rh,
-                               const char * question);
+                               char const * question);
 
 private:
   PortableServer::POA_var poa_;

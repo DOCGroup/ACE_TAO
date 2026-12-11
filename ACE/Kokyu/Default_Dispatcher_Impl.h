@@ -41,9 +41,9 @@ namespace Kokyu
 
   private:
     int activate_i ();
-    int init_i (const Dispatcher_Attributes&);
-    int dispatch_i (const Dispatch_Command*,
-                  const QoSDescriptor&);
+    int init_i (Dispatcher_Attributes const&);
+    int dispatch_i (Dispatch_Command const*,
+                  QoSDescriptor const&);
     int shutdown_i ();
     Dispatcher_Task* find_task_with_preemption_prio (Priority_t);
 

@@ -16,14 +16,14 @@ class Task
 public:
   Task (CORBA::ORB_ptr orb);
 
-  char * locate (const char *);
+  char * locate (char const *);
 
 private:
   CORBA::ORB_var orb_;
 };
 
 char *
-Task::locate (const char * id)
+Task::locate (char const * id)
 {
   CORBA::Object_var fwdObj = orb_->string_to_object(testIOR.in ());
   CORBA::String_var fwdString = orb_->object_to_string(fwdObj.in ());
@@ -104,7 +104,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Server - Exception caught:");
       return 1;

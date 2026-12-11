@@ -11,7 +11,7 @@ TAO_Target_Specification::TAO_Target_Specification ()
 }
 
 ACE_INLINE void
-TAO_Target_Specification::target_specifier (const TAO::ObjectKey &key)
+TAO_Target_Specification::target_specifier (TAO::ObjectKey const &key)
 {
   this->specifier_ = TAO_Target_Specification::Key_Addr;
   // @@ Bala: this is a good recipe for a crash, if the <key> was on
@@ -45,7 +45,7 @@ TAO_Target_Specification::target_specifier (IOP::IOR &ior,
 
 }
 
-ACE_INLINE const TAO::ObjectKey*
+ACE_INLINE TAO::ObjectKey const*
 TAO_Target_Specification::object_key ()
 {
   if (this->specifier_ == TAO_Target_Specification::Key_Addr)
@@ -54,7 +54,7 @@ TAO_Target_Specification::object_key ()
   return 0;
 }
 
-ACE_INLINE const IOP::TaggedProfile *
+ACE_INLINE IOP::TaggedProfile const *
 TAO_Target_Specification::profile ()
 {
   if (this->specifier_ == TAO_Target_Specification::Profile_Addr)

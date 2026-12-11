@@ -112,7 +112,7 @@ public:
   ACE_Barrier *barrier_;
 
   /// All cubit objects will have this as prefix to its key.
-  const char *key_;
+  char const *key_;
 
   /// Number of times to loop, making calls.
   u_int loop_count_;

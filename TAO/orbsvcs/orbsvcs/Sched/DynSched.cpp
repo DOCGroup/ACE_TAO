@@ -69,7 +69,7 @@ extern "C" int compare_entry_finish_times (const void *first, const void *second
 // class ACE_DynScheduler member functions //
 //////////////////////////////////////////
 
-const char *
+char const *
 ACE_DynScheduler::status_message (ACE_DynScheduler::status_t status)
 {
   switch (status)
@@ -240,9 +240,9 @@ ACE_DynScheduler::~ACE_DynScheduler ()
 void
 ACE_DynScheduler::init (const OS_Priority minimum_priority,
                      const OS_Priority maximum_priority,
-                     const char *runtime_filename,
-                     const char *rt_info_filename,
-                     const char *timeline_filename)
+                     char const *runtime_filename,
+                     char const *rt_info_filename,
+                     char const *timeline_filename)
 {
   minimum_priority_ = minimum_priority;
   maximum_priority_ = maximum_priority;
@@ -281,7 +281,7 @@ ACE_DynScheduler::register_task (RT_Info *rt_info, handle_t &handle)
           if (output_level () >= 5)
             {
               ACE_OS::printf ("registered task \"%s\" with RT_Info at %p\n",
-                              (const char*)(rt_info->entry_point), rt_info);
+                              (char const*)(rt_info->entry_point), rt_info);
             }
         }
         break;
@@ -441,7 +441,7 @@ int ACE_DynScheduler::add_dependency(RT_Info* rt_info,
 
   ORBSVCS_DEBUG ((LM_DEBUG,
               ACE_TEXT("Sched (%t) adding %s dependency to caller: %C\n"),
-              (const ACE_TCHAR *) ((d.dependency_type == RtecBase::TWO_WAY_CALL)
+              (ACE_TCHAR const *) ((d.dependency_type == RtecBase::TWO_WAY_CALL)
                               ? ACE_TEXT("TWO_WAY") : ACE_TEXT("ONE_WAY")),
               temp_info->entry_point.in ()));
 
@@ -478,7 +478,7 @@ void ACE_DynScheduler::export_to_file (RT_Info& info, FILE* file)
     {
       RT_Info tmp;
       (void) ACE_OS::fprintf (file, "%s, %d\n",
-                              (const char*)tmp.entry_point,
+                              (char const*)tmp.entry_point,
                               info.dependencies[i].number_of_calls);
     }
 
@@ -490,7 +490,7 @@ void ACE_DynScheduler::export_to_file (RT_Info& info, FILE* file)
 
 
 int
-ACE_DynScheduler::dispatch_configuration (const Preemption_Priority & p_priority,
+ACE_DynScheduler::dispatch_configuration (Preemption_Priority const & p_priority,
                                           OS_Priority & priority,
                                           Dispatching_Type & d_type)
 {
@@ -1536,11 +1536,11 @@ ACE_DynScheduler::identify_threads (ACE_CString & unresolved_locals,
              (LM_DEBUG,
               ACE_TEXT("Warning: an operation identified by ")
               ACE_TEXT("\"%C\" has unresolved remote dependencies.\n"),
-              (const char*)task_entries_ [i].rt_info ()->entry_point));
+              (char const*)task_entries_ [i].rt_info ()->entry_point));
 
           // Record entry point in list of unresolved remote dependencies
           ACE_OS::sprintf (string_buffer, "// %s\n",
-                           (const char*) task_entries_ [i].rt_info ()->
+                           (char const*) task_entries_ [i].rt_info ()->
                                                                entry_point);
           unresolved_remotes +=
             ACE_CString (string_buffer);
@@ -1553,7 +1553,7 @@ ACE_DynScheduler::identify_threads (ACE_CString & unresolved_locals,
               ACE_TEXT("Error: operation \"%C\" does not specify a period or\n")
               ACE_TEXT("visible threads, and is not called by any other operation.\n")
               ACE_TEXT("Are there backwards dependencies.\n"),
-              (const char*)task_entries_ [i].rt_info ()->entry_point));
+              (char const*)task_entries_ [i].rt_info ()->entry_point));
 
           result = ST_UNRESOLVED_LOCAL_DEPENDENCIES;
 
@@ -1561,7 +1561,7 @@ ACE_DynScheduler::identify_threads (ACE_CString & unresolved_locals,
 
           // Record entry point in list of unresolved local dependencies
           ACE_OS::sprintf (string_buffer, "// %s\n",
-                           (const char*) task_entries_ [i].rt_info ()->
+                           (char const*) task_entries_ [i].rt_info ()->
                                                                entry_point);
           unresolved_locals +=
             ACE_CString (string_buffer);
@@ -1905,7 +1905,7 @@ ACE_DynScheduler::create_timeline ()
 
 
 ACE_DynScheduler::status_t
-ACE_DynScheduler::output_dispatch_priorities (const char *filename)
+ACE_DynScheduler::output_dispatch_priorities (char const *filename)
 {
   status_t status = UNABLE_TO_OPEN_SCHEDULE_FILE;
 
@@ -1999,7 +1999,7 @@ ACE_DynScheduler::output_dispatch_priorities (FILE *file)
 
 
 ACE_DynScheduler::status_t
-ACE_DynScheduler::output_dispatch_timeline (const char *filename)
+ACE_DynScheduler::output_dispatch_timeline (char const *filename)
 {
   status_t status = UNABLE_TO_OPEN_SCHEDULE_FILE;
 
@@ -2126,7 +2126,7 @@ ACE_DynScheduler::output_dispatch_timeline (FILE *file)
   // this prints the entire set of timeline outputs to the specified file
 
 ACE_DynScheduler::status_t
-ACE_DynScheduler::output_preemption_timeline (const char *filename)
+ACE_DynScheduler::output_preemption_timeline (char const *filename)
 {
   status_t status = UNABLE_TO_OPEN_SCHEDULE_FILE;
 
@@ -2216,7 +2216,7 @@ ACE_DynScheduler::output_preemption_timeline (FILE *file)
 
 
 ACE_DynScheduler::status_t
-ACE_DynScheduler::output_viewer_timeline (const char *filename)
+ACE_DynScheduler::output_viewer_timeline (char const *filename)
 {
   status_t status = UNABLE_TO_OPEN_SCHEDULE_FILE;
 
@@ -2335,7 +2335,7 @@ ACE_DynScheduler::output_viewer_timeline (FILE *file)
 
 
 ACE_DynScheduler::status_t
-ACE_DynScheduler::output_timeline (const char *filename, const char *heading)
+ACE_DynScheduler::output_timeline (char const *filename, char const *heading)
 {
   status_t status = SUCCEEDED;
   FILE *file = nullptr;

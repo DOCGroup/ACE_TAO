@@ -20,7 +20,7 @@ class Notify_Structured_Push_Consumer: public TAO_Notify_Tests_StructuredPushCon
 {
 public:
   Notify_Structured_Push_Consumer (
-                        const char* name,
+                        char const* name,
                         CORBA::Short policy,
                         CORBA::Long max_events_per_consumer,
                         Notify_Test_Client& client);
@@ -28,7 +28,7 @@ public:
   void _connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin);
 
 protected:
-  void push_structured_event (const CosNotification::StructuredEvent&);
+  void push_structured_event (CosNotification::StructuredEvent const&);
 
   ACE_CString name_;
   CORBA::Short discard_policy_;

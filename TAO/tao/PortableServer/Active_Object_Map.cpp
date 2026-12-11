@@ -18,7 +18,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 size_t TAO_Active_Object_Map::system_id_size_ = 0;
 
 static void
-hexstring (ACE_CString& hexstr, const char* s, size_t l)
+hexstring (ACE_CString& hexstr, char const* s, size_t l)
 {
   char buf[3] = {0};
 
@@ -34,7 +34,7 @@ hexstring (ACE_CString& hexstr, const char* s, size_t l)
 
 void
 TAO_Active_Object_Map::set_system_id_size (
-  const TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters &creation_parameters)
+  TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters const &creation_parameters)
 {
   if (TAO_Active_Object_Map::system_id_size_ == 0)
     {
@@ -89,7 +89,7 @@ TAO_Active_Object_Map::TAO_Active_Object_Map (
     int user_id_policy,
     int unique_id_policy,
     int persistent_id_policy,
-    const TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters &
+    TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters const &
       creation_parameters)
 {
   TAO_Active_Object_Map::set_system_id_size (creation_parameters);
@@ -409,7 +409,7 @@ TAO_Unique_Id_Strategy::is_servant_in_map (PortableServer::Servant servant,
 int
 TAO_Unique_Id_Strategy::bind_using_user_id (
   PortableServer::Servant servant,
-  const PortableServer::ObjectId &user_id,
+  PortableServer::ObjectId const &user_id,
   CORBA::Short priority,
   TAO_Active_Object_Map_Entry *&entry)
 {

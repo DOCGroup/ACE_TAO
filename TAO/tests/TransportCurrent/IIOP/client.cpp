@@ -19,8 +19,8 @@ test_transport_current (CORBA::ORB_ptr);
 
 using namespace TAO;
 
-const char* CLIENT_ORB_ID = "client orb";
-const ACE_TCHAR* ior = ACE_TEXT("file://server.ior");
+char const* CLIENT_ORB_ID = "client orb";
+ACE_TCHAR const* ior = ACE_TEXT("file://server.ior");
 
 int nthreads = 1;
 int niterations = 1;
@@ -134,7 +134,7 @@ Worker::svc ()
                         i));
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Client: exception raised");
     }
@@ -188,7 +188,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              ACE_TEXT (" Expected exception was not thrown\n")),
                             -1);
         }
-      catch (const Transport::NoContext& )
+      catch (Transport::NoContext const& )
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("Client (%P|%t) Expected exception occurred when trying ")
@@ -268,7 +268,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                   ((result == 0) ? ACE_TEXT ("successfuly") : ACE_TEXT ("with failure"))));
       return result;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         ACE_TEXT (

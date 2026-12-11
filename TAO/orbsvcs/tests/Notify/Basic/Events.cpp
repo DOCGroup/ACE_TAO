@@ -13,7 +13,7 @@ Event_StructuredPushConsumer::Event_StructuredPushConsumer (Events *test_client)
 
 void
 Event_StructuredPushConsumer::push_structured_event (
-    const CosNotification::StructuredEvent & notification
+    CosNotification::StructuredEvent const & notification
   )
 {
   int event_num;
@@ -122,7 +122,7 @@ Events::parse_args (int argc,
 {
     ACE_Arg_Shifter arg_shifter (argc,
                                  argv);
-    const ACE_TCHAR *current_arg = 0;
+    ACE_TCHAR const *current_arg = 0;
 
     while (arg_shifter.is_anything_left ())
     {
@@ -303,7 +303,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       events.ORB_run();
     }
-  catch (const CORBA::Exception& se)
+  catch (CORBA::Exception const& se)
     {
       se._tao_print_exception ("Error: ");
       return 1;
@@ -315,7 +315,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     {
       status = events.check_results ();
     }
-  catch (const CORBA::Exception& se)
+  catch (CORBA::Exception const& se)
     {
       se._tao_print_exception ("Error: ");
       status = 1;

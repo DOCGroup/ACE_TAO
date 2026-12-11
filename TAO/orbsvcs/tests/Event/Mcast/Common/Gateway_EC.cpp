@@ -12,7 +12,7 @@ Gateway_EC::Gateway_EC ()
 }
 
 int
-Gateway_EC::check_for_nil (CORBA::Object_ptr obj, const char *message)
+Gateway_EC::check_for_nil (CORBA::Object_ptr obj, char const *message)
 {
   if (CORBA::is_nil (obj))
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -136,7 +136,7 @@ Gateway_EC::run (int argc, ACE_TCHAR ** argv)
       // Run server.
       orb->run ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Unexpected Exception in Gateway EC:");
     }

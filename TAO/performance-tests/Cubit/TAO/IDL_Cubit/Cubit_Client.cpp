@@ -956,7 +956,7 @@ Cubit_Client::cube_rti_data (int,
 #endif /* ACE_HAS_PURIFY == 1 */
               Cubit::HandleValuePair &hvp = oumh.messagePayload[k];
               hvp.handle = k * k;
-              const char *d1 = "somedata";
+              char const *d1 = "somedata";
               hvp.data.length (ACE_OS::strlen (d1)+1);
               ACE_OS::strcpy ((char *) hvp.data.get_buffer (), d1);
             }

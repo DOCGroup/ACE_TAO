@@ -47,7 +47,7 @@ class ACE_Server_Logging_Handler_T : public ACE_Svc_Handler<ACE_PEER_STREAM_2, A
 public:
   /// Constructor.
   ACE_Server_Logging_Handler_T (ACE_Thread_Manager *,
-                                const LOG_MESSAGE_RECEIVER &receiver );
+                                LOG_MESSAGE_RECEIVER const &receiver );
 
 
   /// Process remote logging records.
@@ -76,7 +76,7 @@ protected:
   ACE_TString host_name_;
 #endif /* ! __GNUG__ */
   /// Name of the host we are connected to.
-  const ACE_TCHAR *host_name ();
+  ACE_TCHAR const *host_name ();
 
   /// The receiver of log records
   LOG_MESSAGE_RECEIVER &receiver () { return receiver_; }
@@ -165,7 +165,7 @@ class ACE_Server_Logging_Handler : public ACE_Server_Logging_Handler_T<LOGGING_P
 public:
   ACE_Server_Logging_Handler (ACE_Thread_Manager * = 0);
   ACE_Server_Logging_Handler (ACE_Thread_Manager *,
-                              const LOG_MESSAGE_RECEIVER &receiver);
+                              LOG_MESSAGE_RECEIVER const &receiver);
 
   virtual int open (void* = 0);
 };
@@ -194,7 +194,7 @@ class ACE_Thr_Server_Logging_Handler : public ACE_Server_Logging_Handler_T<LOGGI
 public:
   ACE_Thr_Server_Logging_Handler (ACE_Thread_Manager * = 0);
   ACE_Thr_Server_Logging_Handler (ACE_Thread_Manager *,
-                                  const LOG_MESSAGE_RECEIVER &receiver);
+                                  LOG_MESSAGE_RECEIVER const &receiver);
   virtual int open (void * = 0);
   virtual int svc ();
 };

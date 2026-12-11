@@ -39,7 +39,7 @@ class TAO_Export TAO_Service_Context_Handler
     TAO_Service_Context_Handler ();
     virtual int process_service_context (
       TAO_Transport& transport,
-      const IOP::ServiceContext& context,
+      IOP::ServiceContext const& context,
       TAO_ServerRequest *request) = 0;
 
     virtual int generate_service_context (

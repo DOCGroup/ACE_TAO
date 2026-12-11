@@ -1,7 +1,7 @@
 
 #include "Client_Task.h"
 
-Client_Task::Client_Task (const ACE_TCHAR *ior,
+Client_Task::Client_Task (ACE_TCHAR const *ior,
                           CORBA::ORB_ptr corb,
                           ACE_Thread_Manager *thr_mgr)
   : ACE_Task_Base (thr_mgr)
@@ -18,12 +18,12 @@ Client_Task::test_system_exception (
     {
       hello_ptr->system_exception_test ();
     }
-  catch (const CORBA::INTERNAL& )
+  catch (CORBA::INTERNAL const& )
     {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - Caught internal exception as expected\n"));
       // ignore
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Unexpected exception caught in test_system_exception:");
@@ -39,12 +39,12 @@ Client_Task::test_user_exception_expected (
     {
       hello_ptr->user_exception_expected ();
     }
-  catch (const ::Test::Hello::A& )
+  catch (::Test::Hello::A const& )
     {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - Caught user A exception as expected\n"));
       // ignore
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Unexpected exception caught in test_user_exception_expected:");
@@ -60,7 +60,7 @@ Client_Task::test_user_exception_not_expected (
     {
       hello_ptr->user_exception_not_expected ();
     }
-  catch (const CORBA::UNKNOWN& ex)
+  catch (CORBA::UNKNOWN const& ex)
     {
       if ((ex.minor() & 0xFFFU) == 1)
         {
@@ -74,7 +74,7 @@ Client_Task::test_user_exception_not_expected (
         }
       // ignore
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Unexpected exception caught in user_exception_not_expected:");
@@ -112,7 +112,7 @@ Client_Task::svc ()
 
       hello->shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

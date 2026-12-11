@@ -131,7 +131,7 @@ EC_Master::run (int argc, ACE_TCHAR* argv[])
 
       this->orb_->destroy ();
    }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("EC_Driver::run");
     }
@@ -174,7 +174,7 @@ EC_Master::parse_args (int &argc, ACE_TCHAR *argv [])
 
   while (arg_shifter.is_anything_left ())
     {
-      const ACE_TCHAR *arg = arg_shifter.get_current ();
+      ACE_TCHAR const *arg = arg_shifter.get_current ();
 
       if (ACE_OS::strcmp (arg, ACE_TEXT("-channels")) == 0)
         {
@@ -345,7 +345,7 @@ EC_Observer::connect_consumer (
 
 void
 EC_Observer::consumer_push (void*,
-                            const RtecEventComm::EventSet&)
+                            RtecEventComm::EventSet const&)
 {
   unsigned int x = ACE_OS::rand_r (&this->seed_);
   if (x < (RAND_MAX / 64))

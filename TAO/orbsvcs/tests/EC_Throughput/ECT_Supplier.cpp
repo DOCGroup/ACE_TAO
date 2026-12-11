@@ -28,7 +28,7 @@ Test_Supplier::Test_Supplier (ECT_Driver *driver)
 
 void
 Test_Supplier::connect (RtecScheduler::Scheduler_ptr scheduler,
-                        const char* name,
+                        char const* name,
                         int burst_count,
                         int burst_size,
                         int event_size,
@@ -104,7 +104,7 @@ Test_Supplier::disconnect ()
     {
       this->consumer_proxy_->disconnect_push_consumer ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       // The consumer may be gone already, so we
       // will ignore this exception
@@ -200,11 +200,11 @@ Test_Supplier::svc ()
       this->throughput_.sample (end - test_start,
                                 end - request_start);
     }
-  catch (const CORBA::SystemException& sys_ex)
+  catch (CORBA::SystemException const& sys_ex)
     {
       sys_ex._tao_print_exception ("SYS_EX");
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("NON SYS EX");
     }
@@ -232,7 +232,7 @@ Test_Supplier::consumer_proxy ()
 }
 
 void
-Test_Supplier::dump_results (const ACE_TCHAR* name,
+Test_Supplier::dump_results (ACE_TCHAR const* name,
                              ACE_Basic_Stats::scale_factor_type gsf)
 {
   this->throughput_.dump_results (name, gsf);

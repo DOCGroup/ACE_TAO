@@ -186,7 +186,7 @@ struct Caller : public std::function<void(T)>
         f (orb.in (),
            hello.in ());
       }
-    catch (const CORBA::Exception& ex)
+    catch (CORBA::Exception const& ex)
       {
         ex._tao_print_exception ("Exception thrown:");
 

@@ -36,7 +36,7 @@ TAO_Notify_ProxySupplier::init (TAO_Notify_ConsumerAdmin* consumer_admin)
   this->filter_admin_.event_channel (
     this->consumer_admin_->event_channel());
 
-  const CosNotification::QoSProperties &default_ps_qos =
+  CosNotification::QoSProperties const &default_ps_qos =
     TAO_Notify_PROPERTIES::instance ()->default_proxy_supplier_qos_properties ();
 
   {
@@ -59,7 +59,7 @@ TAO_Notify_ProxySupplier::connect (TAO_Notify_Consumer *consumer)
   TAO_Notify_Consumer::Ptr auto_consumer (consumer);
 
   TAO_Notify_Atomic_Property_Long& consumer_count = this->admin_properties().consumers ();
-  const TAO_Notify_Property_Long& max_consumers = this->admin_properties().max_consumers ();
+  TAO_Notify_Property_Long const& max_consumers = this->admin_properties().max_consumers ();
 
   if (max_consumers != 0 && consumer_count >= max_consumers.value ())
   {
@@ -150,7 +150,7 @@ TAO_Notify_ProxySupplier::deliver (TAO_Notify_Method_Request_Dispatch_No_Copy & 
 }
 
 void
-TAO_Notify_ProxySupplier::qos_changed (const TAO_Notify_QoSProperties& qos_properties)
+TAO_Notify_ProxySupplier::qos_changed (TAO_Notify_QoSProperties const& qos_properties)
 {
   TAO_Notify_Proxy::qos_changed (qos_properties);
 }

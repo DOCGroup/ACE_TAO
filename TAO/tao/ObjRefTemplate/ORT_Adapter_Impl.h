@@ -40,8 +40,8 @@ namespace TAO
     ORT_Adapter_Impl () = default;
 
     /// Activate this adapter
-    int activate (const char *server_id,
-                  const char *orb_id,
+    int activate (char const *server_id,
+                  char const *orb_id,
                   PortableInterceptor::AdapterName *adapter_name,
                   PortableServer::POA_ptr poa) override;
 
@@ -80,7 +80,7 @@ namespace TAO
      */
     //@{
     CORBA::Object_ptr make_object (
-        const char *repository_id,
+        char const *repository_id,
         PortableInterceptor::ObjectId const &id) override;
     //@}
 

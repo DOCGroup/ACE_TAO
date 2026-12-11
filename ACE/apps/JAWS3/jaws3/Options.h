@@ -21,7 +21,7 @@ class JAWS_Export JAWS_Options
 public:
   JAWS_Options ();
 
-  const char *getenv (const char *key);
+  char const *getenv (char const *key);
 
   static JAWS_Options * instance ()
   {

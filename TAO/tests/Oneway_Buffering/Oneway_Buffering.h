@@ -15,7 +15,7 @@ public:
                     Test::Oneway_Buffering_Admin_ptr admin);
 
   // = The skeleton methods
-  virtual void receive_data (const Test::Payload &the_payload);
+  virtual void receive_data (Test::Payload const &the_payload);
 
   virtual void flush ();
 

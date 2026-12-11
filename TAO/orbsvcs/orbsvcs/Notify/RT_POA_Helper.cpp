@@ -14,7 +14,7 @@ TAO_Notify_RT_POA_Helper::~TAO_Notify_RT_POA_Helper ()
 }
 
 void
-TAO_Notify_RT_POA_Helper::init (PortableServer::POA_ptr parent_poa, const NotifyExt::ThreadPoolParams& tp_params)
+TAO_Notify_RT_POA_Helper::init (PortableServer::POA_ptr parent_poa, NotifyExt::ThreadPoolParams const& tp_params)
 {
   ACE_CString child_poa_name = this->get_unique_id ();
 
@@ -22,8 +22,8 @@ TAO_Notify_RT_POA_Helper::init (PortableServer::POA_ptr parent_poa, const Notify
 }
 
 void
-TAO_Notify_RT_POA_Helper::init (PortableServer::POA_ptr parent_poa, const char* poa_name
-                                 , const NotifyExt::ThreadPoolParams& tp_params)
+TAO_Notify_RT_POA_Helper::init (PortableServer::POA_ptr parent_poa, char const* poa_name
+                                 , NotifyExt::ThreadPoolParams const& tp_params)
 {
   CORBA::PolicyList policy_list (4);
 
@@ -66,7 +66,7 @@ TAO_Notify_RT_POA_Helper::init (PortableServer::POA_ptr parent_poa, const char* 
 }
 
 void
-TAO_Notify_RT_POA_Helper::init (PortableServer::POA_ptr parent_poa, const NotifyExt::ThreadPoolLanesParams& tpl_params)
+TAO_Notify_RT_POA_Helper::init (PortableServer::POA_ptr parent_poa, NotifyExt::ThreadPoolLanesParams const& tpl_params)
 {
   ACE_CString child_poa_name = this->get_unique_id ();
 
@@ -74,8 +74,8 @@ TAO_Notify_RT_POA_Helper::init (PortableServer::POA_ptr parent_poa, const Notify
 }
 
 void
-TAO_Notify_RT_POA_Helper::init (PortableServer::POA_ptr parent_poa, const char* poa_name
-                                 , const NotifyExt::ThreadPoolLanesParams& tpl_params)
+TAO_Notify_RT_POA_Helper::init (PortableServer::POA_ptr parent_poa, char const* poa_name
+                                 , NotifyExt::ThreadPoolLanesParams const& tpl_params)
 {
   CORBA::PolicyList policy_list (4);
 

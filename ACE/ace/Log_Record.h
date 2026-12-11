@@ -60,7 +60,7 @@ public:
                   time_t time_stamp,
                   long pid);
   ACE_Log_Record (ACE_Log_Priority lp,
-                  const ACE_Time_Value &time_stamp,
+                  ACE_Time_Value const &time_stamp,
                   long pid);
 
   /// Default dtor.
@@ -68,7 +68,7 @@ public:
 
   /// Write the contents of the logging record to the appropriate
   /// FILE if the corresponding type is enabled.
-  int print (const ACE_TCHAR host_name[],
+  int print (ACE_TCHAR const host_name[],
              u_long verbose_flag,
 #if !defined (ACE_LACKS_STDERR)
              FILE *fp = stderr);
@@ -79,12 +79,12 @@ public:
 #if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
   /// Write the contents of the logging record to the appropriate
   /// @a stream if the corresponding type is enabled.
-  int print (const ACE_TCHAR host_name[],
+  int print (ACE_TCHAR const host_name[],
              u_long verbose_flag,
              ACE_OSTREAM_TYPE &stream);
 #endif /* ! ACE_LACKS_IOSTREAM_TOTALLY */
 
-  int format_msg (const ACE_TCHAR host_name[],
+  int format_msg (ACE_TCHAR const host_name[],
                   u_long verbose_flag,
                   ACE_TCHAR *verbose_msg,
                   size_t verbose_msg_size);
@@ -94,10 +94,10 @@ public:
    * ACE_Log_Priority parameter.  This is used for the verbose
    * printing format.
    */
-  static const ACE_TCHAR *priority_name (ACE_Log_Priority p);
+  static ACE_TCHAR const *priority_name (ACE_Log_Priority p);
 
   /// IMPORTANT: @a name must be a statically allocated const ACE_TCHAR*
-  static void priority_name (ACE_Log_Priority p, const ACE_TCHAR *name);
+  static void priority_name (ACE_Log_Priority p, ACE_TCHAR const *name);
 
   /// Get the type of the Log_Record.
   ACE_UINT32 type () const;
@@ -133,7 +133,7 @@ public:
   ACE_Time_Value time_stamp () const;
 
   /// Set the time stamp of the Log_Record.
-  void time_stamp (const ACE_Time_Value &ts);
+  void time_stamp (ACE_Time_Value const &ts);
 
   /// Get the process id of the Log_Record.
   long pid () const;
@@ -142,12 +142,12 @@ public:
   void pid (long);
 
   /// Get the message data of the Log_Record.
-  const ACE_TCHAR *msg_data () const;
+  ACE_TCHAR const *msg_data () const;
 
   /// Set the message data of the record. If @a data is longer than the
   /// current msg_data_ buffer, a new msg_data_ buffer is allocated to
   /// fit. If such a reallocation fails, this method returns -1, else 0.
-  int msg_data (const ACE_TCHAR *data);
+  int msg_data (ACE_TCHAR const *data);
 
   /// Get the size of the message data of the Log_Record, including
   /// a byte for the NUL.
@@ -190,8 +190,8 @@ private:
   ///
   ACE_Log_Category_TSS* category_;
 
-  ACE_Log_Record (const ACE_Log_Record&) = delete;
-  ACE_Log_Record& operator= (const ACE_Log_Record&) = delete;
+  ACE_Log_Record (ACE_Log_Record const&) = delete;
+  ACE_Log_Record& operator= (ACE_Log_Record const&) = delete;
   ACE_Log_Record (ACE_Log_Record&&) = delete;
   ACE_Log_Record& operator= (ACE_Log_Record&& rhs) = delete;
 };
@@ -202,7 +202,7 @@ class ACE_OutputCDR;
 
 // iostream operators for ACE_Log_Record.
 ACE_Export int operator>> (ACE_InputCDR &cdr, ACE_Log_Record &log_record);
-ACE_Export int operator<< (ACE_OutputCDR &cdr, const ACE_Log_Record &log_record);
+ACE_Export int operator<< (ACE_OutputCDR &cdr, ACE_Log_Record const &log_record);
 
 ACE_END_VERSIONED_NAMESPACE_DECL
 

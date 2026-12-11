@@ -34,10 +34,10 @@ public:
 
   virtual void setResponseHandler (UDP_ptr udpHandler);
 
-  virtual void invoke (const char *client_name,
+  virtual void invoke (char const *client_name,
                        CORBA::Long request_id);
 
-  virtual void reset (const char * client_name);
+  virtual void reset (char const * client_name);
 
   /// Shutdown the server.
   virtual void shutdown ();
@@ -57,8 +57,8 @@ private:
 
   ACE_Hash_Map_Manager_Ex < CORBA::String_var,
                             CORBA::Long,
-                            ACE_Hash < const char * >,
-                            ACE_Equal_To < const char * >,
+                            ACE_Hash < char const * >,
+                            ACE_Equal_To < char const * >,
                             ACE_Null_Mutex > request_id_table_;
 
   ACE_UINT32 messages_count_;

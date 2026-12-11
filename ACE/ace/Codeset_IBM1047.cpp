@@ -125,7 +125,7 @@ ACE_IBM1047_ISO8859::read_string (ACE_InputCDR& in,
         {
           x.resize (len);
         }
-      catch (const std::bad_alloc&)
+      catch (std::bad_alloc const&)
         {
           return false;
         }
@@ -169,13 +169,13 @@ ACE_IBM1047_ISO8859::write_char (ACE_OutputCDR& out,
 {
   return
     this->write_1 (out,
-                   reinterpret_cast<const ACE_CDR::Octet*> (&from_IBM1047[x]));
+                   reinterpret_cast<ACE_CDR::Octet const*> (&from_IBM1047[x]));
 }
 
 ACE_CDR::Boolean
 ACE_IBM1047_ISO8859::write_string (ACE_OutputCDR& out,
                                    ACE_CDR::ULong len,
-                                   const ACE_CDR::Char* x)
+                                   ACE_CDR::Char const* x)
 {
   if (out.write_ulong (len + 1))
     return this->write_char_array (out, x, len + 1);
@@ -184,7 +184,7 @@ ACE_IBM1047_ISO8859::write_string (ACE_OutputCDR& out,
 
 ACE_CDR::Boolean
 ACE_IBM1047_ISO8859::write_char_array (ACE_OutputCDR& out,
-                                       const ACE_CDR::Char* x,
+                                       ACE_CDR::Char const* x,
                                        ACE_CDR::ULong len)
 {
   char *buf = nullptr;
@@ -266,7 +266,7 @@ ACE_ISO8859_IBM1047::read_string (ACE_InputCDR& in,
         {
           x.resize (len);
         }
-      catch (const std::bad_alloc&)
+      catch (std::bad_alloc const&)
         {
           return false;
         }
@@ -310,13 +310,13 @@ ACE_ISO8859_IBM1047::write_char (ACE_OutputCDR &out,
 {
   return
     this->write_1 (out,
-                   reinterpret_cast<const ACE_CDR::Octet *> (&to_IBM1047[x]));
+                   reinterpret_cast<ACE_CDR::Octet const *> (&to_IBM1047[x]));
 }
 
 ACE_CDR::Boolean
 ACE_ISO8859_IBM1047::write_string (ACE_OutputCDR& out,
                                    ACE_CDR::ULong len,
-                                   const ACE_CDR::Char* x)
+                                   ACE_CDR::Char const* x)
 {
   if (out.write_ulong (len + 1))
     return this->write_char_array (out, x, len + 1);
@@ -326,7 +326,7 @@ ACE_ISO8859_IBM1047::write_string (ACE_OutputCDR& out,
 
 ACE_CDR::Boolean
 ACE_ISO8859_IBM1047::write_char_array (ACE_OutputCDR &out,
-                                       const ACE_CDR::Char *x,
+                                       ACE_CDR::Char const *x,
                                        ACE_CDR::ULong len)
 {
   char *buf = nullptr;

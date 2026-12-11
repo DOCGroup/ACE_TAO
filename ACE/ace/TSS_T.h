@@ -89,9 +89,9 @@ public:
    */
   ACE_TSS (TYPE *ts_obj = nullptr);
 
-  ACE_TSS (const ACE_TSS &) = delete;
+  ACE_TSS (ACE_TSS const &) = delete;
   ACE_TSS (ACE_TSS &&) = delete;
-  ACE_TSS &operator= (const ACE_TSS &) = delete;
+  ACE_TSS &operator= (ACE_TSS const &) = delete;
   ACE_TSS &operator= (ACE_TSS &&) = delete;
 
   /// Deregister this object from thread-specific storage administration.
@@ -235,7 +235,7 @@ class ACE_TSS_Type_Adapter
 {
 public:
   /// Constructor.  Inlined here so that it should _always_ be inlined.
-  ACE_TSS_Type_Adapter (const TYPE value = 0): value_ (value) {}
+  ACE_TSS_Type_Adapter (TYPE const value = 0): value_ (value) {}
 
   /// TYPE conversion.  Inlined here so that it should _always_ be
   /// inlined.

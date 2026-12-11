@@ -148,7 +148,7 @@ public:
    * Note that the @c size of the new ACE_Message_Block will be @a size, but
    * the @c length will be 0 until the write pointer is changed.
    */
-  ACE_Message_Block (const char *data,
+  ACE_Message_Block (char const *data,
                      size_t size = 0,
                      unsigned long priority = ACE_DEFAULT_MESSAGE_BLOCK_PRIORITY);
 
@@ -178,12 +178,12 @@ public:
   ACE_Message_Block (size_t size,
                      ACE_Message_Type type = MB_DATA,
                      ACE_Message_Block *cont = nullptr,
-                     const char *data = nullptr,
+                     char const *data = nullptr,
                      ACE_Allocator *allocator_strategy = nullptr,
                      ACE_Lock *locking_strategy = nullptr,
                      unsigned long priority = ACE_DEFAULT_MESSAGE_BLOCK_PRIORITY,
-                     const ACE_Time_Value &execution_time = ACE_Time_Value::zero,
-                     const ACE_Time_Value &deadline_time = ACE_Time_Value::max_time,
+                     ACE_Time_Value const &execution_time = ACE_Time_Value::zero,
+                     ACE_Time_Value const &deadline_time = ACE_Time_Value::max_time,
                      ACE_Allocator *data_block_allocator = nullptr,
                      ACE_Allocator *message_block_allocator = nullptr);
 
@@ -198,7 +198,7 @@ public:
    * then this constructor just duplicates (ie. a shallow copy) the
    * data block of the incoming @a mb.
    */
-  ACE_Message_Block (const ACE_Message_Block &mb,
+  ACE_Message_Block (ACE_Message_Block const &mb,
                      size_t align);
 
   /**
@@ -207,7 +207,7 @@ public:
    * malloc it!).  Note that the @c size of the Message_Block will
    * be @a size, but the @a length  will be 0 until <wr_ptr> is set.
    */
-  int init (const char *data,
+  int init (char const *data,
             size_t size = 0);
 
   /**
@@ -228,12 +228,12 @@ public:
   int init (size_t size,
             ACE_Message_Type type = MB_DATA,
             ACE_Message_Block *cont = nullptr,
-            const char *data = nullptr,
+            char const *data = nullptr,
             ACE_Allocator *allocator_strategy = nullptr,
             ACE_Lock *locking_strategy = nullptr,
             unsigned long priority = ACE_DEFAULT_MESSAGE_BLOCK_PRIORITY,
-            const ACE_Time_Value &execution_time = ACE_Time_Value::zero,
-            const ACE_Time_Value &deadline_time = ACE_Time_Value::max_time,
+            ACE_Time_Value const &execution_time = ACE_Time_Value::zero,
+            ACE_Time_Value const &deadline_time = ACE_Time_Value::max_time,
             ACE_Allocator *data_block_allocator = nullptr,
             ACE_Allocator *message_block_allocator = nullptr);
 
@@ -296,16 +296,16 @@ public:
   void msg_priority (unsigned long priority);
 
   /// Get execution time associated with the message.
-  const ACE_Time_Value &msg_execution_time () const;
+  ACE_Time_Value const &msg_execution_time () const;
 
   /// Set execution time associated with the message.
-  void msg_execution_time (const ACE_Time_Value &et);
+  void msg_execution_time (ACE_Time_Value const &et);
 
   /// Get absolute time of deadline associated with the message.
-  const ACE_Time_Value &msg_deadline_time () const;
+  ACE_Time_Value const &msg_deadline_time () const;
 
   /// Set absolute time of deadline associated with the message.
-  void msg_deadline_time (const ACE_Time_Value &dt);
+  void msg_deadline_time (ACE_Time_Value const &dt);
 
   // = Deep copy and shallow copy methods.
 
@@ -322,7 +322,7 @@ public:
    * if you want to eliminate lots of checks for NULL @a mb pointers
    * before calling _duplicate() on them.
    */
-  static ACE_Message_Block *duplicate (const ACE_Message_Block *mb);
+  static ACE_Message_Block *duplicate (ACE_Message_Block const *mb);
 
   /**
    * Decrease the shared ACE_Data_Block's reference count by 1.  If the
@@ -375,7 +375,7 @@ public:
    *            in the block is less than @arg n. Free space can be checked
    *            by calling space().
    */
-  int copy (const char *buf, size_t n);
+  int copy (char const *buf, size_t n);
 
   /**
    * Copies a 0-terminated character string into this ACE_Message_Block.
@@ -390,7 +390,7 @@ public:
    *            in the block is less than required to hold the entire string.
    *            Free space can be checked by calling space().
    */
-  int copy (const char *buf);
+  int copy (char const *buf);
 
   /// Normalizes data in the top-level Message_Block to align with the base,
   /// i.e., it "shifts" the data pointed to by <rd_ptr> down to the <base> and
@@ -587,13 +587,13 @@ protected:
   ACE_Message_Block (size_t size,
                      ACE_Message_Type type,
                      ACE_Message_Block *cont,
-                     const char *data,
+                     char const *data,
                      ACE_Allocator *allocator_strategy,
                      ACE_Lock *locking_strategy,
                      Message_Flags flags,
                      unsigned long priority,
-                     const ACE_Time_Value &execution_time,
-                     const ACE_Time_Value &deadline_time,
+                     ACE_Time_Value const &execution_time,
+                     ACE_Time_Value const &deadline_time,
                      ACE_Data_Block *db,
                      ACE_Allocator *data_block_allocator,
                      ACE_Allocator *message_block_allocator);
@@ -606,13 +606,13 @@ protected:
   int init_i (size_t size,
               ACE_Message_Type type,
               ACE_Message_Block *cont,
-              const char *data,
+              char const *data,
               ACE_Allocator *allocator_strategy,
               ACE_Lock *locking_strategy,
               Message_Flags flags,
               unsigned long priority,
-              const ACE_Time_Value &execution_time,
-              const ACE_Time_Value &deadline_time,
+              ACE_Time_Value const &execution_time,
+              ACE_Time_Value const &deadline_time,
               ACE_Data_Block *db,
               ACE_Allocator *data_block_allocator,
               ACE_Allocator *message_block_allocator);
@@ -699,7 +699,7 @@ public:
   /// Initialize.
   ACE_Data_Block (size_t size,
                   ACE_Message_Block::ACE_Message_Type msg_type,
-                  const char *msg_data,
+                  char const *msg_data,
                   ACE_Allocator *allocator_strategy,
                   ACE_Lock *locking_strategy,
                   ACE_Message_Block::Message_Flags flags,

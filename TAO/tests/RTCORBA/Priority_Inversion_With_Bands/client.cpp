@@ -5,7 +5,7 @@
 #include "ace/Task.h"
 #include "../check_supported_priorities.cpp"
 
-static const ACE_TCHAR *ior = ACE_TEXT("file://ior_1");
+static ACE_TCHAR const *ior = ACE_TEXT("file://ior_1");
 static int iterations = 12;
 static CORBA::ULong work = 2;
 static int make_banded_invocations = 0;
@@ -150,7 +150,7 @@ Task::svc ()
                         iteration_description);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -214,7 +214,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

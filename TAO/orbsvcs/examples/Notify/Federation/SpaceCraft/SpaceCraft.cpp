@@ -113,7 +113,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     // Find which space craft we are.
     //
     ACE_INET_Addr space_craft_addr;
-    const ACE_TCHAR *space_craft_name = argv[1];
+    ACE_TCHAR const *space_craft_name = argv[1];
 
     // Do a quick mapping to mcast addresses.
     //
@@ -158,12 +158,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
     return 0;
   }
-  catch (const CORBA::UserException& ue)
+  catch (CORBA::UserException const& ue)
   {
     ue._tao_print_exception ("User exception: ");
     return 1;
   }
-  catch (const CORBA::SystemException& se)
+  catch (CORBA::SystemException const& se)
   {
     se._tao_print_exception ("System exception: ");
     return 1;

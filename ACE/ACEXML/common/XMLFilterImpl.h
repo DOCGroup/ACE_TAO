@@ -61,7 +61,7 @@ public:
   /*
    * Look up the value of a property.
    */
-  virtual void * getProperty (const ACEXML_Char *name);
+  virtual void * getProperty (ACEXML_Char const *name);
 
   /*
    * Parse an XML document.
@@ -71,7 +71,7 @@ public:
   /*
    * Parse an XML document from a system identifier (URI).
    */
-  virtual void parse (const ACEXML_Char *systemId);
+  virtual void parse (ACEXML_Char const *systemId);
 
   /*
    * Set the state of a feature.
@@ -81,7 +81,7 @@ public:
   /*
    * Set the value of a property.
    */
-  virtual void setProperty (const ACEXML_Char *name, void *value);
+  virtual void setProperty (ACEXML_Char const *name, void *value);
 
   /*
    * Get the parent reader.
@@ -148,9 +148,9 @@ public:
   /*
    * Receive notification of the end of an element.
    */
-  virtual void endElement (const ACEXML_Char *namespaceURI,
-                           const ACEXML_Char *localName,
-                           const ACEXML_Char *qName);
+  virtual void endElement (ACEXML_Char const *namespaceURI,
+                           ACEXML_Char const *localName,
+                           ACEXML_Char const *qName);
 
   /*
    * End the scope of a prefix-URI mapping.
@@ -160,15 +160,15 @@ public:
   /*
    * Receive notification of ignorable whitespace in element content.
    */
-  virtual void ignorableWhitespace (const ACEXML_Char *ch,
+  virtual void ignorableWhitespace (ACEXML_Char const *ch,
                                     int start,
                                     int length);
 
   /*
    * Receive notification of a processing instruction.
    */
-  virtual void processingInstruction (const ACEXML_Char *target,
-                                      const ACEXML_Char *data);
+  virtual void processingInstruction (ACEXML_Char const *target,
+                                      ACEXML_Char const *data);
 
   /*
    * Receive an object for locating the origin of SAX document events.
@@ -178,7 +178,7 @@ public:
   /*
    * Receive notification of a skipped entity.
    */
-  virtual void skippedEntity (const ACEXML_Char *name);
+  virtual void skippedEntity (ACEXML_Char const *name);
 
   /*
    * Receive notification of the beginning of a document.
@@ -188,9 +188,9 @@ public:
   /*
    * Receive notification of the beginning of an element.
    */
-  virtual void startElement (const ACEXML_Char *namespaceURI,
-                             const ACEXML_Char *localName,
-                             const ACEXML_Char *qName,
+  virtual void startElement (ACEXML_Char const *namespaceURI,
+                             ACEXML_Char const *localName,
+                             ACEXML_Char const *qName,
                              ACEXML_Attributes *atts);
 
   /*
@@ -204,25 +204,25 @@ public:
   /*
    * Receive notification of a notation declaration event.
    */
-  virtual void notationDecl (const ACEXML_Char *name,
-                             const ACEXML_Char *publicId,
-                             const ACEXML_Char *systemId);
+  virtual void notationDecl (ACEXML_Char const *name,
+                             ACEXML_Char const *publicId,
+                             ACEXML_Char const *systemId);
 
   /*
    * Receive notification of an unparsed entity declaration event.
    */
-  virtual void unparsedEntityDecl (const ACEXML_Char *name,
-                                   const ACEXML_Char *publicId,
-                                   const ACEXML_Char *systemId,
-                                   const ACEXML_Char *notationName);
+  virtual void unparsedEntityDecl (ACEXML_Char const *name,
+                                   ACEXML_Char const *publicId,
+                                   ACEXML_Char const *systemId,
+                                   ACEXML_Char const *notationName);
 
   // Methods inherit from ACEXML_EnitityResolver.
 
   /*
    * Allow the application to resolve external entities.
    */
-  virtual ACEXML_InputSource *resolveEntity (const ACEXML_Char *publicId,
-                                             const ACEXML_Char *systemId);
+  virtual ACEXML_InputSource *resolveEntity (ACEXML_Char const *publicId,
+                                             ACEXML_Char const *systemId);
 
   // Methods inherit from ACEXML_ErrorHandler.
 

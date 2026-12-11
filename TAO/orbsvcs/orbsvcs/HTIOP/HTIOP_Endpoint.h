@@ -52,19 +52,19 @@ namespace TAO
 
       /// Constructor.  This is the most efficient constructor since it
       /// does not require any address resolution processing.
-      Endpoint (const char *host,
+      Endpoint (char const *host,
                 CORBA::UShort port,
-                const char *htid,
-                const ACE::HTBP::Addr &addr);
+                char const *htid,
+                ACE::HTBP::Addr const &addr);
 
       /// Constructor.
-      Endpoint (const ACE::HTBP::Addr &addr,
+      Endpoint (ACE::HTBP::Addr const &addr,
                 int use_dotted_decimal_addresses);
 
       /// Constructor.  This constructor is used when decoding endpoints.
-      Endpoint (const char *host,
+      Endpoint (char const *host,
                 CORBA::UShort port,
-                const char *htid);
+                char const *htid);
 
       /// Destructor.
       ~Endpoint () override;
@@ -81,7 +81,7 @@ namespace TAO
 
       /// Return true if this endpoint is equivalent to @a other_endpoint.  Two
       /// endpoints are equivalent if their port and host are the same.
-      CORBA::Boolean is_equivalent (const TAO_Endpoint *other_endpoint) override;
+      CORBA::Boolean is_equivalent (TAO_Endpoint const *other_endpoint) override;
 
       /// Return a hash value for this object.
       CORBA::ULong hash () override;
@@ -91,15 +91,15 @@ namespace TAO
       // = HTIOP_Endpoint-specific methods.
 
       /// Return a reference to the <object_addr>.
-      const ACE::HTBP::Addr &object_addr () const;
+      ACE::HTBP::Addr const &object_addr () const;
 
       /// Return a pointer to the host string.  This object maintains
       /// ownership of this string.
-      const char *host () const;
+      char const *host () const;
 
       /// Copy the string @a h into <host_> and return the resulting pointer.
       /// This object maintains ownership of this string.
-      const char *host (const char *h);
+      char const *host (char const *h);
 
       /// Return the port number.
       CORBA::UShort port () const;
@@ -109,18 +109,18 @@ namespace TAO
 
       /// Return a pointer to the host string.  This object maintains
       /// ownership of this string.
-      const char *htid () const;
+      char const *htid () const;
 
       /// Copy the string @a h into <host_> and return the resulting pointer.
       /// This object maintains ownership of this string.
-      const char *htid (const char *h);
+      char const *htid (char const *h);
 
       //Connection_Handler *&hint ();
       // Access to our <hint_>.
 
     private:
       /// Helper method for setting INET_Addr.
-      int set (const ACE::HTBP::Addr &addr,
+      int set (ACE::HTBP::Addr const &addr,
                int use_dotted_decimal_addresses);
 
       /// String representing the host name.

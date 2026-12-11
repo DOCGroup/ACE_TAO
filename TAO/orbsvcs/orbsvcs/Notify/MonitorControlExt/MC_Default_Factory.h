@@ -38,11 +38,11 @@ public:
 
   /// Create the channel factory.
   virtual void create (TAO_Notify_EventChannelFactory*& factory,
-                       const char* name);
+                       char const* name);
 
   /// Create the event channel
   virtual void create (TAO_Notify_EventChannel*& ec,
-                       const char* name);
+                       char const* name);
 
   /// Create the supplier admin
   virtual void create (TAO_Notify_SupplierAdmin*& admin);

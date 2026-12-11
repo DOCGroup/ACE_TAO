@@ -94,8 +94,8 @@ public:
   int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0);
 
   /// Called when timer expires.
-  virtual int handle_timeout (const ACE_Time_Value &tv,
-                              const void *arg = 0);
+  virtual int handle_timeout (ACE_Time_Value const &tv,
+                              void const *arg = 0);
 
   /// Task event loop.
   int svc ();
@@ -184,8 +184,8 @@ Task_Handler::handle_close (ACE_HANDLE handle,
 }
 
 int
-Task_Handler::handle_timeout (const ACE_Time_Value &,
-                              const void *arg)
+Task_Handler::handle_timeout (ACE_Time_Value const &,
+                              void const *arg)
 {
   ACE_DEBUG ((LM_DEBUG, "(%t) handle_timeout() called: iteration value = %d\n",
               size_t (arg)));

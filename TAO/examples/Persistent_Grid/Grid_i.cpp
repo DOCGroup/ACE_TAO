@@ -220,7 +220,7 @@ Grid_Factory_i::shutdown ()
 void
 Grid_Factory_i::cleanup ()
 {
-  const char *name = "Array";
+  char const *name = "Array";
 
   if (this->pool_t_->unbind (name) == -1)
     ACE_DEBUG ((LM_DEBUG,
@@ -228,7 +228,7 @@ Grid_Factory_i::cleanup ()
 }
 
 void
-Grid_Factory_i::pool_name (const ACE_TCHAR *name)
+Grid_Factory_i::pool_name (ACE_TCHAR const *name)
 {
   this->pool_name_ = ACE_OS::strdup (name);
 }

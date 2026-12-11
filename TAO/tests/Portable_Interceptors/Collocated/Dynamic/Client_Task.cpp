@@ -35,7 +35,7 @@ Client_Task::svc ()
 
       server->shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught in client task:");
       return 1;
@@ -58,7 +58,7 @@ Client_Task::run_test (Test_Interceptors::Visual_ptr server)
     {
       (void) server->user ();
     }
-  catch (const Test_Interceptors::Silly&)
+  catch (Test_Interceptors::Silly const&)
     {
       ACE_DEBUG ((LM_DEBUG, "Caught Silly\n"));
     }
@@ -67,7 +67,7 @@ Client_Task::run_test (Test_Interceptors::Visual_ptr server)
     {
       server->system ();
     }
-  catch (const CORBA::INV_OBJREF&)
+  catch (CORBA::INV_OBJREF const&)
     {
       ACE_DEBUG ((LM_DEBUG, "Caught CORBA::INV_OBJREF\n"));
     }

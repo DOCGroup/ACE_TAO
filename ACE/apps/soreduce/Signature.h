@@ -27,7 +27,7 @@ public:
     undef_
   };
 
-  Signature (const ACE_CString &);
+  Signature (ACE_CString const &);
   void used ();
   int used_count() const;
 

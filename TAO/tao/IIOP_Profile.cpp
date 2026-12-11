@@ -41,9 +41,9 @@ TAO_IIOP_Profile::object_key_delimiter () const
   return TAO_IIOP_Profile::object_key_delimiter_;
 }
 
-TAO_IIOP_Profile::TAO_IIOP_Profile (const ACE_INET_Addr &addr,
-                                    const TAO::ObjectKey &object_key,
-                                    const TAO_GIOP_Message_Version &version,
+TAO_IIOP_Profile::TAO_IIOP_Profile (ACE_INET_Addr const &addr,
+                                    TAO::ObjectKey const &object_key,
+                                    TAO_GIOP_Message_Version const &version,
                                     TAO_ORB_Core *orb_core)
   : TAO_Profile (IOP::TAG_INTERNET_IOP,
                  orb_core,
@@ -56,11 +56,11 @@ TAO_IIOP_Profile::TAO_IIOP_Profile (const ACE_INET_Addr &addr,
 {
 }
 
-TAO_IIOP_Profile::TAO_IIOP_Profile (const char* host,
+TAO_IIOP_Profile::TAO_IIOP_Profile (char const* host,
                                     CORBA::UShort port,
-                                    const TAO::ObjectKey &object_key,
-                                    const ACE_INET_Addr &addr,
-                                    const TAO_GIOP_Message_Version &version,
+                                    TAO::ObjectKey const &object_key,
+                                    ACE_INET_Addr const &addr,
+                                    TAO_GIOP_Message_Version const &version,
                                     TAO_ORB_Core *orb_core)
   : TAO_Profile (IOP::TAG_INTERNET_IOP,
                  orb_core,
@@ -110,7 +110,7 @@ TAO_IIOP_Profile::decode_profile (TAO_InputCDR& cdr)
       // Invalidate the object_addr_ until first access.
       this->endpoint_.object_addr_.set_type (-1);
 
-      const char* csv = this->orb_core()->orb_params()->preferred_interfaces();
+      char const* csv = this->orb_core()->orb_params()->preferred_interfaces();
       if (csv != nullptr && *csv != '\0')
         {
           bool const enforce =
@@ -124,12 +124,12 @@ TAO_IIOP_Profile::decode_profile (TAO_InputCDR& cdr)
 }
 
 void
-TAO_IIOP_Profile::parse_string_i (const char *ior)
+TAO_IIOP_Profile::parse_string_i (char const *ior)
 {
   // Pull off the "hostname:port/" part of the objref
   // Copy the string because we are going to modify it...
 
-  const char *okd = std::strchr (ior, this->object_key_delimiter_);
+  char const *okd = std::strchr (ior, this->object_key_delimiter_);
 
   if (okd == nullptr || okd == ior)
     {
@@ -144,8 +144,8 @@ TAO_IIOP_Profile::parse_string_i (const char *ior)
   // Length of host string.
   CORBA::ULong length_host = 0;
 
-  const char *cp_pos_overrun = std::strchr (ior, ':');  // Look for a port
-  const char *cp_pos = (cp_pos_overrun < okd) ? cp_pos_overrun : nullptr; // but before object key
+  char const *cp_pos_overrun = std::strchr (ior, ':');  // Look for a port
+  char const *cp_pos = (cp_pos_overrun < okd) ? cp_pos_overrun : nullptr; // but before object key
 #if defined (ACE_HAS_IPV6)
   // IPv6 numeric address in host string?
   bool ipv6_in_host = false;
@@ -158,8 +158,8 @@ TAO_IIOP_Profile::parse_string_i (const char *ior)
     {
       // In this case we have to find the end of the numeric address and
       // start looking for the port separator from there.
-      const char *cp_pos_a_overrun = std::strchr(ior, ']');
-      const char *cp_pos_a = (cp_pos_a_overrun < okd) ? cp_pos_a_overrun : 0; // before object key
+      char const *cp_pos_a_overrun = std::strchr(ior, ']');
+      char const *cp_pos_a = (cp_pos_a_overrun < okd) ? cp_pos_a_overrun : 0; // before object key
       if (cp_pos_a == 0)
         {
           // No valid IPv6 address specified.
@@ -298,7 +298,7 @@ TAO_IIOP_Profile::parse_string_i (const char *ior)
         }
 
       this->endpoint_.host_ = CORBA::string_dup (tmp_host);
-      const char* csv = this->orb_core()->orb_params()->preferred_interfaces();
+      char const* csv = this->orb_core()->orb_params()->preferred_interfaces();
       bool const enforce =
         this->orb_core()->orb_params()->enforce_pref_interfaces();
       this->endpoint_.preferred_interfaces (csv, enforce, *this);
@@ -314,13 +314,13 @@ TAO_IIOP_Profile::parse_string_i (const char *ior)
 }
 
 CORBA::Boolean
-TAO_IIOP_Profile::do_is_equivalent (const TAO_Profile *other_profile)
+TAO_IIOP_Profile::do_is_equivalent (TAO_Profile const *other_profile)
 {
   if (other_profile == this)
     return true;
 
-  const TAO_IIOP_Profile *op =
-    dynamic_cast<const TAO_IIOP_Profile *> (other_profile);
+  TAO_IIOP_Profile const *op =
+    dynamic_cast<TAO_IIOP_Profile const *> (other_profile);
 
   // Make sure we have a TAO_IIOP_Profile.
   if (op == nullptr)
@@ -331,7 +331,7 @@ TAO_IIOP_Profile::do_is_equivalent (const TAO_Profile *other_profile)
   if (this->count_ != op->count_)
     return false;
   // Check endpoints equivalence.
-  const TAO_IIOP_Endpoint *other_endp = &op->endpoint_;
+  TAO_IIOP_Endpoint const *other_endp = &op->endpoint_;
   for (TAO_IIOP_Endpoint *endp = &this->endpoint_;
        endp != nullptr;
        endp = endp->next_)
@@ -360,7 +360,7 @@ TAO_IIOP_Profile::hash (CORBA::ULong max)
   hashval += this->version_.minor;
   hashval += this->tag ();
 
-  const TAO::ObjectKey &ok =
+  TAO::ObjectKey const &ok =
     this->ref_object_key_->object_key ();
 
   if (ok.length () >= 4)
@@ -488,7 +488,7 @@ TAO_IIOP_Profile::to_string () const
        std::strlen (::the_prefix) /* "iiop" */ +
        1 /* colon separator */);
 
- const TAO_IIOP_Endpoint *endp = nullptr;
+ TAO_IIOP_Endpoint const *endp = nullptr;
  for (endp = &this->endpoint_; endp != nullptr; endp = endp->next_)
    {
       buflen += (
@@ -555,7 +555,7 @@ TAO_IIOP_Profile::to_string () const
   return buf;
 }
 
-const char *
+char const *
 TAO_IIOP_Profile::prefix ()
 {
   return ::the_prefix;
@@ -610,7 +610,7 @@ TAO_IIOP_Profile::encode_alternate_endpoints ()
 {
   // encode IOP::TAG_ALTERNATE_IIOP_ADDRESS tags if there are more
   // than one endpoints to listen to.
-  const TAO_IIOP_Endpoint *endpoint = &this->endpoint_;
+  TAO_IIOP_Endpoint const *endpoint = &this->endpoint_;
   for (CORBA::ULong i = 1;
        i < this->count_;
        ++i)
@@ -661,7 +661,7 @@ TAO_IIOP_Profile::encode_alternate_endpoints ()
       CORBA::Octet *buf =
         tagged_component.component_data.get_buffer ();
 
-      for (const ACE_Message_Block *iterator = out_cdr.begin ();
+      for (ACE_Message_Block const *iterator = out_cdr.begin ();
                  iterator != nullptr;
            iterator = iterator->cont ())
         {
@@ -683,7 +683,7 @@ TAO_IIOP_Profile::encode_endpoints ()
 {
   CORBA::ULong actual_count = 0;
 
-  const TAO_IIOP_Endpoint *endpoint = &this->endpoint_;
+  TAO_IIOP_Endpoint const *endpoint = &this->endpoint_;
 
   // Count the number of endpoints that needs to be encoded
   for (CORBA::ULong c = 0;
@@ -758,10 +758,10 @@ TAO_IIOP_Profile::decode_endpoints ()
 
   if (this->tagged_components_.get_component (tagged_component))
     {
-      const CORBA::Octet *buf =
+      CORBA::Octet const *buf =
         tagged_component.component_data.get_buffer ();
 
-      TAO_InputCDR in_cdr (reinterpret_cast<const char *> (buf),
+      TAO_InputCDR in_cdr (reinterpret_cast<char const *> (buf),
                            tagged_component.component_data.length ());
 
       // Extract the Byte Order.
@@ -810,10 +810,10 @@ TAO_IIOP_Profile::decode_endpoints ()
     {
       if (tc[index].tag != IOP::TAG_ALTERNATE_IIOP_ADDRESS)
         continue;
-      const CORBA::Octet *buf =
+      CORBA::Octet const *buf =
         tc[index].component_data.get_buffer ();
 
-      TAO_InputCDR in_cdr (reinterpret_cast<const char*>(buf),
+      TAO_InputCDR in_cdr (reinterpret_cast<char const*>(buf),
                            tc[index].component_data.length ());
 
       // Extract the Byte Order.

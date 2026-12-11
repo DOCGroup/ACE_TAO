@@ -61,7 +61,7 @@ Notifier_Input_Handler::init_naming_service ()
       naming_server_->rebind (notifier_obj_name,
                               notifier_obj.in());
     }
-  catch (const CosNaming::NamingContext::AlreadyBound&)
+  catch (CosNaming::NamingContext::AlreadyBound const&)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "Unable to bind %s\n",
@@ -220,7 +220,7 @@ Notifier_Input_Handler::handle_input (ACE_HANDLE)
           this->notifier_i_.shutdown ();
         }
     }
-   catch (const CORBA::Exception& ex)
+   catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Input_Handler::init");
       return -1;

@@ -37,7 +37,7 @@ namespace ACE
     class MONITOR_CONTROL_Export Monitor_Group : public Monitor_Base
     {
     public:
-      Monitor_Group (const char* name);
+      Monitor_Group (char const* name);
 
       void add_member (Monitor_Base* member);
 
@@ -46,7 +46,7 @@ namespace ACE
       /// These are overridden to be no-ops.
       virtual void receive (double data);
       virtual void receive (size_t data);
-      virtual void receive (const Monitor_Control_Types::NameList& data);
+      virtual void receive (Monitor_Control_Types::NameList const& data);
 
       virtual void clear ();
 

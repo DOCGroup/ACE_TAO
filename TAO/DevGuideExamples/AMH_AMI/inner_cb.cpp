@@ -16,7 +16,7 @@ Inner_callback_i::~Inner_callback_i ()
 }
 
 void
-Inner_callback_i::answer (const char * ami_return_val)
+Inner_callback_i::answer (char const * ami_return_val)
 {
   std::cout << "Inner_callback_i::answer called, return_val = "
        << ami_return_val << std::endl;
@@ -36,7 +36,7 @@ Inner_callback_i::answer_excep (Messaging::ExceptionHolder* excep_holder)
     {
       excep_holder->raise_exception();
     }
-  catch(const CORBA::Exception& ex)
+  catch(CORBA::Exception const& ex)
     {
       CORBA::Exception *local_ex = ex._tao_duplicate();
       AMH_MiddleExceptionHolder amh_excep_holder (local_ex);

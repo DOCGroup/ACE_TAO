@@ -26,7 +26,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 using TAO_Notify_Method_Request_Updates_Base =
   TAO_Notify_Method_Request_Updates_T<const TAO_Notify_EventTypeSeq,
                                       TAO_Notify_Proxy::Ptr,
-                                      const TAO_Notify_EventTypeSeq&,
+                                      TAO_Notify_EventTypeSeq const&,
                                       TAO_Notify_Proxy *>;
 
 /**
@@ -40,7 +40,7 @@ class TAO_Notify_Serv_Export TAO_Notify_Method_Request_Updates
 {
 public:
   /// Constructor
-  TAO_Notify_Method_Request_Updates (const TAO_Notify_EventTypeSeq& added, const TAO_Notify_EventTypeSeq& removed, TAO_Notify_Proxy* proxy);
+  TAO_Notify_Method_Request_Updates (TAO_Notify_EventTypeSeq const& added, TAO_Notify_EventTypeSeq const& removed, TAO_Notify_Proxy* proxy);
 
   /// Destructor
   virtual ~TAO_Notify_Method_Request_Updates ();
@@ -52,9 +52,9 @@ public:
 /*****************************************************************************/
 
 using TAO_Notify_Method_Request_Updates_No_Copy_Base =
-  TAO_Notify_Method_Request_Updates_T<const TAO_Notify_EventTypeSeq&,
+  TAO_Notify_Method_Request_Updates_T<TAO_Notify_EventTypeSeq const&,
                                       TAO_Notify_Proxy *,
-                                      const TAO_Notify_EventTypeSeq&,
+                                      TAO_Notify_EventTypeSeq const&,
                                       TAO_Notify_Proxy *>;
 
 /**
@@ -68,7 +68,7 @@ class TAO_Notify_Serv_Export TAO_Notify_Method_Request_Updates_No_Copy
 {
 public:
   /// Constructor
-  TAO_Notify_Method_Request_Updates_No_Copy (const TAO_Notify_EventTypeSeq& added, const TAO_Notify_EventTypeSeq& removed, TAO_Notify_Proxy* proxy);
+  TAO_Notify_Method_Request_Updates_No_Copy (TAO_Notify_EventTypeSeq const& added, TAO_Notify_EventTypeSeq const& removed, TAO_Notify_Proxy* proxy);
 
   /// Destructor
   virtual ~TAO_Notify_Method_Request_Updates_No_Copy ();

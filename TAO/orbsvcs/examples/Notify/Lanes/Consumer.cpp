@@ -69,14 +69,14 @@ TAO_Notify_Lanes_Consumer::disconnect ()
 }
 
 void
-TAO_Notify_Lanes_Consumer::offer_change (const CosNotification::EventTypeSeq & /*added*/,
-                               const CosNotification::EventTypeSeq & /*removed*/)
+TAO_Notify_Lanes_Consumer::offer_change (CosNotification::EventTypeSeq const & /*added*/,
+                               CosNotification::EventTypeSeq const & /*removed*/)
 {
   // No-Op.
 }
 
 void
-TAO_Notify_Lanes_Consumer::push_structured_event (const CosNotification::StructuredEvent & notification)
+TAO_Notify_Lanes_Consumer::push_structured_event (CosNotification::StructuredEvent const & notification)
 {
   try
     {
@@ -84,7 +84,7 @@ TAO_Notify_Lanes_Consumer::push_structured_event (const CosNotification::Structu
       RTCORBA::Priority thread_priority =
         this->orb_objects_.current_->the_priority ();
 
-      const CosNotification::PropertySeq& prop_seq = notification.header.variable_header;
+      CosNotification::PropertySeq const& prop_seq = notification.header.variable_header;
 
       // Extract the priority at which the supplier send it.
       RTCORBA::Priority event_priority = 0;
@@ -111,7 +111,7 @@ TAO_Notify_Lanes_Consumer::push_structured_event (const CosNotification::Structu
       // We received the event, shutdown the ORB.
       this->orb_objects_.orb_->shutdown (true);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Consumer error "));
 

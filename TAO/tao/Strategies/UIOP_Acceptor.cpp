@@ -36,7 +36,7 @@ TAO_UIOP_Acceptor::~TAO_UIOP_Acceptor ()
 }
 
 int
-TAO_UIOP_Acceptor::create_profile (const TAO::ObjectKey &object_key,
+TAO_UIOP_Acceptor::create_profile (TAO::ObjectKey const &object_key,
                                    TAO_MProfile &mprofile,
                                    CORBA::Short priority)
 {
@@ -53,7 +53,7 @@ TAO_UIOP_Acceptor::create_profile (const TAO::ObjectKey &object_key,
 }
 
 int
-TAO_UIOP_Acceptor::create_new_profile (const TAO::ObjectKey &object_key,
+TAO_UIOP_Acceptor::create_new_profile (TAO::ObjectKey const &object_key,
                                        TAO_MProfile &mprofile,
                                        CORBA::Short priority)
 {
@@ -99,7 +99,7 @@ TAO_UIOP_Acceptor::create_new_profile (const TAO::ObjectKey &object_key,
 }
 
 int
-TAO_UIOP_Acceptor::create_shared_profile (const TAO::ObjectKey &object_key,
+TAO_UIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
                                           TAO_MProfile &mprofile,
                                           CORBA::Short priority)
 {
@@ -145,10 +145,10 @@ TAO_UIOP_Acceptor::create_shared_profile (const TAO::ObjectKey &object_key,
 }
 
 int
-TAO_UIOP_Acceptor::is_collocated (const TAO_Endpoint *endpoint)
+TAO_UIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
 {
-  const TAO_UIOP_Endpoint *endp =
-    dynamic_cast<const TAO_UIOP_Endpoint *> (endpoint);
+  TAO_UIOP_Endpoint const *endp =
+    dynamic_cast<TAO_UIOP_Endpoint const *> (endpoint);
 
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
@@ -183,8 +183,8 @@ TAO_UIOP_Acceptor::open (TAO_ORB_Core *orb_core,
                          ACE_Reactor *reactor,
                          int major,
                          int minor,
-                         const char *address,
-                         const char *options)
+                         char const *address,
+                         char const *options)
 {
   this->orb_core_ = orb_core;
 
@@ -207,7 +207,7 @@ TAO_UIOP_Acceptor::open_default (TAO_ORB_Core *orb_core,
                                  ACE_Reactor *reactor,
                                  int major,
                                  int minor,
-                                 const char *options)
+                                 char const *options)
 {
   this->orb_core_ = orb_core;
 
@@ -229,7 +229,7 @@ TAO_UIOP_Acceptor::open_default (TAO_ORB_Core *orb_core,
 }
 
 int
-TAO_UIOP_Acceptor::open_i (const char *rendezvous,
+TAO_UIOP_Acceptor::open_i (char const *rendezvous,
                            ACE_Reactor *reactor)
 {
   ACE_NEW_RETURN (this->creation_strategy_,
@@ -288,7 +288,7 @@ TAO_UIOP_Acceptor::open_i (const char *rendezvous,
 
 void
 TAO_UIOP_Acceptor::rendezvous_point (ACE_UNIX_Addr &addr,
-                                     const char *rendezvous)
+                                     char const *rendezvous)
 {
   // To guarantee portability, local IPC rendezvous points (including
   // the path and filename) should not be longer than 99 characters
@@ -315,7 +315,7 @@ TAO_UIOP_Acceptor::rendezvous_point (ACE_UNIX_Addr &addr,
 
   addr.set (rendezvous);
 
-  const size_t length = ACE_OS::strlen (addr.get_path_name ());
+  size_t const length = ACE_OS::strlen (addr.get_path_name ());
 
   // Check if rendezvous point was truncated by ACE_UNIX_Addr since
   // most UNIX domain socket rendezvous points can only be less than
@@ -385,7 +385,7 @@ TAO_UIOP_Acceptor::object_key (IOP::TaggedProfile &profile,
 }
 
 int
-TAO_UIOP_Acceptor::parse_options (const char *str)
+TAO_UIOP_Acceptor::parse_options (char const *str)
 {
   if (str == nullptr)
     return 0;  // No options to parse.  Not a problem.
@@ -396,7 +396,7 @@ TAO_UIOP_Acceptor::parse_options (const char *str)
 
   ACE_CString options (str);
 
-  const size_t len = options.length ();
+  size_t const len = options.length ();
 
   static constexpr char option_delimiter = '&';
 
@@ -448,7 +448,7 @@ TAO_UIOP_Acceptor::parse_options (const char *str)
                                opt.c_str ()),
                               -1);
 
-          const ACE_CString name (opt.substring (0, slot));
+          ACE_CString const name (opt.substring (0, slot));
           ACE_CString value = opt.substring (slot + 1);
 
           begin = end + 1;

@@ -44,7 +44,7 @@ using namespace ACE_VERSIONED_NAMESPACE_NAME::ACE::Monitor_Control;
 
 template<typename OS_MP_TYPE>
 Monitor_Base*
-create_os_monitor (const char* name = nullptr,
+create_os_monitor (char const* name = nullptr,
                    ACE_Time_Value period = ACE_Time_Value::zero)
 {
   Monitor_Base* retval = nullptr;
@@ -54,7 +54,7 @@ create_os_monitor (const char* name = nullptr,
       ACE_VERSIONED_NAMESPACE_NAME::MC_ADMINMANAGER>::instance (
         "MC_ADMINMANAGER");
 
-  const char* working_name =
+  char const* working_name =
     (name == 0 ? OS_MP_TYPE::default_name () : name);
 
   retval = mgr->admin ().monitor_point (working_name);

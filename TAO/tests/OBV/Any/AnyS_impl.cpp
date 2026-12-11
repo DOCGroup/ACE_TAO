@@ -13,7 +13,7 @@ Test_impl::get_something (
   ACE_NEW_RETURN (ret_val_ptr, CORBA::Any, 0);
   CORBA::Any_var ret_val = ret_val_ptr;
 
-  const CORBA::ULong magic = 3145;
+  CORBA::ULong const magic = 3145;
 
   if (need_vb)
     {
@@ -41,7 +41,7 @@ Test_impl::get_something (
 OBV_AnyTest::VB *
 Test_impl::get_vb()
 {
-  const CORBA::ULong magic = 3145;
+  CORBA::ULong const magic = 3145;
 
   OBV_AnyTest::VB_var vb;
   ACE_NEW_RETURN (vb.inout (), OBV_OBV_AnyTest::VB, 0);

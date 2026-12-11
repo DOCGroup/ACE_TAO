@@ -2,7 +2,7 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 #if !defined (_ACE_USE_SV_SEM)
-ACE_INLINE const ACE_mutex_t &
+ACE_INLINE ACE_mutex_t const &
 ACE_Process_Mutex::lock () const
 {
 // ACE_TRACE ("ACE_Process_Mutex::lock");
@@ -112,7 +112,7 @@ ACE_Process_Mutex::tryacquire_write_upgrade ()
   return 0;
 }
 
-ACE_INLINE const ACE_TCHAR *
+ACE_INLINE ACE_TCHAR const *
 ACE_Process_Mutex::name () const
 {
 #if defined _ACE_USE_SV_SEM || !defined ACE_MUTEX_USE_PROCESS_LOCK
