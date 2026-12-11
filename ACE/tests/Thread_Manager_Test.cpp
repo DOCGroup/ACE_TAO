@@ -84,7 +84,7 @@ handler (int /* signum */)
 static ACE_THR_FUNC_RETURN
 worker (void *arg)
 {
-  const int iterations = *static_cast<int *> (arg);
+  int const iterations = *static_cast<int const *> (arg);
 #if !defined (ACE_LACKS_UNIX_SIGNALS)
   // Cache this thread's ID.
   const ACE_thread_t t_id = ACE_OS::thr_self ();
