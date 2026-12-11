@@ -511,13 +511,16 @@ CORBA::Request::deferred_user_exception (TAO_InputCDR &incoming)
           continue;
         }
 
+      // Decode explicitly, the constructor taking the stream silently
+      // ignores a malformed exception body.
       TAO::Unknown_IDL_Type *unk = nullptr;
       ACE_NEW_THROW_EX (unk,
-                        TAO::Unknown_IDL_Type (tc.in (), incoming),
+                        TAO::Unknown_IDL_Type (tc.in ()),
                         CORBA::NO_MEMORY ());
 
       CORBA::Any any;
       any.replace (unk);
+      unk->_tao_decode (incoming);
 
       CORBA::UnknownUserException *user_exception = nullptr;
       ACE_NEW_THROW_EX (user_exception,
@@ -554,7 +557,16 @@ CORBA::Request::deferred_exception (std::unique_ptr<CORBA::Exception> exception)
 void
 CORBA::Request::deferred_exception (CORBA::Exception const &exception)
 {
-  std::unique_ptr<CORBA::Exception> duplicate (exception._tao_duplicate ());
+  std::unique_ptr<CORBA::Exception> duplicate;
+  try
+    {
+      // Copying f.i. an UnknownUserException can throw NO_MEMORY.
+      duplicate.reset (exception._tao_duplicate ());
+    }
+  catch (...)
+    {
+    }
+
   if (!duplicate)
     {
       // Without memory we can't keep the original exception, try to
