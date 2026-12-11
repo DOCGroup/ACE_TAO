@@ -36,6 +36,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
+  int test_result {};
   try
     {
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
@@ -68,6 +69,31 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_OS::sleep(1); // give it some time
 
+      ACE_DEBUG ((LM_INFO,
+                  "(%P|%t) - #### Deferred twoway DII after server termination\n"));
+
+      bool received_comm_failure {};
+      try
+        {
+          req = obj->_request ("get_string");
+          req->set_return_type (CORBA::_tc_string);
+          req->send_deferred ();
+          req->get_response ();
+        }
+      catch (CORBA::COMM_FAILURE const &ex)
+        {
+          received_comm_failure =
+            req->response_received () &&
+            ex.completed () == CORBA::COMPLETED_MAYBE;
+        }
+
+      if (!received_comm_failure)
+        {
+          ACE_DEBUG ((LM_ERROR,
+                      "(%P|%t) - Expected COMM_FAILURE from deferred request\n"));
+          test_result = 1;
+        }
+
       ACE_DEBUG ((LM_INFO, "(%P|%t) - #### Multiple deferred twoway DII (with discarded replies)\n"));
 
       int iterations = 10;
@@ -95,6 +121,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (exceptions == 0)
       {
         ACE_DEBUG ((LM_ERROR, "(%P|%t) - All requests unexpectedly succeeded\n"));
+        test_result = 1;
       }
       else
       {
@@ -109,5 +136,5 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-  return 0;
+  return test_result;
 }
