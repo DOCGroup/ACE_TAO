@@ -7,6 +7,12 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/Signal.h"
 
+inline void
+end_server_reactor_event_loop (int, siginfo_t *, ucontext_t *)
+{
+  ACE_Reactor::end_event_loop ();
+}
+
 template <typename PEER_STREAM>
 Svc_Handler<PEER_STREAM>::Svc_Handler (ACE_Reactor *r)
   : SVC_HANDLER (0, 0, r)
@@ -146,7 +152,7 @@ IPC_Server<SVC_HANDLER, PEER_ACCEPTOR>::init (int argc, ACE_TCHAR *argv[])
 
 template <typename SVC_HANDLER, typename PEER_ACCEPTOR>
 IPC_Server<SVC_HANDLER, PEER_ACCEPTOR>::IPC_Server ()
-  : done_handler_ (ACE_Sig_Handler_Ex (ACE_Reactor::end_event_loop))
+  : done_handler_ (end_server_reactor_event_loop)
 {
 }
 
