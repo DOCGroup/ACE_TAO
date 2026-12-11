@@ -55,9 +55,14 @@ public:
   void reply_timed_out () override;
 
   /// Schedule a timer that reports a timeout for @a request_id when no
-  /// reply arrived within @a max_wait_time.
+  /// reply arrived within @a max_wait_time. Has to be called after the
+  /// dispatcher has been bound to the transport mux strategy.
   long schedule_timer (CORBA::ULong request_id,
                        ACE_Time_Value const &max_wait_time) override;
+
+  /// Complete the request with @a ex when it is still pending, used
+  /// when the invocation can't wait for the reply anymore.
+  void complete_locally (CORBA::SystemException const &ex);
 
 protected:
   /// Destructor.
@@ -69,21 +74,28 @@ private:
   TAO_DII_Deferred_Reply_Dispatcher (TAO_DII_Deferred_Reply_Dispatcher &&) = delete;
   TAO_DII_Deferred_Reply_Dispatcher &operator= (TAO_DII_Deferred_Reply_Dispatcher &&) = delete;
 
+  /// Take the reply timeout handler, when @a completed is true no
+  /// timer is armed anymore afterwards.
+  TAO_Asynch_Timeout_Handler *take_timer (bool completed);
+
   /// Cancel and release the reply timeout timer, if any.
-  void cancel_timer ();
+  void cancel_timer (bool completed);
 
   /// Let the transport mux strategy know the reply has been handled.
   void idle_after_reply ();
 
-  /// Complete the request with @a ex, @a location is used for logging.
-  void report_exception (CORBA::SystemException const &ex,
-                         char const *location);
-
   /// Where the reply needs to go.
   CORBA::Request_var req_;
 
+  /// Protect timeout_handler_ and completed_.
+  TAO_SYNCH_MUTEX timer_lock_;
+
   /// Timeout handler, only set when the request has a reply timeout.
   TAO_Asynch_Timeout_Handler *timeout_handler_ {};
+
+  /// Set once the reply has been dispatched, a timer armed after this
+  /// is cancelled right away.
+  bool completed_ {};
 };
 
 #if defined (TAO_HAS_AMI)

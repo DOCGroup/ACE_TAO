@@ -478,6 +478,12 @@ CORBA::Request::handle_response (TAO_InputCDR &incoming,
 }
 
 void
+CORBA::Request::handle_exception (CORBA::Exception const &ex)
+{
+  this->deferred_exception (ex);
+}
+
+void
 CORBA::Request::deferred_user_exception (TAO_InputCDR &incoming)
 {
   // Match the exception interface repository id with the

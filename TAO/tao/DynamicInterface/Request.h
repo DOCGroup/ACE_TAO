@@ -150,6 +150,11 @@ namespace CORBA
     /// Callback method for deferred synchronous requests.
     void handle_response (TAO_InputCDR &incoming, GIOP::ReplyStatusType reply_status);
 
+    /// Complete a deferred synchronous request with a locally detected
+    /// failure. Doesn't throw, when @a ex can't be copied get_response()
+    /// raises CORBA::NO_MEMORY.
+    void handle_exception (CORBA::Exception const &ex);
+
 #if defined (TAO_HAS_AMI)
     /// The 'asynchronous' send method. The object is a DSI based callback
     /// handler. This handler must implement Messaging::ReplyHandler

@@ -22,19 +22,37 @@ TAO_DII_Deferred_Reply_Dispatcher::TAO_DII_Deferred_Reply_Dispatcher (
 
 TAO_DII_Deferred_Reply_Dispatcher::~TAO_DII_Deferred_Reply_Dispatcher ()
 {
-  // The timer may still be scheduled when the invocation failed
-  // before the reply dispatcher was handed over to the transport.
-  this->cancel_timer ();
+  // The timer may still be scheduled when the reply never got
+  // dispatched.
+  this->cancel_timer (true);
+}
+
+TAO_Asynch_Timeout_Handler *
+TAO_DII_Deferred_Reply_Dispatcher::take_timer (bool completed)
+{
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
+                    ace_mon,
+                    this->timer_lock_,
+                    nullptr);
+
+  if (completed)
+    {
+      this->completed_ = true;
+    }
+
+  TAO_Asynch_Timeout_Handler * const handler = this->timeout_handler_;
+  this->timeout_handler_ = nullptr;
+  return handler;
 }
 
 void
-TAO_DII_Deferred_Reply_Dispatcher::cancel_timer ()
+TAO_DII_Deferred_Reply_Dispatcher::cancel_timer (bool completed)
 {
-  if (this->timeout_handler_ != nullptr)
+  TAO_Asynch_Timeout_Handler * const handler = this->take_timer (completed);
+  if (handler != nullptr)
     {
-      this->timeout_handler_->cancel ();
-      this->timeout_handler_->remove_reference ();
-      this->timeout_handler_ = nullptr;
+      handler->cancel ();
+      handler->remove_reference ();
     }
 }
 
@@ -51,28 +69,18 @@ TAO_DII_Deferred_Reply_Dispatcher::idle_after_reply ()
 }
 
 void
-TAO_DII_Deferred_Reply_Dispatcher::report_exception (
-  CORBA::SystemException const &ex,
-  char const *location)
+TAO_DII_Deferred_Reply_Dispatcher::complete_locally (
+  CORBA::SystemException const &ex)
 {
-  try
-    {
-      TAO_OutputCDR out_cdr;
+  if (!this->try_dispatch_reply ())
+    return;
 
-      ex._tao_encode (out_cdr);
+  this->cancel_timer (true);
 
-      // Turn into an input CDR
-      TAO_InputCDR cdr (out_cdr);
+  this->req_->handle_exception (ex);
 
-      this->req_->handle_response (cdr, GIOP::SYSTEM_EXCEPTION);
-    }
-  catch (const ::CORBA::Exception& e)
-    {
-      if (TAO_debug_level >= 4)
-        {
-          e._tao_print_exception (location);
-        }
-    }
+  // This was dynamically allocated. Now the job is done.
+  this->intrusive_remove_ref (this);
 }
 
 // Dispatch the reply.
@@ -85,15 +93,14 @@ TAO_DII_Deferred_Reply_Dispatcher::dispatch_reply (
   if (!this->try_dispatch_reply ())
     return 0;
 
-  this->cancel_timer ();
+  this->cancel_timer (true);
 
   this->idle_after_reply ();
 
   if (params.input_cdr_ == nullptr)
     {
-      this->report_exception (
-        CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE),
-        "DII_Deferred_Reply_Dispatcher::dispatch_reply");
+      this->req_->handle_exception (
+        CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE));
 
       this->intrusive_remove_ref (this);
       return -1;
@@ -115,9 +122,8 @@ TAO_DII_Deferred_Reply_Dispatcher::dispatch_reply (
             "clone_from failed\n"));
         }
 
-      this->report_exception (
-        CORBA::NO_MEMORY (0, CORBA::COMPLETED_MAYBE),
-        "DII_Deferred_Reply_Dispatcher::dispatch_reply");
+      this->req_->handle_exception (
+        CORBA::NO_MEMORY (0, CORBA::COMPLETED_MAYBE));
 
       this->intrusive_remove_ref (this);
       return -1;
@@ -168,16 +174,7 @@ TAO_DII_Deferred_Reply_Dispatcher::dispatch_reply (
 void
 TAO_DII_Deferred_Reply_Dispatcher::connection_closed ()
 {
-  if (!this->try_dispatch_reply ())
-    return;
-
-  this->cancel_timer ();
-
-  this->report_exception (
-    CORBA::COMM_FAILURE (0, CORBA::COMPLETED_MAYBE),
-    "DII_Deferred_Reply_Dispatcher::connection_closed");
-
-  this->intrusive_remove_ref (this);
+  this->complete_locally (CORBA::COMM_FAILURE (0, CORBA::COMPLETED_MAYBE));
 }
 
 void
@@ -188,21 +185,20 @@ TAO_DII_Deferred_Reply_Dispatcher::reply_timed_out ()
 
   // The reactor already dropped its reference on the fired timer, we
   // only have to release ours.
-  if (this->timeout_handler_ != nullptr)
+  TAO_Asynch_Timeout_Handler * const handler = this->take_timer (true);
+  if (handler != nullptr)
     {
-      this->timeout_handler_->remove_reference ();
-      this->timeout_handler_ = nullptr;
+      handler->remove_reference ();
     }
 
   this->idle_after_reply ();
 
-  this->report_exception (
+  this->req_->handle_exception (
     CORBA::TIMEOUT (
       CORBA::SystemException::_tao_minor_code (
         TAO_TIMEOUT_RECV_MINOR_CODE,
         ETIME),
-      CORBA::COMPLETED_MAYBE),
-    "DII_Deferred_Reply_Dispatcher::reply_timed_out");
+      CORBA::COMPLETED_MAYBE));
 
   this->intrusive_remove_ref (this);
 }
@@ -217,25 +213,44 @@ TAO_DII_Deferred_Reply_Dispatcher::schedule_timer (
       return -1;
     }
 
-  // A restarted invocation reschedules the timer for its new request id.
-  this->cancel_timer ();
+  // Only one timer is armed for a request.
+  this->cancel_timer (false);
 
-  ACE_NEW_THROW_EX (this->timeout_handler_,
-                    TAO_Asynch_Timeout_Handler (
-                      this->transport_->orb_core ()->reactor ()),
-                    CORBA::NO_MEMORY ());
+  TAO_Asynch_Timeout_Handler *handler = nullptr;
+  ACE_NEW_RETURN (handler,
+                  TAO_Asynch_Timeout_Handler (
+                    this->transport_->orb_core ()->reactor ()),
+                  -1);
 
-  long const result =
-    this->timeout_handler_->schedule_timer (this->transport_->tms (),
-                                            request_id,
-                                            max_wait_time);
+  // Don't hold timer_lock_ while calling into the reactor, the timer
+  // can fire and be dispatched by another thread right away.
+  long const result = handler->schedule_timer (this->transport_->tms (),
+                                               request_id,
+                                               max_wait_time);
   if (result == -1)
     {
       // Not scheduled, so only our own reference has to be released.
-      this->timeout_handler_->remove_reference ();
-      this->timeout_handler_ = nullptr;
+      handler->remove_reference ();
+      return -1;
     }
 
+  {
+    ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
+                      ace_mon,
+                      this->timer_lock_,
+                      -1);
+
+    if (!this->completed_)
+      {
+        this->timeout_handler_ = handler;
+        return result;
+      }
+  }
+
+  // The reply got dispatched, or the timer already fired, before we
+  // could store the handler.
+  handler->cancel ();
+  handler->remove_reference ();
   return result;
 }
 

@@ -161,6 +161,12 @@ namespace TAO
         Collocation_Strategy strat) override;
 
   private:
+    /// Arm the reply timer for the remaining time until @a deadline,
+    /// complete the request locally when that isn't possible.
+    void schedule_reply_timer (TAO_Transport *transport,
+                               CORBA::ULong request_id,
+                               ACE_Time_Value const &deadline);
+
     DII_Deferred_Invocation_Adapter (DII_Deferred_Invocation_Adapter const &) = delete;
     DII_Deferred_Invocation_Adapter &operator= (DII_Deferred_Invocation_Adapter const &) = delete;
     DII_Deferred_Invocation_Adapter (DII_Deferred_Invocation_Adapter &&) = delete;

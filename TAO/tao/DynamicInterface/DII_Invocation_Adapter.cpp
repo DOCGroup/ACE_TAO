@@ -10,11 +10,13 @@
 #include "tao/ORB_Constants.h"
 #include "tao/Profile_Transport_Resolver.h"
 #include "tao/Transport.h"
+#include "tao/Transport_Mux_Strategy.h"
 #include "tao/GIOP_Message_Base.h"
 #include "tao/SystemException.h"
 #include "tao/operation_details.h"
 
 #include "ace/os_include/os_errno.h"
+#include "ace/High_Res_Timer.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -240,16 +242,13 @@ namespace TAO
         throw CORBA::TRANSIENT (CORBA::OMGVMCID | 2, CORBA::COMPLETED_NO);
       }
 
-    // Report a timeout to the request when the reply doesn't arrive
-    // within the relative roundtrip timeout.
-    if (max_wait_time != nullptr && this->rd_.get () != nullptr)
+    // Remember when the relative roundtrip timeout expires, the reply
+    // timer can only be armed once the reply dispatcher is bound.
+    bool const has_timeout = max_wait_time != nullptr;
+    ACE_Time_Value deadline;
+    if (has_timeout)
       {
-        this->rd_->transport (transport);
-        if (this->rd_->schedule_timer (op.request_id (), *max_wait_time) == -1)
-          {
-            // Don't send a request we can't enforce the timeout for.
-            throw CORBA::NO_RESOURCES (0, CORBA::COMPLETED_NO);
-          }
+        deadline = ACE_High_Res_Timer::gettimeofday_hr () + *max_wait_time;
       }
 
     TAO::DII_Deferred_Invocation synch (
@@ -263,7 +262,11 @@ namespace TAO
 
     Invocation_Status const status = synch.remote_invocation (max_wait_time);
 
-    if (status == TAO_INVOKE_RESTART)
+    if (status == TAO_INVOKE_SUCCESS && has_timeout)
+      {
+        this->schedule_reply_timer (transport, op.request_id (), deadline);
+      }
+    else if (status == TAO_INVOKE_RESTART)
       {
         CORBA::Boolean const is_permanent_forward =
           (synch.reply_status () == GIOP::LOCATION_FORWARD_PERM);
@@ -276,6 +279,32 @@ namespace TAO
       }
 
     return status;
+  }
+
+  void
+  DII_Deferred_Invocation_Adapter::schedule_reply_timer (
+      TAO_Transport *transport,
+      CORBA::ULong request_id,
+      ACE_Time_Value const &deadline)
+  {
+    // The request has been sent and the reply dispatcher is bound, so
+    // only the time that is left of the timeout remains.
+    ACE_Time_Value remaining = deadline - ACE_High_Res_Timer::gettimeofday_hr ();
+    if (remaining < ACE_Time_Value::zero)
+      {
+        remaining = ACE_Time_Value::zero;
+      }
+
+    if (this->rd_->schedule_timer (request_id, remaining) == -1)
+      {
+        // We can't enforce the timeout, so don't wait for the reply.
+        // When unbinding fails the reply is already being dispatched.
+        if (transport->tms ()->unbind_dispatcher (request_id) == 0)
+          {
+            this->rd_->complete_locally (
+              CORBA::NO_RESOURCES (0, CORBA::COMPLETED_MAYBE));
+          }
+      }
   }
 
   DII_Oneway_Invocation_Adapter::DII_Oneway_Invocation_Adapter (
