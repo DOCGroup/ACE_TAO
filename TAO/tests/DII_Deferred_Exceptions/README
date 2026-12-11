@@ -12,6 +12,8 @@
     as CORBA::UNKNOWN
   - an expired relative roundtrip timeout is reported as
     CORBA::TIMEOUT
+- Test that a deferred request failing before it is sent, f.i. to an
+  unreachable endpoint, doesn't leak its reply dispatcher
 
   To run the test use the run_test.pl script:
 

@@ -55,9 +55,17 @@ namespace
 namespace
 {
   /// Reply dispatcher counting the callbacks it receives.
+  /// Number of destroyed Counting_Reply_Dispatcher instances.
+  std::atomic<int> destroyed_dispatchers {};
+
   class Counting_Reply_Dispatcher : public TAO_Reply_Dispatcher
   {
   public:
+    ~Counting_Reply_Dispatcher () override
+    {
+      ++destroyed_dispatchers;
+    }
+
     int dispatch_reply (TAO_Pluggable_Reply_Params &) override
     {
       ++this->replies_;
@@ -71,15 +79,17 @@ namespace
 
     void connection_closed () override
     {
+      ++this->closes_;
     }
 
     int callbacks () const
     {
-      return this->replies_ + this->timeouts_;
+      return this->replies_ + this->timeouts_ + this->closes_;
     }
 
     std::atomic<int> replies_ {};
     std::atomic<int> timeouts_ {};
+    std::atomic<int> closes_ {};
   };
 
   using Dispatcher_Ptr = ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher>;
@@ -173,6 +183,28 @@ namespace
       tms.reply_timed_out (10);
       result += expect ("callbacks after unbind ignored",
                         dispatch (tms, 10) == 0 && rd->callbacks () == 0);
+    }
+
+    {
+      // Closing the connection takes the dispatcher, a later timeout
+      // or reply can't claim the closed request anymore.
+      TAO_Exclusive_TMS tms (nullptr);
+      Counting_Reply_Dispatcher *rd = new Counting_Reply_Dispatcher;
+      Dispatcher_Ptr owner (rd, false);
+      tms.bind_dispatcher (12, owner);
+      tms.connection_closed ();
+      result += expect ("close leaves no request", !tms.has_request ());
+      tms.reply_timed_out (12);
+      result += expect ("callbacks after close ignored",
+                        dispatch (tms, 12) == 0 &&
+                        rd->closes_ == 1 && rd->callbacks () == 1);
+
+      // The strategy doesn't keep a reference after the close, so
+      // dropping ours destroys the dispatcher.
+      int const destroyed = destroyed_dispatchers;
+      owner.reset ();
+      result += expect ("close drops the strategy reference",
+                        destroyed_dispatchers == destroyed + 1);
     }
 
     return result;

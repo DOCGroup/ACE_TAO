@@ -188,8 +188,9 @@ namespace TAO
                                            this->orb_core_),
                       CORBA::NO_MEMORY ());
 
-    TAO_Asynch_Reply_Dispatcher_Base::intrusive_add_ref (new_rd);
-
+    // rd_ owns the initial reference. Each remote attempt hands its
+    // own reference to the invocation in invoke_twoway(), so a failure
+    // before that, f.i. an unreachable endpoint, can't leak one.
     this->rd_.reset (new_rd);
 
     Invocation_Adapter::invoke (ex, ex_count);
@@ -250,6 +251,10 @@ namespace TAO
       {
         deadline = ACE_High_Res_Timer::gettimeofday_hr () + *max_wait_time;
       }
+
+    // The invocation takes ownership of this reference, it releases it
+    // on failure or hands it over to the dispatch of the reply.
+    TAO_Asynch_Reply_Dispatcher_Base::intrusive_add_ref (this->rd_.get ());
 
     TAO::DII_Deferred_Invocation synch (
         this->target_,

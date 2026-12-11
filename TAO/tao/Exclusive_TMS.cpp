@@ -210,10 +210,16 @@ TAO_Exclusive_TMS::idle_after_reply ()
 void
 TAO_Exclusive_TMS::connection_closed ()
 {
+  // Take the dispatcher, it can't receive a reply or timeout anymore.
+  // Leaving it bound would keep the dispatcher, its transport and this
+  // strategy alive.
   ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> rd;
   {
     ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
     rd = this->rd_.get ();
+    this->request_id_ = 0;
+    this->rd_.release ();
+    this->idle_state_.unbind ();
   }
 
   if (rd)

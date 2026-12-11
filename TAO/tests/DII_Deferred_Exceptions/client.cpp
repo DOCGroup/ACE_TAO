@@ -161,6 +161,58 @@ test_timeout (CORBA::ORB_ptr orb, CORBA::Object_ptr obj)
   return 1;
 }
 
+/// Deferred requests to an unreachable endpoint fail while sending,
+/// the reply dispatcher created for them must not keep the request
+/// alive.
+int
+test_unreachable (CORBA::ORB_ptr orb)
+{
+  ACE_DEBUG ((LM_INFO,
+              "(%P|%t) - #### Deferred twoway DII to an unreachable endpoint\n"));
+
+  CORBA::Object_var obj =
+    orb->string_to_object ("corbaloc:iiop:127.0.0.1:1/Unreachable");
+
+  int errors {};
+  for (int i = 0; i < 10; ++i)
+    {
+      CORBA::Request_var req = obj->_request ("delay");
+      req->add_in_arg () <<= static_cast<CORBA::ULong> (0);
+
+      try
+        {
+          req->send_deferred ();
+          req->get_response ();
+          ACE_ERROR ((LM_ERROR,
+                      "(%P|%t) - Request to unreachable endpoint succeeded\n"));
+          ++errors;
+        }
+      catch (CORBA::SystemException const &)
+        {
+        }
+
+      // Only req itself may still refer to the request.
+      CORBA::ULong const refcount = req->_incr_refcount ();
+      req->_decr_refcount ();
+      if (refcount != 2)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      "(%P|%t) - Failed request is still referenced %u times\n",
+                      refcount - 2));
+          ++errors;
+        }
+    }
+
+  if (errors == 0)
+    {
+      ACE_DEBUG ((LM_INFO,
+                  "(%P|%t) - Failed requests released as expected\n"));
+      return 0;
+    }
+
+  return 1;
+}
+
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
@@ -177,6 +229,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       test_result += test_listed_user_exception (obj.in ());
       test_result += test_unlisted_user_exception (obj.in ());
       test_result += test_timeout (orb.in (), obj.in ());
+      test_result += test_unreachable (orb.in ());
 
       ACE_DEBUG ((LM_INFO, "(%P|%t) - #### Oneway DII to shutdown the server\n"));
 
