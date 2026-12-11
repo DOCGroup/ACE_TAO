@@ -45,11 +45,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-namespace TAO
-{
-  class DII_Deferred_Invocation_Adapter;
-}
-
 namespace CORBA
 {
   class NVList;
@@ -154,13 +149,23 @@ namespace CORBA
 
     /// Callback method for deferred synchronous requests. A
     /// LOCATION_FORWARD reply isn't followed, it completes the request
-    /// with CORBA::TRANSIENT.
-    void handle_response (TAO_InputCDR &incoming, GIOP::ReplyStatusType reply_status);
+    /// with CORBA::TRANSIENT. The reply is ignored when @a attempt,
+    /// returned by start_deferred_attempt(), isn't the current attempt
+    /// anymore.
+    void handle_response (TAO_InputCDR &incoming,
+                          GIOP::ReplyStatusType reply_status,
+                          CORBA::ULong attempt);
 
     /// Complete a deferred synchronous request with a locally detected
     /// failure. Doesn't throw, when @a ex can't be copied get_response()
-    /// raises CORBA::NO_MEMORY.
-    void handle_exception (CORBA::Exception const &ex);
+    /// raises CORBA::NO_MEMORY. Ignored when @a attempt isn't the
+    /// current attempt anymore.
+    void handle_exception (CORBA::Exception const &ex, CORBA::ULong attempt);
+
+    /// Start a new attempt to send a deferred request and forget the
+    /// outcome of the previous one. Returns the attempt to pass to
+    /// handle_response() and handle_exception().
+    CORBA::ULong start_deferred_attempt ();
 
 #if defined (TAO_HAS_AMI)
     /// The 'asynchronous' send method. The object is a DSI based callback
@@ -208,7 +213,6 @@ namespace CORBA
 
   private:
     friend class ::TAO_Dynamic_Adapter_Impl;
-    friend class TAO::DII_Deferred_Invocation_Adapter;
 
     // The following are not allowed except when called from the
     // friend class.
@@ -227,20 +231,16 @@ namespace CORBA
     ~Request ();
 
     /// Store the exception reported for a deferred request and mark
-    /// the response as received.
-    void deferred_exception (std::unique_ptr<CORBA::Exception> exception);
+    /// the response as received. lock_ has to be held.
+    void deferred_exception_i (std::unique_ptr<CORBA::Exception> exception);
 
     /// Store a copy of @a exception as the result of a deferred
-    /// request.
-    void deferred_exception (CORBA::Exception const &exception);
+    /// request. lock_ has to be held.
+    void deferred_exception_i (CORBA::Exception const &exception);
 
     /// Decode a GIOP::USER_EXCEPTION reply body into the matching
-    /// exception for a deferred request.
+    /// exception for a deferred request. lock_ has to be held.
     void deferred_user_exception (TAO_InputCDR &incoming);
-
-    /// Forget the outcome of a deferred request, f.i. when a failed
-    /// attempt is retried.
-    void reset_deferred_response ();
 
   private:
     /// Target object.
@@ -276,7 +276,9 @@ namespace CORBA
     /// Reference counting.
     std::atomic<uint32_t> refcount_ { 1 };
 
-    /// Protect the response_received_.
+    /// Protect the outcome of a deferred request: response_received_,
+    /// deferred_exception_, deferred_no_memory_, deferred_attempt_ and
+    /// the decoding of a deferred reply into result_ and args_.
     TAO_SYNCH_MUTEX lock_;
 
     /// If not zero then the NVList is not evaluated by default.
@@ -291,6 +293,10 @@ namespace CORBA
     /// Set when the deferred request failed but its exception couldn't
     /// be allocated.
     bool deferred_no_memory_ {};
+
+    /// Current attempt of the deferred request, replies of earlier
+    /// attempts are ignored.
+    CORBA::ULong deferred_attempt_ {};
 
     /// Can be reset by a gateway when passing along a request.
     int byte_order_ {TAO_ENCAP_BYTE_ORDER};

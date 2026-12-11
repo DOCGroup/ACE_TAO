@@ -9,11 +9,12 @@
 
 const ACE_TCHAR *first_ior = ACE_TEXT ("file://first.ior");
 const ACE_TCHAR *second_ior = ACE_TEXT ("file://second.ior");
+bool shutdown_server = true;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("f:s:"));
+  ACE_Get_Opt get_opts (argc, argv, ACE_TEXT ("f:s:n"));
   int c;
 
   while ((c = get_opts ()) != -1)
@@ -27,10 +28,14 @@ parse_args (int argc, ACE_TCHAR *argv[])
         second_ior = get_opts.opt_arg ();
         break;
 
+      case 'n':
+        shutdown_server = false;
+        break;
+
       case '?':
       default:
         ACE_ERROR ((LM_ERROR,
-                    "usage:  %s -f <first ior> -s <second ior>\n",
+                    "usage:  %s -f <first ior> -s <second ior> [-n]\n",
                     argv [0]));
         return -1;
       }
@@ -57,6 +62,49 @@ request_released (CORBA::ORB_ptr orb, CORBA::Request_ptr req)
     }
 
   return false;
+}
+
+/// A completion of an earlier attempt, f.i. an old reply still being
+/// dispatched while the request is retried, mustn't change the outcome
+/// of the current attempt.
+int
+test_outdated_attempt (CORBA::Object_ptr obj)
+{
+  CORBA::Request_var req = obj->_request ("name");
+
+  CORBA::ULong const old_attempt = req->start_deferred_attempt ();
+  CORBA::ULong const new_attempt = req->start_deferred_attempt ();
+
+  req->handle_exception (CORBA::COMM_FAILURE (0, CORBA::COMPLETED_MAYBE),
+                         old_attempt);
+  if (req->response_received ())
+    {
+      ACE_ERROR ((LM_ERROR,
+                  "(%P|%t) - ERROR: outdated attempt completed the request\n"));
+      return 1;
+    }
+
+  req->handle_exception (CORBA::TIMEOUT (0, CORBA::COMPLETED_MAYBE),
+                         new_attempt);
+  try
+    {
+      req->get_response ();
+    }
+  catch (CORBA::TIMEOUT const &)
+    {
+      ACE_DEBUG ((LM_INFO,
+                  "(%P|%t) - Outdated attempt ignored as expected\n"));
+      return 0;
+    }
+  catch (CORBA::Exception const &ex)
+    {
+      ex._tao_print_exception ("Unexpected exception:");
+    }
+
+  ACE_ERROR ((LM_ERROR,
+              "(%P|%t) - ERROR: expected the TIMEOUT of the current "
+              "attempt\n"));
+  return 1;
 }
 
 int
@@ -134,8 +182,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       "(%P|%t) - Abandoned attempt released the request\n"));
         }
 
-      Test::Target_var target = Test::Target::_narrow (first.in ());
-      target->shutdown ();
+      test_result += test_outdated_attempt (first.in ());
+
+      if (shutdown_server)
+        {
+          Test::Target_var target = Test::Target::_narrow (first.in ());
+          target->shutdown ();
+        }
 
       orb->destroy ();
     }

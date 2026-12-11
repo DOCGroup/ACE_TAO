@@ -150,6 +150,9 @@ CORBA::Request::invoke ()
                ace_mon,
                this->lock_);
 
+    // Outdated replies of an earlier deferred request mustn't change
+    // the outcome anymore.
+    ++this->deferred_attempt_;
     this->response_received_ = true;
     this->deferred_exception_.reset ();
     this->deferred_no_memory_ = false;
@@ -192,7 +195,7 @@ CORBA::Request::send_oneway ()
 void
 CORBA::Request::send_deferred ()
 {
-  this->reset_deferred_response ();
+  (void) this->start_deferred_attempt ();
 
   CORBA::Boolean const argument_flag = this->args_->count () ? true : false;
 
@@ -369,8 +372,20 @@ CORBA::Request::poll_response ()
 
 void
 CORBA::Request::handle_response (TAO_InputCDR &incoming,
-                                 GIOP::ReplyStatusType reply_status)
+                                 GIOP::ReplyStatusType reply_status,
+                                 CORBA::ULong attempt)
 {
+  // Decode and store the outcome under the lock, so a reply of an
+  // abandoned attempt can't overwrite the outcome of a retry.
+  ACE_GUARD (TAO_SYNCH_MUTEX,
+             ace_mon,
+             this->lock_);
+
+  if (attempt != this->deferred_attempt_)
+    {
+      return;
+    }
+
   // If this request was created by a gateway, then result_
   // and/or args_ are shared by a CORBA::ServerRequest, whose
   // reply must be in the same byte order as the reply we are
@@ -394,14 +409,7 @@ CORBA::Request::handle_response (TAO_InputCDR &incoming,
                                           CORBA::ARG_OUT | CORBA::ARG_INOUT,
                                           this->lazy_evaluation_);
 
-          {
-            ACE_GUARD (TAO_SYNCH_MUTEX,
-                       ace_mon,
-                       this->lock_);
-
-            this->response_received_ = true;
-          }
-
+          this->response_received_ = true;
           break;
         case GIOP::SYSTEM_EXCEPTION:
           {
@@ -423,7 +431,7 @@ CORBA::Request::handle_response (TAO_InputCDR &incoming,
             std::unique_ptr<CORBA::Exception> exception (system_exception);
             system_exception->_tao_decode (incoming);
 
-            this->deferred_exception (std::move (exception));
+            this->deferred_exception_i (std::move (exception));
           }
           break;
         case GIOP::USER_EXCEPTION:
@@ -434,7 +442,7 @@ CORBA::Request::handle_response (TAO_InputCDR &incoming,
           // Deferred requests can't be transparently reissued at the
           // forwarded location, report that the request wasn't
           // executed.
-          this->deferred_exception (
+          this->deferred_exception_i (
             CORBA::TRANSIENT (
               CORBA::SystemException::_tao_minor_code (
                 TAO_INVOCATION_LOCATION_FORWARD_MINOR_CODE,
@@ -446,7 +454,7 @@ CORBA::Request::handle_response (TAO_InputCDR &incoming,
                          ACE_TEXT ("TAO (%P|%t) - Request::handle_response, ")
                          ACE_TEXT ("unhandled reply status %d\n"),
                          reply_status));
-          this->deferred_exception (
+          this->deferred_exception_i (
             CORBA::INTERNAL (TAO::VMCID, CORBA::COMPLETED_MAYBE));
           break;
       }
@@ -458,7 +466,7 @@ CORBA::Request::handle_response (TAO_InputCDR &incoming,
                      ACE_TEXT ("failed to handle reply status %d: %C\n"),
                      reply_status,
                      ex._name ()));
-      this->deferred_exception (ex);
+      this->deferred_exception_i (ex);
     }
   catch (...)
     {
@@ -466,26 +474,38 @@ CORBA::Request::handle_response (TAO_InputCDR &incoming,
                      ACE_TEXT ("TAO (%P|%t) - Request::handle_response, ")
                      ACE_TEXT ("failed to handle reply status %d\n"),
                      reply_status));
-      this->deferred_exception (CORBA::UNKNOWN (0, CORBA::COMPLETED_MAYBE));
+      this->deferred_exception_i (CORBA::UNKNOWN (0, CORBA::COMPLETED_MAYBE));
     }
 }
 
+CORBA::ULong
+CORBA::Request::start_deferred_attempt ()
+{
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
+                    ace_mon,
+                    this->lock_,
+                    0);
+
+  ++this->deferred_attempt_;
+  this->response_received_ = false;
+  this->deferred_exception_.reset ();
+  this->deferred_no_memory_ = false;
+
+  return this->deferred_attempt_;
+}
+
 void
-CORBA::Request::reset_deferred_response ()
+CORBA::Request::handle_exception (CORBA::Exception const &ex,
+                                  CORBA::ULong attempt)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX,
              ace_mon,
              this->lock_);
 
-  this->response_received_ = false;
-  this->deferred_exception_.reset ();
-  this->deferred_no_memory_ = false;
-}
-
-void
-CORBA::Request::handle_exception (CORBA::Exception const &ex)
-{
-  this->deferred_exception (ex);
+  if (attempt == this->deferred_attempt_)
+    {
+      this->deferred_exception_i (ex);
+    }
 }
 
 void
@@ -532,7 +552,7 @@ CORBA::Request::deferred_user_exception (TAO_InputCDR &incoming)
                         CORBA::UnknownUserException (any),
                         CORBA::NO_MEMORY ());
 
-      this->deferred_exception (
+      this->deferred_exception_i (
         std::unique_ptr<CORBA::Exception> (user_exception));
       return;
     }
@@ -542,16 +562,12 @@ CORBA::Request::deferred_user_exception (TAO_InputCDR &incoming)
   // are being used in a TAO gateway.
   this->raw_user_exception (incoming);
 
-  this->deferred_exception (CORBA::UNKNOWN (TAO::VMCID, CORBA::COMPLETED_YES));
+  this->deferred_exception_i (CORBA::UNKNOWN (TAO::VMCID, CORBA::COMPLETED_YES));
 }
 
 void
-CORBA::Request::deferred_exception (std::unique_ptr<CORBA::Exception> exception)
+CORBA::Request::deferred_exception_i (std::unique_ptr<CORBA::Exception> exception)
 {
-  ACE_GUARD (TAO_SYNCH_MUTEX,
-             ace_mon,
-             this->lock_);
-
   // A missing exception means it couldn't be allocated, remember that
   // without allocating so get_response() still reports a failure.
   this->deferred_no_memory_ = !exception;
@@ -560,7 +576,7 @@ CORBA::Request::deferred_exception (std::unique_ptr<CORBA::Exception> exception)
 }
 
 void
-CORBA::Request::deferred_exception (CORBA::Exception const &exception)
+CORBA::Request::deferred_exception_i (CORBA::Exception const &exception)
 {
   std::unique_ptr<CORBA::Exception> duplicate;
   try
@@ -580,7 +596,7 @@ CORBA::Request::deferred_exception (CORBA::Exception const &exception)
                          0, CORBA::COMPLETED_MAYBE));
     }
 
-  this->deferred_exception (std::move (duplicate));
+  this->deferred_exception_i (std::move (duplicate));
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

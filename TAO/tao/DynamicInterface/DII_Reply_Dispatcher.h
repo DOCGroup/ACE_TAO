@@ -42,7 +42,10 @@ class TAO_DynamicInterface_Export TAO_DII_Deferred_Reply_Dispatcher
   : public TAO_Asynch_Reply_Dispatcher_Base
 {
 public:
+  /// @a attempt is the attempt of @a req this dispatcher reports to,
+  /// see CORBA::Request::start_deferred_attempt().
   TAO_DII_Deferred_Reply_Dispatcher (CORBA::Request_ptr req,
+                                     CORBA::ULong attempt,
                                      TAO_ORB_Core *orb_core);
 
   /// The Reply_Dispatcher methods
@@ -91,6 +94,9 @@ private:
 
   /// Where the reply needs to go.
   CORBA::Request_var req_;
+
+  /// Attempt of req_ this dispatcher reports to.
+  CORBA::ULong const attempt_;
 
   /// Protect timeout_handler_ and completed_.
   TAO_SYNCH_MUTEX timer_lock_;

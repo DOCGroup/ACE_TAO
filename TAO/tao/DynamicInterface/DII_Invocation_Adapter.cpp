@@ -237,16 +237,12 @@ namespace TAO
         deadline = ACE_High_Res_Timer::gettimeofday_hr () + *max_wait_time;
       }
 
-    // A previous attempt failed and is retried. Its dispatcher can
-    // still be bound, f.i. when an interceptor forwarded the request
-    // after sending it, or already completed the request, f.i. when
-    // the failed send closed the connection. Make sure it doesn't
-    // complete the retried request.
-    if (this->rd_.get () != nullptr)
-      {
-        this->rd_->abandon ();
-        this->request_->reset_deferred_response ();
-      }
+    // Each attempt gets its own reply dispatcher. Starting a new
+    // attempt makes the request ignore the outcome of a previous one,
+    // f.i. a failed send that closed the connection and so completed
+    // the request, or a reply still in progress for an attempt that an
+    // interceptor forwarded after it was sent.
+    CORBA::ULong const attempt = this->request_->start_deferred_attempt ();
 
     // New reply dispatcher on the heap, because we will go out of
     // scope and hand over the reply dispatcher to the ORB. rd_ owns
@@ -254,6 +250,7 @@ namespace TAO
     TAO_DII_Deferred_Reply_Dispatcher *new_rd = nullptr;
     ACE_NEW_THROW_EX (new_rd,
         TAO_DII_Deferred_Reply_Dispatcher (this->request_,
+                                           attempt,
                                            this->orb_core_),
                       CORBA::NO_MEMORY ());
     this->rd_.reset (new_rd);
@@ -280,6 +277,8 @@ namespace TAO
       }
     else if (status == TAO_INVOKE_RESTART)
       {
+        this->retire_attempt (transport, op.request_id ());
+
         CORBA::Boolean const is_permanent_forward =
           (synch.reply_status () == GIOP::LOCATION_FORWARD_PERM);
 
@@ -291,6 +290,28 @@ namespace TAO
       }
 
     return status;
+  }
+
+  void
+  DII_Deferred_Invocation_Adapter::retire_attempt (TAO_Transport *transport,
+                                                   CORBA::ULong request_id)
+  {
+    // The dispatcher of the restarted attempt mustn't complete the
+    // request anymore.
+    this->rd_->abandon ();
+
+    // When the request was sent before the restart, f.i. because an
+    // interceptor forwarded it from receive_other(), the dispatcher is
+    // still bound. Unbind it before the transport can be reused, an
+    // exclusive transport would otherwise replace the binding and the
+    // reference handed over with it would never be released. When
+    // unbinding fails a callback already took the binding and releases
+    // its reference itself.
+    if (transport->tms ()->unbind_dispatcher (request_id) == 0)
+      {
+        TAO_Asynch_Reply_Dispatcher_Base::intrusive_remove_ref (
+          this->rd_.get ());
+      }
   }
 
   void

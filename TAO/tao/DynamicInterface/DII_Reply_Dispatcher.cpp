@@ -14,9 +14,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 // Constructor.
 TAO_DII_Deferred_Reply_Dispatcher::TAO_DII_Deferred_Reply_Dispatcher (
     CORBA::Request_ptr req,
+    CORBA::ULong attempt,
     TAO_ORB_Core *orb_core)
   : TAO_Asynch_Reply_Dispatcher_Base (orb_core)
   , req_ (CORBA::Request::_duplicate (req))
+  , attempt_ (attempt)
 {
 }
 
@@ -92,7 +94,7 @@ TAO_DII_Deferred_Reply_Dispatcher::complete_locally (
 
   this->cancel_timer (true);
 
-  this->req_->handle_exception (ex);
+  this->req_->handle_exception (ex, this->attempt_);
 
   // This was dynamically allocated. Now the job is done.
   this->intrusive_remove_ref (this);
@@ -119,7 +121,8 @@ TAO_DII_Deferred_Reply_Dispatcher::dispatch_reply (
   if (params.input_cdr_ == nullptr)
     {
       this->req_->handle_exception (
-        CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE));
+        CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE),
+        this->attempt_);
 
       this->intrusive_remove_ref (this);
       return -1;
@@ -142,7 +145,8 @@ TAO_DII_Deferred_Reply_Dispatcher::dispatch_reply (
         }
 
       this->req_->handle_exception (
-        CORBA::NO_MEMORY (0, CORBA::COMPLETED_MAYBE));
+        CORBA::NO_MEMORY (0, CORBA::COMPLETED_MAYBE),
+        this->attempt_);
 
       this->intrusive_remove_ref (this);
       return -1;
@@ -174,7 +178,9 @@ TAO_DII_Deferred_Reply_Dispatcher::dispatch_reply (
   try
     {
       // Call the Request back and send the reply data.
-      this->req_->handle_response (this->reply_cdr_, this->reply_status_);
+      this->req_->handle_response (this->reply_cdr_,
+                                   this->reply_status_,
+                                   this->attempt_);
     }
   catch (const ::CORBA::Exception& ex)
     {
@@ -227,7 +233,8 @@ TAO_DII_Deferred_Reply_Dispatcher::reply_timed_out ()
       CORBA::SystemException::_tao_minor_code (
         TAO_TIMEOUT_RECV_MINOR_CODE,
         ETIME),
-      CORBA::COMPLETED_MAYBE));
+      CORBA::COMPLETED_MAYBE),
+    this->attempt_);
 
   this->intrusive_remove_ref (this);
 }

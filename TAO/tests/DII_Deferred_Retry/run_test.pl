@@ -29,7 +29,12 @@ $client->DeleteFile ($first);
 $client->DeleteFile ($second);
 
 $SV = $server->CreateProcess ("server", "-ORBdebuglevel $debug_level -ORBVerboseLogging 1 -f $server_first -s $server_second");
-$CL = $client->CreateProcess ("client", "-ORBdebuglevel $debug_level -ORBVerboseLogging 1 -f file://$client_first -s file://$client_second");
+my $client_conf = $client->LocalFile ("exclusive.conf");
+
+# First run with the default muxed transport and keep the server
+# running, then with the exclusive transport mux strategy.
+$CL = $client->CreateProcess ("client", "-ORBdebuglevel $debug_level -ORBVerboseLogging 1 -f file://$client_first -s file://$client_second -n");
+$CLX = $client->CreateProcess ("client", "-ORBdebuglevel $debug_level -ORBVerboseLogging 1 -ORBSvcConf $client_conf -f file://$client_first -s file://$client_second");
 $server_status = $SV->Spawn ();
 
 if ($server_status != 0) {
@@ -62,6 +67,19 @@ $client_status = $CL->SpawnWaitKill ($client->ProcessStartWaitInterval());
 
 if ($client_status != 0) {
     print STDERR "ERROR: client returned $client_status\n";
+    $status = 1;
+}
+
+if ($client->PutFile ("exclusive.conf") == -1) {
+    print STDERR "ERROR: cannot set file <$client_conf>\n";
+    $SV->Kill (); $SV->TimedWait (1);
+    exit 1;
+}
+
+$client_status = $CLX->SpawnWaitKill ($client->ProcessStartWaitInterval());
+
+if ($client_status != 0) {
+    print STDERR "ERROR: exclusive client returned $client_status\n";
     $status = 1;
 }
 

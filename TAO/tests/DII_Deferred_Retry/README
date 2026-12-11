@@ -12,7 +12,9 @@
   dispatcher of the first attempt is still bound. get_response() has
   to return the name of the forwarded object, and the dispatcher of
   the abandoned attempt has to release the request once its reply
-  arrives.
+  arrives. A completion passing an outdated attempt has to leave the
+  request untouched. The client runs with the default muxed transport and with
+  the exclusive transport mux strategy.
 
   To run the test use the run_test.pl script:
 
