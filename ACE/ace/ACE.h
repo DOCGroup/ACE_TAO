@@ -688,13 +688,13 @@ namespace ACE
                                 ACE_Handle_Set *readfds,
                                 ACE_Handle_Set *writefds = nullptr,
                                 ACE_Handle_Set *exceptfds = nullptr,
-                                const ACE_Time_Value *timeout = nullptr);
+                                ACE_Time_Value const *timeout = nullptr);
 
   /// Wrapper facade for the most common use of @c select that uses
   /// @c ACE_Handle_Sets.
   extern ACE_Export int select (int width,
                                 ACE_Handle_Set &readfds,
-                                const ACE_Time_Value *timeout = nullptr);
+                                ACE_Time_Value const *timeout = nullptr);
 
   /// Timed wait for handle to get read ready.
   /// @retval -1 for error

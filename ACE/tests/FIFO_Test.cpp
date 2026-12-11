@@ -99,7 +99,7 @@ server (void *arg)
   ACE_Handle_Set h;
   ACE_Time_Value delay (10);
   h.set_bit (fifo->get_handle ());
-  if (ACE::select (h.max_set () + 1, h, &delay) == -1)
+  if (ACE::select (h.select_width (), h, &delay) == -1)
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%P|%t) server %p\n"),
                        ACE_TEXT ("select")),
                       0);
