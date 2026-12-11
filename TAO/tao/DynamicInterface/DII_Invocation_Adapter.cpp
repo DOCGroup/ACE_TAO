@@ -301,6 +301,10 @@ namespace TAO
         // When unbinding fails the reply is already being dispatched.
         if (transport->tms ()->unbind_dispatcher (request_id) == 0)
           {
+            // The send already finished, no reply will make the
+            // transport idle anymore.
+            transport->tms ()->idle_after_reply ();
+
             this->rd_->complete_locally (
               CORBA::NO_RESOURCES (0, CORBA::COMPLETED_MAYBE));
           }

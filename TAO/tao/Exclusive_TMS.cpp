@@ -49,6 +49,11 @@ int
 TAO_Exclusive_TMS::bind_dispatcher (CORBA::ULong request_id,
                                     ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> rd)
 {
+  {
+    ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->idle_lock_, -1);
+    this->idle_state_.bind ();
+  }
+
   this->request_id_ = request_id;
   this->rd_ = rd.get ();
 
@@ -68,6 +73,11 @@ TAO_Exclusive_TMS::unbind_dispatcher (CORBA::ULong request_id)
     return -1;
 
   this->rd_.release ();
+
+  {
+    ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->idle_lock_, -1);
+    this->idle_state_.unbind ();
+  }
 
   return 0;
 }
@@ -122,42 +132,58 @@ TAO_Exclusive_TMS::reply_timed_out (CORBA::ULong request_id)
   return 0;
 }
 
+void
+TAO_Exclusive_TMS::make_idle ()
+{
+  if (this->transport_ != nullptr)
+    {
+      // let WS know we're finished
+      this->transport_->wait_strategy ()->finished_request ();
+
+      (void) this->transport_->make_idle ();
+    }
+}
+
 bool
 TAO_Exclusive_TMS::idle_after_send ()
 {
-  // if there is no reply dispatcher (possible in case of AMI requests)
-  // release the transport now
-  if (this->rd_ != nullptr)
-    {
-      return false;
-    }
-  else
-    {
-      if (this->transport_ != nullptr)
-        {
-          // let WS know we're finished
-          this->transport_->wait_strategy ()->finished_request ();
+  // Without a bound reply dispatcher (possible in case of oneway
+  // requests) or when the reply has already been handled, release the
+  // transport now. Otherwise idle_after_reply() releases it.
+  bool idle = false;
+  {
+    ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->idle_lock_, false);
+    idle = this->idle_state_.send_done ();
+  }
 
-          (void) this->transport_->make_idle ();
-        }
-      return true;
+  if (idle)
+    {
+      this->make_idle ();
     }
+
+  return idle;
 }
 
 bool
 TAO_Exclusive_TMS::idle_after_reply ()
 {
+  // With asynchronous replies the reply can be handled before the
+  // sender called idle_after_send(), the sender then releases the
+  // transport.
+  bool idle = false;
+  {
+    ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->idle_lock_, true);
+    idle = this->idle_state_.reply_done ();
+  }
+
+  if (idle)
+    {
+      this->make_idle ();
+    }
+
   // Irrespective of whether we are successful or not we need to
   // return true. If *this* class is not successful in idling the
   // transport no one can.
-  if (this->transport_ != nullptr)
-  {
-    // let WS know we're finished
-    this->transport_->wait_strategy ()->finished_request ();
-
-    (void) this->transport_->make_idle ();
-  }
-
   return true;
 }
 
