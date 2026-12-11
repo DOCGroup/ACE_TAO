@@ -1,4 +1,3 @@
-// -*- C++ -*-
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /************************************************************************/
@@ -8,9 +7,9 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 ACE_INLINE
 ACE_EH_Dispatch_Info::ACE_EH_Dispatch_Info () :
   handle_ (ACE_INVALID_HANDLE),
-  event_handler_ (0),
+  event_handler_ (nullptr),
   mask_ (ACE_Event_Handler::NULL_MASK),
-  callback_ (0),
+  callback_ (nullptr),
   resume_flag_ (ACE_Event_Handler::ACE_REACTOR_RESUMES_HANDLER),
   reference_counting_required_ (false),
   dispatch_ (false)
@@ -37,7 +36,9 @@ ACE_EH_Dispatch_Info::set (ACE_HANDLE handle,
          ACE_Event_Handler::Reference_Counting_Policy::ENABLED);
     }
   else
-    this->dispatch_ = false;
+    {
+      this->dispatch_ = false;
+    }
 }
 
 ACE_INLINE bool
@@ -85,7 +86,6 @@ ACE_TP_Token_Guard::is_owner ()
   return this->owner_;
 }
 
-
 /************************************************************************/
 // Methods for ACE_TP_Reactor
 /************************************************************************/
@@ -98,9 +98,9 @@ ACE_TP_Reactor::no_op_sleep_hook (void *)
 ACE_INLINE void
 ACE_TP_Reactor::clear_handle_read_set (ACE_HANDLE handle)
 {
-  this->ready_set_.wr_mask_.clr_bit (handle);
-  this->ready_set_.ex_mask_.clr_bit (handle);
-  this->ready_set_.rd_mask_.clr_bit (handle);
+  (void) this->ready_set_.wr_mask_.clr_bit_checked (handle);
+  (void) this->ready_set_.ex_mask_.clr_bit_checked (handle);
+  (void) this->ready_set_.rd_mask_.clr_bit_checked (handle);
 }
 
 ACE_INLINE void

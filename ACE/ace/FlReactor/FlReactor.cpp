@@ -1,8 +1,35 @@
 #include "ace/FlReactor/FlReactor.h"
 
 #include /**/ <FL/Fl.H>
+#include <cstdint>
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
+
+namespace
+{
+  // FLTK identifies file descriptors by int, while ACE_HANDLE is a
+  // pointer on Windows.
+  int
+  to_fl_fd (ACE_HANDLE handle)
+  {
+#if defined (ACE_WIN32)
+    return ACE_Utils::truncate_cast<int> (reinterpret_cast<intptr_t> (handle));
+#else
+    return handle;
+#endif /* ACE_WIN32 */
+  }
+
+  ACE_HANDLE
+  from_fl_fd (int fd)
+  {
+#if defined (ACE_WIN32)
+    return reinterpret_cast<ACE_HANDLE> (static_cast<intptr_t> (fd));
+#else
+    return fd;
+#endif /* ACE_WIN32 */
+  }
+}
 
 ACE_ALLOC_HOOK_DEFINE (ACE_FlReactor)
 
@@ -25,13 +52,11 @@ ACE_FlReactor::ACE_FlReactor (size_t size,
 
 #if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
   this->notify_handler_->close ();
-  this->notify_handler_->open (this, 0);
+  this->notify_handler_->open (this, nullptr, false);
 #endif /* ACE_MT_SAFE */
 }
 
-ACE_FlReactor::~ACE_FlReactor ()
-{
-}
+ACE_FlReactor::~ACE_FlReactor () = default;
 
 // This is just the <wait_for_multiple_events> from ace/Reactor.cpp
 // but we use the Fl functions to wait for an event, not <select>
@@ -41,13 +66,13 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
                                          ACE_Time_Value *max_wait_time)
 {
   ACE_TRACE ("ACE_FlReactor::wait_for_multiple_events");
-  int nfound;
+  int nfound {};
+  int width {};
 
   do
     {
       max_wait_time = this->timer_queue_->calculate_timeout (max_wait_time);
 
-      int width = this->wait_set_.select_width ();
       handle_set.rd_mask_ = this->wait_set_.rd_mask_;
       handle_set.wr_mask_ = this->wait_set_.wr_mask_;
       handle_set.ex_mask_ = this->wait_set_.ex_mask_;
@@ -55,98 +80,114 @@ ACE_FlReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
       // Check to make sure our handle's are all usable.
       ACE_Select_Reactor_Handle_Set temp_set = handle_set;
 
-      if (ACE_OS::select (width,
+      ACE_Time_Value const zero (ACE_Time_Value::zero);
+      if (ACE_OS::select (temp_set.select_width (),
                           temp_set.rd_mask_,
                           temp_set.wr_mask_,
                           temp_set.ex_mask_,
-                          &ACE_Time_Value::zero) == -1)
-        return -1; // Bad file arguments...
+                          std::addressof (zero)) == -1)
+        {
+          return -1; // Bad file arguments...
+        }
 
       // Instead of waiting using <select>, just use the Fl mechanism
       // to wait for one or more events...
 
       // Wait for something to happen.
-      double t = 0;
-      if (max_wait_time != 0)
-        t = max_wait_time->sec () + max_wait_time->usec () / 1000000.0F;
+      double t {};
+      if (max_wait_time != nullptr)
+        {
+          t = max_wait_time->sec () + max_wait_time->usec () / 1000000.0F;
+        }
 
-      while (t > 0) {
-        t = Fl::wait (t);
-      }
-
-      // Reset the width, in case it changed during the upcalls.
-      width = this->wait_set_.select_width ();
+      while (t > 0)
+        {
+          t = Fl::wait (t);
+        }
 
       // Now actually read the result needed by the <Select_Reactor>
       // using <select>.
+      width = handle_set.select_width ();
       nfound = ACE_OS::select (width,
                                handle_set.rd_mask_,
                                handle_set.wr_mask_,
                                handle_set.ex_mask_,
-                               &ACE_Time_Value::zero);
+                               std::addressof (zero));
     } while (nfound == -1 && this->handle_error () > 0);
 
   if (nfound > 0)
     {
 #if !defined (ACE_WIN32)
-      handle_set.rd_mask_.sync (this->wait_set_.select_width ());
-      handle_set.wr_mask_.sync (this->wait_set_.select_width ());
-      handle_set.ex_mask_.sync (this->wait_set_.select_width ());
+      handle_set.rd_mask_.sync (width);
+      handle_set.wr_mask_.sync (width);
+      handle_set.ex_mask_.sync (width);
 #endif /* ACE_WIN32 */
     }
   return nfound; // Timed out or input available
 }
 
 void
-ACE_FlReactor::fl_io_proc (int fd, void* reactor)
+ACE_FlReactor::fl_io_proc (int const fd, void *const reactor)
 {
-  ACE_FlReactor *self = static_cast<ACE_FlReactor *> (reactor);
-  ACE_HANDLE const handle = reinterpret_cast<ACE_HANDLE> (fd);
+  ACE_FlReactor *const self = static_cast<ACE_FlReactor *> (reactor);
+  ACE_HANDLE const handle = from_fl_fd (fd);
+
+  ACE_Time_Value const zero (ACE_Time_Value::zero);
 
   ACE_Select_Reactor_Handle_Set wait_set;
 
   // Deal with one file event.
 
   // - read which kind of event
-  if (self->wait_set_.rd_mask_.is_set (handle))
-    wait_set.rd_mask_.set_bit (handle);
-  if (self->wait_set_.wr_mask_.is_set (handle))
-    wait_set.wr_mask_.set_bit (handle);
-  if (self->wait_set_.ex_mask_.is_set (handle))
-    wait_set.ex_mask_.set_bit (handle);
-
-  int result = ACE_OS::select (wait_set.select_width (),
-                               wait_set.rd_mask_,
-                               wait_set.wr_mask_,
-                               wait_set.ex_mask_, &ACE_Time_Value::zero);
+  if (self->wait_set_.rd_mask_.is_set_checked (handle) == 1)
+    {
+      (void) wait_set.rd_mask_.set_bit_checked (handle);
+    }
+  if (self->wait_set_.wr_mask_.is_set_checked (handle) == 1)
+    {
+      (void) wait_set.wr_mask_.set_bit_checked (handle);
+    }
+  if (self->wait_set_.ex_mask_.is_set_checked (handle) == 1)
+    {
+      (void) wait_set.ex_mask_.set_bit_checked (handle);
+    }
 
   ACE_Select_Reactor_Handle_Set dispatch_set;
 
   // - Use only that one file event (removes events for other files).
-  if (result > 0)
+  if (ACE_OS::select (wait_set.select_width (),
+                      wait_set.rd_mask_,
+                      wait_set.wr_mask_,
+                      wait_set.ex_mask_,
+                      std::addressof (zero)) > 0)
     {
-      if (wait_set.rd_mask_.is_set (handle))
-        dispatch_set.rd_mask_.set_bit (handle);
-      if (wait_set.wr_mask_.is_set (handle))
-        dispatch_set.wr_mask_.set_bit (handle);
-      if (wait_set.ex_mask_.is_set (handle))
-        dispatch_set.ex_mask_.set_bit (handle);
+      if (wait_set.rd_mask_.is_set_checked (handle) == 1)
+        {
+          (void) dispatch_set.rd_mask_.set_bit_checked (handle);
+        }
+      if (wait_set.wr_mask_.is_set_checked (handle) == 1)
+        {
+          (void) dispatch_set.wr_mask_.set_bit_checked (handle);
+        }
+      if (wait_set.ex_mask_.is_set_checked (handle) == 1)
+        {
+          (void) dispatch_set.ex_mask_.set_bit_checked (handle);
+        }
 
       self->dispatch (1, dispatch_set);
     }
 }
 
 void
-ACE_FlReactor::fl_timeout_proc (void* reactor)
+ACE_FlReactor::fl_timeout_proc (void *const reactor)
 {
-  ACE_FlReactor *self = static_cast<ACE_FlReactor *> (reactor);
+  ACE_FlReactor *const self = static_cast<ACE_FlReactor *> (reactor);
 
   // Deal with any timer events
   ACE_Select_Reactor_Handle_Set handle_set;
   self->dispatch (0, handle_set);
   self->reset_timeout ();
 }
-
 
 int
 ACE_FlReactor::register_handler_i (ACE_HANDLE handle,
@@ -155,21 +196,31 @@ ACE_FlReactor::register_handler_i (ACE_HANDLE handle,
 {
   ACE_TRACE ("ACE_FlReactor::register_handler_i");
 
-  int result = ACE_Select_Reactor::register_handler_i (handle,
-                                                       handler, mask);
-  if (result == -1)
-    return -1;
+  if (ACE_Select_Reactor::register_handler_i (handle,
+                                               handler,
+                                               mask) == -1)
+    {
+      return -1;
+    }
 
-  int condition = 0;
+  int condition {};
 
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK))
-    ACE_SET_BITS (condition, FL_READ);
+    {
+      ACE_SET_BITS (condition, FL_READ);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::WRITE_MASK))
-    ACE_SET_BITS (condition, FL_WRITE);
+    {
+      ACE_SET_BITS (condition, FL_WRITE);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::EXCEPT_MASK))
-    ACE_SET_BITS (condition, FL_EXCEPT);
+    {
+      ACE_SET_BITS (condition, FL_EXCEPT);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::ACCEPT_MASK))
-    ACE_SET_BITS (condition, FL_READ);
+    {
+      ACE_SET_BITS (condition, FL_READ);
+    }
   if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::CONNECT_MASK))
     {
       ACE_SET_BITS (condition, FL_WRITE); // connected, you may write
@@ -178,7 +229,8 @@ ACE_FlReactor::register_handler_i (ACE_HANDLE handle,
 
   if (condition != 0)
     {
-      Fl::add_fd ((int)handle, // reinterpret_cast<int> (handle),
+      Fl::add_fd (to_fl_fd (handle),
+                  condition,
                   ACE_FlReactor::fl_io_proc,
                   this);
     }
@@ -186,7 +238,7 @@ ACE_FlReactor::register_handler_i (ACE_HANDLE handle,
 }
 
 int
-ACE_FlReactor::register_handler_i (const ACE_Handle_Set &handles,
+ACE_FlReactor::register_handler_i (ACE_Handle_Set const &handles,
                                    ACE_Event_Handler *handler,
                                    ACE_Reactor_Mask mask)
 {
@@ -205,8 +257,8 @@ ACE_FlReactor::remove_handler_i (ACE_HANDLE handle,
   // ACE_Select_Reactor and then with X.  Now we are now doing things
   // in reverse order.
 
-  // First clean up the corresponding X11Input.
-  Fl::remove_fd ((int)handle); // reinterpret_cast<int> (handle);
+  // First clean up the corresponding FL input handler.
+  Fl::remove_fd (to_fl_fd (handle));
 
   // Now let the reactor do its work.
   return ACE_Select_Reactor::remove_handler_i (handle,
@@ -214,7 +266,7 @@ ACE_FlReactor::remove_handler_i (ACE_HANDLE handle,
 }
 
 int
-ACE_FlReactor::remove_handler_i (const ACE_Handle_Set &handles,
+ACE_FlReactor::remove_handler_i (ACE_Handle_Set const &handles,
                                  ACE_Reactor_Mask mask)
 {
   return ACE_Select_Reactor::remove_handler_i (handles,
@@ -227,14 +279,13 @@ ACE_FlReactor::remove_handler_i (const ACE_Handle_Set &handles,
 void
 ACE_FlReactor::reset_timeout ()
 {
-  ACE_Time_Value *max_wait_time =
-    this->timer_queue_->calculate_timeout (0);
-
-  if (max_wait_time != 0)
+  ACE_Time_Value const *const max_wait_time =
+    this->timer_queue_->calculate_timeout (nullptr);
+  if (max_wait_time != nullptr)
     {
-      float t = max_wait_time->sec ()
+      float const timeout = max_wait_time->sec ()
         + max_wait_time->usec () / 1000000.0F;
-      Fl::add_timeout (t,
+      Fl::add_timeout (timeout,
                        ACE_FlReactor::fl_timeout_proc,
                        this);
     }
@@ -243,7 +294,7 @@ ACE_FlReactor::reset_timeout ()
 int
 ACE_FlReactor::reset_timer_interval
   (long timer_id,
-   const ACE_Time_Value &interval)
+   ACE_Time_Value const &interval)
 {
   ACE_TRACE ("ACE_FlReactor::reset_timer_interval");
   ACE_MT (ACE_GUARD_RETURN (ACE_Select_Reactor_Token, ace_mon, this->token_, -1));
@@ -253,34 +304,34 @@ ACE_FlReactor::reset_timer_interval
                                               interval);
 
   if (result == -1)
-    return -1;
-  else
     {
-      this->reset_timeout ();
-      return result;
+      return -1;
     }
+
+  this->reset_timeout ();
+  return result;
 }
 
 long
 ACE_FlReactor::schedule_timer (ACE_Event_Handler *event_handler,
-                               const void *arg,
-                const ACE_Time_Value &delay,
-                               const ACE_Time_Value &interval)
+                               void const *arg,
+                               ACE_Time_Value const &delay,
+                               ACE_Time_Value const &interval)
 {
   ACE_TRACE ("ACE_FlReactor::schedule_timer");
   ACE_MT (ACE_GUARD_RETURN (ACE_Select_Reactor_Token, ace_mon, this->token_, -1));
 
-  long result = ACE_Select_Reactor::schedule_timer (event_handler,
-                                                    arg,
-                                                    delay,
-                                                    interval);
+  long const result = ACE_Select_Reactor::schedule_timer (event_handler,
+                                                         arg,
+                                                         delay,
+                                                         interval);
   if (result == -1)
-    return -1;
-  else
     {
-      this->reset_timeout ();
-      return result;
+      return -1;
     }
+
+  this->reset_timeout ();
+  return result;
 }
 
 int
@@ -291,17 +342,17 @@ ACE_FlReactor::cancel_timer (ACE_Event_Handler *handler,
 
   if (ACE_Select_Reactor::cancel_timer (handler,
                                         dont_call_handle_close) == -1)
-    return -1;
-  else
     {
-      this->reset_timeout ();
-      return 0;
+      return -1;
     }
+
+  this->reset_timeout ();
+  return 0;
 }
 
 int
 ACE_FlReactor::cancel_timer (long timer_id,
-                             const void **arg,
+                             void const **arg,
                              int dont_call_handle_close)
 {
   ACE_TRACE ("ACE_FlReactor::cancel_timer");
@@ -309,12 +360,12 @@ ACE_FlReactor::cancel_timer (long timer_id,
   if (ACE_Select_Reactor::cancel_timer (timer_id,
                                         arg,
                                         dont_call_handle_close) == -1)
-    return -1;
-  else
     {
-      this->reset_timeout ();
-      return 0;
+      return -1;
     }
+
+  this->reset_timeout ();
+  return 0;
 }
 
 ACE_END_VERSIONED_NAMESPACE_DECL
