@@ -103,12 +103,12 @@ Peer_Router_Context::Peer_Router_Context (u_short port)
 
       if (this->acceptor ().get_local_addr (addr) != -1)
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%t) initializing %C on port = %d, handle = %H, this = %u\n"),
+                    ACE_TEXT ("(%t) initializing %C on port = %d, handle = %H, this = %@\n"),
                     addr.get_port_number () == Options::instance ()->supplier_port ()
                       ? "Supplier_Handler" : "Consumer_Handler",
                     addr.get_port_number (),
                     this->acceptor().get_handle (),
-                    this));
+                    static_cast<void *> (this)));
       else
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("%p\n"),

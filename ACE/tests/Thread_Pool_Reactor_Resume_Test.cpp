@@ -192,8 +192,8 @@ Request_Handler::handle_input (ACE_HANDLE fd)
                   "(%t) Errno is %d and result is %d\n",
                   ACE_ERRNO_GET, result));
       ACE_DEBUG ((LM_DEBUG,
-                  "(%t) Request_Handler: 0x%x peer closed (%H)\n",
-                  this, fd));
+                  "(%t) Request_Handler: %@ peer closed (%H)\n",
+                  static_cast<void *> (this), fd));
     }
   return -1;
 }
@@ -202,13 +202,13 @@ int
 Request_Handler::handle_close (ACE_HANDLE fd, ACE_Reactor_Mask)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "(%t) svr close; fd: %H, rcvd %d msgs\n",
+              "(%t) svr close; fd: %H, rcvd %B msgs\n",
               fd,
               this->nr_msgs_rcvd_));
   if (this->nr_msgs_rcvd_ != cli_req_no)
     ACE_ERROR((LM_ERROR,
-               ACE_TEXT ("(%t) Handler 0x%x: Expected %d messages; got %d\n"),
-               this,
+               ACE_TEXT ("(%t) Handler %@: Expected %B messages; got %B\n"),
+               static_cast<void *> (this),
                cli_req_no,
                this->nr_msgs_rcvd_));
 

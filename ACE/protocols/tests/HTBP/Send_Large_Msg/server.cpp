@@ -119,8 +119,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT("(%P|%t) Server: ")
-              ACE_TEXT("using streams %H, %H. Got session = %x\n"),
-              sock[0].get_handle(),sock[1].get_handle(),session));
+              ACE_TEXT("using streams %H, %H. Got session = %@\n"),
+              sock[0].get_handle(), sock[1].get_handle(), static_cast<void *> (session)));
 
   ssize_t got = 1;
   ssize_t total_recv = 0;
