@@ -1076,11 +1076,7 @@ namespace ACE_RMCast
     }
 
   private:
-    using Map = ACE_Hash_Map_Manager_Ex<Address,
-                                        u64,
-                                        AddressHasher,
-                                        ACE_Equal_To<Address>,
-                                        ACE_Null_Mutex>;
+    using Map = ACE_Hash_Map_Manager_Ex<Address, u64, AddressHasher, ACE_Equal_To<Address>, ACE_Null_Mutex>;
 
     Map map_;
   };

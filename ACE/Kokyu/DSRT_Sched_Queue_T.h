@@ -179,8 +179,7 @@ namespace Kokyu
                                ACE_Equal_To<Guid_t>,
                                ACE_SYNCH_NULL_MUTEX>;
 
-    using Dispatch_Items_Hash_Map_Entry =
-      ACE_Hash_Map_Entry<Guid_t, RB_Tree_Dispatch_Item_Node *>;
+    using Dispatch_Items_Hash_Map_Entry = ACE_Hash_Map_Entry<Guid_t, RB_Tree_Dispatch_Item_Node *>;
 
     /**
      * Lock used to protect the state of the scheduler queue. A

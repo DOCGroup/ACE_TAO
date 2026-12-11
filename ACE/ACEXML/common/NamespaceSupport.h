@@ -25,8 +25,7 @@
 #include "ace/Null_Mutex.h"
 
 
-using ACEXML_NS_CONTEXT_ENTRY = ACE_Hash_Map_Entry<ACEXML_String,
-                                                   ACEXML_String>;
+using ACEXML_NS_CONTEXT_ENTRY = ACE_Hash_Map_Entry<ACEXML_String, ACEXML_String>;
 
 using ACEXML_NS_CONTEXT = ACE_Hash_Map_Manager_Ex<ACEXML_String,
                                                   ACEXML_String,

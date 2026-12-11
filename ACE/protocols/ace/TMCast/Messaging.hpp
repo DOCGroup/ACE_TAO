@@ -19,8 +19,7 @@ namespace ACE_TMCast
 
   using MessagePtr = ACE_Strong_Bound_Ptr<Message, ACE_SYNCH_MUTEX>;
 
-  using MessageQueue =
-    MTQueue<MessagePtr, ACE_Thread_Mutex, ACE_Condition<ACE_Thread_Mutex>>;
+  using MessageQueue = MTQueue<MessagePtr, ACE_Thread_Mutex, ACE_Condition<ACE_Thread_Mutex>>;
 
   struct MessageQueueAutoLock
   {

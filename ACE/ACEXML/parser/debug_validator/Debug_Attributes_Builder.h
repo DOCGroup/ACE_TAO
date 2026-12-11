@@ -89,8 +89,7 @@ private:
   ACEXML_STRING_QUEUE att_value_queue_;
 };
 
-using ACEXML_ATT_MAP_ENTRY = ACE_Hash_Map_Entry<ACEXML_String,
-                                                 ACEXML_Debug_Attribute_Builder>;
+using ACEXML_ATT_MAP_ENTRY = ACE_Hash_Map_Entry<ACEXML_String, ACEXML_Debug_Attribute_Builder>;
 
 using ACEXML_ATT_MAP = ACE_Hash_Map_Manager_Ex<ACEXML_String,
                                                ACEXML_Debug_Attribute_Builder,

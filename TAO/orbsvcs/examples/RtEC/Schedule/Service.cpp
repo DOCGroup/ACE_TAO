@@ -19,8 +19,7 @@ int config_run = 0;
 
 int parse_args (int argc, ACE_TCHAR *argv[]);
 
-using RECONFIG_SCHED_TYPE =
-  TAO_Reconfig_Scheduler<TAO_MUF_FAIR_Reconfig_Sched_Strategy, TAO_SYNCH_MUTEX>;
+using RECONFIG_SCHED_TYPE = TAO_Reconfig_Scheduler<TAO_MUF_FAIR_Reconfig_Sched_Strategy, TAO_SYNCH_MUTEX>;
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])

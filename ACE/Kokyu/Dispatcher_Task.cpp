@@ -15,8 +15,7 @@ namespace
 
 namespace Kokyu
 {
-using Dispatch_Queue_Item_Allocator =
-  ACE_Cached_Allocator<Dispatch_Queue_Item, ACE_SYNCH_MUTEX>;
+using Dispatch_Queue_Item_Allocator = ACE_Cached_Allocator<Dispatch_Queue_Item, ACE_SYNCH_MUTEX>;
 
 int
 Dispatcher_Task::initialize ()

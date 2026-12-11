@@ -160,8 +160,7 @@ namespace ACE_TMCast
 
     using ConditionalSet_ = ACE_Unbounded_Set<ConditionalType*>;
 
-    using ConditionalSetConstIterator_ =
-      ACE_Unbounded_Set_Const_Iterator<ConditionalType*>;
+    using ConditionalSetConstIterator_ = ACE_Unbounded_Set_Const_Iterator<ConditionalType*>;
 
     ConditionalSet_ cond_set_;
 

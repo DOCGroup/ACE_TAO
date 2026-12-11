@@ -108,12 +108,8 @@ public:
                    const char *filtering_criteria);
 
 private:
-  using MAP_MANAGER = ACE_Map_Manager <Event_Comm::Consumer_ptr,
-                                       Consumer_Entry *,
-                                       ACE_Null_Mutex>;
-  using MAP_ITERATOR = ACE_Map_Iterator <Event_Comm::Consumer_ptr,
-                                         Consumer_Entry *,
-                                         ACE_Null_Mutex>;
+  using MAP_MANAGER = ACE_Map_Manager <Event_Comm::Consumer_ptr, Consumer_Entry *, ACE_Null_Mutex>;
+  using MAP_ITERATOR = ACE_Map_Iterator <Event_Comm::Consumer_ptr, Consumer_Entry *, ACE_Null_Mutex>;
   using MAP_ENTRY = ACE_Map_Entry <Event_Comm::Consumer_ptr, Consumer_Entry *>;
 
   /// Table that maps a <Event_Comm::Consumer *> to a <Consumer_Entry *>.

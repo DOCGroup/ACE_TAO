@@ -23,8 +23,7 @@
 #include "ace/Hash_Map_Manager.h"
 #include "ace/Null_Mutex.h"
 
-using ACEXML_ENTITY_ENTRY = ACE_Hash_Map_Entry<ACEXML_String,
-                                               ACEXML_String>;
+using ACEXML_ENTITY_ENTRY = ACE_Hash_Map_Entry<ACEXML_String, ACEXML_String>;
 
 using ACEXML_ENTITIES_MANAGER = ACE_Hash_Map_Manager_Ex<ACEXML_String,
                                                         ACEXML_String,

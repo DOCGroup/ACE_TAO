@@ -73,8 +73,7 @@ private:
   friend class ACE_Singleton<TAO_NT_Notify_Service, MUTEX>;
 };
 
-using SERVICE = ACE_Singleton<TAO_NT_Notify_Service,
-                              TAO_NT_Notify_Service::MUTEX>;
+using SERVICE = ACE_Singleton<TAO_NT_Notify_Service, TAO_NT_Notify_Service::MUTEX>;
 
 #endif /* ACE_WIN32 && !ACE_LACKS_WIN32_SERVICES */
 #endif /* TAO_NT_NOTIFY_SERVER_H */

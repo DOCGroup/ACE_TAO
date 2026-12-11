@@ -46,8 +46,7 @@ public:
   const CosNotifyChannelAdmin::ClientType type_;
 };
 
-using TAO_Notify_Tests_PushConsumer_Base =
-  TAO_Notify_Tests_Consumer_T<TAO_Notify_Tests_PushConsumer_Traits>;
+using TAO_Notify_Tests_PushConsumer_Base = TAO_Notify_Tests_Consumer_T<TAO_Notify_Tests_PushConsumer_Traits>;
 
 /**
  * @class TAO_Notify_Tests_PushConsumer

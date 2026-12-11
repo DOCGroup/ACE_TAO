@@ -24,8 +24,7 @@ using Null_Synch_Static_Receiver = Static_Log_Message_Receiver<ACE_NULL_SYNCH>;
 using Synch_Static_Receiver = Static_Log_Message_Receiver<ACE_LOGGER_SYNCH>;
 
 // NULL synched logging handler
-using Null_Synch_Logging_Handler_Static_Receiver =
-  ACE_Server_Logging_Handler<Null_Synch_Static_Receiver>;
+using Null_Synch_Logging_Handler_Static_Receiver = ACE_Server_Logging_Handler<Null_Synch_Static_Receiver>;
 
 // synched logging handlers
 using Synch_Logging_Handler_Static_Receiver = ACE_Server_Logging_Handler<Synch_Static_Receiver>;

@@ -40,8 +40,7 @@ class ServantManager_i
 public:
   /// This typedef is used to typecast the void* obtained when finding
   /// a symbol in the DLL.
-   using SERVANT_FACTORY = PortableServer::Servant (*) (CORBA::ORB_ptr orb,
-                                                       PortableServer::POA_ptr poa);
+   using SERVANT_FACTORY = PortableServer::Servant (*) (CORBA::ORB_ptr orb, PortableServer::POA_ptr poa);
 
   /// Initialization.
   ServantManager_i (CORBA::ORB_ptr orb);

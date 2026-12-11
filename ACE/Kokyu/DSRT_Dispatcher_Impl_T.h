@@ -156,13 +156,9 @@ namespace Kokyu
 
   protected:
     /// Generate the QoSComparator adapter.
-    using Queue_Item_Comparator_t =
-      typename Comparator_Adapter_Generator<DSRT_Scheduler_Traits>::RET_FUNC;
+    using Queue_Item_Comparator_t = typename Comparator_Adapter_Generator<DSRT_Scheduler_Traits>::RET_FUNC;
 
-    using DSRT_Sched_Queue_t =
-      Sched_Ready_Queue<DSRT_Scheduler_Traits,
-                        Queue_Item_Comparator_t,
-                        ACE_SYNCH_NULL_MUTEX>;
+    using DSRT_Sched_Queue_t = Sched_Ready_Queue<DSRT_Scheduler_Traits, Queue_Item_Comparator_t, ACE_SYNCH_NULL_MUTEX>;
 
     ACE_Sched_Params::Policy sched_policy_;
     int sched_scope_;
