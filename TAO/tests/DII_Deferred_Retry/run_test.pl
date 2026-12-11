@@ -29,7 +29,8 @@ $client->DeleteFile ($first);
 $client->DeleteFile ($second);
 
 $SV = $server->CreateProcess ("server", "-ORBdebuglevel $debug_level -ORBVerboseLogging 1 -f $server_first -s $server_second");
-my $client_conf = $client->LocalFile ("exclusive.conf");
+my $conf_file = "exclusive$PerlACE::svcconf_ext";
+my $client_conf = $client->LocalFile ($conf_file);
 
 # First run with the default muxed transport and keep the server
 # running, then with the exclusive transport mux strategy.
@@ -70,7 +71,7 @@ if ($client_status != 0) {
     $status = 1;
 }
 
-if ($client->PutFile ("exclusive.conf") == -1) {
+if ($client->PutFile ($conf_file) == -1) {
     print STDERR "ERROR: cannot set file <$client_conf>\n";
     $SV->Kill (); $SV->TimedWait (1);
     exit 1;

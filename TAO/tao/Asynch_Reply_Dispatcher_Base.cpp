@@ -62,25 +62,20 @@ TAO_Asynch_Reply_Dispatcher_Base::transport (TAO_Transport *t)
 bool
 TAO_Asynch_Reply_Dispatcher_Base::try_dispatch_reply ()
 {
+  // Reply, timeout, close and abandon callbacks race on this flag from
+  // different threads, so only access it while holding the lock.
+  ACE_GUARD_RETURN (ACE_Lock,
+                    mutex,
+                    *this->lock_,
+                    false);
+
   if (this->is_reply_dispatched_)
     {
       return false;
     }
-  else
-    {
-      ACE_GUARD_RETURN (ACE_Lock,
-                        mutex,
-                        *this->lock_,
-                        false);
 
-      if (!this->is_reply_dispatched_)
-        {
-          this->is_reply_dispatched_ = true;
-          return true;
-        }
-    }
-
-  return false;
+  this->is_reply_dispatched_ = true;
+  return true;
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL
