@@ -32,7 +32,10 @@ int
 CM_Client::receive (int timeout)
 {
   this->read_fd_.reset ();
-  this->read_fd_.set_bit (Comm_Manager::sokfd_);
+  if (this->read_fd_.set_bit_checked (Comm_Manager::sokfd_) == -1)
+    {
+      return -1;
+    }
 
   if (timeout > 0)
     {
