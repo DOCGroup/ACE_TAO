@@ -39,14 +39,14 @@ bool
 ACE_Select_Reactor_Handler_Repository::invalid_handle (ACE_HANDLE handle)
 {
   ACE_TRACE ("ACE_Select_Reactor_Handler_Repository::invalid_handle");
-#if defined (ACE_SELECT_REACTOR_BASE_USES_HASH_MAP)
-  // It's too expensive to perform more exhaustive validity checks on
-  // Win32 due to the way that they implement SOCKET HANDLEs.
+#if defined (ACE_HANDLE_SET_USES_FD_ARRAY)
   if (handle == ACE_INVALID_HANDLE)
-#else /* !ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */
-  if (handle < 0
+#elif defined (ACE_SELECT_REACTOR_BASE_USES_HASH_MAP)
+  if (handle < 0 || handle >= ACE_Handle_Set::MAXSIZE)
+#else
+  if (handle < 0 || handle >= ACE_Handle_Set::MAXSIZE
       || static_cast<size_type> (handle) >= this->event_handlers_.size ())
-#endif /* ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */
+#endif
     {
       errno = EINVAL;
       return true;
@@ -61,22 +61,13 @@ bool
 ACE_Select_Reactor_Handler_Repository::handle_in_range (ACE_HANDLE handle)
 {
   ACE_TRACE ("ACE_Select_Reactor_Handler_Repository::handle_in_range");
-#if defined (ACE_SELECT_REACTOR_BASE_USES_HASH_MAP)
-  // It's too expensive to perform more exhaustive validity checks on
-  // Win32 due to the way that they implement SOCKET HANDLEs.
-  if (handle != ACE_INVALID_HANDLE)
-#else /* !ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */
-  if (handle >= 0 && handle < this->max_handlep1_)
-#endif /* ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */
-    {
-      return true;
-    }
-
-  // Don't bother setting errno.  It isn't used in the select()-based
-  // reactors and incurs a TSS access.
-  // errno = EINVAL;
-
-  return false;
+#if defined (ACE_HANDLE_SET_USES_FD_ARRAY)
+  return handle != ACE_INVALID_HANDLE;
+#elif defined (ACE_SELECT_REACTOR_BASE_USES_HASH_MAP)
+  return handle >= 0 && handle < ACE_Handle_Set::MAXSIZE;
+#else
+  return handle >= 0 && handle < this->max_handlep1_;
+#endif
 }
 
 int

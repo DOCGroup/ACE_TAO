@@ -16,7 +16,6 @@
 #include "Logging_Server.h"
 #include "Logging_Handler.h"
 #include "ace/Null_Mutex.h"
-#include "ace/Truncate.h"
 #include "ace/os_include/os_fcntl.h"
 
 using LOG_MAP = ACE_Hash_Map_Manager<ACE_HANDLE, ACE_FILE_IO *, ACE_Null_Mutex>;
@@ -43,9 +42,7 @@ protected:
 
   virtual int wait_for_multiple_events () {
     active_read_handles_ = master_handle_set_;
-    int width = ACE_Utils::truncate_cast<int> ((intptr_t)active_read_handles_.max_set ()) + 1;
-
-    return ACE::select (width, active_read_handles_);
+    return ACE::select (active_read_handles_.select_width (), active_read_handles_);
   }
 
   virtual int handle_connections () {

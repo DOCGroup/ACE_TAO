@@ -138,9 +138,6 @@
 
 #define ACE_HAS_CONSISTENT_SIGNAL_PROTOTYPES
 
-// Optimize ACE_Handle_Set for select().
-#define ACE_HAS_HANDLE_SET_OPTIMIZED_FOR_SELECT
-
 // ONLY define this if you have config'd multicast into a 2.0.34 or
 // prior kernel.  It is enabled by default in 2.0.35 kernels.
 #if !defined (ACE_HAS_IP_MULTICAST)

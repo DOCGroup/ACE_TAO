@@ -17,6 +17,7 @@
 
 #include "Comm_Manager.h"
 #include "ace/Time_Value.h"
+#include "ace/Handle_Set.h"
 
 /**
  * @class CM_Client
@@ -40,7 +41,7 @@ public:
   virtual int send ();
 
 private:
-  fd_set read_fd_;
+  ACE_Handle_Set read_fd_;
   ACE_Time_Value time_out_;
   ACE_Time_Value *top_;
 };

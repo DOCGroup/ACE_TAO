@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 // This configuration file is designed to work with the MacOS X operating system, version 10.2 (Jaguar).
 
 #ifndef ACE_CONFIG_MACOSX_H
@@ -48,9 +47,6 @@
 #define ACE_LACKS_RWLOCK_T
 
 #define ACE_HAS_SIOCGIFCONF
-
-// Optimize ACE_Handle_Set for select().
-#define ACE_HAS_HANDLE_SET_OPTIMIZED_FOR_SELECT
 
 #define ACE_HAS_NONCONST_SELECT_TIMEVAL
 

@@ -31,8 +31,11 @@ CM_Client::open (short port_number)
 int
 CM_Client::receive (int timeout)
 {
-  FD_ZERO (&this->read_fd_);
-  FD_SET (Comm_Manager::sokfd_, &this->read_fd_);
+  this->read_fd_.reset ();
+  if (this->read_fd_.set_bit_checked (Comm_Manager::sokfd_) == -1)
+    {
+      return -1;
+    }
 
   if (timeout > 0)
     {
@@ -43,10 +46,10 @@ CM_Client::receive (int timeout)
 
   while (Multicast_Manager::outstanding_hosts_remain ())
     {
-      if (ACE_OS::select (Comm_Manager::sokfd_ + 1,
-                          &this->read_fd_,
-                          0,
-                          0,
+      if (ACE_OS::select (this->read_fd_.select_width (),
+                          this->read_fd_,
+                          nullptr,
+                          nullptr,
                           this->top_) <= 0)
         break;
       else

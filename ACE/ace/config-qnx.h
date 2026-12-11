@@ -1,4 +1,3 @@
-// -*- C++ -*-
 // The following configuration file is designed to work for QNX RTP
 // GNU C++ and the POSIX (pthread) threads package. You can get QNX
 // RTP at http://get.qnx.com.
@@ -45,7 +44,6 @@
 #define ACE_HAS_GETPAGESIZE
 #define ACE_HAS_GETIFADDRS
 #define ACE_HAS_GPERF
-#define ACE_HAS_HANDLE_SET_OPTIMIZED_FOR_SELECT
 #define ACE_HAS_IP_MULTICAST
 #define ACE_HAS_MSG
 #define ACE_HAS_MT_SAFE_MKTIME
