@@ -31,6 +31,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_ORB_Core;
+class TAO_Asynch_Timeout_Handler;
 
 /**
  * @class TAO_DII_Deferred_Reply_Dispatcher
@@ -49,16 +50,18 @@ public:
 
   void connection_closed () override;
 
-  /// The following methods are not needed for this class..
-  void reply_timed_out () override {}
-  long schedule_timer (CORBA::ULong, ACE_Time_Value const&) override
-  {
-    return 0;
-  }
+  /// Report a CORBA::TIMEOUT to the request when no reply arrived in
+  /// time.
+  void reply_timed_out () override;
+
+  /// Schedule a timer that reports a timeout for @a request_id when no
+  /// reply arrived within @a max_wait_time.
+  long schedule_timer (CORBA::ULong request_id,
+                       ACE_Time_Value const &max_wait_time) override;
 
 protected:
   /// Destructor.
-  ~TAO_DII_Deferred_Reply_Dispatcher () = default;
+  ~TAO_DII_Deferred_Reply_Dispatcher () override;
 
 private:
   TAO_DII_Deferred_Reply_Dispatcher (TAO_DII_Deferred_Reply_Dispatcher const &) = delete;
@@ -66,8 +69,14 @@ private:
   TAO_DII_Deferred_Reply_Dispatcher (TAO_DII_Deferred_Reply_Dispatcher &&) = delete;
   TAO_DII_Deferred_Reply_Dispatcher &operator= (TAO_DII_Deferred_Reply_Dispatcher &&) = delete;
 
+  /// Cancel and release the reply timeout timer, if any.
+  void cancel_timer ();
+
   /// Where the reply needs to go.
   CORBA::Request_var req_;
+
+  /// Timeout handler, only set when the request has a reply timeout.
+  TAO_Asynch_Timeout_Handler *timeout_handler_ {};
 };
 
 #if defined (TAO_HAS_AMI)

@@ -4,6 +4,9 @@
 #include "tao/ORB_Core.h"
 #include "tao/Pluggable_Messaging_Utils.h"
 #include "tao/SystemException.h"
+#include "tao/ORB_Constants.h"
+#include "tao/Transport.h"
+#include "tao/Messaging/Asynch_Timeout_Handler.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -16,13 +19,36 @@ TAO_DII_Deferred_Reply_Dispatcher::TAO_DII_Deferred_Reply_Dispatcher (
 {
 }
 
+TAO_DII_Deferred_Reply_Dispatcher::~TAO_DII_Deferred_Reply_Dispatcher ()
+{
+  // The timer may still be scheduled when the invocation failed
+  // before the reply dispatcher was handed over to the transport.
+  this->cancel_timer ();
+}
+
+void
+TAO_DII_Deferred_Reply_Dispatcher::cancel_timer ()
+{
+  if (this->timeout_handler_ != nullptr)
+    {
+      this->timeout_handler_->cancel ();
+      this->timeout_handler_->remove_reference ();
+      this->timeout_handler_ = nullptr;
+    }
+}
+
 // Dispatch the reply.
 int
 TAO_DII_Deferred_Reply_Dispatcher::dispatch_reply (
     TAO_Pluggable_Reply_Params &params)
 {
+  this->cancel_timer ();
+
   if (params.input_cdr_ == nullptr)
     return -1;
+
+  if (!this->try_dispatch_reply ())
+    return 0;
 
   this->reply_status_ = params.reply_status ();
   this->locate_reply_status_ = params.locate_reply_status ();
@@ -87,6 +113,11 @@ TAO_DII_Deferred_Reply_Dispatcher::dispatch_reply (
 void
 TAO_DII_Deferred_Reply_Dispatcher::connection_closed ()
 {
+  this->cancel_timer ();
+
+  if (!this->try_dispatch_reply ())
+    return;
+
   try
     {
       // Generate a fake exception....
@@ -110,6 +141,72 @@ TAO_DII_Deferred_Reply_Dispatcher::connection_closed ()
     }
 
   this->intrusive_remove_ref (this);
+}
+
+void
+TAO_DII_Deferred_Reply_Dispatcher::reply_timed_out ()
+{
+  // The reactor already dropped its reference on the fired timer, we
+  // only have to release ours.
+  if (this->timeout_handler_ != nullptr)
+    {
+      this->timeout_handler_->remove_reference ();
+      this->timeout_handler_ = nullptr;
+    }
+
+  if (!this->try_dispatch_reply ())
+    return;
+
+  try
+    {
+      // Generate a fake exception....
+      CORBA::TIMEOUT const timeout_failure (
+        CORBA::SystemException::_tao_minor_code (
+          TAO_TIMEOUT_RECV_MINOR_CODE,
+          ETIME),
+        CORBA::COMPLETED_MAYBE);
+
+      TAO_OutputCDR out_cdr;
+
+      timeout_failure._tao_encode (out_cdr);
+
+      // Turn into an output CDR
+      TAO_InputCDR cdr (out_cdr);
+
+      this->req_->handle_response (cdr, GIOP::SYSTEM_EXCEPTION);
+    }
+  catch (const ::CORBA::Exception& ex)
+    {
+      if (TAO_debug_level >= 4)
+        {
+          ex._tao_print_exception ("DII_Deferred_Reply_Dispatcher::reply_timed_out");
+        }
+    }
+
+  this->intrusive_remove_ref (this);
+}
+
+long
+TAO_DII_Deferred_Reply_Dispatcher::schedule_timer (
+    CORBA::ULong request_id,
+    ACE_Time_Value const &max_wait_time)
+{
+  if (this->transport_ == nullptr)
+    {
+      return -1;
+    }
+
+  // A restarted invocation reschedules the timer for its new request id.
+  this->cancel_timer ();
+
+  ACE_NEW_THROW_EX (this->timeout_handler_,
+                    TAO_Asynch_Timeout_Handler (
+                      this->transport_->orb_core ()->reactor ()),
+                    CORBA::NO_MEMORY ());
+
+  return this->timeout_handler_->schedule_timer (this->transport_->tms (),
+                                                 request_id,
+                                                 max_wait_time);
 }
 
 TAO_DII_Asynch_Reply_Dispatcher::TAO_DII_Asynch_Reply_Dispatcher (

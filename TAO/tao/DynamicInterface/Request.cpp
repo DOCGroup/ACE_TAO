@@ -2,6 +2,8 @@
 #include "tao/DynamicInterface/DII_Invocation_Adapter.h"
 #include "tao/DynamicInterface/DII_Arguments.h"
 #include "tao/DynamicInterface/Context.h"
+#include "tao/DynamicInterface/ExceptionList.h"
+#include "tao/DynamicInterface/Unknown_User_Exception.h"
 
 #if defined (TAO_HAS_AMI)
 #include "tao/Messaging/Asynch_Invocation_Adapter.h"
@@ -11,6 +13,7 @@
 #include "tao/AnyTypeCode/NVList.h"
 #include "tao/Object.h"
 #include "tao/SystemException.h"
+#include "tao/ORB_Constants.h"
 #include "tao/Pluggable_Messaging_Utils.h"
 #include "tao/AnyTypeCode/Any_Unknown_IDL_Type.h"
 
@@ -22,6 +25,7 @@
 #endif /* ! __ACE_INLINE__ */
 
 #include <cstring>
+#include <new>
 #include <utility>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -141,7 +145,14 @@ CORBA::Request::invoke ()
 
   // If we returned without an exception being thrown the response
   // (if any) is assumed to be received.
-  this->response_received_ = true;
+  {
+    ACE_GUARD (TAO_SYNCH_MUTEX,
+               ace_mon,
+               this->lock_);
+
+    this->response_received_ = true;
+    this->deferred_exception_.reset ();
+  }
 
   // If this request was created by a gateway, then result_
   // and/or args_ are shared by a CORBA::ServerRequest, whose
@@ -366,64 +377,177 @@ CORBA::Request::handle_response (TAO_InputCDR &incoming,
   // handling here. So we set the member to be accessed later.
   this->byte_order_ = incoming.byte_order ();
 
-  switch (reply_status)
-  {
-    case GIOP::NO_EXCEPTION:
-      if (this->result_ != nullptr)
+  // Any failure while decoding the reply must still complete the
+  // deferred request, otherwise get_response() would wait forever.
+  try
+    {
+      switch (reply_status)
+      {
+        case GIOP::NO_EXCEPTION:
+          if (this->result_ != nullptr)
+            {
+              // We can be sure that the impl is a TAO::Unknown_IDL_Type.
+              this->result_->value ()->impl ()->_tao_decode (incoming);
+            }
+
+          this->args_->_tao_incoming_cdr (incoming,
+                                          CORBA::ARG_OUT | CORBA::ARG_INOUT,
+                                          this->lazy_evaluation_);
+
+          {
+            ACE_GUARD (TAO_SYNCH_MUTEX,
+                       ace_mon,
+                       this->lock_);
+
+            this->response_received_ = true;
+          }
+
+          break;
+        case GIOP::SYSTEM_EXCEPTION:
+          {
+            CORBA::String_var type_id;
+            if (!(incoming >> type_id.inout ()))
+              {
+                throw CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
+              }
+
+            CORBA::SystemException *system_exception =
+              TAO::create_system_exception (type_id.in ());
+            if (system_exception == nullptr)
+              {
+                ACE_NEW_THROW_EX (system_exception,
+                                  CORBA::UNKNOWN,
+                                  CORBA::NO_MEMORY ());
+              }
+
+            std::unique_ptr<CORBA::Exception> exception (system_exception);
+            system_exception->_tao_decode (incoming);
+
+            this->deferred_exception (std::move (exception));
+          }
+          break;
+        case GIOP::USER_EXCEPTION:
+          this->deferred_user_exception (incoming);
+          break;
+        case GIOP::LOCATION_FORWARD:
+        case GIOP::LOCATION_FORWARD_PERM:
+          // Deferred requests can't be transparently reissued at the
+          // forwarded location, report that the request wasn't
+          // executed.
+          this->deferred_exception (
+            CORBA::TRANSIENT (
+              CORBA::SystemException::_tao_minor_code (
+                TAO_INVOCATION_LOCATION_FORWARD_MINOR_CODE,
+                0),
+              CORBA::COMPLETED_NO));
+          break;
+        default:
+          TAOLIB_ERROR ((LM_ERROR,
+                         ACE_TEXT ("TAO (%P|%t) - Request::handle_response, ")
+                         ACE_TEXT ("unhandled reply status %d\n"),
+                         reply_status));
+          this->deferred_exception (
+            CORBA::INTERNAL (TAO::VMCID, CORBA::COMPLETED_MAYBE));
+          break;
+      }
+    }
+  catch (CORBA::Exception const &ex)
+    {
+      TAOLIB_ERROR ((LM_ERROR,
+                     ACE_TEXT ("TAO (%P|%t) - Request::handle_response, ")
+                     ACE_TEXT ("failed to handle reply status %d: %C\n"),
+                     reply_status,
+                     ex._name ()));
+      this->deferred_exception (ex);
+    }
+  catch (...)
+    {
+      TAOLIB_ERROR ((LM_ERROR,
+                     ACE_TEXT ("TAO (%P|%t) - Request::handle_response, ")
+                     ACE_TEXT ("failed to handle reply status %d\n"),
+                     reply_status));
+      this->deferred_exception (CORBA::UNKNOWN (0, CORBA::COMPLETED_MAYBE));
+    }
+}
+
+void
+CORBA::Request::deferred_user_exception (TAO_InputCDR &incoming)
+{
+  // Match the exception interface repository id with the
+  // exception in the exception list, see
+  // TAO::DII_Invocation::handle_user_exception().
+  CORBA::String_var type_id;
+
+  TAO_InputCDR tmp_stream (incoming,
+                           incoming.start ()->length (),
+                           0);
+
+  if (!tmp_stream.read_string (type_id.inout ()))
+    {
+      throw CORBA::MARSHAL (TAO::VMCID, CORBA::COMPLETED_YES);
+    }
+
+  for (CORBA::ULong i = 0;
+       this->exceptions_.in () != nullptr && i < this->exceptions_->count ();
+       ++i)
+    {
+      CORBA::TypeCode_var tc = this->exceptions_->item (i);
+
+      if (std::strcmp (type_id.in (), tc->id ()) != 0)
         {
-          // We can be sure that the impl is a TAO::Unknown_IDL_Type.
-          this->result_->value ()->impl ()->_tao_decode (incoming);
+          continue;
         }
 
-      this->args_->_tao_incoming_cdr (incoming,
-                                      CORBA::ARG_OUT | CORBA::ARG_INOUT,
-                                      this->lazy_evaluation_);
+      TAO::Unknown_IDL_Type *unk = nullptr;
+      ACE_NEW_THROW_EX (unk,
+                        TAO::Unknown_IDL_Type (tc.in (), incoming),
+                        CORBA::NO_MEMORY ());
 
-      {
-        ACE_GUARD (TAO_SYNCH_MUTEX,
-                   ace_mon,
-                   this->lock_);
+      CORBA::Any any;
+      any.replace (unk);
 
-        this->response_received_ = true;
-      }
+      CORBA::UnknownUserException *user_exception = nullptr;
+      ACE_NEW_THROW_EX (user_exception,
+                        CORBA::UnknownUserException (any),
+                        CORBA::NO_MEMORY ());
 
-      break;
-    case GIOP::SYSTEM_EXCEPTION:
-      {
-        CORBA::String_var type_id;
-        if (!(incoming >> type_id.inout ()))
-          {
-            throw CORBA::MARSHAL (0, CORBA::COMPLETED_MAYBE);
-          }
+      this->deferred_exception (
+        std::unique_ptr<CORBA::Exception> (user_exception));
+      return;
+    }
 
-        CORBA::SystemException *system_exception =
-          TAO::create_system_exception (type_id.in ());
-        if (system_exception == nullptr)
-          {
-            ACE_NEW_THROW_EX (system_exception,
-                              CORBA::UNKNOWN,
-                              CORBA::NO_MEMORY ());
-          }
+  // If we couldn't find the right exception, report it as
+  // CORBA::UNKNOWN, but first save the user exception in case we
+  // are being used in a TAO gateway.
+  this->raw_user_exception (incoming);
 
-        std::unique_ptr<CORBA::Exception> exception (system_exception);
-        system_exception->_tao_decode (incoming);
+  this->deferred_exception (CORBA::UNKNOWN (TAO::VMCID, CORBA::COMPLETED_YES));
+}
 
-        ACE_GUARD (TAO_SYNCH_MUTEX,
-                   ace_mon,
-                   this->lock_);
+void
+CORBA::Request::deferred_exception (std::unique_ptr<CORBA::Exception> exception)
+{
+  ACE_GUARD (TAO_SYNCH_MUTEX,
+             ace_mon,
+             this->lock_);
 
-        this->deferred_exception_ = std::move (exception);
-        this->response_received_ = true;
-      }
-      break;
-    case GIOP::USER_EXCEPTION:
-    case GIOP::LOCATION_FORWARD:
-    case GIOP::LOCATION_FORWARD_PERM:
-    default:
-      // @@ (JP) Don't know what to do about any of these yet.
-      TAOLIB_ERROR ((LM_ERROR,
-                  ACE_TEXT ("TAO (%P|%t) - Request::handle_response, unhandled reply status %d\n"), reply_status));
-  }
+  this->deferred_exception_ = std::move (exception);
+  this->response_received_ = true;
+}
+
+void
+CORBA::Request::deferred_exception (CORBA::Exception const &exception)
+{
+  std::unique_ptr<CORBA::Exception> duplicate (exception._tao_duplicate ());
+  if (!duplicate)
+    {
+      // Without memory we can't keep the original exception, try to
+      // report at least NO_MEMORY.
+      duplicate.reset (new (std::nothrow) CORBA::NO_MEMORY (
+                         0, CORBA::COMPLETED_MAYBE));
+    }
+
+  this->deferred_exception (std::move (duplicate));
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

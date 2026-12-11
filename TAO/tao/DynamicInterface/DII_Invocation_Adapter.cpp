@@ -240,6 +240,14 @@ namespace TAO
         throw CORBA::TRANSIENT (CORBA::OMGVMCID | 2, CORBA::COMPLETED_NO);
       }
 
+    // Report a timeout to the request when the reply doesn't arrive
+    // within the relative roundtrip timeout.
+    if (max_wait_time != nullptr && this->rd_.get () != nullptr)
+      {
+        this->rd_->transport (transport);
+        this->rd_->schedule_timer (op.request_id (), *max_wait_time);
+      }
+
     TAO::DII_Deferred_Invocation synch (
         this->target_,
         r,

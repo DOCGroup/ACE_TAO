@@ -72,26 +72,45 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_INFO,
                   "(%P|%t) - #### Deferred twoway DII after server termination\n"));
 
-      bool received_comm_failure {};
+      // Depending on the platform and timing the failure is either
+      // detected while sending the request or reported through the
+      // deferred reply dispatcher. When the send succeeded,
+      // get_response() has to raise the COMM_FAILURE instead of
+      // waiting forever.
+      bool sent {};
+      bool expected_failure {};
       try
         {
           req = obj->_request ("get_string");
           req->set_return_type (CORBA::_tc_string);
           req->send_deferred ();
+          sent = true;
           req->get_response ();
         }
       catch (CORBA::COMM_FAILURE const &ex)
         {
-          received_comm_failure =
-            req->response_received () &&
-            ex.completed () == CORBA::COMPLETED_MAYBE;
+          expected_failure =
+            !sent ||
+            (req->response_received () &&
+             ex.completed () == CORBA::COMPLETED_MAYBE);
+        }
+      catch (CORBA::TRANSIENT const &)
+        {
+          expected_failure = !sent;
         }
 
-      if (!received_comm_failure)
+      if (!expected_failure)
         {
           ACE_DEBUG ((LM_ERROR,
-                      "(%P|%t) - Expected COMM_FAILURE from deferred request\n"));
+                      "(%P|%t) - Expected COMM_FAILURE or TRANSIENT "
+                      "from deferred request\n"));
           test_result = 1;
+        }
+      else
+        {
+          ACE_DEBUG ((LM_INFO,
+                      "(%P|%t) - Deferred request failed as expected while %C\n",
+                      sent ? "waiting for the response" : "sending"));
         }
 
       ACE_DEBUG ((LM_INFO, "(%P|%t) - #### Multiple deferred twoway DII (with discarded replies)\n"));

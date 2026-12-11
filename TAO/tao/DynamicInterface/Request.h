@@ -213,6 +213,18 @@ namespace CORBA
 
     ~Request ();
 
+    /// Store the exception reported for a deferred request and mark
+    /// the response as received.
+    void deferred_exception (std::unique_ptr<CORBA::Exception> exception);
+
+    /// Store a copy of @a exception as the result of a deferred
+    /// request.
+    void deferred_exception (CORBA::Exception const &exception);
+
+    /// Decode a GIOP::USER_EXCEPTION reply body into the matching
+    /// exception for a deferred request.
+    void deferred_user_exception (TAO_InputCDR &incoming);
+
   private:
     /// Target object.
     CORBA::Object_ptr target_ {};
