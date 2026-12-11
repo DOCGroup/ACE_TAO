@@ -47,9 +47,8 @@ TAO_RT_Info_Ex::TAO_RT_Info_Ex ()
   volatile_token = 0;
 }
 
-
-// Constructor from an RT_Info
-// (Also serves as a copy constructor)
+/// Constructor from an RT_Info
+/// (Also serves as a copy constructor)
 
 TAO_RT_Info_Ex::TAO_RT_Info_Ex (const RtecScheduler::RT_Info &info)
 {
@@ -100,24 +99,13 @@ TAO_RT_Info_Ex::operator = (const RtecScheduler::RT_Info &info)
   enabled = info.enabled;
 }
 
-
-// Resets all data members to initial (invalid) values, and removes
-// tuples corresponding to the reset flags.
+/// Resets all data members to initial (invalid) values, and removes
+/// tuples corresponding to the reset flags.
 
 void
 TAO_RT_Info_Ex::reset (u_long reset_flags)
 {
-  // IMPORTANT: among the input arguments, we only reset the period ...
-  // TBD - if execution times etc. can be selected as well, then reset those, e.g.,
-  //
-  // criticality = RtecScheduler::VERY_LOW_CRITICALITY;
-  // worst_case_execution_time = 0;
-  // typical_execution_time = 0;
-  // cached_execution_time = 0;
-  // importance = RtecScheduler::VERY_LOW_IMPORTANCE;
-  // quantum = 0;
-  // threads = 0;
-  // info_type = RtecScheduler::OPERATION;
+  // Only the period is reset among the input scheduling properties.
 
   period = 0;
 
@@ -202,8 +190,7 @@ TAO_RT_Info_Tuple::operator = (const RtecScheduler::RT_Info &info)
   static_cast<TAO_RT_Info_Ex> (*this) = info;
 }
 
-
-// Less-than comparison operator: orders tuples by ascending rate (descending period).
+/// Less-than comparison operator: orders tuples by ascending rate (descending period).
 
 bool
 TAO_RT_Info_Tuple::operator < (const TAO_RT_Info_Tuple &t)
@@ -244,16 +231,13 @@ TAO_Reconfig_Scheduler_Entry (TAO_RT_Info_Ex &rt_info)
   this->orig_rt_info_data (*actual_rt_info_);
 }
 
-// Constructor.
-
 TAO_Reconfig_Scheduler_Entry::
 ~TAO_Reconfig_Scheduler_Entry ()
 {
   this->remove_tuples (ORIGINAL | PROPAGATED);
 }
 
-
-// Removes all tuples from the entry.
+/// Removes all tuples from the entry.
 
 void
 TAO_Reconfig_Scheduler_Entry::
@@ -294,9 +278,8 @@ remove_tuples (u_long tuple_flags)
     }
 }
 
-
-// Adds a new tuple to the entry and updates the
-// rate indices and mean rate for the tuples.
+/// Adds a new tuple to the entry and updates the
+/// rate indices and mean rate for the tuples.
 
 int
 TAO_Reconfig_Scheduler_Entry::
@@ -363,8 +346,7 @@ insert_tuple (TAO_RT_Info_Tuple &tuple,
     }
 }
 
-
-// Updates a matching tuple.
+/// Updates a matching tuple.
 
 int
 TAO_Reconfig_Scheduler_Entry::
@@ -408,8 +390,7 @@ update_tuple (TAO_RT_Info_Ex &info,
   return 0;
 }
 
-
-// Registers tuples into the passed tuple pointer array.
+/// Registers tuples into the passed tuple pointer array.
 int
 TAO_Reconfig_Scheduler_Entry::
 register_tuples (TAO_RT_Info_Tuple ** tuple_ptr_array,
@@ -440,9 +421,7 @@ register_tuples (TAO_RT_Info_Tuple ** tuple_ptr_array,
   return 0;
 }
 
-
-
-// Accessor for original RT_Info data.
+/// Accessor for original RT_Info data.
 
 TAO_RT_Info_Ex &
 TAO_Reconfig_Scheduler_Entry::orig_rt_info_data ()
@@ -450,8 +429,7 @@ TAO_Reconfig_Scheduler_Entry::orig_rt_info_data ()
   return orig_rt_info_data_;
 }
 
-
-// Mutator for stored original RT_Info data.
+/// Mutator for stored original RT_Info data.
 
 void
 TAO_Reconfig_Scheduler_Entry::orig_rt_info_data (TAO_RT_Info_Ex &data)
@@ -469,7 +447,7 @@ TAO_Reconfig_Scheduler_Entry::orig_rt_info_data (TAO_RT_Info_Ex &data)
   this->orig_rt_info_data_.enabled = data.enabled;
 }
 
-// Accessor for actual RT_Info pointer.
+/// Accessor for actual RT_Info pointer.
 
 TAO_RT_Info_Ex *
 TAO_Reconfig_Scheduler_Entry::
@@ -478,8 +456,7 @@ actual_rt_info ()
   return this->actual_rt_info_;
 }
 
-
-// Mutator for actual RT_Info pointer.
+/// Mutator for actual RT_Info pointer.
 
 void
 TAO_Reconfig_Scheduler_Entry::actual_rt_info (TAO_RT_Info_Ex *rt_info)
@@ -487,8 +464,7 @@ TAO_Reconfig_Scheduler_Entry::actual_rt_info (TAO_RT_Info_Ex *rt_info)
   this->actual_rt_info_ = rt_info;
 }
 
-
-// Accessor for when the node was discovered in forward DFS traversal.
+/// Accessor for when the node was discovered in forward DFS traversal.
 
 long
 TAO_Reconfig_Scheduler_Entry::fwd_discovered () const
@@ -496,8 +472,7 @@ TAO_Reconfig_Scheduler_Entry::fwd_discovered () const
   return this->fwd_discovered_;
 }
 
-
-// Mutator for when the node was discovered in forward DFS traversal.
+/// Mutator for when the node was discovered in forward DFS traversal.
 
 void
 TAO_Reconfig_Scheduler_Entry::fwd_discovered (long l)
@@ -505,8 +480,7 @@ TAO_Reconfig_Scheduler_Entry::fwd_discovered (long l)
   this->fwd_discovered_ = l;
 }
 
-
-// Accessor for when the node was discovered in reverse DFS traversal.
+/// Accessor for when the node was discovered in reverse DFS traversal.
 
 long
 TAO_Reconfig_Scheduler_Entry::rev_discovered () const
@@ -514,8 +488,7 @@ TAO_Reconfig_Scheduler_Entry::rev_discovered () const
   return this->rev_discovered_;
 }
 
-
-// Mutator for when the node was discovered in reverse DFS traversal.
+/// Mutator for when the node was discovered in reverse DFS traversal.
 
 void
 TAO_Reconfig_Scheduler_Entry::rev_discovered (long l)
@@ -523,8 +496,7 @@ TAO_Reconfig_Scheduler_Entry::rev_discovered (long l)
   this->rev_discovered_ = l;
 }
 
-
-// Accessor for when the node was finished in forward DFS traversal.
+/// Accessor for when the node was finished in forward DFS traversal.
 
 long
 TAO_Reconfig_Scheduler_Entry::fwd_finished () const
@@ -532,8 +504,7 @@ TAO_Reconfig_Scheduler_Entry::fwd_finished () const
   return this->fwd_finished_;
 }
 
-
-// Mutator for when the node was finished in forward DFS traversal.
+/// Mutator for when the node was finished in forward DFS traversal.
 
 void
 TAO_Reconfig_Scheduler_Entry::fwd_finished (long l)
@@ -541,8 +512,7 @@ TAO_Reconfig_Scheduler_Entry::fwd_finished (long l)
   this->fwd_finished_ = l;
 }
 
-
-// Accessor for when the node was finished in reverse DFS traversal.
+/// Accessor for when the node was finished in reverse DFS traversal.
 
 long
 TAO_Reconfig_Scheduler_Entry::rev_finished () const
@@ -550,8 +520,7 @@ TAO_Reconfig_Scheduler_Entry::rev_finished () const
   return this->rev_finished_;
 }
 
-
-// Mutator for when the node was finished in reverse DFS traversal.
+/// Mutator for when the node was finished in reverse DFS traversal.
 
 void
 TAO_Reconfig_Scheduler_Entry::rev_finished (long l)
@@ -559,8 +528,7 @@ TAO_Reconfig_Scheduler_Entry::rev_finished (long l)
   this->rev_finished_ = l;
 }
 
-
-// Accessor for forward DFS traversal status of the node.
+/// Accessor for forward DFS traversal status of the node.
 
 TAO_Reconfig_Scheduler_Entry::DFS_Status
 TAO_Reconfig_Scheduler_Entry::fwd_dfs_status () const
@@ -568,8 +536,7 @@ TAO_Reconfig_Scheduler_Entry::fwd_dfs_status () const
   return this->fwd_dfs_status_;
 }
 
-
-// Mutator for forward DFS traversal status of the node.
+/// Mutator for forward DFS traversal status of the node.
 
 void
 TAO_Reconfig_Scheduler_Entry::
@@ -578,8 +545,7 @@ fwd_dfs_status (TAO_Reconfig_Scheduler_Entry::DFS_Status ds)
   this->fwd_dfs_status_ = ds;
 }
 
-
-// Accessor for DFS traversal status of the node.
+/// Accessor for DFS traversal status of the node.
 
 TAO_Reconfig_Scheduler_Entry::DFS_Status
 TAO_Reconfig_Scheduler_Entry::rev_dfs_status () const
@@ -587,8 +553,7 @@ TAO_Reconfig_Scheduler_Entry::rev_dfs_status () const
   return this->rev_dfs_status_;
 }
 
-
-// Mutator for DFS traversal status of the node.
+/// Mutator for DFS traversal status of the node.
 
 void
 TAO_Reconfig_Scheduler_Entry::
@@ -607,9 +572,8 @@ TAO_Reconfig_Scheduler_Entry::is_thread_delineator () const
   return this->is_thread_delineator_;
 }
 
-
-// Mutator for flag indicating whether node is a thread
-// delineator.
+/// Mutator for flag indicating whether node is a thread
+/// delineator.
 
 void
 TAO_Reconfig_Scheduler_Entry::is_thread_delineator (int i)
@@ -628,9 +592,8 @@ has_unresolved_remote_dependencies () const
   return this->has_unresolved_remote_dependencies_;
 }
 
-
-// Mutator for flag indicating whether node has unresolved remote
-// dependencies.
+/// Mutator for flag indicating whether node has unresolved remote
+/// dependencies.
 
 void
 TAO_Reconfig_Scheduler_Entry::has_unresolved_remote_dependencies (int i)
@@ -648,9 +611,8 @@ TAO_Reconfig_Scheduler_Entry::has_unresolved_local_dependencies () const
   return this->has_unresolved_local_dependencies_;
 }
 
-
-// Mutator for flag indicating whether node has unresolved local
-// dependencies.
+/// Mutator for flag indicating whether node has unresolved local
+/// dependencies.
 
 void
 TAO_Reconfig_Scheduler_Entry::has_unresolved_local_dependencies (int i)
@@ -659,7 +621,7 @@ TAO_Reconfig_Scheduler_Entry::has_unresolved_local_dependencies (int i)
 }
 
 /* WSOA merge - commented out
-// Accessor for effective period of corresponding RT_Info.
+/// Accessor for effective period of corresponding RT_Info.
 
 RtecScheduler::Period_t
 TAO_Reconfig_Scheduler_Entry::
@@ -753,19 +715,15 @@ TAO_RSE_Reset_Visitor::visit (TAO_Reconfig_Scheduler_Entry &rse)
   rse.aggregate_exec_time (rse.actual_rt_info ()->worst_case_execution_time);
   rse.current_admitted_tuple (0);
 
-  //WSOA merge - commented out
   // These settings are used for a conservative but
   // efficient approach to estimating utilization:
   // for an exact algorithm using frame merging,
   // other initial settings might be needed.
-  //rse.effective_exec_multiplier (0);
-  //rse.effective_period (0);
 
   return 0;
 }
 
-
-// Accessor for effective execution time of corresponding RT_Info.
+/// Accessor for effective execution time of corresponding RT_Info.
 
 RtecScheduler::Time
 TAO_Reconfig_Scheduler_Entry::aggregate_exec_time ()
@@ -773,8 +731,7 @@ TAO_Reconfig_Scheduler_Entry::aggregate_exec_time ()
   return this->aggregate_exec_time_;
 }
 
-
-// Mutator for effective execution time of corresponding RT_Info.
+/// Mutator for effective execution time of corresponding RT_Info.
 
 void
 TAO_Reconfig_Scheduler_Entry::aggregate_exec_time (RtecScheduler::Time t)
@@ -782,89 +739,80 @@ TAO_Reconfig_Scheduler_Entry::aggregate_exec_time (RtecScheduler::Time t)
   this->aggregate_exec_time_ = t;
 }
 
-// Accessor for the sum of periods for tuples directly associated
-// with the entry.
+/// Accessor for the sum of periods for tuples directly associated
+/// with the entry.
 RtecScheduler::Period_t
 TAO_Reconfig_Scheduler_Entry::orig_tuple_period_sum ()
 {
   return orig_tuple_period_sum_;
 }
 
-
-// Mutator for the sum of periods for tuples directly associated
-// with the entry.
+/// Mutator for the sum of periods for tuples directly associated
+/// with the entry.
 void
 TAO_Reconfig_Scheduler_Entry::orig_tuple_period_sum (RtecScheduler::Period_t p)
 {
   orig_tuple_period_sum_ = p;
 }
 
-
-// Accessor for the sum of periods for tuples propagated via
-// dependencies on other entries.
+/// Accessor for the sum of periods for tuples propagated via
+/// dependencies on other entries.
 RtecScheduler::Period_t
 TAO_Reconfig_Scheduler_Entry::prop_tuple_period_sum ()
 {
   return prop_tuple_period_sum_;
 }
 
-
-// Mutator for the sum of periods for tuples propagated via
-// dependencies on other entries.
+/// Mutator for the sum of periods for tuples propagated via
+/// dependencies on other entries.
 void
 TAO_Reconfig_Scheduler_Entry::prop_tuple_period_sum (RtecScheduler::Period_t p)
 {
   prop_tuple_period_sum_ = p;
 }
 
-
-//  Accessor for the number of tuples directly associated with the
-//  entry.
+///  Accessor for the number of tuples directly associated with the
+///  entry.
 u_int
 TAO_Reconfig_Scheduler_Entry::orig_tuple_count ()
 {
   return orig_tuple_count_;
 }
 
-
-//  Mutator for the number of tuples directly associated with the
-//  entry.
+///  Mutator for the number of tuples directly associated with the
+///  entry.
 void
 TAO_Reconfig_Scheduler_Entry::orig_tuple_count (u_int c)
 {
   orig_tuple_count_ = c;
 }
 
-
-// Accessor for the number of tuples propagated via dependencies on
-// other entries.
+/// Accessor for the number of tuples propagated via dependencies on
+/// other entries.
 u_int
 TAO_Reconfig_Scheduler_Entry::prop_tuple_count ()
 {
   return prop_tuple_count_;
 }
 
-
-// Mutator for the number of tuples propagated via dependencies on
-// other entries.
+/// Mutator for the number of tuples propagated via dependencies on
+/// other entries.
 void
 TAO_Reconfig_Scheduler_Entry::prop_tuple_count (u_int c)
 {
   prop_tuple_count_ = c;
 }
 
-
-// Accessor for the set of tuples directly associated with the
-// entry.
+/// Accessor for the set of tuples directly associated with the
+/// entry.
 TUPLE_SET &
 TAO_Reconfig_Scheduler_Entry::orig_tuple_subset ()
 {
   return orig_tuple_subset_;
 }
 
-
-// Accessor for the set of tuples propagated via dependencies on
-// other entries.
+/// Accessor for the set of tuples propagated via dependencies on
+/// other entries.
 TUPLE_SET &
 TAO_Reconfig_Scheduler_Entry::prop_tuple_subset ()
 {
@@ -885,7 +833,7 @@ TAO_Reconfig_Scheduler_Entry::current_admitted_tuple (TAO_RT_Info_Tuple * t)
   current_admitted_tuple_ = t;
 }
 
-// Accessor for flag indicating whether or not node is enabled.
+/// Accessor for flag indicating whether or not node is enabled.
 
 RtecScheduler::RT_Info_Enabled_Type_t
 TAO_Reconfig_Scheduler_Entry::enabled_state () const
@@ -893,8 +841,7 @@ TAO_Reconfig_Scheduler_Entry::enabled_state () const
   return this->enabled_;
 }
 
-
-// Mutator for flag indicating whether or not node is enabled.
+/// Mutator for flag indicating whether or not node is enabled.
 
 void
 TAO_Reconfig_Scheduler_Entry::
@@ -939,9 +886,9 @@ TAO_Reconfig_Sched_Strategy_Base::comp_tuple_finish_times (const void *first, co
   return TAO_Reconfig_Sched_Strategy_Base::comp_entry_finish_times(first_entry,second_entry);
 }
 
-// Ordering function to compare the DFS finish times of
-// two task entries, so qsort orders these in topological
-// order, with the higher times *first*
+/// Ordering function to compare the DFS finish times of
+/// two task entries, so qsort orders these in topological
+/// order, with the higher times *first*
 int
 TAO_Reconfig_Sched_Strategy_Base::comp_entry_finish_times (const void *first, const void *second)
 {
@@ -1011,10 +958,9 @@ TAO_Reconfig_Sched_Strategy_Base::is_critical (TAO_RT_Info_Tuple &t)
          ? 1 : 0;
 }
 
-
-// Compares two entries by subpriority alone.  Returns -1 if the first
-// one is higher, 0 if they're the same, and 1 if the second one is
-// higher.
+/// Compares two entries by subpriority alone.  Returns -1 if the first
+/// one is higher, 0 if they're the same, and 1 if the second one is
+/// higher.
 
 int
 TAO_Reconfig_Sched_Strategy_Base::compare_subpriority (TAO_Reconfig_Scheduler_Entry &lhs,
@@ -1057,15 +1003,10 @@ TAO_Reconfig_Sched_Strategy_Base::compare_subpriority (TAO_Reconfig_Scheduler_En
   return 0;
 }
 
-
-////////////////////////////////////////////////
-// class TAO_MUF_FAIR_Reconfig_Sched_Strategy //
-////////////////////////////////////////////////
-
-// Ordering function used to qsort an array of TAO_RT_Info_Tuple
-// pointers into a total <priority, subpriority> ordering.  Returns -1
-// if the first one is higher, 0 if they're the same, and 1 if the
-// second one is higher.
+/// Ordering function used to qsort an array of TAO_RT_Info_Tuple
+/// pointers into a total <priority, subpriority> ordering.  Returns -1
+/// if the first one is higher, 0 if they're the same, and 1 if the
+/// second one is higher.
 
 int
 TAO_MUF_FAIR_Reconfig_Sched_Strategy::total_priority_comp (const void *s, const void *t)
@@ -1113,11 +1054,10 @@ TAO_MUF_FAIR_Reconfig_Sched_Strategy::total_priority_comp (const void *s, const 
     }
 }
 
-
-// Ordering function used to qsort an array of RT_Info_Tuple
-// pointers into a total ordering for admission control.  Returns
-// -1 if the first one is higher, 0 if they're the same, and 1 if
-// the second one is higher.
+/// Ordering function used to qsort an array of RT_Info_Tuple
+/// pointers into a total ordering for admission control.  Returns
+/// -1 if the first one is higher, 0 if they're the same, and 1 if
+/// the second one is higher.
 
 int
 TAO_MUF_FAIR_Reconfig_Sched_Strategy::total_admission_comp (const void *s,
@@ -1191,9 +1131,8 @@ TAO_MUF_FAIR_Reconfig_Sched_Strategy::total_admission_comp (const void *s,
   return 0;
 }
 
-
-// Compares two RT_Info entries by priority alone.  Returns -1 if the
-// first one is higher, 0 if they're the same, and 1 if the second one is higher.
+/// Compares two RT_Info entries by priority alone.  Returns -1 if the
+/// first one is higher, 0 if they're the same, and 1 if the second one is higher.
 
 int
 TAO_MUF_FAIR_Reconfig_Sched_Strategy::compare_priority (TAO_Reconfig_Scheduler_Entry &lhs,
@@ -1215,9 +1154,8 @@ TAO_MUF_FAIR_Reconfig_Sched_Strategy::compare_priority (TAO_Reconfig_Scheduler_E
   return 0;
 }
 
-
-// Compares two RT_Info tuples by priority alone.  Returns -1 if the
-// first one is higher, 0 if they're the same, and 1 if the second one is higher.
+/// Compares two RT_Info tuples by priority alone.  Returns -1 if the
+/// first one is higher, 0 if they're the same, and 1 if the second one is higher.
 
 int
 TAO_MUF_FAIR_Reconfig_Sched_Strategy::compare_priority (TAO_RT_Info_Tuple &lhs,
@@ -1237,9 +1175,8 @@ TAO_MUF_FAIR_Reconfig_Sched_Strategy::compare_priority (TAO_RT_Info_Tuple &lhs,
   return 0;
 }
 
-
-// Fills in a static dispatch configuration for a priority level, based
-// on the operation characteristics of a representative scheduling entry.
+/// Fills in a static dispatch configuration for a priority level, based
+/// on the operation characteristics of a representative scheduling entry.
 
 int
 TAO_MUF_FAIR_Reconfig_Sched_Strategy::assign_config (RtecScheduler::Config_Info &info,
@@ -1256,15 +1193,10 @@ TAO_MUF_FAIR_Reconfig_Sched_Strategy::assign_config (RtecScheduler::Config_Info 
   return 0;
 }
 
-///////////////////////////////////////////////////
-// class TAO_RMS_FAIR_Reconfig_Sched_Strategy //
-///////////////////////////////////////////////////
-
-
-// Ordering function used to qsort an array of TAO_RT_Info_Tuple
-// pointers into a total <priority, subpriority> ordering.  Returns -1
-// if the first one is higher, 0 if they're the same, and 1 if the
-// second one is higher.
+/// Ordering function used to qsort an array of TAO_RT_Info_Tuple
+/// pointers into a total <priority, subpriority> ordering.  Returns -1
+/// if the first one is higher, 0 if they're the same, and 1 if the
+/// second one is higher.
 
 int
 TAO_RMS_FAIR_Reconfig_Sched_Strategy::total_priority_comp (const void *s, const void *t)
@@ -1315,11 +1247,10 @@ TAO_RMS_FAIR_Reconfig_Sched_Strategy::total_priority_comp (const void *s, const 
     }
 }
 
-
-// Ordering function used to qsort an array of RT_Info_Tuple
-// pointers into a total ordering for admission control.  Returns
-// -1 if the first one is higher, 0 if they're the same, and 1 if
-// the second one is higher.
+/// Ordering function used to qsort an array of RT_Info_Tuple
+/// pointers into a total ordering for admission control.  Returns
+/// -1 if the first one is higher, 0 if they're the same, and 1 if
+/// the second one is higher.
 
 int
 TAO_RMS_FAIR_Reconfig_Sched_Strategy::total_admission_comp (const void *s,
@@ -1394,9 +1325,8 @@ TAO_RMS_FAIR_Reconfig_Sched_Strategy::total_admission_comp (const void *s,
   return 0;
 }
 
-
-// Compares two RT_Info entries by criticality alone.  Returns -1 if the
-// first one is higher, 0 if they're the same, and 1 if the second one is higher.
+/// Compares two RT_Info entries by criticality alone.  Returns -1 if the
+/// first one is higher, 0 if they're the same, and 1 if the second one is higher.
 
 int
 TAO_RMS_FAIR_Reconfig_Sched_Strategy::compare_criticality(TAO_Reconfig_Scheduler_Entry &lhs,
@@ -1408,8 +1338,8 @@ TAO_RMS_FAIR_Reconfig_Sched_Strategy::compare_criticality(TAO_Reconfig_Scheduler
   return 0;
 }
 
-// Compares two RT_Info entries by criticality alone.  Returns -1 if the
-// first one is higher, 0 if they're the same, and 1 if the second one is higher.
+/// Compares two RT_Info entries by criticality alone.  Returns -1 if the
+/// first one is higher, 0 if they're the same, and 1 if the second one is higher.
 int
 TAO_RMS_FAIR_Reconfig_Sched_Strategy::compare_criticality(TAO_RT_Info_Tuple &,
                                                      TAO_RT_Info_Tuple &)
@@ -1418,8 +1348,8 @@ TAO_RMS_FAIR_Reconfig_Sched_Strategy::compare_criticality(TAO_RT_Info_Tuple &,
   return 0;
 }
 
-// Compares two RT_Info entries by priority alone.  Returns -1 if the
-// first one is higher, 0 if they're the same, and 1 if the second one is higher.
+/// Compares two RT_Info entries by priority alone.  Returns -1 if the
+/// first one is higher, 0 if they're the same, and 1 if the second one is higher.
 
 int
 TAO_RMS_FAIR_Reconfig_Sched_Strategy::compare_priority (TAO_Reconfig_Scheduler_Entry &lhs,
@@ -1439,9 +1369,8 @@ TAO_RMS_FAIR_Reconfig_Sched_Strategy::compare_priority (TAO_Reconfig_Scheduler_E
   return 0;
 }
 
-
-// Compares two RT_Info tuples by priority alone.  Returns -1 if the
-// first one is higher, 0 if they're the same, and 1 if the second one is higher.
+/// Compares two RT_Info tuples by priority alone.  Returns -1 if the
+/// first one is higher, 0 if they're the same, and 1 if the second one is higher.
 
 int
 TAO_RMS_FAIR_Reconfig_Sched_Strategy::compare_priority (TAO_RT_Info_Tuple &lhs,
@@ -1461,9 +1390,8 @@ TAO_RMS_FAIR_Reconfig_Sched_Strategy::compare_priority (TAO_RT_Info_Tuple &lhs,
   return 0;
 }
 
-
-// Fills in a static dispatch configuration for a priority level, based
-// on the operation characteristics of a representative scheduling entry.
+/// Fills in a static dispatch configuration for a priority level, based
+/// on the operation characteristics of a representative scheduling entry.
 
 int
 TAO_RMS_FAIR_Reconfig_Sched_Strategy::assign_config (RtecScheduler::Config_Info &info,
@@ -1480,15 +1408,10 @@ TAO_RMS_FAIR_Reconfig_Sched_Strategy::assign_config (RtecScheduler::Config_Info 
   return 0;
 }
 
-///////////////////////////////////////////////////
-// class TAO_RMS_MLF_Reconfig_Sched_Strategy //
-///////////////////////////////////////////////////
-
-
-// Ordering function used to qsort an array of TAO_RT_Info_Tuple
-// pointers into a total <priority, subpriority> ordering.  Returns -1
-// if the first one is higher, 0 if they're the same, and 1 if the
-// second one is higher.
+/// Ordering function used to qsort an array of TAO_RT_Info_Tuple
+/// pointers into a total <priority, subpriority> ordering.  Returns -1
+/// if the first one is higher, 0 if they're the same, and 1 if the
+/// second one is higher.
 
 int
 TAO_RMS_MLF_Reconfig_Sched_Strategy::total_priority_comp (const void *s, const void *t)
@@ -1539,11 +1462,10 @@ TAO_RMS_MLF_Reconfig_Sched_Strategy::total_priority_comp (const void *s, const v
     }
 }
 
-
-// Ordering function used to qsort an array of RT_Info_Tuple
-// pointers into a total ordering for admission control.  Returns
-// -1 if the first one is higher, 0 if they're the same, and 1 if
-// the second one is higher.
+/// Ordering function used to qsort an array of RT_Info_Tuple
+/// pointers into a total ordering for admission control.  Returns
+/// -1 if the first one is higher, 0 if they're the same, and 1 if
+/// the second one is higher.
 
 int
 TAO_RMS_MLF_Reconfig_Sched_Strategy::total_admission_comp (const void *s,
@@ -1618,9 +1540,8 @@ TAO_RMS_MLF_Reconfig_Sched_Strategy::total_admission_comp (const void *s,
   return 0;
 }
 
-
-// Compares two RT_Info entries by criticality alone.  Returns -1 if the
-// first one is higher, 0 if they're the same, and 1 if the second one is higher.
+/// Compares two RT_Info entries by criticality alone.  Returns -1 if the
+/// first one is higher, 0 if they're the same, and 1 if the second one is higher.
 
 int
 TAO_RMS_MLF_Reconfig_Sched_Strategy::compare_criticality(TAO_Reconfig_Scheduler_Entry &lhs,
@@ -1642,8 +1563,8 @@ TAO_RMS_MLF_Reconfig_Sched_Strategy::compare_criticality(TAO_Reconfig_Scheduler_
     }
 }
 
-// Compares two RT_Info entries by criticality alone.  Returns -1 if the
-// first one is higher, 0 if they're the same, and 1 if the second one is higher.
+/// Compares two RT_Info entries by criticality alone.  Returns -1 if the
+/// first one is higher, 0 if they're the same, and 1 if the second one is higher.
 int
 TAO_RMS_MLF_Reconfig_Sched_Strategy::compare_criticality(TAO_RT_Info_Tuple &lhs,
                                                              TAO_RT_Info_Tuple &rhs)
@@ -1662,8 +1583,8 @@ TAO_RMS_MLF_Reconfig_Sched_Strategy::compare_criticality(TAO_RT_Info_Tuple &lhs,
     }
 }
 
-// Compares two RT_Info entries by priority alone.  Returns -1 if the
-// first one is higher, 0 if they're the same, and 1 if the second one is higher.
+/// Compares two RT_Info entries by priority alone.  Returns -1 if the
+/// first one is higher, 0 if they're the same, and 1 if the second one is higher.
 
 int
 TAO_RMS_MLF_Reconfig_Sched_Strategy::compare_priority (TAO_Reconfig_Scheduler_Entry &lhs,
@@ -1694,9 +1615,8 @@ TAO_RMS_MLF_Reconfig_Sched_Strategy::compare_priority (TAO_Reconfig_Scheduler_En
   return 0;
 }
 
-
-// Compares two RT_Info tuples by priority alone.  Returns -1 if the
-// first one is higher, 0 if they're the same, and 1 if the second one is higher.
+/// Compares two RT_Info tuples by priority alone.  Returns -1 if the
+/// first one is higher, 0 if they're the same, and 1 if the second one is higher.
 
 int
 TAO_RMS_MLF_Reconfig_Sched_Strategy::compare_priority (TAO_RT_Info_Tuple &lhs,
@@ -1731,8 +1651,8 @@ TAO_RMS_MLF_Reconfig_Sched_Strategy::compare_priority (TAO_RT_Info_Tuple &lhs,
   return 0;
 }
 
-// Fills in a static dispatch configuration for a priority level, based
-// on the operation characteristics of a representative scheduling entry.
+/// Fills in a static dispatch configuration for a priority level, based
+/// on the operation characteristics of a representative scheduling entry.
 
 int
 TAO_RMS_MLF_Reconfig_Sched_Strategy::assign_config (RtecScheduler::Config_Info &info,

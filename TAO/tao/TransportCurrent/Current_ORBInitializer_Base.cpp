@@ -51,7 +51,6 @@ namespace TAO
     Current_ORBInitializer_Base::post_init (
       PortableInterceptor::ORBInitInfo_ptr)
     {
-      // do nothing
     }
 
   }

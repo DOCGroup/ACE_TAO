@@ -228,7 +228,6 @@ class Event_List_Link_impl : public virtual OBV_Event_List_Link,
   Event_List_Link *get_next_link ();
 
   void attach_next_link (Event_List_Link * chain);
-  // Attach a chain at the end.
 };
 
 class Event_List_Link_factory : public CORBA::ValueFactoryBase
@@ -295,15 +294,14 @@ class Event_List_Iterator
   void init (Event_List *list);
 
   Event *next ();
-  // Get pointer to the current event.
 
+  /// Sets the Event_var argument to the current event.
+  /// This forces proper memory management in the user code, as the Event_var
+  /// could be stored beyond the life time of the iterator.
   CORBA::Boolean next (Event_var &event);
-  // Sets the Event_var argument to the current event.
-  // This forces proper memory management in the user code, as the Event_var
-  // could be stored beyond the life time of the iterator.
 
+  /// Walks one event ahead.
   void advance ();
-  // Walks one event ahead.
 
  private:
   Event_List_Link_var current_;
@@ -425,8 +423,8 @@ class Criterion_List_Iterator
   void init (Criterion_List *list);
 
   Criterion *next ();
-  // Get pointer to the current Criterion.
 
+  /// Walks one Criterion ahead.
   void advance ();
   // Walks one Criterion ahead.
 

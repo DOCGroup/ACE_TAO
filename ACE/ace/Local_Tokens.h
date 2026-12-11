@@ -1,6 +1,5 @@
 // -*- C++ -*-
 
-//=============================================================================
 /**
  *  @file    Local_Tokens.h
  *
@@ -27,7 +26,7 @@
  *   12. ACE_RW_Token : public ACE_Tokens
  *   a. ACE_Token_Name
  *
- *  Note that the locking classes defined in this file are *not*
+ *  @note The locking classes defined in this file are *not*
  *  intended to be used as general-purpose synchronization
  *  mechanisms, such as mutexes or semaphores.  Instead, you should
  *  use the ACE_Recursive_Thread_Mutex, ACE_Thread_Mutex,
@@ -35,7 +34,6 @@
  *  $ACE_ROOT/ace/Synch.h or the
  *  ACE_Token that's defined in $ACE_ROOT/ace/Token.h.
  */
-//=============================================================================
 
 #ifndef ACE_LOCAL_MUTEX_H
 #define ACE_LOCAL_MUTEX_H
@@ -111,14 +109,11 @@ public:
   /// Null constructor.
   ACE_TPQ_Entry ();
 
-  /// Constructor.
   ACE_TPQ_Entry (const ACE_Token_Proxy *proxy,
                  const ACE_TCHAR *client_id);
 
-  /// Copy constructor.
   ACE_TPQ_Entry (const ACE_TPQ_Entry &rhs);
 
-  /// Destructor.
   ~ACE_TPQ_Entry ();
 
   /// Copy operator use by the queue.
@@ -160,7 +155,7 @@ public:
   /// Dump the state of the class.
   void dump () const;
 
-  // = Used to block the thread if an acquire fails with EWOULDBLOCK.
+  /// Synchronize threads blocked after an acquire returns EWOULDBLOCK.
   ACE_TOKEN_CONST::COND_VAR cond_var_;
   ACE_TOKEN_CONST::MUTEX lock_;
 
@@ -261,10 +256,8 @@ class ACE_Token_Proxy_Queue;
 class ACE_Export ACE_TPQ_Iterator
 {
 public:
-  /// Constructor.
   ACE_TPQ_Iterator (ACE_Token_Proxy_Queue &q);
 
-  /// Destructor.
   ~ACE_TPQ_Iterator () = default;
 
   /// Pass back the @a next_item.
@@ -303,10 +296,8 @@ class ACE_Export ACE_Token_Proxy_Queue
 public:
   friend class ACE_TPQ_Iterator;
 
-  /// Constructor.
   ACE_Token_Proxy_Queue ();
 
-  /// Destructor.
   ~ACE_Token_Proxy_Queue () = default;
 
   /**
@@ -319,9 +310,6 @@ public:
 
   /// Top of the queue.
   const ACE_TPQ_Entry* head ();
-
-//  int member (const ACE_TCHAR *id);
-  // Is this id in the waiter list?
 
   /// Remove the top waiter.
   void dequeue ();
@@ -371,7 +359,6 @@ public:
   /// Null constructor.
   ACE_Tokens ();
 
-  /// Destructor
   virtual ~ACE_Tokens () = default;
 
   /// No implementation.
@@ -396,7 +383,8 @@ public:
   /// Remove the caller from the waiter list.
   void remove (ACE_TPQ_Entry *caller);
 
-  // = Accessor methods.
+  /// @name Token accessors
+  /// @{
 
   /// Stack of owners.
   using OWNER_STACK = ACE_Unbounded_Stack<ACE_TPQ_Entry *>;
@@ -423,11 +411,14 @@ public:
 
   /// Token name.
   const ACE_TCHAR* name ();
+  /// @}
 
-  // = Reference counting.  These are only called by the
-  // Token_Manager.
+  /// @name Reference counting
+  /// These methods are only called by ACE_Token_Manager.
+  /// @{
   void inc_reference ();
   int dec_reference ();
+  /// @}
 
   /// Dump the state of the class.
   void dump () const;
@@ -446,14 +437,16 @@ public:
    */
   virtual int type () const = 0;
 
-  // = The following methods allow the deadlock detection algorithm to
-  // check if this token has been visited.
+  /// @name Deadlock detection
+  /// Track whether this token has been visited by the deadlock detector.
+  /// @{
 
   /// Mark or unmark the token as visited.
   void visit (int v);
 
   /// Check if the token has been visited.
   int visited ();
+  /// @}
 
   /// All the data of the current owner.
   ACE_TPQ_Entry *owner ();
@@ -505,9 +498,9 @@ public:
   // token.
 
   /**
-   * Returns 0 on success, -1 on failure with <ACE_Log_Msg::errnum> as
+   * Returns 0 on success, -1 on failure with @c ACE_Log_Msg::errnum as
    * the reason.  If errnum == EWOULDBLOCK, and notify == 1,
-   * <ACE_Token_Proxy::sleep_hook> has been called on the current
+   * @c ACE_Token_Proxy::sleep_hook has been called on the current
    * owner of the token.  If ignore_deadlock is passed as 1 and errnum
    * == EDEADLK, then deadlock was detected via ace_token_manager.
    */
@@ -522,20 +515,20 @@ public:
    * An optimized method that efficiently reacquires the token if no
    * other threads are waiting.  This is useful for situations where
    * you don't want to degrade the quality of service if there are
-   * other threads waiting to get the token.  If <requeue_position> ==
+   * other threads waiting to get the token.  If @c requeue_position ==
    * -1 and there are other threads waiting to obtain the token we are
-   * queued at the end of the list of waiters.  If <requeue_position>
+   * queued at the end of the list of waiters.  If @c requeue_position
    * > -1 then it indicates how many entries to skip over before
    * inserting our thread into the list of waiters (e.g.,
-   * <requeue_position> == 0 means "insert at front of the queue").
+   * @c requeue_position == 0 means "insert at front of the queue").
    * Renew has the rather odd semantics such that if there are other
    * waiting threads it will give up the token even if the
    * nesting_level_ > 1.  I'm not sure if this is really the right
    * thing to do (since it makes it possible for shared data to be
    * changed unexpectedly) so use with caution...  Returns 0 on
-   * success, -1 on failure with <ACE_Log_Msg::errnum> as the reason.
+   * success, -1 on failure with @c ACE_Log_Msg::errnum as the reason.
    * If errnum == EWOULDBLOCK, and notify == 1,
-   * <ACE_Token_Proxy::sleep_hook> has been called on the current
+   * @c ACE_Token_Proxy::sleep_hook has been called on the current
    * owner of the token.
    */
   virtual int renew (ACE_TPQ_Entry *caller,
@@ -600,9 +593,9 @@ public:
   // token.
 
   /**
-   * Returns 0 on success, -1 on failure with <ACE_Log_Msg::errnum> as
+   * Returns 0 on success, -1 on failure with @c ACE_Log_Msg::errnum as
    * the reason.  If errnum == EWOULDBLOCK, and notify == 1,
-   * <ACE_Token_Proxy::sleep_hook> has been called on the current
+   * @c ACE_Token_Proxy::sleep_hook has been called on the current
    * owner of the token.  If @a ignore_deadlock is passed as 1 and errnum
    * == EDEADLK, then deadlock was detected via ACE_Token_Manager.
    */
@@ -617,20 +610,20 @@ public:
    * An optimized method that efficiently reacquires the token if no
    * other threads are waiting.  This is useful for situations where
    * you don't want to degrade the quality of service if there are
-   * other threads waiting to get the token.  If <requeue_position> ==
+   * other threads waiting to get the token.  If @c requeue_position ==
    * -1 and there are other threads waiting to obtain the token we are
-   * queued at the end of the list of waiters.  If <requeue_position>
+   * queued at the end of the list of waiters.  If @c requeue_position
    * > -1 then it indicates how many entries to skip over before
    * inserting our thread into the list of waiters (e.g.,
-   * <requeue_position> == 0 means "insert at front of the queue").
+   * @c requeue_position == 0 means "insert at front of the queue").
    * Renew has the rather odd semantics such that if there are other
    * waiting threads it will give up the token even if the
    * nesting_level_ > 1.  I'm not sure if this is really the right
    * thing to do (since it makes it possible for shared data to be
    * changed unexpectedly) so use with caution...  Returns 0 on
-   * success, -1 on failure with <ACE_Log_Msg::errnum> as the reason.
+   * success, -1 on failure with @c ACE_Log_Msg::errnum as the reason.
    * If errnum == EWOULDBLOCK, and notify == 1,
-   * <ACE_Token_Proxy::sleep_hook> has been called on the current
+   * @c ACE_Token_Proxy::sleep_hook has been called on the current
    * owner of the token.
    */
   virtual int renew (ACE_TPQ_Entry *caller,
@@ -681,20 +674,18 @@ protected:
  *
  * For now, this is just a string.  We need a string class
  * anyway to use in ACE_Map_Manager.  Having this class
- * (instead of <ACE_SString>) allows us to easily change if
+ * (instead of @c ACE_SString) allows us to easily change if
  * needed.  For instance, we may choose to identify tokens by
  * name and *type* in the future.
  */
 class ACE_Export ACE_Token_Name
 {
 public:
-  /// Construction.
   ACE_Token_Name (const ACE_TCHAR *token_name = nullptr);
 
   /// Copy construction.
   ACE_Token_Name (const ACE_Token_Name &rhs);
 
-  /// Destructor.
   virtual ~ACE_Token_Name ();
 
   /// Copy.
@@ -735,7 +726,7 @@ private:
  * To add a new type of token (e.g. semaphore), this class is not
  * changed.  See ACE_Token_Manager for details.
  * Tokens (e.g. ACE_Mutex_Token) assume that it can always call
- * <ACE_Token_Proxy::token_acquired> on a new token owner.  This
+ * @c ACE_Token_Proxy::token_acquired on a new token owner.  This
  * is not a problem for synchronous use of token proxies (that is,
  * when acquires block until successful.)  However, for
  * implementations of the Token Server, which may use asynch
@@ -747,17 +738,18 @@ class ACE_Export ACE_Token_Proxy
 {
 public:
   friend class ACE_Token_Manager;
-  friend class ACE_Token_Invariant_Manager; // For testing.
+  /// Grants the invariant test access to private members.
+  friend class ACE_Token_Invariant_Manager;
 
-  // Initialization and termination methods.
-  /// Construction.
+  /// @name Initialization and termination
+  /// @{
   ACE_Token_Proxy ();
 
-  /// Destructor.
   virtual ~ACE_Token_Proxy ();
+  /// @}
 
   /**
-   * Open the <ACE_Token>.
+   * Open the @c ACE_Token.
    * @param name The string uniquely identifying the token.
    * @param ignore_deadlock Can be 1 to disable deadlock notifications.
    * @param debug Prints debug messages.
@@ -766,12 +758,10 @@ public:
                     int ignore_deadlock = 0,
                     int debug = 0);
 
-  // = The following methods have implementations which are
-  // independent of the token semantics (mutex, rwlock, etc.)  They
-  // forward operations to the underlying token and perform the
-  // necessary blocking semantics for operations (condition variables
-  // etc.)  This allows reuse of the blocking code as well as having
-  // multiple proxies to the same token.
+  /// @name Token operations
+  /// These methods forward to the underlying token and provide blocking
+  /// behavior shared by mutex and reader/writer proxies.
+  /// @{
 
   /// Calls acquire on the token.  Blocks the calling thread if would
   /// block.
@@ -797,28 +787,30 @@ public:
                       ACE_Synch_Options::defaults);
 
   /// Since the locking mechanism doesn't support read locks then this
-  /// just calls <acquire>.
+  /// just calls @c acquire.
   virtual int acquire_read (int notify = 0,
                             void (*sleep_hook)(void *) = 0,
                             ACE_Synch_Options &options =
                             ACE_Synch_Options::defaults);
 
   /// Since the locking mechanism doesn't support write locks then this
-  /// just calls <acquire>.
+  /// just calls @c acquire.
   virtual int acquire_write (int notify = 0,
                              void (*sleep_hook)(void *) = 0,
                              ACE_Synch_Options &options =
                              ACE_Synch_Options::defaults);
 
   /// Since the locking mechanism doesn't support read locks then this
-  /// just calls <tryacquire>.
+  /// just calls @c tryacquire.
   virtual int tryacquire_read (void (*sleep_hook)(void *) = 0);
 
   /// Since the locking mechanism doesn't support write locks then this
-  /// just calls <tryacquire>.
+  /// just calls @c tryacquire.
   virtual int tryacquire_write (void (*sleep_hook)(void *) = 0);
+  /// @}
 
-  // = Utility methods.
+  /// @name Utility methods
+  /// @{
 
   /// Get the client id of the proxy.  This is implemented as
   /// thread-specific data.
@@ -842,7 +834,7 @@ public:
   virtual const ACE_TCHAR *name () const;
 
   /**
-   * This should really be called <someone_waiting>.  This is called
+   * This should really be called @c someone_waiting.  This is called
    * by ACE_Token_xx's when another proxy enters the waiting list and
    * requests that the current token holder be notified.
    */
@@ -868,6 +860,7 @@ public:
    * default implementation returns 0.
    */
   virtual int type () const;
+  /// @}
 
 protected:
   /// Duplication.

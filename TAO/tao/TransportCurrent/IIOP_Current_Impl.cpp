@@ -16,11 +16,6 @@ namespace TAO
 {
   namespace Transport
   {
-    /// Obtains the IIOP_Connection_Handler associated with the
-    /// Transport. Will throw NoContext if the (selected) transport
-    /// () == 0, or if transport->connection_handler () == 0. Will
-    /// throw NoContext, if no transport has been selected yet.
-
     TAO_IIOP_Connection_Handler*
     IIOP_Current_Impl::handler ()
     {

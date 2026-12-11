@@ -128,8 +128,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                          false);  // wait for completion
 
       orb->destroy ();
-
-      //delete client;
     }
   catch (const CORBA::Exception& ex)
     {

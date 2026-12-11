@@ -48,8 +48,8 @@ public:
   /// Destructor.
   ~TAO_UIPMC_Endpoint () override;
 
-  // = Implementation of abstract TAO_Endpoint methods.  See
-  // Endpoint.h for their documentation.
+  /// @name TAO_Endpoint methods
+  /// @{
 
   TAO_Endpoint *next () override;
   int addr_to_string (char *buffer, size_t length) override;
@@ -63,10 +63,10 @@ public:
 
   /// Return a hash value for this object.
   CORBA::ULong hash () override;
+  /// @}
 
-  // Allocates memory and returns a copy of <this>
-
-  // = UIPMC_Endpoint-specific methods.
+  /// @name UIPMC_Endpoint-specific methods
+  /// @{
 
   /// Return a reference to the  object_addr .
   const ACE_INET_Addr &object_addr () const;
@@ -82,7 +82,8 @@ public:
   CORBA::UShort port () const;
 
   /// Set the port number.
-  CORBA::UShort port (CORBA::UShort p); //@@ Frank - deprecate this.
+  /// @todo Deprecate this method.
+  CORBA::UShort port (CORBA::UShort p);
 
   //TAO_UIPMC_Connection_Handler *&hint ();
   // Access to our <hint_>.
@@ -91,6 +92,7 @@ public:
 
   /// Return the preferred network interface if any.
   const char *preferred_network () const;
+  /// @}
 
   /// Transform this endpoint into (potentially) a chain of endpoints
   /// in preferrence order of specific local interface bind address (if

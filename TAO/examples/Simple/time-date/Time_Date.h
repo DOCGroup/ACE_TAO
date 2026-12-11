@@ -60,7 +60,7 @@ public:
  *
  * @brief Define a class that dynamically links the Time_Date service
  *        into a server process via the @c ACE_Service_Configurator.
- *        Note that this assumes the ORB has been linked previously.
+ *        @note This assumes the ORB has been linked previously.
  */
 class ACE_Svc_Export Time_Date_Servant : public ACE_Service_Object
 {
@@ -85,8 +85,8 @@ private:
   ACE_CString orb_;
 };
 
-// The following Factory is used by the <ACE_Service_Config> and
-// dll_orb.conf file to dynamically initialize the state of the
-// Time_Date service.
+/// The following Factory is used by @c ACE_Service_Config and the
+/// dll_orb.conf file to dynamically initialize the state of the
+/// Time_Date service.
 ACE_SVC_FACTORY_DECLARE (DLL_ORB)
 ACE_SVC_FACTORY_DECLARE (Time_Date_Servant)

@@ -39,29 +39,27 @@ class HTTP_Handler_Factory;
  */
 class HTTP_Handler : protected JAWS_IO_Handler
 {
-  // Friend I/O classes. Can call protected methods.
   friend class JAWS_Synch_IO;
   friend class JAWS_Synch_IO_No_Cache;
   friend class JAWS_Asynch_IO;
 
-  // Factories
   friend class Asynch_HTTP_Handler_Factory;
   friend class Synch_HTTP_Handler_Factory;
   friend class No_Cache_Synch_HTTP_Handler_Factory;
 
 public:
   /**
-   * The handler is initialized with a connection <handle> of a new
-   * client and any <initial_data> that came across. The
-   * <initial_data> block will be of MAX_REQUEST_SIZE and the number
-   * of bytes in <initial_data> can be found from
-   * <initial_data>.length ()
+   * The handler is initialized with a connection @c handle of a new
+   * client and any @c initial_data that came across. The
+   * @c initial_data block will be of MAX_REQUEST_SIZE and the number
+   * of bytes in @c initial_data can be found from
+   * @c initial_data.length ()
    */
   virtual void open (ACE_HANDLE handle,
                      ACE_Message_Block &initial_data);
 
 protected:
-  /// The constructor is passed the factory that created <this> and the
+  /// The constructor is passed the factory that created @c this and the
   /// IO mechanism that the handler should use.
   HTTP_Handler (JAWS_IO &io,
                 HTTP_Handler_Factory &factory);
@@ -167,8 +165,6 @@ public:
                              JAWS_IO &io);
 };
 
-//--------------Added a factory for SYNCH IO without caching
-
 /**
  * @class No_Cache_Synch_HTTP_Handler_Factory
  *
@@ -211,7 +207,7 @@ public:
                              JAWS_IO &io);
 
   /**
-   * <open> is called by <ACE_Asynch_Acceptor> to initialize a new
+   * @c open() is called by @c ACE_Asynch_Acceptor to initialize a new
    * instance of ACE_Service_Handler that has been created after the a
    * new connection is accepted.
    *

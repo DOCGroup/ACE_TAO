@@ -7,12 +7,12 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-/* Base class for all the File I/O tests. */
+/// Base class for all file I/O tests.
 
 class IO_Test
 {
 public:
-  // Initialize the test name
+  /// Initializes the test name.
   IO_Test (const char *name,
            ACE_Profile_Timer &tm);
 
@@ -31,7 +31,7 @@ protected:
   // Name of the test
   const char *name_;
 
-  // Reference to a timer
+  /// Reference to the shared timer.
   ACE_Profile_Timer &tm_;
 };
 

@@ -55,7 +55,7 @@ public:
   /// Destructor
   ~TAO_Notify_Tests_Consumer_T ();
 
-  /// For backward compatibility. use <get_proxy> instead.
+  /// For backward compatibility. Use @c get_proxy() instead.
   Proxy_Traits_PTR get_proxy_supplier ();
 
   /// Send subscription_change

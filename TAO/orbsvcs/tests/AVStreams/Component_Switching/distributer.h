@@ -19,9 +19,7 @@
 
 /**
  * @class Signal_Handler
- TITLE
- * This class Handles the SIGINT signal through the Reactor.
- * Useful to gracefully release the process
+ * @brief Handles SIGINT through the Reactor to shut down gracefully.
  */
 class Signal_Handler : public ACE_Event_Handler
 {
@@ -52,8 +50,7 @@ public:
                      TAO_AV_frame_info *frame_info,
                      ACE_Addr const &peer_address) override;
 
-  /// Called when the sender is done sending data and wants to close
-  /// down the connection.
+  /// Handle stream shutdown requested by the sender.
   int handle_destroy () override;
 
   /// Accessor methods for the flowname of the callback.
@@ -106,23 +103,22 @@ public:
   int get_callback (const char *flowname,
                     TAO_AV_Callback *&callback) override;
 
-  //// Store the reference to the protocol object corresponding
-  //// to the transport
+  /// Store the protocol object selected for the transport.
   int set_protocol_object (const char *,
                            TAO_AV_Protocol_Object *object) override;
 
-  //// Called when a sender makes a connection request.
+  /// Validate a connection request from a sender.
   CORBA::Boolean handle_connection_requested (AVStreams::flowSpec &the_spec) override;
 
 private:
-  //// Receiver application callback.
+  /// Receiver application callback.
   Distributer_Receiver_Callback callback_;
 };
 
 /**
  * @class Distributer_Sender_StreamEndPoint
  *
- * @brief /    Defines a sender stream endpoint.
+ * @brief Defines a sender stream endpoint.
  */
 class Distributer_Sender_StreamEndPoint : public TAO_Client_StreamEndPoint
 {
@@ -132,13 +128,12 @@ public:
   int get_callback (const char *flowname,
                     TAO_AV_Callback *&callback) override;
 
-  //// Set protocol object corresponding to the transport protocol
-  //// chosen.
+  /// Set the protocol object selected for the transport.
   int set_protocol_object (const char *flowname,
                            TAO_AV_Protocol_Object *object) override;
 
 protected:
-  //// Application callback.
+  /// Application callback.
   Distributer_Sender_Callback callback_;
 };
 
@@ -173,38 +168,39 @@ public:
   Distributer (Distributer &&) = delete;
   Distributer &operator= (Distributer &&) = delete;
 
-  //// Initialize data components.
+  /// Initialize distributor state and establish its streams.
   int init (int argc,
             ACE_TCHAR **argv);
 
-  //// Parse args.
+  /// Parse command-line arguments.
   int parse_args (int argc,
                   ACE_TCHAR **argv);
 
-  /// Flag to know when we are done.
+  /// Return whether all active streams have been destroyed.
   bool done () const;
+  /// Set whether the distributor has finished processing.
   void done (bool);
 
-  //// Accessor to connection manager.
+  /// Access the connection manager.
   Connection_Manager &connection_manager ();
 
-  //// Called when stream created
+  /// Record creation of a stream.
   void stream_created ();
 
-  //// Called when stream destroyed
+  /// Record destruction of a stream.
   void stream_destroyed ();
 
-  ////Unbind the sender and receiver from the Naming Service
+  /// Unbind the sender and receiver from the Naming Service.
   void shut_down ();
 
 protected:
-  //// Connection manager.
+  /// Connection manager.
   Connection_Manager connection_manager_;
 
-  //// The sender endpoint strategy.
+  /// Sender endpoint strategy.
   SENDER_ENDPOINT_STRATEGY sender_endpoint_strategy_;
 
-  //// The receiver endpoint strategy.
+  /// Receiver endpoint strategy.
   RECEIVER_ENDPOINT_STRATEGY receiver_endpoint_strategy_;
 
   //// The distributer receiver multimedia device

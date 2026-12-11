@@ -38,7 +38,6 @@ public:
   TAO_SCIOP_Protocol_Factory ();
   ~TAO_SCIOP_Protocol_Factory () override = default;
 
-  // = Service Configurator hooks.
   /// Dynamic linking hook
   int init (int argc, ACE_TCHAR* argv[]) override;
 

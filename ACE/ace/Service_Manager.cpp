@@ -234,8 +234,8 @@ ACE_Service_Manager::list_services ()
   return 0;
 }
 
-// Trigger a reconfiguration of the Service Configurator via its
-// svc.conf file.
+/// Trigger a reconfiguration of the Service Configurator via its
+/// svc.conf file.
 
 int
 ACE_Service_Manager::reconfigure_services ()
@@ -258,7 +258,7 @@ ACE_Service_Manager::reconfigure_services ()
                                                         sizeof ("done\n")));
 }
 
-// isolate the request-processing code
+// Isolate the request-processing code.
 void
 ACE_Service_Manager::process_request (ACE_TCHAR *request)
 {
@@ -296,8 +296,7 @@ ACE_Service_Manager::process_request (ACE_TCHAR *request)
   // Additional management services may be handled here...
 }
 
-// Accept new connection from client and carry out the service they
-// request.
+/// Accept a new client connection and carry out the requested service.
 
 int
 ACE_Service_Manager::handle_input (ACE_HANDLE)

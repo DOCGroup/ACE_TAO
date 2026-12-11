@@ -63,13 +63,16 @@
 
 enum Cubit_Datatypes
 {
-  // = The various datatypes the client and the server can exchange.
+  /// @name Client/server exchange datatypes
+  /// @{
   CB_OCTET,
   CB_SHORT,
   CB_LONG,
   CB_STRUCT,
+  /// @}
 
-  // = Rate constants.
+  /// @name Rate constants
+  /// @{
   CB_20HZ_CONSUMER = 0,
   CB_10HZ_CONSUMER = 1,
   CB_5HZ_CONSUMER = 2,
@@ -82,6 +85,7 @@ enum Cubit_Datatypes
 
   CB_HIGH_PRIORITY_RATE = 20,
   CB_LOW_PRIORITY_RATE = 10
+  /// @}
 };
 
 typedef ACE_Unbounded_Queue<ACE_timer_t> JITTER_ARRAY;
@@ -312,7 +316,7 @@ private:
   /// prints the latency stats.
   void print_stats ();
 
-  /// Records the latencies in the <Task_State>.
+  /// Records the latencies in @c Task_State.
   void put_latency (JITTER_ARRAY *jitter,
                     ACE_timer_t latency,
                     u_int thread_id,

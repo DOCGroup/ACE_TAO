@@ -44,16 +44,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTEvent_Serv_Export TAO_ECG_UDP_Out_Endpoint
 {
 public:
-  /// Constructor
   TAO_ECG_UDP_Out_Endpoint ();
 
-  /// Constructor
   ~TAO_ECG_UDP_Out_Endpoint ();
 
-  /// Copy Constructor
   TAO_ECG_UDP_Out_Endpoint (const TAO_ECG_UDP_Out_Endpoint& rhs);
 
-  /// Assignment operator
   TAO_ECG_UDP_Out_Endpoint& operator= (const TAO_ECG_UDP_Out_Endpoint& rhs);
 
   /// Obtain the datagram associated with this endpoint. Clients of

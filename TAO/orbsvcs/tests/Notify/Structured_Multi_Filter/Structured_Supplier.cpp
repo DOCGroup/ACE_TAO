@@ -137,7 +137,7 @@ send_event (int id)
   event.filterable_data[1].name = CORBA::string_dup ("group");
   event.filterable_data[1].value <<= static_cast<CORBA::ULong>(id % 3);
   event.filterable_data[2].name = CORBA::string_dup ("type");
-  // Divide by 3 first so that the type and group aren't synched
+  // Divide by 3 first so that the type and group aren't synchronized.
   event.filterable_data[2].value <<= static_cast<CORBA::ULong>(id / 3 % 3);
 
   try

@@ -31,7 +31,6 @@ int
 FTP_Client_StreamEndPoint::set_protocol_object (const char *,
                                                 TAO_AV_Protocol_Object *object)
 {
-  // Set the client protocol object corresponding to the transport protocol selected.
   CLIENT::instance ()->set_protocol_object (object);
   return 0;
 }

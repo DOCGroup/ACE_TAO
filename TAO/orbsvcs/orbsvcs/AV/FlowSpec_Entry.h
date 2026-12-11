@@ -27,10 +27,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_AV_Export TAO_Tokenizer
 {
 public:
-  /// constructor.
   TAO_Tokenizer (const char *string,char delimiter);
 
-  /// destructor.
   ~TAO_Tokenizer ();
   TAO_Tokenizer (TAO_Tokenizer const &) = delete;
   TAO_Tokenizer &operator= (TAO_Tokenizer const &) = delete;
@@ -82,10 +80,8 @@ public:
     TAO_AV_CONSUMER = 1
   };
 
-  /// default constructor.
   TAO_FlowSpec_Entry ();
 
-  /// constructor to construct an entry from the arguments.
   TAO_FlowSpec_Entry (const char *flowname,
                       const char *direction,
                       const char *format_name,
@@ -100,12 +96,11 @@ public:
                       const char *format_name,
                       const char *flow_protocol,
                       const char *fwd_address);
-                      //const char *peer_address);
+                      //char const *peer_address);
 
   /// construct the entry from a string specified by the flowSpec grammar.
   virtual int parse (char const *flowSpec_entry) = 0;
 
-  /// virtual destructor.
   virtual ~TAO_FlowSpec_Entry ();
   TAO_FlowSpec_Entry (TAO_FlowSpec_Entry const &) = delete;
   TAO_FlowSpec_Entry &operator= (TAO_FlowSpec_Entry const &) = delete;
@@ -135,7 +130,7 @@ public:
 
   /// Address in string format i. hostname:port.
   const char *address_str () const;
-  //  const char * peer_address_str () const;
+  //  char const *peer_address_str () const;
 
   /// accessor to carrier protocol i.e TCP,UDP,RTP/UDP.
   TAO_AV_Core::Protocol carrier_protocol ();
@@ -275,10 +270,8 @@ public:
                  TAO_AV_ADDRESS = 4,
                  TAO_AV_PEER_ADDR = 5};
 
-  /// default constructor.
   TAO_Forward_FlowSpec_Entry ();
 
-  /// constructor to construct an entry from the arguments.
   TAO_Forward_FlowSpec_Entry (const char *flowname,
                               const char *direction,
                               const char *format_name,
@@ -322,10 +315,9 @@ public:
                  TAO_AV_DIRECTION = 3,
                  TAO_AV_FORMAT = 4};
 
-  // default constructor.
   TAO_Reverse_FlowSpec_Entry ();
 
-  // constructor to construct an entry from the arguments.
+  /// Constructs an entry from its flow specification fields.
   TAO_Reverse_FlowSpec_Entry (const char *flowname,
                               const char *direction,
                               const char *format_name,
@@ -334,7 +326,7 @@ public:
                               ACE_Addr *address,
                               ACE_Addr *control_address = nullptr);
 
-  // Takes the address in protocol=endpoint form.
+  /// Takes the address in protocol=endpoint form.
   TAO_Reverse_FlowSpec_Entry (const char *flowname,
                               const char *direction,
                               const char *format_name,

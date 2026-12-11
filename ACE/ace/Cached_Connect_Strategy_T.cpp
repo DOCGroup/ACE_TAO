@@ -150,11 +150,11 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
   // do we create a new <SVC_HANDLER> and connect it with the server.
   while (this->find (search_addr, entry) != -1)
   {
-    // We found a cached svc_handler.
-    // Get the cached <svc_handler>
+      // We found a cached svc_handler.
+      // Get the cached <svc_handler>
     sh = entry->int_id_.first;
 
-    // Is the connection clean?
+      // Is the connection clean?
     int const state_result =
       ACE::handle_ready (sh->peer ().get_handle (),
                          &ACE_Time_Value::zero,
@@ -177,8 +177,8 @@ ACE_Cached_Connect_Strategy_Ex<SVC_HANDLER, ACE_PEER_CONNECTOR_2, CACHING_STRATE
       // Set the flag
       found = 1;
 
-      // Tell the <svc_handler> that it should prepare itself for
-      // being recycled.
+          // Tell the <svc_handler> that it should prepare itself for
+          // being recycled.
       if (this->prepare_for_recycling (sh) == -1)
         return -1;
 

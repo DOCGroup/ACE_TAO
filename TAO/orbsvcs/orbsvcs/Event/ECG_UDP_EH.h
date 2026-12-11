@@ -84,15 +84,13 @@ private:
   ACE_SOCK_Dgram dgram_;
 
   /// We callback to this object when a message arrives.
-  /*
-   * We can keep a raw pointer to the receiver (even though it may
-   * be a refcounted object) because receiver guarantees
-   * to notify us (by calling shutdown ()) before going away.
-   *
-   * We have to use raw pointer instead of a refcounting mechanism
-   * here to avoid a circular refcounting dependency between
-   * receiver and handler.
-   */
+  /// We can keep a raw pointer to the receiver (even though it may
+  /// be a refcounted object) because receiver guarantees
+  /// to notify us (by calling shutdown ()) before going away.
+  ///
+  /// We have to use raw pointer instead of a refcounting mechanism
+  /// here to avoid a circular refcounting dependency between
+  /// receiver and handler.
   TAO_ECG_Dgram_Handler* receiver_;
 };
 

@@ -17,6 +17,7 @@ using JAWS_Pipeline_Stream = ACE_Stream<ACE_NULL_SYNCH>;
 using JAWS_Pipeline_Module = ACE_Module<ACE_NULL_SYNCH>;
 using JAWS_Pipeline_Task = ACE_Task<ACE_NULL_SYNCH>;
 
+/// Base class for methods common to pipeline components.
 class JAWS_Pipeline : public JAWS_Pipeline_Task
   // = TITLE
   //   Methods that are common to pipeline components

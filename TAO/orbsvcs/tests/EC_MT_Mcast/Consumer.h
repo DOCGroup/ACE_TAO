@@ -24,8 +24,8 @@ public:
   // Constructor
 
   void connect (RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin);
-  // Connect to the Event Channel
 
+  /// Disconnects from the Event Channel.
   void disconnect ();
   // Disconnect from the event channel
 

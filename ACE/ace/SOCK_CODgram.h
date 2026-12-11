@@ -34,7 +34,6 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_SOCK_CODgram : public ACE_SOCK_IO
 {
 public:
-  /// Default constructor.
   ACE_SOCK_CODgram ();
 
   /**
@@ -77,7 +76,6 @@ public:
                     int protocol = 0,
                     int reuse_addr = 0);
 
-  /// Default dtor.
   ~ACE_SOCK_CODgram ();
 
   // Initiate a connected dgram.
@@ -121,7 +119,7 @@ public:
             int protocol = 0,
             int reuse_addr = 0);
 
-  // = Meta-type info.
+  /// Peer address type.
   using PEER_ADDR = ACE_INET_Addr;
 
   /// Dump the state of an object.

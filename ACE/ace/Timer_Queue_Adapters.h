@@ -53,7 +53,6 @@ class ACE_Async_Timer_Queue_Adapter : public ACE_Event_Handler
 public:
   using TIMER_QUEUE = TQ;
 
-  /// Constructor
   /**
    * Register the SIGALRM handler.  If @a mask == 0 then block all
    * signals when @c SIGALRM is run.  Otherwise, just block the signals
@@ -140,7 +139,7 @@ public:
   /// Destructor.
   ~ACE_Thread_Timer_Queue_Adapter () override;
 
-  /// Schedule the timer according to the semantics of the <TQ>; wakes
+  /// Schedule the timer according to the semantics of the @c TQ; wakes
   /// up the dispatching thread.
   long schedule (TYPE handler,
                  const void *act,
@@ -163,7 +162,7 @@ public:
   /// Set a user-specified timer queue.
   int timer_queue (TQ *tq);
 
-  /// Return the current <TQ>.
+  /// Return the current @c TQ.
   TQ *timer_queue () const;
 
   /// Return the thread id of our active object.
@@ -221,7 +220,7 @@ private:
   bool delete_timer_queue_;
 
   /// The mutual exclusion mechanism that is required to use the
-  /// <condition_>.
+  /// @c condition_.
   ACE_SYNCH_RECURSIVE_MUTEX mutex_;
 
   /// Attributes to initialize condition with.

@@ -1152,7 +1152,7 @@ Shared_Backing_Store::gen_ior (char*& ft_imr_ior)
     }
 
   ft_imr_ior = combined_ior;
-  // pass as const char* to make sure string is copied
+  // pass as char const *to make sure string is copied
   this->imr_ior_ = (const char*)ft_imr_ior;
 
   PortableServer::POA_var null_poa;

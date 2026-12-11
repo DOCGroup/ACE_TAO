@@ -32,7 +32,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Forward declarations.
 class TAO_ORB_Core;
 
 /// Policy factory for the endpoint policies.

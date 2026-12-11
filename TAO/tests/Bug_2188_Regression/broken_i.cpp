@@ -71,7 +71,6 @@ ArrayTest_i::ArrayTest_i ()
 {
 }
 
-// Implementation skeleton destructor
 ArrayTest_i::~ArrayTest_i ()
 {
   LongArray_free (longArray_);

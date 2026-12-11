@@ -27,7 +27,6 @@ Client_Peer::callme(Test::Peer_ptr callback,
                     CORBA::ULong max_depth,
                     Test::Payload const &)
 {
-  // ACE_DEBUG ((LM_DEBUG, "Received call, depth = %d\n", max_depth));
   if (max_depth > 0)
   {
     Test::Peer_var me = this->_this ();
@@ -61,8 +60,6 @@ int
 Crasher::handle_timeout (ACE_Time_Value const & ,
                        void const *)
 {
-  // ACE_DEBUG ((LM_DEBUG, "(%P|%t) Performing intentional crash
-  // %a\n"));
   ACE_OS::abort();
   return 0;
 }

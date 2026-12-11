@@ -56,9 +56,9 @@ public:
 private:
   /**
    * Creates the specified number of identity objects, and registers
-   * each one with the provided <Object_Group>.  Identity servants are
+   * each one with the provided @c Object_Group.  Identity servants are
    * given names
-   *"Identity object 1" .... "Identity object <number_of_objects>".
+   *"Identity object 1" .... "Identity object @c number_of_objects".
    */
   void create_objects (size_t number_of_objects,
                        Load_Balancer::Object_Group_ptr group);

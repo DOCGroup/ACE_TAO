@@ -126,7 +126,7 @@ public:
   void bind_to_mmdevice (AVStreams::MMDevice_ptr &mmdevice,
                          const ACE_CString &mmdevice_name);
 
-  /// Get the stream control of the receiver
+  /// Return the receiver's stream controller servant.
   TAO_StreamCtrl *receiver_streamctrl ();
 
   /// Accessor methods to set/get our sender protocol object

@@ -53,10 +53,15 @@ public:
   /// Initialize using an Any.
   void init (CORBA::Any const& any);
 
-  // = LocalObject methods
+  /// @name LocalObject methods
+  /// @{
+
   static TAO_DynArray_i *_narrow (CORBA::Object_ptr obj);
 
-  // = Functions specific to DynArray.
+  /// @}
+
+  /// @name Functions specific to DynArray
+  /// @{
 
   DynamicAny::AnySeq * get_elements () override;
 
@@ -66,7 +71,10 @@ public:
 
   void set_elements_as_dyn_any (DynamicAny::DynAnySeq const& value) override;
 
-  // = DynAny common functions not implemented in class TAO_DynCommon.
+  /// @}
+
+  /// @name DynAny common functions not implemented in TAO_DynCommon
+  /// @{
 
   void from_any (CORBA::Any const& value) override;
 
@@ -77,6 +85,8 @@ public:
   void destroy () override;
 
   DynamicAny::DynAny_ptr current_component () override;
+
+  /// @}
 
 private:
   /// Returns the type of elements contained in the array.

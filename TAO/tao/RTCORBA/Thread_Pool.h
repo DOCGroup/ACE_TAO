@@ -45,7 +45,6 @@ class TAO_RTCORBA_Export TAO_RT_New_Leader_Generator
   : public TAO_New_Leader_Generator
 {
 public:
-  /// Constructor.
   explicit TAO_RT_New_Leader_Generator (TAO_Thread_Lane &lane);
 
   /// Leader/Follower class uses this method to notify the system that
@@ -68,7 +67,6 @@ private:
 class TAO_Thread_Pool_Threads : public ACE_Task_Base
 {
 public:
-  /// Constructor.
   explicit TAO_Thread_Pool_Threads (TAO_Thread_Lane &lane);
 
   /// Method executed when a thread is spawned.
@@ -106,7 +104,6 @@ private:
 class TAO_Dynamic_Thread_Pool_Threads : public TAO_Thread_Pool_Threads
 {
 public:
-  /// Constructor.
   explicit TAO_Dynamic_Thread_Pool_Threads (TAO_Thread_Lane &lane);
 
 protected:
@@ -135,7 +132,6 @@ class TAO_Thread_Pool;
 class TAO_RTCORBA_Export TAO_Thread_Lane
 {
 public:
-  /// Constructor.
   TAO_Thread_Lane (TAO_Thread_Pool &pool,
                    CORBA::ULong id,
                    CORBA::Short lane_priority,
@@ -144,7 +140,6 @@ public:
                    TAO_RT_ORBInitializer::TAO_RTCORBA_DT_LifeSpan lifespan,
                    ACE_Time_Value const &dynamic_thread_time);
 
-  /// Destructor.
   ~TAO_Thread_Lane ();
 
   /// Open the lane.
@@ -183,7 +178,7 @@ public:
   bool new_dynamic_thread ();
 
   /// @name Accessors
-  // @{
+  /// @{
   TAO_Thread_Pool &pool () const;
   CORBA::ULong id () const;
 
@@ -200,7 +195,7 @@ public:
   TAO_RT_ORBInitializer::TAO_RTCORBA_DT_LifeSpan lifespan () const;
 
   ACE_Time_Value const &dynamic_thread_time () const;
-  // @}
+  /// @}
 
 private:
   /// Validate lane's priority and map it to a native value.
@@ -319,7 +314,7 @@ public:
   bool with_lanes () const;
 
   /// @name Accessors
-  // @{
+  /// @{
   TAO_Thread_Pool_Manager &manager () const;
   CORBA::ULong id () const;
 
@@ -331,7 +326,7 @@ public:
 
   TAO_Thread_Lane **lanes ();
   CORBA::ULong number_of_lanes () const;
-  // @}
+  /// @}
 
 private:
   TAO_Thread_Pool_Manager &manager_;
@@ -362,10 +357,8 @@ class TAO_ORB_Core;
 class TAO_RTCORBA_Export TAO_Thread_Pool_Manager
 {
 public:
-  /// Constructor.
   explicit TAO_Thread_Pool_Manager (TAO_ORB_Core &orb_core);
 
-  /// Destructor.
   ~TAO_Thread_Pool_Manager ();
 
   /// Finalize the resources.
@@ -412,13 +405,13 @@ public:
   using THREAD_POOLS = ACE_Hash_Map_Manager<RTCORBA::ThreadpoolId, TAO_Thread_Pool *, ACE_Null_Mutex>;
 
   /// @name Accessors
-  // @{
+  /// @{
   TAO_ORB_Core &orb_core () const;
-  // @}
+  /// @}
 
 private:
   /// @name Helpers
-  // @{
+  /// @{
   RTCORBA::ThreadpoolId
   create_threadpool_i (CORBA::ULong stacksize,
                        CORBA::ULong static_threads,
@@ -442,7 +435,7 @@ private:
 
   RTCORBA::ThreadpoolId
   create_threadpool_helper (TAO_Thread_Pool *thread_pool);
-  // @}
+  /// @}
 
 private:
   TAO_ORB_Core &orb_core_;

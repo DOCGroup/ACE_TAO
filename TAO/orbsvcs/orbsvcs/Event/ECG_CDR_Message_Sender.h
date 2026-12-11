@@ -75,11 +75,12 @@ class TAO_RTEvent_Serv_Export TAO_ECG_CDR_Message_Sender
 public:
   static constexpr size_t ECG_HEADER_SIZE = 32;
   static constexpr size_t ECG_MIN_MTU = 32 + 8;
-  static constexpr size_t ECG_MAX_MTU = 65536; // Really optimistic...
+  /// Really optimistic...
+  static constexpr size_t ECG_MAX_MTU = 65536;
   static constexpr size_t ECG_DEFAULT_MTU = 1024;
 
   /// Initialization and termination methods.
-  //@{
+  /// @{
   TAO_ECG_CDR_Message_Sender (CORBA::Boolean crc = false);
 
   /// Set the endpoint for sending messages.
@@ -90,12 +91,12 @@ public:
    */
   void init (TAO_ECG_Refcounted_Endpoint endpoint_rptr);
 
-  // Shutdown this component.  Frees up the endpoint.
+  /// Shutdown this component.  Frees up the endpoint.
   void shutdown ();
-  //@}
+  /// @}
 
   /// Setters/getters.
-  //@{
+  /// @{
   /// Get the local endpoint used to send the events.
   int get_local_addr (ACE_INET_Addr& addr);
 
@@ -107,7 +108,7 @@ public:
    */
   int mtu (CORBA::ULong mtu);
   CORBA::ULong mtu () const;
-  //@}
+  /// @}
 
   /// The main method - send a CDR message.
   /**

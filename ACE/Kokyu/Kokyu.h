@@ -75,8 +75,7 @@ namespace Kokyu
 
     int activate ();
 
-    /// Non virtual destructor. Read as <b><i>this class not available
-    /// for inheritance<i></b>.
+    /// @note This class is not intended to be used as a base class.
     ~Dispatcher ();
   private:
     /// Auto ptr to the implementation. Implementation will be created on the

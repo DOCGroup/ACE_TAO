@@ -10,6 +10,7 @@ class Temperature_Grapher_Options
       ACE_UNUSED_ARG(argv);
     }
 
+  /// every 20 seconds
     int poll_interval()
     {
       return 20; // every 20 seconds

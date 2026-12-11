@@ -186,8 +186,6 @@ int ACE_Scheduler::number_of_dependencies(RT_Info& rt_info)
 int ACE_Scheduler::add_dependency(RT_Info* rt_info,
                               const Dependency_Info& d)
 {
-  // ORBSVCS_DEBUG ((LM_DEBUG, "Sched (%t) adding dependency to: %s\n",
-  //              (const char*)rt_info->entry_point));
   RtecScheduler::Dependency_Set& set = rt_info->dependencies;
   int l = set.length();
   set.length(l + 1);
@@ -256,4 +254,3 @@ ACE_Scheduler::dispatch_configuration (const Preemption_Priority & p_priority,
 
   return 0;
 }
-  // provide the thread priority and queue type for the given priority level

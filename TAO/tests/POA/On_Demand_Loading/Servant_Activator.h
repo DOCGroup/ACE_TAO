@@ -1,14 +1,12 @@
-//=============================================================================
 /**
  *  @file     Servant_Activator.h
  *
- *   Defines a <ServantActivator_i> class, which uses a
+ *   Defines a @c ServantActivator_i class, which uses a
  *   Servant_Manager to activate a servant by loading it and
  *   associates it with an object on-demand.
  *
  *  @author  Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef SERVANT_ACTIVATOR_H
 #define SERVANT_ACTIVATOR_H

@@ -30,7 +30,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
  * @class ACE_Msg_WFMO_Reactor
  *
  * @brief An OO event demultiplexor and event handler dispatcher for
- * Win32 <MsgWaitForMultipleObjects>.
+ * Win32 @c MsgWaitForMultipleObjects.
  *
  * The ACE_Msg_WFMO_Reactor is an OO event demultiplexor and
  * event handler Reactor. It differs from ACE_WFMO_Reactor by
@@ -60,9 +60,10 @@ public:
   /**
    * This event loop driver blocks for up to @a max_wait_time before
    * returning.  It will return earlier if timer events, I/O events,
-   * window events, or signal events occur.  Note that @a max_wait_time
-   * can be 0, in which case this method blocks indefinitely until
-   * events occur.
+   * window events, or signal events occur.
+   *
+   * @note @a max_wait_time can be 0, in which case this method blocks
+   * indefinitely until events occur.
    *
    * @a max_wait_time is decremented to reflect how much time this call
    * took.  For instance, if a time value of 3 seconds is passed to
@@ -71,15 +72,15 @@ public:
    * application wishes to handle events for some fixed amount of
    * time.
    *
-   * <MsgWaitForMultipleObjects> is used as the demultiplexing call
+   * @c MsgWaitForMultipleObjects is used as the demultiplexing call
    *
    * Returns the total number of ACE_Event_Handlers that were
    * dispatched, 0 if the @a max_wait_time elapsed without dispatching
    * any handlers, or -1 if an error occurs.
    *
-   * The only difference between <alertable_handle_events> and
-   * <handle_events> is that in the alertable case, MWMO_ALERTABLE is
-   * passed to <MsgWaitForMultipleObjects> for the <bAlertable>
+   * The only difference between @c alertable_handle_events and
+   * @c handle_events is that in the alertable case, MWMO_ALERTABLE is
+   * passed to @c MsgWaitForMultipleObjects for the @c bAlertable
    * option.
    */
   virtual int handle_events (ACE_Time_Value *max_wait_time = nullptr);

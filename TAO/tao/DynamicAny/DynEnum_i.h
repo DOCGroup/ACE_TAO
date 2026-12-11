@@ -53,10 +53,15 @@ public:
   /// Initialize using an Any.
   void init (CORBA::Any const& any);
 
-  // = LocalObject methods.
+  /// @name LocalObject methods
+  /// @{
+
   static TAO_DynEnum_i *_narrow (CORBA::Object_ptr obj);
 
-  // = Functions specific to DynEnum.
+  /// @}
+
+  /// @name Functions specific to DynEnum
+  /// @{
 
   char * get_as_string () override;
 
@@ -66,7 +71,10 @@ public:
 
   void set_as_ulong (CORBA::ULong value) override;
 
-  // = DynAny common functions not implemented in class TAO_DynCommon.
+  /// @}
+
+  /// @name DynAny common functions not implemented in TAO_DynCommon
+  /// @{
 
   void from_any (CORBA::Any const& value) override;
 
@@ -78,8 +86,10 @@ public:
 
   DynamicAny::DynAny_ptr current_component () override;
 
+  /// @}
+
 private:
-  // Called by both versions of init().
+  /// Called by both versions of init().
   void init_common ();
 
   // = Use copy() or assign() instead of these.

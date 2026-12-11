@@ -1,7 +1,7 @@
 // server.cpp (written by Tim Harrison)
 
-// Listens to multicast address for client log messages.  Prints
-// Mbits/sec received from client.
+/// Listens for client log messages on a multicast address and prints the
+/// received throughput in Mbits/sec.
 
 #include "ace/OS_main.h"
 #include "ace/SOCK_Dgram.h"

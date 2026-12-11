@@ -53,7 +53,6 @@ namespace TAO
     class Connector : public TAO::IIOP_SSL_Connector
     {
     public:
-      /// Constructor.
       Connector (::Security::QOP qop, bool check_host);
 
       /**
@@ -61,7 +60,7 @@ namespace TAO
        *
        * Please check the documentation in Transport_Connector.h
        */
-      //@{
+      /// @{
       int open (TAO_ORB_Core *orb_core) override;
       int close () override;
       TAO_Transport *connect (TAO::Profile_Transport_Resolver *r,
@@ -71,7 +70,7 @@ namespace TAO
       TAO_Profile *create_profile (TAO_InputCDR& cdr) override;
       int check_prefix (const char *endpoint) override;
       TAO_Profile * corbaloc_scan (const char *ior, size_t &len) override;
-      //@}
+      /// @}
 
     protected:
       /**
@@ -81,10 +80,10 @@ namespace TAO
        *
        * @see @c TAO_Connector
        */
-      //@{
+      /// @{
       TAO_Profile * make_profile () override;
       int cancel_svc_handler (TAO_Connection_Handler * svc_handler) override;
-      //@}
+      /// @}
 
       /// SSL-specific profile
       TAO_Profile * make_secure_profile ();

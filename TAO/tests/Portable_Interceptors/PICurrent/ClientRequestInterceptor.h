@@ -55,7 +55,7 @@ public:
    * virtual in the abstract base class.  They are the canonical
    * methods required for all client request interceptors.
    */
-  //@{
+  /// @{
   /// Return the name of this ClientRequestInterceptor.
   virtual char * name ();
 
@@ -75,7 +75,7 @@ public:
 
   virtual void receive_other (
       PortableInterceptor::ClientRequestInfo_ptr ri);
-  //@}
+  /// @}
 
 private:
   /// The PICurrent slot ID allocated to this application during ORB

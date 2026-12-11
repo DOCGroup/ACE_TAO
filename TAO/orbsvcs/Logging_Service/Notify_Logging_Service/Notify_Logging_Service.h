@@ -45,28 +45,28 @@ class Notify_Logging_Service
   Notify_Logging_Service &operator= (Notify_Logging_Service const &) = delete;
   Notify_Logging_Service &operator= (Notify_Logging_Service &&) = delete;
 
+  /// Initializes the Telecom Log Service.
+  /// @return 0 on success, -1 on error.
   int init (int argc, ACE_TCHAR * argv[]);
-  // Initializes the Telecom Log Service.
-  // Returns 0 on success, -1 on error.
 
+  /// Runs the Telecom Log Service.
+  /// @return 0 on success, -1 on error.
   int run ();
-  // Run the Telecom Log Service.
-  // Returns 0 on success, -1 on error.
 
+  /// Shuts down the Telecom Log Service.
   void shutdown ();
-  // Shutdown the Telecom Service.
-  // Returns 0 on success, -1 on error.
 
 protected:
+  /// Initializes the ORB.
   int init_ORB (int & argc, ACE_TCHAR * argv []);
-  // initialize the ORB.
 
+  /// Parses the command-line arguments.
   int parse_args (int argc, ACE_TCHAR * argv[]);
-  // Parses the command line arguments.
 
+  /// Resolves the naming service.
   void resolve_naming_service ();
-  // Resolve the naming service.
 
+  /// Runs worker threads.
   int svc () override;
   // Run worker threads.
 

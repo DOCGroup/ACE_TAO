@@ -69,7 +69,7 @@ public:
   int parse_reply (TAO_InputCDR &input,
                    TAO_Pluggable_Reply_Params &params) override;
 
-    /// Parse the reply message from the server
+  /// Parse the locate reply message from the server
   int parse_locate_reply (TAO_InputCDR &input,
                           TAO_Pluggable_Reply_Params &params) override;
 

@@ -50,7 +50,7 @@ public:
   bool open(const ACE_TCHAR* filename, size_t block_size = 512);
 
   /// Accessor for the block size.
-  /// Note signed size_t is used to be compatible with
+  /// @note Signed size_t is used to be compatible with
   /// ACE_FILE.
   size_t block_size() const;
 

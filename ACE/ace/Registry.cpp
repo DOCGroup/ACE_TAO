@@ -205,8 +205,6 @@ ACE_Registry::Naming_Context::operator= (const Naming_Context &rhs)
         return *this;
 }
 
-
-// Destructor
 ACE_Registry::Naming_Context::~Naming_Context ()
 {
   this->close ();
@@ -1083,7 +1081,7 @@ ACE_Predefined_Naming_Contexts::connect (ACE_Registry::Naming_Context &naming_co
                                    &naming_context.key_);
   if (predefined == HKEY_CURRENT_USER || predefined == HKEY_CLASSES_ROOT)
     {
-    // Make sure that for these types, the machine is local
+      // Make sure that for these types, the machine is local
     if (machine_name == 0 ||
         ACE_Predefined_Naming_Contexts::is_local_host (machine_name))
       {

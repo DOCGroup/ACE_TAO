@@ -5,10 +5,6 @@
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-//
-// ACE_Atomic_Op_Ex inline functions
-//
-
 template <class ACE_LOCK, class TYPE>
 ACE_INLINE TYPE
 ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator++ ()
@@ -189,10 +185,6 @@ ACE_Atomic_Op_Ex<ACE_LOCK, TYPE>::operator= (
   this->value_ = rhs;
   return *this;
 }
-
-//
-// ACE_Atomic_Op inline functions
-//
 
 template <class ACE_LOCK, class TYPE> ACE_INLINE
 ACE_Atomic_Op<ACE_LOCK, TYPE>::ACE_Atomic_Op (

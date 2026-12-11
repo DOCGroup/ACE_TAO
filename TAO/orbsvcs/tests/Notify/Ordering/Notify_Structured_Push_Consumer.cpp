@@ -66,8 +66,8 @@ Notify_Structured_Push_Consumer::push_structured_event (
   ACE_DEBUG((LM_DEBUG, "-"));
   if (count_ == 0)
   {
-    // Sleep long enough to force the channel to back up, otherwise
-    // there will be no ordering.
+      // Sleep long enough to force the channel to back up, otherwise
+      // there will be no ordering.
     ACE_OS::sleep(2);
   }
 

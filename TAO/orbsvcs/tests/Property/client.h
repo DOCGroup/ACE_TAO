@@ -55,8 +55,8 @@ protected:
   int bind_to_remote_mmdevice (int argc,
                                ACE_TCHAR *argv[]);
 
-  // = Property Testing.
-
+  /// @name Property tests
+  /// @{
   /// Testing the define property method.
   int test_define_property ();
 
@@ -86,6 +86,7 @@ protected:
 
   /// Defines properties with various modes.
   int test_define_property_with_mode ();
+  /// @}
 
   /// The ORB manager, handles ORB initialization etc.
   TAO_ORB_Manager manager_;

@@ -56,7 +56,7 @@ public:
   void flowname (const ACE_CString &flowname);
 
 private:
-  //// Flowname of the callback.
+  /// Callback flow name.
   ACE_CString flowname_;
 };
 
@@ -73,17 +73,15 @@ public:
   int get_callback (const char *flowname,
                     TAO_AV_Callback *&callback) override;
 
-  //// Set protocol object corresponding to the transport protocol
-  //// chosen.
+  /// Set the protocol object selected for the transport.
   int set_protocol_object (const char *flowname,
                            TAO_AV_Protocol_Object *object) override;
 
-  //// Perform application specific actions before accepting new
-  //// connections.
+  /// Handle stream setup before accepting a new connection.
   CORBA::Boolean handle_preconnect (AVStreams::flowSpec &flowspec) override;
 
 protected:
-  //// Application callback.
+  /// Application callback.
   Sender_Callback callback_;
 };
 
@@ -115,21 +113,21 @@ public:
 
   void shut_down ();
 
-  //// Method to initialize the various data components.
+  /// Initialize sender state and establish the streams.
   int init (int argc,
             ACE_TCHAR *argv[]);
 
-  //// Method to pace and send data from a file.
+  /// Pace and send data from the input file.
   int pace_data ();
 
-  //// Accessor to the connection manager.
+  /// Access the connection manager.
   Connection_Manager &connection_manager ();
 
 private:
-  //// Method to parse the command line arguments.
+  /// Parse command-line arguments.
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
-  //// The endpoint strategy used by the sender.
+  /// Endpoint strategy used by the sender.
   SENDER_ENDPOINT_STRATEGY endpoint_strategy_;
 
   //// The sender MMDevice.

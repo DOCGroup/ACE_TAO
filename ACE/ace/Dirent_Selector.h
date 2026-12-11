@@ -1,14 +1,12 @@
 // -*- C++ -*-
 
-//=============================================================================
 /**
  *  @file    Dirent_Selector.h
  *
- *  Define a portable C++ interface to the <ACE_OS::scandir> method.
+ *  Define a portable C++ interface to the @c ACE_OS::scandir method.
  *
  *  @author Rich Newman <RNewman@directv.com>
  */
-//=============================================================================
 
 #ifndef ACE_DIRENT_SELECTOR_H
 #define ACE_DIRENT_SELECTOR_H

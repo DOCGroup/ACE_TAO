@@ -175,7 +175,7 @@ Receiver::init (int argc,
   if (result != 0)
     return result;
 
-    // Parse the command line arguments
+  // Parse the command line arguments
   result =
     this->parse_args (argc,
                       argv);

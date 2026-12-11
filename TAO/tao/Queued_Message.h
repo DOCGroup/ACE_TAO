@@ -56,7 +56,7 @@ class TAO_ORB_Core;
  * can be required to wake up before its message completes.
  * Each message may contain a 'Sent_Notifier'
  *
- * <H4>NOTE:</H4> The contents of the ACE_Message_Block may have been
+ * @note The contents of the ACE_Message_Block may have been
  * allocated from TSS storage, in that case we cannot steal them.
  * However, we do not need to perform a deep copy all the time, for
  * example, in a twoway request the sending thread blocks until the
@@ -104,7 +104,7 @@ public:
    * };<BR>
    *
    */
-  //@{
+  /// @{
   /// Set/get the next element in the list
   TAO_Queued_Message *next () const;
 
@@ -122,11 +122,12 @@ public:
   /// Insert the current element at the head of the queue.
   void push_front (TAO_Queued_Message *&head,
                    TAO_Queued_Message *&tail);
-  //@}
+  /// @}
 
   /** @name Template Methods
    */
-  //@{
+  /// @{
+
   /// Return the length of the message
   /**
    * If the message has been partially sent it returns the number of
@@ -166,8 +167,6 @@ public:
    * @param byte_count The number of bytes successfully sent.  The
    *                   TAO_Queued_Message should decrement this value
    *                   by the number of bytes that must still be sent.
-   * @return Returns 1 if the TAO_Queued_Message has any more data to
-   *         send.
    */
   virtual void bytes_transferred (size_t &byte_count) = 0;
 
@@ -208,7 +207,7 @@ public:
    * This parameter must not be modified (through const_cast).
    */
   virtual void copy_if_necessary (const ACE_Message_Block* chain) = 0;
-  //@}
+  /// @}
 
 protected:
   /*

@@ -25,7 +25,7 @@
   void
   ClientRequest_Interceptor::destroy ()
   {
-    // No-op
+  // No-op
   }
 
   void
@@ -61,14 +61,14 @@
   ClientRequest_Interceptor::receive_reply (
     PortableInterceptor::ClientRequestInfo_ptr)
   {
-    // No-op
+  // No-op
   }
 
   void
   ClientRequest_Interceptor::receive_other (
     PortableInterceptor::ClientRequestInfo_ptr)
   {
-    // No-op
+  // No-op
   }
 
   void

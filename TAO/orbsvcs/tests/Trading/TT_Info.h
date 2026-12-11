@@ -25,7 +25,8 @@ public:
     PS_PRINTER
   };
 
-  // = Test servants.
+  ///@name Test servants
+  ///@{
 
   class Remote_Output :
     public POA_TAO_Trader_Test::Remote_Output
@@ -86,11 +87,13 @@ public:
     // Method to test that the importer received a valid reference to
     // the exported object.
   };
+  ///@}
 
 #define NUM_TYPES 5
   static const char* INTERFACE_NAMES[];
 
-  // = Remote IO property descriptions
+  ///@name Remote I/O property descriptions
+  ///@{
 
   enum REMOTE_IO_PROPERTIES
   {
@@ -104,8 +107,10 @@ public:
 
   static const char* REMOTE_IO_NAME;
   static const char* REMOTE_IO_PROPERTY_NAMES[];
+  ///@}
 
-  // = Plotter property descriptions
+  ///@name Plotter property descriptions
+  ///@{
 
   enum PLOTTER_PROPERTIES
   {
@@ -119,8 +124,10 @@ public:
 
   static const char* PLOTTER_NAME;
   static const char* PLOTTER_PROPERTY_NAMES[];
+  ///@}
 
-  // = Printer property descriptions
+  ///@name Printer property descriptions
+  ///@{
 
   enum PRINTER_PROPERTIES
   {
@@ -135,8 +142,10 @@ public:
 
   static const char* PRINTER_NAME;
   static const char* PRINTER_PROPERTY_NAMES[];
+  ///@}
 
-  // = File System Property Descriptions
+  ///@name File system property descriptions
+  ///@{
 
   enum FILESYSTEM_PROPERTIES
   {
@@ -147,8 +156,10 @@ public:
 
   static const char* FILESYSTEM_NAME;
   static const char* FILESYSTEM_PROPERTY_NAMES[];
+  ///@}
 
-  // = PostScript Printer property descriptions.
+  ///@name PostScript printer property descriptions
+  ///@{
 
   enum PS_PRINTER_PROPERTIES
   {
@@ -157,23 +168,27 @@ public:
 
   static const char* PS_PRINTER_NAME;
   static const char* PS_PRINTER_PROPERTY_NAMES[];
+  ///@}
 
-  // = Offer Info
+  ///@name Offer information
+  ///@{
 
 #define NUM_OFFERS 15
   static const char* LOCATIONS[];
   static const char* USERS[];
   static const char* MODEL_NUMBERS[];
+  ///@}
 
-  // = Query info
+  ///@name Query information
+  ///@{
 
   static const int NUM_QUERIES;
   static const char* QUERIES[][4];
+  ///@}
 };
 
+/// Parses command-line arguments for the Trading Service tests.
 class TAO_TTest_Export TT_Parse_Args
-  // = TITLE
-  // Utility to parse the command-line arguments to the trading service tests.
 {
   public:
   TT_Parse_Args (int& argc, ACE_TCHAR** argv);

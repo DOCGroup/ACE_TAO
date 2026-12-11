@@ -169,7 +169,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                               "\t[-v] (verbose)\n",
                               ACE_TEXT_ALWAYS_CHAR (argv[0]));
         ACE_OS::exit (1);
-        /* NOTREACHED */
+          /* NOTREACHED */
         break;
       }
 

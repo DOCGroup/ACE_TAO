@@ -50,8 +50,7 @@ null_cipher_test (CORBA::ORB_ptr orb,
 
   try
     {
-      // This invocation should result in a CORBA::NO_PERMISSION
-      // exception.
+      // This invocation should result in a CORBA::NO_PERMISSION exception.
       server->shutdown ();
     }
   catch (const CORBA::NO_PERMISSION&)

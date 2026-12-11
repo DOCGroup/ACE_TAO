@@ -35,7 +35,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
  * reason that one would fail is if high-resolution time isn't
  * supported on the platform.  To avoid impacting performance
  * and complicating the interface, in that case,
- * <ACE_OS::gettimeofday> is used instead.
+ * @c ACE_OS::gettimeofday is used instead.
  * The global scale factor is required for platforms that have
  * high-resolution timers that return units other than
  * microseconds, such as clock ticks.  It is represented as a
@@ -43,10 +43,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
  * and is used by all instances of High Res Timer.  The member
  * functions that return or print times use the global scale
  * factor.  They divide the "time" that they get from
- * <ACE_OS::gethrtime> by global_scale_factor_ to obtain the
+ * @c ACE_OS::gethrtime by global_scale_factor_ to obtain the
  * time in microseconds.  Its units are therefore 1/microsecond.
  * On Windows the global_scale_factor_ units are 1/millisecond.
- * There's a macro <ACE_HR_SCALE_CONVERSION> which gives the
+ * There's a macro @c ACE_HR_SCALE_CONVERSION which gives the
  * units/second.  Because it's possible that the units/second
  * changes in the future, it's recommended to use it instead
  * of a "hard coded" solution.
@@ -62,18 +62,18 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
  * ticks since system boot.  For a 200MHz cpu, each clock tick
  * is 1/200 of a microsecond; the global_scale_factor_ should
  * therefore be 200 or 200000 if it's in unit/millisecond.
- * On Windows ::QueryPerformanceCounter() is used, which can be a
+ * On Windows @c QueryPerformanceCounter() is used, which can be a
  * different implementation depending on the used windows HAL
  * (Hardware Abstraction Layer).  On some it uses the PC "timer chip"
  * while it uses RDTSC on others.
  * @note The elapsed time calculations in the print methods use
  * ACE_hrtime_t values.  Those methods do _not_ check for overflow!
  * @note Gabe <begeddov@proaxis.com> raises this issue regarding
- * <ACE_OS::gethrtime>: on multi-processors, the processor that
+ * @c ACE_OS::gethrtime: on multi-processors, the processor that
  * you query for your @c timer.stop() value might not be the one
  * you queried for @c timer.start().  Its not clear how much
  * divergence there would be, if any.
- * A RDTSC NOTE: RDTSC is the Intel Pentium read-time stamp counter
+ * @note RDTSC: RDTSC is the Intel Pentium read-time stamp counter
  * and is actualy a 64 bit clock cycle counter, which is increased
  * with every cycle.  It has a low overhead and can be read within
  * 16 (pentium) or 32 (pentium II,III,...) cycles, but it doesn't
@@ -86,8 +86,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
  * Another problem arises with multiprocessor computers, there
  * are reports that the different RDTSC's are not always kept
  * in sync.
- * A windows "timer chip" NOTE: (8254-compatible real-time clock)
- * When ::QueryPerformanceCounter() uses the 8254 it has a
+ * @note Windows "timer chip" (8254-compatible real-time clock):
+ * When @c QueryPerformanceCounter() uses the 8254 it has a
  * frequency off about 1.193 Mhz (or sometimes 3.579 Mhz?) and
  * reading it requires some time (several thousand cycles).
  */
@@ -106,8 +106,8 @@ public:
    * factor just once for all High_Res_Timers.  Check
    *  High_Res_Timer.cpp for the default global_scale_factors for
    * several platforms.  For many platforms the
-   * global_scale_factor_ is set to 1000 so that <scale_factor> need
-   * not be set.  Careful, a <scale_factor> of 0 will cause division
+   * global_scale_factor_ is set to 1000 so that @c scale_factor need
+   * not be set.  Careful, a @c scale_factor of 0 will cause division
    * by zero exceptions.
    * Depending on the platform its units are 1/microsecond or
    * 1/millisecond. Use @c ACE_HR_SCALE_CONVERSION inside calculations
@@ -149,7 +149,6 @@ public:
   /// Initialize the timer.
   ACE_High_Res_Timer ();
 
-  /// Destructor.
   ~ACE_High_Res_Timer ();
 
   /// Reinitialize the timer.
@@ -198,7 +197,7 @@ public:
   void elapsed_time_incr (ACE_hrtime_t &nanoseconds) const;
 
   /// Print total time.
-  /// @note only use @c print_total if incremental timings had been used!
+  /// @note Only use @c print_total if incremental timings had been used!
   void print_total (const ACE_TCHAR *message,
                     const int iterations = 1,
                     ACE_HANDLE handle = ACE_STDOUT) const;
@@ -224,15 +223,15 @@ public:
 
   /**
    * @deprecated THIS FUNCTION IS DEPRECATED.  PLEASE USE
-   * <ACE_OS::gettimeofday> INSTEAD!  Calls <ACE_High_Res_Timer::hrtime_to_tv>
-   * passing <ACE_OS::gethrtime>.  This function can be used to parameterize
-   * objects such as <ACE_Timer_Queue::gettimeofday>.  If
-   * <global_scale_factor_> is not set, and we're on a platform that
-   * requires <global_scale_factor_> (e.g., Win32),
-   * ACE_OS::gettimeofday will be used instead of <ACE_OS::gethrtime>.
-   * This allows applications on Intel to use <High_Res_Timer> even
-   * when <global_scale_factor> is not set.  However, setting the
-   * <global_scale_factor_> appropriately will result in the finest
+   * @c ACE_OS::gettimeofday INSTEAD!  Calls @c ACE_High_Res_Timer::hrtime_to_tv
+   * passing @c ACE_OS::gethrtime.  This function can be used to parameterize
+   * objects such as @c ACE_Timer_Queue::gettimeofday.  If
+   * @c global_scale_factor_ is not set, and we're on a platform that
+   * requires @c global_scale_factor_ (e.g., Win32),
+   * ACE_OS::gettimeofday will be used instead of @c ACE_OS::gethrtime.
+   * This allows applications on Intel to use @c High_Res_Timer even
+   * when @c global_scale_factor is not set.  However, setting the
+   * @c global_scale_factor_ appropriately will result in the finest
    * resolution possible.
    */
   static ACE_Time_Value gettimeofday (const ACE_OS::ACE_HRTimer_Op =
@@ -254,9 +253,9 @@ public:
 private:
   /**
    * For internal use: gets the high-resolution time using
-   * <ACE_OS::gethrtime>.  Except on platforms that require that the
-   * <global_scale_factor_> be set, such as ACE_WIN32, uses the
-   * low-resolution clock if the <global_scale_factor_> has not been
+   * @c ACE_OS::gethrtime.  Except on platforms that require that the
+   * @c global_scale_factor_ be set, such as ACE_WIN32, uses the
+   * low-resolution clock if the @c global_scale_factor_ has not been
    * set.
    */
   static ACE_hrtime_t gettime (const ACE_OS::ACE_HRTimer_Op =

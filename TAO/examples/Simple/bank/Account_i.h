@@ -62,7 +62,7 @@ private:
   /// balance for this account
   CORBA::Float balance_;
 
-  /// Name of the <Account> holder.
+  /// Name of the @c Account holder.
   CORBA::String_var name_;
 };
 

@@ -37,8 +37,8 @@ public:
                      TAO_AV_frame_info *frame_info,
                      ACE_Addr const &peer_address) override;
 
-  // Called when the sender is done sending data and wants to close
-  // down the connection.
+  /// Called when the sender is done sending data and wants to close
+  /// down the connection.
   int handle_destroy () override;
 
   void flowname (const char*);

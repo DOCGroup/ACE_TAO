@@ -38,7 +38,7 @@ Client_Worker::svc ()
 {
   try
     {
-      // Validate connections befire doing any actual work..
+      // Validate connections before doing any actual work.
       this->validate_connection ();
 
        for (int i = 0; i < this->niterations_; ++i)

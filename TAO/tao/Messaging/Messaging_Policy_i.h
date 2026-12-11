@@ -113,7 +113,7 @@ public:
   /// CORBA::ORB::create_policy.
   static CORBA::Policy_ptr create (CORBA::Any const &val);
 
-  /// Returns a copy of <this>.
+  /// Returns a copy of this object.
   virtual TAO_Sync_Scope_Policy *clone () const;
 
   Messaging::SyncScope synchronization () override;
@@ -126,7 +126,7 @@ public:
 
   void destroy () override;
 
-  // Return the cached policy type for this policy.
+  /// Returns the cached policy type for this policy.
   TAO_Cached_Policy_Type _tao_cached_type () const override;
 private:
   /// The attribute

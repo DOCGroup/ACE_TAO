@@ -54,7 +54,7 @@ protected:
   /// Keeps track of what type of proxy we need to create.
   Connection_Config_Info connection_config_info_;
 
-  /// Make the appropriate type of <Connection_Handler>.
+  /// Make the appropriate type of @c Connection_Handler.
   Connection_Handler_Factory connection_handler_factory_;
 };
 

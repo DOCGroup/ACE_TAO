@@ -50,13 +50,13 @@ public:
 
 private:
   int parse_args (int argc, ACE_TCHAR* argv[]);
-  // parse the command line args
 
+  /// Connect and disconnect all configured consumers.
   void connect_consumers (RtecScheduler::Scheduler_ptr scheduler,
                           RtecEventChannelAdmin::EventChannel_ptr local_ec);
   void disconnect_consumers ();
-  // Connect and disconnect the consumers.
 
+  /// Print per-consumer and aggregate throughput results.
   void dump_results ();
   // Print out the results
 

@@ -21,10 +21,7 @@ public:
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:
-  /// Our root POA
   PortableServer::POA_var root_poa_;
-
-  /// The ORB on which we are running
   CORBA::ORB_var orb_;
 };
 

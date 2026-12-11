@@ -100,6 +100,7 @@ namespace TAO
      *
      * @param mode Invocation mode. This information is also available
      * in the IDL file and in the generated code.
+     * @param has_in_args Whether the operation has input arguments.
      */
     Invocation_Adapter (CORBA::Object_ptr target,
                         Argument **args,
@@ -157,7 +158,8 @@ namespace TAO
      * SII, AMI, DII and DSI. All the subclasses implement these
      * methods to get the right behavior at their level.
      */
-    //@{
+    /// @{
+
     /// Helper method that prepares the necessary stuff for a remote
     /// invocation.
 
@@ -190,6 +192,8 @@ namespace TAO
      *
      * @param details The operations details of the operation that is being
      * invoked.
+     * @param effective_target The effective object reference for the call.
+     * @param strat The strategy used for collocation.
      */
     virtual Invocation_Status invoke_collocated_i (
         TAO_Stub *stub,
@@ -223,7 +227,7 @@ namespace TAO
         CORBA::Object_var &effective_target,
         Profile_Transport_Resolver &r,
         ACE_Time_Value *&max_wait_time);
-    //@}
+    /// @}
 
     /// Helper function that extracts the roundtrip timeout policies
     /// set in the ORB.
@@ -257,7 +261,6 @@ namespace TAO
     * No-Collocation is a special case of collocation.
     */
     TAO::Collocation_Strategy collocation_strategy (CORBA::Object_ptr object);
-    //@}
 
   protected:
     /// The target object on which this invocation is carried out.

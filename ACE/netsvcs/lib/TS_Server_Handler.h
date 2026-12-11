@@ -31,7 +31,7 @@ template class ACE_Svc_Export ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>;
 /**
  * @class ACE_TS_Server_Handler
  *
- * @brief Product object created by <ACE_TS_Server_Acceptor>.
+ * @brief Product object created by @c ACE_TS_Server_Acceptor.
  */
 class ACE_Svc_Export ACE_TS_Server_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>
 {
@@ -90,7 +90,7 @@ private:
  * @class ACE_TS_Server_Acceptor
  *
  * @brief This class contains the service-specific methods that can't
- * easily be factored into the <ACE_Strategy_Acceptor>.
+ * easily be factored into the @c ACE_Strategy_Acceptor.
  */
 class ACE_TS_Server_Acceptor : public ACE_Strategy_Acceptor<ACE_TS_Server_Handler, ACE_SOCK_ACCEPTOR>
 {

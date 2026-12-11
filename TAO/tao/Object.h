@@ -91,7 +91,6 @@ namespace CORBA
   class TAO_Export Object
   {
   public:
-    /// Destructor.
     virtual ~Object ();
 
     /**
@@ -100,7 +99,8 @@ namespace CORBA
      * These methods are defined here since they are required by the
      * CORBA spec in a form specified by the C++ mapping.
      */
-    //@{
+    /// @{
+
     /// Increment the ref count.
     static CORBA::Object_ptr _duplicate (CORBA::Object_ptr obj);
 
@@ -156,12 +156,10 @@ namespace CORBA
     virtual char * _repository_id ();
 
 #if ! defined (CORBA_E_COMPACT) && ! defined (CORBA_E_MICRO)
-    // DII operations to create a request.
-    //
-    // The mapping for create_request is split into two forms,
-    // corresponding to the two usage styles described in CORBA
-    // section 6.2.1.
-
+    /// @name DII operations to create a request
+    /// The mapping has two forms, corresponding to the two usage styles
+    /// described in CORBA section 6.2.1.
+    /// @{
     virtual void _create_request (CORBA::Context_ptr ctx,
                                   const char *operation,
                                   CORBA::NVList_ptr arg_list,
@@ -177,11 +175,10 @@ namespace CORBA
                                   CORBA::ContextList_ptr ctxtlist,
                                   CORBA::Request_ptr &request,
                                   CORBA::Flags req_flags);
+    /// @}
 
-    // The default implementation of this method uses the same simple,
-    // multi-protocol remote invocation interface as is assumed by the
-    // calls above ... that's how it can have a default
-    // implementation.
+    /// The default implementation uses the same simple, multi-protocol
+    /// remote invocation interface as the calls above.
 
     /// DII operation to create a request.
     virtual CORBA::Request_ptr _request (const char *operation);
@@ -215,7 +212,8 @@ namespace CORBA
      * These are the standard CORBA object reference count manipulations
      * methods.
      */
-    //@{
+    /// @{
+
     /// Increment the reference count.
     virtual void _add_ref ();
 
@@ -224,14 +222,14 @@ namespace CORBA
 
     /// Get the refcount
     virtual CORBA::ULong _refcount_value () const;
-    //@}
+    /// @}
 
     // Useful for template programming.
     using _ptr_type = Object_ptr;
     using _var_type = Object_var;
     using _out_type = Object_out;
 
-    //@} End of CORBA specific methods
+    /// @} End of CORBA specific methods
 
   public:
     /// Marshalling operator used by the stub code. A long story why
@@ -244,7 +242,7 @@ namespace CORBA
     virtual TAO_Abstract_ServantBase *_servant () const;
 
     /// Is this object collocated with the servant?
-    /// Note this does not return this->is_collocated_ but will instead
+    /// @note This does not return this->is_collocated_ but will instead
     /// query the underlying stub for its collocation status
     virtual CORBA::Boolean _is_collocated () const;
 
@@ -264,7 +262,6 @@ namespace CORBA
     /// return value when finished with it.
     virtual TAO::ObjectKey *_key ();
 
-    /// Constructor
     Object (TAO_Stub *p,
             CORBA::Boolean collocated = false,
             TAO_Abstract_ServantBase *servant = nullptr,
@@ -308,8 +305,6 @@ namespace CORBA
     IOP::IOR *steal_ior ();
 
     const IOP::IOR &ior () const;
-
-    //@} End of TAO-specific methods..
 
     /// Can this object be stringified?
     virtual bool can_convert_to_ior () const;

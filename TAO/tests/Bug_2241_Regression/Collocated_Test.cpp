@@ -26,7 +26,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
         input = get_opts.opt_arg ();
         break;
       case 'n':
-        // named_orbs = 1;
         server_orb.set ("server_orb");
         client_orb.set ("client_orb");
         break;

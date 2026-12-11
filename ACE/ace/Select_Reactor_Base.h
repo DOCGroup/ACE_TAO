@@ -95,10 +95,8 @@ public:
 class ACE_Event_Tuple
 {
 public:
-  /// Default constructor.
   ACE_Event_Tuple ();
 
-  /// Constructor.
   ACE_Event_Tuple (ACE_Event_Handler *eh, ACE_HANDLE h);
 
   /// Equality operator.
@@ -133,10 +131,8 @@ public:
 class ACE_Export ACE_Select_Reactor_Notify : public ACE_Reactor_Notify
 {
 public:
-  /// Constructor.
   ACE_Select_Reactor_Notify ();
 
-  /// Destructor.
   ~ACE_Select_Reactor_Notify () override;
 
   /// Initialize.
@@ -281,7 +277,7 @@ protected:
  * and Win32.  In UNIX, ACE_HANDLE is an int, whereas in Win32
  * it's a void *.  This class hides all these details from the
  * bulk of the ACE_Select_Reactor code.  All of these methods
- * are called with the main <Select_Reactor> token lock held.
+ * are called with the main @c ACE_Select_Reactor token lock held.
  */
 class ACE_Export ACE_Select_Reactor_Handler_Repository
 {
@@ -291,7 +287,6 @@ public:
   using key_type = ACE_HANDLE;
   using value_type = ACE_Event_Handler *;
 
-  // = The mapping from <HANDLES> to <Event_Handlers>.
 #ifdef ACE_SELECT_REACTOR_BASE_USES_HASH_MAP
   /**
    * The NT version implements this via a hash map
@@ -318,6 +313,9 @@ public:
 
   using size_type = map_type::size_type;
 
+  /// @name Handler table operations
+  /// @{
+
   /// Default "do-nothing" constructor.
   ACE_Select_Reactor_Handler_Repository (ACE_Select_Reactor_Impl &);
 
@@ -335,8 +333,6 @@ public:
   /// Close down the repository.
   int close ();
 
-  // = Search structure operations.
-
   /**
    * Return the @c ACE_Event_Handler* associated with @c ACE_HANDLE.
    */
@@ -352,27 +348,35 @@ public:
   int unbind (ACE_HANDLE,
               ACE_Reactor_Mask mask);
 
-  /// Remove all the <ACE_HANDLE, ACE_Event_Handler> tuples.
+  /// Remove all ACE_HANDLE and ACE_Event_Handler tuples.
   int unbind_all ();
 
-  // = Sanity checking.
+  /// @}
 
-  // Check the @a handle to make sure it's a valid @c ACE_HANDLE that
-  // is within the range of legal handles (i.e., >= 0 && < max_size_).
+  /// @name Handle validation
+  /// @{
+
+  /// Check the @a handle to make sure it's a valid @c ACE_HANDLE that
+  /// is within the range of legal handles (i.e., >= 0 && < max_size_).
   bool invalid_handle (ACE_HANDLE handle);
 
-  // Check the @a handle to make sure it's a valid @c ACE_HANDLE that
-  // within the range of currently registered handles (i.e., >= 0 && <
-  // @c max_handlep1_).
+  /// Check the @a handle to make sure it's a valid @c ACE_HANDLE that
+  /// within the range of currently registered handles (i.e., >= 0 && <
+  /// @c max_handlep1_).
   bool handle_in_range (ACE_HANDLE handle);
 
-  // = Accessors.
+  /// @}
+
+  /// @name Repository accessors
+  /// @{
+
   /// Returns the current table size.
   size_type size () const;
 
   /// Maximum ACE_HANDLE value, plus 1.
   max_handlep1_type max_handlep1 () const;
 
+  /// @}
   /// Dump the state of an object.
   void dump () const;
 
@@ -420,7 +424,8 @@ public:
   explicit ACE_Select_Reactor_Handler_Repository_Iterator (
     ACE_Select_Reactor_Handler_Repository const * s);
 
-  // = Iteration methods.
+  /// @name Iteration methods
+  /// @{
 
   /// Pass back the @a next_item that hasn't been seen in the Set.
   /// Returns @c false when all items have been seen, else @c true.
@@ -432,6 +437,8 @@ public:
   /// Move forward by one element in the set.  Returns @c false when
   /// all the items in the set have been seen, else @c true.
   bool advance ();
+
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;
@@ -481,14 +488,14 @@ public:
   int resumable_handler () override;
 
 protected:
-  /// Allow manipulation of the <wait_set_> mask and <ready_set_> mask.
+  /// Allow manipulation of the @c wait_set_ mask and @c ready_set_ mask.
   virtual int bit_ops (ACE_HANDLE handle,
                        ACE_Reactor_Mask mask,
                        ACE_Select_Reactor_Handle_Set &handle_set,
                        int ops);
 
   /// Enqueue ourselves into the list of waiting threads at the
-  /// appropriate point specified by <requeue_position_>.
+  /// appropriate point specified by @c requeue_position_.
   virtual void renew () = 0;
 
   /// Check to see if the Event_Handler associated with @a handle is
@@ -500,20 +507,20 @@ protected:
   virtual void clear_dispatch_mask (ACE_HANDLE handle,
                                     ACE_Reactor_Mask mask);
 
-  /// Table that maps <ACE_HANDLEs> to <ACE_Event_Handler *>'s.
+  /// Table that maps @c ACE_HANDLE values to pointers to @c ACE_Event_Handler objects.
   ACE_Select_Reactor_Handler_Repository handler_rep_;
 
-  /// Tracks handles that are ready for dispatch from <select>
+  /// Tracks handles that are ready for dispatch from @c select()
   ACE_Select_Reactor_Handle_Set dispatch_set_;
 
-  /// Tracks handles that are waited for by <select>.
+  /// Tracks handles that are waited for by @c select().
   ACE_Select_Reactor_Handle_Set wait_set_;
 
   /// Tracks handles that are currently suspended.
   ACE_Select_Reactor_Handle_Set suspend_set_;
 
   /// Track HANDLES we are interested in for various events that must
-  /// be dispatched *without* going through <select>.
+  /// be dispatched *without* going through @c select().
   ACE_Select_Reactor_Handle_Set ready_set_;
 
   /// Defined as a pointer to allow overriding by derived classes...
@@ -547,7 +554,7 @@ protected:
 
   /**
    * Position that the main ACE_Select_Reactor thread is requeued in
-   * the list of waiters during a <notify> callback.  If this value ==
+   * the list of waiters during a @c notify callback.  If this value ==
    * -1 we are requeued at the end of the list.  Else if it's 0 then
    * we are requeued at the front of the list.  Else if it's > 1 then
    * that indicates the number of waiters to skip over.

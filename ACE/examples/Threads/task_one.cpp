@@ -26,9 +26,8 @@ public:
 
 private:
   ACE_Barrier barrier_;
-  // Reference to the tester barrier.  This controls each
-  // iteration of the tester function running in every thread.
 
+  /// Number of iterations to run.
   int n_iterations_;
   // Number of iterations to run.
 };

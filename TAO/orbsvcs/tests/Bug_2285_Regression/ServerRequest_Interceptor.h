@@ -41,7 +41,7 @@ TAO249_ServerRequest_Interceptor &operator= (TAO249_ServerRequest_Interceptor &&
  * virtual in the abstract base class.  They are the canonical
  * methods required for all server request interceptors.
  */
-//@{
+/// @{
 /// Return the name of this ServerRequestinterceptor.
 char * name () override;
 
@@ -61,7 +61,8 @@ void send_exception (
 
 void send_other (
   PortableInterceptor::ServerRequestInfo_ptr ri) override;
-//@}
+  /// @}
+
 private:
 CORBA::ORB_var orb_;
 

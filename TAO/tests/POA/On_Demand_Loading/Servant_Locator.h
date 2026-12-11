@@ -18,6 +18,12 @@
 #include "tao/PortableServer/ServantLocatorC.h"
 #include "tao/LocalObject.h"
 
+/**
+ * This class is used by a POA with USE_SERVANT_MANAGER and NON_RETAIN
+ * policy. It defines the Servant Locator interface of the Servant
+ * Manager and is invoked when the POA has a servant_retention policy
+ * of NON_RETAIN type.
+ */
 class ServantLocator_i :
   public virtual PortableServer::ServantLocator,
   public virtual ::CORBA::LocalObject

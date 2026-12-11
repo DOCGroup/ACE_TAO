@@ -38,7 +38,7 @@ private:
   Peer_Router<PEER_HANDLER, KEY> *pr_;
 };
 
-// Receive input from a Peer..
+/// Receives input from a peer.
 template <class ROUTER, class KEY>
 class Peer_Handler : public ACE_Svc_Handler<ACE_UPIPE_STREAM, ACE_MT_SYNCH>
 {
@@ -63,12 +63,14 @@ private:
   virtual int svc ();
 };
 
-// This abstract base class provides mechanisms for routing messages
-// to/from a ACE_Stream from/to one or more peers (which are typically
-// running on remote hosts).  A subclass of Peer_Router overrides the
-// open(), close(), and put() methods in order to specialize the
-// behavior of the router to meet application-specific requirements.
-
+/**
+ * @class Peer_Router
+ * @brief Routes messages between a stream and one or more peer handlers.
+ *
+ * This abstract base class provides mechanisms for routing messages
+ * to and from an ACE_Stream. A subclass overrides open(), close(), and
+ * put() to specialize the router for its application.
+ */
 template <class PEER_HANDLER, class PEER_KEY>
 class Peer_Router : public ACE_Task<ACE_MT_SYNCH>
 {
@@ -78,20 +80,20 @@ public:
 
   using HANDLER = Peer_Handler<Peer_Router<PEER_HANDLER, PEER_KEY>, PEER_KEY>;
 
-  // Remove a PEER_HANDLER from the PEER_MAP.
+  /// Remove a PEER_HANDLER from the PEER_MAP.
   virtual int unbind_peer (PEER_KEY);
 
-  // Add a PEER_HANDLER to the PEER_MAP.
+  /// Add a PEER_HANDLER to the PEER_MAP.
   virtual int bind_peer (PEER_KEY, HANDLER *);
 
-  // Send the message block to the peer(s)..
+  /// Send a message block to the peers.
   int send_peers (ACE_Message_Block *mb);
 
 protected:
-  // Handle control messages arriving from adjacent Modules.
+  /// Handle control messages arriving from adjacent modules.
   virtual int control (ACE_Message_Block *);
 
-  // Map used to keep track of active peers.
+  /// Map of active peers.
   ACE_Map_Manager <PEER_KEY, PEER_HANDLER *, ACE_RW_Mutex> peer_map_;
 
   // Dynamic linking initialization hooks inherited from ACE_Task.

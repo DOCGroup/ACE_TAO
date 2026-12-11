@@ -37,21 +37,17 @@ class TLS_Client
   // Initializes the ORB.
 
   void resolve_naming_service ();
-  // Try to get hold of a running naming service.
 
+  /// Resolves the TLS factory from the Naming service.
   void resolve_TLS_Basic_factory ();
-  // Try to resolve the TLS factory from the Naming service.
 
-  // = Data Members
+  /// The ORB used by this client.
   CORBA::ORB_var orb_;
-  // The ORB that we use.
 
+  /// Handle to the name service.
   CosNaming::NamingContext_var naming_context_;
-  // Handle to the name service.
 
+  /// The basic log factory from the Log Service.
   DsLogAdmin::BasicLogFactory_var basic_log_factory_;
-  // The basic log factory from the Log Service.
-
-
 };
 #endif /* TLS_CLIENT_H */

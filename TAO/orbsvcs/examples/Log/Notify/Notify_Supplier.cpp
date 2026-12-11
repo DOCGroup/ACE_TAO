@@ -270,7 +270,7 @@ Filter_StructuredPushSupplier::subscription_change
    (const CosNotification::EventTypeSeq & /*added*/,
     const CosNotification::EventTypeSeq & /*removed */)
 {
-  //No-Op.
+  // No-op.
 }
 
 void

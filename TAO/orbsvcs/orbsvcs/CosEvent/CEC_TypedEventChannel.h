@@ -128,7 +128,7 @@ public:
   /**
    * Constructor
    * If @a own_factory is not 0 it assumes ownership of the factory.
-   * If the @a factory is <nil> it uses the Service_Configurator to load
+   * If the @a factory is @c nullptr it uses the Service_Configurator to load
    * the Factory, if not found it uses TAO_CEC_Default_Resource_Factory
    */
   TAO_CEC_TypedEventChannel (TAO_CEC_TypedEventChannel_Attributes const &attributes,
@@ -161,7 +161,8 @@ public:
   /// Access the supplier control strategy.
   TAO_CEC_SupplierControl* supplier_control () const;
 
-  // = The factory methods, they delegate on the CEC_Factory.
+  /// @name The factory methods, they delegate on the CEC_Factory
+  /// @{
   /// Create and destroy a ProxyPushSupplier
   void create_proxy (TAO_CEC_ProxyPushSupplier*&);
   void destroy_proxy (TAO_CEC_ProxyPushSupplier*);
@@ -247,7 +248,9 @@ public:
   virtual void create_list (CORBA::Long count,
                             CORBA::NVList_out new_list);
 
-  // = The CosTypedEventChannelAdmin::TypedEventChannel methods...
+  /// @}
+  /// @name The CosTypedEventChannelAdmin::TypedEventChannel methods
+  /// @{
   ::CosTypedEventChannelAdmin::TypedConsumerAdmin_ptr for_consumers () override;
 
   ::CosTypedEventChannelAdmin::TypedSupplierAdmin_ptr for_suppliers () override;
@@ -260,6 +263,7 @@ public:
   CORBA::Policy_ptr
   create_roundtrip_timeout_policy (const ACE_Time_Value &timeout);
 
+  /// @}
 protected:
   /// Function caches the full interface description from the IFR
   int cache_interface_description (const char *interface_);
@@ -345,10 +349,8 @@ private:
 class TAO_Event_Serv_Export TAO_CEC_Param
 {
 public:
-  /// Constructor
   TAO_CEC_Param () = default;
 
-  /// Destructor
   ~TAO_CEC_Param () = default;
 
 private:

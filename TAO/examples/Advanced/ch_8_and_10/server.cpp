@@ -210,8 +210,6 @@ set_nominal_temp (CCS::TempType new_temp)
     return old_temp;
 }
 
-// Constructor.
-
 Thermostat_impl::
 Thermostat_impl (
     CCS::AssetType      anum,

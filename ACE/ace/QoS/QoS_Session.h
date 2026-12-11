@@ -26,8 +26,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_SOCK;
 class ACE_QoS_Manager;
 
+/// IPPROTO_UDP or IPPROTO_TCP.
 using ACE_Protocol_ID = int;
-// IPPROTO_UDP or IPPROTO_TCP.
 
 /**
  * @class ACE_QoS_Session
@@ -112,12 +112,11 @@ public:
   /// Get the file descriptor on which RSVP events will occur.
   virtual ACE_HANDLE rsvp_events_handle () = 0;
 
+  /// Set the last QoS event.
   virtual void  rsvp_event_type (RSVP_Event_Type event_type) = 0;
-  ///Set the RAPI event that last occurred
 
+  /// Get the last QoS event.
   virtual RSVP_Event_Type rsvp_event_type () = 0;
-  ///Get the RAPI event that last occurred
-
 
   /// Get the destination address for this session.
   virtual ACE_INET_Addr dest_addr () const = 0;

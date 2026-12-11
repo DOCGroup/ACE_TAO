@@ -118,7 +118,6 @@ HTTP_Server::parse_args (int argc, ACE_TCHAR *argv[])
 
 int
 HTTP_Server::init (int argc, ACE_TCHAR *argv[])
-  // Document this function
 {
   // Ignore signals generated when a connection is broken unexpectedly.
   ACE_Sig_Action sig ((ACE_SignalHandler) SIG_IGN, SIGPIPE);

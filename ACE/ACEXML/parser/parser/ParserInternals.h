@@ -79,7 +79,7 @@ public:
 
   static const ACEXML_Char* predef_val_[];
 
-  // Enum describing the position in a document when a reference occurs.
+  /// Enum describing the position in a document when a reference occurs.
   enum ReferenceState {
     IN_CONTENT,
     IN_ATT_VALUE,

@@ -62,7 +62,7 @@ public:
   /// append a vb to the pdu
   Pdu& operator+=( Vb &vb);
 
-  // TODO: add Pdu& operator-=(const Vb &vb);
+  // TODO: add Pdu &operator-= (Vb const &vb);
 
   /// extract all Vbs from Pdu
   int get_vblist( Vb* pvbs, const int pvb_count);

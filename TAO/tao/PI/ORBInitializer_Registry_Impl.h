@@ -80,7 +80,7 @@ namespace TAO
                     PortableInterceptor::SlotId slotid) override;
 
   private:
-    // Prevent copying
+    /// Copying and assignment are disabled.
     ORBInitializer_Registry (ORBInitializer_Registry const &) = delete;
     void operator= (ORBInitializer_Registry const &) = delete;
     ORBInitializer_Registry (ORBInitializer_Registry &&) = delete;
@@ -89,7 +89,7 @@ namespace TAO
   private:
     TAO_SYNCH_RECURSIVE_MUTEX lock_;
 
-    /// Dynamic array containing registered ORBInitializers.
+    /// Registered ORBInitializers.
     ACE_Array_Base<PortableInterceptor::ORBInitializer_var> initializers_;
   };
 }

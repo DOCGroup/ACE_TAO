@@ -41,7 +41,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Base64
 {
 public:
-  //@{
+  /// @{
   /**
    * Encodes a stream of bytes to Base64 data
    *
@@ -76,10 +76,10 @@ public:
    */
   static size_t length (const ACE_Byte* input);
 
-  //@}
+  /// @}
 
 protected:
-  // Prevent default construction.
+  /// Prevent default construction.
   ACE_Base64 () = default;
 
 private:

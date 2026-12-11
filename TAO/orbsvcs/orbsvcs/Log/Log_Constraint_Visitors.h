@@ -58,7 +58,8 @@ public:
    */
   CORBA::Boolean evaluate_constraint (ETCL_Constraint *root);
 
-  // = The overridden methods.
+  /// @name Overridden visitor methods
+  /// @{
   int visit_literal (ETCL_Literal_Constraint *) override;
   int visit_identifier (ETCL_Identifier *) override;
   int visit_union_value (ETCL_Union_Value *) override;
@@ -75,17 +76,21 @@ public:
   int visit_unary_expr (ETCL_Unary_Expr *) override;
   int visit_binary_expr (ETCL_Binary_Expr *) override;
   int visit_preference (ETCL_Preference *) override;
+  /// @}
 
 private:
-  // = Sub-methods for visit_binary_expr().
+  /// @name Helpers for visit_binary_expr
+  /// @{
   int visit_or (ETCL_Binary_Expr *);
   int visit_and (ETCL_Binary_Expr *);
   int visit_twiddle (ETCL_Binary_Expr *);
   int visit_in (ETCL_Binary_Expr *);
   int visit_binary_op (ETCL_Binary_Expr *binary_expr,
                        int op_type);
+  /// @}
 
-  // = These use dynamic anys look inside the ETCL component.
+  /// @name Searches through dynamic Any values
+  /// @{
   CORBA::Boolean sequence_does_contain (CORBA::Any const * any,
                                         TAO_ETCL_Literal_Constraint &item);
   CORBA::Boolean array_does_contain (CORBA::Any const * any,
@@ -96,6 +101,7 @@ private:
                                      TAO_ETCL_Literal_Constraint &item);
   CORBA::Boolean any_does_contain (CORBA::Any const * any,
                                    TAO_ETCL_Literal_Constraint &item);
+  /// @}
 
   /// Utility function to compare a ETCL_Literal_Constraint type
   /// and a type code.
@@ -104,7 +110,6 @@ private:
 
 private:
   /// Size of property_lookup_ hash map.
-  /// TODO: define inline once VC6 support is deprecated.
   static constexpr size_t property_lookup_size_ = 31;
 
   using HASH_MAP = ACE_Hash_Map_Manager<ACE_CString,

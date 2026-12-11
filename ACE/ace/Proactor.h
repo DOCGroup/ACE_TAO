@@ -50,7 +50,7 @@ using ACE_Proactor_Timer_Queue = ACE_Abstract_Timer_Queue<ACE_Handler *>;
  * @brief Functor for ACE_Timer_Queue.
  *
  * This class implements the functor required by the Timer
- * Queue to call <handle_timeout> on ACE_Handlers.
+ * Queue to call @c handle_timeout on ACE_Handlers.
  */
 class ACE_Export ACE_Proactor_Handle_Timeout_Upcall
 {
@@ -58,7 +58,6 @@ class ACE_Export ACE_Proactor_Handle_Timeout_Upcall
   friend class ACE_Proactor;
 
 public:
-  /// Constructor.
   ACE_Proactor_Handle_Timeout_Upcall ();
 
   /// This method is called when a timer is registered.
@@ -127,7 +126,8 @@ protected:
  */
 class ACE_Export ACE_Proactor
 {
-  // = Here are the private typedefs that the ACE_Proactor uses.
+  /// @name Internal timer types
+  /// @{
 
   using TIMER_QUEUE_ITERATOR = ACE_Timer_Queue_Iterator_T<ACE_Handler *>;
   using TIMER_LIST = ACE_Timer_List_T<ACE_Handler *, ACE_Proactor_Handle_Timeout_Upcall, ACE_MT_SYNCH::RECURSIVE_MUTEX>;
@@ -136,8 +136,7 @@ class ACE_Export ACE_Proactor
   using TIMER_HEAP_ITERATOR = ACE_Timer_Heap_Iterator_T<ACE_Handler *, ACE_Proactor_Handle_Timeout_Upcall, ACE_MT_SYNCH::RECURSIVE_MUTEX>;
   using TIMER_WHEEL = ACE_Timer_Wheel_T<ACE_Handler *, ACE_Proactor_Handle_Timeout_Upcall, ACE_MT_SYNCH::RECURSIVE_MUTEX>;
   using TIMER_WHEEL_ITERATOR = ACE_Timer_Wheel_Iterator_T<ACE_Handler *, ACE_Proactor_Handle_Timeout_Upcall, ACE_MT_SYNCH::RECURSIVE_MUTEX>;
-
-  // = Friendship.
+  /// @}
 
   /// Timer handler runs a thread and manages the timers, on behalf of
   /// the Proactor.
@@ -179,21 +178,22 @@ public:
   /// Name of component--ACE_Proactor in this case.
   static const ACE_TCHAR *name ();
 
-  // = Proactor event loop management methods.
+  /// @name Proactor event loop management
+  /// @{
 
-  /// Run the event loop until the <ACE_Proactor::handle_events> method
-  /// returns -1 or the <end_event_loop> method is invoked.
+  /// Run the event loop until the @c ACE_Proactor::handle_events method
+  /// returns -1 or the @c end_event_loop method is invoked.
   static int run_event_loop ();
 
   /**
-   * Run the event loop until the <ACE_Proactor::handle_events> method
-   * returns -1, the <end_event_loop> method is invoked, or the
+   * Run the event loop until the @c ACE_Proactor::handle_events method
+   * returns -1, the @c end_event_loop method is invoked, or the
    * ACE_Time_Value expires, in which case 0 is returned.
    */
   static int run_event_loop (ACE_Time_Value &tv);
 
   /**
-   * Instruct the <ACE_Proactor::instance> to terminate its event
+   * Instruct the @c ACE_Proactor::instance to terminate its event
    * loop.
    * This method wakes up all the threads blocked on waiting for
    * completions and end the event loop.
@@ -201,8 +201,8 @@ public:
   static int end_event_loop ();
 
   /**
-   * Resets the <ACE_Proactor::end_event_loop_> static so that the
-   * <run_event_loop> method can be restarted.
+   * Resets the @c ACE_Proactor::end_event_loop_ static so that the
+   * @c run_event_loop method can be restarted.
    */
   static int reset_event_loop ();
 
@@ -213,7 +213,7 @@ public:
    */
   static int check_reconfiguration (ACE_Proactor *);
 
-  /// Report if the <ACE_Proactor::instance> event loop is finished.
+  /// Report if the @c ACE_Proactor::instance event loop is finished.
   static int event_loop_done ();
 
   /// Close the associated @c ACE_Proactor_Impl implementation object.
@@ -235,15 +235,15 @@ public:
   // These methods work with an instance of a proactor.
   /**
    * Run the event loop until the
-   * <ACE_Proactor::handle_events>
-   * method returns -1 or the <end_proactor_event_loop> method is invoked.
+   * @c ACE_Proactor::handle_events
+   * method returns -1 or the @c end_proactor_event_loop method is invoked.
    */
   int proactor_run_event_loop (PROACTOR_EVENT_HOOK = 0);
 
   /**
-   * Run the event loop until the <ACE_Proactor::handle_events>
+   * Run the event loop until the @c ACE_Proactor::handle_events
    * method returns -1, the
-   * <end_proactor_event_loop> method is invoked,
+   * @c end_proactor_event_loop method is invoked,
    * or the ACE_Time_Value
    * expires, in which case a 0 is returned.
    */
@@ -260,8 +260,8 @@ public:
   /// Report if the ACE_Proactor event loop is finished.
   int proactor_event_loop_done ();
 
-  /// Resets the <ACE_Proactor::end_event_loop_> static so that the
-  /// <run_event_loop> method can be restarted.
+  /// Resets the @c ACE_Proactor::end_event_loop_ static so that the
+  /// @c run_event_loop method can be restarted.
   int proactor_reset_event_loop ();
 
 
@@ -269,18 +269,20 @@ public:
   /// function is a no-op function for Unix systems and returns 0;
   int register_handle (ACE_HANDLE handle,
                        const void *completion_key);
+  /// @}
 
-  // = Timer management.
+  /// @name Timer management
+  /// @{
   /**
-   * Schedule a @a handler that will expire after <time>.  If it
+   * Schedule a @a handler that will expire after @c time.  If it
    * expires then @a act is passed in as the value to the @a handler's
-   * <handle_timeout> callback method.  This method returns a
-   * <timer_id>. This <timer_id> can be used to cancel a timer before
-   * it expires.  The cancellation ensures that <timer_ids> are unique
+   * @c handle_timeout callback method.  This method returns a
+   * @c timer_id. This @c timer_id can be used to cancel a timer before
+   * it expires.  The cancellation ensures that @c timer_ids are unique
    * up to values of greater than 2 billion timers.  As long as timers
    * don't stay around longer than this there should be no problems
    * with accidentally deleting the wrong timer.  Returns -1 on
-   * failure (which is guaranteed never to be a valid <timer_id>).
+   * failure (which is guaranteed never to be a valid @c timer_id).
    */
   long schedule_timer (ACE_Handler &handler,
                        const void *act,
@@ -306,10 +308,10 @@ public:
                     int dont_call_handle_close = 1);
 
   /**
-   * Cancel the single <ACE_Handler> that matches the @a timer_id value
-   * (which was returned from the <schedule> method).  If @a act is
+   * Cancel the single @c ACE_Handler that matches the @a timer_id value
+   * (which was returned from the @c schedule method).  If @a act is
    * non-NULL then it will be set to point to the ``magic cookie''
-   * argument passed in when the <Handler> was registered.  This makes
+   * argument passed in when the @c Handler was registered.  This makes
    * it possible to free up the memory and avoid memory leaks.
    * Returns 1 if cancellation succeeded and 0 if the @a timer_id
    * wasn't found.
@@ -317,6 +319,7 @@ public:
   int cancel_timer (long timer_id,
                     const void **act = 0,
                     int dont_call_handle_close = 1);
+  /// @}
 
   /**
    * Dispatch a single set of events, waiting up to a specified time limit
@@ -365,10 +368,9 @@ public:
   /// Get the implementation class.
   ACE_Proactor_Impl *implementation () const;
 
-  // = Factory methods for the operations
-
-  // Note that the user does not have to use or know about these
-  // methods.
+  /// @name Operation implementation factories
+  /// These methods are normally used internally by ACE_Proactor.
+  /// @{
 
   /// Create the correct implementation class for doing
   /// Asynch_Read_Stream.
@@ -403,11 +405,12 @@ public:
   /// Create the correct implementation class for doing
   /// Asynch_Write_Dgram.
   ACE_Asynch_Write_Dgram_Impl *create_asynch_write_dgram ();
+  /// @}
 
-  // = Factory methods for the results
-
-  // Note that the user does not have to use or know about these
-  // methods unless they want to "fake" results.
+  /// @name Result implementation factories
+  /// These methods are normally used internally, unless applications need to
+  /// create custom results.
+  /// @{
 
   /// Create the correct implementation class for
   /// ACE_Asynch_Read_Stream::Result class.
@@ -529,7 +532,7 @@ public:
   /**
    * Create a timer result object which can be used with the Timer
    * mechanism of the Proactor.
-   * If @a signal_number is -1, <POSIX_SIG_Proactor> will create a
+   * If @a signal_number is -1, @c POSIX_SIG_Proactor will create a
    * Timer object with a meaningful signal number, choosing the
    * largest signal number from the signal mask of the Proactor.
    */
@@ -540,19 +543,20 @@ public:
                          ACE_HANDLE event = ACE_INVALID_HANDLE,
                          int priority = 0,
                          int signal_number = ACE_SIGRTMIN);
+  /// @}
 
 protected:
   /**
-   * Post <how_many> completions to the completion port so that all
+   * Post @c how_many completions to the completion port so that all
    * threads can wake up. This is used in conjunction with the
-   * <run_event_loop>.
+   * @c run_event_loop.
    */
   static int post_wakeup_completions (int how_many);
 
   /**
-   * Post <how_many> completions to the completion port so that all
+   * Post @c how_many completions to the completion port so that all
    * threads can wake up. This is used in conjunction with the
-   * <proactor_run_event_loop>.
+   * @c proactor_run_event_loop.
    */
   int proactor_post_wakeup_completions (int how_many);
 
@@ -570,7 +574,7 @@ protected:
   /// Pointer to a process-wide ACE_Proactor.
   static ACE_Proactor *proactor_;
 
-  /// Must delete the <proactor_> if true.
+  /// Must delete the @c proactor_ if true.
   static bool delete_proactor_;
 
   /// Handles timeout events.

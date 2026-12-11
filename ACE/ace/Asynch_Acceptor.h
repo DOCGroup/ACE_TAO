@@ -203,10 +203,10 @@ public:
   /// completes.
   virtual void reissue_accept (int new_value);
 
-  /// Get bytes to be read with the <accept> call.
+  /// Get bytes to be read with the @c accept call.
   virtual size_t bytes_to_read () const;
 
-  /// Set bytes to be read with the <accept> call.
+  /// Set bytes to be read with the @c accept call.
   virtual void bytes_to_read (size_t new_value);
 
 protected:

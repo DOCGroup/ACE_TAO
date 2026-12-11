@@ -6,7 +6,6 @@
 #include "ace/OS_NS_stdio.h"
 #include <sstream>
 
-// Constructor duplicates the ORB reference.
 EchoEventConsumer_i::EchoEventConsumer_i(
                        CORBA::ORB_ptr orb,
                        RtecEventChannelAdmin::ProxyPushSupplier_ptr supplier,

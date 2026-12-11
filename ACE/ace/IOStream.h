@@ -193,15 +193,14 @@ protected:
   /// descriptions.
   virtual int sync ();
 
-  // = Signatures for the underflow/overflow discussed above.
   virtual int underflow ();
 
   /// The overflow function receives the character which caused the
   /// overflow.
   virtual int overflow (int c = EOF);
 
-  /// Resets the <base> pointer and streambuf mode.  This is used
-  /// internally when get/put buffers are allocatd.
+  /// Resets the base pointer and streambuf mode.  This is used
+  /// internally when get/put buffers are allocated.
   void reset_base ();
 
 protected:
@@ -213,9 +212,7 @@ protected:
   char *pptr_saved_;
   char *epptr_saved_;
 
-  // = With cur_mode_ we keep track of our current IO mode.
-
-  // This helps us to optimize the underflow/overflow functions.
+  /// Track the current I/O mode to optimize underflow/overflow.
   u_char cur_mode_;
   const u_char get_mode_;
   const u_char put_mode_;
@@ -238,11 +235,11 @@ protected:
 
   /**
    * syncin is called when the input needs to be synced with the
-   * source file.  In a filebuf, this results in the <seek> system
+   * source file.  In a filebuf, this results in the @c seek system
    * call being used.  We can't do that on socket-like connections, so
    * this does basically nothing.  That's safe because we have a
    * separate read buffer to maintain the already-read data.  In a
-   * filebuf, the single common buffer is used forcing the <seek>
+   * filebuf, the single common buffer is used forcing the @c seek
    * call.
    */
   int syncin ();

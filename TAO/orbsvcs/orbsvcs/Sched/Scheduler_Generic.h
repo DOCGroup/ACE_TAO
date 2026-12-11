@@ -40,7 +40,7 @@ public:
              const char *rt_info_filename = nullptr,
              const char *timeline_filename = nullptr) override;
 
-  // = Registers a task.
+  /// Registers a task.
   status_t register_task (RT_Info *[],
                           const u_int number_of_modes,
                           handle_t &handle) override;
@@ -53,11 +53,11 @@ public:
   status_t lookup_config_info (Preemption_Priority priority,
                                Config_Info* &config_info) override;
 
-  // = Computes the schedule.
+  /// Computes the schedule.
   status_t
     schedule (ACE_Unbounded_Set<Scheduling_Anomaly *> &anomaly_set) override;
 
-  // = Access a thread priority.
+  /// Access a thread priority.
   /**
    * Defines "priority" as the priority that was assigned to the Task that
    * was assigned "handle", for the specified mode.  Defines "subpriority"

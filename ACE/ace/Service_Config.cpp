@@ -96,8 +96,6 @@ ACE_Threading_Helper<ACE_Null_Mutex>::get ()
   */
 using ACE_SERVICE_CONFIG_SINGLETON = ACE_Unmanaged_Singleton<ACE_Service_Config, ACE_SYNCH_RECURSIVE_MUTEX>;
 
-
-/// ctor
 ACE_Service_Config_Guard::ACE_Service_Config_Guard (ACE_Service_Gestalt * psg)
   : saved_ (ACE_Service_Config::current ())
 {
@@ -189,8 +187,8 @@ ACE_Service_Config::parse_args_i (int argc, ACE_TCHAR *argv[])
         break;
       case 's':
         {
-          // There's no point in dealing with this on NT since it
-          // doesn't really support signals very well...
+            // There's no point in dealing with this on NT since it
+            // doesn't really support signals very well...
 #if !defined (ACE_LACKS_UNIX_SIGNALS)
           ACE_Service_Config::signum_ =
             ACE_OS::atoi (getopt.opt_arg ());

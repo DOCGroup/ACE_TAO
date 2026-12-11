@@ -126,7 +126,7 @@ Server<Servant>::init (const char *servant_name,
 template <class Servant>int
 Server<Servant>::run ()
 {
-    // Run the main event loop for the ORB.
+  // Run the main event loop for the ORB.
   if (this->orb_manager_.run () == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Server_i::run"),

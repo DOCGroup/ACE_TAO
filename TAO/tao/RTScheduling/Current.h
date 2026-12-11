@@ -97,9 +97,8 @@ class TAO_RTScheduler_Export TAO_RTScheduler_Current
   RTScheduling::DistributableThread_ptr
     lookup(const RTScheduling::Current::IdType & id) override;
 
-  // returns a null reference if
-  // the distributable thread is
-  // not known to the local scheduler
+  /// Returns a null reference if the distributable thread is not known to the
+  /// local scheduler.
   RTScheduling::DistributableThread_ptr
     spawn (RTScheduling::ThreadAction_ptr start,
            CORBA::VoidData data,
@@ -129,7 +128,7 @@ class TAO_RTScheduler_Export TAO_RTScheduler_Current
   /**
    * @name Reference Related Methods
    */
-  //@{
+  /// @{
   using _ptr_type = TAO_RTScheduler_Current_ptr;
   using _var_type = TAO_RTScheduler_Current_var;
 
@@ -143,7 +142,7 @@ class TAO_RTScheduler_Export TAO_RTScheduler_Current
     }
 
   const char* _interface_repository_id () const override;
-  //@}
+  /// @}
 
 private:
   TAO_RTScheduler_Current (TAO_RTScheduler_Current const &) = delete;
@@ -163,10 +162,10 @@ class TAO_RTScheduler_Export TAO_RTScheduler_Current_var
   : private TAO_Base_var
 {
 public:
-  TAO_RTScheduler_Current_var (); // default constructor
+  TAO_RTScheduler_Current_var ();
   TAO_RTScheduler_Current_var (TAO_RTScheduler_Current_ptr p) : ptr_ (p) {}
   TAO_RTScheduler_Current_var (const TAO_RTScheduler_Current_var &); // copy constructor
-  ~TAO_RTScheduler_Current_var (); // destructor
+  ~TAO_RTScheduler_Current_var ();
 
   TAO_RTScheduler_Current_var &operator= (TAO_RTScheduler_Current_ptr);
   TAO_RTScheduler_Current_var &operator= (const TAO_RTScheduler_Current_var &);
@@ -174,15 +173,14 @@ public:
 
   operator const TAO_RTScheduler_Current_ptr &() const;
   operator TAO_RTScheduler_Current_ptr &();
-  // in, inout, out, _retn
   TAO_RTScheduler_Current_ptr in () const;
   TAO_RTScheduler_Current_ptr &inout ();
   TAO_RTScheduler_Current_ptr &out ();
   TAO_RTScheduler_Current_ptr _retn ();
   TAO_RTScheduler_Current_ptr ptr () const;
 
-  // Hooks used by template sequence and object manager classes
-  // for non-defined forward declared interfaces.
+  /// Hooks used by template sequence and object manager classes
+  /// for non-defined forward declared interfaces.
   static TAO_RTScheduler_Current_ptr duplicate (TAO_RTScheduler_Current_ptr);
   static void release (TAO_RTScheduler_Current_ptr);
   static TAO_RTScheduler_Current_ptr nil ();
@@ -282,11 +280,12 @@ private:
   CORBA::Policy_var sched_param_;
   CORBA::Policy_var implicit_sched_param_;
   RTScheduling::DistributableThread_var dt_;
+  /// Links this context to the prior TSS context; cleanup_current manages the
+  /// allocated contexts in this chain.
   TAO_RTScheduler_Current_i* previous_current_ {};
   DT_Hash_Map* dt_hash_ {};
 };
 
-// This class provides an entry point for the// new DT.
 class DTTask : public ACE_Task <ACE_SYNCH>
 {
 public:

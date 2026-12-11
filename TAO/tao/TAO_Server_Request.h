@@ -99,8 +99,6 @@ public:
    */
   friend class TAO_AMH_Response_Handler;
 
-  // Constructors.
-
   TAO_ServerRequest (TAO_GIOP_Message_Base *mesg_base,
                      TAO_InputCDR &input,
                      TAO_OutputCDR &output,
@@ -129,7 +127,8 @@ public:
   /**
    * @name Request attributes.
    */
-  //@{
+  /// @{
+
   /// Return the operation name.
   const char *operation () const;
 
@@ -138,7 +137,7 @@ public:
 
   /// Return the length of the operation.
   size_t operation_length () const;
-  //@}
+  /// @}
 
   /// Return the underlying ORB.
   CORBA::ORB_ptr orb ();
@@ -203,10 +202,10 @@ public:
 
   /// To handle System Exceptions at the lowest level, a method
   /// returning the request_id_ is needed.
-  //@{
+  /// @{
   CORBA::ULong request_id ();
   void request_id (CORBA::ULong req);
-  //@}
+  /// @}
 
   /**
    * Set the reference to the object the request should be forwarded

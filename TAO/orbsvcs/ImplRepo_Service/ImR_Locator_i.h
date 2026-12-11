@@ -44,7 +44,7 @@ public:
   int init (Options& opts);
 
   /// Same as above, but use the given orb
-  int init_with_orb (CORBA::ORB_ptr orb); //, Options& opts);
+  int init_with_orb (CORBA::ORB_ptr orb);
 
   /// Cleans up any state created by init*.
   int fini ();
@@ -64,7 +64,7 @@ public:
   static int debug ();
   // Note : See the IDL for descriptions of the operations.
 
-  // Activator->Locator
+  /// Activator->Locator
 
   virtual void register_activator
     (ImplementationRepository::AMH_LocatorResponseHandler_ptr _tao_rh,
@@ -213,10 +213,10 @@ private:
 private:
   static int debug_;
 
-  // The class that handles the forwarding.
+  /// The class that handles the forwarding.
   ImR_DSI_Forwarder dsi_forwarder_;
 
-  // Used for the forwarding of any type of POA.
+  /// Used for the forwarding of any type of POA.
   ImR_Adapter adapter_;
 
   /// The locator interface for the IORTable

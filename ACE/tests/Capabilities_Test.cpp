@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
  *  @file    Capabilities_Test.cpp
  *
- *    This is a test that makes sure the <ACE_Capabililties> class
+ *    This is a test that makes sure the @c ACE_Capabililties class
  *    works correctly.
  *
  *  @author Arturo Montes <mitosys@colomsat.net.co>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/OS_NS_fcntl.h"

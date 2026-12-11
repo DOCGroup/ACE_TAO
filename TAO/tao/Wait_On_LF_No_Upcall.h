@@ -40,19 +40,17 @@ namespace TAO
   class Wait_On_LF_No_Upcall : public TAO_Wait_On_Leader_Follower
   {
   public:
-     /// Constructor.
     explicit Wait_On_LF_No_Upcall (TAO_Transport *t);
 
-    /// Destructor.
     ~Wait_On_LF_No_Upcall () override = default;
 
-    /*! @copydoc TAO_Wait_Strategy::wait() */
+    /// @copydoc TAO_Wait_Strategy::wait()
     int wait (ACE_Time_Value *max_wait_time, TAO_Synch_Reply_Dispatcher &rd) override;
 
-    /*! @copydoc TAO_Wait_Strategy::can_process_upcalls() */
+    /// @copydoc TAO_Wait_Strategy::can_process_upcalls()
     bool can_process_upcalls () const override;
 
-    /*! @copydoc TAO_Wait_Strategy::defer_upcall() */
+    /// @copydoc TAO_Wait_Strategy::defer_upcall()
     int defer_upcall (ACE_Event_Handler*) override;
   };
 }

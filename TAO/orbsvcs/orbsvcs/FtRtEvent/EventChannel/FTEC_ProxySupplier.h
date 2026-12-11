@@ -34,13 +34,15 @@ public:
     /// Activate in the POA
  virtual void activate (
        RtecEventChannelAdmin::ProxyPushSupplier_ptr &proxy);
-    // = The RtecEventChannelAdmin::ProxyPushSupplier methods...
+  /// @name RtecEventChannelAdmin::ProxyPushSupplier operations
+  /// @{
   void connect_push_consumer (
                 RtecEventComm::PushConsumer_ptr push_consumer,
                 RtecEventChannelAdmin::ConsumerQOS const& qos) override;
   void disconnect_push_supplier () override;
   void suspend_connection () override;
   void resume_connection () override;
+  /// @}
 
   const FtRtecEventChannelAdmin::ObjectId& id() const;
 

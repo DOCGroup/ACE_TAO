@@ -5,6 +5,7 @@
 #include "JAWS/Export.h"
 #include "JAWS/Pipeline.h"
 
+/// Provides common task handling for pipeline components.
 template <class TYPE>
 class JAWS_Pipeline_Abstract_Handler : public JAWS_Pipeline_Task
   // = TITLE

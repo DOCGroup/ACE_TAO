@@ -1,11 +1,4 @@
-// @author Phil Mesnier <mesnier_p@ociweb.com>
-
-// This test scenario is documented in bugzilla bug 3049. This test
-// creates 3 ORBs. ORB-A becomes the default ORB, which shares the
-// global config context, ORB-B initializes a local configuration
-// context which loads a service. ORB-C finally shares the configuration
-// from ORB-B. The demonstration is to show that a service is avialable
-// to ORB-C from the configuration initialized by ORB-B.
+/// @author Phil Mesnier <mesnier_p@ociweb.com>
 
 #include "tao/corba.h"
 #include "tao/ORB_Core.h"
@@ -81,8 +74,7 @@ testBug3049 (int , ACE_TCHAR *[])
   return 0;
 }
 
-// @brief the main driver
-
+/// Runs the Bug 3049 test.
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

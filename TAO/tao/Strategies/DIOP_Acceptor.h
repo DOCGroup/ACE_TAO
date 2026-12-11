@@ -32,8 +32,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// TAO DIOP_Acceptor concrete call definition
-
 /**
  * @class TAO_DIOP_Acceptor
  *
@@ -44,10 +42,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Strategies_Export TAO_DIOP_Acceptor : public TAO_Acceptor
 {
 public:
-  /// Constructor.
   TAO_DIOP_Acceptor ();
 
-  /// Destructor.
   ~TAO_DIOP_Acceptor ();
 
   /// @@ Helper method for the implementation repository, should go
@@ -68,7 +64,7 @@ public:
    *
    * Please check the documentation in Transport_Acceptor.h for details.
    */
-  //@{
+  /// @{
   int open (TAO_ORB_Core *orb_core,
             ACE_Reactor *reactor,
             int version_major,
@@ -90,7 +86,7 @@ public:
 
   int object_key (IOP::TaggedProfile &profile,
                   TAO::ObjectKey &key) override;
-  //@}
+  /// @}
 
   /**
    * Set the host name for the given addr.
@@ -136,7 +132,7 @@ protected:
 
   /**
    * Probe the system for available network interfaces, and initialize
-   * the <addrs_> array with an ACE_INET_Addr for each network
+   * the @c addrs_ array with an ACE_INET_Addr for each network
    * interface.  The port for each initialized ACE_INET_Addr will be
    * set in the open_i() method.  This method only gets invoked when
    * no explicit hostname is provided in the specified endpoint.
@@ -215,7 +211,6 @@ private:
   TAO_DIOP_Acceptor (TAO_DIOP_Acceptor &&) = delete;
   TAO_DIOP_Acceptor &operator= (TAO_DIOP_Acceptor &&) = delete;
 
-  // @@ Frank: From DIOP_Acceptor.h
   TAO_DIOP_Connection_Handler *connection_handler_ {};
 };
 

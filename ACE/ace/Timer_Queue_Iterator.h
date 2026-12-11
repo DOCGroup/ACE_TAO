@@ -67,7 +67,8 @@ public:
             ACE_Timer_Node_T<TYPE> *n,
             long timer_id);
 
-  // = Accessors
+  /// @name Accessors
+  /// @{
 
   /// Get the type.
   TYPE &get_type ();
@@ -111,6 +112,8 @@ public:
   /// Set the timer_id.
   void set_timer_id (long timer_id);
 
+  /// @}
+
   /// Get the dispatch info. The dispatch information is got
   /// through @a info. This form helps us in preventing allocation and
   /// deleting data along the criticl path.
@@ -118,7 +121,7 @@ public:
   /// interface will be complete..
   void get_dispatch_info (ACE_Timer_Node_Dispatch_Info_T <TYPE> &info);
 
-  /// Dump the state of an TYPE.
+  /// Dump the state of this timer node.
   void dump () const;
 
   /// Declare the dynamic allocation hooks.

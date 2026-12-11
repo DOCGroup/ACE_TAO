@@ -1,17 +1,15 @@
-//=============================================================================
 /**
  *  @file    notifier.h
  *
  *  This class implements notifier  driver for the Publish/Subscribe example
  */
-//=============================================================================
 
  /**
   * @class Notifier
   *
   * @brief Notifier driver for the TAO Publish/Subscribe example.
   *
-  * The driver class for the <Event_Comm::Notifier> object.
+  * The driver class for the @c Event_Comm::Notifier object.
   */
 class Notifier : public ACE_Event_Handler
 {

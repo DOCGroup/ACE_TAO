@@ -16,6 +16,7 @@
 
 #include "Time_DateS.h"
 
+/// Implements the Time_Date IDL interface.
 class Time_Date_i
   : public POA_Time_Date
 {

@@ -82,7 +82,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           req->set_return_type (CORBA::_tc_string);
 
           req->send_deferred ();
-          // discard reply
+              // Discard reply.
 
           ACE_DEBUG ((LM_INFO, "(%P|%t) - sent deferred\n"));
         }

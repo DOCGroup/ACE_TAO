@@ -126,18 +126,18 @@ public:
   /**
    * @name Service Configurator Hooks
    */
-  //@{
+  /// @{
   /// Dynamic linking hook
   virtual int init (int argc, ACE_TCHAR *argv[]);
 
   /// Parse svc.conf arguments
   int parse_args (int argc, ACE_TCHAR* argv[]);
-  //@}
+  /// @}
 
   /**
    * @name Member Accessors
    */
-  //@{
+  /// @{
   int get_parser_names (char **&names,
                         int &number_of_names);
   enum
@@ -186,7 +186,7 @@ public:
   virtual bool drop_replies_during_shutdown () const;
   virtual int transport_idle_timeout () const;
   virtual int transport_idle_scan_interval () const;
- //@}
+ /// @}
 
 protected:
   friend class TAO_RSF_Timer_Queue_Ptr;

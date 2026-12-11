@@ -58,7 +58,6 @@ class ACE_Export ACE_NS_WString : public ACE_WString
 public:
   using ACE_WString::size_type;
 
-  /// Default constructor.
   ACE_NS_WString (ACE_Allocator *alloc = nullptr);
 
   /// Constructor that copies @a s into dynamically allocated memory.
@@ -87,7 +86,6 @@ public:
   /// ACE_WSTRING_TYPE characters. The newly created memory is set memset to 0.
   ACE_NS_WString (size_type len, ACE_Allocator *alloc = nullptr);
 
-  /// Copy constructor.
   ACE_NS_WString (const ACE_NS_WString &) = default;
   ACE_NS_WString &operator= (const ACE_NS_WString&) = default;
 
@@ -99,7 +97,8 @@ public:
   char *char_rep () const;
 
   /// Transform into a copy of a USHORT16 representation (caller must
-  /// delete).  Note, behavior is undefined when sizeof (wchar_t) != 2.
+  /// delete).
+  /// @note Behavior is undefined when sizeof (wchar_t) != 2.
   ACE_UINT16 *ushort_rep () const;
 };
 
@@ -136,7 +135,6 @@ public:
   /// No position constant
   static const size_type npos;
 
-  /// Default constructor.
   ACE_SString (ACE_Allocator *alloc = nullptr);
 
   /// Constructor that copies @a s into dynamically allocated memory.
@@ -146,13 +144,11 @@ public:
   /// allocated memory (will NUL terminate the result).
   ACE_SString (const char *s, size_type len, ACE_Allocator *alloc = nullptr);
 
-  /// Copy constructor.
   ACE_SString (const ACE_SString &);
 
   /// Constructor that copies @a c into dynamically allocated memory.
   ACE_SString (char c, ACE_Allocator *alloc = nullptr);
 
-  /// Default destructor.
   ~ACE_SString () = default;
 
   /// Return the slot'th character in the string (doesn't perform
@@ -267,7 +263,7 @@ using ACE_TString = ACE_CString;
  * @brief Simple class to automatically de-allocate strings
  *
  * Keeps a pointer to a string and deallocates it (using
- * <ACE_OS::free>) on its destructor.
+ * @c ACE_OS::free) on its destructor.
  * If you need to delete using "delete[]" the
  * std::unique_ptr<char[]> is your choice.
  * The class plays the same role as unique_ptr<>

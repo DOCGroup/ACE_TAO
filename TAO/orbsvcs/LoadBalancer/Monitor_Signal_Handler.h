@@ -32,7 +32,6 @@
 class TAO_LB_Monitor_Signal_Handler : public TAO_LB_Signal_Handler
 {
 public:
-  /// Constructor.
   TAO_LB_Monitor_Signal_Handler (
     CORBA::ORB_ptr orb,
     PortableServer::POA_ptr poa,

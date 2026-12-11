@@ -46,13 +46,13 @@ public:
   {
   }
 
-  //@{
+  /// @{
   /** @name The Federated_Test::Peer methods
    */
   virtual Federated_Test::Experiment_Results *
       run_experiment (CORBA::Long experiment_id,
                       CORBA::Long iterations);
-  //@}
+  /// @}
 
 private:
   RT_Class *rt_class_;

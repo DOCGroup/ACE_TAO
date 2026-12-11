@@ -3,8 +3,8 @@
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// This is the primary entry point into the ACE_Service_Config (the
-// constructor just handles simple initializations).
+/// This is the primary entry point into the ACE_Service_Config (the
+/// constructor just handles simple initializations).
 ACE_INLINE int
 ACE_Service_Config::open (const ACE_TCHAR program_name[],
                           const ACE_TCHAR *logger_key,
@@ -83,13 +83,12 @@ ACE_Service_Config::instance ()
   return ACE_Service_Config::current ();
 }
 
-// This method has changed to return the gestalt instead of the
-// container, underlying the service repository and defined
-// ACE_Service_Gestalt::insert (ACE_Static_Svc_Descriptor*). This way
-// the existing source code can keep using
-// ACE_Service_Config::static_svcs(), however now it is not necessary
-// to expose the repository storage *and* it is much easier to debug
-// service registration problems.
+/// This method now returns the service gestalt instead of exposing the
+/// underlying repository container. Existing code can continue to use
+/// ACE_Service_Config::static_svcs() through
+/// ACE_Service_Gestalt::insert (ACE_Static_Svc_Descriptor*), without
+/// exposing repository storage. This also makes service registration
+/// problems easier to debug.
 
 ACE_INLINE ACE_Service_Gestalt*
 ACE_Service_Config::static_svcs ()

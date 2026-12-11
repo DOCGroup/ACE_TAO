@@ -31,9 +31,9 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
  *
  * INITIALIZATION STRING FORMAT
  *
- * The string is a sequence of <key>@<value> pairs separated by
- * a single space, where <key> is event source (or type)
- * and <value> is the corresponding mcast address.  Example:
+ * The string is a sequence of key-value pairs separated by
+ * a single space, where key is event source (or type)
+ * and value is the corresponding mcast address.  Example:
  * "34@230.100.0.2:2300 45@230.100.123.43:2300"
  * The string above represents two key-value pairs.
  *
@@ -47,12 +47,10 @@ class TAO_RTEvent_Serv_Export TAO_ECG_Complex_Address_Server :
 {
 public:
   /// Create a new TAO_ECG_Complex_Address_Server object.
-  /*
-   * (Constructor access is restricted to insure that all
-   * TAO_ECG_Complex_Address_Server objects are heap-allocated.)
-   * <is_source_mapping> flag indicates whether this
-   * server maps based on event header source or event header type.
-   */
+  /// Constructor access is restricted to ensure that all
+  /// TAO_ECG_Complex_Address_Server objects are heap-allocated.
+  /// The @a is_source_mapping flag selects mapping by event header source
+  /// or event header type.
   static PortableServer::Servant_var<TAO_ECG_Complex_Address_Server>
          create (int is_source_mapping = 1);
 
@@ -77,7 +75,7 @@ protected:
   /// Constructor (protected).  Clients can create new
   /// TAO_ECG_Complex_Address_Server objects using the static create()
   /// method.
-  /// <is_source_mapping> flag indicates whether this
+  /// @c is_source_mapping flag indicates whether this
   /// server maps based on event header source or event header type.
   TAO_ECG_Complex_Address_Server (int is_source_mapping = 1);
 

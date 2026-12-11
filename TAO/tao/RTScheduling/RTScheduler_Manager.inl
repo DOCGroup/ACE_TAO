@@ -65,7 +65,7 @@ TAO_RTScheduler_Manager_var::operator const ::TAO_RTScheduler_Manager_ptr &() co
 }
 
 ACE_INLINE
-TAO_RTScheduler_Manager_var::operator ::TAO_RTScheduler_Manager_ptr &() // cast
+TAO_RTScheduler_Manager_var::operator ::TAO_RTScheduler_Manager_ptr &()
 {
   return this->ptr_;
 }
@@ -139,11 +139,6 @@ TAO_RTScheduler_Manager_var::upcast (void *src)
   return *tmp;
 }
 
-
-// *************************************************************
-// Inline operations for class TAO_RTScheduler_Manager_out
-// *************************************************************
-
 ACE_INLINE
 TAO_RTScheduler_Manager_out::TAO_RTScheduler_Manager_out (TAO_RTScheduler_Manager_ptr &p)
   : ptr_ (p)
@@ -152,7 +147,7 @@ TAO_RTScheduler_Manager_out::TAO_RTScheduler_Manager_out (TAO_RTScheduler_Manage
 }
 
 ACE_INLINE
-TAO_RTScheduler_Manager_out::TAO_RTScheduler_Manager_out (TAO_RTScheduler_Manager_var &p) // constructor from _var
+TAO_RTScheduler_Manager_out::TAO_RTScheduler_Manager_out (TAO_RTScheduler_Manager_var &p)
   : ptr_ (p.out ())
 {
   CORBA::release (this->ptr_);
@@ -186,13 +181,13 @@ TAO_RTScheduler_Manager_out::operator= (TAO_RTScheduler_Manager_ptr p)
 }
 
 ACE_INLINE
-TAO_RTScheduler_Manager_out::operator ::TAO_RTScheduler_Manager_ptr &() // cast
+TAO_RTScheduler_Manager_out::operator ::TAO_RTScheduler_Manager_ptr &()
 {
   return this->ptr_;
 }
 
 ACE_INLINE ::TAO_RTScheduler_Manager_ptr &
-TAO_RTScheduler_Manager_out::ptr () // ptr
+TAO_RTScheduler_Manager_out::ptr ()
 {
   return this->ptr_;
 }

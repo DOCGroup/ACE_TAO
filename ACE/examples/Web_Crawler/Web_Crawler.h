@@ -41,7 +41,7 @@ public:
   ~Web_Crawler ();
 
   /// Parses the command-line options and initializes the
-  /// <URL_Visitor_Factory>.
+  /// @c URL_Visitor_Factory.
   int open (int argc, ACE_TCHAR *argv[]);
 
   /// Run the Web Crawler and carries out whatever visitation strategy
@@ -51,7 +51,7 @@ public:
 private:
   /**
    * Pointer to a factory that creates visitors that explore URLs and
-   * perform various tasks.  Subclasses of <URL_Visitor_Factory>
+   * perform various tasks.  Subclasses of @c URL_Visitor_Factory
    * determine what happens during a visitation.
    */
   URL_Visitor_Factory *url_visitor_factory_;

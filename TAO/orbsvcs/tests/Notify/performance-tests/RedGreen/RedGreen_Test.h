@@ -158,7 +158,7 @@ class RedGreen_Test
   RedGreen_Test_StructuredPushSupplier* supplier_;
 };
 
-/*****************************************************************/
+/// A consumer for the RedGreen_Test example.
 class RedGreen_Test_StructuredPushConsumer
   : public POA_CosNotifyComm::StructuredPushConsumer
 {
@@ -182,7 +182,7 @@ public:
   /// Accessor for the Proxy that we're connected to.
   CosNotifyChannelAdmin::StructuredProxyPushSupplier_ptr get_proxy_supplier ();
 
-  /// Accumulate the throughput statistics into <throughput>
+  /// Accumulate the throughput statistics into @a throughput
   void accumulate_into (ACE_Throughput_Stats &throughput) const;
 
   /// Accumulate the throughput statistics into <throughput>
@@ -235,7 +235,7 @@ public:
       const CosNotification::StructuredEvent & notification);
 };
 
-/*****************************************************************/
+/// A supplier for the RedGreen_Test example.
 class RedGreen_Test_StructuredPushSupplier
   : public POA_CosNotifyComm::StructuredPushSupplier
 {

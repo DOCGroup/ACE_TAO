@@ -40,7 +40,6 @@ namespace ACE
     class HTBP_Export Addr : public ACE_INET_Addr
     {
     public:
-      /// Constructor
       Addr () = default;
 
       Addr (const Addr &) = default;

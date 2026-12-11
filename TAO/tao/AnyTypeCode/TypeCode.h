@@ -119,7 +119,7 @@ namespace CORBA
      */
     static CORBA::TypeCode_ptr _duplicate (CORBA::TypeCode_ptr tc);
 
-    /// Returns a NULL typecode.
+    /// Returns a null TypeCode.
     static CORBA::TypeCode_ptr _nil ();
 
     /**
@@ -136,7 +136,8 @@ namespace CORBA
      * pattern, not the C++ feature) listed below in the @c protected
      * block.
      */
-    //@{
+    /// @{
+
     /// Equality of two @c TypeCodes.
     /**
      * @return @c true if and only if the set of legal operations is
@@ -370,7 +371,7 @@ namespace CORBA
      *         @c CORBA::TypeCode::_nil() if no concrete base exists.
      */
     TypeCode_ptr concrete_base_type () const;
-    //@}
+    /// @}
 
     /// Marshal the @c TypeCode @c TCKind.
     /**
@@ -421,10 +422,8 @@ namespace CORBA
     using _out_type = CORBA::TypeCode_out;
 
   protected:
-    /// Constructor.
     explicit TypeCode (CORBA::TCKind kind);
 
-    /// Destructor.
     /**
      * Protected destructor to enforce proper memory management
      * through the reference counting mechanism.
@@ -447,7 +446,7 @@ namespace CORBA
      * @c TypeCodes which is why their template method "@c _i"
      * counterparts are pure virtual.
      */
-    //@{
+    /// @{
     virtual Boolean equal_i (TypeCode_ptr tc) const = 0;
     virtual Boolean equivalent_i (TypeCode_ptr tc) const = 0;
     virtual TypeCode_ptr get_compact_typecode_i () const = 0;
@@ -467,7 +466,7 @@ namespace CORBA
     virtual Visibility member_visibility_i (ULong index) const;
     virtual ValueModifier type_modifier_i () const;
     virtual TypeCode_ptr concrete_base_type_i () const;
-    //@}
+    /// @}
 
   private:
     // Prevent copying and assignment.
@@ -477,7 +476,7 @@ namespace CORBA
     void operator= (TypeCode &&) = delete;
 
   protected:
-    /// The kind of TypeCode.
+    /// The kind of TypeCode, resolved after construction for recursive types.
     TCKind const kind_;
   };
 }  // End namespace CORBA
@@ -491,7 +490,7 @@ operator>> (TAO_InputCDR & cdr, CORBA::TypeCode_ptr & tc);
 
 #if defined (GEN_OSTREAM_OPS)
 
-// Used in optionally generated ostream operators (for debugging).
+/// Used in optionally generated ostream operators for debugging.
 TAO_AnyTypeCode_Export std::ostream &
 operator<< (std::ostream &, const CORBA::TypeCode_ptr tc);
 
@@ -504,7 +503,7 @@ namespace TAO
     /// Marshal the @c TypeCode @a tc in to the output CDR stream @a
     /// cdr.
     /**
-     * @see @CORBA::TypeCode::tao_marshal() description for details.
+     * @see CORBA::TypeCode::tao_marshal() description for details.
      */
 
     TAO_AnyTypeCode_Export bool marshal (TAO_OutputCDR & cdr,
@@ -529,10 +528,8 @@ namespace TAO
   TAO_AnyTypeCode_Export
   CORBA::TCKind unaliased_kind (CORBA::TypeCode_ptr tc);
 
-  // ---------------------------------------------------------------
-
-  // Used in generated code if CORBA::TypeCode is an argument or
-  // return type.
+  /// Used in generated code if CORBA::TypeCode is an argument or
+  /// return type.
   template<>
   class TAO_AnyTypeCode_Export Arg_Traits<CORBA::TypeCode>
     : public Object_Arg_Traits_T<CORBA::TypeCode_ptr,

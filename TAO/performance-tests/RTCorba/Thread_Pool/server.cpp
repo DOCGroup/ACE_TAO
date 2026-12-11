@@ -127,7 +127,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'x':
       case 'y':
       case 'z':
-        // client options: ignored.
+          // client options: ignored.
         break;
 
       case 'h':

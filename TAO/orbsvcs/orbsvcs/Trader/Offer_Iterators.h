@@ -23,10 +23,13 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-  // *************************************************************
-  // TAO_Offer_Iterator
-  // *************************************************************
-
+/**
+ * @brief Implements the CosTrading::OfferIterator IDL interface.
+ *
+ * This abstract base class allows for different OfferIterator
+ * implementations. The interface returns service offers from a query
+ * through successive operations on the iterator.
+ */
 class TAO_Offer_Iterator
   : public virtual POA_CosTrading::OfferIterator
 {
@@ -99,10 +102,12 @@ public:
   TAO_Property_Filter pfilter_;
 };
 
-  // *************************************************************
-  // TAO_Query_Only_Offer_Iterator
-  // *************************************************************
-
+/**
+ * @brief Implements an OfferIterator for a query-only trader.
+ *
+ * The iterator stores pointers to Offers and accesses them directly
+ * because the trader's service offers are not changed or removed.
+ */
 class TAO_Query_Only_Offer_Iterator
   : public TAO_Offer_Iterator
   // = TITLE
@@ -144,10 +149,15 @@ private:
   ACE_Unbounded_Queue <CosTrading::Offer *> offers_;
 };
 
-  // *************************************************************
-  // TAO_Offer_Iterator_Collection
-  // *************************************************************
-
+/**
+ * @brief Collects several offer iterators into one iterator.
+ *
+ * A query may query several other traders, and this collection merges
+ * their results into a single set. Since a query returns a sequence and
+ * an iterator, this class collects returned iterators into one iterator.
+ * The result is a distributed tree of iterators, which can become
+ * inefficient when the trader graph is deep.
+ */
 class TAO_Offer_Iterator_Collection :
   public virtual POA_CosTrading::OfferIterator
 // = TITLE
@@ -197,10 +207,12 @@ private:
   Offer_Iters iters_;
 };
 
-  // *************************************************************
-  // TAO_Offer_Id_Iterator
-  // *************************************************************
-
+/**
+ * @brief Stores the overflow of offer IDs from the Admin list_offers method.
+ *
+ * The OfferIdIterator interface returns offer identifiers from the
+ * list_offers and list_proxies operations through successive operations.
+ */
 class TAO_Offer_Id_Iterator :
   public virtual POA_CosTrading::OfferIdIterator
 // = TITLE

@@ -15,7 +15,7 @@
 Svc_Handler::Svc_Handler ()
   : mb_ (BUFSIZ + 1)
 {
-  // An extra byte for null termination.
+  // Keep one extra byte for null termination after a full read.
   this->mb_.size (BUFSIZ);
 }
 
@@ -204,6 +204,7 @@ IPC_Server::svc ()
           // ACE_Event_Handler, doesn't it seem possible to implement
           // a handle_signal() hook, and catch the signal there?
         }
+      // The handler's destructor closes its stream; the listener stays open.
     }
 
   /* NOTREACHED */

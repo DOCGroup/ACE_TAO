@@ -1,16 +1,13 @@
-
-//=============================================================================
 /**
  *  @file    Task_Test.cpp
  *
  *    This test program illustrates how the ACE barrier
  *    synchronization mechanisms work in conjunction with the
- *    <ACE_Task> and the <ACE_Thread_Manager>.  This also illustrates
- *    how the <ACE_Thread_Hook> mechanism works.
+ *    @c ACE_Task and the @c ACE_Thread_Manager.  This also illustrates
+ *    how the @c ACE_Thread_Hook mechanism works.
  *
  *  @author Prashant Jain <pjain@cs.wustl.edu> and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/Task.h"
@@ -42,7 +39,7 @@ public:
   ///FUZZ: enable check_for_lack_ACE_OS
   int close (u_long flags = 0) override;
 
-  /// Iterate <n_iterations> time printing off a message and "waiting"
+  /// Iterate @c n_iterations time printing off a message and "waiting"
   /// for all other threads to complete this iteration.
   int svc () override;
 

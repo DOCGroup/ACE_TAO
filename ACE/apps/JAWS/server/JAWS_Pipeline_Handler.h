@@ -4,6 +4,7 @@
 
 #include "JAWS_Pipeline.h"
 
+/// Base class for pipeline components that process data of TYPE.
 template <class TYPE>
 class JAWS_Pipeline_Handler : public JAWS_Pipeline_Task
   // = TITLE

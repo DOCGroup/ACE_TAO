@@ -13,29 +13,26 @@
 #include "orbsvcs/AV/Endpoint_Strategy.h"
 #include "orbsvcs/AV/Protocol_Factory.h"
 
-// = Defines application specific sender stream endpoint.
+/// Defines application specific sender stream endpoint.
 class Sender_StreamEndPoint : public TAO_Client_StreamEndPoint
 {
   public:
   int get_callback (const char *flowname,
                     TAO_AV_Callback *&callback) override;
-  /// Create the application callback and return its handle to
-  /// AVStreams for further application callbacks.
 
-  int set_protocol_object (const char *flowname,
-                           TAO_AV_Protocol_Object *object) override;
   /// Set protocol object corresponding to the transport protocol
   /// chosen.
-
-  CORBA::Boolean modify_QoS (AVStreams::streamQoS &new_qos,
-                             AVStreams::flowSpec const &flow_spec) override;
+  int set_protocol_object (const char *flowname,
+                           TAO_AV_Protocol_Object *object) override;
 
   /// The over-ridden modify_qos method to change the qos of the
   /// flows specified in the flow spec to that in the new_qos.
+  CORBA::Boolean modify_QoS (AVStreams::streamQoS &new_qos,
+                             AVStreams::flowSpec const &flow_spec) override;
 
 protected:
-  TAO_AV_Callback callback_;
   /// Application callback.
+  TAO_AV_Callback callback_;
 };
 
 using SENDER_ENDPOINT_STRATEGY = TAO_AV_Endpoint_Reactive_Strategy_A
@@ -59,13 +56,14 @@ public:
   Sender (Sender &&) = delete;
   Sender &operator= (Sender &&) = delete;
 
+  /// Method to initialize the various data components.
   int init (int argc,
             ACE_TCHAR *argv[]);
-  /// Method to initialize the various data components.
 
-  int pace_data ();
   /// Method to pace and send data from a file.
+  int pace_data ();
 
+  /// Set the protocol object corresponding to the transport protocol chosen.
   void protocol_object (TAO_AV_Protocol_Object *protocol_object);
   /// Set the protocol object corresponding to the transport protocol chosen.
 

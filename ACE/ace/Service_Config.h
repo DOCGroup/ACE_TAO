@@ -271,7 +271,7 @@ public:
  * uses signal_handler_.  Therefore, if the program has any
  * static ACE_Service_Config objects, there might be
  * initialization order problems.  They can be minimized, but
- * not eliminated, by _not_ #defining
+ * not eliminated, by not defining
  * ACE_HAS_NONSTATIC_OBJECT_MANAGER.
  */
 class ACE_Export ACE_Service_Config
@@ -336,7 +336,8 @@ private:
    */
   virtual int parse_args_i (int argc, ACE_TCHAR *argv[]);
 
-  /// = Static interfaces
+  /// @name Static interfaces
+  /// @{
 
  public:
  /**
@@ -435,7 +436,7 @@ private:
    *        specifies service directives without the need for a configuration
    *        file. Can be specified multiple times.
    *
-   * Note: Options '-f' and '-S' complement each other. Directives from files
+   * @note Options '-f' and '-S' complement each other. Directives from files
    * and from '-S' option are processed together in the following order. First,
    * all files are processed in the order they are specified in @a argv
    * parameter. Second, all directive strings are executed in the order the
@@ -472,7 +473,7 @@ private:
   static int close ();
 
   /// Perform user-specified close hooks and possibly delete all of the
-  /// configured services in the <Service_Repository>.
+  /// configured services in the @c Service_Repository.
   static int fini_svcs ();
 
   /// True if reconfiguration occurred.
@@ -513,8 +514,10 @@ private:
   /// services repository and provide a better way of debugging service
   /// loading and registration problems.
   static int insert (ACE_Static_Svc_Descriptor *svc);
+  /// @}
 
-  // = Utility methods.
+  /// @name Service utility methods
+  /// @{
   /// Dynamically link the shared object file and retrieve a pointer to
   /// the designated shared object in this file.
   static int initialize (const ACE_Service_Type *,
@@ -531,9 +534,9 @@ private:
   /**
    * Suspend @a svc_name.  Note that this will not unlink the service
    * from the daemon if it was dynamically linked, it will mark it as
-   * being suspended in the Service Repository and call the <suspend>
+   * being suspended in the Service Repository and call the @c suspend
    * member function on the appropriate ACE_Service_Object.  A
-   * service can be resumed later on by calling the <RESUME> member
+   * service can be resumed later on by calling the @c RESUME member
    * function...
    */
   static int suspend (const ACE_TCHAR svc_name[]);
@@ -541,6 +544,7 @@ private:
   /// Totally remove @a svc_name from the daemon by removing it
   /// from the ACE_Reactor, and unlinking it if necessary.
   static int remove (const ACE_TCHAR svc_name[]);
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;
@@ -625,9 +629,9 @@ private:
   /// Become a daemon.
   static int start_daemon ();
 
-  // @deprecated
-  // Add the default statically-linked services to the
-  // ACE_Service_Repository.
+  /// @deprecated
+  /// Add the default statically-linked services to the
+  /// ACE_Service_Repository.
   static int load_static_svcs ();
 
 protected:
@@ -651,7 +655,8 @@ private:
   /// True if reconfiguration occurred.
   static sig_atomic_t reconfig_occurred_;
 
-  // = Set by command-line options.
+  /// @name Command-line configuration state
+  /// @{
   /// Shall we become a daemon process?
   static bool be_a_daemon_;
 
@@ -663,6 +668,7 @@ private:
 
   /// Handles the reconfiguration signals.
   static ACE_Sig_Adapter *signal_handler_;
+  /// @}
 
   /// Pointer to the Singleton (ACE_Cleanup) Gestalt instance.
   /// There is thread-specific global instance pointer, which is used to

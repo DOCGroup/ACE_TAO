@@ -40,7 +40,6 @@ class ACE_Timer_Queue_Upcall_Base
   : public ACE_Abstract_Timer_Queue<TYPE>
 {
 public:
-  // Constructor
   explicit ACE_Timer_Queue_Upcall_Base(FUNCTOR * upcall_functor = nullptr);
 
   ACE_Timer_Queue_Upcall_Base (const ACE_Timer_Queue_Upcall_Base &) = delete;
@@ -81,9 +80,9 @@ public:
 
   /**
    * Default constructor. @a upcall_functor is the instance of the
-   * FUNCTOR to be used by the queue. If @a upcall_functor is 0, Timer
+   * FUNCTOR to be used by the queue. If @a upcall_functor is nullptr, Timer
    * Queue will create a default FUNCTOR.  @a freelist the freelist of
-   * timer nodes.  If 0, then a default freelist will be created.
+   * timer nodes.  If nullptr, then a default freelist will be created.
    */
   ACE_Timer_Queue_T (FUNCTOR *upcall_functor = nullptr,
                     ACE_Free_List<ACE_Timer_Node_T <TYPE> > *freelist = nullptr,
@@ -102,7 +101,7 @@ public:
                          const ACE_Time_Value &future_time,
                          const ACE_Time_Value &interval = ACE_Time_Value::zero);
 
-  //@{
+  /// @{
   /**
    * Implement ACE_Abstract_Timer_Queue<TYPE>::expire () with the right
    * locking strategy.
@@ -114,13 +113,13 @@ public:
 
   /**
    * Get the dispatch information for a timer whose value is <= @a current_time.
-   * This does not account for <timer_skew>. Returns 1 if
+   * This does not account for @c timer_skew. Returns 1 if
    * there is a node whose value <= @a current_time else returns a 0.
    *
    */
   virtual int dispatch_info (const ACE_Time_Value &current_time,
                              ACE_Timer_Node_Dispatch_Info_T<TYPE> &info);
-  //@{
+  /// @{
   /**
    * Implement the gettimeofday() virtual function
    */
@@ -149,7 +148,7 @@ public:
   /// Determine the next event to timeout.  Returns @a max if there are
   /// no pending timers or if all pending timers are longer than max.
   /// This method acquires a lock internally since it modifies internal state.
-  //@{
+  /// @{
   /**
    * Implement calculate_timeout() using the right locking policy
    */
@@ -172,19 +171,19 @@ public:
   virtual void dump () const;
 
   /// Method used to return a timer node to the queue's ownership
-  /// after it is returned by a method like <remove_first>.
+  /// after it is returned by a method like @c remove_first().
   virtual void return_node (ACE_Timer_Node_T<TYPE> *);
 
-  /// This method will call the preinvoke() on <functor>.
+  /// This method will call the preinvoke() on @c functor.
   void preinvoke (ACE_Timer_Node_Dispatch_Info_T<TYPE> &info,
                   const ACE_Time_Value &cur_time,
                   const void *&upcall_act);
 
-  /// This method will call the timeout() on <functor>.
+  /// This method will call the timeout() on @c functor.
   void upcall (ACE_Timer_Node_Dispatch_Info_T<TYPE> &info,
                const ACE_Time_Value &cur_time);
 
-  /// This method will call the postinvoke() on <functor>.
+  /// This method will call the postinvoke() on @c functor.
   void postinvoke (ACE_Timer_Node_Dispatch_Info_T<TYPE> &info,
                    const ACE_Time_Value &cur_time,
                    const void *upcall_act);
@@ -223,11 +222,11 @@ protected:
   /// The policy to return the current time of day
   TIME_POLICY time_policy_;
 
-  /// Flag to delete only if the class created the <free_list_>
+  /// Flag to delete only if the class created the @c free_list_
   bool const delete_free_list_;
 
 private:
-  /// Returned by <calculate_timeout>.
+  /// Returned by @c calculate_timeout.
   ACE_Time_Value timeout_;
 
   /// Adjusts for timer skew in various clocks.

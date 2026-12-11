@@ -104,7 +104,6 @@ public:
   /// Post @c this to the Proactor's completion port.
   int post_completion (ACE_Proactor_Impl *proactor);
 
-  /// Destructor.
   virtual ~ACE_WIN32_Asynch_Result ();
 
   /// Simulate error value to use in the post_completion()
@@ -114,7 +113,6 @@ public:
   void set_bytes_transferred (size_t nbytes);
 
 protected:
-  /// Constructor.
   ACE_WIN32_Asynch_Result (const ACE_Handler::Proxy_Ptr &handler_proxy,
                            const void* act,
                            ACE_HANDLE event,
@@ -169,16 +167,12 @@ public:
    */
   int cancel ();
 
-  // = Access methods.
-
   /// Return the underlying proactor.
   ACE_Proactor* proactor () const;
 
 protected:
-  /// Constructor.
   ACE_WIN32_Asynch_Operation (ACE_WIN32_Proactor *win32_proactor);
 
-  /// Destructor.
   virtual ~ACE_WIN32_Asynch_Operation ();
 
   /// Win32 Proactor.
@@ -283,7 +277,6 @@ protected:
                          const void *completion_key,
                          u_long error);
 
-  /// Destructor.
   virtual ~ACE_WIN32_Asynch_Read_Stream_Result ();
 
   /// Bytes requested when the asynchronous read was initiated.
@@ -308,14 +301,13 @@ protected:
  *     Once open() is called, multiple asynchronous read()s can
  *     started using this class.  An ACE_Asynch_Read_Stream::Result
  *     will be passed back to the @a handler when the asynchronous
- *     reads completes through the <ACE_Handler::handle_read_stream>
+ *     reads completes through the @c ACE_Handler::handle_read_stream
  *     callback.
  */
 class ACE_Export ACE_WIN32_Asynch_Read_Stream : public virtual ACE_Asynch_Read_Stream_Impl,
                                                 public ACE_WIN32_Asynch_Operation
 {
 public:
-  /// Constructor.
   ACE_WIN32_Asynch_Read_Stream (ACE_WIN32_Proactor *win32_proactor);
 
   /// This starts off an asynchronous read.  Upto @a bytes_to_read will
@@ -336,12 +328,11 @@ public:
              int priority,
              int signal_number = 0);
 
-  /// Destructor.
   virtual ~ACE_WIN32_Asynch_Read_Stream ();
 
-  // Methods belong to ACE_WIN32_Asynch_Operation base class. These
-  // methods are defined here to avoid VC++ warnings. They route the
-  // call to the ACE_WIN32_Asynch_Operation base class.
+  /// Methods belong to ACE_WIN32_Asynch_Operation base class. These
+  /// methods are defined here to avoid VC++ warnings. They route the
+  /// call to the ACE_WIN32_Asynch_Operation base class.
 
   /**
    * Initializes the factory with information which will be used with
@@ -396,8 +387,10 @@ public:
   /// I/O handle used for writing.
   ACE_HANDLE handle () const;
 
-  // = Base class operations. These operations are here to kill some
-  //   warnings. These methods call the base class methods.
+  /// @name Base result accessors
+  /// @{
+  /// These accessors forward to the base class to avoid compiler
+  /// warnings.
 
   /// Number of bytes transferred by the operation.
   size_t bytes_transferred () const;
@@ -439,6 +432,7 @@ public:
 
   /// Accessor for the gather write flag
   int gather_enabled () const;
+  /// @}
 
 protected:
   /// Constructor is protected since creation is limited to
@@ -459,7 +453,6 @@ protected:
                          const void *completion_key,
                          u_long error);
 
-  /// Destructor.
   virtual ~ACE_WIN32_Asynch_Write_Stream_Result ();
 
   /// The number of bytes which were requested at the start of the
@@ -482,8 +475,8 @@ protected:
  * @brief This class is a factory for starting off asynchronous writes
  *    on a stream.
  *
- *     Once open() is called, multiple asynchronous <writes>s can
- *     started using this class.  A ACE_Asynch_Write_Stream::Result
+ *     Once open() is called, multiple asynchronous write operations can
+ *     be started using this class.  A ACE_Asynch_Write_Stream::Result
  *     will be passed back to the @a handler when the asynchronous
  *     write completes through the
  *     ACE_Handler::handle_write_stream() callback.
@@ -492,7 +485,6 @@ class ACE_Export ACE_WIN32_Asynch_Write_Stream : public virtual ACE_Asynch_Write
                                                  public ACE_WIN32_Asynch_Operation
 {
 public:
-  /// Constructor.
   ACE_WIN32_Asynch_Write_Stream (ACE_WIN32_Proactor *win32_proactor);
 
   /// This starts off an asynchronous write.  Upto @a bytes_to_write
@@ -513,13 +505,12 @@ public:
               int priority,
               int signal_number = 0);
 
-  /// Destructor.
   virtual ~ACE_WIN32_Asynch_Write_Stream ();
 
-  // = Methods belonging to <ACE_WIN32_Asynch_Operation> base class.
-
-  // These methods are defined here to avoid VC++ warnings. They route
-  // the call to the <ACE_WIN32_Asynch_Operation> base class.
+  /// @name ACE_WIN32_Asynch_Operation methods
+  /// @{
+  /// These methods forward to ACE_WIN32_Asynch_Operation to avoid
+  /// compiler warnings.
 
   /**
    * Initializes the factory with information which will be used with
@@ -541,6 +532,7 @@ public:
 
   /// Return the underlying proactor.
   ACE_Proactor* proactor () const;
+  /// @}
 };
 
 /**
@@ -559,9 +551,10 @@ class ACE_Export ACE_WIN32_Asynch_Read_File_Result : public virtual ACE_Asynch_R
   friend class ACE_WIN32_Proactor;
 
 public:
-  // = These methods belong to ACE_WIN32_Asynch_Result class base
-  //   class. These operations are here to kill some warnings. These
-  //   methods call the base class methods.
+  /// @name ACE_WIN32_Asynch_Result methods
+  /// @{
+  /// These methods forward to ACE_WIN32_Asynch_Result to avoid
+  /// compiler warnings.
 
   /// Number of bytes transferred by the operation.
   size_t bytes_transferred () const;
@@ -597,11 +590,12 @@ public:
 
   /// No-op. Returns 0.
   int signal_number () const;
+  /// @}
 
-  // The following methods belong to
-  // ACE_WIN32_Asynch_Read_Stream_Result. They are here to avoid VC++
-  // dominance warnings. These methods route their call to the
-  // ACE_WIN32_Asynch_Read_Stream_Result base class.
+  /// @name ACE_WIN32_Asynch_Read_Stream_Result methods
+  /// @{
+  /// These methods forward to ACE_WIN32_Asynch_Read_Stream_Result to
+  /// avoid compiler dominance warnings.
 
   /// The number of bytes which were requested at the start of the
   /// asynchronous read.
@@ -615,6 +609,7 @@ public:
 
   /// Post @c this to the Proactor's completion port.
   int post_completion (ACE_Proactor_Impl *proactor);
+  /// @}
 
 protected:
   /// Constructor is protected since creation is limited to
@@ -637,7 +632,6 @@ protected:
                          const void *completion_key,
                          u_long error);
 
-  /// Destructor.
   virtual ~ACE_WIN32_Asynch_Read_File_Result ();
 };
 
@@ -647,10 +641,10 @@ protected:
  * @brief This class is a factory for starting off asynchronous reads
  *     on a file.
  *
- *     Once <open> is called, multiple asynchronous <read>s can
- *     started using this class.  A ACE_Asynch_Read_File::Result
+ *     Once @c open() is called, multiple asynchronous read operations can
+ *     be started using this class.  A ACE_Asynch_Read_File::Result
  *     will be passed back to the @a handler when the asynchronous
- *     reads completes through the <ACE_Handler::handle_read_file>
+ *     reads completes through the @c ACE_Handler::handle_read_file
  *     callback.
  *
  *     This class differs slightly from ACE_Asynch_Read_Stream as it
@@ -660,7 +654,6 @@ class ACE_Export ACE_WIN32_Asynch_Read_File : public virtual ACE_Asynch_Read_Fil
                                               public ACE_WIN32_Asynch_Read_Stream
 {
 public:
-  /// Constructor.
   ACE_WIN32_Asynch_Read_File (ACE_WIN32_Proactor *win32_proactor);
 
   /**
@@ -691,19 +684,18 @@ public:
              int priority,
              int signal_number = 0);
 
-
-  /// Destructor.
   virtual ~ACE_WIN32_Asynch_Read_File ();
 
-  // = Methods belong to ACE_WIN32_Asynch_Operation base class. These
-  //   methods are defined here to avoid VC++ warnings. They route the
-  //   call to the ACE_WIN32_Asynch_Operation base class.
+  /// @name ACE_WIN32_Asynch_Operation methods
+  /// @{
+  /// These methods forward to ACE_WIN32_Asynch_Operation to avoid
+  /// compiler warnings.
 
   /**
    * Initializes the factory with information which will be used with
-   * each asynchronous call.  If (<handle> == ACE_INVALID_HANDLE),
-   * <ACE_Handler::handle> will be called on the @a handler to get the
-   * correct handle.
+   * each asynchronous call.  If (@a handle == ACE_INVALID_HANDLE),
+   * @c ACE_Handler::handle will be called on the handler referenced by
+   * @a handler_proxy to get the correct handle.
    */
   int open (const ACE_Handler::Proxy_Ptr &handler_proxy,
             ACE_HANDLE handle,
@@ -719,6 +711,7 @@ public:
 
   /// Return the underlying proactor.
   ACE_Proactor* proactor () const;
+  /// @}
 
 private:
   /**
@@ -755,8 +748,8 @@ private:
  *
  *     This class differs slightly from
  *     ACE_Asynch_Write_Stream::Result as it calls back
- *     <ACE_Handler::handle_write_file> on the @a handler instead
- *     of <ACE_Handler::handle_write_stream>.  No additional state
+ *     @c ACE_Handler::handle_write_file on the @a handler instead
+ *     of @c ACE_Handler::handle_write_stream.  No additional state
  *     is required by this class as ACE_Asynch_Result can store
  *     the @a offset.
  */
@@ -770,8 +763,10 @@ class ACE_Export ACE_WIN32_Asynch_Write_File_Result : public virtual ACE_Asynch_
   friend class ACE_WIN32_Proactor;
 
 public:
-  // = Base class operations. These operations are here to kill some
-  //   warnings. These methods call the base class methods.
+  /// @name Base result accessors
+  /// @{
+  /// These accessors forward to the base class to avoid compiler
+  /// warnings.
 
   /// Number of bytes transferred by the operation.
   size_t bytes_transferred () const;
@@ -808,10 +803,12 @@ public:
   /// No-op. Returns 0.
   int signal_number () const;
 
-  // The following methods belong to
-  // ACE_WIN32_Asynch_Read_Stream_Result. They are here to avoid VC++
-  // warnings. These methods route their call to the
-  // ACE_WIN32_Asynch_Read_Stream_Result base class.
+  /// @}
+
+  /// @name ACE_WIN32_Asynch_Write_Stream_Result methods
+  /// @{
+  /// These methods forward to ACE_WIN32_Asynch_Write_Stream_Result to
+  /// avoid compiler dominance warnings.
 
   /// The number of bytes which were requested at the start of the
   /// asynchronous write.
@@ -825,6 +822,7 @@ public:
 
   /// Post @c this to the Proactor's completion port.
   int post_completion (ACE_Proactor_Impl *proactor);
+  /// @}
 
 protected:
   /// Constructor is protected since creation is limited to
@@ -847,7 +845,6 @@ protected:
                          const void *completion_key,
                          u_long error);
 
-  /// Destructor.
   virtual ~ACE_WIN32_Asynch_Write_File_Result ();
 };
 
@@ -857,17 +854,16 @@ protected:
  * @brief This class is a factory for starting off asynchronous writes
  *     on a file.
  *
- *     Once <open> is called, multiple asynchronous <write>s can be
+ *     Once @c open() is called, multiple asynchronous write operations can be
  *     started using this class.  A ACE_Asynch_Write_File::Result
  *     will be passed back to the @a handler when the asynchronous
- *     writes completes through the <ACE_Handler::handle_write_file>
+ *     writes completes through the @c ACE_Handler::handle_write_file
  *     callback.
  */
 class ACE_Export ACE_WIN32_Asynch_Write_File : public virtual ACE_Asynch_Write_File_Impl,
                                                public ACE_WIN32_Asynch_Write_Stream
 {
 public:
-  /// Constructor.
   ACE_WIN32_Asynch_Write_File (ACE_WIN32_Proactor *win32_proactor);
 
   /**
@@ -898,18 +894,18 @@ public:
               int priority,
               int signal_number = 0);
 
-  /// Destrcutor.
   virtual ~ACE_WIN32_Asynch_Write_File ();
 
-  // = Methods belong to ACE_WIN32_Asynch_Operation base class. These
-  //   methods are defined here to avoid VC++ warnings. They route the
-  //   call to the ACE_WIN32_Asynch_Operation base class.
+  /// @name ACE_WIN32_Asynch_Operation methods
+  /// @{
+  /// These methods forward to ACE_WIN32_Asynch_Operation to avoid
+  /// compiler warnings.
 
   /**
    * Initializes the factory with information which will be used with
-   * each asynchronous call.  If (<handle> == ACE_INVALID_HANDLE),
-   * <ACE_Handler::handle> will be called on the @a handler to get the
-   * correct handle.
+   * each asynchronous call.  If (@a handle == ACE_INVALID_HANDLE),
+   * @c ACE_Handler::handle will be called on the handler referenced by
+   * @a handler_proxy to get the correct handle.
    */
   int open (const ACE_Handler::Proxy_Ptr &handler_proxy,
             ACE_HANDLE handle,
@@ -925,6 +921,7 @@ public:
 
   /// Return the underlying proactor.
   ACE_Proactor* proactor () const;
+  /// @}
 
 private:
   /**
@@ -982,8 +979,10 @@ public:
   /// I/O handle for the new connection.
   ACE_HANDLE accept_handle () const;
 
-  // = Base class operations. These operations are here to kill some
-  //   warnings. These methods call the base class methods.
+  /// @name Base result accessors
+  /// @{
+  /// These accessors forward to the base class to avoid compiler
+  /// warnings.
 
   /// Number of bytes transferred by the operation.
   size_t bytes_transferred () const;
@@ -1022,6 +1021,7 @@ public:
 
   /// Post @c this to the Proactor's completion port.
   int post_completion (ACE_Proactor_Impl *proactor);
+  /// @}
 
 protected:
   /// Constructor is protected since creation is limited to
@@ -1042,7 +1042,6 @@ protected:
                          const void *completion_key,
                          u_long error);
 
-  /// Destructor.
   virtual ~ACE_WIN32_Asynch_Accept_Result ();
 
   /// Bytes requested when the asynchronous read was initiated.
@@ -1064,25 +1063,24 @@ protected:
  * @brief This class is a factory for starting off asynchronous accepts
  *     on a listen handle.
  *
- *     Once <open> is called, multiple asynchronous <accept>s can
- *     started using this class.  A ACE_Asynch_Accept::Result will
+ *     Once @c open() is called, multiple asynchronous accept operations can
+ *     be started using this class.  A ACE_Asynch_Accept::Result will
  *     be passed back to the @a handler when the asynchronous accept
- *     completes through the <ACE_Handler::handle_accept>
+ *     completes through the @c ACE_Handler::handle_accept
  *     callback.
  */
 class ACE_Export ACE_WIN32_Asynch_Accept : public virtual ACE_Asynch_Accept_Impl,
                                            public ACE_WIN32_Asynch_Operation
 {
 public:
-  /// Constructor.
   ACE_WIN32_Asynch_Accept (ACE_WIN32_Proactor *win32_proactor);
 
   /**
    * This starts off an asynchronous accept.  The asynchronous accept
    * call also allows any initial data to be returned to the
    * @a handler.  Upto @a bytes_to_read will be read and stored in the
-   * @a message_block.  The <accept_handle> will be used for the
-   * <accept> call.  If (<accept_handle> == INVALID_HANDLE), a new
+   * @a message_block.  The @a accept_handle will be used for the
+   * @c accept() call.  If (@a accept_handle == INVALID_HANDLE), a new
    * handle will be created.
    *
    * @a message_block must be specified. This is because the address of
@@ -1096,18 +1094,17 @@ public:
               int signal_number = 0,
               int addr_family = AF_INET);
 
-  /// Destructor.
   ~ACE_WIN32_Asynch_Accept ();
 
-  // Methods belong to ACE_WIN32_Asynch_Operation base class. These
-  // methods are defined here to avoid VC++ warnings. They route the
-  // call to the ACE_WIN32_Asynch_Operation base class.
+  /// Methods belong to ACE_WIN32_Asynch_Operation base class. These
+  /// methods are defined here to avoid VC++ warnings. They route the
+  /// call to the ACE_WIN32_Asynch_Operation base class.
 
   /**
    * Initializes the factory with information which will be used with
-   * each asynchronous call.  If (<handle> == ACE_INVALID_HANDLE),
-   * <ACE_Handler::handle> will be called on the @a handler to get the
-   * correct handle.
+   * each asynchronous call.  If (@a handle == ACE_INVALID_HANDLE),
+   * @c ACE_Handler::handle will be called on the handler referenced by
+   * @a handler_proxy to get the correct handle.
    */
   int open (const ACE_Handler::Proxy_Ptr &handler_proxy,
             ACE_HANDLE handle,
@@ -1148,8 +1145,10 @@ public:
   /// I/O handle for the  connection.
   ACE_HANDLE connect_handle () const;
 
-  // = Base class operations. These operations are here to kill some
-  //   warnings. These methods call the base class methods.
+  /// @name Base result accessors
+  /// @{
+  /// These accessors forward to the base class to avoid compiler
+  /// warnings.
 
   /// Number of bytes transferred by the operation.
   size_t bytes_transferred () const;
@@ -1188,6 +1187,7 @@ public:
 
   /// Post this object to the Proactor's completion port.
   int post_completion (ACE_Proactor_Impl *proactor);
+  /// @}
 
 protected:
   /// Constructor is protected since creation is limited to
@@ -1205,7 +1205,6 @@ protected:
                          const void *completion_key,
                          u_long error);
 
-  /// Destructor.
   virtual ~ACE_WIN32_Asynch_Connect_Result ();
 
   /// Set the I/O handle for the new connection.
@@ -1283,11 +1282,13 @@ public:
   /// Virtual from ACE_Event_Handler
   int handle_close (ACE_HANDLE handle, ACE_Reactor_Mask close_mask) ;
 
-  // = Methods belong to ACE_WIN32_Asynch_Operation base class. These
-  //   methods are defined here to avoid dominace warnings. They route
-  //   the call to the ACE_WIN32_Asynch_Operation base class.
+  /// @name ACE_WIN32_Asynch_Operation methods
+  /// @{
+  /// This method forwards to ACE_WIN32_Asynch_Operation to avoid
+  /// compiler dominance warnings.
   /// Return the underlying proactor.
   ACE_Proactor* proactor () const;
+  /// @}
 
 private:
   int connect_i (ACE_WIN32_Asynch_Connect_Result *result,
@@ -1320,7 +1321,7 @@ private:
   typedef ACE_Map_Manager<ACE_HANDLE, ACE_WIN32_Asynch_Connect_Result *, ACE_SYNCH_NULL_MUTEX>
           MAP_MANAGER;
 
-  /// Map of Result pointers that correspond to all the <accept>'s
+  /// Map of Result pointers that correspond to all the accepts
   /// pending.
   MAP_MANAGER result_map_;
 
@@ -1434,7 +1435,6 @@ protected:
                          const void *completion_key,
                          u_long error);
 
-  /// Destructor.
   virtual ~ACE_WIN32_Asynch_Transmit_File_Result ();
 
   /// Network I/O handle.
@@ -1464,11 +1464,11 @@ protected:
  * @brief This class is a factory for starting off asynchronous
  *     transmit files on a stream.
  *
- *     Once <open> is called, multiple asynchronous <transmit_file>s
- *     can started using this class.  A
+ *     Once @c open() is called, multiple asynchronous transmit_file operations
+ *     can be started using this class.  A
  *     ACE_Asynch_Transmit_File::Result will be passed back to the
  *     @a handler when the asynchronous transmit file completes
- *     through the <ACE_Handler::handle_transmit_file> callback.
+ *     through the @c ACE_Handler::handle_transmit_file callback.
  *
  *     The transmit_file function transmits file data over a
  *     connected network connection. The function uses the operating
@@ -1481,16 +1481,15 @@ class ACE_Export ACE_WIN32_Asynch_Transmit_File : public virtual ACE_Asynch_Tran
                                                   public ACE_WIN32_Asynch_Operation
 {
 public:
-  /// Constructor.
   ACE_WIN32_Asynch_Transmit_File (ACE_WIN32_Proactor *win32_proactor);
 
   /**
-   * This starts off an asynchronous transmit file. The <file> is a
-   * handle to an open file.  <header_and_trailer> is a pointer to a
+   * This starts off an asynchronous transmit file. The @a file is a
+   * handle to an open file.  @a header_and_trailer is a pointer to a
    * data structure that contains pointers to data to send before and
    * after the file data is sent.  Set this parameter to 0 if you only
    * want to transmit the file data.  Upto @a bytes_to_write will be
-   * written to the <socket>.  If you want to send the entire file,
+   * written to the socket.  If you want to send the entire file,
    * let @a bytes_to_write = 0.  @a bytes_per_send is the size of each
    * block of data sent per send operation.  Please read the Win32
    * documentation on what the flags should be.
@@ -1506,18 +1505,17 @@ public:
                      int priority,
                      int signal_number = 0);
 
-  /// Destructor.
   ~ACE_WIN32_Asynch_Transmit_File ();
 
-  // Methods belong to ACE_WIN32_Asynch_Operation base class. These
-  // methods are defined here to avoid VC++ warnings. They route the
-  // call to the ACE_WIN32_Asynch_Operation base class.
+  /// Methods belong to ACE_WIN32_Asynch_Operation base class. These
+  /// methods are defined here to avoid VC++ warnings. They route the
+  /// call to the ACE_WIN32_Asynch_Operation base class.
 
   /**
    * Initializes the factory with information which will be used with
-   * each asynchronous call.  If (<handle> == ACE_INVALID_HANDLE),
-   * <ACE_Handler::handle> will be called on the @a handler to get the
-   * correct handle.
+   * each asynchronous call.  If (@a handle == ACE_INVALID_HANDLE),
+   * @c ACE_Handler::handle will be called on the handler referenced by
+   * @a handler_proxy to get the correct handle.
    */
   int open (const ACE_Handler::Proxy_Ptr &handler_proxy,
             ACE_HANDLE handle,
@@ -1630,7 +1628,6 @@ protected:
                          const void *completion_key,
                          u_long error);
 
-  /// Destructor.
   virtual ~ACE_WIN32_Asynch_Read_Dgram_Result ();
 
   /// Bytes requested when the asynchronous read was initiated.
@@ -1657,37 +1654,35 @@ protected:
  * @brief This class is a factory for starting off asynchronous reads
  *     on a UDP socket.
  *
- *     Once <open> is called, multiple asynchronous <read>s can be
+ *     Once @c open() is called, multiple asynchronous read operations can be
  *     started using this class.  An ACE_Asynch_Read_Dgram::Result
  *     will be passed back to the @a handler when the asynchronous
- *     reads completes through the <ACE_Handler::handle_read_stream>
+ *     reads completes through the @c ACE_Handler::handle_read_stream
  *     callback.
  */
 class ACE_Export ACE_WIN32_Asynch_Read_Dgram : public virtual ACE_Asynch_Read_Dgram_Impl,
                                                public ACE_WIN32_Asynch_Operation
 {
 public:
-  /// Constructor.
   ACE_WIN32_Asynch_Read_Dgram (ACE_WIN32_Proactor *win32_proactor);
 
-  /// Destructor.
   virtual ~ACE_WIN32_Asynch_Read_Dgram ();
 
    /** This starts off an asynchronous read.  Upto
-   * <message_block->total_size()> will be read and stored in the
-   * @a message_block.  @a message_block's <wr_ptr> will be updated to reflect
+   * @c message_block->total_size() will be read and stored in the
+   * @a message_block.  @a message_block's @c wr_ptr will be updated to reflect
    * the added bytes if the read operation is successfully completed.
-   * Return code of 1 means immediate success and <number_of_bytes_recvd>
-   * will contain number of bytes read.  The <ACE_Handler::handle_read_dgram>
+   * Return code of 1 means immediate success and @a number_of_bytes_recvd
+   * will contain number of bytes read.  The @c ACE_Handler::handle_read_dgram
    * method will still be called.  Return code of 0 means the IO will
    * complete proactively.  Return code of -1 means there was an error, use
    * errno to get the error code.
    *
-   * Scatter/gather is supported on WIN32 by using the <message_block->cont()>
+   * Scatter/gather is supported on WIN32 by using the @c message_block->cont()
    * method.  Up to ACE_IOV_MAX @a message_block's are supported.  Upto
-   * <message_block->size()> bytes will be read into each <message block> for
-   * a total of <message_block->total_size()> bytes.  All @a message_block's
-   * <wr_ptr>'s will be updated to reflect the added bytes for each
+   * @c message_block->size() bytes will be read into each message block for
+   * a total of @c message_block->total_size() bytes.  All @a message_block's
+   * @c wr_ptr pointers will be updated to reflect the added bytes for each
    * @a message_block
    */
   virtual ssize_t recv (ACE_Message_Block *message_block,
@@ -1698,15 +1693,15 @@ public:
                         int priority,
                         int signal_number);
 
-  // Methods belong to ACE_WIN32_Asynch_Operation base class. These
-  // methods are defined here to avoid VC++ warnings. They route the
-  // call to the ACE_WIN32_Asynch_Operation base class.
+  /// Methods belong to ACE_WIN32_Asynch_Operation base class. These
+  /// methods are defined here to avoid VC++ warnings. They route the
+  /// call to the ACE_WIN32_Asynch_Operation base class.
 
   /**
    * Initializes the factory with information which will be used with
-   * each asynchronous call.  If (<handle> == ACE_INVALID_HANDLE),
-   * <ACE_Handler::handle> will be called on the @a handler to get the
-   * correct handle.
+   * each asynchronous call.  If (@a handle == ACE_INVALID_HANDLE),
+   * @c ACE_Handler::handle will be called on the handler referenced by
+   * @a handler_proxy to get the correct handle.
    */
   int open (const ACE_Handler::Proxy_Ptr &handler_proxy,
             ACE_HANDLE handle,
@@ -1757,8 +1752,10 @@ public:
   /// I/O handle used for writing.
   ACE_HANDLE handle () const;
 
-  // = Base class operations. These operations are here to kill some
-  //   warnings. These methods call the base class methods.
+  /// @name Base result accessors
+  /// @{
+  /// These accessors forward to the base class to avoid compiler
+  /// warnings.
 
   /// Number of bytes transferred by the operation.
   size_t bytes_transferred () const;
@@ -1797,6 +1794,7 @@ public:
 
   /// Post @c this to the Proactor's completion port.
   int post_completion (ACE_Proactor_Impl *proactor);
+  /// @}
 
 protected:
   /// Constructor is protected since creation is limited to
@@ -1817,7 +1815,6 @@ protected:
                          const void *completion_key,
                          u_long error);
 
-  /// Destructor.
   virtual ~ACE_WIN32_Asynch_Write_Dgram_Result ();
 
   /// The number of bytes which were requested at the start of the
@@ -1840,37 +1837,35 @@ protected:
  * @brief This class is a factory for starting off asynchronous writes
  *    on a UDP socket.
  *
- *     Once <open> is called, multiple asynchronous <writes>s can
- *     started using this class.  A ACE_Asynch_Write_Stream::Result
+ *     Once @c open() is called, multiple asynchronous write operations can
+ *     be started using this class.  A ACE_Asynch_Write_Stream::Result
  *     will be passed back to the @a handler when the asynchronous
  *     write completes through the
- *     <ACE_Handler::handle_write_stream> callback.
+ *     @c ACE_Handler::handle_write_stream callback.
  */
 class ACE_Export ACE_WIN32_Asynch_Write_Dgram : public virtual ACE_Asynch_Write_Dgram_Impl,
                                                 public ACE_WIN32_Asynch_Operation
 {
 public:
-  /// Constructor.
   ACE_WIN32_Asynch_Write_Dgram (ACE_WIN32_Proactor *win32_proactor);
 
-  /// Destructor.
   virtual ~ACE_WIN32_Asynch_Write_Dgram ();
 
   /** This starts off an asynchronous send.  Upto
-   * <message_block->total_length()> will be sent.  @a message_block's
-   * <rd_ptr> will be updated to reflect the sent bytes if the send operation
+   * @c message_block->total_length() will be sent.  @a message_block's
+   * @c rd_ptr will be updated to reflect the sent bytes if the send operation
    * is successfully completed.
-   * Return code of 1 means immediate success and <number_of_bytes_sent>
-   * is updated to number of bytes sent.  The <ACE_Handler::handle_write_dgram>
+   * Return code of 1 means immediate success and @a number_of_bytes_sent
+   * is updated to number of bytes sent.  The @c ACE_Handler::handle_write_dgram
    * method will still be called.  Return code of 0 means the IO will
    * complete proactively.  Return code of -1 means there was an error, use
    * errno to get the error code.
    *
-   * Scatter/gather is supported on WIN32 by using the <message_block->cont()>
+   * Scatter/gather is supported on WIN32 by using the @c message_block->cont()
    * method.  Up to ACE_IOV_MAX @a message_block's are supported.  Upto
-   * <message_block->length()> bytes will be sent from each <message block>
-   * for a total of <message_block->total_length()> bytes.  All
-   * @a message_block's <rd_ptr>'s will be updated to reflect the bytes sent
+   * @c message_block->length() bytes will be sent from each message block
+   * for a total of @c message_block->total_length() bytes.  All
+   * @a message_block's @c rd_ptr pointers will be updated to reflect the bytes sent
    * from each @a message_block.
    */
   virtual ssize_t send (ACE_Message_Block *message_block,
@@ -1881,16 +1876,16 @@ public:
                         int priority,
                         int signal_number);
 
-  // = Methods belonging to <ACE_WIN32_Asynch_Operation> base class.
-
-  // These methods are defined here to avoid VC++ warnings. They route
-  // the call to the <ACE_WIN32_Asynch_Operation> base class.
+  /// @name ACE_WIN32_Asynch_Operation methods
+  /// @{
+  /// These methods forward to ACE_WIN32_Asynch_Operation to avoid
+  /// compiler warnings.
 
   /**
    * Initializes the factory with information which will be used with
-   * each asynchronous call.  If (<handle> == ACE_INVALID_HANDLE),
-   * <ACE_Handler::handle> will be called on the @a handler to get the
-   * correct handle.
+   * each asynchronous call.  If (@a handle == ACE_INVALID_HANDLE),
+   * @c ACE_Handler::handle will be called on the handler referenced by
+   * @a handler_proxy to get the correct handle.
    */
   int open (const ACE_Handler::Proxy_Ptr &handler_proxy,
             ACE_HANDLE handle,
@@ -1906,6 +1901,7 @@ public:
 
   /// Return the underlying proactor.
   ACE_Proactor* proactor () const;
+  /// @}
 
 protected:
   /// Do-nothing constructor.

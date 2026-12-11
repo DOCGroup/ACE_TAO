@@ -24,7 +24,7 @@
 /**
  * @class Notifier_Handler
  *
- * @brief Holds the <Event_Comm::Notifier> object which is obtained from
+ * @brief Holds the @c Event_Comm::Notifier object which is obtained from
  * the naming service.
  */
 class Notifier_Handler

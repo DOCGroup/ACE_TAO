@@ -66,7 +66,6 @@ class ACE_Dev_Poll_Reactor;
 class ACE_Dev_Poll_Reactor_Notify : public ACE_Reactor_Notify
 {
 public:
-  /// Constructor
   ACE_Dev_Poll_Reactor_Notify ();
 
   /**
@@ -159,9 +158,9 @@ public:
   /// Method called by ACE_Dev_Poll_Reactor to obtain one notification.
   /// THIS METHOD MUST BE CALLED WITH THE REACTOR TOKEN HELD!
   ///
-  /// @return -1 on error, else 0 and @arg nb has the notify to
-  ///            dispatch. Note that the contained event handler may be
-  ///            0 if there were only wake-ups (no handlers to dispatch).
+  /// @return -1 on error, else 0 and @a nb has the notification to dispatch.
+  /// @note The contained event handler may be 0 if there were only wake-ups
+  ///       (no handlers to dispatch).
   int dequeue_one (ACE_Notification_Buffer &nb);
 
   ACE_ALLOC_HOOK_DECLARE;
@@ -313,7 +312,6 @@ class ACE_Export ACE_Dev_Poll_Reactor : public ACE_Reactor_Impl
   class Handler_Repository
   {
   public:
-    /// Constructor.
     Handler_Repository ();
 
     /// Initialize a repository that can map handles up to the value @a size.
@@ -329,7 +327,8 @@ class ACE_Export ACE_Dev_Poll_Reactor : public ACE_Reactor_Impl
      *
      * Methods used to search and modify the handler repository.
      */
-    //@{
+    /// @{
+
     /// Return a pointer to the Event_Tuple associated with @a handle.
     /// If there is none associated, returns 0 and sets errno.
     Event_Tuple *find (ACE_HANDLE handle);
@@ -348,7 +347,7 @@ class ACE_Export ACE_Dev_Poll_Reactor : public ACE_Reactor_Impl
     /// Remove all the registered tuples.
     int unbind_all ();
 
-    //@}
+    /// @}
 
     /**
      * @name Sanity Checking
@@ -356,18 +355,18 @@ class ACE_Export ACE_Dev_Poll_Reactor : public ACE_Reactor_Impl
      * Methods used to prevent "out-of-range" errors when indexing the
      * underlying handler array.
      */
-    //@{
-    // Check the @a handle to make sure it's a valid @c ACE_HANDLE that
-    // within the range of legal handles (i.e., greater than or equal to
-    // zero and less than @c max_size_).
+    /// @{
+
+    /// Return true and set errno if @a handle is outside the legal range
+    /// (zero through @c max_size_ minus one).
     bool invalid_handle (ACE_HANDLE handle) const;
 
-    // Check the handle to make sure it's a valid @c ACE_HANDLE that is
-    // within the range of currently registered handles (i.e., greater
-    // than or equal to zero and less than @c max_handlep1_).
+    /// Check the handle to make sure it's a valid @c ACE_HANDLE that is
+    /// within the range of currently registered handles (i.e., greater
+    /// than or equal to zero and less than @c max_handlep1_).
     bool handle_in_range (ACE_HANDLE handle) const;
 
-    //@}
+    /// @}
 
     /// Returns the current table size.
     size_t size () const;
@@ -463,7 +462,9 @@ public:
   /// Close down and release all resources.
   int close () override;
 
-  // = Event loop drivers.
+  /// @name Event loop drivers
+  /// @{
+
   /**
    * Returns non-zero if there are I/O events "ready" for dispatching,
    * but does not actually dispatch the event handlers.  By default,
@@ -477,8 +478,9 @@ public:
 
   /**
    * This event loop driver blocks for up to @a max_wait_time before
-   * returning.  It will return earlier if events occur.  Note that
-   * @a max_wait_time can be 0, in which case this method blocks
+   * returning.  It will return earlier if events occur.
+   *
+   * @note @a max_wait_time can be 0, in which case this method blocks
    * indefinitely until events occur.
    * @par
    * @a max_wait_time is decremented to reflect how much time this
@@ -514,7 +516,10 @@ public:
   int handle_events (ACE_Time_Value &max_wait_time) override;
   int alertable_handle_events (ACE_Time_Value &max_wait_time) override;
 
-  // = Event handling control.
+  /// @}
+
+  /// @name Event handling control
+  /// @{
 
   /**
    * @return The status of Reactor.  If this function returns 0, the
@@ -532,7 +537,10 @@ public:
    */
   void deactivate (int do_stop) override;
 
-  // = Register and remove Handlers.
+  /// @}
+
+  /// @name Handler registration and removal
+  /// @{
 
   /// Register @a event_handler with @a mask.  The I/O handle will
   /// always come from get_handle on the event_handler.
@@ -591,7 +599,7 @@ public:
 
   /**
    * Removes @a handle.  If @a mask == ACE_Event_Handler::DONT_CALL
-   * then the <handle_close> method of the associated <event_handler>
+   * then the @c handle_close method of the associated @c event_handler
    * is not invoked.
    */
   int remove_handler (ACE_HANDLE handle,
@@ -616,10 +624,13 @@ public:
                               ACE_Sig_Action *old_disp = nullptr,
                               int sigkey = -1) override;
 
-  /// Calls <remove_handler> for every signal in @a sigset.
+  /// Calls @c remove_handler for every signal in @a sigset.
   int remove_handler (const ACE_Sig_Set &sigset) override;
 
-  // = Suspend and resume Handlers.
+  /// @}
+
+  /// @name Suspending and resuming handlers
+  /// @{
 
   /// Suspend event_handler temporarily.  Use
   /// ACE_Event_Handler::get_handle() to get the handle.
@@ -656,7 +667,10 @@ public:
   /// for the handles that it waits on, false otherwise.
   bool uses_event_associations () override;
 
-  // = Timer management.
+  /// @}
+
+  /// @name Timer management
+  /// @{
 
   /**
    * Schedule an ACE_Event_Handler that will expire after an amount
@@ -685,7 +699,7 @@ public:
   /**
    * Resets the interval of the timer represented by @a timer_id to
    * @a interval, which is specified in relative time to the current
-   * <gettimeofday>.  If @a interval is equal to
+   * @c gettimeofday.  If @a interval is equal to
    * ACE_Time_Value::zero, the timer will become a non-rescheduling
    * timer.  Returns 0 if successful, -1 if not.
    */
@@ -710,14 +724,17 @@ public:
                             const void **arg = 0,
                             int dont_call_handle_close = 1) override;
 
-  // = High-level event handler scheduling operations
+  /// @}
+
+  /// @name High-level event handler scheduling
+  /// @{
 
   /// Add @a masks_to_be_added to the @a event_handler's entry.
   /// @a event_handler must already have been registered.
   int schedule_wakeup (ACE_Event_Handler *event_handler,
                                ACE_Reactor_Mask masks_to_be_added) override;
 
-  /// Add @a masks_to_be_added to the @a handle's entry.  <event_handler>
+  /// Add @a masks_to_be_added to the @a handle's entry.  @c event_handler
   /// associated with @a handle must already have been registered.
   int schedule_wakeup (ACE_HANDLE handle,
                                ACE_Reactor_Mask masks_to_be_added) override;
@@ -730,7 +747,10 @@ public:
   int cancel_wakeup (ACE_HANDLE handle,
                              ACE_Reactor_Mask masks_to_be_cleared) override;
 
-  // = Notification methods.
+  /// @}
+
+  /// @name Notification methods
+  /// @{
 
   /**
    * Notify @a event_handler of @a mask event.  The ACE_Time_Value
@@ -770,8 +790,10 @@ public:
   int purge_pending_notifications (ACE_Event_Handler * = 0,
                                            ACE_Reactor_Mask    = ACE_Event_Handler::ALL_EVENTS_MASK) override;
 
+  /// @}
+
   /**
-   * Return the Event_Handler associated with @a handle.  Return 0 if
+   * Return the Event_Handler associated with @a handle.  Return nullptr if
    * @a handle is not registered.
    */
   ACE_Event_Handler *find_handler (ACE_HANDLE handle) override;
@@ -779,7 +801,7 @@ public:
   /**
    * Check to see if @a handle is associated with a valid Event_Handler
    * bound to @a mask.  Return the @a event_handler associated with this
-   * @c handler if @a event_handler != 0.
+   * @c handler if @a event_handler != nullptr.
    */
   int handler (ACE_HANDLE handle,
                        ACE_Reactor_Mask mask,
@@ -788,7 +810,7 @@ public:
   /**
    * Check to see if @a signum is associated with a valid Event_Handler
    * bound to a signal.  Return the @a event_handler associated with
-   * this @c handler if @a event_handler != 0.
+   * this @c handler if @a event_handler != nullptr.
    */
   int handler (int signum,
                        ACE_Event_Handler ** = 0) override;
@@ -859,7 +881,8 @@ public:
    * The "interest set," i.e. the wait set, can be directly
    * manipulated with these methods.
    */
-  //@{
+  /// @{
+
   /// GET/SET/ADD/CLR the dispatch mask "bit" bound with the
   /// event_handler and mask.
   /**
@@ -878,14 +901,15 @@ public:
                         ACE_Reactor_Mask mask,
                         int ops) override;
 
-  //@}
+  /// @}
 
   /**
    * @name Low-level ready_set mask manipulation methods
    *
    * These methods are unimplemented.
    */
-  //@{
+  /// @{
+
   /// GET/SET/ADD/CLR the ready "bit" bound with the event_handler
   /// and mask.
   int ready_ops (ACE_Event_Handler *event_handler,
@@ -897,7 +921,7 @@ public:
                          ACE_Reactor_Mask,
                          int ops) override;
 
-  //@}
+  /// @}
 
   /// Dump the state of an object.
   void dump () const override;
@@ -957,9 +981,9 @@ protected:
 
   /// Remove the event handler associated with the given handle and
   /// event mask from the "interest set." If @a eh is supplied, only do the
-  /// remove if @eh matches the event handler that's registered for @a handle.
+  /// remove if @a eh matches the event handler that's registered for @a handle.
   /// The caller is expected to be holding the repo token on entry and have
-  /// @repo_guard referencing that token. It will be temporarily released
+  /// @a repo_guard referencing that token. It will be temporarily released
   /// during a handle_close() callback if needed; if it is released for the
   //// callback it will be reacquired before return.
   // FUZZ: disable check_for_ACE_Guard
@@ -1058,7 +1082,7 @@ protected:
   /// didn't create it, then we don't delete it).
   bool delete_signal_handler_;
 
-  /// Callback object that unblocks the <ACE_Select_Reactor> if it's
+  /// Callback object that unblocks the @c ACE_Select_Reactor if it's
   /// sleeping.
   ACE_Reactor_Notify *notify_handler_;
 

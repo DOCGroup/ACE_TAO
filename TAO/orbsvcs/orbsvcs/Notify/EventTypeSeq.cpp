@@ -188,7 +188,7 @@ TAO_Notify_EventTypeSeq::add_and_remove (TAO_Notify_EventTypeSeq& seq_added, TAO
 
           // so now there are no specials anywhere..
             {
-              //= First remove the duplicates in the added and removes lists.
+              // First remove the duplicates in the added and removes lists.
               // compute the intersection.
 
               TAO_Notify_EventTypeSeq common;

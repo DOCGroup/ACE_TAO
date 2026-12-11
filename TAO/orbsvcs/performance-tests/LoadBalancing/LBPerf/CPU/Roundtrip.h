@@ -18,7 +18,7 @@ public:
   /// Constructor
   Roundtrip (CORBA::ORB_ptr orb);
 
-  // = The skeleton methods
+  /// The skeleton methods
   virtual Test::Timestamp test_method (Test::Timestamp send_time,
                                        Test::number cl_number);
 

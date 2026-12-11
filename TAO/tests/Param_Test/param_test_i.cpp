@@ -16,7 +16,6 @@
 #include "ace/OS_NS_string.h"
 
 // ********* class Coffee_i ****************
-// Constructor
 
 Coffee_i::Coffee_i (const char *name)
   : name_ (name)
@@ -46,10 +45,7 @@ Coffee_i::description (const Coffee::Desc &description
   this->name_ = CORBA::string_dup (description.name);
 }
 
-
 // ********* class Param_Test_i ****************
-
-// Constructor
 
 Param_Test_i::Param_Test_i (const char *coffee_name,
                             CORBA::ORB_ptr orb)
@@ -179,7 +175,7 @@ Param_Test_i::test_fixed_struct (const Param_Test::Fixed_Struct &s1,
   return s1;
 }
 
-// = Sequences
+// Sequence operations.
 
 CORBA::LongSeq *
 Param_Test_i::test_long_sequence (const CORBA::LongSeq & s1,
@@ -543,8 +539,6 @@ Param_Test_i::test_anyseq (const CORBA::AnySeq &s1,
   s3 = out;
   return ret;
 }
-
-// = end of sequences...
 
 // test for variable structs
 Param_Test::Var_Struct *

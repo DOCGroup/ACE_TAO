@@ -47,19 +47,31 @@ public:
   void init (CORBA::Any const& any);
   void init (CORBA::TypeCode_ptr tc);
 
-  // = LocalObject methods.
+  /// @name LocalObject methods
+  /// @{
+
   static TAO_DynFixed_i *_narrow (CORBA::Object_ptr obj);
 
-  // = DynFixed operations.
+  /// @}
+
+  /// @name DynFixed operations
+  /// @{
+
   char * get_value () override;
   CORBA::Boolean set_value (char const* value) override;
 
-  // = DynAny operations.
+  /// @}
+
+  /// @name DynAny operations
+  /// @{
+
   void from_any (CORBA::Any const& value) override;
   CORBA::Any * to_any () override;
   CORBA::Boolean equal (DynamicAny::DynAny_ptr dyn_any) override;
   void destroy () override;
   DynamicAny::DynAny_ptr current_component () override;
+
+  /// @}
 
 private:
   void init_common ();

@@ -227,7 +227,7 @@ public:
    * There is slight difference in the semantics between NT and POSIX
    * platforms which is given below.
    *
-   * = Win32 :
+   * @par Win32
    *
    *   cancels all pending accepts operations that were issued by the
    *   calling thread.  The function does not cancel asynchronous
@@ -235,7 +235,7 @@ public:
    *   All I/O operations that are canceled will complete with the
    *   error ERROR_OPERATION_ABORTED.
    *
-   * = POSIX:
+   * @par POSIX
    *
    *   Attempts to cancel one or more asynchronous I/O requests
    *   currently outstanding against the {handle} registered in this
@@ -245,17 +245,16 @@ public:
    */
   int cancel ();
 
-
-  // = Access methods.
+  /// @name Access methods
+  /// @{
 
   /// Return the underlying proactor.
   ACE_Proactor* proactor () const;
+  /// @}
 
-  /// Destructor.
   virtual ~ACE_Asynch_Operation () = default;
 
 protected:
-  /// Constructor.
   ACE_Asynch_Operation () = default;
 
   /// Return the underlying implementation class.
@@ -302,6 +301,8 @@ public:
    *                If handle == @c ACE_INVALID_HANDLE,
    *                ACE_Handler::handle() will be called on @ handler
    *                to get the correct handle.
+   * @param completion_key The completion key associated with the handle.
+   * @param proactor The proactor used to perform the asynchronous reads.
    *
    * @retval 0    for success.
    * @retval -1   for failure; consult @c errno for further information.
@@ -354,7 +355,7 @@ public:
 #endif /* defined (ACE_HAS_WIN32_OVERLAPPED_IO) */
 
   /// Return the underlying implementation class.
-  //  (this should be protected...)
+  /// This should be protected.
   ACE_Asynch_Operation_Impl *implementation () const override;
 
 protected:
@@ -655,7 +656,7 @@ public:
 #endif /* defined (ACE_WIN32) */
 
   /// Return the underlying implementation class.
-  //  (this should be protected...)
+  /// This should be protected.
   ACE_Asynch_Operation_Impl *implementation () const override;
 
 protected:
@@ -790,7 +791,7 @@ public:
 #endif /* defined (ACE_WIN32) */
 
   /// Return the underlying implementation class.
-  //  (this should be protected...)
+  /// This should be protected.
   ACE_Asynch_Operation_Impl *implementation () const override;
 
 protected:
@@ -926,7 +927,7 @@ public:
               int addr_family = AF_INET);
 
   /// Return the underlying implementation class.
-  //  (this should be protected...)
+  /// This should be protected.
   ACE_Asynch_Operation_Impl *implementation () const override;
 
 protected:
@@ -1030,7 +1031,7 @@ public:
                int signal_number = ACE_SIGRTMIN);
 
   /// Return the underlying implementation class.
-  //  (this should be protected...)
+  /// This should be protected.
   ACE_Asynch_Operation_Impl *implementation () const override;
 
 protected:
@@ -1154,7 +1155,7 @@ public:
                      int signal_number = ACE_SIGRTMIN);
 
   /// Return the underlying implementation class.
-  //  (this should be protected...)
+  /// This should be protected.
   ACE_Asynch_Operation_Impl *implementation () const override;
 
 protected:
@@ -1226,13 +1227,11 @@ public:
   class ACE_Export Header_And_Trailer
   {
   public:
-    /// Constructor.
     Header_And_Trailer (ACE_Message_Block *header = nullptr,
                         size_t header_bytes = 0,
                         ACE_Message_Block *trailer = nullptr,
                         size_t trailer_bytes = 0);
 
-    /// Destructor
     virtual ~Header_And_Trailer ();
 
     /// This method allows all the member to be set in one fell swoop.
@@ -1363,7 +1362,7 @@ public:
                 int signal_number = ACE_SIGRTMIN);
 
   /// Return the underlying implementation class.
-  //  (this should be protected...)
+  /// This should be protected.
   ACE_Asynch_Operation_Impl *implementation () const override;
 
 protected:
@@ -1496,7 +1495,7 @@ public:
                 int signal_number = ACE_SIGRTMIN);
 
   /// Return the underlying implementation class.
-  //  (this should be protected...)
+  /// This should be protected.
   ACE_Asynch_Operation_Impl *implementation () const override;
 
 protected:

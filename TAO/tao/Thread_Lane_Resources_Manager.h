@@ -61,13 +61,13 @@ public:
   virtual int is_collocated (const TAO_MProfile& mprofile) = 0;
 
   /// @name Accessors
-  // @{
+  /// @{
   virtual TAO_Thread_Lane_Resources &lane_resources () = 0;
 
   virtual TAO_Thread_Lane_Resources &default_lane_resources () = 0;
 
   TAO_LF_Strategy &lf_strategy ();
-  // @}
+  /// @}
 
 private:
   TAO_Thread_Lane_Resources_Manager (TAO_Thread_Lane_Resources_Manager const &) = delete;

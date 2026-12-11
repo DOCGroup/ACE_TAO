@@ -139,9 +139,7 @@ public:
                              TAO_AV_frame_info *frame_info = nullptr,
                              const ACE_Addr &address = ACE_Addr::sap_any);
 
-  // Called when a frame arrives for a FlowConsumer.
-
-  /// address from which the frame was received.
+  /// Called when a frame arrives for a FlowConsumer.
   virtual int receive_control_frame (ACE_Message_Block *frame,
                                      const ACE_Addr &address = ACE_Addr::sap_any);
 

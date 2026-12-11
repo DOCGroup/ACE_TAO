@@ -68,7 +68,6 @@ public:
   friend class ACE_ODB;
   friend class ACE_Dumpable_Ptr;
 
-  /// Constructor.
   ACE_Dumpable (const void *);
 
   /// This pure virtual method must be filled in by a subclass.
@@ -117,10 +116,10 @@ public:
   /// dumps their state.
   void dump_objects ();
 
-  /// Add the tuple <dumper, this_> to the list of registered ACE objects.
+  /// Add the tuple (@a dumper, @c this_) to the list of registered ACE objects.
   void register_object (const ACE_Dumpable *dumper);
 
-  /// Use <this_> to locate and remove the associated <dumper> from the
+  /// Use @c this_ to locate and remove the associated @c dumper from the
   /// list of registered ACE objects.
   void remove_object (const void *this_);
 

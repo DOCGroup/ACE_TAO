@@ -38,7 +38,7 @@ interface_3_i::attribute_2 ()
   return CORBA::string_dup ("Returning attribute_2");
 }
 
-//INTERFACE 3
+// INTERFACE 3
 
 char *
 interface_3_i::operation_3 ()

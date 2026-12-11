@@ -24,7 +24,7 @@ typedef ACE_Malloc<ACE_MMAP_MEMORY_POOL, ACE_Null_Mutex> pool_t;
 /**
  * @class Grid_Factory_i
  *
- * Create a <Grid>.
+ * Create a @c Grid.
  */
 class Grid_Factory_i : public POA_Grid_Factory
 {

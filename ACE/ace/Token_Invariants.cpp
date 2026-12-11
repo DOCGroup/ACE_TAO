@@ -155,8 +155,8 @@ ACE_Token_Invariant_Manager::get_mutex (const ACE_TCHAR *token_name,
   ACE_TRACE ("ACE_Token_Invariant_Manager::get_mutex");
   TOKEN_NAME name (token_name);
   if (mutex_collection_.find (name, inv) == -1)
-    // We did not find one in the collection.
     {
+      // We did not find one in the collection.
       ACE_Mutex_Invariants *new_invariant;
 
       ACE_NEW_RETURN (new_invariant,
@@ -183,8 +183,8 @@ ACE_Token_Invariant_Manager::get_rwlock (const ACE_TCHAR *token_name,
   ACE_TRACE ("ACE_Token_Invariant_Manager::get_rwlock");
   TOKEN_NAME name (token_name);
   if (rwlock_collection_.find (name, inv) == -1)
-    // We did not find one in the collection.
     {
+      // We did not find one in the collection.
       ACE_RWLock_Invariants *new_invariant;
 
       ACE_NEW_RETURN (new_invariant,

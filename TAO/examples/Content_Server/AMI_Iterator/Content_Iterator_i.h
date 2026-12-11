@@ -23,6 +23,9 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
+/// Implements the Web_Server::Content_Iterator interface using the Iterator
+/// pattern to reduce memory requirements while retrieving data. The server
+/// returns smaller chunks instead of one large chunk.
 class Content_Iterator_i :
   public virtual POA_Web_Server::Content_Iterator
 {

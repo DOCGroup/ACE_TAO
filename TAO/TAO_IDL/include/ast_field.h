@@ -66,15 +66,6 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 #ifndef _AST_FIELD_AST_FIELD_HH
 #define _AST_FIELD_AST_FIELD_HH
 
-// Representation of a generic field.
-
-// Used as member in structures, exceptions and unions, and as a base
-// type for attributes and arguments to operations
-//
-// NOTE: There are two constructors here, the first is used when field
-// is used directly inside a structure, the second when it is used as
-// the base type for attributes and operations.
-
 #include "ast_decl.h"
 #include "utl_scoped_name.h"
 
@@ -118,11 +109,11 @@ public:
   // Data Accessors.
   AST_Type *field_type () const;
 
-  /// Get and Set Visibility
-  ///{
+  /// @name Get and set visibility
+  /// @{
   Visibility visibility () const;
   void visibility (Visibility const val);
-  ///}
+  /// @}
 
   // Are we or do we contain a wstring?
   int contains_wstring () override;
@@ -148,15 +139,14 @@ public:
 protected:
   // Data.
 
+  /// Base type for the field.
   AST_Type *ref_type_;
-  // Base type for field.
 
+  /// Used with valuetype and eventtype fields.
   Visibility visibility_;
   // Used with valuetype and eventtype fields.
 
   bool owns_base_type_ {};
-  // If our field type is anonymous array or sequence, we're
-  // responsible for destroying it.
 };
 
 #endif           // _AST_FIELD_AST_FIELD_HH

@@ -35,10 +35,8 @@ class TAO_NOTIFY_TEST_Export TAO_Notify_Tests_Command
 {
   friend class TAO_Notify_Tests_Command_Builder;
 public:
-  /// Constructor
   TAO_Notify_Tests_Command ();
 
-  /// Destructor
   virtual ~TAO_Notify_Tests_Command ();
 
   /// Parse args and populate options.
@@ -50,8 +48,8 @@ public:
   /// Return the name of this command.
   virtual const char* get_name () = 0;
 
-  ///= Each derived type must also implement the following signature:
-  // static const char* name ();
+  /// Each derived type must also implement the following signature:
+  /// \c static char const *name ();
 
 protected:
   /// Next command after this one.

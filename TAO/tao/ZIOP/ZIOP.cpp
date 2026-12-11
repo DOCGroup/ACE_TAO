@@ -25,7 +25,7 @@ TAO_ZIOP_Loader::init (int, ACE_TCHAR* [])
 
       try
         {
-          /// Register the BiDir ORBInitializer.
+          /// Register the ZIOP ORB initializer.
           ACE_NEW_THROW_EX (tmp_orb_initializer,
                             TAO_ZIOP_ORBInitializer (this),
                             CORBA::NO_MEMORY (

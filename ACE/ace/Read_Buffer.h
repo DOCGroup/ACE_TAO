@@ -65,7 +65,7 @@ public:
    * @a replace value.  The last of the byte of data is a 0, so that
    * @c strlen can be used on it.  The caller is responsible for
    * freeing the pointer returned from this method using the
-   * ACE_Allocator::free().
+   * ACE_Allocator::free(). Returns null if no stream is available.
    */
   char *read (int terminator = EOF,
               int search = '\n',
@@ -103,8 +103,7 @@ private:
   /// The stream we are reading from.
   FILE *stream_;
 
-  /// Keeps track of whether we should close the FILE in the
-  /// destructor.
+  /// Whether the stream is closed when this reader is destroyed.
   bool const close_on_delete_;
 
   /// Pointer to the allocator.

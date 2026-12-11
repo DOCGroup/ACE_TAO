@@ -192,8 +192,6 @@ Manager::make_merged_iors ()
       return -1;
     }
 
-  // Create the list
-
   iors.length(2);
   iors [0] = first;
   iors [1] = second;

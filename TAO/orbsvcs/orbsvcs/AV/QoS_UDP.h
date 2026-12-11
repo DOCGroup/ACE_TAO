@@ -108,10 +108,6 @@ class TAO_AV_UDP_QoS_Flow_Handler
    public virtual ACE_Event_Handler
 {
 public:
-  /// Constructor.
-  /**
-   * Destructor
-   */
   TAO_AV_UDP_QoS_Flow_Handler ();
   ~TAO_AV_UDP_QoS_Flow_Handler () override;
   int open (ACE_Addr &address);
@@ -235,7 +231,7 @@ protected:
 //                           TAO_AV_frame_info *frame_info = 0);
 //   // send a data frame.
 
-//   virtual int send_frame (const iovec *iov,
+//   virtual int send_frame (iovec const *iov,
 //                           int iovcnt,
 //                           TAO_AV_frame_info *frame_info = 0);
 

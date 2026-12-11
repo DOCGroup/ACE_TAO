@@ -34,7 +34,6 @@ protected:
   // Parse the consumer configuration file.
   int parse_consumer_config_file ();
 
-  // = Lifecycle management methods.
   // Shut down the Gateway when input comes in from the controlling
   // console.
   int handle_input (ACE_HANDLE);

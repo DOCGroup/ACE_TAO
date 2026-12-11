@@ -51,7 +51,7 @@ public:
    * The following methods are required by the
    * PortableInterceptor::ORBInitializer interface.
    */
-  //@{
+  /// @{
   void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
   void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;

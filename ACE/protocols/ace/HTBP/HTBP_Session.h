@@ -51,7 +51,7 @@ namespace ACE
     /**
      * @class Session
      *
-     * @brief Defines the methods in the <Session> abstraction.
+     * @brief Defines the methods in the @c Session abstraction.
      *
      * A session is an entity that combines two Ht_Channels that connect directly
      * to a proxy to manage communication with a remote peer. The Session may
@@ -70,11 +70,11 @@ namespace ACE
     class HTBP_Export Session
     {
     public:
-      // Initialization and termination methods.
-      /// Constructor.
+      /// @name Initialization and termination
+      /// @{
       Session ();
 
-      /// Constructor (sets the underlying session id with <sid>).
+      /// Constructor (sets the underlying session id with @a sid).
       Session (const Addr& peer,
                const Addr& local,
                ACE_UINT32 sid = 0,
@@ -89,6 +89,7 @@ namespace ACE
 
       /// Destructor.
       ~Session ();
+      /// @}
 
       /// The following methods are specific to the Session
       static ACE_UINT32 next_session_id ();

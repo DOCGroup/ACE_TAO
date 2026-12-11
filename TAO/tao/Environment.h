@@ -1,18 +1,17 @@
 // -*- C++ -*-
 
-//=============================================================================
 /**
  *  @file   Environment.h
  *
- * Declare the CORBA::Environment class.  Note that this header file
- * only requires a few forward declarations of CORBA classes, this
- * is *very* important because even the ORB needs to know about it;
+ * Declare the CORBA::Environment class.
+ *
+ * @note This header file only requires a few forward declarations of CORBA
+ * classes. This is *very* important because even the ORB needs to know about it;
  * make your changes with care.  It is also a good idea trying to
  * minimize cross dependencies between header files.
  *
  * @author Carlos O'Ryan <coryan@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_ENVIRONMENT_H
 #define TAO_ENVIRONMENT_H
@@ -76,7 +75,6 @@ namespace CORBA
     /// exceptions.
     Environment () = default;
 
-    /// Copy constructor.
     Environment (const Environment &rhs);
 
     /// Assingment.
@@ -126,7 +124,7 @@ namespace CORBA
     /// is not CORBA compliant.
     void print_exception (const char *info, FILE *f=stdout) const;
 
-    // = Obtain a default environment to use with TAO.
+    /// Obtain a default environment to use with TAO.
     static CORBA::Environment &default_environment ();
 
     // Useful for template programming.

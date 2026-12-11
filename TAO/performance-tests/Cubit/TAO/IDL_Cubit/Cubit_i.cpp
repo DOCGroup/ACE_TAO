@@ -106,8 +106,6 @@ ACE_TIMEPROBE_EVENT_DESCRIPTIONS (Cubit_i_Timeprobe_Description,
 
 #endif /* ACE_ENABLE_TIMEPROBES */
 
-// Constructor
-
 Cubit_Factory_i::Cubit_Factory_i (CORBA::ORB_ptr orb)
   : my_cubit_ (orb)
 {
@@ -130,8 +128,6 @@ Cubit_Factory_i::set_default_poa (PortableServer::POA_ptr poa)
 {
   this->my_cubit_.set_default_poa (poa);
 }
-
-// Constructor
 
 Cubit_i::Cubit_i (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))

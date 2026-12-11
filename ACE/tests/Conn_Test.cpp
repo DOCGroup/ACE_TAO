@@ -1,21 +1,17 @@
-
-//=============================================================================
 /**
  *  @file    Conn_Test.cpp
  *
- *   This is a test of the <ACE_Acceptor> and <ACE_Connector>
+ *   This is a test of the @c ACE_Acceptor and @c ACE_Connector
  *   classes. The test forks processes or spawns threads (depending
  *   upon the platform) and then executes client and server allowing
  *   them to connect and exchange data.  The test also illustrates
- *   how the <ACE_Strategy_Connector> works by showing how you can
+ *   how the @c ACE_Strategy_Connector works by showing how you can
  *   cache connections on the client.
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Chris Cleeland <cleeland@cs.wustl.edu>
  *  @author and Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/SOCK_Connector.h"
@@ -215,22 +211,19 @@ Svc_Handler::idle (u_long flags)
 }
 
 struct Client_Info
-  // = TITLE
-  //   Information passed to the client so it can communicate with the
-  //   server.
 {
+  /// Address of the server to connect with.
   ACE_INET_Addr *server_addr_;
-  // Address of the server to connect with.
 
+  /// Connection factory.
   CONNECTOR *connector_;
-  // Connection factory.
 
+  /// Strategy for connecting.
   STRAT_CONNECTOR *strat_connector_;
-  // Strategy for connecting.
 
 #if defined (ACE_HAS_THREADS)
+  /// Performs barrier synchronization.
   ACE_Barrier *barrier_;
-  // Performs barrier synchronization.
 #endif /* ACE_HAS_THREADS */
 };
 

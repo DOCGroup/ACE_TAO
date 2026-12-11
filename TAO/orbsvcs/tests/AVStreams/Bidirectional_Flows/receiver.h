@@ -19,6 +19,15 @@
 #include "orbsvcs/AV/Protocol_Factory.h"
 
 /**
+ *  @file    receiver.h
+ *
+ *  This application receives data from a AV sender and writes it to
+ *  a file.
+ *
+ *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
+ */
+
+/**
  * @class Receiver_Callback
  *
  * @brief Application defined callback object.
@@ -63,8 +72,7 @@ public:
   int get_callback (const char *flowname,
                     TAO_AV_Callback *&callback) override;
 
-  /// Set protocol object corresponding to the transport protocol
-  /// chosen.
+  /// Set the protocol object selected for the transport.
   int set_protocol_object (const char *flowname,
                            TAO_AV_Protocol_Object *object) override;
 
@@ -99,10 +107,10 @@ public:
   int init (int argc,
             ACE_TCHAR *argv[]);
 
-  /// Set the protocol object corresponding to the transport protocol chosen.
+  /// Set the protocol object corresponding to the selected transport protocol.
   void protocol_object (TAO_AV_Protocol_Object *protocol_object);
 
-  /// Set the protocol object corresponding to the transport protocol chosen.
+  /// Get the protocol object corresponding to the selected transport protocol.
   TAO_AV_Protocol_Object *protocol_object ();
 
   FILE *input_file ();

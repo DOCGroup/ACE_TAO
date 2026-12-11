@@ -20,6 +20,7 @@
 #include "tao/PortableServer/ServantActivatorC.h"
 #include "tao/LocalObject.h"
 
+/// This class is used by a POA with USE_SERVANT_MANAGER and RETAIN policy.
 class ServantActivator :
   public virtual PortableServer::ServantActivator,
   public virtual ::CORBA::LocalObject

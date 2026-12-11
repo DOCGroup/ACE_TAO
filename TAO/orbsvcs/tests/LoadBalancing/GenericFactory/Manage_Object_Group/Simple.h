@@ -18,7 +18,6 @@ class Simple
   : public virtual POA_Test::Simple
 {
 public:
-  /// Constructor
   Simple (CORBA::Object_ptr object_group,
          CosLoadBalancing::LoadManager_ptr lm,
          CORBA::ORB_ptr orb,

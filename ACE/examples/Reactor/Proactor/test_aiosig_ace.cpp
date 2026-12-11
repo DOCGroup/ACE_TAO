@@ -6,9 +6,9 @@
  *  This program helps you to test the <aio_*> calls on a
  *  platform.
  *  Before running this test, make sure the platform can
- *  support POSIX <aio_> calls, using ACE_ROOT/tests/Aio_Plaform_Test.cpp
+ *  support POSIX @c aio_ calls, using ACE_ROOT/tests/Aio_Plaform_Test.cpp
  *  This  program tests the Signal based completion approach which
- *  uses <sigtimedwait> for completion querying.
+ *  uses @c sigtimedwait for completion querying.
  *  If this test is successful, ACE_POSIX_SIG_PROACTOR
  *  can be used on this platform.
  *  This program is a ACE version of the
@@ -18,7 +18,7 @@
  *  Issue two <aio_read>s.
  *  Assign SIGRTMIN as the notification signal.
  *  Mask these signals from delivery.
- *  Receive this signal by doing <sigtimedwait>.
+ *  Receive this signal by doing @c sigtimedwait.
  *  Wait for two completions (two signals)
  *  make
  *  ./test_aiosig_ace
@@ -54,7 +54,7 @@ static int setup_signal_handler (int signal_number);
 static int
 setup_signal_delivery ()
 {
-  // = Mask all the signals.
+  // Mask all the signals.
 
   sigset_t full_set;
 
@@ -72,7 +72,7 @@ setup_signal_delivery ()
                        "pthread_sigmask failed"),
                       -1);
 
-  // = Make a mask with SIGRTMIN only. We use only that signal to
+  // Make a mask with SIGRTMIN only. We use only that signal to
   //   issue <aio_>'s.
 
   if (ACE_OS::sigemptyset (&completion_signal) == -1)

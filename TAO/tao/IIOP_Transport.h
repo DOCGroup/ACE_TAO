@@ -50,12 +50,10 @@ class TAO_Adapter;
 class TAO_Export TAO_IIOP_Transport : public TAO_Transport
 {
 public:
-  /// Constructor.
   TAO_IIOP_Transport (TAO_IIOP_Connection_Handler *handler,
                       TAO_ORB_Core *orb_core);
 
 protected:
-  /// Destructor
   /**
    * Protected destructor to enforce proper memory management through
    * the reference counting mechanism.
@@ -67,7 +65,7 @@ protected:
    * Please check the documentation in "tao/Transport.h" for more
    * details.
    */
-  //@{
+  /// @{
   ACE_Event_Handler * event_handler_i () override;
 
   ssize_t send (iovec *iov, int iovcnt,
@@ -108,7 +106,7 @@ public:
   int tear_listen_point_list (TAO_InputCDR &cdr) override;
 
   TAO_Connection_Handler * connection_handler_i () override;
-  //@}
+  /// @}
 
 private:
   /// Set the Bidirectional context info in the service context list

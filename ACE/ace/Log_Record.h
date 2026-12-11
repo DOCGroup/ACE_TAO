@@ -50,7 +50,8 @@ public:
   /// Maximum size of a logging message with the verbose headers
   static constexpr int MAXVERBOSELOGMSGLEN = VERBOSE_LEN + MAXLOGMSGLEN;
 
-  // = Initialization
+  /// @name Initialization
+  /// @{
   /**
    * Create a Log_Record and set its priority, time stamp, and
    * process id.
@@ -62,8 +63,8 @@ public:
   ACE_Log_Record (ACE_Log_Priority lp,
                   const ACE_Time_Value &time_stamp,
                   long pid);
+  /// @}
 
-  /// Default dtor.
   ~ACE_Log_Record ();
 
   /// Write the contents of the logging record to the appropriate
@@ -96,7 +97,7 @@ public:
    */
   static const ACE_TCHAR *priority_name (ACE_Log_Priority p);
 
-  /// IMPORTANT: @a name must be a statically allocated const ACE_TCHAR*
+  /// IMPORTANT: @a name must be a statically allocated ACE_TCHAR const *
   static void priority_name (ACE_Log_Priority p, const ACE_TCHAR *name);
 
   /// Get the type of the Log_Record.
@@ -111,13 +112,13 @@ public:
   void category (ACE_Log_Category_TSS*);
 
   /**
-   * Get the priority of the Log_Record <type_>.  This is computed
-   * as the base 2 logarithm of <type_> (which must be a power of 2,
+   * Get the priority of the Log_Record @c type_.  This is computed
+   * as the base 2 logarithm of @c type_ (which must be a power of 2,
    * as defined by the enums in ACE_Log_Priority).
    */
   u_long priority () const;
 
-  /// Set the priority of the Log_Record <type_> (which must be a
+  /// Set the priority of the Log_Record @c type_ (which must be a
   /// power of 2, as defined by the enums in ACE_Log_Priority).
   void priority (u_long num);
 
@@ -200,7 +201,7 @@ private:
 class ACE_InputCDR;
 class ACE_OutputCDR;
 
-// iostream operators for ACE_Log_Record.
+/// iostream operators for ACE_Log_Record.
 ACE_Export int operator>> (ACE_InputCDR &cdr, ACE_Log_Record &log_record);
 ACE_Export int operator<< (ACE_OutputCDR &cdr, const ACE_Log_Record &log_record);
 

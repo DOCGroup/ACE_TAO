@@ -29,7 +29,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
  * @brief Transport Descriptor for RTCORBA.
  *
  * The TAO_RT_Transport_Descriptor contains Descriptor Properties.
- * It uses the "Chain of Command" pattern in the implementation of the <_is_equivalent> method.
+ * It uses the "Chain of Command" pattern in the implementation of the
+ * @c _is_equivalent() method.
  */
 class TAO_RTCORBA_Export TAO_RT_Transport_Descriptor
   : public TAO_Transport_Descriptor_Interface
@@ -45,18 +46,20 @@ public:
   /// Insert Properties.
   void insert (TAO_RT_Transport_Descriptor_Property *descriptor_property);
 
-  /// = TAO_Transport_Descriptor_Interface methods
+  /// @name TAO_Transport_Descriptor_Interface methods
+  /// @{
 
   /// This call allocates and copies the contents of this class and
   /// returns the pointer
   TAO_Transport_Descriptor_Interface *duplicate () override;
 
-  /// Try to determine if this object is same as the <other_prop>.
+  /// Try to determine if this object is same as the @a other_prop.
   CORBA::Boolean is_equivalent (
       const TAO_Transport_Descriptor_Interface *other_prop) override;
 
   /// Generate hash value for our class
   u_long hash () const override;
+  /// @}
 
 private:
   /// Stack of properties.

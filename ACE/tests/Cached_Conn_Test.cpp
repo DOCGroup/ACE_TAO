@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
  *  @file    Cached_Conn_Test.cpp
  *
- *  The test illustrates how the <ACE_Strategy_Connector> works by
+ *  The test illustrates how the @c ACE_Strategy_Connector works by
  *  showing how you can cache connections on the client using
  *  different caching strategies. Also how connections can be purged
  *  explicitly and implicitly if needed from the connection cache
@@ -11,8 +9,6 @@
  *
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef CACHED_CONNECT_TEST
 #define CACHED_CONNECT_TEST
@@ -352,9 +348,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
         purge_percentage = ACE_OS::atoi (get_opt.opt_arg ());
         break;
       case 'c':
-        // Note that if null caching strategy is used then this test
-        // will fail if the number of servers exceed number of open
-        // files allowed for the process.
+          // Note that if null caching strategy is used then this test
+          // will fail if the number of servers exceed number of open
+          // files allowed for the process.
         if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("null")) == 0)
           caching_strategy_type = ACE_NULL;
         if (ACE_OS::strcmp (get_opt.opt_arg (), ACE_TEXT ("lru")) == 0)

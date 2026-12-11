@@ -52,11 +52,11 @@ class TAO_RTEvent_Serv_Export TAO_ECG_Mcast_EH :
 {
 public:
   /// Initialization and termination methods.
-  //@{
+  /// @{
   /**
    * Constructor.  Messages received by this EH will be forwarded to
    * the \a recv.  \a net_if can be used to specify NIC where multicast
-   * messages are expected. \buf_sz would be used to alter the default
+   * messages are expected. @a buf_sz would be used to alter the default
    * buffer size.
    *
    * See comments for receiver_ data member on why raw pointer is
@@ -121,14 +121,13 @@ private:
         const RtecEventChannelAdmin::ConsumerQOS& sub);
     virtual void update_supplier (
         const RtecEventChannelAdmin::SupplierQOS& pub);
+    /// @}
 
   private:
     /// Handler we notify of subscriptions changes.
-    /*
-     * Observer can keep a raw pointer to mcast handler, because the handler
-     * guarantees to notify the observer (by calling shutdown ())
-     * before going away.
-     */
+    /// Observer can keep a raw pointer to mcast handler, because the handler
+    /// guarantees to notify the observer (by calling shutdown ())
+    /// before going away.
     TAO_ECG_Mcast_EH *eh_;
   };
 
@@ -144,7 +143,7 @@ private:
 
   /// Helpers for updating multicast subscriptions based on changes in
   /// consumer subscriptions.
-  //@{
+  /// @{
   /// Compute the list of multicast addresses that we need to be
   /// subscribed to, in order to receive the events described in the
   /// ConsumerQOS parameter.
@@ -184,7 +183,7 @@ private:
    */
   void add_new_subscriptions (
               Address_Set& multicast_addresses);
-  //@}
+  /// @}
 
   /**
    * @class Observer_Disconnect_Command
@@ -245,15 +244,13 @@ private:
   Subscriptions subscriptions_;
 
   /// We callback to this object when a message arrives.
-  /*
-   * We can keep a raw pointer to the receiver (even though it may
-   * be a refcounted object) because receiver guarantees
-   * to notify us (by calling shutdown ()) before going away.
-   *
-   * We have to use raw pointer instead of a refcounting mechanism
-   * here to avoid a circular refcounting dependency between
-   * receiver and handler.
-   */
+  /// We can keep a raw pointer to the receiver (even though it may
+  /// be a refcounted object) because receiver guarantees
+  /// to notify us (by calling shutdown ()) before going away.
+  ///
+  /// We have to use raw pointer instead of a refcounting mechanism
+  /// here to avoid a circular refcounting dependency between
+  /// receiver and handler.
   TAO_ECG_Dgram_Handler * receiver_;
 
   /// SOCKbuf size
@@ -261,11 +258,11 @@ private:
 
   /// Event Channel Observer.  Detects changes in EC consumer subscriptions.
   /// ORDER DEPENDENCY: this member should be declared before
-  /// <auto_observer_disconnect_>.
+  /// @c auto_observer_disconnect_.
   PortableServer::Servant_var<Observer> observer_;
 
   /// Manages connection of our observer to the Event Channel.
-  /// ORDER DEPENDENCY: this member should be declared AFTER <observer_>.
+  /// ORDER DEPENDENCY: this member should be declared AFTER @c observer_.
   TAO_EC_Auto_Command<Observer_Disconnect_Command> auto_observer_disconnect_;
 };
 

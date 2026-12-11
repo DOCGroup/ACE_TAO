@@ -6,6 +6,11 @@
 
 class JAWS_Protocol_Handler;
 
+/// Concurrency bridge abstraction using the Concrete Bridge pattern.
+///
+/// When CONCURRENCY_IMPL is JAWS_Concurrency_Impl, this class has the classic
+/// abstraction role. When it is a concrete implementor, the class acts more
+/// like an adapter, avoiding the Bridge pattern's polymorphism overhead.
 template <class CONCURRENCY_IMPL>
 class JAWS_Concurrency_Bridge
 // = TITLE

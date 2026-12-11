@@ -1,14 +1,10 @@
-
-//=============================================================================
 /**
  *  @file      server.cpp
  *
  *    A server program for the File IDL module
  *
- *  @author  Irfan Pyarali
+ *  @author Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "Database_i.h"
 #include "ace/Get_Opt.h"

@@ -50,17 +50,15 @@ private:
   // Keep track of the number of events received.
 
   CORBA::ORB_var orb_;
-  // The orb, just a pointer because the ORB does not outlive the
-  // run() method...
 
+  /// Handle to the name service.
   CosNaming::NamingContext_var naming_context_;
-  // Handle to the name service.
 
+  /// The Event Log Factory that generates the events to be consumed.
   DsEventLogAdmin::EventLogFactory_var event_log_factory_;
-  // The Event Log Factory that generates the events to be consumed.
 
+  /// The proxy to which this consumer is connected.
   CosEventChannelAdmin::ProxyPushSupplier_var supplier_;
-  // The proxy that we are connected to.
 };
 
 #endif /* EVENT_CONSUMER_H */

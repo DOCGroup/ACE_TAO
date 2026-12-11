@@ -56,7 +56,7 @@ get_event_channel(int argc, ACE_TCHAR** argv)
 
     if (CORBA::is_nil(channel.in()))
     {
-      /// Find the FTRTEC from the Naming Service
+      /// Find the FTRTEC from the Naming Service.
       CosNaming::Name name(1);
       name.length(1);
       name[0].id = CORBA::string_dup("FT_EventService");

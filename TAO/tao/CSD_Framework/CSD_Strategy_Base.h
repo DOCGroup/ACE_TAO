@@ -59,13 +59,13 @@ namespace TAO
       /// Result Type for dispatching method(s).
       enum DispatchResult
       {
-        // The request dispatching has been handled.
+        /// The request dispatching has been handled.
         DISPATCH_HANDLED,
 
-        // The request dispatching has been rejected.
+        /// The request dispatching has been rejected.
         DISPATCH_REJECTED,
 
-        // Defer to "default" dispatching strategy (use the caller's thread).
+        /// Defer to "default" dispatching strategy (use the caller's thread).
         DISPATCH_DEFERRED
       };
 

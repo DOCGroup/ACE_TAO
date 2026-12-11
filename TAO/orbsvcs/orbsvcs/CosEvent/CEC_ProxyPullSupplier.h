@@ -40,11 +40,11 @@ class TAO_CEC_ProxyPullConsumer;
  * remember that this class is used to communicate with a
  * PullConsumer, so, in effect, this is the ambassador for a
  * consumer inside the event channel.
- * = MEMORY MANAGEMENT
+ * @par Memory Management
  * It does not assume ownership of the TAO_CEC_Dispatching object.
  * It makes a copy of the ConsumerQOS and the consumer object
  * reference.
- * = LOCKING
+ * @par Locking
  * Locking is strategized, the event channel acts as a factory for
  * the locking strategies.
  */
@@ -54,11 +54,9 @@ public:
   using _ptr_type = CosEventChannelAdmin::ProxyPullSupplier_ptr;
   using _var_type = CosEventChannelAdmin::ProxyPullSupplier_var;
 
-  /// constructor...
   TAO_CEC_ProxyPullSupplier (TAO_CEC_EventChannel* event_channel,
                              const ACE_Time_Value &timeout);
 
-  /// destructor...
   ~TAO_CEC_ProxyPullSupplier () override;
 
   TAO_CEC_ProxyPullSupplier (TAO_CEC_ProxyPullSupplier const &) = delete;
@@ -97,7 +95,8 @@ public:
   /// Push an event into the queue.
   void push (const CORBA::Any &event);
 
-  // = The CosEventChannelAdmin::ProxyPullSupplier methods...
+  /// @name The CosEventChannelAdmin::ProxyPullSupplier methods
+  /// @{
   void connect_pull_consumer (CosEventComm::PullConsumer_ptr pull_consumer) override;
   CORBA::Any *pull () override;
   CORBA::Any *try_pull (CORBA::Boolean_out has_event) override;
@@ -107,11 +106,14 @@ public:
   CORBA::ULong _incr_refcnt ();
   CORBA::ULong _decr_refcnt ();
 
-  // = The Servant methods
+  /// @}
+  /// @name The Servant methods
+  /// @{
   PortableServer::POA_ptr _default_POA () override;
   void _add_ref () override;
   void _remove_ref () override;
 
+  /// @}
 protected:
   /// Set the consumer, used by some implementations to change the
   /// policies used when invoking operations on the consumer.

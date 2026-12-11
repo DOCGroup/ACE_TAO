@@ -57,16 +57,14 @@ using ATM_Addr = int;
 class ACE_Export ACE_ATM_Addr : public ACE_Addr
 {
 public:
-  // Constants used for ATM options
+  /// Constants used for ATM options.
   static const long LINE_RATE;
   static const int OPT_FLAGS_CPID;
   static const int OPT_FLAGS_PMP;
   static const int DEFAULT_SELECTOR;
 
-  /// Default constructor.
   ACE_ATM_Addr (u_char selector = DEFAULT_SELECTOR);
 
-  /// Copy constructor.
   ACE_ATM_Addr (const ACE_ATM_Addr &,
                 u_char selector = DEFAULT_SELECTOR);
 
@@ -79,7 +77,7 @@ public:
                 u_char selector = DEFAULT_SELECTOR);
 
   /**
-   * Initializes an ACE_ATM_Addr from the <sap> which can be
+   * Initializes an ACE_ATM_Addr from the @c sap which can be
    * "atm-address" (e.g.,
    * "47.0005.80.ffe100.0000.f20f.2200.0020480694f9.00") or "hostname"
    * (e.g., "frisbee.cs.wustl.edu").
@@ -87,7 +85,6 @@ public:
   ACE_ATM_Addr (const ACE_TCHAR sap[],
                 u_char selector = DEFAULT_SELECTOR);
 
-  /// Default dtor.
   ~ACE_ATM_Addr () = default;
 
   /// Default initialization for non-address values (e.g.,
@@ -107,7 +104,7 @@ public:
            u_char selector = DEFAULT_SELECTOR);
 
   /**
-   * Initializes an ACE_ATM_Addr from the <sap> which can be
+   * Initializes an ACE_ATM_Addr from the @c sap which can be
    * "atm-address" (e.g.,
    * "47.0005.80.ffe100.0000.f20f.2200.0020480694f9.00") or "hostname"
    * (e.g., "frisbee.cs.wustl.edu").
@@ -116,7 +113,7 @@ public:
            u_char selector = DEFAULT_SELECTOR);
 
   /**
-   * Initializes an ACE_ATM_Addr from the <sap> which can be
+   * Initializes an ACE_ATM_Addr from the @c sap which can be
    * "atm-address" (e.g.,
    * "47.0005.80.ffe100.0000.f20f.2200.0020480694f9.00") or "hostname"
    * (e.g., "frisbee.cs.wustl.edu").
@@ -126,8 +123,8 @@ public:
   /**
    * Return the character representation of the ATM address (e.g.,
    * "47.0005.80.ffe100.0000.f20f.2200.0020480694f9.00") storing it in
-   * the @a addr (which is assumed to be <addrlen> bytes long). This
-   * version is reentrant.  Returns -1 if the <addrlen> of the @a addr
+   * the @a addr (which is assumed to be @c addrlen bytes long). This
+   * version is reentrant.  Returns -1 if the @c addrlen of the @a addr
    * is too small, else 0.
    */
   virtual int addr_to_string (ACE_TCHAR addr[],
@@ -136,7 +133,7 @@ public:
   /**
    * Return the character representation of the ATM address (e.g.,
    * "47.0005.80.ffe100.0000.f20f.2200.0020480694f9.00"). Returns -1
-   * if the <size> of the <buffer> is too small, else 0.(This version
+   * if the @c size of the @c buffer is too small, else 0.(This version
    * is non-reentrant since it returns a pointer to a static data
    * area.)
    */

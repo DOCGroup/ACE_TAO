@@ -317,19 +317,16 @@ MMDevice_Map_Hash_Key::MMDevice_Map_Hash_Key ()
   this->mmdevice_ = AVStreams::MMDevice::_nil ();
 }
 
-// constructor.
 MMDevice_Map_Hash_Key::MMDevice_Map_Hash_Key (AVStreams::MMDevice_ptr mmdevice)
 {
   this->mmdevice_ = AVStreams::MMDevice::_duplicate (mmdevice);
 }
 
-// copy constructor.
 MMDevice_Map_Hash_Key::MMDevice_Map_Hash_Key (const MMDevice_Map_Hash_Key& hash_key)
 {
   this->mmdevice_ = AVStreams::MMDevice::_duplicate (hash_key.mmdevice_);
 }
 
-// destructor.
 MMDevice_Map_Hash_Key::~MMDevice_Map_Hash_Key ()
 {
   CORBA::release (this->mmdevice_);
@@ -1545,11 +1542,7 @@ TAO_Base_StreamEndPoint::set_control_flow_handler (const char *flowname,
                 "Error in storing control flow handler\n"));
 }
 
-// ----------------------------------------------------------------------
 // TAO_StreamEndPoint
-// ----------------------------------------------------------------------
-
-// constructor.
 
 TAO_StreamEndPoint::TAO_StreamEndPoint ()
   :flow_count_ (0),
@@ -1617,7 +1610,7 @@ TAO_StreamEndPoint::connect (AVStreams::StreamEndPoint_ptr responder,
                 if (ACE_OS::strcmp (peer_protocols [i],
                                     this->protocols_[j]) == 0)
                   {
-                    // we'll agree upon the first protocol that matches.
+                      // we'll agree upon the first protocol that matches.
                     this->protocol_ = CORBA::string_dup (peer_protocols [i]);
                     break;
                   }
@@ -4268,12 +4261,8 @@ TAO_FlowEndPoint::set_protocol_object (const char * /*flowname*/,
   return 0;
 }
 
-
-// ------------------------------------------------------------
 // TAO_FlowProducer class
-// ------------------------------------------------------------
 
-//default constructor
 TAO_FlowProducer::TAO_FlowProducer ()
   : source_id_ (0)
 {

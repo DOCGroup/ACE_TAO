@@ -56,7 +56,7 @@ int runDynamic(CORBA::ORB_ptr orb)
 {
   try
     {
-        // Create typecode for EventKind.
+      // Create typecode for EventKind.
 
         CORBA::EnumMemberSeq eseq;
 
@@ -122,7 +122,7 @@ int runDynamic(CORBA::ORB_ptr orb)
         DynamicAny::DynEnum_var denum =
           DynamicAny::DynEnum::_narrow(disc.in ());
 
-        // This fails. The type of discriminator is ulong
+      // This fails. The type of discriminator is ulong
         if (CORBA::is_nil (denum.in ()))
           {
             ACE_ERROR_RETURN ((LM_ERROR,

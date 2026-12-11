@@ -67,14 +67,10 @@ public:
    */
   virtual void rewind () = 0;
 
-  /*
-   * Get the character encoding for a byte stream or URI.
-   */
+  /// Get the character encoding for a byte stream or URI.
   virtual const ACEXML_Char *getEncoding ()  = 0;
 
-  /*
-   * Get the systemId for the underlying CharStream
-   */
+  /// Get the systemId for the underlying CharStream
   virtual const ACEXML_Char* getSystemId () = 0;
 };
 

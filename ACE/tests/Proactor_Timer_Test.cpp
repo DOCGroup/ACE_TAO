@@ -1,18 +1,14 @@
-
-//=============================================================================
 /**
  *  @file    Proactor_Timer_Test.cpp
  *
  *    This is a simple test that illustrates the timer mechanism of
- *    the <ACE_Proactor>.  Scheduling timers, handling expired timers and
+ *    the @c ACE_Proactor.  Scheduling timers, handling expired timers and
  *    cancelling scheduled timers are all exercised in this test.
  *
  *  @author Prashant Jain <pjain@cs.wustl.edu>
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author and Miljenko Norsic <Miljenko.Norsic@etk.ericsson.se>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/Trace.h"
@@ -35,7 +31,6 @@ static int    odd = 0;
 class Time_Handler : public ACE_Handler
 {
 public:
-  /// Default constructor
   Time_Handler ();
 
   /// Handle the timeout.
@@ -302,11 +297,6 @@ run_main (int argc, ACE_TCHAR *[])
       // precision for a 1 second timer is beyond me ...  I think it
       // is a cut&paste error.
       //
-      // The use of std::unique_ptr<> is optional, ACE uses dangerous memory
-      // management idioms everywhere, I thought I could demonstrate how
-      // to do it right in at least one test.  Notice the lack of
-      // ACE_NEW_RETURN, that monstrosity has no business in proper C++
-      // code ...
       using Timer_Queue = ACE_Timer_Heap_T<ACE_Handler *, ACE_Proactor_Handle_Timeout_Upcall, ACE_MT_SYNCH::RECURSIVE_MUTEX, ACE_FPointer_Time_Policy>;
 
       std::unique_ptr<Timer_Queue> tq(new Timer_Queue);
@@ -317,8 +307,7 @@ run_main (int argc, ACE_TCHAR *[])
       // Proactor does *not* copy the timers, it just deletes the
       // existing timer queue ....
       r->timer_queue(tq.get());
-      // ... the Proactor has assumed ownership, release the
-      // auto_ptr<> ...
+      // The proactor takes ownership of the timer queue.
       tq.release();
     }
 

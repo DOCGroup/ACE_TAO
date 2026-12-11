@@ -1,14 +1,12 @@
 // -*- C++ -*-
 
-//=============================================================================
 /**
- *  \file    Event_Persistence_Factory.h
+ *  @file    Standard_Event_Persistence.h
  *
  *  The standard implementation of Event_Persistence_Factory.
  *
- *  \author Jonathan Pollack <pollack_j@ociweb.com>
+ *  @author Jonathan Pollack <pollack_j@ociweb.com>
  */
-//=============================================================================
 
 #ifndef STANDARD_EVENT_PERSISTENCE_H
 #define STANDARD_EVENT_PERSISTENCE_H
@@ -70,7 +68,7 @@ namespace TAO_Notify
       ACE_UINT64& next_serial_number,
       ACE_UINT32& next_block_number);
 
-    // return block pointer info for the
+    /// Allocate the next record and return its serial and block numbers.
     void get_preallocated_pointer(
       ACE_UINT64& next_serial_number,
       ACE_UINT32& next_block_number);

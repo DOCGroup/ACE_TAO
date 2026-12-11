@@ -1686,17 +1686,16 @@ ACE_POSIX_Asynch_Transmit_File_Result::complete (size_t bytes_transferred,
 
 ACE_POSIX_Asynch_Transmit_File_Result::~ACE_POSIX_Asynch_Transmit_File_Result () = default;
 
-
 // *********************************************************************
 
 /**
  * @class ACE_POSIX_Asynch_Transmit_Handler
  *
- * @brief Auxillary handler for doing <Asynch_Transmit_File> in
- * Unix. <ACE_POSIX_Asynch_Transmit_File> internally uses this.
+ * @brief Auxillary handler for doing @c Asynch_Transmit_File in
+ * Unix. @c ACE_POSIX_Asynch_Transmit_File internally uses this.
  *
  * This is a helper class for implementing
- * <ACE_POSIX_Asynch_Transmit_File> in Unix systems.
+ * @c ACE_POSIX_Asynch_Transmit_File in Unix systems.
  */
 class ACE_Export ACE_POSIX_Asynch_Transmit_Handler : public ACE_Handler
 {
@@ -1707,16 +1706,16 @@ public:
   ACE_POSIX_Asynch_Transmit_Handler (ACE_POSIX_Proactor *posix_proactor,
                                      ACE_POSIX_Asynch_Transmit_File_Result *result);
 
-  /// Destructor.
   ~ACE_POSIX_Asynch_Transmit_Handler () override;
 
   /// Do the transmission. All the info to do the transmission is in
-  /// the <result> member.
+  /// the @c result member.
   int transmit ();
 
 protected:
   /// The asynch result pointer made from the initial transmit file
-  /// request.
+  /// request. Keep this raw pointer because its protected destructor
+  /// restricts deletion to this friend handler.
   ACE_POSIX_Asynch_Transmit_File_Result *result_;
 
   /// Message bloack used to do the transmission.
@@ -1765,7 +1764,6 @@ protected:
 
 // ************************************************************
 
-// Constructor.
 ACE_POSIX_Asynch_Transmit_Handler::ACE_POSIX_Asynch_Transmit_Handler
       (ACE_POSIX_Proactor *posix_proactor,
        ACE_POSIX_Asynch_Transmit_File_Result *result)

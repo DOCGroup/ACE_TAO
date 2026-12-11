@@ -78,23 +78,17 @@ enum addr_type {
 enum nb_service {
   nb_workstation = 0x0, nb_server = 0x20
 };
-
-//---[ forward declarations ]-----------------------------------------
 class GenAddress;
 class UdpAddress;
 class IpxSockAddress;
 class NetbiosAddress;
-class SIPAddress; // aka ipv6
+/// aka ipv6
+class SIPAddress;
 
 // TODO:
 // class AtmE164Address;
-
-
-//--------------------------------------------------------------------
-//----[ Address class ]-----------------------------------------------
-//--------------------------------------------------------------------
 /**
- * @class
+ * @class Address
  *
  * @brief Defines the member functions for the abstract base class
  * Address. An Address is a unique network endpoint.
@@ -141,7 +135,7 @@ public:
    /// overloaded <=, is an address less than or equal to a string?
    friend ASNMP_Export bool operator<=( const Address &lhs,const char *rhs);
 
-   /// overloaded const char * cast
+   /// overloaded char const * cast
    virtual operator const char *() const = 0;
 
   /// verify the is the address object constructed ok
@@ -189,11 +183,6 @@ protected:
   /// a reused trimm white space method
   void trim_white_space( char * ptr);
 };
-
-
-//-----------------------------------------------------------------------
-//---------[ IPv4 Address Class ]----------------------------------------
-//-----------------------------------------------------------------------
 /**
  * @class IpAddress
  *
@@ -295,10 +284,6 @@ protected:
   static int resolve_to_hostname(const in_addr& quad_addr, char *hostname);
 };
 
-//------------------------------------------------------------------------
-//--------------[ DNS Iterator Class ]------------------------------------
-//------------------------------------------------------------------------
-
 /**
  * @class Address_Iter
  *
@@ -328,12 +313,8 @@ private:
   ACE_HOSTENT_DATA buffer_;
   int query_dns(const char *hostname);
 };
-
-//------------------------------------------------------------------------
-//---------[ UDP/IPv4 Address Class ]-------------------------------------
-//------------------------------------------------------------------------
 /**
- * @class
+ * @class UdpAddress
  *
  * @brief Defines the member functions for the concrete class UdpAddress
  * A Udp Address consists of an IP Version 4 Address (IpAddress)
@@ -398,13 +379,8 @@ protected:
   /// specific to IP addresses
   virtual void format_output();
 };
-
-
-//-------------------------------------------------------------------------
-//---------[ 802.3 MAC Address Class ]-------------------------------------
-//-------------------------------------------------------------------------
 /**
- * @class
+ * @class MacAddress
  *
  * @brief Defines the member functions for the concrete class MacAddress.
  * A Media Access Control Address consists of 48 bits as defined
@@ -462,12 +438,8 @@ protected:
   /// redefined format output for MACs
   virtual void format_output();
 };
-
-//------------------------------------------------------------------------
-//---------[ Netbios Address Class ]--------------------------------------
-//------------------------------------------------------------------------
 /**
- * @class
+ * @class NetbiosAddress
  *
  * @brief Defines the member functions for the concrete class NetbiosAddress.
  * The IBM/Microsoft address for NETBIOS, NETBEUI protocol transport.
@@ -523,12 +495,8 @@ protected:
   virtual int parse_address( const char  *inaddr);
   virtual addr_type get_type() const;
 };
-
-//------------------------------------------------------------------------
-//---------[ DecNet Address Class ]---------------------------------------
-//------------------------------------------------------------------------
 /**
- * @class
+ * @class DecNetAddress
  *
  * @brief Defines the member functions for the concrete class DecNetAddress.
  * DecNet Phase ? address consists of two octets (CISCO-TC.my)
@@ -572,12 +540,8 @@ protected:
   virtual void format_output();
   char output_buffer[MAX_DISPLAY_SZ];
 };
-
-//------------------------------------------------------------------------
-//---------[ AppleTalk Address Class ]------------------------------------
-//------------------------------------------------------------------------
 /**
- * @class
+ * @class AppleTalkAddress
  *
  * @brief Defines the member functions for the concrete class DecNetAddress.
  * DecNet Phase ? address consists of two octets (CISCO-TC.my)
@@ -633,10 +597,6 @@ private:
   virtual void format_output();
   char output_buffer[MAX_DISPLAY_SZ];
 };
-
-//------------------------------------------------------------------------
-//---------[ IPX Address Class ]------------------------------------------
-//------------------------------------------------------------------------
 /**
  * @class IpxAddress
  *
@@ -699,11 +659,6 @@ protected:
   /// uses same separator as when constructed
   virtual void format_output();
 };
-
-
-//------------------------------------------------------------------------
-//---------[ IpxSock Address Class ]--------------------------------------
-//------------------------------------------------------------------------
 /**
  * @class IpxSockAddress
  *
@@ -767,10 +722,6 @@ protected:
   /// specific to IP addresses
   virtual void format_output();
 };
-
-//-------------------------------------------------------------------------
-//--------[ Generic Address ]----------------------------------------------
-//-------------------------------------------------------------------------
 /**
  * @class GenAddress
  *

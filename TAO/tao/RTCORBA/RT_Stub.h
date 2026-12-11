@@ -30,7 +30,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Forward references.
 class TAO_PriorityModelPolicy;
 class TAO_PriorityBandedConnectionPolicy;
 class TAO_ClientProtocolPolicy;
@@ -93,20 +92,19 @@ private:
   /// in object's IOR.
   CORBA::Policy_ptr exposed_client_protocol ();
 
-  // = Methods for obtaining effective policies.
-  //
-  //   Effective policy is the one that would be used if a request
-  //   were made.  The policy is determined by obtaining the effective
-  //   override for a given policy type, and then reconciling it with
-  //   the policy value exported in the Object's IOR.
+  /**
+   * Methods for obtaining effective policies.
+   *
+   * The effective policy is the one that would be used for a request. It is
+   * determined by obtaining the effective override for a policy type and
+   * reconciling it with the policy value exported in the object's IOR.
+   */
 
   CORBA::Policy_ptr effective_priority_banded_connection ();
   CORBA::Policy_ptr effective_client_protocol ();
 
-  // The following attribute are used to cache
-  // the different kind of policies and avoid to
-  // parse the MProfile's policy list each time we
-  // are asked about a given policy.
+  /// These attributes cache policies and avoid reparsing the MProfile policy
+  /// list for each policy query.
 
   CORBA::Policy_var priority_model_policy_;
 

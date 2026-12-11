@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
  *  @file    tss2.cpp
  *
  *   This program tests various features of ACE_Thread and the
- *   thread-specific storage variant of <ACE_Singleton>.
+ *   thread-specific storage variant of @c ACE_Singleton.
  *
  *  @author Prashant Jain and Doug Schmidt
  */
-//=============================================================================
-
 
 #include "ace/OS_main.h"
 #include "ace/Thread.h"

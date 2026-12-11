@@ -64,8 +64,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   for (;;)
   {
-    // Create a new ACE_ATM_Stream endpoint (note automatic restart
-    // if errno == EINTR).
+      // Create a new ACE_ATM_Stream endpoint (note automatic restart
+      // if errno == EINTR).
     ACE_OS::printf( "ATM_Server: expecting clients\n" );
 
     if (peer_acceptor.accept (new_stream,
@@ -82,8 +82,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     ACE_UINT16 vpi, vci;
     vpi = vci = 0;
-    // This has problem on PMP connections on NT
-    //new_stream.get_vpi_vci(vpi, vci);
+      // This has problem on PMP connections on NT
+      //new_stream.get_vpi_vci(vpi, vci);
     ACE_DEBUG ((LM_DEBUG,
                 "connected to VPI %d VCI %d\n",
                 vpi, vci));
@@ -97,7 +97,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 "client %s connected to host\n",
                 new_stream.get_peer_name ()));
 
-    // Read data from client (terminate on error).
+      // Read data from client (terminate on error).
 
     int recvd = 0;
 
@@ -109,14 +109,14 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       for (int r_bytes;
            (r_bytes = new_stream.recv (buf, sizeof buf, 0)) > 0; )
         {
-//        ACE_OS::printf( "ATM_Server: received %dB\n", r_bytes );
+//            ACE_OS::printf( "ATM_Server: received %dB\n", r_bytes );
 
-//        if (ACE_OS::write (ACE_STDOUT,
-//                           buf,
-//                           r_bytes) != r_bytes)
-//          ACE_ERROR ((LM_ERROR,
-//                      "%p\n",
-//                      "ACE::send_n"));
+//            if (ACE_OS::write (ACE_STDOUT,
+//                               buf,
+//                               r_bytes) != r_bytes)
+//              ACE_ERROR ((LM_ERROR,
+//                          "%p\n",
+//                          "ACE::send_n"));
           total += r_bytes;
 
           if ( total > 10000000 )
@@ -136,7 +136,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                  actual_rate < 0 ? 0 : actual_rate ));
     }
 
-    // Close new endpoint (listening endpoint stays open).
+      // Close new endpoint (listening endpoint stays open).
     if (new_stream.close () == -1)
       ACE_ERROR ((LM_ERROR,
                   "%p\n",

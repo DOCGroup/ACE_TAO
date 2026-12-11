@@ -25,7 +25,7 @@ TAO::SL3::CredentialsCurator::~CredentialsCurator ()
        i != fend;
        ++i)
     {
-      // Deallocate the Acquistion Method.
+      // Deallocate the Acquisition method.
       CORBA::string_free (const_cast<char *> ((*i).ext_id_));
 
       delete (*i).int_id_;
@@ -253,7 +253,7 @@ TAO::SL3::CredentialsCurator::_tao_add_own_credentials (
       throw CORBA::NO_RESOURCES ();
     }
 
- // CredentialsCurator nows owns the id.
+  // CredentialsCurator now owns the ID.
   (void) credentials_id._retn ();
 }
 

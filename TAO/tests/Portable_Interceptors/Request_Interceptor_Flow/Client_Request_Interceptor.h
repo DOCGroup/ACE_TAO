@@ -54,7 +54,7 @@ public:
    * virtual in the abstract base class.  They are the canonical
    * methods required for all client request interceptors.
    */
-  //@{
+  /// @{
   virtual void send_request (
       PortableInterceptor::ClientRequestInfo_ptr ri);
 
@@ -69,11 +69,11 @@ public:
 
   virtual void receive_other (
       PortableInterceptor::ClientRequestInfo_ptr ri);
-  //@}
+  /// @}
 
 private:
-  // Returns 1 if the client-side test is currently being run, and 0
-  // otherwise.
+  /// Returns 1 if the client-side test is currently being run, and 0
+  /// otherwise.
   CORBA::Boolean client_side_test (
     PortableInterceptor::ClientRequestInfo_ptr info);
 };

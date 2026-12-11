@@ -43,15 +43,14 @@ public:
   // The skeleton methods.
 
 private:
-  // = Data Members
+  /// Handle to the name service.
   CosNaming::NamingContext_var naming_context_;
-  // Handle to the name service.
 
+  /// The Event Log Factory that generates the events to be consumed.
   RTEventLogAdmin::EventLogFactory_var event_log_factory_;
-  // The Event Log Factory that generates the events to be consumed.
 
+  /// The proxy to which this supplier is connected.
   RtecEventChannelAdmin::ProxyPushConsumer_var consumer_;
-  // The proxy that we are connected to.
 };
 
 #endif /* RTEVENT_SUPPLIER_H */

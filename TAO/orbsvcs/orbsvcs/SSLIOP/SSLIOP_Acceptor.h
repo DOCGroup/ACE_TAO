@@ -45,12 +45,10 @@ namespace TAO
       : public IIOP_SSL_Acceptor
     {
     public:
-      /// Constructor.
       Acceptor (::Security::QOP qop,
                 const ACE_Time_Value & timeout,
                 bool check_host);
 
-      /// Destructor.
       ~Acceptor () override;
 
       using BASE_ACCEPTOR = TAO_Strategy_Acceptor<Connection_Handler, ACE_SSL_SOCK_Acceptor>;
@@ -63,7 +61,7 @@ namespace TAO
        *
        * Check the documentation in tao/Pluggable.h for details.
        */
-      //@{
+      /// @{
       int open (TAO_ORB_Core *orb_core,
                 ACE_Reactor *reactor,
                 int version_major,

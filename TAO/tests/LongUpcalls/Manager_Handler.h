@@ -19,9 +19,8 @@ public:
 
 private:
   Test::Manager_var manager_;
-  // The manager to reissue the request from the context of the
-  // upcall
 
+  /// Controller used to report worker progress.
   Test::Controller_var controller_;
   // The controller
 };

@@ -49,13 +49,12 @@ class TAO_RTEventLog_Serv_Export TAO_RTEventLogFactory_i :
   public TAO_LogMgr_i
 {
 public:
-  //= Initialization and termination code.
-
-  /// Constructor.
+  /// @name Initialization and termination
+  /// @{
   TAO_RTEventLogFactory_i ();
 
-  /// Destructor.
   ~TAO_RTEventLogFactory_i () override;
+  /// @}
 
   /// Initialise the EventChannel and obtain a
   /// pointer to it.

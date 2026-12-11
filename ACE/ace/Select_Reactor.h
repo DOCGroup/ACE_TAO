@@ -31,7 +31,7 @@ using ACE_Select_Reactor = ACE_Select_Reactor_T<ACE_Select_Reactor_Token>;
 #if defined (ACE_MT_SAFE) && (ACE_MT_SAFE == 0)
 // FUZZ: disable check_for_ACE_Guard
 /**
- * @class ACE_Guard< ACE_Reactor_Token_T<ACE_Noop_Token> >
+ * @class ACE_Guard<ACE_Reactor_Token_T<ACE_Noop_Token>>
  *
  * @brief Template specialization of ACE_Guard for the
  * ACE_Null_Mutex.

@@ -62,7 +62,8 @@ CD_DECLARE_ENTITY(SequencePushSupplier)
 class ConnectDisconnect : public Notify_Test_Client
 {
 public:
-  // Initialization and termination code.
+  /// @name Initialization and termination
+  /// @{
   ConnectDisconnect ();
   virtual ~ConnectDisconnect ();
 
@@ -124,6 +125,7 @@ protected:
 
   /// The number of suppliers to create.
   int suppliers_;
+  /// @}
 };
 
 /***************************************************************************/

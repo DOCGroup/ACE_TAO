@@ -119,16 +119,12 @@ CORBA::Boolean Messenger_i::send_message (
   std::cout << "Subject:      " << subject << std::endl;
   std::cout << "Message:      " << message << std::endl;
 
-
-  // Event Definition
   CosNotification::StructuredEvent event;
 
   event.header.fixed_header.event_type.domain_name =
     CORBA::string_dup("OCI_TAO");
-  // string
   event.header.fixed_header.event_type.type_name =
     CORBA::string_dup("examples");
-  // string
   event.header.fixed_header.event_name =
     CORBA::string_dup("myevent");
 

@@ -23,23 +23,23 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
+/**
+ * A servant for RtecScheduler::Scheduler that can be initialized
+ * and run solely with precomputed scheduling information, but is also
+ * designed to perform efficient recomputation of scheduling info
+ * in the face of run-time changes to RT_Infos in the schedule.
+ *
+ * This class implements the TAO scheduling service.  It has
+ * the ability to accept and use precomputed scheduling information
+ * with deterministic performance once the schedule is fully configured.
+ * It also provides efficient and flexible lookup and computation
+ * during schedule configuration, so that it can be used during
+ * both schedule configuration and run-time phases of operation.
+ */
+
 template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK>
 class TAO_Reconfig_Scheduler :
   public POA_RtecScheduler::Scheduler
-  // = TITLE
-  //   A servant for RtecScheduler::Scheduler that can be initialized
-  //   and run solely with precomputed scheduling information, but is also
-  //   designed to perform efficient recomputation of scheduling info
-  //   in the face of run-time changes to RT_Infos in the schedule.
-  //
-  // = DESCRIPTION
-  //   This class implements the TAO scheduling service.  It has
-  //   the ability to accept and use precomputed scheduling information
-  //   with deterministic performance once the schedule is fully configured.
-  //   It also provides efficient and flexible lookup and computation
-  //   during schedule configuration, so that it can be used during
-  //   both schedule configuration and run-time phases of operation.
-  //
 {
 public:
   /// Type of map used for O(1) lookup of RT_Infos by their handles.
@@ -257,7 +257,7 @@ public:
   /// Provides the set of Config_Infos associated with the current schedule.
   void get_config_infos (RtecScheduler::Config_Info_Set_out configs) override;
 
-  // = Accessors that allow controlled relaxations of encapsulation.
+  /// Accessors that allow controlled relaxations of encapsulation.
 
   /// Accesses scheduling strategy for the reconfig scheduler.
   RECONFIG_SCHED_STRATEGY & sched_strategy ();
@@ -319,32 +319,30 @@ protected:
   //           these flags.  Do these still correctly reflect the phases
   //           of the computation?
 
+  /// Flags indicating stability conditions of schedule.
   enum Stability_Flags
   {
-    // This should always be zero.
+    /// This should always be zero.
     SCHED_ALL_STABLE = 0x00UL,
 
     // Individual stability flags, each of
     // which should have a distinct bit value.
 
-    // Utilization may need to be recomputed.
+    /// Utilization may need to be recomputed.
     SCHED_UTILIZATION_NOT_STABLE = 0x01UL,
 
-    // Priorities may need to be recomputed.
+    /// Priorities may need to be recomputed.
     SCHED_PRIORITY_NOT_STABLE = 0x02UL,
 
-    // Characteristics may need to be repropagated.
+    /// Characteristics may need to be repropagated.
     SCHED_PROPAGATION_NOT_STABLE = 0x04UL,
 
-    // This should be the disjunction of
-    // all the individual stability flags.
+    /// This should be the disjunction of all individual stability flags.
     SCHED_NONE_STABLE =
       SCHED_UTILIZATION_NOT_STABLE |
       SCHED_PRIORITY_NOT_STABLE |
       SCHED_PROPAGATION_NOT_STABLE
   };
-  // Flags indicating stability conditions of schedule.
-
   /**
    * Internal method to create an RT_Info.  If it does not exist, a
    * new RT_Info is created and inserted into the schedule, and the
@@ -479,9 +477,8 @@ protected:
 /* WSOA merge - commented out
   virtual void compute_utilization_i ();
 
-
   /// Helper method to give an RT_Info some reasonable default values
-  /// = Protected class members.
+  /// Protected class members.
   static void init_rt_info (RtecScheduler::RT_Info &rt_info);
 */
 
@@ -591,14 +588,12 @@ protected:
   ACE_LOCK mutex_;
 };
 
-
+/// Ensures that the scheduling pointer arrays have room, expanding them
+/// eagerly to minimize allocation overhead at the cost of some unused space.
 template <class ARRAY_ELEMENT_TYPE> void
 maintain_scheduling_array (ARRAY_ELEMENT_TYPE ** & current_ptr_array,
                            long & current_ptr_array_size,
                            RtecScheduler::handle_t handle);
-// Helper function: makes sure there is room in the scheduling pointer
-// arrays.  This function expands the array eagerly, to minimize time
-// overhead for memory allocation (at a cost of some unused space).
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

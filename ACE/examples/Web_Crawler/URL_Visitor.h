@@ -38,7 +38,6 @@ class URL_Validation_Visitor;
 class URL_Processing_Strategy
 {
 public:
-  /// Constructor.
   URL_Processing_Strategy (URL &,
                            URL_Iterator &);
 
@@ -47,9 +46,8 @@ public:
   /// Perform the strategy.
   virtual int execute () = 0;
 
+  /// Close down the resources.
   virtual int destroy ();
-
-  // Close down the resources.
 
 protected:
   /// A reference to the URL "context" that we're processing.
@@ -134,7 +132,9 @@ public:
   /// Destructor.
   virtual ~URL_Visitation_Strategy_Factory ();
 
-  // = Factory Methods.
+  /// @name Factory methods
+  /// @{
+
   /// Factory Method that makes the header iterator.
   virtual URL_Iterator *make_header_iterator () = 0;
 
@@ -149,6 +149,8 @@ public:
 
   /// Close down the resources.
   virtual int destroy () = 0;
+
+  /// @}
 
 protected:
   /// Stash the URL so we don't have to pass it around.
@@ -228,7 +230,7 @@ class URL_Visitor
 public:
   virtual ~URL_Visitor ();
 
-  /// Visit an <HTTP_URL>.
+  /// Visit an @c HTTP_URL.
   virtual int visit (HTTP_URL &http_url) = 0;
 
   // @@
@@ -238,7 +240,7 @@ public:
   virtual int destroy () = 0;
 
 protected:
-  /// Make the appropriate <URL_Visitation_Strategy_Factory>.
+  /// Make the appropriate @c URL_Visitation_Strategy_Factory.
   virtual URL_Visitation_Strategy_Factory *make_visitation_strategy_factory (URL &) = 0;
 };
 
@@ -277,8 +279,8 @@ using CACHED_CONNECT_STRATEGY =
  *
  * @brief Subclass that defines the URL validation visitor.
  *
- * This class checks to make sure that the <HTTP_URL> is valid.
- * If the <HTTP_URL> is an <HTML> file, it can also be used to
+ * This class checks to make sure that the @c HTTP_URL is valid.
+ * If the @c HTTP_URL is an @c HTML file, it can also be used to
  * recursively check that all embedded links in this file are
  * valid.
  */
@@ -288,9 +290,9 @@ public:
   using URL_CACHE = ACE_Hash_Map_Manager<ACE_URL_Addr, URL_Status, ACE_Null_Mutex>;
 
   /**
-   * Visit an <HTTP_URL> to make sure that it's valid.  If the content
-   * type of the <HTTP_URL> is "text/html" and the <recursion> option
-   * is enabled then <visit> recursively checks each link embedded in
+   * Visit an @c HTTP_URL to make sure that it's valid.  If the content
+   * type of the @c HTTP_URL is "text/html" and the @a recursion option
+   * is enabled then @c visit recursively checks each link embedded in
    * the HTML page.
    */
   virtual int visit (HTTP_URL &http_url);
@@ -314,7 +316,7 @@ protected:
   /// Cache the status of URLs we've already validated.
   URL_CACHE url_cache_;
 
-  /// Check to see if the reply status of this <url_addr> is in the
+  /// Check to see if the reply status of this @a url_addr is in the
   /// cache.  Returns 1 if so, 0 if not.
   int in_cache (const ACE_URL_Addr &url_addr);
 
@@ -336,15 +338,15 @@ protected:
  *
  * @brief Subclass for the URL validtion visitor.
  *
- * This class checks to make sure that the <HTTP_URL> is valid.
+ * This class checks to make sure that the @c HTTP_URL is valid.
  */
 class URL_Download_Visitor : public URL_Visitor
 {
 public:
   /**
-   * Visit an <HTTP_URL> to make sure that it's valid.  If the content
-   * type of the <HTTP_URL> is "text/html" and the <recursion> option
-   * is enabled then <visit> recursively checks each link embedded in
+   * Visit an @c HTTP_URL to make sure that it's valid.  If the content
+   * type of the @c HTTP_URL is "text/html" and the @a recursion option
+   * is enabled then @c visit recursively checks each link embedded in
    * the HTML page.
    */
   virtual int visit (HTTP_URL &http_url);
@@ -363,7 +365,7 @@ protected:
 /**
  * @class Auto_Destroyer
  *
- * @brief Simple class that ensures the <destroy> method is called on our
+ * @brief Simple class that ensures the @c destroy method is called on our
  * <URL_*> objects when they go out of scope.
  *
  * This class is similar to an auto_ptr<> and should be used to

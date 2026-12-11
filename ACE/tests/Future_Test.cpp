@@ -59,7 +59,6 @@ class Prime_Scheduler : public ACE_Task_Base
   friend class Method_Request_name;
   friend class Method_Request_end;
 public:
-  /// Constructor.
   Prime_Scheduler (const ACE_TCHAR *,
                    Prime_Scheduler * = nullptr);
 
@@ -71,34 +70,39 @@ public:
   /// Terminator.
   virtual int shutdown ();
 
-  /// Destructor.
   ~Prime_Scheduler () override;
 
-  // = These methods are part of the Active Object Proxy interface.
+  /// @name Active Object proxy methods
+  /// @{
   ACE_Future<u_long> work (u_long param, int count = 1);
   ACE_Future<const ACE_TCHAR*> name ();
   void end ();
+  /// @}
 
 protected:
   /// Runs the Prime_Scheduler's event loop, which dequeues
-  /// <Method_Requests> and dispatches them.
+  /// method requests and dispatches them.
   int svc () override;
 
-  // = These are the Servant methods that do the actual work.
+  /// @name Servant methods
+  /// @{
   u_long work_i (u_long, int);
   const ACE_TCHAR *name_i ();
+  /// @}
 
 private:
-  // = These are the <Prime_Scheduler> implementation details.
+  /// @name Prime_Scheduler implementation details
+  /// @{
   ACE_TCHAR *name_;
   ACE_Activation_Queue activation_queue_;
   Prime_Scheduler *scheduler_;
+  /// @}
 };
 
 /**
  * @class Method_Request_work
  *
- * @brief Reification of the <work> method.
+ * @brief Reification of the @c work() method.
  */
 class Method_Request_work : public ACE_Method_Request
 {
@@ -158,7 +162,7 @@ Method_Request_work::call ()
 /**
  * @class Method_Request_name
  *
- * @brief Reification of the <name> method.
+ * @brief Reification of the @c name() method.
  */
 class Method_Request_name : public ACE_Method_Request
 {
@@ -201,7 +205,7 @@ Method_Request_name::call ()
 /**
  * @class Method_Request_end
  *
- * @brief Reification of the <end> method.
+ * @brief Reification of the @c end() method.
  */
 class Method_Request_end : public ACE_Method_Request
 {
@@ -231,7 +235,6 @@ Method_Request_end::call ()
   return -1;
 }
 
-// Constructor
 Prime_Scheduler::Prime_Scheduler (const ACE_TCHAR *newname,
                                   Prime_Scheduler *new_scheduler)
   : scheduler_ (new_scheduler)
@@ -244,8 +247,6 @@ Prime_Scheduler::Prime_Scheduler (const ACE_TCHAR *newname,
               ACE_TEXT ("(%t) Prime_Scheduler %s created\n"),
               this->name_));
 }
-
-// Destructor
 
 Prime_Scheduler::~Prime_Scheduler ()
 {

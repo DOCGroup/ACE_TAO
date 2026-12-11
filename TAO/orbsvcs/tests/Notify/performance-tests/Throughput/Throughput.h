@@ -129,7 +129,8 @@ protected:
 class Notify_Throughput : public Notify_Test_Client
 {
 public:
-  // Initialization and termination code
+  /// @name Initialization and termination
+  /// @{
   Notify_Throughput ();
   virtual ~Notify_Throughput ();
 
@@ -208,6 +209,7 @@ protected:
 
   /// exit wait condition
   TAO_SYNCH_CONDITION condition_;
+  /// @}
 private:
   friend class Throughput_StructuredPushSupplier;
   friend class Throughput_StructuredPushConsumer;

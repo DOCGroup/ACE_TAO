@@ -46,12 +46,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
 class Client : public ACE_Task_Base
 {
-  // = TITLE
-  //   Run the client thread
-  //
-  // = DESCRIPTION
-  //   Use the ACE_Task_Base class to run the client threads.
-  //
+  /// Runs the client work on a separate thread using `ACE_Task_Base`.
 public:
   Client (Simple_Server_ptr server, int niterations);
   // ctor
@@ -65,10 +60,9 @@ private:
 
 private:
   Simple_Server_var server_;
-  // The server.
 
+  /// Number of requests made by this client thread.
   int niterations_;
-  // The number of iterations on each client thread.
 };
 
 int

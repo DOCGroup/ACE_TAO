@@ -32,7 +32,6 @@ public:
   /// Initialization and termination methods.
   ACEXML_URL_Addr ();
 
-  /// Constructor.
   ACEXML_URL_Addr (const ACEXML_Char *host_name,
                    const ACEXML_Char *path_name,
                    unsigned short port = ACE_DEFAULT_HTTP_PORT);
@@ -64,7 +63,7 @@ public:
    *  Transform the current <ACE_INET_Addr> address into string format. If
    *  <ipaddr_format> is non-0 this produces
    *  "ip-number:port-number/path-name" (e.g.,
-   *  "128.252.166.57:80/~schmidt/"), whereas if <ipaddr_format> is 0 this
+   *  "128.252.166.57:80/~schmidt/"), whereas if @a ipaddr_format is 0 this
    *  produces "ip-name:port-number" (e.g.,
    *  "www.cs.wustl.edu:80/~schmidt/"). Returns -1 if the <size> of the
    *  <buffer> is too small, else 0.

@@ -26,7 +26,6 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Initialization and termination methods.
-/// Constructor.
 ACE::HTBP::Channel::Channel (ACE::HTBP::Session *s)
   : filter_ (0),
     session_ (s),
@@ -95,7 +94,6 @@ ACE::HTBP::Channel::Channel (ACE_HANDLE h)
   this->request_count_ = static_cast<unsigned long> (ACE_OS::time());
 }
 
-/// Destructor.
 ACE::HTBP::Channel::~Channel ()
 {
   delete this->notifier_;
@@ -285,9 +283,6 @@ ACE::HTBP::Channel::consume_error ()
   return 0;
 }
 
-//---------------------------------------------------------------------------
-// = I/O functions.
-
 /// The ACE::HTBP::Channel is a sibling of the ACE_SOCK_IO class, rather than a
 /// decendant. This is due to the requirement to wrap all messages with
 /// an HTTP request or reply wrapper, and to send application data in only
@@ -343,7 +338,7 @@ ACE::HTBP::Channel::pre_recv()
   return -1;
 }
 
-/// Recv an <n> byte buffer from the connected socket.
+/// Recv an @a n byte buffer from the connected socket.
 ssize_t
 ACE::HTBP::Channel::recv (void *buf,
                  size_t n,
@@ -372,7 +367,7 @@ ACE::HTBP::Channel::recv (void *buf,
   return result;
 }
 
-  /// Recv an <n> byte buffer from the connected socket.
+  /// Recv an @a n byte buffer from the connected socket.
 ssize_t
 ACE::HTBP::Channel::recv (void *buf,
                  size_t n,
@@ -402,7 +397,7 @@ ACE::HTBP::Channel::recv (void *buf,
   return result;
 }
 
-  /// Recv an <iovec> of size <n> from the connected socket.
+  /// Recv an @c iovec of size @a n from the connected socket.
 ssize_t
 ACE::HTBP::Channel::recvv (iovec iov[],
                   int iovcnt,

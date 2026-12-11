@@ -200,7 +200,7 @@ TAO::ServerRequestInfo::reply_status ()
 {
   if (this->server_request_.pi_reply_status () == -1)
   {
-    // A reply hasn't been received yet.
+      // A reply hasn't been received yet.
     throw ::CORBA::BAD_INV_ORDER (CORBA::OMGVMCID | 14, CORBA::COMPLETED_NO);
   }
 

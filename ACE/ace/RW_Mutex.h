@@ -46,9 +46,10 @@ public:
   ~ACE_RW_Mutex ();
 
   /**
-   * Explicitly destroy a readers/writer lock.  Note that only one
-   * thread should call this method since it doesn't protect against
-   * race conditions.
+   * Explicitly destroy a readers/writer lock.
+   *
+   * @note Only one thread should call this method since it doesn't
+   * protect against race conditions.
    */
   int remove ();
 
@@ -73,21 +74,23 @@ public:
    * Conditionally upgrade a read lock to a write lock.  This only
    * works if there are no other readers present, in which case the
    * method returns 0.  Otherwise, the method returns -1 and sets
-   * @c errno to @c EBUSY.  Note that the caller of this method *must*
+   * @c errno to @c EBUSY.
+   *
+   * @note The caller of this method *must*
    * already possess this lock as a read lock (but this condition is
    * not checked by the current implementation).
    */
   int tryacquire_write_upgrade ();
 
   /**
-   * Note, for interface uniformity with other synchronization
-   * wrappers we include the <acquire> method.  This is implemented as
+   * @note For interface uniformity with other synchronization
+   * wrappers we include the @c acquire method.  This is implemented as
    * a write-lock to safe...
    */
   int acquire ();
 
   /**
-   * Note, for interface uniformity with other synchronization
+   * @note For interface uniformity with other synchronization
    * wrappers we include the tryacquire() method.  This is implemented
    * as a write-lock to be safe...  Returns -1 on failure.  If we
    * "failed" because someone else already had the lock, @c errno is

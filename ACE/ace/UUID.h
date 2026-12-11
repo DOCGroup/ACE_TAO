@@ -62,9 +62,9 @@ namespace ACE_Utils
   };
 
   /**
-   * @class ACE_UUID
+   * @class ACE_Utils::UUID
    *
-   * ACE_UUID represents a Universally Unique IDentifier (UUID) as
+   * UUID represents a Universally Unique IDentifier as
    * described in (the expired) INTERNET-DRAFT specification entitled
    * UUIDs and GUIDs. All instances of UUID are of the time-based
    * variety. That is, the version number part of the timeHiAndVersion
@@ -191,7 +191,7 @@ namespace ACE_Utils
   };
 
   /**
-   * @class ACE_UUID_Generator
+   * @class ACE_Utils::UUID_Generator
    *
    * Singleton class that generates UUIDs.
    *
@@ -224,8 +224,7 @@ namespace ACE_Utils
     /// since 00:00:00.00, 15 October 1582.
     using UUID_Time = ACE_UINT64;
 
-    /// The locking strategy prevents multiple generators from accessing
-    /// the UUID_state at the same time. Get the locking strategy.
+    /// Get the lock used to protect UUID state.
     ACE_SYNCH_MUTEX* lock ();
 
     /// Set a new locking strategy and return the old one.

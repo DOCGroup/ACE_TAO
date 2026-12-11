@@ -27,8 +27,8 @@ public:
   // Standard initializing method for Baseline Test.
 
   int parse_args (int argc, ACE_TCHAR *argv[]);
-  // Parsing the svc.conf file arguments.
 
+  /// Acquires the lock type selected for the test.
   virtual int acquire () = 0;
   virtual int release () = 0;
   // These two method are used to test try_acquire performance.

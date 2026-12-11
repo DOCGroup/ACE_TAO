@@ -35,11 +35,10 @@ public:
   void connect (int event_a,
                 int event_b,
                 RtecEventChannelAdmin::EventChannel_ptr ec);
-  // This method connects the consumer to the EC.
-
+  /// Disconnect the consumer from the event channel and deactivate it.
   void disconnect ();
-  // Disconnect from the EC.
 
+  /// Forward received event batches to the driver.
   void push (RtecEventComm::EventSet const &events) override;
   void disconnect_push_consumer () override;
   // The skeleton methods.

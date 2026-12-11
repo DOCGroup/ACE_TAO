@@ -42,7 +42,7 @@ FTRT_ClientORB_Interceptor::send_request (
   ACE_TRACE("FTRT_ClientORB_Interceptor::send_request");
   try
   {
-    // Add FT_REQUEST context
+      // Add FT_REQUEST context
     IOP::ServiceContext sc;
     TAO_OutputCDR cdr;
 
@@ -59,12 +59,12 @@ FTRT_ClientORB_Interceptor::send_request (
 #if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
     sc.context_data.replace(mb.length(), &mb);
 #else
-    // If the replace method is not available, we will need
-    // to do the copy manually.  First, set the octet sequence length.
+      // If the replace method is not available, we will need
+      // to do the copy manually. First, set the octet sequence length.
     CORBA::ULong length = mb.length ();
     sc.context_data.length (length);
 
-    // Now copy over each byte.
+      // Now copy over each byte.
     char* base = mb.data_block ()->base ();
     for(CORBA::ULong i = 0; i < length; i++)
       {
@@ -76,7 +76,7 @@ FTRT_ClientORB_Interceptor::send_request (
   }
   catch (const CORBA::Exception&)
   {
-    // Not much can be done anyway. Just keep quiet
+      // Not much can be done anyway. Just keep quiet
   }
 }
 

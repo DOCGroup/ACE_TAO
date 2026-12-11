@@ -22,7 +22,6 @@ public:
 
 private:
   CORBA::ORB_var orb_;
-  // The ORB
 };
 
 Test_i::Test_i (CORBA::ORB_ptr orb)

@@ -11,8 +11,6 @@
 #include "ace/Thread_Mutex.h"
 
 class JAWS_Export JAWS_FILE : public ACE_FILE_IO
-//
-// Like ACE_FILE_IO, but support for ACE_Mem_Map;
 {
 public:
   JAWS_FILE ();

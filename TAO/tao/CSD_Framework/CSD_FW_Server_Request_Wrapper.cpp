@@ -343,8 +343,8 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details const *& from,
                           TAO_InputCDR (mb_size),
                           false);
 
-          // To avoid duplicating and copying the data block, allow the
-          // TAO_OutputCDR to share the data block of TAO_InputCDR's message block.
+      // To avoid duplicating and copying the data block, allow the
+      // TAO_OutputCDR to share the data block of TAO_InputCDR's message block.
           ACE_Message_Block *mb = const_cast<ACE_Message_Block *> (cdr->start ());
           TAO_OutputCDR outcdr (mb);
 
@@ -356,24 +356,24 @@ TAO::CSD::FW_Server_Request_Wrapper::clone (TAO_Operation_Details const *& from,
               return false;
             }
 
-          // The TAO_OutputCDR made a new message block around the data block
-          // held by the message block owned by the TAO_InputCDR.  We need to
-          // make sure that the results of marshaling are propagated back to the
-          // message block in the TAO_InputCDR.
+      // The TAO_OutputCDR made a new message block around the data block
+      // held by the message block owned by the TAO_InputCDR.  We need to
+      // make sure that the results of marshaling are propagated back to the
+      // message block in the TAO_InputCDR.
           ACE_Message_Block const *begin = outcdr.begin ();
           if (begin == outcdr.current ())
             {
-              // A chain was not made, so we can just adjust the read and write
-              // pointers
+          // A chain was not made, so we can just adjust the read and write
+          // pointers
               mb->rd_ptr (begin->rd_ptr ());
               mb->wr_ptr (begin->wr_ptr ());
             }
           else
             {
-              // A costly, but necessary, copying of data blocks.  This shouldn't
-              // happen that often assuming that the size of the message block
-              // allocated during the allocation of TAO_InputCDR is "big enough"
-              // for most operation parameters.
+          // A costly, but necessary, copying of data blocks.  This shouldn't
+          // happen that often assuming that the size of the message block
+          // allocated during the allocation of TAO_InputCDR is "big enough"
+          // for most operation parameters.
               cdr->reset (begin, outcdr.byte_order ());
             }
         }

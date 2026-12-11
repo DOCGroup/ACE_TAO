@@ -37,7 +37,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
  * to a large number, decremented on every create or open and
  * incremented on every close. This way we can use the "adjust"
  * feature provided by System V so that any process that exit's
- * without calling <close> is accounted for. It doesn't help us
+ * without calling @c close is accounted for. It doesn't help us
  * if the last process does this (as we have no way of getting
  * control to remove the ACE_SV_Semaphore_Complex) but it
  * will work if any process other than the last does an exit
@@ -96,7 +96,8 @@ public:
    */
   int close ();
 
-  // = Semaphore acquire and release methods.
+  /// @name Semaphore acquire and release
+  /// @{
 
   /// Acquire the semaphore.
   int acquire (u_short n = 0, short flags = 0) const;
@@ -118,16 +119,21 @@ public:
 
   /// Release the semaphore.
   int release (u_short n = 0, short flags = 0) const;
+  /// @}
 
-  // = Semaphore operation methods.
+  /// @name Semaphore operations
+  /// @{
   int op (short val, u_short n = 0, short flags = 0) const;
   int op (sembuf op_vec[], u_short n) const;
+  /// @}
 
-  // = Semaphore control methods.
+  /// @name Semaphore control
+  /// @{
   int control (int cmd, semun arg, u_short n = 0) const;
   int control (int cmd, int value = 0, u_short n = 0) const;
+  /// @}
 
-  // = Upgrade access control...
+  /// Re-export the base-class identifier and removal operations.
   using ACE_SV_Semaphore_Simple::get_id;
   using ACE_SV_Semaphore_Simple::remove;
 

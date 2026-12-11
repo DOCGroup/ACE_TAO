@@ -49,9 +49,9 @@ namespace Kokyu
     virtual ~Dispatcher_Impl();
 
   private:
-    //following an idiom to avoid public virtual functions.
-    //instead make them private and use the template method
-    //pattern - "Virtually Yours" article in CUJ Experts Forum
+    /// Following an idiom to avoid public virtual functions.
+    /// Instead make them private and use the template method
+    /// pattern - "Virtually Yours" article in CUJ Experts Forum.
 
     virtual int init_i (const Dispatcher_Attributes&) =0;
     virtual int dispatch_i (const Dispatch_Command*,

@@ -141,8 +141,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
   // (mainline) thread to run the ORB event loop.
   if (this->num_orb_threads_ == 1)
     {
-      // Since the num_orb_threads_ is exactly one, we just use the current
-      // (mainline) thread to run the ORB event loop.
+      // The main thread runs the ORB event loop.
       orb->run();
     }
   else

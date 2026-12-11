@@ -38,11 +38,6 @@ namespace TAO
     struct OpenSSL_traits< ::SSL >
     {
       /// Increase the reference count on the given OpenSSL structure.
-      /**
-       * @note This used to be in a function template but MSVC++ 6
-       *       can't handle function templates correctly so reproduce
-       *       the code in each specialization.  *sigh*
-       */
       static ::SSL * _duplicate (::SSL * st)
       {
         if (st != nullptr)

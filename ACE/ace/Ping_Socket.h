@@ -39,14 +39,12 @@ class ACE_Export ACE_Ping_Socket : public ACE_ICMP_Socket
 {
   using inherited = ACE_ICMP_Socket;
 public:
-  /// Default constructor.
   ACE_Ping_Socket ();
 
   ACE_Ping_Socket (ACE_Addr const & local,
                    int protocol    = IPPROTO_ICMP,
                    int reuse_addr  = 0);
 
-  /// Destructor.
   ~ACE_Ping_Socket ();
 
   /// Wrapper around the BSD-style @c socket system call (no QoS).

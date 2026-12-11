@@ -279,7 +279,7 @@ public:
 private:
   TAO_Lockable &locker_;
 
-  /// Upper bound of offers to be searched if <search_card>
+  /// Upper bound of offers to be searched if @c search_card
   /// is not specified.
   CORBA::ULong def_search_card_;
 
@@ -287,14 +287,14 @@ private:
   CORBA::ULong max_search_card_;
 
   /// Upper bound of matched offers to be ordered if
-  /// <match_card> is not specified).
+  /// @c match_card is not specified).
   CORBA::ULong def_match_card_;
 
   /// Maximum upper bound of matched offers to be ordered.
   CORBA::ULong max_match_card_;
 
   /// Upper bound of ordered offers to be returned if
-  /// <returned_card> is not specified.
+  /// @c returned_card is not specified.
   CORBA::ULong def_return_card_;
 
   /// Maximum upper bound of ordered offers to be returned.
@@ -303,7 +303,7 @@ private:
   /// Upper bound of depth
   CORBA::ULong max_list_;
 
-  /// Upper bound of depth of links to be traversed if <hop_count> is
+  /// Upper bound of depth of links to be traversed if @c hop_count is
   /// not specified.
   CORBA::ULong def_hop_count_;
 
@@ -403,8 +403,8 @@ private:
  * and be be aware of the type of lock they use.
  *
  * TAO_Trader is a template class.  And while we want
- * <import_attributes_>, <trader_components_>, and
- * <support_attributes> use a lock contained in TAO_Trader, we do not
+ * @c import_attributes_, @c trader_components_, and
+ * @c support_attributes use a lock contained in TAO_Trader, we do not
  * want all these classes to be templatized.  TAO_Trader_Base class solves
  * this problem.
  */
@@ -422,8 +422,6 @@ public:
 
   ~TAO_Trader_Base () override;
 
-  // = Accessors for objects that manage trader's configuration.
-
   TAO_Trading_Components_i &trading_components ();
 
   const TAO_Trading_Components_i &trading_components () const;
@@ -439,8 +437,6 @@ public:
   TAO_Link_Attributes_i &link_attributes ();
 
   const TAO_Link_Attributes_i &link_attributes () const;
-
-  // = Accessor for trader's lock.
 
   /**
    * Determine whether the identifier is a valid one (i.e., if the
@@ -468,8 +464,6 @@ public:
   }
 
 protected:
-  // = Objects determining current configuration of a trader.
-
   /// Stores and allows lookup of trader's components.
   TAO_Trading_Components_i trading_components_;
 

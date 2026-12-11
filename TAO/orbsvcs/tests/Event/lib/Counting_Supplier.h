@@ -31,13 +31,10 @@
 class EC_Test_Export EC_Counting_Supplier : public POA_RtecEventComm::PushSupplier
 {
 public:
-  /// Constructor
   EC_Counting_Supplier ();
 
-  // = The RtecEventComm::PushSupplier methods
-
   /**
-   * Connect as a consumer to receive a TIMEOUT every <period>
+   * Connect as a consumer to receive a TIMEOUT every @a period
    * milliseconds.
    * The class pushes an event (in its supplier role) every time it
    * receives the timeout.

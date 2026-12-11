@@ -63,14 +63,14 @@ public:
   int is_collocated (const TAO_MProfile &mprofile) override;
 
   /// @name Accessors
-  // @{
+  /// @{
   TAO_Thread_Lane_Resources &lane_resources () override;
 
   TAO_Thread_Lane_Resources &default_lane_resources () override;
 
   TAO_DTP_Thread_Pool_Manager &tp_manager ();
 
-  // @}
+  /// @}
 
 private:
   TAO_DTP_Thread_Lane_Resources_Manager (TAO_DTP_Thread_Lane_Resources_Manager const &) = delete;

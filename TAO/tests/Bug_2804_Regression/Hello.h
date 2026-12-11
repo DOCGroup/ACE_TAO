@@ -1,15 +1,12 @@
 // -*- C++ -*-
 
-//=============================================================================
 /**
- *  @file    Hello.h
+ * @file Hello.h
  *
- *  Header file for recursive type Any insertion and extraction test.
+ * Header file for recursive type Any insertion and extraction test.
  *
- *  @author Ossama Othman
+ * @author Ossama Othman
  */
-//=============================================================================
-
 
 #ifndef HELLO_H
 #define HELLO_H

@@ -38,12 +38,11 @@ class Fill_ACE_QoS
 public:
   using FLOW_SPEC_HASH_MAP = ACE_Hash_Map_Manager<ACE_CString, ACE_Flow_Spec *, ACE_Null_Mutex>;
 
-  //Initialization and termination methods.
-  /// constructor.
+  /// @name Initialization and termination methods
+  /// @{
   Fill_ACE_QoS ();
-
-  /// destructor.
   ~Fill_ACE_QoS ();
+  /// @}
 
   /// To be used by receivers. Fills the receiver qos and sets the
   /// sender qos to NO_TRAFFIC.
@@ -65,7 +64,7 @@ public:
   FLOW_SPEC_HASH_MAP& map ();
 
 private:
-  // The Service Provider is currently set to NULL for all ACE_QoS.
+  /// The Service Provider is currently null for all ACE_QoS values.
   static const iovec iov_;
 
   // A NO_TRAFFIC flow spec. Senders set the receiving qos to this

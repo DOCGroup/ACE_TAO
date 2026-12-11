@@ -39,26 +39,26 @@ constexpr CORBA::ULong TAO_TAG_ENDPOINTS = 0x54414f02U;
  *
  * @brief The policy manager implementation.
  *
- * This class is used to manipulate and access the <components>
+ * This class is used to manipulate and access the @c components
  * field of an IIOP profile (and other GIOP profiles).
  * The definition for that field is simply a sequence of the
  * following structures:
+ * @code{.idl}
  * typedef unsigned long ComponentId;
  * struct TaggedComponent {
- * ComponentId     tag;
- * sequence<octet> component_data;
+ *   ComponentId tag;
+ *   sequence<octet> component_data;
  * };
+ * @endcode
  * the real motivation is to minimize the marshaling and
- * demarshaling of the <component_data> field for certain critical
+ * demarshaling of the @c component_data field for certain critical
  * components.
  */
 class TAO_Export TAO_Tagged_Components
 {
 public:
-  /// Constructor
   TAO_Tagged_Components ();
 
-  // = Standard OMG that require fast access.
   /// The the IOP::TAG_ORB_TYPE component value
   void set_orb_type (CORBA::ULong orb_type);
 
@@ -82,8 +82,6 @@ public:
   /// if the component is not present.
   int get_code_sets (CONV_FRAME::CodeSetComponentInfo &) const;
 
-  // = Generic components
-
   /// Insert the component into the list, making a copy of the octet
   /// sequence.
   void set_component (const IOP::TaggedComponent& component);
@@ -99,8 +97,6 @@ public:
   /// Remove a component, if present. Return number of components
   /// removed.
   int remove_component (IOP::ComponentId id);
-
-  // = Marshaling and demarshaling
 
   /// Marshal the list.
   int encode (TAO_OutputCDR& cdr) const;

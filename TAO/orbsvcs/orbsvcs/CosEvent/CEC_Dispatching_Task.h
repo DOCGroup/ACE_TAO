@@ -116,13 +116,11 @@ public:
 class TAO_Event_Serv_Export TAO_CEC_Push_Command : public TAO_CEC_Dispatch_Command
 {
 public:
-  /// Constructor
   TAO_CEC_Push_Command (TAO_CEC_ProxyPushSupplier* proxy,
                         CORBA::Any& event,
                         ACE_Data_Block* data_block,
                         ACE_Allocator *mb_allocator);
 
-  /// Destructor
   ~TAO_CEC_Push_Command () override;
 
   TAO_CEC_Push_Command (TAO_CEC_Push_Command const &) = delete;
@@ -147,13 +145,11 @@ private:
 class TAO_Event_Serv_Export TAO_CEC_Invoke_Command : public TAO_CEC_Dispatch_Command
 {
 public:
-  /// Constructor
   TAO_CEC_Invoke_Command (TAO_CEC_ProxyPushSupplier* proxy,
                           TAO_CEC_TypedEvent& typed_event,
                           ACE_Data_Block* data_block,
                           ACE_Allocator *mb_allocator);
 
-  /// Destructor
   ~TAO_CEC_Invoke_Command () override;
 
   TAO_CEC_Invoke_Command (TAO_CEC_Invoke_Command const &) = delete;

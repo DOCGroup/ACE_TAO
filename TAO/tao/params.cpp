@@ -232,8 +232,8 @@ TAO_ORB_Parameters::check_preferred_interfaces_string (const char *s)
   for (const char *p = s; *p; ++p) switch (*p)
     {
 #if !defined (ACE_HAS_IPV6)
-      // Can't use this as assignment operator when IPv6 decimal
-      // addresses may be involved.
+          // Can't use this as assignment operator when IPv6 decimal
+          // addresses may be involved.
     case ':':
 #endif /* ACE_HAS_IPV6 */
     case '=':

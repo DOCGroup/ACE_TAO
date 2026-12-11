@@ -164,7 +164,7 @@ Peer_Handler::transmit_stdin ()
     result = -1; // Save return value at here, return at exit of function.
   }
   // If transmit error, the stdin-thread will be cancelled, so should
-  // reset first_time_ to 1, which will register_stdin_handler again.
+  // reset first_time_ to true, which will register_stdin_handler again.
   if (result == -1)
     first_time_ = 1;
 
@@ -774,7 +774,7 @@ Peer_Factory::handle_signal (int signum, siginfo_t *, ucontext_t *)
 {
   if (signum != SIGPIPE)
   {
-    // Shut down the main event loop.
+      // Shut down the main event loop.
     ACE_DEBUG((LM_NOTICE, ACE_TEXT ("Exit case signal\n"))); // Why do I exit?
     ACE_Reactor::instance ()->end_reactor_event_loop();
   }

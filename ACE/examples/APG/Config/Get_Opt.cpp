@@ -31,7 +31,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                               MAXPATHLEN);
       break;
 
-      // Listing 2 code/ch04
+        // Listing 2 code/ch04
     case 0:
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Yes, very cool.\n")));
       break;
@@ -39,7 +39,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     case 42:
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("the_answer is 42\n")));
       break;
-      // Listing 2
+        // Listing 2
 
     case ':':
       ACE_ERROR_RETURN

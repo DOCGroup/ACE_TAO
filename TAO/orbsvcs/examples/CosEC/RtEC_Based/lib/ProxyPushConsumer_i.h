@@ -22,6 +22,14 @@
 
 class TAO_CosEC_PushSupplierWrapper;
 
+/**
+ * @brief Implements the Cos ProxyPushConsumer interface using the Rtec
+ * ProxyPushConsumer.
+ *
+ * The Rtec push method receives an EventSet whose EventHeader is initialized
+ * from the first publication in the SupplierQOS; this implementation assumes
+ * that publications[0] is initialized.
+ */
 class TAO_RTEC_COSEC_Export TAO_CosEC_ProxyPushConsumer_i :
   public virtual POA_CosEventChannelAdmin::ProxyPushConsumer
 {

@@ -52,7 +52,7 @@ public:
 
   ~TAO_EndpointPolicy_i () override = default;
 
-  /// Returns a copy of this>
+  /// Returns a copy of this policy.
   virtual TAO_EndpointPolicy_i *clone () const;
 
   // = The EndpointPolicy::Policy methods
@@ -63,7 +63,7 @@ public:
 
   void destroy () override;
 
-  // Return the cached policy type for this policy.
+  /// Returns the cached policy type for this policy.
   TAO_Cached_Policy_Type _tao_cached_type () const override;
 
   EndpointPolicy::EndpointList * value () override;

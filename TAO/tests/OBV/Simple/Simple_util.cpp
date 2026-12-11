@@ -62,7 +62,7 @@ Server<Servant>::parse_args ()
   return 0;
 }
 
-// Initialize the server.
+/// Initializes the server.
 template <class Servant> int
 Server<Servant>::init (const char *servant_name,
                        int argc,
@@ -127,7 +127,7 @@ Server<Servant>::init (const char *servant_name,
 template <class Servant>int
 Server<Servant>::run ()
 {
-    // Run the main event loop for the ORB.
+  // Run the main event loop for the ORB.
   if (this->orb_manager_.run () == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Server_i::run"),
@@ -181,8 +181,7 @@ Client<InterfaceObj, Var>::read_ior (ACE_TCHAR *filename)
   return 0;
 }
 
-// Parses the command line arguments and returns an error status.
-
+/// Parses command-line arguments and returns an error status.
 template <class InterfaceObj, class Var> int
 Client<InterfaceObj, Var>::parse_args ()
 {

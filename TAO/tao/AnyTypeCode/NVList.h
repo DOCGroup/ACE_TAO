@@ -36,7 +36,7 @@ namespace CORBA
 {
   enum
   {
-    // = Flags for NVList add methods
+    /// Flags for NVList add methods.
     ARG_IN                  = 0x01,
     ARG_OUT                 = 0x02,
     ARG_INOUT               = 0x04,
@@ -44,11 +44,11 @@ namespace CORBA
     OUT_LIST_MEMORY         = 0x10,
     DEPENDENT_LIST          = 0x20,
 
-    // = (Unused) flags for Context methods
+    /// Unused flags for Context methods.
     CTX_RESTRICT_SCOPE      = 0x40,
     CTX_DELETE_DESCENDENTS  = 0x80,
 
-    // = Flags for deferred synchronous methods
+    /// Flags for deferred synchronous methods.
     INV_NO_RESPONSE         = 0x100,
     INV_TERM_ON_ERR         = 0x200,
     RESP_NO_WAIT            = 0x400
@@ -88,7 +88,8 @@ namespace CORBA
     /// return the parameter mode flag
     Flags flags () const;
 
-    // The pseudo object static methods..
+    /// @name Pseudo-object static methods
+    /// @{
     static NamedValue * _duplicate (NamedValue *);
     static NamedValue * _nil ();
 
@@ -96,13 +97,14 @@ namespace CORBA
     ULong _incr_refcount ();
     ULong _decr_refcount ();
 
-    // Useful for template programming.
+    /// @}
+
+    /// Type aliases for template programming.
     using _ptr_type = NamedValue_ptr;
     using _var_type = NamedValue_var;
     using _out_type = NamedValue_out;
 
   protected:
-    /// Destructor
     /**
      * Protected destructor to enforce proper memory management
      * through the reference counting mechanism.
@@ -178,15 +180,18 @@ namespace CORBA
     /// retrieve the item at the nth location. Raises Bounds
     NamedValue_ptr item (ULong n);
 
-    //  CORBA::Status
     /// remove element at index n. Raises Bounds
     void remove (ULong n);
 
-    // The pseudo object static methods..
+    /// @name Pseudo-object static methods
+    /// @{
     static NVList * _duplicate (NVList *);
     static NVList * _nil ();
+    /// @}
 
-    // = Reference counting.
+    /// @name Reference counting
+    /// @{
+
     ULong _incr_refcount ();
     ULong _decr_refcount ();
 
@@ -195,7 +200,7 @@ namespace CORBA
     /**
      * Set the incoming CDR stream, this is used by TAO to perform lazy
      * evaluation of the NVList in an incoming ServerRequest.
-     * The <flag> is used to check which parameters (IN, OUT and/or
+     * The @a flag is used to check which parameters (IN, OUT and/or
      * INOUT) are to be extracted
      */
     void _tao_incoming_cdr (TAO_InputCDR & cdr,
@@ -223,13 +228,14 @@ namespace CORBA
      */
     Boolean _lazy_has_arguments () const;
 
-    // Useful for template programming.
+    /// @}
+
+    /// Type aliases for template programming.
     using _ptr_type = NVList_ptr;
     using _var_type = NVList_var;
     using _out_type = NVList_out;
 
   protected:
-    /// Destructor
     /**
      * Protected destructor to enforce proper memory management
      * through the reference counting mechanism.
@@ -270,7 +276,7 @@ namespace CORBA
     TAO_InputCDR *incoming_ {};
 
     /// The flags used to check which parameters are actually extracted
-    /// from the <incoming_> buffer
+    /// from the @c incoming_ buffer
     int incoming_flag_ {};
   };
 }

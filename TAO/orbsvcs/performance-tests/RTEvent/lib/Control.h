@@ -21,7 +21,6 @@ class TAO_RTEC_Perf_Export Control
  : public virtual POA_Federated_Test::Control
 {
 public:
-  /// Constructor
   Control (size_t peers_expected,
            size_t iterations,
            int do_dump_history,
@@ -31,7 +30,7 @@ public:
   /// Destructor
   virtual ~Control ();
 
-  //@{
+  /// @{
   /** @name The Federated_Test::Control methods
    */
   virtual void join (Federated_Test::Peer_ptr peer);

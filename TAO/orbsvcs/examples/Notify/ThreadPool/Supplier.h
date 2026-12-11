@@ -79,7 +79,7 @@ protected:
   // The ORB that we use.
   CORBA::ORB_var orb_;
 
-  // The Supplier Admin
+  /// The Supplier Admin.
   CosNotifyChannelAdmin::SupplierAdmin_var admin_;
 
   /// Lock to serialize internal state.

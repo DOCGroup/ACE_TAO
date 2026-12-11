@@ -17,14 +17,12 @@
 
 #if defined (ACE_HAS_THREADS)
 
-// Forward declaration.
 class Supplier_Handler;
 
-// Type of search key for SUPPLIER_MAP.
+/// Handle type used as the supplier map key.
 using SUPPLIER_KEY = ACE_HANDLE;
 
-// Instantiated type for routing messages to suppliers.
-
+/// Router type that handles supplier connections.
 using SUPPLIER_ROUTER = Peer_Router<Supplier_Handler, SUPPLIER_KEY>;
 
 class Supplier_Handler

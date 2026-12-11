@@ -44,10 +44,8 @@ class ACE_Thread_Hook;
 class ACE_Export ACE_Object_Manager_Base
 {
 protected:
-  /// Default constructor.
   ACE_Object_Manager_Base ();
 
-  /// Destructor.
   virtual ~ACE_Object_Manager_Base ();
 
 public:
@@ -174,7 +172,7 @@ public:
   /// Returns the current thread hook for the process.
   static ACE_Thread_Hook *thread_hook ();
 
-  /// Returns the existing thread hook and assign a <new_thread_hook>.
+  /// Returns the existing thread hook and assign a @c new_thread_hook.
   static ACE_Thread_Hook *thread_hook (ACE_Thread_Hook *new_thread_hook);
 
 #if defined (ACE_HAS_WIN32_STRUCTURED_EXCEPTIONS)
@@ -187,21 +185,16 @@ public:
 #endif /* ACE_HAS_WIN32_STRUCTURED_EXCEPTIONS */
 
 public:
-  // = Applications shouldn't use these so they're hidden here.
-
-  // They're public so that the ACE_Object_Manager can be
-  // constructed/destructed in <main> with
-  // <ACE_HAS_NONSTATIC_OBJECT_MANAGER>.
-  /// Constructor.
+  /// These remain public so ACE_Object_Manager can be constructed and
+  /// destroyed in @c main when @c ACE_HAS_NONSTATIC_OBJECT_MANAGER is enabled.
   ACE_OS_Object_Manager ();
 
-  /// Destructor.
   ~ACE_OS_Object_Manager () override;
 
   /// Accessor to singleton instance.
   static ACE_OS_Object_Manager *instance ();
 
-  /// For <ACE_OS::atexit> support.
+  /// For @c ACE_OS::atexit support.
   int at_exit (ACE_EXIT_HOOK func, const char* name = nullptr);
 
 //private:

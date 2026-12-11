@@ -66,8 +66,8 @@ public:
    */
   int fini ();
 
-  /////////////////
-  // Implementation
+  /// @name Implementation methods
+  /// @{
 private:
   int readIORFile(const ACE_TCHAR * fileName, CORBA::String_var & ior);
 
@@ -95,12 +95,12 @@ private:
   ACE_CString identity_;
 
   /**
-   * a file to write to to signal "ready"
+   * A file to write to to signal "ready".
    */
   const ACE_TCHAR * readyFile_;
 
   /**
-   * The detector's IOR  (-d option)
+   * The detector's IOR (-d option).
    */
   const ACE_TCHAR * detector_ior_;
 
@@ -123,6 +123,7 @@ private:
 
   StubFaultConsumer faultConsumer_;
   StubBatchConsumer batchConsumer_;
+  /// @}
 };
 
 #include /**/ <ace/post.h>

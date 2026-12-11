@@ -49,8 +49,7 @@ insecure_invocation_test (CORBA::ORB_ptr orb,
 
   try
     {
-      // This invocation should result in a CORBA::NO_PERMISSION
-      // exception.
+      // This invocation should result in a CORBA::NO_PERMISSION exception.
       server->baz ();
     }
   catch (const CORBA::NO_PERMISSION&)
@@ -169,10 +168,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       status));
         }
 
-      // This test uses the default secure SSLIOP settings to securely
-      // invoke a method on the server.  No exception should occur.
-      //
-      // The server *is* shutdown by this test.
+      // The default secure SSLIOP invocation should succeed and stop the server.
       try
         {
           status = secure_invocation_test (object.in ());

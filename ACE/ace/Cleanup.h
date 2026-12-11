@@ -46,7 +46,6 @@ public:
   /// No-op constructor.
   ACE_Cleanup ();
 
-  /// Destructor.
   virtual ~ACE_Cleanup () = default;
 
   /// Cleanup method that, by default, simply deletes itself.
@@ -116,10 +115,8 @@ using ACE_Cleanup_Info_Node_List = ACE_Intrusive_List<ACE_Cleanup_Info_Node>;
 class ACE_Export ACE_OS_Exit_Info
 {
 public:
-  /// Default constructor.
   ACE_OS_Exit_Info () = default;
 
-  /// Destructor.
   ~ACE_OS_Exit_Info () = default;
 
   /// Use to register a cleanup hook.

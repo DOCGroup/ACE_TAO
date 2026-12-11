@@ -26,11 +26,11 @@ protected:
   // Associate an active handle to an <ACE_FILE_IO> pointer.
   LOG_MAP log_map_;
 
-  // Keep track of acceptor socket and all the connected
-  // stream socket handles.
+  /// Keep track of acceptor socket and all the connected
+  /// stream socket handles.
   ACE_Handle_Set master_handle_set_;
 
-  // Keep track of read handles marked as active by <select>.
+  /// Keep track of read handles marked as active by @c select.
   ACE_Handle_Set active_read_handles_;
 
   virtual int open (u_short port) {

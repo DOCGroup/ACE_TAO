@@ -55,6 +55,7 @@ Logging_Process::prepare (ACE_Process_Options &options)
 void
 Logging_Process::unmanage ()
 {
+  // ACE_Process_Manager calls this after it has finished tracking the process.
   delete this;
 }
 

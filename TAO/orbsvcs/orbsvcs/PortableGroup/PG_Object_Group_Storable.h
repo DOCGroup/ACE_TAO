@@ -73,7 +73,6 @@ namespace TAO
       TAO::PG_Object_Group_Manipulator & manipulator,
       TAO::Storable_Factory & storable_factory);
 
-    /// Destructor
     ~PG_Object_Group_Storable ();
 
   public:
@@ -170,8 +169,8 @@ namespace TAO
      */
     virtual bool is_obsolete (time_t stored_time);
 
-    // Since the underlying file lock is process wide, we must
-    // insure that only one thread is using the file at a time
+    /// The process-wide file lock requires this mutex to ensure that only
+    /// one thread uses the file at a time.
     TAO_SYNCH_MUTEX lock_;
 
     friend class Object_Group_File_Guard;

@@ -50,9 +50,7 @@ file_Service_Config_Test ()
   return svc_conf;
 }
 
-
-// @brief Loading dynamic services in a local repository
-
+/// Loads dynamic services into a local repository and checks the service count.
 int
 testOpenDynamicServices (int , ACE_TCHAR *[])
 {
@@ -96,11 +94,8 @@ testOpenDynamicServices (int , ACE_TCHAR *[])
   return 0;
 }
 
-
-
-
-// @brief Try loading the ORBInitializer_Registry locally
-
+/// Tests local loading and dependency registration for the
+/// ORBInitializer_Registry service.
 int
 testORBInitializer_Registry (int , ACE_TCHAR *[])
 {
@@ -175,12 +170,12 @@ testORBInitializer_Registry (int , ACE_TCHAR *[])
       return -1;
     }
 
-  // The local repository must have asquired also the static services
+  // The local repository must also have acquired the static services
   // registered within the dynamic service we just loaded. As of this
   // writing, loading ORBInitializer_Registry causes the registration of
   // four other (static) services. The PolicyFactory_Loader,
   // ClientRequestInterceptor_Adapter_Factory and PICurrent_Loader are
-  // registred explicitely, while CodecFactory_Loader - indirectly.
+  // registered explicitly, while CodecFactory_Loader is registered indirectly.
 
   if (loca_size == one->services_count ())
     {
@@ -268,10 +263,8 @@ testORBInitializer_Registry (int , ACE_TCHAR *[])
   return 0;
 }
 
-
-// @brief ...
-
-
+/// Tests lifetime dependencies between a service object and its dynamic
+/// library.
 int
 testServiceDependency (int , ACE_TCHAR *[])
 {

@@ -63,31 +63,31 @@ public:
   // Constructor.
 
   virtual int unbind_peer (ROUTING_KEY);
-  // Remove the <Peer_Handler *> from the <PEER_MAP> that corresponds
-  // to the <ROUTING_KEY>.
 
+  /// Add a peer handler associated with the routing key.
   virtual int bind_peer (ROUTING_KEY, Peer_Handler *);
-  // Add a <Peer_Handler> to the <PEER_MAP> that's associated with the
-  // <ROUTING_KEY>.
 
+  /**
+   * Send the message block to all peers. A real application would usually
+   * select destinations using addressing information in the message block.
+   */
   int send_peers (ACE_Message_Block *mb);
-  // Send the <ACE_Message_Block> to all the peers.  Note that in a
-  // "real" application this logic would most likely be more
-  // selective, i.e., it would actually do "routing" based on
-  // addressing information passed in the <ACE_Message_Block>.
 
+  /// Create a peer handler for a new connection.
   int make_svc_handler (Peer_Handler *&sh);
-  // Factory Method that creates a new <Peer_Handler> for each
-  // connection.  This method overrides the default behavior in
-  // <ACE_Acceptor>.
 
-  // = Set/Get Router Task.
+  /// @name Router task access
+  /// @{
+
   Peer_Router *peer_router ();
   void peer_router (Peer_Router *);
 
-  void release ();
-  // Decrement the reference count and delete <this> when count == 0;
+  /// @}
 
+  /// Decrement the reference count and delete this context when it reaches zero.
+  void release ();
+
+  /// Increment the reference count.
   void duplicate ();
   // Increment the reference count.
 

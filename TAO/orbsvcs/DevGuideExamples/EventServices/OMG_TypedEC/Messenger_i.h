@@ -18,7 +18,6 @@
 
 #include "orbsvcs/CosTypedEventChannelAdminC.h"
 
-//Class Messenger_i
 class  Messenger_i : public virtual POA_Messenger
 {
 public:

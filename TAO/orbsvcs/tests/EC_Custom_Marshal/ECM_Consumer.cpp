@@ -195,7 +195,7 @@ Driver::push_consumer (void* /* consumer_cookie */,
       TAO_ORB_Core_instance ()->orb ()->shutdown ();
     }
 
-  // ACE_DEBUG ((LM_DEBUG, "%d event(s)\n", events.length ()));
+  // ACE_DEBUG ((LM_DEBUG, "%u event(s)\n", events.length ()));
 
 #if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
   for (u_int i = 0; i < events.length (); ++i)
@@ -369,7 +369,6 @@ Test_Consumer::connect (int event_a,
   qos.insert_type (event_a, 0);
   qos.insert_type (event_b, 0);
 
-  // = Connect as a consumer.
   RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
     ec->for_consumers ();
 

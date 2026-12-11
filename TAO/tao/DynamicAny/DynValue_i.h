@@ -51,10 +51,16 @@ public:
   /// Initialize using just a TypeCode.
   void init (CORBA::TypeCode_ptr tc);
 
-  // = LocalObject methods.
+  /// @name LocalObject methods
+  /// @{
+
   static TAO_DynValue_i *_narrow (CORBA::Object_ptr obj);
 
-  // = Functions specific to DynValue.
+  /// @}
+
+  /// @name Functions specific to DynValue
+  /// @{
+
   DynamicAny::FieldName current_member_name () override;
 
   CORBA::TCKind current_member_kind () override;
@@ -68,7 +74,11 @@ public:
   void set_members_as_dyn_any (
       DynamicAny::NameDynAnyPairSeq const& value) override;
 
-  // = DynAny common functions not implemented in class TAO_DynCommon.
+  /// @}
+
+  /// @name DynAny common functions not implemented in TAO_DynCommon
+  /// @{
+
   void from_any (CORBA::Any const& value) override;
 
   CORBA::Any * to_any () override;
@@ -79,12 +89,18 @@ public:
 
   DynamicAny::DynAny_ptr current_component () override;
 
+  /// @}
+
+  /// @name DynValueCommon methods
+  /// @{
+
   void insert_val (CORBA::ValueBase * value) override;
 
   CORBA::ValueBase * get_val () override;
 
-  // = DynValueCommon needed to be provided here
   void set_to_value () override;
+
+  /// @}
 
 private:
   /// List of base types.

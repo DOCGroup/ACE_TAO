@@ -11,9 +11,8 @@ public:
 
   void connect (RtecEventChannelAdmin::EventChannel_ptr event_channel,
                 const RtecEventChannelAdmin::ConsumerQOS &subscriptions);
-  // Connect to the event channel, using <consumer_admin> and
-  // <subscriptions>
 
+  /// Disconnects from the event channel.
   void disconnect ();
   // Disconnect from the event channel.
 

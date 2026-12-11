@@ -48,7 +48,7 @@ SnmpTarget::SnmpTarget():
 {
 }
 
-// return validity of target
+/// Return the target's validity.
 int SnmpTarget::valid() const
 {
   return validity_;
@@ -65,19 +65,19 @@ void SnmpTarget::set_timeout( const u_long t)
   timeout_ = t;
 }
 
-// change the default timeout
+/// Set the class-wide default timeout.
 void SnmpTarget::set_default_timeout( const u_long t)
 {
   default_timeout_ = t;
 }
 
-// set the retry value
+/// Set the retry value.
 void SnmpTarget::set_retry( const int r)
 {
   retries_ = r;
 }
 
-// change the default retries
+/// Set the class-wide default retry count.
 void SnmpTarget::set_default_retry( const int r)
 {
   default_retries_ = r;
@@ -119,19 +119,19 @@ u_long SnmpTarget::get_max_pdu_size() const
   return max_pdu_size_;
 }
 
-// get the retry value
+/// Return the retry value.
 int SnmpTarget::get_retry() const
 {
   return retries_;
 }
 
-// get the retry value
+/// Return the class-wide default retry count.
 int SnmpTarget::get_default_retry() const
 {
   return default_retries_;
 }
 
-// get the timeout
+/// Return the timeout.
 u_long SnmpTarget::get_timeout() const
 {
   return timeout_;
@@ -213,37 +213,31 @@ void UdpTarget::set_default_write_community(const OctetStr& wr_community)
 {
    default_wr_community_ = wr_community;
 }
-
-
-// get the read community name as an u_char and len
+/// Return the read community string and its length.
 void UdpTarget::get_read_community( OctetStr& read_community_oct) const
 {
   read_community_oct = read_community_;
 }
 
-//---------[ UdpTarget::set_getcommunity ]---------------------------------
-// set the read community name
+/// Set the read community string.
 void UdpTarget::set_read_community( const OctetStr& new_read_community)
 {
   read_community_ = new_read_community;
 }
 
-//---------[ UdpTarget::get_writecommunity ]----------------------------
-// get the write community
+/// Return the write community string.
 void UdpTarget::get_write_community( OctetStr &write_community_oct) const
 {
   write_community_oct = write_community_;
 }
 
-//-----------[ UdpTarget::set_writecommunity ]---------------------------
-// set the write community
+/// Set the write community string.
 void UdpTarget::set_write_community( const OctetStr& write_community_oct)
 {
   write_community_ = write_community_oct;
 }
 
-//------------[ Address& UdpTarget::get_address() ]---------------------
-// get the address
+/// Return the address.
 void UdpTarget::get_address( UdpAddress &address) const
 {
   address = udp_address_;

@@ -233,7 +233,9 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 protected:
-  // = Internal methods that do the actual work.
+
+  /// @name Internal methods
+  /// @{
 
   /// Template method from the base class.
   void clear_dispatch_mask (ACE_HANDLE handle,
@@ -278,6 +280,9 @@ protected:
                               ACE_Handle_Set &,
                               ACE_Event_Handler *eh,
                               ACE_EH_PTMF callback) override;
+
+  /// @}
+
 private:
   /// Get the handle of the notify pipe from the ready set if there is
   /// an event in the notify pipe.
@@ -286,8 +291,8 @@ private:
   /// Get socket event dispatch information.
   int get_socket_event_info (ACE_EH_Dispatch_Info &info);
 
-  /// Notify the appropriate <callback> in the context of the <eh>
-  /// associated with <handle> that a particular event has occurred.
+  /// Notify the appropriate @c callback in the context of the @c eh
+  /// associated with @c handle that a particular event has occurred.
   int dispatch_socket_event (ACE_EH_Dispatch_Info &dispatch_info);
 
   /// Clear the @a handle from the read_set

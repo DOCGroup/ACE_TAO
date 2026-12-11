@@ -1,14 +1,10 @@
-
-//=============================================================================
 /**
  *  @file     client.cpp
  *
  *    A client program for the Database IDL module
  *
- *  @author  Irfan Pyarali
+ *  @author Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 #include "ace/Read_Buffer.h"

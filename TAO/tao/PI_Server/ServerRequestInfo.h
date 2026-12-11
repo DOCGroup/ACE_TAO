@@ -184,7 +184,8 @@ namespace TAO
     /**
      * @name Helper methods specific to TAO.
      */
-    //@{
+    /// @{
+
     /// Extract the forward object reference from the
     /// @c PortableInterceptor::ForwardRequest exception, and set the
     /// reply status flag accordingly.
@@ -199,7 +200,7 @@ namespace TAO
      */
     void forward_reference (CORBA::Object_ptr obj);
 
-    //@}
+    /// @}
 
     /// Return a reference to the underlying @c TAO_ServerRequest
     /// object.

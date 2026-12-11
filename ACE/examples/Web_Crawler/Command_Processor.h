@@ -27,12 +27,11 @@ class URL;
  *
  * @brief Abstract base class for a command.
  *
- * Each command is executed by a <Command_Processor>.
+ * Each command is executed by a @c Command_Processor.
  */
 class Command
 {
 public:
-  /// Virtual destructor.
   virtual ~Command ();
 
   /// This is the entry point to execute the command.
@@ -45,7 +44,7 @@ public:
  *
  * @brief Defines an API for executing a command on a URL.
  *
- * Each command is executed by a <Command_Processor>.
+ * Each command is executed by a @c Command_Processor.
  */
 class URL_Command : public Command
 {
@@ -78,10 +77,10 @@ public:
   /// Insert a new <Command> into the <Command_Processor>'s queue.
   int insert (Command *);
 
-  /// Execute all the <Commands> in the queue.
+  /// Execute all the @c Commands in the queue.
   int execute ();
 
-  /// Destroy the <Command_Processor>.
+  /// Destroy the @c Command_Processor.
   int destroy ();
 
 protected:
@@ -89,7 +88,8 @@ protected:
   ~Command_Processor ();
 
 private:
-  // @@ You fill in here...
+  /// Commands successfully inserted are destroyed if they remain queued when
+  /// the processor is destroyed.
   ACE_Unbounded_Queue<Command *> url_queue_;
 };
 

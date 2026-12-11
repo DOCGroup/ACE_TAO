@@ -25,7 +25,7 @@ ACE_TMAIN (int, ACE_TCHAR **argv)
   pid_t const pid = ACE_OS::fork ();
   ACE_Log_Msg::instance ()->sync (argv[0]);  // Make %P|%t work right
 
-  if (pid == 0)  // child
+  if (pid == 0)
     {
     ACE_DEBUG ((LM_INFO, ACE_TEXT ("(%P|%t) child waiting\n")));
     ACE_OS::sleep (5);
@@ -120,7 +120,7 @@ ACE_TMAIN (int, ACE_TCHAR **argv)
 
     return result;
     }
-  else  // fork failed
+  else
     {
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) Error: fork failed\n")));
     return 1;

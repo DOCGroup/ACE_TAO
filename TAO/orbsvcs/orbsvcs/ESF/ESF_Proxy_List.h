@@ -31,7 +31,7 @@ template<class PROXY>
 class TAO_ESF_Proxy_List
 {
 public:
-  /// A typedef for the underlying implementaiton class
+  /// An alias for the underlying implementation class
   using Implementation = ACE_Unbounded_Set<PROXY *>;
 
   /// A typedef for the underlying iterator

@@ -149,11 +149,11 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
           print_usage_and_die ();
         break;
       case 'd':
-        //opt_debug = 1;
+          //opt_debug = 1;
         break;
       default:
-        // -c and -i can also be given without a value - if so, it defaults
-        // to defined value.
+          // -c and -i can also be given without a value - if so, it defaults
+          // to defined value.
         const ACE_TCHAR *lastarg = get_opt.argv ()[get_opt.opt_ind () - 1];
         if (ACE_OS::strcmp (get_opt.argv_[get_opt.optind-1], ACE_TEXT ("-i")) == 0)
           {

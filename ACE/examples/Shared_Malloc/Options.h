@@ -10,13 +10,11 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 class Options
-  // = TITLE
-  //   Options Singleton.
 {
 public:
   static Options *instance ();
-  // Return Singleton.
 
+  /// Parses the command-line arguments.
   void parse_args (int argc, ACE_TCHAR *argv[]);
   // Parse the arguments.
 

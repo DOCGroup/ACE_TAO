@@ -47,11 +47,11 @@ public:
 
   bool decompress (ACE_Data_Block **db, TAO_Queued_Data &qd, TAO_ORB_Core &orb_core) override;
 
-  // Compress the @a stream. Starting point of the compression is rd_ptr()
+  /// Compresses the stream, starting at rd_ptr().
   bool marshal_data (TAO_OutputCDR &cdr, TAO_Stub &stub) override;
   bool marshal_data (TAO_OutputCDR &cdr, TAO_ORB_Core &orb_core, TAO_ServerRequest *request) override;
 
-  /// Initialize the BiDIR loader hooks.
+  /// Initialize the ZIOP ORB initializer hooks.
   int init (int argc, ACE_TCHAR* []) override;
 
   void load_policy_validators (TAO_Policy_Validator &validator) override;
@@ -77,10 +77,10 @@ private:
                 ::Compression::CompressorId  compressor_id,
                 ::Compression::CompressionLevel compression_level);
 
-  /// Get the compression low value, returns 0 when it is not set
+  /// Get the compression low value; returns 0 when it is not set.
   CORBA::ULong compression_low_value (CORBA::Policy_ptr policy) const;
 
-    /// Get the compression min ratio value, returns 0 when it is not set
+  /// Get the compression minimum ratio; returns 0 when it is not set.
   Compression::CompressionRatio compression_minratio_value (
     CORBA::Policy_ptr policy) const;
 

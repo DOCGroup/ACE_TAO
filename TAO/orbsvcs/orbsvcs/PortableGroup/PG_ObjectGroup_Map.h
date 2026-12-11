@@ -56,7 +56,7 @@ public:
   /// Reference to the ObjectGroup.
   PortableGroup::ObjectGroup_var object_group;
 
-  /// Unbounded set containing member references and all related
+  /// Set containing member references and all related
   /// information for each member.
   TAO_PG_MemberInfo_Set member_infos;
 

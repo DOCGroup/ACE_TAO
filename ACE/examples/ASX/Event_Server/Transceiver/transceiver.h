@@ -39,7 +39,7 @@ private:
   // Writes data from ACE_STDIN to socket.
   int transmitter ();
 
-  // Parse the command-line arguments.
+  /// Parse the command-line arguments.
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
   // Port number of event server.

@@ -143,7 +143,7 @@ TAO_Notify_ThreadPool_Supplier_Client::create_ec ()
 void
 TAO_Notify_ThreadPool_Supplier_Client::run ()
 {
-  /// First, signal that the supplier is ready.
+  // First, signal that the supplier is ready.
   this->write_ior ();
 
   this->supplier_->run ();

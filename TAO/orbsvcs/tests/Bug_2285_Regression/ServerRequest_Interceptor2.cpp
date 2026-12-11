@@ -104,12 +104,10 @@ TAO249_ServerRequest_Interceptor2::receive_request (
         return;
       }
 
-
-    // This is the offset from UTC to posix - a value less than than this will
-    // indicate posix is (mistakenly) being used
+      // A value below this UTC offset indicates that POSIX time was used.
     TimeBase::TimeT the_seventies = ACE_UINT64_LITERAL (0x1B21DD213814000);
 
-    // @warning - this test is fragile. It will break in 2358 A.D. :-)
+      // @warning This test is fragile and will need updating in 2358 A.D.
     if (last_exp_time <= the_seventies)
       {
         ACE_DEBUG ((LM_ERROR, "Test Failed - REGRESSION !!! Expiration time is in wrong format - it is before 1970 A.D. !!\n"));

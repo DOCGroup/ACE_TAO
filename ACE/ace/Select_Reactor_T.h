@@ -168,8 +168,8 @@ public:
    * @a max_wait_time value is a reference and can therefore never be
    * NULL.
    *
-   * Current <alertable_handle_events> is identical to
-   * <handle_events>.
+   * Current @c alertable_handle_events is identical to
+   * @c handle_events.
    */
   int handle_events (ACE_Time_Value &max_wait_time) override;
   int alertable_handle_events (ACE_Time_Value &max_wait_time) override;
@@ -179,8 +179,8 @@ public:
 
   /**
    * Return the status of Reactor.  If this function returns 0, the reactor is
-   * actively handling events.  If it returns non-zero, <handling_events> and
-   * <handle_alertable_events> return -1 immediately.
+   * actively handling events.  If it returns non-zero, @c handling_events and
+   * @c handle_alertable_events return -1 immediately.
    */
   int deactivated () override;
 
@@ -255,7 +255,7 @@ public:
    * Removes the @a mask binding of @a eh from the Select_Reactor.  If
    * there are no more bindings for this @a eh then it is removed from
    * the Select_Reactor.  Note that the Select_Reactor will call
-   * <ACE_Event_Handler::get_handle> to extract the underlying I/O
+   * @c ACE_Event_Handler::get_handle to extract the underlying I/O
    * handle.
    */
   int remove_handler (ACE_Event_Handler *eh,
@@ -355,7 +355,7 @@ public:
   /**
    * Resets the interval of the timer represented by @a timer_id to
    * @a interval, which is specified in relative time to the current
-   * <gettimeofday>.  If @a interval is equal to
+   * @c gettimeofday.  If @a interval is equal to
    * ACE_Time_Value::zero, the timer will become a non-rescheduling
    * timer.  Returns 0 if successful, -1 if not.
    */
@@ -363,9 +363,9 @@ public:
                                     const ACE_Time_Value &interval) override;
 
   /**
-   * Cancel all <event_handlers> that match the address of
+   * Cancel all @c event_handlers that match the address of
    * @a event_handler.  If @a dont_call_handle_close is 0 then the
-   * <handle_close> method of @a event_handler will be invoked.
+   * @c handle_close method of @a event_handler will be invoked.
    * Returns number of handler's cancelled.
    */
   int cancel_timer (ACE_Event_Handler *event_handler,
@@ -373,12 +373,12 @@ public:
 
   /**
    * Cancel the single ACE_Event_Handler that matches the @a timer_id
-   * value (which was returned from the <schedule> method).  If arg is
+   * value (which was returned from the @c schedule method).  If arg is
    * non-NULL then it will be set to point to the ``magic cookie''
    * argument passed in when the Event_Handler was registered.  This
    * makes it possible to free up the memory and avoid memory leaks.
-   * If @a dont_call_handle_close is 0 then the <handle_close> method
-   * of <event_handler> will be invoked.  Returns 1 if cancellation
+   * If @a dont_call_handle_close is 0 then the @c handle_close method
+   * of @c event_handler will be invoked.  Returns 1 if cancellation
    * succeeded and 0 if the @a timer_id wasn't found.
    */
   int cancel_timer (long timer_id,
@@ -446,11 +446,11 @@ public:
   bool restart (bool r) override;
 
   /// Set position that the main ACE_Select_Reactor thread is requeued in the
-  /// list of waiters during a <notify> callback.
+  /// list of waiters during a @c notify callback.
   void requeue_position (int) override;
 
   /// Get position that the main ACE_Select_Reactor thread is requeued in the
-  /// list of waiters during a <notify> callback.
+  /// list of waiters during a @c notify callback.
   int requeue_position () override;
 
   // = Low-level wait_set mask manipulation methods.
@@ -583,13 +583,13 @@ protected:
   virtual int handler_i (int signum, ACE_Event_Handler ** = nullptr);
 
   /**
-   * Check if there are any HANDLEs enabled in the <ready_set_>, and
+   * Check if there are any HANDLEs enabled in the @c ready_set_, and
    * if so, update the @a handle_set and return the number ready.  If
    * there aren't any HANDLEs enabled return 0.
    */
   virtual int any_ready (ACE_Select_Reactor_Handle_Set &handle_set);
 
-  /// Implement the <any_ready> method, assuming that the Sig_Guard is
+  /// Implement the @c any_ready() method, assuming that the Sig_Guard is
   /// being held
   virtual int any_ready_i (ACE_Select_Reactor_Handle_Set &handle_set);
 
@@ -616,15 +616,15 @@ protected:
 
   /**
    * Dispatch all timer handlers that have expired.  Returns -1 if the
-   * state of the <wait_set_> has changed, else 0.
-   * <number_dispatched> is set to the number of timer handlers
+   * state of the @c wait_set_ has changed, else 0.
+   * @a number_dispatched is set to the number of timer handlers
    * dispatched.
    */
   virtual int dispatch_timer_handlers (int &number_dispatched);
 
   /**
    * Dispatch any notification handlers.  Returns -1 if the state of
-   * the <wait_set_> has changed, else returns number of handlers
+   * the @c wait_set_ has changed, else returns number of handlers
    * notified.
    */
   virtual int dispatch_notification_handlers (ACE_Select_Reactor_Handle_Set &dispatch_set,
@@ -646,8 +646,8 @@ protected:
    * Factors the dispatching of an io handle set (each WRITE, EXCEPT
    * or READ set of handles).  It updates the
    * @a number_of_handlers_dispatched and invokes this->notify_handle
-   * for all the handles in <dispatch_set> using the @a mask,
-   * <ready_set> and @a callback parameters.  Must return -1 if
+   * for all the handles in @c dispatch_set using the @a mask,
+   * @c ready_set and @a callback parameters.  Must return -1 if
    * this->state_changed otherwise it must return 0.
    */
   virtual int dispatch_io_set (int number_of_active_handles,
@@ -666,7 +666,7 @@ protected:
                               ACE_EH_PTMF callback);
 
   /// Enqueue ourselves into the list of waiting threads at the
-  /// appropriate point specified by <requeue_position_>.
+  /// appropriate point specified by @c requeue_position_.
   void renew () override;
 
   /// Synchronization token for the MT_SAFE ACE_Select_Reactor.

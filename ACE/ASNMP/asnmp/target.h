@@ -39,14 +39,13 @@
 #include "asnmp/oid.h"
 #include "asnmp/octet.h"
 
-//----[ enumerated types for SNMP versions ]-------------------------
 enum snmp_version {
    version1,       // 0
    version2c,       // 1 (Cisco IOS does not have IOS v2c agent available yet)
    version3        // 2 (IETF working on this version)
 };
 
-// targets contain the following default properties
+/// Default properties for SNMP targets.
 enum ASNMP_Defs {
   DEF_TIMEOUT = 1,              // unit: seconds
   DEF_RETRIES = 1,              // no retry default
@@ -62,8 +61,6 @@ enum ASNMP_Defs {
 #define READ_COMM_STR "public"
 #define WRITE_COMM_STR "private"
 
-// Abstract class used to provide a virtual interface into Targets
-//
 /**
  * @class SnmpTarget
  *
@@ -103,7 +100,8 @@ public:
   /// change class default
   void set_default_version( const snmp_version v);
 
-  // *** get methods ***
+  /// @name Get methods.
+  /// @{
 
   /// get the retry value
   int get_default_retry() const;
@@ -124,6 +122,7 @@ public:
 
   /// return send retry number for this instancd
   int get_retry() const;
+  /// @}
 
   /**
     * virtual clone operation for creating a new SnmpTarget from an existing
@@ -156,7 +155,8 @@ protected:
   /// instance value the snmp version
   snmp_version version_;
 
-  // class wide default values
+  /// @name Class-wide default values.
+  /// @{
   /// xmit timeout in secs
   static unsigned long default_timeout_;
 
@@ -166,11 +166,9 @@ protected:
   /// snmp protocol version
   static unsigned long default_max_pdu_size_;
   static snmp_version default_version_;
+  /// @}
 };
 
-//----[  UdpTarget class ]----------------------------------------------
-// UDP/IP transport using "community string" based agents  (targets)
-//
 /**
  * @class UdpTarget
  *
@@ -195,7 +193,8 @@ public:
   /// destructor
   ~UdpTarget();
 
-  // ** set ***
+  /// @name Set methods.
+  /// @{
 
   /// set the read community using an OctetStr
   void set_read_community( const OctetStr& new_read_community);
@@ -206,7 +205,9 @@ public:
   /// set the address
   int set_address( UdpAddress &udp_address);
 
-  // ** get ***
+  /// @}
+  /// @name Get methods.
+  /// @{
 
   /// get the read community as an Octet Str object
   void get_read_community( OctetStr& read_community_oct) const;
@@ -216,6 +217,7 @@ public:
 
   /// get the address
   void get_address( UdpAddress& address) const;
+  /// @}
 
   /// all classes constructed will have this read community string
   void set_default_read_community(const OctetStr& rd_community);

@@ -126,8 +126,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
     {
       ACE_OS::sleep (1);
 
-      /// Alternate between letting the CPU sleep and keeping it
-      /// busy.
+      // Alternate between letting the CPU sleep and keeping it busy.
       if (i % 2 == 0)
         {
           ACE_OS::sleep (1);
@@ -140,8 +139,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
             }
         }
 
-      /// Allocate a large string in each of the first 5 loops,
-      /// free them in the last 5 loops.
+      // Allocate a large string in the first five loops and free it later.
       if (i < 5)
         {
           str_array[i] = new char[1024*1024*10];

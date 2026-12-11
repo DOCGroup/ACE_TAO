@@ -37,11 +37,10 @@ public:
   // This is the abstract class method which describes the magazine.
   void title () override;
 
-  // Overload the new/delete opertors so the object will be
-  // created/deleted using the memory allocator associated with the
-  // DLL/SO.
+  /// Overload new and delete so the object uses the memory allocator
+  /// associated with the DLL/SO.
   void *operator new (size_t bytes);
-  // Overloaded new operator, nothrow_t variant.
+  /// Nothrow variant of the overloaded new operator.
   void *operator new (size_t bytes, const std::nothrow_t&);
   void operator delete (void *p, const std::nothrow_t&) noexcept;
   void operator delete (void *ptr);

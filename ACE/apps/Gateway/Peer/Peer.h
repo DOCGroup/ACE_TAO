@@ -8,14 +8,14 @@
  *  gateway (gatewayd) to its various peers (peerd).  The general
  *  collaboration works as follows:
  *
- *  1. <Peer_Acceptor> creates a listener endpoint and waits
+ *  1. @c Peer_Acceptor creates a listener endpoint and waits
  *     passively for gatewayd to connect with it.
  *
- *  2. When a gatewayd connects, <Peer_Acceptor> creates an
- *     <Peer_Handler> object that sends/receives events from
+ *  2. When a gatewayd connects, @c Peer_Acceptor creates an
+ *     @c Peer_Handler object that sends/receives events from
  *     gatewayd on that connection.
  *
- *  3. The <Peer_Handler> waits for gatewayd to inform it of its
+ *  3. The @c Peer_Handler waits for gatewayd to inform it of its
  *     connection ID, which is prepended to all subsequent outgoing
  *     events sent from peerd.
  *
@@ -28,7 +28,7 @@
  *  cannot serve as both a Consumer and Supplier of Events.  This is
  *  because the gatewayd establishes a separate connection for
  *  Suppliers and Consumers and the peerd only maintains a single
- *  <Peer_Handler> object to handle this one connection.  Enhancing
+ *  @c Peer_Handler object to handle this one connection.  Enhancing
  *  this implementation to be both a Consumer and Supplier
  *  simultaneously is straightforward, however.  In addition,
  *  multiple peerd processes can already work together to play these
@@ -110,17 +110,17 @@ protected:
   /// Receive an Peer event from gatewayd.
   virtual int recv (ACE_Message_Block *&mb);
 
-  /// Send an Peer event to gatewayd, using <nonblk_put>.
+  /// Send an Peer event to gatewayd, using @c nonblk_put.
   virtual int send (ACE_Message_Block *mb);
 
-  /// Perform a non-blocking <put>, which tries to send an event to the
+  /// Perform a non-blocking @c put, which tries to send an event to the
   /// gatewayd, but only if it isn't flow controlled.
   virtual int nonblk_put (ACE_Message_Block *mb);
 
   /// Register Consumer subscriptions with the gateway.
   int subscribe ();
 
-  // = Event/state/action handlers.
+  /// Event, state, and action handlers.
   /// Receive a event from stdin and send it to the gateway.
   int transmit_stdin ();
 
@@ -157,7 +157,7 @@ template class ACE_Svc_Export ACE_Acceptor<Peer_Handler, ACE_SOCK_ACCEPTOR>;
  * @class Peer_Acceptor
  *
  * @brief Passively accept connections from gatewayd and dynamically
- * create a new <Peer_Handler> object to communicate with the
+ * create a new @c Peer_Handler object to communicate with the
  * gatewayd.
  */
 class ACE_Svc_Export Peer_Acceptor : public ACE_Acceptor<Peer_Handler, ACE_SOCK_ACCEPTOR>
@@ -176,7 +176,7 @@ public:
   virtual int make_svc_handler (Peer_Handler *&);
 
 private:
-  /// Factor out common code for initializing the <Peer_Acceptor>.
+  /// Factor out common code for initializing the @c Peer_Acceptor.
   int open_acceptor (u_short port);
 
   /// Pointer to <Peer_Handler> allocated just once.
@@ -196,7 +196,7 @@ template class ACE_Svc_Export ACE_Connector<Peer_Handler, ACE_SOCK_CONNECTOR>;
  * @class Peer_Connector
  *
  * @brief Actively establish connections with gatewayd and dynamically
- * create a new <Peer_Handler> object to communicate with the
+ * create a new @c Peer_Handler object to communicate with the
  * gatewayd.
  */
 class ACE_Svc_Export Peer_Connector : public ACE_Connector<Peer_Handler, ACE_SOCK_CONNECTOR>
@@ -211,7 +211,7 @@ public:
   int open (ACE_Reactor * = 0, int = 0);
 
 private:
-  /// Factor out common code for initializing the <Peer_Connector>.
+  /// Factor out common code for initializing the @c Peer_Connector.
   int open_connector (Peer_Handler *&ph, u_short port);
 
   /// Consumer <Peer_Handler> that is connected to a gatewayd.
@@ -245,17 +245,17 @@ public:
   virtual int handle_signal (int signum, siginfo_t *, ucontext_t *);
 
 private:
-  /// Pointer to an instance of our <Peer_Acceptor> that's used to
+  /// Pointer to an instance of our @c Peer_Acceptor that's used to
   /// accept connections and create Consumers.
   Peer_Acceptor consumer_acceptor_;
 
-  /// Pointer to an instance of our <Peer_Acceptor> that's used to
+  /// Pointer to an instance of our @c Peer_Acceptor that's used to
   /// accept connections and create Suppliers.
   Peer_Acceptor supplier_acceptor_;
 
   /**
-   * An instance of our <Peer_Connector>.  Note that one
-   * <Peer_Connector> is used to establish <Peer_Handler>s for both
+   * An instance of our @c Peer_Connector.  Note that one
+   * @c Peer_Connector is used to establish @c Peer_Handler objects for both
    * Consumers and Suppliers.
    */
   Peer_Connector connector_;

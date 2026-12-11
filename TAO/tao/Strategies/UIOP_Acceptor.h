@@ -42,13 +42,9 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Strategies_Export TAO_UIOP_Acceptor : public TAO_Acceptor
 {
 public:
-  // TAO_UIOP_Acceptor (ACE_UNIX_Addr &addr);
-  // Create Acceptor object using addr.
-
   /// Create Acceptor object using addr.
   TAO_UIOP_Acceptor ();
 
-  /// Destructor
   ~TAO_UIOP_Acceptor () override;
 
   using TAO_UIOP_BASE_ACCEPTOR = TAO_Strategy_Acceptor<TAO_UIOP_Connection_Handler, ACE_LSOCK_ACCEPTOR>;
@@ -61,7 +57,7 @@ public:
    *
    * Please check the documentation in Transport_Acceptor.h for details.
    */
-  //@{
+  /// @{
   int open (TAO_ORB_Core *orb_core,
             ACE_Reactor *reactor,
             int version_major,
@@ -83,7 +79,7 @@ public:
 
   int object_key (IOP::TaggedProfile &profile,
                   TAO::ObjectKey &key) override;
-  //@}
+  /// @}
 
 private:
   /// Implement the common part of the open*() methods
@@ -98,7 +94,7 @@ private:
   int parse_options (char const *options);
 
   /// Obtains uiop properties that must be used by this acceptor, i.e.,
-  /// initializes <uiop_properties_>.
+  /// initializes @c uiop_properties_.
   int init_uiop_properties ();
 
   /// Create a UIOP profile representing this acceptor.

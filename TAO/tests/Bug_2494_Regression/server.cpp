@@ -51,12 +51,12 @@ public:
   Worker (Worker &&) = delete;
   Worker &operator= (Worker &&) = delete;
 
+  /// Runs the server event loop.
   int svc () override;
-  // The thread entry point.
 
 private:
+  /// The ORB whose event loop runs in this worker.
   CORBA::ORB_var orb_;
-  // The orb
 };
 
 int

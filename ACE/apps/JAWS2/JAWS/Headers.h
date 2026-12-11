@@ -52,22 +52,21 @@ public:
   JAWS_Headers ();
   ~JAWS_Headers ();
 
+  /// Insert the new data; return 0 on success and -1 on failure.
   int insert (JAWS_Header_Data *new_data);
-  // insert the new data 0 -> success, -1 -> failure
 
+  /// Find a header from the beginning of the list; return nullptr if absent.
   JAWS_Header_Data * find (const char *const &header_name);
-  // find always begins from the beginning of the list
-  // result is NULL if not found
 
+  /// Continue searching from the previous find position; return nullptr if
+  /// absent.
   JAWS_Header_Data * find_next (const char *const &header_name);
-  // behaves like find, but from where that last find left off
-  // result is NULL if not found
 
+  /// Remove all headers matching header_name.
   void remove_all (const char *const &header_name);
-  // remove all headers from list that match header_name
 
+  /// Return an iterator over the header table.
   JAWS_Header_Table_Iterator &iter ();
-  // returns an iterator to the headers container
 
 private:
   JAWS_Header_Table_Iterator iter_;

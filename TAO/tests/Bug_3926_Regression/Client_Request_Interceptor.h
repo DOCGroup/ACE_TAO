@@ -19,7 +19,6 @@ class Client_Request_Interceptor
     public virtual CORBA::LocalObject
 {
 public:
-  /// Constructor.
   Client_Request_Interceptor (char const *orb_id,
                               char const *forward_str);
   Client_Request_Interceptor (Client_Request_Interceptor const &) = delete;
@@ -35,7 +34,7 @@ public:
    * virtual in the abstract base class.  They are the canonical
    * methods required for all client request interceptors.
    */
-  //@{
+  /// @{
   /// Return the name of this ClientRequestinterceptor.
   char *name () override;
 
@@ -50,7 +49,7 @@ public:
   void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
   void receive_other (PortableInterceptor::ClientRequestInfo_ptr ri) override;
-  //@}
+  /// @}
 
 private:
   ///The ID of the ORB this interceptor is registered with.

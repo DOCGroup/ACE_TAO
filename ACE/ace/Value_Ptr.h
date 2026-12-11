@@ -65,10 +65,8 @@ namespace ACE
   class Value_Ptr
   {
   public:
-    /// Constructor.
     explicit Value_Ptr (T * p = nullptr) : p_ (p) {}
 
-    /// Destructor.
     ~Value_Ptr () { delete this->p_; }
 
     /// Deference operator.
@@ -80,18 +78,14 @@ namespace ACE
     /// Non-throwing swap operation used to make assignment strongly
     /// exception-safe.
     /**
-     * @note As implemented, the swap operation may not work correctly
-     *       for @c auto_ptr\<\>s, but why would one use an @c
-     *       auto_ptr\<\> as the template argument for this particular
-     *       template class!?
+     * @note Swapping exchanges the owned pointers. Each @c Value_Ptr
+     *       remains responsible for deleting the pointer it holds.
      */
     void swap (Value_Ptr & other) { std::swap (this->p_, other.p_); }
 
-    /// Copy constructor.
     Value_Ptr (Value_Ptr const & other)
       : p_ (create_from (other.p_)) { }
 
-    /// Assignment operator.
     Value_Ptr & operator= (Value_Ptr const & other)
     {
       // Strongly exception-safe.

@@ -30,7 +30,6 @@
 class EC_Test_Export EC_Counting_Consumer : public POA_RtecEventComm::PushConsumer
 {
 public:
-  /// Constructor
   EC_Counting_Consumer (const char* name);
 
   /// Simple connect/disconnect methods..

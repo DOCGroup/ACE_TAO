@@ -35,7 +35,6 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_MEM_Connector : public ACE_SOCK_Connector
 {
 public:
-  /// Default constructor.
   ACE_MEM_Connector ();
 
   /**
@@ -49,7 +48,7 @@ public:
    *                    the connected socket. That is, if @c remote_sap
    *                    contains an IPv6 address, a socket with family
    *                    PF_INET6 will be used, else it will be PF_INET.
-   *                    @note remote_sap must be an address on the local
+   *                    @note The @a remote_sap must be an address on the local
    *                    host.
    * @param timeout     Pointer to an @c ACE_Time_Value object with amount
    *                    of time to wait to connect. If the pointer is 0
@@ -94,7 +93,7 @@ public:
    *                    the connected socket. That is, if @c remote_sap
    *                    contains an IPv6 address, a socket with family
    *                    PF_INET6 will be used, else it will be PF_INET.
-   *                    @note remote_sap must be an address on the local
+   *                    @note The @a remote_sap must be an address on the local
    *                    host.
    * @param timeout     Pointer to an @c ACE_Time_Value object with amount
    *                    of time to wait to connect. If the pointer is 0
@@ -138,9 +137,11 @@ public:
   /// Set the preferred signaling strategy.
   void preferred_strategy (ACE_MEM_IO::Signal_Strategy strategy);
 
-  // = Meta-type info
+  /// @name Peer types
+  /// @{
   using PEER_ADDR = ACE_INET_Addr;
   using PEER_STREAM = ACE_MEM_Stream;
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;

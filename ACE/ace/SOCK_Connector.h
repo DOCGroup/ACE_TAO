@@ -41,7 +41,6 @@ class ACE_Time_Value;
 class ACE_Export ACE_SOCK_Connector
 {
 public:
-  /// Default constructor.
   ACE_SOCK_Connector ();
 
   /**
@@ -104,6 +103,8 @@ public:
    * @param qos_params  Contains QoS parameters that are passed to the
    *                    IntServ (RSVP) and DiffServ protocols.
    *                    @see ACE_QoS_Params.
+   * @param protocolinfo Protocol information used when creating the socket.
+   * @param g Socket group used for QoS.
    * @param timeout     Pointer to an @c ACE_Time_Value object with amount
    *                    of time to wait to connect. If the pointer is 0
    *                    then the call blocks until the connection attempt
@@ -203,6 +204,8 @@ public:
    * @param qos_params  Contains QoS parameters that are passed to the
    *                    IntServ (RSVP) and DiffServ protocols.
    *                    @see ACE_QoS_Params.
+   * @param protocolinfo Protocol information used when creating the socket.
+   * @param g Socket group used for QoS.
    * @param timeout     Pointer to an @c ACE_Time_Value object with amount
    *                    of time to wait to connect. If the pointer is 0
    *                    then the call blocks until the connection attempt
@@ -242,10 +245,10 @@ public:
                int reuse_addr = 0,
                int perms = 0);
 
-  /// Default destructor.
   ~ACE_SOCK_Connector ();
 
-  // = Completion routine.
+  /// @name Nonblocking connection completion
+  /// @{
   /**
    * Try to complete a nonblocking connection that was begun by a
    * previous call to connect with a {0, 0} ACE_Time_Value timeout.
@@ -264,10 +267,13 @@ public:
 
   /// Resets any event associations on this handle
   bool reset_new_handle (ACE_HANDLE handle);
+  /// @}
 
-  // = Meta-type info
+  /// @name Peer types
+  /// @{
   using PEER_ADDR = ACE_INET_Addr;
   using PEER_STREAM = ACE_SOCK_Stream;
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;
@@ -293,12 +299,12 @@ protected:
                    u_long flags,
                    int reuse_addr);
 
-  /// Perform operations that must be called before <ACE_OS::connect>.
+  /// Perform operations that must be called before @c ACE_OS::connect.
   int shared_connect_start (ACE_SOCK_Stream &new_stream,
                             const ACE_Time_Value *timeout,
                             const ACE_Addr &local_sap);
 
-  /// Perform operations that must be called after <ACE_OS::connect>.
+  /// Perform operations that must be called after @c ACE_OS::connect.
   int shared_connect_finish (ACE_SOCK_Stream &new_stream,
                              const ACE_Time_Value *timeout,
                              int result);

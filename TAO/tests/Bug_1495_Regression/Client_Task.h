@@ -22,7 +22,6 @@
 class Client_Task : public ACE_Task_Base
 {
  public:
-  /// Constructor
   Client_Task (ACE_TCHAR const *input,
                CORBA::ORB_ptr corb,
                ACE_Thread_Manager *thr_mgr);
@@ -35,7 +34,7 @@ class Client_Task : public ACE_Task_Base
   int svc () override;
 
 private:
-  /// File to read in the remote IOR.
+  /// Borrowed command-line path; argv outlives this task.
   ACE_TCHAR const *input_;
 
   /// Client ORB.

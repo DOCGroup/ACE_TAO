@@ -37,10 +37,10 @@ template class ACE_Svc_Export ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>;
  * @class ACE_Name_Handler
  *
  * @brief Product object created by <ACE_Name_Acceptor>.  An
- * <ACE_Name_Handler> exchanges messages with a <ACE_Name_Proxy>
+ * @c ACE_Name_Handler exchanges messages with a @c ACE_Name_Proxy
  * object on the client-side.
  *
- * This class is the main workhorse of the <ACE_Name_Server>.  It
+ * This class is the main workhorse of the @c ACE_Name_Server.  It
  * handles client requests to bind, rebind, resolve, and unbind
  * names.  It also schedules and handles timeouts that are used to
  * support "timed waits."  Clients used timed waits to bound the
@@ -61,8 +61,8 @@ public:
   /// Default constructor.
   ACE_Name_Handler (ACE_Thread_Manager * = 0);
 
-  /// Activate this instance of the <ACE_Name_Handler> (called by the
-  /// <ACE_Strategy_Acceptor>).
+  /// Activate this instance of the @c ACE_Name_Handler (called by the
+  /// @c ACE_Strategy_Acceptor).
   virtual int open (void * = 0);
 
 protected:
@@ -93,7 +93,7 @@ protected:
   /// Return the underlying <ACE_HANDLE>.
   virtual ACE_HANDLE get_handle () const;
 
-  /// Callback method invoked by the <ACE_Reactor> when client events
+  /// Callback method invoked by the @c ACE_Reactor when client events
   /// arrive.
   virtual int handle_input (ACE_HANDLE);
 
@@ -179,7 +179,7 @@ private:
  * @class ACE_Name_Acceptor
  *
  * @brief This class contains the service-specific methods that can't
- * easily be factored into the <ACE_Strategy_Acceptor>.
+ * easily be factored into the @c ACE_Strategy_Acceptor.
  */
 class ACE_Name_Acceptor : public ACE_Strategy_Acceptor<ACE_Name_Handler, ACE_SOCK_ACCEPTOR>
 {

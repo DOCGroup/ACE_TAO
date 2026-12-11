@@ -166,11 +166,11 @@ namespace ACE
 
               virtual std::istream& handle_get_request (const URL& url);
 /*
-              virtual std::istream& handle_post_request (const URL& url,
-                                                         const PostData& post_data);
+              virtual std::istream& handle_post_request (URL const& url,
+                                                         PostData const& post_data);
 
-              virtual std::istream& handle_put_request (const URL& url,
-                                                        std::istream* put_data = 0);
+              virtual std::istream& handle_put_request (URL const& url,
+                                                        std::istream* put_data = nullptr);
 */
 
               class ACE_INET_Export HttpConnectionKey

@@ -34,29 +34,28 @@ class TAO_MProfile;
 /**
  * @class TAO_CORBALOC_Parser
  *
- * @brief Implements the <corbaloc:> IOR format
+ * @brief Implements the @c corbaloc: IOR format
  *
- * This class implements the <corbaloc:> IOR format.
+ * This class implements the @c corbaloc: IOR format.
  * It is dynamically loaded by the ORB and used to parse the
- * string to separate the individual <obj_addr> from the list of object
- * addresses <obj_addr_list>.
+ * string to separate the individual @c obj_addr from the list of object
+ * addresses @c obj_addr_list.
  */
 class TAO_CORBALOC_Parser : public TAO_IOR_Parser
 {
 public:
-  /// Constructor
   TAO_CORBALOC_Parser () = default;
 
-  /// The destructor
   ~TAO_CORBALOC_Parser () override = default;
 
-  /// = The IOR_Parser methods, please read the documentation in
-  ///   IOR_Parser.h
+  /// @name IOR_Parser methods
+  /// @{
   bool match_prefix (const char *ior_string) const override;
 
   /// Parse the ior-string that is passed.
   CORBA::Object_ptr parse_string (const char *ior,
                                   CORBA::ORB_ptr orb) override;
+  /// @}
 
 private:
   /**

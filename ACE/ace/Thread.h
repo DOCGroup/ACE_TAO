@@ -41,10 +41,10 @@ struct cancel_state
  *
  * This class provides a common interface that is mapped onto
  * POSIX Pthreads, Win32 threads, VxWorks
- * threads, or pSoS threads.  Note, however, that it is
- * generally a better idea to use the ACE_Thread_Manager
- * programming API rather than the <ACE_Thread> API since the
- * thread manager is more powerful.
+ * threads, or pSoS threads.
+ * @note It is generally a better idea to use the ACE_Thread_Manager
+ * programming API rather than the @c ACE_Thread API since the thread
+ * manager is more powerful.
  */
 class ACE_Export ACE_Thread
 {
@@ -52,19 +52,19 @@ public:
   /**
    * Creates a new thread having @a flags attributes and running @a func
    * with @a args (if @a thread_adapter is non-0 then @a func and @a args
-   * are ignored and are obtained from @a thread_adapter>.  @a thr_id
+   * are ignored and are obtained from @a thread_adapter).  @a thr_id
    * and @a t_handle are set to the thread's ID and handle (?),
    * respectively.  The thread runs at @a priority priority (see
    * below).
    *
    * The @a flags are a bitwise-OR of the following:
-   * = BEGIN<INDENT>
+   * @code
    * THR_CANCEL_DISABLE, THR_CANCEL_ENABLE, THR_CANCEL_DEFERRED,
    * THR_CANCEL_ASYNCHRONOUS, THR_BOUND, THR_NEW_LWP, THR_DETACHED,
    * THR_SUSPENDED, THR_DAEMON, THR_JOINABLE, THR_SCHED_FIFO,
    * THR_SCHED_RR, THR_SCHED_DEFAULT, THR_EXPLICIT_SCHED,
    * THR_SCOPE_SYSTEM, THR_SCOPE_PROCESS
-   * = END<INDENT>
+   * @endcode
    *
    * By default, or if @a priority is set to
    * ACE_DEFAULT_THREAD_PRIORITY, an "appropriate" priority value for
@@ -76,7 +76,7 @@ public:
    * EXTREMELY implementation-dependent, and are probably best
    * avoided.
    *
-   * Note that @a thread_adapter is always deleted when @a spawn
+   * @note @a thread_adapter is always deleted when @a spawn
    * is called, so it must be allocated with global operator new.
    */
   static int spawn (ACE_THR_FUNC func,

@@ -50,19 +50,19 @@ public:
   /// Create the Object Group using the Load Manager Reference.
   int create_object_group ();
 
-  /// register the servants with the object group.
+  /// Register a servant with the object group.
   int register_servant (Basic *servant, const char *loc);
 
   /// obtain the name service facade
   TAO_Naming_Client& name_svc ();
 
-  /// for servants to register to the initialised ORB.
+  /// Return the ORB used by this server.
   CORBA::ORB_ptr orb ();
 
-  /// for servants to get the reference for object_group.
+  /// Return the current object group reference.
   CORBA::Object_ptr object_group ();
 
-  /// for servants to get the reference for object_group.
+  /// Return the Naming Manager reference.
   FT_Naming::NamingManager_ptr naming_manager ();
 
 private:

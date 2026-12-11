@@ -30,8 +30,8 @@ class TAO_FT_Invocation_Endpoint_Selector;
 /**
  * @class TAO_FT_Endpoint_Selector_Factory
  *
- * @brief Factory for initializing <Endpoint_Selection_State> and
- * obtaining appropriate <Invocation_Endpoint_Selector>.
+ * @brief Factory for initializing @c Endpoint_Selection_State and
+ * obtaining the appropriate @c Invocation_Endpoint_Selector.
  *
  * This class is specifically for the FT_Service in TAO to return the
  * right factory
@@ -41,7 +41,6 @@ class TAO_FT_ClientORB_Export TAO_FT_Endpoint_Selector_Factory
   : public TAO_Endpoint_Selector_Factory
 {
 public:
-  /// Constructor.
   TAO_FT_Endpoint_Selector_Factory ();
 
   /// Destructor.

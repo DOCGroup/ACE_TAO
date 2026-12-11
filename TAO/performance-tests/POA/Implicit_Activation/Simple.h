@@ -18,7 +18,7 @@ public:
   /// Constructor
   Simple ();
 
-  // = The skeleton methods
+  /// The skeleton methods
 
   virtual void destroy ();
 };

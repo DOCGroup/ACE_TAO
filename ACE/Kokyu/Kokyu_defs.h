@@ -23,22 +23,21 @@
 namespace Kokyu
 {
   using Priority_t = long;
-  using Deadline_t = ACE_Time_Value; //absolute deadline
-  using Execution_Time_t = ACE_Time_Value; //execution time
-  //typedef int Guid_t;
+  /// Absolute deadline.
+  using Deadline_t = ACE_Time_Value;
+  /// Execution time.
+  using Execution_Time_t = ACE_Time_Value;
 
+  /// Type of prioritization strategy to use for a dispatching queue.
   enum Dispatching_Type_t
-    // Defines the type of prioritization strategy
-    // to be used by a dispatching queue
     {
       FIFO_DISPATCHING,
       DEADLINE_DISPATCHING,
       LAXITY_DISPATCHING
     };
 
+  /// Criticality of an operation for dynamic scheduling.
   enum Criticality_t
-    // Defines the criticality of the operation.
-    // For use with Dynamic Scheduler.
     {
       VERY_LOW_CRITICALITY,
       LOW_CRITICALITY,
@@ -47,11 +46,9 @@ namespace Kokyu
       VERY_HIGH_CRITICALITY
     };
 
+  /// Importance used by RtecScheduler as a tie-breaker when other scheduling
+  /// parameters are equal.
   enum Importance_t
-    // Defines the importance of the operation,
-    // which can be used by the RtecScheduler as a
-    // "tie-breaker" when other scheduling
-    // parameters are equal.
     {
       VERY_LOW_IMPORTANCE,
       LOW_IMPORTANCE,

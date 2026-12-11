@@ -34,10 +34,8 @@
 class Echo_Handler : public ACE_Event_Handler
 {
 public:
-  /// Default constructor
   Echo_Handler ();
 
-  /// Destructor
   virtual ~Echo_Handler ();
 
   /**
@@ -45,17 +43,17 @@ public:
    * SINGLE echo-point (supposed to be a really reliable, like hub,
    * router).
    *
-   * <reactor> - to be used for demultiplexing of any input and
+   * @a reactor to be used for demultiplexing of any input and
    * timeout
-   * <reply_wait> - time to wait for reply
-   * <remote_addr> - pointer to the remote address to sent to ICMP
-   * ECHO_CHECK datagram
-   * <success_status> - a pointer to char to be set as a 0 - on
+   * @a reply_wait time to wait for reply
+   * @a remote_addr the remote address to which ICMP ECHO_CHECK
+   * datagrams are sent
+   * @a success_status a pointer to ACE_TCHAR to be set as a 0 - on
    * success, and 1 - when failed
-   * <max_attempts_num> - maximum number of attempts to perform
-   * <local_addr> - the local address to bind the underlaying
+   * @a max_attempts_num maximum number of attempts to perform
+   * @a local_addr the local address to bind the underlaying
    * ACE::Ping_Socket; useful for checks of local network adapters
-   * <connect_to_remote> - whether to connect the underlaying
+   * @a connect_to_remote whether to connect the underlaying
    * ACE::Ping_Socket to the remote address (1), or not (0)
    */
   int open (ACE_Reactor * const    reactor,
@@ -70,16 +68,16 @@ public:
    * Initialization of a handler, performing echo-checks against
    * MULTIPLE echo-points.
    *
-   * <reactor> - to be used for demultiplexing of any input and
+   * @a reactor to be used for demultiplexing of any input and
    * timeout;
-   * <reply_wait> - time to wait for reply;
-   * <remote_addrs> - an array of remote addresses to sent to ICMP
-   * ECHO_CHECK datagram;
-   * <success_status> - an array of chars, each of them representing
+   * @a reply_wait time to wait for reply;
+   * @a remote_addrs an array of remote addresses to which ICMP
+   * ECHO_CHECK datagrams are sent;
+   * @a success_status an array of ACE_TCHAR values, each of them representing
    * a respective remote address to be set as a 0 - on success, and
    * 1 - when failed;
-   * <max_attempts_num> - maximum number of attempts to perform;
-   * <local_addr> - the local address to bind the underlaying
+   * @a max_attempts_num maximum number of attempts to perform;
+   * @a local_addr the local address to bind the underlaying
    * ACE::Ping_Socket; useful for checks of the local network adapters
    * connectivity;
    */
@@ -153,11 +151,8 @@ private:
   int connect_to_remote_;
 };
 
-
-/*
- * Class Stop_Handler - the most important class of the process.
- * Knows how to stop all this business.
- */
+/// Class Stop_Handler - the most important class of the process.
+/// Knows how to stop all this business.
 class Stop_Handler : public ACE_Event_Handler
 {
 public:
@@ -173,7 +168,7 @@ public:
   // Destructor.
   virtual ~Stop_Handler ();
 
-  // Initialization. Registers this for SIGINT, SIGTERM and SIGQUIT.
+  /// Initialization. Registers this for SIGINT, SIGTERM and SIGQUIT.
   virtual int open ();
 
   // De-registers this from the reactor and stops reactors event_loop.
@@ -189,10 +184,10 @@ public:
   virtual int handle_timeout (ACE_Time_Value const & current_time,
                               void const * act = 0);
 
-  // Register handler with us for stopping.
+  /// Register handler with us for stopping.
   virtual int register_handler (ACE_Event_Handler * handler);
 
-  // Unregister handler, registered before with us for stopping.
+  /// Unregister handler, registered before with us for stopping.
   virtual int unregister_handler (ACE_Event_Handler * handler);
 
 private:
@@ -201,10 +196,10 @@ private:
       HANDLERS_TO_STOP_TABLE_SIZE = 10
     };
 
-  // Flag to prevent multiple dispatching of handle_input ().
+  /// Flag to prevent multiple dispatching of handle_input ().
   counter_sig counter_;
 
-  // Table to place here pointers to all tasks in the process.
+  /// Table to place here pointers to all tasks in the process.
   ACE_Event_Handler * handlers_to_stop_[HANDLERS_TO_STOP_TABLE_SIZE];
 
   ACE_Sig_Set registered_signals_;
@@ -217,13 +212,11 @@ private:
 class Repeats_Handler : public ACE_Event_Handler
 {
 public:
-  // Constructor.
   Repeats_Handler ();
 
-  // Destructor.
   virtual ~Repeats_Handler ();
 
-  // Initialization.
+  /// Initialization.
   virtual int open (Echo_Handler *check_handler,
                     ACE_Reactor * const reactor = ACE_Reactor::instance (),
                     unsigned int seconds_timer = 60);
@@ -236,13 +229,13 @@ public:
                               void const * act = 0);
 
 private:
-  // an instance of a handler
+  /// an instance of a handler
   Echo_Handler * check_handler_;
 
-  // timer in seconds to repeat the checks
+  /// timer in seconds to repeat the checks
   unsigned int seconds_timer_;
 
-  // counts repeats
+  /// counts repeats
   unsigned long counter_;
 };
 

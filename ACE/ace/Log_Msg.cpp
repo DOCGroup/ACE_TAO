@@ -896,14 +896,16 @@ ACE_Log_Msg::open (const ACE_TCHAR *prog_name,
  *   'i', 'd': print a decimal number
  *   'I', indent according to nesting depth
  *   'e', 'E', 'f', 'F', 'g', 'G': print a double
+ *   'H': print an ACE_HANDLE
  *   'l', print line number where an error occurred.
+ *   'L': length modifier for signed or unsigned long integer conversions
  *   'M': print the name of the priority of the message.
- *   'm': Return the message corresponding to errno value, e.g., as done by <strerror>
+ *   'm': Return the message corresponding to errno value, e.g., as done by @c strerror
  *   'N': print file name where the error occurred.
- *   'n': print the name of the program (or "<unknown>" if not set)
+ *   'n': print the name of the program (or "&lt;unknown&gt;" if not set)
  *   'o': print as an octal number
  *   'P': format the current process id
- *   'p': format the appropriate errno message from sys_errlist, e.g., as done by <perror>
+ *   'p': format the appropriate errno message from sys_errlist, e.g., as done by @c perror
  *   'Q': print out the uint64 number
  *   'q': print out the int64 number
  *   '@': print a void* pointer (in hexadecimal)
@@ -1139,7 +1141,6 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
           *fp++ = *format_str++;   // Copy in the %
           --fspace;
 
-          // Initialization to satisfy VC6
           int tmp_indent = 0;
           // Work through the format string to copy in the format
           // from the caller. While it's going across, extract ints

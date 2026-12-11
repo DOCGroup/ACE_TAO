@@ -35,7 +35,7 @@ public:
   /// Used to force the initialization of the ORB code.
   static int static_init ();
 
-  /// Initialize the Diffserv loader hooks.
+  /// Register the DiffServ ORB initializer.
   int init (int argc, ACE_TCHAR* []) override;
 
 private:

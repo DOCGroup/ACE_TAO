@@ -50,7 +50,7 @@ public:
    * Methods required by the PortableServer::ServantLocator
    * interface.
    */
-  //@{
+  /// @{
   /// Clients requests are forwarded via the
   /// PortableServer::ForwardRequest exception thrown in this method.
   PortableServer::Servant preinvoke (
@@ -72,7 +72,7 @@ public:
   TAO_LB_MemberLocator & operator= (TAO_LB_MemberLocator const &) = delete;
   TAO_LB_MemberLocator & operator= (TAO_LB_MemberLocator &&) = delete;
 
-  //@}
+  /// @}
 
 private:
   /// The load balancer/manager implementation.

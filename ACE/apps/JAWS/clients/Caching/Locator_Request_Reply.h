@@ -30,14 +30,13 @@ public:
   /// Default ctor.
   ACE_URL_Locator_Request ();
 
-  /// Default dtor.
   ~ACE_URL_Locator_Request ();
 
   /**
    * Query the locator for HTTP with designate properties (none, some,
    * or all).  The locator being queried will return a sequence of
-   * offers with <how_many> offers in it.  This interface allocates
-   * <offer> so users must deallocate it after use.
+   * offers with @c how_many offers in it.  This interface allocates
+   * @c offer so users must deallocate it after use.
    */
   int url_query (const int how,
                  const ACE_URL_Property_Seq &pseq,
@@ -96,13 +95,12 @@ protected:
   /// this request.
   size_t size ();
 
+  /// Bit masks identifying which request fields are present.
   enum {
     VALID_SEQ1 = 0x1,
     VALID_SEQ2 = 0X2,
     VALID_OFFER = 0X4
   };
-  // These constants used to indicate which pointers are valid.
-
   /// Request type code.
   u_int code_;
 
@@ -146,10 +144,8 @@ protected:
 class ACE_Svc_Export ACE_URL_Locator_Reply
 {
 public:
-  /// Default ctor.
   ACE_URL_Locator_Reply ();
 
-  /// Default dtor.
   ~ACE_URL_Locator_Reply ();
 
   /// Setup a reply message for EXPORT, WITHDRAW, or MODIFY operations.
@@ -175,7 +171,7 @@ public:
    */
   size_t decode (void *buffer);
 
-  // Accessor function.
+  /// Accessors for reply fields.
   const size_t num_offers () const;
   const ACE_URL_Offer *offer () const;
   const ACE_URL_Offer_Seq *offers () const;
@@ -191,12 +187,11 @@ protected:
   /// this request.
   size_t size ();
 
+  /// Bit masks identifying which reply fields are present.
   enum {
     VALID_OFFER = 0x1,
     VALID_OFFERS = 0x2
   };
-  // Valid pointer masks.
-
   /// Holds the original op code.
   u_int code_;
 

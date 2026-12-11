@@ -1,16 +1,14 @@
-//=============================================================================
 /**
  *  @file    Bound_Ptr_Test.cpp
  *
- *  This example tests the <ACE_Strong_Bound_Ptr> and
- *  <ACE_Weak_Bound_Ptr> and illustrates how they may be dispersed
+ *  This example tests the @c ACE_Strong_Bound_Ptr and
+ *  @c ACE_Weak_Bound_Ptr and illustrates how they may be dispersed
  *  between multiple threads using an implementation of the Active
  *  Object pattern, which is available in the POSA2 book
  *  <http://www.dre.vanderbilt.edu/~schmidt/POSA>.
  *
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/Null_Mutex.h"
@@ -167,7 +165,7 @@ Printer::print ()
 /**
  * @class Method_Request_print
  *
- * @brief Reification of the <print> method.
+ * @brief Reification of the @c print() method.
  */
 class Method_Request_print : public ACE_Method_Request
 {
@@ -210,7 +208,7 @@ Method_Request_print::call ()
 /**
  * @class Method_Request_end
  *
- * @brief Reification of the <end> method.
+ * @brief Reification of the @c end() method.
  */
 class Method_Request_end : public ACE_Method_Request
 {
@@ -242,7 +240,6 @@ Method_Request_end::call ()
   return -1;
 }
 
-// Constructor
 // Associates the activation queue with this task's message queue,
 // allowing easy access to the message queue for shutting it down
 // when it's time to stop this object's service threads.
@@ -252,8 +249,6 @@ Scheduler::Scheduler ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Scheduler created\n")));
 }
-
-// Destructor
 
 Scheduler::~Scheduler ()
 {

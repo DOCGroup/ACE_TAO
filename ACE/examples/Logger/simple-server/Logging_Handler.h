@@ -28,8 +28,8 @@
  *
  * This class demonstrates how to receive messages from remote
  * clients using the notification mechanisms in the
- * <ACE_Reactor>.  In addition, it also illustrates how to
- * utilize the <ACE_Reactor> timer mechanisms, as well.
+ * @c ACE_Reactor.  In addition, it also illustrates how to
+ * utilize the @c ACE_Reactor timer mechanisms, as well.
  */
 class Logging_Handler : public ACE_Event_Handler
 {
@@ -51,7 +51,7 @@ protected:
                     ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override;
   int handle_timeout (const ACE_Time_Value &tv, const void *arg) override;
 
-  // = Really should be private...
+  /// Really should be private...
   /// Ensure dynamic allocation.
   virtual ~Logging_Handler ();
 

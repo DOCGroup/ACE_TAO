@@ -29,13 +29,13 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
   Encapsulate flags used for creating threads with \a
   ACE_OS::thr_create and \a ACE_Task::activate.
 
-  \note On platforms that do not support the thread schedulers, the
+  @note On platforms that do not support the thread schedulers, the
   ACE OS adaptation layer preserves the symbols for THR_SCHED_*, but
   defines them as zero.  Thus, on such platforms, setting a scheduler
   in the flags, then inquiring for the scheduler type will yield the
   same result as an unknown or unset scheduler.
 
-  \bugs This should really be part of ACE or ACE_OS, and maybe someday
+  @bug This should really be part of ACE or ACE_OS, and maybe someday
   it will, but right now it's not.
 
 */
@@ -92,8 +92,11 @@ public:
 
   struct Supported_Flag
   {
+    /// Flag name, e.g., THR_NEW_LWP.
     const char* n; /// Flag name, e.g., THR_NEW_LWP
-    long        v; /// Flag value, i.e., actual symbol
+
+    /// Flag value, i.e., actual symbol.
+    long        v;
   };
 
   // TETFSF == TAO_EC_THREAD_FLAGS_SUPPORTED_FLAGS

@@ -1,12 +1,8 @@
-
-//=============================================================================
 /**
- *  @file   test_i.h
+ * @file test_i.h
  *
- *  @author Carlos O'Ryan
+ * @author Carlos O'Ryan
  */
-//=============================================================================
-
 
 #ifndef TAO_TIMEOUT_TEST_I_H
 #define TAO_TIMEOUT_TEST_I_H
@@ -30,10 +26,12 @@ public:
   Simple_Server_i (Simple_Server_i &&) = delete;
   Simple_Server_i &operator= (Simple_Server_i &&) = delete;
 
-  // = The Simple_Server methods.
+  /// @name Simple_Server methods
+  /// @{
   CORBA::Long echo (CORBA::Long x,
                     CORBA::Long msecs) override;
   void shutdown () override;
+  /// @}
 
 private:
   /// The ORB

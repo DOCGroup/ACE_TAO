@@ -90,7 +90,7 @@ public:
   CORBA::UShort port () override;
   void port (CORBA::UShort p) override;
 
-  // Protocol tag get operator, inherited from EndpointValueBase
+  /// Protocol tag getter inherited from EndpointValueBase.
   CORBA::ULong protocol_tag () override;
 
 private:

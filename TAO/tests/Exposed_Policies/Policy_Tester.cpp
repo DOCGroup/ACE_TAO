@@ -127,14 +127,14 @@ Policy_Tester::create_objects ()
     this->rt_orb_->create_priority_model_policy (RTCORBA::SERVER_DECLARED,
                                                  priority);
 
-      // Create priority Banded Connection Policy.
+  // Create priority Banded Connection Policy.
   RTCORBA::PriorityBands poa_priority_bands =
     this->rt_poa_properties_->priority_bands ();
 
   poa_policy_list[1] =
     this->rt_orb_->create_priority_banded_connection_policy (poa_priority_bands);
 
-      // Client Protocol Policy.
+  // Client Protocol Policy.
   RTCORBA::ProtocolList protocol_list;
   protocol_list.length (1);
 

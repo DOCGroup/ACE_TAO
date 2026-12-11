@@ -64,7 +64,7 @@ namespace CORBA
    * the feature may eventaully disappear from CORBA.  It is
    * implemented only to make the arg list of
    * CORBA::Object::_create_request() compliant. The only (pointer)
-   * value that should be passed is 0.
+   * value that should be passed is nullptr.
    */
   class TAO_DynamicInterface_Export Context
   {
@@ -80,8 +80,7 @@ namespace CORBA
     CORBA::ULong _incr_refcount ();
     CORBA::ULong _decr_refcount ();
 
-    // = All the spec-required functions below will just throw a
-    //   CORBA::NO_IMPLEMENT exception and do nothing else.
+    /// These specification-required operations throw CORBA::NO_IMPLEMENT.
 
     char const* context_name () const;
 
@@ -146,7 +145,7 @@ namespace CORBA
     /// Return null pointer of this type.
     static ContextList_ptr _nil ();
 
-    /// Add a string to the list.
+    /// Duplicate a string and add it to the list.
     void add (char *ctx);
 
     /// Add and consume a string to the list.

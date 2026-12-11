@@ -11,6 +11,7 @@
 #include "ace/Svc_Handler.h"
 #include "ace/Sig_Adapter.h"
 
+/// Performs service work after the one-shot acceptor accepts a connection.
 template <typename PEER_STREAM>
 class Svc_Handler : public ACE_Svc_Handler <PEER_STREAM, ACE_NULL_SYNCH>
 {
@@ -68,14 +69,12 @@ private:
   using inherited = ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>;
 
   typename PEER_ACCEPTOR::PEER_ADDR server_addr_;
-  // Address of this server.
 
+  /// Options used by this server.
   ACE_Synch_Options options_;
-  // Options that this server is using.
 
+  /// Tracks shutdown after receipt of SIGINT.
   ACE_Sig_Adapter done_handler_;
-  // Keeps track of when we shut down due to receipt of the SIGINT
-  // signal.
 };
 
 #include "CPP-acceptor.cpp"

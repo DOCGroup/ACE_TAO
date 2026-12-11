@@ -21,7 +21,7 @@ public:
   // The thread entry point.
 
 public:
-  // The orb
+  /// ORB used by this worker.
   CORBA::ORB_var orb_;
 };
 

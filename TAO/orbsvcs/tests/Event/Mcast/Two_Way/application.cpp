@@ -96,7 +96,7 @@ private:
   };
 
   /// Helpers.
-  //@{
+  /// @{
   /// Verify that arguments are not nil and store their values.
   int check_args (CORBA::ORB_var orb,
                   RtecEventChannelAdmin::EventChannel_var ec);
@@ -111,7 +111,7 @@ private:
   int register_for_timeouts ();
   /// Deregister from reactor.
   void stop_timeouts ();
-  //@}
+  /// @}
 
   /// Flag indicating whether this object has been fully initialized.
   int initialized_;

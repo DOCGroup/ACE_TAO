@@ -40,10 +40,8 @@ class TAO_RTCORBA_Export TAO_RT_Thread_Lane_Resources_Manager :
   public TAO_Thread_Lane_Resources_Manager
 {
 public:
-  /// Constructor.
   explicit TAO_RT_Thread_Lane_Resources_Manager (TAO_ORB_Core &orb_core);
 
-  /// Destructor.
   ~TAO_RT_Thread_Lane_Resources_Manager () override;
 
   /// Finalize resources.
@@ -63,14 +61,14 @@ public:
   int is_collocated (const TAO_MProfile &mprofile) override;
 
   /// @name Accessors
-  // @{
+  /// @{
   TAO_Thread_Lane_Resources &lane_resources () override;
 
   TAO_Thread_Lane_Resources &default_lane_resources () override;
 
   TAO_Thread_Pool_Manager &tp_manager ();
 
-  // @}
+  /// @}
 
 private:
   TAO_RT_Thread_Lane_Resources_Manager &operator= (
