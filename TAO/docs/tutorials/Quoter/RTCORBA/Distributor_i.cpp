@@ -350,9 +350,7 @@ StockDistributorHome_i::StockDistributorHome_i (CORBA::ORB_ptr orb)
 }
 
 // Implementation skeleton destructor
-StockDistributorHome_i::~StockDistributorHome_i ()
-{
-}
+StockDistributorHome_i::~StockDistributorHome_i () = default;
 
 ::Stock::StockDistributor_ptr
 StockDistributorHome_i::create ()

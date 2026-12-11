@@ -76,6 +76,4 @@ PM_Server::PM_Server ()
 {
 }
 
-PM_Server::~PM_Server ()
-{
-}
+PM_Server::~PM_Server () = default;

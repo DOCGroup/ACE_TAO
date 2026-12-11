@@ -38,9 +38,7 @@ TAO_Notify_SupplierAdmin::get_admin_type_name () const
   return "supplier_admin";
 }
 
-TAO_Notify_SupplierAdmin::~TAO_Notify_SupplierAdmin ()
-{
-}
+TAO_Notify_SupplierAdmin::~TAO_Notify_SupplierAdmin () = default;
 
 void
 TAO_Notify_SupplierAdmin::init (TAO_Notify_EventChannel *ec)

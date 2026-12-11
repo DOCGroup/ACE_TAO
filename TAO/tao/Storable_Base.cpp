@@ -60,9 +60,7 @@ Storable_Exception (const ACE_CString & file_name)
 }
 
 TAO::Storable_Exception::
-~Storable_Exception ()
-{
-}
+~Storable_Exception () = default;
 
 const ACE_CString &
 TAO::Storable_Exception::get_file_name () const

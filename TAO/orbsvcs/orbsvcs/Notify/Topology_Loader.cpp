@@ -6,9 +6,7 @@ TAO_Notify::Topology_Loader::Topology_Loader ()
 {
 }
 
-TAO_Notify::Topology_Loader::~Topology_Loader ()
-{
-}
+TAO_Notify::Topology_Loader::~Topology_Loader () = default;
 
 void
 TAO_Notify::Topology_Loader::close ()

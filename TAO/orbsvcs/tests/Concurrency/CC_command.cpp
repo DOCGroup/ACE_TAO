@@ -20,9 +20,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_string.h"
 
-CC_Command::~CC_Command()
-{
-}
+CC_Command::~CC_Command() = default;
 
 int CC_Command::execute()
 {

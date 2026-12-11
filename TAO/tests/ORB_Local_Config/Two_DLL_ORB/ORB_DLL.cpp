@@ -13,9 +13,7 @@ Abstract_Worker::Abstract_Worker (const ACE_TCHAR *s)
 }
 
 //
-Abstract_Worker::~Abstract_Worker ()
-{
-}
+Abstract_Worker::~Abstract_Worker () = default;
 
 //
 Service_Config_ORB_DLL::Service_Config_ORB_DLL ()
@@ -26,9 +24,7 @@ Service_Config_ORB_DLL::Service_Config_ORB_DLL ()
 }
 
 //
-Service_Config_ORB_DLL::~Service_Config_ORB_DLL ()
-{
-}
+Service_Config_ORB_DLL::~Service_Config_ORB_DLL () = default;
 
 //
 int

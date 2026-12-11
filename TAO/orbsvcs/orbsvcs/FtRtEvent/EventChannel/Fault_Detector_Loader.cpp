@@ -21,9 +21,7 @@ namespace FTRTEC {
   {
   }
 
-  Fault_Detector_Loader::~Fault_Detector_Loader ()
-  {
-  }
+  Fault_Detector_Loader::~Fault_Detector_Loader () = default;
 
   int
   Fault_Detector_Loader::init (int argc, ACE_TCHAR* argv[])

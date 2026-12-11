@@ -132,9 +132,7 @@ Network_Listener::Network_Listener ()
   ACE_TEST_ASSERT (result == 0);
 }
 
-Network_Listener::~Network_Listener ()
-{
-}
+Network_Listener::~Network_Listener () = default;
 
 ACE_HANDLE
 Network_Listener::get_handle () const

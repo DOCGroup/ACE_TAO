@@ -8,9 +8,7 @@ ClientTask::ClientTask()
 {
 }
 
-ClientTask::~ClientTask()
-{
-}
+ClientTask::~ClientTask() = default;
 
 void
 ClientTask::add_engine(ClientEngine* engine)

@@ -204,9 +204,7 @@ namespace ACE
       }
 
     template <class STREAM_HANDLER>
-    BidirStreamBuffer<STREAM_HANDLER>::~BidirStreamBuffer ()
-      {
-      }
+    BidirStreamBuffer<STREAM_HANDLER>::~BidirStreamBuffer () = default;
 
   }
 }

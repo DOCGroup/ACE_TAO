@@ -15,9 +15,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO_Notify
 {
-  Topology_Savable::~Topology_Savable ()
-  {
-  }
+  Topology_Savable::~Topology_Savable () = default;
 
   void
   Topology_Savable::reconnect ()
@@ -33,9 +31,7 @@ namespace TAO_Notify
   {
   }
 
-  Topology_Object::~Topology_Object ()
-  {
-  }
+  Topology_Object::~Topology_Object () = default;
 
   void
   Topology_Object::initialize (Topology_Parent* topology_parent)

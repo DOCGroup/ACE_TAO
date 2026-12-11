@@ -775,9 +775,7 @@ TAO::Storable_FlatFileFactory::is_nfs (const ACE_CString& directory)
   return ret;
 }
 
-TAO::Storable_FlatFileFactory::~Storable_FlatFileFactory()
-{
-}
+TAO::Storable_FlatFileFactory::~Storable_FlatFileFactory() = default;
 
 const ACE_CString &
 TAO::Storable_FlatFileFactory::get_directory () const

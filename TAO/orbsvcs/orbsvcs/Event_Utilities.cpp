@@ -25,9 +25,7 @@ ACE_ConsumerQOS_Factory::
   qos_.dependencies.length (0);
 }
 
-ACE_ConsumerQOS_Factory::~ACE_ConsumerQOS_Factory ()
-{
-}
+ACE_ConsumerQOS_Factory::~ACE_ConsumerQOS_Factory () = default;
 
 int
 ACE_ConsumerQOS_Factory::start_conjunction_group (int nchildren)

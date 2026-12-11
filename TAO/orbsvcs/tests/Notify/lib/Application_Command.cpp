@@ -13,9 +13,7 @@ TAO_Notify_Tests_Application_Command::TAO_Notify_Tests_Application_Command ()
 {
 }
 
-TAO_Notify_Tests_Application_Command::~TAO_Notify_Tests_Application_Command ()
-{
-}
+TAO_Notify_Tests_Application_Command::~TAO_Notify_Tests_Application_Command () = default;
 
 const char*
 TAO_Notify_Tests_Application_Command::get_name ()

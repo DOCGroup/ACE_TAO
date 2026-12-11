@@ -6,9 +6,7 @@ TAO_Notify_Timer_Queue::TAO_Notify_Timer_Queue ()
 {
 }
 
-TAO_Notify_Timer_Queue::~TAO_Notify_Timer_Queue ()
-{
-}
+TAO_Notify_Timer_Queue::~TAO_Notify_Timer_Queue () = default;
 
 void
 TAO_Notify_Timer_Queue::release ()

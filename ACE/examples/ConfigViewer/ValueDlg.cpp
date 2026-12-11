@@ -41,9 +41,7 @@ ValueDlg::ValueDlg(wxWindow* pParent, wxString& Name, u_int Value)
 }
 
 
-ValueDlg::~ValueDlg()
-{
-}
+ValueDlg::~ValueDlg() = default;
 
 const wxString& ValueDlg::GetName()
 {

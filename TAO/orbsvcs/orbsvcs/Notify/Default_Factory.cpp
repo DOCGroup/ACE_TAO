@@ -41,9 +41,7 @@ TAO_Notify_Default_Factory::TAO_Notify_Default_Factory ()
 {
 }
 
-TAO_Notify_Default_Factory::~TAO_Notify_Default_Factory ()
-{
-}
+TAO_Notify_Default_Factory::~TAO_Notify_Default_Factory () = default;
 
 void
 TAO_Notify_Default_Factory::create (TAO_Notify_ProxySupplier_Collection* &collection)

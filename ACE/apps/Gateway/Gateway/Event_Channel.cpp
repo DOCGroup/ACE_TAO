@@ -5,9 +5,7 @@
 #include "ace/OS_NS_sys_select.h"
 #include "ace/Signal.h"
 
-Event_Channel::~Event_Channel ()
-{
-}
+Event_Channel::~Event_Channel () = default;
 
 #if defined (_MSC_VER)
 #  pragma warning (push)

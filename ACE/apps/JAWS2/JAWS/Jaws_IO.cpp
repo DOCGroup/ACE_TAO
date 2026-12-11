@@ -24,9 +24,7 @@ JAWS_IO::JAWS_IO ()
 {
 }
 
-JAWS_IO::~JAWS_IO ()
-{
-}
+JAWS_IO::~JAWS_IO () = default;
 
 #if 0
 ACE_HANDLE

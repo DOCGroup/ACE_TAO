@@ -23,9 +23,7 @@ TAO_Notify_Supplier::TAO_Notify_Supplier (TAO_Notify_ProxyConsumer* proxy)
 {
 }
 
-TAO_Notify_Supplier::~TAO_Notify_Supplier ()
-{
-}
+TAO_Notify_Supplier::~TAO_Notify_Supplier () = default;
 
 TAO_Notify_Proxy*
 TAO_Notify_Supplier::proxy ()

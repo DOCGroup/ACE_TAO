@@ -24,17 +24,13 @@ namespace ACE
       {
       }
 
-    ClientRequestHandler::SessionHolder::~SessionHolder()
-      {
-      }
+    ClientRequestHandler::SessionHolder::~SessionHolder() = default;
 
     ClientRequestHandler::SessionFactory::SessionFactory ()
       {
       }
 
-    ClientRequestHandler::SessionFactory::~SessionFactory ()
-      {
-      }
+    ClientRequestHandler::SessionFactory::~SessionFactory () = default;
 
     ACE::INet::ConnectionHolder*
     ClientRequestHandler::SessionFactory::create_connection (
@@ -71,7 +67,7 @@ namespace ACE
       {
       }
 
-    ClientRequestHandler::Authentication::~Authentication () {}
+    ClientRequestHandler::Authentication::~Authentication () = default;
 
     const ACE_CString& ClientRequestHandler::Authentication::scheme () const
       {

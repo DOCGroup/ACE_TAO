@@ -54,9 +54,7 @@ namespace TAO_Notify
   {
   }
 
-  XML_Loader::~XML_Loader ()
-  {
-  }
+  XML_Loader::~XML_Loader () = default;
 
   bool
   XML_Loader::open (const ACE_TString & base_name)

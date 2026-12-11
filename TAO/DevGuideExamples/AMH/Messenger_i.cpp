@@ -16,9 +16,7 @@ Messenger_i::Messenger_i ()
 }
 
 // Implementation skeleton destructor
-Messenger_i::~Messenger_i ()
-{
-}
+Messenger_i::~Messenger_i () = default;
 
 CORBA::Boolean Messenger_i::send_message (
     const char * user_name,

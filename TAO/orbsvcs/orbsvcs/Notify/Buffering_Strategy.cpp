@@ -97,9 +97,7 @@ TAO_Notify_Buffering_Strategy::Tracker::Tracker ()
 }
 
 
-TAO_Notify_Buffering_Strategy::Tracker::~Tracker ()
-{
-}
+TAO_Notify_Buffering_Strategy::Tracker::~Tracker () = default;
 
 
 void
