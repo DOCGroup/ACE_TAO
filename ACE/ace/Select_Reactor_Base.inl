@@ -13,6 +13,16 @@ ACE_Select_Reactor_Handler_Repository::size () const
 #endif  /* ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */
 }
 
+ACE_INLINE int
+ACE_Select_Reactor_Handle_Set::select_width () const
+{
+  int const rd_width = this->rd_mask_.select_width ();
+  int const wr_width = this->wr_mask_.select_width ();
+  int const ex_width = this->ex_mask_.select_width ();
+  int const width = rd_width > wr_width ? rd_width : wr_width;
+  return width > ex_width ? width : ex_width;
+}
+
 ACE_INLINE ACE_Select_Reactor_Handler_Repository::max_handlep1_type
 ACE_Select_Reactor_Handler_Repository::max_handlep1 () const
 {

@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 // The following configuration file is designed to work for OpenBSD
 
 #ifndef ACE_CONFIG_H
@@ -31,7 +30,6 @@
 #define ACE_HAS_GETPAGESIZE
 #define ACE_HAS_GETRUSAGE
 #define ACE_HAS_GPERF
-#define ACE_HAS_HANDLE_SET_OPTIMIZED_FOR_SELECT
 #define ACE_HAS_ICMP_SUPPORT 1
 #define ACE_HAS_IPV6
 #define ACE_HAS_IP_MULTICAST

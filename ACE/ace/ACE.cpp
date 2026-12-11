@@ -171,23 +171,23 @@ ACE::select (int width,
              ACE_Handle_Set *readfds,
              ACE_Handle_Set *writefds,
              ACE_Handle_Set *exceptfds,
-             const ACE_Time_Value *timeout)
+             ACE_Time_Value const *timeout)
 {
-  int result = ACE_OS::select (width,
-                               readfds ? readfds->fdset () : nullptr,
-                               writefds ? writefds->fdset () : nullptr,
-                               exceptfds ? exceptfds->fdset () : nullptr,
-                               timeout);
+  int const result = ACE_OS::select (width,
+                                     readfds ? readfds->fdset () : nullptr,
+                                     writefds ? writefds->fdset () : nullptr,
+                                     exceptfds ? exceptfds->fdset () : nullptr,
+                                     timeout);
   if (result > 0)
     {
-# if !defined (ACE_WIN32)
+#if !defined (ACE_WIN32)
       // This isn't needed for Windows... it's a no-op anyway.
       if (readfds)
-        readfds->sync ((ACE_HANDLE) width);
+        readfds->sync (width);
       if (writefds)
-        writefds->sync ((ACE_HANDLE) width);
+        writefds->sync (width);
       if (exceptfds)
-        exceptfds->sync ((ACE_HANDLE) width);
+        exceptfds->sync (width);
 #endif /* ACE_WIN32 */
     }
   return result;
@@ -196,17 +196,17 @@ ACE::select (int width,
 int
 ACE::select (int width,
              ACE_Handle_Set &readfds,
-             const ACE_Time_Value *timeout)
+             ACE_Time_Value const *timeout)
 {
-  int result = ACE_OS::select (width,
-                               readfds.fdset (),
-                               nullptr,
-                               nullptr,
-                               timeout);
+  int const result = ACE_OS::select (width,
+                                     readfds.fdset (),
+                                     nullptr,
+                                     nullptr,
+                                     timeout);
 
 #if !defined (ACE_WIN32)
   if (result > 0)
-    readfds.sync ((ACE_HANDLE) width);
+    readfds.sync (width);
 #endif /* ACE_WIN32 */
   return result;
 }
@@ -2203,14 +2203,11 @@ ACE::handle_ready (ACE_HANDLE handle,
   handle_set.set_bit (handle);
 
   // Wait for data or for the timeout to elapse.
-  int select_width = 0;
-#if !defined (ACE_WIN32)
-  select_width = handle + 1;
-#endif /* ACE_WIN32 */
+  int const select_width = handle_set.select_width ();
   int result = ACE_OS::select (select_width,
-                               read_ready ? handle_set.fdset () : 0, // read_fds.
-                               write_ready ? handle_set.fdset () : 0, // write_fds.
-                               exception_ready ? handle_set.fdset () : 0, // exception_fds.
+                               read_ready ? handle_set.fdset () : nullptr, // read_fds.
+                               write_ready ? handle_set.fdset () : nullptr, // write_fds.
+                               exception_ready ? handle_set.fdset () : nullptr, // exception_fds.
                                timeout);
 
 #endif /* ACE_HAS_POLL */
@@ -2491,8 +2488,8 @@ ACE::handle_timed_complete (ACE_HANDLE h,
   bool known_failure = false;
 
 #if defined (ACE_WIN32)
-  int n = ACE_OS::select (0,    // Ignored on Windows: int (h) + 1,
-                          0,
+  int n = ACE_OS::select (wr_handles.select_width (),
+                          nullptr,
                           wr_handles,
                           ex_handles,
                           timeout);
@@ -2504,16 +2501,16 @@ ACE::handle_timed_complete (ACE_HANDLE h,
 # else
   int n = 0;
   if (is_tli)
-    n = ACE_OS::select (int (h) + 1,
+    n = ACE_OS::select (wr_handles.select_width (),
                         rd_handles,
                         wr_handles,
-                        0,
+                        nullptr,
                         timeout);
   else
-    n = ACE_OS::select (int (h) + 1,
-                        0,
+    n = ACE_OS::select (wr_handles.select_width (),
+                        nullptr,
                         wr_handles,
-                        0,
+                        nullptr,
                         timeout);
 # endif /* ACE_HAS_POLL */
 #endif /* ACE_WIN32 */
@@ -2650,12 +2647,9 @@ ACE::handle_timed_accept (ACE_HANDLE listener,
       int n = ACE_OS::poll (&fds, 1, timeout);
 
 #else
-      int select_width = 0;
-#  if !defined (ACE_WIN32)
-      select_width = int (listener) + 1;
-#  endif /* ACE_WIN32 */
+      int const select_width = rd_handle.select_width ();
       int n = ACE_OS::select (select_width,
-                              rd_handle, 0, 0,
+                              rd_handle, nullptr, nullptr,
                               timeout);
 #endif /* ACE_HAS_POLL */
 

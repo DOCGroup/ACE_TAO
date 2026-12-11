@@ -293,19 +293,11 @@ run_event_loop (u_short port)
       ACE_Time_Value timeout (ACE_DEFAULT_TIMEOUT);
       ACE_Handle_Set temp = handle_set;
 
-      int maxfd = 0;
-#if !defined (ACE_WIN32)
-      maxfd = oneway_acceptor.get_handle ();
-      if (maxfd < twoway_acceptor.get_handle ())
-        {
-          maxfd = twoway_acceptor.get_handle ();
-        }
-#  endif /* ACE_WIN32 */
-      int result = ACE_OS::select (maxfd + 1,
-                                   (fd_set *) temp,
-                                   0,
-                                   0,
-                                   timeout);
+      int const result = ACE_OS::select (temp.select_width (),
+                                         temp,
+                                         nullptr,
+                                         nullptr,
+                                         timeout);
       if (result == -1)
         ACE_ERROR ((LM_ERROR,
                     "(%P|%t) %p\n",
