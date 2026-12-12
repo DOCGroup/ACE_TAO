@@ -41,7 +41,7 @@ protected:
   ACE_CString mpcfilename_;
 };
 
-// Generate mpc files for libraries dependant on ACE, that are not TAO.
+/// Generates MPC files for libraries that depend on ACE but not TAO.
 class MPC_ACE_Dep_Lib : public MPC_Generator
 {
 public:
@@ -52,7 +52,7 @@ protected:
   virtual void write_projectinfo();
 };
 
-// Generates mpc files for libTAO_subset.so
+/// Generates MPC files for libTAO_subset.so.
 class MPC_TAO_Lib : public MPC_ACE_Dep_Lib
 {
 public:

@@ -29,13 +29,13 @@ public:
   /// Access the history of samples
   ACE_Sample_History &sample_history ();
 
-  //@{
+  /// @{
   /** @name The RtecEventComm::PushCallback methods
    */
   virtual void sample (Test::Timestamp the_timestamp);
 
   PortableServer::POA_ptr _default_POA ();
-  //@}
+  /// @}
 
 private:
   /// Synchronize access to the internal data

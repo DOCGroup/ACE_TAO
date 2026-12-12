@@ -53,7 +53,7 @@ SmiUINT32 TimeTicks::get_syntax()
   return sNMP_SYNTAX_TIMETICKS;
 }
 
-// create a new instance of this Value
+/// Create a new instance of this value.
 SnmpSyntax *TimeTicks::clone() const
 {
   return (SnmpSyntax *) new TimeTicks(*this);
@@ -71,7 +71,7 @@ TimeTicks& TimeTicks::operator=( const TimeTicks &uli)
  this->smival.value.uNumber = uli.smival.value.uNumber; return *this;
 }
 
-// general assignment from any Value
+/// General assignment from any value.
 SnmpSyntax& TimeTicks::operator=( SnmpSyntax &in_val)
 {
   if ( this == &in_val )        // handle assignment from itself
@@ -94,16 +94,15 @@ SnmpSyntax& TimeTicks::operator=( SnmpSyntax &in_val)
   return *this;
 }
 
-// otherwise, behave like an unsigned long
+/// Otherwise, behave like an unsigned long.
 TimeTicks::operator unsigned long()
 {
   return smival.value.uNumber;
 }
 
-
-// ASCII format return
+/// Return the ASCII representation.
 const char * TimeTicks::to_string()
-     /* Should do something nicer like days:hours:minutes... */
+  /* Should do something nicer like days:hours:minutes... */
 {
   unsigned long tt, hseconds, seconds, minutes, hours, days;
   tt = this->smival.value.uNumber;

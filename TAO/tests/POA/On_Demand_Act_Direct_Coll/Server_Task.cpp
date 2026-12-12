@@ -65,28 +65,28 @@ Server_Task::svc ()
      CORBA::PolicyList policies (4);
      policies.length (4);
 
-     // ID Assignment Policy
+      // ID Assignment Policy
      policies[0] =
        root_poa->create_id_assignment_policy (PortableServer::USER_ID);
 
-     // Lifespan Policy
+      // Lifespan Policy
      policies[1] =
        root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
 
-     // Request Processing Policy
+      // Request Processing Policy
      policies[2] =
        root_poa->create_request_processing_policy (PortableServer::USE_SERVANT_MANAGER);
 
      PortableServer::POA_var first_poa;
      {
-       // Servant Retention Policy
+        // Servant Retention Policy
        policies[3] =
          root_poa->create_servant_retention_policy (PortableServer::RETAIN);
 
        ACE_CString name = "firstPOA";
 
-       // Create firstPOA as the child of RootPOA with the above policies
-       // firstPOA will use SERVANT_ACTIVATOR because of RETAIN policy.
+        // Create firstPOA as the child of RootPOA with the above policies.
+        // firstPOA will use SERVANT_ACTIVATOR because of RETAIN policy.
        first_poa = root_poa->create_POA (name.c_str (),
                                          poa_manager.in (),
                                          policies);
@@ -101,14 +101,9 @@ Server_Task::svc ()
          CORBA::Policy_ptr policy = policies[i];
          policy->destroy ();
        }
-     // Allocate the servant activator.
-     ServantActivator activator (this->sorb_.in (),  ACE_Thread::self ());
-     // Set ServantActivator object as the servant_manager of
-     // firstPOA.
 
+     ServantActivator activator (this->sorb_.in (),  ACE_Thread::self ());
      first_poa->set_servant_manager (&activator);
-     // Create a reference with user created ID in firstPOA which uses
-     // the ServantActivator.
 
      PortableServer::ObjectId_var first_test_oid =
          PortableServer::string_to_ObjectId ("first test");

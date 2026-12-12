@@ -39,7 +39,7 @@ template <class LOCK_TYPE> class TAO_Service_Offer_Iterator;
  * maps. Needless to say the locks are acquired when the
  * TAO_Offer_Database performs operations on the structures they
  * guard.
- * NOTE: TAO_Offer_Database needs to be parameterized by a
+ * @note TAO_Offer_Database needs to be parameterized by a
  * READER/WRITER LOCK, a RECURSIVE MUTEX, or a NULL MUTEX, not a
  * simple binary mutex! Mutexes will cause deadlock when you try to
  * contruct an iterator (which acquires a read lock on the map under
@@ -95,18 +95,13 @@ public:
                                                   ACE_Null_Mutex>;
 
 private:
-  // The internal id is a pointer here, not only to avoid copying,
-  // since we would only copy on insertion, and we only insert once
-  // --- with an empty Offer_Map_Entry --- but also since most locks
-  // have unimplemented copy constructors.
-
-  /// Lookup an offer whose type is @ type and id, @a id. Return 0 on
+  /// Lookup an offer whose type is @a type and ID is @a id. Return 0 on
   /// failure.
   CosTrading::Offer* lookup_offer (const char* type,
                                    CORBA::ULong id);
 
   /**
-   * Remove an offers whose id is @id. Returns 0 on success, -1
+   * Remove an offer whose id is @a id. Returns 0 on success, -1
    * on failure, and throws a CosTrading::IllegalOfferId if it can't
    * parse the CosTrading::OfferId.
    */

@@ -28,10 +28,8 @@
 class TAO_NOTIFY_TEST_Export TAO_Notify_Tests_Peer
 {
 public:
-  /// Constructor
   TAO_Notify_Tests_Peer ();
 
-  /// Destructor
   virtual ~TAO_Notify_Tests_Peer ();
 
   /// Init
@@ -43,7 +41,7 @@ public:
   /// Set POA
   void set_poa (PortableServer::POA_ptr poa);
 
-  // Accessor to set/get our name.
+  /// Accessor to set/get our name.
   void set_name (ACE_CString& name);
   const ACE_CString& get_name ();
 

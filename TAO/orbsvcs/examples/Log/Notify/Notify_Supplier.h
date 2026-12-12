@@ -44,13 +44,13 @@ public:
   // Run the test
 
 private:
-  // = Data Members
+  /// The ORB used by this supplier.
   CORBA::ORB_var orb_;
   // The ORB that we use.
 
   CosNaming::NamingContext_var naming_context_;
-  // Handle to the name service.
 
+  /// The notify log factory from the Log Service.
   DsNotifyLogAdmin::NotifyLogFactory_var notify_log_factory_;
   // The notify log factory from the Log Service.
 

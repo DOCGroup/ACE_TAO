@@ -38,14 +38,12 @@
 class Concurrency_Service : public TAO_ORB_Manager
 {
 public:
-  /// Default Constructor.
   Concurrency_Service ();
 
   /// Constructor taking the command-line arguments.
   Concurrency_Service (int argc,
                        ACE_TCHAR **argv);
 
-  /// Destructor.
   ~Concurrency_Service ();
 
   /// Initialize the Concurrency Service with the arguments.

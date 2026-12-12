@@ -90,14 +90,12 @@ namespace TAO
   class Drain_Constraints
   {
   public:
-    /// Default constructor
     Drain_Constraints()
       : timeout_(nullptr)
       , block_on_io_(false)
     {
     }
 
-    /// Constructor
     Drain_Constraints(
         ACE_Time_Value * timeout,
         bool block_on_io)
@@ -307,7 +305,6 @@ public:
                  TAO_ORB_Core *orb_core,
                  size_t input_cdr_size = ACE_CDR::DEFAULT_BUFSIZE);
 
-  /// Destructor
   virtual ~TAO_Transport ();
 
   /// Return the protocol tag.
@@ -471,6 +468,7 @@ public:
    * compress the stream.
    *
    * @param iov contains the data that must be sent.
+   * @param iovcnt The number of entries in @a iov.
    *
    * @param timeout is the maximum time that the application is
    * willing to wait for the data to be sent, useful in platforms that
@@ -522,6 +520,7 @@ public:
    * thread can execute it on the same instance concurrently.
    *
    * @param buffer ORB allocated buffer where the data should be
+   * @param len Number of bytes to read into @a buffer.
    * @param timeout The ACE_Time_Value *s is just a place holder for now. It is
    * not clear this this is the best place to specify this. The actual
    * timeout values will be kept in the Policies.
@@ -536,7 +535,8 @@ public:
    * These methods are routed through the TMS object. The TMS
    * strategies implement them correctly.
    */
-  //@{
+  /// @{
+
   /// Request has been just sent, but the reply is not received. Idle
   /// the transport now.
   bool idle_after_send ();
@@ -547,7 +547,7 @@ public:
 
   /// Call the implementation method after obtaining the lock.
   virtual void close_connection ();
-  //@}
+  /// @}
 
   /** @name Template methods
    *
@@ -600,7 +600,8 @@ public:
    * Implementors of a pluggable protocol should override the
    * following methods with the semantics documented below.
    */
-  //@{
+  /// @{
+
   /// Return the event handler used to receive notifications from the
   /// Reactor.
   /**
@@ -677,6 +678,8 @@ public:
    * the Messaging layer to invoke the right upcall (on the server) or
    * the TAO_Reply_Dispatcher (on the client side).
    *
+   * @param rh The handle used to resume the connection handler when
+   * processing is complete.
    * @param max_wait_time In some cases the I/O is synchronous, e.g. a
    * thread-per-connection server or when Wait_On_Read is enabled.  In
    * those cases a maximum read time can be specified.
@@ -765,6 +768,7 @@ protected:
                              ACE_Time_Value *max_wait_time);
 
   /// Queue a message for @a message_block
+  /// @param message_block The message block chain to queue.
   /// @param max_wait_time The maximum time that the operation can
   ///            block, used in the implementation of timeouts.
   /// @param back If true, the message will be pushed to the back of the queue.
@@ -789,8 +793,10 @@ protected:
 
 public:
   /// Format and queue a message for @a stream
+  /// @param stream The CDR stream containing the request.
   /// @param max_wait_time The maximum time that the operation can
   ///            block, used in the implementation of timeouts.
+  /// @param stub The object stub for the request.
   int format_queue_message (TAO_OutputCDR &stream,
                             ACE_Time_Value *max_wait_time,
                             TAO_Stub* stub);
@@ -1097,7 +1103,7 @@ protected:
   /// are going to be enqueued in "incoming_message_queue_"
   TAO::Incoming_Message_Stack incoming_message_stack_;
 
-  /// The queue will start draining no later than <queeing_deadline_>
+  /// The queue will start draining no later than @c current_deadline_
   /// *if* the deadline is
   ACE_Time_Value current_deadline_;
 
@@ -1150,7 +1156,7 @@ protected:
 
   /// Track if connection was seen as closed during a read so that
   /// invocation can optionally be retried using a different profile.
-  /// Note that this could result in violate the "at most once" CORBA
+  /// @note This could violate the "at most once" CORBA
   /// semantics.
   bool connection_closed_on_read_;
 

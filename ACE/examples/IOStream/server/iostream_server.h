@@ -17,6 +17,12 @@
 
 using ACE_SOCK_IOStream = ACE_IOStream<ACE_SOCK_Stream>;
 
+/**
+ * @brief Extends ACE_Svc_Handler for the iostream/SOCK_Stream hybrid.
+ *
+ * The handler follows the usual pattern until @c handle_input, where it
+ * uses the iostream characteristics of its peer.
+ */
 class Handler : public ACE_Svc_Handler<ACE_SOCK_IOStream, ACE_NULL_SYNCH>
   // = TITLE
   //     Extend the <ACE_Svc_Handler> template to do our bidding.

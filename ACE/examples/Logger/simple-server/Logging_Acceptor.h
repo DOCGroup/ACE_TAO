@@ -44,7 +44,7 @@ private:
   int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
   ACE_HANDLE get_handle () const override;
 
-  /// By making this private we ensure that the <Logging_Acceptor> is
+  /// By making this private we ensure that the @c Logging_Acceptor is
   /// allocated dynamically.
   ~Logging_Acceptor () = default;
 

@@ -780,7 +780,7 @@ public:
    * Suspend/resume is not supported on all platforms. For example, Pthreads
    * does not support these functions.
    */
-  //@{
+  /// @{
   /// Suspend all threads
   int suspend_all ();
 
@@ -811,7 +811,7 @@ public:
    */
   int testresume (ACE_thread_t t_id);
 
-  //@}
+  /// @}
 
   // = Send signals to one or more threads without blocking.
   /**
@@ -871,7 +871,7 @@ public:
   /**
    * @name Task-related operations
    */
-  //@{
+  /// @{
   /**
    * Block until there are no more threads running in a specified task.
    * This method will not wait for either detached or daemon threads;
@@ -909,7 +909,7 @@ public:
    */
   int cancel_task (ACE_Task_Base *task, int async_cancel = 0);
 
-  //@}
+  /// @}
 
   // = Collect thread handles in the thread manager.  Notice that
   //   the collected information is just a snapshot.

@@ -30,7 +30,7 @@ public:
   /// Default dtor.
   ~ACE_Null_Barrier () = default;
 
-  /// Block the caller until all <count> threads have called <wait> and
+  /// Block the caller until all @c count threads have called @c wait and
   /// then allow all the caller threads to continue in parallel.
   int wait () { return 0; }
 

@@ -103,7 +103,6 @@ public:
 class TAO_Export TAO_Protocols_Hooks : public ACE_Service_Object
 {
 public:
-  /// Destructor
   ~TAO_Protocols_Hooks () override;
 
   /// Initialize the protocols hooks instance.
@@ -165,7 +164,7 @@ public:
    * some critical components.  If the RTCORBA library isn't used,
    * these operations are no-ops.
    */
-  //@{
+  /// @{
   virtual int get_thread_CORBA_priority (CORBA::Short &) = 0;
 
   virtual int get_thread_native_priority (CORBA::Short &) = 0;
@@ -180,7 +179,7 @@ public:
 
   virtual int restore_thread_CORBA_and_native_priority (CORBA::Short,
                                                         CORBA::Short) = 0;
-  //@}
+  /// @}
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

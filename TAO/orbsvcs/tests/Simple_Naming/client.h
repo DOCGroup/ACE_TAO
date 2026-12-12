@@ -2,11 +2,11 @@
 
 //=============================================================================
 /**
- *  @file    client.h
+ * @file client.h
  *
- *    This class tests the facilities to connect to the naming service.
+ * This class tests the facilities to connect to the Naming Service.
  *
- *  @author   Marina Spivak <marina@cs.wustl.edu>
+ * @author Marina Spivak <marina@cs.wustl.edu>
  */
 //=============================================================================
 
@@ -31,7 +31,7 @@
 class Naming_Test
 {
 public:
-  /// Execute the test code.  <root_context> is the context to assume
+  /// Execute the test code. @c root_context is the context to assume
   /// as the root for all tests operations.
   virtual ~Naming_Test ();
   virtual int execute (TAO_Naming_Client &root_context) = 0;
@@ -267,7 +267,7 @@ class Persistent_Test_End : public Naming_Test
 {
 public:
   /// Constructor.  Takes in an orb pointer and the ior received from
-  /// <Persistent_Test_Begin>.
+  /// @c Persistent_Test_Begin.
   Persistent_Test_End (CORBA::ORB_ptr orb,
                        PortableServer::POA_ptr poa,
                        ACE_TCHAR const* ior);
@@ -282,7 +282,7 @@ private:
   /// A pointer to our ORB (used for string/object conversion).
   CORBA::ORB_var orb_;
 
-  /// IOR of <level1_context> recorded during the run of part 1 of
+  /// IOR of @c level1_context recorded during the run of part 1 of
   /// persistent test.
   ACE_TCHAR const* ior_;
 };
@@ -323,7 +323,7 @@ private:
  *
  * This class declares an interface to run the example client for
  * CosNaming CORBA server.  All the complexity for initializing
- * the server is hidden in the class.  Just the <run> interface
+ * the server is hidden in the class. Just the @c run() interface
  * is needed.
  */
 class CosNaming_Client

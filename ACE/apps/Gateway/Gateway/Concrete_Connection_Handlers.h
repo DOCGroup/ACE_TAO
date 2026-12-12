@@ -41,8 +41,8 @@ protected:
   virtual int recv (ACE_Message_Block *&);
 
   /**
-   * This delegates to the <Event_Channel> to do the actual
-   * processing.  Typically, it forwards the <event> to its
+   * This delegates to the @c Event_Channel to do the actual
+   * processing.  Typically, it forwards the @c event to its
    * appropriate Consumer.
    */
   int process (ACE_Message_Block *event);
@@ -88,7 +88,7 @@ protected:
 /**
  * @class Thr_Consumer_Handler
  *
- * @brief Runs each <Consumer_Handler> in a separate thread.
+ * @brief Runs each @c Consumer_Handler in a separate thread.
  */
 class Thr_Consumer_Handler : public Consumer_Handler
 {
@@ -127,7 +127,7 @@ private:
 /**
  * @class Thr_Supplier_Handler
  *
- * @brief Runs each <Supplier_Handler> in a separate thread.
+ * @brief Runs each @c Supplier_Handler in a separate thread.
  */
 class Thr_Supplier_Handler : public Supplier_Handler
 {

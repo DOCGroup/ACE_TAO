@@ -23,6 +23,12 @@
 
 class TAO_CosEC_EventChannel_i;
 
+/**
+ * @brief Generic servant base for CosEC applications.
+ *
+ * Contains the member data and methods needed to create and manage a CosEC
+ * servant. Clients can derive from this class to create servants.
+ */
 class TAO_RTEC_COSEC_Export CosEC_ServantBase :
   public virtual POA_CosEventChannelAdmin::EventChannel
 {
@@ -51,11 +57,11 @@ class TAO_RTEC_COSEC_Export CosEC_ServantBase :
                      ACE_TCHAR *eventSourceIds,
                      ACE_TCHAR *source_type_pairs);
 
-  /// Activates the CosEC with <thispoa_> and friends with the <poa_>
+  /// Activates the CosEC with @c thispoa_ and friends with @c poa_.
   int activate ();
 
   /// If the servant_id is not nil then it is used to supply the object id
-  /// for <this> servant.
+  /// for this servant.
   int activate (const char* servant_id);
 
   /// Deactivates the CosEC and friends with the POA.
@@ -81,7 +87,6 @@ class TAO_RTEC_COSEC_Export CosEC_ServantBase :
   /// Deactivates the rtec.
   virtual void deactivate_rtec ();
 
-  // = CosEC creation, activation and deactivation methods.
   /// Create a local cosec.
   TAO_CosEC_EventChannel_i*
   create_cosec ();
@@ -103,8 +108,6 @@ class TAO_RTEC_COSEC_Export CosEC_ServantBase :
                          ACE_ConsumerQOS_Factory &consumer_qos,
                          ACE_TCHAR *eventTypeIds,
                          ACE_TCHAR *eventSourceIds);
-
-  // = Protected Data members.
 
   /// The poa that we use to activate ourselves.
   PortableServer::POA_var thispoa_;

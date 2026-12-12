@@ -13,7 +13,6 @@ class test_i :
   public POA_test
 {
 public:
-  /// Constructor.
   test_i (CORBA::ORB_ptr orb,
           PortableServer::POA_ptr poa,
           RTCORBA::Priority low_priority,
@@ -48,7 +47,7 @@ private:
   /// Value for high priority.
   RTCORBA::Priority high_priority_;
 
-  // RTCORBA Current.
+  /// RTCORBA Current.
   RTCORBA::Current_var rt_current_;
 
   /// Number of work iterations that can be performed in one second.

@@ -20,8 +20,8 @@ public:
   // destructor.
 
   void init_ORB (int argc, ACE_TCHAR *argv []);
-  // Initializes the ORB.
 
+  /// Gets hold of a running naming service.
   void resolve_naming_service ();
   // Try to get hold of a running naming service.
 
@@ -39,14 +39,14 @@ protected:
   CosEventChannelAdmin::EventChannel_ptr
       create_channel (const char *channel_id,
                      CosEventChannelFactory::ChannelFactory_ptr factory);
-  // Create a channel.
 
+  /// Destroys a channel.
   void destroy_channel (const char *channel_id);
-  // Destroy the channel.
 
+  /// Finds a channel by ID.
   void find_channel (const char* channel_id);
-  // Find a channel.
 
+  /// Finds the ID of a channel.
   void find_channel_id (CosEventChannelAdmin::EventChannel_ptr channel);
   // Find a channel.
 

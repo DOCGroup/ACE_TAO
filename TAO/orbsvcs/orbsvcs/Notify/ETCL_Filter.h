@@ -61,14 +61,14 @@ private:
   //   Structure for associating ConstraintInfo with an interpreter.
   //
   CosNotifyFilter::ConstraintExp constr_expr;
-  // Constraint Expression.
 
+  /// Interpreter for the constraint expression.
   TAO_Notify_Constraint_Interpreter interpreter;
   // Constraint Interpreter.
 };
 
 /**
- * @class TAO_ETCL_Filter
+ * @class TAO_Notify_ETCL_Filter
  *
  * @brief Implementation of CosNotifyFilter::Filter servant.
  */

@@ -55,15 +55,16 @@ public:
   TAO_Constraint_Interpreter (TAO_Constraint_Validator& validator,
                               const char* constraints);
 
-  /// Destructor
   ~TAO_Constraint_Interpreter ();
 
+  /// @name Constraint evaluation
+  /// Determine whether an offer fits the constraints used to construct the tree.
+  /// @note The original documentation expects these methods to be thread safe.
+  /// @{
   CORBA::Boolean evaluate (CosTrading::Offer* offer);
 
   CORBA::Boolean evaluate (TAO_Constraint_Evaluator& evaluator);
-
-  // Determine whether an offer fits the constraints with which the
-  // tree was constructed. This method is thread safe (hopefully).
+  /// @}
 };
 
 /**
@@ -94,7 +95,6 @@ public:
   TAO_Preference_Interpreter (TAO_Constraint_Validator& validator,
                               const char* preference);
 
-  /// Destructor
   ~TAO_Preference_Interpreter ();
 
   void order_offer (CosTrading::Offer* offer,

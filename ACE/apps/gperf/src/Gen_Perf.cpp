@@ -261,6 +261,12 @@ Gen_Perf::change (List_Node *prior, List_Node *curr)
   return 0;
 }
 
+/// Reads input keys, possibly applies the reordering heuristic, sets
+/// the maximum associated value size (rounded up to the nearest power
+/// of 2), may initialize the associated values array, and determines
+/// the maximum hash table size.
+/// @note Using random numbers is often helpful, though it is less
+/// deterministic.
 int
 Gen_Perf::open ()
 {

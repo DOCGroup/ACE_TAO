@@ -28,7 +28,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Forward decls.
 class TAO_SCIOP_Connection_Handler;
 class TAO_ORB_Core;
 class TAO_Operation_Details;
@@ -63,7 +62,7 @@ protected:
    * Please check the documentation in "tao/Transport.h" for more
    * details.
    */
-  //@{
+  /// @{
   ACE_Event_Handler *event_handler_i () override;
 
   ssize_t send (iovec *iov, int iovcnt,
@@ -97,7 +96,7 @@ public:
 
   TAO_Connection_Handler *connection_handler_i () override;
 
-  //@}
+  /// @}
 
 private:
   TAO_SCIOP_Transport (TAO_SCIOP_Transport const &) = delete;
@@ -108,9 +107,9 @@ private:
   /// Set the Bidirectional context info in the service context list
   void set_bidir_context_info (TAO_Operation_Details &opdetails);
 
-  /// Add the listen points in <acceptor> to the <listen_point_list>
+  /// Add the listen points in @c acceptor to the @c listen_point_list
   /// if this connection is in the same interface as that of the
-  /// endpoints in the <acceptor>
+  /// endpoints in the @c acceptor
   int get_listen_point (IIOP::ListenPointList &listen_point_list,
                         TAO_Acceptor *acceptor);
 private:

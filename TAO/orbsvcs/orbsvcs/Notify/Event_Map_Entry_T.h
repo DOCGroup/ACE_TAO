@@ -37,7 +37,6 @@ class TAO_Notify_Event_Map_Entry_T
 public:
   using COLLECTION = TAO_ESF_Proxy_Collection<PROXY>;
 
-  /// Constructor
   TAO_Notify_Event_Map_Entry_T ();
 
   TAO_Notify_Event_Map_Entry_T (const TAO_Notify_Event_Map_Entry_T &) = delete;
@@ -45,7 +44,6 @@ public:
   TAO_Notify_Event_Map_Entry_T &operator= (const TAO_Notify_Event_Map_Entry_T &) = delete;
   TAO_Notify_Event_Map_Entry_T &operator= (TAO_Notify_Event_Map_Entry_T &&) = delete;
 
-  /// Destructor
   ~TAO_Notify_Event_Map_Entry_T ();
 
   /// Init - Allocates collection
@@ -63,12 +61,14 @@ public:
   /// Count accessor
   int count ();
 
-  ///= Reference counting methods.
-  // Incr the ref count.
+  /// @name Reference-counting methods
+  /// @{
+  /// Increment the reference count.
   CORBA::ULong _incr_refcnt ();
 
-  // Decr the ref count. This object is destroyed when the count is 0.
+  /// Decrement the reference count and destroy this object when it reaches zero.
   CORBA::ULong _decr_refcnt ();
+  /// @}
 
 protected:
   /// The Collection

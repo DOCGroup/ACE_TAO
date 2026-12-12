@@ -118,7 +118,7 @@ public:
   /**
    * constructor
    * If @a own_factory is not 0 it assumes ownership of the factory.
-   * If the factory is <nil> it uses the Service_Configurator to load
+   * If the factory is @c nullptr it uses the Service_Configurator to load
    * the Factory, if not found it uses TAO_CEC_Default_Resource_Factory
    */
   TAO_CEC_EventChannel (TAO_CEC_EventChannel_Attributes const &attributes,
@@ -156,7 +156,8 @@ public:
   /// Access the supplier control strategy.
   TAO_CEC_SupplierControl* supplier_control () const;
 
-  // = The factory methods, they delegate on the CEC_Factory.
+  /// @name The factory methods, they delegate on the CEC_Factory
+  /// @{
   /// Create and destroy a ProxyPushSupplier
   void create_proxy (TAO_CEC_ProxyPushSupplier*&);
   void destroy_proxy (TAO_CEC_ProxyPushSupplier*);
@@ -247,6 +248,7 @@ public:
   CORBA::Policy_ptr
   create_roundtrip_timeout_policy (const ACE_Time_Value &timeout);
 
+  /// @}
 private:
   /// The POAs used to activate "supplier-side" and "consumer-side"
   /// objects.

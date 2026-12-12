@@ -36,21 +36,20 @@ class TAO_CEC_EventChannel;
  *
  * Implements the ConsumerAdmin interface, i.e. the factory for
  * ProxyPushSupplier objects.
- * = MEMORY MANAGEMENT
+ * @par Memory Management
  * It does not assume ownership of the TAO_CEC_EventChannel
  * object; but it *does* assume ownership of the
  * TAO_CEC_ProxyPushSupplier_Set object.
- * = LOCKING
+ * @par Locking
  * No provisions for locking, access must be serialized
  * externally.
- * = TODO
  */
 class TAO_Event_Serv_Export TAO_CEC_ConsumerAdmin
   : public POA_CosEventChannelAdmin::ConsumerAdmin
 {
 public:
   /**
-   * Constructor. If <supplier_set> is nil then it builds one using
+   * Constructor. If @c supplier_set is nil then it builds one using
    * the @a event_channel argument.
    * In any case it assumes ownership.
    */
@@ -84,13 +83,17 @@ public:
   /// this
   virtual void shutdown ();
 
-  // = The CosEventChannelAdmin::ConsumerAdmin methods...
+  /// @name The CosEventChannelAdmin::ConsumerAdmin methods
+  /// @{
   CosEventChannelAdmin::ProxyPushSupplier_ptr obtain_push_supplier () override;
   CosEventChannelAdmin::ProxyPullSupplier_ptr obtain_pull_supplier () override;
 
-  // = The PortableServer::ServantBase methods
+  /// @}
+  /// @name The PortableServer::ServantBase methods
+  /// @{
   PortableServer::POA_ptr _default_POA () override;
 
+  /// @}
 private:
   /// The Event Channel we belong to
   TAO_CEC_EventChannel *event_channel_;

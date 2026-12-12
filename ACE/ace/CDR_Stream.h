@@ -111,6 +111,13 @@ public:
    *                    @note The @c ACE_ENABLE_SWAP_ON_WRITE config macro
    *                    must be set for any local byte swapping to occur
    *                    as data is inserted into an ACE_OutputCDR object.
+   * @param buffer_allocator Allocator for the message buffer.
+   * @param data_block_allocator Allocator for the data block.
+   * @param message_block_allocator Allocator for the message block.
+   * @param memcpy_tradeoff Threshold used to choose whether to copy or share
+   *                        the CDR buffer.
+   * @param major_version Major GIOP version used by this stream.
+   * @param minor_version Minor GIOP version used by this stream.
    */
   ACE_OutputCDR (size_t size = 0,
                  int byte_order = ACE_CDR::BYTE_ORDER_NATIVE,
@@ -168,14 +175,14 @@ public:
                  ACE_CDR::Octet giop_major_version = ACE_CDR_GIOP_MAJOR_VERSION,
                  ACE_CDR::Octet giop_minor_version = ACE_CDR_GIOP_MINOR_VERSION);
 
-  /// destructor
   ~ACE_OutputCDR ();
 
   /**
    * Disambiguate overload when inserting booleans, octets, chars, and
    * bounded strings.
    */
-  //@{ @name Helper classes
+  /// @name Helper classes
+  /// @{
 
   struct ACE_Export from_boolean
   {
@@ -256,7 +263,7 @@ public:
     ACE_CDR::ULong bound_;
   };
 #endif
-  //@}
+  /// @}
 
   /**
    * @{ @name Write operations
@@ -295,12 +302,13 @@ public:
   ACE_CDR::Boolean write_wstring (const std::wstring &x);
 #endif
 
-  //@}
+  /// @}
 
-  /// @note the portion written starts at @a x and ends
+  /// @note The portion written starts at @a x and ends
   ///    at @a x + @a length.
   /// The length is *NOT* stored into the CDR stream.
-  //@{ @name Array write operations
+  /// @name Array write operations
+  /// @{
   ACE_CDR::Boolean write_boolean_array (const ACE_CDR::Boolean *x,
                                         ACE_CDR::ULong length);
   ACE_CDR::Boolean write_char_array (const ACE_CDR::Char *x,
@@ -333,7 +341,7 @@ public:
   /// Write an octet array contained inside a MB, this can be optimized
   /// to minimize copies.
   ACE_CDR::Boolean write_octet_array_mb (const ACE_Message_Block* mb);
-  //@}
+  /// @}
 
   /**
    * @{ @name Placeholder/replace operations
@@ -397,12 +405,13 @@ public:
   ACE_CDR::Boolean replace (ACE_CDR::Octet x, char* loc);
   ACE_CDR::Boolean replace (ACE_CDR::Float x, char* loc);
   ACE_CDR::Boolean replace (ACE_CDR::Double x, char* loc);
-  //@}
+  /// @}
 
   /**
    * Return 0 on failure and 1 on success.
    */
-  //@{ @name Append contents of own CDR stream to another
+  /// @name Append contents of own CDR stream to another
+  /// @{
   ACE_CDR::Boolean append_boolean (ACE_InputCDR &);
   ACE_CDR::Boolean append_char (ACE_InputCDR &);
   ACE_CDR::Boolean append_wchar (ACE_InputCDR &);
@@ -420,7 +429,7 @@ public:
 
   ACE_CDR::Boolean append_wstring (ACE_InputCDR &);
   ACE_CDR::Boolean append_string (ACE_InputCDR &);
-  //@}
+  /// @}
 
   /// Returns @c false if an error has occurred.
   /**
@@ -444,7 +453,7 @@ public:
   /// Return the last message in the chain that is is use.
   const ACE_Message_Block *end () const;
 
-  /// Return the <current_> message block in chain.
+  /// Return the @c current_ message block in chain.
   const ACE_Message_Block *current () const;
 
   /// Replace the message block chain with a single message block.
@@ -547,8 +556,8 @@ public:
 #endif /* ACE_HAS_MONITOR_POINTS==1 */
 
 private:
-  // Find the message block in the chain of message blocks
-  // that the provide location locates.
+  /// Find the message block in the chain of message blocks
+  /// that the provide location locates.
   ACE_Message_Block* find (char* loc);
 
   ACE_OutputCDR (const ACE_OutputCDR&) = delete;
@@ -583,11 +592,10 @@ private:
   ACE_CDR::Boolean write_wchar_array_i (const ACE_CDR::WChar* x,
                                         ACE_CDR::ULong length);
 
-
   /**
    * Grow the CDR stream. When it returns @a buf contains a pointer to
    * memory in the CDR stream, with at least @a size bytes ahead of it
-   * and aligned to an @a align boundary. It moved the <wr_ptr> to <buf
+   * and aligned to an @a align boundary. It moved the @c wr_ptr to <buf
    * + size>.
    */
   int grow_and_adjust (size_t size,
@@ -685,8 +693,8 @@ protected:
 class ACE_Export ACE_InputCDR
 {
 public:
-  // The translators need privileged access to efficiently demarshal
-  // arrays and such.
+  /// The translators need privileged access to efficiently demarshal
+  /// arrays and such.
   friend class ACE_Char_Codeset_Translator;
   friend class ACE_WChar_Codeset_Translator;
 
@@ -788,7 +796,8 @@ public:
 
   /// Disambiguate overloading when extracting octets, chars,
   /// booleans, and bounded strings
-  //@{ @name Helper classes
+  /// @name Helper classes
+  /// @{
 
   struct ACE_Export to_boolean
   {
@@ -872,12 +881,13 @@ public:
     ACE_CDR::ULong bound_;
   };
 #endif /* ACE_LACKS_STD_WSTRING */
-  //@}
+  /// @}
 
   /**
    * Return @c false on failure and @c true on success.
    */
-  //@{ @name Read basic IDL types
+  /// @name Read basic IDL types
+  /// @{
   ACE_CDR::Boolean read_boolean (ACE_CDR::Boolean& x);
   ACE_CDR::Boolean read_char (ACE_CDR::Char &x);
   ACE_CDR::Boolean read_wchar (ACE_CDR::WChar& x);
@@ -902,14 +912,15 @@ public:
 #if !defined(ACE_LACKS_STD_WSTRING)
   ACE_CDR::Boolean read_wstring (std::wstring& x);
 #endif
-  //@}
+  /// @}
 
   /**
    * The buffer @a x must be large enough to contain @a length
    * elements.
    * Return @c false on failure and @c true on success.
    */
-  //@{ @name Read basic IDL types arrays
+  /// @name Read basic IDL types arrays
+  /// @{
   ACE_CDR::Boolean read_boolean_array (ACE_CDR::Boolean* x,
                                        ACE_CDR::ULong length);
   ACE_CDR::Boolean read_char_array (ACE_CDR::Char *x,
@@ -938,12 +949,13 @@ public:
                                           ACE_CDR::ULong length);
   ACE_CDR::Boolean read_int8_array (ACE_CDR::Int8 *x, ACE_CDR::ULong length);
   ACE_CDR::Boolean read_uint8_array (ACE_CDR::UInt8 *x, ACE_CDR::ULong length);
-  //@}
+  /// @}
 
   /**
    * Return @c false on failure and @c true on success.
    */
-  //@{ @name Skip elements
+  /// @name Skip elements
+  /// @{
   ACE_CDR::Boolean skip_boolean ();
   ACE_CDR::Boolean skip_char ();
   ACE_CDR::Boolean skip_wchar ();
@@ -958,7 +970,7 @@ public:
   ACE_CDR::Boolean skip_double ();
   ACE_CDR::Boolean skip_longdouble ();
   ACE_CDR::Boolean skip_fixed ();
-  //@}
+  /// @}
 
   /**
    * The next field must be a string, this method skips it. It is
@@ -986,8 +998,8 @@ public:
    */
   const ACE_Message_Block* start () const;
 
-  // = The following functions are useful to read the contents of the
-  //   CDR stream from a socket or file.
+  /// @name Reading the stream from a socket or file
+  /// @{
 
   /**
    * Grow the internal buffer, reset @c rd_ptr to the first byte in
@@ -1010,6 +1022,7 @@ public:
 
   /// Steal the contents from the current CDR.
   ACE_Message_Block *steal_contents ();
+  /// @}
 
   /// Steal the contents of @a cdr and make a shallow copy into this
   /// stream.
@@ -1246,9 +1259,9 @@ protected:
                                ACE_CDR::ULong length);
 
   /**
-   * Efficiently write @a length elements of size @a size from <x> into
-   * <output>. Before inserting the elements enough padding is added
-   * to ensure that the elements will be aligned to <align> in the
+   * Efficiently write @a length elements of size @a size from @c x into
+   * @c output. Before inserting the elements enough padding is added
+   * to ensure that the elements will be aligned to @c align in the
    * stream.
    */
   ACE_CDR::Boolean write_array (ACE_OutputCDR& output,
@@ -1258,7 +1271,7 @@ protected:
                                 ACE_CDR::ULong length);
 
   /**
-   * Exposes the stream implementation of <adjust>, this is useful in
+   * Exposes the stream implementation of @c adjust, this is useful in
    * many cases to minimize memory allocations during marshaling.
    * On success @a buf will contain a contiguous area in the CDR stream
    * that can hold @a size bytes aligned to @a align.
@@ -1396,10 +1409,11 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Not used by CORBA or TAO
+/// Not used by CORBA or TAO.
 extern ACE_Export ACE_CDR::Boolean operator<< (ACE_OutputCDR &os,
                                                ACE_CDR::Char x);
-// CDR output operators for primitive types
+/// @name CDR output operators for primitive types
+/// @{
 
 extern ACE_Export ACE_CDR::Boolean operator<< (ACE_OutputCDR &os,
                                                ACE_CDR::Short x);
@@ -1421,8 +1435,10 @@ extern ACE_Export ACE_CDR::Boolean operator<< (ACE_OutputCDR &os,
                                                ACE_CDR::Double x);
 extern ACE_Export ACE_CDR::Boolean operator<< (ACE_OutputCDR &os,
                                                const ACE_CDR::Fixed &x);
+/// @}
 
-// CDR output operator from helper classes
+/// @name CDR output operators from helper classes
+/// @{
 
 extern ACE_Export ACE_CDR::Boolean operator<< (ACE_OutputCDR &os,
                                                ACE_OutputCDR::from_boolean x);
@@ -1456,11 +1472,13 @@ extern ACE_Export ACE_CDR::Boolean operator<< (ACE_OutputCDR &os,
 #endif
 extern ACE_Export ACE_CDR::Boolean operator<< (ACE_OutputCDR &os, ACE_OutputCDR::from_uint8 x);
 extern ACE_Export ACE_CDR::Boolean operator<< (ACE_OutputCDR &os, ACE_OutputCDR::from_int8 x);
+/// @}
 
-// Not used by CORBA or TAO
+/// Not used by CORBA or TAO.
 extern ACE_Export ACE_CDR::Boolean operator>> (ACE_InputCDR &is,
                                                ACE_CDR::Char &x);
-// CDR input operators for primitive types
+/// @name CDR input operators for primitive types
+/// @{
 
 extern ACE_Export ACE_CDR::Boolean operator>> (ACE_InputCDR &is,
                                                ACE_CDR::Short &x);
@@ -1482,8 +1500,10 @@ extern ACE_Export ACE_CDR::Boolean operator>> (ACE_InputCDR &is,
                                                ACE_CDR::Double &x);
 extern ACE_Export ACE_CDR::Boolean operator>> (ACE_InputCDR &is,
                                                ACE_CDR::Fixed &x);
+/// @}
 
-// CDR input operator from helper classes
+/// @name CDR input operators from helper classes
+/// @{
 
 extern ACE_Export ACE_CDR::Boolean operator>> (ACE_InputCDR &is,
                                                ACE_InputCDR::to_boolean x);
@@ -1513,6 +1533,7 @@ extern ACE_Export ACE_CDR::Boolean operator>> (ACE_InputCDR &is,
 #endif
 extern ACE_Export ACE_CDR::Boolean operator>> (ACE_InputCDR &os, ACE_InputCDR::to_uint8 x);
 extern ACE_Export ACE_CDR::Boolean operator>> (ACE_InputCDR &os, ACE_InputCDR::to_int8 x);
+/// @}
 
 ACE_END_VERSIONED_NAMESPACE_DECL
 

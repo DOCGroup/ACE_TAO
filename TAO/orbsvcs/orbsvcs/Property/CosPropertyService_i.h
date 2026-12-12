@@ -34,8 +34,10 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// =  Classes to deal with the ACE_Hash_Map_Manager.
+/// @name ACE_Hash_Map_Manager support classes
+/// @{
 
+/// Hash key used as the `EXT_ID` for `ACE_Hash_Map_Manager`.
 class TAO_Property_Serv_Export CosProperty_Hash_Key
 {
   // = TITLE
@@ -60,12 +62,11 @@ public:
   // Destructor.
 
   virtual bool operator == (CosProperty_Hash_Key const & hash_key) const;
-  // The operator for hash binding and "find"ing.
 
+  /// Computes the hash value for this key.
   virtual u_long hash () const;
-  // The function that computes a hash value.
 
-// private:
+  /// The property name stored by this key.
   CosPropertyService::PropertyName_var pname_;
   // Storage pointer.
 };
@@ -99,9 +100,8 @@ public:
   // Property Mode.
 };
 
-// ============================================================================
+/// @}
 
-// Forward declaration.
 class TAO_PropertySet;
 
 // ============================================================================
@@ -121,15 +121,14 @@ public:
   // Destructor.
 
   CosPropertyService::PropertySet_ptr create_propertyset () override;
-  // Returns a  new TAO_PropertySet object. "The property set returned
-  // will *not* have any initial properties."
 
+  /// Creates a property set constrained by allowed property types and values.
+  /// Its properties use fixed-normal modes.
   CosPropertyService::PropertySet_ptr
   create_constrained_propertyset (CosPropertyService::PropertyTypes const & allowed_property_types,
                                   CosPropertyService::Properties const & allowed_properties) override;
-    // Allows a client to create a new TAO_PropertySet with specific
-    // constraints. "All the properties will have *fixed-normal* modes".
 
+  /// Creates a property set with initial properties using fixed-normal modes.
   CosPropertyService::PropertySet_ptr
   create_initial_propertyset (CosPropertyService::Properties const & initial_properties) override;
   // Allows a client to create a new TAO_PropertySet with specific
@@ -169,14 +168,13 @@ public:
   // Destructor.
 
   CosPropertyService::PropertySetDef_ptr create_propertysetdef () override;
-  // Returns a new TAO_PropertySetDef object.
 
+  /// Creates a property-set definition with constraints.
   CosPropertyService::PropertySetDef_ptr
   create_constrained_propertysetdef (CosPropertyService::PropertyTypes const & allowed_property_types,
                                      CosPropertyService::PropertyDefs const & allowed_property_defs) override;
-  // Allows a client to create a new TAO_PropertySetDef with specific
-  // constraints.
 
+  /// Creates a property-set definition with initial properties.
   CosPropertyService::PropertySetDef_ptr
   create_initial_propertysetdef (CosPropertyService::PropertyDefs const & initial_property_defs) override;
   // Allows a client to create a new TAO_PropertySetDef with specific
@@ -193,8 +191,8 @@ private:
   // keep track all of them so that we can delete them at the end.
 };
 
-// ============================================================================
-
+/// Implements operations for defining, deleting, enumerating, and checking
+/// properties. A hash table stores the properties.
 class TAO_Property_Serv_Export TAO_PropertySet :  public virtual POA_CosPropertyService::PropertySet
 {
   // = TITLE
@@ -227,48 +225,40 @@ public:
   void define_property (char const *property_name,
                         CORBA::Any const &property_value) override;
 
-  // Store the property in the hash after checking for validity of the
-  // property name, duplicate name, type code over writing etc.
-
+  /// Defines a sequence of properties.
   void define_properties (CosPropertyService::Properties const &nproperties) override;
-  // Define a sequence of properties at a time.
 
+  /// Returns the number of properties currently defined.
   CORBA::ULong get_number_of_properties () override;
-  // Get the number of properties that are currently defined in the
-  // PropertySet.
 
+  /// Gets property names, returning any remaining names through an iterator.
   void get_all_property_names (CORBA::ULong how_many,
                                CosPropertyService::PropertyNames_out property_names,
                                CosPropertyService::PropertyNamesIterator_out rest) override;
-  // Get the names of all the properties that are currently defined in
-  // the property set.
 
+  /// Gets the value of a property by name.
   CORBA::Any *get_property_value (char const *property_name) override;
-  // Get the value of the property, given the name.
 
+  /// Gets the values for a sequence of property names.
   CORBA::Boolean get_properties (CosPropertyService::PropertyNames const &property_names,
                                  CosPropertyService::Properties_out nproperties) override;
-  // Get all names and their property values.
 
+  /// Gets properties, returning any remaining properties through an iterator.
   void get_all_properties (CORBA::ULong how_many,
                            CosPropertyService::Properties_out nproperties,
                            CosPropertyService::PropertiesIterator_out rest) override;
-  // Returns all of the property names currently defined in the
-  // PropertySet. If the PropertySet contains more than how_many
-  // property names, then the remaining property names are put into the PropertyNamesIterator.
 
+  /// Deletes the named property.
   void delete_property (char const *property_name) override;
-  // Delete a property given a name.
 
+  /// Deletes the named properties.
   void delete_properties (CosPropertyService::PropertyNames const &property_names) override;
-  // Delete all the these properties from this property set.
 
+  /// Deletes all properties.
   CORBA::Boolean delete_all_properties () override;
-  // Delete everything from this property set.
 
+  /// Checks whether the named property is defined.
   CORBA::Boolean is_property_defined (char const *property_name) override;
-  // Tell whether this property is defined or no. Forget about the
-  // value.
 
 protected:
   using COSPROPERTY_HASH_MAP =
@@ -276,11 +266,10 @@ protected:
   using COSPROPERTY_HASH_ENTRY = ACE_Hash_Map_Entry<CosProperty_Hash_Key, CosProperty_Hash_Value>;
   using COSPROPERTY_HASH_ITERATOR =
     ACE_Hash_Map_Iterator<CosProperty_Hash_Key, CosProperty_Hash_Value, ACE_Null_Mutex>;
-  // Typedefs are useful.
-
+  /// Checks whether a value type is allowed in this property set.
   CORBA::Boolean is_type_allowed (CORBA::TypeCode_ptr type);
-  // Tells whether this type is allowed in this property set or no.
 
+  /// Checks whether the named property is allowed in this property set.
   CORBA::Boolean is_property_allowed (char const *name);
   // Tells  whether this property is allowed in this property set or
   // no.
@@ -297,20 +286,16 @@ public: // @todo make private
 
 protected:
   CosPropertyService::PropertyTypes allowed_property_types_;
-  // Stores the property types that can be allowed in this property
-  // set.
 
+  /// Allowed property names. When nonempty, no other properties may be
+  /// defined; these properties default to fixed-normal mode.
   CosPropertyService::PropertyNames allowed_property_names_;
-  // Stores the property names that are allowed in this property
-  // set. These properties will be defined with *fixed-normal* modes, by default, at
-  // creation.
-  // If this is *not* empty, these properties will be the only
-  // properties that will exist in this property set. Nothing more
-  // can be defined.
 };
 
-// ============================================================================
-
+/// Implements the `PropertySetDef` specialization of `PropertySet`, adding
+/// operations to constrain properties and get or set their modes.
+/// The object remains a `PropertySet`; these operations expose and control
+/// its metadata.
 class TAO_Property_Serv_Export TAO_PropertySetDef : public virtual POA_CosPropertyService::PropertySetDef,
                                               public virtual TAO_PropertySet
 {
@@ -340,63 +325,37 @@ public:
   // Destructor.
 
   void get_allowed_property_types (CosPropertyService::PropertyTypes_out property_types) override;
-  // Indicates which types of properties are supported by this
-  // PropertySet. If the output sequence is empty, then there is no
-  // restrictions on the any TypeCode portion of the property_value
-  // field of a Property in this PropertySet, unless the
-  // get_allowed_properties output sequence is not empty.
 
+  /// Returns the properties supported by this set. An empty sequence means
+  /// unrestricted properties unless allowed property types are specified.
   void get_allowed_properties (CosPropertyService::PropertyDefs_out property_defs) override;
 
-  // Indicates which properties are supported by this PropertySet. If
-  // the output sequence is empty, then there is no restrictions on
-  // the properties that can be in this PropertySet, unless the
-  // get_allowed_property_types output sequence is not empty.
-
+  /// Adds or modifies a property, checking its type and mode. Raises
+  /// `ConflictingProperty` when either constraint is violated.
   void define_property_with_mode (char const *property_name,
                                   CORBA::Any const &property_value,
                                   CosPropertyService::PropertyModeType property_mode) override;
-  // This operation will modify or add a property to the
-  // PropertySet. If the property already exists, then the property
-  // type is checked before the value is overwritten. The property
-  // mode is also checked to be sure a new value may be written. If
-  // the property does not exist, then the property is added to the
-  // PropertySet. If type or mode is violated, ConflictingProperty
-  // exception is thrown.
 
+  /// Adds or modifies each property in the supplied sequence.
   void define_properties_with_modes (CosPropertyService::PropertyDefs const &property_defs) override;
-  // This operation will modify or add each of the properties in the
-  // Properties parameter to the PropertySet.
 
+  /// Gets a property's mode. Raises `InvalidPropertyName` or
+  /// `PropertyNotFound` if the property cannot be found.
   CosPropertyService::PropertyModeType get_property_mode (char const *property_name) override;
-  // Get the mode of a property. Raises InvalidpropertyName,
-  // PropertyNotFound exceptions.
 
+  /// Gets the modes for a sequence of property names. Failed lookups are
+  /// represented by an undefined mode in the output sequence.
   CORBA::Boolean get_property_modes (CosPropertyService::PropertyNames const &property_names,
                                      CosPropertyService::PropertyModes_out property_modes) override;
-  // Batch operation for getting the property. Invoke
-  // get_property_mode for each name.  Return value False indicates
-  // that properties with *undefined* modes have failed due to
-  // PropertyNotFound or InvalidPropertyName exception.  Returning
-  // False in case of *Nothing to retun* or New is failing. The caller
-  // has to check the out parameter whether it is Nil or no, before
-  // doing something with it.
 
+  /// Changes a property's mode without relaxing its constraints. Illegal
+  /// changes raise `UnsupportedMode`. In TAO, Normal may change to any mode;
+  /// Readonly and Fixed-Normal may change to Fixed-Readonly; Fixed-Readonly
+  /// cannot change to another mode.
   void set_property_mode (char const *property_name,
                           CosPropertyService::PropertyModeType property_mode) override;
-  // Set the mode of a property. Watch the following. The change of
-  // mode is allowed introduce more constraints, but it should not
-  // relax the constraints. The following decisions have been made, in
-  // TAO's implementation. The Property Spec has left this to the
-  // implenters.  "Normal" to anything is possible.  "Readonly" mode
-  // to "Fixed-Readonly" is possible. Others not possible.
-  // "Fixed-Normal" to "Fixed-Readonly" is possible. Other things are
-  // impossible.  "Fixed-Readonly" to anything is *not* possible.  For
-  // all illegal set_mode attempts, UnsupportedMode exception is
-  // raised.
 
-  // Batch operation for setting the property. Raises
-  // MultipleExceptions.
+  /// Sets multiple property modes. Raises `MultipleExceptions` for failures.
   void set_property_modes (CosPropertyService::PropertyModes const &property_modes) override;
 
 private:
@@ -406,8 +365,9 @@ private:
   TAO_PropertySetDef &operator= (TAO_PropertySetDef &&) = delete;
 };
 
-// ============================================================================
-
+/// Provides iteration over property names returned by `get_all_property_names`.
+/// When more names remain than were returned directly, the operation supplies
+/// an iterator for the remaining names.
 class TAO_Property_Serv_Export TAO_PropertyNamesIterator
   : public virtual POA_CosPropertyService::PropertyNamesIterator
 {
@@ -429,23 +389,15 @@ public:
   // Destructor.
 
   void reset () override;
-  // The reset operation resets the position in an iterator to the
-  // first property name, if one exists.
 
+  /// Returns the next property name, or false when no names remain.
   CORBA::Boolean next_one (CORBA::String_out property_name) override;
-  // The next_one operation returns true if an item exists at the
-  // current position in the iterator with an output parameter of a
-  // property name. A return of false signifies no more items in the iterator.
 
-
+  /// Returns up to `how_many` property names, or false when no names remain.
   CORBA::Boolean next_n (CORBA::ULong how_many,
                          CosPropertyService::PropertyNames_out property_names) override;
-  // The next_n operation returns true if an item exists at the
-  // current position in the iterator and the how_many parameter was
-  // set greater than zero. The output is a PropertyNames sequence
-  // with at most the how_many number of names. A return of false
-  // signifies no more items in the iterator.
 
+  /// Destroys the iterator.
   void destroy () override;
   // Destroys the iterator.
 
@@ -461,12 +413,13 @@ private:
     ACE_Hash_Map_Iterator<CosProperty_Hash_Key, CosProperty_Hash_Value, ACE_Null_Mutex>;
   using COSPROPERTY_HASH_ENTRY = ACE_Hash_Map_Entry<CosProperty_Hash_Key, CosProperty_Hash_Value>;
 
+  /// Iterator over the property-name hash table.
   COSPROPERTY_HASH_ITERATOR iterator_;
-  // The Iterator object.
 };
 
-// ============================================================================
-
+/// Provides iteration over the properties returned by `get_all_properties`.
+/// When more properties remain than were returned directly, the operation
+/// supplies an iterator for the remaining properties.
 class TAO_Property_Serv_Export TAO_PropertiesIterator
   : public virtual POA_CosPropertyService::PropertiesIterator
 {
@@ -490,22 +443,15 @@ public:
   // Destructor.
 
   void reset () override;
-  // Resets the position in an iterator to the first property, if one exists.
 
+  /// Returns the next property, or false when no properties remain.
   CORBA::Boolean next_one (CosPropertyService::Property_out aproperty) override;
-  // The next_one operation returns true if an item exists at the
-  // current position in the iterator with an output parameter of a
-  // property. A return of false signifies no more items in the
-  // iterator.
 
+  /// Returns up to `how_many` properties, or false when no properties remain.
   CORBA::Boolean next_n (CORBA::ULong how_many,
                          CosPropertyService::Properties_out nproperties) override;
-  // The next_n operation returns true if an item exists at the
-  // current position in the iterator and the how_many parameter was
-  // set greater than zero. The output is a properties sequence with
-  // at most the how_many number of properties. A return of false
-  // signifies no more items in the iterator.
 
+  /// Destroys the iterator.
   void destroy () override;
   // Destroys the iterator.
 
@@ -521,8 +467,8 @@ private:
     ACE_Hash_Map_Iterator<CosProperty_Hash_Key, CosProperty_Hash_Value, ACE_Null_Mutex>;
   using COSPROPERTY_HASH_ENTRY = ACE_Hash_Map_Entry<CosProperty_Hash_Key, CosProperty_Hash_Value>;
 
+  /// Iterator over the property hash table.
   COSPROPERTY_HASH_ITERATOR iterator_;
-  // The iterator object.
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

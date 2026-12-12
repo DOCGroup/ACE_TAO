@@ -64,7 +64,6 @@ namespace TAO
                                    ACE_SSL_SOCK_Acceptor>
     {
     public:
-      /// Constructor.
       Accept_Strategy (TAO_ORB_Core * orb_core,
                        const ACE_Time_Value & timeout,
                        bool check_host);

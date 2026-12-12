@@ -58,9 +58,7 @@ protected:
 
   char root_key_type () override;
 
-  /// The parent of this POA, be aware that in case this pointer is nill,
-  /// we are a parent. This can be achieved by deriving from this Regular_POA
-  /// and pass a nill pointer as parent with the constructor.
+  /// Non-owning pointer to this POA's parent; null indicates that it is a root.
   TAO_Root_POA *parent_;
 };
 

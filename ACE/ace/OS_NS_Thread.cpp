@@ -558,7 +558,7 @@ private:
   typedef ACE_TSS_Info ACE_TSS_TABLE[ACE_DEFAULT_THREAD_KEYS];
   typedef ACE_TSS_Info *ACE_TSS_TABLE_ITERATOR;
 
-  /// Table of <ACE_TSS_Info>'s.
+  /// Table of @c ACE_TSS_Info's.
   ACE_TSS_TABLE table_;
 
   /// Key for the thread-specific ACE_TSS_Keys
@@ -574,8 +574,8 @@ ACE_ALLOC_HOOK_DEFINE (ACE_TSS_Keys);
 /*****************************************************************************/
 /**
  * @class TSS_Cleanup_Instance
- * @A class to manage an instance pointer to ACE_TSS_Cleanup.
- * Note: that the double checked locking pattern doesn't allow
+ * @brief A class to manage an instance pointer to ACE_TSS_Cleanup.
+ * @note The double checked locking pattern doesn't allow
  * safe deletion.
  * Callers who wish to access the singleton ACE_TSS_Cleanup must
  * do so by instantiating a TSS_Cleanup_Instance, calling the valid
@@ -730,7 +730,6 @@ TSS_Cleanup_Instance::operator ->()
   return instance_;
 }
 
-// = Static object initialization.
 unsigned int TSS_Cleanup_Instance::reference_count_ = 0;
 ACE_TSS_Cleanup * TSS_Cleanup_Instance::instance_ = 0;
 ACE_Thread_Mutex* TSS_Cleanup_Instance::mutex_ = 0;
@@ -1048,8 +1047,6 @@ ACE_TSS_Cleanup::tss_keys ()
 #endif /* ACE_WIN32 || ACE_HAS_TSS_EMULATION */
 
 /*****************************************************************************/
-
-// = Static initialization.
 
 // This is necessary to deal with POSIX pthreads insanity.  This
 // guarantees that we've got a "zero'd" thread id even when
@@ -2247,7 +2244,7 @@ ACE_OS::mutex_trylock (ACE_mutex_t *m)
   if (::semTake (*m, NO_WAIT) == ERROR)
     if (errno == S_objLib_OBJ_UNAVAILABLE)
 {
-        // couldn't get the semaphore
+          // couldn't get the semaphore
   errno = EBUSY;
   return -1;
 }

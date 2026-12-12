@@ -125,7 +125,7 @@ public:
   ETCL_Literal_Constraint
   operator/ (const ETCL_Literal_Constraint& rhs);
 
-  // Unary minus.
+  /// Unary minus.
   ETCL_Literal_Constraint
   operator- ();
 

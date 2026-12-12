@@ -48,7 +48,6 @@ public:
     return nullptr;
   }
 
-  /// Constructor
   TAO_IOR_Table_Impl () = default;
 
   virtual bool async_available () { return false; }
@@ -61,7 +60,7 @@ public:
    *
    * Please check the IORTable.pidl file for details.
    */
-  //@{
+  /// @{
   void bind (char const *object_key, char const *IOR) override;
 
   void rebind (char const *object_key, char const *IOR) override;

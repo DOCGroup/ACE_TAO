@@ -58,7 +58,7 @@ public:
    * Methods required by the PortableGroup::ObjectGroupManager
    * interface.
    */
-  //@{
+  /// @{
   /// Create a member and add it to the given object group.
   PortableGroup::ObjectGroup_ptr create_member (
       PortableGroup::ObjectGroup_ptr object_group,
@@ -113,7 +113,7 @@ public:
         PortableGroup::ObjectGroupId group_id
       );
 
-  //@}
+  /// @}
 
   /// TAO-specific member addition method.
   /**

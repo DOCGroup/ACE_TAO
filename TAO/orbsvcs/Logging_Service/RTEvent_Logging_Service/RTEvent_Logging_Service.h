@@ -39,27 +39,27 @@ public:
   RTEvent_Logging_Service &operator= (RTEvent_Logging_Service const &) = delete;
   RTEvent_Logging_Service &operator= (RTEvent_Logging_Service &&) = delete;
 
+  /// Initializes the Telecom Log Service.
   int init (int argc, ACE_TCHAR * argv[]);
-  // Initializes the Telecom Log Service.
 
+  /// Runs the Telecom Log Service.
+  /// @return 0 on success, -1 on error.
   int run ();
-    // Run the Telecom Log Service.
-  // Returns 0 on success, -1 on error.
 
+  /// Shuts down the Telecom Log Service.
   void shutdown ();
-  // Shutdown the Telecom Log Service.
-  // Returns 0 on success, -1 on error.
 
 protected:
+  /// Initializes the ORB.
   void init_ORB (int & argc, ACE_TCHAR * argv []);
-  // initializes the ORB.
 
+  /// Parses the command-line arguments.
   int parse_args (int argc, ACE_TCHAR * argv[]);
-  // parse the command line args
 
+  /// Resolves the naming service.
   void resolve_naming_service ();
-  // Resolve the naming service.
 
+  /// Runs worker threads.
   int svc () override;
   // Run worker threads.
 

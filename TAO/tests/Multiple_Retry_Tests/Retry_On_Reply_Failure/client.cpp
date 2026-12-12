@@ -60,26 +60,25 @@ public:
   // Caught any exception ?
   int received_ex_kind () const;
 
-  // Return number of received exceptions.
+  /// Returns the number of exceptions received by the worker.
   int num_received_ex () const;
 
-  // Indicate if the invocation completed.
+  /// Indicates whether the invocation completed.
   bool invocation_completed () const;
 
   // Is test done ?
   void done ();
 
 private:
-  // The ORB reference
+  /// The ORB reference.
   CORBA::ORB_var orb_;
   // The exceptions caught.
   int received_ex_kind_;
-  // The number of received exceptions.
+  /// The number of exceptions received by the worker.
   int num_received_ex_;
-  // Flag indicating that the invocation was completed.
+  /// Whether the invocation completed.
   bool invocation_completed_;
-  // Flag for test completion. The result is
-  // collected before done.
+  /// Whether the test is done; the result is collected before this is set.
   bool done_;
 };
 

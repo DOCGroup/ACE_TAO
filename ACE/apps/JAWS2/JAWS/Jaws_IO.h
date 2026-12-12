@@ -161,7 +161,7 @@ protected:
 
 using JAWS_Synch_IO_Singleton = ACE_Singleton<JAWS_Synch_IO, ACE_SYNCH_MUTEX>;
 
-// This only works on asynch I/O-capable systems.
+/// Available on asynchronous I/O-capable systems.
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO) || defined (ACE_HAS_AIO_CALLS)
 
 /**

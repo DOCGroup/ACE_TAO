@@ -26,7 +26,7 @@ public:
   /**
    * Store Optional Annotation Parameters
    */
-  ///{
+  /// @{
   struct Param {
     Param () = default;
     ~Param ();
@@ -39,7 +39,7 @@ public:
     bool used {};
   };
   using Params = std::vector<std::unique_ptr<Param>>;
-  ///}
+  /// @}
 
   /**
    * Create an Annotation using it's name and parameters

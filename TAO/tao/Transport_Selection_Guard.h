@@ -50,7 +50,7 @@ namespace TAO
    *
    * <B>See Also:</B>
    *
-   * https://htmlpreview.github.io/?https://github.com/DOCGroup/ACE_TAO/blob/master/TAO/docs/transport_current/index.html
+   * https://github.com/DOCGroup/ACE_TAO/blob/master/TAO/docs/transport_current/index.html
    *
    */
   class TAO_Export Transport_Selection_Guard

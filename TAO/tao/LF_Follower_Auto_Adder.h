@@ -42,7 +42,7 @@ private:
   /// Keep a reference to the leader follower
   TAO_Leader_Follower &leader_follower_;
 
-  /// The follower
+  /// Follower temporarily registered in the leader/follower set.
   TAO_LF_Follower *follower_;
 };
 

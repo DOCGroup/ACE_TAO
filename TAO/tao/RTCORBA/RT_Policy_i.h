@@ -47,18 +47,16 @@ class TAO_RTCORBA_Export TAO_PriorityModelPolicy
     public ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   TAO_PriorityModelPolicy (RTCORBA::PriorityModel priority_model,
                            RTCORBA::Priority server_priority);
 
-  /// Copy constructor.
   TAO_PriorityModelPolicy (const TAO_PriorityModelPolicy &rhs);
 
   /**
-   * Accessor for the <priority_model_> attribute.  This method is
+   * Accessor for the @c priority_model_ attribute.  This method is
    * used internally by the orb.  This is a more efficient
    * (non-virtual, no exception handling) relative of the idl interface
-   * implementation <priority_model> below.
+   * implementation @c priority_model() below.
    */
   RTCORBA::PriorityModel get_priority_model ();
 
@@ -78,10 +76,10 @@ public:
   /// This method reads the object state from a CDR representation.
   CORBA::Boolean _tao_decode (TAO_InputCDR &in_cdr) override;
 
-  // Return the cached policy type for this policy.
+  /// Return the cached policy type for this policy.
   TAO_Cached_Policy_Type _tao_cached_type () const override;
 
-  // Returns the scope at which this policy can be applied. See orbconf.h.
+  /// Returns the scope at which this policy can be applied. See orbconf.h.
   TAO_Policy_Scope _tao_scope () const override;
 
   /// Helper method for the implementation of
@@ -118,10 +116,8 @@ class TAO_RTCORBA_Export TAO_ThreadpoolPolicy
     public ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   explicit TAO_ThreadpoolPolicy (RTCORBA::ThreadpoolId id);
 
-  /// Copy constructor.
   TAO_ThreadpoolPolicy (const TAO_ThreadpoolPolicy &rhs);
 
   RTCORBA::ThreadpoolId threadpool () override;
@@ -132,10 +128,10 @@ public:
 
   void destroy () override;
 
-  // Return the cached policy type for this policy.
+  /// Return the cached policy type for this policy.
   TAO_Cached_Policy_Type _tao_cached_type () const override;
 
-  // Returns the scope at which this policy can be applied. See orbconf.h.
+  /// Returns the scope at which this policy can be applied. See orbconf.h.
   TAO_Policy_Scope _tao_scope () const override;
 
   /// Helper method for the implementation of
@@ -168,10 +164,8 @@ class TAO_RTCORBA_Export TAO_PrivateConnectionPolicy
     public ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   TAO_PrivateConnectionPolicy () = default;
 
-  /// Copy constructor.
   TAO_PrivateConnectionPolicy (const TAO_PrivateConnectionPolicy &rhs);
 
   CORBA::PolicyType policy_type () override;
@@ -180,10 +174,10 @@ public:
 
   void destroy () override;
 
-  // Return the cached policy type for this policy.
+  /// Return the cached policy type for this policy.
   TAO_Cached_Policy_Type _tao_cached_type () const override;
 
-  // Returns the scope at which this policy can be applied. See orbconf.h.
+  /// Returns the scope at which this policy can be applied. See orbconf.h.
   TAO_Policy_Scope _tao_scope () const override;
 
   /// Helper method for the implementation of
@@ -214,15 +208,13 @@ class TAO_RTCORBA_Export TAO_PriorityBandedConnectionPolicy
     public ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   explicit TAO_PriorityBandedConnectionPolicy (RTCORBA::PriorityBands const &bands);
 
-  /// Copy constructor.
   TAO_PriorityBandedConnectionPolicy (const TAO_PriorityBandedConnectionPolicy &rhs);
 
   /**
    * Accessor to the underlying priority bands of the policy (does not
-   * make a copy like the idl accessor <priority_bands> implementation
+   * make a copy like the IDL accessor @c priority_bands() implementation
    * below.)
    */
   RTCORBA::PriorityBands &priority_bands_rep ();
@@ -235,16 +227,20 @@ public:
 
   void destroy () override;
 
+  /// @name CDR encoder and decoder methods
+  /// @{
+
   /// This method writes a CDR representation of the current object.
   CORBA::Boolean _tao_encode (TAO_OutputCDR &out_cdr) override;
 
   /// This method reads the object state from a CDR representation.
   CORBA::Boolean _tao_decode (TAO_InputCDR &in_cdr) override;
+  /// @}
 
-  // Return the cached policy type for this policy.
+  /// Return the cached policy type for this policy.
   TAO_Cached_Policy_Type _tao_cached_type () const override;
 
-  // Returns the scope at which this policy can be applied. See orbconf.h.
+  /// Returns the scope at which this policy can be applied. See orbconf.h.
   TAO_Policy_Scope _tao_scope () const override;
 
   /// Helper method for the implementation of
@@ -281,15 +277,13 @@ class TAO_RTCORBA_Export TAO_ServerProtocolPolicy
     public ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   explicit TAO_ServerProtocolPolicy (RTCORBA::ProtocolList const &protocols);
 
-  /// Copy constructor.
   TAO_ServerProtocolPolicy (const TAO_ServerProtocolPolicy &rhs);
 
   /**
    * Accessor to the underlying protocols list of the policy (does not
-   * make a copy like the idl accessor <protocols> implementation
+   * make a copy like the IDL accessor @c protocols() implementation
    * below.)
    */
   RTCORBA::ProtocolList & protocols_rep ();
@@ -302,10 +296,10 @@ public:
 
   void destroy () override;
 
-  // Return the cached policy type for this policy.
+  /// Return the cached policy type for this policy.
   TAO_Cached_Policy_Type _tao_cached_type () const override;
 
-  // Returns the scope at which this policy can be applied. See orbconf.h.
+  /// Returns the scope at which this policy can be applied. See orbconf.h.
   TAO_Policy_Scope _tao_scope () const override;
 
   /// Helper method for the implementation of
@@ -337,15 +331,13 @@ class TAO_RTCORBA_Export TAO_ClientProtocolPolicy
     public ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   explicit TAO_ClientProtocolPolicy (RTCORBA::ProtocolList const &protocols);
 
-  /// Copy constructor.
   TAO_ClientProtocolPolicy (const TAO_ClientProtocolPolicy &rhs);
 
   /**
    * Accessor to the underlying protocols list of the policy (does not
-   * make a copy like the idl accessor <protocols> implementation
+   * make a copy like the IDL accessor @c protocols() implementation
    * below.)
    */
   RTCORBA::ProtocolList & protocols_rep ();
@@ -358,18 +350,16 @@ public:
 
   void destroy () override;
 
-  // = CDR Encoder/Decoder.
-
   /// This method writes a CDR representation of the current object.
   CORBA::Boolean _tao_encode (TAO_OutputCDR &out_cdr) override;
 
   /// This method reads the object state from a CDR representation.
   CORBA::Boolean _tao_decode (TAO_InputCDR &in_cdr) override;
 
-  // Return the cached policy type for this policy.
+  /// Return the cached policy type for this policy.
   TAO_Cached_Policy_Type _tao_cached_type () const override;
 
-  // Returns the scope at which this policy can be applied. See orbconf.h.
+  /// Returns the scope at which this policy can be applied. See orbconf.h.
   TAO_Policy_Scope _tao_scope () const override;
 
   /// Helper method for the implementation of
@@ -405,7 +395,6 @@ class TAO_RTCORBA_Export TAO_TCP_Protocol_Properties
     public ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   TAO_TCP_Protocol_Properties (CORBA::Long send_buffer_size,
                                CORBA::Long recv_buffer_size,
                                CORBA::Boolean keep_alive,
@@ -449,8 +438,6 @@ protected:
   ~TAO_TCP_Protocol_Properties () override;
 
 private:
-  // = Attributes.
-
   CORBA::Long send_buffer_size_;
   CORBA::Long recv_buffer_size_;
   CORBA::Boolean keep_alive_;
@@ -474,7 +461,6 @@ class TAO_RTCORBA_Export TAO_UnixDomain_Protocol_Properties
     public ::CORBA::LocalObject
 {
 public:
-  /// Constructor
   TAO_UnixDomain_Protocol_Properties (CORBA::Long send_buffer_size,
                                       CORBA::Long recv_buffer_size);
 
@@ -511,7 +497,6 @@ protected:
   ~TAO_UnixDomain_Protocol_Properties () override;
 
 private:
-  // = Attributes.
   CORBA::Long send_buffer_size_;
   CORBA::Long recv_buffer_size_;
 };
@@ -531,7 +516,6 @@ class TAO_RTCORBA_Export TAO_SharedMemory_Protocol_Properties
     public ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   TAO_SharedMemory_Protocol_Properties (CORBA::Long send_buffer_size,
                                         CORBA::Long recv_buffer_size,
                                         CORBA::Boolean keep_alive,
@@ -541,8 +525,8 @@ public:
                                         const char *mmap_filename,
                                         const char *mmap_lockname);
 
-  // = IDL interface methods.
-
+  /// @name IDL interface methods
+  /// @{
   CORBA::Long send_buffer_size () override;
 
   void send_buffer_size (CORBA::Long send_buffer_size) override;
@@ -576,6 +560,7 @@ public:
   char *mmap_lockname () override;
 
   void mmap_lockname (const char *mmap_lockname) override;
+  /// @}
 
   /**
    * This method writes the CDR encapsulation of an instance of
@@ -601,7 +586,6 @@ protected:
   ~TAO_SharedMemory_Protocol_Properties () override;
 
 private:
-  // = Attributes.
   CORBA::Long send_buffer_size_;
   CORBA::Long recv_buffer_size_;
   CORBA::Boolean keep_alive_;
@@ -626,7 +610,6 @@ class TAO_RTCORBA_Export TAO_UserDatagram_Protocol_Properties
     public ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   TAO_UserDatagram_Protocol_Properties (CORBA::Long send_buffer_size,
                                         CORBA::Long recv_buffer_size,
                                         CORBA::Boolean enable_network_priority);
@@ -655,7 +638,6 @@ protected:
   ~TAO_UserDatagram_Protocol_Properties () override;
 
 private:
-  // = Attributes.
   CORBA::Long send_buffer_size_;
   CORBA::Long recv_buffer_size_;
 
@@ -676,7 +658,6 @@ class TAO_RTCORBA_Export TAO_StreamControl_Protocol_Properties
     public ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   TAO_StreamControl_Protocol_Properties (CORBA::Long send_buffer_size,
                                          CORBA::Long recv_buffer_size,
                                          CORBA::Boolean keep_alive,
@@ -720,8 +701,6 @@ protected:
   ~TAO_StreamControl_Protocol_Properties () override;
 
 private:
-  // = Attributes.
-
   CORBA::Long send_buffer_size_;
   CORBA::Long recv_buffer_size_;
   CORBA::Boolean keep_alive_;
@@ -737,9 +716,11 @@ class TAO_RTCORBA_Export TAO_GIOP_Protocol_Properties
     public ::CORBA::LocalObject
 {
 public:
-  // = CDR encoding methods
+  /// @name CDR encoder and decoder methods
+  /// @{
   CORBA::Boolean _tao_encode (TAO_OutputCDR &out_cdr) override;
   CORBA::Boolean _tao_decode (TAO_InputCDR &in_cdr) override;
+  /// @}
 
 protected:
   /// Protected destructor to enforce proper memory management of this
@@ -758,7 +739,7 @@ public:
   /**
    * Creates the proper transport ProtocolProperties subclass that matches
    * the IOP::ProfileId.
-   * NOTE: Each IOP::ProfileId corresponds to two sets of protocol
+   * @note Each IOP::ProfileId corresponds to two sets of protocol
    * properties: one describes the transport protocol and the other
    * describes the ORB messaging protocol.
    */
@@ -769,7 +750,7 @@ public:
   /**
    * Creates the proper orb ProtocolProperties subclass for
    * IOP::ProfileId.
-   * NOTE: Each IOP::ProfileId corresponds to two sets of protocol
+   * @note Each IOP::ProfileId corresponds to two sets of protocol
    * properties: one describes the transport protocol and the other
    * describes the ORB messaging protocol.
    */

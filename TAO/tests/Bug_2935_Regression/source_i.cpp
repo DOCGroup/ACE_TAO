@@ -19,7 +19,7 @@ Source_i::run ()
     {
       for (size_t loop = 0; loop < counter_; ++loop)
         {
-        // call a 'nop' method on the server
+          // call a 'nop' method on the server
           target_->tick ();
 //        target_->tock ();
         // this sleep can be used give the middle tier a chance

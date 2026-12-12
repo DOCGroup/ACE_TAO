@@ -61,7 +61,6 @@ namespace TAO
   class TAO_Export ORB_Table
   {
   public:
-    /// Constructor
     /**
      * @note See the note in the class description for an explanation
      *       of why this constructor is not protected.
@@ -80,7 +79,7 @@ namespace TAO
     /**
      * @name The canonical ACE_Map methods.
      */
-    //@{
+    /// @{
     iterator begin ();
     iterator end ();
     int bind (const char *orb_id, ::TAO_ORB_Core *orb_core);
@@ -94,7 +93,7 @@ namespace TAO
     ::TAO_ORB_Core* find (const char *orb_id);
 
     int unbind (const char *orb_id);
-    //@}
+    /// @}
 
     /// Obtain the first ORB for the @c ORB_Core_instance()
     /// implementation.

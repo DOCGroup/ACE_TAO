@@ -57,7 +57,6 @@ namespace TAO
                 const char *htid,
                 const ACE::HTBP::Addr &addr);
 
-      /// Constructor.
       Endpoint (const ACE::HTBP::Addr &addr,
                 int use_dotted_decimal_addresses);
 
@@ -66,17 +65,15 @@ namespace TAO
                 CORBA::UShort port,
                 const char *htid);
 
-      /// Destructor.
       ~Endpoint () override;
 
-      // = Implementation of abstract TAO_Endpoint methods.  See
-      // Endpoint.h for their documentation.
-
+      /// @name TAO_Endpoint overrides
+      /// @{
       TAO_Endpoint *next () override;
       int addr_to_string (char *buffer, size_t length) override;
       virtual void reset_hint ();
 
-      /// Makes a copy of <this>
+      /// Makes a copy of @c *this.
       TAO_Endpoint *duplicate () override;
 
       /// Return true if this endpoint is equivalent to @a other_endpoint.  Two
@@ -85,19 +82,18 @@ namespace TAO
 
       /// Return a hash value for this object.
       CORBA::ULong hash () override;
+      /// @}
 
-      // Allocates memory and returns a copy of <this>
-
-      // = HTIOP_Endpoint-specific methods.
-
-      /// Return a reference to the <object_addr>.
+      /// @name HTIOP_Endpoint-specific methods
+      /// @{
+      /// Return a reference to @c object_addr_.
       const ACE::HTBP::Addr &object_addr () const;
 
       /// Return a pointer to the host string.  This object maintains
       /// ownership of this string.
       const char *host () const;
 
-      /// Copy the string @a h into <host_> and return the resulting pointer.
+      /// Copy the string @a h into @c host_ and return the resulting pointer.
       /// This object maintains ownership of this string.
       const char *host (const char *h);
 
@@ -111,12 +107,10 @@ namespace TAO
       /// ownership of this string.
       const char *htid () const;
 
-      /// Copy the string @a h into <host_> and return the resulting pointer.
+      /// Copy the string @a h into @c host_ and return the resulting pointer.
       /// This object maintains ownership of this string.
       const char *htid (const char *h);
-
-      //Connection_Handler *&hint ();
-      // Access to our <hint_>.
+      /// @}
 
     private:
       /// Helper method for setting INET_Addr.
@@ -131,7 +125,7 @@ namespace TAO
 
       CORBA::String_var htid_;
 
-      /// Cached instance of <ACE::HTBP::Addr> for use in making
+      /// Cached instance of @c ACE::HTBP::Addr for use in making
       /// invocations, etc.
       ACE::HTBP::Addr object_addr_;
 

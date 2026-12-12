@@ -38,16 +38,7 @@ public:
   FTP_Client_Callback ();
 };
 
-
-/**
- * @class FTP_Client_StreamEndPoint
- *
- * @brief Defines the client stream endpoint.
- *
- * This class overrides the methods of TAO_ClientStreamendpoint
- * so the application can perform its processing during post and pre
- * connection set up.
- */
+/// Client stream endpoint providing the application callback and protocol object.
 class FTP_Client_StreamEndPoint  : public TAO_Client_StreamEndPoint
 {
 public:

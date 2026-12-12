@@ -46,16 +46,16 @@ public:
 
 private:
   int parse_args (int argc, ACE_TCHAR* argv[]);
-  // parse the command line args
 
+  /// Connect and disconnect all configured suppliers.
   void connect_suppliers (RtecScheduler::Scheduler_ptr scheduler,
                           RtecEventChannelAdmin::EventChannel_ptr local_ec);
   void disconnect_suppliers ();
-  // Connect the suppliers.
 
+  /// Start all supplier tasks.
   void activate_suppliers ();
-  // Activate the suppliers, i.e. they start generating events.
 
+  /// Print per-supplier and aggregate throughput results.
   void dump_results ();
   // Dump the results for each supplier.
 

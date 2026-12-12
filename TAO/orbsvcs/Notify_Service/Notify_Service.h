@@ -60,7 +60,6 @@ private:
 class Worker : public ACE_Task_Base
 {
 public:
-  /// ctor
   Worker ();
 
   Worker (Worker const &) = delete;
@@ -90,10 +89,8 @@ class TAO_Notify_Service_Export TAO_Notify_Service_Driver : public ACE_Service_O
 friend class LoggingWorker;
 
 public:
-  /// Constructor.
   TAO_Notify_Service_Driver ();
 
-  /// Destructor.
   ~TAO_Notify_Service_Driver () override;
 
   /// Initializes the Service.

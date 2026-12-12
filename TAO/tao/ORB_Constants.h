@@ -24,7 +24,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// A hash define for the regular two way operation.
+/// A hash define for the regular two way operation.
 #define TAO_TWOWAY_RESPONSE_FLAG 255
 
 namespace CORBA
@@ -124,7 +124,8 @@ const CORBA::ULong TAO_SVC_CONTEXT_ALIGN = 0x54414f00U;
  *
  * @note The values below are subject to change at any point.
  */
-//@{
+/// @{
+
 /// Local IPC (Unix Domain)
 const CORBA::ULong TAO_TAG_UIOP_PROFILE = 0x54414f00U;
 
@@ -152,8 +153,9 @@ const CORBA::ULong TAO_TAG_NSKFS_PROFILE = 0x00003039U;
 /// Tandem (HP) Pathsend Protocol
 const CORBA::ULong TAO_TAG_NSKPW_PROFILE = 0x0000303AU;
 
-// Default DiffServ CodePoint.
+/// Default DiffServ CodePoint.
 const int IPDSFIELD_DSCP_DEFAULT = 0x00;
+/// @}
 
 /**
  * @name Minor Code Encoding
@@ -165,13 +167,13 @@ const int IPDSFIELD_DSCP_DEFAULT = 0x00;
  *          T           A        0    location      errno
  * @endverbatim
  **/
-//@{
+/// @{
 /**
  * @name Location Encoding
  *
  * The location encoding is the 5 bits, after the @ errno encoding.
  */
-//@{
+/// @{
 const CORBA::ULong TAO_INVOCATION_LOCATION_FORWARD_MINOR_CODE = (0x01U << 7);
 const CORBA::ULong TAO_INVOCATION_SEND_REQUEST_MINOR_CODE     = (0x02U << 7);
 const CORBA::ULong TAO_POA_DISCARDING                         = (0x03U << 7);
@@ -194,8 +196,8 @@ const CORBA::ULong TAO_CONNECTOR_REGISTRY_INIT_LOCATION_CODE  = (0x13U << 7);
 const CORBA::ULong TAO_AMH_REPLY_LOCATION_CODE                = (0x14U << 7);
 const CORBA::ULong TAO_RTCORBA_THREAD_CREATION_LOCATION_CODE  = (0x15U << 7);
 // *Don't* use TAO_<location>_MINOR_CODE greater than 0x1FU!
-//@}
-//@}
+/// @}
+/// @}
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

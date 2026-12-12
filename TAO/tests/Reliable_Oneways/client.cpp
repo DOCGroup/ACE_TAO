@@ -207,7 +207,7 @@ run_one_iteration (int i,
   oneway_receiver->raise_no_permission ();
 }
 
-/// Helper routine to set breakpoints during failures
+/// Helper routine to set breakpoints during failures.
 void
 call_failed (const CORBA::SystemException &ex)
 {

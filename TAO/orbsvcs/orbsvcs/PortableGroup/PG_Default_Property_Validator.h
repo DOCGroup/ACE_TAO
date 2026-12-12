@@ -34,10 +34,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_PortableGroup_Export TAO_PG_Default_Property_Validator
 {
 public:
-  /// Constructor.
   TAO_PG_Default_Property_Validator ();
 
-  /// Destructor
   virtual ~TAO_PG_Default_Property_Validator () = default;
 
   /// Validate the given properties.  Throw an exception when the
@@ -55,15 +53,17 @@ private:
    * @name Pre-initialize property Names.
    *
    * These properties are pre-initialized once to reduce property
-   * validation overhead.  Note that the InitialNumberReplicas and
-   * MinimumNumberReplicas properties are not validated since there are
+   * validation overhead.
+   *
+   * @note The InitialNumberReplicas and MinimumNumberReplicas properties
+   * are not validated since there are
    * no restrictions imposed by TAO's PortableGroup implementation
    * regarding the number of such members.
    */
-  //@{
+  /// @{
   PortableGroup::Name membership_;
   PortableGroup::Name factories_;
-  //@}
+  /// @}
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

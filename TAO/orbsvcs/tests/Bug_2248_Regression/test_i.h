@@ -3,6 +3,7 @@
 
 #include "testS.h"
 
+/// Implements the Simple_Server interface declared in test.idl.
 class Simple_Server_i : public POA_Simple_Server
 {
   // = TITLE
@@ -23,7 +24,6 @@ public:
   Simple_Server_i &operator= (Simple_Server_i const &) = delete;
   Simple_Server_i &operator= (Simple_Server_i &&) = delete;
 
-  // = The Simple_Server methods.
   char * remote_call () override;
 
   char * shutdown (char const * key) override;

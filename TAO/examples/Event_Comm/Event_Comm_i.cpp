@@ -3,7 +3,7 @@
 
 /**
  * Keeps track of context information associated with
- * a <Event_Comm::Consumer> entry.
+ * a @c Event_Comm::Consumer entry.
  */
 class Consumer_Entry
 {
@@ -54,8 +54,6 @@ Consumer_Entry::criteria ()
 {
   return this->filtering_criteria_;
 }
-
-// = Set/get Event_Comm::Consumer object reference.
 
 Event_Comm::Consumer *
 Consumer_Entry::consumer ()
@@ -142,14 +140,9 @@ The filtering criteria will not work.\n"));
 #endif //#ifndef ACE_HAS_REGEX
 }
 
-// Add a new consumer to the table, being careful to check for
-// duplicate entries.  A consumer is considered a duplicate under the
-// following circumstances:
-//
-//   1. It has the same object reference and the same filtering
-//      criteria.
-//   2. It has the same object reference and its filtering criteria is
-//      "" (the wild card).
+/// Adds a new consumer after checking for duplicate entries. A consumer is
+/// considered a duplicate when it has the same object reference and matching
+/// filtering criteria, or when the criteria is empty (the wildcard).
 
 void
 Notifier_i::subscribe (Event_Comm::Consumer_ptr consumer_ref,
@@ -208,7 +201,7 @@ Notifier_i::subscribe (Event_Comm::Consumer_ptr consumer_ref,
     }
 }
 
-// Remove a consumer from the table.
+/// Removes a consumer from the table.
 
 void
 Notifier_i::unsubscribe (Event_Comm::Consumer_ptr consumer_ref,
@@ -262,7 +255,7 @@ Notifier_i::unsubscribe (Event_Comm::Consumer_ptr consumer_ref,
       "The Consumer and filtering criteria were not found.");
 }
 
-// Disconnect all the consumers, giving them the <reason>.
+/// Disconnects all consumers, giving them the @a reason.
 
 void
 Notifier_i::disconnect (const char *reason)
@@ -312,7 +305,7 @@ Notifier_i::disconnect (const char *reason)
                 count));
 }
 
-// Notify all consumers whose filtering criteria match the event.
+/// Notifies all consumers whose filtering criteria match the @a event.
 
 void
 Notifier_i::push (const Event_Comm::Event &event)
@@ -390,8 +383,7 @@ Consumer_i::~Consumer_i ()
 {
 }
 
-// Inform the <Event_Comm::Consumer> that <event> has
-// occurred.
+/// Informs the @a Consumer that the @a event has occurred.
 
 void
 Consumer_i::push (const Event_Comm::Event &event)
@@ -403,8 +395,7 @@ Consumer_i::push (const Event_Comm::Event &event)
               tmpstr));
 }
 
-// Disconnect the <Event_Comm::Consumer> from the
-// <Event_Comm::Notifier>.
+/// Disconnects the @a Consumer from the @a Notifier.
 
 void
 Consumer_i::disconnect (const char *reason)

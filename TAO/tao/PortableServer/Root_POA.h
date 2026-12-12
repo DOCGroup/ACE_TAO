@@ -818,7 +818,7 @@ private:
   TAO_POA_Static_Resources ();
 
 private:
-  /// The singleton instance.
+  /// Lazily created singleton, explicitly deleted by fini().
   static TAO_POA_Static_Resources* instance_;
 
   /// Mostly unused variable whose sole purpose is to enforce

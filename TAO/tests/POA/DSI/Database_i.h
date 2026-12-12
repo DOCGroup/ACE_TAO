@@ -54,13 +54,12 @@ public:
 
   protected:
     CORBA::ORB_var orb_;
-    // ORB (auto) pointer
 
+    /// Default POA
     PortableServer::POA_var poa_;
-    // Default POA
 
+    /// POA Current.
     PortableServer::Current_var poa_current_;
-    // POA Current.
   };
 
   class Agent : public POA_Database::Agent
@@ -87,8 +86,8 @@ public:
 
   protected:
     CORBA::ORB_var orb_;
-    // ORB (auto) pointer
 
+    /// Default POA
     PortableServer::POA_var poa_;
     // Default POA
 
@@ -117,7 +116,7 @@ public:
     void operator delete (void *pointer);
 
   private:
-    // Employee ID.
+    /// Employee ID.
     CORBA::Long id_;
 
     // Employee name.

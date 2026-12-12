@@ -10,7 +10,6 @@ class AMI_Buffering
   : public virtual POA_Test::AMI_Buffering
 {
 public:
-  /// Constructor
   AMI_Buffering (CORBA::ORB_ptr orb,
                  Test::AMI_Buffering_Admin_ptr admin);
   AMI_Buffering (AMI_Buffering const &) = delete;
@@ -18,7 +17,8 @@ public:
   AMI_Buffering (AMI_Buffering &&) = delete;
   AMI_Buffering &operator= (AMI_Buffering &&) = delete;
 
-  // = The skeleton methods
+  /// @name Skeleton methods
+  /// @{
   void receive_data (Test::Payload const &the_payload) override;
 
   void flush () override;
@@ -26,6 +26,7 @@ public:
   void sync () override;
 
   void shutdown () override;
+  /// @}
 
   /// internal implementation of shutdown. This
   void try_shutdown ();

@@ -397,8 +397,7 @@ testUnloadingACELoggingStrategy (int, ACE_TCHAR *[])
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("Reactor before %@, after %@\n"), r1, r2));
 }
 
-
-// @brief The size of a repository is unlimited and can be exceeded
+/// @brief The size of a repository is unlimited and can be exceeded
 void
 testLimits (int , ACE_TCHAR *[])
 {

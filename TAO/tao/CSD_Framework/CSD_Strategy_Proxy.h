@@ -44,10 +44,8 @@ namespace TAO
     class TAO_CSD_FW_Export Strategy_Proxy
     {
     public:
-      /// Default Constructor.
       Strategy_Proxy() = default;
 
-      /// Destructor.
       ~Strategy_Proxy();
 
       /// Mutator to provide the proxy with a CSD Strategy object.

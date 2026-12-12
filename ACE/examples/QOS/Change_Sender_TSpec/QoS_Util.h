@@ -30,7 +30,7 @@ public:
   // destructor.
   ~QoS_Util ();
 
-  // Parse command-line arguments.
+  /// Parse command-line arguments.
   int parse_args ();
 
   // GET methods.
@@ -55,7 +55,7 @@ private:
   // Unicast destination address of the receiver.
   ACE_INET_Addr *dest_addr_;
 
-  // Source port for the sender.
+  /// Source port for the sender.
   u_short source_port_;
 
   // Protocol.

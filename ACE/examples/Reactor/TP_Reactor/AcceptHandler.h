@@ -47,7 +47,7 @@ class AcceptHandler : public ACE_Event_Handler {
         /**
          * @name Overridden methods from the ACE_Event_Handler
          */
-        // @{
+        /// @{
         /**
          * Provides the handle of mAcceptor.
          */

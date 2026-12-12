@@ -80,7 +80,7 @@ public:
   TAO_Notify_Property_Time& blocking_policy();
 
 protected:
-  /// Return 1 if <value> is unsupported.
+  /// Return 1 if @c value is unsupported.
   int unsupported (ACE_CString& name);
 
   enum {UNSUPPORTED_PROPERTY_COUNT = 1};

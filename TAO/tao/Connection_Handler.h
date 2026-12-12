@@ -46,10 +46,8 @@ class TAO_Transport;
 class TAO_Export TAO_Connection_Handler : public TAO_LF_CH_Event
 {
 public:
-  /// Constructor
   explicit TAO_Connection_Handler (TAO_ORB_Core *orb_core);
 
-  /// Destructor
   virtual ~TAO_Connection_Handler ();
 
   /// Return the underlying transport object
@@ -136,7 +134,7 @@ protected:
   /// Set options on the socket
   int set_socket_option (ACE_SOCK &sock, int snd_size, int rcv_size);
 
-  //@{
+  /// @{
   /**
    * @name Helper methods for Event_Handler-based derived classes.
    *
@@ -151,10 +149,10 @@ protected:
   int handle_output_eh (ACE_HANDLE h, ACE_Event_Handler * eh);
 
   /// Implement the handle_input() callback
-  // We're actually going to pull the code from the protocol-specific
-  // handlers back into this class, because they ALL look exactly the same.
-  // If some other protocol comes along and needs to do something different,
-  // it is always free to override handle_input() as it sees fit.
+  /// We're actually going to pull the code from the protocol-specific
+  /// handlers back into this class, because they ALL look exactly the same.
+  /// If some other protocol comes along and needs to do something different,
+  /// it is always free to override handle_input() as it sees fit.
   int handle_input_eh (ACE_HANDLE h, ACE_Event_Handler * eh);
   int handle_input_internal (ACE_HANDLE h, ACE_Event_Handler *eh);
 
@@ -175,7 +173,7 @@ protected:
    * See the SSLIOP protocol for an interesting use-case
    */
   virtual void pos_io_hook (int & return_value);
-  //@}
+  /// @}
 
 private:
   TAO_Connection_Handler (const TAO_Connection_Handler &) = delete;

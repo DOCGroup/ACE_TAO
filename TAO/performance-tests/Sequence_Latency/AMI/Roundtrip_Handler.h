@@ -45,7 +45,7 @@ public:
   virtual void test_double_method (Test::Timestamp send_time);
   virtual void test_double_method_excep (::Messaging::ExceptionHolder *holder);
 
-  // = Other methods
+  /// Other methods
 
   virtual void shutdown ();
   virtual void shutdown_excep (::Messaging::ExceptionHolder *holder);

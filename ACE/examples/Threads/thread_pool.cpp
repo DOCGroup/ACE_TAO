@@ -27,8 +27,6 @@ static int manual = 0;
 
 class Thread_Pool : public ACE_Task<ACE_MT_SYNCH>
 {
-  // = TITLE
-  //   Defines a thread pool abstraction based on the <ACE_Task>.
 public:
   Thread_Pool (ACE_Thread_Manager *thr_mgr,
                int n_threads);
@@ -38,9 +36,8 @@ public:
   // Destructor...
 
   int svc () override;
-  // Iterate <n_iterations> time printing off a message and "waiting"
-  // for all other threads to complete this iteration.
 
+  /// Passes a message to the thread pool.
   int put (ACE_Message_Block *mb,
                    ACE_Time_Value *tv = nullptr) override;
   // This allows the producer to pass messages to the <Thread_Pool>.

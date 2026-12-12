@@ -1,7 +1,5 @@
-/*
- * @author Iliyan jeliazkov <iliyan@ociweb.com>
- * @author Lothar Werzinger <lothar@tradescape.biz>
- */
+/// @author Iliyan Jeliazkov <iliyan@ociweb.com>
+/// @author Lothar Werzinger <lothar@tradescape.biz>
 
 #include "ace/Arg_Shifter.h"
 #include "ace/SString.h"
@@ -145,8 +143,7 @@ int DllOrb::fini ()
                         -1);
     }
 
-
-  // wait for our threads to finish
+  // Wait for our threads to finish.
   this->wait();
 
 #if defined (ACE_HAS_THREADS)

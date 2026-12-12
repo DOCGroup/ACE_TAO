@@ -16,7 +16,6 @@ class Basic
   : public virtual POA_Test::Basic
 {
 public:
-  /// Constructor
   Basic (CORBA::Object_ptr object_group,
          CosLoadBalancing::LoadManager_ptr lm,
          CORBA::ORB_ptr orb,

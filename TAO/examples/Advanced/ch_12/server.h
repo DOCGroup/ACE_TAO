@@ -117,10 +117,10 @@ private:
   typedef map<CCS::AssetType, Thermometer_impl *> AssetMap;
   AssetMap m_assets;
 
-  // POA for thermometers and thermostats
+  /// POA for thermometers and thermostats.
   PortableServer::POA_var m_poa;
 
-  // Name of asset number file
+  /// Name of asset number file.
   CORBA::String_var m_asset_file;
 
   // Copy and assignment not supported

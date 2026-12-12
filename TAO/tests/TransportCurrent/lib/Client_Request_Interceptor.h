@@ -62,7 +62,7 @@ namespace Test
      * virtual in the abstract base class.  They are the canonical
      * methods required for all client request interceptors.
      */
-    //@{
+    /// @{
     /// Return the name of this ClientRequestinterceptor.
     virtual char * name ();
 
@@ -79,12 +79,12 @@ namespace Test
     virtual void receive_other (PortableInterceptor::ClientRequestInfo_ptr ri);
     //@}
 
-    // Number of interceptions
+    /// Number of interceptions
     CORBA::Long interceptions ();
 
   private:
-    // Implementation method, every inteception point will have to
-    // call it, supplying a name.
+    /// Implementation method, every interception point will have to
+    /// call it, supplying a name.
     void test_transport_current (const ACE_TCHAR* amethod);
 
   private:

@@ -33,7 +33,6 @@
 class Cubit_Task : public ACE_Task<ACE_SYNCH>
 {
 public:
-  /// Constructor.
   Cubit_Task (const ACE_TCHAR *args,
               const char* orbname,
               u_int num_of_objs,

@@ -327,9 +327,9 @@ ACE_Process::spawn (ACE_Process_Options &options)
                               options.getegid ()) == -1)
           {
 #if !defined (ACE_HAS_THREADS)
-            // We can't emit this log message because ACELIB_ERROR(), etc.
-            // will invoke async signal unsafe functions, which results
-            // in undefined behavior in threaded programs.
+              // We can't emit this log message because ACELIB_ERROR(), etc.
+              // will invoke async signal unsafe functions, which results
+              // in undefined behavior in threaded programs.
             ACELIB_ERROR ((LM_ERROR,
                         ACE_TEXT ("%p.\n"),
                         ACE_TEXT ("ACE_Process::spawn: setregid failed.")));
@@ -345,9 +345,9 @@ ACE_Process::spawn (ACE_Process_Options &options)
                               options.geteuid ()) == -1)
           {
 #if !defined (ACE_HAS_THREADS)
-            // We can't emit this log message because ACELIB_ERROR(), etc.
-            // will invoke async signal unsafe functions, which results
-            // in undefined behavior in threaded programs.
+              // We can't emit this log message because ACELIB_ERROR(), etc.
+              // will invoke async signal unsafe functions, which results
+              // in undefined behavior in threaded programs.
             ACELIB_ERROR ((LM_ERROR,
                         ACE_TEXT ("%p.\n"),
                         ACE_TEXT ("ACE_Process::spawn: setreuid failed.")));

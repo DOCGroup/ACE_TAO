@@ -34,8 +34,8 @@ public:
   Test_Supplier (ECT_Driver *driver);
 
   int svc ();
-  // Run the test, just forwards to the driver
 
+  /// Connect this supplier to the event channel and configure its QoS.
   void connect (RtecScheduler::Scheduler_ptr scheduler,
                 const char* name,
                 int burst_count,
@@ -45,8 +45,7 @@ public:
                 int type_start,
                 int type_count,
                 RtecEventChannelAdmin::EventChannel_ptr ec);
-  // This method connects the supplier to the EC.
-
+  /// Disconnect from the event channel and deactivate the servant.
   void disconnect ();
   // Disconnect from the EC.
 
@@ -54,16 +53,15 @@ public:
   // The methods in the skeleton.
 
   RtecEventComm::EventSourceID supplier_id () const;
-  // The supplier ID.
 
+  /// Return the proxy used to send events to the channel.
   RtecEventChannelAdmin::ProxyPushConsumer_ptr consumer_proxy ();
-  // We talk to the EC (as a supplier) using this proxy, no duplicates
-  // are done here...
 
+  /// Print this supplier's throughput statistics.
   void dump_results (const ACE_TCHAR* name,
                      ACE_Basic_Stats::scale_factor_type global_scale_factor);
-  // Dump the results...
 
+  /// Add this supplier's measurements to aggregate statistics.
   void accumulate (ACE_Throughput_Stats& stats) const;
   // Add our statistics to <stats>
 

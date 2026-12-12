@@ -39,11 +39,11 @@ class TAO_FtRtEvent_Export  UUID
     {
       BINARY_LENGTH= 16,
 
-      // the required length for the string representation including the termination '\0'
+      /// Required string representation length, including the terminating '\0'.
       STRING_LENGTH = 37
     };
 
-    /* Construct an Global Unique Identifier. */
+    /// Construct a global unique identifier.
     UUID();
 
     /* This is used to create an uninitialized UUID. */
@@ -91,7 +91,7 @@ class TAO_FtRtEvent_Export  UUID
      */
     void to_binary(unsigned char *binary_rep) const;
 
-    /* create an UUID in the specified buffer */
+    /// Create a UUID in the specified buffer.
     static void create(unsigned char *buffer);
   private:
     union

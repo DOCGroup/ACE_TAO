@@ -37,7 +37,7 @@ namespace TAO
      * This visitor is used to cancel certain requests in the queue
      * as they are visited.
      *
-     * Note that this is currently implemented to cancel *all*
+     * @note This is currently implemented to cancel *all*
      * requests in the queue, or requests that are targeted for a specific
      * servant. This could be extended in the future to perhaps
      * cancel all requests that have the same operation name, or something
@@ -47,7 +47,7 @@ namespace TAO
     class TAO_CSD_TP_Export TP_Cancel_Visitor : public TP_Queue_Visitor
     {
     public:
-      /// Default Constructor - cancel *all* requests.
+      /// Cancels all requests by default.
       TP_Cancel_Visitor() = default;
 
       /// Constructor with provided servant - cancel requests that

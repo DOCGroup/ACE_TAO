@@ -96,7 +96,7 @@ namespace ACE_OS {
    *  These functions aren't in the standard.
    *
    */
-  //@{
+  /// @{
   ACE_NAMESPACE_INLINE_FUNCTION
   void _exit [[noreturn]] (int status = 0);
 
@@ -253,10 +253,10 @@ namespace ACE_OS {
   int putenv (const char *string);
 
 #if defined (ACE_HAS_WCHAR) && defined (ACE_WIN32)
-  // Windows is the only platform that supports a wchar_t environment.
-  // Since other platforms make @a string part of the environment, it's
-  // a certain memory leak to copy and transform wchar_t to char for
-  // emulating this, so it's not attempted.
+  /// Windows is the only platform that supports a wchar_t environment.
+  /// Since other platforms make @a string part of the environment, it's
+  /// a certain memory leak to copy and transform wchar_t to char for
+  /// emulating this, so it's not attempted.
   ACE_NAMESPACE_INLINE_FUNCTION
   int putenv (const wchar_t *string);
 #endif /* ACE_HAS_WCHAR && ACE_WIN32 */
@@ -295,7 +295,7 @@ namespace ACE_OS {
 #  endif /* ACE_HAS_WCHAR */
 
   // exit_hook and set_exit_hook not in spec
-  /// Function that is called by <ACE_OS::exit>, if non-null.
+  /// Function that is called by @c ACE_OS::exit, if non-null.
   extern ACE_Export ACE_EXIT_HOOK exit_hook_;
 
   /// For use by ACE_Object_Manager only, to register its exit hook..

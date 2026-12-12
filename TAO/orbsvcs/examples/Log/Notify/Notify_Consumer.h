@@ -24,6 +24,9 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
+/**
+ * @brief Simple consumer of log-generated events.
+ */
 class Consumer
   : public POA_CosNotifyComm::PushConsumer
 {
@@ -63,8 +66,8 @@ private:
 
   // = Data Members
   CORBA::ORB_var orb_;
-  // The ORB that we use.
 
+  /// Handle to the name service.
   CosNaming::NamingContext_var naming_context_;
   // Handle to the name service.
 

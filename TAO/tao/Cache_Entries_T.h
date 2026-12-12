@@ -53,9 +53,9 @@ namespace TAO
   /**
    * @brief Helper class for TAO_Transport_Cache_Manager
    *
-   * Helper class that wraps the <value> part of the Map or
+   * Helper class that wraps the value part of the Map or
    * table holding the Transport state.: unifies data items, so
-   * they can be stored together as a <value> for a <key> in a
+   * they can be stored together as a value for a key in a
    * table holding the state of the Transport Cache.
    */
   template <typename TRANSPORT_TYPE>
@@ -143,19 +143,14 @@ namespace TAO
   public:
     using transport_descriptor_type = TRANSPORT_DESCRIPTOR_TYPE;
 
-    /// Constructor.
     Cache_ExtId_T ();
 
-    /// Constructor.
     explicit Cache_ExtId_T (transport_descriptor_type *prop);
 
-    /// Copy constructor.
     Cache_ExtId_T (const Cache_ExtId_T & rhs);
 
-    /// Destructor.
     ~Cache_ExtId_T ();
 
-    // = Assignment and comparison operators.
     /// Assignment operator (does copy memory).
     Cache_ExtId_T& operator= (const Cache_ExtId_T &rhs);
 
@@ -182,7 +177,6 @@ namespace TAO
     /// Increment the index value
     void incr_index ();
 
-    // = Accessors
     /// Get the underlying the property pointer
     transport_descriptor_type *property () const;
 

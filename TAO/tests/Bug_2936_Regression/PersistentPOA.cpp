@@ -45,17 +45,17 @@ PersistentPoa::init (int argc, ACE_TCHAR *argv[])
           return -1;
         }
 
-    // Policies for the new POA
+      // Policies for the new POA
       CORBA::PolicyList policies (3);
     policies.length (3);
 
-    // Threading policy
+      // Threading policy
       policies[0] = mv_rootPOA->create_thread_policy (PortableServer::ORB_CTRL_MODEL);
 
-    // Lifespan policy
+      // Lifespan policy
       policies[1] = mv_rootPOA->create_lifespan_policy (PortableServer::PERSISTENT);
 
-    // ID assignment policy
+      // ID assignment policy
       policies[2] = mv_rootPOA->create_id_assignment_policy (PortableServer::USER_ID);
 
       mv_thisPOA = mv_rootPOA->create_POA (

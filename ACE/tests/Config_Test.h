@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
  *  @file    Config_Test.h
  *
- *    This is a test that makes sure the <import_config_as_strings> of
- *    <ACE_Configuration_Heap> class works correctly.
+ *    This is a test that makes sure the @a import_config_as_strings of
+ *    @c ACE_Configuration_Heap class works correctly.
  *
  *  @author Michael Searles <msearles@base16.com> and Jerry D. Odenwelder Jr. <jerry.o@mindspring.com>
  */
-//=============================================================================
-
 
 #ifndef __CONFIG_TEST_H
 #define __CONFIG_TEST_H

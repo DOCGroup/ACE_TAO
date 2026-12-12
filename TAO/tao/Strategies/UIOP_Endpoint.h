@@ -50,15 +50,13 @@ public:
   /// Destructor.
   ~TAO_UIOP_Endpoint () = default;
 
-  /**
-   * @name TAO_Endpoint Methods
-   *
-   * Please check the documentation in Endpoint.h for details.
-   */
-  //@{
+  // See Endpoint.h for the base interface.
   TAO_Endpoint *next () override;
   int addr_to_string (char *buffer, size_t length) override;
   TAO_Endpoint *duplicate () override;
+
+  /// @name TAO_Endpoint methods
+  /// @{
 
   /// Return true if this endpoint is equivalent to @a other_endpoint.  Two
   /// endpoints are equivalent if their rendezvous points are the same.
@@ -66,16 +64,18 @@ public:
 
   /// Return a hash value for this object.
   CORBA::ULong hash () override;
-  //@}
+  /// @}
 
-  // = UIOP_Endpoint-specific methods.
+  /// @name UIOP-specific methods
+  /// @{
 
-  /// Return a reference to the <object_addr>.
+  /// Return a reference to the @c object_addr.
   ACE_UNIX_Addr const &object_addr () const;
 
   /// Return a pointer to the rendezvous point string.
   /// This object maintains ownership of the returned string.
   char const *rendezvous_point () const;
+  /// @}
 
 private:
   TAO_UIOP_Endpoint (TAO_UIOP_Endpoint const &) = delete;
@@ -83,7 +83,7 @@ private:
   TAO_UIOP_Endpoint (TAO_UIOP_Endpoint &&) = delete;
   TAO_UIOP_Endpoint &operator= (TAO_UIOP_Endpoint &&) = delete;
 
-  /// Cached instance of <ACE_UNIX_Addr> for use in making
+  /// Cached instance of @c ACE_UNIX_Addr for use in making
   /// invocations, etc.
   ACE_UNIX_Addr object_addr_;
 

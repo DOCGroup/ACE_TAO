@@ -11,7 +11,7 @@ void
 Server_ORBInitializer::pre_init (
     PortableInterceptor::ORBInitInfo_ptr)
 {
-        // No Op
+  // No operation.
 }
 
 void

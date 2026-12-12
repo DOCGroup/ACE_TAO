@@ -30,7 +30,6 @@ TAO_Synch_Reply_Dispatcher::TAO_Synch_Reply_Dispatcher (
   this->state_changed_i (TAO_LF_Event::LFS_ACTIVE);
 }
 
-// Destructor.
 TAO_Synch_Reply_Dispatcher::~TAO_Synch_Reply_Dispatcher () = default;
 
 TAO_InputCDR &

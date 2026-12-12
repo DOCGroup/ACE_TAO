@@ -12,9 +12,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Allocator;
 ACE_END_VERSIONED_NAMESPACE_DECL
 
+/// Allocator singleton.
 class Malloc
-  // = TITLE
-  //      Allocator Singleton.
 {
 public:
   static ACE_Allocator *instance ();

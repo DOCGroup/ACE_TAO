@@ -1,15 +1,13 @@
-//=============================================================================
 /**
  *  @file    Refcounted_Auto_Ptr_Test.cpp
  *
- *  This example tests the <ACE_Refcounted_Auto_Ptr> and illustrates
+ *  This example tests the @c ACE_Refcounted_Auto_Ptr and illustrates
  *  how they may be dispersed between multiple threads using an
  *  implementation of the Active Object pattern, which is available
  *  at <http://www.dre.vanderbilt.edu/~schmidt/PDF/Act-Obj.pdf>.
  *
  *  @author Johnny Tucker <johnny_tucker@yahoo.com>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/ACE.h"
@@ -70,7 +68,6 @@ class Scheduler : public ACE_Task<ACE_SYNCH>
   friend class Method_Request_print;
   friend class Method_Request_end;
 public:
-  /// Constructor.
   Scheduler ();
 
   //FUZZ: disable check_for_lack_ACE_OS
@@ -84,24 +81,28 @@ public:
   /// Destructor.
   ~Scheduler () override;
 
-  // = These methods are part of the Active Object Proxy interface.
+  /// @name Active Object proxy methods
+  /// @{
   void print (Printer_var &printer);
   void end ();
+  /// @}
 
 protected:
-  /// Runs the Scheduler's event loop, which dequeues <Method_Requests>
+  /// Runs the Scheduler's event loop, which dequeues method requests
   /// and dispatches them.
   int svc () override;
 
 private:
-  // = These are the <Scheduler> implementation details.
+  /// @name Scheduler implementation details
+  /// @{
   ACE_Activation_Queue activation_queue_;
+  /// @}
 };
 
 /**
  * @class Method_Request_print
  *
- * @brief Reification of the <print> method.
+ * @brief Reification of the @c print() method.
  */
 class Method_Request_print : public ACE_Method_Request
 {
@@ -150,7 +151,7 @@ Method_Request_print::call ()
 /**
  * @class Method_Request_end
  *
- * @brief Reification of the <end> method.
+ * @brief Reification of the @c end() method.
  */
 class Method_Request_end : public ACE_Method_Request
 {
@@ -180,7 +181,6 @@ Method_Request_end::call ()
   return -1;
 }
 
-// Constructor
 // Associates the activation queue with this task's message queue,
 // allowing easy access to the message queue for shutting it down
 // when it's time to stop this object's service threads.
@@ -190,8 +190,6 @@ Scheduler::Scheduler ()
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) Scheduler created\n")));
 }
-
-// Destructor
 
 Scheduler::~Scheduler ()
 {

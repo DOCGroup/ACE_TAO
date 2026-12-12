@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    Talker.cpp
  *
@@ -114,14 +112,12 @@
  *
  *  To run example, start an instance of the test with an optional
  *  local port argument (as the acceptor). Start the other instance
- *  with -h <hostname> and -p <server port>. Type in either the
+ *  with -h @a hostname and -p @a server port. Type in either the
  *  client or server windows and your message should show up in the
  *  other window.  Control C to exit.
  *
  *  @author Tim Harrison Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "ace/OS_main.h"
 
@@ -178,9 +174,9 @@ public:
   virtual void handle_write_stream (const ACE_Asynch_Write_Stream::Result &result);
 
   /**
-   * Get the I/O handle used by this <handler>. This method will be
+   * Get the I/O handle used by this handler. This method will be
    * called by the ACE_Asynch_* classes when an ACE_INVALID_HANDLE is
-   * passed to <open>.
+   * passed to @c open().
    */
   virtual ACE_HANDLE handle () const;
 

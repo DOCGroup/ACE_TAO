@@ -140,14 +140,14 @@ void nextapp::usage()
 
 int nextapp::run()
 {
-   //----------[ create a ASNMP session ]-----------------------------------
+   // Create an ASNMP session.
    if ( snmp_.valid() != SNMP_CLASS_SUCCESS) {
       cout << "\nASNMP:ERROR:Create session failed: "<<
           snmp_.error_string()<< "\n";
       return 1;
    }
 
-   //--------[ build up ASNMP object needed ]-------------------------------
+   // Build the required ASNMP objects.
    if (address_.get_port() == 0)
      address_.set_port(DEF_AGENT_PORT);
    target_.set_address( address_);         // make a target using the address

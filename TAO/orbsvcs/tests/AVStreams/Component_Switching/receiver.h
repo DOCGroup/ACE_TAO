@@ -19,9 +19,7 @@
 
 /**
  * @class Signal_Handler
- TITLE
- * This class Handles the SIGINT signal through the Reactor.
- * Useful to gracefully release the process
+ * @brief Handles SIGINT through the Reactor to shut down gracefully.
  */
 class Signal_Handler : public ACE_Event_Handler
 {
@@ -79,11 +77,11 @@ public:
   int get_callback (const char *flowname,
                     TAO_AV_Callback *&callback) override;
 
-  //// Called when a distributor tries to connect to the receiver
+  /// Validate a connection request from a distributor.
   CORBA::Boolean handle_connection_requested (AVStreams::flowSpec &the_spec) override;
 
 private:
-  //// Receiver application callback.
+  /// Receiver application callback.
   Receiver_Callback callback_;
 };
 
@@ -108,11 +106,11 @@ public:
   Receiver (Receiver &&) = delete;
   Receiver &operator= (Receiver &&) = delete;
 
-  //// Initialize data components.
+  /// Initialize receiver state and establish its stream.
   int init (int argc,
             ACE_TCHAR **argv);
 
-  //// Parse args.
+  /// Parse command-line arguments.
   int parse_args (int argc,
                   ACE_TCHAR **argv);
 
@@ -125,7 +123,7 @@ public:
   void shut_down ();
 
 protected:
-  //// Connection manager.
+  /// Connection manager.
   Connection_Manager connection_manager_;
 
   //// The endpoint reactive strategy.

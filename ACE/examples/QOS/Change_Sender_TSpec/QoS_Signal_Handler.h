@@ -16,7 +16,7 @@
 
 /**
  * @class QoS_Signal_Handler
- TITLE
+ *
  * This class Handles the SIGINT signal through the Reactor.
  * Useful to gracefully release QoS sessions.
  */

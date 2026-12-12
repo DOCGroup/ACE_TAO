@@ -43,8 +43,7 @@ namespace TAO_PG
  */
 class TAO_PortableGroup_Export TAO_UIPMC_Mcast_Transport : public TAO_Transport
 {
-  // This is necessary on some old compilers such as Studio 9 for SunOS
-  // to let UIPMC_Recv_Packet_Cleanup_Guard access private cleanup_packets().
+  // The guard invokes the private cleanup_packets() method.
   friend class TAO_PG::UIPMC_Recv_Packet_Cleanup_Guard;
 
 public:
@@ -68,7 +67,7 @@ protected:
    *
    * These are implementations of template methods declared by TAO_Transport.
    */
-  //@{
+  /// @{
   ACE_Event_Handler *event_handler_i () override;
   TAO_Connection_Handler *connection_handler_i () override;
 
@@ -102,7 +101,7 @@ public:
                             TAO_ServerRequest * = nullptr,
                             TAO_Message_Semantics = TAO_Message_Semantics (),
                             ACE_Time_Value * = nullptr) override;
-  //@}
+  /// @}
 
 private:
   /// Receive a UDP message and extract all necessary info from the MIOP

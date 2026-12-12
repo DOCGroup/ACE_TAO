@@ -87,10 +87,8 @@ public:
     TAO_AV_BOTH = 3
   };
 
-  /// Default constructor.
   TAO_AV_Core ();
 
-  /// Destructor.
   ~TAO_AV_Core ();
   TAO_AV_Core (TAO_AV_Core const &) = delete;
   TAO_AV_Core &operator= (TAO_AV_Core const &) = delete;
@@ -115,7 +113,6 @@ public:
   int load_default_transport_factories ();
   int load_default_flow_protocol_factories ();
 
-  /// = Get the acceptor registry
   TAO_AV_Acceptor *get_acceptor (const char *flowname);
   TAO_AV_Connector *get_connector (const char *flowname);
   int remove_acceptor (const char *flowname);
@@ -125,8 +122,6 @@ public:
                                            const char *flowname);
   TAO_AV_Acceptor_Registry  *acceptor_registry  ();
 
-  // = Get the protocol factories
-  /// = Set/get the <ACE_Reactor>.
   TAO_AV_Flow_Protocol_Factory *get_flow_protocol_factory(const char *flow_protocol);
   TAO_AV_Transport_Factory *get_transport_factory(const char *transport_protocol);
   TAO_AV_Flow_ProtocolFactorySet *flow_protocol_factories ();

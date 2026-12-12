@@ -57,7 +57,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             char buf[BUFSIZ];
             ssize_t n = ACE_OS::read (handle, buf, sizeof buf);
 
-            // recv will not block in this case!
+              // recv will not block in this case!
             if (n == -1)
               ACE_DEBUG ((LM_DEBUG, "%p\n", "read failed"));
             else if (n == 0)

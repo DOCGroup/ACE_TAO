@@ -280,12 +280,12 @@ Catior_i::catior (char const * str)
                                         ++profile_counter);
         buffer_ += buf;
 
-        // We keep decoding until we find a valid IIOP profile.
+          // We keep decoding until we find a valid IIOP profile.
         CORBA::ULong tag;
 
         continue_decoding = stream.read_ulong (tag);
 
-        // Get the profile ID tag.
+          // Get the profile ID tag.
         if (!continue_decoding)
           {
             ACE_ERROR ((LM_ERROR, "cannot read profile tag\n"));

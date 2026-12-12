@@ -9,7 +9,7 @@
 ACEXML_AttributesImpl::ACEXML_AttributesImpl (int size)
   : attrs_ (size)
 {
-  this->attrs_.size (0);        // attrs array contains nothing
+  this->attrs_.size (0);
 }
 
 ACEXML_AttributesImpl::ACEXML_AttributesImpl (const

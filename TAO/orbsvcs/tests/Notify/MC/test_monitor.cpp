@@ -106,7 +106,7 @@ MonitorTestInterface_i::running (MonitorTestInterface::Which proc)
                       "Event Channel\n"));
         }
 
-      // Base will now be the factory plus the event channel.
+        // Base will now be the factory plus the event channel.
       this->base_ = list[0];
       this->base_ += "/";
 
@@ -287,11 +287,6 @@ MonitorTestInterface_i::stat_dump (const char * statName)
 void
 MonitorTestInterface_i::finished (MonitorTestInterface::Which proc)
 {
-//  ACE_CString str;
-//  Monitor::Data_var data;
-//  Monitor::NameList list;
-//  Monitor::Numeric num;
-
   switch (proc)
     {
     case MonitorTestInterface::NotifyService:

@@ -51,7 +51,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
  * single access point for operations on multiple tokens.
  *
  * @bug Although ACE_Token_Collection inherits from ACE_Token_Proxy, it
- * can not be including in a collection.  This is because <clone>
+ * can not be including in a collection.  This is because @c clone
  * returns zero for now.
  */
 class ACE_Export ACE_Token_Collection : public ACE_Token_Proxy

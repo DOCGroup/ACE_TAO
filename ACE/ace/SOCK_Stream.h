@@ -38,8 +38,8 @@ class ACE_Message_Block;
 class ACE_Export ACE_SOCK_Stream : public ACE_SOCK_IO
 {
 public:
-  // Initialization and termination methods.
-  /// Constructor.
+  /// @name Initialization and termination
+  /// @{
   ACE_SOCK_Stream ();
 
   /// Constructor (sets the underlying ACE_HANDLE with @a h).
@@ -47,6 +47,7 @@ public:
 
   /// Destructor.
   ~ACE_SOCK_Stream ();
+  /// @}
 
   /** @name Counted send/receive methods
    *
@@ -76,13 +77,14 @@ public:
    *                 wait indefinitely or until an error occurs for the
    *                 specified number of bytes to be transferred.
    *                 To avoid any waiting, specify a timeout value with
-   *                 0 seconds. Note that the timeout period restarts on
-   *                 each retried operation issued; therefore, an operation
-   *                 that requires multiples retries may take longer than the
-   *                 specified timeout to complete.
+   *                 0 seconds.
    * @param bytes_transferred If non-0, points to a location which receives
    *                 the total number of bytes transferred before the method
    *                 returns, even if it's less than the number requested.
+   *
+   * @note The timeout period restarts on each retried operation; an
+   * operation that requires multiple retries may take longer than the
+   * specified timeout to complete.
    *
    * @retval      len, the complete number of bytes transferred.
    * @retval      0  EOF, i.e., the peer closed the connection.
@@ -94,7 +96,7 @@ public:
    * timeout/error/EOF, *@a bytes_transferred will contain the number of
    * bytes transferred.
    */
-  //@{
+  /// @{
   /// Try to recv exactly @a len bytes into @a buf from the connected socket.
   ssize_t recv_n (void *buf,
                   size_t len,
@@ -140,9 +142,10 @@ public:
                    const ACE_Time_Value *timeout = nullptr,
                    size_t *bytes_transferred = nullptr) const;
 
-  //@}
+  /// @}
 
-  // = Send/receive ``urgent'' data (see TCP specs...).
+  /// @name Urgent data operations
+  /// @{
   ssize_t send_urg (const void *ptr,
                     size_t len = sizeof (char),
                     const ACE_Time_Value *timeout = nullptr) const;
@@ -150,13 +153,16 @@ public:
   ssize_t recv_urg (void *ptr,
                     size_t len = sizeof (char),
                     const ACE_Time_Value *timeout = nullptr) const;
+  /// @}
 
-  // = Selectively close endpoints.
+  /// @name Selectively close endpoints
+  /// @{
   /// Close down the reader.
   int close_reader ();
 
   /// Close down the writer.
   int close_writer ();
+  /// @}
 
   /**
    * Close down the socket (we need this to make things work correctly
@@ -165,8 +171,10 @@ public:
    */
   int close ();
 
-  // = Meta-type info
+  /// @name Meta-type traits
+  /// @{
   using PEER_ADDR = ACE_INET_Addr;
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;

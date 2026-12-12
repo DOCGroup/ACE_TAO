@@ -232,7 +232,6 @@ int Pdu::set_vblist( Vb* pvbs, const int pvb_count)
    return 1;
 }
 
-//===================[ get a particular vb ]=============================
 // here the caller has already instantiated a vb object
 // index is zero based
 int Pdu::get_vb( Vb &vb, const int index) const
@@ -279,7 +278,6 @@ int Pdu::get_vb_count() const
    return vb_count_;
 }
 
-//=====================[ return the error status ]=======================
 int Pdu::get_error_status() const
 {
    return error_status_;
@@ -328,7 +326,6 @@ int Pdu::get_error_index() const
    return error_index_;
 }
 
-//=====================[ set the error index ]===========================
 // friend
 void set_error_index( Pdu *pdu, const int index)
 {
@@ -356,7 +353,6 @@ unsigned long Pdu::get_request_id() const
    return request_id_;
 }
 
-//=====================[ set the request id ]=============================
 // friend function
 void set_request_id( Pdu *pdu, const unsigned long rid)
 {
@@ -370,7 +366,6 @@ int Pdu::valid() const
    return validity_;
 }
 
-//=====================[ get the pdu type ]===============================
 unsigned short Pdu::get_type()const
 {
    return pdu_type_;

@@ -35,7 +35,7 @@ class ACE_Time_Value;
 
 namespace ACE_OS
 {
-  /// Compares two strings (case insensitive const char version).
+  /// Compares two strings (case insensitive char const version).
   ACE_NAMESPACE_INLINE_FUNCTION
   int strcasecmp (const char *s, const char *t);
 
@@ -45,7 +45,7 @@ namespace ACE_OS
   int strcasecmp (const wchar_t *s, const wchar_t *t);
 #endif /* ACE_HAS_WCHAR */
 
-  /// Compares two arrays (case insensitive const char version).
+  /// Compares two arrays (case insensitive char const version).
   ACE_NAMESPACE_INLINE_FUNCTION
   int strncasecmp (const char *s, const char *t, size_t len);
 

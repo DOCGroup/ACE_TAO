@@ -109,7 +109,7 @@ public:
    */
   int get (T & item, size_type slot) const;
 
-  /// Returns the <cur_size_> of the array.
+  /// Returns the @c cur_size_ of the array.
   size_type size () const;
 
   /**
@@ -119,7 +119,7 @@ public:
    */
   int size (size_type new_size);
 
-  /// Returns the <max_size_> of the array.
+  /// Returns the @c max_size_ of the array.
   size_type max_size () const;
 
   /**
@@ -135,24 +135,24 @@ public:
    *
    * Forward iterator accessors.
    */
-  //@{
+  /// @{
   iterator begin ();
   iterator end   ();
   const_iterator begin () const;
   const_iterator end   () const;
-  //@}
+  /// @}
 
   /**
    * @name Reverse Iterator Accessors
    *
    * Reverse iterator accessors.
    */
-  //@{
+  /// @{
   reverse_iterator rbegin ();
   reverse_iterator rend   ();
   const_reverse_iterator rbegin () const;
   const_reverse_iterator rend   () const;
-  //@}
+  /// @}
 
   /// Swap the contents of this array with the given @a array in
   /// an exception-safe manner.
@@ -169,8 +169,8 @@ protected:
 
   /**
    * Current size of the array.  This starts out being == to
-   * <max_size_>.  However, if we are assigned a smaller array, then
-   * <cur_size_> will become less than <max_size_>.  The purpose of
+   * @c max_size_.  However, if we are assigned a smaller array, then
+   * @c cur_size_ will become less than @c max_size_.  The purpose of
    * keeping track of both sizes is to avoid reallocating memory if we
    * don't have to.
    */

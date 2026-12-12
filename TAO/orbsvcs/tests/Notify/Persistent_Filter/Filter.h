@@ -37,10 +37,8 @@ class Filter_StructuredPushSupplier;
 class FilterClient
 {
  public:
-  /// Constructor
   FilterClient ();
 
-  /// Destructor
   ~FilterClient ();
 
   /// Init the Client.
@@ -96,7 +94,8 @@ class FilterClient
                       const char* constraint_expr,
                       const char* mod_constraint_expr);
 
-  // = Data Members
+  /// @name Data members
+  /// @{
   /// Reference to the root poa.
   PortableServer::POA_var root_poa_;
 
@@ -149,8 +148,9 @@ class FilterClient
 
   bool modify_constraint_;
 
-  // Set this flag to exit the run loop.
+  /// Set this flag to exit the run loop.
   CORBA::Boolean done_;
+  /// @}
 };
 
 /*****************************************************************/
@@ -164,7 +164,6 @@ class FilterClient
 class Filter_StructuredPushConsumer : public POA_CosNotifyComm::StructuredPushConsumer
 {
 public:
-  /// Constructor.
   Filter_StructuredPushConsumer (FilterClient* filter, const char *my_name);
 
   /// Connect the Consumer to the EventChannel.
@@ -175,9 +174,10 @@ public:
   virtual void disconnect ();
 
 protected:
-  // = Data members
+  /// @name Data members
+  /// @{
 
-  /// The callback for <done>
+  /// The callback for @c done
   FilterClient* filter_;
 
   /// The name of this consumer.
@@ -188,9 +188,8 @@ protected:
 
   /// The proxy_supplier id.
   CosNotifyChannelAdmin::ProxyID proxy_supplier_id_;
+  /// @}
 
-  // = Methods
-  /// Destructor
   virtual ~Filter_StructuredPushConsumer ();
 
   // = NotifyPublish method
@@ -217,7 +216,6 @@ protected:
 class Filter_StructuredPushSupplier : public POA_CosNotifyComm::StructuredPushSupplier
 {
 public:
-  /// Constructor.
   Filter_StructuredPushSupplier (const char* my_name);
 
   /// Connect the Supplier to the EventChannel.
@@ -231,7 +229,8 @@ public:
   virtual void send_event (const CosNotification::StructuredEvent& event);
 
 protected:
-  // = Data members
+  /// @name Data members
+  /// @{
   /// The name of this consumer.
   ACE_CString my_name_;
 
@@ -240,9 +239,8 @@ protected:
 
   /// This supplier's id.
   CosNotifyChannelAdmin::ProxyID proxy_consumer_id_;
+  /// @}
 
-  // = Protected Methods
-  /// Destructor
   virtual ~Filter_StructuredPushSupplier ();
 
   // = NotifySubscribe

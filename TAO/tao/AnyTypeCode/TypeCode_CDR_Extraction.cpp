@@ -81,7 +81,7 @@ namespace
       }
     catch (...)
       {
-        infos.size (old_size); // Remove the partially added new TC from the list.
+        infos.size (old_size);
         return false;
       }
     return true;
@@ -152,7 +152,7 @@ namespace
     TAO::TypeCodeFactory::TC_Info_List & tcs,
     TAO::TypeCodeFactory::TC_Info_List & infos)
   {
-    // See comments above for rationale behind using an array instead
+    // See comments above for rationale behind using a sequential container instead
     // of a map.
 
     size_t const len = infos.size ();
@@ -164,7 +164,7 @@ namespace
         if (std::strcmp (info.id, id) == 0)
           {
             // We have a matching id, so store the TypeCode in the out
-            // array and then compare the others.
+            // list and then compare the others.
             size_t const old_size = tcs.size ();
             if (tcs.size (old_size + 1) == -1)  // Incremental growth -- *sigh*
               return false;

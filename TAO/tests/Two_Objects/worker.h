@@ -6,7 +6,7 @@
 #include "tao/ORB.h"
 #include "ace/Task.h"
 
-//   Use the ACE_Task_Base class to run server threads
+///   Use the ACE_Task_Base class to run server threads
 class Worker : public ACE_Task_Base
 {
 public:
@@ -18,7 +18,7 @@ public:
 
 
 private:
-  // The orb
+  /// The orb
   CORBA::ORB_var orb_;
 };
 

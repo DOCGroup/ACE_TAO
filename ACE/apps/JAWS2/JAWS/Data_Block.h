@@ -16,9 +16,8 @@ class JAWS_Dispatch_Policy;
 class JAWS_Data_Block;
 class JAWS_Pipeline_Handler;
 
+/// Defines the communication unit between pipeline components.
 class JAWS_Export JAWS_Data_Block : public ACE_Message_Block
-// = TITLE
-//   Defines the communication unit between pipeline components
 {
 public:
   JAWS_Data_Block ();

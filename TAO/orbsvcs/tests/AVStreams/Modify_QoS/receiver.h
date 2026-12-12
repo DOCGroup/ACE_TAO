@@ -14,7 +14,7 @@
 #include "orbsvcs/AV/Endpoint_Strategy.h"
 #include "orbsvcs/AV/Policy.h"
 
-// = AVStreams calls this class when data shows up from a sender.
+/// AVStreams calls this class when data shows up from a sender.
 class Receiver_Callback : public TAO_AV_Callback
 {
 public:
@@ -42,7 +42,7 @@ private:
   AVStreams::StreamCtrl_ptr streamctrl_;
 };
 
-// = AVStreams calls this class during connection setup.
+/// AVStreams calls this class during connection setup.
 class Receiver_StreamEndPoint : public TAO_Server_StreamEndPoint
 {
 public:
@@ -52,10 +52,9 @@ public:
 
 private:
   Receiver_Callback callback_;
-  /// Receiver application callback.
 };
 
-// = This class receives data from a AV sender and writes it to a file.
+/// This class receives data from a AV sender and writes it to a file.
 class Receiver
 {
 public:
@@ -69,15 +68,14 @@ public:
   Receiver (Receiver &&) = delete;
   Receiver &operator= (Receiver &&) = delete;
 
+  /// Initialize data components.
   int init (int argc,
             ACE_TCHAR *argv[]);
-  /// Initialize data components.
-
 
 protected:
   TAO_Naming_Client naming_client_;
-  /// The Naming Service Client.
 
+  /// The endpoint reactive strategy.
   TAO_AV_Endpoint_Reactive_Strategy_B
   <Receiver_StreamEndPoint,TAO_VDev,AV_Null_MediaCtrl> reactive_strategy_;
   /// The endpoint reactive strategy.

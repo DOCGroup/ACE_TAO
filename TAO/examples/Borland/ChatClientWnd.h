@@ -25,16 +25,16 @@ __published:  // IDE-managed Components
   void __fastcall InputMemoKeyPress (TObject *Sender, char &Key);
 
 private:
-  // Function to read the server ior from a file.
+  /// Function to read the server ior from a file.
   void __fastcall ReadIOR (String filename);
 
-  // IOR of the obj ref of the server.
+  /// IOR of the obj ref of the server.
   String ior_;
 
-  // The filename that stores the ior of the server
+  /// The filename that stores the ior of the server
   String ior_file_name_;
 
-  // Nickname of the user chatting.
+  /// Nickname of the user chatting.
   String nickname_;
 
   // We run the orb's main loop in a separate thread.
@@ -49,7 +49,7 @@ private:
   // Server object ptr.
   Broadcaster_var server_;
 
-  // The receiver object.
+  /// The receiver object.
   TReceiverImplementation receiver_i_;
 
   // Pointer to the receiver object registered with the ORB.

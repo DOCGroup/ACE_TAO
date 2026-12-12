@@ -100,7 +100,6 @@ public:
   using Base_Timer_Queue = ACE_Timer_Queue_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>;
   using FreeList = ACE_Free_List<Node>;
 
-  /// Default constructor
   ACE_Timer_Wheel_T (FUNCTOR* upcall_functor = nullptr, FreeList* freelist = nullptr,
                      TIME_POLICY const & time_policy = TIME_POLICY());
 
@@ -128,7 +127,7 @@ public:
                               const ACE_Time_Value& interval);
 
   /// Cancel all timer associated with @a type.  If @a dont_call_handle_close is
-  /// 0 then the <functor> will be invoked.  Returns number of timers
+  /// 0 then the @c functor will be invoked.  Returns number of timers
   /// cancelled.
   virtual int cancel (const TYPE& type,
                       int dont_call_handle_close = 1);
@@ -145,8 +144,8 @@ public:
    */
   virtual int close ();
 
-  /// Run the <functor> for all timers whose values are <=
-  /// <ACE_OS::gettimeofday>.  Also accounts for <timer_skew>.  Returns
+  /// Run the @c functor for all timers whose values are <=
+  /// @c ACE_OS::gettimeofday(). Also accounts for @c timer_skew. Returns
   /// the number of timers canceled.
   virtual int expire ();
 

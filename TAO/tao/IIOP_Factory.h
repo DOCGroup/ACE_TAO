@@ -36,7 +36,6 @@ public:
   TAO_IIOP_Protocol_Factory ();
   ~TAO_IIOP_Protocol_Factory () override;
 
-  // = Service Configurator hooks.
   /// Dynamic linking hook
   int init (int argc, ACE_TCHAR * argv[]) override;
 

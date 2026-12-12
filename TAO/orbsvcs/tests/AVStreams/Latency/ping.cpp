@@ -83,7 +83,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
       pong_protocols[0] = CORBA::string_dup ("UDP=localhost:23456");
     }
 
-  // Indicates successful parsing of the command line
   return 0;
 }
 
@@ -285,7 +284,6 @@ void
 Pong_Send_Callback::get_timeout (ACE_Time_Value *&tv,
                                  void *&)
 {
-  // @@ ACE_NEW (tv, ACE_Time_Value (0, milliseconds * 1000));
   ACE_DEBUG ((LM_DEBUG,"Pong_Send_Callback::get_timeout\n"));
   tv = nullptr;
 }

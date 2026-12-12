@@ -30,10 +30,12 @@ public:
   AMI_Test_i &operator= (AMI_Test_i const &) = delete;
   AMI_Test_i &operator= (AMI_Test_i &&) = delete;
 
-  // The AMI_Test methods.
+  /// @name AMI_Test methods
+  /// @{
   CORBA::Long foo (CORBA::Long_out out_l) override;
 
   void shutdown () override;
+  /// @}
 
 private:
   CORBA::ORB_var orb_;

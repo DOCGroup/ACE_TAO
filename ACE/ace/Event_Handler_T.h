@@ -48,7 +48,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
  * just another level of indirection in event dispatching. The
  * coupling betweent the ultimate handler of the event and the
  * ACE_Event_Handler class is relaxed a bit by have this
- * intermediate <op_handler_> object of type <T> around. The
+ * intermediate @c op_handler_ object of type @c T around. The
  * client object can then dynamically change the bindings for
  * the various handlers so that during the life of one of the
  * operation objects, it can change how it wants events to be
@@ -62,7 +62,7 @@ class ACE_Event_Handler_T : public ACE_Event_Handler
 public:
   // = Typedefs to simplify pointer-to-member-function registration.
 
-  // Get/set the underlying handle.
+  /// Get/set the underlying handle.
   using GET_HANDLE = ACE_HANDLE (T::*)() const;
   using SET_HANDLE = void (T::*)(ACE_HANDLE);
 

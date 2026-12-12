@@ -62,7 +62,8 @@ class ACE_Message_Block;
 class ACE_Export ACE_CDR
 {
 public:
-  // = Constants defined by the CDR protocol.
+  /// @name Constants defined by the CDR protocol
+  /// @{
 
   static constexpr size_t OCTET_SIZE = 1;
   static constexpr size_t SHORT_SIZE = 2;
@@ -74,7 +75,7 @@ public:
   static constexpr size_t SHORT_ALIGN = 2;
   static constexpr size_t LONG_ALIGN = 4;
   static constexpr size_t LONGLONG_ALIGN = 8;
-  /// @note the CORBA LongDouble alignment requirements do not
+  /// @note The CORBA LongDouble alignment requirements do not
   /// match its size...
   static constexpr size_t LONGDOUBLE_ALIGN = 8;
 
@@ -98,6 +99,7 @@ public:
   /// in chunks of this size, note that this constants have the same
   /// value right now, but it does not need to be so.
   static constexpr size_t LINEAR_GROWTH_CHUNK = ACE_DEFAULT_CDR_LINEAR_GROWTH_CHUNK;
+  /// @}
 
   /**
    * @class Byte_Order
@@ -176,7 +178,7 @@ public:
    * These types are for use in the CDR classes.  The cleanest way to
    * avoid complaints from all compilers is to define them all.
    */
-  //@{
+  /// @{
   using Boolean = bool;
   using Octet = ACE_Byte;
   using Char = char;
@@ -312,7 +314,8 @@ public:
        {
        public:
          static constexpr int MAX_DIGITS = 31;
-         static constexpr int MAX_STRING_SIZE = 4 + MAX_DIGITS; // includes -, 0, ., terminator
+         /// Includes -, 0, ., terminator.
+         static constexpr int MAX_STRING_SIZE = 4 + MAX_DIGITS;
 
          static constexpr Octet POSITIVE = 0xc;
          static constexpr Octet NEGATIVE = 0xd;
@@ -470,7 +473,7 @@ public:
          void ltrim ();
        };
 
-  //@}
+  /// @}
 
 #if !defined (ACE_CDR_GIOP_MAJOR_VERSION)
 #   define ACE_CDR_GIOP_MAJOR_VERSION 1

@@ -278,7 +278,6 @@ Worker::Worker (CORBA::ORB_ptr orb,
      scheduler_ (scheduler),
      prio_ (prio),
      server_load_ (server_load)
-     //     sleep_time_ (sleep_time)
 {
 }
 

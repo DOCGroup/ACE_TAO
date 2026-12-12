@@ -24,7 +24,10 @@
 /**
  * @class ACE_ID_Generator
  *
- * @brief An unique ID generator.
+ * @brief Generates unique offer IDs.
+ *
+ * IDs are based on the current time and are unique within a process, including
+ * when generated concurrently by multiple threads.
  */
 class ACE_ID_Generator
 

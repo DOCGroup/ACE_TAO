@@ -111,10 +111,10 @@ public:
   /// Return the right operand of the binary expression
   TAO_Constraint* right_operand () const;
 
-  // Allow double dispatching without creating an inundation of
-  // classes by using a dispatch table of static method pointers to
-  // invoke the correct visitor method as efficiently as a virtual
-  // method invocation.
+  /// Allow double dispatching without creating an inundation of
+  /// classes by using a dispatch table of static method pointers to
+  /// invoke the correct visitor method as efficiently as a virtual
+  /// method invocation.
   static int visit_or (TAO_Constraint_Visitor*, TAO_Binary_Constraint*);
   static int visit_and (TAO_Constraint_Visitor* , TAO_Binary_Constraint*);
   static int visit_less_than (TAO_Constraint_Visitor* , TAO_Binary_Constraint*);
@@ -240,20 +240,18 @@ public:
   TAO_Expression_Type expr_type () const override
     { return type_; }
 
-  /// Assignment operator.
   void operator= (const TAO_Literal_Constraint& co);
 
-  // Conversion routines.
+  /// @name Conversion operators
+  /// @{
   operator CORBA::Boolean () const;
   operator CORBA::ULongLong () const;
   operator CORBA::LongLong () const;
   operator CORBA::Double () const;
   operator const char* () const;
   operator const CORBA::Any* () const;
+  /// @}
 
-  // Return the type represented by this MysteryOperand.
-
-  // = Comparison operators.
   friend TAO_Trading_Serv_Export bool
     operator< (const TAO_Literal_Constraint& left,
                const TAO_Literal_Constraint& right);
@@ -285,8 +283,6 @@ public:
   friend TAO_Trading_Serv_Export bool
     operator== (const TAO::String_Manager& left,
                 const TAO_Literal_Constraint& right);
-
-  // = Arithmetic operators.
 
   friend TAO_Trading_Serv_Export TAO_Literal_Constraint
     operator+ (const TAO_Literal_Constraint& left,
@@ -329,7 +325,6 @@ public:
     CORBA::Boolean bool_;
     CORBA::Double double_;
   } op_;
-  // Union of the possible literal types.
 
   /// The actual types of the TAO_Literal_Constraint.
   TAO_Expression_Type type_;

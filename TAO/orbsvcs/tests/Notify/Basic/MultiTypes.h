@@ -133,7 +133,7 @@ protected:
   // Count of Sequence events received;
   ACE_Atomic_Op <TAO_SYNCH_MUTEX, int> seq_event_count_;
 
-  // disconnect_on_last_event_
+  /// disconnect_on_last_event_
   int disconnect_on_last_event_;
 };
 

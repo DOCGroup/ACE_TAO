@@ -30,7 +30,6 @@ class TAO_IMR_Op;
 class TAO_IMR_i
 {
 public:
-  // = Constructor and destructor.
   TAO_IMR_i ();
   ~TAO_IMR_i ();
 
@@ -103,10 +102,11 @@ public:
 protected:
   TAO_IMR_Op () : imr_ (nullptr), quiet_ (false) {}
 
-  // = Helper methods
-
+  /// @name Helper methods
+  /// @{
   /// Prints out the information contained in a ServerInformation structure.
   void display_server_information (const ImplementationRepository::ServerInformation &info);
+  /// @}
 
   /// Reference to our implementation repository.
   ImplementationRepository::Administration_ptr imr_;

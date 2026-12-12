@@ -8,7 +8,7 @@
 #pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-//Class Country_i
+// Class Country_i
 class Country_i : public virtual POA_Country
 {
 public:
@@ -28,7 +28,7 @@ public:
   virtual void disconnect_push_consumer ();
 
 private:
-  /// The ORB
+  /// The ORB reference used to shut down the application.
   CORBA::ORB_var orb_;
 };
 

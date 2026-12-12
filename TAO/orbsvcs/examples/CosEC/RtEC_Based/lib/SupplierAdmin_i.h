@@ -19,6 +19,10 @@
 #include "orbsvcs/CosEventChannelAdminC.h"
 #include "ProxyPushConsumer_i.h"
 
+/**
+ * @brief Implements the Cos SupplierAdmin interface using the Rtec
+ * SupplierAdmin.
+ */
 class TAO_RTEC_COSEC_Export TAO_CosEC_SupplierAdmin_i :
   public virtual POA_CosEventChannelAdmin::SupplierAdmin
 {

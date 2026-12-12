@@ -40,7 +40,6 @@ TAO_CosEventChannelFactory_i::init (PortableServer::POA_ptr poa,
 
   PortableServer::POAManager_ptr manager =
     poa->the_POAManager ();
-  // @@ Pradeep : TODO - find a way to destroy the policy_list if we return here.
 
   // Create the child POA.
   this->poa_ = poa->create_POA (child_poa_name,
@@ -51,9 +50,6 @@ TAO_CosEventChannelFactory_i::init (PortableServer::POA_ptr poa,
   idpolicy->destroy ();
 
   assignpolicy->destroy ();
-
-  //this->poa_ =  PortableServer::POA::_duplicate (poa);
-  // uncomment this if we want to use the parent poa for some reason.
    return 0;
 }
 

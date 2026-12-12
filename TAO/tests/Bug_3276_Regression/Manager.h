@@ -16,18 +16,19 @@ public:
   Manager &operator= (Manager const &) = delete;
   Manager &operator= (Manager &&) = delete;
 
+  /// Initializes the ORB, POA, and related objects.
   int init (int argc, ACE_TCHAR * argv[]);
-  // Initialize the ORB, POA etc.
 
+  /// Activates the servant.
   int activate_servant ();
-  // Activate the servant etc.
 
+  /// Runs the ORB event loop.
   int run ();
-  // Run the ORB's event loop.
 
+  /// Returns the ORB.
   CORBA::ORB_ptr orb ();
-  // ORB's accessor.
 
+  /// Returns the server object.
   CORBA::Object_ptr server ();
   // Server's accessor.
 

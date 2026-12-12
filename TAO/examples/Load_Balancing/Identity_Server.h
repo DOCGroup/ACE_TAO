@@ -25,10 +25,10 @@
 /**
  * @class Identity_Server
  *
- * Contacts the <Object_Group_Factory> in the Load Balancing Server
- * to create two <Object_Group>s, one round robin and one random.
- * Then, creates a number of <Identity> objects and registers them with
- * the created <Object_Group>s in a manner specified by the
+ * Contacts the @c Object_Group_Factory in the Load Balancing Server
+ * to create two @c Object_Group objects, one round robin and one random.
+ * Then, creates a number of @c Identity objects and registers them with
+ * the created @c Object_Group objects in a manner specified by the
  * commandline arguments.
  */
 class Identity_Server
@@ -53,9 +53,9 @@ private:
 
   /**
    * Creates the specified number of identity objects, and registers
-   * each one with the provided <Object_Group>.  Identity servants are
+   * each one with the provided @c Object_Group.  Identity servants are
    * given names
-   *"Identity object 1" .... "Identity object <number_of_objects>".
+   *"Identity object 1" .... "Identity object @a number_of_objects".
    */
   void create_objects (size_t number_of_objects,
                        Load_Balancer::Object_Group_ptr group);

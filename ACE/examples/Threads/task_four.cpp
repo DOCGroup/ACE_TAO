@@ -51,11 +51,10 @@ public:
 
 private:
   size_t n_tasks_;
-  // Number of tasks to start.
+  /// Number of threads per task.
   size_t n_threads_;
-  // Number of threads per task.
+  /// Number of iterations per thread.
   size_t n_iterations_;
-  // Number of iterations per thread.
 };
 
 class Worker_Task : public ACE_Task<ACE_MT_SYNCH>
@@ -78,7 +77,7 @@ private:
   size_t n_iterations_;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  // = Not needed for this test.
+  /// Not needed for this test.
   int close (u_long) override;
   //FUZZ: enable check_for_lack_ACE_OS
 

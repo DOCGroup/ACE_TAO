@@ -43,16 +43,14 @@ private:
 };
 #   endif /* ACE_HAS_PTHREADS || VXWORKS */
 
+/**
+ * Base class for benchmarking objects.
+ *
+ * Provides RTTI information and common operations supported by benchmark
+ * classes.
+ */
 class SYNCHLIB_Export Benchmark_Base : public ACE_Service_Object
 {
-  // = TITLE
-  //     Base class for all benchmarking objects.
-  //
-  // = DESCRIPTION
-  //     This class is the base class for all benchmarking
-  //     classes.  Its major functionalities are to privide RTTI
-  //     information and to define other common methods all
-  //     benchmarking classes should support.
 public:
   enum {
     BENCHMARK_BASE,
@@ -87,22 +85,18 @@ class SYNCHLIB_Export Benchmark_Method_Base : public Benchmark_Base
   //     It defines a method as of how the test is setup and measured.
 public:
   int exec (ACE_Service_Repository_Iterator *sri);
-  // Run the test and advanced the service repository iterator
 
+  /// Prepares a test before it runs.
   virtual int pre_run_test (Benchmark_Base *bp) = 0;
-  // Before running the real test.  Subclasses implement this method
-  // to dictate how the test is performed.
 
+  /// Runs the test.
   virtual int run_test () = 0;
-  // Run the real test.  Subclasses implement this method to
-  // dictate how the test is performed.
 
+  /// Cleans up after the test runs.
   virtual int post_run_test () = 0;
-  // After running the real test.  Subclasses implement this method to
-  // dictate how the test is performed.
 
+  /// Checks whether a benchmark object is valid for this test.
   virtual int valid_test_object (Benchmark_Base *) = 0;
-  // Check if we got a valid test to perform.
 
 protected:
   Benchmark_Method_Base ();

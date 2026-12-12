@@ -42,18 +42,17 @@ public:
   // The skeleton methods.
 
 private:
-  // = Data Members
+  /// The ORB used by this supplier.
   CORBA::ORB_var orb_;
-  // The ORB that we use.
 
+  /// Handle to the name service.
   CosNaming::NamingContext_var naming_context_;
-  // Handle to the name service.
 
+  /// The Event Log Factory that generates the events to be consumed.
   DsEventLogAdmin::EventLogFactory_var event_log_factory_;
-  // The Event Log Factory that generates the events to be consumed.
 
+  /// The proxy to which this supplier is connected.
   CosEventChannelAdmin::ProxyPushConsumer_var consumer_;
-  // The proxy that we are connected to.
 };
 
 #endif /* EVENT_SUPPLIER_H */

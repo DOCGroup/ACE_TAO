@@ -205,8 +205,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-  // Do I need to delete server1 and server2, or, since they're refcounted,
-  // will they get automatically cleaned up on POA destruction?
   orb->destroy ();
 
   return 0;

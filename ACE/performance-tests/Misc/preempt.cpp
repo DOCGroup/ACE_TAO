@@ -224,7 +224,7 @@ Low_Priority_Task::open (void *)
     {
   long flags = THR_BOUND | THR_NEW_LWP | THR_SCHED_FIFO;
 
-  // Become an active object.
+      // Become an active object.
   if (this->activate (flags, 1, 0, this->priority_) == -1)
     ACE_ERROR ((LM_ERROR,
                 "(%P|%t) task activation failed, exiting!\n%a",

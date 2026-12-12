@@ -65,7 +65,7 @@ namespace TAO
       int open (const ACE_PEER_ACCEPTOR_ADDR &local_addr,
                 bool restart = false) override;
 
-      /// Delegates to the <accept> method of the PEER_ACCEPTOR. If the
+      /// Delegates to the @c accept() method of the peer acceptor. If the
       /// process runs out of handles, purge some "old" connections.
       int accept_svc_handler (SVC_HANDLER *svc_handler) override;
 

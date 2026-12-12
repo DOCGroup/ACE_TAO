@@ -33,7 +33,7 @@ public:
                     TAO_AV_Callback *&callback) override;
 
 private:
-  /// The callback object...
+  /// The callback object.
   Pong_Recv_Callback callback_;
 };
 
@@ -48,10 +48,10 @@ public:
                     void *&arg) override;
 
 private:
-  /// the timeout value
+  /// The timeout value.
   ACE_Time_Value timeout_;
 
-  /// Pre-allocate the message block to send...
+  /// Preallocated message block for sending.
   ACE_Message_Block frame_;
   int count_;
 };

@@ -56,11 +56,9 @@ public:
   TAO_MProfile (CORBA::ULong sz = 0);
 
   /**
-   * **NOTE:  IF mprofiles->last_ > 0, THEN this->size_ will be set to
-   *          mprofiles->last_.  Otherwise this->size_ - mprofiles->size_.
-   *          Furthermore, current_ is set back to 0!  i.e. rewound.
-   * The reference count on any profiles in mprofiles is increment
-   * when their references (i.e. pointers) are copied.
+   * Copies the used profiles from @a mprofiles and rewinds the current
+   * position. Profile reference counts are incremented for each copied
+   * profile.
    */
   TAO_MProfile (const TAO_MProfile &mprofiles);
 
@@ -75,12 +73,7 @@ public:
   /// NOT THREAD SAFE
   int set (CORBA::ULong sz);
 
-  /**
-   * Inits this to the values of mprofile.  NOTE: We use
-   * mprofile->last_ instead of mprofile->size_ to set this->size_.
-   * This is so we can use set () to trim a profile list!!
-   * NOT THREAD SAFE
-   */
+  /// Copies the used profiles from @a mprofile. NOT THREAD SAFE.
   int set (const TAO_MProfile &mprofile);
 
   /// increase the number of profiles this object can hold.
@@ -117,11 +110,10 @@ public:
   /// Returns the number of profiles stored in the list (last_+1).
   CORBA::ULong profile_count () const;
 
-  /// return the maximum number of profiles that can be stored in this
-  /// container, (size_+1)
+  /// Return the maximum number of profiles that can be stored in this container.
   CORBA::ULong size () const;
 
-  /// Return the profile at position <slot>.  If <slot> is out of range
+  /// Return the profile at position @a slot.  If @a slot is out of range
   /// it returns 0.
   const TAO_Profile* get_profile (CORBA::ULong slot) const;
 
@@ -169,8 +161,8 @@ public:
   CORBA::ULong hash (CORBA::ULong max);
 
 protected:
-  /// This method handle the dynamic allocation of the data member
-  /// <policy_list_>.
+  /// This method handles the dynamic allocation of the data member
+  /// @c policy_list_.
  void create_policy_list ();
 
 public:

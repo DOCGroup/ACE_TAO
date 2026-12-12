@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    test_aiocb_ace.cpp
  *
@@ -7,11 +5,11 @@
  *  platform.
  *
  *  Before running this test, make sure the platform can
- *  support POSIX <aio_> calls, using
+ *  support POSIX @c aio_ calls, using
  *  ACE_ROOT/tests/Aio_Platform_Test.
  *
  *  This program tests the AIOCB (AIO Control Blocks) based
- *  completion approach which uses <aio_suspend> for completion
+ *  completion approach which uses @c aio_suspend for completion
  *  querying.
  *
  *  If this test is successful, ACE_POSIX_AIOCB_PROACTOR
@@ -23,8 +21,6 @@
  *
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/ACE.h"
 #include "ace/Log_Msg.h"
@@ -43,7 +39,6 @@ public:
   /// Doing the testing stuff.
   int do_aio ();
 
-  /// Destructor.
   ~Test_Aio ();
 private:
   /// Output file descriptor.
@@ -116,7 +111,7 @@ Test_Aio::init ()
 int
 Test_Aio::do_aio ()
 {
-  // = Write to the file.
+  // Write to the file.
 
   // Setup AIOCB.
   this->aiocb_write_->aio_fildes = this->out_fd_;
@@ -136,7 +131,7 @@ Test_Aio::do_aio ()
                        "aio_write"),
                       -1);
 
-  // = Read from that file.
+  // Read from that file.
 
   // Setup AIOCB.
   this->aiocb_read_->aio_fildes = this->out_fd_;

@@ -77,7 +77,7 @@ namespace TAO
 
       /// The TAO_Connector methods, please check the documentation on
       /// Transport_Connector.h
-      /// {@
+      /// @{
       int open (TAO_ORB_Core *orb_core) override;
       int close () override;
 

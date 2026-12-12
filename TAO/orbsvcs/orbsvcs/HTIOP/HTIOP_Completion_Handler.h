@@ -60,18 +60,18 @@ namespace TAO
       /// Destructor.
       ~Completion_Handler () override;
 
-      /// Called by the <Strategy_Acceptor> when the handler is completely
+      /// Called by @c Strategy_Acceptor when the handler is completely
       /// connected. Argument is unused.
       int open (void *) override;
 
-      //@{
+      /// @{
       /** @name Event Handler overloads
        */
       int handle_input (ACE_HANDLE) override;
 
       int resume_handler () override;
       int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
-      //@}
+      /// @}
 
     private:
       TAO_ORB_Core *orb_core_;

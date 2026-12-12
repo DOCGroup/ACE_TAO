@@ -60,9 +60,6 @@ class ACEXML_Export ACEXML_LocatorImpl :
   public ACEXML_Locator
 {
 public:
-  /*
-   * Default constructor.
-   */
   ACEXML_LocatorImpl ();
 
   /**
@@ -72,7 +69,7 @@ public:
   ACEXML_LocatorImpl (const ACEXML_Char* systemId,
                       const ACEXML_Char* publicId);
   /**
-   * Copy constructor.  Create a persistent copy of the current state
+   * Create a persistent copy of the current state
    * of a locator. When the original locator changes, this copy will
    * still keep the original values (and it can be used outside the
    * scope of DocumentHandler methods).
@@ -114,29 +111,19 @@ public:
    */
   void setColumnNumber (int cn);
 
-  /*
-   * Set the line number of this locator.
-   */
+  /// Set the line number of this locator.
   void setLineNumber (int ln);
 
-  /*
-   * Set the public identifier of this locator.
-   */
+  /// Set the public identifier of this locator.
   void setPublicId (const ACEXML_Char *id);
 
-  /*
-   * Set the system identifier of this locator.
-   */
+  /// Set the system identifier of this locator.
   void setSystemId (const ACEXML_Char *id);
 
-  /*
-   * Increment the line number.
-   */
+  /// Increment the line number.
   void incrLineNumber ();
 
-  /*
-   * Increment the column number.
-   */
+  /// Increment the column number.
   void incrColumnNumber ();
 
   /*

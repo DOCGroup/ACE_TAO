@@ -43,7 +43,6 @@ namespace TAO
 #endif  /* TAO_HAS_TRANSPORT_CURRENT == 1 */
   }
 
-  /// Dtor
   Transport_Selection_Guard::~Transport_Selection_Guard ()
   {
 #if TAO_HAS_TRANSPORT_CURRENT == 1

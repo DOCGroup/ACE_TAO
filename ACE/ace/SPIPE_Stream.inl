@@ -8,8 +8,6 @@
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Create an ACE_SPIPE_Stream.
-
 ACE_INLINE int
 ACE_SPIPE_Stream::get_remote_addr (ACE_SPIPE_Addr &remote_sap) const
 {
@@ -18,8 +16,8 @@ ACE_SPIPE_Stream::get_remote_addr (ACE_SPIPE_Addr &remote_sap) const
   return 0;
 }
 
-// Send exactly N bytes from BUF to this socket.  Keeping trying until
-// this many bytes are sent.
+/// Send exactly N bytes from BUF to this socket.  Keeping trying until
+/// this many bytes are sent.
 
 ACE_INLINE ssize_t
 ACE_SPIPE_Stream::send_n (const void *buf, size_t n) const
@@ -28,8 +26,8 @@ ACE_SPIPE_Stream::send_n (const void *buf, size_t n) const
   return ACE::write_n (this->get_handle (), buf, n);
 }
 
-// Receive exactly N bytes from this socket into BUF.  Keep trying
-// until this many bytes are received.
+/// Receive exactly N bytes from this socket into BUF.  Keep trying
+/// until this many bytes are received.
 
 ACE_INLINE ssize_t
 ACE_SPIPE_Stream::recv_n (void *buf, size_t n) const
@@ -94,7 +92,7 @@ ACE_SPIPE_Stream::recv (iovec iov[], int n) const
   return ACE_OS::readv (this->get_handle (), iov, n);
 }
 
-// This routine sends an open file descriptor to this socket.
+/// This routine sends an open file descriptor to this socket.
 
 ACE_INLINE int
 ACE_SPIPE_Stream::send_handle (ACE_HANDLE handle) const
@@ -139,7 +137,7 @@ ACE_SPIPE_Stream::send_handle (ACE_HANDLE handle) const
 #endif /* ACE_HAS_STREAM_PIPES */
 }
 
-// This file receives an open file descriptor from this socket.
+/// This routine receives an open file descriptor from this socket.
 
 ACE_INLINE int
 ACE_SPIPE_Stream::recv_handle (ACE_HANDLE &handle) const
@@ -195,8 +193,8 @@ ACE_SPIPE_Stream::recv_handle (ACE_HANDLE &handle) const
 #endif /* ACE_HAS_STREAM_PIPES */
 }
 
-// This file receives an open file descriptor from this socket and
-// also passes back the information about the address...
+/// This routine receives an open file descriptor from this socket and
+/// also passes back the address information.
 
 ACE_INLINE int
 ACE_SPIPE_Stream::recv_handle (strrecvfd &recvfd) const
@@ -240,7 +238,7 @@ ACE_SPIPE_Stream::sendv_n (const iovec iov[],
                         n);
 }
 
-// Recv an n byte message from the Stream.
+/// Recv an n byte message from the Stream.
 
 ACE_INLINE ssize_t
 ACE_SPIPE_Stream::recvv_n (iovec iov[],
@@ -254,7 +252,7 @@ ACE_SPIPE_Stream::recvv_n (iovec iov[],
                         n);
 }
 
-// Send an <iovec> of size <n> to the Stream.
+/// Send an @c iovec of size @c n to the Stream.
 
 ACE_INLINE ssize_t
 ACE_SPIPE_Stream::sendv (const iovec iov[],

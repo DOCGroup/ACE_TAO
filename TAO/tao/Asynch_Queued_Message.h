@@ -36,14 +36,17 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Export TAO_Asynch_Queued_Message : public TAO_Queued_Message
 {
 public:
-  /// Constructor
   /**
    * @param contents The message block chain that must be sent.
+   *
+   * @param oc The ORB Core associated with this message.
    *
    * @param alloc Allocator used for creating @c this object.
    *
    * @param timeout The relative timeout after which this
    * message should be expired.
+   *
+   * @param is_heap_allocated Whether this object was allocated from the heap.
    *
    * @todo I'm almost sure this class will require a callback
    *       interface for AMIs sent with SYNC_NONE policy.  Those guys
@@ -63,7 +66,7 @@ public:
   /**
    * @name Implement the Template Methods from TAO_Queued_Message
    */
-  //@{
+  /// @{
   size_t message_length () const override;
   int all_data_sent () const override;
   void fill_iov (int iovcnt_max, int &iovcnt, iovec iov[]) const override;
@@ -74,7 +77,7 @@ public:
   void destroy () override;
   bool is_expired (ACE_Time_Value const &now) const override;
   void copy_if_necessary (ACE_Message_Block const *chain) override;
-  //@}
+  /// @}
 
 protected:
   /// Constructor
@@ -120,7 +123,7 @@ private:
   /// The buffer containing the complete message.
   char *buffer_;
 
-  // Expiration time
+  /// Expiration time.
   ACE_Time_Value abs_timeout_;
 };
 

@@ -33,9 +33,8 @@ public:
   // Parse the test specific arguments.
 
   int test_narrow ();
-  // This test narrow an object reference to its base class and see
-  // if it works correctly.
 
+  /// Run the collocation test.
   int run ();
   // Run the test.
 
@@ -46,14 +45,14 @@ private:
 
   PortableServer::POAManager_var poa_manager_;
 
+  /// The object reference for the diamond servant.
   CORBA::Object_var diamond_obj_;
-  // Our basic test object.
 
+  /// Servants used by the basic narrowing test.
   Top_i top_servant_;
   Left_i left_servant_;
   Right_i right_servant_;
   Buttom_i diamond_servant_;
-  // A collection of servant for basic narrowing test.
 };
 
 #endif /* TAO_COLLOCATION_TEST_H */

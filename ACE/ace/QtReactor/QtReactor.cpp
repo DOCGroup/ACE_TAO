@@ -489,7 +489,7 @@ int ACE_QtReactor::remove_handler_i (ACE_HANDLE handle ,
   ACE_TRACE ("ACE_QtReactor::remove_handler_i");
 
   int result = ACE_Select_Reactor::remove_handler_i (handle, mask);
-  // destroy notifiers only when there is no handler for handle
+  // Destroy notifiers only when there is no handler for the handle.
   if ( !ACE_Select_Reactor::find_handler( handle ) )
       this->destroy_notifiers_for_handle (handle);
   return result;

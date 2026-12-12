@@ -21,6 +21,12 @@
 #include "ConsumerAdmin_i.h"
 #include "SupplierAdmin_i.h"
 
+/**
+ * @brief Implements the standard Cos EventChannel interface.
+ *
+ * This implementation delegates its responsibilities to corresponding
+ * objects from TAO's Real-time Event Channel.
+ */
 class TAO_RTEC_COSEC_Export TAO_CosEC_EventChannel_i :
   public virtual POA_CosEventChannelAdmin::EventChannel
 {

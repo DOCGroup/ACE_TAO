@@ -33,7 +33,7 @@ class ACE_Thread_Manager;
  * with it.
  * This class can be stored in thread-specific storage using the
  * ACE_TSS wrapper.  When a thread exits the
- * <ACE_TSS::cleanup> function deletes this object, thereby
+ * @c ACE_TSS::cleanup function deletes this object, thereby
  * ensuring that it gets removed from its associated
  * ACE_Thread_Manager.
  */
@@ -46,7 +46,7 @@ public:
                       int insert = 0);
 
   /// Remove the thread from its associated Thread_Manager and exit
-  /// the thread if <do_thr_exit> is enabled.
+  /// the thread if @c do_thr_exit is enabled.
   ~ACE_Thread_Control ();
 
   /// Remove this thread from its associated ACE_Thread_Manager and exit

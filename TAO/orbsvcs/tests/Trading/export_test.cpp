@@ -110,8 +110,6 @@ int failure = 0;
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT("*** Running the Offer Exporter tests.\n")));
       TAO_Offer_Exporter offer_exporter (lookup_if.in (), ! parse_args.quiet ());
 
-      // = Test series.
-
       offer_exporter.withdraw_offers ();
 
       offer_exporter.export_offers ();

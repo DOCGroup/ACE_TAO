@@ -60,17 +60,17 @@ public:
   /// Destructor.
   ~TAO_UIPMC_Connection_Handler () override;
 
-  //@{
+  /// @{
   /** @name Connection Handler overloads
    */
   int open_handler (void *v) override;
-  //@}
+  /// @}
 
   /// Close called by the Acceptor or Connector when connection
   /// establishment fails.
   int close (u_long = 0) override;
 
-  //@{
+  /// @{
   /** @name Event Handler overloads
    */
   int resume_handler () override;
@@ -81,7 +81,7 @@ public:
   int handle_timeout (const ACE_Time_Value &current_time,
                       const void *act = nullptr) override;
   int open (void *) override;
-  //@}
+  /// @}
 
   /// Add ourselves to Cache.
   int add_transport_to_cache ();
@@ -90,7 +90,8 @@ public:
   int set_dscp_codepoint (CORBA::Boolean set_network_priority) override;
   int set_dscp_codepoint (CORBA::Long dscp_codepoint) override;
 
-  // UIPMC Additions - Begin
+  /// @name UIPMC additions
+  /// @{
   const ACE_INET_Addr &addr () const;
 
   void addr (const ACE_INET_Addr &addr);
@@ -100,29 +101,30 @@ public:
   void local_addr (const ACE_INET_Addr &addr);
 
   u_long send_hi_water_mark () const;
-  // UIPMC Additions - End
+  /// @}
 
 protected:
-  // UIPMC Additions - Begin
+  /// @name UIPMC additions
+  /// @{
 
-  // This is always the remote address
+  /// This is always the remote address.
   ACE_INET_Addr addr_;
 
-  // This is always the local address for the connector
+  /// This is always the local address for the connector.
   ACE_INET_Addr local_addr_;
 
-  // UIPMC Additions - End
+  /// @}
 
-  //@{
+  /// @{
   /**
    * @name TAO_Connection Handler overloads
    */
   int release_os_resources () override;
   int handle_write_ready (const ACE_Time_Value *timeout) override;
-  //@}
+  /// @}
 
-  // helper function used by the set_dscp_codepoint () methods to
-  // set the TOS field in the IP packets.
+  /// helper function used by the set_dscp_codepoint () methods to
+  /// set the TOS field in the IP packets.
   int set_tos (int tos);
 
 private:

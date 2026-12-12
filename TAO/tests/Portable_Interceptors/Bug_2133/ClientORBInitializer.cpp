@@ -4,7 +4,7 @@
 void
 ClientORBInitializer::pre_init (PortableInterceptor::ORBInitInfo_ptr)
 {
-    // No-op
+  // No-op
 }
 
 void

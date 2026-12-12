@@ -65,30 +65,19 @@ delete_records (CORBA::ULongLong numberOfRecords);
   // 4. Catch exception DsLogAdmin::LogLocked
 
   int test_logSize();
-  // 1. get current log size
-  // 2. set log to less than current size.  Exception DsLogAdmin::InvalidParam should be thrown.
-  // 3. set log to greater than current.
 
+  /// Checks the record count before and after compaction at the specified
+  /// record lifetime, then restores the original lifetime.
   int test_logCompaction(CORBA::ULong record_life = 1);
-  // 1. get number of records in log. Should have records from prior test.
-  //  If not write some.
-  // 2. get maximum record life.
-  // 3. set maximum record life. Wait record_life seconds.
-  // 4. get maximum record life.
-  // 5. get number of records in log.
-  // 6. set maximum record life to entry value.
 
+  /// Writes records and retrieves them forwards and backwards, directly and
+  /// through an iterator.
   int test_retrieval(CORBA::ULong numberOfRecordsToWrite = 1000);
-  // 1. get time.
-  // 2. write the records
-  // 3. retrieve the records forwards. Compare to records written.
-  // 4. retrieve the records backwards. Compare to records written.
-  // 5. repeat 3 and 4 using iterator.
 
+  /// Writes records using an NVList and compares them with query results.
   int test_query(CORBA::ULong numberOfRecords  = 1000);
-  // 1. write the records with NVList.
-  // 2. query the records and compare the records
 
+  /// Destroys the log and verifies that it can no longer be written to.
   int test_log_destroy();
   // 1. destroy the log.
   // 2. attemp to write to log. Should throw exception (?).

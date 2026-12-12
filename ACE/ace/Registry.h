@@ -45,14 +45,13 @@ public:
   struct ACE_Export Name_Component
   {
     ACE_TString id_;
+    /// The id_ field is used, but the kind_ field is currently ignored.
     ACE_TString kind_;
 
+    /// Comparison operators.
     bool operator== (const Name_Component &rhs) const;
     bool operator!= (const Name_Component &rhs) const;
-    // Comparison
   };
-  // The <id_> field is used,
-  // but the <kind_> field is currently ignored
 
   /// A Name is an ordered collections of components (ids)
   using Name = ACE_Unbounded_Set<Name_Component>;
@@ -74,19 +73,17 @@ public:
     /// Empty (default) constructor
     Binding ();
 
-    /// Constructor
     /// (Name version)
     Binding (const Name &binding_name,
              Binding_Type binding_type);
 
-    /// Constructor
     /// (String version)
     Binding (const ACE_TString &binding_name,
              Binding_Type binding_type);
 
+    /// Comparison operators.
     bool operator== (const Binding &rhs) const;
     bool operator!= (const Binding &rhs) const;
-    // Comparison
 
     /// Name accessor
     /// (Name version)
@@ -129,7 +126,6 @@ public:
   class ACE_Export Object
   {
   public:
-    /// Default constructor
     Object (void *data = nullptr,
             u_long size = 0,
             u_long type = REG_NONE);
@@ -190,10 +186,11 @@ public:
     /// Constructor: key_ will be set to @a key
     Naming_Context (const HKEY &key);
 
-    /// Destructor will call <Naming_Context::close>.
+    /// Destructor will call @c Naming_Context::close.
     ~Naming_Context ();
 
-    // The following interfaces are for objects
+    /// @name Object operations
+    /// @{
 
     /**
      * Insert @a object with @a name into @c this context.
@@ -220,28 +217,28 @@ public:
               const Object &object);
 
     /**
-     * Insert or update <object> with @a name into @c this context
+     * Insert or update @c object with @a name into @c this context
      * This will not fail if @a name already exists
      * (String version)
      */
     int bind (const ACE_TString &name,
               const Object &object);
 
-    /// Update <object> with @a name in @c this context
+    /// Update @c object with @a name in @c this context
     /// (Name version)
     int rebind (const Name &name,
                 const Object &object);
 
-    /// Update <object> with @a name in @c this context
+    /// Update @c object with @a name in @c this context
     int rebind (const ACE_TString &name,
                 const Object &object);
 
-    /// Find <object> with @a name in @c this context
+    /// Find @c object with @a name in @c this context
     /// (Name version)
     int resolve (const Name &name,
                  Object &object);
 
-    /// Find <object> with @a name in @c this context
+    /// Find @c object with @a name in @c this context
     int resolve (const ACE_TString &name,
                  Object &object);
 
@@ -252,14 +249,15 @@ public:
     /// Delete object with @a name in @c this context
     int unbind (const ACE_TString &name);
 
-
-    // The following interfaces are for Naming Context
+    /// @}
+    /// @name Naming context operations
+    /// @{
 
     /// Create new @c naming_context
     int new_context (Naming_Context &naming_context);
 
     /**
-     * Insert <naming_context> with @a name relative to @c this context
+     * Insert @c naming_context with @a name relative to @c this context
      * This will fail if @a name already exists
      * (Name version)
      */
@@ -269,7 +267,7 @@ public:
                           u_long security_access = KEY_ALL_ACCESS,
                           LPSECURITY_ATTRIBUTES security_attributes = 0);
 
-    /// Insert <naming_context> with @a name relative to @c this context
+    /// Insert @c naming_context with @a name relative to @c this context
     /// This will fail if @a name already exists
     int bind_new_context (const ACE_TString &name,
                           Naming_Context &naming_context,
@@ -278,7 +276,7 @@ public:
                           LPSECURITY_ATTRIBUTES security_attributes = 0);
 
     /**
-     * Insert or update <naming_context> with @a name relative to @c this context
+     * Insert or update @c naming_context with @a name relative to @c this context
      * This will not fail if @a name already exists
      * (Name version)
      */
@@ -288,7 +286,7 @@ public:
                       u_long security_access = KEY_ALL_ACCESS,
                       LPSECURITY_ATTRIBUTES security_attributes = 0);
 
-    /// Insert or update <naming_context> with @a name relative to @c this context
+    /// Insert or update @c naming_context with @a name relative to @c this context
     /// This will not fail if @a name already exists
     int bind_context (const ACE_TString &name,
                       /* const */ Naming_Context &naming_context,
@@ -296,22 +294,22 @@ public:
                       u_long security_access = KEY_ALL_ACCESS,
                       LPSECURITY_ATTRIBUTES security_attributes = 0);
 
-    /// Rename <naming_context> to @a name
+    /// Rename @c naming_context to @a name
     /// (Name version)
     int rebind_context (const Name &name,
                         /* const */ Naming_Context &naming_context);
 
-    /// Rename <naming_context> to @a name
+    /// Rename @c naming_context to @a name
     int rebind_context (const ACE_TString &name,
                         /* const */ Naming_Context &naming_context);
 
-    /// Find <naming_context> with @a name in @c this context
+    /// Find @c naming_context with @a name in @c this context
     /// (Name version)
     int resolve_context (const Name &name,
                          Naming_Context &naming_context,
                          u_long security_access = KEY_ALL_ACCESS);
 
-    /// Find <naming_context> with @a name in @c this context
+    /// Find @c naming_context with @a name in @c this context
     int resolve_context (const ACE_TString &name,
                          Naming_Context &naming_context,
                          u_long security_access = KEY_ALL_ACCESS);
@@ -323,7 +321,7 @@ public:
     /// Remove naming_context with @a name from @c this context
     int unbind_context (const ACE_TString &name);
 
-    /// Same as <unbind_context> with @c this as naming_context
+    /// Same as @c unbind_context with @c this as naming_context
     int destroy ();
 
     /**
@@ -340,17 +338,20 @@ public:
     /// This gives back a listing of all entries in @c this context.
     int list (Binding_List &list);
 
-    // Some other necessary functions which are
-    // not part of the CORBA interface
+    /// @}
+    /// @name Context management
+    /// @{
 
     /// Sync content of context to disk
     int flush ();
 
     /// Close the handle of the context
-    /// @note <close> does not call <flush>
+    /// @note @c close does not call @c flush
     int close ();
+    /// @}
 
-    // Accessors
+    /// @name Accessors
+    /// @{
 
     /// Get key
     HKEY key ();
@@ -368,6 +369,7 @@ public:
 
     /// Get name (String version)
     ACE_TString name ();
+    /// @}
 
   protected:
     /// Set key
@@ -414,13 +416,12 @@ public:
     /// Friend factory
     friend class Naming_Context;
 
-    /// Default constructor
     Binding_Iterator ();
 
     /// Next entry
     int next_one (Binding &binding);
 
-    /// Next <how_many> entries
+    /// Next @c how_many entries
     int next_n (u_long how_many,
                 Binding_List &list);
 
@@ -452,16 +453,14 @@ public:
     class ACE_Export Iteration_State
       {
       public:
-        /// Constructor
         Iteration_State ();
 
-        /// Destructor
         virtual ~Iteration_State ();
 
         /// Set the iterator reference.
         void iterator (Binding_Iterator *iterator);
 
-        /// Next <how_many> entries
+        /// Next @c how_many entries
         virtual int next_n (u_long how_many,
                             Binding_List &list) = 0;
 
@@ -478,7 +477,7 @@ public:
   private:
     class ACE_Export Object_Iteration : public Iteration_State
       {
-        /// Next <how_many> entries
+        /// Next @c how_many entries
         int next_n (u_long how_many,
                     Binding_List &list);
       };

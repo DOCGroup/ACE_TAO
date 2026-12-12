@@ -3,17 +3,14 @@
 #ifndef GLOBALS_H
 #define GLOBALS_H
 
-//=============================================================================
 /**
  *  @file    Globals.h
  *
- *  All the globally defined classes, functions, types, and #defines
+ *  All the globally defined classes, functions, types, and macros
  *  are centralized here.
  *
  *  @author Nagarajan Surendran <naga@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/config-all.h"
 

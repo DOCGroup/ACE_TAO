@@ -34,7 +34,7 @@ public:
   ~TAO_CosEventChannelFactory_i () = default;
 
   /**
-   * This method creates a child poa with <poa> as the
+   * This method creates a child POA with @a poa as the
    * parent. It also accepts a Naming_Context which is used to register
    * the event channels if specified.
    * Returns -1 on error, 0 on success.

@@ -34,7 +34,7 @@ public:
   // = Options that can be enabled/disabled.
   enum
   {
-    // = The types of threading strategies.
+    /// Threading strategies.
     REACTIVE = 0,
     OUTPUT_MT = 1,
     INPUT_MT = 2,
@@ -57,17 +57,15 @@ public:
   /// Parse the arguments and set the options.
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
-  /**
-   * Print the gateway supported parameters.
-   * = Accessor methods.
-   * Determine if an option is enabled.
-   */
+  /// Print the gateway's supported parameters.
   void print_usage();
+
+  /// Determine whether an option is enabled.
   int enabled (int option) const;
 
   /**
    * Gets the locking strategy used for serializing access to the
-   * reference count in <ACE_Message_Block>.  If it's 0, then there's
+   * reference count in @c ACE_Message_Block.  If it's 0, then there's
    * no locking strategy and we're using a REACTIVE concurrency
    * strategy.
    */

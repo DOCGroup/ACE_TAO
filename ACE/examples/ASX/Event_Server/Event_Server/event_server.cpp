@@ -51,17 +51,15 @@ private:
   // STDIN in order to shut down the program.
 
   int configure_stream ();
-  // Setup the plumbing in the stream.
 
+  /// Set the high and low queue watermarks.
   int set_watermarks ();
-  // Set the high and low queue watermarks.
 
+  /// Run the Event Server event loop.
   int run_event_loop ();
-  // Run the event-loop for the <Event_Server>.
 
+  /// Stream containing the Event Server modules.
   MT_Stream event_server_;
-  // The <ACE_Stream> that contains the <Event_Server> application
-  // <Modules>.
 };
 
 Event_Server::Event_Server ()

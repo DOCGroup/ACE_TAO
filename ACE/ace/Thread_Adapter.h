@@ -44,7 +44,6 @@ class ACE_Thread_Descriptor;
 class ACE_Export ACE_Thread_Adapter : public ACE_Base_Thread_Adapter
 {
 public:
-  /// Constructor.
   ACE_Thread_Adapter (ACE_THR_FUNC user_func,
                       void *arg,
                       ACE_THR_C_FUNC entry_point = (ACE_THR_C_FUNC) ACE_THREAD_ADAPTER_NAME,
@@ -57,7 +56,7 @@ public:
                       , long cancel_flags = 0);
 
   /**
-   * Execute the <user_func_> with the <arg>.  This function deletes
+   * Execute the @c user_func_ with the @c arg.  This function deletes
    * @c this, thereby rendering the object useless after the call
    * returns.
    */

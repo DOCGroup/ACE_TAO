@@ -33,7 +33,7 @@ public:
   /// Destructor
   virtual ~Peer_Base ();
 
-  //@{
+  /// @{
   /** @name The Federated_Test::Peer methods
    */
   virtual void shutdown ();
@@ -47,7 +47,7 @@ public:
                                                CORBA::Long base_event_type);
 
   PortableServer::POA_ptr _default_POA ();
-  //@}
+  /// @}
 
 protected:
   /// Keep a reference to the ORB, used in shutdown

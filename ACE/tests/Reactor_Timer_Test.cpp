@@ -28,14 +28,13 @@ static int odd = 0;
 class Time_Handler : public ACE_Event_Handler
 {
 public:
-  /// Default constructor
   Time_Handler ();
 
   /// Handle the timeout.
   int handle_timeout (const ACE_Time_Value &tv,
                               const void *arg) override;
 
-  /// Called when <Time_Handler> is removed.
+  /// Called when @c Time_Handler is removed.
   int handle_close (ACE_HANDLE handle,
                             ACE_Reactor_Mask close_mask) override;
 
@@ -263,8 +262,7 @@ run_main (int argc, ACE_TCHAR *[])
       // Reactor does *not* copy the timers, it just deletes the
       // existing timer queue ....
       r->timer_queue(tq.get());
-      // ... the Reactor has assumed ownership, release the
-      // auto_ptr<> ...
+      // The reactor takes ownership of the timer queue.
       tq.release();
     }
 

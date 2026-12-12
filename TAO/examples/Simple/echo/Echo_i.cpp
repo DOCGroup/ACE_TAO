@@ -43,7 +43,7 @@ Echo_i::echo_list (const char *)
 char *
 Echo_i::echo_string (const char *mesg)
 {
-  // The pointer mesg was NULL, return.
+  // The pointer mesg was null, return.
   if (mesg == 0)
     return 0;
 

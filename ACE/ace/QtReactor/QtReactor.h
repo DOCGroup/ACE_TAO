@@ -52,7 +52,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
  * etc. They are specific to Qt which uses these as a call back
  * methods implementation mechanism.
  *
- * \note Marek Brudka <mbrudka@elka.pw.edu.pl>: ACE_QtReactor was
+ * @note Marek Brudka <mbrudka@elka.pw.edu.pl>: ACE_QtReactor was
  * quickly bugfixed to meet ACE 5.4.2 (6.0.0?) deadline.
  * While it passes QtReactor_Test now, there is a great
  * room for improvements as the implementation is rather inefficient
@@ -96,9 +96,10 @@ class ACE_QtReactor_Export ACE_QtReactor
     Q_OBJECT
 
 public:
-    /** \brief Constructor follows  @ACE_Select_Reactor
-        \param QApplication *qapp, qapplication which runs events loop
-    */
+    /**
+     * Construct a reactor for the Qt application @a qapp, which runs the
+     * event loop. Other arguments are forwarded to @c ACE_Select_Reactor.
+     */
     explicit ACE_QtReactor (QApplication *qapp = nullptr,
         ACE_Sig_Handler * = 0,
         ACE_Timer_Queue * = 0,
@@ -107,9 +108,10 @@ public:
         bool mask_signals = true,
         int s_queue = ACE_SELECT_TOKEN::FIFO);
 
-    /** \brief Constructor follows @ACE_Select_Reactor
-        \param QApplication *qapp, qapplication which runs events loop
-    */
+    /**
+     * Construct a reactor for the Qt application @a qapp, which runs the
+     * event loop. Other arguments are forwarded to @c ACE_Select_Reactor.
+     */
     explicit ACE_QtReactor (size_t size,
         QApplication *qapp = nullptr,
         bool restart = false,
@@ -212,7 +214,9 @@ private:
     ACE_QtReactor &operator= (const ACE_QtReactor &);
 
 private slots:
-    // These are all part of the communication mechanism adopted in Qt.
+    /// @name Qt signal callbacks
+    /// @{
+
     /// Dispatch a Read Event
     void read_event (ACE_QT_HANDLE_TYPE p_handle);
 
@@ -224,6 +228,7 @@ private slots:
 
     /// Dispatch a timeout event
     void timeout_event ();
+    /// @}
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

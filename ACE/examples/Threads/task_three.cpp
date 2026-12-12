@@ -251,6 +251,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *[])
     }
 
   // Bail out here so that we don't call the destructors for the tasks..
+  // reactor2 also remains alive for its dispatcher thread until process exit.
   ACE_OS::exit (0);
   /* NOTREACHED */
 

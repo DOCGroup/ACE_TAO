@@ -20,6 +20,7 @@
 #include "UDP_i.h"
 #include "UDPC.h"
 
+/// UDP client task that wraps the client functionality in one class.
 class UDP_PerformanceClient
   : public ACE_Task_Base
 {

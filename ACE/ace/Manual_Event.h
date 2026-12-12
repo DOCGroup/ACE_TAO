@@ -23,12 +23,12 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**
- * @class ACE_Manual_Event
+ * @class ACE_Manual_Event_T
  *
  * @brief Manual Events.
  *
  * Specialization of Event mechanism which wakes up all waiting
- * thread on <signal>.  All platforms support process-scope locking
+ * thread on @c signal.  All platforms support process-scope locking
  * support.  However, only Win32 platforms support global naming and
  * system-scope locking support.
  */
@@ -50,7 +50,6 @@ public:
                       void *arg = nullptr);
 #endif /* ACE_HAS_WCHAR */
 
-  /// Default dtor.
   ~ACE_Manual_Event_T () override = default;
 
   /// Dump the state of an object.
@@ -81,7 +80,6 @@ public:
   {}
 #endif /* ACE_HAS_WCHAR */
 
-  /// Default dtor.
   ~ACE_Manual_Event () override = default;
 };
 

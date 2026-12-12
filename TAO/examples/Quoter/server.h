@@ -31,7 +31,7 @@
 /**
  * @class Quoter_Server
  *
- * Defines a Quoter Server class that implements the functionality
+ * @brief Defines a Quoter Server class that implements the functionality
  * of a server process as an object.
  * =DESCRIPTION
  * The interface is quite simple. A server program has to call

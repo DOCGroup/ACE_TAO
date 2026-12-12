@@ -28,7 +28,7 @@ TAO_Priority_Mapping_Manager_var::TAO_Priority_Mapping_Manager_var (const ::TAO_
 {}
 
 ACE_INLINE
-TAO_Priority_Mapping_Manager_var::~TAO_Priority_Mapping_Manager_var () // destructor
+TAO_Priority_Mapping_Manager_var::~TAO_Priority_Mapping_Manager_var ()
 {
   CORBA::release (this->ptr_);
 }
@@ -134,10 +134,7 @@ TAO_Priority_Mapping_Manager_var::upcast (void *src)
   return *tmp;
 }
 
-
-// *************************************************************
 // Inline operations for class TAO_Priority_Mapping_Manager_out
-// *************************************************************
 
 ACE_INLINE
 TAO_Priority_Mapping_Manager_out::TAO_Priority_Mapping_Manager_out (TAO_Priority_Mapping_Manager_ptr &p)

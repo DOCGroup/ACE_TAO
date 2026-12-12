@@ -1080,7 +1080,6 @@ get_options (int argc, ACE_TCHAR *argv[])
     case '?':
       ACE_DEBUG ((LM_ERROR, "usage: %n %s\n", usage));
       ACE_OS::exit (1);
-      /* NOTREACHED */
       break;
     default:
       ACE_DEBUG ((LM_ERROR, "%n: unknown arg, %c\n", opt));

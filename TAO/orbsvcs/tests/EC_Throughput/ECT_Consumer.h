@@ -47,18 +47,17 @@ public:
                 int type_start,
                 int type_count,
                 RtecEventChannelAdmin::EventChannel_ptr ec);
-  // This method connects the consumer to the EC.
-
+  /// Disconnect this consumer from the event channel and deactivate it.
   void disconnect ();
-  // Disconnect from the EC.
 
+  /// Print this consumer's throughput statistics.
   void dump_results (const ACE_TCHAR* name,
                      ACE_Basic_Stats::scale_factor_type global_scale_factor);
-  // Print out the results
 
+  /// Add this consumer's measurements to aggregate statistics.
   void accumulate (ACE_Throughput_Stats& stats) const;
-  // Add our throughput and latency statistics to <stats>
 
+  /// Process a batch of received events.
   void push (const RtecEventComm::EventSet& events) override;
   void disconnect_push_consumer () override;
   // The skeleton methods.

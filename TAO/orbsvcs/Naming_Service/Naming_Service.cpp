@@ -7,7 +7,6 @@
 #include "ace/Argv_Type_Converter.h"
 #include "ace/Task.h"
 
-// Default Constructor.
 TAO_Naming_Service::TAO_Naming_Service () = default;
 
 // Constructor taking command-line arguments.
@@ -191,5 +190,4 @@ TAO_Naming_Service::fini ()
   return 0;
 }
 
-// Destructor.
 TAO_Naming_Service::~TAO_Naming_Service () = default;

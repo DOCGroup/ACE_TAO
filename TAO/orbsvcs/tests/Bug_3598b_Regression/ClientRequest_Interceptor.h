@@ -19,10 +19,6 @@
 #pragma warning(disable:4250)
 #endif /* _MSC_VER */
 
-/**
-* @class ClientRequest_Interceptor
-*
-*/
 class ClientRequest_Interceptor
 : public virtual PortableInterceptor::ClientRequestInterceptor,
   public virtual ::CORBA::LocalObject

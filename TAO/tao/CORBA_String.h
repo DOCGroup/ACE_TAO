@@ -66,18 +66,15 @@ namespace TAO
     {
     }
 
-    /// Copy constructor.
     inline String_var (String_var<charT> const &s) : ptr_(s_traits::duplicate(s.ptr_))
     {
     }
 
-    /// Destructor.
     inline ~String_var ()
     {
       s_traits::release (this->ptr_);
     }
 
-    /// Assignment operator.
     inline String_var &operator= (character_type *p)
     {
       String_var <charT> tmp (p);
@@ -85,7 +82,7 @@ namespace TAO
       return *this;
     }
 
-    /// Assignment to a const char*.  Makes a copy.
+    /// Assignment to a char const *.  Makes a copy.
     inline String_var &operator= (const character_type *p)
     {
       String_var <charT> tmp (p);
@@ -93,7 +90,6 @@ namespace TAO
       return *this;
     }
 
-    /// Assignment operator.
     inline String_var &operator= (String_var<character_type> const &s)
     {
       String_var <charT> tmp (s);
@@ -239,10 +235,10 @@ namespace TAO
   };
 
   /**
-   * @struct TAO-specific @c {W}String_var Equality Functor
+   * @struct String_Var_Equal_To
    *
-   * This functor exist to simplify usage of @c {W}String_var in
-   * containers.
+   * TAO-specific equality functor for using @c String_var and
+   * @c WString_var in containers.
    */
   struct String_Var_Equal_To
   {

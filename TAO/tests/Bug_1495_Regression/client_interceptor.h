@@ -16,6 +16,7 @@
 #pragma warning(disable:4250)
 #endif /* _MSC_VER */
 
+/// Client-side echo interceptor used for visual interceptor checks.
 class Echo_Client_Request_Interceptor
   : public virtual PortableInterceptor::ClientRequestInterceptor,
     public virtual ::CORBA::LocalObject
@@ -33,8 +34,8 @@ public:
   Echo_Client_Request_Interceptor (Echo_Client_Request_Interceptor &&) = delete;
   Echo_Client_Request_Interceptor &operator= (Echo_Client_Request_Interceptor &&) = delete;
 
+  /// Returns the canonical interceptor name.
   char *name () override;
-  // Canonical name of the interceptor.
 
   void destroy () override;
 
@@ -51,9 +52,8 @@ public:
 private:
   char const *myname_;
 
+  /// ID of the ORB where this interceptor was created, usually from ORBInitInfo.
   CORBA::String_var orb_id_;
-  // The ID of the ORB where this interceptor was created, usually
-  // obtained from the ORBInitInfo
 };
 
 #if defined(_MSC_VER)

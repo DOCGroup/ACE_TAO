@@ -47,15 +47,15 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     CORBA::Object_var obj = orb->resolve_initial_references( "RootPOA");
     PortableServer::POA_var poa = PortableServer::POA::_narrow( obj.in());
 
-    // Activate POA Manager
+      // Activate POA Manager
     PortableServer::POAManager_var mgr = poa->the_POAManager();
     mgr->activate();
 
-    // Create an object
+      // Create an object
     Messenger_i messenger_servant;
 
-    // Register the servant with the RootPOA, obtain its object
-    // reference, stringify it, and write it to a file.
+      // Register the servant with the RootPOA, obtain its object
+      // reference, stringify it, and write it to a file.
     PortableServer::ObjectId_var oid =
       poa->activate_object( &messenger_servant);
     CORBA::Object_var messenger_obj = poa->id_to_reference( oid.in());

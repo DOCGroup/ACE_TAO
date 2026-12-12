@@ -48,27 +48,27 @@ public:
   // = Load_Balancer::Object_Group_Factory idl methods.
 
   /**
-   * Creates an <Object_Group> that resolves requests for arbitrary
-   * members in round robin order.  If an <Object_Group>, of any
-   * type, with Group_ID <id> has already been created by this
-   * factory, and hasn't been destroyed, a <duplicate_group>
+   * Creates an @c Object_Group that resolves requests for arbitrary
+   * members in round robin order.  If an @c Object_Group, of any
+   * type, with Group_ID @c id has already been created by this
+   * factory, and hasn't been destroyed, a @c duplicate_group
    * exception is thrown.
    */
   Load_Balancer::Object_Group_ptr make_round_robin (const char * id);
 
   /**
-   * Creates an <Object_Group> that resolves requests for arbitrary
-   * members in random order.  If an <Object_Group>, of any
-   * type, with Group_ID <id> has already been created by this
-   * factory, and hasn't been destroyed, a <duplicate_group>
+   * Creates an @c Object_Group that resolves requests for arbitrary
+   * members in random order.  If an @c Object_Group, of any
+   * type, with Group_ID @c id has already been created by this
+   * factory, and hasn't been destroyed, a @c duplicate_group
    * exception is thrown.
    */
   Load_Balancer::Object_Group_ptr make_random (const char * id);
 
   /**
-   * Locates and returns an <Object_Group> by its <Group_ID>.   If
-   * no <Object_Group> has <Group_ID> of <id>, throw a
-   * <no_such_group> exception.
+   * Locates and returns an @c Object_Group by its @c Group_ID.   If
+   * no @c Object_Group has @c Group_ID of @c id, throw a
+   * @c no_such_group exception.
    */
   Load_Balancer::Object_Group_ptr resolve (const char * id);
 
@@ -81,17 +81,17 @@ public:
   Load_Balancer::Group_List * round_robin_groups ();
 
   /**
-   * Lists all the random <Object_Group>s which were created
+   * Lists all random @c Object_Group instances created
    * by this factory, and haven't been destroyed yet, i.e., return
-   * a sequence of <Group_ID>s of all existing random
-   * <Object_Group>s created by this factory.
+   * a sequence of @c Group_ID values of all existing random
+   * @c Object_Group instances created by this factory.
    */
   Load_Balancer::Group_List * random_groups ();
 
   // = Implementation detail methods.
 
   /**
-   * This method is invoked by an <Object_Group> with group id <id> when it
+   * This method is invoked by an @c Object_Group with group id @c id when it
    * is being destroyed.  The method removes entry corresponding to
    * group <id> from <random_groups_> if <random> is 1 or from
    * <rr_groups_> if <random> is 0.  This recycles <id>, allowing it
@@ -128,24 +128,13 @@ private:
   /// Map containing all random <Object_Group>s created by this factory.
   HASH_MAP random_groups_;
 
-  /// Map containing all round robin <Object_Group>s created by this factory.
+  /// Map containing all round robin @c Object_Group instances created by this factory.
   HASH_MAP rr_groups_;
 };
 
 class Object_Group_i : public virtual POA_Load_Balancer::Object_Group
 
 {
-  // = TITLE
-  //    This abstract class partially implements
-  //    Load_Balancer::Object_Group idl interface.
-  //
-  // = DESCRIPTION
-  //   <Resolve> is the only abstract method - subclasses should
-  //   define it in order to implement an appropriate load balancing
-  //   policy.  Other methods can be overridden as needed.  This class
-  //   factors out code common to <Object_Group> implementations with
-  //   different load balancing policies.
-  //
 public:
   /// Constructor.
   Object_Group_i (const char * id,
@@ -160,43 +149,43 @@ public:
   char * id ();
 
   /**
-   * Adds a new <member> to the <Object_Group>.  Note that each
-   * <Member_ID> in an <Object_Group> must be unique.  If the
-   * group already contains a member with the same <Member_ID>, a
-   * <duplicate_member> exceptions is thrown.
+   * Adds a new @c member to the @c Object_Group.  Note that each
+   * @c Member_ID in an @c Object_Group must be unique.  If the
+   * group already contains a member with the same @c Member_ID, a
+   * @c duplicate_member exceptions is thrown.
    */
   void bind (const Load_Balancer::Member & member);
 
   /**
-   * Removes a member with the specified <Member_ID> from the
-   * <Object_Group>.  If none of the group's members have a
-   * Member_ID of <id>, <no_such_member> exception is thrown.
+   * Removes a member with the specified @c Member_ID from the
+   * @c Object_Group.  If none of the group's members have a
+   * Member_ID of @c id, @c no_such_member exception is thrown.
    */
   void unbind (const char * id);
 
   /**
-   * Returns a member object from this <Object_Group> in accordance with
+   * Returns a member object from this @c Object_Group in accordance with
    * load balancing policy it implements, i.e., ``random'' or
-   * ``round robin.''  If the group contains no members, <no_such_member>
+   * ``round robin.''  If the group contains no members, @c no_such_member
    * exception is thrown.
    */
   CORBA::Object_ptr resolve () = 0;
 
   /**
-   * Returns an object with the specified <Member_ID>.  If this
-   * <Object_Group> contains no members with the specified
-   * <Member_ID>, <no_such_member> exception is thrown.
+   * Returns an object with the specified @c Member_ID.  If this
+   * @c Object_Group contains no members with the specified
+   * @c Member_ID, @c no_such_member exception is thrown.
    */
   CORBA::Object_ptr resolve_with_id (const char * id);
 
-  /// Return a sequence of <Member_ID>s of all of its members.
+  /// Return a sequence of @c Member_ID values for all members.
   Load_Balancer::Member_ID_List * members ();
 
   /**
-   * Cleanup the resources associated with this <Object_Group>.
-   * Subsequent calls to this <Object_Group> should fail, and its
-   * <id> should become available.  <Object_Group_Factory>
-   * should no longer list this <Object_Group>.
+   * Cleanup the resources associated with this @c Object_Group.
+   * Subsequent calls to this @c Object_Group should fail, and its
+   * @c id should become available.  @c Object_Group_Factory
+   * should no longer list this @c Object_Group.
    */
   void destroy ();
 
@@ -224,21 +213,20 @@ protected:
   ACE_CString id_;
 
   /**
-   * Pointer to the <Object_Group_Factory> servant, which created this
-   * <Object_Group> servant.  We need this pointer to be able to
-   * notify the factory when this <Object_Group> is destroyed.  Upon
+   * Pointer to the @c Object_Group_Factory servant, which created this
+   * @c Object_Group servant.  We need this pointer to be able to
+   * notify the factory when this @c Object_Group is destroyed.  Upon
    * notification, the factory can update its records and release
    * resources as necessary.
    */
   Object_Group_Factory_i *my_factory_;
 };
 
-
 /**
  * @class Random_Object_Group
  *
- * @brief This class implements <Object_Group> idl interface with the
- * random policy for <resolve>.
+ * @brief This class implements @c Object_Group idl interface with the
+ * random policy for @c resolve.
  */
 class Random_Object_Group : public Object_Group_i
 {
@@ -250,15 +238,15 @@ public:
   /// Destructor.
   ~Random_Object_Group ();
 
-  /// Returns a member object from this <Object_Group> in accordance with
+  /// Returns a member object from this @c Object_Group in accordance with
   /// the "random" load balancing policy.
   CORBA::Object_ptr resolve ();
 
   /**
-   * Cleanup the resources associated with this <Object_Group>.
-   * Subsequent calls to this <Object_Group> should fail, and its
-   * <id> should become available.  <Object_Group_Factory>
-   * should no longer list this <Object_Group>.
+   * Cleanup the resources associated with this @c Object_Group.
+   * Subsequent calls to this @c Object_Group should fail, and its
+   * @c id should become available.  @c Object_Group_Factory
+   * should no longer list this @c Object_Group.
    */
   void destroy ();
 };
@@ -266,8 +254,8 @@ public:
 /**
  * @class RR_Object_Group:
  *
- * @brief This class implements <Object_Group> idl interface with the
- * round robin policy for <resolve>.
+ * @brief This class implements @c Object_Group idl interface with the
+ * round robin policy for @c resolve.
  */
 class RR_Object_Group: public Object_Group_i
 {
@@ -291,10 +279,10 @@ public:
   CORBA::Object_ptr resolve ();
 
   /**
-   * Cleanup the resources associated with this <Object_Group>.
-   * Subsequent calls to this <Object_Group> should fail, and its
-   * <id> should become available.  <Object_Group_Factory>
-   * should no longer list this <Object_Group>.
+   * Cleanup the resources associated with this @c Object_Group.
+   * Subsequent calls to this @c Object_Group should fail, and its
+   * @c id should become available.  @c Object_Group_Factory
+   * should no longer list this @c Object_Group.
    */
   void destroy ();
 

@@ -11,6 +11,11 @@
 #pragma warning(disable:4250)
 #endif /* _MSC_VER */
 
+/**
+ * @brief Adapts a Cos PushSupplier for use by the Rtec ProxyPushConsumer.
+ *
+ * The wrapper presents the Cos PushSupplier as an Rtec PushSupplier.
+ */
 class TAO_CosEC_PushSupplierWrapper :
   public virtual POA_RtecEventComm::PushSupplier
 {
@@ -38,6 +43,7 @@ private:
   // can use remote CosPushSuppliers), but suffers some performance
   // penalty: do you need the extra flexibility? Can you use it? [I
   // suspect the answers are "not" for both]
+  /// The Cos PushSupplier being proxied.
   CosEventComm::PushSupplier_var supplier_;
   // The Cos PushSupplier that we're proxying for.
 };

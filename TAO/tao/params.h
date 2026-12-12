@@ -53,7 +53,6 @@ class TAO_Export TAO_ORB_Parameters
 public:
   using endpoints_map_type = ACE_Array_Map<ACE_CString, ACE_CString>;
 
-  /// Constructor.
   TAO_ORB_Parameters ();
 
   /// Specifies the endpoints on which this server is willing to
@@ -119,10 +118,10 @@ public:
    * Maximum size of a GIOP message before outgoing fragmentation
    * kicks in.
    */
-  //@{
+  /// @{
   ACE_CDR::ULong max_message_size () const;
   void max_message_size (ACE_CDR::ULong size);
-  //@}
+  /// @}
 
   /// The ORB will use the dotted decimal notation for addresses. By
   /// default we use the full ascii names.
@@ -280,12 +279,16 @@ public:
 
 private:
   /// Each "endpoint" is of the form:
+  /// @code{.text}
   ///
-  ///   protocol://V.v@addr1,...,W.w@addrN/
+  /// protocol://V.v@addr1,...,W.w@addrN/
+  /// @endcode
   ///
   /// or:
   ///
-  ///   protocol://addr1,addr2,...,addrN/
+  /// @code{.text}
+  /// protocol://addr1,addr2,...,addrN/
+  /// @endcode
   ///
   /// where "V.v" and "W.w" are optional versions.
   ///

@@ -47,7 +47,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     PortableServer::POAManager_var mgr = poa->the_POAManager();
     mgr->activate();
 
-    // Create an object
+      // Create an object
     Messenger_i messenger_servant (orb.in ());
 
     // Register the servant with the RootPOA, obtain its object

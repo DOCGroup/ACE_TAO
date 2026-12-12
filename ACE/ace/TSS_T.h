@@ -122,7 +122,7 @@ public:
    * thread's copy of the data has not yet been set. See specific method
    * descriptions for complete details.
    */
-  //@{
+  /// @{
   /**
    * Get the thread-specific object for this object.
    *
@@ -160,12 +160,10 @@ public:
    */
   operator TYPE *() const;
 
-  //@}
+  /// @}
 
   /// Hook for construction parameters.
   virtual TYPE *make_TSS_TYPE () const;
-
-  // = Utility methods.
 
   /// Dump the state of an object.
   void dump () const;
@@ -221,12 +219,12 @@ protected:
  *
  * Wraps a value of a built-in type, providing conversions to
  * and from the type.  Example use with ACE_TSS:
- * ACE_TSS<ACE_TSS_Type_Adapter<int> > i;
+ * ACE_TSS<ACE_TSS_Type_Adapter<int>> i;
  * *i = 37;
  * ACE_OS::fprintf (stderr, "%d\n", *i);
  * Unfortunately, though, some compilers have trouble with the
  * implicit type conversions.  This seems to work better:
- * ACE_TSS<ACE_TSS_Type_Adapter<int> > i;
+ * ACE_TSS<ACE_TSS_Type_Adapter<int>> i;
  * i->operator int & () = 37;
  * ACE_OS::fprintf (stderr, "%d\n", i->operator int ());
  */

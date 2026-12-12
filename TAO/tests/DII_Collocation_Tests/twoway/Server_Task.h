@@ -17,7 +17,6 @@
 class Server_Task : public ACE_Task_Base
 {
 public:
-  /// Constructor
   Server_Task (const ACE_TCHAR *output,
                const ACE_TCHAR *simple_test_output,
                CORBA::ORB_ptr sorb,

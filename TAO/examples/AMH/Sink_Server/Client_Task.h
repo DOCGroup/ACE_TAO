@@ -1,16 +1,14 @@
 // -*- C++ -*-
 
-// =========================================================================
 /**
  *  @file  Client_Task.h
  *
- *  @desc  Provides common functionality needed to run a client
+ *  @brief  Provides common functionality needed to run a client
  *  thread. Also incorporates functionality to collect and print
  *  statistics about the test.
  *
  *  @author Mayur Deshpande <mayur@ics.uci.edu>
  */
-// =========================================================================
 
 #ifndef MT_CLIENT_TASK_H
 #define MT_CLIENT_TASK_H

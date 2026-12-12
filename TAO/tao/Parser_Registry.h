@@ -40,7 +40,6 @@ class TAO_IOR_Parser;
 class TAO_Export TAO_Parser_Registry
 {
 public:
-  /// Default constructor.
   TAO_Parser_Registry ();
 
   /// Dstructor.
@@ -60,7 +59,7 @@ public:
   Parser_Iterator end () const;
 
 private:
-  // The parser registry should not be copied.
+  /// The parser registry should not be copied.
   TAO_Parser_Registry (TAO_Parser_Registry const &) = delete;
   TAO_Parser_Registry &operator= (TAO_Parser_Registry const &) = delete;
   TAO_Parser_Registry (TAO_Parser_Registry &&) = delete;

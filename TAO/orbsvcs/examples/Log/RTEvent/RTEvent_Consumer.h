@@ -53,11 +53,11 @@ private:
   // run() method...
 
   CosNaming::NamingContext_var naming_context_;
-  // Handle to the name service.
 
+  /// The Event Log Factory that generates the events to be consumed.
   RTEventLogAdmin::EventLogFactory_var event_log_factory_;
-  // The Event Log Factory that generates the events to be consumed.
 
+  /// The proxy to which this consumer is connected.
   RtecEventChannelAdmin::ProxyPushSupplier_var supplier_;
   // The proxy that we are connected to.
 };

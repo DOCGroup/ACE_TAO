@@ -120,8 +120,8 @@ public:
 
   virtual CORBA::Boolean is_alive ();
 
-  /////////////////////////
-  // Implementation methods
+  /// @name Implementation methods
+  /// @{
 private:
   /**
    * Actual replica creation happens in this method.
@@ -210,9 +210,9 @@ private:
   PortableGroup::FactoryRegistry_var factory_registry_;
 
   /**
-   * true if registered with FactoryRegistry
+   * True if registered with FactoryRegistry.
    */
-  int registered_; // bool
+  int registered_;
 
   /**
    * A file to which the test replica's IOR will be written
@@ -228,8 +228,7 @@ private:
 
   CosNaming::Name this_name_;
 
-  /////////////////
-  // The roles used to register types
+  /// The roles used to register types.
   StringVec roles_;
 
   /**
@@ -269,6 +268,7 @@ private:
   * A file that use by FT_TestReplica_i object
   */
   const ACE_TCHAR* name_persistent_file_;
+  /// @}
 };
 
 #endif /* FT_REPLICAFACTORY_H_  */

@@ -52,7 +52,6 @@ namespace TAO
         private RefCountPolicy
     {
     public:
-      /// Constructor.
       Value (CORBA::TCKind kind,
              char const * id,
              char const * name,
@@ -72,12 +71,12 @@ namespace TAO
        *
        * @see @c CORBA::TypeCode
        */
-      //@{
+      /// @{
       bool tao_marshal (TAO_OutputCDR & cdr,
                         CORBA::ULong offset) const override;
       void tao_duplicate () override;
       void tao_release () override;
-      //@}
+      /// @}
 
       /// Accessor for concrete_base_
       const TypeCodeType& concrete_base() const;
@@ -94,7 +93,7 @@ namespace TAO
        *
        * @see @c CORBA::TypeCode
        */
-      //@{
+      /// @{
       CORBA::Boolean equal_i (CORBA::TypeCode_ptr tc) const override;
       CORBA::Boolean equivalent_i (CORBA::TypeCode_ptr tc) const override;
       CORBA::TypeCode_ptr get_compact_typecode_i () const override;
@@ -106,11 +105,11 @@ namespace TAO
       CORBA::Visibility member_visibility_i (CORBA::ULong index) const override;
       CORBA::ValueModifier type_modifier_i () const override;
       CORBA::TypeCode_ptr concrete_base_type_i () const override;
-      //@}
+      /// @}
 
     protected:
       /**
-       * @c Valuetype Attributes
+       * @name Valuetype Attributes
        *
        * Attributes representing the structure of an OMG IDL
        * @c valuetype or @c event.
@@ -119,7 +118,8 @@ namespace TAO
        *       they are marshaled into a CDR stream in order to
        *       increase cache hits by improving spatial locality.
        */
-      //@{
+      /// @{
+
       /// Base attributes containing repository ID and name of
       /// @c valuetype.
       Base_Attributes<StringType> base_attributes_;
@@ -139,7 +139,7 @@ namespace TAO
       /// OMG IDL defined @c value.
       FieldArrayType fields_;
 
-      //@}
+      /// @}
 
     };
   }  // End namespace TypeCode

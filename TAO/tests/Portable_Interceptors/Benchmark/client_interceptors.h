@@ -17,6 +17,7 @@
 #pragma warning(disable:4250)
 #endif /* _MSC_VER */
 
+/// Client-side Vault interceptor.  For checking interceptor visually only.
 class Vault_Client_Request_Interceptor
   : public virtual PortableInterceptor::ClientRequestInterceptor,
     public virtual ::CORBA::LocalObject

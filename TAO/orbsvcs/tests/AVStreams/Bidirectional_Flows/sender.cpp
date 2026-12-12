@@ -106,7 +106,7 @@ Sender::shutdown ()
 {
   try
   {
-    // File reading is complete, destroy the stream.
+      // File reading is complete, destroy the stream.
     AVStreams::flowSpec stop_spec;
     this->streamctrl_->destroy (stop_spec);
 
@@ -151,7 +151,7 @@ Sender::parse_args (int argc,
   return 0;
 }
 
-// Method to get the object reference of the receiver
+/// Resolve the receiver object reference from the Naming Service.
 int
 Sender::bind_to_receiver ()
 {
@@ -281,7 +281,7 @@ Sender::init (int argc,
   return 0;
 }
 
-// Method to send data at the specified rate
+/// Send input data at the configured frame rate.
 int
 Sender::pace_data ()
 {
@@ -383,20 +383,14 @@ Sender::pace_data ()
 
           // Reset the message block.
           this->mb_.reset ();
-        } // end while
+        }
 
-         // File reading is complete, destroy the stream.
+        // File reading is complete, destroy the stream.
         AVStreams::flowSpec stop_spec;
         this->streamctrl_->destroy (stop_spec);
-
-        // Shut the orb down.
-        //TAO_AV_CORE::instance ()->orb ()->shutdown (1,
-        //);
     }
   catch (const CORBA::Exception&)
     {
-      //ACE_PRINT_EXCEPTION (ex,
-       //                    "Sender::pace_data Failed\n");
       return -1;
     }
   return 0;
@@ -422,10 +416,6 @@ ACE_TMAIN (int argc,
         = root_poa->the_POAManager ();
 
       mgr->activate ();
-
-      // Initialize the AV Stream components.
-/*      TAO_AV_CORE::instance ()->init (orb.in (),
-                                      root_poa.in ()); */
 
       // Initialize the AVStreams components.
       TAO_AV_CORE::instance ()->init (orb.in (), root_poa.in ());

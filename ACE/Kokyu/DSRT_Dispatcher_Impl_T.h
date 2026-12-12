@@ -142,9 +142,9 @@ namespace Kokyu
     virtual ~DSRT_Dispatcher_Impl ();
 
   private:
-    //following an idiom to avoid public virtual functions.
-    //instead make them private and use the template method
-    //pattern - "Virtually Yours" article in CUJ Experts Forum
+    /// Following an idiom to avoid public virtual functions.
+    /// Instead make them private and use the template method
+    /// pattern - "Virtually Yours" article in CUJ Experts Forum.
 
     virtual int init_i (const DSRT_ConfigInfo&)=0;
     virtual int schedule_i (Guid_t guid,

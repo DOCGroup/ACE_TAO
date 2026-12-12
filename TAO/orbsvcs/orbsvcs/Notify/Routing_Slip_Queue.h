@@ -65,9 +65,7 @@ namespace TAO_Notify
      */
     void complete ();
 
-    /**
-     * /brief Adjust the "allowed" value on-the-fly (not recommended, but it works.)
-     */
+    /// Adjust the "allowed" value on-the-fly (not recommended, but it works).
     void set_allowed (size_t allowed);
 
   private:

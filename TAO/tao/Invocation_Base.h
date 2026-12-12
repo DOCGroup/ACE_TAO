@@ -60,7 +60,7 @@ namespace TAO
     virtual ~Invocation_Base ();
 
     /// Accessor and mutator methods
-    //@{
+    /// @{
     TAO_Stub *stub () const;
 
     /// Accessor and mutator methods for forwarded object
@@ -105,7 +105,7 @@ namespace TAO
 
     /// The operaton details of the invocation
     TAO_Operation_Details &operation_details ();
-    //@}
+    /// @}
 
   protected:
     /**
@@ -114,11 +114,13 @@ namespace TAO
      *
      * @param target the target on which this invocation is flowing
      * ie. the effective target
+     * @param stub The stub associated with the invocation.
      *
      * @param op operation details of the invocation on @a target
      *
      * @param response_expected flag to indicate whether the
      * operation encapsulated by @a op returns a response or not.
+     * @param request_is_remote Whether the invocation is remote.
      */
     Invocation_Base (CORBA::Object_ptr otarget,
                      CORBA::Object_ptr target,
@@ -147,7 +149,7 @@ namespace TAO
     Invocation_Base &operator= (Invocation_Base &&) = delete;
 
   private:
-    //@{
+    /// @{
     /**
      * The following object reference pointers are *not*
      * duplicated. They are cached for portable interceptors, and they
@@ -159,14 +161,14 @@ namespace TAO
 
     /// The effective target on which the invocation is on.
     CORBA::Object_ptr target_;
-    //@}
+    /// @}
 
     TAO_Stub *stub_;
 
     /// Operations invoked by the
     /// PortableInterceptor::ClientRequestInfo object to get details
     /// about the operation and related stuff.
-    //@{
+    /// @{
 #if TAO_HAS_INTERCEPTORS == 1
   public:
     /// Return a reference to the number of interceptors pushed on to
@@ -232,7 +234,7 @@ namespace TAO
     /// (thru-poa) invocation.
     bool const is_remote_request_;
 #endif /*TAO_HAS_INTERCEPTORS*/
-    //@}
+    /// @}
   };
 }
 

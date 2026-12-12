@@ -39,6 +39,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 *
 * @param upcall_functor A pointer to a functor to use instead of the default
 * @param freelist       A pointer to a freelist to use instead of the default
+* @param time_policy    The time policy used by this timer queue
 */
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY>
 ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Wheel_T
@@ -70,6 +71,7 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Wheel_T
 * @param prealloc       The number of entries to prealloc in the free_list
 * @param upcall_functor A pointer to a functor to use instead of the default
 * @param freelist       A pointer to a freelist to use instead of the default
+* @param time_policy    The time policy used by this timer queue
 */
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY>
 ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Wheel_T
@@ -700,9 +702,8 @@ ACE_Timer_Wheel_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-
 /**
-* Removes the earliest node and then find the new <earliest_spoke_>
+* Removes the earliest node and then find the new @c earliest_spoke_
 *
 * @return The earliest timer node.
 */
@@ -925,7 +926,7 @@ ACE_Timer_Wheel_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::isdone () cons
 }
 
 /**
-* @return The node at the current spokeition in the sequence or 0 if the wheel
+* @return The node at the current spokeition in the sequence or nullptr if the wheel
 *         is empty
 */
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> ACE_Timer_Node_T<TYPE> *

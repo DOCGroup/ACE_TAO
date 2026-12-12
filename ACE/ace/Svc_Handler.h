@@ -69,7 +69,7 @@ template <typename PEER_STREAM, typename SYNCH_TRAITS>
 class ACE_Svc_Handler : public ACE_Task<SYNCH_TRAITS>
 {
 public:
-  // Useful STL-style traits.
+  /// Useful STL-style traits.
   using addr_type = typename PEER_STREAM::PEER_ADDR;
   using stream_type = PEER_STREAM;
 
@@ -142,8 +142,8 @@ public:
 
   /**
    * Perform termination activities on the SVC_HANDLER.  The default
-   * behavior is to close down the <peer_> (to avoid descriptor leaks)
-   * and to <destroy> this object (to avoid memory leaks)!  If you
+   * behavior is to close down the @c peer_ (to avoid descriptor leaks)
+   * and to @c destroy this object (to avoid memory leaks)!  If you
    * don't want this behavior make sure you override this method...
    */
   virtual int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
@@ -161,17 +161,17 @@ public:
   virtual void set_handle (ACE_HANDLE);
 
   /// Returns the underlying PEER_STREAM.  Used by
-  /// <ACE_Acceptor::accept> and <ACE_Connector::connect> factories.
+  /// @c ACE_Acceptor::accept and @c ACE_Connector::connect factories.
   PEER_STREAM &peer () const;
 
   /// Overloaded new operator.  This method unobtrusively records if a
-  /// <Svc_Handler> is allocated dynamically, which allows it to clean
+  /// @c Svc_Handler is allocated dynamically, which allows it to clean
   /// itself up correctly whether or not it's allocated statically or
   /// dynamically.
   void *operator new (size_t n);
 
   /// Overloaded new operator, nothrow_t variant. Unobtrusively records if a
-  /// <Svc_Handler> is allocated dynamically, which allows it to clean
+  /// @c Svc_Handler is allocated dynamically, which allows it to clean
   /// itself up correctly whether or not it's allocated statically or
   /// dynamically.
   void *operator new (size_t n, const std::nothrow_t&) noexcept;
@@ -181,9 +181,9 @@ public:
   void * operator new (size_t n, void *p);
 
   /**
-   * Call this to free up dynamically allocated <Svc_Handlers>
+   * Call this to free up dynamically allocated @c Svc_Handlers
    * (otherwise you will get memory leaks).  In general, you should
-   * call this method rather than <delete> since this method knows
+   * call this method rather than @c delete since this method knows
    * whether or not the object was allocated dynamically, and can act
    * accordingly (i.e., deleting it if it was allocated dynamically).
    */
@@ -191,9 +191,9 @@ public:
 
   /**
    * This really should be private so that users are forced to call
-   * <destroy>.  Unfortunately, the C++ standard doesn't allow there
+   * @c destroy.  Unfortunately, the C++ standard doesn't allow there
    * to be a public new and a private delete.  It is a bad idea to
-   * call this method directly, so use <destroy> instead, unless you
+   * call this method directly, so use @c destroy instead, unless you
    * know for sure that you've allocated the object dynamically.
    */
   void operator delete (void *);
@@ -212,12 +212,9 @@ public:
   void dump () const;
 
 public:
-  // = The following methods are not suppose to be public.
-
-  // Because friendship is *not* inherited in C++, these methods have
-  // to be public.
-
-  // = Accessors to set/get the connection recycler.
+  /// These methods remain public because friendship is not inherited in C++.
+  /// @name Connection recycler accessors
+  /// @{
 
   /// Set the recycler and the @a recycling_act that is used during
   /// purging and caching.
@@ -237,6 +234,7 @@ public:
    * failures.
    */
   virtual int recycle (void * = nullptr);
+  /// @}
 
 protected:
   /// Maintain connection with client.
@@ -266,7 +264,7 @@ protected:
  * The buffering feature makes it possible to queue up
  * ACE_Message_Blocks in an ACE_Message_Queue until (1) the
  * queue is "full" or (2) a period of time elapses, at which
- * point the queue is "flushed" via <sendv_n> to the peer.
+ * point the queue is "flushed" via @c sendv_n to the peer.
  */
 template <typename PEER_STREAM, typename SYNCH_TRAITS>
 class ACE_Buffered_Svc_Handler : public ACE_Svc_Handler<PEER_STREAM, SYNCH_TRAITS>
@@ -279,7 +277,7 @@ public:
    * @a relative_timeout are used to determine at what point to flush
    * the @a mq.  By default, there's no buffering at all.  The
    * @a relative_timeout value is interpreted to be in a unit that's
-   * relative to the current time returned by <ACE_OS::gettimeofday>.
+   * relative to the current time returned by @c ACE_OS::gettimeofday.
    */
   ACE_Buffered_Svc_Handler (ACE_Thread_Manager *thr_mgr = nullptr,
                             ACE_Message_Queue<SYNCH_TRAITS> *mq = nullptr,
@@ -287,13 +285,13 @@ public:
                             size_t max_buffer_size = 0,
                             ACE_Time_Value *relative_timeout = nullptr);
 
-  /// Destructor, which calls <flush>.
+  /// Destructor, which calls @c flush.
   virtual ~ACE_Buffered_Svc_Handler ();
 
   /**
    * Insert the ACE_Message_Block chain rooted at @a message_block
    * into the ACE_Message_Queue with the designated @a timeout.  The
-   * <flush> method will be called if this <put> causes the number of
+   * @c flush method will be called if this @c put causes the number of
    * bytes to exceed the maximum buffer size or if the timeout period
    * has elapsed.
    */
@@ -301,7 +299,7 @@ public:
                    ACE_Time_Value *timeout = nullptr);
 
   /// Flush the ACE_Message_Queue, which writes all the queued
-  /// ACE_Message_Blocks to the <PEER_STREAM>.
+  /// ACE_Message_Blocks to the @c PEER_STREAM.
   virtual int flush ();
 
   /// This method is not currently implemented -- this is where the
@@ -314,11 +312,11 @@ public:
 
 protected:
   /// Implement the flush operation on the ACE_Message_Queue, which
-  /// writes all the queued ACE_Message_Blocks to the <PEER_STREAM>.
+  /// writes all the queued ACE_Message_Blocks to the @c PEER_STREAM.
   /// Assumes that the caller holds the lock.
   virtual int flush_i ();
 
-  /// Maximum size the <Message_Queue> can be before we have to flush
+  /// Maximum size the @c Message_Queue can be before we have to flush
   /// the buffer.
   size_t maximum_buffer_size_;
 

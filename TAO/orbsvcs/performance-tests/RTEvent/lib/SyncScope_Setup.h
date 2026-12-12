@@ -28,7 +28,6 @@ public:
   SyncScope_Setup (CORBA::ORB_ptr orb,
                    Messaging::SyncScope value);
 
-  /// Destructor
   /**
    * It is a no-op, but it shuts up g++
    */

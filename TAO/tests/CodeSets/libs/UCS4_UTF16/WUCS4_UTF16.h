@@ -24,13 +24,13 @@
 // ****************************************************************
 
 /**
- * @class ACE_Char_UCS4_UTF16
+ * @class WUCS4_UTF16
  *
  * @brief Codeset translation specialization.
  *
  * This class performs the codeset translation:
- *   - Native:        IBM_1047 (i.e. EBCDIC)
- *   - Stream:        ISO-8859 (i.e. Latin/1)
+ *   - Native:        UCS-4
+ *   - Stream:        UTF-16
  */
 class UCS4_UTF16_Export WUCS4_UTF16 : public ACE_WChar_Codeset_Translator
 {

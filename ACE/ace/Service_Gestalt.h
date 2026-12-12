@@ -142,7 +142,7 @@ public:
    *        specifies service directives without the need for a configuration
    *        file. Can be specified multiple times.
    *
-   * Note: Options '-f' and '-S' complement each other. Directives
+   * @note Options '-f' and '-S' complement each other. Directives
    * from files and from '-S' option are processed together in the
    * following order. First, the default file "./svc.conf" is
    * evaluated if not ignored, then all files are processed in the
@@ -257,7 +257,8 @@ public:
   /// Registers a service descriptor for a static service object
   int insert (ACE_Static_Svc_Descriptor *stsd);
 
-  // = Utility methods.
+  /// @name Utility methods
+  /// @{
 
 #if (ACE_USES_CLASSIC_SVC_CONF == 1)
   /// Dynamically link the shared object file and retrieve a pointer to
@@ -273,7 +274,7 @@ public:
   /// Dynamically link the shared object file and retrieve a pointer to
   /// the designated shared object in this file.
   /// @deprecated
-  /// @note This is error-prone in the presense of dynamic services,
+  /// @note This is error-prone in the presence of dynamic services,
   /// which in turn initialize their own static services. This method
   /// will allow those static services to register *before* the dynamic
   /// service that owns them.  Upon finalization of the static services
@@ -325,6 +326,7 @@ public:
 
   /// Get the current ACE_Service_Repository held by this object.
   ACE_Service_Repository* current_service_repository ();
+  /// @}
 
 protected:
   int parse_args_i (int, ACE_TCHAR *argv[],
@@ -383,7 +385,6 @@ protected:
 
   /// Performs the common initialization tasks for a new or previously
   /// closed instance. Must not be virtual, as it is called from the
-  /// constructor.
   int init_i ();
 
 protected:
@@ -416,7 +417,7 @@ protected:
   size_t svc_repo_size_;
 
   /// Keep track of the number of times the instance has been
-  /// initialized (opened). "If so, we can't allow <yyparse> to be called since
+  /// initialized (opened). "If so, we can't allow @c yyparse to be called since
   /// it's not reentrant" is the original motivation, but that does not seem
   /// to be the case anymore. This variable is incremented by the
   /// <ACE_Service_Gestalt::open> method and decremented by the

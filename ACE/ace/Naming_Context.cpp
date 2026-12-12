@@ -657,7 +657,7 @@ ACE_Name_Options::parse_args (int argc, ACE_TCHAR *argv[])
                          "\t[-r] (use Win32 Registry)\n",
                          ACE_TEXT_ALWAYS_CHAR (argv[0]));
 #endif
-        /* NOTREACHED */
+          /* NOTREACHED */
         break;
       }
 }

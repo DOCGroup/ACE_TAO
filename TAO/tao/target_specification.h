@@ -77,14 +77,14 @@ public:
   /**
    * Returns the object key after a check of the stored specifier. If
    * the stored specifier is not of the right type then this would
-   * return a NULL
+   * return nullptr
    */
   const TAO::ObjectKey* object_key ();
 
   /**
    * Returns the IOP::TaggedProfile after a check of the stored specifier. If
    * the stored specifier is not of the right type then this would
-   * return a NULL
+   * return nullptr
    */
   const IOP::TaggedProfile *profile ();
 
@@ -92,7 +92,7 @@ public:
    * Returns a  pointer to IOP::IOR through the parameters and the
    * index of the selected profile as a return parameter after a check
    * of the stored specifier. If the stored specifier is not of the
-   * right type then this would return a NULL.
+   * right type then this would return nullptr.
    */
   CORBA::ULong iop_ior (IOP::IOR *&ior);
 

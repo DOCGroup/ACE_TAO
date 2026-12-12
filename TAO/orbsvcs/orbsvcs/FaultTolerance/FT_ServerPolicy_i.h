@@ -42,13 +42,11 @@ public:
 
   static CORBA::Policy_ptr create (const CORBA::Any& val);
 
-  // Helper method for the implementation of
-  // CORBA::ORB::create_policy.
-
-  /// Returns a copy of <this>.
+  /// Returns a copy of @c *this.
   TAO_FT_Heart_Beat_Enabled_Policy *clone () const;
 
-  // = The FT::HeartBeatPolicy methods
+  /// @name FT::HeartbeatEnabledPolicy methods
+  /// @{
   CORBA::Boolean heartbeat_enabled_policy_value () override;
 
   CORBA::PolicyType policy_type () override;
@@ -56,6 +54,7 @@ public:
   CORBA::Policy_ptr copy () override;
 
   void destroy () override;
+  /// @}
 
 private:
   /// indicates whether heartbeating is enabled or not.

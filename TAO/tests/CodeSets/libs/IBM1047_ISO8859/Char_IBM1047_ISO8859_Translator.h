@@ -31,7 +31,7 @@ extern IBM1047_ISO8859_Export char from_IBM1047[257];
 // ****************************************************************
 
 /**
- * @class ACE_Char_IBM1047_ISO8859
+ * @class IBM1047_ISO8859
  *
  * @brief Codeset translation specialization.
  *

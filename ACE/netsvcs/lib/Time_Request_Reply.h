@@ -43,7 +43,6 @@ public:
     MAX_TIME_LEN = MAXPATHLEN + 1
   };
 
-  /// Default constructor.
   ACE_Time_Request ();
 
   /**
@@ -56,7 +55,7 @@ public:
                     const time_t time,
                     ACE_Time_Value *timeout = 0);
 
-  // Get the fixed size of message
+  /// Get the fixed size of message
   ssize_t size () const;
 
   /// Get the type of the message.
@@ -68,7 +67,7 @@ public:
   /// Get the time
   time_t time () const;
 
-  // Set the time
+  /// Set the time
   void time (time_t t);
 
   /// Get the blocking semantics.
@@ -93,13 +92,11 @@ public:
   void dump () const;
 
 private:
-  // = The 5 fields in the <Transfer> struct are transmitted to the server.
-  // The remaining 2 fields are not tranferred -- they are used only on
-  // the server-side to simplify lookups.
-
+  /// The 5 fields in Transfer are transmitted to the server. The remaining
+  /// 2 fields are used only on the server side to simplify lookups.
   struct Transfer
   {
-    /// Type of the request (i.e., <TIME_UPDATE>)
+    /// Type of the request (i.e., @c TIME_UPDATE)
     ACE_INT32 msg_type_;
 
     /// Indicates if we should block forever.  If 0, then sec_timeout_
@@ -112,7 +109,7 @@ private:
     /// Max micro seconds to wait for name if not blocking forever.
     ACE_UINT32 usec_timeout_;
 
-    /// The data portion contains <time_>
+    /// The data portion contains @c time_
     ACE_UINT64 time_;
   };
 

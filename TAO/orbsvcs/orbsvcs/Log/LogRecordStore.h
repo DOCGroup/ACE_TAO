@@ -36,7 +36,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Log_Serv_Export TAO_LogRecordStore
 {
 public:
-  /// Destructor.
   virtual ~TAO_LogRecordStore ();
 
   /// Initialization.
@@ -45,9 +44,8 @@ public:
   /// Close the record store.
   virtual int close () = 0;
 
-
-  // = Log Parameters
-
+  /// @name Log parameters
+  /// @{
   /// Gets the administrative state of the log
   virtual DsLogAdmin::AdministrativeState
     get_administrative_state () const = 0;
@@ -118,10 +116,10 @@ public:
   /// Set the weekly scheduling parameters.
   virtual void
     set_week_mask (const DsLogAdmin::WeekMask& masks) = 0;
+  /// @}
 
-
-  // = LogRecordStore status methods
-
+  /// @name LogRecordStore status methods
+  /// @{
   /// Gets the current size of the log data.
   virtual CORBA::ULongLong
     get_current_size () = 0;
@@ -129,10 +127,10 @@ public:
   /// Get the number of records in the log right now.
   virtual CORBA::ULongLong
     get_n_records () = 0;
+  /// @}
 
-
-  // = LogRecordStore gauge
-
+  /// @name LogRecordStore gauge
+  /// @{
   /// Gets the current value of the "gauge" that measures the total
   /// size of the records written to the log.
   virtual CORBA::ULongLong
@@ -141,10 +139,10 @@ public:
   /// Resets the "gauge" to 0
   virtual void
     reset_gauge() = 0;
+  /// @}
 
-
-  // = Record logging, retrieval, update and removal methods.
-
+  /// @name Record logging, retrieval, update and removal methods
+  /// @{
   /// Insert rec into storage.
   /// Returns 0 on success -1 on failure and 1 if the log is full.
   virtual int
@@ -166,7 +164,7 @@ public:
                            const char * c,
                            const DsLogAdmin::NVList & attr_list) = 0;
 
-  /// Get the attributes of the record with id <id>. Raises
+  /// Get the attributes of the record with ID @a id. Raises
   /// DsLogAdmin::InvalidRecordId
   virtual DsLogAdmin::NVList*
     get_record_attribute (DsLogAdmin::RecordId id) = 0;
@@ -176,32 +174,31 @@ public:
   virtual int
     flush () = 0;
 
-
   /// Returns all records in the log that match the given constraint
-  /// <c>.
+  /// @a c.
   virtual DsLogAdmin::RecordList*
     query (const char * grammar,
            const char * c,
            DsLogAdmin::Iterator_out i) = 0;
 
-  /// Retrieve <how_many> records from time <from_time> using iterator
-  /// <i>.
+  /// Retrieve @a how_many records from time @a from_time using iterator
+  /// @a i.
   virtual DsLogAdmin::RecordList*
     retrieve (DsLogAdmin::TimeT from_time,
               CORBA::Long how_many,
               DsLogAdmin::Iterator_out i) = 0;
 
-  /// Returns the number of records matching constraint <c>.
+  /// Returns the number of records matching constraint @a c.
   virtual CORBA::ULong
     match (const char * grammar,
            const char * c) = 0;
 
-  /// Delete records matching constraint <c>.
+  /// Delete records matching constraint @a c.
   virtual CORBA::ULong
     delete_records (const char * grammar,
                     const char * c) = 0;
 
-  /// Delete records matching ids in <ids>
+  /// Delete records matching IDs in @a ids.
   virtual CORBA::ULong
     delete_records_by_id (const DsLogAdmin::RecordIdList & ids) = 0;
 
@@ -211,9 +208,9 @@ public:
 
   /// Read-Write Lock
   virtual ACE_SYNCH_RW_MUTEX& lock() = 0;
+  /// @}
 
 protected:
-  /// Constructor.
   TAO_LogRecordStore ();
 
 

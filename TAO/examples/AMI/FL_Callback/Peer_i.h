@@ -52,13 +52,16 @@ public:
   /// received.
   void reply (CORBA::Long result);
 
-   // = See test.idl for an explanation of these methods.
+  /// @name Peer operations
+  /// @{
+  /// See test.idl for an explanation of these methods.
   CORBA::Long request (CORBA::Long id);
 
   void start (const PeerSet& the_peers,
               CORBA::Long iterations);
 
   void shutdown ();
+  /// @}
 
 private:
   /// The reply_handler

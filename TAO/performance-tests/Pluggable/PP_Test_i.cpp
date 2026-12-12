@@ -51,8 +51,6 @@ ACE_TIMEPROBE_EVENT_DESCRIPTIONS (PP_Test_i_Timeprobe_Description,
 
 #endif /* ACE_ENABLE_TIMEPROBES */
 
-// Factory Constructor
-
 Pluggable_Test_Factory_i::Pluggable_Test_Factory_i (CORBA::ORB_ptr orb)
   : my_pluggable_test_ (orb)
 {
@@ -70,8 +68,6 @@ Pluggable_Test_Factory_i::make_pluggable_test ()
   ACE_FUNCTION_TIMEPROBE (PP_TEST_I_MAKE_PLUGGABLE_START);
   return my_pluggable_test_._this ();
 }
-
-// Constructor
 
 PP_Test_i::PP_Test_i (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
@@ -92,15 +88,11 @@ PP_Test_i::send_oneway ()
   ACE_FUNCTION_TIMEPROBE (PP_TEST_I_SEND_ONEWAY_START);
 }
 
-// Twoway send
-
 void
 PP_Test_i::send_void ()
 {
   ACE_FUNCTION_TIMEPROBE (PP_TEST_I_SEND_VOID_START);
 }
-
-// Shutdown.
 
 void PP_Test_i::shutdown ()
 {

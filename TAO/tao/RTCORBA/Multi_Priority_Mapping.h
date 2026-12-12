@@ -42,7 +42,6 @@ class TAO_RTCORBA_Export TAO_Multi_Priority_Mapping
 : public TAO_Priority_Mapping
 {
 public:
-  /// Default constructor
   /**
    * @param base_native_priority The native priority to use for the highest
    * priority endpoint.

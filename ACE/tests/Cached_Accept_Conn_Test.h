@@ -85,11 +85,10 @@ template <class SVC_HANDLER, ACE_PEER_ACCEPTOR_1>
 class Accept_Strategy : public ACE_Accept_Strategy<SVC_HANDLER, ACE_PEER_ACCEPTOR_2>
 {
 public:
-  /// Constructor.
   Accept_Strategy (CACHED_CONNECT_STRATEGY &caching_connect_strategy);
 
   /**
-   * Initialize the <peer_acceptor_> with <local_addr>.  If the
+   * Initialize the @c peer_acceptor_ with @a local_addr.  If the
    * process runs out of descriptors, the unsed svc_handlers from the
    * CONNECTION CACHE are removed.
    */
@@ -97,7 +96,7 @@ public:
             bool restart = false);
 
   /**
-   * The default behavior delegates to the <accept> method of the
+   * The default behavior delegates to the @a accept method of the
    * PEER_ACCEPTOR. A check is made here for the process running out
    * of file descriptors. If so, the CONNECTION CACHE is purged of
    * some idle svc_handlers.

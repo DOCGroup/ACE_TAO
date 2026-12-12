@@ -85,9 +85,6 @@ public:
   ACE_Vector (const size_t init_size = DEFAULT_SIZE,
               ACE_Allocator* alloc = nullptr);
 
-  /**
-   * Destructor.
-   */
   ~ACE_Vector () = default;
 
   /// Declare the dynamic allocation hooks.
@@ -169,8 +166,8 @@ public:
    */
   void dump () const;
 
-  // = Compare operators
-
+  /// @name Comparison operators
+  /// @{
   /// Equality comparison operator.
   /**
    * Compare this vector with @arg s for equality.  Two vectors are equal
@@ -185,18 +182,16 @@ public:
    * @c *this == @arg s.
    */
   bool operator!= (const ACE_Vector<T, DEFAULT_SIZE> &s) const;
+  /// @}
 
   void swap (ACE_Vector &rhs);
 
-  /*
-   * Implement our own end functions because Array_Base's end functions use the
-   * current capacity, not the Vector's actual element count!
-   */
-  /// C++ Standard End Iterator
-  ///{
+  /// @name C++ standard end iterators
+  /// These use the vector's element count; Array_Base uses its capacity.
+  /// @{
   typename ACE_Array_Base<T>::iterator end ();
   typename ACE_Array_Base<T>::const_iterator end () const;
-  ///}
+  /// @}
 
 protected:
   /**

@@ -20,7 +20,6 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-// Forward declaration.
 class Consumer_Handler;
 
 /**
@@ -28,8 +27,8 @@ class Consumer_Handler;
  *
  * @brief Handles input events generated from a keyboard.
  *
- * This class holds a <Consumer_Handler> object. It accepts input
- * from the user and passes events to the <Notifier>. It also
+ * This class holds a @c Consumer_Handler object. It accepts input
+ * from the user and passes events to the @c Notifier. It also
  * initiates shutdown.
  */
 class Consumer_Input_Handler : public ACE_Event_Handler

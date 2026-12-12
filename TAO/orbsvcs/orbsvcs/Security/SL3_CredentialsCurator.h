@@ -93,7 +93,7 @@ namespace TAO
        * Methods required by the SecurityLevel3::CredentialsCurator
        * interface.
        */
-      //@{
+      /// @{
       SecurityLevel3::AcquisitionMethodList * supported_methods () override;
 
       SecurityLevel3::CredentialsAcquirer_ptr acquire_credentials (
@@ -108,7 +108,7 @@ namespace TAO
           char const * credentials_id) override;
 
       void release_own_credentials (char const * credentials_id) override;
-      //@}
+      /// @}
 
       /// Register CredentialsAcquirer factory.
       /**
@@ -125,7 +125,6 @@ namespace TAO
         SecurityLevel3::OwnCredentials_ptr credentials);
 
     protected:
-      /// Destructor
       /**
        * Protected destructor to enforce proper memory management
        * through the reference counting mechanism.

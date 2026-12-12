@@ -11,6 +11,8 @@
 #define JAWS_CACHED_ALLOCATOR(T) \
         JAWS_Cached_Allocator< T, ACE_SYNCH_NULL_MUTEX >
 
+/// Caches dynamically allocated objects of fixed size in a pool of
+/// @c n_chunks chunks, each sized for @c T.
 template <class T, class ACE_LOCK>
 class JAWS_Cached_Allocator : public ACE_New_Allocator
 // = TITLE
@@ -27,8 +29,8 @@ public:
   ~JAWS_Cached_Allocator ();
 
   void* malloc (size_t);
-  // get a chunk of memory from free store.
 
+  /// Returns a chunk of memory to the free store.
   void free (void *);
   // return a chunk of memory back to free store.
 
@@ -42,17 +44,18 @@ protected:
 private:
   size_t pool_size_;
 
+  /// Head of the memory pool.
   char *pool_head_;
-  // Head of memory pool.
 
+  /// Tail of the memory pool.
   char *pool_tail_;
-  // Tail of memory pool.
 
+  /// Cached memory free list.
   ACE_Locked_Free_List<ACE_Cached_Mem_Pool_Node<T>, ACE_LOCK> free_list_;
-  // Maintain a cached memory free list.
 };
 
-
+/// Caches dynamically allocated objects of fixed size in a thread-specific
+/// pool of @c n_chunks chunks, each sized for @c T.
 template <class T>
 class JAWS_TSS_Cached_Allocator : public ACE_New_Allocator
 // = TITLE
@@ -69,8 +72,8 @@ public:
   ~JAWS_TSS_Cached_Allocator ();
 
   void * malloc (size_t);
-  // get a chunk of memory from free store.
 
+  /// Returns a chunk of memory to the free store.
   void free (void *);
   // return a chunk of memory back to free store.
 

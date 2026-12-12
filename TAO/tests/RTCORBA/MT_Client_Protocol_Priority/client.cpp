@@ -12,14 +12,6 @@
 
 class Worker_Thread : public ACE_Task_Base
 {
-  // = TITLE
-  //   Runs one client worker thread.
-  //
-  // = DESCRIPTION
-  //   Sets ClientProtocolPolicy override to the specified value on
-  //   the Current level, sets thread priority to the specified value
-  //   and waits on barrier for other worker threads.  Then loops
-  //   making invocations on the specified server object.
   //
 public:
   Worker_Thread (CORBA::ORB_ptr orb,

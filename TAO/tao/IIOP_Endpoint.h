@@ -49,7 +49,6 @@ public:
   friend class TAO_IIOP_Profile;
   friend class TAO_SSLIOP_Profile;
 
-  /// Default constructor.
   TAO_IIOP_Endpoint ();
 
   /// Constructor.  This is the most efficient constructor since it
@@ -59,7 +58,6 @@ public:
                      const ACE_INET_Addr &addr,
                      CORBA::Short priority = TAO_INVALID_PRIORITY);
 
-  /// Constructor.
   TAO_IIOP_Endpoint (const ACE_INET_Addr &addr,
                      int use_dotted_decimal_addresses);
 
@@ -68,11 +66,7 @@ public:
                      CORBA::UShort port,
                      CORBA::Short priority);
 
-  /// Destructor.
   ~TAO_IIOP_Endpoint () = default;
-
-  // = Implementation of abstract TAO_Endpoint methods.  See
-  // Endpoint.h for their documentation.
 
   TAO_Endpoint *next () override;
 
@@ -105,16 +99,14 @@ public:
   /// Return a hash value for this object.
   CORBA::ULong hash () override;
 
-  // = IIOP_Endpoint-specific methods.
-
-  /// Return a reference to the <object_addr>.
+  /// Return a reference to the @c object_addr.
   const ACE_INET_Addr &object_addr () const;
 
   /// Return a pointer to the host string.  This object maintains
   /// ownership of this string.
   const char *host () const;
 
-  /// Copy the string @a h into <host_> and return the resulting pointer.
+  /// Copy the string @a h into @c host_ and return the resulting pointer.
   /// This object maintains ownership of this string.
   const char *host (const char *h);
 
@@ -140,7 +132,7 @@ public:
   TAO_IIOP_Endpoint & operator= (const TAO_IIOP_Endpoint& other);
 
   /// Given a comma separated list of preferred interface directives, which
-  /// are of the form <wild_remote>=<wild_local>, this function will retrieve
+  /// are of the form @c wild_remote = @c wild_local, this function will retrieve
   /// the list of preferred local ip addresses by matching wild_local against
   /// the list of all local ip interfaces, for any directive where wild_remote
   /// matches the host from our endpoint.

@@ -8,7 +8,7 @@ int ACE_TMAIN (int, ACE_TCHAR **)
     // comparable to activation, narrow, etc.
     Messenger_var messenger(new Messenger_i);
 
-    // Send a message the the Messenger object.
+      // Send a message to the Messenger object.
     CORBA::String_var message = CORBA::string_dup ("Hello!");
     messenger->send_message("TAO User", "TAO Test", message.inout());
 

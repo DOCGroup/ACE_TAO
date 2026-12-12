@@ -293,7 +293,7 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
       // gave up our leadership when we became a client.
       if (this->leader_available ())
       { // Scope #3: threads here are followers
-        // = Wait as a follower.
+        // Wait as a follower.
 
         // Grab a follower:
         TAO_LF_Follower_Auto_Ptr follower (*this);
@@ -313,30 +313,30 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
         while (event->keep_waiting_i () &&
                this->leader_available ())
         { // Scope #4: this loop handles spurious wake-ups
-          // Add ourselves to the list, do it everytime we wake up
-          // from the CV loop. Because:
-          //
-          // - The leader thread could have elected us as the new
-          // leader.
-          // - Before we can assume the role another thread becomes
-          // the leader
-          // - But our condition variable could have been removed
-          // already, if we don't add it again we will never wake
-          // up.
-          //
-          // Notice that we can have spurious wake ups, in that case
-          // adding the leader results in an error, that must be
-          // ignored.
-          // You may be thinking of not removing the condition
-          // variable in the code that sends the signal, but
-          // removing it here, that does not work either, in that
-          // case the condition variable may be used twice:
-          //
-          //  - Wake up because its reply arrived
-          //  - Wake up because it must become the leader
-          //
-          // but only the first one has any effect, so the leader is
-          // lost.
+            // Add ourselves to the list, do it everytime we wake up
+            // from the CV loop. Because:
+            //
+            // - The leader thread could have elected us as the new
+            // leader.
+            // - Before we can assume the role another thread becomes
+            // the leader
+            // - But our condition variable could have been removed
+            // already, if we don't add it again we will never wake
+            // up.
+            //
+            // Notice that we can have spurious wake ups, in that case
+            // adding the leader results in an error, that must be
+            // ignored.
+            // You may be thinking of not removing the condition
+            // variable in the code that sends the signal, but
+            // removing it here, that does not work either, in that
+            // case the condition variable may be used twice:
+            //
+            //  - Wake up because its reply arrived
+            //  - Wake up because it must become the leader
+            //
+            // but only the first one has any effect, so the leader is
+            // lost.
           TAO_LF_Follower_Auto_Adder auto_adder (*this, follower);
 
           if (max_wait_time == nullptr)
@@ -377,20 +377,20 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
 
                 if (!event->successful_i ())
                 {
-                  // Remove follower can fail because either
-                  // 1) the condition was satisfied (i.e. reply
-                  //    received or queue drained), or
-                  // 2) somebody elected us as leader, or
-                  // 3) the connection got closed.
-                  //
-                  // Therefore:
-                  // If remove_follower fails and the condition
-                  // was not satisfied, we know that we got
-                  // elected as a leader.
-                  // But we got a timeout, so we cannot become
-                  // the leader, therefore, we have to select a
-                  // new leader.
-                  //
+                    // Remove follower can fail because either
+                    // 1) the condition was satisfied (i.e. reply
+                    //    received or queue drained), or
+                    // 2) somebody elected us as leader, or
+                    // 3) the connection got closed.
+                    //
+                    // Therefore:
+                    // If remove_follower fails and the condition
+                    // was not satisfied, we know that we got
+                    // elected as a leader.
+                    // But we got a timeout, so we cannot become
+                    // the leader, therefore, we have to select a
+                    // new leader.
+                    //
 
                   if (this->elect_new_leader () == -1
                       && TAO_debug_level > 0)
@@ -468,7 +468,7 @@ TAO_Leader_Follower::wait_for_event (TAO_LF_Event *event,
                           t_id));
             }
         }
-      // = Leader Code.
+      // Leader code.
 
       // The only way to reach this point is if we must become the
       // leader, because there is no leader or we have to update to a

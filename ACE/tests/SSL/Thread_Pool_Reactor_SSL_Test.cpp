@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    Thread_Pool_Reactor_SSL_Test.cpp
  *
@@ -17,7 +15,7 @@
  *    threads.
  *
  *    Usage: Thread_Pool_Reactor_Test_SSL [-r <hostname:port#>]
- *              [-s <server thr#>] [-c <client thr#>] [-d <delay>]
+ *              [-s <server thr#>] [-c <client thr#>] [-d @a delay]
  *              [-i <client conn attempt#>] [-n <client request# per conn>]
  *
  *    Default value:
@@ -26,11 +24,10 @@
  *        <client thr#>:          ACE_MAX_ITERATIONS
  *        <client conn attempt#>: ACE_MAX_ITERATIONS
  *        <client req# per conn>: ACE_MAX_THREADS
- *        <delay>:                50 usec
+ *        @a delay:                50 usec
  *
  *  @author   Irfan Pyarali <irfan@cs.wustl.edu> and   Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "../test_config.h"
 #include "ace/OS_NS_string.h"

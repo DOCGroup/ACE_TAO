@@ -33,23 +33,22 @@ public:
   Test_Supplier (ECMS_Driver *driver);
 
   int svc ();
-  // Run the test, just forwards to the driver
 
+  /// Connect the supplier servant to the event channel.
   void connect (const char* name,
                 int event_a,
                 int event_b,
                 RtecEventChannelAdmin::EventChannel_ptr ec);
-  // This method connects the supplier to the EC.
-
+  /// Disconnect the supplier from the event channel.
   void disconnect ();
-  // Disconnect from the EC.
 
+  /// Handle disconnection forwarded by the supplier adapter.
   void disconnect_push_supplier ();
-  // The methods in the skeleton.
 
+  /// Return this supplier's event source ID.
   RtecEventComm::EventSourceID supplier_id () const;
-  // The supplier ID.
 
+  /// Return the proxy used to send events to the event channel.
   RtecEventChannelAdmin::ProxyPushConsumer_ptr consumer_proxy ();
   // We talk to the EC (as a supplier) using this proxy, no duplicates
   // are done here...
@@ -108,8 +107,7 @@ private:
 
   void connect_suppliers (RtecEventChannelAdmin::EventChannel_ptr local_ec);
   void disconnect_suppliers ();
-  // Connect the suppliers.
-
+  /// Start event generation for all suppliers.
   void activate_suppliers ();
   // Activate the suppliers, i.e. they start generating events.
 

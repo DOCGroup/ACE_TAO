@@ -136,7 +136,8 @@ public:
    * Factory methods that has no corresponding TypeCodeFactory IDL,
    * i.e. they are specific to TAO.
    */
-  //@{
+  /// @{
+
   /// Create an enumeration TypeCode.
   CORBA::TypeCode_ptr create_enum_tc (
     char const * id,
@@ -177,8 +178,7 @@ public:
       TAO::TypeCode::Value_Field<CORBA::String_var,
                                  CORBA::TypeCode_var> > const & fields,
     CORBA::ULong nfields) override;
-  //@}
-
+  /// @}
 
   /// Used to force the initialization of the ORB code.
   static int Initializer ();

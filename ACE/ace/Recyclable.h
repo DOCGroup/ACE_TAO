@@ -47,7 +47,6 @@ enum ACE_Recyclable_State
 class ACE_Export ACE_Recyclable
 {
 public:
-  /// Destructor.
   virtual ~ACE_Recyclable () = default;
 
   /// Get the recyclable bit

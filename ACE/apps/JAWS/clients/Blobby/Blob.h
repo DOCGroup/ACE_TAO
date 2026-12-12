@@ -68,8 +68,7 @@ public:
    */
   int write (ACE_Message_Block *mb, size_t length, size_t offset);
 
-
-  /// Frees memory allocated for filename.
+  /// Clears the filename.
   int close ();
 
 private:

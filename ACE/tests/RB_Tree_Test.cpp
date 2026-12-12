@@ -1,13 +1,11 @@
-
-//=============================================================================
 /**
  *  @file    RB_Tree_Test.cpp
  *
  *  This is a test to verify and illustrate the use of the
- *  <ACE_RB_Tree ACE_RB_Tree_Iterator> and
- *  <ACE_RB_Tree_Reverse_Iterator> classes.  Two different key and
+ *  @c ACE_RB_Tree @c ACE_RB_Tree_Iterator and
+ *  @c ACE_RB_Tree_Reverse_Iterator classes.  Two different key and
  *  item types are used in order to demonstrate specialization of
- *  the <ACE_Less_Than> comparison function object template: int
+ *  the @c ACE_Less_Than comparison function object template: int
  *  (for which the native < operator is sufficient), and const char
  *  * (for which < operator semantics must be replaced by strcmp
  *  semantics).  An RB tree for each of the four possible type
@@ -17,7 +15,6 @@
  *
  *  @author Chris Gill <cdgill@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "test_config.h" /* Include first to enable ACE_TEST_ASSERT. */
 #include "ace/RB_Tree.h"
@@ -87,7 +84,7 @@ run_main (int, ACE_TCHAR *[])
   str_int_test.run_test ();
   str_str_test.run_test ();
 
-// ======= Stress Test contributed by Klaus H. Wolf <hw@cyland.com> =========
+/// Stress test contributed by Klaus H. Wolf <hw@cyland.com>.
 
   ACE_RB_Tree<ACE_CString, int, ACE_Less_Than<ACE_CString>, ACE_Null_Mutex> tree;
 

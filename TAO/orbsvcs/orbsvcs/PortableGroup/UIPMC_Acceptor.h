@@ -49,7 +49,6 @@ public:
   TAO_UIPMC_Acceptor (bool listen_on_all_ifs,
                       const char *listener_interfaces);
 
-  /// Destructor.
   ~TAO_UIPMC_Acceptor () override;
 
   /// @@ Helper method for the implementation repository, should go

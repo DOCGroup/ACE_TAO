@@ -46,11 +46,7 @@ SmiUINT32 Oid::get_syntax()
   return sNMP_SYNTAX_OID;
 }
 
-
-//=============[Oid::Oid( const char *dotted_string ]=====================
-// constructor using a dotted string
-//
-// do a string to oid using the string passed in
+/// Construct an OID from its dotted string representation.
 Oid::Oid( const char * dotted_oid_string, size_t size)
 {
   // can't init enum SmiValue so just memset it clean
@@ -83,11 +79,7 @@ Oid::Oid( const char * dotted_oid_string, size_t size)
     delete [] ptr;
 }
 
-
-//=============[Oid::Oid( const Oid &oid) ]================================
-// constructor using another oid object
-//
-// do an oid copy using the oid object passed in
+/// Copy an OID.
 Oid::Oid ( const Oid &oid)
   : SnmpSyntax (oid)
 {
@@ -184,7 +176,7 @@ Oid& Oid::operator=( const Oid &oid)
   return *this;
 }
 
-// assign this object the oid, set to invalid if copy fails
+/// Initialize this OID from another raw OID value.
 void Oid::init_value(const SmiLPOID srcOid, size_t len)
 {
   // allocate some memory for the oid
@@ -258,8 +250,7 @@ Oid& Oid::operator+=( const char *a)
   return *this;
 }
 
-//=============[ bool operator == oid,oid ]=================================
-// equivlence operator overloaded
+/// Compare two OIDs for equality.
 bool operator==( const Oid &lhs, const Oid &rhs)
 {
   // ensure same len, then use left_comparison
@@ -271,15 +262,13 @@ bool operator==( const Oid &lhs, const Oid &rhs)
     return false;
 }
 
-//==============[ bool operator!=( Oid &x,Oid &y) ]=======================
-//not equivlence operator overloaded
+/// Compare two OIDs for inequality.
 bool operator!=( const Oid &lhs,const Oid &rhs)
 {
   return (!(lhs == rhs));
 }
 
-//==============[ bool operator<( Oid &x,Oid &y) ]========================
-// less than < overloaded
+/// Compare two OIDs for ordering.
 bool operator<( const Oid &lhs,const Oid &rhs)
 {
   int result;
@@ -339,8 +328,7 @@ SmiLPOID Oid::oidval()
   return (SmiLPOID) &smival.value.oid;
 }
 
-//===============[Oid::set_data ]==---=====================================
-// copy data from raw form...
+/// Set this OID from raw integer values.
 void Oid::set_data( const unsigned long *raw_oid, const size_t oid_len)
 {
   if (smival.value.oid.len < oid_len) {
@@ -351,18 +339,14 @@ void Oid::set_data( const unsigned long *raw_oid, const size_t oid_len)
   init_value(raw_oid, oid_len);
 }
 
-
-//===============[Oid::len ]================================================
-// return the len of the oid
+/// Return the number of sub-identifiers.
 size_t Oid::length() const
 {
   return smival.value.oid.len;
 }
 
-//===============[Oid::trim( unsigned int) ]============================
-// trim off the n leftmost values of an oid
-// Note!, does not adjust actual space for
-// speed
+/// Trim the requested number of leftmost sub-identifiers.
+/// The allocated storage is retained for speed.
 void Oid::trim( const size_t n)
 {
   // verify that n is legal
@@ -478,8 +462,7 @@ Oid& Oid::operator+=( const Oid &o)
   return *this;
 }
 
-// return string portion of the oid
-//
+/// Return this OID's dotted string representation.
 const char * Oid::to_string()
 {
   unsigned long n;
@@ -621,13 +604,8 @@ int Oid::OidCopy( SmiLPOID srcOid, SmiLPOID dstOid, size_t& how_many_bytes)
   return 0;
 }
 
-
-//===============[Oid::left_comparison( n, Oid) ]=================================
-// compare the n leftmost values of two oids ( left-to_right )
-//
-// self == Oid then return 0, they are equal
-// self < Oid then return -1, <
-// self > Oid then return 1,  >
+/// Compare the requested number of leftmost sub-identifiers.
+/// Returns 0 when equal, -1 when this OID is less, and 1 when greater.
 int Oid::left_comparison( const unsigned long n, const Oid &o) const
 {
   unsigned long z;
@@ -705,17 +683,13 @@ int Oid::right_comparison( const unsigned long n, const Oid &o) const
 
 }
 
-
-//================[ Oid::valid() ]========================================
-// is the Oid object valid
-// returns validity
+/// Return whether this OID has valid storage.
 int Oid::valid() const
 {
    return ( smival.value.oid.ptr ? 1 : 0 );
 }
 
-//================[Oid::OidToStr ]=========================================
-// convert an oid to a string
+/// Convert an OID value to its dotted string representation.
 int Oid::OidToStr( SmiLPOID srcOid, unsigned long size,
                   char *string, size_t& how_many_bytes)
 {
@@ -781,7 +755,6 @@ SnmpSyntax& Oid::operator=( SnmpSyntax &val)
   return *this;
 }
 
-//================[ [] operator ]=====================================
 unsigned long& Oid::operator[](size_t position)
 {
   return smival.value.oid.ptr[position];

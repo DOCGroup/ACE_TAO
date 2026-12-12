@@ -2,6 +2,8 @@
 #include "tao/DynamicInterface/DII_Reply_Handler.h"
 #include "tao/DynamicInterface/AMH_DSI_Response_Handler.h"
 
+/// Used to handle replies from the server and to complete the
+/// call back to the client.
 class My_DII_Reply_Handler : public virtual TAO_DII_Reply_Handler,
                              public virtual Messaging::ReplyHandler
 {

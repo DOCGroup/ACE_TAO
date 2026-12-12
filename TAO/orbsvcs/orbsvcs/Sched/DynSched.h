@@ -41,9 +41,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTSched_Export ACE_DynScheduler
 {
 public:
-  //////////////////////////////
-  // public type declarations //
-  //////////////////////////////
 
   using handle_t = RtecScheduler::handle_t;
   using Dependency_Info = RtecScheduler::Dependency_Info;
@@ -115,16 +112,15 @@ public:
   //   representation of a status_t value.
   static const char * status_message (status_t status);
 
-  // = Utility function for creating an entry for determining
-  //   the severity of an anomaly detected during scheduling.
+  /// Utility function for creating an entry for determining
+  /// the severity of an anomaly detected during scheduling.
   static Anomaly_Severity anomaly_severity (status_t status);
 
-  // = Utility function for creating an entry for the
-  //   log of anomalies detected during scheduling.
+  /// Utility function for creating an entry for the
+  /// log of anomalies detected during scheduling.
   static Scheduling_Anomaly * create_anomaly (status_t status);
 
-
-  // = Initialize the scheduler.
+  /// Initialize the scheduler.
   /**
    * The minimum and maximum priority are the OS-specific priorities that
    * are used when creating the schedule (assigning priorities).  The
@@ -133,12 +129,12 @@ public:
    * as VxWorks that use lower values to indicate higher priorities.
    *
    * When Scheduler::schedule is called, the schedule is output to the
-   * file named by "runtime_filename" if it is non-zero.
+   * file named by "runtime_filename" if it is non-null.
    * This file is compilable; it is linked into the runtime executable
    * to provide priorities to the runtime scheduling component.
-   * If the "rt_info_filename" is non-zero, the RT_Info for
+   * If the "rt_info_filename" is non-null, the RT_Info for
    * every task is exported to it.  It is not used at runtime.
-   * If the "timeline_filename" is non-zero, the timeline output
+   * If the "timeline_filename" is non-null, the timeline output
    * file is created.  It is not used at runtime.
    *
    * The runtime scheduling component ignores these filenames.  It just
@@ -160,7 +156,7 @@ public:
    */
   void reset ();
 
-  // = Registers a task.
+  /// Registers a task.
   /**
    * If the Task registration succeeds, this function returns SUCCEEDED
    * and sets "handle" to a unique identifier for the task.
@@ -171,9 +167,9 @@ public:
   status_t register_task (RT_Info *, handle_t &handle);
 
   /**
-   * Tries to find the RT_Info corresponding to <name> in the RT_Info
-   * database.  Returns SUCCEEDED if <name> was found and <rtinfo> was
-   * set.  Returns UNKNOWN_TASK if <name> was not found, but <rtinfo>
+   * Tries to find the RT_Info corresponding to @a name in the RT_Info
+   * database.  Returns SUCCEEDED if @a name was found and @a rtinfo was
+   * set.  Returns UNKNOWN_TASK if @a name was not found, but @a rtinfo
    * was set to a newly allocated RT_Info.  In this UNKNOWN_TASK case,
    * the task must call RT_Info::set to fill in execution properties.
    * In the SUCCEEDED and UNKNOWN_TASK cases, this->register_task
@@ -203,8 +199,7 @@ public:
   /// this prints the entire set of timeline outputs to the specified file
   status_t output_timeline (const char *filename, const char *heading);
 
-
-  // = Access a thread priority.
+  /// Access a thread priority.
   /**
    * "priority" is the OS thread priority that was assigned to the Task that
    * was assigned "handle".  "subpriority" combines the dynamic and static
@@ -219,25 +214,25 @@ public:
                         Sub_Priority &subpriority,
                         Preemption_Priority &preemption_prio);
 
-  // = Access the platform-independent priority value of the lowest-priority
-  //   thread.
+  /// Access the platform-independent priority value of the lowest-priority
+  /// thread.
    Preemption_Priority minimum_priority_queue () const;
 
-  // = Access the number of tasks.
+  /// Access the number of tasks.
   u_int tasks () const;
 
-  // = Access the number of threads.
+  /// Access the number of threads.
   u_int threads () const;
 
-  // = Access the current scheduler status.
+  /// Access the current scheduler status.
   status_t status () const;
 
-  // = Access the current output (debugging) level.
+  /// Access the current output (debugging) level.
   /// Default is 0; set to 1 to print out schedule, by task.  Set
   /// to higher than one for debugging info.
   u_int output_level () const;
 
-  // = Set the scheduler output (debugging) level.
+  /// Set the scheduler output (debugging) level.
   /// the only supported levels are 0 (quiet), 1 (verbose) and 2 (debug)
   void output_level (const u_int level);
 
@@ -250,9 +245,11 @@ public:
   static void export_to_file (RT_Info*, FILE* file);
   static void export_to_file (RT_Info&, FILE* file);
 
-  // accessors for the minimal and maximal dispatch entry id in the schedule
+  /// @name Dispatch entry ID bounds in the schedule
+  /// @{
   u_long min_dispatch_id () const;
   u_long max_dispatch_id () const;
+  /// @}
 
   /// provide the thread priority and queue type for the given priority level
   virtual int dispatch_configuration (const Preemption_Priority &p_priority,
@@ -260,9 +257,6 @@ public:
                                       Dispatching_Type & d_type);
 
 protected:
-  ////////////////////////////////
-  // protected member functions //
-  ////////////////////////////////
 
   ACE_DynScheduler ();
 
@@ -276,45 +270,41 @@ protected:
   status_t schedule_dispatches (
     ACE_Unbounded_Set<RtecScheduler::Scheduling_Anomaly *> &anomaly_set);
 
-  /// = store assigned information back into the RT_Infos
+  /// store assigned information back into the RT_Infos
   virtual status_t store_assigned_info ();
 
-  // = Set the minimum priority value.
+  /// Set the minimum priority value.
   void minimum_priority_queue (const Preemption_Priority minimum_priority_queue_number);
 
-  // = Set the number of tasks.
+  /// Set the number of tasks.
   void tasks (const u_int tasks);
 
-  // = Set the number of threads.
+  /// Set the number of threads.
   void threads (const u_int threads);
 
-  // = Set the current scheduler status.
+  /// Set the current scheduler status.
   void status (const status_t new_status);
 
-  /////////////////////////////////////////////
-  // protected pure virtual member functions //
-  /////////////////////////////////////////////
-
-  /// = determine the minimum critical priority number
+  /// determine the minimum critical priority number
   virtual Preemption_Priority minimum_critical_priority () = 0;
 
   /// internal sorting method: this orders the dispatches by
   /// static priority and dynamic and static subpriority.
   virtual status_t sort_dispatches (Dispatch_Entry **, u_int) = 0;
 
-  /// = assign priorities to the sorted dispatches
+  /// assign priorities to the sorted dispatches
   virtual status_t assign_priorities (
     Dispatch_Entry **dispatches,
     u_int count,
     ACE_Unbounded_Set<RtecScheduler::Scheduling_Anomaly *> &anomaly_set) = 0;
 
-  /// = assign dynamic and static sub-priorities to the sorted dispatches
+  /// assign dynamic and static sub-priorities to the sorted dispatches
   virtual status_t assign_subpriorities (
     Dispatch_Entry **dispatches,
     u_int count,
     ACE_Unbounded_Set<RtecScheduler::Scheduling_Anomaly *> &anomaly_set) = 0;
 
-  /// = schedule a dispatch entry into the timeline being created
+  /// schedule a dispatch entry into the timeline being created
   virtual status_t
     schedule_timeline_entry (Dispatch_Entry &dispatch_entry,
                              ACE_Unbounded_Queue <Dispatch_Entry *>
@@ -394,10 +384,6 @@ private:
   using Info_Collection_Iterator = ACE_Map_Iterator<EXT, INT, TAO_SYNCH_MUTEX>;
   using Info_Collection_Entry = ACE_Map_Entry<EXT, INT>;
 
-  //////////////////////////////
-  // private member functions //
-  //////////////////////////////
-
   /// Create a timeline.
   status_t create_timeline ();
 
@@ -417,38 +403,38 @@ private:
   status_t output_dispatch_priorities (const char *filename);
   status_t output_dispatch_priorities (FILE *file);
 
-  // = Set up the task entry data structures
+  /// Set up the task entry data structures
   status_t setup_task_entries ();
 
-  // = Relate the task entries according to the
-  //   dependencies of the underlying RT_Infos
+  /// Relate the task entries according to the
+  /// dependencies of the underlying RT_Infos
   status_t relate_task_entries ();
 
-  // recursively traverse dependency graph, relating
-  // task entries and performing DFS start/end marking
+  /// Recursively traverse the dependency graph, relating task entries and
+  /// performing DFS start/end marking.
   status_t relate_task_entries_recurse (long &time, Task_Entry &entry);
 
-  // identify thread delimiters
+  /// Identify thread delimiters.
   status_t
     identify_threads (ACE_CString & unresolved_locals,
                       ACE_CString & unresolved_remotes);
 
-  // checks for cycles in the dependency graph
+  /// Check for cycles in the dependency graph.
   status_t check_dependency_cycles ();
 
-  // recursion used to check for cycles in the dependency graph
+  /// Recursion used to check for cycles in the dependency graph.
   status_t check_dependency_cycles_recurse (Task_Entry &entry);
 
-  // = Aggregate the scheduling parameters of the threads
+  /// Aggregate the scheduling parameters of the threads
   status_t aggregate_thread_parameters ();
 
-  // = recursion over oneway dependencies used to aggregate thread parameters
+  /// recursion over oneway dependencies used to aggregate thread parameters
   status_t aggregate_oneways_recurse (Task_Entry &entry);
 
-  // = recursion over twoway dependencies used to aggregate thread parameters
+  /// recursion over twoway dependencies used to aggregate thread parameters
   status_t aggregate_twoways_recurse (Task_Entry &entry);
 
-  // update the scheduling parameters for the previous priority level
+  /// Update the scheduling parameters for the previous priority level.
   void update_priority_level_params ();
 
   /// propagate the dispatch information from the
@@ -544,5 +530,3 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 
 #include /**/ "ace/post.h"
 #endif /* DYNSCHED_H */
-
-// EOF

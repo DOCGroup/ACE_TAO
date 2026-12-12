@@ -88,6 +88,7 @@ public:
 
   int reset ();
 
+  /// InputCDR used to decode the message.
   TAO_InputCDR cdr;
   // This is the InputCDR that will be used to decode the message.
   flowProtocol::frameHeader frame_header_;
@@ -110,10 +111,10 @@ class TAO_AV_Core;
 class TAO_AV_Export TAO_SFP_Base
 {
 public:
-  // default arguments to pass to use for the ORB
+  /// Default arguments passed to the ORB.
   static const char TAO_SFP_ORB_ARGUMENTS[];
 
-  // SFP magic numbers
+  /// SFP magic numbers.
   static const char TAO_SFP_MAGIC_NUMBER[];
   static const char TAO_SFP_FRAGMENT_MAGIC_NUMBER[];
   static const char TAO_SFP_START_MAGIC_NUMBER[];
@@ -212,8 +213,8 @@ public:
   static ACE_Message_Block* check_all_fragments (TAO_SFP_Fragment_Table_Entry *fragment_entry);
 
 protected:
+  /// Dumps the buffer to the screen.
   static void dump_buf (char *buf,int n);
-  // dumps the buffer to the screen.
 };
 
 /**
@@ -301,8 +302,8 @@ public:
   TAO_AV_SFP_Factory &operator= (TAO_AV_SFP_Factory const &) = delete;
   TAO_AV_SFP_Factory &operator= (TAO_AV_SFP_Factory &&) = delete;
   ~TAO_AV_SFP_Factory () override;
+  /// Initialization hook.
   int init (int argc, ACE_TCHAR *argv[]) override;
-  // Initialization hook.
   int match_protocol (const char *flow_string) override;
   TAO_AV_Protocol_Object *make_protocol_object (TAO_FlowSpec_Entry *entry,
                                                 TAO_Base_StreamEndPoint *endpoint,

@@ -49,15 +49,14 @@ class ACE_Method_Request;
 class ACE_Export ACE_Activation_Queue
 {
 public:
-  /// Constructor.
   /**
    * Initializes a new activation queue.
    *
    * @param new_queue The activation queue uses an ACE_Message_Queue to
    *                  queue and order the method requests. If this argument
-   *                  is 0, a new ACE_Message_Queue is created for this
+   *                  is nullptr, a new ACE_Message_Queue is created for this
    *                  object's use and will be deleted when this object is
-   *                  destroyed. If a non-zero pointer is supplied, the
+   *                  destroyed. If a non-null pointer is supplied, the
    *                  passed object will be used and will not be deleted when
    *                  this object is destroyed. If an ACE_Task is being created
    *                  to act as the scheduler, for instance, its

@@ -79,7 +79,6 @@ LB_server::start_orb_and_poa ()
 {
   try
     {
-      // Initialise the ORB.
       this->orb_ = CORBA::ORB_init (this->argc_, this->argv_);
 
       CORBA::Object_var poa_object =

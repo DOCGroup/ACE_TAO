@@ -47,8 +47,7 @@ TAO249_ServerRequest_Interceptor2::receive_request (
 
   if (ACE_OS::strcmp (op.in (), "throw_location_forward"))
   {
-    // bail if not the op we are interested in -
-    // avoid excess spurious error clutter when client calls ::shutdown
+      // Ignore operations that are not relevant to this regression.
     return;
   }
 

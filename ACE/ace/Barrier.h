@@ -52,7 +52,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 struct ACE_Export ACE_Sub_Barrier
 {
-  // = Initialization.
+  /// Initialization.
   ACE_Sub_Barrier (unsigned int count,
                    ACE_Thread_Mutex &lock,
                    const ACE_TCHAR *name = nullptr,
@@ -78,9 +78,9 @@ struct ACE_Export ACE_Sub_Barrier
  *
  * @brief Implements "barrier synchronization".
  *
- * This class allows <count> number of threads to synchronize
+ * This class allows @c count number of threads to synchronize
  * their completion of (one round of) a task, which is known as
- * "barrier synchronization".   After all the threads call <wait()>
+ * "barrier synchronization". After all the threads call @c wait()
  * on the barrier they are all atomically released and can begin a new
  * round.
  *

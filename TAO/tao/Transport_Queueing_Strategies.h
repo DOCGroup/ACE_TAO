@@ -47,7 +47,6 @@ namespace TAO
   class TAO_Export Transport_Queueing_Strategy
   {
   public:
-    /// Destructor
     virtual ~Transport_Queueing_Strategy ();
 
     /// Return true if a message must be queued
@@ -59,6 +58,7 @@ namespace TAO
      *        obtain the policies currently in effect for the request
      * @param msg_count The number of messages currently queued
      * @param total_bytes Number of bytes currently queued
+     * @param current_deadline The current deadline for the queued messages.
      * @param set_timer Returns true if a timer should be set to drain the
      *        queue
      * @param interval If set_timer returns 1, this parameter contains

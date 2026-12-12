@@ -60,8 +60,8 @@ private:
     return 0;
   }
 
+  /// Number of worker threads to run.
   int nt_;
-  // Number of worker threads to run.
 
   int inp_serialize_;
 

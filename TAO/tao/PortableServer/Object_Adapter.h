@@ -139,15 +139,14 @@ public:
   TAO_POA_Policy_Set &default_poa_policies ();
 
   /// Set the servant dispatcher method.  Ownership is transferred to
-  /// this Object Adapter.  Note: This should only be called
-  /// at initialization.
+  /// this Object Adapter.
+  /// @note This should only be called at initialization.
   void servant_dispatcher (TAO_Servant_Dispatcher *dispatcher);
 
   /// Initialize the default set of POA policies.
   void init_default_policies (TAO_POA_Policy_Set &policies);
 
-  // = The TAO_Adapter methods, please check tao/Adapter.h for the
-  // documentation
+  /// TAO_Adapter methods are documented in tao/Adapter.h.
   void open () override;
   void close (int wait_for_completion) override;
   void check_close (int wait_for_completion) override;
@@ -376,7 +375,6 @@ public:
   class poa_name_iterator
   {
   public:
-    /// Constructor.
     poa_name_iterator (int begin,
                        CORBA::ULong size,
                        const CORBA::Octet *folded_buffer);

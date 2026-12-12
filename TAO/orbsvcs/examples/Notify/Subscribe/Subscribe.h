@@ -111,7 +111,9 @@ public:
   CORBA::Boolean done_;
 };
 
-/*****************************************************************/
+/**
+ * @brief Consumer for the Subscribe example.
+ */
 class Subscribe_StructuredPushConsumer
   : public POA_CosNotifyComm::StructuredPushConsumer
 {
@@ -164,8 +166,9 @@ protected:
   virtual void disconnect_structured_push_consumer ();
 };
 
-/*****************************************************************/
-
+/**
+ * @brief Supplier for the Subscribe example.
+ */
 class Subscribe_StructuredPushSupplier
   : public POA_CosNotifyComm::StructuredPushSupplier
 {

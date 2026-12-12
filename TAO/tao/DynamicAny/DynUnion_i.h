@@ -51,10 +51,15 @@ public:
   /// Constructor taking a typecode argument.
   void init (CORBA::TypeCode_ptr tc);
 
-  // = LocalObject methods.
+  /// @name LocalObject methods
+  /// @{
+
   static TAO_DynUnion_i *_narrow (CORBA::Object_ptr obj);
 
-  // = Functions specific to DynUnion.
+  /// @}
+
+  /// @name Functions specific to DynUnion
+  /// @{
 
   DynamicAny::DynAny_ptr get_discriminator () override;
 
@@ -74,7 +79,10 @@ public:
 
   CORBA::TCKind member_kind () override;
 
-  // = DynAny common functions not implemented in class TAO_DynCommon.
+  /// @}
+
+  /// @name DynAny common functions not implemented in TAO_DynCommon
+  /// @{
 
   void from_any (CORBA::Any const& value) override;
 
@@ -85,6 +93,8 @@ public:
   void destroy () override;
 
   DynamicAny::DynAny_ptr current_component () override;
+
+  /// @}
 
 private:
   /// Code common to the constructor from an Any arg and the member

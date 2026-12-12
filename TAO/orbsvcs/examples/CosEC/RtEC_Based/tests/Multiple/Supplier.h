@@ -20,6 +20,7 @@
 #include "orbsvcs/CosEventChannelAdminS.h"
 #include "Multiple.h"
 
+/// A simple PushSupplier that connects to CosEC and sends events.
 class Supplier : public POA_CosEventComm::PushSupplier,
                       public Multiple
 {

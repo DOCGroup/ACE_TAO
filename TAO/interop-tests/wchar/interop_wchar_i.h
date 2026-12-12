@@ -90,4 +90,4 @@ private:
 };
 
 
-#endif /* INTEROP_WCHAR_I_H_  */
+#endif /* INTEROP_WCHAR_I_H_ */

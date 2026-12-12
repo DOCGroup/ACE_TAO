@@ -30,16 +30,16 @@ class Event_Channel;
 /**
  * @class Connection_Handler
  *
- * @brief <Connection_Handler> contains info about connection state and
+ * @brief @c Connection_Handler contains info about connection state and
  * addressing.
  *
- * The <Connection_Handler> classes process events sent to the
+ * The @c Connection_Handler classes process events sent to the
  * Event Channel from Suppliers and forward them to Consumers.
  */
 class Connection_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_SYNCH>
 {
 public:
-  /// Default constructor (needed to make <ACE_Connector> happy).
+  /// Default constructor (needed to make @c ACE_Connector happy).
   Connection_Handler ();
 
   /// Real constructor.
@@ -59,41 +59,40 @@ public:
     FAILED         // Connection_Handler has failed.
   };
 
-  // = Set/get the current state.
+  /// Get or set the current state.
   void state (State);
   State state () const;
 
-  // = Set/get remote INET addr.
+  /// Get or set the remote INET address.
   void remote_addr (ACE_INET_Addr &);
   const ACE_INET_Addr &remote_addr () const;
 
-  // = Set/get local INET addr.
+  /// Get or set the local INET address.
   void local_addr (ACE_INET_Addr &);
   const ACE_INET_Addr &local_addr () const;
 
-  // = Set/get connection id.
+  /// Get or set the connection ID.
   void connection_id (CONNECTION_ID);
   CONNECTION_ID connection_id () const;
 
-  // = Set/get the current retry timeout delay.
+  /// Get or set the current retry timeout delay.
   void timeout (long);
   long timeout ();
 
-  // = Set/get the maximum retry timeout delay.
+  /// Get or set the maximum retry timeout delay.
   void max_timeout (long);
   long max_timeout () const;
 
-  // = Set/get proxy role (i.e., 'S' for Supplier and 'C' for Consumer
-  // (necessary for error checking).
+  /// Get or set the proxy role ('S' for Supplier and 'C' for Consumer).
   void connection_role (char);
   char connection_role () const;
 
-  // = Set/get the <Event_Channel> *.
+  /// Get or set the event channel.
   void event_channel (Event_Channel *);
   Event_Channel *event_channel () const;
 
-  // = The total number of bytes sent/received on this proxy.
-  /// Increment count by <bytes>.
+  /// Get or set the total number of bytes sent or received on this proxy.
+  /// Increment count by @c bytes.
   /// Return the current byte count.
   void total_bytes (size_t bytes);
   size_t total_bytes () const;
@@ -131,7 +130,7 @@ protected:
   /// Consumer).
   char connection_role_;
 
-  /// Reference to the <Event_Channel> that we use to forward all
+  /// Reference to the @c Event_Channel that we use to forward all
   /// the events from Consumers and Suppliers.
   Event_Channel *event_channel_;
 };
@@ -139,17 +138,17 @@ protected:
 /**
  * @class Connection_Handler_Factory
  *
- * @brief Creates the appropriate type of <Connection_Handler>.
+ * @brief Creates the appropriate type of @c Connection_Handler.
  *
- * <Connection_Handler>s can include <Consumer_Handler>,
- * <Supplier_Handler>, <Thr_Consumer_Handler>, or
- * <Thr_Supplier_Handler>).
+ * @c Connection_Handler objects can include @c Consumer_Handler,
+ * @c Supplier_Handler, @c Thr_Consumer_Handler, or
+ * @c Thr_Supplier_Handler).
  */
 class Connection_Handler_Factory
 {
 public:
-  /// Make the appropriate type of <Connection_Handler>, based on the
-  /// <Connection_Config_Info> parameter.
+  /// Make the appropriate type of @c Connection_Handler, based on the
+  /// @c Connection_Config_Info parameter.
   Connection_Handler *make_connection_handler (const Connection_Config_Info &);
 };
 

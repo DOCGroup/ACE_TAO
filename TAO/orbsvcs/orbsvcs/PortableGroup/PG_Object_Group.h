@@ -56,7 +56,7 @@ namespace TAO
   class TAO_PortableGroup_Export PG_Object_Group
   {
   protected:
-    // Information about an object group member
+    /// Information about an object group member.
     struct MemberInfo
     {
       /// Reference to the member.
@@ -309,7 +309,7 @@ namespace TAO
     PortableGroup::FactoryRegistry_var factory_registry_;
 
   protected:
-    // The object group manipulator
+    /// The object group manipulator.
     TAO::PG_Object_Group_Manipulator & manipulator_;
 
     /// boolean true if updates should be distributed
@@ -354,8 +354,8 @@ namespace TAO
 
     PortableGroup::Location primary_location_;
 
-    // Miscellaneous properties passed to create_object when this group
-    // was initially created.  To be used to create new members.
+    /// Miscellaneous properties passed to create_object when this group
+    /// was initially created.  To be used to create new members.
     TAO::PG_Property_Set properties_;
 
     // Cached property information

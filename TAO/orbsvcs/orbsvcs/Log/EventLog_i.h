@@ -56,7 +56,6 @@ class TAO_EventLog_i :
   public POA_DsEventLogAdmin::EventLog
 {
 public:
-  /// Constructor.
   TAO_EventLog_i (CORBA::ORB_ptr orb,
                   PortableServer::POA_ptr poa,
                   PortableServer::POA_ptr log_poa,
@@ -78,13 +77,14 @@ public:
   void
   activate ();
 
-  // = The CosEventChannelAdmin::EventChannel interface methods.
+  /// @name CosEventChannelAdmin::EventChannel interface methods
+  /// @{
   CosEventChannelAdmin::ConsumerAdmin_ptr for_consumers () override;
 
   CosEventChannelAdmin::SupplierAdmin_ptr for_suppliers () override;
+  /// @}
 
 protected:
-  /// Destructor
   /**
    * Protected destructor to enforce proper memory management through
    * reference counting.

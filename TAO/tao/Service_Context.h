@@ -39,6 +39,7 @@ namespace TAO
  * list that is passed around with every GIOP request/reply. The
  * definition of the service context list is simply a sequence of the
  * following structures:
+ * @code{.idl}
  * typedef unsigned long ServiceId;
  * struct ServiceContext
  * {
@@ -46,6 +47,7 @@ namespace TAO
  *   sequence <octet>   context_data;
  * };
  * typedef sequence <ServiceContext> ServiceContextList;
+ * @endcode
  *
  * the real motivation behind this class is to consolidate all the
  * marshalling and unmarshalling information pertaining to service
@@ -63,10 +65,10 @@ public:
   /// clone the TAO_Service_Context data member in TAO_ServerRequest.
   friend class TAO::CSD::FW_Server_Request_Wrapper;
 
-  /// Constructor
   TAO_Service_Context ();
 
-  /// = Generic components
+  /// @name Generic components
+  /// @{
 
   /// Insert the component into the list, making a copy of the octet
   /// sequence.
@@ -112,17 +114,19 @@ public:
   /// Is the @a id available in the underlying service context list? If
   /// so return true, else return false
   bool is_service_id (IOP::ServiceId id);
+  /// @}
 
-  /// = Marshaling and demarshaling the list
+  /// @name Marshaling and demarshaling the list
+  /// @{
   int encode (TAO_OutputCDR& cdr) const;
   int decode (TAO_InputCDR& cdr);
+  /// @}
 
   /// Return the underlying service context list
   IOP::ServiceContextList &service_info ();
 
-  /// @note This method is only for backward comptiblity. We
-  /// need to get this removed once RT folks have their service
-  /// addition info done through this interface
+  /// @note This method exists only for backward compatibility. Remove it once
+  /// RT service-context additions use this interface.
   const IOP::ServiceContextList &service_info () const;
 
 private:

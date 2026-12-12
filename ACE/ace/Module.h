@@ -97,7 +97,7 @@ public:
    * and @a reader> and @a writer as its tasks.  Previously register
    * reader or writers or closed down and deleted according to the
    * value of flags_.  Should not be called from within
-   * <ACE_Task::module_closed>.
+   * @c ACE_Task::module_closed.
    */
   int open (const ACE_TCHAR *module_name,
             ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *writer = nullptr,
@@ -108,13 +108,15 @@ public:
   /**
    * Close down the module and its tasks.  The flags argument can be
    * used to override the default behaviour, which depends on previous
-   * @a flags values in calls to c'tor, <open>, <reader>, and <writer>.
+   * @a flags values in calls to c'tor, @c open, @c reader, and @c writer.
    * A previous value M_DELETE[_XXX] can not be overridden.  Should
-   * not be called from within <ACE_Task::module_closed>.
+   * not be called from within @c ACE_Task::module_closed.
    */
   int close (int flags = M_DELETE_NONE);
 
-  // = ACE_Task manipulation routines
+  /// @name ACE_Task manipulation routines
+  /// @{
+
   /// Get the writer task.
   ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *writer ();
 
@@ -123,7 +125,7 @@ public:
    * module should delete the writer during a call to close or to the
    * destructor. If a previous writer exists, it is closed.  It may
    * also be deleted, depending on the old flags_ value.  Should not
-   * be called from within <ACE_Task::module_closed>.
+   * be called from within @c ACE_Task::module_closed.
    */
   void writer (ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *q, int flags = M_DELETE_WRITER);
 
@@ -135,26 +137,33 @@ public:
    * module should delete the reader during a call to close or to the
    * destructor. If a previous reader exists, it is closed.  It may
    * also be deleted, depending on the old flags_ value.  Should not
-   * be called from within <ACE_Task::module_closed>.
+   * be called from within @c ACE_Task::module_closed.
    */
   void reader (ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *q, int flags = M_DELETE_READER);
 
   /// Set and get pointer to sibling ACE_Task in an ACE_Module
   ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *sibling (ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *orig);
+  /// @}
 
-  // = Identify the module
+  /// @name Module identity
+  /// @{
+
   /// Get the module name.
   const ACE_TCHAR *name () const;
 
   /// Set the module name.
   void name (const ACE_TCHAR *);
+  /// @}
 
-  // = Argument to the Tasks.
+  /// @name Task argument
+  /// @{
+
   /// Get the argument passed to the tasks.
   void *arg () const;
 
   /// Set the argument passed to the tasks.
   void arg (void *);
+  /// @}
 
   /// Link to other modules in the ustream stack
   void link (ACE_Module<ACE_SYNCH_USE, TIME_POLICY> *m);

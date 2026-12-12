@@ -45,7 +45,7 @@ public:
   // = Multicast group management routines.
   /**
    * This is a QoS-enabled method for joining a multicast group, which
-   * passes <qos_params> via <ACE_OS::join_leaf>.  The network
+   * passes @a qos_params via @c ACE_OS::join_leaf(). The network
    * interface device driver is instructed to accept datagrams with
    * <mcast_addr> multicast addresses.  If the socket has already been
    * opened, <subscribe> closes the socket and opens a new socket

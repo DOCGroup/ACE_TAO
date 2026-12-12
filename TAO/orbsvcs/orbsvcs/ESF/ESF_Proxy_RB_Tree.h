@@ -58,10 +58,10 @@ template<class PROXY>
 class TAO_ESF_Proxy_RB_Tree
 {
 public:
-  /// A typedef for the underlying implementaiton class
+  /// An alias for the underlying implementation class
   using Implementation = ACE_RB_Tree<PROXY *, int, ACE_Less_Than<PROXY *>, ACE_Null_Mutex>;
 
-  /// A typedef for the underlying iterator
+  /// An alias for the underlying iterator
   using Iterator = TAO_ESF_Proxy_RB_Tree_Iterator<PROXY>;
 
   /// Constructor

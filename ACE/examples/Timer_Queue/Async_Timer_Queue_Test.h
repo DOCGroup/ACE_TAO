@@ -5,8 +5,8 @@
 /**
  *  @file    Async_Timer_Queue_Test.h
  *
- *    This test exercises the <ACE_Asynch_Timer_Queue_Adapter>
- *    using an <ACE_Timer_Heap>.
+ *    This test exercises the @c ACE_Asynch_Timer_Queue_Adapter
+ *    using an @c ACE_Timer_Heap.
  *
  *  @author Douglas C. Schmidt and Sergio Flores-Gaitan
  */
@@ -58,29 +58,29 @@ public:
    /// Singleton access point.
   static Async_Timer_Queue *instance ();
 
-  /// Schedule a timer to expire <microsecs> in the future.
+  /// Schedule a timer to expire @a microsecs in the future.
   void schedule (u_int microsecs);
 
-  /// Cancel a timer with <timer_id>.
+  /// Cancel a timer with @a timer_id.
   void cancel (long timer_id);
 
   /// Dump the contents of the queue.
   void dump ();
 
   /// hook method to schedule a timer.  Called from
-  /// <Timer_Queue_Test_Driver>
+  /// @c Timer_Queue_Test_Driver
   int schedule_timer (void *argument);
 
   /// hook method to cancel a timer.  Called from
-  /// <Timer_Queue_Test_Driver>
+  /// @c Timer_Queue_Test_Driver
   int cancel_timer (void *argument);
 
   /// hook method to list timers.  Called from
-  /// <Timer_Queue_Test_Driver>
+  /// @c Timer_Queue_Test_Driver
   int list_timer (void *argument);
 
   /// hook method to exit the timer queue.  Called from
-  /// <Timer_Queue_Test_Driver>
+  /// @c Timer_Queue_Test_Driver
   int shutdown_timer (void *argument);
 
 private:
@@ -90,7 +90,7 @@ private:
   /// Pointer to the timer queue.
   static Async_Timer_Queue *instance_;
 
-  /// The adapter is instantiated by an <ACE_Timer_Heap>.
+  /// The adapter is instantiated by an @c ACE_Timer_Heap.
   ACE_Async_Timer_Queue_Adapter<ACE_Timer_Heap> tq_;
 };
 
@@ -100,10 +100,10 @@ private:
  * @brief Async_Timer_Queue_Test_Driver
  *
  * This class implements a test driver for the
- * <Async_Timer_Queue>.  Implements a display_menu() method that
+ * @c Async_Timer_Queue.  Implements a display_menu() method that
  * prints the options for a user. and init() which initializes
  * the driver.  The rest of the common functionality is in the
- * parent class <Timer_Queue_Test_Driver>.
+ * parent class @c Timer_Queue_Test_Driver.
  */
 class ACE_Svc_Export Async_Timer_Queue_Test_Driver : public Timer_Queue_Test_Driver <Async_Timer_Queue *, Async_Timer_Queue, Async_Timer_Queue::ACTION>
 {

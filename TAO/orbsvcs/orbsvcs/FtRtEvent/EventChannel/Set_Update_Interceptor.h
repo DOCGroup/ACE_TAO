@@ -39,13 +39,11 @@ class TAO_Set_Update_Interceptor
 {
 public:
   TAO_Set_Update_Interceptor ();
-  // ctor.
 
   ~TAO_Set_Update_Interceptor () override = default;
-  // dtor.
 
+  /// Canonical name of the interceptor.
   char * name () override;
-  // Canonical name of the interceptor.
 
   void destroy () override;
 

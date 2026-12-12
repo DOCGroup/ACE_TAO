@@ -36,7 +36,8 @@ namespace Kokyu
     using Guid_t = typename DSRT_Scheduler_Traits::Guid_t;
     using DSRT_QoSDescriptor = typename DSRT_Scheduler_Traits::QoSDescriptor_t;
 
-    // = Scheduling methods.
+    /// @name Scheduling methods
+    /// @{
 
     /// Schedule a thread dynamically based on the qos info supplied.
     int schedule (Guid_t guid, const DSRT_QoSDescriptor&);
@@ -51,13 +52,16 @@ namespace Kokyu
     /// Cancel the schedule for a thread. This could alter the current schedule.
     int cancel_schedule (Guid_t guid);
 
-    /// Supply this interface with an appropriate implementation.
+    /// Takes ownership of the implementation.
     void implementation (DSRT_Dispatcher_Impl<DSRT_Scheduler_Traits>*);
+    /// @}
 
-    // = Termination methods.
+    /// @name Termination methods
+    /// @{
 
     /// Shut down the dispatcher. The dispatcher will stop processing requests.
     int shutdown ();
+    /// @}
 
     DSRT_Dispatcher () = default;
 
@@ -66,13 +70,11 @@ namespace Kokyu
     DSRT_Dispatcher &operator= (const DSRT_Dispatcher &) = delete;
     DSRT_Dispatcher &operator= (DSRT_Dispatcher &&) = delete;
 
-    /// Non virtual destructor. Read as <b><i>this class not available
-    /// for inheritance<i></b>.
+    /// @note This class is not intended to be used as a base class.
     ~DSRT_Dispatcher ();
 
   private:
-    /// Auto ptr to the implementation. Implementation will be created on the
-    /// heap and deleted automatically when the dispatcher object is destructed.
+    /// Owns the implementation created for this dispatcher.
     std::unique_ptr<DSRT_Dispatcher_Impl<DSRT_Scheduler_Traits> > dispatcher_impl_;
   };
 

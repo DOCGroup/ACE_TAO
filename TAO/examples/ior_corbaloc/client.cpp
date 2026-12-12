@@ -1,15 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    client.cpp
- *
- *   This implements a simple CORBA client for the
- *   corbaloc: style IOR parser
- *
- *  @author  Priyanka Gontla <pgontla@ece.uci.edu>
+ * @file client.cpp
+ * @author Priyanka Gontla <pgontla@ece.uci.edu>
  */
-//=============================================================================
-
 
 #include "ior_corbaloc_client_i.h"
 

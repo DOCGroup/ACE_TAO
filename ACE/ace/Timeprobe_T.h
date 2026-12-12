@@ -41,7 +41,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
  * (char *). If string are used, care must be taken cause only
  * pointer copies are done and the string data is *not* copied.
  * The recorded time probes can then be printed by calling
- * <print_times>.  If you have used unsigned longs as event
+ * @c print_times.  If you have used unsigned longs as event
  * descriptions in any of your time probes, you must have
  * provided an event description table that maps the unsigned
  * longs to readable strings.  This map is a simple array of
@@ -50,7 +50,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
  * only used strings for the event description, this map is not
  * necessary.
  * Multiple maps can also be used to chunk up the time probes.
- * Each one can be added by calling <event_descriptions>.
+ * Each one can be added by calling @c event_descriptions.
  * Different tables are used internally by consulting the
  * minimum_id for each table.  It is up to the user to make sure
  * that multiple tables do not share the same event id range.
@@ -77,7 +77,6 @@ public:
   /// Create Timeprobes with @a size slots
   ACE_Timeprobe_Ex (ALLOCATOR *allocator,
                  u_long size = ACE_DEFAULT_TIMEPROBE_TABLE_SIZE);
-  /// Destructor.
   ~ACE_Timeprobe_Ex ();
 
   /// Record a time. @a event is used to describe this time probe.
@@ -104,7 +103,8 @@ public:
   /// Not implemented (stupid MSVC won't let it be protected).
   ACE_Timeprobe_Ex (const ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR> &);
 
-  // = (Somewhat private) Accessors
+  /// @name Internal accessors
+  /// @{
 
   /// Event Descriptions
   ACE_Unbounded_Set<ACE_Event_Descriptions> &event_descriptions ();
@@ -129,6 +129,7 @@ public:
 
   /// Current size of timestamp table
   u_long current_size ();
+  /// @}
 
 protected:
   /// Obtain an allocator pointer.  If there is no allocator stored in
@@ -178,17 +179,15 @@ private:
 /**
  * @class ACE_Function_Timeprobe
  *
- * @brief Auto pointer like time probes. It will record <event> on
- * construction and <event + 1> on destruction.
+ * @brief Auto pointer like time probes. It will record @c event on
+ * construction and @c event plus one on destruction.
  */
 template <class Timeprobe>
 class ACE_Function_Timeprobe
 {
 public:
-  /// Constructor.
   ACE_Function_Timeprobe (Timeprobe &timeprobe, u_long event);
 
-  /// Destructor.
   ~ACE_Function_Timeprobe ();
 
 protected:

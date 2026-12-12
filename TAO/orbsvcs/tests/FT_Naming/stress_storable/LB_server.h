@@ -35,7 +35,6 @@ class Basic;
 class LB_server
 {
 public:
-  /// Constructor
   LB_server (int argc, ACE_TCHAR **argv);
 
   /// destroys NamingManager, ORB and POA.

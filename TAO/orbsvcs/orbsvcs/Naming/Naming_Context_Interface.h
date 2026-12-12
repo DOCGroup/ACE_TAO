@@ -35,7 +35,7 @@ class TAO_Naming_Context_Impl;
  * implementation.
  *
  * This class simply forwards all client requests to a concrete
- * NamingContext implementation through its <impl_> pointer.  See
+ * NamingContext implementation through its @c impl_ pointer.  See
  * README file for more info.  Comments for the idl methods
  * describe methods semantics - actual actions are carried out by
  * concrete implementors.
@@ -54,19 +54,19 @@ public:
   // = CosNaming::NamingContext idl interface methods.
 
   /**
-   * Create a binding for name <n> and object <obj> in the naming
+   * Create a binding for name @c n and object @c obj in the naming
    * context.  Compound names are treated as follows: ctx->bind (<c1;
    * c2; c3; cn>, obj) = (ctx->resolve (<c1; c2; cn-1>))->bind (<cn>,
    * obj) if the there already exists a binding for the specified
-   * name, <AlreadyBound> exception is thrown.  Naming contexts should
-   * be bound using <bind_context> and <rebind_context> in order to
+   * name, @c AlreadyBound exception is thrown.  Naming contexts should
+   * be bound using @c bind_context and @c rebind_context in order to
    * participate in name resolution later.
    */
   void bind (const CosNaming::Name &n,
              CORBA::Object_ptr obj) override;
 
   /**
-   * This is similar to <bind> operation above, except for when the
+   * This is similar to @c bind operation above, except for when the
    * binding for the specified name already exists in the specified
    * context.  In that case, the existing binding is replaced with the
    * new one.
@@ -75,7 +75,7 @@ public:
                CORBA::Object_ptr obj) override;
 
   /**
-   * This is the version of <bind> specifically for binding naming
+   * This is the version of @c bind specifically for binding naming
    * contexts, so that they will participate in name resolution when
    * compound names are passed to be resolved.
    */
@@ -83,7 +83,7 @@ public:
                      CosNaming::NamingContext_ptr nc) override;
 
   /**
-   * This is a version of <rebind> specifically for naming contexts,
+   * This is a version of @c rebind specifically for naming contexts,
    * so that they can participate in name resolution when compound
    * names are passed.
    */
@@ -124,7 +124,7 @@ public:
       const CosNaming::Name &n) override;
 
   /**
-   * Delete the naming context.  The user should take care to <unbind> any
+   * Delete the naming context.  The user should take care to @c unbind any
    * bindings in which the given context is bound to some names, to
    * avoid dangling references when invoking <destroy> operation.
    * NOTE: <destroy> is a no-op on the root context.
@@ -134,10 +134,10 @@ public:
   void destroy () override;
 
   /**
-   * Returns at most the requested number of bindings <how_many> in
-   * <bl>.  If the naming context contains additional bindings, they
+   * Returns at most the requested number of bindings @c how_many in
+   * @c bl.  If the naming context contains additional bindings, they
    * are returned with a BindingIterator.  In the naming context does
-   * not contain any additional bindings <bi> returned as null.
+   * not contain any additional bindings @c bi returned as null.
    */
   void list (CORBA::ULong how_many,
              CosNaming::BindingList_out bl,
@@ -168,7 +168,7 @@ public:
                   const char * sn) override;
 
   /**
-   * Similar to <resolve> as in the CosNaming::NamingContext interface.
+   * Similar to @c resolve as in the CosNaming::NamingContext interface.
    * It accepts a strigified name as an argument instead of a Name.
    */
   CORBA::Object_ptr resolve_str (const char * n) override;
@@ -190,17 +190,17 @@ private:
     };
 
   /**
-   * This private function is used as a helper to <to_name>. It reads
+   * This private function is used as a helper to @c to_name. It reads
    * character by character from 'src' and depending on the character,
    * either assigns it to 'dest' or returns back to the calling
    * function. If the character is a seperator between the 'id' and
    * 'kind' fields or a seperator between two name components, the
-   * control is returned back to the calling function <to_name>.
+   * control is returned back to the calling function @c to_name.
    */
   void to_name_helper (char *dest, const char*& src, Hint hint);
 
   /**
-   * This method functions similar to <to_name_helper>. If the
+   * This method functions similar to @c to_name_helper. If the
    * character read is '.' or '/' or '\', an escape character '\' is
    * prepended before the character.
    */
@@ -248,19 +248,19 @@ public:
   // = CosNaming::NamingContext idl interface methods.
 
   /**
-   * Create a binding for name <n> and object <obj> in the naming
+   * Create a binding for name @c n and object @c obj in the naming
    * context.  Compound names are treated as follows: ctx->bind (<c1;
    * c2; c3; cn>, obj) = (ctx->resolve (<c1; c2; cn-1>))->bind (<cn>,
    * obj) if the there already exists a binding for the specified
-   * name, <AlreadyBound> exception is thrown.  Naming contexts should
-   * be bound using <bind_context> and <rebind_context> in order to
+   * name, @c AlreadyBound exception is thrown.  Naming contexts should
+   * be bound using @c bind_context and @c rebind_context in order to
    * participate in name resolution later.
    */
   virtual void bind (const CosNaming::Name &n,
                      CORBA::Object_ptr obj) = 0;
 
   /**
-   * This is similar to <bind> operation above, except for when the
+   * This is similar to @c bind operation above, except for when the
    * binding for the specified name already exists in the specified
    * context.  In that case, the existing binding is replaced with the
    * new one.
@@ -269,7 +269,7 @@ public:
                        CORBA::Object_ptr obj) = 0;
 
   /**
-   * This is the version of <bind> specifically for binding naming
+   * This is the version of @c bind specifically for binding naming
    * contexts, so that they will participate in name resolution when
    * compound names are passed to be resolved.
    */
@@ -277,7 +277,7 @@ public:
                              CosNaming::NamingContext_ptr nc) = 0;
 
   /**
-   * This is a version of <rebind> specifically for naming contexts,
+   * This is a version of @c rebind specifically for naming contexts,
    * so that they can participate in name resolution when compound
    * names are passed.
    */
@@ -316,7 +316,7 @@ public:
   virtual CosNaming::NamingContext_ptr bind_new_context (const CosNaming::Name &n) = 0;
 
   /**
-   * Delete the naming context.  The user should take care to <unbind> any
+   * Delete the naming context.  The user should take care to @c unbind any
    * bindings in which the given context is bound to some names, to
    * avoid dangling references when invoking <destroy> operation.
    * NOTE: <destroy> is a no-op on the root context.
@@ -326,10 +326,10 @@ public:
   virtual void destroy () = 0;
 
   /**
-   * Returns at most the requested number of bindings <how_many> in
-   * <bl>.  If the naming context contains additional bindings, they
+   * Returns at most the requested number of bindings @c how_many in
+   * @c bl.  If the naming context contains additional bindings, they
    * are returned with a BindingIterator.  In the naming context does
-   * not contain any additional bindings <bi> returned as null.
+   * not contain any additional bindings @c bi returned as null.
    */
   virtual void list (CORBA::ULong how_many,
                      CosNaming::BindingList_out &bl,

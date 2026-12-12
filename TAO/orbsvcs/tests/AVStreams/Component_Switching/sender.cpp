@@ -85,11 +85,11 @@ Sender_StreamEndPoint::set_protocol_object (const char *flowname,
   Connection_Manager &connection_manager =
     SENDER::instance ()->connection_manager ();
 
-  /// Add to the map of protocol objects.
+  // Add to the map of protocol objects.
   connection_manager.protocol_objects ().bind (flowname,
                                                object);
 
-  /// Store the related streamctrl.
+  // Store the related streamctrl.
   connection_manager.add_streamctrl (flowname,
                                      this);
 
@@ -99,8 +99,8 @@ Sender_StreamEndPoint::set_protocol_object (const char *flowname,
 CORBA::Boolean
 Sender_StreamEndPoint::handle_preconnect (AVStreams::flowSpec &flowspec)
 {
-  /// If another receiver of the same flowname is in the map, destroy
-  /// the old stream.
+  // If another receiver of the same flowname is in the map, destroy
+  // the old stream.
   for (CORBA::ULong i = 0;
        i < flowspec.length ();
        i++)
@@ -116,12 +116,12 @@ Sender_StreamEndPoint::handle_preconnect (AVStreams::flowSpec &flowspec)
       int result =
         connection_manager.protocol_objects ().find (flowname);
 
-      /// If the flowname is found.
+      // If the flowname is found.
       if (result == 0)
         {
           ACE_DEBUG ((LM_DEBUG, "\nSender switching distributers\n\n"));
 
-          /// Destroy old stream with the same flowname.
+          // Destroy old stream with the same flowname.
           connection_manager.destroy (flowname);
         }
     }
@@ -167,7 +167,7 @@ int
 Sender::parse_args (int argc,
                     ACE_TCHAR *argv[])
 {
-  /// Parse command line arguments
+  // Parse command line arguments
   ACE_Get_Opt opts (argc, argv, ACE_TEXT("s:f:r:d"));
 
   int c;
@@ -199,20 +199,20 @@ int
 Sender::init (int argc,
               ACE_TCHAR *argv[])
 {
-  /// Initialize the endpoint strategy with the orb and poa.
+  // Initialize the endpoint strategy with the orb and poa.
   int result =
     this->endpoint_strategy_.init (TAO_AV_CORE::instance ()->orb (),
                                    TAO_AV_CORE::instance ()->poa ());
   if (result != 0)
     return result;
 
-  /// Initialize the connection manager.
+  // Initialize the connection manager.
   result =
     this->connection_manager_.init (TAO_AV_CORE::instance ()->orb ());
   if (result != 0)
     return result;
 
-  /// Parse the command line arguments
+  // Parse the command line arguments
   result =
     this->parse_args (argc,
                       argv);
@@ -246,12 +246,12 @@ Sender::init (int argc,
     ACE_DEBUG ((LM_DEBUG,
                 "File opened successfully\n"));
 
-  /// Register the sender mmdevice object with the ORB
+  // Register the sender mmdevice object with the ORB
   ACE_NEW_RETURN (this->sender_mmdevice_,
                   TAO_MMDevice (&this->endpoint_strategy_),
                   -1);
 
-  /// Servant Reference Counting to manage lifetime
+  // Servant Reference Counting to manage lifetime
   PortableServer::ServantBase_var safe_mmdevice =
     this->sender_mmdevice_;
 
@@ -263,17 +263,17 @@ Sender::init (int argc,
   this->connection_manager_.bind_to_receivers (this->sender_name_,
                                                mmdevice.in ());
 
-  /// Connect to the receivers
+  // Connect to the receivers
   this->connection_manager_.connect_to_receivers ();
 
   return 0;
 }
 
-/// Method to send data at the specified rate
+// Method to send data at the specified rate
 int
 Sender::pace_data ()
 {
-  /// The time that should lapse between two consecutive frames sent.
+  // The time that should lapse between two consecutive frames sent.
   ACE_Time_Value inter_frame_time;
 
   /// The time between two consecutive frames.
@@ -288,7 +288,7 @@ Sender::pace_data ()
 
   try
     {
-      /// The time taken for sending a frame and preparing for the next frame
+      // The time taken for sending a frame and preparing for the next frame
       ACE_High_Res_Timer elapsed_timer;
 
       /// Continue to send data till the file is read to the end.
@@ -330,14 +330,14 @@ Sender::pace_data ()
 
           if (this->frame_count_ > 1)
             {
-              ///
-              /// Second frame and beyond
-              ///
+              //
+              // Second frame and beyond
+              //
 
-              /// Stop the timer that was started just before the previous frame was sent.
+              // Stop the timer that was started just before the previous frame was sent.
               elapsed_timer.stop ();
 
-              /// Get the time elapsed after sending the previous frame.
+              // Get the time elapsed after sending the previous frame.
               ACE_Time_Value elapsed_time;
               elapsed_timer.elapsed_time (elapsed_time);
 
@@ -346,12 +346,12 @@ Sender::pace_data ()
                             "Elapsed Time = %d\n",
                             elapsed_time.msec ()));
 
-              /// Check to see if the inter frame time has elapsed.
+              // Check to see if the inter frame time has elapsed.
               if (elapsed_time < inter_frame_time)
                 {
-                  /// Inter frame time has not elapsed.
+                  // Inter frame time has not elapsed.
 
-                  /// Calculate the time to wait before the next frame needs to be sent.
+                  // Calculate the time to wait before the next frame needs to be sent.
                   ACE_Time_Value wait_time (inter_frame_time - elapsed_time);
 
                   if (TAO_debug_level > 0)
@@ -365,13 +365,13 @@ Sender::pace_data ()
                 }
             }
 
-          /// Start timer before sending the frame.
+          // Start timer before sending the frame.
           elapsed_timer.start ();
 
           Connection_Manager::Protocol_Objects &protocol_objects =
             this->connection_manager_.protocol_objects ();
 
-          /// Send frame to all receivers.
+          // Send frame to all receivers.
           for (Connection_Manager::Protocol_Objects::iterator iterator = protocol_objects.begin ();
                iterator != protocol_objects.end ();
                ++iterator)
@@ -390,7 +390,7 @@ Sender::pace_data ()
                       "Sender::pace_data frame %d was sent successfully\n",
                       ++this->frame_count_));
 
-          /// Reset the message block.
+          // Reset the message block.
           this->mb_.reset ();
         } /// end while
 
@@ -409,24 +409,6 @@ Sender::connection_manager ()
   return this->connection_manager_;
 }
 
-//  void
-//  Sender::add_stream ()
-//  {
-//    this->stream_count_++;
-//  }
-
-//  void
-//  Sender::remove_stream ()
-//  {
-//    this->stream_count_--;
-//  }
-
-//  int
-//  Sender::stream_alive ()
-//  {
-//    return this->stream_count_;
-//  }
-
 int
 ACE_TMAIN (int argc,
       ACE_TCHAR *argv[])
@@ -438,7 +420,7 @@ ACE_TMAIN (int argc,
       CORBA::Object_var obj
         = orb->resolve_initial_references ("RootPOA");
 
-      ///Get the POA_var object from Object_var
+      //Get the POA_var object from Object_var
       PortableServer::POA_var root_poa
         = PortableServer::POA::_narrow (obj.in ());
 
@@ -447,7 +429,7 @@ ACE_TMAIN (int argc,
 
       mgr->activate ();
 
-      /// Initialize the AV Stream components.
+      // Initialize the AV Stream components.
       TAO_AV_CORE::instance ()->init (orb.in (),
                                       root_poa.in ());
 

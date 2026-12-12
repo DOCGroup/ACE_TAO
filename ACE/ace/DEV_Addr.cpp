@@ -46,8 +46,6 @@ ACE_DEV_Addr::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-// Do nothing constructor.
-
 ACE_DEV_Addr::ACE_DEV_Addr ()
   : ACE_Addr (AF_DEV, sizeof this->devname_)
 {

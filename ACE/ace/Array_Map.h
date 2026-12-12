@@ -90,7 +90,7 @@ template<typename Key, typename Value, class EqualTo = std::equal_to<Key>,
 class ACE_Array_Map
 {
 public:
-  // STL-style typedefs/traits.
+  /// STL-style typedefs/traits.
   using key_type = Key;
   using mapped_type = Value;
   using data_type = Value;
@@ -107,7 +107,6 @@ public:
   using reverse_iterator = std::reverse_iterator<iterator>;
   using const_reverse_iterator = std::reverse_iterator<const_iterator>;
 
-  /// Default Constructor.
   /**
    * Create an empty map with a preallocated buffer of size @a s.
    */
@@ -119,7 +118,6 @@ public:
   ACE_Array_Map (ACE_Array_Map const & map);
   ACE_Array_Map & operator= (ACE_Array_Map const & map);
 
-  /// Destructor.
   ~ACE_Array_Map ();
 
   /**
@@ -127,24 +125,24 @@ public:
    *
    * Forward iterator accessors.
    */
-  //@{
+  /// @{
   iterator begin ();
   iterator end   ();
   const_iterator begin () const;
   const_iterator end   () const;
-  //@}
+  /// @}
 
   /**
    * @name Reverse Iterator Accessors
    *
    * Reverse iterator accessors.
    */
-  //@{
+  /// @{
   reverse_iterator rbegin ();
   reverse_iterator rend   ();
   const_reverse_iterator rbegin () const;
   const_reverse_iterator rend   () const;
-  //@}
+  /// @}
 
   /// Return current size of map.
   /**
@@ -156,14 +154,16 @@ public:
   size_type max_size () const;
 
   /// Return @c true if the map is empty, else @c false.
-  bool is_empty () const;  // ACE style
+  /// ACE-style empty check.
+  bool is_empty () const;
 
   /**
    * Return @c true if the map is empty, else @c false.  We recommend
    * using @c is_empty() instead since it's more consistent with the
    * ACE container naming conventions.
    */
-  bool empty () const;  // STL style
+  /// STL-style empty check.
+  bool empty () const;
 
   /// Swap the contents of this map with the given @a map in an
   /// exception-safe manner.
@@ -201,7 +201,7 @@ public:
 
   /// Clear contents of map.
   /**
-   * @note This a constant time (O(1)) operation.
+   * @note This is a constant-time (O(1)) operation.
    */
   void clear ();
 
@@ -210,7 +210,7 @@ public:
    *
    * Search the map for data corresponding to key @a k.
    */
-  //@{
+  /// @{
   /**
    * @return @c end() if data corresponding to key @a k is not in the
    *         map.
@@ -222,7 +222,7 @@ public:
    *         map.
    */
   const_iterator find (key_type const & k) const;
-  //@}
+  /// @}
 
   /// Count the number of elements corresponding to key @a k.
   /**

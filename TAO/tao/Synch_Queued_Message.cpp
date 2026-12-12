@@ -67,7 +67,7 @@ TAO_Synch_Queued_Message::fill_iov (int iovcnt_max,
       // Check if this block has any data to be sent.
       if (message_block_length > 0)
         {
-              // Collect the data in the iovec.
+          // Collect the data in the iovec.
           iov[iovcnt].iov_base = message_block->rd_ptr ();
           iov[iovcnt].iov_len  = static_cast<u_long> (message_block_length);
 

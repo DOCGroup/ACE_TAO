@@ -35,18 +35,14 @@ class My_Test_Object :
 {
 public:
   My_Test_Object (CORBA::Short id = 0);
-  // Constructor.
 
   ~My_Test_Object ();
-  // Destructor.
 
-  // = Interface implementation accessor methods.
-
+  /// Sets the test object's id.
   void id (CORBA::Short id);
-  // Sets id.
 
+  /// Gets the test object's id.
   CORBA::Short id ();
-  // Gets id.
 
 private:
   short id_;

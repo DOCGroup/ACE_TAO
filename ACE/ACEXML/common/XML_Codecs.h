@@ -35,13 +35,13 @@
 class ACEXML_Export ACEXML_Base64 : public ACE_Base64
 {
 public:
-  //@{
+  /// @{
   /**
    * Encodes a stream of octets to Base64 data
    *
    * @param input Binary data in ACEXML_Char stream.
    * @param output_len Length of the encoded Base64 ACEXML_Char stream.
-   * @return Encoded Base64 data in ACEXML_Char stream or NULL if input data
+   * @return Encoded Base64 data in ACEXML_Char stream or nullptr if input data
    *         cannot be encoded.
    */
 
@@ -52,13 +52,13 @@ public:
    *
    * @param input Encoded Base64 data in ACEXML_Char stream.
    * @param output_len Length of the binary ACEXML_Char stream.
-   * @return Binary data in ACEXML_Char stream or NULL if input data cannot
-   *         be encoded.
+   * @return Binary data in ACEXML_Char stream or nullptr if input data cannot
+   *         be decoded.
    */
   static ACEXML_Char* decode (const ACEXML_Char* input,
                               size_t* output_len);
 
-  //@}
+  /// @}
 };
 
 

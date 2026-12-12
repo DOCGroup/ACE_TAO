@@ -51,7 +51,7 @@ HTTP_URL::send_request ()
                        "Host: %s\r\n\r\n",
                        this->url_addr ().get_host_name ());
 
-      // IMP: The length of teh command has to be sent!
+      // The complete Host header must be sent.
       ssize_t retval =
         this->stream ().send_n (cmd_ptr.get (),
                                 ACE_OS::strlen (cmd_ptr.get ()),
@@ -79,5 +79,4 @@ HTTP_URL::destroy ()
 {
   delete this;
   return 0;
-  // Commit suicide!
 }

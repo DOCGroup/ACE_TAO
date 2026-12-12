@@ -9,7 +9,6 @@
 #include "Stock_PriorityMapping.h"
 #include "Stock_Database.h"
 
-// Implementation skeleton constructor
 Stock_StockBroker_i::Stock_StockBroker_i (CORBA::ORB_ptr orb,
                                           Stock::StockDistributor_ptr dist,
                                           const char *stock_name)

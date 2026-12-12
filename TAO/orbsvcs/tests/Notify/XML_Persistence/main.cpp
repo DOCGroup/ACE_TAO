@@ -307,7 +307,7 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
         return -1;
       }
 
-      // Force a change, which should write out a new abc.xml.
+          // Force a change, which should write out a new abc.xml.
       ecf->save_topology ();
 
       ecf->destroy();

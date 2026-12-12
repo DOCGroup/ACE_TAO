@@ -41,7 +41,7 @@ namespace TAO
      *
      * An method is provided to retrieve a "copy" of the "dispatchable"
      * request that was saved off during visitation.  A nil reference
-     * (ie, a NULL pointer) will be returned if no dispatchable request
+     * (ie, a null pointer) will be returned if no dispatchable request
      * was found.
      *
      */
@@ -65,7 +65,7 @@ namespace TAO
       /// remove_flag alone otherwise.
       bool visit_request(TP_Request* request, bool& remove_flag) override;
 
-      /// This returns a "copy" of the located request, or 0 if no request
+      /// This returns a "copy" of the located request, or nullptr if no request
       /// was located.
       TP_Request* request();
 

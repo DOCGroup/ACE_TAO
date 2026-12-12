@@ -30,14 +30,13 @@
 class URL_Visitor_Factory
 {
 public:
-  /// Destructor.
   virtual ~URL_Visitor_Factory ();
 
-  /// Factory Method that makes the appropriate type of <URL_Visitor>.
+  /// Factory Method that makes the appropriate type of @c URL_Visitor.
   virtual URL_Visitor *make_visitor () = 0;
 
   /// Factory Method that makes the appropriate type of
-  /// <Command_Processor>.
+  /// @c Command_Processor.
   virtual Command_Processor *make_command_processor () = 0;
 };
 

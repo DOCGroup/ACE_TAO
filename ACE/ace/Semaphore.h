@@ -64,7 +64,7 @@ public:
   int acquire (ACE_Time_Value &tv);
 
   /**
-   * If @a tv == 0 then call <acquire()> directly.  Otherwise, Block
+   * If @a tv == 0 then call @c acquire() directly. Otherwise, block
    * the thread until the semaphore count becomes greater than 0
    * (at which point it is decremented) or until @a tv times out (in
    * which case -1 is returned and @c errno == @c ETIME).  Note that
@@ -91,14 +91,14 @@ public:
   int release (unsigned int release_count);
 
   /**
-   * Acquire semaphore ownership.  This calls <acquire> and is only
+   * Acquire semaphore ownership.  This calls @c acquire and is only
    * here to make the ACE_Semaphore interface consistent with the
    * other synchronization APIs.
    */
   int acquire_read ();
 
   /**
-   * Acquire semaphore ownership.  This calls <acquire> and is only
+   * Acquire semaphore ownership.  This calls @c acquire and is only
    * here to make the ACE_Semaphore interface consistent with the
    * other synchronization APIs.
    */
@@ -106,7 +106,7 @@ public:
 
   /**
    * Conditionally acquire semaphore (i.e., won't block).  This calls
-   * <tryacquire> and is only here to make the ACE_Semaphore
+   * @c tryacquire and is only here to make the ACE_Semaphore
    * interface consistent with the other synchronization APIs.
    * Returns -1 on failure.  If we "failed" because someone else
    * already had the lock, @c errno is set to @c EBUSY.
@@ -115,7 +115,7 @@ public:
 
   /**
    * Conditionally acquire semaphore (i.e., won't block).  This calls
-   * <tryacquire> and is only here to make the ACE_Semaphore
+   * @c tryacquire and is only here to make the ACE_Semaphore
    * interface consistent with the other synchronization APIs.
    * Returns -1 on failure.  If we "failed" because someone else
    * already had the lock, @c errno is set to @c EBUSY.

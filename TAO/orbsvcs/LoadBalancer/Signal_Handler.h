@@ -42,7 +42,6 @@
 class TAO_LB_Signal_Handler : public ACE_Task_Base
 {
 public:
-  /// Constructor.
   TAO_LB_Signal_Handler (CORBA::ORB_ptr orb,
                          PortableServer::POA_ptr poa);
 

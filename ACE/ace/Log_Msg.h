@@ -317,13 +317,13 @@ public:
    * implementation. By exporting the lock, applications can hold the
    * lock atomically over a number of calls to ACE_Log_Msg.
    */
-  //@{
+  /// @{
   /// Acquire the internal lock.
   int acquire ();
 
   /// Release the internal lock.
   int release ();
-  //@}
+  /// @}
 
   /// Call after doing a @c fork() to resynchronize the process id and
   /// @c program_name_ variables.

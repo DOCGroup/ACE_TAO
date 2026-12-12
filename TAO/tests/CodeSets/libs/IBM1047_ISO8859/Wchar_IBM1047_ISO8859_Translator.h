@@ -30,7 +30,7 @@ extern IBM1047_ISO8859_Export ACE_CDR::WChar Wchar_from_IBM1047[257];
 // ****************************************************************
 
 /**
- * @class ACE_Char_IBM1047_ISO8859
+ * @class WIBM1047_ISO8859
  *
  * @brief Codeset translation specialization.
  *

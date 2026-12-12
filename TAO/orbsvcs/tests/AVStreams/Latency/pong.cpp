@@ -100,7 +100,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
       ping_protocols[0] = CORBA::string_dup ("UDP=localhost:12345");
     }
 
-  // Indicates successful parsing of the command line
   return 0;
 }
 
@@ -221,7 +220,6 @@ Pong_Recv::get_callback (const char *,
 int
 Pong_Recv_Callback::handle_stop ()
 {
-  // ACE_DEBUG ((LM_DEBUG,"Pong_Recv_Callback::stop"));
   TAO_AV_CORE::instance ()->orb ()->shutdown ();
   return 0;
 }

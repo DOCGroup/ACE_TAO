@@ -30,7 +30,6 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_DEV_Connector
 {
 public:
-  /// Default constructor.
   ACE_DEV_Connector ();
 
   /**
@@ -46,8 +45,8 @@ public:
    * @a local_sap is the value of local address to bind to.  If it's
    * the default value of ACE_Addr::sap_any then the user is letting
    * the OS do the binding.  If @a reuse_addr == 1 then the
-   * <local_addr> is reused, even if it hasn't been cleanedup yet.
-   * The @a flags and @a perms arguments are passed down to the <open>
+   * @c local_addr is reused, even if it hasn't been cleanedup yet.
+   * The @a flags and @a perms arguments are passed down to the @c open
    * method.
    */
   ACE_DEV_Connector (ACE_DEV_IO &new_io,
@@ -71,8 +70,8 @@ public:
    * @a local_sap is the value of local address to bind to.  If it's
    * the default value of ACE_Addr::sap_any then the user is letting
    * the OS do the binding.  If @a reuse_addr == 1 then the
-   * <local_addr> is reused, even if it hasn't been cleanedup yet.
-   * The @a flags and @a perms arguments are passed down to the <open>
+   * @c local_addr is reused, even if it hasn't been cleanedup yet.
+   * The @a flags and @a perms arguments are passed down to the @c open
    * method.
    */
   int connect (ACE_DEV_IO &new_io,
@@ -92,9 +91,11 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
-  // = Meta-type info
+  /// @name Meta-type traits
+  /// @{
   using PEER_ADDR = ACE_DEV_Addr;
   using PEER_STREAM = ACE_DEV_IO;
+  /// @}
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

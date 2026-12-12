@@ -37,14 +37,7 @@ public:
   int handle_destroy () override;
 };
 
-/**
- * @class FTP_Server_StreamEndPoint
- *
- * @brief Defines the aplication stream endpoint
- *
- * This is the class that overrides the tao_server_enpodint to handle
- * pre and post connect processing.
- */
+/// Server stream endpoint providing the application callback.
 class FTP_Server_StreamEndPoint : public TAO_Server_StreamEndPoint
 {
 public:
@@ -57,14 +50,7 @@ private:
   FTP_Server_Callback callback_;
 };
 
-/**
- * @class Server
- *
- * @brief Defines the server application class.
- *
- * The actual server program that acts as the ftp server that receives data
- * sent by the ftp client.
- */
+/// Server application receiving the streamed file.
 class Server
 {
 public:

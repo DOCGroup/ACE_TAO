@@ -81,7 +81,7 @@ private:
 /**
  * @class Grid_Factory_i
  *
- * Create a <Grid>.
+ * Create a @c Grid.
  */
 class Grid_Factory_i : public POA_Grid_Factory
 {

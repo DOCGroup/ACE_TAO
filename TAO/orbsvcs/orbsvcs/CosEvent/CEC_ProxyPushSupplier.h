@@ -45,11 +45,11 @@ class TAO_CEC_TypedEventChannel;
  * remember that this class is used to communicate with a
  * PushConsumer, so, in effect, this is the ambassador for a
  * consumer inside the event channel.
- * = MEMORY MANAGEMENT
+ * @par Memory Management
  * It does not assume ownership of the TAO_CEC_Dispatching object.
  * It makes a copy of the ConsumerQOS and the consumer object
  * reference.
- * = LOCKING
+ * @par Locking
  * Locking is strategized, the event channel acts as a factory for
  * the locking strategies.
  */
@@ -59,7 +59,6 @@ public:
   using _ptr_type = CosEventChannelAdmin::ProxyPushSupplier_ptr;
   using _var_type = CosEventChannelAdmin::ProxyPushSupplier_var;
 
-  /// constructor...
   TAO_CEC_ProxyPushSupplier (TAO_CEC_EventChannel* event_channel,
                              const ACE_Time_Value &timeout);
 
@@ -69,7 +68,6 @@ public:
                              const ACE_Time_Value &timeout);
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
-  /// destructor...
   ~TAO_CEC_ProxyPushSupplier () override;
 
   TAO_CEC_ProxyPushSupplier (TAO_CEC_ProxyPushSupplier const &) = delete;
@@ -90,7 +88,7 @@ public:
   /**
    * Return the consumer object reference. It returns nil() if it has
    * not connected yet.
-   * NOTE: This method does not return a new reference!!! Doing so
+   * @note This method does not return a new reference!!! Doing so
    * will increase the locking overhead on the critical path.
    */
   CosEventComm::PushConsumer_ptr consumer () const;
@@ -121,7 +119,8 @@ public:
    */
   CORBA::Boolean consumer_non_existent (CORBA::Boolean_out disconnected);
 
-  // = The CosEventChannelAdmin::ProxyPushSupplier methods...
+  /// @name The CosEventChannelAdmin::ProxyPushSupplier methods
+  /// @{
   void connect_push_consumer (CosEventComm::PushConsumer_ptr push_consumer) override;
   void disconnect_push_supplier () override;
 
@@ -129,11 +128,14 @@ public:
   CORBA::ULong _incr_refcnt ();
   CORBA::ULong _decr_refcnt ();
 
-  // = The Servant methods
+  /// @}
+  /// @name The Servant methods
+  /// @{
   PortableServer::POA_ptr _default_POA () override;
   void _add_ref () override;
   void _remove_ref () override;
 
+  /// @}
 protected:
   /// Set the consumer, used by some implementations to change the
   /// policies used when invoking operations on the consumer.

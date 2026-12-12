@@ -24,7 +24,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_FT_Naming_Replication_Manager;
 
 /**
- * @class FT_TAO_Storable_Naming_Context
+ * @class TAO_FT_Storable_Naming_Context
  *
  * @brief This class specializes the TAO_Storable_Naming_Context
  * 'ConcreteImplementor' in the Bridge pattern architecture of the
@@ -56,8 +56,7 @@ public:
    */
   CORBA::Object_ptr resolve (CosNaming::Name const &n) override;
 
-  // Set the Naming Manager as a static so that it is available for all
-  // naming context implementations.
+  /// Set the Naming Manager shared by all naming context implementations.
   static void set_naming_manager (TAO_FT_Naming_Manager *mgr_impl);
 
   bool is_object_group (const CORBA::Object_ptr obj) const;

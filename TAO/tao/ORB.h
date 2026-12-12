@@ -244,8 +244,8 @@ namespace CORBA
 
     void create_environment (CORBA::Environment_ptr &new_env);
 
-    // The following are not implemented and just throw
-    // CORBA::NO_IMPLEMENT.
+    /// The following are not implemented and just throw
+    /// CORBA::NO_IMPLEMENT.
 
     void create_context_list (CORBA::ContextList_ptr &ctxtlist);
 
@@ -350,8 +350,6 @@ namespace CORBA
 
 #endif /* TAO_HAS_MINIMUM_CORBA */
 
-    // = ORB event loop methods.
-
     /**
      * Instructs the ORB to initialize itself and run its event loop in
      * the current thread, not returning until the ORB has shut down.
@@ -407,7 +405,7 @@ namespace CORBA
 
     /**
      * This operation performs an implementation-defined unit of work.
-     * Note that the default behavior is to block if the unit of work
+     * @note The default behavior is to block if the unit of work
      * is not present; this behavior can be modified by passing an
      * appropriate @c ACE_Time_Value as described in run().
      **/
@@ -426,8 +424,9 @@ namespace CORBA
     void shutdown (CORBA::Boolean wait_for_completion = false);
 
     /**
-     * Explicitly destroy the ORB, releasing any resources.  Note that
-     * TAO *cannot* implicitly release the resources even if you have
+     * Explicitly destroy the ORB, releasing any resources.
+     *
+     * @note TAO *cannot* implicitly release the resources even if you have
      * destroyed all the references to a particular ORB since
      * CORBA::ORB_init() is required to return the same pointer if
      * called with the same ORBid, only after ORB::destroy() is called
@@ -476,10 +475,6 @@ namespace CORBA
                                      const CORBA::Any& val);
 #endif
 
-    // ----------------------------------------------------------------
-    // = TAO-specific extensions to the CORBA specification.
-    // ----------------------------------------------------------------
-
 #if !defined(CORBA_E_MICRO)
     /// Create an empty policy, usually to be filled in later by
     /// demarshaling.
@@ -515,7 +510,6 @@ namespace CORBA
     // We must be created via the @c CORBA::ORB_init() function.
     ORB (TAO_ORB_Core *orb_core);
 
-    /// Destructor
     /**
      * Protected destructor to enforce proper memory management
      * through the reference counting mechanism.

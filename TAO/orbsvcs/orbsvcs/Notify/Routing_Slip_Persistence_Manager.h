@@ -80,8 +80,8 @@ public:
   /// Persistent_File_Allocator.
   bool remove();
 
-  /////////////////////////////////////////
-  // Methods to be used during reload only.
+  /// @name Methods used during reload
+  /// @{
 
   /// \brief Call this method to recover data during event reload.
   ///
@@ -97,10 +97,11 @@ public:
   /// method to get the next RSPM.  It returns a null pointer
   /// when all persistent events have been reloaded.
   Routing_Slip_Persistence_Manager * load_next ();
+  /// @}
 
-  /////////////////////////
-  // Implementation methods.
-  // Should not be called by Routing_Slip
+  /// @name Routing slip implementation methods
+  /// Should not be called by Routing_Slip.
+  /// @{
 
   /// \brief Commit root data to disk, which should only be done for a root node.
   bool store_root();
@@ -115,6 +116,7 @@ public:
 
   /// \brief During cleanup for shut down, release all chained RSPMs.
   void release_all ();
+  /// @}
 
 private:
   /**

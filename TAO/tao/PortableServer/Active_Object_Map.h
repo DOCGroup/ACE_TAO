@@ -48,7 +48,6 @@ struct TAO_Active_Object_Map_Entry;
 class TAO_Active_Object_Map
 {
 public:
-  /// Constructor.
   TAO_Active_Object_Map (
     int user_id_policy,
     int unique_id_policy,
@@ -276,7 +275,6 @@ public:
 class TAO_Id_Uniqueness_Strategy
 {
 public:
-  /// Virtual destructor.
   virtual ~TAO_Id_Uniqueness_Strategy () = default;
 
   /// Must be used with UNIQUE_ID policy.
@@ -296,7 +294,7 @@ public:
                               PortableServer::ObjectId_out user_id) = 0;
 
   /// Must be used with UNIQUE_ID policy.  With the SYSTEM_ID policy,
-  /// <user_id> is actually @a system_id.
+  /// @a user_id is actually @c system_id.
   virtual int
   find_system_id_using_servant (PortableServer::Servant servant,
                                 PortableServer::ObjectId_out system_id,
@@ -351,7 +349,7 @@ public:
                               PortableServer::ObjectId_out user_id) override;
 
   /// Must be used with UNIQUE_ID policy.  With the SYSTEM_ID policy,
-  /// <user_id> is actually @a system_id.
+  /// @a user_id is actually @c system_id.
   int
   find_system_id_using_servant (PortableServer::Servant servant,
                                 PortableServer::ObjectId_out system_id,
@@ -399,7 +397,7 @@ public:
                               PortableServer::ObjectId_out user_id) override;
 
   /// Must be used with UNIQUE_ID policy.  With the SYSTEM_ID policy,
-  /// <user_id> is actually @a system_id.
+  /// @a user_id is actually @c system_id.
   int
   find_system_id_using_servant (PortableServer::Servant servant,
                                 PortableServer::ObjectId_out system_id,
@@ -431,7 +429,6 @@ public:
 class TAO_Lifespan_Strategy
 {
 public:
-  /// Virtual destructor.
   virtual ~TAO_Lifespan_Strategy () = default;
 
   /// Can be used with any policy.
@@ -502,7 +499,6 @@ public:
 class TAO_Id_Assignment_Strategy
 {
 public:
-  /// Virtual destructor.
   virtual ~TAO_Id_Assignment_Strategy () = default;
 
   /// Must be used with SYSTEM_ID policy.
@@ -588,7 +584,6 @@ public:
 class TAO_Id_Hint_Strategy
 {
 public:
-  /// Virtual destructor.
   virtual ~TAO_Id_Hint_Strategy () = default;
 
   /// Find the user id from the system id.
@@ -631,7 +626,6 @@ class TAO_Active_Hint_Strategy : public TAO_Id_Hint_Strategy
 public:
   explicit TAO_Active_Hint_Strategy (CORBA::ULong map_size);
 
-  /// Virtual destructor.
   ~TAO_Active_Hint_Strategy () override = default;
 
   int
@@ -673,7 +667,6 @@ public:
 class TAO_No_Hint_Strategy : public TAO_Id_Hint_Strategy
 {
 public:
-  /// Virtual destructor.
   ~TAO_No_Hint_Strategy () override = default;
 
   int

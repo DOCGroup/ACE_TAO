@@ -9,11 +9,11 @@ public:
   PCB ();
   virtual ~PCB ();
 
-  // Set/get the timer id that is being handled by this instance.
+  /// Set/get the timer id that is being handled by this instance.
   void setID (long timerID);
   long getID () const;
 
-  // Handle a timeout event, cancel, and close.
+  /// Handle a timeout event, cancel, and close.
   virtual int handleEvent (const void *arg);
   virtual int handleCancel ();
   virtual int handleClose ();

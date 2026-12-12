@@ -594,7 +594,7 @@ protected:
   /**
    * Move to the first element of the list. Returns 0 if the list is
    * empty, else 1.
-   * @note the head of the ACE_DLList is actually a null entry, so the
+   * @note The head of the ACE_DLList is actually a null entry, so the
    * first element is actually the 2n'd entry
    */
   int go_head ();
@@ -1017,7 +1017,7 @@ public:
   /**
    * @name Queue-like insert and delete methods
    */
-  //@{
+  /// @{
   /**
    * Insert pointer for a new item at the tail of the list.
    *
@@ -1047,7 +1047,7 @@ public:
    *         an error occurred, or the original pointer inserted was 0.
    */
   T *delete_tail ();
-  //@}
+  /// @}
 
   /**
    * Provide random access to any item in the list.

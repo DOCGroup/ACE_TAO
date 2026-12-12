@@ -37,18 +37,17 @@ class ACE_Static_Svc_Descriptor;
  * NameBindings, change them, remove them and resolve
  * NameBindings
  *
- * Manages a Naming Service .  That represents a persistent
- * string to string mapping for different scopes. The scope of a
- * ACE_Naming_Context may be either local for the calling
- * process (Note : A process is hereby not identified by it's
- * pid, but by it's argv[0]. So different processes (in UNIX
- * syntax) may access the same NameBindings), global for all
- * processes running on one host or global for all processes on
- * the net (that know the address of the net name server
+ * Manages a Naming Service that represents a persistent string-to-string
+ * mapping for different scopes. The scope of an ACE_Naming_Context may be
+ * local to the calling process (where process identity is based on argv[0],
+ * not pid), global to all processes running on one host, or global to all
+ * processes on the network (that know the address of the net name server
  * socket). Strings may be plain character strings or Wide
  * character strings. A Name Binding consists of a name string
  * (that's the key), a value string and an optional type string
  * (no wide chars).
+ * @note On UNIX, different processes with the same argv[0] may access the
+ * same NameBindings.
  */
 class ACE_Export ACE_Naming_Context : public ACE_Service_Object
 {
@@ -69,8 +68,9 @@ public:
   /**
    * Specifies the scope of this namespace, opens and memory-maps the
    * associated file (if accessible) or contacts the dedicated name
-   * server process for NET_LOCAL namespace. Note that @a light
-   * specifies whether or not we want to use
+   * server process for NET_LOCAL namespace.
+   *
+   * @note @a light specifies whether or not we want to use
    * ACE_Lite_MMap_Memory_Pool. By default we use ACE_MMap_Memory_Pool.
    */
   ACE_Naming_Context (Context_Scope_Type scope_in, int light = 0);
@@ -78,8 +78,9 @@ public:
   /**
    * Specifies the scope of this namespace, opens and memory-maps the
    * associated file (if accessible) or contacts the dedicated name
-   * server process for NET_LOCAL namespace. Note that @a light
-   * specifies whether or not we want to use
+   * server process for NET_LOCAL namespace.
+   *
+   * @note @a light specifies whether or not we want to use
    * ACE_Lite_MMap_Memory_Pool. By default we use ACE_MMap_Memory_Pool.
    */
   int open (Context_Scope_Type scope_in = ACE_Naming_Context::PROC_LOCAL,
@@ -96,13 +97,15 @@ public:
   /// file
   ~ACE_Naming_Context () override;
 
-  // = Dynamic initialization hooks.
+  /// @name Dynamic initialization hooks
+  /// @{
   /// Initialize name options and naming context when dynamically
   /// linked.
   int init (int argc, ACE_TCHAR *argv[]) override;
 
   /// Close down the test when dynamically unlinked.
   int fini () override;
+  /// @}
 
   /// Returns information about this context.
   int info (ACE_TCHAR **strp, size_t length) const override;

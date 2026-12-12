@@ -35,12 +35,12 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace ACE_OS {
   /** @name Functions from <cstring>
    *
-   *  Included are the functions defined in <cstring> and their <cwchar>
+   *  Included are the functions defined in @c cstring and their @c cwchar
    *  equivalents.
    *
    *  @todo To be complete, we should add strcoll, and strxfrm.
    */
-  //@{
+  /// @{
   /// Finds characters in a buffer (const void version).
   ACE_NAMESPACE_INLINE_FUNCTION
   const void *memchr (const void *s, int c, size_t len);
@@ -405,7 +405,7 @@ namespace ACE_OS {
   ACE_NAMESPACE_INLINE_FUNCTION
   wchar_t *strtok (wchar_t *s, const wchar_t *tokens);
 #endif /* ACE_HAS_WCHAR && !ACE_LACKS_WCSTOK */
-  //@}
+  /// @}
 
   /// Finds the next token in a string (safe char version).
   ACE_NAMESPACE_INLINE_FUNCTION

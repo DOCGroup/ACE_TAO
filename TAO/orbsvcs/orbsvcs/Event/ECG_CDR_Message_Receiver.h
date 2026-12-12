@@ -141,7 +141,7 @@ class TAO_RTEvent_Serv_Export TAO_ECG_CDR_Message_Receiver
 {
 public:
   /// Initialization and termination methods.
-  //@{
+  /// @{
   TAO_ECG_CDR_Message_Receiver (CORBA::Boolean check_crc);
   ~TAO_ECG_CDR_Message_Receiver ();
 
@@ -152,18 +152,18 @@ public:
   void init (TAO_ECG_Refcounted_Endpoint ignore_from
              /* , ACE_Lock *lock = 0 */);
 
-  // Shutdown the component: close down the request map, etc.
+  /// Shutdown the component: close down the request map, etc.
   void shutdown ();
-  //@}
+  /// @}
 
   /// Main method: read the data from @a dgram and either pass ready data
-  /// to @a cdr_processor or update the <request_map_> if the request
+  /// to @a cdr_processor or update the @c request_map_ if the request
   /// is not yet complete.
   /**
    * Returns 1 if data was read successfully and accepted by
-   * <cdr_processor> without errors.
+   * @c cdr_processor without errors.
    * Returns 0 if there were no errors, but no data has been passed to
-   * <cdr_processor>, either due to request being incomplete (not all
+   * @c cdr_processor, either due to request being incomplete (not all
    * fragments received), or it being a duplicate.
    * Returns -1 if there were errors.
    */
@@ -188,12 +188,12 @@ private:
                                            ACE_Null_Mutex>;
 
 private:
-  /// Returns 1 on success, 0 if <request_id> has already been
+  /// Returns 1 on success, 0 if @c request_id has already been
   /// received or is below current request range, and -1 on error.
   int mark_received (const ACE_INET_Addr &from,
                      CORBA::ULong request_id);
 
-  /// Returns 1 if complete request is received and <event> is
+  /// Returns 1 if complete request is received and @c event is
   /// populated, 0 if request has only partially been received or is a
   /// duplicate, and -1 on error.
   int process_fragment (const ACE_INET_Addr &from,
@@ -212,7 +212,7 @@ private:
   /// partially received.
   Request_Map request_map_;
 
-  /// Serializes use of <request_map_>.
+  /// Serializes use of @c request_map_.
   //  ACE_Lock* lock_;
 
   /// Size of a fragmented requests array, i.e., max number of
@@ -256,15 +256,15 @@ public:
   Requests ();
   ~Requests ();
 
-  /// Allocates and initializes <fragmented_requests_>.
+  /// Allocates and initializes @c fragmented_requests_.
   int init (size_t size, size_t min_purge_count);
 
-  /// Returns pointer to a <fragmented_requests_> element
-  /// representing <request_id>.
+  /// Returns pointer to a @c fragmented_requests_ element
+  /// representing @c request_id.
   /**
-   * If <request_id> < <id_range_low> return 0.
-   * If <request_id> > <id_range_high>, shift the range so it
-   * includes <request_id>, purging incomplete requests as needed.
+   * If @c request_id is less than @c id_range_low, return 0.
+   * If @c request_id is greater than @c id_range_high, shift the range so it
+   * includes @c request_id, purging incomplete requests as needed.
    */
   TAO_ECG_UDP_Request_Entry ** get_request (CORBA::ULong request_id);
 
@@ -289,10 +289,10 @@ private:
 
   /// The range of request ids, currently represented in
   /// <fragmented_requests>.
-  //@{
+  /// @{
   CORBA::ULong id_range_low_;
   CORBA::ULong id_range_high_;
-  //@}
+  /// @}
 
   /// Minimum range shifting amount.
   size_t min_purge_count_;

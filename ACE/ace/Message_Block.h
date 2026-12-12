@@ -69,7 +69,7 @@ public:
     /// Undifferentiated protocol control
     MB_PROTO    = 0x02,
 
-    // = Control messages
+    /// Control messages.
     /// Line break (regular and priority)
     MB_BREAK    = 0x03,
     /// Pass file pointer
@@ -107,7 +107,7 @@ public:
     /// Post an event to an event queue
     MB_PCEVENT  = 0x8b,
 
-    // = Message class masks
+    /// Message class masks.
     /// Normal priority message mask
     MB_NORMAL   = 0x00,
     /// High priority control message mask
@@ -393,10 +393,10 @@ public:
   int copy (const char *buf);
 
   /// Normalizes data in the top-level Message_Block to align with the base,
-  /// i.e., it "shifts" the data pointed to by <rd_ptr> down to the <base> and
-  /// then readjusts <rd_ptr> to point to <base> and <wr_ptr> to point
-  /// to <base> + the length of the moved data.  Returns -1 and does
-  /// nothing if the <rd_ptr> is > <wr_ptr>, else 0 on success.
+  /// i.e., it "shifts" the data pointed to by @c rd_ptr down to the @c base and
+  /// then readjusts @c rd_ptr to point to @c base and @c wr_ptr to point
+  /// to @c base + the length of the moved data.  Returns -1 and does
+  /// nothing if the @c rd_ptr is > @c wr_ptr, else 0 on success.
   int crunch ();
 
   /// Resets the Message Block data to contain nothing, i.e., sets the
@@ -468,7 +468,7 @@ public:
   void wr_ptr (char *ptr);
 
   /// Set the write pointer ahead @a n bytes.  This is used to compute
-  /// the <length> of a message.
+  /// the @c length of a message.
   void wr_ptr (size_t n);
 
   /** @name Message length and size operations
@@ -478,7 +478,7 @@ public:
    * Message size is capacity of the message, including data outside
    * the [rd_ptr,wr_ptr] range.
    */
-  //@{
+  /// @{
   /// Get the length of the message
   size_t length () const;
 
@@ -517,10 +517,10 @@ public:
   /// Get the number of allocated bytes in the top-level Message_Block.
   size_t capacity () const;
 
-  /// Get the number of bytes available after the <wr_ptr_> in the
+  /// Get the number of bytes available after the @c wr_ptr_ in the
   /// top-level Message_Block.
   size_t space () const;
-  //@}
+  /// @}
 
   // = ACE_Data_Block methods.
 
@@ -534,14 +534,14 @@ public:
   /**
    * Set a new data block pointer. The original ACE_Data_Block is released
    * as a result of this call. If you need to keep the original block, call
-   * <replace_data_block> instead. Upon return, this ACE_Message_Block
+   * @c replace_data_block instead. Upon return, this ACE_Message_Block
    * holds a pointer to the new ACE_Data_Block, taking over the reference
    * you held on it prior to the call.
    */
   void data_block (ACE_Data_Block *);
 
   /// Set a new data block pointer. A pointer to the original ACE_Data_Block
-  /// is returned, and not released (as it is with <data_block>).
+  /// is returned, and not released (as it is with @c data_block).
   ACE_Data_Block *replace_data_block (ACE_Data_Block*);
 
   // = The continuation field chains together composite messages.
@@ -558,7 +558,7 @@ public:
   /// Set link to next message.
   void next (ACE_Message_Block *);
 
-  // = Pointer to the Message_Block directly behind in the ACE_Message_Queue.
+  /// Pointer to the Message_Block directly behind in the ACE_Message_Queue.
   /// Get link to prev message.
   ACE_Message_Block *prev () const;
 
@@ -685,9 +685,9 @@ using ACE_Message_Block_Unique_Ptr =
  * ACE_Message_Block's.
  *
  * This data structure is reference counted to maximize
- * sharing.  It also contains the <locking_strategy_> (which
+ * sharing.  It also contains the @c locking_strategy_ (which
  * protects the reference count from race conditions in
- * concurrent programs) and the <allocation_strategy_> (which
+ * concurrent programs) and the @c allocation_strategy_ (which
  * determines what memory pool is used to allocate the memory).
  */
 class ACE_Export ACE_Data_Block
@@ -727,8 +727,8 @@ public:
 
   /**
    * Return a pointer to 1 past the end of the allotted data in a message.
-   * The allotted data may be less than allocated data if <size()> is passed
-   * an argument less than <capacity()>.
+   * The allotted data may be less than allocated data if @c size() is passed
+   * an argument less than @c capacity().
    */
   char *mark () const;
 

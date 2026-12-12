@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    Message_Queue_Notifications_Test.cpp
  *
@@ -9,7 +7,7 @@
  *    The first test illustrates the notification mechanisms in
  *    Message_Queue and its integration with Reactor.
  *
- *    Note the following things about this part of the test:
+ *    @note The following things about this part of the test:
  *
  *    1. Multiple threads are not required.
  *    2. You do not have to explicitly notify the Reactor
@@ -25,8 +23,6 @@
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu> and Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/Reactor.h"
@@ -57,13 +53,14 @@ static constexpr int watermark_iterations = 2 * default_high_water_mark;
 class Message_Handler : public ACE_Task<ACE_NULL_SYNCH>
 {
 public:
-  /// Constructor.
   Message_Handler (ACE_Reactor &reactor);
 
-  // = Demuxing hooks.
+  /// @name Demultiplexing hooks
+  /// @{
   int handle_input (ACE_HANDLE) override;
   int handle_output (ACE_HANDLE fd = ACE_INVALID_HANDLE) override;
   int handle_exception (ACE_HANDLE fd = ACE_INVALID_HANDLE) override;
+  /// @}
 
 private:
   int process_message ();

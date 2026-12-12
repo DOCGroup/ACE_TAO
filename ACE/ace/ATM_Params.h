@@ -60,9 +60,9 @@ class ACE_Export ACE_ATM_Params
 public:
   /**
    * Initialize the data members.  This class combines options from
-   * ACE_SOCK_Connector (@a protocol_family, @a protocol, <type>,
-   * @a protocol_info, <group>, and @a flags) and
-   * ACE_TLI_Connector (<device>, <info>, <rw_flag>, <oflag>, and <udata>)
+   * ACE_SOCK_Connector (@a protocol_family, @a protocol, @c type,
+   * @a protocol_info, @c group, and @a flags) and
+   * ACE_TLI_Connector (@c device, @c info, @c rw_flag, @c oflag, and @c udata)
    * so that either mechanism can be used transparently for ATM.
    */
   ACE_ATM_Params (int rw_flag = 1,
@@ -85,7 +85,6 @@ public:
                     | ACE_FLAG_MULTIPOINT_D_ROOT, // connector by default
                   int reuse_addr = 0);
 
-  /// Destructor.
   ~ACE_ATM_Params ();
 
   /// Get protocol family.

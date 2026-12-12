@@ -25,7 +25,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 /**
  * @class ACE_Bound_Ptr_Counter
  *
- * @brief An ACE_Bound_Ptr_Counter<ACE_LOCK> object encapsulates an
+ * @brief An ACE_Bound_Ptr_Counter&lt;ACE_LOCK&gt; object encapsulates an
  *        object reference count.
  *
  * Do not use this class directly, use ACE_Strong_Bound_Ptr or
@@ -41,7 +41,7 @@ public:
   ACE_Bound_Ptr_Counter (long init_obj_ref_count = 0);
   ~ACE_Bound_Ptr_Counter () = default;
 
-  /// Create a ACE_Bound_Ptr_Counter<ACE_LOCK> and initialize the
+  /// Create an @c ACE_Bound_Ptr_Counter with @c ACE_LOCK and initialize the
   /// reference count to indicate ownership by a strong pointer.
   static ACE_Bound_Ptr_Counter<ACE_LOCK> *create_strong ();
 
@@ -55,7 +55,7 @@ public:
   /// reference count.
   static long detach_strong (ACE_Bound_Ptr_Counter<ACE_LOCK> *counter);
 
-  /// Create a ACE_Bound_Ptr_Counter<ACE_LOCK> and initialize the
+  /// Create an @c ACE_Bound_Ptr_Counter with @c ACE_LOCK and initialize the
   /// reference count to indicate no ownership.
   static ACE_Bound_Ptr_Counter<ACE_LOCK> *create_weak ();
 
@@ -70,7 +70,7 @@ public:
   static bool object_was_deleted (ACE_Bound_Ptr_Counter<ACE_LOCK> *counter);
 
 private:
-  /// Allocate a new ACE_Bound_Ptr_Counter<ACE_LOCK> instance,
+  /// Allocate a new @c ACE_Bound_Ptr_Counter instance with @c ACE_LOCK,
   /// returning NULL if it cannot be created.
   static ACE_Bound_Ptr_Counter<ACE_LOCK> *internal_create (long init_obj_ref_count);
 
@@ -101,6 +101,8 @@ template <class X, class ACE_LOCK> class ACE_Weak_Bound_Ptr;
  * When the last instance of an ACE_Strong_Bound_Ptr that references a
  * particular object is destroyed or overwritten, it will invoke delete
  * on its underlying pointer.
+ * Explicit static and dynamic pointer casts share the reference count;
+ * a failed dynamic cast returns an empty pointer.
  */
 template <class X, class ACE_LOCK>
 class ACE_Strong_Bound_Ptr
@@ -259,7 +261,6 @@ public:
   /// Constructor binds @c this and @a r to the same object.
   ACE_Weak_Bound_Ptr (const ACE_Strong_Bound_Ptr<X, ACE_LOCK> &r);
 
-  /// Destructor.
   ~ACE_Weak_Bound_Ptr ();
 
   /// Assignment operator that binds @c this and @a r to the same object.

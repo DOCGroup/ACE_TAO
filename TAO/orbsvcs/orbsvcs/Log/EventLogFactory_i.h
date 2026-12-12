@@ -50,13 +50,12 @@ class TAO_EventLog_Serv_Export TAO_EventLogFactory_i :
 
 {
 public:
-  //= Initialization and termination code.
-
-  /// Constructor.
+  /// @name Initialization and termination
+  /// @{
   TAO_EventLogFactory_i ();
 
-  /// Destructor.
   ~TAO_EventLogFactory_i () override;
+  /// @}
 
   /// Initialise the EventChannel and obtain a
   /// pointer to it.
@@ -81,17 +80,19 @@ public:
         CORBA::ULongLong max_size,
         DsLogAdmin::CapacityAlarmThresholdList const & thresholds) override;
 
-  // = Implementation of the CosEventChannelAdmin::ConsumerAdmin methods.
+  /// @name CosEventChannelAdmin::ConsumerAdmin methods
+  /// @{
   CosEventChannelAdmin::ProxyPushSupplier_ptr obtain_push_supplier ();
 
   CosEventChannelAdmin::ProxyPullSupplier_ptr obtain_pull_supplier ();
+  /// @}
 
 protected:
   CORBA::RepositoryId create_repositoryid () override;
 
   PortableServer::ServantBase * create_log_servant (DsLogAdmin::LogId id) override;
 
-  /// Our object ref. after <active>ation.
+  /// Our object reference after activation.
   DsLogAdmin::LogMgr_var log_mgr_;
 
   /// The event channel used for log generated events.

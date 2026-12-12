@@ -48,7 +48,6 @@ class TAO_RTPortableServer_Export TAO_RT_POA
   , public virtual TAO_Regular_POA
 {
 public:
-  // RTCORBA specific methods
   CORBA::Object_ptr create_reference_with_priority (const char * intf,
                                                     RTCORBA::Priority priority) override;
 
@@ -66,9 +65,7 @@ public:
                                              PortableServer::Servant p_servant,
                                              RTCORBA::Priority priority) override;
 #endif
-  // End RTCORBA specific methods
 
-  // Standard POA interface methods
   PortableServer::POA_ptr create_POA (const char *adapter_name,
                                       PortableServer::POAManager_ptr poa_manager,
                                       const CORBA::PolicyList &policies) override;
@@ -169,8 +166,6 @@ public:
   CORBA::Object_ptr id_to_reference (const PortableServer::ObjectId &oid) override;
 
   CORBA::OctetSeq *id () override;
-
-  // End standard POA interface methods.
 
   CORBA::PolicyList *client_exposed_policies (CORBA::Short object_priority) override;
 

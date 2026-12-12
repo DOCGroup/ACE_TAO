@@ -38,10 +38,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_AV_Export TAO_AV_Endpoint_Strategy
 {
 public:
-  /// Constructor
   TAO_AV_Endpoint_Strategy ();
 
-  /// Destructor
   virtual ~TAO_AV_Endpoint_Strategy ();
   TAO_AV_Endpoint_Strategy (TAO_AV_Endpoint_Strategy const &) = delete;
   TAO_AV_Endpoint_Strategy &operator= (TAO_AV_Endpoint_Strategy const &) = delete;

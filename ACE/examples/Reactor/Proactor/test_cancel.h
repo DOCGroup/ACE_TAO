@@ -7,6 +7,11 @@
 
 #include "ace/Asynch_IO.h"
 
+/**
+ * @brief Receives network data and writes it to a file.
+ *
+ * ACE_Asynch_Acceptor creates this class when a new connection arrives.
+ */
 class Receiver : public ACE_Service_Handler
 {
   // = TITLE
@@ -35,13 +40,12 @@ protected:
 
 private:
   ACE_Asynch_Read_Stream rs_;
-  // rs (read stream): for reading from a socket
 
+  /// Message block used for reading from the stream.
   ACE_Message_Block mb_;
-  // Message block to read from the stream.
 
+  /// Handle for I/O with the remote peer.
   ACE_HANDLE handle_;
-  // Handle for IO to remote peer
 };
 
 #endif /* _TEST_CANCEL_H */

@@ -50,7 +50,7 @@ class TAO_PortableGroup_Export TAO_GOA :
 public:
   // Methods added by the
   /// @name MIOP specification methods
-  //@{
+  /// @{
   virtual PortableServer::ObjectId * create_id_for_reference (
       CORBA::Object_ptr the_ref);
 
@@ -64,9 +64,10 @@ public:
   virtual void disassociate_reference_with_id (
       CORBA::Object_ptr ref,
       const PortableServer::ObjectId & oid);
-  //@}
+  /// @}
 
-  // Standard POA interface methods
+  /// @name Standard POA interface methods
+  /// @{
   PortableServer::POA_ptr create_POA (const char *adapter_name,
                                       PortableServer::POAManager_ptr poa_manager,
                                       const CORBA::PolicyList &policies);
@@ -149,7 +150,7 @@ public:
 
   CORBA::OctetSeq *id ();
 
-  // End standard POA interface methods.
+  /// @}
 
   TAO_GOA (const String &name,
            PortableServer::POAManager_ptr poa_manager,

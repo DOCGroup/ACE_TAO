@@ -36,7 +36,6 @@
 class TAO_LB_Push_Handler : public ACE_Event_Handler
 {
 public:
-  /// Constructor
   TAO_LB_Push_Handler (CosLoadBalancing::LoadMonitor_ptr monitor,
                        PortableGroup::Location const & location,
                        CosLoadBalancing::LoadManager_ptr manager);

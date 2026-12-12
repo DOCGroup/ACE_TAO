@@ -43,13 +43,12 @@ public:
   }
 
 protected:
+  /// Destructor is protected to ensure instances are created dynamically.
   virtual ~JAWS_Protocol_Handler ();
-  // Try to guarantee this class will be created dynamically.
 
 protected:
+  /// Handles event completion and transitions to the next protocol state.
   void event_complete (const JAWS_Event_Result &result, void *act);
-  // The event completion routine that triggers the transition
-  // to the next Protocol State.
 
   void default_complete (const JAWS_Event_Result &result, void *act)
   {

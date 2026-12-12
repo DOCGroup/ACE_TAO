@@ -77,20 +77,20 @@ public:
                                                            ACE_SOCK_SEQPACK_CONNECTOR>;
 
 protected:
-  // = The TAO_Connector methods, please check the documentation on
-  // Transport_Connector.h
+  /// @name Protected TAO_Connector methods
+  /// See Transport_Connector.h for their documentation.
+  /// @{
   int set_validate_endpoint (TAO_Endpoint *ep) override;
 
   TAO_Transport *make_connection (TAO::Profile_Transport_Resolver *r,
                                   TAO_Transport_Descriptor_Interface &desc,
                                   ACE_Time_Value *timeout = nullptr) override;
 
-  /// More TAO_Connector methods, please check the documentation on
-  /// Transport_Connector.h
   TAO_Profile *make_profile () override;
 
   /// Cancel the passed cvs handler from the connector
   int cancel_svc_handler (TAO_Connection_Handler *svc_handler) override;
+  /// @}
 
 private:
   TAO_SCIOP_Connector (TAO_SCIOP_Connector const &) = delete;

@@ -80,7 +80,6 @@ public:
                     int open_mode = ACE_DEFAULT_SHLIB_MODE,
                     bool close_handle_on_destruction = true);
 
-  /// Copy constructor.
   ACE_DLL (const ACE_DLL &);
 
   /**
@@ -89,17 +88,17 @@ public:
    *        attempt to apply the platform's standard library/DLL prefixes
    *        and suffixes, allowing a simple, unadorned name to be passed
    *        regardless of platform. The set of name transforms is listed
-   *        below. A @i decorator is a platform's name designator for a debug
+   *        below. A @a decorator is a platform's name designator for a debug
    *        vs release build. For example, on Windows it is usually "d".
    *        @li Prefix + name + decorator + suffix
    *        @li Prefix + name + suffix
    *        @li Name + decorator + suffix
    *        @li Name + suffix
    *        @li Name
-   *        Note that the transforms with @i decorator will be avoided if
+   *        @note The transforms with @a decorator will be avoided if
    *        ACE is built with the @c ACE_DISABLE_DEBUG_DLL_CHECK config macro.
    *
-   *        @Note There is another mode for locating library/DLL files that
+   *        @note There is another mode for locating library/DLL files that
    *        was used in old versions of ACE. The alternate method builds
    *        more combinations of pathname by combining the names transforms
    *        above with locations listed in the platform's standard "path"

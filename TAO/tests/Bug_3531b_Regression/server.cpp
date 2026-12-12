@@ -489,8 +489,7 @@ private:
 
 void synch_with_worker (Worker& worker)
 {
-  // This object is released by the worker thread after it has
-  // executed the cmd
+  // The command is shared by this thread and the worker; its reference count tracks both lifetimes.
   Cond_Signal* cond = new Cond_Signal;
   {
     ACE_GUARD (TAO_SYNCH_MUTEX, guard, cond->lock ());

@@ -408,6 +408,7 @@ A_i::vtp_method (::Test::A::FailOn where,
         ::Test::vtp_var arg3_cleaner = arg3;
         CORBA::ValueBase_var arg3_base =
           this->vtp_factory_->create_for_unmarshal ();
+        // Preserve the old value above while transferring the new one to arg3.
         arg3 = ::Test::vtp::_downcast (arg3_base.in ());
         arg3->b (CORBA::string_dup (::Test::FailStr));
         arg3->c (CORBA::string_dup (::Test::FailStr));

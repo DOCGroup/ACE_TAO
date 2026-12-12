@@ -20,12 +20,14 @@ public:
   Simple_Server_i &operator= (Simple_Server_i const &) = delete;
   Simple_Server_i &operator= (Simple_Server_i &&) = delete;
 
-  // = The Simple_Server methods.
+  /// @name Simple_Server methods
+  /// @{
   char *test_method (Simple_Server_ptr objref) override;
 
   void client_done () override;
 
   void shutdown () override;
+  /// @}
 
   int handle_timeout (ACE_Time_Value const &current_time,
                       void const *act = nullptr) override;

@@ -65,7 +65,7 @@ Receiver_StreamEndPoint::handle_connection_requested (AVStreams::flowSpec &flows
 
       ACE_CString flowname (entry.flowname ());
 
-      /// Store the related streamctrl.
+      // Store the related streamctrl.
       connection_manager->add_streamctrl (flowname.c_str (),
                                          this);
     }
@@ -92,11 +92,11 @@ Receiver_Callback::flowname (const ACE_CString &flowname)
 int
 Receiver_Callback::handle_destroy ()
 {
-  /// Called when the sender requests the stream to be shutdown.
+  // Called when the sender requests the stream to be shutdown.
   ACE_DEBUG ((LM_DEBUG,
               "Receiver_Callback::end_stream\n"));
 
-  /// Remove the related stream control reference.
+  // Remove the related stream control reference.
   connection_manager->streamctrls ().unbind (this->flowname_.c_str ());
 
   return 0;
@@ -106,10 +106,10 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
                                   TAO_AV_frame_info *,
                                   const ACE_Addr &)
 {
-  ///
-  /// Upcall from the AVStreams when there is data to be received from
-  /// the sender.
-  ///
+  //
+  // Upcall from the AVStreams when there is data to be received from
+  // the sender.
+  //
   ACE_DEBUG ((LM_DEBUG,
               "Receiver_Callback::receive_frame for frame %d\n",
               this->frame_count_++));
@@ -162,14 +162,14 @@ int
 Receiver::init (int,
                 ACE_TCHAR *[])
 {
-  /// Initialize the endpoint strategy with the orb and poa.
+  // Initialize the endpoint strategy with the orb and poa.
   int result =
     this->reactive_strategy_.init (TAO_AV_CORE::instance ()->orb (),
                                    TAO_AV_CORE::instance ()->poa ());
   if (result != 0)
     return result;
 
-  /// Initialize the connection manager.
+  // Initialize the connection manager.
   result =
     this->connection_manager_.init (TAO_AV_CORE::instance ()->orb ());
   if (result != 0)
@@ -187,12 +187,12 @@ Receiver::init (int,
                       -1);
   /// Register the signal handler for clean termination of the process.
 
-  /// Register the receiver mmdevice object with the ORB
+  // Register the receiver mmdevice object with the ORB
   ACE_NEW_RETURN (this->mmdevice_,
                   TAO_MMDevice (&this->reactive_strategy_),
                   -1);
 
-  /// Servant Reference Counting to manage lifetime
+  // Servant Reference Counting to manage lifetime
   PortableServer::ServantBase_var safe_mmdevice =
     this->mmdevice_;
 
@@ -204,7 +204,7 @@ Receiver::init (int,
                                             this->receiver_name_,
                                             mmdevice.in ());
 
-  /// Connect to the sender.
+  // Connect to the sender.
   this->connection_manager_.connect_to_sender ();
 
   return 0;
@@ -214,7 +214,7 @@ int
 Receiver::parse_args (int argc,
                       ACE_TCHAR *argv[])
 {
-  /// Parse the command line arguments
+  // Parse the command line arguments
   ACE_Get_Opt opts (argc,
                     argv,
                     "f:s:r:");
@@ -275,14 +275,14 @@ ACE_TMAIN (int argc,
 {
   try
     {
-      /// Initialize the ORB first.
+      // Initialize the ORB first.
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
       CORBA::Object_var obj
         = orb->resolve_initial_references ("RootPOA");
 
-      /// Get the POA_var object from Object_var.
+      // Get the POA_var object from Object_var.
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (obj.in ());
 
@@ -291,7 +291,7 @@ ACE_TMAIN (int argc,
 
       mgr->activate ();
 
-      /// Initialize the AVStreams components.
+      // Initialize the AVStreams components.
       TAO_AV_CORE::instance ()->init (orb.in (),
                                       root_poa.in ());
 

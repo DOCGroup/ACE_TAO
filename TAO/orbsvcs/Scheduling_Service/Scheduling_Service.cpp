@@ -128,18 +128,12 @@ TAO_Scheduling_Service::init (int argc, ACE_TCHAR * argv[])
   return 0;
 }
 
-
-// Runs the TAO_Scheduling_Service.
-
 int
 TAO_Scheduling_Service::run ()
 {
   // Run the ORB manager.
   return this->orb_manager_.run ();
 }
-
-
-// Parses the command line arguments.
 
 int
 TAO_Scheduling_Service::parse_args (int argc, ACE_TCHAR * argv[])

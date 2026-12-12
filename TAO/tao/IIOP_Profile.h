@@ -110,7 +110,7 @@ public:
   CORBA::ULong hash (CORBA::ULong max) override;
 
 protected:
-  /// Destructor is to be called only through <_decr_refcnt>.
+  /// Destructor is to be called only through @c _decr_refcnt.
   ~TAO_IIOP_Profile ();
 
   /**
@@ -163,7 +163,7 @@ protected:
    * local address.
    * Addressing info of the default endpoint, i.e., head of the list,
    * is transmitted using standard IIOP ProfileBody components.  See
-   * <encode_endpoints> method documentation above for how the rest of
+   * @c encode_endpoints method documentation above for how the rest of
    * the endpoint list is transmitted.
    */
   TAO_IIOP_Endpoint endpoint_;

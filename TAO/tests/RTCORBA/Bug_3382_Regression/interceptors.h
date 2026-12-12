@@ -16,6 +16,7 @@
 #pragma warning(disable:4250)
 #endif /* _MSC_VER */
 
+/// Client-side interceptor that verifies RTCORBA priority context in replies.
 class Client_Request_Interceptor
   : public virtual PortableInterceptor::ClientRequestInterceptor,
     public virtual ::CORBA::LocalObject

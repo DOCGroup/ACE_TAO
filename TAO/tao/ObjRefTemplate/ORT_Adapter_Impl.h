@@ -64,13 +64,13 @@ namespace TAO
      * @name Adapter methods for PortableInterceptor::ObjectReferenceTemplate
      * Methods
      */
-    //@{
+    /// @{
     virtual char * tao_server_id ();
 
     virtual char * tao_orb_id ();
 
     virtual PortableInterceptor::AdapterName * tao_adapter_name ();
-    //@}
+    /// @}
 
     /**
      * @name PortableInterceptor::ObjectReferenceFactory Methods
@@ -78,11 +78,11 @@ namespace TAO
      * Methods required by the
      * PortableInterceptor::ObjectReferenceFactory ValueType.
      */
-    //@{
+    /// @{
     CORBA::Object_ptr make_object (
         const char *repository_id,
         PortableInterceptor::ObjectId const &id) override;
-    //@}
+    /// @}
 
   private:
     ORT_Adapter_Impl (ORT_Adapter_Impl const &) = delete;

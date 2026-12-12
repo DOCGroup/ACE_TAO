@@ -41,7 +41,6 @@ template <class TYPE>
 class ACE_Cleanup_Adapter : public ACE_Cleanup
 {
 public:
-  /// Default constructor.
   ACE_Cleanup_Adapter ();
 
   /// Virtual destructor, needed by some compilers for vtable placement.
@@ -75,7 +74,7 @@ private:
  * construction/destruction.  Managed objects won't be allocated
  * until needed, but should be allocated when first needed.  And
  * they are destroyed in the reverse order of construction.
- * <get_preallocated_object> accesses a "preallocated" object,
+ * @c get_preallocated_object accesses a "preallocated" object,
  * i.e., one that is identified by a value in the
  * ACE_Object_Manager:: Preallocated_Object enum.  These objects
  * are used internally by the ACE library.
@@ -93,7 +92,7 @@ private:
  * preallocated objects and arrays are allocated off the heap in
  * the ACE_Object_Manager constructor.  To statically place the
  * preallocated objects in program global data instead of on the
- * heap, #define ACE_HAS_STATIC_PREALLOCATION prior to building
+ * heap, define @c ACE_HAS_STATIC_PREALLOCATION prior to building
  * the ACE library.
  */
 template <class TYPE>
@@ -132,7 +131,7 @@ public:
   }
 
 protected:
-  // Disallow instantiation of this class.
+  /// Disallow instantiation of this class.
   ACE_Managed_Object () = delete;
 
 private:

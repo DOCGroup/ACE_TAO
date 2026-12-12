@@ -15,7 +15,7 @@ ACE_DEV_Addr::set (const ACE_TCHAR *devname)
   ACE_OS::strsncpy (this->devname_, devname, ACE_DEV_Addr::DEVNAME_LENGTH);
 }
 
-// Compare two addresses for equality.
+/// Compare two addresses for equality.
 
 ACE_INLINE bool
 ACE_DEV_Addr::operator == (const ACE_DEV_Addr &sap) const
@@ -25,7 +25,7 @@ ACE_DEV_Addr::operator == (const ACE_DEV_Addr &sap) const
   return ACE_OS::strcmp (this->devname_, sap.devname_) == 0;
 }
 
-// Compare two addresses for inequality.
+/// Compare two addresses for inequality.
 
 ACE_INLINE bool
 ACE_DEV_Addr::operator != (const ACE_DEV_Addr &sap) const
@@ -35,7 +35,7 @@ ACE_DEV_Addr::operator != (const ACE_DEV_Addr &sap) const
   return !((*this) == sap);     // This is lazy, of course... ;-).
 }
 
-// Return the path name used for the rendezvous point.
+/// Return the path name used for the rendezvous point.
 
 ACE_INLINE const ACE_TCHAR *
 ACE_DEV_Addr::get_path_name () const

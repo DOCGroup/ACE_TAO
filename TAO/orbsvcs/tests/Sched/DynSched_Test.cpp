@@ -10,13 +10,11 @@ constexpr u_long five_hz = 2000000;
 constexpr u_long ten_hz = 1000000;
 constexpr u_long twenty_hz = 500000;
 
+/// Wraps static functions used by the dynamic scheduler test.
 class DynSched_Test
-  // = TITLE
-  //    DynSched Test wrapper
-  // = DESCRIPTION
-  //    Wraps static functions for test
 {
 public:
+  /// Initializes an RT_Info.
   static void setup_rt_info (RtecScheduler::RT_Info &info,
                              const char *entry_point,
                              u_long period,
@@ -24,8 +22,8 @@ public:
                              RtecScheduler::Criticality_t criticality,
                              RtecScheduler::Importance_t importance,
                              u_long threads);
-  // Initializes an RT_Info.
 
+  /// Registers an RT_Info.
   static int register_rt_info (ACE_DynScheduler &scheduler,
                                RtecScheduler::RT_Info &info);
   // Registers an RT_Info.
@@ -47,9 +45,6 @@ public:
                            const char *heading);
   // Creates the schedule, runs timelines.
 };
-
-
-// Initializes an RT_Info.
 
 void
 DynSched_Test::setup_rt_info (RtecScheduler::RT_Info &info,
@@ -79,9 +74,6 @@ DynSched_Test::setup_rt_info (RtecScheduler::RT_Info &info,
   info.info_type = RtecScheduler::OPERATION;
   info.volatile_token = 0;
 }
-
-
-// Registers an RT_Info.
 
 int
 DynSched_Test::register_rt_info (ACE_DynScheduler &scheduler,

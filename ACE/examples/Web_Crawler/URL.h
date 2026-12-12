@@ -37,7 +37,6 @@ class URL_Visitor;
 class URL
 {
 public:
-  /// Destructor.
   virtual ~URL ();
 
   /**
@@ -47,24 +46,31 @@ public:
    */
   virtual int accept (URL_Visitor *visitor) = 0;
 
-  /// Send a <GET> command to fetch the contents in the URI from the
+  /// Send a @c GET command to fetch the contents in the URI from the
   /// server.
   virtual ssize_t send_request () = 0;
 
   /// Returns the URL that we represent.
   virtual const ACE_URL_Addr &url_addr () const = 0;
 
-  /// Returns the <Mem_Map_Stream>.
+  /// Returns the @c Mem_Map_Stream.
   virtual Mem_Map_Stream &stream ();
 
-  // = Get/set the reply status.
+  /// @name Reply status
+  /// @{
+
   virtual const URL_Status &reply_status ();
   virtual void reply_status (const URL_Status &);
 
-  // = Get/set the reply status.
+  /// @}
+
+  /// @name Content type
+  /// @{
+
   virtual const ACE_CString &content_type ();
   virtual void content_type (const ACE_CString &);
 
+  /// @}
 
 private:
   /// Reply status of the URL.

@@ -556,8 +556,8 @@ TAO_IIOP_Endpoint::preferred_interfaces (const char *csv,
         ep = add_local_endpoint (ep, preferred[i].c_str(), profile);
     }
 
-    // If we're not enforcing the preferred interfaces, then we can just add
-    // a new non-preferred endpoint to the end with a default local addr.
+      // If we're not enforcing the preferred interfaces, then we can just add
+      // a new non-preferred endpoint to the end with a default local addr.
     if (! enforce)
     {
       ep = add_local_endpoint (ep, "", profile);

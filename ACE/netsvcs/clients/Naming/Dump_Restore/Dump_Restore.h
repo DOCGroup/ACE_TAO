@@ -32,19 +32,18 @@ private:
   // Cache the hostname and port number for remote case
 
   void display_menu ();
-  // Display user menu.
 
+  /// Selects the PROC_LOCAL naming context.
   int set_proc_local ();
-  // Set options to use PROC_LOCAL naming context.
 
+  /// Selects the NODE_LOCAL naming context.
   int set_node_local ();
-  // Set options to use NODE_LOCAL naming context.
 
+  /// Selects the NET_LOCAL naming context for a host and port.
   int set_host (const ACE_TCHAR *hostname,
                 int port);
-  // Set options to use NET_LOCAL naming context specifying host name
-  // and port number.
 
+  /// Exits the application gracefully.
   int quit ();
   // Gracefully exit.
 
