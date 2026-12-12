@@ -42,11 +42,11 @@ static int Test_Result = 0;
 // to change it.
 // For some odd reason, NT will try to send a single large buffer, but not
 // multiple smaller ones that add up to the large size.
-const size_t Test3_Send_Size = 4*1024;
-const size_t Test3_Loops = 10;
-const size_t Test3_Total_Size = Test3_Send_Size * Test3_Loops;
+size_t const Test3_Send_Size = 4*1024;
+size_t const Test3_Loops = 10;
+size_t const Test3_Total_Size = Test3_Send_Size * Test3_Loops;
 unsigned port = 8088;
-const ACE_TCHAR *notifier_file = 0;
+ACE_TCHAR const *notifier_file = 0;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -114,7 +114,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (notifier_file != 0)
     {
       FILE *f = ACE_OS::fopen (notifier_file,ACE_TEXT("w+"));
-      const char *msg = "server ready";
+      char const *msg = "server ready";
       ACE_OS::fwrite (msg,ACE_OS::strlen(msg),1,f);
       ACE_OS::fclose (f);
     }

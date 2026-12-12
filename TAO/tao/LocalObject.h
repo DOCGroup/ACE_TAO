@@ -78,14 +78,14 @@ namespace CORBA
     virtual CORBA::Object_ptr _get_component ();
 
     virtual void _create_request (CORBA::Context_ptr ctx,
-                                  const char * operation,
+                                  char const * operation,
                                   CORBA::NVList_ptr arg_list,
                                   CORBA::NamedValue_ptr result,
                                   CORBA::Request_ptr & request,
                                   CORBA::Flags req_flags);
 
     virtual void _create_request (CORBA::Context_ptr ctx,
-                                  const char * operation,
+                                  char const * operation,
                                   CORBA::NVList_ptr arg_list,
                                   CORBA::NamedValue_ptr result,
                                   CORBA::ExceptionList_ptr exclist,
@@ -94,7 +94,7 @@ namespace CORBA
                                   CORBA::Flags req_flags);
 
     /// Throws NO_IMPLEMENT.
-    virtual CORBA::Request_ptr _request (const char * operation);
+    virtual CORBA::Request_ptr _request (char const * operation);
 
 #endif
 #endif /* TAO_HAS_MINIMUM_CORBA */
@@ -109,12 +109,12 @@ namespace CORBA
 
     /// Throws CORBA::NO_IMPLEMENT.
     CORBA::Object_ptr _set_policy_overrides (
-        const CORBA::PolicyList & policies,
+        CORBA::PolicyList const & policies,
         CORBA::SetOverrideType set_add);
 
     /// Throws CORBA::NO_IMPLEMENT.
     CORBA::PolicyList * _get_policy_overrides (
-        const CORBA::PolicyTypeSeq & types);
+        CORBA::PolicyTypeSeq const & types);
 
     /// Throws CORBA::NO_IMPLEMENT.
     CORBA::Boolean _validate_connection (
@@ -158,8 +158,8 @@ namespace CORBA
     LocalObject ();
 
   private:
-    LocalObject (const LocalObject &) = delete;
-    LocalObject & operator = (const LocalObject &)  = delete;
+    LocalObject (LocalObject const &) = delete;
+    LocalObject & operator = (LocalObject const &)  = delete;
   };
 }   // End CORBA namespace
 

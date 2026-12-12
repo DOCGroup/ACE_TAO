@@ -7,7 +7,7 @@
 #include "ace/OS_NS_sys_time.h"
 
 int
-Checkpoint_Client_i::run (const char *name,
+Checkpoint_Client_i::run (char const *name,
                           int argc,
                           ACE_TCHAR *argv[])
 {
@@ -58,7 +58,7 @@ Checkpoint_Client_i::run (const char *name,
 
 
       int urgent = (random_number (0,2) > 1) ? 1 : 0;
-      const char *a_text = (random_number (0,2) > 1) ? "Coffee is cold."
+      char const *a_text = (random_number (0,2) > 1) ? "Coffee is cold."
                                                      : "I want pasta.";
       Log_Msg_var l_e (static_cast<Log_Msg*> (new Log_Msg_impl (urgent, a_text)));
       l_e->origin_id_ (JONAS);
@@ -78,7 +78,7 @@ Checkpoint_Client_i::run (const char *name,
       if (checkpoint.shutdown () == 1)
         checkpoint->shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("\n Exception in RMI");
       return -1;

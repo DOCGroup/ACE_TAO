@@ -10,8 +10,8 @@ TAO_CosEC_EventChannel_i::TAO_CosEC_EventChannel_i ()
 }
 
 int
-TAO_CosEC_EventChannel_i::init (const RtecEventChannelAdmin::ConsumerQOS &consumerqos,
-                                const RtecEventChannelAdmin::SupplierQOS &supplierqos,
+TAO_CosEC_EventChannel_i::init (RtecEventChannelAdmin::ConsumerQOS const &consumerqos,
+                                RtecEventChannelAdmin::SupplierQOS const &supplierqos,
                                 RtecEventChannelAdmin::EventChannel_ptr rtec)
 {
   // Allocate the admins..

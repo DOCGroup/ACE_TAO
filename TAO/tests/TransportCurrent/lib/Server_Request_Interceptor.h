@@ -47,12 +47,12 @@ namespace Test
   {
   public:
     /// Constructor.
-    Server_Request_Interceptor (const char*orb_id, TEST test);
+    Server_Request_Interceptor (char const*orb_id, TEST test);
 
     /// Destructor.
     virtual ~Server_Request_Interceptor ();
 
-    virtual void test_transport_current (const ACE_TCHAR* amethod);
+    virtual void test_transport_current (ACE_TCHAR const* amethod);
 
     /// Coherency test
     virtual bool self_test ();

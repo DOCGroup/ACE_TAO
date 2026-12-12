@@ -12,7 +12,7 @@ int send_request_count = 0;
 int exception_count = 0;
 
 Echo_Client_Request_Interceptor::
-Echo_Client_Request_Interceptor (const char *id)
+Echo_Client_Request_Interceptor (char const *id)
   : myname_ ("Echo_Client_Interceptor"),
     orb_id_ (CORBA::string_dup (id))
 {
@@ -74,7 +74,7 @@ Echo_Client_Request_Interceptor::send_request (
     {
       ri->get_request_service_context (::service_id);
     }
-  catch (const CORBA::BAD_PARAM&)
+  catch (CORBA::BAD_PARAM const&)
     {
       // This is supposed to happen
       exception_count++;

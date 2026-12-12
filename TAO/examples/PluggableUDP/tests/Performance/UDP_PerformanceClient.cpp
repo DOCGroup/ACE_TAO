@@ -154,7 +154,7 @@ UDP_PerformanceClient::svc ()
       // in the main thread.
       orb_->shutdown (false);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("\tException");
       return -1;

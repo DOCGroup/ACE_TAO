@@ -22,13 +22,13 @@ struct bug3688_Export TestListener
   ~TestListener();
 
   virtual void push_structured_event (
-    const CosNotification::StructuredEvent & notification);
+    CosNotification::StructuredEvent const & notification);
 
   virtual void disconnect_structured_push_consumer ();
 
   virtual void offer_change(
-    const CosNotification::EventTypeSeq & added,
-    const CosNotification::EventTypeSeq & removed);
+    CosNotification::EventTypeSeq const & added,
+    CosNotification::EventTypeSeq const & removed);
 
   PortableServer::POA_var mv_rootPOA;
   PortableServer::ObjectId_var mv_oid;

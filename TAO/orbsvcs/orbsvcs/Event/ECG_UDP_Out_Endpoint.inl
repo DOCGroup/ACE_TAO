@@ -13,7 +13,7 @@ TAO_ECG_UDP_Out_Endpoint::TAO_ECG_UDP_Out_Endpoint ()
 }
 
 ACE_INLINE
-TAO_ECG_UDP_Out_Endpoint::TAO_ECG_UDP_Out_Endpoint (const TAO_ECG_UDP_Out_Endpoint& rhs)
+TAO_ECG_UDP_Out_Endpoint::TAO_ECG_UDP_Out_Endpoint (TAO_ECG_UDP_Out_Endpoint const& rhs)
   : port_number_ (0),
     if_count_ (0),
     ifs_ (nullptr)

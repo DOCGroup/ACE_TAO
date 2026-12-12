@@ -4,7 +4,7 @@
 
 // Implementation skeleton constructor
 Stock_StockNameConsumer_i::Stock_StockNameConsumer_i (Stock_StockBroker_i &context,
-                                                      const char *stock_name)
+                                                      char const *stock_name)
   : context_ (context),
     stock_name_ (stock_name)
 {
@@ -48,7 +48,7 @@ void Stock_StockNameConsumer_i::push_StockName (::Stock::StockNames *the_stockna
             {
               e._tao_print_exception ("Stock exception: invalid stock name: ");
             }
-          catch (const CORBA::Exception &ex)
+          catch (CORBA::Exception const &ex)
             {
       ex._tao_print_exception ("Stock_StockNameConsumer_i::push_StockName: ");
             }

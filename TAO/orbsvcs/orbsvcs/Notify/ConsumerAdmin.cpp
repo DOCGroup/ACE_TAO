@@ -36,7 +36,7 @@ TAO_Notify_ConsumerAdmin::TAO_Notify_ConsumerAdmin ()
 {
 }
 
-const char *
+char const *
 TAO_Notify_ConsumerAdmin::get_admin_type_name () const
 {
   return "consumer_admin";
@@ -50,7 +50,7 @@ TAO_Notify_ConsumerAdmin::init (TAO_Notify_EventChannel *ec)
 {
   TAO_Notify_Admin::init (ec);
 
-  const CosNotification::QoSProperties &default_ca_qos =
+  CosNotification::QoSProperties const &default_ca_qos =
     TAO_Notify_PROPERTIES::instance ()->default_consumer_admin_qos_properties ();
 
   this->set_qos (default_ca_qos);
@@ -85,8 +85,8 @@ TAO_Notify_ConsumerAdmin::destroy ()
 
 
 TAO_Notify::Topology_Object*
-TAO_Notify_ConsumerAdmin::load_child (const ACE_CString &type,
-  CORBA::Long id, const TAO_Notify::NVPList& attrs)
+TAO_Notify_ConsumerAdmin::load_child (ACE_CString const &type,
+  CORBA::Long id, TAO_Notify::NVPList const& attrs)
 {
   TAO_Notify::Topology_Object* result = this;
   if (type == "proxy_push_supplier")
@@ -134,7 +134,7 @@ TAO_Notify::Topology_Object*
 TAO_Notify_ConsumerAdmin::load_proxy (
   CORBA::Long id,
   CosNotifyChannelAdmin::ClientType ctype,
-  const TAO_Notify::NVPList& attrs)
+  TAO_Notify::NVPList const& attrs)
 {
   TAO_Notify_Builder* bld = TAO_Notify_PROPERTIES::instance()->builder();
   TAO_Notify_ProxySupplier * proxy =
@@ -164,7 +164,7 @@ TAO_Notify_ConsumerAdmin::obtain_notification_push_supplier (CosNotifyChannelAdm
 CosNotifyChannelAdmin::ProxySupplier_ptr
 TAO_Notify_ConsumerAdmin::obtain_notification_push_supplier_with_qos (CosNotifyChannelAdmin::ClientType ctype,
                                                                   CosNotifyChannelAdmin::ProxyID_out proxy_id,
-                                                                  const CosNotification::QoSProperties & initial_qos)
+                                                                  CosNotification::QoSProperties const & initial_qos)
 {
   CosNotifyChannelAdmin::ProxySupplier_var proxy =
     TAO_Notify_PROPERTIES::instance()->builder()->build_proxy (this
@@ -218,7 +218,7 @@ TAO_Notify_ConsumerAdmin::get_proxy_supplier (CosNotifyChannelAdmin::ProxyID pro
   return find_worker.resolve (proxy_id, this->proxy_container());
 }
 
-void TAO_Notify_ConsumerAdmin::set_qos (const CosNotification::QoSProperties & qos)
+void TAO_Notify_ConsumerAdmin::set_qos (CosNotification::QoSProperties const & qos)
 {
   this->TAO_Notify_Object::set_qos (qos);
 }
@@ -231,8 +231,8 @@ TAO_Notify_ConsumerAdmin::get_qos ()
 }
 
 void
-TAO_Notify_ConsumerAdmin::subscription_change (const CosNotification::EventTypeSeq & added,
-                                           const CosNotification::EventTypeSeq & removed)
+TAO_Notify_ConsumerAdmin::subscription_change (CosNotification::EventTypeSeq const & added,
+                                           CosNotification::EventTypeSeq const & removed)
 {
   TAO_Notify_EventTypeSeq seq_added (added);
   TAO_Notify_EventTypeSeq seq_removed (removed);
@@ -326,7 +326,7 @@ TAO_Notify_ConsumerAdmin::obtain_notification_pull_supplier (CosNotifyChannelAdm
 }
 
 void
-TAO_Notify_ConsumerAdmin::validate_qos (const CosNotification::QoSProperties & /*required_qos*/,
+TAO_Notify_ConsumerAdmin::validate_qos (CosNotification::QoSProperties const & /*required_qos*/,
                                     CosNotification::NamedPropertyRangeSeq_out /*available_qos*/)
 {
   throw CORBA::NO_IMPLEMENT ();

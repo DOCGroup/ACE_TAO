@@ -39,7 +39,7 @@ public:
   Echo_Client_i &operator= (Echo_Client_i &&) = delete;
 
   /// Execute the methods
-  int run (const char *, int, ACE_TCHAR **);
+  int run (char const *, int, ACE_TCHAR **);
 
 private:
   int parse_args (int argc, ACE_TCHAR *argv[]);

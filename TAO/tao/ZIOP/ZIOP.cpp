@@ -41,7 +41,7 @@ TAO_ZIOP_Loader::init (int, ACE_TCHAR* [])
 
           this->initialized_ = true;
         }
-      catch (const ::CORBA::Exception& ex)
+      catch (::CORBA::Exception const& ex)
         {
           if (TAO_debug_level > 0)
             {
@@ -92,7 +92,7 @@ TAO_ZIOP_Loader::Initializer ()
   return ACE_Service_Config::process_directive (ace_svc_desc_TAO_ZIOP_Loader);
 }
 
-const char *
+char const *
 TAO_ZIOP_Loader::ziop_compressorid_name (::Compression::CompressorId st)
 {
   switch (st)
@@ -114,7 +114,7 @@ TAO_ZIOP_Loader::ziop_compressorid_name (::Compression::CompressorId st)
 }
 
 void
-TAO_ZIOP_Loader::dump_msg (const char *type,  const u_char *ptr,
+TAO_ZIOP_Loader::dump_msg (char const *type,  u_char const *ptr,
                                 size_t len, size_t original_data_length,
                                 ::Compression::CompressorId  compressor_id,
                                 ::Compression::CompressionLevel compression_level)
@@ -142,14 +142,14 @@ TAO_ZIOP_Loader::dump_msg (const char *type,  const u_char *ptr,
               static_cast <int> (compression_level)));
 
   TAOLIB_HEX_DUMP ((LM_DEBUG,
-                 (const char *) ptr,
+                 (char const *) ptr,
                  len,
                  ACE_TEXT ("ZIOP message")));
 }
 
 bool
 TAO_ZIOP_Loader::decompress (Compression::Compressor_ptr compressor,
-                             const ::Compression::Buffer &source,
+                             ::Compression::Buffer const &source,
                              ::Compression::Buffer &target)
 {
   try
@@ -323,7 +323,7 @@ TAO_ZIOP_Loader::compression_minratio_value (CORBA::Policy_ptr policy) const
 
 bool
 TAO_ZIOP_Loader::compress (Compression::Compressor_ptr compressor,
-                           const ::Compression::Buffer &source,
+                           ::Compression::Buffer const &source,
                            ::Compression::Buffer &target)
 {
   try
@@ -353,7 +353,7 @@ TAO_ZIOP_Loader::get_ratio (CORBA::OctetSeq& uncompressed, CORBA::OctetSeq& comp
 }
 
 bool
-TAO_ZIOP_Loader::check_min_ratio (const ::Compression::CompressionRatio &this_ratio,
+TAO_ZIOP_Loader::check_min_ratio (::Compression::CompressionRatio const &this_ratio,
                                   ::Compression::CompressionRatio overall_ratio,
                                   ::Compression::CompressionRatio min_ratio) const
 {

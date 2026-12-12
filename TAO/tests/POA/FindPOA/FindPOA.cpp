@@ -18,7 +18,7 @@
 
 void
 find_non_existant_POA (PortableServer::POA_ptr parent,
-                       const char *child_poa_name,
+                       char const *child_poa_name,
                        int activate)
 {
   bool expected_exception_raised = false;
@@ -31,7 +31,7 @@ find_non_existant_POA (PortableServer::POA_ptr parent,
         parent->find_POA (child_poa_name,
                           activate);
     }
-  catch (const PortableServer::POA::AdapterNonExistent& )
+  catch (PortableServer::POA::AdapterNonExistent const& )
     {
       expected_exception_raised = true;
     }
@@ -113,7 +113,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

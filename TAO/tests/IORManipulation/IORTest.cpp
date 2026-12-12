@@ -202,12 +202,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // This will generate a NotFound exception.
       in_count = iorm->is_in_ior (just2.in (), name1.in ());
     }
-  catch (const TAO_IOP::EmptyProfileList& userex)
+  catch (TAO_IOP::EmptyProfileList const& userex)
     {
       userex._tao_print_exception ("Unexpected EmptyProfileList Exception!\n");
       return -1;
     }
-  catch (const TAO_IOP::NotFound& userex)
+  catch (TAO_IOP::NotFound const& userex)
     {
       if (Status == 1)
         {
@@ -229,22 +229,22 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           return -1;
         }
     }
-  catch (const TAO_IOP::Duplicate& userex)
+  catch (TAO_IOP::Duplicate const& userex)
     {
       userex._tao_print_exception ("Unexpected Duplicate Exception!\n");
       return -1;
     }
-  catch (const TAO_IOP::Invalid_IOR& userex)
+  catch (TAO_IOP::Invalid_IOR const& userex)
     {
       userex._tao_print_exception ("Unexpected Invalid_IOR Exception!\n");
       return -1;
     }
-  catch (const CORBA::SystemException& sysex)
+  catch (CORBA::SystemException const& sysex)
     {
       sysex._tao_print_exception ("Unexpected system Exception!!\n");
       return -1;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Unexpected CORBA Exception!\n");
       return -1;

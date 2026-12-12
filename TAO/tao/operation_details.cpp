@@ -16,7 +16,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 CORBA::Exception *
-TAO_Operation_Details::corba_exception (const char *id) const
+TAO_Operation_Details::corba_exception (char const *id) const
 {
   for (CORBA::ULong i = 0; i != this->ex_count_; ++i)
     {

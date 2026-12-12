@@ -5,12 +5,12 @@
 #include "tao/Strategies/advanced_resource.h"
 #include "tao/Monitor/Monitor.h"
 
-const ACE_TCHAR *monitor_ior = ACE_TEXT ("file://monitor.ior");
+ACE_TCHAR const *monitor_ior = ACE_TEXT ("file://monitor.ior");
 ::Monitor::NameList* monitor_point = 0;
 bool mp_clear = false;
 int n_iterations = 1;
 ACE_Time_Value sleep_time = ACE_Time_Value (1);
-const ACE_TCHAR * filter = ACE_TEXT ("");
+ACE_TCHAR const * filter = ACE_TEXT ("");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -150,7 +150,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Monitor_client: Exception caught:");
       return 1;

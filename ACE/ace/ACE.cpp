@@ -104,7 +104,7 @@ ACE::micro_version ()
   return ACE_MICRO_VERSION;
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 ACE::compiler_name ()
 {
 #ifdef ACE_CC_NAME
@@ -155,7 +155,7 @@ bool
 ACE::debug ()
 {
   //FUZZ: disable check_for_ace_log_categories
-  static const char *debug = ACE_OS::getenv ("ACE_DEBUG");
+  static char const *debug = ACE_OS::getenv ("ACE_DEBUG");
   //FUZZ: enable check_for_ace_log_categories
   return (ACE::debug_) ? ACE::debug_ : (debug != nullptr ? (*debug != '0') : false);
 }
@@ -269,11 +269,11 @@ ACE::process_active (pid_t pid)
 #endif /* !ACE_WIN32 */
 }
 
-const ACE_TCHAR *
-ACE::execname (const ACE_TCHAR *old_name)
+ACE_TCHAR const *
+ACE::execname (ACE_TCHAR const *old_name)
 {
 #if defined (ACE_WIN32)
-  const ACE_TCHAR *suffix = ACE_OS::strrchr (old_name, ACE_TEXT ('.'));
+  ACE_TCHAR const *suffix = ACE_OS::strrchr (old_name, ACE_TEXT ('.'));
   if (suffix == 0 || ACE_OS::strcasecmp (suffix, ACE_TEXT (".exe")) != 0)
     {
       ACE_TCHAR *new_name = nullptr;
@@ -301,13 +301,13 @@ ACE::execname (const ACE_TCHAR *old_name)
 }
 
 u_long
-ACE::hash_pjw (const char *str, size_t len)
+ACE::hash_pjw (char const *str, size_t len)
 {
   u_long hash = 0;
 
   for (size_t i = 0; i < len; i++)
     {
-      const char temp = str[i];
+      char const temp = str[i];
       hash = (hash << 4) + (temp * 13);
 
       u_long g = hash & 0xf0000000;
@@ -323,7 +323,7 @@ ACE::hash_pjw (const char *str, size_t len)
 }
 
 u_long
-ACE::hash_pjw (const char *str)
+ACE::hash_pjw (char const *str)
 {
   return ACE::hash_pjw (str, ACE_OS::strlen (str));
 }
@@ -361,7 +361,7 @@ ACE::hash_pjw (const wchar_t *str)
 #endif /* ACE_HAS_WCHAR */
 
 ACE_TCHAR *
-ACE::strenvdup (const ACE_TCHAR *str)
+ACE::strenvdup (ACE_TCHAR const *str)
 {
   ACE_TRACE ("ACE::strenvdup");
 
@@ -386,11 +386,11 @@ netsvc.so            netsvc.so + warning   libnetsvc.so
 
 */
 
-const ACE_TCHAR *
-ACE::basename (const ACE_TCHAR *pathname, ACE_TCHAR delim)
+ACE_TCHAR const *
+ACE::basename (ACE_TCHAR const *pathname, ACE_TCHAR delim)
 {
   ACE_TRACE ("ACE::basename");
-  const ACE_TCHAR *temp = ACE_OS::strrchr (pathname, delim);
+  ACE_TCHAR const *temp = ACE_OS::strrchr (pathname, delim);
 
   if (temp == nullptr)
     return pathname;
@@ -398,13 +398,13 @@ ACE::basename (const ACE_TCHAR *pathname, ACE_TCHAR delim)
     return temp + 1;
 }
 
-const ACE_TCHAR *
-ACE::dirname (const ACE_TCHAR *pathname, ACE_TCHAR delim)
+ACE_TCHAR const *
+ACE::dirname (ACE_TCHAR const *pathname, ACE_TCHAR delim)
 {
   ACE_TRACE ("ACE::dirname");
   static ACE_TCHAR return_dirname[MAXPATHLEN + 1];
 
-  const ACE_TCHAR *temp = ACE_OS::strrchr (pathname, delim);
+  ACE_TCHAR const *temp = ACE_OS::strrchr (pathname, delim);
 
   if (temp == nullptr)
     {
@@ -433,7 +433,7 @@ ACE::recv (ACE_HANDLE handle,
            void *buf,
            size_t len,
            int flags,
-           const ACE_Time_Value *timeout)
+           ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
     return ACE_OS::recv (handle, (char *) buf, len, flags);
@@ -459,7 +459,7 @@ ACE::t_rcv (ACE_HANDLE handle,
             void *buf,
             size_t len,
             int *flags,
-            const ACE_Time_Value *timeout)
+            ACE_Time_Value const *timeout)
 {
   if (timeout == 0)
     return ACE_OS::t_rcv (handle, (char *) buf, len, flags);
@@ -484,7 +484,7 @@ ssize_t
 ACE::recv (ACE_HANDLE handle,
            void *buf,
            size_t n,
-           const ACE_Time_Value *timeout)
+           ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
     return ACE::recv_i (handle, buf, n);
@@ -506,7 +506,7 @@ ssize_t
 ACE::recvmsg (ACE_HANDLE handle,
               struct msghdr *msg,
               int flags,
-              const ACE_Time_Value *timeout)
+              ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
     return ACE_OS::recvmsg (handle, msg, flags);
@@ -531,7 +531,7 @@ ACE::recvfrom (ACE_HANDLE handle,
                int flags,
                struct sockaddr *addr,
                int *addrlen,
-               const ACE_Time_Value *timeout)
+               ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
     return ACE_OS::recvfrom (handle, buf, len, flags, addr, addrlen);
@@ -605,7 +605,7 @@ ACE::recv_n_i (ACE_HANDLE handle,
                void *buf,
                size_t len,
                int flags,
-               const ACE_Time_Value *timeout,
+               ACE_Time_Value const *timeout,
                size_t *bt)
 {
   size_t temp;
@@ -723,7 +723,7 @@ ACE::t_rcv_n_i (ACE_HANDLE handle,
                 void *buf,
                 size_t len,
                 int *flags,
-                const ACE_Time_Value *timeout,
+                ACE_Time_Value const *timeout,
                 size_t *bt)
 {
   size_t temp;
@@ -839,7 +839,7 @@ ssize_t
 ACE::recv_n_i (ACE_HANDLE handle,
                void *buf,
                size_t len,
-               const ACE_Time_Value *timeout,
+               ACE_Time_Value const *timeout,
                size_t *bt)
 {
   size_t temp;
@@ -952,7 +952,7 @@ ssize_t
 ACE::recvv (ACE_HANDLE handle,
             iovec *iov,
             int iovcnt,
-            const ACE_Time_Value *timeout)
+            ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
     return ACE_OS::recvv (handle, iov, iovcnt);
@@ -1031,7 +1031,7 @@ ssize_t
 ACE::recvv_n_i (ACE_HANDLE handle,
                 iovec *iov,
                 int iovcnt,
-                const ACE_Time_Value *timeout,
+                ACE_Time_Value const *timeout,
                 size_t *bt)
 {
   size_t temp;
@@ -1105,7 +1105,7 @@ ACE::recvv_n_i (ACE_HANDLE handle,
 ssize_t
 ACE::recv_n (ACE_HANDLE handle,
              ACE_Message_Block *message_block,
-             const ACE_Time_Value *timeout,
+             ACE_Time_Value const *timeout,
              size_t *bt)
 {
   size_t temp;
@@ -1118,7 +1118,7 @@ ACE::recv_n (ACE_HANDLE handle,
   while (message_block != nullptr)
     {
       // Our current message block chain.
-      const ACE_Message_Block *current_message_block = message_block;
+      ACE_Message_Block const *current_message_block = message_block;
 
       while (current_message_block != nullptr)
         {
@@ -1204,13 +1204,13 @@ ACE::recv_n (ACE_HANDLE handle,
 
 ssize_t
 ACE::send (ACE_HANDLE handle,
-           const void *buf,
+           void const *buf,
            size_t n,
            int flags,
-           const ACE_Time_Value *timeout)
+           ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
-    return ACE_OS::send (handle, (const char *) buf, n, flags);
+    return ACE_OS::send (handle, (char const *) buf, n, flags);
   else
     {
       int val = 0;
@@ -1219,7 +1219,7 @@ ACE::send (ACE_HANDLE handle,
       else
         {
           ssize_t const bytes_transferred =
-            ACE_OS::send (handle, (const char *) buf, n, flags);
+            ACE_OS::send (handle, (char const *) buf, n, flags);
           ACE::restore_non_blocking_mode (handle, val);
           return bytes_transferred;
         }
@@ -1230,13 +1230,13 @@ ACE::send (ACE_HANDLE handle,
 
 ssize_t
 ACE::t_snd (ACE_HANDLE handle,
-            const void *buf,
+            void const *buf,
             size_t n,
             int flags,
-            const ACE_Time_Value *timeout)
+            ACE_Time_Value const *timeout)
 {
   if (timeout == 0)
-    return ACE_OS::t_snd (handle, (const char *) buf, n, flags);
+    return ACE_OS::t_snd (handle, (char const *) buf, n, flags);
   else
     {
       int val = 0;
@@ -1245,7 +1245,7 @@ ACE::t_snd (ACE_HANDLE handle,
       else
         {
           ssize_t const bytes_transferred =
-            ACE_OS::t_snd (handle, (const char *) buf, n, flags);
+            ACE_OS::t_snd (handle, (char const *) buf, n, flags);
           ACE::restore_non_blocking_mode (handle, val);
           return bytes_transferred;
         }
@@ -1256,9 +1256,9 @@ ACE::t_snd (ACE_HANDLE handle,
 
 ssize_t
 ACE::send (ACE_HANDLE handle,
-           const void *buf,
+           void const *buf,
            size_t n,
-           const ACE_Time_Value *timeout)
+           ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
     return ACE::send_i (handle, buf, n);
@@ -1280,7 +1280,7 @@ ssize_t
 ACE::sendmsg (ACE_HANDLE handle,
               const struct msghdr *msg,
               int flags,
-              const ACE_Time_Value *timeout)
+              ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
     return ACE_OS::sendmsg (handle, msg, flags);
@@ -1301,12 +1301,12 @@ ACE::sendmsg (ACE_HANDLE handle,
 
 ssize_t
 ACE::sendto (ACE_HANDLE handle,
-             const char *buf,
+             char const *buf,
              int len,
              int flags,
              const struct sockaddr *addr,
              int addrlen,
-             const ACE_Time_Value *timeout)
+             ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
     return ACE_OS::sendto (handle, buf, len, flags, addr, addrlen);
@@ -1327,7 +1327,7 @@ ACE::sendto (ACE_HANDLE handle,
 
 ssize_t
 ACE::send_n_i (ACE_HANDLE handle,
-               const void *buf,
+               void const *buf,
                size_t len,
                int flags,
                size_t *bt)
@@ -1381,10 +1381,10 @@ ACE::send_n_i (ACE_HANDLE handle,
 
 ssize_t
 ACE::send_n_i (ACE_HANDLE handle,
-               const void *buf,
+               void const *buf,
                size_t len,
                int flags,
-               const ACE_Time_Value *timeout,
+               ACE_Time_Value const *timeout,
                size_t *bt)
 {
   size_t temp;
@@ -1452,7 +1452,7 @@ ACE::send_n_i (ACE_HANDLE handle,
 
 ssize_t
 ACE::t_snd_n_i (ACE_HANDLE handle,
-                const void *buf,
+                void const *buf,
                 size_t len,
                 int flags,
                 size_t *bt)
@@ -1502,10 +1502,10 @@ ACE::t_snd_n_i (ACE_HANDLE handle,
 
 ssize_t
 ACE::t_snd_n_i (ACE_HANDLE handle,
-                const void *buf,
+                void const *buf,
                 size_t len,
                 int flags,
-                const ACE_Time_Value *timeout,
+                ACE_Time_Value const *timeout,
                 size_t *bt)
 {
   size_t temp;
@@ -1570,7 +1570,7 @@ ACE::t_snd_n_i (ACE_HANDLE handle,
 
 ssize_t
 ACE::send_n_i (ACE_HANDLE handle,
-               const void *buf,
+               void const *buf,
                size_t len,
                size_t *bt)
 {
@@ -1620,9 +1620,9 @@ ACE::send_n_i (ACE_HANDLE handle,
 
 ssize_t
 ACE::send_n_i (ACE_HANDLE handle,
-               const void *buf,
+               void const *buf,
                size_t len,
-               const ACE_Time_Value *timeout,
+               ACE_Time_Value const *timeout,
                size_t *bt)
 {
   size_t temp;
@@ -1737,7 +1737,7 @@ ssize_t
 ACE::sendv (ACE_HANDLE handle,
             const iovec *iov,
             int iovcnt,
-            const ACE_Time_Value *timeout)
+            ACE_Time_Value const *timeout)
 {
   if (timeout == nullptr)
     return ACE_OS::sendv (handle, iov, iovcnt);
@@ -1821,7 +1821,7 @@ ssize_t
 ACE::sendv_n_i (ACE_HANDLE handle,
                 const iovec *i,
                 int iovcnt,
-                const ACE_Time_Value *timeout,
+                ACE_Time_Value const *timeout,
                 size_t *bt)
 {
   size_t temp;
@@ -1900,7 +1900,7 @@ ACE::sendv_n_i (ACE_HANDLE handle,
 
 ssize_t
 ACE::write_n (ACE_HANDLE handle,
-              const ACE_Message_Block *message_block,
+              ACE_Message_Block const *message_block,
               size_t *bt)
 {
   size_t temp;
@@ -1913,7 +1913,7 @@ ACE::write_n (ACE_HANDLE handle,
   while (message_block != nullptr)
     {
       // Our current message block chain.
-      const ACE_Message_Block *current_message_block = message_block;
+      ACE_Message_Block const *current_message_block = message_block;
 
       while (current_message_block != nullptr)
         {
@@ -1995,8 +1995,8 @@ ACE::write_n (ACE_HANDLE handle,
 
 ssize_t
 ACE::send_n (ACE_HANDLE handle,
-             const ACE_Message_Block *message_block,
-             const ACE_Time_Value *timeout,
+             ACE_Message_Block const *message_block,
+             ACE_Time_Value const *timeout,
              size_t *bt)
 {
   size_t temp;
@@ -2009,7 +2009,7 @@ ACE::send_n (ACE_HANDLE handle,
   while (message_block != nullptr)
     {
       // Our current message block chain.
-      const ACE_Message_Block *current_message_block = message_block;
+      ACE_Message_Block const *current_message_block = message_block;
 
       while (current_message_block != nullptr)
         {
@@ -2177,7 +2177,7 @@ ACE::writev_n (ACE_HANDLE handle,
 
 int
 ACE::handle_ready (ACE_HANDLE handle,
-                   const ACE_Time_Value *timeout,
+                   ACE_Time_Value const *timeout,
                    bool read_ready,
                    bool write_ready,
                    bool exception_ready)
@@ -2228,7 +2228,7 @@ ACE::handle_ready (ACE_HANDLE handle,
 
 int
 ACE::enter_recv_timedwait (ACE_HANDLE handle,
-                           const ACE_Time_Value *timeout,
+                           ACE_Time_Value const *timeout,
                            int &val)
 {
   int const result = ACE::handle_read_ready (handle, timeout);
@@ -2243,7 +2243,7 @@ ACE::enter_recv_timedwait (ACE_HANDLE handle,
 
 int
 ACE::enter_send_timedwait (ACE_HANDLE handle,
-                           const ACE_Time_Value *timeout,
+                           ACE_Time_Value const *timeout,
                            int &val)
 {
   int const result = ACE::handle_write_ready (handle, timeout);
@@ -2286,23 +2286,23 @@ ACE::restore_non_blocking_mode (ACE_HANDLE handle, int val)
 /// Portions taken from mdump by J.P. Knight (J.P.Knight@lut.ac.uk)
 /// Modifications by Todd Montgomery.
 size_t
-ACE::format_hexdump (const char *buffer,
+ACE::format_hexdump (char const *buffer,
                      size_t size,
                      ACE_TCHAR *obuf,
                      size_t obuf_sz)
 {
   ACE_TRACE ("ACE::format_hexdump");
 
-  const size_t bytes_per_line = 16;
-  const size_t bytes_per_group = bytes_per_line / 2;
-  const size_t output_chars_per_line = 68;
+  size_t const bytes_per_line = 16;
+  size_t const bytes_per_group = bytes_per_line / 2;
+  size_t const output_chars_per_line = 68;
 
   u_char c;
   ACE_TCHAR textver[bytes_per_line + 1];
 
   // Format up to bytes_per_line input bytes per output line.
   size_t max_input_bytes = (obuf_sz / output_chars_per_line) * bytes_per_line;
-  const ACE_TCHAR *const obuf_start = obuf;
+  ACE_TCHAR const *const obuf_start = obuf;
 
   if (size > max_input_bytes)
     size = max_input_bytes;
@@ -2396,7 +2396,7 @@ ACE::timestamp (ACE_TCHAR date_and_time[],
 /// 012345678901234567890123456
 /// 2010-12-02 12:56:00.123456<nul>
 ACE_TCHAR *
-ACE::timestamp (const ACE_Time_Value& time_value,
+ACE::timestamp (ACE_Time_Value const& time_value,
                 ACE_TCHAR date_and_time[],
                 size_t date_and_timelen,
                 bool return_pointer_to_first_digit)
@@ -2456,7 +2456,7 @@ ACE::round_to_allocation_granularity (size_t len)
 
 ACE_HANDLE
 ACE::handle_timed_complete (ACE_HANDLE h,
-                            const ACE_Time_Value *timeout,
+                            ACE_Time_Value const *timeout,
                             int is_tli)
 {
   ACE_TRACE ("ACE::handle_timed_complete");
@@ -2682,9 +2682,9 @@ ACE::handle_timed_accept (ACE_HANDLE listener,
 /// Make the current process a UNIX daemon.  This is based on Stevens
 /// code from APUE.
 int
-ACE::daemonize (const ACE_TCHAR pathname[],
+ACE::daemonize (ACE_TCHAR const pathname[],
                 bool close_all_handles,
-                const ACE_TCHAR program_name[])
+                ACE_TCHAR const program_name[])
 {
   ACE_TRACE ("ACE::daemonize");
 #if !defined (ACE_LACKS_FORK)
@@ -2742,7 +2742,7 @@ ACE::daemonize (const ACE_TCHAR pathname[],
 }
 
 pid_t
-ACE::fork (const ACE_TCHAR *program_name,
+ACE::fork (ACE_TCHAR const *program_name,
            int avoid_zombies)
 {
   if (avoid_zombies == 0)
@@ -2943,9 +2943,9 @@ ACE::minimum_frame_size (u_long period1, u_long period2)
 }
 
 u_long
-ACE::is_prime (const u_long n,
-               const u_long min_factor,
-               const u_long max_factor)
+ACE::is_prime (u_long const n,
+               u_long const min_factor,
+               u_long const max_factor)
 {
   if (n > 3)
     for (u_long factor = min_factor;
@@ -2957,7 +2957,7 @@ ACE::is_prime (const u_long n,
   return 0;
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 ACE::sock_error (int error)
 {
 #if defined (ACE_WIN32)
@@ -3171,9 +3171,9 @@ ACE::is_sock_error (int error)
 }
 
 char *
-ACE::strndup (const char *str, size_t n)
+ACE::strndup (char const *str, size_t n)
 {
-  const char *t = str;
+  char const *t = str;
   size_t len;
 
   // Figure out how long this string is (remember, it might not be
@@ -3229,9 +3229,9 @@ ACE::strndup (const wchar_t *str, size_t n)
 #endif /* ACE_HAS_WCHAR */
 
 char *
-ACE::strnnew (const char *str, size_t n)
+ACE::strnnew (char const *str, size_t n)
 {
-  const char *t = str;
+  char const *t = str;
   size_t len;
 
   // Figure out how long this string is (remember, it might not be
@@ -3280,8 +3280,8 @@ ACE::strnnew (const wchar_t *str, size_t n)
 }
 #endif /* ACE_HAS_WCHAR */
 
-const char *
-ACE::strend (const char *s)
+char const *
+ACE::strend (char const *s)
 {
   while (*s++ != '\0')
     continue;
@@ -3301,7 +3301,7 @@ ACE::strend (const wchar_t *s)
 #endif
 
 char *
-ACE::strnew (const char *s)
+ACE::strnew (char const *s)
 {
   if (s == nullptr)
     return nullptr;
@@ -3354,7 +3354,7 @@ namespace
 
   // precond:  *p == '[' start of char class
   // postcond: *p == ']' end of the char class
-  inline bool equal_class (char s, const char *&p, bool case_sensitive)
+  inline bool equal_class (char s, char const *&p, bool case_sensitive)
   {
     ++p;
     bool negate = false;
@@ -3398,7 +3398,7 @@ namespace
 }
 
 bool
-ACE::wild_match(const char *str, const char *pat, bool case_sensitive,
+ACE::wild_match(char const *str, char const *pat, bool case_sensitive,
                 bool character_classes)
 {
   if (str == pat)
@@ -3407,8 +3407,8 @@ ACE::wild_match(const char *str, const char *pat, bool case_sensitive,
     return false;
 
   bool star = false, escape = false;
-  const char *s = str;
-  const char *p = pat;
+  char const *s = str;
+  char const *p = pat;
   while (*s != '\0')
     {
       if (!escape && *p == '\\')

@@ -11,7 +11,7 @@ HTTP_SCode_Node::operator int () const
 }
 
 ACE_INLINE
-HTTP_SCode_Node::operator const char * () const
+HTTP_SCode_Node::operator char const * () const
 {
   return this->code_str_;
 }

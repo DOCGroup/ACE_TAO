@@ -72,7 +72,7 @@ ACE_Log_Record::time_stamp () const
 }
 
 ACE_INLINE void
-ACE_Log_Record::time_stamp (const ACE_Time_Value &ts)
+ACE_Log_Record::time_stamp (ACE_Time_Value const &ts)
 {
   ACE_TRACE ("ACE_Log_Record::time_stamp");
   this->secs_ = ts.sec ();
@@ -93,7 +93,7 @@ ACE_Log_Record::pid (long p)
   this->pid_ = (ACE_UINT32) p;
 }
 
-ACE_INLINE const ACE_TCHAR *
+ACE_INLINE ACE_TCHAR const *
 ACE_Log_Record::msg_data () const
 {
   ACE_TRACE ("ACE_Log_Record::msg_data");

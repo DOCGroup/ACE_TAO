@@ -48,18 +48,18 @@ public:
 
   /// Where the root of the document tree begins.  This prevents
   /// clients from being able to examine your entire filesystem.
-  const char *document_root () const;
+  char const *document_root () const;
 
   /// A search path for CGI files.
-  const char *cgi_path () const;
+  char const *cgi_path () const;
 
   /// The directory which is appended to a home user directory, e.g.,
   /// ".www-docs" or "public_html".
-  const char *user_dir () const;
+  char const *user_dir () const;
 
   /// What is the default index file for a directory, e.g.,
   /// "index.html".
-  const char *dir_index () const;
+  char const *dir_index () const;
 
   /// Will the server support proxy requests?
   int proxy_flag () const;
@@ -78,16 +78,16 @@ private:
   // = Data members
 
   /// The directory root from which documents will be fetched
-  const char *document_root_;
+  char const *document_root_;
 
   /// The directories from which to expect CGI scripts
-  const char *cgi_path_;
+  char const *cgi_path_;
 
   /// Name of the sub-directory where user Web pages are
-  const char *user_dir_;
+  char const *user_dir_;
 
   /// Name of the Web page to present in place of a directory listing
-  const char *dir_index_;
+  char const *dir_index_;
 
   /// Should we support proxy requests?  Ignored for now.
   int proxy_flag_;

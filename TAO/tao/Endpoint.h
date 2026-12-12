@@ -70,7 +70,7 @@ public:
   /**
    * @return true if this endpoint is equivalent to @a other_endpoint.
    */
-  virtual CORBA::Boolean is_equivalent (const TAO_Endpoint *other_endpoint) = 0;
+  virtual CORBA::Boolean is_equivalent (TAO_Endpoint const *other_endpoint) = 0;
 
   /// Endpoints can be linked in a list.
   /**

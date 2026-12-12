@@ -20,7 +20,7 @@ namespace TAO
     }
 
     ACE_INLINE void
-    POA_Current_Impl::object_id (const PortableServer::ObjectId &id)
+    POA_Current_Impl::object_id (PortableServer::ObjectId const &id)
     {
       if (this->object_id_.release () ||
           this->object_id_.get_buffer() == this->object_id_buf_)
@@ -40,7 +40,7 @@ namespace TAO
         }
     }
 
-    ACE_INLINE const PortableServer::ObjectId &
+    ACE_INLINE PortableServer::ObjectId const &
     POA_Current_Impl::object_id () const
     {
       return this->object_id_;
@@ -48,7 +48,7 @@ namespace TAO
 
     ACE_INLINE void
     POA_Current_Impl::replace_object_id (
-      const PortableServer::ObjectId &system_id)
+      PortableServer::ObjectId const &system_id)
     {
       // This has the effect of replacing the underlying buffer
       // with that of another object id without copying.
@@ -59,12 +59,12 @@ namespace TAO
     }
 
     ACE_INLINE void
-    POA_Current_Impl::object_key (const TAO::ObjectKey &key)
+    POA_Current_Impl::object_key (TAO::ObjectKey const &key)
     {
       this->object_key_ = &key;
     }
 
-    ACE_INLINE const TAO::ObjectKey &
+    ACE_INLINE TAO::ObjectKey const &
     POA_Current_Impl::object_key () const
     {
       return *this->object_key_;

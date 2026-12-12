@@ -21,7 +21,7 @@ class ServerApp
     Foo_ptr
     create_foo(
       PortableServer::POA_ptr poa,
-      const char* servant_name);
+      char const* servant_name);
 
     Callback_ptr
     create_callback(

@@ -30,7 +30,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       delete[] orig_argv;
       //this will leak if we get an exception, but it's just a small test case
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Uncaught exception: ");
     }

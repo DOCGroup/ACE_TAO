@@ -53,16 +53,16 @@ public:
 
   /// @@ Helper method for the implementation repository, should go
   ///    away
-  const ACE_INET_Addr& address () const;
+  ACE_INET_Addr const& address () const;
 
   /// Returns the array of endpoints in this acceptor
-  const ACE_INET_Addr *endpoints ();
+  ACE_INET_Addr const *endpoints ();
 
   /// Returns address for default endpoint
-  const ACE_INET_Addr& default_address () const;
+  ACE_INET_Addr const& default_address () const;
 
   /// Set address for default endpoint
-  void set_default_address (const ACE_INET_Addr& addr);
+  void set_default_address (ACE_INET_Addr const& addr);
 
   using BASE_ACCEPTOR = TAO_Strategy_Acceptor<TAO_IIOP_Connection_Handler, ACE_SOCK_ACCEPTOR>;
   using CREATION_STRATEGY = TAO_Creation_Strategy<TAO_IIOP_Connection_Handler>;
@@ -112,9 +112,9 @@ public:
    *   hostname or the IP if no reverse mapping exists.
    */
   virtual int hostname (TAO_ORB_Core *orb_core,
-                        const ACE_INET_Addr &addr,
+                        ACE_INET_Addr const &addr,
                         char *&host,
-                        const char *specified_hostname = nullptr);
+                        char const *specified_hostname = nullptr);
 
 protected:
   /**
@@ -127,7 +127,7 @@ protected:
    * AF_UNSPEC. This value is then passed to probe_interfaces by open.
    */
   int
-  parse_address (const char *address,
+  parse_address (char const *address,
                  ACE_INET_Addr &addr,
                  ACE_CString &specified_hostname,
                  int *def_type = nullptr);
@@ -136,7 +136,7 @@ protected:
    * Set the host name for the given address using the dotted decimal
    * format.
    */
-  int dotted_decimal_address (const ACE_INET_Addr &addr,
+  int dotted_decimal_address (ACE_INET_Addr const &addr,
                               char *&host);
 
   /**
@@ -144,7 +144,7 @@ protected:
    * virtual to allow a derived class implementation to be invoked
    * instead.
    */
-  virtual int open_i (const ACE_INET_Addr &addr,
+  virtual int open_i (ACE_INET_Addr const &addr,
                       ACE_Reactor *reactor);
 
   /**
@@ -171,7 +171,7 @@ protected:
    *                port but can't because you're behind a firewall and don't
    *                want to permit passage on all ephemeral ports)
    */
-  int parse_options (const char *options);
+  int parse_options (char const *options);
 
   /**
    * Parse options splits the options list in to an argv array. This
@@ -188,19 +188,19 @@ protected:
 
   /// Helper method to add a new profile to the mprofile for
   /// each endpoint.
-  int create_new_profile (const TAO::ObjectKey &object_key,
+  int create_new_profile (TAO::ObjectKey const &object_key,
                           TAO_MProfile &mprofile,
                           CORBA::Short priority);
 
   /// Helper method to create a profile that contains all of
   /// our endpoints.
-  int create_shared_profile (const TAO::ObjectKey &object_key,
+  int create_shared_profile (TAO::ObjectKey const &object_key,
                              TAO_MProfile &mprofile,
                              CORBA::Short priority);
 
 private:
-  void operator= (const TAO_IIOP_Acceptor &);
-  TAO_IIOP_Acceptor (const TAO_IIOP_Acceptor &);
+  void operator= (TAO_IIOP_Acceptor const &);
+  TAO_IIOP_Acceptor (TAO_IIOP_Acceptor const &);
 
 protected:
   /// Array of ACE_INET_Addr instances, each one corresponding to a

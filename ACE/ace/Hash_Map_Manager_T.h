@@ -35,8 +35,8 @@ class ACE_Hash_Map_Entry
 {
 public:
   /// Constructor.
-  ACE_Hash_Map_Entry (const EXT_ID &ext_id,
-                      const INT_ID &int_id,
+  ACE_Hash_Map_Entry (EXT_ID const &ext_id,
+                      INT_ID const &int_id,
                       ACE_Hash_Map_Entry<EXT_ID, INT_ID> *next = nullptr,
                       ACE_Hash_Map_Entry<EXT_ID, INT_ID> *prev = nullptr);
 
@@ -51,13 +51,13 @@ public:
   EXT_ID& key ();
 
   /// Read-only key accessor.
-  const EXT_ID& key () const;
+  EXT_ID const& key () const;
 
   /// Item accessor.
   INT_ID& item ();
 
   /// Read-only item accessor.
-  const INT_ID& item () const;
+  INT_ID const& item () const;
 
   /// Key used to look up an entry.
   /// @deprecated Use key()
@@ -156,9 +156,9 @@ public:
   using data_type = INT_ID;
   using value_type = ACE_Hash_Map_Entry<EXT_ID, INT_ID>;
   using reference = value_type &;
-  using const_reference = const value_type &;
+  using const_reference = value_type const &;
   using pointer = value_type *;
-  using const_pointer = const value_type *;
+  using const_pointer = value_type const *;
   using difference_type = ptrdiff_t;
   using size_type = size_t;
 
@@ -228,16 +228,16 @@ public:
    * @retval 1 if an attempt is made to bind an existing entry.
    * @retval -1 if a failure occurs; check @c errno for more information.
    */
-  int bind (const EXT_ID &item,
-            const INT_ID &int_id);
+  int bind (EXT_ID const &item,
+            INT_ID const &int_id);
 
   /**
    * Same as a normal bind, except the map entry is also passed back
    * to the caller.  The entry in this case will either be the newly
    * created entry, or the existing one.
    */
-  int bind (const EXT_ID &ext_id,
-            const INT_ID &int_id,
+  int bind (EXT_ID const &ext_id,
+            INT_ID const &int_id,
             ACE_Hash_Map_Entry<EXT_ID, INT_ID> *&entry);
 
   /**
@@ -247,7 +247,7 @@ public:
    * if a new entry is bound successfully, returns 1 if an attempt is
    * made to bind an existing entry, and returns -1 if failures occur.
    */
-  int trybind (const EXT_ID &ext_id,
+  int trybind (EXT_ID const &ext_id,
                INT_ID &int_id);
 
   /**
@@ -255,7 +255,7 @@ public:
    * back to the caller.  The entry in this case will either be the
    * newly created entry, or the existing one.
    */
-  int trybind (const EXT_ID &ext_id,
+  int trybind (EXT_ID const &ext_id,
                INT_ID &int_id,
                ACE_Hash_Map_Entry<EXT_ID, INT_ID> *&entry);
 
@@ -265,16 +265,16 @@ public:
    * bound successfully, returns 1 if an existing entry was rebound,
    * and returns -1 if failures occur.
    */
-  int rebind (const EXT_ID &ext_id,
-              const INT_ID &int_id);
+  int rebind (EXT_ID const &ext_id,
+              INT_ID const &int_id);
 
   /**
    * Same as a normal rebind, except the map entry is also passed back
    * to the caller.  The entry in this case will either be the newly
    * created entry, or the existing one.
    */
-  int rebind (const EXT_ID &ext_id,
-              const INT_ID &int_id,
+  int rebind (EXT_ID const &ext_id,
+              INT_ID const &int_id,
               ACE_Hash_Map_Entry<EXT_ID, INT_ID> *&entry);
 
   /**
@@ -284,8 +284,8 @@ public:
    * Returns 0 if a new entry is bound successfully, returns 1 if an
    * existing entry was rebound, and returns -1 if failures occur.
    */
-  int rebind (const EXT_ID &ext_id,
-              const INT_ID &int_id,
+  int rebind (EXT_ID const &ext_id,
+              INT_ID const &int_id,
               INT_ID &old_int_id);
 
   /**
@@ -293,8 +293,8 @@ public:
    * to the caller.  The entry in this case will either be the newly
    * created entry, or the existing one.
    */
-  int rebind (const EXT_ID &ext_id,
-              const INT_ID &int_id,
+  int rebind (EXT_ID const &ext_id,
+              INT_ID const &int_id,
               INT_ID &old_int_id,
               ACE_Hash_Map_Entry<EXT_ID, INT_ID> *&entry);
 
@@ -308,8 +308,8 @@ public:
    * bound successfully, returns 1 if an existing entry was rebound,
    * and returns -1 if failures occur.
    */
-  int rebind (const EXT_ID &ext_id,
-              const INT_ID &int_id,
+  int rebind (EXT_ID const &ext_id,
+              INT_ID const &int_id,
               EXT_ID &old_ext_id,
               INT_ID &old_int_id);
 
@@ -318,23 +318,23 @@ public:
    * to the caller.  The entry in this case will either be the newly
    * created entry, or the existing one.
    */
-  int rebind (const EXT_ID &ext_id,
-              const INT_ID &int_id,
+  int rebind (EXT_ID const &ext_id,
+              INT_ID const &int_id,
               EXT_ID &old_ext_id,
               INT_ID &old_int_id,
               ACE_Hash_Map_Entry<EXT_ID, INT_ID> *&entry);
 
   /// Locate @a ext_id and pass out parameter via @a int_id.
   /// Return 0 if found, returns -1 if not found.
-  int find (const EXT_ID &ext_id,
+  int find (EXT_ID const &ext_id,
             INT_ID &int_id) const;
 
   /// Returns 0 if the @a ext_id is in the mapping, otherwise -1.
-  int find (const EXT_ID &ext_id) const;
+  int find (EXT_ID const &ext_id) const;
 
   /// Locate @a ext_id and pass out parameter via @a entry.  If found,
   /// return 0, returns -1 if not found.
-  int find (const EXT_ID &ext_id,
+  int find (EXT_ID const &ext_id,
             ACE_Hash_Map_Entry<EXT_ID, INT_ID> *&entry) const;
 
   /// Locate @a ext_id and pass out an iterator that points to its
@@ -349,12 +349,12 @@ public:
    * @a int_id to the caller (this is useful for collections where the
    * @a int_ids are *not* dynamically allocated...)
    */
-  int unbind (const EXT_ID &ext_id);
+  int unbind (EXT_ID const &ext_id);
 
   /// Break any association of @a ext_id.  Returns the value of @a int_id
   /// in case the caller needs to deallocate memory. Return 0 if the
   /// unbind was successful, and returns -1 if failures occur.
-  int unbind (const EXT_ID &ext_id,
+  int unbind (EXT_ID const &ext_id,
               INT_ID &int_id);
 
   /// Remove entry from map.
@@ -420,85 +420,85 @@ protected:
 
   /// Returns 1 if <id1> == <id2>, else 0.  This is defined as a
   /// separate method to facilitate template specialization.
-  int equal (const EXT_ID &id1, const EXT_ID &id2);
+  int equal (EXT_ID const &id1, EXT_ID const &id2);
 
   /// Compute the hash value of the @a ext_id.  This is defined as a
   /// separate method to facilitate template specialization.
-  u_long hash (const EXT_ID &ext_id);
+  u_long hash (EXT_ID const &ext_id);
 
   // = These methods assume locks are held by private methods.
 
   /// Performs bind.  Must be called with locks held.
-  int bind_i (const EXT_ID &ext_id,
-              const INT_ID &int_id);
+  int bind_i (EXT_ID const &ext_id,
+              INT_ID const &int_id);
 
   /// Performs bind.  Must be called with locks held.
-  int bind_i (const EXT_ID &ext_id,
-              const INT_ID &int_id,
+  int bind_i (EXT_ID const &ext_id,
+              INT_ID const &int_id,
               ACE_Hash_Map_Entry<EXT_ID, INT_ID> *&entry);
 
   /// Performs trybind.  Must be called with locks held.
-  int trybind_i (const EXT_ID &ext_id,
+  int trybind_i (EXT_ID const &ext_id,
                  INT_ID &int_id);
 
   /// Performs trybind.  Must be called with locks held.
-  int trybind_i (const EXT_ID &ext_id,
+  int trybind_i (EXT_ID const &ext_id,
                  INT_ID &int_id,
                  ACE_Hash_Map_Entry<EXT_ID, INT_ID> *&entry);
 
   /// Performs rebind.  Must be called with locks held.
-  int rebind_i (const EXT_ID &ext_id,
-                const INT_ID &int_id);
+  int rebind_i (EXT_ID const &ext_id,
+                INT_ID const &int_id);
 
   /// Performs rebind.  Must be called with locks held.
-  int rebind_i (const EXT_ID &ext_id,
-                const INT_ID &int_id,
+  int rebind_i (EXT_ID const &ext_id,
+                INT_ID const &int_id,
                 ACE_Hash_Map_Entry<EXT_ID, INT_ID> *&entry);
 
   /// Performs rebind.  Must be called with locks held.
-  int rebind_i (const EXT_ID &ext_id,
-                const INT_ID &int_id,
+  int rebind_i (EXT_ID const &ext_id,
+                INT_ID const &int_id,
                 INT_ID &old_int_id);
 
   /// Performs rebind.  Must be called with locks held.
-  int rebind_i (const EXT_ID &ext_id,
-                const INT_ID &int_id,
+  int rebind_i (EXT_ID const &ext_id,
+                INT_ID const &int_id,
                 INT_ID &old_int_id,
                 ACE_Hash_Map_Entry<EXT_ID, INT_ID> *&entry);
 
   /// Performs rebind.  Must be called with locks held.
-  int rebind_i (const EXT_ID &ext_id,
-                const INT_ID &int_id,
+  int rebind_i (EXT_ID const &ext_id,
+                INT_ID const &int_id,
                 EXT_ID &old_ext_id,
                 INT_ID &old_int_id);
 
   /// Performs rebind.  Must be called with locks held.
-  int rebind_i (const EXT_ID &ext_id,
-                const INT_ID &int_id,
+  int rebind_i (EXT_ID const &ext_id,
+                INT_ID const &int_id,
                 EXT_ID &old_ext_id,
                 INT_ID &old_int_id,
                 ACE_Hash_Map_Entry<EXT_ID, INT_ID> *&entry);
 
   /// Performs a find of @a int_id using @a ext_id as the key.  Must be
   /// called with locks held.
-  int find_i (const EXT_ID &ext_id,
+  int find_i (EXT_ID const &ext_id,
               INT_ID &int_id);
 
   /// Performs a find using @a ext_id as the key.  Must be called with
   /// locks held.
-  int find_i (const EXT_ID &ext_id);
+  int find_i (EXT_ID const &ext_id);
 
   /// Performs a find using @a ext_id as the key.  Must be called with
   /// locks held.
-  int find_i (const EXT_ID &ext_id,
+  int find_i (EXT_ID const &ext_id,
               ACE_Hash_Map_Entry<EXT_ID, INT_ID> *&entry);
 
   /// Performs unbind.  Must be called with locks held.
-  int unbind_i (const EXT_ID &ext_id,
+  int unbind_i (EXT_ID const &ext_id,
                 INT_ID &int_id);
 
   /// Performs unbind.  Must be called with locks held.
-  int unbind_i (const EXT_ID &ext_id);
+  int unbind_i (EXT_ID const &ext_id);
 
   /// Performs unbind.  Must be called with locks held.
   int unbind_i (ACE_Hash_Map_Entry<EXT_ID, INT_ID> *entry);
@@ -539,7 +539,7 @@ protected:
 
 protected:
   /// Returns the ACE_Hash_Map_Entry that corresponds to @a ext_id.
-  int shared_find (const EXT_ID &ext_id,
+  int shared_find (EXT_ID const &ext_id,
                    ACE_Hash_Map_Entry<EXT_ID, INT_ID> *&entry,
                    size_t &loc);
 
@@ -635,8 +635,8 @@ public:
   ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>& map ();
 
   /// Check if two iterators point to the same position
-  bool operator== (const ACE_Hash_Map_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> &) const;
-  bool operator!= (const ACE_Hash_Map_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> &) const;
+  bool operator== (ACE_Hash_Map_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> const &) const;
+  bool operator!= (ACE_Hash_Map_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> const &) const;
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
@@ -687,7 +687,7 @@ public:
 
   /// Constructor.  If head the iterator constructed is positioned
   /// at the head of the map, it is positioned at the end otherwise.
-  ACE_Hash_Map_Const_Iterator_Base_Ex (const ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> &mm,
+  ACE_Hash_Map_Const_Iterator_Base_Ex (ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> const &mm,
                                        bool head);
 
   // = ITERATION methods.
@@ -707,11 +707,11 @@ public:
 
   /// Returns reference the Hash_Map_Manager_Ex that is being iterated
   /// over.
-  const ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>& map ();
+  ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> const& map ();
 
   /// Check if two iterators point to the same position
-  bool operator== (const ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> &) const;
-  bool operator!= (const ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> &) const;
+  bool operator== (ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> const &) const;
+  bool operator!= (ACE_Hash_Map_Const_Iterator_Base_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> const &) const;
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
@@ -729,7 +729,7 @@ protected:
   void dump_i () const;
 
   /// Map we are iterating over.
-  const ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> *map_man_;
+  ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> const *map_man_;
 
   /// Keeps track of how far we've advanced in the table.
   ssize_t index_;
@@ -833,7 +833,7 @@ public:
   using pointer = typename container_type::pointer;
   using difference_type = typename container_type::difference_type;
 
-  ACE_Hash_Map_Const_Iterator_Ex (const ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> &mm,
+  ACE_Hash_Map_Const_Iterator_Ex (ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> const &mm,
                                   int tail = 0);
 
   // = Iteration methods.
@@ -896,7 +896,7 @@ public:
   using difference_type = typename container_type::difference_type;
 
   ACE_Hash_Map_Bucket_Iterator (ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> &mm,
-                                const EXT_ID &ext_id,
+                                EXT_ID const &ext_id,
                                 int tail = 0);
 
   // = STL styled iteration, compare, and reference functions.
@@ -924,8 +924,8 @@ public:
   ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK>& map ();
 
   /// Check if two iterators point to the same position
-  bool operator== (const ACE_Hash_Map_Bucket_Iterator<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> &) const;
-  bool operator!= (const ACE_Hash_Map_Bucket_Iterator<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> &) const;
+  bool operator== (ACE_Hash_Map_Bucket_Iterator<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> const &) const;
+  bool operator!= (ACE_Hash_Map_Bucket_Iterator<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> const &) const;
 
 protected:
   /// Move forward by one element in the set.  Returns 0 when there's
@@ -1029,7 +1029,7 @@ public:
   using difference_type = typename container_type::difference_type;
 
   // = Initialization method.
-  ACE_Hash_Map_Const_Reverse_Iterator_Ex (const ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> &mm,
+  ACE_Hash_Map_Const_Reverse_Iterator_Ex (ACE_Hash_Map_Manager_Ex<EXT_ID, INT_ID, HASH_KEY, COMPARE_KEYS, ACE_LOCK> const &mm,
                                           bool head = false);
 
   /// Move forward by one element in the set.  Returns 0 when all the
@@ -1132,8 +1132,8 @@ public:
 
   // = The following two are necessary for template specialization of
   // ACE_Hash_Map_Manager to work.
-  int equal (const EXT_ID &id1, const EXT_ID &id2);
-  u_long hash (const EXT_ID &ext_id);
+  int equal (EXT_ID const &id1, EXT_ID const &id2);
+  u_long hash (EXT_ID const &ext_id);
 };
 
 /**
@@ -1163,11 +1163,11 @@ public:
                          int tail = 0);
 
   /// Construct from base
-  ACE_Hash_Map_Iterator (const ACE_Hash_Map_Iterator_Ex<EXT_ID, INT_ID, ACE_Hash<EXT_ID>, ACE_Equal_To<EXT_ID>, ACE_LOCK> &base);
+  ACE_Hash_Map_Iterator (ACE_Hash_Map_Iterator_Ex<EXT_ID, INT_ID, ACE_Hash<EXT_ID>, ACE_Equal_To<EXT_ID>, ACE_LOCK> const &base);
 
   /// Assignment from base
   ACE_Hash_Map_Iterator<EXT_ID, INT_ID, ACE_LOCK> &
-  operator= (const ACE_Hash_Map_Iterator_Ex<EXT_ID, INT_ID, ACE_Hash<EXT_ID>, ACE_Equal_To<EXT_ID>, ACE_LOCK> &base);
+  operator= (ACE_Hash_Map_Iterator_Ex<EXT_ID, INT_ID, ACE_Hash<EXT_ID>, ACE_Equal_To<EXT_ID>, ACE_LOCK> const &base);
 };
 
 /**
@@ -1194,15 +1194,15 @@ public:
   using difference_type = typename ACE_Hash_Map_Const_Iterator_Ex<EXT_ID, INT_ID, ACE_Hash<EXT_ID>, ACE_Equal_To<EXT_ID>, ACE_LOCK>::difference_type;
 
   /// Construct from map
-  ACE_Hash_Map_Const_Iterator (const ACE_Hash_Map_Manager<EXT_ID, INT_ID, ACE_LOCK> &mm,
+  ACE_Hash_Map_Const_Iterator (ACE_Hash_Map_Manager<EXT_ID, INT_ID, ACE_LOCK> const &mm,
                                int tail = 0);
 
   /// Construct from base
-  ACE_Hash_Map_Const_Iterator (const ACE_Hash_Map_Const_Iterator_Ex<EXT_ID, INT_ID, ACE_Hash<EXT_ID>, ACE_Equal_To<EXT_ID>, ACE_LOCK> &base);
+  ACE_Hash_Map_Const_Iterator (ACE_Hash_Map_Const_Iterator_Ex<EXT_ID, INT_ID, ACE_Hash<EXT_ID>, ACE_Equal_To<EXT_ID>, ACE_LOCK> const &base);
 
   /// Assignment from base
   ACE_Hash_Map_Const_Iterator<EXT_ID, INT_ID, ACE_LOCK> &
-  operator= (const ACE_Hash_Map_Const_Iterator_Ex<EXT_ID, INT_ID, ACE_Hash<EXT_ID>, ACE_Equal_To<EXT_ID>, ACE_LOCK> &base);
+  operator= (ACE_Hash_Map_Const_Iterator_Ex<EXT_ID, INT_ID, ACE_Hash<EXT_ID>, ACE_Equal_To<EXT_ID>, ACE_LOCK> const &base);
 };
 
 /**
@@ -1232,11 +1232,11 @@ public:
                                  bool head = false);
 
   /// Construct from base
-  ACE_Hash_Map_Reverse_Iterator (const ACE_Hash_Map_Reverse_Iterator_Ex<EXT_ID, INT_ID, ACE_Hash<EXT_ID>, ACE_Equal_To<EXT_ID>, ACE_LOCK> &base);
+  ACE_Hash_Map_Reverse_Iterator (ACE_Hash_Map_Reverse_Iterator_Ex<EXT_ID, INT_ID, ACE_Hash<EXT_ID>, ACE_Equal_To<EXT_ID>, ACE_LOCK> const &base);
 
   /// Assignment from base
   ACE_Hash_Map_Reverse_Iterator<EXT_ID, INT_ID, ACE_LOCK> &
-  operator= (const ACE_Hash_Map_Reverse_Iterator_Ex<EXT_ID, INT_ID, ACE_Hash<EXT_ID>, ACE_Equal_To<EXT_ID>, ACE_LOCK> &base);
+  operator= (ACE_Hash_Map_Reverse_Iterator_Ex<EXT_ID, INT_ID, ACE_Hash<EXT_ID>, ACE_Equal_To<EXT_ID>, ACE_LOCK> const &base);
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

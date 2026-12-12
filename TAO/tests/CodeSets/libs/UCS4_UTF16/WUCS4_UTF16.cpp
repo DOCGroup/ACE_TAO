@@ -69,7 +69,7 @@ static const unsigned short ACE_UNICODE_BOM_SWAPPED = 0xFFFEU;
 static
 //ACE_INLINE
 ACE_UTF16_T
-load_raw_wchar (const char * buffer, size_t & pos, int do_byte_swap)
+load_raw_wchar (char const * buffer, size_t & pos, int do_byte_swap)
 {
   // need a two byte object to load the UTF16 2 byte codepoint
   ACE_UTF16_T utf16_char = * reinterpret_cast<ACE_UTF16_T const *> (&buffer[pos*ACE_UTF16_CODEPOINT_SIZE]);
@@ -102,7 +102,7 @@ convert_surrogate_pair (ACE_UTF16_T high, ACE_UTF16_T low)
 static
 //ACE_INLINE
 ACE_CDR::WChar
-load_wchar (const char * buffer, size_t & pos, size_t length, int do_byte_swap)
+load_wchar (char const * buffer, size_t & pos, size_t length, int do_byte_swap)
 {
   ACE_CDR::WChar rc = ACE_UNICODE_SUBSTITUTE_CHARACTER;
   if (pos < length)
@@ -188,7 +188,7 @@ size_t encode_utf16 (ACE_UTF16_T * buffer, ACE_CDR::WChar value)
 /// to UTF-16 surrogate pairs
 static
 size_t count_potential_surrogates (
-    const ACE_CDR::WChar *buffer,
+    ACE_CDR::WChar const *buffer,
     ACE_CDR::ULong len)
 {
   size_t count = 0;
@@ -448,7 +448,7 @@ WUCS4_UTF16::write_wchar_i (ACE_OutputCDR &cdr,
     {
       len = 1;
       if (cdr.byte_order())
-        ACE_CDR::swap_2 (reinterpret_cast<const char *> (&x),
+        ACE_CDR::swap_2 (reinterpret_cast<char const *> (&x),
                          reinterpret_cast<char *> (buffer));
       else
         buffer[0] = static_cast<ACE_CDR::Short> (x);
@@ -472,7 +472,7 @@ WUCS4_UTF16::write_wchar_i (ACE_OutputCDR &cdr,
 ACE_CDR::Boolean
 WUCS4_UTF16::write_wstring (ACE_OutputCDR & cdr,
                 ACE_CDR::ULong len,
-                const ACE_CDR::WChar *x)
+                ACE_CDR::WChar const *x)
 {
   if (static_cast<ACE_CDR::Short> (this->major_version(cdr)) == 1
       && static_cast<ACE_CDR::Short> (this->minor_version(cdr)) > 1)
@@ -513,7 +513,7 @@ WUCS4_UTF16::write_wstring (ACE_OutputCDR & cdr,
 
 ACE_CDR::Boolean
 WUCS4_UTF16::write_wchar_array (ACE_OutputCDR & cdr,
-                const ACE_CDR::WChar *x,
+                ACE_CDR::WChar const *x,
                 ACE_CDR::ULong length)
 {
 #if 0
@@ -543,7 +543,7 @@ WUCS4_UTF16::write_wchar_array (ACE_OutputCDR & cdr,
 
 ACE_CDR::Boolean
 WUCS4_UTF16::write_measured_wchar_array (ACE_OutputCDR & cdr,
-                                         const ACE_CDR::WChar *x,
+                                         ACE_CDR::WChar const *x,
                                          ACE_CDR::ULong length,
                                          ACE_CDR::ULong transmission_length)
 {

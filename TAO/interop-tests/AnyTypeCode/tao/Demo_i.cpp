@@ -42,10 +42,10 @@ ATC_Test_i::~ATC_Test_i ()
 }
 
 char *
-ATC_Test_i::do_union (const ::CORBA::Any & a)
+ATC_Test_i::do_union (::CORBA::Any const & a)
 {
-  const Demo::NestedUnion *any_union = 0;
-  const char *result = "do_union called";
+  Demo::NestedUnion const *any_union = 0;
+  char const *result = "do_union called";
   if (a >>= any_union)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%P: a >>= any_union went well\n")));
@@ -102,10 +102,10 @@ ATC_Test_i::do_union (const ::CORBA::Any & a)
 }
 
 char *
-ATC_Test_i::do_struct (const ::CORBA::Any & a)
+ATC_Test_i::do_struct (::CORBA::Any const & a)
 {
-  const Demo::NestedStruct *bar = 0;
-  const char *result = "do_struct called";
+  Demo::NestedStruct const *bar = 0;
+  char const *result = "do_struct called";
   if (a >>= bar)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%P: a >>= any_struct went well\n")));
@@ -147,10 +147,10 @@ ATC_Test_i::do_struct (const ::CORBA::Any & a)
 }
 
 char *
-ATC_Test_i::do_value (const ::CORBA::Any & a)
+ATC_Test_i::do_value (::CORBA::Any const & a)
 {
   Demo::NestedValue *bar;
-  const char *result = "do_value called";
+  char const *result = "do_value called";
   if (a >>= bar)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%P: a >>= any_value went well\n")));

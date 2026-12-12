@@ -36,7 +36,7 @@ get_event_channel(CORBA::ORB_ptr orb)
   {
     channelIdSeq = factory->get_all_channels();
   }
-  catch (const CORBA::SystemException& se )
+  catch (CORBA::SystemException const& se )
   {
     std::cerr << "System exception occurred during get_all_channels: "
       << se << std::endl;
@@ -49,7 +49,7 @@ get_event_channel(CORBA::ORB_ptr orb)
     {
       ec = factory->create_channel( init_qos, init_admin, id);
     }
-    catch (const CORBA::SystemException& se )
+    catch (CORBA::SystemException const& se )
     {
       std::cerr << "System exception occurred during find_channel: "
         << se << std::endl;
@@ -68,7 +68,7 @@ get_event_channel(CORBA::ORB_ptr orb)
       throw;
     }
 
-    catch (const CORBA::SystemException& se )
+    catch (CORBA::SystemException const& se )
     {
       std::cerr << "System exception occurred during get_event_channel: "
         << se << std::endl;

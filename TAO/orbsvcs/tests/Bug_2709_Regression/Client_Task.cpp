@@ -9,8 +9,8 @@ ACE_TString file_prefix(ACE_TEXT("file://"));
 /// Constructor
 Client_Task::Client_Task (CORBA::ORB_ptr corb,
   ACE_Thread_Manager *thr_mgr,
-  const ACE_TString& collocated_ior_file,
-  const ACE_TString& server_ior_file)
+  ACE_TString const& collocated_ior_file,
+  ACE_TString const& server_ior_file)
   : ACE_Task_Base (thr_mgr)
   , corb_ (CORBA::ORB::_duplicate (corb))
   , collocated_ior_file_(collocated_ior_file)
@@ -19,7 +19,7 @@ Client_Task::Client_Task (CORBA::ORB_ptr corb,
 }
 
 CORBA::Object_ptr
-Client_Task::make_iogr (const char* domain_id, CORBA::ULongLong group_id, CORBA::ULong group_version)
+Client_Task::make_iogr (char const* domain_id, CORBA::ULongLong group_id, CORBA::ULong group_version)
 {
   CORBA::Object_var remote_server(
     corb_->string_to_object (ACE_TString(file_prefix + this->server_ior_file_).c_str()));
@@ -141,7 +141,7 @@ int Client_Task::svc ()
             // This wouldn't work with 'direct' collocation strategy but the default is 'through poa'.
             server->myMethod ();
           }
-          catch (const CORBA::Exception& ex)
+          catch (CORBA::Exception const& ex)
           {
             ex._tao_print_exception ("Exception caught in client task:");
           }
@@ -151,7 +151,7 @@ int Client_Task::svc ()
 
       collocated_server_as_test->shutdown();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught in client task:");
       return 1;

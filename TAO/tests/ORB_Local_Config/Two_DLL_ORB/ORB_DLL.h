@@ -29,11 +29,11 @@
 class Abstract_Worker
 {
 public:
-  Abstract_Worker (const ACE_TCHAR *ior);
+  Abstract_Worker (ACE_TCHAR const *ior);
   virtual ~Abstract_Worker ();
   virtual int test_main (int argc,
                     ACE_TCHAR *argv[]) = 0;
-  virtual const ACE_TCHAR * kind () const = 0;
+  virtual ACE_TCHAR const * kind () const = 0;
 protected:
   ACE_TString ior_file_;
 };
@@ -47,7 +47,7 @@ public:
   Server_Worker ();
   ~Server_Worker ();
   int test_main (int argc, ACE_TCHAR *argv[]);
-  const ACE_TCHAR * kind () const;
+  ACE_TCHAR const * kind () const;
 
 private:
   int parse_args (int argc, ACE_TCHAR *argv[]);
@@ -62,7 +62,7 @@ public:
   Client_Worker ();
   ~Client_Worker ();
   int test_main (int argc, ACE_TCHAR *argv[]);
-  const ACE_TCHAR * kind () const;
+  ACE_TCHAR const * kind () const;
 
 private:
   int parse_args (int argc, ACE_TCHAR *argv[]);

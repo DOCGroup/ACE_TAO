@@ -40,7 +40,7 @@ private:
   int set_node_local ();
   // Set options to use NODE_LOCAL naming context.
 
-  int set_host (const ACE_TCHAR *hostname,
+  int set_host (ACE_TCHAR const *hostname,
                 int port);
   // Set options to use NET_LOCAL naming context specifying host name
   // and port number.

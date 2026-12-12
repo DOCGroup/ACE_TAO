@@ -13,7 +13,7 @@ namespace ACE
   namespace Monitor_Control
   {
     Windows_Multi_Instance_Monitor::Windows_Multi_Instance_Monitor (
-      const ACE_TCHAR *wildcard_path)
+      ACE_TCHAR const *wildcard_path)
       : value_ (0.0)
       , instances_ (0)
       , n_instances_ (0)

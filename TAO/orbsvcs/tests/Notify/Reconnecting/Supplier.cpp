@@ -15,8 +15,8 @@ static const char NAMING_SERVICE_NAME[] = "NameService";
 
 void
 StructuredPushSupplier_i::subscription_change (
-    const CosNotification::EventTypeSeq & added,
-    const CosNotification::EventTypeSeq & removed)
+    CosNotification::EventTypeSeq const & added,
+    CosNotification::EventTypeSeq const & removed)
 {
   ACE_UNUSED_ARG (added);
   ACE_UNUSED_ARG (removed);
@@ -39,8 +39,8 @@ StructuredPushSupplier_i::disconnect_structured_push_supplier ()
 
 void
 SequencePushSupplier_i::subscription_change (
-    const CosNotification::EventTypeSeq & added,
-    const CosNotification::EventTypeSeq & removed)
+    CosNotification::EventTypeSeq const & added,
+    CosNotification::EventTypeSeq const & removed)
 {
   ACE_UNUSED_ARG (added);
   ACE_UNUSED_ARG (removed);
@@ -62,8 +62,8 @@ SequencePushSupplier_i::disconnect_sequence_push_supplier ()
 
 void
 AnyPushSupplier_i::subscription_change (
-    const CosNotification::EventTypeSeq & added,
-    const CosNotification::EventTypeSeq & removed)
+    CosNotification::EventTypeSeq const & added,
+    CosNotification::EventTypeSeq const & removed)
 {
   ACE_UNUSED_ARG (added);
   ACE_UNUSED_ARG (removed);
@@ -1212,7 +1212,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       app.fini ();
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("Error: Supplier::main\t\n");
     result = -1;

@@ -49,14 +49,14 @@ public:
 
   /// Compares the profile to the profile info.
   virtual CORBA::Boolean compare_profile_info (
-                         const TAO_IORManip_IIOP_Filter::Profile_Info& left,
-                         const TAO_IORManip_IIOP_Filter::Profile_Info& right);
+                         TAO_IORManip_IIOP_Filter::Profile_Info const& left,
+                         TAO_IORManip_IIOP_Filter::Profile_Info const& right);
 
   /// Empty virtual method to match on the profile info.
   /// Users must provide an implementation to use the first
   /// form of sanitize_profiles().
   virtual CORBA::Boolean profile_info_matches (
-                         const TAO_IORManip_IIOP_Filter::Profile_Info& pinfo);
+                         TAO_IORManip_IIOP_Filter::Profile_Info const& pinfo);
 
 protected:
   /// This is the bulk of the filtering code.

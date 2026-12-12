@@ -35,27 +35,27 @@ namespace ACE
           {
             public:
               URL ();
-              URL (const ACE_CString& url_string);
-              URL (const URL& url);
+              URL (ACE_CString const& url_string);
+              URL (URL const& url);
               virtual ~URL ();
 
-              URL& operator =(const URL& url);
+              URL& operator =(URL const& url);
 
-              virtual const ACE_CString& get_scheme () const;
+              virtual ACE_CString const& get_scheme () const;
 
-              virtual const ACE_CString& get_query () const;
+              virtual ACE_CString const& get_query () const;
 
-              virtual const ACE_CString& get_fragment () const;
+              virtual ACE_CString const& get_fragment () const;
 
               virtual ACE_CString get_request_uri () const;
 
-              virtual void set_query (const ACE_CString& query);
+              virtual void set_query (ACE_CString const& query);
 
-              virtual void set_fragment (const ACE_CString& fargment);
+              virtual void set_fragment (ACE_CString const& fargment);
 
-              void set_proxy (const ACE_CString& proxy_host, u_short proxy_port = HTTP_PROXY_PORT);
+              void set_proxy (ACE_CString const& proxy_host, u_short proxy_port = HTTP_PROXY_PORT);
 
-              const ACE_CString& get_proxy_host () const;
+              ACE_CString const& get_proxy_host () const;
 
               u_short get_proxy_port () const;
 
@@ -65,9 +65,9 @@ namespace ACE
 
               virtual u_short default_port () const;
 
-              static const char* PROTOCOL;
+              static char const* PROTOCOL;
 
-              static const ACE_CString& protocol ();
+              static ACE_CString const& protocol ();
 
               enum
               {
@@ -93,13 +93,13 @@ namespace ACE
                   public:
                     Factory ();
                     virtual ~Factory ();
-                    virtual const ACE_CString& protocol ();
-                    virtual ACE::INet::URL_Base* create_from_string (const ACE_CString& url_string);
+                    virtual ACE_CString const& protocol ();
+                    virtual ACE::INet::URL_Base* create_from_string (ACE_CString const& url_string);
                 };
 
               typedef ACE_Singleton<Factory,
                                     ACE_Null_Mutex> TURLFactorySingleton;
-              static const Factory& factory_;
+              static Factory const& factory_;
           };
       }
   }

@@ -51,7 +51,7 @@ int Quoter_Factory_i::init ()
                                this->poa_ptr_), // a reference to the poa
                       -1);
 
-      const char *location_string = "POA::activate";
+      char const *location_string = "POA::activate";
       try
         {
           this->poa_ptr_->activate_object (this->my_quoters_[i]);
@@ -64,7 +64,7 @@ int Quoter_Factory_i::init ()
           CORBA::String_var quoter_ior =
             TAO_ORB_Core_instance()->orb()->object_to_string (quoter_var.in ());
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception (location_string);
           return -1;
@@ -79,7 +79,7 @@ int Quoter_Factory_i::init ()
 // Return the quoter by the id <name>.
 
 Stock::Quoter_ptr
-Quoter_Factory_i::create_quoter (const char *)
+Quoter_Factory_i::create_quoter (char const *)
 {
   this->next_quoter_ = (this->next_quoter_ + 1) % this->quoter_num_;
 
@@ -124,9 +124,9 @@ Quoter_i::get_quote (char const *)
 
 CosLifeCycle::LifeCycleObject_ptr
 Quoter_i::copy (CosLifeCycle::FactoryFinder_ptr there,
-                const CosLifeCycle::Criteria &/*the_criteria*/)
+                CosLifeCycle::Criteria const &/*the_criteria*/)
 {
-  const char *exception_message = "Null message";
+  char const *exception_message = "Null message";
   CosLifeCycle::LifeCycleObject_ptr lifeCycleObject_ptr =
     CosLifeCycle::LifeCycleObject::_nil ();
   try
@@ -218,7 +218,7 @@ Quoter_i::copy (CosLifeCycle::FactoryFinder_ptr there,
       lifeCycleObject_ptr =
         CosLifeCycle::LifeCycleObject::_duplicate ((CosLifeCycle::LifeCycleObject_ptr) quoter_var.in());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ACE_ERROR ((LM_ERROR, "Quoter_i::copy - %C\n", exception_message));
       ex._tao_print_exception ("Exception");
@@ -236,7 +236,7 @@ Quoter_i::copy (CosLifeCycle::FactoryFinder_ptr there,
 
 void
 Quoter_i::move (CosLifeCycle::FactoryFinder_ptr /* there */,
-                const CosLifeCycle::Criteria & /* the_criteria */)
+                CosLifeCycle::Criteria const & /* the_criteria */)
 {
   ACE_ERROR ((LM_ERROR,
               "Quoter_i::move: The Quoter object is not movable!"));

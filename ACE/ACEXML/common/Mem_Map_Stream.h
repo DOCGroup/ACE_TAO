@@ -57,7 +57,7 @@ public:
 
   /// Initialize this object.
   virtual int open (Connector *connector,
-                    const ACE_INET_Addr &);
+                    ACE_INET_Addr const &);
 
   /// Destructor.
   virtual ~ACEXML_Mem_Map_Stream ();
@@ -69,7 +69,7 @@ public:
    * Send <size> bytes in <buf> to the connected peer.  This is a
    * completely unbuffered call.
    */
-  virtual ssize_t send_n (const void *buf,
+  virtual ssize_t send_n (void const *buf,
                           size_t size,
                           ACE_Time_Value *tv = 0);
 
@@ -87,13 +87,13 @@ public:
    *  position and the EOF and both the <get> and <recv> positions are
    *  advanced by <len>. Returns 0 if the <recv> position is at the EOF.
    */
-  virtual const char *recv (size_t &len);
+  virtual char const *recv (size_t &len);
 
   /**
    *  Returns a pointer to array of characters starting at the <recv>
    *  position.
    */
-  virtual const char *recv () const;
+  virtual char const *recv () const;
 
   /**
    *  Returns the length in bytes between the <get> position and the <recv>
@@ -128,7 +128,7 @@ public:
    *  if necessary. Returns 0 if <offset> or <offset + size> is past the
    *  end of the stream.
    */
-  virtual const char *peek_str (size_t offset, size_t size);
+  virtual char const *peek_str (size_t offset, size_t size);
 
   /**
    *  Sets the <get> and <recv> positions as follows:

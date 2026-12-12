@@ -22,8 +22,8 @@ public:
   virtual int init (int argc, ACE_TCHAR *argv[]);
   // Initialization hook.
 
-  virtual int handle_timeout (const ACE_Time_Value &,
-                              const void *);
+  virtual int handle_timeout (ACE_Time_Value const &,
+                              void const *);
   // Timeout hook.
 
   virtual int handle_close (ACE_HANDLE, ACE_Reactor_Mask);

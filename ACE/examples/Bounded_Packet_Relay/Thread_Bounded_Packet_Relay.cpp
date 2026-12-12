@@ -490,7 +490,7 @@ BPR_Handler_Base::clear_all_timers (void *)
 // Constructor.
 
 Send_Handler::Send_Handler (u_long send_count,
-                            const ACE_Time_Value &duration,
+                            ACE_Time_Value const &duration,
                             Bounded_Packet_Relay &relay,
                             Thread_Timer_Queue &queue,
                             Thread_Bounded_Packet_Relay_Driver &driver)
@@ -508,8 +508,8 @@ Send_Handler::~Send_Handler () = default;
 // Call back hook.
 
 int
-Send_Handler::handle_timeout (const ACE_Time_Value &,
-                              const void *)
+Send_Handler::handle_timeout (ACE_Time_Value const &,
+                              void const *)
 {
   switch (relay_.send_input ())
     {
@@ -593,8 +593,8 @@ Termination_Handler::~Termination_Handler () = default;
 // Call back hook.
 
 int
-Termination_Handler::handle_timeout (const ACE_Time_Value &,
-                                     const void *)
+Termination_Handler::handle_timeout (ACE_Time_Value const &,
+                                     void const *)
 {
   // Transmission timed out, so end the transmission, display the user
   // menu, and register a callback to clear the timer queue and then

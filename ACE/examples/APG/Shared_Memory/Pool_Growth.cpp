@@ -25,7 +25,7 @@ public:
     : ACE_Unbounded_Queue<T> (allocator)
   { }
 
-  int enqueue_tail (const T &new_item, ACE_Allocator* allocator)
+  int enqueue_tail (T const &new_item, ACE_Allocator* allocator)
   {
     this->allocator_ = allocator;
     return BASE::enqueue_tail (new_item);
@@ -200,7 +200,7 @@ int handle_parent (ACE_TCHAR *cmdLine)
 
   ACE_Process processa, processb;
   ACE_Process_Options poptions;
-  const ACE_TCHAR *args[3];
+  ACE_TCHAR const *args[3];
   args[0] = cmdLine;
   args[1] = ACE_TEXT ("a");
   args[2] = nullptr;

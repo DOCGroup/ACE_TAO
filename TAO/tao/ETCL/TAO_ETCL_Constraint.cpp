@@ -33,7 +33,7 @@ TAO_ETCL_Literal_Constraint::TAO_ETCL_Literal_Constraint (CORBA::Any * any)
     {
       corba_type = type->kind ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       // @@ Seth: Don't know what else to do. Make sure we can tell
       // when this constructor fails.
@@ -123,7 +123,7 @@ TAO_ETCL_Literal_Constraint::TAO_ETCL_Literal_Constraint (CORBA::Any * any)
       break;
     case ACE_ETCL_STRING:
       {
-        const char* s;
+        char const* s;
         any_ref >>= s;
         this->op_.str_ = CORBA::string_dup (s);
       }
@@ -250,7 +250,7 @@ TAO_ETCL_Literal_Constraint::comparable_type (CORBA::TypeCode_ptr type)
         kind = tmp->kind ();
       }
   }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
   {
     return return_value;
   }

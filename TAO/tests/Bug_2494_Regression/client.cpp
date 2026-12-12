@@ -85,7 +85,7 @@ struct Worker : ACE_Task_Base
             if (ACE_OS::strcmp (str.in (), ret.in ()) != 0)
               return 1;
           }
-        catch (const CORBA::Exception& ex)
+        catch (CORBA::Exception const& ex)
           {
             ACE_DEBUG ((LM_ERROR,
                         ACE_TEXT ("(%P|%t) Exception caught: \n%C\n"),
@@ -129,7 +129,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           wrk.thr_mgr ()->wait ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ACE_DEBUG ((LM_ERROR, ACE_TEXT ("(%P|%t) ERROR: Exception caught: \n%C\n"),
                   ex._info ().c_str ()));

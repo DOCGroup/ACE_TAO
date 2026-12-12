@@ -90,7 +90,7 @@ int StubBatchConsumer::init (CORBA::ORB_ptr orb, ::FT::FaultNotifier_var & notif
 /**
  * Return a string to identify this object for logging/console message purposes.
  */
-const char * StubBatchConsumer::identity () const
+char const * StubBatchConsumer::identity () const
 {
   return this->identity_.c_str();
 }
@@ -116,7 +116,7 @@ int StubBatchConsumer::idle(int & result)
 
 //virtual
 void StubBatchConsumer::push_structured_events (
-    const CosNotification::EventBatch & notifications
+    CosNotification::EventBatch const & notifications
   )
 {
   ACE_UNUSED_ARG (notifications);
@@ -124,8 +124,8 @@ void StubBatchConsumer::push_structured_events (
 }
 
 void StubBatchConsumer::offer_change (
-    const CosNotification::EventTypeSeq & added,
-    const CosNotification::EventTypeSeq & removed
+    CosNotification::EventTypeSeq const & added,
+    CosNotification::EventTypeSeq const & removed
   )
 {
   ACE_UNUSED_ARG (added);

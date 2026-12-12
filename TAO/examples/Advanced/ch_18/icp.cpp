@@ -27,7 +27,7 @@ enum DeviceType { thermometer, thermostat };
 
 struct DeviceState {                // State for a device
     DeviceType      type;
-    const char *    model;
+    char const *    model;
     string          location;
     short           nominal_temp;   // For thermostats only
 };
@@ -145,7 +145,7 @@ public:
                 const StateMap::iterator & pos
             ) : m_pos(pos) {}
     bool    operator()(
-                pair<const unsigned long, DeviceState> & p) const
+                pair<unsigned long const, DeviceState> & p) const
             {
                 return(
                         p.second.type == thermostat
@@ -220,7 +220,7 @@ extern "C"
 int
 ICP_get(
     unsigned long   id,
-    const char *    attr,
+    char const *    attr,
     void *          value,
     size_t          len)
 {
@@ -268,7 +268,7 @@ ICP_get(
 
 extern "C"
 int
-ICP_set(unsigned long id, const char * attr, const void * value)
+ICP_set(unsigned long id, char const * attr, void const * value)
 {
     // Look for id in state map
     StateMap::iterator pos = dstate.find(id);
@@ -278,7 +278,7 @@ ICP_set(unsigned long id, const char * attr, const void * value)
     // Change either location or nominal temp, depending on attr.
     if (ACE_OS::strcmp(attr, "location") == 0) {
         pos->second.location.assign(
-            (const char *)value, MAXSTR - 1
+            (char const *)value, MAXSTR - 1
         );
     } else if (ACE_OS::strcmp(attr, "nominal_temp") == 0) {
         if (pos->second.type != thermostat)
@@ -300,7 +300,7 @@ ICP_set(unsigned long id, const char * attr, const void * value)
 
 class ICP_Persist {
 public:
-    ICP_Persist(const char * file);
+    ICP_Persist(char const * file);
     ~ICP_Persist();
 private:
     string m_filename;
@@ -309,7 +309,7 @@ private:
 // Read device state from a file and initialize the dstate map.
 
 ICP_Persist::
-ICP_Persist(const char * file) : m_filename(file)
+ICP_Persist(char const * file) : m_filename(file)
 {
     // Open input file, creating it if necessary.
     std::ifstream db(m_filename.c_str(), std::ios::in|std::ios::out);//, 0666);

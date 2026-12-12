@@ -35,7 +35,7 @@ Client_i::test_for_secure_universal_time ()
       CosTime::UTO_var UTO_server =
            this->clerk_->secure_universal_time ();
     }
-  catch (const CORBA::SystemException& sysex)
+  catch (CORBA::SystemException const& sysex)
     {
       sysex._tao_print_exception ("System Exception");
       ACE_DEBUG ((LM_DEBUG,
@@ -67,7 +67,7 @@ Client_i::test_for_universal_time ()
                   (UTO_server->utc_time ()).inacchi,
                   (UTO_server->utc_time ()).tdf));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Error:");
       ACE_DEBUG ((LM_DEBUG,
@@ -99,7 +99,7 @@ Client_i::test_for_new_universal_time ()
       ACE_ASSERT ((UTO_server->utc_time ()).inacclo == 9999);
       ACE_ASSERT ((UTO_server->utc_time ()).tdf == 99);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "[CLIENT] Process/Thread Id : (%P/%t) Test new_universal_time () fails.\n"));
@@ -136,7 +136,7 @@ Client_i::test_for_uto_from_utc ()
       ACE_ASSERT ((UTO_server->utc_time ()).inacchi == 50);
       ACE_ASSERT ((UTO_server->utc_time ()).tdf == 99);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "[CLIENT] Process/Thread Id : (%P/%t) Test uto_from_utc () fails.\n"));
@@ -161,7 +161,7 @@ Client_i::test_for_new_interval ()
       ACE_ASSERT ((TIO_server->time_interval ()).lower_bound == 666666666);
       ACE_ASSERT ((TIO_server->time_interval ()).upper_bound == 999999999);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "[CLIENT] Process/Thread Id : (%P/%t) Test new_interval () fails.\n"));
@@ -325,7 +325,7 @@ Client_i::obtain_initial_references ()
                            "Clerk Reference\n"),
                            -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Client :: obtain_initial_references\n");
@@ -381,7 +381,7 @@ Client_i::init (int argc, ACE_TCHAR **argv)
             return -1;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Client_i::init\n");
       return -1;

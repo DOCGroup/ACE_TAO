@@ -55,13 +55,13 @@ public:
 
 
   void generate_object_id(FtRtecEventChannelAdmin::ObjectId& object_id);
-  void set_object_id(const FtRtecEventChannelAdmin::ObjectId& object_id);
+  void set_object_id(FtRtecEventChannelAdmin::ObjectId const& object_id);
   FtRtecEventChannelAdmin::ObjectId_var get_object_id();
   FtRtecEventChannelAdmin::ObjectId_var
     get_object_id(PortableInterceptor::ServerRequestInfo_ptr ri);
 
   void set_cached_result(PortableInterceptor::ServerRequestInfo_ptr ri,
-                         const CORBA::Any& result);
+                         CORBA::Any const& result);
 
   CORBA::Any_ptr get_cached_result();
   bool is_executed_request();

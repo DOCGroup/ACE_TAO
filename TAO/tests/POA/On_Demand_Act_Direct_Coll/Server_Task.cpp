@@ -6,7 +6,7 @@
 static const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
 
 static int
-write_iors_to_file (const char *first_ior)
+write_iors_to_file (char const *first_ior)
 {
   FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
   if (output_file == 0 )
@@ -31,7 +31,7 @@ write_iors_to_file (const char *first_ior)
   return 0;
 }
 
-Server_Task::Server_Task (const ACE_TCHAR *output,
+Server_Task::Server_Task (ACE_TCHAR const *output,
                           CORBA::ORB_ptr sorb,
                           ACE_Manual_Event &me,
                           ACE_Thread_Manager *thr_mgr)
@@ -136,7 +136,7 @@ Server_Task::svc ()
 
      ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
    }
- catch (const CORBA::Exception& ex)
+ catch (CORBA::Exception const& ex)
    {
      ex._tao_print_exception ("Exception caught:");
      return 1;

@@ -46,7 +46,7 @@ class Periodic_Task : public ACE_Task <ACE_SYNCH>
 
   /// = Job get/set
   /// Returns the name of the Job exec'ed by this Task.
-  const char* job ();
+  char const* job ();
 
   /// Sets the Job to exec.
   void job (Job_ptr job);

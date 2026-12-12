@@ -8,7 +8,7 @@ TAO_CEC_TypedEvent::TAO_CEC_TypedEvent ()
 
 ACE_INLINE
 TAO_CEC_TypedEvent::TAO_CEC_TypedEvent (CORBA::NVList_ptr list,
-                                        const char * operation)
+                                        char const * operation)
   :  list_ (list),
      operation_ (operation)
 {
@@ -16,7 +16,7 @@ TAO_CEC_TypedEvent::TAO_CEC_TypedEvent (CORBA::NVList_ptr list,
 
 ACE_INLINE
 TAO_CEC_TypedEvent&
-TAO_CEC_TypedEvent::operator= (const TAO_CEC_TypedEvent& other)
+TAO_CEC_TypedEvent::operator= (TAO_CEC_TypedEvent const& other)
 {
   this->list_ = CORBA::NVList::_duplicate (other.list_);
   this->operation_ = CORBA::string_dup (other.operation_);

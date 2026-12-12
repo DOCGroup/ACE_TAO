@@ -80,7 +80,7 @@ RedGreen_Test::destroy_ec ()
         {
           this->ec_->destroy ();
         }
-      catch (const CORBA::COMM_FAILURE&)
+      catch (CORBA::COMM_FAILURE const&)
         {
           // Silently swallow this b/c this could mean the EC is gone
           // or that the network is hosed.  Either way, we're not waiting
@@ -91,7 +91,7 @@ RedGreen_Test::destroy_ec ()
                       "      invoke `destroy()' on the Event Channel in the\n"
                       "      RedGreen destroy_ec. This is likely not a problem.\n"));
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("in RedGreen destructor; swallowing.\n");
         }
@@ -394,7 +394,7 @@ RedGreen_Test_StructuredPushConsumer::accumulate_into (
 
 void
 RedGreen_Test_StructuredPushConsumer::dump_stats (
-  const ACE_TCHAR* msg,
+  ACE_TCHAR const* msg,
   ACE_High_Res_Timer::global_scale_factor_type gsf)
 {
   this->throughput_.dump_results (msg, gsf);
@@ -435,8 +435,8 @@ RedGreen_Test_StructuredPushConsumer::disconnect ()
 
 void
 RedGreen_Test_StructuredPushConsumer::offer_change (
-    const CosNotification::EventTypeSeq & /*added*/,
-    const CosNotification::EventTypeSeq & /*removed*/
+    CosNotification::EventTypeSeq const & /*added*/,
+    CosNotification::EventTypeSeq const & /*removed*/
   )
 {
   // No-Op.
@@ -444,16 +444,16 @@ RedGreen_Test_StructuredPushConsumer::offer_change (
 
 void
 RedGreen_Test_StructuredPushConsumer::push_structured_event (
-    const CosNotification::StructuredEvent & notification
+    CosNotification::StructuredEvent const & notification
   )
 {
   ACE_GUARD (TAO_SYNCH_MUTEX,
              ace_mon,
              this->lock_);
-  const char* domain_name =
+  char const* domain_name =
     notification.header.fixed_header.event_type.domain_name;
 
-  const char* type_name =
+  char const* type_name =
     notification.header.fixed_header.event_type.type_name;
 
   if (TAO_debug_level)
@@ -509,7 +509,7 @@ SlowConsumer::SlowConsumer (RedGreen_Test* RedGreen_Test)
 
 void
 SlowConsumer::push_structured_event (
-    const CosNotification::StructuredEvent & notification
+    CosNotification::StructuredEvent const & notification
   )
 {
   // Slow it down ...
@@ -537,7 +537,7 @@ RedGreen_Test_StructuredPushSupplier::accumulate_into (
 
 void
 RedGreen_Test_StructuredPushSupplier::dump_stats (
-  const ACE_TCHAR* msg,
+  ACE_TCHAR const* msg,
   ACE_High_Res_Timer::global_scale_factor_type gsf)
 {
   this->throughput_.dump_results (msg, gsf);
@@ -578,8 +578,8 @@ RedGreen_Test_StructuredPushSupplier::disconnect ()
 
 void
 RedGreen_Test_StructuredPushSupplier::subscription_change (
-    const CosNotification::EventTypeSeq & /*added*/,
-    const CosNotification::EventTypeSeq &) /*removed */
+    CosNotification::EventTypeSeq const & /*added*/,
+    CosNotification::EventTypeSeq const &) /*removed */
 {
   //No-Op.
 }
@@ -638,7 +638,7 @@ Worker::svc ()
   {
     this->orb_->run ();
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("Consumer:");
   }

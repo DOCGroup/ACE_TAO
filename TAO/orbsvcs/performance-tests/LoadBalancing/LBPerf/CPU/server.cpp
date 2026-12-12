@@ -10,7 +10,7 @@
 
 #include "tao/Strategies/advanced_resource.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT("test.ior");
 
 CORBA::Float reject_threshold = 0;
 CORBA::Float critical_threshold = 0;
@@ -94,7 +94,7 @@ join_object_group (CORBA::ORB_ptr orb,
   catch (const CosNaming::NamingContext::NotFound& )
     {
       // Object group not created.  Create one.
-      const char repository_id[] = "IDL:Test/Roundtrip:1.0";
+      char const repository_id[] = "IDL:Test/Roundtrip:1.0";
 
       PortableGroup::Criteria criteria (1);
       criteria.length (1);
@@ -142,7 +142,7 @@ join_object_group (CORBA::ORB_ptr orb,
 
               if (reject_threshold != 0)
                 {
-                  const CORBA::ULong i = len - 1;
+                  CORBA::ULong const i = len - 1;
 
                   props.length (len++);
 
@@ -154,7 +154,7 @@ join_object_group (CORBA::ORB_ptr orb,
 
               if (critical_threshold != 0)
                 {
-                  const CORBA::ULong i = len - 1;
+                  CORBA::ULong const i = len - 1;
 
                   props.length (len++);
 
@@ -166,7 +166,7 @@ join_object_group (CORBA::ORB_ptr orb,
 
               if (dampening != 0)
                 {
-                  const CORBA::ULong i = len - 1;
+                  CORBA::ULong const i = len - 1;
 
                   props.length (len++);
 
@@ -324,7 +324,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

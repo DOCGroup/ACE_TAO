@@ -98,7 +98,7 @@ namespace Test
 
         orb->destroy ();
       }
-    catch (const CORBA::Exception& ex)
+    catch (CORBA::Exception const& ex)
       {
         ex._tao_print_exception ("Caught CORBA exception\n");
         return -1;

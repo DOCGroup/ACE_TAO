@@ -42,7 +42,7 @@ public:
   /// Initialize the semaphore, with an initial value of @a count and a
   /// maximum value of @a max.
   ACE_Process_Semaphore (u_int count = 1, // By default make this unlocked.
-                         const ACE_TCHAR *name = nullptr,
+                         ACE_TCHAR const *name = nullptr,
                          void * = 0,
                          int max = 0x7FFFFFFF);
 
@@ -110,7 +110,7 @@ public:
 
 #if defined (ACE_WIN32) || defined (ACE_HAS_POSIX_SEM)
   /// Return the underlying lock.
-  const ACE_sema_t &lock () const;
+  ACE_sema_t const &lock () const;
 #endif /* ACE_WIN32 || ACE_HAS_POSIX_SEM */
 
   /// Dump the state of an object.
@@ -143,7 +143,7 @@ template<>
 class ACE_Export ACE_Malloc_Lock_Adapter_T<ACE_Process_Semaphore>
 {
 public:
-  ACE_Process_Semaphore * operator () (const ACE_TCHAR *name);
+  ACE_Process_Semaphore * operator () (ACE_TCHAR const *name);
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

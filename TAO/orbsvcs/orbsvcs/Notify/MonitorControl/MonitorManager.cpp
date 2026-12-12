@@ -37,8 +37,8 @@ TAO_MonitorManager::init (int argc, ACE_TCHAR* argv[])
                     ACE_Get_Opt::PERMUTE_ARGS,
                     1);
 
-  static const ACE_TCHAR* orbarg = ACE_TEXT ("ORBArg");
-  static const ACE_TCHAR* nonamesvc = ACE_TEXT ("NoNameSvc");
+  static ACE_TCHAR const* orbarg = ACE_TEXT ("ORBArg");
+  static ACE_TCHAR const* nonamesvc = ACE_TEXT ("NoNameSvc");
   opts.long_option (orbarg, ACE_Get_Opt::ARG_REQUIRED);
   opts.long_option (nonamesvc, ACE_Get_Opt::NO_ARG);
 
@@ -286,7 +286,7 @@ TAO_MonitorManager::ORBTask::svc ()
       // Set to nil to avoid double shutdown in TAO_MonitorManager::fini()
       this->orb_ = CORBA::ORB::_nil ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       if (!CORBA::is_nil (this->orb_.in ()))
         {

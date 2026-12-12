@@ -84,7 +84,7 @@ int Snmp::valid() const
 // given error code, return string definition
 // class version
 // static
-const char * Snmp::error_string(int last_transaction_status_)
+char const * Snmp::error_string(int last_transaction_status_)
 {
   ACE_TRACE("Snmp::error_string");
 
@@ -96,7 +96,7 @@ const char * Snmp::error_string(int last_transaction_status_)
 }
 
 // instance version
-const char * Snmp::error_string()
+char const * Snmp::error_string()
 {
    return Snmp::error_string(last_transaction_status_);
 }
@@ -175,7 +175,7 @@ void Snmp::result(transaction *t, int rc)
     }
 }
 
-int Snmp::validate_args(const Pdu& pdu, const UdpTarget& target) const
+int Snmp::validate_args(Pdu const& pdu, UdpTarget const& target) const
 {
   // 0. check object status
   if (construct_status_ != SNMP_CLASS_SUCCESS)
@@ -246,7 +246,7 @@ int Snmp::trap( Pdu &pdu, UdpTarget &target)
 
 // Allow host name to be overriden. Supplying a null pointer or zero
 // length string removes the override.
-void Snmp::override_host_name(const char* name)
+void Snmp::override_host_name(char const* name)
 {
   if (name)
   {

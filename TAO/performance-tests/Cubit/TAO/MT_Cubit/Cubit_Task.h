@@ -58,13 +58,13 @@ private:
   int create_servants ();
 
   /// All cubit objects will have this as prefix to its key.
-  const char *key_;
+  char const *key_;
 
   /// Name of the ORB.
-  const char *orbname_;
+  char const *orbname_;
 
   /// ORB arguments.
-  const ACE_TCHAR *orbargs_;
+  ACE_TCHAR const *orbargs_;
 
   /// Number of objects we're managing.
   u_int num_of_objs_;

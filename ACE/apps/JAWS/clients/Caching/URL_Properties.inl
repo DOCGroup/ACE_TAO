@@ -1,12 +1,12 @@
 // -*- C++ -*-
 ACE_INLINE size_t
-ACE_WString_Helper::size (const ACE_WString &wstr)
+ACE_WString_Helper::size (ACE_WString const &wstr)
 {
   return (wstr.length () + 1) * sizeof (ACE_UINT16);
 }
 
 ACE_INLINE
-ACE_URL_Property::ACE_URL_Property (const char *name, const char *value)
+ACE_URL_Property::ACE_URL_Property (char const *name, char const *value)
   : name_ (name),
     value_ (value)
 {
@@ -44,7 +44,7 @@ ACE_URL_Property::operator= (const ACE_URL_Property &rhs)
 }
 
 ACE_INLINE bool
-ACE_URL_Property::operator== (const ACE_URL_Property &rhs) const
+ACE_URL_Property::operator== (ACE_URL_Property const &rhs) const
 {
   if (this == &rhs || this->name_ != rhs.name_ ||
       this->value_ != rhs.value_)
@@ -54,7 +54,7 @@ ACE_URL_Property::operator== (const ACE_URL_Property &rhs) const
 }
 
 ACE_INLINE bool
-ACE_URL_Property::operator!= (const ACE_URL_Property &rhs) const
+ACE_URL_Property::operator!= (ACE_URL_Property const &rhs) const
 {
   return !(*this == rhs);
 }
@@ -65,14 +65,14 @@ ACE_URL_Property::name_rep ()
   return this->name_;
 }
 
-ACE_INLINE const ACE_WString &
+ACE_INLINE ACE_WString const &
 ACE_URL_Property::name () const
 {
   return this->name_;
 }
 
 ACE_INLINE void
-ACE_URL_Property::name (const char *n)
+ACE_URL_Property::name (char const *n)
 {
   this->name_ = ACE_WString (n);
 }
@@ -89,14 +89,14 @@ ACE_URL_Property::value_rep ()
   return this->value_;
 }
 
-ACE_INLINE const ACE_WString &
+ACE_INLINE ACE_WString const &
 ACE_URL_Property::value () const
 {
   return this->value_;
 }
 
 ACE_INLINE void
-ACE_URL_Property::value (const char *v)
+ACE_URL_Property::value (char const *v)
 {
   this->value_ = ACE_WString (v);
 }
@@ -117,7 +117,7 @@ ACE_URL_Property::size () const
 }
 
 ACE_INLINE
-ACE_URL_Offer::ACE_URL_Offer (const size_t size, const char *url)
+ACE_URL_Offer::ACE_URL_Offer (const size_t size, char const *url)
   : url_ (url),
     prop_ (size)
 {
@@ -147,7 +147,7 @@ ACE_URL_Offer::operator= (const ACE_URL_Offer &rhs)
 }
 
 ACE_INLINE bool
-ACE_URL_Offer::operator== (const ACE_URL_Offer &rhs) const
+ACE_URL_Offer::operator== (ACE_URL_Offer const &rhs) const
 {
   if (this == &rhs
       && this->url_ == rhs.url_
@@ -158,7 +158,7 @@ ACE_URL_Offer::operator== (const ACE_URL_Offer &rhs) const
 }
 
 ACE_INLINE bool
-ACE_URL_Offer::operator!= (const ACE_URL_Offer &rhs) const
+ACE_URL_Offer::operator!= (ACE_URL_Offer const &rhs) const
 {
   return !(*this == rhs);
 }
@@ -169,7 +169,7 @@ ACE_URL_Offer::url_rep ()
   return this->url_;
 }
 
-ACE_INLINE const ACE_WString &
+ACE_INLINE ACE_WString const &
 ACE_URL_Offer::url () const
 {
   return this->url_;
@@ -182,7 +182,7 @@ ACE_URL_Offer::url (const ACE_UINT16 *url)
 }
 
 ACE_INLINE void
-ACE_URL_Offer::url (const char *url)
+ACE_URL_Offer::url (char const *url)
 {
   this->url_ = ACE_WString (url);
 }
@@ -194,7 +194,7 @@ ACE_URL_Offer::url_properties ()
 }
 
 ACE_INLINE void
-ACE_URL_Offer::url_properties (const ACE_URL_Property_Seq &prop)
+ACE_URL_Offer::url_properties (ACE_URL_Property_Seq const &prop)
 {
   this->prop_ = prop;
 }

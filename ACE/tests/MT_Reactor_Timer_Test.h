@@ -42,8 +42,8 @@ public:
   /// Run by a daemon thread to handle deferred processing.
   virtual int svc ();
 
-  virtual int handle_timeout (const ACE_Time_Value &tv,
-                              const void *arg);
+  virtual int handle_timeout (ACE_Time_Value const &tv,
+                              void const *arg);
 
 private:
   enum
@@ -84,8 +84,8 @@ public:
                     ACE_Reactor_Mask m);
 
   /// Keep track of the number of timeouts.
-  virtual int handle_timeout (const ACE_Time_Value &tv,
-                              const void *arg);
+  virtual int handle_timeout (ACE_Time_Value const &tv,
+                              void const *arg);
 
   /// Keep track of the number of I/O events.
   virtual int handle_input (ACE_HANDLE);

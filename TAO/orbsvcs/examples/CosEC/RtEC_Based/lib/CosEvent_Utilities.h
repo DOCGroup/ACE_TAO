@@ -56,7 +56,7 @@ class TAO_RTEC_COSEC_Export CosEC_ServantBase :
 
   /// If the servant_id is not nil then it is used to supply the object id
   /// for <this> servant.
-  int activate (const char* servant_id);
+  int activate (char const* servant_id);
 
   /// Deactivates the CosEC and friends with the POA.
   void deactivate ();

@@ -51,7 +51,7 @@ TAO_RT_Info_Ex::TAO_RT_Info_Ex ()
 // Constructor from an RT_Info
 // (Also serves as a copy constructor)
 
-TAO_RT_Info_Ex::TAO_RT_Info_Ex (const RtecScheduler::RT_Info &info)
+TAO_RT_Info_Ex::TAO_RT_Info_Ex (RtecScheduler::RT_Info const &info)
 {
   this->entry_point = info.entry_point;
   this->handle = info.handle;
@@ -81,7 +81,7 @@ TAO_RT_Info_Ex::~TAO_RT_Info_Ex ()
 // Assignment operator with an RT_Info on the RHS.
 
 void
-TAO_RT_Info_Ex::operator = (const RtecScheduler::RT_Info &info)
+TAO_RT_Info_Ex::operator = (RtecScheduler::RT_Info const &info)
 {
   // IMPORTANT: we don't copy the name or the handle or the output
   // attributes or the volatile token (entry pointer) or the valid
@@ -181,7 +181,7 @@ TAO_RT_Info_Tuple::TAO_RT_Info_Tuple ()
 // Constructor from an RT_Info.
 // (Also serves as a copy constructor)
 
-TAO_RT_Info_Tuple::TAO_RT_Info_Tuple (const RtecScheduler::RT_Info &info)
+TAO_RT_Info_Tuple::TAO_RT_Info_Tuple (RtecScheduler::RT_Info const &info)
   : TAO_RT_Info_Ex (info),
     rate_index (0)
 {
@@ -195,7 +195,7 @@ TAO_RT_Info_Tuple::~TAO_RT_Info_Tuple () = default;
 // Assignment operator with an RT_Info on the RHS.
 
 void
-TAO_RT_Info_Tuple::operator = (const RtecScheduler::RT_Info &info)
+TAO_RT_Info_Tuple::operator = (RtecScheduler::RT_Info const &info)
 {
   static_cast<TAO_RT_Info_Ex> (*this) = info;
 }
@@ -204,7 +204,7 @@ TAO_RT_Info_Tuple::operator = (const RtecScheduler::RT_Info &info)
 // Less-than comparison operator: orders tuples by ascending rate (descending period).
 
 bool
-TAO_RT_Info_Tuple::operator < (const TAO_RT_Info_Tuple &t)
+TAO_RT_Info_Tuple::operator < (TAO_RT_Info_Tuple const &t)
 {
   return (this->period > t.period) ? true : false;
 }
@@ -912,7 +912,7 @@ TAO_RT_Info_Tuple_Visitor::~TAO_RT_Info_Tuple_Visitor () = default;
 // Ordering function to compare the DFS finish times of
 // two RT_Info_Tuples
 int
-TAO_Reconfig_Sched_Strategy_Base::comp_tuple_finish_times (const void *first, const void *second)
+TAO_Reconfig_Sched_Strategy_Base::comp_tuple_finish_times (void const *first, void const *second)
 {
   // Convert the passed pointers: the double cast is needed to
   // make Sun C++ 4.2 happy.
@@ -937,13 +937,13 @@ TAO_Reconfig_Sched_Strategy_Base::comp_tuple_finish_times (const void *first, co
 // two task entries, so qsort orders these in topological
 // order, with the higher times *first*
 int
-TAO_Reconfig_Sched_Strategy_Base::comp_entry_finish_times (const void *first, const void *second)
+TAO_Reconfig_Sched_Strategy_Base::comp_entry_finish_times (void const *first, void const *second)
 {
-  const TAO_Reconfig_Scheduler_Entry *first_entry =
-    * reinterpret_cast<const TAO_Reconfig_Scheduler_Entry *const *> (first);
+  TAO_Reconfig_Scheduler_Entry const *first_entry =
+    * reinterpret_cast<TAO_Reconfig_Scheduler_Entry const *const *> (first);
 
-  const TAO_Reconfig_Scheduler_Entry *second_entry =
-    * reinterpret_cast<const TAO_Reconfig_Scheduler_Entry *const *> (second);
+  TAO_Reconfig_Scheduler_Entry const *second_entry =
+    * reinterpret_cast<TAO_Reconfig_Scheduler_Entry const *const *> (second);
 
   // sort blank entries to the end
   if (! first_entry)
@@ -1062,7 +1062,7 @@ TAO_Reconfig_Sched_Strategy_Base::compare_subpriority (TAO_Reconfig_Scheduler_En
 // second one is higher.
 
 int
-TAO_MUF_FAIR_Reconfig_Sched_Strategy::total_priority_comp (const void *s, const void *t)
+TAO_MUF_FAIR_Reconfig_Sched_Strategy::total_priority_comp (void const *s, void const *t)
 {
   // Convert the passed pointers: the double cast is needed to
   // make Sun C++ 4.2 happy.
@@ -1114,8 +1114,8 @@ TAO_MUF_FAIR_Reconfig_Sched_Strategy::total_priority_comp (const void *s, const 
 // the second one is higher.
 
 int
-TAO_MUF_FAIR_Reconfig_Sched_Strategy::total_admission_comp (const void *s,
-                                                            const void *t)
+TAO_MUF_FAIR_Reconfig_Sched_Strategy::total_admission_comp (void const *s,
+                                                            void const *t)
 {
     // Convert the passed pointers: the double cast is needed to
   // make Sun C++ 4.2 happy.
@@ -1261,7 +1261,7 @@ TAO_MUF_FAIR_Reconfig_Sched_Strategy::assign_config (RtecScheduler::Config_Info 
 // second one is higher.
 
 int
-TAO_RMS_FAIR_Reconfig_Sched_Strategy::total_priority_comp (const void *s, const void *t)
+TAO_RMS_FAIR_Reconfig_Sched_Strategy::total_priority_comp (void const *s, void const *t)
 {
   // Convert the passed pointers: the double cast is needed to
   // make Sun C++ 4.2 happy.
@@ -1316,8 +1316,8 @@ TAO_RMS_FAIR_Reconfig_Sched_Strategy::total_priority_comp (const void *s, const 
 // the second one is higher.
 
 int
-TAO_RMS_FAIR_Reconfig_Sched_Strategy::total_admission_comp (const void *s,
-                                                               const void *t)
+TAO_RMS_FAIR_Reconfig_Sched_Strategy::total_admission_comp (void const *s,
+                                                               void const *t)
 {
     // Convert the passed pointers: the double cast is needed to
   // make Sun C++ 4.2 happy.
@@ -1485,7 +1485,7 @@ TAO_RMS_FAIR_Reconfig_Sched_Strategy::assign_config (RtecScheduler::Config_Info 
 // second one is higher.
 
 int
-TAO_RMS_MLF_Reconfig_Sched_Strategy::total_priority_comp (const void *s, const void *t)
+TAO_RMS_MLF_Reconfig_Sched_Strategy::total_priority_comp (void const *s, void const *t)
 {
   // Convert the passed pointers: the double cast is needed to
   // make Sun C++ 4.2 happy.
@@ -1540,8 +1540,8 @@ TAO_RMS_MLF_Reconfig_Sched_Strategy::total_priority_comp (const void *s, const v
 // the second one is higher.
 
 int
-TAO_RMS_MLF_Reconfig_Sched_Strategy::total_admission_comp (const void *s,
-                                                               const void *t)
+TAO_RMS_MLF_Reconfig_Sched_Strategy::total_admission_comp (void const *s,
+                                                               void const *t)
 {
   // Convert the passed pointers: the double cast is needed to
   // make Sun C++ 4.2 happy.

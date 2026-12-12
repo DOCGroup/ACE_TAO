@@ -12,7 +12,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO_Notify
 {
-  extern const char TOPOLOGY_ID_NAME[];
+  extern char const TOPOLOGY_ID_NAME[];
 
   XML_Saver::XML_Saver(bool timestamp)
     : output_ (nullptr)
@@ -79,7 +79,7 @@ namespace TAO_Notify
   }
 
   bool
-  XML_Saver::open(const ACE_TString & base_name, size_t backup_count)
+  XML_Saver::open(ACE_TString const & base_name, size_t backup_count)
   {
     this->base_name_ = base_name;
     this->backup_count_ = backup_count;
@@ -135,7 +135,7 @@ namespace TAO_Notify
         }
         this->begin_object(0, "notification_service", attrs, changed);
       }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
       {
         ex._tao_print_exception (
           ACE_TEXT (
@@ -153,8 +153,8 @@ namespace TAO_Notify
 
   bool
   XML_Saver::begin_object(CORBA::Long id,
-                          const ACE_CString& type,
-                          const NVPList& attrs,
+                          ACE_CString const& type,
+                          NVPList const& attrs,
                           bool /* changed */)
   {
     ACE_ASSERT(this->output_ != nullptr);
@@ -185,7 +185,7 @@ namespace TAO_Notify
   }
 
   void XML_Saver::end_object (CORBA::Long /* id */,
-                              const ACE_CString& type)
+                              ACE_CString const& type)
   {
     ACE_ASSERT(this->output_ != nullptr);
     FILE * const out = this->output_;

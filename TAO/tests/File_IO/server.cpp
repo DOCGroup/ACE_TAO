@@ -177,7 +177,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("EXCEPTION CAUGHT");
       return -1;
@@ -203,7 +203,7 @@ Worker::svc ()
       ACE_Time_Value tv (75, 0);
       this->orb_->run (tv);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Worker::svc");
       return -1;

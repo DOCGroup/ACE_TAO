@@ -49,7 +49,7 @@ namespace ACE
     }
 
     bool
-    Monitor_Point_Registry::remove (const char* name)
+    Monitor_Point_Registry::remove (char const* name)
     {
       if (name == nullptr)
         {
@@ -107,7 +107,7 @@ namespace ACE
     }
 
     Monitor_Base*
-    Monitor_Point_Registry::get (const ACE_CString& name) const
+    Monitor_Point_Registry::get (ACE_CString const& name) const
     {
       Map::data_type mp = nullptr;
 

@@ -2,7 +2,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_Offer_Iterator::TAO_Offer_Iterator (const TAO_Property_Filter& pfilter)
+TAO_Offer_Iterator::TAO_Offer_Iterator (TAO_Property_Filter const& pfilter)
   : pfilter_ (pfilter)
 {
 }
@@ -26,7 +26,7 @@ TAO_Offer_Iterator::destroy ()
 }
 
 TAO_Query_Only_Offer_Iterator::
-TAO_Query_Only_Offer_Iterator(const TAO_Property_Filter& pfilter)
+TAO_Query_Only_Offer_Iterator(TAO_Property_Filter const& pfilter)
   : TAO_Offer_Iterator (pfilter)
 {
 }
@@ -37,7 +37,7 @@ TAO_Query_Only_Offer_Iterator::~TAO_Query_Only_Offer_Iterator()
 
 void
 TAO_Query_Only_Offer_Iterator::add_offer (CosTrading::OfferId offer_id,
-                                          const CosTrading::Offer* offer)
+                                          CosTrading::Offer const* offer)
 {
   this->offers_.enqueue_tail ((CosTrading::Offer*) offer);
   CORBA::string_free (offer_id);
@@ -87,7 +87,7 @@ TAO_Offer_Iterator_Collection::~TAO_Offer_Iterator_Collection ()
 
           CORBA::release (offer_iter);
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           // Don't let the exceptions propagate since we're in a
           // destructor!

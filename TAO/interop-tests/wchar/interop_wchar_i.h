@@ -46,7 +46,7 @@ public:
 
   virtual CORBA::WChar wchar_from_server (CORBA::Short key);
 
-  virtual CORBA::Boolean wstring_to_server (const CORBA::WChar * test,
+  virtual CORBA::Boolean wstring_to_server (CORBA::WChar const * test,
                                             CORBA::Short key);
 
   virtual CORBA::WChar * wstring_from_server (CORBA::Short key);
@@ -56,29 +56,29 @@ public:
 
   virtual interop::warray_slice * warray_from_server (CORBA::Short key);
 
-  virtual CORBA::Boolean wstruct_to_server (const interop::wstruct & test,
+  virtual CORBA::Boolean wstruct_to_server (interop::wstruct const & test,
                                             CORBA::Short key);
 
   virtual interop::wstruct * wstruct_from_server (CORBA::Short key);
 
-  virtual CORBA::Boolean wstructseq_to_server (const interop::wstructseq & test,
+  virtual CORBA::Boolean wstructseq_to_server (interop::wstructseq const & test,
                                             CORBA::Short key);
 
   virtual interop::wstructseq * wstructseq_from_server (CORBA::Short key);
 
- virtual CORBA::Boolean wunion_to_server (const interop::wunion & test,
+ virtual CORBA::Boolean wunion_to_server (interop::wunion const & test,
                                            CORBA::Short key);
 
   virtual interop::wunion * wunion_from_server (CORBA::Short key,
                                                 interop::wchar_types type);
 
-  virtual CORBA::Boolean any_to_server (const CORBA::Any &test,
+  virtual CORBA::Boolean any_to_server (CORBA::Any const &test,
                                         CORBA::Short key);
 
   virtual CORBA::Any* any_from_server (CORBA::Short key,
                                        interop::wchar_types type);
 
-  virtual CORBA::Any* any_echo (const CORBA::Any &test);
+  virtual CORBA::Any* any_echo (CORBA::Any const &test);
 
 virtual void exception_test (CORBA::Short key);
 

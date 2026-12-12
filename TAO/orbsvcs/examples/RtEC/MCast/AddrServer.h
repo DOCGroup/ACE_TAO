@@ -31,13 +31,13 @@ class AddrServer : public POA_RtecUDPAdmin::AddrServer
 {
 public:
   /// Constructor
-  AddrServer (const RtecUDPAdmin::UDP_Addr& addr);
+  AddrServer (RtecUDPAdmin::UDP_Addr const& addr);
 
   // = The RtecUDPAdmin::AddrServer methods
-  virtual void get_addr (const RtecEventComm::EventHeader& header,
+  virtual void get_addr (RtecEventComm::EventHeader const& header,
                          RtecUDPAdmin::UDP_Addr_out addr);
 
-  virtual void get_address (const RtecEventComm::EventHeader& header,
+  virtual void get_address (RtecEventComm::EventHeader const& header,
                             RtecUDPAdmin::UDP_Address_out addr);
 
 private:

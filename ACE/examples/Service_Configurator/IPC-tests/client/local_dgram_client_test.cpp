@@ -17,11 +17,11 @@
 static ACE_TCHAR *program_name;
 
 // Name of rendezvous point.
-static const ACE_TCHAR *rendezvous_codgram = ACE_TEXT ("/tmp/foo_codgram");
-static const ACE_TCHAR *rendezvous_dgram = ACE_TEXT ("/tmp/foo_dgram");
+static ACE_TCHAR const *rendezvous_codgram = ACE_TEXT ("/tmp/foo_codgram");
+static ACE_TCHAR const *rendezvous_dgram = ACE_TEXT ("/tmp/foo_dgram");
 
 // Name of file to send.
-static const ACE_TCHAR *file_name = ACE_TEXT ("local_data");
+static ACE_TCHAR const *file_name = ACE_TEXT ("local_data");
 
 static void
 print_usage_and_die ()

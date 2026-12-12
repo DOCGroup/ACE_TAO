@@ -65,7 +65,7 @@ namespace ACE
       }
 
     template <class ACE_CHAR_T, class TR>
-    const typename String_StreamBufferBase<ACE_CHAR_T, TR>::string_type&
+    typename String_StreamBufferBase<ACE_CHAR_T, TR>::string_type const&
     String_StreamBufferBase<ACE_CHAR_T, TR>::str () const
       {
         const_cast<String_StreamBufferBase<ACE_CHAR_T, TR>*> (this)->sync ();
@@ -104,7 +104,7 @@ namespace ACE
       }
 
     template <class ACE_CHAR_T, class TR>
-    int String_StreamBufferBase<ACE_CHAR_T, TR>::write_to_stream (const char_type* buffer, std::streamsize length)
+    int String_StreamBufferBase<ACE_CHAR_T, TR>::write_to_stream (char_type const* buffer, std::streamsize length)
       {
         int n = 0;
         if (this->string_ref_)
@@ -149,7 +149,7 @@ namespace ACE
       }
 
     template <class ACE_CHAR_T, class TR>
-    const typename String_IOSBase<ACE_CHAR_T, TR>::buffer_type&
+    typename String_IOSBase<ACE_CHAR_T, TR>::buffer_type const&
     String_IOSBase<ACE_CHAR_T, TR>::stream () const
       {
         return this->streambuf_;
@@ -173,7 +173,7 @@ namespace ACE
     String_OStreamBase<ACE_CHAR_T, TR>::~String_OStreamBase() = default;
 
     template <class ACE_CHAR_T, class TR>
-    const typename String_OStreamBase<ACE_CHAR_T, TR>::string_type&
+    typename String_OStreamBase<ACE_CHAR_T, TR>::string_type const&
     String_OStreamBase<ACE_CHAR_T, TR>::str () const
       {
         return this->stream ().str ();
@@ -193,7 +193,7 @@ namespace ACE
       }
 
     template <class ACE_CHAR_T, class TR>
-    String_IStreamBase<ACE_CHAR_T, TR>::String_IStreamBase(const string_type& string)
+    String_IStreamBase<ACE_CHAR_T, TR>::String_IStreamBase(string_type const& string)
       : String_IOSBase<ACE_CHAR_T, TR> (const_cast<string_type&> (string),
                                         std::ios::in),
         std::basic_istream<ACE_CHAR_T, TR> (String_IOSBase<ACE_CHAR_T, TR>::rdbuf ())

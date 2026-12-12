@@ -55,7 +55,7 @@ int NamingTask::svc()
       std::cerr << "Unable to initialize the Naming Service." << std::endl;
     }
   }
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const& ex) {
     std::cerr << "NamingTask::svc() CORBA::Exception: " << ex << std::endl;
   }
 

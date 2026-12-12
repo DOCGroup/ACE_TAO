@@ -49,7 +49,7 @@ namespace TAO
       /// Constructor
       ContextEstablishmentPolicy (
         SecurityLevel3::CredsDirective             creds_directive,
-        const SecurityLevel3::OwnCredentialsList & creds_list,
+        SecurityLevel3::OwnCredentialsList const & creds_list,
         SecurityLevel3::FeatureDirective           use_client_auth,
         SecurityLevel3::FeatureDirective           use_target_auth,
         SecurityLevel3::FeatureDirective           use_confidentiality,

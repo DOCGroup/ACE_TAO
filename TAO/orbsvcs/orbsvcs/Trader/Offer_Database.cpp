@@ -46,7 +46,7 @@ TAO_Offer_Database<LOCK_TYPE>::~TAO_Offer_Database ()
 
 template <class LOCK_TYPE> CosTrading::OfferId
 TAO_Offer_Database<LOCK_TYPE>::
-insert_offer (const char* type, CosTrading::Offer* offer)
+insert_offer (char const* type, CosTrading::Offer* offer)
 {
   CosTrading::OfferId return_value = 0;
   typename Offer_Database::ENTRY* database_entry = nullptr;
@@ -94,7 +94,7 @@ insert_offer (const char* type, CosTrading::Offer* offer)
 
 template <class LOCK_TYPE> int
 TAO_Offer_Database<LOCK_TYPE>::
-remove_offer (const char* type, CORBA::ULong id)
+remove_offer (char const* type, CORBA::ULong id)
 {
   ACE_READ_GUARD_RETURN (LOCK_TYPE, ace_mon, this->db_lock_, -1);
 
@@ -198,7 +198,7 @@ lookup_offer (const CosTrading::OfferId offer_id)
 
 template <class LOCK_TYPE> CosTrading::Offer*
 TAO_Offer_Database<LOCK_TYPE>::
-lookup_offer (const char* type, CORBA::ULong id)
+lookup_offer (char const* type, CORBA::ULong id)
 {
   ACE_READ_GUARD_RETURN (LOCK_TYPE, ace_mon, this->db_lock_, 0);
 
@@ -237,7 +237,7 @@ TAO_Offer_Database<LOCK_TYPE>::retrieve_all_offer_ids ()
        ! type_iter.done ();
        type_iter++)
     {
-      const char* type_name = (*type_iter).ext_id_.in ();
+      char const* type_name = (*type_iter).ext_id_.in ();
       Offer_Map_Entry* offer_map_entry = (*type_iter).int_id_;
 
       ACE_READ_GUARD_RETURN (LOCK_TYPE, ace_mon, offer_map_entry->lock_, 0);
@@ -281,7 +281,7 @@ parse_offer_id (const CosTrading::OfferId offer_id,
 
 template <class LOCK_TYPE> CosTrading::OfferId
 TAO_Offer_Database<LOCK_TYPE>::
-generate_offer_id (const char *service_type_name, CORBA::ULong id)
+generate_offer_id (char const *service_type_name, CORBA::ULong id)
 {
   // holds final id string.
   size_t total_size = 16 + ACE_OS::strlen (service_type_name);
@@ -301,7 +301,7 @@ generate_offer_id (const char *service_type_name, CORBA::ULong id)
 
 template <class LOCK_TYPE>
 TAO_Service_Offer_Iterator<LOCK_TYPE>::
-TAO_Service_Offer_Iterator (const char* type,
+TAO_Service_Offer_Iterator (char const* type,
                             TAO_Offer_Database<LOCK_TYPE>& offer_database)
   : stm_ (offer_database),
     lock_ (nullptr),

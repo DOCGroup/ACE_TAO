@@ -15,10 +15,10 @@ namespace ACE
 {
   namespace Monitor_Control
   {
-    const char* CPU_Load_Monitor::default_name_ =
+    char const* CPU_Load_Monitor::default_name_ =
       "OS/Processor/CPULoad";
 
-    CPU_Load_Monitor::CPU_Load_Monitor (const char* name)
+    CPU_Load_Monitor::CPU_Load_Monitor (char const* name)
       : Monitor_Base (name, Monitor_Control_Types::MC_NUMBER)
 #if defined (ACE_HAS_WIN32_PDH)
       , Windows_Monitor (ACE_TEXT("\\Processor(_Total)\\% Processor Time"))
@@ -73,7 +73,7 @@ namespace ACE
 #endif
     }
 
-    const char*
+    char const*
     CPU_Load_Monitor::default_name ()
     {
       return CPU_Load_Monitor::default_name_;

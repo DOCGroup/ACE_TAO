@@ -6,9 +6,9 @@
 
 class foo_i : public virtual POA_foo
 {
-  virtual char * foo_op (const char * inarg);
+  virtual char * foo_op (char const * inarg);
 
-  virtual char * base_op (const char * inarg);
+  virtual char * base_op (char const * inarg);
 };
 
 class passer_i : public virtual POA_passer

@@ -24,11 +24,11 @@ ACEXML_AttributesImpl::ACEXML_AttributesImpl (const
 ACEXML_AttributesImpl::~ACEXML_AttributesImpl () = default;
 
 int
-ACEXML_AttributesImpl::addAttribute (const ACEXML_Char *uri,
-                                     const ACEXML_Char *localName,
-                                     const ACEXML_Char *qName,
-                                     const ACEXML_Char *type,
-                                     const ACEXML_Char *value)
+ACEXML_AttributesImpl::addAttribute (ACEXML_Char const *uri,
+                                     ACEXML_Char const *localName,
+                                     ACEXML_Char const *qName,
+                                     ACEXML_Char const *type,
+                                     ACEXML_Char const *value)
 {
   if (this->isDuplicate (uri, localName, qName))
     return -1;
@@ -44,7 +44,7 @@ ACEXML_AttributesImpl::addAttribute (const ACEXML_Char *uri,
 }
 
 int
-ACEXML_AttributesImpl::addAttribute (const ACEXML_Attribute &att)
+ACEXML_AttributesImpl::addAttribute (ACEXML_Attribute const &att)
 {
   if (this->isDuplicate (att.uri(), att.localName(), att.qName()))
     return -1;
@@ -55,9 +55,9 @@ ACEXML_AttributesImpl::addAttribute (const ACEXML_Attribute &att)
 }
 
 int
-ACEXML_AttributesImpl::isDuplicate (const ACEXML_Char *uri,
-                                    const ACEXML_Char *localName,
-                                    const ACEXML_Char *qName)
+ACEXML_AttributesImpl::isDuplicate (ACEXML_Char const *uri,
+                                    ACEXML_Char const *localName,
+                                    ACEXML_Char const *qName)
 {
   for (size_t i = 0; i < this->attrs_.size(); ++i)
     {
@@ -91,7 +91,7 @@ ACEXML_AttributesImpl::removeAttribute (size_t index)
 
 
 int
-ACEXML_AttributesImpl::getIndex (const ACEXML_Char *qName)
+ACEXML_AttributesImpl::getIndex (ACEXML_Char const *qName)
 {
   for (size_t i = 0; i < this->attrs_.size (); i++)
     if (ACE_OS::strcmp (qName, this->attrs_[i].qName ()) == 0)
@@ -101,8 +101,8 @@ ACEXML_AttributesImpl::getIndex (const ACEXML_Char *qName)
 }
 
 int
-ACEXML_AttributesImpl::getIndex (const ACEXML_Char *uri,
-                                 const ACEXML_Char *localPart)
+ACEXML_AttributesImpl::getIndex (ACEXML_Char const *uri,
+                                 ACEXML_Char const *localPart)
 {
   for (size_t i = 0; i < this->attrs_.size (); i++)
     if (ACE_OS::strcmp (uri, this->attrs_[i].uri ()) == 0 &&
@@ -118,7 +118,7 @@ ACEXML_AttributesImpl::getLength ()
   return this->attrs_.size ();
 }
 
-const ACEXML_Char *
+ACEXML_Char const *
 ACEXML_AttributesImpl::getLocalName (size_t index)
 {
   if (index < this->attrs_.size ())
@@ -127,7 +127,7 @@ ACEXML_AttributesImpl::getLocalName (size_t index)
 }
 
 
-const ACEXML_Char *
+ACEXML_Char const *
 ACEXML_AttributesImpl::getQName (size_t index)
 {
   if (index < this->attrs_.size ())
@@ -135,7 +135,7 @@ ACEXML_AttributesImpl::getQName (size_t index)
   return 0;
 }
 
-const ACEXML_Char *
+ACEXML_Char const *
 ACEXML_AttributesImpl::getType (size_t index)
 {
   if (index < this->attrs_.size ())
@@ -144,8 +144,8 @@ ACEXML_AttributesImpl::getType (size_t index)
 }
 
 
-const ACEXML_Char *
-ACEXML_AttributesImpl::getType (const ACEXML_Char *qName)
+ACEXML_Char const *
+ACEXML_AttributesImpl::getType (ACEXML_Char const *qName)
 {
   for (size_t i = 0; i < this->attrs_.size (); i++)
     if (ACE_OS::strcmp (qName, this->attrs_[i].qName ()) == 0)
@@ -154,9 +154,9 @@ ACEXML_AttributesImpl::getType (const ACEXML_Char *qName)
   return 0;
 }
 
-const ACEXML_Char *
-ACEXML_AttributesImpl::getType (const ACEXML_Char *uri,
-                                const ACEXML_Char *localPart)
+ACEXML_Char const *
+ACEXML_AttributesImpl::getType (ACEXML_Char const *uri,
+                                ACEXML_Char const *localPart)
 {
   for (size_t i = 0; i < this->attrs_.size (); i++)
     if (ACE_OS::strcmp (uri, this->attrs_[i].uri ()) == 0 &&
@@ -167,7 +167,7 @@ ACEXML_AttributesImpl::getType (const ACEXML_Char *uri,
 }
 
 
-const ACEXML_Char *
+ACEXML_Char const *
 ACEXML_AttributesImpl::getURI (size_t index)
 {
   if (index < this->attrs_.size ())
@@ -176,7 +176,7 @@ ACEXML_AttributesImpl::getURI (size_t index)
 }
 
 
-const ACEXML_Char *
+ACEXML_Char const *
 ACEXML_AttributesImpl::getValue (size_t index)
 {
   if (index < this->attrs_.size ())
@@ -184,8 +184,8 @@ ACEXML_AttributesImpl::getValue (size_t index)
   return 0;
 }
 
-const ACEXML_Char *
-ACEXML_AttributesImpl::getValue (const ACEXML_Char *qName)
+ACEXML_Char const *
+ACEXML_AttributesImpl::getValue (ACEXML_Char const *qName)
 {
   for (size_t i = 0; i < this->attrs_.size (); i++)
     if (ACE_OS::strcmp (qName, this->attrs_[i].qName ()) == 0)
@@ -194,9 +194,9 @@ ACEXML_AttributesImpl::getValue (const ACEXML_Char *qName)
   return 0;
 }
 
-const ACEXML_Char *
-ACEXML_AttributesImpl::getValue (const ACEXML_Char *uri,
-                                 const ACEXML_Char *localPart)
+ACEXML_Char const *
+ACEXML_AttributesImpl::getValue (ACEXML_Char const *uri,
+                                 ACEXML_Char const *localPart)
 {
   for (size_t i = 0; i < this->attrs_.size (); i++)
     if (ACE_OS::strcmp (uri, this->attrs_[i].uri ()) == 0 &&
@@ -208,11 +208,11 @@ ACEXML_AttributesImpl::getValue (const ACEXML_Char *uri,
 
 int
 ACEXML_AttributesImpl::setAttribute (size_t index,
-                                     const ACEXML_Char *uri,
-                                     const ACEXML_Char *localName,
-                                     const ACEXML_Char *qName,
-                                     const ACEXML_Char *type,
-                                     const ACEXML_Char *value)
+                                     ACEXML_Char const *uri,
+                                     ACEXML_Char const *localName,
+                                     ACEXML_Char const *qName,
+                                     ACEXML_Char const *type,
+                                     ACEXML_Char const *value)
 {
   if (index < this->attrs_.size ())
     {
@@ -230,7 +230,7 @@ ACEXML_AttributesImpl::setAttribute (size_t index,
 
 int
 ACEXML_AttributesImpl::setLocalName (size_t index,
-                                     const ACEXML_Char *localName)
+                                     ACEXML_Char const *localName)
 {
   if (index < this->attrs_.size ())
     {
@@ -242,7 +242,7 @@ ACEXML_AttributesImpl::setLocalName (size_t index,
 
 int
 ACEXML_AttributesImpl::setQName (size_t index,
-                                 const ACEXML_Char *qName)
+                                 ACEXML_Char const *qName)
 {
   if (index < this->attrs_.size ())
     {
@@ -255,7 +255,7 @@ ACEXML_AttributesImpl::setQName (size_t index,
 
 int
 ACEXML_AttributesImpl::setURI (size_t index,
-                               const ACEXML_Char *uri)
+                               ACEXML_Char const *uri)
 {
   if (index < this->attrs_.size ())
     {
@@ -267,7 +267,7 @@ ACEXML_AttributesImpl::setURI (size_t index,
 
 int
 ACEXML_AttributesImpl::setType (size_t index,
-                                const ACEXML_Char *type)
+                                ACEXML_Char const *type)
 {
   if (index < this->attrs_.size ())
     {
@@ -279,7 +279,7 @@ ACEXML_AttributesImpl::setType (size_t index,
 
 int
 ACEXML_AttributesImpl::setValue (size_t index,
-                                 const ACEXML_Char *value)
+                                 ACEXML_Char const *value)
 {
   if (index < this->attrs_.size ())
     {

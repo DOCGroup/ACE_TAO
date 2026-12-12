@@ -46,7 +46,7 @@ public:
   virtual int match_prefix (const ACE_CString &prefix) = 0;
 
   /// Returns the prefix used by the protocol.
-  virtual const char *prefix () const = 0;
+  virtual char const *prefix () const = 0;
 
   /// Return the character used to mark where an endpoint ends and
   /// where its options begin.

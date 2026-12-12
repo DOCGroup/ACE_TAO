@@ -57,7 +57,7 @@ public:
 
   void serviced_by_rt_tp (int);
 
-  void thread_info (const char *method_name);
+  void thread_info (char const *method_name);
 
   void invocation_pool_and_lane (CORBA::ULong pool,
                                  CORBA::ULong lane);
@@ -238,7 +238,7 @@ test_i::start ()
 }
 
 void
-test_i::thread_info (const char *method_name)
+test_i::thread_info (char const *method_name)
 {
   // Get the ORB_Core's TSS resources.
   TAO_ORB_Core_TSS_Resources *tss =
@@ -302,19 +302,19 @@ setup_test_parameters (Test_Object_And_Servant *test,
       current_thread_priority =
         current->the_priority ();
     }
-  catch (const CORBA::INITIALIZE&)
+  catch (CORBA::INITIALIZE const&)
     {
       try
         {
           current_thread_priority = get_implicit_thread_CORBA_priority (orb);
         }
-      catch (const CORBA::Exception &ex)
+      catch (CORBA::Exception const &ex)
         {
           ex._tao_print_exception ("Exception in ::setup_test_parameters calling ::get_implicit_thread_CORBA_priority: ");
           throw;
         }
     }
-  catch (const CORBA::Exception& dc)
+  catch (CORBA::Exception const& dc)
     {
       dc._tao_print_exception ("Exception in ::setup_test_parameters calling current->the_priority(): ");
       throw;
@@ -373,10 +373,10 @@ public:
   Server (CORBA::ORB_ptr orb);
 
   void create_servant_in_root_poa ();
-  void create_poa_and_servant_with_tp_policy (const char *poa_name,
+  void create_poa_and_servant_with_tp_policy (char const *poa_name,
                                               int set_priority_model,
                                               RTCORBA::PriorityModel priority_model);
-  void create_poa_and_servant_with_tp_with_lanes_policy (const char *poa_name,
+  void create_poa_and_servant_with_tp_with_lanes_policy (char const *poa_name,
                                                          RTCORBA::PriorityModel priority_model);
   void test ();
   void start_testing ();
@@ -463,7 +463,7 @@ Server::create_servant_in_root_poa ()
 }
 
 void
-Server::create_poa_and_servant_with_tp_policy (const char *poa_name,
+Server::create_poa_and_servant_with_tp_policy (char const *poa_name,
                                                int set_priority_model,
                                                RTCORBA::PriorityModel priority_model)
 {
@@ -587,7 +587,7 @@ Server::create_poa_and_servant_with_tp_policy (const char *poa_name,
 }
 
 void
-Server::create_poa_and_servant_with_tp_with_lanes_policy (const char *poa_name,
+Server::create_poa_and_servant_with_tp_with_lanes_policy (char const *poa_name,
                                                           RTCORBA::PriorityModel priority_model)
 {
   RTCORBA::ThreadpoolLanes lanes (2);
@@ -795,7 +795,7 @@ Task::svc ()
 
       server.shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -855,7 +855,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;

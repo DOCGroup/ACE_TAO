@@ -71,9 +71,9 @@ public:
   ACE_Token_Request (int token_type,
                      int proxy_type,
                      ACE_UINT32 operation,
-                     const ACE_TCHAR token_name[],
-                     const ACE_TCHAR client_id[],
-                     const ACE_Synch_Options &options);
+                     ACE_TCHAR const token_name[],
+                     ACE_TCHAR const client_id[],
+                     ACE_Synch_Options const &options);
 
   /// Get the length of the encoded/decoded message.
   ACE_UINT32 length () const;
@@ -117,14 +117,14 @@ public:
   ACE_Synch_Options &options () const;
 
   /// Set the timeout.
-  void options (const ACE_Synch_Options &options);
+  void options (ACE_Synch_Options const &options);
 
   // = Set/get the name of the token and the client id.  The set
   // method is combined to make it easier on us.  We're copying the
   // names as a contiguous buffer.
   ACE_TCHAR *token_name () const;
   ACE_TCHAR *client_id () const;
-  void token_name (const ACE_TCHAR *token_name, const ACE_TCHAR *client_id);
+  void token_name (ACE_TCHAR const *token_name, ACE_TCHAR const *client_id);
 
   /// Encode the message before transmission.
   int encode (void *&);

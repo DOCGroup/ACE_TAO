@@ -28,9 +28,9 @@ class Client_Request_Interceptor
 {
 public:
   /// Constructor.
-  Client_Request_Interceptor (const char *orb_id,
-                              const char *first_forward_str,
-                              const char *second_forward_str);
+  Client_Request_Interceptor (char const *orb_id,
+                              char const *first_forward_str,
+                              char const *second_forward_str);
 
   /**
    * @name Methods Required by the Client Request Interceptor

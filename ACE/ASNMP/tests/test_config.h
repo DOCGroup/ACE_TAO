@@ -43,7 +43,7 @@
 
 #ifndef ACE_START_TEST
 #define ACE_START_TEST(NAME) \
-  const ACE_TCHAR *program = NAME; \
+  ACE_TCHAR const *program = NAME; \
   ACE_LOG_MSG->open (program, ACE_Log_Msg::OSTREAM); \
   if (ace_file_stream.set_output (program) != 0) \
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("set_output failed")), -1); \
@@ -64,7 +64,7 @@ do {\
 } while (0)
 
 #define ACE_APPEND_LOG(NAME) \
-  const ACE_TCHAR *program = NAME; \
+  ACE_TCHAR const *program = NAME; \
   ACE_LOG_MSG->open (program, ACE_Log_Msg::OSTREAM); \
   if (ace_file_stream.set_output (program, 1) != 0) \
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("set_output failed")), -1); \
@@ -99,7 +99,7 @@ class ACE_Test_Output
 public:
   ACE_Test_Output ();
   ~ACE_Test_Output ();
-  int set_output (const ACE_TCHAR *filename, int append = 0);
+  int set_output (ACE_TCHAR const *filename, int append = 0);
   ofstream *output_file ();
   void close ();
 
@@ -118,7 +118,7 @@ ACE_Test_Output::~ACE_Test_Output ()
 }
 
 int
-ACE_Test_Output::set_output (const ACE_TCHAR *filename, int append)
+ACE_Test_Output::set_output (ACE_TCHAR const *filename, int append)
 {
   char temp[BUFSIZ];
   // Ignore the error value since the directory may already exist.

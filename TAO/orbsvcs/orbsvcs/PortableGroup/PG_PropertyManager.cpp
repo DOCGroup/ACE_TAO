@@ -22,7 +22,7 @@ TAO_PG_PropertyManager::TAO_PG_PropertyManager (
 
 void
 TAO_PG_PropertyManager::set_default_properties (
-    const PortableGroup::Properties & props)
+    PortableGroup::Properties const & props)
 {
   // First verify that the "Factories" property is not in the
   // Properties sequence.  According to the spec, it is not allowed to
@@ -68,7 +68,7 @@ TAO_PG_PropertyManager::get_default_properties ()
 
 void
 TAO_PG_PropertyManager::remove_default_properties (
-    const PortableGroup::Properties &props)
+    PortableGroup::Properties const &props)
 {
   if (props.length () == 0)
     return;  // @@ Throw CORBA::BAD_PARAM instead?
@@ -82,8 +82,8 @@ TAO_PG_PropertyManager::remove_default_properties (
 
 void
 TAO_PG_PropertyManager::set_type_properties (
-    const char * type_id,
-    const PortableGroup::Properties & overrides)
+    char const * type_id,
+    PortableGroup::Properties const & overrides)
 {
   this->property_validator_.validate_property (overrides);
 
@@ -105,7 +105,7 @@ TAO_PG_PropertyManager::set_type_properties (
 
 PortableGroup::Properties *
 TAO_PG_PropertyManager::get_type_properties (
-    const char * type_id)
+    char const * type_id)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, guard, this->lock_, 0);
 
@@ -116,10 +116,10 @@ TAO_PG_PropertyManager::get_type_properties (
   if (this->type_properties_.find (type_id, entry) == 0)
     type_properties = &entry->int_id_;
 
-  const CORBA::ULong def_props_len = this->default_properties_.length ();
-  const CORBA::ULong type_props_len =
+  CORBA::ULong const def_props_len = this->default_properties_.length ();
+  CORBA::ULong const type_props_len =
     (type_properties == nullptr ? 0 : type_properties->length ());
-  const CORBA::ULong props_len =
+  CORBA::ULong const props_len =
     (def_props_len > type_props_len ? def_props_len : type_props_len);
 
   PortableGroup::Properties * tmp_properties = nullptr;
@@ -150,8 +150,8 @@ TAO_PG_PropertyManager::get_type_properties (
 
 void
 TAO_PG_PropertyManager::remove_type_properties (
-    const char * type_id,
-    const PortableGroup::Properties & props)
+    char const * type_id,
+    PortableGroup::Properties const & props)
 {
   if (props.length () == 0)
     return;  // @@ Throw CORBA::BAD_PARAM instead?
@@ -172,7 +172,7 @@ TAO_PG_PropertyManager::remove_type_properties (
 void
 TAO_PG_PropertyManager::set_properties_dynamically (
     PortableGroup::ObjectGroup_ptr /* object_group */,
-    const PortableGroup::Properties & /* overrides */)
+    PortableGroup::Properties const & /* overrides */)
 {
 #if 0
   // First verify that the "InitialNumberMembers" property is not in
@@ -269,16 +269,16 @@ TAO_PG_PropertyManager::get_properties (
 
 void
 TAO_PG_PropertyManager::remove_properties (
-    const PortableGroup::Properties & to_be_removed,
+    PortableGroup::Properties const & to_be_removed,
     PortableGroup::Properties &properties)
 {
-  const CORBA::ULong num_removed = to_be_removed.length ();
+  CORBA::ULong const num_removed = to_be_removed.length ();
   if (num_removed == 0)
     return;  // @@ Throw CORBA::BAD_PARAM instead?
 
-  const CORBA::ULong old_length = properties.length ();
+  CORBA::ULong const old_length = properties.length ();
 
-  const CORBA::ULong new_length = old_length - num_removed;
+  CORBA::ULong const new_length = old_length - num_removed;
 
   PortableGroup::Properties new_properties (new_length);
   new_properties.length (new_length);
@@ -289,8 +289,8 @@ TAO_PG_PropertyManager::remove_properties (
   CORBA::ULong n = 0;
   for (CORBA::ULong i = 0; i < num_removed; ++i)
     {
-      const CORBA::ULong old_n = n;
-      const PortableGroup::Property &remove = to_be_removed[i];
+      CORBA::ULong const old_n = n;
+      PortableGroup::Property const &remove = to_be_removed[i];
 
       for (CORBA::ULong j = 0; j < old_length; ++j)
         if (remove.nam != properties[j].nam)

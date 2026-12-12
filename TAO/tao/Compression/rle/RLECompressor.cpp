@@ -38,7 +38,7 @@ RLECompressor::RLECompressor(::Compression::CompressorFactory_ptr compressor_fac
 }
 
 void
-RLECompressor::compress(const ::Compression::Buffer &source, ::Compression::Buffer &target)
+RLECompressor::compress(::Compression::Buffer const &source, ::Compression::Buffer &target)
 {
     // Ensure maximum is at least X 1.1 input length.
     target.length(static_cast<CORBA::ULong>((source.length() * 1.1) + 32U));

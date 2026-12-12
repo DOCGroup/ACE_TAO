@@ -56,7 +56,7 @@ TAO249_ServerRequest_Interceptor2::receive_request (
   IOP::ServiceContext_var sc =
     ri->get_request_service_context (IOP::FT_REQUEST);
 
-  TAO_InputCDR cdr (reinterpret_cast <const char*>
+  TAO_InputCDR cdr (reinterpret_cast <char const*>
                                      (sc->context_data.get_buffer ()
                                       ),
                                      sc->context_data.length ());
@@ -112,7 +112,7 @@ TimeBase::TimeT
 TAO249_ServerRequest_Interceptor2::get_now ()
 {
   // 1582...
-  const TimeBase::TimeT timeOffset = ACE_UINT64_LITERAL (0x1B21DD213814000);
+  TimeBase::TimeT const timeOffset = ACE_UINT64_LITERAL (0x1B21DD213814000);
 
   // Now in posix
   ACE_Time_Value time_value = ACE_OS::gettimeofday ();

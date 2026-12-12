@@ -31,7 +31,7 @@ public:
   void remove_member () override;
 
 private:
-  const char* object_group_name_;
+  char const* object_group_name_;
 
   /// Use an ORB reference to convert strings to objects and shutdown
   /// the application.

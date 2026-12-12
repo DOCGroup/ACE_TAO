@@ -27,7 +27,7 @@ TestEventConsumer_i::ORB_task::svc ()
       this->orb_->run ();
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("TestEventConsumer_i ORB_task exiting\n")));
     }
-  catch (const CORBA::SystemException &e)
+  catch (CORBA::SystemException const &e)
     {
       e._tao_print_exception (
         ACE_TEXT (
@@ -37,10 +37,10 @@ TestEventConsumer_i::ORB_task::svc ()
 }
 
 void
-TestEventConsumer_i::push (const CORBA::Any & data)
+TestEventConsumer_i::push (CORBA::Any const & data)
 {
   // Extract event data from the any.
-  const char *eventData;
+  char const *eventData;
   if (data >>= eventData)
     {
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("TestEventConsumer_i::push(): Received ")

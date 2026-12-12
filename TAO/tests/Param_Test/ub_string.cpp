@@ -40,7 +40,7 @@ Test_Unbounded_String::~Test_Unbounded_String ()
   this->ret_ = 0;
 }
 
-const char *
+char const *
 Test_Unbounded_String::opname () const
 {
   return this->opname_;
@@ -60,7 +60,7 @@ Test_Unbounded_String::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  const char *tmp;
+  char const *tmp;
   req->return_value () >>= tmp;
   this->ret_ = CORBA::string_dup (tmp);
 
@@ -124,7 +124,7 @@ Test_Unbounded_String::run_sii_test (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Unbounded_String::run_sii_test\n");
     }

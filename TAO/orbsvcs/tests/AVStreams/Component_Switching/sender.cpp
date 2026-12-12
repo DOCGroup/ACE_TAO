@@ -42,7 +42,7 @@ Sender_Callback::flowname ()
 }
 
 void
-Sender_Callback::flowname (const ACE_CString &flowname)
+Sender_Callback::flowname (ACE_CString const &flowname)
 {
   this->flowname_ = flowname;
 }
@@ -63,7 +63,7 @@ Sender_Callback::handle_destroy ()
 }
 
 int
-Sender_StreamEndPoint::get_callback (const char * flowname,
+Sender_StreamEndPoint::get_callback (char const * flowname,
                                      TAO_AV_Callback *&callback)
 {
   //SENDER::instance ()->add_stream ();
@@ -79,7 +79,7 @@ Sender_StreamEndPoint::get_callback (const char * flowname,
 }
 
 int
-Sender_StreamEndPoint::set_protocol_object (const char *flowname,
+Sender_StreamEndPoint::set_protocol_object (char const *flowname,
                                             TAO_AV_Protocol_Object *object)
 {
   Connection_Manager &connection_manager =
@@ -157,7 +157,7 @@ Sender::shut_down ()
       SENDER::instance ()->connection_manager ().unbind_sender (this->sender_name_,
                                                                 mmdevice.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Sender::shut_down Failed\n");
     }
@@ -395,7 +395,7 @@ Sender::pace_data ()
         } /// end while
 
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Sender::pace_data Failed\n");
       return -1;
@@ -464,7 +464,7 @@ ACE_TMAIN (int argc,
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Sender Failed\n");
       return -1;

@@ -75,7 +75,7 @@ Quoter_Stock_i::set_price (CORBA::Double new_price)
   RtecEventComm::Event &e = event[0];
 
   // Initialize the header
-  const char *symbol = this->data_.symbol;
+  char const *symbol = this->data_.symbol;
   e.header.type = int(symbol[0]) << 24;
   e.header.type |= int(symbol[1]) << 16;
   e.header.type |= int(symbol[2]) << 8;
@@ -105,7 +105,7 @@ Quoter_Stock_i::connect (RtecEventChannelAdmin::SupplierAdmin_ptr supplier_admin
   RtecEventComm::PushSupplier_var supplier =
     this->supplier_personality_._this ();
 
-   const char *symbol = this->data_.symbol;
+   char const *symbol = this->data_.symbol;
    CORBA::ULong type = int(symbol[0]) << 24;
    type |= int(symbol[1]) << 16;
    type |= int(symbol[2]) << 8;

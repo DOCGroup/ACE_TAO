@@ -8,14 +8,14 @@
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_string.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 
 ACE_hrtime_t throughput_base;
 
 int niterations = 1000;
 int sz = 512;
 
-const ACE_TCHAR *data_type = ACE_TEXT("octet");
+ACE_TCHAR const *data_type = ACE_TEXT("octet");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -467,7 +467,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught: ");
       return 1;

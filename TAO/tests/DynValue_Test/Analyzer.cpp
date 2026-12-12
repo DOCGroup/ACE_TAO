@@ -23,21 +23,21 @@ DynAnyAnalyzer::DynAnyAnalyzer (int argc, ACE_TCHAR *argv[])
 }
 
 DynamicAny::DynAny_ptr
-DynAnyAnalyzer::DynAny_NoTrunc (const CORBA::Any &any)
+DynAnyAnalyzer::DynAny_NoTrunc (CORBA::Any const &any)
 {
   return this->dany_fact_
              ->create_dyn_any_without_truncation (any);
 }
 
 DynamicAny::DynAny_ptr
-DynAnyAnalyzer::DynAny (const CORBA::Any &any)
+DynAnyAnalyzer::DynAny (CORBA::Any const &any)
 {
   return this->dany_fact_
              ->create_dyn_any (any);
 }
 
 DynamicAny::DynAny_ptr
-DynAnyAnalyzer::DynAny (const CORBA::TypeCode_ptr &tc)
+DynAnyAnalyzer::DynAny (CORBA::TypeCode_ptr const &tc)
 {
   return this->dany_fact_
              ->create_dyn_any_from_type_code (tc);
@@ -98,7 +98,7 @@ DynAnyAnalyzer::get_base_types (
 
 CORBA::TypeCode_ptr
 DynAnyAnalyzer::get_correct_base_type (
-  const BaseTypesList_t &base_types,
+  BaseTypesList_t const &base_types,
   CORBA::ULong &index)
 {
   // We work backwards through the list of derived types,
@@ -253,11 +253,11 @@ DynAnyAnalyzer::analyze (
                 DynamicAny::FieldName_var
                   fn (dvt->current_member_name ());
                 CORBA::ULong sub_member_number = member_number;
-                const CORBA::TypeCode_ptr
+                CORBA::TypeCode_ptr const
                   base = get_correct_base_type (
                            base_types,
                            sub_member_number);
-                const char *const visability =
+                char const *const visability =
                   ((CORBA::PRIVATE_MEMBER ==
                     base->member_visibility (sub_member_number)) ?
                     "Private" : "Public ");
@@ -473,7 +473,7 @@ DynAnyAnalyzer::analyze (
 
     case CORBA::tk_TypeCode:
       {
-        const CORBA::TCKind
+        CORBA::TCKind const
           kind =da->get_typecode ()->kind ();
         if (!newline)
           {
@@ -486,7 +486,7 @@ DynAnyAnalyzer::analyze (
 
     default:
       {
-        const CORBA::TCKind
+        CORBA::TCKind const
           kind = tc->kind ();
         if (newline)
           {

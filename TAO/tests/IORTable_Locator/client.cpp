@@ -64,11 +64,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
           simpleTestClient->shutdown ();
         }
-      catch(const CORBA::OBJ_ADAPTER &objAdapter)
+      catch(CORBA::OBJ_ADAPTER const &objAdapter)
         {
           objAdapter._tao_print_exception ("CAUGHT OBJ_ADAPTER!!!");
         }
-      catch(const CORBA::OBJECT_NOT_EXIST &objNE)
+      catch(CORBA::OBJECT_NOT_EXIST const &objNE)
         {
           objNE._tao_print_exception ("CAUGHT OBJECT NOT EXIST!!!");
         }
@@ -78,7 +78,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("CAUGHT EXCEPTION: ");
       return -1;

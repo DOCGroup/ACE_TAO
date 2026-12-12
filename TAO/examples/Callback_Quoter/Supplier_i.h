@@ -49,7 +49,7 @@ public:
   int init (int argc, ACE_TCHAR *argv[]);
 
   /// Sends the stock name and its value.
-  int send_market_status (const char *stock_name,
+  int send_market_status (char const *stock_name,
                           long value);
 
 private:

@@ -106,8 +106,8 @@ public:
   virtual int handle_input (ACE_HANDLE);
 
   /// Restart connection asynchronously when timeout occurs.
-  virtual int handle_timeout (const ACE_Time_Value &tv,
-                              const void *arg);
+  virtual int handle_timeout (ACE_Time_Value const &tv,
+                              void const *arg);
 
   /// Get/Set remote addr
   void remote_addr (ACE_INET_Addr &addr);
@@ -182,8 +182,8 @@ public:
   ACE_TS_Clerk_Processor ();
 
   /// Query servers for time periodically (timeout value)
-  virtual int handle_timeout (const ACE_Time_Value &tv,
-                              const void *arg);
+  virtual int handle_timeout (ACE_Time_Value const &tv,
+                              void const *arg);
 
   /// Set up connections to all servers
   int initiate_connection (ACE_TS_Clerk_Handler *,

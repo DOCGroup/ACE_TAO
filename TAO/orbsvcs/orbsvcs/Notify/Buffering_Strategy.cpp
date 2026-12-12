@@ -17,7 +17,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Notify_Buffering_Strategy::TAO_Notify_Buffering_Strategy (
   TAO_Notify_Message_Queue& msg_queue,
-  const TAO_Notify_AdminProperties::Ptr& admin_properties)
+  TAO_Notify_AdminProperties::Ptr const& admin_properties)
 : msg_queue_ (msg_queue)
 , admin_properties_ (admin_properties)
 , global_queue_lock_ (admin_properties->global_queue_lock ())
@@ -41,7 +41,7 @@ TAO_Notify_Buffering_Strategy::~TAO_Notify_Buffering_Strategy ()
 
 void
 TAO_Notify_Buffering_Strategy::update_qos_properties
-  (const TAO_Notify_QoSProperties& qos_properties)
+  (TAO_Notify_QoSProperties const& qos_properties)
 {
   this->order_policy_.set (qos_properties);
   this->discard_policy_.set (qos_properties);
@@ -80,7 +80,7 @@ TAO_Notify_Buffering_Strategy::oldest_event ()
         dynamic_cast<TAO_Notify_Method_Request_Queueable*> (mb);
       if (event != nullptr)
         {
-          const ACE_Time_Value& etime = event->creation_time ();
+          ACE_Time_Value const& etime = event->creation_time ();
           if (etime < tv)
             tv = etime;
         }
@@ -216,7 +216,7 @@ TAO_Notify_Buffering_Strategy::enqueue (TAO_Notify_Method_Request_Queueable* met
 }
 
 int
-TAO_Notify_Buffering_Strategy::dequeue (TAO_Notify_Method_Request_Queueable* &method_request, const ACE_Time_Value *abstime)
+TAO_Notify_Buffering_Strategy::dequeue (TAO_Notify_Method_Request_Queueable* &method_request, ACE_Time_Value const *abstime)
 {
   ACE_Message_Block *mb = nullptr;
 

@@ -31,7 +31,7 @@ private:
   /// Helpers.
   //@{
   int parse_args (int argc, ACE_TCHAR *argv[]);
-  int check_for_nil (CORBA::Object_ptr obj, const char *message);
+  int check_for_nil (CORBA::Object_ptr obj, char const *message);
   void write_ior_file (CORBA::ORB_ptr orb,
                        RtecEventChannelAdmin::EventChannel_ptr ec);
   //@}

@@ -9,7 +9,7 @@ Stock_Consumer::Stock_Consumer ()
 
 void
 Stock_Consumer::connect (RtecEventChannelAdmin::EventChannel_ptr event_channel,
-                         const RtecEventChannelAdmin::ConsumerQOS &subscriptions)
+                         RtecEventChannelAdmin::ConsumerQOS const &subscriptions)
 {
   RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
     event_channel->for_consumers ();
@@ -30,12 +30,12 @@ Stock_Consumer::disconnect ()
 }
 
 void
-Stock_Consumer::push (const RtecEventComm::EventSet &data)
+Stock_Consumer::push (RtecEventComm::EventSet const &data)
 {
   for (CORBA::ULong i = 0; i != data.length (); ++i) {
-    const RtecEventComm::Event &e = data[i];
+    RtecEventComm::Event const &e = data[i];
 
-    const Quoter::Event *event {};
+    Quoter::Event const *event {};
     if ((e.data.any_value >>= event) == 0)
       continue; // Invalid event
 

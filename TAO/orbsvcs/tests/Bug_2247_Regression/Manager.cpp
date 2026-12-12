@@ -108,7 +108,7 @@ ACE_TMAIN (int argc,
       Client_i client_imp (manager.orb ());
       return client_imp.init ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught");
       return -1;
@@ -197,7 +197,7 @@ Manager::set_properties ()
   ft_tag_component.component_version.minor = (CORBA::Octet) 0;
 
   // Domain id
-  const char *id = "iogr_testing";
+  char const *id = "iogr_testing";
   ft_tag_component.group_domain_id = id;
 
   // Object group id
@@ -277,7 +277,7 @@ Client_i::Client_i (CORBA::ORB_ptr orb)
 {
 }
 
-int run_remote_test (Simple_Server_ptr server, const ACE_TCHAR* execute_key)
+int run_remote_test (Simple_Server_ptr server, ACE_TCHAR const* execute_key)
 {
   char expected[1024], received[1024];
   if (execute_key)
@@ -309,11 +309,11 @@ int run_remote_test (Simple_Server_ptr server, const ACE_TCHAR* execute_key)
           ACE_OS::strcpy (received, s.in());
         }
     }
-  catch (const CORBA::TRANSIENT&)
+  catch (CORBA::TRANSIENT const&)
     {
       ACE_OS::strcpy (received, "CORBA::TRANSIENT");
     }
-  catch (const CORBA::COMM_FAILURE&)
+  catch (CORBA::COMM_FAILURE const&)
     {
       ACE_OS::strcpy (received, "CORBA::COMM_FAILURE");
     }
@@ -336,7 +336,7 @@ int run_remote_test (Simple_Server_ptr server, const ACE_TCHAR* execute_key)
 }
 
 int run_abort_test (Simple_Server_ptr server,
-            const ACE_TCHAR* request_key, const ACE_TCHAR* execute_key)
+            ACE_TCHAR const* request_key, ACE_TCHAR const* execute_key)
 {
   char expected[1024], received[1024];
   if (execute_key)
@@ -367,11 +367,11 @@ int run_abort_test (Simple_Server_ptr server,
           ACE_OS::strcpy (received, s.in());
         }
     }
-  catch (const CORBA::TRANSIENT&)
+  catch (CORBA::TRANSIENT const&)
     {
       ACE_OS::strcpy (received, "CORBA::TRANSIENT");
     }
-  catch (const CORBA::COMM_FAILURE&)
+  catch (CORBA::COMM_FAILURE const&)
     {
       ACE_OS::strcpy (received, "CORBA::COMM_FAILURE");
     }
@@ -393,7 +393,7 @@ int run_abort_test (Simple_Server_ptr server,
 }
 
 int run_shutdown_test (Simple_Server_ptr server,
-            const ACE_TCHAR* request_key, const ACE_TCHAR* execute_key)
+            ACE_TCHAR const* request_key, ACE_TCHAR const* execute_key)
 {
   char expected[1024], received[1024];
   if (execute_key)
@@ -420,7 +420,7 @@ int run_shutdown_test (Simple_Server_ptr server,
           ACE_OS::strcpy (received, s.in());
         }
     }
-  catch (const CORBA::TRANSIENT&)
+  catch (CORBA::TRANSIENT const&)
     {
       ACE_OS::strcpy (received, "CORBA::TRANSIENT");
     }

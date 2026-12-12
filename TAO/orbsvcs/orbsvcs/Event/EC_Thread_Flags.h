@@ -44,7 +44,7 @@ class TAO_RTEvent_Serv_Export TAO_EC_Thread_Flags
 public:
   TAO_EC_Thread_Flags () { }
   /*! \brief See \a operator=() */
-  TAO_EC_Thread_Flags (const char* symbolic_flags)
+  TAO_EC_Thread_Flags (char const* symbolic_flags)
     { this->parse_symbols(symbolic_flags); }
   ~TAO_EC_Thread_Flags ();
 
@@ -62,7 +62,7 @@ public:
 
     \note The \a sched value only gets set if the scheduler is specified using symbols.
   */
-  const TAO_EC_Thread_Flags& operator= (const char* symbolic_flags)
+  TAO_EC_Thread_Flags const& operator= (char const* symbolic_flags)
     { this->parse_symbols(symbolic_flags); return *this; }
 
   /*!
@@ -92,7 +92,7 @@ public:
 
   struct Supported_Flag
   {
-    const char* n; /// Flag name, e.g., THR_NEW_LWP
+    char const* n; /// Flag name, e.g., THR_NEW_LWP
     long        v; /// Flag value, i.e., actual symbol
   };
 
@@ -104,7 +104,7 @@ protected:
   long scope_; /// Value of THR_SCOPE_*
   long sched_; /// Value of THR_SCHED_*
 
-  void parse_symbols (const char* syms);
+  void parse_symbols (char const* syms);
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -47,12 +47,12 @@ ACE_OS::dlerror ()
 {
   ACE_OS_TRACE ("ACE_OS::dlerror");
 # if defined (ACE_HAS_SVR4_DYNAMIC_LINKING)
-  const char *err = nullptr;
-  ACE_OSCALL (::dlerror (), const char *, err);
+  char const *err = nullptr;
+  ACE_OSCALL (::dlerror (), char const *, err);
   if (err == 0)
     return 0;
 #   if defined (ACE_USES_WCHAR)
-  const size_t BufLen = 256;
+  size_t const BufLen = 256;
   static wchar_t buf[BufLen];
   ACE_OS::strncpy (buf, ACE_TEXT_CHAR_TO_TCHAR (err), BufLen);
   return buf;
@@ -79,7 +79,7 @@ ACE_OS::dlerror ()
 }
 
 ACE_INLINE ACE_SHLIB_HANDLE
-ACE_OS::dlopen (const ACE_TCHAR *fname,
+ACE_OS::dlopen (ACE_TCHAR const *fname,
                 int mode)
 {
   ACE_OS_TRACE ("ACE_OS::dlopen");
@@ -147,7 +147,7 @@ ACE_OS::dlopen (const ACE_TCHAR *fname,
 
 ACE_INLINE void *
 ACE_OS::dlsym (ACE_SHLIB_HANDLE handle,
-               const ACE_TCHAR *sname)
+               ACE_TCHAR const *sname)
 {
   ACE_OS_TRACE ("ACE_OS::dlsym");
 
@@ -162,7 +162,7 @@ ACE_OS::dlsym (ACE_SHLIB_HANDLE handle,
 #elif defined (ACE_VXWORKS)
   char *symbolname = const_cast<char *> (sname);
 #else
-  const char *symbolname = sname;
+  char const *symbolname = sname;
 #endif /* ACE_USES_WCHAR */
 
 # if defined (ACE_HAS_SVR4_DYNAMIC_LINKING)

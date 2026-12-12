@@ -35,7 +35,7 @@ public:
   virtual void connect ();
 
   // Send one event. Bypass sending to the Notify and send directly to taget consumer.
-  virtual void send_event (const CosNotification::StructuredEvent& event);
+  virtual void send_event (CosNotification::StructuredEvent const& event);
 
 protected:
   /// Target object.

@@ -38,8 +38,8 @@ namespace TAO {
     }
 
     template <typename stream, typename sequence>
-    bool insert_bounded_sequence(stream & strm, const sequence & source) {
-      const ::CORBA::ULong length = source.length ();
+    bool insert_bounded_sequence(stream & strm, sequence const & source) {
+      ::CORBA::ULong const length = source.length ();
       if (!(strm << length)) {
         return false;
       }

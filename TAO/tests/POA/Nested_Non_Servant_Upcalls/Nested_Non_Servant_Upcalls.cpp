@@ -87,7 +87,7 @@ Object_Activator::svc ()
 
       this->poa_->deactivate_object (id.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Exception caught in activator thread");
@@ -105,10 +105,10 @@ class Servant_Activator :
 public:
   Servant_Activator (PortableServer::POA_ptr poa);
 
-  PortableServer::Servant incarnate (const PortableServer::ObjectId &oid,
+  PortableServer::Servant incarnate (PortableServer::ObjectId const &oid,
                                      PortableServer::POA_ptr poa);
 
-  void etherealize (const PortableServer::ObjectId &oid,
+  void etherealize (PortableServer::ObjectId const &oid,
                     PortableServer::POA_ptr adapter,
                     PortableServer::Servant servant,
                     CORBA::Boolean cleanup_in_progress,
@@ -125,7 +125,7 @@ Servant_Activator::Servant_Activator (PortableServer::POA_ptr poa)
 }
 
 PortableServer::Servant
-Servant_Activator::incarnate (const PortableServer::ObjectId &,
+Servant_Activator::incarnate (PortableServer::ObjectId const &,
                               PortableServer::POA_ptr)
 {
   test_i *servant =
@@ -174,7 +174,7 @@ Servant_Activator::incarnate (const PortableServer::ObjectId &,
 }
 
 void
-Servant_Activator::etherealize (const PortableServer::ObjectId &,
+Servant_Activator::etherealize (PortableServer::ObjectId const &,
                                 PortableServer::POA_ptr,
                                 PortableServer::Servant servant,
                                 CORBA::Boolean,
@@ -245,7 +245,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

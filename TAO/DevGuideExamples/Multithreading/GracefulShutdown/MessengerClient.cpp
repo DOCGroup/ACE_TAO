@@ -3,7 +3,7 @@
 #include <iostream>
 
 int call_shutdown = 0;
-const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 
 int parse_args (int argc, ACE_TCHAR* argv[])
 {
@@ -73,7 +73,7 @@ int ACE_TMAIN( int argc, ACE_TCHAR* argv[] )
 
     orb->destroy();
   }
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const& ex) {
     std::cerr << "CORBA exception: " << ex << std::endl;
     return 1;
   }

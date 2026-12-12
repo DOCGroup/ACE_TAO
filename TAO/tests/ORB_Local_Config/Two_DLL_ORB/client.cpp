@@ -11,7 +11,7 @@ Client_Worker::Client_Worker ()
   //  ACE_DEBUG ((LM_DEBUG, "(%P|%t) %@ Client::<ctor>\n", this));
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 Client_Worker::kind () const
 {
   return ACE_TEXT ("Client");
@@ -97,7 +97,7 @@ Client_Worker::test_main (int argc, ACE_TCHAR *argv[])
               attempts_left = 0; // We're done here!
 
             }
-          catch (const CORBA::TRANSIENT& ex)
+          catch (CORBA::TRANSIENT const& ex)
             {
               if (!attempts_left)
                 throw;
@@ -109,7 +109,7 @@ Client_Worker::test_main (int argc, ACE_TCHAR *argv[])
                           ACE_TEXT ("while the server gets ready.\n")));
               ACE_OS::sleep (5);
             }
-          catch (const CORBA::Exception& ex)
+          catch (CORBA::Exception const& ex)
             {
               ex._tao_print_exception("Unexpected CORBA exception caught");
 

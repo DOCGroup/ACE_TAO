@@ -13,10 +13,10 @@
 #include "Name.h"
 #include "Activation_Manager.h"
 
-const char *
+char const *
 sched_policy_name (int sched_policy)
 {
-  const char *name = 0;
+  char const *name = 0;
 
   switch (sched_policy)
     {
@@ -94,7 +94,7 @@ TAO_Notify_Tests_Worker::svc ()
       ACE_DEBUG ((LM_DEBUG, "Running Commands...\n"));
       this->cmd_builder_->execute ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Error: ORB run error\n");
     }
@@ -152,7 +152,7 @@ TAO_Notify_Tests_ORB_Run_Worker::svc ()
 
       this->orb_->run ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
   return 0;
@@ -179,7 +179,7 @@ TAO_Notify_Tests_Driver::parse_args (int argc, ACE_TCHAR *argv[])
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-  const ACE_TCHAR *current_arg = 0;
+  ACE_TCHAR const *current_arg = 0;
 
   while (arg_shifter.is_anything_left ())
     {

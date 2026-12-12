@@ -82,7 +82,7 @@ namespace FTRTEC
 
         PortableInterceptor::register_orb_initializer (orb_initializer.in ());
       }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
       {
         ex._tao_print_exception (
           "Unexpected exception caught while ""initializing the TransactionDepth");
@@ -112,7 +112,7 @@ namespace FTRTEC
   }
 
 
-  void Replication_Service::replicate_request(const FtRtecEventChannelAdmin::Operation& update,
+  void Replication_Service::replicate_request(FtRtecEventChannelAdmin::Operation const& update,
     RollbackOperation rollback)
   {
     TAO_OutputCDR cdr;
@@ -144,7 +144,7 @@ namespace FTRTEC
       update.object_id);
   }
 
-  void Replication_Service::add_member(const FTRT::ManagerInfo & info,
+  void Replication_Service::add_member(FTRT::ManagerInfo const & info,
                                        CORBA::ULong object_group_ref_version)
   {
     replication_strategy->add_member(info, object_group_ref_version);

@@ -36,13 +36,13 @@ class TAO_Notify_Serv_Export TAO_Notify_AnyEvent_No_Copy : public TAO_Notify_Eve
   friend class TAO_Notify_Builder;
 public:
   /// Constructor
-  TAO_Notify_AnyEvent_No_Copy (const CORBA::Any &event);
+  TAO_Notify_AnyEvent_No_Copy (CORBA::Any const &event);
 
   /// Destructor
   virtual ~TAO_Notify_AnyEvent_No_Copy ();
 
   /// Get the event type.
-  virtual const TAO_Notify_EventType& type () const;
+  virtual TAO_Notify_EventType const& type () const;
 
   CORBA::Boolean do_match (CosNotifyFilter::Filter_ptr filter) const;
 
@@ -79,7 +79,7 @@ protected:
 protected:
   // This must be a pointer rather than a reference, because the derived
   // class needs to redirect it to a new copy
-  const CORBA::Any* event_;
+  CORBA::Any const* event_;
 
   /// Our event type.
   static TAO_Notify_EventType event_type_;
@@ -96,7 +96,7 @@ class TAO_Notify_Serv_Export TAO_Notify_AnyEvent : public TAO_Notify_AnyEvent_No
 {
 public:
   /// Constructor
-  TAO_Notify_AnyEvent (const CORBA::Any &event);
+  TAO_Notify_AnyEvent (CORBA::Any const &event);
 
   /// Destructor
   virtual ~TAO_Notify_AnyEvent ();

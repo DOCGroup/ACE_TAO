@@ -20,12 +20,12 @@
 
 struct Printer
 {
-  Printer (const char *message);
+  Printer (char const *message);
   ~Printer () ;
 
   void print ();
 
-  const char *message_;
+  char const *message_;
   static size_t instance_count_;
 };
 

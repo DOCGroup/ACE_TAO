@@ -17,7 +17,7 @@ ACE_Log_Category_tss_destroy(void * p)
 }
 #endif // defined (ACE_HAS_THREADS)
 
-ACE_Log_Category::ACE_Log_Category(const char* name)
+ACE_Log_Category::ACE_Log_Category(char const* name)
   : name_(name)
   , id_(0)
 /// Default per-process priority mask

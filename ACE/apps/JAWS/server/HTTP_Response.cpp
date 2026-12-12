@@ -14,7 +14,7 @@
 #if defined (ACE_JAWS_BASELINE)
 static char * const EMPTY_HEADER = "";
 #else
-static const char * const EMPTY_HEADER = "";
+static char const * const EMPTY_HEADER = "";
 #endif /* ACE_JAWS_BASELINE */
 
 HTTP_Response::HTTP_Response (JAWS_IO &io, HTTP_Request &request)
@@ -70,7 +70,7 @@ HTTP_Response::process_request ()
 }
 
 void
-HTTP_Response::error_response (int status_code, const char *log_message)
+HTTP_Response::error_response (int status_code, char const *log_message)
 {
   ACE_DEBUG ((LM_DEBUG, "(%t) [%s %s %s] %s\n",
               this->request_.method () ? this->request_.method () : "-",
@@ -113,7 +113,7 @@ HTTP_Response::error_response (int status_code, const char *log_message)
   char buf2[BUFSIZ];
 
   int length;
-  const char *error_header = error_header1;
+  char const *error_header = error_header1;
 
   if (status_code == HTTP_Status_Code::STATUS_UNAUTHORIZED)
     error_header = error_header2;
@@ -143,7 +143,7 @@ HTTP_Response::error_response (int status_code, const char *log_message)
 void
 HTTP_Response::normal_response ()
 {
-  const char *hv = 0;;
+  char const *hv = 0;;
 
   ACE_DEBUG ((LM_DEBUG, " (%t) %s request for %s [%s], version %s\n",
               request_.method (), request_.uri (), request_.path (),
@@ -193,7 +193,7 @@ HTTP_Response::normal_response ()
       else
         {
           ACE_Mem_Map mmapfile;
-          const char *hvv = hv + 6;
+          char const *hvv = hv + 6;
           // Skip past the string "Basic "
           char *buf = new char [ACE_OS::strlen (hv)];
           char *auth
@@ -201,7 +201,7 @@ HTTP_Response::normal_response ()
 
           if (mmapfile.map (ACE_TEXT ("jaws.auth")) != -1
               && auth != 0
-              && ACE_OS::strstr((const char *) mmapfile.addr (), auth) != 0)
+              && ACE_OS::strstr((char const *) mmapfile.addr (), auth) != 0)
             this->io_.receive_file (this->request_.path (),
                                     this->request_.data (),
                                     this->request_.data_length (),
@@ -289,7 +289,7 @@ HTTP_Response::cgi_response ()
 
       *q = '\0';
 
-      const char *hv = this->request_.header_values (i);
+      char const *hv = this->request_.header_values (i);
 
       if (hv && *hv)
         cgi_options.setenv (buf, "%s", hv);

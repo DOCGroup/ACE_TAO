@@ -9,7 +9,7 @@ class Consumer_Entry
 {
 public:
   Consumer_Entry (Event_Comm::Consumer *consumer,
-                  const char *filtering_criteria);
+                  char const *filtering_criteria);
   // Constructor.
 
   ~Consumer_Entry ();
@@ -83,7 +83,7 @@ Consumer_Entry::regexp (char *regexp)
 }
 
 Consumer_Entry::Consumer_Entry (Event_Comm::Consumer *consumer,
-                                const char *filtering_criteria)
+                                char const *filtering_criteria)
   : filtering_criteria_ (0),
     compiled_regexp_ (0),
     consumer_ (consumer)
@@ -153,7 +153,7 @@ The filtering criteria will not work.\n"));
 
 void
 Notifier_i::subscribe (Event_Comm::Consumer_ptr consumer_ref,
-                       const char *filtering_criteria)
+                       char const *filtering_criteria)
 {
   ACE_DEBUG ((LM_DEBUG,
               "in Notifier_i::subscribe for %x with filtering criteria \"%s\"\n",
@@ -212,7 +212,7 @@ Notifier_i::subscribe (Event_Comm::Consumer_ptr consumer_ref,
 
 void
 Notifier_i::unsubscribe (Event_Comm::Consumer_ptr consumer_ref,
-                         const char *filtering_criteria)
+                         char const *filtering_criteria)
 {
   ACE_DEBUG ((LM_DEBUG,
               "in Notifier_i::unsubscribe for %x\n",
@@ -265,7 +265,7 @@ Notifier_i::unsubscribe (Event_Comm::Consumer_ptr consumer_ref,
 // Disconnect all the consumers, giving them the <reason>.
 
 void
-Notifier_i::disconnect (const char *reason)
+Notifier_i::disconnect (char const *reason)
 {
   ACE_DEBUG ((LM_DEBUG,
               "in Notifier_i::send_disconnect = %s\n",
@@ -292,7 +292,7 @@ Notifier_i::disconnect (const char *reason)
         {
           consumer_ref->disconnect (reason);
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("Unexpected exception\n");
         }
@@ -315,11 +315,11 @@ Notifier_i::disconnect (const char *reason)
 // Notify all consumers whose filtering criteria match the event.
 
 void
-Notifier_i::push (const Event_Comm::Event &event)
+Notifier_i::push (Event_Comm::Event const &event)
 {
   ACE_DEBUG ((LM_DEBUG,
               "in Notifier_i::send_notification = %s\n",
-              (const char *) event.tag_));
+              (char const *) event.tag_));
   MAP_ITERATOR mi (this->map_);
   int count = 0;
 
@@ -346,14 +346,14 @@ Notifier_i::push (const Event_Comm::Event &event)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "string %s matched regexp \"%s\" for client %x\n",
-                      (const char *) event.tag_,
+                      (char const *) event.tag_,
                       me->int_id_->criteria (),
                       consumer_ref));
           try
             {
               consumer_ref->push (event);
             }
-          catch (const CORBA::Exception& ex)
+          catch (CORBA::Exception const& ex)
             {
               ex._tao_print_exception ("Unexpected exception\n");
               continue;
@@ -394,9 +394,9 @@ Consumer_i::~Consumer_i ()
 // occurred.
 
 void
-Consumer_i::push (const Event_Comm::Event &event)
+Consumer_i::push (Event_Comm::Event const &event)
 {
-  const char *tmpstr = event.tag_;
+  char const *tmpstr = event.tag_;
 
   ACE_DEBUG ((LM_DEBUG,
               "**** got notification = %s\n",
@@ -407,7 +407,7 @@ Consumer_i::push (const Event_Comm::Event &event)
 // <Event_Comm::Notifier>.
 
 void
-Consumer_i::disconnect (const char *reason)
+Consumer_i::disconnect (char const *reason)
 {
   ACE_DEBUG ((LM_DEBUG,
               "**** got disconnected due to %s\n",

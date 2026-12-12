@@ -32,7 +32,7 @@ public:
   ~ACE_Condition_Attributes ();
 
   /// Accessor for retrieving the current attributes
-  const ACE_condattr_t& attributes () const;
+  ACE_condattr_t const& attributes () const;
 
 protected:
   /// The attributes

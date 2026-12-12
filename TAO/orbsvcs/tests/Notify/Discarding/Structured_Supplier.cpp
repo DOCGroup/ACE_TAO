@@ -25,7 +25,7 @@
 static TAO_Notify_Tests_StructuredPushSupplier* supplier_1 = 0;
 static CORBA::Boolean use_deadline_ordering = 0;
 static int num_events = 40;
-static const ACE_TCHAR *ior_output_file = ACE_TEXT ("supplier.ior");
+static ACE_TCHAR const *ior_output_file = ACE_TEXT ("supplier.ior");
 
 // ******************************************************************
 // Subroutine Section

@@ -102,10 +102,10 @@ public:
   void msg_block (ACE_Message_Block *mb);
 
   /// Set the state
-  void state (const TAO_GIOP_Message_State& state);
+  void state (TAO_GIOP_Message_State const& state);
 
   /// Get the state
-  const TAO_GIOP_Message_State& state () const;
+  TAO_GIOP_Message_State const& state () const;
 
 private:
   TAO_Queued_Data &operator= (TAO_Queued_Data const &) = delete;

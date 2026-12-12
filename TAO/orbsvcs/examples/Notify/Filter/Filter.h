@@ -135,7 +135,7 @@ class Filter_StructuredPushConsumer
 
  public:
   /// Constructor.
-  Filter_StructuredPushConsumer (FilterClient* filter, const char *my_name);
+  Filter_StructuredPushConsumer (FilterClient* filter, char const *my_name);
 
   /// Connect the Consumer to the EventChannel.
   /// Creates a new proxy supplier and connects to it.
@@ -165,12 +165,12 @@ protected:
 
   // = NotifyPublish method
     virtual void offer_change (
-        const CosNotification::EventTypeSeq & added,
-        const CosNotification::EventTypeSeq & removed);
+        CosNotification::EventTypeSeq const & added,
+        CosNotification::EventTypeSeq const & removed);
 
   // = StructuredPushSupplier methods
   virtual void push_structured_event (
-        const CosNotification::StructuredEvent & notification);
+        CosNotification::StructuredEvent const & notification);
 
   virtual void disconnect_structured_push_consumer ();
 };
@@ -188,7 +188,7 @@ class Filter_StructuredPushSupplier
   //
  public:
   /// Constructor.
-  Filter_StructuredPushSupplier (const char* my_name);
+  Filter_StructuredPushSupplier (char const* my_name);
 
   /// Connect the Supplier to the EventChannel.
   /// Creates a new proxy supplier and connects to it.
@@ -198,7 +198,7 @@ class Filter_StructuredPushSupplier
   void disconnect ();
 
   /// Send one event.
-  virtual void send_event (const CosNotification::StructuredEvent& event);
+  virtual void send_event (CosNotification::StructuredEvent const& event);
 
 protected:
   // = Data members
@@ -217,8 +217,8 @@ protected:
 
   // = NotifySubscribe
   virtual void subscription_change (
-        const CosNotification::EventTypeSeq & added,
-        const CosNotification::EventTypeSeq & removed);
+        CosNotification::EventTypeSeq const & added,
+        CosNotification::EventTypeSeq const & removed);
 
   // = StructuredPushSupplier method
   virtual void disconnect_structured_push_supplier ();

@@ -7,7 +7,7 @@ ACEXML_Debug_Attribute_Builder::ACEXML_Debug_Attribute_Builder ()
 {
 }
 
-ACEXML_Debug_Attribute_Builder::ACEXML_Debug_Attribute_Builder (const ACEXML_Debug_Attribute_Builder &rhs)
+ACEXML_Debug_Attribute_Builder::ACEXML_Debug_Attribute_Builder (ACEXML_Debug_Attribute_Builder const &rhs)
   : name_ (rhs.name_),
     type_ (rhs.type_),
     default_decl_ (rhs.default_decl_),
@@ -19,13 +19,13 @@ ACEXML_Debug_Attribute_Builder::ACEXML_Debug_Attribute_Builder (const ACEXML_Deb
 ACEXML_Debug_Attribute_Builder::~ACEXML_Debug_Attribute_Builder () = default;
 
 int
-ACEXML_Debug_Attribute_Builder::setName (const ACEXML_Char *n)
+ACEXML_Debug_Attribute_Builder::setName (ACEXML_Char const *n)
 {
   this->name_.set (n, 0);
   return 0;
 }
 
-const ACEXML_Char *
+ACEXML_Char const *
 ACEXML_Debug_Attribute_Builder::getName ()
 {
   return this->name_.fast_rep ();
@@ -43,7 +43,7 @@ ACEXML_Debug_Attribute_Builder::setAttType (const ATT_TYPE type)
 }
 
 int
-ACEXML_Debug_Attribute_Builder::insertList (const ACEXML_Char *n)
+ACEXML_Debug_Attribute_Builder::insertList (ACEXML_Char const *n)
 {
   ACEXML_String str (n, 0, 0);
 
@@ -53,7 +53,7 @@ ACEXML_Debug_Attribute_Builder::insertList (const ACEXML_Char *n)
 
 int
 ACEXML_Debug_Attribute_Builder::setDefault (const DEFAULT_DECL def,
-                                            const ACEXML_Char *value)
+                                            ACEXML_Char const *value)
 {
   this->default_decl_ = def;
   this->default_value_.set (value, 0);
@@ -147,9 +147,9 @@ ACEXML_Debug_Attributes_Builder::ACEXML_Debug_Attributes_Builder ()
 ACEXML_Debug_Attributes_Builder::~ACEXML_Debug_Attributes_Builder () = default;
 
 int
-ACEXML_Debug_Attributes_Builder::setElement (const ACEXML_Char *,
-                                             const ACEXML_Char *,
-                                             const ACEXML_Char *qName)
+ACEXML_Debug_Attributes_Builder::setElement (ACEXML_Char const *,
+                                             ACEXML_Char const *,
+                                             ACEXML_Char const *qName)
 {
   this->element_name_.set (qName, 0);
   return 0;

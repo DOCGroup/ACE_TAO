@@ -55,13 +55,13 @@ public:
 // FUZZ: enable check_for_ACE_Guard
 
   /// Push @a event to this consumer.
-  virtual void push (const CORBA::Any& event);
+  virtual void push (CORBA::Any const& event);
 
   /// Push event.
-  virtual void push (const CosNotification::StructuredEvent & event);
+  virtual void push (CosNotification::StructuredEvent const & event);
 
   /// Push a batch of events to this consumer.
-  virtual void push (const CosNotification::EventBatch& event);
+  virtual void push (CosNotification::EventBatch const& event);
 
   /// Retrieve the ior of this peer
   virtual ACE_CString get_ior () const;

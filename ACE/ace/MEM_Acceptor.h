@@ -56,7 +56,7 @@ public:
   ~ACE_MEM_Acceptor ();
 
   /// Initiate a passive mode socket.
-  ACE_MEM_Acceptor (const ACE_MEM_Addr &remote_sap,
+  ACE_MEM_Acceptor (ACE_MEM_Addr const &remote_sap,
                     int reuse_addr = 0,
                     int backlog = ACE_DEFAULT_BACKLOG,
                     int protocol = 0);
@@ -68,7 +68,7 @@ public:
    * @c SO_REUSEADDR to reuse this address.  Returns 0 on success and
    * -1 on failure.
    */
-  int open (const ACE_MEM_Addr &local_sap,
+  int open (ACE_MEM_Addr const &local_sap,
             int reuse_addr = 0,
             int backlog = ACE_DEFAULT_BACKLOG,
             int protocol = 0);
@@ -95,8 +95,8 @@ public:
    * within the same host can located the mmap file.  Example:
    * /tmp/mmapfile.
    */
-  const ACE_TCHAR *mmap_prefix () const;
-  void mmap_prefix (const ACE_TCHAR *prefix);
+  ACE_TCHAR const *mmap_prefix () const;
+  void mmap_prefix (ACE_TCHAR const *prefix);
 
   /**
    * Change the initial MMAP buffer size (in bytes) of the MEM_Stream
@@ -127,13 +127,13 @@ public:
 protected:
   // = The following methods should not be accessable externally
   //   because MEM_Acceptor do not support their semantics.
-  int open (const ACE_Addr &local_sap,
+  int open (ACE_Addr const &local_sap,
             int reuse_addr = 0,
             int protocol_family = PF_INET,
             int backlog = ACE_DEFAULT_BACKLOG,
             int protocol = 0);
 
-  int open (const ACE_Addr &local_sap,
+  int open (ACE_Addr const &local_sap,
             ACE_Protocol_Info *protocolinfo,
             ACE_SOCK_GROUP g,
             u_long flags,

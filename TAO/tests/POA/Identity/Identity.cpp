@@ -491,7 +491,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       PortableServer::POA_var root_poa = PortableServer::POA::_narrow (obj.in ());
 
-      const TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters &creation_parameters
+      TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters const &creation_parameters
         = TAO_ORB_Core_instance ()->server_factory ()->active_object_map_creation_parameters ();
 
       int perform_deactivation_test = creation_parameters.allow_reactivation_of_system_ids_;
@@ -547,7 +547,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception!");
       return -1;

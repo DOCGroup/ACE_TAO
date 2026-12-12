@@ -27,12 +27,12 @@ public:
   virtual int fini ();
 
 private:
-  int open (const ACE_SPIPE_Addr &rendezvous_spipe);
+  int open (ACE_SPIPE_Addr const &rendezvous_spipe);
   virtual int get_handle () const;
   virtual int handle_input (int fd);
   virtual int handle_close (int fd, ACE_Reactor_Mask);
 
-  static const ACE_TCHAR *DEFAULT_RENDEZVOUS;
+  static ACE_TCHAR const *DEFAULT_RENDEZVOUS;
 };
 
 extern ACE_Service_Object_Type lsp;

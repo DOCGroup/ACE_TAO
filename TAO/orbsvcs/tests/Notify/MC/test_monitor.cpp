@@ -356,8 +356,8 @@ MonitorTestInterface_i::finished (MonitorTestInterface::Which proc)
     }
 }
 
-static const ACE_TCHAR* ior_output_file = ACE_TEXT ("test_monitor.ior");
-static const ACE_TCHAR* monitor_ior = 0;
+static ACE_TCHAR const* ior_output_file = ACE_TEXT ("test_monitor.ior");
+static ACE_TCHAR const* monitor_ior = 0;
 
 static int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -458,7 +458,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       orb->run ();
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("test_monitor: ");
       status++;

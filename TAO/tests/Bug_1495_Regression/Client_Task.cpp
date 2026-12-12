@@ -101,7 +101,7 @@ Client_Task::svc ()
             }
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception in client task:");
       return 1;

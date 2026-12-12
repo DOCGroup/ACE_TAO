@@ -67,7 +67,7 @@ class TAO_NOTIFY_TEST_Export Task_Stats
   /// Record a sample
   int sample (ACE_UINT64 inv_start_time, ACE_UINT64 inv_end_time);
 
-  void dump_samples (const ACE_TCHAR *file_name, const ACE_TCHAR *msg, int dump_samples);
+  void dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg, int dump_samples);
 
  protected:
   /// Base and end times

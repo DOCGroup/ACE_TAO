@@ -69,8 +69,8 @@ server_i::run_no_ops (client_ptr remote_partner,
 
 void
 server_i::no_op (client_ptr remote_partner,
-                 const act &act_for_iterations,
-                 const act &act_for_flag)
+                 act const &act_for_iterations,
+                 act const &act_for_flag)
 {
   CORBA::ULong *pointer_to_iterations = 0;
 
@@ -130,15 +130,15 @@ client_i::loop (CORBA::ULong event_loop_depth,
                                    event_loop_depth,
                                    event_loop_iterations);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught in client_i::loop:");
     }
 }
 
 void
-client_i::oneway_no_op (const act &act_for_iterations,
-                        const act &act_for_flag)
+client_i::oneway_no_op (act const &act_for_iterations,
+                        act const &act_for_flag)
 {
   try
     {
@@ -146,7 +146,7 @@ client_i::oneway_no_op (const act &act_for_iterations,
                                     act_for_iterations,
                                     act_for_flag);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught in client_i::oneway_no_op:");
     }

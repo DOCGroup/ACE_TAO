@@ -38,7 +38,7 @@ class ASNMP_Export transaction : public ACE_Event_Handler
 public:
   /// constructor
   /// destructor
-  transaction(const Pdu& pdu, const UdpTarget& target, ACE_SOCK_Dgram& io);
+  transaction(Pdu const& pdu, UdpTarget const& target, ACE_SOCK_Dgram& io);
   transaction(ACE_SOCK_Dgram& io);
   ~transaction();
 
@@ -53,14 +53,14 @@ public:
   /// called by reactor when data is ready to be read in from OS memory
   /// used for resend in asynchronous run()
   virtual int handle_input (ACE_HANDLE fd);
-  virtual int handle_timeout (const ACE_Time_Value &, const void *);
+  virtual int handle_timeout (ACE_Time_Value const &, void const *);
 
   /// transmit buffer command to network...
   int send();
 
   /// pre: handle_input called
   /// retrieve the sender's from address from the last pkt
-  const ACE_INET_Addr& get_from_addr() const;
+  ACE_INET_Addr const& get_from_addr() const;
 
   /// Return session_ handle.
   ACE_HANDLE get_handle () const;

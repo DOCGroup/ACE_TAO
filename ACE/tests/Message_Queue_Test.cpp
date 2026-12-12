@@ -38,7 +38,7 @@
 #include "ace/OS_NS_unistd.h"
 
 
-const ACE_TCHAR usage[] = ACE_TEXT ("usage: Message_Queue_Test <number of messages>\n");
+ACE_TCHAR const usage[] = ACE_TEXT ("usage: Message_Queue_Test <number of messages>\n");
 
 using QUEUE = ACE_Message_Queue<ACE_NULL_SYNCH>;
 using ITERATOR = ACE_Message_Queue_Iterator<ACE_NULL_SYNCH>;
@@ -405,9 +405,9 @@ static int
 chained_block_test ()
 {
   QUEUE q;
-  const char * s = "123456789";      // Will be length 10 when copied to block
-  const size_t slen = 10;
-  const size_t num_blks = 10;
+  char const * s = "123456789";      // Will be length 10 when copied to block
+  size_t const slen = 10;
+  size_t const num_blks = 10;
   ACE_Message_Block b[num_blks];
   size_t i;
   int status = 0;
@@ -497,7 +497,7 @@ single_thread_performance_test (int queue_type = 0)
 {
   const char test_message[] =
     "ACE_Message_Queue Test Message";
-  const ACE_TCHAR *message =
+  ACE_TCHAR const *message =
     ACE_TEXT ("ACE_Message_Queue<ACE_NULL_SYNCH>, single thread");
   int i = 0;
 
@@ -679,7 +679,7 @@ int
 performance_test (int queue_type = 0)
 {
   Queue_Wrapper queue_wrapper;
-  const ACE_TCHAR *message =
+  ACE_TCHAR const *message =
     ACE_TEXT ("ACE_Message_Queue<ACE_SYNCH>");
   int i = 0;
 

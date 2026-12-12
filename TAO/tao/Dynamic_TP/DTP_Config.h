@@ -108,11 +108,11 @@ private:
   TAO_DTP_Config (TAO_DTP_Config &&) = delete;
   TAO_DTP_Config &operator= (TAO_DTP_Config &&) = delete;
 
-  int parse_long (int &curarg, int argc, ACE_TCHAR* argv[], const ACE_TCHAR *match, long &value);
-  int parse_bool (int &curarg, int argc, ACE_TCHAR* argv[], const ACE_TCHAR *match, bool &value);
-  int parse_string (int &curarg, int argc, ACE_TCHAR* argv[], const ACE_TCHAR *match, ACE_TCHAR *&value);
-  void report_option_value_error (const ACE_TCHAR* option_name,
-                                  const ACE_TCHAR* option_value);
+  int parse_long (int &curarg, int argc, ACE_TCHAR* argv[], ACE_TCHAR const *match, long &value);
+  int parse_bool (int &curarg, int argc, ACE_TCHAR* argv[], ACE_TCHAR const *match, bool &value);
+  int parse_string (int &curarg, int argc, ACE_TCHAR* argv[], ACE_TCHAR const *match, ACE_TCHAR *&value);
+  void report_option_value_error (ACE_TCHAR const* option_name,
+                                  ACE_TCHAR const* option_value);
 };
 
 static TAO_DTP_Config_Registry_Installer config_installer;

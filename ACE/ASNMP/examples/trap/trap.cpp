@@ -44,7 +44,7 @@ public:
   static void usage();           // operator help message
 
 private:
-  trapapp(const trapapp&);
+  trapapp(trapapp const&);
 
   UdpAddress address_;
   Pdu pdu_;                                // construct a request Pdu
@@ -158,7 +158,7 @@ int trapapp::run()
        " TRAP GENERATOR SAMPLE PROGRAM \nOID: " << oid_.to_string() << "\n";
    target_.get_address(address_); // target updates port used
    int rc;
-   const char *name = address_.resolve_hostname(rc);
+   char const *name = address_.resolve_hostname(rc);
 
    cout << "Device: " << address_ << " ";
 
@@ -172,7 +172,7 @@ int trapapp::run()
      cout << "Trap was written to network...\n";
    }
    else {
-    const char *ptr = snmp_.error_string();
+    char const *ptr = snmp_.error_string();
     cout << "ASNMP:ERROR: trap command failed reason: " << ptr << endl;
   }
 

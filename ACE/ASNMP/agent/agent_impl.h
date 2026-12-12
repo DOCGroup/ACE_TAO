@@ -22,7 +22,7 @@
 class agent_impl : public sagent
 {
 public:
-  agent_impl(unsigned short port, const char *rd, const char *wr);
+  agent_impl(unsigned short port, char const *rd, char const *wr);
   virtual ~agent_impl();
 
   /// retrieve data from a peer agent for a given list of oid values

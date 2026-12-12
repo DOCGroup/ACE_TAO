@@ -46,7 +46,7 @@ private:
 };
 
 // ****************************************************************
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 int iterations = 100;
 CORBA::Short priority1 = -1;
 CORBA::Short priority2 = -1;
@@ -129,7 +129,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-check_for_nil (CORBA::Object_ptr obj, const char *msg)
+check_for_nil (CORBA::Object_ptr obj, char const *msg)
 {
   if (CORBA::is_nil (obj))
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -263,7 +263,7 @@ Task::svc ()
       current->the_priority (priority1);
       server->shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Unexpected exception in MT_Client_Protocol_Priority test client:");
@@ -330,7 +330,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Unexpected exception in MT_Client_Protocol_Priority test client:");
@@ -409,7 +409,7 @@ Worker_Thread::svc ()
           this->server_->test_method ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Worker Thread exception:");
     }

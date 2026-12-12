@@ -45,11 +45,11 @@ class TAO_Notify_Serv_Export TAO_Notify_FilterAdmin
 
   // = match operation on all the filters
   /// See if any of the filters match.
-  CORBA::Boolean match (const TAO_Notify_Event::Ptr &event);
+  CORBA::Boolean match (TAO_Notify_Event::Ptr const &event);
 
   // = match operation on all the filters
   /// See if any of the filters match.
-  CORBA::Boolean match (const TAO_Notify_Event* event);
+  CORBA::Boolean match (TAO_Notify_Event const* event);
 
   virtual CosNotifyFilter::FilterID add_filter (CosNotifyFilter::Filter_ptr new_filter);
 
@@ -65,8 +65,8 @@ class TAO_Notify_Serv_Export TAO_Notify_FilterAdmin
   // TAO_Notify::Topology_Object
 
   virtual void save_persistent (TAO_Notify::Topology_Saver& saver);
-  virtual TAO_Notify::Topology_Object* load_child (const ACE_CString &type, CORBA::Long id,
-    const TAO_Notify::NVPList& attrs);
+  virtual TAO_Notify::Topology_Object* load_child (ACE_CString const &type, CORBA::Long id,
+    TAO_Notify::NVPList const& attrs);
 
   void event_channel (TAO_Notify_EventChannel* ec);
 

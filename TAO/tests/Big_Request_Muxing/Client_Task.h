@@ -25,13 +25,13 @@ public:
                CORBA::ULong event_size,
                CORBA::ORB_ptr orb,
                Messaging::SyncScope sync_scope,
-               const ACE_CString& ident);
+               ACE_CString const& ident);
 
   /// Thread entry point
   int svc ();
 
   bool done() const;
-  const char *ID () const;
+  char const *ID () const;
 
 private:
   /// Make sure that all threads have connections available to

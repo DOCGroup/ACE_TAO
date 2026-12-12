@@ -18,11 +18,11 @@ namespace ACE
 
     int
     Monitor_Point_Auto_Query::handle_timeout (
-      const ACE_Time_Value& /* current */,
-      const void* monitor_query)
+      ACE_Time_Value const& /* current */,
+      void const* monitor_query)
     {
-      const Monitor_Query* const_mq =
-        reinterpret_cast<const Monitor_Query*> (monitor_query);
+      Monitor_Query const* const_mq =
+        reinterpret_cast<Monitor_Query const*> (monitor_query);
 
       Monitor_Query* mq = const_cast<Monitor_Query*> (const_mq);
 
@@ -33,7 +33,7 @@ namespace ACE
 
     //=========================================================
 
-    Monitor_Query::Monitor_Query (const char* monitor_name)
+    Monitor_Query::Monitor_Query (char const* monitor_name)
       : monitor_ (nullptr)
     {
       ACE_CString name_str (monitor_name, nullptr, false);

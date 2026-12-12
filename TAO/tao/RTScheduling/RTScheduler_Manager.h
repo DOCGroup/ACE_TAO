@@ -52,7 +52,7 @@ public:
       return nullptr;
     }
 
-  virtual const char* _interface_repository_id () const;
+  virtual char const* _interface_repository_id () const;
 
 protected:
   /// Protected destructor to enforce proper memory management of this
@@ -76,15 +76,15 @@ class TAO_RTScheduler_Export TAO_RTScheduler_Manager_var
 public:
   TAO_RTScheduler_Manager_var (); // default constructor
   TAO_RTScheduler_Manager_var (TAO_RTScheduler_Manager_ptr);
-  TAO_RTScheduler_Manager_var (const TAO_RTScheduler_Manager_var &); // copy constructor
+  TAO_RTScheduler_Manager_var (TAO_RTScheduler_Manager_var const &); // copy constructor
   ~TAO_RTScheduler_Manager_var (); // destructor
 
   TAO_RTScheduler_Manager_var &operator= (TAO_RTScheduler_Manager_ptr);
-  TAO_RTScheduler_Manager_var &operator= (const TAO_RTScheduler_Manager_var &);
+  TAO_RTScheduler_Manager_var &operator= (TAO_RTScheduler_Manager_var const &);
   TAO_RTScheduler_Manager_ptr operator-> () const;
 
   /// in, inout, out, _retn
-  operator const TAO_RTScheduler_Manager_ptr &() const;
+  operator TAO_RTScheduler_Manager_ptr const &() const;
   operator TAO_RTScheduler_Manager_ptr &();
   TAO_RTScheduler_Manager_ptr in () const;
   TAO_RTScheduler_Manager_ptr &inout ();
@@ -102,8 +102,8 @@ public:
 
 private:
   TAO_RTScheduler_Manager_ptr ptr_;
-  TAO_RTScheduler_Manager_var (const TAO_Base_var &rhs) = delete;
-  TAO_RTScheduler_Manager_var &operator= (const TAO_Base_var &rhs) = delete;
+  TAO_RTScheduler_Manager_var (TAO_Base_var const &rhs) = delete;
+  TAO_RTScheduler_Manager_var &operator= (TAO_Base_var const &rhs) = delete;
 };
 
 class TAO_RTScheduler_Export TAO_RTScheduler_Manager_out
@@ -111,9 +111,9 @@ class TAO_RTScheduler_Export TAO_RTScheduler_Manager_out
 public:
   TAO_RTScheduler_Manager_out (TAO_RTScheduler_Manager_ptr &);
   TAO_RTScheduler_Manager_out (TAO_RTScheduler_Manager_var &);
-  TAO_RTScheduler_Manager_out (const TAO_RTScheduler_Manager_out &);
-  TAO_RTScheduler_Manager_out &operator= (const TAO_RTScheduler_Manager_out &);
-  TAO_RTScheduler_Manager_out &operator= (const TAO_RTScheduler_Manager_var &);
+  TAO_RTScheduler_Manager_out (TAO_RTScheduler_Manager_out const &);
+  TAO_RTScheduler_Manager_out &operator= (TAO_RTScheduler_Manager_out const &);
+  TAO_RTScheduler_Manager_out &operator= (TAO_RTScheduler_Manager_var const &);
   TAO_RTScheduler_Manager_out &operator= (TAO_RTScheduler_Manager_ptr);
   operator TAO_RTScheduler_Manager_ptr &();
   TAO_RTScheduler_Manager_ptr &ptr ();

@@ -10,7 +10,7 @@ namespace ACE
 {
   namespace Monitor_Control
   {
-    Windows_Monitor::Windows_Monitor (const ACE_TCHAR *path)
+    Windows_Monitor::Windows_Monitor (ACE_TCHAR const *path)
       : value_ (0.0)
       , path_ (path)
       , query_ (0)

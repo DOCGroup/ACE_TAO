@@ -72,7 +72,7 @@ CosEC_ServantBase::activate ()
 }
 
 int
-CosEC_ServantBase::activate (const char* servant_id)
+CosEC_ServantBase::activate (char const* servant_id)
 {
   ACE_ASSERT (!CORBA::is_nil (this->poa_.in ()));
   ACE_ASSERT (!CORBA::is_nil (this->thispoa_.in ()));
@@ -134,10 +134,10 @@ CosEC_ServantBase::activate_cosec ()
                           this->eventTypeIds_,
                           this->eventSourceIds_);
 
-  const RtecEventChannelAdmin::ConsumerQOS &consumerqos =
+  RtecEventChannelAdmin::ConsumerQOS const &consumerqos =
     this->consumer_qos_.get_ConsumerQOS ();
 
-  const RtecEventChannelAdmin::SupplierQOS &supplierqos =
+  RtecEventChannelAdmin::SupplierQOS const &supplierqos =
     this->supplier_qos_.get_SupplierQOS ();
 
   if (this->cosec_servant_->init (consumerqos,
@@ -256,7 +256,7 @@ CosEC_ServantBase::init_SupplierQOS (RtecBase::handle_t supp_handle,
   // Something else: please make the EventSourceID for the
   // supplier also an option...
 
-  const ACE_TCHAR *c = ACE_TEXT(" "); // space
+  ACE_TCHAR const *c = ACE_TEXT(" "); // space
   ACE_TCHAR *tok = 0;
 
  // if nothing was specified on the command line use defaults..
@@ -312,7 +312,7 @@ CosEC_ServantBase::init_ConsumerQOS (RtecBase::handle_t cons_handle,
   // them (just call insert_source() or insert_type() in the
   // parse_args routine).
 
-  const ACE_TCHAR *c = ACE_TEXT(" "); // space
+  ACE_TCHAR const *c = ACE_TEXT(" "); // space
   ACE_TCHAR *tok = 0;
 
   consumer_qos.start_disjunction_group ();

@@ -47,27 +47,27 @@ public:
 
   /// = The IOR_Parser methods, please read the documentation in
   ///   IOR_Parser.h
-  virtual bool match_prefix (const char *ior_string) const;
+  virtual bool match_prefix (char const *ior_string) const;
 
   /// Parse the ior-string that is passed.
-  virtual CORBA::Object_ptr parse_string (const char *ior,
+  virtual CORBA::Object_ptr parse_string (char const *ior,
                                           CORBA::ORB_ptr orb);
 
 private:
-  CORBA::Object_ptr multicast_to_service (const char *service_name,
+  CORBA::Object_ptr multicast_to_service (char const *service_name,
                                           unsigned short port,
-                                          const char *mcast_address,
+                                          char const *mcast_address,
                                           int mcast_ttl,
-                                          const char *mcast_nic,
+                                          char const *mcast_nic,
                                           CORBA::ORB_ptr orb,
                                           ACE_Time_Value *timeout);
 
   int multicast_query (char *&buf,
-                       const char *service_name,
+                       char const *service_name,
                        unsigned short port,
-                       const char *mcast_address,
+                       char const *mcast_address,
                        int mcast_ttl,
-                       const char *mcast_nic,
+                       char const *mcast_nic,
                        ACE_Time_Value *timeout,
                        CORBA::ORB_ptr orb);
 

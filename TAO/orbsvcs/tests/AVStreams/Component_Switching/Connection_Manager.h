@@ -43,34 +43,34 @@ public:
 
   /// Method that binds the sender to the Naming Service and retrieves
   /// the references of any registered receivers.
-  void bind_to_receivers (const ACE_CString &sender_name,
+  void bind_to_receivers (ACE_CString const &sender_name,
                           AVStreams::MMDevice_ptr sender);
 
   /// Connect to the receivers that we found.
   void connect_to_receivers ();
 
   /// Bind receiver to the sender.
-  void bind_to_sender (const ACE_CString &sender_name,
-                       const ACE_CString &receiver_name,
+  void bind_to_sender (ACE_CString const &sender_name,
+                       ACE_CString const &receiver_name,
                        AVStreams::MMDevice_ptr receiver);
 
   /// Connect to the sender that we found.
   void connect_to_sender ();
 
   /// Destroy streams associated with <flowname>.
-  void destroy (const ACE_CString &flowname);
+  void destroy (ACE_CString const &flowname);
 
   /// Unbind the sender from the Naming Service
-  void unbind_sender (const ACE_CString &sender_name,
+  void unbind_sender (ACE_CString const &sender_name,
                       AVStreams::MMDevice_ptr sender_mmdevice) ;
 
   /// Unbind the Receiver from the Naming Service
-  void unbind_receiver (const ACE_CString &sender_name,
-                        const ACE_CString &receiver_name,
+  void unbind_receiver (ACE_CString const &sender_name,
+                        ACE_CString const &receiver_name,
                         AVStreams::MMDevice_ptr receiver_mmdevice);
 
   /// Add new streamctrl.
-  void add_streamctrl (const ACE_CString &flowname,
+  void add_streamctrl (ACE_CString const &flowname,
                        TAO_StreamEndPoint *endpoint);
 
   // Map of receivers.

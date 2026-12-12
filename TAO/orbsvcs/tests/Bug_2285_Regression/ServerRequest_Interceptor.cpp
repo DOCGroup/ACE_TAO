@@ -47,7 +47,7 @@ TAO249_ServerRequest_Interceptor::receive_request (
     IOP::ServiceContext_var sc =
       ri->get_request_service_context (IOP::FT_REQUEST);
 
-    TAO_InputCDR cdr (reinterpret_cast <const char*>
+    TAO_InputCDR cdr (reinterpret_cast <char const*>
                      (sc->context_data.get_buffer ()),
                      sc->context_data.length ());
 

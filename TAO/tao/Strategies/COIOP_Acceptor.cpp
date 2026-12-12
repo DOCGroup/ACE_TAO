@@ -33,7 +33,7 @@ TAO_COIOP_Acceptor::~TAO_COIOP_Acceptor ()
 //    2) For V1.[1,2] there are tagged components
 
 int
-TAO_COIOP_Acceptor::create_profile (const TAO::ObjectKey & object_key,
+TAO_COIOP_Acceptor::create_profile (TAO::ObjectKey const & object_key,
                                    TAO_MProfile &mprofile,
                                    CORBA::Short priority)
 {
@@ -46,7 +46,7 @@ TAO_COIOP_Acceptor::create_profile (const TAO::ObjectKey & object_key,
 }
 
 int
-TAO_COIOP_Acceptor::create_new_profile (const TAO::ObjectKey &object_key,
+TAO_COIOP_Acceptor::create_new_profile (TAO::ObjectKey const &object_key,
                                        TAO_MProfile &mprofile,
                                        CORBA::Short priority)
 {
@@ -87,7 +87,7 @@ TAO_COIOP_Acceptor::create_new_profile (const TAO::ObjectKey &object_key,
 }
 
 int
-TAO_COIOP_Acceptor::create_shared_profile (const TAO::ObjectKey &object_key,
+TAO_COIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
                                            TAO_MProfile &mprofile,
                                            CORBA::Short priority)
 {
@@ -145,10 +145,10 @@ TAO_COIOP_Acceptor::create_shared_profile (const TAO::ObjectKey &object_key,
 }
 
 int
-TAO_COIOP_Acceptor::is_collocated (const TAO_Endpoint *endpoint)
+TAO_COIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
 {
-  const TAO_COIOP_Endpoint *endp =
-    dynamic_cast<const TAO_COIOP_Endpoint *> (endpoint);
+  TAO_COIOP_Endpoint const *endp =
+    dynamic_cast<TAO_COIOP_Endpoint const *> (endpoint);
 
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
@@ -168,8 +168,8 @@ TAO_COIOP_Acceptor::open (TAO_ORB_Core *orb_core,
                           ACE_Reactor *,
                           int major,
                           int minor,
-                          const char *address,
-                          const char *options)
+                          char const *address,
+                          char const *options)
 {
   this->orb_core_ = orb_core;
 
@@ -190,7 +190,7 @@ TAO_COIOP_Acceptor::open_default (TAO_ORB_Core *orb_core,
                                  ACE_Reactor *,
                                  int major,
                                  int minor,
-                                 const char *options)
+                                 char const *options)
 {
   this->orb_core_ = orb_core;
 
@@ -264,7 +264,7 @@ TAO_COIOP_Acceptor::object_key (IOP::TaggedProfile &profile,
 }
 
 int
-TAO_COIOP_Acceptor::parse_options (const char *str)
+TAO_COIOP_Acceptor::parse_options (char const *str)
 {
   if (str == nullptr)
     return 0;  // No options to parse.  Not a problem.
@@ -277,7 +277,7 @@ TAO_COIOP_Acceptor::parse_options (const char *str)
 
   size_t len = options.length ();
 
-  const char option_delimiter = '&';
+  char const option_delimiter = '&';
 
   // Count the number of options.
 

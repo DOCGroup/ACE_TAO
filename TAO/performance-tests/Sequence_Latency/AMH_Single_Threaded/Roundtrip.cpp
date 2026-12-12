@@ -8,7 +8,7 @@ Roundtrip::Roundtrip (CORBA::ORB_ptr orb)
 void
 Roundtrip::test_octet_method (
                 Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
-                const Test::octet_load &,
+                Test::octet_load const &,
                 Test::Timestamp send_time)
 {
   //ACE_DEBUG ((LM_DEBUG, "Test_Octet_Method called\n"));
@@ -19,7 +19,7 @@ Roundtrip::test_octet_method (
 void
 Roundtrip::test_long_method (
                 Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
-                const Test::long_load &,
+                Test::long_load const &,
                 Test::Timestamp send_time)
 {
   //ACE_DEBUG ((LM_DEBUG, "Test_Long_Method called\n"));
@@ -30,7 +30,7 @@ Roundtrip::test_long_method (
 void
 Roundtrip::test_short_method (
                 Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
-                const Test::short_load &,
+                Test::short_load const &,
                 Test::Timestamp send_time)
 {
   //ACE_DEBUG ((LM_DEBUG, "Test_Short_Method called\n"));
@@ -41,7 +41,7 @@ Roundtrip::test_short_method (
 void
 Roundtrip::test_char_method (
                 Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
-                const Test::char_load &,
+                Test::char_load const &,
                 Test::Timestamp send_time)
 {
   //ACE_DEBUG ((LM_DEBUG, "Test_Char_Method called\n"));
@@ -53,7 +53,7 @@ Roundtrip::test_char_method (
 void
 Roundtrip::test_longlong_method (
                 Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
-                const Test::longlong_load &,
+                Test::longlong_load const &,
                 Test::Timestamp send_time)
 {
   //ACE_DEBUG ((LM_DEBUG, "Test_Longlong_Method called\n"));
@@ -64,7 +64,7 @@ Roundtrip::test_longlong_method (
 void
 Roundtrip::test_double_method (
                 Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
-                const Test::double_load &,
+                Test::double_load const &,
                 Test::Timestamp send_time)
 {
   //ACE_DEBUG ((LM_DEBUG, "Test_Double_Method called\n"));

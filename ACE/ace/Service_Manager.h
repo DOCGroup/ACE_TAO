@@ -83,7 +83,7 @@ protected:
   void dump () const;
 
 protected:
-  int open (const ACE_INET_Addr &sia);
+  int open (ACE_INET_Addr const &sia);
 
   // = Demultiplexing hooks.
   ACE_HANDLE get_handle () const override;

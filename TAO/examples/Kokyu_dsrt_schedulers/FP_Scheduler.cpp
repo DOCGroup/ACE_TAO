@@ -10,7 +10,7 @@ FP_Segment_Sched_Param_Policy::FP_Segment_Sched_Param_Policy ()
 }
 
 FP_Segment_Sched_Param_Policy::FP_Segment_Sched_Param_Policy (
-    const FP_Segment_Sched_Param_Policy &rhs)
+    FP_Segment_Sched_Param_Policy const &rhs)
   : CORBA::Object (),
   CORBA::Policy (),
   FP_Scheduling::SegmentSchedulingParameterPolicy (),
@@ -27,7 +27,7 @@ FP_Segment_Sched_Param_Policy::value ()
 
 void
 FP_Segment_Sched_Param_Policy::value (
-        const FP_Scheduling::SegmentSchedulingParameter & value)
+        FP_Scheduling::SegmentSchedulingParameter const & value)
 {
   this->value_ = value;
 }
@@ -116,7 +116,7 @@ Fixed_Priority_Scheduler::shutdown ()
 
 FP_Scheduling::SegmentSchedulingParameterPolicy_ptr
 Fixed_Priority_Scheduler::create_segment_scheduling_parameter (
-        const FP_Scheduling::SegmentSchedulingParameter & value
+        FP_Scheduling::SegmentSchedulingParameter const & value
       )
 {
   FP_Scheduling::SegmentSchedulingParameterPolicy_ptr
@@ -136,8 +136,8 @@ Fixed_Priority_Scheduler::create_segment_scheduling_parameter (
 
 
 void
-Fixed_Priority_Scheduler::begin_new_scheduling_segment (const RTScheduling::Current::IdType& guid,
-                                             const char *,
+Fixed_Priority_Scheduler::begin_new_scheduling_segment (RTScheduling::Current::IdType const& guid,
+                                             char const *,
                                              CORBA::Policy_ptr sched_policy,
                                              CORBA::Policy_ptr)
 {
@@ -170,8 +170,8 @@ Fixed_Priority_Scheduler::begin_new_scheduling_segment (const RTScheduling::Curr
 }
 
 void
-Fixed_Priority_Scheduler::begin_nested_scheduling_segment (const RTScheduling::Current::IdType &guid,
-                                                           const char *name,
+Fixed_Priority_Scheduler::begin_nested_scheduling_segment (RTScheduling::Current::IdType const &guid,
+                                                           char const *name,
                                                            CORBA::Policy_ptr sched_param,
                                                            CORBA::Policy_ptr implicit_sched_param)
 {
@@ -182,8 +182,8 @@ Fixed_Priority_Scheduler::begin_nested_scheduling_segment (const RTScheduling::C
 }
 
 void
-Fixed_Priority_Scheduler::update_scheduling_segment (const RTScheduling::Current::IdType &guid,
-                                          const char* name,
+Fixed_Priority_Scheduler::update_scheduling_segment (RTScheduling::Current::IdType const &guid,
+                                          char const* name,
                                           CORBA::Policy_ptr sched_policy,
                                           CORBA::Policy_ptr implicit_sched_param)
 {
@@ -213,8 +213,8 @@ Fixed_Priority_Scheduler::update_scheduling_segment (const RTScheduling::Current
 }
 
 void
-Fixed_Priority_Scheduler::end_scheduling_segment (const RTScheduling::Current::IdType &guid,
-                                       const char *)
+Fixed_Priority_Scheduler::end_scheduling_segment (RTScheduling::Current::IdType const &guid,
+                                       char const *)
 {
 #ifdef KOKYU_DSRT_LOGGING
   int int_guid;
@@ -228,8 +228,8 @@ Fixed_Priority_Scheduler::end_scheduling_segment (const RTScheduling::Current::I
 }
 
 void
-Fixed_Priority_Scheduler::end_nested_scheduling_segment (const RTScheduling::Current::IdType &,
-                                                         const char *,
+Fixed_Priority_Scheduler::end_nested_scheduling_segment (RTScheduling::Current::IdType const &,
+                                                         char const *,
                                                          CORBA::Policy_ptr)
 {
 }
@@ -328,7 +328,7 @@ Fixed_Priority_Scheduler::receive_request (PortableInterceptor::ServerRequestInf
                                 CORBA::Policy_out sched_param_out,
                                 CORBA::Policy_out /*implicit_sched_param_out*/)
 {
-  const Kokyu::Svc_Ctxt_DSRT_QoS* sc_qos_ptr = 0;
+  Kokyu::Svc_Ctxt_DSRT_QoS const* sc_qos_ptr = 0;
 
 #ifdef KOKYU_DSRT_LOGGING
   ACE_DEBUG ((LM_DEBUG, "(%t|%T):entered FP_Scheduler::receive_request\n"));
@@ -528,7 +528,7 @@ Fixed_Priority_Scheduler::receive_reply (PortableInterceptor::ClientRequestInfo_
 
       //Don't store in a _var, since >>= returns a pointer to an internal buffer
       //and we are not supposed to free it.
-      const Kokyu::Svc_Ctxt_DSRT_QoS* sc_qos_ptr = 0;
+      Kokyu::Svc_Ctxt_DSRT_QoS const* sc_qos_ptr = 0;
       CORBA::Any sc_qos_as_any;
       CORBA::Any_var scqostmp = codec_->decode (oc_seq);
       sc_qos_as_any = scqostmp.in ();
@@ -563,7 +563,7 @@ Fixed_Priority_Scheduler::receive_other (PortableInterceptor::ClientRequestInfo_
 }
 
 void
-Fixed_Priority_Scheduler::cancel (const RTScheduling::Current::IdType &)
+Fixed_Priority_Scheduler::cancel (RTScheduling::Current::IdType const &)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
@@ -575,7 +575,7 @@ Fixed_Priority_Scheduler::scheduling_policies ()
 }
 
 void
-Fixed_Priority_Scheduler::scheduling_policies (const CORBA::PolicyList &)
+Fixed_Priority_Scheduler::scheduling_policies (CORBA::PolicyList const &)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
@@ -593,7 +593,7 @@ Fixed_Priority_Scheduler::scheduling_discipline_name ()
 }
 
 RTScheduling::ResourceManager_ptr
-Fixed_Priority_Scheduler::create_resource_manager (const char *,
+Fixed_Priority_Scheduler::create_resource_manager (char const *,
                                         CORBA::Policy_ptr)
 {
   throw CORBA::NO_IMPLEMENT ();
@@ -601,7 +601,7 @@ Fixed_Priority_Scheduler::create_resource_manager (const char *,
 
 void
 Fixed_Priority_Scheduler::set_scheduling_parameter (PortableServer::Servant &,
-                                         const char *,
+                                         char const *,
                                          CORBA::Policy_ptr)
 {
   throw CORBA::NO_IMPLEMENT ();

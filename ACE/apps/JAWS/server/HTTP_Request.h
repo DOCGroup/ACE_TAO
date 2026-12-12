@@ -54,43 +54,43 @@ public:
   // = The Accessors.
 
   /// HTTP request method
-  const char *method () const;
+  char const *method () const;
 
   /// HTTP request uri
-  const char *uri () const;
+  char const *uri () const;
 
   /// HTTP request version
-  const char *version () const;
+  char const *version () const;
 
   /// The HTTP request uri translated into a server filename path
-  const char *path () const;
+  char const *path () const;
 
   /// TRUE of the request is a cgi request
   int cgi () const;
 
   /// The arguments to the cgi request
-  const char *cgi_args () const;
+  char const *cgi_args () const;
 
   /// The environment variables passed to the CGI request
-  const char **cgi_env () const;
+  char const **cgi_env () const;
 
   /// The cgi request query string
-  const char *query_string () const;
+  char const *query_string () const;
 
   /// The cgi request path information
-  const char *path_info () const;
+  char const *path_info () const;
 
   /// The type of the HTTP request
   int type () const;
 
   /// The headers that were parsed from the request
-  const Headers &headers () const;
+  Headers const &headers () const;
 
   /// Header strings stored
-  const char *header_strings (int index) const;
+  char const *header_strings (int index) const;
 
   /// Values associated with the header strings
-  const char *header_values (int index) const;
+  char const *header_values (int index) const;
 
   /// The buffer into which request data is read
   char *data ();
@@ -105,7 +105,7 @@ public:
   int status ();
 
   /// A string describing the state of the incoming request
-  const char *status_string ();
+  char const *status_string ();
 
   /// Dump the state of the request.
   void dump ();
@@ -142,10 +142,10 @@ public:
 
 private:
   // = Private Accessors which can set values
-  const char *method (const char *method_string);
-  const char *uri (char *uri_string);
-  const char *version (const char *version_string);
-  const char *path (const char *uri_string);
+  char const *method (char const *method_string);
+  char const *uri (char *uri_string);
+  char const *version (char const *version_string);
+  char const *path (char const *uri_string);
 
   /// determine if the given URI is a CGI program.
   int cgi (char *uri_string);
@@ -159,7 +159,7 @@ private:
   /// set the arguments and environment for the cgi program
   void cgi_args_and_env (char *&extra_path_info);
 
-  int type (const char *type_string);
+  int type (char const *type_string);
 
 private:
   int got_request_line () const;
@@ -180,11 +180,11 @@ private:
   char *query_string_;
   char *path_info_;
 
-  const char * const *const header_strings_;
-  static const char *const static_header_strings_[NUM_HEADER_STRINGS];
+  char const * const *const header_strings_;
+  static char const *const static_header_strings_[NUM_HEADER_STRINGS];
 
-  const char * const *const method_strings_;
-  static const char *const static_method_strings_[NUM_METHOD_STRINGS];
+  char const * const *const method_strings_;
+  static char const *const static_method_strings_[NUM_METHOD_STRINGS];
 
   char *data_;
   int datalen_;

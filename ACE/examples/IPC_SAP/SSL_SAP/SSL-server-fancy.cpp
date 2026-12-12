@@ -38,7 +38,7 @@ private:
 
   int create_handler (ACE_SSL_SOCK_Acceptor &acceptor,
                       Handler *(*handler_factory) (ACE_SSL_SOCK_Stream *),
-                      const char *handler_type);
+                      char const *handler_type);
   // Factory that creates the right kind of <Handler>.
 
   // = Factory functions.
@@ -484,7 +484,7 @@ int
 Handler_Factory::create_handler (
   ACE_SSL_SOCK_Acceptor &acceptor,
   Handler * (*handler_factory) (ACE_SSL_SOCK_Stream* ),
-  const char *handler_type)
+  char const *handler_type)
 {
   ACE_SSL_SOCK_Stream* new_stream;
 

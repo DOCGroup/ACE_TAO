@@ -102,19 +102,19 @@ class My_FTP_RequestHandler
     virtual ~My_FTP_RequestHandler () {}
 
   protected:
-    virtual void handle_request_error (const ACE::FTP::URL& url)
+    virtual void handle_request_error (ACE::FTP::URL const& url)
       {
         std::cout << "ERROR" << std::endl;
         std::cerr << "Failed to handle download for " << url.to_string ().c_str () << std::endl;
       }
 
-    virtual void handle_connection_error (const ACE::FTP::URL& url)
+    virtual void handle_connection_error (ACE::FTP::URL const& url)
       {
         std::cout << "ERROR" << std::endl;
         std::cerr << "Failed to set up connection for " << url.to_string ().c_str () << std::endl;
       }
 
-    virtual void after_read (const char_type* /*buffer*/, int length_read)
+    virtual void after_read (char_type const* /*buffer*/, int length_read)
       {
         this->read_length_ += length_read;
         std::cout << "\r [" << this->read_length_ << "/???]";

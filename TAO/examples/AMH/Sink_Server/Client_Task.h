@@ -43,7 +43,7 @@ protected:
 private:
   /// Print Statistics
   void accumulate_and_dump (ACE_Basic_Stats &totals,
-                            const ACE_TCHAR *msg,
+                            ACE_TCHAR const *msg,
                             ACE_High_Res_Timer::global_scale_factor_type gsf);
 
 private:

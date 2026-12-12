@@ -140,7 +140,7 @@ RTCORBA::ProtocolProperties::_tao_release (ProtocolProperties_ptr obj)
 }
 
 ::CORBA::Boolean
-RTCORBA::ProtocolProperties::_is_a (const char *value)
+RTCORBA::ProtocolProperties::_is_a (char const *value)
 {
   if (
       !ACE_OS::strcmp (

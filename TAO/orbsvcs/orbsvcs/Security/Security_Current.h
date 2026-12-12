@@ -48,7 +48,7 @@ class TAO_Security_Export TAO_Security_Current
 {
 public:
   /// Constructor.
-  TAO_Security_Current (size_t tss_slot, const char *orb_id);
+  TAO_Security_Current (size_t tss_slot, char const *orb_id);
 
   /**
    * @name SecurityLevel1::Current Methods

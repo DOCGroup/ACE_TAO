@@ -36,7 +36,7 @@ public:
   /// Destructor.
   ~TAO_CosEC_ConsumerAdmin_i () = default;
 
-  int init (const RtecEventChannelAdmin::ConsumerQOS &consumerqos,
+  int init (RtecEventChannelAdmin::ConsumerQOS const &consumerqos,
             RtecEventChannelAdmin::ConsumerAdmin_ptr rtec_consumeradmin);
 
   /// Returns a new ProxyPushSupplier_ptr.

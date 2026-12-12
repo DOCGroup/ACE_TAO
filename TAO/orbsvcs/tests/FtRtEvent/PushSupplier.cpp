@@ -91,8 +91,8 @@ void  PushSupplier_impl::disconnect_push_supplier (
   poa->deactivate_object (oid.in ());
 }
 
-int PushSupplier_impl::handle_timeout (const ACE_Time_Value &current_time,
-                     const void *act)
+int PushSupplier_impl::handle_timeout (ACE_Time_Value const &current_time,
+                     void const *act)
 {
   ACE_UNUSED_ARG(act);
   ACE_UNUSED_ARG(current_time);
@@ -113,7 +113,7 @@ int PushSupplier_impl::handle_timeout (const ACE_Time_Value &current_time,
     ACE_DEBUG((LM_DEBUG, "sending data %d\n", seq_no_));
     ++seq_no_;
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("A CORBA Exception occurred.");
   }

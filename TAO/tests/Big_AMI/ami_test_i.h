@@ -29,8 +29,8 @@ public:
   // The AMI_Test methods.
   CORBA::Long foo (CORBA::Long_out out_l,
                    CORBA::Long in_l,
-                   const char* in_str,
-                   const A::Payload &the_payload);
+                   char const* in_str,
+                   A::Payload const &the_payload);
 
   void shutdown ();
 

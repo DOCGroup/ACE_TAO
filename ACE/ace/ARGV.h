@@ -45,7 +45,7 @@ public:
    * @param quote_arg The argument @a arg need to be quoted
    *              while adding to the vector.
    */
-  ACE_ARGV_Queue_Entry_T (const CHAR_TYPE *arg,
+  ACE_ARGV_Queue_Entry_T (CHAR_TYPE const *arg,
                           bool quote_arg);
 
   /**
@@ -53,10 +53,10 @@ public:
    *
    * @param entry Pointer to a queue entry
    */
-  ACE_ARGV_Queue_Entry_T (const ACE_ARGV_Queue_Entry_T<CHAR_TYPE> &entry);
+  ACE_ARGV_Queue_Entry_T (ACE_ARGV_Queue_Entry_T<CHAR_TYPE> const &entry);
 
   ACE_ARGV_Queue_Entry_T (ACE_ARGV_Queue_Entry_T&&) = default;
-  ACE_ARGV_Queue_Entry_T &operator = (const ACE_ARGV_Queue_Entry_T &) = default;
+  ACE_ARGV_Queue_Entry_T &operator = (ACE_ARGV_Queue_Entry_T const &) = default;
   ACE_ARGV_Queue_Entry_T &operator = (ACE_ARGV_Queue_Entry_T &&)  = default;
 
   /// We need this destructor to keep some compilers from complaining.
@@ -70,7 +70,7 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
   /// Pointer to the argument.
-  const CHAR_TYPE * arg_;
+  CHAR_TYPE const * arg_;
 
   /// The argument need to be quoted while adding to the vector.
   bool quote_arg_;
@@ -110,7 +110,7 @@ public:
    *              its environment variable value in the resultant vector
    *              in place of the environment variable name.
    */
-  explicit ACE_ARGV_T (const CHAR_TYPE buf[],
+  explicit ACE_ARGV_T (CHAR_TYPE const buf[],
                        bool substitute_env_args = true);
 
   /**
@@ -209,7 +209,7 @@ public:
    * @retval Pointer to the indexed string.
    * @retval 0 if @a index is out of bounds.
    */
-  const CHAR_TYPE *operator[] (size_t index);
+  CHAR_TYPE const *operator[] (size_t index);
 
   /**
    * Returns the current argument vector. The returned pointers are to data
@@ -226,7 +226,7 @@ public:
    * pointer refers to memory maintained internally to this class. Do not
    * change or delete it.
    */
-  const CHAR_TYPE *buf ();
+  CHAR_TYPE const *buf ();
 
   //@}
 
@@ -253,7 +253,7 @@ public:
    *       - EINVAL: This object is not in iterative mode.
    *       - ENOMEM: Not enough memory available to save @a next_arg.
    */
-  int add (const CHAR_TYPE *next_arg, bool quote_arg = false);
+  int add (CHAR_TYPE const *next_arg, bool quote_arg = false);
 
   /**
    * Add an array of arguments. This only works in the iterative mode.

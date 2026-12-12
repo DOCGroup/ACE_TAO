@@ -19,7 +19,7 @@ class Coffee_i : public POA_Coffee
 {
 public:
   /// constructor
-  Coffee_i (const char *name);
+  Coffee_i (char const *name);
 
   /// destructor
   ~Coffee_i ();
@@ -30,7 +30,7 @@ public:
   virtual Coffee::Desc * description ();
 
   /// set attribute
-  virtual void description (const Coffee::Desc &description);
+  virtual void description (Coffee::Desc const &description);
 
 private:
   /// my description
@@ -49,7 +49,7 @@ class Param_Test_i : public POA_Param_Test
 {
 public:
   /// Constructor
-  Param_Test_i (const char *coffee_name,
+  Param_Test_i (char const *coffee_name,
                 CORBA::ORB_ptr orb);
 
   /// Destructor
@@ -66,22 +66,22 @@ public:
                                            CORBA::ULongLong_out s3);
 
   /// test for unbounded strings
-  virtual char *test_unbounded_string (const char *s1,
+  virtual char *test_unbounded_string (char const *s1,
                                        char *&s2,
                                        CORBA::String_out s3);
 
   /// test for bounded strings
-  virtual char *test_bounded_string (const char *s1,
+  virtual char *test_bounded_string (char const *s1,
                                      char *&s2,
                                      CORBA::String_out s3);
 
   /// test for unbounded wstrings
-  virtual CORBA::WChar *test_unbounded_wstring (const CORBA::WChar *ws1,
+  virtual CORBA::WChar *test_unbounded_wstring (CORBA::WChar const *ws1,
                                                 CORBA::WChar *&ws2,
                                                 CORBA::WString_out ws3);
 
   /// test for bounded wstrings
-  virtual CORBA::WChar *test_bounded_wstring (const CORBA::WChar *ws1,
+  virtual CORBA::WChar *test_bounded_wstring (CORBA::WChar const *ws1,
                                               CORBA::WChar *&ws2,
                                               CORBA::WString_out ws3);
 
@@ -94,7 +94,7 @@ public:
   // = Start of sequences tests...
   /// = End of sequences tests....
   virtual CORBA::LongSeq * test_long_sequence (
-      const CORBA::LongSeq & s1,
+      CORBA::LongSeq const & s1,
       CORBA::LongSeq & s2,
       CORBA::LongSeq_out s3);
   virtual Param_Test::Bounded_Long_Seq * test_bounded_long_sequence (
@@ -102,7 +102,7 @@ public:
       Param_Test::Bounded_Long_Seq & s2,
       Param_Test::Bounded_Long_Seq_out s3);
   virtual CORBA::ShortSeq * test_short_sequence (
-      const CORBA::ShortSeq & s1,
+      CORBA::ShortSeq const & s1,
       CORBA::ShortSeq & s2,
       CORBA::ShortSeq_out s3);
   virtual Param_Test::Bounded_Short_Seq * test_bounded_short_sequence (
@@ -110,7 +110,7 @@ public:
       Param_Test::Bounded_Short_Seq & s2,
       Param_Test::Bounded_Short_Seq_out s3);
   virtual CORBA::StringSeq * test_strseq (
-      const CORBA::StringSeq & s1,
+      CORBA::StringSeq const & s1,
       CORBA::StringSeq & s2,
       CORBA::StringSeq_out s3);
   virtual Param_Test::Bounded_StrSeq * test_bounded_strseq (
@@ -118,7 +118,7 @@ public:
       Param_Test::Bounded_StrSeq & s2,
       Param_Test::Bounded_StrSeq_out s3);
   virtual CORBA::WStringSeq * test_wstrseq (
-      const CORBA::WStringSeq & ws1,
+      CORBA::WStringSeq const & ws1,
       CORBA::WStringSeq & ws2,
       CORBA::WStringSeq_out ws3);
   virtual Param_Test::Bounded_WStrSeq * test_bounded_wstrseq (
@@ -154,7 +154,7 @@ public:
       Param_Test::Bounded_Coffee_Mix & s2,
       Param_Test::Bounded_Coffee_Mix_out s3);
   virtual CORBA::AnySeq * test_anyseq (
-          const CORBA::AnySeq & s1,
+          CORBA::AnySeq const & s1,
           CORBA::AnySeq & s2,
           CORBA::AnySeq_out s3);
 
@@ -199,7 +199,7 @@ public:
 
   /// test for Anys
   virtual CORBA::Any *
-  test_any (const CORBA::Any &a1,
+  test_any (CORBA::Any const &a1,
             CORBA::Any &a2,
             CORBA::Any_out a3);
 
@@ -235,7 +235,7 @@ public:
                           Param_Test::Recursive_Union_out ru3);
 
   virtual CORBA::Any*
-    test_complex_any (const CORBA::Any &a1,
+    test_complex_any (CORBA::Any const &a1,
                       CORBA::Any &a2,
                       CORBA::Any_out a3);
 

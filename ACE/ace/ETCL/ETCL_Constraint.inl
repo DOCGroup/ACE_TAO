@@ -10,12 +10,12 @@ ETCL_Literal_Constraint::ETCL_Literal_Constraint ()
 // ****************************************************************
 
 ACE_INLINE
-ETCL_Identifier::ETCL_Identifier (const char *value)
+ETCL_Identifier::ETCL_Identifier (char const *value)
   : string_ (value)
 {
 }
 
-ACE_INLINE const char *
+ACE_INLINE char const *
 ETCL_Identifier::value () const
 {
   return this->string_.c_str ();
@@ -320,19 +320,19 @@ ETCL_Preference::subexpr () const
 }
 
 ACE_INLINE bool
-ETCL_Literal_Constraint::operator!= (const ETCL_Literal_Constraint & rhs)
+ETCL_Literal_Constraint::operator!= (ETCL_Literal_Constraint const & rhs)
 {
   return !(*this == rhs);
 }
 
 ACE_INLINE bool
-ETCL_Literal_Constraint::operator<= (const ETCL_Literal_Constraint & rhs)
+ETCL_Literal_Constraint::operator<= (ETCL_Literal_Constraint const & rhs)
 {
   return !(*this > rhs);
 }
 
 ACE_INLINE bool
-ETCL_Literal_Constraint::operator>= (const ETCL_Literal_Constraint & rhs)
+ETCL_Literal_Constraint::operator>= (ETCL_Literal_Constraint const & rhs)
 {
   return !(*this < rhs);
 }

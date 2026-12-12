@@ -54,7 +54,7 @@ public:
   /**
    * Return a string to identify this object for logging/console message purposes.
    */
-  const char * identity () const;
+  char const * identity () const;
 
   /**
    * idle time activity.
@@ -75,19 +75,19 @@ public:
     ////////////////
     // CORBA methods
     virtual void push_structured_event(
-      const CosNotification::StructuredEvent &notification);
+      CosNotification::StructuredEvent const &notification);
 
    virtual void offer_change (
-        const CosNotification::EventTypeSeq & added,
-        const CosNotification::EventTypeSeq & removed);
+        CosNotification::EventTypeSeq const & added,
+        CosNotification::EventTypeSeq const & removed);
 
    virtual void disconnect_structured_push_consumer();
 
   ////////////////////
   // Forbidden methods
 private:
-  StubFaultConsumer (const StubFaultConsumer & rhs);
-  StubFaultConsumer & operator = (const StubFaultConsumer & rhs);
+  StubFaultConsumer (StubFaultConsumer const & rhs);
+  StubFaultConsumer & operator = (StubFaultConsumer const & rhs);
 
   /////////////////////////
   // Implementation methods

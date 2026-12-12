@@ -56,7 +56,7 @@ class Distributer_Receiver_StreamEndPoint : public TAO_Server_StreamEndPoint
 {
 public:
   // Create a receiver application callback.
-  int get_callback (const char *flowname,
+  int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
 private:
@@ -74,12 +74,12 @@ class Distributer_Sender_StreamEndPoint : public TAO_Client_StreamEndPoint
 public:
   /// Create the application callback and return its handle to
   /// AVStreams for further application callbacks.
-  int get_callback (const char *flowname,
+  int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
   /// Set protocol object corresponding to the transport protocol
   /// chosen.
-  int set_protocol_object (const char *flowname,
+  int set_protocol_object (char const *flowname,
                            TAO_AV_Protocol_Object *object) override;
 
 protected:
@@ -124,7 +124,7 @@ public:
 
   /// Resolve the reference of the mmdevice from the naming service.
   void bind_to_mmdevice (AVStreams::MMDevice_ptr &mmdevice,
-                         const ACE_CString &mmdevice_name);
+                         ACE_CString const &mmdevice_name);
 
   /// Get the stream control of the receiver
   TAO_StreamCtrl *receiver_streamctrl ();

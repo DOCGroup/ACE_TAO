@@ -2,13 +2,13 @@
 #include "tao/SystemException.h"
 
 
-AddrServer::AddrServer (const ACE_INET_Addr& addr)
+AddrServer::AddrServer (ACE_INET_Addr const& addr)
 {
   this->addr_ = addr;
 }
 
 void
-AddrServer::get_addr (const RtecEventComm::EventHeader&,
+AddrServer::get_addr (RtecEventComm::EventHeader const&,
                       RtecUDPAdmin::UDP_Addr_out addr)
 {
 #if defined (ACE_HAS_IPV6)
@@ -21,7 +21,7 @@ AddrServer::get_addr (const RtecEventComm::EventHeader&,
 
 
 void
-AddrServer::get_address (const RtecEventComm::EventHeader& ,
+AddrServer::get_address (RtecEventComm::EventHeader const& ,
                          RtecUDPAdmin::UDP_Address_out addr)
 {
 #if defined (ACE_HAS_IPV6)

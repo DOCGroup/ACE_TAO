@@ -21,7 +21,7 @@ ACE_INLINE ssize_t
 ACE_SOCK_IO::recv (void *buf,
                    size_t len,
                    int flags,
-                   const ACE_Time_Value *timeout) const
+                   ACE_Time_Value const *timeout) const
 {
   ACE_TRACE ("ACE_SOCK_IO::recv");
   return ACE::recv (this->get_handle (),
@@ -34,7 +34,7 @@ ACE_SOCK_IO::recv (void *buf,
 ACE_INLINE ssize_t
 ACE_SOCK_IO::recv (void *buf,
                    size_t len,
-                   const ACE_Time_Value *timeout) const
+                   ACE_Time_Value const *timeout) const
 {
   ACE_TRACE ("ACE_SOCK_IO::recv");
   return ACE::recv (this->get_handle (),
@@ -46,7 +46,7 @@ ACE_SOCK_IO::recv (void *buf,
 ACE_INLINE ssize_t
 ACE_SOCK_IO::recvv (iovec iov[],
                     int n,
-                    const ACE_Time_Value *timeout) const
+                    ACE_Time_Value const *timeout) const
 {
   ACE_TRACE ("ACE_SOCK_IO::recvv");
   return ACE::recvv (this->get_handle (),
@@ -68,10 +68,10 @@ ACE_SOCK_IO::recv (void *buf,
 }
 
 ACE_INLINE ssize_t
-ACE_SOCK_IO::send (const void *buf,
+ACE_SOCK_IO::send (void const *buf,
                    size_t len,
                    int flags,
-                   const ACE_Time_Value *timeout) const
+                   ACE_Time_Value const *timeout) const
 {
   ACE_TRACE ("ACE_SOCK_IO::send");
   return ACE::send (this->get_handle (),
@@ -82,9 +82,9 @@ ACE_SOCK_IO::send (const void *buf,
 }
 
 ACE_INLINE ssize_t
-ACE_SOCK_IO::send (const void *buf,
+ACE_SOCK_IO::send (void const *buf,
                    size_t len,
-                   const ACE_Time_Value *timeout) const
+                   ACE_Time_Value const *timeout) const
 {
   ACE_TRACE ("ACE_SOCK_IO::send");
   return ACE::send (this->get_handle (),
@@ -96,7 +96,7 @@ ACE_SOCK_IO::send (const void *buf,
 ACE_INLINE ssize_t
 ACE_SOCK_IO::sendv (const iovec iov[],
                     int n,
-                    const ACE_Time_Value *timeout) const
+                    ACE_Time_Value const *timeout) const
 {
   ACE_TRACE ("ACE_SOCK_IO::sendv");
   return ACE::sendv (this->get_handle (),
@@ -106,7 +106,7 @@ ACE_SOCK_IO::sendv (const iovec iov[],
 }
 
 ACE_INLINE ssize_t
-ACE_SOCK_IO::send (const void *buf,
+ACE_SOCK_IO::send (void const *buf,
                    size_t n,
                    ACE_OVERLAPPED *overlapped) const
 {

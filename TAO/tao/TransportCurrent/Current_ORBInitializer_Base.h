@@ -37,7 +37,7 @@ namespace TAO
       , public virtual ::CORBA::LocalObject
     {
     public:
-      Current_ORBInitializer_Base (const ACE_TCHAR* id);
+      Current_ORBInitializer_Base (ACE_TCHAR const* id);
       ~Current_ORBInitializer_Base () override;
 
       void pre_init (PortableInterceptor::ORBInitInfo_ptr) override;

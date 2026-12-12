@@ -92,7 +92,7 @@ ACE_Token_Request::options () const
 }
 
 ACE_INLINE void
-ACE_Token_Request::options (const ACE_Synch_Options &opt)
+ACE_Token_Request::options (ACE_Synch_Options const &opt)
 {
   // fight the friggin const from hell
   ACE_Synch_Options *options = (ACE_Synch_Options *) &opt;
@@ -121,8 +121,8 @@ ACE_Token_Request::token_name () const
 }
 
 ACE_INLINE void
-ACE_Token_Request::token_name (const ACE_TCHAR *token_name,
-                               const ACE_TCHAR *client_id)
+ACE_Token_Request::token_name (ACE_TCHAR const *token_name,
+                               ACE_TCHAR const *client_id)
 {
   size_t token_name_length = ACE_OS::strlen (token_name) + 1; // Add 1 for '\0'.
   size_t client_id_length = ACE_OS::strlen (client_id) + 1; // Add 1 for '\0'.

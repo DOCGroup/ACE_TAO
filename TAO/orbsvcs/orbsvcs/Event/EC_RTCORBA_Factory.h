@@ -38,7 +38,7 @@ public:
    * @param body The decorated factory.
    */
   TAO_EC_RTCORBA_Factory (TAO_EC_Factory *body,
-                          const RTCORBA::ThreadpoolLanes &lanes);
+                          RTCORBA::ThreadpoolLanes const &lanes);
 
   /// destructor...
   virtual ~TAO_EC_RTCORBA_Factory ();

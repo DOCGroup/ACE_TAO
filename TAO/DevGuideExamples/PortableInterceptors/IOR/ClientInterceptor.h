@@ -30,7 +30,7 @@ class ClientInterceptor:
   virtual void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri);
 
  private:
-  const char *myname_;
+  char const *myname_;
   IOP::Codec_var codec;
 };
 

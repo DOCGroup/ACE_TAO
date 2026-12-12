@@ -23,8 +23,8 @@ class Supplier_Main;
 class StructuredPushSupplier_i : public virtual POA_CosNotifyComm::StructuredPushSupplier
 {
   virtual void subscription_change (
-      const CosNotification::EventTypeSeq & added,
-      const CosNotification::EventTypeSeq & removed);
+      CosNotification::EventTypeSeq const & added,
+      CosNotification::EventTypeSeq const & removed);
 
   virtual void disconnect_structured_push_supplier ();
 };
@@ -32,8 +32,8 @@ class StructuredPushSupplier_i : public virtual POA_CosNotifyComm::StructuredPus
 class SequencePushSupplier_i : public virtual POA_CosNotifyComm::SequencePushSupplier
 {
   virtual void subscription_change (
-      const CosNotification::EventTypeSeq & added,
-      const CosNotification::EventTypeSeq & removed);
+      CosNotification::EventTypeSeq const & added,
+      CosNotification::EventTypeSeq const & removed);
 
   virtual void disconnect_sequence_push_supplier ();
 };

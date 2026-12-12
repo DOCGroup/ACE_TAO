@@ -148,7 +148,7 @@ handle_connections (ACE_SOCK_Acceptor &peer_acceptor,
           ACE_OS::perror ("accept");
         else
           {
-            const char *s = client.get_host_name ();
+            char const *s = client.get_host_name ();
 
             ACE_ASSERT (s != 0);
             ACE_DEBUG ((LM_DEBUG,

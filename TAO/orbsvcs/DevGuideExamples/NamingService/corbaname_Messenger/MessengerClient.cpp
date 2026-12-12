@@ -8,7 +8,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Initialize orb
     CORBA::ORB_var orb = CORBA::ORB_init( argc, argv );
 
-    const ACE_TCHAR *url = ACE_TEXT("corbaname:rir:#example/Messenger"); // default URL to InitRef
+    ACE_TCHAR const *url = ACE_TEXT("corbaname:rir:#example/Messenger"); // default URL to InitRef
     if ( argc < 2 ) {
       std::cout << "Defaulting URL to " << url << std::endl;
       std::cout << "Usage: " << argv[0]

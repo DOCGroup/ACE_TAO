@@ -4,7 +4,7 @@
 #include "ace/Dynamic_Service.h"
 
 void
-show_tp_config (const ACE_CString &name, const TAO_DTP_Definition &entry)
+show_tp_config (const ACE_CString &name, TAO_DTP_Definition const &entry)
 {
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Config set for %C:\n"), name.c_str()));
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("  Initial threads: %d:\n"), entry.init_threads_));

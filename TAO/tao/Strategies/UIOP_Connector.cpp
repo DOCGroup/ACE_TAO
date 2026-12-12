@@ -70,12 +70,12 @@ TAO_UIOP_Connector::close ()
 }
 
 TAO_Profile *
-TAO_UIOP_Connector::corbaloc_scan (const char *str, size_t &len)
+TAO_UIOP_Connector::corbaloc_scan (char const *str, size_t &len)
 {
   if (this->check_prefix (str) != 0)
     return 0;
 
-  const char *separator = std::strchr (str,'|');
+  char const *separator = std::strchr (str,'|');
   if (separator == nullptr)
     {
       if (TAO_debug_level)
@@ -98,7 +98,7 @@ TAO_UIOP_Connector::set_validate_endpoint (TAO_Endpoint *endpoint)
   if (uiop_endpoint == nullptr)
     return -1;
 
-   const ACE_UNIX_Addr &remote_address = uiop_endpoint->object_addr ();
+   ACE_UNIX_Addr const &remote_address = uiop_endpoint->object_addr ();
 
    // @@ Note, POSIX.1g renames AF_UNIX to AF_LOCAL.
    // Verify that the remote ACE_UNIX_Addr was initialized properly.
@@ -137,7 +137,7 @@ TAO_UIOP_Connector::make_connection (TAO::Profile_Transport_Resolver *r,
   if (uiop_endpoint == nullptr)
     return 0;
 
-  const ACE_UNIX_Addr &remote_address =
+  ACE_UNIX_Addr const &remote_address =
     uiop_endpoint->object_addr ();
 
   if (TAO_debug_level > 2)
@@ -293,7 +293,7 @@ TAO_UIOP_Connector::create_profile (TAO_InputCDR& cdr)
                   TAO_UIOP_Profile (this->orb_core ()),
                   0);
 
-  const int r = pfile->decode (cdr);
+  int const r = pfile->decode (cdr);
   if (r == -1)
     {
       pfile->_decr_refcnt ();
@@ -320,13 +320,13 @@ TAO_UIOP_Connector::make_profile ()
 }
 
 int
-TAO_UIOP_Connector::check_prefix (const char *endpoint)
+TAO_UIOP_Connector::check_prefix (char const *endpoint)
 {
   // Check for a valid string
   if (!endpoint || !*endpoint)
     return -1;  // Failure
 
-  static const char *protocol[] = { "uiop", "uioploc" };
+  static char const *protocol[] = { "uiop", "uioploc" };
 
   size_t const slot = std::strchr (endpoint, ':') - endpoint;
 

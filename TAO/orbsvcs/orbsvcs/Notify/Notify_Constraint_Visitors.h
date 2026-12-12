@@ -42,7 +42,7 @@ public:
   TAO_Notify_Constraint_Visitor ();
 
   /// Put the event data into our hash map.
-  int bind_structured_event (const CosNotification::StructuredEvent &s_event);
+  int bind_structured_event (CosNotification::StructuredEvent const &s_event);
 
   /**
    * Returns true if the event satisfies the constraint
@@ -80,15 +80,15 @@ protected:
                        int op_type);
 
   // These use dynamic anys to look inside the ETCL component.
-  CORBA::Boolean sequence_does_contain (const CORBA::Any *any,
+  CORBA::Boolean sequence_does_contain (CORBA::Any const *any,
                                         TAO_ETCL_Literal_Constraint &item);
-  CORBA::Boolean array_does_contain (const CORBA::Any *any,
+  CORBA::Boolean array_does_contain (CORBA::Any const *any,
                                      TAO_ETCL_Literal_Constraint &item);
-  CORBA::Boolean struct_does_contain (const CORBA::Any *any,
+  CORBA::Boolean struct_does_contain (CORBA::Any const *any,
                                       TAO_ETCL_Literal_Constraint &item);
-  CORBA::Boolean union_does_contain (const CORBA::Any *any,
+  CORBA::Boolean union_does_contain (CORBA::Any const *any,
                                      TAO_ETCL_Literal_Constraint &item);
-  CORBA::Boolean any_does_contain (const CORBA::Any *any,
+  CORBA::Boolean any_does_contain (CORBA::Any const *any,
                                    TAO_ETCL_Literal_Constraint &item);
 
   /// Utility function to compare a TAO_ETCL_Literal_Constraint type

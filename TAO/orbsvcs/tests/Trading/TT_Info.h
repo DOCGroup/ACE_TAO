@@ -12,7 +12,7 @@
 class TAO_TTest_Export TT_Info
 {
 public:
-  static void dump_properties (const CosTrading::PropertySeq& prop_seq,
+  static void dump_properties (CosTrading::PropertySeq const& prop_seq,
                                CORBA::Boolean print_dynamic = 1);
   // Dump the contents of this property sequence.
 
@@ -88,7 +88,7 @@ public:
   };
 
 #define NUM_TYPES 5
-  static const char* INTERFACE_NAMES[];
+  static char const* INTERFACE_NAMES[];
 
   // = Remote IO property descriptions
 
@@ -102,8 +102,8 @@ public:
     MISCELLANEOUS
   };
 
-  static const char* REMOTE_IO_NAME;
-  static const char* REMOTE_IO_PROPERTY_NAMES[];
+  static char const* REMOTE_IO_NAME;
+  static char const* REMOTE_IO_PROPERTY_NAMES[];
 
   // = Plotter property descriptions
 
@@ -117,8 +117,8 @@ public:
     PLOTTER_FILE_SIZES_PENDING
   };
 
-  static const char* PLOTTER_NAME;
-  static const char* PLOTTER_PROPERTY_NAMES[];
+  static char const* PLOTTER_NAME;
+  static char const* PLOTTER_PROPERTY_NAMES[];
 
   // = Printer property descriptions
 
@@ -133,8 +133,8 @@ public:
     PRINTER_FILE_SIZES_PENDING
   };
 
-  static const char* PRINTER_NAME;
-  static const char* PRINTER_PROPERTY_NAMES[];
+  static char const* PRINTER_NAME;
+  static char const* PRINTER_PROPERTY_NAMES[];
 
   // = File System Property Descriptions
 
@@ -145,8 +145,8 @@ public:
     PERMISSION_LEVEL
   };
 
-  static const char* FILESYSTEM_NAME;
-  static const char* FILESYSTEM_PROPERTY_NAMES[];
+  static char const* FILESYSTEM_NAME;
+  static char const* FILESYSTEM_PROPERTY_NAMES[];
 
   // = PostScript Printer property descriptions.
 
@@ -155,20 +155,20 @@ public:
     VERSION
   };
 
-  static const char* PS_PRINTER_NAME;
-  static const char* PS_PRINTER_PROPERTY_NAMES[];
+  static char const* PS_PRINTER_NAME;
+  static char const* PS_PRINTER_PROPERTY_NAMES[];
 
   // = Offer Info
 
 #define NUM_OFFERS 15
-  static const char* LOCATIONS[];
-  static const char* USERS[];
-  static const char* MODEL_NUMBERS[];
+  static char const* LOCATIONS[];
+  static char const* USERS[];
+  static char const* MODEL_NUMBERS[];
 
   // = Query info
 
   static const int NUM_QUERIES;
-  static const char* QUERIES[][4];
+  static char const* QUERIES[][4];
 };
 
 class TAO_TTest_Export TT_Parse_Args

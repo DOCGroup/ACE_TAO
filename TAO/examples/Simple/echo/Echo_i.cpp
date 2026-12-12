@@ -9,7 +9,7 @@ Echo_i::orb (CORBA::ORB_ptr o)
 
 // Return a list of object references.
 Echo::List *
-Echo_i::echo_list (const char *)
+Echo_i::echo_list (char const *)
 {
   Echo::List_var list;
 
@@ -41,7 +41,7 @@ Echo_i::echo_list (const char *)
 // Return the mesg string from the server
 
 char *
-Echo_i::echo_string (const char *mesg)
+Echo_i::echo_string (char const *mesg)
 {
   // The pointer mesg was NULL, return.
   if (mesg == 0)

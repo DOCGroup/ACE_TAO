@@ -41,18 +41,18 @@ public:
   /// To be used by receivers. Fills the receiver qos and sets the
   /// sender qos to NO_TRAFFIC.
   int fill_simplex_receiver_qos (ACE_QoS &ace_qos,
-                                 const ACE_CString &recv_flow_name);
+                                 ACE_CString const &recv_flow_name);
 
   /// To be used by senders. Fills the sender qos and sets the receiver
   /// qos to NO_TRAFFIC.
   int fill_simplex_sender_qos (ACE_QoS &ace_qos,
-                               const ACE_CString &send_flow_name);
+                               ACE_CString const &send_flow_name);
 
   /// To be used by applications that wish to be both receivers and
   /// senders.
   int fill_duplex_qos (ACE_QoS &ace_qos,
-                       const ACE_CString &recv_flow_name,
-                       const ACE_CString &send_flow_name);
+                       ACE_CString const &recv_flow_name,
+                       ACE_CString const &send_flow_name);
 
   /// Returns the hash map of flowspecs indexed by flowspec name.
   FLOW_SPEC_HASH_MAP& map ();

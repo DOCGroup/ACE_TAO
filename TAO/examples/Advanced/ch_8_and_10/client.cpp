@@ -53,7 +53,7 @@ operator<<(std::ostream & os, CCS::Thermometer_ptr t)
 // Show the information in a BtData struct.
 
 static std::ostream &
-operator<<(std::ostream & os, const CCS::Thermostat::BtData & btd)
+operator<<(std::ostream & os, CCS::Thermostat::BtData const & btd)
 {
     os << "CCS::Thermostat::BtData details:" << endl;
     os << "\trequested    : " << btd.requested << endl;
@@ -69,7 +69,7 @@ operator<<(std::ostream & os, const CCS::Thermostat::BtData & btd)
 // show the details of each record.
 
 static std::ostream &
-operator<<(std::ostream & os, const CCS::Controller::EChange & ec)
+operator<<(std::ostream & os, CCS::Controller::EChange const & ec)
 {
     for (CORBA::ULong i = 0; i < ec.errors.length(); i++) {
         os << "Change failed:" << endl;
@@ -86,13 +86,13 @@ operator<<(std::ostream & os, const CCS::Controller::EChange & ec)
 #if 0
 
 static std::ostream &
-operator<<(std::ostream & os, const CORBA::Exception & e)
+operator<<(std::ostream & os, CORBA::Exception const & e)
 {
     CORBA::Any tmp;
     tmp <<= e;
 
     CORBA::TypeCode_var tc = tmp.type();
-    const char * p = tc->name();
+    char const * p = tc->name();
     if (*p != '\0')
         os << p;
     else
@@ -124,7 +124,7 @@ set_temp(CCS::Thermostat_ptr tmstat, CCS::TempType new_temp)
       std::cout << "New nominal temperature is: "
                 << tmstat->get_nominal() << std::endl;
     }
-    catch (const CCS::Thermostat::BadTemp & bt)
+    catch (CCS::Thermostat::BadTemp const & bt)
     {
       std::cerr << "Setting of nominal temperature failed." << std::endl;
       std::cerr << bt.details << std::endl;             // Overloaded <<
@@ -163,7 +163,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
             ctrl = CCS::Controller::_narrow(obj.in());
         }
-        catch (const CORBA::SystemException & se)
+        catch (CORBA::SystemException const & se)
         {
             std::cerr << "Cannot narrow controller reference: "
                       << se
@@ -267,12 +267,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
             ctrl->change(tss, 40);
         }
-        catch (const CCS::Controller::EChange & ec)
+        catch (CCS::Controller::EChange const & ec)
         {
           std::cerr << ec;                     // Overloaded <<
         }
     }
-    catch (const CORBA::Exception & e)
+    catch (CORBA::Exception const & e)
     {
         std::cerr << "Uncaught CORBA exception: "
                   << e

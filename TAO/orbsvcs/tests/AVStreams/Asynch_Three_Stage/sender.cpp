@@ -11,7 +11,7 @@
 typedef ACE_Unmanaged_Singleton<Sender, ACE_Null_Mutex> SENDER;
 
 int
-Sender_StreamEndPoint::get_callback (const char *,
+Sender_StreamEndPoint::get_callback (char const *,
                                      TAO_AV_Callback *&callback)
 {
   // Create and return the client application callback and return to the AVStreams
@@ -21,7 +21,7 @@ Sender_StreamEndPoint::get_callback (const char *,
 }
 
 int
-Sender_StreamEndPoint::set_protocol_object (const char *flowname,
+Sender_StreamEndPoint::set_protocol_object (char const *flowname,
                                             TAO_AV_Protocol_Object *object)
 {
   Connection_Manager &connection_manager =
@@ -258,7 +258,7 @@ Sender::pace_data ()
           this->mb_.reset ();
         } // end while
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Sender::pace_data Failed\n");
       return -1;
@@ -305,7 +305,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       SENDER::instance ()->pace_data ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Sender Failed\n");
       return -1;

@@ -62,7 +62,7 @@ TimeoutClient::svc ()
       // shut down local ORB
       orb_->shutdown (false);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;
@@ -85,7 +85,7 @@ TimeoutClient::initialize ()
       policy_manager_ =
         CORBA::PolicyManager::_narrow (object.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;
@@ -154,7 +154,7 @@ TimeoutClient::send (CORBA::Boolean async,
           timeoutObject_->sendTimeToWait (remote_sleep);
         }
     }
-  catch (const CORBA::TIMEOUT& )
+  catch (CORBA::TIMEOUT const& )
     {
       local_reply_excep_counter_++;
 
@@ -171,7 +171,7 @@ TimeoutClient::send (CORBA::Boolean async,
           policy_list[0]->destroy ();
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Error: Unexpected exception\n\n"));

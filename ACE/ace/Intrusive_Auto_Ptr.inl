@@ -13,7 +13,7 @@ ACE_Intrusive_Auto_Ptr<X>::ACE_Intrusive_Auto_Ptr (X *p, bool addref)
 }
 
 template <class X> ACE_INLINE
-ACE_Intrusive_Auto_Ptr<X>::ACE_Intrusive_Auto_Ptr (const ACE_Intrusive_Auto_Ptr<X> &r)
+ACE_Intrusive_Auto_Ptr<X>::ACE_Intrusive_Auto_Ptr (ACE_Intrusive_Auto_Ptr<X> const &r)
   : rep_ (r.rep_)
 {
   if (rep_ != 0)
@@ -71,7 +71,7 @@ ACE_Intrusive_Auto_Ptr<X>::reset (X *p)
 }
 
 template <class X> ACE_INLINE void
-ACE_Intrusive_Auto_Ptr<X>::operator = (const ACE_Intrusive_Auto_Ptr<X> &rhs)
+ACE_Intrusive_Auto_Ptr<X>::operator = (ACE_Intrusive_Auto_Ptr<X> const &rhs)
 {
   // do nothing when aliasing
   if (this->rep_ == rhs.rep_)
@@ -94,7 +94,7 @@ ACE_Intrusive_Auto_Ptr<X>::operator = (const ACE_Intrusive_Auto_Ptr<X> &rhs)
 
 // Copy derived class constructor
 template<class X> template <class U> ACE_INLINE
-ACE_Intrusive_Auto_Ptr<X>::ACE_Intrusive_Auto_Ptr (const ACE_Intrusive_Auto_Ptr<U> & rhs)
+ACE_Intrusive_Auto_Ptr<X>::ACE_Intrusive_Auto_Ptr (ACE_Intrusive_Auto_Ptr<U> const & rhs)
 {
   // note implicit cast from U* to T* so illegal copy will generate a
   // compiler warning here

@@ -16,7 +16,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/Capabilities.h"
 
-static const ACE_TCHAR config[] = ACE_TEXT ("Capabilities_Test.cfg");
+static ACE_TCHAR const config[] = ACE_TEXT ("Capabilities_Test.cfg");
 
 static int
 load_config ()
@@ -63,7 +63,7 @@ run_main (int, ACE_TCHAR *[])
   // A config file is created within the test so that the test is
   // completely self contained.
 
-  const char file_contents[] =
+  char const file_contents[] =
     "Config|Esta entrada reservada para la configuracion,\n"
     "   bool,\n"
     "   integer#2,\n"

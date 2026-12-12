@@ -23,9 +23,9 @@ ServantLocator_i::ServantLocator_i (CORBA::ORB_ptr orb)
 // This method associates an servant with the ObjectID.
 
 PortableServer::Servant
-ServantLocator_i::preinvoke (const PortableServer::ObjectId &oid,
+ServantLocator_i::preinvoke (PortableServer::ObjectId const &oid,
                              PortableServer::POA_ptr poa,
-                             const char * /* operation */,
+                             char const * /* operation */,
                              PortableServer::ServantLocator::Cookie &cookie)
 {
   // Convert ObjectID to String.
@@ -56,9 +56,9 @@ ServantLocator_i::preinvoke (const PortableServer::ObjectId &oid,
 // postinvoke method.
 
 void
-ServantLocator_i::postinvoke (const PortableServer::ObjectId &oid,
+ServantLocator_i::postinvoke (PortableServer::ObjectId const &oid,
                               PortableServer::POA_ptr /* poa */,
-                              const char * /* operation */,
+                              char const * /* operation */,
                               PortableServer::ServantLocator::Cookie cookie,
                               PortableServer::Servant servant)
 {
@@ -80,8 +80,8 @@ ServantLocator_i::postinvoke (const PortableServer::ObjectId &oid,
 // ObjectId is libname:factory_function.
 
 PortableServer::ObjectId_var
-ServantLocator_i::create_dll_object_id (const char *dllname,
-                                        const char *factory_function)
+ServantLocator_i::create_dll_object_id (char const *dllname,
+                                        char const *factory_function)
 {
   return this->servant_manager_.create_dll_object_id (dllname,
                                                       factory_function);

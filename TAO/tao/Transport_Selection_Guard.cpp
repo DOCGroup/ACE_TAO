@@ -54,29 +54,29 @@ namespace TAO
   }
 
   bool
-  operator== (const Transport_Selection_Guard& lhs,
-              const TAO_Transport* rhs)
+  operator== (Transport_Selection_Guard const& lhs,
+              TAO_Transport const* rhs)
   {
     return lhs.curr_ == rhs;
   }
 
   bool
-  operator== (const TAO_Transport* lhs,
-              const Transport_Selection_Guard& rhs)
+  operator== (TAO_Transport const* lhs,
+              Transport_Selection_Guard const& rhs)
   {
     return lhs == rhs.curr_;
   }
 
   bool
-  operator!= (const Transport_Selection_Guard& lhs,
-              const TAO_Transport* rhs)
+  operator!= (Transport_Selection_Guard const& lhs,
+              TAO_Transport const* rhs)
   {
     return lhs.curr_ != rhs;
   }
 
   bool
-  operator!= (const TAO_Transport* lhs,
-              const Transport_Selection_Guard& rhs)
+  operator!= (TAO_Transport const* lhs,
+              Transport_Selection_Guard const& rhs)
   {
     return lhs != rhs.curr_;
   }

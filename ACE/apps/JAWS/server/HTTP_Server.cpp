@@ -28,7 +28,7 @@ HTTP_Server::parse_args (int argc, ACE_TCHAR *argv[])
   int c;
   int thr_strategy = 0;
   int io_strategy = 0;
-  const ACE_TCHAR *prog = argc > 0 ? argv[0] : ACE_TEXT ("HTTP_Server");
+  ACE_TCHAR const *prog = argc > 0 ? argv[0] : ACE_TEXT ("HTTP_Server");
 
   // Set some defaults
   this->port_ = 0;
@@ -252,7 +252,7 @@ HTTP_Server::thread_per_request (HTTP_Handler_Factory &factory)
 
   // When we are throttling, this is the amount of time to wait before
   // checking for runnability again.
-  const ACE_Time_Value wait_time (0, 10);
+  ACE_Time_Value const wait_time (0, 10);
 
   for (;;)
     {

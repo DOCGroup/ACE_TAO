@@ -48,7 +48,7 @@ Policy_Tester::init (int argc,
 
   while (arg_shifter.is_anything_left ())
     {
-      const ACE_TCHAR *arg = 0;
+      ACE_TCHAR const *arg = 0;
       // IOR File Name Option.
       if (0 != (arg = arg_shifter.get_the_parameter (ACE_TEXT("-POAConfigFile"))))
         {
@@ -104,7 +104,7 @@ Policy_Tester::init (int argc,
 
 CORBA::Boolean
 Policy_Tester::check_reference (CORBA::Object_ptr object,
-                                const char *msg)
+                                char const *msg)
 {
   if (CORBA::is_nil (object))
     {

@@ -4,7 +4,7 @@
 #include "ace/OS_NS_stdio.h"
 
 int
-test_multiple_orbs (const char *test_name,
+test_multiple_orbs (char const *test_name,
                     int argc,
                     ACE_TCHAR *argv[],
                     int iterations,
@@ -53,7 +53,7 @@ test_multiple_orbs (const char *test_name,
             }
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Unexpected exception caught in ORB_init");
       return -1;

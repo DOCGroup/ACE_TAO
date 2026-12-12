@@ -50,9 +50,9 @@ namespace TAO
 
     protected:
       /// Constructor.
-      TP_Corba_Request(const PortableServer::ObjectId& object_id,
+      TP_Corba_Request(PortableServer::ObjectId const& object_id,
                        PortableServer::POA_ptr         poa,
-                       const char*                     operation,
+                       char const*                     operation,
                        PortableServer::Servant         servant,
                        TP_Servant_State*               servant_state,
                        TAO_ServerRequest&              server_request);

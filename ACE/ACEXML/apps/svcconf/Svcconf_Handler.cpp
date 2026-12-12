@@ -30,7 +30,7 @@ ACEXML_Svcconf_Handler::~ACEXML_Svcconf_Handler ()
 }
 
 void
-ACEXML_Svcconf_Handler::characters (const ACEXML_Char *,
+ACEXML_Svcconf_Handler::characters (ACEXML_Char const *,
                                     int,
                                     int)
 {
@@ -42,9 +42,9 @@ ACEXML_Svcconf_Handler::endDocument ()
 }
 
 void
-ACEXML_Svcconf_Handler::endElement (const ACEXML_Char *,
-                                    const ACEXML_Char *,
-                                    const ACEXML_Char *qName)
+ACEXML_Svcconf_Handler::endElement (ACEXML_Char const *,
+                                    ACEXML_Char const *,
+                                    ACEXML_Char const *qName)
 {
   if (ACE_OS::strcmp (qName, ACE_TEXT ("dynamic")) == 0)
     {
@@ -261,20 +261,20 @@ ACEXML_Svcconf_Handler::endElement (const ACEXML_Char *,
 }
 
 void
-ACEXML_Svcconf_Handler::endPrefixMapping (const ACEXML_Char *)
+ACEXML_Svcconf_Handler::endPrefixMapping (ACEXML_Char const *)
 {
 }
 
 void
-ACEXML_Svcconf_Handler::ignorableWhitespace (const ACEXML_Char *,
+ACEXML_Svcconf_Handler::ignorableWhitespace (ACEXML_Char const *,
                                              int,
                                              int)
 {
 }
 
 void
-ACEXML_Svcconf_Handler::processingInstruction (const ACEXML_Char *,
-                                               const ACEXML_Char *)
+ACEXML_Svcconf_Handler::processingInstruction (ACEXML_Char const *,
+                                               ACEXML_Char const *)
 {
 }
 
@@ -285,7 +285,7 @@ ACEXML_Svcconf_Handler::setDocumentLocator (ACEXML_Locator* locator)
 }
 
 void
-ACEXML_Svcconf_Handler::skippedEntity (const ACEXML_Char *)
+ACEXML_Svcconf_Handler::skippedEntity (ACEXML_Char const *)
 {
 }
 
@@ -295,9 +295,9 @@ ACEXML_Svcconf_Handler::startDocument ()
 }
 
 void
-ACEXML_Svcconf_Handler::startElement (const ACEXML_Char *,
-                                      const ACEXML_Char *,
-                                      const ACEXML_Char *qName,
+ACEXML_Svcconf_Handler::startElement (ACEXML_Char const *,
+                                      ACEXML_Char const *,
+                                      ACEXML_Char const *qName,
                                       ACEXML_Attributes *alist)
 {
   if (ACE_OS::strcmp (qName, ACE_TEXT ("dynamic")) == 0)
@@ -481,8 +481,8 @@ ACEXML_Svcconf_Handler::startElement (const ACEXML_Char *,
 }
 
 void
-ACEXML_Svcconf_Handler::startPrefixMapping (const ACEXML_Char *,
-                                            const ACEXML_Char *)
+ACEXML_Svcconf_Handler::startPrefixMapping (ACEXML_Char const *,
+                                            ACEXML_Char const *)
 {
   // No-op.
 }
@@ -490,18 +490,18 @@ ACEXML_Svcconf_Handler::startPrefixMapping (const ACEXML_Char *,
 // *** Methods inherit from ACEXML_DTDHandler.
 
 void
-ACEXML_Svcconf_Handler::notationDecl (const ACEXML_Char *,
-                                      const ACEXML_Char *,
-                                      const ACEXML_Char *)
+ACEXML_Svcconf_Handler::notationDecl (ACEXML_Char const *,
+                                      ACEXML_Char const *,
+                                      ACEXML_Char const *)
 {
   // No-op.
 }
 
 void
-ACEXML_Svcconf_Handler::unparsedEntityDecl (const ACEXML_Char *,
-                                            const ACEXML_Char *,
-                                            const ACEXML_Char *,
-                                            const ACEXML_Char *)
+ACEXML_Svcconf_Handler::unparsedEntityDecl (ACEXML_Char const *,
+                                            ACEXML_Char const *,
+                                            ACEXML_Char const *,
+                                            ACEXML_Char const *)
 {
   // No-op.
 }
@@ -509,8 +509,8 @@ ACEXML_Svcconf_Handler::unparsedEntityDecl (const ACEXML_Char *,
 // Methods inherit from ACEXML_EnitityResolver.
 
 ACEXML_InputSource *
-ACEXML_Svcconf_Handler::resolveEntity (const ACEXML_Char *,
-                                       const ACEXML_Char *)
+ACEXML_Svcconf_Handler::resolveEntity (ACEXML_Char const *,
+                                       ACEXML_Char const *)
 {
   // No-op.
   return 0;

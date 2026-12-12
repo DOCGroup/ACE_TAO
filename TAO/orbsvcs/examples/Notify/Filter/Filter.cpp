@@ -267,7 +267,7 @@ FilterClient::send_events ()
   event.filterable_data[2].value <<= (CORBA::Long)80;
 
   event.filterable_data[3].name = CORBA::string_dup("targetlist");
-  const char* ids[] = { "pc1", "pc2", "pc3" };
+  char const* ids[] = { "pc1", "pc2", "pc3" };
   CORBA::StringSeq idseq(3, 3, const_cast<char**> (ids), 0);
   event.filterable_data[3].value <<= idseq;
 
@@ -288,7 +288,7 @@ FilterClient::send_events ()
 }
 
 
-Filter_StructuredPushConsumer::Filter_StructuredPushConsumer (FilterClient* filter, const char* my_name)
+Filter_StructuredPushConsumer::Filter_StructuredPushConsumer (FilterClient* filter, char const* my_name)
   :filter_ (filter),
    my_name_ (my_name)
 {
@@ -329,8 +329,8 @@ Filter_StructuredPushConsumer::disconnect ()
 
 void
 Filter_StructuredPushConsumer::offer_change
-   (const CosNotification::EventTypeSeq & /*added*/,
-    const CosNotification::EventTypeSeq & /*removed*/
+   (CosNotification::EventTypeSeq const & /*added*/,
+    CosNotification::EventTypeSeq const & /*removed*/
     )
 {
   // No-Op.
@@ -338,7 +338,7 @@ Filter_StructuredPushConsumer::offer_change
 
 void
 Filter_StructuredPushConsumer::push_structured_event
-   (const CosNotification::StructuredEvent & notification)
+   (CosNotification::StructuredEvent const & notification)
 {
     CORBA::Long val;
 
@@ -407,8 +407,8 @@ Filter_StructuredPushSupplier::disconnect ()
 
 void
 Filter_StructuredPushSupplier::subscription_change
-   (const CosNotification::EventTypeSeq & /*added*/,
-    const CosNotification::EventTypeSeq & /*removed */
+   (CosNotification::EventTypeSeq const & /*added*/,
+    CosNotification::EventTypeSeq const & /*removed */
     )
 {
   //No-Op.
@@ -416,7 +416,7 @@ Filter_StructuredPushSupplier::subscription_change
 
 void
 Filter_StructuredPushSupplier::send_event
-   (const CosNotification::StructuredEvent& event)
+   (CosNotification::StructuredEvent const& event)
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_consumer_.in ()));
 

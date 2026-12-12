@@ -51,8 +51,8 @@ public:
   using OPTIONS = ACE_Sbrk_Memory_Pool_Options;
 
   /// Initialize the pool.
-  ACE_Sbrk_Memory_Pool (const ACE_TCHAR *backing_store_name = nullptr,
-                        const OPTIONS *options = nullptr);
+  ACE_Sbrk_Memory_Pool (ACE_TCHAR const *backing_store_name = nullptr,
+                        OPTIONS const *options = nullptr);
 
   virtual ~ACE_Sbrk_Memory_Pool ();
 

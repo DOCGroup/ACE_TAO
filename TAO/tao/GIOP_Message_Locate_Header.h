@@ -43,7 +43,7 @@ public:
   CORBA::ULong request_id () const;
 
   /// Get the object_key in read mode..
-  const TAO::ObjectKey &object_key () const;
+  TAO::ObjectKey const &object_key () const;
 
   /// Get the object_key in read/write mode..
   TAO::ObjectKey &object_key ();

@@ -15,19 +15,19 @@ public:
 
   DataElement (int data) : data_(data) { count_++; }
 
-  DataElement (const DataElement& e)
+  DataElement (DataElement const& e)
   {
     data_ = e.getData ();
     count_++;
   }
 
-  DataElement & operator= (const DataElement& e)
+  DataElement & operator= (DataElement const& e)
   {
     data_ = e.getData ();
     return *this;
   }
 
-  bool operator== (const DataElement& e)
+  bool operator== (DataElement const& e)
   { return this->data_ == e.data_; }
 
   ~DataElement () { count_--; }

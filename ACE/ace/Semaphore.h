@@ -35,7 +35,7 @@ public:
   /// Initialize the semaphore, with initial value of "count".
   ACE_Semaphore (unsigned int count = 1, // By default make this unlocked.
                  int type = USYNC_THREAD,
-                 const ACE_TCHAR *name = nullptr,
+                 ACE_TCHAR const *name = nullptr,
                  void * = 0,
                  int max = 0x7fffffff);
 
@@ -137,7 +137,7 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
   /// Return the underlying lock.
-  const ACE_sema_t &lock () const;
+  ACE_sema_t const &lock () const;
 
 protected:
   ACE_sema_t semaphore_;

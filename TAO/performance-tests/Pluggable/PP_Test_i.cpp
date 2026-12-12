@@ -14,7 +14,7 @@
 
 #if defined (ACE_ENABLE_TIMEPROBES)
 
-static const char *PP_Test_i_Timeprobe_Description[] =
+static char const *PP_Test_i_Timeprobe_Description[] =
 {
   "PP_Test_i::send_oneway - start",
   "PP_Test_i::send_oneway - end",

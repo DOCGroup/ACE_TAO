@@ -166,7 +166,7 @@ test_exception (base_ptr abs)
                       retval.in ()));
         }
     }
-  catch (const BadInput& ex)
+  catch (BadInput const& ex)
     {
       if (debug)
         {
@@ -294,7 +294,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Client: exception caught - ");
 

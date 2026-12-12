@@ -5,7 +5,7 @@
 typedef ACE_Unmanaged_Singleton<Distributer, ACE_Null_Mutex> DISTRIBUTER;
 
 int
-Distributer_Sender_StreamEndPoint::get_callback (const char *,
+Distributer_Sender_StreamEndPoint::get_callback (char const *,
                                                  TAO_AV_Callback *&callback)
 {
   // Create and return the sender application callback to AVStreams
@@ -15,7 +15,7 @@ Distributer_Sender_StreamEndPoint::get_callback (const char *,
 }
 
 int
-Distributer_Sender_StreamEndPoint::set_protocol_object (const char *flowname,
+Distributer_Sender_StreamEndPoint::set_protocol_object (char const *flowname,
                                                         TAO_AV_Protocol_Object *object)
 {
   Connection_Manager &connection_manager =
@@ -32,7 +32,7 @@ Distributer_Sender_StreamEndPoint::set_protocol_object (const char *flowname,
 }
 
 int
-Distributer_Receiver_StreamEndPoint::get_callback (const char *,
+Distributer_Receiver_StreamEndPoint::get_callback (char const *,
                                                    TAO_AV_Callback *&callback)
 {
   // Create and return the receiver application callback to AVStreams
@@ -49,7 +49,7 @@ Distributer_Receiver_Callback::Distributer_Receiver_Callback ()
 int
 Distributer_Receiver_Callback::receive_frame (ACE_Message_Block *frame,
                                               TAO_AV_frame_info *,
-                                              const ACE_Addr &)
+                                              ACE_Addr const &)
 {
   // Upcall from the AVStreams when there is data to be received from
   // the sender.
@@ -256,7 +256,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Hack for now....
       ACE_OS::sleep (1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("main");
       return -1;

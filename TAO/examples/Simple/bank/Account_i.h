@@ -44,7 +44,7 @@ public:
   virtual char *name ();
 
   /// Set the name of the <Account> holder.
-  virtual void name (const char *name);
+  virtual void name (char const *name);
 
   /// Deposit money in the account.
   virtual void deposit (CORBA::Float);

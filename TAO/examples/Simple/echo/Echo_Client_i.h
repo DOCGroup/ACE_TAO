@@ -35,7 +35,7 @@ public:
   ~Echo_Client_i () = default;
 
   /// Execute the methods
-  int run (const char *, int, ACE_TCHAR **);
+  int run (char const *, int, ACE_TCHAR **);
 
 private:
   /// Instantiate the client object.

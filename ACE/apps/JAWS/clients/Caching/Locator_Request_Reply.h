@@ -40,29 +40,29 @@ public:
    * <offer> so users must deallocate it after use.
    */
   int url_query (const int how,
-                 const ACE_URL_Property_Seq &pseq,
+                 ACE_URL_Property_Seq const &pseq,
                  const int how_many);
 
   /// Export an offer to the locator.
-  int export_offer (const ACE_URL_Offer &offer);
+  int export_offer (ACE_URL_Offer const &offer);
 
   /// Withdraw an offer.  return 0 if succeed, -1 otherwise.
-  int withdraw_offer (const ACE_WString &offer_id);
+  int withdraw_offer (ACE_WString const &offer_id);
 
   /// Query a specific offer.
-  int describe_offer (const ACE_WString &offer_id);
+  int describe_offer (ACE_WString const &offer_id);
 
   /// Modify a previously registered offer.
-  int modify_offer (const ACE_WString &offer_id,
-                    const char *url = 0,
-                    const ACE_URL_Property_Seq &del = 0,
-                    const ACE_URL_Property_Seq &modify = 0);
+  int modify_offer (ACE_WString const &offer_id,
+                    char const *url = 0,
+                    ACE_URL_Property_Seq const &del = 0,
+                    ACE_URL_Property_Seq const &modify = 0);
 
   /// Modify a previously registered offer.
-  int modify_offer (const ACE_WString &offer_id,
-                    const ACE_WString *url = 0,
-                    const ACE_URL_Property_Seq &del = 0,
-                    const ACE_URL_Property_Seq &modify = 0);
+  int modify_offer (ACE_WString const &offer_id,
+                    ACE_WString const *url = 0,
+                    ACE_URL_Property_Seq const &del = 0,
+                    ACE_URL_Property_Seq const &modify = 0);
 
   /// Encode request for network communication.  If succeed,
   /// returns the size of the buffer, otherwise, return 0.
@@ -80,13 +80,13 @@ public:
   const int how () const;
   const int how_many () const;
   const u_int opcode () const;
-  const ACE_URL_Property_Seq *seq () const;
-  const ACE_URL_Property_Seq *del () const;
-  const ACE_URL_Property_Seq *modify () const;
-  const ACE_URL_Offer *offer () const;
-  const ACE_WString &id () const;
-  const ACE_WString &url () const;
-  const char *buffer () const;
+  ACE_URL_Property_Seq const *seq () const;
+  ACE_URL_Property_Seq const *del () const;
+  ACE_URL_Property_Seq const *modify () const;
+  ACE_URL_Offer const *offer () const;
+  ACE_WString const &id () const;
+  ACE_WString const &url () const;
+  char const *buffer () const;
 
   /// Print out this object.
   void dump () const;
@@ -157,11 +157,11 @@ public:
 
   /// Setup a reply for QUERY operation.
   int query_reply (int result, size_t num,
-                   const ACE_URL_Offer_Seq &offers);
+                   ACE_URL_Offer_Seq const &offers);
 
   /// Construct a reply for DESCRIBE operation.
   int describe_reply (int result,
-                      const ACE_URL_Offer &offer);
+                      ACE_URL_Offer const &offer);
 
   /// Encode request for network communication.  If succeed,
   /// returns the size of the buffer, otherwise, return 0.
@@ -177,11 +177,11 @@ public:
 
   // Accessor function.
   const size_t num_offers () const;
-  const ACE_URL_Offer *offer () const;
-  const ACE_URL_Offer_Seq *offers () const;
+  ACE_URL_Offer const *offer () const;
+  ACE_URL_Offer_Seq const *offers () const;
   const u_int opcode () const;
   const u_int status () const;
-  const char *buffer () const ;
+  char const *buffer () const ;
 
   /// Print out this object.
   void dump () const ;

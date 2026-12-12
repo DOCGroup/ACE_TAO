@@ -24,7 +24,7 @@ TAO_Persistent_IntId::TAO_Persistent_IntId (char * obj_ref,
 {
 }
 
-TAO_Persistent_IntId::TAO_Persistent_IntId (const TAO_Persistent_IntId &rhs)
+TAO_Persistent_IntId::TAO_Persistent_IntId (TAO_Persistent_IntId const &rhs)
 {
   ref_ = rhs.ref_;
   type_ = rhs.type_;
@@ -33,7 +33,7 @@ TAO_Persistent_IntId::TAO_Persistent_IntId (const TAO_Persistent_IntId &rhs)
 TAO_Persistent_IntId::~TAO_Persistent_IntId () = default;
 
 void
-TAO_Persistent_IntId::operator= (const TAO_Persistent_IntId &rhs)
+TAO_Persistent_IntId::operator= (TAO_Persistent_IntId const &rhs)
 {
   // check for self assignment.
   if (&rhs == this)
@@ -49,15 +49,15 @@ TAO_Persistent_ExtId::TAO_Persistent_ExtId ()
 {
 }
 
-TAO_Persistent_ExtId::TAO_Persistent_ExtId (const char *id,
-                                            const char *kind)
+TAO_Persistent_ExtId::TAO_Persistent_ExtId (char const *id,
+                                            char const *kind)
   : id_ (id),
     kind_ (kind)
 
 {
 }
 
-TAO_Persistent_ExtId::TAO_Persistent_ExtId (const TAO_Persistent_ExtId &rhs)
+TAO_Persistent_ExtId::TAO_Persistent_ExtId (TAO_Persistent_ExtId const &rhs)
 {
   id_ = rhs.id_;
   kind_ = rhs.kind_;
@@ -66,7 +66,7 @@ TAO_Persistent_ExtId::TAO_Persistent_ExtId (const TAO_Persistent_ExtId &rhs)
 TAO_Persistent_ExtId::~TAO_Persistent_ExtId () = default;
 
 void
-TAO_Persistent_ExtId::operator= (const TAO_Persistent_ExtId &rhs)
+TAO_Persistent_ExtId::operator= (TAO_Persistent_ExtId const &rhs)
 {
   // Check for self assignment.
   if (&rhs == this)
@@ -77,14 +77,14 @@ TAO_Persistent_ExtId::operator= (const TAO_Persistent_ExtId &rhs)
 }
 
 bool
-TAO_Persistent_ExtId::operator== (const TAO_Persistent_ExtId &rhs) const
+TAO_Persistent_ExtId::operator== (TAO_Persistent_ExtId const &rhs) const
 {
   return (ACE_OS::strcmp (id_, rhs.id_) == 0)
     && (ACE_OS::strcmp (kind_, rhs.kind_) == 0);
 }
 
 bool
-TAO_Persistent_ExtId::operator!= (const TAO_Persistent_ExtId &rhs) const
+TAO_Persistent_ExtId::operator!= (TAO_Persistent_ExtId const &rhs) const
 {
   return (ACE_OS::strcmp (id_, rhs.id_) != 0)
     || (ACE_OS::strcmp (kind_, rhs.kind_) != 0);
@@ -99,13 +99,13 @@ TAO_Persistent_ExtId::hash () const
   return temp.hash ();
 }
 
-const char *
+char const *
 TAO_Persistent_ExtId::id ()
 {
   return id_;
 }
 
-const char *
+char const *
 TAO_Persistent_ExtId::kind ()
 {
   return kind_;
@@ -125,7 +125,7 @@ TAO_Persistent_Index_IntId::TAO_Persistent_Index_IntId (ACE_UINT32 *counter,
 {
 }
 
-TAO_Persistent_Index_IntId::TAO_Persistent_Index_IntId (const TAO_Persistent_Index_IntId &rhs)
+TAO_Persistent_Index_IntId::TAO_Persistent_Index_IntId (TAO_Persistent_Index_IntId const &rhs)
 {
   counter_ = rhs.counter_;
   hash_map_ = rhs.hash_map_;
@@ -134,7 +134,7 @@ TAO_Persistent_Index_IntId::TAO_Persistent_Index_IntId (const TAO_Persistent_Ind
 TAO_Persistent_Index_IntId::~TAO_Persistent_Index_IntId () = default;
 
 void
-TAO_Persistent_Index_IntId::operator= (const TAO_Persistent_Index_IntId &rhs)
+TAO_Persistent_Index_IntId::operator= (TAO_Persistent_Index_IntId const &rhs)
 {
   // check for self assignment.
   if (&rhs == this)
@@ -149,12 +149,12 @@ TAO_Persistent_Index_ExtId::TAO_Persistent_Index_ExtId ()
 {
 }
 
-TAO_Persistent_Index_ExtId::TAO_Persistent_Index_ExtId (const char *poa_id)
+TAO_Persistent_Index_ExtId::TAO_Persistent_Index_ExtId (char const *poa_id)
   : poa_id_ (poa_id)
 {
 }
 
-TAO_Persistent_Index_ExtId::TAO_Persistent_Index_ExtId (const TAO_Persistent_Index_ExtId &rhs)
+TAO_Persistent_Index_ExtId::TAO_Persistent_Index_ExtId (TAO_Persistent_Index_ExtId const &rhs)
 {
   poa_id_ = rhs.poa_id_;
 }
@@ -162,7 +162,7 @@ TAO_Persistent_Index_ExtId::TAO_Persistent_Index_ExtId (const TAO_Persistent_Ind
 TAO_Persistent_Index_ExtId::~TAO_Persistent_Index_ExtId () = default;
 
 void
-TAO_Persistent_Index_ExtId::operator= (const TAO_Persistent_Index_ExtId &rhs)
+TAO_Persistent_Index_ExtId::operator= (TAO_Persistent_Index_ExtId const &rhs)
 {
   // Check for self assignment.
   if (&rhs == this)
@@ -172,13 +172,13 @@ TAO_Persistent_Index_ExtId::operator= (const TAO_Persistent_Index_ExtId &rhs)
 }
 
 bool
-TAO_Persistent_Index_ExtId::operator== (const TAO_Persistent_Index_ExtId &rhs) const
+TAO_Persistent_Index_ExtId::operator== (TAO_Persistent_Index_ExtId const &rhs) const
 {
   return (ACE_OS::strcmp (poa_id_, rhs.poa_id_) == 0);
 }
 
 bool
-TAO_Persistent_Index_ExtId::operator!= (const TAO_Persistent_Index_ExtId &rhs) const
+TAO_Persistent_Index_ExtId::operator!= (TAO_Persistent_Index_ExtId const &rhs) const
 {
   return (ACE_OS::strcmp (poa_id_, rhs.poa_id_) != 0);
 }

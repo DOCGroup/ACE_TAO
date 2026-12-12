@@ -32,7 +32,7 @@ public:
 
   /// Set protocol object corresponding to the transport protocol
   /// chosen.
-  int set_protocol_object (const char *flowname,
+  int set_protocol_object (char const *flowname,
                            TAO_AV_Protocol_Object *object) override;
 
   CORBA::Boolean modify_QoS (AVStreams::streamQoS &new_qos,

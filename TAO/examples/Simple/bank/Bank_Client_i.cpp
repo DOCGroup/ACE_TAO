@@ -18,7 +18,7 @@ Bank_Client_i::~Bank_Client_i ()
 }
 
 int
-Bank_Client_i::run (const char *name,
+Bank_Client_i::run (char const *name,
                     int argc,
                     ACE_TCHAR *argv[])
 {
@@ -32,7 +32,7 @@ Bank_Client_i::run (const char *name,
       if (client_.do_shutdown () == 1)
         client_->shutdown ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("\nException caught in run\n")));
@@ -58,7 +58,7 @@ Bank_Client_i::check_accounts ()
                   ACE_TEXT ("\nTests for overdrafts\n")));
       this->test_for_overdraft ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("From Bank_Client_i::check_accounts()")));

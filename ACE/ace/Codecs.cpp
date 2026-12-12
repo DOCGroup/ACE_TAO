@@ -35,8 +35,8 @@ ACE_Byte ACE_Base64::decoder_[256];
 ACE_Byte ACE_Base64::member_[256];
 
 ACE_Byte*
-ACE_Base64::encode (const ACE_Byte* input,
-                    const size_t input_len,
+ACE_Base64::encode (ACE_Byte const* input,
+                    size_t const input_len,
                     size_t* output_len,
                     bool is_chunked)
 {
@@ -117,7 +117,7 @@ ACE_Base64::encode (const ACE_Byte* input,
 }
 
 size_t
-ACE_Base64::length (const ACE_Byte* input)
+ACE_Base64::length (ACE_Byte const* input)
 {
   if (!ACE_Base64::init_)
     ACE_Base64::init();
@@ -133,7 +133,7 @@ ACE_Base64::length (const ACE_Byte* input)
 }
 
 ACE_Byte*
-ACE_Base64::decode (const ACE_Byte* input, size_t* output_len)
+ACE_Base64::decode (ACE_Byte const* input, size_t* output_len)
 {
   if (!ACE_Base64::init_)
     ACE_Base64::init();

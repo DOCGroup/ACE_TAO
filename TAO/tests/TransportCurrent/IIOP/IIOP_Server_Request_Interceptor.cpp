@@ -8,7 +8,7 @@
 namespace Test {
   using namespace TAO;
 
-  IIOP_Server_Request_Interceptor::IIOP_Server_Request_Interceptor (const char* orbid, TEST test)
+  IIOP_Server_Request_Interceptor::IIOP_Server_Request_Interceptor (char const* orbid, TEST test)
     : Server_Request_Interceptor (orbid, test)
     , iiop_test_successful_ (true)
   {
@@ -22,7 +22,7 @@ namespace Test {
 
   ///
   TAO::Transport::IIOP::Current_ptr
-  IIOP_Server_Request_Interceptor::resolve_iiop_transport_current (const char* orbid)
+  IIOP_Server_Request_Interceptor::resolve_iiop_transport_current (char const* orbid)
   {
     CORBA::String_var name (this->name ());
 
@@ -111,7 +111,7 @@ namespace Test {
             return;
           }
       }
-    catch (const CORBA::BAD_INV_ORDER& )
+    catch (CORBA::BAD_INV_ORDER const& )
       {
         // Last reply after the orb has been shut down. Calling
         // resolve_iiop_transport_current in this case will cause
@@ -175,7 +175,7 @@ namespace Test {
 
         this->push_request_info (requestID);
       }
-    catch (const CORBA::Exception&)
+    catch (CORBA::Exception const&)
       {
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("%C (%P|%t) Service context")
@@ -209,7 +209,7 @@ namespace Test {
       {
         inbound_process_context (ri);
       }
-    catch (const CORBA::Exception&)
+    catch (CORBA::Exception const&)
       {
         CORBA::String_var name (this->name ());
         ACE_ERROR ((LM_ERROR,
@@ -228,7 +228,7 @@ namespace Test {
       {
         outbound_process_context (ri);
       }
-    catch (const CORBA::Exception&)
+    catch (CORBA::Exception const&)
       {
         CORBA::String_var name (this->name ());
         ACE_ERROR ((LM_ERROR,
@@ -247,7 +247,7 @@ namespace Test {
       {
         outbound_process_context (ri);
       }
-    catch (const CORBA::Exception&)
+    catch (CORBA::Exception const&)
       {
         CORBA::String_var name (this->name ());
         ACE_ERROR ((LM_ERROR,
@@ -266,7 +266,7 @@ namespace Test {
       {
         outbound_process_context (ri);
       }
-    catch (const CORBA::Exception&)
+    catch (CORBA::Exception const&)
       {
         CORBA::String_var name (this->name ());
         ACE_ERROR ((LM_ERROR,

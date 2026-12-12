@@ -48,13 +48,13 @@ Vb::Vb(): output_(0), iv_vb_value_(0),
 //---------------[ Vb::Vb( const Oid &oid) ]-----------------------------
 // constructor to initialize the oid
 // makes a vb with oid portion initialized
-Vb::Vb( const Oid &oid):  output_(0), iv_vb_oid_(oid), iv_vb_value_(0),
+Vb::Vb( Oid const &oid):  output_(0), iv_vb_oid_(oid), iv_vb_value_(0),
  exception_status_(SNMP_CLASS_SUCCESS)
 {
 }
 
 //---------------[ Vb::Vb( const Oid &oid, const SmiSyntax &val) ]-------
-Vb::Vb( const Oid &oid, const SnmpSyntax &val, const SmiUINT32 status):
+Vb::Vb( Oid const &oid, SnmpSyntax const &val, const SmiUINT32 status):
   output_(0), iv_vb_oid_(oid), iv_vb_value_(0), exception_status_(status)
 {
   // iv_vb_value_ = recast_smi_object(val);  // allocate and construct object
@@ -63,7 +63,7 @@ Vb::Vb( const Oid &oid, const SnmpSyntax &val, const SmiUINT32 status):
 
 //---------------[ Vb::Vb( const Vb &vb) ]-----------------------------
 // copy constructor
-Vb::Vb( const Vb &vb): output_(0), iv_vb_value_(0)
+Vb::Vb( Vb const &vb): output_(0), iv_vb_value_(0)
 {
    *this = vb;
 }
@@ -95,7 +95,7 @@ int Vb::valid() const
 // overloaded assignment allows assigning one Vb to another
 // this involves deep memory thus target vb needs to be freed
 // before assigning source
-Vb& Vb::operator=( const Vb &vb)
+Vb& Vb::operator=( Vb const &vb)
 {
    free_vb();    // free up target to begin with
 
@@ -122,7 +122,7 @@ void Vb::set_null()
 
 //---------------[ Vb::set_oid( const Oid oid ) ]-----------------------
 // set value oid only with another oid
-void Vb::set_oid( const Oid& oid)
+void Vb::set_oid( Oid const& oid)
 {
   iv_vb_oid_ = oid;
 }
@@ -147,55 +147,55 @@ void Vb::free_vb()
   iv_vb_value_ = 0;
 }
 
-void Vb::set_value( const SnmpInt32& i)
+void Vb::set_value( SnmpInt32 const& i)
 {
   free_vb();
   iv_vb_value_ = (SnmpSyntax *)new SnmpInt32(i);
 }
 
-void Vb::set_value( const SnmpUInt32& u)
+void Vb::set_value( SnmpUInt32 const& u)
 {
   free_vb();
   iv_vb_value_ = (SnmpSyntax *)new SnmpUInt32(u);
 }
 
-void Vb::set_value( const Gauge32& g)
+void Vb::set_value( Gauge32 const& g)
 {
   free_vb();
   iv_vb_value_ = (SnmpSyntax *)new Gauge32(g);
 }
 
-void Vb::set_value( const Counter32& c)
+void Vb::set_value( Counter32 const& c)
 {
   free_vb();
   iv_vb_value_ = (SnmpSyntax *)new Counter32(c);
 }
 
-void Vb::set_value( const Counter64& c)
+void Vb::set_value( Counter64 const& c)
 {
   free_vb();
   iv_vb_value_ = (SnmpSyntax *)new Counter64(c);
 }
 
-void Vb::set_value( const TimeTicks& t)
+void Vb::set_value( TimeTicks const& t)
 {
   free_vb();
   iv_vb_value_ = (SnmpSyntax *)new TimeTicks(t);
 }
 
-void Vb::set_value( const OctetStr& s)
+void Vb::set_value( OctetStr const& s)
 {
   free_vb();
   iv_vb_value_ = (SnmpSyntax *)new OctetStr(s);
 }
 
-void Vb::set_value( const Oid& o)
+void Vb::set_value( Oid const& o)
 {
   free_vb();
   iv_vb_value_ = (SnmpSyntax *)new Oid(o);
 }
 
-void Vb::set_value ( const SnmpSyntax &val)
+void Vb::set_value ( SnmpSyntax const &val)
 {
   free_vb();
   iv_vb_value_ = val.clone();
@@ -340,7 +340,7 @@ SmiUINT32 Vb::get_syntax()
 }
 
 // return the printabel value
-const char  *Vb::to_string_value()
+char const  *Vb::to_string_value()
 {
   if (iv_vb_value_)
     return iv_vb_value_->to_string();
@@ -349,16 +349,16 @@ const char  *Vb::to_string_value()
 }
 
 // return the printable oid
-const char  *Vb::to_string_oid()
+char const  *Vb::to_string_oid()
 {
   return iv_vb_oid_.to_string();
 }
 
 // generate string with name/ value format
-const char  *Vb::to_string()
+char const  *Vb::to_string()
 {
   int len = ACE_OS::strlen(iv_vb_oid_.to_string());
-  const char *ptr = iv_vb_value_ ? iv_vb_value_->to_string() : "";
+  char const *ptr = iv_vb_value_ ? iv_vb_value_->to_string() : "";
   len += ACE_OS::strlen(ptr) + 3 + 1; // " / " + null
   ACE_NEW_RETURN(output_, char[len], "");
   ACE_OS::sprintf(output_, "%s / %s", iv_vb_oid_.to_string(), ptr);
@@ -373,14 +373,14 @@ void set_exception_status( Vb *vb, const SmiUINT32 status)
 
 // equivlence operator overloaded
 // hack, by side effect, compare based on string formatting output_
-bool operator==( const Vb &lhs, const Vb &rhs)
+bool operator==( Vb const &lhs, Vb const &rhs)
 {
   if ( lhs.iv_vb_oid_ != rhs.iv_vb_oid_)
        return false;
 
   if (lhs.iv_vb_value_ != 0 && rhs.iv_vb_value_ != 0)
     {
-      const int val =
+      int const val =
         ACE_OS::strcmp (lhs.iv_vb_value_->to_string(),
                         rhs.iv_vb_value_->to_string());
       return !val;

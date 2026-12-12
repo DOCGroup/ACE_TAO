@@ -9,7 +9,7 @@
 #include "ace/OS_NS_string.h"
 
 Iterator_Handler::Iterator_Handler ()
-  : file_ (ACE_sap_any_cast (const ACE_FILE_Addr &)),
+  : file_ (ACE_sap_any_cast (ACE_FILE_Addr const &)),
     file_io_ (),
     contents_ (),
     metadata_ (),
@@ -27,7 +27,7 @@ Iterator_Handler::~Iterator_Handler ()
 
 void
 Iterator_Handler::next_chunk (CORBA::Boolean pending_data,
-                              const Web_Server::Chunk_Type &chunk_data)
+                              Web_Server::Chunk_Type const &chunk_data)
 {
   if (pending_data)
     {
@@ -77,7 +77,7 @@ Iterator_Handler::destroy ()
 
 void
 Iterator_Handler::run (int *request_count,
-                       const char *pathname,
+                       char const *pathname,
                        Web_Server::Iterator_Factory_ptr factory)
 {
   if (request_count != 0)
@@ -99,7 +99,7 @@ Iterator_Handler::run (int *request_count,
 
 void
 Iterator_Handler::initialize_content_iterator
-  (const char *pathname,
+  (char const *pathname,
    Web_Server::Iterator_Factory_ptr factory)
 {
   // Obtain a Content Iterator for the desired file.
@@ -144,7 +144,7 @@ int
 Iterator_Handler::get_viewer (char *viewer,
                               size_t length)
 {
-  const char *content_type =
+  char const *content_type =
     this->metadata_->content_type.in ();
 
   if (ACE_OS::strcasecmp (content_type, "text/html") == 0)

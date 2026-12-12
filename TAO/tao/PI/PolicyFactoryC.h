@@ -121,11 +121,11 @@ namespace PortableInterceptor
     // be\be_visitor_interface/interface_ch.cpp:210
 
     virtual ::CORBA::Boolean _is_a (
-        const char *type_id
+        char const *type_id
 
       );
 
-    virtual const char* _interface_repository_id () const;
+    virtual char const* _interface_repository_id () const;
     virtual ::CORBA::Boolean marshal (TAO_OutputCDR &cdr);
 
   protected:

@@ -35,7 +35,7 @@ Loader::create_object (CORBA::ORB_ptr orb,
 
       return obj._retn ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
   return CORBA::Object::_nil ();

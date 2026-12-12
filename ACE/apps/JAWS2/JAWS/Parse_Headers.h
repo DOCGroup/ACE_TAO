@@ -23,18 +23,18 @@ public:
   int end_of_line () const;
   void end_of_line (int flag);
 
-  const char *last_header_name () const;
+  char const *last_header_name () const;
 
   int last_header_length () const;
   void last_header_length (int len);
 
-  const JAWS_Header_Data * last_header_data () const;
+  JAWS_Header_Data const * last_header_data () const;
 
   char *header_buf ();
 
   void append_last_header_value (char c);
   int append_last_header_value ();
-  void append_last_header_value (const char *begin, const char *end);
+  void append_last_header_value (char const *begin, char const *end);
   void reduce_last_header_value ();
 
   void create_next_header_value (char *ht);
@@ -101,12 +101,12 @@ public:
   // Return 0 means reiterate on remaining input.
   // Return 1 means input has ended or that an error has occurred.
 
-  char * skipset (const char *set, char *start, char *end);
+  char * skipset (char const *set, char *start, char *end);
   // Scans from start to end for characters that match skip set.
   // Returns pointer to first location between start and end of a
   // character that is in the skip set.
 
-  char * skipcset (const char *set, char *start, char *end);
+  char * skipcset (char const *set, char *start, char *end);
   // Scans from start to end for characters that match skip set.
   // Returns pointer to first location between start and end of a
   // character that is *not* in the skip set.

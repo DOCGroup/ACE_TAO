@@ -160,10 +160,10 @@ class TAO_Export TAO_ORB_Core
   friend struct TAO_ORB_Core_Decr_Refcnt;
   friend TAO_Export CORBA::ORB_ptr CORBA::ORB_init (int &,
                                          ACE_TCHAR *argv[],
-                                         const char *);
+                                         char const *);
 public:
   /// Constructor.
-  TAO_ORB_Core (const char* id, ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> g);
+  TAO_ORB_Core (char const* id, ACE_Intrusive_Auto_Ptr<ACE_Service_Gestalt> g);
 
   /// Accessor for the ORB parameters.
   TAO_ORB_Parameters *orb_params ();
@@ -296,7 +296,7 @@ public:
   //@}
 
   /// Sets the value of TAO_ORB_Core::resource_factory_
-  static void set_resource_factory (const char *resource_factory_name);
+  static void set_resource_factory (char const *resource_factory_name);
 
   /** Sets the value of TAO_ORB_Core::gui_resource_factory_.
    *
@@ -307,7 +307,7 @@ public:
 
   /// Sets the value of TAO_ORB_Core::network_priority_protocols_hooks_
   static void set_network_priority_protocols_hooks (
-    const char *network_priority_protocols_hooks_name);
+    char const *network_priority_protocols_hooks_name);
 
   /// Gets the value of TAO_ORB_Core::protocols_hooks__
   TAO_Protocols_Hooks * get_protocols_hooks ();
@@ -317,38 +317,38 @@ public:
     get_network_priority_protocols_hooks ();
 
   /// Sets the value of TAO_ORB_Core::dynamic_adapter_name_.
-  static void dynamic_adapter_name (const char *name);
+  static void dynamic_adapter_name (char const *name);
 
   /// Gets the value of TAO_ORB_Core::dynamic_adapter_name_.
-  static const char *dynamic_adapter_name ();
+  static char const *dynamic_adapter_name ();
 
   /// Sets the value of TAO_ORB_Core::ifr_client_adapter_name_.
-  static void ifr_client_adapter_name (const char *name);
+  static void ifr_client_adapter_name (char const *name);
 
   /// Gets the value of TAO_ORB_Core::ifr_client_adapter_name_.
-  static const char *ifr_client_adapter_name ();
+  static char const *ifr_client_adapter_name ();
 
   /// Sets the value of TAO_ORB_Core::typecodefactory_adapter_name_.
-  static void typecodefactory_adapter_name (const char *name);
+  static void typecodefactory_adapter_name (char const *name);
 
   /// Gets the value of TAO_ORB_Core::typecodefactory_adapter_name_.
-  static const char *typecodefactory_adapter_name ();
+  static char const *typecodefactory_adapter_name ();
 
   /// Sets the value of TAO_ORB_Core::iorinterceptor_adapter_factory_name_.
-  static void iorinterceptor_adapter_factory_name (const char *name);
+  static void iorinterceptor_adapter_factory_name (char const *name);
 
   /// Gets the value of TAO_ORB_Core::iorinterceptor_adapter_factory_name_.
-  static const char *iorinterceptor_adapter_factory_name ();
+  static char const *iorinterceptor_adapter_factory_name ();
 
   /// Sets the value of TAO_ORB_Core::valuetype_adapter_factory_name.
-  static void valuetype_adapter_factory_name (const char *name);
+  static void valuetype_adapter_factory_name (char const *name);
 
   /// Gets the value of TAO_ORB_Core::valuetype_adapter_factory_name.
-  static const char *valuetype_adapter_factory_name ();
+  static char const *valuetype_adapter_factory_name ();
 
   /// See if we have a collocated address, if yes, return the POA
   /// associated with the address.
-  int is_collocated (const TAO_MProfile& mprofile);
+  int is_collocated (TAO_MProfile const& mprofile);
 
   /// This allocator is always TSS and has no locks. It is intended
   /// for allocating the ACE_Data_Blocks used in *outgoing* CDR
@@ -593,15 +593,15 @@ public:
   /// Makes sure that the ORB is open and then creates a TAO_Stub
   /// based on the endpoint.
   TAO_Stub *create_stub_object (TAO_MProfile &mprofile,
-                                const char *type_id,
+                                char const *type_id,
                                 CORBA::PolicyList *policy_list);
 
   /// Factory method that create the "right" Stub depending on
   /// whether RTCORBA is loaded or not. The factory used to create
   /// the stub, is loaded at ORB initialization, and its type depends
   /// on the fact that RTCORBA is being used or not.
-  TAO_Stub *create_stub (const char *repository_id,
-                         const TAO_MProfile &profiles);
+  TAO_Stub *create_stub (char const *repository_id,
+                         TAO_MProfile const &profiles);
 
   /// Create a new object, use the adapter registry to create a
   /// collocated object, if not possible then create a regular
@@ -623,12 +623,12 @@ public:
   CORBA::Long reinitialize_object (TAO_Stub *stub);
 
   /// Return ORBid string.
-  const char *orbid () const;
+  char const *orbid () const;
 
   /// Set/Get the IOR of the Implementation Repository service.
   //@{
   CORBA::Object_ptr implrepo_service ();
-  void implrepo_service (const CORBA::Object_ptr ir);
+  void implrepo_service (CORBA::Object_ptr const ir);
   //@}
 
   /// Do we attempt to register with the Implementation Repository
@@ -673,7 +673,7 @@ public:
 
   /// Resolve an initial reference via the -ORBInitRef and
   // -ORBDefaultInitRef options.
-  CORBA::Object_ptr resolve_rir (const char *name);
+  CORBA::Object_ptr resolve_rir (char const *name);
 
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
   /// Resolve the RT ORB reference for this ORB.
@@ -682,7 +682,7 @@ public:
 
   /// Resolve the RT Current flyweight for this ORB.
   /// Return server_id string.
-  const char *server_id () const;
+  char const *server_id () const;
 
   /// List all the service known by the ORB
   CORBA::ORB_ObjectIdList *list_initial_references ();
@@ -716,7 +716,7 @@ public:
    * services do make the selection they would return the selected
    * profile through <profile>.
    */
-  CORBA::Boolean service_profile_selection (const TAO_MProfile &mprofile,
+  CORBA::Boolean service_profile_selection (TAO_MProfile const &mprofile,
                                             TAO_Profile  *&profile);
 
   /**
@@ -732,8 +732,8 @@ public:
    * For details on how this is used please see the FT service
    */
   TAO_Service_Callbacks::Profile_Equivalence is_profile_equivalent (
-                                        const TAO_Profile *this_p,
-                                        const TAO_Profile *that_p);
+                                        TAO_Profile const *this_p,
+                                        TAO_Profile const *that_p);
 
   /// Hook for the services to determine the <hash> value of a
   /// profile.
@@ -793,12 +793,12 @@ public:
   /// Register a client request interceptor with policies.
   void add_interceptor (
     PortableInterceptor::ClientRequestInterceptor_ptr interceptor,
-    const CORBA::PolicyList& policies);
+    CORBA::PolicyList const& policies);
 
   /// Register a server request interceptor with policies.
   void add_interceptor (
     PortableInterceptor::ServerRequestInterceptor_ptr interceptor,
-    const CORBA::PolicyList& policies);
+    CORBA::PolicyList const& policies);
 
   /// Get the Client Request Interceptor adapter.
   /// Will not create a new one if not available yet.
@@ -820,16 +820,16 @@ public:
 #if !defined(CORBA_E_MICRO)
   /// Value factory operations  (CORBA 2.3 ptc/98-10-05 Ch. 4.2 p.4-7)
   CORBA::ValueFactory register_value_factory (
-    const char *repository_id,
+    char const *repository_id,
     CORBA::ValueFactory factory);
 #endif
 
 #if !defined(CORBA_E_MICRO)
-  void unregister_value_factory (const char * repository_id);
+  void unregister_value_factory (char const * repository_id);
 #endif
 
 #if !defined(CORBA_E_MICRO)
-  CORBA::ValueFactory lookup_value_factory (const char *repository_id);
+  CORBA::ValueFactory lookup_value_factory (char const *repository_id);
 #endif
 
   /// Get the IOR Interceptor adapter. If not created, this method will try
@@ -883,16 +883,16 @@ public:
 
   /// Set the ORB related to the orb_id as the default ORB and not the
   /// ORB that is first binded in the ORB Table
-  void set_default (const char * orb_id);
+  void set_default (char const * orb_id);
 
   /// Choose to be not a default ORB when there is more than one ORB.
-  void not_default (const char * orb_id);
+  void not_default (char const * orb_id);
 
   /// Verify condition for  permanent forward is given,
   /// both parameters must provide group attributes.
   CORBA::Boolean is_permanent_forward_condition
-    (const CORBA::Object_ptr obj,
-    const TAO_Service_Context &service_context);
+    (CORBA::Object_ptr const obj,
+    TAO_Service_Context const &service_context);
 
   /// Configuration accessor method
   ACE_Service_Gestalt* configuration () const;
@@ -975,8 +975,8 @@ protected:
   /// Pointer to the list of protocol loaded into this ORB instance.
   /// Helper method to hold the common code part for -ORBEndpoint and
   /// -ORBListenEndpoints options.
-  int set_endpoint_helper (const ACE_CString &lane,
-                           const ACE_CString &endpoints);
+  int set_endpoint_helper (ACE_CString const &lane,
+                           ACE_CString const &endpoints);
 
   /// Return pointer to the policy factory registry associated with
   /// this ORB core.
@@ -988,7 +988,7 @@ protected:
 
   /// Common code from ::initialize_object and ::reinitialize_object
   CORBA::Long initialize_object_i (TAO_Stub *the_stub,
-                                   const TAO_MProfile& mprofile);
+                                   TAO_MProfile const& mprofile);
 
 private:
   /// The ORB Core should not be copied.
@@ -1006,7 +1006,7 @@ private:
   /// Checks to see whether collocation optimizations have to be
   /// applied on objects in the @a other_orb
   CORBA::Boolean is_collocation_enabled (TAO_ORB_Core *other_orb,
-                                         const TAO_MProfile &mp);
+                                         TAO_MProfile const &mp);
 
   bool use_local_memory_pool_;
 
@@ -1362,7 +1362,7 @@ public:
 //private:
   /// Constructor.
   TAO_ORB_Core_Static_Resources ();
-  TAO_ORB_Core_Static_Resources& operator= (const TAO_ORB_Core_Static_Resources&);
+  TAO_ORB_Core_Static_Resources& operator= (TAO_ORB_Core_Static_Resources const&);
 
 private:
   /// Mostly unused variable whose sole purpose is to enforce

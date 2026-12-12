@@ -14,7 +14,7 @@
 #include "testC.h"
 #include "ace/OS_NS_string.h"
 
-static const ACE_TCHAR *IOR = ACE_TEXT ("file://ior");
+static ACE_TCHAR const *IOR = ACE_TEXT ("file://ior");
 static int shutdown_server = 0;
 
 static int
@@ -84,7 +84,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         {
           test2->method ();
         }
-      catch (const CORBA::Exception &ex)
+      catch (CORBA::Exception const &ex)
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("caught expected %s\n"),
@@ -105,7 +105,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Error!"));
       return -1;

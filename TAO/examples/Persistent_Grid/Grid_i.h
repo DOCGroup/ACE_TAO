@@ -49,7 +49,7 @@ public:
   void orb (CORBA::ORB_ptr o);
 
   /// Set the pool pointer
-  void pool_name (const ACE_TCHAR *name);
+  void pool_name (ACE_TCHAR const *name);
 
 private:
   /// ORB pointer.

@@ -369,9 +369,9 @@ public:
   }
 private:
   TAO_ORB_Core*        orb_core_;
-  const int            elt_count_;
-  const int            clt_count_;
-  const bool           leader_available_;
+  int const            elt_count_;
+  int const            clt_count_;
+  bool const           leader_available_;
 };
 
 class Wait_For_Event: public Command
@@ -1087,7 +1087,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // cleanup
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

@@ -53,23 +53,23 @@ public:
   virtual void read (ACE_Message_Block& mb, int size) = 0;
 
   /// send header, filename, trailer to the handle.
-  virtual void transmit_file (const char *filename,
-                              const char *header,
+  virtual void transmit_file (char const *filename,
+                              char const *header,
                               int header_size,
-                              const char *trailer,
+                              char const *trailer,
                               int trailer_size) = 0;
 
   /// read data from the handle and store in filename.
-  virtual void receive_file (const char *filename,
+  virtual void receive_file (char const *filename,
                              void *initial_data,
                              int initial_data_length,
                              int entire_length) = 0;
 
   /// send a confirmation message to the handle.
-  virtual void send_confirmation_message (const char *buffer, int length) = 0;
+  virtual void send_confirmation_message (char const *buffer, int length) = 0;
 
   /// send an error message to the handle.
-  virtual void send_error_message (const char *buffer, int length) = 0;
+  virtual void send_error_message (char const *buffer, int length) = 0;
 
 protected:
   JAWS_IO_Handler *handler_;
@@ -141,25 +141,25 @@ public:
 
   void read (ACE_Message_Block& mb, int size);
 
-  void transmit_file (const char *filename,
-                      const char *header,
+  void transmit_file (char const *filename,
+                      char const *header,
                       int header_size,
-                      const char *trailer,
+                      char const *trailer,
                       int trailer_size);
 
-  void receive_file (const char *filename,
+  void receive_file (char const *filename,
                      void *initial_data,
                      int initial_data_length,
                      int entire_length);
 
-  void send_confirmation_message (const char *buffer,
+  void send_confirmation_message (char const *buffer,
                                   int length);
 
-  void send_error_message (const char *buffer,
+  void send_error_message (char const *buffer,
                            int length);
 
 protected:
-  virtual void send_message (const char *buffer,
+  virtual void send_message (char const *buffer,
                              int length);
 
   ACE_HANDLE handle_;
@@ -185,21 +185,21 @@ public:
 
   void read (ACE_Message_Block& mb, int size);
 
-  void transmit_file (const char *filename,
-                      const char *header,
+  void transmit_file (char const *filename,
+                      char const *header,
                       int header_size,
-                      const char *trailer,
+                      char const *trailer,
                       int trailer_size);
 
-  void receive_file (const char *filename,
+  void receive_file (char const *filename,
                      void *initial_data,
                      int initial_data_length,
                      int entire_length);
 
-  void send_confirmation_message (const char *buffer,
+  void send_confirmation_message (char const *buffer,
                                   int length);
 
-  void send_error_message (const char *buffer,
+  void send_error_message (char const *buffer,
                            int length);
 
 protected:
@@ -209,21 +209,21 @@ protected:
     ERROR_MESSAGE
   };
 
-  virtual void send_message (const char *buffer,
+  virtual void send_message (char const *buffer,
                              int length,
                              int act);
 
   /// This method will be called when an asynchronous read completes on
   /// a stream.
-  virtual void handle_read_stream (const ACE_Asynch_Read_Stream::Result &result);
+  virtual void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result);
 
   /// This method will be called when an asynchronous write completes
   /// on a stream.
-  virtual void handle_write_stream (const ACE_Asynch_Write_Stream::Result &result);
+  virtual void handle_write_stream (ACE_Asynch_Write_Stream::Result const &result);
 
   /// This method will be called when an asynchronous transmit file
   /// completes.
-  virtual void handle_transmit_file (const ACE_Asynch_Transmit_File::Result &result);
+  virtual void handle_transmit_file (ACE_Asynch_Transmit_File::Result const &result);
 };
 
 #endif /* ACE_HAS_WIN32_OVERLAPPED_IO */
@@ -257,25 +257,25 @@ public:
 
   void read (ACE_Message_Block& mb, int size);
 
-  void transmit_file (const char *filename,
-                      const char *header,
+  void transmit_file (char const *filename,
+                      char const *header,
                       int header_size,
-                      const char *trailer,
+                      char const *trailer,
                       int trailer_size);
 
-  void receive_file (const char *filename,
+  void receive_file (char const *filename,
                      void *initial_data,
                      int initial_data_length,
                      int entire_length);
 
-  void send_confirmation_message (const char *buffer,
+  void send_confirmation_message (char const *buffer,
                                   int length);
 
-  void send_error_message (const char *buffer,
+  void send_error_message (char const *buffer,
                            int length);
 
 protected:
-  virtual void send_message (const char *buffer, int length);
+  virtual void send_message (char const *buffer, int length);
 
   ACE_HANDLE handle_;
 };

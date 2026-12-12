@@ -133,13 +133,13 @@ ACE_Arg_Shifter_T<CHAR_TYPE>::cur_arg_strncasecmp (CHAR_TYPE const *flag)
   if (!this->is_anything_left ())
     return -1;
 
-  const size_t flag_length = ACE_OS::strlen (flag);
+  size_t const flag_length = ACE_OS::strlen (flag);
   CHAR_TYPE const *arg = this->temp_[this->current_index_];
 
   if (ACE_OS::strncasecmp (arg, flag, flag_length) != 0)
     return -1;
 
-  const size_t arg_length = ACE_OS::strlen (arg);
+  size_t const arg_length = ACE_OS::strlen (arg);
   size_t remaining = flag_length;
   while (remaining < arg_length && arg[remaining] == CHAR_TYPE (' '))
     ++remaining;

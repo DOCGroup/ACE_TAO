@@ -10,7 +10,7 @@
 
 
 ACEXML_CharStream*
-ACEXML_StreamFactory::create_stream (const ACEXML_Char* uri)
+ACEXML_StreamFactory::create_stream (ACEXML_Char const* uri)
 {
   if (uri == 0)
     return 0;

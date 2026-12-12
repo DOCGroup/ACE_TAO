@@ -40,7 +40,7 @@ public:
   /// Constructor
   TAO_CEC_TypedProxyPushConsumer (
       TAO_CEC_TypedEventChannel* typed_event_channel,
-      const ACE_Time_Value &timeout);
+      ACE_Time_Value const &timeout);
 
   /// Destructor
   ~TAO_CEC_TypedProxyPushConsumer () override;
@@ -71,7 +71,7 @@ public:
 
   void push (CORBA::Any const &event) override;
 
-  virtual void invoke (const TAO_CEC_TypedEvent& typed_event);
+  virtual void invoke (TAO_CEC_TypedEvent const& typed_event);
 
   void disconnect_push_consumer () override;
 

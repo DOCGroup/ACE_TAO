@@ -17,7 +17,7 @@
 
 //----------------------------------------------------------------------------
 
-Obj_Module::Obj_Module (const ACE_CString &name, int cap)
+Obj_Module::Obj_Module (ACE_CString const &name, int cap)
   : name_ (name),
     imports_(cap),
     exports_(cap),
@@ -86,7 +86,7 @@ Obj_Module::read_line (ACE_HANDLE src, ACE_Message_Block **buf)
 }
 
 void
-Obj_Module::add_source(const char *p, int imports_only)
+Obj_Module::add_source(char const *p, int imports_only)
 {
   ACE_Process nmproc;
   ACE_Process_Options nm_opts;

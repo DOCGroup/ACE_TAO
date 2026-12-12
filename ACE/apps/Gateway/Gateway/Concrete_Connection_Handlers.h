@@ -29,7 +29,7 @@
 class Supplier_Handler : public Connection_Handler
 {
 public:
-  Supplier_Handler (const Connection_Config_Info &);
+  Supplier_Handler (Connection_Config_Info const &);
 
 protected:
   // = All the following methods are upcalls, so they can be protected.
@@ -65,7 +65,7 @@ protected:
 class Consumer_Handler : public Connection_Handler
 {
 public:
-  Consumer_Handler (const Connection_Config_Info &);
+  Consumer_Handler (Connection_Config_Info const &);
 
   /// Send an event to a Consumer (may be queued if necessary).
   virtual int put (ACE_Message_Block *event,
@@ -93,7 +93,7 @@ protected:
 class Thr_Consumer_Handler : public Consumer_Handler
 {
 public:
-  Thr_Consumer_Handler (const Connection_Config_Info &);
+  Thr_Consumer_Handler (Connection_Config_Info const &);
 
   /// Initialize the threaded Consumer_Handler object and spawn a new
   /// thread.
@@ -132,7 +132,7 @@ private:
 class Thr_Supplier_Handler : public Supplier_Handler
 {
 public:
-  Thr_Supplier_Handler (const Connection_Config_Info &pci);
+  Thr_Supplier_Handler (Connection_Config_Info const &pci);
 
   /// Initialize the object and spawn a new thread.
   virtual int open (void *);

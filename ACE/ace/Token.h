@@ -86,7 +86,7 @@ public:
   };
 
   /// Constructor
-  ACE_Token (const ACE_TCHAR *name = nullptr, void * = 0);
+  ACE_Token (ACE_TCHAR const *name = nullptr, void * = 0);
 
   /// Destructor
   virtual ~ACE_Token ();

@@ -15,7 +15,7 @@
 #include "ace/OS_NS_ctype.h"
 #include <cstring>
 
-static const char prefix_[] = "uiop";
+static char const prefix_[] = "uiop";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -25,9 +25,9 @@ TAO_UIOP_Profile::object_key_delimiter () const
   return TAO_UIOP_Profile::object_key_delimiter_;
 }
 
-TAO_UIOP_Profile::TAO_UIOP_Profile (const ACE_UNIX_Addr &addr,
-                                    const TAO::ObjectKey &object_key,
-                                    const TAO_GIOP_Message_Version &version,
+TAO_UIOP_Profile::TAO_UIOP_Profile (ACE_UNIX_Addr const &addr,
+                                    TAO::ObjectKey const &object_key,
+                                    TAO_GIOP_Message_Version const &version,
                                     TAO_ORB_Core *orb_core)
   : TAO_Profile (TAO_TAG_UIOP_PROFILE,
                  orb_core,
@@ -37,10 +37,10 @@ TAO_UIOP_Profile::TAO_UIOP_Profile (const ACE_UNIX_Addr &addr,
 {
 }
 
-TAO_UIOP_Profile::TAO_UIOP_Profile (const char *,
-                                    const TAO::ObjectKey &object_key,
-                                    const ACE_UNIX_Addr &addr,
-                                    const TAO_GIOP_Message_Version &version,
+TAO_UIOP_Profile::TAO_UIOP_Profile (char const *,
+                                    TAO::ObjectKey const &object_key,
+                                    ACE_UNIX_Addr const &addr,
+                                    TAO_GIOP_Message_Version const &version,
                                     TAO_ORB_Core *orb_core)
   : TAO_Profile (TAO_TAG_UIOP_PROFILE,
                  orb_core,
@@ -87,7 +87,7 @@ TAO_UIOP_Profile::endpoint_count () const
 }
 
 void
-TAO_UIOP_Profile::parse_string_i (const char *string)
+TAO_UIOP_Profile::parse_string_i (char const *string)
 {
   if (!string || !*string)
     {
@@ -170,16 +170,16 @@ TAO_UIOP_Profile::parse_string_i (const char *string)
 }
 
 CORBA::Boolean
-TAO_UIOP_Profile::do_is_equivalent (const TAO_Profile *other_profile)
+TAO_UIOP_Profile::do_is_equivalent (TAO_Profile const *other_profile)
 {
-  const TAO_UIOP_Profile *op =
-    dynamic_cast <const TAO_UIOP_Profile *> (other_profile);
+  TAO_UIOP_Profile const *op =
+    dynamic_cast <TAO_UIOP_Profile const *> (other_profile);
 
   if (op == nullptr)
     return false;
 
   // Check endpoints equivalence.
-  const TAO_UIOP_Endpoint *other_endp = &op->endpoint_;
+  TAO_UIOP_Endpoint const *other_endp = &op->endpoint_;
   for (TAO_UIOP_Endpoint *endp = &this->endpoint_;
        endp != nullptr;
        endp = endp->next_)
@@ -208,7 +208,7 @@ TAO_UIOP_Profile::hash (CORBA::ULong max)
   hashval += this->version_.minor;
   hashval += this->tag ();
 
-  const TAO::ObjectKey &ok =
+  TAO::ObjectKey const &ok =
     this->ref_object_key_->object_key ();
 
   if (ok.length () >= 4)
@@ -253,7 +253,7 @@ TAO_UIOP_Profile::to_string () const
 
   char * buf = CORBA::string_alloc (buflen);
 
-  static const char digits [] = "0123456789";
+  static char const digits [] = "0123456789";
 
   ACE_OS::sprintf (buf,
                    "corbaloc:%s:%c.%c@%s%c%s",
@@ -266,7 +266,7 @@ TAO_UIOP_Profile::to_string () const
   return buf;
 }
 
-const char *
+char const *
 TAO_UIOP_Profile::prefix ()
 {
   return ::prefix_;
@@ -376,10 +376,10 @@ TAO_UIOP_Profile::decode_endpoints ()
 
   if (this->tagged_components_.get_component (tagged_component))
     {
-      const CORBA::Octet *buf =
+      CORBA::Octet const *buf =
         tagged_component.component_data.get_buffer ();
 
-      TAO_InputCDR in_cdr (reinterpret_cast <const char*>(buf),
+      TAO_InputCDR in_cdr (reinterpret_cast <char const*>(buf),
                            tagged_component.component_data.length ());
 
       // Extract the Byte Order.

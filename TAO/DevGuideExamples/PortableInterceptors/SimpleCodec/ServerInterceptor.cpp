@@ -5,7 +5,7 @@
 
 const IOP::ServiceId service_id = 0xdeed;
 const CORBA::Long allowed_gid[4] = { 9006, 9007, 9008 };
-const char* restricted_interfaces[1] = {"IDL:Messenger:1.0"};
+char const* restricted_interfaces[1] = {"IDL:Messenger:1.0"};
 
 ServerInterceptor::ServerInterceptor (IOP::CodecFactory_var cf)
   : myname_ ("Server_Authentication_Interceptor")

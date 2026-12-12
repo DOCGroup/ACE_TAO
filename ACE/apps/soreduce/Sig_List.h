@@ -20,16 +20,16 @@ class Sig_List {
 public:
   Sig_List (int cap = 500);
   ~Sig_List ();
-  void add (const ACE_CString &s);
-  void add (const Sig_List &other);
+  void add (ACE_CString const &s);
+  void add (Sig_List const &other);
   void remove (const Signature &s);
   void remove_current ();
 
-  int index_of (const Signature *s);
-  int index_of (const ACE_CString &s);
+  int index_of (Signature const *s);
+  int index_of (ACE_CString const &s);
   int hasmore();
-  const Signature *first();
-  const Signature *next();
+  Signature const *first();
+  Signature const *next();
 
   int modified ();
   int size();

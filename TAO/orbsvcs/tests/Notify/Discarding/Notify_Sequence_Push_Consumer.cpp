@@ -22,7 +22,7 @@ static const TimeBase::TimeT PACING = 20 * 1000 * 10000;
 static const int FIRST_SLEEP_SECS = 1;
 
 Notify_Sequence_Push_Consumer::Notify_Sequence_Push_Consumer (
-                                            const char* name,
+                                            char const* name,
                                             CORBA::Short policy,
                                             Notify_Test_Client& client,
                                             int sent)
@@ -77,7 +77,7 @@ Notify_Sequence_Push_Consumer::_connect (
 
 void
 Notify_Sequence_Push_Consumer::push_structured_events (
-                          const CosNotification::EventBatch& events)
+                          CosNotification::EventBatch const& events)
 {
   ++count_;
 

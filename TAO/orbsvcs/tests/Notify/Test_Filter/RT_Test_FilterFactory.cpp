@@ -39,14 +39,14 @@ TAO_Notify_Tests_RT_Test_FilterFactory::destroy ()
         this->filter_poa_->servant_to_id (this);
       this->filter_poa_->deactivate_object (id.in());
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
 
 }
 
 CosNotifyFilter::Filter_ptr
-TAO_Notify_Tests_RT_Test_FilterFactory::create_filter (const char *constraint_grammar)
+TAO_Notify_Tests_RT_Test_FilterFactory::create_filter (char const *constraint_grammar)
 {
   if (TAO_debug_level)
     ACE_DEBUG ((LM_DEBUG, "(%P, %t)In TAO_Notify_Tests_RT_Test_FilterFactory::create_filter\n"));
@@ -76,8 +76,8 @@ TAO_Notify_Tests_RT_Test_FilterFactory::create_filter (const char *constraint_gr
 }
 
 CosNotifyFilter::MappingFilter_ptr
-TAO_Notify_Tests_RT_Test_FilterFactory::create_mapping_filter (const char * /*constraint_grammar*/,
-                                                  const CORBA::Any & /*default_value*/
+TAO_Notify_Tests_RT_Test_FilterFactory::create_mapping_filter (char const * /*constraint_grammar*/,
+                                                  CORBA::Any const & /*default_value*/
                                                   )
 {
   throw CORBA::NO_IMPLEMENT ();
@@ -90,7 +90,7 @@ TAO_Notify_Tests_RT_Test_FilterFactory::get_filter_id (CosNotifyFilter::Filter_p
 }
 
 CosNotifyFilter::Filter_ptr
-TAO_Notify_Tests_RT_Test_FilterFactory::get_filter (const TAO_Notify_Object::ID& /*id*/)
+TAO_Notify_Tests_RT_Test_FilterFactory::get_filter (TAO_Notify_Object::ID const& /*id*/)
 {
   throw CORBA::NO_IMPLEMENT ();
 }

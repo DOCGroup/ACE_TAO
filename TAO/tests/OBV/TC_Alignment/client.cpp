@@ -1,7 +1,7 @@
 #include "testC.h"
 #include "ace/Get_Opt.h"
 
-static const ACE_TCHAR *ior_input_file = ACE_TEXT("file://test.ior");
+static ACE_TCHAR const *ior_input_file = ACE_TEXT("file://test.ior");
 
 static obvmod::tcOffset1 *vt1 = 0;
 static obvmod::tcOffset003 *vt3 = 0;
@@ -196,7 +196,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("exception:");
       return 1;

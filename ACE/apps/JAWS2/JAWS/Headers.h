@@ -25,16 +25,16 @@
 class JAWS_Export JAWS_Header_Data
 {
 public:
-  JAWS_Header_Data (const char *name, const char *value = 0, int type = 0);
-  JAWS_Header_Data (const char *name, int type, const char *value = 0);
+  JAWS_Header_Data (char const *name, char const *value = 0, int type = 0);
+  JAWS_Header_Data (char const *name, int type, char const *value = 0);
   ~JAWS_Header_Data ();
 
-  const char * header_name () const;
-  const char * header_value () const;
+  char const * header_name () const;
+  char const * header_value () const;
   int header_type () const;
 
-  void header_name (const char *name);
-  void header_value (const char *value);
+  void header_name (char const *name);
+  void header_value (char const *value);
   void header_type (int type);
 
 private:
@@ -55,15 +55,15 @@ public:
   int insert (JAWS_Header_Data *new_data);
   // insert the new data 0 -> success, -1 -> failure
 
-  JAWS_Header_Data * find (const char *const &header_name);
+  JAWS_Header_Data * find (char const *const &header_name);
   // find always begins from the beginning of the list
   // result is NULL if not found
 
-  JAWS_Header_Data * find_next (const char *const &header_name);
+  JAWS_Header_Data * find_next (char const *const &header_name);
   // behaves like find, but from where that last find left off
   // result is NULL if not found
 
-  void remove_all (const char *const &header_name);
+  void remove_all (char const *const &header_name);
   // remove all headers from list that match header_name
 
   JAWS_Header_Table_Iterator &iter ();

@@ -49,7 +49,7 @@ public:
   void sample (ACE_UINT64 value);
 
   /// Update the values to reflect the stats in @a rhs.
-  void accumulate (const ACE_Basic_Stats &rhs);
+  void accumulate (ACE_Basic_Stats const &rhs);
 
   /// Dump all the samples
   /**
@@ -58,7 +58,7 @@ public:
    * high resolution timer samples are acquired in clock ticks, but often
    * presented in microseconds.
    */
-  void dump_results (const ACE_TCHAR *msg,
+  void dump_results (ACE_TCHAR const *msg,
                      scale_factor_type scale_factor) const;
 
   /// The number of samples

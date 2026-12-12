@@ -11,7 +11,7 @@ namespace Kokyu
 template <class DSRT_Scheduler_Traits>
 ACE_INLINE
 DSRT_Dispatch_Item<DSRT_Scheduler_Traits>::
-DSRT_Dispatch_Item (Guid_t guid, const DSRT_QoSDescriptor& qos)
+DSRT_Dispatch_Item (Guid_t guid, DSRT_QoSDescriptor const& qos)
   :guid_ (guid), qos_ (qos)
 {
 }
@@ -51,7 +51,7 @@ thread_handle (ACE_hthread_t &handle)
 template <class DSRT_Scheduler_Traits>
 ACE_INLINE void
 DSRT_Dispatch_Item<DSRT_Scheduler_Traits>::
-insertion_time (const ACE_Time_Value& tv)
+insertion_time (ACE_Time_Value const& tv)
 {
   this->insertion_time_ = tv;
 }

@@ -194,7 +194,7 @@ MT_Server::init (int argc,
       if (TAO_debug_level > 0)
         ACE_DEBUG ((LM_DEBUG, "We have a proper reference to the Object.\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("MT_Client::init");
       return -1;
@@ -233,7 +233,7 @@ MT_Server::~MT_Server ()
       if (this->orb_manager_ptr_)
         this->orb_manager_ptr_->deactivate_under_child_poa (this->str_.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("MT_Client::~MT_Client");
     }
@@ -268,7 +268,7 @@ MT_Server::run_ORB_briefly ()
                                            tmp.in ());
             }
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("MT_Server::run_ORB_briefly");
           return -1;

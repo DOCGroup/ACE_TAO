@@ -77,15 +77,15 @@ class TAO_HTTP_Reader : public TAO_HTTP_Handler
 public:
   TAO_HTTP_Reader (ACE_Message_Block *mb,
                    ACE_TCHAR *filename,
-                   const char *request_prefix = "GET",
-                   const char *request_suffix = "HTTP/1.0\r\nAccept: HTTP/1.0\r\n\r\n");
+                   char const *request_prefix = "GET",
+                   char const *request_suffix = "HTTP/1.0\r\nAccept: HTTP/1.0\r\n\r\n");
 
 private:
   //NOTE: these functions return -1 on error
   int send_request () override;
   int receive_reply () override;
-  const char *request_prefix_;
-  const char *request_suffix_;
+  char const *request_prefix_;
+  char const *request_suffix_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

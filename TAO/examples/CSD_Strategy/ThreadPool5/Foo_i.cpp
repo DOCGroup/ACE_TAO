@@ -79,7 +79,7 @@ Foo_i::op5()
 
 CORBA::Boolean
 Foo_i::op6 (
-  const char * user_name,
+  char const * user_name,
   char *& message
 )
 {
@@ -93,7 +93,7 @@ Foo_i::op6 (
 
 void
 Foo_i::test_unbounded_string_arg (
-  const char * message
+  char const * message
 )
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_unbounded_string_arg ")
@@ -104,7 +104,7 @@ Foo_i::test_unbounded_string_arg (
 
 void
 Foo_i::test_bounded_string_arg (
-  const char * message
+  char const * message
 )
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_bounded_string_arg ")
@@ -115,7 +115,7 @@ Foo_i::test_bounded_string_arg (
 
 void
 Foo_i::test_fixed_array_arg (
-  const ::Fixed_Array message
+  ::Fixed_Array const message
 )
 {
   for (CORBA::ULong i = 0; i < 20; i++)
@@ -129,7 +129,7 @@ Foo_i::test_fixed_array_arg (
 
 void
 Foo_i::test_bounded_var_size_arg (
-  const ::Bounded_Var_Size & message
+  ::Bounded_Var_Size const & message
 )
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_bounded_var_size_arg ")
@@ -140,7 +140,7 @@ Foo_i::test_bounded_var_size_arg (
 
 void
 Foo_i::test_unbounded_var_size_arg (
-  const ::Unbounded_Var_Size & message
+  ::Unbounded_Var_Size const & message
 )
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_unbounded_var_size_arg ")
@@ -151,7 +151,7 @@ Foo_i::test_unbounded_var_size_arg (
 
 void
 Foo_i::test_fixed_size_arg (
-  const ::TimeOfDay & t
+  ::TimeOfDay const & t
 )
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_fixed_size_arg ")
@@ -161,7 +161,7 @@ Foo_i::test_fixed_size_arg (
 
 void
 Foo_i::test_fixed_size_arg_two_way (
-  const ::TimeOfDay & t
+  ::TimeOfDay const & t
 )
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_fixed_size_arg_two_way ")
@@ -171,7 +171,7 @@ Foo_i::test_fixed_size_arg_two_way (
 
 void
 Foo_i::test_var_array_arg (
-  const ::Var_Array messages
+  ::Var_Array const messages
 )
 {
   ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)Foo_i::test_var_array_arg ")

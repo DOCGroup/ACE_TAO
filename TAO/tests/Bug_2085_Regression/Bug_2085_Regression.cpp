@@ -14,14 +14,14 @@ test_string_to_object (CORBA::ORB_ptr orb, char const *ior, CORBA::ULong minor)
       // Get the object reference with the IOR
       CORBA::Object_var object = orb->string_to_object (ior);
     }
-  catch (const CORBA::BAD_PARAM& ex)
+  catch (CORBA::BAD_PARAM const& ex)
     {
       if ((ex.minor () & 0xFFFU) == minor)
         {
           succeed = true;
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
 
@@ -65,7 +65,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   "%s successful\n",
                   argv [0]));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught");
       retval = -1;

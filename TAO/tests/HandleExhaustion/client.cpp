@@ -73,7 +73,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             test->simple ();
             break;
           }
-        catch (const CORBA::COMM_FAILURE&)
+        catch (CORBA::COMM_FAILURE const&)
           {
             cout << "Client: simple raised COMMFAIL, i = " << i << endl;
             ACE_OS::sleep (1);
@@ -86,7 +86,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

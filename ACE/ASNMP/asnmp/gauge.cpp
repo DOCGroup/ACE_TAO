@@ -35,7 +35,7 @@ Gauge32::Gauge32( const unsigned long i):SnmpUInt32(i)
 }
 
 // copy constructor
-Gauge32::Gauge32 ( const Gauge32 &g)
+Gauge32::Gauge32 ( Gauge32 const &g)
   : SnmpUInt32 (g)
 { this->smival.value.uNumber = g.smival.value.uNumber;
      smival.syntax = sNMP_SYNTAX_GAUGE32;
@@ -54,7 +54,7 @@ SmiUINT32 Gauge32::get_syntax()
 }
 
 // overloaded assignment
-Gauge32& Gauge32::operator=( const Gauge32 &uli)
+Gauge32& Gauge32::operator=( Gauge32 const &uli)
 {
   this->smival.value.uNumber = uli.smival.value.uNumber;
      return *this;

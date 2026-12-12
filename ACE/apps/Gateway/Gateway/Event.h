@@ -88,7 +88,7 @@ public:
   {
   }
 
-  bool operator== (const Event_Key &event_addr) const
+  bool operator== (Event_Key const &event_addr) const
   {
     return this->connection_id_ == event_addr.connection_id_
       && this->type_ == event_addr.type_;

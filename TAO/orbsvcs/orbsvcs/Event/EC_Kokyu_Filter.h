@@ -47,7 +47,7 @@ public:
    * It assumes ownership of the @a body, makes a copy of the other
    * parameters
    */
-  TAO_EC_Kokyu_Filter (const char* name,
+  TAO_EC_Kokyu_Filter (char const* name,
                        RtecScheduler::handle_t rt_info,
                        RtecScheduler::Scheduler_ptr scheduler,
                        TAO_EC_Filter* body,

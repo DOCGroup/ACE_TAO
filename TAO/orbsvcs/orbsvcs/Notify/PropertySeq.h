@@ -40,10 +40,10 @@ public:
   ~TAO_Notify_PropertySeq ();
 
   /// Return 0 on success, -1 on error.
-  int init (const CosNotification::PropertySeq& prop_seq);
+  int init (CosNotification::PropertySeq const& prop_seq);
 
   /// Find the <value> for property <name>. Returns 0 on success.
-  int find (const char* name, CosNotification::PropertyValue& value) const;
+  int find (char const* name, CosNotification::PropertyValue& value) const;
 
   /// Return -1 on error.
   int populate (CosNotification::PropertySeq_var& prop_seq) const;
@@ -54,7 +54,7 @@ public:
 protected:
   /// Add the value. Used by subclasses to initialize the property map from their
   /// member variables.
-  void add(const ACE_CString& name, const CORBA::Any& val);
+  void add(ACE_CString const& name, CORBA::Any const& val);
 
 protected:
   /// Property Map.

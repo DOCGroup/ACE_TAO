@@ -52,7 +52,7 @@ public:
         {
           ++ i;
           ACE_DEBUG((LM_DEBUG, ACE_TEXT("(%P|%t)======client calling server1 sayHello %d\n"), i));
-          const char* pMsg = " server1 say Hello";
+          char const* pMsg = " server1 say Hello";
           hello->sayHello(pMsg);
           ACE_OS::sleep(2);
 
@@ -62,7 +62,7 @@ public:
             reconnected = true;
           }
         }
-        catch (const CORBA::TRANSIENT &)
+        catch (CORBA::TRANSIENT const &)
         {
           caught_exception = true;
           if (TAO_debug_level > 0) {

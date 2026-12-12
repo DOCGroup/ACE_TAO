@@ -75,19 +75,19 @@ public:
   virtual int shutdown ();
 
   virtual void save_persistent (TAO_Notify::Topology_Saver& saver);
-  virtual TAO_Notify::Topology_Object* load_child (const ACE_CString &type,
-    CORBA::Long id, const TAO_Notify::NVPList& attrs);
+  virtual TAO_Notify::Topology_Object* load_child (ACE_CString const &type,
+    CORBA::Long id, TAO_Notify::NVPList const& attrs);
   virtual void reconnect ();
 
   virtual void validate ();
 
   void set_default (bool is_default);
   bool is_default () const;
-  virtual void load_attrs(const TAO_Notify::NVPList& attrs);
+  virtual void load_attrs(TAO_Notify::NVPList const& attrs);
 
 protected:
   void save_attrs (TAO_Notify::NVPList& attrs);
-  virtual const char * get_admin_type_name () const = 0;
+  virtual char const * get_admin_type_name () const = 0;
 
   using TAO_Notify_Proxy_Container = TAO_Notify_Container_T<TAO_Notify_Proxy>;
 

@@ -44,60 +44,60 @@ public:
   ACEXML_Attribute ();
 
   /// Copy constructor.
-  ACEXML_Attribute (const ACEXML_Attribute &attr);
+  ACEXML_Attribute (ACEXML_Attribute const &attr);
 
   /// Initialize all constructor.
-  ACEXML_Attribute (const ACEXML_Char *uri,
-                    const ACEXML_Char *localName,
-                    const ACEXML_Char *qName,
-                    const ACEXML_Char *type,
-                    const ACEXML_Char *value);
+  ACEXML_Attribute (ACEXML_Char const *uri,
+                    ACEXML_Char const *localName,
+                    ACEXML_Char const *qName,
+                    ACEXML_Char const *type,
+                    ACEXML_Char const *value);
 
   /// Destructor.
   ~ACEXML_Attribute ();
 
   /// Set all members.
-  void setAttribute (const ACEXML_Char *uri,
-                     const ACEXML_Char *localName,
-                     const ACEXML_Char *qName,
-                     const ACEXML_Char *type,
-                     const ACEXML_Char *value);
+  void setAttribute (ACEXML_Char const *uri,
+                     ACEXML_Char const *localName,
+                     ACEXML_Char const *qName,
+                     ACEXML_Char const *type,
+                     ACEXML_Char const *value);
 
   /// Get \a uri_.
-  const ACEXML_Char *uri () const;
+  ACEXML_Char const *uri () const;
 
   /// Set \a uri_.
-  void uri (const ACEXML_Char *uri);
+  void uri (ACEXML_Char const *uri);
 
   /// Get \a localName_.
-  const ACEXML_Char *localName () const;
+  ACEXML_Char const *localName () const;
 
   /// Set \a localName_.
-  void localName (const ACEXML_Char *localName);
+  void localName (ACEXML_Char const *localName);
 
   /// Get \a qName_.
-  const ACEXML_Char *qName () const;
+  ACEXML_Char const *qName () const;
 
   /// Set \a qName_.
-  void qName (const ACEXML_Char *qName);
+  void qName (ACEXML_Char const *qName);
 
   /// Get \a type_.
-  const ACEXML_Char *type () const;
+  ACEXML_Char const *type () const;
 
   /// Set \a type_.
-  void type (const ACEXML_Char *type);
+  void type (ACEXML_Char const *type);
 
   /// Get \a value_.
-  const ACEXML_Char *value () const;
+  ACEXML_Char const *value () const;
 
   /// Set \a value_.
-  void value (const ACEXML_Char *value);
+  void value (ACEXML_Char const *value);
 
   /// Assignment operator.
-  ACEXML_Attribute &operator= (const ACEXML_Attribute &rhs);
+  ACEXML_Attribute &operator= (ACEXML_Attribute const &rhs);
 
   /// Comparison operator.
-  bool operator!= (const ACEXML_Attribute&rhs) const;
+  bool operator!= (ACEXML_Attribute const&rhs) const;
 
 private:
   /// Namespace URI of an attribute
@@ -146,26 +146,26 @@ public:
    * Initialize an AttributesImpl that holds @a size attributes.
    */
   ACEXML_AttributesImpl (int size = ACEXML_AttributesImpl_Default_Size);
-  ACEXML_AttributesImpl (const ACEXML_AttributesImpl &attrs);
+  ACEXML_AttributesImpl (ACEXML_AttributesImpl const &attrs);
   virtual ~ACEXML_AttributesImpl ();
 
   /**
    * Add a new attribute using the argument(s) supplied.
    * Return -1 if an attribute with the same name already exists.
    */
-  virtual int addAttribute (const ACEXML_Char *uri,
-                            const ACEXML_Char *localName,
-                            const ACEXML_Char *qName,
-                            const ACEXML_Char *type,
-                            const ACEXML_Char *value);
-  virtual int addAttribute (const ACEXML_Attribute &att);
+  virtual int addAttribute (ACEXML_Char const *uri,
+                            ACEXML_Char const *localName,
+                            ACEXML_Char const *qName,
+                            ACEXML_Char const *type,
+                            ACEXML_Char const *value);
+  virtual int addAttribute (ACEXML_Attribute const &att);
 
   /**
    *  Check for duplicate attributes.
    */
-  virtual int isDuplicate (const ACEXML_Char *uri,
-                              const ACEXML_Char *localName,
-                              const ACEXML_Char *qName);
+  virtual int isDuplicate (ACEXML_Char const *uri,
+                              ACEXML_Char const *localName,
+                              ACEXML_Char const *qName);
   /**
    * Remove an attribute from the array.  Notice that this
    * operation can invalidate previously acquired @a index
@@ -178,14 +178,14 @@ public:
    * Look up the index of an attribute by XML 1.0 qualified name.
    * Return -1 if we fail to find a match.
    */
-  virtual int getIndex (const ACEXML_Char *qName);
+  virtual int getIndex (ACEXML_Char const *qName);
 
   /**
    * Look up the index of an attribute by Namespace name.
    * Return -1 if we fail to find a match.
    */
-  virtual int getIndex (const ACEXML_Char *uri,
-                        const ACEXML_Char *localPart);
+  virtual int getIndex (ACEXML_Char const *uri,
+                        ACEXML_Char const *localPart);
 
   /**
    * Return the number of attributes in the list.
@@ -196,103 +196,103 @@ public:
    * Look up an attribute's local name by index.
    * Return 0 if index is out of range.
    */
-  virtual const ACEXML_Char *getLocalName (size_t index);
+  virtual ACEXML_Char const *getLocalName (size_t index);
 
   /**
    * Look up an attribute's XML 1.0 qualified name by index.
    * Return 0 if index is out of range.
    */
-  virtual const ACEXML_Char *getQName (size_t index);
+  virtual ACEXML_Char const *getQName (size_t index);
 
   /**
    * Look up an attribute's type by index.
    * Return 0 if index is out of range.
    */
-  virtual const ACEXML_Char *getType (size_t index);
+  virtual ACEXML_Char const *getType (size_t index);
 
   /**
    * Look up an attribute's type by XML 1.0 qualified name.
    * Return 0 if we fail to find a match.
    */
-  virtual const ACEXML_Char *getType (const ACEXML_Char *qName);
+  virtual ACEXML_Char const *getType (ACEXML_Char const *qName);
 
   /**
    * Look up an attribute's type by Namespace name.
    * Return 0 if we fail to find a match.
    */
-  virtual const ACEXML_Char *getType (const ACEXML_Char *uri,
-                                      const ACEXML_Char *localPart);
+  virtual ACEXML_Char const *getType (ACEXML_Char const *uri,
+                                      ACEXML_Char const *localPart);
 
   /**
    * Look up an attribute's Namespace URI by index.
    * Return 0 if index is out of range.
    */
-  virtual const ACEXML_Char *getURI (size_t index);
+  virtual ACEXML_Char const *getURI (size_t index);
 
   /**
    * Look up an attribute's value by index.
    * Return 0 if index is out of range.
    */
-  virtual const ACEXML_Char *getValue (size_t index);
+  virtual ACEXML_Char const *getValue (size_t index);
 
   /**
    * Look up an attribute's value by XML 1.0 qualified name.
    * Return 0 if we fail to find a match.
    */
-  virtual const ACEXML_Char *getValue (const ACEXML_Char *qName);
+  virtual ACEXML_Char const *getValue (ACEXML_Char const *qName);
 
   /**
    * Look up an attribute's value by Namespace name.
    * Return 0 if we fail to find a match.
    */
-  virtual const ACEXML_Char *getValue (const ACEXML_Char *uri,
-                                       const ACEXML_Char *localPart);
+  virtual ACEXML_Char const *getValue (ACEXML_Char const *uri,
+                                       ACEXML_Char const *localPart);
 
   /**
    * Set an attribute at index.  Return -1 if index is out of
    * range.
    */
   virtual int setAttribute (size_t index,
-                            const ACEXML_Char *uri,
-                            const ACEXML_Char *localName,
-                            const ACEXML_Char *qName,
-                            const ACEXML_Char *type,
-                            const ACEXML_Char *value);
+                            ACEXML_Char const *uri,
+                            ACEXML_Char const *localName,
+                            ACEXML_Char const *qName,
+                            ACEXML_Char const *type,
+                            ACEXML_Char const *value);
 
   /**
    * Set the localName of the attribute at @a index.
    * return -1 if @a index is out of range.
    */
   virtual int setLocalName (size_t index,
-                            const ACEXML_Char *localName);
+                            ACEXML_Char const *localName);
 
   /**
    * Set the qName of the attribute at @a index.
    * return -1 if @a index is out of range.
    */
   virtual int setQName (size_t index,
-                        const ACEXML_Char *qName);
+                        ACEXML_Char const *qName);
 
   /**
    * Set the URI of the attribute at @a index.
    * return -1 if @a index is out of range.
    */
   virtual int setURI (size_t index,
-                      const ACEXML_Char *uri);
+                      ACEXML_Char const *uri);
 
   /**
    * Set the type of the attribute at @a index.
    * return -1 if @a index is out of range.
    */
   virtual int setType (size_t index,
-                       const ACEXML_Char *type);
+                       ACEXML_Char const *type);
 
   /**
    * Set the value of the attribute at @a index.
    * return -1 if @a index is out of range.
    */
   virtual int setValue (size_t index,
-                        const ACEXML_Char *value);
+                        ACEXML_Char const *value);
 private:
   /// Container for all attributes.
   ACEXML_Attribute_Array attrs_;

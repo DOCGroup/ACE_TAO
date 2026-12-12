@@ -24,7 +24,7 @@ TAO_CosNotify_Service::init (int argc, ACE_TCHAR *argv[])
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-  const ACE_TCHAR *current_arg = nullptr;
+  ACE_TCHAR const *current_arg = nullptr;
 
   // Default to an all reactive system.
   int ec_threads = 0;
@@ -372,7 +372,7 @@ TAO_CosNotify_Service::finalize_service (
                 nec->destroy ();
             }
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           // We're shutting things down, so ignore exceptions
         }
@@ -471,7 +471,7 @@ TAO_CosNotify_Service::create_builder ()
 
 CosNotifyChannelAdmin::EventChannelFactory_ptr
 TAO_CosNotify_Service::create (PortableServer::POA_ptr poa,
-                               const char* factory_name)
+                               char const* factory_name)
 {
   return this->builder().build_event_channel_factory (poa, factory_name);
 }

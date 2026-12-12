@@ -42,7 +42,7 @@ public:
 
   /// Open a file and perform preliminary validation to determine whether
   /// the file is complete and valid.
-  bool open (const ACE_TString & file_name);
+  bool open (ACE_TString const & file_name);
 
   ///////////////////////////////////
   // Override Topology_Loader methods
@@ -53,14 +53,14 @@ public:
   /////////////////////////////////////////
   // Override ACEXML_DefaultHandler methods
 
-  virtual void startElement (const ACEXML_Char* namespaceURI,
-    const ACEXML_Char* localName,
-    const ACEXML_Char* qName,
+  virtual void startElement (ACEXML_Char const* namespaceURI,
+    ACEXML_Char const* localName,
+    ACEXML_Char const* qName,
     ACEXML_Attributes* atts);
 
-  virtual void endElement (const ACEXML_Char*,
-    const ACEXML_Char*,
-    const ACEXML_Char* name);
+  virtual void endElement (ACEXML_Char const*,
+    ACEXML_Char const*,
+    ACEXML_Char const* name);
 
 private:
   /// The name of the file from which data is read.

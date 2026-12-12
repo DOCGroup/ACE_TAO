@@ -4,7 +4,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 
-const ACE_TCHAR* filename = ACE_TEXT("test.ior");
+ACE_TCHAR const* filename = ACE_TEXT("test.ior");
 
 class test_impl : public POA_test
 {
@@ -16,14 +16,14 @@ public:
   {
   }
 
-  virtual void one_way (const char * message)
+  virtual void one_way (char const * message)
   {
     ACE_DEBUG ((LM_DEBUG,
                 "One-Way Message = %s\n",
                 message));
   }
 
-  virtual char * two_way (const char * message)
+  virtual char * two_way (char const * message)
   {
     ACE_DEBUG ((LM_DEBUG,
                 "Two-Way Message = %s\n",
@@ -153,7 +153,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

@@ -35,11 +35,11 @@ namespace TAO
                       ::Compression::CompressionLevel compression_level);
 
       virtual void compress (
-          const ::Compression::Buffer &,
+          ::Compression::Buffer const &,
           ::Compression::Buffer &);
 
       virtual void decompress (
-          const ::Compression::Buffer &,
+          ::Compression::Buffer const &,
           ::Compression::Buffer &);
   };
 }

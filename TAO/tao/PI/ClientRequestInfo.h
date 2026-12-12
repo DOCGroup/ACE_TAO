@@ -164,7 +164,7 @@ public:
   /// Add the IOP::ServiceContext to the request (outgoing)
   /// IOP::ServiceContextList.
   void add_request_service_context (
-      const IOP::ServiceContext & service_context,
+      IOP::ServiceContext const & service_context,
       CORBA::Boolean replace) override;
 
   /*

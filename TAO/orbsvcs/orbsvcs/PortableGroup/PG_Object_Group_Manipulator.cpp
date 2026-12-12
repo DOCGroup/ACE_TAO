@@ -50,8 +50,8 @@ PortableServer::ObjectId * TAO::PG_Object_Group_Manipulator::convert_ogid_to_oid
 
 PortableGroup::ObjectGroup_ptr
 TAO::PG_Object_Group_Manipulator::create_object_group (
-  const char * type_id,
-  const char * domain_id,
+  char const * type_id,
+  char const * domain_id,
   PortableGroup::ObjectGroupId & group_id)
 {
    allocate_ogid(group_id);
@@ -60,9 +60,9 @@ TAO::PG_Object_Group_Manipulator::create_object_group (
 
 PortableGroup::ObjectGroup_ptr
 TAO::PG_Object_Group_Manipulator::create_object_group_using_id(
-  const char * type_id,
-  const char * domain_id,
-  const PortableGroup::ObjectGroupId & group_id)
+  char const * type_id,
+  char const * domain_id,
+  PortableGroup::ObjectGroupId const & group_id)
 {
   PortableServer::ObjectId_var oid = convert_ogid_to_oid (group_id);
 
@@ -131,7 +131,7 @@ PortableGroup::ObjectGroup_ptr TAO::PG_Object_Group_Manipulator::remove_profiles
   return this->iorm_->remove_profiles(group, profile);
 }
 
-void dump_membership (const char * label, PortableGroup::ObjectGroup_ptr member)
+void dump_membership (char const * label, PortableGroup::ObjectGroup_ptr member)
 {
   ACE_UNUSED_ARG (label);
   ACE_UNUSED_ARG (member);

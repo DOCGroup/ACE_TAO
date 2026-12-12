@@ -95,16 +95,16 @@ public:
   int valid() const;
 
   /// given error code, return string reason
-  static const char * error_string(int code);
+  static char const * error_string(int code);
 
   /// retrieve a reason string if any of the above commands fail
-  const char * error_string();
+  char const * error_string();
 
   /// for async transaction results
   void result(transaction * t, int rc);
 
   /// allow the host name to be overriden
-  static void override_host_name(const char* name);
+  static void override_host_name(char const* name);
 
   /// returns the overriden host name
   static void get_host_name(char* name, int len);
@@ -113,7 +113,7 @@ protected:
   void check_default_port(UdpTarget& target,unsigned short port=DEF_AGENT_PORT);
   int run_transaction(Pdu& pdu, UdpTarget& target);
   int run_transaction(Pdu& pdu, UdpTarget& target, Snmp_Result * cb);
-  int validate_args(const Pdu& pdu, const UdpTarget& target) const;
+  int validate_args(Pdu const& pdu, UdpTarget const& target) const;
 
   Snmp(const Snmp&);
 

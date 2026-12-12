@@ -87,8 +87,8 @@ class TAO_Event_Serv_Export TAO_CEC_Reactive_ConsumerControl
 public:
   /// Constructor.  It does not assume ownership of the @a event_channel
   /// parameter.
-  TAO_CEC_Reactive_ConsumerControl (const ACE_Time_Value &rate,
-                                    const ACE_Time_Value &timeout,
+  TAO_CEC_Reactive_ConsumerControl (ACE_Time_Value const &rate,
+                                    ACE_Time_Value const &timeout,
                                     unsigned int retries,
                                     TAO_CEC_EventChannel *event_channel,
                                     CORBA::ORB_ptr orb);
@@ -96,8 +96,8 @@ public:
   /// Constructor for the typed ec.
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
   TAO_CEC_Reactive_ConsumerControl (
-      const ACE_Time_Value &rate,
-      const ACE_Time_Value &timeout,
+      ACE_Time_Value const &rate,
+      ACE_Time_Value const &timeout,
       unsigned int retries,
       TAO_CEC_TypedEventChannel *typed_event_channel,
       CORBA::ORB_ptr orb);
@@ -112,8 +112,8 @@ public:
   TAO_CEC_Reactive_ConsumerControl &operator= (TAO_CEC_Reactive_ConsumerControl &&) = delete;
 
   /// Receive the timeout from the adapter
-  void handle_timeout (const ACE_Time_Value &tv,
-                       const void* arg);
+  void handle_timeout (ACE_Time_Value const &tv,
+                       void const* arg);
 
   // = Documented in TAO_CEC_ConsumerControl
   int activate () override;

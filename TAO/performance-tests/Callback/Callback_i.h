@@ -20,7 +20,7 @@ public:
   /// Implement the CORBA methods
   //@{
   void response (Test::TimeStamp,
-                 const Test::Payload &);
+                 Test::Payload const &);
   //@}
 
 private:

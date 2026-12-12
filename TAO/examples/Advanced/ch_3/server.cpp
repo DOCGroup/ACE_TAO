@@ -68,7 +68,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Accept requests
       orb->run ();
     }
-  catch (const CORBA::Exception &)
+  catch (CORBA::Exception const &)
     {
       cerr << "Uncaught CORBA exception" << endl;
       return 1;

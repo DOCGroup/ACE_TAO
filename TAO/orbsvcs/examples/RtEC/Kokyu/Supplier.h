@@ -36,7 +36,7 @@ class Supplier : public POA_RtecEventComm::PushSupplier
 public:
   /// Constructor
   Supplier (RtecEventComm::EventSourceID id,
-            const RtecEventChannelAdmin::ProxyPushConsumer_ptr consumer_proxy);
+            RtecEventChannelAdmin::ProxyPushConsumer_ptr const consumer_proxy);
 
   // = The RtecEventComm::PushSupplier methods
 
@@ -47,7 +47,7 @@ public:
 
 private:
   RtecEventComm::EventSourceID id_;
-  const RtecEventChannelAdmin::ProxyPushConsumer_ptr consumer_proxy_;
+  RtecEventChannelAdmin::ProxyPushConsumer_ptr const consumer_proxy_;
 };
 
 /**
@@ -68,7 +68,7 @@ public:
   // = The RtecEventComm::PushConsumer methods
 
   /// The skeleton methods.
-  virtual void push (const RtecEventComm::EventSet& events);
+  virtual void push (RtecEventComm::EventSet const& events);
   virtual void disconnect_push_consumer ();
 
 private:

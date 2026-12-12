@@ -77,16 +77,16 @@ public:
 
   // Search Methods
 
-  int GET (const KEY &key, JAWS_Cache_Object *&cobj);
+  int GET (KEY const &key, JAWS_Cache_Object *&cobj);
   // Retrieve the object associated with key from cache.  Return 0 on
   // success, -1 on failure.
 
-  int PUT (const KEY &key, const void *data, size_t size,
+  int PUT (KEY const &key, void const *data, size_t size,
            JAWS_Cache_Object *&obj);
   // Inserts or replaces object associated with key into cache.
   // Return 0 on success, -1 on failure.
 
-  int MAKE (const void *data, size_t size, JAWS_Cache_Object *&cobj);
+  int MAKE (void const *data, size_t size, JAWS_Cache_Object *&cobj);
   // Create a cached object, increment reference count.
 
   int TAKE (JAWS_Cache_Object *const &cobj);
@@ -100,11 +100,11 @@ public:
   // Removes lowest priority object from cache.
 
 protected:
-  int GET_i (const KEY &key, JAWS_Cache_Object *&object);
+  int GET_i (KEY const &key, JAWS_Cache_Object *&object);
   // Retrieve the object associated with key from cache.  Return 0 on
   // success, -1 on failure.
 
-  int PUT_i (const KEY &key, const void *data, size_t size,
+  int PUT_i (KEY const &key, void const *data, size_t size,
              JAWS_Cache_Object *&object);
   // Inserts or replaces object associated with key into cache.
   // Return 0 on success, -1 on failure.
@@ -112,7 +112,7 @@ protected:
   int FLUSH_i ();
   // Removes lowest priority object from cache.
 
-  int FLUSH_i (const KEY &key);
+  int FLUSH_i (KEY const &key);
   // Removes object associated with key from cache.
 
   int DROP_i (JAWS_Cache_Object *&cobj);
@@ -146,10 +146,10 @@ public:
   using Cache_Manager = CACHE_MANAGER;
   using Cache_Manager_Singleton = ACE_Singleton<Cache_Manager, ACE_SYNCH_MUTEX>;
 
-  JAWS_Cache_Proxy (const KEY &, Cache_Manager * = 0);
+  JAWS_Cache_Proxy (KEY const &, Cache_Manager * = 0);
   // Corresponds to a GET
 
-  JAWS_Cache_Proxy (const KEY &, DATA *, size_t, Cache_Manager * = 0);
+  JAWS_Cache_Proxy (KEY const &, DATA *, size_t, Cache_Manager * = 0);
   // Corresponds to a U/PUT
 
   virtual ~JAWS_Cache_Proxy ();

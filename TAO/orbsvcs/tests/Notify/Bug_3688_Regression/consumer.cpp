@@ -14,7 +14,7 @@ namespace CosNotifyCommImpl{
     virtual ~ StructuredPushConsumer () {};
 
     void push_structured_event(
-      const CosNotification::StructuredEvent &event)
+      CosNotification::StructuredEvent const &event)
     {
       received_ = true;
       std::cout << "Received an event...," << std::endl;
@@ -30,8 +30,8 @@ namespace CosNotifyCommImpl{
     {};
 
     void offer_change (
-      const CosNotification::EventTypeSeq &,
-      const CosNotification::EventTypeSeq &)
+      CosNotification::EventTypeSeq const &,
+      CosNotification::EventTypeSeq const &)
     {};
 
     bool received_events ()

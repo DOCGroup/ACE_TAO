@@ -220,7 +220,7 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
 
      this->notify_log_->destroy();
      }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Supplier::run");
       return 1;
@@ -267,15 +267,15 @@ Filter_StructuredPushSupplier::disconnect ()
 
 void
 Filter_StructuredPushSupplier::subscription_change
-   (const CosNotification::EventTypeSeq & /*added*/,
-    const CosNotification::EventTypeSeq & /*removed */)
+   (CosNotification::EventTypeSeq const & /*added*/,
+    CosNotification::EventTypeSeq const & /*removed */)
 {
   //No-Op.
 }
 
 void
 Filter_StructuredPushSupplier::send_event
-   (const CosNotification::StructuredEvent& event)
+   (CosNotification::StructuredEvent const& event)
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_consumer_.in ()));
 

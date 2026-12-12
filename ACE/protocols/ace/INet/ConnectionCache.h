@@ -34,16 +34,16 @@ namespace ACE
               ConnectionKey ();
               virtual ~ConnectionKey ();
 
-              bool operator ==(const ConnectionKey& key) const;
+              bool operator ==(ConnectionKey const& key) const;
 
-              bool operator !=(const ConnectionKey& key) const;
+              bool operator !=(ConnectionKey const& key) const;
 
               virtual u_long hash () const = 0;
 
               virtual ConnectionKey* duplicate () const = 0;
 
             protected:
-              virtual bool equal (const ConnectionKey& key) const = 0;
+              virtual bool equal (ConnectionKey const& key) const = 0;
           };
 
         /**
@@ -58,19 +58,19 @@ namespace ACE
           {
             public:
               ConnectionCacheKey ();
-              ConnectionCacheKey (const ConnectionKey& key);
-              ConnectionCacheKey (const ConnectionCacheKey& cachekey);
+              ConnectionCacheKey (ConnectionKey const& key);
+              ConnectionCacheKey (ConnectionCacheKey const& cachekey);
               virtual ~ConnectionCacheKey ();
 
-              ConnectionCacheKey& operator =(const ConnectionCacheKey& cachekey);
+              ConnectionCacheKey& operator =(ConnectionCacheKey const& cachekey);
 
-              bool operator ==(const ConnectionCacheKey& cachekey) const;
+              bool operator ==(ConnectionCacheKey const& cachekey) const;
 
-              bool operator !=(const ConnectionCacheKey& cachekey) const;
+              bool operator !=(ConnectionCacheKey const& cachekey) const;
 
               u_long hash () const;
 
-              const ConnectionKey& key () const;
+              ConnectionKey const& key () const;
 
             private:
               ConnectionKey* key_;
@@ -108,7 +108,7 @@ namespace ACE
               virtual ~ConnectionFactory ();
 
               virtual ConnectionHolder* create_connection (
-                  const ConnectionKey& key) const = 0;
+                  ConnectionKey const& key) const = 0;
           };
 
 
@@ -137,17 +137,17 @@ namespace ACE
 
               ConnectionCacheValue ();
               explicit ConnectionCacheValue (connection_type* connection);
-              ConnectionCacheValue (const ConnectionCacheValue& cacheval);
+              ConnectionCacheValue (ConnectionCacheValue const& cacheval);
 
-              ConnectionCacheValue& operator =(const ConnectionCacheValue& cacheval);
+              ConnectionCacheValue& operator =(ConnectionCacheValue const& cacheval);
 
-              bool operator == (const ConnectionCacheValue& cacheval) const;
+              bool operator == (ConnectionCacheValue const& cacheval) const;
 
-              bool operator != (const ConnectionCacheValue& cacheval) const;
+              bool operator != (ConnectionCacheValue const& cacheval) const;
 
               connection_type* connection ();
 
-              const connection_type* connection () const;
+              connection_type const* connection () const;
 
               void connection (connection_type* conn);
 
@@ -200,28 +200,28 @@ namespace ACE
               /// Returns true if a connection could be successfully
               /// claimed and sets <connection> to the claimed connection.
               /// Returns false otherwise.
-              bool claim_connection(const ConnectionKey& key,
+              bool claim_connection(ConnectionKey const& key,
                                     connection_type*& connection,
-                                    const factory_type& connection_factory,
+                                    factory_type const& connection_factory,
                                     bool wait = true);
 
               /// Release a previously claimed connection making it
               /// available for renewed claiming.
               /// Returns true if the connection was successfully released.
-              bool release_connection(const ConnectionKey& key,
+              bool release_connection(ConnectionKey const& key,
                                     connection_type* connection);
 
               /// Close a previously claimed connection.
               /// Deletes the actual connection object and marks the cache entry
               /// as CLOSED.
               /// Returns true is the connection was successfully closed.
-              bool close_connection(const ConnectionKey& key,
+              bool close_connection(ConnectionKey const& key,
                                     connection_type* connection);
 
               /// Returns true if the cache contains a connection matching
               /// <key>. Cache entries with state CLOSED are not considered.
               /// Returns false otherwise.
-              bool has_connection (const ConnectionKey& key);
+              bool has_connection (ConnectionKey const& key);
 
               /// Unconditionally closes all active connections.
               void close_all_connections ();
@@ -231,21 +231,21 @@ namespace ACE
 
             private:
               /// Updates cache entry state
-              bool set_connection (const ConnectionKey& key,
-                                   const ConnectionCacheValue& cacheval);
+              bool set_connection (ConnectionKey const& key,
+                                   ConnectionCacheValue const& cacheval);
 
               /// Attempts to claim an existing connection.
               /// Returns true and sets @a connection if successful.
               /// Returns false otherwise.
               /// Does not wait when no connection available.
-              bool claim_existing_connection(const ConnectionKey& key,
+              bool claim_existing_connection(ConnectionKey const& key,
                                              connection_type*& connection,
                                              ConnectionCacheValue::State& state);
 
               /// Looks up a matching cache entry for @a key and updates
               /// <cacheval> with the entry state if found.
               /// Returns true if found, false otherwise.
-              bool find_connection (const ConnectionKey& key,
+              bool find_connection (ConnectionKey const& key,
                                     ConnectionCacheValue& cacheval);
 
 

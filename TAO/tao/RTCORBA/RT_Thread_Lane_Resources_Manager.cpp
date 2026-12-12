@@ -80,7 +80,7 @@ TAO_RT_Thread_Lane_Resources_Manager::close_all_transports ()
 }
 
 int
-TAO_RT_Thread_Lane_Resources_Manager::is_collocated (const TAO_MProfile &mprofile)
+TAO_RT_Thread_Lane_Resources_Manager::is_collocated (TAO_MProfile const &mprofile)
 {
   int result =
     this->default_lane_resources_->is_collocated (mprofile);

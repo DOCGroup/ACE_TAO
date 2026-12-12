@@ -53,7 +53,7 @@ public:
 
   /// Accessor methods for the flowname of the callback
   ACE_CString &flowname ();
-  void flowname (const ACE_CString &flowname);
+  void flowname (ACE_CString const &flowname);
 
 private:
   //// Flowname of the callback.
@@ -70,12 +70,12 @@ class Sender_StreamEndPoint : public TAO_Client_StreamEndPoint
 public:
   //// Create the application callback and return its handle to
   //// AVStreams for further application callbacks.
-  int get_callback (const char *flowname,
+  int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
   //// Set protocol object corresponding to the transport protocol
   //// chosen.
-  int set_protocol_object (const char *flowname,
+  int set_protocol_object (char const *flowname,
                            TAO_AV_Protocol_Object *object) override;
 
   //// Perform application specific actions before accepting new

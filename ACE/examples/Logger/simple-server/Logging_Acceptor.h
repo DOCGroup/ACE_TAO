@@ -36,7 +36,7 @@ public:
   Logging_Acceptor () = default;
 
   /// Initialization.
-  int open (const ACE_INET_Addr &a);
+  int open (ACE_INET_Addr const &a);
 
 private:
   // = Demuxing hooks.

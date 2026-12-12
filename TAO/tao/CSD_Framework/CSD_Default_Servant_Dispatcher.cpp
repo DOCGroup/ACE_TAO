@@ -10,9 +10,9 @@ TAO_CSD_Default_Servant_Dispatcher::~TAO_CSD_Default_Servant_Dispatcher () = def
 
 
 TAO_Root_POA *
-TAO_CSD_Default_Servant_Dispatcher::create_Root_POA (const ACE_CString &name,
+TAO_CSD_Default_Servant_Dispatcher::create_Root_POA (ACE_CString const &name,
                                                      PortableServer::POAManager_ptr poa_manager,
-                                                 const TAO_POA_Policy_Set &policies,
+                                                 TAO_POA_Policy_Set const &policies,
                                                  ACE_Lock &lock,
                                                  TAO_SYNCH_MUTEX &thread_lock,
                                                  TAO_ORB_Core &orb_core,

@@ -29,7 +29,7 @@ public:
   void _connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin);
 
 private:
-  void push_structured_events(const CosNotification::EventBatch&);
+  void push_structured_events(CosNotification::EventBatch const&);
 
   ACE_CString name_;
   unsigned int low_;

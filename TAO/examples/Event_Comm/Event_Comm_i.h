@@ -57,11 +57,11 @@ public:
   void set_reactor (ACE_Reactor *reactor);
 
   /// Pass the q event to the <Consumer>.
-  virtual void push (const Event_Comm::Event & event);
+  virtual void push (Event_Comm::Event const & event);
 
   // Disconnect the <Consumer> from the <Notifier>, giving it the
   // @a reason.
-  virtual void disconnect (const char * reason);
+  virtual void disconnect (char const * reason);
 
   /// Set the Shutdown callback.
   void set (ShutdownCallback *_shutdown);
@@ -92,20 +92,20 @@ public:
   Notifier_i (size_t size_hint = Notifier_i::DEFAULT_SIZE);
 
   /// Disconnect all the receivers, giving them the @a reason.
-  virtual void disconnect (const char *reason);
+  virtual void disconnect (char const *reason);
 
   /// Send the @a event to all the consumers who have subscribed and who
   /// match the filtering criteria.
-  virtual void push (const Event_Comm::Event &event);
+  virtual void push (Event_Comm::Event const &event);
 
   /// Subscribe the @a consumer to receive events that match
   /// @a filtering_criteria applied by the <Notifier>.
   virtual void subscribe (Event_Comm::Consumer_ptr Consumer,
-                          const char * filtering_criteria);
+                          char const * filtering_criteria);
 
   /// Unsubscribe the @a Consumer.
  void unsubscribe (Event_Comm::Consumer *consumer,
-                   const char *filtering_criteria);
+                   char const *filtering_criteria);
 
 private:
   typedef ACE_Map_Manager <Event_Comm::Consumer_ptr, Consumer_Entry *, ACE_Null_Mutex>

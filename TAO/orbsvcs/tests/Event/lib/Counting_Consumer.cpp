@@ -1,7 +1,7 @@
 #include "Counting_Consumer.h"
 
 
-EC_Counting_Consumer::EC_Counting_Consumer (const char* name)
+EC_Counting_Consumer::EC_Counting_Consumer (char const* name)
   : event_count (0),
     disconnect_count (0),
     name_ (name)
@@ -10,7 +10,7 @@ EC_Counting_Consumer::EC_Counting_Consumer (const char* name)
 
 void
 EC_Counting_Consumer::connect (RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin,
-                   const RtecEventChannelAdmin::ConsumerQOS &qos)
+                   RtecEventChannelAdmin::ConsumerQOS const &qos)
 {
   // The canonical protocol to connect to the EC
 
@@ -72,7 +72,7 @@ EC_Counting_Consumer::dump_results (int expected_count, int tolerance)
 }
 
 void
-EC_Counting_Consumer::push (const RtecEventComm::EventSet& events)
+EC_Counting_Consumer::push (RtecEventComm::EventSet const& events)
 {
   if (events.length () == 0)
     {

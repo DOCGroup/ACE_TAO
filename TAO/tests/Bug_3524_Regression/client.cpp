@@ -32,10 +32,10 @@ parse_args (int argc, ACE_TCHAR * argv[])
 int
 call_method (::Test::A_ptr server,
              ::Test::A::FailOn where,
-             const char * arg1,
+             char const * arg1,
              ::CORBA::String_out & arg2,
              char *& arg3,
-             const char * error_message)
+             char const * error_message)
 {
   try
     {
@@ -49,11 +49,11 @@ call_method (::Test::A_ptr server,
                   error_message));
       return 1;
     }
-  catch (const CORBA::BAD_PARAM &)
+  catch (CORBA::BAD_PARAM const &)
     {
       // it's ok
     }
-  catch (const CORBA::Exception &)
+  catch (CORBA::Exception const &)
     {
       ACE_ERROR ((LM_ERROR,
                   "ERROR: Wrong %C",
@@ -67,10 +67,10 @@ call_method (::Test::A_ptr server,
 int
 call_method_s (::Test::A_ptr server,
                ::Test::A::FailOn where,
-               const char * arg1,
+               char const * arg1,
                ::CORBA::String_out & arg2,
                char *& arg3,
-               const char * error_message)
+               char const * error_message)
 {
   try
     {
@@ -84,11 +84,11 @@ call_method_s (::Test::A_ptr server,
                   error_message));
       return 1;
     }
-  catch (const CORBA::BAD_PARAM &)
+  catch (CORBA::BAD_PARAM const &)
     {
       // it's ok
     }
-  catch (const CORBA::Exception &)
+  catch (CORBA::Exception const &)
     {
       ACE_ERROR ((LM_ERROR,
                   "ERROR: Wrong %C",
@@ -102,10 +102,10 @@ call_method_s (::Test::A_ptr server,
 int
 call_seq_method (::Test::A_ptr server,
                  ::Test::A::FailOn where,
-                 const ::Test::seq_bd_str & arg1,
+                 ::Test::seq_bd_str const & arg1,
                  ::Test::seq_bd_str_out & arg2,
                  ::Test::seq_bd_str & arg3,
-                 const char * error_message)
+                 char const * error_message)
 {
   try
     {
@@ -120,11 +120,11 @@ call_seq_method (::Test::A_ptr server,
                   error_message));
       return 1;
     }
-  catch (const CORBA::BAD_PARAM &)
+  catch (CORBA::BAD_PARAM const &)
     {
       // it's ok
     }
-  catch (const CORBA::Exception &)
+  catch (CORBA::Exception const &)
     {
       ACE_ERROR ((LM_ERROR,
                   "ERROR: Wrong %C",
@@ -138,10 +138,10 @@ call_seq_method (::Test::A_ptr server,
 int
 call_seq_method_s (::Test::A_ptr server,
                    ::Test::A::FailOn where,
-                   const ::Test::seq_bds_str & arg1,
+                   ::Test::seq_bds_str const & arg1,
                    ::Test::seq_bds_str_out & arg2,
                    ::Test::seq_bds_str & arg3,
-                   const char * error_message)
+                   char const * error_message)
 {
   try
     {
@@ -156,11 +156,11 @@ call_seq_method_s (::Test::A_ptr server,
                   error_message));
       return 1;
     }
-  catch (const CORBA::BAD_PARAM &)
+  catch (CORBA::BAD_PARAM const &)
     {
       // it's ok
     }
-  catch (const CORBA::Exception &)
+  catch (CORBA::Exception const &)
     {
       ACE_ERROR ((LM_ERROR,
                   "ERROR: Wrong %C",
@@ -174,10 +174,10 @@ call_seq_method_s (::Test::A_ptr server,
 int
 call_arr_method (::Test::A_ptr server,
                  ::Test::A::FailOn where,
-                 const ::Test::arr_bd_str & arg1,
+                 ::Test::arr_bd_str const & arg1,
                  ::Test::arr_bd_str_out & arg2,
                  ::Test::arr_bd_str & arg3,
-                 const char * error_message)
+                 char const * error_message)
 {
   try
     {
@@ -192,11 +192,11 @@ call_arr_method (::Test::A_ptr server,
                   error_message));
       return 1;
     }
-  catch (const CORBA::BAD_PARAM &)
+  catch (CORBA::BAD_PARAM const &)
     {
       // it's ok
     }
-  catch (const CORBA::Exception &)
+  catch (CORBA::Exception const &)
     {
       ACE_ERROR ((LM_ERROR,
                   "ERROR: Wrong %C",
@@ -210,10 +210,10 @@ call_arr_method (::Test::A_ptr server,
 int
 call_arr_method_s (::Test::A_ptr server,
                    ::Test::A::FailOn where,
-                   const ::Test::arr_bds_str & arg1,
+                   ::Test::arr_bds_str const & arg1,
                    ::Test::arr_bds_str_out & arg2,
                    ::Test::arr_bds_str & arg3,
-                   const char * error_message)
+                   char const * error_message)
 {
   try
     {
@@ -228,11 +228,11 @@ call_arr_method_s (::Test::A_ptr server,
                   error_message));
       return 1;
     }
-  catch (const CORBA::BAD_PARAM &)
+  catch (CORBA::BAD_PARAM const &)
     {
       // it's ok
     }
-  catch (const CORBA::Exception &)
+  catch (CORBA::Exception const &)
     {
       ACE_ERROR ((LM_ERROR,
                   "ERROR: Wrong %C",
@@ -246,10 +246,10 @@ call_arr_method_s (::Test::A_ptr server,
 int
 call_sct_method (::Test::A_ptr server,
                  ::Test::A::FailOn where,
-                 const ::Test::sct & arg1,
+                 ::Test::sct const & arg1,
                  ::Test::sct_out & arg2,
                  ::Test::sct & arg3,
-                 const char * error_message)
+                 char const * error_message)
 {
   try
     {
@@ -264,11 +264,11 @@ call_sct_method (::Test::A_ptr server,
                   error_message));
       return 1;
     }
-  catch (const CORBA::BAD_PARAM &)
+  catch (CORBA::BAD_PARAM const &)
     {
       // it's ok
     }
-  catch (const CORBA::Exception &)
+  catch (CORBA::Exception const &)
     {
       ACE_ERROR ((LM_ERROR,
                   "ERROR: Wrong %C",
@@ -282,10 +282,10 @@ call_sct_method (::Test::A_ptr server,
 int
 call_unn_method (::Test::A_ptr server,
                  ::Test::A::FailOn where,
-                 const ::Test::unn & arg1,
+                 ::Test::unn const & arg1,
                  ::Test::unn_out & arg2,
                  ::Test::unn & arg3,
-                 const char * error_message)
+                 char const * error_message)
 {
   try
     {
@@ -300,11 +300,11 @@ call_unn_method (::Test::A_ptr server,
                   error_message));
       return 1;
     }
-  catch (const CORBA::BAD_PARAM &)
+  catch (CORBA::BAD_PARAM const &)
     {
       // it's ok
     }
-  catch (const CORBA::Exception &)
+  catch (CORBA::Exception const &)
     {
       ACE_ERROR ((LM_ERROR,
                   "ERROR: Wrong %C",
@@ -321,7 +321,7 @@ call_vbx_method (::Test::A_ptr server,
                  ::Test::val_bd_str * arg1,
                  ::Test::val_bd_str_out arg2,
                  ::Test::val_bd_str *& arg3,
-                 const char * error_message)
+                 char const * error_message)
 {
   try
     {
@@ -336,11 +336,11 @@ call_vbx_method (::Test::A_ptr server,
                   error_message));
       return 1;
     }
-  catch (const CORBA::BAD_PARAM &)
+  catch (CORBA::BAD_PARAM const &)
     {
       // it's ok
     }
-  catch (const CORBA::Exception &)
+  catch (CORBA::Exception const &)
     {
       ACE_ERROR ((LM_ERROR,
                   "ERROR: Wrong %C",
@@ -357,7 +357,7 @@ call_vbx_method_s (::Test::A_ptr server,
                    ::Test::val_bds_str * arg1,
                    ::Test::val_bds_str_out arg2,
                    ::Test::val_bds_str *& arg3,
-                   const char * error_message)
+                   char const * error_message)
 {
   try
     {
@@ -372,11 +372,11 @@ call_vbx_method_s (::Test::A_ptr server,
                   error_message));
       return 1;
     }
-  catch (const CORBA::BAD_PARAM &)
+  catch (CORBA::BAD_PARAM const &)
     {
       // it's ok
     }
-  catch (const CORBA::Exception &)
+  catch (CORBA::Exception const &)
     {
       ACE_ERROR ((LM_ERROR,
                   "ERROR: Wrong %C",
@@ -393,7 +393,7 @@ call_vtp_method (::Test::A_ptr server,
                  ::Test::vtp * arg1,
                  ::Test::vtp_out arg2,
                  ::Test::vtp *& arg3,
-                 const char * error_message)
+                 char const * error_message)
 {
   try
     {
@@ -408,11 +408,11 @@ call_vtp_method (::Test::A_ptr server,
                   error_message));
       return 1;
     }
-  catch (const CORBA::BAD_PARAM &)
+  catch (CORBA::BAD_PARAM const &)
     {
       // it's ok
     }
-  catch (const CORBA::Exception &)
+  catch (CORBA::Exception const &)
     {
       ACE_ERROR ((LM_ERROR,
                   "ERROR: Wrong %C",
@@ -1324,17 +1324,17 @@ int test_exceptions (::Test::A_ptr server)
         {
           server->exc_method (all[i]);
         }
-      catch (const ::Test::exc &)
+      catch (::Test::exc const &)
         {
           status |= 1;
           ACE_ERROR ((LM_ERROR,
                       "ERROR: Illegal exception is thrown.\n"));
         }
-      catch (const CORBA::BAD_PARAM &)
+      catch (CORBA::BAD_PARAM const &)
         {
           // it's ok
         }
-      catch (const CORBA::Exception &)
+      catch (CORBA::Exception const &)
         {
           status |= 1;
           ACE_ERROR ((LM_ERROR,

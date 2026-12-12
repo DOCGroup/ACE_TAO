@@ -34,7 +34,7 @@ ACE_String_Base<ACE_CHAR_T>::ACE_String_Base (ACE_Allocator *the_allocator)
 // Constructor that actually copies memory.
 
 template <class ACE_CHAR_T>
-ACE_String_Base<ACE_CHAR_T>::ACE_String_Base (const ACE_CHAR_T *s,
+ACE_String_Base<ACE_CHAR_T>::ACE_String_Base (ACE_CHAR_T const *s,
                                         ACE_Allocator *the_allocator,
                                         bool release)
   : allocator_ (the_allocator ? the_allocator : ACE_Allocator::instance ()),
@@ -65,7 +65,7 @@ ACE_String_Base<ACE_CHAR_T>::ACE_String_Base (ACE_CHAR_T c,
 
 template <class ACE_CHAR_T>
 ACE_String_Base<ACE_CHAR_T>::ACE_String_Base (
-  const ACE_CHAR_T *s,
+  ACE_CHAR_T const *s,
   typename ACE_String_Base<ACE_CHAR_T>::size_type len,
   ACE_Allocator *the_allocator,
   bool release)
@@ -83,7 +83,7 @@ ACE_String_Base<ACE_CHAR_T>::ACE_String_Base (
 // Copy constructor.
 
 template <class ACE_CHAR_T>
-ACE_String_Base<ACE_CHAR_T>::ACE_String_Base (const ACE_String_Base<ACE_CHAR_T> &s)
+ACE_String_Base<ACE_CHAR_T>::ACE_String_Base (ACE_String_Base<ACE_CHAR_T> const &s)
   : allocator_ (s.allocator_ ? s.allocator_ : ACE_Allocator::instance ()),
     len_ (0),
     buf_len_ (0),
@@ -122,7 +122,7 @@ ACE_String_Base<ACE_CHAR_T>::~ACE_String_Base ()
 
 // this method might benefit from a little restructuring.
 template <class ACE_CHAR_T> void
-ACE_String_Base<ACE_CHAR_T>::set (const ACE_CHAR_T *s,
+ACE_String_Base<ACE_CHAR_T>::set (ACE_CHAR_T const *s,
                             typename ACE_String_Base<ACE_CHAR_T>::size_type len,
                             bool release)
 {
@@ -206,7 +206,7 @@ ACE_String_Base<ACE_CHAR_T>::substring (
 }
 
 template <class ACE_CHAR_T> ACE_String_Base<ACE_CHAR_T> &
-ACE_String_Base<ACE_CHAR_T>::append (const ACE_CHAR_T* s,
+ACE_String_Base<ACE_CHAR_T>::append (ACE_CHAR_T const* s,
                                typename ACE_String_Base<ACE_CHAR_T>::size_type slen)
 {
   ACE_TRACE ("ACE_String_Base<ACE_CHAR_T>::append(const ACE_CHAR_T*, size_type)");
@@ -310,7 +310,7 @@ ACE_String_Base<ACE_CHAR_T>::clear (bool release)
 
 // Assignment operator (does copy memory).
 template <class ACE_CHAR_T> ACE_String_Base<ACE_CHAR_T> &
-ACE_String_Base<ACE_CHAR_T>::operator= (const ACE_CHAR_T *s)
+ACE_String_Base<ACE_CHAR_T>::operator= (ACE_CHAR_T const *s)
 {
   ACE_TRACE ("ACE_String_Base<ACE_CHAR_T>::operator=");
   if (s != 0)
@@ -320,7 +320,7 @@ ACE_String_Base<ACE_CHAR_T>::operator= (const ACE_CHAR_T *s)
 
 // Assignment operator (does copy memory).
 template <class ACE_CHAR_T> ACE_String_Base<ACE_CHAR_T> &
-ACE_String_Base<ACE_CHAR_T>::operator= (const ACE_String_Base<ACE_CHAR_T> &s)
+ACE_String_Base<ACE_CHAR_T>::operator= (ACE_String_Base<ACE_CHAR_T> const &s)
 {
   ACE_TRACE ("ACE_String_Base<ACE_CHAR_T>::operator=");
 
@@ -334,7 +334,7 @@ ACE_String_Base<ACE_CHAR_T>::operator= (const ACE_String_Base<ACE_CHAR_T> &s)
 }
 
 template <class ACE_CHAR_T> void
-ACE_String_Base<ACE_CHAR_T>::set (const ACE_CHAR_T *s, bool release)
+ACE_String_Base<ACE_CHAR_T>::set (ACE_CHAR_T const *s, bool release)
 {
   size_t length = 0;
   if (s != 0)
@@ -380,7 +380,7 @@ ACE_String_Base<ACE_CHAR_T>::rep () const
 }
 
 template <class ACE_CHAR_T> int
-ACE_String_Base<ACE_CHAR_T>::compare (const ACE_String_Base<ACE_CHAR_T> &s) const
+ACE_String_Base<ACE_CHAR_T>::compare (ACE_String_Base<ACE_CHAR_T> const &s) const
 {
   ACE_TRACE ("ACE_String_Base<ACE_CHAR_T>::compare");
 
@@ -402,7 +402,7 @@ ACE_String_Base<ACE_CHAR_T>::compare (const ACE_String_Base<ACE_CHAR_T> &s) cons
 // Comparison operator.
 
 template <class ACE_CHAR_T> bool
-ACE_String_Base<ACE_CHAR_T>::operator== (const ACE_String_Base<ACE_CHAR_T> &s) const
+ACE_String_Base<ACE_CHAR_T>::operator== (ACE_String_Base<ACE_CHAR_T> const &s) const
 {
   return this->len_ == s.len_ &&
          ACE_OS::memcmp (this->rep_,
@@ -411,7 +411,7 @@ ACE_String_Base<ACE_CHAR_T>::operator== (const ACE_String_Base<ACE_CHAR_T> &s) c
 }
 
 template <class ACE_CHAR_T> bool
-ACE_String_Base<ACE_CHAR_T>::operator== (const ACE_CHAR_T *s) const
+ACE_String_Base<ACE_CHAR_T>::operator== (ACE_CHAR_T const *s) const
 {
   size_t len = ACE_OS::strlen (s);
   return this->len_ == len &&
@@ -422,7 +422,7 @@ ACE_String_Base<ACE_CHAR_T>::operator== (const ACE_CHAR_T *s) const
 
 template <class ACE_CHAR_T> typename ACE_String_Base<ACE_CHAR_T>::size_type
 ACE_String_Base<ACE_CHAR_T>::find (
-  const ACE_CHAR_T *s,
+  ACE_CHAR_T const *s,
   typename ACE_String_Base<ACE_CHAR_T>::size_type pos) const
 {
   ACE_CHAR_T *substr = this->rep_ + pos;
@@ -527,7 +527,7 @@ operator = (const ACE_String_Base_Iterator <ACE_CHAR_T> & rhs)
 // ----------------------------------------------
 
 template <class ACE_CHAR_T>
-int ACE_String_Base_Const_Iterator <ACE_CHAR_T>::next (const ACE_CHAR_T * & ch) const
+int ACE_String_Base_Const_Iterator <ACE_CHAR_T>::next (ACE_CHAR_T const * & ch) const
 {
   ACE_TRACE ("ACE_String_Base_Const_Iterator<ACE_CHAR_T>::next");
 
@@ -577,7 +577,7 @@ operator = (const ACE_String_Base_Const_Iterator <ACE_CHAR_T> & rhs)
 // ----------------------------------------------
 
 template <class ACE_CHAR_T> ACE_String_Base<ACE_CHAR_T>
-operator+ (const ACE_String_Base<ACE_CHAR_T> &s, const ACE_String_Base<ACE_CHAR_T> &t)
+operator+ (ACE_String_Base<ACE_CHAR_T> const &s, ACE_String_Base<ACE_CHAR_T> const &t)
 {
   ACE_String_Base<ACE_CHAR_T> temp (s.length () + t.length ());
   temp += s;
@@ -586,7 +586,7 @@ operator+ (const ACE_String_Base<ACE_CHAR_T> &s, const ACE_String_Base<ACE_CHAR_
 }
 
 template <class ACE_CHAR_T> ACE_String_Base<ACE_CHAR_T>
-operator+ (const ACE_CHAR_T *s, const ACE_String_Base<ACE_CHAR_T> &t)
+operator+ (ACE_CHAR_T const *s, ACE_String_Base<ACE_CHAR_T> const &t)
 {
   size_t slen = 0;
   if (s != 0)
@@ -599,7 +599,7 @@ operator+ (const ACE_CHAR_T *s, const ACE_String_Base<ACE_CHAR_T> &t)
 }
 
 template <class ACE_CHAR_T> ACE_String_Base<ACE_CHAR_T>
-operator+ (const ACE_String_Base<ACE_CHAR_T> &s, const ACE_CHAR_T *t)
+operator+ (ACE_String_Base<ACE_CHAR_T> const &s, ACE_CHAR_T const *t)
 {
   size_t tlen = 0;
   if (t != 0)
@@ -612,7 +612,7 @@ operator+ (const ACE_String_Base<ACE_CHAR_T> &s, const ACE_CHAR_T *t)
 }
 
 template <class ACE_CHAR_T> ACE_String_Base<ACE_CHAR_T>
-operator + (const ACE_String_Base<ACE_CHAR_T> &t,
+operator + (ACE_String_Base<ACE_CHAR_T> const &t,
             const ACE_CHAR_T c)
 {
   ACE_String_Base<ACE_CHAR_T> temp (t.length () + 1);
@@ -623,7 +623,7 @@ operator + (const ACE_String_Base<ACE_CHAR_T> &t,
 
 template <class ACE_CHAR_T> ACE_String_Base<ACE_CHAR_T>
 operator + (const ACE_CHAR_T c,
-            const ACE_String_Base<ACE_CHAR_T> &t)
+            ACE_String_Base<ACE_CHAR_T> const &t)
 {
   ACE_String_Base<ACE_CHAR_T> temp (t.length () + 1);
   temp += c;
@@ -633,7 +633,7 @@ operator + (const ACE_CHAR_T c,
 
 template <class ACE_CHAR_T>
 ACE_String_Base<ACE_CHAR_T> &
-ACE_String_Base<ACE_CHAR_T>::operator+= (const ACE_CHAR_T* s)
+ACE_String_Base<ACE_CHAR_T>::operator+= (ACE_CHAR_T const* s)
 {
   size_t slen = 0;
   if (s != 0)
@@ -643,7 +643,7 @@ ACE_String_Base<ACE_CHAR_T>::operator+= (const ACE_CHAR_T* s)
 
 template <class ACE_CHAR_T>
 ACE_String_Base<ACE_CHAR_T> &
-ACE_String_Base<ACE_CHAR_T>::operator+= (const ACE_String_Base<ACE_CHAR_T> &s)
+ACE_String_Base<ACE_CHAR_T>::operator+= (ACE_String_Base<ACE_CHAR_T> const &s)
 {
   ACE_TRACE ("ACE_String_Base<ACE_CHAR_T>::operator+=(const ACE_String_Base<ACE_CHAR_T> &)");
   return this->append (s.rep_, s.len_);
@@ -654,7 +654,7 @@ ACE_String_Base<ACE_CHAR_T> &
 ACE_String_Base<ACE_CHAR_T>::operator+= (const ACE_CHAR_T c)
 {
   ACE_TRACE ("ACE_String_Base<ACE_CHAR_T>::operator+=(const ACE_CHAR_T)");
-  const size_type slen = 1;
+  size_type const slen = 1;
   // This temp is silly but it quiets an optimizer warning in IBM XL C++ 10.
   ACE_String_Base<ACE_CHAR_T>& r = this->append (&c, slen);
   return r;

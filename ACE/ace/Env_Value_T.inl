@@ -13,8 +13,8 @@ ACE_Env_Value<T>::ACE_Env_Value ()
 }
 
 template <class T> ACE_INLINE
-ACE_Env_Value<T>::ACE_Env_Value (const ACE_TCHAR *varname,
-                                 const T &defval)
+ACE_Env_Value<T>::ACE_Env_Value (ACE_TCHAR const *varname,
+                                 T const &defval)
   : varname_ (varname),
     value_(defval)
 {
@@ -22,8 +22,8 @@ ACE_Env_Value<T>::ACE_Env_Value (const ACE_TCHAR *varname,
 }
 
 template <class T> ACE_INLINE void
-ACE_Env_Value<T>::open (const ACE_TCHAR *varname,
-                        const T &defval)
+ACE_Env_Value<T>::open (ACE_TCHAR const *varname,
+                        T const &defval)
 {
   this->varname_ = varname;
   this->value_ = defval;
@@ -34,7 +34,7 @@ template <class T> ACE_INLINE void
 ACE_Env_Value<T>::fetch_value ()
 {
 #if defined (ACE_WIN32)
-  const ACE_TCHAR *env = ACE_OS::getenv (this->varname_);
+  ACE_TCHAR const *env = ACE_OS::getenv (this->varname_);
   if (env != 0)
     ACE_Convert (env, value_);
 #else
@@ -44,7 +44,7 @@ ACE_Env_Value<T>::fetch_value ()
 #endif
 }
 
-template <class T> ACE_INLINE const ACE_TCHAR*
+template <class T> ACE_INLINE ACE_TCHAR const*
 ACE_Env_Value<T>::varname () const
 {
   return this->varname_;

@@ -48,7 +48,7 @@ BasicLog_Test::init (int argc, ACE_TCHAR *argv[])
                            "services.\n"),
                           -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("init");
       return -1;
@@ -129,13 +129,13 @@ BasicLog_Test::test_CreateLog (CORBA::ULongLong maxSize)
                         -1);
     }
 */
-  catch (const DsLogAdmin::InvalidThreshold&)
+  catch (DsLogAdmin::InvalidThreshold const&)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          "invalid threshold creating basic log.\n"),
                         -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("test_CreateLog");
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -183,7 +183,7 @@ BasicLog_Test::test_LogAction ()
       basicLog_->set_log_full_action (DsLogAdmin::wrap);
       ACE_ERROR_RETURN((LM_ERROR,"Testing log action halt failed\n"),-1);
     }
-  catch (const DsLogAdmin::LogFull&)
+  catch (DsLogAdmin::LogFull const&)
     {
       ACE_DEBUG ((LM_DEBUG,"Correctly caught exception LogFull\n"));
 
@@ -218,12 +218,12 @@ BasicLog_Test::test_LogAction ()
 
           ACE_DEBUG ((LM_DEBUG,"Test to wrap worked. %d written.\n",i));
         }
-      catch (const DsLogAdmin::LogFull&)
+      catch (DsLogAdmin::LogFull const&)
         {
           ACE_DEBUG ((LM_ERROR,"Caught exception LogFull.  Fail testing wrapping of the log.\n"));
           return -1;
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("test_LogAction");
           return -1;
@@ -323,11 +323,11 @@ BasicLog_Test::test_adminState()
 
       ACE_ERROR_RETURN((LM_ERROR,"Setting administrative state to lock failed.  DsLogAdmin::LogLocked not thrown.\n"),-1);
     }
-  catch (const DsLogAdmin::LogLocked&)
+  catch (DsLogAdmin::LogLocked const&)
     {
       ACE_DEBUG ((LM_DEBUG,"Setting administrative state to lock succeeded.  DsLogAdmin::LogLocked was caught.\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       basicLog_->set_administrative_state(DsLogAdmin::unlocked);
       ex._tao_print_exception ("test_adminState");
@@ -341,7 +341,7 @@ BasicLog_Test::test_adminState()
       ACE_DEBUG ((LM_DEBUG,"Setting administrative state to succeeded.  DsLogAdmin::LogLocked not thrown.\n"));
       ACE_RETURN(0);
     }
-  catch (const DsLogAdmin::LogLocked&)
+  catch (DsLogAdmin::LogLocked const&)
     {
       ACE_DEBUG ((LM_DEBUG,"Setting administrative state to lock faild.  DsLogAdmin::LogLocked was caught.\n"));
     }
@@ -361,7 +361,7 @@ BasicLog_Test::test_logSize ()
                          "DsLogAdmin::InvalidParam not thrown.\n"),
                        -1);
     }
-  catch (const DsLogAdmin::InvalidParam&)
+  catch (DsLogAdmin::InvalidParam const&)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Setting max size less than current size succeeded.\n"
@@ -381,7 +381,7 @@ BasicLog_Test::test_logSize ()
                   ACE_U64_TO_U32(nrecords),
                   i));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("test_logSize");
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -401,7 +401,7 @@ BasicLog_Test::test_logCompaction(CORBA::ULong lifeExpectancy)
         {
           this->write_records (0);
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("test_logCompaction");
           ACE_ERROR_RETURN ((LM_ERROR,
@@ -418,7 +418,7 @@ BasicLog_Test::test_logCompaction(CORBA::ULong lifeExpectancy)
       basicLog_->set_max_record_life (lifeExpectancy);
       // @@: need to modify set_max_record_life
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("test_logCompaction");
       ACE_ERROR_RETURN ((LM_ERROR,
@@ -538,7 +538,7 @@ BasicLog_Test::destroy_log()
           basicLog_ = DsLogAdmin::BasicLog::_nil ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Destroying log");
     }
@@ -555,14 +555,14 @@ BasicLog_Test::test_log_destroy ()
       this->write_records (1);
       ACE_DEBUG ((LM_INFO, "Wrote to log\n"));
     }
-  catch (const CORBA::OBJECT_NOT_EXIST&)
+  catch (CORBA::OBJECT_NOT_EXIST const&)
     {
       ACE_DEBUG ((LM_ERROR,
                   "Test of destroy log succeeded: "
                   "caught CORBA::OBJECT_NOT_EXIST exception.\n"));
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Destroying log");
       ACE_DEBUG ((LM_ERROR,
@@ -658,7 +658,7 @@ BasicLog_Test::test_capacity_alarm_threshold ()
                          "DsLogAdmin::InvalidThreshold not thrown.\n"),
                         -1);
     }
-  catch (const DsLogAdmin::InvalidThreshold&)
+  catch (DsLogAdmin::InvalidThreshold const&)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Setting an invalid alarm threshold succeeded.  "
@@ -677,7 +677,7 @@ BasicLog_Test::test_capacity_alarm_threshold ()
                          "DsLogAdmin::InvalidThreshold not thrown.\n"),
                        -1);
     }
-  catch (const DsLogAdmin::InvalidThreshold&)
+  catch (DsLogAdmin::InvalidThreshold const&)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Setting an invalid alarm threshold succeeded.  "

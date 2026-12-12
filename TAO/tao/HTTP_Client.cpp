@@ -20,8 +20,8 @@ TAO_HTTP_Client::~TAO_HTTP_Client ()
 }
 
 int
-TAO_HTTP_Client::open (const ACE_TCHAR *filename,
-                       const ACE_TCHAR *hostname,
+TAO_HTTP_Client::open (ACE_TCHAR const *filename,
+                       ACE_TCHAR const *hostname,
                        u_short port)
 {
   this->filename_ = ACE_OS::strdup (filename);

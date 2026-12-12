@@ -28,17 +28,17 @@
 
 #if defined (ACE_WIN32)
 #define EXEC_NAME ACE_TEXT ("MORE.COM")
-const ACE_TCHAR *DATE_PATH = ACE_TEXT ("date.exe");
-const ACE_TCHAR *LS_PATH = ACE_TEXT ("ls.exe");
-const ACE_TCHAR *SLEEP_PATH = ACE_TEXT ("sleep.exe");
+ACE_TCHAR const *DATE_PATH = ACE_TEXT ("date.exe");
+ACE_TCHAR const *LS_PATH = ACE_TEXT ("ls.exe");
+ACE_TCHAR const *SLEEP_PATH = ACE_TEXT ("sleep.exe");
 #else
 #define EXEC_NAME ACE_TEXT ("less")
-const ACE_TCHAR *DATE_PATH = ACE_TEXT ("date");
-const ACE_TCHAR *LS_PATH = ACE_TEXT ("ls");
-const ACE_TCHAR *SLEEP_PATH = ACE_TEXT ("sleep");
+ACE_TCHAR const *DATE_PATH = ACE_TEXT ("date");
+ACE_TCHAR const *LS_PATH = ACE_TEXT ("ls");
+ACE_TCHAR const *SLEEP_PATH = ACE_TEXT ("sleep");
 #endif /* ACE_WIN32 */
 
-static const ACE_TCHAR *executable = EXEC_NAME;
+static ACE_TCHAR const *executable = EXEC_NAME;
 static ACE_TCHAR *print_file = nullptr;
 static ACE_TCHAR *environment_string = nullptr;
 static int get_env = 0;
@@ -450,7 +450,7 @@ win32_spawn_environment_process ()
 #endif
 
 static void
-test_setenv (const ACE_TCHAR *argv0)
+test_setenv (ACE_TCHAR const *argv0)
 {
   ACE_Process_Options options;
   //  options.setenv ("ACE_PROCESS_TEST", "here's a really large number: %u", 0 - 1);
@@ -485,7 +485,7 @@ tokenize (ACE_TCHAR *buffer)
   parser.preserve_designators ('\"', '\"'); // "  This quote is for emacs
   parser.preserve_designators ('\'', '\'');
 
-  for (const ACE_TCHAR *temp; ;)
+  for (ACE_TCHAR const *temp; ;)
     {
       temp = parser.next ();
       if (temp == nullptr)

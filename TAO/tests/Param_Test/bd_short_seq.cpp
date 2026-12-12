@@ -32,7 +32,7 @@ Test_Bounded_Short_Sequence::~Test_Bounded_Short_Sequence ()
   this->opname_ = 0;
 }
 
-const char *
+char const *
 Test_Bounded_Short_Sequence::opname () const
 {
   return this->opname_;
@@ -48,7 +48,7 @@ Test_Bounded_Short_Sequence::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  const Param_Test::Bounded_Short_Seq *tmp = 0;
+  Param_Test::Bounded_Short_Seq const *tmp = 0;
   req->return_value () >>= tmp;
   this->ret_ = new Param_Test::Bounded_Short_Seq (*tmp);
 
@@ -118,7 +118,7 @@ Test_Bounded_Short_Sequence::run_sii_test (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Bounded_Short_Sequence::run_sii_test\n");
     }

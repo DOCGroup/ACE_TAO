@@ -8,7 +8,7 @@
 #include "tao/ORBInitializer_Registry.h"
 #include "tao/PI/PI.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -129,7 +129,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // following extraction from the CORBA::Any fails, then the
       // original data in the TSC was not replaced within the client
       // request interceptor, as this test should do.
-      const char *str = 0;
+      char const *str = 0;
       if (new_data.in () >>= str)
         {
           ACE_DEBUG ((LM_DEBUG,
@@ -152,7 +152,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_OS::sleep(1);
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("PICurrent test (client-side):");
       return -1;

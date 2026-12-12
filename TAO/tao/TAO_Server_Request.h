@@ -112,7 +112,7 @@ public:
                      CORBA::Boolean response_expected,
                      CORBA::Boolean deferred_flag,
                      TAO::ObjectKey &object_key,
-                     const char *operation,
+                     char const *operation,
                      TAO_OutputCDR &output,
                      TAO_Transport *transport,
                      TAO_ORB_Core *orb_core,
@@ -131,10 +131,10 @@ public:
    */
   //@{
   /// Return the operation name.
-  const char *operation () const;
+  char const *operation () const;
 
   /// Set the operation name.
-  void operation (const char *operation, size_t length, int release);
+  void operation (char const *operation, size_t length, int release);
 
   /// Return the length of the operation.
   size_t operation_length () const;
@@ -231,14 +231,14 @@ public:
   void reply_status (GIOP::ReplyStatusType except_type);
 
   /// Set the requesting principal
-  void requesting_principal (const CORBA::OctetSeq & principal);
+  void requesting_principal (CORBA::OctetSeq const & principal);
 
   /// Return the reference to the tagged profile
   TAO_Tagged_Profile &profile ();
 
   void tao_send_reply ();
 
-  void tao_send_reply_exception (const CORBA::Exception& ex);
+  void tao_send_reply_exception (CORBA::Exception const& ex);
 
   /// Set the boolean member to true.
   void is_dsi ();
@@ -301,7 +301,7 @@ private:
   TAO_GIOP_Message_Base *mesg_base_;
 
   /// Operation name.
-  const char* operation_;
+  char const* operation_;
 
   /// Operation length.
   size_t operation_len_;

@@ -22,8 +22,8 @@ public:
   Timer_Handler (Test::AMH_RoundtripResponseHandler_ptr rh,
                  Test::Timestamp send_time);
 
-  virtual int handle_timeout (const ACE_Time_Value &,
-                              const void *);
+  virtual int handle_timeout (ACE_Time_Value const &,
+                              void const *);
 
   virtual int handle_close (ACE_HANDLE handle,
                             ACE_Reactor_Mask mask);

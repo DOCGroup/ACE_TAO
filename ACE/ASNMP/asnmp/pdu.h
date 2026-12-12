@@ -51,13 +51,13 @@ public:
   Pdu( Vb* pvbs, const int pvb_count);
 
   /// constructor with another Pdu instance
-  Pdu( const Pdu &pdu);
+  Pdu( Pdu const &pdu);
 
   /// destructor
   ~Pdu();
 
   /// assignment to another Pdu object overloaded
-  Pdu& operator=( const Pdu &pdu);
+  Pdu& operator=( Pdu const &pdu);
 
   /// append a vb to the pdu
   Pdu& operator+=( Vb &vb);
@@ -85,7 +85,7 @@ public:
   int get_error_status() const;
 
   /// return the complete error info from this pdu
-  const char *agent_error_reason();
+  char const *agent_error_reason();
 
   /// set the error status
   friend ASNMP_Export void set_error_status( Pdu *pdu, const int status);
@@ -127,7 +127,7 @@ public:
   void delete_all_vbs();
 
   /// set notify timestamp
-  void set_notify_timestamp( const TimeTicks & timestamp);
+  void set_notify_timestamp( TimeTicks const & timestamp);
 
   /// get notify timestamp
   void get_notify_timestamp( TimeTicks & timestamp) const;
@@ -139,13 +139,13 @@ public:
   void get_notify_id( Oid &id) const;
 
   /// set the notify enterprise
-  void set_notify_enterprise( const Oid &enterprise);
+  void set_notify_enterprise( Oid const &enterprise);
 
   /// get the notify enterprise
   void get_notify_enterprise( Oid & enterprise) const;
 
   /// return fomatted version of this object
-  const char *to_string();
+  char const *to_string();
 
 protected:
   /// pointer to array of Vbs

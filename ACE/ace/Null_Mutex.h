@@ -34,7 +34,7 @@ class ACE_Time_Value;
 class ACE_Export ACE_Null_Mutex
 {
 public:
-  ACE_Null_Mutex (const ACE_TCHAR * = 0)
+  ACE_Null_Mutex (ACE_TCHAR const * = 0)
     : lock_ (0) {}
   ~ACE_Null_Mutex () = default;
   /// Return 0.
@@ -113,8 +113,8 @@ public:
   void dump () const {}
 
 private:
-  ACE_Guard (const ACE_Guard<ACE_Null_Mutex> &) = delete;
-  void operator= (const ACE_Guard<ACE_Null_Mutex> &) = delete;
+  ACE_Guard (ACE_Guard<ACE_Null_Mutex> const &) = delete;
+  void operator= (ACE_Guard<ACE_Null_Mutex> const &) = delete;
   ACE_Guard (ACE_Guard<ACE_Null_Mutex> &&) = delete;
   void operator= (ACE_Guard<ACE_Null_Mutex> &&) = delete;
 };
@@ -179,7 +179,7 @@ template<>
 class ACE_Export ACE_Malloc_Lock_Adapter_T<ACE_Null_Mutex>
 {
 public:
-  ACE_Null_Mutex * operator () (const ACE_TCHAR *name)
+  ACE_Null_Mutex * operator () (ACE_TCHAR const *name)
   {
     ACE_Null_Mutex *p;
     ACE_NEW_RETURN (p, ACE_Null_Mutex (name), 0);

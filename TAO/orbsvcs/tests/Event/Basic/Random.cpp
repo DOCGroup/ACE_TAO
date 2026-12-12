@@ -54,7 +54,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 
       while (arg_shifter.is_anything_left ())
         {
-          const ACE_TCHAR *arg = arg_shifter.get_current ();
+          ACE_TCHAR const *arg = arg_shifter.get_current ();
 
           if (ACE_OS::strcasecmp (arg, ACE_TEXT("-suppliers")) == 0)
             {
@@ -62,7 +62,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 
               if (arg_shifter.is_parameter_next ())
                 {
-                  const ACE_TCHAR* opt = arg_shifter.get_current ();
+                  ACE_TCHAR const* opt = arg_shifter.get_current ();
                   int n = ACE_OS::atoi (opt);
                   if (n >= 1)
                     this->nsuppliers_ = n;
@@ -75,7 +75,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 
               if (arg_shifter.is_parameter_next ())
                 {
-                  const ACE_TCHAR* opt = arg_shifter.get_current ();
+                  ACE_TCHAR const* opt = arg_shifter.get_current ();
                   int n = ACE_OS::atoi (opt);
                   if (n >= 1)
                     this->nconsumers_ = n;
@@ -88,7 +88,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 
               if (arg_shifter.is_parameter_next ())
                 {
-                  const ACE_TCHAR* opt = arg_shifter.get_current ();
+                  ACE_TCHAR const* opt = arg_shifter.get_current ();
                   int n = ACE_OS::atoi (opt);
                   if (n >= 0)
                     this->max_recursion_ = n;
@@ -249,7 +249,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Random");
       return 1;
@@ -258,7 +258,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 }
 
 void
-RND_Driver::timer (const RtecEventComm::Event &e)
+RND_Driver::timer (RtecEventComm::Event const &e)
 {
   int r = ACE_OS::rand ();
   if (r < 0)
@@ -343,7 +343,7 @@ RND_Driver::timer (const RtecEventComm::Event &e)
 }
 
 void
-RND_Driver::event (const RtecEventComm::Event &e)
+RND_Driver::event (RtecEventComm::Event const &e)
 {
   this->timer (e);
 }
@@ -351,13 +351,13 @@ RND_Driver::event (const RtecEventComm::Event &e)
 // ****************************************************************
 
 void
-RND_Timer::push (const RtecEventComm::EventSet &event)
+RND_Timer::push (RtecEventComm::EventSet const &event)
 {
   try
     {
       this->driver_->timer (event[0]);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
 }
@@ -366,7 +366,7 @@ RND_Timer::push (const RtecEventComm::EventSet &event)
 
 void
 RND_Consumer::connect (RtecEventChannelAdmin::ConsumerAdmin_ptr admin,
-                       const RtecEventChannelAdmin::ConsumerQOS &qos)
+                       RtecEventChannelAdmin::ConsumerQOS const &qos)
 {
   RtecEventChannelAdmin::ProxyPushSupplier_var proxy;
   {
@@ -398,7 +398,7 @@ RND_Consumer::disconnect ()
 }
 
 void
-RND_Consumer::push (const RtecEventComm::EventSet &event)
+RND_Consumer::push (RtecEventComm::EventSet const &event)
 {
   this->driver_->event (event[0]);
 }
@@ -412,7 +412,7 @@ RND_Consumer::disconnect_push_consumer ()
 
 void
 RND_Supplier::connect (RtecEventChannelAdmin::SupplierAdmin_ptr admin,
-                       const RtecEventChannelAdmin::SupplierQOS &qos)
+                       RtecEventChannelAdmin::SupplierQOS const &qos)
 {
   RtecEventChannelAdmin::ProxyPushConsumer_var proxy;
   {
@@ -492,7 +492,7 @@ RND_Supplier::svc ()
 
           this->push_new_event ();
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
         }
       if (this->verbose_

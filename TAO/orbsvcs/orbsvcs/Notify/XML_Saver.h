@@ -39,18 +39,18 @@ public:
   /// Open the output file.
   /// \param file_name the fully qualified file name
   /// \return true if successful
-  bool open (const ACE_TString & file_name, size_t backup_count);
+  bool open (ACE_TString const & file_name, size_t backup_count);
 
   //////////////////////////////////
   // Override Topology_Saver methods
   // see Topology_Saver.h for doc
   virtual bool begin_object (CORBA::Long id,
-    const ACE_CString& type,
-    const NVPList& attrs,
+    ACE_CString const& type,
+    NVPList const& attrs,
     bool changed);
 
   virtual void end_object (CORBA::Long id,
-    const ACE_CString& type);
+    ACE_CString const& type);
 
   virtual void close ();
 

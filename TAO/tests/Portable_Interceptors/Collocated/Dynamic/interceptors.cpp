@@ -295,7 +295,7 @@ Echo_Server_Request_Interceptor::send_exception (
 
   CORBA::TypeCode_var type = any->type ();
 
-  const char *exception_id = type->id ();
+  char const *exception_id = type->id ();
 
   ACE_DEBUG ((LM_DEBUG,
               "Exception ID = %C\n",

@@ -8,7 +8,7 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 void
-ACE_Basic_Stats::accumulate (const ACE_Basic_Stats &rhs)
+ACE_Basic_Stats::accumulate (ACE_Basic_Stats const &rhs)
 {
   if (rhs.samples_count_ == 0)
     return;
@@ -41,7 +41,7 @@ ACE_Basic_Stats::accumulate (const ACE_Basic_Stats &rhs)
 
 void
 ACE_Basic_Stats::dump_results (
-  const ACE_TCHAR *msg,
+  ACE_TCHAR const *msg,
   ACE_Basic_Stats::scale_factor_type sf) const
 {
 #ifndef ACE_NLOGGING

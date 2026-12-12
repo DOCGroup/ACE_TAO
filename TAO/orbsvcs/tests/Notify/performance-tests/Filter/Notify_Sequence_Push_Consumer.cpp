@@ -5,7 +5,7 @@
 #include "ace/OS_NS_sys_time.h"
 
 Notify_Sequence_Push_Consumer::Notify_Sequence_Push_Consumer (
-  const char* name,
+  char const* name,
   unsigned int expected,
   Notify_Test_Client& client)
   : name_ (name),
@@ -52,7 +52,7 @@ Notify_Sequence_Push_Consumer::_connect (
 
 void
 Notify_Sequence_Push_Consumer::push_structured_events(
-  const CosNotification::EventBatch& events)
+  CosNotification::EventBatch const& events)
 {
   if ( this->count_ == 0 )
   {

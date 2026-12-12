@@ -191,7 +191,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) event loop finished\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
@@ -215,7 +215,7 @@ Worker::svc ()
       ACE_Time_Value tv (140, 0);
       this->orb_->run (tv);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
   return 0;
@@ -245,7 +245,7 @@ SelfClient::validate_connection ()
         {
           this->server_->test_method (j);
         }
-      catch (const CORBA::Exception&){}
+      catch (CORBA::Exception const&){}
     }
 }
 
@@ -287,7 +287,7 @@ SelfClient::svc ()
                 }
 
             }
-          catch (const CORBA::Exception& ex)
+          catch (CORBA::Exception const& ex)
             {
               ex._tao_print_exception ("MT_SelfClient: exception raised");
             }
@@ -296,7 +296,7 @@ SelfClient::svc ()
           this->server_->test_method (i);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("MT_SelfClient: exception raised");
     }

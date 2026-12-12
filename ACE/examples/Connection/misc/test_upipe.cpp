@@ -31,7 +31,7 @@ public:
   int init (int argc, ACE_TCHAR *argv[]) override
     {
       ACE_TRACE ("Server::init");
-      const ACE_TCHAR *l_addr = argc > 1 ? argv[1] : ACE_DEFAULT_RENDEZVOUS;
+      ACE_TCHAR const *l_addr = argc > 1 ? argv[1] : ACE_DEFAULT_RENDEZVOUS;
 
       ACE_UPIPE_Addr local_addr (l_addr);
 
@@ -73,7 +73,7 @@ public:
   {
     ACE_TRACE ("Client::init");
 
-    const ACE_TCHAR *r_addr = argc > 1 ? argv[1] : ACE_DEFAULT_RENDEZVOUS;
+    ACE_TCHAR const *r_addr = argc > 1 ? argv[1] : ACE_DEFAULT_RENDEZVOUS;
 
     ACE_UPIPE_Addr remote_addr (r_addr);
 

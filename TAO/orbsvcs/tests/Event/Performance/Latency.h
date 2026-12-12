@@ -35,7 +35,7 @@ public:
   /// Return 1 when all the messages have been received
   int done ();
 
-  virtual void push (const RtecEventComm::EventSet& events);
+  virtual void push (RtecEventComm::EventSet const& events);
   virtual void disconnect_push_consumer ();
 
 private:

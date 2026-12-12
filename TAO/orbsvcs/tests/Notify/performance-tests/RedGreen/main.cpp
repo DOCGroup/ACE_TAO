@@ -16,7 +16,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       client.run ();
     }
-  catch (const CORBA::Exception& se)
+  catch (CORBA::Exception const& se)
     {
       se._tao_print_exception ("Error: ");
       return 1;

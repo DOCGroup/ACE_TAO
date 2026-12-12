@@ -3,7 +3,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
 
-const ACE_TCHAR * pid_file = ACE_TEXT ("server.pid");
+ACE_TCHAR const * pid_file = ACE_TEXT ("server.pid");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -115,7 +115,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     rootPOA->destroy (1, 1);
     orb->destroy ();
   }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception (ACE_TEXT ("server:"));
     return 1;

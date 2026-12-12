@@ -20,15 +20,15 @@ struct MyNode
   unsigned k;
   MyNode () : k (0) {}
   MyNode (int pk) : k (pk) {}
-  MyNode (const MyNode& o) : k (o.k) {}
+  MyNode (MyNode const& o) : k (o.k) {}
   MyNode (MyNode&& o) : k(o.k) {}
-  MyNode& operator=(const MyNode& o) { k = o.k; return *this; }
+  MyNode& operator=(MyNode const& o) { k = o.k; return *this; }
   MyNode& operator=(MyNode&& o) { k = o.k; return *this; }
-  bool operator== (const MyNode& o) const { return (k == o.k); }
-  bool operator!= (const MyNode& o) const { return (k != o.k); }
+  bool operator== (MyNode const& o) const { return (k == o.k); }
+  bool operator!= (MyNode const& o) const { return (k != o.k); }
 };
 
-size_t count_const_set (const ACE_Unbounded_Set<MyNode>& cubs)
+size_t count_const_set (ACE_Unbounded_Set<MyNode> const& cubs)
 {
   size_t number_of_elements = 0;
   for (ACE_Unbounded_Set<MyNode>::const_iterator ci (cubs); !ci.done(); ci++)

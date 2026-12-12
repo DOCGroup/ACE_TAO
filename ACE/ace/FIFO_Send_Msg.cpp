@@ -24,7 +24,7 @@ ACE_FIFO_Send_Msg::dump () const
 }
 
 ssize_t
-ACE_FIFO_Send_Msg::send (const ACE_Str_Buf &send_msg)
+ACE_FIFO_Send_Msg::send (ACE_Str_Buf const &send_msg)
 {
   // ACE_TRACE ("ACE_FIFO_Send_Msg::send");
 #if defined (ACE_HAS_STREAM_PIPES)
@@ -57,7 +57,7 @@ ACE_FIFO_Send_Msg::ACE_FIFO_Send_Msg ()
 }
 
 int
-ACE_FIFO_Send_Msg::open (const ACE_TCHAR *fifo_name,
+ACE_FIFO_Send_Msg::open (ACE_TCHAR const *fifo_name,
                          int flags,
                          mode_t perms,
                          LPSECURITY_ATTRIBUTES sa)
@@ -66,7 +66,7 @@ ACE_FIFO_Send_Msg::open (const ACE_TCHAR *fifo_name,
   return ACE_FIFO_Send::open (fifo_name, flags | O_WRONLY, perms, sa);
 }
 
-ACE_FIFO_Send_Msg::ACE_FIFO_Send_Msg (const ACE_TCHAR *fifo_name,
+ACE_FIFO_Send_Msg::ACE_FIFO_Send_Msg (ACE_TCHAR const *fifo_name,
                                       int flags,
                                       mode_t perms,
                                       LPSECURITY_ATTRIBUTES sa)

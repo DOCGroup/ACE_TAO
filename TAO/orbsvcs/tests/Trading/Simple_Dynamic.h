@@ -25,11 +25,11 @@ template<class T>
 class TAO_Simple_Dynamic_Property : public TAO_Dynamic_Property
 {
 public:
-  TAO_Simple_Dynamic_Property (const T& dp);
+  TAO_Simple_Dynamic_Property (T const& dp);
 
-  virtual CORBA::Any* evalDP (const char* /* name */,
+  virtual CORBA::Any* evalDP (char const* /* name */,
                               CORBA::TypeCode_ptr /* returned_type */,
-                              const CORBA::Any&); /* extra_info */
+                              CORBA::Any const&); /* extra_info */
 
 private:
   T dp_;

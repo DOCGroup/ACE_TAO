@@ -42,7 +42,7 @@ public:
 
   /// This is a BSD-style method (i.e., no QoS) for initiating a socket
   /// dgram that will accept datagrams at the @a local address.
-  ACE_SOCK_Dgram (const ACE_Addr &local,
+  ACE_SOCK_Dgram (ACE_Addr const &local,
                   int protocol_family = ACE_PROTOCOL_FAMILY_INET,
                   int protocol = 0,
                   int reuse_addr = 0,
@@ -53,7 +53,7 @@ public:
    * will accept datagrams at the @a local address.  The @a qos_params
    * are passed to <ACE_OS::join_leaf>.
    */
-  ACE_SOCK_Dgram (const ACE_Addr &local,
+  ACE_SOCK_Dgram (ACE_Addr const &local,
                   int protocol_family,
                   int protocol,
                   ACE_Protocol_Info *protocolinfo,
@@ -64,7 +64,7 @@ public:
 
   /// This is a BSD-style method (i.e., no QoS) for initiating a socket
   /// dgram that will accept datagrams at the @a local address.
-  int open (const ACE_Addr &local,
+  int open (ACE_Addr const &local,
             int protocol_family = ACE_PROTOCOL_FAMILY_INET,
             int protocol = 0,
             int reuse_addr = 0,
@@ -75,7 +75,7 @@ public:
    * will accept datagrams at the @a local address.  The @a qos_params
    * are passed to <ACE_OS::join_leaf>.
    */
-  int open (const ACE_Addr &local,
+  int open (ACE_Addr const &local,
             int protocol_family,
             int protocol,
             ACE_Protocol_Info *protocolinfo,
@@ -89,9 +89,9 @@ public:
 
   // = Data transfer routines.
   /// Send an @a n byte @a buf to the datagram socket (uses <sendto(3)>).
-  ssize_t send (const void *buf,
+  ssize_t send (void const *buf,
                 size_t n,
-                const ACE_Addr &addr,
+                ACE_Addr const &addr,
                 int flags = 0) const;
 
   /// Receive an @a n byte @a buf from the datagram socket (uses
@@ -112,13 +112,13 @@ public:
   ssize_t recv (iovec *io_vec,
                 ACE_Addr &addr,
                 int flags = 0,
-                const ACE_Time_Value *timeout = nullptr) const;
+                ACE_Time_Value const *timeout = nullptr) const;
 
   /// Send an <iovec> of size @a n to the datagram socket (uses
   /// <sendmsg(3)>).
   ssize_t send (const iovec iov[],
                 int n,
-                const ACE_Addr &addr,
+                ACE_Addr const &addr,
                 int flags = 0) const;
 
   /// Recv an <iovec> of size @a n to the datagram socket (uses
@@ -146,7 +146,7 @@ public:
                 size_t n,
                 ACE_Addr &addr,
                 int flags,
-                const ACE_Time_Value *timeout) const;
+                ACE_Time_Value const *timeout) const;
 
   /**
    * Wait up to @a timeout amount of time to send a datagram to
@@ -157,11 +157,11 @@ public:
    * returned with @c errno == ETIME.  If it succeeds the number of
    * bytes sent is returned.
    */
-  ssize_t send (const void *buf,
+  ssize_t send (void const *buf,
                 size_t n,
-                const ACE_Addr &addr,
+                ACE_Addr const &addr,
                 int flags,
-                const ACE_Time_Value *timeout) const;
+                ACE_Time_Value const *timeout) const;
 
   /// Send <buffer_count> worth of @a buffers to @a addr using overlapped
   /// I/O (uses <WSASendTo>).  Returns 0 on success.
@@ -169,7 +169,7 @@ public:
                 int buffer_count,
                 size_t &number_of_bytes_sent,
                 int flags,
-                const ACE_Addr &addr,
+                ACE_Addr const &addr,
                 ACE_OVERLAPPED *overlapped,
                 ACE_OVERLAPPED_COMPLETION_FUNC func) const;
 
@@ -184,9 +184,9 @@ public:
                 ACE_OVERLAPPED_COMPLETION_FUNC func) const;
 
   /// Send an @a n byte @a buf to the datagram socket (uses <WSASendTo>).
-  ssize_t send (const void *buf,
+  ssize_t send (void const *buf,
                 size_t n,
-                const ACE_Addr &addr,
+                ACE_Addr const &addr,
                 int flags,
                 ACE_OVERLAPPED *overlapped,
                 ACE_OVERLAPPED_COMPLETION_FUNC func) const;
@@ -207,7 +207,7 @@ public:
   void dump () const;
 
   /// Set NIC to use as multicast interface.
-  int set_nic (const ACE_TCHAR *net_if,
+  int set_nic (ACE_TCHAR const *net_if,
                int addr_family = AF_UNSPEC);
 
   /// Declare the dynamic allocation hooks.
@@ -215,22 +215,22 @@ public:
 
 protected:
   /// Open is shared by this and by <LSOCK_Dgram>.
-  int shared_open (const ACE_Addr &local,
+  int shared_open (ACE_Addr const &local,
                    int protocol_family,
                    int ipv6_only = 0);
 
   /// Create a multicast addr/if pair, in format useful for system calls.
   /// If mreq param is nullptr, just verify the passed addr/interface specs.
   int make_multicast_ifaddr (ip_mreq *mreq,     // Put result here, if != nullptr.
-                             const ACE_INET_Addr &mcast_addr,
-                             const ACE_TCHAR *net_if);
+                             ACE_INET_Addr const &mcast_addr,
+                             ACE_TCHAR const *net_if);
 
 #if defined (ACE_HAS_IPV6)
   /// Create a multicast addr/if pair, in format useful for system calls.
   /// If mreq param is nullptr, just verify the passed addr/interface specs.
   int make_multicast_ifaddr6 (ipv6_mreq *mreq,   // Put result here, if != nullptr.
-                              const ACE_INET_Addr &mcast_addr,
-                              const ACE_TCHAR *net_if);
+                              ACE_INET_Addr const &mcast_addr,
+                              ACE_TCHAR const *net_if);
 
 #endif /* ACE_HAS_IPV6 */
 

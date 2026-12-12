@@ -46,7 +46,7 @@ public:
   virtual ~TAO_Notify_StructuredProxyPushConsumer ();
 
 
-  virtual void load_attrs (const TAO_Notify::NVPList& attrs);
+  virtual void load_attrs (TAO_Notify::NVPList const& attrs);
   virtual void validate ();
   virtual void configure(TAO_Notify_SupplierAdmin & admin, CosNotifyChannelAdmin::ProxyID_out proxy_id);
 
@@ -59,7 +59,7 @@ protected:
   );
 
   virtual void push_structured_event (
-      const CosNotification::StructuredEvent & notification
+      CosNotification::StructuredEvent const & notification
     );
 
   virtual void disconnect_structured_push_consumer (

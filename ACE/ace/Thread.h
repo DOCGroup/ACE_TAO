@@ -88,7 +88,7 @@ public:
                     void *stack = nullptr,
                     size_t stack_size = ACE_DEFAULT_THREAD_STACKSIZE,
                     ACE_Thread_Adapter *thread_adapter = nullptr,
-                    const char **thr_name = nullptr);
+                    char const **thr_name = nullptr);
 
   /**
    * Spawn N new threads, which execute @a func with argument @a arg (if
@@ -112,7 +112,7 @@ public:
                          void *stack[] = 0,
                          size_t stack_size[] = 0,
                          ACE_Thread_Adapter *thread_adapter = nullptr,
-                         const char *thr_name[] = 0);
+                         char const *thr_name[] = 0);
 
   /**
    * Spawn @a n new threads, which execute @a func with argument @a arg
@@ -142,7 +142,7 @@ public:
                          size_t stack_size[] = 0,
                          ACE_hthread_t thread_handles[] = 0,
                          ACE_Thread_Adapter *thread_adapter = nullptr,
-                         const char *thr_name[] = 0);
+                         char const *thr_name[] = 0);
 
   /**
    * Wait for one or more threads to exit and reap their exit status.
@@ -213,7 +213,7 @@ public:
 
   /// Change and/or examine calling thread's signal mask.
   static int sigsetmask (int how,
-                         const sigset_t *sigset,
+                         sigset_t const *sigset,
                          sigset_t *osigset = nullptr);
 
   /**

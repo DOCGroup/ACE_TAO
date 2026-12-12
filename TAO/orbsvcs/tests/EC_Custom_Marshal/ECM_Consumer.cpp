@@ -150,11 +150,11 @@ Driver::run (int argc, ACE_TCHAR* argv[])
 
       channel->destroy ();
     }
-  catch (const CORBA::SystemException& sys_ex)
+  catch (CORBA::SystemException const& sys_ex)
     {
       sys_ex._tao_print_exception ("SYS_EX in Consumer");
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("NON SYS EX in Consumer");
     }
@@ -164,7 +164,7 @@ Driver::run (int argc, ACE_TCHAR* argv[])
 void
 Driver::push_consumer (void* /* consumer_cookie */,
                        ACE_hrtime_t /* arrival */,
-                       const RtecEventComm::EventSet& events)
+                       RtecEventComm::EventSet const& events)
 {
   // int ID =
   //   (reinterpret_cast<Test_Consumer**> (consumer_cookie)
@@ -200,7 +200,7 @@ Driver::push_consumer (void* /* consumer_cookie */,
 #if (TAO_NO_COPY_OCTET_SEQUENCES == 1)
   for (u_int i = 0; i < events.length (); ++i)
     {
-      const RtecEventComm::Event& e = events[i];
+      RtecEventComm::Event const& e = events[i];
 
       if (e.data.payload.mb () == 0)
         {
@@ -395,7 +395,7 @@ Test_Consumer::disconnect ()
 }
 
 void
-Test_Consumer::push (const RtecEventComm::EventSet& events)
+Test_Consumer::push (RtecEventComm::EventSet const& events)
 {
   ACE_hrtime_t arrival = ACE_OS::gethrtime ();
   this->driver_->push_consumer (this->cookie_, arrival, events);

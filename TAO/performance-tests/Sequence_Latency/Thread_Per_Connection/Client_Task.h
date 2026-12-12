@@ -12,7 +12,7 @@ class Client_Task : public ACE_Task_Base
 {
 public:
   /// Constructor
-  Client_Task (const ACE_TCHAR *data_type,
+  Client_Task (ACE_TCHAR const *data_type,
                int size,
                Test::Roundtrip_ptr roundtrip,
                int niterations);
@@ -20,7 +20,7 @@ public:
   /// Add this thread results to the global numbers and print the
   /// per-thread results.
   void accumulate_and_dump (ACE_Basic_Stats &totals,
-                            const ACE_TCHAR *msg,
+                            ACE_TCHAR const *msg,
                             ACE_High_Res_Timer::global_scale_factor_type gsf);
 
   /// The service method
@@ -40,7 +40,7 @@ private:
 
 private:
   /// The data type of the sequence load to be tested
-  const ACE_TCHAR* data_type_;
+  ACE_TCHAR const* data_type_;
 
   /// The size of the sequence data
   int size_;

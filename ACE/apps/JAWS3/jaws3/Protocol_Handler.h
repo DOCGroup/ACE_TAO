@@ -17,7 +17,7 @@ public:
 protected:
   virtual int service (JAWS_Event_Completer *, void *data) = 0;
 
-  virtual JAWS_Protocol_State * transition ( const JAWS_Event_Result &
+  virtual JAWS_Protocol_State * transition ( JAWS_Event_Result const &
                                            , void *data
                                            , void *act
                                            ) = 0;
@@ -47,11 +47,11 @@ protected:
   // Try to guarantee this class will be created dynamically.
 
 protected:
-  void event_complete (const JAWS_Event_Result &result, void *act);
+  void event_complete (JAWS_Event_Result const &result, void *act);
   // The event completion routine that triggers the transition
   // to the next Protocol State.
 
-  void default_complete (const JAWS_Event_Result &result, void *act)
+  void default_complete (JAWS_Event_Result const &result, void *act)
   {
     this->event_complete (result, act);
   }

@@ -42,7 +42,7 @@ struct ThreadFlagsTest
     BOTH = 0x3
   };
 
-  ThreadFlagsTest (const char* sym, How assign, ExpectedValues ev, ExpectedValues which_check);
+  ThreadFlagsTest (char const* sym, How assign, ExpectedValues ev, ExpectedValues which_check);
 
   // Execute the test and pass back an ExpectedValues struct where the
   // values are zero if the values were not as expected or non-zero if
@@ -50,7 +50,7 @@ struct ThreadFlagsTest
   // the bitmask of the "How" version of the test that failed.
   int runtest(ExpectedValues& results);
 
-  const char* sym_;
+  char const* sym_;
   How assign_;
   ExpectedValues expected_values_;
   ExpectedValues which_results_to_check_;
@@ -105,7 +105,7 @@ static const ExpectedValues DEFAULTS(0, 0, 0);
 void
 print_results (int how, ExpectedValues expected, ExpectedValues actuals)
 {
-  const char* op =
+  char const* op =
     (how == ThreadFlagsTest::INIT) ? "INIT" :
     (how == ThreadFlagsTest::ASSIGN) ? "ASSIGN" :
     (how == ThreadFlagsTest::BOTH) ? "BOTH" :
@@ -156,7 +156,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   };
 
   int returnval = 0;
-  const size_t numtests = sizeof(static_tests)/sizeof(static_tests[0]);
+  size_t const numtests = sizeof(static_tests)/sizeof(static_tests[0]);
   if (argc > 1)
     {
       ACE_TCHAR* which_test = 0;

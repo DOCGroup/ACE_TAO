@@ -37,7 +37,7 @@ protected:
 
   // Handle input from logging clients.
   virtual void handle_read_stream
-    (const ACE_Asynch_Read_Stream::Result &result);
+    (ACE_Asynch_Read_Stream::Result const &result);
 };
 
 
@@ -73,11 +73,11 @@ protected:
 
   // Handle disconnects from the logging server.
   virtual void handle_read_stream
-    (const ACE_Asynch_Read_Stream::Result &result);
+    (ACE_Asynch_Read_Stream::Result const &result);
 
   // Handle completed write to logging server.
   virtual void handle_write_stream
-    (const ACE_Asynch_Write_Stream::Result &result);
+    (ACE_Asynch_Write_Stream::Result const &result);
 };
 
 using OUTPUT_HANDLER = ACE_Unmanaged_Singleton<AIO_Output_Handler, ACE_Null_Mutex>;
@@ -103,8 +103,8 @@ public:
   // Hook method to detect failure and validate peer before
   // opening handler.
   virtual int validate_connection
-    (const ACE_Asynch_Connect::Result& result,
-     const ACE_INET_Addr &remote, const ACE_INET_Addr& local);
+    (ACE_Asynch_Connect::Result const& result,
+     ACE_INET_Addr const &remote, ACE_INET_Addr const& local);
 
   // Re-establish a connection to the logging server.
   int reconnect () { return connect (remote_addr_); }
@@ -112,7 +112,7 @@ public:
 protected:
   // Hook method called on timer expiration - retry connect
   virtual void handle_time_out
-    (const ACE_Time_Value&, const void *);
+    (ACE_Time_Value const&, void const *);
 
   // Template method to create a new handler
   virtual AIO_Output_Handler *make_handler ()

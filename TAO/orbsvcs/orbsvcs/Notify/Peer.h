@@ -53,11 +53,11 @@ public:
   virtual TAO_Notify_Proxy* proxy () = 0;
 
   // Dispatch updates
-  virtual void dispatch_updates (const TAO_Notify_EventTypeSeq & added,
-                                 const TAO_Notify_EventTypeSeq & removed);
+  virtual void dispatch_updates (TAO_Notify_EventTypeSeq const & added,
+                                 TAO_Notify_EventTypeSeq const & removed);
 
   /// QoS changed notification from the Peer.
-  virtual void qos_changed (const TAO_Notify_QoSProperties& qos_properties);
+  virtual void qos_changed (TAO_Notify_QoSProperties const& qos_properties);
 
   /// Handle dispatch exceptions.
   void handle_dispatch_exception ();
@@ -67,8 +67,8 @@ public:
 
 protected:
   /// Implementation of Peer specific dispatch_updates
-  virtual void dispatch_updates_i (const CosNotification::EventTypeSeq& added,
-                                   const CosNotification::EventTypeSeq& removed) = 0;
+  virtual void dispatch_updates_i (CosNotification::EventTypeSeq const& added,
+                                   CosNotification::EventTypeSeq const& removed) = 0;
 
 private:
   /// Release

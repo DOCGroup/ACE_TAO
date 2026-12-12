@@ -26,7 +26,7 @@ class Object_Factory_i : public virtual POA_Gateway::Object_Factory
                     PortableServer::POA_ptr gateway_poa);
 
   CORBA::Object_ptr
-    create_object (const char *interface_repository_id,
+    create_object (char const *interface_repository_id,
                    CORBA::Object_ptr gatewayed_object);
 
  private:

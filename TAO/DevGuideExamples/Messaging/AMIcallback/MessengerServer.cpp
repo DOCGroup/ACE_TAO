@@ -4,7 +4,7 @@
 #include <fstream>
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("MessengerServer.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT ("MessengerServer.ior");
 unsigned int seconds_to_wait = 0;
 CORBA::Boolean servant_throws_exception = false;
 
@@ -81,7 +81,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
     orb->run();
     orb->destroy();
   }
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const& ex) {
     std::cerr << "Caught a CORBA::Exception: " << ex << std::endl;
     return 1;
   }

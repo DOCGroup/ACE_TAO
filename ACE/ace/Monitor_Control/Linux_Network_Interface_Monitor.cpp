@@ -12,7 +12,7 @@ namespace ACE
   namespace Monitor_Control
   {
     Linux_Network_Interface_Monitor::Linux_Network_Interface_Monitor (
-      const char *scan_format)
+      char const *scan_format)
       : value_ (0UL),
         start_ (0UL),
         scan_format_ (scan_format)

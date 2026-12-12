@@ -56,7 +56,7 @@ public:
   /**
    * Return a string to identify this object for logging/console message purposes.
    */
-  const ACE_TCHAR * identity () const;
+  ACE_TCHAR const * identity () const;
 
   /**
    * idle time activity.
@@ -84,10 +84,10 @@ public:
       const CosNotification::StructuredEvent & event);
 
   virtual void push_sequence_fault (
-    const CosNotification::EventBatch & events);
+    CosNotification::EventBatch const & events);
 
   virtual ::CosNotifyFilter::Filter_ptr create_subscription_filter (
-    const char * constraint_grammar);
+    char const * constraint_grammar);
 
   virtual FT::FaultNotifier::ConsumerId connect_structured_fault_consumer (
     CosNotifyComm::StructuredPushConsumer_ptr push_consumer,
@@ -135,19 +135,19 @@ private:
   /**
    * A file to which the factory's IOR should be written.
    */
-  const ACE_TCHAR * ior_output_file_;
+  ACE_TCHAR const * ior_output_file_;
 
   /**
    * A file from which the detector's IOR should be read.
    */
-  const ACE_TCHAR * detector_ior_;
+  ACE_TCHAR const * detector_ior_;
 
   ::FT::FaultDetectorFactory_var factory_;
 
   /**
    * A collection of files containing replica IORs
    */
-  ACE_Vector < const char * > iorReplicaFiles_;
+  ACE_Vector < char const * > iorReplicaFiles_;
 
 
   ACE_Vector < FT::PullMonitorable_var > replicas_;

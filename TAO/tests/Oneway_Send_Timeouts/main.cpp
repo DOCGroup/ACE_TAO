@@ -18,8 +18,8 @@ public:
 
 private:
   void print_usage ();
-  bool init_server (const ACE_TCHAR* args);
-  bool init_client (const ACE_TCHAR* args);
+  bool init_server (ACE_TCHAR const* args);
+  bool init_client (ACE_TCHAR const* args);
 
   std::unique_ptr<Server_Task> server_task_;
   std::unique_ptr<Client_Task> client_task_;
@@ -31,7 +31,7 @@ private:
 void MyMain::print_usage ()
 {}
 
-bool MyMain::init_server (const ACE_TCHAR* args)
+bool MyMain::init_server (ACE_TCHAR const* args)
 {
   std::string my_args (ACE_TEXT_ALWAYS_CHAR (args));
   // main thread and extra thread for backdoor operations
@@ -70,7 +70,7 @@ bool MyMain::init_server (const ACE_TCHAR* args)
   return true;
 }
 
-bool MyMain::init_client (const ACE_TCHAR* args)
+bool MyMain::init_client (ACE_TCHAR const* args)
 {
   std::string my_args (ACE_TEXT_ALWAYS_CHAR (args));
   int thread_pool = 1;
@@ -99,13 +99,13 @@ MyMain::MyMain (int argc, ACE_TCHAR* argv[])
 
     if (ACE_OS::strcasecmp (argv[p], ACE_TEXT ("-s")) == 0)
     {
-      const ACE_TCHAR* s_args = (((p + 1) <= argc) ? argv[p + 1] : 0);
+      ACE_TCHAR const* s_args = (((p + 1) <= argc) ? argv[p + 1] : 0);
       s_init_ = this->init_server (s_args);
       p++;
     }
     else if (ACE_OS::strcasecmp (argv[p], ACE_TEXT ("-c")) == 0)
     {
-      const ACE_TCHAR* s_args = (((p + 1) <= argc) ? argv[p + 1] : 0);
+      ACE_TCHAR const* s_args = (((p + 1) <= argc) ? argv[p + 1] : 0);
       if (s_init_)
       {
         this->init_client (s_args);

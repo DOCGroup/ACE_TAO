@@ -1,7 +1,7 @@
 #include "ACEXML/parser/parser/ParserInternals.h"
 
 
-const ACEXML_Char* ACEXML_ParserInt::predef_ent_[] = {
+ACEXML_Char const* ACEXML_ParserInt::predef_ent_[] = {
   ACE_TEXT ("amp"),
   ACE_TEXT ("lt"),
   ACE_TEXT ("gt"),
@@ -9,7 +9,7 @@ const ACEXML_Char* ACEXML_ParserInt::predef_ent_[] = {
   ACE_TEXT ("quot")
 };
 
-const ACEXML_Char* ACEXML_ParserInt::predef_val_[] = {
+ACEXML_Char const* ACEXML_ParserInt::predef_val_[] = {
   ACE_TEXT ("&"),
   ACE_TEXT ("<"),
   ACE_TEXT (">"),
@@ -20,7 +20,7 @@ const ACEXML_Char* ACEXML_ParserInt::predef_val_[] = {
 // Optimize away the most common cases. Any compiler worth it's salt should
 // give generate a single memory access.
 
-const ACEXML_Char ACEXML_ParserInt::base_char_table_[] = {
+ACEXML_Char const ACEXML_ParserInt::base_char_table_[] = {
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, /* 0x0000 - 0x000F */
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, /* 0x0010 - 0x001F */
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, /* 0x0020 - 0x002F */
@@ -42,7 +42,7 @@ const ACEXML_Char ACEXML_ParserInt::base_char_table_[] = {
 #if defined (ACE_USES_WCHAR)
 
 int
-ACEXML_ParserInt::isBasechar_i (const ACEXML_Char c)
+ACEXML_ParserInt::isBasechar_i (ACEXML_Char const c)
 {
   if (c < 0x0100)
     return ACEXML_ParserInt::base_char_table_[c];
@@ -242,7 +242,7 @@ ACEXML_ParserInt::isBasechar_i (const ACEXML_Char c)
 };
 
 int
-ACEXML_ParserInt::isIdeographic_i (const ACEXML_Char c)
+ACEXML_ParserInt::isIdeographic_i (ACEXML_Char const c)
 {
   return ((c >= 0x4E00 && c <= 0x9FA5) ||
           (c == 3007) ||
@@ -250,7 +250,7 @@ ACEXML_ParserInt::isIdeographic_i (const ACEXML_Char c)
 }
 
 int
-ACEXML_ParserInt::isCombiningchar_i (const ACEXML_Char c)
+ACEXML_ParserInt::isCombiningchar_i (ACEXML_Char const c)
 {
   if (c < 0x0901)
     return ((c >= 0x0300 && c <= 0x0345) ||
@@ -352,7 +352,7 @@ ACEXML_ParserInt::isCombiningchar_i (const ACEXML_Char c)
 }
 
 int
-ACEXML_ParserInt::isDigit_i (const ACEXML_Char c)
+ACEXML_ParserInt::isDigit_i (ACEXML_Char const c)
 {
   if (c < 0x0040)
     return (c >= 0x0030 && c <= 0x0039);
@@ -374,7 +374,7 @@ ACEXML_ParserInt::isDigit_i (const ACEXML_Char c)
 }
 
 int
-ACEXML_ParserInt::isExtender_i (const ACEXML_Char c)
+ACEXML_ParserInt::isExtender_i (ACEXML_Char const c)
 {
   // The compiler should generate a jump table and index into it directly.
   switch (c)

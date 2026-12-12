@@ -13,12 +13,12 @@ class CB : public ACE_Event_Handler
 public:
   CB (int id) : id_(id) { }
 
-  virtual int handle_timeout (const ACE_Time_Value &,
-                              const void *arg)
+  virtual int handle_timeout (ACE_Time_Value const &,
+                              void const *arg)
   {
     ACE_TRACE ("CB::handle_timeout");
 
-    const int *val = static_cast<const int*> (arg);
+    int const *val = static_cast<int const*> (arg);
     ACE_ASSERT((*val) == id_);
 
     ACE_UNUSED_ARG (val);
@@ -50,7 +50,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 
   // Schedule timers to go off 3 & 4 seconds from now
   // and then with an interval of 1.1 seconds.
-  const ACE_Time_Value curr_tv = ACE_OS::gettimeofday ();
+  ACE_Time_Value const curr_tv = ACE_OS::gettimeofday ();
   ACE_Time_Value interval = ACE_Time_Value (1, 100000);
 
   atimer.schedule (&cb1,

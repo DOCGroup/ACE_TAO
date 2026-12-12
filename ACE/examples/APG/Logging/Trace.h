@@ -7,10 +7,10 @@
 class Trace
 {
 public:
-  Trace (const ACE_TCHAR *prefix,
-   const ACE_TCHAR *name,
+  Trace (ACE_TCHAR const *prefix,
+   ACE_TCHAR const *name,
    int line,
-   const ACE_TCHAR *file)
+   ACE_TCHAR const *file)
     {
       this->prefix_ = prefix;
       this->name_   = name;
@@ -65,9 +65,9 @@ public:
 private:
   enum { nesting_indent_ = 3 };
 
-  const ACE_TCHAR *prefix_;
-  const ACE_TCHAR *name_;
-  const ACE_TCHAR *file_;
+  ACE_TCHAR const *prefix_;
+  ACE_TCHAR const *name_;
+  ACE_TCHAR const *file_;
   int line_;
 };
 // Listing 1

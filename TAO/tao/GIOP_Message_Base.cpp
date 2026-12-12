@@ -33,7 +33,7 @@ TAO_GIOP_Message_Base::TAO_GIOP_Message_Base (TAO_ORB_Core *orb_core,
                  TAO_DEF_GIOP_MINOR)
 {
 #if defined (TAO_HAS_MONITOR_POINTS) && (TAO_HAS_MONITOR_POINTS == 1)
-  const int nibbles = 2 * sizeof (size_t);
+  int const nibbles = 2 * sizeof (size_t);
   char hex_string[nibbles + 1];
   ACE_OS::sprintf (hex_string,
                    "%8.8X",
@@ -267,7 +267,7 @@ TAO_GIOP_Message_Base::format_message (TAO_OutputCDR &stream, TAO_Stub *stub, TA
               this->dump_consolidated_msg (stream);
             }
 
-          const bool compressed=
+          bool const compressed=
             stub ?
             ziop_adapter->marshal_data (stream, *stub) :
             ziop_adapter->marshal_data (stream, *this->orb_core_, request);
@@ -865,7 +865,7 @@ int
 TAO_GIOP_Message_Base::generate_exception_reply (
     TAO_OutputCDR &cdr,
     TAO_Pluggable_Reply_Params_Base &params,
-    const CORBA::Exception &x)
+    CORBA::Exception const &x)
 {
   // A new try/catch block, but if something goes wrong now we have no
   // hope, just abort.
@@ -898,7 +898,7 @@ TAO_GIOP_Message_Base::generate_exception_reply (
 
 int
 TAO_GIOP_Message_Base::write_protocol_header (GIOP::MsgType type,
-                                              const TAO_GIOP_Message_Version &version,
+                                              TAO_GIOP_Message_Version const &version,
                                               TAO_OutputCDR &msg)
 {
   // Reset the message type
@@ -1317,7 +1317,7 @@ TAO_GIOP_Message_Base::send_error (TAO_Transport *transport)
   if (TAO_debug_level > 9)
     {
       this->dump_msg ("send_error",
-                      reinterpret_cast <const u_char *> (error_message),
+                      reinterpret_cast <u_char const *> (error_message),
                       TAO_GIOP_MESSAGE_HEADER_LEN);
     }
 
@@ -1347,7 +1347,7 @@ TAO_GIOP_Message_Base::send_error (TAO_Transport *transport)
 
 TAO_GIOP_Message_Generator_Parser*
 TAO_GIOP_Message_Base::get_parser (
-    const TAO_GIOP_Message_Version &version) const
+    TAO_GIOP_Message_Version const &version) const
 {
   switch (version.major)
     {
@@ -1390,7 +1390,7 @@ TAO_GIOP_Message_Base::get_parser (
 // required to write robust distributed systems.)
 void
 TAO_GIOP_Message_Base::
-  send_close_connection (const TAO_GIOP_Message_Version &version,
+  send_close_connection (TAO_GIOP_Message_Version const &version,
                          TAO_Transport *transport)
 {
   // static CORBA::Octet
@@ -1419,7 +1419,7 @@ TAO_GIOP_Message_Base::
   if (TAO_debug_level > 9)
     {
       this->dump_msg ("send_close_connection",
-                      reinterpret_cast <const u_char *> (close_message),
+                      reinterpret_cast <u_char const *> (close_message),
                       TAO_GIOP_MESSAGE_HEADER_LEN);
     }
 
@@ -1492,8 +1492,8 @@ TAO_GIOP_Message_Base::send_reply_exception (
 }
 
 void
-TAO_GIOP_Message_Base::dump_msg (const char *label,
-                                 const u_char *ptr,
+TAO_GIOP_Message_Base::dump_msg (char const *label,
+                                 u_char const *ptr,
                                  size_t len)
 {
     if (TAO_debug_level < 10)
@@ -1501,8 +1501,8 @@ TAO_GIOP_Message_Base::dump_msg (const char *label,
         return;
       }
 
-    static const char digits[] = "0123456789ABCD";
-    static const char *names[] =
+    static char const digits[] = "0123456789ABCD";
+    static char const *names[] =
     {
       "Request",
       "Reply",
@@ -1515,7 +1515,7 @@ TAO_GIOP_Message_Base::dump_msg (const char *label,
     };
 
     // Message name.
-    const char *message_name = "UNKNOWN MESSAGE";
+    char const *message_name = "UNKNOWN MESSAGE";
     u_long slot = ptr[TAO_GIOP_MESSAGE_TYPE_OFFSET];
     if (slot < sizeof (names) / sizeof (names[0]))
       message_name = names[slot];
@@ -1591,7 +1591,7 @@ TAO_GIOP_Message_Base::dump_msg (const char *label,
                 message_name,
                 *id));
     TAOLIB_HEX_DUMP ((LM_DEBUG,
-                   (const char *) ptr,
+                   (char const *) ptr,
                    len,
                    ACE_TEXT ("GIOP message")));
 }
@@ -1669,7 +1669,7 @@ TAO_GIOP_Message_Base::header_length () const
 
 size_t
 TAO_GIOP_Message_Base::fragment_header_length (
-  const TAO_GIOP_Message_Version& giop_version) const
+  TAO_GIOP_Message_Version const& giop_version) const
 {
   // Get the parser we need to use
   TAO_GIOP_Message_Generator_Parser *generator_parser =
@@ -1679,7 +1679,7 @@ TAO_GIOP_Message_Base::fragment_header_length (
 }
 
 int
-TAO_GIOP_Message_Base::parse_request_id (const TAO_Queued_Data *qd,
+TAO_GIOP_Message_Base::parse_request_id (TAO_Queued_Data const *qd,
                                          CORBA::ULong &request_id) const
 {
   // Get the read and write positions before we steal data.
@@ -1932,7 +1932,7 @@ TAO_GIOP_Message_Base::consolidate_fragmented_message (
 }
 
 int
-TAO_GIOP_Message_Base::discard_fragmented_message (const TAO_Queued_Data *cancel_request)
+TAO_GIOP_Message_Base::discard_fragmented_message (TAO_Queued_Data const *cancel_request)
 {
   // We must extract the specific request-id from message-buffer
   // and remove all fragments from stack that match this request-id.

@@ -8,7 +8,7 @@
 
 
 static void
-putline (const char *s)
+putline (char const *s)
 {
   while (putchar (*s++) != '\n')
     continue;

@@ -22,7 +22,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 bool
 TAO_GIOP_Message_Generator_Parser_12::write_request_header (
-    const TAO_Operation_Details &opdetails,
+    TAO_Operation_Details const &opdetails,
     TAO_Target_Specification &spec,
     TAO_OutputCDR &msg)
 {
@@ -413,7 +413,7 @@ TAO_GIOP_Message_Generator_Parser_12::marshall_target_spec (
           return false;
 
         // Get the object key
-        const TAO::ObjectKey *key = spec.object_key ();
+        TAO::ObjectKey const *key = spec.object_key ();
 
         if (key)
           {
@@ -439,7 +439,7 @@ TAO_GIOP_Message_Generator_Parser_12::marshall_target_spec (
           return false;
 
         // Get the profile
-        const IOP::TaggedProfile *pfile = spec.profile ();
+        IOP::TaggedProfile const *pfile = spec.profile ();
 
         if (pfile)
           {

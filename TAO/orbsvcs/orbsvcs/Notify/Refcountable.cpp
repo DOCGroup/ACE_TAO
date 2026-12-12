@@ -35,11 +35,11 @@ public:
 
   void add( TAO_Notify_Refcountable* p);
 
-  void remove( const TAO_Notify_Refcountable* p);
+  void remove( TAO_Notify_Refcountable const* p);
 
-  Entry find( const TAO_Notify_Refcountable* p) const;
+  Entry find( TAO_Notify_Refcountable const* p) const;
 
-  void dump( const char* title = nullptr );
+  void dump( char const* title = nullptr );
 
 private:
   TAO_Notify_Tracker();
@@ -55,7 +55,7 @@ private:
 };
 
 void
-TAO_Notify_Refcountable::diagnostic_dump( const char* title )
+TAO_Notify_Refcountable::diagnostic_dump( char const* title )
 {
   TAO_Notify_Tracker::get_instance().dump( title );
 }
@@ -150,7 +150,7 @@ TAO_Notify_Tracker::~TAO_Notify_Tracker()
 
 
 void
-TAO_Notify_Tracker::dump( const char* title )
+TAO_Notify_Tracker::dump( char const* title )
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 
@@ -207,7 +207,7 @@ TAO_Notify_Tracker::add( TAO_Notify_Refcountable* p )
 
 
 void
-TAO_Notify_Tracker::remove( const TAO_Notify_Refcountable* p )
+TAO_Notify_Tracker::remove( TAO_Notify_Refcountable const* p )
 {
   if ( p == nullptr ) return;
 
@@ -216,7 +216,7 @@ TAO_Notify_Tracker::remove( const TAO_Notify_Refcountable* p )
   EntityMap::iterator iter( map_.find( ref_id ) );
   if ( iter == map_.end() )
   {
-    const char* class_name = typeid(*iter->second.obj).name();
+    char const* class_name = typeid(*iter->second.obj).name();
     ORBSVCS_DEBUG ((LM_DEBUG,"object:%x %s(%d) not found.\n",
       p, class_name, ref_id ));
   }
@@ -228,7 +228,7 @@ TAO_Notify_Tracker::remove( const TAO_Notify_Refcountable* p )
 
 
 TAO_Notify_Tracker::Entry
-TAO_Notify_Tracker::find( const TAO_Notify_Refcountable* p) const
+TAO_Notify_Tracker::find( TAO_Notify_Refcountable const* p) const
 {
   Entry e = { nullptr, "" };
   if ( p == nullptr ) return e;

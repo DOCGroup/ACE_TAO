@@ -62,15 +62,15 @@ client_test (Test_ptr server)
               "operation.\n"));
             }
         }
-      catch (const Test::X&)
+      catch (Test::X const&)
         {
           // Expected exception.  Ignore it.
         }
-      catch (const CORBA::NO_PERMISSION&)
+      catch (CORBA::NO_PERMISSION const&)
         {
           // Expected exception.  Ignore it.
         }
-      catch (const Test::UnknownScenario& ex)
+      catch (Test::UnknownScenario const& ex)
         {
           ACE_ERROR ((LM_ERROR,
                       "\nERROR: Unknown scenario <%d> condition "
@@ -79,7 +79,7 @@ client_test (Test_ptr server)
                       ex.scenario));
           throw;
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           ACE_ERROR ((LM_ERROR,
                       "\nERROR: Exception thrown from client_test() "
@@ -115,15 +115,15 @@ server_test (Test_ptr server)
                           "operation.\n"));
             }
         }
-      catch (const Test::X&)
+      catch (Test::X const&)
         {
           // Expected exception.  Ignore it.
         }
-      catch (const CORBA::NO_PERMISSION&)
+      catch (CORBA::NO_PERMISSION const&)
         {
           // Expected exception.  Ignore it.
         }
-      catch (const Test::UnknownScenario& ex)
+      catch (Test::UnknownScenario const& ex)
         {
           ACE_ERROR ((LM_ERROR,
                       "\nERROR: Unknown scenario <%d> condition "
@@ -132,7 +132,7 @@ server_test (Test_ptr server)
                       ex.scenario));
           throw;
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           ACE_ERROR ((LM_ERROR,
                       "\nERROR: Exception thrown from server_test() "
@@ -187,7 +187,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return -1;

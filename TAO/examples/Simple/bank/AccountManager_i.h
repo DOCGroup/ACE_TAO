@@ -52,7 +52,7 @@ public:
 
   /// Return the Account interface with the given name from the server.
   /// Put the initial balance specified in the new account.
-  virtual Bank::Account_ptr open (const char *name,
+  virtual Bank::Account_ptr open (char const *name,
                                   CORBA::Float initial_balance);
 
   /// Close the given account.

@@ -129,7 +129,7 @@ public:
    * This is basically a no-op on CE because there is no concept of
    * environment variable on CE.
    */
-  static int get_env_global_scale_factor (const ACE_TCHAR *env
+  static int get_env_global_scale_factor (ACE_TCHAR const *env
                                           = ACE_TEXT ("ACE_SCALE_FACTOR"));
 
   /**
@@ -143,8 +143,8 @@ public:
    * first ACE_High_Res_Timer instance.
    * Beware for platforms that can change the cycle rate on the fly.
    */
-  static ACE_UINT32 calibrate (const ACE_UINT32 usec = 500000,
-                               const u_int iterations = 10);
+  static ACE_UINT32 calibrate (ACE_UINT32 const usec = 500000,
+                               u_int const iterations = 10);
 
   /// Initialize the timer.
   ACE_High_Res_Timer ();
@@ -156,10 +156,10 @@ public:
   void reset ();
 
   /// Start timing.
-  void start (const ACE_OS::ACE_HRTimer_Op = ACE_OS::ACE_HRTIMER_GETTIME);
+  void start (ACE_OS::ACE_HRTimer_Op const = ACE_OS::ACE_HRTIMER_GETTIME);
 
   /// Stop timing.
-  void stop (const ACE_OS::ACE_HRTimer_Op = ACE_OS::ACE_HRTIMER_GETTIME);
+  void stop (ACE_OS::ACE_HRTimer_Op const = ACE_OS::ACE_HRTIMER_GETTIME);
 
   /// Set @a tv to the number of microseconds elapsed.
   void elapsed_time (ACE_Time_Value &tv) const;
@@ -184,10 +184,10 @@ public:
   void elapsed_microseconds (ACE_hrtime_t &usecs) const;
 
   /// Start incremental timing.
-  void start_incr (const ACE_OS::ACE_HRTimer_Op = ACE_OS::ACE_HRTIMER_GETTIME);
+  void start_incr (ACE_OS::ACE_HRTimer_Op const = ACE_OS::ACE_HRTIMER_GETTIME);
 
   /// Stop incremental timing.
-  void stop_incr (const ACE_OS::ACE_HRTimer_Op = ACE_OS::ACE_HRTIMER_GETTIME);
+  void stop_incr (ACE_OS::ACE_HRTimer_Op const = ACE_OS::ACE_HRTIMER_GETTIME);
 
   /// Set @a tv to the number of microseconds elapsed between all calls
   /// to start_incr and stop_incr.
@@ -199,13 +199,13 @@ public:
 
   /// Print total time.
   /// @note only use @c print_total if incremental timings had been used!
-  void print_total (const ACE_TCHAR *message,
-                    const int iterations = 1,
+  void print_total (ACE_TCHAR const *message,
+                    int const iterations = 1,
                     ACE_HANDLE handle = ACE_STDOUT) const;
 
   /// Print average time.
-  void print_ave (const ACE_TCHAR *message,
-                  const int iterations = 1,
+  void print_ave (ACE_TCHAR const *message,
+                  int const iterations = 1,
                   ACE_HANDLE handle = ACE_STDOUT) const;
 
   /// Dump the state of an object.
@@ -235,12 +235,12 @@ public:
    * <global_scale_factor_> appropriately will result in the finest
    * resolution possible.
    */
-  static ACE_Time_Value gettimeofday (const ACE_OS::ACE_HRTimer_Op =
+  static ACE_Time_Value gettimeofday (ACE_OS::ACE_HRTimer_Op const =
                                         ACE_OS::ACE_HRTIMER_GETTIME);
 
   /// Converts an @a hrt to @a tv using global_scale_factor_.
   static void hrtime_to_tv (ACE_Time_Value &tv,
-                            const ACE_hrtime_t hrt);
+                            ACE_hrtime_t const hrt);
 
 #if defined (ACE_LINUX) && !defined (ACE_LACKS_SSCANF)
   /**
@@ -259,14 +259,14 @@ private:
    * low-resolution clock if the <global_scale_factor_> has not been
    * set.
    */
-  static ACE_hrtime_t gettime (const ACE_OS::ACE_HRTimer_Op =
+  static ACE_hrtime_t gettime (ACE_OS::ACE_HRTimer_Op const =
                                  ACE_OS::ACE_HRTIMER_GETTIME);
 
   /// Calculate the difference between two ACE_hrtime_t values. It is assumed
   /// that the end time is later than start time, so if end is a smaller
   /// value, the time counter has wrapped around.
-  static ACE_hrtime_t elapsed_hrtime (const ACE_hrtime_t end,
-                                      const ACE_hrtime_t start);
+  static ACE_hrtime_t elapsed_hrtime (ACE_hrtime_t const end,
+                                      ACE_hrtime_t const start);
 
   /// Starting time.
   ACE_hrtime_t start_;

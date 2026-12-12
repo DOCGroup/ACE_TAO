@@ -36,10 +36,10 @@ public:
   virtual ~Echo_i () = default;
 
   /// Return the mesg string back from the server.
-  virtual Echo::List *echo_list (const char *mesg);
+  virtual Echo::List *echo_list (char const *mesg);
 
   /// Return the mesg string back from the server.
-  virtual char *echo_string (const char *mesg);
+  virtual char *echo_string (char const *mesg);
 
   /// Shutdown the server.
   virtual void shutdown ();

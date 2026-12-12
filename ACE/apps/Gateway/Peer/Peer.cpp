@@ -341,7 +341,7 @@ Peer_Handler::recv (ACE_Message_Block *&mb)
   Event *event = (Event *) this->msg_frag_->rd_ptr ();
   ssize_t header_received = 0;
 
-  const size_t HEADER_SIZE = sizeof (Event_Header);
+  size_t const HEADER_SIZE = sizeof (Event_Header);
   ssize_t header_bytes_left_to_read =
     HEADER_SIZE - this->msg_frag_->length ();
 
@@ -612,8 +612,8 @@ Peer_Handler::await_events ()
 // Periodically send events via ACE_Reactor timer mechanism.
 
 int
-Peer_Handler::handle_timeout (const ACE_Time_Value &,
-                              const void *)
+Peer_Handler::handle_timeout (ACE_Time_Value const &,
+                              void const *)
 {
   // Shut down the handler.
   return this->handle_close ();

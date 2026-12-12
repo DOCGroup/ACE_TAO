@@ -18,7 +18,7 @@ namespace ACE
   namespace Monitor_Control
   {
     BSD_Network_Interface_Monitor::BSD_Network_Interface_Monitor (
-      const ACE_TCHAR *lookup_str)
+      ACE_TCHAR const *lookup_str)
       : value_ (0UL),
         start_ (0UL),
         lookup_str_ (lookup_str)

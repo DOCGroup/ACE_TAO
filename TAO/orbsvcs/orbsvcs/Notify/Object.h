@@ -74,13 +74,13 @@ public:
   CORBA::Object_ptr ref ();
 
   /// Set the QoS Properties.
-  virtual void set_qos (const CosNotification::QoSProperties & qos);
+  virtual void set_qos (CosNotification::QoSProperties const & qos);
 
   /// Get the QoS Properties.
   CosNotification::QoSProperties* get_qos ();
 
   bool find_qos_property_value (
-    const char * name,
+    char const * name,
     CosNotification::PropertyValue & value)const;
 
   /// Obtain the Timer manager associated with this object.
@@ -94,7 +94,7 @@ public:
 
   /// Load our attributes. Each derived type should call the superclass
   /// load first before loading its own attributes.
-  virtual void load_attrs(const TAO_Notify::NVPList& attrs);
+  virtual void load_attrs(TAO_Notify::NVPList const& attrs);
 
   /// Allow access to the underlying worker task.
   TAO_Notify_Worker_Task* get_worker_task ();
@@ -135,7 +135,7 @@ protected:
 
   /// Notification that can be overridden by subclasses to be informed that
   /// <qos_properties_> have been modified.
-  virtual void qos_changed (const TAO_Notify_QoSProperties& qos_properties);
+  virtual void qos_changed (TAO_Notify_QoSProperties const& qos_properties);
 
   /// Called by derived types to save their attributes. Each
   /// derived type should call its superclass version before

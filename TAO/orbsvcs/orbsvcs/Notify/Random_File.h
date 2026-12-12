@@ -47,7 +47,7 @@ public:
   ~Random_File();
 
   /// Open a file with default permissions.
-  bool open(const ACE_TCHAR* filename, size_t block_size = 512);
+  bool open(ACE_TCHAR const* filename, size_t block_size = 512);
 
   /// Accessor for the block size.
   /// Note signed size_t is used to be compatible with
@@ -66,14 +66,14 @@ public:
   /// The flush after provides the caller with a guarantee that
   /// the data will appear in the file even if the system fails
   /// immediately after this method returns.
-  bool write(const size_t block_number, void* buffer, bool atomic = false);
+  bool write(size_t const block_number, void* buffer, bool atomic = false);
 
   /// Read a block from our file.
-  bool read(const size_t block_number, void* buffer);
+  bool read(size_t const block_number, void* buffer);
 
 private:
   /// Seek to a given block number, used by reads and writes.
-  bool seek(const size_t block_number);
+  bool seek(size_t const block_number);
 
   /// Synchronize the file to disk, used to implement atomic.
   bool sync();

@@ -84,7 +84,7 @@ Quoter_Client::run ()
     ACE_DEBUG ((LM_DEBUG,
                 "\nQuoter Example: Quoter_Client is running\n"));
 
-  const char *exception_message = "Null Message";
+  char const *exception_message = "Null Message";
   try
     {
       exception_message = "While using get_quote ()";
@@ -125,7 +125,7 @@ Quoter_Client::run ()
       if (this->debug_level_ >= 1)
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: Copied object: ACE Hardware = %i\n", q));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ACE_ERROR ((LM_ERROR, "Quoter_Client::run - %C\n", exception_message));
       ex._tao_print_exception ("Quoter_Client::run");
@@ -148,7 +148,7 @@ Quoter_Client::~Quoter_Client ()
 int
 Quoter_Client::init_naming_service ()
 {
-  const char *exception_message = "Null Message";
+  char const *exception_message = "Null Message";
 
   try
     {
@@ -256,13 +256,13 @@ Quoter_Client::init_naming_service ()
       if (this->debug_level_ >= 2)
         ACE_DEBUG ((LM_DEBUG, "Quoter Client: Have a proper reference to the Quoter Factory.\n"));
     }
-  catch (const CosLifeCycle::NoFactory& excpt)
+  catch (CosLifeCycle::NoFactory const& excpt)
     {
       ACE_ERROR ((LM_ERROR, "Quoter_Client::run - %C\n", exception_message));
       excpt._tao_print_exception (
         "Quoter::init_naming_service: No Factory available!");
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ACE_ERROR ((LM_ERROR, "Quoter_Client::init_naming_service - %C\n", exception_message));
       ex._tao_print_exception ("Quoter::init_naming_service");
@@ -331,7 +331,7 @@ Quoter_Client::init (int argc, ACE_TCHAR **argv)
                             -1);
       }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Quoter::init");
       return -1;

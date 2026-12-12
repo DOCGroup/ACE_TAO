@@ -41,12 +41,12 @@ public:
   };
 
   void ncs (ACE_CDR::ULong ncs);
-  void ncs (const ACE_TCHAR *name) override;
+  void ncs (ACE_TCHAR const *name) override;
   ACE_CDR::ULong ncs () const;
   int max_bytes () const;
   int num_translators () const;
 
-  void add_translator (const ACE_TCHAR *name) override;
+  void add_translator (ACE_TCHAR const *name) override;
   Translator_Node *translators ();
 
 private:

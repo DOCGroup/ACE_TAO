@@ -1,7 +1,7 @@
 // -*- C++ -*-
 #include "Request_Interceptor.h"
 
-Request_Interceptor::Request_Interceptor (const char *name)
+Request_Interceptor::Request_Interceptor (char const *name)
   : name_ (name),
     starting_interception_point_count_ (0),
     ending_interception_point_count_ (0)

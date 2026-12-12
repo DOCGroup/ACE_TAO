@@ -34,7 +34,7 @@ Client_Task::svc ()
       while (this->receiver_impl_->no_calls_ < 10)
         ACE_OS::sleep (1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught Exception");
       return -1;

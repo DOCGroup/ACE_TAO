@@ -46,7 +46,7 @@ public:
 
   void init (CORBA::ORB_ptr orb,
              Progress_ptr progress,
-             const ACE_Time_Value &delay);
+             ACE_Time_Value const &delay);
 
   /// Used by the Reply_Handler to indicate that a reply has been
   /// received.
@@ -55,7 +55,7 @@ public:
    // = See test.idl for an explanation of these methods.
   CORBA::Long request (CORBA::Long id);
 
-  void start (const PeerSet& the_peers,
+  void start (PeerSet const& the_peers,
               CORBA::Long iterations);
 
   void shutdown ();
@@ -85,7 +85,7 @@ private:
 class Peer_Task : public ACE_Task_Base
 {
 public:
-  Peer_Task (const PeerSet& the_peers,
+  Peer_Task (PeerSet const& the_peers,
              CORBA::Long iterations,
              Progress_ptr progress,
              AMI_PeerHandler_ptr handler,

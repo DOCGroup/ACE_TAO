@@ -23,12 +23,12 @@ TAO_Notify_Tests_RT_Test_Filter::constraint_grammar ()
 
 
 CosNotifyFilter::ConstraintInfoSeq*
-TAO_Notify_Tests_RT_Test_Filter::add_constraints (const CosNotifyFilter::ConstraintExpSeq& constraint_list)
+TAO_Notify_Tests_RT_Test_Filter::add_constraints (CosNotifyFilter::ConstraintExpSeq const& constraint_list)
 {
-  const char* PoolId_prefix = "PoolId = ";
+  char const* PoolId_prefix = "PoolId = ";
   size_t poolId_index = ACE_OS::strlen (PoolId_prefix);
 
-  const char* LaneId_prefix = "LaneId = ";
+  char const* LaneId_prefix = "LaneId = ";
   size_t laneId_index = ACE_OS::strlen (LaneId_prefix);
 
   for (CORBA::ULong i = 0; i < constraint_list.length (); ++i)
@@ -70,13 +70,13 @@ TAO_Notify_Tests_RT_Test_Filter::add_constraints (const CosNotifyFilter::Constra
 }
 
 void
-TAO_Notify_Tests_RT_Test_Filter::modify_constraints (const CosNotifyFilter::ConstraintIDSeq & /*del_list*/,
-                                   const CosNotifyFilter::ConstraintInfoSeq & /*modify_list*/)
+TAO_Notify_Tests_RT_Test_Filter::modify_constraints (CosNotifyFilter::ConstraintIDSeq const & /*del_list*/,
+                                   CosNotifyFilter::ConstraintInfoSeq const & /*modify_list*/)
 {
 }
 
 CosNotifyFilter::ConstraintInfoSeq*
-TAO_Notify_Tests_RT_Test_Filter::get_constraints (const CosNotifyFilter::ConstraintIDSeq & /*id_list*/)
+TAO_Notify_Tests_RT_Test_Filter::get_constraints (CosNotifyFilter::ConstraintIDSeq const & /*id_list*/)
 {
   return 0;
 }
@@ -106,14 +106,14 @@ TAO_Notify_Tests_RT_Test_Filter::destroy ()
 }
 
 CORBA::Boolean
-TAO_Notify_Tests_RT_Test_Filter::match (const CORBA::Any & /*filterable_data */
+TAO_Notify_Tests_RT_Test_Filter::match (CORBA::Any const & /*filterable_data */
                           )
 {
   throw CORBA::NO_IMPLEMENT ();
 }
 
 CORBA::Boolean
-TAO_Notify_Tests_RT_Test_Filter::match_structured (const CosNotification::StructuredEvent & notification)
+TAO_Notify_Tests_RT_Test_Filter::match_structured (CosNotification::StructuredEvent const & notification)
 {
   ACE_GUARD_THROW_EX (TAO_SYNCH_MUTEX, ace_mon, this->lock_,
                       CORBA::INTERNAL ());
@@ -142,7 +142,7 @@ TAO_Notify_Tests_RT_Test_Filter::match_structured (const CosNotification::Struct
     (TAO_Thread_Lane *) tss->lane_;
 
   // Check if the event carries a Priority.
-  const CosNotification::PropertySeq& prop_seq = notification.header.variable_header;
+  CosNotification::PropertySeq const& prop_seq = notification.header.variable_header;
 
   for (CORBA::ULong i = 0; i < prop_seq.length (); ++i)
     {
@@ -207,7 +207,7 @@ TAO_Notify_Tests_RT_Test_Filter::match_structured (const CosNotification::Struct
 
 CORBA::Boolean
 TAO_Notify_Tests_RT_Test_Filter::match_typed (
-                            const CosNotification::PropertySeq & /* filterable_data */)
+                            CosNotification::PropertySeq const & /* filterable_data */)
 {
   throw CORBA::NO_IMPLEMENT ();
 }

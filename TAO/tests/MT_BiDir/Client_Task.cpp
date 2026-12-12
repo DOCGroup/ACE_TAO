@@ -20,7 +20,7 @@ Client_Task::svc ()
     {
       this->orb_->run (tv);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("(%P|%t) Client_Task::svc exception!!!\n");
     }

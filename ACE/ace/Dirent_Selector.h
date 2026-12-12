@@ -44,14 +44,14 @@ public:
   int length () const;
 
   /// Return the entry at @a index.
-  ACE_DIRENT *operator[] (const int index) const;
+  ACE_DIRENT *operator[] (int const index) const;
 
   /// Free up resources.
   int close ();
 
   /// Open the directory @a dir and populate the current list of names with
   /// directory entries that match the @a selector and @a comparator.
-  int open (const ACE_TCHAR *dir,
+  int open (ACE_TCHAR const *dir,
             ACE_SCANDIR_SELECTOR selector = 0,
             ACE_SCANDIR_COMPARATOR comparator = 0);
 

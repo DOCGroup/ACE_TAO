@@ -41,7 +41,7 @@ TAO_SHMIOP_Transport::connection_handler_i ()
 ssize_t
 TAO_SHMIOP_Transport::send (iovec *iov, int iovcnt,
                             size_t &bytes_transferred,
-                            const ACE_Time_Value *max_wait_time)
+                            ACE_Time_Value const *max_wait_time)
 {
   bytes_transferred = 0;
   for (int i = 0; i < iovcnt; ++i)
@@ -61,7 +61,7 @@ TAO_SHMIOP_Transport::send (iovec *iov, int iovcnt,
 ssize_t
 TAO_SHMIOP_Transport::recv (char *buf,
                             size_t len,
-                            const ACE_Time_Value *max_wait_time)
+                            ACE_Time_Value const *max_wait_time)
 {
   ssize_t n = 0;
 
@@ -141,7 +141,7 @@ TAO_SHMIOP_Transport::handle_input (TAO_Resume_Handle &rh,
   // Align the message block
   ACE_CDR::mb_align (&message_block);
 
-  const size_t missing_header_data = this->messaging_object ()->header_length ();
+  size_t const missing_header_data = this->messaging_object ()->header_length ();
 
   if (missing_header_data == 0)
     {

@@ -26,9 +26,9 @@ public:
   virtual void process ();
 
 protected:
-  char *handle_protocol_entries (const char *cp,
-                                 const char *host_name,
-                                 const char * = 0);
+  char *handle_protocol_entries (char const *cp,
+                                 char const *host_name,
+                                 char const * = 0);
   Protocol_Record *insert_protocol_info (Protocol_Record &protocol_record);
   virtual int encode (char *packet, int &total_bytes);
   virtual int decode (char *packet, int &total_bytes);

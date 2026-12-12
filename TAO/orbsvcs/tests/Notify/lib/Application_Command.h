@@ -41,8 +41,8 @@ public:
   virtual void execute_i ();
 
   /// Get the command name.
-  virtual const char* get_name ();
-  static const char* name ();
+  virtual char const* get_name ();
+  static char const* name ();
 
 protected:
   enum COMMAND

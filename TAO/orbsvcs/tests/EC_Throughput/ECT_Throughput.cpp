@@ -275,7 +275,7 @@ ECT_Throughput::run (int argc, ACE_TCHAR* argv[])
         ACE_DEBUG ((LM_DEBUG, "scheduler deactivated\n"));
       }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("ECT_Throughput::run");
     }

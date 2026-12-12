@@ -104,7 +104,7 @@ namespace TAO
     Invocation_Adapter (CORBA::Object_ptr target,
                         Argument **args,
                         int arg_number,
-                        const char *operation,
+                        char const *operation,
                         size_t op_len,
                         int collocation_opportunity,
                         TAO::Invocation_Type type = TAO_TWOWAY_INVOCATION,
@@ -123,7 +123,7 @@ namespace TAO
      *
      * @param ex_count Number of elements in the array.
      */
-    virtual void invoke (const TAO::Exception_Data *ex, unsigned long ex_count);
+    virtual void invoke (TAO::Exception_Data const *ex, unsigned long ex_count);
 
     /**
      * @param byte_order The intended byte order for the message output

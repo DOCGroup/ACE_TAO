@@ -14,7 +14,7 @@ public:
   long getID () const;
 
   // Handle a timeout event, cancel, and close.
-  virtual int handleEvent (const void *arg);
+  virtual int handleEvent (void const *arg);
   virtual int handleCancel ();
   virtual int handleClose ();
 

@@ -47,7 +47,7 @@ namespace TAO
      * @return false if forward on exception is not
      * being used or the limit has been reached.
      */
-    bool forward_on_exception_increment (const int ef);
+    bool forward_on_exception_increment (int const ef);
 
     /**
      * Attempt to increment the count of retries

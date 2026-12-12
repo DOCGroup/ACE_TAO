@@ -16,8 +16,8 @@
 #include "Servant_Activator.h"
 #include "ace/OS_NS_stdio.h"
 
-static const ACE_TCHAR *ior_output_file = 0;
-static const ACE_TCHAR *forward_to_ior = 0;
+static ACE_TCHAR const *ior_output_file = 0;
+static ACE_TCHAR const *forward_to_ior = 0;
 
 static int
 parse_args (int argc, ACE_TCHAR **argv)
@@ -195,7 +195,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       delete manager;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught in server");
       return -1;

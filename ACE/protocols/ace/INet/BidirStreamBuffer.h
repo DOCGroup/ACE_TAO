@@ -66,7 +66,7 @@ namespace ACE
               virtual int_type underflow ();
               virtual int sync ();
 
-              const STREAM_HANDLER& stream () const;
+              STREAM_HANDLER const& stream () const;
 
               void close_stream ();
 
@@ -82,7 +82,7 @@ namespace ACE
             private:
               virtual int read_from_stream (char_type* buffer, std::streamsize length);
 
-              virtual int write_to_stream (const char_type* buffer, std::streamsize length);
+              virtual int write_to_stream (char_type const* buffer, std::streamsize length);
 
               int flush_buffer ();
 
@@ -116,8 +116,8 @@ namespace ACE
               virtual ~BidirStreamBuffer ();
 
             private:
-              BidirStreamBuffer(const BidirStreamBuffer&);
-              BidirStreamBuffer& operator = (const BidirStreamBuffer&);
+              BidirStreamBuffer(BidirStreamBuffer const&);
+              BidirStreamBuffer& operator = (BidirStreamBuffer const&);
           };
       }
   }

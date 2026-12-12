@@ -33,7 +33,7 @@ namespace Test
   {
   public:
     /// Constructor.
-    IIOP_Server_Request_Interceptor (const char* orbid, TEST test);
+    IIOP_Server_Request_Interceptor (char const* orbid, TEST test);
 
     /// Destructor.
     virtual ~IIOP_Server_Request_Interceptor () = default;
@@ -81,7 +81,7 @@ namespace Test
     /// clears the outgoing request info
     void pop_request_info (size_t requestID);
 
-    TAO::Transport::IIOP::Current_ptr resolve_iiop_transport_current (const char* orbid);
+    TAO::Transport::IIOP::Current_ptr resolve_iiop_transport_current (char const* orbid);
 
   private:
     /// transport ID dtata structure
@@ -94,7 +94,7 @@ namespace Test
         , host_ ()
       {};
 
-      EP (CORBA::UShort port, const char* host)
+      EP (CORBA::UShort port, char const* host)
         : port_(port)
         , host_ (host)
       {};

@@ -16,7 +16,7 @@ ACE_Bounded_Stack<T>::is_full () const
 }
 
 template <class T> ACE_INLINE int
-ACE_Bounded_Stack<T>::push (const T &new_item)
+ACE_Bounded_Stack<T>::push (T const &new_item)
 {
   ACE_TRACE ("ACE_Bounded_Stack<T>::push");
   if (this->is_full () == 0)
@@ -77,7 +77,7 @@ ACE_Fixed_Stack<T, ACE_SIZE>::is_full () const
 }
 
 template <class T, size_t ACE_SIZE> ACE_INLINE int
-ACE_Fixed_Stack<T, ACE_SIZE>::push (const T &new_item)
+ACE_Fixed_Stack<T, ACE_SIZE>::push (T const &new_item)
 {
   ACE_TRACE ("ACE_Fixed_Stack<T, ACE_SIZE>::push");
   if (this->is_full () == 0)
@@ -267,7 +267,7 @@ ACE_Array<T>::ACE_Array (size_t size,
 
 template <class T> ACE_INLINE
 ACE_Array<T>::ACE_Array (size_t size,
-                         const T &default_value,
+                         T const &default_value,
                          ACE_Allocator *alloc)
   : ACE_Array_Base<T> (size, default_value, alloc)
 {
@@ -276,7 +276,7 @@ ACE_Array<T>::ACE_Array (size_t size,
 // The copy constructor (performs initialization).
 
 template <class T> ACE_INLINE
-ACE_Array<T>::ACE_Array (const ACE_Array<T> &s)
+ACE_Array<T>::ACE_Array (ACE_Array<T> const &s)
    : ACE_Array_Base<T> (s)
 {
 }
@@ -284,7 +284,7 @@ ACE_Array<T>::ACE_Array (const ACE_Array<T> &s)
 // Assignment operator (performs assignment).
 
 template <class T> ACE_INLINE void
-ACE_Array<T>::operator= (const ACE_Array<T> &s)
+ACE_Array<T>::operator= (ACE_Array<T> const &s)
 {
   // Check for "self-assignment".
 
@@ -295,7 +295,7 @@ ACE_Array<T>::operator= (const ACE_Array<T> &s)
 // Compare this array with <s> for inequality.
 
 template <class T> ACE_INLINE bool
-ACE_Array<T>::operator!= (const ACE_Array<T> &s) const
+ACE_Array<T>::operator!= (ACE_Array<T> const &s) const
 {
   return !(*this == s);
 }
@@ -306,7 +306,7 @@ ACE_Array<T>::operator!= (const ACE_Array<T> &s) const
 // ****************************************************************
 
 template <class T> ACE_INLINE void
-ACE_DLList<T>::operator= (const ACE_DLList<T> &l)
+ACE_DLList<T>::operator= (ACE_DLList<T> const &l)
 {
   *(ACE_DLList_Base *) this = l;
 }
@@ -346,7 +346,7 @@ ACE_DLList<T>::ACE_DLList (ACE_Allocator *alloc)
 }
 
 template <class T> ACE_INLINE
-ACE_DLList<T>::ACE_DLList (const ACE_DLList<T> &l)
+ACE_DLList<T>::ACE_DLList (ACE_DLList<T> const &l)
   : ACE_DLList_Base ((ACE_DLList<T> &) l)
 {
 }

@@ -121,7 +121,7 @@ public:
 
   static u_long log_backend_flags_;
 
-  static int init_backend (const u_long *flags = nullptr);
+  static int init_backend (u_long const *flags = nullptr);
 
 #if defined (ACE_MT_SAFE) && (ACE_MT_SAFE != 0)
   //FUZZ: disable check_for_lack_ACE_OS
@@ -148,7 +148,7 @@ ACE_Log_Msg_Backend *ACE_Log_Msg_Manager::custom_backend_ = nullptr;
 
 u_long ACE_Log_Msg_Manager::log_backend_flags_ = ACE_DEFAULT_LOG_BACKEND_FLAGS;
 
-int ACE_Log_Msg_Manager::init_backend (const u_long *flags)
+int ACE_Log_Msg_Manager::init_backend (u_long const *flags)
 {
   // If flags have been supplied, and they are different from the flags
   // we had last time, then we may have to re-create the backend as a
@@ -413,17 +413,17 @@ ACE_Log_Msg::disable_debug_messages (ACE_Log_Priority priority)
   i->priority_mask (i->priority_mask () & ~priority);
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 ACE_Log_Msg::program_name ()
 {
   return ACE_Log_Msg::program_name_;
 }
 
 /// Name of the local host.
-const ACE_TCHAR *ACE_Log_Msg::local_host_ = nullptr;
+ACE_TCHAR const *ACE_Log_Msg::local_host_ = nullptr;
 
 /// Records the program name.
-const ACE_TCHAR *ACE_Log_Msg::program_name_ = nullptr;
+ACE_TCHAR const *ACE_Log_Msg::program_name_ = nullptr;
 
 /// Default is to use stderr.
 u_long ACE_Log_Msg::flags_ = ACE_DEFAULT_LOG_FLAGS;
@@ -508,7 +508,7 @@ ACE_Log_Msg::close ()
 }
 
 void
-ACE_Log_Msg::sync_hook (const ACE_TCHAR *prg_name)
+ACE_Log_Msg::sync_hook (ACE_TCHAR const *prg_name)
 {
   ACE_LOG_MSG->sync (prg_name);
 }
@@ -522,7 +522,7 @@ ACE_Log_Msg::thr_desc_hook ()
 // Call after a fork to resynchronize the PID and PROGRAM_NAME
 // variables.
 void
-ACE_Log_Msg::sync (const ACE_TCHAR *prog_name)
+ACE_Log_Msg::sync (ACE_TCHAR const *prog_name)
 {
   ACE_TRACE ("ACE_Log_Msg::sync");
 
@@ -762,9 +762,9 @@ ACE_Log_Msg::cleanup_ostream ()
 
 // Open the sender-side of the message queue.
 int
-ACE_Log_Msg::open (const ACE_TCHAR *prog_name,
+ACE_Log_Msg::open (ACE_TCHAR const *prog_name,
                    u_long flags,
-                   const ACE_TCHAR *logger_key)
+                   ACE_TCHAR const *logger_key)
 {
   ACE_TRACE ("ACE_Log_Msg::open");
   ACE_MT (ACE_GUARD_RETURN (ACE_Recursive_Thread_Mutex, ace_mon,
@@ -927,7 +927,7 @@ ACE_Log_Msg::open (const ACE_TCHAR *prog_name,
  */
 ssize_t
 ACE_Log_Msg::log (ACE_Log_Priority log_priority,
-                  const ACE_TCHAR *format_str, ...)
+                  ACE_TCHAR const *format_str, ...)
 {
   ACE_TRACE ("ACE_Log_Msg::log");
   // Start of variable args section.
@@ -950,7 +950,7 @@ ACE_Log_Msg::log (ACE_Log_Priority log_priority,
  */
 ssize_t
 ACE_Log_Msg::log (ACE_Log_Priority log_priority,
-                  const ACE_ANTI_TCHAR *format_str, ...)
+                  ACE_ANTI_TCHAR const *format_str, ...)
 {
   ACE_TRACE ("ACE_Log_Msg::log");
 
@@ -975,7 +975,7 @@ ACE_Log_Msg::log (ACE_Log_Priority log_priority,
 #endif
 
 ssize_t
-ACE_Log_Msg::log (const ACE_TCHAR *format_str,
+ACE_Log_Msg::log (ACE_TCHAR const *format_str,
                   ACE_Log_Priority log_priority,
                   va_list argp,
                   ACE_Log_Category_TSS* category)
@@ -1053,7 +1053,7 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
       // Prepend the program name onto this message
       if (ACE_Log_Msg::program_name_ != nullptr)
         {
-          for (const ACE_TCHAR *s = ACE_Log_Msg::program_name_;
+          for (ACE_TCHAR const *s = ACE_Log_Msg::program_name_;
                bspace > 1 && (*bp = *s) != '\0';
                ++s, --bspace)
             bp++;
@@ -1066,7 +1066,7 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
   if (timestamp_ > 0)
     {
       ACE_TCHAR day_and_time[27];
-      const ACE_TCHAR *s = nullptr;
+      ACE_TCHAR const *s = nullptr;
       if (timestamp_ == 1)
         {
           // Print just the time
@@ -1119,8 +1119,8 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
           // equivalent sprintf specifier, and run the new format spec
           // through sprintf, adding it to the bp string.
 
-          const ACE_TCHAR *abort_str = ACE_TEXT ("Aborting...");
-          const ACE_TCHAR *start_format = format_str;
+          ACE_TCHAR const *abort_str = ACE_TEXT ("Aborting...");
+          ACE_TCHAR const *start_format = format_str;
           size_t fspace = 128;
           ACE_TCHAR format[128]; // Converted format string
           ACE_OS::memset (format, '\0', 128); // Set this string to known values.
@@ -1334,7 +1334,7 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                         ACE_TCHAR *str = va_arg (argp, ACE_TCHAR *);
                         if (lpMsgBuf == 0)
                           {
-                            const ACE_TCHAR *message =
+                            ACE_TCHAR const *message =
                               ACE::sock_error (errno);
                             ACE_OS::strcpy (fp, ACE_TEXT ("s: %s"));
                             if (can_check)
@@ -1536,7 +1536,7 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                         // our purposes.
                         if (lpMsgBuf == 0)
                           {
-                            const ACE_TCHAR *message =
+                            ACE_TCHAR const *message =
                               ACE::sock_error (errno);
                             ACE_OS::strcpy (fp, ACE_TEXT ("s"));
                             if (can_check)
@@ -1970,7 +1970,7 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
 
                 case 'Q':
                   {
-                    const ACE_TCHAR *fmt = ACE_UINT64_FORMAT_SPECIFIER;
+                    ACE_TCHAR const *fmt = ACE_UINT64_FORMAT_SPECIFIER;
                     ACE_OS::strcpy (fp, &fmt[1]);    // Skip leading %
                     if (can_check)
                       this_len = ACE_OS::snprintf (bp, bspace,
@@ -1986,7 +1986,7 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
 
                 case 'q':
                    {
-                     const ACE_TCHAR *fmt = ACE_INT64_FORMAT_SPECIFIER;
+                     ACE_TCHAR const *fmt = ACE_INT64_FORMAT_SPECIFIER;
                      ACE_OS::strcpy (fp, &fmt[1]);    // Skip leading %
                      if (can_check)
                        this_len = ACE_OS::snprintf (bp, bspace,
@@ -2002,7 +2002,7 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
 
                 case 'b':
                   {
-                    const ACE_TCHAR *fmt = ACE_SSIZE_T_FORMAT_SPECIFIER;
+                    ACE_TCHAR const *fmt = ACE_SSIZE_T_FORMAT_SPECIFIER;
                     ACE_OS::strcpy (fp, &fmt[1]);    // Skip leading %
                   }
                   if (can_check)
@@ -2018,7 +2018,7 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
 
                 case 'B':
                   {
-                    const ACE_TCHAR *fmt = ACE_SIZE_T_FORMAT_SPECIFIER;
+                    ACE_TCHAR const *fmt = ACE_SIZE_T_FORMAT_SPECIFIER;
                     ACE_OS::strcpy (fp, &fmt[1]);    // Skip leading %
                   }
                   if (can_check)
@@ -2056,7 +2056,7 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
                 case ':':
                   {
                     // Assume a 32 bit time_t and change if needed.
-                    const ACE_TCHAR *fmt = ACE_TEXT ("%d");
+                    ACE_TCHAR const *fmt = ACE_TEXT ("%d");
                     if (sizeof (time_t) == 8)
                       fmt = ACE_INT64_FORMAT_SPECIFIER;
 
@@ -2173,12 +2173,12 @@ ACE_Log_Msg::log (const ACE_TCHAR *format_str,
 }
 
 #ifdef ACE_LACKS_VA_FUNCTIONS
-ACE_Log_Formatter operator, (ACE_Log_Priority prio, const char *fmt)
+ACE_Log_Formatter operator, (ACE_Log_Priority prio, char const *fmt)
 {
   return ACE_Log_Formatter (prio, fmt);
 }
 
-ACE_Log_Formatter::ACE_Log_Formatter (ACE_Log_Priority prio, const char *fmt)
+ACE_Log_Formatter::ACE_Log_Formatter (ACE_Log_Priority prio, char const *fmt)
   : saved_errno_ (errno)
   , priority_ (prio)
   , format_ (fmt)
@@ -2187,7 +2187,7 @@ ACE_Log_Formatter::ACE_Log_Formatter (ACE_Log_Priority prio, const char *fmt)
   , in_prog_ (' ')
   , last_star_ (0)
 {
-  const bool conditional_values = this->logger_->conditional_values_.is_set_;
+  bool const conditional_values = this->logger_->conditional_values_.is_set_;
   this->logger_->conditional_values_.is_set_ = false;
 
   this->enabled_ = this->logger_->log_priority_enabled (prio);
@@ -2218,8 +2218,8 @@ ACE_Log_Formatter::ACE_Log_Formatter (ACE_Log_Priority prio, const char *fmt)
   if (this->logger_->timestamp_)
     {
       ACE_TCHAR day_and_time[27];
-      const bool time_only = this->logger_->timestamp_ == 1;
-      const ACE_TCHAR *const time =
+      bool const time_only = this->logger_->timestamp_ == 1;
+      ACE_TCHAR const *const time =
         ACE::timestamp (day_and_time,
                         sizeof day_and_time / sizeof (ACE_TCHAR),
                         time_only);
@@ -2230,7 +2230,7 @@ ACE_Log_Formatter::ACE_Log_Formatter (ACE_Log_Priority prio, const char *fmt)
     }
 }
 
-int ACE_Log_Formatter::copy_trunc (const char *str, int limit)
+int ACE_Log_Formatter::copy_trunc (char const *str, int limit)
 {
   const int n = std::min (static_cast<int> (this->bspace_), limit);
   ACE_OS::memcpy (this->bp_, str, n);
@@ -2241,7 +2241,7 @@ int ACE_Log_Formatter::copy_trunc (const char *str, int limit)
 
 void ACE_Log_Formatter::prepare_format ()
 {
-  const char in_progress = this->in_prog_;
+  char const in_progress = this->in_prog_;
   this->in_prog_ = ' ';
   switch (in_progress)
     {
@@ -2255,10 +2255,10 @@ void ACE_Log_Formatter::prepare_format ()
 #ifdef ACE_LOG_MSG_USE_STRERROR_R
         char strerror_buf[128]; // always narrow chars
         ACE_OS::strcpy (strerror_buf, "strerror_r failed");
-        const char *const msg = ACE_OS::strerror_r (mapped, strerror_buf,
+        char const *const msg = ACE_OS::strerror_r (mapped, strerror_buf,
                                                     sizeof strerror_buf);
 #else
-        const char *const msg = ACE_OS::strerror (mapped);
+        char const *const msg = ACE_OS::strerror (mapped);
 #endif
         this->copy_trunc (": ", 2);
         this->copy_trunc (msg, ACE_OS::strlen (msg));
@@ -2267,7 +2267,7 @@ void ACE_Log_Formatter::prepare_format ()
     case 'r':
       if (ACE_BIT_ENABLED (ACE_Log_Msg::flags_, ACE_Log_Msg::SILENT))
         {
-          const size_t len = ACE_OS::strlen (this->bp_);
+          size_t const len = ACE_OS::strlen (this->bp_);
           this->bspace_ -= len + 1;
           this->bp_ += len;
           this->copy_trunc ("}", 1);
@@ -2281,7 +2281,7 @@ void ACE_Log_Formatter::prepare_format ()
 
   while (const char *const pct = ACE_OS::strchr (this->format_, '%'))
     {
-      const bool escaped = pct[1] == '%';
+      bool const escaped = pct[1] == '%';
       this->format_ += 1 + this->copy_trunc (this->format_,
                                              pct - this->format_ + escaped);
       if (!this->bspace_) return;
@@ -2299,8 +2299,8 @@ void ACE_Log_Formatter::prepare_format ()
 
 bool ACE_Log_Formatter::process_conversion ()
 {
-  const size_t n = ACE_OS::strspn (this->format_, "-+ #0123456789.Lh");
-  const size_t fspace = sizeof this->fmt_out_ - (this->fp_ - this->fmt_out_);
+  size_t const n = ACE_OS::strspn (this->format_, "-+ #0123456789.Lh");
+  size_t const fspace = sizeof this->fmt_out_ - (this->fp_ - this->fmt_out_);
   if (n >= fspace || !this->format_[n]) return true;
 
   // when copying to fmt_out_, convert L (used by ACE) to l (used by std)
@@ -2311,7 +2311,7 @@ bool ACE_Log_Formatter::process_conversion ()
   this->fp_ += n;
   *this->fp_ = 0;
   this->in_prog_ = this->format_[n];
-  const char *const format_start = this->format_;
+  char const *const format_start = this->format_;
   this->format_ += n + (this->in_prog_ ? 1 : 0);
   int len;
 
@@ -2350,10 +2350,10 @@ bool ACE_Log_Formatter::process_conversion ()
 #ifdef ACE_LOG_MSG_USE_STRERROR_R
         char strerror_buf[128]; // always narrow chars
         ACE_OS::strcpy (strerror_buf, "strerror_r failed");
-        const char *const msg = ACE_OS::strerror_r (mapped, strerror_buf,
+        char const *const msg = ACE_OS::strerror_r (mapped, strerror_buf,
                                                     sizeof strerror_buf);
 #else
-        const char *const msg = ACE_OS::strerror (mapped);
+        char const *const msg = ACE_OS::strerror (mapped);
 #endif
         ACE_OS::strcpy (this->fp_, "s");
         len = ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_, msg);
@@ -2364,13 +2364,13 @@ bool ACE_Log_Formatter::process_conversion ()
 
     case 'M':
       {
-        const char *const pri = ACE_Log_Record::priority_name (this->priority_);
+        char const *const pri = ACE_Log_Record::priority_name (this->priority_);
 
         // special case for %.1M: unique 1-char abbreviation for log priority
         if (this->fp_ == this->fmt_out_ + 3 &&
             this->fmt_out_[1] == '.' && this->fmt_out_[2] == '1')
           {
-            const char abbrev =
+            char const abbrev =
               this->priority_ == LM_STARTUP ? 'U' :
               this->priority_ == LM_EMERGENCY ? '!' :
               (ACE_OS::strlen (pri) < 4) ? '?' : pri[3];
@@ -2428,7 +2428,7 @@ bool ACE_Log_Formatter::process_conversion ()
         return false;
       {
         char day_and_time[27];
-        const char *const time =
+        char const *const time =
           ACE::timestamp (day_and_time, sizeof day_and_time, true);
         len = ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_,
                                 this->in_prog_ == 'T' ? time : day_and_time);
@@ -2646,7 +2646,7 @@ ACE_Log_Formatter &ACE_Log_Formatter::operator, (char pct_c)
   return *this;
 }
 
-ACE_Log_Formatter &ACE_Log_Formatter::operator, (const char *pct_Cps)
+ACE_Log_Formatter &ACE_Log_Formatter::operator, (char const *pct_Cps)
 {
   this->insert_arg (pct_Cps ? pct_Cps : "(null)");
   return *this;
@@ -2680,26 +2680,26 @@ ACE_Log_Formatter &ACE_Log_Formatter::operator, (ACE_WCHAR_T pct_wz)
   return *this;
 }
 
-ACE_Log_Formatter &ACE_Log_Formatter::operator, (const ACE_WCHAR_T *pct_WZ)
+ACE_Log_Formatter &ACE_Log_Formatter::operator, (ACE_WCHAR_T const *pct_WZ)
 {
-  this->insert_arg (pct_WZ ? pct_WZ : (const ACE_WCHAR_T *) L"(null)");
+  this->insert_arg (pct_WZ ? pct_WZ : (ACE_WCHAR_T const *) L"(null)");
   return *this;
 }
 
-ACE_Log_Formatter &ACE_Log_Formatter::operator, (const void *pct_at)
+ACE_Log_Formatter &ACE_Log_Formatter::operator, (void const *pct_at)
 {
   this->insert_arg (pct_at);
   return *this;
 }
 
-ACE_Log_Formatter &ACE_Log_Formatter::operator, (const ACE_Time_Value *pct_DT)
+ACE_Log_Formatter &ACE_Log_Formatter::operator, (ACE_Time_Value const *pct_DT)
 {
   if (!this->enabled_) return *this;
 
   this->prepare_format ();
 
   char day_and_time[27];
-  const char *const time =
+  char const *const time =
     ACE::timestamp (*pct_DT, day_and_time, sizeof day_and_time, true);
   const int len =
     ACE_OS::snprintf (this->bp_, this->bspace_, this->fmt_out_,
@@ -2738,12 +2738,12 @@ bool ACE_Log_Formatter::to_record (ACE_Log_Record &record)
   return true;
 }
 
-ssize_t ACE_Log_Msg::log (const ACE_Log_Formatter &formatter)
+ssize_t ACE_Log_Msg::log (ACE_Log_Formatter const &formatter)
 {
   ACE_Log_Record record;
   if (const_cast<ACE_Log_Formatter &> (formatter).to_record (record))
     {
-      const ssize_t result = this->log (record, formatter.abort ());
+      ssize_t const result = this->log (record, formatter.abort ());
       if (formatter.abort ())
         {
 #ifndef ACE_LACKS_STDERR
@@ -2911,9 +2911,9 @@ ACE_Log_Msg::log (ACE_Log_Record &log_record,
 
 int
 ACE_Log_Msg::log_hexdump (ACE_Log_Priority log_priority,
-                          const char *buffer,
+                          char const *buffer,
                           size_t size,
-                          const ACE_TCHAR *text,
+                          ACE_TCHAR const *text,
                           ACE_Log_Category_TSS* category)
 {
   // Only print the message if <priority_mask_> hasn't been reset to
@@ -2981,7 +2981,7 @@ ACE_Log_Msg::log_hexdump (ACE_Log_Priority log_priority,
 }
 
 void
-ACE_Log_Msg::set (const char *file,
+ACE_Log_Msg::set (char const *file,
                   int line,
                   int op_status,
                   int errnum,
@@ -3000,7 +3000,7 @@ ACE_Log_Msg::set (const char *file,
 }
 
 void
-ACE_Log_Msg::conditional_set (const char *filename,
+ACE_Log_Msg::conditional_set (char const *filename,
                               int line,
                               int status,
                               int err)
@@ -3136,7 +3136,7 @@ ACE_Log_Msg::msg_ostream (ACE_OSTREAM_TYPE *m, bool delete_ostream)
 }
 
 void
-ACE_Log_Msg::local_host (const ACE_TCHAR *s)
+ACE_Log_Msg::local_host (ACE_TCHAR const *s)
 {
   if (s)
     {
@@ -3153,7 +3153,7 @@ ACE_Log_Msg::local_host (const ACE_TCHAR *s)
 #ifndef ACE_LACKS_VA_FUNCTIONS
 int
 ACE_Log_Msg::log_priority_enabled (ACE_Log_Priority log_priority,
-                                   const char *,
+                                   char const *,
                                    ...)
 {
   return this->log_priority_enabled (log_priority);
@@ -3162,7 +3162,7 @@ ACE_Log_Msg::log_priority_enabled (ACE_Log_Priority log_priority,
 #if defined (ACE_USES_WCHAR)
 int
 ACE_Log_Msg::log_priority_enabled (ACE_Log_Priority log_priority,
-                                   const wchar_t *,
+                                   wchar_t const *,
                                    ...)
 {
   return this->log_priority_enabled (log_priority);

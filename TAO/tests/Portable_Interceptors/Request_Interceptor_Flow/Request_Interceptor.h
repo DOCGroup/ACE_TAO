@@ -43,7 +43,7 @@ class Request_Interceptor
 {
 public:
   /// Constructor.
-  Request_Interceptor (const char *name);
+  Request_Interceptor (char const *name);
 
   /**
    * @name Methods Required by the Client Request Interceptor

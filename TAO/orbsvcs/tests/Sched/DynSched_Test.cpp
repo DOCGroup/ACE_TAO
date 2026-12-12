@@ -18,7 +18,7 @@ class DynSched_Test
 {
 public:
   static void setup_rt_info (RtecScheduler::RT_Info &info,
-                             const char *entry_point,
+                             char const *entry_point,
                              u_long period,
                              RtecScheduler::Time execution,
                              RtecScheduler::Criticality_t criticality,
@@ -43,8 +43,8 @@ public:
 #endif /* not currently used */
 
   static int run_schedule (ACE_Scheduler_Strategy &strategy,
-                           const char *output_filename,
-                           const char *heading);
+                           char const *output_filename,
+                           char const *heading);
   // Creates the schedule, runs timelines.
 };
 
@@ -53,7 +53,7 @@ public:
 
 void
 DynSched_Test::setup_rt_info (RtecScheduler::RT_Info &info,
-                              const char *entry_point,
+                              char const *entry_point,
                               u_long period,
                               RtecScheduler::Time execution,
                               RtecScheduler::Criticality_t criticality,
@@ -160,8 +160,8 @@ DynSched_Test::setup_disjunction (RtecScheduler::RT_Info &info,
 
 int
 DynSched_Test::run_schedule (ACE_Scheduler_Strategy &strategy,
-                             const char *output_filename,
-                             const char *heading)
+                             char const *output_filename,
+                             char const *heading)
 {
   RtecScheduler::RT_Info low_1, low_5, low_10, low_20;
   RtecScheduler::RT_Info high_1, high_5, high_10, high_20;

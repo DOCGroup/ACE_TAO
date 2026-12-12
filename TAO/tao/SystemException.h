@@ -89,7 +89,7 @@ namespace CORBA
      *       exceptions are typically caught by reference, not by
      *       copy.
      */
-    SystemException (const SystemException & src);
+    SystemException (SystemException const & src);
 
     /// Destructor.
     virtual ~SystemException () = default;
@@ -110,7 +110,7 @@ namespace CORBA
     static SystemException *_downcast (CORBA::Exception *exception);
 
     /// The const version of narrow operation to a SystemException
-    static const SystemException *_downcast(const CORBA::Exception *exception);
+    static SystemException const *_downcast(CORBA::Exception const *exception);
 
     virtual void _raise () const = 0;
 
@@ -143,21 +143,21 @@ namespace CORBA
     SystemException ();
 
     /// Assignment operator.
-    SystemException & operator= (const SystemException &src);
+    SystemException & operator= (SystemException const &src);
 
     /// Constructor using a repository id.
     SystemException (CORBA::ULong code, CORBA::CompletionStatus completed);
 
     /// Constructor using a repository id.
-    SystemException (const char *repository_id,
-                     const char *local_name,
+    SystemException (char const *repository_id,
+                     char const *local_name,
                      CORBA::ULong code,
                      CORBA::CompletionStatus completed);
 
     /// Return the exception description associated with the given OMG
     /// minor code.
-    static const char *_tao_get_omg_exception_description (
-      const CORBA::SystemException &exc, CORBA::ULong minor_code);
+    static char const *_tao_get_omg_exception_description (
+      CORBA::SystemException const &exc, CORBA::ULong minor_code);
 
   private:
     /// Minor code.

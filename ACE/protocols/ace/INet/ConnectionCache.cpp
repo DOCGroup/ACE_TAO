@@ -24,13 +24,13 @@ namespace ACE
       {
       }
 
-    ConnectionCacheKey::ConnectionCacheKey (const ConnectionKey& key)
+    ConnectionCacheKey::ConnectionCacheKey (ConnectionKey const& key)
       : key_ (&const_cast<ConnectionKey&> (key)),
         delete_key_ (false)
       {
       }
 
-    ConnectionCacheKey::ConnectionCacheKey (const ConnectionCacheKey& cachekey)
+    ConnectionCacheKey::ConnectionCacheKey (ConnectionCacheKey const& cachekey)
       : key_ (0),
         delete_key_ (false)
       {
@@ -46,7 +46,7 @@ namespace ACE
           }
       }
 
-    ConnectionCacheKey& ConnectionCacheKey::operator =(const ConnectionCacheKey& cachekey)
+    ConnectionCacheKey& ConnectionCacheKey::operator =(ConnectionCacheKey const& cachekey)
       {
         if (this != &cachekey)
           {
@@ -119,7 +119,7 @@ namespace ACE
         this->close_all_connections ();
       }
 
-    bool ConnectionCache::find_connection (const ConnectionKey& key,
+    bool ConnectionCache::find_connection (ConnectionKey const& key,
                                            ConnectionCacheValue& cacheval)
       {
         if (this->cache_map_.find (ConnectionCacheKey (key),
@@ -130,14 +130,14 @@ namespace ACE
         return false;
       }
 
-    bool ConnectionCache::set_connection (const ConnectionKey& key,
-                                          const ConnectionCacheValue& cacheval)
+    bool ConnectionCache::set_connection (ConnectionKey const& key,
+                                          ConnectionCacheValue const& cacheval)
       {
         return this->cache_map_.rebind (ConnectionCacheKey (key),
                                         cacheval) != -1;
       }
 
-    bool ConnectionCache::claim_existing_connection(const ConnectionKey& key,
+    bool ConnectionCache::claim_existing_connection(ConnectionKey const& key,
                                                     connection_type*& connection,
                                                     ConnectionCacheValue::State& state)
       {
@@ -165,9 +165,9 @@ namespace ACE
         return false;
       }
 
-    bool ConnectionCache::claim_connection(const ConnectionKey& key,
+    bool ConnectionCache::claim_connection(ConnectionKey const& key,
                                            connection_type*& connection,
-                                           const factory_type& connection_factory,
+                                           factory_type const& connection_factory,
                                            bool wait)
       {
         INET_TRACE ("ConnectionCache::claim_connection");
@@ -246,7 +246,7 @@ namespace ACE
           }
       }
 
-    bool ConnectionCache::release_connection(const ConnectionKey& key,
+    bool ConnectionCache::release_connection(ConnectionKey const& key,
                                              connection_type* connection)
       {
         INET_TRACE ("ConnectionCache::release_connection");
@@ -282,7 +282,7 @@ namespace ACE
           return false;
       }
 
-    bool ConnectionCache::close_connection(const ConnectionKey& key,
+    bool ConnectionCache::close_connection(ConnectionKey const& key,
                                            connection_type* connection)
       {
         INET_TRACE ("ConnectionCache::close_connection");
@@ -321,7 +321,7 @@ namespace ACE
           return false;
       }
 
-    bool ConnectionCache::has_connection(const ConnectionKey& key)
+    bool ConnectionCache::has_connection(ConnectionKey const& key)
       {
         INET_TRACE ("ConnectionCache::has_connection");
 

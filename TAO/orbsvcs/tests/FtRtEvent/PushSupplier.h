@@ -41,8 +41,8 @@ private:
     ACE_Event_Handler* handler_;
   };
 
-    virtual int handle_timeout (const ACE_Time_Value &current_time,
-                              const void *act = 0);
+    virtual int handle_timeout (ACE_Time_Value const &current_time,
+                              void const *act = 0);
   CORBA::ORB_var orb_;
   CORBA::ULong seq_no_;
   ReactorTask reactor_task_;

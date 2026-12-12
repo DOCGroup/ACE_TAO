@@ -29,7 +29,7 @@ void guard ()
 }
 
 // FUZZ: disable check_for_ACE_Guard
-const char *test_name[TEST_END] = { "ACE_Guard" };
+char const *test_name[TEST_END] = { "ACE_Guard" };
 // FUZZ: enable check_for_ACE_Guard
 
 guard_func test_function=guard;

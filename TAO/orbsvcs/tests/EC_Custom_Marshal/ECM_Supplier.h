@@ -35,7 +35,7 @@ public:
   int svc ();
   // Run the test, just forwards to the driver
 
-  void connect (const char* name,
+  void connect (char const* name,
                 int event_a,
                 int event_b,
                 RtecEventChannelAdmin::EventChannel_ptr ec);
@@ -133,7 +133,7 @@ private:
   int event_b_;
   // We send two types of events, with different contents.
 
-  const ACE_TCHAR* pid_file_name_;
+  ACE_TCHAR const* pid_file_name_;
   // The name of a file where the process stores its pid
 };
 

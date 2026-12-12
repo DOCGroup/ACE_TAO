@@ -6,8 +6,8 @@
 #include "ace/OS_NS_string.h"
 
 
-const char*
-Any_String (const CORBA::Any& any)
+char const*
+Any_String (CORBA::Any const& any)
 {
   static char out[256] = "";
   CORBA::Short s;
@@ -15,7 +15,7 @@ Any_String (const CORBA::Any& any)
   CORBA::Long l;
   CORBA::ULong ul;
   CORBA::ULongLong ull;
-  const char* str;
+  char const* str;
 
   if (any >>= s)
     {

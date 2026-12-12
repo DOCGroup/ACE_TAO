@@ -64,7 +64,7 @@ associate_state (CORBA::ORB_ptr orb, CORBA::Any const& state)
 
     pic->set_slot (state_slot_id (), state);
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("Caught exception:");
   }
@@ -90,7 +90,7 @@ ReplicaController (CORBA::ORB_ptr orb)
     root_poa_ = PortableServer::POA::_narrow (
       poa_object.in ());
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("Caught exception:");
     ACE_OS::abort ();
@@ -420,7 +420,7 @@ namespace
     IOP::ServiceContext_var svc =
       ri->get_request_service_context (IOP::FT_REQUEST);
 
-    TAO_InputCDR cdr (reinterpret_cast<const char*> (svc->context_data.get_buffer ()),
+    TAO_InputCDR cdr (reinterpret_cast<char const*> (svc->context_data.get_buffer ()),
                       svc->context_data.length ());
 
     CORBA::Boolean byte_order;

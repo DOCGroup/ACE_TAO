@@ -30,7 +30,7 @@ TAO_Notify_ProxyPushConsumer::MyType ()
 }
 
 void
-TAO_Notify_ProxyPushConsumer::push (const CORBA::Any& any)
+TAO_Notify_ProxyPushConsumer::push (CORBA::Any const& any)
 {
   // Check if we should proceed at all.
   if (this->admin_properties().reject_new_events () == 1
@@ -68,7 +68,7 @@ void TAO_Notify_ProxyPushConsumer::disconnect_push_consumer ()
   this->self_change ();
 }
 
-const char *
+char const *
 TAO_Notify_ProxyPushConsumer::get_proxy_type_name () const
 {
   return "proxy_push_consumer";
@@ -92,7 +92,7 @@ TAO_Notify_ProxyPushConsumer::validate ()
 
 
 void
-TAO_Notify_ProxyPushConsumer::load_attrs (const TAO_Notify::NVPList& attrs)
+TAO_Notify_ProxyPushConsumer::load_attrs (TAO_Notify::NVPList const& attrs)
 {
   SuperClass::load_attrs(attrs);
   ACE_CString ior;

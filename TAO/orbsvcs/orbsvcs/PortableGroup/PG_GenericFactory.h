@@ -67,8 +67,8 @@ public:
    * method to delete the object.
    */
   CORBA::Object_ptr create_object (
-      const char * type_id,
-      const PortableGroup::Criteria & the_criteria,
+      char const * type_id,
+      PortableGroup::Criteria const & the_criteria,
       PortableGroup::GenericFactory::FactoryCreationId_out
         factory_creation_id) override;
 
@@ -79,7 +79,7 @@ public:
    * Afterward, the ObjectGroup itself will be deleted.
    */
   void delete_object (
-      const PortableGroup::GenericFactory::FactoryCreationId &
+      PortableGroup::GenericFactory::FactoryCreationId const &
         factory_creation_id) override;
 
   //@}
@@ -106,7 +106,7 @@ public:
    * when ObjectGroupManager::remove_member() is explicitly called.
    */
   void delete_member (CORBA::ULong group_id,
-                      const PortableGroup::Location & location);
+                      PortableGroup::Location const & location);
 
   /// Verify that the MinimumNumberMembers criterion is satisfied.
   /**
@@ -119,7 +119,7 @@ public:
   void check_minimum_number_members (
     PortableGroup::ObjectGroup_ptr object_group,
     CORBA::ULong group_id,
-    const char * type_id);
+    char const * type_id);
 
   /// Create a new object group member using the supplied FactoryInfo
   /// and RepositoryId and add it to the given object group.
@@ -128,9 +128,9 @@ public:
    */
   PortableGroup::GenericFactory::FactoryCreationId * create_member (
       PortableGroup::ObjectGroup_ptr object_group,
-      const PortableGroup::FactoryInfo & factory_info,
-      const char * type_id,
-      const CORBA::Boolean propagate_member_already_present);
+      PortableGroup::FactoryInfo const & factory_info,
+      char const * type_id,
+      CORBA::Boolean const propagate_member_already_present);
 
 private:
   /// Populate the object group being created.  Called when the
@@ -138,8 +138,8 @@ private:
   /// object group being created.
   void populate_object_group (
          PortableGroup::ObjectGroup_ptr object_group,
-         const char * type_id,
-         const PortableGroup::FactoryInfos &factory_infos,
+         char const * type_id,
+         PortableGroup::FactoryInfos const &factory_infos,
          PortableGroup::InitialNumberMembersValue initial_number_members,
          TAO_PG_Factory_Set & factory_set);
 
@@ -165,8 +165,8 @@ private:
    * they are the object group creation time criteria.
    */
   void process_criteria (
-    const char * type_id,
-    const PortableGroup::Criteria & criteria,
+    char const * type_id,
+    PortableGroup::Criteria const & criteria,
     PortableGroup::MembershipStyleValue & membership_style,
     PortableGroup::FactoriesValue & factory_infos,
     PortableGroup::InitialNumberMembersValue & initial_number_members,

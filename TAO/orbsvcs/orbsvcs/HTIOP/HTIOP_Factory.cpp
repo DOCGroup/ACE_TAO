@@ -31,7 +31,7 @@ TAO::HTIOP::Protocol_Factory::match_prefix (const ACE_CString &prefix)
   return (ACE_OS::strcasecmp (prefix.c_str (), ::the_prefix) == 0);
 }
 
-const char *
+char const *
 TAO::HTIOP::Protocol_Factory::prefix () const
 {
   return ::the_prefix;
@@ -47,10 +47,10 @@ int
 TAO::HTIOP::Protocol_Factory::init (int argc,
                                   ACE_TCHAR* argv[])
 {
-  const ACE_TCHAR * config_file = nullptr;
-  const ACE_TCHAR * persist_file = nullptr;
+  ACE_TCHAR const * config_file = nullptr;
+  ACE_TCHAR const * persist_file = nullptr;
   unsigned proxy_port = 0;
-  const ACE_TCHAR * proxy_host = nullptr;
+  ACE_TCHAR const * proxy_host = nullptr;
 
   ACE_stat statbuf;
   int use_registry = 0;

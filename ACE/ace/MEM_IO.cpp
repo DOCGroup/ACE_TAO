@@ -16,7 +16,7 @@ ACE_Reactive_MEM_IO::~ACE_Reactive_MEM_IO () = default;
 
 int
 ACE_Reactive_MEM_IO::init (ACE_HANDLE handle,
-                           const ACE_TCHAR *name,
+                           ACE_TCHAR const *name,
                            MALLOC_OPTIONS *options)
 {
   ACE_TRACE ("ACE_Reactive_MEM_IO::init");
@@ -28,7 +28,7 @@ ACE_Reactive_MEM_IO::init (ACE_HANDLE handle,
 ssize_t
 ACE_Reactive_MEM_IO::recv_buf (ACE_MEM_SAP_Node *&buf,
                                int flags,
-                               const ACE_Time_Value *timeout)
+                               ACE_Time_Value const *timeout)
 {
   ACE_TRACE ("ACE_Reactive_MEM_IO::recv_buf");
 
@@ -61,7 +61,7 @@ ACE_Reactive_MEM_IO::recv_buf (ACE_MEM_SAP_Node *&buf,
 ssize_t
 ACE_Reactive_MEM_IO::send_buf (ACE_MEM_SAP_Node *buf,
                                int flags,
-                               const ACE_Time_Value *timeout)
+                               ACE_Time_Value const *timeout)
 {
   ACE_TRACE ("ACE_Reactive_MEM_IO::send_buf");
 
@@ -78,7 +78,7 @@ ACE_Reactive_MEM_IO::send_buf (ACE_MEM_SAP_Node *buf,
 
   // Send the offset value over the socket.
   if (ACE::send (this->handle_,
-                 (const char *) &offset,
+                 (char const *) &offset,
                  sizeof (offset),
                  flags,
                  timeout) != static_cast <ssize_t> (sizeof (offset)))
@@ -155,7 +155,7 @@ ACE_MT_MEM_IO::~ACE_MT_MEM_IO ()
 
 int
 ACE_MT_MEM_IO::init (ACE_HANDLE handle,
-                     const ACE_TCHAR *name,
+                     ACE_TCHAR const *name,
                      MALLOC_OPTIONS *options)
 {
   ACE_TRACE ("ACE_MT_MEM_IO::init");
@@ -171,7 +171,7 @@ ACE_MT_MEM_IO::init (ACE_HANDLE handle,
   ACE_TCHAR client_sema [MAXPATHLEN];
   ACE_TCHAR server_lock [MAXPATHLEN];
   ACE_TCHAR client_lock [MAXPATHLEN];
-  const ACE_TCHAR *basename = ACE::basename (name);
+  ACE_TCHAR const *basename = ACE::basename (name);
   //  size_t baselen = ACE_OS::strlen (basename);
 
   // Building names.  @@ Check buffer overflow?
@@ -250,7 +250,7 @@ ACE_MT_MEM_IO::init (ACE_HANDLE handle,
 int
 ACE_MT_MEM_IO::fini ()
 {
-  const int ret = ACE_MEM_SAP::fini ();
+  int const ret = ACE_MEM_SAP::fini ();
   ACE_Process_Mutex::unlink (this->recv_channel_.lock_->name ());
   ACE_Process_Mutex::unlink (this->send_channel_.lock_->name ());
   return ret;
@@ -259,7 +259,7 @@ ACE_MT_MEM_IO::fini ()
 ssize_t
 ACE_MT_MEM_IO::recv_buf (ACE_MEM_SAP_Node *&buf,
                          int flags,
-                         const ACE_Time_Value *timeout)
+                         ACE_Time_Value const *timeout)
 {
   ACE_TRACE ("ACE_MT_MEM_IO::recv_buf");
 
@@ -296,7 +296,7 @@ ACE_MT_MEM_IO::recv_buf (ACE_MEM_SAP_Node *&buf,
 ssize_t
 ACE_MT_MEM_IO::send_buf (ACE_MEM_SAP_Node *buf,
                          int flags,
-                         const ACE_Time_Value *timeout)
+                         ACE_Time_Value const *timeout)
 {
   ACE_TRACE ("ACE_MT_MEM_IO::send_buf");
 
@@ -338,7 +338,7 @@ ACE_MEM_IO::dump () const
 }
 
 int
-ACE_MEM_IO::init (const ACE_TCHAR *name,
+ACE_MEM_IO::init (ACE_TCHAR const *name,
                   ACE_MEM_IO::Signal_Strategy type,
                   ACE_MEM_SAP::MALLOC_OPTIONS *options)
 {
@@ -388,8 +388,8 @@ ACE_MEM_IO::fini ()
 // returns the number of bytes read.
 
 ssize_t
-ACE_MEM_IO::send (const ACE_Message_Block *message_block,
-                  const ACE_Time_Value *timeout)
+ACE_MEM_IO::send (ACE_Message_Block const *message_block,
+                  ACE_Time_Value const *timeout)
 {
   ACE_TRACE ("ACE_MEM_IO::send");
 

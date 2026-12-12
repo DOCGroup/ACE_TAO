@@ -71,7 +71,7 @@ output_(0)
 }
 
 //=====================[ constructor with another Pdu instance ]========
-Pdu::Pdu( const Pdu &pdu): vb_count_(0),
+Pdu::Pdu( Pdu const &pdu): vb_count_(0),
 error_index_(0), validity_(0), request_id_(0), pdu_type_(0),
 notify_timestamp_(0), output_(0)
 {
@@ -88,7 +88,7 @@ Pdu::~Pdu()
 
 
 //=====================[ assignment to another Pdu object overloaded ]===
-Pdu& Pdu::operator=( const Pdu &pdu)
+Pdu& Pdu::operator=( Pdu const &pdu)
 {
    if (this == &pdu)
      return *this;
@@ -147,7 +147,7 @@ Pdu& Pdu::operator+=( Vb &vb)
 }
 
 // return fomatted version of this object
-const char * Pdu::to_string()
+char const * Pdu::to_string()
 {
   // determine how big a buffer and allocate it
   const int HEADER_STR = 100;
@@ -285,7 +285,7 @@ int Pdu::get_error_status() const
    return error_status_;
 }
 
-const char *Pdu::agent_error_reason()
+char const *Pdu::agent_error_reason()
 {
     int pdu_err = get_error_status();
     if (pdu_err == 0) // any real error?
@@ -294,9 +294,9 @@ const char *Pdu::agent_error_reason()
     int n_vbs = get_vb_count();
     Vb bad;
     get_vb(bad, get_error_index() -1); // not zero based??
-    const char *pmsg =   Snmp::error_string(get_error_status());
-    const char *id =   bad.to_string_oid();
-    const char *val =  bad.to_string_value();
+    char const *pmsg =   Snmp::error_string(get_error_status());
+    char const *id =   bad.to_string_oid();
+    char const *val =  bad.to_string_value();
     const int HDR_SZ = 100;
 
     if (!output_) {
@@ -430,7 +430,7 @@ void Pdu::delete_all_vbs()
 
 
 // set notify timestamp
-void Pdu::set_notify_timestamp( const TimeTicks & timestamp)
+void Pdu::set_notify_timestamp( TimeTicks const & timestamp)
 {
    notify_timestamp_ = timestamp;
 }
@@ -455,7 +455,7 @@ void Pdu::get_notify_id( Oid &id) const
 }
 
 // set the notify enterprise
-void Pdu::set_notify_enterprise( const Oid &enterprise)
+void Pdu::set_notify_enterprise( Oid const &enterprise)
 {
    notify_enterprise_ = enterprise;
 }

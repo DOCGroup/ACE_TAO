@@ -1,7 +1,7 @@
 #include "Client_Task.h"
 #include "ace/OS_NS_time.h"
 
-Client_Task::Client_Task (const ACE_TCHAR *data_type,
+Client_Task::Client_Task (ACE_TCHAR const *data_type,
                           int size,
                           Test::Roundtrip_ptr roundtrip,
                           int niterations)
@@ -44,7 +44,7 @@ Client_Task::svc ()
           this->test_double_seq ();
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       return 0;
     }

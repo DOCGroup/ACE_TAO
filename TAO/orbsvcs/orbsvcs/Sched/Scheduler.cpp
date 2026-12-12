@@ -184,7 +184,7 @@ int ACE_Scheduler::number_of_dependencies(RT_Info& rt_info)
 }
 
 int ACE_Scheduler::add_dependency(RT_Info* rt_info,
-                              const Dependency_Info& d)
+                              Dependency_Info const& d)
 {
   // ORBSVCS_DEBUG ((LM_DEBUG, "Sched (%t) adding dependency to: %s\n",
   //              (const char*)rt_info->entry_point));
@@ -210,7 +210,7 @@ void ACE_Scheduler::export_to_file (RT_Info& info, FILE* file)
                           ACE_TEXT("%d\n%d\n")
                           ACE_UINT64_FORMAT_SPECIFIER ACE_TEXT("\n")
                           ACE_TEXT("%u\n# begin dependencies\n%d\n"),
-                          (const char*)info.entry_point,
+                          (char const*)info.entry_point,
                           info.handle,
                           ORBSVCS_Time::to_hrtime (info.worst_case_execution_time) / 1,
                           ORBSVCS_Time::to_hrtime (info.typical_execution_time) / 1,
@@ -226,7 +226,7 @@ void ACE_Scheduler::export_to_file (RT_Info& info, FILE* file)
       RT_Info tmp;
       // TODO: info.dependencies [i].rt_info >>= &tmp;
       (void) ACE_OS::fprintf (file, "%s, %d\n",
-                              (const char*)tmp.entry_point,
+                              (char const*)tmp.entry_point,
                               info.dependencies[i].number_of_calls);
     }
 
@@ -237,7 +237,7 @@ void ACE_Scheduler::export_to_file (RT_Info& info, FILE* file)
 }
 
 int
-ACE_Scheduler::dispatch_configuration (const Preemption_Priority & p_priority,
+ACE_Scheduler::dispatch_configuration (Preemption_Priority const & p_priority,
                                        OS_Thread_Priority & priority,
                                        Dispatching_Type & d_type)
 {

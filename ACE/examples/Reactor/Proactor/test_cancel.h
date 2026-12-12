@@ -30,7 +30,7 @@ public:
 protected:
   // These methods are called by the framework
 
-  virtual void handle_read_stream (const ACE_Asynch_Read_Stream::Result &result);
+  virtual void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result);
   // This is called when asynchronous read from the socket complete
 
 private:

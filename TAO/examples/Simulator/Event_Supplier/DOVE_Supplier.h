@@ -40,9 +40,9 @@ public:
   int init ();
 
   /// Connect to the event service.
-  int connect (const char * MIB_name = 0,
-               const char* es_name = 0,
-               const char * ss_name = 0,
+  int connect (char const * MIB_name = 0,
+               char const* es_name = 0,
+               char const * ss_name = 0,
                ACE_Scheduler_Factory::POD_RT_Info * pod_rt_info = 0);
 
   /// Perform all post-connection-establishment processing.
@@ -82,8 +82,8 @@ private:
 private:
   struct Connection_Params
   {
-    const char * es_name_;
-    const char * ss_name_;
+    char const * es_name_;
+    char const * ss_name_;
     RtecEventChannelAdmin::EventChannel_var eventChannel_var_;
     RtecEventChannelAdmin::SupplierAdmin_var supplierAdmin_var_;
     RtecEventChannelAdmin::ProxyPushConsumer_var proxyPushConsumer_var_;
@@ -123,7 +123,7 @@ private:
   Internal_DOVE_Supplier* internal_DOVE_Supplier_ptr_;
 
   /// Keep the name of the MIB around.
-  const char * MIB_name_;
+  char const * MIB_name_;
 };
 
 #endif /* DOVE_SUPPLIER_H */

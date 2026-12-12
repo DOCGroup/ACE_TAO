@@ -46,7 +46,7 @@ TAO_Notify_SequenceProxyPushConsumer::connect_sequence_push_supplier (CosNotifyC
 }
 
 void
-TAO_Notify_SequenceProxyPushConsumer::push_structured_events (const CosNotification::EventBatch& event_batch)
+TAO_Notify_SequenceProxyPushConsumer::push_structured_events (CosNotification::EventBatch const& event_batch)
 {
   // Check if we should proceed at all.
   if (this->admin_properties().reject_new_events () == 1 && this->admin_properties().queue_full ())
@@ -59,7 +59,7 @@ TAO_Notify_SequenceProxyPushConsumer::push_structured_events (const CosNotificat
 
   for (CORBA::ULong i = 0; i < event_batch.length (); ++i)
     {
-      const CosNotification::StructuredEvent& notification = event_batch[i];
+      CosNotification::StructuredEvent const& notification = event_batch[i];
 
       TAO_Notify_StructuredEvent_No_Copy event (notification);
       this->push_i (&event);
@@ -74,7 +74,7 @@ TAO_Notify_SequenceProxyPushConsumer::disconnect_sequence_push_consumer ()
   this->self_change ();
 }
 
-const char *
+char const *
 TAO_Notify_SequenceProxyPushConsumer::get_proxy_type_name () const
 {
   return "sequence_proxy_push_consumer";
@@ -98,7 +98,7 @@ TAO_Notify_SequenceProxyPushConsumer::validate ()
 }
 
 void
-TAO_Notify_SequenceProxyPushConsumer::load_attrs (const TAO_Notify::NVPList& attrs)
+TAO_Notify_SequenceProxyPushConsumer::load_attrs (TAO_Notify::NVPList const& attrs)
 {
   SuperClass::load_attrs(attrs);
   ACE_CString ior;
@@ -119,7 +119,7 @@ TAO_Notify_SequenceProxyPushConsumer::load_attrs (const TAO_Notify::NVPList& att
       this->connect_sequence_push_supplier(ps.in());
       this->updates_off_ = save_updates;
     }
-    catch (const CORBA::Exception&)
+    catch (CORBA::Exception const&)
     {
       ACE_ASSERT(0);
     }

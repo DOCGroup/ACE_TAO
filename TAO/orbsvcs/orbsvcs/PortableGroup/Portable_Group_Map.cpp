@@ -31,7 +31,7 @@ TAO_Portable_Group_Map::~TAO_Portable_Group_Map ()
 void
 TAO_Portable_Group_Map::add_groupid_objectkey_pair (
     PortableGroup::TagGroupTaggedComponent *group_id,
-    const TAO::ObjectKey &key)
+    TAO::ObjectKey const &key)
 {
   ACE_WRITE_GUARD (TAO_SYNCH_RW_MUTEX,
                    guard,
@@ -82,8 +82,8 @@ TAO_Portable_Group_Map::add_groupid_objectkey_pair (
 }
 
 void
-TAO_Portable_Group_Map::remove_groupid_objectkey_pair (const PortableGroup::TagGroupTaggedComponent* /*group_id*/,
-                                                       const TAO::ObjectKey &/*key*/)
+TAO_Portable_Group_Map::remove_groupid_objectkey_pair (PortableGroup::TagGroupTaggedComponent const* /*group_id*/,
+                                                       TAO::ObjectKey const &/*key*/)
 {
 }
 
@@ -124,11 +124,11 @@ TAO_Portable_Group_Map::dispatch (PortableGroup::TagGroupTaggedComponent* group_
 }
 
 u_long
-TAO_GroupId_Hash::operator () (const PortableGroup::TagGroupTaggedComponent *id) const
+TAO_GroupId_Hash::operator () (PortableGroup::TagGroupTaggedComponent const *id) const
 {
   u_long hash =
-    ACE::hash_pjw ((const char *) id->group_domain_id,
-                   ACE_OS::strlen ((const char *) id->group_domain_id));
+    ACE::hash_pjw ((char const *) id->group_domain_id,
+                   ACE_OS::strlen ((char const *) id->group_domain_id));
 
   // Truncate the object_group_id in half for the has.
   hash += (u_long) (id->object_group_id / 1);
@@ -139,8 +139,8 @@ TAO_GroupId_Hash::operator () (const PortableGroup::TagGroupTaggedComponent *id)
 
 int
 TAO_GroupId_Equal_To::operator () (
-  const PortableGroup::TagGroupTaggedComponent *lhs,
-  const PortableGroup::TagGroupTaggedComponent *rhs) const
+  PortableGroup::TagGroupTaggedComponent const *lhs,
+  PortableGroup::TagGroupTaggedComponent const *rhs) const
 {
   return
     ACE_OS::strcmp (lhs->group_domain_id, rhs->group_domain_id) == 0

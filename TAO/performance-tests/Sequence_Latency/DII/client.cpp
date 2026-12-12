@@ -13,13 +13,13 @@
 #include "ace/Sample_History.h"
 #include "ace/OS_NS_errno.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 int niterations = 100;
 int do_dump_history = 0;
 int do_shutdown = 1;
 int sz = 512;
 
-const ACE_TCHAR *data_type = ACE_TEXT("octet");
+ACE_TCHAR const *data_type = ACE_TEXT("octet");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -327,7 +327,7 @@ test_double_seq (const CORBA::Object_var object)
 }
 
 void
-test_longlong_seq (const CORBA::Object_var object)
+test_longlong_seq (CORBA::Object_var const object)
 {
   ACE_Sample_History history (niterations);
 
@@ -470,7 +470,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           request->invoke ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

@@ -15,14 +15,14 @@ public:
 
   long schedule (PCB *cb,
                  void *arg,
-                 const ACE_Time_Value &abs_time,
-                 const ACE_Time_Value &interval);
+                 ACE_Time_Value const &abs_time,
+                 ACE_Time_Value const &interval);
 
   int cancel (PCB *cb,
               int dont_call_handle_close = 1);
 
   int reset_interval (long timer_id,
-                      const ACE_Time_Value &interval);
+                      ACE_Time_Value const &interval);
 
   void set (PTimerQueue *timer_queue);
 

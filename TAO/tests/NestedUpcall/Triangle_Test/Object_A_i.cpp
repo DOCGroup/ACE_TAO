@@ -37,7 +37,7 @@ Object_A_i::foo (Initiator_ptr theInitiator_ptr)
       while (!this->finish_two_way_call_)
         TAO_ORB_Core_instance ()->reactor ()->handle_events ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("calling the initiator");
     }

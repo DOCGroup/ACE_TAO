@@ -13,7 +13,7 @@ Hello::get_string ()
 }
 
 void
-Hello::set_string (const char * s)
+Hello::set_string (char const * s)
 {
   std::cout << "Call to Hello::set_string (" << s << ")" << std::endl;
 }

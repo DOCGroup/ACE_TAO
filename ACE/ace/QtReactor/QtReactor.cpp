@@ -474,7 +474,7 @@ ACE_QtReactor::register_handler_i (ACE_HANDLE handle ,
 }
 
 int
-ACE_QtReactor::register_handler_i (const ACE_Handle_Set &handles,
+ACE_QtReactor::register_handler_i (ACE_Handle_Set const &handles,
                                    ACE_Event_Handler *handler,
                                    ACE_Reactor_Mask mask)
 {
@@ -497,7 +497,7 @@ int ACE_QtReactor::remove_handler_i (ACE_HANDLE handle ,
 
 
 int
-ACE_QtReactor::remove_handler_i (const ACE_Handle_Set &handles,
+ACE_QtReactor::remove_handler_i (ACE_Handle_Set const &handles,
                                  ACE_Reactor_Mask  mask)
 {
   return ACE_Select_Reactor::remove_handler_i (handles,
@@ -542,9 +542,9 @@ ACE_QtReactor::reset_timeout ()
 
 long
 ACE_QtReactor::schedule_timer (ACE_Event_Handler *handler,
-                               const void *arg,
-                               const ACE_Time_Value &delay_time,
-                               const ACE_Time_Value &interval)
+                               void const *arg,
+                               ACE_Time_Value const &delay_time,
+                               ACE_Time_Value const &interval)
 {
   ACE_TRACE ("ACE_QtReactor::schedule_timer");
   ACE_MT (ACE_GUARD_RETURN (ACE_Select_Reactor_Token,
@@ -582,7 +582,7 @@ ACE_QtReactor::cancel_timer (ACE_Event_Handler *handler,
 }
 
 int ACE_QtReactor::cancel_timer (long  timer_id,
-                                 const void **arg,
+                                 void const **arg,
                                  int dont_call_handle_close )
 {
   ACE_TRACE ("ACE_QtReactor::cancel_timer") ;

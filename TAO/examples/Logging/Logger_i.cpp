@@ -15,7 +15,7 @@ Logger_Factory_i::~Logger_Factory_i ()
 }
 
 Logger_ptr
-Logger_Factory_i::make_logger (const char *name)
+Logger_Factory_i::make_logger (char const *name)
 {
   Logger_i *result = 0;
   // If name is already in the map, <find> will assign <result> to the
@@ -61,7 +61,7 @@ Logger_Factory_i::make_logger (const char *name)
   return result->_this ();
 }
 
-Logger_i::Logger_i (const char *name)
+Logger_i::Logger_i (char const *name)
   : name_ (ACE_OS::strdup (name)),
     verbosity_level_ (Logger::VERBOSE)
 {
@@ -106,26 +106,26 @@ Logger_i::verbosity_conversion (Logger::Verbosity_Level verbosity_level)
 }
 
 void
-Logger_i::log (const Logger::Log_Record &log_rec)
+Logger_i::log (Logger::Log_Record const &log_rec)
 {
   this->logv (log_rec, verbosity_level_);
 }
 
 void
-Logger_i::log_twoway (const Logger::Log_Record &log_rec)
+Logger_i::log_twoway (Logger::Log_Record const &log_rec)
 {
   this->logv (log_rec, verbosity_level_);
 }
 
 void
-Logger_i::logv_twoway (const Logger::Log_Record &log_rec,
+Logger_i::logv_twoway (Logger::Log_Record const &log_rec,
                        Logger::Verbosity_Level verbosity)
 {
   this->logv (log_rec, verbosity);
 }
 
 void
-Logger_i::logv (const Logger::Log_Record &log_rec,
+Logger_i::logv (Logger::Log_Record const &log_rec,
                Logger::Verbosity_Level verbosity)
 {
   // Create an <ACE_Log_Record> to leverage existing logging

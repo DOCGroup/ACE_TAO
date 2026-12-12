@@ -88,19 +88,19 @@ ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::ACE_Refcounted_Auto_Ptr (X *p)
 }
 
 template <class X, class ACE_LOCK> inline
-ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::ACE_Refcounted_Auto_Ptr (const ACE_Refcounted_Auto_Ptr<X, ACE_LOCK> &r)
+ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::ACE_Refcounted_Auto_Ptr (ACE_Refcounted_Auto_Ptr<X, ACE_LOCK> const &r)
   : rep_ (AUTO_REFCOUNTED_PTR_REP::attach (const_cast<ACE_Refcounted_Auto_Ptr &> (r).rep_))
 {
 }
 
 template <class X, class ACE_LOCK> inline bool
-ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::operator== (const ACE_Refcounted_Auto_Ptr<X, ACE_LOCK> &r) const
+ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::operator== (ACE_Refcounted_Auto_Ptr<X, ACE_LOCK> const &r) const
 {
   return r.rep_ == this->rep_;
 }
 
 template <class X, class ACE_LOCK> inline bool
-ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::operator!= (const ACE_Refcounted_Auto_Ptr<X, ACE_LOCK> &r) const
+ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::operator!= (ACE_Refcounted_Auto_Ptr<X, ACE_LOCK> const &r) const
 {
   return r.rep_ != this->rep_;
 }
@@ -162,7 +162,7 @@ ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::reset (X *p)
 }
 
 template <class X, class ACE_LOCK> inline void
-ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::operator = (const ACE_Refcounted_Auto_Ptr<X, ACE_LOCK> &rhs)
+ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::operator = (ACE_Refcounted_Auto_Ptr<X, ACE_LOCK> const &rhs)
 {
   //  bind <this> to the same <ACE_Refcounted_Auto_Ptr_Rep> as <r>.
   AUTO_REFCOUNTED_PTR_REP *old_rep = this->rep_;

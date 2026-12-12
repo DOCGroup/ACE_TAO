@@ -4,7 +4,7 @@
 #include "Client_Task.h"
 #include "TestC.h"
 
-Client_Task::Client_Task (const ACE_TCHAR *ior,
+Client_Task::Client_Task (ACE_TCHAR const *ior,
                           CORBA::ORB_ptr corb,
                           Client_Task::ClientSyncModeEnum syncMode,
                           ACE_Thread_Manager *thr_mgr)
@@ -89,7 +89,7 @@ Client_Task::svc ()
 
       hello->shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

@@ -3,7 +3,7 @@
 #include "ACEXML/common/Encoding.h"
 #include "ace/OS_NS_string.h"
 
-const ACEXML_Char* ACEXML_Encoding::encoding_names_[8] = {
+ACEXML_Char const* ACEXML_Encoding::encoding_names_[8] = {
   ACE_TEXT ("UCS-4BE"),
   ACE_TEXT ("UCS-4LE"),
   ACE_TEXT ("UCS-4_2143"),
@@ -14,7 +14,7 @@ const ACEXML_Char* ACEXML_Encoding::encoding_names_[8] = {
   ACE_TEXT ("Unsupported Encoding")
 };
 
-const ACEXML_UTF8 ACEXML_Encoding::byte_order_mark_[][4] = {
+ACEXML_UTF8 const ACEXML_Encoding::byte_order_mark_[][4] = {
   { '\x00', '\x00', '\xFE', '\xFF' }, // UCS-4, big-endian  (1234 order)
   { '\xFF', '\xFE', '\x00', '\x00' }, // UCS-4, little-endian  (4321 order)
   { '\x00', '\x00', '\xFF', '\xFE' }, // UCS-4, unusual octet order (2143)
@@ -24,7 +24,7 @@ const ACEXML_UTF8 ACEXML_Encoding::byte_order_mark_[][4] = {
   { '\xEF', '\xBB', '\xBF', '\xFF' }  // UTF-8
 };
 
-const ACEXML_UTF8 ACEXML_Encoding::magic_values_[][4] = {
+ACEXML_UTF8 const ACEXML_Encoding::magic_values_[][4] = {
   { '\x00', '\x00', '\x00', '\x3c' }, //
   { '\x3c', '\x00', '\x00', '\x00' }, // UCS-4 and variants
   { '\x00', '\x00', '\x3c', '\x00' }, //
@@ -34,8 +34,8 @@ const ACEXML_UTF8 ACEXML_Encoding::magic_values_[][4] = {
   { '\x3c', '\x3f', '\x78', '\x6d' }, // UTF-8
 };
 
-const ACEXML_Char*
-ACEXML_Encoding::get_encoding (const char* input)
+ACEXML_Char const*
+ACEXML_Encoding::get_encoding (char const* input)
 {
   if ((ACE_OS::memcmp (&ACEXML_Encoding::byte_order_mark_[ACEXML_Encoding::UTF16BE][0], input, 2) == 0)
       && (input[2] != 0 || input[3] != 0)) // 3 & 4 should not be both zero

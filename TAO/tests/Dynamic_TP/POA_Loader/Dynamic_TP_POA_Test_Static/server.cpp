@@ -56,7 +56,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 long
-next_parm (const ACE_TCHAR **pstart)
+next_parm (ACE_TCHAR const **pstart)
 {
   ACE_TCHAR *sep = 0;
   long rtn = ACE_OS::strtol (*pstart, &sep, 10);
@@ -70,7 +70,7 @@ void
 set_parms (TAO_DTP_Definition * this_config)
 {
   // Get past the brace
-  const ACE_TCHAR *pstart = parms + 1;
+  ACE_TCHAR const *pstart = parms + 1;
 
   // min_threads_ = -1;
   this_config->min_threads_ = next_parm (&pstart);
@@ -191,7 +191,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

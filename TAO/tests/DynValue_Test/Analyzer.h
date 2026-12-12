@@ -18,9 +18,9 @@ public:
   DynAnyAnalyzer (int argc, ACE_TCHAR *argv[]);
   ~DynAnyAnalyzer () {orb_->destroy ();}
 
-  DynamicAny::DynAny_ptr DynAny_NoTrunc (const CORBA::Any &);
-  DynamicAny::DynAny_ptr DynAny (const CORBA::Any &);
-  DynamicAny::DynAny_ptr DynAny (const CORBA::TypeCode_ptr &);
+  DynamicAny::DynAny_ptr DynAny_NoTrunc (CORBA::Any const &);
+  DynamicAny::DynAny_ptr DynAny (CORBA::Any const &);
+  DynamicAny::DynAny_ptr DynAny (CORBA::TypeCode_ptr const &);
 
   void register_factory (CORBA::ValueFactoryBase_var factory);
 
@@ -32,7 +32,7 @@ private:
   /// List of base types.
   typedef ACE_Array_Base<CORBA::TypeCode_var> BaseTypesList_t;
 
-  void tab (const char p[])
+  void tab (char const p[])
   {
     for (unsigned int i = 0u; i < level_ ; ++i)
       ACE_DEBUG ((LM_DEBUG, ".."));
@@ -52,7 +52,7 @@ private:
   /// index (0..total_members-1) from the given hierarchical list of
   /// the derived type and it basetypes.
   static CORBA::TypeCode_ptr get_correct_base_type (
-    const BaseTypesList_t &base_types,
+    BaseTypesList_t const &base_types,
     CORBA::ULong &index);
 };
 

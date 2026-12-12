@@ -25,7 +25,7 @@ ACEXML_InputSource::ACEXML_InputSource (ACEXML_CharStream *stm)
    *
   */
 
-ACEXML_InputSource::ACEXML_InputSource (const ACEXML_Char *systemId)
+ACEXML_InputSource::ACEXML_InputSource (ACEXML_Char const *systemId)
   : charStream_ (0),
     encoding_ (0),
     publicId_ (0),
@@ -58,19 +58,19 @@ ACEXML_InputSource::getCharStream () const
   return this->charStream_;
 }
 
-const ACEXML_Char *
+ACEXML_Char const *
 ACEXML_InputSource::getEncoding () const
 {
   return this->encoding_;
 }
 
-const ACEXML_Char *
+ACEXML_Char const *
 ACEXML_InputSource::getPublicId () const
 {
   return this->publicId_;
 }
 
-const ACEXML_Char *
+ACEXML_Char const *
 ACEXML_InputSource::getSystemId () const
 {
   return this->systemId_;
@@ -84,21 +84,21 @@ ACEXML_InputSource::setCharStream (ACEXML_CharStream *stm)
 }
 
 void
-ACEXML_InputSource::setEncoding (const ACEXML_Char *encoding)
+ACEXML_InputSource::setEncoding (ACEXML_Char const *encoding)
 {
   delete[] this->encoding_;
   this->encoding_ = ACE::strnew (encoding);
 }
 
 void
-ACEXML_InputSource::setPublicId (const ACEXML_Char *publicId)
+ACEXML_InputSource::setPublicId (ACEXML_Char const *publicId)
 {
   delete[] this->publicId_;
   this->publicId_ = ACE::strnew (publicId);
 }
 
 void
-ACEXML_InputSource::setSystemId (const ACEXML_Char *systemId)
+ACEXML_InputSource::setSystemId (ACEXML_Char const *systemId)
 {
   delete[] this->systemId_;
   this->systemId_ = ACE::strnew (systemId);

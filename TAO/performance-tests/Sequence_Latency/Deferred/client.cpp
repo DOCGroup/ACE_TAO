@@ -22,7 +22,7 @@ int do_shutdown = 1;
 int do_dump_history = 0;
 int sz = 512;
 
-const ACE_TCHAR *data_type = ACE_TEXT("octet");
+ACE_TCHAR const *data_type = ACE_TEXT("octet");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

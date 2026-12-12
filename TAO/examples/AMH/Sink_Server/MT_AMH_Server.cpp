@@ -15,7 +15,7 @@ MT_AMH_Server::~MT_AMH_Server ()
 }
 
 void
-MT_AMH_Server::usage (const char *message)
+MT_AMH_Server::usage (char const *message)
 {
   static const char * usage =
     "invoke as: mt_server -o <ior_output_file>\n"

@@ -14,7 +14,7 @@ int ACE_TMAIN (int, ACE_TCHAR **)
   ACE_Message_Block *mb = 0;
   ACE_NEW_RETURN (mb, ACE_Message_Block (128), -1);
 
-  const char *deviceAddr= "Dev#12";
+  char const *deviceAddr= "Dev#12";
   mb->copy (deviceAddr, ACE_OS::strlen (deviceAddr)+1);
 // Listing 1
 #endif /* 0 */
@@ -22,7 +22,7 @@ int ACE_TMAIN (int, ACE_TCHAR **)
   ACE_Message_Block *mb = 0;
   ACE_NEW_RETURN (mb, ACE_Message_Block (128), -1);
 
-  const char *commandSeq= "CommandSeq#14";
+  char const *commandSeq= "CommandSeq#14";
   ACE_OS::sprintf (mb->wr_ptr (), "%s", commandSeq);
   // Move the wr_ptr() forward in the buffer by the
   // amount of data we just put in.

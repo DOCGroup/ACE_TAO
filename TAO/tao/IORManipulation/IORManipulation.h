@@ -41,7 +41,7 @@ public:
   TAO_IOR_Manipulation_impl ();
 
   CORBA::Object_ptr merge_iors (
-    const TAO_IOP::TAO_IOR_Manipulation::IORList & iors) override;
+    TAO_IOP::TAO_IOR_Manipulation::IORList const & iors) override;
 
   CORBA::Object_ptr add_profiles (
       CORBA::Object_ptr ior1, CORBA::Object_ptr ior2) override;

@@ -18,7 +18,7 @@
 // ********* class Coffee_i ****************
 // Constructor
 
-Coffee_i::Coffee_i (const char *name)
+Coffee_i::Coffee_i (char const *name)
   : name_ (name)
 {
 }
@@ -38,7 +38,7 @@ Coffee_i::description ()
 
 // set attribute
 void
-Coffee_i::description (const Coffee::Desc &description
+Coffee_i::description (Coffee::Desc const &description
  /*env*/)
 {
   this->name_ = CORBA::string_dup (description.name);
@@ -49,7 +49,7 @@ Coffee_i::description (const Coffee::Desc &description
 
 // Constructor
 
-Param_Test_i::Param_Test_i (const char *coffee_name,
+Param_Test_i::Param_Test_i (char const *coffee_name,
                             CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb)),
     obj_ (coffee_name)
@@ -92,7 +92,7 @@ Param_Test_i::test_ulonglong (CORBA::ULongLong s1,
 // the in string. For the inout, we append the same string to itself and send
 // it back
 char *
-Param_Test_i::test_unbounded_string (const char *s1,
+Param_Test_i::test_unbounded_string (char const *s1,
                                      char *&s2,
                                      CORBA::String_out s3)
 {
@@ -109,7 +109,7 @@ Param_Test_i::test_unbounded_string (const char *s1,
 // the in string. For the inout, we append the same string to itself and send
 // it back
 char *
-Param_Test_i::test_bounded_string (const char *s1,
+Param_Test_i::test_bounded_string (char const *s1,
                                    char *&s2,
                                    CORBA::String_out s3)
 {
@@ -126,7 +126,7 @@ Param_Test_i::test_bounded_string (const char *s1,
 // the in string. For the inout, we append the same string to itself and send
 // it back
 CORBA::WChar *
-Param_Test_i::test_unbounded_wstring (const CORBA::WChar *ws1,
+Param_Test_i::test_unbounded_wstring (CORBA::WChar const *ws1,
                                       CORBA::WChar *&ws2,
                                       CORBA::WString_out ws3)
 {
@@ -147,7 +147,7 @@ Param_Test_i::test_unbounded_wstring (const CORBA::WChar *ws1,
 // the in string. For the inout, we append the same string to itself and send
 // it back
 CORBA::WChar *
-Param_Test_i::test_bounded_wstring (const CORBA::WChar *ws1,
+Param_Test_i::test_bounded_wstring (CORBA::WChar const *ws1,
                                     CORBA::WChar *&ws2,
                                     CORBA::WString_out ws3)
 {
@@ -178,7 +178,7 @@ Param_Test_i::test_fixed_struct (const Param_Test::Fixed_Struct &s1,
 // = Sequences
 
 CORBA::LongSeq *
-Param_Test_i::test_long_sequence (const CORBA::LongSeq & s1,
+Param_Test_i::test_long_sequence (CORBA::LongSeq const & s1,
                                   CORBA::LongSeq & s2,
                                   CORBA::LongSeq_out s3)
 {
@@ -194,7 +194,7 @@ Param_Test_i::test_long_sequence (const CORBA::LongSeq & s1,
 }
 
 CORBA::ShortSeq *
-Param_Test_i::test_short_sequence (const CORBA::ShortSeq & s1,
+Param_Test_i::test_short_sequence (CORBA::ShortSeq const & s1,
                                    CORBA::ShortSeq & s2,
                                    CORBA::ShortSeq_out s3)
 {
@@ -242,7 +242,7 @@ Param_Test_i::test_bounded_long_sequence (const Param_Test::Bounded_Long_Seq & s
 }
 
 CORBA::StringSeq *
-Param_Test_i::test_strseq (const CORBA::StringSeq &s1,
+Param_Test_i::test_strseq (CORBA::StringSeq const &s1,
                            CORBA::StringSeq &s2,
                            CORBA::StringSeq_out s3)
 {
@@ -261,7 +261,7 @@ Param_Test_i::test_strseq (const CORBA::StringSeq &s1,
                       "Element #%d\n"
                       "in : %C\n",
                       i,
-                      (s2[i]? (const char *)s2[i]:"<nul>")));
+                      (s2[i]? (char const *)s2[i]:"<nul>")));
         }
       if (s2.length () == 0)
         ACE_DEBUG ((LM_DEBUG, "\ninout sequence is NUL\n"));
@@ -295,7 +295,7 @@ Param_Test_i::test_bounded_strseq (const Param_Test::Bounded_StrSeq & s1,
 }
 
 CORBA::WStringSeq *
-Param_Test_i::test_wstrseq (const CORBA::WStringSeq &ws1,
+Param_Test_i::test_wstrseq (CORBA::WStringSeq const &ws1,
                             CORBA::WStringSeq &ws2,
                             CORBA::WStringSeq_out ws3)
 {
@@ -522,7 +522,7 @@ Param_Test_i::test_bounded_coffe_mix (const Param_Test::Bounded_Coffee_Mix & s1,
 }
 
 CORBA::AnySeq *
-Param_Test_i::test_anyseq (const CORBA::AnySeq &s1,
+Param_Test_i::test_anyseq (CORBA::AnySeq const &s1,
                            CORBA::AnySeq &s2,
                            CORBA::AnySeq_out s3)
 {
@@ -657,11 +657,11 @@ Param_Test_i::test_objref (Coffee_ptr o1,
           o3 = Coffee::_nil ();
         }
     }
-  catch (const CORBA::SystemException& sysex)
+  catch (CORBA::SystemException const& sysex)
     {
       sysex._tao_print_exception ("System Exception");
     }
-  catch (const CORBA::UserException& userex)
+  catch (CORBA::UserException const& userex)
     {
       userex._tao_print_exception ("User Exception");
     }
@@ -685,16 +685,16 @@ Param_Test_i::test_typecode (CORBA::TypeCode_ptr t1,
 
 // test for Anys
 CORBA::Any *
-Param_Test_i::test_any (const CORBA::Any &a1,
+Param_Test_i::test_any (CORBA::Any const &a1,
                         CORBA::Any &a2,
                         CORBA::Any_out a3)
 {
   CORBA::Any *ret;
   CORBA::Short short_in;
-  const char *str_in;
+  char const *str_in;
   Coffee_ptr coffee;
   Param_Test::Fixed_Array_forany array;
-  const CORBA::ShortSeq *ub_short_sequence;
+  CORBA::ShortSeq const *ub_short_sequence;
   const Param_Test::Bounded_Short_Seq *bd_short_sequence;
   const Param_Test::Fixed_Struct *fixed_structure;
   const Param_Test::Big_Union *big_union;
@@ -945,7 +945,7 @@ Param_Test_i::test_recursive_union (const Param_Test::Recursive_Union& ru1,
 }
 
 CORBA::Any*
-Param_Test_i::test_complex_any (const CORBA::Any &a1,
+Param_Test_i::test_complex_any (CORBA::Any const &a1,
                                 CORBA::Any &a2,
                                 CORBA::Any_out a3)
 {

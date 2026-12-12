@@ -103,7 +103,7 @@ namespace TAO
   }
 
   private:
-    Transport_Selection_Guard (const Transport_Selection_Guard&) = delete;
+    Transport_Selection_Guard (Transport_Selection_Guard const&) = delete;
 
 #if TAO_HAS_TRANSPORT_CURRENT == 1
     /// This is pointing to the guard that was active prior to
@@ -116,23 +116,23 @@ namespace TAO
     TAO_Transport* curr_;
 
     friend TAO_Export bool
-    operator== (const Transport_Selection_Guard& lhs,
-                const TAO_Transport* rhs);
+    operator== (Transport_Selection_Guard const& lhs,
+                TAO_Transport const* rhs);
 
     friend TAO_Export bool
-    operator== (const TAO_Transport* lhs,
-                const Transport_Selection_Guard& rhs);
+    operator== (TAO_Transport const* lhs,
+                Transport_Selection_Guard const& rhs);
 
     friend TAO_Export bool
-    operator!= (const Transport_Selection_Guard& lhs,
-                const TAO_Transport* rhs);
+    operator!= (Transport_Selection_Guard const& lhs,
+                TAO_Transport const* rhs);
 
     friend TAO_Export bool
-    operator!= (const TAO_Transport* lhs,
-                const Transport_Selection_Guard& rhs);
+    operator!= (TAO_Transport const* lhs,
+                Transport_Selection_Guard const& rhs);
 
     template <class U> inline friend bool
-    operator== (const Transport_Selection_Guard& lhs,
+    operator== (Transport_Selection_Guard const& lhs,
                 const U* rhs)
     {
       return lhs.curr_ == rhs;
@@ -140,13 +140,13 @@ namespace TAO
 
     template <class U> inline friend bool
     operator== (const U* lhs,
-                const Transport_Selection_Guard& rhs)
+                Transport_Selection_Guard const& rhs)
     {
       return lhs == rhs.curr_;
     }
 
     template <class U> inline friend bool
-    operator!= (const Transport_Selection_Guard& lhs,
+    operator!= (Transport_Selection_Guard const& lhs,
                 const U* rhs)
     {
       return lhs.curr_ != rhs;
@@ -154,27 +154,27 @@ namespace TAO
 
     template <class U> inline friend bool
     operator!= (const U* lhs,
-                const Transport_Selection_Guard& rhs)
+                Transport_Selection_Guard const& rhs)
     {
       return lhs != rhs.curr_;
     }
   };
 
   TAO_Export bool
-  operator== (const Transport_Selection_Guard& lhs,
-              const TAO_Transport* rhs);
+  operator== (Transport_Selection_Guard const& lhs,
+              TAO_Transport const* rhs);
 
   TAO_Export bool
-  operator== (const TAO_Transport* lhs,
-              const Transport_Selection_Guard& rhs);
+  operator== (TAO_Transport const* lhs,
+              Transport_Selection_Guard const& rhs);
 
   TAO_Export bool
-  operator!= (const Transport_Selection_Guard& lhs,
-              const TAO_Transport* rhs);
+  operator!= (Transport_Selection_Guard const& lhs,
+              TAO_Transport const* rhs);
 
   TAO_Export bool
-  operator!= (const TAO_Transport* lhs,
-              const Transport_Selection_Guard& rhs);
+  operator!= (TAO_Transport const* lhs,
+              Transport_Selection_Guard const& rhs);
 } /* namespace TAO */
 
 TAO_END_VERSIONED_NAMESPACE_DECL

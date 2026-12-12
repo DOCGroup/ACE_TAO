@@ -10,7 +10,7 @@ Inner_i::Inner_i (int d)
 }
 
 char *
-Inner_i::answer (const char * question)
+Inner_i::answer (char const * question)
 {
   ACE_UNUSED_ARG (question); // doesn't matter
 

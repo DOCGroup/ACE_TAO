@@ -48,7 +48,7 @@ public:
   virtual void execute_i () = 0;
 
   /// Return the name of this command.
-  virtual const char* get_name () = 0;
+  virtual char const* get_name () = 0;
 
   ///= Each derived type must also implement the following signature:
   // static const char* name ();

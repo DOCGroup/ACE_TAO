@@ -7,21 +7,21 @@ TAO_Notify_EventType::hash () const
   return this->hash_value_;
 }
 
-ACE_INLINE const CosNotification::EventType&
+ACE_INLINE CosNotification::EventType const&
 TAO_Notify_EventType::native () const
 {
   return event_type_;
 }
 
 ACE_INLINE bool
-TAO_Notify_EventType::domain_is_wildcard (const char* domain) const
+TAO_Notify_EventType::domain_is_wildcard (char const* domain) const
 {
   return (domain == 0 || ACE_OS::strcmp (domain, "") == 0 ||
           ACE_OS::strcmp (domain, "*") == 0);
 }
 
 ACE_INLINE bool
-TAO_Notify_EventType::type_is_wildcard (const char* type) const
+TAO_Notify_EventType::type_is_wildcard (char const* type) const
 {
   return (type == 0 || ACE_OS::strcmp (type, "") == 0 ||
           ACE_OS::strcmp (type, "*") == 0 ||

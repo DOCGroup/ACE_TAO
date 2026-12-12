@@ -26,7 +26,7 @@ Thread_Task::activate_task (int thr_count)
 
       this->current_ = RTScheduling::Current::_narrow (current_obj.in ());
 
-      const char * name = 0;
+      char const * name = 0;
       CORBA::Policy_ptr sched_param = 0;
       CORBA::Policy_ptr implicit_sched_param = 0;
 
@@ -36,12 +36,12 @@ Thread_Task::activate_task (int thr_count)
                       "Making an end_scheduling_segment call without first calling begin_scheduling_segment\n"));
           this->current_->end_scheduling_segment (name);
         }
-      catch (const CORBA::BAD_INV_ORDER& )
+      catch (CORBA::BAD_INV_ORDER const& )
         {
           ACE_DEBUG ((LM_DEBUG,
             "End Scheduling Segment is out of context - Expected Exception\n"));
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("\n");
         }
@@ -55,18 +55,18 @@ Thread_Task::activate_task (int thr_count)
                                                      sched_param,
                                                      implicit_sched_param);
         }
-      catch (const CORBA::BAD_INV_ORDER& )
+      catch (CORBA::BAD_INV_ORDER const& )
         {
         ACE_DEBUG ((LM_DEBUG,
               "Update Scheduling Segment is out of context - Expected Exception\n"));
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception (
             "Update Scheduling Segment is out of context:");
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception:");
     }
@@ -88,7 +88,7 @@ Thread_Task::svc ()
 {
   try
     {
-      const char * name = 0;
+      char const * name = 0;
       CORBA::Policy_ptr sched_param = 0;
       CORBA::Policy_ptr implicit_sched_param = 0;
 
@@ -159,7 +159,7 @@ Thread_Task::svc ()
           }
       }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return -1;

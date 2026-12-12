@@ -9,7 +9,7 @@
 
 Web_Server::Metadata_Type *
 Push_Iterator_Factory_i::register_callback
-  (const char *pathname,
+  (char const *pathname,
    Web_Server::Callback_ptr client_callback)
 {
   if (CORBA::is_nil (client_callback))  // @@ Will it ever be nil?

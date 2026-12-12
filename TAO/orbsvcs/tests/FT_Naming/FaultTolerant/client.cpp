@@ -257,7 +257,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           break;
         case 0:   // A long option was found
           {
-            const ACE_TCHAR * long_option = get_opts.long_option ();
+            ACE_TCHAR const * long_option = get_opts.long_option ();
             if (ACE_OS::strcmp (long_option,
                                 ACE_TEXT ("failover")) == 0)
               {
@@ -460,7 +460,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       break;
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (
       ACE_TEXT ("ERROR: Unable to resolve name servers"));
@@ -525,7 +525,7 @@ do_failover_name_test (
     }
 
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (
       ACE_TEXT ("ERROR: Unable to resolve name servers"));
@@ -566,7 +566,7 @@ do_failover_name_test (
       try {
         CORBA::Object_var obj1_on_replica = root_context_1->resolve (level1);
       }
-      catch (const CosNaming::NamingContext::NotFound& ex)
+      catch (CosNaming::NamingContext::NotFound const& ex)
         {
           ex._tao_print_exception (
             ACE_TEXT ("INFO: Unable to resolve object from replica. Sleeping for a second.\n"));
@@ -585,7 +585,7 @@ do_failover_name_test (
                         ACE_TEXT ("INFO: Object appeared after a short ")
                         ACE_TEXT ("wait.\n")));
           }
-          catch (const CosNaming::NamingContext::NotFound& second_ex)
+          catch (CosNaming::NamingContext::NotFound const& second_ex)
             {
               second_ex._tao_print_exception (
                 ACE_TEXT ("ERROR: It really is not there. Failing...\n"));
@@ -594,7 +594,7 @@ do_failover_name_test (
         }
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (
       ACE_TEXT ("ERROR: Unable to create a lot of objects"));
@@ -619,7 +619,7 @@ do_failover_name_test (
       next_context = deep_context;
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (
       ACE_TEXT ("ERROR: Unable to create deep context"));
@@ -648,7 +648,7 @@ do_failover_name_test (
         CosNaming::NamingContext_var nc =
           CosNaming::NamingContext::_narrow (obj1_on_replica.in ());
       }
-      catch (const CosNaming::NamingContext::NotFound&)
+      catch (CosNaming::NamingContext::NotFound const&)
         {
           ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("INFO: Unable to resolve wide context object from ")
@@ -665,7 +665,7 @@ do_failover_name_test (
                          ACE_TEXT ("INFO: Object appeared after a short ")
                          ACE_TEXT ("wait.\n")));
           }
-          catch (const CosNaming::NamingContext::NotFound& second_ex)
+          catch (CosNaming::NamingContext::NotFound const& second_ex)
             {
               second_ex._tao_print_exception (
                 ACE_TEXT ("ERROR: It really is not there. Failing...\n"));
@@ -674,7 +674,7 @@ do_failover_name_test (
         }
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (
       ACE_TEXT ("ERROR: Unable to create wide context"));
@@ -713,7 +713,7 @@ do_failover_name_test (
                           ACE_TEXT ("on retry\n")),
                           RC_ERROR);
     }
-    catch (const CosNaming::NamingContext::NotFound&)
+    catch (CosNaming::NamingContext::NotFound const&)
       {
         // Not on replica --- as it should be.
         if (retried)  // Was found on the retry
@@ -790,7 +790,7 @@ do_failover_name_test (
                          ACE_TEXT ("on retry\n")),
                          RC_ERROR);
     }
-    catch (const CosNaming::NamingContext::NotFound&)
+    catch (CosNaming::NamingContext::NotFound const&)
       {
         // Not on replica --- as it should be.
         if (retried)  // Was found on the retry
@@ -798,7 +798,7 @@ do_failover_name_test (
                        ACE_TEXT ("INFO: Was removed after short wait.\n")));
       }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (
       ACE_TEXT ("ERROR: Unable to delete objects"));
@@ -826,7 +826,7 @@ do_failover_name_test (
                          RC_ERROR);
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (
         ACE_TEXT ("ERROR: Unable to resolve object from redundant server"));
@@ -850,7 +850,7 @@ do_failover_name_test (
                     ACE_TEXT ("redundant server - deleted object found.\n")),
                     RC_ERROR);
   }
-  catch (const CosNaming::NamingContext::NotFound& ex)
+  catch (CosNaming::NamingContext::NotFound const& ex)
   {
     // expect exception since the context was deleted.
     // Make sure the right exception reason is provided.
@@ -861,7 +861,7 @@ do_failover_name_test (
                          RC_ERROR);
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
           ACE_TEXT ("ERROR: Wrong exception type returned from resolve.\n"));
@@ -890,11 +890,11 @@ do_failover_name_test (
                           RC_ERROR);
     }
   }
-  catch (const CosNaming::NamingContext::NotFound&)
+  catch (CosNaming::NamingContext::NotFound const&)
     {
       // Expected exception
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ( ACE_TEXT ("ERROR: Unexpected Exception received.\n"));
     return RC_ERROR;
@@ -916,11 +916,11 @@ do_failover_name_test (
                     ACE_TEXT ("redundant server - deleted object found.\n")),
                     RC_ERROR);
   }
-  catch (const CosNaming::NamingContext::NotFound&)
+  catch (CosNaming::NamingContext::NotFound const&)
     {
       // Expected exception
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ( ACE_TEXT ("ERROR: Unexpected Exception received.\n"));
     return RC_ERROR;
@@ -945,11 +945,11 @@ do_failover_name_test (
                     ACE_TEXT ("redundant server - deleted object found.\n")),
                     RC_ERROR);
   }
-  catch (const CosNaming::NamingContext::NotFound&)
+  catch (CosNaming::NamingContext::NotFound const&)
     {
       // Expected exception
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (
              ACE_TEXT ("ERROR: Unexpected Exception received resolving ")
@@ -983,7 +983,7 @@ do_failover_name_test (
                       RC_ERROR);
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (
       ACE_TEXT ("ERROR: Unable to resolve deep context from redundant server"));
@@ -1064,8 +1064,8 @@ do_failover_objectgroup_test (
     }
 
 
-    const ACE_TCHAR * test_group = ACE_TEXT ("test_group");
-    const ACE_TCHAR * policy     = ACE_TEXT ("round");
+    ACE_TCHAR const * test_group = ACE_TEXT ("test_group");
+    ACE_TCHAR const * policy     = ACE_TEXT ("round");
 
     if (RC_SUCCESS != svc.group_create (test_group, policy))
     {
@@ -1086,7 +1086,7 @@ do_failover_objectgroup_test (
 
 
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (
       ACE_TEXT ("ERROR: Unable to resolve name manager servers"));
@@ -1151,7 +1151,7 @@ do_persistence_name_test (
                           RC_ERROR);
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (ACE_TEXT ("ERROR: Unable to resolve name servers"));
     return RC_ERROR;
@@ -1194,7 +1194,7 @@ do_persistence_name_test (
       try {
         CORBA::Object_var obj1_on_replica = root_context_1->resolve (level1);
       }
-      catch (const CosNaming::NamingContext::NotFound& ex)
+      catch (CosNaming::NamingContext::NotFound const& ex)
         {
           ex._tao_print_exception (
             ACE_TEXT ("ERROR: Unable to resolve object from repository. Sleeping for a second.\n"));
@@ -1209,7 +1209,7 @@ do_persistence_name_test (
             ACE_ERROR ((LM_ERROR,
                         ACE_TEXT ("INFO: Object appeared after a short wait.\n")));
           }
-          catch (const CosNaming::NamingContext::NotFound& second_ex)
+          catch (CosNaming::NamingContext::NotFound const& second_ex)
             {
               second_ex._tao_print_exception (
                 ACE_TEXT ("ERROR: It really is not there. Failing...\n"));
@@ -1218,7 +1218,7 @@ do_persistence_name_test (
         }
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (
       ACE_TEXT ("ERROR: Unable to create or validate a lot of objects"));
@@ -1246,7 +1246,7 @@ do_persistence_name_test (
         next_context = deep_context;
       }
     }
-    catch (const CORBA::Exception& ex)
+    catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (ACE_TEXT ("ERROR: Unable to create deep context"));
       return RC_ERROR;
@@ -1280,7 +1280,7 @@ do_persistence_name_test (
         CosNaming::NamingContext_var nc =
           CosNaming::NamingContext::_narrow (obj1_on_replica.in ());
       }
-      catch (const CosNaming::NamingContext::NotFound&)
+      catch (CosNaming::NamingContext::NotFound const&)
         {
           ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("INFO: Unable to resolve wide context object from ")
@@ -1297,7 +1297,7 @@ do_persistence_name_test (
                          ACE_TEXT ("INFO: Object appeared after a short ")
                          ACE_TEXT ("wait.\n")));
           }
-          catch (const CosNaming::NamingContext::NotFound& second_ex)
+          catch (CosNaming::NamingContext::NotFound const& second_ex)
             {
               second_ex._tao_print_exception (
                   ACE_TEXT ("ERROR: It really is not there. Failing...\n"));
@@ -1306,7 +1306,7 @@ do_persistence_name_test (
         }
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (
       ACE_TEXT ("ERROR: Unable to create or validate wide context"));
@@ -1390,7 +1390,7 @@ do_persistence_objectgroup_test (
     }
 
     /// get BasicGroup member object and verify that it reports the same location
-    const ACE_TCHAR * basic_group_name = ACE_TEXT ("BasicGroup");
+    ACE_TCHAR const * basic_group_name = ACE_TEXT ("BasicGroup");
 
     if (false == group_svc.group_exist(basic_group_name))
     {
@@ -1415,7 +1415,7 @@ do_persistence_objectgroup_test (
 
       for (unsigned int i = 0; i < locations->length(); ++i)
       {
-        const PortableGroup::Location & loc = locations[i];
+        PortableGroup::Location const & loc = locations[i];
         if (loc.length() > 0) {
           ACE_DEBUG (( LM_DEBUG,
                        ACE_TEXT ("INFO: validating group member %C\n"),
@@ -1458,13 +1458,13 @@ do_persistence_objectgroup_test (
                                    RC_ERROR);
               }
             }
-            catch (const CORBA::Exception& ex)
+            catch (CORBA::Exception const& ex)
             {
               ex._tao_print_exception ("ERROR: invoking get_string on Basic object.\n");
               return RC_ERROR;
             }
           }
-          catch (const PortableGroup::MemberNotFound&)
+          catch (PortableGroup::MemberNotFound const&)
           {
             ACE_ERROR_RETURN ((LM_ERROR,
                                ACE_TEXT ("ERROR: Unable to find member location %C\n"),
@@ -1490,7 +1490,7 @@ do_persistence_objectgroup_test (
           {
             PortableGroup::Locations_var locations =
               naming_manager_1->locations_of_members (group_var.in());
-            const PortableGroup::Location & loc = locations.inout ()[0];
+            PortableGroup::Location const & loc = locations.inout ()[0];
             unsigned int num_locations = locations->length();
 
             PortableGroup::Location location_name (1);
@@ -1521,14 +1521,14 @@ do_persistence_objectgroup_test (
             out << loc[0].id.in () << std::endl;
             out << member_str.in() << std::endl;
           }
-          catch (const PortableGroup::ObjectGroupNotFound&)
+          catch (PortableGroup::ObjectGroupNotFound const&)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
                                  ACE_TEXT ("ERROR: Unable to find group %C\n"),
                                  basic_group_name),
                                 RC_ERROR);
             }
-          catch (const CORBA::Exception&)
+          catch (CORBA::Exception const&)
             {
               ACE_ERROR_RETURN ((LM_ERROR,
                                  ACE_TEXT ("ERROR: Unable to remove members ")
@@ -1593,7 +1593,7 @@ do_persistence_objectgroup_test (
                             ACE_TEXT ("ERROR: No group names found")));
               }
           }
-        catch (const CORBA::Exception& ex)
+        catch (CORBA::Exception const& ex)
           {
             ex._tao_print_exception ("CORBA::Exception caught:");
             ACE_ERROR_RETURN ((LM_ERROR,
@@ -1604,14 +1604,14 @@ do_persistence_objectgroup_test (
       }
 
     }
-    catch (const PortableGroup::ObjectGroupNotFound&)
+    catch (PortableGroup::ObjectGroupNotFound const&)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("ERROR: Unable to find group %C\n"),
                          basic_group_name),
                          RC_ERROR);
     }
-    catch (const CORBA::Exception&)
+    catch (CORBA::Exception const&)
     {
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("ERROR: Unable to list members for group %C\n"),
@@ -1620,7 +1620,7 @@ do_persistence_objectgroup_test (
     }
 
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (
        ACE_TEXT ("ERROR: Unable To Resolve Name Manager Servers"));
@@ -1738,7 +1738,7 @@ do_equivalence_name_test (
                 ACE_TEXT ("INFO: ns2ref profile count: %d\n"),
                 ns2_count));
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (ACE_TEXT ("ERROR: Unable to resolve name servers"));
     return RC_ERROR;
@@ -1775,7 +1775,7 @@ do_equivalence_name_test (
       try {
         CORBA::Object_var obj1_on_replica = root_context_2->resolve (level1);
       }
-      catch (const CosNaming::NamingContext::NotFound& )
+      catch (CosNaming::NamingContext::NotFound const& )
         {
           ACE_DEBUG ((LM_INFO,
                       "INFO: Unable to resolve object from replica. "
@@ -1792,7 +1792,7 @@ do_equivalence_name_test (
                         ACE_TEXT ("INFO: Object appeared after a short ")
                         ACE_TEXT ("wait.\n")));
           }
-          catch (const CosNaming::NamingContext::NotFound& second_ex)
+          catch (CosNaming::NamingContext::NotFound const& second_ex)
             {
               second_ex._tao_print_exception (
                 ACE_TEXT ("ERROR: It really is not there. Failing...\n"));
@@ -1801,7 +1801,7 @@ do_equivalence_name_test (
         }
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (
       ACE_TEXT ("ERROR: Unable to create a lot of objects"));
@@ -1826,7 +1826,7 @@ do_equivalence_name_test (
       next_context = deep_context;
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (
       ACE_TEXT ("ERROR: Unable to create deep context"));
@@ -1857,7 +1857,7 @@ do_equivalence_name_test (
         CosNaming::NamingContext_var nc =
           CosNaming::NamingContext::_narrow (obj1_on_replica.in ());
       }
-      catch (const CosNaming::NamingContext::NotFound&)
+      catch (CosNaming::NamingContext::NotFound const&)
         {
           ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("INFO: Unable to resolve wide context object from ")
@@ -1876,7 +1876,7 @@ do_equivalence_name_test (
                         ACE_TEXT ("INFO: Object appeared after a ")
                         ACE_TEXT ("short wait.\n")));
           }
-          catch (const CosNaming::NamingContext::NotFound& second_ex)
+          catch (CosNaming::NamingContext::NotFound const& second_ex)
             {
               second_ex._tao_print_exception (
                 ACE_TEXT ("ERROR: It really is not there. Failing...\n"));
@@ -1885,7 +1885,7 @@ do_equivalence_name_test (
         }
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (
       ACE_TEXT ("ERROR: Unable to create wide context"));
@@ -1926,7 +1926,7 @@ do_equivalence_name_test (
                           ACE_TEXT ("on retry\n")),
                           RC_ERROR);
     }
-    catch (const CosNaming::NamingContext::NotFound&)
+    catch (CosNaming::NamingContext::NotFound const&)
       {
         // Not on replica --- as it should be.
         if (retried)  // Was found on the retry
@@ -1999,7 +1999,7 @@ do_equivalence_name_test (
                           ACE_TEXT (" on retry\n")),
                           RC_ERROR);
     }
-    catch (const CosNaming::NamingContext::NotFound&)
+    catch (CosNaming::NamingContext::NotFound const&)
       {
         // Not on replica --- as it should be.
         if (retried)  // Was found on the retry
@@ -2007,7 +2007,7 @@ do_equivalence_name_test (
                        ACE_TEXT ("INFO: Was removed after short wait.\n")));
       }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (
       ACE_TEXT ("ERROR: Unable to delete objects"));
@@ -2037,7 +2037,7 @@ do_equivalence_name_test (
                          RC_ERROR);
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (
         ACE_TEXT ("ERROR: Unable to resolve object from redundant server"));
@@ -2061,7 +2061,7 @@ do_equivalence_name_test (
                     ACE_TEXT ("redundant server - deleted object found.\n")),
                     RC_ERROR);
   }
-  catch (const CosNaming::NamingContext::NotFound& ex)
+  catch (CosNaming::NamingContext::NotFound const& ex)
   {
     // expect exception since the context was deleted.
     // Make sure the right exception reason is provided.
@@ -2071,7 +2071,7 @@ do_equivalence_name_test (
                           ACE_TEXT ("resolve.\n")),
                           RC_ERROR);
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
           ACE_TEXT ("ERROR: Wrong exception type returned from resolve.\n"));
@@ -2100,11 +2100,11 @@ do_equivalence_name_test (
                          RC_ERROR);
     }
   }
-  catch (const CosNaming::NamingContext::NotFound&)
+  catch (CosNaming::NamingContext::NotFound const&)
     {
       // Expected exception
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ( ACE_TEXT ("ERROR: Unexpected Exception ")
                               ACE_TEXT ("received.\n"));
@@ -2127,11 +2127,11 @@ do_equivalence_name_test (
                        ACE_TEXT ("- deleted object found.\n")),
                        RC_ERROR);
   }
-  catch (const CosNaming::NamingContext::NotFound&)
+  catch (CosNaming::NamingContext::NotFound const&)
     {
       // Expected exception
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ( ACE_TEXT ("ERROR: Unexpected Exception ")
                               ACE_TEXT ("received.\n"));
@@ -2157,11 +2157,11 @@ do_equivalence_name_test (
                        ACE_TEXT ("- deleted object found.\n")),
                        RC_ERROR);
   }
-  catch (const CosNaming::NamingContext::NotFound&)
+  catch (CosNaming::NamingContext::NotFound const&)
     {
       // Expected exception
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (
              ACE_TEXT ("ERROR: Unexpected Exception received resolving ")
@@ -2194,7 +2194,7 @@ do_equivalence_name_test (
                       RC_ERROR);
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (
       ACE_TEXT ("ERROR: Unable to resolve deep context from redundant server."));
@@ -2360,9 +2360,9 @@ do_equivalence_objectgroup_test (
     }
 
     /// Now validate seamless operations between the two instances of NS_group
-    const ACE_TCHAR * policy       = ACE_TEXT ("round");
-    const ACE_TCHAR * test_group_1 = ACE_TEXT ("test_group_1");
-    const ACE_TCHAR * test_group_2 = ACE_TEXT ("test_group_2");
+    ACE_TCHAR const * policy       = ACE_TEXT ("round");
+    ACE_TCHAR const * test_group_1 = ACE_TEXT ("test_group_1");
+    ACE_TCHAR const * test_group_2 = ACE_TEXT ("test_group_2");
 
     if (RC_SUCCESS != svc1.group_create (test_group_1, policy))
     {
@@ -2437,7 +2437,7 @@ do_equivalence_objectgroup_test (
     }
 
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ++error_count;
     ex._tao_print_exception (

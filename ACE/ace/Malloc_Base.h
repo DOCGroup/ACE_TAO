@@ -89,7 +89,7 @@ public:
    * bind a previously bound @a name and @a duplicates == 0, else
    * returns -1 if a resource failure occurs.
    */
-  virtual int bind (const char *name, void *pointer, int duplicates = 0) = 0;
+  virtual int bind (char const *name, void *pointer, int duplicates = 0) = 0;
 
   /**
    * Associate @a name with @a pointer.  Does not allow duplicate
@@ -101,22 +101,22 @@ public:
    * to use @a pointer (e.g., to free it) a copy must be maintained by
    * the caller.
    */
-  virtual int trybind (const char *name, void *&pointer) = 0;
+  virtual int trybind (char const *name, void *&pointer) = 0;
 
   /// Locate @a name and pass out parameter via pointer.  If found,
   /// return 0, returns -1 if failure occurs.
-  virtual int find (const char *name, void *&pointer) = 0;
+  virtual int find (char const *name, void *&pointer) = 0;
 
   /// Returns 0 if the name is in the mapping. -1, otherwise.
-  virtual int find (const char *name) = 0;
+  virtual int find (char const *name) = 0;
 
   /// Unbind (remove) the name from the map.  Don't return the pointer
   /// to the caller
-  virtual int unbind (const char *name) = 0;
+  virtual int unbind (char const *name) = 0;
 
   /// Break any association of name.  Returns the value of pointer in
   /// case the caller needs to deallocate memory.
-  virtual int unbind (const char *name, void *&pointer) = 0;
+  virtual int unbind (char const *name, void *&pointer) = 0;
 
   // = Protection and "sync" (i.e., flushing memory to persistent
   // backing store).
@@ -171,9 +171,9 @@ class ACE_Export ACE_Allocator_Std_Adapter
 public:
   using value_type = T;
   using pointer = T *;
-  using const_pointer = const T *;
+  using const_pointer = T const *;
   using reference = T &;
-  using const_reference = const T &;
+  using const_reference = T const &;
   using size_type = std::size_t;
   using difference_type = std::ptrdiff_t;
   template <typename U> struct rebind { using other = ACE_Allocator_Std_Adapter<U>; };
@@ -181,7 +181,7 @@ public:
   ACE_Allocator_Std_Adapter() = default;
 
   template <typename U>
-  ACE_Allocator_Std_Adapter(const ACE_Allocator_Std_Adapter<U>&) {}
+  ACE_Allocator_Std_Adapter(ACE_Allocator_Std_Adapter<U> const&) {}
 
   static T* allocate(std::size_t n)
   {
@@ -197,7 +197,7 @@ public:
     ACE_Allocator::instance()->free(ptr);
   }
 
-  static void construct(T* ptr, const T& value)
+  static void construct(T* ptr, T const& value)
   {
     new (static_cast<void*>(ptr)) T(value);
   }
@@ -214,13 +214,13 @@ public:
 };
 
 template <typename T, typename U>
-bool operator==(const ACE_Allocator_Std_Adapter<T>&, const ACE_Allocator_Std_Adapter<U>&)
+bool operator==(ACE_Allocator_Std_Adapter<T> const&, ACE_Allocator_Std_Adapter<U> const&)
 {
   return true;
 }
 
 template <typename T, typename U>
-bool operator!=(const ACE_Allocator_Std_Adapter<T>&, const ACE_Allocator_Std_Adapter<U>&)
+bool operator!=(ACE_Allocator_Std_Adapter<T> const&, ACE_Allocator_Std_Adapter<U> const&)
 {
   return false;
 }

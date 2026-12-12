@@ -63,10 +63,10 @@ public:
   void object_key (TAO::ObjectKey &object_key);
 
   /// Return a const object key
-  const TAO::ObjectKey &object_key () const;
+  TAO::ObjectKey const &object_key () const;
 
   /// Get the tagged_profile
-  const IOP::TaggedProfile &tagged_profile () const;
+  IOP::TaggedProfile const &tagged_profile () const;
 
   /// Get the profile index, that needs to be used in the
   /// sequnce of TaggedProfiles contained  IOP::IOR that is
@@ -75,7 +75,7 @@ public:
 
   /// Accessor to the type_id contained in the IOP::IOR received from
   /// the client.
-  const char* type_id () const;
+  char const* type_id () const;
 
   CORBA::Short discriminator () const;
 
@@ -137,7 +137,7 @@ private:
 
   /// The type_id in the IOP::IOR in case we receive the
   /// GIOP::IORAddressingInfo information.
-  const char* type_id_;
+  char const* type_id_;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

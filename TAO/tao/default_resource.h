@@ -59,13 +59,13 @@ public:
   ~TAO_Codeset_Parameters ();
 
   /// The native codeset (getter)
-  const ACE_TCHAR* native ();
+  ACE_TCHAR const* native ();
 
   /// The native codeset (setter)
-  void native (const ACE_TCHAR* n);
+  void native (ACE_TCHAR const* n);
 
   /// Add a new codeset
-  void add_translator (const ACE_TCHAR* name);
+  void add_translator (ACE_TCHAR const* name);
 
   using iterator = ACE_Unbounded_Queue_Iterator<ACE_TCHAR*>;
 
@@ -76,8 +76,8 @@ public:
   void apply_to (TAO_Codeset_Descriptor_Base *csd);
 
 private:
-  TAO_Codeset_Parameters (const TAO_Codeset_Parameters &) = delete;
-  TAO_Codeset_Parameters &operator= (const TAO_Codeset_Parameters &) = delete;
+  TAO_Codeset_Parameters (TAO_Codeset_Parameters const &) = delete;
+  TAO_Codeset_Parameters &operator= (TAO_Codeset_Parameters const &) = delete;
 
   ACE_Unbounded_Queue<ACE_TCHAR*> translators_;
   ACE_TCHAR* native_;
@@ -203,10 +203,10 @@ protected:
   virtual ACE_Reactor_Impl *allocate_reactor_impl () const;
 
   /// Add a Parser name to the list of Parser names.
-  int add_to_ior_parser_names (const char *);
+  int add_to_ior_parser_names (char const *);
 
-  void report_option_value_error (const ACE_TCHAR* option_name,
-                                  const ACE_TCHAR* option_value);
+  void report_option_value_error (ACE_TCHAR const* option_name,
+                                  ACE_TCHAR const* option_value);
 
 protected:
   /// The type of data blocks that the ORB should use

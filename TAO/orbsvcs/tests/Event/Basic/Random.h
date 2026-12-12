@@ -31,11 +31,11 @@ public:
   /// Constructor
   RND_Consumer (RND_Driver *driver);
 
-  void push (const RtecEventComm::EventSet &event);
+  void push (RtecEventComm::EventSet const &event);
   void disconnect_push_consumer ();
 
   void connect (RtecEventChannelAdmin::ConsumerAdmin_ptr admin,
-                const RtecEventChannelAdmin::ConsumerQOS &qos);
+                RtecEventChannelAdmin::ConsumerQOS const &qos);
   void disconnect ();
 
 protected:
@@ -62,7 +62,7 @@ class RND_Timer : public RND_Consumer
 public:
   RND_Timer (RND_Driver *driver);
 
-  void push (const RtecEventComm::EventSet &event);
+  void push (RtecEventComm::EventSet const &event);
 };
 
 inline
@@ -85,7 +85,7 @@ public:
   RND_Supplier (int verbose);
 
   void connect (RtecEventChannelAdmin::SupplierAdmin_ptr admin,
-                const RtecEventChannelAdmin::SupplierQOS &qos);
+                RtecEventChannelAdmin::SupplierQOS const &qos);
   void disconnect ();
 
   /// Push a single event...
@@ -125,10 +125,10 @@ public:
   int run (int argc, ACE_TCHAR *argv[]);
 
   /// The main timer has expired
-  void timer (const RtecEventComm::Event &e);
+  void timer (RtecEventComm::Event const &e);
 
   /// One of the consumers has received an event
-  void event (const RtecEventComm::Event &e);
+  void event (RtecEventComm::Event const &e);
 
 private:
   RND_Driver (const RND_Driver &);

@@ -20,7 +20,7 @@ public:
   Test_DynEnum (CORBA::ORB_var orb, int debug);
   ~Test_DynEnum ();
 
-  const char* test_name () const;
+  char const* test_name () const;
 
   int run_test ();
 

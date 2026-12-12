@@ -69,7 +69,7 @@ public:
   /// Construct a policy of the given type with the information
   /// contained in the CORBA::Any @a value.
   CORBA::Policy_ptr create_policy (CORBA::PolicyType type,
-                                   const CORBA::Any &value);
+                                   CORBA::Any const &value);
 
   /// Create an empty policy, usually to be filled in later by
   /// demarshaling.

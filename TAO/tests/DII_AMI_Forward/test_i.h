@@ -18,7 +18,7 @@ class Forward_Test_i : public POA_Forward::Test
 public:
   Forward_Test_i (CORBA::ORB_ptr orb);
 
-  char * do_forward (const char *text);
+  char * do_forward (char const *text);
   void shutdown ();
 
 private:

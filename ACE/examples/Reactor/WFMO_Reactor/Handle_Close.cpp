@@ -37,7 +37,7 @@ static int cancel_reads = 0;
 void
 write_to_pipe (ACE_Pipe &pipe)
 {
-  const char *data = "hello";
+  char const *data = "hello";
   size_t len = ACE_OS::strlen (data);
 
   ssize_t result = ACE::send (pipe.write_handle (),

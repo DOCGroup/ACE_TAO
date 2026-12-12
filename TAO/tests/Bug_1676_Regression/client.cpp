@@ -99,7 +99,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
@@ -124,11 +124,11 @@ void get_stringList2(Test::Hello_var hello)
                       the_string.in ()));
         }
     }
-  catch (const CORBA::BAD_PARAM& )
+  catch (CORBA::BAD_PARAM const& )
     {
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - caught expected exception BAD_PARAM\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("get_stringList2");
     }

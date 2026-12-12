@@ -17,7 +17,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 bool
 TAO_GIOP_Message_Generator_Parser_10::write_request_header (
-    const TAO_Operation_Details &opdetails,
+    TAO_Operation_Details const &opdetails,
     TAO_Target_Specification &spec,
     TAO_OutputCDR &msg)
 {
@@ -44,7 +44,7 @@ TAO_GIOP_Message_Generator_Parser_10::write_request_header (
   // In this case we cannot recognise anything other than the Object
   // key as the address disposition variable. But we do a sanity check
   // anyway.
-  const TAO::ObjectKey *key = spec.object_key ();
+  TAO::ObjectKey const *key = spec.object_key ();
 
   if (key)
     {
@@ -81,7 +81,7 @@ TAO_GIOP_Message_Generator_Parser_10::write_request_header (
 
   if (result != 0)
     {
-      const CORBA::ULong username_size =
+      CORBA::ULong const username_size =
         static_cast<CORBA::ULong> (std::strlen (username));
 
       CORBA::Octet *buffer =
@@ -120,7 +120,7 @@ TAO_GIOP_Message_Generator_Parser_10::write_locate_request_header (
   // In this case we cannot recognise anything other than the Object
   // key as the address disposition variable. But we do a sanity check
   // anyway.
-  const TAO::ObjectKey *key = spec.object_key ();
+  TAO::ObjectKey const *key = spec.object_key ();
 
   if (key)
     {

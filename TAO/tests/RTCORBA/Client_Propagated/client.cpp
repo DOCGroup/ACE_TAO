@@ -8,7 +8,7 @@
 #include "ace/Get_Opt.h"
 #include "../check_supported_priorities.cpp"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -149,13 +149,13 @@ Task::svc ()
       // Shut down Server ORB.
       server->shutdown ();
     }
-  catch (const CORBA::DATA_CONVERSION& ex)
+  catch (CORBA::DATA_CONVERSION const& ex)
     {
       ex._tao_print_exception (
         "Most likely, this is due to the in-ability ""to set the thread priority.");
       return -1;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return -1;
@@ -230,7 +230,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return -1;

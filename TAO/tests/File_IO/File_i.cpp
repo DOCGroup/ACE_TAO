@@ -38,7 +38,7 @@ FileImpl::System::_default_POA ()
 }
 
 File::Descriptor_ptr
-FileImpl::System::open (const char *file_name,
+FileImpl::System::open (char const *file_name,
                         CORBA::Long flags)
 {
   // Do an ACE_OS::open
@@ -145,11 +145,11 @@ FileImpl::Descriptor::fd ()
 }
 
 CORBA::Long
-FileImpl::Descriptor::write (const File::Descriptor::DataBuffer &buffer)
+FileImpl::Descriptor::write (File::Descriptor::DataBuffer const &buffer)
 {
   ACE_HANDLE file_descriptor = this->fd ();
 
-  const CORBA::Octet *data = &buffer[0];
+  CORBA::Octet const *data = &buffer[0];
 
   ssize_t len = ACE_OS::write (file_descriptor,
                                data,

@@ -31,7 +31,7 @@ SO_Group::~SO_Group ()
 }
 
 void
-SO_Group::add_executable (const char * path)
+SO_Group::add_executable (char const * path)
 {
   ACE_Process proc;
   ACE_Process_Options opts;

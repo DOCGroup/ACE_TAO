@@ -68,7 +68,7 @@ testBug3049 (int , ACE_TCHAR *[])
     if (error > 0)
       return -1;
   }
-  catch(const CORBA::Exception& ex)
+  catch(CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Unhandled exception caught");
       return -1;

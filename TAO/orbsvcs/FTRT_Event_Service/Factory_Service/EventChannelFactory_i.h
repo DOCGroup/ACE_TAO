@@ -25,13 +25,13 @@ public:
   EventChannelFactory_i (char const *conf_filename, CORBA::ORB_ptr);
 
   CORBA::Object_ptr create_object (
-    const char * type_id,
-    const PortableGroup::Criteria & the_criteria,
+    char const * type_id,
+    PortableGroup::Criteria const & the_criteria,
     PortableGroup::GenericFactory::FactoryCreationId_out factory_creation_id
     ) override;
 
   void delete_object (
-    const PortableGroup::GenericFactory::FactoryCreationId & factory_creation_id
+    PortableGroup::GenericFactory::FactoryCreationId const & factory_creation_id
     ) override;
 
 private:
@@ -42,7 +42,7 @@ private:
 
   CORBA::Object_ptr create_process (
     char * process,
-    const PortableGroup::Criteria & the_criteria,
+    PortableGroup::Criteria const & the_criteria,
     PortableGroup::GenericFactory::FactoryCreationId_out factory_creation_id);
 
   char const *conf_file;

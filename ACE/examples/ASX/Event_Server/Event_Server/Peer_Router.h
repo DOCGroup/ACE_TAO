@@ -145,8 +145,8 @@ private:
   // e.g., in the <Consumer_Router> and <Supplier_Router> Modules.
 
   // = Prevent copies and pass-by-value.
-  Peer_Router (const Peer_Router &);
-  void operator= (const Peer_Router &);
+  Peer_Router (Peer_Router const &);
+  void operator= (Peer_Router const &);
 };
 
 #endif /* _PEER_ROUTER_H */

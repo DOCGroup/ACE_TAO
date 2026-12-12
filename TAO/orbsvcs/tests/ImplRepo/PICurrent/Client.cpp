@@ -9,7 +9,7 @@
 #include "tao/LocalObject.h"
 #include "tao/ORBInitializer_Registry.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 int number_of_tries = 5;
 int ofs = 100;
 TAO_SYNCH_MUTEX ofs_lock;
@@ -57,7 +57,7 @@ public:
                         ACE_TEXT("message <%d> to server\n"),
                         try_count));
           }
-        catch (const CORBA::Exception& ex)
+        catch (CORBA::Exception const& ex)
           {
             ACE_DEBUG ((LM_INFO,
                         ACE_TEXT("(%P|%t) ignoring %C\n"),
@@ -222,7 +222,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const& ex) {
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("Client main() Caught CORBA::Exception: %C\n"),
                 ex._name ()));

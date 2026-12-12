@@ -20,9 +20,9 @@
 #include "tao/corba.h"
 #include "ace/Reactor.h"
 
-const ACE_TCHAR* IMR_LOCATOR_SERVICE_NAME = ACE_TEXT("TAOImR");
-const ACE_TCHAR* IMR_LOCATOR_DISPLAY_NAME = ACE_TEXT("TAO Implementation Repository");
-const ACE_TCHAR* IMR_LOCATOR_DESCRIPTION = ACE_TEXT("Implementation Repository Locator service for TAO");
+ACE_TCHAR const* IMR_LOCATOR_SERVICE_NAME = ACE_TEXT("TAOImR");
+ACE_TCHAR const* IMR_LOCATOR_DISPLAY_NAME = ACE_TEXT("TAO Implementation Repository");
+ACE_TCHAR const* IMR_LOCATOR_DESCRIPTION = ACE_TEXT("Implementation Repository Locator service for TAO");
 
 /**
  * Handles the SERVICE_CONTROL_SHUTDOWN and SERVICE_CONTROL_STOP commands
@@ -89,15 +89,15 @@ Locator_NT_Service::svc ()
         if (status != -1)
             return 0;
     }
-  catch (const CORBA::SystemException& sysex)
+  catch (CORBA::SystemException const& sysex)
     {
       sysex._tao_print_exception (IMR_LOCATOR_DISPLAY_NAME);
     }
-  catch (const CORBA::UserException& userex)
+  catch (CORBA::UserException const& userex)
     {
       userex._tao_print_exception (IMR_LOCATOR_DISPLAY_NAME);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (IMR_LOCATOR_DISPLAY_NAME);
     }

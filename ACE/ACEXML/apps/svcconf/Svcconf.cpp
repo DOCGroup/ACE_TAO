@@ -29,7 +29,7 @@ ACEXML_Svcconf_Parser::ACEXML_Svcconf_Parser ()
       this->parser_.setFeature (ACE_TEXT ("http://xml.org/sax/features/validation"),
                                 0);
     }
-  catch (const ACEXML_SAXException& ex)
+  catch (ACEXML_SAXException const& ex)
     {
       ex.print ();              // Can't do much except printing the error.
     }
@@ -40,7 +40,7 @@ ACEXML_Svcconf_Parser::~ACEXML_Svcconf_Parser ()
 }
 
 int
-ACEXML_Svcconf_Parser::parse_file (const ACE_TCHAR file[])
+ACEXML_Svcconf_Parser::parse_file (ACE_TCHAR const file[])
 {
   if (file == 0)
     ACE_ERROR_RETURN ((LM_ERROR, "ACEXML_Svcconf_Parser: No filename specified\n"), -1);
@@ -62,7 +62,7 @@ ACEXML_Svcconf_Parser::parse_file (const ACE_TCHAR file[])
     {
       this->parser_.parse (&this->input_stream_);
     }
-  catch (const ACEXML_SAXException& ex)
+  catch (ACEXML_SAXException const& ex)
     {
       ex.print ();
       return -1;
@@ -72,7 +72,7 @@ ACEXML_Svcconf_Parser::parse_file (const ACE_TCHAR file[])
 
 
 int
-ACEXML_Svcconf_Parser::parse_string (const ACE_TCHAR str[])
+ACEXML_Svcconf_Parser::parse_string (ACE_TCHAR const str[])
 {
   if (str == 0)
     ACE_ERROR_RETURN ((LM_ERROR, "ACEXML_Svcconf_Parser: Can't parse a null string\n"), -1);
@@ -88,7 +88,7 @@ ACEXML_Svcconf_Parser::parse_string (const ACE_TCHAR str[])
     {
       this->parser_.parse (&this->input_stream_);
     }
-  catch (const ACEXML_SAXException& ex)
+  catch (ACEXML_SAXException const& ex)
     {
       // If there was a problem parsing the stream, set the errno
       // to EINVAL to indicate to upper levels that the stream was

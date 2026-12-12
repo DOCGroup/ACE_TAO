@@ -31,11 +31,11 @@ class EC_Test_Export EC_Counting_Consumer : public POA_RtecEventComm::PushConsum
 {
 public:
   /// Constructor
-  EC_Counting_Consumer (const char* name);
+  EC_Counting_Consumer (char const* name);
 
   /// Simple connect/disconnect methods..
   void connect (RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin,
-                const RtecEventChannelAdmin::ConsumerQOS &qos);
+                RtecEventChannelAdmin::ConsumerQOS const &qos);
   void disconnect ();
   void deactivate ();
 
@@ -46,7 +46,7 @@ public:
   // = The RtecEventComm::PushConsumer methods
 
   /// The skeleton methods.
-  virtual void push (const RtecEventComm::EventSet& events);
+  virtual void push (RtecEventComm::EventSet const& events);
   virtual void disconnect_push_consumer ();
 
   /// Keep track of the number of events received.
@@ -60,7 +60,7 @@ protected:
   RtecEventChannelAdmin::ProxyPushSupplier_var supplier_proxy_;
 
   /// The name
-  const char* name_;
+  char const* name_;
 };
 
 #endif /* ECT_CONSUMER_H */

@@ -51,7 +51,7 @@ public:
 
   /// Breaks up the input string buffer into pieces and executes the
   /// appropriate method to handle that operation.
-  virtual int parse_commands (const char *buf);
+  virtual int parse_commands (char const *buf);
 
   /**
    * This is the main entry point for the driver.  The user of the

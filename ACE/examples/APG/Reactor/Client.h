@@ -37,8 +37,8 @@ public:
   virtual int handle_output (ACE_HANDLE fd = ACE_INVALID_HANDLE);
 
   // Called when a timer expires.
-  virtual int handle_timeout (const ACE_Time_Value &current_time,
-                              const void *act = 0);
+  virtual int handle_timeout (ACE_Time_Value const &current_time,
+                              void const *act = 0);
 
 private:
   enum { ITERATIONS = 5 };

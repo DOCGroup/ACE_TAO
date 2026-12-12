@@ -74,7 +74,7 @@ TAO_IIOP_Acceptor::~TAO_IIOP_Acceptor ()
 // TODO =
 //    2) For V1.[1,2] there are tagged components
 int
-TAO_IIOP_Acceptor::create_profile (const TAO::ObjectKey &object_key,
+TAO_IIOP_Acceptor::create_profile (TAO::ObjectKey const &object_key,
                                    TAO_MProfile &mprofile,
                                    CORBA::Short priority)
 {
@@ -92,7 +92,7 @@ TAO_IIOP_Acceptor::create_profile (const TAO::ObjectKey &object_key,
 }
 
 int
-TAO_IIOP_Acceptor::create_new_profile (const TAO::ObjectKey &object_key,
+TAO_IIOP_Acceptor::create_new_profile (TAO::ObjectKey const &object_key,
                                        TAO_MProfile &mprofile,
                                        CORBA::Short priority)
 {
@@ -147,7 +147,7 @@ TAO_IIOP_Acceptor::create_new_profile (const TAO::ObjectKey &object_key,
 }
 
 int
-TAO_IIOP_Acceptor::create_shared_profile (const TAO::ObjectKey &object_key,
+TAO_IIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
                                           TAO_MProfile &mprofile,
                                           CORBA::Short priority)
 {
@@ -227,10 +227,10 @@ TAO_IIOP_Acceptor::create_shared_profile (const TAO::ObjectKey &object_key,
 }
 
 int
-TAO_IIOP_Acceptor::is_collocated (const TAO_Endpoint *endpoint)
+TAO_IIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
 {
-  const TAO_IIOP_Endpoint *endp =
-    dynamic_cast<const TAO_IIOP_Endpoint *> (endpoint);
+  TAO_IIOP_Endpoint const *endp =
+    dynamic_cast<TAO_IIOP_Endpoint const *> (endpoint);
 
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
@@ -263,8 +263,8 @@ TAO_IIOP_Acceptor::open (TAO_ORB_Core *orb_core,
                          ACE_Reactor *reactor,
                          int major,
                          int minor,
-                         const char *address,
-                         const char *options)
+                         char const *address,
+                         char const *options)
 {
   if (TAO_debug_level > 2)
     {
@@ -393,7 +393,7 @@ TAO_IIOP_Acceptor::open_default (TAO_ORB_Core *orb_core,
                                  ACE_Reactor *reactor,
                                  int major,
                                  int minor,
-                                 const char *options)
+                                 char const *options)
 {
   this->orb_core_ = orb_core;
 
@@ -432,7 +432,7 @@ TAO_IIOP_Acceptor::open_default (TAO_ORB_Core *orb_core,
 }
 
 int
-TAO_IIOP_Acceptor::open_i (const ACE_INET_Addr& addr,
+TAO_IIOP_Acceptor::open_i (ACE_INET_Addr const& addr,
                            ACE_Reactor *reactor)
 {
   ACE_NEW_RETURN (this->creation_strategy_,
@@ -588,9 +588,9 @@ TAO_IIOP_Acceptor::open_i (const ACE_INET_Addr& addr,
 
 int
 TAO_IIOP_Acceptor::hostname (TAO_ORB_Core *orb_core,
-                             const ACE_INET_Addr &addr,
+                             ACE_INET_Addr const &addr,
                              char *&host,
-                             const char *specified_hostname)
+                             char const *specified_hostname)
 {
   if (this->hostname_in_ior_ != nullptr)
     {
@@ -644,7 +644,7 @@ TAO_IIOP_Acceptor::hostname (TAO_ORB_Core *orb_core,
 
 
 int
-TAO_IIOP_Acceptor::parse_address (const char *address,
+TAO_IIOP_Acceptor::parse_address (char const *address,
                                   ACE_INET_Addr &addr,
                                   ACE_CString &specified_hostname,
                                   int *def_type)
@@ -655,7 +655,7 @@ TAO_IIOP_Acceptor::parse_address (const char *address,
     specified_hostname.clear();
   }
 
-  const char *port_separator_loc = std::strchr (address, ':');
+  char const *port_separator_loc = std::strchr (address, ':');
   char tmp_host[MAXHOSTNAMELEN + 1];
   tmp_host[0] = '\0';
   bool host_defaulted = port_separator_loc == address;
@@ -782,11 +782,11 @@ TAO_IIOP_Acceptor::parse_address (const char *address,
 
 
 int
-TAO_IIOP_Acceptor::dotted_decimal_address (const ACE_INET_Addr &addr,
+TAO_IIOP_Acceptor::dotted_decimal_address (ACE_INET_Addr const &addr,
                                            char *&host)
 {
   int result = 0;
-  const char *tmp = nullptr;
+  char const *tmp = nullptr;
 
   // If the IP address in the INET_Addr is the IN(6)ADDR_ANY address,
   // then force the actual IP address to be used by initializing a new
@@ -1108,7 +1108,7 @@ TAO_IIOP_Acceptor::object_key (IOP::TaggedProfile &profile,
 }
 
 int
-TAO_IIOP_Acceptor::parse_options (const char *str)
+TAO_IIOP_Acceptor::parse_options (char const *str)
 {
   if (str == nullptr)
     return 0;  // No options to parse.  Not a problem.
@@ -1117,11 +1117,11 @@ TAO_IIOP_Acceptor::parse_options (const char *str)
   // HTTP URLs.
   // e.g.:  option1=foo&option2=bar
 
-  const ACE_CString options (str);
+  ACE_CString const options (str);
 
-  const size_t len = options.length ();
+  size_t const len = options.length ();
 
-  static const char option_delimiter = '&';
+  static char const option_delimiter = '&';
 
   // Count the number of options.
   int argc = 1;

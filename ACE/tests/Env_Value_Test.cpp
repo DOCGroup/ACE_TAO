@@ -62,7 +62,7 @@ run_main (int, ACE_TCHAR* [])
       TEST_THIS (short, ACE_TEXT ("TEST_VALUE_NEGATIVE"), 0, -10);
       TEST_THIS (unsigned short, ACE_TEXT ("TEST_VALUE_NEGATIVE"), 0, (unsigned short) -10);
 
-      const ACE_TCHAR* const defstr = ACE_TEXT ("Sarah Cleeland is Two!");
+      ACE_TCHAR const* const defstr = ACE_TEXT ("Sarah Cleeland is Two!");
 
       ACE_Env_Value<ACE_TString> sval1 (ACE_TEXT ("This_Shouldnt_Be_Set_Hopefully"),
                                         defstr);

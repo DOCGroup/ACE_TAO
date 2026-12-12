@@ -27,7 +27,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     while (CORBA::is_nil(obj.in())) {
       try {
         obj = root->resolve_str("example/Messenger");
-      } catch (const CosNaming::NamingContext::NotFound&) {
+      } catch (CosNaming::NamingContext::NotFound const&) {
         // Sleep for a second and try again
         ACE_OS::sleep(1);
       }

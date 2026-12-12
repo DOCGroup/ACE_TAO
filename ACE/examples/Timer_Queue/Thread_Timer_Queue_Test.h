@@ -82,7 +82,7 @@ private:
   Thread_Timer_Queue *queue_;
 
   /// How many micro seconds are in a second.
-  const int usecs_;
+  int const usecs_;
 
   /// The thread timer queue test driver.
   Thread_Timer_Queue_Test_Driver &driver_;
@@ -125,7 +125,7 @@ private:
 class Handler : public ACE_Event_Handler
 {
 public:
-  Handler (const ACE_Time_Value &expiration_time);
+  Handler (ACE_Time_Value const &expiration_time);
   ~Handler ();
 
   /// Store an "id" for the Handler, which is only use to print better
@@ -133,8 +133,8 @@ public:
   void set_id (int id);
 
   /// Call back hook.
-  virtual int handle_timeout (const ACE_Time_Value &current_time,
-                              const void *arg);
+  virtual int handle_timeout (ACE_Time_Value const &current_time,
+                              void const *arg);
 
 private:
   /// Store the expected time of expiration, it is used to print a nice

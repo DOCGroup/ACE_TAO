@@ -56,7 +56,7 @@ public:
   /// Copy constructor binds the new ACE_Refcounted_Auto_Ptr to the
   /// representation object referenced by @a r.
   /// An ACE_Refcounted_Auto_Ptr_Rep is created if necessary.
-  ACE_Refcounted_Auto_Ptr (const ACE_Refcounted_Auto_Ptr<X, ACE_LOCK> &r);
+  ACE_Refcounted_Auto_Ptr (ACE_Refcounted_Auto_Ptr<X, ACE_LOCK> const &r);
 
   /// Destructor. Releases the reference to the underlying representation.
   /// If the release of that reference causes its reference count to reach 0,
@@ -66,7 +66,7 @@ public:
   /// Assignment operator that binds the current object and @a r to the same
   /// ACE_Refcounted_Auto_Ptr_Rep. An ACE_Refcounted_Auto_Ptr_Rep
   /// is created if necessary.
-  void operator = (const ACE_Refcounted_Auto_Ptr<X, ACE_LOCK> &r);
+  void operator = (ACE_Refcounted_Auto_Ptr<X, ACE_LOCK> const &r);
 
   /// Equality operator that returns @c true if both
   /// ACE_Refcounted_Auto_Ptr objects point to the same underlying
@@ -75,10 +75,10 @@ public:
    * @note It also returns @c true if both objects have just been
    *       instantiated and not used yet.
    */
-  bool operator == (const ACE_Refcounted_Auto_Ptr<X, ACE_LOCK> &r) const;
+  bool operator == (ACE_Refcounted_Auto_Ptr<X, ACE_LOCK> const &r) const;
 
   /// Inequality operator, which is the opposite of equality.
-  bool operator != (const ACE_Refcounted_Auto_Ptr<X, ACE_LOCK> &r) const;
+  bool operator != (ACE_Refcounted_Auto_Ptr<X, ACE_LOCK> const &r) const;
 
   /// Redirection operator
   X *operator-> () const;

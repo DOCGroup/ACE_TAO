@@ -72,13 +72,13 @@ TAO_Notify_SequencePushConsumer::init (CosNotifyComm::SequencePushConsumer_ptr p
             }
           //--cj end
         }
-      catch (const CORBA::TRANSIENT& ex)
+      catch (CORBA::TRANSIENT const& ex)
         {
           ex._tao_print_exception (
             "Got a TRANSIENT in NS_SequencePushConsumer::init");
           ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t) got it for NS_SequencePushConsumer %@\n", this));
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           // _narrow failed
         }
@@ -134,7 +134,7 @@ TAO_Notify_SequencePushConsumer::dispatch_from_queue (Request_Queue& requests, A
           request));
       }
 
-      const TAO_Notify_Event * ev = request->event ();
+      TAO_Notify_Event const * ev = request->event ();
       ev->convert (batch [pos]);
       ++pos;
 
@@ -215,7 +215,7 @@ TAO_Notify_SequencePushConsumer::dispatch_from_queue (Request_Queue& requests, A
         {
           this->proxy_supplier ()->destroy (from_timeout);
         }
-        catch (const CORBA::Exception&)
+        catch (CORBA::Exception const&)
         {
           // todo is there something meaningful we can do here?
           ;
@@ -283,20 +283,20 @@ TAO_Notify_SequencePushConsumer::enqueue_if_necessary (
 
 
 void
-TAO_Notify_SequencePushConsumer::push (const CORBA::Any& /*event*/)
+TAO_Notify_SequencePushConsumer::push (CORBA::Any const& /*event*/)
 {
   //NOP
 }
 
 void
-TAO_Notify_SequencePushConsumer::push (const CosNotification::StructuredEvent& /*notification*/)
+TAO_Notify_SequencePushConsumer::push (CosNotification::StructuredEvent const& /*notification*/)
 {
   //NOP
 }
 
 
 void
-TAO_Notify_SequencePushConsumer::push (const CosNotification::EventBatch& event_batch)
+TAO_Notify_SequencePushConsumer::push (CosNotification::EventBatch const& event_batch)
 {
   //--cj verify dispatching ORB
   if (TAO_debug_level >= 10) {
@@ -316,9 +316,9 @@ TAO_Notify_SequencePushConsumer::get_ior () const
   try
   {
     CORBA::String_var ior = orb->object_to_string (this->push_consumer_.in ());
-    result = static_cast<const char*> (ior.in ());
+    result = static_cast<char const*> (ior.in ());
   }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
   {
     result.fast_clear();
   }

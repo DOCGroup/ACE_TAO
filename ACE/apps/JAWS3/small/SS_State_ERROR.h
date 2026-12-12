@@ -11,7 +11,7 @@ class TeraSS_State_ERROR : public JAWS_Protocol_State
 public:
   int service (JAWS_Event_Completer *, void *data);
 
-  JAWS_Protocol_State * transition ( const JAWS_Event_Result &result
+  JAWS_Protocol_State * transition ( JAWS_Event_Result const &result
                                    , void *data
                                    , void *act
                                    );

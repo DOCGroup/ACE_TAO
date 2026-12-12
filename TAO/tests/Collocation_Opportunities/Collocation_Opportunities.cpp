@@ -62,7 +62,7 @@ test_i::method ()
       TAO::Portable_Server::POA_Current_Impl &tao_poa_current_implementation =
         *tao_poa_current.implementation ();
 
-      const char *upcall = 0;
+      char const *upcall = 0;
       if (tao_poa_current_implementation.previous ())
         upcall = "collocated";
       else
@@ -109,7 +109,7 @@ Task::svc ()
     {
       this->orb_->run ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
 
@@ -255,7 +255,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_ASSERT (result != -1);
       ACE_UNUSED_ARG (result);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return -1;

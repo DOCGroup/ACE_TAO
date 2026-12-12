@@ -37,7 +37,7 @@
 
 #if defined (ACE_HAS_THREADS) || ! defined (ACE_LACKS_FORK)
 
-static const char usage [] = "[-? |\n"
+static char const usage [] = "[-? |\n"
 #if defined (ACE_HAS_THREADS)
                             "       [-f use fork instead of spawn]\n"
 #endif /* ACE_HAS_THREADS */
@@ -185,7 +185,7 @@ High_Priority_Task::print_times () const
 class Low_Priority_Task : public ACE_Task<ACE_SYNCH>
 {
 public:
-  Low_Priority_Task (const High_Priority_Task &);
+  Low_Priority_Task (High_Priority_Task const &);
 
   //FUZZ: disable check_for_lack_ACE_OS
   int open (void *);
@@ -195,11 +195,11 @@ public:
 
 private:
   int priority_;
-  const High_Priority_Task &high_priority_task_;
+  High_Priority_Task const &high_priority_task_;
 };
 
 Low_Priority_Task::Low_Priority_Task (
-  const High_Priority_Task &high_priority_task)
+  High_Priority_Task const &high_priority_task)
   : ACE_Task<ACE_SYNCH> (ACE_Thread_Manager::instance ()),
     priority_ (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO,
                                                ACE_SCOPE_THREAD)),

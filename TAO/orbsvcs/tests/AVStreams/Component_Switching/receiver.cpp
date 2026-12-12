@@ -33,7 +33,7 @@ Signal_Handler::handle_signal (int signum, siginfo_t *, ucontext_t*)
 Connection_Manager *connection_manager;
 
 int
-Receiver_StreamEndPoint::get_callback (const char *flow_name,
+Receiver_StreamEndPoint::get_callback (char const *flow_name,
                                        TAO_AV_Callback *&callback)
 {
   /// Return the receiver application callback to the AVStreams for
@@ -84,7 +84,7 @@ Receiver_Callback::flowname ()
 }
 
 void
-Receiver_Callback::flowname (const ACE_CString &flowname)
+Receiver_Callback::flowname (ACE_CString const &flowname)
 {
   this->flowname_ = flowname;
 }
@@ -104,7 +104,7 @@ Receiver_Callback::handle_destroy ()
 int
 Receiver_Callback::receive_frame (ACE_Message_Block *frame,
                                   TAO_AV_frame_info *,
-                                  const ACE_Addr &)
+                                  ACE_Addr const &)
 {
   ///
   /// Upcall from the AVStreams when there is data to be received from
@@ -262,7 +262,7 @@ Receiver::shut_down ()
                                                  this->receiver_name_,
                                                  mmdevice_obj.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Receiver::shut_down");
     }
@@ -332,7 +332,7 @@ ACE_TMAIN (int argc,
 
       ACE_OS::fclose (output_file);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("receiver::init");
       return -1;

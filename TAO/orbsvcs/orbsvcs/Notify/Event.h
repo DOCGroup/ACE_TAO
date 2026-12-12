@@ -47,22 +47,22 @@ public:
   /// Constructor
   TAO_Notify_Event ();
 
-  TAO_Notify_Event (const TAO_Notify_Event &) = delete;
+  TAO_Notify_Event (TAO_Notify_Event const &) = delete;
   TAO_Notify_Event (TAO_Notify_Event &&) = delete;
-  TAO_Notify_Event &operator= (const TAO_Notify_Event &) = delete;
+  TAO_Notify_Event &operator= (TAO_Notify_Event const &) = delete;
   TAO_Notify_Event &operator= (TAO_Notify_Event &&) = delete;
 
   /// Destructor
   virtual ~TAO_Notify_Event ();
 
   /// Translate Any to Structured
-  static void translate (const CORBA::Any& any, CosNotification::StructuredEvent& notification);
+  static void translate (CORBA::Any const& any, CosNotification::StructuredEvent& notification);
 
   /// Translate Structured to Any
-  static void translate (const CosNotification::StructuredEvent& notification, CORBA::Any& any);
+  static void translate (CosNotification::StructuredEvent const& notification, CORBA::Any& any);
 
   /// Get the event type.
-  virtual const TAO_Notify_EventType& type () const = 0;
+  virtual TAO_Notify_EventType const& type () const = 0;
 
   /// Returns true if the filter matches.
   virtual CORBA::Boolean do_match (CosNotifyFilter::Filter_ptr filter) const = 0;
@@ -98,16 +98,16 @@ public:
 
   ///= Accessors
   /// Priority
-  const TAO_Notify_Property_Short& priority () const;
+  TAO_Notify_Property_Short const& priority () const;
 
   /// Timeout
-  const TAO_Notify_Property_Time& timeout () const;
+  TAO_Notify_Property_Time const& timeout () const;
 
   /// Reliable
-  const TAO_Notify_Property_Boolean& reliable() const;
+  TAO_Notify_Property_Boolean const& reliable() const;
 
   /// Event creation time
-  const ACE_Time_Value& creation_time () const;
+  ACE_Time_Value const& creation_time () const;
 
 protected:
   /// = QoS properties

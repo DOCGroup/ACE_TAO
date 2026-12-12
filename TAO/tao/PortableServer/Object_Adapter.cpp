@@ -59,7 +59,7 @@ namespace PortableServer
 
 #if defined (ACE_ENABLE_TIMEPROBES)
 
-static const char *TAO_Object_Adapter_Timeprobe_Description[] =
+static char const *TAO_Object_Adapter_Timeprobe_Description[] =
 {
   "Object_Adapter::dispatch_servant - start",
   "Object_Adapter::dispatch_servant - end",
@@ -108,7 +108,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 CORBA::ULong TAO_Object_Adapter::transient_poa_name_size_ = 0;
 
 void
-TAO_Object_Adapter::set_transient_poa_name_size (const TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters &creation_parameters)
+TAO_Object_Adapter::set_transient_poa_name_size (TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters const &creation_parameters)
 {
   if (TAO_Object_Adapter::transient_poa_name_size_ == 0)
     {
@@ -134,7 +134,7 @@ TAO_Object_Adapter::set_transient_poa_name_size (const TAO_Server_Strategy_Facto
     }
 }
 
-TAO_Object_Adapter::TAO_Object_Adapter (const TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters &creation_parameters,
+TAO_Object_Adapter::TAO_Object_Adapter (TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters const &creation_parameters,
                                         TAO_ORB_Core &orb_core)
   : orb_core_ (orb_core),
     thread_lock_ (),
@@ -303,7 +303,7 @@ TAO_Object_Adapter::create_lock (TAO_SYNCH_MUTEX &thread_lock)
 }
 
 int
-TAO_Object_Adapter::dispatch_servant (const TAO::ObjectKey &key,
+TAO_Object_Adapter::dispatch_servant (TAO::ObjectKey const &key,
                                       TAO_ServerRequest &req,
                                       CORBA::Object_out forward_to)
 {
@@ -315,7 +315,7 @@ TAO_Object_Adapter::dispatch_servant (const TAO::ObjectKey &key,
 
   // Set up state in the POA et al (including the POA Current), so
   // that we know that this servant is currently in an upcall.
-  const char *operation = req.operation ();
+  char const *operation = req.operation ();
   int result = servant_upcall.prepare_for_upcall (key, operation, forward_to);
 
   if (result != TAO_Adapter::DS_OK)
@@ -355,7 +355,7 @@ TAO_Object_Adapter::dispatch_servant (const TAO::ObjectKey &key,
 }
 
 void
-TAO_Object_Adapter::locate_poa (const TAO::ObjectKey &key,
+TAO_Object_Adapter::locate_poa (TAO::ObjectKey const &key,
                                 PortableServer::ObjectId &system_id,
                                 TAO_Root_POA *&poa)
 {
@@ -397,7 +397,7 @@ TAO_Object_Adapter::locate_poa (const TAO::ObjectKey &key,
 }
 
 int
-TAO_Object_Adapter::activate_poa (const poa_name &folded_name,
+TAO_Object_Adapter::activate_poa (poa_name const &folded_name,
                                   TAO_Root_POA *&poa)
 {
   int result = -1;
@@ -424,7 +424,7 @@ TAO_Object_Adapter::activate_poa (const poa_name &folded_name,
         {
           current = parent->find_POA_i (*iterator, 1);
         }
-      catch (const PortableServer::POA::AdapterNonExistent&)
+      catch (PortableServer::POA::AdapterNonExistent const&)
         {
           return -1;
         }
@@ -443,9 +443,9 @@ TAO_Object_Adapter::activate_poa (const poa_name &folded_name,
 }
 
 int
-TAO_Object_Adapter::find_transient_poa (const poa_name &system_name,
+TAO_Object_Adapter::find_transient_poa (poa_name const &system_name,
                                         CORBA::Boolean root,
-                                        const TAO::Portable_Server::Temporary_Creation_Time &poa_creation_time,
+                                        TAO::Portable_Server::Temporary_Creation_Time const &poa_creation_time,
                                         TAO_Root_POA *&poa)
 {
   int result = 0;
@@ -467,7 +467,7 @@ TAO_Object_Adapter::find_transient_poa (const poa_name &system_name,
 }
 
 int
-TAO_Object_Adapter::bind_poa (const poa_name &folded_name,
+TAO_Object_Adapter::bind_poa (poa_name const &folded_name,
                               TAO_Root_POA *poa,
                               poa_name_out system_name)
 {
@@ -479,8 +479,8 @@ TAO_Object_Adapter::bind_poa (const poa_name &folded_name,
 
 int
 TAO_Object_Adapter::unbind_poa (TAO_Root_POA *poa,
-                                const poa_name &folded_name,
-                                const poa_name &system_name)
+                                poa_name const &folded_name,
+                                poa_name const &system_name)
 {
   if (poa->persistent ())
     return this->unbind_persistent_poa (folded_name, system_name);
@@ -489,7 +489,7 @@ TAO_Object_Adapter::unbind_poa (TAO_Root_POA *poa,
 }
 
 int
-TAO_Object_Adapter::locate_servant_i (const TAO::ObjectKey &key)
+TAO_Object_Adapter::locate_servant_i (TAO::ObjectKey const &key)
 {
   ACE_FUNCTION_TIMEPROBE (TAO_POA_LOCATE_SERVANT_START);
 
@@ -518,7 +518,7 @@ TAO_Object_Adapter::locate_servant_i (const TAO::ObjectKey &key)
 }
 
 TAO_Servant_Location
-TAO_Object_Adapter::find_servant_i (const TAO::ObjectKey &key,
+TAO_Object_Adapter::find_servant_i (TAO::ObjectKey const &key,
                                     PortableServer::Servant &servant)
 {
   PortableServer::ObjectId id;
@@ -804,7 +804,7 @@ TAO_Object_Adapter::dispatch (TAO::ObjectKey &key,
   return result;
 }
 
-const char *
+char const *
 TAO_Object_Adapter::name () const
 {
   return TAO_OBJID_ROOTPOA;
@@ -818,7 +818,7 @@ TAO_Object_Adapter::root ()
 
 CORBA::Object_ptr
 TAO_Object_Adapter::create_collocated_object (TAO_Stub *stub,
-                                              const TAO_MProfile &mp)
+                                              TAO_MProfile const &mp)
 {
   TAO_ServantBase *sb = this->get_collocated_servant (mp);
 
@@ -844,7 +844,7 @@ CORBA::Long
 TAO_Object_Adapter::initialize_collocated_object (TAO_Stub *stub)
 {
   // If we have been forwarded: use the forwarded profiles
-  const TAO_MProfile &mp = stub->forward_profiles () ? *(stub->forward_profiles ())
+  TAO_MProfile const &mp = stub->forward_profiles () ? *(stub->forward_profiles ())
                                                      : stub->base_profiles ();
 
   TAO_ServantBase *sb = this->get_collocated_servant (mp);
@@ -879,13 +879,13 @@ TAO_Object_Adapter::release_poa_manager_factory (
 #endif
 
 TAO_ServantBase *
-TAO_Object_Adapter::get_collocated_servant (const TAO_MProfile &mp)
+TAO_Object_Adapter::get_collocated_servant (TAO_MProfile const &mp)
 {
   for (TAO_PHandle j = 0;
        j != mp.profile_count ();
        ++j)
     {
-      const TAO_Profile *profile = mp.get_profile (j);
+      TAO_Profile const *profile = mp.get_profile (j);
       TAO::ObjectKey_var objkey = profile->_key ();
 
       if (objkey->length() < TAO_Root_POA::TAO_OBJECTKEY_PREFIX_SIZE
@@ -925,7 +925,7 @@ TAO_Object_Adapter::Active_Hint_Strategy::Active_Hint_Strategy (CORBA::ULong map
 
 int
 TAO_Object_Adapter::Active_Hint_Strategy::find_persistent_poa (
-  const poa_name &system_name,
+  poa_name const &system_name,
   TAO_Root_POA *&poa)
 {
   poa_name folded_name;
@@ -953,7 +953,7 @@ TAO_Object_Adapter::Active_Hint_Strategy::find_persistent_poa (
 
 int
 TAO_Object_Adapter::Active_Hint_Strategy::bind_persistent_poa (
-  const poa_name &folded_name,
+  poa_name const &folded_name,
   TAO_Root_POA *poa,
   poa_name_out system_name)
 {
@@ -978,8 +978,8 @@ TAO_Object_Adapter::Active_Hint_Strategy::bind_persistent_poa (
 
 int
 TAO_Object_Adapter::Active_Hint_Strategy::unbind_persistent_poa (
-  const poa_name &folded_name,
-  const poa_name &system_name)
+  poa_name const &folded_name,
+  poa_name const &system_name)
 {
   int result = this->persistent_poa_system_map_.unbind (system_name);
 
@@ -992,7 +992,7 @@ TAO_Object_Adapter::Active_Hint_Strategy::unbind_persistent_poa (
 
 int
 TAO_Object_Adapter::No_Hint_Strategy::find_persistent_poa (
-  const poa_name &system_name,
+  poa_name const &system_name,
   TAO_Root_POA *&poa)
 {
   int result =
@@ -1009,7 +1009,7 @@ TAO_Object_Adapter::No_Hint_Strategy::find_persistent_poa (
 
 int
 TAO_Object_Adapter::No_Hint_Strategy::bind_persistent_poa (
-  const poa_name &folded_name,
+  poa_name const &folded_name,
   TAO_Root_POA *poa,
   poa_name_out system_name)
 {
@@ -1024,8 +1024,8 @@ TAO_Object_Adapter::No_Hint_Strategy::bind_persistent_poa (
 
 int
 TAO_Object_Adapter::No_Hint_Strategy::unbind_persistent_poa (
-  const poa_name & folded_name,
-  const poa_name & /* system_name */)
+  poa_name const & folded_name,
+  poa_name const & /* system_name */)
 {
   return this->object_adapter_->persistent_poa_name_map_->unbind (folded_name);
 }
@@ -1033,7 +1033,7 @@ TAO_Object_Adapter::No_Hint_Strategy::unbind_persistent_poa (
 TAO_Object_Adapter::poa_name_iterator::poa_name_iterator (
   int begin,
   CORBA::ULong size,
-  const CORBA::Octet *folded_buffer)
+  CORBA::Octet const *folded_buffer)
   : size_ (size),
     folded_buffer_ (folded_buffer),
     last_separator_ ((CORBA::ULong) ~0)
@@ -1048,13 +1048,13 @@ TAO_Object_Adapter::poa_name_iterator::poa_name_iterator (
 }
 
 bool
-TAO_Object_Adapter::poa_name_iterator::operator== (const poa_name_iterator &rhs) const
+TAO_Object_Adapter::poa_name_iterator::operator== (poa_name_iterator const &rhs) const
 {
   return this->position_ == rhs.position_;
 }
 
 bool
-TAO_Object_Adapter::poa_name_iterator::operator!= (const poa_name_iterator &rhs) const
+TAO_Object_Adapter::poa_name_iterator::operator!= (poa_name_iterator const &rhs) const
 {
   return !this->operator== (rhs);
 }
@@ -1071,7 +1071,7 @@ TAO_Object_Adapter::poa_name_iterator::operator* () const
     - this->last_separator_
     - TAO_Root_POA::name_separator_length ();
 
-  return ACE_CString (reinterpret_cast <const char *>
+  return ACE_CString (reinterpret_cast <char const *>
                                        (&this->folded_buffer_[start_at]),
                       how_many);
 }
@@ -1097,7 +1097,7 @@ TAO_Object_Adapter::poa_name_iterator::operator++ ()
 }
 
 TAO_Object_Adapter::iteratable_poa_name::iteratable_poa_name (
-  const poa_name &folded_name)
+  poa_name const &folded_name)
   : folded_name_ (folded_name)
 {
 }

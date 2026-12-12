@@ -40,7 +40,7 @@ public:
     // object incarnated by the DSI servant and performs the
     // processing necessary to execute the request.
 
-    virtual CORBA::RepositoryId _primary_interface (const PortableServer::ObjectId &oid,
+    virtual CORBA::RepositoryId _primary_interface (PortableServer::ObjectId const &oid,
                                                     PortableServer::POA_ptr poa);
     // The _primary_interface() method receives an ObjectId value and
     // a POA_ptr as input parameters and returns a valid RepositoryId
@@ -70,12 +70,12 @@ public:
            PortableServer::POA_ptr poa);
     ~Agent ();
 
-    virtual Database::Entry_ptr create_entry (const char *key,
-                                              const char *entry_type,
+    virtual Database::Entry_ptr create_entry (char const *key,
+                                              char const *entry_type,
                                               const Database::NVPairSequence &initial_attributes);
 
-    virtual Database::Entry_ptr find_entry (const char *key,
-                                            const char *entry_type);
+    virtual Database::Entry_ptr find_entry (char const *key,
+                                            char const *entry_type);
 
     virtual void destroy_entry (const char *key,
                                 const char *entry_type);
@@ -95,12 +95,12 @@ public:
     Entry common_servant_;
   };
 
-  static char *entry_type_to_repository_id (const char *entry_type);
+  static char *entry_type_to_repository_id (char const *entry_type);
 
   class Employee
   {
   public:
-    Employee (const char* name, CORBA::Long id);
+    Employee (char const* name, CORBA::Long id);
 
     ~Employee ();
 
@@ -111,8 +111,8 @@ public:
     void id (CORBA::Long id);
 
     /// Overloaded new operator, nothrow_t variant.
-    void *operator new (size_t bytes, const std::nothrow_t &nt);
-    void operator delete (void *p, const std::nothrow_t&) noexcept;
+    void *operator new (size_t bytes, std::nothrow_t const &nt);
+    void operator delete (void *p, std::nothrow_t const&) noexcept;
     void *operator new (size_t);
     void operator delete (void *pointer);
 

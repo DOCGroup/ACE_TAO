@@ -44,7 +44,7 @@ public:
   virtual ~ACEXML_ZipCharStream ();
 
   /// Open a file.
-  int open (const ACEXML_Char *name);
+  int open (ACEXML_Char const *name);
 
   /**
    * Returns the available ACEXML_Char in the buffer.  -1
@@ -88,12 +88,12 @@ public:
   /*
    * Get the character encoding for a byte stream or URI.
    */
-  virtual const ACEXML_Char *getEncoding ();
+  virtual ACEXML_Char const *getEncoding ();
 
   /*
    * Get the systemId for the underlying CharStream
    */
-  virtual const ACEXML_Char* getSystemId ();
+  virtual ACEXML_Char const* getSystemId ();
 
 protected:
   /** Read the next character as a normal character. Return -1 if EOF is

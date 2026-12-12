@@ -7,7 +7,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("client.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT ("client.ior");
 int nr_threads = 1;
 
 int
@@ -109,7 +109,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     {
       ACE_GUARD_RETURN (ACE_Mutex, guard, mutex, -1);
 
-      const ACE_TCHAR* serverior = ACE_TEXT("file://server.ior");
+      ACE_TCHAR const* serverior = ACE_TEXT("file://server.ior");
       Chatter worker2 (orb_.in (), serverior, stop_condition);
 
       if (worker2.activate (THR_NEW_LWP | THR_JOINABLE, 2) != 0)
@@ -158,7 +158,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       result = (worker2.nrequests_ == worker2.nreplies_)? 0 : -1;
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("Error: Exception caught:");
   }

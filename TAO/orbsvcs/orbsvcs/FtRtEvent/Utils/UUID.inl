@@ -16,19 +16,19 @@ UUID::UUID(int)
 
 /// construct an UUID from the binary representation
 ACE_INLINE
-UUID::UUID(const unsigned char* id)
+UUID::UUID(unsigned char const* id)
 {
   ACE_OS::memcpy(rep_.uuid, id, 16);
 }
 
 ACE_INLINE
-bool UUID::operator == (const UUID& other) const
+bool UUID::operator == (UUID const& other) const
 {
   return ACE_OS::memcmp(this->rep_.uuid, other.rep_.uuid, BINARY_LENGTH) == 0;
 }
 
 ACE_INLINE
-bool UUID::operator != (const UUID& other) const
+bool UUID::operator != (UUID const& other) const
 {
   return !(*this == other);
 }

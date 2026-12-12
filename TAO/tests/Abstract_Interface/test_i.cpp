@@ -3,7 +3,7 @@
 #include "ace/OS_NS_string.h"
 
 char *
-foo_i::foo_op (const char * inarg)
+foo_i::foo_op (char const * inarg)
 {
   CORBA::String_var retval = CORBA::string_dup ("bad");
 
@@ -20,7 +20,7 @@ foo_i::foo_op (const char * inarg)
 }
 
 char *
-foo_i::base_op (const char * inarg)
+foo_i::base_op (char const * inarg)
 {
   CORBA::String_var retval = CORBA::string_dup ("bad");
 

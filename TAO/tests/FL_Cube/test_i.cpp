@@ -30,7 +30,7 @@ Simple_Server_i::shutdown ()
 
 Simple_Window::Simple_Window (int x, int y,
                               int w, int h,
-                              const char* l)
+                              char const* l)
   :  Fl_Gl_Window (x, y, w, h, l),
      x_angle_ (0),
      y_angle_ (0)

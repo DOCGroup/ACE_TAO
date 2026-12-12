@@ -27,14 +27,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Create the test policy.
 
-      const CORBA::ULong val = 40442;
+      CORBA::ULong const val = 40442;
       CORBA::Any any;
       any <<= val;
 
       CORBA::Policy_var p (orb->create_policy (Test::POLICY_TYPE,
                                                any));
 
-      const CORBA::PolicyType ptype =
+      CORBA::PolicyType const ptype =
         p->policy_type ();
 
       // Sanity check.
@@ -43,7 +43,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       Test::Policy_var policy (Test::Policy::_narrow (p.in ()));
 
-      const CORBA::ULong pval = policy->value ();
+      CORBA::ULong const pval = policy->value ();
 
       // Sanity check.
       if (val != pval)
@@ -85,7 +85,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   "\n"
                   "PolicyFactory test succeeded.\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("PolicyFactory test:");
 

@@ -89,7 +89,7 @@ public:
    * Initialize the stack to be an exact copy of the Bounded_Stack provided
    * as a parameter.
    */
-  ACE_Bounded_Stack (const ACE_Bounded_Stack<T> &s);
+  ACE_Bounded_Stack (ACE_Bounded_Stack<T> const &s);
 
   /// Assignment operator
   /**
@@ -97,7 +97,7 @@ public:
    * capacity of the lhs isn't sufficient for the rhs, then the underlying data
    * structure will be reallocated to accomadate the larger number of elements.
    */
-  void operator= (const ACE_Bounded_Stack<T> &s);
+  void operator= (ACE_Bounded_Stack<T> const &s);
 
   /// Perform actions needed when stack goes out of scope.
   /**
@@ -113,7 +113,7 @@ public:
    * is already full, 0 if the stack is not already full, and -1 if
    * failure occurs.
    */
-  int push (const T &new_item);
+  int push (T const &new_item);
 
   ///Remove an item from the top of stack.
   /**
@@ -216,13 +216,13 @@ public:
   /**
    * Initialize the stack and copy the provided stack into the current stack.
    */
-  ACE_Fixed_Stack (const ACE_Fixed_Stack<T, ACE_SIZE> &s);
+  ACE_Fixed_Stack (ACE_Fixed_Stack<T, ACE_SIZE> const &s);
 
   /// Assignment operator (performs assignment).
   /**
    * Perform a deep copy of the provided stack.
    */
-  void operator= (const ACE_Fixed_Stack<T, ACE_SIZE> &s);
+  void operator= (ACE_Fixed_Stack<T, ACE_SIZE> const &s);
 
   /// Perform actions needed when stack goes out of scope.
   /**
@@ -238,7 +238,7 @@ public:
    * is already full, 0 if the stack is not already full, and -1 if
    * failure occurs.
    */
-  int push (const T &new_item);
+  int push (T const &new_item);
 
   ///Constant time removal of top of stack.
   /**
@@ -317,7 +317,7 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 private:
-  ACE_DNode (const T &i, ACE_DNode<T> *n = nullptr, ACE_DNode<T> *p = nullptr);
+  ACE_DNode (T const &i, ACE_DNode<T> *n = nullptr, ACE_DNode<T> *p = nullptr);
 
   /// Pointer to next element in the list of {ACE_DNode}s.
   ACE_DNode<T> *next_;
@@ -386,13 +386,13 @@ public:
   /**
    * Initialize this stack to be an exact copy of {s}.
    */
-  ACE_Unbounded_Stack (const ACE_Unbounded_Stack<T> &s);
+  ACE_Unbounded_Stack (ACE_Unbounded_Stack<T> const &s);
 
   /// Assignment operator (performs assignment).
   /**
    * Perform a deep copy of the rhs into the lhs.
    */
-  void operator= (const ACE_Unbounded_Stack<T> &s);
+  void operator= (ACE_Unbounded_Stack<T> const &s);
 
   /// Perform actions needed when stack goes out of scope.
   /**
@@ -409,7 +409,7 @@ public:
    * is already full, 0 if the stack is not already full, and -1 if
    * failure occurs.
    */
-  int push (const T &new_item);
+  int push (T const &new_item);
 
   ///Pop the top element of the stack.
   /**
@@ -449,20 +449,20 @@ public:
    * duplicates).  Returns -1 if failures occur, 1 if item is already
    * present (i.e., no duplicates are allowed), else 0.
    */
-  int insert (const T &new_item);
+  int insert (T const &new_item);
 
   /// Remove @a item from the Stack.  Returns 0 if it removes the item,
   /// -1 if it can't find the item, and -1 if a failure occurs.
   /**
    * Linear remove operation.
    */
-  int remove (const T &item);
+  int remove (T const &item);
 
   /// Finds if @a item occurs the set.  Returns 0 if finds, else -1.
   /**
    * Linear find operation.
    */
-  int find (const T &item) const;
+  int find (T const &item) const;
 
   /// The number of items in the stack.
   /**
@@ -481,7 +481,7 @@ private:
   void delete_all_nodes ();
 
   /// Copy all nodes from {s} to {this}.
-  void copy_all_nodes (const ACE_Unbounded_Stack<T> &s);
+  void copy_all_nodes (ACE_Unbounded_Stack<T> const &s);
 
   /// Head of the linked list of Nodes.
   ACE_Node<T> *head_;
@@ -583,7 +583,7 @@ public:
 
 protected:
   /// Constructor
-  ACE_Double_Linked_List_Iterator_Base (const ACE_Double_Linked_List<T> &);
+  ACE_Double_Linked_List_Iterator_Base (ACE_Double_Linked_List<T> const &);
 
   /// Copy constructor.
   ACE_Double_Linked_List_Iterator_Base (const
@@ -625,7 +625,7 @@ protected:
   /// Remember where we are.
   T *current_;
 
-  const ACE_Double_Linked_List<T> *dllist_;
+  ACE_Double_Linked_List<T> const *dllist_;
 };
 
 /**
@@ -645,7 +645,7 @@ template <class T>
 class ACE_Double_Linked_List_Iterator : public ACE_Double_Linked_List_Iterator_Base <T>
 {
 public:
-  ACE_Double_Linked_List_Iterator (const ACE_Double_Linked_List<T> &);
+  ACE_Double_Linked_List_Iterator (ACE_Double_Linked_List<T> const &);
 
   /**
    * Retasks the iterator to iterate over a new
@@ -832,14 +832,14 @@ public:
    * Create a double linked list that is a copy of the provided
    * parameter.
    */
-  ACE_Double_Linked_List (const ACE_Double_Linked_List<T> &);
+  ACE_Double_Linked_List (ACE_Double_Linked_List<T> const &);
 
   /// Assignment operator.
   /**
    * Perform a deep copy of the provided list by first deleting the nodes of the
    * lhs and then copying the nodes of the rhs.
    */
-  void operator= (const ACE_Double_Linked_List<T> &);
+  void operator= (ACE_Double_Linked_List<T> const &);
 
   /// Destructor.
   /**
@@ -941,7 +941,7 @@ protected:
    * Copy the elements of the provided list by allocated new nodes and assigning
    * them with the proper data.
    */
-  void copy_nodes (const ACE_Double_Linked_List<T> &rhs);
+  void copy_nodes (ACE_Double_Linked_List<T> const &rhs);
 
   /// Setup header pointer.  Called after we create the head node in ctor.
   /**
@@ -1012,7 +1012,7 @@ class ACE_DLList : public ACE_DLList_Base
 
 public:
   /// Delegates to ACE_Double_Linked_List.
-  void operator= (const ACE_DLList<T> &l);
+  void operator= (ACE_DLList<T> const &l);
 
   /**
    * @name Queue-like insert and delete methods
@@ -1077,7 +1077,7 @@ public:
   ACE_DLList (ACE_Allocator *the_allocator = nullptr);
 
   /// Delegates to ACE_Double_Linked_List.
-  ACE_DLList (const ACE_DLList<T> &l);
+  ACE_DLList (ACE_DLList<T> const &l);
 
   /**
    * Deletes all ACE_DLList_Node objects in the list starting from the head.
@@ -1310,20 +1310,20 @@ template <class T, size_t ACE_SIZE>
 class ACE_Fixed_Set_Const_Iterator : public ACE_Fixed_Set_Iterator_Base <T, ACE_SIZE>
 {
 public:
-  ACE_Fixed_Set_Const_Iterator (const ACE_Fixed_Set<T, ACE_SIZE> &s);
+  ACE_Fixed_Set_Const_Iterator (ACE_Fixed_Set<T, ACE_SIZE> const &s);
 
   // = Iteration methods.
 
   /// Pass back the {next_item} that hasn't been seen in the Set.
   /// Returns 0 when all items have been seen, else 1.
-  int next (const T *&next_item);
+  int next (T const *&next_item);
 
   /// Dump the state of an object.
   void dump () const;
 
   /// STL-like iterator dereference operator: returns a reference
   /// to the node underneath the iterator.
-  const T & operator* () const ;
+  T const & operator* () const ;
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
@@ -1383,13 +1383,13 @@ public:
   /**
    * Initializes a set to be a copy of the set parameter.
    */
-  ACE_Fixed_Set (const ACE_Fixed_Set<T, ACE_SIZE> &);
+  ACE_Fixed_Set (ACE_Fixed_Set<T, ACE_SIZE> const &);
 
   /// Assignment operator.
   /**
    * Deep copy of one set to another.
    */
-  void operator= (const ACE_Fixed_Set<T, ACE_SIZE> &);
+  void operator= (ACE_Fixed_Set<T, ACE_SIZE> const &);
 
   /// Destructor.
   /**
@@ -1419,7 +1419,7 @@ public:
    * Returns -1 if failures occur, 1 if item is already present, else
    * 0.
    */
-  int insert (const T &new_item);
+  int insert (T const &new_item);
 
   ///Linear time removal operation of an item.
   /**
@@ -1427,13 +1427,13 @@ public:
    * it removes the item, -1 if it can't find the item, and -1 if a
    * failure occurs.  Removal doesn't reclaim memory for the @a item.
    */
-  int remove (const T &item);
+  int remove (T const &item);
 
   /// Finds if @a item occurs in the set.  Returns 0 if finds, else -1.
   /**
    * Performs a linear find operation for the specified @a item.
    */
-  int find (const T &item) const;
+  int find (T const &item) const;
 
   /// Size of the set.
   /**
@@ -1580,7 +1580,7 @@ public:
   /**
    * Initialize the Bounded_Set to be a copy of the Bounded_Set parameter.
    */
-  ACE_Bounded_Set (const ACE_Bounded_Set<T> &);
+  ACE_Bounded_Set (ACE_Bounded_Set<T> const &);
 
   /// Assignment operator.
   /**
@@ -1588,7 +1588,7 @@ public:
    * rhs has more elements than the capacity of the lhs, then the lhs will be
    * deleted and reallocated to accomadate the larger number of elements.
    */
-  void operator= (const ACE_Bounded_Set<T> &);
+  void operator= (ACE_Bounded_Set<T> const &);
 
   /// Destructor
   /**
@@ -1622,7 +1622,7 @@ public:
    * Returns -1 if failures occur, 1 if item is already present, else
    * 0.
    */
-  int insert (const T &new_item);
+  int insert (T const &new_item);
 
   ///Finds the specified element and removes it from the set.
   /**
@@ -1631,14 +1631,14 @@ public:
    * failure occurs.  The linear remove operation does not reclaim the
    * memory associated with the removed item.
    */
-  int remove (const T &item);
+  int remove (T const &item);
 
   /// Finds if @a item occurs in the set.  Returns 0 if finds, else -1.
   /**
    * find preforms a linear search for {item} and returns 0 on successful
    * find and -1 otherwise.
    */
-  int find (const T &item) const;
+  int find (T const &item) const;
 
   /// Size of the set.
   /**
@@ -1785,7 +1785,7 @@ public:
   /**
    * Initialize the set to be a copy of the provided set.
    */
-  ACE_Ordered_MultiSet (const ACE_Ordered_MultiSet<T> &);
+  ACE_Ordered_MultiSet (ACE_Ordered_MultiSet<T> const &);
 
   /// Destructor.
   /**
@@ -1797,7 +1797,7 @@ public:
   /**
    * Delete the nodes in lhs, and copy the nodes from the rhs.
    */
-  void operator= (const ACE_Ordered_MultiSet<T> &);
+  void operator= (ACE_Ordered_MultiSet<T> const &);
 
   // = Check boundary conditions.
 
@@ -1820,7 +1820,7 @@ public:
   /**
    * Linear time, order preserving insert into the set beginning at the head.
    */
-  int insert (const T &new_item);
+  int insert (T const &new_item);
 
   ///Linear time insert beginning at the point specified by the provided iterator.
   /**
@@ -1829,14 +1829,14 @@ public:
    * updates the iterator to point to the newly inserted node.
    * Returns -1 if failures occur, else 0.
    */
-  int insert (const T &new_item, ITERATOR &iter);
+  int insert (T const &new_item, ITERATOR &iter);
 
   /// Remove first occurrence of @a item from the set.  Returns 0 if
   /// it removes the item, -1 if it can't find the item.
   /**
    * Linear time search operation which removes the item from the set if found .
    */
-  int remove (const T &item);
+  int remove (T const &item);
 
   ///Linear find operation.
   /**
@@ -1845,7 +1845,7 @@ public:
    * it positions the iterator at that node and returns 0, or if it cannot
    * locate the node, it leaves the iterator alone and just returns -1.
    */
-  int find (const T &item, ITERATOR &iter) const;
+  int find (T const &item, ITERATOR &iter) const;
 
   /// Reset the ACE_Ordered_MultiSet to be empty.
   /**
@@ -1865,7 +1865,7 @@ private:
    * and if successful updates the passed pointer to point to
    * the newly inserted item's node.
    */
-  int insert_from (const T &item, ACE_DNode<T> *start_position,
+  int insert_from (T const &item, ACE_DNode<T> *start_position,
                    ACE_DNode<T> **new_position);
 
   /**
@@ -1879,14 +1879,14 @@ private:
    * new_position pointer to point to this node (or 0 if there is no such
    * node) and returns 1;
    */
-  int locate (const T &item, ACE_DNode<T> *start_position,
+  int locate (T const &item, ACE_DNode<T> *start_position,
               ACE_DNode<T> *&new_position) const;
 
   /// Delete all the nodes in the Set.
   void delete_nodes ();
 
   /// Copy nodes into this set.
-  void copy_nodes (const ACE_Ordered_MultiSet<T> &);
+  void copy_nodes (ACE_Ordered_MultiSet<T> const &);
 
   /// Head of the bilinked list of Nodes.
   ACE_DNode<T> *head_;
@@ -1957,7 +1957,7 @@ public:
    * Initialize an array the given size placing the default_value in each index.
    */
   ACE_Array (size_t size,
-             const T &default_value,
+             T const &default_value,
              ACE_Allocator* alloc = nullptr);
 
   ///Copy constructor.
@@ -1966,7 +1966,7 @@ public:
    * copy of the contents of parameter {s}, i.e., *this == s will
    * return true.
    */
-  ACE_Array (const ACE_Array<T> &s);
+  ACE_Array (ACE_Array<T> const &s);
 
   ///Assignment operator
   /**
@@ -1977,7 +1977,7 @@ public:
    * {max_size_} is < {s.max_size_} we must delete the {array_},
    * reallocate a new {array_}, and then copy the contents of {s}.
    */
-  void operator= (const ACE_Array<T> &s);
+  void operator= (ACE_Array<T> const &s);
 
   // = Compare operators
 
@@ -1987,7 +1987,7 @@ public:
    * if their {size}'s are equal and all the elements from 0 .. {size}
    * are equal.
    */
-  bool operator== (const ACE_Array<T> &s) const;
+  bool operator== (ACE_Array<T> const &s) const;
 
   ///Inequality comparison operator.
   /**
@@ -1995,7 +1995,7 @@ public:
    * {s} is always the complement of the boolean return value of
    * {*this} == {s}.
    */
-  bool operator!= (const ACE_Array<T> &s) const;
+  bool operator!= (ACE_Array<T> const &s) const;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

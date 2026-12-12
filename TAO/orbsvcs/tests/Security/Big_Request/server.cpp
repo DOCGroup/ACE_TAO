@@ -5,7 +5,7 @@
 #include "ace/SString.h"
 #include "ace/Task.h"
 
-const ACE_TCHAR *ior_output_file = 0;
+ACE_TCHAR const *ior_output_file = 0;
 const char *cert_file = "cacert.pem";
 
 class OrbTask : public ACE_Task_Base
@@ -22,7 +22,7 @@ public:
         {
           this->orb_->run ();
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
         }
       return 0;
@@ -129,7 +129,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("ERROR");
 

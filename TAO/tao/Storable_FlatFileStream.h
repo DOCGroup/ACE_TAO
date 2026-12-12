@@ -33,7 +33,7 @@ namespace TAO
   class TAO_Export Storable_FlatFileStream : public Storable_Base
   {
   public:
-    Storable_FlatFileStream(const ACE_CString & file, const char * mode,
+    Storable_FlatFileStream(const ACE_CString & file, char const * mode,
                             bool use_backup = Storable_Base::use_backup_default,
                             bool retry_on_ebadf = Storable_Base::retry_on_ebadf_default);
 
@@ -81,9 +81,9 @@ namespace TAO
     virtual Storable_Base& operator << (ACE_INT64 );
     virtual Storable_Base& operator >> (ACE_INT64 &);
 
-    virtual Storable_Base& operator << (const TAO_OutputCDR & cdr);
+    virtual Storable_Base& operator << (TAO_OutputCDR const & cdr);
 
-    virtual size_t write (size_t size, const char * bytes);
+    virtual size_t write (size_t size, char const * bytes);
 
     virtual size_t read (size_t size, char * bytes);
 
@@ -132,7 +132,7 @@ namespace TAO
 
     /// Create the stream that can operate on a disk file
     virtual Storable_Base *create_stream (const ACE_CString & file,
-                                          const char * mode,
+                                          char const * mode,
                                           bool = false);
   private:
     static bool is_nfs (const ACE_CString &dir);

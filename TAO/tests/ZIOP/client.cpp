@@ -6,7 +6,7 @@
 #include "TestCompressor/TestCompressor_Factory.h"
 
 #include "common.h"
-static const ACE_TCHAR *ior = ACE_TEXT("file://") DEFAULT_IOR_FILENAME;
+static ACE_TCHAR const *ior = ACE_TEXT("file://") DEFAULT_IOR_FILENAME;
 static ::Compression::CompressionManager_var compression_manager = 0;
 CORBA::ULong big_msg_size = 40000;
 
@@ -417,7 +417,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         {
           result += start_tests(hello.in (), orb.in ());
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("Exception caught:");
           ++result;
@@ -433,7 +433,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       ++result;

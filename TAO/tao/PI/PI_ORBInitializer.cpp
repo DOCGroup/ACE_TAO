@@ -51,7 +51,7 @@ TAO_PI_ORBInitializer::register_policy_factories (
     PortableInterceptor::PROCESSING_MODE_POLICY_TYPE
   };
 
-  const CORBA::PolicyType *end = type + sizeof (type) / sizeof (type[0]);
+  CORBA::PolicyType const *end = type + sizeof (type) / sizeof (type[0]);
 
   for (CORBA::PolicyType *i = type; i != end; ++i)
     {
@@ -59,7 +59,7 @@ TAO_PI_ORBInitializer::register_policy_factories (
         {
           info->register_policy_factory (*i, this->policy_factory_.in ());
         }
-      catch (const ::CORBA::BAD_INV_ORDER& ex)
+      catch (::CORBA::BAD_INV_ORDER const& ex)
         {
           if (ex.minor () == (CORBA::OMGVMCID | 16))
             {

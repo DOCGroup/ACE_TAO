@@ -37,7 +37,7 @@ public:
 
   /// Initializes the SupplierAdmin.  Returns 0 on success, -1 on
   /// error.
-  int init (const RtecEventChannelAdmin::SupplierQOS &supplierqos,
+  int init (RtecEventChannelAdmin::SupplierQOS const &supplierqos,
             RtecEventChannelAdmin::SupplierAdmin_ptr rtec_supplieradmin);
 
   /// Returns a new ProxyPushConsumer_ptr.

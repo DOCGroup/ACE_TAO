@@ -27,7 +27,7 @@ using namespace TAO_VERSIONED_NAMESPACE_NAME::TAO;
 
 typedef unbounded_object_reference_sequence<mock_reference, mock_reference_var> tested_sequence;
 
-CORBA::Boolean operator<< (TAO_OutputCDR &strm, const tested_sequence &sequence)
+CORBA::Boolean operator<< (TAO_OutputCDR &strm, tested_sequence const &sequence)
 {
   return TAO::marshal_sequence(strm, sequence);
 }

@@ -47,22 +47,22 @@ public:
   Receiver ();
   ~Receiver () override;
 
-  int open_addr (const ACE_INET_Addr &localAddr);
+  int open_addr (ACE_INET_Addr const &localAddr);
 
 protected:
   // These methods are called by the framework
 
   /// This method will be called when an asynchronous read completes on
   /// a UDP socket.
-  void handle_read_dgram (const ACE_Asynch_Read_Dgram::Result &result) override;
+  void handle_read_dgram (ACE_Asynch_Read_Dgram::Result const &result) override;
 
 private:
   ACE_SOCK_Dgram sock_dgram_;
 
   /// rd (read dgram): for reading from a UDP socket.
   ACE_Asynch_Read_Dgram rd_;
-  const char* completion_key_;
-  const char* act_;
+  char const* completion_key_;
+  char const* act_;
 };
 
 Receiver::Receiver ()
@@ -77,7 +77,7 @@ Receiver::~Receiver ()
 }
 
 int
-Receiver::open_addr (const ACE_INET_Addr &localAddr)
+Receiver::open_addr (ACE_INET_Addr const &localAddr)
 {
   ACE_DEBUG ((LM_DEBUG,
               "%N:%l:Receiver::open_addr called\n"));
@@ -167,7 +167,7 @@ Receiver::open_addr (const ACE_INET_Addr &localAddr)
 }
 
 void
-Receiver::handle_read_dgram (const ACE_Asynch_Read_Dgram::Result &result)
+Receiver::handle_read_dgram (ACE_Asynch_Read_Dgram::Result const &result)
 {
   ACE_DEBUG ((LM_DEBUG,
               "handle_read_dgram called\n"));
@@ -189,7 +189,7 @@ Receiver::handle_read_dgram (const ACE_Asynch_Read_Dgram::Result &result)
   if (result.success () && result.bytes_transferred () != 0)
     {
       // loop through our message block and print out the contents
-      for (const ACE_Message_Block* msg = result.message_block (); msg != nullptr; msg = msg->cont ())
+      for (ACE_Message_Block const* msg = result.message_block (); msg != nullptr; msg = msg->cont ())
         { // use msg->length () to get the number of bytes written to the message
           // block.
           ACE_DEBUG ((LM_DEBUG, "Buf=[size=<%d>", msg->length ()));
@@ -223,14 +223,14 @@ public:
 
   //FUZZ: disable check_for_lack_ACE_OS
   ///FUZZ: enable check_for_lack_ACE_OS
-  int open (const ACE_TCHAR *host, u_short port);
+  int open (ACE_TCHAR const *host, u_short port);
 
 protected:
   // These methods are called by the framework
 
   /// This is called when asynchronous writes from the dgram socket
   /// complete
-  void handle_write_dgram (const ACE_Asynch_Write_Dgram::Result &result) override;
+  void handle_write_dgram (ACE_Asynch_Write_Dgram::Result const &result) override;
 
 private:
   /// Network I/O handle
@@ -239,8 +239,8 @@ private:
   /// wd (write dgram): for writing to the socket
   ACE_Asynch_Write_Dgram wd_;
 
-  const char* completion_key_;
-  const char* act_;
+  char const* completion_key_;
+  char const* act_;
 };
 
 Sender::Sender ()
@@ -255,7 +255,7 @@ Sender::~Sender ()
 }
 
 int
-Sender::open (const ACE_TCHAR *host,
+Sender::open (ACE_TCHAR const *host,
               u_short port)
 {
   // Initialize stuff
@@ -280,7 +280,7 @@ Sender::open (const ACE_TCHAR *host,
   // create a message block for the message header
   ACE_Message_Block* msg = nullptr;
   ACE_NEW_RETURN (msg, ACE_Message_Block (100), -1);
-  const char raw_msg [] = "To be or not to be.";
+  char const raw_msg [] = "To be or not to be.";
   // Copy buf into the Message_Block and update the wr_ptr ().
   msg->copy (raw_msg, ACE_OS::strlen (raw_msg) + 1);
 
@@ -337,7 +337,7 @@ Sender::open (const ACE_TCHAR *host,
 }
 
 void
-Sender::handle_write_dgram (const ACE_Asynch_Write_Dgram::Result &result)
+Sender::handle_write_dgram (ACE_Asynch_Write_Dgram::Result const &result)
 {
   ACE_DEBUG ((LM_DEBUG,
               "handle_write_dgram called\n"));

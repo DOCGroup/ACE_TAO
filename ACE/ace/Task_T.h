@@ -120,7 +120,7 @@ public: // Should be protected:
   // = ACE_Task utility routines to identify names et al.
   /// Return the name of the enclosing Module if there's one associated
   /// with the Task, else returns 0.
-  const ACE_TCHAR *name () const;
+  ACE_TCHAR const *name () const;
 
   // = Pointers to next ACE_Task_Base (if ACE is part of an ACE_Stream).
   /// Get next Task pointer.

@@ -39,7 +39,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       XtRealizeWidget (toplevel);
       XtAppMainLoop (app);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;
@@ -60,7 +60,7 @@ void
 Client::parse_args (int argc,
                     ACE_TCHAR *argv[])
 {
-  const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+  ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
   int c;
@@ -136,7 +136,7 @@ Client::start_hook ()
     {
       this->server_->start ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Caught an exception in the start button callback");
@@ -151,7 +151,7 @@ Client::stop_hook ()
     {
       this->server_->stop ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Caught an exception in the stop button callback");

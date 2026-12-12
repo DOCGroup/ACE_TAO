@@ -53,7 +53,7 @@ const int TBD_0  = 0x80000000; // update ALL_TESTS if this is defined
 const int ALL_TESTS = 0x00007FFF;
 
 // The length of this array determines which tests are run for "all tests"
-const char * test_name[] =
+char const * test_name[] =
   {
     "wchar_to_server",
     "wstring_to_server",
@@ -73,7 +73,7 @@ const char * test_name[] =
   };
 
 const int LAST_TEST = sizeof (test_name) / sizeof (test_name[0]);
-const ACE_TCHAR *ior = ACE_TEXT("file://IOR");
+ACE_TCHAR const *ior = ACE_TEXT("file://IOR");
 int tests_to_run = 0;
 int verbose = 0;
 int kill_server = 0;
@@ -117,7 +117,7 @@ run_one_test (interop::WChar_Passer_ptr server,
           {
             server->exception_test(data_set);
           }
-        catch (const interop::WChar_Passer::WStringException& e)
+        catch (interop::WChar_Passer::WStringException const& e)
           {
             return ref.match_except (data_set,e.why.in());
           }
@@ -159,7 +159,7 @@ run_one_test (interop::WChar_Passer_ptr server,
       }
     case ANY_WSTRING_FROM_SERVER:
       {
-        const CORBA::WChar *ws {};
+        CORBA::WChar const *ws {};
         CORBA::Any_var test = server->any_from_server (data_set,
                                                        interop::is_wstring);
         if (test >>= ws)
@@ -172,7 +172,7 @@ run_one_test (interop::WChar_Passer_ptr server,
       {
         CORBA::Any a;
         a <<= ref.get_wstring(data_set);
-        const CORBA::WChar *ws {};
+        CORBA::WChar const *ws {};
         CORBA::Any_var test = server->any_echo (a);
         if (test >>= ws)
           {

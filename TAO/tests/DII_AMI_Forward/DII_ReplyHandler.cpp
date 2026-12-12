@@ -29,7 +29,7 @@ DII_ReplyHandler::handle_response (TAO_InputCDR &incoming)
       else
         ACE_ERROR ((LM_ERROR,"ERROR: Response is not a string!\n"));
     }
-  catch (const CORBA::SystemException &ex)
+  catch (CORBA::SystemException const &ex)
     {
       ACE_ERROR ((LM_ERROR,
                   "ERROR: DII_ReplyHandler::handle_response caught %C\n",

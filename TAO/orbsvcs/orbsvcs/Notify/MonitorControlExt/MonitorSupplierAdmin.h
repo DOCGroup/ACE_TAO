@@ -30,13 +30,13 @@ public:
 
   /// Register our statistic and control objects
   void register_stats_controls (TAO_MonitorEventChannel* mec,
-                                const ACE_CString& name);
+                                ACE_CString const& name);
 
   virtual CosNotifyChannelAdmin::ProxyConsumer_ptr
     obtain_named_notification_push_consumer (
         CosNotifyChannelAdmin::ClientType ctype,
         CosNotifyChannelAdmin::ProxyID_out proxy_id,
-        const char * name);
+        char const * name);
 
   virtual CosNotifyChannelAdmin::ProxyConsumer_ptr
     obtain_notification_push_consumer (

@@ -22,7 +22,7 @@ ACE_OS::WChar
 wchar_reference::ref_wchar[NUM_KEYS] =
   {1234};
 
-const ACE_OS::WChar *
+ACE_OS::WChar const *
 wchar_reference::ref_wstring[NUM_KEYS] =
   {L"have a nice day"};
 
@@ -30,7 +30,7 @@ ACE_OS::WChar
 wchar_reference::ref_warray[NUM_KEYS][10] =
   { {L'a',L'A',L'!',L'1',L'4',L'[',L'?',L'%',L'X',L'E'} };
 
-const ACE_OS::WChar *
+ACE_OS::WChar const *
 wchar_reference::ref_except[NUM_KEYS] =
   {L"TEST EXCEPTION"};
 
@@ -51,7 +51,7 @@ wchar_reference::get_wchar (short key)
   return wchar_reference::ref_wchar[key];
 }
 
-const ACE_OS::WChar *
+ACE_OS::WChar const *
 wchar_reference::get_wstring (short key)
 {
   return wchar_reference::ref_wstring[key];
@@ -73,7 +73,7 @@ wchar_reference::assign_warray (short key,
                  );
 }
 
-const ACE_OS::WChar *
+ACE_OS::WChar const *
 wchar_reference::get_except (short key)
 {
   return wchar_reference::ref_except[key];
@@ -90,7 +90,7 @@ wchar_reference::match_wchar (short key, ACE_OS::WChar test)
 }
 
 int
-wchar_reference::match_wstring (short key, const ACE_OS::WChar *test)
+wchar_reference::match_wstring (short key, ACE_OS::WChar const *test)
 {
   if (key == -1)
     {
@@ -109,7 +109,7 @@ wchar_reference::match_wstring (short key, const ACE_OS::WChar *test)
 }
 
 int
-wchar_reference::match_warray (short key, const ACE_OS::WChar *test)
+wchar_reference::match_warray (short key, ACE_OS::WChar const *test)
 {
   if (verbose_)
     ACE_DEBUG ((LM_DEBUG,
@@ -128,7 +128,7 @@ wchar_reference::match_warray (short key, const ACE_OS::WChar *test)
 }
 
 int
-wchar_reference::match_except(short key, const ACE_OS::WChar *test)
+wchar_reference::match_except(short key, ACE_OS::WChar const *test)
 {
   if (verbose_)
     ACE_DEBUG ((LM_DEBUG,
@@ -154,7 +154,7 @@ wchar_reference::get_wchar (short )
   return 0;
 }
 
-const ACE_OS::WChar *
+ACE_OS::WChar const *
 wchar_reference::get_wstring (short )
 {
   return 0;
@@ -185,13 +185,13 @@ wchar_reference::match_wchar (short , ACE_OS::WChar )
 }
 
 int
-wchar_reference::match_wstring (short , const ACE_OS::WChar *)
+wchar_reference::match_wstring (short , ACE_OS::WChar const *)
 {
   return 0;
 }
 
 int
-wchar_reference::match_warray (short , const ACE_OS::WChar *)
+wchar_reference::match_warray (short , ACE_OS::WChar const *)
 {
   return 0;
 }

@@ -62,7 +62,7 @@ public:
   /// @note Please do not pass in a identifiers that is allocated on
   /// stack. These methods does not make a copy but holds the pointer
   /// passed in.
-  void target_specifier (const TAO::ObjectKey &key);
+  void target_specifier (TAO::ObjectKey const &key);
 
   /// Set the target specification by passing in an IOP::TaggedProfile.
   void target_specifier (IOP::TaggedProfile &profile);
@@ -79,14 +79,14 @@ public:
    * the stored specifier is not of the right type then this would
    * return a NULL
    */
-  const TAO::ObjectKey* object_key ();
+  TAO::ObjectKey const* object_key ();
 
   /**
    * Returns the IOP::TaggedProfile after a check of the stored specifier. If
    * the stored specifier is not of the right type then this would
    * return a NULL
    */
-  const IOP::TaggedProfile *profile ();
+  IOP::TaggedProfile const *profile ();
 
   /**
    * Returns a  pointer to IOP::IOR through the parameters and the

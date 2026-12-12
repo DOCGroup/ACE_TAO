@@ -36,7 +36,7 @@ public:
   virtual ~ACEXML_StrCharStream ();
 
   /// Initializing StrCharStream with @a str and @a name
-  int open (const ACEXML_Char *str, const ACEXML_Char* name);
+  int open (ACEXML_Char const *str, ACEXML_Char const* name);
 
   /**
    * Returns the available ACEXML_Char in the buffer.  -1
@@ -74,12 +74,12 @@ public:
   /*
    * Get the character encoding for a byte stream or URI.
    */
-  virtual const ACEXML_Char *getEncoding ();
+  virtual ACEXML_Char const *getEncoding ();
 
   /*
    * Get the systemId for the underlying CharStream
    */
-  virtual const ACEXML_Char* getSystemId ();
+  virtual ACEXML_Char const* getSystemId ();
 
   /**
    *  Resets the pointer to the beginning of the stream.

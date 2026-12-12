@@ -173,7 +173,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       recv_latency.dump_results (ACE_TEXT("Receive"), gsf);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;
@@ -192,7 +192,7 @@ Ping_Recv::Ping_Recv ()
 }
 
 int
-Ping_Recv::get_callback (const char *,
+Ping_Recv::get_callback (char const *,
                          TAO_AV_Callback *&callback)
 {
   ACE_DEBUG ((LM_DEBUG,"Ping_Recv::get_callback\n"));
@@ -273,7 +273,7 @@ Pong_Send::Pong_Send ()
 }
 
 int
-Pong_Send::get_callback (const char *,
+Pong_Send::get_callback (char const *,
                          TAO_AV_Callback *&callback)
 {
   ACE_DEBUG ((LM_DEBUG,"Pong_Send::get_callback\n"));

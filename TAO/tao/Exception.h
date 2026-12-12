@@ -106,7 +106,7 @@ namespace CORBA
      *       exceptions are typically caught by reference, not by
      *       copy.
      */
-    Exception (const Exception &src);
+    Exception (Exception const &src);
 
     /// Destructor.
     virtual ~Exception () = default;
@@ -119,10 +119,10 @@ namespace CORBA
     static Exception const * _downcast (Exception const * x);
 
     /// Return the repository ID of the Exception.
-    virtual const char * _rep_id () const;
+    virtual char const * _rep_id () const;
 
     /// Return the name of the Exception.
-    virtual const char * _name () const;
+    virtual char const * _name () const;
 
     // = These are TAO-specific extensions.
 
@@ -133,14 +133,14 @@ namespace CORBA
     /**
      * @note This method is TAO-specific.
      */
-    void _tao_print_exception (const char *info, FILE *f = stdout) const;
+    void _tao_print_exception (char const *info, FILE *f = stdout) const;
 
 #if defined (ACE_USES_WCHAR)
     /// ACE_WCHAR_T version of _tao_print_exception.
     /**
      * @note This method is TAO-specific.
      */
-    void _tao_print_exception (const ACE_WCHAR_T *info, FILE *f = stdout) const;
+    void _tao_print_exception (ACE_WCHAR_T const *info, FILE *f = stdout) const;
 #endif  // ACE_USES_WCHAR
 
     /// Returns a string containing information about the exception. This
@@ -183,10 +183,10 @@ namespace CORBA
     Exception () = default;
 
     /// Assignment operator.
-    Exception & operator = (const Exception & src);
+    Exception & operator = (Exception const & src);
 
     /// Construct from a repository id.
-    Exception (const char *repository_id, const char *local_name);
+    Exception (char const *repository_id, char const *local_name);
 
   private:
     /// Repository Id
@@ -200,10 +200,10 @@ namespace CORBA
 
   // Required by C++ mapping.
   TAO_Export ACE_OSTREAM_TYPE& operator<< (ACE_OSTREAM_TYPE &os,
-                                           const CORBA::Exception &e);
+                                           CORBA::Exception const &e);
 
   TAO_Export ACE_OSTREAM_TYPE& operator<< (ACE_OSTREAM_TYPE &os,
-                                           const CORBA::Exception *e);
+                                           CORBA::Exception const *e);
 
 #endif /* (ACE_LACKS_IOSTREAM_TOTALLY) */
 } // End CORBA namespace
@@ -211,7 +211,7 @@ namespace CORBA
 namespace TAO
 {
   /// Create a CORBA::SystemException given the interface repository ID.
-  TAO_Export CORBA::SystemException *create_system_exception (const char *id);
+  TAO_Export CORBA::SystemException *create_system_exception (char const *id);
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

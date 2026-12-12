@@ -71,8 +71,8 @@ protected:
 
   // = NotifySubscribe
   virtual void subscription_change (
-      const CosNotification::EventTypeSeq & added,
-      const CosNotification::EventTypeSeq & removed);
+      CosNotification::EventTypeSeq const & added,
+      CosNotification::EventTypeSeq const & removed);
 };
 
 #include "Supplier_T.cpp"

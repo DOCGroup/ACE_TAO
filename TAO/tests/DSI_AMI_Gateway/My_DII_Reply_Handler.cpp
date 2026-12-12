@@ -44,7 +44,7 @@ My_DII_Reply_Handler::handle_response(TAO_InputCDR &incoming)
       this->response_handler_->invoke_reply (opList.in(),
                                              0); // result
     }
-    catch (const CORBA::SystemException &ex)
+    catch (CORBA::SystemException const &ex)
     {
       // in this case the response originates locally so we
       // need to reset the byte order again

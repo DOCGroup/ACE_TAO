@@ -35,15 +35,15 @@ class ACEXML_DEBUG_DTD_MANAGER_Export ACEXML_Debug_Attribute_Builder
 public:
   ACEXML_Debug_Attribute_Builder ();
 
-  ACEXML_Debug_Attribute_Builder (const ACEXML_Debug_Attribute_Builder &rhs);
+  ACEXML_Debug_Attribute_Builder (ACEXML_Debug_Attribute_Builder const &rhs);
 
   virtual ~ACEXML_Debug_Attribute_Builder ();
 
   /**
    * Specify the name of the attribute.
    */
-  virtual int setName (const ACEXML_Char *n);
-  virtual const ACEXML_Char *getName ();
+  virtual int setName (ACEXML_Char const *n);
+  virtual ACEXML_Char const *getName ();
 
   /**
    * Set the attribute type.
@@ -53,12 +53,12 @@ public:
   /**
    * Insert an element for NOTATION or ENUMERATION type attribute.
    */
-  virtual int insertList (const ACEXML_Char *Name);
+  virtual int insertList (ACEXML_Char const *Name);
 
   /**
    * Set default attribute declaration.
    */
-  virtual int setDefault (const DEFAULT_DECL def, const ACEXML_Char *value);
+  virtual int setDefault (const DEFAULT_DECL def, ACEXML_Char const *value);
 
   /**
    * Check validity of the current attribute definition being built.
@@ -128,9 +128,9 @@ public:
    *
    * @retval 0 if valid, -1 otherwise.
    */
-  virtual int setElement (const ACEXML_Char *namespaceURI,
-                          const ACEXML_Char *localName,
-                          const ACEXML_Char *qName ACEXML_ENV_ARG_DECL)
+  virtual int setElement (ACEXML_Char const *namespaceURI,
+                          ACEXML_Char const *localName,
+                          ACEXML_Char const *qName ACEXML_ENV_ARG_DECL)
     ;
 
   /**

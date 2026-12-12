@@ -28,7 +28,7 @@ class FTP_Server_FlowEndPoint
 {
 public:
   FTP_Server_FlowEndPoint ();
-  int get_callback (const char *flowname,
+  int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 };
 

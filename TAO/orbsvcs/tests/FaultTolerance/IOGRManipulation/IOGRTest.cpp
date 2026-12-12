@@ -114,7 +114,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ft_tag_component.component_version.minor = (CORBA::Octet) 0;
 
       // Domain id
-      const char *id = "iogr_regression";
+      char const *id = "iogr_regression";
       ft_tag_component.group_domain_id = id;
 
       // Object group id
@@ -147,28 +147,28 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb_->destroy ();
     }
-  catch (const TAO_IOP::NotFound& userex)
+  catch (TAO_IOP::NotFound const& userex)
     {
       userex._tao_print_exception (
         ACE_TEXT ("Unexpected NotFound Exception!\n"));
       return -1;
     }
-  catch (const TAO_IOP::Duplicate& userex)
+  catch (TAO_IOP::Duplicate const& userex)
     {
       userex._tao_print_exception ("Unexpected Duplicate Exception!\n");
       return -1;
     }
-  catch (const TAO_IOP::Invalid_IOR& userex)
+  catch (TAO_IOP::Invalid_IOR const& userex)
     {
       userex._tao_print_exception ("Unexpected Invalid_IOR Exception!\n");
       return -1;
     }
-  catch (const CORBA::SystemException& sysex)
+  catch (CORBA::SystemException const& sysex)
     {
       sysex._tao_print_exception ("Unexpected system Exception!!\n");
       return -1;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Unexpected CORBA Exception!\n");
       return -1;

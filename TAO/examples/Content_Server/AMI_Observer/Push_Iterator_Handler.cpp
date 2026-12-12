@@ -21,7 +21,7 @@ Push_Iterator_Handler::~Push_Iterator_Handler ()
 
 void
 Push_Iterator_Handler::register_callback
-  (const Web_Server::Metadata_Type &metadata)
+  (Web_Server::Metadata_Type const &metadata)
 {
   this->callback_servant_->metadata (metadata);
 
@@ -31,7 +31,7 @@ Push_Iterator_Handler::register_callback
 
 void
 Push_Iterator_Handler::run (int *request_count,
-                            const char *pathname,
+                            char const *pathname,
                             Web_Server::Iterator_Factory_ptr factory)
 {
   ACE_NEW_THROW_EX (this->callback_servant_,

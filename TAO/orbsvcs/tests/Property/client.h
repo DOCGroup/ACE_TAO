@@ -76,7 +76,7 @@ protected:
   int test_get_all_properties ();
 
   /// Testing delete_property.
-  int test_delete_property (const char *property_name);
+  int test_delete_property (char const *property_name);
 
   /// Testing delete_properties.
   int test_delete_properties ();

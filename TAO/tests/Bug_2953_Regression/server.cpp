@@ -112,7 +112,7 @@ createThreadpool(CORBA::ORB_ptr orb, RTCORBA::RTORB_ptr rtorb, CORBA::ULong nthr
                                       maxBufRequests,
                                       maxReqBufSize);
   }
-  catch (const CORBA::SystemException &x)
+  catch (CORBA::SystemException const &x)
   {
     x._tao_print_exception ("creating thread pool");
     throw;
@@ -125,7 +125,7 @@ void destroyThreadpool(RTCORBA::RTORB_ptr rtorb, RTCORBA::ThreadpoolId id)
   rtorb->destroy_threadpool(id);
 }
 
-RTCORBA::RTORB_ptr getRTORB(CORBA::ORB_ptr orb, const char *id)
+RTCORBA::RTORB_ptr getRTORB(CORBA::ORB_ptr orb, char const *id)
 {
   CORBA::Object_var obj = orb->resolve_initial_references("RTORB");
   RTCORBA::RTORB_ptr rtorb = RTCORBA::RTORB::_narrow(obj.in());
@@ -138,7 +138,7 @@ RTCORBA::RTORB_ptr getRTORB(CORBA::ORB_ptr orb, const char *id)
   return rtorb;
 }
 
-PortableServer::POA_ptr getRootPoa(CORBA::ORB_ptr orb, const char *id)
+PortableServer::POA_ptr getRootPoa(CORBA::ORB_ptr orb, char const *id)
 {
   CORBA::Object_var obj = orb->resolve_initial_references("RootPOA");
   PortableServer::POA_ptr poa = PortableServer::POA::_narrow(obj.in());

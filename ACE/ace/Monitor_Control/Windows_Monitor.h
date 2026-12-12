@@ -41,7 +41,7 @@ namespace ACE
       friend class Windows_Multi_Instance_Monitor;
 
     protected:
-      Windows_Monitor (const ACE_TCHAR *path);
+      Windows_Monitor (ACE_TCHAR const *path);
 
       /// Platform-specific implementation.
       void update_i ();

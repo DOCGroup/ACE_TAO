@@ -82,7 +82,7 @@ exithook ()
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  const size_t MAX_DEPTH = argc == 1 ? 10 : ACE_OS::atoi (argv[1]);
+  size_t const MAX_DEPTH = argc == 1 ? 10 : ACE_OS::atoi (argv[1]);
 
   ACE_OS::atexit (exithook);
 
@@ -112,7 +112,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Wait for all the threads to exit.
   ACE_Thread_Manager::instance ()->wait ();
 #else
-  const int MAX_ITERATIONS = argc > 3 ? ACE_OS::atoi (argv[3]) : 10;
+  int const MAX_ITERATIONS = argc > 3 ? ACE_OS::atoi (argv[3]) : 10;
 
   for (int i = 0; i < MAX_ITERATIONS; i++)
     task.svc ();

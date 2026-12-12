@@ -34,7 +34,7 @@ public:
   // This method will be called when an asynchronous write
   // completes on a stream.
   virtual void handle_write_stream
-    (const ACE_Asynch_Write_Stream::Result &result);
+    (ACE_Asynch_Write_Stream::Result const &result);
 
 private:
   ACE_Asynch_Read_Stream reader_;
@@ -51,9 +51,9 @@ class HA_Proactive_Acceptor :
 {
 public:
   virtual int validate_connection
-    (const ACE_Asynch_Accept::Result& result,
-     const ACE_INET_Addr &remote,
-     const ACE_INET_Addr &local);
+    (ACE_Asynch_Accept::Result const& result,
+     ACE_INET_Addr const &remote,
+     ACE_INET_Addr const &local);
 };
 // Listing 2
 

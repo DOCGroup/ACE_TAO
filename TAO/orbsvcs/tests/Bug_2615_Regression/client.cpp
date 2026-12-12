@@ -6,8 +6,8 @@
 #include "Hello.h"
 
 
-const ACE_TCHAR *ior = ACE_TEXT("file://ior.ior");
-const ACE_TCHAR *iogr = ACE_TEXT("file://iogr.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://ior.ior");
+ACE_TCHAR const *iogr = ACE_TEXT("file://iogr.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -110,7 +110,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Test failed (Not regression) because unexpected exception caught:");

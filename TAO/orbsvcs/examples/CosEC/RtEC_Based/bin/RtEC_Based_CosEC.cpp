@@ -208,7 +208,7 @@ RtEC_Based_CosEC::run ()
     {
       this->orb_->run ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "run"), 1);
     }
@@ -254,7 +254,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Failed to start CosEventService");
       return 1;

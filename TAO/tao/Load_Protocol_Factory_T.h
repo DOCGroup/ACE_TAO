@@ -30,7 +30,7 @@ namespace TAO
     template<typename T>
     int
     load_protocol_factory (TAO_ProtocolFactorySet &protocol_set,
-                           const char *name)
+                           char const *name)
     {
       TAO_Protocol_Factory *protocol_factory = nullptr;
       std::unique_ptr<TAO_Protocol_Factory> safe_protocol_factory;

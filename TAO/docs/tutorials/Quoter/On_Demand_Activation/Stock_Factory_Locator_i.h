@@ -12,9 +12,9 @@ class Quoter_Stock_Factory_Locator_i : public PortableServer::ServantLocator
   Quoter_Stock_Factory_Locator_i (CORBA::ORB_ptr orb);
 
   // Preinvoke function
-  virtual PortableServer::Servant preinvoke (const PortableServer::ObjectId &oid,
+  virtual PortableServer::Servant preinvoke (PortableServer::ObjectId const &oid,
                                              PortableServer::POA_ptr poa,
-                                             const char * operation,
+                                             char const * operation,
                                              void * & cookie);
 
   // Postinvoke function

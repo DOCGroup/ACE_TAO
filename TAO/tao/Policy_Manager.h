@@ -48,9 +48,9 @@ public:
   // = The CORBA::PolicyManager operations
 
   virtual CORBA::PolicyList * get_policy_overrides (
-        const CORBA::PolicyTypeSeq & ts);
+        CORBA::PolicyTypeSeq const & ts);
 
-  virtual void set_policy_overrides (const CORBA::PolicyList & policies,
+  virtual void set_policy_overrides (CORBA::PolicyList const & policies,
                                      CORBA::SetOverrideType set_add);
 
 private:

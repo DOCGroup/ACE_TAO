@@ -53,10 +53,10 @@ public:
   // = Map_Manager operations.
 
   /// Copy construction.
-  ACE_Mutex_Invariants (const ACE_Mutex_Invariants &rhs) = default;
+  ACE_Mutex_Invariants (ACE_Mutex_Invariants const &rhs) = default;
 
   /// Copy.
-  void operator= (const ACE_Mutex_Invariants &rhs) = default;
+  void operator= (ACE_Mutex_Invariants const &rhs) = default;
 
   /// Dump the state of the class.
   void dump () const;
@@ -95,10 +95,10 @@ public:
   // = Map_Manager operations.
 
   /// Copy construction.
-  ACE_RWLock_Invariants (const ACE_RWLock_Invariants &rhs) = default;
+  ACE_RWLock_Invariants (ACE_RWLock_Invariants const &rhs) = default;
 
   /// Copy.
-  void operator= (const ACE_RWLock_Invariants &rhs) = default;
+  void operator= (ACE_RWLock_Invariants const &rhs) = default;
 
   /// Dump the state of the class.
   void dump () const;
@@ -134,31 +134,31 @@ public:
 
   /// Returns 1 on success, 0 when an invariant has been violated and
   /// -1 on error.
-  int acquired (const ACE_Token_Proxy *proxy);
+  int acquired (ACE_Token_Proxy const *proxy);
 
   /// Updates internal database.
-  void releasing (const ACE_Token_Proxy *proxy);
+  void releasing (ACE_Token_Proxy const *proxy);
 
   // = Explicit methods.  These to not require actual proxies in order
   // to test a scenario.
 
   /// Returns 1 on success, 0 when an invariant has been violated and
   /// -1 on error.
-  int mutex_acquired (const ACE_TCHAR *token_name);
+  int mutex_acquired (ACE_TCHAR const *token_name);
 
   /// Updates internal database.
-  void mutex_releasing (const ACE_TCHAR *token_name);
+  void mutex_releasing (ACE_TCHAR const *token_name);
 
   /// Returns 1 on success, 0 when an invariant has been violated and
   /// -1 on error.
-  int reader_acquired (const ACE_TCHAR *token_name);
+  int reader_acquired (ACE_TCHAR const *token_name);
 
   /// Returns 1 on success, 0 when an invariant has been violated and
   /// -1 on error.
-  int writer_acquired (const ACE_TCHAR *token_name);
+  int writer_acquired (ACE_TCHAR const *token_name);
 
   /// Updates internal database.
-  void rwlock_releasing (const ACE_TCHAR *token_name);
+  void rwlock_releasing (ACE_TCHAR const *token_name);
 
   /// Dump the state of the class.
   void dump () const;
@@ -173,11 +173,11 @@ public:
 
 protected:
   /// Return or create.
-  int get_mutex (const ACE_TCHAR *token_name,
+  int get_mutex (ACE_TCHAR const *token_name,
                  ACE_Mutex_Invariants *&inv);
 
   /// Return or create.
-  int get_rwlock (const ACE_TCHAR *token_name,
+  int get_rwlock (ACE_TCHAR const *token_name,
                   ACE_RWLock_Invariants *&inv);
 
   /// ACE_Mutex_Token used to lock internal data structures.

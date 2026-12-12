@@ -45,7 +45,7 @@ public:
 
   /// Register a distributed callback handler that is invoked when the
   /// given stock reaches the desired threshold value.
-  void register_callback (const char *stock_name,
+  void register_callback (char const *stock_name,
                           CORBA::Long threshold_value,
                           Callback_Quoter::Consumer_ptr consumer_handler) override;
 
@@ -54,7 +54,7 @@ public:
 
 
   /// Get the market status.
-  void market_status (const char *stock_name, CORBA::Long stock_value) override;
+  void market_status (char const *stock_name, CORBA::Long stock_value) override;
 
   /// Get the orb pointer.
   void orb (CORBA::ORB_ptr orb);
@@ -75,7 +75,7 @@ public:
   {
   public:
     /// Comparison operator.
-    bool operator== (const Consumer_Data &rhs) const;
+    bool operator== (Consumer_Data const &rhs) const;
 
     /// Stores the consumer object reference.
     Callback_Quoter::Consumer_var consumer_;

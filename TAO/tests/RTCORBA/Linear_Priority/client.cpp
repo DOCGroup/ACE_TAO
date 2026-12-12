@@ -11,10 +11,10 @@ static int iterations = 5;
 static int shutdown_server = 0;
 static int debug = 1;
 
-static const ACE_TCHAR *ior = ACE_TEXT ("file://ior");
+static ACE_TCHAR const *ior = ACE_TEXT ("file://ior");
 
-static const ACE_TCHAR *invocation_priorities_file = ACE_TEXT ("invocation_priorities");
-static const ACE_TCHAR *bands_file = ACE_TEXT ("empty_file");
+static ACE_TCHAR const *invocation_priorities_file = ACE_TEXT ("invocation_priorities");
+static ACE_TCHAR const *bands_file = ACE_TEXT ("empty_file");
 
 static int
 parse_args (int argc, ACE_TCHAR **argv)
@@ -115,14 +115,14 @@ Worker_Thread::validate_connection ()
           // If successful, we are done.
           return;
         }
-      catch (const CORBA::TRANSIENT& )
+      catch (CORBA::TRANSIENT const& )
         {
           // If we have reach our maximum number of tries, throw exception.
           if (current_attempt == max_attempts)
             throw;
           // Otherwise, ignore...
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           // Rethrow any other exceptions.
           throw;
@@ -144,7 +144,7 @@ Worker_Thread::svc ()
           this->test_->method ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Worker Thread exception:");
     }
@@ -273,7 +273,7 @@ Task::svc ()
           test->shutdown ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Unexpected exception!");
       return -1;
@@ -337,7 +337,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Unexpected exception!");
       return -1;

@@ -56,7 +56,7 @@ class My_Result : public RESULT_CLASS
 {
 public:
   My_Result (ACE_Handler &handler,
-             const void *act,
+             void const *act,
              int signal_number,
              size_t sequence_number)
     : RESULT_CLASS (handler.proxy (),
@@ -81,7 +81,7 @@ public:
      */
   void complete (size_t,
                  int success,
-                 const void *completion_key,
+                 void const *completion_key,
                  u_long error) override
     {
       this->success_ = success;
@@ -225,7 +225,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   My_Handler handler;
 
   // = Create a few MyResult objects and post them to Proactor.
-  const size_t NrCompletions (10);
+  size_t const NrCompletions (10);
   My_Result *result_objects [NrCompletions];
   int signal_number = ACE_SIGRTMAX;
   size_t ri = 0;

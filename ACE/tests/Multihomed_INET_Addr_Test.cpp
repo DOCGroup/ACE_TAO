@@ -32,10 +32,10 @@ int run_main (int, ACE_TCHAR *[])
   u_short port = 80;
 
   // The primary address will always be this
-  const char *primary_dotted_decimal = "138.38.180.251";
+  char const *primary_dotted_decimal = "138.38.180.251";
 
   // The secondary addresses will always be these...
-  const char *secondary_dotted_decimals[] = {
+  char const *secondary_dotted_decimals[] = {
     "64.219.54.121",
     "127.0.0.1",
     "21.242.14.51",
@@ -44,7 +44,7 @@ int run_main (int, ACE_TCHAR *[])
   };
 
   // ... and as you can see, there are 5 of them
-  const size_t num_secondaries = 5;
+  size_t const num_secondaries = 5;
 
   // We also need the primary address and the secondary addresses
   // in ACE_UINT32 format in host byte order
@@ -87,7 +87,7 @@ int run_main (int, ACE_TCHAR *[])
 
   // Array of sockaddrs that will repeatedly be passed into the
   // get_addresses accessor of Multihomed_INET_Addr
-  const size_t num_sockaddrs = 6;
+  size_t const num_sockaddrs = 6;
   sockaddr_in in_out_sockaddr[num_sockaddrs];
 
   // Run the test with a varying number of secondary addresses

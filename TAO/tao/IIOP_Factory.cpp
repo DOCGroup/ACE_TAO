@@ -26,7 +26,7 @@ TAO_IIOP_Protocol_Factory::match_prefix (const ACE_CString &prefix)
   return (ACE_OS::strcasecmp (prefix.c_str (), ::the_prefix) == 0);
 }
 
-const char *
+char const *
 TAO_IIOP_Protocol_Factory::prefix () const
 {
   return ::the_prefix;

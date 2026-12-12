@@ -15,11 +15,11 @@ public:
   ~LogManager ();
 
   void redirectToDaemon
-    (const ACE_TCHAR *prog_name = ACE_TEXT (""));
+    (ACE_TCHAR const *prog_name = ACE_TEXT (""));
   void redirectToSyslog
-    (const ACE_TCHAR *prog_name = ACE_TEXT (""));
+    (ACE_TCHAR const *prog_name = ACE_TEXT (""));
   void redirectToOStream (ACE_OSTREAM_TYPE *output);
-  void redirectToFile (const char *filename);
+  void redirectToFile (char const *filename);
   void redirectToStderr ();
   ACE_Log_Msg_Callback * redirectToCallback
     (ACE_Log_Msg_Callback *callback);
@@ -44,12 +44,12 @@ LogManager::~LogManager ()
   delete log_stream_;
 }
 
-void LogManager::redirectToSyslog (const ACE_TCHAR *prog_name)
+void LogManager::redirectToSyslog (ACE_TCHAR const *prog_name)
 {
   ACE_LOG_MSG->open (prog_name, ACE_Log_Msg::SYSLOG, prog_name);
 }
 
-void LogManager::redirectToDaemon (const ACE_TCHAR *prog_name)
+void LogManager::redirectToDaemon (ACE_TCHAR const *prog_name)
 {
   ACE_LOG_MSG->open (prog_name, ACE_Log_Msg::LOGGER,
                      ACE_DEFAULT_LOGGER_KEY);
@@ -64,7 +64,7 @@ void LogManager::redirectToOStream (ACE_OSTREAM_TYPE *output)
   ACE_LOG_MSG->set_flags (ACE_Log_Msg::OSTREAM);
 }
 
-void LogManager::redirectToFile (const char *filename)
+void LogManager::redirectToFile (char const *filename)
 {
   log_stream_ = new ofstream ();
   log_stream_->open (filename, ios::out | ios::app);

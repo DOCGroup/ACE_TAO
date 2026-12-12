@@ -43,13 +43,13 @@ class JAWS_Export JAWS_Config_File
 public:
   // = Initialization
 
-  JAWS_Config_File (const ACE_TCHAR *config_file,
-                    const ACE_TCHAR *config_dir = "./");
+  JAWS_Config_File (ACE_TCHAR const *config_file,
+                    ACE_TCHAR const *config_dir = "./");
   // Parse the specified <config_file> in the <config_dir>.
 
   // = Searching
 
-  int find (const ACE_TCHAR *key, const ACE_TCHAR *&value);
+  int find (ACE_TCHAR const *key, ACE_TCHAR const *&value);
   // Find the <value> associated with <key>.
 
 public:

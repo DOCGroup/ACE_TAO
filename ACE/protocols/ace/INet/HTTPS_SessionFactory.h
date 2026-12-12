@@ -57,7 +57,7 @@ namespace ACE
 
             public:
               virtual ACE::INet::ConnectionHolder* create_connection (
-                  const ACE::INet::ConnectionKey& key) const;
+                  ACE::INet::ConnectionKey const& key) const;
           };
       }
   }

@@ -426,19 +426,19 @@ public:
 
   TAO_Trading_Components_i &trading_components ();
 
-  const TAO_Trading_Components_i &trading_components () const;
+  TAO_Trading_Components_i const &trading_components () const;
 
   TAO_Import_Attributes_i &import_attributes ();
 
-  const TAO_Import_Attributes_i &import_attributes () const;
+  TAO_Import_Attributes_i const &import_attributes () const;
 
   TAO_Support_Attributes_i &support_attributes ();
 
-  const TAO_Support_Attributes_i &support_attributes () const;
+  TAO_Support_Attributes_i const &support_attributes () const;
 
   TAO_Link_Attributes_i &link_attributes ();
 
-  const TAO_Link_Attributes_i &link_attributes () const;
+  TAO_Link_Attributes_i const &link_attributes () const;
 
   // = Accessor for trader's lock.
 
@@ -449,20 +449,20 @@ public:
    *
    * IDL identifier scoping and escaping rules apply.
    */
-  static CORBA::Boolean is_valid_identifier_name (const char* ident);
+  static CORBA::Boolean is_valid_identifier_name (char const* ident);
 
   /**
    * Determine whether the identifier is a valid one (i.e., if the
    * first character is a letter, and the subsequent ones letter,
    * numbers, or underscores.)
    */
-  static CORBA::Boolean is_valid_property_name (const char* ident);
+  static CORBA::Boolean is_valid_property_name (char const* ident);
 
   /**
    * Determine whether the link name is a valid one
    * currently defined the same as property name.
    */
-  static CORBA::Boolean is_valid_link_name (const char* ident)
+  static CORBA::Boolean is_valid_link_name (char const* ident)
   {
     return is_valid_property_name (ident);
   }
@@ -508,16 +508,16 @@ using TAO_String_Queue = ACE_Unbounded_Queue<char*>;
 // = Helpful operators.
 
 bool
-operator> (const CosTradingRepos::ServiceTypeRepository::IncarnationNumber &l,
-           const CosTradingRepos::ServiceTypeRepository::IncarnationNumber &r);
+operator> (CosTradingRepos::ServiceTypeRepository::IncarnationNumber const &l,
+           CosTradingRepos::ServiceTypeRepository::IncarnationNumber const &r);
 
 bool
-operator< (const CosTradingRepos::ServiceTypeRepository::IncarnationNumber &l,
-           const CosTradingRepos::ServiceTypeRepository::IncarnationNumber &r);
+operator< (CosTradingRepos::ServiceTypeRepository::IncarnationNumber const &l,
+           CosTradingRepos::ServiceTypeRepository::IncarnationNumber const &r);
 
 bool
-operator== (const CosTrading::Admin::OctetSeq& left,
-            const CosTrading::Admin::OctetSeq& right);
+operator== (CosTrading::Admin::OctetSeq const& left,
+            CosTrading::Admin::OctetSeq const& right);
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

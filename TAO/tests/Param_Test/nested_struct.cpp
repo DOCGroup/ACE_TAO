@@ -33,7 +33,7 @@ Test_Nested_Struct::~Test_Nested_Struct ()
   // (rather than pointers to objects)
 }
 
-const char *
+char const *
 Test_Nested_Struct::opname () const
 {
   return this->opname_;
@@ -49,7 +49,7 @@ Test_Nested_Struct::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  const Param_Test::Nested_Struct *tmp = 0;
+  Param_Test::Nested_Struct const *tmp = 0;
   req->return_value () >>= tmp;
   this->ret_ = new Param_Test::Nested_Struct (*tmp);
 
@@ -129,7 +129,7 @@ Test_Nested_Struct::run_sii_test (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Nested_Struct::run_sii_test\n");
     }
@@ -179,12 +179,12 @@ Test_Nested_Struct::print_values ()
                   "ret (len = %d): %C\n",
                   i,
                   this->in_.vs.seq.length (),
-                  (this->in_.vs.seq.length ()? (const char *)this->in_.vs.seq[i]:"<nul>"),
+                  (this->in_.vs.seq.length ()? (char const *)this->in_.vs.seq[i]:"<nul>"),
                   this->inout_->vs.seq.length (),
-                  (this->inout_->vs.seq.length ()? (const char *)this->inout_->vs.seq[i]:"<nul>"),
+                  (this->inout_->vs.seq.length ()? (char const *)this->inout_->vs.seq[i]:"<nul>"),
                   this->out_->vs.seq.length (),
-                  (this->out_->vs.seq.length ()? (const char *)this->out_->vs.seq[i]:"<nul>"),
+                  (this->out_->vs.seq.length ()? (char const *)this->out_->vs.seq[i]:"<nul>"),
                   this->ret_->vs.seq.length (),
-                  (this->ret_->vs.seq.length ()? (const char *)this->ret_->vs.seq[i]:"<nul>")));
+                  (this->ret_->vs.seq.length ()? (char const *)this->ret_->vs.seq[i]:"<nul>")));
     }
 }

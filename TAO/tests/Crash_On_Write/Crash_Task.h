@@ -15,7 +15,7 @@ class Crash_Task : public ACE_Task_Base
 public:
   /// Constructor
   Crash_Task (ACE_Thread_Manager *thr_mgr,
-              const ACE_Time_Value &running_time);
+              ACE_Time_Value const &running_time);
 
   /// Thread entry point
   int svc ();

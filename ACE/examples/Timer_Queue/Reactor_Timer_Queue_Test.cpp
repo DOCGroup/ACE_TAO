@@ -27,8 +27,8 @@ Reactor_Timer_Handler::set_timer_id (long tid)
 }
 
 int
-Reactor_Timer_Handler::handle_timeout (const ACE_Time_Value &,
-                                       const void *)
+Reactor_Timer_Handler::handle_timeout (ACE_Time_Value const &,
+                                       void const *)
 {
   ACE_Time_Value txv = ACE_OS::gettimeofday ();
   ACE_DEBUG ((LM_DEBUG,

@@ -161,7 +161,7 @@ Thread_Pool::svc ()
                     }
               }
             }
-          catch (const CORBA::Exception&)
+          catch (CORBA::Exception const&)
             {
               // Just forget the exception and continue
             }

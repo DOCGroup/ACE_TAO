@@ -77,7 +77,7 @@ TAO_ORB_Parameters::TAO_ORB_Parameters ()
 }
 
 void
-TAO_ORB_Parameters::get_endpoint_set (const ACE_CString &lane,
+TAO_ORB_Parameters::get_endpoint_set (ACE_CString const &lane,
                                       TAO_EndpointSet &endpoint_set)
 {
   // Look for the lane in the endpoints map.
@@ -98,8 +98,8 @@ TAO_ORB_Parameters::get_endpoint_set (const ACE_CString &lane,
 }
 
 int
-TAO_ORB_Parameters::add_endpoints (const ACE_CString &lane,
-                                   const ACE_CString &additional_endpoints)
+TAO_ORB_Parameters::add_endpoints (ACE_CString const &lane,
+                                   ACE_CString const &additional_endpoints)
 {
   TAO_EndpointSet endpoint_set;
 
@@ -130,7 +130,7 @@ TAO_ORB_Parameters::add_endpoints (const ACE_CString &lane,
 }
 
 int
-TAO_ORB_Parameters::parse_and_add_endpoints (const ACE_CString &endpoints,
+TAO_ORB_Parameters::parse_and_add_endpoints (ACE_CString const &endpoints,
                                              TAO_EndpointSet &endpoint_set)
 {
   // Parse the string into separate endpoints, where `endpoints' is of
@@ -217,7 +217,7 @@ TAO_ORB_Parameters::parse_and_add_endpoints (const ACE_CString &endpoints,
 }
 
 bool
-TAO_ORB_Parameters::check_preferred_interfaces_string (const char *s)
+TAO_ORB_Parameters::check_preferred_interfaces_string (char const *s)
 {
   // Validates that s contains one or more comma separated
   // interfaces each consisting of a string with a single
@@ -229,7 +229,7 @@ TAO_ORB_Parameters::check_preferred_interfaces_string (const char *s)
   bool expect_wild = true;
   bool found_remote = false;
 
-  for (const char *p = s; *p; ++p) switch (*p)
+  for (char const *p = s; *p; ++p) switch (*p)
     {
 #if !defined (ACE_HAS_IPV6)
       // Can't use this as assignment operator when IPv6 decimal
@@ -274,9 +274,9 @@ TAO_ORB_Parameters::check_preferred_interfaces_string (const char *s)
 }
 
 bool
-TAO_ORB_Parameters::preferred_interfaces (const char *s)
+TAO_ORB_Parameters::preferred_interfaces (char const *s)
 {
-  const bool valid= check_preferred_interfaces_string (s);
+  bool const valid= check_preferred_interfaces_string (s);
   if (valid)
     {
       // Append any valid string to those already specified
@@ -290,7 +290,7 @@ TAO_ORB_Parameters::preferred_interfaces (const char *s)
   return valid;
 }
 
-const char *
+char const *
 TAO_ORB_Parameters::preferred_interfaces () const
 {
   return this->pref_network_.c_str ();
@@ -347,90 +347,90 @@ TAO_ORB_Parameters::use_ipv6_link_local () const
 #endif /* ACE_HAS_IPV6 */
 
 void
-TAO_ORB_Parameters::protocols_hooks_name (const char *s)
+TAO_ORB_Parameters::protocols_hooks_name (char const *s)
 {
   this->protocols_hooks_name_ = s;
 }
 
-const char *
+char const *
 TAO_ORB_Parameters::protocols_hooks_name () const
 {
   return this->protocols_hooks_name_.c_str ();
 }
 
 void
-TAO_ORB_Parameters::thread_lane_resources_manager_factory_name (const char *s)
+TAO_ORB_Parameters::thread_lane_resources_manager_factory_name (char const *s)
 {
   this->thread_lane_resources_manager_factory_name_ = s;
 }
 
-const char *
+char const *
 TAO_ORB_Parameters::thread_lane_resources_manager_factory_name () const
 {
   return this->thread_lane_resources_manager_factory_name_.c_str ();
 }
 
 void
-TAO_ORB_Parameters::dynamic_thread_pool_config_name (const char *s)
+TAO_ORB_Parameters::dynamic_thread_pool_config_name (char const *s)
 {
   this->dynamic_thread_pool_config_name_ = s;
 }
 
-const char *
+char const *
 TAO_ORB_Parameters::dynamic_thread_pool_config_name () const
 {
   return this->dynamic_thread_pool_config_name_.c_str ();
 }
 
 void
-TAO_ORB_Parameters::stub_factory_name (const char *s)
+TAO_ORB_Parameters::stub_factory_name (char const *s)
 {
   this->stub_factory_name_ = s;
 }
 
-const char *
+char const *
 TAO_ORB_Parameters::stub_factory_name () const
 {
   return this->stub_factory_name_.c_str ();
 }
 
 void
-TAO_ORB_Parameters::poa_factory_name (const char *s)
+TAO_ORB_Parameters::poa_factory_name (char const *s)
 {
   this->poa_factory_name_ = s;
 }
 
-const char *
+char const *
 TAO_ORB_Parameters::poa_factory_name () const
 {
   return this->poa_factory_name_.c_str ();
 }
 
 void
-TAO_ORB_Parameters::poa_factory_directive (const ACE_TCHAR *s)
+TAO_ORB_Parameters::poa_factory_directive (ACE_TCHAR const *s)
 {
   this->poa_factory_directive_ = s;
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 TAO_ORB_Parameters::poa_factory_directive () const
 {
   return this->poa_factory_directive_.c_str ();
 }
 
 void
-TAO_ORB_Parameters::endpoint_selector_factory_name (const char *s)
+TAO_ORB_Parameters::endpoint_selector_factory_name (char const *s)
 {
   this->endpoint_selector_factory_name_ = s;
 }
 
-const char *
+char const *
 TAO_ORB_Parameters::endpoint_selector_factory_name () const
 {
   return this->endpoint_selector_factory_name_.c_str ();
 }
 
-const TAO::Invocation_Retry_Params &
+TAO::Invocation_Retry_Params const &
 TAO_ORB_Parameters::invocation_retry_params () const
 {
   return this->invocation_retry_params_;
@@ -449,7 +449,7 @@ TAO_ORB_Parameters::forward_on_exception_limit (const int ef, const int limit)
 }
 
 void
-TAO_ORB_Parameters::forward_on_exception_delay (const ACE_Time_Value &delay)
+TAO_ORB_Parameters::forward_on_exception_delay (ACE_Time_Value const &delay)
 {
   this->invocation_retry_params_.init_retry_delay_ = delay;
 }

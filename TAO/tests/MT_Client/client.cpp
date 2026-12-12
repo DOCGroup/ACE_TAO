@@ -114,7 +114,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;
@@ -144,7 +144,7 @@ Client::validate_connection ()
         {
           this->server_->test_method ();
         }
-      catch (const CORBA::Exception&){}
+      catch (CORBA::Exception const&){}
     }
 }
 
@@ -164,7 +164,7 @@ Client::svc ()
                         i));
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("MT_Client: exception raised");
     }

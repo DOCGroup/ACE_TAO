@@ -26,7 +26,7 @@ class TAO_TS_Export TimeStamp_Protocol_Object : public TAO_AV_Protocol_Object
                   int iovcnt,
                   TAO_AV_frame_info *frame_info = nullptr) override;
 
-  int send_frame (const char *buf,
+  int send_frame (char const *buf,
                   size_t len) override;
 
   /// end the stream.
@@ -44,7 +44,7 @@ class TAO_TS_Export TimeStamp_Protocol_Factory : public TAO_AV_Flow_Protocol_Fac
   TimeStamp_Protocol_Factory ();
   ~TimeStamp_Protocol_Factory () override;
   int init (int argc, ACE_TCHAR *argv[]) override;
-  int match_protocol (const char *flow_string) override;
+  int match_protocol (char const *flow_string) override;
   // Note : Some platforms still don't support Covariant returns
   TAO_AV_Protocol_Object *make_protocol_object (TAO_FlowSpec_Entry *entry,
                                                  TAO_Base_StreamEndPoint *endpoint,

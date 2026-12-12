@@ -94,7 +94,7 @@ MIF_Task::perform_task ()
       static CORBA::ULong prime_number = 9619;
       CORBA::Policy_var sched_param;
       sched_param = dt_creator_->sched_param (this->importance_);
-      const char * name = 0;
+      char const * name = 0;
 
       for (int i = 0; i < this->iter_; i++)
         {
@@ -147,7 +147,7 @@ MIF_Task::perform_task ()
         }
 
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return -1;

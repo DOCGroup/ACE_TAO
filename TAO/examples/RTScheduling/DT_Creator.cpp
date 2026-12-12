@@ -20,7 +20,7 @@ DT_Creator::dt_task_init (ACE_Arg_Shifter& arg_shifter)
   int importance = 0;
   char *job_name = 0;
   int dist = 0;
-  const ACE_TCHAR* current_arg = 0;
+  ACE_TCHAR const* current_arg = 0;
 
   if (arg_shifter.cur_arg_strncasecmp (ACE_TEXT("-Importance")) == 0)
     {
@@ -79,7 +79,7 @@ DT_Creator::init (int argc, ACE_TCHAR *argv [])
 
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-  const ACE_TCHAR* current_arg = 0;
+  ACE_TCHAR const* current_arg = 0;
 
   dt_count_ = 0;
   poa_count_ = 0;
@@ -189,7 +189,7 @@ DT_Creator::register_synch_obj ()
       //
 
     }
-  catch (const CosNaming::NamingContext::AlreadyBound& )
+  catch (CosNaming::NamingContext::AlreadyBound const& )
     {
       //
       // The synch context already exists, probably created by the
@@ -315,7 +315,7 @@ DT_Creator::activate_job_list ()
       CORBA::String_var ior =
         orb_->object_to_string (server.in ());
 
-      const ACE_CString &job_name = job->name ();
+      ACE_CString const &job_name = job->name ();
 
       CosNaming::Name_var name =
         this->naming_->to_name (job_name.c_str ());
@@ -428,7 +428,7 @@ DT_Creator::create_distributable_threads (RTScheduling::Current_ptr current)
         {
           this->orb_->perform_work ();
         }
-      catch (const CORBA::Exception &)
+      catch (CORBA::Exception const &)
         {
           return;
         }
@@ -436,7 +436,7 @@ DT_Creator::create_distributable_threads (RTScheduling::Current_ptr current)
 
   CORBA::Policy_var sched_param;
   sched_param = this->sched_param (100);
-  const char * name = 0;
+  char const * name = 0;
   current->begin_scheduling_segment (name,
               sched_param.in (),
               sched_param.in ());

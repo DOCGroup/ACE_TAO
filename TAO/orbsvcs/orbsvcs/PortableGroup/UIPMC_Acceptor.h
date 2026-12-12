@@ -47,17 +47,17 @@ class TAO_PortableGroup_Export TAO_UIPMC_Acceptor : public TAO_Acceptor
 public:
   /// Constructor.
   TAO_UIPMC_Acceptor (bool listen_on_all_ifs,
-                      const char *listener_interfaces);
+                      char const *listener_interfaces);
 
   /// Destructor.
   ~TAO_UIPMC_Acceptor () override;
 
   /// @@ Helper method for the implementation repository, should go
   ///    away
-  const ACE_INET_Addr& address () const;
+  ACE_INET_Addr const& address () const;
 
   /// Returns the array of endpoints in this acceptor
-  const ACE_INET_Addr *endpoints ();
+  ACE_INET_Addr const *endpoints ();
 
   /**
    * The TAO_Acceptor methods, check the documentation in
@@ -67,18 +67,18 @@ public:
             ACE_Reactor *reactor,
             int version_major,
             int version_minor,
-            const char *address,
-            const char *options = nullptr) override;
+            char const *address,
+            char const *options = nullptr) override;
   int open_default (TAO_ORB_Core *orb_core,
                     ACE_Reactor *reactor,
                     int version_major,
                     int version_minor,
-                    const char *options = nullptr) override;
+                    char const *options = nullptr) override;
   int close () override;
-  int create_profile (const TAO::ObjectKey &object_key,
+  int create_profile (TAO::ObjectKey const &object_key,
                       TAO_MProfile &mprofile,
                       CORBA::Short priority) override;
-  int is_collocated (const TAO_Endpoint *endpoint) override;
+  int is_collocated (TAO_Endpoint const *endpoint) override;
   CORBA::ULong endpoint_count () override;
 
   int object_key (IOP::TaggedProfile &profile,
@@ -94,7 +94,7 @@ public:
   int hostname (TAO_ORB_Core *orb_core,
                 ACE_INET_Addr &addr,
                 char *&host,
-                const char *specified_hostname = nullptr);
+                char const *specified_hostname = nullptr);
 
   /**
    * Set the host name for the given address using the dotted decimal
@@ -109,11 +109,11 @@ protected:
    * virtual to allow a derived class implementation to be invoked
    * instead.
    */
-  virtual int open_i (const ACE_INET_Addr &addr,
+  virtual int open_i (ACE_INET_Addr const &addr,
                       ACE_Reactor *reactor);
 
   /// Parse protocol specific options.
-  virtual int parse_options (const char *options);
+  virtual int parse_options (char const *options);
 
   /// Array of ACE_INET_Addr instances, each one corresponding to a
   /// given network interface.

@@ -87,7 +87,7 @@ int
 run (char* buf, size_t bufsize,
      size_t n, size_t lo, size_t s,
      int quiet,
-     const ACE_TCHAR* name,
+     ACE_TCHAR const* name,
      Writer writer, Reader reader)
 {
   size_t count = 0;
@@ -234,7 +234,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         return 1;
       delete[] buf;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("OctetSeq");
     }

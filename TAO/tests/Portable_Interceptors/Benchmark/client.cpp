@@ -47,7 +47,7 @@ void
 run_test (Test_Interceptors::Secure_Vault_ptr server)
 {
   int i = 0;
-  const char user[] = "root";
+  char const user[] = "root";
   Marker marker;
   ACE_Throughput_Stats throughput;
 
@@ -104,7 +104,7 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
         }
       marker.dump_stats (ACE_TEXT ("Authenticate method  "), gsf, 2);
     }
-  catch (const Test_Interceptors::Invalid&)
+  catch (Test_Interceptors::Invalid const&)
     {
       ACE_DEBUG ((LM_DEBUG, "Invalid user\n"));
     }
@@ -208,7 +208,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       server->shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
      return 1;

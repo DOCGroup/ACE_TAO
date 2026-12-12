@@ -37,7 +37,7 @@ public:
    *
    * @retval 1 if @a c is a valid XML Character, 0 otherwise.
    */
-  static int isBasechar_i (const ACEXML_Char c);
+  static int isBasechar_i (ACEXML_Char const c);
 
   /**
    * Check if a character @a c is a Ideographic. This method checks for the
@@ -45,7 +45,7 @@ public:
    *
    * @retval 1 if @a c is a valid XML Character, 0 otherwise.
    */
-  static int isIdeographic_i (const ACEXML_Char c);
+  static int isIdeographic_i (ACEXML_Char const c);
 
   /**
    * Check if a character @a c is a CombiningChar. This method checks for the
@@ -53,7 +53,7 @@ public:
    *
    * @retval 1 if @a c is a valid XML Character, 0 otherwise.
    */
-  static int isCombiningchar_i (const ACEXML_Char c);
+  static int isCombiningchar_i (ACEXML_Char const c);
 
   /**
    * Check if a character @a c is a Digit. This method checks for the
@@ -61,7 +61,7 @@ public:
    *
    * @retval 1 if @a c is a valid XML Character, 0 otherwise.
    */
-  static int isDigit_i (const ACEXML_Char c);
+  static int isDigit_i (ACEXML_Char const c);
 
   /**
    * Check if a character @a c is an Extender. This method checks for the
@@ -69,15 +69,15 @@ public:
    *
    * @retval 1 if @a c is a valid XML Character, 0 otherwise.
    */
-  static int isExtender_i (const ACEXML_Char c);
+  static int isExtender_i (ACEXML_Char const c);
 
 #endif /* ACE_USES_WCHAR */
 
-  static const ACEXML_Char base_char_table_[256];
+  static ACEXML_Char const base_char_table_[256];
 
-  static const ACEXML_Char* predef_ent_[];
+  static ACEXML_Char const* predef_ent_[];
 
-  static const ACEXML_Char* predef_val_[];
+  static ACEXML_Char const* predef_val_[];
 
   // Enum describing the position in a document when a reference occurs.
   enum ReferenceState {

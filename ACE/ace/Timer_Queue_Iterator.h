@@ -26,7 +26,7 @@ public:
   TYPE type_;
 
   /// Asynchronous completion token associated with the timer.
-  const void *act_;
+  void const *act_;
 
   /// Flag to check if the timer is recurring.
   int recurring_timer_;
@@ -51,18 +51,18 @@ public:
   using DISPATCH_INFO = ACE_Timer_Node_Dispatch_Info_T<TYPE>;
 
   /// Singly linked list
-  void set (const TYPE &type,
-            const void *a,
-            const ACE_Time_Value &t,
-            const ACE_Time_Value &i,
+  void set (TYPE const &type,
+            void const *a,
+            ACE_Time_Value const &t,
+            ACE_Time_Value const &i,
             ACE_Timer_Node_T<TYPE> *n,
             long timer_id);
 
   /// Doubly linked list version
-  void set (const TYPE &type,
-            const void *a,
-            const ACE_Time_Value &t,
-            const ACE_Time_Value &i,
+  void set (TYPE const &type,
+            void const *a,
+            ACE_Time_Value const &t,
+            ACE_Time_Value const &i,
             ACE_Timer_Node_T<TYPE> *p,
             ACE_Timer_Node_T<TYPE> *n,
             long timer_id);
@@ -76,22 +76,22 @@ public:
   void set_type (TYPE &type);
 
   /// Get the asynchronous completion token.
-  const void *get_act ();
+  void const *get_act ();
 
   /// Set the asynchronous completion token.
   void set_act (void *act);
 
   /// Get the timer value.
-  const ACE_Time_Value &get_timer_value () const;
+  ACE_Time_Value const &get_timer_value () const;
 
   /// Set the timer value.
-  void set_timer_value (const ACE_Time_Value &timer_value);
+  void set_timer_value (ACE_Time_Value const &timer_value);
 
   /// Get the timer interval.
-  const ACE_Time_Value &get_interval () const;
+  ACE_Time_Value const &get_interval () const;
 
   /// Set the timer interval.
-  void set_interval (const ACE_Time_Value &interval);
+  void set_interval (ACE_Time_Value const &interval);
 
   /// Get the previous pointer.
   ACE_Timer_Node_T<TYPE> *get_prev ();
@@ -129,7 +129,7 @@ private:
   TYPE type_;
 
   /// Asynchronous completion token associated with the timer.
-  const void *act_;
+  void const *act_;
 
   /// Time until the timer expires.
   ACE_Time_Value timer_value_;

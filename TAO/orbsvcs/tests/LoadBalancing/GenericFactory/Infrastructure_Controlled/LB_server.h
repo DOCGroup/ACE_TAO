@@ -40,7 +40,7 @@ public:
   int start_orb_and_poa ();
 
   /// Create the Object Group using the Load Manager Reference.
-  int create_object_group (const char *loc_1, const char *loc_2);
+  int create_object_group (char const *loc_1, char const *loc_2);
 
   /// Run the ORB.
   int run ();
@@ -49,7 +49,7 @@ public:
   CORBA::ORB_ptr orb ();
 
 private:
-  int write_ior_to_file (const char *);
+  int write_ior_to_file (char const *);
   int parse_args (int, ACE_TCHAR **);
 
 private:

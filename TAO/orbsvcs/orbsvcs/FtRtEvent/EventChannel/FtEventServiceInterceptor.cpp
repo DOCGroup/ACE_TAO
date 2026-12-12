@@ -80,8 +80,8 @@ retrieve_ft_request_context(
 {
   service_context = ri->get_request_service_context(IOP::FT_REQUEST);
 
-  const char * buf =
-    reinterpret_cast<const char *> (service_context->context_data.get_buffer ());
+  char const * buf =
+    reinterpret_cast<char const *> (service_context->context_data.get_buffer ());
 
   Safe_InputCDR cdr (buf,
     service_context->context_data.length ());
@@ -106,14 +106,14 @@ get_transaction_depth_context(
   try{
     service_context = ri->get_request_service_context(FTRT::FT_TRANSACTION_DEPTH);
   }
-  catch (const CORBA::BAD_PARAM&)
+  catch (CORBA::BAD_PARAM const&)
   {
     ORBSVCS_DEBUG((LM_DEBUG, "Received request without transaction depth context\n"));
     return -1;
   }
 
-  const char * buf =
-    reinterpret_cast<const char *> (service_context->context_data.get_buffer ());
+  char const * buf =
+    reinterpret_cast<char const *> (service_context->context_data.get_buffer ());
   Safe_InputCDR cdr (buf,
     service_context->context_data.length ());
 
@@ -139,8 +139,8 @@ get_sequence_number_context(
   IOP::ServiceContext_var service_context;
   service_context = ri->get_request_service_context(FTRT::FT_SEQUENCE_NUMBER);
 
-  const char * buf =
-    reinterpret_cast<const char *> (service_context->context_data.get_buffer ());
+  char const * buf =
+    reinterpret_cast<char const *> (service_context->context_data.get_buffer ());
   Safe_InputCDR cdr (buf,
     service_context->context_data.length ());
 
@@ -226,7 +226,7 @@ FtEventServiceInterceptor::receive_request (PortableInterceptor::ServerRequestIn
 
       Request_Context_Repository().set_transaction_depth(ri, transaction_depth);
     }
-    catch (const CORBA::BAD_PARAM&){
+    catch (CORBA::BAD_PARAM const&){
     }
 
     FTRT::SequenceNumber sequence_no =
@@ -234,7 +234,7 @@ FtEventServiceInterceptor::receive_request (PortableInterceptor::ServerRequestIn
 
     Request_Context_Repository().set_sequence_number(ri, sequence_no);
   }
-  catch (const CORBA::BAD_PARAM&){
+  catch (CORBA::BAD_PARAM const&){
   }
 }
 
@@ -249,7 +249,7 @@ FtEventServiceInterceptor::send_reply (PortableInterceptor::ServerRequestInfo_pt
       service_context,
       ft_request_service_context);
   }
-  catch (const CORBA::BAD_PARAM&){
+  catch (CORBA::BAD_PARAM const&){
     return;
   }
 
@@ -277,7 +277,7 @@ FtEventServiceInterceptor::get_state(FtRtecEventChannelAdmin::CachedOptionResult
 }
 
 void
-FtEventServiceInterceptor::set_state(const FtRtecEventChannelAdmin::CachedOptionResults& state)
+FtEventServiceInterceptor::set_state(FtRtecEventChannelAdmin::CachedOptionResults const& state)
 {
   request_table_.set_state(state);
 }

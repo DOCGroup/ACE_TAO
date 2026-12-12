@@ -87,7 +87,7 @@ ACE_Task<ACE_SYNCH_USE, TIME_POLICY>::sibling ()
     return this->mod_->sibling (this);
 }
 
-template<ACE_SYNCH_DECL, class TIME_POLICY> const ACE_TCHAR *
+template<ACE_SYNCH_DECL, class TIME_POLICY> ACE_TCHAR const *
 ACE_Task<ACE_SYNCH_USE, TIME_POLICY>::name () const
 {
   ACE_TRACE ("ACE_Task<ACE_SYNCH_USE, TIME_POLICY>::name");

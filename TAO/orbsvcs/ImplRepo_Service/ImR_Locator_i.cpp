@@ -25,10 +25,10 @@
 /// can guarantee to the tao_imr utility that it has shutdown. The tao_imr
 /// utility prints a different message depending on whether shutdown succeeds
 /// or times out.
-static const ACE_Time_Value DEFAULT_SHUTDOWN_TIMEOUT (0, 5000 * 1000);
+static ACE_Time_Value const DEFAULT_SHUTDOWN_TIMEOUT (0, 5000 * 1000);
 
 static PortableServer::POA_ptr
-createPersistentPOA (PortableServer::POA_ptr root_poa, const char* poa_name) {
+createPersistentPOA (PortableServer::POA_ptr root_poa, char const* poa_name) {
   PortableServer::LifespanPolicy_var life =
     root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
 
@@ -104,7 +104,7 @@ ImR_Locator_i::init_with_orb (CORBA::ORB_ptr orb)
   ImplementationRepository::Locator_var locator =
     ImplementationRepository::Locator::_narrow (obj.in ());
   ACE_ASSERT(! CORBA::is_nil (locator.in ()));
-  const CORBA::String_var ior = this->orb_->object_to_string (obj.in ());
+  CORBA::String_var const ior = this->orb_->object_to_string (obj.in ());
 
   // create the selected Locator_Repository with backing store
   switch (this->opts_->repository_mode ())
@@ -202,7 +202,7 @@ ImR_Locator_i::init_with_orb (CORBA::ORB_ptr orb)
                   active->death_notify =
                     !CORBA::is_nil (actx.in ()) && actx->still_alive (active->pid);
                 }
-              catch (const CORBA::Exception &)
+              catch (CORBA::Exception const &)
                 {
                 }
               if (this->debug_ > 0)
@@ -308,7 +308,7 @@ ImR_Locator_i::shutdown
               acts[i]->shutdown ();
               acts[i] = ImplementationRepository::Activator::_nil ();
             }
-          catch (const CORBA::Exception& ex)
+          catch (CORBA::Exception const& ex)
             {
               ++shutdown_errs;
               if (debug_ > 1)
@@ -371,7 +371,7 @@ ImR_Locator_i::fini ()
       if (debug_ > 0)
         ORBSVCS_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) ImR: Shut down successfully.\n")));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (ACE_TEXT ("ImR_Locator_i::fini"));
       throw;
@@ -382,7 +382,7 @@ ImR_Locator_i::fini ()
 void
 ImR_Locator_i::register_activator
 (ImplementationRepository::AMH_LocatorResponseHandler_ptr _tao_rh,
- const char* aname,
+ char const* aname,
  ImplementationRepository::Activator_ptr activator)
 {
   ACE_ASSERT (aname != 0);
@@ -411,7 +411,7 @@ ImR_Locator_i::register_activator
 void
 ImR_Locator_i::unregister_activator
 (ImplementationRepository::AMH_LocatorResponseHandler_ptr _tao_rh,
- const char* aname,
+ char const* aname,
  CORBA::Long token)
 {
   ACE_ASSERT (aname != 0);
@@ -448,14 +448,14 @@ ImR_Locator_i::unregister_activator
 }
 
 void
-ImR_Locator_i::unregister_activator_i (const char* aname)
+ImR_Locator_i::unregister_activator_i (char const* aname)
 {
   int err = this->repository_->remove_activator (aname);
   ACE_UNUSED_ARG (err);
 }
 
 void
-ImR_Locator_i::remote_access_update (const char *name,
+ImR_Locator_i::remote_access_update (char const *name,
                                      ImplementationRepository::AAM_Status state)
 {
   /*  ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_); */
@@ -479,7 +479,7 @@ ImR_Locator_i::remote_access_update (const char *name,
 }
 
 void
-ImR_Locator_i::child_death_i (const char* name, int pid)
+ImR_Locator_i::child_death_i (char const* name, int pid)
 {
   if (debug_ > 1)
     {
@@ -514,7 +514,7 @@ ImR_Locator_i::child_death_i (const char* name, int pid)
 void
 ImR_Locator_i::child_death_pid
 (ImplementationRepository::AMH_LocatorResponseHandler_ptr _tao_rh,
- const char* name, CORBA::Long pid)
+ char const* name, CORBA::Long pid)
 {
   this->child_death_i (name, pid);
   _tao_rh->child_death_pid ();
@@ -523,7 +523,7 @@ ImR_Locator_i::child_death_pid
 void
 ImR_Locator_i::spawn_pid
 (ImplementationRepository::AMH_LocatorResponseHandler_ptr _tao_rh,
- const char* name, CORBA::Long pid)
+ char const* name, CORBA::Long pid)
 {
   if (debug_ > 1)
     {
@@ -568,7 +568,7 @@ ImR_Locator_i::spawn_pid
 }
 
 char*
-ImR_Locator_i::activate_server_by_name (const char* name, bool manual_start)
+ImR_Locator_i::activate_server_by_name (char const* name, bool manual_start)
 {
   ImR_SyncResponseHandler rh ("", this->orb_.in());
   this->activate_server_by_name (name, manual_start, &rh);
@@ -576,7 +576,7 @@ ImR_Locator_i::activate_server_by_name (const char* name, bool manual_start)
 }
 
 char*
-ImR_Locator_i::activate_server_by_object (const char* object_name)
+ImR_Locator_i::activate_server_by_object (char const* object_name)
 {
   Server_Info_Ptr si;
   ACE_CString key;
@@ -593,7 +593,7 @@ ImR_Locator_i::activate_server_by_object (const char* object_name)
 void
 ImR_Locator_i::activate_server
 (ImplementationRepository::AMH_AdministrationResponseHandler_ptr _tao_rh,
- const char* server)
+ char const* server)
 {
   if (debug_ > 1)
     {
@@ -612,7 +612,7 @@ ImR_Locator_i::activate_server
 }
 
 bool
-ImR_Locator_i::get_info_for_name (const char* name, Server_Info_Ptr &si)
+ImR_Locator_i::get_info_for_name (char const* name, Server_Info_Ptr &si)
 {
   si = this->repository_->get_active_server (name);
   return !si.null();
@@ -642,7 +642,7 @@ ImR_Locator_i::split_key (ACE_CString &full, ACE_CString &key, Server_Info_Ptr &
 }
 
 void
-ImR_Locator_i::activate_server_by_name (const char* name, bool manual_start,
+ImR_Locator_i::activate_server_by_name (char const* name, bool manual_start,
                                         ImR_ResponseHandler *rh)
 {
   // Activate the server, starting it if necessary. Don't start MANUAL
@@ -690,7 +690,7 @@ ImR_Locator_i::activate_server_i (UpdateableServerInfo& info,
 }
 
 CORBA::Object_ptr
-ImR_Locator_i::set_timeout_policy (CORBA::Object_ptr obj, const ACE_Time_Value& to)
+ImR_Locator_i::set_timeout_policy (CORBA::Object_ptr obj, ACE_Time_Value const& to)
 {
   CORBA::Object_var ret (CORBA::Object::_duplicate (obj));
 
@@ -720,7 +720,7 @@ ImR_Locator_i::set_timeout_policy (CORBA::Object_ptr obj, const ACE_Time_Value& 
           ret = CORBA::Object::_duplicate (obj);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       if (debug_ > 0)
         {
@@ -734,7 +734,7 @@ ImR_Locator_i::set_timeout_policy (CORBA::Object_ptr obj, const ACE_Time_Value& 
 void
 ImR_Locator_i::add_or_update_server
 (ImplementationRepository::AMH_AdministrationResponseHandler_ptr _tao_rh,
- const char* server,
+ char const* server,
  const ImplementationRepository::StartupOptions &options)
 {
   if (this->opts_->readonly ())
@@ -802,8 +802,8 @@ ImR_Locator_i::add_or_update_server
 void
 ImR_Locator_i::link_servers
 (ImplementationRepository::AMH_AdministrationExtResponseHandler_ptr _tao_rh,
- const char * name,
- const CORBA::StringSeq & peers)
+ char const * name,
+ CORBA::StringSeq const & peers)
 {
   Server_Info_Ptr root_si = this->repository_->get_active_server (name);
   if (root_si.null())
@@ -879,7 +879,7 @@ ImR_Locator_i::kill_server_i (const Server_Info_Ptr &si,
 void
 ImR_Locator_i::kill_server
 (ImplementationRepository::AMH_AdministrationExtResponseHandler_ptr _tao_rh,
- const char * name, CORBA::Short signum)
+ char const * name, CORBA::Short signum)
 {
   CORBA::Exception *ex = nullptr;
   Server_Info_Ptr si;
@@ -951,7 +951,7 @@ ImR_Locator_i::remove_server_i (const Server_Info_Ptr &info)
 void
 ImR_Locator_i::remove_server
 (ImplementationRepository::AMH_AdministrationResponseHandler_ptr _tao_rh,
- const char* id)
+ char const* id)
 {
   if (this->opts_->readonly ())
     {
@@ -1002,7 +1002,7 @@ ImR_Locator_i::remove_server
 void
 ImR_Locator_i::force_remove_server
 (ImplementationRepository::AMH_AdministrationExtResponseHandler_ptr _tao_rh,
- const char *name, CORBA::Short signum)
+ char const *name, CORBA::Short signum)
 {
   CORBA::Exception *ex = nullptr;
   Server_Info_Ptr si;
@@ -1076,7 +1076,7 @@ ImR_Locator_i::force_remove_server
 }
 
 void
-ImR_Locator_i::destroy_poa (const ACE_CString &poa_name)
+ImR_Locator_i::destroy_poa (ACE_CString const &poa_name)
 {
   PortableServer::POA_var poa = findPOA (poa_name.c_str());
   if (! CORBA::is_nil (poa.in ()))
@@ -1089,14 +1089,14 @@ ImR_Locator_i::destroy_poa (const ACE_CString &poa_name)
 
 
 PortableServer::POA_ptr
-ImR_Locator_i::findPOA (const char* name)
+ImR_Locator_i::findPOA (char const* name)
 {
   try
     {
       bool activate_it = false;
       return root_poa_->find_POA (name, activate_it);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {// Ignore
     }
   return PortableServer::POA::_nil ();
@@ -1107,8 +1107,8 @@ ImR_Locator_i::shutdown_server_i (const Server_Info_Ptr &si,
                                   CORBA::Exception *&ex_ret,
                                   bool force)
 {
-  const CORBA::ULong TAO_MINOR_MASK = 0x00000f80;
-  const char *id = si->key_name_.c_str();
+  CORBA::ULong const TAO_MINOR_MASK = 0x00000f80;
+  char const *id = si->key_name_.c_str();
   if (debug_ > 0)
     ORBSVCS_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("(%P|%t) ImR: Shutting down server <%C>.\n"),
@@ -1158,7 +1158,7 @@ ImR_Locator_i::shutdown_server_i (const Server_Info_Ptr &si,
           return true;
         }
     }
-  catch (const CORBA::TIMEOUT &ex)
+  catch (CORBA::TIMEOUT const &ex)
     {
       info.edit ()->reset_runtime ();
       // Note : This is a good thing. It means we didn't waste our time waiting for
@@ -1174,7 +1174,7 @@ ImR_Locator_i::shutdown_server_i (const Server_Info_Ptr &si,
           ex_ret = ex._tao_duplicate();
         }
     }
-  catch (const CORBA::COMM_FAILURE& ex)
+  catch (CORBA::COMM_FAILURE const& ex)
     {
       info.edit ()->reset_runtime ();
       if (debug_ > 1)
@@ -1188,7 +1188,7 @@ ImR_Locator_i::shutdown_server_i (const Server_Info_Ptr &si,
           ex_ret = ex._tao_duplicate();
         }
     }
-  catch (const CORBA::TRANSIENT& ex)
+  catch (CORBA::TRANSIENT const& ex)
     {
       CORBA::ULong const minor = ex.minor () & TAO_MINOR_MASK;
       if (minor != TAO_POA_DISCARDING && minor != TAO_POA_HOLDING)
@@ -1206,7 +1206,7 @@ ImR_Locator_i::shutdown_server_i (const Server_Info_Ptr &si,
           ex_ret = ex._tao_duplicate();
         }
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       if (debug_ > 1)
         {
@@ -1225,7 +1225,7 @@ ImR_Locator_i::shutdown_server_i (const Server_Info_Ptr &si,
 void
 ImR_Locator_i::shutdown_server
 (ImplementationRepository::AMH_AdministrationResponseHandler_ptr _tao_rh,
- const char* name)
+ char const* name)
 {
   CORBA::Exception *ex = nullptr;
   Server_Info_Ptr si;
@@ -1260,8 +1260,8 @@ ImR_Locator_i::shutdown_server
 void
 ImR_Locator_i::server_is_running
 (ImplementationRepository::AMH_AdministrationResponseHandler_ptr _tao_rh,
- const char* id,
- const char* partial_ior,
+ char const* id,
+ char const* partial_ior,
  ImplementationRepository::ServerObject_ptr server_object)
 {
   if (debug_ > 0)
@@ -1379,7 +1379,7 @@ ImR_Locator_i::server_is_running
 void
 ImR_Locator_i::server_is_shutting_down
 (ImplementationRepository::AMH_AdministrationResponseHandler_ptr _tao_rh,
- const char* fqname)
+ char const* fqname)
 {
   UpdateableServerInfo info (this->repository_, fqname);
   if (info.null ())
@@ -1424,7 +1424,7 @@ ImR_Locator_i::server_is_shutting_down
 void
 ImR_Locator_i::find
 (ImplementationRepository::AMH_AdministrationResponseHandler_ptr _tao_rh,
- const char* id)
+ char const* id)
 {
   Server_Info_Ptr si = this->repository_->get_active_server (id);
   ImplementationRepository::ServerInformation_var imr_info;
@@ -1449,7 +1449,7 @@ ImR_Locator_i::find
                             id));
         }
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ImplementationRepository::AMH_AdministrationExceptionHolder h (ex._tao_duplicate());
       _tao_rh->find_excep (&h);
@@ -1475,7 +1475,7 @@ ImR_Locator_i::list
       AsyncListManager_ptr lister (l);
       l->list (_tao_rh, how_many);
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ImplementationRepository::AMH_AdministrationExceptionHolder h (ex._tao_duplicate());
       _tao_rh->find_excep (&h);
@@ -1484,7 +1484,7 @@ ImR_Locator_i::list
 }
 
 Activator_Info_Ptr
-ImR_Locator_i::get_activator (const ACE_CString& aname)
+ImR_Locator_i::get_activator (ACE_CString const& aname)
 {
   Activator_Info_Ptr info = this->repository_->get_activator (aname);
   if (! info.null ())
@@ -1530,7 +1530,7 @@ ImR_Locator_i::connect_activator (Activator_Info& info)
                         ACE_TEXT ("(%P|%t) ImR: Connected to activator <%C>\n"),
                         info.name.c_str ()));
     }
-  catch (const CORBA::Exception& )
+  catch (CORBA::Exception const& )
     {
       info.reset_runtime ();
     }
@@ -1562,7 +1562,7 @@ ImR_Locator_i::auto_start_servers ()
               this->activate_server_i (info, true, &rh);
             }
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           if (debug_ > 1)
             {
@@ -1628,7 +1628,7 @@ ImR_Locator_i::connect_server (UpdateableServerInfo& info)
                                 sip->server.in(),
                                 sip->pid);
     }
-  catch (const CORBA::Exception& )
+  catch (CORBA::Exception const& )
     {
       sip->reset_runtime ();
     }
@@ -1676,7 +1676,7 @@ ImR_Locator_i::remove_aam (AsyncAccessManager_ptr &aam)
 }
 
 void
-ImR_Locator_i::remove_aam_i (const char *name, bool active)
+ImR_Locator_i::remove_aam_i (char const *name, bool active)
 {
   AAM_Set &set = active ? this->aam_active_ : this->aam_terminating_;
 
@@ -1692,7 +1692,7 @@ ImR_Locator_i::remove_aam_i (const char *name, bool active)
 }
 
 void
-ImR_Locator_i::remove_aam (const char *name)
+ImR_Locator_i::remove_aam (char const *name)
 {
   this->remove_aam_i (name,true);
   this->remove_aam_i (name,false);
@@ -1700,7 +1700,7 @@ ImR_Locator_i::remove_aam (const char *name)
 
 void
 ImR_Locator_i::make_terminating (AsyncAccessManager_ptr &aam,
-                                 const char *name, int pid)
+                                 char const *name, int pid)
 {
   this->aam_active_.remove (aam);
   this->aam_terminating_.insert_tail (aam);
@@ -1708,7 +1708,7 @@ ImR_Locator_i::make_terminating (AsyncAccessManager_ptr &aam,
 }
 
 AsyncAccessManager *
-ImR_Locator_i::find_aam (const char *name, bool active)
+ImR_Locator_i::find_aam (char const *name, bool active)
 {
   AAM_Set &set = active ? this->aam_active_ : this->aam_terminating_;
   for (AAM_Set::ITERATOR i = set.begin(); i != set.end(); ++i)
@@ -1722,7 +1722,7 @@ ImR_Locator_i::find_aam (const char *name, bool active)
 }
 
 AsyncAccessManager *
-ImR_Locator_i::find_not_running_aam (const char *name, bool active)
+ImR_Locator_i::find_not_running_aam (char const *name, bool active)
 {
   AAM_Set &set = active ? this->aam_active_ : this->aam_terminating_;
   for (AAM_Set::ITERATOR i = set.begin(); i != set.end(); ++i)
@@ -1750,7 +1750,7 @@ ImR_Locator_i::create_aam (UpdateableServerInfo &info, bool running)
 
 //-------------------------------------------------------------------------
 
-SyncListener::SyncListener (const char *server,
+SyncListener::SyncListener (char const *server,
                             CORBA::ORB_ptr orb,
                             LiveCheck &pinger)
   :LiveListener (server),
@@ -1796,7 +1796,7 @@ SyncListener::status_changed (LiveStatus status)
 
 //---------------------------------------------------------------------------
 
-ImR_SyncResponseHandler::ImR_SyncResponseHandler (const char *objkey, CORBA::ORB_ptr orb)
+ImR_SyncResponseHandler::ImR_SyncResponseHandler (char const *objkey, CORBA::ORB_ptr orb)
   :excep_ (nullptr),
    key_ (objkey),
    orb_ (CORBA::ORB::_duplicate (orb))
@@ -1806,7 +1806,7 @@ ImR_SyncResponseHandler::ImR_SyncResponseHandler (const char *objkey, CORBA::ORB
 ImR_SyncResponseHandler::~ImR_SyncResponseHandler () = default;
 
 void
-ImR_SyncResponseHandler::send_ior (const char *pior)
+ImR_SyncResponseHandler::send_ior (char const *pior)
 {
   ACE_CString full (pior);
   full += this->key_;
@@ -1855,7 +1855,7 @@ ImR_Loc_ResponseHandler::ImR_Loc_ResponseHandler
 ImR_Loc_ResponseHandler::~ImR_Loc_ResponseHandler () = default;
 
 void
-ImR_Loc_ResponseHandler::send_ior (const char *)
+ImR_Loc_ResponseHandler::send_ior (char const *)
 {
   if (CORBA::is_nil (this->resp_))
     {
@@ -1890,7 +1890,7 @@ ImR_Loc_ResponseHandler::send_ior (const char *)
 }
 
 void
-ImR_Loc_ResponseHandler::send_ior_ext (const char *)
+ImR_Loc_ResponseHandler::send_ior_ext (char const *)
 {
   switch (this->op_id_)
     {

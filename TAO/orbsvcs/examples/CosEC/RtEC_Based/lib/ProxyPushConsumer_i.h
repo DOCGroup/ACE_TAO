@@ -40,14 +40,14 @@ class TAO_RTEC_COSEC_Export TAO_CosEC_ProxyPushConsumer_i :
   //
 public:
   /// Constructor.
-  TAO_CosEC_ProxyPushConsumer_i (const RtecEventChannelAdmin::SupplierQOS &qos,
+  TAO_CosEC_ProxyPushConsumer_i (RtecEventChannelAdmin::SupplierQOS const &qos,
                                  RtecEventChannelAdmin::ProxyPushConsumer_ptr proxypushconsumer);
 
   /// Destructor.
   ~TAO_CosEC_ProxyPushConsumer_i ();
 
   /// Suppliers call this method to pass data to connected consumers.
-  virtual void push (const CORBA::Any &data);
+  virtual void push (CORBA::Any const &data);
 
   /// Disconnects the supplier from the event communication.
   virtual void disconnect_push_consumer ();
@@ -61,7 +61,7 @@ private:
   int connected ();
 
   /// The SupplierQOS specified by the user of this class.
-  const RtecEventChannelAdmin::SupplierQOS &qos_;
+  RtecEventChannelAdmin::SupplierQOS const &qos_;
 
   /// The Rtec ProxyPushConsumer specified by the user of this class.
   RtecEventChannelAdmin::ProxyPushConsumer_var proxypushconsumer_;

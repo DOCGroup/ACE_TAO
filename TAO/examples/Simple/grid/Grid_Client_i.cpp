@@ -64,7 +64,7 @@ Grid_Client_i::parse_args (int argc,
 }
 
 int
-Grid_Client_i::run (const char *name,
+Grid_Client_i::run (char const *name,
                     int argc,
                     ACE_TCHAR *argv[])
 {
@@ -132,7 +132,7 @@ Grid_Client_i::run (const char *name,
           grid->get (setx_,
                      sety_);
         }
-      catch (const Grid::RANGE_ERROR &)
+      catch (Grid::RANGE_ERROR const &)
         {
           // It's ok.
         }
@@ -142,7 +142,7 @@ Grid_Client_i::run (const char *name,
 
       ACE_UNUSED_ARG (ret_val);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception in Grid_Client_i::run:");
       return -1;

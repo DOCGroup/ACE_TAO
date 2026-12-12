@@ -18,8 +18,8 @@ EventChannelFactory_i::EventChannelFactory_i (char const *conf_filename, CORBA::
 }
 
 CORBA::Object_ptr EventChannelFactory_i::create_object (
-  const char * type_id,
-  const PortableGroup::Criteria & the_criteria,
+  char const * type_id,
+  PortableGroup::Criteria const & the_criteria,
   PortableGroup::GenericFactory::FactoryCreationId_out factory_creation_id
   )
 {
@@ -54,7 +54,7 @@ CORBA::Object_ptr EventChannelFactory_i::create_object (
 }
 
 void EventChannelFactory_i::delete_object (
-  const PortableGroup::GenericFactory::FactoryCreationId & factory_creation_id
+  PortableGroup::GenericFactory::FactoryCreationId const & factory_creation_id
   )
 {
   ACE_TRACE("EventChannelFactory_i::delete_object");
@@ -69,7 +69,7 @@ void EventChannelFactory_i::delete_object (
 
 CORBA::Object_ptr EventChannelFactory_i::create_process (
   char * process_str,
-  const PortableGroup::Criteria & the_criteria,
+  PortableGroup::Criteria const & the_criteria,
   PortableGroup::GenericFactory::FactoryCreationId_out factory_creation_id)
 {
   ACE_TRACE("EventChannelFactory_i::create_process");
@@ -110,10 +110,10 @@ CORBA::Object_ptr EventChannelFactory_i::create_process (
   // extract the object ID from the criteria
   for (CORBA::ULong i = 0; i < the_criteria.length(); ++i)
   {
-    const CosNaming::Name& name = the_criteria[i].nam;
+    CosNaming::Name const& name = the_criteria[i].nam;
     if (name.length() > 0) {
-      const char* val;
-      const char* id_str = name[0].id.in();
+      char const* val;
+      char const* id_str = name[0].id.in();
       the_criteria[i].val >>= val;
       if (id_str[0] != '-') // environment variable
         options.setenv(ACE_TEXT_CHAR_TO_TCHAR(id_str),

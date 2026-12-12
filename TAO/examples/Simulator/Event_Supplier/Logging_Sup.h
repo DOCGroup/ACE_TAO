@@ -74,7 +74,7 @@ private:
   unsigned long total_messages_;
   ACE_TCHAR *input_file_name_;
   unsigned long update_data_;
-  const ACE_TCHAR* schedule_file_name_;
+  ACE_TCHAR const* schedule_file_name_;
 };
 
 #endif /* LOGGING_SUP_H */

@@ -16,7 +16,7 @@ ACEXML_ZipCharStream::~ACEXML_ZipCharStream ()
 }
 
 int
-ACEXML_ZipCharStream::open (const ACEXML_Char *name)
+ACEXML_ZipCharStream::open (ACEXML_Char const *name)
 {
   delete[] this->filename_;
   this->filename_ = 0;
@@ -43,7 +43,7 @@ ACEXML_ZipCharStream::determine_encoding ()
     ;
   if (i < 4)
     return -1;
-  const ACEXML_Char* temp = ACEXML_Encoding::get_encoding (input);
+  ACEXML_Char const* temp = ACEXML_Encoding::get_encoding (input);
   if (!temp)
     return -1;
   else
@@ -191,13 +191,13 @@ ACEXML_ZipCharStream::peek ()
 #endif /* ACE_USES_WCHAR */
 }
 
-const ACEXML_Char*
+ACEXML_Char const*
 ACEXML_ZipCharStream::getEncoding ()
 {
   return this->encoding_;
 }
 
-const ACEXML_Char*
+ACEXML_Char const*
 ACEXML_ZipCharStream::getSystemId ()
 {
   return this->filename_;

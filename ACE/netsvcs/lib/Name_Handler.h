@@ -53,7 +53,7 @@ public:
   typedef int (ACE_Name_Handler::*OPERATION) ();
 
   /// Pointer to a member function of ACE_Naming_Context returning int
-  typedef int (ACE_Naming_Context::*LIST_OP) (ACE_PWSTRING_SET &, const ACE_NS_WString &);
+  typedef int (ACE_Naming_Context::*LIST_OP) (ACE_PWSTRING_SET &, ACE_NS_WString const &);
 
   /// Pointer to a member function of ACE_Name_Handler returning ACE_Name_Request
   typedef ACE_Name_Request (ACE_Name_Handler::*REQUEST) (ACE_NS_WString *);
@@ -99,7 +99,7 @@ protected:
 
   // = Timer hook.
   /// Enable clients to limit the amount of time they wait for a name.
-  virtual int handle_timeout (const ACE_Time_Value &tv, const void *arg);
+  virtual int handle_timeout (ACE_Time_Value const &tv, void const *arg);
 
   /// Ensure dynamic allocation...
   ~ACE_Name_Handler ();
@@ -118,7 +118,7 @@ private:
     // A member function pointer that serves as a factory to create a
     // request that is passed back to the client.
 
-    const char *description_;
+    char const *description_;
     // Name of the operation we're dispatching (used for debugging).
   };
 

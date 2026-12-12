@@ -36,12 +36,12 @@ public:
   /// Destructor
   virtual ~TAO_ECG_Simple_Address_Server () override;
 
-  int init (const char *arg);
+  int init (char const *arg);
 
   // = The RtecUDPAdmin::AddrServer methods
-  virtual void get_addr (const RtecEventComm::EventHeader& header,
+  virtual void get_addr (RtecEventComm::EventHeader const& header,
                          RtecUDPAdmin::UDP_Addr_out addr) override;
-  virtual void get_address (const RtecEventComm::EventHeader& header,
+  virtual void get_address (RtecEventComm::EventHeader const& header,
                             RtecUDPAdmin::UDP_Address_out addr6) override;
 
 protected:

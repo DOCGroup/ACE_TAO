@@ -70,7 +70,7 @@ do_primary_test (CORBA::Object_var &server,
         CORBA::Any::from_string(test_string.in(),30);
       req->sendc(callback.in());
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ACE_ERROR ((LM_ERROR,
                   "Client caught exception: %C\n",ex._name()));
@@ -86,7 +86,7 @@ int do_shutdown_test (CORBA::Object_var &server)
       CORBA::Request_var req = server->_request("shutdown");
       req->invoke();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Client: exception caught during shutdown - ");
       return 1;

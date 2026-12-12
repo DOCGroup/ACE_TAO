@@ -105,7 +105,7 @@ int ClientTask::svc ()
             this->replies_++;
           }
         }
-      catch (const CORBA::NO_IMPLEMENT& )
+      catch (CORBA::NO_IMPLEMENT const& )
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT("Client %d caught full queue exception.\n"),
@@ -115,14 +115,14 @@ int ClientTask::svc ()
             this->nis_++;
           }
         }
-      catch (const CORBA::TRANSIENT& )
+      catch (CORBA::TRANSIENT const& )
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT("Client %d caught transent, retrying.\n"),
                       ndx));
           continue;
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT("Client %d caught other exception. %s\n"),
@@ -178,7 +178,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
               else
                 break;
             }
-          catch (const CORBA::TRANSIENT &)
+          catch (CORBA::TRANSIENT const &)
             {
               ACE_DEBUG ((LM_DEBUG,
                           ACE_TEXT("Client: got a transient exception with %d tries remaining\n"),
@@ -218,7 +218,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       }
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       if (report_exception)
         ex._tao_print_exception (ACE_TEXT("Exception caught:"));

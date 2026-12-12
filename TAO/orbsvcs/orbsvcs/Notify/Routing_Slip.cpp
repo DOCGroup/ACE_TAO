@@ -53,7 +53,7 @@ size_t Routing_Slip::count_enter_deleting_ = 0;
 size_t Routing_Slip::count_enter_terminal_ = 0;
 
 Routing_Slip_Ptr
-Routing_Slip::create (const TAO_Notify_Event::Ptr& event)
+Routing_Slip::create (TAO_Notify_Event::Ptr const& event)
 {
   Routing_Slip * prs;
   ACE_NEW_THROW_EX (prs, Routing_Slip (event), CORBA::NO_MEMORY ());
@@ -141,7 +141,7 @@ Routing_Slip::create (
         }
       }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       ORBSVCS_ERROR ((LM_ERROR,
         ACE_TEXT ("(%P|%t) Routing_Slip::create: Exception reloading event.\n")
@@ -165,7 +165,7 @@ Routing_Slip::set_rspm (Routing_Slip_Persistence_Manager * rspm)
 }
 
 Routing_Slip::Routing_Slip(
-      const TAO_Notify_Event::Ptr& event)
+      TAO_Notify_Event::Ptr const& event)
   : is_safe_ (false)
   , until_safe_ (internals_)
   , this_ptr_ (0)
@@ -210,7 +210,7 @@ Routing_Slip::create_persistence_manager()
   return this->rspm_ != nullptr;
 }
 
-const TAO_Notify_Event::Ptr &
+TAO_Notify_Event::Ptr const &
 Routing_Slip::event () const
 {
   return this->event_;
@@ -697,10 +697,10 @@ Routing_Slip::enter_state_saving (Routing_Slip_Guard & guard)
     TAO_OutputCDR event_cdr;
     this->event_->marshal (event_cdr);
 
-    const ACE_Message_Block *event_mb = event_cdr.begin ();
+    ACE_Message_Block const *event_mb = event_cdr.begin ();
     TAO_OutputCDR rs_cdr;
     marshal (rs_cdr);
-    const ACE_Message_Block *rs_mb = rs_cdr.begin ();
+    ACE_Message_Block const *rs_mb = rs_cdr.begin ();
 
     guard.release ();
     this->rspm_->store (*event_mb, *rs_mb);
@@ -731,7 +731,7 @@ Routing_Slip::enter_state_updating (Routing_Slip_Guard & guard)
 
   TAO_OutputCDR rs_cdr;
   marshal (rs_cdr);
-  const ACE_Message_Block *rs_mb = rs_cdr.begin ();
+  ACE_Message_Block const *rs_mb = rs_cdr.begin ();
   guard.release ();
 
   ACE_ASSERT (this->rspm_ != nullptr);
@@ -891,7 +891,7 @@ Routing_Slip::unmarshal (TAO_Notify_EventChannelFactory &ecf, TAO_InputCDR & cdr
           }
         }
       }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
       {
         // @@todo should we log this?
         // just ignore failures

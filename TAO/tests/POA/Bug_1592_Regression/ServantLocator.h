@@ -47,15 +47,15 @@ public:
   ServantLocator (CORBA::ORB_ptr orb);
 
   virtual PortableServer::Servant preinvoke (
-      const PortableServer::ObjectId & oid,
+      PortableServer::ObjectId const & oid,
       PortableServer::POA_ptr adapter,
-      const char * operation,
+      char const * operation,
       PortableServer::ServantLocator::Cookie & the_cookie);
 
   virtual void postinvoke (
-      const PortableServer::ObjectId & oid,
+      PortableServer::ObjectId const & oid,
       PortableServer::POA_ptr adapter,
-      const char * operation,
+      char const * operation,
       PortableServer::ServantLocator::Cookie the_cookie,
       PortableServer::Servant the_servant);
 

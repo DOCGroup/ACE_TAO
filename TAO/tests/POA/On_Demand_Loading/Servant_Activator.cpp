@@ -23,7 +23,7 @@ ServantActivator_i::ServantActivator_i (CORBA::ORB_ptr orb)
 // This method associates an servant with the ObjectID.
 
 PortableServer::Servant
-ServantActivator_i::incarnate (const PortableServer::ObjectId &oid,
+ServantActivator_i::incarnate (PortableServer::ObjectId const &oid,
                                PortableServer::POA_ptr poa)
 {
   // Convert ObjectId to String.
@@ -44,7 +44,7 @@ ServantActivator_i::incarnate (const PortableServer::ObjectId &oid,
 // entire POA is is deactivated or destroyed.
 
 void
-ServantActivator_i::etherealize (const PortableServer::ObjectId &oid,
+ServantActivator_i::etherealize (PortableServer::ObjectId const &oid,
                                  PortableServer::POA_ptr,
                                  PortableServer::Servant servant,
                                  CORBA::Boolean,
@@ -63,8 +63,8 @@ ServantActivator_i::etherealize (const PortableServer::ObjectId &oid,
 // ObjectId is <dllname:factory_function>.
 
 PortableServer::ObjectId_var
-ServantActivator_i::create_dll_object_id (const char *dllname,
-                                          const char *factory_function)
+ServantActivator_i::create_dll_object_id (char const *dllname,
+                                          char const *factory_function)
 {
   return this->servant_manager_.create_dll_object_id (dllname,
                                                       factory_function);

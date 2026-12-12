@@ -5,4 +5,4 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-static const ACE_TCHAR *rendezvous = ACE_DEFAULT_RENDEZVOUS;
+static ACE_TCHAR const *rendezvous = ACE_DEFAULT_RENDEZVOUS;

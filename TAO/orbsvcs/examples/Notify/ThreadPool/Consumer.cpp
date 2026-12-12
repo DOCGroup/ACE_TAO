@@ -117,14 +117,14 @@ TAO_Notify_ThreadPool_Consumer::disconnect ()
 }
 
 void
-TAO_Notify_ThreadPool_Consumer::offer_change (const CosNotification::EventTypeSeq & /*added*/,
-                               const CosNotification::EventTypeSeq & /*removed*/)
+TAO_Notify_ThreadPool_Consumer::offer_change (CosNotification::EventTypeSeq const & /*added*/,
+                               CosNotification::EventTypeSeq const & /*removed*/)
 {
   // No-Op.
 }
 
 void
-TAO_Notify_ThreadPool_Consumer::push_structured_event (const CosNotification::StructuredEvent & /*notification*/)
+TAO_Notify_ThreadPool_Consumer::push_structured_event (CosNotification::StructuredEvent const & /*notification*/)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
 

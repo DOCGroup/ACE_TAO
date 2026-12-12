@@ -76,7 +76,7 @@ ACE_Thread::spawn (ACE_THR_FUNC func,
                    void *thr_stack,
                    size_t thr_stack_size,
                    ACE_Thread_Adapter *thread_adapter,
-                   const char **thr_name)
+                   char const **thr_name)
 {
   ACE_TRACE ("ACE_Thread::spawn");
 
@@ -146,7 +146,7 @@ ACE_Thread::setconcurrency (int new_level)
 
 ACE_INLINE int
 ACE_Thread::sigsetmask (int how,
-                        const sigset_t *sigset,
+                        sigset_t const *sigset,
                         sigset_t *osigset)
 {
   ACE_TRACE ("ACE_Thread::sigsetmask");

@@ -54,7 +54,7 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 private:
-  ACE_Node (const T &i, ACE_Node<T, C> *n);
+  ACE_Node (T const &i, ACE_Node<T, C> *n);
   ACE_Node (ACE_Node<T, C> *n = nullptr, int = 0);
   ACE_Node (const ACE_Node<T, C> &n);
 private:

@@ -38,7 +38,7 @@ public:
   ACE_PushConsumer_Adapter (TARGET *target);
 
   /// Forwards to target_.
-  virtual void push (const RtecEventComm::EventSet& events);
+  virtual void push (RtecEventComm::EventSet const& events);
 
   /// Forwards to target_.
   virtual void disconnect_push_consumer ();

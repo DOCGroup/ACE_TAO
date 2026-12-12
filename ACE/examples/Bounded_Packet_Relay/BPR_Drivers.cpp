@@ -484,10 +484,10 @@ Bounded_Packet_Relay::queue_lwm (ACE_UINT32 lwm)
 
 // Returns string corresponding to current status.
 
-const char *
+char const *
 Bounded_Packet_Relay::status_msg ()
 {
-  const char *status_msg;
+  char const *status_msg;
   switch (status_)
     {
       case UN_INITIALIZED:

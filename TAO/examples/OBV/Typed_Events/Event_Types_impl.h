@@ -183,7 +183,7 @@ class Log_Msg_impl : public virtual OBV_Log_Msg,
 {
 public:
   Log_Msg_impl ();
-  Log_Msg_impl (CORBA::Short urgency_p, const char *message_p);
+  Log_Msg_impl (CORBA::Short urgency_p, char const *message_p);
   virtual ~Log_Msg_impl ();
   virtual ::CORBA::ValueBase *_copy_value ();
 

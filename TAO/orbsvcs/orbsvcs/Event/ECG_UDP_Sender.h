@@ -75,10 +75,10 @@ public:
               RtecEventChannelAdmin::ProxyPushSupplier_ptr proxy);
 
   TAO_ECG_UDP_Sender_Disconnect_Command (
-              const TAO_ECG_UDP_Sender_Disconnect_Command & rhs);
+              TAO_ECG_UDP_Sender_Disconnect_Command const & rhs);
 
   TAO_ECG_UDP_Sender_Disconnect_Command &
-   operator= (const TAO_ECG_UDP_Sender_Disconnect_Command & rhs);
+   operator= (TAO_ECG_UDP_Sender_Disconnect_Command const & rhs);
 
   void execute ();
 
@@ -137,7 +137,7 @@ public:
    * necessary, the EC must have reconnects enabled in order for this
    * method to succeed.
    */
-  void connect (const RtecEventChannelAdmin::ConsumerQOS &sub);
+  void connect (RtecEventChannelAdmin::ConsumerQOS const &sub);
 
   /// Deactivate from POA and disconnect from EC, if necessary.  Shut
   /// down all sender components.
@@ -168,7 +168,7 @@ public:
   /// Invokes shutdown (), which may result in the object being deleted, if
   /// refcounting is used to manage its lifetime.
   virtual void disconnect_push_consumer () override;
-  virtual void push (const RtecEventComm::EventSet &events) override;
+  virtual void push (RtecEventComm::EventSet const &events) override;
   //@}
 
 protected:
@@ -180,10 +180,10 @@ private:
   /// Helpers for the connect() method.
   //@{
   // Establishes connection to the Event Channel for the first time.
-  void new_connect (const RtecEventChannelAdmin::ConsumerQOS& sub);
+  void new_connect (RtecEventChannelAdmin::ConsumerQOS const& sub);
 
   // Updates existing connection to the Event Channel.
-  void reconnect (const RtecEventChannelAdmin::ConsumerQOS& sub);
+  void reconnect (RtecEventChannelAdmin::ConsumerQOS const& sub);
   //@}
 
   /// Proxy used to receive events from the Event Channel.

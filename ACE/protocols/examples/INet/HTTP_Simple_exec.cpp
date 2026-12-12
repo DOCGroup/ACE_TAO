@@ -110,19 +110,19 @@ class My_HTTP_RequestHandler
     virtual ~My_HTTP_RequestHandler () {}
 
   protected:
-    virtual void handle_request_error (const ACE::HTTP::URL& url)
+    virtual void handle_request_error (ACE::HTTP::URL const& url)
       {
         std::cout << "ERROR" << std::endl;
         std::cerr << "Failed to handle request for " << url.to_string ().c_str () << std::endl;
       }
 
-    virtual void handle_connection_error (const ACE::HTTP::URL& url)
+    virtual void handle_connection_error (ACE::HTTP::URL const& url)
       {
         std::cout << "ERROR" << std::endl;
         std::cerr << "Failed to set up connection for " << url.to_string ().c_str () << std::endl;
       }
 
-    virtual void after_read (const char_type* /*buffer*/, int length_read)
+    virtual void after_read (char_type const* /*buffer*/, int length_read)
       {
         if (this->read_length_ == 0)
           {

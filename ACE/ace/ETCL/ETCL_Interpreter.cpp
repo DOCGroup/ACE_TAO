@@ -21,7 +21,7 @@ ETCL_Interpreter::~ETCL_Interpreter ()
 }
 
 int
-ETCL_Interpreter::build_tree (const char* constraints)
+ETCL_Interpreter::build_tree (char const* constraints)
 {
   ACE_GUARD_RETURN (ACE_SYNCH_MUTEX,
                     guard,
@@ -46,7 +46,7 @@ ETCL_Interpreter::build_tree (const char* constraints)
 }
 
 int
-ETCL_Interpreter::is_empty_string (const char* str)
+ETCL_Interpreter::is_empty_string (char const* str)
 {
   int return_value = 0;
 

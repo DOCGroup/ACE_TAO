@@ -3,7 +3,7 @@
 #include "ace/Log_Msg.h"
 
 Client_Request_Interceptor::
-Client_Request_Interceptor (const char *id)
+Client_Request_Interceptor (char const *id)
   : myname_ ("Client_Request_Interceptor"),
     orb_id_ (CORBA::string_dup (id))
 {
@@ -49,7 +49,7 @@ Client_Request_Interceptor::receive_reply (
       IOP::ServiceContext_var sc =
         ri->get_reply_service_context (IOP::RTCorbaPriority);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
 

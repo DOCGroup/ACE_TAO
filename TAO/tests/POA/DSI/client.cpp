@@ -18,7 +18,7 @@
 #include "ace/OS_NS_string.h"
 
 static char *IOR = 0;
-static const ACE_TCHAR *IOR_file = 0;
+static ACE_TCHAR const *IOR_file = 0;
 static int shutdown_server = 0;
 
 static int
@@ -139,7 +139,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Database::NamedValue &second =
         employee_attributes[1];
 
-      const char *name = "irfan";
+      char const *name = "irfan";
       CORBA::Long id = 555;
 
       first.name = CORBA::string_dup ("name");
@@ -195,7 +195,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (str);
       return -1;

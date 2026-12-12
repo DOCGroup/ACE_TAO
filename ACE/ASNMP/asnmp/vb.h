@@ -74,14 +74,14 @@ public:
 
   /// constructor to initialize the oid
   /// makes a vb with oid portion initialized (does not make object valid)
-  Vb( const Oid &oid);
+  Vb( Oid const &oid);
 
   /// constructor to initialize the oid
   /// makes a vb with oid portion and value portion initialized, (valid)
-  Vb( const Oid& vb, const SnmpSyntax &val, const SmiUINT32=SNMP_CLASS_SUCCESS);
+  Vb( Oid const& vb, SnmpSyntax const &val, const SmiUINT32=SNMP_CLASS_SUCCESS);
 
   /// copy constructor
-  Vb( const Vb &vb);
+  Vb( Vb const &vb);
 
   /**
    * destructor
@@ -94,15 +94,15 @@ public:
   int valid() const;
 
   /// assignment to another Vb object overloaded
-  Vb& operator=( const Vb &vb);
+  Vb& operator=( Vb const &vb);
 
   /// equivlence operator overloaded
-  friend ASNMP_Export bool operator==( const Vb &lhs, const Vb &rhs);
+  friend ASNMP_Export bool operator==( Vb const &lhs, Vb const &rhs);
 
   //-----[ set oid / get oid part]------------------------------------------
 
   /// set value oid only with another oid
-  void set_oid( const Oid& oid);
+  void set_oid( Oid const& oid);
 
   /// get oid portion
   void get_oid( Oid &oid) const;
@@ -113,28 +113,28 @@ public:
   void set_null();
 
   /// returns 0 on success and a value
-  void set_value( const TimeTicks& ticks);
+  void set_value( TimeTicks const& ticks);
 
   /// returns 0 on success and a value
-  void set_value( const Oid& oid);
+  void set_value( Oid const& oid);
 
   /// returns 0 on success and a value
-  void set_value( const Counter32& ctr);
+  void set_value( Counter32 const& ctr);
 
   /// returns 0 on success and a value
-  void set_value( const Counter64& ctr);
+  void set_value( Counter64 const& ctr);
 
   /// returns 0 on success and a value
-  void set_value( const Gauge32& ctr);
+  void set_value( Gauge32 const& ctr);
 
   /// returns 0 on success and a value
-  void set_value( const SnmpUInt32& ctr);
+  void set_value( SnmpUInt32 const& ctr);
 
   /// returns 0 on success and a value
-  void set_value( const SnmpInt32& ctr);
+  void set_value( SnmpInt32 const& ctr);
 
   /// get an octet string object
-  void set_value( const OctetStr& oct_str);
+  void set_value( OctetStr const& oct_str);
 
   //----[ get value ]------------------------------------------------
 
@@ -164,7 +164,7 @@ public:
 
   // escape hatch
   /// for other derived types  that can be casted
-  void set_value( const SnmpSyntax &val);
+  void set_value( SnmpSyntax const &val);
 
   /// gets a general value
   int get_value( SnmpSyntax &val);
@@ -177,13 +177,13 @@ public:
   friend ASNMP_Export void set_exception_status( Vb *vb, const SmiUINT32 status);
 
   /// return fomatted version of this object
-  const char *to_string();
+  char const *to_string();
 
   /// returns a formatted version of the value
-  const char *to_string_value();
+  char const *to_string_value();
 
   /// returns a formatted version of the value
-  const char *to_string_oid();
+  char const *to_string_oid();
 
 protected:
   /// display vb as  [ oid / value ]

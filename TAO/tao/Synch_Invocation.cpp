@@ -33,7 +33,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace
 {
   int
-  excep_for_type (const char *tid)
+  excep_for_type (char const *tid)
   {
     if (ACE_OS::strcmp (tid, "IDL:omg.org/CORBA/TRANSIENT:1.0") == 0)
       {
@@ -616,7 +616,7 @@ namespace TAO
     bool retry_on_exception = false;
     bool do_forward = false;
 
-    const TAO_ORB_Parameters *orb_params = this->stub ()->orb_core ()->orb_params ();
+    TAO_ORB_Parameters const *orb_params = this->stub ()->orb_core ()->orb_params ();
 
     if (this->retry_state_ &&
         this->retry_state_->forward_on_exception_limit_used () &&

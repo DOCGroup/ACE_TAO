@@ -83,11 +83,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_DEBUG ((LM_DEBUG, "ERROR: Unexpectedly was able to access thread CORBA priority of %d when it hadn't been set\n", i));
           result = -1;
         }
-      catch (const CORBA::INITIALIZE &)
+      catch (CORBA::INITIALIZE const &)
         {
           // This is what should happen
         }
-      catch (const CORBA::Exception & ex)
+      catch (CORBA::Exception const & ex)
         {
           ex._tao_print_exception ("ERROR: Unexpected exception type accessing thread CORBA priority when it hadn't been set: ");
           result = -1;
@@ -107,11 +107,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_DEBUG ((LM_DEBUG, "ERROR: Unexpectedly was able to set a thread CORBA priority\n"));
           result = -1;
         }
-      catch (const CORBA::BAD_PARAM &)
+      catch (CORBA::BAD_PARAM const &)
         {
           // This is what should happen
         }
-      catch (const CORBA::Exception & ex)
+      catch (CORBA::Exception const & ex)
         {
           ex._tao_print_exception ("ERROR: Unexpected exception type setting an invalid CORBA priority");
           result = -1;
@@ -122,7 +122,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           result = -1;
         }
     }
-  catch (const CORBA::Exception & ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("ERROR: Unexpected exception ");
       result = -1;

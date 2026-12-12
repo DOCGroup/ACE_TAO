@@ -150,8 +150,8 @@ TAO_Notify_FilterAdmin::save_persistent (TAO_Notify::Topology_Saver& saver)
 }
 
 TAO_Notify::Topology_Object*
-TAO_Notify_FilterAdmin::load_child (const ACE_CString &type, CORBA::Long id,
-  const TAO_Notify::NVPList& attrs)
+TAO_Notify_FilterAdmin::load_child (ACE_CString const &type, CORBA::Long id,
+  TAO_Notify::NVPList const& attrs)
 {
   if (type == "filter")
   {

@@ -3,8 +3,8 @@
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
-const ACE_TCHAR *corbaloc_arg = ACE_TEXT("corbaloc:iiop:1.0@localhost:12000/ObjectName");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *corbaloc_arg = ACE_TEXT("corbaloc:iiop:1.0@localhost:12000/ObjectName");
 int nthreads = 5;
 int niterations = 5;
 int server_shutdown = 0;
@@ -144,7 +144,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                         }
                     }
                 }
-              catch (const CORBA::Exception&)
+              catch (CORBA::Exception const&)
                 {
                   // ACE_DEBUG ((LM_DEBUG, "caught exception\n", corbaloc_arg));
                 }
@@ -165,7 +165,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;
@@ -195,7 +195,7 @@ Client::validate_connection ()
         {
           this->server_->test_method (j);
         }
-      catch (const CORBA::Exception&){}
+      catch (CORBA::Exception const&){}
     }
 }
 
@@ -215,7 +215,7 @@ Client::svc ()
                         i));
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("MT_Client: exception raised");
     }

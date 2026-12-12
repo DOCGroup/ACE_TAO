@@ -6,9 +6,9 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/Get_Opt.h"
 
-const char *location1 = "MyLocation 1";
-const char *location2 = "MyLocation 2";
-const char *location3 = "MyLocation 3";
+char const *location1 = "MyLocation 1";
+char const *location2 = "MyLocation 2";
+char const *location3 = "MyLocation 3";
 
 const ACE_TCHAR* group_file = ACE_TEXT ("group.ior");
 const ACE_TCHAR* factory1_ior = ACE_TEXT ("file://factory1.ior");
@@ -39,7 +39,7 @@ LB_server::run ()
       //    this->orb_->perform_work (&period);
       //  }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught while running LB_server\n");
       return -1;
@@ -59,7 +59,7 @@ LB_server::destroy ()
 
       this->orb_->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Exception caught while destroying LB_server\n");
@@ -69,7 +69,7 @@ LB_server::destroy ()
 }
 
 int
-LB_server::write_ior_to_file (const char *ior, const char * ior_file)
+LB_server::write_ior_to_file (char const *ior, char const * ior_file)
 {
   FILE *output_file =
     ACE_OS::fopen (ior_file, "w");
@@ -160,7 +160,7 @@ LB_server::init ()
 
       this->create_object_group (location1, location2, location3);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception raised in LB_server::init()");
       return -1;
@@ -174,7 +174,7 @@ LB_server::create_object_group (const char *loc_1, const char *loc_2, const char
 {
   try
     {
-      const char *repository_id = "IDL:Test/Simple:1.0";
+      char const *repository_id = "IDL:Test/Simple:1.0";
 
       CORBA::Object_var obj = this->orb_->string_to_object (factory1_ior);
       PortableGroup::GenericFactory_var factory1_obj =
@@ -259,7 +259,7 @@ LB_server::create_object_group (const char *loc_1, const char *loc_2, const char
 
       this->write_ior_to_file (ior.in (), ACE_TEXT_ALWAYS_CHAR (group_file));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Exception raised while creating object group");

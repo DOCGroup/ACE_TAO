@@ -121,7 +121,7 @@ struct CDR_Test_Types
   CORBA::Octet o;
   CORBA::Short s;
   CORBA::Long l;
-  const char* str;
+  char const* str;
   CORBA::Double d;
   CORBA::Any any;
 
@@ -192,7 +192,7 @@ test_put (TAO_OutputCDR &cdr, CDR_Test_Types &test_types)
 }
 
 static int
-test_get (TAO_InputCDR &cdr, const CDR_Test_Types &test_types)
+test_get (TAO_InputCDR &cdr, CDR_Test_Types const &test_types)
 {
   CORBA::Octet xo;
   CORBA::Short xs;
@@ -360,7 +360,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               }
 
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Basic_Types");
       return 1;

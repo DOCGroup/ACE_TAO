@@ -36,9 +36,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         quiet = false,
         rebind = false,
         context = false;
-      const ACE_TCHAR
+      ACE_TCHAR const
         *const pname = argv[0];
-      const ACE_TCHAR *nameService = 0;
+      ACE_TCHAR const *nameService = 0;
       ACE_TCHAR kindsep = ACE_TEXT('.');
       ACE_TCHAR ctxsep[] = ACE_TEXT("/");
       ACE_TCHAR *name = 0;

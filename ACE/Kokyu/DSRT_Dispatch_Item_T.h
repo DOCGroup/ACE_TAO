@@ -40,11 +40,11 @@ namespace Kokyu
     ACE_Time_Value insertion_time_;
 
   public:
-    DSRT_Dispatch_Item (Guid_t guid, const DSRT_QoSDescriptor&);
+    DSRT_Dispatch_Item (Guid_t guid, DSRT_QoSDescriptor const&);
 
-    DSRT_Dispatch_Item (const DSRT_Dispatch_Item &) = delete;
+    DSRT_Dispatch_Item (DSRT_Dispatch_Item const &) = delete;
     DSRT_Dispatch_Item (DSRT_Dispatch_Item &&) = delete;
-    DSRT_Dispatch_Item &operator= (const DSRT_Dispatch_Item &) = delete;
+    DSRT_Dispatch_Item &operator= (DSRT_Dispatch_Item const &) = delete;
     DSRT_Dispatch_Item &operator= (DSRT_Dispatch_Item &&) = delete;
 
     /// Get the guid.
@@ -63,7 +63,7 @@ namespace Kokyu
     ACE_Time_Value insertion_time ();
 
     /// Set the insertion time.
-    void insertion_time (const ACE_Time_Value&);
+    void insertion_time (ACE_Time_Value const&);
   };
 
   /**
@@ -84,7 +84,7 @@ namespace Kokyu
                             *p = 0);
 
     DSRT_Dispatch_Item_var (
-         const DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits> &r);
+         DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits> const &r);
   };
 }
 

@@ -34,13 +34,13 @@ namespace ACE
       }
 
     ACE_INLINE
-    const ACE_Array<ACE_CString>& Response::response () const
+    ACE_Array<ACE_CString> const& Response::response () const
       {
         return this->response_;
       }
 
     ACE_INLINE
-    Response& Response::operator <<(const ACE_CString& line)
+    Response& Response::operator <<(ACE_CString const& line)
       {
         ACE_Array<ACE_CString>::size_type n =
             this->response_.size ();

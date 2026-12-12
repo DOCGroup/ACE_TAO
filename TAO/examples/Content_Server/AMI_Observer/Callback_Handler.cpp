@@ -5,7 +5,7 @@
 #include "ace/Log_Msg.h"
 #include "Callback_Handler.h"
 
-Callback_Handler::Callback_Handler (const char *pathname,
+Callback_Handler::Callback_Handler (char const *pathname,
                                     Web_Server::Callback_ptr client_callback)
   : file_ (ACE_TEXT_CHAR_TO_TCHAR(pathname)),
     file_io_ (),
@@ -88,7 +88,7 @@ Callback_Handler::next_chunk_excep
 
       excep_holder->raise_exception ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         ACE_TEXT ("Exception occurred during ")

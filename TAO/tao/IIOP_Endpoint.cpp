@@ -28,7 +28,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_IIOP_Endpoint::TAO_IIOP_Endpoint (const ACE_INET_Addr &addr,
+TAO_IIOP_Endpoint::TAO_IIOP_Endpoint (ACE_INET_Addr const &addr,
                                       int use_dotted_decimal_addresses)
   : TAO_Endpoint (IOP::TAG_INTERNET_IOP)
   , host_ ()
@@ -45,9 +45,9 @@ TAO_IIOP_Endpoint::TAO_IIOP_Endpoint (const ACE_INET_Addr &addr,
   this->set (addr, use_dotted_decimal_addresses);
 }
 
-TAO_IIOP_Endpoint::TAO_IIOP_Endpoint (const char *host,
+TAO_IIOP_Endpoint::TAO_IIOP_Endpoint (char const *host,
                                       CORBA::UShort port,
-                                      const ACE_INET_Addr &addr,
+                                      ACE_INET_Addr const &addr,
                                       CORBA::Short priority)
   : TAO_Endpoint (IOP::TAG_INTERNET_IOP, priority)
   , host_ ()
@@ -79,7 +79,7 @@ TAO_IIOP_Endpoint::TAO_IIOP_Endpoint ()
 {
 }
 
-TAO_IIOP_Endpoint::TAO_IIOP_Endpoint (const char *host,
+TAO_IIOP_Endpoint::TAO_IIOP_Endpoint (char const *host,
                                       CORBA::UShort port,
                                       CORBA::Short priority)
   : TAO_Endpoint (IOP::TAG_INTERNET_IOP, priority)
@@ -98,7 +98,7 @@ TAO_IIOP_Endpoint::TAO_IIOP_Endpoint (const char *host,
 }
 
 TAO_IIOP_Endpoint &
-TAO_IIOP_Endpoint::operator= (const TAO_IIOP_Endpoint &other)
+TAO_IIOP_Endpoint::operator= (TAO_IIOP_Endpoint const &other)
 {
   if (this != std::addressof(other))
     {
@@ -116,7 +116,7 @@ TAO_IIOP_Endpoint::operator= (const TAO_IIOP_Endpoint &other)
   return *this;
 }
 
-TAO_IIOP_Endpoint::TAO_IIOP_Endpoint (const TAO_IIOP_Endpoint &rhs)
+TAO_IIOP_Endpoint::TAO_IIOP_Endpoint (TAO_IIOP_Endpoint const &rhs)
   : TAO_Endpoint (rhs.tag_, rhs.priority_)
   , host_ (rhs.host_)
   , port_ (rhs.port_)
@@ -132,7 +132,7 @@ TAO_IIOP_Endpoint::TAO_IIOP_Endpoint (const TAO_IIOP_Endpoint &rhs)
 }
 
 int
-TAO_IIOP_Endpoint::set (const ACE_INET_Addr &addr,
+TAO_IIOP_Endpoint::set (ACE_INET_Addr const &addr,
                         int use_dotted_decimal_addresses)
 {
   char tmp_host[MAXHOSTNAMELEN + 1];
@@ -152,7 +152,7 @@ TAO_IIOP_Endpoint::set (const ACE_INET_Addr &addr,
                       ACE_TEXT ("cannot determine hostname")));
         }
 
-      const char *tmp = addr.get_host_addr ();
+      char const *tmp = addr.get_host_addr ();
       if (tmp == nullptr)
         {
           if (TAO_debug_level > 0)
@@ -210,8 +210,8 @@ TAO_IIOP_Endpoint::addr_to_string (char *buffer, size_t length)
   return 0;
 }
 
-const char *
-TAO_IIOP_Endpoint::host (const char *h)
+char const *
+TAO_IIOP_Endpoint::host (char const *h)
 {
   this->host_ = h;
 #if defined (ACE_HAS_IPV6)
@@ -266,7 +266,7 @@ TAO_IIOP_Endpoint::next_filtered_i (TAO_IIOP_Endpoint *root,
     {
       if (candidate == 0 || candidate->is_ipv6_decimal())
         return candidate;
-      const ACE_INET_Addr &addr = candidate->object_addr ();
+      ACE_INET_Addr const &addr = candidate->object_addr ();
       bool allowed = addr.get_type () == AF_INET6 &&
         !addr.is_ipv4_mapped_ipv6();
 
@@ -282,7 +282,7 @@ TAO_IIOP_Endpoint::next_filtered_i (TAO_IIOP_Endpoint *root,
       if (want_ipv6 == candidate->is_ipv6_decimal())
         return candidate;
 
-      const ACE_INET_Addr &addr = candidate->object_addr ();
+      ACE_INET_Addr const &addr = candidate->object_addr ();
       bool really_ipv6 = addr.get_type () == AF_INET6 &&
                          !addr.is_ipv4_mapped_ipv6();
       return (want_ipv6 == really_ipv6) ? candidate :
@@ -308,7 +308,7 @@ TAO_IIOP_Endpoint::duplicate ()
   return endpoint;
 }
 
-const ACE_INET_Addr &
+ACE_INET_Addr const &
 TAO_IIOP_Endpoint::object_addr () const
 {
   // The object_addr_ is initialized here, rather than at IOR decode
@@ -384,7 +384,7 @@ TAO_IIOP_Endpoint::object_addr_i () const
 
 TAO_IIOP_Endpoint *
 TAO_IIOP_Endpoint::add_local_endpoint (TAO_IIOP_Endpoint *ep,
-                                       const char *local,
+                                       char const *local,
                                        TAO_IIOP_Profile &profile)
 {
   TAO_IIOP_Endpoint *tmp = static_cast<TAO_IIOP_Endpoint *> (ep->duplicate ());
@@ -410,7 +410,7 @@ TAO_IIOP_Endpoint_get_ip_interfaces (ACE_Vector<ACE_CString> &local_ips)
 #endif /* !ACE_HAS_IPV6 */
   for (size_t i = 0u; i < cnt; ++i)
   {
-    const char *s_if = tmp[i].get_host_addr (buf, sizeof (buf));
+    char const *s_if = tmp[i].get_host_addr (buf, sizeof (buf));
     ACE_ASSERT (s_if != nullptr);
     ACE_CString tmp_if (s_if);
     local_ips.push_back (tmp_if);
@@ -421,7 +421,7 @@ TAO_IIOP_Endpoint_get_ip_interfaces (ACE_Vector<ACE_CString> &local_ips)
 // local helper function for TAO_IIOP_Endpoint::find_preferred_interfaces
 static void
 TAO_IIOP_Endpoint_none_duplicate_insert (
-  const ACE_CString &value,
+  ACE_CString const &value,
   ACE_Vector<ACE_CString> &vector)
 {
   bool found= false;
@@ -442,8 +442,8 @@ TAO_IIOP_Endpoint_none_duplicate_insert (
 // matches the host from our endpoint.
 void
 TAO_IIOP_Endpoint::find_preferred_interfaces (
-  const ACE_CString &host,
-  const ACE_CString &csvPreferred,
+  ACE_CString const &host,
+  ACE_CString const &csvPreferred,
   ACE_Vector<ACE_CString> &preferred)
 {
   // When no preferred interfaces directives are given we can directly return
@@ -494,7 +494,7 @@ TAO_IIOP_Endpoint::find_preferred_interfaces (
         {
           // If it's a match, then it means we need to use any/all
           // local interface(s) that matches wild_local.
-          const char *const wild_local_cstr =  wild_local.c_str ();
+          char const *const wild_local_cstr =  wild_local.c_str ();
           bool found = false;
           for (size_t i = 0u; i < local_ips.size (); ++i)
             {
@@ -532,7 +532,7 @@ TAO_IIOP_Endpoint::find_preferred_interfaces (
 }
 
 CORBA::ULong
-TAO_IIOP_Endpoint::preferred_interfaces (const char *csv,
+TAO_IIOP_Endpoint::preferred_interfaces (char const *csv,
                                          bool enforce,
                                          TAO_IIOP_Profile &profile)
 {
@@ -571,10 +571,10 @@ TAO_IIOP_Endpoint::preferred_interfaces (const char *csv,
 }
 
 CORBA::Boolean
-TAO_IIOP_Endpoint::is_equivalent (const TAO_Endpoint *other_endpoint)
+TAO_IIOP_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
 {
-  const TAO_IIOP_Endpoint *endpoint =
-    dynamic_cast<const TAO_IIOP_Endpoint *> (other_endpoint);
+  TAO_IIOP_Endpoint const *endpoint =
+    dynamic_cast<TAO_IIOP_Endpoint const *> (other_endpoint);
 
   if (endpoint == nullptr)
     return false;
@@ -620,7 +620,7 @@ TAO_IIOP_Endpoint::is_preferred_network () const
           this->preferred_path_.host.in ()[0] != 0);
 }
 
-const char *
+char const *
 TAO_IIOP_Endpoint::preferred_network () const
 {
   return this->preferred_path_.host.in ();

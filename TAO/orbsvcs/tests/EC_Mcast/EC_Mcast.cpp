@@ -172,11 +172,11 @@ ECM_Driver::run (int argc, ACE_TCHAR* argv[])
 
       ec_impl.shutdown ();
     }
-  catch (const CORBA::SystemException& sys_ex)
+  catch (CORBA::SystemException const& sys_ex)
     {
       sys_ex._tao_print_exception ("SYS_EX");
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("NON SYS EX");
     }
@@ -492,7 +492,7 @@ int
 ECM_Driver::parse_name_list (FILE* file,
                              int n,
                              char** names,
-                             const char* error_msg)
+                             char const* error_msg)
 {
   for (int i = 0; i < n; ++i)
     {
@@ -512,7 +512,7 @@ ECM_Driver::parse_name_list (FILE* file,
 
 int
 ECM_Driver::skip_blanks (FILE* file,
-                         const char* error_msg)
+                         char const* error_msg)
 {
   int c;
   // Consume all the blanks.
@@ -625,7 +625,7 @@ ECM_Supplier::ECM_Supplier (ECM_Local_Federation* federation)
 }
 
 void
-ECM_Supplier::open (const char* name,
+ECM_Supplier::open (char const* name,
                     RtecEventChannelAdmin::EventChannel_ptr ec)
 {
   this->supplier_id_ = ACE::crc32 (name);
@@ -697,11 +697,11 @@ ECM_Supplier::supplier_id () const
 }
 
 void
-ECM_Supplier::push (const RtecEventComm::EventSet& events)
+ECM_Supplier::push (RtecEventComm::EventSet const& events)
 {
   for (u_int i = 0; i < events.length (); ++i)
     {
-      const RtecEventComm::Event& e = events[i];
+      RtecEventComm::Event const& e = events[i];
       if (e.header.type != ACE_ES_EVENT_INTERVAL_TIMEOUT)
         continue;
 
@@ -730,7 +730,7 @@ ECM_Consumer::ECM_Consumer (ECM_Local_Federation *federation)
 }
 
 void
-ECM_Consumer::open (const char*,
+ECM_Consumer::open (char const*,
                     RtecEventChannelAdmin::EventChannel_ptr ec,
                     unsigned int *seed)
 {
@@ -758,7 +758,7 @@ ECM_Consumer::connect (unsigned int *seed)
   ACE_ConsumerQOS_Factory qos;
   qos.start_disjunction_group ();
   qos.insert_type (ACE_ES_EVENT_SHUTDOWN, 0);
-  const ECM_Federation* federation = this->federation_->federation ();
+  ECM_Federation const* federation = this->federation_->federation ();
   for (int i = 0; i < federation->consumer_types (); ++i)
     {
       unsigned int x = ACE_OS::rand_r (seed);
@@ -807,7 +807,7 @@ ECM_Consumer::close ()
       this->consumer_admin_ =
         RtecEventChannelAdmin::ConsumerAdmin::_nil ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       this->consumer_admin_ =
         RtecEventChannelAdmin::ConsumerAdmin::_nil ();
@@ -816,7 +816,7 @@ ECM_Consumer::close ()
 }
 
 void
-ECM_Consumer::push (const RtecEventComm::EventSet& events)
+ECM_Consumer::push (RtecEventComm::EventSet const& events)
 {
   ACE_hrtime_t arrival = ACE_OS::gethrtime ();
   this->federation_->consumer_push (arrival, events);
@@ -946,7 +946,7 @@ ECM_Local_Federation::supplier_timeout (RtecEventComm::PushConsumer_ptr consumer
 
 void
 ECM_Local_Federation::consumer_push (ACE_hrtime_t,
-                                     const RtecEventComm::EventSet &event)
+                                     RtecEventComm::EventSet const &event)
 {
   if (event.length () == 0)
     {
@@ -955,7 +955,7 @@ ECM_Local_Federation::consumer_push (ACE_hrtime_t,
 
   for (CORBA::ULong i = 0; i < event.length (); ++i)
     {
-      const RtecEventComm::Event& e = event[i];
+      RtecEventComm::Event const& e = event[i];
 
       this->recv_count_++;
 

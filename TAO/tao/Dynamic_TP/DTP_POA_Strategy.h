@@ -115,9 +115,9 @@ class TAO_Dynamic_TP_Export TAO_DTP_POA_Strategy:
   /// servicing the queue, and performing the actual dispatch logic.
   TAO::CSD::Strategy_Base::DispatchResult dispatch_remote_request_i
     (TAO_ServerRequest&              server_request,
-     const PortableServer::ObjectId& object_id,
+     PortableServer::ObjectId const& object_id,
      PortableServer::POA_ptr         poa,
-     const char*                     operation,
+     char const*                     operation,
      PortableServer::Servant         servant) override;
 
   /// Handle the dispatching of a collocated request.
@@ -127,9 +127,9 @@ class TAO_Dynamic_TP_Export TAO_DTP_POA_Strategy:
   /// servicing the queue, and performing the actual dispatch logic.
   TAO::CSD::Strategy_Base::DispatchResult dispatch_collocated_request_i
     (TAO_ServerRequest&              server_request,
-     const PortableServer::ObjectId& object_id,
+     PortableServer::ObjectId const& object_id,
      PortableServer::POA_ptr         poa,
-     const char*                     operation,
+     char const*                     operation,
      PortableServer::Servant         servant) override;
 
   /// Event - The POA has been activated.
@@ -145,12 +145,12 @@ class TAO_Dynamic_TP_Export TAO_DTP_POA_Strategy:
   /// Event - A servant has been activated
   void servant_activated_event_i
     (PortableServer::Servant servant,
-     const PortableServer::ObjectId& oid) override;
+     PortableServer::ObjectId const& oid) override;
 
   /// Event - A servant has been deactivated
   void servant_deactivated_event_i
     (PortableServer::Servant servant,
-     const PortableServer::ObjectId& oid) override;
+     PortableServer::ObjectId const& oid) override;
 
  private:
   TAO_DTP_POA_Strategy (TAO_DTP_POA_Strategy const &) = delete;

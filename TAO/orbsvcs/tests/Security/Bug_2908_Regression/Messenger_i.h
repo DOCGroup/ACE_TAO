@@ -19,11 +19,11 @@ public:
   // Destructor
   virtual ~Messenger_i ();
 
-  virtual CORBA::Boolean send_message ( const char * user_name,
-                                        const char * subject,
+  virtual CORBA::Boolean send_message ( char const * user_name,
+                                        char const * subject,
                                         char *& message);
 
-  virtual CORBA::Boolean call_message (const char * user_name);
+  virtual CORBA::Boolean call_message (char const * user_name);
 
   virtual void shutdown ();
 

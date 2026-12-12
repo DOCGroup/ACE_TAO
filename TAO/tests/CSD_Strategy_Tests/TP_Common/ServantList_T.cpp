@@ -20,7 +20,7 @@ void
 ServantList<T>::create_and_activate(unsigned                num_servants,
                                     CORBA::ORB_ptr          orb,
                                     PortableServer::POA_ptr poa,
-                                    const ACE_TCHAR*        ior_fname_prefix)
+                                    ACE_TCHAR const*        ior_fname_prefix)
 {
   for (unsigned i = 0; i < num_servants; i++)
     {
@@ -90,7 +90,7 @@ ServantList<T>::deactivate(PortableServer::POA_ptr poa)
 
     poa->deactivate_object(id.in());
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("ServantList_T::deactivate_servant ()");
   }
