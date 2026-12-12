@@ -213,7 +213,7 @@ TAO::SSLIOP::Connection_Handler::open (void *)
 
       ORBSVCS_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("TAO (%P|%t) SSLIOP connection from ")
-                  ACE_TEXT ("client <%s> on [%d]\n"),
+                  ACE_TEXT ("client <%s> on [%H]\n"),
                   client,
                   this->peer ().get_handle ()));
 
@@ -226,7 +226,7 @@ TAO::SSLIOP::Connection_Handler::open (void *)
 
       ORBSVCS_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("TAO (%P|%t) SSLIOP connection accepted from ")
-                  ACE_TEXT ("server <%s> on [%d]\n"),
+                  ACE_TEXT ("server <%s> on [%H]\n"),
                   client,
                   this->get_handle ()));
     }

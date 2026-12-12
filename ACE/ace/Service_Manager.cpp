@@ -325,7 +325,7 @@ ACE_Service_Manager::handle_input (ACE_HANDLE)
   if (this->debug_)
     {
       ACELIB_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("client_stream fd = %d\n"),
+                  ACE_TEXT ("client_stream fd = %H\n"),
                  this->client_stream_.get_handle ()));
       ACE_INET_Addr sa;
 

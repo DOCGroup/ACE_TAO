@@ -97,7 +97,7 @@ int
 ClientSvcHandler::open (void* factory)
 {
   ++iter_;
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%t: client h %d, open for iteration %B\n"),
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%t: client h %H, open for iteration %B\n"),
               this->peer ().get_handle (), this->iter_));
 
   if (ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>::open (factory) == 0)
@@ -109,7 +109,7 @@ ClientSvcHandler::open (void* factory)
       size_t send_len = ACE_OS::strlen (ClientSvcHandler::send_str);
       if (-1 == this->peer().send_n (ClientSvcHandler::send_str, send_len))
         ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%t: client h %d, %p\n"),
+                           ACE_TEXT ("%t: client h %H, %p\n"),
                            this->peer ().get_handle(),
                            ACE_TEXT ("send")),
                           -1);
@@ -130,7 +130,7 @@ ClientSvcHandler::handle_input (ACE_HANDLE handle)
     ssize_t bc;
     bc = this->peer ().recv (buffer, sizeof (buffer));
     ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("%t: client h %d recv %b bytes\n"),
+                ACE_TEXT ("%t: client h %H recv %b bytes\n"),
                 handle,
                 bc));
     if (bc > 0)
@@ -146,7 +146,7 @@ ClientSvcHandler::handle_input (ACE_HANDLE handle)
         if (this->echo_cnt_ == 0)
           {
             ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("%t: client h %d end of echo\n"),
+                        ACE_TEXT ("%t: client h %H end of echo\n"),
                         handle));
             return -1;
           }
@@ -154,28 +154,28 @@ ClientSvcHandler::handle_input (ACE_HANDLE handle)
         // Not done yet; send more data and resched timer.
         size_t send_len = ACE_OS::strlen (ClientSvcHandler::send_str);
         if (-1 == this->peer().send_n (ClientSvcHandler::send_str, send_len))
-          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%t: client h %d: %p\n"),
-                             ACE_TEXT ("resending")),
+          ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%t: client h %H: %p\n"),
+                             handle, ACE_TEXT ("resending")),
                             -1);
         this->timer_ = reactor ()->schedule_timer (this, nullptr, MAX_CLIENT_TIMEOUT);
       }
     else if (bc == 0) // Socket was closed by server
       {
         ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%t: client h %d: closed by server\n"),
+                           ACE_TEXT ("%t: client h %H: closed by server\n"),
                            handle),
                           -1);
       }
     else if (errno == EWOULDBLOCK) // no data ready on socket
       {
         ACE_ERROR_RETURN ((LM_DEBUG,
-                           ACE_TEXT ("%t: client h %d: recv no data\n"),
+                           ACE_TEXT ("%t: client h %H: recv no data\n"),
                            handle),
                           0);
       }
     else
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%t: client h %d: %p\n"),
+                         ACE_TEXT ("%t: client h %H: %p\n"),
                          handle,
                          ACE_TEXT ("send")),
                         -1);
@@ -187,7 +187,7 @@ int
 ClientSvcHandler::handle_timeout (const ACE_Time_Value &, const void*)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("%t: client h %d: timeout\n"),
+              ACE_TEXT ("%t: client h %H: timeout\n"),
               this->peer ().get_handle ()));
   reactor()->remove_handler (this, ACE_Event_Handler::ALL_EVENTS_MASK);
   return 0;
@@ -197,7 +197,7 @@ int
 ClientSvcHandler::handle_close (ACE_HANDLE handle, ACE_Reactor_Mask mask)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("%t: client h %d handle_close\n"),
+              ACE_TEXT ("%t: client h %H handle_close\n"),
               handle));
 
   // If not done iterating, just close the socket and reopen the connection.
@@ -216,7 +216,7 @@ ClientSvcHandler::handle_close (ACE_HANDLE handle, ACE_Reactor_Mask mask)
 int
 ServerSvcHandler::open (void* factory)
 {
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%t: server h %d open\n"),
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%t: server h %H open\n"),
               this->peer ().get_handle ()));
 
   return ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>::open (factory);
@@ -225,7 +225,7 @@ ServerSvcHandler::open (void* factory)
 int
 ServerSvcHandler::handle_input (ACE_HANDLE handle)
 {
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%t: server h %d input\n"), handle));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%t: server h %H input\n"), handle));
 
   // Receive whatever is here and send it back.
   char buffer[ACE_DEFAULT_MAX_SOCKET_BUFSIZ];
@@ -234,19 +234,19 @@ ServerSvcHandler::handle_input (ACE_HANDLE handle)
   if (bc > 0)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("%t: server h %d recv %b bytes\n"),
+                  ACE_TEXT ("%t: server h %H recv %b bytes\n"),
                   handle,
                   bc));
       if (-1 == this->peer ().send_n (buffer, bc))
         ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%t: server h %d: %p\n"),
+                           ACE_TEXT ("%t: server h %H: %p\n"),
                            handle, ACE_TEXT ("send")),
                           -1);
     }
   else if (bc == 0 || errno == ECONNRESET) // Socket was closed by client
     {
       ACE_ERROR_RETURN ((LM_DEBUG,
-                         ACE_TEXT ("%t: server h %d: closed by client\n"),
+                         ACE_TEXT ("%t: server h %H: closed by client\n"),
                          handle),
                         -1);
     }
@@ -255,12 +255,12 @@ ServerSvcHandler::handle_input (ACE_HANDLE handle)
       // The reactor shouldn't call back for input if there's no data, so
       // log an error, but keep running.
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("%t: server h %d: recv no data\n"),
+                         ACE_TEXT ("%t: server h %H: recv no data\n"),
                          handle),
                         0);
     }
   else
-    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%t: server h %d: %p\n"),
+    ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("%t: server h %H: %p\n"),
                        handle,
                        ACE_TEXT ("recv")),
                       -1);
@@ -271,7 +271,7 @@ ServerSvcHandler::handle_input (ACE_HANDLE handle)
 int
 ServerSvcHandler::handle_close(ACE_HANDLE handle, ACE_Reactor_Mask mask)
 {
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%t: server h %d: handle_close\n"), handle));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("%t: server h %H: handle_close\n"), handle));
   return ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>::handle_close (handle,
                                                                          mask);
 }

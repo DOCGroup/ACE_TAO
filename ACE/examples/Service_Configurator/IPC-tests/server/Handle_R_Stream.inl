@@ -124,7 +124,7 @@ Handle_R_Stream::handle_input (ACE_HANDLE)
                     ) == -1)
     return -1;
   else
-    ACE_DEBUG ((LM_INFO, "new_remote_stream fd = %d\n",
+    ACE_DEBUG ((LM_INFO, "new_remote_stream fd = %H\n",
                this->new_remote_stream.get_handle ()));
 
   ACE_INET_Addr sa;

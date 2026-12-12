@@ -116,7 +116,7 @@ Accept_Handler::handle_input (ACE_HANDLE h)
   if (ch == 0)
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("(%P|%t) Server Accept_Handler::handle_input, ")
-                       ACE_TEXT ("unknown handle %d\n") ,h),
+                       ACE_TEXT ("unknown handle %H\n") ,h),
                       -1);
   int result = (*ch)->pre_recv();
   if (result == 0)
@@ -135,7 +135,7 @@ Accept_Handler::handle_input (ACE_HANDLE h)
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%P|%t) Server Accept_Handler::handle_input ")
-                      ACE_TEXT ("Creating new stream handler for %d\n"),
+                      ACE_TEXT ("Creating new stream handler for %H\n"),
                       stream->get_handle()));
           Stream_Handler *sh = new Stream_Handler(*stream);
           session->handler (sh);
@@ -143,7 +143,7 @@ Accept_Handler::handle_input (ACE_HANDLE h)
       else
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("(%P|%t) Server Accept_Handler::handle_input ")
-                    ACE_TEXT ("There is already a handler for %d\n"),
+                    ACE_TEXT ("There is already a handler for %H\n"),
                     stream->get_handle()));
 
       if ((*ch)->state() == ACE::HTBP::Channel::Data_Queued)
@@ -178,7 +178,7 @@ Stream_Handler::handle_input (ACE_HANDLE h)
   buffer[n] = 0;
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%P|%t) Server Stream_Handler::handle_input ")
-              ACE_TEXT (" (%d) read %b:\n%C\n"),
+              ACE_TEXT (" (%H) read %b:\n%C\n"),
               h, n, buffer));
 
   const char *tok_loc = ACE_OS::strstr (buffer, "goodbye");
@@ -190,7 +190,7 @@ Stream_Handler::handle_input (ACE_HANDLE h)
       if (ch != 0)
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("(%P|%t) Server Stream_Handler::handle_input ")
-                    ACE_TEXT ("Sending reply on %d\n"),
+                    ACE_TEXT ("Sending reply on %H\n"),
                     ch->ace_stream().get_handle()));
       else
         ACE_DEBUG ((LM_DEBUG,

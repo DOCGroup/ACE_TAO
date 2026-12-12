@@ -860,7 +860,7 @@ Server::handle_read_stream (const ACE_Asynch_Read_Stream::Result &result)
                     ACE_TEXT ("bytes_to_read"),
                     result.bytes_to_read ()));
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("%s = %d\n"),
+                    ACE_TEXT ("%s = %H\n"),
                     ACE_TEXT ("handle"),
                     result.handle ()));
         ACE_DEBUG ((LM_DEBUG,
@@ -960,7 +960,7 @@ Server::handle_write_stream (const ACE_Asynch_Write_Stream::Result &result)
                     ACE_TEXT ("bytes_to_write"),
                     result.bytes_to_write ()));
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("%s = %d\n"),
+                    ACE_TEXT ("%s = %H\n"),
                     ACE_TEXT ("handle"),
                     result.handle ()));
         ACE_DEBUG ((LM_DEBUG,
@@ -1456,7 +1456,7 @@ Client::handle_write_stream (const ACE_Asynch_Write_Stream::Result &result)
                     ACE_TEXT ("bytes_to_write"),
                     result.bytes_to_write ()));
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("%s = %d\n"),
+                    ACE_TEXT ("%s = %H\n"),
                     ACE_TEXT ("handle"),
                     result.handle ()));
         ACE_DEBUG ((LM_DEBUG,
@@ -1600,7 +1600,7 @@ Client::handle_read_stream (const ACE_Asynch_Read_Stream::Result &result)
                     ACE_TEXT ("bytes_to_read"),
                     result.bytes_to_read ()));
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("%s = %d\n"),
+                    ACE_TEXT ("%s = %H\n"),
                     ACE_TEXT ("handle"),
                     result.handle ()));
         ACE_DEBUG ((LM_DEBUG,

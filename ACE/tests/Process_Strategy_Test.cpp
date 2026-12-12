@@ -200,7 +200,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                       -1);
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) opening %s on handle %d.\n"),
+              ACE_TEXT ("(%P|%t) opening %s on handle %H.\n"),
               this->filename_,
               this->file_lock_.get_handle ()));
 
@@ -280,7 +280,7 @@ Counting_Service::read ()
   ACE_READ_GUARD_RETURN (ACE_File_Lock, ace_mon, OPTIONS::instance ()->file_lock (), -1);
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) reading on handle %d.\n"),
+              ACE_TEXT ("(%P|%t) reading on handle %H.\n"),
               OPTIONS::instance ()->file_lock ().get_handle ()));
 
   int count;
@@ -316,7 +316,7 @@ Counting_Service::inc ()
                           OPTIONS::instance ()->file_lock (), -1);
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) incrementing on handle %d.\n"),
+              ACE_TEXT ("(%P|%t) incrementing on handle %H.\n"),
               OPTIONS::instance ()->file_lock ().get_handle ()));
 
   int count;
@@ -356,14 +356,12 @@ Counting_Service::handle_input (ACE_HANDLE)
   ACE_Time_Value* timeout = nullptr;
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) reading from peer on %d\n"),
+              ACE_TEXT ("(%P|%t) reading from peer on %H\n"),
               this->peer ().get_handle ()));
   size_t len;
   // Read the PDU length first.
-  ssize_t bytes = this->peer ().recv ((void *) &len,
-                                      sizeof len,
-                                      timeout);
-  if (bytes <= 0)
+  ssize_t bytes = this->peer ().recv_n (&len, sizeof len, timeout);
+  if (bytes != sizeof len || len >= sizeof buf)
     return -1;
 
   bytes = this->peer ().recv (buf, len);
@@ -372,13 +370,12 @@ Counting_Service::handle_input (ACE_HANDLE)
     return -1;
   else
     {
-      buf[len] = '\0';
+      buf[bytes] = '\0';
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) %d bytes of input on %d is %*s\n"),
+                  ACE_TEXT ("(%P|%t) %b bytes of input on %H is %C\n"),
                   bytes,
                   this->peer ().get_handle (),
-                  bytes,
-                  ACE_TEXT_CHAR_TO_TCHAR (buf)));
+                  buf));
       // Read and return the current value in the file.
       if (ACE_OS::strncmp (buf,
                            "read",

@@ -94,7 +94,7 @@ Read_Handler::open (void *)
   started_++;
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) created svc_handler for handle %d ")
+              ACE_TEXT ("(%P|%t) created svc_handler for handle %H ")
               ACE_TEXT ("with priority %d\n"),
               get_handle (),
               priority ()));

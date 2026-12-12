@@ -91,7 +91,7 @@ Dgram_Endpoint::handle_input (ACE_HANDLE)
   ACE_INET_Addr from_addr;
 
   ACE_DEBUG ((LM_DEBUG,
-              "(%P|%t) activity occurred on handle %d!\n",
+              "(%P|%t) activity occurred on handle %H!\n",
               this->endpoint_.get_handle ()));
 
   ssize_t const n = this->endpoint_.recv (buf, sizeof buf, from_addr);

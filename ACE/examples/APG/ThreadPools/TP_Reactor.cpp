@@ -65,7 +65,7 @@ Request_Handler::handle_input (ACE_HANDLE fd)
       ++this->nr_msgs_rcvd_;
 
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) svr input; fd: 0x%x; input: %s\n"),
+                  ACE_TEXT ("(%t) svr input; fd: %H; input: %s\n"),
                   fd,
                   buffer));
       if (ACE_OS::strcmp (buffer, ACE_TEXT ("shutdown")) == 0)
@@ -74,8 +74,8 @@ Request_Handler::handle_input (ACE_HANDLE fd)
     }
   else
     ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%t) Request_Handler: 0x%x peer closed (0x%x)\n"),
-                this, fd));
+                ACE_TEXT ("(%t) Request_Handler: %@ peer closed (%H)\n"),
+                static_cast<void *> (this), fd));
   return -1;
 }
 
@@ -83,14 +83,14 @@ int
 Request_Handler::handle_close (ACE_HANDLE fd, ACE_Reactor_Mask)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) svr close; fd: 0x%x, rcvd %d msgs\n"),
+              ACE_TEXT ("(%t) svr close; fd: %H, rcvd %B msgs\n"),
               fd,
               this->nr_msgs_rcvd_));
 
   if (this->nr_msgs_rcvd_ != cli_req_no)
     ACE_ERROR((LM_ERROR,
-               ACE_TEXT ("(%t) Handler 0x%x: Expected %d messages; got %d\n"),
-               this,
+               ACE_TEXT ("(%t) Handler %@: Expected %B messages; got %B\n"),
+               static_cast<void *> (this),
                cli_req_no,
                this->nr_msgs_rcvd_));
 
@@ -181,7 +181,7 @@ class Client: public ACE_Task_Base
           for (size_t j = 0; j < cli_req_no; j++)
             {
               ACE_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("Sending work to server on handle 0x%x, req %d\n"),
+                          ACE_TEXT ("Sending work to server on handle %H, req %d\n"),
                           stream.get_handle (),
                           j+1));
               if (stream.send_n (arg,
@@ -213,7 +213,7 @@ class Client: public ACE_Task_Base
       const ACE_TCHAR *sbuf = ACE_TEXT ("\011shutdown");
 
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("shutdown stream handle = %x\n"),
+                  ACE_TEXT ("shutdown stream handle = %H\n"),
                   stream.get_handle ()));
 
       if (stream.send_n (sbuf, (ACE_OS::strlen (sbuf) + 1) * sizeof (ACE_TCHAR)) == -1)

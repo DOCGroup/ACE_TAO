@@ -52,8 +52,8 @@ ACE::HTBP::Notifier::handle_input(ACE_HANDLE )
             ACE_ERROR ((LM_ERROR,
                         ACE_TEXT ("(%P|%t) ACE::HTBP::Notifier::handle_input ")
                         ACE_TEXT ("Notifier cannot notify, session has no ")
-                        ACE_TEXT ("handler (%x), or reactor (%x)\n"),
-                        h,this->reactor()));
+                        ACE_TEXT ("handler (%@), or reactor (%@)\n"),
+                        static_cast<void *> (h), static_cast<void *> (this->reactor ())));
         }
       else
         this->channel_->flush_buffer();

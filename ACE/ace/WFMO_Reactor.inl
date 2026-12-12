@@ -75,7 +75,7 @@ ACE_WFMO_Reactor_Handler_Repository::Common_Info::dump () const
               this->event_handler_));
 
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("I/O Handle = %d\n"),
+              ACE_TEXT ("I/O Handle = %H\n"),
               this->io_handle_));
 
   ACELIB_DEBUG ((LM_DEBUG,
@@ -146,7 +146,7 @@ ACE_WFMO_Reactor_Handler_Repository::Current_Info::dump (ACE_HANDLE event_handle
   Common_Info::dump ();
 
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Event Handle = %d\n"),
+              ACE_TEXT ("Event Handle = %H\n"),
               event_handle));
 
   ACELIB_DEBUG ((LM_DEBUG,
@@ -212,7 +212,7 @@ ACE_WFMO_Reactor_Handler_Repository::To_Be_Added_Info::dump () const
   Common_Info::dump ();
 
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Event Handle = %d\n"),
+              ACE_TEXT ("Event Handle = %H\n"),
               this->event_handle_));
 
   ACELIB_DEBUG ((LM_DEBUG,
@@ -276,7 +276,7 @@ ACE_WFMO_Reactor_Handler_Repository::Suspended_Info::dump () const
   Common_Info::dump ();
 
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("Event Handle = %d\n"),
+              ACE_TEXT ("Event Handle = %H\n"),
               this->event_handle_));
 
   ACELIB_DEBUG ((LM_DEBUG,

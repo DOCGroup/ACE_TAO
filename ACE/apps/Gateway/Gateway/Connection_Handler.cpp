@@ -145,7 +145,7 @@ int
 Connection_Handler::handle_close (ACE_HANDLE, ACE_Reactor_Mask)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "(%t) shutting down %s Connection_Handler %d on handle %d\n",
+              "(%t) shutting down %s Connection_Handler %d on handle %H\n",
               this->connection_role () == 'C' ? "Consumer" : "Supplier",
               this->connection_id (),
               this->get_handle ()));
@@ -176,7 +176,7 @@ Connection_Handler::state () const
 int
 Connection_Handler::open (void *)
 {
-  ACE_DEBUG ((LM_DEBUG, "(%t) %s Connection_Handler's handle = %d\n",
+  ACE_DEBUG ((LM_DEBUG, "(%t) %s Connection_Handler's handle = %H\n",
               this->connection_role () == 'C' ? "Consumer" : "Supplier",
               this->peer ().get_handle ()));
 

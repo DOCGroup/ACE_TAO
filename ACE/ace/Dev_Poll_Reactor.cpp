@@ -1229,7 +1229,7 @@ ACE_Dev_Poll_Reactor::dispatch_io_event (Token_Guard &guard)
         else
           {
             ACELIB_ERROR ((LM_ERROR,
-                           ACE_TEXT ("(%t) dispatch_io h %d unknown events 0x%x\n"),
+                           ACE_TEXT ("(%t) dispatch_io h %H unknown events 0x%x\n"),
                            handle, revents));
           }
 
@@ -2421,7 +2421,7 @@ ACE_Dev_Poll_Reactor::dump () const
   ACELIB_DEBUG ((LM_DEBUG,
               ACE_TEXT ("initialized_ = %d"),
               this->initialized_));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("poll_fd_ = %d"), this->poll_fd_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("poll_fd_ = %H"), this->poll_fd_));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("size_ = %u"), this->handler_rep_.size ()));
   ACELIB_DEBUG ((LM_DEBUG,
               ACE_TEXT ("deactivated_ = %d"),

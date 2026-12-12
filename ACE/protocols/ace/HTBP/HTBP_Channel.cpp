@@ -192,7 +192,7 @@ ACE::HTBP::Channel::load_buffer ()
           this->state_ = Closed;
 #if 0
           ACE_ERROR ((LM_ERROR,
-                      "load_buffer[%d] %p\n",
+                      "load_buffer[%H] %p\n",
                       this->ace_stream_.get_handle(),"recv"));
 #endif
         }
@@ -335,7 +335,7 @@ ACE::HTBP::Channel::pre_recv()
       if (ACE::debug())
         ACE_DEBUG ((LM_DEBUG,
                     ACE_TEXT ("(%P|%t) ACE::HTBP::Channel::pre_recv ")
-                    ACE_TEXT("channel[%d] state = %d, %p\n"),
+                    ACE_TEXT("channel[%H] state = %d, %p\n"),
                     this->get_handle(),
                     this->state_,
                     ACE_TEXT("pre_recv")));

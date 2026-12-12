@@ -341,7 +341,7 @@ TAO_IIOP_Connection_Handler::open (void*)
 
       TAOLIB_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("TAO (%P|%t) - IIOP_Connection_Handler::open, IIOP ")
-                  ACE_TEXT ("connection to peer <%s> on [%d]\n"),
+                  ACE_TEXT ("connection to peer <%s> on [%H]\n"),
                   client_addr, this->peer ().get_handle ()));
     }
 
@@ -386,7 +386,7 @@ TAO_IIOP_Connection_Handler::close_connection ()
             {
               TAOLIB_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("TAO (%P|%t) Unable to set ")
-                          ACE_TEXT ("SO_LINGER on %d\n"),
+                          ACE_TEXT ("SO_LINGER on %H\n"),
                           this->peer ().get_handle ()));
             }
         }
@@ -670,7 +670,7 @@ TAO_IIOP_Connection_Handler::abort ()
         {
           TAOLIB_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("TAO (%P|%t) Unable to set ")
-                      ACE_TEXT ("SO_LINGER on %d\n"),
+                      ACE_TEXT ("SO_LINGER on %H\n"),
                       this->peer ().get_handle ()));
         }
     }

@@ -60,7 +60,7 @@ ace_flock_t::dump () const
 
 # if 0
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("handle_ = %u"), this->handle_));
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("handle_ = %H"), this->handle_));
 #   if defined (ACE_WIN32)
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nInternal = %d"),
               this->overlapped_.Internal));
@@ -68,7 +68,7 @@ ace_flock_t::dump () const
               this->overlapped_.InternalHigh));
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nOffsetHigh = %d"),
               this->overlapped_.OffsetHigh));
-  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nhEvent = %d"),
+  ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nhEvent = %H"),
               this->overlapped_.hEvent));
 #   else
   ACELIB_DEBUG ((LM_DEBUG, ACE_TEXT ("\nl_whence = %d"),

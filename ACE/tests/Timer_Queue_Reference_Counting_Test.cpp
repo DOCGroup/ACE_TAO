@@ -102,7 +102,7 @@ Reference_Counted_Event_Handler::handle_close (ACE_HANDLE handle,
 {
   if (debug)
     ACE_DEBUG ((LM_DEBUG,
-                "Reference_Counted_Event_Handler::handle_close() called with handle = %d and masks = %d. "
+                "Reference_Counted_Event_Handler::handle_close() called with handle = %H and masks = %d. "
                 "Reference count is %d\n",
                 handle,
                 masks,
@@ -389,7 +389,7 @@ Simple_Event_Handler::handle_close (ACE_HANDLE handle,
 {
   if (debug)
     ACE_DEBUG ((LM_DEBUG,
-                "Simple_Event_Handler::handle_close() called with handle = %d and masks = %d.\n",
+                "Simple_Event_Handler::handle_close() called with handle = %H and masks = %d.\n",
                 handle,
                 masks));
 

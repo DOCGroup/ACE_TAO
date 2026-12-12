@@ -124,7 +124,7 @@ TAO::HTIOP::Connection_Handler::open (void*)
 
       ORBSVCS_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("TAO (%P|%t) TAO_HTIOP connection to peer ")
-                  ACE_TEXT ("<%s> on %d\n"),
+                  ACE_TEXT ("<%s> on %H\n"),
                   client, this->peer ().get_handle ()));
     }
 
@@ -166,7 +166,7 @@ TAO::HTIOP::Connection_Handler::handle_input (ACE_HANDLE h)
           if (TAO_debug_level > 2)
             ORBSVCS_DEBUG ((LM_DEBUG,
                         ACE_TEXT("TAO::HTIOP::Connection_Handler::handle_input: ")
-                        ACE_TEXT("now binding to %d\n"),
+                        ACE_TEXT("now binding to %H\n"),
                         peer().get_handle()));
         }
       return result;
