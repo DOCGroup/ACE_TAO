@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 /**
  *  @file Routing_Slip.h
  *

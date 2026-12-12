@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 #include "ACEXML/common/Transcode.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_string.h"

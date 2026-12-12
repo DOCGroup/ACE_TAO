@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 /**
  *  @file    Server_Main.cpp
  *

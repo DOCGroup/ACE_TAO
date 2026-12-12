@@ -1,5 +1,3 @@
-/* -*- C++ -*-  */
-
 #include "orbsvcs/SecurityC.h"
 #include "MessengerC.h"
 #include "ace/Get_Opt.h"

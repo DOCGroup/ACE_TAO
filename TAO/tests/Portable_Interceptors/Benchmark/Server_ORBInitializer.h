@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 #ifndef TAO_SERVER_ORB_INITIALIZER_H
 #define TAO_SERVER_ORB_INITIALIZER_H
 #include /**/ "ace/pre.h"

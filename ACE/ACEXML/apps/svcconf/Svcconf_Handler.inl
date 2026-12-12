@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 ACE_INLINE
 ACE_Parsed_Info::ACE_Parsed_Info ()
   : name_ (0),

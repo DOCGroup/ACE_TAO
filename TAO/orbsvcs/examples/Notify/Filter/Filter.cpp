@@ -1,5 +1,3 @@
-/* -*- C++ -*-  */
-
 #include "Filter.h"
 
 #define NOTIFY_FACTORY_NAME "NotifyEventChannelFactory"

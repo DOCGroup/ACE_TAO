@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "Grid_i.h"
 
 // Some Windows compilers don't have min in std namespaces
