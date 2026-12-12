@@ -96,8 +96,8 @@ test_boolean_holder ()
 static int
 test_sargument_initialization ()
 {
-  typedef TAO::SArg_Traits<ACE_InputCDR::to_boolean> Boolean_Traits;
-  typedef TAO::SArg_Traits<CORBA::Long> Long_Traits;
+  using Boolean_Traits = TAO::SArg_Traits<ACE_InputCDR::to_boolean>;
+  using Long_Traits = TAO::SArg_Traits<CORBA::Long>;
 
   Boolean_Traits::ret_val boolean_ret;
   Boolean_Traits::out_arg_val boolean_out;

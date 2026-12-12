@@ -64,7 +64,7 @@ public:
   virtual int handle_close (ACE_HANDLE, ACE_Reactor_Mask);
 };
 
-typedef ACE_Acceptor<Svc_Handler,ACE_SOCK_ACCEPTOR> Acceptor;
+using Acceptor = ACE_Acceptor<Svc_Handler, ACE_SOCK_ACCEPTOR>;
 
 Svc_Handler::Svc_Handler (ACE_Reactor * reactor)
   : ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_SYNCH> (0, 0, reactor)

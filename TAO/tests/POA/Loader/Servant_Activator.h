@@ -37,8 +37,8 @@ public:
    * a symbol in the dll. Invoking the function pointer obtained would
    * get a servant.
    */
-  typedef PortableServer::Servant
-           (*SERVANT_FACTORY) (const PortableServer::ObjectId &oid,
+  using SERVANT_FACTORY = PortableServer::Servant
+           (*) (const PortableServer::ObjectId &oid,
                                PortableServer::POA_ptr poa,
                                CORBA::ORB_ptr orb);
 
@@ -47,8 +47,8 @@ public:
    * in the dll. Invoking the function pointer obtained would then destroy
    * the servant.
    */
-  typedef void
-          (*SERVANT_GARBAGE_COLLECTOR) (const PortableServer::ObjectId &oid,
+  using SERVANT_GARBAGE_COLLECTOR = void
+          (*) (const PortableServer::ObjectId &oid,
                                         PortableServer::POA_ptr,
                                         PortableServer::Servant servant);
 

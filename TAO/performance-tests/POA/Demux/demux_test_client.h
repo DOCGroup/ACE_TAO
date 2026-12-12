@@ -32,7 +32,7 @@ public:
     WORST
   };
 
-  typedef void (*OP_PTR) (Demux_Test_ptr);
+  using OP_PTR = void (*) (Demux_Test_ptr);
 
   struct Operation_DB_Entry
   {
@@ -95,8 +95,8 @@ private:
   CORBA::ULong num_ops_;
 
   /// object references to the Demux_Test objects
-  typedef TAO_Intrusive_Ref_Count_Handle<Demux_Test> Demux_Test_Var;
-  typedef ACE_Vector<Demux_Test_Var> Demux_Test_Container;
+  using Demux_Test_Var = TAO_Intrusive_Ref_Count_Handle<Demux_Test>;
+  using Demux_Test_Container = ACE_Vector<Demux_Test_Var>;
   Demux_Test_Container demux_test_;
 
   /// number of times to invoke the request

@@ -40,9 +40,9 @@ namespace ACE
           {
             public:
               // useful traits
-              typedef StreamHandler<ACE_PEER_STREAM, ACE_SYNCH_USE> this_type;
-              typedef ACE_Svc_Handler<ACE_PEER_STREAM, ACE_SYNCH_USE> base_type;
-              typedef ACE_Message_Queue<ACE_SYNCH_USE> mq_type;
+              using this_type = StreamHandler<ACE_PEER_STREAM, ACE_SYNCH_USE>;
+              using base_type = ACE_Svc_Handler<ACE_PEER_STREAM, ACE_SYNCH_USE>;
+              using mq_type = ACE_Message_Queue<ACE_SYNCH_USE>;
 
               /// Constructor
               StreamHandler (const ACE_Synch_Options &synch_options = ACE_Synch_Options::defaults,
@@ -131,7 +131,7 @@ namespace ACE
                 };
           };
 
-        typedef StreamHandler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>  SockStreamHandler;
+        using SockStreamHandler = StreamHandler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>;
       }
   }
 

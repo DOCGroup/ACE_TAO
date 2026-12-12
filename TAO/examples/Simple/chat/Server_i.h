@@ -55,7 +55,7 @@ private:
   TAO_ORB_Manager orb_manager_;
 
   /// The servant object registered with the orb.
-  typedef TAO_Intrusive_Ref_Count_Handle<Broadcaster_i> Broadcaster_i_var;
+  using Broadcaster_i_var = TAO_Intrusive_Ref_Count_Handle<Broadcaster_i>;
   Broadcaster_i_var broadcaster_i_;
 };
 

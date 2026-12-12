@@ -38,7 +38,7 @@ extern const ACE_TCHAR * IMR_ACTIVATOR_DESCRIPTION;
 class Activator_NT_Service : public ACE_NT_Service
 {
 public:
-  typedef TAO_SYNCH_RECURSIVE_MUTEX MUTEX;
+  using MUTEX = TAO_SYNCH_RECURSIVE_MUTEX;
 
   /// We override <handle_control> because it handles stop requests
   /// privately.
@@ -54,7 +54,7 @@ private:
   friend class ACE_Singleton<Activator_NT_Service, MUTEX>;
 };
 
-typedef ACE_Singleton<Activator_NT_Service, ACE_Mutex> SERVICE;
+using SERVICE = ACE_Singleton<Activator_NT_Service, ACE_Mutex>;
 
 #endif /* ACE_WIN32 && !ACE_LACKS_WIN32_SERVICES */
 

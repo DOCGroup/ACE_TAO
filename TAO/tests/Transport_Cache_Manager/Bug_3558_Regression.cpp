@@ -13,7 +13,7 @@ class mock_ps;
 
 static int global_purged_count = 0;
 
-typedef TAO::Transport_Cache_Manager_T<mock_transport, mock_tdi, mock_ps> TCM;
+using TCM = TAO::Transport_Cache_Manager_T<mock_transport, mock_tdi, mock_ps>;
 
 #include "mock_tdi.h"
 #include "mock_transport.h"

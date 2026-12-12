@@ -143,10 +143,8 @@ private:
   /// Consumer proxy which represents us in EC as a supplier.
   RtecEventChannelAdmin::ProxyPushConsumer_var consumer_;
 
-  typedef TAO_EC_Auto_Command<TAO_ECG_UDP_Sender_Disconnect_Command>
-  Supplier_Proxy_Disconnect;
-  typedef TAO_EC_Auto_Command<TAO_ECG_UDP_Receiver_Disconnect_Command>
-  Consumer_Proxy_Disconnect;
+  using Supplier_Proxy_Disconnect = TAO_EC_Auto_Command<TAO_ECG_UDP_Sender_Disconnect_Command>;
+  using Consumer_Proxy_Disconnect = TAO_EC_Auto_Command<TAO_ECG_UDP_Receiver_Disconnect_Command>;
 
   /// Manages our connection to Supplier Proxy.
   Supplier_Proxy_Disconnect supplier_proxy_disconnect_;

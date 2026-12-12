@@ -37,12 +37,12 @@
 // the ACE_SCANDIR_OS_COMPARATOR.
 extern "C" {
 #if defined (ACE_SCANDIR_CMP_USES_VOIDPTR)
-  typedef int (*ACE_SCANDIR_OS_COMPARATOR)(void *f1, void *f2);
+  using ACE_SCANDIR_OS_COMPARATOR = int (*) (void *f1, void *f2);
 #elif defined (ACE_SCANDIR_CMP_USES_CONST_VOIDPTR)
-  typedef int (*ACE_SCANDIR_OS_COMPARATOR)(const void *f1, const void *f2);
+  using ACE_SCANDIR_OS_COMPARATOR = int (*)(const void *f1, const void *f2);
 #endif /* ACE_SCANDIR_CMP_USES_VOIDPTR */
-  typedef int (*ACE_SCANDIR_COMPARATOR)(const ACE_DIRENT **f1, const ACE_DIRENT **f2);
-  typedef int (*ACE_SCANDIR_SELECTOR)(const ACE_DIRENT *filename);
+  using ACE_SCANDIR_COMPARATOR = int (*)(const ACE_DIRENT **f1, const ACE_DIRENT **f2);
+  using ACE_SCANDIR_SELECTOR = int (*)(const ACE_DIRENT *filename);
 }
 
 /*

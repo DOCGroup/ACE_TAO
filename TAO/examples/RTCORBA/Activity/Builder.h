@@ -23,9 +23,9 @@ class Periodic_Task;
 class Job_i;
 class POA_Holder;
 
-typedef POA_Holder** POA_LIST;
-typedef Periodic_Task** TASK_LIST;
-typedef Job_i** JOB_LIST;
+using POA_LIST = POA_Holder**;
+using TASK_LIST = Periodic_Task**;
+using JOB_LIST = Job_i**;
 
 /**
  * @class Builder

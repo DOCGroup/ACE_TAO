@@ -55,7 +55,7 @@ class DT_Test :public ACE_Task <ACE_SYNCH>
   PortableServer::POA_var root_poa_;
 };
 
-typedef ACE_Singleton <DT_Test, TAO_SYNCH_MUTEX> DT_TEST;
+using DT_TEST = ACE_Singleton <DT_Test, TAO_SYNCH_MUTEX>;
 
 #include /**/ "ace/post.h"
 #endif /*TEST_H*/

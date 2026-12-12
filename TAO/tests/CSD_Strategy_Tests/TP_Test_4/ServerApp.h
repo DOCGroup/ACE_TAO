@@ -48,7 +48,7 @@ class ServerApp : public TestAppBase
     PortableServer::POA_ptr create_poa(CORBA::ORB_ptr orb,
                                        const char* poa_name);
 
-    typedef ServantList<Foo_C_i> ServantListType;
+    using ServantListType = ServantList<Foo_C_i>;
 
     CORBA::ORB_var               orb_;
     PortableServer::POA_var      poa_;

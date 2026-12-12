@@ -28,7 +28,7 @@ namespace FTAPP
 {
   class FT_Creator
   {
-    typedef ACE_Vector<ACE_CString> StringVec;
+    using StringVec = ACE_Vector<ACE_CString>;
    public:
     ///////////////////////////
     // construction/destruction

@@ -70,9 +70,9 @@ class Foo_i : public virtual POA_Foo
     bool active ();
 
   private:
-    typedef ACE_Atomic_Op <TAO_SYNCH_MUTEX, CORBA::Long> AtomicLong;
-    typedef ACE_Atomic_Op <TAO_SYNCH_MUTEX, unsigned> AtomicUnsigned;
-    typedef ACE_Atomic_Op <TAO_SYNCH_MUTEX, bool> AtomicBool;
+    using AtomicLong = ACE_Atomic_Op <TAO_SYNCH_MUTEX, CORBA::Long>;
+    using AtomicUnsigned = ACE_Atomic_Op <TAO_SYNCH_MUTEX, unsigned>;
+    using AtomicBool = ACE_Atomic_Op <TAO_SYNCH_MUTEX, bool>;
 
     AtomicLong value_;
     AtomicUnsigned count_op1_;

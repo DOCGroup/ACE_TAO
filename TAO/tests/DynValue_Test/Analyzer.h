@@ -30,7 +30,7 @@ public:
 
 private:
   /// List of base types.
-  typedef ACE_Array_Base<CORBA::TypeCode_var> BaseTypesList_t;
+  using BaseTypesList_t = ACE_Array_Base<CORBA::TypeCode_var>;
 
   void tab (const char p[])
   {

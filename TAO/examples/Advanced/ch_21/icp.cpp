@@ -31,7 +31,7 @@ struct DeviceState {                // State for a device
     string          location;
     short           nominal_temp;   // For thermostats only
 };
-typedef map<unsigned long, DeviceState> StateMap;
+using StateMap = map<unsigned long, DeviceState>;
 
 //----------------------------------------------------------------
 

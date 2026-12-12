@@ -442,8 +442,7 @@ namespace ACE
                 ACE_Synch_Options sync_opt (ACE_Synch_Options::USE_TIMEOUT | f_reactor,
                                             this->session ()->timeout ());
 
-                typedef ACE_Connector<SessionHolder::session_type::connection_type,
-                                      ACE_SOCK_CONNECTOR> connector_type;
+                using connector_type = ACE_Connector<SessionHolder::session_type::connection_type, ACE_SOCK_CONNECTOR>;
                 connector_type connector;
 
                 // create connection object (stream handler)
@@ -505,8 +504,7 @@ namespace ACE
             ACE_Synch_Options sync_opt (ACE_Synch_Options::USE_TIMEOUT | f_reactor,
                                         this->session ()->timeout ());
 
-            typedef ACE_Oneshot_Acceptor<SessionHolder::session_type::connection_type,
-                                         ACE_SOCK_ACCEPTOR> acceptor_type;
+            using acceptor_type = ACE_Oneshot_Acceptor<SessionHolder::session_type::connection_type, ACE_SOCK_ACCEPTOR>;
             acceptor_type acceptor;
 
             // start data connection acceptor listening and retrieve actual listening address

@@ -138,77 +138,77 @@ Baseline_Lock_Test<LOCK>::test_try_lock ()
   return 0;
 }
 
-typedef Baseline_Lock_Test<ACE_Thread_Mutex> Baseline_Mutex_Test;
+using Baseline_Mutex_Test = Baseline_Lock_Test<ACE_Thread_Mutex>;
 
 ACE_SVC_FACTORY_DECLARE (Baseline_Mutex_Test)
 ACE_SVC_FACTORY_DEFINE (Baseline_Mutex_Test)
 
-typedef Baseline_Lock_Test<ACE_RW_Thread_Mutex> Baseline_RW_Thread_Mutex_Test;
+using Baseline_RW_Thread_Mutex_Test = Baseline_Lock_Test<ACE_RW_Thread_Mutex>;
 
 ACE_SVC_FACTORY_DECLARE (Baseline_RW_Thread_Mutex_Test)
 ACE_SVC_FACTORY_DEFINE (Baseline_RW_Thread_Mutex_Test)
 
-typedef Baseline_Lock_Test<ACE_RW_Mutex> Baseline_RW_Mutex_Test;
+using Baseline_RW_Mutex_Test = Baseline_Lock_Test<ACE_RW_Mutex>;
 
 ACE_SVC_FACTORY_DECLARE (Baseline_RW_Mutex_Test)
 ACE_SVC_FACTORY_DEFINE (Baseline_RW_Mutex_Test)
 
-typedef Baseline_Lock_Test<ACE_Process_Mutex> Baseline_Process_Mutex_Test;
+using Baseline_Process_Mutex_Test = Baseline_Lock_Test<ACE_Process_Mutex>;
 
 ACE_SVC_FACTORY_DECLARE (Baseline_Process_Mutex_Test)
 ACE_SVC_FACTORY_DEFINE (Baseline_Process_Mutex_Test)
 
-typedef Baseline_Lock_Test<ACE_RW_Process_Mutex> Baseline_RW_Process_Mutex_Test;
+using Baseline_RW_Process_Mutex_Test = Baseline_Lock_Test<ACE_RW_Process_Mutex>;
 
 ACE_SVC_FACTORY_DECLARE (Baseline_RW_Process_Mutex_Test)
 ACE_SVC_FACTORY_DEFINE (Baseline_RW_Process_Mutex_Test)
 
-typedef Baseline_Lock_Test<ACE_Null_Mutex> Baseline_Null_Mutex_Test;
+using Baseline_Null_Mutex_Test = Baseline_Lock_Test<ACE_Null_Mutex>;
 
 ACE_SVC_FACTORY_DECLARE (Baseline_Null_Mutex_Test)
 ACE_SVC_FACTORY_DEFINE (Baseline_Null_Mutex_Test)
 
-typedef Baseline_Lock_Test< ACE_Lock_Adapter<ACE_Null_Mutex> > Baseline_Adaptive_Null_Mutex_Test;
+using Baseline_Adaptive_Null_Mutex_Test = Baseline_Lock_Test<ACE_Lock_Adapter<ACE_Null_Mutex>>;
 
 ACE_SVC_FACTORY_DECLARE (Baseline_Adaptive_Null_Mutex_Test)
 ACE_SVC_FACTORY_DEFINE (Baseline_Adaptive_Null_Mutex_Test)
 
-typedef Baseline_Lock_Test<ACE_Recursive_Thread_Mutex> Baseline_Recursive_Mutex_Test;
+using Baseline_Recursive_Mutex_Test = Baseline_Lock_Test<ACE_Recursive_Thread_Mutex>;
 
 ACE_SVC_FACTORY_DECLARE (Baseline_Recursive_Mutex_Test)
 ACE_SVC_FACTORY_DEFINE (Baseline_Recursive_Mutex_Test)
 
-typedef Baseline_Lock_Test< ACE_Lock_Adapter<ACE_Thread_Mutex> > Baseline_Adaptive_Mutex_Test;
+using Baseline_Adaptive_Mutex_Test = Baseline_Lock_Test<ACE_Lock_Adapter<ACE_Thread_Mutex>>;
 
 ACE_SVC_FACTORY_DECLARE (Baseline_Adaptive_Mutex_Test)
 ACE_SVC_FACTORY_DEFINE (Baseline_Adaptive_Mutex_Test)
 
-typedef Baseline_Lock_Test< ACE_Lock_Adapter<ACE_RW_Mutex> > Baseline_Adaptive_RW_Mutex_Test;
+using Baseline_Adaptive_RW_Mutex_Test = Baseline_Lock_Test<ACE_Lock_Adapter<ACE_RW_Mutex>>;
 
 ACE_SVC_FACTORY_DECLARE (Baseline_Adaptive_RW_Mutex_Test)
 ACE_SVC_FACTORY_DEFINE (Baseline_Adaptive_RW_Mutex_Test)
 
-typedef Baseline_Lock_Test< ACE_Lock_Adapter<ACE_Recursive_Thread_Mutex> > Baseline_Adaptive_Recursive_Mutex_Test;
+using Baseline_Adaptive_Recursive_Mutex_Test = Baseline_Lock_Test<ACE_Lock_Adapter<ACE_Recursive_Thread_Mutex>>;
 
 ACE_SVC_FACTORY_DECLARE (Baseline_Adaptive_Recursive_Mutex_Test)
 ACE_SVC_FACTORY_DEFINE (Baseline_Adaptive_Recursive_Mutex_Test)
 
-typedef Baseline_Lock_Test<ACE_Semaphore> Baseline_Semaphore_Test;
+using Baseline_Semaphore_Test = Baseline_Lock_Test<ACE_Semaphore>;
 
 ACE_SVC_FACTORY_DECLARE (Baseline_Semaphore_Test)
 ACE_SVC_FACTORY_DEFINE (Baseline_Semaphore_Test)
 
-typedef Baseline_Lock_Test<ACE_Semaphore> Baseline_Process_Semaphore_Test;
+using Baseline_Process_Semaphore_Test = Baseline_Lock_Test<ACE_Semaphore>;
 
 ACE_SVC_FACTORY_DECLARE (Baseline_Process_Semaphore_Test)
 ACE_SVC_FACTORY_DEFINE (Baseline_Process_Semaphore_Test)
 
-typedef Baseline_Lock_Test<ACE_Null_Semaphore> Baseline_Null_Semaphore_Test;
+using Baseline_Null_Semaphore_Test = Baseline_Lock_Test<ACE_Null_Semaphore>;
 
 ACE_SVC_FACTORY_DECLARE (Baseline_Null_Semaphore_Test)
 ACE_SVC_FACTORY_DEFINE (Baseline_Null_Semaphore_Test)
 
-typedef Baseline_Lock_Test<ACE_Token> Baseline_Token_Test;
+using Baseline_Token_Test = Baseline_Lock_Test<ACE_Token>;
 
 ACE_SVC_FACTORY_DECLARE (Baseline_Token_Test)
 ACE_SVC_FACTORY_DEFINE (Baseline_Token_Test)

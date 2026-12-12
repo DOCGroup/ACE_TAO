@@ -49,7 +49,7 @@ class ClientApp : public TestAppBase
                                        const char* poa_name);
 
 
-    typedef ServantList<Callback_i> ServantListType;
+    using ServantListType = ServantList<Callback_i>;
 
     CORBA::ORB_var               orb_;
     PortableServer::POA_var      poa_;

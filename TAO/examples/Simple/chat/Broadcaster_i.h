@@ -78,10 +78,8 @@ public:
     ACE_CString nickname_;
   };
 
-  typedef ACE_Unbounded_Set<Receiver_Data>
-          RECEIVER_SET;
-  typedef ACE_Unbounded_Set_Iterator<Receiver_Data>
-          RECEIVER_SET_ITERATOR;
+  using RECEIVER_SET = ACE_Unbounded_Set<Receiver_Data>;
+  using RECEIVER_SET_ITERATOR = ACE_Unbounded_Set_Iterator<Receiver_Data>;
 
   /// Set of registered clients.
   RECEIVER_SET receiver_set_;

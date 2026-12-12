@@ -30,7 +30,7 @@ struct DeviceState {                // State for a device
     string          location;
     short           nominal_temp;   // For thermostats only
 };
-typedef std::map<unsigned long, DeviceState> StateMap;
+using StateMap = std::map<unsigned long, DeviceState>;
 
 //----------------------------------------------------------------
 

@@ -214,8 +214,7 @@ private:
     /// indicates if only changes should be tracked
     const bool only_changes_;
   };
-  typedef ACE_Strong_Bound_Ptr
-    <LocatorListings_XMLHandler, ACE_Null_Mutex> XMLHandler_Ptr;
+  using XMLHandler_Ptr = ACE_Strong_Bound_Ptr<LocatorListings_XMLHandler, ACE_Null_Mutex>;
 
   /// determine the filename where the replica ior is reported
   /// @param peer_ior_file if this is the filename for the peer

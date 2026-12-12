@@ -64,8 +64,7 @@ private:
 
   // = Mapping from tid to Token_Collection.
   /// COLLECTION maintains a mapping from tid to a collection.
-  typedef ACE_Map_Manager<TID, ACE_Token_Collection *, ACE_Null_Mutex>
-    COLLECTIONS;
+  using COLLECTIONS = ACE_Map_Manager<TID, ACE_Token_Collection *, ACE_Null_Mutex>;
 
   /// Allows iterations through collections_.
   typedef ACE_Map_Iterator<TID, ACE_Token_Collection *, ACE_Null_Mutex>

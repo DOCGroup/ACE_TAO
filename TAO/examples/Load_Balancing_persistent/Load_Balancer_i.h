@@ -28,10 +28,9 @@
 #pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-typedef ACE_Allocator_Adapter <ACE_Malloc<ACE_MMAP_MEMORY_POOL,
-  TAO_SYNCH_MUTEX> > ALLOCATOR;
+using ALLOCATOR = ACE_Allocator_Adapter <ACE_Malloc<ACE_MMAP_MEMORY_POOL, TAO_SYNCH_MUTEX>>;
 
-typedef ACE_Hash_Map_With_Allocator<char *, char *> HASH_MAP;
+using HASH_MAP = ACE_Hash_Map_With_Allocator<char *, char *>;
 
 class  Object_Group_Factory_i :
   public virtual POA_Load_Balancer::Object_Group_Factory
@@ -246,8 +245,8 @@ protected:
   PortableServer::POA_var poa_;
 
   /// Typedefs for ease of use.
-  typedef ACE_DLList<char *> LIST;
-  typedef ACE_DLList_Iterator<char *> ITERATOR;
+  using LIST = ACE_DLList<char *>;
+  using ITERATOR = ACE_DLList_Iterator<char *>;
 
   /// List of ids of all the members of this group.
   LIST *member_id_list_;
