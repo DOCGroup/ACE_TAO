@@ -11,9 +11,7 @@ DllORB::DllORB ()
 {
 }
 
-DllORB::~DllORB ()
-{
-}
+DllORB::~DllORB () = default;
 
 int
 DllORB::init (int argc, ACE_TCHAR *argv[])

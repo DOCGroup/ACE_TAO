@@ -38,9 +38,7 @@ TAO_Storable_IntId::TAO_Storable_IntId (const TAO_Storable_IntId &rhs)
   type_ = rhs.type_;
 }
 
-TAO_Storable_IntId::~TAO_Storable_IntId ()
-{
-}
+TAO_Storable_IntId::~TAO_Storable_IntId () = default;
 
 void
 TAO_Storable_IntId::operator= (const TAO_Storable_IntId &rhs)
@@ -71,9 +69,7 @@ TAO_Storable_ExtId::TAO_Storable_ExtId (const TAO_Storable_ExtId &rhs)
   kind_ = rhs.kind_;
 }
 
-TAO_Storable_ExtId::~TAO_Storable_ExtId ()
-{
-}
+TAO_Storable_ExtId::~TAO_Storable_ExtId () = default;
 
 void
 TAO_Storable_ExtId::operator= (const TAO_Storable_ExtId &rhs)

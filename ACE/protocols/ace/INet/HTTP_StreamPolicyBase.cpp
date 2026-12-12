@@ -15,8 +15,7 @@ namespace ACE
       {}
 
     template <class STREAM_BUFFER>
-    StreamPolicyBase<STREAM_BUFFER>::~StreamPolicyBase ()
-      {}
+    StreamPolicyBase<STREAM_BUFFER>::~StreamPolicyBase () = default;
 
     template <class STREAM_BUFFER>
     int StreamPolicyBase<STREAM_BUFFER>::read_from_stream_i (

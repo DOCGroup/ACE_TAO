@@ -5,9 +5,7 @@
 #include "jaws3/Protocol_Handler.h"
 #include "jaws3/Concurrency.h"
 
-JAWS_Protocol_State::~JAWS_Protocol_State ()
-{
-}
+JAWS_Protocol_State::~JAWS_Protocol_State () = default;
 
 
 JAWS_Protocol_Handler::JAWS_Protocol_Handler ( JAWS_Protocol_State *state

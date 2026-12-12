@@ -213,9 +213,7 @@ WUCS4_UTF16::WUCS4_UTF16 ()
 {
 }
 
-WUCS4_UTF16::~WUCS4_UTF16 ()
-{
-}
+WUCS4_UTF16::~WUCS4_UTF16 () = default;
 
 // = Documented in $ACE_ROOT/ace/CDR_Stream.h
 ACE_CDR::Boolean

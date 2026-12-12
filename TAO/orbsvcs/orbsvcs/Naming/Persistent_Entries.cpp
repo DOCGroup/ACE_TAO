@@ -30,9 +30,7 @@ TAO_Persistent_IntId::TAO_Persistent_IntId (const TAO_Persistent_IntId &rhs)
   type_ = rhs.type_;
 }
 
-TAO_Persistent_IntId::~TAO_Persistent_IntId ()
-{
-}
+TAO_Persistent_IntId::~TAO_Persistent_IntId () = default;
 
 void
 TAO_Persistent_IntId::operator= (const TAO_Persistent_IntId &rhs)
@@ -65,9 +63,7 @@ TAO_Persistent_ExtId::TAO_Persistent_ExtId (const TAO_Persistent_ExtId &rhs)
   kind_ = rhs.kind_;
 }
 
-TAO_Persistent_ExtId::~TAO_Persistent_ExtId ()
-{
-}
+TAO_Persistent_ExtId::~TAO_Persistent_ExtId () = default;
 
 void
 TAO_Persistent_ExtId::operator= (const TAO_Persistent_ExtId &rhs)
@@ -135,9 +131,7 @@ TAO_Persistent_Index_IntId::TAO_Persistent_Index_IntId (const TAO_Persistent_Ind
   hash_map_ = rhs.hash_map_;
 }
 
-TAO_Persistent_Index_IntId::~TAO_Persistent_Index_IntId ()
-{
-}
+TAO_Persistent_Index_IntId::~TAO_Persistent_Index_IntId () = default;
 
 void
 TAO_Persistent_Index_IntId::operator= (const TAO_Persistent_Index_IntId &rhs)
@@ -165,9 +159,7 @@ TAO_Persistent_Index_ExtId::TAO_Persistent_Index_ExtId (const TAO_Persistent_Ind
   poa_id_ = rhs.poa_id_;
 }
 
-TAO_Persistent_Index_ExtId::~TAO_Persistent_Index_ExtId ()
-{
-}
+TAO_Persistent_Index_ExtId::~TAO_Persistent_Index_ExtId () = default;
 
 void
 TAO_Persistent_Index_ExtId::operator= (const TAO_Persistent_Index_ExtId &rhs)

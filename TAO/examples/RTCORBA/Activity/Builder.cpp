@@ -17,9 +17,7 @@ Builder::Builder()
   ACTIVITY::instance()->builder (this);
 }
 
-Builder::~Builder()
-{
-}
+Builder::~Builder() = default;
 
 int
 Builder::init (int argc, ACE_TCHAR *argv[])

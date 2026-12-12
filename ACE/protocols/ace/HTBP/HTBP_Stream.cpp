@@ -28,9 +28,7 @@ ACE::HTBP::Stream::Stream (ACE::HTBP::Session *s)
 }
 
 /// Destructor.
-ACE::HTBP::Stream::~Stream ()
-{
-}
+ACE::HTBP::Stream::~Stream () = default;
 
   /// Dump the state of an object.
 void

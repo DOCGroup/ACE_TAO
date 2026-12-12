@@ -21,9 +21,7 @@ ACEXML_AttributesImpl::ACEXML_AttributesImpl (const
     this->attrs_[i] = attrs.attrs_[i];
 }
 
-ACEXML_AttributesImpl::~ACEXML_AttributesImpl ()
-{
-}
+ACEXML_AttributesImpl::~ACEXML_AttributesImpl () = default;
 
 int
 ACEXML_AttributesImpl::addAttribute (const ACEXML_Char *uri,

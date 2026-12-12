@@ -9,9 +9,7 @@ Server_Request_Interceptor::Server_Request_Interceptor ()
 {
 }
 
-Server_Request_Interceptor::~Server_Request_Interceptor ()
-{
-}
+Server_Request_Interceptor::~Server_Request_Interceptor () = default;
 
 char *
 Server_Request_Interceptor::name ()

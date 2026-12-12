@@ -14,9 +14,7 @@ Foo_Statistics::Foo_Statistics()
 }
 
 
-Foo_Statistics::~Foo_Statistics()
-{
-}
+Foo_Statistics::~Foo_Statistics() = default;
 
 
 void

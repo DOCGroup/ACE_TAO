@@ -20,9 +20,7 @@ TAO_Notify_Event_Map_T<PROXY, ACE_LOCK>::TAO_Notify_Event_Map_T ()
 }
 
 template <class PROXY, class ACE_LOCK>
-TAO_Notify_Event_Map_T<PROXY, ACE_LOCK>::~TAO_Notify_Event_Map_T ()
-{
-}
+TAO_Notify_Event_Map_T<PROXY, ACE_LOCK>::~TAO_Notify_Event_Map_T () = default;
 
 template <class PROXY, class ACE_LOCK> void
 TAO_Notify_Event_Map_T<PROXY, ACE_LOCK>::init ()

@@ -6,9 +6,7 @@
 
 namespace Kokyu
 {
-   Dispatch_Command::~Dispatch_Command ()
-   {
-   }
+   Dispatch_Command::~Dispatch_Command () = default;
 
   DSRT_ConfigInfo::DSRT_ConfigInfo ()
     :sched_policy_ (ACE_SCHED_RR),

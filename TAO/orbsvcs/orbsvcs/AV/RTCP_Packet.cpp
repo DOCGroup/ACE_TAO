@@ -30,9 +30,7 @@ RTCP_Packet::RTCP_Packet(char* buffer)
   this->packet_data_ = 0;
 }
 
-RTCP_Packet::~RTCP_Packet()
-{
-}
+RTCP_Packet::~RTCP_Packet() = default;
 
 void
 RTCP_Packet::get_packet_data(char **buffer, ACE_UINT16 &length)

@@ -189,9 +189,7 @@ TAO_RT_Info_Tuple::TAO_RT_Info_Tuple (const RtecScheduler::RT_Info &info)
 
 // Destructor.
 
-TAO_RT_Info_Tuple::~TAO_RT_Info_Tuple ()
-{
-}
+TAO_RT_Info_Tuple::~TAO_RT_Info_Tuple () = default;
 
 
 // Assignment operator with an RT_Info on the RHS.
@@ -701,9 +699,7 @@ effective_exec_multiplier (CORBA::Long l)
 
 ///////////////////////////
 
-TAO_Reconfig_Sched_Entry_Visitor::~TAO_Reconfig_Sched_Entry_Visitor ()
-{
-}
+TAO_Reconfig_Sched_Entry_Visitor::~TAO_Reconfig_Sched_Entry_Visitor () = default;
 
 ///////////////////////////
 // TAO_RSE_Reset_Visitor //
@@ -906,9 +902,7 @@ enabled_state (RtecScheduler::RT_Info_Enabled_Type_t et)
 
 ////////////////////////////////////////////
 
-TAO_RT_Info_Tuple_Visitor::~TAO_RT_Info_Tuple_Visitor ()
-{
-}
+TAO_RT_Info_Tuple_Visitor::~TAO_RT_Info_Tuple_Visitor () = default;
 
 ////////////////////////////////////////////
 // class TAO_Reconfig_Sched_Strategy_Base //

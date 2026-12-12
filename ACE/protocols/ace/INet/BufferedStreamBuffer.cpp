@@ -31,9 +31,7 @@ namespace ACE
       }
 
     template <class ACE_CHAR_T, class TR>
-    BasicBufferedStreamBuffer<ACE_CHAR_T, TR>::~BasicBufferedStreamBuffer ()
-      {
-      }
+    BasicBufferedStreamBuffer<ACE_CHAR_T, TR>::~BasicBufferedStreamBuffer () = default;
 
     template <class ACE_CHAR_T, class TR>
     typename BasicBufferedStreamBuffer<ACE_CHAR_T, TR>::int_type

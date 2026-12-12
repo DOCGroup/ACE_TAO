@@ -22,9 +22,7 @@ namespace ACE
       {
       }
 
-    SSL_CallbackManager::~SSL_CallbackManager ()
-      {
-      }
+    SSL_CallbackManager::~SSL_CallbackManager () = default;
 
     void SSL_CallbackManager::initialize_callbacks (ACE_SSL_Context* ssl_ctx)
       {

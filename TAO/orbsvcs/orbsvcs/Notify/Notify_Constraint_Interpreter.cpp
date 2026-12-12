@@ -10,9 +10,7 @@ TAO_Notify_Constraint_Interpreter::TAO_Notify_Constraint_Interpreter ()
 {
 }
 
-TAO_Notify_Constraint_Interpreter::~TAO_Notify_Constraint_Interpreter ()
-{
-}
+TAO_Notify_Constraint_Interpreter::~TAO_Notify_Constraint_Interpreter () = default;
 
 void
 TAO_Notify_Constraint_Interpreter::build_tree (

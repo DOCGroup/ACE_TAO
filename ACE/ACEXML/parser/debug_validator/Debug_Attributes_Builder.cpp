@@ -16,9 +16,7 @@ ACEXML_Debug_Attribute_Builder::ACEXML_Debug_Attribute_Builder (const ACEXML_Deb
 {
 }
 
-ACEXML_Debug_Attribute_Builder::~ACEXML_Debug_Attribute_Builder ()
-{
-}
+ACEXML_Debug_Attribute_Builder::~ACEXML_Debug_Attribute_Builder () = default;
 
 int
 ACEXML_Debug_Attribute_Builder::setName (const ACEXML_Char *n)
@@ -146,9 +144,7 @@ ACEXML_Debug_Attributes_Builder::ACEXML_Debug_Attributes_Builder ()
 {
 }
 
-ACEXML_Debug_Attributes_Builder::~ACEXML_Debug_Attributes_Builder ()
-{
-}
+ACEXML_Debug_Attributes_Builder::~ACEXML_Debug_Attributes_Builder () = default;
 
 int
 ACEXML_Debug_Attributes_Builder::setElement (const ACEXML_Char *,

@@ -7,9 +7,7 @@ Test_Dummy_i::Test_Dummy_i ()
 }
 
 // Implementation skeleton destructor
-Test_Dummy_i::~Test_Dummy_i ()
-{
-}
+Test_Dummy_i::~Test_Dummy_i () = default;
 
 char * Test_Dummy_i::getMessage ()
 {
@@ -22,9 +20,7 @@ Test_Time_i::Test_Time_i ()
 }
 
 // Implementation skeleton destructor
-Test_Time_i::~Test_Time_i ()
-{
-}
+Test_Time_i::~Test_Time_i () = default;
 
 ::CORBA::Long Test_Time_i::current_time ()
 {

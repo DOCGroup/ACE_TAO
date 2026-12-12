@@ -24,9 +24,7 @@ namespace TAO_Notify
   }
 
   // virtual
-  XML_Topology_Factory::~XML_Topology_Factory ()
-  {
-  }
+  XML_Topology_Factory::~XML_Topology_Factory () = default;
 
   // virtual
   Topology_Saver*
