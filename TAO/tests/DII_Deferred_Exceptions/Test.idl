@@ -1,0 +1,22 @@
+module Test
+{
+  /// Raised by Hello::raise_failure
+  exception Failure
+  {
+    string reason;
+  };
+
+  /// Interface used to check the exceptions reported by deferred DII
+  /// requests
+  interface Hello
+  {
+    /// Always raise Failure
+    void raise_failure () raises (Failure);
+
+    /// Return after waiting @a msec milliseconds
+    void delay (in unsigned long msec);
+
+    /// Shutdown the server
+    oneway void shutdown ();
+  };
+};

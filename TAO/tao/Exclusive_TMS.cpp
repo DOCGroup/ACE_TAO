@@ -49,6 +49,19 @@ int
 TAO_Exclusive_TMS::bind_dispatcher (CORBA::ULong request_id,
                                     ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> rd)
 {
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, -1);
+
+  // An AMI request with a nil reply handler binds no dispatcher, no
+  // reply will return the transport then.
+  if (rd.get () != nullptr)
+    {
+      this->idle_state_.bind ();
+    }
+  else
+    {
+      this->idle_state_.unbind ();
+    }
+
   this->request_id_ = request_id;
   this->rd_ = rd.get ();
 
@@ -58,16 +71,51 @@ TAO_Exclusive_TMS::bind_dispatcher (CORBA::ULong request_id,
 bool
 TAO_Exclusive_TMS::has_request ()
 {
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, false);
+
   return this->rd_ != nullptr;
+}
+
+ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher>
+TAO_Exclusive_TMS::claim_dispatcher (CORBA::ULong request_id,
+                                     char const *caller)
+{
+  ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> rd;
+
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, rd);
+
+  // Check the ids.
+  if (!this->rd_ || this->request_id_ != request_id)
+    {
+      if (TAO_debug_level > 0)
+        TAOLIB_DEBUG ((LM_DEBUG,
+                    ACE_TEXT ("TAO (%P|%t) - Exclusive_TMS::%C - [%d] != [%d]\n"),
+                    caller, this->request_id_, request_id));
+
+      return rd;
+    }
+
+  // Take our own reference so the dispatcher can be called after
+  // unlocking, only one of the reply, timeout and unbind paths gets
+  // it.
+  rd = this->rd_.get ();
+  this->request_id_ = 0; // @@ What is a good value???
+  this->rd_.release ();
+
+  return rd;
 }
 
 int
 TAO_Exclusive_TMS::unbind_dispatcher (CORBA::ULong request_id)
 {
-  if (!this->rd_ || this->request_id_ != request_id)
+  ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> const rd =
+    this->claim_dispatcher (request_id, "unbind_dispatcher");
+
+  if (!rd)
     return -1;
 
-  this->rd_.release ();
+  ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, -1);
+  this->idle_state_.unbind ();
 
   return 0;
 }
@@ -75,22 +123,13 @@ TAO_Exclusive_TMS::unbind_dispatcher (CORBA::ULong request_id)
 int
 TAO_Exclusive_TMS::dispatch_reply (TAO_Pluggable_Reply_Params &params)
 {
-  // Check the ids.
-  if (!this->rd_ || this->request_id_ != params.request_id_)
-    {
-      if (TAO_debug_level > 0)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("TAO (%P|%t) - Exclusive_TMS::dispatch_reply - [%d] != [%d]\n"),
-                    this->request_id_, params.request_id_));
+  ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> const rd =
+    this->claim_dispatcher (params.request_id_, "dispatch_reply");
 
-      // The return value 0 informs the transport that the mux strategy
-      // did not find the right reply handler.
-      return 0;
-    }
-
-  ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> rd (this->rd_.get ());
-  this->request_id_ = 0; // @@ What is a good value???
-  this->rd_.release ();
+  // The return value 0 informs the transport that the mux strategy
+  // did not find the right reply handler.
+  if (!rd)
+    return 0;
 
   // Dispatch the reply.
   // Returns 1 on success, -1 on failure.
@@ -100,72 +139,91 @@ TAO_Exclusive_TMS::dispatch_reply (TAO_Pluggable_Reply_Params &params)
 int
 TAO_Exclusive_TMS::reply_timed_out (CORBA::ULong request_id)
 {
-  // Check the ids.
-  if (!this->rd_ || this->request_id_ != request_id)
-    {
-      if (TAO_debug_level > 0)
-        TAOLIB_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("TAO (%P|%t) - Exclusive_TMS::reply_timed_out - [%d] != [%d]\n"),
-                    this->request_id_, request_id));
+  ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> const rd =
+    this->claim_dispatcher (request_id, "reply_timed_out");
 
-      // The return value 0 informs the transport that the mux strategy
-      // did not find the right reply handler.
-      return 0;
-    }
-
-  ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> rd (this->rd_.get ());
-  this->request_id_ = 0; // @@ What is a good value???
-  this->rd_.release ();
+  // The return value 0 informs the transport that the mux strategy
+  // did not find the right reply handler.
+  if (!rd)
+    return 0;
 
   rd->reply_timed_out ();
 
   return 0;
 }
 
+void
+TAO_Exclusive_TMS::make_idle ()
+{
+  if (this->transport_ != nullptr)
+    {
+      // let WS know we're finished
+      this->transport_->wait_strategy ()->finished_request ();
+
+      (void) this->transport_->make_idle ();
+    }
+}
+
 bool
 TAO_Exclusive_TMS::idle_after_send ()
 {
-  // if there is no reply dispatcher (possible in case of AMI requests)
-  // release the transport now
-  if (this->rd_ != nullptr)
-    {
-      return false;
-    }
-  else
-    {
-      if (this->transport_ != nullptr)
-        {
-          // let WS know we're finished
-          this->transport_->wait_strategy ()->finished_request ();
+  // Without a bound reply dispatcher (possible in case of oneway
+  // requests) or when the reply has already been handled, release the
+  // transport now. Otherwise idle_after_reply() releases it.
+  bool idle = false;
+  {
+    ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, false);
+    idle = this->idle_state_.send_done ();
+  }
 
-          (void) this->transport_->make_idle ();
-        }
-      return true;
+  if (idle)
+    {
+      this->make_idle ();
     }
+
+  return idle;
 }
 
 bool
 TAO_Exclusive_TMS::idle_after_reply ()
 {
+  // With asynchronous replies the reply can be handled before the
+  // sender called idle_after_send(), the sender then releases the
+  // transport.
+  bool idle = false;
+  {
+    ACE_GUARD_RETURN (TAO_SYNCH_MUTEX, ace_mon, this->lock_, true);
+    idle = this->idle_state_.reply_done ();
+  }
+
+  if (idle)
+    {
+      this->make_idle ();
+    }
+
   // Irrespective of whether we are successful or not we need to
   // return true. If *this* class is not successful in idling the
   // transport no one can.
-  if (this->transport_ != nullptr)
-  {
-    // let WS know we're finished
-    this->transport_->wait_strategy ()->finished_request ();
-
-    (void) this->transport_->make_idle ();
-  }
-
   return true;
 }
 
 void
 TAO_Exclusive_TMS::connection_closed ()
 {
-  if (this->rd_ != nullptr)
-    this->rd_->connection_closed ();
+  // Take the dispatcher, it can't receive a reply or timeout anymore.
+  // Leaving it bound would keep the dispatcher, its transport and this
+  // strategy alive.
+  ACE_Intrusive_Auto_Ptr<TAO_Reply_Dispatcher> rd;
+  {
+    ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->lock_);
+    rd = this->rd_.get ();
+    this->request_id_ = 0;
+    this->rd_.release ();
+    this->idle_state_.unbind ();
+  }
+
+  if (rd)
+    rd->connection_closed ();
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

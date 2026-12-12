@@ -161,6 +161,17 @@ namespace TAO
         Collocation_Strategy strat) override;
 
   private:
+    /// The current attempt is restarted, make sure its reply
+    /// dispatcher neither completes the request nor stays bound to
+    /// @a transport for @a request_id.
+    void retire_attempt (TAO_Transport *transport, CORBA::ULong request_id);
+
+    /// Arm the reply timer for the remaining time until @a deadline,
+    /// complete the request locally when that isn't possible.
+    void schedule_reply_timer (TAO_Transport *transport,
+                               CORBA::ULong request_id,
+                               ACE_Time_Value const &deadline);
+
     DII_Deferred_Invocation_Adapter (DII_Deferred_Invocation_Adapter const &) = delete;
     DII_Deferred_Invocation_Adapter &operator= (DII_Deferred_Invocation_Adapter const &) = delete;
     DII_Deferred_Invocation_Adapter (DII_Deferred_Invocation_Adapter &&) = delete;

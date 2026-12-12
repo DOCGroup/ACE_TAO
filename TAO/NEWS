@@ -1,6 +1,20 @@
 USER VISIBLE CHANGES BETWEEN TAO-4.0.8 and TAO-4.0.9
 ====================================================
 
+. CORBA::Request::get_response() of a deferred DII request now raises the
+  exception of the request instead of waiting forever. System exceptions,
+  including a COMM_FAILURE for a closed connection and a TIMEOUT for an
+  expired relative roundtrip timeout, are raised as is. A user exception
+  listed in the exception list of the request is raised as
+  CORBA::UnknownUserException, an unlisted one as CORBA::UNKNOWN. A
+  deferred request isn't reissued on a LOCATION_FORWARD reply, it fails
+  with CORBA::TRANSIENT instead; use invoke() for targets that forward
+  requests, f.i. through an ImplRepo.
+
+. The exclusive transport mux strategy returns the transport of an
+  asynchronous request to the cache once both the send and the reply have
+  finished, fixing transports returned twice or left busy with AMI and DII.
+
 . TAO skeleton argument storage for basic and special-basic argument, return,
   and out values is now value-initialized, preventing indeterminate scalar
   values from reaching marshaling code.
