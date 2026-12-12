@@ -49,8 +49,6 @@
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Add useful typedefs to simplify the following code.
-using ACE_FDS_PTMF = void (ACE_Handle_Set::*) (ACE_HANDLE);
 using ACE_EH_PTMF = int (ACE_Event_Handler::*) (ACE_HANDLE);
 
 // Forward declaration.
@@ -486,6 +484,10 @@ protected:
                        ACE_Reactor_Mask mask,
                        ACE_Select_Reactor_Handle_Set &handle_set,
                        int ops);
+
+  /// Apply mask changes with the reactor token already held.
+  virtual int bit_ops_i (ACE_HANDLE handle, ACE_Reactor_Mask mask,
+                         ACE_Select_Reactor_Handle_Set &handle_set, int ops);
 
   /// Enqueue ourselves into the list of waiting threads at the
   /// appropriate point specified by <requeue_position_>.

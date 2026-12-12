@@ -63,8 +63,6 @@ Server (void *arg)
 
   ACE_Time_Value tv (def_timeout);
 
-  int select_width;
-
   int result;
 
   //
@@ -80,9 +78,15 @@ Server (void *arg)
   // Set up select to wait for I/O events.
   //
   handle_set.reset ();
-  handle_set.set_bit (AcceptorSocket->get_handle ());
+  if (handle_set.set_bit_checked (AcceptorSocket->get_handle ()) == -1)
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("set_bit_checked")));
+      return nullptr;
+    }
 
-  select_width = handle_set.select_width ();
+  int const select_width = handle_set.select_width ();
 
   result = ACE_OS::select(select_width,
                           handle_set,

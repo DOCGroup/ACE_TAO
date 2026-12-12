@@ -55,15 +55,16 @@ ACE_XtReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
 {
   ACE_TRACE ("ACE_XtReactor::wait_for_multiple_events");
   int nfound;
+  int width {};
 
   do
     {
       max_wait_time = this->timer_queue_->calculate_timeout (max_wait_time);
 
-      int width = this->wait_set_.select_width ();
       handle_set.rd_mask_ = this->wait_set_.rd_mask_;
       handle_set.wr_mask_ = this->wait_set_.wr_mask_;
       handle_set.ex_mask_ = this->wait_set_.ex_mask_;
+      width = handle_set.select_width ();
       nfound = XtWaitForMultipleEvents (width,
                                         handle_set,
                                         max_wait_time);
@@ -72,9 +73,9 @@ ACE_XtReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
   if (nfound > 0)
     {
 #if !defined (ACE_WIN32)
-      handle_set.rd_mask_.sync (this->wait_set_.select_width ());
-      handle_set.wr_mask_.sync (this->wait_set_.select_width ());
-      handle_set.ex_mask_.sync (this->wait_set_.select_width ());
+      handle_set.rd_mask_.sync (width);
+      handle_set.wr_mask_.sync (width);
+      handle_set.ex_mask_.sync (width);
 #endif /* ACE_WIN32 */
     }
   return nfound; // Timed out or input available
@@ -83,7 +84,7 @@ ACE_XtReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_s
 void
 ACE_XtReactor::TimerCallbackProc (XtPointer closure, XtIntervalId * /* id */)
 {
-  ACE_XtReactor *self = static_cast<ACE_XtReactor *> (closure);
+  ACE_XtReactor *self = (ACE_XtReactor *) closure;
   self->timeout_ = 0;
 
   // Deal with any timer events
@@ -101,37 +102,52 @@ ACE_XtReactor::InputCallbackProc (XtPointer closure,
                                   int *source,
                                   XtInputId *)
 {
-  ACE_XtReactor *self = static_cast<ACE_XtReactor *> (closure);
-  ACE_HANDLE const handle = reinterpret_cast<ACE_HANDLE> (*source);
+  ACE_XtReactor *self = (ACE_XtReactor *) closure;
+  ACE_HANDLE handle = (ACE_HANDLE) *source;
+
+  // my copy isn't const.
+  ACE_Time_Value zero = ACE_Time_Value::zero;
 
   ACE_Select_Reactor_Handle_Set wait_set;
 
   // Deal with one file event.
 
   // - read which kind of event
-  if (self->wait_set_.rd_mask_.is_set (handle))
-    wait_set.rd_mask_.set_bit (handle);
-  if (self->wait_set_.wr_mask_.is_set (handle))
-    wait_set.wr_mask_.set_bit (handle);
-  if (self->wait_set_.ex_mask_.is_set (handle))
-    wait_set.ex_mask_.set_bit (handle);
+  if (self->wait_set_.rd_mask_.is_set_checked (handle) == 1)
+    {
+      (void) wait_set.rd_mask_.set_bit_checked (handle);
+    }
+  if (self->wait_set_.wr_mask_.is_set_checked (handle) == 1)
+    {
+      (void) wait_set.wr_mask_.set_bit_checked (handle);
+    }
+  if (self->wait_set_.ex_mask_.is_set_checked (handle) == 1)
+    {
+      (void) wait_set.ex_mask_.set_bit_checked (handle);
+    }
 
   int result = ACE_OS::select (wait_set.select_width (),
                                wait_set.rd_mask_,
                                wait_set.wr_mask_,
-                               wait_set.ex_mask_, &ACE_Time_Value::zero);
+                               wait_set.ex_mask_, &zero);
 
   ACE_Select_Reactor_Handle_Set dispatch_set;
 
   // - Use only that one file event (removes events for other files).
   if (result > 0)
     {
-      if (wait_set.rd_mask_.is_set (handle))
-        dispatch_set.rd_mask_.set_bit (handle);
-      if (wait_set.wr_mask_.is_set (handle))
-        dispatch_set.wr_mask_.set_bit (handle);
-      if (wait_set.ex_mask_.is_set (handle))
-        dispatch_set.ex_mask_.set_bit (handle);
+      if (wait_set.rd_mask_.is_set_checked (handle) == 1)
+        {
+          (void) dispatch_set.rd_mask_.set_bit_checked (handle);
+        }
+      if (wait_set.wr_mask_.is_set_checked (handle) == 1)
+        {
+          (void) dispatch_set.wr_mask_.set_bit_checked (handle);
+        }
+      if (wait_set.ex_mask_.is_set_checked (handle) == 1)
+        {
+          (void) dispatch_set.ex_mask_.set_bit_checked (handle);
+        }
 
       self->dispatch (1, dispatch_set);
     }
@@ -152,7 +168,7 @@ ACE_XtReactor::XtWaitForMultipleEvents (int width,
                       temp_set.rd_mask_,
                       temp_set.wr_mask_,
                       temp_set.ex_mask_,
-                      &ACE_Time_Value::zero) == -1)
+                      (ACE_Time_Value *) &ACE_Time_Value::zero) == -1)
     return -1; // Bad file arguments...
 
   // Instead of waiting using <select>, just use the Xt mechanism to
@@ -161,16 +177,13 @@ ACE_XtReactor::XtWaitForMultipleEvents (int width,
   // Wait for something to happen.
   ::XtAppProcessEvent (this->context_, XtIMAll);
 
-  // Reset the width, in case it changed during the upcalls.
-  width = this->wait_set_.select_width ();
-
   // Now actually read the result needed by the <Select_Reactor> using
   // <select>.
   return ACE_OS::select (width,
                          wait_set.rd_mask_,
                          wait_set.wr_mask_,
                          wait_set.ex_mask_,
-                         &ACE_Time_Value::zero);
+                         (ACE_Time_Value *) &ACE_Time_Value::zero);
 }
 
 XtAppContext

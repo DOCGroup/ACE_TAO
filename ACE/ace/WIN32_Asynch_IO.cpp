@@ -2376,6 +2376,7 @@ ACE_WIN32_Asynch_Connect::open (const ACE_Handler::Proxy_Ptr &handler_proxy,
                                 ACE_Proactor *proactor)
 {
   ACE_TRACE ("ACE_WIN32_Asynch_Connect::open");
+  ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
 
   // if we are already opened,
   // we could not create a new handler without closing the previous
@@ -2411,82 +2412,90 @@ ACE_WIN32_Asynch_Connect::connect (ACE_HANDLE connect_handle,
 {
   ACE_TRACE ("ACE_WIN32_Asynch_Connect::connect");
 
-  if (!this->flg_open_)
-    ACELIB_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("%N:%l:ACE_WIN32_Asynch_Connect::connect")
-                       ACE_TEXT ("connector was not opened before\n")),
-                      -1);
-
-  // Common code for both WIN and WIN32.
-  // Create future Asynch_Connect_Result
-  ACE_WIN32_Asynch_Connect_Result *result = nullptr;
-  ACE_NEW_RETURN (result,
-                  ACE_WIN32_Asynch_Connect_Result (this->handler_proxy_,
-                                                   connect_handle,
-                                                   act,
-                                                   this->win32_proactor_->get_handle (),
-                                                   priority,
-                                                   signal_number),
-                  -1);
-
-  int rc = connect_i (result,
-                      remote_sap,
-                      local_sap,
-                      reuse_addr);
-
-  // update handle
-  connect_handle = result->connect_handle ();
-
-  if (rc != 0)
-    return post_result (result, true);
-
-  //  Enqueue result we will wait for completion
+  ACE_WIN32_Proactor *proactor;
+  ACE_WIN32_Asynch_Connect_Result *result {};
   {
     ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
-
-    if (this->result_map_.bind (connect_handle, result) == -1)
+    if (!this->flg_open_)
       {
-        ACELIB_ERROR ((LM_ERROR,
-                    ACE_TEXT ("ACE_WIN32_Asynch_Connect::connect: %p\n"),
-                    ACE_TEXT ("bind")));
-        result->set_error (EFAULT);
-        return post_result (result, true);
+        ACELIB_ERROR_RETURN ((LM_ERROR,
+                              ACE_TEXT ("%N:%l:ACE_WIN32_Asynch_Connect::connect: ")
+                              ACE_TEXT ("connector was not opened before\n")),
+                             -1);
       }
+
+    proactor = this->win32_proactor_;
+    ACE_NEW_RETURN (result,
+                    ACE_WIN32_Asynch_Connect_Result (this->handler_proxy_,
+                                                     connect_handle,
+                                                     act,
+                                                     proactor->get_handle (),
+                                                     priority,
+                                                     signal_number),
+                    -1);
   }
 
-  ACE_Asynch_Pseudo_Task & task =
-    this->win32_proactor_->get_asynch_pseudo_task ();
+  int const rc = connect_i (result, remote_sap, local_sap, reuse_addr);
 
-  if (-1 == task.register_io_handler (connect_handle,
-                                      this,
-                                      ACE_Event_Handler::CONNECT_MASK,
-                                      0))  // not to suspend after register
+  bool registration_failed {};
+  if (rc == 0)
     {
-      result = 0;
-      {
-        ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
-        this->result_map_.unbind (connect_handle, result);
-      }
-      if (result != 0)
+      int const registration = this->register_connect (result, proactor);
+      if (registration == 0)
         {
-          result->set_error (EFAULT);
-          this->post_result (result, true);
+          return 0;
         }
+      registration_failed = registration < 0;
+      result->set_error (EFAULT);
     }
+  {
+    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, post_result (result, nullptr)));
+    if (!this->flg_open_)
+      {
+        proactor = nullptr;
+      }
+  }
+  int const posted = post_result (result, proactor);
+  return registration_failed ? -1 : posted;
+}
 
+int
+ACE_WIN32_Asynch_Connect::register_connect (ACE_WIN32_Asynch_Connect_Result *result,
+                                          ACE_WIN32_Proactor *proactor)
+{
+  ACE_Asynch_Pseudo_Task &task = proactor->get_asynch_pseudo_task ();
+  // Reactor upcalls take the reactor token before the result-map lock.
+  // Keep the map entry private until its watch is registered.
+  ACE_GUARD_RETURN (ACE_Lock, reactor_guard, task.reactor_lock (), -1);
+  ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, map_guard, this->lock_, -1));
+  ACE_HANDLE const handle = result->connect_handle ();
+  if (!this->flg_open_)
+    {
+      return -1;
+    }
+  if (this->result_map_.bind (handle, result) != 0)
+    {
+      return 1; // Report the insertion error through the completion.
+    }
+  if (task.register_io_handler (handle, this, ACE_Event_Handler::CONNECT_MASK, 0) == -1)
+    {
+      this->result_map_.unbind (handle);
+      return -1;
+    }
+  this->connect_task_ = proactor->pseudo_task_;
   return 0;
 }
 
 int ACE_WIN32_Asynch_Connect::post_result (ACE_WIN32_Asynch_Connect_Result * result,
-                                           bool post_enable)
+                                           ACE_WIN32_Proactor *proactor)
 {
   ACE_HANDLE handle = result->connect_handle ();
-  if (this->flg_open_ && post_enable)
+  if (proactor != nullptr)
     {
       // NOTE: result is invalid after post_completion(). It's either deleted
       // or will be shortly via the proactor dispatch, regardless of success
       // or fail of the call.
-      if (this->win32_proactor_ ->post_completion (result) == 0)
+      if (proactor->post_completion (result) == 0)
         return 0;
 
       ACELIB_ERROR ((LM_ERROR,
@@ -2607,100 +2616,79 @@ ACE_WIN32_Asynch_Connect::connect_i (ACE_WIN32_Asynch_Connect_Result *result,
 }
 
 
-// cancel_uncompleted
-// It performs cancellation of all pending requests
-//
-// Parameter flg_notify can be
-//     0  - don't send notifications about canceled accepts
-//    !0  - notify user about canceled accepts
-//          according WIN32 standards we should receive notifications
-//          on canceled AIO requests
-//
-//  Return value : number of cancelled requests
-//
-
 int
-ACE_WIN32_Asynch_Connect::cancel_uncompleted (bool flg_notify,
-                                              ACE_Handle_Set &set)
+ACE_WIN32_Asynch_Connect::cancel_uncompleted (bool closing)
 {
   ACE_TRACE ("ACE_WIN32_Asynch_Connect::cancel_uncompleted");
 
-  int retval = 0;
+  std::shared_ptr<ACE_Asynch_Pseudo_Task> task;
+  {
+    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+    if (closing)
+      {
+        this->flg_open_ = false;
+      }
+    task = this->connect_task_.lock ();
+    if (!task)
+      {
+        return 1; // No live reactor watch or callback.
+      }
+  }
 
-  MAP_MANAGER::ITERATOR iter (result_map_);
-  MAP_MANAGER::ENTRY *   me = nullptr;
+  // Wait even when an upcall or another cancel has taken the last result.
+  ACE_GUARD_RETURN (ACE_Lock, reactor_guard, task->reactor_lock (), -1);
+  ACE_WIN32_Asynch_Connect_Result *pending {};
+  ACE_WIN32_Proactor *proactor;
+  {
+    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+    proactor = this->win32_proactor_;
+    MAP_MANAGER::ITERATOR iter (this->result_map_);
+    MAP_MANAGER::ENTRY *entry {};
+    ACE_WIN32_Asynch_Connect_Result **tail = &pending;
+    for (; iter.next (entry) != 0; iter.advance ())
+      {
+        *tail = entry->int_id_;
+        tail = &entry->int_id_->next_cancelled_;
+      }
+    this->result_map_.unbind_all ();
+  }
 
-  set.reset ();
-
-  for (; iter.next (me) != 0; retval++, iter.advance ())
+  if (pending == nullptr)
     {
-       ACE_HANDLE handle = me->ext_id_;
-       ACE_WIN32_Asynch_Connect_Result* result = me->int_id_ ;
-
-       set.set_bit (handle);
-
-       result->set_bytes_transferred (0);
-       result->set_error (ERROR_OPERATION_ABORTED);
-       this->post_result (result, flg_notify);
+      return 1; // AIO_ALLDONE
     }
 
-  result_map_.unbind_all ();
+  // A completion can destroy this operation. Remove all its reactor
+  // watches before posting anything, then use only the detached results.
+  if (proactor != nullptr)
+    {
+      for (ACE_WIN32_Asynch_Connect_Result *result = pending; result != nullptr; result = result->next_cancelled_)
+        {
+          task->remove_io_handler (result->connect_handle ());
+        }
+    }
 
-  return retval;
+  while (pending != nullptr)
+    {
+      ACE_WIN32_Asynch_Connect_Result * const result = pending;
+      pending = result->next_cancelled_;
+      result->set_bytes_transferred (0);
+      result->set_error (ERROR_OPERATION_ABORTED);
+      post_result (result, proactor);
+    }
+  return 0; // AIO_CANCELED
 }
 
 int
 ACE_WIN32_Asynch_Connect::cancel ()
 {
-  ACE_TRACE ("ACE_WIN32_Asynch_Connect::cancel");
-
-  int rc = -1 ;  // ERRORS
-
-  ACE_Handle_Set set;
-  int num_cancelled = 0;
-  {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
-
-    num_cancelled = cancel_uncompleted (flg_open_, set);
-  }
-  if (num_cancelled == 0)
-    rc = 1;        // AIO_ALLDONE
-  else if (num_cancelled > 0)
-    rc = 0;        // AIO_CANCELED
-
-  if (!this->flg_open_)
-    return rc;
-
-  ACE_Asynch_Pseudo_Task & task =
-    this->win32_proactor_->get_asynch_pseudo_task ();
-
-  task.remove_io_handler (set);
-  return rc;
+  return this->cancel_uncompleted (false);
 }
 
 int
 ACE_WIN32_Asynch_Connect::close ()
 {
-  ACE_TRACE ("ACE_WIN32_Asynch_Connect::close");
-
-  ACE_Handle_Set set;
-  int num_cancelled = 0;
-  {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
-
-    num_cancelled = cancel_uncompleted (flg_open_, set);
-  }
-  if (num_cancelled == 0 || this->flg_open_ == 0)
-    {
-      this->flg_open_ = false;
-      return 0;
-    }
-
-  ACE_Asynch_Pseudo_Task & task =
-    this->win32_proactor_->get_asynch_pseudo_task ();
-
-  task.remove_io_handler (set);
-  return 0;
+  return this->cancel_uncompleted (true) == -1 ? -1 : 0;
 }
 
 int
@@ -2722,12 +2710,15 @@ ACE_WIN32_Asynch_Connect::handle_output (ACE_HANDLE fd)
 {
   ACE_TRACE ("ACE_WIN32_Asynch_Connect::handle_output");
 
-  ACE_WIN32_Asynch_Connect_Result* result = nullptr;
-
+  ACE_WIN32_Asynch_Connect_Result *result {};
+  ACE_WIN32_Proactor *proactor;
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
-    if (this->result_map_.unbind (fd, result) != 0) // not found
-      return -1;
+    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+    proactor = this->win32_proactor_;
+    if (this->result_map_.unbind (fd, result) != 0)
+      {
+        return -1;
+      }
   }
 
   int sockerror  = 0 ;
@@ -2744,11 +2735,11 @@ ACE_WIN32_Asynch_Connect::handle_output (ACE_HANDLE fd)
   // the application's completion handler, so don't count on 'this' being
   // legitimate on return from post_result().
   // remove_io_handler() contains flag DONT_CALL
-  this->win32_proactor_->get_asynch_pseudo_task().remove_io_handler (fd);
+  proactor->get_asynch_pseudo_task().remove_io_handler (fd);
 
   result->set_bytes_transferred (0);
   result->set_error (sockerror);
-  this->post_result (result, this->flg_open_);
+  post_result (result, proactor);
   return 0;
 }
 
@@ -2758,21 +2749,23 @@ ACE_WIN32_Asynch_Connect::handle_close (ACE_HANDLE fd, ACE_Reactor_Mask)
 {
   ACE_TRACE ("ACE_WIN32_Asynch_Connect::handle_close");
 
-  ACE_Asynch_Pseudo_Task & task =
-         this->win32_proactor_->get_asynch_pseudo_task ();
-  task.remove_io_handler (fd);
-
-  ACE_WIN32_Asynch_Connect_Result* result = nullptr;
-
+  ACE_WIN32_Asynch_Connect_Result *result {};
+  ACE_WIN32_Proactor *proactor;
+  int unbound;
   {
-    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, 0));
-    if (this->result_map_.unbind (fd, result) != 0) // not found
-      return -1;
+    ACE_MT (ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, ace_mon, this->lock_, -1));
+    proactor = this->win32_proactor_;
+    unbound = this->result_map_.unbind (fd, result);
   }
+  proactor->get_asynch_pseudo_task ().remove_io_handler (fd);
+  if (unbound != 0)
+    {
+      return -1;
+    }
 
   result->set_bytes_transferred (0);
   result->set_error (ERROR_OPERATION_ABORTED);
-  this->post_result (result, this->flg_open_);
+  post_result (result, proactor);
 
   return 0;
 }

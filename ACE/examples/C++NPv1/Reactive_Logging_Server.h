@@ -26,33 +26,43 @@ protected:
 
   virtual int open (u_short logger_port) {
     Iterative_Logging_Server::open (logger_port);
-    master_handle_set_.set_bit (acceptor ().get_handle ());
+    if (master_handle_set_.set_bit_checked (acceptor ().get_handle ()) == -1)
+      {
+        return -1;
+      }
     acceptor ().enable (ACE_NONBLOCK);
     return 0;
   }
 
   virtual int wait_for_multiple_events () {
     active_handles_ = master_handle_set_;
-    int const width = active_handles_.select_width ();
-    if (select (width,
-                active_handles_.fdset (),
-                0,        // no write_fds
-                0,        // no except_fds
-                0) == -1) // no timeout
-      return -1;
-    active_handles_.sync (width);
-    return 0;
+    return ACE::select (active_handles_.select_width (), active_handles_);
   }
 
   virtual int handle_connections () {
-    if (active_handles_.is_set (acceptor ().get_handle ())) {
-      while (acceptor ().accept (logging_handler ().peer ()) == 0)
-        master_handle_set_.set_bit
-          (logging_handler ().peer ().get_handle ());
+    int const is_acceptor_set =
+      active_handles_.is_set_checked (acceptor ().get_handle ());
+    if (is_acceptor_set == -1)
+      {
+        return -1;
+      }
+    if (is_acceptor_set == 1)
+      {
+        while (acceptor ().accept (logging_handler ().peer ()) == 0)
+          {
+            if (master_handle_set_.set_bit_checked
+                  (logging_handler ().peer ().get_handle ()) == -1)
+              {
+                logging_handler ().peer ().close ();
+              }
+          }
 
-      // Remove acceptor handle from further consideration.
-      active_handles_.clr_bit (acceptor ().get_handle ());
-    }
+        // Remove acceptor handle from further consideration.
+        if (active_handles_.clr_bit_checked (acceptor ().get_handle ()) == -1)
+          {
+            return -1;
+          }
+      }
     return 0;
   }
 
@@ -65,7 +75,10 @@ protected:
       logging_handler ().peer ().set_handle (handle);
       if (logging_handler ().log_record () == -1) {
         // Handle connection shutdown or comm failure.
-        master_handle_set_.clr_bit (handle);
+        if (master_handle_set_.clr_bit_checked (handle) == -1)
+          {
+            return -1;
+          }
         logging_handler ().close ();
       }
     }

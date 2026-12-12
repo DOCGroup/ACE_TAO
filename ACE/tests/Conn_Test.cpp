@@ -93,7 +93,7 @@ int
 Svc_Handler::open (void *)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) opening Svc_Handler %@ with handle %d\n"),
+              ACE_TEXT ("(%P|%t) opening Svc_Handler %@ with handle %H\n"),
               this,
               this->peer ().get_handle ()));
   // Enable non-blocking I/O.
@@ -109,7 +109,7 @@ int
 Svc_Handler::recycle (void *)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) recycling Svc_Handler %@ with handle %d\n"),
+              ACE_TEXT ("(%P|%t) recycling Svc_Handler %@ with handle %H\n"),
               this,
               this->peer ().get_handle ()));
   return 0;
@@ -120,7 +120,7 @@ Svc_Handler::send_data ()
 {
   // Send data to server.
 
-  for (const char *c = ACE_ALPHABET; *c != '\0'; c++)
+  for (char const *c = ACE_ALPHABET; *c != '\0'; ++c)
     if (this->peer ().send_n (c, 1) == -1)
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) %p\n"),
@@ -133,8 +133,15 @@ Svc_Handler::recv_data ()
   ACE_SOCK_Stream &new_stream = this->peer ();
 
   ACE_Handle_Set handle_set;
-  handle_set.set_bit (new_stream.get_handle ());
-
+  ACE_HANDLE const handle = new_stream.get_handle ();
+  if (handle_set.set_bit_checked (handle) == -1)
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("set_bit_checked")));
+      new_stream.close ();
+      return;
+    }
   const char *t = ACE_ALPHABET;
 
   // Read data from client (terminate on error).
@@ -143,10 +150,31 @@ Svc_Handler::recv_data ()
     {
       // Since we're in non-blocking mode we need to use <select> to
       // avoid busy waiting.
-      if (ACE_OS::select (handle_set.select_width (), handle_set) == -1)
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) %p\n"),
-                    ACE_TEXT ("select")));
+      int const select_width = handle_set.select_width ();
+      int result;
+      do
+        {
+          handle_set.reset ();
+          if (handle_set.set_bit_checked (handle) == -1)
+            {
+              ACE_ERROR ((LM_ERROR,
+                          ACE_TEXT ("(%P|%t) %p\n"),
+                          ACE_TEXT ("set_bit_checked")));
+              new_stream.close ();
+              return;
+            }
+          result = ACE_OS::select (select_width, handle_set);
+        }
+      while (result == -1 && errno == EINTR);
+
+      if (result == -1)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) %p\n"),
+                      ACE_TEXT ("select")));
+          new_stream.close ();
+          return;
+        }
       else
         {
           char c;
@@ -161,7 +189,7 @@ Svc_Handler::recv_data ()
               if (*t == 'z')
                 t = ACE_ALPHABET;
               else
-                t++;
+                ++t;
             }
 
           if (r_bytes == 0)
@@ -184,9 +212,13 @@ Svc_Handler::recv_data ()
                 ACE_DEBUG ((LM_DEBUG,
                             ACE_TEXT ("(%P|%t) no input available, going back to reading\n")));
               else
-                ACE_ERROR ((LM_ERROR,
-                            ACE_TEXT ("(%P|%t) %p\n"),
-                            ACE_TEXT ("recv_n")));
+                {
+                  ACE_ERROR ((LM_ERROR,
+                              ACE_TEXT ("(%P|%t) %p\n"),
+                              ACE_TEXT ("recv_n")));
+                  new_stream.close ();
+                  return;
+                }
             }
         }
     }
@@ -208,7 +240,7 @@ int
 Svc_Handler::idle (u_long flags)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) idling Svc_Handler %@ with handle %d\n"),
+              ACE_TEXT ("(%P|%t) idling Svc_Handler %@ with handle %H\n"),
               this,
               this->peer ().get_handle ()));
   return ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>::idle (flags);

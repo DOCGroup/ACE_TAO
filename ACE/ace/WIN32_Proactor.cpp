@@ -69,7 +69,7 @@ ACE_WIN32_Proactor::~ACE_WIN32_Proactor ()
 ACE_Asynch_Pseudo_Task &
 ACE_WIN32_Proactor::get_asynch_pseudo_task ()
 {
-  return this->pseudo_task_;
+  return *this->pseudo_task_;
 }
 
 int

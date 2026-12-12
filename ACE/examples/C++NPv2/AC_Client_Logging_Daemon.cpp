@@ -244,11 +244,18 @@ int AC_Output_Handler::send (ACE_Message_Block *chunk[], size_t &count) {
 /******************************************************/
 
 int AC_Input_Handler::open (void *) {
-  ACE_HANDLE handle = peer ().get_handle ();
-  if (reactor ()->register_handler
-        (handle, this, ACE_Event_Handler::READ_MASK) == -1)
-    return -1;
-  connected_clients_.set_bit (handle);
+  ACE_HANDLE const handle = peer ().get_handle ();
+  if (connected_clients_.set_bit_checked (handle) == 0)
+    {
+      if (reactor ()->register_handler (handle, this, ACE_Event_Handler::READ_MASK) == 0)
+        {
+          return 0;
+        }
+      connected_clients_.clr_bit (handle);
+    }
+
+  // This handler is shared. Reject only this peer and keep the daemon running.
+  peer ().close ();
   return 0;
 }
 
@@ -287,7 +294,10 @@ int AC_Input_Handler::handle_input (ACE_HANDLE handle) {
 
 int AC_Input_Handler::handle_close (ACE_HANDLE handle,
                                     ACE_Reactor_Mask) {
-  connected_clients_.clr_bit (handle);
+  if (connected_clients_.clr_bit_checked (handle) == -1)
+    {
+      return -1;
+    }
   return ACE_OS::closesocket (handle);
 }
 

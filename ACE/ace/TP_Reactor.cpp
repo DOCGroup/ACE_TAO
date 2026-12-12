@@ -329,7 +329,7 @@ ACE_TP_Reactor::handle_notify_events (int & /*event_count*/,
   ACE_Notification_Buffer buffer;
 
   // Clear the handle of the read_mask of our <ready_set_>
-  this->ready_set_.rd_mask_.clr_bit (notify_handle);
+  (void) this->ready_set_.rd_mask_.clr_bit_checked (notify_handle);
 
   // Keep reading notifies till we empty it or till we have a
   // dispatchable buffer
@@ -648,7 +648,7 @@ ACE_TP_Reactor::get_notify_handle ()
   // Check whether the rd_mask has been set on that handle. If so
   // return the handle.
   if (read_handle != ACE_INVALID_HANDLE &&
-      this->ready_set_.rd_mask_.is_set (read_handle))
+      this->ready_set_.rd_mask_.is_set_checked (read_handle) == 1)
     {
       return read_handle;
     }

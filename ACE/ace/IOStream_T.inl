@@ -72,17 +72,22 @@ ACE_SOCK_Dgram_SC<STREAM>::recv (char *buf,
     {
       ACE_HANDLE handle = this->get_handle ();
       ACE_Handle_Set handle_set;
+      if (handle_set.set_bit_checked (handle) == -1)
+        {
+          return -1;
+        }
 
-      handle_set.set_bit (handle);
+      int const select_width = handle_set.select_width ();
 
-      switch (ACE_OS::select (handle_set.select_width (),
-                              handle_set, // read_fds.
-                              nullptr,    // write_fds.
-                              nullptr,    // exception_fds.
+      switch (ACE_OS::select (select_width,
+                              handle_set.fdset (), // read_fds.
+                              nullptr,             // write_fds.
+                              nullptr,             // exception_fds.
                               tv))
         {
         case 0:
           errno = ETIME;
+          [[fallthrough]];
         case -1:
           return -1;
         default:

@@ -27,6 +27,11 @@
 #include "ace/Get_Opt.h"
 
 #include "ace/Proactor.h"
+#include <chrono>
+#include <future>
+#include <thread>
+#include <utility>
+#include "ace/Asynch_Pseudo_Task.h"
 #include "ace/Asynch_Acceptor.h"
 #include "ace/Asynch_Connector.h"
 #include "ace/Task.h"
@@ -1835,6 +1840,292 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
+#if !defined (ACE_WIN32)
+static void
+test_aiocb_batch_and_close ()
+{
+  struct Backend : ACE_POSIX_AIOCB_Proactor
+  {
+    // No dispatch thread is running yet. Wait for the OS reads to finish
+    // without reaping them so one handle_events call sees the entire batch.
+    void wait_for_reads (ACE_HANDLE handle)
+    {
+      size_t reads {};
+      for (size_t i = 0; i < this->aiocb_list_max_size_; ++i)
+        {
+          aiocb const *request = this->aiocb_list_[i];
+          if (request != nullptr && request->aio_fildes == handle)
+            {
+              timespec const timeout {5, 0};
+              while (::aio_error (request) == EINPROGRESS)
+                {
+                  int const status = ::aio_suspend (&request, 1, &timeout);
+                  ACE_TEST_ASSERT (status == 0 || errno == EINTR);
+                }
+              ++reads;
+            }
+        }
+      ACE_TEST_ASSERT (reads == 2);
+    }
+
+    bool waiting_on_snapshot ()
+    {
+      ACE_GUARD_RETURN (ACE_SYNCH_MUTEX, guard, this->mutex_, false);
+      return this->notify_on_submission_;
+    }
+  } backend;
+  ACE_Proactor proactor (&backend);
+  struct Handler : ACE_Handler
+  {
+    void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result) override
+    {
+      ACE_TEST_ASSERT (result.success () && result.bytes_transferred () == 1);
+      ++reads;
+    }
+    int reads {};
+  } handler;
+  ACE_Pipe pipe;
+  ACE_TEST_ASSERT (pipe.open () == 0);
+  ACE_Asynch_Read_Stream reader;
+  ACE_TEST_ASSERT (reader.open (handler, pipe.read_handle (), nullptr, &proactor) == 0);
+  ACE_Message_Block first (1), second (1);
+  ACE_TEST_ASSERT (reader.read (first, 1) == 0);
+  ACE_TEST_ASSERT (reader.read (second, 1) == 0);
+  ACE_TEST_ASSERT (ACE_OS::write (pipe.write_handle (), "a", 1) == 1);
+  ACE_TEST_ASSERT (ACE_OS::write (pipe.write_handle (), "b", 1) == 1);
+  backend.wait_for_reads (pipe.read_handle ());
+  ACE_Time_Value poll = ACE_Time_Value::zero;
+  ACE_TEST_ASSERT (backend.handle_events (poll) == 1);
+  ACE_TEST_ASSERT (handler.reads == 2);
+
+  std::future<int> waiter = std::async (std::launch::async, [&backend] { return backend.handle_events (); });
+  std::chrono::steady_clock::time_point const deadline =
+    std::chrono::steady_clock::now () + std::chrono::seconds (5);
+  while (!backend.waiting_on_snapshot ())
+    {
+      ACE_TEST_ASSERT (std::chrono::steady_clock::now () < deadline);
+      std::this_thread::yield ();
+    }
+  ACE_TEST_ASSERT (backend.close () == 0);
+  ACE_TEST_ASSERT (waiter.get () == -1);
+  ACE_TEST_ASSERT (pipe.close () == 0);
+}
+#endif
+
+static void
+test_pending_connect_cancellation (ACE_Asynch_Connect &survivor)
+{
+#if defined (ACE_WIN32)
+  using Backend = ACE_WIN32_Proactor;
+  using Result = ACE_WIN32_Asynch_Result;
+  using Connect = ACE_WIN32_Asynch_Connect;
+  using Connect_Result = ACE_WIN32_Asynch_Connect_Result;
+  constexpr u_long cancelled = ERROR_OPERATION_ABORTED;
+#else
+  using Backend = ACE_POSIX_AIOCB_Proactor;
+  using Result = ACE_POSIX_Asynch_Result;
+  using Connect = ACE_POSIX_Asynch_Connect;
+  using Connect_Result = ACE_POSIX_Asynch_Connect_Result;
+  constexpr u_long cancelled = ECANCELED;
+#endif
+  // Control only the OS connect outcome. The backend still registers the
+  // watch, owns the result and posts the real completion.
+  struct Pending_Connect : Connect
+  {
+    using Connect::Connect;
+
+    int connect_i (Connect_Result *, ACE_Addr const &, ACE_Addr const &, int) override
+    {
+      return 0; // Connect in progress.
+    }
+  };
+
+  struct Checking_Proactor : Backend
+  {
+    using Backend::get_asynch_pseudo_task;
+
+    bool force_pending {true};
+    ACE_Asynch_Connect_Impl *create_asynch_connect () override
+    {
+      if (force_pending)
+        {
+          return new Pending_Connect (this);
+        }
+      return Backend::create_asynch_connect ();
+    }
+
+    int post_completion (Result *result) override
+    {
+      if (result->error () == cancelled)
+        {
+          // A callback can run as soon as the first completion is posted.
+          for (ACE_HANDLE handle : sockets)
+            {
+              if (handle != ACE_INVALID_HANDLE)
+                {
+                  ACE_TEST_ASSERT (reactor->find_handler (handle) == nullptr);
+                }
+            }
+          if (cancel_during_post != nullptr)
+            {
+              ACE_Asynch_Connect * const operation = cancel_during_post;
+              cancel_during_post = nullptr;
+              second_cancel = std::async (std::launch::async, [operation] { return operation->cancel (); });
+#if defined (ACE_MT_SAFE) && ACE_MT_SAFE != 0
+              // Only the pseudo-task worker and the second cancel can queue
+              // behind our token. Observe both queued before allowing the post.
+              struct Token_Probe : ACE_Select_Reactor
+              {
+                static int waiters (ACE_Select_Reactor &impl)
+                {
+                  return (impl.*(&Token_Probe::token_)).waiters ();
+                }
+              };
+              ACE_Select_Reactor &impl = *static_cast<ACE_Select_Reactor *> (reactor->implementation ());
+              ACE_TEST_ASSERT (reactor->notify () == 0);
+              std::chrono::steady_clock::time_point const deadline =
+                std::chrono::steady_clock::now () + std::chrono::seconds (5);
+              while (Token_Probe::waiters (impl) < 2)
+                {
+                  ACE_TEST_ASSERT (second_cancel.wait_for (std::chrono::seconds (0)) != std::future_status::ready);
+                  ACE_TEST_ASSERT (std::chrono::steady_clock::now () < deadline);
+                  std::this_thread::yield ();
+                }
+#endif
+            }
+        }
+      return Backend::post_completion (result);
+    }
+    std::future<int> second_cancel;
+    ACE_Asynch_Connect *cancel_during_post {};
+    ACE_Reactor *reactor {};
+    ACE_HANDLE sockets[3] {ACE_INVALID_HANDLE, ACE_INVALID_HANDLE, ACE_INVALID_HANDLE};
+  } implementation;
+  ACE_Proactor proactor (&implementation);
+  ACE_SOCK_Acceptor listener;
+  ACE_INET_Addr address (static_cast<u_short> (0), INADDR_LOOPBACK);
+  ACE_TEST_ASSERT (listener.open (address) == 0);
+  ACE_TEST_ASSERT (listener.get_local_addr (address) == 0);
+
+  struct Completion_Handler : ACE_Handler
+  {
+    void handle_connect (ACE_Asynch_Connect::Result const &result) override
+    {
+      if (result.act () == this)
+        {
+          ACE_TEST_ASSERT (!duplicate_received);
+          ACE_TEST_ASSERT (result.connect_handle () == sockets[1]);
+          ACE_TEST_ASSERT (result.error () == EFAULT);
+          duplicate_received = true;
+          return;
+        }
+      for (size_t i = 0; i < 5; ++i)
+        {
+          if (result.connect_handle () == sockets[i])
+            {
+              ACE_TEST_ASSERT (result.error () == expected_error[i]);
+              ACE_TEST_ASSERT (!received[i]);
+              received[i] = true;
+              ++count;
+              ACE_TEST_ASSERT (ACE_OS::closesocket (sockets[i]) == 0);
+              return;
+            }
+        }
+      ACE_TEST_ASSERT (false);
+    }
+    ACE_HANDLE sockets[5] {};
+    bool duplicate_received {};
+    bool received[5] {};
+    u_long expected_error[5] {};
+    size_t count {};
+  } handler;
+
+  // Acquire the pseudo-task reactor's token before starting the connects.
+  // This keeps the watches pending even when loopback is immediately writable.
+  struct Probe : ACE_Event_Handler {} probe;
+  ACE_Asynch_Pseudo_Task &task = implementation.get_asynch_pseudo_task ();
+  ACE_TEST_ASSERT (task.register_io_handler (listener.get_handle (), &probe,
+                                             ACE_Event_Handler::READ_MASK, 0) == 0);
+  ACE_Reactor &reactor = *probe.reactor ();
+  implementation.reactor = &reactor;
+  {
+    ACE_GUARD_REACTION (ACE_Lock, guard, reactor.lock (), ACE_TEST_ASSERT (false));
+    ACE_TEST_ASSERT (task.remove_io_handler (listener.get_handle ()) == 0);
+    {
+      ACE_Asynch_Connect operation;
+      ACE_TEST_ASSERT (operation.open (handler, ACE_INVALID_HANDLE, nullptr, &proactor) == 0);
+      for (size_t i = 0; i < 3; ++i)
+        {
+          ACE_HANDLE const socket = ACE_OS::socket (AF_INET, SOCK_STREAM, 0);
+          ACE_TEST_ASSERT (socket != ACE_INVALID_HANDLE);
+          handler.sockets[i] = socket;
+          implementation.sockets[i] = socket;
+          ACE_TEST_ASSERT (operation.connect (socket, address, ACE_Addr::sap_any, 0) == 0);
+          ACE_TEST_ASSERT (reactor.handler (socket, ACE_Event_Handler::WRITE_MASK) == 0);
+          handler.expected_error[i] = cancelled;
+          if (i < 2)
+            {
+              ACE_TEST_ASSERT (task.suspend_io_handler (socket) == 0);
+            }
+          if (i == 1)
+            {
+              // Submitting the same handle twice fails insertion into the map.
+              // Its EFAULT completion must leave the original request pending.
+              ACE_TEST_ASSERT (operation.connect (socket, address, ACE_Addr::sap_any, 0, &handler) == 0);
+              implementation.cancel_during_post = &operation;
+              ACE_TEST_ASSERT (guard.release () == 0);
+              ACE_TEST_ASSERT (operation.cancel () == 0);
+              ACE_TEST_ASSERT (implementation.second_cancel.get () == 1);
+              ACE_TEST_ASSERT (guard.acquire () != -1);
+              ACE_TEST_ASSERT (operation.cancel () == 1);
+              ACE_TEST_ASSERT (reactor.find_handler (handler.sockets[0]) == nullptr);
+              ACE_TEST_ASSERT (reactor.find_handler (handler.sockets[1]) == nullptr);
+            }
+        }
+      // Destruction calls the backend's close() and cancels the third pending request.
+    }
+    ACE_TEST_ASSERT (reactor.find_handler (handler.sockets[2]) == nullptr);
+
+    // Reserve the registration for another handler. A pending connect
+    // must report the registration failure and leave the original watch intact.
+    ACE_Asynch_Connect operation;
+    ACE_TEST_ASSERT (operation.open (handler, ACE_INVALID_HANDLE, nullptr, &proactor) == 0);
+    ACE_HANDLE const socket = ACE_OS::socket (AF_INET, SOCK_STREAM, 0);
+    ACE_TEST_ASSERT (socket != ACE_INVALID_HANDLE);
+    handler.sockets[3] = socket;
+    ACE_TEST_ASSERT (task.register_io_handler (socket, &probe, ACE_Event_Handler::READ_MASK, 0) == 0);
+    int const status = operation.connect (socket, address, ACE_Addr::sap_any, 0);
+    ACE_TEST_ASSERT (status == -1);
+    handler.expected_error[3] = EFAULT;
+    ACE_TEST_ASSERT (operation.cancel () == 1);
+    ACE_TEST_ASSERT (reactor.find_handler (socket) == &probe);
+    ACE_TEST_ASSERT (task.remove_io_handler (socket) == 0);
+  }
+
+  ACE_Time_Value timeout (5);
+  // This operation outlives the backend after its last completion is dispatched.
+  implementation.force_pending = false;
+  ACE_TEST_ASSERT (survivor.open (handler, ACE_INVALID_HANDLE, nullptr, &proactor) == 0);
+  handler.sockets[4] = ACE_OS::socket (AF_INET, SOCK_STREAM, 0);
+  ACE_TEST_ASSERT (handler.sockets[4] != ACE_INVALID_HANDLE);
+  ACE_TEST_ASSERT (survivor.connect (handler.sockets[4], address, ACE_Addr::sap_any, 0) == 0);
+  while (handler.count < 5 || !handler.duplicate_received)
+    {
+      ACE_TEST_ASSERT (proactor.handle_events (timeout) > 0);
+    }
+  // Drain any queued wakeups as well. A second connect callback for any
+  // socket fails the per-socket assertion in handle_connect().
+  ACE_Time_Value poll = ACE_Time_Value::zero;
+  int dispatched;
+  do
+    {
+      dispatched = proactor.handle_events (poll);
+    }
+  while (dispatched > 0);
+  ACE_TEST_ASSERT (dispatched == 0);
+  ACE_TEST_ASSERT (listener.close () == 0);
+}
+
 int
 run_main (int argc, ACE_TCHAR *argv[])
 {
@@ -1845,6 +2136,18 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   disable_signal (ACE_SIGRTMIN, ACE_SIGRTMAX);
   disable_signal (SIGPIPE, SIGPIPE);
+
+#if !defined (ACE_WIN32)
+  if (proactor_type == AIOCB)
+#endif
+  {
+#if !defined (ACE_WIN32)
+    test_aiocb_batch_and_close ();
+#endif
+    ACE_Asynch_Connect survivor;
+    test_pending_connect_cancellation (survivor);
+    ACE_TEST_ASSERT (survivor.cancel () == 1);
+  }
 
   MyTask    task1;
   TestData  test;
@@ -1859,8 +2162,11 @@ run_main (int argc, ACE_TCHAR *argv[])
 
       if (both != 0 || host == nullptr) // Acceptor
         {
-          // Simplify, initial read with zero size
-          if (acceptor.open (addr, 0, true) == 0)
+          // In the combined test every client connects once. Posting exactly
+          // that many accepts lets their callbacks release all message blocks.
+          int const initial_accepts = both ? (clients < 0 ? 1 : clients) : -1;
+          if (acceptor.open (addr, 0, true, ACE_DEFAULT_ASYNCH_BACKLOG, 1,
+                             nullptr, false, !both, initial_accepts) == 0)
             rc = 1;
         }
 

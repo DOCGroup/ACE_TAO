@@ -37,10 +37,12 @@
 #endif
 
 #include "ace/Null_Mutex.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Forward declarations
+class ACE_Asynch_Pseudo_Task;
 class ACE_POSIX_Proactor;
 class ACE_Proactor_Impl;
 class ACE_Handle_Set;
@@ -755,6 +757,9 @@ class ACE_Export ACE_POSIX_Asynch_Connect_Result : public virtual ACE_Asynch_Con
   /// Factory classes will have special permissions.
   friend class ACE_POSIX_Asynch_Connect;
 
+  /// Links detached results while their reactor watches are being removed.
+  ACE_POSIX_Asynch_Connect_Result *next_cancelled_ {};
+
   /// The Proactor constructs the Result class for faking results.
   friend class ACE_POSIX_Proactor;
 
@@ -854,27 +859,25 @@ public:
   int handle_close (ACE_HANDLE handle, ACE_Reactor_Mask close_mask) override ;
 
 private:
-  int connect_i (ACE_POSIX_Asynch_Connect_Result *result,
-                 const ACE_Addr & remote_sap,
-                 const ACE_Addr & local_sap,
-                 int reuse_addr);
+  virtual int connect_i (ACE_POSIX_Asynch_Connect_Result *result,
+                         const ACE_Addr & remote_sap,
+                         const ACE_Addr & local_sap,
+                         int reuse_addr);
 
-  int post_result (ACE_POSIX_Asynch_Connect_Result *result, bool flg_post);
+  /// Return 0 for a registered watch, 1 for a map error to post, or -1 on failure.
+  int register_connect (ACE_POSIX_Asynch_Connect_Result *result,
+                        ACE_POSIX_Proactor *proactor);
 
-  /// Cancel uncompleted connect operations.
-  /**
-   *  @arg flg_notify  Indicates whether or not we should send notification
-   *                   about canceled accepts.  If this is false, don't send
-   *                   notifications about canceled connects.  If true, notify
-   *                   user about canceled connects according POSIX
-   *                   standards we should receive notifications on canceled
-   *                   AIO requests.
-   */
-  int cancel_uncompleted (bool flg_notify, ACE_Handle_Set &set);
+  static int post_result (ACE_POSIX_Asynch_Connect_Result *result, ACE_POSIX_Proactor *proactor);
 
-  bool flg_open_ ;
-  /// true  - Connect is registered in ACE_Asynch_Pseudo_Task
-  /// false - Aceept is deregisted in ACE_Asynch_Pseudo_Task
+  /// Detach pending requests and cancel each one outside the map lock.
+  int cancel_uncompleted (bool closing);
+
+  /// Whether this operation accepts new connects.
+  bool flg_open_;
+
+  /// Retain access to the reactor lock only while its task exists.
+  std::weak_ptr<ACE_Asynch_Pseudo_Task> connect_task_;
 
   using MAP_MANAGER = ACE_Map_Manager<ACE_HANDLE, ACE_POSIX_Asynch_Connect_Result *, ACE_MT_SYNCH::NULL_MUTEX>;
 

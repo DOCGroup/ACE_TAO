@@ -16,6 +16,7 @@
 #include "ace/TP_Reactor.h"
 #include "ace/WFMO_Reactor.h"
 #include "ace/ACE.h"
+#include <cstdint>
 
 static const char message[] = "abcdefghijklmnopqrstuvwxyz";
 static constexpr size_t message_size = 26;
@@ -166,23 +167,124 @@ test (ACE_Reactor_Impl &reactor_impl,
   reactor.run_reactor_event_loop ();
 }
 
+static void
+test_registered_masks ()
+{
+  struct Handler : ACE_Event_Handler
+  {
+    int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override
+    {
+      ++closes;
+      return 0;
+    }
+    int closes {};
+  } handler;
+
+  ACE_Select_Reactor reactor;
+  ACE_Pipe pipe;
+  ACE_TEST_ASSERT (pipe.open () == 0);
+  ACE_HANDLE const handle = pipe.read_handle ();
+  int const read = ACE_Event_Handler::READ_MASK;
+  int const write = ACE_Event_Handler::WRITE_MASK;
+  int const except = ACE_Event_Handler::EXCEPT_MASK;
+  int const accept = ACE_Event_Handler::ACCEPT_MASK;
+  int const connect = ACE_Event_Handler::CONNECT_MASK;
+#if defined (ACE_WIN32)
+  int const connect_bits = read | write | except;
+#else
+  int const connect_bits = read | write;
+#endif
+
+  int const all = read | write | except;
+  struct Mask_Case
+  {
+    int requested;
+    int bits;
+  };
+  Mask_Case const cases[] = {
+    {read, read}, {write, write}, {except, except}, {accept, read}, {connect, connect_bits}
+  };
+  ACE_TEST_ASSERT (reactor.register_handler (handle, &handler, all) == 0);
+  for (Mask_Case const &mask : cases)
+    {
+      ACE_TEST_ASSERT (reactor.mask_ops (handle, mask.requested, ACE_Reactor::CLR_MASK) == all);
+      ACE_TEST_ASSERT (reactor.mask_ops (handle, 0, ACE_Reactor::GET_MASK) == (all & ~mask.bits));
+      ACE_TEST_ASSERT (reactor.mask_ops (handle, mask.requested, ACE_Reactor::ADD_MASK) == (all & ~mask.bits));
+      ACE_TEST_ASSERT (reactor.mask_ops (handle, mask.requested, ACE_Reactor::SET_MASK) == all);
+      ACE_TEST_ASSERT (reactor.mask_ops (handle, all, ACE_Reactor::SET_MASK) == mask.bits);
+    }
+  ACE_TEST_ASSERT (reactor.mask_ops (handle, connect, ACE_Reactor::SET_MASK) == all);
+
+  ACE_TEST_ASSERT (reactor.suspend_handler (handle) == 0);
+  ACE_TEST_ASSERT (reactor.handler (handle, connect_bits) == -1);
+  ACE_TEST_ASSERT (reactor.mask_ops (handle, 0, ACE_Reactor::GET_MASK) == connect_bits);
+  ACE_TEST_ASSERT (reactor.resume_handler (handle) == 0);
+  ACE_TEST_ASSERT (reactor.handler (handle, connect_bits) == 0);
+  ACE_TEST_ASSERT (reactor.mask_ops (handle, 0, ACE_Reactor::GET_MASK) == connect_bits);
+
+  // Leave the closed socket registered in multiple masks. Recovery must
+  // remove the handler and invoke handle_close exactly once.
+  ACE_TEST_ASSERT (pipe.close_read () == 0);
+  ACE_Time_Value poll = ACE_Time_Value::zero;
+  ACE_TEST_ASSERT (reactor.handle_events (poll) >= 0);
+  ACE_TEST_ASSERT (reactor.find_handler (handle) == nullptr);
+  ACE_TEST_ASSERT (handler.closes == 1);
+  ACE_TEST_ASSERT (pipe.close_write () == 0);
+}
+
+#if defined (ACE_WIN32)
+static void
+test_mask_capacity ()
+{
+  // Registration manipulates these handle values without polling them.
+  struct Handler : ACE_Event_Handler {};
+  Handler handler;
+  ACE_Select_Reactor reactor (nullptr, nullptr, 1);
+  ACE_Reactor_Mask const rw = ACE_Event_Handler::READ_MASK | ACE_Event_Handler::WRITE_MASK;
+  ACE_HANDLE const subject = reinterpret_cast<ACE_HANDLE> (static_cast<std::uintptr_t> (ACE_FD_SETSIZE + 1));
+  for (std::uintptr_t i = 1; i <= ACE_FD_SETSIZE; ++i)
+    {
+      ACE_TEST_ASSERT (reactor.register_handler (reinterpret_cast<ACE_HANDLE> (i), &handler,
+                                                 ACE_Event_Handler::WRITE_MASK) == 0);
+    }
+
+  ACE_TEST_ASSERT (reactor.register_handler (subject, &handler, rw) == -1);
+  ACE_TEST_ASSERT (reactor.find_handler (subject) == nullptr);
+  ACE_TEST_ASSERT (reactor.register_handler (subject, &handler, ACE_Event_Handler::EXCEPT_MASK) == 0);
+  ACE_TEST_ASSERT (reactor.register_handler (subject, &handler, rw) == -1);
+  ACE_TEST_ASSERT (reactor.mask_ops (subject, 0, ACE_Reactor::GET_MASK) == ACE_Event_Handler::EXCEPT_MASK);
+
+  for (std::uintptr_t i = 1; i <= ACE_FD_SETSIZE; ++i)
+    {
+      ACE_TEST_ASSERT (reactor.suspend_handler (reinterpret_cast<ACE_HANDLE> (i)) == 0);
+    }
+  ACE_TEST_ASSERT (reactor.mask_ops (subject, rw, ACE_Reactor::SET_MASK) == ACE_Event_Handler::EXCEPT_MASK);
+  ACE_TEST_ASSERT (reactor.suspend_handler (subject) == -1);
+  ACE_TEST_ASSERT (reactor.mask_ops (subject, 0, ACE_Reactor::GET_MASK) == static_cast<int> (rw));
+
+  ACE_HANDLE const first = reinterpret_cast<ACE_HANDLE> (static_cast<std::uintptr_t> (1));
+  ACE_TEST_ASSERT (reactor.resume_handler (first) == 0);
+  ACE_TEST_ASSERT (reactor.suspend_handler (subject) == 0);
+  for (std::uintptr_t i = 2; i <= ACE_FD_SETSIZE; ++i)
+    {
+      ACE_TEST_ASSERT (reactor.resume_handler (reinterpret_cast<ACE_HANDLE> (i)) == 0);
+    }
+  ACE_TEST_ASSERT (reactor.resume_handler (subject) == -1);
+  ACE_TEST_ASSERT (reactor.mask_ops (subject, 0, ACE_Reactor::GET_MASK) == static_cast<int> (rw));
+  ACE_TEST_ASSERT (reactor.suspend_handler (first) == 0);
+  ACE_TEST_ASSERT (reactor.resume_handler (subject) == 0);
+}
+#endif /* ACE_WIN32 */
+
 int
 run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Reactor_Registration_Test"));
 
-#if !defined (ACE_HANDLE_SET_USES_FD_ARRAY)
-  if (ACE::max_handles () > ACE_Handle_Set::MAXSIZE)
-    {
-      // A larger handler repository cannot extend the native bitmap.
-      ACE_Select_Reactor reactor (ACE_Handle_Set::MAXSIZE + 1);
-      class Handler : public ACE_Event_Handler {} handler;
-      ACE_TEST_ASSERT (reactor.initialized ());
-      ACE_TEST_ASSERT (reactor.register_handler (ACE_Handle_Set::MAXSIZE, &handler,
-                                                 ACE_Event_Handler::NULL_MASK) == -1);
-      ACE_TEST_ASSERT (errno == EINVAL);
-      ACE_TEST_ASSERT (reactor.schedule_wakeup (ACE_Handle_Set::MAXSIZE, ACE_Event_Handler::NULL_MASK) == -1);
-    }
+  test_registered_masks ();
+
+#if defined (ACE_WIN32)
+  test_mask_capacity ();
 #endif
 
   iteration = 1;

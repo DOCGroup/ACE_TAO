@@ -37,10 +37,12 @@
 #include "ace/Handle_Set.h"
 #include "ace/Map_Manager.h"
 #include "ace/Null_Mutex.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Forward declaration
+class ACE_Asynch_Pseudo_Task;
 class ACE_WIN32_Proactor;
 
 /**
@@ -1141,6 +1143,9 @@ class ACE_Export ACE_WIN32_Asynch_Connect_Result : public virtual ACE_Asynch_Con
   /// Factory classes will have special permissions.
   friend class ACE_WIN32_Asynch_Connect;
 
+  /// Links detached results while their reactor watches are being removed.
+  ACE_WIN32_Asynch_Connect_Result *next_cancelled_ {};
+
   /// The Proactor constructs the Result class for faking results.
   friend class ACE_WIN32_Proactor;
 
@@ -1290,32 +1295,25 @@ public:
   ACE_Proactor* proactor () const;
 
 private:
-  int connect_i (ACE_WIN32_Asynch_Connect_Result *result,
-                 const ACE_Addr &remote_sap,
-                 const ACE_Addr &local_sap,
-                 int reuse_addr);
+  virtual int connect_i (ACE_WIN32_Asynch_Connect_Result *result,
+                         const ACE_Addr &remote_sap,
+                         const ACE_Addr &local_sap,
+                         int reuse_addr);
 
-  int post_result (ACE_WIN32_Asynch_Connect_Result *result, bool flg_post);
+  /// Return 0 for a registered watch, 1 for a map error to post, or -1 on failure.
+  int register_connect (ACE_WIN32_Asynch_Connect_Result *result,
+                        ACE_WIN32_Proactor *proactor);
 
-  /// Cancel uncompleted connect operations.
-  /**
-   * @param flg_notify Indicates whether or not to send notification about
-   *                   canceled connect operations.  If false, don't send
-   *                   notifications. If true, notify user about canceled
-   *                   connects.
-   *                   According WIN32 standards we should receive
-   *                   notifications on canceled AIO requests.
-   *
-   * @param set        Receives the set of I/O handles on which asynchronous
-   *                   connect requests were canceled as a result of this
-   *                   method. The contents of @a set are completely
-   *                   replaced.
-   */
-  int cancel_uncompleted (bool flg_notify, ACE_Handle_Set &set);
+  static int post_result (ACE_WIN32_Asynch_Connect_Result *result, ACE_WIN32_Proactor *proactor);
 
-  /// true  - Connect is registered in ACE_Asynch_Pseudo_Task
-  /// false - Accept is deregisted in ACE_Asynch_Pseudo_Task
-  bool flg_open_ ;
+  /// Detach pending requests and cancel each one outside the map lock.
+  int cancel_uncompleted (bool closing);
+
+  /// Whether this operation accepts new connects.
+  bool flg_open_;
+
+  /// Retain access to the reactor lock only while its task exists.
+  std::weak_ptr<ACE_Asynch_Pseudo_Task> connect_task_;
 
   typedef ACE_Map_Manager<ACE_HANDLE, ACE_WIN32_Asynch_Connect_Result *, ACE_SYNCH_NULL_MUTEX>
           MAP_MANAGER;

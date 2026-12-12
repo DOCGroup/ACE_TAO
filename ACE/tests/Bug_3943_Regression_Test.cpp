@@ -27,10 +27,12 @@
 #include "ace/Acceptor.h"
 #include "ace/Handle_Set.h"
 #include "ace/Connector.h"
+#include "ace/Countdown_Time.h"
 #include "ace/OS_NS_sys_select.h"
 #include "ace/OS_NS_sys_wait.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/os_include/os_netdb.h"
+#include <memory>
 
 // The following works around bugs with some operating systems, which
 // don't allow multiple threads/process to call accept() on the same
@@ -290,7 +292,7 @@ int
 Svc_Handler::open (void *)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) opening Svc_Handler %@ with handle %d\n"),
+              ACE_TEXT ("(%P|%t) opening Svc_Handler %@ with handle %H\n"),
               this,
               this->peer ().get_handle ()));
   // Enable non-blocking I/O.
@@ -804,9 +806,13 @@ Svc_Handler::recv_data ()
   for (;;)
     {
       if (!this->wait_for_completion(READX))
-        ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%P|%t) %p\n"),
-                    ACE_TEXT ("select")));
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) %p\n"),
+                      ACE_TEXT ("select")));
+          new_stream.close ();
+          return;
+        }
       else
         {
           for ( ;
@@ -919,16 +925,36 @@ Svc_Handler::wait_for_completion(Direction direction)
   ACE_SOCK_Stream &new_stream = this->peer ();
 
   ACE_Handle_Set handle_set;
-  handle_set.set_bit (new_stream.get_handle ());
-
+  ACE_HANDLE const handle = new_stream.get_handle ();
+  if (handle_set.set_bit_checked (handle) == -1)
+    {
+      return false;
+    }
   // Since we're in non-blocking mode we need to use <select> to
   // avoid busy waiting.
   int const select_width = handle_set.select_width ();
+  ACE_Time_Value timeout (DEFAULT_TIME_VALUE);
+  ACE_Countdown_Time countdown (std::addressof (timeout));
 
-  int result =
-   (direction == READX) ?
-    ACE_OS::select (select_width, handle_set, nullptr, nullptr, &DEFAULT_TIME_VALUE) :
-    ACE_OS::select (select_width, nullptr, handle_set, nullptr, &DEFAULT_TIME_VALUE);
+  int result;
+  do
+    {
+      handle_set.reset ();
+      if (handle_set.set_bit_checked (handle) == -1)
+        {
+          return false;
+        }
+      result =
+        (direction == READX) ?
+        ACE_OS::select (select_width, handle_set, nullptr, nullptr, std::addressof (timeout)) :
+        ACE_OS::select (select_width, nullptr, handle_set, nullptr, std::addressof (timeout));
+      if (result == -1 && errno == EINTR)
+        {
+          countdown.update ();
+        }
+    }
+  while (result == -1 && errno == EINTR);
+
   return result != -1;
 }
 

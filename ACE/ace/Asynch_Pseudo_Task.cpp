@@ -66,6 +66,12 @@ ACE_Asynch_Pseudo_Task::svc ()
 }
 
 
+ACE_Lock &
+ACE_Asynch_Pseudo_Task::reactor_lock ()
+{
+  return this->reactor_.lock ();
+}
+
 int
 ACE_Asynch_Pseudo_Task::register_io_handler (ACE_HANDLE handle,
                                              ACE_Event_Handler *handler,

@@ -55,24 +55,23 @@ ACE_FoxReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_
   do
   {
     max_wait_time = this->timer_queue_->calculate_timeout (max_wait_time);
-    int width = this->wait_set_.select_width ();
     handle_set.rd_mask_ = this->wait_set_.rd_mask_;
     handle_set.wr_mask_ = this->wait_set_.wr_mask_;
     handle_set.ex_mask_ = this->wait_set_.ex_mask_;
+    int const width = handle_set.select_width ();
 
     nfound = FoxWaitForMultipleEvents (width,
                                       handle_set,
                                       max_wait_time);
-  } while( nfound == -1 && this->handle_error () > 0 );
-
-  if (nfound > 0)
-  {
 #if !defined (ACE_WIN32)
-    handle_set.rd_mask_.sync (this->wait_set_.select_width ());
-    handle_set.wr_mask_.sync (this->wait_set_.select_width ());
-    handle_set.ex_mask_.sync (this->wait_set_.select_width ());
+    if (nfound > 0)
+      {
+        handle_set.rd_mask_.sync (width);
+        handle_set.wr_mask_.sync (width);
+        handle_set.ex_mask_.sync (width);
+      }
 #endif /* ACE_WIN32 */
-  }
+  } while( nfound == -1 && this->handle_error () > 0 );
 
   return nfound;
   // Timed out or input available
@@ -90,14 +89,11 @@ ACE_FoxReactor::FoxWaitForMultipleEvents (int width,
                       temp_set.rd_mask_,
                       temp_set.wr_mask_,
                       temp_set.ex_mask_,
-                      &ACE_Time_Value::zero ) == -1)
+                      (ACE_Time_Value *) &ACE_Time_Value::zero ) == -1)
     return -1; // Bad file arguments...
 
   // Qt processing.
   this->fxapp->runOneEvent () ;
-
-  // Reset the width, in case it changed during the upcalls.
-  width = this->wait_set_.select_width ();
 
   // Now actually read the result needed by the <Select_Reactor> using
   // <select>.
@@ -105,7 +101,7 @@ ACE_FoxReactor::FoxWaitForMultipleEvents (int width,
                         wait_set.rd_mask_,
                         wait_set.wr_mask_,
                         wait_set.ex_mask_,
-                        &ACE_Time_Value::zero);
+                        (ACE_Time_Value *) &ACE_Time_Value::zero);
 }
 
 
@@ -114,18 +110,18 @@ long ACE_FoxReactor::onFileEvents(FXObject* /* ob */, FXSelector se, void* handl
   ACE_Select_Reactor_Handle_Set dispatch_set;
   bool f=false;
   if(sel==SEL_IO_READ){
-    dispatch_set.rd_mask_.set_bit(ACE_HANDLE(reinterpret_cast<FXival>(handle)));
-    f=true;
+    f = dispatch_set.rd_mask_.set_bit_checked (
+      ACE_HANDLE(reinterpret_cast<FXival>(handle))) == 0;
   }
   else
   if(sel==SEL_IO_WRITE){
-    dispatch_set.wr_mask_.set_bit(ACE_HANDLE(reinterpret_cast<FXival>(handle)));
-    f=true;
+    f = dispatch_set.wr_mask_.set_bit_checked (
+      ACE_HANDLE(reinterpret_cast<FXival>(handle))) == 0;
   }
   else
   if(sel==SEL_IO_EXCEPT){
-    dispatch_set.ex_mask_.set_bit(ACE_HANDLE(reinterpret_cast<FXival>(handle)));
-    f=true;
+    f = dispatch_set.ex_mask_.set_bit_checked (
+      ACE_HANDLE(reinterpret_cast<FXival>(handle))) == 0;
   };
   if(f) dispatch (1, dispatch_set);
 

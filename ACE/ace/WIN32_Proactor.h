@@ -30,6 +30,7 @@
 
 #include "ace/Proactor_Impl.h"
 #include "ace/Asynch_Pseudo_Task.h"
+#include <memory>
 #include "ace/Auto_Event.h"
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -280,7 +281,7 @@ protected:
 
   /// Pseudo-task for asynch connect ( NT/2000)
   /// In future should removed in XP with ConnectEx support
-  ACE_Asynch_Pseudo_Task pseudo_task_;
+  std::shared_ptr<ACE_Asynch_Pseudo_Task> const pseudo_task_ {std::make_shared<ACE_Asynch_Pseudo_Task> ()};
 };
 
 /**

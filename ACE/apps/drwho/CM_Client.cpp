@@ -2,6 +2,7 @@
 #include "Multicast_Manager.h"
 #include "CM_Client.h"
 #include "ace/Log_Msg.h"
+#include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/OS_NS_sys_select.h"
@@ -31,11 +32,14 @@ CM_Client::open (short port_number)
 int
 CM_Client::receive (int timeout)
 {
-  this->read_fd_.reset ();
-  if (this->read_fd_.set_bit_checked (Comm_Manager::sokfd_) == -1)
+  ACE_HANDLE const socket_handle = Comm_Manager::sokfd_;
+  this->read_handles_.reset ();
+  if (this->read_handles_.set_bit_checked (socket_handle) == -1)
     {
       return -1;
     }
+
+  int const select_width = this->read_handles_.select_width ();
 
   if (timeout > 0)
     {
@@ -46,8 +50,14 @@ CM_Client::receive (int timeout)
 
   while (Multicast_Manager::outstanding_hosts_remain ())
     {
-      if (ACE_OS::select (this->read_fd_.select_width (),
-                          this->read_fd_,
+      this->read_handles_.reset ();
+      if (this->read_handles_.set_bit_checked (socket_handle) == -1)
+        {
+          return -1;
+        }
+
+      if (ACE_OS::select (select_width,
+                          this->read_handles_.fdset (),
                           nullptr,
                           nullptr,
                           this->top_) <= 0)

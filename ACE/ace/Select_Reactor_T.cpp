@@ -10,6 +10,7 @@
 #include "ace/ACE.h"
 #include "ace/Guard_T.h"
 #include "ace/Log_Category.h"
+#include "ace/OS_Errno.h"
 #include "ace/Signal.h"
 #include "ace/Sig_Handler.h"
 #include "ace/Thread.h"
@@ -824,7 +825,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::notify_handle
   if (status < 0)
     this->remove_handler_i (handle, mask);
   else if (status > 0)
-    ready_mask.set_bit (handle);
+    (void) ready_mask.set_bit_checked (handle);
 
   // Call remove_reference() if needed.
   if (reference_counting_required)
@@ -886,6 +887,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::handler_i
    ACE_Event_Handler **eh)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::handler_i");
+  ACE_Errno_Guard error (errno);
   ACE_Event_Handler *event_handler = this->handler_rep_.find (handle);
 
   if (event_handler == nullptr)
@@ -894,13 +896,13 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::handler_i
     {
       if ((ACE_BIT_ENABLED (mask, ACE_Event_Handler::READ_MASK)
            || ACE_BIT_ENABLED (mask, ACE_Event_Handler::ACCEPT_MASK))
-          && this->wait_set_.rd_mask_.is_set (handle) == 0)
+          && this->wait_set_.rd_mask_.is_set_checked (handle) != 1)
         return -1;
       if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::WRITE_MASK)
-          && this->wait_set_.wr_mask_.is_set (handle) == 0)
+          && this->wait_set_.wr_mask_.is_set_checked (handle) != 1)
         return -1;
       if (ACE_BIT_ENABLED (mask, ACE_Event_Handler::EXCEPT_MASK)
-          && this->wait_set_.ex_mask_.is_set (handle) == 0)
+          && this->wait_set_.ex_mask_.is_set_checked (handle) != 1)
         return -1;
     }
 
@@ -919,24 +921,40 @@ template <class ACE_SELECT_REACTOR_TOKEN> int
 ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::resume_i (ACE_HANDLE handle)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::resume_i");
-  if (this->handler_rep_.find (handle) == 0)
-    return -1;
+  return this->move_handle (handle, this->suspend_set_, this->wait_set_);
+}
 
-  if (this->suspend_set_.rd_mask_.is_set (handle))
+template <class ACE_SELECT_REACTOR_TOKEN> int
+ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::move_handle (
+  ACE_HANDLE handle,
+  ACE_Select_Reactor_Handle_Set &source,
+  ACE_Select_Reactor_Handle_Set &destination)
+{
+  if (this->handler_rep_.find (handle) == nullptr)
     {
-      this->wait_set_.rd_mask_.set_bit (handle);
-      this->suspend_set_.rd_mask_.clr_bit (handle);
+      return -1;
     }
-  if (this->suspend_set_.wr_mask_.is_set (handle))
+
+  ACE_Reactor_Mask mask {};
+  if (source.rd_mask_.is_set (handle))
     {
-      this->wait_set_.wr_mask_.set_bit (handle);
-      this->suspend_set_.wr_mask_.clr_bit (handle);
+      mask |= ACE_Event_Handler::READ_MASK;
     }
-  if (this->suspend_set_.ex_mask_.is_set (handle))
+  if (source.wr_mask_.is_set (handle))
     {
-      this->wait_set_.ex_mask_.set_bit (handle);
-      this->suspend_set_.ex_mask_.clr_bit (handle);
+      mask |= ACE_Event_Handler::WRITE_MASK;
     }
+  if (source.ex_mask_.is_set (handle))
+    {
+      mask |= ACE_Event_Handler::EXCEPT_MASK;
+    }
+  if (this->bit_ops_i (handle, mask, destination, ACE_Reactor::ADD_MASK) == -1)
+    {
+      return -1;
+    }
+  source.rd_mask_.clr_bit (handle);
+  source.wr_mask_.clr_bit (handle);
+  source.ex_mask_.clr_bit (handle);
   return 0;
 }
 
@@ -946,23 +964,9 @@ template <class ACE_SELECT_REACTOR_TOKEN> int
 ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::suspend_i (ACE_HANDLE handle)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::suspend_i");
-  if (this->handler_rep_.find (handle) == 0)
-    return -1;
-
-  if (this->wait_set_.rd_mask_.is_set (handle))
+  if (this->move_handle (handle, this->wait_set_, this->suspend_set_) == -1)
     {
-      this->suspend_set_.rd_mask_.set_bit (handle);
-      this->wait_set_.rd_mask_.clr_bit (handle);
-    }
-  if (this->wait_set_.wr_mask_.is_set (handle))
-    {
-      this->suspend_set_.wr_mask_.set_bit (handle);
-      this->wait_set_.wr_mask_.clr_bit (handle);
-    }
-  if (this->wait_set_.ex_mask_.is_set (handle))
-    {
-      this->suspend_set_.ex_mask_.set_bit (handle);
-      this->wait_set_.ex_mask_.clr_bit (handle);
+      return -1;
     }
 
   // Kobi: we need to remove that handle from the
@@ -978,12 +982,13 @@ template <class ACE_SELECT_REACTOR_TOKEN> int
 ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::is_suspended_i (ACE_HANDLE handle)
 {
   ACE_TRACE ("ACE_Select_Reactor_T::is_suspended_i");
+  ACE_Errno_Guard error (errno);
   if (this->handler_rep_.find (handle) == 0)
     return 0;
 
-  return this->suspend_set_.rd_mask_.is_set (handle) ||
-         this->suspend_set_.wr_mask_.is_set (handle) ||
-         this->suspend_set_.ex_mask_.is_set (handle);
+  return this->suspend_set_.rd_mask_.is_set_checked (handle) == 1 ||
+         this->suspend_set_.wr_mask_.is_set_checked (handle) == 1 ||
+         this->suspend_set_.ex_mask_.is_set_checked (handle) == 1;
 }
 
 // Must be called with locks held
@@ -1076,8 +1081,7 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::wait_for_multiple_events
 
   if (number_of_active_handles == 0)
     {
-      // Width of the last select(), reused to resynchronize the sets.
-      int width = 0;
+      int width {};
       do
         {
           if (this->timer_queue_ == 0)
@@ -1086,11 +1090,10 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::wait_for_multiple_events
           this_timeout =
             this->timer_queue_->calculate_timeout (max_wait_time,
                                                    &timer_buf);
-          width = this->wait_set_.select_width ();
-
           dispatch_set.rd_mask_ = this->wait_set_.rd_mask_;
           dispatch_set.wr_mask_ = this->wait_set_.wr_mask_;
           dispatch_set.ex_mask_ = this->wait_set_.ex_mask_;
+          width = dispatch_set.select_width ();
           number_of_active_handles = ACE_OS::select (width,
                                                      dispatch_set.rd_mask_,
                                                      dispatch_set.wr_mask_,
@@ -1462,62 +1465,55 @@ ACE_Select_Reactor_T<ACE_SELECT_REACTOR_TOKEN>::check_handles ()
 {
   ACE_TRACE ("ACE_Select_Reactor_T::check_handles");
 
-#if defined (ACE_WIN32) || defined (__MVS__) || defined (ACE_VXWORKS)
-  ACE_Time_Value time_poll = ACE_Time_Value::zero;
-  ACE_Handle_Set rd_mask;
-#endif /* ACE_WIN32 || MVS || ACE_VXWORKS */
-
+  // Keep the original masks stable while remove_handler_i changes the live sets.
+  ACE_Select_Reactor_Handle_Set const snapshot = this->wait_set_;
+  ACE_Handle_Set const * const sets[] = {&snapshot.rd_mask_, &snapshot.wr_mask_, &snapshot.ex_mask_};
   int result = 0;
-
-  /*
-   * It's easier to run through the handler repository iterator, but that
-   * misses handles that are registered on a handler that doesn't implement
-   * get_handle(). So, build a handle set that's the union of the three
-   * wait_sets (rd, wrt, ex) and run through that. Bad handles get cleared
-   * out of all sets.
-   */
-  ACE_HANDLE h;
-  ACE_Handle_Set check_set (this->wait_set_.rd_mask_);
-  ACE_Handle_Set_Iterator wr_iter (this->wait_set_.wr_mask_);
-  while ((h = wr_iter ()) != ACE_INVALID_HANDLE)
-    check_set.set_bit (h);
-  ACE_Handle_Set_Iterator ex_iter (this->wait_set_.ex_mask_);
-  while ((h = ex_iter ()) != ACE_INVALID_HANDLE)
-    check_set.set_bit (h);
-
-  ACE_Handle_Set_Iterator check_iter (check_set);
-  while ((h = check_iter ()) != ACE_INVALID_HANDLE)
+  for (size_t i = 0; i < 3; ++i)
     {
+      ACE_Handle_Set_Iterator iter (*sets[i]);
+      for (ACE_HANDLE h = iter (); h != ACE_INVALID_HANDLE; h = iter ())
+        {
+          if ((i > 0 && snapshot.rd_mask_.is_set (h))
+              || (i > 1 && snapshot.wr_mask_.is_set (h)))
+            {
+              continue;
+            }
+
 #if defined (ACE_WIN32) || defined (__MVS__) || defined (ACE_VXWORKS)
-      // Win32 needs to do the check this way because fstat won't work on
-      // a socket handle.  MVS Open Edition needs to do it this way because,
-      // even though the docs say to check a handle with either select or
-      // fstat, the fstat method always says the handle is ok.
-      // pSOS needs to do it this way because file handles and socket handles
-      // are maintained by separate pieces of the system.  VxWorks needs the select
-      // variant since fstat always returns an error on socket FDs.
-      rd_mask.set_bit (h);
+          // Win32 needs to do the check this way because fstat won't work on
+          // a socket handle.  MVS Open Edition needs to do it this way because,
+          // even though the docs say to check a handle with either select or
+          // fstat, the fstat method always says the handle is ok.
+          // pSOS needs to do it this way because file handles and socket handles
+          // are maintained by separate pieces of the system.  VxWorks needs the select
+          // variant since fstat always returns an error on socket FDs.
+          ACE_Time_Value time_poll = ACE_Time_Value::zero;
+          ACE_Handle_Set rd_mask;
+          rd_mask.set_bit (h);
 
-      if (ACE_OS::select (rd_mask.select_width (),
-                          rd_mask, nullptr, nullptr,
-                          &time_poll) < 0)
-        {
-          result = 1;
-          this->remove_handler_i (h, ACE_Event_Handler::ALL_EVENTS_MASK);
-          this->wait_set_.rd_mask_.clr_bit (h);
-          this->wait_set_.wr_mask_.clr_bit (h);
-          this->wait_set_.ex_mask_.clr_bit (h);
-        }
-      rd_mask.clr_bit (h);
+          int const select_width = rd_mask.select_width ();
+
+          if (ACE_OS::select (select_width,
+                              rd_mask, 0, 0,
+                              &time_poll) < 0)
+            {
+              result = 1;
+              this->remove_handler_i (h, ACE_Event_Handler::ALL_EVENTS_MASK);
+              (void) this->wait_set_.rd_mask_.clr_bit_checked (h);
+              (void) this->wait_set_.wr_mask_.clr_bit_checked (h);
+              (void) this->wait_set_.ex_mask_.clr_bit_checked (h);
+            }
 #else /* !ACE_WIN32 && !MVS && !VXWORKS */
-      struct stat temp;
+          struct stat temp;
 
-      if (ACE_OS::fstat (h, &temp) == -1)
-        {
-          result = 1;
-          this->remove_handler_i (h, ACE_Event_Handler::ALL_EVENTS_MASK);
-        }
+          if (ACE_OS::fstat (h, &temp) == -1)
+            {
+              result = 1;
+              this->remove_handler_i (h, ACE_Event_Handler::ALL_EVENTS_MASK);
+            }
 #endif /* ACE_WIN32 || MVS */
+        }
     }
 
   return result;

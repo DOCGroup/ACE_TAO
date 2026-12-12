@@ -25,6 +25,8 @@
 #include "ace/SOCK_Acceptor.h"
 #include "ace/Handle_Set.h"
 
+#include <memory>
+
 #if !defined (ACE_LACKS_FORK)
 # include "ace/OS_NS_unistd.h"
 #endif
@@ -71,7 +73,7 @@ client (void *arg)
 
   // Send data to server (correctly handles "incomplete writes").
 
-  for (const char *c = ACE_ALPHABET; *c != '\0'; c++)
+  for (char const *c = ACE_ALPHABET; *c != '\0'; ++c)
     if (cli_stream.send_n (c, 1) == -1)
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("send_n")));
 
@@ -112,11 +114,33 @@ server (void *arg)
   const char *t = ACE_ALPHABET;
 
   handle_set.reset ();
-  handle_set.set_bit (peer_acceptor->get_handle ());
+  ACE_HANDLE const acceptor_handle = peer_acceptor->get_handle ();
+  if (handle_set.set_bit_checked (acceptor_handle) == -1)
+    {
+      ACE_ERROR ((LM_ERROR,
+                  ACE_TEXT ("(%P|%t) %p\n"),
+                  ACE_TEXT ("set_bit_checked")));
+      peer_acceptor->close ();
+      ACE_TEST_ASSERT (0);
+      return ACE_THR_FUNC_RETURN_NULL;
+    }
+  int const select_width = handle_set.select_width ();
+  int result;
+  do
+    {
+      handle_set.reset ();
+      if (handle_set.set_bit_checked (acceptor_handle) == -1)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) %p\n"),
+                      ACE_TEXT ("set_bit_checked")));
+          ACE_TEST_ASSERT (0);
+          return ACE_THR_FUNC_RETURN_NULL;
+        }
+      result = ACE_OS::select (select_width, handle_set, nullptr, nullptr, std::addressof (tv));
+    }
+  while (result == -1 && errno == EINTR);
 
-  int result = ACE_OS::select (handle_set.select_width (),
-                               handle_set,
-                               nullptr, nullptr, &tv);
   ACE_TEST_ASSERT (tv == def_timeout);
 
   if (result == -1)
@@ -140,20 +164,42 @@ server (void *arg)
         ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("enable")), 0);
 
       handle_set.reset ();
-      handle_set.set_bit (new_stream.get_handle ());
-
+      ACE_HANDLE const stream_handle = new_stream.get_handle ();
+      if (handle_set.set_bit_checked (stream_handle) == -1)
+        {
+          ACE_ERROR ((LM_ERROR,
+                      ACE_TEXT ("(%P|%t) %p\n"),
+                      ACE_TEXT ("set_bit_checked")));
+          new_stream.close ();
+          return ACE_THR_FUNC_RETURN_NULL;
+        }
       // Read data from client (terminate on error).
       for (ssize_t r_bytes; ;)
         {
-          if (ACE_OS::select (handle_set.select_width (),
-                              handle_set,
-                              nullptr, nullptr, nullptr) == -1)
+          int const stream_select_width = handle_set.select_width ();
+          int select_result;
+          do
+            {
+              handle_set.reset ();
+              if (handle_set.set_bit_checked (stream_handle) == -1)
+                {
+                  ACE_ERROR ((LM_ERROR,
+                              ACE_TEXT ("(%P|%t) %p\n"),
+                              ACE_TEXT ("set_bit_checked")));
+                  ACE_TEST_ASSERT (0);
+                  return ACE_THR_FUNC_RETURN_NULL;
+                }
+              select_result = ACE_OS::select (stream_select_width, handle_set, nullptr, nullptr, nullptr);
+            }
+          while (select_result == -1 && errno == EINTR);
+
+          if (select_result == -1)
             ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("(%P|%t) %p\n"), ACE_TEXT ("select")), 0);
 
           while ((r_bytes = new_stream.recv (buf, 1)) > 0)
             {
               ACE_TEST_ASSERT (*t == buf[0]);
-              t++;
+              ++t;
             }
 
           if (r_bytes == 0)
@@ -219,6 +265,7 @@ spawn ()
                       1));
           /* NOTREACHED */
         case 0:
+          peer_acceptor.close ();
           client (&server_addr);
           ACE_OS::exit (0);
           /* NOTREACHED */
