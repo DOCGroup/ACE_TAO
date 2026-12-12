@@ -362,10 +362,8 @@ Counting_Service::handle_input (ACE_HANDLE)
               this->peer ().get_handle ()));
   size_t len;
   // Read the PDU length first.
-  ssize_t bytes = this->peer ().recv ((void *) &len,
-                                      sizeof len,
-                                      timeout);
-  if (bytes <= 0)
+  ssize_t bytes = this->peer ().recv_n (&len, sizeof len, timeout);
+  if (bytes != sizeof len || len >= sizeof buf)
     return -1;
 
   bytes = this->peer ().recv (buf, len);
@@ -374,13 +372,12 @@ Counting_Service::handle_input (ACE_HANDLE)
     return -1;
   else
     {
-      buf[len] = '\0';
+      buf[bytes] = '\0';
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) %d bytes of input on %H is %*s\n"),
+                  ACE_TEXT ("(%P|%t) %b bytes of input on %H is %C\n"),
                   bytes,
                   this->peer ().get_handle (),
-                  bytes,
-                  ACE_TEXT_CHAR_TO_TCHAR (buf)));
+                  buf));
       // Read and return the current value in the file.
       if (ACE_OS::strncmp (buf,
                            "read",

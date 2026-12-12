@@ -164,7 +164,7 @@ Client::handle_input (ACE_HANDLE handle)
       char buffer[BUFSIZ];
       ssize_t bytes_read = this->peer ().recv (buffer, BUFSIZ);
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) Client::handle_input handle = %H bytes_read = %d\n"),
+                  ACE_TEXT ("(%t) Client::handle_input handle = %H bytes_read = %b\n"),
                   handle, bytes_read));
 
       if (bytes_read == -1 && errno == EWOULDBLOCK)
@@ -224,7 +224,8 @@ Client::handle_close (ACE_HANDLE handle,
                       ACE_Reactor_Mask mask)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) Client::handle_close handle = %H mask = %xd\n"), handle, mask));
+              ACE_TEXT ("(%t) Client::handle_close handle = %H mask = %Q\n"),
+              handle, static_cast<ACE_UINT64> (mask)));
   return 0;
   //return SVC_HANDLER::handle_close (handle, mask);
 }
@@ -244,7 +245,7 @@ Server::handle_input (ACE_HANDLE handle)
       char buffer[BUFSIZ];
       ssize_t bytes_read = this->peer ().recv (buffer, BUFSIZ);
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) Server::handle_input handle = %H bytes_read = %d\n"),
+                  ACE_TEXT ("(%t) Server::handle_input handle = %H bytes_read = %b\n"),
                   handle, bytes_read));
 
       if (bytes_read == -1 && errno == EWOULDBLOCK)
@@ -352,7 +353,8 @@ Server::handle_close (ACE_HANDLE handle,
                       ACE_Reactor_Mask mask)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) Server::handle_close handle = %H mask = %xd\n"), handle, mask));
+              ACE_TEXT ("(%t) Server::handle_close handle = %H mask = %Q\n"),
+              handle, static_cast<ACE_UINT64> (mask)));
   return 0;
   //return SVC_HANDLER::handle_close (handle, mask);
 }
