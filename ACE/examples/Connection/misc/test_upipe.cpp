@@ -14,11 +14,9 @@
 
 #include "test_upipe.h"
 
+/// Accepts connections and creates and activates Server_Service objects.
 class Server : public ACE_Strategy_Acceptor <Server_Service, ACE_UPIPE_ACCEPTOR>
 {
-  // = TITLE
-  //     Defines the interface for a factory that accepts connections
-  //     and creates/activates Server_Service objects.
 public:
   Server (ACE_Thread_Manager *thr_mgr,
           ACE_Reactor *reactor)
@@ -51,10 +49,8 @@ private:
   // Our instance of the reactor.
 
   ACE_Thread_Manager *thr_mgr_;
-  // Our instance of a thread manager.
 
   ACE_Thread_Strategy<Server_Service> thr_strategy_;
-  // Our concurrency strategy.
 };
 
 class Client : public ACE_Connector <Client_Service, ACE_UPIPE_CONNECTOR>

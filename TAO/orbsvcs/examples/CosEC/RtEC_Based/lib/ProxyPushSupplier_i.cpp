@@ -11,6 +11,11 @@
 #pragma warning(disable:4250)
 #endif /* _MSC_VER */
 
+/**
+ * @brief Adapts a Cos PushConsumer for use by the Rtec ProxyPushSupplier.
+ *
+ * The wrapper presents the Cos PushConsumer as an Rtec PushConsumer.
+ */
 class TAO_CosEC_PushConsumerWrapper :
   public POA_RtecEventComm::PushConsumer
 {
@@ -29,14 +34,13 @@ public:
   // Destructor.
 
   void push (const RtecEventComm::EventSet & data) override;
-  // This method is called by the RTEvent Channel to supply data.
 
+  /// Disconnects the consumer from the event channel.
   void disconnect_push_consumer () override;
   // Disconnects the consumer from the event channel.
 
 private:
   CosEventComm::PushConsumer_var consumer_;
-  // The Cos PushConsumer that we're proxying for.
 };
 
 #if defined(_MSC_VER)

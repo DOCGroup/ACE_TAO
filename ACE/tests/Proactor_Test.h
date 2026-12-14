@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
  *  @file    Proactor_Test.h
  *
  *  Define class needed for generating templates. IBM C++ requires this to
  *  be in its own file for auto template instantiation.
  *
- *  @author @author Alexander Libman <alibman@baltimore.com>
+ *  @author Alexander Libman <alibman@baltimore.com>
  */
-//=============================================================================
-
 
 #ifndef ACE_TESTS_PROACTOR_TEST_H
 #define ACE_TESTS_PROACTOR_TEST_H
@@ -52,7 +48,7 @@ protected:
    */
   virtual void handle_read_stream (const ACE_Asynch_Read_Stream::Result &result);
 
-  /// This is called when an asynchronous <write> to the socket
+  /// This is called when an asynchronous @c write to the socket
   /// completes.
   virtual void handle_write_stream (const ACE_Asynch_Write_Stream::Result &result);
 
@@ -68,12 +64,17 @@ private:
   ACE_HANDLE handle_;
   ACE_SYNCH_MUTEX lock_;
 
-  int io_count_;             // Number of currently outstanding I/O requests
+  /// Number of currently outstanding I/O requests.
+  int io_count_;
   int flg_cancel_;
-  size_t total_snd_;         // Number of bytes successfully sent
-  size_t total_rcv_;         // Number of bytes successfully received
-  int total_w_;              // Number of write operations
-  int total_r_;              // Number of read operations
+  /// Number of bytes successfully sent.
+  size_t total_snd_;
+  /// Number of bytes successfully received.
+  size_t total_rcv_;
+  /// Number of write operations.
+  int total_w_;
+  /// Number of read operations.
+  int total_r_;
 };
 
 // *******************************************
@@ -124,7 +125,8 @@ private:
   ACE_SYNCH_MUTEX lock_;
 
   int io_count_;
-  int stop_writing_;           // Writes are shut down; just read.
+  /// Writes are shut down; just read.
+  int stop_writing_;
   int flg_cancel_;
   size_t total_snd_;
   size_t total_rcv_;

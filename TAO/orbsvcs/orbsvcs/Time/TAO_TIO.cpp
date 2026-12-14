@@ -22,12 +22,9 @@ TAO_TIO::time_interval ()
   return attr_time_interval;
 }
 
-// This operation returns a value of type OverlapType depending on how
-// the interval in the object and the time range represented by the
-// parameter UTO overlap.  If OverlapType is not OTNoOverlap, then the
-// out parameter overlap contains the overlap interval, otherwise the
-// out parameter contains the gap between the two intervals.
-
+/// Returns how this interval overlaps the range represented by `uto`.
+/// When the result is not OTNoOverlap, `overlap` contains the overlap
+/// interval; otherwise it contains the gap between the intervals.
 CosTime::OverlapType
 TAO_TIO::spans (CosTime::UTO_ptr uto,
                 CosTime::TIO_out overlap)
@@ -133,12 +130,9 @@ TAO_TIO::spans (CosTime::UTO_ptr uto,
   return CosTime::OTNoOverlap;
 }
 
-// This operation returns a value of type OverlapType depending on how
-// the interval in the object and interval in the parameter TIO
-// overlap. If OverlapType is not OTNoOverlap, then the out parameter
-// overlap contains the overlap interval, otherwise the out parameter
-// contains the gap between the two intervals.
-
+/// Returns how this interval overlaps the interval in `tio`.
+/// When the result is not OTNoOverlap, `overlap` contains the overlap
+/// interval; otherwise it contains the gap between the intervals.
 CosTime::OverlapType
 TAO_TIO::overlaps (CosTime::TIO_ptr tio,
                    CosTime::TIO_out overlap)

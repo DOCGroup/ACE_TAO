@@ -69,7 +69,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
       CORBA::Any any;
       any <<= eventData;
 
-      // Now push the event to the consumer
+        // Now push the event to the consumer
       consumer->push(any);
 
       ACE_Time_Value tv(0, 1000 * EVENT_DELAY_MS);

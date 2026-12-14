@@ -53,7 +53,7 @@ public:
    * virtual in the abstract base class.  They are the canonical
    * methods required for all server request interceptors.
    */
-  //@{
+  /// @{
   virtual void receive_request_service_contexts (
       PortableInterceptor::ServerRequestInfo_ptr ri);
 
@@ -68,7 +68,7 @@ public:
 
   virtual void send_other (
       PortableInterceptor::ServerRequestInfo_ptr ri);
-  //@}
+  /// @}
 
 private:
   /// Returns 1 if the server-side test is currently being run, and 0

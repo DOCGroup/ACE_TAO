@@ -45,7 +45,7 @@ private:
   /// Keep a reference to the leader follower
   TAO_Leader_Follower &leader_follower_;
 
-  /// The follower
+  /// Follower returned to the leader/follower pool on destruction.
   TAO_LF_Follower *follower_;
 };
 

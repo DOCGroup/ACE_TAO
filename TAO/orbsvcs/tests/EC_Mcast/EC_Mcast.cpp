@@ -676,7 +676,6 @@ ECM_Supplier::activate (RtecEventChannelAdmin::EventChannel_ptr ec,
                             interval,
                             0);
 
-  // = Connect as a consumer.
   RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
     ec->for_consumers ();
 

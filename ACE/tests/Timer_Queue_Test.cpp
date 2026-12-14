@@ -1,11 +1,9 @@
-
-//=============================================================================
 /**
  *  @file    Timer_Queue_Test.cpp
  *
- *    This is a simple test of <ACE_Timer_Queue> and four of its
- *    subclasses (<ACE_Timer_List>, <ACE_Timer_Heap>,
- *    <ACE_Timer_Wheel>, and <ACE_Timer_Hash>).  The test sets up a
+ *    This is a simple test of @c ACE_Timer_Queue and four of its
+ *    subclasses (@c ACE_Timer_List, @c ACE_Timer_Heap,
+ *    @c ACE_Timer_Wheel, and @c ACE_Timer_Hash).  The test sets up a
  *    bunch of timers and then adds them to a timer queue. The
  *    functionality of the timer queue is then tested. No command
  *    line arguments are needed to run the test.
@@ -14,7 +12,6 @@
  *  @author Prashant Jain <pjain@cs.wustl.edu>
  *  @author and Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "randomize.h"
@@ -75,7 +72,7 @@ public:
     return result;
   }
 
-  /// Keeps track of the number of times that <handle_close> is called.
+  /// Keeps track of the number of times that @c handle_close is called.
   int close_count_;
 };
 
@@ -595,13 +592,13 @@ public:
   {}
   // "Push" a new <queue> on the stack of <queue>s.
 
-  /// Pointer to the subclass of <ACE_Timer_Queue> that we're testing.
+  /// Pointer to the subclass of @c ACE_Timer_Queue that we're testing.
   ACE_Timer_Queue *queue_;
 
   /// Name of the Queue that we're testing.
   const ACE_TCHAR *name_;
 
-  /// Pointer to the next <Timer_Queue>.
+  /// Pointer to the next @c Timer_Queue.
   Timer_Queue_Stack *next_;
 };
 
@@ -613,7 +610,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   if (argc > 1)
     max_iterations = ACE_OS::atoi (argv[1]);
 
-  // = Perform initializations.
+  // Perform initializations.
 
   Timer_Queue_Stack *tq_stack = nullptr;
 

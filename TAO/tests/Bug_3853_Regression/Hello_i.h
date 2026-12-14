@@ -19,7 +19,6 @@ public:
   Demo_HelloWorld_i &operator= (Demo_HelloWorld_i const &) = delete;
   Demo_HelloWorld_i &operator= (Demo_HelloWorld_i &&) = delete;
 
-  // Destructor
   ~Demo_HelloWorld_i () override = default;
 
   void sayHello (char const *msg) override;
