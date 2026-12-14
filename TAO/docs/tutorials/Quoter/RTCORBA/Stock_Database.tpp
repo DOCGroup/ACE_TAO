@@ -17,7 +17,7 @@ struct Map_Init
   {
   }
 
-  void operator () (const typename Stock_Database<CALLBACK_TYPE>::Init_Map::value_type &item)
+  void operator () (typename Stock_Database<CALLBACK_TYPE>::Init_Map::value_type const &item)
   {
     typename Stock_Database<CALLBACK_TYPE>::StockInfo stock_info (item.first.c_str ());
 
@@ -59,7 +59,7 @@ Stock_Database<CALLBACK_TYPE>::Stock_Database (const char *file, u_int rate)
 }
 
 template <typename CALLBACK_TYPE>
-Stock_Database<CALLBACK_TYPE>::Stock_Database (const Init_Map &stockmap,
+Stock_Database<CALLBACK_TYPE>::Stock_Database (Init_Map const &stockmap,
                                                u_int rate)
   : rate_ (rate),
     active_ (false)

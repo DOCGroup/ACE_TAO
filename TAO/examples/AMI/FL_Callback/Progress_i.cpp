@@ -34,7 +34,7 @@ Progress_Window::Progress_Window (int n_peers,
                                   int n_iterations,
                                   int x, int y,
                                   int w, int h,
-                                  const char* l)
+                                  char const* l)
   :  Fl_Box (x, y, w, h, l),
      n_peers_ (n_peers),
      peers_ (n_peers),
@@ -145,7 +145,7 @@ Progress_Window::start ()
           this->peers_[i]->start (this->peers_,
                                   this->n_iterations_);
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           // Ignore exceptions
         }

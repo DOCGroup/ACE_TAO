@@ -59,7 +59,7 @@ CORBA::WrongTransaction::~WrongTransaction ()
 {
 }
 
-CORBA::WrongTransaction::WrongTransaction (const ::CORBA::WrongTransaction &_tao_excp)
+CORBA::WrongTransaction::WrongTransaction (::CORBA::WrongTransaction const &_tao_excp)
   : CORBA::UserException (
         _tao_excp._rep_id (),
         _tao_excp._name ()
@@ -68,7 +68,7 @@ CORBA::WrongTransaction::WrongTransaction (const ::CORBA::WrongTransaction &_tao
 }
 
 CORBA::WrongTransaction&
-CORBA::WrongTransaction::operator= (const ::CORBA::WrongTransaction &_tao_excp)
+CORBA::WrongTransaction::operator= (::CORBA::WrongTransaction const &_tao_excp)
 {
   this->::CORBA::UserException::operator= (_tao_excp);
   return *this;
@@ -87,10 +87,10 @@ CORBA::WrongTransaction::_downcast (CORBA::Exception *_tao_excp)
   return dynamic_cast<WrongTransaction *> (_tao_excp);
 }
 
-const CORBA::WrongTransaction *
+CORBA::WrongTransaction const *
 CORBA::WrongTransaction::_downcast (CORBA::Exception const *_tao_excp)
 {
-  return dynamic_cast<const WrongTransaction *> (_tao_excp);
+  return dynamic_cast<WrongTransaction const *> (_tao_excp);
 }
 
 CORBA::Exception *CORBA::WrongTransaction::_alloc ()
@@ -164,7 +164,7 @@ CORBA::TypeCode_ptr CORBA::WrongTransaction::_tao_type () const
 
 CORBA::Boolean operator<< (
     TAO_OutputCDR &strm,
-    const CORBA::WrongTransaction &_tao_aggregate
+    CORBA::WrongTransaction const &_tao_aggregate
   )
 {
   // Marshal the repository ID.

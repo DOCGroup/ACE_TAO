@@ -11,8 +11,8 @@ class  Messenger_i : public POA_Messenger
 
   virtual ~Messenger_i ();
 
-  CORBA::Boolean send_message (const char * user_name,
-                               const char * subject,
+  CORBA::Boolean send_message (char const * user_name,
+                               char const * subject,
                                char *& message);
 
  private:

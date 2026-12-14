@@ -63,7 +63,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     orb->destroy ();
   }
 
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const& ex) {
     std::cerr << "Caught CORBA exception: " << ex << std::endl;
     return 1;
   }

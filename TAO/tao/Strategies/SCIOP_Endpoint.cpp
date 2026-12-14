@@ -21,7 +21,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_SCIOP_Endpoint::TAO_SCIOP_Endpoint (const ACE_INET_Addr &addr,
+TAO_SCIOP_Endpoint::TAO_SCIOP_Endpoint (ACE_INET_Addr const &addr,
                                         int use_dotted_decimal_addresses)
   : TAO_Endpoint (TAO_TAG_SCIOP_PROFILE)
   , host_ ()
@@ -31,9 +31,9 @@ TAO_SCIOP_Endpoint::TAO_SCIOP_Endpoint (const ACE_INET_Addr &addr,
   this->set (addr, use_dotted_decimal_addresses);
 }
 
-TAO_SCIOP_Endpoint::TAO_SCIOP_Endpoint (const char *host,
+TAO_SCIOP_Endpoint::TAO_SCIOP_Endpoint (char const *host,
                                         CORBA::UShort port,
-                                        const ACE_INET_Addr &addr,
+                                        ACE_INET_Addr const &addr,
                                         CORBA::Short priority)
   : TAO_Endpoint (TAO_TAG_SCIOP_PROFILE,
                   priority)
@@ -52,7 +52,7 @@ TAO_SCIOP_Endpoint::TAO_SCIOP_Endpoint ()
 {
 }
 
-TAO_SCIOP_Endpoint::TAO_SCIOP_Endpoint (const char *host,
+TAO_SCIOP_Endpoint::TAO_SCIOP_Endpoint (char const *host,
                                         CORBA::UShort port,
                                         CORBA::Short priority)
   : TAO_Endpoint (TAO_TAG_SCIOP_PROFILE)
@@ -64,7 +64,7 @@ TAO_SCIOP_Endpoint::TAO_SCIOP_Endpoint (const char *host,
   this->priority (priority);
 }
 
-TAO_SCIOP_Endpoint::TAO_SCIOP_Endpoint (const TAO_SCIOP_Endpoint &rhs)
+TAO_SCIOP_Endpoint::TAO_SCIOP_Endpoint (TAO_SCIOP_Endpoint const &rhs)
   : TAO_Endpoint (rhs.tag_,
                   rhs.priority_)
   , host_ (rhs.host_)
@@ -77,7 +77,7 @@ TAO_SCIOP_Endpoint::TAO_SCIOP_Endpoint (const TAO_SCIOP_Endpoint &rhs)
 }
 
 int
-TAO_SCIOP_Endpoint::set (const ACE_INET_Addr &addr,
+TAO_SCIOP_Endpoint::set (ACE_INET_Addr const &addr,
                         int use_dotted_decimal_addresses)
 {
   char tmp_host[MAXHOSTNAMELEN + 1];
@@ -125,8 +125,8 @@ TAO_SCIOP_Endpoint::addr_to_string (char *buffer, size_t length)
   return 0;
 }
 
-const char *
-TAO_SCIOP_Endpoint::host (const char *h)
+char const *
+TAO_SCIOP_Endpoint::host (char const *h)
 {
   this->host_ = h;
 
@@ -153,7 +153,7 @@ TAO_SCIOP_Endpoint::duplicate ()
 }
 
 CORBA::Boolean
-TAO_SCIOP_Endpoint::is_equivalent (const TAO_Endpoint *other_endpoint)
+TAO_SCIOP_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
 {
   TAO_Endpoint *endpt =
     const_cast<TAO_Endpoint *> (other_endpoint);
@@ -198,7 +198,7 @@ TAO_SCIOP_Endpoint::hash ()
   return this->hash_val_;
 }
 
-const ACE_INET_Addr &
+ACE_INET_Addr const &
 TAO_SCIOP_Endpoint::object_addr () const
 {
   // The object_addr_ is initialized here, rather than at IOR decode
@@ -322,7 +322,7 @@ TAO_SCIOP_Endpoint::preferred_interfaces (TAO_ORB_Core *oc)
 
       if (latest->next_ == nullptr) return count;
 
-      latest->next_->preferred_path_.host = (const char *) 0;
+      latest->next_->preferred_path_.host = (char const *) 0;
       ++count;
     }
 
@@ -335,7 +335,7 @@ TAO_SCIOP_Endpoint::is_preferred_network () const
   return (this->preferred_path_.host.in () != nullptr);
 }
 
-const char *
+char const *
 TAO_SCIOP_Endpoint::preferred_network () const
 {
   return this->preferred_path_.host.in ();

@@ -110,7 +110,7 @@ ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::top (ACE_Module<ACE_SYNCH_USE, TIME_POLI
 }
 
 template <ACE_SYNCH_DECL, class TIME_POLICY> int
-ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::insert (const ACE_TCHAR *prev_name,
+ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::insert (ACE_TCHAR const *prev_name,
                                    ACE_Module<ACE_SYNCH_USE, TIME_POLICY> *mod)
 {
   ACE_TRACE ("ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::insert");
@@ -142,7 +142,7 @@ ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::insert (const ACE_TCHAR *prev_name,
 }
 
 template <ACE_SYNCH_DECL, class TIME_POLICY> int
-ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::replace (const ACE_TCHAR *replace_name,
+ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::replace (ACE_TCHAR const *replace_name,
                                     ACE_Module<ACE_SYNCH_USE, TIME_POLICY> *mod,
                                     int flags)
 {
@@ -228,7 +228,7 @@ ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::pop (int flags)
 // ACE_Stream.
 
 template <ACE_SYNCH_DECL, class TIME_POLICY> int
-ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::remove (const ACE_TCHAR *name,
+ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::remove (ACE_TCHAR const *name,
                                    int flags)
 {
   ACE_TRACE ("ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::remove");
@@ -276,7 +276,7 @@ ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::remove (const ACE_TCHAR *name,
 }
 
 template <ACE_SYNCH_DECL, class TIME_POLICY> ACE_Module<ACE_SYNCH_USE, TIME_POLICY> *
-ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::find (const ACE_TCHAR *name)
+ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::find (ACE_TCHAR const *name)
 {
   ACE_TRACE ("ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::find");
   for (ACE_Module<ACE_SYNCH_USE, TIME_POLICY> *mod = this->stream_head_;
@@ -621,7 +621,7 @@ ACE_Stream<ACE_SYNCH_USE, TIME_POLICY>::~ACE_Stream ()
 }
 
 template <ACE_SYNCH_DECL, class TIME_POLICY>
-ACE_Stream_Iterator<ACE_SYNCH_USE, TIME_POLICY>::ACE_Stream_Iterator (const ACE_Stream<ACE_SYNCH_USE, TIME_POLICY> &sr)
+ACE_Stream_Iterator<ACE_SYNCH_USE, TIME_POLICY>::ACE_Stream_Iterator (ACE_Stream<ACE_SYNCH_USE, TIME_POLICY> const &sr)
   : next_ (sr.stream_head_)
 {
   ACE_TRACE ("ACE_Stream_Iterator<ACE_SYNCH_USE, TIME_POLICY>::ACE_Stream_Iterator");

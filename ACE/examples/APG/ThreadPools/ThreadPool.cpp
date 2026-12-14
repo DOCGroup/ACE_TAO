@@ -55,7 +55,7 @@ public:
   }
   // Listing 2
 
-  const ACE_Thread_ID& thread_id ()
+  ACE_Thread_ID const& thread_id ()
   {
     return this->thread_id_;
   }
@@ -136,7 +136,7 @@ public:
 
   int shut_down ();
 
-  const ACE_Thread_ID& thread_id (Worker *worker);
+  ACE_Thread_ID const& thread_id (Worker *worker);
 
   virtual int return_to_work (Worker *worker)
   {
@@ -226,7 +226,7 @@ Manager::shut_down ()
   return 0;
 }
 
-const ACE_Thread_ID&
+ACE_Thread_ID const&
 Manager::thread_id (Worker *worker)
 {
   return worker->thread_id ();

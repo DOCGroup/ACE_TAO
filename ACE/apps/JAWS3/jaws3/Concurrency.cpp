@@ -47,7 +47,7 @@ JAWS_Concurrency_Bridge<JAWS_Concurrency_Impl>
 {
   if (this->impl_ == 0)
     {
-      const char *concurrency;
+      char const *concurrency;
       concurrency = JAWS_Options::instance ()->getenv ("JAWS_CONCURRENCY");
       if (concurrency == 0)
         concurrency = JAWS_DEFAULT_CONCURRENCY;

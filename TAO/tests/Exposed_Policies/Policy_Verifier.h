@@ -42,7 +42,7 @@ private:
                          RT_Properties *rt_properties);
 
   CORBA::Boolean check_reference (CORBA::Object_ptr object,
-                                  const char *msg);
+                                  char const *msg);
 
 private:
   CORBA::ORB_var orb_;

@@ -21,15 +21,15 @@ class AsyncLocatorTask
 public:
   AsyncLocatorTask (CORBA::ORB_ptr orb);
 
-  void async_locate (IORTable::Locate_ResponseHandler rh, const char *);
-  char * locate (const char *);
+  void async_locate (IORTable::Locate_ResponseHandler rh, char const *);
+  char * locate (char const *);
 
 private:
   CORBA::ORB_var orb_;
 };
 
 void
-AsyncLocatorTask::async_locate (IORTable::Locate_ResponseHandler rh, const char * id)
+AsyncLocatorTask::async_locate (IORTable::Locate_ResponseHandler rh, char const * id)
 {
   CORBA::Object_var fwdObj = orb_->string_to_object(testIOR.in ());
   CORBA::String_var fwdString = orb_->object_to_string(fwdObj.in ());
@@ -42,7 +42,7 @@ AsyncLocatorTask::async_locate (IORTable::Locate_ResponseHandler rh, const char 
 }
 
 char *
-AsyncLocatorTask::locate (const char * id)
+AsyncLocatorTask::locate (char const * id)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("In async locator::locate, id = %C, throwing\n"),
@@ -65,14 +65,14 @@ class SyncLocatorTask
 public:
   SyncLocatorTask (CORBA::ORB_ptr orb);
 
-  char * locate (const char *);
+  char * locate (char const *);
 
 private:
   CORBA::ORB_var orb_;
 };
 
 char *
-SyncLocatorTask::locate (const char * id)
+SyncLocatorTask::locate (char const * id)
 {
   CORBA::Object_var fwdObj = orb_->string_to_object(testIOR.in ());
   CORBA::String_var fwdString = orb_->object_to_string(fwdObj.in ());
@@ -192,7 +192,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Server - Exception caught:"));
       return 1;

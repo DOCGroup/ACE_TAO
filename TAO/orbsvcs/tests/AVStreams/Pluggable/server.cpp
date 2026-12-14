@@ -13,7 +13,7 @@ bool done = false;
 
 
 int
-FTP_Server_StreamEndPoint::get_callback (const char *,
+FTP_Server_StreamEndPoint::get_callback (char const *,
                                          TAO_AV_Callback *&callback)
 {
   // Return the server application callback to the AVStreams for further upcalls,
@@ -24,7 +24,7 @@ FTP_Server_StreamEndPoint::get_callback (const char *,
 int
 FTP_Server_Callback::receive_frame (ACE_Message_Block *frame,
                                     TAO_AV_frame_info *,
-                                    const ACE_Addr &)
+                                    ACE_Addr const &)
 {
   // Upcall from the AVStreams when there is data to be received from the
   // ftp client.
@@ -195,7 +195,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->shutdown(1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("server::init");
       return -1;

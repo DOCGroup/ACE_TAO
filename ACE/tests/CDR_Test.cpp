@@ -32,11 +32,11 @@ struct CDR_Test_Types
   ACE_CDR::Octet o;
   ACE_CDR::Short s;
   ACE_CDR::Long l;
-  const ACE_CDR::Char *str;
-  const ACE_CDR::WChar *wstr;
-  const std::string std_str;
+  ACE_CDR::Char const *str;
+  ACE_CDR::WChar const *wstr;
+  std::string const std_str;
 #if !defined(ACE_LACKS_STD_WSTRING)
-  const std::wstring std_wstr;
+  std::wstring const std_wstr;
 #endif
   ACE_CDR::Double d;
   ACE_CDR::Short reps;
@@ -184,12 +184,12 @@ short_stream ()
                        ACE_TEXT ("representation length does not match")),
                       1);
 
-  const ACE_Message_Block *out_mb = os.begin ();
+  ACE_Message_Block const *out_mb = os.begin ();
   size_t len = out_mb->length ();
 
   // Create an input stream (copy constructor)
   ACE_InputCDR is (os);
-  const ACE_Message_Block *in_mb = is.start ();
+  ACE_Message_Block const *in_mb = is.start ();
 
   if (in_mb->length () != len)
     ACE_ERROR_RETURN ((LM_ERROR,

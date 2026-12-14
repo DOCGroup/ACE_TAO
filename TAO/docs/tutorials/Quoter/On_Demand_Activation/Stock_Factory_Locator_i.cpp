@@ -8,9 +8,9 @@ Quoter_Stock_Factory_Locator_i (CORBA::ORB_ptr orb)
 }
 
 PortableServer::Servant
-Quoter_Stock_Factory_Locator_i::preinvoke (const PortableServer::ObjectId &oid,
+Quoter_Stock_Factory_Locator_i::preinvoke (PortableServer::ObjectId const &oid,
                                            PortableServer::POA_ptr,
-                                           const char *,
+                                           char const *,
                                            void * & cookie)
 {
   // Check to see if the object ID is valid
@@ -38,9 +38,9 @@ Quoter_Stock_Factory_Locator_i::preinvoke (const PortableServer::ObjectId &oid,
 }
 
 void
-Quoter_Stock_Factory_Locator_i::postinvoke (const PortableServer::ObjectId &,
+Quoter_Stock_Factory_Locator_i::postinvoke (PortableServer::ObjectId const &,
                                             PortableServer::POA_ptr,
-                                            const char *,
+                                            char const *,
                                             void * cookie,
                                             PortableServer::Servant servant)
 {

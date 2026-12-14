@@ -11,10 +11,10 @@ int iterations = 1000;
 int shutdown_server = 0;
 bool decreased = false;
 
-const char *
+char const *
 sched_policy_name (int sched_policy)
 {
-  const char *name = 0;
+  char const *name = 0;
 
   switch (sched_policy)
     {
@@ -165,7 +165,7 @@ Task::svc ()
           test->shutdown ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -229,7 +229,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_ERROR_RETURN ((LM_ERROR, "ERROR: Number of threads didn't decrease\n"), -1);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

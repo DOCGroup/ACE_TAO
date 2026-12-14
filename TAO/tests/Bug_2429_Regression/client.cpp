@@ -22,7 +22,7 @@ class Reply_Handler
         {
           excep_holder->raise_exception ();
         }
-      catch (const CORBA::SystemException& ex)
+      catch (CORBA::SystemException const& ex)
         {
           ex._tao_print_exception ("Reply_Handler::childMethod_excep: ");
         }
@@ -42,11 +42,11 @@ class Reply_Handler
           ++parentMethod_excep_count;
           excep_holder->raise_exception ();
         }
-      catch (const CORBA::INTERNAL&)
+      catch (CORBA::INTERNAL const&)
         {
           ACE_DEBUG ((LM_DEBUG, "Successfully received an Internal Excep*ion as expected.\n"));
         }
-      catch (const CORBA::SystemException& ex)
+      catch (CORBA::SystemException const& ex)
         {
           ex._tao_print_exception ("Reply_Handler::childMethod_excep: ");
         }
@@ -148,7 +148,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

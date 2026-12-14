@@ -24,7 +24,7 @@ LB_server::destroy ()
 
       this->orb_->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Exception caught while destroying LB_server\n");
@@ -91,7 +91,7 @@ LB_server::start_orb_and_poa ()
                            " (%P|%t) Unable to get Load Manager Reference\n"),
                           1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception raised initialising ORB or POA");
       return -1;
@@ -105,7 +105,7 @@ LB_server::create_basic_object_group ()
 {
   try
     {
-      const char *repository_id = "IDL:Test/Basic:1.0";
+      char const *repository_id = "IDL:Test/Basic:1.0";
 
       PortableGroup::Criteria criteria (1);
       criteria.length (1);
@@ -127,7 +127,7 @@ LB_server::create_basic_object_group ()
       CORBA::String_var ior =
         this->orb_->object_to_string (this->basic_object_group_.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Exception raised while creating object group");
@@ -142,7 +142,7 @@ LB_server::create_simple_object_group ()
 {
   try
     {
-      const char *repository_id = "IDL:Test/Simple:1.0";
+      char const *repository_id = "IDL:Test/Simple:1.0";
 
       PortableGroup::Criteria criteria (1);
       criteria.length (1);
@@ -164,7 +164,7 @@ LB_server::create_simple_object_group ()
       CORBA::String_var ior =
         this->orb_->object_to_string (this->simple_object_group_.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Exception raised while creating object group");
@@ -191,7 +191,7 @@ LB_server::remove_basic_member ()
 
       ACE_OS::printf("Removed Basic Member at location %s\n\n", loc);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception raised while deleting servant");
       return -1;
@@ -217,7 +217,7 @@ LB_server::remove_simple_member ()
 
       ACE_OS::printf("Removed Simple Member at location %s\n\n", loc);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception raised while deleting servant");
       return -1;
@@ -248,7 +248,7 @@ LB_server::register_basic_servant (Basic *servant, const char *loc)
 
       ACE_OS::printf("Added Basic member %d at location %s\n", number, loc);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception raised while registering servant");
       return -1;
@@ -279,7 +279,7 @@ LB_server::register_simple_servant (Simple *servant, const char *loc)
 
       ACE_OS::printf("Added Simple member %d at location %s\n", number, loc);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception raised while registering servant");
       return -1;

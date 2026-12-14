@@ -28,9 +28,9 @@ namespace ACE
       }
 
     template <ACE_SYNCH_DECL>
-    Session_T<ACE_SYNCH_USE>::Session_T (const ACE_Time_Value& timeout,
+    Session_T<ACE_SYNCH_USE>::Session_T (ACE_Time_Value const& timeout,
                                          bool keep_alive,
-                                         const ACE_Time_Value* alive_timeout)
+                                         ACE_Time_Value const* alive_timeout)
       : SessionBase (URL::HTTP_PORT, timeout, keep_alive, alive_timeout),
         connection_ (0),
         sock_stream_ (0)
@@ -53,7 +53,7 @@ namespace ACE
       }
 
     template <ACE_SYNCH_DECL>
-    bool Session_T<ACE_SYNCH_USE>::connect_i (const ACE_Synch_Options& sync_opt)
+    bool Session_T<ACE_SYNCH_USE>::connect_i (ACE_Synch_Options const& sync_opt)
       {
         INET_TRACE ("ACE_HTTP_Session::connect_i");
 

@@ -20,8 +20,8 @@ class Smart_Messenger_Proxy : public TAO_Messenger_Smart_Proxy_Base
   public:
     Smart_Messenger_Proxy(Messenger_ptr proxy, Logger_ptr logger);
     virtual CORBA::Boolean send_message(
-      const char * user_name,
-      const char * subject,
+      char const * user_name,
+      char const * subject,
       char *& message);
   private:
     Logger_var logger_;

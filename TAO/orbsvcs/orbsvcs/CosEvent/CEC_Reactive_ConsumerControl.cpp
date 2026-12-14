@@ -33,8 +33,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // TAO_CEC_Reactive_ConsumerControl constructor for the Un-typed EC
 TAO_CEC_Reactive_ConsumerControl::
-     TAO_CEC_Reactive_ConsumerControl (const ACE_Time_Value &rate,
-                                       const ACE_Time_Value &timeout,
+     TAO_CEC_Reactive_ConsumerControl (ACE_Time_Value const &rate,
+                                       ACE_Time_Value const &timeout,
                                        unsigned int retries,
                                        TAO_CEC_EventChannel *ec,
                                        CORBA::ORB_ptr orb)
@@ -60,8 +60,8 @@ TAO_CEC_Reactive_ConsumerControl::
 // TAO_CEC_Reactive_ConsumerControl constructor for the Typed EC
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
 TAO_CEC_Reactive_ConsumerControl::
-     TAO_CEC_Reactive_ConsumerControl (const ACE_Time_Value &rate,
-                                       const ACE_Time_Value &timeout,
+     TAO_CEC_Reactive_ConsumerControl (ACE_Time_Value const &rate,
+                                       ACE_Time_Value const &timeout,
                                        unsigned int retries,
                                        TAO_CEC_TypedEventChannel *ec,
                                        CORBA::ORB_ptr orb)
@@ -188,8 +188,8 @@ TAO_CEC_Reactive_ConsumerControl::successful_transmission (
 
 void
 TAO_CEC_Reactive_ConsumerControl::handle_timeout (
-      const ACE_Time_Value &,
-      const void *)
+      ACE_Time_Value const &,
+      void const *)
 {
   try
     {
@@ -208,7 +208,7 @@ TAO_CEC_Reactive_ConsumerControl::handle_timeout (
           // Query the state of the consumers...
           this->query_consumers ();
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           // Ignore all exceptions
         }
@@ -220,7 +220,7 @@ TAO_CEC_Reactive_ConsumerControl::handle_timeout (
           policies[i]->destroy ();
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       // Ignore all exceptions
     }
@@ -268,7 +268,7 @@ TAO_CEC_Reactive_ConsumerControl::activate ()
          return -1;
       }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       return -1;
     }
@@ -303,7 +303,7 @@ TAO_CEC_Reactive_ConsumerControl::consumer_not_exist (
                       ACE_TEXT ("ProxyPushSupplier disconnected due to consumer_not_exist\n")));
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         ACE_TEXT ("Reactive_ConsumerControl::consumer_not_exist"));
@@ -319,7 +319,7 @@ TAO_CEC_Reactive_ConsumerControl::consumer_not_exist (
     {
       proxy->disconnect_pull_supplier ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         ACE_TEXT ("Reactive_ConsumerControl::consumer_not_exist"));
@@ -345,7 +345,7 @@ TAO_CEC_Reactive_ConsumerControl::system_exception (
             }
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       // Ignore all exceptions..
     }
@@ -361,8 +361,8 @@ TAO_CEC_ConsumerControl_Adapter::TAO_CEC_ConsumerControl_Adapter (
 
 int
 TAO_CEC_ConsumerControl_Adapter::handle_timeout (
-      const ACE_Time_Value &tv,
-      const void *arg)
+      ACE_Time_Value const &tv,
+      void const *arg)
 {
   this->adaptee_->handle_timeout (tv, arg);
   return 0;
@@ -383,18 +383,18 @@ TAO_CEC_Ping_Push_Consumer::work (TAO_CEC_ProxyPushSupplier *supplier)
           this->control_->consumer_not_exist (supplier);
         }
     }
-  catch (const CORBA::OBJECT_NOT_EXIST& )
+  catch (CORBA::OBJECT_NOT_EXIST const& )
     {
       this->control_->consumer_not_exist (supplier);
     }
-  catch (const CORBA::TRANSIENT& )
+  catch (CORBA::TRANSIENT const& )
     {
       if (this->control_->need_to_disconnect (supplier))
         {
           this->control_->consumer_not_exist (supplier);
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       // Ignore all exceptions
     }
@@ -415,18 +415,18 @@ TAO_CEC_Ping_Pull_Consumer::work (TAO_CEC_ProxyPullSupplier *supplier)
           this->control_->consumer_not_exist (supplier);
         }
     }
-  catch (const CORBA::OBJECT_NOT_EXIST& )
+  catch (CORBA::OBJECT_NOT_EXIST const& )
     {
       this->control_->consumer_not_exist (supplier);
     }
-  catch (const CORBA::TRANSIENT& )
+  catch (CORBA::TRANSIENT const& )
     {
       if (this->control_->need_to_disconnect (supplier))
         {
           this->control_->consumer_not_exist (supplier);
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       // Ignore all exceptions
     }

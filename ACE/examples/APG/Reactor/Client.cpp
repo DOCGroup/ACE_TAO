@@ -45,7 +45,7 @@ int Client::handle_input (ACE_HANDLE)
 // Listing 3
 
 // Listing 4 code/ch07
-int Client::handle_timeout(const ACE_Time_Value &, const void *)
+int Client::handle_timeout(ACE_Time_Value const &, void const *)
 {
   if (++this->iterations_ >= ITERATIONS)
     {

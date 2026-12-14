@@ -41,7 +41,7 @@ int runStatic(CORBA::ORB_ptr orb)
 
         ACE_DEBUG ((LM_DEBUG, "Static Test Passed\n"));
     }
-  catch (const CORBA::Exception & ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("runStatic");
       return -1;
@@ -135,7 +135,7 @@ int runDynamic(CORBA::ORB_ptr orb)
         denum->destroy();
         dunion->destroy();
     }
-  catch (const CORBA::Exception & ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Dynamic Test Failed with exception");
     }
@@ -154,7 +154,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (runDynamic(orb.in()) != 0)
         return -1;
   }
-  catch (const CORBA::Exception & ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Tests failed with exception");
       return 1;

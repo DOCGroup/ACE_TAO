@@ -8,11 +8,11 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_LB_IORInterceptor::TAO_LB_IORInterceptor (
-  const CORBA::StringSeq & object_groups,
-  const CORBA::StringSeq & repository_ids,
-  const char * location,
+  CORBA::StringSeq const & object_groups,
+  CORBA::StringSeq const & repository_ids,
+  char const * location,
   CosLoadBalancing::LoadManager_ptr lm,
-  const char * orb_id,
+  char const * orb_id,
   TAO_LB_LoadAlert & load_alert)
   : object_groups_ (object_groups),
     repository_ids_ (repository_ids),
@@ -80,7 +80,7 @@ TAO_LB_IORInterceptor::components_established (
 
 void
 TAO_LB_IORInterceptor::adapter_manager_state_changed (
-    const char *,
+    char const *,
     PortableInterceptor::AdapterState state)
 {
   if (state == PortableInterceptor::ACTIVE)
@@ -91,7 +91,7 @@ TAO_LB_IORInterceptor::adapter_manager_state_changed (
 
 void
 TAO_LB_IORInterceptor::adapter_state_changed (
-    const PortableInterceptor::ObjectReferenceTemplateSeq &,
+    PortableInterceptor::ObjectReferenceTemplateSeq const &,
     PortableInterceptor::AdapterState state)
 {
   if (state == PortableInterceptor::ACTIVE)
@@ -124,7 +124,7 @@ TAO_LB_IORInterceptor::register_load_alert ()
       }
 
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       if (TAO_debug_level > 0)
         ex._tao_print_exception ("LoadAlert::_this()");
@@ -139,14 +139,14 @@ TAO_LB_IORInterceptor::register_load_alert ()
       this->lm_->register_load_alert (location,
                                       this->la_ref_.in ());
     }
-  catch (const CosLoadBalancing::LoadAlertAlreadyPresent& ex)
+  catch (CosLoadBalancing::LoadAlertAlreadyPresent const& ex)
     {
       if (TAO_debug_level > 0)
         ex._tao_print_exception ("LoadManager::register_load_alert");
 
       throw CORBA::BAD_INV_ORDER ();
     }
-  catch (const CosLoadBalancing::LoadAlertNotAdded& ex)
+  catch (CosLoadBalancing::LoadAlertNotAdded const& ex)
     {
       if (TAO_debug_level > 0)
         ex._tao_print_exception ("LoadManager::register_load_alert");

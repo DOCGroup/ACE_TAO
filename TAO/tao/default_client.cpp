@@ -515,8 +515,8 @@ TAO_Default_Client_Strategy_Factory::allow_callback ()
 
 void
 TAO_Default_Client_Strategy_Factory::report_option_value_error (
-                                 const ACE_TCHAR* option_name,
-                                 const ACE_TCHAR* option_value)
+                                 ACE_TCHAR const* option_name,
+                                 ACE_TCHAR const* option_value)
 {
   TAOLIB_DEBUG((LM_DEBUG,
              ACE_TEXT ("Client_Strategy_Factory - unknown argument")
@@ -530,7 +530,7 @@ TAO_Default_Client_Strategy_Factory::use_cleanup_options () const
   return this->use_cleanup_options_;
 }
 
-const TAO::Invocation_Retry_Params &
+TAO::Invocation_Retry_Params const &
 TAO_Default_Client_Strategy_Factory::invocation_retry_params () const
 {
   return this->invocation_retry_params_;

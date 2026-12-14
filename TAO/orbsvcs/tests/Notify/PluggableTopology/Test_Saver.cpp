@@ -9,8 +9,8 @@ Test_Saver::Test_Saver()
 
 bool
 Test_Saver::begin_object(CORBA::Long id,
-      const ACE_CString &type,
-      const TAO_Notify::NVPList& attrs,
+      ACE_CString const &type,
+      TAO_Notify::NVPList const& attrs,
       bool changed)
 {
   ACE_OS::fprintf (stdout, "Test_Saver::begin_object type=\"%s\""
@@ -26,7 +26,7 @@ Test_Saver::begin_object(CORBA::Long id,
 
 void
 Test_Saver::end_object (CORBA::Long id,
-      const ACE_CString &type)
+      ACE_CString const &type)
 {
   ACE_OS::fprintf (stdout, "Test_Saver::end_object type=\"%s\" id=%d\n",
                    type.c_str(), id);

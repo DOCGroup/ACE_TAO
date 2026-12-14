@@ -68,7 +68,7 @@ Event_Analyzer::fini ()
 int
 Event_Analyzer::info (ACE_TCHAR **strp, size_t length) const
 {
-  const ACE_TCHAR *module_name = this->name ();
+  ACE_TCHAR const *module_name = this->name ();
 
   if (*strp == 0 && (*strp = ACE_OS::strdup (module_name)) == 0)
     return -1;

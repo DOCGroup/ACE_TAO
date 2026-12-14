@@ -29,7 +29,7 @@ class Employee
 public:
   Employee () : name_ (nullptr), id_ (0) {}
 
-  Employee (const char *name, u_long id) : id_ (id)
+  Employee (char const *name, u_long id) : id_ (id)
   {
     size_t len = ACE_OS::strlen (name) + 1;
     this->name_ = reinterpret_cast<char *> (shmem_allocator->malloc (len));
@@ -38,9 +38,9 @@ public:
 
   ~Employee () { shmem_allocator->free (this->name_); }
 
-  const char *name () const { return this->name_; }
+  char const *name () const { return this->name_; }
 
-  void name (const char *name)
+  void name (char const *name)
   {
     if (this->name_)
       shmem_allocator->free (this->name_);
@@ -59,11 +59,11 @@ public:
     return shmem_allocator->malloc (sizeof (Employee));
   }
 
-  void *operator new (size_t, const std::nothrow_t&)
+  void *operator new (size_t, std::nothrow_t const&)
   {
     return shmem_allocator->malloc (sizeof (Employee));
   }
-  void operator delete (void *p, const std::nothrow_t&) noexcept
+  void operator delete (void *p, std::nothrow_t const&) noexcept
   {
     shmem_allocator->free (p);
   }

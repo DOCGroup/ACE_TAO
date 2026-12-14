@@ -12,14 +12,14 @@ class IO_Test
 {
 public:
   /// Initializes the test name.
-  IO_Test (const char *name,
+  IO_Test (char const *name,
            ACE_Profile_Timer &tm);
 
   // Destructor.
   virtual ~IO_Test ();
 
   // Return the name of the test
-  const char *name ();
+  char const *name ();
 
   // Execute the IO test (note this is a pure virtual function...)
   virtual int run_test (int iterations,
@@ -28,7 +28,7 @@ public:
 
 protected:
   // Name of the test
-  const char *name_;
+  char const *name_;
 
   /// Reference to the shared timer.
   ACE_Profile_Timer &tm_;
@@ -37,7 +37,7 @@ protected:
 class Slow_Read_Write_Test : public IO_Test
 {
 public:
-  Slow_Read_Write_Test (const char *name,
+  Slow_Read_Write_Test (char const *name,
                         ACE_Profile_Timer &tm);
   virtual int run_test (int iterations,
                         FILE *input_fp,
@@ -47,7 +47,7 @@ public:
 class Stdio_Test : public IO_Test
 {
 public:
-  Stdio_Test (const char *name,
+  Stdio_Test (char const *name,
               ACE_Profile_Timer &tm);
   virtual int run_test (int iterations,
                         FILE *input_fp,
@@ -57,7 +57,7 @@ public:
 class Block_Read_Write_Test : public IO_Test
 {
 public:
-  Block_Read_Write_Test (const char *name,
+  Block_Read_Write_Test (char const *name,
                          ACE_Profile_Timer &tm);
   virtual int run_test (int iterations,
                         FILE *input_fp,
@@ -67,7 +67,7 @@ public:
 class Block_Fread_Fwrite_Test : public IO_Test
 {
 public:
-  Block_Fread_Fwrite_Test (const char *name,
+  Block_Fread_Fwrite_Test (char const *name,
                            ACE_Profile_Timer &tm);
   virtual int run_test (int iterations,
                         FILE *input_fp,
@@ -77,7 +77,7 @@ public:
 class Mmap1_Test : public IO_Test
 {
 public:
-  Mmap1_Test (const char *name,
+  Mmap1_Test (char const *name,
               ACE_Profile_Timer &tm);
   virtual int run_test (int iterations,
                         FILE *input_fp,
@@ -87,7 +87,7 @@ public:
 class Mmap2_Test : public IO_Test
 {
 public:
-  Mmap2_Test (const char *name,
+  Mmap2_Test (char const *name,
               ACE_Profile_Timer &tm);
   virtual int run_test (int iterations,
                         FILE *input_fp,

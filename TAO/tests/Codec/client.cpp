@@ -28,7 +28,7 @@ gen_wstring (CORBA::ULong max_length)
 }
 
 int
-verify_data (Foo::Bar *original, const Foo::Bar *extracted)
+verify_data (Foo::Bar *original, Foo::Bar const *extracted)
 {
   if (!original || !extracted)
     return -1;
@@ -74,7 +74,7 @@ test_codec (IOP::Codec_ptr codec)
   const CORBA::Long A = 1010;
   const CORBA::Long B = -3427;
   const CORBA::ULongLong C = ACE_UINT64_LITERAL (2001);
-  const CORBA::Char D[] = "I'm Batman.";
+  CORBA::Char const D[] = "I'm Batman.";
   CORBA::WChar* E = gen_wstring (25);
 
   // Create the structure to be encoded.
@@ -94,7 +94,7 @@ test_codec (IOP::Codec_ptr codec)
 
   CORBA::OctetSeq_var encoded_data;
   CORBA::Any_var decoded_data;
-  const Foo::Bar *extracted_value = 0;
+  Foo::Bar const *extracted_value = 0;
 
   // Encode the structure into an octet sequence using the CDR
   // enscapsulation Codec.
@@ -217,7 +217,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       retval = test_codec (codec.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Codec test:");
       return -1;

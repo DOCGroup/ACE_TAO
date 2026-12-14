@@ -130,8 +130,8 @@ ACE_NonBlocking_Connect_Handler<SVC_HANDLER>::close (SVC_HANDLER *&sh)
 
 template <typename SVC_HANDLER> int
 ACE_NonBlocking_Connect_Handler<SVC_HANDLER>::handle_timeout
-(const ACE_Time_Value &tv,
- const void *arg)
+(ACE_Time_Value const &tv,
+ void const *arg)
 {
   // This method is called if a connection times out before completing.
   ACE_TRACE ("ACE_NonBlocking_Connect_Handler<SVC_HANDLER>::handle_timeout");
@@ -287,9 +287,9 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::connector () const
 template <typename SVC_HANDLER, typename PEER_CONNECTOR> int
 ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::connect_svc_handler
 (SVC_HANDLER *&svc_handler,
- const typename PEER_CONNECTOR::PEER_ADDR &remote_addr,
+ typename PEER_CONNECTOR::PEER_ADDR const &remote_addr,
  ACE_Time_Value *timeout,
- const typename PEER_CONNECTOR::PEER_ADDR &local_addr,
+ typename PEER_CONNECTOR::PEER_ADDR const &local_addr,
  int reuse_addr,
  int flags,
  int perms)
@@ -309,9 +309,9 @@ template <typename SVC_HANDLER, typename PEER_CONNECTOR> int
 ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::connect_svc_handler
 (SVC_HANDLER *&svc_handler,
  SVC_HANDLER *&sh_copy,
- const typename PEER_CONNECTOR::PEER_ADDR &remote_addr,
+ typename PEER_CONNECTOR::PEER_ADDR const &remote_addr,
  ACE_Time_Value *timeout,
- const typename PEER_CONNECTOR::PEER_ADDR &local_addr,
+ typename PEER_CONNECTOR::PEER_ADDR const &local_addr,
  int reuse_addr,
  int flags,
  int perms)
@@ -347,9 +347,9 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::ACE_Connector (ACE_Reactor *r, int f
 template <typename SVC_HANDLER, typename PEER_CONNECTOR> int
 ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::connect
 (SVC_HANDLER *&sh,
- const typename PEER_CONNECTOR::PEER_ADDR &remote_addr,
- const ACE_Synch_Options &synch_options,
- const typename PEER_CONNECTOR::PEER_ADDR &local_addr,
+ typename PEER_CONNECTOR::PEER_ADDR const &remote_addr,
+ ACE_Synch_Options const &synch_options,
+ typename PEER_CONNECTOR::PEER_ADDR const &local_addr,
  int reuse_addr,
  int flags,
  int perms)
@@ -369,9 +369,9 @@ template <typename SVC_HANDLER, typename PEER_CONNECTOR> int
 ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::connect
 (SVC_HANDLER *&sh,
  SVC_HANDLER *&sh_copy,
- const typename PEER_CONNECTOR::PEER_ADDR &remote_addr,
- const ACE_Synch_Options &synch_options,
- const typename PEER_CONNECTOR::PEER_ADDR &local_addr,
+ typename PEER_CONNECTOR::PEER_ADDR const &remote_addr,
+ ACE_Synch_Options const &synch_options,
+ typename PEER_CONNECTOR::PEER_ADDR const &local_addr,
  int reuse_addr,
  int flags,
  int perms)
@@ -391,9 +391,9 @@ template <typename SVC_HANDLER, typename PEER_CONNECTOR> int
 ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::connect_i
 (SVC_HANDLER *&sh,
  SVC_HANDLER **sh_copy,
- const typename PEER_CONNECTOR::PEER_ADDR &remote_addr,
- const ACE_Synch_Options &synch_options,
- const typename PEER_CONNECTOR::PEER_ADDR &local_addr,
+ typename PEER_CONNECTOR::PEER_ADDR const &remote_addr,
+ ACE_Synch_Options const &synch_options,
+ typename PEER_CONNECTOR::PEER_ADDR const &local_addr,
  int reuse_addr,
  int flags,
  int perms)
@@ -481,7 +481,7 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::connect_n
  SVC_HANDLER *sh[],
  typename PEER_CONNECTOR::PEER_ADDR remote_addrs[],
  ACE_TCHAR *failed_svc_handlers,
- const ACE_Synch_Options &synch_options)
+ ACE_Synch_Options const &synch_options)
 {
   int result = 0;
 
@@ -536,7 +536,7 @@ ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::cancel (SVC_HANDLER *sh)
 template <typename SVC_HANDLER, typename PEER_CONNECTOR> int
 ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::nonblocking_connect
 (SVC_HANDLER *sh,
- const ACE_Synch_Options &synch_options)
+ ACE_Synch_Options const &synch_options)
 {
   ACE_TRACE ("ACE_Connector<SVC_HANDLER, PEER_CONNECTOR>::nonblocking_connect");
 
@@ -934,9 +934,9 @@ ACE_Strategy_Connector<SVC_HANDLER, PEER_CONNECTOR>::make_svc_handler (SVC_HANDL
 template <typename SVC_HANDLER, typename PEER_CONNECTOR> int
 ACE_Strategy_Connector<SVC_HANDLER, PEER_CONNECTOR>::connect_svc_handler
 (SVC_HANDLER *&sh,
- const typename PEER_CONNECTOR::PEER_ADDR &remote_addr,
+ typename PEER_CONNECTOR::PEER_ADDR const &remote_addr,
  ACE_Time_Value *timeout,
- const typename PEER_CONNECTOR::PEER_ADDR &local_addr,
+ typename PEER_CONNECTOR::PEER_ADDR const &local_addr,
  int reuse_addr,
  int flags,
  int perms)
@@ -954,9 +954,9 @@ template <typename SVC_HANDLER, typename PEER_CONNECTOR> int
 ACE_Strategy_Connector<SVC_HANDLER, PEER_CONNECTOR>::connect_svc_handler
 (SVC_HANDLER *&sh,
  SVC_HANDLER *&sh_copy,
- const typename PEER_CONNECTOR::PEER_ADDR &remote_addr,
+ typename PEER_CONNECTOR::PEER_ADDR const &remote_addr,
  ACE_Time_Value *timeout,
- const typename PEER_CONNECTOR::PEER_ADDR &local_addr,
+ typename PEER_CONNECTOR::PEER_ADDR const &local_addr,
  int reuse_addr,
  int flags,
  int perms)

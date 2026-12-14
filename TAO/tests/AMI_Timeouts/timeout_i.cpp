@@ -70,7 +70,7 @@ TimeoutHandler_i::sendTimeToWait_excep (::Messaging::ExceptionHolder *excep_hold
     {
       excep_holder->raise_exception ();
     }
-  catch (const CORBA::TIMEOUT& )
+  catch (CORBA::TIMEOUT const& )
     {
       ACE_DEBUG ((LM_DEBUG,
                   "timeout"));

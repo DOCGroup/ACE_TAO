@@ -92,7 +92,7 @@ Driver::init (int argc, ACE_TCHAR **argv)
 
       this->objref_ = Alt_Mapping::_narrow (temp.in());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (exception_string);
       return -1;
@@ -158,7 +158,7 @@ Driver::run ()
           this->objref_->shutdown ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("during shutdown");
     }

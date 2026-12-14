@@ -7,8 +7,8 @@
 
 #include "tao/Strategies/advanced_resource.h"
 
-const ACE_TCHAR *ior1 = ACE_TEXT("file://test1.ior");
-const ACE_TCHAR *ior2 = ACE_TEXT("file://test2.ior");
+ACE_TCHAR const *ior1 = ACE_TEXT("file://test1.ior");
+ACE_TCHAR const *ior2 = ACE_TEXT("file://test2.ior");
 CORBA::ULong protocol_type = 0;
 
 int
@@ -51,7 +51,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-check_for_nil (CORBA::Object_ptr obj, const char *msg)
+check_for_nil (CORBA::Object_ptr obj, char const *msg)
 {
   if (CORBA::is_nil (obj))
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -64,18 +64,18 @@ check_for_nil (CORBA::Object_ptr obj, const char *msg)
 
 void
 exception_test (Test_ptr server,
-                const char *msg)
+                char const *msg)
 {
   try
     {
       server->test_method ();
     }
-  catch (const CORBA::INV_POLICY& )
+  catch (CORBA::INV_POLICY const& )
     {
       ACE_DEBUG ((LM_DEBUG,
                   "INV_POLICY exception is caught as expected.\n"));
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       ACE_DEBUG ((LM_DEBUG, msg));
       throw;
@@ -221,7 +221,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // see Bug 1197  for details.
       ACE_OS::sleep (5);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Unexpected exception caught in ClientProtocolPolicy test client:");

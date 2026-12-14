@@ -36,7 +36,7 @@ public:
 
   /// Connect this supplier to the event channel and configure its QoS.
   void connect (RtecScheduler::Scheduler_ptr scheduler,
-                const char* name,
+                char const* name,
                 int burst_count,
                 int burst_size,
                 int event_size,
@@ -57,7 +57,7 @@ public:
   RtecEventChannelAdmin::ProxyPushConsumer_ptr consumer_proxy ();
 
   /// Print this supplier's throughput statistics.
-  void dump_results (const ACE_TCHAR* name,
+  void dump_results (ACE_TCHAR const* name,
                      ACE_Basic_Stats::scale_factor_type global_scale_factor);
 
   /// Add this supplier's measurements to aggregate statistics.

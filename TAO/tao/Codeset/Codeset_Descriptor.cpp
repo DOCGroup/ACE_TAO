@@ -35,7 +35,7 @@ TAO_Codeset_Descriptor::~TAO_Codeset_Descriptor ()
 }
 
 void
-TAO_Codeset_Descriptor::ncs (const ACE_TCHAR *name)
+TAO_Codeset_Descriptor::ncs (ACE_TCHAR const *name)
 {
   ACE_CDR::ULong n = 0;
   if (ACE_Codeset_Registry::locale_to_registry
@@ -84,7 +84,7 @@ TAO_Codeset_Descriptor::max_bytes () const
 }
 
 void
-TAO_Codeset_Descriptor::add_translator (const ACE_TCHAR *name)
+TAO_Codeset_Descriptor::add_translator (ACE_TCHAR const *name)
 {
   Translator_Node *temp = trans_base_;
   if (this->trans_base_ == nullptr)

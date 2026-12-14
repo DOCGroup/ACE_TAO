@@ -59,13 +59,13 @@ TAO_Notify_StructuredPushConsumer::init (CosNotifyComm::StructuredPushConsumer_p
           }
           //--cj end
         }
-      catch (const CORBA::TRANSIENT& ex)
+      catch (CORBA::TRANSIENT const& ex)
         {
           ex._tao_print_exception (
             "Got a TRANSIENT in NS_StructuredPushConsumer::init");
           ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t) got it for NS_StructuredPushConsumer %@\n", this));
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           // _narrow failed
         }
@@ -80,7 +80,7 @@ TAO_Notify_StructuredPushConsumer::release ()
 }
 
 void
-TAO_Notify_StructuredPushConsumer::push (const CORBA::Any& event)
+TAO_Notify_StructuredPushConsumer::push (CORBA::Any const& event)
 {
   CosNotification::StructuredEvent notification;
 
@@ -93,7 +93,7 @@ TAO_Notify_StructuredPushConsumer::push (const CORBA::Any& event)
         CORBA::PolicyList_var inconsistent_policies;
         this->push_consumer_->_validate_connection (inconsistent_policies.out());
       }
-    catch (const CORBA::COMM_FAILURE&)
+    catch (CORBA::COMM_FAILURE const&)
       {
         // Expected exception when a bad connection is found
         if (TAO_debug_level >= 1)
@@ -110,7 +110,7 @@ TAO_Notify_StructuredPushConsumer::push (const CORBA::Any& event)
 }
 
 void
-TAO_Notify_StructuredPushConsumer::push (const CosNotification::StructuredEvent& event)
+TAO_Notify_StructuredPushConsumer::push (CosNotification::StructuredEvent const& event)
 {
   //--cj verify dispatching ORB
   if (TAO_debug_level >= 10) {
@@ -126,7 +126,7 @@ TAO_Notify_StructuredPushConsumer::push (const CosNotification::StructuredEvent&
         CORBA::PolicyList_var inconsistent_policies;
         this->push_consumer_->_validate_connection (inconsistent_policies.out());
       }
-    catch (const CORBA::COMM_FAILURE&)
+    catch (CORBA::COMM_FAILURE const&)
       {
         // Expected exception when a bad connection is found
         if (TAO_debug_level >= 1)
@@ -144,7 +144,7 @@ TAO_Notify_StructuredPushConsumer::push (const CosNotification::StructuredEvent&
 
 /// Push a batch of events to this consumer.
 void
-TAO_Notify_StructuredPushConsumer::push (const CosNotification::EventBatch& event)
+TAO_Notify_StructuredPushConsumer::push (CosNotification::EventBatch const& event)
 {
   ACE_ASSERT(false);
   ACE_UNUSED_ARG (event);
@@ -168,9 +168,9 @@ TAO_Notify_StructuredPushConsumer::get_ior () const
   try
   {
     CORBA::String_var ior = orb->object_to_string(this->push_consumer_.in());
-    result = static_cast<const char*> (ior.in ());
+    result = static_cast<char const*> (ior.in ());
   }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
   {
     result.fast_clear();
   }

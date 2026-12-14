@@ -49,12 +49,12 @@ Client_Task::svc ()
       ACE_Time_Value tv (10, 0);
       this->orb_->run (tv);
     }
-  catch (const CORBA::TIMEOUT&)
+  catch (CORBA::TIMEOUT const&)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Client received an expected CORBA::TIMEOUT exception.\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("(%P|%t) Client_Task - caught exception:");
       return -1;

@@ -37,14 +37,14 @@ public:
   /// Constructor which will create manual event
   ACE_Manual_Event_T (int initial_state = 0,
                       int type = USYNC_THREAD,
-                      const char *name = nullptr,
+                      char const *name = nullptr,
                       void *arg = nullptr);
 
 #if defined (ACE_HAS_WCHAR)
   /// Constructor which will create manual event (wchar_t version)
   ACE_Manual_Event_T (int initial_state,
                       int type,
-                      const wchar_t *name,
+                      wchar_t const *name,
                       void *arg = nullptr);
 #endif /* ACE_HAS_WCHAR */
 
@@ -63,7 +63,7 @@ public:
   /// Constructor which will create auto event
   ACE_Manual_Event (int initial_state = 0,
                     int type = USYNC_THREAD,
-                    const char *name = nullptr,
+                    char const *name = nullptr,
                     void *arg = nullptr)
   : ACE_Manual_Event_T<ACE_System_Time_Policy> (initial_state, type, name, arg)
   {}
@@ -72,7 +72,7 @@ public:
   /// Constructor which will create auto event (wchar_t version)
   ACE_Manual_Event (int initial_state,
                     int type,
-                    const wchar_t *name,
+                    wchar_t const *name,
                     void *arg = nullptr)
   : ACE_Manual_Event_T<ACE_System_Time_Policy> (initial_state, type, name, arg)
   {}

@@ -16,7 +16,7 @@ Default_Dispatcher_Impl::Default_Dispatcher_Impl ()
 }
 
 int
-Default_Dispatcher_Impl::init_i (const Dispatcher_Attributes& attrs)
+Default_Dispatcher_Impl::init_i (Dispatcher_Attributes const& attrs)
 {
   //create and init the dispatcher tasks here
 
@@ -112,8 +112,8 @@ Default_Dispatcher_Impl::find_task_with_preemption_prio (Priority_t prio)
 }
 
 int
-Default_Dispatcher_Impl::dispatch_i (const Dispatch_Command* cmd,
-                  const QoSDescriptor& qos_info)
+Default_Dispatcher_Impl::dispatch_i (Dispatch_Command const* cmd,
+                  QoSDescriptor const& qos_info)
 {
   //delegate to the appropriate task
   if (qos_info.preemption_priority_ < 0)

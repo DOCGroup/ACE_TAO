@@ -36,7 +36,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   char filename[1024];
-  const char *seventyfive_bytes = "\
+  char const *seventyfive_bytes = "\
 01010101010101010101010101010101010101010101010101010101010101010101010101\n\
 ";
 
@@ -84,7 +84,7 @@ static float
 gammln (float xx)
 {
   double x, y, tmp, ser;
-  static const double cof[6] = { 76.18009172947146,
+  static double const cof[6] = { 76.18009172947146,
                                  -86.50532032941677,
                                  24.01409824083091,
                                  -1.231739572450155,

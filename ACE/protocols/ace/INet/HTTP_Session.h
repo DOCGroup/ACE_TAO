@@ -34,9 +34,9 @@ namespace ACE
 
               Session_T (bool keep_alive = false);
 
-              Session_T (const ACE_Time_Value& timeout,
+              Session_T (ACE_Time_Value const& timeout,
                          bool keep_alive = false,
-                         const ACE_Time_Value* alive_timeout = 0);
+                         ACE_Time_Value const* alive_timeout = 0);
 
               virtual ~Session_T ();
 
@@ -47,7 +47,7 @@ namespace ACE
             protected:
               void close_connection ();
 
-              virtual bool connect_i (const ACE_Synch_Options& sync_opt);
+              virtual bool connect_i (ACE_Synch_Options const& sync_opt);
 
               virtual void close_i ();
 

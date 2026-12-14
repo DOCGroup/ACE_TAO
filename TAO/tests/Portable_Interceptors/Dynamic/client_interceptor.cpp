@@ -39,7 +39,7 @@ Echo_Client_Request_Interceptor::send_request (PortableInterceptor::ClientReques
       PortableInterceptor::ReplyStatus rstatus = ri->reply_status ();
       ACE_UNUSED_ARG (rstatus);
     }
-  catch (const ::CORBA::BAD_INV_ORDER& ex)
+  catch (::CORBA::BAD_INV_ORDER const& ex)
     {
       // BAD_INV_ORDER should be thrown with minor code 14
       catched_exception = (ex.minor () == (CORBA::OMGVMCID | 14));
@@ -160,7 +160,7 @@ Echo_Client_Request_Interceptor::receive_reply (PortableInterceptor::ClientReque
                       "arguments\n"));
         }
 
-      const char *str = 0;
+      char const *str = 0;
 
       paramlist[second].argument >>= str;
 
@@ -201,7 +201,7 @@ Echo_Client_Request_Interceptor::receive_reply (PortableInterceptor::ClientReque
     {
       CORBA::Any_var a = ri->result ();
 
-      const Test_Interceptors::Visual::VarLenStruct * v = nullptr;
+      Test_Interceptors::Visual::VarLenStruct const * v = nullptr;
 
       (a.in ()) >>= v;
 

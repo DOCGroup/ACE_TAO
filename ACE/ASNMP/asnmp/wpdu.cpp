@@ -35,7 +35,7 @@ void reset_iov(iovec& iov)
   iov.iov_len = 0;
 }
 
-wpdu::wpdu(const Pdu& pdu, const UdpTarget& target):
+wpdu::wpdu(Pdu const& pdu, UdpTarget const& target):
    valid_flag_(SNMP_CLASS_INVALID ), comm_len(MAX_COMM_STR_LEN)
 {
    reset_iov(iovec_);
@@ -111,7 +111,7 @@ wpdu::wpdu(const Pdu& pdu, const UdpTarget& target):
    valid_flag_ = SNMP_CLASS_SUCCESS;
 }
 
-int wpdu::set_trap_info(snmp_pdu *raw_pdu, const Pdu& pdu) const
+int wpdu::set_trap_info(snmp_pdu *raw_pdu, Pdu const& pdu) const
 {
   Oid enterprise;
   Oid trapid; // validate caller has set this correctly
@@ -187,7 +187,7 @@ int wpdu::set_trap_info(snmp_pdu *raw_pdu, const Pdu& pdu) const
   return 0;
 }
 
-wpdu::wpdu(const iovec& iov): valid_flag_(0),comm_len(MAX_COMM_STR_LEN)
+wpdu::wpdu(iovec const& iov): valid_flag_(0),comm_len(MAX_COMM_STR_LEN)
 {
   community_name[0] = 0;
    reset_iov(iovec_);
@@ -214,7 +214,7 @@ int wpdu::valid() const
   return (valid_flag_ == SNMP_CLASS_SUCCESS);
 }
 
-int wpdu::load_vbs(snmp_pdu *raw_pdu, const Pdu& pdu)
+int wpdu::load_vbs(snmp_pdu *raw_pdu, Pdu const& pdu)
 {
   int status = 0;
 
@@ -247,7 +247,7 @@ int wpdu::load_vbs(snmp_pdu *raw_pdu, const Pdu& pdu)
 
 // supports overlapped copies
 // static
-void wpdu::copy_iovec(iovec& dest, const iovec& src)
+void wpdu::copy_iovec(iovec& dest, iovec const& src)
 {
   if (&dest == &src)
     return;
@@ -364,7 +364,7 @@ wpdu::~wpdu()
   delete [] (char*) iovec_.iov_base;
 }
 
-const iovec& wpdu::get_buffer() const
+iovec const& wpdu::get_buffer() const
 {
   return iovec_;
 }
@@ -403,7 +403,7 @@ int wpdu::get_pdu(Pdu& pdu, snmp_version& version)
   return 0;
 }
 
-int wpdu::restore_vbs(Pdu& pdu, const snmp_pdu *raw_pdu) const
+int wpdu::restore_vbs(Pdu& pdu, snmp_pdu const *raw_pdu) const
 {
    Vb tempvb;
    Oid tempoid;
@@ -516,7 +516,7 @@ int wpdu::restore_vbs(Pdu& pdu, const snmp_pdu *raw_pdu) const
   return 0;
 }
 
-const unsigned char *wpdu::get_community() const
+unsigned char const *wpdu::get_community() const
 {
   return community_name;
 }

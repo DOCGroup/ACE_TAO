@@ -39,7 +39,7 @@ public:
   int test_get_number_of_properties ();
 
   /// Deletes the named property.
-  int test_delete_property (const char *property_name);
+  int test_delete_property (char const *property_name);
 
   /// Checks whether the char, short, and string properties are defined.
   int test_is_property_defined ();
@@ -188,7 +188,7 @@ TAO_PropertySet_Tester::test_get_number_of_properties ()
 // Testing the delete_property. Delets property, with the given name,
 // if that exsists.
 int
-TAO_PropertySet_Tester::test_delete_property (const char *property_name)
+TAO_PropertySet_Tester::test_delete_property (char const *property_name)
 {
   ACE_DEBUG ((LM_DEBUG, "\nChecking delete_property\n"));
   property_set_.delete_property (property_name);
@@ -417,7 +417,7 @@ TAO_PropertyNamesIterator_Tester::test_next_n (size_t n)
   for (size_t i = 0; i < pnames_var.in ().length (); i++)
     ACE_DEBUG ((LM_DEBUG,
                 "str %s\n",
-                (const char *) pnames_var[i]));
+                (char const *) pnames_var[i]));
   return 0;
 }
 
@@ -500,12 +500,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Try next_n without resetting.
       names_iterator_tester.test_next_n (6);
     }
-  catch (const CORBA::SystemException& sysex)
+  catch (CORBA::SystemException const& sysex)
     {
 .print_exception ("System Exception");
       return -1;
     }
-  catch (const CORBA::UserException& userex)
+  catch (CORBA::UserException const& userex)
     {
 .print_exception ("User Exception");
       return -1;
