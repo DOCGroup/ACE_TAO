@@ -491,7 +491,7 @@ TAO_LB_LeastLoaded::init (PortableGroup::Properties const & props)
     {
       PortableGroup::Property const & property = props[i];
       if (std::strcmp (property.nam[0].id.in (),
-                          "org.omg.CosLoadBalancing.Strategy.LeastLoaded.CriticalThreshold") == 0)
+                       "org.omg.CosLoadBalancing.Strategy.LeastLoaded.CriticalThreshold") == 0)
         {
           this->extract_float_property (property,
                                         critical_threshold);
@@ -500,14 +500,13 @@ TAO_LB_LeastLoaded::init (PortableGroup::Properties const & props)
         }
 
       else if (std::strcmp (property.nam[0].id.in (),
-                               "org.omg.CosLoadBalancing.Strategy.LeastLoaded.RejectThreshold") == 0)
+                            "org.omg.CosLoadBalancing.Strategy.LeastLoaded.RejectThreshold") == 0)
         {
           this->extract_float_property (property,
                                         reject_threshold);
         }
 
-      else if (std::strcmp (property.nam[0].id.in (),
-                               "org.omg.CosLoadBalancing.Strategy.LeastLoaded.Tolerance") == 0)
+      else if (std::strcmp (property.nam[0].id.in (), "org.omg.CosLoadBalancing.Strategy.LeastLoaded.Tolerance") == 0)
         {
           this->extract_float_property (property,
                                         tolerance);
@@ -517,8 +516,7 @@ TAO_LB_LeastLoaded::init (PortableGroup::Properties const & props)
             throw PortableGroup::InvalidProperty (property.nam, property.val);
         }
 
-      else if (std::strcmp (property.nam[0].id.in (),
-                               "org.omg.CosLoadBalancing.Strategy.LeastLoaded.Dampening") == 0)
+      else if (std::strcmp (property.nam[0].id.in (), "org.omg.CosLoadBalancing.Strategy.LeastLoaded.Dampening") == 0)
         {
           this->extract_float_property (property,
                                         dampening);
@@ -529,7 +527,7 @@ TAO_LB_LeastLoaded::init (PortableGroup::Properties const & props)
         }
 
       else if (std::strcmp (property.nam[0].id.in (),
-                               "org.omg.CosLoadBalancing.Strategy.LeastLoaded.PerBalanceLoad") == 0)
+                            "org.omg.CosLoadBalancing.Strategy.LeastLoaded.PerBalanceLoad") == 0)
         {
           this->extract_float_property (property,
                                         per_balance_load);

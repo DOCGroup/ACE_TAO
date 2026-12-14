@@ -121,8 +121,7 @@ Literal_Interpreter<T>::test (const char* str,
 template<> bool
 Literal_Interpreter<const char*>::compare (const char* expected) const
 {
-  return (std::strcmp(static_cast<const char*> (this->constraint_),
-                         expected) == 0);
+  return (std::strcmp(static_cast<const char*> (this->constraint_), expected) == 0);
 }
 
 template<class T> bool

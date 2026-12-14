@@ -837,8 +837,7 @@ copy_in_follow_option (CosTrading::PolicySeq& policy_seq,
 
   CORBA::ULong i = 0;
   for (i = 0; i < policy_seq.length (); i++)
-    if (std::strcmp (policy_seq[i].name,
-                        POLICY_NAMES[LINK_FOLLOW_RULE]) == 0)
+    if (std::strcmp (policy_seq[i].name, POLICY_NAMES[LINK_FOLLOW_RULE]) == 0)
       {
         policy_seq[i].value <<= follow_option;
         break;

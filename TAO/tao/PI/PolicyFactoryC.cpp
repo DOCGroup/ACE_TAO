@@ -124,18 +124,9 @@ PortableInterceptor::PolicyFactory::_tao_release (PolicyFactory_ptr obj)
 PortableInterceptor::PolicyFactory::_is_a (const char *value)
 {
   if (
-      !std::strcmp (
-          value,
-          "IDL:omg.org/PortableInterceptor/PolicyFactory:1.0"
-        ) ||
-      !std::strcmp (
-          value,
-          "IDL:omg.org/CORBA/LocalObject:1.0"
-        ) ||
-      !std::strcmp (
-          value,
-          "IDL:omg.org/CORBA/Object:1.0"
-        )
+      !std::strcmp (value, "IDL:omg.org/PortableInterceptor/PolicyFactory:1.0") ||
+      !std::strcmp (value, "IDL:omg.org/CORBA/LocalObject:1.0") ||
+      !std::strcmp (value, "IDL:omg.org/CORBA/Object:1.0")
     )
     {
       return true; // success using local knowledge

@@ -370,8 +370,7 @@ bool operator==( const Vb &lhs, const Vb &rhs)
   if (lhs.iv_vb_value_ != 0 && rhs.iv_vb_value_ != 0)
     {
       const int val =
-        std::strcmp (lhs.iv_vb_value_->to_string(),
-                        rhs.iv_vb_value_->to_string());
+        std::strcmp (lhs.iv_vb_value_->to_string(), rhs.iv_vb_value_->to_string());
       return !val;
     }
   else

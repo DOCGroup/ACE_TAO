@@ -130,22 +130,10 @@ PortableInterceptor::ServerRequestInterceptor::_is_a (
   )
 {
   if (
-      !std::strcmp (
-          value,
-          "IDL:omg.org/PortableInterceptor/Interceptor:1.0"
-        ) ||
-      !std::strcmp (
-          value,
-          "IDL:omg.org/PortableInterceptor/ServerRequestInterceptor:1.0"
-        ) ||
-      !std::strcmp (
-          value,
-          "IDL:omg.org/CORBA/LocalObject:1.0"
-        ) ||
-      !std::strcmp (
-          value,
-          "IDL:omg.org/CORBA/Object:1.0"
-        )
+      !std::strcmp (value, "IDL:omg.org/PortableInterceptor/Interceptor:1.0") ||
+      !std::strcmp (value, "IDL:omg.org/PortableInterceptor/ServerRequestInterceptor:1.0") ||
+      !std::strcmp (value, "IDL:omg.org/CORBA/LocalObject:1.0") ||
+      !std::strcmp (value, "IDL:omg.org/CORBA/Object:1.0")
     )
     {
       return true; // success using local knowledge

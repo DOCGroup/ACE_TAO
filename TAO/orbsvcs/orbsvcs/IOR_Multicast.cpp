@@ -203,16 +203,11 @@ TAO_IOR_Multicast::handle_input (ACE_HANDLE)
                   ACE_NTOHS (remote_port)));
     }
 
-  if (std::strcmp (service_name,
-                      "NameService") != 0
-      && std::strcmp (service_name,
-                         "TradingService") != 0
-      && std::strcmp (service_name,
-                         "ImplRepoService") != 0
-      && std::strcmp (service_name,
-                         "InterfaceRepository") != 0
-      && std::strcmp (service_name,
-                         "MCASTServer") != 0)
+  if (std::strcmp (service_name, "NameService") != 0
+      && std::strcmp (service_name, "TradingService") != 0
+      && std::strcmp (service_name, "ImplRepoService") != 0
+      && std::strcmp (service_name, "InterfaceRepository") != 0
+      && std::strcmp (service_name, "MCASTServer") != 0)
     {
       ORBSVCS_ERROR_RETURN ((LM_ERROR,
         "IOR_Multicast::connect() Unknown service requested.\n"),0);

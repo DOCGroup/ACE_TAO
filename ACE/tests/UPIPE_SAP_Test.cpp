@@ -114,8 +114,7 @@ acceptor (void *args)
   if (s_stream.recv (s_buf, sizeof (s_buf)) == -1)
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) acceptor recv failed\n")));
   else
-    ACE_TEST_ASSERT (std::strcmp (s_buf,
-                                "This string is sent by connector as a buffer") == 0);
+    ACE_TEST_ASSERT (std::strcmp (s_buf, "This string is sent by connector as a buffer") == 0);
 
   const char svr_response[] = "this is the acceptor response!";
   ACE_OS::strcpy (s_buf, svr_response);

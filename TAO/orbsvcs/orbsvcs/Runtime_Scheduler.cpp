@@ -29,8 +29,7 @@ ACE_Runtime_Scheduler::create (const char *entry_point)
 {
   // Just make sure it's there and return its handle.
   for (int i = 0; i < entry_count_; ++i)
-      if (std::strcmp (entry_point,
-                          rt_info_[i].entry_point) == 0)
+      if (std::strcmp (entry_point, rt_info_[i].entry_point) == 0)
         return i + 1;
 
   // TODO: throw an exception or print an error.

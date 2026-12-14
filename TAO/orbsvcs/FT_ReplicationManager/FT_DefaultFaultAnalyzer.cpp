@@ -93,8 +93,7 @@ int TAO::FT_DefaultFaultAnalyzer::validate_event_type (
     if (event.filterable_data.length () >= 2)
     {
       // Check for FTDomainId.
-      if (std::strcmp (
-            event.filterable_data[0].name.in(), FT::FT_DOMAIN_ID) != 0)
+      if (std::strcmp (event.filterable_data[0].name.in(), FT::FT_DOMAIN_ID) != 0)
       {
         if (TAO_debug_level > 6)
         {
@@ -107,8 +106,7 @@ int TAO::FT_DefaultFaultAnalyzer::validate_event_type (
         }
         result = -1;
       }
-      else if (std::strcmp (
-            event.filterable_data[1].name.in(), FT::FT_LOCATION) != 0)
+      else if (std::strcmp (event.filterable_data[1].name.in(), FT::FT_LOCATION) != 0)
       {
         if (TAO_debug_level > 6)
         {

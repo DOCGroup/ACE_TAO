@@ -163,8 +163,7 @@ TAO_SSLIOP_Endpoint::is_equivalent (const TAO_Endpoint *other_endpoint)
   if (this->iiop_endpoint () == nullptr || endpoint->iiop_endpoint () == nullptr)
     return false;
 
-  if (std::strcmp (this->iiop_endpoint ()->host (),
-                      endpoint->iiop_endpoint ()->host ()) != 0)
+  if (std::strcmp (this->iiop_endpoint ()->host (), endpoint->iiop_endpoint ()->host ()) != 0)
     return false;
 
   return true;
@@ -337,8 +336,7 @@ TAO_SSLIOP_Synthetic_Endpoint::is_equivalent (const TAO_Endpoint *other_endpoint
   if (this->iiop_endpoint() == nullptr || endpoint->iiop_endpoint() == nullptr)
     return 0;
 
-  if ((std::strcmp (this->iiop_endpoint()->host (),
-                       endpoint->iiop_endpoint()->host ()) != 0))
+  if ((std::strcmp (this->iiop_endpoint()->host (), endpoint->iiop_endpoint()->host ()) != 0))
     return 0;
 
   return 1;

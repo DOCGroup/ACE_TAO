@@ -63,8 +63,7 @@ BS_Client::insert (const char *key_name, int)
     {
       int mid   = (lo + hi) / 2;
       Protocol_Record *prp = sorted_buffer[mid];
-      int cmp = std::strcmp (key_name,
-                                prp->get_login ());
+      int cmp = std::strcmp (key_name, prp->get_login ());
       if (cmp == 0)
         return prp;
       else if (cmp < 0)

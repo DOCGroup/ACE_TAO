@@ -55,8 +55,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var obj = poa->id_to_reference (id.in ());
 
       if (!obj->_stubobj ()->type_id.in () ||
-          std::strcmp (obj->_stubobj ()->type_id.in (),
-                          hello_impl->_repository_id ()))
+          std::strcmp (obj->_stubobj ()->type_id.in (), hello_impl->_repository_id ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR, "ERROR: type_id is incorrect\n"), 1);
         }

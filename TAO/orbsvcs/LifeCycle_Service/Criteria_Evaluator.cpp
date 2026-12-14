@@ -65,8 +65,7 @@ Criteria_Evaluator::getCriteriaMember (char const * member_name)
   for (u_int i = 0;
        i < criteria_.length();
        i++)
-    if (std::strcmp (member_name,
-                        criteria_[i].name) == 0)
+    if (std::strcmp (member_name, criteria_[i].name) == 0)
       {
         CORBA::Any_ptr value_ptr;
 

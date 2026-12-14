@@ -1602,8 +1602,7 @@ TAO_StreamEndPoint::connect (AVStreams::StreamEndPoint_ptr responder,
           for (u_int i=0;i<peer_protocols.length ();i++)
             {
               for (u_int j=0;j<this->protocols_.length ();j++)
-                if (std::strcmp (peer_protocols [i],
-                                    this->protocols_[j]) == 0)
+                if (std::strcmp (peer_protocols [i], this->protocols_[j]) == 0)
                   {
                       // we'll agree upon the first protocol that matches.
                     this->protocol_ = CORBA::string_dup (peer_protocols [i]);
@@ -4048,8 +4047,7 @@ TAO_FlowEndPoint::is_fep_compatible (AVStreams::FlowEndPoint_ptr peer_fep)
       format_ptr = peer_fep->get_property_value ("Format");
       format_ptr.in () >>= temp_format;
       peer_format = CORBA::string_dup (temp_format);
-      if (std::strcmp (my_format.in (),
-                          peer_format.in ()) != 0)
+      if (std::strcmp (my_format.in (), peer_format.in ()) != 0)
         return 0;
 
       // since formats are same, check for a common protocol

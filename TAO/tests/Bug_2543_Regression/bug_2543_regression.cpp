@@ -41,8 +41,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                                "Error: extract out of any failed\n"),
                                1);
          }
-      if (std::strcmp ((*out)[0]->_tao_obv_repository_id (),
-                          Value::_tao_obv_static_repository_id ()) != 0)
+      if (std::strcmp ((*out)[0]->_tao_obv_repository_id (), Value::_tao_obv_static_repository_id ()) != 0)
          {
             ACE_ERROR_RETURN ((LM_ERROR, "Error: wrong type!\n"), 1);
          }

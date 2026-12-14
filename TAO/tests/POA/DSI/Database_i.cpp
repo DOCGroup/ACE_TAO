@@ -51,8 +51,7 @@ DatabaseImpl::Entry::invoke (CORBA::ServerRequest_ptr request)
   const char *operation =
     request->operation ();
 
-  if (std::strcmp (operation,
-                      "_is_a") == 0)
+  if (std::strcmp (operation, "_is_a") == 0)
     {
       this->is_a (request);
     }
@@ -189,8 +188,7 @@ Database::Entry_ptr
 DatabaseImpl::Agent::find_entry (const char *key,
                                  const char *entry_type)
 {
-  if (std::strcmp (entry_type,
-                      "Employee") != 0)
+  if (std::strcmp (entry_type, "Employee") != 0)
     throw Database::Unknown_Type ();
 
   void *temp = 0;

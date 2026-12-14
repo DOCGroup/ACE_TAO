@@ -533,8 +533,7 @@ TAO_LB_LoadMinimum::init (PortableGroup::Properties const & props)
   for (CORBA::ULong i = 0; i < len; ++i)
     {
       PortableGroup::Property const & property = props[i];
-      if (std::strcmp (property.nam[0].id.in (),
-                          "org.omg.CosLoadBalancing.Strategy.LoadMinimum.Tolerance") == 0)
+      if (std::strcmp (property.nam[0].id.in (), "org.omg.CosLoadBalancing.Strategy.LoadMinimum.Tolerance") == 0)
         {
           this->extract_float_property (property,
                                         tolerance);
@@ -544,8 +543,7 @@ TAO_LB_LoadMinimum::init (PortableGroup::Properties const & props)
             throw PortableGroup::InvalidProperty (property.nam, property.val);
         }
 
-      else if (std::strcmp (property.nam[0].id.in (),
-                               "org.omg.CosLoadBalancing.Strategy.LoadMinimum.Dampening") == 0)
+      else if (std::strcmp (property.nam[0].id.in (), "org.omg.CosLoadBalancing.Strategy.LoadMinimum.Dampening") == 0)
         {
           this->extract_float_property (property,
                                         dampening);
@@ -556,7 +554,7 @@ TAO_LB_LoadMinimum::init (PortableGroup::Properties const & props)
         }
 
       else if (std::strcmp (property.nam[0].id.in (),
-                               "org.omg.CosLoadBalancing.Strategy.LoadMinimum.PerBalanceLoad") == 0)
+                            "org.omg.CosLoadBalancing.Strategy.LoadMinimum.PerBalanceLoad") == 0)
         {
           this->extract_float_property (property,
                                         per_balance_load);

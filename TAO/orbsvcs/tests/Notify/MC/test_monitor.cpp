@@ -176,9 +176,7 @@ MonitorTestInterface_i::consumer_stats_check()
               slashcount += 1;
               if(slashcount == 3)
               {
-                isConsumerQueueSize = 0 == std::strcmp(
-                  &name[nCh + 1],
-                  NotifyMonitoringExt::EventChannelQueueSize);
+                isConsumerQueueSize = 0 == std::strcmp(&name[nCh + 1], NotifyMonitoringExt::EventChannelQueueSize);
               }
             }
         }

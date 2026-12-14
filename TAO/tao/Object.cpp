@@ -220,8 +220,7 @@ CORBA::Object::_is_a (const char *type_id)
     }
 
   if (this->_stubobj ()->type_id.in () != nullptr
-      && std::strcmp (type_id,
-                         this->_stubobj ()->type_id.in ()) == 0)
+      && std::strcmp (type_id, this->_stubobj ()->type_id.in ()) == 0)
     return true;
 
   return this->proxy_broker ()->_is_a (this, type_id);

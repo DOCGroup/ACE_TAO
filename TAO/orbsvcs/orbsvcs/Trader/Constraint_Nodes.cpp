@@ -680,8 +680,7 @@ operator== (const TAO::String_Manager& left,
   bool result = false;
 
   if (static_cast<const char*> (right) != nullptr)
-    result = std::strcmp ((const char*) left,
-                             (const char*) right) == 0;
+    result = std::strcmp ((const char*) left, (const char*) right) == 0;
   return result;
 }
 
