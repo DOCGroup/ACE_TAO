@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Functor.inl
  *
@@ -17,8 +16,6 @@
  * and on STL-style functor implementations originally done by
  * Irfan Pyarali  <irfan@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/ACE.h"
 #include "ace/OS_NS_string.h"
@@ -28,8 +25,6 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 //////////////////////////////////////////////////////////////
 // GOF Command Pattern Classes and Template Specializations //
 //////////////////////////////////////////////////////////////
-
-// Default constructor.
 
 ACE_INLINE
 ACE_Command_Base::ACE_Command_Base ()

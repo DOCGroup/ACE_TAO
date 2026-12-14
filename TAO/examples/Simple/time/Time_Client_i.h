@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Time_Client_i.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TIME_CLIENT_I_H
 #define TIME_CLIENT_I_H

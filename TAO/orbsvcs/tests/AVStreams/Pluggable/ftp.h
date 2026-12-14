@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    ftp.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_AV_FTP_H
 #define TAO_AV_FTP_H
@@ -20,15 +17,7 @@
 #include "orbsvcs/AV/Protocol_Factory.h"
 
 
-/**
- * @class FTP_Client_Callback
- *
- * @brief Defines the client applcation callback.
- *
- * This class can override the methods of
- * the TAO_AV_Callback to do application
- * specific processing.
- */
+/// Client callback for application-specific AVStreams processing.
 class FTP_Client_Callback : public TAO_AV_Callback
 {
 public:
@@ -40,7 +29,6 @@ public:
 class FTP_Client_StreamEndPoint  : public TAO_Client_StreamEndPoint
 {
 public:
-  /// Constructor
   FTP_Client_StreamEndPoint ();
 
   /// Create the application client callback and return its handle to the
@@ -59,19 +47,10 @@ protected:
 
 using ENDPOINT_STRATEGY = TAO_AV_Endpoint_Reactive_Strategy_A<FTP_Client_StreamEndPoint, TAO_VDev, AV_Null_MediaCtrl>;
 
-
-/**
- * @class Client
- *
- * @brief Defines the Client Application
- *
- * The actual client program that acts as the ftp client that streams data
- * to the ftp servers that are waiting for data.
- */
+/// Client application that streams file data to the server.
 class Client
 {
 public:
-  /// Constructor
   Client ();
   Client (Client const &) = delete;
   Client &operator= (Client const &) = delete;
@@ -112,11 +91,7 @@ private:
 
   /// The server MMDevice that the ftpo client connects to
   AVStreams::MMDevice_var server_mmdevice_;
-
-  /// The ftp client MMDevice.
   TAO_MMDevice client_mmdevice_;
-
-  /// Video stream controller
   TAO_StreamCtrl streamctrl_;
 
   /// Number of frames sent.

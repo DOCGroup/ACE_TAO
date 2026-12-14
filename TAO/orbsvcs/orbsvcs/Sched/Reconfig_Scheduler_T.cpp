@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    Reconfig_Scheduler_T.cpp
  *
  *  @author  Chris Gill <cdgill@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_RECONFIG_SCHEDULER_T_C
 #define TAO_RECONFIG_SCHEDULER_T_C
@@ -2759,7 +2756,7 @@ TAO_Reconfig_Scheduler<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::
 compute_utilization_i ()
 {
   TAO_RSE_Utilization_Visitor<RECONFIG_SCHED_STRATEGY> util_visitor;
-  for (int i = 0; i < this->rt_info_count_; ++i)
+  for (int i {}; i < this->rt_info_count_; ++i)
     {
       if (util_visitor.visit (* (entry_ptr_array_ [i])) < 0)
         {
@@ -2774,8 +2771,7 @@ compute_utilization_i ()
     util_visitor.critical_utilization ();
 }
 
-
-// Static helper method to give an RT_Info some reasonable default values.
+/// Static helper method to give an RT_Info some reasonable default values.
 
 template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK> void
 TAO_Reconfig_Scheduler<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::init_rt_info (RtecScheduler::RT_Info &rt_info)

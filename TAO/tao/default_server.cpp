@@ -121,6 +121,7 @@ TAO_Default_Server_Strategy_Factory::parse_args (int argc, ACE_TCHAR* argv[])
           {
             ACE_TCHAR* name = argv[curarg];
 
+              // Active demux not supported with user id policy.
             if (ACE_OS::strcasecmp (name,
                                     ACE_TEXT("infinite")) == 0)
               {

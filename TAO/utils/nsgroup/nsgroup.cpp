@@ -1,16 +1,12 @@
-//==========================================================================
 /**
  *  @file    nsgroup.cpp
  *
  *  @author Phillip LaBanca <labancap@ociweb.com>
  */
-//==========================================================================
-
 
 #include "orbsvcs/Naming/FaultTolerant/nsgroup_svc.h"
 #include "ace/Get_Opt.h"
 
-//============================================================================
 bool
 show_help(int argc, ACE_TCHAR *argv[])
 {
@@ -82,7 +78,6 @@ public:
     NSGROUP_MEMBER_SHOW
   };
 
-  /// Constructor
   NSGROUP (int argc, ACE_TCHAR **argv);
 
   /// start the ORB.
@@ -473,8 +468,6 @@ NSGROUP::show_usage ()
   return RC_SUCCESS;
 }
 
-
-//============================================================================
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

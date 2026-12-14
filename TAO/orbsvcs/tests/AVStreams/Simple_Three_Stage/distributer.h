@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    distributer.h
  *
@@ -7,7 +6,6 @@
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include "orbsvcs/Naming/Naming_Client.h"
@@ -28,14 +26,12 @@ public:
   /// Constructor.
   Distributer_Receiver_Callback ();
 
-  // Method that is called when there is data to be received from a
-  // sender.
+  /// Receive a frame from the sender and forward it to the receiver.
   int receive_frame (ACE_Message_Block *frame,
                      TAO_AV_frame_info *frame_info,
                      ACE_Addr const &peer_address) override;
 
-  // Called when the sender is done sending data and wants to close
-  // down the connection.
+  /// Shut down the receiver stream when the sender finishes.
   int handle_destroy () override;
 
 private:

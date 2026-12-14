@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    Reconfig_Sched_Utils_T.h
  *
  *  @author  Chris Gill <cdgill@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_RECONFIG_SCHED_UTILS_T_H
 #define TAO_RECONFIG_SCHED_UTILS_T_H
@@ -230,6 +227,15 @@ private:
   /// currently within a previously discovered cycle.
   int in_a_cycle_;
 };
+
+/**
+ * A scheduler entry visitor that propagates aggregate execution
+ * times from called to calling nodes in a topologically ordered
+ * graph.
+ *
+ * This class computes the aggregate execution time of each node
+ * and its dependants, according to its dependencies.
+ */
 
 template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK>
 class TAO_RSE_Reverse_Propagation_Visitor :

@@ -81,6 +81,7 @@ public:
 
   ~AST_Factory () override;
 
+  /// Return the exception list.
   UTL_ExceptList *exceptions () const;
 
   /// Return the exception count.

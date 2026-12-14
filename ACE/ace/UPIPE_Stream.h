@@ -1,12 +1,9 @@
-//=============================================================================
 /**
  *  @file    UPIPE_Stream.h
  *
  *  @author Gerhard Lenzer
  *  @author Douglas C. Schmidt
  */
-//=============================================================================
-
 
 #ifndef ACE_UPIPE_STREAM_H
 #define ACE_UPIPE_STREAM_H
@@ -105,7 +102,6 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
-  // = Meta-type info
   using PEER_ADDR = ACE_UPIPE_Addr;
 
 private:

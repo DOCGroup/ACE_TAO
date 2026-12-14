@@ -74,6 +74,12 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 // Forward declare active iterator for UTL_List.
 class  UTL_ListActiveIterator;
 
+/**
+ * @brief General singly linked list.
+ *
+ * @note The type-unsafe cast from UTL_List to subclasses requires single
+ * public inheritance; multiple or virtual inheritance is not supported.
+ */
 class TAO_IDL_FE_Export UTL_List
 {
 public:

@@ -1,11 +1,9 @@
-//=============================================================================
 /**
  *  @file    Thread_Pool.h
  *
  *  @author Irfan Pyarali
  *  @author Johnny Willemsen
  */
-// ===================================================================
 
 #ifndef TAO_THREAD_POOL_H
 #define TAO_THREAD_POOL_H
@@ -284,7 +282,6 @@ public:
                    TAO_RT_ORBInitializer::TAO_RTCORBA_DT_LifeSpan lifespan,
                    ACE_Time_Value const &dynamic_thread_time);
 
-  /// Destructor.
   ~TAO_Thread_Pool ();
 
   /// Open the pool.

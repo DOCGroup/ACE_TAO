@@ -23,8 +23,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         poa->the_POAManager ();
       poa_manager->activate ();
 
-      // ****************************************************************
-
       TAO_CEC_EventChannel_Attributes attributes (poa.in (),
                                                   poa.in ());
 
@@ -33,8 +31,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       CosEventChannelAdmin::EventChannel_var event_channel =
         ec_impl._this ();
-
-      // ****************************************************************
 
       // Obtain the consumer admin..
       CosEventChannelAdmin::ConsumerAdmin_var consumer_admin =
@@ -52,37 +48,25 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       supplier_00.connect (supplier_admin.in ());
 
-      // ****************************************************************
-
       CEC_Counting_Supplier supplier_01;
 
       supplier_01.connect (supplier_admin.in ());
-
-      // ****************************************************************
 
       CEC_Counting_Supplier supplier_10;
 
       supplier_10.connect (supplier_admin.in ());
 
-      // ****************************************************************
-
       CEC_Counting_Supplier supplier_11;
 
       supplier_11.connect (supplier_admin.in ());
-
-      // ****************************************************************
 
       // Create a consumer, intialize its RT_Info structures, and
       // connnect to the event channel....
       CEC_Counting_Consumer consumer_00 ("Consumer/00");
       consumer_00.connect (consumer_admin.in ());
 
-      // ****************************************************************
-
       CEC_Counting_Consumer consumer_01 ("Consumer/01");
       consumer_01.connect (consumer_admin.in ());
-
-      // ****************************************************************
 
       CEC_Counting_Supplier_Task task_00 (&supplier_00, milliseconds);
       CEC_Counting_Supplier_Task task_01 (&supplier_01, milliseconds);
@@ -117,8 +101,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Wait for all the threads to complete and the return
       ACE_Thread_Manager::instance ()->wait ();
 
-      // ****************************************************************
-
       consumer_01.disconnect ();
 
       consumer_00.disconnect ();
@@ -128,11 +110,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       supplier_01.disconnect ();
       supplier_00.disconnect ();
 
-      // ****************************************************************
-
       event_channel->destroy ();
-
-      // ****************************************************************
 
       poa->destroy (true, true);
 

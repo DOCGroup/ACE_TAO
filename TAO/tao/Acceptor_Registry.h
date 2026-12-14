@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file     Acceptor_Registry.h
  *
@@ -7,7 +6,6 @@
  *  @author Fred Kuhns <fredk@cs.wustl.edu>
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #ifndef TAO_ACCEPTOR_REGISTRY_H
 #define TAO_ACCEPTOR_REGISTRY_H
@@ -59,7 +57,6 @@ public:
   ///  Default constructor.
   TAO_Acceptor_Registry () = default;
 
-  ///  Default destructor.
   ~TAO_Acceptor_Registry ();
 
   /// Initialize all registered acceptors.  Return -1 on error.

@@ -1,10 +1,8 @@
-//==========================================================================
 /**
  *  @file    Message_Block.h
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//==========================================================================
 
 #ifndef ACE_MESSAGE_BLOCK_H
 #define ACE_MESSAGE_BLOCK_H
@@ -61,7 +59,7 @@ public:
 
   enum
   {
-    // = Data and proto
+    /// Data and protocol messages.
     /// Undifferentiated data message
     MB_DATA     = 0x01,
     /// Undifferentiated protocol control
@@ -81,7 +79,7 @@ public:
     /// Set various stream head options
     MB_SETOPTS  = 0x08,
 
-    // = Control messages
+    /// High-priority control messages.
     /// Acknowledge ioctl (high priority; go to head of queue)
     MB_IOCACK   = 0x81,
     /// Negative ioctl acknowledge
@@ -143,7 +141,7 @@ public:
    * Create an ACE_Message_Block that refers to @a data without
    * copying it. The @a data memory will not be freed when this block is
    * destroyed; memory management of @a data is left to the caller.
-   * Note that the @c size of the new ACE_Message_Block will be @a size, but
+   * @note The @c size of the new ACE_Message_Block will be @a size, but
    * the @c length will be 0 until the write pointer is changed.
    */
   ACE_Message_Block (const char *data,
@@ -159,10 +157,8 @@ public:
    * this this block ceases to exist; this object will not free @a data on
    * destruction.  If @a locking_strategy is non-0 then this is used
    * to protect regions of code that access shared state (e.g.,
-   * reference counting) from race conditions.  Note that the @c size
-   * of the ACE_Message_Block will be @a size, but the @c length will be 0
-   * until the write pointer is set. The @a data_block_allocator is used to
-   * allocate the data blocks while the @a allocator_strategy is used
+   * reference counting) from race conditions. The @a data_block_allocator
+   * is used to allocate the data blocks while the @a allocator_strategy is used
    * to allocate the buffers contained by those. The
    * @a message_block_allocator is used to allocate new ACE_Message_Block
    * objects when the duplicate() method is called. If a
@@ -202,8 +198,10 @@ public:
   /**
    * Create a Message Block that assumes it has ownership of @a data,
    * but in reality it doesn't (i.e., cannot delete it since it didn't
-   * malloc it!).  Note that the @c size of the Message_Block will
-   * be @a size, but the @a length  will be 0 until <wr_ptr> is set.
+   * malloc it!).
+   *
+   * @note The @c size of the Message_Block will
+   * be @a size, but the @a length  will be 0 until @c wr_ptr is set.
    */
   int init (const char *data,
             size_t size = 0);
@@ -217,11 +215,12 @@ public:
    * this object ceases to exist  (and don't delete it during
    * destruction).  If @a locking_strategy is non-0 then this is used
    * to protect regions of code that access shared state (e.g.,
-   * reference counting) from race conditions.  Note that the @a size
-   * of the Message_Block will be @a size, but the @a length will be 0
-   * until <wr_ptr> is set. The @a data_block_allocator is use to
-   * allocate the data blocks while the @a allocator_strategy is used
+   * reference counting) from race conditions. The @a data_block_allocator
+   * is used to allocate the data blocks while the @a allocator_strategy is used
    * to allocate the buffers contained by those.
+   *
+   * @note The @c size of the Message_Block will be @a size, but its
+   * @c length will be 0 until @c wr_ptr is set.
    */
   int init (size_t size,
             ACE_Message_Type type = MB_DATA,
@@ -238,7 +237,7 @@ public:
   /**
    * Delete all the resources held in the message.
    *
-   * @note Note that release() is designed to release the continuation
+   * @note The release() method is designed to release the continuation
    * chain; the destructor is not. See release() for details.
    */
   virtual ~ACE_Message_Block ();
@@ -523,9 +522,10 @@ public:
   // = ACE_Data_Block methods.
 
   /**
-   * Get a pointer to the data block. Note that the ACE_Message_Block
-   * still references the block; this call does not change the reference
-   * count.
+   * Get a pointer to the data block.
+   *
+   * @note The ACE_Message_Block still references the block; this call does
+   * not change the reference count.
    */
   ACE_Data_Block *data_block () const;
 

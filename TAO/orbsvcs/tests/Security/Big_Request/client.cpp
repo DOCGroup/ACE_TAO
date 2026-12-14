@@ -100,7 +100,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       "Received octet sequence of length:\t%u\n",
                       data_output->length ()));
 
-          // Sanity check
           if (data_output->length () != len
               || ACE_OS::memcmp (data_input.get_buffer (),
                                  data_output->get_buffer (),

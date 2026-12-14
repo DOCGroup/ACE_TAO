@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file     Etherealization.cpp
  *
@@ -8,9 +6,6 @@
  *
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
-
 #include "testS.h"
 #include "ace/OS_NS_string.h"
 #include "tao/PortableServer/ServantActivatorC.h"

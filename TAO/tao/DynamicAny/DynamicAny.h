@@ -1,12 +1,8 @@
-//=============================================================================
 /**
  *  @file    DynamicAny.h
  *
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
-//=============================================================================
-
-
 #ifndef TAO_DYNAMICANY_H
 #define TAO_DYNAMICANY_H
 #include /**/ "ace/pre.h"
@@ -29,7 +25,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_DynamicAny_Export TAO_DynamicAny_Loader : public TAO_Object_Loader
 {
 public:
-  /// Constructor
   TAO_DynamicAny_Loader ();
 
   /// Creates a DynamicAny factory and returns it.

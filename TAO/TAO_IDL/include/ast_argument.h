@@ -67,6 +67,7 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 
 #include "ast_field.h"
 
+/// An operation argument is a field with a direction.
 class TAO_IDL_FE_Export AST_Argument : public virtual AST_Field
 {
 public:

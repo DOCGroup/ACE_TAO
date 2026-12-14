@@ -58,8 +58,8 @@ void ACE_QtReactor::reopen_notification_pipe()
     {
         this->notify_handler_->close ();
 
-        // Patch for MS Windows: close and open doesn't clear the read
-        // fd_set, so reset it manually
+      // Patch for MS Windows: close and open doesn't clear the read
+      // fd_set, so reset it manually
         this->wait_set_.rd_mask_.reset ();
 
         this->notify_handler_->open (this, 0);
@@ -670,6 +670,7 @@ ACE_QtReactor::wait_for_multiple_events (
 #endif /* ACE_WIN32 */
   }
 
+  // Timed out or input available.
   return nfound;
   // Timed out or input available
 }

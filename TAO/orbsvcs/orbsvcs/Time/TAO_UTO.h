@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    TAO_UTO.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author Vishal Kachroo  <vishal@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_UTO_H
 #define TAO_UTO_H
@@ -38,7 +36,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Time_Serv_Export TAO_UTO : public POA_CosTime::UTO
 {
 public:
-  /// Constructor.
   TAO_UTO (TimeBase::TimeT time,
            TimeBase::InaccuracyT inaccuracy,
            TimeBase::TdfT tdf);

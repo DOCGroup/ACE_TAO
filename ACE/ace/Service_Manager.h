@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    Service_Manager.h
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_SERVICE_MANAGER_H
 #define ACE_SERVICE_MANAGER_H
@@ -48,10 +46,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Service_Manager : public ACE_Service_Object
 {
 public:
-  /// Constructor.
   ACE_Service_Manager ();
 
-  /// Destructor.
   ~ACE_Service_Manager () override;
 
   /// Declare the dynamic allocation hooks.

@@ -11,7 +11,7 @@ Inner_i::Inner_i (int d)
 char *
 Inner_i::answer (const char * question)
 {
-  ACE_UNUSED_ARG (question); // doesn't matter
+  ACE_UNUSED_ARG (question);
 
   CORBA::String_var answer =
     CORBA::string_dup ("I didn't know dogs could talk!");

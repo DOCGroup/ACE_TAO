@@ -1,12 +1,8 @@
-//=============================================================================
 /**
  *  @file    Active_Object_Map.h
  *
  *  @author Irfan Pyarali
  */
-//=============================================================================
-
-
 #ifndef TAO_ACTIVE_OBJECT_MAP_H
 #define TAO_ACTIVE_OBJECT_MAP_H
 
@@ -52,7 +48,6 @@ public:
     int persistent_id_policy,
     const TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters &creation_parameters);
 
-  /// Destructor.
   ~TAO_Active_Object_Map ();
 
   /// Must be used with UNIQUE_ID policy.

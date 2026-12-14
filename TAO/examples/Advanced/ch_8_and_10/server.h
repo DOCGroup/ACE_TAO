@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    server.h
  *
@@ -7,10 +6,6 @@
  *  @author Reading
  *  @author MA.Modified for TAO by Mike Moran <mm4@cs.wustl.edu>
  */
-//=============================================================================
-
-
-
 
 #ifndef server_HH_
 #define server_HH_
@@ -37,7 +32,8 @@ public:
     Thermometer_impl(CCS::AssetType anum, const char * location);
     virtual ~Thermometer_impl();
 
-    static Controller_impl *    m_ctrl; // My controller
+    /// Controller for this example.
+    static Controller_impl *    m_ctrl;
 
 protected:
     const CCS::AssetType        m_anum; // My asset number
@@ -62,7 +58,6 @@ public:
     virtual CCS::TempType get_nominal();
     virtual CCS::TempType set_nominal(CCS::TempType new_temp);
 
-    // Constructor and destructor
     Thermostat_impl(
         CCS::AssetType  anum,
         const char *    location,

@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    FT_PG_Object_Group_Storable.h
  *
@@ -7,7 +6,6 @@
  *
  *  @author Byron Harris <harrisb@ociweb.com>
  */
-//=============================================================================
 
 #ifndef FT_TAO_PG_OBJECT_GROUP_STORABLE_H_
 #define FT_TAO_PG_OBJECT_GROUP_STORABLE_H_
@@ -68,7 +66,6 @@ namespace TAO
       TAO::Storable_Factory & storable_factory,
       TAO_FT_Naming_Replication_Manager *replicator);
 
-    /// Destructor
     ~FT_PG_Object_Group_Storable () override = default;
 
   public:

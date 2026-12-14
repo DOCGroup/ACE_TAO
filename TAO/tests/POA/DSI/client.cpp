@@ -158,10 +158,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         Database::Employee::_narrow (entry.in ());
 
       /*
-       *
-       *  NOT IMPLEMENTED YET
-       *
-       *
+       * NOT IMPLEMENTED YET
        */
 
 #if 0

@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    CSD_TP_Servant_State.h
  *
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
-
 #ifndef TAO_CSD_TP_SERVANT_STATE_H
 #define TAO_CSD_TP_SERVANT_STATE_H
 
@@ -55,7 +52,6 @@ namespace TAO
       /// Handle Type (aka, Smart Pointer Type).
       using HandleType = TAO_Intrusive_Ref_Count_Handle<TP_Servant_State>;
 
-      /// Default Constructor.
       TP_Servant_State() = default;
 
       /// Virtual Destructor.

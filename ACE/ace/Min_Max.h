@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   Min_Max.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author Derek Dominish <Derek.Dominish@Australia.Boeing.com>
  */
-//=============================================================================
 
 #ifndef ACE_MIN_MAX_H
 #define ACE_MIN_MAX_H

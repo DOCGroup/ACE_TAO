@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    TAO_Singleton.h
  *
@@ -7,8 +6,6 @@
  *
  *  @author  Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SINGLETON_H
 #define TAO_SINGLETON_H
@@ -54,7 +51,6 @@ public:
   static void dump ();
 
 protected:
-  /// Default constructor.
   TAO_Singleton ();
 
   /// Contained instance.
@@ -93,7 +89,6 @@ public:
   static void dump ();
 
 protected:
-  /// Default constructor.
   TAO_TSS_Singleton ();
 
   TAO_TSS_Singleton (const TAO_TSS_Singleton &) = delete;

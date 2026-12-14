@@ -1,10 +1,8 @@
-// ================================================================
 /**
  *  @file   Fragments_Cleanup_Strategy.h
  *
  *  @author Vladimir Zykov <vz@prismtech.com>
  */
-// ================================================================
 
 #ifndef TAO_FRAGMENTS_CLEANUP_STRATEGY_H
 #define TAO_FRAGMENTS_CLEANUP_STRATEGY_H
@@ -41,7 +39,6 @@ namespace TAO_PG
     /// The constructor
     Fragments_Cleanup_Strategy (int bound);
 
-    /// The destructor
     virtual ~Fragments_Cleanup_Strategy () = default;
 
     /// Sub-classes must implement these methods

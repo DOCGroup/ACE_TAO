@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    Connection_Handler.h
  *
  *  @author Doug Schmidt
  */
-//=============================================================================
-
 
 #ifndef _CONNECTION_HANDLER
 #define _CONNECTION_HANDLER
@@ -47,7 +44,7 @@ public:
   /// (called by <ACE_Connector::handle_output>).
   virtual int open (void * = 0);
 
-  // = The current state of the Connection_Handler.
+  /// Current state of the connection handler.
   enum State
   {
     IDLE = 1,      // Prior to initialization.

@@ -1,12 +1,9 @@
-//=============================================================================
 /**
  *  @file    Offer_Iterators_T.h
  *
  *  @author Marina Spivak <marina@cs.wustl.edu>
  *  @author Seth Widoff <sbw1@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_REGISTER_OFFER_ITERATOR_H
 #define TAO_REGISTER_OFFER_ITERATOR_H
@@ -42,7 +39,6 @@ public:
   TAO_Register_Offer_Iterator (TAO_Offer_Database<MAP_LOCK_TYPE>& db,
                                TAO_Property_Filter const& pfilter);
 
-  /// Destructor.
   ~TAO_Register_Offer_Iterator () override;
 
   /// Deposit at most n offers into the return sequence and return true,

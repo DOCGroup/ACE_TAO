@@ -286,7 +286,7 @@ TAO_UIPMC_Transport::send (
       // The first iov for each packet points at the static MIOP header.
       this_fragment_iov[0].iov_base = miop_hdr.current ()->rd_ptr ();
       this_fragment_iov[0].iov_len  = MIOP_DEFAULT_HEADER_SIZE;
-      int this_fragment_iovcnt = 1;   // Just the MIOP Header so far!
+      int this_fragment_iovcnt = 1; // Just the MIOP Header so far!
       u_long this_fragment_size= 0uL; // Just the payload data length (for now)
 
       // Obtain the next fragment's payload data.

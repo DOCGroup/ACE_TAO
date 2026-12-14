@@ -12,16 +12,15 @@
 #ifndef _LOG_WRAPPER_H
 #define _LOG_WRAPPER_H
 
+/// Wraps the sending of log messages over IP multicast.
 class Log_Wrapper
-  // = TITLE
-  //      Provide a wrapper around sending log messages via IP
-  //      multicast.
 {
 public:
   Log_Wrapper ();
   ~Log_Wrapper ();
 
-  // = Types of logging messages.
+  /// @name Logging message types
+  /// @{
   enum Log_Priority
   {
     LM_MESSAGE,
@@ -30,14 +29,17 @@ public:
     LM_ERROR,
     LM_EMERG
   };
+  /// @}
 
   int open (const int port, const char* mcast_addr);
   // Subscribe to a given UDP multicast group
 
+  /// Sends a string to the logger.
   int log_message (Log_Priority type, char *message);
   // send a string to the logger
 
-  // = Format of the logging record.
+  /// @name Logging record format
+  /// @{
   struct Log_Record
   {
     u_long sequence_number;
@@ -47,8 +49,10 @@ public:
     long  app_id;
     long  msg_length;
   };
+  /// @}
 
 private:
+  /// Server address where records are logged.
   ACE_INET_Addr server_;
   // Server address where records are logged.
 
@@ -58,8 +62,8 @@ private:
   Log_Record log_msg_;
   // One record used for many log messages.
 
+  /// Multicast logger socket.
   ACE_SOCK_Dgram_Mcast logger_;
-  // A logger object.
 };
 
 #endif /* _LOG_WRAPPER_H */

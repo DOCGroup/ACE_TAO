@@ -52,7 +52,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 
      mgr->activate();
 
-     // Create an object
      PortableServer::Servant_var<Messenger_i> messenger_servant =
        new Messenger_i(orb.in());
 

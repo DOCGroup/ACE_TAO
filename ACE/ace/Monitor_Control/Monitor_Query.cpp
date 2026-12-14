@@ -31,7 +31,6 @@ namespace ACE
       return 0;
     }
 
-    //=========================================================
 
     Monitor_Query::Monitor_Query (const char* monitor_name)
       : monitor_ (nullptr)

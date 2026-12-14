@@ -32,7 +32,6 @@ class DllOrb_Export DllOrb
 
     virtual int fini ();
 
-  // protected types and methods
   protected:
     virtual int svc ();
 

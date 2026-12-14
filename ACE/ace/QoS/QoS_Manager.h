@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    QoS_Manager.h
  *
  *  @author Vishal Kachroo
  */
-//=============================================================================
-
 
 #ifndef ACE_QOS_MANAGER_H
 #define ACE_QOS_MANAGER_H
@@ -39,10 +36,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_QoS_Export ACE_QoS_Manager
 {
 public:
-  /// Default constructor.
   ACE_QoS_Manager ();
 
-  /// Default destructor.
   ~ACE_QoS_Manager ();
 
   /**

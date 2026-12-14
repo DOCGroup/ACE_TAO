@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file Unbounded_Set_Ex.h
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_UNBOUNDED_SET_EX_H
 #define ACE_UNBOUNDED_SET_EX_H
@@ -256,13 +254,11 @@ public:
    */
   ACE_Unbounded_Set_Ex (const C &comparator, ACE_Allocator *alloc = nullptr);
 
-  /// Copy constructor.
   /**
    * Initialize this set to be an exact copy of the set provided.
    */
   ACE_Unbounded_Set_Ex (const ACE_Unbounded_Set_Ex<T, C> &);
 
-  /// Assignment operator.
   /**
    * Perform a deep copy of the rhs into the lhs.
    */

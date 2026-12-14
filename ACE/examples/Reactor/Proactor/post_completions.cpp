@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file     post_completions.cpp
  *
@@ -21,8 +20,6 @@
  *
  *  @author  Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_main.h"
@@ -129,7 +126,6 @@ class My_Task: public ACE_Task <ACE_NULL_SYNCH>
 public:
   My_Task () = default;
 
-  /// Destructor.
   ~My_Task () override = default;
 
   //FUZZ: disable check_for_lack_ACE_OS

@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    childbirth_time.cpp
  *
@@ -15,7 +14,7 @@
  *                multiply_factor * (100 iterations,) which is
  *                equivalent to -n 10.
  *
- *        -l ###: Specify MULTIPLY_FACTOR.  Default is 10.
+ *        -l ###: Specify the multiply factor.  Default is 10.
  *
  *           *-p: Measure the performance of forking a child process
  *                and exec an "empty" program.  This test uses
@@ -47,7 +46,6 @@
  *
  *  @author   Nanbor Wang
  */
-//=============================================================================
 
 // Process Creation profiling
 #include "ace/OS_NS_unistd.h"

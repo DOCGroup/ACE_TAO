@@ -1,4 +1,3 @@
-// ===================================================================
 /*
  *  @file   SCIOP_Acceptor.h
  *
@@ -7,7 +6,6 @@
  *  @author  Jason Cohen, Lockheed Martin ATL  <jcohen@atl.lmco.com>
  *  @author  Keith O'Hara, Lockheed Martin ATL
  */
-// ===================================================================
 
 #ifndef TAO_SCIOP_ACCEPTOR_H
 #define TAO_SCIOP_ACCEPTOR_H

@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  * @file Trader.h
  *
@@ -6,8 +5,6 @@
  * @author Seth Widoff <sbw1@cs.wustl.edu>
  * @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_TRADER_BASE_H
 #define TAO_TRADER_BASE_H
@@ -151,7 +148,6 @@ public:
   TAO_Support_Attributes_i (TAO_Lockable &locker);
   ~TAO_Support_Attributes_i ();
 
-  // = Accessor methods.
   CORBA::Boolean supports_modifiable_properties () const;
   void supports_modifiable_properties (CORBA::Boolean);
 
@@ -327,7 +323,7 @@ private:
  * @brief Set/get methods for references to various
  * interfaces of the trader.
  *
- * Note, this class is for use in local address space only and is NOT a
+ * @note This class is for use in local address space only and is NOT a
  * direct implementation of IDL methods. (Implementation of
  * IDL methods in CosTrading::Trader_Components would need
  * add a _duplicate call for each get method).

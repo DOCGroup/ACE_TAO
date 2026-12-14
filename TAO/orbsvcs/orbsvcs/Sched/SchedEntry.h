@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    SchedEntry.h
  *
  *  @author Chris Gill <cdgill@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef SCHEDENTRY_H
 #define SCHEDENTRY_H
@@ -102,7 +99,6 @@ public:
   // Constructor.
   Task_Entry ();
 
-  // Destructor.
   ~Task_Entry ();
 
   // Merges dispatches according to info type, update

@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    Oid_Test.cpp
  *
@@ -8,7 +6,6 @@
  *
  *  @author Michael R. MacFaden <mrm@cisco.com>
  */
-//=============================================================================
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 Copyright 1997 Cisco Systems, Inc.
@@ -120,7 +117,6 @@ static void OidTest()
   ACE_ASSERT(d7.left_comparison( d7.length(), d7) == 0);
   ACE_ASSERT(d4.right_comparison( d4.length(), d4) == 0);
 
-  // assignment
   d1 = d4;
   ACE_ASSERT(d1.valid() == 1);
   ACE_ASSERT(d1 == d4);

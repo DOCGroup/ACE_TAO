@@ -1,4 +1,3 @@
-//=============================================================================
 /**
 *  @file Config_Backing_Store.h
 *
@@ -7,7 +6,6 @@
 *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
 *  @author Priyanka Gontla <gontla_p@ociweb.com>
 */
-//=============================================================================
 
 #ifndef CONFIG_BACKING_STORE_H
 #define CONFIG_BACKING_STORE_H

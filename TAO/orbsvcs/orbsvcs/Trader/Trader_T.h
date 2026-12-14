@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  * @file Trader_T.h
  *
@@ -6,8 +5,6 @@
  * @author Seth Widoff <sbw1@cs.wustl.edu>
  * @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_TRADER_H
 #define TAO_TRADER_H
@@ -67,7 +64,6 @@ public:
    */
   TAO_Trader (Trader_Components components = LOOKUP);
 
-  /// Destructor.
   ~TAO_Trader () override;
 
   /// Accessor for the structure with all the service offers.
@@ -107,7 +103,6 @@ class TAO_Trader_Components :
 public:
   TAO_Trader_Components (const TAO_Trading_Components_i& comps);
 
-  // = CosTrading::TraderComponents methods.
   /// Returns an object reference to the Lookup interface of the trader.
   /// Returns nil if the trader does not support Lookup interface.
   CosTrading::Lookup_ptr lookup_if () override;
@@ -170,6 +165,8 @@ public:
 
   // = CosTrading::ImportAttributes methods.
 
+  /// Search cardinality determines the maximum number of offers searched
+  /// before not considering other offers.
   CORBA::ULong def_search_card () override;
 
   CORBA::ULong max_search_card () override;

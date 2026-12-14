@@ -1,12 +1,8 @@
-
-//=============================================================================
 /**
  *  @file   test_dsi.h
  *
  *  @author Carlos O'Ryan
  */
-//=============================================================================
-
 
 #ifndef TAO_DSI_GATEWAY_TEST_DSI_H
 #define TAO_DSI_GATEWAY_TEST_DSI_H
@@ -27,15 +23,12 @@
 class DSI_Simple_Server : public TAO_DynamicImplementation
 {
 public:
-  /// ctor
   DSI_Simple_Server (CORBA::ORB_ptr orb,
                      CORBA::Object_ptr target,
                      PortableServer::POA_ptr poa);
 
   /**
    * Turns around and calls invoke, but using AMH style handler
-   * = The DynamicImplementation methods.
-   *
    */
   virtual void _dispatch (TAO_ServerRequest &request,
                           TAO::Portable_Server::Servant_Upcall *context);

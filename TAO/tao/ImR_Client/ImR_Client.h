@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    ImR_Client.h
  *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
 
 #ifndef TAO_IMR_CLIENT_ADAPTER_IMPL_H
 #define TAO_IMR_CLIENT_ADAPTER_IMPL_H
@@ -43,7 +40,6 @@ namespace TAO
       : public ::TAO::Portable_Server::ImR_Client_Adapter
     {
     public:
-      /// Constructor.
       ImR_Client_Adapter_Impl ();
 
       /// Used to force the initialization of the PortableServer code.

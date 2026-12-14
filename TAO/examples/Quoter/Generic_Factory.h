@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    Generic_Factory.h
  *
@@ -7,8 +5,6 @@
  *
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 
@@ -33,7 +29,6 @@ public:
   /// Default constructor
   Quoter_Generic_Factory_Server ();
 
-  /// Destructor
   ~Quoter_Generic_Factory_Server ();
 
   /// Initialize the Quoter_Server state - parsing arguments and ...

@@ -56,14 +56,11 @@ private:
   /// Release this object.
   virtual void release ();
 
-  // = DESCRIPTION
-  //   Structure for associating ConstraintInfo with an interpreter.
-  //
+  /// Constraint expression associated with the interpreter.
   CosNotifyFilter::ConstraintExp constr_expr;
 
   /// Interpreter for the constraint expression.
   TAO_Notify_Constraint_Interpreter interpreter;
-  // Constraint Interpreter.
 };
 
 /**
@@ -76,7 +73,6 @@ class TAO_Notify_Serv_Export TAO_Notify_ETCL_Filter
     public TAO_Notify::Topology_Object
 {
 public:
-  /// Constructor
   TAO_Notify_ETCL_Filter (PortableServer::POA_ptr poa,
                           const char *constraint_grammar,
                           const TAO_Notify_Object::ID& id);

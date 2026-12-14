@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    CC_naming_service.h
  *
@@ -8,8 +6,6 @@
  *
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "orbsvcs/CosConcurrencyControlC.h"
 #include "orbsvcs/CosNamingC.h"
@@ -36,7 +32,6 @@ public:
   /// Constructor
   CC_naming_service (CORBA::ORB_var orb_);
 
-  /// Default destructor.
   ~CC_naming_service ();
 
   /// Initialization method must be called after first call of Instance()

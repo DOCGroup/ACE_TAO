@@ -120,11 +120,6 @@ create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
   supplier_1->offer_change (added, removed);
 }
 
-
-// ******************************************************************
-// Main Section
-// ******************************************************************
-
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   int status = 0;

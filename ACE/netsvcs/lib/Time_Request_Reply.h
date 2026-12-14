@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Time_Request_Reply.h
  *
@@ -7,8 +6,6 @@
  *
  *  @author  Prashant Jain
  */
-//=============================================================================
-
 
 #ifndef ACE_TIME_REQUEST_REPLY_H
 #define ACE_TIME_REQUEST_REPLY_H

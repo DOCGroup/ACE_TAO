@@ -1,10 +1,8 @@
-// ===================================================================
 /**
  *  @file RT_Service_Context_Handler.h
  *
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-// ===================================================================
 
 #ifndef TAO_RT_SERVICE_CONTEXT_HANDLER_H
 #define TAO_RT_SERVICE_CONTEXT_HANDLER_H

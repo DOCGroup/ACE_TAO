@@ -415,10 +415,9 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::find (const EXT_ID &ext_id,
   return this->find_i (ext_id, entry);
 }
 
-
-// Unbind (remove) the <ext_id> from the tree.  Don't return the
-// <int_id> to the caller (this is useful for collections where the
-// <int_id>s are *not* dynamically allocated...).
+/// Unbind (remove) the @c ext_id from the tree.  Don't return the
+/// @c int_id to the caller (this is useful for collections where the
+/// @c int_ids are *not* dynamically allocated...).
 
 template <class EXT_ID, class INT_ID, class COMPARE_KEYS, class ACE_LOCK>
 ACE_INLINE int

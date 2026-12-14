@@ -42,7 +42,6 @@ ACE_Blob_Handler::open (void *)
   return 0;
 }
 
-// No-op
 int
 ACE_Blob_Handler::close (u_long flags)
 {
@@ -235,8 +234,6 @@ ACE_Blob_Reader::receive_reply ()
 
   return 0;
 }
-
-// Writer **************************************************
 
 ACE_Blob_Writer::ACE_Blob_Writer (ACE_Message_Block * mb,
                                   size_t length,

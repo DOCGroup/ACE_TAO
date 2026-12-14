@@ -42,7 +42,7 @@ public:
     SILENTLY_DISCARD = -1
   };
 
-  // Called when
+  /// Called when the dispatch queue is full.
   virtual int queue_full_action (TAO_EC_Dispatching_Task *task,
                                  TAO_EC_ProxyPushSupplier *proxy,
                                  RtecEventComm::PushConsumer_ptr consumer,
@@ -146,7 +146,6 @@ public:
 class TAO_RTEvent_Serv_Export TAO_EC_Shutdown_Task_Command : public TAO_EC_Dispatch_Command
 {
 public:
-  /// Constructor
   TAO_EC_Shutdown_Task_Command (ACE_Allocator *mb_allocator = nullptr);
 
   /// Command callback
@@ -158,7 +157,6 @@ public:
 class TAO_RTEvent_Serv_Export TAO_EC_Push_Command : public TAO_EC_Dispatch_Command
 {
 public:
-  /// Constructor
   TAO_EC_Push_Command (TAO_EC_ProxyPushSupplier* proxy,
                        RtecEventComm::PushConsumer_ptr consumer,
                        RtecEventComm::EventSet& event,

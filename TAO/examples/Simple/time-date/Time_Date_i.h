@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Time_Date_i.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu> and Michael Kircher.
  */
-//=============================================================================
-
 
 #ifndef TIME_DATE_I_H
 #define TIME_DATE_I_H
@@ -18,11 +15,6 @@
 class Time_Date_i
   : public POA_Time_Date
 {
-  // = TITLE
-  //    Time_Date object implementation.
-  //
-  // = DESCRIPTION
-  //    Time_Date object implementation
 public:
   /// Obtain the time and date in binary format.
   virtual void bin_date (CORBA::Long_out time_date);

@@ -1546,10 +1546,8 @@ ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor (const sigset_t signal_set,
   :  ACE_POSIX_AIOCB_Proactor (max_aio_operations,
                                ACE_POSIX_Proactor::PROACTOR_SIG)
 {
-  // = Keep <Signal_set> with the Proactor, mask all the signals and
-  //   setup signal actions for the signals in the <signal_set>.
-
-  // = Keep <signal_set> with the Proactor.
+  // Keep the signal set with the Proactor, mask its signals, and set
+  // up the process signal actions.
 
   // Empty the signal set first.
   if (sigemptyset (&this->RT_completion_signals_) == -1)
@@ -1857,7 +1855,7 @@ ACE_POSIX_SIG_Proactor::handle_events_i (const ACE_Time_Value *timeout)
         if (asynch_result == nullptr)
           break;
 
-        // Call the application code.
+          // Call the application code.
         this->application_specific_code (asynch_result,
                                          transfer_count,
                                          nullptr,             // No completion key.

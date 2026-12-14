@@ -2,7 +2,6 @@
 
 #ifndef TARGET_
 #define TARGET_
-//=============================================================================
 /**
  *  @file    target.h
  *
@@ -10,7 +9,6 @@
  *
  *  @author Peter E Mellquist Michael R. MacFaden (ported to ACE)
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996
@@ -28,7 +26,6 @@
   derivatives based upon this software code base.
 =====================================================================*/
 
-//----[ includes ]------------------------------------------------
 #include "ace/INET_Addr.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)

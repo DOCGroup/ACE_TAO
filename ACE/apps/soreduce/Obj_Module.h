@@ -11,15 +11,19 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Message_Block;
 ACE_END_VERSIONED_NAMESPACE_DECL
 
+/**
+ * @brief Stores the symbols imported and exported by one object module.
+ *
+ * Modules with external references are included in the reduced library.
+ */
 class Obj_Module {
 public:
   Obj_Module ( const ACE_CString &, int = 500);
 
-  // Returns the list of exported signatures, ie. those that are defined in
-  // this module
+  /// Returns the signatures defined in this module.
   Sig_List & exports();
 
-  // Returns the list of signatures used by this module but not defined within
+  /// Returns the signatures used by this module but not defined within it.
   Sig_List & imports();
 
   // Returns the name of the object module.
@@ -36,7 +40,7 @@ public:
   // not included in the final library.
   int extref ();
 
-  // add a new external reference to this module.
+  /// Adds an external reference to this module.
   void add_extref ();
 
   // remove an exterenal reference. Currently, this function is not used.

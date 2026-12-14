@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    Muxed_TMS.h
  *
  *  @author  Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #ifndef TAO_MUXED_TMS_H
@@ -48,7 +46,6 @@ public:
   /// Constructor.
   TAO_Muxed_TMS (TAO_Transport *transport);
 
-  /// Destructor.
   ~TAO_Muxed_TMS () override;
 
   /// Generate and return an unique request id for the current

@@ -55,7 +55,6 @@ ACE::HTBP::Session::find_session (const ACE::HTBP::Session_Id_t &sid, ACE::HTBP:
   return 0;
 }
 
-//----------------------------------------------------------------------------
 ACE::HTBP::Session::Session ()
   : proxy_addr_ (0),
     destroy_proxy_addr_ (0),

@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Grid_Client_i.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef GRID_CLIENT_I_H
 #define GRID_CLIENT_I_H

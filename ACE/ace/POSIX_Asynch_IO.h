@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    POSIX_Asynch_IO.h
  *
@@ -11,7 +10,6 @@
  *  @author Roger Tragin <r.tragin@computer.org>
  *  @author Alexander Libman <alibman@baltimore.com>
  */
-//=============================================================================
 
 #ifndef ACE_POSIX_ASYNCH_IO_H
 #define ACE_POSIX_ASYNCH_IO_H
@@ -631,7 +629,6 @@ public:
   /// Constructor.
   ACE_POSIX_Asynch_Accept (ACE_POSIX_Proactor * posix_proactor);
 
-  /// Destructor.
   ~ACE_POSIX_Asynch_Accept () override;
 
  /**
@@ -772,7 +769,6 @@ public:
   /// Constructor.
   ACE_POSIX_Asynch_Connect (ACE_POSIX_Proactor * posix_proactor);
 
-  /// Destructor.
   ~ACE_POSIX_Asynch_Connect () override;
 
  /**
@@ -1216,7 +1212,6 @@ protected:
                          const void *completion_key,
                          u_long error) override;
 
-  /// Destructor.
   ~ACE_POSIX_Asynch_Read_Dgram_Result () override;
 
   /// Bytes requested when the asynchronous read was initiated.

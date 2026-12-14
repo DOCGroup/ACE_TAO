@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    CSD_Strategy_Base.h
  *
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_CSD_FW_CUSTOM_SERVANT_DISPATCHING_STRATEGY_H
 #define TAO_CSD_FW_CUSTOM_SERVANT_DISPATCHING_STRATEGY_H
@@ -67,7 +65,6 @@ namespace TAO
         DISPATCH_DEFERRED
       };
 
-      /// Virtual Destructor.
       virtual ~Strategy_Base ();
 
       /// This method is invoked to "attach" this strategy object to
@@ -75,7 +72,6 @@ namespace TAO
       CORBA::Boolean apply_to(PortableServer::POA_ptr poa );
 
     protected:
-      /// Default Constructor.
       Strategy_Base() = default;
 
       /// Subclass provides implementation to dispatch a remote request.

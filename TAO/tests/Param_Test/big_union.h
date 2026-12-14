@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    big_union.h
  *
@@ -7,8 +5,6 @@
  *
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_BIG_UNION_H
 #define PARAM_TEST_BIG_UNION_H
@@ -19,7 +15,6 @@
 class Test_Big_Union
 {
 public:
-  /// ctor
   Test_Big_Union ();
 
   /// dtor

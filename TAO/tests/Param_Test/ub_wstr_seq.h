@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    ub_wstr_seq.h
  *
@@ -7,8 +5,6 @@
  *
  *  @author   Jeff Parsons
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_UNBOUNDED_WSTRING_SEQUENCE_H
 #define PARAM_TEST_UNBOUNDED_WSTRING_SEQUENCE_H
@@ -20,7 +16,6 @@
 class Test_WString_Sequence
 {
 public:
-  /// ctor
   Test_WString_Sequence ();
 
   /// dtor

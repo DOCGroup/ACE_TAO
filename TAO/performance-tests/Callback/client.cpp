@@ -24,7 +24,6 @@ static int parse_args (int argc, ACE_TCHAR *argv[]);
 class Task : public ACE_Task_Base
 {
 public:
-  /// Constructor
   Task (Test::Server_ptr server, int iterations);
 
   /// Return 1 when all the messages have been sent

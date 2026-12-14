@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file   Persistent_Entries.h
  *
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_PERSISTENT_ENTRIES_H
 #define TAO_PERSISTENT_ENTRIES_H
@@ -168,7 +165,6 @@ public:
 class TAO_Naming_Serv_Export TAO_Persistent_Index_ExtId
 {
 public:
-  /// Constructor.
   TAO_Persistent_Index_ExtId ();
 
   /// Constructor.
@@ -177,7 +173,6 @@ public:
   /// Copy constructor.
   TAO_Persistent_Index_ExtId (const TAO_Persistent_Index_ExtId & rhs);
 
-  /// Destructor.
   ~TAO_Persistent_Index_ExtId ();
 
   /// @name Assignment and comparison methods

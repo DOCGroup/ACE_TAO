@@ -1,12 +1,10 @@
 #ifndef SNMPINTEGER_
 #define SNMPINTEGER_
-//=============================================================================
 /**
  *  @file    integer.h
  *
  *  Class definition for Integer classes convertable to SMI.
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996
@@ -29,14 +27,10 @@
 // TODO get rid of this constant
 #define INTOUTBUF 15  // largest ASCII formatted integer
 
-//------------[ Integer Classes ]------------------------------------------
-// The integer class allows all the functionality of the various
-// integers but is contained in a Value object for consistency
-// among the various types.
-// class objects may be set or get into Vb objects.
-//
-
-// 32 bit unsigned integer class
+/// @name Integer classes.
+/// These classes wrap integers in Value objects to provide a consistent
+/// interface and integrate with Vb objects.
+/// @{
 /**
  * @class SnmpUInt32
  *
@@ -132,5 +126,7 @@ protected:
   int valid_flag;
   char output_buffer[INTOUTBUF];
 };
+
+/// @}
 
 #endif

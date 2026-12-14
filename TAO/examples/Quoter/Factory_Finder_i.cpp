@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    Factory_Finder_i.cpp
  *
@@ -8,8 +6,6 @@
  *
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #include "Factory_Finder_i.h"
 #include "QuoterC.h"
@@ -27,7 +23,6 @@ Quoter_Factory_Finder_i::Quoter_Factory_Finder_i (int debug_level)
 // Destructor.
 Quoter_Factory_Finder_i::~Quoter_Factory_Finder_i ()
 {
-  // Nothing
 }
 
 

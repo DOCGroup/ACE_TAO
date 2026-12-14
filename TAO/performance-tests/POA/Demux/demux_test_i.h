@@ -31,8 +31,8 @@ public:
   virtual void shutdown ();
 
 private:
+  /// Stores the distinct default POA used by this servant.
   PortableServer::POA_var poa_;
-  // Implement a different _default_POA()
 };
 
 #endif /* TAO_DEMUX_TEST_I_H */

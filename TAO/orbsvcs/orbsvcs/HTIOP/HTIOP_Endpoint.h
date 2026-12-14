@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file     HTIOP_Endpoint.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author  Marina Spivak <marina@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef HTIOP_ENDPOINT_H
 #define HTIOP_ENDPOINT_H
@@ -45,7 +42,6 @@ namespace TAO
       friend class Profile;
       friend class TAO_SSLIOP_Profile;
 
-      /// Default constructor.
       Endpoint ();
 
       /// Constructor.  This is the most efficient constructor since it

@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   Updates.h
  *
@@ -7,8 +6,6 @@
  *
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef NOTIFY_TESTS_UPDATES_H
 #define NOTIFY_TESTS_UPDATES_H
@@ -105,7 +102,7 @@ protected:
   int added_count_;
 
   /// Count of removed updates received
-  /// Check if these are equal to <update_count_> at the end of the test.
+  /// Check at the end of the test that this equals @c update_count_.
   int removed_count_;
 
   /// The one channel that we create using the factory.

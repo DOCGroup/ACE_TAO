@@ -16,6 +16,8 @@
  * the receiver with two way invocations..
  */
 
+/// Implement the Test::Sender interface
+/// Handles a one-way callback by invoking the receiver synchronously.
 class Sender_i
   : public virtual POA_Test::Sender
 {

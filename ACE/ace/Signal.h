@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    Signal.h
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_SIGNAL_H
 #define ACE_SIGNAL_H

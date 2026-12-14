@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file   FilterAdmin.h
  *
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef NOTIFY_FILTERADMIN_H
 
@@ -36,7 +33,6 @@ class TAO_Notify_Serv_Export TAO_Notify_FilterAdmin
   : public TAO_Notify::Topology_Object
 {
  public:
-  /// Constructor
   TAO_Notify_FilterAdmin ();
 
   /// Destructor

@@ -1,11 +1,9 @@
-//=============================================================================
 /**
  *  @file    LocatorImpl.h
  *
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  *  @author Krishnakumar Balasubramanian <kitty@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef ACEXML_LOCALTORIMPL_H
 #define ACEXML_LOCALTORIMPL_H
@@ -104,9 +102,7 @@ public:
    */
   virtual const ACEXML_Char *getSystemId () const;
 
-  /*
-   * Set the column number of this locator.
-   */
+  /// Set the column number of this locator.
   void setColumnNumber (int cn);
 
   /// Set the line number of this locator.
@@ -124,7 +120,7 @@ public:
   /// Increment the column number.
   void incrColumnNumber ();
 
-  /*
+  /**
    * Reset the Locator information. This is necessary because one might
    * want to use the same parser to parse multiple files. In that case,
    * tying the life of the Locator with the parser is not appropriate. The

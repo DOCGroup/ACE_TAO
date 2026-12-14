@@ -14,7 +14,6 @@ EchoEventConsumer_i::EchoEventConsumer_i(
   , supplier_(RtecEventChannelAdmin::ProxyPushSupplier::_duplicate(supplier))
   , event_limit_(event_limit)
 {
-  // Nothing to do.
 }
 
 // Implement the push() operation.

@@ -1,4 +1,3 @@
-// ============================================================================
 /**
  *  @file   Notify_Supplier.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author D A Hanvey (d.hanvey@qub.ac.uk)
  */
-// ============================================================================
 
 #ifndef NOTIFY_SUPPLIER_H
 #define NOTIFY_SUPPLIER_H
@@ -23,14 +21,13 @@ class Filter_StructuredPushSupplier;
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
+/**
+ * @brief Simple supplier object.
+ *
+ * This class is a supplier of events.
+ */
 class Supplier
 {
-  // = TITLE
-  //   Simple supplier object
-  //
-  // = DESCRIPTION
-  //   This class is a supplier of events.
-  //
 public:
   Supplier ();
   // Constructor
@@ -46,6 +43,7 @@ private:
   CORBA::ORB_var orb_;
   // The ORB that we use.
 
+  /// Handle to the name service.
   CosNaming::NamingContext_var naming_context_;
 
   /// The notify log factory from the Log Service.
@@ -59,15 +57,12 @@ private:
   CosNotifyChannelAdmin::SupplierAdmin_var supplier_admin_;
 };
 
+/**
+ * @brief Supplier for the filter example.
+ */
 class Filter_StructuredPushSupplier
   : public POA_CosNotifyComm::StructuredPushSupplier
 {
-  // = TITLE
-  //   Filter_StructuredPushSupplier
-  //
-  // = DESCRIPTION
-  //   Supplier for the filter example.
-  //
  public:
   Filter_StructuredPushSupplier ();
   // Constructor.
@@ -76,14 +71,14 @@ class Filter_StructuredPushSupplier
   // Connect the Supplier to the EventChannel.
   // Creates a new proxy supplier and connects to it.
 
+  /// Disconnects from the supplier.
   void disconnect ();
-  // Disconnect from the supplier.
 
   virtual void send_event (const CosNotification::StructuredEvent& event);
   // Send one event.
 
 protected:
-  // = Data members
+  /// The proxy to which this supplier is connected.
   CosNotifyChannelAdmin::StructuredProxyPushConsumer_var proxy_consumer_;
   // The proxy that we are connected to.
 

@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    ub_objref_seq.h
  *
@@ -7,8 +5,6 @@
  *
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_UNBOUNDED_OBJREF_SEQUENCE_H
 #define PARAM_TEST_UNBOUNDED_OBJREF_SEQUENCE_H
@@ -20,7 +16,6 @@
 class Test_ObjRef_Sequence
 {
 public:
-  /// ctor
   Test_ObjRef_Sequence ();
 
   /// dtor

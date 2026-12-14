@@ -40,6 +40,7 @@ public:
 
 #endif /* not currently used */
 
+  /// Creates a schedule and writes its timeline.
   static int run_schedule (ACE_Scheduler_Strategy &strategy,
                            const char *output_filename,
                            const char *heading);

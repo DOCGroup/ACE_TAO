@@ -3,9 +3,7 @@
 
 #include "JAWS/Hash_Bucket_T.h"
 
-// -----------------
 // Hash_Bucket_Item
-// -----------------
 
 template <class EXT_ID, class INT_ID>
 JAWS_Hash_Bucket_Item<EXT_ID, INT_ID>
@@ -38,7 +36,6 @@ JAWS_Hash_Bucket_Item<EXT_ID, INT_ID>::~JAWS_Hash_Bucket_Item ()
 
 // ---------------------
 // Hash_Bucket_DLCStack
-// ---------------------
 
 template <class EXT_ID, class INT_ID>
 JAWS_Hash_Bucket_DLCStack<EXT_ID, INT_ID>::

@@ -239,7 +239,6 @@ FTEC_Gateway::activate(PortableServer::POA_ptr root_poa)
   return gateway._retn();
 }
 
-//= The RtecEventChannelAdmin::EventChannel methods
 RtecEventChannelAdmin::ConsumerAdmin_ptr
 FTEC_Gateway::for_consumers ()
 {
@@ -365,8 +364,6 @@ FTEC_Gateway_ProxyPushSupplier::~FTEC_Gateway_ProxyPushSupplier()
 {
 }
 
-
-// = The RtecEventChannelAdmin::ProxyPushSupplier methods...
 void FTEC_Gateway_ProxyPushSupplier::connect_push_consumer (
   RtecEventComm::PushConsumer_ptr push_consumer,
   const RtecEventChannelAdmin::ConsumerQOS &qos)

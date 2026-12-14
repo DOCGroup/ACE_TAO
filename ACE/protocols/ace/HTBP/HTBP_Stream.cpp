@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    HTBP_Stream.cpp
  *
  *  @author Phil Mesnier, Priyanka Gontla
  */
-//=============================================================================
 #include "HTBP_Stream.h"
 
 #include "HTBP_Session.h"
@@ -24,7 +22,6 @@ ACE::HTBP::Stream::Stream (ACE::HTBP::Session *s)
   session_->stream (this);
 }
 
-/// Destructor.
 ACE::HTBP::Stream::~Stream () = default;
 
   /// Dump the state of an object.
@@ -247,8 +244,8 @@ ACE::HTBP::Stream::send_n (const void *,
                     -1);
 }
 
-  /// Send all the <message_block>s chained through their <next> and
-  /// <cont> pointers.  This call uses the underlying OS gather-write
+  /// Send all the @a message_blocks chained through their @c next and
+  /// @c cont pointers.  This call uses the underlying OS gather-write
   /// operation to reduce the domain-crossing penalty.
 ssize_t
 ACE::HTBP::Stream::send_n (const ACE_Message_Block *,

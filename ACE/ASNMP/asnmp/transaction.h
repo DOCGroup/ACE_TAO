@@ -1,6 +1,5 @@
 #ifndef TRANSACTION_
 #define TRANSACTION_
-//=============================================================================
 /**
  *  @file    transaction.h
  *
@@ -8,8 +7,6 @@
  *
  *  @author Michael R. MacFaden port to ACE / use Reactor pattern
  */
-//=============================================================================
-
 
 #include "ace/Event_Handler.h"
 
@@ -68,10 +65,14 @@ private:
   /// disallow copy construction
   transaction(const transaction&);
 
-  wpdu wp_;                     // wire pdu
-  UdpTarget params_;            // params
-  ACE_INET_Addr addr_;          // to address
-  ACE_SOCK_Dgram session_;      // io object
+  /// Wire PDU.
+  wpdu wp_;
+  /// Target parameters.
+  UdpTarget params_;
+  /// Destination address.
+  ACE_INET_Addr addr_;
+  /// I/O object.
+  ACE_SOCK_Dgram session_;
   iovec receive_iovec_;         // receive buffer
   ACE_INET_Addr receive_addr_;  // from address
 };

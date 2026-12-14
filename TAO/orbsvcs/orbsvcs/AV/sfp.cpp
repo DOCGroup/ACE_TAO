@@ -826,9 +826,7 @@ TAO_SFP_Base::dump_buf (char *buffer,int size)
   if (TAO_debug_level > 0) ORBSVCS_DEBUG ((LM_DEBUG,"\n========================================\n"));
 }
 
-//------------------------------------------------------------
 // TAO_SFP_Object
-//------------------------------------------------------------
 
 TAO_SFP_Object::TAO_SFP_Object (TAO_AV_Callback *callback,
                                 TAO_AV_Transport *transport)
@@ -1277,9 +1275,7 @@ TAO_AV_SFP_Factory::make_protocol_object (TAO_FlowSpec_Entry *entry,
   return object;
 }
 
-//------------------------------------------------------------
 // TAO_SFP_Frame_State
-//------------------------------------------------------------
 
 TAO_SFP_Frame_State::TAO_SFP_Frame_State ()
   :cdr (new ACE_Data_Block (ACE_CDR::DEFAULT_BUFSIZE,

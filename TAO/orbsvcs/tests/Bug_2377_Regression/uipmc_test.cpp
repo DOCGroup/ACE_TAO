@@ -178,6 +178,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (hello_impl,
                       Hello_Impl (orb.in (), &logger),
                       1);
+      // The ServantBase_var adopts the servant's initial reference.
       PortableServer::ServantBase_var owner_transfer (hello_impl);
 
       if (parse_args (argc, argv) != 0)
@@ -212,7 +213,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       {
-        // start orb thread
         ACE_Manual_Event me;
         ORBThread orb_thr (orb.in (), me, ACE_Thread_Manager::instance ());
         orb_thr.activate (THR_NEW_LWP | THR_JOINABLE, 1, 1);

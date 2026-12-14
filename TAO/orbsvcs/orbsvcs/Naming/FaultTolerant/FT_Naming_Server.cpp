@@ -1,12 +1,9 @@
-//=============================================================================
 /**
  * @file   FT_Naming_Server.cpp
  *
  *
  * @author Kevin Stanley <stanleyk@ociweb.com>
  */
-//=============================================================================
-
 
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Naming/FaultTolerant/FT_Naming_Server.h"
@@ -71,7 +68,6 @@ TAO_FTNS_Notifier::handle_exception (ACE_HANDLE )
   return 0;
 }
 
-/// Default Constructor.
 TAO_FT_Naming_Server::TAO_FT_Naming_Server ()
   : TAO_Naming_Server (IOR_ARRAY_SIZE),
     naming_manager_ (),
@@ -799,7 +795,6 @@ TAO_FT_Naming_Server::update_naming_context (
   return 0;
 }
 
-/// Destructor.
 TAO_FT_Naming_Server::~TAO_FT_Naming_Server ()
 {
   // Clear out the static naming manager from the persistent naming context

@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file   Invocation_Retry_Params.h
  *
  *  @author Byron Harris (harrisb@ociweb.com)
  */
-//=============================================================================
 
 #ifndef TAO_INVOCATION_RETRY_PARAMS_H
 #define TAO_INVOCATION_RETRY_PARAMS_H
@@ -49,7 +47,8 @@ namespace TAO
     int forward_on_reply_closed_limit_;
 
     /**
-     * The delay to use between cycles of base and forward profiles.
+     * The delay to use between cycles of base and forward profiles. Defaults
+     * to 0.1 seconds.
      */
     ACE_Time_Value init_retry_delay_;
   };

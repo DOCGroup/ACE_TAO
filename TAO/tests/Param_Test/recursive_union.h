@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    recursive_union.h
  *
@@ -7,8 +5,6 @@
  *
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_RECURSIVE_UNION_H
 #define PARAM_TEST_RECURSIVE_UNION_H
@@ -21,7 +17,6 @@
 class Test_Recursive_Union
 {
 public:
-  /// ctor
   Test_Recursive_Union ();
 
   /// dtor

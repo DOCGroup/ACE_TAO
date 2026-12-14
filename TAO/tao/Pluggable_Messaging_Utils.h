@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file     Pluggable_Messaging_Utils.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author  Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_PLUGGABLE_MESSAGING_UTILS_H
 #define TAO_PLUGGABLE_MESSAGING_UTILS_H
@@ -38,7 +35,6 @@ class TAO_Transport;
 class TAO_Export TAO_Pluggable_Reply_Params_Base
 {
 public:
-  /// Constructor.
   TAO_Pluggable_Reply_Params_Base ();
 
   /// The IOP service context list.

@@ -1,9 +1,5 @@
-//
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-/************************************************************************/
-// Methods  for TAO_Incoming_Message_Stack
-/************************************************************************/
 namespace TAO
 {
 ACE_INLINE

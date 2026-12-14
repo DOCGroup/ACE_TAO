@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    Reconfig_Scheduler_T.h
  *
  *  @author  Chris Gill <cdgill@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_RECONFIG_SCHEDULER_T_H
 #define TAO_RECONFIG_SCHEDULER_T_H
@@ -90,7 +87,6 @@ public:
                           const CORBA::Double & critical_utilization_threshold = 1.0,
                           const CORBA::Double & noncritical_utilization_threshold = 1.1);
 
-  /// Destructor.
   ~TAO_Reconfig_Scheduler () override;
 
   TAO_Reconfig_Scheduler (const TAO_Reconfig_Scheduler &) = delete;

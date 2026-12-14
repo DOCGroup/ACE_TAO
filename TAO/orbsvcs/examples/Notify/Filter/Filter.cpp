@@ -331,7 +331,6 @@ Filter_StructuredPushConsumer::offer_change
     const CosNotification::EventTypeSeq & /*removed*/
     )
 {
-  // No-Op.
 }
 
 void
@@ -409,7 +408,6 @@ Filter_StructuredPushSupplier::subscription_change
     const CosNotification::EventTypeSeq & /*removed */
     )
 {
-  //No-Op.
 }
 
 void
@@ -428,6 +426,5 @@ void
 Filter_StructuredPushSupplier::disconnect_structured_push_supplier
    ()
 {
-  // No-Op.
 }
 

@@ -148,8 +148,6 @@ TAO_IFR_Client_Adapter_Impl::create_operation_list (
 }
 
 #endif /*TAO_HAS_MINIMUM_CORBA*/
-// *********************************************************************
-
 // Initialization and registration of dynamic service object.
 
 int

@@ -41,13 +41,11 @@ template <class TYPE>
 class ACE_Timer_Node_T
 {
 public:
-  /// Default constructor
   ACE_Timer_Node_T ();
 
   /// Destructor
   ~ACE_Timer_Node_T ();
 
-  /// Useful typedef ..
   using DISPATCH_INFO = ACE_Timer_Node_Dispatch_Info_T<TYPE>;
 
   /// Singly linked list
@@ -165,7 +163,6 @@ template <class TYPE>
 class ACE_Timer_Queue_Iterator_T
 {
 public:
-  /// Constructor.
   ACE_Timer_Queue_Iterator_T () = default;
 
   /// Destructor.

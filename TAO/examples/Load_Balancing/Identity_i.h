@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   Identity_i.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef IDENTITY_I_H_
 #define IDENTITY_I_H_
@@ -17,8 +15,6 @@
 class Identity_i :
   public virtual POA_Identity
 {
-  // = TITLE
-  //    This class implements Identity.idl interface.
 public:
   /// Constructor - initializes the name of this object.
   Identity_i (const char *name);

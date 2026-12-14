@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file   Throughput.h
  *
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef EC_THROUGHPUT_H
 #define EC_THROUGHPUT_H

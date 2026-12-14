@@ -52,7 +52,6 @@ public:
   using SEQ = CosNotifyChannelAdmin::ChannelIDSeq;
   using SEQ_VAR = CosNotifyChannelAdmin::ChannelIDSeq_var;
 
-  /// Constructor
   TAO_Notify_EventChannel ();
 
   /// Destructor
@@ -90,7 +89,7 @@ public:
   TAO_Notify_ProxyConsumer * find_proxy_consumer (TAO_Notify::IdVec & id_path, size_t position);
   TAO_Notify_ProxySupplier * find_proxy_supplier (TAO_Notify::IdVec & id_path, size_t position);
 
-  // cleanup any proxy resources held by the EC
+  /// Clean up proxy resources held by the event channel.
   virtual void cleanup_proxy (CosNotifyChannelAdmin::ProxyID id,
                               bool is_supplier,
                               bool experienced_timeout);
@@ -118,7 +117,8 @@ private:
 
   virtual void save_attrs(TAO_Notify::NVPList& attrs);
 
-  /// = Data Members
+  /// @name Data members
+  /// @{
   /// The parent object.
   TAO_Notify_EventChannelFactory::Ptr ecf_;
 
@@ -129,6 +129,7 @@ private:
 
   /// Default Supplier Admin
   CosNotifyChannelAdmin::SupplierAdmin_var default_supplier_admin_;
+  /// @}
 
 protected:
   /// =CosNotifyChannelAdmin::EventChannel methods

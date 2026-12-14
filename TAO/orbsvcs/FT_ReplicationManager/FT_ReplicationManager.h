@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    FT_ReplicationManager.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Curt Hibbs <hibbs_c@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef FT_REPLICATION_MANAGER_H_
 #define FT_REPLICATION_MANAGER_H_
@@ -334,8 +331,6 @@ namespace TAO
 
     /// @}
 
-    /////////////////////////
-    // Implementation methods
   private:
     /**
      * Write this factory's IOR to a file
@@ -354,8 +349,6 @@ namespace TAO
     FT_ReplicationManager & operator= (FT_ReplicationManager const &) = delete;
     FT_ReplicationManager & operator= (FT_ReplicationManager &&) = delete;
 
-    ///////////////
-    // Data Members
   private:
     /// The orb
     CORBA::ORB_var orb_;

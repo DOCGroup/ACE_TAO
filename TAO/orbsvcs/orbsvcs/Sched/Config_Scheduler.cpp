@@ -1,6 +1,3 @@
-// ============================================================================
-// ============================================================================
-
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Time_Utilities.h"
 #include "orbsvcs/Scheduler_Factory.h"
@@ -18,7 +15,6 @@ ACE_Config_Scheduler::ACE_Config_Scheduler ()
   : impl (new Scheduler_Generic)
 #endif /* defined (TAO_USES_STRATEGY_SCHEDULER) */
 {
-  // impl->output_level (10);
 }
 
 ACE_Config_Scheduler::~ACE_Config_Scheduler ()
@@ -416,7 +412,7 @@ void ACE_Config_Scheduler::compute_scheduling (CORBA::Long minimum_priority,
   ORBSVCS_DEBUG ((LM_DEBUG, "Dump done.\n"));
 }
 
-
+/// Provides the thread priority and queue type for the given priority level.
 void ACE_Config_Scheduler::dispatch_configuration (RtecScheduler::Preemption_Priority_t p_priority,
                                                    RtecScheduler::OS_Priority& priority,
                                                    RtecScheduler::Dispatching_Type_t & d_type)

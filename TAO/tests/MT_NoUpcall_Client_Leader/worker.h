@@ -5,6 +5,7 @@
 #include "tao/corba.h"
 #include "ace/Task.h"
 
+/// Runs a server thread using `ACE_Task_Base`.
 class Worker : public ACE_Task_Base
 {
   // = TITLE

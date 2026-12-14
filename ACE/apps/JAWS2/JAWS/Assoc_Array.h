@@ -70,6 +70,7 @@ private:
 private:
   const JAWS_Assoc_Array<KEY, DATA> &aa_;
 
+  /// Index of the current item.
   int i_;
 
   /// Index of the next item.

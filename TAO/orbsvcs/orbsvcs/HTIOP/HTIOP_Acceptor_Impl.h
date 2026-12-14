@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file   HTIOP_Acceptor_Impl.h
  *
  *  @author Priyanka Gontla <gontla_p@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef HTIOP_ACCEPTOR_IMPL_H
 #define HTIOP_ACCEPTOR_IMPL_H
@@ -58,7 +55,7 @@ namespace TAO
       /// Constructor.
       Accept_Strategy (TAO_ORB_Core *orb_core);
 
-      /// Initialize the <peer_acceptor_> with <local_addr>.  If the
+      /// Initialize @c peer_acceptor_ with @a local_addr.  If the
       /// process runs out of handles, purge some "old" connections.
       int open (const ACE_PEER_ACCEPTOR_ADDR &local_addr,
                 bool restart = false) override;

@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   AdminProperties.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef ADMINPROPERTIES
 #define ADMINPROPERTIES
@@ -46,7 +43,6 @@ protected:
 class AdminProperties_Task : public ACE_Task_Base
 {
 public:
-  /// Constructor.
   AdminProperties_Task ();
 
   /// Init this object.

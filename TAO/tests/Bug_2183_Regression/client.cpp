@@ -60,8 +60,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - string returned <%C>\n",
                   the_string.in ()));
 
-      //hello->shutdown ();
-
       orb->destroy ();
     }
   catch (const CORBA::Exception& ex)

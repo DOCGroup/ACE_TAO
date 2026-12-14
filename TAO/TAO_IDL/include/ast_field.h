@@ -70,6 +70,14 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 
 class AST_Type;
 
+/**
+ * @brief Represents a field in a structure, exception or union.
+ *
+ * Also serves as a base for attributes and operation arguments.
+ *
+ * @note The constructor accepting a node type supports derived field types;
+ * the other type constructor is used for fields declared directly.
+ */
 class TAO_IDL_FE_Export AST_Field : public virtual AST_Decl
 {
 public:

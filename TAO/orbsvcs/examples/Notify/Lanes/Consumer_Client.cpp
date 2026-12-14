@@ -173,7 +173,7 @@ TAO_Notify_Lanes_Consumer_Client::svc ()
       // Initialize this threads priority.
       this->orb_objects_.current_->the_priority (0);
 
-      this->initialize (); //Init the Client
+      this->initialize ();
 
       this->run ();
     }

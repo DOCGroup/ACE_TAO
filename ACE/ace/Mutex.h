@@ -1,10 +1,8 @@
-//==========================================================================
 /**
  *  @file    Mutex.h
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//==========================================================================
 
 #ifndef ACE_MUTEX_H
 #define ACE_MUTEX_H

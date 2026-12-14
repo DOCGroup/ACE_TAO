@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    objref.h
  *
@@ -7,8 +5,6 @@
  *
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_OBJREF_H
 #define PARAM_TEST_OBJREF_H
@@ -19,7 +15,6 @@
 class Test_ObjRef
 {
 public:
-  /// ctor
   Test_ObjRef ();
 
   /// dtor

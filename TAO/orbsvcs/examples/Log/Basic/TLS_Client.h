@@ -1,4 +1,3 @@
-// ============================================================================
 /**
  *  @file   TLS_Client.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author D A Hanvey (d.hanvey@qub.ac.uk)
  */
-// ============================================================================
 
 #ifndef TLS_CLIENT_H
 #define TLS_CLIENT_H
@@ -14,21 +12,21 @@
 #include "orbsvcs/DsLogAdminC.h"
 #include "orbsvcs/CosNamingC.h"
 
+/**
+ * @brief Telecom Log Service client.
+ *
+ * Demonstrates how to use the basic logging service.
+ */
 class TLS_Client
 {
-  // = TITLE
-  //   Telecom Log Service Client
-  // = DESCRIPTION
-  //   This client demonstates how to use the log service.
  public:
   TLS_Client ();
   ~TLS_Client ();
 
   void init (int argc, ACE_TCHAR *argv []);
-  // Init the Client.
 
+  /// Runs the tests.
   void run_tests ();
-  // Run the tests..
 
  protected:
   void init_ORB (int argc, ACE_TCHAR *argv []);

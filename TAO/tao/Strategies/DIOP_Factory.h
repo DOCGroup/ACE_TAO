@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file   DIOP_Factory.h
  *
  *  @author  Michael Kircher
  */
-//=============================================================================
-
 
 #ifndef TAO_DIOP_FACTORY_H
 #define TAO_DIOP_FACTORY_H
@@ -33,10 +30,8 @@ class TAO_Strategies_Export TAO_DIOP_Protocol_Factory
   : public TAO_Protocol_Factory
 {
 public:
-  /// Constructor.
   TAO_DIOP_Protocol_Factory ();
 
-  /// Destructor.
   ~TAO_DIOP_Protocol_Factory () override = default;
 
   /// Dynamic linking hook

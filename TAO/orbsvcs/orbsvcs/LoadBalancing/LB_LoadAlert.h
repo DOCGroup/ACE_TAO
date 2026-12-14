@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  * @file   LB_LoadAlert.h
  *
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_LB_LOAD_ALERT_H
 #define TAO_LB_LOAD_ALERT_H
@@ -53,7 +50,6 @@ public:
   TAO_LB_LoadAlert & operator= (TAO_LB_LoadAlert &&) = delete;
 
 // protected:
-  /// Destructor.
   /**
    * Protected destructor to enforce correct memory management via
    * reference counting.

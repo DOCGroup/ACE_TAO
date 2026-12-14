@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    HTBP_Session.h
  *
  *  @author Phil Mesnier
  */
-//=============================================================================
 
 #ifndef ACE_HTBP_SESSION_H
 #define ACE_HTBP_SESSION_H
@@ -85,7 +83,6 @@ namespace ACE
       Session (const Session &other);
       Session& operator= (const Session &other);
 
-      /// Destructor.
       ~Session ();
       /// @}
 

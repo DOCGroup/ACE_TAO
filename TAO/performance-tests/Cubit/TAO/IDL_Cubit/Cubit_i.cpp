@@ -1,13 +1,9 @@
-
-//=============================================================================
 /**
  *  @file    Cubit_i.cpp
  *
  *  @author Andy Gokhale
  *  @author Sumedh Mungee and Sergio Flores-Gaitan
  */
-//=============================================================================
-
 
 #include "Cubit_Client.h"
 #include "Cubit_i.h"
@@ -111,8 +107,6 @@ Cubit_Factory_i::Cubit_Factory_i (CORBA::ORB_ptr orb)
 {
 }
 
-// Destructor
-
 Cubit_Factory_i::~Cubit_Factory_i () = default;
 
 Cubit_ptr
@@ -131,8 +125,6 @@ Cubit_i::Cubit_i (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
 {
 }
-
-// Destructor
 
 Cubit_i::~Cubit_i () = default;
 

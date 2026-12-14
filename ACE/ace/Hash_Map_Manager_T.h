@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    Hash_Map_Manager_T.h
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_HASH_MAP_MANAGER_T_H
 #define ACE_HASH_MAP_MANAGER_T_H
@@ -556,7 +554,7 @@ private:
   /**
    * Array of ACE_Hash_Map_Entry *s, each of which points to an
    * ACE_Hash_Map_Entry that serves as the beginning of a linked
-   * list of <EXT_ID>s that hash to that bucket.
+   * list of @c EXT_IDs that hash to that bucket.
    */
   ACE_Hash_Map_Entry<EXT_ID, INT_ID> *table_;
 

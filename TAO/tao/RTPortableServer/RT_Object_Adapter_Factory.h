@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    RT_Object_Adapter_Factory.h
  *
  *  @author  Frank Hunleth
  */
-// ===================================================================
 
 #ifndef TAO_RT_OBJECT_ADAPTER_FACTORY_H
 #define TAO_RT_OBJECT_ADAPTER_FACTORY_H

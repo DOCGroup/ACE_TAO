@@ -1,4 +1,3 @@
-// ===================================================================
 /**
  *  @file   TestCompressor.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-// ===================================================================
-
 #ifndef TAO_TESTCOMPRESSOR_H
 #define TAO_TESTCOMPRESSOR_H
 

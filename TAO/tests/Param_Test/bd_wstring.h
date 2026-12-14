@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    bd_wstring.h
  *
@@ -7,8 +5,6 @@
  *
  *  @author   Jeff Parsons
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_BOUNDED_WSTRING_H
 #define PARAM_TEST_BOUNDED_WSTRING_H
@@ -19,7 +15,6 @@
 class Test_Bounded_WString
 {
 public:
-  /// ctor
   Test_Bounded_WString ();
 
   /// dtor

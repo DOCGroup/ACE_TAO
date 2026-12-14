@@ -8,7 +8,6 @@
 #include "ace/OS_NS_sys_time.h"
 
 constexpr int WAIT_FOR_REGISTRATION_TIME = 10; //sec
-// const int MAX_ID_STRING = 10;
 
 EventChannelFactory_i::EventChannelFactory_i (char const *conf_filename, CORBA::ORB_ptr orb_ptr)
   : conf_file (conf_filename)

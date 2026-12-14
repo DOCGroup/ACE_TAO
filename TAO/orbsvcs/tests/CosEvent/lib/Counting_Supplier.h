@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file   Counting_Supplier.h
  *
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef CEC_COUNTING_SUPPLIER_H
 #define CEC_COUNTING_SUPPLIER_H
@@ -33,7 +30,8 @@ public:
   /// Constructor
   CEC_Counting_Supplier ();
 
-  // = The CosEventComm::PushSupplier methods
+  /// @name CosEventComm::PushSupplier operations
+  /// @{
 
   /// Simple connect/disconnect methods..
   void connect (CosEventChannelAdmin::SupplierAdmin_ptr supplier_admin);
@@ -44,6 +42,7 @@ public:
 
   /// The skeleton methods.
   void disconnect_push_supplier () override;
+  /// @}
 
   /// Count the number of events sent
   CORBA::ULong event_count;
@@ -63,7 +62,6 @@ public:
   CEC_Counting_Supplier_Task (CEC_Counting_Supplier *supplier,
                               int milliseconds = 0);
 
-  // = Check the ACE_Task_Base documentation.
   int svc () override;
 
   void stop ();
@@ -82,7 +80,7 @@ private:
   /// Count the number of push() calls
   CORBA::ULong push_count_;
 
-  /// If not zero then pause for <milliseconds> before sending each
+  /// If nonzero, pause for @c milliseconds_ before each
   /// event.
   int milliseconds_;
 
@@ -104,7 +102,8 @@ public:
   /// Constructor
   CEC_Pull_Counting_Supplier ();
 
-  // = The CosEventComm::PullSupplier methods
+  /// @name CosEventComm::PullSupplier operations
+  /// @{
 
   /// Simple connect/disconnect methods..
   void connect (CosEventChannelAdmin::SupplierAdmin_ptr supplier_admin);
@@ -114,6 +113,7 @@ public:
   CORBA::Any* pull ();
   CORBA::Any* try_pull (CORBA::Boolean_out has_event);
   void disconnect_pull_supplier () override;
+  /// @}
 
   /// Count the number of events sent
   CORBA::ULong event_count;

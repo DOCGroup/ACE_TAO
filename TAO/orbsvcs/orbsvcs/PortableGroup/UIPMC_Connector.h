@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file     UIPMC_Connector.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_UIPMC_CONNECTOR_H
 #define TAO_UIPMC_CONNECTOR_H
@@ -37,10 +35,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_PortableGroup_Export TAO_UIPMC_Connector : public TAO_Connector
 {
 public:
-  /// Constructor.
   TAO_UIPMC_Connector ();
 
-  /// Destructor.
   ~TAO_UIPMC_Connector () override = default;
 
   // = The TAO_Connector methods, please check the documentation on

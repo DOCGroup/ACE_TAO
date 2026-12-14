@@ -1,12 +1,8 @@
-//=============================================================================
 /**
  *  @file   Consumer.h
  *
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
-
 #ifndef CONSUMER_H
 #define CONSUMER_H
 
@@ -31,8 +27,6 @@ public:
 
   /// Run the test
   int run (int argc, ACE_TCHAR* argv[]);
-
-  // = The CosEventComm::PushConsumer methods
 
   /// The skeleton methods.
   virtual void push (const CORBA::Any &event);

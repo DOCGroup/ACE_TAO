@@ -1,10 +1,8 @@
-// ===================================================================
 /**
  *  @file   HTIOP_Completion_Handler.h
  *
  *  @author Priyanka Gontla <gontla_p@ociweb.com>
  */
-// ===================================================================
 
 #ifndef HTIOP_COMPLETION_HANDLER_H
 #define HTIOP_COMPLETION_HANDLER_H
@@ -55,7 +53,6 @@ namespace TAO
       Completion_Handler (TAO_ORB_Core *orb_core,
                           CORBA::Boolean = false);
 
-      /// Destructor.
       ~Completion_Handler () override;
 
       /// Called by @c Strategy_Acceptor when the handler is completely

@@ -1,10 +1,8 @@
-//==========================================================================
 /**
  *  @file    SOCK_IO.h
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//==========================================================================
 
 #ifndef ACE_SOCK_IO_H
 #define ACE_SOCK_IO_H

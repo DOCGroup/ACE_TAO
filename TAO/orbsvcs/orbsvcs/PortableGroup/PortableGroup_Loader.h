@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file     PortableGroup_Loader.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_PORTABLEGROUP_LOADER_H
 #define TAO_PORTABLEGROUP_LOADER_H

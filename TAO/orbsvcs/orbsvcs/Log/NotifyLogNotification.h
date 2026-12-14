@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   NotifyLogNotification.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author D A Hanvey <d.hanvey@qub.ac.uk>
  */
-//=============================================================================
 
 #ifndef TAO_TLS_NOTIFY_LOG_NOTIFICATION_H
 #define TAO_TLS_NOTIFY_LOG_NOTIFICATION_H
@@ -45,7 +43,6 @@ public:
   /// Constructor.
   TAO_NotifyLogNotification (CosNotifyChannelAdmin::EventChannel_ptr event_channel);
 
-  /// Destructor.
   ~TAO_NotifyLogNotification () override;
 
 protected:

@@ -18,13 +18,6 @@
 class TAO_CosEC_PushSupplierWrapper :
   public virtual POA_RtecEventComm::PushSupplier
 {
-  // = TITLE
-  //   A Wrapper for the Rtec PushSupplier.
-  //
-  // = DESCRIPTION
-  //   The Rtec ProxyPushConsumer uses a Rtec PushSupplier.  This
-  //   class wraps the Cos PushSupplier to make it look like a Rtec
-  //   PushSupplier.
 public:
   TAO_CosEC_PushSupplierWrapper (CosEventComm::PushSupplier_ptr supplier);
   // Constructor.

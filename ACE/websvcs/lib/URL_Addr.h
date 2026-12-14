@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    URL_Addr.h
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef ACE_URL_ADDR_H
 #define ACE_URL_ADDR_H
@@ -31,13 +28,10 @@ class ACE_URL_Addr_Visitor;
 class ACE_WEBSVCS_Export ACE_URL_Addr : public ACE_Addr
 {
 public:
-  /// Constructor.
   ACE_URL_Addr ();
 
-  /// The copy constructor.
   ACE_URL_Addr (const ACE_URL_Addr& address);
 
-  /// The assignment operator
   ACE_URL_Addr& operator= (const ACE_URL_Addr& address);
 
   /// destructor
@@ -169,10 +163,8 @@ public:
            const ACE_TCHAR *query = 0,
            u_short port = ACE_DEFAULT_HTTP_PORT);
 
-  /// Copy constructor.
   ACE_HTTP_Addr (const ACE_HTTP_Addr &addr);
 
-  /// Assignment operator.
   ACE_HTTP_Addr& operator= (const ACE_HTTP_Addr &addr);
 
   /// Essentially the copy constructor.
@@ -272,10 +264,8 @@ public:
            const ACE_TCHAR *user = 0,
            const ACE_TCHAR *password = 0);
 
-  /// Copy constructor.
   ACE_FTP_Addr (const ACE_FTP_Addr &addr);
 
-  /// Assignment operator
   ACE_FTP_Addr& operator= (const ACE_FTP_Addr &addr);
 
   /// Essentially the copy constructor.
@@ -351,10 +341,8 @@ public:
            const ACE_TCHAR *hostname,
            const ACE_TCHAR *headers = 0);
 
-  /// Copy constructor.
   ACE_Mailto_Addr (const ACE_Mailto_Addr &addr);
 
-  /// Assignment operator
   ACE_Mailto_Addr& operator= (const ACE_Mailto_Addr &addr);
 
   /// Essentially the copy constructor.

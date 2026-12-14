@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    bd_string.h
  *
@@ -7,8 +5,6 @@
  *
  *  @author   Carlos O'Ryan
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_BOUNDED_STRING_H
 #define PARAM_TEST_BOUNDED_STRING_H
@@ -19,7 +15,6 @@
 class Test_Bounded_String
 {
 public:
-  /// ctor
   Test_Bounded_String ();
 
   /// dtor

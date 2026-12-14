@@ -2,7 +2,6 @@
 
 #ifndef OID_CLS_
 #define OID_CLS_
-//=============================================================================
 /**
  *  @file    oid.h
  *
@@ -15,7 +14,6 @@
  *
  *  @author Peter E Mellquist
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996
@@ -33,7 +31,6 @@
   derivatives based upon this software code base.
 =====================================================================*/
 
-//----------[ extern C libraries Needed ]---------------------------------
 #include "ace/config-all.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -59,7 +56,6 @@ public:
   /// constructor from raw form
   Oid(const unsigned long *raw_oid, size_t oid_len);
 
-  /// destructor
   ~Oid();
 
   /// syntax type

@@ -10,6 +10,10 @@ const ACE_TCHAR argA[] = ACE_TEXT ("AAA -ORBGestalt LOCAL -ORBId ORB-A");
 const ACE_TCHAR argB[] = ACE_TEXT ("BBB -ORBGestalt LOCAL -ORBId ORB-B -ORBSvcConf a.conf");
 const ACE_TCHAR argC[] = ACE_TEXT ("BBB -ORBGestalt ORB:ORB-B -ORBId ORB-C");
 
+/// Tests Bug 3049 across three ORBs: ORB-A is the default ORB and uses the
+/// global configuration; ORB-B loads a service in its local configuration,
+/// and ORB-C shares ORB-B's configuration. The service should be visible
+/// through ORB-C but remain unavailable globally.
 int
 testBug3049 (int , ACE_TCHAR *[])
 {

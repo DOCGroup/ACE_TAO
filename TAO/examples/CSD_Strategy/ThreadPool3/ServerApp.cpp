@@ -137,7 +137,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
   ACE_DEBUG((LM_DEBUG,
              "(%P|%t) ServerApp is ready.\n"));
 
-  // If the num_orb_threads_ is exactly one, then just use the current
+  // If the configured ORB thread count is one, use the current
   // (mainline) thread to run the ORB event loop.
   if (this->num_orb_threads_ == 1)
     {

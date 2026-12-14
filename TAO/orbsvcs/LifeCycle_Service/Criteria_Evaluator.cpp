@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    Criteria_Evaluator.cpp
  *
@@ -7,8 +5,6 @@
  *
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #include "Criteria_Evaluator.h"
 #include "ace/OS_NS_string.h"

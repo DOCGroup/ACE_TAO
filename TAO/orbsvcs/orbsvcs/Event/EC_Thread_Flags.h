@@ -59,7 +59,7 @@ public:
 
     \sa TAO_EC_Thread_Flags::supported_flags
 
-    \note The \a sched value only gets set if the scheduler is specified using symbols.
+    @note The \a sched value only gets set if the scheduler is specified using symbols.
   */
   const TAO_EC_Thread_Flags& operator= (const char* symbolic_flags)
     { this->parse_symbols(symbolic_flags); return *this; }

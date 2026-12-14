@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   Simple.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef NOTIFY_TESTS_SIMPLE_H
 #define NOTIFY_TESTS_SIMPLE_H

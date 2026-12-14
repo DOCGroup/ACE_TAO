@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  * @file SHMIOP_Factory.h
  *
  * @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_SHMIOP_FACTORY_H
 #define TAO_SHMIOP_FACTORY_H
@@ -33,13 +31,11 @@ class TAO_Strategies_Export TAO_SHMIOP_Protocol_Factory
   : public TAO_Protocol_Factory
 {
 public:
-  /// Constructor.
   TAO_SHMIOP_Protocol_Factory ();
 
   /// Destructor.
   ~TAO_SHMIOP_Protocol_Factory () override;
 
-  // = Service Configurator hooks.
   /// Dynamic linking hook
   int init (int argc, ACE_TCHAR* argv[]) override;
 
@@ -80,7 +76,8 @@ private:
   ACE_TCHAR *mmap_prefix_ {};
 
   /// Minimum bytes of the mmap files.
-  ACE_OFF_T min_bytes_ {10 * 1024}; // @@ Nanbor, remove this magic number!!
+  /// @todo Replace this magic number with a named configuration value.
+  ACE_OFF_T min_bytes_ {10 * 1024};
 };
 
 

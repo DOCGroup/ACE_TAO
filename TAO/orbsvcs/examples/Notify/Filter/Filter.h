@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   Filter.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef NOTIFY_FILTER_CLIENT_H
 #define NOTIFY_FILTER_CLIENT_H
@@ -34,7 +31,6 @@ class FilterClient
   /// Constructor
   FilterClient ();
 
-  /// Destructor
   ~FilterClient ();
 
   /// Init the Client.
@@ -74,7 +70,6 @@ class FilterClient
   /// send the events.
   void send_events ();
 
-  // = Data Members
   /// Reference to the root poa.
   PortableServer::POA_var root_poa_;
 
@@ -127,13 +122,6 @@ class FilterClient
 class Filter_StructuredPushConsumer
   : public POA_CosNotifyComm::StructuredPushConsumer
 {
-  // = TITLE
-  //   Filter_StructuredPushConsumer
-  //
-  // = DESCRIPTION
-  //   Consumer for the Filter example.
-  //
-
  public:
   /// Constructor.
   Filter_StructuredPushConsumer (FilterClient* filter, const char *my_name);
@@ -182,12 +170,6 @@ protected:
 class Filter_StructuredPushSupplier
   : public POA_CosNotifyComm::StructuredPushSupplier
 {
-  // = TITLE
-  //   Filter_StructuredPushSupplier
-  //
-  // = DESCRIPTION
-  //   Supplier for the filter example.
-  //
  public:
   /// Constructor.
   Filter_StructuredPushSupplier (const char* my_name);
@@ -203,7 +185,6 @@ class Filter_StructuredPushSupplier
   virtual void send_event (const CosNotification::StructuredEvent& event);
 
 protected:
-  // = Data members
   /// The name of this consumer.
   ACE_CString my_name_;
 

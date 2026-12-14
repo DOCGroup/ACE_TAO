@@ -28,8 +28,6 @@ Progress_i::bind (Peer_ptr a_peer)
   return this->window_->bind (a_peer);
 }
 
-// ****************************************************************
-
 Progress_Window::Progress_Window (int n_peers,
                                   int n_iterations,
                                   int x, int y,

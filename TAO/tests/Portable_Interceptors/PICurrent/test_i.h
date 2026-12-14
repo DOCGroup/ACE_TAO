@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  * @file    test_i.h
  *
@@ -7,7 +6,6 @@
  *
  * @author  Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #ifndef TEST_I_H
 #define TEST_I_H
@@ -27,7 +25,6 @@
 class test_i : public virtual POA_PICurrentTest::test
 {
 public:
-  /// Constructor.
   test_i (PortableInterceptor::Current_ptr current,
           PortableInterceptor::SlotId id,
           CORBA::ORB_ptr orb);

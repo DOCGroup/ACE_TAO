@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   RedGreen_Test.h
  *
@@ -7,9 +6,6 @@
  *
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
-
 #ifndef NOTIFY_RedGreen_Test_CLIENT_H
 #define NOTIFY_RedGreen_Test_CLIENT_H
 
@@ -161,12 +157,6 @@ class RedGreen_Test
 class RedGreen_Test_StructuredPushConsumer
   : public POA_CosNotifyComm::StructuredPushConsumer
 {
-  // = TITLE
-  //   RedGreen_Test_StructuredPushConsumer
-  //
-  // = DESCRIPTION
-  //   Consumer for the RedGreen_Test example.
-  //
 public:
   /// Constructor.
   RedGreen_Test_StructuredPushConsumer (RedGreen_Test* RedGreen_Test);
@@ -238,12 +228,6 @@ public:
 class RedGreen_Test_StructuredPushSupplier
   : public POA_CosNotifyComm::StructuredPushSupplier
 {
-  // = TITLE
-  //   RedGreen_Test_StructuredPushSupplier
-  //
-  // = DESCRIPTION
-  //   Supplier for the RedGreen_Test example.
-  //
 public:
   /// Constructor.
   RedGreen_Test_StructuredPushSupplier ();

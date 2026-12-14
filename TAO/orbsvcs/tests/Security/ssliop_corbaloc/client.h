@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    client.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author   Marina Spivak <marina@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include "test_objectS.h"
@@ -319,7 +317,7 @@ private:
   /// arguments from command line.
   ACE_TCHAR **argv_;
 
-  /// A pointer to the specific Naming Service test a client will
+  /// The specific Naming Service test a client will
   /// execute.
   Naming_Test *test_;
 

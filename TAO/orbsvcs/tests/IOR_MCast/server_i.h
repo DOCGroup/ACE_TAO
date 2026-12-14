@@ -5,12 +5,6 @@
 
 class Server_i
 {
-  // = TITLE
-  //     Server_i
-  //
-  // = DESCRIPTION
-  //     Helper class for the server implementation.
-
 public:
   // = Constructor and destructor.
   Server_i ();

@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Multicast_Interfaces_Test.cpp
  *
@@ -11,7 +10,6 @@
  *
  *  @author Timothy Simpson <simpsont@objectcomputing.com>
  */
-//=============================================================================
 
 #include "test_config.h"
 

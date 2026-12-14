@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file Task_Stats.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef TASK_STATS_H
 #define TASK_STATS_H
 
@@ -39,10 +37,8 @@ using BASE_TIME = ACE_Singleton<Base_Time, TAO_SYNCH_MUTEX>;
 class TAO_NOTIFY_TEST_Export Task_Stats
 {
  public:
-  /// Constructor
   Task_Stats ();
 
-  /// Destructor
   ~Task_Stats ();
 
   /// Useful Global Scale Factor

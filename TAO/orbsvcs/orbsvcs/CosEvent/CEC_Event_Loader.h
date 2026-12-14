@@ -38,7 +38,6 @@ public:
   /// Constructor
   TAO_CEC_Event_Loader ();
 
-  /// Destructor
   ~TAO_CEC_Event_Loader () override = default;
 
   /// @{

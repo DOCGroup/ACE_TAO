@@ -1,6 +1,5 @@
 #ifndef SMIVALUE_
 #define SMIVALUE_
-//=============================================================================
 /**
  *  @file    smival.h
  *
@@ -8,7 +7,6 @@
  * of SNMP values (Address, Oid, Octet, etc.).  Provides
  * only a few functions, most info is in subclass.
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996
@@ -26,7 +24,6 @@
   derivatives based upon this software code base.
 =====================================================================*/
 
-//----[ includes ]-----------------------------------------------------
 #include "asnmp/smi.h"
 #include "asnmp/ASNMP_Export.h"
 #include "ace/os_include/os_stddef.h"
@@ -74,7 +71,6 @@ public:
   /// virtual destructor to ensure deletion of derived classes...
   virtual ~SnmpSyntax() {};
 
-  /// overloaded assignment operator
   /// This should be pure virtual, but WinNT compiler
   /// complains about unresolved reference at link time.
   virtual SnmpSyntax& operator=(SnmpSyntax &/*val*/)

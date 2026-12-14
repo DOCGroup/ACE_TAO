@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    client.cpp
  *
@@ -7,8 +5,6 @@
  *
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
@@ -122,6 +118,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "ORB finished\n"));
 
+      // The worker triggers shutdown; join it before destroying the callback servant.
       client->wait ();
 
       root_poa->destroy (true,  // ethernalize objects

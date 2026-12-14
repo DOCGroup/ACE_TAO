@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    RT_Stub.h
  *
@@ -7,7 +6,6 @@
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  *  @author  Frank Hunleth <fhunleth@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_RT_STUB_H_
 #define TAO_RT_STUB_H_

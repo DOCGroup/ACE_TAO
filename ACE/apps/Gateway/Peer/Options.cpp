@@ -136,7 +136,6 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                 }
           }
           break;
-          /* NOTREACHED */
         case 'c':
           {
             // Become a Connector.
@@ -163,7 +162,6 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                 }
           }
           break;
-          /* NOTREACHED */
         case 'C':
           this->connection_id_ = ACE_OS::atoi (get_opt.opt_arg ());
           break;
@@ -183,7 +181,6 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
           // Verbose mode.
           ACE_SET_BITS (this->options_, Options::VERBOSE);
           break;
-          /* NOTREACHED */
         default:
           this->print_usage_and_die ();
           /* NOTREACHED */

@@ -1,8 +1,6 @@
-//=============================================================================
 /**
  *  @file   ImR_ResponseHandler.h
  */
-//=============================================================================
 
 #ifndef IMR_RESPONSE_HANDLER_H
 #define IMR_RESPONSE_HANDLER_H
@@ -13,8 +11,6 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-
-//----------------------------------------------------------------------------
 /**
  * @class ImR_ResponseHandler
  *

@@ -1219,7 +1219,6 @@ ACE_WFMO_Reactor::open (size_t size,
         this->delete_notify_handler_ = true;
     }
 
-  /* NOTE */
   // The order of the following two registrations is very important
 
   // Open the notification handler
@@ -2564,8 +2563,9 @@ ACE_WFMO_Reactor_Notify::purge_pending_notifications (ACE_Event_Handler *eh,
         }
     }
 
+  // Should be empty!
   if (this->message_queue_.message_count ())
-    { // Should be empty!
+    {
       ACE_ASSERT (0);
       return -1;
     }

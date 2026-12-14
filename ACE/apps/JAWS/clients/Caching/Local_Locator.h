@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    Local_Locator.h
  *
  *  @author Nanbor Wang
  */
-//=============================================================================
-
 
 #ifndef ACE_LOCAL_LOCATOR_H
 #define ACE_LOCAL_LOCATOR_H
@@ -43,7 +40,6 @@ public:
   /// ctor.
   ACE_URL_Record (ACE_URL_Offer *offer);
 
-  /// dtor.
   ~ACE_URL_Record ();
 
   /// Two records are equal if they have the same offer id.

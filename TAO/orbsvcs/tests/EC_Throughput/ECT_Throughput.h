@@ -1,12 +1,7 @@
-//
-// ============================================================================
-//
-// = DESCRIPTION
-//   This is a helper class for the throughput tests of the Event
-//   Channel.
-//   Used for the collocated test.
-//
-// ============================================================================
+/**
+ * @file ECT_Throughput.h
+ * @brief Driver for the collocated Event Channel throughput test.
+ */
 
 #ifndef ECT_THROUGHPUT_H
 #define ECT_THROUGHPUT_H
@@ -19,6 +14,7 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
+/// Runs a collocated event-channel throughput test.
 class ECT_Throughput : public ECT_Driver
 {
 public:
@@ -33,8 +29,8 @@ public:
     // Maximum number of suppliers.
   };
 
+  /// Parse options, run the test, and report throughput statistics.
   int run (int argc, ACE_TCHAR* argv[]);
-  // Execute the test.
 
   void shutdown_consumer (void* consumer_cookie) override;
   // Callback method for consumers, each consumer will call this
@@ -42,6 +38,7 @@ public:
   // suppliers.
 
 private:
+  /// Parse test-specific command-line options.
   int parse_args (int argc, ACE_TCHAR* argv[]);
 
   /// Connect and disconnect the configured consumers.

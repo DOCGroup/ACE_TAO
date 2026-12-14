@@ -33,8 +33,6 @@ static DEBUGGING_RANGE debug = DEBUG_NONE;
 // Data block used by the message blocks
 ACE_Data_Block *data_block = 0;
 
-/*******************************************************************/
-// Constructor for Synchronisers
 Synchronisers::Synchronisers ()
   : mutex_ (),
     event_ ()

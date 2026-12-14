@@ -1,12 +1,9 @@
-//=============================================================================
 /**
  * @file   FT_Naming_Manager.h
  *
  *
  * @author Kevin Stanley <stanleyk@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef TAO_FT_NAMING_MANAGER_H
 #define TAO_FT_NAMING_MANAGER_H
@@ -56,7 +53,6 @@ class TAO_FtNaming_Export TAO_FT_Naming_Manager
     public ACE_Task_Base
 {
 public:
-  /// Constructor.
   TAO_FT_Naming_Manager ();
 
   void set_replicator (TAO_FT_Naming_Replication_Manager *repl);
@@ -277,7 +273,6 @@ public:
   /// Initialize a global load balancing strategy
   void set_global_strategy (const ACE_TCHAR *strat_name);
 
-  /// Destructor.
   ~TAO_FT_Naming_Manager () override;
 
 private:

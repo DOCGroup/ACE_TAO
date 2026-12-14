@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Notifier_i.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef NOTIFIER_I_H
 #define NOTIFIER_I_H
@@ -35,7 +32,6 @@
 class Notifier_i : public POA_Notifier
 {
 public:
-  /// Constructor.
   Notifier_i () = default;
 
   /// Destructor.

@@ -1,10 +1,8 @@
-//==========================================================================
 /**
  *  @file    Event_Base.h
  *
  *  @author Martin Corino <mcorino@remedy.nl>
  */
-//==========================================================================
 
 #ifndef ACE_EVENT_BASE_H
 #define ACE_EVENT_BASE_H

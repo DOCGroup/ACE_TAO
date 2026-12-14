@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    Map_T.h
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef ACE_MAP_T_H
 #define ACE_MAP_T_H
@@ -428,7 +426,6 @@ public:
   /// Constructor.
   ACE_Map_Impl_Iterator_Adapter (const IMPLEMENTATION &impl);
 
-  /// Destructor.
   virtual ~ACE_Map_Impl_Iterator_Adapter () = default;
 
   /// Clone.
@@ -471,7 +468,6 @@ public:
   /// Constructor.
   ACE_Map_Impl_Reverse_Iterator_Adapter (const IMPLEMENTATION &impl);
 
-  /// Destructor.
   virtual ~ACE_Map_Impl_Reverse_Iterator_Adapter ();
 
   /// Clone.
@@ -698,7 +694,6 @@ public:
   /// Constructor.
   ACE_Active_Map_Manager_Iterator_Adapter (const ACE_Map_Iterator<ACE_Active_Map_Manager_Key, VALUE, ACE_Null_Mutex> &impl);
 
-  /// Destructor.
   virtual ~ACE_Active_Map_Manager_Iterator_Adapter () = default;
 
   /// Clone.
@@ -741,7 +736,6 @@ public:
   /// Constructor.
   ACE_Active_Map_Manager_Reverse_Iterator_Adapter (const ACE_Map_Reverse_Iterator<ACE_Active_Map_Manager_Key, VALUE, ACE_Null_Mutex> &impl);
 
-  /// Destructor.
   virtual ~ACE_Active_Map_Manager_Reverse_Iterator_Adapter ();
 
   /// Clone.
@@ -981,7 +975,6 @@ public:
   /// Constructor.
   ACE_Hash_Map_Manager_Ex_Iterator_Adapter (const ACE_Hash_Map_Iterator_Ex<KEY, VALUE, HASH_KEY, COMPARE_KEYS, ACE_Null_Mutex> &impl);
 
-  /// Destructor.
   virtual ~ACE_Hash_Map_Manager_Ex_Iterator_Adapter ();
 
   /// Clone.
@@ -1024,7 +1017,6 @@ public:
   /// Constructor.
   ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter (const ACE_Hash_Map_Reverse_Iterator_Ex<KEY, VALUE, HASH_KEY, COMPARE_KEYS, ACE_Null_Mutex> &impl);
 
-  /// Destructor.
   virtual ~ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter ();
 
   /// Clone.
@@ -1256,7 +1248,6 @@ public:
   /// Constructor.
   ACE_Map_Manager_Iterator_Adapter (const ACE_Map_Iterator<KEY, VALUE, ACE_Null_Mutex> &impl);
 
-  /// Destructor.
   virtual ~ACE_Map_Manager_Iterator_Adapter ();
 
   /// Clone.
@@ -1299,7 +1290,6 @@ public:
   /// Constructor.
   ACE_Map_Manager_Reverse_Iterator_Adapter (const ACE_Map_Reverse_Iterator<KEY, VALUE, ACE_Null_Mutex> &impl);
 
-  /// Destructor.
   virtual ~ACE_Map_Manager_Reverse_Iterator_Adapter ();
 
   /// Clone.

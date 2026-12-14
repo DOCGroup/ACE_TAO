@@ -7,7 +7,6 @@ class ServerServant :
   public POA_Server
 {
 public:
-  /// Ctor
   ServerServant (PortableServer::POA_ptr poa,
                  CORBA::ORB_ptr orb);
 
@@ -25,7 +24,6 @@ private:
   CORBA::ORB_var orb_;
 };
 
-/// Ctor
 ServerServant::ServerServant (PortableServer::POA_ptr poa,
                               CORBA::ORB_ptr orb)
   :root_poa_ (PortableServer::POA::_duplicate (poa)),
@@ -33,7 +31,6 @@ ServerServant::ServerServant (PortableServer::POA_ptr poa,
 {
 }
 
-/// Servant implementations
 void
 ServerServant::CreateExtra (CORBA::ULong len,
                             ServerSequence_out seq)

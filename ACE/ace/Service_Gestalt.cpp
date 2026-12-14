@@ -64,8 +64,6 @@ ACE_Service_Type_Dynamic_Guard::ACE_Service_Type_Dynamic_Guard
   ACE_ASSERT (this->name_ != nullptr); // No name?
 }
 
-
-/// Destructor
 ACE_Service_Type_Dynamic_Guard::~ACE_Service_Type_Dynamic_Guard ()
 {
   const ACE_Service_Type *tmp = nullptr;
@@ -121,8 +119,6 @@ ACE_Service_Type_Dynamic_Guard::~ACE_Service_Type_Dynamic_Guard ()
     }
 }
 
-
-// ----------------------------------------
 
 ACE_Service_Gestalt::Processed_Static_Svc::
 Processed_Static_Svc (const ACE_Static_Svc_Descriptor *assd)

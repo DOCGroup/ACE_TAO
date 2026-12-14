@@ -187,7 +187,6 @@ namespace ACE
               /// Constructor
               ConnectionCache(size_t size = ACE_DEFAULT_MAP_SIZE);
 
-              /// Destructor
               ~ConnectionCache ();
 
               /// Claim a connection from the cache.

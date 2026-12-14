@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file     Server_Manager.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author  Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef SERVER_MANAGER_H
 #define SERVER_MANAGER_H
@@ -33,7 +30,6 @@ public:
   /// Initialisation.
   Server_i ();
 
-  /// Destruction.
   ~Server_i ();
 
   /// Initialisation of the ORB and poa.

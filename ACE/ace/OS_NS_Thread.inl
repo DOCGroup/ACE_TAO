@@ -763,8 +763,8 @@ ACE_OS::recursive_mutex_lock (ACE_recursive_thread_mutex_t *m)
     result = -1;
   else
   {
-    // If there's no contention, just grab the lock immediately
-    // (since this is the common case we'll optimize for it).
+      // If there's no contention, just grab the lock immediately
+      // (since this is the common case we'll optimize for it).
     if (m->nesting_level_ == 0)
       m->owner_id_ = t_id;
       // If we already own the lock, then increment the nesting level
@@ -1143,6 +1143,7 @@ ACE_OS::rw_trywrlock_upgrade (ACE_rwlock_t *rw)
   else if (rw->important_writer_)
     // an other reader upgrades already
     {
+      // an other reader upgrades already
       result = -1;
       errno = EBUSY;
     }

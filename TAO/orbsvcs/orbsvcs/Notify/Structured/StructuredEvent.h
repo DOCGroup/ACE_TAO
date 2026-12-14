@@ -63,7 +63,7 @@ public:
   virtual void push_no_filtering (Event_Forwarder::ProxyPushSupplier_ptr forwarder) const;
 
   /// unmarshal this event from a CDR buffer (for persistence)
-  /// \return the new event, or NULL if this is the wrong type of event.
+  /// \return the new event, or nullptr if this is the wrong type of event.
   static TAO_Notify_StructuredEvent * unmarshal (TAO_InputCDR & cdr);
 
 protected:

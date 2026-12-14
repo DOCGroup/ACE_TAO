@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file Transport_Acceptor.h
  *
@@ -7,7 +6,6 @@
  *
  *  @author  Fred Kuhns <fredk@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_ACCEPTOR_H
 #define TAO_ACCEPTOR_H
@@ -73,7 +71,6 @@ class TAO_Export TAO_Acceptor
 public:
   TAO_Acceptor (CORBA::ULong tag);
 
-  /// Destructor
   virtual ~TAO_Acceptor ();
 
   /// The tag, each concrete class will have a specific tag value.

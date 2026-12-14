@@ -28,7 +28,6 @@ private:
 class Middle_i : public virtual POA_Test::Middle
 {
 public:
-  /// Constructor
   Middle_i (CORBA::ORB_ptr orb, Test::Sleeper_ptr sleeper);
 
   // = The skeleton methods

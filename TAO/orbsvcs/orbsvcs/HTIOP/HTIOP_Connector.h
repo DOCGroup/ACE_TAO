@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    HTIOP_Connector.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Priyanka Gontla <gontla_p@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef HTIOP_CONNECTOR_H
 #define HTIOP_CONNECTOR_H
@@ -67,7 +64,6 @@ namespace TAO
       /// Constructor.
       Connector (ACE::HTBP::Environment *ht_env);
 
-      /// Destructor.
       ~Connector () override;
 
       /// @}

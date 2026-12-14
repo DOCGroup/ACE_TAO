@@ -1,11 +1,9 @@
-//=============================================================================
 /**
  *  @file    Parser_Registry.h
  *
  *  @author  Priyanka Gontla <pgontla@uci.edu>
  *  @author  Carlos O'Ryan <coryan@uci.edu>
  */
-//=============================================================================
 
 #ifndef TAO_PARSER_REGISTRY_H
 #define TAO_PARSER_REGISTRY_H
@@ -42,7 +40,6 @@ class TAO_Export TAO_Parser_Registry
 public:
   TAO_Parser_Registry ();
 
-  /// Dstructor.
   ~TAO_Parser_Registry ();
 
   /// Initialize the parser registry with the list of known protocols.

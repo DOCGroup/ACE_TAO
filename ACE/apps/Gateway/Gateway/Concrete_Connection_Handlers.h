@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Concrete_Connection_Handlers.h
  *
@@ -7,8 +6,6 @@
  *
  *  @author Doug Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef CONCRETE_CONNECTION_HANDLER
 #define CONCRETE_CONNECTION_HANDLER
@@ -30,7 +27,7 @@ public:
   Supplier_Handler (const Connection_Config_Info &);
 
 protected:
-  // = All the following methods are upcalls, so they can be protected.
+  /// These methods are upcalls from the framework and are protected.
 
   /// Receive and process peer events.
   virtual int handle_input (ACE_HANDLE = ACE_INVALID_HANDLE);

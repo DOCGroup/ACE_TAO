@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    GIOP_Fragmentation_Strategy.h
  *
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_GIOP_FRAGMENTATION_STRATEGY_H
 #define TAO_GIOP_FRAGMENTATION_STRATEGY_H
@@ -38,7 +36,6 @@ public:
   /// Constructor
   TAO_GIOP_Fragmentation_Strategy () {}
 
-  /// Destructor.
   virtual ~TAO_GIOP_Fragmentation_Strategy ();
 
   /// Fragment the (potentially partially) encoded GIOP message.

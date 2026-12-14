@@ -1,12 +1,8 @@
-//=============================================================================
 /**
  *  @file Async_Table_Adapter.h
  *
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
-
-
 #ifndef TAO_ASYNC_TABLE_ADAPTER_H
 #define TAO_ASYNC_TABLE_ADAPTER_H
 #include /**/ "ace/pre.h"
@@ -58,7 +54,6 @@ class TAO_Async_IORTable_Export TAO_Async_Table_Adapter_Factory :
   public TAO_Table_Adapter_Factory
 {
 public:
-  /// Constructor
   TAO_Async_Table_Adapter_Factory () = default;
 
   /// The TAO_Adapter_Factory methods, please read tao/Adapter.h for

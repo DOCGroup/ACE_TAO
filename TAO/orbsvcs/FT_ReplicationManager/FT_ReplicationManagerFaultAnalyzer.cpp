@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    FT_ReplicationManagerFaultAnalyzer.cpp
  *
@@ -6,7 +5,6 @@
  *
  *  @author Steve Totten <totten_s@ociweb.com>
  */
-//=============================================================================
 
 #include "orbsvcs/Log_Macros.h"
 #include "FT_ReplicationManagerFaultAnalyzer.h"
@@ -22,7 +20,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-/// Constructor.
 TAO::FT_ReplicationManagerFaultAnalyzer::FT_ReplicationManagerFaultAnalyzer (
   TAO::FT_ReplicationManager const * replication_manager)
   : replication_manager_ (

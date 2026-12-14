@@ -1,10 +1,8 @@
-//==========================================================================
 /**
  *  @file    High_Res_Timer.h
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//==========================================================================
 
 #ifndef ACE_HIGH_RES_TIMER_H
 #define ACE_HIGH_RES_TIMER_H

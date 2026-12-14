@@ -123,7 +123,7 @@ private:
  * This class is used by various Gateway classes (Senders/Receivers)
  * responsible for federating Event Channels with UDP/Mcast.
  *
- * = REASSEMBLY
+ * @par Reassembly
  * Fragmentation is described in ECG_CDR_Message_Sender.h
  * Whenever an incomplete fragment is received (one with
  * fragment_count > 1) we allocate an entry for the message in an
@@ -269,7 +269,7 @@ public:
 
 private:
   /// Delete any outstanding requests with ids in the range
-  /// [<purge_first>, <purge_last>] from <fragmented_requests> and
+  /// @c purge_first through @c purge_last from @c fragmented_requests
   /// and reset their slots.
   void purge_requests (CORBA::ULong purge_first,
                        CORBA::ULong purge_last);
@@ -287,7 +287,7 @@ private:
   size_t size_;
 
   /// The range of request ids, currently represented in
-  /// <fragmented_requests>.
+  /// @c fragmented_requests.
   /// @{
   CORBA::ULong id_range_low_;
   CORBA::ULong id_range_high_;

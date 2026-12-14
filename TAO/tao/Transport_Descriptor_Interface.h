@@ -1,10 +1,8 @@
-// ===================================================================
 /**
  *  @file   Transport_Descriptor_Interface.h
  *
  *  @author Bala Natarajan <bala@cs.wustl.edu>
  */
-// ===================================================================
 
 #ifndef TAO_CONNECTION_DESCRIPTOR_INTERFACE_H
 #define TAO_CONNECTION_DESCRIPTOR_INTERFACE_H
@@ -70,10 +68,8 @@ public:
   void set_bidir_flag (CORBA::Boolean flag);
 
 protected:
-  /// Default Constructor
   TAO_Transport_Descriptor_Interface ();
 
-  /// Constructor
   TAO_Transport_Descriptor_Interface (TAO_Endpoint *endpoint,
                                       CORBA::Boolean take_ownership = false);
 

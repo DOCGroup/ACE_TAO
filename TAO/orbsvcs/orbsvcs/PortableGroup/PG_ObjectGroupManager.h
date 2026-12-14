@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  * @file PG_ObjectGroupManager.h
  *
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_PG_OBJECT_GROUP_MANAGER_H
 #define TAO_PG_OBJECT_GROUP_MANAGER_H
@@ -44,7 +41,6 @@ class TAO_PortableGroup_Export TAO_PG_ObjectGroupManager
   : public virtual POA_PortableGroup::ObjectGroupManager
 {
 public:
-  /// Constructor.
   TAO_PG_ObjectGroupManager ();
 
   /// Destructor.

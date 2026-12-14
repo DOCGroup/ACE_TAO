@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file DTP_ORBInitializer.h
  *
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_DYNAMIC_TP_ORB_INITIALIZER_H
 #define TAO_DYNAMIC_TP_ORB_INITIALIZER_H

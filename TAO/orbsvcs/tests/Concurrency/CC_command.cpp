@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    CC_command.cpp
  *
@@ -6,8 +5,6 @@
  *
  *  @author   Torben Worm <tworm@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "CC_command.h"
 #include "CC_test_utils.h"
@@ -605,12 +602,12 @@ CC_CommandList::execute()
         {
           if(current->GetCommand()->execute()==0) // == CC_FAIL
             {
-              return 0; // CC_FAIL
+              return 0;
             }
           current = current->GetNext();
         }
     }
-  return 1; // CC_SUCCESS
+  return 1;
 }
 
 void

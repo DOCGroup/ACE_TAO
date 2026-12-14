@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    Gadget_Impl.h
  *
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
-//=============================================================================
 
 #ifndef GADGET_IMPL_H
 #define GADGET_IMPL_H
@@ -21,7 +19,6 @@
 class Gadget_Impl : public Gadget
 {
 public:
-  /// Constructor.
   Gadget_Impl ();
 
   /// Destructor.

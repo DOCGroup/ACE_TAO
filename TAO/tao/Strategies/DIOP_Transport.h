@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file   DIOP_Transport.h
  *
  *  @author  Michael Kircher
  */
-//=============================================================================
 
 #ifndef TAO_DIOP_TRANSPORT_H
 #define TAO_DIOP_TRANSPORT_H

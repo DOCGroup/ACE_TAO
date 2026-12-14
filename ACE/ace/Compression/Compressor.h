@@ -1,11 +1,9 @@
-//=============================================================================
 /**
  *  @file   Compressor.h
  *
  *  @author ACE version by
  *  @author Derek Dominish <derek.dominish@dsto.defence.gov.au>
  */
-//=============================================================================
 
 #ifndef ACE_COMPRESSOR_H
 #define ACE_COMPRESSOR_H
@@ -58,7 +56,7 @@ public:
     * otherwise the return value will indicate the resultant
     * @a out_ptr compressed buffer length.
     *
-    * NOTE: it is advisable that the @max_out_len be slightly
+    * @note It is advisable that @a max_out_len be slightly
     * larger of the input @a in_len (i.e. x 1.1F) to cater
     * for the possibility that a reduced compressed length
     * is not possible.

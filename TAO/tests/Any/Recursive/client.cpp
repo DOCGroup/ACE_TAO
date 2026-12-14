@@ -32,8 +32,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
                            argv [0]),
                           -1);
       }
-
-  // Successful command line parsing.
   return 0;
 }
 

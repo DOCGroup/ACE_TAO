@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    SAXExceptions.h
  *
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef _ACEXML_SAXEXCEPTIONS_H_
 #define _ACEXML_SAXEXCEPTIONS_H_
@@ -28,7 +26,6 @@
 class ACEXML_Export ACEXML_SAXException : public ACEXML_Exception
 {
 public:
-  /// Default constructor.
   ACEXML_SAXException ();
 
   /// Constructor initializing the exception message.
@@ -77,7 +74,6 @@ class ACEXML_Export ACEXML_SAXNotSupportedException
   : public ACEXML_SAXException
 {
 public:
-  /// Default constructor.
   ACEXML_SAXNotSupportedException ();
 
   /// Copy constructor.
@@ -119,7 +115,6 @@ class ACEXML_Export ACEXML_SAXNotRecognizedException
   : public ACEXML_SAXException
 {
 public:
-  /// Default constructor.
   ACEXML_SAXNotRecognizedException ();
 
   /// Constructor with an initializing exception message.
@@ -161,7 +156,6 @@ class ACEXML_Export ACEXML_SAXParseException
   : public ACEXML_SAXException
 {
 public:
-  /// Default constructor.
   ACEXML_SAXParseException ();
 
   /// Constructor with an initializing exception message.

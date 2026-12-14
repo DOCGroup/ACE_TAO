@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    DefaultHandler.h
  *
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef ACEXML_DEFAULTHANDLER_H
 #define ACEXML_DEFAULTHANDLER_H
 
@@ -45,9 +43,6 @@ class ACEXML_Export ACEXML_DefaultHandler
     public ACEXML_ErrorHandler
 {
 public:
-  /**
-   * Default constructor.
-   */
   ACEXML_DefaultHandler ();
 
   /**

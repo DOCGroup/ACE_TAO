@@ -1,7 +1,3 @@
-// ******************************************************************
-// Include Section
-// ******************************************************************
-
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_stdio.h"
@@ -100,10 +96,6 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
   consumer_1->init (client->root_poa ());
   consumer_1->_connect (admin);
 }
-
-// ******************************************************************
-// Main Section
-// ******************************************************************
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

@@ -1,8 +1,6 @@
-//=============================================================================
 /**
  *  @file    DTP_Task.h
  */
-//=============================================================================
 
 #ifndef TAO_DYNAMIC_TP_TASK_H
 #define TAO_DYNAMIC_TP_TASK_H
@@ -60,7 +58,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Dynamic_TP_Export TAO_DTP_Task : public ACE_Task_Base
 {
 public:
-  /// Default Constructor.
   TAO_DTP_Task();
 
   /// Virtual Destructor.

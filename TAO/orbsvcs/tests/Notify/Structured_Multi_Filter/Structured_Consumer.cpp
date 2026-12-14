@@ -68,7 +68,7 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
         -1);
   }
 
-  return 0; // successful parse
+  return 0;
 }
 
 static void

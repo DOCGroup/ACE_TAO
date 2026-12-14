@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  * @file    Array_Map.h
  *
@@ -10,8 +9,6 @@
  *
  * @author  Ossama Othman
  */
-//=============================================================================
-
 
 #ifndef ACE_ARRAY_MAP_H
 #define ACE_ARRAY_MAP_H
@@ -260,8 +257,6 @@ private:
   value_type * nodes_;
 };
 
-// --------------------------------------------------------------
-
 /// @c ACE_Array_Map equality operator.
 template <typename Key, typename Value, class EqualTo, class Alloc>
 bool operator== (ACE_Array_Map<Key, Value, EqualTo, Alloc> const & lhs,
@@ -271,8 +266,6 @@ bool operator== (ACE_Array_Map<Key, Value, EqualTo, Alloc> const & lhs,
 template <typename Key, typename Value, class EqualTo, class Alloc>
 bool operator<  (ACE_Array_Map<Key, Value, EqualTo, Alloc> const & lhs,
                  ACE_Array_Map<Key, Value, EqualTo, Alloc> const & rhs);
-
-// --------------------------------------------------------------
 
 ACE_END_VERSIONED_NAMESPACE_DECL
 

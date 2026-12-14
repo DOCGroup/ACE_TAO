@@ -1,10 +1,8 @@
-//==========================================================================
 /**
  *  @file    Malloc.h
  *
  *  @author Doug Schmidt and Irfan Pyarali
  */
-//==========================================================================
 
 #ifndef ACE_MALLOC_H
 #define ACE_MALLOC_H
@@ -302,10 +300,8 @@ public:
                    char *pointer,
                    ACE_Name_Node *head);
 
-    /// Constructor.
     ACE_Name_Node ();
 
-    /// Constructor.
     ~ACE_Name_Node ();
 
     /// Initialize a name node pointer.

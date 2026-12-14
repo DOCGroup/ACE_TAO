@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    Any_Dual_Impl_T.h
  *
  *  @authors  Carlos O'Ryan and Jeff Parsons
  */
-//=============================================================================
-
 
 #ifndef TAO_ANY_DUAL_IMPL_T_H
 #define TAO_ANY_DUAL_IMPL_T_H

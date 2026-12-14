@@ -303,7 +303,7 @@ TAO_ORB_Core::set_tss_resource (size_t slot_id, void *ts_object)
       && tss_resources->ts_objects_.size (new_size) != 0)
     return -1;
 
-  // Initialize intermediate array elements to zero, since they
+  // Initialize intermediate array elements to nullptr, since they
   // haven't been initialized yet.  This ensures that garbage is not
   // returned when accessing any of those elements at a later point in
   // time.

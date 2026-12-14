@@ -1,11 +1,9 @@
-//=============================================================================
 /**
  *  @file    Entity_Manager.h
  *
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  *  @author Krishnakumar B <kitty@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef ACEXML_ENTITY_MANAGER_H
 #define ACEXML_ENTITY_MANAGER_H
@@ -59,7 +57,6 @@ using ACEXML_ENTITY_ENTRY_ITERATOR =
 class ACEXML_PARSER_Export ACEXML_Entity_Manager
 {
 public:
-  /// Default constructor.
   ACEXML_Entity_Manager ();
 
   /// Destructor.

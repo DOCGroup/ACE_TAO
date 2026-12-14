@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    TAO_Time_Service_Clerk.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author Vishal Kachroo  <vishal@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_TIME_SERVICE_CLERK_H
 #define TAO_TIME_SERVICE_CLERK_H
@@ -41,7 +39,6 @@ public:
   /// Unbounded set of IORs.
   using IORS = ACE_Array_Base<CosTime::TimeService_var>;
 
-  /// Constructor.
   TAO_Time_Service_Clerk (int timer_value,
                           int timer_value_usecs,
                           IORS const & server);

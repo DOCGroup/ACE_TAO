@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Asynch_IO.h
  *
@@ -16,7 +15,6 @@
  *  @author Roger Tragin <r.tragin@computer.org>
  *  @author Alexander Libman <alibman@ihug.com.au>
  */
-//=============================================================================
 
 #ifndef ACE_ASYNCH_IO_H
 #define ACE_ASYNCH_IO_H
@@ -161,8 +159,6 @@ public:
    */
   int signal_number () const;
 
-
-  /// Destructor.
   virtual ~ACE_Asynch_Result ();
 
 protected:
@@ -286,7 +282,6 @@ public:
   /// A do nothing constructor.
   ACE_Asynch_Read_Stream ();
 
-  /// Destructor
   ~ACE_Asynch_Read_Stream () override;
 
   /**
@@ -397,7 +392,6 @@ public:
     /// Constructor.
     Result (ACE_Asynch_Read_Stream_Result_Impl *implementation);
 
-    /// Destructor.
     ~Result () override;
 
     /// The implementation class.
@@ -430,7 +424,6 @@ public:
   /// A do nothing constructor.
   ACE_Asynch_Write_Stream ();
 
-  /// Destructor.
   ~ACE_Asynch_Write_Stream () override;
 
   /**
@@ -551,7 +544,6 @@ public:
     /// Constructor.
     Result (ACE_Asynch_Write_Stream_Result_Impl *implementation);
 
-    /// Destructor.
     ~Result () override;
 
     /// Implementation class.
@@ -587,7 +579,6 @@ public:
   /// A do nothing constructor.
   ACE_Asynch_Read_File ();
 
-  /// Destructor.
   ~ACE_Asynch_Read_File () override;
 
   /**
@@ -695,7 +686,6 @@ public:
     /// Constructor. This implementation will not be deleted.
     Result (ACE_Asynch_Read_File_Result_Impl *implementation);
 
-    /// Destructor.
     ~Result () override;
 
     /// The implementation class.
@@ -736,7 +726,6 @@ public:
   /// A do nothing constructor.
   ACE_Asynch_Write_File ();
 
-  /// Destructor.
   ~ACE_Asynch_Write_File () override;
 
   /**
@@ -829,7 +818,6 @@ public:
     /// Constructor. This implementation will not be deleted.
     Result (ACE_Asynch_Write_File_Result_Impl *implementation);
 
-    /// Destructor.
     ~Result () override;
 
     /// The implementation class.
@@ -868,7 +856,6 @@ public:
   /// A do nothing constructor.
   ACE_Asynch_Accept ();
 
-  /// Destructor.
   ~ACE_Asynch_Accept () override;
 
   /**
@@ -972,7 +959,6 @@ public:
     /// Constructor. Implementation will not be deleted.
     Result (ACE_Asynch_Accept_Result_Impl *implementation);
 
-    /// Destructor.
     ~Result () override;
 
     /// Implementation class.
@@ -982,7 +968,6 @@ private:
   void operator= (const ACE_Asynch_Accept &) = delete;
   ACE_Asynch_Accept (const ACE_Asynch_Accept &) = delete;
 };
-// Forward declarations
 class ACE_Asynch_Connect_Result_Impl;
 class ACE_Asynch_Connect_Impl;
 
@@ -1003,7 +988,6 @@ public:
   /// A do nothing constructor.
   ACE_Asynch_Connect ();
 
-  /// Destructor.
   ~ACE_Asynch_Connect () override;
 
   /**
@@ -1066,7 +1050,6 @@ public:
     /// Constructor. Implementation will not be deleted.
     Result (ACE_Asynch_Connect_Result_Impl *implementation);
 
-    /// Destructor.
     ~Result () override;
 
     /// Implementation class.
@@ -1108,7 +1091,6 @@ public:
   /// A do nothing constructor.
   ACE_Asynch_Transmit_File ();
 
-  /// Destructor.
   ~ACE_Asynch_Transmit_File () override;
 
   /**
@@ -1206,7 +1188,6 @@ public:
     /// Constructor.
     Result (ACE_Asynch_Transmit_File_Result_Impl *implementation);
 
-    /// Destructor.
     ~Result () override;
 
     /// The implementation class.
@@ -1311,7 +1292,6 @@ public:
   /// A do nothing constructor.
   ACE_Asynch_Read_Dgram ();
 
-  /// Destructor
   ~ACE_Asynch_Read_Dgram () override;
 
   /**
@@ -1410,7 +1390,6 @@ public:
     /// Constructor.
     Result (ACE_Asynch_Read_Dgram_Result_Impl *implementation);
 
-    /// Destructor.
     ~Result () override;
 
     /// The implementation class.
@@ -1444,7 +1423,6 @@ public:
   /// A do nothing constructor.
   ACE_Asynch_Write_Dgram ();
 
-  /// Destructor.
   ~ACE_Asynch_Write_Dgram () override;
 
   /**
@@ -1540,7 +1518,6 @@ public:
     /// Constructor.
     Result (ACE_Asynch_Write_Dgram_Result_Impl *implementation);
 
-    /// Destructor.
     ~Result () override;
 
     /// Implementation class.

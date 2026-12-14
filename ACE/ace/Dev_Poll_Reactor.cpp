@@ -410,8 +410,6 @@ ACE_Dev_Poll_Reactor_Notify::dequeue_one (ACE_Notification_Buffer &nb)
 }
 
 
-// -----------------------------------------------------------------
-
 ACE_Dev_Poll_Reactor::Handler_Repository::Handler_Repository ()
   : size_ (0),
     max_size_ (0),
@@ -576,7 +574,6 @@ ACE_Dev_Poll_Reactor::Handler_Repository::unbind (ACE_HANDLE handle,
   return 0;
 }
 
-// -----------------------------------------------------------------
 
 ACE_Dev_Poll_Reactor::ACE_Dev_Poll_Reactor (ACE_Sig_Handler *sh,
                                             ACE_Timer_Queue *tq,
@@ -1447,9 +1444,9 @@ ACE_Dev_Poll_Reactor::register_handler_i (ACE_HANDLE handle,
 
      epev.data.fd = handle;
      epev.events  = this->reactor_mask_to_poll_event (mask);
-     // All but the notify handler get registered with oneshot to facilitate
-     // auto suspend before the upcall. See dispatch_io_event for more
-     // information.
+      // All but the notify handler get registered with oneshot to facilitate
+      // auto suspend before the upcall. See dispatch_io_event for more
+      // information.
      if (event_handler != this->notify_handler_)
        epev.events |= EPOLLONESHOT;
 

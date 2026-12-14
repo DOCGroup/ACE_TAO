@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    File_Parser.h
  *
  *  @author Doug Schmidt
  */
-//=============================================================================
-
 
 #ifndef _FILE_PARSER
 #define _FILE_PARSER
@@ -52,6 +49,8 @@ public:
   int open (const ACE_TCHAR filename[]);
   int close ();
 
+  /// Pure virtual hook for subclasses to fill in an entry using the
+  /// protected parsing methods.
   virtual FPRT::Return_Type read_entry (ENTRY &entry,
                                         int &line_number) = 0;
 

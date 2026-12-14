@@ -1,4 +1,3 @@
-//=============================================================================
 /**
 *  @file    TAO_Server_Request.h
 *
@@ -10,7 +9,6 @@
 * @author Chris Cleeland
 * @author Aniruddha Gokhale
 */
-//=============================================================================
 
 #ifndef TAO_SERVER_REQUEST_H
 #define TAO_SERVER_REQUEST_H
@@ -119,7 +117,6 @@ public:
                      TAO_Operation_Details const & details,
                      CORBA::Object_ptr target);
 
-  /// Destructor.
   ~TAO_ServerRequest ();
 
   /**

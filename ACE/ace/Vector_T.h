@@ -1,11 +1,9 @@
-//==========================================================================
 /**
  *  @file    Vector_T.h
  *
  *  @author Craig L. Ching <cching@mqsoftware.com>
  *  @author Gonzalo Diethelm <gonzalo.diethelm@aditiva.com>
  */
-//==========================================================================
 
 #ifndef ACE_VECTOR_T_H
 #define ACE_VECTOR_T_H
@@ -222,6 +220,8 @@ public:
 
   // = Iteration methods.
 
+  /// @name Iteration methods
+  /// @{
   /// Pass back the @a next_item that hasn't been seen in the vector.
   /// Returns 0 when all items have been seen, else 1.
   int next (T *&next_item);
@@ -232,6 +232,7 @@ public:
 
   /// Returns 1 when all items have been seen, else 0.
   int done () const;
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;

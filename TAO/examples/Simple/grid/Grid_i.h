@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    Grid_i.h
  *
  *  This class implements the Grid IDL interface.
  */
-//=============================================================================
-
 
 #ifndef GRID_I_H
 #define GRID_I_H
@@ -27,7 +24,6 @@ public:
   /// Constructor
   Grid_i ();
 
-  /// Constructor.
   Grid_i (CORBA::Short,
           CORBA::Short);
 

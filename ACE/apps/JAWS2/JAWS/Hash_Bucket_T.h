@@ -86,14 +86,18 @@ class JAWS_Hash_Bucket_DLCStack_Iterator
 public:
   JAWS_Hash_Bucket_DLCStack_Iterator (const JAWS_HASH_BUCKET_DLCSTACK &dlcstack);
 
+  /// Move to the first element and clear the done flag; return 0 if empty.
   int first ();
   // Moves to first element in the set, clears done flag.  Returns 0
   // if empty, 1 otherwise.
 
+  /// Move to the last element and clear the done flag; return 0 if empty.
   int last ();
   // Moves to last element in the set, clears done flag.  Returns 0 if
   // empty, 1 otherwise.
 
+  /// Move forward one element; return 0 if empty or positioned at the first
+  /// element, and set done when wrapping to the first element.
   int advance ();
 
   /// Move backward one element; return 0 if empty or positioned at the last

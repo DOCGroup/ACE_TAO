@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Task_Client.h
  *
@@ -7,8 +6,6 @@
  *  @author Sergio Flores-Gaitan
  *  @author and Nagarajan Surendran.
  */
-//=============================================================================
-
 
 #ifndef TASK_CLIENT_H
 #define TASK_CLIENT_H
@@ -100,13 +97,11 @@ using JITTER_ARRAY_ITERATOR = ACE_Unbounded_Queue_Iterator<ACE_timer_t>;
 class Task_State
 {
 public:
-  /// Constructor.
   Task_State ();
 
   /// parses the arguments with the provided argc and argv.
   int parse_args (int argc,ACE_TCHAR **argv);
 
-  /// Destructor
   ~Task_State ();
 
   /// Barrier for the multiple clients to synchronize after binding to
@@ -250,7 +245,6 @@ public:
           ACE_TCHAR **argv,
           u_int id);
 
-  /// destructor.
   ~Client ();
 
   /// The thread function.

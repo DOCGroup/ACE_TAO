@@ -37,7 +37,6 @@ namespace ACE
           : public ACE::INet::Response, public Header
           {
             public:
-              /// Constructor
               Response();
 
               Response(const Status& status);

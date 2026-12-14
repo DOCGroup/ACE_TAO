@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file     test_i.h
  *
@@ -6,9 +5,6 @@
  *
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
-
 #include "testS.h"
 
 class Tie_i
@@ -20,7 +16,6 @@ public:
   /// Destructor.
   virtual ~Tie_i ();
 
-  // Simple doit method
   virtual CORBA::Long doit ();
 
 protected:

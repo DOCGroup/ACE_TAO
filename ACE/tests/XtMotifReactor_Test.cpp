@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    XtMotifReactor_Test.cpp
  *
@@ -15,8 +14,6 @@
  *
  *  @author Kirill Rybaltchenko <Kirill.Rybaltchenko@cern.ch>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 

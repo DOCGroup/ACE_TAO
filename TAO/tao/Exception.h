@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Exception.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author DOC Group at Vanderbilt U., Wash U, and UCI
  */
-//=============================================================================
 
 #ifndef TAO_EXCEPTION_H
 #define TAO_EXCEPTION_H

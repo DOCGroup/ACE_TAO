@@ -1,10 +1,6 @@
-//=============================================================================
 /**
  *  @file   Server_Network_Priority_Policy.h
  */
-//=============================================================================
-
-
 #ifndef TAO_SERVER_NETWORK_PRIORITY_POLICY_H
 #define TAO_SERVER_NETWORK_PRIORITY_POLICY_H
 
@@ -91,7 +87,6 @@ protected:
   ~TAO_Server_Network_Priority_Policy () override;
 
 private:
-  /// The attributes
   TAO::DiffservCodepoint request_diffserv_codepoint_ {};
   TAO::DiffservCodepoint reply_diffserv_codepoint_ {};
   TAO::NetworkPriorityModel network_priority_model_ {TAO::NO_NETWORK_PRIORITY};

@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    Log_Msg_Backend.h
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef ACE_LOG_MSG_BACKEND_H
 #define ACE_LOG_MSG_BACKEND_H

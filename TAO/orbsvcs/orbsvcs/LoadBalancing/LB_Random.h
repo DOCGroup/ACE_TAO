@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file LB_Random.h
  *
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef LB_RANDOM_H
 #define LB_RANDOM_H
@@ -33,7 +30,6 @@ class TAO_LB_Random
   : public virtual POA_CosLoadBalancing::Strategy
 {
 public:
-  /// Constructor.
   /**
    * Seeds the OS' random number generator.
    */

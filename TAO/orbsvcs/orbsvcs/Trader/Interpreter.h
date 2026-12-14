@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    Interpreter.h
  *
  *  @author Seth Widoff <sbw1@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_TCL_INTERPRETER_H
 #define TAO_TCL_INTERPRETER_H
@@ -29,10 +27,8 @@ class TAO_Constraint_Validator;
 class TAO_Trading_Serv_Export TAO_Interpreter
 {
 protected:
-  /// Constructor.
   TAO_Interpreter ();
 
-  /// Destructor.
   ~TAO_Interpreter ();
 
   /// Using the Yacc generated parser, construct an expression tree

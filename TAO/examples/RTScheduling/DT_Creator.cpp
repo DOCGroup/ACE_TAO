@@ -542,12 +542,12 @@ DT_Creator::check_ifexit ()
       /*
       for (int i = 0; i < dt_count_; i++)
         {
-    dt_list_[i]->dump_stats ();
+          task->dump_stats ();
         }
 
-      for (int i = 0; i < job_count_; i ++)
+      for (PortableServer::ServantBase_var const & servant : this->job_list_)
         {
-    job_list_[i]->dump_stats ();
+          dynamic_cast<Job_i *> (servant.in ())->dump_stats ();
         }
       */
       TASK_STATS::instance ()->dump_samples (file_name_.c_str (),
@@ -559,7 +559,7 @@ DT_Creator::check_ifexit ()
 
       if (log_file != 0)
         {
-    // first dump what the caller has to say.
+          // First dump what the caller has to say.
     ACE_OS::fprintf (log_file, "Log File\n");
 
     for (int i = 0; i < log_index; i++)

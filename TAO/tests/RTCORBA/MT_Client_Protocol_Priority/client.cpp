@@ -30,8 +30,8 @@ private:
   Test_ptr server_;
   // The server.
 
+  /// Protocol identifier for ClientProtocolPolicy.
   CORBA::ULong protocol_type_;
-  // Protocol for ClientProtocolPolicy.
 
   ACE_Barrier *synchronizer_;
   // Mechanism for synchronization with other worker threads.

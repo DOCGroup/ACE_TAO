@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file     Callback_Handler.h
  *
@@ -7,8 +6,6 @@
  *
  *  @author  Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef CALLBACK_HANDLER_H
 #define CALLBACK_HANDLER_H
@@ -56,12 +53,7 @@ public:
 
   virtual void next_chunk_excep (::Messaging::ExceptionHolder *);
 
-  /**
-   * Activate and run this Reply Handler.  The contents (not the
-   * pointer itself) of the <request_count> parameter will be
-   * incremented when file retrieval begins, and decremented when file
-   * retrieval completes.
-   */
+  /// Activate this Reply Handler and begin sending file chunks asynchronously.
   void run ();
 
 private:

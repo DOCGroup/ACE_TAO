@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    FT_FaultEventDescriptor.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Steve Totten <totten_s@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef FT_FAULT_EVENT_DESCRIPTOR_H_
 #define FT_FAULT_EVENT_DESCRIPTOR_H_
@@ -31,7 +28,6 @@ namespace TAO
   struct TAO_ReplicationManagerLib_Export FT_FaultEventDescriptor
   {
   public:
-    /// Default constructor.
     FT_FaultEventDescriptor ();
 
     /// Debugging support.

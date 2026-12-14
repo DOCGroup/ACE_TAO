@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    Widget_Part_Factory.cpp
  *
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
-//=============================================================================
 
 #include "Widget_Part_Factory.h"
 #include "Widget_Part_Impl.h"

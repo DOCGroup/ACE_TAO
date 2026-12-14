@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file CSD_POA.h
  *
  *  @author Yan Dai (dai_y@ociweb.com)
  */
-//=============================================================================
 
 #ifndef TAO_CSD_POA_H
 #define TAO_CSD_POA_H
@@ -43,7 +41,6 @@ public:
                TAO_ORB_Core &orb_core,
                TAO_Object_Adapter *object_adapter);
 
-  /// Destructor
   ~TAO_CSD_POA () override;
 
   /// Pass the Strategy object reference to the CSD poa.

@@ -72,11 +72,7 @@ private:
   int write_ior_to_file (CORBA::String_var ior);
 };
 
-// ------------------------------------------------------------------------
-// ------------------------------------------------------------------------
-// ------------------------------------------------------------------------
 
-// ------------------------------------------------------------------------
 //
 int parse_args (int argc, ACE_TCHAR *argv[])
 {
@@ -128,7 +124,6 @@ ST_AMH_Servant::test_method (Test::AMH_RoundtripResponseHandler_ptr,
 
 /*** Server Declaration ***/
 
-// ------------------------------------------------------------------------
 //
 ST_AMH_Server::~ST_AMH_Server ()
 {
@@ -142,7 +137,6 @@ ST_AMH_Server::~ST_AMH_Server ()
     }
 }
 
-// ------------------------------------------------------------------------
 //
 int ST_AMH_Server::start_orb_and_poa (CORBA::ORB_var const &_orb)
 {
@@ -174,7 +168,6 @@ int ST_AMH_Server::start_orb_and_poa (CORBA::ORB_var const &_orb)
   return 0;
 }
 
-// ------------------------------------------------------------------------
 //
 void ST_AMH_Server::register_servant (ST_AMH_Servant *servant)
 {
@@ -203,7 +196,6 @@ void ST_AMH_Server::register_servant (ST_AMH_Servant *servant)
     }
 }
 
-// ------------------------------------------------------------------------
 //
 void ST_AMH_Server::run_event_loop ()
 {
@@ -224,7 +216,6 @@ void ST_AMH_Server::run_event_loop ()
     }
 }
 
-// ------------------------------------------------------------------------
 //
 int
 ST_AMH_Server::write_ior_to_file (CORBA::String_var iorstr)
@@ -244,8 +235,6 @@ ST_AMH_Server::write_ior_to_file (CORBA::String_var iorstr)
   return 0;
 }
 
-
-// ------------------------------------------------------------------------
 //
 static ACE_THR_FUNC_RETURN start_server(void* _arg)
 {
@@ -274,8 +263,6 @@ static ACE_THR_FUNC_RETURN start_client(void* _arg)
   return 0;
 }
 
-
-// ------------------------------------------------------------------------
 //
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

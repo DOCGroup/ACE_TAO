@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file client.cpp
  *
@@ -7,7 +6,6 @@
  *  @author Rich Seibel <seibel_r@ociweb.com>
  *  @author Phillip LaBanca <labancap@ociweb.com>
  */
-//=============================================================================
 
 #include "TestC.h"
 #include "test_objectS.h"
@@ -27,9 +25,7 @@
 # pragma warning (disable : 4250)
 #endif /* _MSC_VER */
 
-//==============================================================================
 //
-//==============================================================================
 class My_Test_Object :
   public virtual POA_Test_Object
 {
@@ -67,9 +63,7 @@ My_Test_Object::id (CORBA::Short id)
   id_ = id;
 }
 
-//==============================================================================
 //
-//==============================================================================
 /// Failover Name Test
 int
 do_failover_name_test (
@@ -88,9 +82,7 @@ do_failover_objectgroup_test (
   int c_depth,
   int o_breadth);
 
-//==============================================================================
 //
-//==============================================================================
 /// Persistence Name Test
 int
 do_persistence_name_test (
@@ -111,9 +103,7 @@ do_persistence_objectgroup_test (
   int o_breadth,
   bool validate_only);
 
-//==============================================================================
 //
-//==============================================================================
 /// Equivalence Name Test
 int
 do_equivalence_name_test (
@@ -134,10 +124,7 @@ do_equivalence_objectgroup_test (
   int c_depth,
   int o_breadth);
 
-
-//==============================================================================
 //
-//==============================================================================
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
@@ -467,9 +454,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return rc;
 }
 
-//==============================================================================
 //
-//==============================================================================
 /// Failover Name Test
 int
 do_failover_name_test (
@@ -712,7 +697,7 @@ do_failover_name_test (
     catch (const CosNaming::NamingContext::NotFound&)
       {
         // Not on replica --- as it should be.
-        if (retried)  // Was found on the retry
+        if (retried)
           ACE_ERROR (( LM_ERROR,
                        ACE_TEXT ("INFO: Was removed after short wait.\n")));
       }
@@ -789,7 +774,7 @@ do_failover_name_test (
     catch (const CosNaming::NamingContext::NotFound&)
       {
         // Not on replica --- as it should be.
-        if (retried)  // Was found on the retry
+        if (retried)
           ACE_ERROR (( LM_ERROR,
                        ACE_TEXT ("INFO: Was removed after short wait.\n")));
       }
@@ -1092,10 +1077,7 @@ do_failover_objectgroup_test (
   return RC_SUCCESS;
 }
 
-
-//==============================================================================
 //
-//==============================================================================
 /// Persistence Name Test
 int
 do_persistence_name_test (
@@ -1626,9 +1608,7 @@ do_persistence_objectgroup_test (
   return RC_SUCCESS;
 }
 
-//==============================================================================
 //
-//==============================================================================
 /// Equivalence Name Test
 int
 do_equivalence_name_test (
@@ -1925,7 +1905,7 @@ do_equivalence_name_test (
     catch (const CosNaming::NamingContext::NotFound&)
       {
         // Not on replica --- as it should be.
-        if (retried)  // Was found on the retry
+        if (retried)
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("INFO: Was removed after short wait.\n")));
       }
@@ -1998,7 +1978,7 @@ do_equivalence_name_test (
     catch (const CosNaming::NamingContext::NotFound&)
       {
         // Not on replica --- as it should be.
-        if (retried)  // Was found on the retry
+        if (retried)
           ACE_ERROR (( LM_ERROR,
                        ACE_TEXT ("INFO: Was removed after short wait.\n")));
       }

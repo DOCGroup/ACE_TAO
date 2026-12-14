@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file   Leader_Follower.h
  *
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_LEADER_FOLLOWER_H
 #define TAO_LEADER_FOLLOWER_H
@@ -304,7 +301,6 @@ public:
   /// Constructor
   TAO_LF_Client_Thread_Helper (TAO_Leader_Follower &leader_follower);
 
-  /// Destructor
   ~TAO_LF_Client_Thread_Helper ();
 
 private:
@@ -318,7 +314,6 @@ public:
   /// Constructor
   TAO_LF_Client_Leader_Thread_Helper (TAO_Leader_Follower &leader_follower);
 
-  /// Destructor
   ~TAO_LF_Client_Leader_Thread_Helper ();
 
 private:

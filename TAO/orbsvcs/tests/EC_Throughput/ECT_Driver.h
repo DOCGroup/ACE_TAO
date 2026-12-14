@@ -1,11 +1,7 @@
-//
-// ============================================================================
-//
-// = DESCRIPTION
-//   Abstract base class for the test driver, this let us implement a
-//   collocated and a non-collocated test.
-//
-// ============================================================================
+/**
+ * @file ECT_Driver.h
+ * @brief Base interface for Event Channel throughput test drivers.
+ */
 
 #ifndef ECT_DRIVER_H
 #define ECT_DRIVER_H
@@ -24,11 +20,6 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 
 class ECT_Driver
 {
-  //
-  // = TITLE
-  //
-  // = DESCRIPTION
-  //
 public:
   virtual ~ECT_Driver ();
 

@@ -49,8 +49,6 @@ CORBA::NamedValue::~NamedValue ()
   // the any will be destroyed by itself
 }
 
-// ****************************************************************
-
 CORBA::ULong
 CORBA::NVList::_incr_refcount ()
 {
@@ -216,7 +214,7 @@ CORBA::NVList::add_element (CORBA::Flags flags)
                     CORBA::NamedValue,
                     CORBA::NO_MEMORY ());
 
-  // set the flags and enqueue in the queue
+  // Set the flags and add it to the list.
   nv->flags_ = flags;
 
   if (this->values_.enqueue_tail (nv) == -1)

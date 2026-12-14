@@ -1786,7 +1786,6 @@ ACE_POSIX_Asynch_Transmit_Handler::ACE_POSIX_Asynch_Transmit_Handler
   file_size_ = ACE_OS::filesize (this->result_->file ());
 }
 
-// Destructor.
 ACE_POSIX_Asynch_Transmit_Handler::~ACE_POSIX_Asynch_Transmit_Handler ()
 {
   delete result_;
@@ -1879,7 +1878,6 @@ ACE_POSIX_Asynch_Transmit_Handler::handle_write_stream (const ACE_Asynch_Write_S
                            this->result_->priority (),
                            this->result_->signal_number ()) == -1)
         {
-          // @@ Handle this error.
           ACELIB_ERROR ((LM_ERROR,
                       "Asynch_Transmit_Handler:write_stream failed\n"));
           return;
@@ -1927,7 +1925,6 @@ ACE_POSIX_Asynch_Transmit_Handler::handle_write_stream (const ACE_Asynch_Write_S
       break;
 
     default:
-      // @@ Handle this error.
       ACELIB_ERROR ((LM_ERROR,
                   "Error:ACE_Asynch_Transmit_Handler::handle_write_stream::Unexpected act\n"));
     }
@@ -1967,7 +1964,6 @@ ACE_POSIX_Asynch_Transmit_Handler::handle_read_file (const ACE_Asynch_Read_File:
                        this->result_->priority (),
                        this->result_->signal_number ()) == -1)
     {
-      // @@ Handle this error.
       ACELIB_ERROR ((LM_ERROR,
                   "Error:ACE_Asynch_Transmit_File : write to the stream failed\n"));
       return;

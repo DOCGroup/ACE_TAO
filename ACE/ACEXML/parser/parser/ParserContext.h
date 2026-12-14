@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    ParserContext.h
  *
  *  @author Krishnakumar B <kitty@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef ACEXML_PARSER_CONTEXT_H
 #define ACEXML_PARSER_CONTEXT_H
@@ -36,7 +34,6 @@ public:
   /// Comparison operator
   bool operator!= (const ACEXML_Parser_Context& src);
 
-  /// Destructor
   virtual ~ACEXML_Parser_Context();
 
   /// Reset the parser context. This does not free up the memory. Only sets

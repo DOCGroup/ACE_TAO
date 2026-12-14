@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    sender.h
  *
@@ -7,7 +6,6 @@
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include "Connection_Manager.h"
@@ -102,7 +100,6 @@ public:
   //// Constructor
   Sender ();
 
-  //// Destructor
   ~Sender ();
   Sender (Sender const &) = delete;
   Sender &operator= (Sender const &) = delete;

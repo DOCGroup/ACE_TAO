@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   CDR_Stream.h
  *
@@ -30,7 +29,6 @@
  *  @author Istvan Buki <istvan.buki@euronet.be>
  *  @author Codeset translation by Jim Rogers <jrogers@viasoft.com>
  */
-//=============================================================================
 
 #ifndef ACE_CDR_STREAM_H
 #define ACE_CDR_STREAM_H
@@ -789,7 +787,6 @@ public:
   /// Transfer the contents from @a rhs to a new CDR
   ACE_InputCDR (Transfer_Contents rhs);
 
-  /// Destructor
   virtual ~ACE_InputCDR ();
 
   /// Disambiguate overloading when extracting octets, chars,

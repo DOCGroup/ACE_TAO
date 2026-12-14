@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    ub_array_seq.h
  *
@@ -7,8 +5,6 @@
  *
  *  @author   Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_UNBOUNED_ARRAY_SEQUENCE_H
 #define PARAM_TEST_UNBOUNED_ARRAY_SEQUENCE_H
@@ -20,7 +16,6 @@
 class Test_Array_Sequence
 {
 public:
-  /// ctor
   Test_Array_Sequence ();
 
   /// dtor

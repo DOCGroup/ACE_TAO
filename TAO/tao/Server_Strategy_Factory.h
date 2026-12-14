@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file     Server_Strategy_Factory.h
  *
  *  @author  Chris Cleeland
  */
-//=============================================================================
 
 #ifndef TAO_SERVER_STRATEGY_FACTORY_H
 #define TAO_SERVER_STRATEGY_FACTORY_H
@@ -80,10 +78,8 @@ public:
     int use_active_hint_in_poa_names_;
   };
 
-  /// Constructor.
   TAO_Server_Strategy_Factory ();
 
-  /// Destructor.
   ~TAO_Server_Strategy_Factory () override;
 
   /**

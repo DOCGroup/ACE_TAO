@@ -18,6 +18,7 @@ public:
   TAO_Offer_Importer (CosTrading::Lookup_ptr lookup_if,
                       CORBA::Boolean verbose = 1);
 
+  /// Send a set of queries to the bootstrapped trader.
   void perform_queries ();
 
   /// Send a query to a trader two graph edges from the bootstrapped trader.

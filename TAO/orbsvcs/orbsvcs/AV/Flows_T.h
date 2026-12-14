@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file   Flows_T.h
  *
  *  @author Nagarajan Surendran <naga@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_AV_FLOWS_T_H
 #define TAO_AV_FLOWS_T_H
@@ -27,13 +24,11 @@ class TAO_FDev :
   public virtual TAO_PropertySet
 {
 public:
-  /// default constructor
   TAO_FDev ();
 
   /// constructor taking a flowname.
   TAO_FDev (const char *flowname);
 
-  /// Destructor..
   ~TAO_FDev () override;
   TAO_FDev (TAO_FDev const &) = delete;
   TAO_FDev &operator= (TAO_FDev const &) = delete;

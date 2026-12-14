@@ -25,7 +25,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-//------------------------------------------------------------
 // TAO_AV_Transport_Item
 //------------------------------------------------------------
 TAO_AV_Transport_Item::TAO_AV_Transport_Item (const ACE_CString &name)
@@ -34,7 +33,6 @@ TAO_AV_Transport_Item::TAO_AV_Transport_Item (const ACE_CString &name)
 {
 }
 
-//------------------------------------------------------------
 // TAO_AV_Transport_Item
 //------------------------------------------------------------
 TAO_AV_Flow_Protocol_Item::TAO_AV_Flow_Protocol_Item (const ACE_CString &name)
@@ -43,9 +41,7 @@ TAO_AV_Flow_Protocol_Item::TAO_AV_Flow_Protocol_Item (const ACE_CString &name)
 {
 }
 
-//------------------------------------------------------------
 // TAO_AV_Connector_Registry
-//------------------------------------------------------------
 
 TAO_AV_Connector_Registry::TAO_AV_Connector_Registry ()
 {
@@ -196,9 +192,7 @@ TAO_AV_Connector_Registry::~TAO_AV_Connector_Registry ()
   this->close_all ();
 }
 
-//------------------------------------------------------------
 // TAO_AV_Acceptor_Registry
-//------------------------------------------------------------
 
 TAO_AV_Acceptor_Registry::TAO_AV_Acceptor_Registry ()
 {
@@ -458,15 +452,12 @@ TAO_AV_Acceptor_Registry::close_all ()
   return 0;
 }
 
-//----------------------------------------------------------------------
 // TAO_AV_Transport
-//----------------------------------------------------------------------
 
 TAO_AV_Transport::TAO_AV_Transport ()
 {
 }
 
-// Virtual destructor.
 TAO_AV_Transport::~TAO_AV_Transport () = default;
 
 ACE_Addr*
@@ -475,9 +466,7 @@ TAO_AV_Transport::get_local_addr ()
   return 0;
 }
 
-//----------------------------------------------------------------------
 // TAO_AV_Flow_Handler
-//----------------------------------------------------------------------
 
 //TAO_AV_Flow_Handler::TAO_AV_Flow_Handler (TAO_AV_Callback *callback)
 TAO_AV_Flow_Handler::TAO_AV_Flow_Handler ()

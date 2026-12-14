@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file   Reconnect.h
  *
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef EC_RECONNECT_H
 #define EC_RECONNECT_H
@@ -35,7 +32,6 @@
 class EC_Reconnect : public EC_Driver
 {
 public:
-  /// Constructor
   EC_Reconnect ();
 
   // = The EC_Driver methods

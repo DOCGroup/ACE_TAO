@@ -11,7 +11,6 @@ namespace TAO
     Current_ORBInitializer_Base::Current_ORBInitializer_Base(const ACE_TCHAR* id)
       : id_ (id)
     {
-      // do nothing
     }
 
     Current_ORBInitializer_Base::~Current_ORBInitializer_Base () = default;

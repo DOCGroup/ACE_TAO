@@ -1,4 +1,3 @@
-//==========================================================================
 /**
  *  @file Value_Ptr.h
  *
@@ -7,7 +6,6 @@
  *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//==========================================================================
 
 #ifndef ACE_VALUE_PTR_H
 #define ACE_VALUE_PTR_H

@@ -1,12 +1,8 @@
-
-//=============================================================================
 /**
  *  @file    Quoter_i.cpp
  *
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "Quoter_i.h"
 
@@ -21,7 +17,6 @@ Quoter_Factory_i::Quoter_Factory_i (size_t num, PortableServer::POA_ptr poa_ptr)
     quoter_num_ (num),
     next_quoter_ (0)
 {
-  // Nothing
 }
 
 

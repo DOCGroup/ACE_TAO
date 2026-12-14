@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file   Locator_XMLHandler.h
  *
  *  @author Justin Michel <michel_j@ociweb.com>
  */
-//=============================================================================
 
 #ifndef Locator_XMLHandler_H
 #define Locator_XMLHandler_H
@@ -54,14 +52,13 @@ public:
   struct EnvVar {
     ACE_TString name;
     ACE_TString value;
-    bool operator==(const EnvVar&) const; // To allow Vector explicit instantiation
-    bool operator!=(const EnvVar&) const; // To allow Vector explicit instantiation
+    bool operator==(const EnvVar&) const;
+    bool operator!=(const EnvVar&) const;
   };
 
   using EnvList = std::vector<EnvVar>;
   using PeerList = std::vector<ACE_CString>;
 
-  /// constructor
   /// @param repo the repo to update based on XML
   Locator_XMLHandler (XML_Backing_Store& repo);
 

@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    FT_ReplicationManagerFaultAnalyzer.h
  *
@@ -7,8 +6,6 @@
  *
  *  @author Steve Totten <totten_s@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef FT_REPLICATION_MANAGER_FAULT_ANALYZER_H_
 #define FT_REPLICATION_MANAGER_FAULT_ANALYZER_H_
@@ -55,9 +52,6 @@ namespace TAO
     FT_ReplicationManagerFaultAnalyzer (
       TAO::FT_ReplicationManager const * replication_manager);
 
-    /**
-    * Destructor.
-    */
     ~FT_ReplicationManagerFaultAnalyzer () override;
 
   public:

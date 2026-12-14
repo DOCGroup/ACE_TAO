@@ -1,4 +1,3 @@
-// ============================================================================
 /**
  * @file Integer_Truncate_Test.cpp
  *
@@ -6,7 +5,6 @@
  *
  * @author Ossama Othman <ossama_othman at symantec dot com>
  */
-// ============================================================================
 
 #include "test_config.h"
 
@@ -17,8 +15,6 @@
 #include <functional>
 
 using namespace ACE_Utils;
-
-// ----------------------------------------------------
 
 bool
 sizeof_from_lt_sizeof_to ()
@@ -319,8 +315,6 @@ sizeof_from_gt_sizeof_to ()
   return success;
 }
 
-// ----------------------------------------------------
-
 /**
  * @struct Caller
  *
@@ -346,8 +340,6 @@ struct Caller
   /// Flag that indicates success of all tests.
   bool success;
 };
-
-// ----------------------------------------------------
 
 int
 run_main (int, ACE_TCHAR *[])

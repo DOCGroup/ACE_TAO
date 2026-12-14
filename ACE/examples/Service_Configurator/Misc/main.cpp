@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    main.cpp
  *
@@ -9,8 +7,6 @@
  *
  *  @author Doug Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #include "ace/OS_main.h"
 #include "ace/Service_Config.h"
@@ -68,9 +64,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                        ACE_TEXT ("open")),
                       1);
 
-  // Run forever, performing the configured services until we
-  // shutdown.
-
+  // Run the configured services until they shut down.
   ACE_Reactor::run_event_loop ();
   return 0;
 }

@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file     Servant_Manager.cpp
  *
@@ -8,8 +6,6 @@
  *
  *  @author  Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "Servant_Manager.h"
 #include "tao/debug.h"
@@ -20,7 +16,6 @@ ServantManager_i::ServantManager_i (CORBA::ORB_ptr orb)
 {
 }
 
-// Destruction.
 ServantManager_i::~ServantManager_i ()
 {
 }

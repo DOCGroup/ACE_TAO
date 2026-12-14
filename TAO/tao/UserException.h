@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    UserException.h
  *
@@ -7,7 +6,6 @@
  *  @author DOC Group at Vanderbilt U, Wash U, and UCI
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_USER_EXCEPTION_H
 #define TAO_USER_EXCEPTION_H
@@ -37,13 +35,11 @@ namespace CORBA
   class TAO_Export UserException : public Exception
   {
   public:
-    /// Copy constructor.
     UserException (UserException const &rhs);
 
     /// Destructor.
     virtual ~UserException () = default;
 
-    /// Assignment operator.
     UserException &operator= (UserException const &rhs);
 
     /// The narrow operation.
@@ -66,7 +62,6 @@ namespace CORBA
     virtual ACE_CString _info () const;
 
   protected:
-    /// Default constructor.
     UserException ();
   };
 }

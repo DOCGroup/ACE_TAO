@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    local_server.h
  *
@@ -8,7 +6,6 @@
  *
  *  @author Michael Kircher
  */
-//=============================================================================
 
 #ifndef MT_CLIENT_TEST_MT_SERVER_H
 #define MT_CLIENT_TEST_MT_SERVER_H
@@ -40,7 +37,6 @@ public:
   /// Default constructor
   MT_Server ();
 
-  /// Destructor
   ~MT_Server ();
 
   /// Initialize the MT_Server state - parsing arguments and ...

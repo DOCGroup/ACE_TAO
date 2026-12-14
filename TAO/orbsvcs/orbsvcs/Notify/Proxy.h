@@ -40,7 +40,6 @@ public:
   using SEQ = CosNotifyChannelAdmin::ProxyIDSeq;
   using SEQ_VAR = CosNotifyChannelAdmin::ProxyIDSeq_var;
 
-  /// Constructor
   TAO_Notify_Proxy ();
 
   /// Destructor

@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    Reconfig_Sched_Utils.h
  *
  *  @author  Chris Gill <cdgill@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_RECONFIG_SCHED_UTILS_H
 #define TAO_RECONFIG_SCHED_UTILS_H
@@ -36,15 +33,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 struct TAO_RTSched_Export TAO_RT_Info_Ex
   : public RtecScheduler::RT_Info
-  // = TITLE
-  //   A wrapper class for the IDL-generated RT_Info operation descriptors.
-  //
-  // = DESCRIPTION
-  //   This class provides (re)initialization methods and a validity flag
-  //   for the underlying IDL-generated RT_Info descriptor.
 {
   TAO_RT_Info_Ex ();
-  // Default Constructor.
 
   TAO_RT_Info_Ex (const RtecScheduler::RT_Info &);
   // Constructor from an RT_Info
@@ -66,18 +56,18 @@ struct TAO_RTSched_Export TAO_RT_Info_Ex
   virtual RtecScheduler::RT_Info_Enabled_Type_t enabled_state ();
 };
 
+/**
+ * An implementation class used to wrap available operation descriptors.
+ * Each operation may have one or more tuples describing different rates,
+ * etc., for the same operation.
+ *
+ * This class enables admission control within the Reconfig Scheduler,
+ * which offers improved performance compared to admission control
+ * outside the scheduler.
+ */
 
 struct TAO_RTSched_Export TAO_RT_Info_Tuple
   : public TAO_RT_Info_Ex
-  // = TITLE
-  //   An implementation class used to wrap available operation descriptors.
-  //   Each operation may have one or more tuples describing different rates,
-  //   etc., for the same operation.
-  //
-  // = DESCRIPTION
-  //   This class enables admission control within the Reconfig Scheduler,
-  //   which offers improved performance compared to admission control
-  //   outside the scheduler.
 {
   TAO_RT_Info_Tuple ();
   // Default Constructor.
@@ -122,7 +112,6 @@ public:
   /// Constructor.
   TAO_Reconfig_Scheduler_Entry (TAO_RT_Info_Ex &rt_info);
 
-  /// Destructor.
   ~TAO_Reconfig_Scheduler_Entry ();
 
   /// Removes all tuples from the entry.
@@ -418,12 +407,6 @@ public:
 
 class TAO_RTSched_Export TAO_RSE_Reset_Visitor :
   public TAO_Reconfig_Sched_Entry_Visitor
-  // = TITLE
-  //   A scheduler entry visitor that resets nodes.
-  //
-  // = DESCRIPTION
-  //   This class resets each node it visits to an initial state
-  //   prior to the first DFS traversal for topological sorting.
 {
 public:
   /// Constructor.
@@ -490,6 +473,20 @@ public:
   static int compare_subpriority (TAO_Reconfig_Scheduler_Entry &,
                                   TAO_Reconfig_Scheduler_Entry &);
 };
+
+/**
+ * A scheduling strategy that implements the Maximum Urgency First
+ * scheduling algorithm with Fair Admission of Indexed Rates
+ * (FAIR).
+ *
+ * The strategy assigns static thread and global priority according
+ * to operation criticality, assigns static subpriority according to
+ * importance and then topological order, and assigns a dispatching
+ * configuration with a minimum laxity dispatching queue for each
+ * distinct criticality level.  It admits operation tuples in order
+ * of ascending rate index, where the lowest rate for an operation
+ * has index 0, the next higher rate has index 1, etc.
+ */
 
 class TAO_RTSched_Export TAO_MUF_FAIR_Reconfig_Sched_Strategy
   : public TAO_Reconfig_Sched_Strategy_Base

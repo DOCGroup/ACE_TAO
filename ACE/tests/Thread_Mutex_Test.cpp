@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    Thread_Mutex_Test.cpp
  *
@@ -9,8 +7,6 @@
  *
  *  @author Prashant Jain <pjain@cs.wustl.edu> and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/Thread_Manager.h"

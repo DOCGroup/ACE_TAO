@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    FT_ReplicaFactory_i.h
  *
@@ -9,7 +8,6 @@
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 
 #ifndef FT_REPLICAFACTORY_H_
 #define FT_REPLICAFACTORY_H_
@@ -48,14 +46,8 @@ class  FT_ReplicaFactory_i
   //////////////////////
   // non-CORBA interface
 public:
-  /**
-   * Default constructor.
-   */
   FT_ReplicaFactory_i ();
 
-  /**
-   * Virtual destructor.
-   */
   virtual ~FT_ReplicaFactory_i ();
 
   /**

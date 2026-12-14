@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file     test_aiosig_ace.cpp
  *
@@ -15,7 +13,7 @@
  *  $ACE_ROOT/examples/Reactor/Proactor/test_aiosig.cpp, with
  *  ACE_DEBUGs and Message_Blocks.
  *  This test does the following:
- *  Issue two <aio_read>s.
+ *  Issue two @c aio_reads.
  *  Assign SIGRTMIN as the notification signal.
  *  Mask these signals from delivery.
  *  Receive this signal by doing @c sigtimedwait.
@@ -24,8 +22,6 @@
  *  ./test_aiosig_ace
  *  @author  Programming for the Real World. Bill O. GallMeister.  Modified by Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/Message_Block.h"
 #include "ace/Log_Msg.h"

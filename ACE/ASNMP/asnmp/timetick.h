@@ -1,6 +1,5 @@
 #ifndef TIMETICKS_
 #define TIMETICKS_
-//=============================================================================
 /**
  *  @file     timetick.h
  *
@@ -8,7 +7,6 @@
  *
  *  @author Michael R. MacFaden <mrm@cisco.com>
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996
@@ -39,6 +37,8 @@
  * @class TimeTicks
  *
  * @brief Define RFC1155 TimeTicks Data object
+ * Behaves like an unsigned integer while retaining a distinct SMI type and
+ * can be used in Vb objects.
  */
 class ASNMP_Export TimeTicks : public SnmpUInt32
 {

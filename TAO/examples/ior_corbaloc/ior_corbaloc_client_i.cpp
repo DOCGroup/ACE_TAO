@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    ior_corbaloc_client_i.cpp
  *
@@ -9,8 +7,6 @@
  *
  *  @author Priyanka Gontla <pgontla@ece.uci.edu>
  */
-//=============================================================================
-
 
 #include "ior_corbaloc_client_i.h"
 #include "ace/Get_Opt.h"

@@ -1,11 +1,8 @@
-//=======================================================================
 /**
  *  @file    PG_MemberInfo.h
  *
  *  @author  Ossama Othman <ossama@uci.edu>
  */
-//=======================================================================
-
 
 #ifndef TAO_PG_MEMBER_INFO_H
 #define TAO_PG_MEMBER_INFO_H
@@ -46,7 +43,7 @@ struct TAO_PG_MemberInfo
 
   /// Equality operator.
   /**
-   * For the purposes of the member info set, only the location is
+   * For the purposes of the member info collection, only the location is
    * important.  In particular, if a member already resides at the
    * given location, this equality operator will return true.
    */

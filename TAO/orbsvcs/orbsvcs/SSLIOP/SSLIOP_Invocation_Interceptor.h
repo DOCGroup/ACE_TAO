@@ -1,10 +1,8 @@
-// ===================================================================
 /**
  *  @file   SSLIOP_Invocation_Interceptor.h
  *
  *  @author Ossama Othman <ossama@uci.edu>
  */
-// ===================================================================
 
 #ifndef TAO_SSLIOP_INVOCATION_INTERCEPTOR_H
 #define TAO_SSLIOP_INVOCATION_INTERCEPTOR_H
@@ -97,7 +95,6 @@ namespace TAO
       /// @}
 
     protected:
-      /// Destructor
       /**
        * Protected destructor to force deallocation by the reference
        * counting mechanism.

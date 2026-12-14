@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Client_i.h
  *
@@ -7,8 +6,6 @@
  *
  *  @author Vishal Kachroo <vishal@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "orbsvcs/TimeServiceC.h"
 #include "orbsvcs/Naming/Naming_Client.h"

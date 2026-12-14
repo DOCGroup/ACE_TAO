@@ -1,11 +1,9 @@
-//=============================================================================
 /**
  *  @file   Acceptor_Impl.h
  *
  *  @author Carlos O'Ryan <coryan@cs.wustl.edu>
  *  @author Ossama Othman <othman@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_ACCEPTOR_IMPL_H
 #define TAO_ACCEPTOR_IMPL_H
@@ -80,7 +78,7 @@ public:
   /// Constructor.
   TAO_Accept_Strategy (TAO_ORB_Core *orb_core);
 
-  /// Initialize the <peer_acceptor_> with @a local_addr.  If the
+  /// Initialize @c peer_acceptor_ with @a local_addr.  If the
   /// process runs out of handles, purge some "old" connections.
   int open (ACE_PEER_ACCEPTOR_ADDR const &local_addr,
             bool restart = false) override;

@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Bit_Vector.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author Jonathan Pollack <pollack_j@ociweb.com>
  */
-//=============================================================================
 
 #ifndef BIT_VECTOR_H
 #define BIT_VECTOR_H
@@ -40,7 +38,6 @@ class TAO_Notify_Serv_Export Bit_Vector
     BPW_LOG_2 = 5
   };
 public:
-  /// The constructor.
   Bit_Vector();
   /// The destructor.
   ~Bit_Vector();

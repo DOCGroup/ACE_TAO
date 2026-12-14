@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    LifeCycle_Service_i.h
  *
@@ -7,7 +5,6 @@
  *
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
-//=============================================================================
 
 
 #include "orbsvcs/LifeCycleServiceS.h"
@@ -33,7 +30,7 @@ public:
   ~Life_Cycle_Service_i ();
 
   /// Returns true if the Generic Factory is able to forward a request
-  /// for creating an object described by the <factory_key>.
+  /// for creating an object described by @a factory_key.
   CORBA::Boolean supports (CosLifeCycle::Key const & factory_key) override;
 
   /**

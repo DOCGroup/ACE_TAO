@@ -208,7 +208,6 @@ public:
   ACE_TSS_TPQ_Entry (const ACE_Token_Proxy *proxy,
                      const ACE_TCHAR *client_id);
 
-  /// Destructor.
   virtual ~ACE_TSS_TPQ_Entry () = default;
 
   /// Allows us to pass args to the construction of the TSS object.
@@ -487,7 +486,6 @@ public:
   /// Constructor
   explicit ACE_Mutex_Token (const ACE_TCHAR* name);
 
-  /// Destructor
   virtual ~ACE_Mutex_Token ();
 
   // = Synchronization operations.
@@ -582,7 +580,6 @@ public:
   /// Constructor.
   explicit ACE_RW_Token (const ACE_TCHAR* name);
 
-  /// Destructor.
   virtual ~ACE_RW_Token ();
 
   // = Synchronization operations.
@@ -895,7 +892,6 @@ protected:
 class ACE_Export ACE_Null_Token : public ACE_Token_Proxy
 {
 public:
-  /// Construction.
   ACE_Null_Token () = default;
 
   /// Destructor.

@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    UIPMC_Wait_Never.h
  *
  *  @author  Frank Hunleth <fhunleth@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_UIPMC_WAIT_NEVER_H
 #define TAO_UIPMC_WAIT_NEVER_H

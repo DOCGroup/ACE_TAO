@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file   Observer.h
  *
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef EC_OBSERVER_H
 #define EC_OBSERVER_H
@@ -70,7 +67,6 @@ private:
 class EC_Observer : public EC_Driver
 {
 public:
-  /// Constructor
   EC_Observer (EC_Master *master,
                unsigned int seed,
                CORBA::ORB_ptr orb,

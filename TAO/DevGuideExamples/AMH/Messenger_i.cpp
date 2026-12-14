@@ -9,12 +9,10 @@
 
 #include "Messenger_i.h"
 #include <iostream>
-// Implementation skeleton constructor
 Messenger_i::Messenger_i ()
 {
 }
 
-// Implementation skeleton destructor
 Messenger_i::~Messenger_i () = default;
 
 CORBA::Boolean Messenger_i::send_message (

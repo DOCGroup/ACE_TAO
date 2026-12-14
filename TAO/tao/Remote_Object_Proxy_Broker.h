@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Remote_Object_Proxy_Broker.h
  *
@@ -8,7 +7,6 @@
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  *  @author  Balachandran Natarajan (modified the implementation)
  */
-//=============================================================================
 
 #ifndef TAO_REMOTE_OBJECT_PROXY_BROKER_H
 #define TAO_REMOTE_OBJECT_PROXY_BROKER_H
@@ -59,8 +57,6 @@ namespace TAO
 
   };
 }
-
-// -----------------------------------------------------
 
 TAO::Remote_Object_Proxy_Broker *the_tao_remote_object_proxy_broker ();
 

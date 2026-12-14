@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   Consumer.h
  *
@@ -6,8 +5,6 @@
  *
  * Defines a simple Push Consumer.
  */
-//=============================================================================
-
 
 #ifndef COSECCONSUMER_H_
 #define COSECCONSUMER_H_
@@ -55,7 +52,6 @@ public:
   /// disconnect the consumer from the EC.
   virtual void disconnect_push_consumer ();
 
-  // = CosEC_Multiple methods.
   /// Parse the command line options.
   virtual int parse_args (int argc, ACE_TCHAR *argv []);
 

@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file     UIPMC_Mcast_Connection_Handler.h
  *
  *  @author Vadym Ridosh <vridosh@prismtech.com>
  */
-//=============================================================================
 
 #ifndef TAO_UIPMC_MCAST_CONNECTION_HANDLER_H
 #define TAO_UIPMC_MCAST_CONNECTION_HANDLER_H
@@ -54,7 +52,6 @@ public:
   /// protocol configuration properties for this connection.
   TAO_UIPMC_Mcast_Connection_Handler (TAO_ORB_Core *orb_core);
 
-  /// Destructor.
   ~TAO_UIPMC_Mcast_Connection_Handler () override;
 
   /// @{
@@ -111,7 +108,6 @@ protected:
 
   /// Which interfaces are to be listening for the group address
   ACE_CString listener_interfaces_;
-  // UIPMC Additions - End
 
   /// @{
   /**

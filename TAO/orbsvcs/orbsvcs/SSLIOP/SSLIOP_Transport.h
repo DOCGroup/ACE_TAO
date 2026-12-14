@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   SSLIOP_Transport.h
  *
@@ -7,8 +6,6 @@
  *  @author Carlos O'Ryan <coryan@ece.uci.edu>
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SSLIOP_TRANSPORT_H
 #define TAO_SSLIOP_TRANSPORT_H
@@ -56,7 +53,6 @@ namespace TAO
     class TAO_SSLIOP_Export Transport : public TAO_Transport
     {
     public:
-      /// Constructor.
       Transport (Connection_Handler *handler,
                  TAO_ORB_Core *orb_core);
 

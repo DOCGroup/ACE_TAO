@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    FT_FaultEventDescriptor.cpp
  *
@@ -10,7 +9,6 @@
  *
  *  @author Steve Totten <totten_s@ociweb.com>
  */
-//=============================================================================
 
 #include "orbsvcs/Log_Macros.h"
 #include "FT_FaultEventDescriptor.h"
@@ -19,7 +17,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Default constructor.
 TAO::FT_FaultEventDescriptor::FT_FaultEventDescriptor ()
   : all_at_location_failed (0)
   , all_of_type_at_location_failed (0)

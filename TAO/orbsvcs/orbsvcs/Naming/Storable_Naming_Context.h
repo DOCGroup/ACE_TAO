@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file   Storable_Naming_Context.h
  *
  *  @author Bruce Trask <trask_b@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef TAO_STORABLE_NAMING_CONTEXT_H
 #define TAO_STORABLE_NAMING_CONTEXT_H
@@ -275,7 +272,7 @@ public:
   /**
    * Create a binding for name @c n and object @c obj in the naming
    * context.  Compound names are treated as follows: ctx->bind (<c1;
-   * c2; c3; cn>, obj) = (ctx->resolve (<c1; c2; cn-1>))->bind (<cn>,
+   * c2; c3; cn>, obj) = (ctx->resolve (<c1; c2; cn-1>))->bind (@c cn,
    * obj) if the there already exists a binding for the specified
    * name, @c AlreadyBound exception is thrown.  Naming contexts should
    * be bound using @c bind_context and @c rebind_context in order to
@@ -303,7 +300,7 @@ public:
   /**
    * Return object reference that is bound to the name.  Compound name
    * resolve is defined as follows: ctx->resolve (<c1; c2; cn>) =
-   * ctx->resolve (<c1; c2 cn-1>)->resolve (<cn>) The naming service
+   * ctx->resolve (<c1; c2 cn-1>)->resolve (@c cn) The naming service
    * does not return the type of the object.  Clients are responsible
    * for "narrowing" the object to the appropriate type.
    */
@@ -312,7 +309,7 @@ public:
   /**
    * Remove the name binding from the context.  When compound names
    * are used, unbind is defined as follows: ctx->unbind (<c1; c2;
-   * cn>) = (ctx->resolve (<c1; c2; cn-1>))->unbind (<cn>)
+   * cn>) = (ctx->resolve (<c1; c2; cn-1>))->unbind (@c cn)
    */
   void unbind (const CosNaming::Name &n) override;
 
@@ -451,7 +448,6 @@ protected:
   virtual TAO::Storable_Base * create_stream (const char * mode);
 
 private:
-  /// Default constructor
   File_Open_Lock_and_Check();
 
   TAO_Storable_Naming_Context * context_;

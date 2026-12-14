@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Blob_Handler.h
  *
@@ -8,8 +7,6 @@
  *
  *  @author Prashant Jain and Sumedh Mungee
  */
-//=============================================================================
-
 
 #ifndef ACE_BLOB_HANDLER_H
 #define ACE_BLOB_HANDLER_H
@@ -30,10 +27,10 @@
  * @brief Blob is intended to provide application API to
  * classes that wish to do network i/o at a very
  * high level of abstraction.
- * = This class provides the ability to retrieve data from
- * the network, of specified length and offset, and potentially
- * use any protocol "under the hood" to do so. It currently
- * uses HTTP. See Blob_Handler also.
+ *
+ * This class retrieves data of a specified length and offset over the
+ * network. It can use any protocol internally; currently it uses HTTP.
+ * See also ACE_Blob.
  */
 class ACE_Blob_Handler : public ACE_Svc_Handler <ACE_SOCK_STREAM, ACE_NULL_SYNCH>
 {
@@ -69,6 +66,8 @@ protected:
   int bytecount_;
   enum
   {
+    /// The handler assumes that the first 2048 bytes of a server response
+    /// contains the header
     MAX_HEADER_SIZE = 2048
     // The handler assumes that the first 2048 bytes of a server response
     // contains the header

@@ -1,4 +1,10 @@
-//===========================================================================
+/**
+ * @file Trading_Loader.cpp
+ *
+ * @brief Loads the Trading Service dynamically.
+ *
+ * @author Priyanka Gontla <pgontla@ece.uci.edu>
+ */
 
 // LIBRARY
 //   libTAO_CosTrading.so
@@ -10,7 +16,6 @@
 // AUTHORS
 //   Priyanka Gontla <pgontla@ece.uci.edu>
 
-//===========================================================================
 
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Log_Macros.h"

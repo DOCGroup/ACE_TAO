@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   Policy_Current_Impl.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_POLICY_CURRENT_IMPL_H
 #define TAO_POLICY_CURRENT_IMPL_H

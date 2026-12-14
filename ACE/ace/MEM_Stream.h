@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    MEM_Stream.h
  *
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef ACE_MEM_STREAM_H
 #define ACE_MEM_STREAM_H
@@ -62,7 +59,6 @@ public:
   /// Constructor (sets the underlying ACE_HANDLE with <h>).
   ACE_MEM_Stream (ACE_HANDLE h);
 
-  /// Destructor.
   ~ACE_MEM_Stream ();
   /// @}
 

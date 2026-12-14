@@ -1,12 +1,8 @@
-
-//=============================================================================
 /**
  *  @file   test_i.h
  *
  *  @author Carlos O'Ryan
  */
-//=============================================================================
-
 
 #ifndef TAO_FL_SERVER_TEST_I_H
 #define TAO_FL_SERVER_TEST_I_H
@@ -19,7 +15,6 @@
 class Simple_Window : public Fl_Gl_Window
 {
 public:
-  /// Constructor
   Simple_Window (int x, int y, int w, int h,
                  const char * l = 0);
 

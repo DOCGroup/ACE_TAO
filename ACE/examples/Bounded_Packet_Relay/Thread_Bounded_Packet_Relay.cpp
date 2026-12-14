@@ -1,14 +1,13 @@
-
-//=============================================================================
 /**
  *  @file    Thread_Bounded_Packet_Relay.cpp
  *
  *  Method definitions for the threaded-bounded packet relay class.
  *
- *  @author Chris Gill           <cdgill@cs.wustl.edu>  and Douglas C. Schmidt   <d.schmidt@vanderbilt.edu> Based on the Timer Queue Test example written by Carlos O'Ryan        <coryan@cs.wustl.edu>  and Douglas C. Schmidt   <d.schmidt@vanderbilt.edu> and Sergio Flores-Gaitan <sergio@cs.wustl.edu>
+ *  @author Chris Gill <cdgill@cs.wustl.edu> and Douglas C. Schmidt
+ *          <d.schmidt@vanderbilt.edu>. Based on Timer Queue Test by Carlos O'Ryan
+ *          <coryan@cs.wustl.edu>, Douglas C. Schmidt <d.schmidt@vanderbilt.edu>,
+ *          and Sergio Flores-Gaitan <sergio@cs.wustl.edu>.
  */
-//=============================================================================
-
 
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_time.h"
@@ -20,9 +19,6 @@
 using DRIVER_CMD = Thread_Bounded_Packet_Relay_Driver::MYCOMMAND;
 using HANDLER_CMD = ACE_Command_Callback<BPR_Handler_Base, BPR_Handler_Base::ACTION>;
 using SEND_HANDLER_CMD = ACE_Command_Callback<Send_Handler, Send_Handler::ACTION>;
-
-
-// Constructor.
 
 Text_Input_Device_Wrapper::Text_Input_Device_Wrapper (ACE_Thread_Manager *input_task_mgr,
                                                       size_t read_length,
@@ -104,8 +100,6 @@ Text_Input_Device_Wrapper::create_input_message ()
   return mb;
 }
 
-// Constructor.
-
 Text_Output_Device_Wrapper::Text_Output_Device_Wrapper (int logging)
   : logging_ (logging)
 {
@@ -153,8 +147,6 @@ Text_Output_Device_Wrapper::modify_device_settings (void *logging)
                       -1);
   return 0;
 }
-
-// Constructor.
 
 User_Input_Task::User_Input_Task (Bounded_Packet_Relay *relay,
                                   Thread_Timer_Queue *queue,
@@ -453,8 +445,6 @@ User_Input_Task::clear_all_timers ()
   return 0;
 }
 
-// Constructor.
-
 BPR_Handler_Base::BPR_Handler_Base (Bounded_Packet_Relay &relay,
                                     Thread_Timer_Queue &queue)
   : relay_ (relay),
@@ -484,8 +474,6 @@ BPR_Handler_Base::clear_all_timers (void *)
 
   return 0;
 }
-
-// Constructor.
 
 Send_Handler::Send_Handler (u_long send_count,
                             const ACE_Time_Value &duration,
@@ -572,9 +560,6 @@ Send_Handler::reregister (void *)
 
   return 0;
 }
-
-
-// Constructor.
 
 Termination_Handler::Termination_Handler (Bounded_Packet_Relay &relay,
                                           Thread_Timer_Queue &queue,

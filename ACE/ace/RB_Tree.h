@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    RB_Tree.h
  *
  *  @author  Chris Gill
  */
-//=============================================================================
-
 
 #ifndef ACE_RB_TREE_H
 #define ACE_RB_TREE_H
@@ -53,7 +50,6 @@ public:
   /// Constructor.
   ACE_RB_Tree_Node (const EXT_ID &k, const INT_ID &t);
 
-  /// Destructor.
   ~ACE_RB_Tree_Node ();
 
   /// Key accessor.
@@ -195,7 +191,6 @@ public:
   using reverse_iterator = ACE_RB_Tree_Reverse_Iterator<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>;
   /// @}
 
-  /// Constructor.
   ACE_RB_Tree (ACE_Allocator *alloc = nullptr);
 
   /// Copy constructor.
@@ -208,7 +203,6 @@ public:
   /// resources.
   int close ();
 
-  /// Destructor.
   virtual ~ACE_RB_Tree ();
 
   /// @name Insertion, removal, and search methods
@@ -653,7 +647,6 @@ protected:
   ACE_RB_Tree_Iterator_Base (const EXT_ID& key,
                              ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS,ACE_LOCK> &tree);
 
-  /// Destructor.
   ~ACE_RB_Tree_Iterator_Base ();
 
   /// @name Internal iterator methods
@@ -717,7 +710,6 @@ public:
   ACE_RB_Tree_Iterator (const EXT_ID &key,
                         ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK> &tree);
 
-  /// Destructor.
   ~ACE_RB_Tree_Iterator ();
 
   /// @name ACE-style iteration methods
@@ -792,9 +784,9 @@ public:
   int previous ();
 
   /**
-   * @deprecated: use the base class @c done method instead.
-   * Returns 0 if the iterator is positioned over a valid ACE_RB_Tree
-   * node, returns 1 if not.
+   * @deprecated: use the base class @c done() method instead.
+   * Returns true if the iterator is not positioned over a valid
+   * ACE_RB_Tree node.
    */
   int is_done ();
   /// @}
@@ -839,7 +831,6 @@ public:
   ACE_RB_Tree_Reverse_Iterator (const EXT_ID &key,
                                 ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK> &tree);
 
-  /// Destructor.
   ~ACE_RB_Tree_Reverse_Iterator ();
 
   /// @name ACE-style iteration methods

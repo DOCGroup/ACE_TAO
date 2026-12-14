@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    client.cpp
  *
@@ -7,8 +5,6 @@
  *
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
@@ -58,14 +54,11 @@ ACE_UINT32 SIZE_BLOCK= 256;
 /**
  * @class Client
  *
- * @brief Run the client thread
- *
- * Use the ACE_Task_Base class to run the client threads.
+ * @brief Run the client benchmark.
  */
 class Client
 {
 public:
-  /// ctor
   Client (Simple_Server_ptr server, ACE_UINT32 niterations);
 
   virtual ~Client () {};

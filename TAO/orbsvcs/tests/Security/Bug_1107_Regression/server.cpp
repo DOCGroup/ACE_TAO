@@ -121,12 +121,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
 
       poa_manager->activate ();
-
-      // Clear the STDERR flags so that the first expected
-      // failed connection attempt by the client doesn't trigger an
-      // error on the scoreboard.  The flag is also set in the
-      // Foo_i::baz() method since the connection has been successfully
-      // made by that time.
+      // The expected failed client connections should not appear on the scoreboard.
       ACE_LOG_MSG->clr_flags (ACE_Log_Msg::STDERR);
       orb->run ();
       ACE_LOG_MSG->set_flags (ACE_Log_Msg::STDERR);

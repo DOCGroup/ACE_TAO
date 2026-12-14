@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    HTTP_Request.h
  *
  *  @author James Hu
  */
-//=============================================================================
-
 
 #ifndef HTTP_REQUEST_H
 #define HTTP_REQUEST_H
@@ -33,7 +30,6 @@ public:
   /// Default construction.
   HTTP_Request ();
 
-  /// Destructor.
   ~HTTP_Request ();
 
   /// parse an incoming request

@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Notifier_Input_Handler.cpp
  *
@@ -6,7 +5,6 @@
  *
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "Notifier_Input_Handler.h"
 #include "tao/debug.h"
@@ -24,7 +22,6 @@ Notifier_Input_Handler::Notifier_Input_Handler ()
 {
 }
 
-// Destructor.
 Notifier_Input_Handler::~Notifier_Input_Handler ()
 {
    // Make sure to cleanup the STDIN handler.

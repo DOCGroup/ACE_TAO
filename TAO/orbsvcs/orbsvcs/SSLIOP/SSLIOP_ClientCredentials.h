@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  * @file SSLIOP_ClientCredentials.h
  *
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SSLIOP_CLIENT_CREDENTIALS_H
 #define TAO_SSLIOP_CLIENT_CREDENTIALS_H
@@ -89,7 +86,6 @@ namespace TAO
       /// @}
 
     protected:
-      /// Destructor
       /**
        * Protected destructor to enforce proper memory management
        * through the reference counting mechanism.

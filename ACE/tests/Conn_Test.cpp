@@ -210,6 +210,7 @@ Svc_Handler::idle (u_long flags)
   return ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>::idle (flags);
 }
 
+/// Information passed to the client so it can communicate with the server.
 struct Client_Info
 {
   /// Address of the server to connect with.

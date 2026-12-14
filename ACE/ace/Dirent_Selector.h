@@ -30,10 +30,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Dirent_Selector
 {
 public:
-  /// Constructor
   ACE_Dirent_Selector () = default;
 
-  /// Destructor.
   virtual ~ACE_Dirent_Selector ();
 
   /// Return the length of the list of matching directory entries.

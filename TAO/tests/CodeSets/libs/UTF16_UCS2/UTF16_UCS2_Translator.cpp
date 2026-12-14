@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    UTF16_UCS2_Translator.cpp
  *
@@ -19,7 +18,6 @@
  *
  *  @author Iliyan Jeliazkov <jeliazkov_i@ociweb.com> Byron Harris <harrisb@ociweb.com>
  */
-//=============================================================================
 
 #include "UTF16_UCS2_Translator.h"
 #include "tao/debug.h"
@@ -244,7 +242,7 @@ UTF16_UCS2_Translator::write_wstring (ACE_OutputCDR & cdr,
   if (static_cast <ACE_CDR::Short> (this->major_version(cdr)) == 1
       && static_cast <ACE_CDR::Short> (this->minor_version(cdr)) == 2)
     {
-      if (len == 0) // for zero length strings, only write a length of
+      if (len == 0)
                     // zero.
         return this->write_4(cdr, &len);
 

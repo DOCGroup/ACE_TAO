@@ -72,7 +72,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   try
     {
-      // Initialize the ORB
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
       int result = parse_args (argc, argv);
@@ -152,8 +151,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // set the state of the poa_manager to active i.e ready to process requests
       poa_manager->activate ();
-
-      // Run the ORB
       orb->run ();
 
       orb->destroy ();

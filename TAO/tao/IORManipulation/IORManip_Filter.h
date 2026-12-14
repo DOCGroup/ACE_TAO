@@ -1,12 +1,8 @@
-
-//=============================================================================
 /**
  *  @file    IORManip_Filter.h
  *
  *  @author Chad Elliott <elliott_c@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef TAO_IORMANIP_FILTER_H
 #define TAO_IORMANIP_FILTER_H
@@ -39,7 +35,6 @@ class TAO_IORManip_Export TAO_IORManip_Filter
 public:
   TAO_IORManip_Filter ();
 
-  /// Destructor.
   virtual ~TAO_IORManip_Filter ();
 
   /// Perform filtering using the profile passed in as a guide.

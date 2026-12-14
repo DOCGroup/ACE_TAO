@@ -1,11 +1,9 @@
-//=============================================================================
 /**
  *  @file   Endpoint_Strategy_T.h
  *
  *  @author Sumedh Mungee <sumedh@cs.wustl.edu>
  *  @author Nagarajan Surendran <naga@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_AV_ENDPOINT_STRATEGY_T_H
 #define TAO_AV_ENDPOINT_STRATEGY_T_H
@@ -24,12 +22,10 @@ class TAO_AV_Endpoint_Reactive_Strategy
 : public TAO_AV_Endpoint_Strategy
 {
 protected:
-  // Constructor
 
   /// Constructor
   TAO_AV_Endpoint_Reactive_Strategy ();
 
-  /// Destructor.
   ~TAO_AV_Endpoint_Reactive_Strategy () override;
   TAO_AV_Endpoint_Reactive_Strategy (TAO_AV_Endpoint_Reactive_Strategy const &) = delete;
   TAO_AV_Endpoint_Reactive_Strategy &operator= (TAO_AV_Endpoint_Reactive_Strategy const &) = delete;
@@ -77,7 +73,6 @@ protected:
 
   T_MediaCtrl *media_ctrl_servant_;
 };
-// ----------------------------------------------------------------------
 
 /**
  * @class TAO_AV_Endpoint_Reactive_Strategy_A
@@ -107,7 +102,6 @@ public:
                 AVStreams::VDev_ptr &vdev) override;
 };
 
-// ----------------------------------------------------------------------
 /**
  * @class TAO_AV_Endpoint_Reactive_Strategy_B
  * @brief Reactive strategy
@@ -135,8 +129,6 @@ public:
   int create_B (AVStreams::StreamEndPoint_B_ptr &stream_endpoint,
                 AVStreams::VDev_ptr &vdev) override;
 };
-
-// ----------------------------------------------------------------------
 
 /**
  * @class TAO_AV_Child_Process
@@ -237,7 +229,6 @@ protected:
   PortableServer::POA_ptr poa_;
 };
 
-// ----------------------------------------------------------------------
 /**
  * @class TAO_AV_Child_Process_A
  * @brief Helper class for the child process created in TAO_AV_Child_Process
@@ -255,8 +246,6 @@ public:
   TAO_AV_Child_Process_A (TAO_AV_Child_Process_A &&) = delete;
   TAO_AV_Child_Process_A &operator= (TAO_AV_Child_Process_A &&) = delete;
 };
-
-// ----------------------------------------------------------------------
 
 /**
  * @class TAO_AV_Child_Process_B

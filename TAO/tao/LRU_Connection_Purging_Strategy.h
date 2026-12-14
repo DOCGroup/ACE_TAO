@@ -1,10 +1,8 @@
-// ================================================================
 /**
  *  @file   LRU_Connection_Purging_Strategy.h
  *
  *  @author Chad Elliott (elliott_c@ociweb.com)
  */
-// ================================================================
 
 #ifndef TAO_LRU_PURGING_STRATEGY_H
 #define TAO_LRU_PURGING_STRATEGY_H
@@ -38,7 +36,6 @@ public:
   /// The constructor
   TAO_LRU_Connection_Purging_Strategy (int cache_maximum);
 
-  /// The destructor
   ~TAO_LRU_Connection_Purging_Strategy () override = default;
 
   /// Called when accessing an item from the cache

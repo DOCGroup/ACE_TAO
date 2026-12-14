@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file   CEC_ConsumerAdmin.h
  *
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_CEC_CONSUMERADMIN_H
 #define TAO_CEC_CONSUMERADMIN_H
@@ -54,7 +51,6 @@ public:
    */
   TAO_CEC_ConsumerAdmin (TAO_CEC_EventChannel* event_channel);
 
-  /// Destructor...
   ~TAO_CEC_ConsumerAdmin () override = default;
 
   TAO_CEC_ConsumerAdmin (TAO_CEC_ConsumerAdmin const &) = delete;

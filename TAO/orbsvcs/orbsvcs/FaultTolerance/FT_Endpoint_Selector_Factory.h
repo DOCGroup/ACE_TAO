@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file   FT_Endpoint_Selector_Factory.h
  *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef TAO_FT_ENDPOINT_SELECTOR_FACTORY_H
 #define TAO_FT_ENDPOINT_SELECTOR_FACTORY_H
 
@@ -41,7 +39,6 @@ class TAO_FT_ClientORB_Export TAO_FT_Endpoint_Selector_Factory
 public:
   TAO_FT_Endpoint_Selector_Factory ();
 
-  /// Destructor.
   ~TAO_FT_Endpoint_Selector_Factory () override;
 
   /// Get an Invocation's endpoint selection strategy and

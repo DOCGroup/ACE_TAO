@@ -172,7 +172,7 @@ ACE_Refcounted_Auto_Ptr<X, ACE_LOCK>::operator = (const ACE_Refcounted_Auto_Ptr<
       if (this->rep_ != 0)
         AUTO_REFCOUNTED_PTR_REP::detach (old_rep);
     }
-  else    // Assign a 0 rep to this
+  else    // Assign a null rep to this
     {
       AUTO_REFCOUNTED_PTR_REP::detach (old_rep);
       this->rep_ = nullptr;

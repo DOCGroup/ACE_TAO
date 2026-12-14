@@ -1,12 +1,8 @@
-
-//=============================================================================
 /**
  *  @file    param_test_i.cpp
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "param_test_i.h"
 
@@ -21,8 +17,6 @@ Coffee_i::Coffee_i (const char *name)
   : name_ (name)
 {
 }
-
-// Destructor
 
 Coffee_i::~Coffee_i () = default;
 
@@ -51,8 +45,6 @@ Param_Test_i::Param_Test_i (const char *coffee_name,
     obj_ (coffee_name)
 {
 }
-
-// Destructor
 
 Param_Test_i::~Param_Test_i () = default;
 

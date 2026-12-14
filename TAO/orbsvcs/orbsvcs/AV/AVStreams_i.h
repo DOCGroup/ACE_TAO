@@ -1,11 +1,9 @@
-//=============================================================================
 /**
  *  @file   AVStreams_i.h
  *
  *  @author Sumedh Mungee <sumedh@cs.wustl.edu>
  *  @author Nagarajan Surendran <naga@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef AVSTREAMS_I_H
 #define AVSTREAMS_I_H
@@ -159,7 +157,6 @@ class TAO_MCastConfigIf;
 class TAO_AV_Export MMDevice_Map_Hash_Key
 {
 public:
-  /// default constructor.
   MMDevice_Map_Hash_Key ();
 
   /// constructor.
@@ -168,7 +165,6 @@ public:
   /// copy constructor.
   MMDevice_Map_Hash_Key (const MMDevice_Map_Hash_Key&);
 
-  /// destructor.
   ~MMDevice_Map_Hash_Key ();
 
   /// operator== needed by  ACE_Hash_Map_Manager.
@@ -710,7 +706,6 @@ class TAO_AV_Export TAO_MMDevice
    public virtual TAO_PropertySet
 {
 public:
-  /// Constructor
   enum MMDevice_Type {MMDEVICE_A = 0,MMDEVICE_B = 1};
   TAO_MMDevice (TAO_AV_Endpoint_Strategy *endpoint_strategy_);
   TAO_MMDevice (TAO_MMDevice const &) = delete;

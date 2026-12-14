@@ -18,8 +18,6 @@ ACE_ALLOC_HOOK_DEFINE_Tc(ACE_String_Base)
 template <class ACE_CHAR_T>
 ACE_CHAR_T ACE_String_Base<ACE_CHAR_T>::NULL_String_ = 0;
 
-// Default constructor.
-
 template <class ACE_CHAR_T>
 ACE_String_Base<ACE_CHAR_T>::ACE_String_Base (ACE_Allocator *the_allocator)
   : allocator_ (the_allocator ? the_allocator : ACE_Allocator::instance ()),
@@ -79,8 +77,6 @@ ACE_String_Base<ACE_CHAR_T>::ACE_String_Base (
 
   this->set (s, len, release);
 }
-
-// Copy constructor.
 
 template <class ACE_CHAR_T>
 ACE_String_Base<ACE_CHAR_T>::ACE_String_Base (const ACE_String_Base<ACE_CHAR_T> &s)
@@ -474,8 +470,6 @@ ACE_String_Base<ACE_CHAR_T>::swap (ACE_String_Base<ACE_CHAR_T> & str)
   std::swap (this->release_   , str.release_);
 }
 
-// ----------------------------------------------
-
 template <class ACE_CHAR_T>
 int ACE_String_Base_Iterator <ACE_CHAR_T>::next (ACE_CHAR_T * & ch) const
 {
@@ -524,8 +518,6 @@ operator = (const ACE_String_Base_Iterator <ACE_CHAR_T> & rhs)
   return *this;
 }
 
-// ----------------------------------------------
-
 template <class ACE_CHAR_T>
 int ACE_String_Base_Const_Iterator <ACE_CHAR_T>::next (const ACE_CHAR_T * & ch) const
 {
@@ -573,8 +565,6 @@ operator = (const ACE_String_Base_Const_Iterator <ACE_CHAR_T> & rhs)
   this->index_ = rhs.index_;
   return *this;
 }
-
-// ----------------------------------------------
 
 template <class ACE_CHAR_T> ACE_String_Base<ACE_CHAR_T>
 operator+ (const ACE_String_Base<ACE_CHAR_T> &s, const ACE_String_Base<ACE_CHAR_T> &t)

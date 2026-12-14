@@ -24,7 +24,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
   catch (const CORBA::UserException& userex)
     {
-      //ACE_UNUSED_ARG (userex);
       userex._tao_print_exception ("User Exception in main");
       return -1;
     }

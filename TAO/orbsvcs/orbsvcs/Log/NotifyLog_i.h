@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   NotifyLog_i.h
  *
@@ -8,7 +7,6 @@
  *
  *  @author David A. Hanvey <d.hanvey@qub.ac.uk>
  */
-//=============================================================================
 
 #ifndef TAO_TLS_NOTIFYLOG_I_H
 #define TAO_TLS_NOTIFYLOG_I_H

@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    Offer_Database.h
  *
  *  @author Seth Widoff <sbw1@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_OFFER_DATABASE_H
 #define TAO_OFFER_DATABASE_H
@@ -51,7 +48,6 @@ public:
   // Traits
   using offer_iterator = TAO_Service_Offer_Iterator<LOCK_TYPE>;
 
-  /// No arg constructor.
   TAO_Offer_Database ();
 
   ~TAO_Offer_Database ();
@@ -124,8 +120,8 @@ private:
 
   LOCK_TYPE db_lock_;
 
+  /// The protected data structure.
   Offer_Database offer_db_;
-  // The protected data structure.
 };
 
 /**

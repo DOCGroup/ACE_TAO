@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  * @file Policy.h
  *
@@ -6,7 +5,6 @@
  *
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef POLICY_H
 #define POLICY_H
@@ -40,7 +38,6 @@ public:
   virtual void destroy ();
 
 protected:
-  /// Destructor.
   /**
    * Protected destructor to enforce proper memory management through
    * the reference counting mechanism.

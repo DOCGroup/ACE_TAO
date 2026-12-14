@@ -61,7 +61,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   try
     {
-      // Initilaize the ORB, POA etc.
+      // Initialize the ORB, POA etc.
       manager.init (argc, argv);
 
       // the command line arguments

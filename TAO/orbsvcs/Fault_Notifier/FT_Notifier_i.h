@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    FT_Notifier_i.h
  *
@@ -10,7 +9,6 @@
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_FT_NOTIFIER_I_H_
 #define TAO_FT_NOTIFIER_I_H_
@@ -43,9 +41,6 @@ namespace TAO
      */
     FT_FaultNotifier_i ();
 
-    /**
-     * Virtual destructor.
-     */
     ~FT_FaultNotifier_i () override;
 
 
@@ -59,7 +54,7 @@ namespace TAO
 
     /**
      * Initialize this object.
-     * @param orbManager our ORB -- we keep var to it.
+     * @param orb The ORB.
      * @return zero for success; nonzero is process return code for failure.
      */
     int init (CORBA::ORB_ptr orb);
@@ -117,8 +112,6 @@ namespace TAO
 
     void _remove_ref () override;
 
-    /////////////////////////
-    // Implementation methods
   private:
     FT_FaultNotifier_i (FT_FaultNotifier_i const &) = delete;
     FT_FaultNotifier_i (FT_FaultNotifier_i &&) = delete;
@@ -130,8 +123,6 @@ namespace TAO
      */
     int write_ior ();
 
-    ///////////////
-    // Data Members
   private:
     /**
      * The orb

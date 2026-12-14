@@ -1,8 +1,7 @@
 // Test the persistence capabilities of <ACE_Malloc> when configured
 // for mmap-based shared memory management.
 
-// This examples uses scanf to read user inputs from stdin into fixed
-// sized buffers.  This may cause buffers to overrun.
+// Read and update employee records stored in an ACE_Malloc persistent pool.
 
 #include "ace/OS_NS_string.h"
 #include "ace/Malloc_T.h"

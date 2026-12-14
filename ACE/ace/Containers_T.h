@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    Containers_T.h
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_CONTAINERS_T_H
 #define ACE_CONTAINERS_T_H
@@ -90,7 +88,6 @@ public:
    */
   ACE_Bounded_Stack (const ACE_Bounded_Stack<T> &s);
 
-  /// Assignment operator
   /**
    * Perform a deep copy operation using the Bounded_Stack parameter.  If the
    * capacity of the lhs isn't sufficient for the rhs, then the underlying data
@@ -134,13 +131,13 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns 1 if the container is empty, otherwise returns 0.
+  /// Returns true if the container is empty.
   /**
    * Performs constant time check to determine if the stack is empty.
    */
   int is_empty () const;
 
-  /// Returns 1 if the container is full, otherwise returns 0.
+  /// Returns true if the container is full.
   /**
    * Performs constant time check to determine if the stack is at capacity.
    */
@@ -169,8 +166,6 @@ private:
   /// Holds the stack's contents.
   T *stack_;
 };
-
-//----------------------------------------
 
 
 /**
@@ -264,13 +259,13 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns 1 if the container is empty, otherwise returns 0.
+  /// Returns true if the container is empty.
   /**
    * Performs constant time check to see if stack is empty.
    */
   int is_empty () const;
 
-  /// Returns 1 if the container is full, otherwise returns 0.
+  /// Returns true if the container is full.
   /**
    * Performs constant time check to see if stack is full.
    */
@@ -300,7 +295,6 @@ private:
   T stack_[ACE_SIZE];
 };
 
-//----------------------------------------
 
 template<class T> class ACE_Ordered_MultiSet;
 template<class T> class ACE_Ordered_MultiSet_Iterator;
@@ -440,13 +434,13 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns 1 if the container is empty, otherwise returns 0.
+  /// Returns true if the container is empty.
   /**
    * Constant time check to see if the stack is empty.
    */
   int is_empty () const;
 
-  /// Returns 1 if the container is full, otherwise returns 0.
+  /// Returns true if the container is full.
   /**
    * Always resturns 0 since the stack is unbounded.
    */
@@ -602,7 +596,6 @@ protected:
   /// Constructor
   ACE_Double_Linked_List_Iterator_Base (const ACE_Double_Linked_List<T> &);
 
-  /// Copy constructor.
   ACE_Double_Linked_List_Iterator_Base (const
                                         ACE_Double_Linked_List_Iterator_Base<T>
                                         &iter);
@@ -850,21 +843,18 @@ public:
    */
   ACE_Double_Linked_List (ACE_Allocator *the_allocator = nullptr);
 
-  /// Copy constructor.
   /**
    * Create a double linked list that is a copy of the provided
    * parameter.
    */
   ACE_Double_Linked_List (const ACE_Double_Linked_List<T> &);
 
-  /// Assignment operator.
   /**
    * Perform a deep copy of the provided list by first deleting the nodes of the
    * lhs and then copying the nodes of the rhs.
    */
   void operator= (const ACE_Double_Linked_List<T> &);
 
-  /// Destructor.
   /**
    * Clean up the memory allocated for the nodes of the list.
    */
@@ -873,15 +863,15 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns 1 if the container is empty, 0 otherwise.
+  /// Returns true if the container is empty.
   /**
    * Performs constant time check to determine if the list is empty.
    */
   int is_empty () const;
 
-  /// The list is unbounded, so this always returns 0.
+  /// The list is unbounded, so this always returns false.
   /**
-   * Since the list is unbounded, the method simply returns 0.
+   * Since the list is unbounded, the method simply returns false.
    */
   int is_full () const;
   /// @}
@@ -1114,9 +1104,11 @@ public:
    * @code
         ACE_DLList<Item> list;
         ...   // insert dynamically allocated Items...
-        Item *p = nullptr;
+        Item *p {};
         while ((p = list.delete_head()) != nullptr)
+        {
           delete p;
+        }
       @endcode
    */
   ~ACE_DLList ();
@@ -1171,7 +1163,7 @@ public:
 
   /**
    * Removes the current item (i.e., {next}) from the list.
-   * Note that DLList iterators do not support {advance_and_remove}
+   * @note DLList iterators do not support {advance_and_remove}
    * directly (defined in its base class) and you will need to
    * release the element returned by it.
    */
@@ -1228,7 +1220,7 @@ public:
   T *next () const;
 
   /// Removes the current item (i.e., {next}) from the list.
-  /// Note that DLList iterators do not support {advance_and_remove}
+  /// @note DLList iterators do not support {advance_and_remove}
   /// directly (defined in its base class) and you will need to
   /// release the element returned by it.
   int remove ();
@@ -1409,25 +1401,21 @@ public:
   using ITERATOR = ACE_Fixed_Set_Iterator<T, ACE_SIZE>;
   using CONST_ITERATOR = ACE_Fixed_Set_Const_Iterator<T, ACE_SIZE>;
 
-  /// Default Constructor.
   /**
    * Creates an empy set
    */
   ACE_Fixed_Set ();
 
-  /// Copy constructor.
   /**
    * Initializes a set to be a copy of the set parameter.
    */
   ACE_Fixed_Set (const ACE_Fixed_Set<T, ACE_SIZE> &);
 
-  /// Assignment operator.
   /**
    * Deep copy of one set to another.
    */
   void operator= (const ACE_Fixed_Set<T, ACE_SIZE> &);
 
-  /// Destructor.
   /**
    * Destroys a set.
    */
@@ -1436,13 +1424,13 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns 1 if the container is empty, otherwise returns 0.
+  /// Returns true if the container is empty.
   /**
    * Performs constant time check to determine if a set is empty.
    */
   int is_empty () const;
 
-  /// Returns 1 if the container is full, otherwise returns 0.
+  /// Returns true if the container is full.
   /**
    * Performs a constant time check to see if the set is full.
    */
@@ -1623,7 +1611,6 @@ public:
    */
   ACE_Bounded_Set (const ACE_Bounded_Set<T> &);
 
-  /// Assignment operator.
   /**
    * The assignment will make a deep copy of the Bounded_Set provided.  If the
    * rhs has more elements than the capacity of the lhs, then the lhs will be
@@ -1631,7 +1618,6 @@ public:
    */
   void operator= (const ACE_Bounded_Set<T> &);
 
-  /// Destructor
   /**
    * Clean up the underlying dynamically allocated memory that is used by
    * the Bounded_Set.
@@ -1641,14 +1627,14 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns 1 if the container is empty, otherwise returns 0.
+  /// Returns true if the container is empty.
   /**
    * A constant time check is performed to determine if the Bounded_Set is
    * empty.
    */
   int is_empty () const;
 
-  /// Returns 1 if the container is full, otherwise returns 0.
+  /// Returns true if the container is full.
   /**
    * Performs a constant time check to determine if the Bounded_Set is at
    * capacity.
@@ -1827,19 +1813,16 @@ public:
    */
   ACE_Ordered_MultiSet (ACE_Allocator *the_allocator = nullptr);
 
-  /// Copy constructor.
   /**
    * Initialize the set to be a copy of the provided set.
    */
   ACE_Ordered_MultiSet (const ACE_Ordered_MultiSet<T> &);
 
-  /// Destructor.
   /**
    * Delete the nodes of the set.
    */
   ~ACE_Ordered_MultiSet ();
 
-  /// Assignment operator.
   /**
    * Delete the nodes in lhs, and copy the nodes from the rhs.
    */
@@ -1848,7 +1831,7 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns 1 if the container is empty, otherwise returns 0.
+  /// Returns true if the container is empty.
   /**
    * Constant time check to determine if the set is empty.
    */
@@ -1860,7 +1843,7 @@ public:
    */
   size_t size () const;
   /// @}
-  /// @name Classic unordered set operations
+  /// @name Ordered multiset operations
   /// @{
 
   /// Insert @a new_item into the ordered multiset.
@@ -2009,7 +1992,6 @@ public:
              const T &default_value,
              ACE_Allocator* alloc = nullptr);
 
-  ///Copy constructor.
   /**
    * The copy constructor performs initialization by making an exact
    * copy of the contents of parameter {s}, i.e., *this == s will
@@ -2017,14 +1999,14 @@ public:
    */
   ACE_Array (const ACE_Array<T> &s);
 
-  ///Assignment operator
   /**
    * Assignment operator performs an assignment by making an exact
-   * copy of the contents of parameter {s}, i.e., *this == s will
-   * return true.  Note that if the {max_size_} of {array_} is >= than
-   * {s.max_size_} we can copy it without reallocating.  However, if
-   * {max_size_} is < {s.max_size_} we must delete the {array_},
-   * reallocate a new {array_}, and then copy the contents of {s}.
+   * copy of the contents of parameter @a s, i.e., *this == s will
+   * return true.
+   *
+   * @note If @c max_size_ is at least @c s.max_size_, the contents can
+   * be copied without reallocating. Otherwise, @c array_ must be deleted
+   * and reallocated before copying the contents of @a s.
    */
   void operator= (const ACE_Array<T> &s);
 

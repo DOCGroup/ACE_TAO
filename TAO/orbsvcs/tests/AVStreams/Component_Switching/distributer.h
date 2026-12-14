@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    distributer.h
  *
@@ -7,7 +6,6 @@
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include "Connection_Manager.h"
@@ -42,8 +40,7 @@ public:
   //// Constructor.
   Distributer_Receiver_Callback ();
 
-  /// Method that is called when there is data to be received from a
-  /// sender.
+  /// Receive and forward a frame from the sender.
   int receive_frame (ACE_Message_Block *frame,
                      TAO_AV_frame_info *frame_info,
                      ACE_Addr const &peer_address) override;
@@ -59,7 +56,7 @@ private:
   //// Count of the frames passing through us.
   int frame_count_;
 
-  //// Flowname of the flow.
+  /// Flow name associated with this callback.
   ACE_CString flowname_;
 };
 
@@ -220,6 +217,6 @@ protected:
   //// count is decremented.
   int stream_count_;
 
-  //// Reference to the signal handler.
+  /// Signal handler registered with the reactor.
   Signal_Handler signal_handler_;
 };

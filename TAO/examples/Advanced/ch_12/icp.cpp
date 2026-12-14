@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    icp.cpp
  *
@@ -8,7 +6,6 @@
  *  @author Reading
  *  @author MA.  Used with permission ofAddison-Wesley.Modified for TAO by Mike Moran <mm4@cs.wustl.edu>
  */
-//=============================================================================
 
 #include    <string>
 #include    <map>
@@ -176,8 +173,6 @@ actual_temp (const StateMap::iterator & pos)
 
   return vary_temp (count == 0 ? DFLT_TEMP : sum / count);
 }
-
-//---------------------------------------------------------------
 
 // ICP_get () returns an attribute value of the device with the given
 // id. The attribute is named by the attr parameter. The value is

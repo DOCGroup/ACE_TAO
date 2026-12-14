@@ -66,7 +66,7 @@ public:
   /// Indicates whether the invocation completed.
   bool invocation_completed () const;
 
-  // Is test done ?
+  /// Marks the test as done.
   void done ();
 
 private:

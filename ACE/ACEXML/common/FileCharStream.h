@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    FileCharStream.h
  *
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef _ACEXML_FILECHARSTREAM_H_
 #define _ACEXML_FILECHARSTREAM_H_
@@ -27,7 +25,6 @@
 class ACEXML_Export ACEXML_FileCharStream : public ACEXML_CharStream
 {
 public:
-  /// Default constructor.
   ACEXML_FileCharStream ();
 
   /// Destructor

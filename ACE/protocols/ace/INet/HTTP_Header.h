@@ -34,13 +34,11 @@ namespace ACE
           : public ACE::INet::HeaderBase
           {
             public:
-              /// Constructor
               Header();
 
               /// Constructor
               Header(const ACE_CString& version);
 
-              /// Destructor
               virtual ~Header();
 
               /// Sets the HTTP version to use.

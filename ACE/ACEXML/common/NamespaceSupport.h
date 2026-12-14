@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    NamespaceSupport.h
  *
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef ACEXML_NAMESPACESUPPORT_H
 #define ACEXML_NAMESPACESUPPORT_H
@@ -57,10 +55,8 @@ using ACEXML_STR_LIST = ACE_Unbounded_Queue<const ACEXML_Char *>;
 class ACEXML_Export ACEXML_Namespace_Context_Stack
 {
 public:
-  /// Default constructor.
   ACEXML_Namespace_Context_Stack ();
 
-  /// Destructor.
   ~ACEXML_Namespace_Context_Stack ();
 
   /// Push the old namespace before entering into a new namespace scope.
@@ -121,14 +117,8 @@ private:
 class ACEXML_Export ACEXML_NamespaceSupport
 {
 public:
-  /**
-   * Default constructor.
-   */
   ACEXML_NamespaceSupport ();
 
-  /**
-   * Default destructor.
-   */
   ~ACEXML_NamespaceSupport ();
 
   /**

@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    Reactors_Test.cpp
  *
@@ -10,7 +8,6 @@
  *  @author Detlef Becker <Detlef.Becker@med.siemens.de>
  *  @author and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/Task.h"
@@ -36,16 +33,20 @@ public:
   ~Test_Task () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  // = Task hooks.
+  /// @name Task hooks
+  /// @{
   ///FUZZ: enable check_for_lack_ACE_OS
   int open (void *args = nullptr) override;
   int close (u_long flags = 0) override;
   int svc () override;
+  /// @}
 
-  // = Event Handler hooks.
+  /// @name Event Handler hooks
+  /// @{
   int handle_input (ACE_HANDLE handle) override;
   int handle_close (ACE_HANDLE fd,
                             ACE_Reactor_Mask close_mask) override;
+  /// @}
 private:
   /// Number of iterations handled.
   size_t handled_;

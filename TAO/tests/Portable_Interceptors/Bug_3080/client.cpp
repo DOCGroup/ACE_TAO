@@ -9,7 +9,7 @@ const ACE_TCHAR *ior1 = 0;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  if (argc != 3)  // foo -p IOR_1 -s IOR_2
+  if (argc != 3)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Wrong number of arguments.\n"),
                       -1);
@@ -46,7 +46,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_NEW_RETURN (temp_initializer,
                       Client_ORBInitializer,
-                      -1);  // No exceptions yet!
+                      -1);
       PortableInterceptor::ORBInitializer_var orb_initializer =
         temp_initializer;
 

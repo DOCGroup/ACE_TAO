@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    bd_str_seq.h
  *
@@ -7,8 +5,6 @@
  *
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_BOUNDED_STRING_SEQUENCE_H
 #define PARAM_TEST_BOUNDED_STRING_SEQUENCE_H
@@ -20,7 +16,6 @@
 class Test_Bounded_String_Sequence
 {
 public:
-  /// ctor
   Test_Bounded_String_Sequence ();
 
   /// dtor

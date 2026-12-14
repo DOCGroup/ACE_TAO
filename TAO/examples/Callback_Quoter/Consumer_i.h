@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Consumer_i.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef CONSUMER_I_H
 #define CONSUMER_I_H
@@ -26,7 +23,6 @@
 class Consumer_i : public POA_Callback_Quoter::Consumer
 {
 public:
-  /// Constructor.
   Consumer_i () = default;
 
   /// Destructor.

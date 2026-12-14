@@ -68,7 +68,6 @@ verify_data (Foo::Bar *original, const Foo::Bar *extracted)
 int
 test_codec (IOP::Codec_ptr codec)
 {
-  // ----------------------------------------------------------
 
   // Test values to be placed in the test structure.
   const CORBA::Long A = 1010;
@@ -201,8 +200,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         codec_factory->create_codec_with_codesets (encoding_1_2);
 
       retval = test_codec (codec_1_2.in ());
-
-      // ----------------------------------------------------------
 
       // Set up a structure that contains information necessary to
       // create a GIOP 1.1 CDR encapsulation Codec.

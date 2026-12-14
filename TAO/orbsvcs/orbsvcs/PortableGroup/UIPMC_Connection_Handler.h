@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file     UIPMC_Connection_Handler.h
  *
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_UIPMC_CONNECTION_HANDLER_H
 #define TAO_UIPMC_CONNECTION_HANDLER_H
@@ -54,8 +52,6 @@ public:
   /// protocol configuration properties for this connection.
   TAO_UIPMC_Connection_Handler (TAO_ORB_Core *orb_core);
 
-
-  /// Destructor.
   ~TAO_UIPMC_Connection_Handler () override;
 
   /// @{

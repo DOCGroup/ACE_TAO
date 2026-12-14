@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file     pdu.cpp
  *
@@ -8,7 +6,6 @@
  *
  *  @author Peter E MellquistMichael R MacFaden  mrm@cisco.com - rework & ACE port
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996
@@ -173,8 +170,6 @@ const char * Pdu::to_string()
   return output_;
 }
 
-
-//=====================[ extract Vbs from Pdu ]==========================
 // how do you know that the caler has enough memory???
 // should I self allocate this in here and require the
 // caller then to free it up at soem later time
@@ -312,7 +307,6 @@ const char *Pdu::agent_error_reason()
     return output_;
 }
 
-//=====================[ set the error status ]==========================
 // friend
 void set_error_status( Pdu *pdu, const int status)
 {

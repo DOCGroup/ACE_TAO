@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file     UIPMC_Endpoint.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_UIPMC_ENDPOINT_H
 #define TAO_UIPMC_ENDPOINT_H
@@ -37,13 +35,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_PortableGroup_Export TAO_UIPMC_Endpoint : public TAO_Endpoint
 {
 public:
-  /// Default constructor.
   TAO_UIPMC_Endpoint ();
 
   /// Constructor.
   TAO_UIPMC_Endpoint (const ACE_INET_Addr &addr);
 
-  /// Destructor.
   ~TAO_UIPMC_Endpoint () override;
 
   /// @name TAO_Endpoint methods

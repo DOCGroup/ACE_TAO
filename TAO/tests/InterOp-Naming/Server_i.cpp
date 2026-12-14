@@ -25,10 +25,10 @@ Server_i::parse_args ()
   while ((c = get_opts ()) != -1)
     switch (c)
       {
-      case 'd':  // debug flag.
+      case 'd':
         TAO_debug_level++;
         break;
-      case 'o':  // output the IOR to a file.
+      case 'o':
         this->ior_output_file_ = ACE_OS::fopen (get_opts.opt_arg (), "w");
         if (this->ior_output_file_ == 0)
           ACE_ERROR_RETURN ((LM_ERROR,

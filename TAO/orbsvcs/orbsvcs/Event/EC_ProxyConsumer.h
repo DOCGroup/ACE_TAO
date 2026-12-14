@@ -60,7 +60,6 @@ public:
   /// constructor...
   TAO_EC_ProxyPushConsumer (TAO_EC_Event_Channel_Base* event_channel);
 
-  /// destructor...
   virtual ~TAO_EC_ProxyPushConsumer ();
 
   /// Activate in the POA

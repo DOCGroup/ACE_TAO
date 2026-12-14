@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    Thread_Timer_Queue_Test.cpp
  *
@@ -8,8 +6,6 @@
  *
  *  @author Carlos O'Ryan <coryan@cs.wustl.edu> and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_sys_time.h"
@@ -180,8 +176,6 @@ Input_Task::dump ()
   ACE_DEBUG ((LM_DEBUG,
               "end dumping timer queue\n"));
 }
-
-// constructor
 
 Thread_Timer_Queue_Test_Driver::Thread_Timer_Queue_Test_Driver ()
   : input_task_ (&timer_queue_, *this)

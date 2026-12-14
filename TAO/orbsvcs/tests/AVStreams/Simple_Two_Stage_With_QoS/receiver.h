@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    receiver.h
  *
@@ -7,7 +6,6 @@
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include "orbsvcs/Naming/Naming_Client.h"
@@ -44,13 +42,7 @@ private:
   int frame_count_;
 };
 
-/**
- * @class Receiver_StreamEndPoint
- *
- * @brief Application defined stream endpoint object.
- *
- * AVStreams calls this class during connection setup.
- */
+/// Supplies AVStreams with the receiver callback.
 class Receiver_StreamEndPoint : public TAO_Server_StreamEndPoint
 {
 public:
@@ -59,7 +51,6 @@ public:
                     TAO_AV_Callback *&callback) override;
 
 private:
-  /// Receiver application callback.
   Receiver_Callback callback_;
 };
 

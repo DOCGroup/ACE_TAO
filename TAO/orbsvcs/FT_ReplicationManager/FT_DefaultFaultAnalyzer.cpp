@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    FT_DefaultFaultAnalyzer.cpp
  *
@@ -6,7 +5,6 @@
  *
  *  @author Steve Totten <totten_s@ociweb.com>
  */
-//=============================================================================
 
 #include "orbsvcs/Log_Macros.h"
 #include "FT_DefaultFaultAnalyzer.h"
@@ -23,7 +21,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 /// Default constructor.
 TAO::FT_DefaultFaultAnalyzer::FT_DefaultFaultAnalyzer () = default;
 
-/// Destructor.
 TAO::FT_DefaultFaultAnalyzer::~FT_DefaultFaultAnalyzer () = default;
 
 // Validate the event to make sure it is one we can handle.

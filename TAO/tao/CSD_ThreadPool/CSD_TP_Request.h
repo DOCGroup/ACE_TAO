@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    CSD_TP_Request.h
  *
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
-
 #ifndef TAO_CSD_TP_REQUEST_H
 #define TAO_CSD_TP_REQUEST_H
 
@@ -74,7 +71,6 @@ namespace TAO
 
 
     protected:
-      /// Constructor.
       TP_Request(PortableServer::Servant servant,
                  TP_Servant_State*       servant_state);
 

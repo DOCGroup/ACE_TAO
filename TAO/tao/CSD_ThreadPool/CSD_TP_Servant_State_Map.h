@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    CSD_TP_Servant_State_Map.h
  *
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
-
 #ifndef TAO_CSD_TP_SERVANT_STATE_MAP_H
 #define TAO_CSD_TP_SERVANT_STATE_MAP_H
 
@@ -42,7 +39,6 @@ namespace TAO
     class TAO_CSD_TP_Export TP_Servant_State_Map
     {
     public:
-      /// Default Constructor.
       TP_Servant_State_Map() = default;
 
       /// Destructor.

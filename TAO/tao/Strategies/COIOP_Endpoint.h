@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file     COIOP_Endpoint.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author  Johnny Willemsen <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
 
 #ifndef TAO_COIOP_ENDPOINT_H
 #define TAO_COIOP_ENDPOINT_H

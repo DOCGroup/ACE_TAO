@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    Fill_ACE_QoS.h
  *
  *  @author Vishal Kachroo <vishal@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef FILL_ACE_QOS_H
 #define FILL_ACE_QOS_H
@@ -19,7 +16,6 @@
 
 /**
  * @class Fill_ACE_QoS
- TITLE
  * This class helps users to add new flow specs and provides
  * utility functions for filling up the flow specs for simplex/duplex
  * sessions.

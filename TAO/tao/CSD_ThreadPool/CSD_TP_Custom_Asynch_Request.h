@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    CSD_TP_Custom_Asynch_Request.h
  *
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
-
 #ifndef TAO_CSD_TP_CUSTOM_ASYNCH_REQUEST_H
 #define TAO_CSD_TP_CUSTOM_ASYNCH_REQUEST_H
 
@@ -42,7 +39,6 @@ namespace TAO
                                              : public TP_Custom_Request
     {
     public:
-      /// Constructor.
       TP_Custom_Asynch_Request(TP_Custom_Request_Operation* op,
                                TP_Servant_State*            servant_state);
 

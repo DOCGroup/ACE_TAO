@@ -18,13 +18,11 @@ Server_Worker::kind () const
   return ACE_TEXT ("Server");
 }
 
-//
 Server_Worker::~Server_Worker ()
 {
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) %@ Server::<dtor>\n", this));
 }
 
-//
 int
 Server_Worker::parse_args (int argc, ACE_TCHAR *argv[])
 {
@@ -42,7 +40,6 @@ Server_Worker::parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-//
 int
 Server_Worker::test_main (int argc, ACE_TCHAR *argv[])
 {

@@ -711,7 +711,6 @@ ECM_Supplier::push (const RtecEventComm::EventSet& events)
 void
 ECM_Supplier::disconnect_push_supplier ()
 {
-  // this->supplier_proxy_->disconnect_push_supplier ();
 }
 
 void

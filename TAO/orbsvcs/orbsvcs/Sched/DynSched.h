@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    DynSched.h
  *
  *  @author Chris Gill
  */
-//=============================================================================
-
 
 #ifndef DYNSCHED_H
 #define DYNSCHED_H
@@ -363,9 +360,6 @@ protected:
   ACE_Ordered_MultiSet <TimeLine_Entry_Link> *timeline_;
 
 private:
-  ///////////////////////////////
-  // private type declarations //
-  ///////////////////////////////
 
   using EXT = ACE_CString;
   using INT = RT_Info *;

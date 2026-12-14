@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    typecode.h
  *
@@ -7,8 +5,6 @@
  *
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_TYPECODE_H
 #define PARAM_TEST_TYPECODE_H
@@ -19,7 +15,6 @@
 class Test_TypeCode
 {
 public:
-  /// ctor
   Test_TypeCode ();
 
   /// dtor

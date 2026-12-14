@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   OS_NS_strings.h
  *
@@ -6,7 +5,6 @@
  *  @author Jesper S. M|ller<stophph@diku.dk>
  *  @author and a cast of thousands...
  */
-//=============================================================================
 
 #ifndef ACE_OS_NS_STRINGS_H
 #define ACE_OS_NS_STRINGS_H

@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file   Recyclable.h
  *
  *  @author Doug Schmidt
  */
-//=============================================================================
 #ifndef ACE_RECYCLABLE_H
 #define ACE_RECYCLABLE_H
 #include /**/ "ace/pre.h"

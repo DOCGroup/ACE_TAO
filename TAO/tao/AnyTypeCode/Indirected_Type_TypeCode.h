@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Indirected_Type_TypeCode.h
  *
@@ -7,7 +6,6 @@
  *
  *  @author Martin Corino
  */
-//=============================================================================
 
 #ifndef TAO_INDIRECTED_TYPE_TYPECODE_H
 #define TAO_INDIRECTED_TYPE_TYPECODE_H

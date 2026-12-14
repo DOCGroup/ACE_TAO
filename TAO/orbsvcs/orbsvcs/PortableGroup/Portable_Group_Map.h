@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file   Portable_Group_Map.h
  *
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_PORTABLE_GROUP_MAP_H
 #define TAO_PORTABLE_GROUP_MAP_H
@@ -79,10 +77,8 @@ public:
     struct Map_Entry *next;
   };
 
-  /// Constructor.
   TAO_Portable_Group_Map () = default;
 
-  /// Destructor.
   ~TAO_Portable_Group_Map ();
 
   /// Add a GroupId->ObjectKey mapping to the map.

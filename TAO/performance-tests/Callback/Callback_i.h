@@ -8,7 +8,6 @@
 class Callback_i : public POA_Test::Callback
 {
 public:
-  /// Constructor.
   Callback_i (int expected_samples);
 
   /// Return 1 when all the samples have been received

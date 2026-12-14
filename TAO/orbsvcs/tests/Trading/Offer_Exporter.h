@@ -13,6 +13,7 @@ public:
 
   ~TAO_Offer_Exporter ();
 
+  /// Export offers to the Trading Service.
   void export_offers ();
 
   /// Export offers to all traders accessible from the bootstrapped trader.
@@ -33,6 +34,7 @@ public:
 private:
   CosTrading::OfferIdSeq* grab_offerids ();
 
+  /// Fill in each offer structure.
   void create_offers ();
 
   /// Export offers through the supplied Register interface.
@@ -41,12 +43,14 @@ private:
 
   using DP_Queue = ACE_Unbounded_Queue<TAO_Dynamic_Property*>;
 
+  /// Whether the user requested verbose output.
   CORBA::Boolean verbose_;
   // True if the user wants verbose output.
 
   CosTrading::Register_var register_;
   CosTrading::Admin_var admin_;
 
+  /// Objects being exported.
   TT_Info::Printer printer_[NUM_OFFERS];
   TT_Info::Plotter plotter_[NUM_OFFERS];
   TT_Info::File_System fs_[NUM_OFFERS];

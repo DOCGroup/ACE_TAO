@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   Subscribe.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef NOTIFY_SUBSCRIBE_CLIENT_H
 #define NOTIFY_SUBSCRIBE_CLIENT_H
@@ -69,7 +66,6 @@ public:
   /// send the events.
   void send_events ();
 
-  // = Data Members
   /// Reference to the root poa.
   PortableServer::POA_var root_poa_;
 
@@ -116,12 +112,6 @@ public:
 class Subscribe_StructuredPushConsumer
   : public POA_CosNotifyComm::StructuredPushConsumer
 {
-  // = TITLE
-  //   Subscribe_StructuredPushConsumer
-  //
-  // = DESCRIPTION
-  //   Consumer for the Subscribe example.
-  //
 public:
   /// Constructor.
   Subscribe_StructuredPushConsumer (Subscribe* subscribe);
@@ -139,7 +129,6 @@ public:
   // public data member for evaluating the results of subscription.
   CosNotification::EventTypeSeq expected_subscription_;
 protected:
-  // = Data members
   /// The proxy that we are connected to.
   CosNotifyChannelAdmin::StructuredProxyPushSupplier_var proxy_supplier_;
 
@@ -171,12 +160,6 @@ protected:
 class Subscribe_StructuredPushSupplier
   : public POA_CosNotifyComm::StructuredPushSupplier
 {
-  // = TITLE
-  //   Subscribe_StructuredPushSupplier
-  //
-  // = DESCRIPTION
-  //   Supplier for the SUBSCRIBE example.
-  //
 public:
   /// Constructor.
   Subscribe_StructuredPushSupplier ();
@@ -192,7 +175,6 @@ public:
   virtual void send_event (const CosNotification::StructuredEvent& event);
 
 protected:
-  // = Data members
   /// The proxy that we are connected to.
   CosNotifyChannelAdmin::StructuredProxyPushConsumer_var proxy_consumer_;
 

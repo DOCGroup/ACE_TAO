@@ -1,10 +1,8 @@
-// ===================================================================
 /**
  *  @file   PICurrent.h
  *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-// ===================================================================
 
 #ifndef TAO_PI_CURRENT_H
 #define TAO_PI_CURRENT_H
@@ -64,7 +62,8 @@ namespace TAO
      * These are methods exposed by the PortableInterceptor::Current
      * interface.
      */
-    //@{
+    /// @{
+
     /// Retrieve information stored in the slot table at the given
     /// SlotId.
     CORBA::Any *get_slot (PortableInterceptor::SlotId id) override;

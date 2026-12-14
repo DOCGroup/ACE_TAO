@@ -24,11 +24,11 @@ int find_by_location(const FTRT::ManagerInfoList& list,
 }
 
 /*
-void print(const FTRT::Location& location)
+void print(FTRT::Location const& location)
 {
   ORBSVCS_DEBUG((LM_DEBUG, "{"));
   for (size_t i = 0; i < location.length(); ++i) {
-    ORBSVCS_DEBUG((LM_DEBUG, "<%s,%s>", location[i].id.in(), location[i].kind.in()));
+    ORBSVCS_DEBUG((LM_DEBUG, "<%C,%C>", location[i].id.in(), location[i].kind.in()));
   }
   ORBSVCS_DEBUG((LM_DEBUG, "}"));
 }

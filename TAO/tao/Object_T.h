@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Object_T.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author  Jeff Parsons <j.parsons@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_CORBA_OBJECT_T_H
 #define TAO_CORBA_OBJECT_T_H

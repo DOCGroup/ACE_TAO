@@ -1,10 +1,8 @@
-// ===================================================================
 /**
  *  @file   PICurrent_Impl.h
  *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-// ===================================================================
 
 #ifndef TAO_PI_CURRENT_IMPL_H
 #define TAO_PI_CURRENT_IMPL_H

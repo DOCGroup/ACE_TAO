@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    CC_naming_service.cpp
  *
@@ -8,8 +6,6 @@
  *
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "CC_naming_service.h"
 #include "ace/OS_NS_string.h"

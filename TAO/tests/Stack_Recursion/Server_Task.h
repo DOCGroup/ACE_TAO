@@ -16,7 +16,6 @@ class Sender;
 class Server_Task : public ACE_Task_Base
 {
 public:
-  /// Constructor
   Server_Task (CORBA::ORB_ptr orb,
                const Sender *ptr,
                ACE_Thread_Manager *thr_mgr);

@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Policy_Tester.h
  *
@@ -7,8 +6,6 @@
  *
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef POLICY_TESTER_H_
 #define POLICY_TESTER_H_
@@ -24,7 +21,6 @@
 class Policy_Tester
 {
 public:
-  // Ctor/Dtor.
   Policy_Tester () = default;
   ~Policy_Tester () = default;
 

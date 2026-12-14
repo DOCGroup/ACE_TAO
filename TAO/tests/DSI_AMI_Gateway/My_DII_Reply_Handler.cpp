@@ -54,8 +54,7 @@ My_DII_Reply_Handler::handle_response(TAO_InputCDR &incoming)
     }
     catch (...)
     {
-      // in this case the response originates locally so we
-      // need to reset the byte order again
+          // The response originates locally, so restore the original byte order.
       this->response_handler_->_tao_byte_order (org_byte_order);
 
       ACE_ERROR ((LM_ERROR,

@@ -19,11 +19,12 @@ using ROUTING_KEY = ACE_HANDLE;
 class Peer_Router;
 class Peer_Router_Context;
 
+/**
+ * @class Peer_Handler
+ * @brief Receives input from a peer and forwards it to the appropriate router.
+ */
 class Peer_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_SYNCH>
 {
-  // = TITLE
-  //     Receive input from a Peer and forward to the appropriate
-  //     <Peer_Router> (i.e., <Consumer_Router> or <Supplier_Router>).
 public:
   Peer_Handler (Peer_Router_Context * = 0);
   // Initialization method.
@@ -48,19 +49,20 @@ protected:
   // shared by both Tasks in a <Peer_Router> Module.
 };
 
+/**
+ * @class Peer_Router_Context
+ * @brief Shares router state and accepts connections from peers.
+ *
+ * The context serves as an ACE_Acceptor and creates Peer_Handlers when peers
+ * connect.
+ */
 class Peer_Router_Context : public ACE_Acceptor<Peer_Handler, ACE_SOCK_ACCEPTOR>
 {
-  // = TITLE
-  //     Defines state and behavior shared between both Tasks in a
-  //     <Peer_Router> Module.
-  //
-  // = DESCRIPTION
-  //     This class also serves as an <ACE_Acceptor>, which creates
-  //     <Peer_Handlers> when Peers connect.
 public:
   Peer_Router_Context (u_short port);
   // Constructor.
 
+  /// Remove the peer handler associated with the routing key.
   virtual int unbind_peer (ROUTING_KEY);
 
   /// Add a peer handler associated with the routing key.
@@ -88,13 +90,11 @@ public:
 
   /// Increment the reference count.
   void duplicate ();
-  // Increment the reference count.
 
 private:
   Peer_Router *peer_router_;
   // Pointer to the <Peer_Router> that we are accepting for.
 
-  // = Useful aliases.
   using PEER_MAP = ACE_Map_Manager<ROUTING_KEY, Peer_Handler *, ACE_SYNCH_RW_MUTEX>;
   using PEER_ITERATOR = ACE_Map_Iterator<ROUTING_KEY, Peer_Handler *, ACE_SYNCH_RW_MUTEX>;
   using PEER_ENTRY = ACE_Map_Entry<ROUTING_KEY, Peer_Handler *>;
@@ -105,38 +105,38 @@ private:
   int reference_count_;
   // Keep track of when we can delete ourselves.
 
+  /// Private to ensure dynamic allocation.
   ~Peer_Router_Context ();
   // Private to ensure dynamic allocation.
 
+  /// Friend used to avoid compiler warnings for the private destructor.
   friend class Friend_Of_Peer_Router_Context;
   // Declare a friend class to avoid compiler warnings because the
   // destructor is private.
 };
 
+/**
+ * @class Peer_Router
+ * @brief Routes messages between an ACE_Stream and remote peers.
+ *
+ * Consumer_Router and Supplier_Router specialize the task hooks for their
+ * respective application-specific routing behavior.
+ */
 class Peer_Router : public ACE_Task<ACE_SYNCH>
 {
-  // = TITLE
-  //     This abstract base class provides mechanisms for routing
-  //     messages to/from a <ACE_Stream> from/to one or more peers (which
-  //     are typically running on remote hosts).
-  //
-  // = DESCRIPTION
-  //     Subclasses of <Peer_Router> (such as <Consumer_Router> or
-  //     <Supplier_Router>) override the <open>, <close>, and
-  //     <put> methods to specialize the behavior of the router to
-  //     meet application-specific requirements.
 protected:
   Peer_Router (Peer_Router_Context *prc);
   // Initialization method.
 
+  /// Handle control messages arriving from adjacent modules.
   virtual int control (ACE_Message_Block *);
   // Handle control messages arriving from adjacent Modules.
 
+  /// Return the router's shared peer context.
   Peer_Router_Context *context () const;
-  // Returns the routing context.
 
+  /// Base ACE_Task type.
   using inherited = ACE_Task<ACE_SYNCH>;
-  // Helpful typedef.
 
 private:
   Peer_Router_Context *peer_router_context_;

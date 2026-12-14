@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Persistent_File_Allocator.h
  *
@@ -8,7 +7,6 @@
  *
  *  @author Jonathan Pollack <pollack_j@ociweb.com>
  */
-//=============================================================================
 
 #ifndef PERSISTENT_FILE_ALLOCATOR_H
 #define PERSISTENT_FILE_ALLOCATOR_H
@@ -122,9 +120,7 @@ private:
 class TAO_Notify_Serv_Export Persistent_File_Allocator
 {
 public:
-  /// The constructor.
   Persistent_File_Allocator();
-  /// The destructor.
   ~Persistent_File_Allocator();
 
   bool open (const ACE_TCHAR* filename,

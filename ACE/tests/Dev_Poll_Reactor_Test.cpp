@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Dev_Poll_Reactor_Test.cpp
  *
@@ -15,7 +14,6 @@
  *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #include "test_config.h"
 
@@ -37,8 +35,6 @@
 
 
 using SVC_HANDLER = ACE_Svc_Handler<ACE_SOCK_Stream, ACE_NULL_SYNCH>;
-
-// ----------------------------------------------------
 
 class Client : public SVC_HANDLER
 {
@@ -78,8 +74,6 @@ public:
 private:
   unsigned int call_count_;
 };
-
-// ----------------------------------------------------
 
 Client::Client ()
   : call_count_ (0)
@@ -190,8 +184,6 @@ Client::handle_close (ACE_HANDLE handle,
   return SVC_HANDLER::handle_close (handle, mask);
 }
 
-// ----------------------------------------------------
-
 Server::Server ()
   : call_count_ (0)
 {
@@ -261,7 +253,7 @@ Server::handle_timeout (const ACE_Time_Value &,
 //     return -1;
 
 //   ACE_DEBUG ((LM_INFO,
-//               "SERVER HANDLE = %d\n",
+//               "SERVER HANDLE = %H\n",
 //               this->get_handle ()));
 
 
@@ -301,12 +293,8 @@ Server::handle_close (ACE_HANDLE handle,
   return SVC_HANDLER::handle_close (handle, mask);
 }
 
-// ----------------------------------------------------
-
 using ACCEPTOR = ACE_Acceptor<Server, ACE_SOCK_Acceptor>;
 using CONNECTOR = ACE_Connector<Client, ACE_SOCK_Connector>;
-
-// ----------------------------------------------------
 
 class TestAcceptor : public ACCEPTOR
 {
@@ -353,8 +341,6 @@ public:
     return result;
   }
 };
-
-// ----------------------------------------------------
 
 class TestConnector : public CONNECTOR
 {
@@ -429,8 +415,6 @@ public:
   }
 };
 
-// ----------------------------------------------------
-
 static int
 disable_signal (int sigmin, int sigmax)
 {
@@ -463,8 +447,6 @@ disable_signal (int sigmin, int sigmax)
 
   return 0;
 }
-
-// ----------------------------------------------------
 
 ACE_THR_FUNC_RETURN
 server_worker (void *p)
@@ -520,16 +502,12 @@ server_worker (void *p)
   return ACE_THR_FUNC_RETURN_NULL;
 }
 
-// ----------------------------------------------------
-
 // struct server_arg
 // {
 //   unsigned short port;
 
 //   ACE_Condition<ACE_SYNCH_MUTEX> * cv;
 // };
-
-// ----------------------------------------------------
 
 int
 run_main (int, ACE_TCHAR *[])

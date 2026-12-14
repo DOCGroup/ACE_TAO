@@ -1,11 +1,9 @@
-//=============================================================================
 /**
  *  @file    Based_Pointer_Repository.h
  *
  *  @author Dietrich Quehl <Dietrich.Quehl@med.siemens.de>
  *  @author Douglas C. Schmidt <schmidt@.cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef ACE_BASED_POINTER_REPOSITORY_H
 #define ACE_BASED_POINTER_REPOSITORY_H
@@ -37,7 +35,7 @@ class ACE_Based_Pointer_Repository_Rep;
 class ACE_Export ACE_Based_Pointer_Repository
 {
 public:
-  // = Use ACE_Null_Mutex to allow locking while iterating.
+  /// Uses ACE_Null_Mutex so the repository can be locked while iterating.
 
   ACE_Based_Pointer_Repository ();
   ~ACE_Based_Pointer_Repository ();
@@ -70,7 +68,6 @@ private:
   ACE_Based_Pointer_Repository (const ACE_Based_Pointer_Repository &) = delete;
 };
 
-// ----------------------------------
 
 /// Declare a process wide singleton
 ACE_SINGLETON_DECLARE (ACE_Singleton, ACE_Based_Pointer_Repository, ACE_SYNCH_RW_MUTEX)

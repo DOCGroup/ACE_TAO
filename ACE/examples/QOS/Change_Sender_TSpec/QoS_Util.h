@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    QoS_Util.h
  *
  *  @author Vishal Kachroo <vishal@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef QOS_UTIL_H
 #define QOS_UTIL_H
@@ -22,7 +19,6 @@
 class QoS_Util
 {
 public:
-  // constructor.
   QoS_Util (int argc, ACE_TCHAR *argv[]);
 
   // destructor.

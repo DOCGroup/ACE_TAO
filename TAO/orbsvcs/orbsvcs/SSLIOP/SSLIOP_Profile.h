@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file SSLIOP_Profile.h
  *
@@ -7,8 +6,6 @@
  *  @author Carlos O'Ryan <coryan@uci.edu>
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SSLIOP_PROFILE_H
 #define TAO_SSLIOP_PROFILE_H
@@ -31,7 +28,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 //   namespace SSLIOP
 //   {
     /**
-     * @class Profile
+     * @class TAO_SSLIOP_Profile
      *
      * @brief This class defines the protocol specific attributes
      *        required for locating ORBs over a TCP/IP network, using
@@ -70,10 +67,12 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       TAO_SSLIOP_Profile (TAO_ORB_Core * orb_core, int ssl_only = 0);
 
 
-      // = Please see Profile.h for the documentation of these methods.
+      /// @name Profile.h overrides
+      /// @{
       int decode (TAO_InputCDR& cdr) override;
       int encode_endpoints () override;
       TAO_Endpoint *endpoint () override;
+      /// @}
 
       /**
        * Override parse_string() from the base class to update the SSL
@@ -102,7 +101,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
       void remove_generic_endpoint (TAO_Endpoint *ep);
 
     protected:
-      /// Destructor.
       /**
        * Protected destructor to enforce proper memory management
        * through the reference counting mechanism.

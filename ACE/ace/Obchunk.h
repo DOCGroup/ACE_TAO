@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    Obchunk.h
  *
  *  @author Doug Schmidt
  */
-//=============================================================================
 
 #ifndef ACE_OBCHUNK_H
 #define ACE_OBCHUNK_H
@@ -33,7 +31,6 @@ public:
   /// Constructor.
   ACE_Obchunk (size_t size);
 
-  /// Dtor.
   ~ACE_Obchunk () = default;
 
   /// Dump the state of an object.

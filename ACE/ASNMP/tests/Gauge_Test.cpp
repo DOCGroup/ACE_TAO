@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    Gauge_Test.cpp
  *
@@ -8,7 +6,6 @@
  *
  *  @author Michael R. MacFaden <mrm@cisco.com>
  */
-//=============================================================================
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 Copyright 1997 Cisco Systems, Inc.
@@ -64,7 +61,6 @@ TestGuage ()
    unsigned short us = 10;
    short si = static_cast<short> (65535);
 
-   // constructors
    Gauge32 g1;
    ACE_ASSERT(g1 == def);
    Gauge32 g2(l);

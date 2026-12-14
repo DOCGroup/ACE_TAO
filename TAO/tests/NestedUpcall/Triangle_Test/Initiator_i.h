@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    Initiator_i.h
  *
@@ -8,9 +6,6 @@
  *
  *  @author Michael Kircher
  */
-//=============================================================================
-
-
 #ifndef INITIATOR_IMPL_H
 #  define INITIATOR_IMPL_H
 
@@ -24,7 +19,6 @@
 class Initiator_i : public POA_Initiator
 {
 public:
-  /// Constructor.
   Initiator_i (Object_A_ptr object_A_ptr,
                   Object_B_ptr object_B_ptr);
 

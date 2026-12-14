@@ -87,7 +87,7 @@ Peer_Handler::transmit (ACE_Message_Block *mb,
 
   if (this->put (mb) == -1)
     {
-      if (errno == EWOULDBLOCK) // The queue has filled up!
+      if (errno == EWOULDBLOCK)
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("%p\n"),
                     ACE_TEXT ("gateway is flow controlled, so we're dropping events")));
@@ -138,7 +138,6 @@ Peer_Handler::transmit_stdin ()
           mb->release ();
           result = 0; //
           break;
-          /* NOTREACHED */
         case -1:
           mb->release ();
           ACE_ERROR ((LM_ERROR,
@@ -146,12 +145,10 @@ Peer_Handler::transmit_stdin ()
                       ACE_TEXT ("read")));
           result = 0; //
           break;
-          /* NOTREACHED */
         default:
           // Do not return directly, save the return value.
           result = this->transmit (mb, n, ROUTING_EVENT);
           break;
-          /* NOTREACHED */
         }
 
       // Do not return at here, but at exit of function.

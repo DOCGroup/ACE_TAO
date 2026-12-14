@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    IORInterceptor_Details.h
  *
@@ -11,7 +10,6 @@
  *
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_IOR_INTERCEPTOR_DETAILS_H
 #define TAO_IOR_INTERCEPTOR_DETAILS_H

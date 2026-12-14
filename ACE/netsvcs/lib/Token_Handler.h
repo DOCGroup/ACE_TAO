@@ -1,11 +1,9 @@
-//=============================================================================
 /**
  *  @file    Token_Handler.h
  *
  *  @author Douglas C. Schmidt (d.schmidt@vanderbilt.edu)
  *          Tim Harrison (harrison@cs.wustl.edu)
  */
-//=============================================================================
 
 #ifndef ACE_TOKEN_HANDLER_H
 #define ACE_TOKEN_HANDLER_H
@@ -27,8 +25,8 @@
 /**
  * @class ACE_Token_Handler
  *
- * @brief Product object created by an <ACE_Token_Acceptor>.  A
- * <Token_Handler> exchanges messages with a <Token_Proxy> object
+ * @brief Product object created by an @c ACE_Token_Acceptor.  A
+ * @c ACE_Token_Handler exchanges messages with an @c ACE_Token_Proxy object
  * on the client-side.
  *
  * This class is the main workhorse of the ACE Token service.  It
@@ -103,7 +101,6 @@ protected:
   /// arrive.
   virtual int handle_input (ACE_HANDLE);
 
-  // = Timer hook.
   /// Enable clients to limit the amount of time they wait for a token.
   virtual int handle_timeout (const ACE_Time_Value &tv, const void *arg);
 

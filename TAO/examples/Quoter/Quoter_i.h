@@ -1,12 +1,8 @@
-
-//=============================================================================
 /**
  *  @file    Quoter_i.h
  *
  *  @author Darrell Brunsch <brunsch@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef QUOTER_IMPL_H
 #define QUOTER_IMPL_H
@@ -31,7 +27,7 @@ typedef Quoter_i_ptr Quoter_i_ref;
 class Quoter_i: public POA_Stock::Quoter
 {
 public:
-  /// Constructor (use_LifeCycle_Service is 1 if the LifeCycle_Service should be used
+  /// Constructor (use_LifeCycle_Service is true if the LifeCycle_Service should be used
   /// instead of the Quoter Generic_Factory
   Quoter_i (const char *obj_name = "",
             const unsigned char use_LifeCycle_Service = 0,

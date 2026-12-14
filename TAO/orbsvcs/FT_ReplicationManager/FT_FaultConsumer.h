@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    FT_FaultConsumer.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Steve Totten <totten_s@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef FT_FAULT_CONSUMER_H_
 #define FT_FAULT_CONSUMER_H_
@@ -42,19 +39,13 @@ namespace TAO
     // non-CORBA interface
 
   public:
-    /**
-    * Default constructor.
-    */
     FT_FaultConsumer ();
 
-    /**
-    * Destructor.
-    */
     ~FT_FaultConsumer () override;
 
     /**
     * Connect to the FT::FaultNotifier.
-    * Note: We make the following assumptions about what the
+    * @note We make the following assumptions about what the
     * application will do:
     * - Create an instance of this consumer class.
     * - Obtain the object reference of the FaultNotifier to which this
@@ -107,15 +98,14 @@ namespace TAO
 
     /// @}
 
-    ////////////////////
-    // Forbidden methods
   private:
-    /// Copy constructor.
+    /// @name Disabled operations
+    /// @{
     FT_FaultConsumer (FT_FaultConsumer const &) = delete;
-    /// Assignment operator.
     FT_FaultConsumer (FT_FaultConsumer &&) = delete;
     FT_FaultConsumer & operator= (FT_FaultConsumer const &) = delete;
     FT_FaultConsumer & operator= (FT_FaultConsumer &&) = delete;
+    /// @}
 
     ///////////////
     // Data Members

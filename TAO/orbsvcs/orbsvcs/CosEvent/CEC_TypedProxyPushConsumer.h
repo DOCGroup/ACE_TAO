@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   CEC_TypedProxyPushConsumer.h
  *
@@ -6,8 +5,6 @@
  *
  *  Based on the untyped version by Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_CEC_TYPEDPROXYPUSHCONSUMER_H_
 #define TAO_CEC_TYPEDPROXYPUSHCONSUMER_H_
@@ -39,7 +36,6 @@ public:
       TAO_CEC_TypedEventChannel* typed_event_channel,
       const ACE_Time_Value &timeout);
 
-  /// Destructor
   ~TAO_CEC_TypedProxyPushConsumer () override;
 
   /// Activate in the POA

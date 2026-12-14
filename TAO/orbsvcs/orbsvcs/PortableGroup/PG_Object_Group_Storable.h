@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    PG_Object_Group_Storable.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author Byron Harris <harrisb@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_PG_OBJECT_GROUP_STORABLE_H_
 #define TAO_PG_OBJECT_GROUP_STORABLE_H_

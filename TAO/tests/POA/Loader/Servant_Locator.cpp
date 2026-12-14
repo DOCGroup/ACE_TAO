@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file     Servant_Locator.cpp
  *
@@ -8,8 +6,6 @@
  *
  *  @author  Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "Servant_Locator.h"
 #include "ace/OS_NS_string.h"

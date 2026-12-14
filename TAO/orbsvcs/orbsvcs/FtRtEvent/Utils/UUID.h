@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file   UUID.h
  *
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 #ifndef UUID_H
 #define UUID_H
 #include /**/ "ace/pre.h"
@@ -48,7 +46,7 @@ class TAO_FtRtEvent_Export  UUID
     /* This is used to create an uninitialized UUID. */
     UUID(int);
 
-    /*
+    /**
      * Construct an UUID from the binary representation. If you want to avoid a memory
      * copy operation for this constructor. You can safely reinterpret_cast the 16
      * bytes buffer into the UUID object and use all the member functions provided in
@@ -57,7 +55,7 @@ class TAO_FtRtEvent_Export  UUID
      */
     UUID(const unsigned char *buffer);
 
-    /*
+    /**
      * Construct an UUID from the string representation. Use is_valid() to test if the
      * construction is successful or not.
      */
@@ -69,14 +67,14 @@ class TAO_FtRtEvent_Export  UUID
     bool operator==(const UUID &other) const;
     bool operator!=(const UUID &other) const;
 
-    /*
+    /**
      * Test if the UUID is valid. Used after constructing an UUID from an string
      * representation. This is done by testing whether the time_hi and time_mid fields
      * of the timestamp are 0. By current time, those two field shouldn't be 0 at all.
      */
     bool is_valid() const;
 
-    /*
+    /**
      * convert to a string representation the buffer size provided must be at least
      * STRING_LENGTH
      */
@@ -84,7 +82,7 @@ class TAO_FtRtEvent_Export  UUID
 
     void to_string(ACE_CString &string) const;
 
-    /*
+    /**
      * convert to a string representation the buffer size provided must be at least
      * BINARY_LENGTH
      */

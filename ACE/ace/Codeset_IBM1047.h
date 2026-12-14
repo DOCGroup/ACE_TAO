@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Codeset_IBM1047.h
  *
@@ -7,8 +6,6 @@
  *
  *  @author Jim Rogers (jrogers@viasoft.com)
  */
-//=============================================================================
-
 
 #ifndef ACE_CODESET_IMB1047_H
 #define ACE_CODESET_IMB1047_H
@@ -85,7 +82,6 @@ public:
 class ACE_Export ACE_ISO8859_IBM1047 : public ACE_Char_Codeset_Translator
 {
 public:
-  /// A do nothing constructor.
   ACE_ISO8859_IBM1047 () = default;
 
   /// Virtual destruction

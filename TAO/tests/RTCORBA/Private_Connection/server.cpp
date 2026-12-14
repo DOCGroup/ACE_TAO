@@ -6,9 +6,6 @@
 
 class Test_i : public POA_Test
 {
-  // = TITLE
-  //   An implementation for the Test interface in test.idl
-  //
 public:
   Test_i (CORBA::ORB_ptr orb);
   // ctor
@@ -47,7 +44,7 @@ Test_i::shutdown ()
 const ACE_TCHAR *ior_output_file1 = ACE_TEXT("test1.ior");
 const ACE_TCHAR *ior_output_file2 = ACE_TEXT("test2.ior");
 
-// Parse command-line arguments.
+/// Parses command-line arguments.
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {

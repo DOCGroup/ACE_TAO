@@ -9,9 +9,6 @@
 
 class Test_i : public POA_Test
 {
-  // = TITLE
-  //   An implementation for the Test interface in test.idl
-  //
 public:
   Test_i (CORBA::ORB_ptr orb);
   // ctor
@@ -21,8 +18,8 @@ public:
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:
+  /// ORB used to shut down the server.
   CORBA::ORB_var orb_;
-  // The ORB
 };
 
 Test_i::Test_i (CORBA::ORB_ptr orb)
@@ -44,7 +41,7 @@ const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
 int protocol_chosen = 0;
 CORBA::ULong protocol_type = 0;
 
-// Parse command-line arguments.
+/// Parses command-line arguments.
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {

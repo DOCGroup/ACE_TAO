@@ -1,12 +1,8 @@
-
-//=============================================================================
 /**
  *  @file    param_test_i.h
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_I_H
 #define PARAM_TEST_I_H
@@ -24,7 +20,7 @@ public:
   /// destructor
   ~Coffee_i ();
 
-  // =methods for the attribute
+  /// Coffee attribute methods.
 
   /// get attribute
   virtual Coffee::Desc * description ();

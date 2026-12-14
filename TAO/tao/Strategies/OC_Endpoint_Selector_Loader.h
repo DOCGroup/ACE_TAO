@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   OC_Endpoint_Selector_Loader.h
  *
@@ -7,7 +6,6 @@
  *
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_OC_ENDPOINT_LOADER_H
 #define TAO_OC_ENDPOINT_LOADER_H

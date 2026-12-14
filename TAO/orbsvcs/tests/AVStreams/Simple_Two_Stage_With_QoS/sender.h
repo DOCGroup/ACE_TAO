@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    sender.h
  *
@@ -7,7 +6,6 @@
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include "orbsvcs/Naming/Naming_Client.h"
@@ -45,14 +43,7 @@ using SENDER_ENDPOINT_STRATEGY = TAO_AV_Endpoint_Reactive_Strategy_A
            TAO_VDev,
            AV_Null_MediaCtrl>;
 
-/**
- * @class Sender
- *
- * @brief Sender Application.
- *
- * Class is responsible for streaming (and pacing) data to a
- * receiver.
- */
+/// Configures and runs the AVStreams sender.
 class Sender
 {
 public:

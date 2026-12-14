@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    ub_struct_seq.h
  *
@@ -7,8 +5,6 @@
  *
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_UNBOUNED_STRUCT_SEQUENCE_H
 #define PARAM_TEST_UNBOUNED_STRUCT_SEQUENCE_H
@@ -20,7 +16,6 @@
 class Test_Struct_Sequence
 {
 public:
-  /// ctor
   Test_Struct_Sequence ();
 
   /// dtor
@@ -80,7 +75,6 @@ private:
 class Test_Unbounded_Struct_Sequence
 {
 public:
-  /// ctor
   Test_Unbounded_Struct_Sequence ();
 
   /// dtor

@@ -193,11 +193,10 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Size of data in Log = %d\n", retval));
 
-     // Disconnect from the EC
+      // Disconnect from the EC.
      this->consumer_->disconnect_push_consumer ();
 
-     // Destroy the EC....
-     //event_channel->destroy ();
+      // Destroy the event log.
      event_log->destroy ();
 
      // Deactivate this object...

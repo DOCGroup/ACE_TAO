@@ -576,7 +576,7 @@ test_unique_timer_heap_ids ()
 /**
  * @class Timer_Queue_Stack
  *
- * @brief Keeps track of the <Timer_Queue>s that we're going to test.
+ * @brief Keeps track of the @c Timer_Queues that we're going to test.
  *
  * This data structure is organized as a stack to make it easy to implement.
  */

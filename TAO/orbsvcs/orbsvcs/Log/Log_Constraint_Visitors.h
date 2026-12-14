@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   Log_Constraint_Visitors.h
  *
@@ -6,8 +5,6 @@
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  *  @author D A Hanvey <d.hanvey@qub.ac.uk>
  */
-//=============================================================================
-
 
 #ifndef TAO_LOG_CONSTRAINT_VISITORS_H
 #define TAO_LOG_CONSTRAINT_VISITORS_H
@@ -50,7 +47,7 @@ public:
 
   /**
    * Returns 1 if the offer satisfies the constraint
-   * represented by the the expression tree rooted at <root>, 0 if it
+   * represented by the expression tree rooted at @a root, 0 if it
    * doesn't. If an error occurs during process, the traversal
    * automatically fails.
    */

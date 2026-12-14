@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   Unknown_User_Exception.h
  *
@@ -7,8 +6,6 @@
  *  @author  Portions Copyright 1994-1995 by Sun Microsystems Inc.
  *  @author  Portions Copyright 1997-2003 by Washington University
  */
-//=============================================================================
-
 
 #ifndef TAO_UNKNOWN_USER_EXCEPTION_H
 #define TAO_UNKNOWN_USER_EXCEPTION_H
@@ -42,16 +39,13 @@ namespace CORBA
     : public CORBA::UserException
   {
   public:
-    /// Constructor.
     UnknownUserException ();
 
     /// Constructor.
     UnknownUserException (CORBA::Any& exception);
 
-    /// Copy constructor.
     UnknownUserException (UnknownUserException const& e);
 
-    /// Destructor.
     ~UnknownUserException () override;
 
     /// Return the any containing the user exception.

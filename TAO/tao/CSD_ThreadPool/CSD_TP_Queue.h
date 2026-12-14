@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    CSD_TP_Queue.h
  *
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
-
 #ifndef TAO_CSD_TP_QUEUE_H
 #define TAO_CSD_TP_QUEUE_H
 
@@ -55,7 +52,6 @@ namespace TAO
     class TAO_CSD_TP_Export TP_Queue
     {
     public:
-      /// Default Constructor.
       TP_Queue() = default;
 
       /// Destructor.

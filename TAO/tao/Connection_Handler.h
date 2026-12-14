@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file   Connection_Handler.h
  *
  *  @author Balachandran Natarajan  <bala@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_CONNECTION_HANDLER_H
 #define TAO_CONNECTION_HANDLER_H

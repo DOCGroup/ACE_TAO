@@ -1,6 +1,5 @@
 #ifndef ADDRESS_
 #define ADDRESS_
-//=============================================================================
 /**
  *  @file    address.h
  *
@@ -9,8 +8,6 @@
  *
  *  @author Peter E Mellquist
  */
-//=============================================================================
-
 
 /*===================================================================
   Copyright (c) 1996
@@ -27,8 +24,6 @@
   or implied. User hereby grants a royalty-free license to any and all
   derivatives based upon this software code base.
 =====================================================================*/
-
-//----[ includes ]-----------------------------------------------------
 // ACE OS Adaption layer
 #include "ace/os_include/netinet/os_in.h"
 #include "ace/os_include/os_netdb.h"
@@ -677,7 +672,6 @@ public:
   ///constructor with a GenAddress
   IpxSockAddress( const GenAddress &genaddr);
 
-  ///constructor with a IpxAddress
   /// default socket # is 0
   IpxSockAddress( const IpxAddress &ipxaddr);
 

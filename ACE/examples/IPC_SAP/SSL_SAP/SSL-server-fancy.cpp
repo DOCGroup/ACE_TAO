@@ -18,6 +18,7 @@
 // Forward declaration.
 class Handler;
 
+/// Creates the oneway or twoway handlers.
 class Handler_Factory
 {
 public:
@@ -53,9 +54,6 @@ private:
 /// Base class for the oneway and twoway handlers.
 class Handler : public ACE_Svc_Handler<ACE_SSL_SOCK_Stream, ACE_NULL_SYNCH>
 {
-  // = TITLE
-  //   Base class for the oneway and twoway handlers.
-
   friend class Handler_Factory;
   // The factory has special permission. (to access svc ()).
 
@@ -70,8 +68,8 @@ public:
 
 protected:
   Handler (ACE_SSL_SOCK_Stream *ssl_stream);
-  // Constructor.
 
+  /// Parses the header and allocates a buffer for subclass run methods.
   int parse_header_and_allocate_buffer (char *&buf,
                                         ACE_INT32 *len);
 
@@ -83,6 +81,7 @@ protected:
   virtual int svc ();
   // Template method entry point into the handler task.
 
+  /// Prints the results.
   virtual void print_results ();
 
   /// Total bytes received.

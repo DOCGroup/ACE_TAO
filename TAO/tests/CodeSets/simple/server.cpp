@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    server.cpp
  *
@@ -6,7 +5,6 @@
  *
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
 
 // IDL generated header
 #include "simpleS.h"
@@ -45,9 +43,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-// ------------------------------------------------------------
 // Servant for associated CORBA object
-// ------------------------------------------------------------
 class SimpleImpl : public POA_simple
 {
 public:
@@ -95,9 +91,7 @@ private:
   CORBA::ORB_var orb_;
 };
 
-// ------------------------------------------------------------
 // Main routine
-// ------------------------------------------------------------
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try

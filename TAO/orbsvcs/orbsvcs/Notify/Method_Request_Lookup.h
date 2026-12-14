@@ -112,7 +112,6 @@ class TAO_Notify_Serv_Export TAO_Notify_Method_Request_Lookup_No_Copy
   , public TAO_Notify_Method_Request
 {
 public:
-  /// Constructor
   TAO_Notify_Method_Request_Lookup_No_Copy (
     const TAO_Notify_Event* event,
     TAO_Notify_ProxyConsumer* proxy_consumer);

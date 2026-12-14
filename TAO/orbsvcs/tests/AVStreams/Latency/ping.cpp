@@ -181,8 +181,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-// ****************************************************************
-
 Ping_Recv::Ping_Recv ()
   :  TAO_FlowConsumer ("Ping",
                        ping_protocols,
@@ -261,8 +259,6 @@ Ping_Recv_Callback::handle_destroy ()
   ACE_DEBUG ((LM_DEBUG,"Ping_Recv_Callback::destroy\n"));
   return 0;
 }
-
-// ****************************************************************
 
 Pong_Send::Pong_Send ()
   :  TAO_FlowProducer ("Pong",

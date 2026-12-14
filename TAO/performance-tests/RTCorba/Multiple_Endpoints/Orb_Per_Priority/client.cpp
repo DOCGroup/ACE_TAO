@@ -12,18 +12,14 @@
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_unistd.h"
 
+/// Runs client threads and collects their throughput statistics.
 class Client : public ACE_Task_Base
 {
-  // = TITLE
-  //   Run the client thread
-  //
-  // = DESCRIPTION
-  //   Use the ACE_Task_Base class to run the client threads.
-  //
 public:
   Client ();
   // ctor
 
+  /// Sets the test attributes.
   void set (int niterations,
             int id,
             CORBA::ORB_ptr,
@@ -44,8 +40,8 @@ public:
 private:
   CORBA::ORB_ptr orb_;
 
+  /// Server reference used for invocations.
   Test_var server_;
-  // The server.
 
   int niterations_;
   // The number of iterations on each client thread.
@@ -53,6 +49,7 @@ private:
   int id_;
   // The application ID for this thread...
 
+  /// Per-thread throughput statistics.
   ACE_Throughput_Stats throughput_;
   // Keep throughput statistics on a per-thread basis
 

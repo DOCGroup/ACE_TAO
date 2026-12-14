@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Options.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Prashant Jain and Sumedh Mungee
  */
-//=============================================================================
-
 
 #ifndef ACE_BLOBBY_OPTIONS_H
 #define ACE_BLOBBY_OPTIONS_H

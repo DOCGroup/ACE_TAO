@@ -37,8 +37,6 @@ ACE_High_Res_Timer test_timer;
 
 
 
-/*******************************************************************/
-// Constructor for Synchronisers
 Synchronisers::Synchronisers ()
   : mutex_ (),
     condition_ (mutex_),

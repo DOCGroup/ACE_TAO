@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    QoS_Decorator.h
  *
  *  @author Vishal Kachroo <vishal@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef QOS_DECORATOR_H
 #define QOS_DECORATOR_H
@@ -120,7 +117,6 @@ public:
   /// Constructor.
   ACE_QoS_Decorator ();
 
-  /// Constructor.
   ACE_QoS_Decorator (ACE_Event_Handler *event_handler,
                      ACE_QoS_Session *qos_session,
                      ACE_Reactor *reactor = ACE_Reactor::instance ());

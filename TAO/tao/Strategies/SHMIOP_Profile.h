@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file     SHMIOP_Profile.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author  Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SHMIOP_PROFILE_H
 #define TAO_SHMIOP_PROFILE_H

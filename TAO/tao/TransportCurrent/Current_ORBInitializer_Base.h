@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    Current_ORBInitializer_Base.h
  *
  *  @author Iliyan Jeliazkov <iliyan@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef CURRENT_ORBINITIALIZER_BASE_H
 #define CURRENT_ORBINITIALIZER_BASE_H

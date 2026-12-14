@@ -1,4 +1,3 @@
-// ============================================================================
 /**
  *  @file   Event_Supplier.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author D A Hanvey (d.hanvey@qub.ac.uk)
  */
-// ============================================================================
 
 #ifndef EVENT_SUPPLIER_H
 #define EVENT_SUPPLIER_H
@@ -19,14 +17,13 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
+/**
+ * @brief Simple supplier object.
+ *
+ * This class is a supplier of events.
+ */
 class Supplier : public POA_CosEventComm::PushSupplier
 {
-  // = TITLE
-  //   Simple supplier object
-  //
-  // = DESCRIPTION
-  //   This class is a supplier of events.
-  //
 public:
   Supplier ();
   // Constructor

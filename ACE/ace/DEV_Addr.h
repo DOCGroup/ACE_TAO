@@ -1,10 +1,8 @@
-//==========================================================================
 /**
  *  @file    DEV_Addr.h
  *
  *  @author Gerhard Lenzer and Douglas C. Schmidt
  */
-//==========================================================================
 
 #ifndef ACE_DEV_ADDR_H
 #define ACE_DEV_ADDR_H

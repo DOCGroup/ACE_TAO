@@ -263,7 +263,7 @@ ACE_Module<ACE_SYNCH_USE, TIME_POLICY>::close_i (int which,
       delete task;
     }
 
-  // Set the tasks pointer to 0 so that we don't try to close()
+  // Set the tasks pointer to nullptr so that we don't try to close()
   // this object again if the destructor gets called.
   this->q_pair_[which] = 0;
 

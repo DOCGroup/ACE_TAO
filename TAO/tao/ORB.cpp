@@ -913,7 +913,6 @@ CORBA::ORB::resolve_initial_references (const char *name,
     }
 #endif
 
-  // -----------------------------------------------------------------
 
   if (CORBA::is_nil (result.in ()))
     {
@@ -926,7 +925,6 @@ CORBA::ORB::resolve_initial_references (const char *name,
   if (!CORBA::is_nil (result.in ()))
     return result._retn ();
 
-  // -----------------------------------------------------------------
 
   // Check ORBInitRef options.
 

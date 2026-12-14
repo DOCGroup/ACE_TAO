@@ -1,11 +1,9 @@
-//=============================================================================
 /**
  *  @file    Timer_Queue_Adapters.h
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu> and
  *          Carlos O'Ryan <coryan@uci.edu>
  */
-//=============================================================================
 
 #ifndef ACE_TIMER_QUEUE_ADAPTERS_H
 #define ACE_TIMER_QUEUE_ADAPTERS_H
@@ -62,7 +60,9 @@ public:
   /// ACE_Timer_List.
   /**
    * This timer gets dispatched via a signal, rather than by a user
-   * calling expire().  Note that interval timers are not implemented
+   * calling expire().
+   *
+   * @note Interval timers are not implemented
    * yet.
    */
   long schedule (TYPE type,
@@ -134,7 +134,6 @@ public:
   ACE_Thread_Timer_Queue_Adapter (ACE_Thread_Manager * = ACE_Thread_Manager::instance (),
                                   TQ* timer_queue = nullptr);
 
-  /// Destructor.
   ~ACE_Thread_Timer_Queue_Adapter () override;
 
   /// Schedule the timer according to the semantics of the @c TQ; wakes

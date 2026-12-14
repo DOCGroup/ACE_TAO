@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    Reconfig_Sched_Utils.cpp
  *
  *  @author  Chris Gill <cdgill@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_RECONFIG_SCHED_UTILS_C
 #define TAO_RECONFIG_SCHED_UTILS_C
@@ -20,12 +17,6 @@
 
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-///////////////////////////
-// struct TAO_RT_Info_Ex //
-///////////////////////////
-
-// Default Constructor.
 
 TAO_RT_Info_Ex::TAO_RT_Info_Ex ()
 {
@@ -175,8 +166,6 @@ TAO_RT_Info_Tuple::TAO_RT_Info_Tuple (const RtecScheduler::RT_Info &info)
 {
 }
 
-// Destructor.
-
 TAO_RT_Info_Tuple::~TAO_RT_Info_Tuple () = default;
 
 
@@ -195,13 +184,6 @@ TAO_RT_Info_Tuple::operator < (const TAO_RT_Info_Tuple &t)
 {
   return (this->period > t.period) ? true : false;
 }
-
-
-////////////////////////////////////////
-// class TAO_Reconfig_Scheduler_Entry //
-////////////////////////////////////////
-
-// Constructor.
 
 TAO_Reconfig_Scheduler_Entry::
 TAO_Reconfig_Scheduler_Entry (TAO_RT_Info_Ex &rt_info)
@@ -628,8 +610,7 @@ effective_period ()
   return this->effective_period_;
 }
 
-
-// Mutator for effective period of corresponding RT_Info.
+/// Mutator for effective period of corresponding RT_Info.
 
 void
 TAO_Reconfig_Scheduler_Entry::
@@ -638,8 +619,7 @@ effective_period (RtecScheduler::Period_t p)
   this->effective_period_ = p;
 }
 
-
-// Accessor for effective execution time of corresponding RT_Info.
+/// Accessor for effective execution time of corresponding RT_Info.
 
 CORBA::Long
 TAO_Reconfig_Scheduler_Entry::
@@ -648,8 +628,7 @@ effective_exec_multiplier ()
   return this->effective_exec_multiplier_;
 }
 
-
-// Mutator for effective execution time of corresponding RT_Info.
+/// Mutator for effective execution time of corresponding RT_Info.
 
 void
 TAO_Reconfig_Scheduler_Entry::
@@ -658,8 +637,6 @@ effective_exec_multiplier (CORBA::Long l)
   this->effective_exec_multiplier_ = l;
 }
 */
-
-///////////////////////////
 
 TAO_Reconfig_Sched_Entry_Visitor::~TAO_Reconfig_Sched_Entry_Visitor () = default;
 
@@ -846,18 +823,10 @@ enabled_state (RtecScheduler::RT_Info_Enabled_Type_t et)
   this->enabled_ = et;
 }
 
-
-////////////////////////////////////////////
-
 TAO_RT_Info_Tuple_Visitor::~TAO_RT_Info_Tuple_Visitor () = default;
 
-////////////////////////////////////////////
-// class TAO_Reconfig_Sched_Strategy_Base //
-////////////////////////////////////////////
-
-
-// Ordering function to compare the DFS finish times of
-// two RT_Info_Tuples
+/// Ordering function to compare the DFS finish times of
+/// two RT_Info_Tuples
 int
 TAO_Reconfig_Sched_Strategy_Base::comp_tuple_finish_times (const void *first, const void *second)
 {
@@ -928,8 +897,8 @@ TAO_Reconfig_Sched_Strategy_Base::comp_entry_finish_times (const void *first, co
   return 0;
 }
 
-// Determines whether or not an entry is critical, based on operation characteristics.
-// returns 1 if critical, 0 if not
+/// Determines whether or not an entry is critical, based on operation characteristics.
+/// Returns true if critical, false otherwise.
 
 int
 TAO_Reconfig_Sched_Strategy_Base::is_critical (TAO_Reconfig_Scheduler_Entry &rse)
@@ -940,8 +909,8 @@ TAO_Reconfig_Sched_Strategy_Base::is_critical (TAO_Reconfig_Scheduler_Entry &rse
          ? 1 : 0;
 }
 
-// Determines whether or not a tuple is critical, based on operation
-// characteristics.  returns 1 if critical, 0 if not
+/// Determines whether or not a tuple is critical, based on operation
+/// characteristics. Returns true if critical, false otherwise.
 
 int
 TAO_Reconfig_Sched_Strategy_Base::is_critical (TAO_RT_Info_Tuple &t)

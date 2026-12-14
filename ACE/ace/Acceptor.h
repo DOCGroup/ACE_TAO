@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    Acceptor.h
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_ACCEPTOR_H
 #define ACE_ACCEPTOR_H
@@ -207,7 +205,6 @@ protected:
    */
   virtual int activate_svc_handler (SVC_HANDLER *svc_handler);
 
-  // = Demultiplexing hooks.
   /// Perform termination activities when {this} is removed from the
   /// {reactor}.
   int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
@@ -217,7 +214,6 @@ protected:
   /// activates SVC_HANDLERs.
   int handle_input (ACE_HANDLE) override;
 
-  // = Dynamic linking hooks.
   /// Default version does no work and returns -1.  Must be overloaded
   /// by application developer to do anything meaningful.
   int init (int argc, ACE_TCHAR *argv[]) override;
@@ -441,7 +437,6 @@ protected:
    */
   virtual int activate_svc_handler (SVC_HANDLER *svc_handler);
 
-  // = Demultiplexing hooks.
   /// Perform termination activities when {this} is removed from the
   /// {Reactor}.
   virtual int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
@@ -535,7 +530,6 @@ public:
   using handler_type = SVC_HANDLER;
   using stream_type = typename SVC_HANDLER::stream_type;
 
-  /// Constructor.
   ACE_Oneshot_Acceptor ();
 
   /**
@@ -628,7 +622,6 @@ protected:
   int handle_timeout (const ACE_Time_Value &tv,
                               const void *arg) override;
 
-  // = Dynamic linking hooks.
   /// Default version does no work and returns -1.  Must be overloaded
   /// by application developer to do anything meaningful.
   int init (int argc, ACE_TCHAR *argv[]) override;
@@ -640,7 +633,6 @@ protected:
   /// Default version returns address info in {buf}.
   int info (ACE_TCHAR **, size_t) const override;
 
-  // = Service management hooks.
   /// Default version does no work and returns -1.  Must be overloaded
   /// by application developer to do anything meaningful.
   int suspend () override;

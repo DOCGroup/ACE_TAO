@@ -53,8 +53,8 @@ namespace TAO_Notify
     /// Destructor
     virtual ~Reconnection_Registry ();
 
-    //////////////////////////
-    // During normal operation
+    /// @name Normal operation
+    /// @{
 
     /// Add a new callback to the registry
     ::NotifyExt::ReconnectionRegistry::ReconnectionID register_callback (
@@ -64,19 +64,21 @@ namespace TAO_Notify
     void unregister_callback (::NotifyExt::ReconnectionRegistry::ReconnectionID id);
 
     CORBA::Boolean is_alive ();
+    /// @}
 
     //////////////////////
     // During topology save
     virtual void save_persistent (Topology_Saver& saver);
 
-    ///////////////////////////////////////
-    // During reload of persistent topology
+    /// @name Persistent topology reload
+    /// @{
 
     virtual Topology_Object* load_child (const ACE_CString & type,
       CORBA::Long id,
       const NVPList& attrs);
 
     void send_reconnect (CosNotifyChannelAdmin::EventChannelFactory_ptr dest_factory);
+    /// @}
 
   private:
     void release ();

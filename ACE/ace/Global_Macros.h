@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   Global_Macros.h
  *
@@ -8,7 +7,6 @@
  *
  *  This one is split from the famous OS.h
  */
-//=============================================================================
 
 #ifndef ACE_GLOBAL_MACROS_H
 #define ACE_GLOBAL_MACROS_H
@@ -64,8 +62,6 @@
 // noexcept(false) specification to specify that the operation can
 // throw an exception
 #define ACE_NOEXCEPT_FALSE noexcept(false)
-
-// ----------------------------------------------------------------
 
 // FUZZ: disable check_for_ACE_Guard
 
@@ -159,8 +155,6 @@
 #endif /* !ACE_READ_GUARD_RETURN */
 // FUZZ: enable check_for_ACE_Guard
 
-// ----------------------------------------------------------------
-
 #if defined(ACE_UNEXPECTED_RETURNS)
 
 /* Using ACE_UNEXPECTED_RETURNS is ill-advised because, in many cases,
@@ -189,8 +183,6 @@
   } while (0)
 
 #endif
-
-// ----------------------------------------------------------------
 
 # define ACE_DES_NOFREE(POINTER,CLASS) \
    do { \

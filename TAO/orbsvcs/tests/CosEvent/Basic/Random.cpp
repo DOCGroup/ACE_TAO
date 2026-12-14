@@ -41,8 +41,6 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
       CORBA::ORB_var orb =
         CORBA::ORB_init (argc, argv);
 
-      // ****************************************************************
-
       ACE_Arg_Shifter arg_shifter (argc, argv);
 
       while (arg_shifter.is_anything_left ())
@@ -102,8 +100,6 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
         poa->the_POAManager ();
       poa_manager->activate ();
 
-      // ****************************************************************
-
       TAO_CEC_EventChannel_Attributes attributes (poa.in (),
                                                   poa.in ());
       attributes.consumer_reconnect = 1;
@@ -115,8 +111,6 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
       CosEventChannelAdmin::EventChannel_var event_channel =
         ec_impl._this ();
 
-      // ****************************************************************
-
       // Obtain the consumer admin..
       this->consumer_admin_ =
         event_channel->for_consumers ();
@@ -125,11 +119,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
       this->supplier_admin_ =
         event_channel->for_suppliers ();
 
-      // ****************************************************************
-
       this->supplier_.connect (this->supplier_admin_.in ());
-
-      // ****************************************************************
 
       ACE_NEW_RETURN (this->consumers_,
                       RND_Consumer*[this->nconsumers_],
@@ -143,8 +133,6 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
           CORBA::Object_var obj =
             this->consumers_[i]->_this ();
         }
-
-      // ****************************************************************
 
       ACE_NEW_RETURN (this->suppliers_,
                       RND_Supplier*[this->nsuppliers_],
@@ -171,8 +159,6 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 
       ACE_Thread_Manager::instance ()->wait ();
 
-      // ****************************************************************
-
       {
         for (int k = 0; k != this->nsuppliers_; ++k)
           {
@@ -183,13 +169,9 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
         this->suppliers_ = 0;
       }
 
-      // ****************************************************************
-
       // We destroy now to verify that the callbacks work and do not
       // produce any problems.
       event_channel->destroy ();
-
-      // ****************************************************************
 
       {
         for (int k = 0; k != this->nconsumers_; ++k)
@@ -201,15 +183,9 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
         this->consumers_ = 0;
       }
 
-      // ****************************************************************
-
       deactivate_servant (&ec_impl);
 
-      // ****************************************************************
-
       poa->destroy (true, true);
-
-      // ****************************************************************
 
       orb->destroy ();
     }
@@ -304,8 +280,6 @@ RND_Driver::event (const CORBA::Any &e)
   this->timer (e);
 }
 
-// ****************************************************************
-
 void
 RND_Consumer::connect (CosEventChannelAdmin::ConsumerAdmin_ptr admin)
 {
@@ -347,8 +321,6 @@ void
 RND_Consumer::disconnect_push_consumer ()
 {
 }
-
-// ****************************************************************
 
 void
 RND_Supplier::connect (CosEventChannelAdmin::SupplierAdmin_ptr admin)

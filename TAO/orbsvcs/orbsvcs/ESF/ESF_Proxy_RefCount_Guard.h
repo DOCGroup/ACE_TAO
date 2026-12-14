@@ -38,7 +38,6 @@ template<class EVENT_CHANNEL, class PROXY>
 class TAO_ESF_Proxy_RefCount_Guard
 {
 public:
-  /// Constructor
   TAO_ESF_Proxy_RefCount_Guard (CORBA::ULong &refcount,
                                 EVENT_CHANNEL *ec,
                                 PROXY *proxy);

@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    CC_client.h
  *
@@ -8,8 +6,6 @@
  *
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 
@@ -51,7 +47,6 @@ public:
   /// Default constructor.
   CC_Client ();
 
-  /// Destructor.
   ~CC_Client ();
 
   /// Run the test.

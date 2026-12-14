@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  * @file Object_Factory_i.h
  *
@@ -8,7 +7,6 @@
  * @author Carlos O'Ryan <coryan@uci.edu>
  * @author Priyanka Gontla <gontla_p@ociweb.com>
  */
-//=============================================================================
 
 #ifndef OBJECT_FACTORY_I_H
 #define OBJECT_FACTORY_I_H
@@ -21,7 +19,6 @@
 class Object_Factory_i : public virtual POA_Gateway::Object_Factory
 {
  public:
-  /// Constructor
   Object_Factory_i (CORBA::ORB_ptr orb,
                     PortableServer::POA_ptr gateway_poa);
 

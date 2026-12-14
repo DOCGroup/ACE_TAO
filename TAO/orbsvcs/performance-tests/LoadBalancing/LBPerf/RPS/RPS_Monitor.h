@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file RPS_Monitor.h
  *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_RPS_MONITOR_H
 #define TAO_RPS_MONITOR_H
@@ -57,7 +54,6 @@ public:
   /// @}
 
 protected:
-  /// Destructor
   /**
    * Protected destructor to enforce proper memory management through
    * reference counting.

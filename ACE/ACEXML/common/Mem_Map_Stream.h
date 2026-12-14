@@ -164,7 +164,7 @@ private:
   char *recv_pos_;
 
   /**
-   *  Pointer to the address where the next <get_char> method will
+   *  Pointer to the address where the next @c get_char() call will
    *  start.
    */
   char *get_pos_;

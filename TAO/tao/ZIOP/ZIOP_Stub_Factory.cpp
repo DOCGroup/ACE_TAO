@@ -28,9 +28,6 @@ TAO_ZIOP_Stub_Factory::create_stub (const char *repository_id,
   return retval;
 }
 
-
-// ****************************************************************
-
 ACE_STATIC_SVC_DEFINE (TAO_ZIOP_Stub_Factory,
                        ACE_TEXT ("ZIOP_Stub_Factory"),
                        ACE_SVC_OBJ_T,

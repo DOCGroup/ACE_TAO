@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    helper.h
  *
@@ -8,8 +6,6 @@
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef HELPER_H
 #define HELPER_H
@@ -21,7 +17,6 @@
 class Generator
 {
 public:
-  /// constructor
   Generator ();
 
   /// destructor

@@ -1,12 +1,8 @@
-//=============================================================================
 /**
  *  @file    DynValue_i.h
  *
  *  @author simon dot massey at prismtech dot com
  */
-//=============================================================================
-
-
 #ifndef TAO_DYNVALUE_I_H
 #define TAO_DYNVALUE_I_H
 #include /**/ "ace/pre.h"
@@ -35,7 +31,6 @@ class TAO_DynamicAny_Export TAO_DynValue_i
     public virtual TAO_DynValueCommon_i
 {
 public:
-  /// Constructor.
   explicit TAO_DynValue_i (CORBA::Boolean allow_truncation = true);
 
   /// Destructor.

@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    server.cpp
  *
@@ -8,8 +6,6 @@
  *  @author Reading
  *  @author MA.  Used with permission ofAddison-Wesley.Modified for TAO by Mike Moran <mm4@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include <ace/streams.h>
 #include <strstream>
@@ -117,8 +113,6 @@ set_loc (const char * loc)
   assert (ICP_set (m_anum, "location", loc) == 0);
 }
 
-// Constructor.
-
 Thermometer_impl::
 Thermometer_impl (CCS::AssetType anum) : m_anum (anum)
 {
@@ -182,7 +176,6 @@ Thermometer_impl::location (const char *loc)
   set_loc (loc);
 }
 
-//----------------------------------------------------------------
 
 // Helper function to get a thermostat's nominal temperature.
 
@@ -306,8 +299,6 @@ Controller_impl (PortableServer::POA_ptr poa,
   //    throw 0;
   //}
 }
-
-// Destructor
 
 Controller_impl::
 ~Controller_impl ()
@@ -650,7 +641,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         = PortableServer::string_to_ObjectId (Controller_oid);
       obj = ccs_poa->create_reference_with_id (oid.in (), "IDL:acme.com/CCS/Controller:1.0");
 
-      // Write a reference for the controller to stdout.
+      // Write a reference for the controller to the output file.
       CORBA::String_var str = orb->object_to_string (obj.in ());
       cout << str.in () << std::endl << std::endl;
 

@@ -88,7 +88,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->shutdown (false);
 
-      //orb->destroy ();
     }
   catch (const Web_Server::Error_Result& exc)
     {

@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file     GIOP_Message_State.h
  *
@@ -9,7 +8,6 @@
  *  @author  Balachandran Natarajan <bala@cs.wustl.edu>
  *  @author  Johnny Willemsen <jwillemsen@remedy.nl>
  */
-//=============================================================================
 #ifndef TAO_GIOP_MESSAGE_STATE_H
 #define TAO_GIOP_MESSAGE_STATE_H
 
@@ -105,7 +103,7 @@ private:
   /// In byte_order!
   CORBA::ULong payload_size_ {0};
 
-  /// (Requests and Replys)
+  /// Requests and replies.
   /// A value of zero indicates that this message does not have any
   /// fragments.  A value of non-zero indicates that it does have
   /// fragments.

@@ -178,8 +178,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       my_test->finish ();
 
-      /* Shut down */
-
       orb->destroy ();
 
       ACE_DEBUG ((LM_DEBUG, "Client (%P.%t) completed test successfully\n", id));

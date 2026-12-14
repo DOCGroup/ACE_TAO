@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    ub_any_seq.h
  *
@@ -7,8 +5,6 @@
  *
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_UNBOUNDED_ANY_SEQUENCE_H
 #define PARAM_TEST_UNBOUNDED_ANY_SEQUENCE_H
@@ -19,7 +15,6 @@
 class Test_AnySeq
 {
 public:
-  /// ctor
   Test_AnySeq ();
 
   /// dtor

@@ -81,7 +81,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       req->send_deferred ();
       ACE_DEBUG ((LM_INFO, "(%P|%t) - Discarding request and waiting 5 seconds\n"));
 
-      // simulate a lot of other activity messing up dynamic memory
+      // Simulate other activity that exercises dynamic memory management.
       req = CORBA::Request::_nil ();
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) - discarded\n"));
       for (int i=0; i<50 ;++i)

@@ -1,4 +1,3 @@
-// =========================================================================
 /**
  *  @file    Dev_Poll_Reactor.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-// =========================================================================
-
 
 #ifndef ACE_DEV_POLL_REACTOR_H
 #define ACE_DEV_POLL_REACTOR_H
@@ -49,7 +46,6 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Sig_Handler;
 class ACE_Dev_Poll_Reactor;
 
-// ---------------------------------------------------------------------
 
 /**
  * @class ACE_Dev_Poll_Reactor_Notify
@@ -203,7 +199,6 @@ protected:
 #endif /* ACE_HAS_REACTOR_NOTIFICATION_QUEUE */
 };
 
-// ---------------------------------------------------------------------
 
 /**
  * @class ACE_Dev_Poll_Reactor
@@ -289,8 +284,6 @@ class ACE_Export ACE_Dev_Poll_Reactor : public ACE_Reactor_Impl
     ACE_ALLOC_HOOK_DECLARE;
   };
 
-
-  // ---------------------------------------------------------------------
 
   /**
    * @class Handler_Repository
@@ -605,8 +598,8 @@ public:
 
   /**
    * Removes all handles in @a handle_set.  If @a mask ==
-   * ACE_Event_Handler::DONT_CALL then the <handle_close> method of
-   * the associated <event_handler>s is not invoked.
+   * ACE_Event_Handler::DONT_CALL then the @c handle_close method of
+   * the associated @c event_handlers is not invoked.
    */
   int remove_handler (const ACE_Handle_Set &handle_set,
                               ACE_Reactor_Mask mask) override;
@@ -1168,7 +1161,6 @@ protected:
 class ACE_Dev_Poll_Handler_Guard
 {
 public:
-  /// Constructor
   /**
    * The constructor checks to see if @a eh is a reference-counted handler and
    * remember that for later. If @a eh is reference counted, its reference
@@ -1179,7 +1171,6 @@ public:
    */
   ACE_Dev_Poll_Handler_Guard (ACE_Event_Handler *eh, bool do_incr = true);
 
-  /// Destructor
   /**
    * The destructor decrements the reference count on the event
    * handler corresponding to the given handle.

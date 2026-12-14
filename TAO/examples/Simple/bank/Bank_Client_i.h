@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Bank_Client_i.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef BANK_CLIENT_I_H
 #define BANK_CLIENT_I_H

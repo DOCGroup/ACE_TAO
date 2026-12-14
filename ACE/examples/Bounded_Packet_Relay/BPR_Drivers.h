@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    BPR_Drivers.h
  *
@@ -6,10 +5,11 @@
  *  the different possible implementations of the Timer_Queue based
  *  bounded packet relay example.
  *
- *  @author Chris Gill           <cdgill@cs.wustl.edu>  and Douglas C. Schmidt   <d.schmidt@vanderbilt.edu> Based on the Timer Queue Test example written by Carlos O'Ryan        <coryan@cs.wustl.edu>  and Douglas C. Schmidt   <d.schmidt@vanderbilt.edu> and Sergio Flores-Gaitan <sergio@cs.wustl.edu>
+ *  @author Chris Gill <cdgill@cs.wustl.edu> and Douglas C. Schmidt
+ *          <d.schmidt@vanderbilt.edu>. Based on Timer Queue Test by Carlos O'Ryan
+ *          <coryan@cs.wustl.edu>, Douglas C. Schmidt <d.schmidt@vanderbilt.edu>,
+ *          and Sergio Flores-Gaitan <sergio@cs.wustl.edu>.
  */
-//=============================================================================
-
 
 #ifndef _BPR_DRIVERS_H_
 #define _BPR_DRIVERS_H_
@@ -64,7 +64,6 @@ public:
   /// Command entry point type definition.
   using ACTION = int (Bounded_Packet_Relay::*) (void *);
 
-  /// Constructor.
   Bounded_Packet_Relay (ACE_Thread_Manager *input_task_mgr,
                         Input_Device_Wrapper_Base *input_wrapper,
                         Output_Device_Wrapper_Base *output_wrapper);
@@ -85,8 +84,6 @@ public:
 
   /// Requests a report of statistics from the last transmission.
   int report_statistics ();
-
-  // = Command accessible entry points.
 
   /// Public entry point to which to push input.
   int receive_input (void *);

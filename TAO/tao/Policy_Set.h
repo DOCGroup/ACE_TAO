@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   Policy_Set.h
  *
@@ -9,7 +8,6 @@
  *  @author Frank Hunleth (fhunleth@cs.wustl.edu)
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
 
 #ifndef TAO_POLICY_SET_H
 #define TAO_POLICY_SET_H
@@ -44,7 +42,6 @@ public:
   /// Copy constructor.
   TAO_Policy_Set (const TAO_Policy_Set &rhs);
 
-  /// Destructor
   ~TAO_Policy_Set ();
 
   /// Copy the state from @a source, it uses the copy() operator to

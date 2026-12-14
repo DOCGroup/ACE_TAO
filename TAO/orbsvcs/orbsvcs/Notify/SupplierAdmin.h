@@ -39,7 +39,6 @@ class TAO_Notify_Serv_Export TAO_Notify_SupplierAdmin
 public:
   using Ptr = TAO_Notify_Refcountable_Guard_T< TAO_Notify_SupplierAdmin >;
 
-  /// Constructor
   TAO_Notify_SupplierAdmin ();
 
   /// Destructor

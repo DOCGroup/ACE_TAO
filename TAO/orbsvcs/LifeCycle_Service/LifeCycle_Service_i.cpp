@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    LifeCycle_Service_i.cpp
  *
@@ -7,8 +5,6 @@
  *
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #include "orbsvcs/Log_Macros.h"
 #include "ace/Get_Opt.h"
@@ -17,7 +13,6 @@
 
 #include "LifeCycle_Service_i.h"
 
-// Constructor
 Life_Cycle_Service_i::Life_Cycle_Service_i (int debug_level)
   : factory_trader_ptr_ (nullptr),
     debug_level_ (debug_level)

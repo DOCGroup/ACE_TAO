@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   CEC_TypedEventChannel.h
  *
@@ -7,7 +6,6 @@
  * A new implementation of the COS Typed Event Channel, based on
  * the untyped version by Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
 
 #ifndef TAO_CEC_TYPEDEVENTCHANNEL_H_
 #define TAO_CEC_TYPEDEVENTCHANNEL_H_
@@ -84,7 +82,7 @@ public:
 
   /**
    * If not zero the event channel will deactive its Impl and call
-   * orb->shutdown(0), when destroy is invoked.
+   * orb->shutdown(false), when destroy is invoked.
    */
   int destroy_on_shutdown;
 
@@ -133,7 +131,6 @@ public:
                              TAO_CEC_Factory *factory = nullptr,
                              int own_factory = 0);
 
-  /// Destructor
   ~TAO_CEC_TypedEventChannel () override;
 
   /// Start the internal threads (if any), etc.

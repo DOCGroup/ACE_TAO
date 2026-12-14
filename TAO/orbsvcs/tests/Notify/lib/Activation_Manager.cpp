@@ -201,7 +201,6 @@ TAO_Notify_Tests_Activation_Manager::dump_stats (int dump_samples)
         }
     }
 
-  // dump consumers
   TAO_Notify_Tests_PeriodicConsumer_Iterator cons_iter(this->consumer_map_);
 
   TAO_Notify_Tests_PeriodicConsumer_Entry* cons_entry;

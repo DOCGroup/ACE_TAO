@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    Non_Servant_Upcall.h
  *
  *  @author Irfan Pyarali
  */
-//=============================================================================
-
 #ifndef TAO_NONSERVANT_UPCALL_H
 #define TAO_NONSERVANT_UPCALL_H
 
@@ -49,7 +46,6 @@ namespace TAO
       /// Constructor.
       Non_Servant_Upcall (::TAO_Root_POA &poa);
 
-      /// Destructor.
       ~Non_Servant_Upcall ();
 
       ::TAO_Root_POA &poa () const;

@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    CosEventChannelFactory_i.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_COSEVENTCHANNELFACTORY_I_H
 #define TAO_COSEVENTCHANNELFACTORY_I_H
@@ -40,7 +37,7 @@ public:
    *    raise exceptions, but I'm undecided.
    * @@ Pradeep: when is the child poa destroyed? Maybe we should add
    *    a destroy() method to the factory interface (in IDL).
-   * @@ Carlos: if we add a <destroy> to the factory, any client will be
+   * @@ Carlos: if we add a @c destroy() operation to the factory, any client will be
    * able to destroy the factory!
    * @@ Pradeep: it could be a method of the Factory_i class, it
    *    doesn't have to be exposed through the IDL interface. Anyway,

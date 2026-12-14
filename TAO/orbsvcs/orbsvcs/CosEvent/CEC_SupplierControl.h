@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   CEC_SupplierControl.h
  *
@@ -8,8 +7,6 @@
  *
  * http://doc.ece.uci.edu/~coryan/EC/
  */
-//=============================================================================
-
 
 #ifndef TAO_CEC_SUPPLIERCONTROL_H
 #define TAO_CEC_SUPPLIERCONTROL_H
@@ -51,7 +48,6 @@ namespace CORBA
 class TAO_Event_Serv_Export TAO_CEC_SupplierControl
 {
 public:
-  /// Constructor
   TAO_CEC_SupplierControl () = default;
 
   /// destructor...

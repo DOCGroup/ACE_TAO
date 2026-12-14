@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file     client.cpp
  *
@@ -7,8 +5,6 @@
  *
  *  @author  Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_string.h"

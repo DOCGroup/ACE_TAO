@@ -72,6 +72,7 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 
 class FE_Declarator;
 
+/// List of FE_Declarator nodes.
 class TAO_IDL_FE_Export UTL_DeclList : public UTL_List
 {
 public:

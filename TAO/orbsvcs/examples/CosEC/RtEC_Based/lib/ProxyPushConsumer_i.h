@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   ProxyPushConsumer_i.h
  *
@@ -7,8 +6,6 @@
  * This has the implementation of the
  * CosEventChannelAdmin::ProxyPushConsumer interface.
  */
-//=============================================================================
-
 
 #ifndef _PROXYPUSHCONSUMER_I_H
 #define _PROXYPUSHCONSUMER_I_H
@@ -31,19 +28,6 @@ class TAO_CosEC_PushSupplierWrapper;
 class TAO_RTEC_COSEC_Export TAO_CosEC_ProxyPushConsumer_i :
   public virtual POA_CosEventChannelAdmin::ProxyPushConsumer
 {
-  // = TITLE
-  //   class TAO_CosEC_ProxyPushConsumer_i implements the ProxyPushConsumer
-  //   interface.
-  //
-  // = DESCRIPTION
-  //   This implementation of the ProxyPushConsumer uses the
-  //   RtecEventChannelAdmin::ProxyPushConsumer.
-  //
-  //   NOTE:  RtecEventChannelAdmin::ProxyPushConsumer::push method is
-  //   passed a RtecEventComm::EventSet.The <EventHeader> field in that is
-  //   initialized using the  the 1st <publications> from the <SupplierQOS>.
-  //   so we assume that publications[0] is initialized.
-  //
 public:
   /// Constructor.
   TAO_CosEC_ProxyPushConsumer_i (const RtecEventChannelAdmin::SupplierQOS &qos,

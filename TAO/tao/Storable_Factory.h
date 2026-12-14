@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  * @file  Storable_Factory.h
  *
  * @author Byron Harris <harrisb@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_STORABLE_FACTORY_H
 #define TAO_STORABLE_FACTORY_H
@@ -31,12 +29,14 @@ namespace TAO
 
     virtual ~Storable_Factory();
 
-    // Factory Methods
+    /// @name Factory methods
+    /// @{
 
     virtual Storable_Base *create_stream(const ACE_CString & file,
                                          const char * mode,
                                          bool use_backup =
                                          Storable_Base::use_backup_default) = 0;
+    /// @}
   };
 }
 

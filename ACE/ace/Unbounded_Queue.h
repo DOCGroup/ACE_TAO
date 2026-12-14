@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file Unbounded_Queue.h
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_UNBOUNDED_QUEUE_H
 #define ACE_UNBOUNDED_QUEUE_H
@@ -163,19 +161,16 @@ public:
    */
   ACE_Unbounded_Queue (ACE_Allocator *alloc = nullptr);
 
-  /// Copy constructor.
   /**
    * Initialize the queue to be a copy of the provided queue.
    */
   ACE_Unbounded_Queue (const ACE_Unbounded_Queue<T> &);
 
-  /// Assignment operator.
   /**
    * Perform a deep copy of rhs.
    */
   void operator= (const ACE_Unbounded_Queue<T> &);
 
-  /// Destructor.
   /**
    * Clean up the memory for the queue.
    */

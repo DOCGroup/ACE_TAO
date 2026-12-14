@@ -52,9 +52,7 @@ private:
   ACE_Unbounded_Queue<void *> queue_;
 };
 
-
-// = Underlying implementation class.
-
+/// Implementation of JAWS_Config_File.
 
 class JAWS_Config_File_Impl
 {

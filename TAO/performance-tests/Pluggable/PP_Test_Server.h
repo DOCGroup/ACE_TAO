@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    PP_Test_Server.h
  *
@@ -8,8 +6,6 @@
  *
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef _PP_TEST_SERVER_H
 #define _PP_TEST_SERVER_H
@@ -39,7 +35,6 @@ public:
   /// Default constructor
   PP_Test_Server ();
 
-  /// Destructor
   ~PP_Test_Server ();
 
   /// Initialize the server state - parsing arguments, etc.

@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  * @file SL3_SecurityManager.h
  *
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SL3_SECURITY_MANAGER_H
 #define TAO_SL3_SECURITY_MANAGER_H
@@ -67,7 +64,6 @@ namespace TAO
       /// @}
 
     protected:
-      /// Destructor
       /**
        * Protected destructor to enforce proper memory management
        * through the reference counting mechanism.

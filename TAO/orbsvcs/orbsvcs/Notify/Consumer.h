@@ -170,7 +170,6 @@ protected:
   /// Cancel timer
   void cancel_timer ();
 
-  ///= Protected Data Members
 protected:
   Request_Queue& pending_events();
 

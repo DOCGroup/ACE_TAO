@@ -154,7 +154,6 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
       this->consumer_->disconnect_push_consumer ();
 
       // Destroy the EC....
-      //event_channel->destroy ();
       event_log->destroy ();
 
       // Deactivate this object...

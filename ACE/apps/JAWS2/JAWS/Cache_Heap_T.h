@@ -31,6 +31,7 @@ public:
   size_t size () const;
   size_t maxsize () const;
 
+  /// Grow or shrink the heap. Return 0 on success and -1 on error.
   int maxsize (Cache_Manager *cm, size_t new_maxsize);
 
   /// Insert an object into the heap.

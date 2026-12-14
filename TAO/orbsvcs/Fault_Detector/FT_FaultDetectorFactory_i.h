@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    FT_FaultDetectorFactory_i.h
  *
@@ -9,7 +8,6 @@
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 
 #ifndef FT_FAULTDETECTORFACTORY_I_H_
 #define FT_FAULTDETECTORFACTORY_I_H_
@@ -90,14 +88,8 @@ namespace TAO
     //////////////////////
     // non-CORBA interface
   public:
-    /**
-     * Default constructor.
-     */
     FT_FaultDetectorFactory_i ();
 
-    /**
-     * Virtual destructor.
-     */
     ~FT_FaultDetectorFactory_i () override;
 
     /**
@@ -170,9 +162,9 @@ namespace TAO
 
     CORBA::Boolean is_alive () override;
 
-    /////////////////////////
-    // Implementation methods
   private:
+    /// @name Implementation methods
+    /// @{
     FT_FaultDetectorFactory_i (FT_FaultDetectorFactory_i const &) = delete;
     FT_FaultDetectorFactory_i (FT_FaultDetectorFactory_i &&) = delete;
     FT_FaultDetectorFactory_i & operator= (FT_FaultDetectorFactory_i const &) = delete;
@@ -192,6 +184,7 @@ namespace TAO
      * Clean house for factory shut down.
      */
     void shutdown_i ();
+    /// @}
 
     ///////////////
     // Data Members

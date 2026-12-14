@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Echo_Client_i.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef ECHO_CLIENT_I_H
 #define ECHO_CLIENT_I_H

@@ -27,7 +27,6 @@ public:
   /// Constructor
   TAO_Notify_Tests_Relay_Consumer (ACE_CString& destination);
 
-  /// Destructor
   ~TAO_Notify_Tests_Relay_Consumer ();
 
   /// Connect using options parsed and set initial QoS.

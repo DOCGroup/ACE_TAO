@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    FT_Notifier_i.cpp
  *
@@ -6,7 +5,6 @@
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 
 #include "orbsvcs/Log_Macros.h"
 #include "FT_Notifier_i.h"

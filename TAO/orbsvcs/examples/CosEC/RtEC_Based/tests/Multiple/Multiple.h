@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   Multiple.h
  *
@@ -6,8 +5,6 @@
  *
  * This is a test class for the Cos Event Service.
  */
-//=============================================================================
-
 
 #ifndef COSECMULTIPLE_H
 #define COSECMULTIPLE_H
@@ -17,6 +14,9 @@
 #include "orbsvcs/CosNamingC.h"
 #include "orbsvcs/CosEventChannelAdminC.h"
 
+/**
+ * @brief Base class for suppliers and consumers using the Cos Event Service.
+ */
 class Multiple
 {
  public:

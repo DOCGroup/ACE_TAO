@@ -43,8 +43,8 @@ public:
   }
 
 private:
+  /// The ORB used by this servant.
   CORBA::ORB_var orb_;
-  // The ORB
 };
 
 

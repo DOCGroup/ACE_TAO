@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  * @file SL3_CredentialsCurator.h
  *
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SL3_CREDENTIALS_CURATOR_H
 #define TAO_SL3_CREDENTIALS_CURATOR_H
@@ -78,7 +75,6 @@ namespace TAO
                                                          ACE_Null_Mutex>;
       using Credentials_Iterator = Credentials_Table::iterator;
 
-      /// Constructor
       CredentialsCurator ();
 
       static CredentialsCurator_ptr _duplicate (CredentialsCurator_ptr obj);

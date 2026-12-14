@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    Scheduler_Generic.h
  *
  *  @author David Levine
  */
-//=============================================================================
-
 
 #ifndef SCHEDULER_INTERNAL_H
 #define SCHEDULER_INTERNAL_H
@@ -111,10 +108,8 @@ private:
   /// This protects access to the scheduler during configuration runs.
   LOCK lock_;
 
-
-  ///////////////////////////////////////
-  // member functions for internal use //
-  ///////////////////////////////////////
+  /// @name Internal scheduler operations
+  /// @{
 
   /// Prepare for another schedule computation, but do not
   /// disturb the "output" (priorities that have already been assigned).
@@ -122,6 +117,7 @@ private:
 
   /// Display the schedule, task-by-task.
   void print_schedule ();
+  /// @}
 
   Scheduler_Generic (const Scheduler_Generic &) = delete;
   Scheduler_Generic (Scheduler_Generic &&) = delete;
@@ -133,5 +129,3 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 
 #include /**/ "ace/post.h"
 #endif /* SCHEDULER_INTERNAL_H */
-
-// EOF

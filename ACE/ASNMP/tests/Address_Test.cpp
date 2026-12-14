@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    Address_Test.cpp
  *
@@ -9,7 +7,6 @@
  *
  *  @author Michael R. MacFaden <mrm@cisco.com>
  */
-//=============================================================================
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 Copyright 1997 Cisco Systems, Inc.
@@ -46,11 +43,11 @@ static void TestGenAddr()
   // the constructors and destructors
   GenAddress *ga1 = new GenAddress("1.2.3.4"); // use ipv4 address
   ACE_ASSERT(ga1->valid() == 1);
-  GenAddress ga2(*ga1); // copy constructor;
+  GenAddress ga2(*ga1);
   ACE_ASSERT(ga2.valid() == 1);
   GenAddress ga3("localhost");
   ACE_ASSERT(ga3.valid() == 1);
-  GenAddress ga4; // default constructor
+  GenAddress ga4;
   ACE_ASSERT(ga4.valid() == 0);
   GenAddress ga5; // default constructor
   ACE_ASSERT(ga5.valid() == 0);
@@ -341,7 +338,6 @@ static void TestIpxAddress()
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpxAddress:xa7(\"01234567-012345-6789AB\") [%s]\n",
     xa7.to_string()));
 
-  // assignment
   xa1 = xa3;
   ACE_ASSERT(xa1 == xa3);
   MacAddress mac;

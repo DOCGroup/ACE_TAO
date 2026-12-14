@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    Process.h
  *
  *  @author Tim Harrison <harrison@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef ACE_PROCESS_H
 #define ACE_PROCESS_H
@@ -61,7 +59,8 @@ protected:
   /// @todo These sizes should be taken from the appropriate
   /// POSIX/system header files and/or defined dynamically.
   static constexpr int MAX_COMMAND_LINE_OPTIONS = 128;
-  static constexpr int ENVIRONMENT_BUFFER = 16 * 1024; // 16K
+  /// Default environment buffer size (16K).
+  static constexpr int ENVIRONMENT_BUFFER = 16 * 1024;
   static constexpr int MAX_ENVIRONMENT_ARGS = 512;
 
 public:
@@ -76,7 +75,6 @@ public:
                        size_t max_env_args = MAX_ENVIRONMENT_ARGS,
                        size_t max_cmdline_args = MAX_COMMAND_LINE_OPTIONS);
 
-  /// Destructor.
   ~ACE_Process_Options ();
 
   // = Methods to set process creation options portably.
@@ -96,7 +94,7 @@ public:
    *       on Windows. Socket handles require an alternate mechanism to pass;
    *       see http://msdn.microsoft.com/en-us/library/ms741565(v=VS.85).aspx
    *
-   * @return 0 on success, -1 on failure.
+   * Returns 0 on success and -1 on failure.
    */
   int set_handles (ACE_HANDLE std_in,
                    ACE_HANDLE std_out = ACE_INVALID_HANDLE,
@@ -178,7 +176,7 @@ public:
    */
   void process_name (const ACE_TCHAR *name);
 
-  /// Return the process_name.  If the <process_name(name)> set
+  /// Return the process name. If the @c process_name(name) set
   /// method is not called, this method will return argv[0].
   const ACE_TCHAR *process_name ();
 
@@ -206,11 +204,12 @@ public:
   /// command_line_argv(), this is a single string of space separated
   /// arguments independent of which form of command_line() was used to
   /// create it.  After a call to command_line_argv(), this is a list of
-  /// strings each terminated by '\0'.  [Note: spawn() will call
-  /// command_line_argv().]  The total length of all these strings is the
+  /// strings each terminated by '\0'.
+  /// The total length of all these strings is the
   /// same as the single string in the prior case and can be obtained by
   /// providing max_len. @arg max_len, if non-zero, provides a location
   /// into which the total length of the command line buffer is returned.
+  /// @note The spawn() method calls command_line_argv().
   ACE_TCHAR *command_line_buf (size_t *max_len = nullptr);
 
   /**
@@ -505,7 +504,6 @@ public:
   /// Default construction.  Use ACE_Process::spawn() to start a process.
   ACE_Process ();
 
-  /// Destructor.
   virtual ~ACE_Process ();
 
   /**

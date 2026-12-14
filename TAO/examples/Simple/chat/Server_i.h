@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Server_i.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef SERVER_I_H
 #define SERVER_I_H
@@ -25,7 +22,6 @@
 class Server_i
 {
 public:
-  /// Constructor.
   Server_i ();
 
   /// Destructor.

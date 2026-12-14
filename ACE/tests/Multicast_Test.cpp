@@ -1,35 +1,27 @@
-// ============================================================================
-//
-// = LIBRARY
-//    tests
-//
-// = DESCRIPTION
-//    This program tests ACE_SOCK_Dgram_Mcast class.
-//    It specifically tests subscribing to multiple groups on the same socket
-//    on one or more physical interfaces (if available).
-//
-//    The test can be run as a producer, consumer, or both producer/consumer
-//    (default).  The test requires at least two (2) multicast groups which can
-//    be configured as command line options.  The consumer subscribes to a
-//    single group per instance and an additional instance tries to subscribe
-//    to all groups on a single socket (if the ACE_SOCK_Dgram_Mcast instance
-//    bind()'s the first address to the socket, additional joins will fail).
-//    The producer iterates through the list of group addresses and sends a
-//    single message containing the destination address and port to each one.
-//    It also sends messages to five (5) additional groups and a message to an
-//    additional port for each group in order to produce a bit of "noise" in
-//    order to help validate how well the multicast filtering works on a
-//    particular platform.
-//
-//    The list of destination groups start at 239.255.0.1 (default) and
-//    increment by 1 up to 5 (default) groups.  Both of these values, as well
-//    as others, can be overridden via command-line options.  Use the -?
-//    option to display the usage message...
-//
-// = AUTHOR
-//    Don Hinton <dhinton@dresystems.com>
-//
-// ============================================================================
+/// @file Multicast_Test.cpp
+/// This program tests ACE_SOCK_Dgram_Mcast class.
+/// It specifically tests subscribing to multiple groups on the same socket
+/// on one or more physical interfaces (if available).
+///
+/// The test can be run as a producer, consumer, or both producer/consumer
+/// (default).  The test requires at least two (2) multicast groups which can
+/// be configured as command line options.  The consumer subscribes to a
+/// single group per instance and an additional instance tries to subscribe
+/// to all groups on a single socket (if the ACE_SOCK_Dgram_Mcast instance
+/// bind()'s the first address to the socket, additional joins will fail).
+/// The producer iterates through the list of group addresses and sends a
+/// single message containing the destination address and port to each one.
+/// It also sends messages to five (5) additional groups and a message to an
+/// additional port for each group in order to produce a bit of "noise" in
+/// order to help validate how well the multicast filtering works on a
+/// particular platform.
+///
+/// The list of destination groups start at 239.255.0.1 (default) and
+/// increment by 1 up to 5 (default) groups.  Both of these values, as well
+/// as others, can be overridden via command-line options.  Use the -?
+/// option to display the usage message...
+///
+/// @author Don Hinton <dhinton@dresystems.com>
 
 #include "test_config.h"
 #include "ace/Get_Opt.h"
@@ -449,9 +441,11 @@ public:
   int leave (const ACE_INET_Addr &mcast_addr,
              const ACE_TCHAR *net_if = nullptr);
 
-  // = Event Handler hooks.
+  /// @name Event Handler hooks
+  /// @{
   int handle_input (ACE_HANDLE handle) override;
   int handle_close (ACE_HANDLE fd, ACE_Reactor_Mask close_mask) override;
+  /// @}
 
   ACE_HANDLE get_handle () const override;
 
@@ -654,11 +648,13 @@ public:
   ~MCT_Task () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  // = Task hooks.
+  /// @name Task hooks
+  /// @{
   int open (void *args = nullptr) override;
   //FUZZ: enable check_for_lack_ACE_OS
 
   int svc () override;
+  /// @}
 
 private:
   const MCT_Config &config_;
@@ -829,10 +825,9 @@ int producer (MCT_Config &config)
   return retval;
 }
 
-/*
+/**
  * Advance the address by 1, e.g., 239.255.0.1 => 239.255.0.2
- * Note that the algorithm is somewhat simplistic, but sufficient for our
- * purpose.
+ * @note The algorithm is somewhat simplistic, but sufficient for this test.
  */
 int advance_addr (ACE_INET_Addr &addr)
 {

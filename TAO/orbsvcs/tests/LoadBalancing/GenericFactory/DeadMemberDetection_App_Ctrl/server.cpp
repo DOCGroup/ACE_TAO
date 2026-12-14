@@ -148,7 +148,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_OS::fclose (output_file);
         }
 
-      //  ACE_OS::sleep (1000);
       lb_server.orb ()->run ();
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t)%T server - event loop finished\n"));

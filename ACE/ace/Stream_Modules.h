@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    Stream_Modules.h
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 // This needs to go outside of the #if !defined() block.  Don't ask...
 #include "ace/Task.h"
@@ -47,7 +45,6 @@ template <ACE_SYNCH_DECL, class TIME_POLICY = ACE_System_Time_Policy>
 class ACE_Stream_Head : public ACE_Task<ACE_SYNCH_USE, TIME_POLICY>
 {
 public:
-  /// Construction
   ACE_Stream_Head ();
 
   /// Destruction
@@ -85,7 +82,6 @@ template <ACE_SYNCH_DECL, class TIME_POLICY = ACE_System_Time_Policy>
 class ACE_Stream_Tail : public ACE_Task<ACE_SYNCH_USE, TIME_POLICY>
 {
 public:
-  /// Construction
   ACE_Stream_Tail ();
 
   /// Destruction
@@ -124,7 +120,6 @@ template <ACE_SYNCH_DECL, class TIME_POLICY = ACE_System_Time_Policy>
 class ACE_Thru_Task : public ACE_Task<ACE_SYNCH_USE, TIME_POLICY>
 {
 public:
-  /// Construction
   ACE_Thru_Task ();
 
   /// Destruction

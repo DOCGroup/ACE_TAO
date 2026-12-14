@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Token_Invariants.h
  *
@@ -8,7 +7,6 @@
  *   satisfied.  Can test mutexes and readers/writer locks.  Does
  *   not test recursive acquisition.
  */
-//=============================================================================
 
 #ifndef ACE_TOKEN_INVARIANTS_H
 #define ACE_TOKEN_INVARIANTS_H
@@ -32,7 +30,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
  * @class ACE_Mutex_Invariants
  *
  * @brief Mutex Invariants
- * = INVARIANTS
+ * @par Invariants
  * 1. Only one owner at a time.
  */
 class ACE_Export ACE_Mutex_Invariants
@@ -118,7 +116,7 @@ private:
  * invariants are always satisfied.  Currently, Token_Invariants
  * can test mutexes and readers/writer locks.  Does not test
  * recursive acquisition.
- * Note that this class does not ever clean its database.  Until
+ * @note This class does not ever clean its database.  Until
  * destroyed, it's size will forever increase.
  */
 class ACE_Export ACE_Token_Invariant_Manager : public ACE_Cleanup
@@ -161,12 +159,11 @@ public:
   /// Dump the state of the class.
   void dump () const;
 
-  // = The following two method should be in the protected part of the
-  //   class.  Bugs with certain compilers preclude this.
+  /// These members are public because of bugs in certain compilers, although
+  /// they should be protected.
   /// Prevent non-singleton construction.
   ACE_Token_Invariant_Manager ();
 
-  /// Destruction.
   virtual ~ACE_Token_Invariant_Manager ();
 
 protected:

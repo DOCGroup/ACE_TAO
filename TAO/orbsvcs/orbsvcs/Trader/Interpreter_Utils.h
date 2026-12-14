@@ -1,8 +1,6 @@
-//=============================================================================
 /**
  * @file   Interpreter_Utils.h
  */
-//=============================================================================
 
 #ifndef TAO_INTERPRETER_UTILS_H
 #define TAO_INTERPRETER_UTILS_H
@@ -76,8 +74,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /// Static methods used by the TAO_Sequence_Extracter class.
 class TAO_Sequence_Extracter_Base
-// = TITLE
-//   Static methods used by the TAO_Sequence_Extracter class.
 {
 public:
   static CORBA::TCKind sequence_type (CORBA::TypeCode* code);

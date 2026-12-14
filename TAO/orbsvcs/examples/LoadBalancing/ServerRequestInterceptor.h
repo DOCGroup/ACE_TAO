@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  * @file    ServerRequestInterceptor.h
  *
  * @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SERVER_REQUEST_INTERCEPTOR_H
 #define TAO_SERVER_REQUEST_INTERCEPTOR_H
@@ -79,7 +76,6 @@ public:
   CORBA::Long request_count ();
 
 protected:
-  /// Destructor.
   /**
    * Protected destructor to enforce correct memory management via
    * reference counting.

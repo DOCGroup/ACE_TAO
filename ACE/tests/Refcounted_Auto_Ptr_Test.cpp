@@ -78,7 +78,6 @@ public:
   int close (u_long flags = 0) override;
   //FUZZ: enable check_for_lack_ACE_OS
 
-  /// Destructor.
   ~Scheduler () override;
 
   /// @name Active Object proxy methods
@@ -433,7 +432,6 @@ run_main (int, ACE_TCHAR *[])
 
   int test_errors = 0;
 
-  // =========================================================================
   // The following test uses the ACE_Refcounted_Auto_Ptr in a single
   // thread of control, hence we use the ACE_Null_Mutex
 
@@ -468,7 +466,6 @@ run_main (int, ACE_TCHAR *[])
 
 #if defined (ACE_HAS_THREADS)
 
-  // =========================================================================
   // The following test uses the ACE_Refcounted_Auto_Ptr in multiple
   // threads of control.
 

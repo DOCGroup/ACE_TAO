@@ -17,7 +17,6 @@ public:
           PortableServer::POA_ptr pa,
           PortableServer::POA_ptr pb);
 
-  //Destructor
   virtual ~Test_i ();
 
   virtual CORBA::Short get_server_num ();

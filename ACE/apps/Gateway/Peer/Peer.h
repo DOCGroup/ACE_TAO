@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Peer.h
  *
@@ -22,7 +21,7 @@
  *     forwarded to it from gatewayd.  In this program, peerd
  *     "processes" the events sent to it by writing them to stdout.
  *
- *  Note that in the current peerd implementation, one Peer process
+ *  @note In the current peerd implementation, one Peer process
  *  cannot serve as both a Consumer and Supplier of Events.  This is
  *  because the gatewayd establishes a separate connection for
  *  Suppliers and Consumers and the peerd only maintains a single
@@ -34,8 +33,6 @@
  *
  *  @author Douglas C. Schmidt
  */
-//=============================================================================
-
 
 #ifndef PEER_H
 #define PEER_H
@@ -105,7 +102,7 @@ protected:
                 size_t n,
                 int event_type);
 
-  /// Receive an Peer event from gatewayd.
+  /// Transfer a complete Peer event from the gatewayd to @a mb.
   virtual int recv (ACE_Message_Block *&mb);
 
   /// Send an Peer event to gatewayd, using @c nonblk_put.
@@ -164,7 +161,7 @@ public:
   /// Default initialization.
   Peer_Acceptor ();
 
-  ///  the <Peer_Acceptor>.
+  /// Start the acceptor on the specified port.
   int start (u_short);
 
   /// Terminate the <Peer_Acceptor>.
@@ -201,7 +198,8 @@ class ACE_Svc_Export Peer_Connector : public ACE_Connector<Peer_Handler, ACE_SOC
 {
 public:
   /**
-   * Initialize the <Peer_Connector>.  NOTE:  the arguments are
+   * Initialize the @c Peer_Connector.
+   * @note The arguments are
    * ignored.  They are only provided to avoid a compiler warning
    * about hiding the virtual function ACE_Connector<Peer_Handler,
    * ACE_SOCK_CONNECTOR>::open(ACE_Reactor*, int).

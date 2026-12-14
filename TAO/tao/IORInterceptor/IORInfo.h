@@ -1,10 +1,8 @@
-// ===================================================================
 /**
  *  @file   IORInfo.h
  *
  *  @author Ossama Othman <ossama@uci.edu>
  */
-// ===================================================================
 
 #ifndef TAO_IOR_INFO_H
 #define TAO_IOR_INFO_H

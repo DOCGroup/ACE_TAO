@@ -13,8 +13,6 @@ const unsigned long DEFAULT_ITERATIONS = 1000000;
 
 class ACE_Svc_Export Baseline_Test_Base : public Benchmark_Base
 {
-  // = TITLE
-  //     This class identifies itself as Benmarking Performance Test class.
 public:
   enum {
     TEST_LOCK,
@@ -29,12 +27,14 @@ public:
 
   /// Acquires the lock type selected for the test.
   virtual int acquire () = 0;
+  /// Releases the lock type selected for the test.
   virtual int release () = 0;
   // These two method are used to test try_acquire performance.
 
+  /// Runs the acquire/release performance test.
   virtual int test_acquire_release () = 0;
+  /// Runs the try-lock performance test.
   virtual int test_try_lock () = 0;
-  // Real test methods.
 
   virtual int yield_method ();
   // Query the yield method used.
@@ -58,10 +58,9 @@ protected:
   // What test should be performed?
 };
 
+/// Holds global settings for the baseline test.
 class ACE_Svc_Export Baseline_Test_Options
 {
-  // = TITLE
-  //    This class holds the global settings for Baseline Test.
 public:
   friend class Baseline_Test;
 
@@ -83,9 +82,9 @@ public:
   int test_try_lock ();
   // Return test configuration.
 
+  /// Starts and stops timing each increment operation.
   void start_inc_timer ();
   void stop_inc_timer ();
-  // Start/stop measuring time.
 
   int inc_loop_counter ();
   // Returns
@@ -93,8 +92,8 @@ public:
   size_t current_iteration ();
   // Return <iteration_>.
 
+  /// Prints the measured results.
   void print_result ();
-  // Print out the result.
 
 private:
   int test_try_lock_;
@@ -113,8 +112,8 @@ private:
   size_t total_iteration_;
   // Total number of target iteration.
 
+  /// Measures elapsed time for the current run.
   ACE_High_Res_Timer timer;
-  // Profile timer result.
 };
 
 extern Baseline_Test_Options baseline_options;

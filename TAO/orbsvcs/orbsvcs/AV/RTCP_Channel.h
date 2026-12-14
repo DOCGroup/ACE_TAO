@@ -30,7 +30,6 @@ public:
   RTCP_Channel_In(ACE_UINT32 ssrc,
                   const ACE_Addr *addr);
 
-  /// Destructor
   ~RTCP_Channel_In();
 
   /// This operation takes the incoming ACE_Message_Block, converts it to an

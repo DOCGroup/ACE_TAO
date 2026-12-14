@@ -1,10 +1,8 @@
-// ===================================================================
 /**
  *  @file   GIOP_Message_Generator_Parser_10.h
  *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-// ===================================================================
 
 #ifndef TAO_GIOP_MESSAGE_GENERATOR_PARSER_10_H
 #define TAO_GIOP_MESSAGE_GENERATOR_PARSER_10_H

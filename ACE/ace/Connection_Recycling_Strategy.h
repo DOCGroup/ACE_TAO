@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file   Connection_Recycling_Strategy.h
  *
  *  @author Doug Schmidt
  */
-//=============================================================================
 #ifndef ACE_CONNECTION_RECYCLING_STRATEGY_H
 #define ACE_CONNECTION_RECYCLING_STRATEGY_H
 #include /**/ "ace/pre.h"
@@ -27,7 +25,6 @@ class ACE_Export ACE_Connection_Recycling_Strategy
 public:
   ACE_Connection_Recycling_Strategy ();
 
-  /// Virtual Destructor
   virtual ~ACE_Connection_Recycling_Strategy () = default;
 
   /// Remove from cache.

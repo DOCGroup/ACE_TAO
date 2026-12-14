@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  * @file client.h
  *
@@ -6,8 +5,6 @@
  *
  * @author Marina Spivak <marina@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "test_objectS.h"
 #include "orbsvcs/CosNamingC.h"
@@ -181,15 +178,15 @@ public:
   int execute (TAO_Naming_Client &root_context) override;
 
 private:
-  // the following functions isolate specific tests due to the
-  // limitation of only 1 TAO_TRY being allowed per function.
-
+  /// Isolated tests required because each function can contain only one TAO_TRY.
+  /// @{
   void invalid_name_test (TAO_Naming_Client &root_context);
   void already_bound_test (TAO_Naming_Client &root_context);
   void already_bound_test2 (TAO_Naming_Client &root_context);
   void not_found_test (TAO_Naming_Client &root_context);
   void not_found_test2 (TAO_Naming_Client &root_context);
   void not_found_test3 (TAO_Naming_Client &root_context);
+  /// @}
 };
 
 /**
@@ -212,9 +209,11 @@ public:
   int execute (TAO_Naming_Client &root_context) override;
 
 private:
-  // = The following functions isolate specific tests.
+  /// @name Isolated destroy tests
+  /// @{
   void not_empty_test (CosNaming::NamingContext_var &ref);
   void not_exist_test (CosNaming::NamingContext_var &ref);
+  /// @}
 };
 
 /**
@@ -225,7 +224,7 @@ private:
  *
  * This test creates the Naming Context hierarchy:
  * root -> level1_context -> level2_context,
- * and prints out the ior of the <level1_context>.
+ * and prints out the IOR of @c level1_context.
  */
 class Persistent_Test_Begin : public Naming_Test
 {
@@ -255,9 +254,9 @@ private:
  * @brief This class implements the second part of the Persistent Naming
  * Service test.
  *
- * This test attempts to resolve <level2_context> both through the
- * <root> Naming Context, which it gets from <resolve_initial_references>, and
- * through <level1_context> stringified ior, which it gets from part 1 of
+ * This test attempts to resolve @c level2_context both through the
+ * root Naming Context, which it gets from @c resolve_initial_references(), and
+ * through the @c level1_context stringified IOR, which it gets from part 1 of
  * the persistent test.  The results of both methods are then
  * compared for equality.
  */
@@ -339,12 +338,14 @@ public:
   /// Initialize the client communication endpoint with server.
   int init (int argc, ACE_TCHAR** argv);
 
-  // = Symbolic ids.
+  /// @name Symbolic ids
+  /// @{
   enum OBJ_ID
   {
     OBJ1_ID = 5,
     OBJ2_ID = 6
   };
+  /// @}
 
 private:
   /// Parses the arguments passed on the command line.

@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    TypeCode.h
  *
@@ -8,7 +7,6 @@
  *  @author DOC group at Vanderbilt University, Washington University
  *          and the University of California at Irvine.
  */
-//=============================================================================
 
 #ifndef TAO_TYPECODE_H
 #define TAO_TYPECODE_H
@@ -65,7 +63,6 @@ namespace CORBA
     class TAO_AnyTypeCode_Export Bounds : public UserException
     {
     public:
-      /// Constructor.
       Bounds ();
 
       static Bounds * _downcast (CORBA::Exception * ex);

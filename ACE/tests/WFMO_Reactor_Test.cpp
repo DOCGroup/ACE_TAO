@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    WFMO_Reactor_Test.cpp
  *
@@ -8,7 +6,6 @@
  *
  *  @author Irfan Pyarali <irfan@oomworks.com>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/Reactor.h"

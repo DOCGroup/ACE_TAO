@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    Options.h
  *
  *  @author Douglas C. Schmidt
  */
-//=============================================================================
-
 
 #ifndef OPTIONS_H
 #define OPTIONS_H
@@ -37,7 +34,6 @@ public:
   /// Parse the arguments and set the options.
   void parse_args (int argc, ACE_TCHAR *argv[]);
 
-  // = Accessor methods.
   /// Determine if an option is enabled.
   int enabled (int option) const;
 

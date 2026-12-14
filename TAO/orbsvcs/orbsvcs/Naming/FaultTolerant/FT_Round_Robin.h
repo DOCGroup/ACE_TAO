@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file FT_Round_Robin.h
  *
  *  @author Kevin Stanley <stanleyk@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef FT_ROUND_ROBIN_H
 #define FT_ROUND_ROBIN_H
@@ -58,7 +55,6 @@ public:
       TAO_FT_Naming_Manager *naming_manager,
       PortableGroup::Location& location);
 
-  /// Destructor
   virtual ~TAO_FT_Round_Robin () = default;
 
 private:

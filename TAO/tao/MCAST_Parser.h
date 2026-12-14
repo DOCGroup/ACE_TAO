@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file   MCAST_Parser.h
  *
  *  @author Priyanka Gontla (gontla_p@ociweb.com)
  */
-//=============================================================================
-
 
 #ifndef TAO_MCAST_PARSER_H
 #define TAO_MCAST_PARSER_H
@@ -37,10 +34,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Export TAO_MCAST_Parser : public TAO_IOR_Parser
 {
 public:
-  /// Constructor
   TAO_MCAST_Parser ();
 
-  /// The destructor
   virtual ~TAO_MCAST_Parser ();
 
   /// = The IOR_Parser methods, please read the documentation in

@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    Cache_Map_Manager_T.h
  *
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef ACE_CACHE_MAP_MANAGER_T_H
 #define ACE_CACHE_MAP_MANAGER_T_H
@@ -247,7 +245,7 @@ public:
   /// @name Traits
   /// @{
 
-  /// The actual value mapped to the key in the cache. The <attributes>
+  /// The actual value mapped to the key in the cache. The @c attributes
   /// are used by the strategy and is transparent to the cache user.
   using value_type = ACE_Reference_Pair<KEY, VALUE>;
   using CACHE_VALUE = std::pair <VALUE, ATTRIBUTES>;
@@ -263,7 +261,6 @@ public:
   virtual ~ACE_Cache_Map_Iterator () = default;
   /// @}
 
-  /// assignment operator.
   ACE_Cache_Map_Iterator <KEY, VALUE, IMPLEMENTATION,
                           CACHING_STRATEGY, ATTRIBUTES> &operator=
       (const ACE_Cache_Map_Iterator<KEY, VALUE, IMPLEMENTATION,
@@ -328,7 +325,7 @@ public:
   /// @name Traits
   /// @{
 
-  /// The actual value mapped to the key in the cache. The <attributes>
+  /// The actual value mapped to the key in the cache. The @c attributes
   /// are used by the strategy and is transparent to the cache user.
   using value_type = ACE_Reference_Pair<KEY, VALUE>;
   using CACHE_VALUE = std::pair <VALUE, ATTRIBUTES>;
@@ -344,7 +341,6 @@ public:
   ~ACE_Cache_Map_Reverse_Iterator () = default;
   /// @}
 
-  /// Assignment operator.
   ACE_Cache_Map_Reverse_Iterator <KEY, VALUE, REVERSE_IMPLEMENTATION,
                                   CACHING_STRATEGY, ATTRIBUTES> &operator=
      (const ACE_Cache_Map_Reverse_Iterator<KEY, VALUE, REVERSE_IMPLEMENTATION,

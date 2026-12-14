@@ -14,10 +14,6 @@
  */
 class Receiver : public ACE_Service_Handler
 {
-  // = TITLE
-  //     The class will be created by <ACE_Asynch_Acceptor> when new
-  //     connections arrive.  This class will then receive data from
-  //     the network connection and dump it to a file.
 public:
   Receiver ();
   ~Receiver ();
@@ -38,6 +34,7 @@ protected:
   // completes.
 
 private:
+  /// Initiates an asynchronous read operation on the socket.
   int initiate_read_stream ();
 
   /// Asynchronous reader for the socket.

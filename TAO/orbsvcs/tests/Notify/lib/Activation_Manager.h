@@ -46,7 +46,6 @@ class TAO_NOTIFY_TEST_Export TAO_Notify_Tests_Activation_Manager : public TAO_No
   using TAO_Notify_Tests_PeriodicConsumer_Entry = ACE_Hash_Map_Entry<ACE_CString, TAO_Notify_Tests_Periodic_Consumer*>;
 
 public:
-  /// Constructor
   TAO_Notify_Tests_Activation_Manager ();
 
   /// Destructor
@@ -108,10 +107,10 @@ protected:
   /// Number of Active consumers (still receiving events)
   int active_consumers_;
 
-  // Condition that all active suppliers and consumers are done.
+  /// Signals when all active suppliers and consumers are done.
   TAO_SYNCH_CONDITION active_done_;
 
-  // Map that stores suppliers.
+  /// Registered suppliers.
   TAO_Notify_Tests_PeriodicSupplier_Map supplier_map_;
 
   /// Registered consumers.
@@ -120,13 +119,13 @@ protected:
   /// The file for output
   FILE *ior_output_file_;
 
-  /// The file for input
+  /// File name used as the peer's IOR input.
   ACE_TString ior_input_file_;
 
   /// Set when the start method is called.
   CORBA::Boolean started_;
 
-  // Condition that the start method has been called.
+  /// Signals when the start method has been called.
   TAO_SYNCH_CONDITION started_condition_;
 };
 

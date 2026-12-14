@@ -183,8 +183,6 @@ TAO_Policy_Creator::fetch_next_policy (TAO_Policies::POLICY_TYPE pol_type)
   return this->policies_[index];
 }
 
-// Constructor
-
 TAO_Property_Evaluator::
 TAO_Property_Evaluator(const CosTrading::PropertySeq& props,
                        CORBA::Boolean supports_dp)

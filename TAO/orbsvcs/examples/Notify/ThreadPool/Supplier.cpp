@@ -139,7 +139,7 @@ TAO_Notify_ThreadPool_Supplier::subscription_change (const CosNotification::Even
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
 
-  // Count the number of consumers connect and signal the supplier thread when the expected count have connected.
+  // Count connected consumers and signal the supplier thread when all are ready.
   // Only 1 consumer connects at a time.
   if (added.length () > 0)
     {

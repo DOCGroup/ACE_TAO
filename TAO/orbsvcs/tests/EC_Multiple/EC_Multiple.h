@@ -1,14 +1,10 @@
-//
-// ============================================================================
-//
-// = DESCRIPTION
-//   This test attempts to communicate several Event Channels.
-//   The test hardcodes all the objects involved (consumers,
-//   suppliers, proxies, etc.); the objective is to gain understanding
-//   on the architecture needed to exploit locality in the Event
-//   cycle, not to provide a definite solution.
-//
-// ============================================================================
+/**
+ * @file EC_Multiple.h
+ * @brief Declarations for the multiple Event Channel test.
+ *
+ * The test connects multiple event channels and their consumers,
+ * suppliers, and proxies to exercise locality in event delivery.
+ */
 
 #ifndef EC_MULTIPLE_H
 #define EC_MULTIPLE_H
@@ -30,18 +26,15 @@
 
 class Test_ECG;
 
+/**
+ * @brief Supplies events and handles event-channel timeout events.
+ *
+ * The test can configure one or more suppliers, use the event channel
+ * or short-circuit it, and optionally use the gateway. This servant
+ * connects as a timeout consumer and delegates each timeout to Test_ECG.
+ */
 class Test_Supplier : public POA_RtecEventComm::PushSupplier
 {
-  //
-  // = TITLE
-  //   Helper class to implement the different tests within Test_ECG.
-  //
-  // = DESCRIPTION
-  //   Test_ECG can be configured to have a single or multiple
-  //   suppliers, to use the EC or short-circuit it, to use the
-  //   Gateway or not; this class connects as a consumer for timeouts
-  //   in the EC, at each timeout it delegates on the Test_ECG class
-  //   to execute the proper test.
 public:
   Test_Supplier (Test_ECG* test, void* cookie);
 
@@ -105,16 +98,6 @@ private:
  */
 class Test_Consumer : public POA_RtecEventComm::PushConsumer
 {
-  //
-  // = TITLE
-  //   Helper class to implement the different tests within Test_ECG.
-  //
-  // = DESCRIPTION
-  //   Test_ECG must collect events destined to many consumers, but
-  //   needs to distinguish through which consumer it is receiving the
-  //   event. The easiest way is to create a shallow class that
-  //   forwards the events to the EC, but passing back some cookie to
-  //   identify the consumer.
 public:
   Test_Consumer (Test_ECG* test, void *cookie);
 
@@ -149,29 +132,11 @@ private:
  */
 class Test_ECG
 {
-  //
-  // = TITLE
-  //   Test and demonstrate the use of TAO_EC_Gateway.
-  //
-  // = DESCRIPTION
-  //   This class is design to exercise several features of the EC_Gateway
-  //   class and the multiple EC architecture.
-  //   We want to create two EC, each one having a single supplier and a
-  //   single consumer.
-  //    + To test the remote facilities the consumer register for both a
-  //    local event and a remote one.
-  //    + To test the remote filtering features the remote consumer only
-  //    wants one of the local events, and this event is generated less
-  //    frequently.
-  //
-  //   This class creates the local EC_Gateway a consumer and a
-  //   supplier, it uses the command line to figure the subscriptions
-  //   and publications list.
-  //
 public:
   Test_ECG ();
 
   enum {
+    /// Maximum number of events stored per consumer.
     MAX_EVENTS = 1024,
 
     /// Maximum number of consumers.
@@ -229,6 +194,7 @@ private:
   // Called when the main thread (i.e. not the scavenger thread) is
   // shutting down.
 
+  /// Parse test-specific command-line options.
   int parse_args (int argc, ACE_TCHAR* argv[]);
 
   /// Print aggregate and per-consumer results.
@@ -264,6 +230,8 @@ private:
     ss_local,
     ss_runtime
   };
+
+  /// Selected scheduling service mode.
   int scheduling_type_;
 
   /// Number of disconnect/reconnect cycles for consumers and suppliers.
@@ -284,6 +252,8 @@ private:
 
   // @@ TODO it looks like the HP and LP data could be encapsulated.
 
+  /// @todo Group the high- and low-priority configuration into named structs.
+  /// Number of high-priority suppliers.
   int hp_suppliers_;
   /// Number of high-priority consumers.
   int hp_consumers_;
@@ -326,6 +296,7 @@ private:
 
   /// Timing and latency results for one consumer.
   struct Stats {
+    /// Total time spent processing local events.
     ACE_hrtime_t total_time_;
     float laxity_[MAX_EVENTS];
     ACE_hrtime_t lcl_latency_[MAX_EVENTS];

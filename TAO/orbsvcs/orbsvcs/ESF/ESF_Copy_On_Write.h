@@ -54,12 +54,10 @@ template<class COLLECTION, class ITERATOR, class ACE_LOCK>
 class TAO_ESF_Copy_On_Write_Read_Guard
 {
 public:
-  /// Constructor
   using Collection = TAO_ESF_Copy_On_Write_Collection<COLLECTION, ITERATOR>;
   TAO_ESF_Copy_On_Write_Read_Guard (ACE_LOCK &mutex,
                                     Collection *&collection);
 
-  /// Destructor
   ~TAO_ESF_Copy_On_Write_Read_Guard ();
 
   Collection *collection;
@@ -83,7 +81,6 @@ template<class COLLECTION, class ITERATOR, ACE_SYNCH_DECL>
 class TAO_ESF_Copy_On_Write_Write_Guard
 {
 public:
-  /// Constructor
   using Collection = TAO_ESF_Copy_On_Write_Collection<COLLECTION, ITERATOR>;
   TAO_ESF_Copy_On_Write_Write_Guard (ACE_SYNCH_MUTEX_T &mutex,
                                      ACE_SYNCH_CONDITION_T &cond,
@@ -91,7 +88,6 @@ public:
                                      int &writing_flag,
                                      Collection*& collection);
 
-  /// Destructor
   ~TAO_ESF_Copy_On_Write_Write_Guard ();
 
   Collection *copy;
@@ -119,12 +115,10 @@ template<class PROXY, class COLLECTION, class ITERATOR, ACE_SYNCH_DECL>
 class TAO_ESF_Copy_On_Write : public TAO_ESF_Proxy_Collection<PROXY>
 {
 public:
-  /// Constructor
   using Read_Guard = TAO_ESF_Copy_On_Write_Read_Guard<COLLECTION, ITERATOR, ACE_SYNCH_MUTEX_T>;
   using Write_Guard = TAO_ESF_Copy_On_Write_Write_Guard<COLLECTION, ITERATOR, ACE_SYNCH_USE>;
   TAO_ESF_Copy_On_Write ();
 
-  /// Destructor
   ~TAO_ESF_Copy_On_Write () override;
 
   // = The TAO_ESF_Proxy methods
@@ -144,7 +138,7 @@ private:
   int pending_writes_;
 
   /**
-   * If non-zero then a thread is changing the collection.  Many
+   * If true then a thread is changing the collection.  Many
    * threads can use the collection simulatenously, but only one
    * change it.
    */

@@ -453,7 +453,7 @@ bool TestServer::registerWithManager()
       }
       return false;
     }
-    else // Get the server ID
+    else
     {
       serverInstanceID_  = manager->registerServer();
       if (serverInstanceID_ == -1)

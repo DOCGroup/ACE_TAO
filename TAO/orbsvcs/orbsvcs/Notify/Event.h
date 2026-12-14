@@ -43,7 +43,6 @@ public:
   // Codes to distinguish marshaled events in persistent storage
   enum {MARSHAL_ANY=1,MARSHAL_STRUCTURED=2};
 
-  /// Constructor
   TAO_Notify_Event ();
 
   TAO_Notify_Event (const TAO_Notify_Event &) = delete;

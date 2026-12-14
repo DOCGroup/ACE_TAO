@@ -1,4 +1,3 @@
-// ============================================================================
 /**
  *  @file   RTEvent_Supplier.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author D A Hanvey (d.hanvey@qub.ac.uk)
  */
-// ============================================================================
 
 #ifndef RTEVENT_SUPPLIER_H
 #define RTEVENT_SUPPLIER_H
@@ -19,15 +17,13 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
+/**
+ * @brief Simple supplier of events.
+ *
+ * Publishes one event type.
+ */
 class Supplier : public POA_RtecEventComm::PushSupplier
 {
-  // = TITLE
-  //   Simple supplier object
-  //
-  // = DESCRIPTION
-  //   This class is a supplier of events.
-  //   It simply publishes one event type.
-  //
 public:
   Supplier ();
   // Constructor

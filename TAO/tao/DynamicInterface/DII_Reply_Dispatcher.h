@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    DII_Reply_Dispatcher.h
  *
@@ -55,7 +54,6 @@ public:
   }
 
 protected:
-  /// Destructor.
   ~TAO_DII_Deferred_Reply_Dispatcher () = default;
 
 private:

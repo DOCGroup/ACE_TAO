@@ -15,10 +15,7 @@ null_cipher_test (CORBA::ORB_ptr orb,
   //  Security::EstablishTrust establish_trust = {0,1};
 
   CORBA::Any protection;
-  //CORBA::Any trust;
-
   protection <<= qop;
-  //trust <<= establish_trust;
 
   CORBA::PolicyList policy_list (2);
   policy_list.length (1);

@@ -72,8 +72,6 @@ run_test (PortableServer::POA_ptr poa,
   CosEventChannelAdmin::EventChannel_var event_channel =
     ec_impl._this ();
 
-  // ****************************************************************
-
   // Obtain the consumer admin..
   CosEventChannelAdmin::ConsumerAdmin_var consumer_admin =
     event_channel->for_consumers ();

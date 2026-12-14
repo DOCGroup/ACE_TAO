@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Name_Request_Reply.h
  *
@@ -9,8 +8,6 @@
  *  @author Douglas C. Schmidt
  *  @author Prashant Jain
  */
-//=============================================================================
-
 
 #ifndef ACE_NAME_REQUEST_REPLY_H
 #define ACE_NAME_REQUEST_REPLY_H

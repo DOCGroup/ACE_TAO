@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    Exclusive_TMS.h
  *
  *  @author  Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #ifndef TAO_EXCLUSIVE_TMS_H
@@ -39,7 +37,6 @@ public:
   /// Constructor.
   TAO_Exclusive_TMS (TAO_Transport *transport);
 
-  /// Destructor.
   ~TAO_Exclusive_TMS () override;
 
   /**

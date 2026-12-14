@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  * @file ORB_DLL.h
  *
  * @author Iliyan Jeliazkov <iliyan@ociweb.com>
  */
-//=============================================================================
 
 #ifndef SERVICE_CONFIG_ORB_DLL_H
 #define SERVICE_CONFIG_ORB_DLL_H
@@ -72,7 +70,6 @@ class Service_Config_ORB_DLL_Export Service_Config_ORB_DLL
   : public ACE_Task_Base
 {
 public:
-  /// Constructor.
   Service_Config_ORB_DLL ();
   ~Service_Config_ORB_DLL ();
 

@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    RT_CORBA_Workers.h
  *
@@ -8,7 +7,6 @@
  *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef PERF_TEST_RT_CORBA_WORKERS_H
 #define PERF_TEST_RT_CORBA_WORKERS_H
 #include /**/ "ace/pre.h"
@@ -102,7 +100,6 @@ private:
 class Output_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
-  /// Ctor
   Output_Task (Message_Queue *mq,
               Synchronisers &synch);
 
@@ -129,7 +126,6 @@ private:
 class Worker_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
-  /// Ctor
   Worker_Task (Message_Queue *mq,
                Synchronisers &synch);
 

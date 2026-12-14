@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file     Reply_Dispatcher.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author  Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_REPLY_DISPATCHER_H
 #define TAO_REPLY_DISPATCHER_H
@@ -56,7 +54,6 @@ public:
   /// Constructor.
   TAO_Reply_Dispatcher (ACE_Allocator *allocator = nullptr);
 
-  /// Destructor.
   virtual ~TAO_Reply_Dispatcher ();
 
   /**

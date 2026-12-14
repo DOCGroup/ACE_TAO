@@ -90,7 +90,7 @@ public:
   virtual void update_consumer (const RtecEventChannelAdmin::ConsumerQOS& sub) override;
   virtual void update_supplier (const RtecEventChannelAdmin::SupplierQOS& pub) override;
 
-  // Let the gateway reconnect itself to the consumer ec given exisiting QoS
+  /// Reconnect the gateway to the consumer event channel using the existing QoS.
   void reconnect_consumer_ec();
 
   /// Check whether the consumer event channel is non existent or not

@@ -1,4 +1,3 @@
-//=============================================================================
 /**
 *  @file Shared_Backing_Store.h
 *
@@ -8,7 +7,6 @@
 *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
 *  @author Priyanka Gontla <gontla_p@ociweb.com>
 */
-//=============================================================================
 
 #ifndef SHARED_BACKING_STORE_H
 #define SHARED_BACKING_STORE_H
@@ -163,7 +161,6 @@ private:
   class LocatorListings_XMLHandler : public ACEXML_DefaultHandler
   {
   public:
-    /// constructor
     /// @param dir the directory path to add to the server or activator
     ///        filename
     LocatorListings_XMLHandler(const ACE_TString& dir);

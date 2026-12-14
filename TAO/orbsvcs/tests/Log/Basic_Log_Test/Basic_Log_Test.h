@@ -1,4 +1,3 @@
-// ============================================================================
 /**
  *  @file   Basic_Log_Test.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author D A Hanvey (d.hanvey@qub.ac.uk)
  */
-// ============================================================================
 
 #ifndef TAO_BASIC_LOG_TEST_H
 #define TAO_BASIC_LOG_TEST_H
@@ -14,13 +12,10 @@
 #include "orbsvcs/DsLogAdminC.h"
 #include "orbsvcs/CosNamingC.h"
 
+/// Tests the BasicLog interface by exercising operations on
+/// `DsLogAdmin::BasicLog`.
 class BasicLog_Test
 {
-   // = TITLE
-   //   Class to test the BasicLog interface.
-   // = DESCRIPTION
-   //  This class exercises various methods of the DsLogAdmin::BasicLog
-   //  interface.
  public:
   enum
   { MAX_LOG_SIZE = 8192 };
@@ -98,6 +93,7 @@ private:
     parse_args(int argc, ACE_TCHAR *argv[]);
   // command line argument parser
 
+  /// Writes records until the log is full.
   int write_records(CORBA::ULongLong numberOfRecordsToWrite);
   // writes enough records to fill the log. Default write enough to fill log. Hopefully, not infinite.
 

@@ -46,7 +46,7 @@ TAO_Connector_Registry::open (TAO_ORB_Core *orb_core)
   TAO_ProtocolFactorySet * const pfs =
     orb_core->protocol_factories ();
 
-  // The array containing the TAO_Connectors will never contain more
+  // The vector containing the TAO_Connectors will never contain more
   // than the number of loaded protocols in the ORB core.
   if (this->connectors_ == nullptr)
     ACE_NEW_RETURN (this->connectors_,

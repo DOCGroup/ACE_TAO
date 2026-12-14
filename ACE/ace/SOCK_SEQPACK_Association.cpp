@@ -148,10 +148,7 @@ ACE_SOCK_SEQPACK_Association::get_local_addrs (ACE_INET_Addr *addrs, size_t &siz
   // as the std::unique_ptr goes out of scope.
   std::unique_ptr<sockaddr_in[]> addr_structs;
 
-  // Allocate memory for this array.  Return -1 if the memory cannot
-  // be allocated.  (This activity requires a temporary variable---a
-  // bare sockaddr_in* --- because ACE_NEW_RETURN cannot act directory on
-  // an ACE_Auto_Array_Ptr.)
+  // The allocation macros require a raw pointer, which is adopted immediately.
   {
     sockaddr_in *addr_structs_bootstrap = nullptr;
 #if defined(ACE_HAS_ALLOC_HOOKS)
@@ -291,10 +288,7 @@ ACE_SOCK_SEQPACK_Association::get_remote_addrs (ACE_INET_Addr *addrs, size_t &si
   // as the std::unique_ptr goes out of scope.
   std::unique_ptr<sockaddr_in[]> addr_structs;
 
-  // Allocate memory for this array.  Return -1 if the memory cannot
-  // be allocated.  (This activity requires a temporary variable---a
-  // bare sockaddr_in* --- because ACE_NEW_RETURN cannot act directory on
-  // an ACE_Auto_Array_Ptr.)
+  // The allocation macros require a raw pointer, which is adopted immediately.
   {
     sockaddr_in *addr_structs_bootstrap = nullptr;
 #if defined (ACE_HAS_ALLOC_HOOKS)

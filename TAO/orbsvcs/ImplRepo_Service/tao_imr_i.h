@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    tao_imr_i.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef TAO_IMR_I_H
 #define TAO_IMR_I_H
 
@@ -85,7 +83,6 @@ public:
   /// Factory.
   static TAO_IMR_Op *make_op (ACE_TCHAR const *op_name);
 
-  /// Destructor.
   virtual ~TAO_IMR_Op ();
 
   /// Parse arguments.

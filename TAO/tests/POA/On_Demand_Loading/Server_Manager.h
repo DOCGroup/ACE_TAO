@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file     Server_Manager.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author  Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef SERVER_MANAGER_H
 #define SERVER_MANAGER_H
@@ -32,7 +30,6 @@ public:
   /// Initialisation.
   Server_i ();
 
-  /// Destruction.
   ~Server_i ();
 
   /// Initialisation of the ORB and poa.
@@ -42,8 +39,7 @@ public:
    * This method creates a POA from the root_poa with emphasis being
    * on the servant_retention_policy which decides the use of the
    * ServantActivator or ServantLocator interfaces. The
-   * servent_retention_policy value is 1 for the RETAIN policy and 0
-   * for the NONRETAIN policy.
+   * Pass true for RETAIN and false for NON_RETAIN.
    */
   PortableServer::POA_ptr create_poa (const char* name,
                                       int servant_retention_policy);

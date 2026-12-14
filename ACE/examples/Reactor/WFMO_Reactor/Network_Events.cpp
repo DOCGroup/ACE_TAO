@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Network_Events.cpp
  *
@@ -20,8 +19,6 @@
  *
  *  @author Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "ace/Reactor.h"
 #include "ace/WFMO_Reactor.h"
@@ -108,8 +105,6 @@ Network_Handler::handle_close (ACE_HANDLE handle,
 class Network_Listener : public ACE_Event_Handler
 {
 public:
-  /// Default constructor
-  /// Default constructor
   Network_Listener ();
   ~Network_Listener ();
 

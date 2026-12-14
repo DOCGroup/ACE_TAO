@@ -69,7 +69,6 @@ init (ConsumerAdmin_ptr consumer_admin,
 
 
   // Register as consumer.
-  //
   StructuredPushConsumer_var ref (_this ()); // Activate on default POA.
 
   ProxySupplier_var ps (
@@ -82,7 +81,6 @@ init (ConsumerAdmin_ptr consumer_admin,
 
 
   // Create tracker thread.
-  //
   thread_mgr_.spawn (tracker_thunk, this);
 }
 
@@ -183,8 +181,6 @@ push_structured_event (StructuredEvent const& e)
 
       if (ttl <= 1)
       {
-        //ACE_DEBUG ((LM_DEBUG,
-        //            "DROPPED\n"));
         return;
       }
 

@@ -13,7 +13,6 @@ public:
   // Constructor.
 
   ~Consumer_Entry ();
-  // Descriptor.
 
   // = Set/get filtering criteria.
   void criteria (const char *criteria);

@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    UDP_Client_i.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
-
 
 #ifndef UDP_CLIENT_I_H
 #define UDP_CLIENT_I_H
@@ -20,14 +17,7 @@
 class UDP_Client_i
 : public ACE_Task_Base
 {
-  // = TITLE
-  //    UDP Client interface subclass.
-  //
-  // = DESCRIPTION
-  //    This class wrapps the client functionality into one class
-  //
 public:
-  /// Constructor
   UDP_Client_i (CORBA::ORB_ptr orb,
                 UDP_ptr udp,
                 UDP_ptr udpHandler,

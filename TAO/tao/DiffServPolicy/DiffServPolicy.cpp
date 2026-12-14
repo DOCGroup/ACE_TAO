@@ -53,9 +53,6 @@ TAO_DiffServPolicy_Initializer::init (int, ACE_TCHAR* [])
   return 0;
 }
 
-
-/////////////////////////////////////////////////////////////////////
-
 ACE_FACTORY_DEFINE (TAO_DiffServPolicy, TAO_DiffServPolicy_Initializer)
 ACE_STATIC_SVC_DEFINE (TAO_DiffServPolicy_Initializer,
                        ACE_TEXT ("DiffservPolicy_Initializer"),

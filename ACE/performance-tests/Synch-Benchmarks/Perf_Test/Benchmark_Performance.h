@@ -12,14 +12,14 @@
 extern int buffer;
 extern ACE_Svc_Export int synch_count;
 
+/// Base class for performance benchmark tests.
 class ACE_Svc_Export Benchmark_Performance_Test_Base : public Benchmark_Base
 {
-  // = TITLE
-  //     This class identifies itself as Benmarking Performance Test class.
 protected:
   Benchmark_Performance_Test_Base ();
 };
 
+/// Base class for timing tests.
 class ACE_Svc_Export Benchmark_Performance : public Benchmark_Performance_Test_Base
 {
   // = TITLE
@@ -32,12 +32,12 @@ public:
   virtual int fini ();
   static void *svc_run (Benchmark_Performance *bp);
 
-  // = Set/get flag that controls how the tests are shut down
-  // gracefully.
+  /// Sets or gets the flag that controls graceful test shutdown.
   static void done (sig_atomic_t);
   static sig_atomic_t done ();
 
 protected:
+  /// Tracks whether the test has finished.
   static sig_atomic_t done_;
   // Keeps track if we are finished or not.
 };

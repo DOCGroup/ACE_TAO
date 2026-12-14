@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    airplane_i.h
  *
@@ -10,8 +9,6 @@
  *
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #if !defined (AIRPLANE_I_H)
 #define AIRPLANE_I_H
@@ -36,7 +33,6 @@ typedef Airplane_i_ptr Airplane_i_ref;
 class Airplane_i: public POA_Paper_Airplane_Server
 {
 public:
-  /// Constructor
   Airplane_i ();
 
   /// Destructor

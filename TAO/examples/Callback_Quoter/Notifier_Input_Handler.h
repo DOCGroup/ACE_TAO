@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Notifier_Input_Handler.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef SUPPLIER_INPUT_HANDLER_H
 #define SUPPLIER_INPUT_HANDLER_H
@@ -35,7 +32,6 @@ public:
   /// Constructor.
   Notifier_Input_Handler ();
 
-  /// Destructor.
   ~Notifier_Input_Handler ();
 
   /// Initialize the Notifier who plays the role of the server here.

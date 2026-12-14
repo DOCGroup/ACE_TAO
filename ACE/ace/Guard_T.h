@@ -1,10 +1,8 @@
-//==========================================================================
 /**
  *  @file    Guard_T.h
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//==========================================================================
 
 #ifndef ACE_GUARD_T_H
 #define ACE_GUARD_T_H
@@ -72,7 +70,6 @@ public:
   /// @a become_owner parameter indicates whether the guard should release
   /// the lock implicitly on destruction. The @a block parameter is
   /// ignored and is used here to disambiguate with the preceding
-  /// constructor.
   ACE_Guard (ACE_LOCK &l, bool block, int become_owner);
 
   /// Implicitly release the lock.
@@ -340,7 +337,6 @@ public:
   /// Implicitly and automatically acquire the thread-specific read lock.
   ACE_TSS_Read_Guard (ACE_LOCK &lock, bool block = true);
 
-  // = Lock accessors.
   /// Explicitly acquire the thread-specific read lock.
   int acquire_read ();
 

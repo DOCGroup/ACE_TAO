@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    Criteria_Evaluator.h
  *
@@ -7,7 +5,6 @@
  *
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
-//=============================================================================
 
 #include "orbsvcs/CosLifeCycleC.h"
 #include "orbsvcs/LifeCycleServiceC.h"

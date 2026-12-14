@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    Simple_util.h
  *
@@ -7,8 +5,6 @@
  *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_UTIL_H
 #define TAO_UTIL_H
@@ -34,10 +30,8 @@ template <class Servant>
 class Server
 {
 public:
-  /// Constructor.
   Server ();
 
-  /// Destructor.
   ~Server () = default;
 
   /// Initialize the Server state - parsing arguments and waiting.
@@ -104,7 +98,6 @@ public:
   /// Constructor.
   Client ();
 
-  /// Destructor.
   ~Client ();
 
   /// Initialize the client communication endpoint with server.

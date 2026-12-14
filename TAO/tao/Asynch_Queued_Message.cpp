@@ -23,7 +23,7 @@ TAO_Asynch_Queued_Message::TAO_Asynch_Queued_Message (
   , offset_ (0)
   , abs_timeout_ (ACE_Time_Value::zero)
 {
-  if (timeout != nullptr)// && *timeout != ACE_Time_Value::zero)
+  if (timeout != nullptr)
     {
       this->abs_timeout_ = ACE_High_Res_Timer::gettimeofday_hr () + *timeout;
     }

@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    initiator.h
  *
@@ -8,9 +6,6 @@
  *
  *  @author Michael Kircher
  */
-//=============================================================================
-
-
 #ifndef _TRIANGLE_TEST_INITITATOR_SERVER_H
 #define _TRIANGLE_TEST_INITITATOR_SERVER_H
 
@@ -37,7 +32,6 @@ public:
   /// Default constructor
   Initiator_Server ();
 
-  /// Destructor
   ~Initiator_Server ();
 
   /// read in the IOR's for the two objects A and B

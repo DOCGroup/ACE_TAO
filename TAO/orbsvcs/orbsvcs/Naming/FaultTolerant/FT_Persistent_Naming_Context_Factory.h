@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file   FT_Persistent_Naming_Context_Factory.h
  *
  *  @author Kevin Stanley stanleyk@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef TAO_FT_PERSISTENT_NAMING_CONTEXT_FACTORY_H
 #define TAO_FT_PERSISTENT_NAMING_CONTEXT_FACTORY_H

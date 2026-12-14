@@ -1,10 +1,8 @@
-// =================================================================
 /**
  * @file Current_Loader.cpp
  *
  * @author Iliyan Jeliazkov <iliyan@ociweb.com>
  */
-// =================================================================
 
 #include "ace/Service_Config.h"
 

@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    wchar_reference.cpp
  *
@@ -8,7 +7,6 @@
  *
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
 
 #include "wchar_reference.h"
 #include "ace/Log_Msg.h"

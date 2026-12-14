@@ -113,7 +113,7 @@ private:
   ::FT::FaultNotifier_var notifier_;
 
   /**
-   * A collection of files containing replica IORs
+   * Replica IOR strings from the -r options.
    */
   ACE_Vector < const char * > replicaIORs;
 

@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    Asynch_Acceptor.h
  *
  *  @author Irfan Pyarali (irfan@cs.wustl.edu)
  */
-//=============================================================================
 
 #ifndef ACE_ASYNCH_ACCEPTOR_H
 #define ACE_ASYNCH_ACCEPTOR_H
@@ -166,8 +164,8 @@ public:
    * Template method for deciding whether to reissue accept.
    *
    * This hook method is called after each accept completes to decide if
-   * another accept should be initiated. If the method returns a non-zero
-   * value, another accept is initiated.
+   * another accept should be initiated. If the method returns true, another
+   * accept is initiated.
    *
    * The default implementation always returns the value passed as the
    * @c open() method's @a reissue_accept argument. That value can also
@@ -175,9 +173,8 @@ public:
    */
   virtual int should_reissue_accept ();
 
-  //
-  // These are low level tweaking methods
-  //
+  /// @name Low-level acceptor options
+  /// @{
 
   /// Get flag that indicates if parsing and passing of addresses to
   /// the service_handler is necessary.
@@ -206,6 +203,7 @@ public:
 
   /// Set bytes to be read with the @c accept call.
   virtual void bytes_to_read (size_t new_value);
+  /// @}
 
 protected:
   /// This is called when an outstanding accept completes.

@@ -1,4 +1,3 @@
-//==========================================================================
 /**
  * @file UIOP_Endpoint.h
  *
@@ -6,7 +5,6 @@
  *
  * @author  Marina Spivak <marina@cs.wustl.edu>
  */
-//==========================================================================
 
 #ifndef TAO_UIOP_ENDPOINT_H
 #define TAO_UIOP_ENDPOINT_H
@@ -38,7 +36,6 @@ class TAO_Strategies_Export TAO_UIOP_Endpoint : public TAO_Endpoint
 public:
   friend class TAO_UIOP_Profile;
 
-  /// Default constructor.
   TAO_UIOP_Endpoint ();
 
   /// Constructor.

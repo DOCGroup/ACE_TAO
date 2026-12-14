@@ -1,10 +1,8 @@
-//==========================================================================
 /**
  *  @file    ATM_QoS.h
  *
  *  @author Joe Hoffert
  */
-//==========================================================================
 
 #ifndef ACE_ATM_QoS_H
 #define ACE_ATM_QoS_H
@@ -60,7 +58,6 @@ public:
   static const int DEFAULT_SELECTOR;
   static const int DEFAULT_PKT_SIZE;
 
-  /// Default constructor.
   ACE_ATM_QoS(int = DEFAULT_PKT_SIZE);
 
   /// Constructor with a CBR rate.

@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    PG_Properties_Support.cpp
  *
@@ -6,7 +5,6 @@
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 
 #include "orbsvcs/PortableGroup/PG_Properties_Support.h"
 

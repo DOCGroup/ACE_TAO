@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file Reactive_Connect_Strategy.h
  *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_REACTIVE_CONNECT_STRATEGY_H
 #define TAO_REACTIVE_CONNECT_STRATEGY_H
@@ -36,7 +34,6 @@ public:
   /// Constructor
   TAO_Reactive_Connect_Strategy (TAO_ORB_Core *orb);
 
-  /// Destructor
   ~TAO_Reactive_Connect_Strategy () override;
 
   /*

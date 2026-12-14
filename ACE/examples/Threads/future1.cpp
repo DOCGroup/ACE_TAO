@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    future1.cpp
  *
@@ -7,8 +5,6 @@
  *
  *  @author Andres Kruse <Andres.Kruse@cern.ch> and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
@@ -183,7 +179,6 @@ Scheduler::Scheduler (const char *newname,
   ACE_DEBUG ((LM_DEBUG, "(%t) Scheduler %s created\n", this->name_));
 }
 
-// Destructor
 Scheduler::~Scheduler ()
 {
   ACE_DEBUG ((LM_DEBUG, "(%t) Scheduler %s will be destroyed\n", this->name_));

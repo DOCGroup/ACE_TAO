@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  * @file  PG_GenericFactory.h
  *
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_PG_GENERIC_FACTORY_H
 #define TAO_PG_GENERIC_FACTORY_H

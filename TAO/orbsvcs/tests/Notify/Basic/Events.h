@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   Events.h
  *
@@ -7,8 +6,6 @@
  *
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef NOTIFY_TESTS_EventS_H
 #define NOTIFY_TESTS_EventS_H

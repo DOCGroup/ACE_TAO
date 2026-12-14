@@ -1,10 +1,8 @@
-//====================================================================
 /**
  *  @file    Service_Config.h
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//====================================================================
 
 #ifndef ACE_SERVICE_CONFIG_H
 #define ACE_SERVICE_CONFIG_H
@@ -482,19 +480,13 @@ private:
 
   /// Perform the reconfiguration process.
   static void reconfigure ();
+  /// @}
 
-  // = The following methods are static in order to enforce Singleton
-  // semantics for the Reactor, Service_Repository, Thread_Manager,
-  // and Acceptor/Connector Strategy factory.  Other portions of the
-  // system may need to access them at some point or another...
-
-  // = This is not strictly needed, anymore since the service configurator
-  // has been refactored to allow multiple service configuration
-  // instances (called gestalts). The interfaces, however were retained in for
-  // the sake of maintaining source-code compatibility.
-
-
-  // = Accessors and mutators for process-wide Singletons.
+  /// @name Legacy process-wide singleton accessors
+  /// The service configurator now supports multiple gestalts. These
+  /// interfaces remain for source compatibility and access to process-wide
+  /// singleton services.
+  /// @{
 
   /// Returns a pointer to the list of statically linked services.
   ///

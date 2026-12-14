@@ -1,4 +1,3 @@
-// ============================================================================
 /**
  *  @file   Event_Logging_Service.h
  *
@@ -7,7 +6,6 @@
  *
  *  @author D A Hanvey (d.hanvey@qub.ac.uk)
  */
-// ============================================================================
 
 #ifndef EVENT_LOGGING_SERVICE_H
 #define EVENT_LOGGING_SERVICE_H
@@ -21,11 +19,6 @@
 class Event_Logging_Service
   : public ACE_Task_Base
 {
-  // = TITLE
-  //   Event_Logging_Service
-  //
-  // = DESCRIPTION
-  //   Implementation of the Telecom Log Service
 
 public:
   Event_Logging_Service ();
@@ -62,20 +55,20 @@ protected:
 
   /// Runs worker threads.
   int svc () override;
-  // Run worker threads.
 
   // = Data members
   TAO_EventLogFactory_i * event_log_factory_;
   // The Event Log Factory.
 
+  /// The ORB used by this service.
   CORBA::ORB_var orb_;
   // The ORB that we use.
 
+  /// The root POA.
   PortableServer::POA_var poa_;
   // Reference to the root poa.
 
   CosNaming::NamingContext_var naming_;
-  // A naming context.
 
   ACE_CString service_name_;
   // The name we use to bind with the NameService

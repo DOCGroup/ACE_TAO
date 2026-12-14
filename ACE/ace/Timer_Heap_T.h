@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    Timer_Heap_T.h
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_TIMER_HEAP_T_H
 #define ACE_TIMER_HEAP_T_H
@@ -42,7 +40,6 @@ public:
   /// Constructor.
   ACE_Timer_Heap_Iterator_T (Heap &);
 
-  /// Destructor.
   ~ACE_Timer_Heap_Iterator_T () override = default;
 
   /// Positions the iterator at the earliest node in the Timer Queue
@@ -93,7 +90,7 @@ public:
 
   /**
    * The Constructor creates a heap with specified number of elements.
-   * This can also take in a upcall functor and freelist (if 0, then
+   * This can also take in a upcall functor and freelist (if nullptr, then
    * defaults will be created).
    *
    * @param size The maximum number of timers that can be
@@ -103,7 +100,8 @@ public:
    * time and is more predictable (though it requires more space).
    * Otherwise, timer nodes are allocated as needed.
    * @param freelist is the freelist of timer nodes.
-   * @param upcall_functor If 0 Timer Heap will create a default FUNCTOR.
+   * @param upcall_functor If nullptr Timer Heap will create a default FUNCTOR.
+   * @param time_policy The time policy used by this timer queue.
    */
   ACE_Timer_Heap_T (size_t size,
                     bool preallocated = false,
@@ -152,7 +150,7 @@ public:
 
   /**
    * Cancel the single timer that matches the @a timer_id value (which
-   * was returned from the <schedule> method).  If act is non-NULL
+   * was returned from the @c schedule method).  If act is nullptr
    * then it will be set to point to the ``magic cookie'' argument
    * passed in when the timer was registered.  This makes it possible
    * to free up the memory and avoid memory leaks. If @a dont_call_handle_close
@@ -312,7 +310,7 @@ private:
   size_t timer_ids_min_free_;
 
   /**
-   * If this is non-0, then we preallocate <max_size_> number of
+   * If this is not nullptr, then we preallocate @c max_size_ number of
    * ACE_Timer_Node objects in order to reduce dynamic allocation
    * costs.  In auto-growing implementation, this points to the
    * last array of nodes allocated.

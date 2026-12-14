@@ -295,7 +295,7 @@ RND_Driver::timer (const RtecEventComm::Event &e)
       {
         int n = ACE_OS::rand () % this->nsuppliers_;
 
-        // ACE_DEBUG ((LM_DEBUG, "Connecting supplier %d\n", n));
+        // ACE_DEBUG ((LM_DEBUG, "Connecting supplier %d\n", supplier_index));
 
         ACE_SupplierQOS_Factory qos;
         qos.insert (0, base_type, 0, 1);
@@ -309,7 +309,7 @@ RND_Driver::timer (const RtecEventComm::Event &e)
       {
         int n = ACE_OS::rand () % this->nconsumers_;
 
-        // ACE_DEBUG ((LM_DEBUG, "Connecting consumer %d\n", n));
+        // ACE_DEBUG ((LM_DEBUG, "Connecting consumer %d\n", consumer_index));
 
         ACE_ConsumerQOS_Factory qos;
         qos.start_disjunction_group ();
@@ -324,7 +324,7 @@ RND_Driver::timer (const RtecEventComm::Event &e)
       {
         int n = ACE_OS::rand () % this->nsuppliers_;
 
-        // ACE_DEBUG ((LM_DEBUG, "Disconnecting supplier %d\n", n));
+        // ACE_DEBUG ((LM_DEBUG, "Disconnecting supplier %d\n", supplier_index));
 
         this->suppliers_[n]->disconnect ();
       }
@@ -334,7 +334,7 @@ RND_Driver::timer (const RtecEventComm::Event &e)
       {
         int n = ACE_OS::rand () % this->nconsumers_;
 
-        // ACE_DEBUG ((LM_DEBUG, "Disconnecting consumer %d\n", n));
+        // ACE_DEBUG ((LM_DEBUG, "Disconnecting consumer %d\n", consumer_index));
 
         this->consumers_[n]->disconnect ();
       }

@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    client.cpp
  *
@@ -8,7 +6,6 @@
  *  @author Reading
  *  @author MA.Modified for TAO by Mike Moran <mm4@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "CCSC.h"        // ORB-specific
 #include <ace/streams.h>
@@ -42,8 +39,6 @@ operator<<(ostream & os, const CORBA::Exception & e)
 
 #endif
 
-//----------------------------------------------------------------
-
 // Show the details for a thermometer or thermostat.
 
 static std::ostream &
@@ -74,8 +69,6 @@ operator<<(std::ostream &os, CCS::Thermometer_ptr t)
     return os;
 }
 
-//----------------------------------------------------------------
-
 // Show the information in a BtData struct.
 
 static std::ostream &
@@ -88,8 +81,6 @@ operator<<(std::ostream &os, const CCS::Thermostat::BtData &btd)
     os << "\terror_msg    : " << btd.error_msg << std::endl;
     return os;
 }
-
-//----------------------------------------------------------------
 
 // Loop over the sequence of records in an EChange exception and
 // show the details of each record.
@@ -106,8 +97,6 @@ operator<<(std::ostream &os, const CCS::Controller::EChange &ec)
 }
 
 #endif
-
-//----------------------------------------------------------------
 
 // Change the temperature of a thermostat.
 
@@ -131,8 +120,6 @@ set_temp(CCS::Thermostat_ptr tmstat, CCS::TempType new_temp)
         std::cerr << bt.details << std::endl;             // Overloaded <<
     }
 }
-
-//----------------------------------------------------------------
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])

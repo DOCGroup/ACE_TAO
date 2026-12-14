@@ -41,7 +41,6 @@ namespace CORBA
 class TAO_RTEvent_Serv_Export TAO_ECG_ConsumerEC_Control
 {
 public:
-  /// Constructor.
   TAO_ECG_ConsumerEC_Control ();
 
   /// Destructor.

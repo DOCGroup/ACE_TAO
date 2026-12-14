@@ -57,7 +57,6 @@ class TAO_Notify_Tests_ORB_Run_Worker : public ACE_Task_Base
 {
 public:
   TAO_Notify_Tests_ORB_Run_Worker ();
-  // ctor
 
   void orb (CORBA::ORB_ptr orb);
 
@@ -86,7 +85,6 @@ class TAO_NOTIFY_TEST_Export TAO_Notify_Tests_Driver : public TAO_Notify_Tests_D
 public:
   TAO_Notify_Tests_Driver ();
 
-  /// Destructor
   ~TAO_Notify_Tests_Driver ();
 
   /// Init

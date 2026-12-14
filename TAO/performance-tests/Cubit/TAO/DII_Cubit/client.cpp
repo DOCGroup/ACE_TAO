@@ -1,6 +1,3 @@
-
-
-//=============================================================================
 /**
  *  @file      client.cpp
  *
@@ -9,7 +6,6 @@
  *
  *  @author   Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include "tao/DynamicInterface/Request.h"
@@ -75,7 +71,8 @@ private:
   void print_stats (const char *call_name,
                     ACE_Profile_Timer::ACE_Elapsed_Time &elapsed_time);
 
-  // = DII versions of Cubit operations:
+  /// @name DII versions of Cubit operations
+  /// @{
 
   void cube_short_dii ();
   void cube_long_dii ();
@@ -85,7 +82,10 @@ private:
   void cube_octet_seq_dii (int length);
   void cube_long_seq_dii (int length);
 
-  // = Wrappers for cubing small and large sequences w/o args:
+  /// @}
+
+  /// @name Wrappers for cubing small and large sequences without arguments
+  /// @{
 
   /// Wrapper for the mixin call, just to be neat.
   void cube_small_long_seq ();
@@ -93,6 +93,7 @@ private:
   void cube_small_octet_seq ();
   void cube_large_octet_seq ();
   void cube_mixin ();
+  /// @}
 
   /// Array of pointers to the operation functions.
   void (DII_Cubit_Client::*op_array_[NUMBER_OF_TESTS])();
@@ -728,6 +729,7 @@ DII_Cubit_Client::run ()
   // loop counter.
   CORBA::ULong i;
 
+  // loop counter.
   // Make a timer and an elapsed time holder.
   ACE_Profile_Timer dii_timer;
   ACE_Profile_Timer::ACE_Elapsed_Time dii_elapsed_time;

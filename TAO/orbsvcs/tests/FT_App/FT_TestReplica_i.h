@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    FT_TestReplica_i.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 //
 #ifndef FT_TESTREPLICA_I_H_
 #define FT_TESTREPLICA_I_H_

@@ -37,7 +37,6 @@ class TAO_Notify_Serv_Export TAO_Notify_SequenceProxyPushConsumer
   using SuperClass = TAO_Notify_ProxyConsumer_T <POA_CosNotifyChannelAdmin::SequenceProxyPushConsumer>;
   friend class TAO_Notify_Builder;
 public:
-  /// Constructor
   TAO_Notify_SequenceProxyPushConsumer ();
 
   /// Destructor
@@ -50,8 +49,10 @@ public:
   virtual void configure(TAO_Notify_SupplierAdmin & admin, CosNotifyChannelAdmin::ProxyID_out proxy_id);
 
 protected:
-  ///= Data Members
+  /// @name Data members
+  /// @{
   TAO_Notify_Property_Time pacing_interval_;
+  /// @}
 
   ///= Protected Methods
 

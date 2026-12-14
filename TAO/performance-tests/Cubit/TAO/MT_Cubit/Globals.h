@@ -96,7 +96,6 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 class Globals
 {
 public:
-  /// default constructor.
   Globals ();
 
   /// parse the arguments.

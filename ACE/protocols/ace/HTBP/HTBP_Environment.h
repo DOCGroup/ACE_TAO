@@ -34,7 +34,6 @@ namespace ACE
                    int using_registry = 0,
                    const ACE_TCHAR *persistent_file = 0);
 
-      /// Destructor
       ~Environment ();
 
       /// removes all htbp related values from the configuration

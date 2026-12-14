@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    CSD_Strategy_Repository.h
  *
  *  @author  Yan Dai <dai_y@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_CSD_STRATEGY_FACTORY_H
 #define TAO_CSD_STRATEGY_FACTORY_H
@@ -34,10 +32,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_CSD_FW_Export TAO_CSD_Strategy_Repository : public ACE_Service_Object
 {
 public:
-  /// Constructor.
   TAO_CSD_Strategy_Repository() = default;
 
-  /// Virtual Destructor.
   ~TAO_CSD_Strategy_Repository() override;
 
   int init (int argc, ACE_TCHAR ** argv) override;

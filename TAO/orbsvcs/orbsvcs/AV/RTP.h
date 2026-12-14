@@ -32,14 +32,11 @@
  * SUCH DAMAGE.
  */
 
-
-//=============================================================================
 /**
  *  @file   RTP.h
  *
  *  @author Nagarajan Surendran <naga@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_AV_RTP_H
 #define TAO_AV_RTP_H
@@ -138,9 +135,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-//------------------------------------------------------------
 // TAO_AV_RTP
-//------------------------------------------------------------
 
 /**
  * @class TAO_AV_RTP
@@ -264,7 +259,6 @@ public:
              char *data,
              ACE_UINT16 dataSize);
 
-  /// Destructor
   ~RTP_Packet();
 
   /// Returns the size of the RTP packet in bytes.

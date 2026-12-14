@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    DynSched.cpp
  *
  *  @author Chris Gill
  */
-//=============================================================================
-
 
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Sched/DynSched.h"
@@ -346,8 +343,12 @@ ACE_DynScheduler::get_rt_info (Object_Name name,
     }
 }
 
-
-
+/// "priority" is the OS thread priority assigned to the Task with the given
+/// "handle". "subpriority" combines its dynamic and static subpriorities,
+/// and "preemption_prio" is a platform-independent priority queue number,
+/// ranging from 0 (highest) to "minimum_priority_queue ()" (lowest). The
+/// current and deadline times are used to compute the operation's dynamic
+/// subpriority. Returns 0 on success, or -1 if the handle is invalid.
 int ACE_DynScheduler::priority (
   const RtecScheduler::handle_t handle,
   RtecScheduler::OS_Priority &priority,
@@ -476,7 +477,7 @@ void ACE_DynScheduler::export_to_file (RT_Info& info, FILE* file)
 
 }
 
-
+/// Provides the thread priority and queue type for the given priority level.
 int
 ACE_DynScheduler::dispatch_configuration (const Preemption_Priority & p_priority,
                                           OS_Priority & priority,
@@ -1999,6 +2000,7 @@ ACE_DynScheduler::output_dispatch_timeline (const char *filename)
   return status;
 }
 
+/// Prints the entire dispatch timeline to the specified file.
 ACE_DynScheduler::status_t
 ACE_DynScheduler::output_dispatch_timeline (FILE *file)
 {

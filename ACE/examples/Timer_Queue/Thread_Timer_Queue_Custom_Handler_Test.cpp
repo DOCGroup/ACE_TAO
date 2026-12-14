@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Thread_Timer_Queue_Custom_Handler_Test.cpp
  *
@@ -6,9 +5,9 @@
  *    using an @c ACE_Timer_Heap. It also demonstrates using a custom handler for
  *    timer events.
  *
- *  @author Carlos O'Ryan <coryan@cs.wustl.edu> and Douglas C. Schmidt <d.schmidt@vanderbilt.edu> and Alon Diamant <diamant.alon@gmail.com>
+ *  @author Carlos O'Ryan <coryan@cs.wustl.edu>, Douglas C. Schmidt
+ *          <d.schmidt@vanderbilt.edu>, and Alon Diamant <diamant.alon@gmail.com>
  */
-//=============================================================================
 
 
 #include "ace/OS_NS_stdio.h"
@@ -142,8 +141,6 @@ Custom_Handler_Input_Task::dump ()
   ACE_DEBUG ((LM_DEBUG,
               "end dumping timer queue\n"));
 }
-
-// constructor
 
 Thread_Timer_Queue_Custom_Handler_Test::Thread_Timer_Queue_Custom_Handler_Test ()
   : input_task_ (&timer_queue_, *this)

@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file     UIPMC_Acceptor.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_UIPMC_ACCEPTOR_H
 #define TAO_UIPMC_ACCEPTOR_H
@@ -43,7 +41,6 @@ static const char CopyPreferredInterfaceToken[]= "$$$$";
 class TAO_PortableGroup_Export TAO_UIPMC_Acceptor : public TAO_Acceptor
 {
 public:
-  /// Constructor.
   TAO_UIPMC_Acceptor (bool listen_on_all_ifs,
                       const char *listener_interfaces);
 

@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  * @file Truncate.h
  *
@@ -6,7 +5,6 @@
  * @author Ossama Othman <ossama_othman@symantec.com>
  * @author Russell Mora  <russell_mora@symantec.com>
  */
-//=============================================================================
 
 #ifndef ACE_TRUNCATE_H
 #define ACE_TRUNCATE_H
@@ -52,8 +50,6 @@ namespace ACE_Utils
   __extension__
 # endif  /* __GNUC__ */
   template<> struct Sign_Check<signed long long> { static bool const is_signed = true; };
-
-  // -----------------------------------------------------
 
   /**
    * @struct To_Unsigned
@@ -108,8 +104,6 @@ namespace ACE_Utils
 
     unsigned_type operator() (unsigned_type x) { return x; }
   };
-
-  // ----------------
 
   template<>
   struct To_Unsigned<signed char>
@@ -175,8 +169,6 @@ namespace ACE_Utils
       return static_cast<unsigned_type> (x);
     }
   };
-
-  // -----------------------------------------------------
 
   /**
    * @struct Safe_Comparator
@@ -251,8 +243,6 @@ namespace ACE_Utils
     }
   };
 
-  // -----------------------------------------------------
-
   /**
    * @struct Fast_Comparator
    *
@@ -307,8 +297,6 @@ namespace ACE_Utils
 
   };
 
-  // -----------------------------------------------------
-
   /**
    * @struct Comparator
    *
@@ -340,8 +328,6 @@ namespace ACE_Utils
   {
     using comp_type = typename ACE::If_Then_Else<Fast_Comparator<LEFT, RIGHT>::USABLE, Fast_Comparator<LEFT, RIGHT>, Safe_Comparator<LEFT, RIGHT, Sign_Check<LEFT>::is_signed, Sign_Check<RIGHT>::is_signed>>::result_type;
   };
-
-  // -----------------------------------------------------
 
   /**
    * @struct Truncator
@@ -408,7 +394,6 @@ namespace ACE_Utils
       return static_cast<TO> (val);
     }
   };
-  // -----------------------------------------------------
 
   /**
    * @class truncate_cast

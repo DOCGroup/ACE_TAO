@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    CDR.h
  *
@@ -9,7 +8,7 @@
  *   single/double for floats.  Also that characters are in ISO
  *   Latin/1.
  *
- *   Note that CDR itself makes no such assumptions, but this
+ *   @note CDR itself makes no such assumptions, but this
  *   implementation makes such assumptions for reasons of
  *   efficiency.  Careful enhancements could preserve that
  *   efficiency where the assumptions are true, yet still allow the
@@ -24,15 +23,13 @@
  *   "quad precision" FP) and UNICODE-based characters and strings.
  *   Those types are not standard parts of OMG-IDL at this time.
  *
- *   THREADING NOTE: CDR data structures must be protected against
+ *   @note Threading: CDR data structures must be protected against
  *   concurrent access by their owning thread.
  *
  *  @author  Copyright 1994-1995 by Sun Microsystems Inc.
  *  @author  Aniruddha Gokhale
  *  @author  Carlos O'Ryan
  */
-//=============================================================================
-
 
 #ifndef TAO_CDR_H
 #define TAO_CDR_H
@@ -176,7 +173,6 @@ public:
                  ACE_CDR::Octet major_version = TAO_DEF_GIOP_MAJOR,
                  ACE_CDR::Octet minor_version = TAO_DEF_GIOP_MINOR);
 
-  /// Destructor.
   ~TAO_OutputCDR ();
 
   // @todo do we want a special method to write an array of
@@ -424,7 +420,6 @@ public:
 
   TAO_InputCDR& operator= (const TAO_InputCDR&) = default;
 
-  /// Destructor
   virtual ~TAO_InputCDR ();
 
   // = TAO specific methods.
@@ -434,7 +429,6 @@ public:
 
   ACE_Message_Block::Message_Flags clr_mb_flags(ACE_Message_Block::Message_Flags less_flags);
 
-  // = TAO specific methods.
   static void throw_skel_exception (int error_num);
 
   /// These methods are used by valuetype indirection support.

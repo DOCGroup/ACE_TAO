@@ -2536,7 +2536,7 @@ bool ACE_Log_Formatter::process_conversion ()
 
     case 'd': case 'i': case 'o': case 'u': case 'x': case 'X': // <- ints
     case 'e': case 'E': case 'f': case 'F': case 'g': case 'G': // <- doubles
-    case 'c': case 's': // <- char / const char*
+    case 'c': case 's': // <- char / char const *
       *this->fp_++ = this->in_prog_;
       *this->fp_ = 0;
       return false;

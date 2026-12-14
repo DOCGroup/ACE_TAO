@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    MT_SOCK_Test.cpp
  *
@@ -12,8 +11,6 @@
  *
  *  @author Doug Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/OS_NS_sys_wait.h"

@@ -47,6 +47,7 @@ private:
   const char *myname_;
 };
 
+/// Client-side Vault interceptor.  For checking interceptor visually only.
 class Vault_Client_Request_Context_Interceptor
   : public virtual PortableInterceptor::ClientRequestInterceptor,
     public virtual ::CORBA::LocalObject
@@ -77,6 +78,7 @@ private:
   const char *myname_;
 };
 
+/// Client-side Vault interceptor.  For checking interceptor visually only.
 class Vault_Client_Request_Dynamic_Interceptor
   : public virtual PortableInterceptor::ClientRequestInterceptor,
     public virtual ::CORBA::LocalObject
@@ -107,6 +109,7 @@ private:
   const char *myname_;
 };
 
+/// Client-side Vault interceptor.  For checking interceptor visually only.
 class Vault_Client_Request_NOOP_Interceptor
   : public virtual PortableInterceptor::ClientRequestInterceptor,
     public virtual ::CORBA::LocalObject

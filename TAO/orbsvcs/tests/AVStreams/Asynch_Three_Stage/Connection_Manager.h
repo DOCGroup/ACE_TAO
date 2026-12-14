@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    Connection_Manager.h
  *
@@ -9,7 +7,6 @@
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include "orbsvcs/Naming/Naming_Client.h"
@@ -94,6 +91,7 @@ public:
   /// Access the retained receiver devices.
   Receivers &receivers ();
   Protocol_Objects &protocol_objects ();
+  /// Access retained stream controllers.
   StreamCtrls &streamctrls ();
 
   /// Load sender and receiver endpoint addresses from a file.

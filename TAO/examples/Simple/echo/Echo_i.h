@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Echo_i.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef ECHO_I_H
 #define ECHO_I_H
@@ -27,7 +24,6 @@
 class Echo_i : public POA_Echo
 {
 public:
-  /// Constructor.
   Echo_i () = default;
 
   /// Destructor.

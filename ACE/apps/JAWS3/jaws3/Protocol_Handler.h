@@ -23,10 +23,9 @@ protected:
                                            ) = 0;
 };
 
+/// Abstraction that interacts with concurrency dispatching.
 class JAWS_Export JAWS_Protocol_Handler
   : public JAWS_Event_Completer
-// = TITLE
-//     Abstraction that interacts with concurrency dispatching.
 {
   friend class JAWS_TPOOL_Concurrency;
   friend class JAWS_TPR_Concurrency;

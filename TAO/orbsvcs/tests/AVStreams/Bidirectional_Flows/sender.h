@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    sender.h
  *
@@ -7,7 +6,6 @@
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include "orbsvcs/Naming/Naming_Client.h"
@@ -37,8 +35,7 @@ public:
   /// Constructor.
   Sender_Callback ();
 
-  // Method that is called when there is data to be received from a
-  // sender.
+  /// Receive a frame sent back by the receiver.
   int receive_frame (ACE_Message_Block *frame,
                      TAO_AV_frame_info *frame_info,
                      ACE_Addr const &peer_address) override;
@@ -109,6 +106,7 @@ public:
 
   int eof ();
 
+  /// Destroy the AVStreams flow and shut down the ORB.
   void shutdown ();
 
 private:

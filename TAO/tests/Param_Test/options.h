@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    options.h
  *
@@ -7,8 +5,6 @@
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef OPTIONS_H
 #define OPTIONS_H
@@ -73,7 +69,6 @@ public:
     DII
   };
 
-  /// constructor
   Options ();
 
   /// destructor

@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    Simple_Message_Block_Test.cpp
  *
@@ -10,8 +8,6 @@
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/Message_Block.h"

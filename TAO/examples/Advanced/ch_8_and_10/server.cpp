@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    server.cpp
  *
@@ -8,7 +6,6 @@
  *  @author Reading
  *  @author MA.Modified for TAO by Mike Moran <mm4@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include    "server.h"
@@ -90,8 +87,6 @@ set_loc (const char * loc)
     assert (result == 0);
 }
 
-// Constructor.
-
 Thermometer_impl::
 Thermometer_impl (
     CCS::AssetType      anum,
@@ -156,8 +151,6 @@ Thermometer_impl::location (const char * loc)
 {
     set_loc (loc);
 }
-
-//----------------------------------------------------------------
 
 // Helper function to get a thermostat's nominal temperature.
 
@@ -238,8 +231,6 @@ set_nominal (CCS::TempType new_temp)
 {
     return set_nominal_temp (new_temp);
 }
-
-//----------------------------------------------------------------
 
 // Helper function for thermometers and thermostats to
 // add themselves to the m_assets map.
@@ -387,8 +378,6 @@ find (CCS::Controller::SearchSeq & slist)
     }
     std::cerr << "end" << std::endl;
 }
-
-//----------------------------------------------------------------
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])

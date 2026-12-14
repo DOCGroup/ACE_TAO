@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file    Strategy_Scheduler.h
  *
  *  @author Chris Gill
  */
-//=============================================================================
-
 
 #ifndef STRATEGY_SCHEDULER_H
 #define STRATEGY_SCHEDULER_H
@@ -28,7 +25,6 @@ class ACE_Scheduler_Strategy;
  */
 class TAO_RTSched_Export ACE_Strategy_Scheduler : public ACE_DynScheduler
 {
-// public interface
 public:
     /// = Constructor.
   ACE_Strategy_Scheduler (ACE_Scheduler_Strategy &strategy);
@@ -36,8 +32,8 @@ public:
     /// = Virtual destructor.
   ~ACE_Strategy_Scheduler () override;
 
-    /// = Assigns priorities to the sorted dispatch schedule,
-    ///   according to the strategy's priority comparison operator.
+  /// Assigns priorities to the sorted dispatch schedule,
+  ///   according to the strategy's priority comparison operator.
   status_t assign_priorities (
     Dispatch_Entry **dispatches, u_int count,
     ACE_Unbounded_Set<RtecScheduler::Scheduling_Anomaly *> &anomaly_set);

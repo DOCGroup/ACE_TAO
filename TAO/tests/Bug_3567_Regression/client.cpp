@@ -1,12 +1,8 @@
-
-//=============================================================================
 /**
  *  @file    client.cpp
  *
  *  A client which uses the AMI callback model.
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
@@ -73,8 +69,6 @@ public:
   Worker (Worker &&) = delete;
   Worker &operator= (Worker const &) = delete;
   Worker &operator= (Worker &&) = delete;
-  // ctor
-
   int svc () override;
   // The thread entry point.
 

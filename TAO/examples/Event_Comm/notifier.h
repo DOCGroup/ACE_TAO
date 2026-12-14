@@ -14,7 +14,6 @@
 class Notifier : public ACE_Event_Handler
 {
  public:
-  /// Constructor.
   Notifier (int argc, ACE_TCHAR *argv[]);
 
   /// Destructor.

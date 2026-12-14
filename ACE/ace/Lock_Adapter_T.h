@@ -1,10 +1,8 @@
-//==========================================================================
 /**
  *  @file    Lock_Adapter_T.h
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//==========================================================================
 
 #ifndef ACE_LOCK_ADAPTER_T_H
 #define ACE_LOCK_ADAPTER_T_H
@@ -35,7 +33,8 @@ class ACE_Lock_Adapter : public ACE_Lock
 public:
   using ACE_LOCK = ACE_LOCKING_MECHANISM;
 
-  // = Initialization/Finalization methods.
+  /// @name Initialization and finalization
+  /// @{
 
   /// Constructor. All locking requests will be forwarded to @a lock.
   ACE_Lock_Adapter (ACE_LOCKING_MECHANISM &lock);
@@ -79,6 +78,7 @@ public:
   /// Conditionally acquire a write lock.  If the locking mechanism
   /// doesn't support read locks then this just calls acquire().
   int tryacquire_write () override;
+  /// @}
 
   /**
    * Conditionally try to upgrade a lock held for read to a write lock.

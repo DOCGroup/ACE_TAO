@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   Logger_i.h
  *
@@ -6,8 +5,6 @@
  *  @author Sergio Flores-Gaitan <sergio@cs.wustl.edu>
  *  @author and Matthew Braun <mjb2@cec.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_ORBSVCS_LOGGER_I_H
 #define TAO_ORBSVCS_LOGGER_I_H
@@ -34,7 +31,7 @@ public:
   /// Writes the <log_rec> to the standard output.
   virtual void log (const Logger::Log_Record &log_rec);
 
-  /// Writes the <log_rec> to the standard output with the given
+  /// Writes the @a log_rec to the standard output with the given
   /// verbosity level
   virtual void logv (const Logger::Log_Record &log_rec,
                      Logger::Verbosity_Level verbosity);

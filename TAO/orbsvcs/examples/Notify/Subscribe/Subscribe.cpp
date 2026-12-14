@@ -46,7 +46,7 @@ Subscribe::run ()
   this->send_events ();
 
   if (g_result_count != EVENT_COUNT) // if we still need to wait for events, run the orb.
-    { // if we still need to wait for events, run the orb.
+    {
       while (!this->done_)
         if (this->orb_->work_pending ())
           this->orb_->perform_work ();
@@ -298,7 +298,6 @@ Subscribe_StructuredPushConsumer::offer_change
    (const CosNotification::EventTypeSeq & /*added*/,
     const CosNotification::EventTypeSeq & /*removed*/)
 {
-  // No-Op.
 }
 
 void
@@ -334,7 +333,6 @@ void
 Subscribe_StructuredPushConsumer::disconnect_structured_push_consumer
    ()
 {
-  // No-Op.
 }
 
 CosNotifyChannelAdmin::StructuredProxyPushSupplier_ptr
@@ -387,7 +385,6 @@ Subscribe_StructuredPushSupplier::subscription_change
    (const CosNotification::EventTypeSeq & /*added*/,
     const CosNotification::EventTypeSeq & /*removed */)
 {
-  //No-Op.
 }
 
 void
@@ -403,6 +400,5 @@ void
 Subscribe_StructuredPushSupplier::disconnect_structured_push_supplier
    ()
 {
-  // No-Op.
 }
 

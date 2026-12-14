@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    DII_Invocation_Adapter.h
  *
  *  @author Balachandran Natarajan <bala@dre.vanderbilt.edu>
  */
-//=============================================================================
 #ifndef TAO_DII_INVOCATION_ADAPTER_H
 #define TAO_DII_INVOCATION_ADAPTER_H
 #include /**/ "ace/pre.h"
@@ -75,6 +73,11 @@ namespace TAO
      * @param op_len Number of characters in the operation name. This
      * is an optimization which helps us to avoid calling strlen ()
      * while creating a message format.
+     *
+     * @param exception Exception list used to determine the user
+     * exceptions declared for the operation.
+     *
+     * @param r DII request associated with the invocation.
      *
      * @param mode Invocation mode. This information is also available
      * in the IDL file and in the generated code.

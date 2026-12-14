@@ -2,7 +2,6 @@
 
 #ifndef VB_CLS_
 #define VB_CLS_
-//=============================================================================
 /**
  *  @file     vb.h
  *
@@ -14,7 +13,6 @@
  *
  *  @author Peter E Mellquist
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996
@@ -32,7 +30,6 @@
   derivatives based upon this software code base.
 =====================================================================*/
 
-//----[ external calls ]----------------------------------------------
 #include "ace/config-all.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -68,7 +65,6 @@
 class ASNMP_Export Vb
 {
 public:
-  /// constructor with no arguments
   /// makes an vb, unitialized (does not make object valid)
   Vb();
 

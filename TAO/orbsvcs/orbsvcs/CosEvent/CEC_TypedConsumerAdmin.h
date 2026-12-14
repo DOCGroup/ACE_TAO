@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   CEC_TypedConsumerAdmin.h
  *
@@ -6,8 +5,6 @@
  *
  *  Based on the untyped version by Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_CEC_TYPEDCONSUMERADMIN_H_
 #define TAO_CEC_TYPEDCONSUMERADMIN_H_
@@ -37,7 +34,6 @@ public:
   // Constructor
   TAO_CEC_TypedConsumerAdmin (TAO_CEC_TypedEventChannel* typed_event_channel);
 
-  // Destructor
   ~TAO_CEC_TypedConsumerAdmin () override = default;
 
   /// For each elements call <worker->work()>.

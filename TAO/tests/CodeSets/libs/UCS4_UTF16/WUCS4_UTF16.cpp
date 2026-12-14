@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    WUCS4_UTF16.cpp
  *
@@ -7,14 +6,13 @@
  *
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
-
 
 #include "WUCS4_UTF16.h"
 #include "ace/OS_Memory.h"
 
 // ****************************************************************
 
+// ****************************************************************
 
 // @@ TODO: Find a better home for these definition
 // Note: unlike the UNICODE standard we define these as
@@ -57,15 +55,10 @@ static const unsigned short ACE_UNICODE_BOM_CORRECT = 0xFEFFU;
 static const unsigned short ACE_UNICODE_BOM_SWAPPED = 0xFFFEU;
 
 /////////////////////////////////////////////////////
-// Static inline routines to simplify conversion code
-// @@ should be in anonymous namespace when ACE allows it
-//    or better yet, there should be a UTF-16 support thingie(technical term)
-//    that provides these methods.
-// Performance: depends on compiler inlining + optimization for performance
+// Static helpers for UTF-16 conversion.
 
 /// load next two bytes from buffer into a short. Byte swapping as necessary
 static
-//ACE_INLINE
 ACE_UTF16_T
 load_raw_wchar (const char * buffer, size_t & pos, int do_byte_swap)
 {
@@ -85,7 +78,6 @@ load_raw_wchar (const char * buffer, size_t & pos, int do_byte_swap)
 
 /// convert UTF-16 surrogate pair to wchar_t
 static
-//ACE_INLINE
 ACE_CDR::WChar
 convert_surrogate_pair (ACE_UTF16_T high, ACE_UTF16_T low)
 {
@@ -98,7 +90,6 @@ convert_surrogate_pair (ACE_UTF16_T high, ACE_UTF16_T low)
 /// converts surrogate pairs
 /// substitutes SUBSTITUTE_CHAR for bad encoding
 static
-//ACE_INLINE
 ACE_CDR::WChar
 load_wchar (const char * buffer, size_t & pos, size_t length, int do_byte_swap)
 {
@@ -143,7 +134,6 @@ load_wchar (const char * buffer, size_t & pos, size_t length, int do_byte_swap)
 }
 
 static
-//ACE_INLINE
 size_t encode_utf16 (ACE_UTF16_T * buffer, ACE_CDR::WChar value)
 {
   buffer[0] = static_cast<ACE_UTF16_T> (value);

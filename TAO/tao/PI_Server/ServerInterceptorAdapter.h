@@ -153,6 +153,7 @@ namespace TAO
 
     TAO::PICurrent_Impl *allocate_pi_current () override;
 
+    /// Releases the PICurrent implementation returned by allocate_pi_current().
     void deallocate_pi_current (TAO::PICurrent_Impl *picurrent) override;
 
     void execute_command (

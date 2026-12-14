@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file     Default_Servant.cpp
  *
@@ -8,9 +6,6 @@
  *
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
-
 #include "testS.h"
 #include "ace/SString.h"
 #include "tao/PortableServer/ServantManagerC.h"

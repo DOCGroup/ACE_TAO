@@ -1,12 +1,9 @@
-//=============================================================================
 /**
  *  @file    ETCL_Interpreter.h
  *
  *  @author Jeff Parsons <parsons@cs.wustl.edu> based on previous work by
  *  @author Seth Widoff <sbw1@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef ETCL_INTERPRETER_H
 #define ETCL_INTERPRETER_H
@@ -41,10 +38,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ETCL_Parser_Export ETCL_Interpreter
 {
 protected:
-  /// Constructor.
   ETCL_Interpreter ();
 
-  /// Destructor.
   virtual ~ETCL_Interpreter ();
 
   /// Using the Yacc generated parser, construct an expression tree

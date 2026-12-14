@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file   Profile.h
  *
  *  @author Fred Kuhns <fredk@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_PROFILE_H
 #define TAO_PROFILE_H
@@ -382,7 +380,7 @@ private:
   /// A lock that protects creation of the tagged profile
   TAO_SYNCH_MUTEX tagged_profile_lock_;
 
-  /// Having (tagged_profile_ != 0) doesn't mean yet that
+  /// Having a non-null tagged_profile_ doesn't mean yet that
   /// tagged_profile_ building is finished.
   bool tagged_profile_created_;
 };

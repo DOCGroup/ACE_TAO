@@ -76,7 +76,6 @@ parse_args (int argc, ACE_TCHAR **argv)
 class Task_Handler : public ACE_Task<ACE_NULL_SYNCH>
 {
 public:
-  /// Constructor.
   Task_Handler (size_t number_of_handles,
                 size_t concurrent_threads);
 

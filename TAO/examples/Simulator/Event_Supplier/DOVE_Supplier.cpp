@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    DOVE_Supplier.cpp
  *
@@ -8,8 +6,6 @@
  *
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #include "DOVE_Supplier.h"
 #include "tao/ORB_Core.h"
@@ -308,7 +304,6 @@ DOVE_Supplier::Internal_DOVE_Supplier::Internal_DOVE_Supplier (DOVE_Supplier *im
 {
 }
 
-// ----------------------------------------------------------------------------
 
 int
 DOVE_Supplier::get_Scheduler ()

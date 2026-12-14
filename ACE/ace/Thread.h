@@ -1,10 +1,8 @@
-//==========================================================================
 /**
  *  @file    Thread.h
  *
  *  @author Douglas Schmidt <d.schmidt@vanderbilt.edu>
  */
-//==========================================================================
 
 #ifndef ACE_THREAD_H
 #define ACE_THREAD_H

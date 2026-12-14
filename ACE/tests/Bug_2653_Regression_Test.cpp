@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    Bug_2653_Regression_Test.cpp
  *
@@ -11,8 +9,6 @@
  *
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/OS_NS_string.h"

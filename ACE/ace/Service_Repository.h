@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    Service_Repository.h
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_SERVICE_REPOSITORY_H
 #define ACE_SERVICE_REPOSITORY_H
@@ -80,7 +78,8 @@ public:
   /// Delete the dynamically allocated Singleton.
   static void close_singleton ();
 
-  // = Search structure operations (all acquire locks as necessary).
+  /// @name Service table operations
+  /// @{
 
   /// Insert a new service record.  Returns -1 when the service repository
   /// is full and 0 on success.
@@ -91,7 +90,7 @@ public:
    * suspended entries.
    *
    * @param name The name of the service to search for.
-   * @param srp  Optional; if not 0, it is a pointer to a location
+   * @param srp  Optional; if not nullptr, it is a pointer to a location
    *             to receive the ACE_Service_Type pointer for the
    *             located service. Meaningless if this method
    *             returns -1.
@@ -113,7 +112,6 @@ public:
   /// for properly disposing of it.
   int remove (const ACE_TCHAR name[], ACE_Service_Type **sr = 0);
 
-  // = Liveness control
   /// Resume a service record.
   int resume (const ACE_TCHAR name[], const ACE_Service_Type **srp = 0);
 
@@ -148,7 +146,7 @@ protected:
    * @param slot         Receives the position index of the service if it
    *                     is found. Contents are meaningless if this method
    *                     returns -1.
-   * @param srp          Optional; if not 0, it is a pointer to a location
+   * @param srp          Optional; if not nullptr, it is a pointer to a location
    *                     to receive the ACE_Service_Type pointer for the
    *                     located service. Meaningless if this method
    *                     returns -1.
@@ -237,6 +235,8 @@ public:
   /// Move forward by one element in the repository.  Returns 0 when all the
   /// items in the set have been seen, else 1.
   int advance ();
+
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;

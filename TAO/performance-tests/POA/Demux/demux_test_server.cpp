@@ -1,18 +1,14 @@
-//=============================================================================
 /**
  *  @file    demux_test_server.cpp
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "demux_test_server.h"
 #include "tao/debug.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 
-// Constructor
 Demux_Test_Server::Demux_Test_Server ()
   : argc_ (0),
     argv_ (0),

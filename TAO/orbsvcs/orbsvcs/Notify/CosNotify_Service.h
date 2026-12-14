@@ -31,7 +31,6 @@ class TAO_Notify_EventChannelFactory;
 class TAO_Notify_Serv_Export TAO_CosNotify_Service : public TAO_Notify_Service
 {
 public:
-  /// Constructor
   TAO_CosNotify_Service ();
 
   /// Destructor

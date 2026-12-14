@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   SSLIOP_SSL.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_SSLIOP_SSL_H
 #define TAO_SSLIOP_SSL_H

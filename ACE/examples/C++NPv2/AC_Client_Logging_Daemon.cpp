@@ -122,7 +122,6 @@ protected:
   AC_Output_Handler output_handler_;
 
 public:
-  // Constructor.
   AC_Client_Logging_Daemon ()
     : acceptor_ (&output_handler_),
       connector_ (&output_handler_) {}

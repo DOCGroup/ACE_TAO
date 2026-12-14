@@ -28,7 +28,6 @@
 class TAO_RT_NOTIFY_TEST_Export TAO_Notify_Tests_RT_POA_Command : public TAO_Notify_Tests_Command
 {
 public:
-  /// Constructor
   TAO_Notify_Tests_RT_POA_Command ();
 
   /// Destructor

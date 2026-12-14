@@ -26,14 +26,8 @@ class StubFaultConsumer
   : public virtual POA_CosNotifyComm::StructuredPushConsumer
 {
 public:
-  /**
-   * Default constructor.
-   */
   StubFaultConsumer ();
 
-  /**
-   * virtual destructor.
-   */
   virtual ~StubFaultConsumer ();
 
 
@@ -82,8 +76,8 @@ public:
 
    virtual void disconnect_structured_push_consumer();
 
-  ////////////////////
-  // Forbidden methods
+  /// @name Disabled operations
+  /// @{
 private:
   StubFaultConsumer (const StubFaultConsumer & rhs);
   StubFaultConsumer & operator = (const StubFaultConsumer & rhs);
@@ -131,6 +125,7 @@ private:
   ::FT::FaultNotifier::ConsumerId consumer_id_;
 
   size_t notifications_;
+  /// @}
 };
 
 #include /**/ <ace/post.h>

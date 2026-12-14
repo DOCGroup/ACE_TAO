@@ -38,10 +38,8 @@ class TAO_Notify_Serv_Export TAO_Notify_AdminProperties
 {
 public:
   using Ptr = ACE_Strong_Bound_Ptr<TAO_Notify_AdminProperties, TAO_SYNCH_MUTEX>;
-  /// Constructor
   TAO_Notify_AdminProperties ();
 
-  /// Destructor
   virtual ~TAO_Notify_AdminProperties ();
 
   /// Init
@@ -56,7 +54,8 @@ public:
   const TAO_Notify_Property_Long& max_suppliers () const;
   const TAO_Notify_Property_Boolean& reject_new_events () const;
 
-  // = Non-const accessors
+  /// @name Mutable property and queue accessors
+  /// @{
   TAO_Notify_Property_Long & max_global_queue_length ();
   TAO_Notify_Property_Long & max_consumers ();
   TAO_Notify_Property_Long & max_suppliers ();
@@ -68,8 +67,8 @@ public:
 
   TAO_Notify_Atomic_Property_Long& consumers ();
   TAO_Notify_Atomic_Property_Long& suppliers ();
+  /// @}
 
-  // = Helper method
   /// Returns true if Queue is full
   CORBA::Boolean queue_full ();
 
@@ -78,8 +77,9 @@ protected:
   // values? Should they be configurable by the user so the resource
   // requirements can be bounded?
 
-  // = Admin. properties
-  // for all these properties the default O implies no limit
+  /// @name Admin properties
+  /// @{
+  /// A default value of zero means no limit for these properties.
   /**
    * The maximum number of events that will be queued by the channel before
    * the channel begins discarding events or rejecting new events upon
@@ -97,8 +97,8 @@ protected:
 
   /// Reject any new event.
   TAO_Notify_Property_Boolean reject_new_events_;
+  /// @}
 
-  //= Variables
   /// This is used to count the queue length across all buffers in the Notify Service
   /// to enforce the "MaxQueueLength" property.
   CORBA::Long global_queue_length_;

@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   INS_Locator.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef IMR_INS_LOCATOR_H
 #define IMR_INS_LOCATOR_H

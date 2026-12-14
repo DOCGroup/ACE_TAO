@@ -41,7 +41,6 @@ class TAO_Notify_Serv_Export TAO_Notify_ThreadPool_Task
   friend class TAO_Notify_Method_Request_Shutdown;
 
 public:
-  /// Constructor
   TAO_Notify_ThreadPool_Task ();
 
   /// Destructor

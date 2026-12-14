@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    Widget_Impl.h
  *
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
-//=============================================================================
 
 #ifndef WIDGET_IMPL_H
 #define WIDGET_IMPL_H
@@ -25,7 +23,6 @@
 class Widget_Impl : public Widget
 {
 public:
-  /// Constructor.
   Widget_Impl ();
 
   /// Destructor.

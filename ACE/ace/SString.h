@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    SString.h
  *
  *  @author Douglas C. Schmidt (d.schmidt@vanderbilt.edu)
  */
-//=============================================================================
 
 #ifndef ACE_SSTRING_H
 #define ACE_SSTRING_H

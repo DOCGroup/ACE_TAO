@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file   test_i.h
  *
  *  @author Irfan Pyarali
  */
-// ===================================================================
 
 #include "testS.h"
 
@@ -12,7 +10,6 @@ class test_i :
   public POA_test
 {
 public:
-  /// Constructor.
   test_i (CORBA::ORB_ptr orb,
           PortableServer::POA_ptr poa,
           long msec_sleep);

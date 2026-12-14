@@ -329,9 +329,6 @@ AsyncListManager::_remove_ref ()
     }
 }
 
-//---------------------------------------------------------------------------
-//---------------------------------------------------------------------------
-
 ListLiveListener::ListLiveListener (char const *server,
                                     int pid,
                                     CORBA::ULong index,

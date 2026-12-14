@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    GOA.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author  Several
  */
-//=============================================================================
 
 #ifndef TAO_GOA_H
 #define TAO_GOA_H
@@ -46,7 +44,6 @@ class TAO_PortableGroup_Export TAO_GOA :
     public virtual TAO_Regular_POA
 {
 public:
-  // Methods added by the
   /// @name MIOP specification methods
   /// @{
   virtual PortableServer::ObjectId * create_id_for_reference (

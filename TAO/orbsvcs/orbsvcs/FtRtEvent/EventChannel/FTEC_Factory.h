@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file   FTEC_Factory.h
  *
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 #ifndef FTEC_FACTORY_H
 #define FTEC_FACTORY_H
 
@@ -20,7 +18,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_FTEC_Basic_Factory : public TAO_EC_Default_Factory
 {
 public:
-    /// Constructor
   TAO_FTEC_Basic_Factory ();
   TAO_EC_ConsumerAdmin*
       create_consumer_admin (TAO_EC_Event_Channel_Base*) override;

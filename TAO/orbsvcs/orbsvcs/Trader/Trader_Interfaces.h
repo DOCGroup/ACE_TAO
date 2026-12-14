@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Trader_Interfaces.h
  *
@@ -6,8 +5,6 @@
  *  @author Seth Widoff <sbw1@cs.wustl.edu>
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_TRADER_INTERFACES_H
 #define TAO_TRADER_INTERFACES_H

@@ -1,10 +1,8 @@
-//==========================================================================
 /**
  *  @file    Event_Handler.h
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//==========================================================================
 
 #ifndef ACE_EVENT_HANDLER_H
 #define ACE_EVENT_HANDLER_H
@@ -394,7 +392,6 @@ public:
 
   ACE_Notification_Buffer (ACE_Event_Handler *eh, ACE_Reactor_Mask mask);
 
-  /// Default destructor.
   ~ACE_Notification_Buffer () = default;
 
   /// Pointer to the Event_Handler that will be dispatched

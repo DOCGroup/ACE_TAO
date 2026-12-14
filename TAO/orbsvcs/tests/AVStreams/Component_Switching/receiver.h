@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    receiver.h
  *
@@ -7,7 +6,6 @@
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include "Connection_Manager.h"
@@ -41,8 +39,7 @@ public:
   //// Constructor.
   Receiver_Callback ();
 
-  /// Method that is called when there is data to be received from a
-  /// sender.
+  /// Receive a frame from a sender.
   int receive_frame (ACE_Message_Block *frame,
                      TAO_AV_frame_info *frame_info,
                      ACE_Addr const &peer_address) override;
@@ -57,7 +54,7 @@ private:
   //// Keeping a count of the incoming frames.
   int frame_count_;
 
-  //// Flowname of the flow.
+  /// Flow name associated with this callback.
   ACE_CString flowname_;
 };
 
@@ -124,7 +121,7 @@ protected:
   /// Connection manager.
   Connection_Manager connection_manager_;
 
-  //// The endpoint reactive strategy.
+  /// Endpoint reactive strategy.
   TAO_AV_Endpoint_Reactive_Strategy_B
   <Receiver_StreamEndPoint,TAO_VDev,AV_Null_MediaCtrl> reactive_strategy_;
 

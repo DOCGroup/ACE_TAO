@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   Load_Balancer_i.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Marina Spivak <marina@cs.wustl.edu> with modifications by Bala Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef LOAD_BALANCER_I_H_
 #define LOAD_BALANCER_I_H_
@@ -34,19 +31,7 @@ using HASH_MAP = ACE_Hash_Map_With_Allocator<char *, char *>;
 class  Object_Group_Factory_i :
   public virtual POA_Load_Balancer::Object_Group_Factory
 {
-  // = TITLE
-  //    This class implements Load_Balancer::Object_Group_Factory idl
-  //    interface.
-  //
-  // = DESCRIPTION
-  //    This implementation uses two <ACE_Hash_Map_Manager>s
-  //    to store <Group_ID> to <Object_Group> associations for all
-  //    load balancing groups created by this factory (one map keeps
-  //    track of all random groups, and the other keeps track of all
-  //    round robin groups).
-  //
 public:
-  /// Constructor.
   Object_Group_Factory_i (CORBA::ORB_ptr orb,
                           PortableServer::POA_ptr poa);
 
@@ -110,21 +95,21 @@ private:
   /// Our POA
   PortableServer::POA_var poa_;
 
-  // = Helper methods.
-
+  /// @name Helper methods
+  /// @{
   /**
-   * This function factors out common code in <make_round_robin> and
-   * <make_random>.  Creates a random <Object_Group> if <random> parameter is
-   * set to 1 and round robin <Object_Group> if it is 0.
+   * This function factors out common code in @c make_round_robin and
+   * @c make_random.  Creates a random @c Object_Group if @c random parameter is
+   * true and round robin @c Object_Group otherwise.
    */
   Load_Balancer::Object_Group_ptr make_group (int random,
                                               const char * id);
 
   /**
-   * This function factors out common code in <random_groups> and
-   * <round_robin_groups>.  Returns a sequence of its random
-   * groups if <random> parameter is set to 1 and a sequence of its
-   * round robin groups if it is 0.
+   * This function factors out common code in @c random_groups and
+   * @c round_robin_groups.  Returns a sequence of its random
+   * groups if @c random is true and a sequence of its round robin
+   * groups otherwise.
    */
   Load_Balancer::Group_List * list_groups (int random);
 
@@ -134,6 +119,7 @@ private:
   /// This rolls back the status of the objects in the POA if the
   /// service had failed..
   void update_objects ();
+  /// @}
 
   /// Map containing all random <Object_Group>s created by this factory.
   HASH_MAP *random_groups_;
@@ -159,6 +145,14 @@ private:
   ACE_Throughput_Stats throughput_;
 };
 
+/**
+ * Partially implements the Load_Balancer::Object_Group interface.
+ *
+ * resolve() is the only abstract method. Subclasses define it to implement
+ * a load-balancing policy; other methods can be overridden as needed. This
+ * class factors out code shared by Object_Group implementations with
+ * different policies.
+ */
 class Object_Group_i
   : public virtual POA_Load_Balancer::Object_Group
 

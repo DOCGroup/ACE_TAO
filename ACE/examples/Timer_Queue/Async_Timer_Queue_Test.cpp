@@ -29,7 +29,7 @@ Async_Timer_Handler::handle_timeout (const ACE_Time_Value &tv,
               tv.usec (),
               arg));
 
-  // Commit suicide!
+  // Timer callbacks own and delete their one-shot handler.
   delete this;
   return 0;
 }

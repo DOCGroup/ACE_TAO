@@ -1,4 +1,3 @@
-// ============================================================================
 /**
  *  @file   Event_Consumer.h
  *
@@ -7,7 +6,6 @@
  *
  *  @author D A Hanvey (d.hanvey@qub.ac.uk)
  */
-// ============================================================================
 
 #ifndef EVENT_CONSUMER_H
 #define EVENT_CONSUMER_H
@@ -20,14 +18,13 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
+/**
+ * @brief Simple consumer object.
+ *
+ * This class is a consumer of log-generated events.
+ */
 class Consumer : public POA_CosEventComm::PushConsumer
 {
-  // = TITLE
-  //   Simple consumer object
-  //
-  // = DESCRIPTION
-  //   This class is a consumer of log generated events.
-  //
 public:
   Consumer ();
   // Constructor
@@ -47,6 +44,7 @@ private:
   CORBA::ULong event_count_;
   // Keep track of the number of events received.
 
+  /// The ORB reference used by the disconnect callback.
   CORBA::ORB_var orb_;
 
   /// Handle to the name service.

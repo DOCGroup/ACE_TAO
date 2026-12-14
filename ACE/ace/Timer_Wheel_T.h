@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    Timer_Wheel_T.h
  *
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef ACE_TIMER_WHEEL_T_H
 #define ACE_TIMER_WHEEL_T_H

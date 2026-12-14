@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file   Strategies_T.h
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_STRATEGIES_T_H
 #define ACE_STRATEGIES_T_H
@@ -139,7 +137,6 @@ public:
             ACE_Thread_Manager * = nullptr);
   virtual ~ACE_Singleton_Strategy ();
 
-  // = Factory method.
   /// Create a Singleton SVC_HANDLER by always returning the same
   /// SVC_HANDLER.  Returns -1 on failure, else 0.
   virtual int make_svc_handler (SVC_HANDLER *&);
@@ -190,7 +187,6 @@ public:
             ACE_Service_Repository *,
             ACE_Thread_Manager * = nullptr);
 
-  // = Factory method.
   /// Create a SVC_HANDLER by dynamically linking it from a DLL.
   /// Returns -1 on failure, else 0.
   virtual int make_svc_handler (SVC_HANDLER *&);
@@ -357,7 +353,6 @@ public:
 
   virtual ~ACE_Thread_Strategy ();
 
-  // = Factory method.
   /**
    * Activate the @a svc_handler with an appropriate concurrency
    * strategy.  This method activates the SVC_HANDLER by first calling
@@ -421,7 +416,6 @@ public:
 
   virtual ~ACE_Process_Strategy ();
 
-  // = Factory method.
   /**
    * Activate the @a svc_handler with an appropriate concurrency
    * strategy.  This method activates the SVC_HANDLER by first forking
@@ -733,7 +727,6 @@ public:
   /// Useful STL-style traits.
   using base_type = ACE_Concurrency_Strategy<SVC_HANDLER>;
 
-  // = Factory method.
   /// This is a no-op.
   virtual int activate_svc_handler (SVC_HANDLER *svc_handler,
                                     void *arg = nullptr);
@@ -804,7 +797,6 @@ public:
                                MUTEX *mutex = nullptr,
                                bool delete_lock = false);
 
-  /// Destructor
   ~ACE_Cached_Connect_Strategy () override;
 
   /// This methods allow you to change the strategies used by the

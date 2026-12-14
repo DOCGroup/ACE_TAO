@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Proactor.h
  *
@@ -7,7 +6,6 @@
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  *  @author Alexander Libman <alibman@ihug.com.au>
  */
-//=============================================================================
 
 #ifndef ACE_PROACTOR_H
 #define ACE_PROACTOR_H
@@ -151,7 +149,6 @@ public:
                 bool delete_implementation = false,
                 ACE_Proactor_Timer_Queue *tq = nullptr);
 
-  /// Destruction.
   ~ACE_Proactor ();
 
   /// Get pointer to a process-wide ACE_Proactor.  @a threads should

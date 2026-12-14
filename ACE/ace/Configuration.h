@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Configuration.h
  *
@@ -20,7 +19,6 @@
  *
  *  @todo Templatize this class with an ACE_LOCK to provide thread safety
  */
-//=============================================================================
 
 #ifndef ACE_CONFIGURATION_H
 #define ACE_CONFIGURATION_H
@@ -93,7 +91,6 @@ class ACE_Export ACE_Configuration_Section_Key
 {
   friend class ACE_Configuration;
 public:
-  /// Default constructor.
   ACE_Configuration_Section_Key () = default;
 
   /// Constructor that initializes to a pointer to a concrete internal key.
@@ -140,7 +137,6 @@ public:
     INVALID
   };
 
-  /// Destructor
   virtual ~ACE_Configuration () = default;
 
   /// Obtain a reference to the root section of this configuration.
@@ -374,7 +370,6 @@ public:
   static ACE_TCHAR NULL_String_;
 
 protected:
-  /// Default ctor
   ACE_Configuration ();
 
   /// Resolves the internal key from a section key
@@ -451,7 +446,6 @@ public:
   explicit ACE_Configuration_Win32Registry (HKEY hKey,
                                             u_long security_access = KEY_ALL_ACCESS);
 
-  /// Destructor
   virtual ~ACE_Configuration_Win32Registry () = default;
 
   virtual int open_section (const ACE_Configuration_Section_Key& base,
@@ -558,7 +552,6 @@ public:
   /// Copy ctor
   ACE_Configuration_ExtId (const ACE_Configuration_ExtId& rhs);
 
-  /// destructor
   ~ACE_Configuration_ExtId () = default;
 
   /// Assignment operator
@@ -599,7 +592,6 @@ using SUBSECTION_HASH = ACE_Hash_Map_Manager_Ex<ACE_Configuration_ExtId, int, AC
 class ACE_Export ACE_Configuration_Value_IntId
 {
 public:
-  /// Default constructor
   ACE_Configuration_Value_IntId ();
 
   /// String constructor, takes ownership of string
@@ -614,10 +606,8 @@ public:
   /// Copy ctor
   ACE_Configuration_Value_IntId (const ACE_Configuration_Value_IntId& rhs);
 
-  /// Destructor
   ~ACE_Configuration_Value_IntId () = default;
 
-  /// Assignment operator
   ACE_Configuration_Value_IntId& operator= (
     const ACE_Configuration_Value_IntId& rhs);
 
@@ -653,7 +643,6 @@ using VALUE_ENTRY = VALUE_HASH::ENTRY;
 class ACE_Export ACE_Configuration_Section_IntId
 {
 public:
-  /// Default ctor
   ACE_Configuration_Section_IntId ();
 
   /// Named ctor
@@ -663,10 +652,8 @@ public:
   /// Copy ctor
   ACE_Configuration_Section_IntId (const ACE_Configuration_Section_IntId& rhs);
 
-  /// Destructor
   ~ACE_Configuration_Section_IntId () = default;
 
-  /// Assignment operator
   ACE_Configuration_Section_IntId& operator= (
     const ACE_Configuration_Section_IntId& rhs);
 
@@ -739,10 +726,8 @@ protected:
 class ACE_Export ACE_Configuration_Heap : public ACE_Configuration
 {
 public:
-  /// Default ctor
   ACE_Configuration_Heap ();
 
-  /// Destructor
   ~ACE_Configuration_Heap () override;
 
   /**

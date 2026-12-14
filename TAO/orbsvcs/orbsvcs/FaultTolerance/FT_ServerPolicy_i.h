@@ -1,11 +1,8 @@
-//=============================================================================
 /**
  *  @file   FT_ServerPolicy_i.h
  *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_FT_SERVERPOLICY_I_H
 #define TAO_FT_SERVERPOLICY_I_H
@@ -34,7 +31,6 @@ public:
   /// Constructor.
   TAO_FT_Heart_Beat_Enabled_Policy (const CORBA::Boolean boolean);
 
-  /// Copy constructor.
   TAO_FT_Heart_Beat_Enabled_Policy (
       const TAO_FT_Heart_Beat_Enabled_Policy &rhs);
 

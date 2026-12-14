@@ -1,11 +1,9 @@
-//==========================================================================
 /**
  *  @file   PI_Malloc.h
  *
  *  @author Priyanka Gontla <pgontla@ece.uci.edu>
  *  @author Based on code that existed in other ACE files.
  */
-//==========================================================================
 
 #ifndef ACE_PI_MALLOC_H
 #define ACE_PI_MALLOC_H
@@ -105,10 +103,8 @@ public:
     /// Copy constructor.
     ACE_Name_Node (const ACE_Name_Node &);
 
-    /// Constructor.
     ACE_Name_Node ();
 
-    /// Constructor.
     ~ACE_Name_Node ();
 
     /// Initialize a name node pointer.

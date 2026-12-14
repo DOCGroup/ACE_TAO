@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    Identity.cpp
  *
@@ -8,9 +6,6 @@
  *
  *  @author Irfan Pyarali
  */
-//=============================================================================
-
-
 #include "testS.h"
 #include "tao/ORB_Core.h"
 #include "tao/Server_Strategy_Factory.h"

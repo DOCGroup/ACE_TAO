@@ -1,11 +1,8 @@
-// =========================================================================
 /**
  *  @file  AMH_Servant.h
  *
  *  @author Mayur Deshpande <mayur@ics.uci.edu>
  */
-// =========================================================================
-
 
 #ifndef AMH_SERVANT_H
 #define AMH_SERVANT_H

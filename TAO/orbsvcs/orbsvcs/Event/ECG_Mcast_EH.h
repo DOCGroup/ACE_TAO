@@ -222,23 +222,21 @@ private:
   using Subscriptions = ACE_Array_Base<Subscription>;
 
   /// List of multicast addresses we subscribe to and dgrams we use.
-  /*
-   * We use a dedicated socket for each multicast subscription.  The
-   * reason: we assume the underlying software, i.e., ACE, binds each
-   * socket used to receive multicast to the multicast group (mcast addr
-   * + port) to avoid receiving promiscuous traffic, in which case it is
-   * not possible to subscribe to more than one mcast address on the same
-   * socket.
-   *
-   * Performance.  We use array to store subscriptions (mcast addr / dgram
-   * pairs).  If performance is not adequate, we should look into
-   * using a hash map, keyed on file descriptors, instead.  When there
-   * are many subscriptions, handle_input() is likely to be more
-   * efficient with a hash lookup than an array iteration for locating a
-   * target dgram.  Difference in costs of subscripton changes between
-   * hash map and array would need to be looked at as well, although
-   * it is probably highly dependent on the pattern of changes.
-   */
+  /// We use a dedicated socket for each multicast subscription.  The
+  /// reason: we assume the underlying software, i.e., ACE, binds each
+  /// socket used to receive multicast to the multicast group (mcast addr
+  /// + port) to avoid receiving promiscuous traffic, in which case it is
+  /// not possible to subscribe to more than one mcast address on the same
+  /// socket.
+  ///
+  /// Performance.  We use a vector to store subscriptions (mcast addr / dgram
+  /// pairs).  If performance is not adequate, we should look into
+  /// using a hash map, keyed on file descriptors, instead.  When there
+  /// are many subscriptions, handle_input() is likely to be more
+  /// efficient with a hash lookup than an array iteration for locating a
+  /// target dgram.  Difference in costs of subscripton changes between
+  /// hash map and array would need to be looked at as well, although
+  /// it is probably highly dependent on the pattern of changes.
   Subscriptions subscriptions_;
 
   /// We callback to this object when a message arrives.

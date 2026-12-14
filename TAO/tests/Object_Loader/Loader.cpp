@@ -41,8 +41,6 @@ Loader::create_object (CORBA::ORB_ptr orb,
   return CORBA::Object::_nil ();
 }
 
-// ****************************************************************
-
 #if 0
 ACE_STATIC_SVC_DEFINE (Loader,
                        ACE_TEXT ("TAO_Object_Loader"),

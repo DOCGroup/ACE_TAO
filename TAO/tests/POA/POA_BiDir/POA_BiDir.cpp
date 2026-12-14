@@ -1,5 +1,3 @@
-
-//=============================================================================
 /**
  *  @file    POA_BiDir.cpp
  *
@@ -9,9 +7,6 @@
  *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
-
 #include "tao/PortableServer/PortableServer.h"
 
 #include "tao/BiDir_GIOP/BiDirGIOP.h"

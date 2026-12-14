@@ -1,4 +1,3 @@
-// ============================================================================
 /**
  *  @file   RTEvent_Logging_Service.h
  *
@@ -7,7 +6,6 @@
  *
  *  @author D A Hanvey (d.hanvey@qub.ac.uk)
  */
-// ============================================================================
 
 #ifndef RTEVENT_LOGGING_SERVICE_H
 #define RTEVENT_LOGGING_SERVICE_H
@@ -19,11 +17,6 @@
 class RTEvent_Logging_Service
   : public ACE_Task_Base
 {
-  // = TITLE
-  //   RTEvent_Logging_Service
-  //
-  // = DESCRIPTION
-  //   Implementation of the Telecom Log Service
 
 public:
   RTEvent_Logging_Service ();
@@ -59,7 +52,6 @@ protected:
 
   /// Runs worker threads.
   int svc () override;
-  // Run worker threads.
 
 private:
   // = Data members

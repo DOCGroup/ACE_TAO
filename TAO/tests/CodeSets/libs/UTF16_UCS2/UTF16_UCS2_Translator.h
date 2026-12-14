@@ -1,11 +1,9 @@
-//=============================================================================
 /**
  *  @file    UTF16_UCS2_Translator.h
  *
  *  @author Iliyan Jeliazkov <jeliazkov_i@ociweb.com>
  *  @author Byron Harris <harrisb@ociweb.com>
  */
-//=============================================================================
 
 #ifndef UTF16_UCS2_TRANSLATOR_H
 #define UTF16_UCS2_TRANSLATOR_H
@@ -36,7 +34,6 @@
 class UTF16_UCS2_Export UTF16_UCS2_Translator : public ACE_WChar_Codeset_Translator
 {
 public:
-  /// constructor
   /// @param tcs: the target codeset id to use (and report)
   UTF16_UCS2_Translator (CONV_FRAME::CodeSetId tcs = ACE_CODESET_ID_ISO_UCS_2_LEVEL_1);
 

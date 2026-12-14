@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Consumer_Handler.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef CONSUMER_HANDLER_H
 #define CONSUMER_HANDLER_H
@@ -41,7 +39,6 @@ class Consumer_Signal_Handler;
 class Consumer_Handler
 {
 public:
-  /// Constructor.
   Consumer_Handler ();
 
   /// Destructor.

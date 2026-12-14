@@ -22,7 +22,6 @@ MessengerServer::MessengerServer (CORBA::ORB_ptr orb)
 {
 }
 
-// Destructor.
 MessengerServer::~MessengerServer ()
 {
   if (monitor_ != 0)

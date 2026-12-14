@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file     CosEvent_Utilities.h
  *
@@ -6,8 +5,6 @@
  *
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_COSEVENT_UTILITIES_H
 #define TAO_COSEVENT_UTILITIES_H
@@ -30,14 +27,7 @@ class TAO_CosEC_EventChannel_i;
 class TAO_RTEC_COSEC_Export CosEC_ServantBase :
   public virtual POA_CosEventChannelAdmin::EventChannel
 {
-  // = TITLE
-  //   A generic servant base class.
-  // = DESCRIPTION
-  //   This class contains all the member data and methods required to
-  //   create and manage a CosEC servant.
-  //   Clients can derive from this class and create servants.
  public:
-  /// Constructor.
   CosEC_ServantBase ();
 
   /// Destructor.
@@ -45,9 +35,9 @@ class TAO_RTEC_COSEC_Export CosEC_ServantBase :
 
   /**
    * This method creates a local scheduler, rtec and cosec.
-   * The POA <poa> specified here is used when <activate> is called to
+   * The POA specified by @a poa is used when @c activate() is called to
    * activate the contained servants.
-   * The POA <thispoa> is used to activate this.
+   * The POA specified by @a thispoa is used to activate this servant.
    */
   virtual void init (PortableServer::POA_ptr thispoa,
                      PortableServer::POA_ptr poa,

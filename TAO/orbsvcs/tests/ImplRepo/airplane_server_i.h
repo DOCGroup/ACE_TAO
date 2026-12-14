@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    airplane_server_i.h
  *
@@ -7,7 +6,6 @@
  *
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
 
 #if !defined (AIRPLANE_SERVER_I_H)
 #define AIRPLANE_SERVER_I_H

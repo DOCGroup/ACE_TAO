@@ -192,7 +192,7 @@ TAO_MProfile::add_profile (TAO_Profile *pfile)
 int
 TAO_MProfile::add_profiles (TAO_MProfile *pfiles)
 {
-  // this->size_ == total number of profiles we can hold
+  // this->pfiles_.size() == total number of profiles we can hold
   // this->last_ == the index of the last profile
   CORBA::ULong const space = this->size_ - this->last_;
 
@@ -220,7 +220,7 @@ TAO_MProfile::add_profiles (TAO_MProfile *pfiles)
 // current_ == index of the next profile to be returned (or one past
 //             the last returned.
 //
-// this->size_ = 7; current_ = 3; last_ = 7
+// this->size () = 7; current_ = 3; last_ = 7
 //   0, 1, 2, 3, 4, 5, 6}
 // { _, _, _, _, ..., _}
 //

@@ -179,7 +179,7 @@ TAO_Notify_Lanes_Supplier_Client::svc ()
     {
       this->orb_objects_.current_->the_priority (0);
 
-      this->initialize (); //Init the Client
+      this->initialize ();
 
       this->run ();
     }

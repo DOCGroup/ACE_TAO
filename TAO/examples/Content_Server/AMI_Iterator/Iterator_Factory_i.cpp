@@ -50,7 +50,7 @@ Iterator_Factory_i::get_iterator (const char *pathname,
 
   if (this->modification_date (&file_status,
                                metadata) != 0)
-    // HTTP 1.1 "Internal Server Error.
+      // HTTP 1.1 "Internal Server Error.
     throw Web_Server::Error_Result (500);
 
   if (this->content_type (pathname,
@@ -58,7 +58,7 @@ Iterator_Factory_i::get_iterator (const char *pathname,
     // HTTP 1.1 "Internal Server Error.
     throw Web_Server::Error_Result (500);
 
-  contents = iterator._retn (); // Make a copy
+  contents = iterator._retn ();
 }
 
 int

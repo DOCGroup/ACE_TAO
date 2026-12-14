@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Manager.h
  *
@@ -6,7 +5,6 @@
  *
  *  @author  Bala Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TEST_FT_IOGR_MANAGER_H
 #define TEST_FT_IOGR_MANAGER_H

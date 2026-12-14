@@ -103,6 +103,7 @@ public:
   void dump_results (const ACE_TCHAR* test_name,
                      const ACE_TCHAR* sub_test);
 
+  /// Record one received event.
   void sample ();
   // An event has been received
 

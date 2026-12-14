@@ -15,7 +15,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 using TAO_CEC_Unlock = ACE_Reverse_Lock<ACE_Lock>;
 
-// Implementation skeleton constructor
 TAO_CEC_TypedProxyPushConsumer::TAO_CEC_TypedProxyPushConsumer
 (TAO_CEC_TypedEventChannel* ec, const ACE_Time_Value &timeout)
   : typed_event_channel_ (ec),

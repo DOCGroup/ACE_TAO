@@ -1,14 +1,14 @@
-//=============================================================================
 /**
  *  @file    Thread_Bounded_Packet_Relay.h
  *
  *  This code provides a thread based implementation
  *  of the bounded packet relay example.
  *
- *  @author Chris Gill           <cdgill@cs.wustl.edu>  and Douglas C. Schmidt   <d.schmidt@vanderbilt.edu> Based on the Timer Queue Test example written by Carlos O'Ryan        <coryan@cs.wustl.edu>  and Douglas C. Schmidt   <d.schmidt@vanderbilt.edu> and Sergio Flores-Gaitan <sergio@cs.wustl.edu>
+ *  @author Chris Gill <cdgill@cs.wustl.edu> and Douglas C. Schmidt
+ *          <d.schmidt@vanderbilt.edu>. Based on Timer Queue Test by Carlos O'Ryan
+ *          <coryan@cs.wustl.edu>, Douglas C. Schmidt <d.schmidt@vanderbilt.edu>,
+ *          and Sergio Flores-Gaitan <sergio@cs.wustl.edu>.
  */
-//=============================================================================
-
 
 #ifndef _THREAD_BOUNDED_PACKET_RELAY_H_
 #define _THREAD_BOUNDED_PACKET_RELAY_H_
@@ -59,7 +59,6 @@ public:
   enum Logging_Flags {NO_LOGGING = 0,
                       LOG_MSGS_CREATED = 1};
 
-  /// Constructor.
   Text_Input_Device_Wrapper (ACE_Thread_Manager *input_task_mgr,
                              size_t read_length,
                              const char* text,
@@ -152,7 +151,6 @@ public:
 
   using ACTION = int (User_Input_Task::*) (void *);
 
-  /// Constructor.
   User_Input_Task (Bounded_Packet_Relay *relay,
                    Thread_Timer_Queue *queue,
                    Thread_Bounded_Packet_Relay_Driver &timer_queue_driver);
@@ -229,8 +227,6 @@ public:
 
   using ACTION = int (BPR_Handler_Base::*) (void *);
 
-
-  /// Constructor.
   BPR_Handler_Base (Bounded_Packet_Relay &relay,
                     Thread_Timer_Queue &queue);
 
@@ -273,7 +269,6 @@ public:
 
   using ACTION = int (Send_Handler::*) (void *);
 
-  /// Constructor.
   Send_Handler (u_long send_count,
                 const ACE_Time_Value &duration,
                 Bounded_Packet_Relay &relay,
@@ -289,8 +284,6 @@ public:
 
   /// Cancellation hook.
   virtual int cancelled ();
-
-  // = Command accessible entry points.
 
   /// Helper method: re-registers this handler.
   virtual int reregister (void *timeout);
@@ -320,7 +313,6 @@ private:
 class Termination_Handler : public BPR_Handler_Base
 {
 public:
-  /// Constructor.
   Termination_Handler (Bounded_Packet_Relay &relay,
                        Thread_Timer_Queue &queue,
                        Thread_Bounded_Packet_Relay_Driver &driver);

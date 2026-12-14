@@ -1,4 +1,3 @@
-// ================================================================
 /**
  *  @file TAO_Ext.pidl
  *
@@ -20,7 +19,6 @@
  *
  *   The generated files are ready to use
  */
-// ================================================================
 
 #ifndef TAO_TAO_EXT_IDL
 #define TAO_TAO_EXT_IDL

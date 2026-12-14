@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    PG_Properties_Support.h
  *
@@ -10,7 +9,6 @@
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 #ifndef TAO_PG_PROPERTIES_SUPPORT_H
 #define TAO_PG_PROPERTIES_SUPPORT_H
 
@@ -42,7 +40,7 @@ namespace TAO
    *    the default property set, or
    *    the request will fail..
    *
-   *  Note that changes to type_id or default properties will be visible
+   *  @note Changes to type_id or default properties will be visible
    *  immediately at the ObjectGroup level.
    */
 

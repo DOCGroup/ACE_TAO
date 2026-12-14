@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file    Process_Manager.h
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_PROCESS_MANAGER_H
 #define ACE_PROCESS_MANAGER_H
@@ -387,7 +385,6 @@ private:
    */
   struct Process_Descriptor
   {
-    /// Default ctor/dtor.
     Process_Descriptor ();
     ~Process_Descriptor ();
 

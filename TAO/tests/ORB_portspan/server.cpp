@@ -15,6 +15,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       man->activate();
 
+      // Keep the stack servant alive while the ORB is running.
       simple_i simp;
 
       PortableServer::ObjectId_var objId = poa->activate_object(&simp);

@@ -1,10 +1,8 @@
-//=============================================================================
 /**
  *  @file     UIPMC_Factory.h
  *
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_UIPMC_FACTORY_H
 #define TAO_UIPMC_FACTORY_H

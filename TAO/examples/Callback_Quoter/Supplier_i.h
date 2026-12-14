@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    Supplier_i.h
  *
@@ -7,7 +6,6 @@
  *
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef SUPPLIER_I_H
 #define SUPPLIER_I_H
@@ -38,7 +36,6 @@ public:
   /// Constructor.
   Supplier ();
 
-  /// Destructor.
   ~Supplier ();
 
   /// Execute  the daemon.
@@ -69,7 +66,7 @@ private:
   /// object with the POA.
   int via_naming_service();
 
-  /// returns the TAO instance of the singleton Reactor.
+  /// Returns the TAO instance of the singleton Reactor.
    ACE_Reactor *reactor_used () const;
 
   /// This method used for getting stock information from a file.

@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file   SupplierAdmin_i.h
  *
@@ -7,7 +6,6 @@
  * This has the implementation of the
  * CosEventChannelAdmin::SupplierAdmin interface.
  */
-//=============================================================================
 
 #ifndef SUPPLIER_ADMIN_I_H
 #define SUPPLIER_ADMIN_I_H
@@ -24,14 +22,7 @@
 class TAO_RTEC_COSEC_Export TAO_CosEC_SupplierAdmin_i :
   public virtual POA_CosEventChannelAdmin::SupplierAdmin
 {
-  // = TITLE
-  //   class TAO_CosEC_SupplierAdmin_i implements the SupplierAdmin interface.
-  //
-  // = DESCRIPTION
-  //   This COS-compliant implementation of the SupplierAdmin uses
-  //   TAO's RtecEventChannelAdmin::SupplierAdmin.
 public:
-  /// Constructor.
   TAO_CosEC_SupplierAdmin_i ();
 
   /// Destructor.
