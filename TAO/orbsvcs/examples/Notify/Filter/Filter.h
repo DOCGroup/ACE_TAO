@@ -121,7 +121,9 @@ class FilterClient
   CORBA::Boolean done_;
 };
 
-/*****************************************************************/
+/**
+ * @brief Consumer for the Filter example.
+ */
 class Filter_StructuredPushConsumer
   : public POA_CosNotifyComm::StructuredPushConsumer
 {
@@ -174,8 +176,9 @@ protected:
   virtual void disconnect_structured_push_consumer ();
 };
 
-/*****************************************************************/
-
+/**
+ * @brief Supplier for the Filter example.
+ */
 class Filter_StructuredPushSupplier
   : public POA_CosNotifyComm::StructuredPushSupplier
 {

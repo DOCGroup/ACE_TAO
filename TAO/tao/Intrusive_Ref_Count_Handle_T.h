@@ -86,7 +86,7 @@ public:
   /// Takes ownership of passed-in "copy" of reference to T.
   TAO_Intrusive_Ref_Count_Handle& operator= (T* p);
 
-  /// Assignment Operator with const TAO_Smart_Ptr<T>& argument.
+  /// Assignment operator with a const @c TAO_Intrusive_Ref_Count_Handle reference.
   /// Claims a "copy" of rhs object's reference to T.
   TAO_Intrusive_Ref_Count_Handle& operator=
                                    (TAO_Intrusive_Ref_Count_Handle const& b);
@@ -125,7 +125,7 @@ private:
   /// Drop our "copy" of the reference-counted object by removing
   /// one from its reference counter.  Do nothing if this smart pointer
   /// object is currently in the "nil" state.
-  /// Note that this method will always leave this smart pointer
+  /// @note This method will always leave this smart pointer
   /// in the "nil" state upon its return.
   void drop ();
 

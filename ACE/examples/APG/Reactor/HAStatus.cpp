@@ -229,6 +229,7 @@ ClientService::handle_close (ACE_HANDLE, ACE_Reactor_Mask mask)
   this->reactor ()->remove_handler (this, mask);
   this->sock_.close ();
   this->output_queue_.flush ();
+  // ClientAcceptor allocated this service for reactor-managed callbacks.
   delete this;
   return 0;
 }

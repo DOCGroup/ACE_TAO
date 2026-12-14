@@ -57,22 +57,22 @@ public:
 
   /// Register Supplier
   void _register (TAO_Notify_Tests_Periodic_Supplier* supplier, char const* obj_name);
-  /// Register Consumer
+  /// Registers a consumer.
   void _register (TAO_Notify_Tests_Periodic_Consumer* consumer, char const* obj_name);
 
-  /// Resolve Supplier
+  /// Resolves a supplier by object name.
   void resolve (TAO_Notify_Tests_Periodic_Supplier*& supplier, char const* obj_name);
 
-  /// Resolve Consumer
+  /// Resolves a consumer by object name.
   void resolve (TAO_Notify_Tests_Periodic_Consumer*& consumer, char const* obj_name);
 
-  // Activate the tasks for each supplier.
+  /// Activates all supplier tasks.
   int activate_suppliers ();
 
-  // Supplier Count
+  /// Returns the number of registered suppliers.
   int supplier_count ();
 
-  // Consumer Count
+  /// Returns the number of registered consumers.
   int consumer_count ();
 
   /// Wait till active suppliers and consumers are done.
@@ -88,7 +88,7 @@ public:
   // Returns 0 if the file could be opened for write.
   int ior_output_file (ACE_TCHAR const *file_name);
 
-  // Returns 1 if the file could be opened for read.
+  /// Stores the file name used to read the peer's IOR and returns 0.
   int ior_input_file (ACE_TCHAR const *file_name);
 
   void write_ior ();
@@ -114,7 +114,7 @@ protected:
   // Map that stores suppliers.
   TAO_Notify_Tests_PeriodicSupplier_Map supplier_map_;
 
-  // Map that stores consumers.
+  /// Registered consumers.
   TAO_Notify_Tests_PeriodicConsumer_Map consumer_map_;
 
   /// The file for output

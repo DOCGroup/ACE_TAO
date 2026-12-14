@@ -51,7 +51,7 @@ namespace TAO_Notify
     /// Construct from name and string value.
     NVP(char const * n, ACE_CString const & v);
 
-    /// Assignment operator
+    /// Equality comparison operator.
     bool operator==(NVP const& rhs) const;
     /// Comparison operator compares only name (not value)
     bool operator!=(NVP const& rhs) const;

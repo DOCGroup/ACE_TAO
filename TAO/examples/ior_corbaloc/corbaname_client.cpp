@@ -1,13 +1,7 @@
-//=============================================================================
 /**
- *  @file    corbaname_client.cpp
- *
- *   This implements a simple CORBA client to tests the
- *   corbaname: style IOR parser
- *
- *  @author  Craig Rodrigues <crodrigu@bbn.com>
+ * @file corbaname_client.cpp
+ * @author Craig Rodrigues <crodrigu@bbn.com>
  */
-//=============================================================================
 
 #include "corbalocC.h"
 #include "ace/Log_Msg.h"

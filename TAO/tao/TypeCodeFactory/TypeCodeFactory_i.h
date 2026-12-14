@@ -35,6 +35,13 @@ namespace TAO
   }
 }
 
+/**
+ * @class TAO_TypeCodeFactory_i
+ *
+ * @brief TAO_TypeCodeFactory_i.
+ *
+ * Implementation of the CORBA::TypeCodeFactory interface
+ */
 class TAO_TypeCodeFactory_Export TAO_TypeCodeFactory_i
     : public virtual CORBA::TypeCodeFactory,
       public virtual ::CORBA::LocalObject
@@ -53,7 +60,7 @@ public:
   /// dtor
   ~TAO_TypeCodeFactory_i () override;
 
-  /// = LocalObject methods
+  /// LocalObject methods
   static TAO_TypeCodeFactory_i *_narrow (CORBA::Object_ptr obj);
 
   CORBA::TypeCode_ptr create_struct_tc (

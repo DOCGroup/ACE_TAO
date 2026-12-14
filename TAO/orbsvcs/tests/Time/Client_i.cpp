@@ -43,8 +43,7 @@ Client_i::test_for_secure_universal_time ()
         }
 }
 
-// The following test retrieves the current universal time as a UTO
-// from the clerk_ and prints out the various attributes of the UTO.
+/// Retrieves the current universal time from the clerk and prints its fields.
 
 void
 Client_i::test_for_universal_time ()
@@ -171,7 +170,7 @@ Client_i::test_for_new_interval ()
   return;
 }
 
-// Reads the Time Service Server ior from a file
+/// Reads the Time Service server IOR from a file.
 
 int
 Client_i::read_ior (ACE_TCHAR *filename)
@@ -249,11 +248,11 @@ Client_i::parse_args ()
                            -1);
        }
 
-   // Indicates successful parsing of command line.
+  // Indicates successful parsing of command line.
   return 0;
 }
 
-// Execute client example code.
+/// Executes the client tests.
 
 int
 Client_i::run ()
@@ -267,12 +266,10 @@ Client_i::run ()
   // Asserts the validity of the UTO created from a given UTC.
   test_for_uto_from_utc ();
 
-  // Asserts the validity of the TIO created using the given
-  // bounds.
+  // Asserts the validity of the TIO created using the given bounds.
   test_for_new_interval ();
 
-  // Throws an exception because the method has not been
-  // implemented currently.
+  // Throws an exception because the method has not been implemented.
   test_for_secure_universal_time ();
 
   return 0;
@@ -335,8 +332,8 @@ Client_i::obtain_initial_references ()
   return 0;
 }
 
-// This method uses the IOR if specified on the command line or in a
-// file, else it uses the Naming Service
+/// Uses the command-line or file IOR when supplied; otherwise resolves the
+/// Time Service through the Naming Service.
 
 int
 Client_i::init (int argc, ACE_TCHAR **argv)

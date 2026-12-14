@@ -65,8 +65,8 @@ public:
     }
 
 private:
-  CORBA::ORB_var orb_;
   // ORB reference.
+  CORBA::ORB_var orb_;
 };
 
 int

@@ -42,9 +42,9 @@ public:
 
   /**
    * @name ACE_hrtime_t conversion routines
+   * @note ACE_hrtime_t values are interpreted as nanoseconds.
    */
-  //@{
-  // We interpret an ACE_hrtime_t as nanoseconds.
+  /// @{
 
   /// @brief Convert relative high-resolution time to a TimeBase::TimeT.
   static void hrtime_to_TimeT (TimeBase::TimeT &lhs,
@@ -56,14 +56,13 @@ public:
 
   /// @brief Convert relative TimeBase::TimeT to a high-resolution time.
   static ACE_hrtime_t to_hrtime (TimeBase::TimeT const &t);
-  //@}
-
+  /// @}
 
   /**
    * @name ACE_Time_Value conversion routines
+   * @note ACE_Time_Value stores seconds and microseconds.
    */
-  //@{
-  // Recall that ACE_Time_Values are <seconds, useconds> pairs.
+  /// @{
 
   /// @brief Convert relative ACE_Time_Value to a TimeBase::TimeT.
   static void Time_Value_to_TimeT (TimeBase::TimeT &lhs,
@@ -93,7 +92,7 @@ public:
 
   /// @brief Convert absolute TimeBase::TimeT to a ACE_Time_Value.
   static ACE_Time_Value to_Absolute_Time_Value (TimeBase::TimeT const &rhs);
-  //@}
+  /// @}
 
 private:
   /// @brief Number of nanoseconds between the CORBA and UNIX epochs.

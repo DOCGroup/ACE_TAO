@@ -54,7 +54,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
-      // Instantiate the LCD_Display implementation class
+      // Instantiate the Simple_Server implementation class.
       Simple_Server_i display_impl (orb.in ());
 
       Simple_Server_var server =

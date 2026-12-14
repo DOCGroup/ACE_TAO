@@ -306,8 +306,6 @@ ACE_INET_Addr::ACE_INET_Addr (wchar_t const address[], int address_family)
 
 #endif /* ACE_HAS_WCHAR */
 
-// Copy constructor.
-
 ACE_INET_Addr::ACE_INET_Addr (ACE_INET_Addr const &sa)
   : ACE_Addr (sa.get_type (), sa.get_size())
 {

@@ -48,7 +48,7 @@ public:
   /// Mark as closed.(non-locking version)
   virtual int mark_as_closed_i (void const *recycling_act) = 0;
 
-  /// Cleanup hint and reset @a act_holder to zero if @a act_holder != 0.
+  /// Cleanup hint and reset @a act_holder to nullptr if @a act_holder is not nullptr.
   virtual int cleanup_hint (void const *recycling_act,
                             void **act_holder = nullptr) = 0;
 };

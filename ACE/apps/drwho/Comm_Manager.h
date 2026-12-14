@@ -13,6 +13,9 @@
 #include "global.h"
 #include "ace/os_include/netinet/os_in.h"
 
+/**
+ * @brief Provides the virtual communication layer for the drwho program.
+ */
 class Comm_Manager
 {
 public:

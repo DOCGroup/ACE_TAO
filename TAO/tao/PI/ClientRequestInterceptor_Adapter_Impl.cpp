@@ -180,10 +180,10 @@ namespace TAO
         size_t const len = invocation.stack_size ();
         for (size_t i = 0; i < len; ++i)
         {
-          // Pop the interceptor off of the flow stack before it is
-          // invoked.  This is necessary to prevent an interceptor
-          // already invoked in this "ending" interception point from
-          // being invoked in another "ending" interception point.
+            // Pop the interceptor off of the flow stack before it is
+            // invoked.  This is necessary to prevent an interceptor
+            // already invoked in this "ending" interception point from
+            // being invoked in another "ending" interception point.
           --invocation.stack_size ();
 
           ClientRequestInterceptor_List::RegisteredInterceptor& registered =

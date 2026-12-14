@@ -59,7 +59,7 @@ public:
   TAO_CEC_ConsumerControl_Adapter &operator= (TAO_CEC_ConsumerControl_Adapter const &) = delete;
   TAO_CEC_ConsumerControl_Adapter &operator= (TAO_CEC_ConsumerControl_Adapter &&) = delete;
 
-  // = Documented in ACE_Event_Handler.
+  /// Documented in ACE_Event_Handler.
   int handle_timeout (ACE_Time_Value const &tv,
                       void const *arg = nullptr) override;
 
@@ -75,9 +75,6 @@ private:
  *
  * Defines the interface for the consumer control strategy.
  * This strategy handles misbehaving or failing consumers.
- * = MEMORY MANAGEMENT
- * = LOCKING
- * = TODO
  */
 class TAO_Event_Serv_Export TAO_CEC_Reactive_ConsumerControl
   : public TAO_CEC_ConsumerControl
@@ -101,7 +98,6 @@ public:
       CORBA::ORB_ptr orb);
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
-  /// destructor...
   ~TAO_CEC_Reactive_ConsumerControl () override = default;
 
   TAO_CEC_Reactive_ConsumerControl (TAO_CEC_Reactive_ConsumerControl const &) = delete;
@@ -113,7 +109,7 @@ public:
   void handle_timeout (ACE_Time_Value const &tv,
                        void const* arg);
 
-  // = Documented in TAO_CEC_ConsumerControl
+  /// Documented in TAO_CEC_ConsumerControl
   int activate () override;
   int shutdown () override;
   void consumer_not_exist (TAO_CEC_ProxyPushSupplier *proxy) override;

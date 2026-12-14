@@ -28,7 +28,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
  *
  * The @c errno encoding is located in the bottom 7 bits.
  */
-//@{
+/// @{
 CORBA::ULong const TAO_UNSPECIFIED_MINOR_CODE        = 0x0U;
 CORBA::ULong const TAO_ETIMEDOUT_MINOR_CODE          = 0x1U;
 CORBA::ULong const TAO_ENFILE_MINOR_CODE             = 0x2U;
@@ -51,7 +51,7 @@ CORBA::ULong const TAO_ECOMM_MINOR_CODE              = 0x12U;
 CORBA::ULong const TAO_ECONNRESET_MINOR_CODE         = 0x13U;
 CORBA::ULong const TAO_ENOTSUP_MINOR_CODE            = 0x14U;
 // *Don't* use TAO_<errno>_MINOR_CODE greater than 0x7FU!
-//@}
+/// @}
 
 // ****************************************************************
 

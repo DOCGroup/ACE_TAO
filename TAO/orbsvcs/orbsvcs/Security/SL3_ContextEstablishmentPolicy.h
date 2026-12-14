@@ -32,19 +32,11 @@ namespace TAO
 {
   namespace SL3
   {
-    /**
-     * @class ContextEstablishmentPolicy
-     *
-     * @brief
-     *
-     *
-     */
     class ContextEstablishmentPolicy
       : public virtual SecurityLevel3::ContextEstablishmentPolicy,
         public virtual ::CORBA::LocalObject
     {
     public:
-      /// Constructor
       ContextEstablishmentPolicy (
         SecurityLevel3::CredsDirective             creds_directive,
         SecurityLevel3::OwnCredentialsList const & creds_list,
@@ -59,7 +51,7 @@ namespace TAO
        * Methods required by the
        * SecurityLevel3::ContextEstablishmentPolicy interface.
        */
-      //@{
+      /// @{
       SecurityLevel3::CredsDirective creds_directive () override;
 
       SecurityLevel3::OwnCredentialsList * creds_list () override;
@@ -77,7 +69,7 @@ namespace TAO
       CORBA::Policy_ptr copy () override;
 
       void destroy () override;
-      //@}
+      /// @}
 
     protected:
       /// Destructor

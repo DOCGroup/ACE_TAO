@@ -37,7 +37,6 @@ Country_i::get_typed_consumer ()
 void
 Country_i::push (CORBA::Any const & /* data */)
 {
-  //Add your implementation here
 }
 
 void

@@ -56,7 +56,7 @@ private:
   /// The size of the <buffers_> array.
   int max_fragments_;
 
-  /// The maximum size of any element of <buffers_>
+  /// The maximum size of any element of @c buffers_.
   int max_fragment_size_;
 };
 

@@ -45,7 +45,8 @@ public:
   static char const* name ();
 
 protected:
-  ///= Data Members
+  /// @name Data members
+  /// @{
   enum COMMAND
   {
     CREATE,
@@ -64,21 +65,26 @@ protected:
   /// QoS
   CosNotification::QoSProperties qos_;
 
-  // Subscription change
+  /// Subscription change.
   CosNotification::EventTypeSeq added_;
   CosNotification::EventTypeSeq removed_;
+  /// @}
 
-  ///= Methods
-  // Retreive the consumer.
+  /// @name Methods
+  /// @{
+  /// Retrieve the consumer.
   TAO_Notify_Tests_Periodic_Consumer* consumer ();
+  /// @}
 
-  ///= Handlers
+  /// @name Handlers
+  /// @{
   void handle_create ();
   void handle_subscriptions ();
   void handle_disconnect ();
   void handle_deactivate ();
   void handle_status ();
   void handle_set_qos ();
+  /// @}
 };
 
 #include /**/ "ace/post.h"

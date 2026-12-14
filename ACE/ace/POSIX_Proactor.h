@@ -40,7 +40,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
  * @brief POSIX implementation of the Proactor.
  *
  * There are two different strategies by which Proactor can get
- * to know the completion of <aio> operations. One is based on
+ * to know the completion of @c aio operations. One is based on
  * Asynchronous I/O Control Blocks (AIOCB) where a list of
  * AIOCBs are stored and completion status of the corresponding
  * operations are queried on them. The other one is based on
@@ -86,7 +86,6 @@ public:
 
   virtual Proactor_Type  get_impl_type ();
 
-  /// Virtual destructor.
   ~ACE_POSIX_Proactor () override;
 
   /// Close down the Proactor.
@@ -142,8 +141,8 @@ public:
   /// This is a no-op in POSIX. Returns ACE_INVALID_HANDLE.
   ACE_HANDLE get_handle () const override;
 
-  // Methods used to create Asynch IO factory and result objects. We
-  // create the right objects here in these methods.
+  /// Methods used to create Asynch IO factory and result objects. We
+  /// create the right objects here in these methods.
 
   ACE_Asynch_Read_Stream_Impl *create_asynch_read_stream () override;
   ACE_Asynch_Read_Stream_Result_Impl *
@@ -266,14 +265,13 @@ public:
                          int signal_number = ACE_SIGRTMIN) override;
 
 protected:
-  /// Constructor.
   ACE_POSIX_Proactor ();
 
   /**
    * Protect against structured exceptions caused by user code when
-   * dispatching handles. The <completion_key> is not very useful
-   * compared to <AST> that can be associated each asynchronous
-   * operation. <completion_key> is implemented right now for the
+   * dispatching handles. The @c completion_key is not very useful
+   * compared to @c AST that can be associated each asynchronous
+   * operation. @c completion_key is implemented right now for the
    * POSIX Proators.
    */
   void application_specific_code (ACE_POSIX_Asynch_Result *asynch_result,
@@ -282,15 +280,15 @@ protected:
                                   u_long error);
 
   /**
-   * Post <how_many> completions to the completion port so that all
+   * Post @c how_many completions to the completion port so that all
    * threads can wake up. This is used in conjunction with the
-   * <run_event_loop>.
+   * @c run_event_loop.
    */
   int post_wakeup_completions (int how_many) override;
 
 protected:
   /// Handler to handle the wakeups. This works in conjunction with the
-  /// <ACE_Proactor::run_event_loop>.
+  /// @c ACE_Proactor::run_event_loop.
   ACE_Handler wakeup_handler_;
   int os_id_;
 
@@ -306,7 +304,7 @@ class ACE_AIOCB_Notify_Pipe_Manager;
  * @class ACE_POSIX_AIOCB_Proactor
  *
  * @brief This Proactor makes use of Asynchronous I/O Control Blocks
- * (AIOCB) to notify/get the completion status of the <aio_>
+ * (AIOCB) to notify/get the completion status of the @c aio_
  * operations issued.
  */
 class ACE_Export ACE_POSIX_AIOCB_Proactor : public ACE_POSIX_Proactor
@@ -328,7 +326,6 @@ public:
 
   Proactor_Type  get_impl_type () override;
 
-  /// Destructor.
   ~ACE_POSIX_AIOCB_Proactor () override;
 
   /// Close down the Proactor.
@@ -360,13 +357,13 @@ public:
   /**
    * This method should be called from
    * ACE_POSIX_Asynch_Operation::cancel()
-   * instead of usual ::aio_cancel.
+   * instead of usual @c aio_cancel().
    * For all deferred AIO requests with handle "h"
    * it removes its from the lists and notifies user.
    * For all running AIO requests with handle "h"
-   * it calls ::aio_cancel. According to the POSIX standards
-   * we will receive ECANCELED  for all ::aio_canceled AIO requests
-   * later on return from ::aio_suspend
+   * it calls @c aio_cancel(). According to the POSIX standards
+   * we will receive ECANCELED for every request canceled by @c aio_cancel()
+   * later on return from @c aio_suspend()
    */
   int cancel_aio (ACE_HANDLE h) override;
 
@@ -402,7 +399,7 @@ protected:
   void set_notify_handle (ACE_HANDLE h);
 
   /**
-   * Dispatch a single set of events.  If <milli_seconds> elapses
+   * Dispatch a single set of events.  If @c milli_seconds elapses
    * before any events occur, return 0. Return 1 if a completion
    * dispatched. Return -1 on errors.
    */
@@ -499,7 +496,7 @@ class ACE_Export ACE_POSIX_SIG_Proactor : public ACE_POSIX_AIOCB_Proactor
 
 public:
   /**
-   * This constructor masks only the <ACE_SIGRTMIN>
+   * This constructor masks only the @c ACE_SIGRTMIN
    * real-time signal. Only this signal should be used to issue
    * asynchronous operations using this Proctor.
    */
@@ -516,7 +513,6 @@ public:
   ACE_POSIX_SIG_Proactor (const sigset_t mask_set,
                           size_t nmaxop = ACE_AIO_DEFAULT_SIZE);
 
-  /// Destructor.
   ~ACE_POSIX_SIG_Proactor () override;
 
   /**
@@ -529,10 +525,8 @@ public:
 
   /**
    * Block indefinitely until at least one event is dispatched.
-   * Dispatch a single set of events.  If <wait_time> elapses before
-   * any events occur, return 0.  Return 1 on success i.e., when a
-   * completion is dispatched, non-zero (-1) on errors and errno is
-   * set accordingly.
+   * Dispatch a single set of events. Return 1 when a completion is
+   * dispatched, or -1 on error with errno set accordingly.
    */
   int handle_events () override;
 
@@ -609,7 +603,6 @@ class ACE_Export ACE_POSIX_Asynch_Timer : public ACE_POSIX_Asynch_Result
 #endif
 
 protected:
-  /// Constructor.
   ACE_POSIX_Asynch_Timer (ACE_Handler::Proxy_Ptr const &handler_proxy,
                           void const *act,
                           ACE_Time_Value const &tv,
@@ -617,7 +610,6 @@ protected:
                           int priority = 0,
                           int signal_number = ACE_SIGRTMIN);
 
-  /// Destructor.
   ~ACE_POSIX_Asynch_Timer () override = default;
 
   /// This method calls the handler's handle_timeout method.

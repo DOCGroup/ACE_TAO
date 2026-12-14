@@ -29,10 +29,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_FILE_Addr : public ACE_Addr
 {
 public:
-  /// Default constructor.
   ACE_FILE_Addr ();
 
-  /// Copy constructor.
   ACE_FILE_Addr (ACE_FILE_Addr const &sa);
 
   /// Acts like a copy constructor.  If @a sa == ACE_Addr::sap_any then
@@ -45,7 +43,6 @@ public:
   /// Create a ACE_FILE_Addr from a pathname.
   int set (ACE_TCHAR const *filename);
 
-  /// Assignment operator.
   ACE_FILE_Addr &operator= (ACE_FILE_Addr const &);
 
   /// Return a pointer to the address.

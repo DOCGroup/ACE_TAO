@@ -8,7 +8,6 @@
 #pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-//Class Messenger_i
 class  Messenger_i : public virtual Messenger,
          public virtual ::CORBA::LocalObject
 {

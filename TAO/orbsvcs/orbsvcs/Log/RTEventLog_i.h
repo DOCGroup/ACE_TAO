@@ -52,7 +52,6 @@ class TAO_RTEventLog_Serv_Export TAO_RTEventLog_i :
   public POA_RTEventLogAdmin::EventLog
 {
 public:
-  /// Constructor.
   TAO_RTEventLog_i (CORBA::ORB_ptr orb,
                     PortableServer::POA_ptr poa,
                     PortableServer::POA_ptr log_poa,
@@ -61,7 +60,6 @@ public:
                     TAO_LogNotification * log_notifier,
                     DsLogAdmin::LogId id);
 
-  /// Destructor.
   ~TAO_RTEventLog_i () override;
 
   /// Duplicate the log.
@@ -76,7 +74,8 @@ public:
   /// Activate the RTEventLog.
   void activate ();
 
-  // = The RtecEventChannelAdmin::EventChannel interface methods.
+  /// @name RtecEventChannelAdmin::EventChannel operations
+  /// @{
   RtecEventChannelAdmin::ConsumerAdmin_ptr for_consumers () override;
 
   RtecEventChannelAdmin::SupplierAdmin_ptr for_suppliers () override;
@@ -84,6 +83,7 @@ public:
   RtecEventChannelAdmin::Observer_Handle append_observer (
     RtecEventChannelAdmin::Observer_ptr) override;
   void remove_observer (RtecEventChannelAdmin::Observer_Handle) override;
+  /// @}
 
  private:
   /// The EventChannel used.

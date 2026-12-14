@@ -1,14 +1,3 @@
-// @author Jeff Mirwaisi <jeff_mirwaisi@yahoo.com>
-// @author Iliyan Jeliazkov <iliyan2ociweb.com>
-
-// the following is a simplification of the above problems (see
-// bugzilla 1459) and the different scenarios minus the creation of
-// the servant the service manager or threads even without the servant
-// to demonstrate that the server is capable of responding (which in
-// some cases it isnt) problems can already be seen in the multiple
-// orb scenarios
-
-
 #include "tao/corba.h"
 #include "ace/ARGV.h"
 #include "ace/Dynamic_Service.h"
@@ -206,8 +195,7 @@ testBug1459 (int, ACE_TCHAR *[])
   return 0;
 }
 
-// @brief the main driver
-
+/// Runs the Bug 1459 test.
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

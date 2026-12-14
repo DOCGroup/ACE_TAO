@@ -148,8 +148,7 @@ ACE_INET_Addr const& transaction::get_from_addr() const
   return receive_addr_;
 }
 
-
-// return pdu to caller
+/// Decode the received PDU and return its community and source address.
 int transaction::result(Pdu& pdu, char *comm_str, ACE_INET_Addr *from)
 {
   // TODO: check to see the sender matches the receiver address..

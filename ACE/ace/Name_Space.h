@@ -37,16 +37,12 @@ public:
                     ACE_NS_WString const &v,
                     char const *t);
 
-  /// Default constructor.
   ACE_Name_Binding ();
 
-  /// Copy constructor.
   ACE_Name_Binding (ACE_Name_Binding const &);
 
-  /// Assignment operator.
   ACE_Name_Binding const& operator= (ACE_Name_Binding const &);
 
-  /// Destructor.
   ~ACE_Name_Binding ();
 
   /// Test for equality.
@@ -104,7 +100,7 @@ public:
   virtual int unbind (ACE_NS_WString const &name_in) = 0;
 
   /// Get value and type of a given name binding (Wide chars).  The
-  /// caller is responsible for deleting both <value_out> and <type_out>!
+  /// caller is responsible for deleting both @c value_out and @c type_out!
   virtual int resolve (ACE_NS_WString const &name_in,
                        ACE_NS_WString &value_out,
                        char *&type_out) = 0;

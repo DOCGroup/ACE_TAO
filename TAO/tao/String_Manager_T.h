@@ -42,19 +42,17 @@ public:
   {
   }
 
-  /// Copy constructor
   inline String_Manager_T (String_Manager_T<charT> const &rhs) :
     ptr_ (s_traits::duplicate (rhs.ptr_))
   {
   }
 
-  /// Constructor from const char* makes a copy.
+  /// Constructor from char const * makes a copy.
   inline String_Manager_T (character_type const *s) :
     ptr_ (s_traits::duplicate (s))
   {
   }
 
-  /// Destructor
   inline ~String_Manager_T () {
     s_traits::release (this->ptr_);
   }

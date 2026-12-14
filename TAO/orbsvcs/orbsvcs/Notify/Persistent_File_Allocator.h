@@ -51,7 +51,7 @@ public:
 class TAO_Notify_Serv_Export Persistent_Storage_Block
 {
 public:
-  /// The constructor.  Initializes the callback to NULL.
+  /// The constructor.  Initializes the callback to nullptr.
   Persistent_Storage_Block(
     size_t const block_number,
     size_t const block_size);

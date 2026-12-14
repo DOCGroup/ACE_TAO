@@ -60,7 +60,7 @@ namespace TAO
       ::CORBA::Long local_port () override;
 
       char* local_host () override;
-      //@}
+      /// @}
 
     protected:
       /// Destructor

@@ -36,7 +36,7 @@ public:
 
   void shutdown ();
 private:
-  // Helper method used internally.
+  /// Helper method used internally.
   int create_objects ();
 
   CORBA::Boolean check_reference (CORBA::Object_ptr object,

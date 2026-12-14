@@ -23,13 +23,13 @@ public:
   // to the undefs collection.
   void add_executable(char const * );
 
-  // Do the actual business of the program
+  /// Resolves references across the executable's libraries.
   void analize ();
 
-  // Output the results
+  /// Writes the reduced library project files.
   void write_results ();
 
-  // load the object modules for the group
+  /// Loads object modules for the group's libraries.
   void load_modules ();
 
   void list_libs();

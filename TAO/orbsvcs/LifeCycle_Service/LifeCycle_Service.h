@@ -38,7 +38,6 @@ public:
   Life_Cycle_Service_Server &operator= (Life_Cycle_Service_Server const &) = delete;
   Life_Cycle_Service_Server &operator= (Life_Cycle_Service_Server &&) = delete;
 
-  /// Destructor
   ~Life_Cycle_Service_Server ();
 
   /// Initialize the Server state - parsing arguments and ...

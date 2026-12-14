@@ -115,7 +115,7 @@ public:
   /// Atomically assign rhs to @c value_.
   ACE_Atomic_Op<ACE_Thread_Mutex, long> &operator= (long rhs);
 
-  /// Atomically assign <rhs> to @c value_.
+  /// Atomically assign @a rhs to @c value_.
   ACE_Atomic_Op<ACE_Thread_Mutex, long> &operator= (ACE_Atomic_Op<ACE_Thread_Mutex, long> const &rhs);
 
   /// Exchange value with @a newval.
@@ -129,9 +129,6 @@ public:
 
   /// Explicitly return @c value_ (by reference).
   volatile long &value_i ();
-
-  // ACE_ALLOC_HOOK_DECLARE;
-  // Declare the dynamic allocation hooks.
 
   /// Used during ACE object manager initialization to optimize the fast
   /// atomic op implementation according to the number of CPUs.
@@ -213,7 +210,7 @@ public:
   /// Atomically assign rhs to @c value_.
   ACE_Atomic_Op<ACE_Thread_Mutex, unsigned long> &operator= (unsigned long rhs);
 
-  /// Atomically assign <rhs> to @c value_.
+  /// Atomically assign @a rhs to @c value_.
   ACE_Atomic_Op<ACE_Thread_Mutex, unsigned long> &operator= (ACE_Atomic_Op<ACE_Thread_Mutex, unsigned long> const &rhs);
 
   /// Exchange value with @a newval.
@@ -227,9 +224,6 @@ public:
 
   /// Explicitly return @c value_ (by reference).
   volatile unsigned long &value_i ();
-
-  // ACE_ALLOC_HOOK_DECLARE;
-  // Declare the dynamic allocation hooks.
 
   /// Used during ACE object manager initialization to optimize the fast
   /// atomic op implementation according to the number of CPUs.
@@ -245,7 +239,7 @@ private:
   /// Current object decorated by the atomic op.
   volatile unsigned long value_;
 
-  // Pointers to selected atomic op implementations.
+  /// Pointers to selected atomic op implementations.
   static long (*increment_fn_) (volatile long *);
   static long (*decrement_fn_) (volatile long *);
   static long (*exchange_fn_) (volatile long *, long);

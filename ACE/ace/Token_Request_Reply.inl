@@ -57,7 +57,6 @@ ACE_Token_Request::operation_type (ACE_UINT32 t)
   this->transfer_.operation_type_ = htonl (t);
 }
 
-// = Set/get the requeue position
 ACE_INLINE ACE_UINT32
 ACE_Token_Request::requeue_position () const
 {
@@ -70,7 +69,6 @@ ACE_Token_Request::requeue_position (ACE_UINT32 rq)
   this->transfer_.requeue_position_ = htonl (rq);
 }
 
-// = Set/get the requeue position
 ACE_INLINE ACE_UINT32
 ACE_Token_Request::notify () const
 {
@@ -112,7 +110,6 @@ ACE_Token_Request::options (ACE_Synch_Options const &opt)
     }
 }
 
-// = Set/get the name of the token.
 ACE_INLINE ACE_TCHAR *
 ACE_Token_Request::token_name () const
 {
@@ -153,11 +150,6 @@ ACE_Token_Request::client_id () const
   return this->client_id_;
 }
 
-// ************************************************************
-// ************************************************************
-// ************************************************************
-
-// = Set/get the length of the encoded/decoded message.
 ACE_INLINE ACE_UINT32
 ACE_Token_Reply::length () const
 {
@@ -170,7 +162,6 @@ ACE_Token_Reply::length (ACE_UINT32 l)
   this->transfer_.length_ = htonl (l);
 }
 
-// = Set/get the errno of a failed reply.
 ACE_INLINE ACE_UINT32
 ACE_Token_Reply::errnum () const
 {
@@ -183,7 +174,6 @@ ACE_Token_Reply::errnum (ACE_UINT32 e)
   this->transfer_.errno_ = htonl (e);
 }
 
-// = Set/get the length of the encoded/decoded message.
 ACE_INLINE ACE_UINT32
 ACE_Token_Reply::arg () const
 {

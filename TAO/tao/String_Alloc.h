@@ -29,22 +29,22 @@ namespace CORBA
    *
    * CORBA string memory management functions.
    */
-  //@{
+  /// @{
   TAO_Export char * string_alloc (ULong len);
   TAO_Export char * string_dup (char const *);
   TAO_Export void string_free (char *);
-  //@}
+  /// @}
 
   /**
    * @name CORBA Wide String Memory Management
    *
    * CORBA wide string memory management functions.
    */
-  //@{
+  /// @{
   TAO_Export WChar * wstring_alloc (ULong len);
   TAO_Export WChar * wstring_dup (WChar const * const);
   TAO_Export void wstring_free (WChar * const);
-  //@}
+  /// @}
 }  // End CORBA namespace.
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -12,7 +12,7 @@
 #include "jaws3/Config_File.h"
 #include "jaws3/Symbol_Table.h"
 
-// = Helper class to manage "constant" strings.
+/// Helper class for managing constant strings.
 
 class JAWS_strings
 {

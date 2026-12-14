@@ -491,9 +491,7 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 private:
-  /**
-   * Not implemented to enforce no copying
-   */
+  /// Prevent copying and moving.
   ACE_Service_Type_Factory(ACE_Service_Type_Factory const&) = delete;
   ACE_Service_Type_Factory& operator=(ACE_Service_Type_Factory const&) = delete;
 

@@ -40,7 +40,8 @@ public:
   /// Unsigned integer type used for specifying memory block lengths.
   using size_type = size_t;
 
-  // = Memory Management
+  /// @name Memory management
+  /// @{
 
   /// Get pointer to a default ACE_Allocator.
   static ACE_Allocator *instance ();
@@ -55,7 +56,6 @@ public:
   /// "No-op" constructor (needed to make certain compilers happy).
   ACE_Allocator ();
 
-  /// Virtual destructor
   virtual ~ACE_Allocator ();
 
   /// Allocate @a nbytes, but don't give them any initial value.
@@ -75,8 +75,10 @@ public:
 
   /// Remove any resources associated with this memory manager.
   virtual int remove () = 0;
+  /// @}
 
-  // = Map manager like functions
+  /// @name Map operations
+  /// @{
 
   /**
    * Associate @a name with @a pointer.  If @a duplicates == 0 then do
@@ -115,9 +117,12 @@ public:
   /// Break any association of name.  Returns the value of pointer in
   /// case the caller needs to deallocate memory.
   virtual int unbind (char const *name, void *&pointer) = 0;
+  /// @}
 
-  // = Protection and "sync" (i.e., flushing memory to persistent
-  // backing store).
+  /** @name Memory protection and synchronization
+   * Synchronization flushes memory to persistent backing storage.
+   */
+  /// @{
 
   /**
    * Sync @a len bytes of the memory region to the backing store
@@ -140,6 +145,7 @@ public:
   /// Change the protection of the pages of the mapped region to @a prot
   /// starting at @a addr up to @a len bytes.
   virtual int protect (void *addr, size_type len, int prot = PROT_RDWR) = 0;
+  /// @}
 
 #if defined (ACE_HAS_MALLOC_STATS)
   /// Dump statistics of how malloc is behaving.
@@ -156,13 +162,7 @@ private:
   static ACE_Allocator *allocator_;
 };
 
-/**
- * @class ACE_Allocator_Std_Adapter
- *
- * @brief Model of std::allocator that forwards requests to
-#  ACE_Allocator::instance.  To be used with STL containers.
- */
-
+/// Deallocates array storage allocated through ACE's allocation macros.
 template <typename T>
 class ACE_Export ACE_Allocator_Std_Adapter
 {

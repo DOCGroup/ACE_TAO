@@ -57,7 +57,6 @@ namespace TAO
         public virtual ::CORBA::LocalObject
     {
     public:
-      /// Constructor
       CredentialsAcquirer (TAO::SL3::CredentialsCurator_ptr curator,
                            CORBA::Any const & acquisition_arguments);
 
@@ -67,7 +66,7 @@ namespace TAO
        * Methods required by the SecurityLevel3::CredentialsAcquirer
        * interface.
        */
-      //@{
+      /// @{
       char * acquisition_method () override;
 
       SecurityLevel3::AcquisitionStatus current_status () override;
@@ -83,7 +82,7 @@ namespace TAO
           CORBA::Boolean on_list) override;
 
       void destroy () override;
-      //@}
+      /// @}
 
     protected:
       /// Destructor

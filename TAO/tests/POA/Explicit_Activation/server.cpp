@@ -223,11 +223,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       //   Object create_reference_with_id (in ObjectId oid, in CORBA::RepositoryId intf );
       // This operation creates an object reference that encapsulates the
       // specified Object Id and interface repository Id values.
-      /*
-        PortableServer::ObjectId_var third_oid =
-        PortableServer::string_to_ObjectId ("thirdtest");
-      */
-
       // This will test how the POA handles a user given ID
       PortableServer::ObjectId_var third_oid =
         PortableServer::string_to_ObjectId ("third test");

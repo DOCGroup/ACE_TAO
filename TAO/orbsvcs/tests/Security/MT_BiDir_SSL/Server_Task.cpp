@@ -24,9 +24,7 @@ Server_Task::svc ()
 {
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) Wait for the Event\n"));
 
-  /// Wait on the event
-  /// Yes, wait on event twice. One for making sure that we have got
-  /// all the clients  come and register with us.
+  // Wait on the event to ensure that all clients have registered.
   this->event_.wait ();
 
 

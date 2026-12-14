@@ -50,15 +50,12 @@ ACE_Blob_Handler::close (u_long flags)
   return 0;
 }
 
-
-// Always overridden by the derived classes
 int
 ACE_Blob_Handler::send_request ()
 {
   return -1;
 }
 
-// Always overridden by the derived classes
 int
 ACE_Blob_Handler::receive_reply ()
 {
@@ -72,8 +69,6 @@ ACE_Blob_Handler::byte_count ()
 {
   return bytecount_;
 }
-
-// Reader **************************************************
 
 ACE_Blob_Reader::ACE_Blob_Reader (ACE_Message_Block * mb,
                                   size_t length,

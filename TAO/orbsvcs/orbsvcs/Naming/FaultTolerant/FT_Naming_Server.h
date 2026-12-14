@@ -70,7 +70,7 @@ public:
   /**
    * Accessors and mutators for object references.
    */
-  /// Returns a <NamingContext_ptr> for the root Naming Context.
+  /// Returns a @c CosNaming::NamingContext_ptr for the root Naming Context.
   CosNaming::NamingContext_ptr my_root_context () const;
   CosNaming::NamingContext_ptr ft_root_context () const;
 
@@ -132,7 +132,6 @@ public:
   /// @c init_replication_manager_with_orb
   int fini () override;
 
-  /// Destructor.
   ~TAO_FT_Naming_Server () override;
 
   void update_info (FT_Naming::UpdateInfoSeq &infos);

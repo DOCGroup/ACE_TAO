@@ -1,16 +1,12 @@
-
-//=============================================================================
 /**
  *  @file    Lazy_Map_Manager_Test.cpp
  *
- *   This is a simple test of the <ACE_Map_Manager> and
- *   <ACE_Active_Map_Manager> that illustrates how lazy map managers
+ *   This is a simple test of the @c ACE_Map_Manager and
+ *   @c ACE_Active_Map_Manager that illustrates how lazy map managers
  *   allow the deletion of entries while iterating over the map.
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/Map_Manager.h"

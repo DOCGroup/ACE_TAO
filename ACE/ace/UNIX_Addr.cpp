@@ -127,8 +127,6 @@ ACE_UNIX_Addr::set (ACE_UNIX_Addr const &sa)
   return 0;
 }
 
-// Copy constructor.
-
 ACE_UNIX_Addr::ACE_UNIX_Addr (ACE_UNIX_Addr const &sa)
   : ACE_Addr (AF_UNIX, sa.get_size ())
 {

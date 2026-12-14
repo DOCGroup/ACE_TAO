@@ -173,8 +173,6 @@ ACE_SString::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-// Copy constructor.
-
 ACE_SString::ACE_SString (ACE_SString const &s)
   : allocator_ (s.allocator_),
     len_ (s.len_)
@@ -223,7 +221,7 @@ ACE_SString::rep (char *s)
     this->len_ = ACE_OS::strlen (s);
 }
 
-// Constructor that actually copies memory.
+/// Constructor that actually copies memory.
 
 ACE_SString::ACE_SString (char const *s,
                           ACE_Allocator *alloc)
@@ -263,7 +261,7 @@ ACE_SString::ACE_SString (char c,
   this->rep_[this->len_] = '\0';
 }
 
-// Constructor that actually copies memory.
+/// Constructor that actually copies memory.
 
 ACE_SString::ACE_SString (char const *s,
                           size_type len,

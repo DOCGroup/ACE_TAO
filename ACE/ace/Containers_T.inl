@@ -272,7 +272,7 @@ ACE_Array<T>::ACE_Array (size_t size,
 {
 }
 
-// The copy constructor (performs initialization).
+/// The copy constructor (performs initialization).
 
 template <class T> ACE_INLINE
 ACE_Array<T>::ACE_Array (ACE_Array<T> const &s)
@@ -280,7 +280,7 @@ ACE_Array<T>::ACE_Array (ACE_Array<T> const &s)
 {
 }
 
-// Assignment operator (performs assignment).
+/// Assignment operator (performs assignment).
 
 template <class T> ACE_INLINE void
 ACE_Array<T>::operator= (ACE_Array<T> const &s)
@@ -291,7 +291,7 @@ ACE_Array<T>::operator= (ACE_Array<T> const &s)
     this->ACE_Array_Base<T>::operator= (s);
 }
 
-// Compare this array with <s> for inequality.
+/// Compare this array with @a s for inequality.
 
 template <class T> ACE_INLINE bool
 ACE_Array<T>::operator!= (ACE_Array<T> const &s) const

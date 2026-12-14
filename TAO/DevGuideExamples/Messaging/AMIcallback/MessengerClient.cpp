@@ -113,7 +113,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv [])
 
     if (servant->message_was_sent())
     {
-      // Note : We can't use the
+        // Note : We can't use the
       ACE_Time_Value delay = ACE_OS::gettimeofday() - time_sent;
       std::cout << std::endl << "Reply Delay = " << delay.msec() << "ms" << std::endl;
     }

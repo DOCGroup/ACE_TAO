@@ -45,7 +45,7 @@ Echo_i::echo_list (char const *)
 char *
 Echo_i::echo_string (char const *mesg)
 {
-  // The pointer mesg was NULL, return.
+  // The pointer mesg was null, return.
   if (mesg == nullptr)
     return nullptr;
 

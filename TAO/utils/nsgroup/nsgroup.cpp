@@ -26,7 +26,7 @@ show_help(int argc, ACE_TCHAR *argv[])
     return true;
   }
 
-  // Did they ask for help ?
+  // Did they ask for help?
   ACE_Get_Opt get_opts (
     argc,
     argv,

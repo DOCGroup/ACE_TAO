@@ -552,7 +552,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   try
     {
-      events.init (argc, argv); //Init the Client
+      events.init (argc, argv); // Init the Client
 
       events.run_test ();
 

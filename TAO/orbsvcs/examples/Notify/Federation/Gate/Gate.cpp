@@ -164,18 +164,7 @@ tracker ()
       e.header.variable_header[i].name = string_dup (id_.in ());
     }
 
-    //ACE_DEBUG ((LM_DEBUG,
-    //            "adding %s as header #%d\n",
-    //            e.header.variable_header[i].name.in (), i));
-
     e.header.variable_header[i].value <<= ULong (1);
-
-    /*
-    cerr << "IN: "
-         << e.header.fixed_header.event_type.domain_name << "::"
-         << e.header.fixed_header.event_type.type_name << " "
-         << e.header.fixed_header.event_name << endl;
-    */
 
     consumer_->push_structured_event (e);
   }

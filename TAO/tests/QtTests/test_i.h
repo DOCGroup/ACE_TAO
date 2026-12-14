@@ -15,6 +15,11 @@
 #include <QtGui/qapplication.h>
 #include <QtCore/qobject.h>
 
+/**
+ * @brief LCD_Display implementation class.
+ *
+ * Implements the LCD_Display interface in test.idl.
+ */
 class LCD_Display_imp : public QObject,
                         public POA_LCD_Display
 

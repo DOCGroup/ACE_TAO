@@ -11,7 +11,6 @@
 #include "inner_cb.h"
 
 #include <iostream>
-// Implementation skeleton constructor
 Asynch_Middle_i::Asynch_Middle_i (PortableServer::POA_ptr poa,
                     Inner_ptr inner)
   : poa_ (PortableServer::POA::_duplicate(poa)),

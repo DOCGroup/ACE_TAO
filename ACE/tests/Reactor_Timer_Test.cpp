@@ -28,14 +28,13 @@ static int odd = 0;
 class Time_Handler : public ACE_Event_Handler
 {
 public:
-  /// Default constructor
   Time_Handler ();
 
   /// Handle the timeout.
   int handle_timeout (ACE_Time_Value const &tv,
                               void const *arg) override;
 
-  /// Called when <Time_Handler> is removed.
+  /// Called when @c Time_Handler is removed.
   int handle_close (ACE_HANDLE handle,
                             ACE_Reactor_Mask close_mask) override;
 
@@ -248,12 +247,6 @@ run_main (int argc, ACE_TCHAR *[])
       // high-resolution  timer.  Why does this test require such
       // precision for a 1 second timer is beyond me ...  I think it
       // is a cut&paste error.
-      //
-      // The use of auto_ptr<> is optional, ACE uses dangerous memory
-      // management idioms everywhere, I thought I could demonstrate how
-      // to do it right in at least one test.  Notice the lack of
-      // ACE_NEW_RETURN, that monstrosity has no business in proper C++
-      // code ...
       std::unique_ptr<ACE_Timer_Heap_Variable_Time_Source> tq(
           new ACE_Timer_Heap_Variable_Time_Source);
       // ... notice how the policy is in the derived timer queue type.
@@ -263,8 +256,8 @@ run_main (int argc, ACE_TCHAR *[])
       // Reactor does *not* copy the timers, it just deletes the
       // existing timer queue ....
       r->timer_queue(tq.get());
-      // ... the Reactor has assumed ownership, release the
-      // auto_ptr<> ...
+      // The reactor borrows the queue. Releasing it here leaves it
+      // allocated for the rest of the process without an owner.
       tq.release();
     }
 

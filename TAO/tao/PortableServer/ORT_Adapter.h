@@ -82,11 +82,11 @@ namespace TAO
      * Methods required by the
      * PortableInterceptor::ObjectReferenceFactory ValueType.
      */
-    //@{
+    /// @{
     virtual CORBA::Object_ptr make_object (
       char const * repository_id,
       PortableInterceptor::ObjectId const & id) = 0;
-    //@}
+    /// @}
   };
 
   using ORT_Array = ACE_Array_Base<PortableInterceptor::ObjectReferenceTemplate*>;

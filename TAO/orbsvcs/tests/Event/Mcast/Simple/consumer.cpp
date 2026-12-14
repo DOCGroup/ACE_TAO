@@ -13,7 +13,7 @@ public:
                RtecEventChannelAdmin::EventChannel_var ec);
 
   /// PushConsumer methods.
-  //@{
+  /// @{
   /// Logs each event.  Initiates shutdown after receiving 100 events.
   virtual void push (RtecEventComm::EventSet const &events);
   /// No-op.

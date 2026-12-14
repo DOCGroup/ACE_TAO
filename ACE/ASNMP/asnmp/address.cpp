@@ -54,8 +54,7 @@ int Address::valid() const
   return valid_flag;
 }
 
-//------------[ Address::trim_white_space( char * ptr) ]------------
-// destructive trim white space
+/// Destructively trim whitespace.
 void Address::trim_white_space( char * ptr)
 {
   char *tmp;
@@ -216,7 +215,6 @@ SmiUINT32 IpAddress::get_syntax()
   return sNMP_SYNTAX_IPADDR;
 }
 
-//-----[ IP Address copy constructor ]---------------------------------
 IpAddress::IpAddress(IpAddress const &ipaddr)
   : Address (ipaddr)
 {
@@ -236,8 +234,7 @@ IpAddress::IpAddress(IpAddress const &ipaddr)
   IpAddress::format_output();
 }
 
-
-//-------[ default construct, an IP address with a string ]---------------------
+/// Default-construct an IP address from a string.
 IpAddress::IpAddress( char const *inaddr): Address()
 {
   // always initialize what type this object is
@@ -258,8 +255,6 @@ IpAddress::IpAddress( char const *inaddr): Address()
   IpAddress::format_output();
 }
 
-
-//-----[ construct an IP address with a GenAddress ]---------------------
 IpAddress::IpAddress( GenAddress const &genaddr)
 {
   // always initialize what type this object is
@@ -604,7 +599,6 @@ IpAddress::operator char const *() const
   return (char *)output_buffer;
 }
 
-//----[ IP address get char representation ]--------------------------
 char const * IpAddress::to_string()
 {
   return (char *)output_buffer;
@@ -687,7 +681,7 @@ int Address_Iter::how_many_addresses()
   return count_;
 }
 
-// return next entry, rc = 0, if entry is null return 0
+// Return 0 when another address follows; return 1 after the last address or when exhausted.
 int Address_Iter::next(IpAddress& addr)
 {
   if (!entry_ || *entry_ == 0)
@@ -726,7 +720,6 @@ SmiUINT32 UdpAddress::get_syntax()
   return sNMP_SYNTAX_OCTETS;
 }
 
-//-----------------[ construct an Udp address with another Udp address ]---
 UdpAddress::UdpAddress( UdpAddress const  &udpaddr):IpAddress(udpaddr)
 {
   // always initialize SMI info
@@ -762,7 +755,6 @@ UdpAddress::UdpAddress( char const *inaddr):IpAddress()
    format_output();
 }
 
-//-----------------[ construct a UdpAddress from a GenAddress ]--------------
 UdpAddress::UdpAddress( GenAddress const &genaddr):IpAddress()
 {
   // always initialize SMI info
@@ -802,8 +794,6 @@ UdpAddress::UdpAddress( GenAddress const &genaddr):IpAddress()
   format_output();
 }
 
-
-//--------[ construct a udp from an IpAddress ]--------------------------
 UdpAddress::UdpAddress( IpAddress const &ipaddr):IpAddress(ipaddr)
 {
   // always initialize SMI info
@@ -867,8 +857,6 @@ UdpAddress& UdpAddress::operator=( UdpAddress const &udpaddr)
   return *this;
 }
 
-
-//-----[ IP Address parse Address ]---------------------------------
 int UdpAddress::parse_address( char const *inaddr)
 {
   char buffer[MAXHOSTNAMELEN +1];
@@ -932,13 +920,11 @@ addr_type UdpAddress::get_type() const
   return type_udp;
 }
 
-//----[ UDP address char * cast ]--------------------------------------
 UdpAddress::operator char const *() const
 {
   return (char *)output_buffer;
 }
 
-//----[ UDP address get char representation ]--------------------------
 char const * UdpAddress::to_string()
 {
   return (char *)output_buffer;
@@ -1147,11 +1133,6 @@ addr_type NetbiosAddress::get_type() const
   return type_nb;
 }
 
-//=======================================================================
-//=========== IPX Address Implementation ================================
-//=======================================================================
-
-//-----------[ syntax type ]----------------------------------------------
 SmiUINT32 IpxAddress::get_syntax()
 {
   return sNMP_SYNTAX_OCTETS;
@@ -1182,8 +1163,6 @@ IpxAddress::IpxAddress( char const  *inaddr):Address( )
   IpxAddress::format_output();
 }
 
-
-//-----[ IPX Address copy constructor ]----------------------------------
 IpxAddress::IpxAddress(IpxAddress const &ipxaddr)
   : Address (ipxaddr)
 {
@@ -1278,7 +1257,6 @@ SnmpSyntax *IpxAddress::clone() const
   return (SnmpSyntax *) new IpxAddress(*this);
 }
 
-//-----[ IPX Address parse Address ]-----------------------------------
 // Convert a string to a ten byte ipx address
 // On success sets validity  1 or 0
 //
@@ -1421,13 +1399,11 @@ int IpxAddress::parse_address( char const *inaddr)
   return 1;
 }
 
-//----[ IPX address char * cast ]--------------------------------------
 IpxAddress::operator char const *() const
 {
   return (char *)output_buffer;
 }
 
-//----[ IPX address get char representation ]--------------------------
 char const * IpxAddress::to_string()
 {
   return (char *)output_buffer;
@@ -1484,18 +1460,11 @@ void IpxAddress::to_octet(OctetStr& octet) const
    octet.set_data( smival.value.string.ptr, smival.value.string.len);
 }
 
-
-//========================================================================
-//======== IpxSockAddress Implementation =================================
-//========================================================================
-
-//-----------[ syntax type ]----------------------------------------------
 SmiUINT32 IpxSockAddress::get_syntax()
 {
   return sNMP_SYNTAX_OCTETS;
 }
 
-//-----------[ construct an IpxSockAddress with another IpxSockAddress]----
 IpxSockAddress::IpxSockAddress( IpxSockAddress const &ipxaddr):IpxAddress(ipxaddr)
 {
   // always initialize SMI info
@@ -1532,8 +1501,6 @@ IpxSockAddress::IpxSockAddress( char const *inaddr):IpxAddress()
   format_output();
 }
 
-
-//---------------[ construct a IpxSockAddress from a GenAddress ]----------
 IpxSockAddress::IpxSockAddress( GenAddress const &genaddr):IpxAddress()
 {
   // always initialize SMI info
@@ -1571,8 +1538,6 @@ IpxSockAddress::IpxSockAddress( GenAddress const &genaddr):IpxAddress()
   format_output();
 }
 
-
-//------------[ construct an IpxSockAddress from a IpxAddress ]--------------
 IpxSockAddress::IpxSockAddress( IpxAddress const &ipxaddr):IpxAddress(ipxaddr)
 {
   // always initialize SMI info
@@ -1646,13 +1611,11 @@ IpxSockAddress::operator char const *() const
   return (char *)output_buffer;
 }
 
-//----[ IPXSock address get char representation ]--------------------------
 char const * IpxSockAddress::to_string()
 {
   return (char *)output_buffer;
 }
 
-//----[ IPX address format output ]-------------------------------------
 void IpxSockAddress::format_output()
 {
   IpxAddress::format_output(); // allow ancestors to format their buffers
@@ -1721,18 +1684,11 @@ addr_type IpxSockAddress::get_type() const
   return type_ipxsock;
 }
 
-
-//========================================================================
-//======== MACAddress Implementation =====================================
-//========================================================================
-
-//-----------[ syntax type ]----------------------------------------------
 SmiUINT32 MacAddress::get_syntax()
 {
   return sNMP_SYNTAX_OCTETS;
 }
 
-//-----[ MAC Address copy constructor ]---------------------------------
 MacAddress::MacAddress(MacAddress const &macaddr)
   : Address (macaddr)
 {
@@ -1770,7 +1726,6 @@ MacAddress::MacAddress( char const  *inaddr):Address( )
   format_output();
 }
 
-//-----[ construct a MacAddress from a GenAddress ]------------------------
 MacAddress::MacAddress( GenAddress const &genaddr)
 {
   // always initialize SMI info
@@ -1840,7 +1795,6 @@ SnmpSyntax& MacAddress::operator=( SnmpSyntax &val)
   return *this;
 }
 
-//-----[ MAC Address parse Address ]--------------------------------------
 // Convert a string to a six byte MAC address
 // On success sets validity 1 or 0
 //
@@ -1925,12 +1879,10 @@ int MacAddress::parse_address( char const *inaddr)
   return 1;
 }
 
-//----[ MAC address char * cast ]--------------------------------------
 MacAddress::operator char const *() const
 {
   return (char *)output_buffer;
 }
-//----[ MAC address get char representation ]--------------------------
 char const * MacAddress::to_string()
 {
   return (char *)output_buffer;

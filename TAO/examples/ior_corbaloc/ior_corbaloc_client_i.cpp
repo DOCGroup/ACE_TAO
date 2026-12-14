@@ -35,11 +35,9 @@ IOR_corbaloc_Client_i::run ()
       name.length (1);
       name[0].id = CORBA::string_dup ("STATUS");
 
-      // Resolve the name
       CORBA::Object_var factory_object =
         this->naming_context_->resolve (name);
 
-      // Narrow
       corbaloc::Status_var factory =
         corbaloc::Status::_narrow (factory_object.in ());
 

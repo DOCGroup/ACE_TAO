@@ -46,7 +46,6 @@ public:
   /// Id for Objects.
   using ID = CORBA::Long;
 
-  /// Destructor
   virtual ~TAO_Notify_Object ();
 
   /// This Object's ID
@@ -98,10 +97,9 @@ public:
   TAO_Notify_Worker_Task* get_worker_task ();
 
 protected:
-  /// Constructor
   TAO_Notify_Object ();
 
-  /// Init this object with data from <rhs>.
+  /// Init this object with data from @a parent.
   void initialize (TAO_Notify_Object* parent);
 
   /// Uses the poas from the supplied object
@@ -122,25 +120,23 @@ protected:
   /// Get the POA assigned to us.
   TAO_Notify_POA_Helper* poa ();
 
-  // Sets the admin properties
+  /// Set the event manager.
   void set_event_manager(TAO_Notify_Event_Manager* event_manager);
 
-  // Sets the admin properties
+  /// Set the admin properties.
   void set_admin_properties(TAO_Notify_AdminProperties* admin_properties);
 
   /// Accessor for the Admin Properties
   TAO_Notify_AdminProperties& admin_properties ();
 
   /// Notification that can be overridden by subclasses to be informed that
-  /// <qos_properties_> have been modified.
+  /// @c qos_properties_ have been modified.
   virtual void qos_changed (TAO_Notify_QoSProperties const& qos_properties);
 
   /// Called by derived types to save their attributes. Each
   /// derived type should call its superclass version before
   /// saving its own attrs.
   virtual void save_attrs(TAO_Notify::NVPList& attrs);
-
-  ///= Protected data members.
 
   /// QoS Properties.
   TAO_Notify_QoSProperties qos_properties_;

@@ -206,7 +206,7 @@ ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (CHAR_TYPE *first_argv[],
   // concatenate the second argv string to the buffer
   ACE_OS::strcat (this->buf_, second_buf);
 
-  //   Delete the first and second buffers
+  // Delete the first and second buffers.
 #if defined (ACE_HAS_ALLOC_HOOKS)
   ACE_Allocator::instance()->free (first_buf);
   ACE_Allocator::instance()->free (second_buf);

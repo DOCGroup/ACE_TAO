@@ -51,7 +51,6 @@ public:
   ///  Default constructor.
   TAO_Connector_Registry ();
 
-  ///  Default destructor.
   ~TAO_Connector_Registry ();
 
   /// Return the connector bridges

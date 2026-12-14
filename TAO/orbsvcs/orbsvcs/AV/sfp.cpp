@@ -40,10 +40,7 @@ operator< (TAO_SFP_Fragment_Node const& left,
   return left.fragment_info_.frag_number < right.fragment_info_.frag_number;
 }
 
-
-//------------------------------------------------------------
 // TAO_SFP_Base
-//------------------------------------------------------------
 
 TAO_SFP_Base::TAO_SFP_Base ()
 {

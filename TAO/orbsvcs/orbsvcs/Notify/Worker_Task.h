@@ -31,7 +31,7 @@ class TAO_Notify_Buffering_Strategy;
  * @brief Base Worker Task.
  *
  * Memory Management : The Worker Task should be allocated on the heap and
- * the <shutdown> method should be called to release memory.
+ * the @c shutdown method should be called to release memory.
  */
 class TAO_Notify_Serv_Export TAO_Notify_Worker_Task : public TAO_Notify_Refcountable
 {
@@ -44,7 +44,7 @@ public:
   /// Update QoS Properties.
   virtual void update_qos_properties (TAO_Notify_QoSProperties const& qos_properties);
 
-  ///= Public method to be implemented by subclasses.
+  /// Public method to be implemented by subclasses.
   /// Exec the request.
   virtual void execute (TAO_Notify_Method_Request& method_request) = 0;
 

@@ -72,7 +72,7 @@ namespace TAO
     /// Set information in the slot table at the given SlotId.
     void set_slot (PortableInterceptor::SlotId identifier,
                    CORBA::Any const & data) override;
-    //@}
+    /// @}
 
     CORBA::ORB_ptr _get_orb () override;
 
@@ -90,7 +90,6 @@ namespace TAO
     void initialize (PortableInterceptor::SlotId sc);
 
   protected:
-    /// Destructor
     /**
      * Protected destructor to enforce the fact this class is reference
      * counted, and should not be destroyed using delete() by anything

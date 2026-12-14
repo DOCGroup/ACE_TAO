@@ -275,7 +275,7 @@ Client<InterfaceObj, Var>::init (char const * /*name*/,
 template <class InterfaceObj, class Var> int
 Client<InterfaceObj, Var>::shutdown ()
 {
-  // Returns the shutdwon flag
+  // Returns the shutdown flag.
   return shutdown_;
 }
 

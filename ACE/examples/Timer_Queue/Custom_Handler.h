@@ -21,7 +21,7 @@
  *
  * @brief Custom event handler for the timer queue timeout events.
  *
- * The <on_timeout> hook method prints out the current time,
+ * The @c on_timeout hook method prints out the current time,
  * prints the time when this timer expired and deletes "this".
  */
 class Custom_Handler
@@ -73,7 +73,7 @@ class ACE_Svc_Export Custom_Handler_Upcall
                          Custom_Handler* handler,
                          void const* arg);
 
-        // This method is called before the timer expires.
+        /// This method is called before the timer expires.
         int preinvoke(TTimerQueue& timer_queue,
                       Custom_Handler* handler,
                       void const* arg,
@@ -81,14 +81,14 @@ class ACE_Svc_Export Custom_Handler_Upcall
                       ACE_Time_Value const& cur_time,
                       void const*& upcall_act);
 
-        // This method is called when the timer expires.
+        /// This method is called when the timer expires.
         int timeout (TTimerQueue& timer_queue,
                      Custom_Handler* handler,
                      void const* arg,
                      int recurring_timer,
                      ACE_Time_Value const& cur_time);
 
-        // This method is called after the timer expires.
+        /// This method is called after the timer expires.
         int postinvoke(TTimerQueue& timer_queue,
                        Custom_Handler* handler,
                        void const* arg,
@@ -96,20 +96,20 @@ class ACE_Svc_Export Custom_Handler_Upcall
                        ACE_Time_Value const& cur_time,
                        void const* upcall_act);
 
-        // This method is called when a handler is canceled
+        /// This method is called when a handler is canceled
         int cancel_type(TTimerQueue& timer_queue,
                         Custom_Handler* handler,
                         int dont_call,
                         int& requires_reference_counting);
 
-        // This method is called when a timer is canceled
+        /// This method is called when a timer is canceled
         int cancel_timer(TTimerQueue& timer_queue,
                          Custom_Handler* handler,
                          int dont_call,
                          int requires_reference_counting);
 
-        // This method is called when the timer queue is destroyed and
-        // the timer is still contained in it
+        /// This method is called when the timer queue is destroyed and
+        /// the timer is still contained in it
         int deletion(TTimerQueue& timer_queue,
                      Custom_Handler* handler,
                      void const* arg);

@@ -19,7 +19,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace ACE
 {
-  // = Methods for searching and opening shared libraries.
+  /// @name Shared library and temporary-file operations
+  /// @{
 
   /**
    * Finds the file @a filename either using an absolute path or using
@@ -45,10 +46,10 @@ namespace ACE
 
   /**
    * Transforms @a entry_point into a form that can be located in a
-   * dynamic library using <dlsym>. For example, with Win32/Borland
+   * dynamic library using @c dlsym. For example, with Win32/Borland
    * extern "C" functions which use the default calling convention
    * have a '_' prepended. Always returns a buffer that has been
-   * dynamically allocated using <operator new>.
+   * dynamically allocated using @c operator new.
    */
   extern ACE_Export ACE_TCHAR *ldname (ACE_TCHAR const *entry_point);
 
@@ -64,6 +65,7 @@ namespace ACE
   extern ACE_Export ACE_HANDLE open_temp_file (ACE_TCHAR const *name,
                                                int mode,
                                                int perm = 0);
+  /// @}
 
   // @@ Though the following functions don't come under the same category as
   // above, these are used only in the functions in this class. So it makes

@@ -24,13 +24,11 @@
 class TAO_NOTIFY_TEST_Export TAO_Notify_Tests_StructuredEvent
 {
 public:
-  /// Constructor
   TAO_Notify_Tests_StructuredEvent ();
   TAO_Notify_Tests_StructuredEvent (char const* name);
   TAO_Notify_Tests_StructuredEvent (char const* domain, char const* type);
   TAO_Notify_Tests_StructuredEvent (char const* name, char const* domain, char const* type);
 
-  /// Destructor
   ~TAO_Notify_Tests_StructuredEvent ();
 
   void name (char const* name);

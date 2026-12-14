@@ -37,8 +37,7 @@ My_DII_Reply_Handler::handle_response(TAO_InputCDR &incoming)
                                  CORBA::ARG_OUT | CORBA::ARG_INOUT,
                                  lazy_evaluation);
 
-      // make sure the response is sent on in the same byte order
-      // as initially received
+          // Send the response using the byte order of the original request.
       this->response_handler_->_tao_byte_order (incoming.byte_order ());
 
       this->response_handler_->invoke_reply (opList.in(),

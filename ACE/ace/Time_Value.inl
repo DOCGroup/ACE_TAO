@@ -278,7 +278,6 @@ ACE_Time_Value::operator timespec_t () const
 /// Initializes the ACE_Time_Value object from a timespec_t.
 ACE_INLINE
 ACE_Time_Value::ACE_Time_Value (timespec_t const &tv)
-  // : tv_ ()
 {
   // ACE_OS_TRACE ("ACE_Time_Value::ACE_Time_Value");
   this->set (tv);

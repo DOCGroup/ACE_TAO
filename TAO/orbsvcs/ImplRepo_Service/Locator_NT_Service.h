@@ -35,11 +35,11 @@ class Locator_NT_Service : public ACE_NT_Service
 public:
   using MUTEX = TAO_SYNCH_RECURSIVE_MUTEX;
 
-  /// We override <handle_control> because it handles stop requests
+  /// We override @c handle_control() because it handles stop requests
   /// privately.
   virtual void handle_control (DWORD control_code);
 
-  /// We override <handle_exception> so a 'stop' control code can wake
+  /// We override @c handle_exception() so a 'stop' control code can wake
   /// the reactor off of its wait.
   virtual int handle_exception (ACE_HANDLE h);
 

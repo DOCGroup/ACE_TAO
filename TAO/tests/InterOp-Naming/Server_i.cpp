@@ -56,9 +56,7 @@ Server_i::parse_args ()
   return 0;
 }
 
-// Add the ObjectID:IOR mapping to the IOR table of
-// the ORB.
-
+// Add the ObjectID:IOR mapping to the IOR table of the ORB.
 int
 Server_i::add_IOR_to_table (CORBA::String_var ior)
 {

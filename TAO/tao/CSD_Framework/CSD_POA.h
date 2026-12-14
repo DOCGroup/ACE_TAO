@@ -34,7 +34,6 @@ class TAO_CSD_FW_Export TAO_CSD_POA
     public virtual TAO_Regular_POA
 {
 public:
-  /// Constructor
   TAO_CSD_POA (String const &name,
                PortableServer::POAManager_ptr poa_manager,
                TAO_POA_Policy_Set const &policies,

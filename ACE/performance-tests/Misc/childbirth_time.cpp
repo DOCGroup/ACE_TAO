@@ -12,7 +12,7 @@
  *
  *        -n ###: Specify number of iteration in tens.  If this
  *                option is not specified, the default is
- *                MULTIPLY_FACTOR * (100 iterations,) which is
+ *                multiply_factor * (100 iterations,) which is
  *                equivalent to -n 10.
  *
  *        -l ###: Specify MULTIPLY_FACTOR.  Default is 10.

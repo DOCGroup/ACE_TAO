@@ -194,7 +194,7 @@ ACE_MEM_IO::send (void const *buf, size_t n, int flags)
   return this->send (buf, n, flags, 0);
 }
 
-// Recv an n byte message from the connected socket.
+/// Recv an n byte message from the connected socket.
 
 ACE_INLINE ssize_t
 ACE_MEM_IO::recv (void *buf, size_t n, int flags)
@@ -203,7 +203,7 @@ ACE_MEM_IO::recv (void *buf, size_t n, int flags)
   return this->recv (buf, n, flags, 0);
 }
 
-// Send an n byte message to the connected socket.
+/// Send an n byte message to the connected socket.
 
 ACE_INLINE ssize_t
 ACE_MEM_IO::send (void const *buf, size_t n)
@@ -212,7 +212,7 @@ ACE_MEM_IO::send (void const *buf, size_t n)
   return this->send (buf, n, 0);
 }
 
-// Recv an n byte message from the connected socket.
+/// Recv an n byte message from the connected socket.
 
 ACE_INLINE ssize_t
 ACE_MEM_IO::recv (void *buf, size_t n)

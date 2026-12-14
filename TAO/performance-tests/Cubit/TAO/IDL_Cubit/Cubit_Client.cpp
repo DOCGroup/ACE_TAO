@@ -145,7 +145,6 @@ ACE_TIMEPROBE_EVENT_DESCRIPTIONS (Cubit_Client_Timeprobe_Description,
         TAO_ENABLE_CUBIT_ANY      |  \
         TAO_ENABLE_CUBIT_ANY_STRUCT
 
-// Constructor.
 Cubit_Client::Cubit_Client (int shutdown)
   : cubit_factory_key_ (0),
     loop_count_ (250),

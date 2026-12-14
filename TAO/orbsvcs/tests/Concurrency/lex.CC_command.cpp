@@ -880,15 +880,15 @@ case ACE_CC_YY_STATE_EOF(INITIAL):
 
         if ( ace_cc_yywrap() )
           {
-          /* Note: because we've taken care in
-           * ace_cc_yy_get_next_buffer() to have set up
-           * ace_cc_yytext, we can now set up
-           * ace_cc_yy_c_buf_p so that if some total
-           * hoser (like flex itself) wants to
-           * call the scanner after we return the
-           * ACE_CC_YY_NULL, it'll still work - another
-           * ACE_CC_YY_NULL will get returned.
-           */
+            /* Note: because we've taken care in
+             * ace_cc_yy_get_next_buffer() to have set up
+             * ace_cc_yytext, we can now set up
+             * ace_cc_yy_c_buf_p so that if some total
+             * hoser (like flex itself) wants to
+             * call the scanner after we return the
+             * ACE_CC_YY_NULL, it'll still work - another
+             * ACE_CC_YY_NULL will get returned.
+             */
           ace_cc_yy_c_buf_p = ace_cc_yytext_ptr + ACE_CC_YY_MORE_ADJ;
 
           ace_cc_yy_act = ACE_CC_YY_STATE_EOF(ACE_CC_YY_START);

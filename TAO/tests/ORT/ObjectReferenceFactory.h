@@ -48,14 +48,13 @@ class ObjectReferenceFactory
    * Methods required by the
    * PortableInterceptor::ObjectReferenceFactory interface.
    */
-  //@{
+  /// @{
   virtual CORBA::Object_ptr make_object (
       char const *repository_id,
       PortableInterceptor::ObjectId const & id);
-  //@}
+  /// @}
 
 protected:
-  /// Destructor
   /**
    * Protected destructor to enforce proper memory management via
    * reference counting.

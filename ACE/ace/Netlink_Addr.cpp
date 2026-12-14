@@ -31,8 +31,6 @@ int ACE_Netlink_Addr::set (ACE_Netlink_Addr const &sa)
   return 0;
 }
 
-// Copy constructor.
-
 ACE_Netlink_Addr::ACE_Netlink_Addr (ACE_Netlink_Addr const &sa)
 : ACE_Addr (AF_NETLINK, sa.get_size ())
 {

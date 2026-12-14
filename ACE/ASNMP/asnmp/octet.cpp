@@ -438,19 +438,16 @@ size_t OctetStr::length() const
    return (size_t) smival.value.string.len;
 }
 
-//================[ operator[]: access as if array ]==================
 SmiBYTE& OctetStr::operator[]( int position)
 {
     return  smival.value.string.ptr[position];
 }
 
-//===============[ reuturns pointer to internal data ]===============
 SmiBYTE  * OctetStr::data() const
 {
    return smival.value.string.ptr;
 }
 
-//================[ returns validity ]================================
 int OctetStr::valid() const
 {
    return validity;

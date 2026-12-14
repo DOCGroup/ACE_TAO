@@ -1,18 +1,14 @@
-
-//=============================================================================
 /**
  *  @file    Map_Manager_Test.cpp
  *
- *   This is a simple test of the <ACE_Map_Manager> and
- *   <ACE_Hash_Map_Manager> that illustrates how to use the forward
+ *   This is a simple test of the @c ACE_Map_Manager and
+ *   @c ACE_Hash_Map_Manager that illustrates how to use the forward
  *   and reverse iterators.
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author and Kirthika Parameswaran  <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/Map_Manager.h"

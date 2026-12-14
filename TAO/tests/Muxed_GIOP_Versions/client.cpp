@@ -146,7 +146,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                 }
               catch (CORBA::Exception const&)
                 {
-                  // ACE_DEBUG ((LM_DEBUG, "caught exception\n", corbaloc_arg));
+                  // The test intentionally tries to resolve a nonexistent object.
                 }
             }
         }

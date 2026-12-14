@@ -119,7 +119,7 @@ CEC_Counting_Supplier_Task::run ()
       }
     else
       {
-        // Sleep for a short time to avoid spinning... kind of klugy
+          // Sleep briefly to avoid spinning.
         ACE_OS::sleep (0);
       }
 

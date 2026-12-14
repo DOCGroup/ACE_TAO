@@ -1,14 +1,10 @@
-
-//=============================================================================
 /**
  *  @file    Based_Pointer_Test.cpp
  *
  *  This test check the Based_Pointer and Based_Pointer_repository classes.
  *
- *  @author Steve Williams  <steve@telxio>
+ *  @author Steve Williams (steve at telxio)
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/DLL.h"

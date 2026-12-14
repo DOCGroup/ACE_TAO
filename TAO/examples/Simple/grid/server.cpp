@@ -30,7 +30,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
   catch (CORBA::SystemException const& sysex)
     {
-      //ACE_UNUSED_ARG (sysex);
       sysex._tao_print_exception ("System Exception in main ");
       return -1;
     }

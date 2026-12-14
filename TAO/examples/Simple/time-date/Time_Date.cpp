@@ -143,7 +143,7 @@ Time_Date_Servant::parse_args (int argc, ACE_TCHAR *argv[])
       case 'o':  // output the IOR to a file.
         this->ior_output_file_ = get_opts.opt_arg ();
         break;
-        // Find the ORB in the Service Repository.
+          // Find the ORB in the Service Repository.
       case 'n':
         this->orb_ = ACE_TEXT_ALWAYS_CHAR(get_opts.opt_arg ());
         break;

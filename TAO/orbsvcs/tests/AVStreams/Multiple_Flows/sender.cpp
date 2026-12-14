@@ -58,7 +58,7 @@ Sender::shutdown ()
   AVStreams::flowSpec stop_spec;
   this->streamctrl_->destroy (stop_spec);
 
-      // Shut the orb down.
+  // Shut the orb down.
   TAO_AV_CORE::instance ()->orb ()->shutdown (false);
 }
 
@@ -94,7 +94,7 @@ Sender::parse_args (int argc,
   return 0;
 }
 
-// Method to get the object reference of the receiver
+/// Method to get the object reference of the receiver.
 int
 Sender::bind_to_receiver ()
 {
@@ -226,7 +226,7 @@ Sender::init (int argc,
   return 0;
 }
 
-// Method to send data at the specified rate
+/// Method to send data at the specified rate.
 int
 Sender::pace_data ()
 {

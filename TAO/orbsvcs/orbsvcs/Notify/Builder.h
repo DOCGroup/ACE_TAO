@@ -46,8 +46,8 @@ public:
 
   virtual ~TAO_Notify_Builder ();
 
-  ///= Factory Methods
-
+  /// @name Factory methods
+  /// @{
   /// Build EventChannel Factory.
   virtual CosNotifyChannelAdmin::EventChannelFactory_ptr
   build_event_channel_factory (PortableServer::POA_ptr poa
@@ -78,9 +78,9 @@ public:
                         , CosNotifyChannelAdmin::AdminID_out id);
 
   /// Build ConsumerAdmin during topology restore
-  /// TODO: this returns a reference to the actual type
-  /// to accomodate loadable builder/factory there should
-  /// be an appropriate base class for it to return.
+  /// @todo This returns a reference to the actual type. To accommodate a
+  /// loadable builder/factory, there should be an appropriate base class for
+  /// it to return.
   virtual TAO_Notify_ConsumerAdmin *
   build_consumer_admin (TAO_Notify_EventChannel* ec
                         , const CosNotifyChannelAdmin::AdminID id //CORBA::Long id          // note: an in parameter!
@@ -93,9 +93,9 @@ public:
                         , CosNotifyChannelAdmin::AdminID_out id);
 
   /// Build ConsumerAdmin during topology restore
-  /// TODO: this returns a reference to the actual type
-  /// to accomodate loadable builder/factory there should
-  /// be an appropriate base class for it to return.
+  /// @todo This returns a reference to the actual type. To accommodate a
+  /// loadable builder/factory, there should be an appropriate base class for
+  /// it to return.
   virtual TAO_Notify_SupplierAdmin *
   build_supplier_admin (TAO_Notify_EventChannel * ec
                         , const CosNotifyChannelAdmin::AdminID id //CORBA::Long id          // note: an in parameter!
@@ -134,6 +134,7 @@ public:
   /// Build CosEC style ProxyConsumer.
   virtual CosEventChannelAdmin::ProxyPushConsumer_ptr
   build_proxy (TAO_Notify_SupplierAdmin* sa);
+  /// @}
 
   /// Apply Reactive concurrency.
   virtual void apply_reactive_concurrency (TAO_Notify_Object& object);

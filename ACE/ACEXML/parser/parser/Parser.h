@@ -129,9 +129,7 @@ public:
 
 
 protected:
-  /**
-   * Parse XML Prolog.
-   */
+  /// Parse XML Prolog.
   void parse_xml_prolog ();
 
   /**

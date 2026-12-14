@@ -78,8 +78,8 @@ namespace TAO
       Object_Group_Creator (Object_Group_Creator const & rhs);
       Object_Group_Creator & operator = (Object_Group_Creator const & rhs);
 
-    ////////////////
-    // Data members
+    /// @name Data members
+    /// @{
    private:
     CORBA::ORB_var orb_;
     PortableGroup::FactoryRegistry_var registry_;
@@ -94,6 +94,7 @@ namespace TAO
      * bool: true if we have a real replication manager
      */
     int have_replication_manager_;
+    /// @}
   };
 } // namespace TAO
 TAO_END_VERSIONED_NAMESPACE_DECL

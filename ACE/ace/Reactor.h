@@ -26,7 +26,6 @@
 // Event_Handler.h contains the definition of ACE_Reactor_Mask
 #include "ace/Event_Handler.h"
 
-// Get ACE_Time_Value in
 #include "ace/Time_Value.h"
 #include "ace/Synch_Traits.h"
 
@@ -94,15 +93,13 @@ public:
   /// Name of the component--ACE_Reactor in this case.
   static ACE_TCHAR const *name ();
 
-  // = Singleton reactor event loop management methods.
-
-  // Note that these method ONLY work on the "Singleton Reactor,"
-  // i.e., the one returned from ACE_Reactor::instance().
+  /// @name Singleton reactor event loop methods
+  /// @{
   /**
    * Run the event loop until the
    * ACE_Reactor::handle_events()/ACE_Reactor::alertable_handle_events()
    * method returns -1 or the end_event_loop() method is invoked.
-   * Note that this method can only be used by the singleton
+   * @note This method can only be used by the singleton
    * ACE_Reactor::instance().  Thus, to run another reactor use
    * ACE_Reactor::run_reactor_event_loop().
    *
@@ -113,11 +110,13 @@ public:
 
   /**
    * Run the event loop until the ACE_Reactor::handle_events() or
-   * <ACE_Reactor::alertable_handle_events> methods returns -1, the
+   * @c ACE_Reactor::alertable_handle_events methods returns -1, the
    * end_event_loop() method is invoked, or the ACE_Time_Value
-   * expires.  Note that this method can only be used by the singleton
-   * ACE_Reactor::instance().  Thus, to run another reactor use
-   * <ACE_Reactor::run_reactor_event_loop>.
+   * expires.
+   *
+   * @note This method can only be used by the singleton
+   * ACE_Reactor::instance().  To run another reactor use
+   * @c ACE_Reactor::run_reactor_event_loop.
    *
    * @deprecated Use ACE_Reactor::instance()->run_reactor_event_loop() instead
    */
@@ -127,10 +126,12 @@ public:
   /**
    * Instruct the ACE_Reactor::instance() to terminate its event loop
    * and notifies the ACE_Reactor::instance() so that it can wake up
-   * and close down gracefully.  Note that this method can only be
-   * used by the singleton ACE_Reactor::instance().  Thus, to
+   * and close down gracefully.
+   *
+   * @note This method can only be used by the singleton
+   * ACE_Reactor::instance().  To
    * terminate another reactor, use
-   * <ACE_Reactor::end_reactor_event_loop>.
+   * @c ACE_Reactor::end_reactor_event_loop.
    *
    * @deprecated Use ACE_Reactor::instance()->end_reactor_event_loop() instead
    */
@@ -138,9 +139,9 @@ public:
 
   /**
    * Report if the ACE_Reactor::instance()'s event loop is finished.
-   * Note that this method can only be used by the singleton
+   * @note This method can only be used by the singleton
    * ACE_Reactor::instance().  Thus, to check another reactor use
-   * <ACE_Reactor::reactor_event_loop_done>.
+   * @c ACE_Reactor::reactor_event_loop_done.
    *
    * @deprecated Use ACE_Reactor::instance()->reactor_event_loop_done() instead
    */
@@ -148,9 +149,11 @@ public:
 
   /**
    * Resets the ACE_Reactor::end_event_loop_  static so that the
-   * run_event_loop() method can be restarted.  Note that this method
-   * can only be used by the singleton ACE_Reactor::instance().  Thus,
-   * to reset another reactor use ACE_Reactor::reset_reactor_event_loop().
+   * run_event_loop() method can be restarted.
+   *
+   * @note This method can only be used by the singleton
+   * ACE_Reactor::instance(). To reset another reactor use
+   * ACE_Reactor::reset_reactor_event_loop().
    *
    * @deprecated Use ACE_Reactor::instance()->reset_reactor_event_loop()
    * instead
@@ -164,8 +167,10 @@ public:
    */
   static int check_reconfiguration (ACE_Reactor *);
 
-  // = Reactor event loop management methods.
+  /// @}
 
+  /// @name Reactor event loop methods
+  /// @{
   // These methods work with an instance of a reactor.
   /**
    * Run the event loop until the ACE_Reactor::handle_events() or
@@ -181,7 +186,7 @@ public:
    * end_reactor_event_loop() method is invoked, or the ACE_Time_Value
    * expires while the underlying event demultiplexer is waiting for
    * events.
-   * Note that it is possible for events to continuously be available,
+   * @note It is possible for events to continuously be available,
    * avoiding the need to wait for events. In this situation the timeout
    * value will not have an opportunity to expire until the next time
    * the underlying event demultiplexer waits for events.
@@ -216,6 +221,8 @@ public:
    * @a delete_implementation tells the Reactor whether or not to
    * delete the @a implementation on destruction.
    */
+  /// @}
+
   ACE_Reactor (ACE_Reactor_Impl *implementation = nullptr,
                bool delete_implementation = false);
 
@@ -250,19 +257,20 @@ public:
   /// Close down and release all resources.
   int close ();
 
-  // = Event loop drivers.
-
   /**
    * Returns non-zero if there are I/O events "ready" for dispatching,
    * but does not actually dispatch the event handlers.  By default,
    * don't block while checking this, i.e., "poll".
    */
+  /// @name Event loop drivers
+  /// @{
   int work_pending (ACE_Time_Value const &max_wait_time = ACE_Time_Value::zero);
 
   /**
    * This event loop driver blocks for up to @a max_wait_time before
-   * returning.  It will return earlier if events occur.  Note that
-   * @a max_wait_time can be 0, in which case this method blocks
+   * returning.  It will return earlier if events occur.
+   *
+   * @note @a max_wait_time can be 0, in which case this method blocks
    * indefinitely until events occur.
    *
    * @a max_wait_time is decremented to reflect how much time this call
@@ -297,8 +305,10 @@ public:
   int handle_events (ACE_Time_Value &max_wait_time);
   int alertable_handle_events (ACE_Time_Value &max_wait_time);
 
-  // = Register and remove handlers.
+  /// @}
 
+  /// @name Register and remove handlers
+  /// @{
   /**
    * Register handler for I/O events.
    *
@@ -337,8 +347,8 @@ public:
    * Register handler for OS events.
    *
    * Register an @a event_handler that will be notified when
-   * <event_handle> is signaled.  This will call back its
-   * <handle_signal> hook method.
+   * @c event_handle is signaled.  This will call back its
+   * @c handle_signal hook method.
    *
    * Reactor will call ACE_Event_Handler::add_reference() for a new
    * handler/handle pair.
@@ -401,7 +411,7 @@ public:
    * Shorthand for calling
    * register_handler(int,ACE_Event_Handler*,ACE_Sig_Action*,ACE_Event_Handler**,ACE_Sig_Action*)
    * multiple times for the same @a event_handler and @a sig_action but
-   * different <signals>.
+   * different @c signals.
    */
   int register_handler (ACE_Sig_Set const &sigset,
                         ACE_Event_Handler *event_handler,
@@ -435,7 +445,7 @@ public:
                       ACE_Reactor_Mask masks);
 
   /**
-   * Remove @a masks from multiple <handle> registrations.
+   * Remove @a masks from multiple @c handle registrations.
    *
    * Shorthand for calling remove_handler(ACE_HANDLE,ACE_Reactor_Mask)
    * multiple times for the same @a masks but different @a handles.
@@ -450,7 +460,7 @@ public:
    * Install the new disposition (if given) and return the previous
    * disposition (if desired by the caller).
    *
-   * Note that the registered handler's ACE_Event_Handler::handle_close ()
+   * @note The registered handler's ACE_Event_Handler::handle_close ()
    * callback will be called to indicate the signal handler has been removed.
    * Unlike with I/O handles, there is no way to prevent this callback. The
    * handle_close() callback can check the passed mask for the value
@@ -471,8 +481,10 @@ public:
    */
   int remove_handler (ACE_Sig_Set const &sigset);
 
-  // = Suspend and resume Handlers.
+  /// @}
 
+  /// @name Suspend and resume handlers
+  /// @{
   /**
    * Suspend @a handle temporarily.
    */
@@ -529,8 +541,10 @@ public:
   /// are application resumable. A value of 0 indicates otherwise.
   int resumable_handler ();
 
-  // = Timer management.
+  /// @}
 
+  /// @name Timer management
+  /// @{
   /**
    * Schedule a timer event.
    *
@@ -549,15 +563,11 @@ public:
    * @see cancel_timer()
    * @see reset_timer_interval()
    *
-   * @param event_handler Event handler to schedule on reactor. The handler's
-   *                      handle_timeout() method will be called when this
-   *                      scheduled timer expires.
-   * @param arg           Argument passed to the handle_timeout() method of
-   *                      event_handler.
-   * @param delay         Time interval after which the timer will expire.
-   * @param interval      Time interval for which the timer will be
-   *                      automatically rescheduled if the handle_timeout()
-   *                      callback does not return a value less than 0.
+   * The @a event_handler's handle_timeout() method will be called when the
+   * scheduled timer expires. The @a arg is passed to handle_timeout(). The
+   * @a delay is the time interval after which the timer expires. The @a interval
+   * is the time interval at which the timer is automatically rescheduled,
+   * provided handle_timeout() does not return a value less than 0.
    *
    * @retval              timer id, on success. The id can be used to
    *                      cancel or reschedule this timer.
@@ -625,11 +635,14 @@ public:
   int cancel_timer (ACE_Event_Handler *event_handler,
                             int dont_call_handle_close = 1) override;
 
-  // = High-level Event_Handler scheduling operations
+  /// @}
+
+  /// @name High-level event handler scheduling operations
+  /// @{
 
   /// Add @a masks_to_be_added to the @a event_handler's entry.
   /// @a event_handler must already have been registered.
-  /// Note that this call does not cause the Reactor to re-examine
+  /// @note This call does not cause the Reactor to re-examine
   /// its set of handlers - the new masks will be noticed the next
   /// time the Reactor waits for activity. If there is no other
   /// activity expected, or you need immediate re-examination of the
@@ -638,9 +651,9 @@ public:
   int schedule_wakeup (ACE_Event_Handler *event_handler,
                        ACE_Reactor_Mask masks_to_be_added);
 
-  /// Add @a masks_to_be_added to the @a handle's entry.  <event_handler>
+  /// Add @a masks_to_be_added to the @a handle's entry.  @c event_handler
   /// associated with @a handle must already have been registered.
-  /// Note that this call does not cause the Reactor to re-examine
+  /// @note This call does not cause the Reactor to re-examine
   /// its set of handlers - the new masks will be noticed the next
   /// time the Reactor waits for activity. If there is no other
   /// activity expected, or you need immediate re-examination of
@@ -650,7 +663,7 @@ public:
                        ACE_Reactor_Mask masks_to_be_added);
 
   /// Clear @a masks_to_be_cleared from the @a event_handler's entry.
-  /// Note that this call does not cause the Reactor to re-examine
+  /// @note This call does not cause the Reactor to re-examine
   /// its set of handlers - the new masks will be noticed the next
   /// time the Reactor waits for activity. If there is no other
   /// activity expected, or you need immediate re-examination of
@@ -660,7 +673,7 @@ public:
                      ACE_Reactor_Mask masks_to_be_cleared);
 
   /// Clear @a masks_to_be_cleared from the @a handle's entry.
-  /// Note that this call does not cause the Reactor to re-examine
+  /// @note This call does not cause the Reactor to re-examine
   /// its set of handlers - the new masks will be noticed the next
   /// time the Reactor waits for activity. If there is no other
   /// activity expected, or you need immediate re-examination of
@@ -669,8 +682,10 @@ public:
   int cancel_wakeup (ACE_HANDLE handle,
                      ACE_Reactor_Mask masks_to_be_cleared);
 
-  // = Notification methods.
+  /// @}
 
+  /// @name Notification methods
+  /// @{
   /**
    * Dispatch user specified events.
    *
@@ -737,8 +752,10 @@ public:
                                    ACE_Reactor_Mask =
                                             ACE_Event_Handler::ALL_EVENTS_MASK);
 
-  // = Assorted helper methods.
+  /// @}
 
+  /// @name Assorted helper methods
+  /// @{
   /**
    * Return the Event_Handler associated with @a handle.  Return 0 if
    * @a handle is not registered.
@@ -801,7 +818,10 @@ public:
   /// Set a new value for restart and return the original value.
   bool restart (bool r);
 
-  // = Low-level wait_set mask manipulation methods.
+  /// @}
+
+  /// @name Low-level wait_set mask manipulation methods
+  /// @{
 
   /// GET/SET/ADD/CLR the dispatch mask "bit" bound with the
   /// @a event_handler and @a mask.
@@ -815,7 +835,11 @@ public:
                 ACE_Reactor_Mask mask,
                 int ops);
 
-  // = Low-level ready_set mask manipulation methods.
+  /// @}
+
+  /// @name Low-level ready_set mask manipulation methods
+  /// @{
+
   /// GET/SET/ADD/CLR the ready "bit" bound with the @a event_handler
   /// and @a mask.
   int ready_ops (ACE_Event_Handler *event_handler,
@@ -826,6 +850,8 @@ public:
   int ready_ops (ACE_HANDLE handle,
                  ACE_Reactor_Mask mask,
                  int ops);
+
+  /// @}
 
   /// Get the implementation class
   ACE_Reactor_Impl *implementation () const;

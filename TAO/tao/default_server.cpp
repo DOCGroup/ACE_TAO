@@ -202,7 +202,7 @@ TAO_Default_Server_Strategy_Factory::parse_args (int argc, ACE_TCHAR* argv[])
           {
             ACE_TCHAR* name = argv[curarg];
 
-            // Active demux not supported with user id policy.
+              // Active demux not supported with user id policy.
             if (ACE_OS::strcasecmp (name,
                                     ACE_TEXT("dynamic")) == 0)
               this->active_object_map_creation_parameters_.object_lookup_strategy_for_user_id_policy_ =
@@ -247,7 +247,7 @@ TAO_Default_Server_Strategy_Factory::parse_args (int argc, ACE_TCHAR* argv[])
           {
             ACE_TCHAR* name = argv[curarg];
 
-            // Active demux not supported with user id policy.
+              // Active demux not supported with user id policy.
             if (ACE_OS::strcasecmp (name,
                                     ACE_TEXT("dynamic")) == 0)
               this->active_object_map_creation_parameters_.poa_lookup_strategy_for_persistent_id_policy_ =
@@ -315,8 +315,8 @@ TAO_Default_Server_Strategy_Factory::parse_args (int argc, ACE_TCHAR* argv[])
 
     else if (ACE_OS::strncmp (argv[curarg], ACE_TEXT("-ORB"), 4) == 0)
       {
-        // Can we assume there is an argument after the option?
-        // ++curarg;
+          // Can we assume there is an argument after the option?
+          // ++curarg;
         TAOLIB_ERROR ((LM_ERROR,
                     ACE_TEXT("Server_Strategy_Factory - ")
                     ACE_TEXT("unknown option <%s>\n"),

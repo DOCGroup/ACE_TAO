@@ -43,7 +43,6 @@ class ACE_Export ACE_TLI_Acceptor : public ACE_TLI
 public:
   friend class ACE_Request_Queue;
 
-  /// Default constructor.
   ACE_TLI_Acceptor ();
 
   /// Initiate a passive mode socket.
@@ -65,11 +64,9 @@ public:
   /// Close down the acceptor and release resources.
   int close ();
 
-  // = Passive connection acceptance method.
-
   /**
    * Accept a new data transfer connection.  A @a timeout of 0 means
-   * block forever, a @a timeout of {0, 0} means poll.  <restart> == 1
+   * block forever, a @a timeout of {0, 0} means poll.  @c restart == 1
    * means "restart if interrupted."
    */
   int accept (ACE_TLI_Stream &new_tli_sap,
@@ -81,9 +78,11 @@ public:
               netbuf *udata = nullptr,
               netbuf *opt = nullptr);
 
-  // = Meta-type info
+  /// @name Peer types
+  /// @{
   using PEER_ADDR = ACE_INET_Addr;
   using PEER_STREAM = ACE_TLI_Stream;
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;

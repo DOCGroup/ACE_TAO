@@ -16,6 +16,15 @@
 #include "orbsvcs/AV/Protocol_Factory.h"
 
 /**
+ *  @file    sender.h
+ *
+ *  This application reads data from a file and sends it to a
+ *  receiver.
+ *
+ *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
+ */
+
+/**
  * @class Sender_Callback
  *
  * @brief Application defined callback object.
@@ -56,8 +65,7 @@ public:
   int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
-  /// Set protocol object corresponding to the transport protocol
-  /// chosen.
+  /// Set the protocol object selected for the transport.
   int set_protocol_object (char const *flowname,
                            TAO_AV_Protocol_Object *object) override;
 
@@ -89,11 +97,11 @@ public:
   Sender (Sender &&) = delete;
   Sender &operator= (Sender &&) = delete;
 
-  /// Method to initialize the various data components.
+  /// Initialize sender state and establish the bidirectional stream.
   int init (int argc,
             ACE_TCHAR *argv[]);
 
-  /// Method to pace and send data from a file.
+  /// Pace and send data from the input file.
   int pace_data ();
 
   /// Set the protocol object corresponding to the transport protocol chosen.
@@ -104,7 +112,7 @@ public:
   void shutdown ();
 
 private:
-  /// Method to parse the command line arguments.
+  /// Parse command-line arguments.
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
   /// Method that binds the sender to the receiver.

@@ -90,7 +90,6 @@ TAO_Offer_Iterator_Collection::~TAO_Offer_Iterator_Collection ()
       catch (CORBA::Exception const&)
         {
           // Don't let the exceptions propagate since we're in a
-          // destructor!
         }
     }
 }

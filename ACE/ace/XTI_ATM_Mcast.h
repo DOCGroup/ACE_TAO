@@ -33,7 +33,6 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_XTI_ATM_Mcast : public ACE_TLI_Connector
 {
 public:
-  /// Default constructor.
   ACE_XTI_ATM_Mcast ();
 
   /**
@@ -49,7 +48,7 @@ public:
    * @a local_sap is the value of local address to bind to.  If it's
    * the default value of ACE_Addr::sap_any then the user is letting
    * the OS do the binding.  If @a reuse_addr == 1 then the
-   * <local_addr> is reused, even if it hasn't been cleanedup yet.
+   * @a local_sap is reused, even if it hasn't been cleanedup yet.
    */
   ACE_XTI_ATM_Mcast (ACE_TLI_Stream &new_stream,
                      ACE_Addr const &remote_sap,
@@ -77,7 +76,7 @@ public:
    * @a local_sap is the value of local address to bind to.  If it's
    * the default value of ACE_Addr::sap_any then the user is letting
    * the OS do the binding.  If @a reuse_addr == 1 then the
-   * <local_addr> is reused, even if it hasn't been cleanedup yet.
+   * @a local_sap is reused, even if it hasn't been cleanedup yet.
    */
   int connect (ACE_TLI_Stream &new_stream,
                ACE_Addr const &remote_sap,
@@ -108,9 +107,11 @@ public:
                 ACE_INT32 leaf_id,
                 ACE_Time_Value *timeout = nullptr);
 
-  // = Meta-type info
+  /// @name Meta types
+  /// @{
   using PEER_ADDR = ACE_ATM_Addr;
   using PEER_STREAM = ACE_TLI_Stream;
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;

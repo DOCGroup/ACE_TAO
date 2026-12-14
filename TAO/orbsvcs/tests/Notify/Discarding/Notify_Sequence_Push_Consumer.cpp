@@ -145,7 +145,7 @@ Notify_Sequence_Push_Consumer::push_structured_events (
 
   if (count_ == 1 && id1 != expected && discard_policy_ != CosNotification::LifoOrder)
   {
-    // We expect to get another batch with the correct one.
+      // We expect to get another batch with the correct one.
   }
   else
   {

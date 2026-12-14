@@ -103,7 +103,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
   catch (CORBA::Exception const&)
     {
-      // Ignore exceptions..
+      // Ignore exceptions.
     }
   return 0;
 }

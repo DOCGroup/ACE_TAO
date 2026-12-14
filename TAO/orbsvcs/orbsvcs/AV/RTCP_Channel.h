@@ -76,7 +76,7 @@ private:
   /// The canonical name of the source this channel represents.
   ACE_CString cname_;
 
-  // Used to declare a source valid
+  /// Used to declare the source valid.
   /// The highest sequence number seen.
   ACE_UINT16 max_seq_ {};
 
@@ -107,7 +107,7 @@ private:
   /// The inter-arrival jitter measured in timestamp units.
   double jitter_;
 
-  // Used for jitter calculations
+  /// Used for jitter calculations.
   /// Flag to indicate the first data packet received.
   char first_data_packet_;
 
@@ -168,10 +168,8 @@ private:
 class RTCP_Channel_Out
 {
 public:
-  /// Constructor.
   RTCP_Channel_Out();
 
-  /// Destructor.
   ~RTCP_Channel_Out();
 
   /// Update the channel statistics each time an RTP packet is sent.

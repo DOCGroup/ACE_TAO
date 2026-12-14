@@ -116,19 +116,19 @@ namespace ACE_OS
   int execvp (char const *file,
               char *const argv[]);
 
-  //@{
+  /// @{
   /// Forks and exec's a process in a manner that works Windows.
   /// argv[0] must be the full path name to the executable.
   ACE_NAMESPACE_INLINE_FUNCTION
   pid_t fork ();
 
-  // not in susv3
+  /// Not in SUSv3.
   extern ACE_Export
   pid_t fork (ACE_TCHAR const *program_name);
 
   extern ACE_Export
   pid_t fork_exec (ACE_TCHAR *argv[]);
-  //@}
+  /// @}
 
   ACE_NAMESPACE_INLINE_FUNCTION
   int fsync (ACE_HANDLE handle);
@@ -173,7 +173,7 @@ namespace ACE_OS
   ACE_NAMESPACE_INLINE_FUNCTION
   uid_t geteuid ();
 
-  // should call gethostname()
+  /// Should call gethostname().
   ACE_NAMESPACE_INLINE_FUNCTION
   int hostname (char name[],
                 size_t maxnamelen);
@@ -240,8 +240,8 @@ namespace ACE_OS
 
   /**
    * Receive @a len bytes into @a buf from @a handle (uses the
-   * <ACE_OS::read> call, which uses the <read> system call on UNIX
-   * and the <ReadFile> call on Win32). If errors occur, -1 is
+   * @c ACE_OS::read call, which uses the @c read system call on UNIX
+   * and the @c ReadFile call on Win32). If errors occur, -1 is
    * returned.  If EOF occurs, 0 is returned.  Whatever data has been
    * read will be returned to the caller through @a bytes_transferred.
    *
@@ -340,9 +340,9 @@ namespace ACE_OS
                  ACE_OVERLAPPED *);
 
   /**
-   * Send @a len bytes from @a buf to @a handle (uses the <ACE_OS::write>
-   * calls, which is uses the <write> system call on UNIX and the
-   * <WriteFile> call on Win32).  If errors occur, -1 is returned.  If
+   * Send @a len bytes from @a buf to @a handle (uses the @c ACE_OS::write
+   * calls, which is uses the @c write system call on UNIX and the
+   * @c WriteFile call on Win32).  If errors occur, -1 is returned.  If
    * EOF occurs, 0 is returned.  Whatever data has been transmitted
    * will be returned to the caller through @a bytes_transferred.
    */

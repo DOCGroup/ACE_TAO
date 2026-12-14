@@ -106,7 +106,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Narrow the object reference
       C_var c = C::_narrow (a.in ());
 
-      // Narrow the object reference
       D_var d = D::_narrow (c.in ());
 
       string = a->method1 ();

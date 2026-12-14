@@ -45,7 +45,7 @@ namespace TAO
      * Thread-specific information may be retrieved from the target
      * security service through this object.
      *
-     * @note This SecurityCurrent implementation basically a variant
+     * @note This SecurityCurrent implementation is a variant
      *       of the bridge design pattern.  All operations are
      *       delegated on to concrete implementations.
      */
@@ -54,7 +54,6 @@ namespace TAO
         public virtual ::CORBA::LocalObject
     {
     public:
-      /// Constructor
       SecurityCurrent (size_t tss_slot, TAO_ORB_Core * oc);
 
       /**
@@ -63,11 +62,11 @@ namespace TAO
        * Methods required by the SecurityLevel3::SecurityCurrent
        * interface.
        */
-      //@{
+      /// @{
       SecurityLevel3::ClientCredentials_ptr client_credentials () override;
 
       CORBA::Boolean request_is_local () override;
-      //@}
+      /// @}
 
       /// Return the TSS slot ID assigned to the "SecurityCurrent"
       /// object.
@@ -107,7 +106,7 @@ namespace TAO
        * Prevent copying through the copy constructor and the
        * assignment operator.
        */
-      //@{
+      /// @{
       SecurityCurrent (SecurityCurrent const &) = delete;
       SecurityCurrent (SecurityCurrent &&) = delete;
       void operator= (SecurityCurrent const &) = delete;

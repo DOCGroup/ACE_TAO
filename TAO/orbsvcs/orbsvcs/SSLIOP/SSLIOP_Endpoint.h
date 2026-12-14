@@ -41,7 +41,7 @@ namespace TAO
 //   namespace SSLIOP
 //   {
     /**
-     * @class Endpoint
+     * @class TAO_SSLIOP_Endpoint
      *
      * @brief SSLIOP-specific implementation of PP Framework Endpoint
      *        interface.
@@ -51,11 +51,9 @@ namespace TAO
     public:
       friend class TAO_SSLIOP_Profile;
 
-      /// Constructor
       TAO_SSLIOP_Endpoint (::SSLIOP::SSL const *ssl_component,
                 TAO_IIOP_Endpoint *iiop_endp);
 
-      /// Destructor.
       ~TAO_SSLIOP_Endpoint () override;
 
       /// Need to have an assignment operator since the SSLIOP_Profile class
@@ -68,7 +66,7 @@ namespace TAO
        *
        * See Endpoint.h for their documentation.
        */
-      //@{
+      /// @{
       TAO_Endpoint *next () override;
       int addr_to_string (char *buffer, size_t length) override;
 
@@ -95,12 +93,12 @@ namespace TAO
       /// qualified endpoint. (which were  used earlier to cache a
       /// particular transport)
       CORBA::ULong hash () override;
-      //@}
+      /// @}
 
       /**
        * @name SSLIOP_Endpoint-specific Methods
        */
-      //@{
+      /// @{
       /// Return SSL component corresponding to this endpoint.
       ::SSLIOP::SSL const &ssl_component () const;
 
@@ -141,7 +139,7 @@ namespace TAO
        *       transport cache.
        */
       TAO::SSLIOP::OwnCredentials * credentials () const;
-      //@}
+      /// @}
 
       /// Credentials are not supplied by the constructor, and it is
       /// valid to have a nil credential, for instance if the

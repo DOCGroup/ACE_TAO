@@ -41,7 +41,7 @@ public:
   virtual PortableServer::POA_ptr _default_POA ();
 
 private:
-  /// The ORB
+  /// The ORB.
   CORBA::ORB_var orb_;
 
   /// Target object, forward requests to it...

@@ -49,8 +49,6 @@ public:
             int buflen);
 
 public:
-  // = The Accessors.
-
   /// HTTP request method
   char const *method () const;
 
@@ -108,6 +106,7 @@ public:
   /// Dump the state of the request.
   void dump ();
 
+  /// Values for request type.
   enum
   {
     NO_TYPE = -1,
@@ -117,8 +116,7 @@ public:
     PUT,
     NUM_METHOD_STRINGS
   };
-  // Values for request type
-
+  /// Header strings.
   enum
   {
     DATE = 0,
@@ -136,10 +134,7 @@ public:
     LAST_MODIFIED,
     NUM_HEADER_STRINGS
   };
-  // Header strings
-
 private:
-  // = Private Accessors which can set values
   char const *method (char const *method_string);
   char const *uri (char *uri_string);
   char const *version (char const *version_string);

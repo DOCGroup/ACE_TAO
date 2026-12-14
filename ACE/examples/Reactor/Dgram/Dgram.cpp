@@ -1,26 +1,27 @@
-// Exercise the <ACE_SOCK_Dgram> wrapper along with the <ACE_Reactor>.
-// This test simply ping-pongs datagrams back and forth between the
-// peer1 and peer2 processes.  This test can be run in two ways:
-//
-// 1. Stand-alone -- e.g.,
-//
-//    % ./dgram
-//
-//    which will spawn a child process and run peer1 and peer2
-//    in different processes on the same machine.
-//
-// 2. Distributed -- e.g.,
-//
-//    # Peer1
-//    % ./dgram 10002 tango.cs.wustl.edu 10003 peer1
-//
-//    # Peer1
-//    % ./dgram 10003 tango.cs.wustl.edu 10002 peer2
-//
-//    which will run peer1 and peer2 in different processes
-//    on the same or different machines.  Note that you MUST
-//    give the name "peer1" as the final argument to one and
-//    only one of the programs so that the test will work properly.
+/// @file Dgram.cpp
+/// Exercise the @c ACE_SOCK_Dgram wrapper along with the @c ACE_Reactor.
+/// This test simply ping-pongs datagrams back and forth between the
+/// peer1 and peer2 processes. This test can be run in two ways:
+///
+/// 1. Stand-alone -- e.g.,
+///
+///    % ./dgram
+///
+///    which will spawn a child process and run peer1 and peer2
+///    in different processes on the same machine.
+///
+/// 2. Distributed -- e.g.,
+///
+///    # Peer1
+///    % ./dgram 10002 tango.cs.wustl.edu 10003 peer1
+///
+///    # Peer1
+///    % ./dgram 10003 tango.cs.wustl.edu 10002 peer2
+///
+///    which will run peer1 and peer2 in different processes
+///    on the same or different machines. Note that you MUST
+///    give the name "peer1" as the final argument to one and
+///    only one of the programs so that the test will work properly.
 
 #include "ace/OS_main.h"
 #include "ace/OS_NS_string.h"
@@ -53,8 +54,8 @@ public:
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:
+  /// Wrapper for sending and receiving datagrams.
   ACE_SOCK_Dgram endpoint_;
-  // Wrapper for sending/receiving dgrams.
 };
 
 int

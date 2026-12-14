@@ -54,7 +54,7 @@ class ACE_Export ACE_Synch_Options
 public:
   /// Options flags for controlling synchronization.
   /**
-   * Note that these flags can be bit-wise "or'd" together if both
+   * @note These flags can be bit-wise "or'd" together if both
    * options are desired.
    */
   enum
@@ -86,7 +86,6 @@ public:
                      void const *arg = nullptr);
 
   /// Initialize the object; arguments are the same as for the
-  /// constructor.
   void set (unsigned long options = 0,
             ACE_Time_Value const &timeout = ACE_Time_Value::zero,
             void const *arg = nullptr);
@@ -119,7 +118,8 @@ public:
    */
   ACE_Time_Value const *time_value () const;
 
-  // = Static data members (singletons)
+  /// @name Common settings
+  /// @{
 
   /// This is the default setting for options, which will block
   /// synchronously.
@@ -130,6 +130,7 @@ public:
 
   /// This is the default asynchronous setting.
   static ACE_Synch_Options asynch;
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;

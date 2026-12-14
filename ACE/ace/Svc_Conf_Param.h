@@ -14,8 +14,8 @@
 
 #include /**/ "ace/pre.h"
 
-// Globally visible macros, type decls, and extern var decls for
-// Service Configurator utility.
+/// Globally visible macros, type declarations, and extern variable
+/// declarations for the Service Configurator utility.
 
 #include "ace/Obstack.h"
 
@@ -59,7 +59,6 @@ public:
       SVC_CONF_DIRECTIVE
     };
 
-  /// Constructor
   ACE_Svc_Conf_Param (ACE_Service_Gestalt *gestalt, FILE *file)
     : type (SVC_CONF_FILE),
       yyerrno (0),
@@ -71,7 +70,6 @@ public:
     source.file = file;
   }
 
-  /// Constructor
   ACE_Svc_Conf_Param (ACE_Service_Gestalt *gestalt, ACE_TCHAR const *directive)
     : type (SVC_CONF_DIRECTIVE),
       yyerrno (0),

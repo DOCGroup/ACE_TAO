@@ -124,9 +124,8 @@ TAO_RTScheduler_Current::lookup(RTScheduling::Current::IdType const & id)
   else return RTScheduling::DistributableThread::_nil ();
 }
 
-// returns a null reference if
-// the distributable thread is
-// not known to the local scheduler
+/// Returns a null reference if the distributable thread is not known to the
+/// local scheduler.
 RTScheduling::DistributableThread_ptr
 TAO_RTScheduler_Current::spawn (RTScheduling::ThreadAction_ptr start,
                                 CORBA::VoidData data,
@@ -431,9 +430,8 @@ TAO_RTScheduler_Current_i::end_scheduling_segment (char const * name)
     }
 }
 
-// returns a null reference if
-// the distributable thread is
-// not known to the local scheduler
+/// Returns a null reference if the distributable thread is not known to the
+/// local scheduler.
 RTScheduling::DistributableThread_ptr
 TAO_RTScheduler_Current_i::spawn (RTScheduling::ThreadAction_ptr start,
                                   CORBA::VoidData data,
@@ -738,13 +736,7 @@ TAO_RTScheduler_Current_i::implicit_scheduling_parameter (CORBA::Policy_ptr impl
   this->implicit_sched_param_ = CORBA::Policy::_duplicate (implicit_sched_param);
 }
 
-
-// *************************************************************
-
-// *************************************************************
-// Operations for class TAO_RTScheduler_Current_var
-// *************************************************************
-TAO_RTScheduler_Current_var::TAO_RTScheduler_Current_var () // default constructor
+TAO_RTScheduler_Current_var::TAO_RTScheduler_Current_var ()
   : ptr_ (TAO_RTScheduler_Current::_nil ())
 {}
 
@@ -759,7 +751,7 @@ TAO_RTScheduler_Current_var::TAO_RTScheduler_Current_var (::TAO_RTScheduler_Curr
     ptr_ (TAO_RTScheduler_Current::_duplicate (p.ptr ()))
 {}
 
-TAO_RTScheduler_Current_var::~TAO_RTScheduler_Current_var () // destructor
+TAO_RTScheduler_Current_var::~TAO_RTScheduler_Current_var ()
 {
   ::CORBA::release (this->ptr_);
 }

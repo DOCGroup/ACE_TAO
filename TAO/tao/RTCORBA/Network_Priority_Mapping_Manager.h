@@ -44,7 +44,6 @@ class TAO_RTCORBA_Export TAO_Network_Priority_Mapping_Manager :
   public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   explicit TAO_Network_Priority_Mapping_Manager (RTCORBA::NetworkPriorityMapping * mapping);
 
   ///
@@ -57,7 +56,8 @@ public:
   using _ptr_type = TAO_Network_Priority_Mapping_Manager_ptr;
   using _var_type = TAO_Network_Priority_Mapping_Manager_var;
 
-  // the static operations
+  /// @name Static operations
+  /// @{
   static TAO_Network_Priority_Mapping_Manager_ptr _duplicate (
       TAO_Network_Priority_Mapping_Manager_ptr obj);
   static TAO_Network_Priority_Mapping_Manager_ptr _narrow (
@@ -67,6 +67,7 @@ public:
     {
       return nullptr;
     }
+  /// @}
 
   char const* _interface_repository_id () const override;
 
@@ -91,10 +92,10 @@ class TAO_RTCORBA_Export TAO_Network_Priority_Mapping_Manager_var
   : private TAO_Base_var
 {
 public:
-  TAO_Network_Priority_Mapping_Manager_var (); // default constructor
+  TAO_Network_Priority_Mapping_Manager_var ();
   TAO_Network_Priority_Mapping_Manager_var (TAO_Network_Priority_Mapping_Manager_ptr);
   TAO_Network_Priority_Mapping_Manager_var (TAO_Network_Priority_Mapping_Manager_var const &); // copy constructor
-  ~TAO_Network_Priority_Mapping_Manager_var (); // destructor
+  ~TAO_Network_Priority_Mapping_Manager_var ();
 
   TAO_Network_Priority_Mapping_Manager_var &operator= (TAO_Network_Priority_Mapping_Manager_ptr);
   TAO_Network_Priority_Mapping_Manager_var &operator= (TAO_Network_Priority_Mapping_Manager_var const &);
@@ -109,8 +110,8 @@ public:
   TAO_Network_Priority_Mapping_Manager_ptr _retn ();
   TAO_Network_Priority_Mapping_Manager_ptr ptr () const;
 
-  // Hooks used by template sequence and object manager classes
-  // for non-defined forward declared interfaces.
+  /// Hooks used by template sequence and object manager classes for
+  /// forward-declared interfaces.
   static TAO_Network_Priority_Mapping_Manager_ptr duplicate (TAO_Network_Priority_Mapping_Manager_ptr);
   static void release (TAO_Network_Priority_Mapping_Manager_ptr);
   static TAO_Network_Priority_Mapping_Manager_ptr nil ();

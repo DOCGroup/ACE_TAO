@@ -13,8 +13,6 @@
 
 #include "Servant_Activator.h"
 
-// Initialization.
-
 ServantActivator_i::ServantActivator_i (CORBA::ORB_ptr orb)
   : servant_manager_ (orb)
 {

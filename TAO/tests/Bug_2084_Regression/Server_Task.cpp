@@ -74,8 +74,7 @@ Server_Task::svc ()
    }
  catch (CORBA::BAD_INV_ORDER const&)
    {
-     // Periodically we get a bad inv order on fast machines.
-     // It's a false negative and is safe to ignore.
+      // Periodically we get a bad inv order on fast machines. This false negative is safe to ignore.
    }
  catch (CORBA::Exception const& ex)
    {

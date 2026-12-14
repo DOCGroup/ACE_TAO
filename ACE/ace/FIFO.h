@@ -70,15 +70,14 @@ protected:
    * Protected constructors ensure this class cannot be used directly.
    * User code must use ACE_FIFO_Send and/or ACE_FIFO_Recv.
    */
-  //@{
-  /// Default constructor.
+  /// @{
   ACE_FIFO ();
 
   /// Open up the named pipe on the @a rendezvous in accordance with the
   /// flags.
   ACE_FIFO (ACE_TCHAR const *rendezvous, int flags, mode_t perms,
             LPSECURITY_ATTRIBUTES sa = 0);
-  //@}
+  /// @}
 
 private:
   /// Rendezvous point in the file system.

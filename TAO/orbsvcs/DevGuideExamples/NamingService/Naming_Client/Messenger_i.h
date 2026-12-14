@@ -14,7 +14,6 @@
 #pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-//Class Messenger_i
 class  Messenger_i : public virtual POA_Messenger
 {
 public:
@@ -35,4 +34,4 @@ public:
 };
 
 
-#endif /* MESSENGERI_H_  */
+#endif /* MESSENGERI_H_ */

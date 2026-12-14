@@ -32,9 +32,7 @@
 class ACEXML_Export ACEXML_Transcoder
 {
 public:
-  /*
-   * Status of the conversion function.
-   */
+  /// Status of the conversion function.
   enum
   {
     ACEXML_SUCCESS = 0,
@@ -45,12 +43,9 @@ public:
     ACEXML_NON_UNICODE = -5
   } ACEXML_STATUS;
 
-
-  // The following functions translate a unicode characters
-  // into different encoding.  Return number of characters put into
-  // destination or consumed from src if success without
-  // error, otherwise, return corresponding error code.
-  /*
+  /// @name Unicode character conversions
+  /// @{
+  /**
    * Convert a UTF-16 character into a string in UTF-8 encoding.
    *
    * @return number of characters the function uses to store the
@@ -128,18 +123,20 @@ public:
   static int utf162ucs4 (ACEXML_UTF16 const *src,
                         size_t len,
                         ACEXML_UCS4 &dst);
+  /// @}
 
-//    static int utf82utf16 (const ACEXML_UTF8 *src,
+//    static int utf82utf16 (ACEXML_UTF8 const *src,
 //                           size_t len,
 //                           ACEXML_UTF16 &dst);
   // This function does not handle surrogates.
 
-  // = The following functions are non-inlined:
+  /// @name Non-inlined conversions
+  /// @{
 
-  /*
+  /**
    * Convert a UTF-8 string into a UTF-16 string.
    *
-   * @param len The length of @a dst string.
+   * The length of the destination string is given by @a len.
    *
    * @return number of characters the function consumed from the
    *         UTF-8 string if it succeeds or one of the error STATUS
@@ -149,10 +146,10 @@ public:
                            ACEXML_UTF16 *dst,
                            size_t len);
 
-  /*
+  /**
    * Convert a UTF-16 string into a UTF-8 string.
    *
-   * @param len The length of @a dst string.
+   * The length of the destination string is given by @a len.
    *
    * @return number of characters the function uses in
    *         UTF-8 string if it succeeds or one of the error STATUS
@@ -161,6 +158,7 @@ public:
   static int utf16s2utf8s (ACEXML_UTF16 const *src,
                            ACEXML_UTF8 *dst,
                            size_t len);
+  /// @}
 };
 
 #include /**/ "ace/post.h"

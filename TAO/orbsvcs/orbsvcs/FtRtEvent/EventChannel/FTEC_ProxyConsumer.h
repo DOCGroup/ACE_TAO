@@ -32,11 +32,13 @@ public:
   virtual void activate (
      RtecEventChannelAdmin::ProxyPushConsumer_ptr &proxy) override;
 
-    // = The RtecEventChannelAdmin::ProxyPushConsumer methods...
+  /// @name RtecEventChannelAdmin::ProxyPushConsumer operations
+  /// @{
   void connect_push_supplier (
                 RtecEventComm::PushSupplier_ptr push_supplier,
                 RtecEventChannelAdmin::SupplierQOS const& qos) override;
   void disconnect_push_consumer () override;
+  /// @}
 
   FtRtecEventChannelAdmin::ObjectId const& id() const;
   void get_state(FtRtecEventChannelAdmin::ProxyPushConsumerStat& state);

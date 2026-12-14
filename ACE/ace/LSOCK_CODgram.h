@@ -51,7 +51,7 @@ public:
   /**
    * @name Initialization methods
    */
-  //@{
+  /// @{
   /**
    * Initialize a fully-specified datagram socket.
    *
@@ -61,6 +61,8 @@ public:
    * @param local_sap   Local address. The local address to receive datagrams
    *                    at. If not specified, an unused address is selected.
    *                    If specified, should be an ACE_UNIX_Addr object.
+   * @param protocol_family The protocol family for the datagram socket.
+   * @param protocol The protocol for the datagram socket.
    *
    * @sa ACE_UNIX_Addr
    */
@@ -79,7 +81,7 @@ public:
             ACE_Addr const &local_sap = ACE_Addr::sap_any,
             int protocol_family = PF_UNIX,
             int protocol = 0);
-  //@}
+  /// @}
 
   /// Get underlying handle.
   ACE_HANDLE get_handle () const;

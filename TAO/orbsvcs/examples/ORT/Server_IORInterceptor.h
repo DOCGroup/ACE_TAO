@@ -30,7 +30,7 @@ public:
    * virtual in the abstract base class.  They are the canonical
    * methods required for all IOR interceptors.
    */
-  //@{
+  /// @{
   /// Return the name of this IORInterceptor.
   virtual char * name ();
 
@@ -52,7 +52,7 @@ public:
       PortableInterceptor::ObjectReferenceTemplateSeq const & templates,
       PortableInterceptor::AdapterState state);
 
-  //@}
+  /// @}
 
 protected:
   ~Server_IORInterceptor ();

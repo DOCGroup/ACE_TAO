@@ -27,7 +27,7 @@
 class ACE_Svc_Export ACE_URL_Locator
 {
 public:
-  // Request type
+  /// Request operation codes.
   enum ACE_URL_Locator_Op_Type
   {
     QUERY = 0,
@@ -41,7 +41,7 @@ public:
   /// Human Readable operation name.
   static char const * const opname[];
 
-  // = Specify how to select offers.
+  /// Specifies how offers are selected.
   enum ACE_Selection_Criteria
   {
     NONE = 0,                   // URL that contains none of the properties.
@@ -52,7 +52,7 @@ public:
 
   static char const * const selection_name[];
 
-    /// errno will set to one of these value.
+  /// Error codes reported through errno.
   enum ACE_URL_Locator_Error
   {
     OK,                         // Everything is fine.
@@ -64,19 +64,16 @@ public:
     UNKNOWN,                    // Unknown error.
     MAX_URL_ERROR
   };
-  // Possible error code of URL_Locator.
-
   /// Human readable error status.
   static char const * const err_name[];
 
-  /// Default destructor.
   virtual ~ACE_URL_Locator () = 0;
 
   /**
    * Query the locator for HTTP with designate properties (none, some,
    * or all).  The locator being queried will return a sequence of
-   * offers with <how_many> offers in it.  This interface allocates
-   * <offer> so users must deallocate it after use.
+   * offers with @c how_many offers in it.  This interface allocates
+   * @c offer so users must deallocate it after use.
    */
   virtual int url_query (const ACE_Selection_Criteria how,
                          ACE_URL_Property_Seq const *pseq,

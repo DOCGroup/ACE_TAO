@@ -167,22 +167,18 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
         case 'C':
           this->connection_id_ = ACE_OS::atoi (get_opt.opt_arg ());
           break;
-          /* NOTREACHED */
         case 'h':
           // connector host
           this->connector_host_ = get_opt.opt_arg ();
           break;
-          /* NOTREACHED */
         case 'm':
           // max queue size.
           this->max_queue_size_ = ACE_OS::atoi (get_opt.opt_arg ());
           break;
-          /* NOTREACHED */
         case 't':
           // Timeout
           this->timeout_ = ACE_OS::atoi (get_opt.opt_arg ());
           break;
-          /* NOTREACHED */
         case 'v':
           // Verbose mode.
           ACE_SET_BITS (this->options_, Options::VERBOSE);

@@ -73,48 +73,46 @@ public:
 
   int close ();
 
-  // Search Methods
-
+  /// Retrieve the object associated with key. Return 0 on success, -1 on
+  /// failure.
   int GET (KEY const &key, JAWS_Cache_Object *&cobj);
-  // Retrieve the object associated with key from cache.  Return 0 on
-  // success, -1 on failure.
 
+  /// Insert or replace the object associated with key. Return 0 on success,
+  /// -1 on failure.
   int PUT (KEY const &key, void const *data, size_t size,
            JAWS_Cache_Object *&obj);
-  // Inserts or replaces object associated with key into cache.
-  // Return 0 on success, -1 on failure.
 
+  /// Create a cached object and increment its reference count.
   int MAKE (void const *data, size_t size, JAWS_Cache_Object *&cobj);
-  // Create a cached object, increment reference count.
 
+  /// Increment the object's reference count.
   int TAKE (JAWS_Cache_Object *const &cobj);
-  // Increment reference count.
 
+  /// Decrement the object's reference count; return 0 if retained, 1 if
+  /// deleted, or -1 on error.
   int DROP (JAWS_Cache_Object *&cobj);
-  // Decrement reference count on cached object, perhaps delete.
-  // Returns 0 if only decremented, 1 if deleted, -1 if error.
 
+  /// Remove the lowest-priority object from the cache.
   int FLUSH ();
-  // Removes lowest priority object from cache.
 
 protected:
+  /// Retrieve the object associated with key. Return 0 on success, -1 on
+  /// failure.
   int GET_i (KEY const &key, JAWS_Cache_Object *&object);
-  // Retrieve the object associated with key from cache.  Return 0 on
-  // success, -1 on failure.
 
+  /// Insert or replace the object associated with key. Return 0 on success,
+  /// -1 on failure.
   int PUT_i (KEY const &key, void const *data, size_t size,
              JAWS_Cache_Object *&object);
-  // Inserts or replaces object associated with key into cache.
-  // Return 0 on success, -1 on failure.
 
+  /// Remove the lowest-priority object from the cache.
   int FLUSH_i ();
-  // Removes lowest priority object from cache.
 
+  /// Remove the object associated with key.
   int FLUSH_i (KEY const &key);
-  // Removes object associated with key from cache.
 
+  /// Decrement the object's reference count, possibly deleting it.
   int DROP_i (JAWS_Cache_Object *&cobj);
-  // Decrement reference count on cached object, perhaps delete.
 
 private:
   ACE_Allocator *allocator_;
@@ -144,11 +142,11 @@ public:
   using Cache_Manager = CACHE_MANAGER;
   using Cache_Manager_Singleton = ACE_Singleton<Cache_Manager, ACE_SYNCH_MUTEX>;
 
+  /// Construct a proxy for a cache lookup.
   JAWS_Cache_Proxy (KEY const &, Cache_Manager * = 0);
-  // Corresponds to a GET
 
+  /// Construct a proxy that inserts or replaces a cached object.
   JAWS_Cache_Proxy (KEY const &, DATA *, size_t, Cache_Manager * = 0);
-  // Corresponds to a U/PUT
 
   virtual ~JAWS_Cache_Proxy ();
 

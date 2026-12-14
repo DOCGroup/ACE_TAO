@@ -50,11 +50,13 @@ public:
   /// Assignment operator.
   TAO_Notify_EventType& operator=(TAO_Notify_EventType const& event_type);
 
-  /// == operator
+  /// @name Comparison operators
+  /// @{
   bool operator==(TAO_Notify_EventType const& notify_event_type) const;
 
   /// != operator
   bool operator!=(TAO_Notify_EventType const& notify_event_type) const;
+  /// @}
 
   /// Return the special event type.
   static TAO_Notify_EventType special ();
@@ -87,12 +89,14 @@ protected:
   bool domain_is_wildcard (char const* domain) const;
   bool type_is_wildcard (char const* type) const;
 
-  // = Data Members
+  /// @name Data members
+  /// @{
   /// The event_type that we're decorating.
   CosNotification::EventType event_type_;
 
   /// The hash value computed.
   u_long hash_value_;
+  /// @}
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

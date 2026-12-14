@@ -48,11 +48,11 @@ int MessengerTask::svc()
       root->bind_new_context(name);
     }
 
-    // Bind the Messenger object
+      // Bind the Messenger object
     name.length(2);
     name[1].id = CORBA::string_dup("Messenger");
 
-    // Create an object
+      // Create an object
     PortableServer::Servant_var<Messenger_i> servant = new Messenger_i;
     PortableServer::ObjectId_var oid = poa->activate_object(servant.in());
     obj = poa->id_to_reference(oid.in());

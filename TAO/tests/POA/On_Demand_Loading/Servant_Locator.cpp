@@ -13,8 +13,6 @@
 
 #include "Servant_Locator.h"
 
-// Initialization.
-
 ServantLocator_i::ServantLocator_i (CORBA::ORB_ptr orb)
   : servant_manager_ (orb)
 {

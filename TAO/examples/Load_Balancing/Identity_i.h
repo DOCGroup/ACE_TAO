@@ -13,6 +13,7 @@
 
 #include "IdentityS.h"
 
+/// Implements the Identity.idl interface.
 class Identity_i :
   public virtual POA_Identity
 {

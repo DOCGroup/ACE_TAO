@@ -2,7 +2,6 @@
 #include "ace/Thread.h"
 #include <iostream>
 
-// Implementation skeleton constructor
 Messenger_i::Messenger_i(CORBA::ORB_ptr orb)
 {
   CORBA::Object_var obj = orb->resolve_initial_references("RTCurrent");

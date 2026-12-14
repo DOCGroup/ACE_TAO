@@ -35,13 +35,10 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_UNIX_Addr : public ACE_Addr
 {
 public:
-  /// Default constructor.
   ACE_UNIX_Addr ();
 
-  /// Copy constructor.
   ACE_UNIX_Addr (ACE_UNIX_Addr const &sa);
 
-  /// Assignment operator
   ACE_UNIX_Addr& operator= (ACE_UNIX_Addr const&) = default;
 
   /// Creates an ACE_UNIX_Addr from a string.

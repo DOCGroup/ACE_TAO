@@ -62,9 +62,9 @@ namespace TAO
 
       using CONNECT_CREATION_STRATEGY = TAO_Connect_Creation_Strategy<Connection_Handler>;
 
-      /// Initialization and termination methods.
+      /// @name Initialization and termination
+      /// @{
       /// Constructor.
-      /// {@
       Connector (ACE::HTBP::Environment *ht_env);
 
       /// Destructor.
@@ -75,7 +75,7 @@ namespace TAO
 
       /// The TAO_Connector methods, please check the documentation on
       /// Transport_Connector.h
-      /// {@
+      /// @{
       int open (TAO_ORB_Core *orb_core) override;
       int close () override;
 

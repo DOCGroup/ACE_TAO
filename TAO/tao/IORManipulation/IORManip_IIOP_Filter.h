@@ -74,6 +74,7 @@ private:
                      TAO::IIOPEndpointSequence& endpoints);
 
   /// Allocate a new IIOP Profile based on the profile passed in.
+  /// The caller holds its initial reference and must decrement it when done.
   TAO_IIOP_Profile* create_profile (TAO_Profile* profile);
 };
 

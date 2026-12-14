@@ -57,7 +57,7 @@ Foo_i::op4(CORBA::Long value)
     }
 
   // Sleep for 10 milliseconds (10,000 microseconds)
-  //ACE_OS::sleep(ACE_Time_Value(0,10000));
+  // ACE_OS::sleep (ACE_Time_Value (0, 10000));
 }
 
 

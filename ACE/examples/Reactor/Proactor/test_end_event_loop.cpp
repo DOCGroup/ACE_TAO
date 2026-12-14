@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file     test_end_event_loop.cpp
  *
@@ -6,15 +5,13 @@
  *  Proactor. To end the event loop, threads that are blocked in
  *  waiting for completions are  woken up and the event loop comes
  *  to the end. This is tested in this program.
- *  Threads are doing <run_event_loop> with/without time_out
- *  values and the main thread calls <end_event_loop>.
+ *  Threads are doing @c run_event_loop with/without time_out
+ *  values and the main thread calls @c end_event_loop.
  *  make
  *  ./test_end_event_loop
  *
  *  @author  Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/OS_NS_unistd.h"
 #include "ace/Proactor.h"
@@ -36,12 +33,10 @@
 class My_Task: public ACE_Task <ACE_NULL_SYNCH>
 {
 public:
-  // Constructor.
   My_Task ()
     : time_flag_ (0)
     {}
 
-  /// Destructor.
   ~My_Task () override = default;
 
   //FUZZ: disable check_for_lack_ACE_OS

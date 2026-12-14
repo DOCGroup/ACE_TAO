@@ -43,7 +43,6 @@ namespace TAO
                                                  : public TP_Corba_Request
     {
     public:
-      /// Constructor.
       TP_Collocated_Asynch_Request
                            (TAO_ServerRequest&              server_request,
                             PortableServer::ObjectId const& object_id,

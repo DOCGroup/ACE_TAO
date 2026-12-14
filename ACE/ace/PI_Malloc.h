@@ -97,7 +97,6 @@ public:
   class ACE_Export ACE_Name_Node
   {
   public:
-    /// Constructor.
     ACE_Name_Node (char const *name,
                    char *name_ptr,
                    char *pointer,

@@ -38,7 +38,8 @@ public:
   virtual void admin_types_changed (CosNotification::EventTypeSeq const & added,
                                     CosNotification::EventTypeSeq const & removed);
 
-  ///= POA_Notify_Internal methods
+  /// @name POA_Notify_Internal event-forwarding methods
+  /// @{
   /// POA_Notify_Internal::Event_Forwarder method
   virtual void forward_structured (CosNotification::StructuredEvent const & event);
 
@@ -50,6 +51,8 @@ public:
 
   /// POA_Notify_Internal::Event_Forwarder method
   virtual void forward_any_no_filtering (CORBA::Any const & event);
+  /// @}
+
 protected:
   //= Data Members
   CORBA::Boolean is_suspended_;
