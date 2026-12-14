@@ -52,7 +52,7 @@ Counter64::Counter64( ACE_UINT64 llw )
 }
 
 //------------------[ copy constructor ]---------------------------------
-Counter64::Counter64( const Counter64 &ctr64 )
+Counter64::Counter64( Counter64 const &ctr64 )
   : SnmpSyntax (ctr64)
 {
   smival.syntax = sNMP_SYNTAX_CNTR64;
@@ -153,7 +153,7 @@ Counter64& Counter64::operator=( const ACE_UINT64 rhs)
 }
 
 /// Overloaded assignment.
-Counter64& Counter64::operator=( const Counter64 &rhs)
+Counter64& Counter64::operator=( Counter64 const &rhs)
 {
    smival.value.hNumber.hipart = rhs.high();
    smival.value.hNumber.lopart = rhs.low();
@@ -183,7 +183,7 @@ int Counter64::valid() const
 
 // TODO:  Fix up to do real 64bit decimal value printing...
 //        For now, print > 32-bit values in hex
-const char * Counter64::to_string()
+char const * Counter64::to_string()
 {
   if ( high() != 0 )
     ACE_OS::sprintf(output_buffer, "0x%X%08X",

@@ -21,7 +21,7 @@ class Identity_i :
   //    This class implements Identity.idl interface.
 public:
   /// Constructor - initializes the name of this object.
-  Identity_i (const char *name);
+  Identity_i (char const *name);
 
   /// Destructor.
   ~Identity_i ();

@@ -92,7 +92,7 @@ public:
     return 0;
   }
 
-  int handle_timeout (const ACE_Time_Value &tv, const void *)
+  int handle_timeout (ACE_Time_Value const &tv, void const *)
   {
     ACE_DEBUG ((LM_DEBUG,
                 "Timeout! %f\n",

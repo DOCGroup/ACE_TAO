@@ -19,7 +19,7 @@ class FTP_Client_Producer
 {
 public:
   FTP_Client_Producer ();
-  int get_callback (const char *flowname,
+  int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
   int set_protocol_object (const char *flowname,
                            TAO_AV_Protocol_Object *object) override;

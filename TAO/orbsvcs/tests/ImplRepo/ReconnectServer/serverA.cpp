@@ -3,7 +3,7 @@
 #include <ace/Task.h>
 #include <ace/Get_Opt.h>
 
-const ACE_TCHAR * ior_output_file = ACE_TEXT ("serverA.ior");
+ACE_TCHAR const * ior_output_file = ACE_TEXT ("serverA.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -113,7 +113,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     rootPOA->destroy (1, 1);
     orb->destroy ();
   }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
   {
     ex._tao_print_exception ("Exception caught by serverA:");
     return 1;

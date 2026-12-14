@@ -25,7 +25,7 @@ class Consumer : public EC_Counting_Consumer
 {
 public:
   /// Constructor
-  Consumer (const char* name,
+  Consumer (char const* name,
             int event_base_type);
 
   void dump_results (int expected_count,
@@ -36,7 +36,7 @@ public:
 
   // = The RtecEventComm::PushConsumer methods
 
-  virtual void push (const RtecEventComm::EventSet& events);
+  virtual void push (RtecEventComm::EventSet const& events);
 
   /// Number of events of type @c event_base_type_ received.
   CORBA::ULong event_base_count;

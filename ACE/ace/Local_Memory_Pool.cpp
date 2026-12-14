@@ -15,8 +15,8 @@ ACE_Local_Memory_Pool::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-ACE_Local_Memory_Pool::ACE_Local_Memory_Pool (const ACE_TCHAR *,
-                                              const OPTIONS *)
+ACE_Local_Memory_Pool::ACE_Local_Memory_Pool (ACE_TCHAR const *,
+                                              OPTIONS const *)
 {
   ACE_TRACE ("ACE_Local_Memory_Pool::ACE_Local_Memory_Pool");
 }

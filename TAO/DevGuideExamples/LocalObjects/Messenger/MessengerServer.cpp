@@ -15,7 +15,7 @@ int ACE_TMAIN (int, ACE_TCHAR **)
     // Print the Messenger's reply.
     std::cout << "Reply: " << message.in() << std::endl;
   }
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const& ex) {
     std::cerr << "Caught CORBA::Exception : " << ex << std::endl;
     return 1;
   }

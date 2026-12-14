@@ -84,7 +84,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                 }
               while (i == 0);
             }
-          catch (const CORBA::COMM_FAILURE&)
+          catch (CORBA::COMM_FAILURE const&)
             {
               // If this happens second time then we are done.
               if (i != 0)
@@ -98,7 +98,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                           wait_time));
               ACE_OS::sleep (wait_time);
             }
-          catch (const CORBA::TRANSIENT&)
+          catch (CORBA::TRANSIENT const&)
             {
               // If this happens second time then we are done.
               if (i != 0)
@@ -126,11 +126,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             {
               server->shutdown ();
             }
-          catch (const CORBA::COMM_FAILURE&)
+          catch (CORBA::COMM_FAILURE const&)
             {
               // Ignored
             }
-          catch (const CORBA::TRANSIENT&)
+          catch (CORBA::TRANSIENT const&)
             {
               // Ignored
             }
@@ -141,7 +141,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   "CLIENT (%P): Done.\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("CLIENT (%P): Caught exception:");
       return 1;

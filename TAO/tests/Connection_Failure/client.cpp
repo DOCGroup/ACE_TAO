@@ -20,14 +20,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // First connection happens here..
       test::_narrow (tmp.in ());
     }
-  catch (const CORBA::TRANSIENT& )
+  catch (CORBA::TRANSIENT const& )
     {
       // This exception is correct.
       ACE_DEBUG ((LM_DEBUG,
                   "_narrow() to non-existent object failed correctly.  Test succeeded.\n"));
       return 0;
     }
-  catch (const ::CORBA::Exception &ex)
+  catch (::CORBA::Exception const &ex)
     {
       ex._tao_print_exception("ERROR : unexpected CORBA exception caugth :");
     }

@@ -30,7 +30,7 @@ ImR_Activator_Loader::init (int argc, ACE_TCHAR *argv[])
       this->runner_= std::make_unique<ImR_Activator_ORB_Runner> (*this);
       this->runner_->activate ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       return -1;
     }
@@ -49,7 +49,7 @@ ImR_Activator_Loader::fini ()
       this->runner_.reset (nullptr);
       return ret;
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       return -1;
     }

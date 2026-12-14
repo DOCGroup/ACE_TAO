@@ -51,7 +51,7 @@ int TestClient::parseCommands (int argc, ACE_TCHAR *argv[])
 
     case 'r':
       {
-        const ACE_TCHAR* opt = get_opts.opt_arg();
+        ACE_TCHAR const* opt = get_opts.opt_arg();
         if (opt[0] == 'r') { randomRequests_ = true; opt++; }
         requestCount_ = ACE_OS::atoi(opt);
         break;
@@ -59,14 +59,14 @@ int TestClient::parseCommands (int argc, ACE_TCHAR *argv[])
 
     case 'x':
       {
-        const ACE_TCHAR* opt = get_opts.opt_arg();
+        ACE_TCHAR const* opt = get_opts.opt_arg();
         shutdownOrb_ = (opt && opt[0] != '0');
         break;
       }
 
     case 'e':
       {
-        const ACE_TCHAR* opt = get_opts.opt_arg();
+        ACE_TCHAR const* opt = get_opts.opt_arg();
         while (opt && *opt != '\0')
         {
           if (*opt == 'h') expectHolding_ = true;

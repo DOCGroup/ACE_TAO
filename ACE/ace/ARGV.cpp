@@ -72,7 +72,7 @@ ACE_ARGV_T<CHAR_TYPE>::string_to_argv ()
 }
 
 template <typename CHAR_TYPE>
-ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (const CHAR_TYPE buf[],
+ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (CHAR_TYPE const buf[],
                                    bool substitute_env_args)
   : substitute_env_args_ (substitute_env_args),
     iterative_ (false),
@@ -233,7 +233,7 @@ ACE_ARGV_T<CHAR_TYPE>::ACE_ARGV_T (bool substitute_env_args)
 
 template <typename CHAR_TYPE>
 int
-ACE_ARGV_T<CHAR_TYPE>::add (const CHAR_TYPE *next_arg, bool quote_arg)
+ACE_ARGV_T<CHAR_TYPE>::add (CHAR_TYPE const *next_arg, bool quote_arg)
 {
   // Only allow this to work in the "iterative" verion -- the
   // ACE_ARGVs created with the one argument constructor.
@@ -248,7 +248,7 @@ ACE_ARGV_T<CHAR_TYPE>::add (const CHAR_TYPE *next_arg, bool quote_arg)
     {
       this->length_ += 2;
       if (ACE_OS::strchr (next_arg, '"') != 0)
-        for (const CHAR_TYPE * p = next_arg; *p != '\0'; ++p)
+        for (CHAR_TYPE const * p = next_arg; *p != '\0'; ++p)
           if (*p == '"') ++this->length_;
     }
   else
@@ -372,7 +372,7 @@ ACE_ARGV_T<CHAR_TYPE>::create_buf_from_queue ()
           if (ACE_OS::strchr (arg->arg_, '"') != 0)
             {
               CHAR_TYPE prev = 0;
-              for (const CHAR_TYPE * p = arg->arg_; *p != '\0'; ++p)
+              for (CHAR_TYPE const * p = arg->arg_; *p != '\0'; ++p)
                 {
                   if (*p == '"' && prev != '\\') *ptr++ = '\\';
                   prev = *ptr++ = *p;

@@ -53,7 +53,7 @@ public:
   using _var_type = CosEventChannelAdmin::ProxyPullSupplier_var;
 
   TAO_CEC_ProxyPullSupplier (TAO_CEC_EventChannel* event_channel,
-                             const ACE_Time_Value &timeout);
+                             ACE_Time_Value const &timeout);
 
   ~TAO_CEC_ProxyPullSupplier () override;
 
@@ -91,7 +91,7 @@ public:
   CORBA::Boolean consumer_non_existent (CORBA::Boolean_out disconnected);
 
   /// Push an event into the queue.
-  void push (const CORBA::Any &event);
+  void push (CORBA::Any const &event);
 
   /// @name The CosEventChannelAdmin::ProxyPullSupplier methods
   /// @{

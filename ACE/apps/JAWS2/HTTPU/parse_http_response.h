@@ -12,18 +12,18 @@
 class HTTPU_Export Parse_HTTP_Response
 {
 public:
-  Parse_HTTP_Response (const char *response = 0);
+  Parse_HTTP_Response (char const *response = 0);
   ~Parse_HTTP_Response ();
 
-  void init (const char *response);
+  void init (char const *response);
 
   int code () const;
-  const char *code_str () const;
+  char const *code_str () const;
 
   int major_version () const;
   int minor_version () const;
 
-  const char *version () const;
+  char const *version () const;
 
   enum { HTTPU_OK, NO_MEMORY, BAD_RESPONSE };
 

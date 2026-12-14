@@ -14,7 +14,7 @@ using Element = std::pair<long, double>;
 
 std::ostream &
 operator<< (std::ostream &os,
-            const Vector::value_type &p)
+            Vector::value_type const &p)
 {
   return os << p.first << " " << p.second;
 }
@@ -22,7 +22,7 @@ operator<< (std::ostream &os,
 
 void
 load_file (Vector &vector,
-           const char *filename)
+           char const *filename)
 {
   std::ifstream is (filename);
   if (!is)

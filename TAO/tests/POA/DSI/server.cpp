@@ -10,7 +10,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/SString.h"
 
-static const ACE_TCHAR *ior_output_file = ACE_TEXT ("ior");
+static ACE_TCHAR const *ior_output_file = ACE_TEXT ("ior");
 
 static int
 parse_args (int argc, ACE_TCHAR **argv)
@@ -39,7 +39,7 @@ parse_args (int argc, ACE_TCHAR **argv)
 }
 
 static int
-write_iors_to_file (const char *first_ior)
+write_iors_to_file (char const *first_ior)
 {
   FILE *output_file = ACE_OS::fopen (ior_output_file, "w");
 
@@ -158,7 +158,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

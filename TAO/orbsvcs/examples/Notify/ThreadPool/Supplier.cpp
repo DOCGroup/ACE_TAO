@@ -134,8 +134,8 @@ TAO_Notify_ThreadPool_Supplier::deactivate ()
 }
 
 void
-TAO_Notify_ThreadPool_Supplier::subscription_change (const CosNotification::EventTypeSeq & added,
-                                      const CosNotification::EventTypeSeq & /*removed */)
+TAO_Notify_ThreadPool_Supplier::subscription_change (CosNotification::EventTypeSeq const & added,
+                                      CosNotification::EventTypeSeq const & /*removed */)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, mon, this->lock_);
 
@@ -157,7 +157,7 @@ TAO_Notify_ThreadPool_Supplier::subscription_change (const CosNotification::Even
 }
 
 void
-TAO_Notify_ThreadPool_Supplier::send_event (const CosNotification::StructuredEvent& event)
+TAO_Notify_ThreadPool_Supplier::send_event (CosNotification::StructuredEvent const& event)
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_consumer_.in ()));
 

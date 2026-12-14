@@ -60,9 +60,9 @@ public:
                                        ACE_CDR::Char);
   virtual ACE_CDR::Boolean write_string (ACE_OutputCDR &,
                                          ACE_CDR::ULong,
-                                         const ACE_CDR::Char *);
+                                         ACE_CDR::Char const *);
   virtual ACE_CDR::Boolean write_char_array (ACE_OutputCDR &,
-                                             const ACE_CDR::Char *,
+                                             ACE_CDR::Char const *,
                                              ACE_CDR::ULong);
 
   /// Return the native codeset ID as defined in the OSF code and character
@@ -105,9 +105,9 @@ public:
                                        ACE_CDR::Char);
   virtual ACE_CDR::Boolean write_string (ACE_OutputCDR &,
                                          ACE_CDR::ULong,
-                                         const ACE_CDR::Char *);
+                                         ACE_CDR::Char const *);
   virtual ACE_CDR::Boolean write_char_array (ACE_OutputCDR &,
-                                             const ACE_CDR::Char *,
+                                             ACE_CDR::Char const *,
                                              ACE_CDR::ULong);
 
   /// Return the native codeset ID as defined in the OSF code and character

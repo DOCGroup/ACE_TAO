@@ -9,7 +9,7 @@
 #include "ace/INET_Addr.h"
 #include "ace/SOCK_Dgram_Mcast.h"
 
-int send_multicast (const ACE_INET_Addr &mcast_addr)
+int send_multicast (ACE_INET_Addr const &mcast_addr)
 {
   const char *message = "this is the message!\n";
   ACE_SOCK_Dgram_Mcast udp;

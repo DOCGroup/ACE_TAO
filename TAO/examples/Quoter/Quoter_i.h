@@ -41,17 +41,17 @@ public:
   ~Quoter_i ();
 
   /// Returns the current quote for the stock <stock_name>
-  virtual CORBA::Long get_quote (const char *stock_name);
+  virtual CORBA::Long get_quote (char const *stock_name);
 
   // = Lifecycle methods
 
   /// Make a copy of this object
   virtual CosLifeCycle::LifeCycleObject_ptr copy (CosLifeCycle::FactoryFinder_ptr there,
-                                                  const CosLifeCycle::Criteria &the_criteria);
+                                                  CosLifeCycle::Criteria const &the_criteria);
 
   /// Move this object using <there>
   virtual void move (CosLifeCycle::FactoryFinder_ptr there,
-                     const CosLifeCycle::Criteria &the_criteria);
+                     CosLifeCycle::Criteria const &the_criteria);
 
   /// Removes the object.
   virtual void remove ();
@@ -90,7 +90,7 @@ public:
   int init ();
 
   /// Return the quoter by the id <name>.
-  virtual Stock::Quoter_ptr create_quoter (const char *name);
+  virtual Stock::Quoter_ptr create_quoter (char const *name);
 
 private:
   /// Pointer to the poa.

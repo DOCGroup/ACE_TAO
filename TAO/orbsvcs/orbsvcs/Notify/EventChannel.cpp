@@ -53,8 +53,8 @@ TAO_Notify_EventChannel::~TAO_Notify_EventChannel () = default;
 
 void
 TAO_Notify_EventChannel::init (TAO_Notify_EventChannelFactory* ecf
-                           , const CosNotification::QoSProperties & initial_qos
-                           , const CosNotification::AdminProperties & initial_admin)
+                           , CosNotification::QoSProperties const & initial_qos
+                           , CosNotification::AdminProperties const & initial_admin)
 {
   ACE_ASSERT (this->ca_container_.get() == nullptr);
 
@@ -97,7 +97,7 @@ TAO_Notify_EventChannel::init (TAO_Notify_EventChannelFactory* ecf
 
   this->event_manager().init ();
 
-  const CosNotification::QoSProperties &default_ec_qos =
+  CosNotification::QoSProperties const &default_ec_qos =
     TAO_Notify_PROPERTIES::instance ()->default_event_channel_qos_properties ();
 
   this->set_qos (default_ec_qos);
@@ -164,7 +164,7 @@ TAO_Notify_EventChannel::init (TAO_Notify::Topology_Parent* parent)
 
   this->event_manager().init ();
 
-  const CosNotification::QoSProperties &default_ec_qos =
+  CosNotification::QoSProperties const &default_ec_qos =
     TAO_Notify_PROPERTIES::instance ()->default_event_channel_qos_properties ();
 
   this->set_qos (default_ec_qos);
@@ -252,7 +252,7 @@ TAO_Notify_EventChannel::remove (TAO_Notify_SupplierAdmin* supplier_admin)
 }
 
 void
-TAO_Notify_EventChannel::set_qos (const CosNotification::QoSProperties & qos)
+TAO_Notify_EventChannel::set_qos (CosNotification::QoSProperties const & qos)
 {
   this->TAO_Notify_Object::set_qos (qos);
 }
@@ -398,7 +398,7 @@ TAO_Notify_EventChannel::get_all_supplieradmins ()
 }
 
 void
-TAO_Notify_EventChannel::set_admin (const CosNotification::AdminProperties & admin)
+TAO_Notify_EventChannel::set_admin (CosNotification::AdminProperties const & admin)
 {
   this->admin_properties().init (admin);
 }
@@ -430,7 +430,7 @@ TAO_Notify_EventChannel::for_suppliers ()
 }
 
 void
-TAO_Notify_EventChannel::validate_qos (const CosNotification::QoSProperties & /*required_qos*/,
+TAO_Notify_EventChannel::validate_qos (CosNotification::QoSProperties const & /*required_qos*/,
                                    CosNotification::NamedPropertyRangeSeq_out /*available_qos*/)
 {
   throw CORBA::NO_IMPLEMENT ();
@@ -466,7 +466,7 @@ TAO_Notify_EventChannel::save_persistent (TAO_Notify::Topology_Saver& saver)
 
 namespace {
   template<class T>
-    void add_attr(TAO_Notify::NVPList& attrs, const T& prop) {
+    void add_attr(TAO_Notify::NVPList& attrs, T const& prop) {
       if (prop.is_valid())
       {
         attrs.push_back(TAO_Notify::NVP (prop));
@@ -485,7 +485,7 @@ TAO_Notify_EventChannel::save_attrs(TAO_Notify::NVPList& attrs)
 }
 
 void
-TAO_Notify_EventChannel::load_attrs(const TAO_Notify::NVPList& attrs)
+TAO_Notify_EventChannel::load_attrs(TAO_Notify::NVPList const& attrs)
 {
   TAO_Notify_Object::load_attrs(attrs);
   attrs.load(this->admin_properties().max_global_queue_length());
@@ -496,9 +496,9 @@ TAO_Notify_EventChannel::load_attrs(const TAO_Notify::NVPList& attrs)
 }
 
 TAO_Notify::Topology_Object *
-TAO_Notify_EventChannel::load_child (const ACE_CString &type,
+TAO_Notify_EventChannel::load_child (ACE_CString const &type,
                                      CORBA::Long id,
-                                     const TAO_Notify::NVPList& attrs)
+                                     TAO_Notify::NVPList const& attrs)
 {
   TAO_Notify::Topology_Object* result = this;
   if (type == "filter_factory")

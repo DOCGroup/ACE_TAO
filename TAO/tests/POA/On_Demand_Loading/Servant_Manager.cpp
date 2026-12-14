@@ -30,7 +30,7 @@ ServantManager_i::~ServantManager_i ()
 // operations in the DLL.
 
 PortableServer::Servant
-ServantManager_i::obtain_servant (const ACE_TCHAR *str,
+ServantManager_i::obtain_servant (ACE_TCHAR const *str,
                                   PortableServer::POA_ptr poa)
 {
   // The string format is <dllname:factory_function> that must be
@@ -95,7 +95,7 @@ ServantManager_i::obtain_servant (const ACE_TCHAR *str,
 // to be parsed and separated into tokens to be used.
 
 void
-ServantManager_i::parse_string (const ACE_TCHAR *s)
+ServantManager_i::parse_string (ACE_TCHAR const *s)
 {
   // The format of the objectid is <dll:factory_function>.  This
   // string is parsed to obtain the dll name and the function name
@@ -129,8 +129,8 @@ ServantManager_i::parse_string (const ACE_TCHAR *s)
 // ObjectId is libname:factory_function.
 
 PortableServer::ObjectId_var
-ServantManager_i::create_dll_object_id (const char *libname,
-                                        const char *factory_function)
+ServantManager_i::create_dll_object_id (char const *libname,
+                                        char const *factory_function)
 {
   ACE_CString format_string = libname;
   format_string += ":";
@@ -149,7 +149,7 @@ ServantManager_i::create_dll_object_id (const char *libname,
 
 void
 ServantManager_i::destroy_servant (PortableServer::Servant servant,
-                                   const PortableServer::ObjectId &oid)
+                                   PortableServer::ObjectId const &oid)
 {
   // The servant is destroyed.
   delete servant;

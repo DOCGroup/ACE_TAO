@@ -169,7 +169,7 @@ Consumer_Handler::via_naming_service ()
       this->server_ =
         Notifier::_narrow (notifier_obj.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Consumer_Handler::via_naming_service\n");
@@ -264,7 +264,7 @@ Consumer_Handler::init (int argc, ACE_TCHAR **argv)
         }
 
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Consumer_Handler::init");
       return -1;
@@ -318,7 +318,7 @@ Consumer_Handler::run ()
       // Run the ORB.
       this->orb_->run ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Consumer_Handler::init");
       return -1;

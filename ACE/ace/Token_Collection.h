@@ -61,7 +61,7 @@ public:
    * are sometimes useful for debugging.
    */
   ACE_Token_Collection (bool debug = false,
-                        const ACE_TCHAR *name = nullptr);
+                        ACE_TCHAR const *name = nullptr);
 
 // Collection Management operations
 
@@ -86,17 +86,17 @@ public:
    * success, the state of the token found is copied into proxy.
    * The returned ACE_Token_Proxy* must be deleted by the user.
    */
-  int extract (const ACE_TCHAR *token_name, ACE_Token_Proxy *&proxy);
+  int extract (ACE_TCHAR const *token_name, ACE_Token_Proxy *&proxy);
 
   /// Returns the proxy if true.  0 otherwise.
-  ACE_Token_Proxy *is_member (const ACE_TCHAR *token_name);
+  ACE_Token_Proxy *is_member (ACE_TCHAR const *token_name);
 
   /**
    * Is the specified token in the collection?
    * 1, yes.
    * 0, no.
    */
-  int is_member (const ACE_Token_Proxy &token);
+  int is_member (ACE_Token_Proxy const &token);
 
 // = Collective operation semantics.
 
@@ -132,7 +132,7 @@ public:
 
   /// Acquire the token corresponding to @a token_name.  The other
   /// parameters are passed to <token>::acquire.
-  virtual int acquire (const ACE_TCHAR *token_name,
+  virtual int acquire (ACE_TCHAR const *token_name,
                        int notify = 0,
                        void (*sleep_hook)(void *) = 0,
                        ACE_Synch_Options &options =
@@ -142,7 +142,7 @@ public:
   virtual int tryacquire (void (*sleep_hook)(void *) = 0);
 
   /// Try to acquire @a token_name.
-  virtual int tryacquire (const ACE_TCHAR *token_name,
+  virtual int tryacquire (ACE_TCHAR const *token_name,
                           void (*sleep_hook)(void *) = 0);
 
   /**
@@ -159,7 +159,7 @@ public:
 
   /// Renew the token corresponding to @a token_name.  The other
   /// parameters are passed to <token>::renew.
-  virtual int renew (const ACE_TCHAR *token_name,
+  virtual int renew (ACE_TCHAR const *token_name,
                      int requeue_position = 0,
                      ACE_Synch_Options &options =
                      ACE_Synch_Options::defaults);
@@ -177,7 +177,7 @@ public:
 
   /// Release the token corresponding to <token_name>.  The other
   /// parameters are passed to <token>::release.
-  virtual int release (const ACE_TCHAR *token_name,
+  virtual int release (ACE_TCHAR const *token_name,
                        ACE_Synch_Options &options =
                        ACE_Synch_Options::defaults);
 
@@ -188,7 +188,7 @@ public:
 
   /// Return the name of the collection.  Not very functionally
   /// important, but sometimes a useful debugging tool.
-  virtual const ACE_TCHAR *name () const;
+  virtual ACE_TCHAR const *name () const;
 
 protected:
   using TOKEN_NAME = ACE_Token_Name;
@@ -208,7 +208,7 @@ protected:
   // = I'm not sure what these mean, but they have to be defined since they're
   //   pure virtual in ACE_Token_Proxy.
   virtual ACE_Token_Proxy *clone () const;
-  virtual ACE_Tokens *create_token (const ACE_TCHAR *name);
+  virtual ACE_Tokens *create_token (ACE_TCHAR const *name);
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

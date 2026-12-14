@@ -4,7 +4,7 @@
 #include "ace/OS_NS_string.h"
 
 
-const char* TT_Info::INTERFACE_NAMES[] =
+char const* TT_Info::INTERFACE_NAMES[] =
 {
   "TAO_Trader_Test::Remote_IO",
   "TAO_Trader_Test::Plotter",
@@ -13,9 +13,9 @@ const char* TT_Info::INTERFACE_NAMES[] =
   "TAO_Trader_Test::PostScript_Printer"
 };
 
-const char* TT_Info::REMOTE_IO_NAME = "Remote_IO";
+char const* TT_Info::REMOTE_IO_NAME = "Remote_IO";
 
-const char* TT_Info::REMOTE_IO_PROPERTY_NAMES[] =
+char const* TT_Info::REMOTE_IO_PROPERTY_NAMES[] =
 {
   "Name",
   "Location",
@@ -25,9 +25,9 @@ const char* TT_Info::REMOTE_IO_PROPERTY_NAMES[] =
   "Miscellaneous"
 };
 
-const char* TT_Info::PLOTTER_NAME = "Plotter";
+char const* TT_Info::PLOTTER_NAME = "Plotter";
 
-const char* TT_Info::PLOTTER_PROPERTY_NAMES[] =
+char const* TT_Info::PLOTTER_PROPERTY_NAMES[] =
 {
   "Num_Colors",
   "Auto_Loading",
@@ -37,9 +37,9 @@ const char* TT_Info::PLOTTER_PROPERTY_NAMES[] =
   "File_Sizes_Pending"
 };
 
-const char* TT_Info::PRINTER_NAME = "Printer";
+char const* TT_Info::PRINTER_NAME = "Printer";
 
-const char* TT_Info::PRINTER_PROPERTY_NAMES[] =
+char const* TT_Info::PRINTER_PROPERTY_NAMES[] =
 {
   "Color",
   "Double_Sided",
@@ -50,23 +50,23 @@ const char* TT_Info::PRINTER_PROPERTY_NAMES[] =
   "File_Sizes_Pending"
 };
 
-const char* TT_Info::FILESYSTEM_NAME = "File_System";
+char const* TT_Info::FILESYSTEM_NAME = "File_System";
 
-const char* TT_Info::FILESYSTEM_PROPERTY_NAMES[] =
+char const* TT_Info::FILESYSTEM_PROPERTY_NAMES[] =
 {
   "Disk_Space",
   "Space_Remaining",
   "Permission_Level"
 };
 
-const char* TT_Info::PS_PRINTER_PROPERTY_NAMES[] =
+char const* TT_Info::PS_PRINTER_PROPERTY_NAMES[] =
 {
   "Version"
 };
 
-const char* TT_Info::PS_PRINTER_NAME = "PostScript_Printer";
+char const* TT_Info::PS_PRINTER_NAME = "PostScript_Printer";
 
-const char* TT_Info::LOCATIONS[] =
+char const* TT_Info::LOCATIONS[] =
 {
   "Bryan 509",
   "Bryan 503",
@@ -85,7 +85,7 @@ const char* TT_Info::LOCATIONS[] =
   "McMillan 123"
 };
 
-const char* TT_Info::USERS[] =
+char const* TT_Info::USERS[] =
 {
   "sbw1",
   "schmidt",
@@ -105,7 +105,7 @@ const char* TT_Info::USERS[] =
   "brunsch"
 };
 
-const char* TT_Info::MODEL_NUMBERS[] =
+char const* TT_Info::MODEL_NUMBERS[] =
 {
   "HP238293892bn2398",
   "PK92839nkse092309",
@@ -125,7 +125,7 @@ const char* TT_Info::MODEL_NUMBERS[] =
 };
 
 const int TT_Info::NUM_QUERIES = 9;
-const char* TT_Info::QUERIES[][4] =
+char const* TT_Info::QUERIES[][4] =
 {
   {INTERFACE_NAMES[REMOTE_IO], "", "", "45"},
   {INTERFACE_NAMES[REMOTE_IO], "'Cupples' ~ Location", "", "6"},
@@ -139,7 +139,7 @@ const char* TT_Info::QUERIES[][4] =
 };
 
 void
-TT_Info::dump_properties (const CosTrading::PropertySeq& prop_seq,
+TT_Info::dump_properties (CosTrading::PropertySeq const& prop_seq,
                           CORBA::Boolean print_dynamic)
 {
   TAO_Property_Evaluator prop_eval (prop_seq);
@@ -165,7 +165,7 @@ TT_Info::dump_properties (const CosTrading::PropertySeq& prop_seq,
               ACE_DEBUG ((LM_DEBUG, "Dynamic Property\n"));
             }
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           // @@ Seth, don't pass the exceptions back?
           ACE_DEBUG ((LM_DEBUG, "Error retrieving property value.\n"));
@@ -177,11 +177,11 @@ TT_Info::dump_properties (const CosTrading::PropertySeq& prop_seq,
 
       if (check)
         {
-          const TAO_Trader_Test::StringSeq* str_seq = 0;
+          TAO_Trader_Test::StringSeq const* str_seq = 0;
           (*value) >>= str_seq;
 
           for (seq_length = str_seq->length (), i = 0; i < seq_length; i++)
-            ACE_DEBUG ((LM_DEBUG, "%C ", (const char *) (*str_seq)[i]));
+            ACE_DEBUG ((LM_DEBUG, "%C ", (char const *) (*str_seq)[i]));
 
           ACE_DEBUG ((LM_DEBUG, "\n"));
         }
@@ -191,7 +191,7 @@ TT_Info::dump_properties (const CosTrading::PropertySeq& prop_seq,
 
           if (check)
             {
-              const TAO_Trader_Test::ULongSeq* ulong_seq = 0;
+              TAO_Trader_Test::ULongSeq const* ulong_seq = 0;
               (*value) >>= ulong_seq;
 
               for (seq_length = ulong_seq->length (), i = 0; i < seq_length; i++)
@@ -211,7 +211,7 @@ TT_Info::dump_properties (const CosTrading::PropertySeq& prop_seq,
               CORBA::ULong     ulong_val;
               CORBA::Float     float_val;
               CORBA::Double   double_val;
-              const char *    string_val;
+              char const *    string_val;
 
               if ((*value) >>= CORBA::Any::to_char (char_val))
                 {
@@ -268,7 +268,7 @@ TT_Parse_Args::TT_Parse_Args (int& argc, ACE_TCHAR** argv)
 
   while (arg_shifter.is_anything_left ())
     {
-      const ACE_TCHAR *current_arg = arg_shifter.get_current ();
+      ACE_TCHAR const *current_arg = arg_shifter.get_current ();
 
       if (ACE_OS::strcmp (current_arg, ACE_TEXT("-f")) == 0 ||
           ACE_OS::strcmp (current_arg, ACE_TEXT("-federate")) == 0)
@@ -290,7 +290,7 @@ TT_Parse_Args::TT_Parse_Args (int& argc, ACE_TCHAR** argv)
 
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR* file_name = arg_shifter.get_current ();
+              ACE_TCHAR const* file_name = arg_shifter.get_current ();
               ior_file = ACE_OS::fopen (file_name, "r");
 
               if (ior_file == 0)

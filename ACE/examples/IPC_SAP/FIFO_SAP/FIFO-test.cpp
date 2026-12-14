@@ -16,7 +16,7 @@
 #define EXEC_NAME               "more"
 #define EXEC_COMMAND_ARG        "more"
 
-static const ACE_TCHAR *FIFO_NAME = ACE_TEXT ("/tmp/fifo");
+static ACE_TCHAR const *FIFO_NAME = ACE_TEXT ("/tmp/fifo");
 
 static int
 do_child (ACE_FIFO_Recv &fifo_reader)
@@ -36,7 +36,7 @@ do_child (ACE_FIFO_Recv &fifo_reader)
 }
 
 static int
-do_parent (const ACE_TCHAR fifo_name[],
+do_parent (ACE_TCHAR const fifo_name[],
            ACE_TCHAR input_filename[])
 {
   ACE_FIFO_Send fifo_sender (fifo_name, O_WRONLY | O_CREAT);

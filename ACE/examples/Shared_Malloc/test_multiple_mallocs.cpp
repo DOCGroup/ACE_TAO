@@ -12,20 +12,20 @@ using TEST_MALLOC = ACE_Malloc <ACE_MMAP_MEMORY_POOL, ACE_Process_Mutex>;
 #if (ACE_HAS_POSITION_INDEPENDENT_POINTERS == 1)
 // The Address for the shared memory mapped files defaults to wherever
 // the OS wants to map it.
-const void *REQUEST_BASE_ADDR = nullptr;
-const void *RESPONSE_BASE_ADDR = nullptr;
+void const *REQUEST_BASE_ADDR = nullptr;
+void const *RESPONSE_BASE_ADDR = nullptr;
 #else
 // Default address for shared memory mapped files and SYSV shared
 // memory (defaults to 64 M).
-const void *REQUEST_BASE_ADDR = ((void *) (64 * 1024 * 1024));
+void const *REQUEST_BASE_ADDR = ((void *) (64 * 1024 * 1024));
 
 // Default address for shared memory mapped files and SYSV shared
 // memory (defaults to 64 M).
-const void *RESPONSE_BASE_ADDR = ((void *) (128 * 1024 * 1024));
+void const *RESPONSE_BASE_ADDR = ((void *) (128 * 1024 * 1024));
 #endif /* ACE_HAS_POSITION_INDEPENDENT_POINTERS == 1 */
 
-static const char *request_string = "hello from request repository";
-static const char *response_string = "hello from response repository";
+static char const *request_string = "hello from request repository";
+static char const *response_string = "hello from response repository";
 
 int
 ACE_TMAIN (int, ACE_TCHAR *[])

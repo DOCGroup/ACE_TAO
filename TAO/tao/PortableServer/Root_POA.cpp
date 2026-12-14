@@ -175,9 +175,9 @@ TAO_Root_POA::set_obj_ref_factory (
     }
 }
 
-TAO_Root_POA::TAO_Root_POA (const TAO_Root_POA::String &name,
+TAO_Root_POA::TAO_Root_POA (TAO_Root_POA::String const &name,
                             PortableServer::POAManager_ptr poa_manager,
-                            const TAO_POA_Policy_Set &policies,
+                            TAO_POA_Policy_Set const &policies,
                             TAO_Root_POA *parent,
                             ACE_Lock &lock,
                             TAO_SYNCH_MUTEX &thread_lock,
@@ -401,9 +401,9 @@ TAO_Root_POA::complete_destruction_i ()
 
 #if ! defined (CORBA_E_MICRO)
 PortableServer::POA_ptr
-TAO_Root_POA::create_POA_i (const char *adapter_name,
+TAO_Root_POA::create_POA_i (char const *adapter_name,
                             PortableServer::POAManager_ptr poa_manager,
-                            const CORBA::PolicyList &policies)
+                            CORBA::PolicyList const &policies)
 {
   // Initialize a TAO_POA_Policy_Set instance so that it contains the
   // default POA policies.
@@ -481,9 +481,9 @@ TAO_Root_POA::create_POA_i (const char *adapter_name,
 
 #if ! defined (CORBA_E_MICRO)
 TAO_Root_POA *
-TAO_Root_POA::new_POA (const String &name,
+TAO_Root_POA::new_POA (String const &name,
                        PortableServer::POAManager_ptr poa_manager,
-                       const TAO_POA_Policy_Set &policies,
+                       TAO_POA_Policy_Set const &policies,
                        TAO_Root_POA *parent,
                        ACE_Lock &lock,
                        TAO_SYNCH_MUTEX &thread_lock,
@@ -507,9 +507,9 @@ TAO_Root_POA::new_POA (const String &name,
 }
 
 PortableServer::POA_ptr
-TAO_Root_POA::create_POA_i (const TAO_Root_POA::String &adapter_name,
+TAO_Root_POA::create_POA_i (TAO_Root_POA::String const &adapter_name,
                             PortableServer::POAManager_ptr poa_manager,
-                            const TAO_POA_Policy_Set &policies)
+                            TAO_POA_Policy_Set const &policies)
 {
   // This operation creates a new POA as a child of the target POA. The
   // specified name identifies the new POA with respect to other POAs
@@ -583,7 +583,7 @@ TAO_Root_POA::create_POA_i (const TAO_Root_POA::String &adapter_name,
 
 #if ! defined (CORBA_E_MICRO)
 PortableServer::POA_ptr
-TAO_Root_POA::find_POA (const char *adapter_name,
+TAO_Root_POA::find_POA (char const *adapter_name,
                         CORBA::Boolean activate_it)
 {
   // Lock access for the duration of this transaction.
@@ -597,7 +597,7 @@ TAO_Root_POA::find_POA (const char *adapter_name,
 
 #if ! defined (CORBA_E_MICRO)
 TAO_Root_POA *
-TAO_Root_POA::find_POA_i (const ACE_CString &child_name,
+TAO_Root_POA::find_POA_i (ACE_CString const &child_name,
                           CORBA::Boolean activate_it)
 {
   TAO_Root_POA *child = nullptr;
@@ -675,9 +675,9 @@ TAO_Root_POA::tao_poa_manager ()
 
 #if ! defined (CORBA_E_MICRO)
 PortableServer::POA_ptr
-TAO_Root_POA::create_POA (const char *adapter_name,
+TAO_Root_POA::create_POA (char const *adapter_name,
                           PortableServer::POAManager_ptr poa_manager,
-                          const CORBA::PolicyList &policies)
+                          CORBA::PolicyList const &policies)
 {
   // Lock access for the duration of this transaction.
   TAO_POA_GUARD_RETURN (nullptr);
@@ -734,7 +734,7 @@ TAO_Root_POA::the_children ()
 #endif /* TAO_HAS_MINIMUM_POA == 0 && !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO) */
 
 PortableServer::Servant
-TAO_Root_POA::id_to_servant (const PortableServer::ObjectId &oid)
+TAO_Root_POA::id_to_servant (PortableServer::ObjectId const &oid)
 {
   // Lock access for the duration of this transaction.
   TAO_POA_GUARD_RETURN (nullptr);
@@ -743,7 +743,7 @@ TAO_Root_POA::id_to_servant (const PortableServer::ObjectId &oid)
 }
 
 CORBA::Object_ptr
-TAO_Root_POA::id_to_reference (const PortableServer::ObjectId &oid)
+TAO_Root_POA::id_to_reference (PortableServer::ObjectId const &oid)
 {
   // Lock access for the duration of this transaction.
   TAO_POA_GUARD_RETURN (nullptr);
@@ -754,8 +754,8 @@ TAO_Root_POA::id_to_reference (const PortableServer::ObjectId &oid)
 
 #if ! defined (CORBA_E_MICRO)
 CORBA::Object_ptr
-TAO_Root_POA::create_reference_with_id (const PortableServer::ObjectId &id,
-                                        const char *intf)
+TAO_Root_POA::create_reference_with_id (PortableServer::ObjectId const &id,
+                                        char const *intf)
 {
   // Lock access for the duration of this transaction.
   TAO_POA_GUARD_RETURN (CORBA::Object::_nil ());
@@ -935,7 +935,7 @@ TAO_Root_POA::destroy_i (CORBA::Boolean etherealize_objects,
 }
 
 int
-TAO_Root_POA::delete_child (const TAO_Root_POA::String &child)
+TAO_Root_POA::delete_child (TAO_Root_POA::String const &child)
 {
   int result = 0;
 
@@ -1031,10 +1031,10 @@ TAO_Root_POA::adapter_name_i ()
 
 void
 TAO_Root_POA::add_ior_component (TAO_MProfile & mprofile,
-                                 const IOP::TaggedComponent &component)
+                                 IOP::TaggedComponent const &component)
 {
   // Add the given tagged component to all profiles.
-  const CORBA::ULong profile_count = mprofile.profile_count ();
+  CORBA::ULong const profile_count = mprofile.profile_count ();
 
   for (CORBA::ULong i = 0; i < profile_count; ++i)
     {
@@ -1047,7 +1047,7 @@ TAO_Root_POA::add_ior_component (TAO_MProfile & mprofile,
 void
 TAO_Root_POA::add_ior_component_to_profile (
     TAO_MProfile & mprofile,
-    const IOP::TaggedComponent &component,
+    IOP::TaggedComponent const &component,
     IOP::ProfileId profile_id)
 {
   // Add the given tagged component to all profiles matching the given
@@ -1077,7 +1077,7 @@ TAO_Root_POA::add_ior_component_to_profile (
 
 void
 TAO_Root_POA::adapter_state_changed (
-   const TAO::ORT_Array &array_obj_ref_template,
+   TAO::ORT_Array const &array_obj_ref_template,
    PortableInterceptor::AdapterState state)
 {
   TAO_IORInterceptor_Adapter *ior_adapter =
@@ -1126,7 +1126,7 @@ TAO_Root_POA::activate_object (PortableServer::Servant servant)
 }
 
 void
-TAO_Root_POA::activate_object_with_id (const PortableServer::ObjectId &id,
+TAO_Root_POA::activate_object_with_id (PortableServer::ObjectId const &id,
                                        PortableServer::Servant servant)
 {
   while (1)
@@ -1152,7 +1152,7 @@ TAO_Root_POA::activate_object_with_id (const PortableServer::ObjectId &id,
 }
 
 void
-TAO_Root_POA::activate_object_with_id_i (const PortableServer::ObjectId &id,
+TAO_Root_POA::activate_object_with_id_i (PortableServer::ObjectId const &id,
                                          PortableServer::Servant servant,
                                          CORBA::Short priority,
                                          bool &wait_occurred_restart_call)
@@ -1191,7 +1191,7 @@ TAO_Root_POA::wait_for_completions (CORBA::Boolean wait_for_completion)
 
 /* static */
 void
-TAO_Root_POA::check_for_valid_wait_for_completions (const TAO_ORB_Core &orb_core,
+TAO_Root_POA::check_for_valid_wait_for_completions (TAO_ORB_Core const &orb_core,
                                                     CORBA::Boolean wait_for_completion)
 {
   if (wait_for_completion)
@@ -1237,7 +1237,7 @@ TAO_Root_POA::deactivate_all_objects_i (CORBA::Boolean etherealize_objects)
 }
 
 void
-TAO_Root_POA::deactivate_object (const PortableServer::ObjectId &oid)
+TAO_Root_POA::deactivate_object (PortableServer::ObjectId const &oid)
 {
   // Lock access for the duration of this transaction.
   TAO_POA_GUARD;
@@ -1246,7 +1246,7 @@ TAO_Root_POA::deactivate_object (const PortableServer::ObjectId &oid)
 }
 
 void
-TAO_Root_POA::deactivate_object_i (const PortableServer::ObjectId &id)
+TAO_Root_POA::deactivate_object_i (PortableServer::ObjectId const &id)
 {
   this->active_policy_strategies_.servant_retention_strategy()->
     deactivate_object (id);
@@ -1259,7 +1259,7 @@ TAO_Root_POA::is_persistent () const
 }
 
 CORBA::Object_ptr
-TAO_Root_POA::create_reference (const char *intf)
+TAO_Root_POA::create_reference (char const *intf)
 {
   // Lock access for the duration of this transaction.
   TAO_POA_GUARD_RETURN (CORBA::Object::_nil ());
@@ -1269,7 +1269,7 @@ TAO_Root_POA::create_reference (const char *intf)
 }
 
 CORBA::Object_ptr
-TAO_Root_POA::create_reference_i (const char *intf,
+TAO_Root_POA::create_reference_i (char const *intf,
                                   CORBA::Short priority)
 {
   if (!this->has_system_id ())
@@ -1282,11 +1282,11 @@ TAO_Root_POA::create_reference_i (const char *intf,
 }
 
 CORBA::Object_ptr
-TAO_Root_POA::invoke_key_to_object_helper_i (const char * repository_id,
-                                             const PortableServer::ObjectId & id)
+TAO_Root_POA::invoke_key_to_object_helper_i (char const * repository_id,
+                                             PortableServer::ObjectId const & id)
 {
-  const PortableInterceptor::ObjectId &user_oid =
-    reinterpret_cast <const PortableInterceptor::ObjectId &>(id);
+  PortableInterceptor::ObjectId const &user_oid =
+    reinterpret_cast <PortableInterceptor::ObjectId const &>(id);
 
   // Ask the ORT to create the object.
   if (this->ORT_adapter_i ())
@@ -1302,8 +1302,8 @@ TAO_Root_POA::invoke_key_to_object_helper_i (const char * repository_id,
 
 #if ! defined (CORBA_E_MICRO)
 CORBA::Object_ptr
-TAO_Root_POA::create_reference_with_id_i (const PortableServer::ObjectId &user_id,
-                                          const char *intf,
+TAO_Root_POA::create_reference_with_id_i (PortableServer::ObjectId const &user_id,
+                                          char const *intf,
                                           CORBA::Short priority)
 {
   // If the POA has the SYSTEM_ID policy and it detects that the
@@ -1449,14 +1449,14 @@ TAO_Root_POA::reference_to_id (CORBA::Object_ptr reference)
 }
 
 PortableServer::Servant
-TAO_Root_POA::find_servant (const PortableServer::ObjectId &system_id)
+TAO_Root_POA::find_servant (PortableServer::ObjectId const &system_id)
 {
   return this->active_policy_strategies_.servant_retention_strategy()->
     find_servant (system_id);
 }
 
 int
-TAO_Root_POA::unbind_using_user_id (const PortableServer::ObjectId &user_id)
+TAO_Root_POA::unbind_using_user_id (PortableServer::ObjectId const &user_id)
 {
   return this->active_policy_strategies_.servant_retention_strategy()->
     unbind_using_user_id  (user_id);
@@ -1465,14 +1465,14 @@ TAO_Root_POA::unbind_using_user_id (const PortableServer::ObjectId &user_id)
 void
 TAO_Root_POA::cleanup_servant (
   PortableServer::Servant servant,
-  const PortableServer::ObjectId &user_id)
+  PortableServer::ObjectId const &user_id)
 {
   this->active_policy_strategies_.request_processing_strategy()->
     cleanup_servant (servant, user_id);
 }
 
 PortableServer::Servant
-TAO_Root_POA::id_to_servant_i (const PortableServer::ObjectId &id)
+TAO_Root_POA::id_to_servant_i (PortableServer::ObjectId const &id)
 {
   PortableServer::Servant servant =
     this->active_policy_strategies_.request_processing_strategy()->
@@ -1498,14 +1498,14 @@ TAO_Root_POA::id_to_servant_i (const PortableServer::ObjectId &id)
 }
 
 PortableServer::Servant
-TAO_Root_POA::user_id_to_servant_i (const PortableServer::ObjectId &id)
+TAO_Root_POA::user_id_to_servant_i (PortableServer::ObjectId const &id)
 {
   return this->active_policy_strategies_.servant_retention_strategy()->
     user_id_to_servant (id);
 }
 
 CORBA::Object_ptr
-TAO_Root_POA::id_to_reference_i (const PortableServer::ObjectId &id,
+TAO_Root_POA::id_to_reference_i (PortableServer::ObjectId const &id,
                                  bool indirect)
 {
   return this->active_policy_strategies_.servant_retention_strategy()->
@@ -1524,8 +1524,8 @@ TAO_Root_POA::id ()
 }
 
 PortableServer::Servant
-TAO_Root_POA::locate_servant_i (const char *operation,
-                                const PortableServer::ObjectId &system_id,
+TAO_Root_POA::locate_servant_i (char const *operation,
+                                PortableServer::ObjectId const &system_id,
                                 TAO::Portable_Server::Servant_Upcall &servant_upcall,
                                 TAO::Portable_Server::POA_Current_Impl &poa_current_impl,
                                 bool &wait_occurred_restart_call)
@@ -1540,7 +1540,7 @@ TAO_Root_POA::locate_servant_i (const char *operation,
 
 /* static */
 int
-TAO_Root_POA::parse_key (const TAO::ObjectKey &key,
+TAO_Root_POA::parse_key (TAO::ObjectKey const &key,
                          TAO_Object_Adapter::poa_name &poa_system_name,
                          PortableServer::ObjectId &system_id,
                          CORBA::Boolean &is_root,
@@ -1549,7 +1549,7 @@ TAO_Root_POA::parse_key (const TAO::ObjectKey &key,
                          TAO::Portable_Server::Temporary_Creation_Time &poa_creation_time)
 {
   // Get the object key octets.
-  const CORBA::Octet *key_data = key.get_buffer ();
+  CORBA::Octet const *key_data = key.get_buffer ();
 
   // Skip the object key prefix since we have already checked for this.
   CORBA::ULong starting_at = TAO_OBJECTKEY_PREFIX_SIZE;
@@ -1674,7 +1674,7 @@ TAO_Root_POA::parse_key (const TAO::ObjectKey &key,
 }
 
 TAO::ObjectKey *
-TAO_Root_POA::create_object_key (const PortableServer::ObjectId &id)
+TAO_Root_POA::create_object_key (PortableServer::ObjectId const &id)
 {
   // Calculate the space required for the key.
   CORBA::ULong buffer_size =
@@ -1806,7 +1806,7 @@ TAO_Root_POA::set_id (TAO_Root_POA *parent)
 }
 
 int
-TAO_Root_POA::is_poa_generated_id (const PortableServer::ObjectId &id)
+TAO_Root_POA::is_poa_generated_id (PortableServer::ObjectId const &id)
 {
 #if defined (POA_NAME_IN_POA_GENERATED_ID)
 
@@ -1860,7 +1860,7 @@ TAO_Root_POA::set_folded_name (TAO_Root_POA *parent)
 }
 
 int
-TAO_Root_POA::parse_ir_object_key (const TAO::ObjectKey &object_key,
+TAO_Root_POA::parse_ir_object_key (TAO::ObjectKey const &object_key,
                                    PortableServer::ObjectId &user_id)
 {
   TAO_Object_Adapter::poa_name poa_system_name;
@@ -1903,8 +1903,8 @@ TAO_Root_POA::invoke_key_to_object ()
 }
 
 CORBA::Object_ptr
-TAO_Root_POA::key_to_object (const TAO::ObjectKey &key,
-                             const char *type_id,
+TAO_Root_POA::key_to_object (TAO::ObjectKey const &key,
+                             char const *type_id,
                              TAO_ServantBase *servant,
                              CORBA::Boolean collocated,
                              CORBA::Short priority,
@@ -1964,8 +1964,8 @@ TAO_Root_POA::key_to_object (const TAO::ObjectKey &key,
 }
 
 TAO_Stub *
-TAO_Root_POA::key_to_stub (const TAO::ObjectKey &key,
-                           const char *type_id,
+TAO_Root_POA::key_to_stub (TAO::ObjectKey const &key,
+                           char const *type_id,
                            CORBA::Short priority)
 {
   // Check if the ORB is still running, otherwise throw an exception.
@@ -1977,8 +1977,8 @@ TAO_Root_POA::key_to_stub (const TAO::ObjectKey &key,
 }
 
 TAO_Stub *
-TAO_Root_POA::key_to_stub_i (const TAO::ObjectKey &key,
-                             const char *type_id,
+TAO_Root_POA::key_to_stub_i (TAO::ObjectKey const &key,
+                             char const *type_id,
                              CORBA::Short priority)
 {
   CORBA::PolicyList_var client_exposed_policies =
@@ -2038,7 +2038,7 @@ TAO_Root_POA::components_established (PortableInterceptor::IORInfo_ptr info)
 }
 
 void
-TAO_Root_POA::save_ior_component (const IOP::TaggedComponent &component)
+TAO_Root_POA::save_ior_component (IOP::TaggedComponent const &component)
 {
   CORBA::ULong const old_len = this->tagged_component_.length ();
 
@@ -2048,7 +2048,7 @@ TAO_Root_POA::save_ior_component (const IOP::TaggedComponent &component)
 
 void
 TAO_Root_POA::
-save_ior_component_and_profile_id (const IOP::TaggedComponent &component,
+save_ior_component_and_profile_id (IOP::TaggedComponent const &component,
                                    IOP::ProfileId profile_id)
 {
   // The length of this->tagged_component_id_ is the same as the
@@ -2069,8 +2069,8 @@ save_ior_component_and_profile_id (const IOP::TaggedComponent &component,
 }
 
 TAO_Stub *
-TAO_Root_POA::create_stub_object (const TAO::ObjectKey &object_key,
-                                  const char *type_id,
+TAO_Root_POA::create_stub_object (TAO::ObjectKey const &object_key,
+                                  char const *type_id,
                                   CORBA::PolicyList *policy_list,
                                   TAO_Acceptor_Filter *filter,
                                   TAO_Acceptor_Registry &acceptor_registry)
@@ -2165,7 +2165,7 @@ TAO_Root_POA::client_exposed_policies (CORBA::Short /* object_priority */)
 }
 
 TAO_Servant_Location
-TAO_Root_POA::locate_servant_i (const PortableServer::ObjectId &system_id,
+TAO_Root_POA::locate_servant_i (PortableServer::ObjectId const &system_id,
                                 PortableServer::Servant &servant)
 {
   return this->active_policy_strategies_.request_processing_strategy()->
@@ -2173,7 +2173,7 @@ TAO_Root_POA::locate_servant_i (const PortableServer::ObjectId &system_id,
 }
 
 TAO_Servant_Location
-TAO_Root_POA::servant_present (const PortableServer::ObjectId &system_id,
+TAO_Root_POA::servant_present (PortableServer::ObjectId const &system_id,
                                PortableServer::Servant &servant)
 {
   return this->active_policy_strategies_.servant_retention_strategy()->
@@ -2182,7 +2182,7 @@ TAO_Root_POA::servant_present (const PortableServer::ObjectId &system_id,
 
 PortableServer::Servant
 TAO_Root_POA::find_servant (
-        const PortableServer::ObjectId &system_id,
+        PortableServer::ObjectId const &system_id,
         TAO::Portable_Server::Servant_Upcall &servant_upcall,
         TAO::Portable_Server::POA_Current_Impl &poa_current_impl)
 {
@@ -2194,7 +2194,7 @@ TAO_Root_POA::find_servant (
 
 int
 TAO_Root_POA::find_servant_priority (
-         const PortableServer::ObjectId &system_id,
+         PortableServer::ObjectId const &system_id,
          CORBA::Short &priority)
 {
   return this->active_policy_strategies_.servant_retention_strategy()->
@@ -2352,8 +2352,8 @@ TAO_Root_POA::has_system_id () const
 int
 TAO_Root_POA::rebind_using_user_id_and_system_id (
   PortableServer::Servant servant,
-  const PortableServer::ObjectId &user_id,
-  const PortableServer::ObjectId &system_id,
+  PortableServer::ObjectId const &user_id,
+  PortableServer::ObjectId const &system_id,
   TAO::Portable_Server::Servant_Upcall &servant_upcall)
 {
   return this->active_policy_strategies_.servant_retention_strategy ()->
@@ -2386,8 +2386,8 @@ TAO_Root_POA::allow_multiple_activations () const
 
 void
 TAO_Root_POA::post_invoke_servant_cleanup(
-  const PortableServer::ObjectId &system_id,
-  const TAO::Portable_Server::Servant_Upcall &servant_upcall)
+  PortableServer::ObjectId const &system_id,
+  TAO::Portable_Server::Servant_Upcall const &servant_upcall)
 {
   this->active_policy_strategies_.request_processing_strategy ()->
     post_invoke_servant_cleanup (system_id, servant_upcall);
@@ -2445,7 +2445,7 @@ TAO_Root_POA::exit ()
 bool
 TAO_Root_POA::validate_lifespan (
   CORBA::Boolean is_persistent,
-  const TAO::Portable_Server::Temporary_Creation_Time& creation_time) const
+  TAO::Portable_Server::Temporary_Creation_Time const& creation_time) const
 {
   return this->active_policy_strategies_.lifespan_strategy()->
     validate (is_persistent, creation_time);
@@ -2483,7 +2483,7 @@ TAO_Root_POA::server_protocol ()
 
 void
 TAO_Root_POA::Key_To_Object_Params::set (PortableServer::ObjectId_var &system_id,
-                                         const char *type_id,
+                                         char const *type_id,
                                          TAO_ServantBase *servant,
                                          CORBA::Boolean collocated,
                                          CORBA::Short priority,
@@ -2505,7 +2505,7 @@ TAO_Root_POA::waiting_servant_deactivation () const
 }
 
 void
-TAO_Root_POA::ort_adapter_factory_name (const char *name)
+TAO_Root_POA::ort_adapter_factory_name (char const *name)
 {
   TAO_POA_Static_Resources::instance ()->ort_adapter_factory_name_ =
     name;
@@ -2523,19 +2523,19 @@ TAO_Root_POA::check_state ()
   this->active_policy_strategies_.lifespan_strategy ()->check_state ();
 }
 
-const char *
+char const *
 TAO_Root_POA::ort_adapter_factory_name ()
 {
   return TAO_POA_Static_Resources::instance ()->ort_adapter_factory_name_.c_str();
 }
 
 void
-TAO_Root_POA::imr_client_adapter_name (const char *name)
+TAO_Root_POA::imr_client_adapter_name (char const *name)
 {
   TAO_POA_Static_Resources::instance ()->imr_client_adapter_name_ = name;
 }
 
-const char *
+char const *
 TAO_Root_POA::imr_client_adapter_name ()
 {
   return TAO_POA_Static_Resources::instance ()->imr_client_adapter_name_.c_str();
@@ -2615,13 +2615,13 @@ TAO_Root_POA::poa_deactivated_hook ()
 
 void
 TAO_Root_POA::servant_activated_hook (PortableServer::Servant,
-                                      const PortableServer::ObjectId&)
+                                      PortableServer::ObjectId const&)
 {
 }
 
 void
 TAO_Root_POA::servant_deactivated_hook (PortableServer::Servant,
-                                        const PortableServer::ObjectId&)
+                                        PortableServer::ObjectId const&)
 {
 }
 

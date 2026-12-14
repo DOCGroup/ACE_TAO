@@ -50,7 +50,7 @@ TAO_ECG_Mcast_Gateway::init (int argc, ACE_TCHAR* argv[])
 
   while (arg_shifter.is_anything_left ())
     {
-      const ACE_TCHAR *arg = arg_shifter.get_current ();
+      ACE_TCHAR const *arg = arg_shifter.get_current ();
 
       if (ACE_OS::strcasecmp (arg, ACE_TEXT ("-ECGService")) == 0)
         {
@@ -58,7 +58,7 @@ TAO_ECG_Mcast_Gateway::init (int argc, ACE_TCHAR* argv[])
 
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR* opt = arg_shifter.get_current ();
+              ACE_TCHAR const* opt = arg_shifter.get_current ();
               if (ACE_OS::strcasecmp (opt, ACE_TEXT ("receiver")) == 0)
                 this->service_type_ = ECG_MCAST_RECEIVER;
               else if (ACE_OS::strcasecmp (opt, ACE_TEXT ("sender")) == 0)
@@ -84,7 +84,7 @@ TAO_ECG_Mcast_Gateway::init (int argc, ACE_TCHAR* argv[])
 
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR* opt = arg_shifter.get_current ();
+              ACE_TCHAR const* opt = arg_shifter.get_current ();
               if (ACE_OS::strcasecmp (opt, ACE_TEXT ("basic")) == 0)
                 this->address_server_type_ = ECG_ADDRESS_SERVER_BASIC;
               else if (ACE_OS::strcasecmp (opt, ACE_TEXT ("source")) == 0)
@@ -122,7 +122,7 @@ TAO_ECG_Mcast_Gateway::init (int argc, ACE_TCHAR* argv[])
 
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR* opt = arg_shifter.get_current ();
+              ACE_TCHAR const* opt = arg_shifter.get_current ();
               if (ACE_OS::strcasecmp (opt, ACE_TEXT ("basic")) == 0)
                 this->handler_type_ = ECG_HANDLER_BASIC;
               else if (ACE_OS::strcasecmp (opt, ACE_TEXT ("complex")) == 0)
@@ -148,7 +148,7 @@ TAO_ECG_Mcast_Gateway::init (int argc, ACE_TCHAR* argv[])
 
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR* opt = arg_shifter.get_current ();
+              ACE_TCHAR const* opt = arg_shifter.get_current ();
               unsigned long tmp = ACE_OS::strtoul (opt, nullptr, 0) & 0xff;
               this->ttl_value_ = static_cast<u_char> (tmp);
               arg_shifter.consume_arg ();
@@ -208,8 +208,8 @@ TAO_ECG_Mcast_Gateway::init (int argc, ACE_TCHAR* argv[])
 }
 
 int
-TAO_ECG_Mcast_Gateway::init (const char * address_server_arg,
-                             const Attributes & attr)
+TAO_ECG_Mcast_Gateway::init (char const * address_server_arg,
+                             Attributes const & attr)
 {
   this->address_server_arg_.set (address_server_arg);
 
@@ -226,9 +226,9 @@ TAO_ECG_Mcast_Gateway::init (const char * address_server_arg,
 
 int
 TAO_ECG_Mcast_Gateway::init (
-    const RtecEventChannelAdmin::ConsumerQOS & consumer_qos,
-    const char * address_server_arg,
-    const Attributes & attributes)
+    RtecEventChannelAdmin::ConsumerQOS const & consumer_qos,
+    char const * address_server_arg,
+    Attributes const & attributes)
 {
   this->consumer_qos_ = consumer_qos;
   return this->init (address_server_arg,
@@ -353,7 +353,7 @@ TAO_ECG_Mcast_Gateway::init_endpoint ()
 PortableServer::ServantBase *
 TAO_ECG_Mcast_Gateway::init_address_server ()
 {
-  const char * address_server_arg =
+  char const * address_server_arg =
     (this->address_server_arg_.length ())
     ? this->address_server_arg_.c_str () : nullptr;
 
@@ -415,9 +415,9 @@ TAO_ECG_Mcast_Gateway::init_handler (TAO_ECG_Dgram_Handler *receiver,
 {
   TAO_ECG_Refcounted_Handler handler;
 
-  const ACE_TCHAR * nic =
+  ACE_TCHAR const * nic =
     (this->nic_.length ()) ? this->nic_.c_str () : nullptr;
-  const char * address_server_arg =
+  char const * address_server_arg =
     (this->address_server_arg_.length ())
     ? this->address_server_arg_.c_str () : nullptr;
 

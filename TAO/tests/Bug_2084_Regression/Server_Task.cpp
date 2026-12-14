@@ -72,11 +72,11 @@ Server_Task::svc ()
 
      ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
    }
- catch (const CORBA::BAD_INV_ORDER&)
+ catch (CORBA::BAD_INV_ORDER const&)
    {
       // Periodically we get a bad inv order on fast machines. This false negative is safe to ignore.
    }
- catch (const CORBA::Exception& ex)
+ catch (CORBA::Exception const& ex)
    {
      ex._tao_print_exception ("Exception caught:");
      return 1;

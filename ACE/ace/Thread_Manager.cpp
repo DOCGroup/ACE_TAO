@@ -377,7 +377,7 @@ ACE_Thread_Manager::ACE_Thread_Manager (size_t prealloc,
   ACE_TRACE ("ACE_Thread_Manager::ACE_Thread_Manager");
 }
 
-ACE_Thread_Manager::ACE_Thread_Manager (const ACE_Condition_Attributes &attributes,
+ACE_Thread_Manager::ACE_Thread_Manager (ACE_Condition_Attributes const &attributes,
                                         size_t prealloc,
                                         size_t lwm,
                                         size_t inc,
@@ -577,7 +577,7 @@ ACE_Thread_Manager::spawn_i (ACE_THR_FUNC func,
                              void *stack,
                              size_t stack_size,
                              ACE_Task_Base *task,
-                             const char **thr_name)
+                             char const **thr_name)
 {
   // First, threads created by Thread Manager should not be daemon threads.
   // Using assertion is probably a bit too strong.  However, it helps
@@ -692,7 +692,7 @@ ACE_Thread_Manager::spawn (ACE_THR_FUNC func,
                            int grp_id,
                            void *stack,
                            size_t stack_size,
-                           const char **thr_name)
+                           char const **thr_name)
 {
   ACE_TRACE ("ACE_Thread_Manager::spawn");
 
@@ -733,7 +733,7 @@ ACE_Thread_Manager::spawn_n (size_t n,
                              ACE_hthread_t thread_handles[],
                              void *stack[],
                              size_t stack_size[],
-                             const char *thr_name[])
+                             char const *thr_name[])
 {
   ACE_TRACE ("ACE_Thread_Manager::spawn_n");
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
@@ -776,7 +776,7 @@ ACE_Thread_Manager::spawn_n (ACE_thread_t thread_ids[],
                              size_t stack_size[],
                              ACE_hthread_t thread_handles[],
                              ACE_Task_Base *task,
-                             const char *thr_name[])
+                             char const *thr_name[])
 {
   ACE_TRACE ("ACE_Thread_Manager::spawn_n");
   ACE_MT (ACE_GUARD_RETURN (ACE_Thread_Mutex, ace_mon, this->lock_, -1));
@@ -1706,7 +1706,7 @@ ACE_Thread_Manager::exit (ACE_THR_FUNC_RETURN status, bool do_thread_exit)
 
 // Wait for all the threads to exit.
 int
-ACE_Thread_Manager::wait (const ACE_Time_Value *timeout,
+ACE_Thread_Manager::wait (ACE_Time_Value const *timeout,
                           bool abandon_detached_threads,
                           bool use_absolute_time)
 {

@@ -30,7 +30,7 @@ Test_Small_Union::~Test_Small_Union ()
   this->opname_ = 0;
 }
 
-const char *
+char const *
 Test_Small_Union::opname () const
 {
   return this->opname_;
@@ -47,7 +47,7 @@ Test_Small_Union::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  const Param_Test::Small_Union *tmp = 0;
+  Param_Test::Small_Union const *tmp = 0;
   req->return_value () >>= tmp;
   this->ret_ = new Param_Test::Small_Union (*tmp);
 
@@ -73,11 +73,11 @@ Test_Small_Union::init_parameters (Param_Test_ptr objref)
       this->reset_parameters ();
       return 0;
     }
-  catch (const CORBA::SystemException& sysex)
+  catch (CORBA::SystemException const& sysex)
     {
       sysex._tao_print_exception ("System Exception doing make_coffee");
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "An exception caught in make_coffee");
@@ -125,7 +125,7 @@ Test_Small_Union::run_sii_test (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Small_Union::run_sii_test\n");
     }

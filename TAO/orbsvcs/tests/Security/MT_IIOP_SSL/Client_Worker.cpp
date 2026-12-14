@@ -25,7 +25,7 @@ Client_Worker::validate_connection ()
             ACE_DEBUG (( LM_DEBUG,
                          "******** VALIDATED *******\n"));
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
         }
    }
@@ -51,7 +51,7 @@ Client_Worker::svc ()
                          i));
          }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ACE_ERROR ((LM_ERROR,
                   "(%P|%t) Got an exception\n"));

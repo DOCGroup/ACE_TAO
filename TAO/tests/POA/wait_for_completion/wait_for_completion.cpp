@@ -40,7 +40,7 @@ test_i::destroy_poa ()
 PortableServer::POA_ptr
 init_orb (int argc,
           ACE_TCHAR **argv,
-          const char *orb_name,
+          char const *orb_name,
           CORBA::ORB_ptr &orb_ptr)
 {
   // Initialize the ORB first.
@@ -101,12 +101,12 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
           test_object->destroy_poa ();
         }
-      catch (const CORBA::BAD_INV_ORDER& )
+      catch (CORBA::BAD_INV_ORDER const& )
         {
           // This is the correct exception! Ignore
           expected_exception_raised = 1;
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception (
             "Exception caught of incorrect type");
@@ -129,7 +129,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       orb1->destroy ();
       orb2->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Unexpected exception caught");
       return -1;

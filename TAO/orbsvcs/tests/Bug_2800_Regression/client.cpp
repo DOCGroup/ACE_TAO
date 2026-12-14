@@ -3,7 +3,7 @@
 #include "ace/Get_Opt.h"
 
 
-const ACE_TCHAR *ior = ACE_TEXT("file://shutdown.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://shutdown.ior");
 bool shutdown_nsmain = false;
 
 int
@@ -82,7 +82,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
           hello->shutdown ();
         }
-      catch (const CosNaming::NamingContext::CannotProceed&)
+      catch (CosNaming::NamingContext::CannotProceed const&)
         {
           ACE_DEBUG ((LM_DEBUG, "Caught correct exception\n"));
         }
@@ -101,7 +101,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       orb->shutdown ();
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

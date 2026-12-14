@@ -20,11 +20,11 @@
 
 #include "ace/Reactor.h"
 
-const ACE_TCHAR * IMR_ACTIVATOR_SERVICE_NAME =
+ACE_TCHAR const * IMR_ACTIVATOR_SERVICE_NAME =
   ACE_TEXT("TAOImRActivator");
-const ACE_TCHAR * IMR_ACTIVATOR_DISPLAY_NAME =
+ACE_TCHAR const * IMR_ACTIVATOR_DISPLAY_NAME =
   ACE_TEXT("TAO Implementation Repository Activator");
-const ACE_TCHAR * IMR_ACTIVATOR_DESCRIPTION =
+ACE_TCHAR const * IMR_ACTIVATOR_DESCRIPTION =
   ACE_TEXT("Implementation Repository Activator service for TAO");
 
 /**
@@ -93,15 +93,15 @@ Activator_NT_Service::svc ()
         if (status != -1)
             return 0;
     }
-  catch (const CORBA::SystemException& sysex)
+  catch (CORBA::SystemException const& sysex)
     {
       sysex._tao_print_exception (IMR_ACTIVATOR_DISPLAY_NAME);
     }
-  catch (const CORBA::UserException& userex)
+  catch (CORBA::UserException const& userex)
     {
       userex._tao_print_exception (IMR_ACTIVATOR_DISPLAY_NAME);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (IMR_ACTIVATOR_DISPLAY_NAME);
     }

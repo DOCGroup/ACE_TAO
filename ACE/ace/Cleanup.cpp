@@ -41,7 +41,7 @@ ACE_Cleanup_Info_Node::ACE_Cleanup_Info_Node ()
 ACE_Cleanup_Info_Node::ACE_Cleanup_Info_Node (void *object,
                                               ACE_CLEANUP_FUNC cleanup_hook,
                                               void *param,
-                                              const char *name)
+                                              char const *name)
   : object_ (object),
     cleanup_hook_ (cleanup_hook),
     param_ (param),
@@ -62,7 +62,7 @@ ACE_Cleanup_Info_Node::~ACE_Cleanup_Info_Node ()
 ACE_ALLOC_HOOK_DEFINE(ACE_Cleanup_Info_Node)
 
 bool
-ACE_Cleanup_Info_Node::operator== (const ACE_Cleanup_Info_Node &o) const
+ACE_Cleanup_Info_Node::operator== (ACE_Cleanup_Info_Node const &o) const
 {
   return o.object_ == this->object_
     && o.cleanup_hook_ == this->cleanup_hook_
@@ -70,7 +70,7 @@ ACE_Cleanup_Info_Node::operator== (const ACE_Cleanup_Info_Node &o) const
 }
 
 bool
-ACE_Cleanup_Info_Node::operator!= (const ACE_Cleanup_Info_Node &o) const
+ACE_Cleanup_Info_Node::operator!= (ACE_Cleanup_Info_Node const &o) const
 {
   return !(*this == o);
 }
@@ -82,7 +82,7 @@ int
 ACE_OS_Exit_Info::at_exit_i (void *object,
                              ACE_CLEANUP_FUNC cleanup_hook,
                              void *param,
-                             const char* name)
+                             char const* name)
 {
   // Return -1 and sets errno if unable to allocate storage.  Enqueue
   // at the head and dequeue from the head to get LIFO ordering.

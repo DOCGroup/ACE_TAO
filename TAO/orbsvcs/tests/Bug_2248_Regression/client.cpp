@@ -103,7 +103,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Client_i client_imp (manager.orb ());
       return client_imp.init ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught");
       return -1;
@@ -285,7 +285,7 @@ int Manager::write_to_files ()
 }
 
 int
-Manager::write_to_file (CORBA::Object_ptr ior, const ACE_TCHAR *ior_output_file)
+Manager::write_to_file (CORBA::Object_ptr ior, ACE_TCHAR const *ior_output_file)
 {
   CORBA::String_var iorref =
     this->orb_->object_to_string (ior);
@@ -316,7 +316,7 @@ Client_i::Client_i (CORBA::ORB_ptr orb)
 {
 }
 
-int run_remote_test (Simple_Server_ptr server, const ACE_TCHAR* execute_key)
+int run_remote_test (Simple_Server_ptr server, ACE_TCHAR const* execute_key)
 {
   char expected[1024], received[1024];
   if (execute_key)
@@ -344,11 +344,11 @@ int run_remote_test (Simple_Server_ptr server, const ACE_TCHAR* execute_key)
           ACE_OS::strcpy (received, s.in());
         }
     }
-  catch (const CORBA::TRANSIENT&)
+  catch (CORBA::TRANSIENT const&)
     {
       ACE_OS::strcpy (received, "CORBA::TRANSIENT");
     }
-  catch (const CORBA::COMM_FAILURE&)
+  catch (CORBA::COMM_FAILURE const&)
     {
       ACE_OS::strcpy (received, "CORBA::COMM_FAILURE");
     }
@@ -370,8 +370,8 @@ int run_remote_test (Simple_Server_ptr server, const ACE_TCHAR* execute_key)
 }
 
 int run_abort_test (Simple_Server_ptr server,
-                    const ACE_TCHAR* request_key,
-                    const ACE_TCHAR* execute_key)
+                    ACE_TCHAR const* request_key,
+                    ACE_TCHAR const* execute_key)
 {
   char expected[1024], received[1024];
   if (execute_key)
@@ -398,11 +398,11 @@ int run_abort_test (Simple_Server_ptr server,
           ACE_OS::strcpy (received, s.in());
         }
     }
-  catch (const CORBA::TRANSIENT&)
+  catch (CORBA::TRANSIENT const&)
     {
       ACE_OS::strcpy (received, "CORBA::TRANSIENT");
     }
-  catch (const CORBA::COMM_FAILURE&)
+  catch (CORBA::COMM_FAILURE const&)
     {
       ACE_OS::strcpy (received, "CORBA::COMM_FAILURE");
     }

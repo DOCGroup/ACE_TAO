@@ -45,7 +45,7 @@ class ACE_Export ACE_Thread_Mutex
 {
 public:
   /// Constructor.
-  ACE_Thread_Mutex (const ACE_TCHAR *name = nullptr,
+  ACE_Thread_Mutex (ACE_TCHAR const *name = nullptr,
                     ACE_mutexattr_t *attributes = nullptr);
 
   /// Implicitly destroy the mutex.
@@ -134,7 +134,7 @@ public:
   int tryacquire_write_upgrade ();
 
   /// Return the underlying mutex.
-  const ACE_thread_mutex_t &lock () const;
+  ACE_thread_mutex_t const &lock () const;
   ACE_thread_mutex_t &lock ();
 
   /// Dump the state of an object.

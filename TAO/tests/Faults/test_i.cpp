@@ -101,7 +101,7 @@ Middle_i::shutdown ()
     {
       this->server_->shutdown ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       // ignore them
     }

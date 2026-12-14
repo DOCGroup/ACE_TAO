@@ -39,7 +39,7 @@ public:
 
   /// Initialize the Server state - parsing arguments and waiting.
   /// interface_name is the name used to register the Servant.
-  int init (const char *servant_name,
+  int init (char const *servant_name,
             int argc,
             ACE_TCHAR *argv[]);
 
@@ -97,7 +97,7 @@ public:
   ~Client ();
 
   /// Initialize the client communication endpoint with server.
-  int init (const char *name,int argc, ACE_TCHAR *argv[]);
+  int init (char const *name,int argc, ACE_TCHAR *argv[]);
 
   /// Return the interface object pointer.
   InterfaceObj *operator-> () { return server_.in ();};

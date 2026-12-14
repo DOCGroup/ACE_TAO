@@ -105,7 +105,7 @@ Notifier_Handler::init (int argc,
       this->notifier_ =
          Event_Comm::Notifier::_narrow (notifier_obj.in ());
   }
- catch (const CORBA::Exception& ex)
+ catch (CORBA::Exception const& ex)
    {
      ex._tao_print_exception ("Notifier_Handler::init\n");
      return -1;
