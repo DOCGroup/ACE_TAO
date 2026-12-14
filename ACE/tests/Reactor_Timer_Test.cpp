@@ -274,7 +274,8 @@ run_main (int argc, ACE_TCHAR *[])
       // Reactor does *not* copy the timers, it just deletes the
       // existing timer queue ....
       r->timer_queue(tq.get());
-      // The reactor takes ownership of the timer queue.
+      // The reactor borrows the queue. Releasing it here leaves it
+      // allocated for the rest of the process without an owner.
       tq.release();
     }
 

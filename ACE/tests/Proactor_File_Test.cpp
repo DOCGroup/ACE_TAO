@@ -280,8 +280,6 @@ FileIOHandler::handle_write_file(ACE_Asynch_Write_File::Result const &result)
 }
 
 /// Handles timer expiration.
-/// @param tv The time value associated with the timer.
-/// @param act The completion token associated with the timer.
 void
 FileIOHandler::handle_time_out(ACE_Time_Value const & /*tv*/, void const * /*act*/)
 {
