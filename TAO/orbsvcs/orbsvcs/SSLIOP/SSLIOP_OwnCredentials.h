@@ -54,7 +54,6 @@ namespace TAO
       using _var_type = OwnCredentials_var;
       using _out_type = OwnCredentials_out;
 
-      /// Constructor
       OwnCredentials (::X509 *cert, ::EVP_PKEY *evp);
 
       static OwnCredentials_ptr _duplicate (OwnCredentials_ptr obj);
@@ -67,9 +66,9 @@ namespace TAO
        * Methods required by the SecurityLevel3::Credentials
        * interface.
        */
-      //@{
+      /// @{
       SecurityLevel3::CredentialsType creds_type () override;
-      //@}
+      /// @}
 
       /**
        * @name SecurityLevel3::OwnCredentials Methods
@@ -77,13 +76,13 @@ namespace TAO
        * Methods required by the SecurityLevel3::OwnCredentials
        * interface.
        */
-      //@{
+      /// @{
       SecurityLevel3::CredsInitiator_ptr creds_initiator () override;
 
       SecurityLevel3::CredsAcceptor_ptr creds_acceptor () override;
 
       void release_credentials () override;
-      //@}
+      /// @}
 
     protected:
       /// Destructor

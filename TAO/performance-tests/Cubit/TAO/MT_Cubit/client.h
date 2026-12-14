@@ -45,7 +45,7 @@ public:
   /// destructor.
   ~Client_i () override;
 
-  /// Initialize the state of <Client_i>.
+  /// Initialize the state of @c Client_i.
   int init (int argc, ACE_TCHAR *argv[]);
 
   /// Run the tests.

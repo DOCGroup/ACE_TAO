@@ -90,7 +90,7 @@ TAO_Notify_Lanes_Consumer_Client::initialize ()
 
   PortableServer::POA_var rt_poa = this->create_rt_poa ();
 
-  // Create a Consumer
+  // The POA retains the servant after implicit activation in init().
   this->consumer_ = new TAO_Notify_Lanes_Consumer (this->orb_objects_);
 
   // Initialize it.

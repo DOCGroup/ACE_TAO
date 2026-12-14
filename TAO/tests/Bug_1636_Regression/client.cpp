@@ -53,7 +53,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     ACE_DEBUG ((LM_DEBUG,"...done.\nTest passed.\n"));
 
-    // Finally destroy the ORB
+      // Finally destroy the ORB
     orb->destroy ();
   }
   catch (const CORBA::Exception& ex)

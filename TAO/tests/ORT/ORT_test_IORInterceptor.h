@@ -40,7 +40,7 @@ public:
    * virtual in the abstract base class.  They are the canonical
    * methods required for all IOR interceptors.
    */
-  //@{
+  /// @{
   /// Return the name of this IORInterceptor.
   char * name () override;
 
@@ -62,7 +62,7 @@ public:
       const PortableInterceptor::ObjectReferenceTemplateSeq & templates,
       PortableInterceptor::AdapterState state) override;
 
-  //@}
+  /// @}
 
 private:
   CORBA::Long establish_count_;

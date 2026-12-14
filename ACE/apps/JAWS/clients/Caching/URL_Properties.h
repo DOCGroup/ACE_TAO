@@ -33,7 +33,7 @@ public:
   /// ACE_WString.
   static size_t size (const ACE_WString &wstr);
 
-  /// Encode <wstr> into <buf> for network communication.
+  /// Encode @c wstr into @c buf for network communication.
   /// Return total octets consumed.
   static size_t encode (void *buf, const ACE_WString &wstr);
 
@@ -50,7 +50,7 @@ public:
  *
  * @brief Defines a property of a URL.
  *
- * A property contains a <name> and a <value>.
+ * A property contains a @c name and a @c value.
  * A URL may contain some properties and we can "locate"
  * the URL's we are looking for by examming URL for certain
  * properties that match our need.
@@ -82,23 +82,32 @@ public:
   /// Inequality operator.
   bool operator!= (const ACE_URL_Property &rhs) const;
 
-  // = Query property name.
+  /// @name Query property name
+  /// @{
   ACE_WString &name_rep ();
   const ACE_WString &name () const;
+  /// @}
 
-  // = Set property name.
+  /// @name Set property name
+  /// @{
   void name (const ACE_UINT16 *n);
   void name (const char *n);
+  /// @}
 
-  // = Query property value.
+  /// @name Query property value
+  /// @{
   ACE_WString &value_rep ();
   const ACE_WString &value () const;
+  /// @}
 
-  // = Set property value.
+  /// @name Set property value
+  /// @{
   void value (const ACE_UINT16 *v);
   void value (const char *v);
+  /// @}
 
-  // = Helper functions for encoding and decoding.
+  /// @name Encoding and decoding helpers
+  /// @{
   /// Returns memory size (in bytes) required to encode this object.
   size_t size () const;
 
@@ -111,6 +120,7 @@ public:
 
   /// Dump out this object for debug.
   void dump () const;
+  /// @}
 
 protected:
   /// Property name pointer.
@@ -128,8 +138,8 @@ using ACE_URL_Property_Seq = ACE_Array<ACE_URL_Property>;
  *
  * @brief Defines a URL offer.
  *
- * A URL offer is defined by a <url> and an
- * <ACE_URL_Property_Seq>.  An offer is stored at server end
+ * A URL offer is defined by a @c url and an
+ * @c ACE_URL_Property_Seq.  An offer is stored at server end
  * thru registering or reported back to querying client from the
  * sever.
  */
@@ -154,13 +164,17 @@ public:
   /// Inequality operator.
   bool operator!= (const ACE_URL_Offer &rhs) const;
 
-  // = Get URL string.
+  /// @name Get URL string
+  /// @{
   ACE_WString &url_rep ();
   const ACE_WString &url () const;
+  /// @}
 
-  // = Set URL.
+  /// @name Set URL
+  /// @{
   void url (const char *url);
   void url (const ACE_UINT16 *url);
+  /// @}
 
   /// Get properties of this offer.
   ACE_URL_Property_Seq &url_properties ();
@@ -169,7 +183,8 @@ public:
   /// copy of the passed in prop.
   void url_properties (const ACE_URL_Property_Seq &prop);
 
-  // = Helper functions for encoding and decoding.
+  /// @name Encoding and decoding helpers
+  /// @{
   /// Returns memory size (in bytes) required to encode this object.
   size_t size () const;
 
@@ -182,6 +197,7 @@ public:
 
   /// Dump this object for debug.
   void dump () const;
+  /// @}
 
 protected:
   /// URL of this offer.

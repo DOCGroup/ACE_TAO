@@ -27,7 +27,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**
- * @class TAO_LB_RoundRobin_Strategy
+ * @class TAO_LB_RoundRobin
  *
  * @brief "Round Robin" load balancing strategy
  *
@@ -46,7 +46,7 @@ public:
    *
    * Methods required by the CosLoadBalancing::Strategy interface.
    */
-  //@{
+  /// @{
   char * name () override;
 
   CosLoadBalancing::Properties * get_properties () override;
@@ -66,7 +66,7 @@ public:
   void analyze_loads (
       PortableGroup::ObjectGroup_ptr object_group,
       CosLoadBalancing::LoadManager_ptr load_manager) override;
-  //@}
+  /// @}
 
   /// Returns the default POA for this servant.
   PortableServer::POA_ptr _default_POA () override;
@@ -77,7 +77,6 @@ public:
   TAO_LB_RoundRobin & operator= (TAO_LB_RoundRobin &&) = delete;
 
 protected:
-  /// Destructor
   ~TAO_LB_RoundRobin () override;
 
 private:

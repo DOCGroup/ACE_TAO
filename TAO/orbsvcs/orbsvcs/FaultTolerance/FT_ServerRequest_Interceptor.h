@@ -48,10 +48,8 @@ namespace TAO
     , public virtual ::CORBA::LocalObject
   {
   public:
-    /// Constructor.
     FT_ServerRequest_Interceptor ();
 
-    /// Destructor.
     ~FT_ServerRequest_Interceptor () override;
 
     /**
@@ -62,7 +60,7 @@ namespace TAO
      * virtual in the abstract base class.  They are the canonical
      * methods required for all server request interceptors.
      */
-    //@{
+    /// @{
     /// Return the name of this ServerRequestinterceptor.
     char * name () override;
 

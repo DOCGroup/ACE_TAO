@@ -24,11 +24,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     policies[0] = root_poa->create_lifespan_policy(PortableServer::PERSISTENT);
     policies[1] = root_poa->create_id_assignment_policy(PortableServer::USER_ID);
 
-    // create the poa.
-    // for ORBUseIMR=1 -ORBDefaultInitRef corbaloc:iiop:<HOST>:<PORT>
-    // this will cause an access violation if no IMR server is found.
-    // The access violation WILL NOT HAPPEN if a POAManager is created and
-    // given as a parameter to create_POA (instead of a nil POAManager)
+      // create the poa.
+      // for ORBUseIMR=1 -ORBDefaultInitRef corbaloc:iiop:<HOST>:<PORT>
+      // this will cause an access violation if no IMR server is found.
+      // The access violation WILL NOT HAPPEN if a POAManager is created and
+      // given as a parameter to create_POA (instead of a nil POAManager)
     PortableServer::POA_var persistent_poa =
       root_poa->create_POA("myPoa", PortableServer::POAManager::_nil(), policies);
 
@@ -36,7 +36,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   }
   catch (const CORBA::Exception&)
   {
-    // ... normally print an error here
+      // ... normally print an error here
   }
 
   orb->destroy ();

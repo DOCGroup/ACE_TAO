@@ -1,7 +1,3 @@
-// There are two kinds of HTTP Responses in a proxy.
-// One is the kind you have to read in from the HTTP server.
-// The other is the kind you issue to the HTTP client.
-
 #ifndef HTTPU_HTTP_RESPONSE_HPP
 #define HTTPU_HTTP_RESPONSE_HPP
 
@@ -17,6 +13,7 @@
 #include "HTTPU/http_base.h"
 #include "HTTPU/parse_http_response.h"
 
+/// Represents an HTTP response read from a server or sent to a client.
 class HTTPU_Export HTTP_Response : public HTTP_Base
 {
 public:

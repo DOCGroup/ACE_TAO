@@ -53,7 +53,7 @@ public:
   PortableServer::POA_ptr _default_POA () override;
 
 private:
-  /// The ORB
+  /// The ORB.
   CORBA::ORB_var orb_;
 
   /// Target object, forward requests to it...

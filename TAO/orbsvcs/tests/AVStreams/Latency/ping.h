@@ -38,7 +38,7 @@ public:
                     TAO_AV_Callback *&callback) override;
 
 private:
-  /// The callback object...
+  /// The callback object.
   Ping_Recv_Callback callback_;
 };
 

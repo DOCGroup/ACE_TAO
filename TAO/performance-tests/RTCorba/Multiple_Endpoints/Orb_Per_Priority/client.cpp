@@ -29,11 +29,11 @@ public:
             CORBA::ORB_ptr,
             ACE_Barrier *before,
             ACE_Barrier *after);
-  // Set the test attributes.
 
+  /// Adds this client's throughput statistics to the aggregate.
   void accumulate_into (ACE_Throughput_Stats &throughput) const;
-  // Accumulate the throughput statistics into <throughput>
 
+  /// Outputs the accumulated statistics.
   void dump_stats (const ACE_TCHAR* msg,
                    ACE_High_Res_Timer::global_scale_factor_type gsf);
   // Accumulate the throughput statistics into <throughput>

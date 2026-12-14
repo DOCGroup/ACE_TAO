@@ -77,9 +77,8 @@ public:
       CosNotifyChannelAdmin::ChannelID_out id,
       const char* name);
 
-  //////////////////////////
-  // The following methods are for
-  // unit testing and debugging
+  /// @name Unit testing and debugging
+  /// @{
 
   /// Use the registered Topology_Factory to create a loader, and
   /// load the topology. If no Topology_Factory is registered
@@ -146,6 +145,7 @@ protected:
 
   ::CosNotifyChannelAdmin::EventChannel_ptr get_event_channel (
       CosNotifyChannelAdmin::ChannelID id) override;
+  /// @}
 
 private:
   using TAO_Notify_EventChannel_Container = TAO_Notify_Container_T<TAO_Notify_EventChannel>;

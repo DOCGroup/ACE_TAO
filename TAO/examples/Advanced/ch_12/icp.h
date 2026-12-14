@@ -19,12 +19,12 @@ extern "C"
   int ICP_online (unsigned long id);   // Add device
   int ICP_offline (unsigned long id);  // Remove device
 
-  // Get attribute
+  /// Gets an attribute.
   int ICP_get (unsigned long id,
                const char * attr,
                void *value,
                size_t len);
-  // Set attribute
+  /// Set attribute.
   int ICP_set (unsigned long id,
                const char *attr,
                const void *value);

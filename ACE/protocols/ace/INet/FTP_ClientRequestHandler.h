@@ -77,7 +77,7 @@ namespace ACE
 
               virtual std::istream& handle_get_request (const URL& url, bool binary=true);
 /*
-              virtual std::ostream& start_put_request (const URL& url, bool binary=true);
+              virtual std::ostream& start_put_request (URL const& url, bool binary=true);
 
               virtual bool finish_put_request ();
 */

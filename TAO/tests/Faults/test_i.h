@@ -13,6 +13,7 @@
 
 #include "testS.h"
 
+/// Callback servant used to notify the client during server-failure tests.
 class Callback_i
   : public virtual POA_Callback
 {

@@ -134,11 +134,11 @@ int Client_Task::svc ()
         {
           try
           {
-            // Following call will fail if the problem is not fixed.
+              // Following call will fail if the problem is not fixed.
 
-            // Because we are using TRANSIENT objects with the SYSTEM_ID policy
-            // the object keys won't match so the POA won't be able to dispatch locally.
-            // This wouldn't work with 'direct' collocation strategy but the default is 'through poa'.
+              // Because we are using TRANSIENT objects with the SYSTEM_ID policy
+              // the object keys won't match so the POA won't be able to dispatch locally.
+              // This wouldn't work with 'direct' collocation strategy but the default is 'through poa'.
             server->myMethod ();
           }
           catch (const CORBA::Exception& ex)

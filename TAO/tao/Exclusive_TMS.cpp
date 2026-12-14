@@ -152,12 +152,13 @@ TAO_Exclusive_TMS::idle_after_reply ()
   // transport no one can.
   if (this->transport_ != nullptr)
   {
-    // let WS know we're finished
+      // Let WS know we're finished.
     this->transport_->wait_strategy ()->finished_request ();
 
     (void) this->transport_->make_idle ();
   }
 
+  // The send completion path will idle the transport if it is still active.
   return true;
 }
 

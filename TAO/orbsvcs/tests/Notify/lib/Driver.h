@@ -33,7 +33,6 @@ class TAO_Notify_Tests_Worker : public ACE_Task_Base
 {
 public:
   TAO_Notify_Tests_Worker ();
-  // ctor
 
   /// Set the command builder.
   void command_builder (TAO_Notify_Tests_Command_Builder* cmd_builder);
@@ -85,7 +84,6 @@ private:
 class TAO_NOTIFY_TEST_Export TAO_Notify_Tests_Driver : public TAO_Notify_Tests_Driver_Base
 {
 public:
-  /// Constructor
   TAO_Notify_Tests_Driver ();
 
   /// Destructor

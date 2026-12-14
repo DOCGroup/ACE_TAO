@@ -1,4 +1,3 @@
-// ============================================================================
 /**
  * @file CORBA_macros.h
  *
@@ -11,9 +10,6 @@
  *  @author Aniruddha Gokhale  <gokhale@sahyadri.research.bell-labs.com>
  *  @author Carlos O'Ryan  <coryan@uci.edu>, et al.
  */
-// ============================================================================
-
-// Macros for handling CORBA exceptions.
 
 #ifndef ACE_CORBA_MACROS_H
 #define ACE_CORBA_MACROS_H

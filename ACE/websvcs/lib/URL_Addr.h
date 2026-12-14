@@ -58,7 +58,7 @@ public:
 
   /**
    * Write the address in the scheme specific representation.
-   * <flags> provides control over scheme specific features (such as
+   * @a flags provides control over scheme specific features (such as
    * using numeric vs. fully qualified host names).
    */
   virtual int addr_to_string (ACE_TCHAR *s,
@@ -121,7 +121,6 @@ class ACE_Mailto_Addr;
 class ACE_WEBSVCS_Export ACE_URL_Addr_Visitor
 {
 public:
-  /// Destructor
   virtual ~ACE_URL_Addr_Visitor ();
 
   /**
@@ -156,7 +155,6 @@ public:
 class ACE_WEBSVCS_Export ACE_HTTP_Addr : public ACE_URL_Addr
 {
 public:
-  /// Constructor
   ACE_HTTP_Addr ();
 
   /// Construct an HTTP URL from the host, path, query and port.
@@ -259,7 +257,6 @@ private:
 class ACE_WEBSVCS_Export ACE_FTP_Addr : public ACE_URL_Addr
 {
 public:
-  /// Constructor
   ACE_FTP_Addr ();
 
   /// Construct an FTP URL from the host_name, the path, the username
@@ -342,7 +339,6 @@ private:
 class ACE_WEBSVCS_Export ACE_Mailto_Addr : public ACE_URL_Addr
 {
 public:
-  /// Constructor
   ACE_Mailto_Addr ();
 
   /// Construct an FTP URL from the host, path and headers.

@@ -1,11 +1,9 @@
-
-//=============================================================================
 /**
  *  @file    Thread_Pool_Test.cpp
  *
- *   This test program illustrates how the <ACE_Task>
+ *   This test program illustrates how the @c ACE_Task
  *   synchronization mechanisms work in conjunction with the
- *   <ACE_Thread_Manager>.  If the <manual> flag is set input comes
+ *   @c ACE_Thread_Manager.  If the @a manual flag is set input comes
  *   from stdin until the user enters a return -- otherwise, the
  *   input is generated automatically.  All worker threads shutdown
  *   when (1) they receive a message block of length 0 or (2) the
@@ -15,8 +13,6 @@
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author and Prashant Jain <pjain@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/Task.h"
@@ -36,21 +32,20 @@ static int manual = 0;
 /**
  * @class Thread_Pool
  *
- * @brief Defines a thread pool abstraction based on the <ACE_Task>.
+ * @brief Defines a thread pool abstraction based on the @c ACE_Task.
  */
 class Thread_Pool : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
-  /// Create the thread pool containing <n_threads>.
+  /// Create the thread pool containing @a n_threads.
   Thread_Pool (int n_threads);
 
-  /// Destructor...
   ~Thread_Pool () override;
 
   /**
    * Activate the task's thread pool, produce the messages that are
    * consumed by the threads in the thread pool, and demonstate how to
-   * shutdown using the <ACE_Message_Queue::deactivate> method.
+   * shutdown using the @c ACE_Message_Queue::deactivate method.
    */
   int test_queue_deactivation_shutdown ();
 
@@ -62,11 +57,11 @@ public:
    */
   int test_empty_message_shutdown ();
 
-  /// Iterate <n_iterations> time printing off a message and "waiting"
+  /// Iterate @c n_iterations time printing off a message and "waiting"
   /// for all other threads to complete this iteration.
   int svc () override;
 
-  /// Allows the producer to pass messages to the <Thread_Pool>.
+  /// Allows the producer to pass messages to the @c Thread_Pool.
   int put (ACE_Message_Block *mb,
                    ACE_Time_Value *tv = nullptr) override;
 
@@ -79,7 +74,7 @@ private:
   /// Close hook.
   int close (u_long) override;
 
-  /// Serialize access to <ACE_Message_Block> reference count, which
+  /// Serialize access to @c ACE_Message_Block reference count, which
   /// will be decremented by multiple threads.
   ACE_Lock_Adapter<ACE_Thread_Mutex> lock_adapter_;
 

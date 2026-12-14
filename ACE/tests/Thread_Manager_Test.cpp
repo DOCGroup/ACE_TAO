@@ -1,16 +1,13 @@
-
-//=============================================================================
 /**
  *  @file    Thread_Manager_Test.cpp
  *
  *    This program tests the group management mechanisms provided by
- *    the <ACE_Thread_Manager>, including the group signal handling,
+ *    the @c ACE_Thread_Manager, including the group signal handling,
  *    group suspension and resumption, and cooperative thread
  *    cancellation mechanisms.
  *
  *  @author Prashant Jain <pjain@cs.wustl.edu> and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/Thread_Manager.h"

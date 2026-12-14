@@ -28,7 +28,6 @@
 
 #include "asnmp/asn1.h"                       // ASN.1 header file
 
-//--------------[ well known trap ids ]-----------------------------------
 /**
  * @class snmpTrapsOid
  *
@@ -90,8 +89,6 @@ public:
   SnmpSyntax& operator=( SnmpSyntax &val) override { return snmpTrapsOid::operator=(val); }
 };
 
-
-// SMI LinkUp Oid
 /**
  * @class linkUpOid
  *

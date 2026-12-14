@@ -73,7 +73,6 @@ class TAO_AV_Export TAO_Basic_StreamCtrl
     public virtual TAO_PropertySet
 {
 public:
-  /// Default Constructor
   TAO_Basic_StreamCtrl ();
   TAO_Basic_StreamCtrl (TAO_Basic_StreamCtrl const &) = delete;
   TAO_Basic_StreamCtrl (TAO_Basic_StreamCtrl &&) = delete;
@@ -119,7 +118,6 @@ public:
                             CORBA::Object_ptr flow_connection) override;
 
 protected:
-  /// Destructor.
   ~TAO_Basic_StreamCtrl () override;
 
 
@@ -199,14 +197,12 @@ class TAO_AV_Export TAO_StreamCtrl
     public virtual TAO_Basic_StreamCtrl
 {
 public:
-  /// Default Constructor
   TAO_StreamCtrl ();
   TAO_StreamCtrl (TAO_StreamCtrl const &) = delete;
   TAO_StreamCtrl (TAO_StreamCtrl &&) = delete;
   TAO_StreamCtrl &operator= (TAO_StreamCtrl const &) = delete;
   TAO_StreamCtrl &operator= (TAO_StreamCtrl &&) = delete;
 
-  /// virtual destructor.
   ~TAO_StreamCtrl () override;
 
   /// Stop the transfer of data of the stream
@@ -299,14 +295,12 @@ public:
     Peer_Interface interface_;
   };
 
-  /// Default constructor.
   TAO_MCastConfigIf ();
   TAO_MCastConfigIf (TAO_MCastConfigIf const &) = delete;
   TAO_MCastConfigIf (TAO_MCastConfigIf &&) = delete;
   TAO_MCastConfigIf &operator= (TAO_MCastConfigIf const &) = delete;
   TAO_MCastConfigIf &operator= (TAO_MCastConfigIf &&) = delete;
 
-  /// Dtor
   ~TAO_MCastConfigIf ();
 
   CORBA::Boolean set_peer (CORBA::Object_ptr peer,
@@ -345,7 +339,6 @@ protected:
 class TAO_AV_Export TAO_AV_QoS
 {
 public:
-  /// constructor.
   TAO_AV_QoS ();
   TAO_AV_QoS (TAO_AV_QoS const &) = delete;
   TAO_AV_QoS (TAO_AV_QoS &&) = delete;
@@ -470,7 +463,6 @@ class TAO_AV_Export TAO_StreamEndPoint
     public virtual TAO_Base_StreamEndPoint
 {
 public:
-  /// Constructor
   TAO_StreamEndPoint ();
   TAO_StreamEndPoint (TAO_StreamEndPoint const &) = delete;
   TAO_StreamEndPoint (TAO_StreamEndPoint &&) = delete;
@@ -535,7 +527,6 @@ public:
   /// Used to set a unique id for packets sent by this streamendpoint
   void set_source_id (CORBA::Long source_id) override;
 
-  /// Destructor
   ~TAO_StreamEndPoint () override;
 
   CORBA::Boolean multiconnect (AVStreams::streamQoS &the_qos,
@@ -599,7 +590,6 @@ class TAO_AV_Export TAO_StreamEndPoint_A :
   public virtual TAO_StreamEndPoint
 {
 public:
-  /// Constructor
   TAO_StreamEndPoint_A ();
   TAO_StreamEndPoint_A (TAO_StreamEndPoint_A const &) = delete;
   TAO_StreamEndPoint_A (TAO_StreamEndPoint_A &&) = delete;
@@ -619,7 +609,6 @@ public:
   void disconnect_leaf (AVStreams::StreamEndPoint_B_ptr the_ep,
                         const AVStreams::flowSpec &theSpec) override;
 
-  /// Destructor
   ~TAO_StreamEndPoint_A () override;
 };
 
@@ -635,10 +624,7 @@ class TAO_AV_Export TAO_StreamEndPoint_B :
   public virtual POA_AVStreams::StreamEndPoint_B,
   public virtual TAO_StreamEndPoint
 {
-  // = DESCRIPTION
-  //     The "B" side of a streamendpoint
 public:
-  /// Constructor
   TAO_StreamEndPoint_B ();
   TAO_StreamEndPoint_B (TAO_StreamEndPoint_B const &) = delete;
   TAO_StreamEndPoint_B (TAO_StreamEndPoint_B &&) = delete;
@@ -649,7 +635,6 @@ public:
   CORBA::Boolean multiconnect (AVStreams::streamQoS &the_qos,
                                AVStreams::flowSpec &the_spec) override;
 
-  /// Destructor
   ~TAO_StreamEndPoint_B () override;
 };
 
@@ -663,7 +648,6 @@ class TAO_AV_Export TAO_VDev
    public virtual POA_AVStreams::VDev
 {
 public:
-  /// Default Constructor
   TAO_VDev ();
   TAO_VDev (TAO_VDev const &) = delete;
   TAO_VDev (TAO_VDev &&) = delete;
@@ -784,7 +768,6 @@ public:
   /// Not supported in the light profile, raises notsupported
   void remove_fdev (const char *flow_name) override;
 
-  /// Destructor
   ~TAO_MMDevice () override;
 
 protected:
@@ -828,7 +811,6 @@ class TAO_AV_Export TAO_FlowConnection
    public virtual TAO_PropertySet
 {
 public:
-  /// default constructor.
   TAO_FlowConnection ();
   TAO_FlowConnection (TAO_FlowConnection const &) = delete;
   TAO_FlowConnection (TAO_FlowConnection &&) = delete;
@@ -913,7 +895,6 @@ class TAO_AV_Export TAO_FlowEndPoint :
   public virtual TAO_Base_StreamEndPoint
 {
 public:
-  ///default constructor.
   TAO_FlowEndPoint ();
 
   TAO_FlowEndPoint (const char *flowname,
@@ -950,9 +931,8 @@ public:
   /// flowendpoint is.
   void related_sep (AVStreams::StreamEndPoint_ptr related_sep) override;
 
+  /// Returns the related flow connection.
   AVStreams::FlowConnection_ptr related_flow_connection () override;
-
-  // accessor for the related flow connection attribute.
 
   /// set method for the related flow connection attribute.
   void related_flow_connection (AVStreams::FlowConnection_ptr related_flow_connection) override;
@@ -960,7 +940,7 @@ public:
   /// returns the other flowendpoint to which this is connected.
   AVStreams::FlowEndPoint_ptr get_connected_fep () override;
 
-  //// use the specified flow protocol.
+  /// Uses the specified flow protocol.
   CORBA::Boolean use_flow_protocol (const char *fp_name,
                                     const CORBA::Any &fp_settings) override;
 
@@ -1059,7 +1039,6 @@ class TAO_AV_Export TAO_FlowProducer:
   public virtual TAO_FlowEndPoint
 {
 public:
-  /// default constructor
   TAO_FlowProducer ();
   TAO_FlowProducer (TAO_FlowProducer const &) = delete;
   TAO_FlowProducer (TAO_FlowProducer &&) = delete;
@@ -1119,7 +1098,6 @@ class TAO_AV_Export TAO_FlowConsumer :
   public virtual TAO_FlowEndPoint
 {
 public:
-  /// default constructor.
   TAO_FlowConsumer ();
   TAO_FlowConsumer (TAO_FlowConsumer const &) = delete;
   TAO_FlowConsumer (TAO_FlowConsumer &&) = delete;
@@ -1156,7 +1134,6 @@ class TAO_AV_Export TAO_MediaControl
   :public virtual POA_AVStreams::MediaControl
 {
 public:
-  /// default constructor
   TAO_MediaControl ();
   TAO_MediaControl (TAO_MediaControl const &) = delete;
   TAO_MediaControl (TAO_MediaControl &&) = delete;

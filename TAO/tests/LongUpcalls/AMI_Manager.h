@@ -37,13 +37,12 @@ public:
 
 private:
   Test::Controller_var controller_;
-  // The controller pointer
 
+  /// Number of milliseconds to run.
   CORBA::Long milliseconds_;
-  // The number of milliseconds.
 
+  /// ORB used for asynchronous calls.
   CORBA::ORB_var orb_;
-  // The orb
 };
 
 // ****************************************************************

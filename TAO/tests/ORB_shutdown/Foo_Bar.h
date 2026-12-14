@@ -5,7 +5,7 @@
 
 #include "TestS.h"
 
-/// Implement the Test::Hello interface
+/// Implements the Test::Foo interface.
 class Foo_Bar
   : public virtual POA_Test::Foo
 {

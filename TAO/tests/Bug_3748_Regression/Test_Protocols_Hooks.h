@@ -14,10 +14,8 @@
 class Test_Protocols_Hooks : public TAO_Protocols_Hooks
 {
 public:
-  /// Constructor
   Test_Protocols_Hooks () = default;
 
-  /// Destructor
   ~Test_Protocols_Hooks () override = default;
   Test_Protocols_Hooks (Test_Protocols_Hooks const &) = delete;
   Test_Protocols_Hooks (Test_Protocols_Hooks &&) = delete;
@@ -81,7 +79,7 @@ public:
    * implement the RTCORBA::Current interface, but it is faster for
    * some critical components.
    */
-  //@{
+  /// @{
   int get_thread_CORBA_priority (CORBA::Short &priority) override;
 
   int get_thread_native_priority (CORBA::Short &) override;
@@ -95,7 +93,7 @@ public:
   int restore_thread_CORBA_and_native_priority (CORBA::Short,
                                                 CORBA::Short) override;
 
-  //@}
+  /// @}
 
 private:
   CORBA::ULong failure_count_ {};

@@ -52,8 +52,8 @@ TAO_Codeset_Translator_Factory_T<NCS_TO_TCS>::tcs () const
   return this->translator_->tcs();
 }
 
-// Assign either a reference to teh existing translator or a new translator
-// for input CDR streams
+/// Assign either a reference to the existing translator or a new translator
+/// for input CDR streams
 template<class NCS_TO_TCS>
 void
 TAO_Codeset_Translator_Factory_T<NCS_TO_TCS>::assign (TAO_InputCDR *cdr) const
@@ -64,8 +64,8 @@ TAO_Codeset_Translator_Factory_T<NCS_TO_TCS>::assign (TAO_InputCDR *cdr) const
     }
 }
 
-// Assign either a reference to teh existing translator or a new translator
-// for input CDR streams
+/// Assign either a reference to the existing translator or a new translator
+/// for input CDR streams
 template<class NCS_TO_TCS>
 void
 TAO_Codeset_Translator_Factory_T<NCS_TO_TCS>::assign (TAO_OutputCDR *cdr) const

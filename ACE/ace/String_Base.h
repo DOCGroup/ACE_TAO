@@ -80,7 +80,6 @@ public:
     *  Default constructor.
     *
     *  @param the_allocator ACE_Allocator associated with string
-    *  @return Default ACE_String_Base string.
     */
   ACE_String_Base (ACE_Allocator *the_allocator = nullptr);
 
@@ -97,7 +96,6 @@ public:
    * @param the_allocator ACE_Allocator associated with string
    * @param release Allocator responsible(true)/not responsible(false) for
    *    freeing memory.
-   * @return ACE_String_Base containing const ACE_CHAR_T *s
    */
   ACE_String_Base (const ACE_CHAR_T *s,
                    ACE_Allocator *the_allocator = nullptr,
@@ -118,7 +116,6 @@ public:
    * @param the_allocator ACE_Allocator associated with string
    * @param release Allocator responsible(true)/not responsible(false) for
    *    freeing memory.
-   * @return ACE_String_Base containing const ACE_CHAR_T *s
    */
   ACE_String_Base (const ACE_CHAR_T *s,
                    size_type len,
@@ -129,7 +126,6 @@ public:
    *  Copy constructor.
    *
    *  @param s Input ACE_String_Base string to copy
-   *  @return Copy of input string @a s
    */
   ACE_String_Base (const ACE_String_Base <ACE_CHAR_T> &s);
 
@@ -138,7 +134,6 @@ public:
    *
    *  @param c Single input character.
    *  @param the_allocator ACE_Allocator associated with string
-   *  @return ACE_String_Base containing ACE_CHAR_T 'c'
    */
   ACE_String_Base (ACE_CHAR_T c, ACE_Allocator *the_allocator = nullptr);
 
@@ -153,7 +148,6 @@ public:
    *  @param len Amount of space to reserve for the string.
    *  @param c The array is filled with c's
    *  @param the_allocator ACE_Allocator associated with string
-   *  @return Empty ACE_String_Base with room for len CHARs
    */
   ACE_String_Base (size_type len,
                    ACE_CHAR_T c = 0,
@@ -291,7 +285,7 @@ public:
                                           size_type length = npos) const;
 
   /**
-   *  Same as <substring>.
+   *  Same as @c substring.
    *
    * @param offset Index of first desired character of the substring.
    * @param length How many characters to return starting at the offset.
@@ -603,17 +597,20 @@ template <class ACE_CHAR_T>
 class ACE_String_Base_Iterator
 {
 public:
-  // = std::iterator_traits typedefs/traits.
+  /// @name Iterator traits
+  /// @{
   using iterator_category = std::bidirectional_iterator_tag;
   using value_type = ACE_CHAR_T;
   using reference = ACE_CHAR_T &;
   using pointer = ACE_CHAR_T *;
   using difference_type = ptrdiff_t;
+  /// @}
 
   /**
    * Initializing constructor
    *
    * @param[in]       str         Target string for iterator.
+   * @param[in]       end         If nonzero, initialize at the end.
    */
   ACE_String_Base_Iterator (ACE_String_Base <ACE_CHAR_T> & str, int end = 0);
 
@@ -624,7 +621,6 @@ public:
    */
   ACE_String_Base_Iterator (const ACE_String_Base_Iterator <ACE_CHAR_T> & iter);
 
-  /// Destructor.
   ~ACE_String_Base_Iterator ();
 
   /**
@@ -730,17 +726,20 @@ template <class ACE_CHAR_T>
 class ACE_String_Base_Const_Iterator
 {
 public:
-  // = std::iterator_traits typedefs/traits.
+  /// @name Iterator traits
+  /// @{
   using iterator_category = std::bidirectional_iterator_tag;
   using value_type = const ACE_CHAR_T;
   using reference = const ACE_CHAR_T &;
   using pointer = const ACE_CHAR_T *;
   using difference_type = ptrdiff_t;
+  /// @}
 
   /**
    * Initializing constructor
    *
    * @param[in]       str         Target string for iterator.
+   * @param[in]       end         If nonzero, initialize at the end.
    */
   ACE_String_Base_Const_Iterator (const ACE_String_Base <ACE_CHAR_T> & str, int end = 0);
 
@@ -751,7 +750,6 @@ public:
    */
   ACE_String_Base_Const_Iterator (const ACE_String_Base_Const_Iterator <ACE_CHAR_T> & iter);
 
-  /// Destructor.
   ~ACE_String_Base_Const_Iterator ();
 
   /**

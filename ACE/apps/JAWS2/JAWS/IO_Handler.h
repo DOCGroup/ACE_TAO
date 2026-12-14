@@ -240,7 +240,6 @@ protected:
 class JAWS_Export JAWS_IO_Handler_Factory
 {
 public:
-  /// Destructor
   virtual ~JAWS_IO_Handler_Factory ();
 
   /// This creates a new JAWS_IO_Handler

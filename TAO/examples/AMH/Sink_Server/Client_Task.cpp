@@ -48,7 +48,7 @@ Client_Task::parse_args ()
             break;
           }
       }
-    // Indicates successful parsing of the command line
+  // Indicates successful parsing of the command line
     return 1;
 }
 

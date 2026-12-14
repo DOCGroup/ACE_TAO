@@ -43,8 +43,8 @@ class TAO_NotifyLog_Serv_Export TAO_NotifyLogFactory_i :
   public TAO_LogMgr_i
 {
 public:
-  //= Initialization and termination code.
-
+  /// @name Initialization and termination
+  /// @{
   /// Constructor - default.
   TAO_NotifyLogFactory_i ();
 
@@ -53,6 +53,7 @@ public:
 
   /// Destructor.
   ~TAO_NotifyLogFactory_i () override;
+  /// @}
 
   /// Activate this servant with the ORB and POA passed in.
   DsNotifyLogAdmin::NotifyLogFactory_ptr
@@ -76,8 +77,8 @@ public:
         CosNotification::QoSProperties const & initial_qos,
         CosNotification::AdminProperties const & initial_admin) override;
 
-
-  // = Methods from CosNotifyChannelAdmin::ConsumerAdmin.
+  /// @name CosNotifyChannelAdmin::ConsumerAdmin methods
+  /// @{
   CosNotifyChannelAdmin::AdminID MyID () override;
 
   CosNotifyChannelAdmin::EventChannel_ptr MyChannel () override;
@@ -126,13 +127,14 @@ public:
   CosNotifyFilter::Filter_ptr get_filter (CosNotifyFilter::FilterID) override;
   CosNotifyFilter::FilterIDSeq* get_all_filters () override;
   void remove_all_filters () override;
+  /// @}
 
 protected:
   CORBA::RepositoryId create_repositoryid () override;
 
   PortableServer::ServantBase * create_log_servant (DsLogAdmin::LogId id) override;
 
-  /// Our object ref. after <active>ation.
+  /// Our object reference after activation.
   DsLogAdmin::LogMgr_var log_mgr_;
 
   /// The Channel ID.

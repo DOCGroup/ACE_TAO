@@ -27,6 +27,13 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
+/**
+ * A wrapper class for the IDL-generated RT_Info operation descriptors.
+ *
+ * This class provides (re)initialization methods and a validity flag
+ * for the underlying IDL-generated RT_Info descriptor.
+ */
+
 struct TAO_RTSched_Export TAO_RT_Info_Ex
   : public RtecScheduler::RT_Info
   // = TITLE
@@ -47,17 +54,16 @@ struct TAO_RTSched_Export TAO_RT_Info_Ex
   // Destructor.
 
   void operator = (const RtecScheduler::RT_Info &);
-  // Assignment operator with an RT_Info on the RHS.
 
+  /// Resets output data members to initial values and removes tuples
+  /// corresponding to the reset flags.
   virtual void reset (u_long reset_flags);
-  // Resets output data members to initial values, and removes tuples
-  // corresponding to the reset flags.
 
+  /// Sets the info and underlying entry's enable states.
   virtual void enabled_state (RtecScheduler::RT_Info_Enabled_Type_t);
-  // Sets the info and underlying entry's enable states.
 
+  /// Returns the info's enable state.
   virtual RtecScheduler::RT_Info_Enabled_Type_t enabled_state ();
-  // Returns the info's enable state.
 };
 
 
@@ -108,7 +114,7 @@ struct TAO_RTSched_Export TAO_RT_Info_Tuple
 class TAO_RTSched_Export TAO_Reconfig_Scheduler_Entry
 {
 public:
-  // Info for DFS traversal, topological sort of call graph.
+  /// Info for DFS traversal, topological sort of call graph.
   enum DFS_Status {NOT_VISITED, VISITED, FINISHED};
 
   enum Tuple_Type {ORIGINAL = 0x01UL, PROPAGATED = 0x02UL};
@@ -397,13 +403,18 @@ private:
 class TAO_RTSched_Export TAO_Reconfig_Sched_Entry_Visitor
 {
 public:
-  /// Destructor.
   virtual ~TAO_Reconfig_Sched_Entry_Visitor ();
 
   /// Visit a Reconfig Scheduler Entry.
   virtual int visit (TAO_Reconfig_Scheduler_Entry &) = 0;
 };
 
+/**
+ * A scheduler entry visitor that resets nodes.
+ *
+ * This class resets each node it visits to an initial state
+ * prior to the first DFS traversal for topological sorting.
+ */
 
 class TAO_RTSched_Export TAO_RSE_Reset_Visitor :
   public TAO_Reconfig_Sched_Entry_Visitor
@@ -438,7 +449,6 @@ public:
 class TAO_RTSched_Export TAO_RT_Info_Tuple_Visitor
 {
 public:
-  /// Destructor.
   virtual ~TAO_RT_Info_Tuple_Visitor ();
 
   /// Visit a RT_Info tuple.
@@ -483,19 +493,6 @@ public:
 
 class TAO_RTSched_Export TAO_MUF_FAIR_Reconfig_Sched_Strategy
   : public TAO_Reconfig_Sched_Strategy_Base
-  // = TITLE
-  //   A scheduling strategy that implements the Maximum Urgency First
-  //   scheduling algorithm with Fair Admission of Indexed Rates
-  //   (FAIR).
-  //
-  // = DESCRIPTION
-  //   The strategy assigns static thread and global priority according
-  //   to operation criticality, assigns static subpriority according to
-  //   importance and then topological order, and assigns a dispatching
-  //   configuration with a minimum laxity dispatching queue for each
-  //   distinct criticality level.  It admits operation tuples in order
-  //   of ascending rate index, where the lowest rate for an operation
-  //   has index 0, the next higher rate has index 1, etc.
 {
 public:
   /**
@@ -535,23 +532,24 @@ public:
                             TAO_Reconfig_Scheduler_Entry &);
 };
 
+/**
+ * A scheduling strategy that implements the Boeing RMS-Dynamic
+ * scheduling algorithm, and the Honeywell MNO admission control
+ * algorithm.
+ *
+ * The strategy assigns static thread and global priority
+ * according to criticality and rate, assigns static subpriority
+ * according to importance and then topological order, and assigns
+ * a dispatching configuration with a static dispatching queue for
+ * each high criticality rate, and a single minimum laxity
+ * dispatching queue for all low criticality operations.  It
+ * admits the lowest rate-index tuple for each operation, then
+ * admits operations at their highest admissible rates in priority
+ * order.
+ */
+
 class TAO_RTSched_Export TAO_RMS_FAIR_Reconfig_Sched_Strategy
   : public TAO_Reconfig_Sched_Strategy_Base
-  // = TITLE
-  //   A scheduling strategy that implements the Boeing RMS-Dynamic
-  //   scheduling algorithm, and the Honeywell MNO admission control
-  //   algorithm.
-  //
-  // = DESCRIPTION
-  //   The strategy assigns static thread and global priority
-  //   according to criticality and rate, assigns static subpriority
-  //   according to importance and then topological order, and assigns
-  //   a dispatching configuration with a static dispatching queue for
-  //   each high criticality rate, and a single minimum laxity
-  //   dispatching queue for all low criticality operations.  It
-  //   admits the lowest rate-index tuple for each operation, then
-  //   admits operations at their highest admissible rates in priority
-  //   order.
 {
 public:
   /**
@@ -606,23 +604,24 @@ public:
                             TAO_Reconfig_Scheduler_Entry &);
 };
 
+/**
+ * A scheduling strategy that implements the Boeing RMS-Dynamic
+ * scheduling algorithm, and the Honeywell MNO admission control
+ * algorithm.
+ *
+ * The strategy assigns static thread and global priority
+ * according to criticality and rate, assigns static subpriority
+ * according to importance and then topological order, and assigns
+ * a dispatching configuration with a static dispatching queue for
+ * each high criticality rate, and a single minimum laxity
+ * dispatching queue for all low criticality operations.  It
+ * admits the lowest rate-index tuple for each operation, then
+ * admits operations at their highest admissible rates in priority
+ * order.
+ */
+
 class TAO_RTSched_Export TAO_RMS_MLF_Reconfig_Sched_Strategy
   : public TAO_Reconfig_Sched_Strategy_Base
-  // = TITLE
-  //   A scheduling strategy that implements the Boeing RMS-Dynamic
-  //   scheduling algorithm, and the Honeywell MNO admission control
-  //   algorithm.
-  //
-  // = DESCRIPTION
-  //   The strategy assigns static thread and global priority
-  //   according to criticality and rate, assigns static subpriority
-  //   according to importance and then topological order, and assigns
-  //   a dispatching configuration with a static dispatching queue for
-  //   each high criticality rate, and a single minimum laxity
-  //   dispatching queue for all low criticality operations.  It
-  //   admits the lowest rate-index tuple for each operation, then
-  //   admits operations at their highest admissible rates in priority
-  //   order.
 {
 public:
   /**

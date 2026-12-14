@@ -45,7 +45,7 @@ public:
   void test_double_method (Test::Timestamp send_time) override;
   void test_double_method_excep (::Messaging::ExceptionHolder *holder) override;
 
-  // = Other methods
+  /// Other methods
 
   void shutdown () override;
   void shutdown_excep (::Messaging::ExceptionHolder *holder) override;
