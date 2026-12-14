@@ -5,6 +5,7 @@
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "tao/Strategies/advanced_resource.h"
 
+/// Implements the Test interface defined in test.idl.
 class Test_i : public POA_Test
 {
 public:

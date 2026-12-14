@@ -14,6 +14,7 @@
 #include "orbsvcs/CosNamingC.h"
 #include "orbsvcs/Log/RTEventLogFactory_i.h"
 
+/// Implements the Telecom Log Service using the real-time Event Service.
 class RTEvent_Logging_Service
   : public ACE_Task_Base
 {

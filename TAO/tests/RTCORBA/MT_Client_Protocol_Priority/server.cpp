@@ -7,6 +7,7 @@
 #include "tao/Strategies/advanced_resource.h"
 #include "../check_supported_priorities.cpp"
 
+/// Implements the Test interface defined in test.idl.
 class Test_i : public POA_Test
 {
 public:

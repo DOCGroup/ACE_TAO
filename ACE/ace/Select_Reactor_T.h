@@ -291,6 +291,7 @@ public:
 
   /// Calls <remove_handler> for every signal in @a sigset.
   int remove_handler (const ACE_Sig_Set &sigset) override;
+  /// @}
 
   /// @name Suspend and resume handlers
   /// @{
@@ -509,8 +510,6 @@ public:
 
   /// Return the current owner of the thread.
   int owner (ACE_thread_t *) override;
-
-  /// @}
 
   /// @name Miscellaneous handler operations
   /// @{

@@ -20,6 +20,13 @@
 #pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
+/**
+ * @brief Implements the Load_Balancer::Object_Group_Factory IDL interface.
+ *
+ * The factory uses two hash maps to associate group IDs with the object
+ * groups it creates. One holds random-selection groups and the other holds
+ * round-robin groups.
+ */
 class  Object_Group_Factory_i :
   public virtual POA_Load_Balancer::Object_Group_Factory
 {

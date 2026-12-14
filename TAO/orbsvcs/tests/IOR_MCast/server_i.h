@@ -3,6 +3,7 @@
 
 #include "orbsvcs/IOR_Multicast.h"
 
+/// Sets up the server for the multicast IOR test.
 class Server_i
 {
 public:

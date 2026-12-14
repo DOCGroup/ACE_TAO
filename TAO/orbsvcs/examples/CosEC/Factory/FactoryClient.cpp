@@ -2,6 +2,7 @@
 #include "orbsvcs/CosNamingC.h"
 #include "ace/Log_Msg.h"
 
+/// Client for testing the CosEvent channel factory.
 class FactoryClient
 {
 public:

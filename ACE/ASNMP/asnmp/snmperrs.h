@@ -3,7 +3,11 @@
 /**
  *  @file    snmperrs.h
  *
- * Definition of error macros and error strings
+ * Definition of error macros and error strings.
+ *
+ * @par Negative ASNMP result and error return codes
+ * The library uses negative values for errors and callback reasons.
+ * SNMP_CLASS_SUCCESS is zero.
  */
 
 /*===================================================================
@@ -45,9 +49,6 @@
 #define SNMP_ERROR_NOT_WRITEABLE    17   // Mib Object not writeable
 #define SNMP_ERROR_INCONSIS_NAME    18   // Inconsistent naming used
 /// @}
-
-/// @name Negative ASNMP result and error return codes.
-/// @{
 
 /// @name General errors.
 /// @{
@@ -91,7 +92,6 @@
 /// @{
 #define SNMP_CLASS_SHUTDOWN               -23 // used for back door shutdown
 #define SNMP_INVALID_ARGS                 -24 // invalid args passed
-/// @}
 /// @}
 
 #ifdef INCLUDE_SNMP_ERR_STRINGS_

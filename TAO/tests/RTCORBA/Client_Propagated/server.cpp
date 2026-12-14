@@ -6,6 +6,7 @@
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "../check_supported_priorities.cpp"
 
+/// Implements the Test interface defined in test.idl.
 class Test_i : public POA_Test
 {
 public:

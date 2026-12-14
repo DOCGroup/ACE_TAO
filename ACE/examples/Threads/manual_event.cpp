@@ -21,6 +21,13 @@
 #if defined (ACE_HAS_THREADS)
 static ACE_Atomic_Op <ACE_Thread_Mutex, int> amount_of_work = 0;
 
+/**
+ * @brief One-shot barrier implemented with an ACE_Manual_Event.
+ *
+ * The Nth waiter signals the event and releases all waiting threads. The
+ * event stays signaled, so later waiters pass immediately. Use ACE_Barrier
+ * when the barrier must reset for another round.
+ */
 class Pseudo_Barrier
 {
 public:

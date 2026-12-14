@@ -7,6 +7,7 @@
 #include "ace/Get_Opt.h"
 #include "tao/PortableServer/Root_POA.h"
 
+/// Implements the Test interface defined in test.idl.
 class Test_i : public POA_Test
 {
 public:

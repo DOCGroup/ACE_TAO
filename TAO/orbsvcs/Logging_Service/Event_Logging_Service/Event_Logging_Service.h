@@ -16,6 +16,7 @@
 #include "orbsvcs/DsEventLogAdminC.h"
 #include "orbsvcs/Log/EventLogFactory_i.h"
 
+/// Implements the Event Telecom Log Service.
 class Event_Logging_Service
   : public ACE_Task_Base
 {

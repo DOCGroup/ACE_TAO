@@ -12,6 +12,17 @@
 #include "ace/RW_Thread_Mutex.h"
 #include "Peer_Router.h"
 
+/**
+ * @brief Routes messages between consumers and the event server's ACE_Stream.
+ *
+ * On the reader side, the router forwards messages upstream from supplier
+ * routers to the connected consumers. If a consumer sends data back, the
+ * writer side queues it for delivery downstream to the suppliers. A separate
+ * thread handles this uncommon path so it does not delay normal traffic.
+ *
+ * ACE_Stream invokes the task methods through base-class pointers, so the
+ * router can keep those methods protected.
+ */
 class Consumer_Router : public Peer_Router
 {
 public:

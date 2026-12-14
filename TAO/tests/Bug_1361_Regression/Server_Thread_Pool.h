@@ -3,6 +3,7 @@
 
 #include "TestC.h"
 
+/// Implements a server thread pool using ACE_Task.
 class Thread_Pool : public ACE_Task<ACE_SYNCH>
 {
 public:

@@ -4,6 +4,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_stdio.h"
 
+/// Implements the Test interface defined in test.idl.
 class Test_i : public POA_Test
 {
 public:

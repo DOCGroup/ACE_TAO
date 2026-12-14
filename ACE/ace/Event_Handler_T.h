@@ -103,6 +103,7 @@ public:
   int handle_timeout (const ACE_Time_Value &tv, const void *arg = nullptr) override;
   int handle_close (ACE_HANDLE fd, ACE_Reactor_Mask close_mask) override;
   int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0) override;
+  /// @}
 
   /// @name Get/set the operations handler
   /// @{
@@ -170,7 +171,6 @@ protected:
   // = Get/set underlying handle.
   SET_HANDLE set_handle_;
   GET_HANDLE get_handle_;
-  /// @}
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

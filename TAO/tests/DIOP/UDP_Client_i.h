@@ -14,6 +14,7 @@
 
 #include "UDPC.h"
 
+/// Encapsulates the UDP client in an ACE task.
 class UDP_Client_i
 : public ACE_Task_Base
 {

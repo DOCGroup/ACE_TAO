@@ -15,6 +15,7 @@
 #include "orbsvcs/DsLogAdminC.h"
 #include "orbsvcs/Log/BasicLogFactory_i.h"
 
+/// Implements the Basic Telecom Log Service.
 class Basic_Logging_Service
   : public ACE_Task_Base
 {

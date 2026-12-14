@@ -44,6 +44,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
+/// Runs the test client threads using ACE_Task_Base.
 class Client : public ACE_Task_Base
 {
 public:

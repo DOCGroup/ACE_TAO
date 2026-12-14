@@ -115,6 +115,7 @@ private:
   // Template Method hook called by <svc>.
 };
 
+/// Handles the one-way protocol on an accepted connection.
 class Oneway_Handler : public Handler
 {
 public:
