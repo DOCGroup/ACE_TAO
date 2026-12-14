@@ -4,13 +4,12 @@
 #ifndef _EchoEventConsumer_i_h_
 #define _EchoEventConsumer_i_h_
 
-#include "orbsvcs/RtecEventCommS.h"// for POA_CosEventComm::PushConsumer
+#include "orbsvcs/RtecEventCommS.h" // for POA_RtecEventComm::PushConsumer
 #include "orbsvcs/RtecEventChannelAdminC.h"
 
 class EchoEventConsumer_i : public virtual POA_RtecEventComm::PushConsumer
 {
   public:
-    // Constructor
     EchoEventConsumer_i(CORBA::ORB_ptr orb,
                         RtecEventChannelAdmin::ProxyPushSupplier_ptr supplier,
                         int event_limit);

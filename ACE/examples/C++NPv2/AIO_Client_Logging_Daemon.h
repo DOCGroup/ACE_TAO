@@ -106,7 +106,7 @@ public:
     (const ACE_Asynch_Connect::Result& result,
      const ACE_INET_Addr &remote, const ACE_INET_Addr& local);
 
-  // Re-establish a connection to the logging server.
+  /// Re-establish a connection to the logging server.
   int reconnect () { return connect (remote_addr_); }
 
 protected:
@@ -118,17 +118,17 @@ protected:
   virtual AIO_Output_Handler *make_handler ()
     { return OUTPUT_HANDLER::instance (); }
 
-  // Address at which logging server listens for connections.
+  /// Address at which logging server listens for connections.
   ACE_INET_Addr remote_addr_;
 
-  // Seconds to wait before trying the next connect
+  /// Seconds to wait before trying the next connect
   int retry_delay_;
 
-  // The SSL "context" data structure.
+  /// The SSL "context" data structure.
   SSL_CTX *ssl_ctx_;
 
-  // The SSL data structure corresponding to authenticated SSL
-  // connections.
+  /// The SSL data structure corresponding to authenticated SSL
+  /// connections.
   SSL *ssl_;
 };
 

@@ -25,22 +25,19 @@ public:
   // Constructor
 
   void connect (RtecEventChannelAdmin::SupplierAdmin_ptr supplier_admin);
-  // Connect to the event channel
 
+  /// Disconnects from the Event Channel.
   void disconnect ();
-  // Disconnect from the event channel
 
+  /// Pushes one event through the Event Channel.
   void perform_push ();
-  // Push a single event
 
-  // = The RtecEventComm::PushSupplier methods
-
+  /// Receives disconnect notifications from the Event Channel.
   void disconnect_push_supplier () override;
-  // The skeleton methods.
 
 private:
+  /// Proxy used to communicate with the Event Channel.
   RtecEventChannelAdmin::ProxyPushConsumer_var proxy_;
-  // The proxy
 };
 
 #endif /* SUPPLIER_H */

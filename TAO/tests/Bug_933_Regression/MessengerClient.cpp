@@ -51,15 +51,15 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                           1);
       }
 
-    // Obtain a reference to the CodecFactory.
+      // Obtain a reference to the CodecFactory.
     CORBA::Object_var obj2 =
       orb->resolve_initial_references ("CodecFactory");
 
     IOP::CodecFactory_var codec_factory =
       IOP::CodecFactory::_narrow (obj2.in ());
 
-    // Set up a structure that contains information necessary to
-    // create a GIOP 1.2 CDR encapsulation Codec.
+      // Set up a structure that contains information necessary to
+      // create a GIOP 1.2 CDR encapsulation Codec.
     IOP::Encoding encoding;
     encoding.format = IOP::ENCODING_CDR_ENCAPS;
     encoding.major_version = 1;

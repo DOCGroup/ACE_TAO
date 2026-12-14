@@ -6,9 +6,8 @@
 
 #include "Service_Configuration_Per_ORB.h"
 
-
-// @brief Dynamic services loading
-
+/// Loads static parser services into a local gestalt and verifies their
+/// visibility through that gestalt.
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {

@@ -339,7 +339,7 @@ ICP_Persist(const char * file) : m_filename(file)
     // db.close();
     // if (!db) {
     //    cerr << "Error closing " << m_filename << endl;
-    //    ACE_OS::exit(1);
+    //    std::exit (1);
     // }
 }
 

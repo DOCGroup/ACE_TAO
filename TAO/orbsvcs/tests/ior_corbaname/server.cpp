@@ -22,7 +22,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Activate the POA Manager
       poa_manager->activate ();
 
-      // Create the servant
+      // Keep the servant alive until after the POA is destroyed below.
       corbaname_Status_i status_i;
 
       // Activate it to obtain the reference

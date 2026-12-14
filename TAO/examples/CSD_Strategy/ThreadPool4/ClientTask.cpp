@@ -47,7 +47,7 @@ ClientTask::svc()
   {
     for (CORBA::Long i = 1; i <= 100; i++)
     {
-      // Simple Two-way calls.
+          // Simple two-way calls.
       this->foo_->op1();
 
       this->foo_->op2(i);
@@ -74,7 +74,7 @@ ClientTask::svc()
                    "(%P|%t) ===> Caught FooException - as expected.\n"));
       }
 
-      // Two-Way calls with inout parameters.
+          // Two-way calls with inout parameters.
       CORBA::String_var message = CORBA::string_dup( "Hello! " );
       CORBA::Boolean result
         = this->foo_->op6( "TAO User", message.inout());
@@ -91,12 +91,12 @@ ClientTask::svc()
                      "(%P|%t) ===> op6() returned false.\n"));
         }
 
-      // Callback test.
+          // Callback test.
       this->foo_->callback_object (this->callback_.in ());
 
       this->foo_->test_callback ();
 
-      // One-Way calls with various arguments.
+          // One-way calls with various arguments.
       CORBA::String_var ub_string = CORBA::string_dup( "UNBOUNDED STRING" );
       this->foo_->test_unbounded_string_arg (ub_string.in ());
 

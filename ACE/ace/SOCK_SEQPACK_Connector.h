@@ -46,7 +46,6 @@ class ACE_Time_Value;
 class ACE_Export ACE_SOCK_SEQPACK_Connector
 {
 public:
-  /// Default constructor.
   ACE_SOCK_SEQPACK_Connector ();
 
   /**
@@ -67,14 +66,14 @@ public:
    *                    *timeout == {0, 0} then the connection is done
    *                    using nonblocking mode.  In this case, if the
    *                    connection can't be made immediately, this method
-   *                    returns -1 and errno == EWOULDBLOCK.
+   *                    the attempt fails with errno == EWOULDBLOCK.
    *                    If *timeout > {0, 0} then this is the maximum amount
    *                    of time to wait before timing out; if the specified
    *                    amount of time passes before the connection is made,
-   *                    this method returns -1 and errno == ETIME. Note
+   *                    the attempt fails with errno == ETIME. Note
    *                    the difference between this case and when a blocking
-   *                    connect is attempted that TCP times out - in the latter
-   *                    case, errno will be ETIMEDOUT.
+   *                    connect is attempted that TCP times out - the latter
+   *                    case sets errno to ETIMEDOUT.
    * @param local_sap   (optional) The local address to bind to.  If it's
    *                    the default value of @c ACE_Addr::sap_any then the
    *                    OS will choose an unused port.
@@ -86,9 +85,6 @@ public:
    * @param protocol    (optional) If value is 0, default SOCK_STREAM
    *                    protocol is selected by kernel (typically TCP).
    *
-   * @return            Returns 0 if the connection succeeds. If it fails,
-   *                    -1 is returned and errno contains a specific error
-   *                    code.
    */
   ACE_SOCK_SEQPACK_Connector (ACE_SOCK_SEQPACK_Association &new_association,
                       const ACE_Addr &remote_sap,
@@ -117,14 +113,14 @@ public:
    *                    *timeout == {0, 0} then the connection is done
    *                    using nonblocking mode.  In this case, if the
    *                    connection can't be made immediately, this method
-   *                    returns -1 and errno == EWOULDBLOCK.
+   *                    the attempt fails with errno == EWOULDBLOCK.
    *                    If *timeout > {0, 0} then this is the maximum amount
    *                    of time to wait before timing out; if the specified
    *                    amount of time passes before the connection is made,
-   *                    this method returns -1 and errno == ETIME. Note
+   *                    the attempt fails with errno == ETIME. Note
    *                    the difference between this case and when a blocking
-   *                    connect is attempted that TCP times out - in the latter
-   *                    case, errno will be ETIMEDOUT.
+   *                    connect is attempted that TCP times out - the latter
+   *                    case sets errno to ETIMEDOUT.
    * @param local_sap   (optional) The set of local addresses for SCTP to
    *                    bind to.
    * @param reuse_addr  (optional) If the value is 1, the local address
@@ -135,9 +131,6 @@ public:
    * @param protocol    (optional) If value is 0, default SOCK_STREAM
    *                    protocol is selected by kernel (typically TCP).
    *
-   * @return            Returns 0 if the connection succeeds. If it fails,
-   *                    -1 is returned and errno contains a specific error
-   *                    code.
    */
   ACE_SOCK_SEQPACK_Connector (ACE_SOCK_SEQPACK_Association &new_association,
                       const ACE_Addr &remote_sap,
@@ -248,10 +241,10 @@ public:
                int perms = 0,
                int protocol = 132);
 
-  /// Default dtor.
   ~ACE_SOCK_SEQPACK_Connector ();
 
-  // = Completion routine.
+  /// @name Nonblocking connection completion
+  /// @{
   /**
    * Try to complete a nonblocking connection that was begun by a
    * previous call to connect with a {0, 0} ACE_Time_Value timeout.
@@ -270,10 +263,13 @@ public:
 
   /// Resets any event associations on this handle
   bool reset_new_handle (ACE_HANDLE handle);
+  /// @}
 
-  // = Meta-type info
+  /// @name Peer types
+  /// @{
   using PEER_ADDR = ACE_Multihomed_INET_Addr;
   using PEER_STREAM = ACE_SOCK_SEQPACK_Association;
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;
@@ -299,7 +295,7 @@ protected:
                    u_long flags,
                    int reuse_addr);
 
-  /// Perform operations that must be called before <ACE_OS::connect>.
+  /// Perform operations that must be called before @c ACE_OS::connect.
   int shared_connect_start (ACE_SOCK_SEQPACK_Association &new_association,
                             const ACE_Time_Value *timeout,
                             const ACE_Addr &local_sap);
@@ -308,7 +304,7 @@ protected:
                             const ACE_Time_Value *timeout,
                             const ACE_Multihomed_INET_Addr &local_sap);
 
-  /// Perform operations that must be called after <ACE_OS::connect>.
+  /// Perform operations that must be called after @c ACE_OS::connect.
   int shared_connect_finish (ACE_SOCK_SEQPACK_Association &new_association,
                              const ACE_Time_Value *timeout,
                              int result);

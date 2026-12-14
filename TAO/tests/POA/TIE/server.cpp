@@ -184,7 +184,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::String_var second_ior =
         orb->object_to_string (b.in ());
 
-      // Stringyfy all the object references and print them out.
       CORBA::String_var third_ior =
         orb->object_to_string (c.in ());
 

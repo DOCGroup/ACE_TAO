@@ -3,7 +3,7 @@
 /**
  *  @file    test_udp_proactor.cpp
  *
- *  This program illustrates how the <ACE_Proactor> can be used to
+ *  This program illustrates how the @c ACE_Proactor can be used to
  *  implement an application that does asynchronous operations using
  *  datagrams.
  *
@@ -213,7 +213,7 @@ Receiver::handle_read_dgram (const ACE_Asynch_Read_Dgram::Result &result)
 /**
  * @class Sender
  *
- * @brief The class will be created by <main>.
+ * @brief The class will be created by @c main().
  */
 class Sender : public ACE_Handler
 {

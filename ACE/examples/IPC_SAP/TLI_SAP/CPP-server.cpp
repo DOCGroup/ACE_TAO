@@ -65,7 +65,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       "%p\n",
                       "ACE::send_n"));
 
-       // Close new endpoint (listening endpoint stays open).
+      // Close new endpoint (listening endpoint stays open).
       if (new_stream.close () == -1)
         ACE_ERROR ((LM_ERROR,
                     "%p\n",

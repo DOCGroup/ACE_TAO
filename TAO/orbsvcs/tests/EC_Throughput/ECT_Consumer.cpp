@@ -57,7 +57,6 @@ Test_Consumer::connect (RtecScheduler::Scheduler_ptr scheduler,
       qos.insert_type (type_start + i, rt_info);
     }
 
-  // = Connect as a consumer.
   RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
     ec->for_consumers ();
 

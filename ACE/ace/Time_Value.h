@@ -41,7 +41,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
  *
  * This class centralizes all the time related processing in
  * ACE.  These time values are typically used in conjunction with OS
- * mechanisms like <select>, <poll>, or <cond_timedwait>.
+ * mechanisms like @c select, @c poll, or @c cond_timedwait.
  */
 class ACE_Export ACE_Time_Value
 {
@@ -51,7 +51,7 @@ public:
 
   /**
    * Constant for maximum time representable.  Note that this time is
-   * not intended for use with <select> or other calls that may have
+   * not intended for use with @c select or other calls that may have
    * *their own* implementation-specific maximum time representations.
    * Its primary use is in time computations such as those used by the
    * dynamic subpriority strategies in the ACE_Dynamic_Message_Queue
@@ -59,13 +59,12 @@ public:
    */
   static const ACE_Time_Value max_time;
 
-  /// Default Constructor.
   ACE_Time_Value ();
 
-  /// Constructor.
   explicit ACE_Time_Value (time_t sec, suseconds_t usec = 0);
 
-  // = Methods for converting to/from various time formats.
+  /// @name Time format conversions
+  /// @{
 
   /// Construct the ACE_Time_Value from a timeval.
   explicit ACE_Time_Value (const struct timeval &t);
@@ -83,7 +82,6 @@ public:
     this->set (duration);
   }
 
-  /// Destructor
   virtual ~ACE_Time_Value () = default;
 
   /// Declare the dynamic allocation hooks.
@@ -151,8 +149,8 @@ public:
 
   /// Converts from ACE_Time_Value format into milliseconds format.
   /**
-   * @return Sum of second field (in milliseconds) and microsecond field
-   *         (in milliseconds) and return them via the @param ms parameter.
+   * @param ms Receives the sum of the second field and microsecond field,
+   *           in milliseconds.
    *
    * @note The semantics of this method differs from the sec() and
    *       usec() methods.  There is no analogous "millisecond"
@@ -164,8 +162,8 @@ public:
 
   /// Converts from ACE_Time_Value format into milliseconds format.
   /**
-   * @return Sum of second field (in milliseconds) and microsecond field
-   *         (in milliseconds) and return them via the @param ms parameter.
+   * @param ms Receives the sum of the second field and microsecond field,
+   *           in milliseconds.
    *
    * @note The semantics of this method differs from the sec() and
    *       usec() methods.  There is no analogous "millisecond"
@@ -197,7 +195,8 @@ public:
    *       usec() methods.  There is no analogous "millisecond"
    *       component in an ACE_Time_Value.
    */
-  void msec (int);  // converted to long then calls above.
+  /// Converts the value to long and calls the overload above.
+  void msec (int);
 
   /// Returns the value of the object as a timespec_t.
   operator timespec_t () const;
@@ -213,7 +212,9 @@ public:
   operator FILETIME () const;
 # endif /* ACE_WIN32 */
 
-  // = The following are accessor/mutator methods.
+  /// @}
+  /// @name Accessors and mutators
+  /// @{
 
   /// Get seconds.
   /**
@@ -240,12 +241,14 @@ public:
   void usec (suseconds_t usec);
 
   /**
-   * @return Sum of second field (in microseconds) and microsecond field
-   *         and return them via the @param usec parameter.
+   * @param usec Receives the sum of the second field and microsecond field,
+   *             in microseconds.
    */
   void to_usec (ACE_UINT64 &usec) const;
 
-  // = The following arithmetic methods operate on ACE_Time_Value's.
+  /// @}
+  /// @name Arithmetic operations
+  /// @{
 
   /// Add @a tv to this.
   ACE_Time_Value &operator += (const ACE_Time_Value &tv);
@@ -290,7 +293,7 @@ public:
 
   /**
     \brief Multiply the time value by the @a d factor.
-    \note The result of the operator is valid for results from range
+    @note The result of the operator is valid for results from range
     < (ACE_INT32_MIN, -999999), (ACE_INT32_MAX, 999999) >. Result
     outside this range are saturated to a limit.
      */
@@ -356,14 +359,16 @@ public:
   friend ACE_Export bool operator != (const ACE_Time_Value &tv1,
                                       const ACE_Time_Value &tv2);
 
-  //@{
+  /// @{
   /// Multiplies the time value by @a d
   friend ACE_Export ACE_Time_Value operator * (double d,
                                                const ACE_Time_Value &tv);
 
   friend ACE_Export ACE_Time_Value operator * (const ACE_Time_Value &tv,
                                                double d);
-  //@}
+  /// @}
+
+  /// @}
 
   /// Get current time of day.
   /**
@@ -467,14 +472,14 @@ namespace std
     * microseconds, milliseconds, seconds, minutes, or hours).
     *
     */
-    //@{
+    /// @{
     ACE_Export nanoseconds& operator <<(nanoseconds &ns, ACE_Time_Value const &tv);
     ACE_Export microseconds& operator <<(microseconds &us, ACE_Time_Value const &tv);
     ACE_Export milliseconds& operator <<(milliseconds &ms, ACE_Time_Value const &tv);
     ACE_Export seconds& operator <<(seconds &s, ACE_Time_Value const &tv);
     ACE_Export minutes& operator <<(minutes &m, ACE_Time_Value const &tv);
     ACE_Export hours& operator <<(hours &h, ACE_Time_Value const &tv);
-    //@}
+    /// @}
 
     /**
     * @name Adding ACE_Time_Value to chrono
@@ -483,14 +488,14 @@ namespace std
     * microseconds, milliseconds, seconds, minutes, or hours).
     *
     */
-    //@{
+    /// @{
     ACE_Export nanoseconds& operator +=(nanoseconds &ns, ACE_Time_Value const &tv);
     ACE_Export microseconds& operator +=(microseconds &us, ACE_Time_Value const &tv);
     ACE_Export milliseconds& operator +=(milliseconds &ms, ACE_Time_Value const &tv);
     ACE_Export seconds& operator +=(seconds &s, ACE_Time_Value const &tv);
     ACE_Export minutes& operator +=(minutes &m, ACE_Time_Value const &tv);
     ACE_Export hours& operator +=(hours &h, ACE_Time_Value const &tv);
-    //@}
+    /// @}
 
     /**
     * @name Substracting ACE_Time_Value from chrono
@@ -499,14 +504,14 @@ namespace std
     * microseconds, milliseconds, seconds, minutes, or hours).
     *
     */
-    //@{
+    /// @{
     ACE_Export nanoseconds& operator -=(nanoseconds &ns, ACE_Time_Value const &tv);
     ACE_Export microseconds& operator -=(microseconds &us, ACE_Time_Value const &tv);
     ACE_Export milliseconds& operator -=(milliseconds &ms, ACE_Time_Value const &tv);
     ACE_Export seconds& operator -=(seconds &s, ACE_Time_Value const &tv);
     ACE_Export minutes& operator -=(minutes &m, ACE_Time_Value const &tv);
     ACE_Export hours& operator -=(hours &h, ACE_Time_Value const &tv);
-    //@}
+    /// @}
   }
 }
 
