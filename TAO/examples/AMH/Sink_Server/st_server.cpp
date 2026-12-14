@@ -2,7 +2,7 @@
 #include "Base_Server.h"
 
 void
-usage (const char *message)
+usage (char const *message)
 {
   // @@ Mayur, what use is there in placing a space before a newline
   //    character?

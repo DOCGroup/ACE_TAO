@@ -15,10 +15,10 @@ namespace ACE
 {
   namespace Monitor_Control
   {
-    const char* Num_Threads_Monitor::default_name_ =
+    char const* Num_Threads_Monitor::default_name_ =
       "OS/System/NumThreads";
 
-    Num_Threads_Monitor::Num_Threads_Monitor (const char* name)
+    Num_Threads_Monitor::Num_Threads_Monitor (char const* name)
       : Monitor_Base (name, Monitor_Control_Types::MC_NUMBER)
 #if defined (ACE_HAS_WIN32_PDH)
       , Windows_Monitor (ACE_TEXT ("\\System\\Threads"))
@@ -74,7 +74,7 @@ namespace ACE
 #endif
     }
 
-    const char*
+    char const*
     Num_Threads_Monitor::default_name ()
     {
       return Num_Threads_Monitor::default_name_;

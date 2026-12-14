@@ -33,7 +33,7 @@ Test_Array_Sequence::~Test_Array_Sequence ()
   // (rather than pointers to objects)
 }
 
-const char *
+char const *
 Test_Array_Sequence::opname () const
 {
   return this->opname_;
@@ -50,7 +50,7 @@ Test_Array_Sequence::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  const Param_Test::ArraySeq *tmp = 0;
+  Param_Test::ArraySeq const *tmp = 0;
   req->return_value () >>= tmp;
   this->ret_ = new Param_Test::ArraySeq (*tmp);
 
@@ -126,7 +126,7 @@ Test_Array_Sequence::run_sii_test (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Array_Sequence::run_sii_test\n");
     }

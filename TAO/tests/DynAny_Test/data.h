@@ -39,7 +39,7 @@ public:
   CORBA::ShortSeq_var   m_shortseq2;
   CORBA::LongDouble     m_longdouble1, m_longdouble2;
 
-const char* labels[20];
+char const* labels[20];
 
 private:
   CORBA::ORB_var orb_;

@@ -151,11 +151,11 @@ ECMS_Driver::run (int argc, ACE_TCHAR* argv[])
 
       // @@ Deactivate the suppliers (as CORBA Objects?)
     }
-  catch (const CORBA::SystemException& sys_ex)
+  catch (CORBA::SystemException const& sys_ex)
     {
       sys_ex._tao_print_exception ("SYS_EX in Supplier");
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("NON SYS EX in Supplier");
     }
@@ -211,7 +211,7 @@ ECMS_Driver::supplier_task (Test_Supplier *supplier,
       if (!cdr.good_bit ())
         ACE_ERROR ((LM_ERROR, "Problem marshalling C++ data\n"));
 
-      const ACE_Message_Block* mb = cdr.begin ();
+      ACE_Message_Block const* mb = cdr.begin ();
       // NOTE: total_length () return the length of the complete
       // chain.
       CORBA::ULong mblen = cdr.total_length ();
@@ -257,11 +257,11 @@ ECMS_Driver::supplier_task (Test_Supplier *supplier,
           ACE_OS::sleep (tv);
         }
     }
-  catch (const CORBA::SystemException& sys_ex)
+  catch (CORBA::SystemException const& sys_ex)
     {
       sys_ex._tao_print_exception ("SYS_EX");
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("NON SYS EX");
     }
@@ -399,7 +399,7 @@ Test_Supplier::Test_Supplier (ECMS_Driver *driver)
 }
 
 void
-Test_Supplier::connect (const char* name,
+Test_Supplier::connect (char const* name,
                         int event_a,
                         int event_b,
                         RtecEventChannelAdmin::EventChannel_ptr ec)
@@ -447,17 +447,17 @@ Test_Supplier::disconnect ()
     {
       proxy->disconnect_push_consumer ();
     }
-  catch (const CORBA::OBJECT_NOT_EXIST&)
+  catch (CORBA::OBJECT_NOT_EXIST const&)
     {
       // Ignore, the EC can shutdown before we get a chance to
       // disconnect
     }
-  catch (const CORBA::TRANSIENT&)
+  catch (CORBA::TRANSIENT const&)
     {
       // Ignore, the EC can shutdown before we get a chance to
       // disconnect
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       throw;
     }

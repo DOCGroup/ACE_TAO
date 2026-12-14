@@ -71,9 +71,9 @@ public:
    */
   ACE_Task_Ex (ACE_Thread_Manager *thr_mgr = nullptr, MESSAGE_QUEUE_EX *mq = nullptr);
 
-  ACE_Task_Ex (const ACE_Task_Ex &) = delete;
+  ACE_Task_Ex (ACE_Task_Ex const &) = delete;
   ACE_Task_Ex (ACE_Task_Ex &&) = delete;
-  ACE_Task_Ex &operator= (const ACE_Task_Ex &) = delete;
+  ACE_Task_Ex &operator= (ACE_Task_Ex const &) = delete;
   ACE_Task_Ex &operator= (ACE_Task_Ex &&) = delete;
 
   ~ACE_Task_Ex () override;
@@ -133,7 +133,7 @@ public: // Should be protected:
 
   /// Return the name of the enclosing Module if there's one associated
   /// with the Task, else returns nullptr.
-  const ACE_TCHAR *name () const;
+  ACE_TCHAR const *name () const;
 
   /// Get next Task pointer.
   ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *next ();

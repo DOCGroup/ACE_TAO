@@ -42,7 +42,7 @@ Alt_Mapping_Client<T>::run_sii_test ()
 {
   CORBA::ULong i = 0;  // loop index
   Options *opt = OPTIONS::instance (); // get the options
-  const char *opname = this->test_object_->opname (); // operation
+  char const *opname = this->test_object_->opname (); // operation
 
   if (opt->debug ())
     ACE_DEBUG ((LM_DEBUG,
@@ -96,7 +96,7 @@ Alt_Mapping_Client<T>::run_sii_test ()
               this->test_object_->print_values ();
             }
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           this->results_.error_count (this->results_.error_count () + 1);
           ex._tao_print_exception (opname);

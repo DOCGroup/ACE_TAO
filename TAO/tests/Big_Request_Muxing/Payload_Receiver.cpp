@@ -8,7 +8,7 @@ Payload_Receiver::Payload_Receiver ()
 
 void
 Payload_Receiver::more_data (
-  const Test::Payload& payload,
+  Test::Payload const& payload,
   CORBA::Boolean maybe_lost)
 {
   if (payload.length() > 0)

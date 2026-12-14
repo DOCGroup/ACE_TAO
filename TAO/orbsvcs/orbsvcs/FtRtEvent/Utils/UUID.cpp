@@ -31,7 +31,7 @@ hex_to_byte (char  h)
 }
 
 int
-hexbyte_to_byte (const char  *hexbyte)
+hexbyte_to_byte (char const  *hexbyte)
 {
   int hi = hex_to_byte(*hexbyte);
   if (hi == -1) return -1;
@@ -48,14 +48,14 @@ static char const *seperators = "----";
 /**
  * construct an UUID from the string representation
  */
-UUID::UUID (const ACE_TCHAR *string_rep)
+UUID::UUID (ACE_TCHAR const *string_rep)
 {
   if (this->from_string(ACE_TEXT_ALWAYS_CHAR(string_rep)) == false)
     rep_.timestamp.hi = 0;
 }
 
 bool
-UUID::from_string (const char *string_rep)
+UUID::from_string (char const *string_rep)
 {
   int offset = 0;
 
@@ -85,7 +85,7 @@ UUID::from_string (const char *string_rep)
 static char const *table = "0123456789abcdef";
 
 inline char *
-bytes_to_hex (const unsigned char *bytes,
+bytes_to_hex (unsigned char const *bytes,
               char  *dest,
               int   len)
 {

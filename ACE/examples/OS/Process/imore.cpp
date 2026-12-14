@@ -30,11 +30,11 @@
 
 
 #if defined (ACE_WIN32)
-static const ACE_TCHAR *executable = ACE_TEXT("MORE.COM");
+static ACE_TCHAR const *executable = ACE_TEXT("MORE.COM");
 #else
 static const char * executable = "more"; // I like less better.
-static const ACE_TCHAR *rendezvous_dir = ACE_TEXT("/tmp");
-static const ACE_TCHAR *rendezvous_pfx = ACE_TEXT("imore");
+static ACE_TCHAR const *rendezvous_dir = ACE_TEXT("/tmp");
+static ACE_TCHAR const *rendezvous_pfx = ACE_TEXT("imore");
 #endif /* ACE_WIN32 */
 
 static ACE_TCHAR *fname = nullptr;   // File you want to view.

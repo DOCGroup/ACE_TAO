@@ -5,7 +5,7 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE void
-ACE_DEV_Addr::set (const ACE_TCHAR *devname)
+ACE_DEV_Addr::set (ACE_TCHAR const *devname)
 {
   ACE_TRACE ("ACE_DEV_Addr::set");
 
@@ -17,7 +17,7 @@ ACE_DEV_Addr::set (const ACE_TCHAR *devname)
 /// Compare two addresses for equality.
 
 ACE_INLINE bool
-ACE_DEV_Addr::operator == (const ACE_DEV_Addr &sap) const
+ACE_DEV_Addr::operator == (ACE_DEV_Addr const &sap) const
 {
   ACE_TRACE ("ACE_DEV_Addr::operator ==");
 
@@ -27,7 +27,7 @@ ACE_DEV_Addr::operator == (const ACE_DEV_Addr &sap) const
 /// Compare two addresses for inequality.
 
 ACE_INLINE bool
-ACE_DEV_Addr::operator != (const ACE_DEV_Addr &sap) const
+ACE_DEV_Addr::operator != (ACE_DEV_Addr const &sap) const
 {
   ACE_TRACE ("ACE_DEV_Addr::operator !=");
 
@@ -36,7 +36,7 @@ ACE_DEV_Addr::operator != (const ACE_DEV_Addr &sap) const
 
 /// Return the path name used for the rendezvous point.
 
-ACE_INLINE const ACE_TCHAR *
+ACE_INLINE ACE_TCHAR const *
 ACE_DEV_Addr::get_path_name () const
 {
   ACE_TRACE ("ACE_DEV_Addr::get_path_name");

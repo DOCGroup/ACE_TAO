@@ -12,8 +12,8 @@
 
 #include "recursive_union.h"
 
-const CORBA::ULong MAX_DEPTH = 3;
-const CORBA::ULong MAX_SEQ_LENGTH = 2;
+CORBA::ULong const MAX_DEPTH = 3;
+CORBA::ULong const MAX_SEQ_LENGTH = 2;
 
 // ************************************************************************
 //               Test_Recursive_Union
@@ -32,7 +32,7 @@ Test_Recursive_Union::~Test_Recursive_Union ()
   // (rather than pointers to objects)
 }
 
-const char *
+char const *
 Test_Recursive_Union::opname () const
 {
   return this->opname_;
@@ -49,7 +49,7 @@ Test_Recursive_Union::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  const Param_Test::Recursive_Union *tmp = 0;
+  Param_Test::Recursive_Union const *tmp = 0;
   req->return_value () >>= tmp;
   this->ret_ = new Param_Test::Recursive_Union (*tmp);
 
@@ -117,7 +117,7 @@ Test_Recursive_Union::run_sii_test (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Recursive_Union::run_sii_test\n");
     }

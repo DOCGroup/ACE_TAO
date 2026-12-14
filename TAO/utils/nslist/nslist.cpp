@@ -57,7 +57,7 @@ namespace
   class NestedNamingContexts
   {
   public:
-    static void add (const CosNaming::NamingContext_ptr nc)
+    static void add (CosNaming::NamingContext_ptr const nc)
     {
       (void) new NestedNamingContexts( nc ); // This is not a leak (see constructor)
     }
@@ -67,7 +67,7 @@ namespace
       delete pBottom;
     }
 
-    static size_t hasBeenSeen (const CosNaming::NamingContext_ptr nc)
+    static size_t hasBeenSeen (CosNaming::NamingContext_ptr const nc)
     {
       size_t level = 1;
       for (const NestedNamingContexts *pMyNode= pBottom;
@@ -82,11 +82,11 @@ namespace
     }
 
   private:
-    static const NestedNamingContexts
+    static NestedNamingContexts const
       *pBottom; // Our current lowest level
-    const CosNaming::NamingContext_ptr
+    CosNaming::NamingContext_ptr const
       pnc; // This level's Naming Context
-    const NestedNamingContexts
+    NestedNamingContexts const
       *const pNext; // Next highest level
 
     NestedNamingContexts (const CosNaming::NamingContext_ptr nc)
@@ -101,10 +101,10 @@ namespace
     }
 
     // Outlaw copying
-    NestedNamingContexts (const NestedNamingContexts &);
-    NestedNamingContexts &operator= (const NestedNamingContexts &);
+    NestedNamingContexts (NestedNamingContexts const &);
+    NestedNamingContexts &operator= (NestedNamingContexts const &);
   };
-  const NestedNamingContexts *NestedNamingContexts::pBottom= 0;
+  NestedNamingContexts const *NestedNamingContexts::pBottom= 0;
 
   //==========================================================================
   void
@@ -132,7 +132,7 @@ namespace
 
   //==========================================================================
   void
-  display_endpoint_info (CORBA::Object_ptr obj, const size_t level)
+  display_endpoint_info (CORBA::Object_ptr obj, size_t const level)
   {
     TAO_Stub *stub = obj->_stubobj ();
     if (!stub)
@@ -239,7 +239,7 @@ namespace
                  ACE_DEBUG ((LM_DEBUG, " {Operation on conext IOR timed out}"));
               }
 
-            if (const size_t backwards= NestedNamingContexts::hasBeenSeen (xc.in ()))
+            if (size_t const backwards= NestedNamingContexts::hasBeenSeen (xc.in ()))
               {
                 ACE_DEBUG ((LM_DEBUG, " (Binding Loop)\n"));
                 if (!noLoops)
@@ -376,8 +376,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_TCHAR kindsep = ACE_TEXT('.');
       ACE_TCHAR ctxsep[] = ACE_TEXT("/");
       ACE_TCHAR *name = 0;
-      const ACE_TCHAR *const pname = argv[0];
-      const ACE_TCHAR *nameService = 0;
+      ACE_TCHAR const *const pname = argv[0];
+      ACE_TCHAR const *nameService = 0;
 
       if (0 < argc)
         {

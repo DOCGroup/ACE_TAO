@@ -52,7 +52,7 @@ TAO_Priority_Mapping_Manager_var::operator= (const ::TAO_Priority_Mapping_Manage
 }
 
 ACE_INLINE
-TAO_Priority_Mapping_Manager_var::operator const ::TAO_Priority_Mapping_Manager_ptr &() const // cast
+TAO_Priority_Mapping_Manager_var::operator ::TAO_Priority_Mapping_Manager_ptr const &() const // cast
 {
   return this->ptr_;
 }

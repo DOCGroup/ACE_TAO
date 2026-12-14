@@ -341,7 +341,7 @@ ssize_t
 ACE::HTBP::Channel::recv (void *buf,
                  size_t n,
                  int flags,
-                 const ACE_Time_Value *timeout)
+                 ACE_Time_Value const *timeout)
 {
   ssize_t result = 0;
   if (this->pre_recv() == -1 && this->leftovers_.length() == 0)
@@ -369,7 +369,7 @@ ACE::HTBP::Channel::recv (void *buf,
 ssize_t
 ACE::HTBP::Channel::recv (void *buf,
                  size_t n,
-                 const ACE_Time_Value *timeout)
+                 ACE_Time_Value const *timeout)
 {
   ssize_t result = 0;
   if (this->pre_recv() == -1)
@@ -399,7 +399,7 @@ ACE::HTBP::Channel::recv (void *buf,
 ssize_t
 ACE::HTBP::Channel::recvv (iovec iov[],
                   int iovcnt,
-                  const ACE_Time_Value *timeout)
+                  ACE_Time_Value const *timeout)
 {
   ssize_t result = 0;
   if (this->pre_recv() == -1)
@@ -440,7 +440,7 @@ ACE::HTBP::Channel::recvv (iovec iov[],
 
 ssize_t
 ACE::HTBP::Channel::recvv (iovec *io_vec,
-                  const ACE_Time_Value *timeout)
+                  ACE_Time_Value const *timeout)
 {
   ssize_t result = 0;
   if (this->pre_recv() == -1)
@@ -475,7 +475,7 @@ ssize_t
 ACE::HTBP::Channel::send (const void *buf,
                  size_t n,
                  int flags,
-                 const ACE_Time_Value *timeout)
+                 ACE_Time_Value const *timeout)
 {
   ssize_t result = 0;
   if (this->filter_->send_data_header(n,this) == -1)
@@ -491,7 +491,7 @@ ACE::HTBP::Channel::send (const void *buf,
 ssize_t
 ACE::HTBP::Channel::send (const void *buf,
                   size_t n,
-                  const ACE_Time_Value *timeout)
+                  ACE_Time_Value const *timeout)
 {
   ssize_t result = 0;
   if (this->filter_ == 0)
@@ -511,7 +511,7 @@ ACE::HTBP::Channel::send (const void *buf,
 ssize_t
 ACE::HTBP::Channel::sendv (const iovec iov[],
                            int iovcnt,
-                           const ACE_Time_Value *timeout)
+                           ACE_Time_Value const *timeout)
 {
   if (this->ace_stream_.get_handle() == ACE_INVALID_HANDLE)
     this->session_->inbound();

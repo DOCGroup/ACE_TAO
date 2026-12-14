@@ -13,7 +13,7 @@ TAO_Stub::reset_base ()
 }
 
 
-ACE_INLINE const TAO_SYNCH_MUTEX&
+ACE_INLINE TAO_SYNCH_MUTEX const&
 TAO_Stub::profile_lock () const
 {
   return this->profile_lock_;
@@ -213,7 +213,7 @@ TAO_Stub::valid_profile () const
 }
 
 ACE_INLINE TAO_Profile *
-TAO_Stub::base_profiles (const TAO_MProfile &mprofiles)
+TAO_Stub::base_profiles (TAO_MProfile const &mprofiles)
 {
   ACE_MT (ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                             guard,
@@ -272,7 +272,7 @@ TAO_Stub::next_profile_retry ()
   return false;
 }
 
-ACE_INLINE const TAO_MProfile&
+ACE_INLINE TAO_MProfile const&
 TAO_Stub::base_profiles () const
 {
   return this->base_profiles_;
@@ -284,7 +284,7 @@ TAO_Stub::base_profiles ()
   return this->base_profiles_;
 }
 
-ACE_INLINE const TAO_MProfile *
+ACE_INLINE TAO_MProfile const *
 TAO_Stub::forward_profiles () const
 {
   return this->forward_profiles_;

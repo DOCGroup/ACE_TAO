@@ -31,9 +31,9 @@ int run_main (int argc, ACE_TCHAR *argv[])
   size_t i, j;
   sockaddr_in6 *pointer6;
 
-  const ACE_TCHAR *primary_ipv6 = ACE_TEXT("3ffe::123:4567:89ab:cdef");
+  ACE_TCHAR const *primary_ipv6 = ACE_TEXT("3ffe::123:4567:89ab:cdef");
 
-  const ACE_TCHAR *secondary_ipv6[] = {
+  ACE_TCHAR const *secondary_ipv6[] = {
     ACE_IPV6_LOCALHOST,
     ACE_TEXT("fe80::0123:4567:89ab:cdef"),
     ACE_TEXT("fec0::0123:4567:89ab:cdef"),
@@ -45,7 +45,7 @@ int run_main (int argc, ACE_TCHAR *argv[])
   u_short port = 80;
 
   // ... and as you can see, there are 5 of them
-  const size_t num_secondaries = 5;
+  size_t const num_secondaries = 5;
 
   // Test subject
   ACE_Multihomed_INET_Addr addr;
@@ -59,7 +59,7 @@ int run_main (int argc, ACE_TCHAR *argv[])
 
   // Array of sockaddrs that will repeatedly be passed into the
   // get_addresses accessor of Multihomed_INET_Addr
-  const size_t num_sockaddrs = 6;
+  size_t const num_sockaddrs = 6;
   sockaddr_in6 in_out_sockaddr6[num_sockaddrs];
 
   for (i = 0; i <= num_secondaries; ++i) {

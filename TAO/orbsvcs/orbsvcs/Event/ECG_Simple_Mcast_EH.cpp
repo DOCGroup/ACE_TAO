@@ -16,8 +16,8 @@ TAO_ECG_Simple_Mcast_EH::~TAO_ECG_Simple_Mcast_EH ()
 }
 
 int
-TAO_ECG_Simple_Mcast_EH::open (const char * mcast_addr,
-                               const ACE_TCHAR *net_if)
+TAO_ECG_Simple_Mcast_EH::open (char const * mcast_addr,
+                               ACE_TCHAR const *net_if)
 {
   // Check that we haven't been closed already.
   if (!this->receiver_)

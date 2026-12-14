@@ -156,7 +156,7 @@ TimeStamp_Protocol_Object::send_frame (iovec const* iov,
 }
 
 int
-TimeStamp_Protocol_Object::send_frame (const char* buf,
+TimeStamp_Protocol_Object::send_frame (char const* buf,
                                        size_t len)
 {
   int result = this->transport_->send (buf, len, 0);
@@ -189,7 +189,7 @@ TimeStamp_Protocol_Factory::init (int, ACE_TCHAR **)
 }
 
 int
-TimeStamp_Protocol_Factory::match_protocol (const char *flow_string)
+TimeStamp_Protocol_Factory::match_protocol (char const *flow_string)
 {
   ACE_DEBUG ((LM_DEBUG,
               "TimeStamp_Protocol_Factory::match_protocol\n"));

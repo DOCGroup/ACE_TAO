@@ -38,7 +38,7 @@ void unionWithDefaultBar (CORBA::Any& any)
   any <<= any_union;
 }
 
-const ACE_TCHAR *ior_str = ACE_TEXT ("file://test.ior");
+ACE_TCHAR const *ior_str = ACE_TEXT ("file://test.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])

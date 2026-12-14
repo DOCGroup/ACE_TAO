@@ -23,7 +23,7 @@ class Event_Handler : public ACE_Event_Handler
 public:
   int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0);
 
-  int handle_timeout (const ACE_Time_Value &tv, const void *arg = 0);
+  int handle_timeout (ACE_Time_Value const &tv, void const *arg = 0);
 
   ACE_Auto_Event handle_;
   int iterations_;
@@ -67,8 +67,8 @@ Event_Handler::handle_signal (int, siginfo_t *, ucontext_t *)
 }
 
 int
-Event_Handler::handle_timeout (const ACE_Time_Value &,
-                               const void *)
+Event_Handler::handle_timeout (ACE_Time_Value const &,
+                               void const *)
 {
   ACE_DEBUG ((LM_DEBUG,
               "(%t) timeout occurred @ %T\n"));

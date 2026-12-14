@@ -33,7 +33,7 @@ Test_Bounded_WString_Sequence::~Test_Bounded_WString_Sequence ()
   this->opname_ = 0;
 }
 
-const char *
+char const *
 Test_Bounded_WString_Sequence::opname () const
 {
   return this->opname_;
@@ -110,7 +110,7 @@ Test_Bounded_WString_Sequence::run_sii_test (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Bounded_WString_Sequence::run_sii_test\n");
     }

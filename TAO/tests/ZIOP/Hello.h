@@ -14,10 +14,10 @@ public:
   Hello (CORBA::ORB_ptr orb);
 
   virtual Test::Octet_Seq *get_big_reply (CORBA::ULong size);
-  virtual void big_request (const ::Test::Octet_Seq & octet_in);
+  virtual void big_request (::Test::Octet_Seq const & octet_in);
 
   // = The skeleton methods
-  virtual char * get_string (const char * mystring);
+  virtual char * get_string (char const * mystring);
 
   virtual void shutdown ();
 

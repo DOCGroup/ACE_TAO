@@ -143,7 +143,7 @@ CORBA::Boolean Messenger_i::send_message (
        consumer_proxy_->push_structured_event(event);
      }
 
-   catch(const CosNotifyComm::InvalidEventType&) {
+   catch(CosNotifyComm::InvalidEventType const&) {
      std::cerr << "Invalid Event Type Exception " << std::endl;
      return 1;
    }

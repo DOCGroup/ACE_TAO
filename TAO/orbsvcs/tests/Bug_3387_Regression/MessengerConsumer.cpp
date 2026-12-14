@@ -131,7 +131,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       }
 
   }
-  catch(const CORBA::Exception& ex)
+  catch(CORBA::Exception const& ex)
     {
           std::cerr << "Caught exception: " << ex << std::endl;
       return 1;
@@ -150,7 +150,7 @@ printf("in consumerStop\n");
       supplier_proxy->disconnect_structured_push_supplier();
    }
 
-   catch(const CORBA::Exception& ex)
+   catch(CORBA::Exception const& ex)
    {
       std::cerr << "Caught exception: " << ex << std::endl;
       return 1;

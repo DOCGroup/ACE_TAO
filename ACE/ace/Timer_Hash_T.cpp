@@ -36,10 +36,10 @@ public:
     this->next_ = next;
   }
 
-  void set (const void *act,
+  void set (void const *act,
             size_t pos,
             long orig_id,
-            const TYPE &type)
+            TYPE const &type)
   {
     this->act_ = act;
     this->pos_ = pos;
@@ -48,7 +48,7 @@ public:
     this->next_ = 0;
   }
 
-  const void *act_;
+  void const *act_;
   size_t pos_;
   long orig_id_;
   TYPE type_;
@@ -79,7 +79,7 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK> int
 ACE_Timer_Hash_Upcall<TYPE, FUNCTOR, ACE_LOCK>::registration (
   TIMER_QUEUE &,
   ACE_Event_Handler *,
-  const void *)
+  void const *)
 {
   // Registration will be handled by the upcall functor of the timer
   // hash.
@@ -89,10 +89,10 @@ ACE_Timer_Hash_Upcall<TYPE, FUNCTOR, ACE_LOCK>::registration (
 template <class TYPE, class FUNCTOR, class ACE_LOCK> int
 ACE_Timer_Hash_Upcall<TYPE, FUNCTOR, ACE_LOCK>::preinvoke (TIMER_QUEUE &,
                                                            ACE_Event_Handler *,
-                                                           const void *,
+                                                           void const *,
                                                            int,
-                                                           const ACE_Time_Value &,
-                                                           const void *&)
+                                                           ACE_Time_Value const &,
+                                                           void const *&)
 {
   // This method should never be invoked since we don't invoke
   // expire() on the buckets.
@@ -104,10 +104,10 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK> int
 ACE_Timer_Hash_Upcall<TYPE, FUNCTOR, ACE_LOCK>::postinvoke (
   TIMER_QUEUE &,
   ACE_Event_Handler *,
-  const void *,
+  void const *,
   int,
-  const ACE_Time_Value &,
-  const void *)
+  ACE_Time_Value const &,
+  void const *)
 {
   // This method should never be invoked since we don't invoke
   // expire() on the buckets.
@@ -120,9 +120,9 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK> int
 ACE_Timer_Hash_Upcall<TYPE, FUNCTOR, ACE_LOCK>::timeout (
   TIMER_QUEUE &,
   ACE_Event_Handler *,
-  const void *,
+  void const *,
   int,
-  const ACE_Time_Value &)
+  ACE_Time_Value const &)
 {
   // This method should never be invoked since we don't invoke
   // expire() on the buckets.
@@ -158,7 +158,7 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK> int
 ACE_Timer_Hash_Upcall<TYPE, FUNCTOR, ACE_LOCK>::deletion (
   TIMER_QUEUE &,
   ACE_Event_Handler *event_handler,
-  const void *arg)
+  void const *arg)
 {
   // Call up to the upcall functor of the timer hash since the timer
   // hash does not invoke deletion() on its upcall functor directly.
@@ -396,7 +396,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::is_empty () cons
 // Returns earliest time in a non-empty bucket
 
 template <class TYPE, class FUNCTOR, class ACE_LOCK, class BUCKET, typename TIME_POLICY>
-const ACE_Time_Value &
+ACE_Time_Value const &
 ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::earliest_time () const
 {
   ACE_TRACE ("ACE_Timer_Hash_T::earliest_time");
@@ -467,10 +467,10 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::reschedule (
 template <class TYPE, class FUNCTOR, class ACE_LOCK, class BUCKET, typename TIME_POLICY>
 long
 ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::schedule_i (
-  const TYPE &type,
-  const void *act,
-  const ACE_Time_Value &future_time,
-  const ACE_Time_Value &interval)
+  TYPE const &type,
+  void const *act,
+  ACE_Time_Value const &future_time,
+  ACE_Time_Value const &interval)
 {
   ACE_TRACE ("ACE_Timer_Hash_T::schedule_i");
 
@@ -523,7 +523,7 @@ template <class TYPE, class FUNCTOR, class ACE_LOCK, class BUCKET, typename TIME
 int
 ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::reset_interval (
   long timer_id,
-  const ACE_Time_Value & interval)
+  ACE_Time_Value const & interval)
 {
   ACE_TRACE ("ACE_Timer_Hash_T::reset_interval");
 
@@ -559,7 +559,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::reset_interval (
 template <class TYPE, class FUNCTOR, class ACE_LOCK, class BUCKET, typename TIME_POLICY>
 int
 ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::cancel (long timer_id,
-                                                           const void **act,
+                                                           void const **act,
                                                            int dont_call)
 {
   ACE_TRACE ("ACE_Timer_Hash_T::cancel");
@@ -628,7 +628,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::cancel (long tim
 
 template <class TYPE, class FUNCTOR, class ACE_LOCK, class BUCKET, typename TIME_POLICY>
 int
-ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::cancel (const TYPE &type,
+ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::cancel (TYPE const &type,
                                                            int dont_call)
 {
   ACE_TRACE ("ACE_Timer_Hash_T::cancel");
@@ -761,7 +761,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::free_node (ACE_T
 }
 
 template <class TYPE, class FUNCTOR, class ACE_LOCK, class BUCKET, typename TIME_POLICY> int
-ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::dispatch_info_i (const ACE_Time_Value &cur_time,
+ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::dispatch_info_i (ACE_Time_Value const &cur_time,
                                                                     ACE_Timer_Node_Dispatch_Info_T<TYPE> &info)
 {
   int const result =
@@ -789,7 +789,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::expire ()
 // Specialized expire for Timer Hash
 
 template <class TYPE, class FUNCTOR, class ACE_LOCK, class BUCKET, typename TIME_POLICY> int
-ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::expire (const ACE_Time_Value &cur_time)
+ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::expire (ACE_Time_Value const &cur_time)
 {
   ACE_TRACE ("ACE_Timer_Hash_T::expire");
 
@@ -809,7 +809,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::expire (const AC
              && this->table_[i]->earliest_time () <= cur_time)
         {
           expired = this->table_[i]->remove_first ();
-          const void *act = expired->get_act ();
+          void const *act = expired->get_act ();
           bool reclaim = true;
 
           Hash_Token<TYPE> *h =
@@ -841,7 +841,7 @@ ACE_Timer_Hash_T<TYPE, FUNCTOR, ACE_LOCK, BUCKET, TIME_POLICY>::expire (const AC
 
           info.act_ = h->act_;
 
-          const void *upcall_act = nullptr;
+          void const *upcall_act = nullptr;
 
           this->preinvoke (info, cur_time, upcall_act);
 

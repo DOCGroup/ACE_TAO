@@ -23,7 +23,7 @@ class Client_Request_Interceptor
   /// Client-side interceptor.  Verifies presence of RTCORBA priority
   /// context in the reply messages.
 public:
-  Client_Request_Interceptor (const char *orb_id);
+  Client_Request_Interceptor (char const *orb_id);
   // ctor.
 
   virtual ~Client_Request_Interceptor ();
@@ -45,7 +45,7 @@ public:
   virtual void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri);
 
 private:
-  const char *myname_;
+  char const *myname_;
 
   CORBA::String_var orb_id_;
   // The ID of the ORB where this interceptor was created, usually

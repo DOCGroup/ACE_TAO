@@ -32,8 +32,8 @@ public:
     : count_ (0) {}
 
     /// Print out when timeouts occur.
-  virtual int handle_timeout (const ACE_Time_Value &tv,
-                              const void *arg)
+  virtual int handle_timeout (ACE_Time_Value const &tv,
+                              void const *arg)
     {
       ACE_UNUSED_ARG(tv);
       ACE_DEBUG ((LM_DEBUG,

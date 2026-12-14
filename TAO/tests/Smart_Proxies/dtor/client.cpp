@@ -4,7 +4,7 @@
 #include "testC.h"
 #include "Smart_Proxy_Impl.h"
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 bool dtor_called;
 
 int

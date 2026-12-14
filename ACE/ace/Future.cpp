@@ -20,7 +20,7 @@ ACE_ALLOC_HOOK_DEFINE_Tc(ACE_Future_Rep)
 ACE_ALLOC_HOOK_DEFINE_Tc(ACE_Future)
 
 template <class T>
-ACE_Future_Holder<T>::ACE_Future_Holder (const ACE_Future<T> &item)
+ACE_Future_Holder<T>::ACE_Future_Holder (ACE_Future<T> const &item)
   : item_ (item)
 {
 }
@@ -138,7 +138,7 @@ ACE_Future_Rep<T>::ready () const
 }
 
 template <class T> int
-ACE_Future_Rep<T>::set (const T &r,
+ACE_Future_Rep<T>::set (T const &r,
                         ACE_Future<T> &caller)
 {
   // If the value is already produced, ignore it...
@@ -267,13 +267,13 @@ ACE_Future<T>::ACE_Future ()
 }
 
 template <class T>
-ACE_Future<T>::ACE_Future (const ACE_Future<T> &r)
+ACE_Future<T>::ACE_Future (ACE_Future<T> const &r)
   : future_rep_ (FUTURE_REP::attach (((ACE_Future<T> &) r).future_rep_))
 {
 }
 
 template <class T>
-ACE_Future<T>::ACE_Future (const T &r)
+ACE_Future<T>::ACE_Future (T const &r)
   : future_rep_ (FUTURE_REP::create ())
 {
   this->future_rep_->set (r, *this);
@@ -286,19 +286,19 @@ ACE_Future<T>::~ACE_Future ()
 }
 
 template <class T> bool
-ACE_Future<T>::operator== (const ACE_Future<T> &r) const
+ACE_Future<T>::operator== (ACE_Future<T> const &r) const
 {
   return r.future_rep_ == this->future_rep_;
 }
 
 template <class T> bool
-ACE_Future<T>::operator!= (const ACE_Future<T> &r) const
+ACE_Future<T>::operator!= (ACE_Future<T> const &r) const
 {
   return r.future_rep_ != this->future_rep_;
 }
 
 template <class T> int
-ACE_Future<T>::cancel (const T &r)
+ACE_Future<T>::cancel (T const &r)
 {
   this->cancel ();
   return this->future_rep_->set (r, *this);
@@ -315,7 +315,7 @@ ACE_Future<T>::cancel ()
 }
 
 template <class T> int
-ACE_Future<T>::set (const T &r)
+ACE_Future<T>::set (T const &r)
 {
   // Give the pointer to the result to the ACE_Future_Rep.
   return this->future_rep_->set (r, *this);
@@ -366,7 +366,7 @@ ACE_Future<T>::operator T ()
 }
 
 template <class T> void
-ACE_Future<T>::operator = (const ACE_Future<T> &rhs)
+ACE_Future<T>::operator = (ACE_Future<T> const &rhs)
 {
   // assignment:
   //

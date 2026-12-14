@@ -21,7 +21,7 @@
 #include <sstream>
 #include <type_traits>
 
-int timeval_test_func (const ACE_Time_Value* timeout)
+int timeval_test_func (ACE_Time_Value const* timeout)
 {
   int ret = 0;
   timeval timeval_test;
@@ -54,7 +54,7 @@ int timeval_test_func (const ACE_Time_Value* timeout)
 }
 
 // Test whether ACE_Time_Value is stored correctly for the specified year month
-int test_year_month (const ACE_Time_Value& time, long year, long month)
+int test_year_month (ACE_Time_Value const& time, long year, long month)
 {
   int ret = 0;
 

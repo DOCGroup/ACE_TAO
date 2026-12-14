@@ -24,7 +24,7 @@ EC_Wrapper::~EC_Wrapper ()
     {
       this->destroy_ec ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       // ignore
     }
@@ -59,7 +59,7 @@ EC_Wrapper::init (CORBA::ORB_ptr orb,
     {
       impl->activate ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Suppressed the following exception ""in EC_Wrapper::init:\n");
@@ -110,7 +110,7 @@ EC_Wrapper::destroy ()
     {
       this->destroy_ec ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       this->orb_->shutdown ();
       throw;

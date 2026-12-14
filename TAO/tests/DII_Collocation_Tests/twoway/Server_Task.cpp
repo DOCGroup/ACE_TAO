@@ -2,8 +2,8 @@
 #include "TestS.h"
 #include "Hello.h"
 
-Server_Task::Server_Task (const ACE_TCHAR *output,
-                          const ACE_TCHAR *simple_test_output,
+Server_Task::Server_Task (ACE_TCHAR const *output,
+                          ACE_TCHAR const *simple_test_output,
                           CORBA::ORB_ptr sorb,
                           ACE_Manual_Event &me,
                           ACE_Thread_Manager *thr_mgr)
@@ -110,7 +110,7 @@ Server_Task::svc ()
 
      error_count_ += errors;
    }
- catch (const CORBA::Exception& ex)
+ catch (CORBA::Exception const& ex)
    {
      error_count_ ++;
      ex._tao_print_exception ("Exception caught:");

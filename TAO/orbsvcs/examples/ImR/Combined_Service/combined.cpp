@@ -21,7 +21,7 @@ public:
     : asc_(asc)
   {
   }
-  virtual CORBA::Long process_directive(const char* s)
+  virtual CORBA::Long process_directive(char const* s)
   {
     ACE_ASSERT(s != 0);
     ACE_ASSERT(ACE_OS::strlen(s) > 0);
@@ -69,7 +69,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     poa->destroy(1, 1);
     orb->destroy();
-  } catch (const CORBA::Exception& e) {
+  } catch (CORBA::Exception const& e) {
     e._tao_print_exception ("Combined Service:");
   }
   return 0;

@@ -19,7 +19,7 @@ Receiver::dump_results ()
 }
 
 void
-Receiver::receive_data (const Test::Payload &payload)
+Receiver::receive_data (Test::Payload const &payload)
 {
   ACE_GUARD (TAO_SYNCH_MUTEX, ace_mon, this->mutex_);
   this->message_count_++;

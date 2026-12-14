@@ -14,7 +14,7 @@ public:
 
 virtual void send_message (
     CORBA::Boolean ami_return_val,
-    const char * message,
+    char const * message,
     CORBA::Long time
   );
 
