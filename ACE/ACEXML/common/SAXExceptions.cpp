@@ -109,9 +109,7 @@ ACEXML_SAXNotSupportedException::ACEXML_SAXNotSupportedException (const ACEXML_C
 {
 }
 
-ACEXML_SAXNotSupportedException::~ACEXML_SAXNotSupportedException ()
-{
-}
+ACEXML_SAXNotSupportedException::~ACEXML_SAXNotSupportedException () = default;
 
 
 ACEXML_Exception *
@@ -165,9 +163,7 @@ ACEXML_SAXNotRecognizedException::_downcast (ACEXML_Exception* ex)
   return dynamic_cast<ACEXML_SAXNotRecognizedException*> (ex);
 }
 
-ACEXML_SAXNotRecognizedException::~ACEXML_SAXNotRecognizedException ()
-{
-}
+ACEXML_SAXNotRecognizedException::~ACEXML_SAXNotRecognizedException () = default;
 
 ACEXML_Exception *
 ACEXML_SAXNotRecognizedException::duplicate () const
@@ -220,9 +216,7 @@ ACEXML_SAXParseException::_downcast (ACEXML_Exception* ex)
   return dynamic_cast<ACEXML_SAXParseException*> (ex);
 }
 
-ACEXML_SAXParseException::~ACEXML_SAXParseException ()
-{
-}
+ACEXML_SAXParseException::~ACEXML_SAXParseException () = default;
 
 ACEXML_Exception *
 ACEXML_SAXParseException::duplicate () const

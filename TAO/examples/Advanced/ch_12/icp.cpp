@@ -32,7 +32,7 @@ struct DeviceState
   short nominal_temp;   // For thermostats only
 };
 
-typedef map<unsigned long, DeviceState> StateMap;
+using StateMap = map<unsigned long, DeviceState>;
 
 const size_t MAXSTR = 32;       // Max len of string including NUL
 

@@ -51,9 +51,7 @@ namespace ACE_TMCast
     size_t size_;
   };
 
-  typedef
-  ACE_Refcounted_Auto_Ptr<LinkData, ACE_Null_Mutex>
-  LinkDataPtr;
+  using LinkDataPtr = ACE_Refcounted_Auto_Ptr<LinkData, ACE_Null_Mutex>;
 
   class LinkListener
   {

@@ -17,9 +17,7 @@ TAO_FT_Invocation_Endpoint_Selector::TAO_FT_Invocation_Endpoint_Selector ()
 {
 }
 
-TAO_FT_Invocation_Endpoint_Selector::~TAO_FT_Invocation_Endpoint_Selector ()
-{
-}
+TAO_FT_Invocation_Endpoint_Selector::~TAO_FT_Invocation_Endpoint_Selector () = default;
 
 void
 TAO_FT_Invocation_Endpoint_Selector::select_endpoint (

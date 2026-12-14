@@ -11,9 +11,7 @@ AppShutdown::AppShutdown()
 }
 
 
-AppShutdown::~AppShutdown()
-{
-}
+AppShutdown::~AppShutdown() = default;
 
 
 void

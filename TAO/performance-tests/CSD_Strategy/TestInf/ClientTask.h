@@ -31,7 +31,7 @@ public:
   unsigned failure_count() const;
 
 private:
-    typedef ACE_Vector<ClientEngine_Handle> EngineVector;
+    using EngineVector = ACE_Vector<ClientEngine_Handle>;
 
     TAO_SYNCH_MUTEX lock_;
     EngineVector    engines_;

@@ -16,9 +16,7 @@ TAO_Notify_ThreadPool_Task::TAO_Notify_ThreadPool_Task ()
 {
 }
 
-TAO_Notify_ThreadPool_Task::~TAO_Notify_ThreadPool_Task ()
-{
-}
+TAO_Notify_ThreadPool_Task::~TAO_Notify_ThreadPool_Task () = default;
 
 int
 TAO_Notify_ThreadPool_Task::init (int argc, ACE_TCHAR **argv)
