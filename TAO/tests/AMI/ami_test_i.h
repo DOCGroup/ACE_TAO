@@ -33,7 +33,8 @@ public:
   AMI_Test_i (AMI_Test_i &&) = delete;
   AMI_Test_i &operator= (AMI_Test_i &&) = delete;
 
-  // The AMI_Test methods.
+  /// @name AMI_Test methods
+  /// @{
   CORBA::Long foo (CORBA::Long_out out_l,
                    CORBA::Long in_l,
                    char const *in_str) override;
@@ -45,6 +46,7 @@ public:
   void yadda (CORBA::Long yadda) override;
 
   void inout_arg_test (char *&str) override;
+  /// @}
 
 private:
   CORBA::ORB_var orb_;

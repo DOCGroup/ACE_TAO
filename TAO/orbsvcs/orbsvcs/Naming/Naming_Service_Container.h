@@ -68,7 +68,7 @@ public:
   ACE_Unbounded_List_Iterator (ACE_Unbounded_List<T> &s, int end = 0);
   // = Iteration methods.
 
-  /// Pass back the <next_item> that hasn't been seen in the List.
+  /// Pass back the @a next_item that hasn't been seen in the List.
   /// Returns 0 when all items have been seen, else 1.
   int next (T *&next_item);
 
@@ -115,7 +115,7 @@ private:
 /**
  * @class ACE_Unbounded_List
  *
- * @brief Implement a simple unordered set of <T> of unbounded size.
+ * @brief Implement a simple unordered set of @c T of unbounded size.
  *
  * This implementation of an unordered set uses a circular
  * linked list with a dummy node.  This implementation does not
@@ -155,14 +155,14 @@ public:
   // = Classic unordered set operations.
 
   /**
-   * Insert <new_item> into the set (doesn't allow duplicates).
+   * Insert @a new_item into the set (doesn't allow duplicates).
    * Returns -1 if failures occur, 1 if item is already present, else
    * 0.
    */
   int insert (const T &new_item);
 
   /**
-   * Remove first occurrence of <item> from the set.  Returns 0 if
+   * Remove first occurrence of @a item from the set.  Returns 0 if
    * it removes the item, -1 if it can't find the item, and -1 if a
    * failure occurs.
    */
@@ -174,7 +174,7 @@ public:
   /// Dump the state of an object.
   void dump () const;
 
-  /// Reset the <ACE_Unbounded_List> to be empty.
+  /// Reset the @c ACE_Unbounded_List to be empty.
   void reset ();
 
   // = STL-styled unidirectional iterator factory.
@@ -185,7 +185,7 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 
 private:
-  /// Insert <item> at the tail of the set (doesn't check for
+  /// Insert @a item at the tail of the set (doesn't check for
   /// duplicates).
   int insert_tail (const T &item);
 

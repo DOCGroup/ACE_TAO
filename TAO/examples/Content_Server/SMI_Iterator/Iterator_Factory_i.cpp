@@ -33,7 +33,6 @@ Iterator_Factory_i::get_iterator (const char *pathname,
       if (errno == EACCES)
         {
           throw Web_Server::Error_Result (403);
-          // HTTP 1.1 "Forbidden"
         }
       else
         {

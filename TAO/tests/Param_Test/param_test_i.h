@@ -13,7 +13,7 @@
 
 #include "param_testS.h"
 
-// Implementation of the Coffee interface
+/// Implements the Coffee interface.
 class Coffee_i : public POA_Coffee
 
 {
@@ -37,7 +37,6 @@ private:
   CORBA::String_var name_;
 };
 
-// the implementation of the Param_test interface
 /**
  * @class Param_Test_i
  *

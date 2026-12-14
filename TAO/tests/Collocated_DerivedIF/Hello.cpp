@@ -21,8 +21,7 @@ HelloAgain::get_string_again ()
   ACE_Thread_ID this_ID;
   this_ID.id(this->thr_id_);
 
-  // Servant Thread ID same as Thread ID server, so a remote call,
-  // in case of a collocation the servant runs in calling thread (Client)
+  // A collocated servant runs in the calling thread.
   if (self_ID == this_ID)
     {
       ACE_ERROR ((LM_ERROR,"(%P|%t) ERROR: A remote call has been made \n"));
@@ -51,8 +50,7 @@ HelloAgain::get_string ()
     ACE_Thread_ID this_ID;
     this_ID.id(this->thr_id_);
 
-    // Servant Thread ID same as Thread ID server, so a remote call,
-    // in case of a collocation the servant runs in calling thread (Client)
+  // A collocated servant runs in the calling thread.
     if (self_ID == this_ID)
       {
         ACE_ERROR ((LM_ERROR,"(%P|%t) ERROR: A remote call has been made \n"));
@@ -71,9 +69,8 @@ HelloAgain::get_string ()
 void
 HelloAgain::shutdown ()
 {
-  // Give the client thread time to return from the collocated
-  // call to this method before shutting down the ORB.  We sleep
-  // to avoid BAD_INV_ORDER exceptions on fast dual processor machines.
+  // Give the client time to return from this collocated call before
+  // shutting down the ORB, avoiding BAD_INV_ORDER on fast systems.
   ACE_OS::sleep (1);
   this->orb_->shutdown (false);
 }

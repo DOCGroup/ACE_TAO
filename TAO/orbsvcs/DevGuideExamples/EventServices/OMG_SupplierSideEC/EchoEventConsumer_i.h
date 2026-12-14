@@ -10,7 +10,6 @@
 class EchoEventConsumer_i : public virtual POA_CosEventComm::PushConsumer
 {
   public:
-    // Constructor
     EchoEventConsumer_i (CORBA::ORB_ptr orb,
                          CosEventChannelAdmin::ProxyPushSupplier_ptr supplier,
                          int event_limit);
@@ -20,7 +19,7 @@ class EchoEventConsumer_i : public virtual POA_CosEventComm::PushConsumer
     EchoEventConsumer_i &operator= (EchoEventConsumer_i const &) = delete;
     EchoEventConsumer_i &operator= (EchoEventConsumer_i &&) = delete;
 
-    // Override operations from PushConsumer interface.
+  // Override operations from PushConsumer interface.
     void push (CORBA::Any const & data) override;
 
     void disconnect_push_consumer () override;

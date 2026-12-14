@@ -32,8 +32,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  // Used to declare the CORBA::Environment variable
-
   try
     {
       // Initialize the ORB

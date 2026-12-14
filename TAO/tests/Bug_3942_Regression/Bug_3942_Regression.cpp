@@ -76,7 +76,10 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
 #ifdef _MSC_VER
     // For now, only attempt to compile this on MSVC -- it doesn't compile
     // on GCC (and possibly others) due to:
-    // error: conversion from 'TAO::details::object_reference_sequence_element<TAO::details::object_reference_traits<X, TAO_Objref_Var_T<X>, true> >' to non-scalar type 'X_var' requested
+    // error: conversion from
+    // 'TAO::details::object_reference_sequence_element<
+    //   TAO::details::object_reference_traits<X, TAO_Objref_Var_T<X>, true>>'
+    // to non-scalar type 'X_var' requested
     // When the bug is fixed, the #ifdef should be removed.  Until then, the
     // test will appear to pass on other compilers, but the MSVC failures should
     // be enough to notice that the bug needs fixing.

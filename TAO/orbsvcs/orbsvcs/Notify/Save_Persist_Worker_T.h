@@ -1,10 +1,8 @@
-//=============================================================================
 /**
 *  \file    Save_Persist_Worker_T.h
 *
-*  \author Jonathan Pollack <pollack_j@ociweb.com>
+*  @author Jonathan Pollack <pollack_j@ociweb.com>
 */
-//=============================================================================
 
 #ifndef SAVE_PERSIST_WORKER_H
 #define SAVE_PERSIST_WORKER_H

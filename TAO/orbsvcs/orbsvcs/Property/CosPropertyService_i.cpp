@@ -1487,9 +1487,8 @@ TAO_PropertySetDef::set_property_modes (CosPropertyService::PropertyModes const 
     throw CosPropertyService::MultipleExceptions (multi_ex);
 }
 
-//======================================================================
 
-// Constructor. Construct the iterator from the PropertySet object.
+// Construct the iterator from the PropertySet object.
 
 TAO_PropertyNamesIterator::TAO_PropertyNamesIterator (TAO_PropertySet &property_set)
   : iterator_ (property_set.hash_table_)

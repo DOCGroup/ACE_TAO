@@ -87,8 +87,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
                     ACE_TEXT (" [-l handle-limit] [-r] [-t timeout] [-u URI]")
                     ACE_TEXT (" [-v]\n%a"),
                     1));
-
-        /* NOTREACHED */
+          /* NOTREACHED */
       }
 
   return 0;

@@ -42,7 +42,6 @@ class TAO_Export TAO_Asynch_Reply_Dispatcher_Base
   : public TAO_Reply_Dispatcher
 {
 public:
-  /// Default constructor.
   TAO_Asynch_Reply_Dispatcher_Base (TAO_ORB_Core *orb_core,
                                     ACE_Allocator *allocator = nullptr);
 
@@ -85,7 +84,7 @@ private:
 protected:
   /// The service context list.
   /**
-   * Note, that this is not a reference as in
+   * @note This is not a reference as in
    * the synchronous case. We own the reply_service_info
    * because our TAO_Asynch_Invocation or TAO_DII_Deferred_Invocation
    * will go out of scope before we are done.
