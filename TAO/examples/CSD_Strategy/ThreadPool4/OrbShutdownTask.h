@@ -28,6 +28,6 @@ private:
   CORBA::ORB_var orb_;
 };
 
-typedef ACE_Singleton<OrbShutdownTask, TAO_SYNCH_MUTEX> TheOrbShutdownTask;
+using TheOrbShutdownTask = ACE_Singleton<OrbShutdownTask, TAO_SYNCH_MUTEX>;
 
 #endif

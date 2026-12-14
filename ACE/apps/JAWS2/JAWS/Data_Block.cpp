@@ -20,9 +20,7 @@ JAWS_Data_Block::JAWS_Data_Block (JAWS_Data_Block &db)
 {
 }
 
-JAWS_Data_Block::~JAWS_Data_Block ()
-{
-}
+JAWS_Data_Block::~JAWS_Data_Block () = default;
 
 JAWS_Pipeline_Handler *
 JAWS_Data_Block::task ()

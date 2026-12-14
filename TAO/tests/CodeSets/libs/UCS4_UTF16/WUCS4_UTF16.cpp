@@ -24,7 +24,7 @@
 //         in the range)
 // Note the use of unsigned short for UTF-16 codepoints.  wchar_t may
 // by four bytes
-typedef ACE_CDR::UShort ACE_UTF16_T;
+using ACE_UTF16_T = ACE_CDR::UShort;
 static const size_t ACE_UTF16_CODEPOINT_SIZE = sizeof(ACE_UTF16_T);
 
 // surrogate high           1101.10HH.HHHH.HHHH
@@ -211,9 +211,7 @@ WUCS4_UTF16::WUCS4_UTF16 ()
 {
 }
 
-WUCS4_UTF16::~WUCS4_UTF16 ()
-{
-}
+WUCS4_UTF16::~WUCS4_UTF16 () = default;
 
 // = Documented in $ACE_ROOT/ace/CDR_Stream.h
 ACE_CDR::Boolean

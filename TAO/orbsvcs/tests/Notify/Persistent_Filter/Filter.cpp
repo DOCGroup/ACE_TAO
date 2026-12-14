@@ -35,9 +35,7 @@ FilterClient::FilterClient ()
   ifgop_ = CosNotifyChannelAdmin::AND_OP;
 }
 
-FilterClient::~FilterClient ()
-{
-}
+FilterClient::~FilterClient () = default;
 
 
 int
@@ -607,9 +605,7 @@ Filter_StructuredPushConsumer::Filter_StructuredPushConsumer (FilterClient* filt
 {
 }
 
-Filter_StructuredPushConsumer::~Filter_StructuredPushConsumer ()
-{
-}
+Filter_StructuredPushConsumer::~Filter_StructuredPushConsumer () = default;
 
 void
 Filter_StructuredPushConsumer::connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin)
@@ -686,9 +682,7 @@ Filter_StructuredPushSupplier::Filter_StructuredPushSupplier  (const char* my_na
 {
 }
 
-Filter_StructuredPushSupplier::~Filter_StructuredPushSupplier ()
-{
-}
+Filter_StructuredPushSupplier::~Filter_StructuredPushSupplier () = default;
 
 void
 Filter_StructuredPushSupplier::connect (CosNotifyChannelAdmin::SupplierAdmin_ptr supplier_admin)

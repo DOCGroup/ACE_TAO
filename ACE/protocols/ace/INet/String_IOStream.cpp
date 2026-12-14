@@ -28,9 +28,7 @@ namespace ACE
       }
 
     template <class ACE_CHAR_T, class TR>
-    String_StreamBufferBase<ACE_CHAR_T, TR>::~String_StreamBufferBase ()
-      {
-      }
+    String_StreamBufferBase<ACE_CHAR_T, TR>::~String_StreamBufferBase () = default;
 
     template <class ACE_CHAR_T, class TR>
     typename String_StreamBufferBase<ACE_CHAR_T, TR>::pos_type
@@ -172,9 +170,7 @@ namespace ACE
       }
 
     template <class ACE_CHAR_T, class TR>
-    String_OStreamBase<ACE_CHAR_T, TR>::~String_OStreamBase()
-      {
-      }
+    String_OStreamBase<ACE_CHAR_T, TR>::~String_OStreamBase() = default;
 
     template <class ACE_CHAR_T, class TR>
     const typename String_OStreamBase<ACE_CHAR_T, TR>::string_type&
@@ -205,9 +201,7 @@ namespace ACE
       }
 
     template <class ACE_CHAR_T, class TR>
-    String_IStreamBase<ACE_CHAR_T, TR>::~String_IStreamBase()
-      {
-      }
+    String_IStreamBase<ACE_CHAR_T, TR>::~String_IStreamBase() = default;
 
     template <class ACE_CHAR_T, class TR>
     String_IStreamBase<ACE_CHAR_T, TR>&

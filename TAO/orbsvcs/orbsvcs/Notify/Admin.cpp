@@ -38,9 +38,7 @@ TAO_Notify_Admin::TAO_Notify_Admin ()
   this->subscribed_types_.insert (TAO_Notify_EventType::special ());
 }
 
-TAO_Notify_Admin::~TAO_Notify_Admin ()
-{
-}
+TAO_Notify_Admin::~TAO_Notify_Admin () = default;
 
 void
 TAO_Notify_Admin::init (TAO_Notify::Topology_Parent* parent)

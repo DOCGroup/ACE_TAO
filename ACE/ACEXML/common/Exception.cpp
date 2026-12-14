@@ -15,9 +15,7 @@ ACEXML_Exception::ACEXML_Exception()
 {
 }
 
-ACEXML_Exception::~ACEXML_Exception()
-{
-}
+ACEXML_Exception::~ACEXML_Exception() = default;
 
 int
 ACEXML_Exception::is_a (const ACEXML_Char *name)

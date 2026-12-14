@@ -26,7 +26,7 @@
 #include "ace/Log_Msg.h"
 // ****************************************************************
 
-typedef ACE_CDR::UShort ACE_UTF16_T;
+using ACE_UTF16_T = ACE_CDR::UShort;
 static const size_t ACE_UTF16_CODEPOINT_SIZE = sizeof (ACE_UTF16_T);
 
 /////////////////////////////
@@ -40,9 +40,7 @@ UTF16_UCS2_Translator::UTF16_UCS2_Translator (CONV_FRAME::CodeSetId tcs)
          this->tcs_));
 }
 
-UTF16_UCS2_Translator::~UTF16_UCS2_Translator ()
-{
-}
+UTF16_UCS2_Translator::~UTF16_UCS2_Translator () = default;
 
 // = Documented in $ACE_ROOT/ace/CDR_Stream.h
 ACE_CDR::Boolean

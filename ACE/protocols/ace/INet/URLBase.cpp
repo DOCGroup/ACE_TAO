@@ -22,9 +22,7 @@ namespace ACE
       {
       }
 
-    URLStream::~URLStream ()
-      {
-      }
+    URLStream::~URLStream () = default;
 
     bool URLStream::operator ! ()
       {
@@ -67,7 +65,7 @@ namespace ACE
       {
       }
 
-    URL_Base::~URL_Base () {}
+    URL_Base::~URL_Base () = default;
 
     bool URL_Base::parse (const ACE_CString& url_string)
       {
@@ -234,15 +232,14 @@ namespace ACE
     URL_Base::Factory::Factory ()
       {}
 
-    URL_Base::Factory::~Factory ()
-      {}
+    URL_Base::Factory::~Factory () = default;
 
     URL_INetBase::URL_INetBase (u_short port)
       : URL_Base (), port_ (port)
       {
       }
 
-    URL_INetBase::~URL_INetBase () {}
+    URL_INetBase::~URL_INetBase () = default;
 
     int URL_INetBase::parse_authority (std::istream& is)
       {
@@ -345,7 +342,7 @@ namespace ACE
       {
       }
 
-    URL_INetAuthBase::~URL_INetAuthBase () {}
+    URL_INetAuthBase::~URL_INetAuthBase () = default;
 
     ACE_CString URL_INetAuthBase::get_authority () const
       {
