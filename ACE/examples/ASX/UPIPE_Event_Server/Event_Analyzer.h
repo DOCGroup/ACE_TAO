@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 // Signal router.
 
 #ifndef _EVENT_ANALYZER_H

@@ -140,7 +140,3 @@
 #endif
 
 #endif  /* ACE_CONFIG_H */
-
-// Local Variables:
-// mode:C++
-// End:
