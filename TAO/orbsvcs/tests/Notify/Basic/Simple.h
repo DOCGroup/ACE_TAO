@@ -32,7 +32,7 @@ public:
   Event_AnyPushConsumer (Simple_Test *test_client);
 
   // = PushSupplier methods
-  void push (const CORBA::Any & data) override;
+  void push (CORBA::Any const & data) override;
 
 protected:
   Simple_Test * test_client_;

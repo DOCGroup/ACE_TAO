@@ -5,7 +5,7 @@
 static int quiet = 0;
 // The test is quiet...
 
-static const ACE_TCHAR *ior_file = ACE_TEXT ("test.ior");
+static ACE_TCHAR const *ior_file = ACE_TEXT ("test.ior");
 // File of file to which the ior is written
 
 static int number_of_threads = 1;
@@ -33,7 +33,7 @@ Server_Task::svc ()
     {
       this->orb_->run ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       return -1;
     }
@@ -41,7 +41,7 @@ Server_Task::svc ()
 }
 
 static int
-write_ior_to_file (const char *ior)
+write_ior_to_file (char const *ior)
 {
   FILE *output_file = ACE_OS::fopen (ior_file, "w");
 
@@ -157,7 +157,7 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
 
       root_poa->destroy (true, true);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("server::main");
       return -1;

@@ -35,7 +35,7 @@ class Foo_i : public virtual POA_Foo
       ) override;
 
     void test_bounded_string_arg (
-        const char * message
+        char const * message
       ) override;
 
     virtual void test_fixed_array_arg (

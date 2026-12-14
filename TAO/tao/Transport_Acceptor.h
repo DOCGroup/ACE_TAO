@@ -55,7 +55,7 @@ namespace TAO
  * representation is "TA\x00".  If necessary, we can request more ORB
  * types later.
  */
-const CORBA::ULong TAO_ORB_TYPE = 0x54414f00U;
+CORBA::ULong const TAO_ORB_TYPE = 0x54414f00U;
 
 // ****************************************************************
 
@@ -88,8 +88,8 @@ public:
                     ACE_Reactor *reactor,
                     int version_major,
                     int version_minor,
-                    const char *address,
-                    const char *options = nullptr) = 0;
+                    char const *address,
+                    char const *options = nullptr) = 0;
 
   /**
    * Open an acceptor with the given protocol version on a default
@@ -99,7 +99,7 @@ public:
                             ACE_Reactor *reactor,
                             int version_major,
                             int version_minor,
-                            const char *options = nullptr) = 0;
+                            char const *options = nullptr) = 0;
 
   /// Closes the acceptor
   virtual int close () = 0;
@@ -111,12 +111,12 @@ public:
    * in the mprofile that is of the same type.  Currently, this
    * is used when RT CORBA is enabled.
    */
-  virtual int create_profile (const TAO::ObjectKey &object_key,
+  virtual int create_profile (TAO::ObjectKey const &object_key,
                               TAO_MProfile &mprofile,
                               CORBA::Short priority) = 0;
 
   /// Return 1 if the @a endpoint has the same address as the acceptor.
-  virtual int is_collocated (const TAO_Endpoint *endpoint) = 0;
+  virtual int is_collocated (TAO_Endpoint const *endpoint) = 0;
 
   /**
    * Returns the number of endpoints this acceptor is listening on.  This
@@ -176,7 +176,7 @@ public:
     return this->acceptor_->handle_accept_error (this);
   }
 
-  int handle_timeout (const ACE_Time_Value&, const void*) override
+  int handle_timeout (ACE_Time_Value const&, void const*) override
   {
     return this->acceptor_->handle_expiration (this);
   }

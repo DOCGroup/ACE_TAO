@@ -132,9 +132,9 @@ public:
   virtual SnmpTarget *clone() const = 0;
 
   /// manipulate the base part
-  friend bool operator==(const SnmpTarget& lhs, const SnmpTarget& rhs);
+  friend bool operator==(SnmpTarget const& lhs, SnmpTarget const& rhs);
 
-  SnmpTarget& operator=(const SnmpTarget& lhs);
+  SnmpTarget& operator=(SnmpTarget const& lhs);
 
 protected:
   ///     SnmpTarget(const SnmpTarget &);
@@ -185,7 +185,7 @@ public:
     * assumes default as public, public
     * can be constructed with IP address object
     */
-  UdpTarget( const UdpAddress& udp);
+  UdpTarget( UdpAddress const& udp);
 
   /// can be constructed with Udp address object TODO: merge addresses
   UdpTarget( ACE_INET_Addr& ace_inet_addr);
@@ -197,10 +197,10 @@ public:
   /// @{
 
   /// set the read community using an OctetStr
-  void set_read_community( const OctetStr& new_read_community);
+  void set_read_community( OctetStr const& new_read_community);
 
   /// set the write community using an OctetStr
-  void set_write_community( const OctetStr& write_community);
+  void set_write_community( OctetStr const& write_community);
 
   /// set the address
   int set_address( UdpAddress &udp_address);
@@ -220,10 +220,10 @@ public:
   /// @}
 
   /// all classes constructed will have this read community string
-  void set_default_read_community(const OctetStr& rd_community);
+  void set_default_read_community(OctetStr const& rd_community);
 
   /// all classes constructed will have this write community string
-  void set_default_write_community(const OctetStr& wr_community);
+  void set_default_write_community(OctetStr const& wr_community);
 
   /// all classes constructed will have this read community string
   void get_default_read_community(OctetStr& rd_community) const;
@@ -232,13 +232,13 @@ public:
   void get_default_write_community(OctetStr& wr_community) const;
 
   /// overloaded assignment
-  UdpTarget& operator=( const UdpTarget& target);
+  UdpTarget& operator=( UdpTarget const& target);
 
   /// compare two C targets
-  friend bool operator==( const UdpTarget &lhs, const UdpTarget &rhs);
+  friend bool operator==( UdpTarget const &lhs, UdpTarget const &rhs);
 
   /// string representation of object
-  const char *to_string();
+  char const *to_string();
 
   /// clone from existing UdpTarget
   SnmpTarget *clone() const override;

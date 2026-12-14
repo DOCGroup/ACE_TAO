@@ -27,9 +27,9 @@ public:
   Simple_Server_i (CORBA::ORB_ptr orb);
 
   // = The Simple_Server methods.
-  void sendCharSeq (const Char_Seq & charSeq) override;
+  void sendCharSeq (Char_Seq const & charSeq) override;
 
-  void sendOctetSeq (const Octet_Seq & octetSeq) override;
+  void sendOctetSeq (Octet_Seq const & octetSeq) override;
 
   CORBA::Long get_number (CORBA::Long num) override;
 

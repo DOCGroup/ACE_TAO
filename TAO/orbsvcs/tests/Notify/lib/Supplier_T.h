@@ -70,8 +70,8 @@ protected:
 
   // = NotifySubscribe
   void subscription_change (
-      const CosNotification::EventTypeSeq & added,
-      const CosNotification::EventTypeSeq & removed) override;
+      CosNotification::EventTypeSeq const & added,
+      CosNotification::EventTypeSeq const & removed) override;
 };
 
 #include "Supplier_T.cpp"

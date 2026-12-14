@@ -21,7 +21,7 @@ ACEXML_FileCharStream::~ACEXML_FileCharStream ()
 }
 
 int
-ACEXML_FileCharStream::use_stream_i (FILE* open_file, const ACEXML_Char *name)
+ACEXML_FileCharStream::use_stream_i (FILE* open_file, ACEXML_Char const *name)
 {
   delete[] this->filename_;
   this->filename_ = 0;
@@ -43,7 +43,7 @@ ACEXML_FileCharStream::use_stream_i (FILE* open_file, const ACEXML_Char *name)
 }
 
 int
-ACEXML_FileCharStream::use_stream (FILE* open_file, const ACEXML_Char *name)
+ACEXML_FileCharStream::use_stream (FILE* open_file, ACEXML_Char const *name)
 {
   if (open_file != 0)
     ACE_OS::rewind(open_file);
@@ -53,7 +53,7 @@ ACEXML_FileCharStream::use_stream (FILE* open_file, const ACEXML_Char *name)
 }
 
 int
-ACEXML_FileCharStream::open (const ACEXML_Char *name)
+ACEXML_FileCharStream::open (ACEXML_Char const *name)
 {
   this->close_infile_ = true;
   return use_stream_i(ACE_OS::fopen (name, ACE_TEXT ("r")), name);
@@ -76,7 +76,7 @@ ACEXML_FileCharStream::determine_encoding ()
   // Rewind the stream
   ACE_OS::rewind (this->infile_);
 
-  const ACEXML_Char* temp = ACEXML_Encoding::get_encoding (input);
+  ACEXML_Char const* temp = ACEXML_Encoding::get_encoding (input);
   if (!temp)
     return -1;
   else
@@ -261,13 +261,13 @@ ACEXML_FileCharStream::peek_i ()
 }
 #endif /* ACE_USES_WCHAR */
 
-const ACEXML_Char*
+ACEXML_Char const*
 ACEXML_FileCharStream::getEncoding ()
 {
   return this->encoding_;
 }
 
-const ACEXML_Char*
+ACEXML_Char const*
 ACEXML_FileCharStream::getSystemId ()
 {
   return this->filename_;

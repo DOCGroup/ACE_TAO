@@ -42,7 +42,7 @@ public:
    * on success, -1 on failure.
    */
   int open_consumer (RtecEventChannelAdmin::EventChannel_ptr ec,
-                     const char *my_name);
+                     char const *my_name);
 
   /// The channel is disconnecting.
   void disconnect_push_consumer () override;
@@ -53,7 +53,7 @@ public:
    * the supplier.  If its a shutdown message, the consumer
    * disconnects from the channel.
    */
-  void push (const RtecEventComm::EventSet &events) override;
+  void push (RtecEventComm::EventSet const &events) override;
 
 protected:
   /// Disconnect from the Event Service.

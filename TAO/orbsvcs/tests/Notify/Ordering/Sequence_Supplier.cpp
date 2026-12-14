@@ -17,7 +17,7 @@
 static TAO_Notify_Tests_SequencePushSupplier* supplier_1 = 0;
 static CORBA::Short order_policy = CosNotification::FifoOrder;
 static int num_events = 30;
-static const ACE_TCHAR *ior_output_file = ACE_TEXT ("supplier.ior");
+static ACE_TCHAR const *ior_output_file = ACE_TEXT ("supplier.ior");
 static const int BATCH_SIZE = 5;
 
 class sig_i : public POA_sig

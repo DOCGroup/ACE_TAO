@@ -19,12 +19,12 @@ public:
   Test_Saver();
 
    bool begin_object (CORBA::Long id,
-      const ACE_CString &type,
-      const TAO_Notify::NVPList& attrs,
+      ACE_CString const &type,
+      TAO_Notify::NVPList const& attrs,
       bool changed) override;
 
     void end_object (CORBA::Long id,
-      const ACE_CString &type) override;
+      ACE_CString const &type) override;
 };
 
 

@@ -50,7 +50,7 @@ public:
    * retrieval completes.
    */
   void run (int *request_count,
-            const char *pathname,
+            char const *pathname,
             Web_Server::Iterator_Factory_ptr factory);
 
 private:
@@ -61,7 +61,7 @@ private:
   /// AMI callback that is invoked when a response from the
   /// corresponding server method is received.
   void register_callback
-  (const Web_Server::Metadata_Type &metadata) override;
+  (Web_Server::Metadata_Type const &metadata) override;
 
   void register_callback_excep
   (::Messaging::ExceptionHolder *) override

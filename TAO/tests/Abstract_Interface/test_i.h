@@ -5,9 +5,9 @@
 
 class foo_i : public virtual POA_foo
 {
-  char * foo_op (const char * inarg) override;
+  char * foo_op (char const * inarg) override;
 
-  char * base_op (const char * inarg) override;
+  char * base_op (char const * inarg) override;
 };
 
 class passer_i : public virtual POA_passer

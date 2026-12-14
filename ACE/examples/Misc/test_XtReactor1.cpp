@@ -92,7 +92,7 @@ public:
     return 0;
   }
 
-  int handle_timeout (const ACE_Time_Value &tv, const void *) override
+  int handle_timeout (ACE_Time_Value const &tv, void const *) override
   {
     ACE_DEBUG ((LM_DEBUG,
                 "Timeout! %f\n",

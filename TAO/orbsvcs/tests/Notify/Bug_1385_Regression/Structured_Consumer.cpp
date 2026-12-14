@@ -17,7 +17,7 @@
 // Data Section
 // ******************************************************************
 
-static const ACE_TCHAR *ior = ACE_TEXT ("file://supplier.ior");
+static ACE_TCHAR const *ior = ACE_TEXT ("file://supplier.ior");
 static unsigned int expected = 10;
 static Notify_Structured_Push_Consumer* consumer_1 = 0;
 
@@ -130,7 +130,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       sig->done ();
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
     {
       e._tao_print_exception ("Error: ");
       status = 1;

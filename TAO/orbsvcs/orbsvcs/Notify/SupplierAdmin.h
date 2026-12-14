@@ -52,12 +52,12 @@ public:
   void _add_ref () override;
   void _remove_ref () override;
 
-  const char * get_admin_type_name () const override;
+  char const * get_admin_type_name () const override;
 
   TAO_Notify::Topology_Object* load_child (
-    const ACE_CString &type,
+    ACE_CString const &type,
     CORBA::Long id,
-    const TAO_Notify::NVPList& attrs) override;
+    TAO_Notify::NVPList const& attrs) override;
 
   TAO_Notify_ProxyConsumer * find_proxy_consumer (
       TAO_Notify::IdVec & id_path,
@@ -70,14 +70,14 @@ protected:
     TAO_Notify::Topology_Object *load_proxy (
     CORBA::Long id,
     CosNotifyChannelAdmin::ClientType ctype,
-    const TAO_Notify::NVPList& attrs);
+    TAO_Notify::NVPList const& attrs);
 
   /// = NotifyExt::SupplierAdmin methods
   CosNotifyChannelAdmin::ProxyConsumer_ptr
   obtain_notification_push_consumer_with_qos (
       CosNotifyChannelAdmin::ClientType ctype,
       CosNotifyChannelAdmin::ProxyID_out proxy_id,
-      const CosNotification::QoSProperties & initial_qos) override;
+      CosNotification::QoSProperties const & initial_qos) override;
 
   /// = CosNotifyChannelAdmin::SupplierAdmin methods
   CosNotifyChannelAdmin::AdminID MyID () override;
@@ -105,14 +105,14 @@ protected:
 
   ::CosNotification::QoSProperties* get_qos () override;
 
-  void set_qos (const CosNotification::QoSProperties& qos) override;
+  void set_qos (CosNotification::QoSProperties const& qos) override;
 
   void validate_qos (
-      const CosNotification::QoSProperties & required_qos,
+      CosNotification::QoSProperties const & required_qos,
       CosNotification::NamedPropertyRangeSeq_out available_qos) override;
 
-  void offer_change (const CosNotification::EventTypeSeq & added,
-                             const CosNotification::EventTypeSeq & removed) override;
+  void offer_change (CosNotification::EventTypeSeq const & added,
+                             CosNotification::EventTypeSeq const & removed) override;
 
   CosNotifyFilter::FilterID add_filter (
       CosNotifyFilter::Filter_ptr new_filter) override;

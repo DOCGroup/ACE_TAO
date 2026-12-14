@@ -39,7 +39,7 @@ public:
   CCS::AssetType  asset_num () override;
   CCS::TempType   temperature () override;
   CCS::LocType    location () override;
-  void            location (const char *loc) override;
+  void            location (char const *loc) override;
   void            remove () override;
 
   // Constructor & destructor
@@ -47,14 +47,14 @@ public:
   ~Thermometer_impl () override;
 
   static Controller_impl *    m_ctrl; // My controller
-  const CCS::AssetType        m_anum; // My asset number
+  CCS::AssetType const        m_anum; // My asset number
 
 private:
   // Helper functions
   CCS::ModelType  get_model ();
   CCS::TempType   get_temp ();
   CCS::LocType    get_loc ();
-  void            set_loc (const char * new_loc);
+  void            set_loc (char const * new_loc);
 
   // Copy and assignment not supported
   Thermometer_impl (const Thermometer_impl &);
@@ -90,19 +90,19 @@ public:
   CCS::Controller::ThermometerSeq* list () override;
   void
   find (CCS::Controller::SearchSeq & slist) override;
-  void change (const CCS::Controller::ThermostatSeq & tlist,
+  void change (CCS::Controller::ThermostatSeq const & tlist,
                        CORBA::Short                           delta) override;
   CCS::Thermometer_ptr
   create_thermometer (CCS::AssetType      anum,
-                      const char*     loc) override;
+                      char const*     loc) override;
   CCS::Thermostat_ptr
   create_thermostat (CCS::AssetType      anum,
-                     const char*     loc,
+                     char const*     loc,
                      CCS::TempType       temp) override;
 
   // Constructor and destructor
   Controller_impl (PortableServer::POA_ptr poa,
-                   const char *            asset_file);
+                   char const *            asset_file);
   ~Controller_impl () override;
 
   // Helper functions to allow access to the object map
@@ -133,9 +133,9 @@ private:
   {
   public:
     StrFinder (CCS::Controller::SearchCriterion    sc,
-               const char *                        str)
+               char const *                        str)
       : m_sc (sc), m_str (str) {}
-    bool operator () (pair<const CCS::AssetType, Thermometer_impl *> & p) const
+    bool operator () (pair<CCS::AssetType const, Thermometer_impl *> & p) const
     {
       char buf[32];
       switch  (m_sc)
@@ -153,7 +153,7 @@ private:
     }
   private:
     CCS::Controller::SearchCriterion    m_sc;
-    const char *                        m_str;
+    char const *                        m_str;
   };
 };
 
@@ -164,14 +164,14 @@ public:
   DeviceLocator_impl (Controller_impl * ctrl);
 
   PortableServer::Servant
-  preinvoke (const PortableServer::ObjectId & oid,
+  preinvoke (PortableServer::ObjectId const & oid,
              PortableServer::POA_ptr          poa,
-             const char *                     operation,
+             char const *                     operation,
              void * &                         cookie) override;
   void
-  postinvoke (const PortableServer::ObjectId & /*oid*/,
+  postinvoke (PortableServer::ObjectId const & /*oid*/,
               PortableServer::POA_ptr          /*poa*/,
-              const char *                     /*operation*/,
+              char const *                     /*operation*/,
               void *                           /*cookie*/,
               PortableServer::Servant          /*servant*/) override {}
 private:

@@ -27,7 +27,7 @@ public:
 
   void set_client (client_ptr c) override;
 
-  void test_request (const char *msg) override;
+  void test_request (char const *msg) override;
 
   void shutdown () override;
 

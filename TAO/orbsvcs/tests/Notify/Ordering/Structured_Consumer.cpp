@@ -8,7 +8,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
 
-static const ACE_TCHAR *ior = ACE_TEXT ("file://supplier.ior");
+static ACE_TCHAR const *ior = ACE_TEXT ("file://supplier.ior");
 static CORBA::Short order_policy = CosNotification::FifoOrder;
 static int expected = 30;
 static Notify_Structured_Push_Consumer* consumer_1;

@@ -67,11 +67,11 @@ public:
       PortableInterceptor::IORInfo_ptr info) override;
 
   void adapter_manager_state_changed (
-      const char * id,
+      char const * id,
       PortableInterceptor::AdapterState state) override;
 
   void adapter_state_changed (
-      const PortableInterceptor::ObjectReferenceTemplateSeq & templates,
+      PortableInterceptor::ObjectReferenceTemplateSeq const & templates,
       PortableInterceptor::AdapterState state) override;
 
   /// @}

@@ -72,10 +72,10 @@ public:
   /// This method is called by the Notify_Service when the event channel
   /// is automatically created and bound in the name service.
   virtual CosNotifyChannelAdmin::EventChannel_ptr create_named_channel (
-      const CosNotification::QoSProperties& initial_qos,
-      const CosNotification::AdminProperties& initial_admin,
+      CosNotification::QoSProperties const& initial_qos,
+      CosNotification::AdminProperties const& initial_admin,
       CosNotifyChannelAdmin::ChannelID_out id,
-      const char* name);
+      char const* name);
 
   /// @name Unit testing and debugging
   /// @{
@@ -95,9 +95,9 @@ public:
 
   void save_persistent (TAO_Notify::Topology_Saver& saver) override;
   bool change_to_parent () override;
-  TAO_Notify::Topology_Object* load_child (const ACE_CString &type,
+  TAO_Notify::Topology_Object* load_child (ACE_CString const &type,
                                                    CORBA::Long id,
-                                                   const TAO_Notify::NVPList& attrs) override;
+                                                   TAO_Notify::NVPList const& attrs) override;
   CosNotifyChannelAdmin::EventChannelFactory_ptr activate_self ();
   void reconnect () override;
   virtual void validate ();
@@ -137,8 +137,8 @@ private:
 protected:
   /// = CosNotifyChannelAdmin Methods
   ::CosNotifyChannelAdmin::EventChannel_ptr create_channel (
-      const CosNotification::QoSProperties & initial_qos,
-      const CosNotification::AdminProperties & initial_admin,
+      CosNotification::QoSProperties const & initial_qos,
+      CosNotification::AdminProperties const & initial_admin,
       CosNotifyChannelAdmin::ChannelID_out id) override;
 
   ::CosNotifyChannelAdmin::ChannelIDSeq * get_all_channels () override;

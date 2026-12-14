@@ -18,8 +18,8 @@ public:
   Timer_Handler (Test::AMH_RoundtripResponseHandler_ptr rh,
                  Test::Timestamp send_time);
 
-  int handle_timeout (const ACE_Time_Value &,
-                              const void *) override;
+  int handle_timeout (ACE_Time_Value const &,
+                              void const *) override;
 
   int handle_close (ACE_HANDLE handle,
                             ACE_Reactor_Mask mask) override;

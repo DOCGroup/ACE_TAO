@@ -20,7 +20,7 @@ class Notify_Structured_Push_Consumer:
       public TAO_Notify_Tests_StructuredPushConsumer
 {
 public:
-  Notify_Structured_Push_Consumer (const char* name,
+  Notify_Structured_Push_Consumer (char const* name,
                                    unsigned int expected,
                                    Notify_Test_Client& client);
 
@@ -28,7 +28,7 @@ public:
   void set_delay_parameters (unsigned int delayCount_, unsigned long delayPeriod_);
 
 protected:
-  void push_structured_event (const CosNotification::StructuredEvent&) override;
+  void push_structured_event (CosNotification::StructuredEvent const&) override;
 
   ACE_CString name_;
   unsigned int expected_;

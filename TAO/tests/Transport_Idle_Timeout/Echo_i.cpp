@@ -29,7 +29,7 @@ cache_size(CORBA::ORB_ptr orb)
 }
 
 bool
-check (const char *label, size_t got, size_t expected)
+check (char const *label, size_t got, size_t expected)
 {
   if (got == expected)
     {

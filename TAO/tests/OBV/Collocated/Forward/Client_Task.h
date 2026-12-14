@@ -18,7 +18,7 @@ class Client_Task : public ACE_Task_Base
 {
 public:
   /// Constructor
-  Client_Task (const ACE_TCHAR *input,
+  Client_Task (ACE_TCHAR const *input,
                CORBA::ORB_ptr corb,
                ACE_Thread_Manager *thr_mgr);
 
@@ -34,7 +34,7 @@ public:
   int is_equal_node (BaseNode * node1, BaseNode * node2);
 
 private:
-  const ACE_TCHAR *input_;
+  ACE_TCHAR const *input_;
 
   CORBA::ORB_var corb_;
 };

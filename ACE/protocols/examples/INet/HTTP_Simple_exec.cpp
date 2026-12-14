@@ -110,19 +110,19 @@ class My_HTTP_RequestHandler
     ~My_HTTP_RequestHandler () override {}
 
   protected:
-    void handle_request_error (const ACE::HTTP::URL& url) override
+    void handle_request_error (ACE::HTTP::URL const& url) override
       {
         std::cout << "ERROR" << std::endl;
         std::cerr << "Failed to handle request for " << url.to_string ().c_str () << std::endl;
       }
 
-    void handle_connection_error (const ACE::HTTP::URL& url) override
+    void handle_connection_error (ACE::HTTP::URL const& url) override
       {
         std::cout << "ERROR" << std::endl;
         std::cerr << "Failed to set up connection for " << url.to_string ().c_str () << std::endl;
       }
 
-    void after_read (const char_type* /*buffer*/, int length_read) override
+    void after_read (char_type const* /*buffer*/, int length_read) override
       {
         if (this->read_length_ == 0)
           {

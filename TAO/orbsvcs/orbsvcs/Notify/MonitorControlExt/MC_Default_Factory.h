@@ -38,11 +38,11 @@ public:
 
   /// Create the channel factory.
   void create (TAO_Notify_EventChannelFactory*& factory,
-                       const char* name) override;
+                       char const* name) override;
 
   /// Create the event channel
   void create (TAO_Notify_EventChannel*& ec,
-                       const char* name) override;
+                       char const* name) override;
 
   /// Create the supplier admin
   void create (TAO_Notify_SupplierAdmin*& admin) override;

@@ -53,7 +53,7 @@ public:
 
   /// Accessor methods for the flowname of the callback.
   ACE_CString &flowname ();
-  void flowname (const ACE_CString &flowname);
+  void flowname (ACE_CString const &flowname);
 
 private:
   //// Count of the frames passing through us.
@@ -81,7 +81,7 @@ public:
 
   /// Accessor methods for the flowname of the callback.
   ACE_CString &flowname ();
-  void flowname (const ACE_CString &flowname);
+  void flowname (ACE_CString const &flowname);
 
 private:
   ACE_CString flowname_;
@@ -98,11 +98,11 @@ class Distributer_Receiver_StreamEndPoint : public TAO_Server_StreamEndPoint
 {
 public:
   /// Create a receiver application callback.
-  int get_callback (const char *flowname,
+  int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
   /// Store the protocol object selected for the transport.
-  int set_protocol_object (const char *,
+  int set_protocol_object (char const *,
                            TAO_AV_Protocol_Object *object) override;
 
   /// Validate a connection request from a sender.
@@ -123,11 +123,11 @@ class Distributer_Sender_StreamEndPoint : public TAO_Client_StreamEndPoint
 public:
   //// Create the application callback and return its handle to
   //// AVStreams for further application callbacks.
-  int get_callback (const char *flowname,
+  int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
   /// Set the protocol object selected for the transport.
-  int set_protocol_object (const char *flowname,
+  int set_protocol_object (char const *flowname,
                            TAO_AV_Protocol_Object *object) override;
 
 protected:

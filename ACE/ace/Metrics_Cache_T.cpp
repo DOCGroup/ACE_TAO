@@ -12,7 +12,7 @@
 #endif /* __ACE_INLINE__ */
 
 /// Const strings for timeprobe event type descriptions.
-static const char * event_description_strings [] =
+static char const * event_description_strings [] =
 {
   "start",
   "stop",
@@ -28,7 +28,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template <class ACE_LOCK, class ALLOCATOR>
 ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::ACE_Metrics_Timeprobe (u_int id,
-                                                                   const char *name,
+                                                                   char const *name,
                                                                    u_long size)
   :
     ACE_Timeprobe<ACE_LOCK> (size),
@@ -49,14 +49,14 @@ ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::ACE_Metrics_Timeprobe (u_int id,
   name_ = name_tmp;
 
   this->event_descriptions (event_description_strings,
-                            sizeof(event_description_strings)/sizeof(const char *));
+                            sizeof(event_description_strings)/sizeof(char const *));
 }
 
 template <class ACE_LOCK, class ALLOCATOR>
 ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::
 ACE_Metrics_Timeprobe (ALLOCATOR *alloc,
                        u_int id,
-                       const char *name,
+                       char const *name,
                        u_long size)
   : ACE_Timeprobe_Ex<ACE_LOCK, ALLOCATOR> (size),
     id_ (id),
@@ -76,7 +76,7 @@ ACE_Metrics_Timeprobe (ALLOCATOR *alloc,
   name_ = name_tmp;
 
   this->event_descriptions (event_description_strings,
-                            sizeof(event_description_strings)/sizeof(const char *));
+                            sizeof(event_description_strings)/sizeof(char const *));
 }
 
 template <class ACE_LOCK, class ALLOCATOR>
@@ -104,7 +104,7 @@ ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::is_event (const ACE_Metrics_Timeprob
 }
 
 template <class ACE_LOCK, class ALLOCATOR>
-const char *
+char const *
 ACE_Metrics_Timeprobe<ACE_LOCK, ALLOCATOR>::probe_name ()
 {
    return name_;

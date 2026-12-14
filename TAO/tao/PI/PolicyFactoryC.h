@@ -120,11 +120,11 @@ namespace PortableInterceptor
     // be\be_visitor_interface/interface_ch.cpp:210
 
     ::CORBA::Boolean _is_a (
-        const char *type_id
+        char const *type_id
 
       ) override;
 
-    const char* _interface_repository_id () const override;
+    char const* _interface_repository_id () const override;
     ::CORBA::Boolean marshal (TAO_OutputCDR &cdr) override;
 
   protected:

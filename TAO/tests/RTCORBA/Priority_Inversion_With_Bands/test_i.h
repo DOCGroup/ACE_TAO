@@ -23,7 +23,7 @@ public:
 
   /// Test method.
   void method (CORBA::ULong work,
-               const char *iteration) override;
+               char const *iteration) override;
 
   /// Our POA.
   PortableServer::POA_ptr _default_POA () override;

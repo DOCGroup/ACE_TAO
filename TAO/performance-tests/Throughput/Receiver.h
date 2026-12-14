@@ -20,7 +20,7 @@ public:
   Receiver ();
 
   // = The skeleton methods
-  void receive_data (const Test::Message &message) override;
+  void receive_data (Test::Message const &message) override;
 
   void done () override;
 

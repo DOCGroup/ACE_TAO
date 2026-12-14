@@ -13,7 +13,7 @@ public:                                                          \
                                                                  \
   int service (JAWS_Event_Completer *, JAWS_HTTP_Data *);        \
                                                                  \
-  JAWS_Protocol_State * transition ( const JAWS_Event_Result &   \
+  JAWS_Protocol_State * transition ( JAWS_Event_Result const &   \
                                    , JAWS_HTTP_Data *            \
                                    , void *                      \
                                    );                            \
@@ -32,7 +32,7 @@ private:                                                         \
     return this->service (ec, hd);                               \
   }                                                              \
                                                                  \
-  JAWS_Protocol_State * transition ( const JAWS_Event_Result &r  \
+  JAWS_Protocol_State * transition ( JAWS_Event_Result const &r  \
                                    , void d*                     \
                                    , void a*                     \
                                    )                             \

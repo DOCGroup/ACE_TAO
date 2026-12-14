@@ -32,7 +32,7 @@ public:
    * factory_key were found. If no factory was found, then the
    * NoFactory exception, defined in CosLifeCycle, is raised.
    */
-  CosLifeCycle::Factories * find_factories (const CosLifeCycle::Key &factory_key) override;
+  CosLifeCycle::Factories * find_factories (CosLifeCycle::Key const &factory_key) override;
 
 private:
   /// debug level (0 = quiet, 1 = default, informative, 2+ = noisy);

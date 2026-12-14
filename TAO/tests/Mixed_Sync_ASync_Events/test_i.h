@@ -33,7 +33,7 @@ public:
     ::A::FollowUp_out follow_up) override;
 
   void report (
-    const char * msg) override;
+    char const * msg) override;
 
   void shutdown () override;
 
@@ -63,8 +63,8 @@ public:
 
   void set_reply_handler (A::AMI_TestHandler_ptr rh);
 
-  int handle_timeout (const ACE_Time_Value &tv,
-                              const void *arg) override;
+  int handle_timeout (ACE_Time_Value const &tv,
+                              void const *arg) override;
 
   int handle_exception (ACE_HANDLE fc = ACE_INVALID_HANDLE) override;
 

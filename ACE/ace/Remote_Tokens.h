@@ -55,7 +55,7 @@ public:
    * the token.  @a ignore_deadlock can be 1 to disable deadlock
    * notifications.  @a debug prints debug messages.
    */
-  int open (const ACE_TCHAR *name,
+  int open (ACE_TCHAR const *name,
             int ignore_deadlock = 0,
             int debug = 0) override;
 
@@ -124,7 +124,7 @@ public:
   void token_acquired (ACE_TPQ_Entry *) override;
 
   /// The client id of the current token holder
-  const ACE_TCHAR* owner_id () override;
+  ACE_TCHAR const* owner_id () override;
 
   /**
    * Sets the server address for all instances of ACE_Remote_Token_Proxy
@@ -132,7 +132,7 @@ public:
    * checked for the server address.  If that is not specified, all
    * ACE_Remote_** operations will fail.
    */
-  static void set_server_address (const ACE_INET_Addr &server_address);
+  static void set_server_address (ACE_INET_Addr const &server_address);
 
   /// Dump the state of the class.
   void dump () const;
@@ -167,7 +167,7 @@ public:
   ACE_Remote_Mutex ();
 
   /// Calls Remote_Token_Proxy::open for you.
-  ACE_Remote_Mutex (const ACE_TCHAR *token_name,
+  ACE_Remote_Mutex (ACE_TCHAR const *token_name,
                     int ignore_deadlock = 0,
                     int debug = 0);
 
@@ -180,7 +180,7 @@ public:
 protected:
   /// Make the correct type of ACE_Tokens.
   /// This is called by the ACE_Token_Manager.
-  ACE_Tokens *create_token (const ACE_TCHAR *name) override;
+  ACE_Tokens *create_token (ACE_TCHAR const *name) override;
 };
 
 /**
@@ -201,11 +201,11 @@ class ACE_Export ACE_Remote_RLock : public ACE_Remote_Token_Proxy
 public:
   ACE_Remote_RLock ();
 
-  ACE_Remote_RLock (const ACE_TCHAR *token_name,
+  ACE_Remote_RLock (ACE_TCHAR const *token_name,
                     int ignore_deadlock = 0,
                     int debug = 0);
 
-  ACE_Remote_RLock (const ACE_Remote_RLock &mutex);
+  ACE_Remote_RLock (ACE_Remote_RLock const &mutex);
 
   /// Dump the state of the class.
   void dump () const;
@@ -219,7 +219,7 @@ public:
 protected:
   /// Make the correct type of ACE_Tokens.  This is called by the Token
   /// Manager.
-  ACE_Tokens *create_token (const ACE_TCHAR *name) override;
+  ACE_Tokens *create_token (ACE_TCHAR const *name) override;
 };
 
 /**
@@ -239,11 +239,11 @@ class ACE_Export ACE_Remote_WLock : public ACE_Remote_Token_Proxy
 public:
   ACE_Remote_WLock ();
 
-  ACE_Remote_WLock (const ACE_TCHAR *token_name,
+  ACE_Remote_WLock (ACE_TCHAR const *token_name,
                     int ignore_deadlock = 0,
                     int debug = 0);
 
-  ACE_Remote_WLock (const ACE_Remote_WLock &mutex);
+  ACE_Remote_WLock (ACE_Remote_WLock const &mutex);
 
   /// Dump the state of the class.
   void dump () const;
@@ -257,7 +257,7 @@ public:
 protected:
   /// Make the correct type of ACE_Tokens.  This is called by the Token
   /// Manager.
-  ACE_Tokens *create_token (const ACE_TCHAR *name) override;
+  ACE_Tokens *create_token (ACE_TCHAR const *name) override;
 };
 
 /**
@@ -287,7 +287,7 @@ public:
   operator ACE_SOCK_Stream *();
 
   /// Set the server address.
-  static void set_server_address (const ACE_INET_Addr &server_address);
+  static void set_server_address (ACE_INET_Addr const &server_address);
 
   /// Dump the state of the class.
   void dump () const;

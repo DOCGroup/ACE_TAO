@@ -28,7 +28,7 @@ public:
     ::demo::value::idl::TValue *& v) override;
 
   char * receive_sequence (
-    const ::demo::value::idl::ConfigValues & v) override;
+    ::demo::value::idl::ConfigValues const & v) override;
 
 protected:
   ~Messenger_i() override;

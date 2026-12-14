@@ -40,21 +40,21 @@ public:
 
   /// Saves receiver references in a list.
   void add (Receiver_ptr receiver,
-                    const char *nickname) override;
+                    char const *nickname) override;
 
   /// Removes receiver references from the list.
   void remove (Receiver_ptr receiver) override;
 
   /// Called by Broadcaster clients to send messages.
   void say (Receiver_ptr receiver,
-                    const char *text) override;
+                    char const *text) override;
 
 public:
   /// The ORB manager.
   TAO_ORB_Manager orb_manager_;
 
   /// Broadcasts the text to all registered clients.
-  void broadcast (const char* text);
+  void broadcast (char const* text);
 
   /**
    * @class Receiver_Data
@@ -67,7 +67,7 @@ public:
   {
   public:
     /// The == op required by the ACE_Unbounded set.
-    bool operator == (const Receiver_Data &receiver_data) const;
+    bool operator == (Receiver_Data const &receiver_data) const;
 
     /// Stores the receiver reference.
     Receiver_var receiver_;

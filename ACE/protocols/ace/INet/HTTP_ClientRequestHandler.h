@@ -99,7 +99,7 @@ namespace ACE
 
             public:
               ACE::INet::ConnectionHolder* create_connection (
-                  const ACE::INet::ConnectionKey& key) const override;
+                  ACE::INet::ConnectionKey const& key) const override;
           };
 
         /**
@@ -117,10 +117,10 @@ namespace ACE
               friend class ACE_Singleton<SessionFactoryRegistry, ACE_SYNCH::MUTEX>;
 
             public:
-              void register_session_factory (const ACE_CString& scheme,
+              void register_session_factory (ACE_CString const& scheme,
                                              SessionFactory* factory);
 
-              SessionFactory* find_session_factory (const ACE_CString& scheme);
+              SessionFactory* find_session_factory (ACE_CString const& scheme);
 
               static SessionFactoryRegistry& instance ();
 
@@ -148,11 +148,11 @@ namespace ACE
 
               Request& request () override;
 
-              const Request& request () const override;
+              Request const& request () const override;
 
               Response& response () override;
 
-              const Response& response () const override;
+              Response const& response () const override;
 
               std::ostream& request_stream ();
 
@@ -160,9 +160,9 @@ namespace ACE
 
               bool is_response_ok () const override;
 
-              std::istream& handle_open_request (const ACE::INet::URL_Base& url) override;
+              std::istream& handle_open_request (ACE::INet::URL_Base const& url) override;
 
-              virtual std::istream& handle_get_request (const URL& url);
+              virtual std::istream& handle_get_request (URL const& url);
 /*
               virtual std::istream& handle_post_request (URL const& url,
                                                          PostData const& post_data);
@@ -175,11 +175,11 @@ namespace ACE
                 : public INetConnectionKey
                 {
                   public:
-                    HttpConnectionKey (const ACE_CString& host,
+                    HttpConnectionKey (ACE_CString const& host,
                                        u_short port);
-                    HttpConnectionKey (const ACE_CString& proxy_host,
+                    HttpConnectionKey (ACE_CString const& proxy_host,
                                        u_short proxy_port,
-                                       const ACE_CString& target_host,
+                                       ACE_CString const& target_host,
                                        u_short target_port);
                     ~HttpConnectionKey() override;
 
@@ -189,12 +189,12 @@ namespace ACE
 
                     bool is_proxy_connection () const;
 
-                    const ACE_CString& proxy_target_host () const;
+                    ACE_CString const& proxy_target_host () const;
 
                     u_short proxy_target_port () const;
 
                   protected:
-                    bool equal (const ACE::INet::ConnectionKey& key) const override;
+                    bool equal (ACE::INet::ConnectionKey const& key) const override;
 
                   private:
                     bool proxy_connection_;
@@ -209,18 +209,18 @@ namespace ACE
 
               void session (SessionHolder* session);
 
-              virtual bool initialize_connection (const ACE_CString& scheme,
-                                                  const ACE_CString& host,
+              virtual bool initialize_connection (ACE_CString const& scheme,
+                                                  ACE_CString const& host,
                                                   u_short port,
                                                   bool proxy_conn = false,
-                                                  const ACE_CString& proxy_host = Request::EMPTY,
+                                                  ACE_CString const& proxy_host = Request::EMPTY,
                                                   u_short proxy_port = 0);
 
-              virtual void initialize_request (const URL& url, Request& request);
+              virtual void initialize_request (URL const& url, Request& request);
 
-              virtual void handle_request_error (const URL& url);
+              virtual void handle_request_error (URL const& url);
 
-              virtual void handle_connection_error (const URL& url);
+              virtual void handle_connection_error (URL const& url);
 
               void release_connection ();
 

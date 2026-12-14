@@ -50,7 +50,7 @@ public:
    * @c host_name into the sorted list of userids kept on the client's
    * side.
    */
-  Protocol_Record *insert (const char *key_name,
+  Protocol_Record *insert (char const *key_name,
                                    int max_len = MAXUSERIDNAMELEN) override = 0;
 
   /// This function is passed to qsort to perform the comparison

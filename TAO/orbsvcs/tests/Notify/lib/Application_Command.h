@@ -40,8 +40,8 @@ public:
   void execute_i () override;
 
   /// Get the command name.
-  const char* get_name () override;
-  static const char* name ();
+  char const* get_name () override;
+  static char const* name ();
 
 protected:
   enum COMMAND

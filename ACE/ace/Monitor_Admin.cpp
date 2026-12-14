@@ -13,11 +13,11 @@ namespace ACE
   {
     int
     Monitor_Point_Auto_Updater::handle_timeout (
-      const ACE_Time_Value& /* current_time */,
-      const void* monitor_point)
+      ACE_Time_Value const& /* current_time */,
+      void const* monitor_point)
     {
-      const Monitor_Base* const_mp =
-        reinterpret_cast<const Monitor_Base*> (monitor_point);
+      Monitor_Base const* const_mp =
+        reinterpret_cast<Monitor_Base const*> (monitor_point);
       Monitor_Base* mp = const_cast<Monitor_Base*> (const_mp);
       mp->update ();
       return 0;
@@ -48,7 +48,7 @@ namespace ACE
 
     bool
     Monitor_Admin::monitor_point (Monitor_Base* monitor_point,
-                                  const ACE_Time_Value& time)
+                                  ACE_Time_Value const& time)
     {
       /// This call checks for a null monitor_point.
       bool good_reg_add =
@@ -73,7 +73,7 @@ namespace ACE
     }
 
     Monitor_Base*
-    Monitor_Admin::monitor_point (const char* name)
+    Monitor_Admin::monitor_point (char const* name)
     {
       ACE_CString name_str (name, nullptr, false);
       return Monitor_Point_Registry::instance ()->get (name_str);
@@ -82,7 +82,7 @@ namespace ACE
     void
     Monitor_Admin::auto_query (ACE_Event_Handler* handler,
                                Monitor_Query* query,
-                               const ACE_Time_Value& time)
+                               ACE_Time_Value const& time)
     {
       this->reactor_->schedule_timer (handler,
                                       query,

@@ -31,16 +31,16 @@ public:
 
   /// This method is invoked by a POA whenever it receives a request
   /// for test object that is not currently active.
-  PortableServer::Servant preinvoke (const PortableServer::ObjectId &oid,
+  PortableServer::Servant preinvoke (PortableServer::ObjectId const &oid,
                                              PortableServer::POA_ptr adapter,
-                                             const char *operation,
+                                             char const *operation,
                                              PortableServer::ServantLocator::Cookie &the_cookie) override;
 
   /// This method is invoked whenever a test servant completes a
   /// request.
-  void postinvoke (const PortableServer::ObjectId &oid,
+  void postinvoke (PortableServer::ObjectId const &oid,
                            PortableServer::POA_ptr adapter,
-                           const char *operation,
+                           char const *operation,
                            PortableServer::ServantLocator::Cookie the_cookie,
                            PortableServer::Servant the_servant) override;
 

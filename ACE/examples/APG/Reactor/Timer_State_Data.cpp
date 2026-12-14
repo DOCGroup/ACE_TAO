@@ -56,13 +56,13 @@ public:
   {
   }
 
-  int handle_timeout (const ACE_Time_Value &current_time,
-                      const void *arg) override
+  int handle_timeout (ACE_Time_Value const &current_time,
+                      void const *arg) override
   {
     time_t epoch = ((timespec_t)current_time).tv_sec;
 
-    const TemperatureSensor *const_sensor =
-      reinterpret_cast<const TemperatureSensor *> (arg);
+    TemperatureSensor const *const_sensor =
+      reinterpret_cast<TemperatureSensor const *> (arg);
     TemperatureSensor *sensor =
       const_cast<TemperatureSensor *> (const_sensor);
 

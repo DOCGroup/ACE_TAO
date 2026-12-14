@@ -42,7 +42,7 @@ Server_Timer::handle_timeout (ACE_Time_Value const &, void const *)
     ACE_Time_Value tv (0, 20000);
     this->reactor()->schedule_timer (this, 0, tv);
   }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
   {
     this->echo_ = Test::Echo::_nil ();
 

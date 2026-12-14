@@ -18,7 +18,7 @@ public:
   void set_callback (Test::Callback_ptr callback) override;
 
   void request (Test::TimeStamp,
-                const Test::Payload &) override;
+                Test::Payload const &) override;
 
   void shutdown () override;
 

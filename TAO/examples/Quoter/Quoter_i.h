@@ -41,17 +41,17 @@ public:
   ~Quoter_i () override;
 
   /// Returns the current quote for the stock <stock_name>
-  CORBA::Long get_quote (const char *stock_name) override;
+  CORBA::Long get_quote (char const *stock_name) override;
 
   // = Lifecycle methods
 
   /// Make a copy of this object
   CosLifeCycle::LifeCycleObject_ptr copy (CosLifeCycle::FactoryFinder_ptr there,
-                                                  const CosLifeCycle::Criteria &the_criteria) override;
+                                                  CosLifeCycle::Criteria const &the_criteria) override;
 
   /// Move this object using <there>
   void move (CosLifeCycle::FactoryFinder_ptr there,
-                     const CosLifeCycle::Criteria &the_criteria) override;
+                     CosLifeCycle::Criteria const &the_criteria) override;
 
   /// Removes the object.
   void remove () override;
@@ -90,7 +90,7 @@ public:
   int init ();
 
   /// Return the quoter by the id <name>.
-  Stock::Quoter_ptr create_quoter (const char *name) override;
+  Stock::Quoter_ptr create_quoter (char const *name) override;
 
 private:
   /// Pointer to the poa.

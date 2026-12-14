@@ -51,16 +51,16 @@ public:
    * @@ Pradeep: anyway you can just use exceptions and not return -1?
    */
   int init (PortableServer::POA_ptr poa,
-            const char* child_poa_name,
+            char const* child_poa_name,
             CosNaming::NamingContext_ptr naming = CosNaming::NamingContext::_nil ());
 
   // = CosEventChannelFactory::ChannelFactory methods.
-  CosEventChannelAdmin::EventChannel_ptr create (const char * channel_id,
+  CosEventChannelAdmin::EventChannel_ptr create (char const * channel_id,
                                                          CORBA::Boolean store_in_naming_service) override;
 
-  void destroy (const char * channel_id, CORBA::Boolean unbind_from_naming_service) override;
+  void destroy (char const * channel_id, CORBA::Boolean unbind_from_naming_service) override;
 
-  CosEventChannelAdmin::EventChannel_ptr find (const char * channel_id) override;
+  CosEventChannelAdmin::EventChannel_ptr find (char const * channel_id) override;
 
   char * find_channel_id (CosEventChannelAdmin::EventChannel_ptr channel) override;
 protected:

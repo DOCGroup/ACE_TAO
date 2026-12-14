@@ -64,16 +64,16 @@ public:
 
   // = Timer operations.
   long schedule_timer (ACE_Event_Handler *event_handler,
-                               const void *arg,
-                               const ACE_Time_Value &delay,
-                               const ACE_Time_Value &interval) override;
+                               void const *arg,
+                               ACE_Time_Value const &delay,
+                               ACE_Time_Value const &interval) override;
   int reset_timer_interval (long timer_id,
-                                    const ACE_Time_Value &interval) override;
+                                    ACE_Time_Value const &interval) override;
   int cancel_timer (ACE_Event_Handler *handler,
                             int dont_call_handle_close = 1) override;
 
   virtual int cancel_timer (long timer_id,
-                            const void **arg = 0,
+                            void const **arg = 0,
                             int dont_call_handle_close = 1);
 
 protected:
@@ -84,7 +84,7 @@ protected:
                                   ACE_Reactor_Mask mask) override;
 
   /// Register a set of <handlers>.
-  int register_handler_i (const ACE_Handle_Set &handles,
+  int register_handler_i (ACE_Handle_Set const &handles,
                                   ACE_Event_Handler *handler,
                                   ACE_Reactor_Mask mask) override;
 
@@ -93,7 +93,7 @@ protected:
                                 ACE_Reactor_Mask mask) override;
 
   /// Remove a set of <handles>.
-  int remove_handler_i (const ACE_Handle_Set &handles,
+  int remove_handler_i (ACE_Handle_Set const &handles,
                                 ACE_Reactor_Mask) override;
 
   /// Suspend the <Event_Handler> associated with @a handle

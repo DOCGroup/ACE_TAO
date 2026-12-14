@@ -102,19 +102,19 @@ class My_FTP_RequestHandler
     ~My_FTP_RequestHandler () override {}
 
   protected:
-    void handle_request_error (const ACE::FTP::URL& url) override
+    void handle_request_error (ACE::FTP::URL const& url) override
       {
         std::cout << "ERROR" << std::endl;
         std::cerr << "Failed to handle download for " << url.to_string ().c_str () << std::endl;
       }
 
-    void handle_connection_error (const ACE::FTP::URL& url) override
+    void handle_connection_error (ACE::FTP::URL const& url) override
       {
         std::cout << "ERROR" << std::endl;
         std::cerr << "Failed to set up connection for " << url.to_string ().c_str () << std::endl;
       }
 
-    void after_read (const char_type* /*buffer*/, int length_read) override
+    void after_read (char_type const* /*buffer*/, int length_read) override
       {
         this->read_length_ += length_read;
         std::cout << "\r [" << this->read_length_ << "/???]";

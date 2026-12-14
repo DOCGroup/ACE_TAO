@@ -31,7 +31,7 @@ public:
 
   // = SequencePushConsumer methods
   void push_structured_events (
-        const CosNotification::EventBatch & notifications) override;
+        CosNotification::EventBatch const & notifications) override;
 
 protected:
   Sequence* test_client_;

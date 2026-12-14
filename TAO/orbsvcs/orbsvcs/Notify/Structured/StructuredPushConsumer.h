@@ -42,13 +42,13 @@ public:
 //  virtual void push_i (const TAO_Notify_Event* event);
 
   /// Push <event> to this consumer.
-  void push (const CORBA::Any& event) override;
+  void push (CORBA::Any const& event) override;
 
   /// Push <event> to this consumer.
-  void push (const CosNotification::StructuredEvent& event) override;
+  void push (CosNotification::StructuredEvent const& event) override;
 
   /// Push a batch of events to this consumer.
-  void push (const CosNotification::EventBatch& event) override;
+  void push (CosNotification::EventBatch const& event) override;
 
   /// Retrieve the ior of this peer
   ACE_CString get_ior () const override;

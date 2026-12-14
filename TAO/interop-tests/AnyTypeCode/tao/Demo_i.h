@@ -41,9 +41,9 @@ public:
 
   ~ATC_Test_i () override;
 
-  char * do_union (const ::CORBA::Any & a) override;
-  char * do_struct (const ::CORBA::Any & a) override;
-  char * do_value (const ::CORBA::Any & a) override;
+  char * do_union (::CORBA::Any const & a) override;
+  char * do_struct (::CORBA::Any const & a) override;
+  char * do_value (::CORBA::Any const & a) override;
 
   void shutdown () override;
 };

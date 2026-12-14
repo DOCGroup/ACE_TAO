@@ -9,7 +9,7 @@
 class Client_Task : public ACE_Task_Base
 {
 public:
-  Client_Task (const std::string& args)
+  Client_Task (std::string const& args)
     : args_ (args)
   {}
 

@@ -27,7 +27,7 @@ public:
   client_i (server_ptr s);
   ~client_i () override;
 
-  void test_reply (const char *msg) override;
+  void test_reply (char const *msg) override;
 
 private:
   server_var server_;

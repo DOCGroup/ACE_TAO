@@ -15,7 +15,7 @@
 #include "ace/OS_NS_unistd.h"
 #include <memory>
 
-static const ACE_TCHAR *ior_file = ACE_TEXT ("supplier.ior");
+static ACE_TCHAR const *ior_file = ACE_TEXT ("supplier.ior");
 static TAO_Notify_Tests_StructuredPushSupplier* supplier = 0;
 static int num_events = 90;
 
@@ -130,7 +130,7 @@ send_event (int id)
 
     supplier->send_event (event);
   }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
   {
     e._tao_print_exception ("\nError: Supplier: ");
   }

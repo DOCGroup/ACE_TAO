@@ -42,7 +42,7 @@ public:
   char *name () override;
 
   /// Set the name of the <Account> holder.
-  void name (const char *name) override;
+  void name (char const *name) override;
 
   /// Deposit money in the account.
   void deposit (CORBA::Float) override;

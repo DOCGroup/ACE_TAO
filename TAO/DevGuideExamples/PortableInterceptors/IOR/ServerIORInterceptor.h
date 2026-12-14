@@ -20,6 +20,6 @@ public virtual ::CORBA::LocalObject
     PortableInterceptor::AdapterState state) override;
 
   void adapter_state_changed (
-    const PortableInterceptor::ObjectReferenceTemplateSeq& templates,
+    PortableInterceptor::ObjectReferenceTemplateSeq const& templates,
     PortableInterceptor::AdapterState state) override;
 };

@@ -8,7 +8,7 @@
 class factory_id : public virtual CORBA::ValueFactoryBase
 {
 public:
-  virtual const char * id () const = 0;
+  virtual char const * id () const = 0;
 };
 
 /// BaseValue value type implementation.
@@ -28,7 +28,7 @@ public:
 class BaseValue_Factory : public factory_id
 {
 public:
-  const char * id () const override;
+  char const * id () const override;
   CORBA::ValueBase * create_for_unmarshal () override;
 };
 
@@ -48,7 +48,7 @@ public:
 class NestedValue_Factory : public factory_id
 {
 public:
-  const char * id () const override;
+  char const * id () const override;
   CORBA::ValueBase * create_for_unmarshal () override;
 };
 
@@ -66,7 +66,7 @@ public:
 class NullValue_Factory : public factory_id
 {
 public:
-  const char * id () const override;
+  char const * id () const override;
   CORBA::ValueBase * create_for_unmarshal () override;
 };
 
@@ -102,7 +102,7 @@ public:
 class Trunc_Factory : public factory_id
 {
 public:
-  const char * id () const override;
+  char const * id () const override;
   CORBA::ValueBase * create_for_unmarshal () override;
 };
 

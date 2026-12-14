@@ -27,7 +27,7 @@ public:
   AdminProperties_StructuredPushConsumer (AdminProperties* client);
 
   // = StructuredPushSupplier methods
-  void push_structured_event (const CosNotification::StructuredEvent & notification) override;
+  void push_structured_event (CosNotification::StructuredEvent const & notification) override;
 
 protected:
   AdminProperties* client_;

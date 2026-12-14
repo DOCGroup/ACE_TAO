@@ -25,7 +25,7 @@ public:
   void dump_results ();
 
   // = The skeleton methods
-  void receive_data (const Test::Payload &payload) override;
+  void receive_data (Test::Payload const &payload) override;
   CORBA::Long get_event_count () override;
 
   void shutdown () override;

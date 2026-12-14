@@ -55,9 +55,9 @@ public:
   ACE_CDR::Boolean write_char (ACE_OutputCDR &, ACE_CDR::Char) override;
   ACE_CDR::Boolean write_string (ACE_OutputCDR &,
                                          ACE_CDR::ULong,
-                                         const ACE_CDR::Char *) override;
+                                         ACE_CDR::Char const *) override;
   ACE_CDR::Boolean write_char_array (ACE_OutputCDR &,
-                                             const ACE_CDR::Char *,
+                                             ACE_CDR::Char const *,
                                              ACE_CDR::ULong) override;
   ACE_CDR::ULong ncs () override {return 0x10020417;}
   ACE_CDR::ULong tcs () override {return 0x00010001;}

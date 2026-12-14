@@ -41,7 +41,7 @@ get_event_channel(CORBA::ORB_ptr orb)
   {
     channelIdSeq = factory->get_all_channels();
   }
-  catch (const CORBA::SystemException& se )
+  catch (CORBA::SystemException const& se )
   {
     std::cerr << "System exception occurred during get_all_channels: "
       << se << std::endl;
@@ -54,7 +54,7 @@ get_event_channel(CORBA::ORB_ptr orb)
     {
       ec = factory->create_channel( init_qos, init_admin, id);
     }
-    catch (const CORBA::SystemException& se )
+    catch (CORBA::SystemException const& se )
     {
       std::cerr << "System exception occurred during find_channel: "
         << se << std::endl;
@@ -73,7 +73,7 @@ get_event_channel(CORBA::ORB_ptr orb)
       exit(1);
     }
 
-    catch (const CORBA::SystemException& se )
+    catch (CORBA::SystemException const& se )
     {
       std::cerr << "System exception occurred during get_event_channel: "
         << se << std::endl;
@@ -86,8 +86,8 @@ get_event_channel(CORBA::ORB_ptr orb)
 }
 
 
-void match_structure_test (const CosNotifyFilter::Filter_var& filter,
-                           const CosNotification::StructuredEvent& event,
+void match_structure_test (CosNotifyFilter::Filter_var const& filter,
+                           CosNotification::StructuredEvent const& event,
                            bool & expected_result)
 {
   bool bResult = false;
@@ -98,7 +98,7 @@ void match_structure_test (const CosNotifyFilter::Filter_var& filter,
   {
     std::cerr << "UnsupportedFilterableData!" << std::endl;
   }
-  catch (const CORBA::SystemException& se )
+  catch (CORBA::SystemException const& se )
   {
     std::cerr << "System exception occurred during match_structured: "
       << se << std::endl;
@@ -116,9 +116,9 @@ void match_structure_test (const CosNotifyFilter::Filter_var& filter,
 }
 
 
-void update_constraints (const CosNotifyFilter::Filter_var& filter,
-                         const char* domain1, const char* type1,
-                         const char* domain2, const char* type2)
+void update_constraints (CosNotifyFilter::Filter_var const& filter,
+                         char const* domain1, char const* type1,
+                         char const* domain2, char const* type2)
 {
     filter->remove_all_constraints ();
 
@@ -228,7 +228,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     orb->shutdown();
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("Filter: ");
     return 1;

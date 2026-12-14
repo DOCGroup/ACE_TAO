@@ -67,7 +67,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Arch_Idl::Monitorable_var monitorable2 =
                     Arch_Idl::Monitorable::_narrow (obj2.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

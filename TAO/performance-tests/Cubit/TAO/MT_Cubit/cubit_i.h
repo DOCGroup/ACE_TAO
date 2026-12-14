@@ -32,7 +32,7 @@ public:
 
   CORBA::Long cube_long (CORBA::Long l) override;
 
-  Cubit::Many cube_struct (const Cubit::Many &values) override;
+  Cubit::Many cube_struct (Cubit::Many const &values) override;
 
   void noop () override;
 

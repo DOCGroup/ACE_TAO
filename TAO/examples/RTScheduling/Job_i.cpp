@@ -23,13 +23,13 @@ Job_i::~Job_i ()
   delete task_stats_;
 }
 
-const ACE_CString&
+ACE_CString const&
 Job_i::name ()
 {
   return job_name_;
 }
 
-const ACE_CString&
+ACE_CString const&
 Job_i::poa ()
 {
   return POA_name_;
@@ -114,7 +114,7 @@ Job_i::work (CORBA::ULong work,
 
       CORBA::Policy_var sched_param;
       sched_param = dt_creator_->sched_param (importance);
-      const char * name = 0;
+      char const * name = 0;
       current->update_scheduling_segment (name,
                 sched_param.in (),
                 sched_param.in ());

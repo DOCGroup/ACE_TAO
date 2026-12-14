@@ -11,7 +11,7 @@
 #include "ace/Argv_Type_Converter.h"
 #include "ace/OS_NS_strings.h"
 
-static const char prefix_[] = "shmiop";
+static char const prefix_[] = "shmiop";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -32,7 +32,7 @@ TAO_SHMIOP_Protocol_Factory::match_prefix (const ACE_CString &prefix)
   return (ACE_OS::strcasecmp (prefix.c_str (), ::prefix_) == 0);
 }
 
-const char *
+char const *
 TAO_SHMIOP_Protocol_Factory::prefix () const
 {
   return ::prefix_;

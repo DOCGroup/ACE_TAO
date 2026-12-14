@@ -27,7 +27,7 @@ public:
   Simple_Server_i (CORBA::ORB_ptr orb);
 
   // = The Simple_Server methods.
-  void send_line (const char *line) override;
+  void send_line (char const *line) override;
 
   void shutdown () override;
 

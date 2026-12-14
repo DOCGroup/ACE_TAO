@@ -79,7 +79,7 @@ protected:
 
  /// Default does nothing.
   void push_structured_event (
-        const CosNotification::StructuredEvent & notification) override;
+        CosNotification::StructuredEvent const & notification) override;
 };
 
 #if defined (__ACE_INLINE__)

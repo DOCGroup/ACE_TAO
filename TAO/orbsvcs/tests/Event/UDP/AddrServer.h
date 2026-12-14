@@ -31,13 +31,13 @@ class AddrServer : public POA_RtecUDPAdmin::AddrServer
 {
 public:
   /// Constructor
-  AddrServer (const ACE_INET_Addr& addr);
+  AddrServer (ACE_INET_Addr const& addr);
 
   // = The RtecUDPAdmin::AddrServer methods
   void get_addr (const RtecEventComm::EventHeader& header,
                          RtecUDPAdmin::UDP_Addr_out addr) override;
 
-  void get_address (const RtecEventComm::EventHeader& header,
+  void get_address (RtecEventComm::EventHeader const& header,
                             RtecUDPAdmin::UDP_Address_out addr6) override;
 
 

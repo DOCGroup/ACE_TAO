@@ -46,10 +46,10 @@ class ASNMP_Export SnmpUInt32 : public SnmpSyntax
 {
 public:
   /// default constructor
-  explicit SnmpUInt32 (const unsigned long i = 0);
+  explicit SnmpUInt32 (unsigned long const i = 0);
 
   /// copy constructor
-  SnmpUInt32( const SnmpUInt32 &c);
+  SnmpUInt32( SnmpUInt32 const &c);
 
   /// destructor (ensure that SnmpSyntax::~SnmpSyntax() is overridden)
   ~SnmpUInt32() override;
@@ -58,16 +58,16 @@ public:
   SmiUINT32 get_syntax() override;
 
   /// overloaded assignment
-  SnmpUInt32& operator=( const unsigned long i);
+  SnmpUInt32& operator=( unsigned long const i);
 
   /// overloaded assignment
-  SnmpUInt32& operator=( const SnmpUInt32 &uli);
+  SnmpUInt32& operator=( SnmpUInt32 const &uli);
 
   /// otherwise, behave like an unsigned long int
   operator unsigned long();
 
   /// get a printable ASCII value
-  const char *to_string() override;
+  char const *to_string() override;
 
   /// create a new instance of this Value
   SnmpSyntax *clone() const override;
@@ -95,10 +95,10 @@ class ASNMP_Export SnmpInt32 : public SnmpSyntax
 {
 public:
   /// constructor with value
-  SnmpInt32 (const long i = 0);
+  SnmpInt32 (long const i = 0);
 
   /// constructor with value
-  SnmpInt32 (const SnmpInt32 &c);
+  SnmpInt32 (SnmpInt32 const &c);
 
   /// destructor (ensure that SnmpSyntax::~SnmpSyntax() is overridden)
   ~SnmpInt32() override;
@@ -107,10 +107,10 @@ public:
   SmiUINT32 get_syntax() override;
 
   /// overloaded assignment
-  SnmpInt32& operator=( const long i);
+  SnmpInt32& operator=( long const i);
 
   /// overloaded assignment
-  SnmpInt32& operator=( const SnmpInt32 &li);
+  SnmpInt32& operator=( SnmpInt32 const &li);
 
   /// otherwise, behave like a long int
   operator long();
@@ -122,7 +122,7 @@ public:
   SnmpSyntax& operator=( SnmpSyntax &val) override;
 
   /// get a printable ASCII value
-  const char *to_string() override;
+  char const *to_string() override;
 
   /// logical state of object
   int valid() const override;

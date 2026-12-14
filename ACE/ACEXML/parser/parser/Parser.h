@@ -77,23 +77,23 @@ public:
    * programmers to check whether a specific feature has been
    * activated in the parser.
    */
-  int getFeature (const ACEXML_Char *name) override;
+  int getFeature (ACEXML_Char const *name) override;
 
   /**
    * Activating or deactivating a feature.
    */
-  void setFeature (const ACEXML_Char *name,
+  void setFeature (ACEXML_Char const *name,
                            int boolean_value) override;
 
   /*
    * Look up the value of a property.
    */
-  void * getProperty (const ACEXML_Char *name) override;
+  void * getProperty (ACEXML_Char const *name) override;
 
   /*
    * Set the value of a property.
    */
-  void setProperty (const ACEXML_Char *name,
+  void setProperty (ACEXML_Char const *name,
                             void *value) override;
 
   /*
@@ -188,8 +188,8 @@ protected:
    *  Parse a content declaration.
    *
    */
-  int parse_content (const ACEXML_Char* startname, const ACEXML_Char*& ns_uri,
-                     const ACEXML_Char*& ns_lname, int ns_flag);
+  int parse_content (ACEXML_Char const* startname, ACEXML_Char const*& ns_uri,
+                     ACEXML_Char const*& ns_lname, int ns_flag);
 
   /**
    * Parse a character reference, i.e., "&#x20;" or "&#30;".   The first
@@ -475,7 +475,7 @@ protected:
    *
    * @retval 1 if @a c is a valid white space character. 0 otherwise.
    */
-  int is_whitespace (const ACEXML_Char c) const;
+  int is_whitespace (ACEXML_Char const c) const;
 
   /**
    * Check if a character @a c is a valid Char.
@@ -489,63 +489,63 @@ protected:
    *
    * @retval 1 if @a c is a valid character reference character, 0 otherwise.
    */
-  int isCharRef (const ACEXML_Char c) const;
+  int isCharRef (ACEXML_Char const c) const;
 
   /**
    * Check if a character @a c is a BaseChar.
    *
    * @retval 1 if @a c is a valid BaseChar character, 0 otherwise.
    */
-  int isBasechar (const ACEXML_Char c) const;
+  int isBasechar (ACEXML_Char const c) const;
 
   /**
    * Check if a character @a c is a Ideographic.
    *
    * @retval 1 if @a c is a valid Ideographic character, 0 otherwise.
    */
-  int isIdeographic (const ACEXML_Char c) const;
+  int isIdeographic (ACEXML_Char const c) const;
 
   /**
    * Check if a character @a c is a CombiningChar.
    *
    * @retval 1 if @a c is a valid CombiningChar character, 0 otherwise.
    */
-  int isCombiningchar (const ACEXML_Char c) const;
+  int isCombiningchar (ACEXML_Char const c) const;
 
   /**
    * Check if a character @a c is a Digit.
    *
    * @retval 1 if @a c is a valid Digit character, 0 otherwise.
    */
-  int isDigit (const ACEXML_Char c) const;
+  int isDigit (ACEXML_Char const c) const;
 
   /**
    * Check if a character @a c is an Extender.
    *
    * @retval 1 if @a c is a valid Extender character, 0 otherwise.
    */
-  int isExtender (const ACEXML_Char c) const;
+  int isExtender (ACEXML_Char const c) const;
 
   /**
    * Check if a character @a c is a Letter.
    *
    * @retval 1 if @a c is a valid Letter character, 0 otherwise.
    */
-  int isLetter (const ACEXML_Char c) const;
+  int isLetter (ACEXML_Char const c) const;
 
   /**
    * Check if a character is an acceptable NameChar.
    *
    * @retval 1 if @a c is a valid NameChar character, 0 otherwise.
    */
-  int isNameChar (const ACEXML_Char c) const;
+  int isNameChar (ACEXML_Char const c) const;
 
   /**
    * Check if a character is a PubidChar.
    *
    * @retval 1 if @a c is a valid PubidChar character, 0 otherwise.
    */
-  int isPubidChar (const ACEXML_Char c) const;
+  int isPubidChar (ACEXML_Char const c) const;
 
   /// Get a character.
   virtual ACEXML_Char get ();
@@ -606,25 +606,25 @@ private:
    *
    * @retval 1 if @a c is a valid Digit character, 0 otherwise.
    */
-  int isNormalDigit (const ACEXML_Char c) const;
+  int isNormalDigit (ACEXML_Char const c) const;
 
   /**
    * Dispatch errors to ErrorHandler.
    *
    */
-  void error (const ACEXML_Char* msg);
+  void error (ACEXML_Char const* msg);
 
   /**
    * Dispatch warnings to ErrorHandler.
    *
    */
-  void warning (const ACEXML_Char* msg);
+  void warning (ACEXML_Char const* msg);
 
   /**
    * Dispatch fatal errors to ErrorHandler.
    *
    */
-  void fatal_error (const ACEXML_Char* msg);
+  void fatal_error (ACEXML_Char const* msg);
 
   /**
    * Dispatch prefix mapping calls to the ContentHandler.
@@ -634,13 +634,13 @@ private:
    * @param name Local name
    * @param start 1 => startPrefixMapping 0 => endPrefixMapping
    */
-  void prefix_mapping (const ACEXML_Char* prefix,
-                       const ACEXML_Char* uri,
+  void prefix_mapping (ACEXML_Char const* prefix,
+                       ACEXML_Char const* uri,
                        int start);
   /**
    *  Parse a keyword.
    */
-  int parse_token (const ACEXML_Char* keyword);
+  int parse_token (ACEXML_Char const* keyword);
 
   /**
    *  Push the current context on to the stack.
@@ -658,15 +658,15 @@ private:
    *  replace the current input stream with the newly created stream.
    */
   virtual int switch_input (ACEXML_CharStream* cstream,
-                            const ACEXML_Char* systemId,
-                            const ACEXML_Char* publicId = 0);
+                            ACEXML_Char const* systemId,
+                            ACEXML_Char const* publicId = 0);
   /**
    *  Create a new ACEXML_InputSource from @a systemId and @a publicId and
    *  replace the current input source with the newly created InputSource.
    */
   virtual int switch_input (ACEXML_InputSource* input,
-                            const ACEXML_Char* systemId,
-                            const ACEXML_Char* publicId = 0);
+                            ACEXML_Char const* systemId,
+                            ACEXML_Char const* publicId = 0);
 
   /**
    * Check for a parameter entity reference. This is used to check for the
@@ -688,7 +688,7 @@ private:
    * Very trivial, non-conformant normalization of a systemid.
    *
    */
-  ACEXML_Char* normalize_systemid (const ACEXML_Char* systemId);
+  ACEXML_Char* normalize_systemid (ACEXML_Char const* systemId);
 
   // Feature names:
 
@@ -705,7 +705,7 @@ private:
    * to parse a simple XML stream without mandated XML prolog
    * and no DTD definition.
    */
-  static const ACEXML_Char simple_parsing_feature_[];
+  static ACEXML_Char const simple_parsing_feature_[];
 
   /**
    * @var namespaces_feature_
@@ -714,7 +714,7 @@ private:
    * feature is enabled, ACEXML parser allows access by namespace qualified
    * names.
    */
-  static const ACEXML_Char namespaces_feature_[];
+  static ACEXML_Char const namespaces_feature_[];
 
   /**
    *  @var namespace_prefixes_feature_
@@ -725,7 +725,7 @@ private:
    *  feature is enabled, the list of attributes contains the namespace
    *  declarations also.
    */
-  static const ACEXML_Char namespace_prefixes_feature_[];
+  static ACEXML_Char const namespace_prefixes_feature_[];
 
   /**
    *  @var validation_feature_
@@ -734,7 +734,7 @@ private:
    *  this feature is enabled, the parser validates the document in
    *  addition to checking for well-formedness.
    */
-  static const ACEXML_Char validation_feature_[];
+  static ACEXML_Char const validation_feature_[];
 
   /* @} */
 

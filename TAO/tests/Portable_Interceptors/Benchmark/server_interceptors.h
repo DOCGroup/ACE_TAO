@@ -45,7 +45,7 @@ public:
   void send_other (PortableInterceptor::ServerRequestInfo_ptr) override;
 
 private:
-  const char *myname_;
+  char const *myname_;
 };
 
 class Vault_Server_Request_Context_Interceptor
@@ -76,7 +76,7 @@ public:
   void send_other (PortableInterceptor::ServerRequestInfo_ptr) override;
 
 private:
-  const char *myname_;
+  char const *myname_;
 };
 
 class Vault_Server_Request_Dynamic_Interceptor
@@ -107,7 +107,7 @@ public:
   void send_other (PortableInterceptor::ServerRequestInfo_ptr) override;
 
 private:
-  const char *myname_;
+  char const *myname_;
 };
 
 class Vault_Server_Request_NOOP_Interceptor
@@ -138,7 +138,7 @@ public:
   void send_other (PortableInterceptor::ServerRequestInfo_ptr) override;
 
 private:
-  const char *myname_;
+  char const *myname_;
 };
 
 #if defined(_MSC_VER)

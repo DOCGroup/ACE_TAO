@@ -6,7 +6,7 @@
 #include <stdexcept>
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://server.ior");
+ACE_TCHAR const *ior = ACE_TEXT ("file://server.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -42,7 +42,7 @@ class Person_i
   , public virtual CORBA::DefaultValueRefCountBase
 {
 public:
-  Person_i(const char* n, CORBA::Long bal)
+  Person_i(char const* n, CORBA::Long bal)
   {
     name(n);
     balance(bal);
@@ -83,7 +83,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[]) {
 
     Person_var p = new Person_i("TAOUser", 1000);
 
-    const char* n = p->name();
+    char const* n = p->name();
     double bal = p->balance() / 100.0;
     std::cout << "Client: Sending person:" << n
               << " starting_balance:$" << bal
@@ -98,11 +98,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[]) {
     std::cout << "Client: Ending balance: " << b/100.0 << std::endl;
 
     orb->destroy();
-  } catch(const CORBA::Exception& e) {
+  } catch(CORBA::Exception const& e) {
     std::cerr << e << std::endl;
     return 1;
   }
-  catch (const std::runtime_error &e) {
+  catch (std::runtime_error const &e) {
     std::cerr << e.what() << std::endl;
   }
 

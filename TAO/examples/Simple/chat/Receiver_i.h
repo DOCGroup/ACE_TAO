@@ -31,7 +31,7 @@ public:
   ~Receiver_i () override;
 
   /// Receives a message string.
-  void message (const char *msg) override;
+  void message (char const *msg) override;
 
   /**
    * Called when the chat server is going away.  The client

@@ -126,15 +126,15 @@ public:
 
     // = Timer operations.
     long schedule_timer (ACE_Event_Handler *handler,
-        const void *arg,
-        const ACE_Time_Value &delay_time,
-        const ACE_Time_Value &interval) override;
+        void const *arg,
+        ACE_Time_Value const &delay_time,
+        ACE_Time_Value const &interval) override;
 
     int  cancel_timer (ACE_Event_Handler *handler,
         int dont_call_handle_close = 1) override;
 
     int  cancel_timer (long timer_id,
-        const void **arg = nullptr,
+        void const **arg = nullptr,
         int dont_call_handle_close = 1) override;
 
 protected:
@@ -144,7 +144,7 @@ protected:
         ACE_Reactor_Mask mask) override;
 
     /// Register a set of <handlers> with Qt.
-    int register_handler_i (const ACE_Handle_Set &handles,
+    int register_handler_i (ACE_Handle_Set const &handles,
         ACE_Event_Handler *handler,
         ACE_Reactor_Mask mask) override;
 
@@ -154,7 +154,7 @@ protected:
         ACE_Reactor_Mask mask) override;
 
     /// Remove a set of <handles>.
-    int remove_handler_i (const ACE_Handle_Set &handles,
+    int remove_handler_i (ACE_Handle_Set const &handles,
         ACE_Reactor_Mask mask) override;
 
     /// Wait for events to occur.

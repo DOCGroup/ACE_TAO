@@ -22,9 +22,9 @@ ServantLocator::ServantLocator (CORBA::ORB_ptr orb)
 
 
 PortableServer::Servant
-ServantLocator::preinvoke (const PortableServer::ObjectId &oid,
+ServantLocator::preinvoke (PortableServer::ObjectId const &oid,
                            PortableServer::POA_ptr poa,
-                           const char * /* operation */,
+                           char const * /* operation */,
                            PortableServer::ServantLocator::Cookie &cookie)
 {
   // Convert ObjectID to String.
@@ -51,9 +51,9 @@ ServantLocator::preinvoke (const PortableServer::ObjectId &oid,
 }
 
 void
-ServantLocator::postinvoke (const PortableServer::ObjectId & /* oid */,
+ServantLocator::postinvoke (PortableServer::ObjectId const & /* oid */,
                             PortableServer::POA_ptr /* poa */,
-                            const char * /* operation */,
+                            char const * /* operation */,
                             PortableServer::ServantLocator::Cookie cookie,
                             PortableServer::Servant servant)
 {

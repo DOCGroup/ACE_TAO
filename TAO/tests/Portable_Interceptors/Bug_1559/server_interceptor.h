@@ -49,7 +49,7 @@ public:
   void send_other (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
 private:
-  const char *myname_;
+  char const *myname_;
   CORBA::Object_var forward_location_;
 };
 

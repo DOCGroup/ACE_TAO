@@ -76,7 +76,7 @@ TAO_Notify_Consumer::proxy ()
 }
 
 void
-TAO_Notify_Consumer::qos_changed (const TAO_Notify_QoSProperties& qos_properties)
+TAO_Notify_Consumer::qos_changed (TAO_Notify_QoSProperties const& qos_properties)
 {
   this->max_batch_size_ = qos_properties.maximum_batch_size ();
 }
@@ -215,7 +215,7 @@ TAO_Notify_Consumer::deliver (TAO_Notify_Method_Request_Event * request)
               {
                 this->proxy_supplier ()->destroy (from_timeout);
               }
-            catch (const CORBA::Exception&)
+            catch (CORBA::Exception const&)
               {
                 // todo is there something meaningful we can do here?
               }
@@ -239,7 +239,7 @@ TAO_Notify_Consumer::dispatch_request (TAO_Notify_Method_Request_Event * request
                     request->sequence ()
                     ));
     }
-  catch (const CORBA::OBJECT_NOT_EXIST& ex)
+  catch (CORBA::OBJECT_NOT_EXIST const& ex)
     {
       if (DEBUG_LEVEL  > 0)
         {
@@ -252,7 +252,7 @@ TAO_Notify_Consumer::dispatch_request (TAO_Notify_Method_Request_Event * request
         }
       result = DISPATCH_FAIL;
     }
-  catch (const CORBA::TRANSIENT& ex)
+  catch (CORBA::TRANSIENT const& ex)
     {
       if (DEBUG_LEVEL  > 0)
         ORBSVCS_DEBUG ((LM_ERROR,
@@ -262,7 +262,7 @@ TAO_Notify_Consumer::dispatch_request (TAO_Notify_Method_Request_Event * request
                     ex.minor (),
                     ex._info ().c_str ()
                     ));
-      const CORBA::ULong BITS_5_THRU_12_MASK = 0x00000f80u;
+      CORBA::ULong const BITS_5_THRU_12_MASK = 0x00000f80u;
       switch (ex.minor () & 0xfffff000u)
         {
         case CORBA::OMGVMCID:
@@ -292,7 +292,7 @@ TAO_Notify_Consumer::dispatch_request (TAO_Notify_Method_Request_Event * request
             } break;
         }
     }
-  catch (const CORBA::TIMEOUT& ex)
+  catch (CORBA::TIMEOUT const& ex)
     {
       if (DEBUG_LEVEL  > 0)
         ORBSVCS_DEBUG ((LM_ERROR,
@@ -303,7 +303,7 @@ TAO_Notify_Consumer::dispatch_request (TAO_Notify_Method_Request_Event * request
                     ));
       result = DISPATCH_FAIL_TIMEOUT;
     }
-  catch (const CORBA::COMM_FAILURE& ex)
+  catch (CORBA::COMM_FAILURE const& ex)
     {
       if (DEBUG_LEVEL  > 0)
         ORBSVCS_DEBUG ((LM_ERROR,
@@ -314,7 +314,7 @@ TAO_Notify_Consumer::dispatch_request (TAO_Notify_Method_Request_Event * request
                     ));
       result = DISPATCH_FAIL;
     }
-  catch (const CORBA::SystemException& ex)
+  catch (CORBA::SystemException const& ex)
     {
       if (DEBUG_LEVEL  > 0)
         {
@@ -327,7 +327,7 @@ TAO_Notify_Consumer::dispatch_request (TAO_Notify_Method_Request_Event * request
         }
       result = DISPATCH_DISCARD;
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       ORBSVCS_ERROR ( (LM_ERROR,
                    ACE_TEXT ("(%P|%t) TAO_Notify_Consumer %d::push ")
@@ -361,14 +361,14 @@ TAO_Notify_Consumer::dispatch_request (TAO_Notify_Method_Request_Event * request
 }
 
 TAO_Notify_Consumer::DispatchStatus
-TAO_Notify_Consumer::dispatch_batch (const CosNotification::EventBatch& batch)
+TAO_Notify_Consumer::dispatch_batch (CosNotification::EventBatch const& batch)
 {
   DispatchStatus result = DISPATCH_SUCCESS;
   try
     {
       this->push (batch);
     }
-  catch (const CORBA::OBJECT_NOT_EXIST& ex)
+  catch (CORBA::OBJECT_NOT_EXIST const& ex)
     {
       if (DEBUG_LEVEL  > 0)
         ORBSVCS_DEBUG ((LM_ERROR,
@@ -379,7 +379,7 @@ TAO_Notify_Consumer::dispatch_batch (const CosNotification::EventBatch& batch)
                     ));
       result = DISPATCH_FAIL;
     }
-  catch (const CORBA::TRANSIENT& ex)
+  catch (CORBA::TRANSIENT const& ex)
     {
       if (DEBUG_LEVEL  > 0)
         ORBSVCS_DEBUG ((LM_ERROR,
@@ -389,7 +389,7 @@ TAO_Notify_Consumer::dispatch_batch (const CosNotification::EventBatch& batch)
                     ex.minor (),
                     ex._info ().c_str ()
                     ));
-      const CORBA::ULong BITS_5_THRU_12_MASK = 0x00000f80u;
+      CORBA::ULong const BITS_5_THRU_12_MASK = 0x00000f80u;
       switch (ex.minor () & 0xfffff000u)
         {
         case CORBA::OMGVMCID:
@@ -419,7 +419,7 @@ TAO_Notify_Consumer::dispatch_batch (const CosNotification::EventBatch& batch)
             } break;
         }
     }
-  catch (const CORBA::TIMEOUT& ex)
+  catch (CORBA::TIMEOUT const& ex)
     {
       if (DEBUG_LEVEL  > 0)
         ORBSVCS_DEBUG ((LM_ERROR,
@@ -430,7 +430,7 @@ TAO_Notify_Consumer::dispatch_batch (const CosNotification::EventBatch& batch)
                     ));
       result = DISPATCH_FAIL_TIMEOUT;
     }
-  catch (const CORBA::COMM_FAILURE& ex)
+  catch (CORBA::COMM_FAILURE const& ex)
     {
       if (DEBUG_LEVEL  > 0)
         ORBSVCS_DEBUG ((LM_ERROR,
@@ -441,7 +441,7 @@ TAO_Notify_Consumer::dispatch_batch (const CosNotification::EventBatch& batch)
                     ));
       result = DISPATCH_FAIL;
     }
-  catch (const CORBA::SystemException& ex)
+  catch (CORBA::SystemException const& ex)
     {
       if (DEBUG_LEVEL  > 0)
         {
@@ -454,7 +454,7 @@ TAO_Notify_Consumer::dispatch_batch (const CosNotification::EventBatch& batch)
         }
       result = DISPATCH_DISCARD;
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       ORBSVCS_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%P|%t) TAO_Notify_Consumer ")
@@ -569,7 +569,7 @@ TAO_Notify_Consumer::dispatch_from_queue (
               {
                 this->proxy_supplier ()->destroy ();
               }
-            catch (const CORBA::Exception&)
+            catch (CORBA::Exception const&)
               {
                 // todo is there something reasonable to do here?
               }
@@ -658,7 +658,7 @@ TAO_Notify_Consumer::cancel_timer ()
 }
 
 int
-TAO_Notify_Consumer::handle_timeout (const ACE_Time_Value&, const void*)
+TAO_Notify_Consumer::handle_timeout (ACE_Time_Value const&, void const*)
 {
   if (!this->is_suspended() && this->timer_.isSet() && this->timer_id_ != -1)
     {
@@ -688,7 +688,7 @@ TAO_Notify_Consumer::shutdown ()
 }
 
 void
-TAO_Notify_Consumer::dispatch_updates_i (const CosNotification::EventTypeSeq& added, const CosNotification::EventTypeSeq& removed)
+TAO_Notify_Consumer::dispatch_updates_i (CosNotification::EventTypeSeq const& added, CosNotification::EventTypeSeq const& removed)
 {
   if (this->have_not_yet_verified_publish_)
     {
@@ -806,11 +806,11 @@ TAO_Notify_Consumer::is_alive (bool allow_nil_consumer)
       else
         status = true;
     }
-  catch (const CORBA::TIMEOUT&)
+  catch (CORBA::TIMEOUT const&)
     {
        status = true;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       if (DEBUG_LEVEL > 0)
       {

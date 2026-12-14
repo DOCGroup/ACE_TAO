@@ -17,8 +17,8 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_EC_Reactive_SupplierControl::
-     TAO_EC_Reactive_SupplierControl (const ACE_Time_Value &rate,
-                                      const ACE_Time_Value &timeout,
+     TAO_EC_Reactive_SupplierControl (ACE_Time_Value const &rate,
+                                      ACE_Time_Value const &timeout,
                                       TAO_EC_Event_Channel_Base *ec,
                                       CORBA::ORB_ptr orb)
   : rate_ (rate),
@@ -47,8 +47,8 @@ TAO_EC_Reactive_SupplierControl::query_suppliers ()
 
 void
 TAO_EC_Reactive_SupplierControl::handle_timeout (
-      const ACE_Time_Value &,
-      const void *)
+      ACE_Time_Value const &,
+      void const *)
 {
   try
     {
@@ -72,7 +72,7 @@ TAO_EC_Reactive_SupplierControl::handle_timeout (
           policies[i]->destroy ();
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       // Ignore all exceptions
     }
@@ -116,7 +116,7 @@ TAO_EC_Reactive_SupplierControl::activate ()
           return -1;
       }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       return -1;
     }
@@ -148,7 +148,7 @@ TAO_EC_Reactive_SupplierControl::supplier_not_exist (
       //            "Consumer %x does not exists\n", long(proxy)));
       proxy->disconnect_push_consumer ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       // Ignore all exceptions..
     }
@@ -173,7 +173,7 @@ TAO_EC_Reactive_SupplierControl::system_exception (
       // Anything else is serious, including timeouts...
       proxy->disconnect_push_consumer ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       // Ignore all exceptions..
     }
@@ -189,8 +189,8 @@ TAO_EC_SupplierControl_Adapter::TAO_EC_SupplierControl_Adapter (
 
 int
 TAO_EC_SupplierControl_Adapter::handle_timeout (
-      const ACE_Time_Value &tv,
-      const void *arg)
+      ACE_Time_Value const &tv,
+      void const *arg)
 {
   this->adaptee_->handle_timeout (tv, arg);
   return 0;
@@ -211,18 +211,18 @@ TAO_EC_Ping_Supplier::work (TAO_EC_ProxyPushConsumer *consumer)
           this->control_->supplier_not_exist (consumer);
         }
     }
-  catch (const CORBA::OBJECT_NOT_EXIST&)
+  catch (CORBA::OBJECT_NOT_EXIST const&)
     {
       this->control_->supplier_not_exist (consumer);
     }
-  catch (const CORBA::TRANSIENT&)
+  catch (CORBA::TRANSIENT const&)
     {
       // This is TAO's minor code for a failed connection, we may
       // want to be more lenient in the future..
       // if (transient.minor () == 0x54410085)
       this->control_->supplier_not_exist (consumer);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       // Ignore all exceptions
     }

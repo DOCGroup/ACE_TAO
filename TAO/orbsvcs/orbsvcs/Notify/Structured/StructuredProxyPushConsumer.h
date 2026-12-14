@@ -45,7 +45,7 @@ public:
   ~TAO_Notify_StructuredProxyPushConsumer () override;
 
 
-  void load_attrs (const TAO_Notify::NVPList& attrs) override;
+  void load_attrs (TAO_Notify::NVPList const& attrs) override;
   void validate () override;
   virtual void configure(TAO_Notify_SupplierAdmin & admin, CosNotifyChannelAdmin::ProxyID_out proxy_id);
 
@@ -58,7 +58,7 @@ protected:
   ) override;
 
   void push_structured_event (
-      const CosNotification::StructuredEvent & notification
+      CosNotification::StructuredEvent const & notification
     ) override;
 
   void disconnect_structured_push_consumer (

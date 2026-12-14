@@ -41,7 +41,7 @@ public:
   TAO_UIPMC_Endpoint ();
 
   /// Constructor.
-  TAO_UIPMC_Endpoint (const ACE_INET_Addr &addr);
+  TAO_UIPMC_Endpoint (ACE_INET_Addr const &addr);
 
   /// Destructor.
   ~TAO_UIPMC_Endpoint () override;
@@ -57,7 +57,7 @@ public:
 
   /// Return true if this endpoint is equivalent to @a other_endpoint.  Two
   /// endpoints are equivalent if their port and host are the same.
-  CORBA::Boolean is_equivalent (const TAO_Endpoint *other_endpoint) override;
+  CORBA::Boolean is_equivalent (TAO_Endpoint const *other_endpoint) override;
 
   /// Return a hash value for this object.
   CORBA::ULong hash () override;
@@ -67,14 +67,14 @@ public:
   /// @{
 
   /// Return a reference to the  object_addr .
-  const ACE_INET_Addr &object_addr () const;
+  ACE_INET_Addr const &object_addr () const;
 
   /// Set the IP multicast address and port.
-  void object_addr (const ACE_INET_Addr &addr);
+  void object_addr (ACE_INET_Addr const &addr);
 
   /// Return a pointer to the stringified host address (not including the
   /// port).  This class retains ownership of the address memory.
-  const char *host () const;
+  char const *host () const;
 
   /// Return the port number.
   CORBA::UShort port () const;
@@ -89,7 +89,7 @@ public:
   bool is_preferred_network () const;
 
   /// Return the preferred network interface if any.
-  const char *preferred_network () const;
+  char const *preferred_network () const;
   /// @}
 
   /// Transform this endpoint into (potentially) a chain of endpoints
@@ -98,7 +98,7 @@ public:
   CORBA::ULong preferred_interfaces (TAO_ORB_Core *oc);
 
   /// Acessor for the preferred network interface name if set
-  const char *preferred_if () const;
+  char const *preferred_if () const;
 
 private:
   /// String representing the host address.

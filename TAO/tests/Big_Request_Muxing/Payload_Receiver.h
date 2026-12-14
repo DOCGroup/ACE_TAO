@@ -16,7 +16,7 @@ public:
   Payload_Receiver ();
 
   // = The skeleton methods
-  void more_data (const Test::Payload &payload,
+  void more_data (Test::Payload const &payload,
                           CORBA::Boolean maybe_lost) override;
 
   void ping () override;

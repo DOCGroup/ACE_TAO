@@ -38,9 +38,9 @@ public:
    *
    * @retval 0 if valid, -1 otherwise.
    */
-  int setElementName (const ACEXML_Char *namespaceURI,
-                              const ACEXML_Char *localName,
-                              const ACEXML_Char *qName) override;
+  int setElementName (ACEXML_Char const *namespaceURI,
+                              ACEXML_Char const *localName,
+                              ACEXML_Char const *qName) override;
 
   /**
    * Define the content type of the element.
@@ -52,9 +52,9 @@ public:
   /**
    * Insert one more element into Mixed definition.
    */
-  int insertMixedElement (const ACEXML_Char *namespaceURI,
-                                  const ACEXML_Char *localName,
-                                  const ACEXML_Char *qName) override;
+  int insertMixedElement (ACEXML_Char const *namespaceURI,
+                                  ACEXML_Char const *localName,
+                                  ACEXML_Char const *qName) override;
 
   /**
    * Start a new group of children.
@@ -91,9 +91,9 @@ public:
    *
    * @retval 0 on success, -1 otherwise.
    */
-  int insertElement  (const ACEXML_Char *namespaceURI,
-                              const ACEXML_Char *localName,
-                              const ACEXML_Char *qName) override
+  int insertElement  (ACEXML_Char const *namespaceURI,
+                              ACEXML_Char const *localName,
+                              ACEXML_Char const *qName) override
     ;
 
   /**

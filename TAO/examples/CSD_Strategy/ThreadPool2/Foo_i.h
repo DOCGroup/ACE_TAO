@@ -11,7 +11,7 @@ class FooServantList;
 class Foo_i : public virtual POA_Foo
 {
   public:
-    Foo_i(const ACE_TCHAR* servant_name, FooServantList* mgr);
+    Foo_i(ACE_TCHAR const* servant_name, FooServantList* mgr);
     ~Foo_i() override;
 
     void op1() override;

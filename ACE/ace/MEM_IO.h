@@ -41,7 +41,7 @@ public:
    * underlying ACE_MMAP.
    */
   int init (ACE_HANDLE handle,
-                    const ACE_TCHAR *name,
+                    ACE_TCHAR const *name,
                     MALLOC_OPTIONS *options) override;
 
   /**
@@ -51,7 +51,7 @@ public:
    */
   ssize_t recv_buf (ACE_MEM_SAP_Node *&buf,
                             int flags,
-                            const ACE_Time_Value *timeout) override;
+                            ACE_Time_Value const *timeout) override;
 
   /**
    * Wait to to @a timeout amount of time to send @a buf.  If @c send
@@ -59,14 +59,14 @@ public:
    * the number of bytes sent is returned.  */
   ssize_t send_buf (ACE_MEM_SAP_Node *buf,
                             int flags,
-                            const ACE_Time_Value *timeout) override;
+                            ACE_Time_Value const *timeout) override;
 
   /**
    * Convert the buffer offset @a off to absolute address to @a buf.
    * Return the size of valid information containing in the @a buf,
    * -1 if @c shm_malloc_ is not initialized.
    */
-  ssize_t get_buf_len (const ACE_OFF_T off, ACE_MEM_SAP_Node *&buf);
+  ssize_t get_buf_len (ACE_OFF_T const off, ACE_MEM_SAP_Node *&buf);
 };
 
 #if defined (ACE_WIN32) || !defined (_ACE_USE_SV_SEM)
@@ -111,7 +111,7 @@ public:
    * Initialize the MEM_SAP object.
    */
   int init (ACE_HANDLE handle,
-                    const ACE_TCHAR *name,
+                    ACE_TCHAR const *name,
                     MALLOC_OPTIONS *options) override;
 
   int fini () override;
@@ -123,7 +123,7 @@ public:
    */
   ssize_t recv_buf (ACE_MEM_SAP_Node *&buf,
                             int flags,
-                            const ACE_Time_Value *timeout) override;
+                            ACE_Time_Value const *timeout) override;
 
   /**
    * Wait to to @a timeout amount of time to send @a buf.  If @c send
@@ -131,7 +131,7 @@ public:
    * the number of bytes sent is returned.  */
   ssize_t send_buf (ACE_MEM_SAP_Node *buf,
                             int flags,
-                            const ACE_Time_Value *timeout) override;
+                            ACE_Time_Value const *timeout) override;
 
 private:
   Channel recv_channel_;
@@ -183,7 +183,7 @@ public:
   /**
    * Initialize the MEM_SAP object.
    */
-  int init (const ACE_TCHAR *name,
+  int init (ACE_TCHAR const *name,
             ACE_MEM_IO::Signal_Strategy type = ACE_MEM_IO::Reactive,
             ACE_MEM_SAP::MALLOC_OPTIONS *options = nullptr);
 
@@ -195,7 +195,7 @@ public:
 
   /// Send an @a n byte buffer to the other process using shm_malloc_
   /// connected thru the socket.
-  ssize_t send (const void *buf,
+  ssize_t send (void const *buf,
                 size_t n,
                 int flags) ;
 
@@ -206,7 +206,7 @@ public:
 
   /// Send an @a n byte buffer to the other process using shm_malloc_
   /// connected thru the socket.
-  ssize_t send (const void *buf,
+  ssize_t send (void const *buf,
                 size_t n) ;
 
   /// Recv an @a n byte buffer from the shm_malloc_ thru connected socket.
@@ -219,9 +219,9 @@ public:
    * a -1 is returned with @c errno == ETIME.  If it succeeds the
    * number of bytes sent is returned.
    */
-  ssize_t send (const void *buf,
+  ssize_t send (void const *buf,
                 size_t n,
-                const ACE_Time_Value *timeout);
+                ACE_Time_Value const *timeout);
 
   /**
    * Wait to to @a timeout amount of time to send up to @a n bytes into
@@ -229,18 +229,18 @@ public:
    * a -1 is returned with @c errno == ETIME.  If it succeeds the
    * number of bytes sent is returned.
    */
-  ssize_t send (const void *buf,
+  ssize_t send (void const *buf,
                 size_t n,
                 int flags,
-                const ACE_Time_Value *timeout);
+                ACE_Time_Value const *timeout);
 
   /**
    * Wait to to @a timeout amount of time to send the @a message_block.
    * If @c send times out a -1 is returned with @c errno == ETIME.  If
    * it succeeds the number of bytes sent is returned.
    */
-  ssize_t send (const ACE_Message_Block *message_block,
-                const ACE_Time_Value *timeout);
+  ssize_t send (ACE_Message_Block const *message_block,
+                ACE_Time_Value const *timeout);
 
   /**
    * Wait up to @a timeout amount of time to receive up to @a n bytes
@@ -250,7 +250,7 @@ public:
    */
   ssize_t recv (void *buf,
                 size_t n,
-                const ACE_Time_Value *timeout);
+                ACE_Time_Value const *timeout);
 
   /**
    * Wait up to @a timeout amount of time to receive up to @a n bytes
@@ -261,7 +261,7 @@ public:
   ssize_t recv (void *buf,
                 size_t n,
                 int flags,
-                const ACE_Time_Value *timeout);
+                ACE_Time_Value const *timeout);
 
 
   /// Dump the state of an object.
@@ -280,7 +280,7 @@ public:
   */
 
 private:
-  ssize_t fetch_recv_buf (int flag, const ACE_Time_Value *timeout);
+  ssize_t fetch_recv_buf (int flag, ACE_Time_Value const *timeout);
 
   /// Actual deliverying mechanism.
   ACE_MEM_SAP *deliver_strategy_;

@@ -29,7 +29,7 @@ public:
   void invoke (CORBA::ServerRequest_ptr request) override;
 
   CORBA::RepositoryId _primary_interface (
-      const PortableServer::ObjectId &oid,
+      PortableServer::ObjectId const &oid,
       PortableServer::POA_ptr poa) override;
 
  private:

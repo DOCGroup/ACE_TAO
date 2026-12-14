@@ -42,7 +42,7 @@ public:
    * at a time.  The @a metadata reports information about the
    * @a contents.
    */
-  void get_iterator (const char *pathname,
+  void get_iterator (char const *pathname,
                              Web_Server::Content_Iterator_out contents,
                              Web_Server::Metadata_Type_out metadata) override;
 

@@ -143,7 +143,7 @@ public:
             test_sleep (CLIENT_SLEEP_TIME);
           }
       }
-    catch (const CORBA::Exception& ex)
+    catch (CORBA::Exception const& ex)
       {
         ex._tao_print_exception ("Exception caught in ClientThread:");
         return -1;
@@ -226,7 +226,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught in client main ():");
       return 4;

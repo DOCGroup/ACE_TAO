@@ -110,8 +110,8 @@ public:
      *   in the order, 0 if they are equivalent, or 1 if the second
      *   Dispatch_Entry is greater in the order.
      */
-  virtual int priority_comp (const Dispatch_Entry &first_entry,
-                             const Dispatch_Entry &second_entry) = 0;
+  virtual int priority_comp (Dispatch_Entry const &first_entry,
+                             Dispatch_Entry const &second_entry) = 0;
 
   /// Sorts the dispatch entry link pointer array according to
   ///   the specific sort order defined by the strategy.
@@ -127,8 +127,8 @@ public:
    *   is greater in the order, 0 if they are equivalent, or 1 if the
    *   second Dispatch_Entry is greater in the order.
    */
-  virtual int dynamic_subpriority_comp (const Dispatch_Entry &first_entry,
-                                        const Dispatch_Entry &second_entry) = 0;
+  virtual int dynamic_subpriority_comp (Dispatch_Entry const &first_entry,
+                                        Dispatch_Entry const &second_entry) = 0;
 
   /// Returns a dynamic subpriority value
   ///   for the given timeline entry at the current time.
@@ -140,12 +140,12 @@ public:
    * (descending), and then on the dependency topological sort finishing
    * time (ascending).
    */
-  virtual int static_subpriority_comp (const Dispatch_Entry &first_entry,
-                                       const Dispatch_Entry &second_entry);
+  virtual int static_subpriority_comp (Dispatch_Entry const &first_entry,
+                                       Dispatch_Entry const &second_entry);
 
   /// Provide the dispatching queue type for the given dispatch entry.
   virtual ACE_DynScheduler::Dispatching_Type
-    dispatch_type (const Dispatch_Entry &entry) = 0;
+    dispatch_type (Dispatch_Entry const &entry) = 0;
 
 protected:
   /**
@@ -159,8 +159,8 @@ protected:
    *   derived classes provide  definitions of the methods on which the
    *   sort_comp Template Method relies.
    */
-  int sort_comp (const Dispatch_Entry &first_entry,
-                 const Dispatch_Entry &second_entry);
+  int sort_comp (Dispatch_Entry const &first_entry,
+                 Dispatch_Entry const &second_entry);
 
   /// The minimum critical priority number for the strategy.
   ACE_DynScheduler::Preemption_Priority minimum_critical_priority_;
@@ -385,9 +385,9 @@ public:
     /// = Virtual destructor.
   ~ACE_EDF_Scheduler_Strategy () override;
 
-  ACE_EDF_Scheduler_Strategy (const ACE_EDF_Scheduler_Strategy &) = delete;
+  ACE_EDF_Scheduler_Strategy (ACE_EDF_Scheduler_Strategy const &) = delete;
   ACE_EDF_Scheduler_Strategy (ACE_EDF_Scheduler_Strategy &&) = delete;
-  ACE_EDF_Scheduler_Strategy &operator= (const ACE_EDF_Scheduler_Strategy &) = delete;
+  ACE_EDF_Scheduler_Strategy &operator= (ACE_EDF_Scheduler_Strategy const &) = delete;
   ACE_EDF_Scheduler_Strategy &operator= (ACE_EDF_Scheduler_Strategy &&) = delete;
 
   /// Returns an instance of the strategy.
@@ -395,8 +395,8 @@ public:
 
   /// Returns 0, as all dispatch entries are of equivalent
   ///   priority under EDF.
-  int priority_comp (const Dispatch_Entry &first_entry,
-                     const Dispatch_Entry &second_entry) override;
+  int priority_comp (Dispatch_Entry const &first_entry,
+                     Dispatch_Entry const &second_entry) override;
 
   /// Sorts the dispatch entry link pointer array
   ///   in ascending deadline (period) order.
@@ -405,7 +405,7 @@ public:
 
   /// Provide the dispatching queue type for the given dispatch entry.
   ACE_DynScheduler::Dispatching_Type
-    dispatch_type (const Dispatch_Entry &entry) override;
+    dispatch_type (Dispatch_Entry const &entry) override;
 
 protected:
   /**
@@ -424,8 +424,8 @@ protected:
    *   equivalent, or 1 if the second Dispatch_Entry is greater in the order.
    */
   int dynamic_subpriority_comp
-    (const Dispatch_Entry &first_entry,
-     const Dispatch_Entry &second_entry) override;
+    (Dispatch_Entry const &first_entry,
+     Dispatch_Entry const &second_entry) override;
 
 private:
     /// = Comparison function to pass to qsort: calls instance ()->sort_comp ().
@@ -453,9 +453,9 @@ public:
     /// = Virtual destructor.
   ~ACE_Criticality_Scheduler_Strategy () override;
 
-  ACE_Criticality_Scheduler_Strategy (const ACE_Criticality_Scheduler_Strategy &) = delete;
+  ACE_Criticality_Scheduler_Strategy (ACE_Criticality_Scheduler_Strategy const &) = delete;
   ACE_Criticality_Scheduler_Strategy (ACE_Criticality_Scheduler_Strategy &&) = delete;
-  ACE_Criticality_Scheduler_Strategy &operator= (const ACE_Criticality_Scheduler_Strategy &) = delete;
+  ACE_Criticality_Scheduler_Strategy &operator= (ACE_Criticality_Scheduler_Strategy const &) = delete;
   ACE_Criticality_Scheduler_Strategy &operator= (ACE_Criticality_Scheduler_Strategy &&) = delete;
 
   /// Returns an instance of the strategy.
@@ -466,8 +466,8 @@ public:
    *   first Dispatch_Entry is greater in the order, 0 if they're equivalent,
    *   or 1 if the second Dispatch_Entry is greater in the order.
    */
-  int priority_comp (const Dispatch_Entry &first_entry,
-                     const Dispatch_Entry &second_entry) override;
+  int priority_comp (Dispatch_Entry const &first_entry,
+                     Dispatch_Entry const &second_entry) override;
 
   /// Sort the dispatch entry link pointer array in descending
   ///   criticality order.
@@ -479,7 +479,7 @@ public:
 
   /// Provide the dispatching queue type for the given dispatch entry.
   ACE_DynScheduler::Dispatching_Type
-    dispatch_type (const Dispatch_Entry &entry) override;
+    dispatch_type (Dispatch_Entry const &entry) override;
 
 protected:
   /// Just returns 0: all operations have
@@ -490,8 +490,8 @@ protected:
   /// All dispatches in a given priority level have the same dynamic
   ///   subpriority under this strategy: just returns 0.
   int dynamic_subpriority_comp
-    (const Dispatch_Entry &first_entry,
-     const Dispatch_Entry &second_entry) override;
+    (Dispatch_Entry const &first_entry,
+     Dispatch_Entry const &second_entry) override;
 
 private:
     /// = Comparison function to pass to qsort: calls instance ()->sort_comp ().

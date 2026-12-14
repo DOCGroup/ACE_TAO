@@ -34,8 +34,8 @@ class Async_Timer_Handler : public ACE_Event_Handler
 {
 public:
   /// Callback hook invoked by the <Timer_Queue>.
-  int handle_timeout (const ACE_Time_Value &tv,
-                              const void *arg) override;
+  int handle_timeout (ACE_Time_Value const &tv,
+                              void const *arg) override;
 };
 
 /**

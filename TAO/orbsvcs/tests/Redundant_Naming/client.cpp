@@ -164,7 +164,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                               -1);
     root_context_2 = CosNaming::NamingContext::_narrow (ns2obj.in ());
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (ACE_TEXT ("Unable to resolve name servers"));
     return -1;
@@ -196,7 +196,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
 
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (ACE_TEXT ("Unable to create a lot of objects"));
     return -1;
@@ -319,7 +319,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                          ACE_TEXT ("redundant server - nil object ref.\n")),
                          -1);
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (
       ACE_TEXT (
@@ -342,7 +342,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                     ACE_TEXT ("redundant server - deleted object found.\n")),
                     -1);
   }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
   {
       // Expected because the context was deleted.
   }
@@ -364,7 +364,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       ACE_TEXT ("redundant server - nil object ref.\n")),
                       -1);
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (
       ACE_TEXT (
@@ -386,7 +386,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                     ACE_TEXT ("redundant server - deleted object found.\n")),
                     -1);
   }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
   {
       // Expected because the context was deleted.
   }
@@ -408,7 +408,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                     ACE_TEXT ("redundant server - deleted object found.\n")),
                     -1);
   }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
   {
       // Expected because the context was deleted.
   }
@@ -433,7 +433,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       ACE_TEXT ("redundant server - nil object ref.\n")),
                       -1);
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (
       ACE_TEXT (
@@ -523,7 +523,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                 "Unbound %i objects in %.2f secs\n",
                 test_runs, secs));
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception (ACE_TEXT ("ERROR: Exception during performance test.\n"));
     return -1;

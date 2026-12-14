@@ -13,7 +13,7 @@ public:
   /// Destructor.
   ~TReceiverImplementation () override;
 
-  void message (const char* msg) override;
+  void message (char const* msg) override;
 
   /// Called when the chat server is going away.  The client
   /// implementation should shutdown the chat client in response to

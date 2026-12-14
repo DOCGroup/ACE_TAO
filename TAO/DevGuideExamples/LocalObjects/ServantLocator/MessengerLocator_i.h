@@ -18,9 +18,9 @@ class Messenger_Locator_i : public PortableServer::ServantLocator,
                                              void * & cookie) override;
 
   // Postinvoke function
-  void postinvoke (const PortableServer::ObjectId & oid,
+  void postinvoke (PortableServer::ObjectId const & oid,
                            PortableServer::POA_ptr poa,
-                           const char * operation,
+                           char const * operation,
                            void * cookie,
                            PortableServer::Servant servant) override;
 };

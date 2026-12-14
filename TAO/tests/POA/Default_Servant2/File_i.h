@@ -41,7 +41,7 @@ public:
     PortableServer::POA_ptr _default_POA () override;
 
     /// write buffer to File corresponding to this Descriptor
-    CORBA::Long write (const File::Descriptor::DataBuffer &buffer) override;
+    CORBA::Long write (File::Descriptor::DataBuffer const &buffer) override;
 
     File::Descriptor::DataBuffer *read (CORBA::Long num_bytes) override;
 
@@ -80,7 +80,7 @@ public:
 
     /// Opens a file ,creates a Descriptor reference with the
     /// ACE_HANDLE and returns that reference
-    File::Descriptor_ptr open (const char *file_name,
+    File::Descriptor_ptr open (char const *file_name,
                                CORBA::Long flags) override;
 
     void shutdown () override;

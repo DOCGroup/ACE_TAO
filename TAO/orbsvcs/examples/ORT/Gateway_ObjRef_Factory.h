@@ -20,8 +20,8 @@ public:
   ::CORBA::ValueBase *_copy_value () override;
 
   CORBA::Object_ptr make_object (
-      const char *repository_id,
-      const PortableInterceptor::ObjectId &id) override;
+      char const *repository_id,
+      PortableInterceptor::ObjectId const &id) override;
 
 private:
   Gateway::Object_Factory_var gateway_object_factory_;

@@ -45,12 +45,12 @@ test_i::deactivate_self ()
     {
       this->poa_->deactivate_object (this->id_);
     }
-  catch (const PortableServer::POA::ObjectNotActive& )
+  catch (PortableServer::POA::ObjectNotActive const& )
     {
       // This is the correct exception! Ignore
       expected_exception_raised = 1;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Exception caught of incorrect type");
@@ -65,7 +65,7 @@ test_i::deactivate_self ()
 
 void
 test_object_deactivation (PortableServer::POA_ptr poa,
-                          const PortableServer::ObjectId &id)
+                          PortableServer::ObjectId const &id)
 {
   test_i servant;
   int expected_exception_raised = 0;
@@ -77,12 +77,12 @@ test_object_deactivation (PortableServer::POA_ptr poa,
     {
       poa->deactivate_object (invalid_id.in ());
     }
-  catch (const PortableServer::POA::ObjectNotActive& )
+  catch (PortableServer::POA::ObjectNotActive const& )
     {
       // This is the correct exception! Ignore
       expected_exception_raised = 1;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Exception caught of incorrect type");
@@ -106,12 +106,12 @@ test_object_deactivation (PortableServer::POA_ptr poa,
     {
       poa->deactivate_object (id);
     }
-  catch (const PortableServer::POA::ObjectNotActive& )
+  catch (PortableServer::POA::ObjectNotActive const& )
     {
       // This is the correct exception! Ignore
       expected_exception_raised = 1;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Exception caught of incorrect type");
@@ -185,7 +185,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

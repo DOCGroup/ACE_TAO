@@ -45,7 +45,7 @@ public:
   void _remove_ref () override;
 
   virtual void validate_event_qos (
-    const CosNotification::QoSProperties & required_qos,
+    CosNotification::QoSProperties const & required_qos,
     CosNotification::NamedPropertyRangeSeq_out available_qos
   );
 
@@ -53,11 +53,11 @@ public:
   );
 
   virtual void set_qos (
-    const CosNotification::QoSProperties & qos
+    CosNotification::QoSProperties const & qos
   );
 
   virtual void validate_qos (
-    const CosNotification::QoSProperties & required_qos,
+    CosNotification::QoSProperties const & required_qos,
     CosNotification::NamedPropertyRangeSeq_out available_qos
   );
 

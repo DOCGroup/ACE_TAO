@@ -32,7 +32,7 @@ public:
 
   // = StructuredPushSupplier methods.
   void push_structured_event (
-      const CosNotification::StructuredEvent & notification) override;
+      CosNotification::StructuredEvent const & notification) override;
 
 protected:
   Events * test_client_;

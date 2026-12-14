@@ -69,7 +69,7 @@ namespace TAO
       size_t msg_count,
       size_t total_bytes,
       bool &must_flush,
-      const ACE_Time_Value &current_deadline,
+      ACE_Time_Value const &current_deadline,
       bool &set_timer,
       ACE_Time_Value &interval) const = 0;
   };
@@ -89,7 +89,7 @@ namespace TAO
       size_t msg_count,
       size_t total_bytes,
       bool &must_flush,
-      const ACE_Time_Value &current_deadline,
+      ACE_Time_Value const &current_deadline,
       bool &set_timer,
       ACE_Time_Value &interval) const override;
   };

@@ -98,7 +98,7 @@ Timer_Helper::handle_timeout (ACE_Time_Value const &,
       else
         clerk_->inaccuracy (0);
 
-      const ACE_Time_Value timeofday = ACE_OS::gettimeofday ();
+      ACE_Time_Value const timeofday = ACE_OS::gettimeofday ();
 
       // Record the current time in a timestamp to know when global
       // updation of time was done.
@@ -107,7 +107,7 @@ Timer_Helper::handle_timeout (ACE_Time_Value const &,
         static_cast<ACE_UINT32> (10000000) +
         static_cast<CORBA::ULongLong> (timeofday.usec () * 10);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       if (TAO_debug_level > 0)
         ex._tao_print_exception ("Exception in handle_timeout()\n");

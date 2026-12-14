@@ -39,12 +39,12 @@ public:
 protected:
   char * constraint_grammar () override;
 
-  CosNotifyFilter::ConstraintInfoSeq * add_constraints (const CosNotifyFilter::ConstraintExpSeq & constraint_list) override;
+  CosNotifyFilter::ConstraintInfoSeq * add_constraints (CosNotifyFilter::ConstraintExpSeq const & constraint_list) override;
 
-  void modify_constraints (const CosNotifyFilter::ConstraintIDSeq & del_list,
-                                   const CosNotifyFilter::ConstraintInfoSeq & modify_list) override;
+  void modify_constraints (CosNotifyFilter::ConstraintIDSeq const & del_list,
+                                   CosNotifyFilter::ConstraintInfoSeq const & modify_list) override;
 
-  CosNotifyFilter::ConstraintInfoSeq * get_constraints (const CosNotifyFilter::ConstraintIDSeq & id_list) override;
+  CosNotifyFilter::ConstraintInfoSeq * get_constraints (CosNotifyFilter::ConstraintIDSeq const & id_list) override;
 
   CosNotifyFilter::ConstraintInfoSeq * get_all_constraints () override;
 
@@ -52,11 +52,11 @@ protected:
 
   void destroy () override;
 
-  CORBA::Boolean match (const CORBA::Any & filterable_data) override;
+  CORBA::Boolean match (CORBA::Any const & filterable_data) override;
 
-  CORBA::Boolean match_structured (const CosNotification::StructuredEvent & filterable_data) override;
+  CORBA::Boolean match_structured (CosNotification::StructuredEvent const & filterable_data) override;
 
-  CORBA::Boolean match_typed (const CosNotification::PropertySeq & filterable_data) override;
+  CORBA::Boolean match_typed (CosNotification::PropertySeq const & filterable_data) override;
 
   CosNotifyFilter::CallbackID attach_callback (CosNotifyComm::NotifySubscribe_ptr callback) override;
 

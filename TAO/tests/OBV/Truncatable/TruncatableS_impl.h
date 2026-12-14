@@ -28,25 +28,25 @@ public:
   Test_impl (CORBA::ORB_ptr orb);
 
   void op1 (
-        const char * id,
+        char const * id,
         ::OBV_TruncatableTest::BaseValue * iv,
         ::OBV_TruncatableTest::BaseValue_out ov,
         char *& desc) override;
 
   void op2 (
         ::OBV_TruncatableTest::TValue1 * iv,
-        const char * id,
+        char const * id,
         ::OBV_TruncatableTest::TValue1_out ov,
         char *& desc) override;
 
   void op3 (
-        const char * id,
+        char const * id,
         ::OBV_TruncatableTest::TValue4 * iv,
         ::OBV_TruncatableTest::TValue4_out ov,
         char *& desc) override;
 
   ::OBV_TruncatableTest::BaseValue * op4 (
-      const char * id,
+      char const * id,
       ::OBV_TruncatableTest::TValue1 * iv1,
       ::CORBA::Short x,
       ::OBV_TruncatableTest::TValue4 * iv2,
@@ -54,8 +54,8 @@ public:
       ::OBV_TruncatableTest::TValue1 * iv4,
       char *& desc) override;
 
-  void op5 (const CORBA::Any& val,
-                    const char * id,
+  void op5 (CORBA::Any const& val,
+                    char const * id,
                     ::OBV_TruncatableTest::TValue1_out ov,
                     char *& desc) override;
 

@@ -43,7 +43,7 @@ public:
   void disconnect ();
 
   /// push the event to the consumer.
-  void push (const CORBA::Any &data) override;
+  void push (CORBA::Any const &data) override;
 
   /// disconnect the consumer from the EC.
   void disconnect_push_consumer () override;

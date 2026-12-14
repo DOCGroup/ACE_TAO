@@ -51,9 +51,9 @@ public:
                                        ACE_CDR::WChar) override;
   ACE_CDR::Boolean write_wstring (ACE_OutputCDR &,
                                          ACE_CDR::ULong,
-                                         const ACE_CDR::WChar *) override;
+                                         ACE_CDR::WChar const *) override;
   ACE_CDR::Boolean write_wchar_array (ACE_OutputCDR &,
-                                             const ACE_CDR::WChar *,
+                                             ACE_CDR::WChar const *,
                                              ACE_CDR::ULong) override;
   ACE_CDR::ULong ncs () override {return 0x00010104;}
   ACE_CDR::ULong tcs () override {return 0x00010109;}
@@ -76,7 +76,7 @@ private:
    */
   ACE_CDR::Boolean write_measured_wchar_array (
       ACE_OutputCDR & cdr,
-      const ACE_CDR::WChar *x,
+      ACE_CDR::WChar const *x,
       ACE_CDR::ULong length,
       ACE_CDR::ULong transmission_length);
 };

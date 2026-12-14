@@ -33,7 +33,7 @@ class ClientInterceptor:
   void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
  private:
-  const char *myname_;
+  char const *myname_;
   Messenger_var messenger;
   PortableInterceptor::Current_ptr pic;
   PortableInterceptor::SlotId slot;

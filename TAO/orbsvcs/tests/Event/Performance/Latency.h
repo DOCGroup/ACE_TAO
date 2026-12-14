@@ -34,7 +34,7 @@ public:
   /// Return 1 when all the messages have been received
   int done ();
 
-  void push (const RtecEventComm::EventSet& events) override;
+  void push (RtecEventComm::EventSet const& events) override;
   void disconnect_push_consumer () override;
 
 private:

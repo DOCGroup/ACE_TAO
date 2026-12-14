@@ -24,11 +24,11 @@ class StructuredPushConsumer_i : public virtual POA_CosNotifyComm::StructuredPus
 public:
   StructuredPushConsumer_i ();
   void offer_change (
-      const CosNotification::EventTypeSeq & added,
-      const CosNotification::EventTypeSeq & removed) override;
+      CosNotification::EventTypeSeq const & added,
+      CosNotification::EventTypeSeq const & removed) override;
 
   void push_structured_event (
-        const CosNotification::StructuredEvent & notification) override;
+        CosNotification::StructuredEvent const & notification) override;
 
   void disconnect_structured_push_consumer () override;
 
@@ -93,10 +93,10 @@ public:
   AnyPushConsumer_i ();
 
   void offer_change (
-      const CosNotification::EventTypeSeq & added,
-      const CosNotification::EventTypeSeq & removed) override;
+      CosNotification::EventTypeSeq const & added,
+      CosNotification::EventTypeSeq const & removed) override;
 
-  void push (const CORBA::Any & data) override;
+  void push (CORBA::Any const & data) override;
 
   void disconnect_push_consumer () override;
 

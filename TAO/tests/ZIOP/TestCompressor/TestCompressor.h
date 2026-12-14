@@ -33,11 +33,11 @@ namespace TAO
                       ::Compression::CompressionLevel compression_level);
 
       void compress (
-          const ::Compression::Buffer &,
+          ::Compression::Buffer const &,
           ::Compression::Buffer &) override;
 
       void decompress (
-          const ::Compression::Buffer &,
+          ::Compression::Buffer const &,
           ::Compression::Buffer &) override;
   };
 }

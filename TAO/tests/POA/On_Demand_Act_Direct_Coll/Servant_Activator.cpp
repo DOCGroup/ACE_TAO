@@ -25,7 +25,7 @@ ServantActivator::ServantActivator (CORBA::ORB_ptr orb,
 }
 
 PortableServer::Servant
-ServantActivator::incarnate (const PortableServer::ObjectId &oid,
+ServantActivator::incarnate (PortableServer::ObjectId const &oid,
                              PortableServer::POA_ptr poa)
 {
   ACE_DEBUG ((LM_DEBUG,
@@ -46,7 +46,7 @@ ServantActivator::incarnate (const PortableServer::ObjectId &oid,
 
 
 void
-ServantActivator::etherealize (const PortableServer::ObjectId &,
+ServantActivator::etherealize (PortableServer::ObjectId const &,
                                PortableServer::POA_ptr ,
                                PortableServer::Servant servant,
                                CORBA::Boolean ,

@@ -57,20 +57,20 @@ public:
 
   void associate_reference_with_id (
       CORBA::Object_ptr ref,
-      const PortableServer::ObjectId & oid) override;
+      PortableServer::ObjectId const & oid) override;
 
   void disassociate_reference_with_id (
       CORBA::Object_ptr ref,
-      const PortableServer::ObjectId & oid) override;
+      PortableServer::ObjectId const & oid) override;
   /// @}
 
   /// @name Standard POA interface methods
   /// @{
-  PortableServer::POA_ptr create_POA (const char *adapter_name,
+  PortableServer::POA_ptr create_POA (char const *adapter_name,
                                       PortableServer::POAManager_ptr poa_manager,
-                                      const CORBA::PolicyList &policies) override;
+                                      CORBA::PolicyList const &policies) override;
 
-  PortableServer::POA_ptr find_POA (const char *adapter_name,
+  PortableServer::POA_ptr find_POA (char const *adapter_name,
                                     CORBA::Boolean activate_it) override;
 
   void destroy (CORBA::Boolean etherealize_objects,
@@ -124,15 +124,15 @@ public:
 
   PortableServer::ObjectId *activate_object (PortableServer::Servant p_servant) override;
 
-  void activate_object_with_id (const PortableServer::ObjectId &id,
+  void activate_object_with_id (PortableServer::ObjectId const &id,
                                 PortableServer::Servant p_servant) override;
 
-  void deactivate_object (const PortableServer::ObjectId &oid) override;
+  void deactivate_object (PortableServer::ObjectId const &oid) override;
 
-  CORBA::Object_ptr create_reference (const char *intf) override;
+  CORBA::Object_ptr create_reference (char const *intf) override;
 
-  CORBA::Object_ptr create_reference_with_id (const PortableServer::ObjectId &oid,
-                                              const char *intf) override;
+  CORBA::Object_ptr create_reference_with_id (PortableServer::ObjectId const &oid,
+                                              char const *intf) override;
 
   PortableServer::ObjectId *servant_to_id (PortableServer::Servant p_servant) override;
 
@@ -142,17 +142,17 @@ public:
 
   PortableServer::ObjectId *reference_to_id (CORBA::Object_ptr reference) override;
 
-  PortableServer::Servant id_to_servant (const PortableServer::ObjectId &oid) override;
+  PortableServer::Servant id_to_servant (PortableServer::ObjectId const &oid) override;
 
-  CORBA::Object_ptr id_to_reference (const PortableServer::ObjectId &oid) override;
+  CORBA::Object_ptr id_to_reference (PortableServer::ObjectId const &oid) override;
 
   CORBA::OctetSeq *id () override;
 
   /// @}
 
-  TAO_GOA (const String &name,
+  TAO_GOA (String const &name,
            PortableServer::POAManager_ptr poa_manager,
-           const TAO_POA_Policy_Set &policies,
+           TAO_POA_Policy_Set const &policies,
            TAO_Root_POA *parent,
            ACE_Lock &lock,
            TAO_SYNCH_MUTEX &thread_lock,
@@ -166,20 +166,20 @@ public:
 
 protected:
   /// Template method for creating new POA's of this type.
-  TAO_Root_POA *new_POA (const String &name,
+  TAO_Root_POA *new_POA (String const &name,
                                  PortableServer::POAManager_ptr poa_manager,
-                            const TAO_POA_Policy_Set &policies,
+                            TAO_POA_Policy_Set const &policies,
                             TAO_Root_POA *parent,
                             ACE_Lock &lock,
                             TAO_SYNCH_MUTEX &thread_lock,
                             TAO_ORB_Core &orb_core,
                             TAO_Object_Adapter *object_adapter) override;
 
-  int find_group_component (const CORBA::Object_ptr the_ref,
+  int find_group_component (CORBA::Object_ptr const the_ref,
                             PortableGroup::TagGroupTaggedComponent &group);
 
   int find_group_component_in_profile (
-      const TAO_Profile* profile,
+      TAO_Profile const* profile,
       PortableGroup::TagGroupTaggedComponent &group);
 
   int create_group_acceptors (

@@ -54,10 +54,10 @@ namespace TAO
       PortableGroup::FactoryRegistry_ptr factory_registry,
       TAO::PG_Object_Group_Manipulator & manipulator,
       CORBA::Object_ptr empty_group,
-      const PortableGroup::TagGroupTaggedComponent & tagged_component,
-      const char * type_id,
-      const PortableGroup::Criteria & the_criteria,
-      const TAO::PG_Property_Set_var & type_properties,
+      PortableGroup::TagGroupTaggedComponent const & tagged_component,
+      char const * type_id,
+      PortableGroup::Criteria const & the_criteria,
+      TAO::PG_Property_Set_var const & type_properties,
       TAO::Storable_Factory & storable_factory);
 
     /**
@@ -90,40 +90,40 @@ namespace TAO
     virtual void stale (bool is_stale);
     virtual bool stale ();
 
-    const PortableGroup::Location & get_primary_location () override;
+    PortableGroup::Location const & get_primary_location () override;
 
     void add_member (
-        const PortableGroup::Location & the_location,
+        PortableGroup::Location const & the_location,
         CORBA::Object_ptr member) override;
 
     int set_primary_member (
         TAO_IOP::TAO_IOR_Property * prop,
-        const PortableGroup::Location & the_location) override;
+        PortableGroup::Location const & the_location) override;
 
     void remove_member (
-        const PortableGroup::Location & the_location) override;
+        PortableGroup::Location const & the_location) override;
 
     void create_member (
-        const PortableGroup::Location & the_location,
-        const char * type_id,
-        const PortableGroup::Criteria & the_criteria) override;
+        PortableGroup::Location const & the_location,
+        char const * type_id,
+        PortableGroup::Criteria const & the_criteria) override;
 
     PortableGroup::Locations * locations_of_members () override;
 
     CORBA::Object_ptr get_member_reference (
-        const PortableGroup::Location & the_location) override;
+        PortableGroup::Location const & the_location) override;
 
     void initial_populate () override;
 
     void minimum_populate () override;
 
-    virtual int has_member_at (const PortableGroup::Location & location );
+    virtual int has_member_at (PortableGroup::Location const & location );
 
     void distribute (int value) override;
 
-    void set_name (const char* group_name) override;
+    void set_name (char const* group_name) override;
 
-    const char* get_name () override;
+    char const* get_name () override;
 
     PortableGroup::ObjectGroupId  get_object_group_id () const override;
 
@@ -131,14 +131,14 @@ namespace TAO
     /////////////////////////
     // Forbidden methods
     PG_Object_Group_Storable ();
-    PG_Object_Group_Storable (const PG_Object_Group_Storable & rhs);
-    PG_Object_Group_Storable & operator = (const PG_Object_Group_Storable & rhs);
+    PG_Object_Group_Storable (PG_Object_Group_Storable const & rhs);
+    PG_Object_Group_Storable & operator = (PG_Object_Group_Storable const & rhs);
 
     /// Indicate if instance of object group has been restored from store
     bool group_previously_stored_;
     PortableGroup::ObjectGroupId group_id_previously_stored_;
 
-    TAO::Storable_Base * create_stream (const char * mode);
+    TAO::Storable_Base * create_stream (char const * mode);
 
     void read (TAO::Storable_Base & stream);
 

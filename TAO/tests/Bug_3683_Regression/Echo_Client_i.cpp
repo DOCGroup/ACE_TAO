@@ -67,7 +67,7 @@ Echo_Client_i::run (char const *name,
       if (client_.do_shutdown () == 1)
         client_->shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("\n Exception in RMI");
       return -1;

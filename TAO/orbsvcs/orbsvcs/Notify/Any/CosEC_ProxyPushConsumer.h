@@ -43,7 +43,7 @@ public:
   ~TAO_Notify_CosEC_ProxyPushConsumer () override;
 
 
-  const char * get_proxy_type_name () const override;
+  char const * get_proxy_type_name () const override;
   void validate () override;
   virtual void configure(TAO_Notify_SupplierAdmin & admin, CosNotifyChannelAdmin::ProxyID_out proxy_id);
 

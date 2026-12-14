@@ -90,8 +90,8 @@ public:
   int handle_output (ACE_HANDLE) override;
 
   /// Periodically send events via <ACE_Reactor> timer mechanism.
-  int handle_timeout (const ACE_Time_Value &,
-                              const void *arg) override;
+  int handle_timeout (ACE_Time_Value const &,
+                              void const *arg) override;
 
   /// Perform object termination.
   int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,

@@ -14,7 +14,7 @@ public:
   //Destructor
   ~Inner_callback_i() override;
 
-  void answer (const char * ami_return_val) override;
+  void answer (char const * ami_return_val) override;
 
   void answer_excep (Messaging::ExceptionHolder * excep_holder) override;
 

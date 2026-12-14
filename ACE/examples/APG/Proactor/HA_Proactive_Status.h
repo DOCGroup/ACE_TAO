@@ -33,7 +33,7 @@ public:
   // This method will be called when an asynchronous write
   // completes on a stream.
   void handle_write_stream
-    (const ACE_Asynch_Write_Stream::Result &result) override;
+    (ACE_Asynch_Write_Stream::Result const &result) override;
 
 private:
   ACE_Asynch_Read_Stream reader_;
@@ -50,9 +50,9 @@ class HA_Proactive_Acceptor :
 {
 public:
   int validate_connection
-    (const ACE_Asynch_Accept::Result& result,
-     const ACE_INET_Addr &remote,
-     const ACE_INET_Addr &local) override;
+    (ACE_Asynch_Accept::Result const& result,
+     ACE_INET_Addr const &remote,
+     ACE_INET_Addr const &local) override;
 };
 // Listing 2
 

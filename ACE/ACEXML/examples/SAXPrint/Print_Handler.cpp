@@ -14,7 +14,7 @@ ACEXML_Print_Handler::~ACEXML_Print_Handler ()
 }
 
 void
-ACEXML_Print_Handler::characters (const ACEXML_Char *cdata,
+ACEXML_Print_Handler::characters (ACEXML_Char const *cdata,
                                   size_t start,
                                   size_t length)
 {
@@ -31,9 +31,9 @@ ACEXML_Print_Handler::endDocument ()
 }
 
 void
-ACEXML_Print_Handler::endElement (const ACEXML_Char *uri,
-                                  const ACEXML_Char *name,
-                                  const ACEXML_Char *qName)
+ACEXML_Print_Handler::endElement (ACEXML_Char const *uri,
+                                  ACEXML_Char const *name,
+                                  ACEXML_Char const *qName)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("* Event endElement (%s, %s, %s) ***************\n"),
@@ -41,7 +41,7 @@ ACEXML_Print_Handler::endElement (const ACEXML_Char *uri,
 }
 
 void
-ACEXML_Print_Handler::endPrefixMapping (const ACEXML_Char *prefix)
+ACEXML_Print_Handler::endPrefixMapping (ACEXML_Char const *prefix)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("* Event endPrefixMapping (%s) ***************\n"),
@@ -49,7 +49,7 @@ ACEXML_Print_Handler::endPrefixMapping (const ACEXML_Char *prefix)
 }
 
 void
-ACEXML_Print_Handler::ignorableWhitespace (const ACEXML_Char *,
+ACEXML_Print_Handler::ignorableWhitespace (ACEXML_Char const *,
                                            int,
                                            int)
 {
@@ -58,8 +58,8 @@ ACEXML_Print_Handler::ignorableWhitespace (const ACEXML_Char *,
 }
 
 void
-ACEXML_Print_Handler::processingInstruction (const ACEXML_Char *target,
-                                             const ACEXML_Char *data)
+ACEXML_Print_Handler::processingInstruction (ACEXML_Char const *target,
+                                             ACEXML_Char const *data)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("* Event processingInstruction (%s, %s) ***************\n"),
@@ -74,7 +74,7 @@ ACEXML_Print_Handler::setDocumentLocator (ACEXML_Locator * locator)
 }
 
 void
-ACEXML_Print_Handler::skippedEntity (const ACEXML_Char *name)
+ACEXML_Print_Handler::skippedEntity (ACEXML_Char const *name)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("* Event skippedEntity (%s) ***************\n"),
@@ -89,9 +89,9 @@ ACEXML_Print_Handler::startDocument ()
 }
 
 void
-ACEXML_Print_Handler::startElement (const ACEXML_Char *uri,
-                                    const ACEXML_Char *name,
-                                    const ACEXML_Char *qName,
+ACEXML_Print_Handler::startElement (ACEXML_Char const *uri,
+                                    ACEXML_Char const *name,
+                                    ACEXML_Char const *qName,
                                     ACEXML_Attributes *alist)
 {
   ACE_DEBUG ((LM_DEBUG,
@@ -108,8 +108,8 @@ ACEXML_Print_Handler::startElement (const ACEXML_Char *uri,
 }
 
 void
-ACEXML_Print_Handler::startPrefixMapping (const ACEXML_Char * prefix,
-                                          const ACEXML_Char * uri)
+ACEXML_Print_Handler::startPrefixMapping (ACEXML_Char const * prefix,
+                                          ACEXML_Char const * uri)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("* Event startPrefixMapping () ***************\n")));
@@ -120,9 +120,9 @@ ACEXML_Print_Handler::startPrefixMapping (const ACEXML_Char * prefix,
 // *** Methods inherit from ACEXML_DTDHandler.
 
 void
-ACEXML_Print_Handler::notationDecl (const ACEXML_Char *name,
-                                    const ACEXML_Char *publicID,
-                                    const ACEXML_Char *systemID)
+ACEXML_Print_Handler::notationDecl (ACEXML_Char const *name,
+                                    ACEXML_Char const *publicID,
+                                    ACEXML_Char const *systemID)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("* Event notationDecl: (%s) "),
@@ -143,10 +143,10 @@ ACEXML_Print_Handler::notationDecl (const ACEXML_Char *name,
 }
 
 void
-ACEXML_Print_Handler::unparsedEntityDecl (const ACEXML_Char *name,
-                                          const ACEXML_Char *publicID,
-                                          const ACEXML_Char *systemID,
-                                          const ACEXML_Char *notationName)
+ACEXML_Print_Handler::unparsedEntityDecl (ACEXML_Char const *name,
+                                          ACEXML_Char const *publicID,
+                                          ACEXML_Char const *systemID,
+                                          ACEXML_Char const *notationName)
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("* Unparsed Entity: %s"),
@@ -169,8 +169,8 @@ ACEXML_Print_Handler::unparsedEntityDecl (const ACEXML_Char *name,
 // Methods inherit from ACEXML_EnitityResolver.
 
 ACEXML_InputSource *
-ACEXML_Print_Handler::resolveEntity (const ACEXML_Char *,
-                                     const ACEXML_Char *)
+ACEXML_Print_Handler::resolveEntity (ACEXML_Char const *,
+                                     ACEXML_Char const *)
 {
   // No-op.
   return 0;

@@ -48,7 +48,7 @@ public:
   // Some identifiers that are used for error checking
   static CORBA::ULong client_interceptor_check_;
 private:
-  const char *myname_;
+  char const *myname_;
 };
 
 #if defined (_MSC_VER)

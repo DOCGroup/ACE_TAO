@@ -275,7 +275,7 @@ public:
 
   /// Constructor.
   Send_Handler (u_long send_count,
-                const ACE_Time_Value &duration,
+                ACE_Time_Value const &duration,
                 Bounded_Packet_Relay &relay,
                 Thread_Timer_Queue &queue,
                 Thread_Bounded_Packet_Relay_Driver &driver);
@@ -284,8 +284,8 @@ public:
   ~Send_Handler () override;
 
   /// Call back hook.
-  int handle_timeout (const ACE_Time_Value &current_time,
-                              const void *arg) override;
+  int handle_timeout (ACE_Time_Value const &current_time,
+                              void const *arg) override;
 
   /// Cancellation hook.
   virtual int cancelled ();
@@ -329,8 +329,8 @@ public:
   ~Termination_Handler () override;
 
   /// Call back hook.
-  int handle_timeout (const ACE_Time_Value &current_time,
-                              const void *arg) override;
+  int handle_timeout (ACE_Time_Value const &current_time,
+                              void const *arg) override;
 
   /// Cancellation hook.
   virtual int cancelled ();

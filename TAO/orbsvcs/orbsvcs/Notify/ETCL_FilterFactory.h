@@ -56,11 +56,11 @@ public:
   ///= CosNotifyFilter::FilterFactory methods
 
   CosNotifyFilter::Filter_ptr create_filter (
-      const char * constraint_grammar) override;
+      char const * constraint_grammar) override;
 
   CosNotifyFilter::MappingFilter_ptr create_mapping_filter (
-      const char * constraint_grammar,
-      const CORBA::Any & default_value) override;
+      char const * constraint_grammar,
+      CORBA::Any const & default_value) override;
 
   void remove_filter (
       CosNotifyFilter::Filter_ptr filter) override;
@@ -69,9 +69,9 @@ public:
   void save_persistent (TAO_Notify::Topology_Saver& saver) override;
 
   TAO_Notify::Topology_Object* load_child (
-          const ACE_CString &type,
+          ACE_CString const &type,
           CORBA::Long id,
-          const TAO_Notify::NVPList& attrs) override;
+          TAO_Notify::NVPList const& attrs) override;
 
   TAO_Notify_Object::ID get_filter_id (CosNotifyFilter::Filter_ptr filter) override;
   CosNotifyFilter::Filter_ptr get_filter (const TAO_Notify_Object::ID& id) override;
@@ -82,12 +82,12 @@ public:
 
 protected:
   CosNotifyFilter::Filter_ptr
-    create_filter (const char *constraint_grammar,
-                   const TAO_Notify_Object::ID& id,
+    create_filter (char const *constraint_grammar,
+                   TAO_Notify_Object::ID const& id,
                    TAO_Notify_ETCL_Filter*& filter);
 
   TAO_Notify_Object::ID find_filter_id (CosNotifyFilter::Filter_ptr filter);
-  CosNotifyFilter::Filter_ptr find_filter (const TAO_Notify_Object::ID& id);
+  CosNotifyFilter::Filter_ptr find_filter (TAO_Notify_Object::ID const& id);
 
   /// Release this object.
   void release () override;

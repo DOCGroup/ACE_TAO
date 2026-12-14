@@ -12,32 +12,32 @@ public:
   MessageImpl();
 
   MessageImpl(
-    const char* address,
-    const char* user,
-    const char* subject,
-    const char* txt
+    char const* address,
+    char const* user,
+    char const* subject,
+    char const* txt
     );
 
   MessageImpl(
     ::Message::AddrList &address,
-    const char* user,
-    const char* subject,
-    const char* txt
+    char const* user,
+    char const* subject,
+    char const* txt
     );
 
   ::CORBA::ValueBase *_copy_value () override;
 
   ::Message::AddrList* getAddresses() override;
-  virtual void addAddress(const char*);
+  virtual void addAddress(char const*);
 
   char* user() override;
-  virtual void user(const char*);
+  virtual void user(char const*);
 
   char* subject() override;
-  virtual void subject(const char*);
+  virtual void subject(char const*);
 
   char* text() override;
-  virtual void text(const char*);
+  virtual void text(char const*);
 
   void print() override;
 

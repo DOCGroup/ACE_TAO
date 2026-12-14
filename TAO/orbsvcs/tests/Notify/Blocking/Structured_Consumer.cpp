@@ -17,7 +17,7 @@
 // Data Section
 // ******************************************************************
 
-static const ACE_TCHAR *ior = ACE_TEXT ("file://supplier.ior");
+static ACE_TCHAR const *ior = ACE_TEXT ("file://supplier.ior");
 // TimeT is in 10ths of a microsecond
 static TimeBase::TimeT blocking_timeout = 2 * 1000 * 1000 * 10; // 2 secs
 // Must match the number sent by supplier. (-1 if blocking_timeout less than 1)
@@ -144,7 +144,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     sig->done ();
   }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
   {
     e._tao_print_exception ("Error: ");
     status = 1;

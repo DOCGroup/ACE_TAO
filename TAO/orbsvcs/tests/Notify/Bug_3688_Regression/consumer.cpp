@@ -14,7 +14,7 @@ namespace CosNotifyCommImpl{
     ~ StructuredPushConsumer () override {};
 
     void push_structured_event(
-      const CosNotification::StructuredEvent &event) override
+      CosNotification::StructuredEvent const &event) override
     {
       received_ = true;
       std::cout << "Received an event...," << std::endl;
@@ -30,8 +30,8 @@ namespace CosNotifyCommImpl{
     {};
 
     void offer_change (
-      const CosNotification::EventTypeSeq &,
-      const CosNotification::EventTypeSeq &) override
+      CosNotification::EventTypeSeq const &,
+      CosNotification::EventTypeSeq const &) override
     {};
 
     bool received_events ()

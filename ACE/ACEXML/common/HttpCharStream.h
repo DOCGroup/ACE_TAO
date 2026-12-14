@@ -35,7 +35,7 @@ public:
   ~ACEXML_HttpCharStream () override;
 
   /// Open an URL.
-  int open (const ACEXML_Char *url);
+  int open (ACEXML_Char const *url);
 
   /**
    *  Returns the available ACEXML_Char in the buffer.  -1
@@ -78,12 +78,12 @@ public:
   /**
    * Get the encoding of the file
    */
-  const ACEXML_Char* getEncoding () override;
+  ACEXML_Char const* getEncoding () override;
 
   /*
    * Get the systemId for the underlying CharStream
    */
-  const ACEXML_Char* getSystemId () override;
+  ACEXML_Char const* getSystemId () override;
 
 
 private:

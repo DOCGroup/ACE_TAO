@@ -34,10 +34,10 @@ public:
   ~Echo_i () override = default;
 
   /// Return the mesg string back from the server.
-  Echo::List *echo_list (const char *mesg) override;
+  Echo::List *echo_list (char const *mesg) override;
 
   /// Return the mesg string back from the server.
-  char *echo_string (const char *mesg) override;
+  char *echo_string (char const *mesg) override;
 
   /// Shutdown the server.
   void shutdown () override;

@@ -47,7 +47,7 @@ public:
   /// Destructor
   ~TAO_Notify_CosEC_ProxyPushSupplier () override;
 
-  const char * get_proxy_type_name () const override;
+  char const * get_proxy_type_name () const override;
 
   // = Interface methods
   void connect_push_consumer (

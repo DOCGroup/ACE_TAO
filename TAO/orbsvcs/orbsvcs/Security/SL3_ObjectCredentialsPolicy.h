@@ -51,7 +51,7 @@ namespace TAO
     public:
       /// Constructor
       ObjectCredentialsPolicy (
-        const SecurityLevel3::OwnCredentialsList & creds);
+        SecurityLevel3::OwnCredentialsList const & creds);
 
       /**
        * @name SecurityLevel3::ObjectCredentialsPolicy Methods

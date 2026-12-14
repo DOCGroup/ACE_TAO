@@ -121,7 +121,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         << se << std::endl;
       throw;
     }
-    catch (const CORBA::Exception&)
+    catch (CORBA::Exception const&)
     {
       std::cerr << "Unknown exception occurred during push" << std::endl;
       throw;

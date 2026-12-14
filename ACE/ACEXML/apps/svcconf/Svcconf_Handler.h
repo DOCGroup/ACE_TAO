@@ -23,8 +23,8 @@ public:
   /**
    * Set/get name of a parsed entity.
    */
-  int name (const ACEXML_Char *n);
-  const ACEXML_Char *name ();
+  int name (ACEXML_Char const *n);
+  ACEXML_Char const *name ();
 
   /**
    * Set/get type of a dynamic node.
@@ -41,20 +41,20 @@ public:
   /**
    * Set/get initializer path.
    */
-  int path (const ACEXML_Char *n);
-  const ACEXML_Char *path ();
+  int path (ACEXML_Char const *n);
+  ACEXML_Char const *path ();
 
   /**
    * Set/get initializer init function.
    */
-  int init_func (const ACEXML_Char *n);
-  const ACEXML_Char *init_func ();
+  int init_func (ACEXML_Char const *n);
+  ACEXML_Char const *init_func ();
 
   /**
    * Set/get initializer init parameter.
    */
-  int init_params (const ACEXML_Char *n);
-  const ACEXML_Char *init_params ();
+  int init_params (ACEXML_Char const *n);
+  ACEXML_Char const *init_params ();
 
   /**
    * Reset Parsed_Info.
@@ -115,7 +115,7 @@ public:
   /*
    * End the scope of a prefix-URI mapping.
    */
-  void endPrefixMapping (const ACEXML_Char *prefix) override;
+  void endPrefixMapping (ACEXML_Char const *prefix) override;
 
   /*
    * Receive notification of ignorable whitespace in element content.
@@ -127,8 +127,8 @@ public:
   /*
    * Receive notification of a processing instruction.
    */
-  void processingInstruction (const ACEXML_Char *target,
-                                      const ACEXML_Char *data) override;
+  void processingInstruction (ACEXML_Char const *target,
+                                      ACEXML_Char const *data) override;
 
   /*
    * Receive an object for locating the origin of SAX document events.
@@ -138,7 +138,7 @@ public:
   /*
    * Receive notification of a skipped entity.
    */
-  void skippedEntity (const ACEXML_Char *name) override;
+  void skippedEntity (ACEXML_Char const *name) override;
 
   /*
    * Receive notification of the beginning of a document.
@@ -157,33 +157,33 @@ public:
   /*
    * Begin the scope of a prefix-URI Namespace mapping.
    */
-  void startPrefixMapping (const ACEXML_Char *prefix,
-                                   const ACEXML_Char *uri) override;
+  void startPrefixMapping (ACEXML_Char const *prefix,
+                                   ACEXML_Char const *uri) override;
 
   // *** Methods inherit from ACEXML_DTDHandler.
 
   /*
    * Receive notification of a notation declaration event.
    */
-  void notationDecl (const ACEXML_Char *name,
-                             const ACEXML_Char *publicId,
-                             const ACEXML_Char *systemId) override;
+  void notationDecl (ACEXML_Char const *name,
+                             ACEXML_Char const *publicId,
+                             ACEXML_Char const *systemId) override;
 
   /*
    * Receive notification of an unparsed entity declaration event.
    */
-  void unparsedEntityDecl (const ACEXML_Char *name,
-                                   const ACEXML_Char *publicId,
-                                   const ACEXML_Char *systemId,
-                                   const ACEXML_Char *notationName) override;
+  void unparsedEntityDecl (ACEXML_Char const *name,
+                                   ACEXML_Char const *publicId,
+                                   ACEXML_Char const *systemId,
+                                   ACEXML_Char const *notationName) override;
 
   // Methods inherit from ACEXML_EnitityResolver.
 
   /*
    * Allow the application to resolve external entities.
    */
-  ACEXML_InputSource *resolveEntity (const ACEXML_Char *publicId,
-                                             const ACEXML_Char *systemId) override;
+  ACEXML_InputSource *resolveEntity (ACEXML_Char const *publicId,
+                                             ACEXML_Char const *systemId) override;
 
   // Methods inherit from ACEXML_ErrorHandler.
 

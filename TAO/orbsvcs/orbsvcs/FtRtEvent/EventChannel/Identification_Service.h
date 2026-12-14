@@ -36,8 +36,8 @@ namespace FTRTEC
 
     int init(int argc, ACE_TCHAR* argv[]) override;
 
-    const FtRtecEventComm::ObjectId& object_id() const;
-    const CosNaming::Name& name() const;
+    FtRtecEventComm::ObjectId const& object_id() const;
+    CosNaming::Name const& name() const;
   private:
     FtRtecEventComm::ObjectId object_id_;
     CosNaming::Name name_;

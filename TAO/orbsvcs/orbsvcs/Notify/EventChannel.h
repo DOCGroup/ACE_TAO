@@ -60,8 +60,8 @@ public:
 
   /// Init
   void init (TAO_Notify_EventChannelFactory* ecf
-             , const CosNotification::QoSProperties & initial_qos
-             , const CosNotification::AdminProperties & initial_admin);
+             , CosNotification::QoSProperties const & initial_qos
+             , CosNotification::AdminProperties const & initial_admin);
 
   /// Init (for reload)
   void init (TAO_Notify::Topology_Parent * parent);
@@ -79,9 +79,9 @@ public:
   // TAO_Notify::Topology_Parent
 
   void save_persistent (TAO_Notify::Topology_Saver& saver) override;
-  TAO_Notify::Topology_Object* load_child (const ACE_CString &type,
+  TAO_Notify::Topology_Object* load_child (ACE_CString const &type,
                                                    CORBA::Long id,
-                                                   const TAO_Notify::NVPList& attrs) override;
+                                                   TAO_Notify::NVPList const& attrs) override;
   void reconnect () override;
   virtual void validate ();
 
@@ -97,7 +97,7 @@ public:
 
   /// Shutdown
   int shutdown () override;
-  void load_attrs(const TAO_Notify::NVPList& attrs) override;
+  void load_attrs(TAO_Notify::NVPList const& attrs) override;
 
   /// TAO_Notify_Container_T requires a destroy method
   void destroy () override;
@@ -153,14 +153,14 @@ protected:
 
   ::CosNotification::QoSProperties * get_qos () override;
 
-  void set_qos (const CosNotification::QoSProperties & qos) override;
+  void set_qos (CosNotification::QoSProperties const & qos) override;
 
-  void validate_qos (const CosNotification::QoSProperties & required_qos,
+  void validate_qos (CosNotification::QoSProperties const & required_qos,
                              CosNotification::NamedPropertyRangeSeq_out available_qos) override;
 
   ::CosNotification::AdminProperties * get_admin () override;
 
-  void set_admin (const CosNotification::AdminProperties & admin) override;
+  void set_admin (CosNotification::AdminProperties const & admin) override;
 
   ::CosEventChannelAdmin::ConsumerAdmin_ptr for_consumers () override;
 

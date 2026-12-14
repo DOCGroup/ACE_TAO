@@ -33,7 +33,7 @@ public:
   Iterator_Handler ();
 
   void next_chunk (CORBA::Boolean pending_data,
-                   const Web_Server::Chunk_Type & chunk) override;
+                   Web_Server::Chunk_Type const & chunk) override;
 
   void next_chunk_excep (
       ::Messaging::ExceptionHolder *) override
@@ -52,7 +52,7 @@ public:
    * retrieval completes.
    */
   void run (int *request_count,
-            const char *pathname,
+            char const *pathname,
             Web_Server::Iterator_Factory_ptr factory);
 
 private:
@@ -61,7 +61,7 @@ private:
   ~Iterator_Handler () override;
 
   /// Initialize the Content Iterator used to retrieve the file.
-  void initialize_content_iterator (const char *pathname,
+  void initialize_content_iterator (char const *pathname,
                                     Web_Server::Iterator_Factory_ptr factory);
 
   /// Deactivate this reply handler.

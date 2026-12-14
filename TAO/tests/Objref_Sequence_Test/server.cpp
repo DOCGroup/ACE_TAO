@@ -14,7 +14,7 @@ public:
   void CreateExtra (CORBA::ULong length,
                     ServerSequence_out seq) override;
 
-  void DeleteExtra (const ServerSequence &seq) override;
+  void DeleteExtra (ServerSequence const &seq) override;
 
   //FUZZ: disable check_for_lack_ACE_OS
   void shutdown () override;
@@ -71,7 +71,7 @@ ServerServant::CreateExtra (CORBA::ULong len,
 
 
 void
-ServerServant::DeleteExtra (const ServerSequence &seq)
+ServerServant::DeleteExtra (ServerSequence const &seq)
 {
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) Deleting %d sequences\n", seq.length ()));
@@ -200,7 +200,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

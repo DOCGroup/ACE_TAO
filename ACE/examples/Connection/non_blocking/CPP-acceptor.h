@@ -29,7 +29,7 @@ public:
   int close (u_long) override;
   // Called if ACE_Svc_Handler is closed down unexpectedly.
 
-  int handle_timeout (const ACE_Time_Value &, const void *arg) override;
+  int handle_timeout (ACE_Time_Value const &, void const *arg) override;
   // Handles acceptor timeouts.
 
 private:

@@ -33,8 +33,8 @@ TAO_Notify_Supplier::proxy ()
 
 void
 TAO_Notify_Supplier::dispatch_updates_i (
-  const CosNotification::EventTypeSeq& added,
-  const CosNotification::EventTypeSeq& removed)
+  CosNotification::EventTypeSeq const& added,
+  CosNotification::EventTypeSeq const& removed)
 {
   if (!CORBA::is_nil (this->subscribe_.in ()))
     this->subscribe_->subscription_change (added, removed);
@@ -108,11 +108,11 @@ TAO_Notify_Supplier::is_alive (bool allow_nil_supplier)
       else
         status = true;
     }
-  catch (const CORBA::TIMEOUT&)
+  catch (CORBA::TIMEOUT const&)
     {
        status = true;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       if (DEBUG_LEVEL > 0)
       {

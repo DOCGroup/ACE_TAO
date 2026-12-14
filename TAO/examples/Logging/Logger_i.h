@@ -36,15 +36,15 @@ public:
 
   /// Writes the <log_rec> to the standard output with the given
   /// verbosity level
-  void logv (const Logger::Log_Record &log_rec,
+  void logv (Logger::Log_Record const &log_rec,
                      Logger::Verbosity_Level verbosity) override;
 
   /// Writes the <log_rec> to the standard output.
-  void log_twoway (const Logger::Log_Record &log_rec) override;
+  void log_twoway (Logger::Log_Record const &log_rec) override;
 
   /// Writes the @a log_rec to the standard output with the given
   /// verbosity level
-  void logv_twoway (const Logger::Log_Record &log_rec,
+  void logv_twoway (Logger::Log_Record const &log_rec,
                             Logger::Verbosity_Level verbosity) override;
 
   /// Sets the verbosity level. Valid values are {VERBOSE, VERBOSE_LITE
@@ -90,7 +90,7 @@ public:
    * unique, a new logger is created; else, a previously created
    * logger of name @a name is returned
    */
-  Logger_ptr make_logger (const char *name) override;
+  Logger_ptr make_logger (char const *name) override;
 
 private:
   /**

@@ -33,10 +33,10 @@ public:
   ~TAO_Notify_RT_Builder () override;
 
   /// Apply Thread Pools.
-  void apply_thread_pool_concurrency (TAO_Notify_Object& object, const NotifyExt::ThreadPoolParams& tp_params) override;
+  void apply_thread_pool_concurrency (TAO_Notify_Object& object, NotifyExt::ThreadPoolParams const& tp_params) override;
 
   /// Apply Thread Pools with Lanes.
-  void apply_lane_concurrency (TAO_Notify_Object& object, const NotifyExt::ThreadPoolLanesParams& tpl_params) override;
+  void apply_lane_concurrency (TAO_Notify_Object& object, NotifyExt::ThreadPoolLanesParams const& tpl_params) override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

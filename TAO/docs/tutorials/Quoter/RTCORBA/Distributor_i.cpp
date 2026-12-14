@@ -116,7 +116,7 @@ StockDistributor_i::provide_quoter_info (::Stock::Cookie *ck)
 
       return quoter_var._retn ();
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("StockDistributor_i::provide_quoter_info");
       return ::Stock::StockQuoter::_nil ();
@@ -205,7 +205,7 @@ struct Stock_Publisher
         // publish!
         item.second.first->push_StockName (this->sn_.in ());
       }
-    catch (const CORBA::Exception &ex)
+    catch (CORBA::Exception const &ex)
       {
         ex._tao_print_exception ("Distributor: Stock_Publisher");
       }
@@ -250,7 +250,7 @@ StockQuoter_i::~StockQuoter_i ()
 }
 
 ::Stock::StockInfo *
-StockQuoter_i::get_stock_info (const char * stock_name)
+StockQuoter_i::get_stock_info (char const * stock_name)
 {
   // Obtain the stock information from the database.
   ACE_DEBUG ((LM_DEBUG, "*** message: requesting stock_info from the database\n"));

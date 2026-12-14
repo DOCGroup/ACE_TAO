@@ -66,7 +66,7 @@ Server<Servant>::parse_args ()
 
 // Initialize the server.
 template <class Servant> int
-Server<Servant>::init (const char *servant_name,
+Server<Servant>::init (char const *servant_name,
                        int argc,
                        ACE_TCHAR *argv[])
 {
@@ -120,7 +120,7 @@ Server<Servant>::init (const char *servant_name,
         }
 
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("\tException in activation of POA");
       return -1;
@@ -228,7 +228,7 @@ Client<InterfaceObj, Var>::~Client ()
 }
 
 template <class InterfaceObj, class Var> int
-Client<InterfaceObj, Var>::init (const char * /*name*/,
+Client<InterfaceObj, Var>::init (char const * /*name*/,
                                  int argc,
                                  ACE_TCHAR **argv)
 {
@@ -261,7 +261,7 @@ Client<InterfaceObj, Var>::init (const char * /*name*/,
                            "no ior or naming options  specified\n"),
                           -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Client_i::init");
       return -1;

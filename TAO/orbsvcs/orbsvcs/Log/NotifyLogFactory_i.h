@@ -112,13 +112,13 @@ public:
   void destroy () override;
 
   /// CosNotifyComm::NotifySubscribe.
-  void subscription_change (const CosNotification::EventTypeSeq& added,
-                            const CosNotification::EventTypeSeq& removed) override;
+  void subscription_change (CosNotification::EventTypeSeq const& added,
+                            CosNotification::EventTypeSeq const& removed) override;
 
   /// CosNotification::QoSAdmin.
   CosNotification::QoSProperties* get_qos () override;
-  void set_qos (const CosNotification::QoSProperties&) override;
-  void validate_qos (const CosNotification::QoSProperties&,
+  void set_qos (CosNotification::QoSProperties const&) override;
+  void validate_qos (CosNotification::QoSProperties const&,
                      CosNotification::NamedPropertyRangeSeq_out) override;
 
   /// CosNotifyFilter::FilterAdmin.

@@ -55,7 +55,7 @@ protected:
 
   CosNotifyChannelAdmin::ProxyType MyType () override;
 
-  void push (const CORBA::Any & data) override;
+  void push (CORBA::Any const & data) override;
 
   void connect_any_push_supplier (CosEventComm::PushSupplier_ptr push_supplier) override;
 

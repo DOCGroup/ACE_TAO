@@ -10,13 +10,13 @@ public:
   Stock_Consumer ();
 
   void connect (RtecEventChannelAdmin::EventChannel_ptr event_channel,
-                const RtecEventChannelAdmin::ConsumerQOS &subscriptions);
+                RtecEventChannelAdmin::ConsumerQOS const &subscriptions);
 
   /// Disconnects from the event channel.
   void disconnect ();
   // Disconnect from the event channel.
 
-  void push (const RtecEventComm::EventSet& data) override;
+  void push (RtecEventComm::EventSet const& data) override;
   void disconnect_push_consumer () override;
 
 private:

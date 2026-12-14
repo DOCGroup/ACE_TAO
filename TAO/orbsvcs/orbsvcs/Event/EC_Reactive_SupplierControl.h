@@ -58,7 +58,7 @@ public:
   TAO_EC_SupplierControl_Adapter (TAO_EC_Reactive_SupplierControl *adaptee);
 
   // = Documented in ACE_Event_Handler.
-  int handle_timeout (const ACE_Time_Value &tv,
+  int handle_timeout (ACE_Time_Value const &tv,
                               void const *arg = nullptr) override;
 
 private:
@@ -79,8 +79,8 @@ class TAO_RTEvent_Serv_Export TAO_EC_Reactive_SupplierControl : public TAO_EC_Su
 public:
   /// Constructor.  It does not assume ownership of the @a event_channel
   /// parameter.
-  TAO_EC_Reactive_SupplierControl (const ACE_Time_Value &rate,
-                                   const ACE_Time_Value &timeout,
+  TAO_EC_Reactive_SupplierControl (ACE_Time_Value const &rate,
+                                   ACE_Time_Value const &timeout,
                                    TAO_EC_Event_Channel_Base *event_channel,
                                    CORBA::ORB_ptr orb);
 
@@ -88,8 +88,8 @@ public:
   virtual ~TAO_EC_Reactive_SupplierControl () override;
 
   /// Receive the timeout from the adapter
-  void handle_timeout (const ACE_Time_Value &tv,
-                       const void* arg);
+  void handle_timeout (ACE_Time_Value const &tv,
+                       void const* arg);
 
   // = Documented in TAO_EC_SupplierControl
   virtual int activate () override;

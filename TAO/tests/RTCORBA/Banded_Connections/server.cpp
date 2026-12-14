@@ -111,9 +111,9 @@ Test_i::shutdown ()
 
 //*************************************************************************
 
-const ACE_TCHAR *bands_file = ACE_TEXT("bands");
-const ACE_TCHAR *ior_output_file1 = ACE_TEXT("test1.ior");
-const ACE_TCHAR *ior_output_file2 = ACE_TEXT("test2.ior");
+ACE_TCHAR const *bands_file = ACE_TEXT("bands");
+ACE_TCHAR const *ior_output_file1 = ACE_TEXT("test1.ior");
+ACE_TCHAR const *ior_output_file2 = ACE_TEXT("test2.ior");
 
 // Parse command-line arguments.
 int
@@ -217,7 +217,7 @@ int
 create_object (PortableServer::POA_ptr poa,
                CORBA::ORB_ptr orb,
                Test_i *server_impl,
-               const ACE_TCHAR *filename)
+               ACE_TCHAR const *filename)
 {
   // Register servant with the POA.
   PortableServer::ObjectId_var id;
@@ -266,13 +266,13 @@ object_activation_exception_test (RTPortableServer::POA_ptr poa,
       // should have been raised.
       ACE_DEBUG ((LM_DEBUG, "ERROR: no exception caught\n"));
     }
-  catch (const CORBA::BAD_PARAM&)
+  catch (CORBA::BAD_PARAM const&)
     {
       // Expected exception.
       ACE_DEBUG ((LM_DEBUG,
                   "BAD_PARAM exception is caught as expected.\n"));
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       // Unexpected exception.
       ACE_DEBUG ((LM_DEBUG, "ERROR: unexpected exception caught\n"));
@@ -303,7 +303,7 @@ poa_creation_exception_test (PortableServer::POA_ptr root_poa,
       ACE_DEBUG ((LM_DEBUG,
                   "InvalidPolicy exception is caught as expected.\n"));
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       // Unexpected exception.
       ACE_DEBUG ((LM_DEBUG, "ERROR: unexpected exception\n"));
@@ -513,7 +513,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Destroy ORB.
       orb->destroy ();
     }
-  catch (const CORBA::INTERNAL& exception)
+  catch (CORBA::INTERNAL const& exception)
     {
       int minor_code =
         exception.minor ();
@@ -544,7 +544,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           return -1;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Unexpected exception caught in Banded_Connections test server:");

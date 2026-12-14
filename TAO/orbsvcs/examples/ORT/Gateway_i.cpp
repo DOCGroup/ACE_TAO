@@ -135,7 +135,7 @@ Gateway_i::invoke (CORBA::ServerRequest_ptr request)
       request->set_exception (user_ex.exception ());
       return;
     }
-  catch (const CORBA::SystemException& sys_ex)
+  catch (CORBA::SystemException const& sys_ex)
     {
       CORBA::Any any;
       any <<= sys_ex;
@@ -143,7 +143,7 @@ Gateway_i::invoke (CORBA::ServerRequest_ptr request)
       request->set_exception (any);
       return;
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
 
@@ -153,7 +153,7 @@ Gateway_i::invoke (CORBA::ServerRequest_ptr request)
 }
 
 CORBA::RepositoryId
-Gateway_i::_primary_interface (const PortableServer::ObjectId &,
+Gateway_i::_primary_interface (PortableServer::ObjectId const &,
                                PortableServer::POA_ptr)
 {
   return 0;

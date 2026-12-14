@@ -33,7 +33,7 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
     {
       CORBA::String_var tmdi = ri->target_most_derived_interface ();
     }
-  catch (const ::CORBA::BAD_INV_ORDER& ex)
+  catch (::CORBA::BAD_INV_ORDER const& ex)
     {
       // BAD_INV_ORDER should be thrown with minor code 14
       catched_exception = (ex.minor () == (CORBA::OMGVMCID | 14));
@@ -52,7 +52,7 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
       CORBA::Boolean const tmdi = ri->target_is_a ("FOO");
       ACE_UNUSED_ARG(tmdi);
     }
-  catch (const ::CORBA::BAD_INV_ORDER& ex)
+  catch (::CORBA::BAD_INV_ORDER const& ex)
     {
       // BAD_INV_ORDER should be thrown with minor code 14
       catched_exception = (ex.minor () == (CORBA::OMGVMCID | 14));
@@ -71,7 +71,7 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
       PortableInterceptor::ReplyStatus const tmdi = ri->reply_status ();
       ACE_UNUSED_ARG(tmdi);
     }
-  catch (const ::CORBA::BAD_INV_ORDER& ex)
+  catch (::CORBA::BAD_INV_ORDER const& ex)
     {
       // BAD_INV_ORDER should be thrown with minor code 14
       catched_exception = (ex.minor () == (CORBA::OMGVMCID | 14));
@@ -89,7 +89,7 @@ Echo_Server_Request_Interceptor::receive_request_service_contexts (
     {
       Dynamic::ParameterList_var paramlist = ri->arguments ();
     }
-  catch (const ::CORBA::BAD_INV_ORDER& ex)
+  catch (::CORBA::BAD_INV_ORDER const& ex)
     {
       // BAD_INV_ORDER should be thrown with minor code 14
       catched_exception = (ex.minor () == (CORBA::OMGVMCID | 14));
@@ -113,7 +113,7 @@ Echo_Server_Request_Interceptor::receive_request (
       PortableInterceptor::ReplyStatus rstatus = ri->reply_status ();
       ACE_UNUSED_ARG (rstatus);
     }
-  catch (const ::CORBA::BAD_INV_ORDER& ex)
+  catch (::CORBA::BAD_INV_ORDER const& ex)
     {
       // BAD_INV_ORDER should be thrown with minor code 14
       catched_exception = (ex.minor () == (CORBA::OMGVMCID | 14));
@@ -194,7 +194,7 @@ Echo_Server_Request_Interceptor::receive_request (
       PortableInterceptor::ReplyStatus const tmdi = ri->reply_status ();
       ACE_UNUSED_ARG(tmdi);
     }
-  catch (const ::CORBA::BAD_INV_ORDER& ex)
+  catch (::CORBA::BAD_INV_ORDER const& ex)
     {
       // BAD_INV_ORDER should be thrown with minor code 14
       catched_exception = (ex.minor () == (CORBA::OMGVMCID | 14));

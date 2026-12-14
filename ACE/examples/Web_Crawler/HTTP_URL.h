@@ -33,7 +33,7 @@ public:
    * also keep track of the containing page, if any, which is used to
    * print out more meaningful messages.
    */
-  HTTP_URL (const ACE_URL_Addr &url_addr,
+  HTTP_URL (ACE_URL_Addr const &url_addr,
             HTTP_URL *containing_page = 0);
 
   /**
@@ -48,7 +48,7 @@ public:
   ssize_t send_request () override;
 
   /// Returns the URL that we represent.
-  const ACE_URL_Addr &url_addr () const override;
+  ACE_URL_Addr const &url_addr () const override;
 
   /// Commit suicide
   int destroy ();

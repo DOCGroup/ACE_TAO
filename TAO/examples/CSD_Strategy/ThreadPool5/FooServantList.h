@@ -12,7 +12,7 @@ class Foo_i;
 class FooServantList
 {
   public:
-    FooServantList(const ACE_TCHAR* prefix,
+    FooServantList(ACE_TCHAR const* prefix,
                    unsigned num_servants,
                    unsigned num_clients,
                    int      collocated_test,

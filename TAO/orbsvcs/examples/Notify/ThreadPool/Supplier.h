@@ -49,15 +49,15 @@ protected:
   void deactivate ();
 
   /// Send one event.
-  virtual void send_event (const CosNotification::StructuredEvent& event);
+  virtual void send_event (CosNotification::StructuredEvent const& event);
 
   /// Destructor
   ~TAO_Notify_ThreadPool_Supplier () override;
 
   // = NotifySubscribe
   void subscription_change (
-        const CosNotification::EventTypeSeq & added,
-        const CosNotification::EventTypeSeq & removed) override;
+        CosNotification::EventTypeSeq const & added,
+        CosNotification::EventTypeSeq const & removed) override;
 
   // = StructuredPushSupplier method
   void disconnect_structured_push_supplier () override;

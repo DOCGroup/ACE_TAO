@@ -25,12 +25,12 @@ class Consumer : public EC_Counting_Consumer
 {
 public:
   /// Constructor
-  Consumer (const char* name,
+  Consumer (char const* name,
             int event_count);
 
   // = The RtecEventComm::PushConsumer methods
 
-  void push (const RtecEventComm::EventSet& events) override;
+  void push (RtecEventComm::EventSet const& events) override;
 
 private:
   /// After this number of events the consumer disconnects from the

@@ -18,8 +18,8 @@ TAO_IORManip_IIOP_Filter::TAO_IORManip_IIOP_Filter () = default;
 
 CORBA::Boolean
 TAO_IORManip_IIOP_Filter::compare_profile_info (
-                        const TAO_IORManip_IIOP_Filter::Profile_Info& left,
-                        const TAO_IORManip_IIOP_Filter::Profile_Info& right)
+                        TAO_IORManip_IIOP_Filter::Profile_Info const& left,
+                        TAO_IORManip_IIOP_Filter::Profile_Info const& right)
 {
   return (left.version_.major == right.version_.major &&
           left.version_.minor == right.version_.minor &&
@@ -30,7 +30,7 @@ TAO_IORManip_IIOP_Filter::compare_profile_info (
 
 CORBA::Boolean
 TAO_IORManip_IIOP_Filter::profile_info_matches (
-                            const TAO_IORManip_IIOP_Filter::Profile_Info&)
+                            TAO_IORManip_IIOP_Filter::Profile_Info const&)
 {
   return true;
 }
@@ -186,17 +186,17 @@ TAO_IORManip_IIOP_Filter::get_endpoints (TAO_Profile* profile,
   endpoints.length (0);
 
   // Get the endpoints tagged component
-  const TAO_Tagged_Components& comps = profile->tagged_components ();
+  TAO_Tagged_Components const& comps = profile->tagged_components ();
   IOP::TaggedComponent tagged_component;
   tagged_component.tag = TAO_TAG_ENDPOINTS;
 
   if (comps.get_component (tagged_component))
     {
       // Prepare the CDR for endpoint extraction
-      const CORBA::Octet *buf =
+      CORBA::Octet const *buf =
         tagged_component.component_data.get_buffer ();
 
-      TAO_InputCDR in_cdr (reinterpret_cast<const char*> (buf),
+      TAO_InputCDR in_cdr (reinterpret_cast<char const*> (buf),
                           tagged_component.component_data.length ());
 
       // Extract the Byte Order.
@@ -236,7 +236,7 @@ TAO_IORManip_IIOP_Filter::create_profile (TAO_Profile* profile)
                      CORBA::COMPLETED_NO));
 
   // Copy all of the tagged components
-  const TAO_Tagged_Components& comps = profile->tagged_components ();
+  TAO_Tagged_Components const& comps = profile->tagged_components ();
   new_profile->tagged_components () = comps;
 
   // Set the endpoints component to an empty list

@@ -26,8 +26,8 @@ class TestSupplier
   {
   }
 
-  void subscription_change( const CosNotification::EventTypeSeq&,
-                                    const CosNotification::EventTypeSeq&) override
+  void subscription_change( CosNotification::EventTypeSeq const&,
+                                    CosNotification::EventTypeSeq const&) override
   {
   }
 };
@@ -39,11 +39,11 @@ class TestConsumer
   {
   }
 
-  void offer_change( const CosNotification::EventTypeSeq&, const CosNotification::EventTypeSeq&) override
+  void offer_change( CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&) override
   {
   }
 
-  void push_structured_event(const CosNotification::StructuredEvent&) override
+  void push_structured_event(CosNotification::StructuredEvent const&) override
   {
   }
 };
