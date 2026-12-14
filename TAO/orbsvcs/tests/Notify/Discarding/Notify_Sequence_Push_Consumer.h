@@ -26,7 +26,7 @@ public:
   void _connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin);
 
 protected:
-  void push_structured_events (const CosNotification::EventBatch&);
+  void push_structured_events (const CosNotification::EventBatch&) override;
 
   ACE_CString name_;
   CORBA::Short discard_policy_;

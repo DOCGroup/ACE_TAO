@@ -12,10 +12,10 @@ public:
           RTCORBA::PriorityBands &bands);
 
   void test_method (CORBA::Boolean client_propagated,
-                    CORBA::Short priority);
+                    CORBA::Short priority) override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  void shutdown ();
+  void shutdown () override;
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:

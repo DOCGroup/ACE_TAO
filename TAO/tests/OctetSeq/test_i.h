@@ -26,19 +26,19 @@ public:
               Test::Index max_range);
 
   /// dtor
-  ~Database_i ();
+  ~Database_i () override;
 
   // = The Simple_Server methods.
   void set (Test::Index i,
             const Test::OctetSeq& seq,
             CORBA::Double verification_token,
-            CORBA::Double_out returned_token);
+            CORBA::Double_out returned_token) override;
 
-  Test::OctetSeq* get (Test::Index i);
+  Test::OctetSeq* get (Test::Index i) override;
 
-  CORBA::ULong get_crc (Test::Index i);
+  CORBA::ULong get_crc (Test::Index i) override;
 
-  void shutdown ();
+  void shutdown () override;
 
 private:
   /// The ORB pointer

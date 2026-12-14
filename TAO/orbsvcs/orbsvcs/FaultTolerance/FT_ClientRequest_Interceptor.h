@@ -89,7 +89,7 @@ namespace TAO
     void ft_send_extended_sc (CORBA::Boolean send);
 
   protected:
-    ~FT_ClientRequest_Interceptor ();
+    ~FT_ClientRequest_Interceptor () override;
 
   private:
     void group_version_context (PortableInterceptor::ClientRequestInfo_ptr ri,

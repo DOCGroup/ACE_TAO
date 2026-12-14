@@ -14,8 +14,8 @@ public:
   // Constructor
 
   // = The skeleton methods
-  virtual void start_workers ();
-  virtual void start_workers_excep (::Messaging::ExceptionHolder *holder);
+  void start_workers () override;
+  void start_workers_excep (::Messaging::ExceptionHolder *holder) override;
 
 private:
   Test::Manager_var manager_;

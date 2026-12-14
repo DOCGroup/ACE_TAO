@@ -32,10 +32,10 @@ public:
   MFC_Log();
 
   /// method called by ACE_Log_Msg to log an event
-  void log(ACE_Log_Record& log_record);
+  void log(ACE_Log_Record& log_record) override;
 
   /// destructor
-  virtual ~MFC_Log();
+  ~MFC_Log() override;
 };
 
 #endif /* MFC_LOG_H */

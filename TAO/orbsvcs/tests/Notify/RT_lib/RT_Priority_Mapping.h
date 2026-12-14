@@ -26,17 +26,17 @@ class TAO_RT_NOTIFY_TEST_Export TAO_Notify_Tests_RT_Priority_Mapping : public TA
 {
 public:
   /// The destructor
-  virtual ~TAO_Notify_Tests_RT_Priority_Mapping ();
+  ~TAO_Notify_Tests_RT_Priority_Mapping () override;
 
   /// Init the Mapping manager.
   void init (CORBA::ORB_ptr orb);
 
-  virtual CORBA::Boolean
+  CORBA::Boolean
       to_native (CORBA::Short corba_priority,
-                 CORBA::Short &native_priority);
-  virtual CORBA::Boolean
+                 CORBA::Short &native_priority) override;
+  CORBA::Boolean
       to_CORBA (CORBA::Short native_priority,
-                CORBA::Short &corba_priority);
+                CORBA::Short &corba_priority) override;
 
 protected:
   /// The Priority Mapping helper.

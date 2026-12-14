@@ -46,10 +46,10 @@ class Event_impl : public virtual OBV_Event,
 {
  public:
   Event_impl ();
-  virtual ~Event_impl ();
-  virtual ::CORBA::ValueBase *_copy_value ();
+  ~Event_impl () override;
+  ::CORBA::ValueBase *_copy_value () override;
 
-  virtual void do_print ();
+  void do_print () override;
   // Implementation of the do_print () operation the valuetype should have.
   // All operations in valuetypes are virtual.
 
@@ -84,7 +84,7 @@ protected:
   virtual ~Event_factory ();
 
 private:
-  TAO_OBV_CREATE_RETURN_TYPE (Event) create_for_unmarshal ();
+  TAO_OBV_CREATE_RETURN_TYPE (Event) create_for_unmarshal () override;
 };
 #endif /* is not defined */
 
@@ -117,10 +117,10 @@ public:
   // Constructor, should regularly be a factory create () method.
   // But it is more simple to do so here.
 
-  virtual ~Temperature_impl ();
-  virtual ::CORBA::ValueBase *_copy_value ();
+  ~Temperature_impl () override;
+  ::CORBA::ValueBase *_copy_value () override;
 
-  virtual void do_print ();
+  void do_print () override;
   // Overrides Event_impl::do_print (). Note that a new declaration
   // in IDL in a derived class is not allowed.
 };
@@ -133,10 +133,10 @@ public:
   // create (...) would go here
 
 protected:
-  virtual ~Temperature_factory ();
+  ~Temperature_factory () override;
 
 private:
-  TAO_OBV_CREATE_RETURN_TYPE (Temperature) create_for_unmarshal ();
+  TAO_OBV_CREATE_RETURN_TYPE (Temperature) create_for_unmarshal () override;
 };
 
 // Position implementation classes =====================================
@@ -147,18 +147,18 @@ class Position_impl : public virtual OBV_Position,
 public:
   Position_impl ();
   Position_impl (Point &p);
-  virtual ~Position_impl ();
-  virtual ::CORBA::ValueBase *_copy_value ();
+  ~Position_impl () override;
+  ::CORBA::ValueBase *_copy_value () override;
 
-  virtual CORBA::Float x ();
-  virtual void x (CORBA::Float);
-  virtual CORBA::Float y ();
-  virtual void y (CORBA::Float);
-  virtual CORBA::Float z ();
-  virtual void z (CORBA::Float);
+  CORBA::Float x () override;
+  void x (CORBA::Float) override;
+  CORBA::Float y () override;
+  void y (CORBA::Float) override;
+  CORBA::Float z () override;
+  void z (CORBA::Float) override;
   //These are the attributes
 
-  virtual void do_print ();
+  void do_print () override;
 };
 
 class Position_factory : public CORBA::ValueFactoryBase
@@ -169,10 +169,10 @@ public:
   // create (...) would go here
 
 protected:
-  virtual ~Position_factory ();
+  ~Position_factory () override;
 
 private:
-  TAO_OBV_CREATE_RETURN_TYPE (Position)  create_for_unmarshal ();
+  TAO_OBV_CREATE_RETURN_TYPE (Position)  create_for_unmarshal () override;
 };
 
 // Log_Msg implementation classes =====================================
@@ -183,10 +183,10 @@ class Log_Msg_impl : public virtual OBV_Log_Msg,
 public:
   Log_Msg_impl ();
   Log_Msg_impl (CORBA::Short urgency_p, const char *message_p);
-  virtual ~Log_Msg_impl ();
-  virtual ::CORBA::ValueBase *_copy_value ();
+  ~Log_Msg_impl () override;
+  ::CORBA::ValueBase *_copy_value () override;
 
-  virtual void do_print ();
+  void do_print () override;
 };
 
 class Log_Msg_factory : public CORBA::ValueFactoryBase
@@ -197,10 +197,10 @@ public:
   // create (...) would go here
 
 protected:
-  virtual ~Log_Msg_factory ();
+  ~Log_Msg_factory () override;
 
 private:
-  TAO_OBV_CREATE_RETURN_TYPE (Log_Msg)  create_for_unmarshal ();
+  TAO_OBV_CREATE_RETURN_TYPE (Log_Msg)  create_for_unmarshal () override;
 };
 
 // Event_List_Link implementation classes =====================================
@@ -218,15 +218,15 @@ class Event_List_Link_impl : public virtual OBV_Event_List_Link,
  public:
   Event_List_Link_impl ();
   Event_List_Link_impl (Event *e);
-  virtual ~Event_List_Link_impl ();
-  virtual ::CORBA::ValueBase *_copy_value ();
+  ~Event_List_Link_impl () override;
+  ::CORBA::ValueBase *_copy_value () override;
 
-  Event *get_event ();
+  Event *get_event () override;
 
  private:
-  Event_List_Link *get_next_link ();
+  Event_List_Link *get_next_link () override;
 
-  void attach_next_link (Event_List_Link * chain);
+  void attach_next_link (Event_List_Link * chain) override;
   // Attach a chain at the end.
 };
 
@@ -235,10 +235,10 @@ class Event_List_Link_factory : public CORBA::ValueFactoryBase
   friend class Event_List_Link;
 
 protected:
-  virtual ~Event_List_Link_factory ();
+  ~Event_List_Link_factory () override;
 
 private:
-  TAO_OBV_CREATE_RETURN_TYPE (Event_List_Link)  create_for_unmarshal ();
+  TAO_OBV_CREATE_RETURN_TYPE (Event_List_Link)  create_for_unmarshal () override;
 };
 
 // The event list itself.   ----------------------------------
@@ -250,10 +250,10 @@ class Event_List_impl : public virtual OBV_Event_List,
 
  public:
   Event_List_impl ();
-  virtual ~Event_List_impl ();
-  virtual ::CORBA::ValueBase *_copy_value ();
+  ~Event_List_impl () override;
+  ::CORBA::ValueBase *_copy_value () override;
 
-  void store_event (Event* e);
+  void store_event (Event* e) override;
 
   Event_List_Link *get_first_link();
   // The iterator needs it.
@@ -276,10 +276,10 @@ class Event_List_factory : public CORBA::ValueFactoryBase
   friend class Event_List;
 
 protected:
-  virtual ~Event_List_factory ();
+  ~Event_List_factory () override;
 
 private:
-  TAO_OBV_CREATE_RETURN_TYPE (Event_List)  create_for_unmarshal ();
+  TAO_OBV_CREATE_RETURN_TYPE (Event_List)  create_for_unmarshal () override;
 };
 
 class Event_List_Iterator
@@ -326,12 +326,12 @@ public:
   Temperature_Criterion_impl ();
   Temperature_Criterion_impl (CORBA::ULong origin_id, CORBA::Float temp);
 
-  virtual ~Temperature_Criterion_impl ();
-  virtual ::CORBA::ValueBase *_copy_value ();
+  ~Temperature_Criterion_impl () override;
+  ::CORBA::ValueBase *_copy_value () override;
 
-  CORBA::Boolean is_critical (Event* e);
+  CORBA::Boolean is_critical (Event* e) override;
 
-  virtual void do_print ();
+  void do_print () override;
 };
 
 class Temperature_Criterion_factory : public CORBA::ValueFactoryBase
@@ -339,8 +339,8 @@ class Temperature_Criterion_factory : public CORBA::ValueFactoryBase
   friend class Temperature;
 
 private:
-  virtual ~Temperature_Criterion_factory ();
-  TAO_OBV_CREATE_RETURN_TYPE (Temperature_Criterion) create_for_unmarshal ();
+  ~Temperature_Criterion_factory () override;
+  TAO_OBV_CREATE_RETURN_TYPE (Temperature_Criterion) create_for_unmarshal () override;
 };
 
 class Position_Criterion_impl :
@@ -353,12 +353,12 @@ public:
   Position_Criterion_impl (CORBA::ULong origin_id,
                            Position *lb,
                            Position *tr);
-  virtual ~Position_Criterion_impl ();
-  virtual ::CORBA::ValueBase *_copy_value ();
+  ~Position_Criterion_impl () override;
+  ::CORBA::ValueBase *_copy_value () override;
 
-  CORBA::Boolean is_critical (Event* e);
+  CORBA::Boolean is_critical (Event* e) override;
 
-  virtual void do_print ();
+  void do_print () override;
 };
 
 class Position_Criterion_factory : public CORBA::ValueFactoryBase
@@ -366,10 +366,10 @@ class Position_Criterion_factory : public CORBA::ValueFactoryBase
   friend class Position;
 
 protected:
-  virtual ~Position_Criterion_factory ();
+  ~Position_Criterion_factory () override;
 
 private:
-  TAO_OBV_CREATE_RETURN_TYPE (Position_Criterion)  create_for_unmarshal ();
+  TAO_OBV_CREATE_RETURN_TYPE (Position_Criterion)  create_for_unmarshal () override;
 };
 
 class Log_Msg_Criterion_impl : public virtual OBV_Log_Msg_Criterion,
@@ -378,12 +378,12 @@ class Log_Msg_Criterion_impl : public virtual OBV_Log_Msg_Criterion,
 {
 public:
   Log_Msg_Criterion_impl ();
-  virtual ~Log_Msg_Criterion_impl ();
-  virtual ::CORBA::ValueBase *_copy_value ();
+  ~Log_Msg_Criterion_impl () override;
+  ::CORBA::ValueBase *_copy_value () override;
 
-  CORBA::Boolean is_critical (Event* e);
+  CORBA::Boolean is_critical (Event* e) override;
 
-  virtual void do_print ();
+  void do_print () override;
 };
 
 class Log_Msg_Criterion_factory : public CORBA::ValueFactoryBase
@@ -391,10 +391,10 @@ class Log_Msg_Criterion_factory : public CORBA::ValueFactoryBase
   friend class Log_Msg;
 
 protected:
-  virtual ~Log_Msg_Criterion_factory ();
+  ~Log_Msg_Criterion_factory () override;
 
 private:
-  TAO_OBV_CREATE_RETURN_TYPE (Log_Msg_Criterion)  create_for_unmarshal ();
+  TAO_OBV_CREATE_RETURN_TYPE (Log_Msg_Criterion)  create_for_unmarshal () override;
 };
 
 class Criterion_List_impl : public virtual OBV_Criterion_List,
@@ -402,11 +402,11 @@ class Criterion_List_impl : public virtual OBV_Criterion_List,
 {
  public:
   Criterion_List_impl ();
-  virtual ~Criterion_List_impl ();
-  virtual ::CORBA::ValueBase *_copy_value ();
+  ~Criterion_List_impl () override;
+  ::CORBA::ValueBase *_copy_value () override;
 
-  void store_criterion (Criterion *c);
-  CORBA::Boolean is_critical (Event *e);
+  void store_criterion (Criterion *c) override;
+  CORBA::Boolean is_critical (Event *e) override;
 };
 
 // This is just a wrapper and it uses the Event_List_Iterator on

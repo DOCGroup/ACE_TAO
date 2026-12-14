@@ -15,15 +15,15 @@ public:
   Messenger_i (CORBA::ORB_var orb);
 
   // Destructor
-  virtual ~Messenger_i ();
+  ~Messenger_i () override;
 
-  virtual CORBA::Boolean send_message ( const char * user_name,
+  CORBA::Boolean send_message ( const char * user_name,
                                         const char * subject,
-                                        char *& message);
+                                        char *& message) override;
 
-  virtual CORBA::Boolean call_message (const char * user_name);
+  CORBA::Boolean call_message (const char * user_name) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   CORBA::ORB_var orb_;

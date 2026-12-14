@@ -13,7 +13,7 @@ class RT_Thread_Per_Connection_Logging_Server :
   public Thread_Per_Connection_Logging_Server
 {
 protected:
-  virtual int open (u_short port);
+  int open (u_short port) override;
   virtual int handle_data (ACE_SOCK_Stream * = 0);
 };
 

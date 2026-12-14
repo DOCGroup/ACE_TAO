@@ -14,9 +14,9 @@ public:
   Server_Task (const std::string& args)
     : args_ (args)
   {}
-  ~Server_Task () { this->force_shutdown (); }
+  ~Server_Task () override { this->force_shutdown (); }
 
-  virtual int svc ()
+  int svc () override
   {
     bool initializer = false;
     {

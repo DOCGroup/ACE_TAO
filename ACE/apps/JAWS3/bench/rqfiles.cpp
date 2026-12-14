@@ -17,7 +17,7 @@ class HTTP_Sink_Svc_Handler
 {
 public:
   //FUZZ: disable check_for_lack_ACE_OS
-  int open (void *)
+  int open (void *) override
   {
   //FUZZ: enable check_for_lack_ACE_OS
     ACE_Reactor::instance ()
@@ -25,7 +25,7 @@ public:
     return 0;
   }
 
-  int handle_input (ACE_HANDLE handle)
+  int handle_input (ACE_HANDLE handle) override
   {
     char buf[8 * 1024];
     int result = this->peer ().recv (buf, sizeof (buf));
@@ -42,7 +42,7 @@ public:
     return 0;
   }
 
-  int handle_output (ACE_HANDLE handle)
+  int handle_output (ACE_HANDLE handle) override
   {
     int random_number;
     random_number  = (int) ((ACE_OS::rand () / (1.0 + RAND_MAX)) * number_of_urls);
@@ -78,7 +78,7 @@ public:
       = ACE_Reactor::instance ()->schedule_timer (this, 0, 0, request_rate);
   }
 
-  int handle_timeout (const ACE_Time_Value &, const void *)
+  int handle_timeout (const ACE_Time_Value &, const void *) override
   {
     if (this->number_of_requests_ > 0)
       this->number_of_requests_--;
@@ -130,7 +130,7 @@ class Signal_Handler
   : public ACE_Event_Handler
 {
 public:
-  int handle_signal (int signo, siginfo_t *, ucontext_t *)
+  int handle_signal (int signo, siginfo_t *, ucontext_t *) override
   {
     switch (signo)
       {

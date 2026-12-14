@@ -28,8 +28,8 @@ public:
 
   // = The Simple_Server methods.
   CORBA::Long echo (CORBA::Long x,
-                    CORBA::Long msecs);
-  void shutdown ();
+                    CORBA::Long msecs) override;
+  void shutdown () override;
 
 private:
   /// The ORB

@@ -41,13 +41,13 @@ public:
 
   /// Hook that is used to initialize the service (called by the
   /// <ACE_Strategy_Acceptor::handle_input> Template Method).
-  virtual int open (void *v);
+  int open (void *v) override;
 
 protected:
   // = Methods invoked via "pointer to method" table entry.
 
   /// Handle the THREAD case.
-  virtual int svc ();
+  int svc () override;
 
   // = Operations corresponding to requests from the client.
   /// Execute the read operation on the file.
@@ -59,11 +59,11 @@ protected:
   // = Hooks called by <Reactor> and <Strategy_Acceptor>.
 
   /// Hook called by the <Reactor> when data arrives from the client.
-  virtual int handle_input (ACE_HANDLE p = ACE_INVALID_HANDLE);
+  int handle_input (ACE_HANDLE p = ACE_INVALID_HANDLE) override;
 
   /// Closing down
-  virtual int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
-                            ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK);
+  int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
+                            ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override;
 };
 
 class Process_Strategy : public ACE_Process_Strategy<Counting_Service>

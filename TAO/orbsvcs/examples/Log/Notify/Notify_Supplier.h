@@ -91,16 +91,16 @@ protected:
   // This supplier's id.
 
   // = Protected Methods
-  virtual ~Filter_StructuredPushSupplier ();
+  ~Filter_StructuredPushSupplier () override;
   // Destructor
 
   // = NotifySubscribe
-  virtual void subscription_change (
+  void subscription_change (
         const CosNotification::EventTypeSeq & added,
-        const CosNotification::EventTypeSeq & removed);
+        const CosNotification::EventTypeSeq & removed) override;
 
   // = StructuredPushSupplier method
-  virtual void disconnect_structured_push_supplier ();
+  void disconnect_structured_push_supplier () override;
 };
 
 

@@ -58,7 +58,7 @@ public:
   // implementation of corba interface
   char * op1 (const char * name,
               const CORBA::Any & inany,
-              CORBA::Any_out outany)
+              CORBA::Any_out outany) override
   {
     ACE_DEBUG ((LM_DEBUG,
                 "Server: bare string: %C\n", name));
@@ -77,13 +77,13 @@ public:
     return CORBA::string_dup (name);
   };
 
-  ACE_CDR::WChar * op2 (const ACE_CDR::WChar *s1)
+  ACE_CDR::WChar * op2 (const ACE_CDR::WChar *s1) override
   {
     return CORBA::wstring_dup (s1);
   };
 
   //FUZZ: disable check_for_lack_ACE_OS
-  void shutdown ()
+  void shutdown () override
   {
     this->orb_->shutdown (false);
   };

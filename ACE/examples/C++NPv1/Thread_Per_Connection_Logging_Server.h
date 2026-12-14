@@ -22,7 +22,7 @@ private:
   static ACE_THR_FUNC_RETURN run_svc (void *arg);
 
 protected:
-  virtual int handle_connections ();
+  int handle_connections () override;
   virtual int handle_data (ACE_SOCK_Stream * = 0);
 
 public:

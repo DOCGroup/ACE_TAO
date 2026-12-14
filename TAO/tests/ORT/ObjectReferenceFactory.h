@@ -40,7 +40,7 @@ class ObjectReferenceFactory
   ObjectReferenceFactory (
     PortableInterceptor::ObjectReferenceFactory * old_orf);
 
-  virtual ::CORBA::ValueBase *_copy_value ();
+  ::CORBA::ValueBase *_copy_value () override;
 
   /**
    * @name PortableInterceptor::ObjectReferenceFactory Methods
@@ -49,9 +49,9 @@ class ObjectReferenceFactory
    * PortableInterceptor::ObjectReferenceFactory interface.
    */
   //@{
-  virtual CORBA::Object_ptr make_object (
+  CORBA::Object_ptr make_object (
       const char *repository_id,
-      const PortableInterceptor::ObjectId & id);
+      const PortableInterceptor::ObjectId & id) override;
   //@}
 
 protected:
@@ -60,7 +60,7 @@ protected:
    * Protected destructor to enforce proper memory management via
    * reference counting.
    */
-  ~ObjectReferenceFactory ();
+  ~ObjectReferenceFactory () override;
 
 private:
   /// The old ObjectReferenceFactory used to create object references.

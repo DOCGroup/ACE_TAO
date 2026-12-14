@@ -17,7 +17,7 @@ public:
   Worker (CORBA::ORB_ptr orb);
   // ctor
 
-  virtual int svc ();
+  int svc () override;
   // The thread entry point.
 
 public:

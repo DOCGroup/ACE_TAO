@@ -50,7 +50,7 @@ public:
   explicit TAO_COIOP_Endpoint (ACE_Utils::UUID const &uuid);
 
   /// Destructor.
-  ~TAO_COIOP_Endpoint () = default;
+  ~TAO_COIOP_Endpoint () override = default;
 
   /**
    * @name TAO_Endpoint Methods

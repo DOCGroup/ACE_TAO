@@ -33,9 +33,9 @@ public:
     this->start_ = ACE_High_Res_Timer::gettimeofday_hr ();
   }
 
-  virtual ~Tester_i () = default;
+  ~Tester_i () override = default;
 
-  virtual void test (CORBA::Long id)
+  void test (CORBA::Long id) override
   {
     // Ignore the extra message that were used for making messages
     // queued for SYNC_DELAYED_BUFFERING test cases.
@@ -45,7 +45,7 @@ public:
     testShared (id);
   }
 
-  virtual CORBA::Long test2 (CORBA::Long id)
+  CORBA::Long test2 (CORBA::Long id) override
   {
     if (id == -2)
       {
@@ -119,7 +119,7 @@ public:
     return id;
   }
 
-  int handle_timeout (const ACE_Time_Value &, const void *)
+  int handle_timeout (const ACE_Time_Value &, const void *) override
   {
     this->orb_->shutdown (false);
     return 0;

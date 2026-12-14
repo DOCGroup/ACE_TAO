@@ -25,7 +25,7 @@ public:
   test_i ();
 
   /// Destructor.
-  ~test_i ();
+  ~test_i () override;
 
 private:
 };

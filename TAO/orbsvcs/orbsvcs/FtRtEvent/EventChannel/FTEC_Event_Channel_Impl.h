@@ -55,7 +55,7 @@ public:
   virtual RtecEventChannelAdmin::SupplierAdmin_ptr
       for_suppliers () override;
 
-  void get_state (FtRtecEventChannelAdmin::EventChannelState & s);
+  void get_state (FtRtecEventChannelAdmin::EventChannelState & s) override;
 
   void set_state (const FTRT::State & stat);
 

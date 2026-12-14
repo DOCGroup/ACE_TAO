@@ -66,15 +66,15 @@ protected:
 
   // = Demultiplexing hooks.
   /// Return the underlying <ACE_HANDLE>.
-  virtual ACE_HANDLE get_handle () const;
+  ACE_HANDLE get_handle () const override;
 
   /// Callback method invoked by the <ACE_Reactor> when client events
   /// arrive.
-  virtual int handle_input (ACE_HANDLE);
+  int handle_input (ACE_HANDLE) override;
 
   // = Timer hook.
   /// Enable clients to limit the amount of time they wait.
-  virtual int handle_timeout (const ACE_Time_Value &tv, const void *arg);
+  int handle_timeout (const ACE_Time_Value &tv, const void *arg) override;
 
 private:
   /// Cache request from the client.
@@ -94,7 +94,7 @@ class ACE_TS_Server_Acceptor : public ACE_Strategy_Acceptor<ACE_TS_Server_Handle
 {
 public:
   /// Dynamic linking hook.
-  virtual int init (int argc, ACE_TCHAR *argv[]);
+  int init (int argc, ACE_TCHAR *argv[]) override;
 
   /// Parse svc.conf arguments.
   int parse_args (int argc, ACE_TCHAR *argv[]);

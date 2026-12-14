@@ -42,7 +42,7 @@ public:
   explicit TAO_DynUnion_i (CORBA::Boolean allow_truncation=true);
 
   /// Destructor.
-  ~TAO_DynUnion_i () = default;
+  ~TAO_DynUnion_i () override = default;
 
   /// Constructor taking an Any argument.
   void init (CORBA::Any const& any);

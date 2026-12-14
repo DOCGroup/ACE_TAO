@@ -29,7 +29,7 @@ public:
   }
 
   /// Thread entry point
-  int handle_timeout (ACE_Time_Value const & , void const *)
+  int handle_timeout (ACE_Time_Value const & , void const *) override
   {
     this->reactor ()->cancel_timer (this);
     // kill the application

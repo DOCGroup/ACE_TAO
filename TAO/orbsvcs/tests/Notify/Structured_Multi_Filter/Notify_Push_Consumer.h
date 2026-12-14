@@ -27,7 +27,7 @@ public:
                 CosNotifyChannelAdmin::EventChannel_ptr ec);
 
 private:
-  void push_structured_event (const CosNotification::StructuredEvent&);
+  void push_structured_event (const CosNotification::StructuredEvent&) override;
 private:
   ACE_CString name_;
   CORBA::Long sent_;

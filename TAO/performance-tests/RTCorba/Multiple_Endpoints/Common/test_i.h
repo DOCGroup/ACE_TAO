@@ -27,9 +27,9 @@ public:
   Test_i ();
 
   // = The Test methods.
-  void test_method (CORBA::Long id);
+  void test_method (CORBA::Long id) override;
 
-  void shutdown (const char *orb_id);
+  void shutdown (const char *orb_id) override;
 };
 
 #if defined(__ACE_INLINE__)

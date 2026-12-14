@@ -29,9 +29,9 @@ public:
                   "Unable to set stdout to non-block."));
   }
 
-  ACE_HANDLE get_handle () const { return ACE_STDOUT; }
+  ACE_HANDLE get_handle () const override { return ACE_STDOUT; }
 
-  int handle_output (ACE_HANDLE)
+  int handle_output (ACE_HANDLE) override
   {
     char *s = msg_.rd_ptr ();
 
@@ -80,9 +80,9 @@ public:
   Stdin (Stdout *out)
     : out_ (out) {}
 
-  ACE_HANDLE get_handle () const { return ACE_STDIN; }
+  ACE_HANDLE get_handle () const override { return ACE_STDIN; }
 
-  int handle_input (ACE_HANDLE)
+  int handle_input (ACE_HANDLE) override
   {
     char c;
 
@@ -92,7 +92,7 @@ public:
     return 0;
   }
 
-  int handle_timeout (const ACE_Time_Value &tv, const void *)
+  int handle_timeout (const ACE_Time_Value &tv, const void *) override
   {
     ACE_DEBUG ((LM_DEBUG,
                 "Timeout! %f\n",

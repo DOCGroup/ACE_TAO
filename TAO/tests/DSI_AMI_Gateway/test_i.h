@@ -30,17 +30,17 @@ public:
   CORBA::Long test_method (CORBA::Long x,
                            const Structure& the_in_structure,
                            Structure_out the_out_structure,
-                           char *&name);
+                           char *&name) override;
 
-   CORBA::Long test_val ();
+   CORBA::Long test_val () override;
 
-   void test_val (CORBA::Long test_val);
+   void test_val (CORBA::Long test_val) override;
 
-  void raise_user_exception ();
+  void raise_user_exception () override;
 
-  void raise_system_exception ();
+  void raise_system_exception () override;
 
-  void shutdown ();
+  void shutdown () override;
 
 private:
   // The ORB

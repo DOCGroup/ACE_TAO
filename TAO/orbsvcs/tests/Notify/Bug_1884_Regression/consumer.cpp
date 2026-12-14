@@ -11,10 +11,10 @@ namespace CosNotifyCommImpl{
   {
   public:
     StructuredPushConsumer () : received_ (false) {};
-    virtual ~ StructuredPushConsumer () {};
+    ~ StructuredPushConsumer () override {};
 
     void push_structured_event(
-      const CosNotification::StructuredEvent &event)
+      const CosNotification::StructuredEvent &event) override
     {
       received_ = true;
       std::cout << "Received an event...," << std::endl;
@@ -26,12 +26,12 @@ namespace CosNotifyCommImpl{
         << std::endl;
     };
 
-    void disconnect_structured_push_consumer()
+    void disconnect_structured_push_consumer() override
     {};
 
     void offer_change (
       const CosNotification::EventTypeSeq &,
-      const CosNotification::EventTypeSeq &)
+      const CosNotification::EventTypeSeq &) override
     {};
 
     bool received_events ()

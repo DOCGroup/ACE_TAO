@@ -35,11 +35,11 @@ public:
                 ACE_UINT32 iterations);
 
   /// Destructor
-  virtual ~UDP_Client_i ();
+  ~UDP_Client_i () override;
 
 private:
   // Runs in a separate thread.
-  virtual int svc ();
+  int svc () override;
 
 private:
   CORBA::ORB_var orb_;

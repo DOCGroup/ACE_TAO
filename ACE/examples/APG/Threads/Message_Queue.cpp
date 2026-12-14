@@ -128,7 +128,7 @@ public:
   { }
 
 protected:
-  virtual int make_svc_handler (Message_Receiver *&mr)
+  int make_svc_handler (Message_Receiver *&mr) override
   {
     ACE_NEW_RETURN (mr, Message_Receiver (handler_), -1);
     return 0;

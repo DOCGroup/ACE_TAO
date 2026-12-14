@@ -18,14 +18,14 @@ public:
   Timer_Service_1 ();
   // Default constructor.
 
-  virtual int init (int argc, ACE_TCHAR *argv[]);
+  int init (int argc, ACE_TCHAR *argv[]) override;
   // Initialization hook.
 
-  virtual int handle_timeout (const ACE_Time_Value &,
-                              const void *);
+  int handle_timeout (const ACE_Time_Value &,
+                              const void *) override;
   // Timeout hook.
 
-  virtual int handle_close (ACE_HANDLE, ACE_Reactor_Mask);
+  int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
   // Close hook.
 
 protected:

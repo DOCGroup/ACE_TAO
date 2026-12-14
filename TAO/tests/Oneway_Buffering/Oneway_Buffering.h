@@ -15,13 +15,13 @@ public:
                     Test::Oneway_Buffering_Admin_ptr admin);
 
   // = The skeleton methods
-  virtual void receive_data (const Test::Payload &the_payload);
+  void receive_data (const Test::Payload &the_payload) override;
 
-  virtual void flush ();
+  void flush () override;
 
-  virtual void sync ();
+  void sync () override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   /// Use an ORB reference to shutdown the application.

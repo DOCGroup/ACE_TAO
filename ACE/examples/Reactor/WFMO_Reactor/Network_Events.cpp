@@ -37,10 +37,10 @@ public:
   /// Default constructor
   Network_Handler (ACE_SOCK_Stream &s);
 
-  virtual int handle_input (ACE_HANDLE handle);
-  virtual int handle_close (ACE_HANDLE handle,
-                            ACE_Reactor_Mask close_mask);
-  virtual ACE_HANDLE  get_handle () const;
+  int handle_input (ACE_HANDLE handle) override;
+  int handle_close (ACE_HANDLE handle,
+                            ACE_Reactor_Mask close_mask) override;
+  ACE_HANDLE  get_handle () const override;
 
   ACE_SOCK_Stream stream_;
 };
@@ -111,12 +111,12 @@ public:
   /// Default constructor
   /// Default constructor
   Network_Listener ();
-  ~Network_Listener ();
+  ~Network_Listener () override;
 
-  virtual int handle_input (ACE_HANDLE handle);
-  virtual int handle_close (ACE_HANDLE handle,
-                            ACE_Reactor_Mask close_mask);
-  ACE_HANDLE get_handle () const;
+  int handle_input (ACE_HANDLE handle) override;
+  int handle_close (ACE_HANDLE handle,
+                            ACE_Reactor_Mask close_mask) override;
+  ACE_HANDLE get_handle () const override;
 
   ACE_INET_Addr local_address_;
   ACE_SOCK_Acceptor acceptor_;

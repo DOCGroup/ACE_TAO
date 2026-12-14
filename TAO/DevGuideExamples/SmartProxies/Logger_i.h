@@ -13,13 +13,13 @@ class  Logger_i : public virtual POA_Logger
 {
 public:
   Logger_i ();
-  virtual ~Logger_i ();
+  ~Logger_i () override;
 private:
   ofstream log_file;      // Output file stream to which messages are logged.
   time_t log_time;        // Needed for creating a time stamp.
   ACE_TString log_time_string;  // The time stamp string.
 
-virtual CORBA::Boolean log_message (const char * message);
+CORBA::Boolean log_message (const char * message) override;
 };
 #endif /* LOGGERI_H_  */
 

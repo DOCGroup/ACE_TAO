@@ -34,7 +34,7 @@ class MultiTypes_PushConsumer : public TAO_Notify_Tests_PushConsumer
 public:
   MultiTypes_PushConsumer (MultiTypes* client);
 
-  void push (const CORBA::Any & data);
+  void push (const CORBA::Any & data) override;
 
 protected:
   MultiTypes* client_;
@@ -48,7 +48,7 @@ public:
   MultiTypes_StructuredPushConsumer (MultiTypes* client);
 
   // = StructuredPushSupplier methods
-  virtual void push_structured_event (const CosNotification::StructuredEvent & notification);
+  void push_structured_event (const CosNotification::StructuredEvent & notification) override;
 
 protected:
   MultiTypes* client_;
@@ -60,8 +60,8 @@ public:
   MultiTypes_SequencePushConsumer (MultiTypes* client);
 
   // = SequencePushConsumer methods
-  virtual void push_structured_events (
-        const CosNotification::EventBatch & notifications);
+  void push_structured_events (
+        const CosNotification::EventBatch & notifications) override;
 
 protected:
   MultiTypes* client_;
@@ -75,18 +75,18 @@ class MultiTypes : public Notify_Test_Client
 public:
   // Initialization and termination code.
   MultiTypes ();
-  virtual ~MultiTypes ();
+  ~MultiTypes () override;
 
   void on_received_event (MultiTypes_PushConsumer* consumer);
   void on_received_event (MultiTypes_StructuredPushConsumer* consumer);
   void on_received_event (MultiTypes_SequencePushConsumer* consumer);
 
   int parse_args (int argc,
-                  ACE_TCHAR *argv[]);
+                  ACE_TCHAR *argv[]) override;
 
   /// initialization.
   int init (int argc,
-            ACE_TCHAR *argv []);
+            ACE_TCHAR *argv []) override;
 
   /// Run the test.
   void run_test ();

@@ -12,11 +12,11 @@ public:
   __fastcall TORBThread (CORBA::ORB_ptr orb);
 
   // Destructor.
-  __fastcall ~TORBThread ();
+  __fastcall ~TORBThread () override;
 
 protected:
   // Perform the thread's work.
-  void __fastcall Execute ();
+  void __fastcall Execute () override;
 
 private:
   // Reference to the orb.

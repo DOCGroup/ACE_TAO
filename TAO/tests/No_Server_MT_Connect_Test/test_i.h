@@ -16,9 +16,9 @@ public:
   // ctor
 
   // = The Simple_Server methods.
-  void test_method ();
+  void test_method () override;
 
-  void shutdown ();
+  void shutdown () override;
 
 private:
   CORBA::ORB_var orb_;

@@ -25,9 +25,9 @@ class client_i
 {
 public:
   client_i (server_ptr s);
-  virtual ~client_i ();
+  ~client_i () override;
 
-  virtual void test_reply (const char *msg);
+  void test_reply (const char *msg) override;
 
 private:
   server_var server_;

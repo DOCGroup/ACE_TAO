@@ -22,7 +22,7 @@ public:
                ACE_Thread_Manager *thr_mgr);
 
   /// Thread entry point
-  int svc ();
+  int svc () override;
 
 private:
   /// Reference to the ORB

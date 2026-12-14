@@ -31,10 +31,10 @@ class Task_Test : public ACE_Task<ACE_MT_SYNCH>
 public:
   //FUZZ: disable check_for_lack_ACE_OS
   virtual int open (void *args = 0);
-  virtual int close (u_long flags = 0);
+  int close (u_long flags = 0) override;
   //FUZZ: enable check_for_lack_ACE_OS
 
-  virtual int svc ();
+  int svc () override;
 
 private:
   static ACE_Thread_Mutex lock_;

@@ -115,10 +115,10 @@ private:
 
     /// Event Channel Observer methods
     //@{
-    virtual void update_consumer (
-        const RtecEventChannelAdmin::ConsumerQOS& sub);
-    virtual void update_supplier (
-        const RtecEventChannelAdmin::SupplierQOS& pub);
+    void update_consumer (
+        const RtecEventChannelAdmin::ConsumerQOS& sub) override;
+    void update_supplier (
+        const RtecEventChannelAdmin::SupplierQOS& pub) override;
 
   private:
     /// Handler we notify of subscriptions changes.

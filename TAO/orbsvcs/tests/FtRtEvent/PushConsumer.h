@@ -17,10 +17,10 @@ public virtual POA_RtecEventComm::PushConsumer
 public:
   PushConsumer_impl(CORBA::ORB_ptr orb);
 
-    virtual void push (
-        const RtecEventComm::EventSet & data);
+    void push (
+        const RtecEventComm::EventSet & data) override;
 
-    virtual void disconnect_push_consumer ();
+    void disconnect_push_consumer () override;
 private:
   CORBA::ORB_var orb_;
   PushConsumer_impl(const PushConsumer_impl&);

@@ -23,19 +23,19 @@ class MT_AMH_Server
 public:
   MT_AMH_Server (int &argc, ACE_TCHAR **argv);
 
-  ~MT_AMH_Server ();
+  ~MT_AMH_Server () override;
 
   // print usage text
   void usage (const char *message);
 
   // We need to parse an extra thread_count parameter for
   // multi-threraded server.
-  int parse_args ();
+  int parse_args () override;
 
   void start_threads ();
 
   // the service method
-  int svc ();
+  int svc () override;
 
 private:
   int nthreads_;

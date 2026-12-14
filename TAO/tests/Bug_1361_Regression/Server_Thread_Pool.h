@@ -13,11 +13,11 @@ public:
                int n_threads);
   // Constructor activates <n_threads> in the thread pool.
 
-  virtual ~Thread_Pool ();
+  ~Thread_Pool () override;
   // Destructor...
   int shutdown ();
 
-  virtual int svc ();
+  int svc () override;
 
   virtual int put (Test::Echo_ptr echoptr);
 
@@ -26,7 +26,7 @@ public:
   // This allows the producer to pass messages to the <Thread_Pool>.
 
 private:
-  virtual int close (u_long);
+  int close (u_long) override;
   // Close hook.
   CORBA::ORB_var orb_;
   ACE_Atomic_Op<TAO_SYNCH_MUTEX, int> nt_;     // number of threads

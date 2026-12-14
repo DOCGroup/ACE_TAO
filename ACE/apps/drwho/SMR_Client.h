@@ -16,7 +16,7 @@ class SMR_Client : public SM_Client
 {
 public:
   SMR_Client (short port_number);
-  virtual ~SMR_Client ();
+  ~SMR_Client () override;
 };
 
 #endif /* _SMR_CLIENT_H */

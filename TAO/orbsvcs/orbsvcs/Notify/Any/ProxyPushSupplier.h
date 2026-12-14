@@ -47,25 +47,25 @@ public:
   TAO_Notify_ProxyPushSupplier ();
 
   /// Destructor
-  virtual ~TAO_Notify_ProxyPushSupplier ();
+  ~TAO_Notify_ProxyPushSupplier () override;
 
-  virtual const char * get_proxy_type_name () const;
+  const char * get_proxy_type_name () const override;
 
-  virtual void load_attrs (const TAO_Notify::NVPList& attrs);
-  virtual void validate ();
+  void load_attrs (const TAO_Notify::NVPList& attrs) override;
+  void validate () override;
   virtual void configure(TAO_Notify_ConsumerAdmin & admin, CosNotifyChannelAdmin::ProxyID_out proxy_id);
 
   // = Interface methods
-  virtual CosNotifyChannelAdmin::ProxyType MyType ();
+  CosNotifyChannelAdmin::ProxyType MyType () override;
 
-  virtual void connect_any_push_consumer (
-    CosEventComm::PushConsumer_ptr push_consumer);
+  void connect_any_push_consumer (
+    CosEventComm::PushConsumer_ptr push_consumer) override;
 
-  virtual void disconnect_push_supplier ();
+  void disconnect_push_supplier () override;
 
 private:
   /// TAO_Notify_Destroy_Callback methods
-  virtual void release ();
+  void release () override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

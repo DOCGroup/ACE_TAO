@@ -47,7 +47,7 @@ public:
 
   int recursive (size_t depth);
 
-  virtual int svc ()
+  int svc () override
   {
     return this->recursive (this->depth_);
   }

@@ -66,15 +66,15 @@ public:
   Locator_XMLHandler (XML_Backing_Store& repo);
 
   /// provide implementation for handling a new XML element
-  virtual void startElement (const ACEXML_Char* namespaceURI,
+  void startElement (const ACEXML_Char* namespaceURI,
                              const ACEXML_Char* localName,
                              const ACEXML_Char* qName,
-                             ACEXML_Attributes* atts);
+                             ACEXML_Attributes* atts) override;
 
   /// provide implementation for handling terminating an XML element
-  virtual void endElement (const ACEXML_Char* namespaceURI,
+  void endElement (const ACEXML_Char* namespaceURI,
                            const ACEXML_Char* localName,
-                           const ACEXML_Char* qName);
+                           const ACEXML_Char* qName) override;
 
  private:
   /// the repository

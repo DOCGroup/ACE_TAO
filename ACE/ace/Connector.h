@@ -437,8 +437,8 @@ public:
    * non-blocking I/O on the SVC_HANDLER when it is opened.
    * Default strategies would be created and used.
    */
-  virtual int open (ACE_Reactor *r,
-                    int flags);
+  int open (ACE_Reactor *r,
+                    int flags) override;
 
   /**
    * Initialize a connector.  @a flags indicates how SVC_HANDLER's
@@ -456,7 +456,7 @@ public:
   virtual ~ACE_Strategy_Connector ();
 
   /// Close down the Connector
-  virtual int close ();
+  int close () override;
 
   // = Strategies accessors
   virtual ACE_Creation_Strategy<SVC_HANDLER> *creation_strategy () const;
@@ -482,7 +482,7 @@ protected:
    * dynamically linking the handler, etc.).  Returns -1 if failure,
    * else 0.
    */
-  virtual int make_svc_handler (SVC_HANDLER *&sh);
+  int make_svc_handler (SVC_HANDLER *&sh) override;
 
   /**
    * Bridge method for connecting the new connection into the
@@ -526,7 +526,7 @@ protected:
    * SVC_HANDLER as an "active object" via multi-threading or
    * multi-processing).
    */
-  virtual int activate_svc_handler (SVC_HANDLER *svc_handler);
+  int activate_svc_handler (SVC_HANDLER *svc_handler) override;
 
   // = Strategy objects.
 

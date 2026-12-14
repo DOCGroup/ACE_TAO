@@ -48,7 +48,7 @@ public:
   Logrec_Reader (const ACE_TString &file): filename_ (file) {}
 
   //FUZZ: disable check_for_lack_ACE_OS
-  virtual int open (void *) {
+  int open (void *) override {
   //FUZZ: enable check_for_lack_ACE_OS
 
     ACE_FILE_Addr name (filename_.c_str ());
@@ -58,7 +58,7 @@ public:
     return activate ();
   }
 
-  virtual int svc () {
+  int svc () override {
     const size_t FileReadSize = 8 * 1024;
     ACE_Message_Block mblk (FileReadSize);
 
@@ -213,13 +213,13 @@ class Logrec_Writer : public ACE_Task<ACE_SYNCH>
 public:
   //FUZZ: disable check_for_lack_ACE_OS
   // Initialization hook method.
-  virtual int open (void *) { return activate (); }
+  int open (void *) override { return activate (); }
   //FUZZ: enable check_for_lack_ACE_OS
 
-  virtual int put (ACE_Message_Block *mblk, ACE_Time_Value *to)
+  int put (ACE_Message_Block *mblk, ACE_Time_Value *to) override
   { return putq (mblk, to); }
 
-  virtual int svc () {
+  int svc () override {
     int stop = 0;
     for (ACE_Message_Block *mb = 0; !stop && getq (mb) != -1; ) {
       if (mb->msg_type () == ACE_Message_Block::MB_STOP)
@@ -242,7 +242,7 @@ private:
   static FORMATTER format_; // Array of format static methods.
 
 public:
-  virtual int put (ACE_Message_Block *mblk, ACE_Time_Value *) {
+  int put (ACE_Message_Block *mblk, ACE_Time_Value *) override {
     if (mblk->msg_type () == Logrec_Reader::MB_CLIENT)
       for (ACE_Message_Block *temp = mblk;
            temp != 0;
@@ -312,8 +312,8 @@ private:
   ACE_Lock_Adapter<ACE_SYNCH_MUTEX> lock_strategy_;
 
 public:
-  virtual int put (ACE_Message_Block *mblk,
-                   ACE_Time_Value *) {
+  int put (ACE_Message_Block *mblk,
+                   ACE_Time_Value *) override {
     if (mblk->msg_type () != ACE_Message_Block::MB_STOP) {
       ACE_Message_Block *separator;
       ACE_NEW_RETURN

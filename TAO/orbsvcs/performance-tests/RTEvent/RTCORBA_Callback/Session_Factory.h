@@ -15,11 +15,11 @@ public:
                    PortableServer::POA_ptr poa);
 
   // = The skeleton methods
-  virtual Test::Session_ptr create_new_session (Test::Callback_ptr cb);
+  Test::Session_ptr create_new_session (Test::Callback_ptr cb) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
-  PortableServer::POA_ptr _default_POA ();
+  PortableServer::POA_ptr _default_POA () override;
 
 private:
   /// Use an ORB reference to shutdown the application.

@@ -15,7 +15,7 @@ public:
   {
   }
 
-  virtual bool execute (const char* cmd)
+  bool execute (const char* cmd) override
   {
     command = cmd;
     return (ACE_OS::strcmp (cmd, TAO_NS_CONTROL_SHUTDOWN) == 0);

@@ -41,7 +41,7 @@ public:
   ACE_URL_Addr& operator= (const ACE_URL_Addr& address);
 
   /// destructor
-  virtual ~ACE_URL_Addr ();
+  ~ACE_URL_Addr () override;
 
   /// Get the original URL
   const ACE_TCHAR *get_url () const;
@@ -77,7 +77,7 @@ public:
   static int known_scheme (const ACE_TCHAR *url);
 
   /// Hash function
-  u_long hash () const;
+  u_long hash () const override;
 
 protected:
   /// Allows the derived classes to store the compact representation of
@@ -181,7 +181,7 @@ public:
   int set (const ACE_HTTP_Addr &addr);
 
   /// Destructor
-  virtual ~ACE_HTTP_Addr ();
+  ~ACE_HTTP_Addr () override;
 
   /**
    * Build the INET_Address implicit in the URL, notice that we
@@ -217,11 +217,11 @@ public:
   ACE_URL_Addr* create_relative_address (const ACE_TCHAR *url) const;
 
   // = The ACE_URL methods, see the documentation above.
-  virtual int string_to_addr (const ACE_TCHAR *address);
-  virtual int addr_to_string (ACE_TCHAR *s,
+  int string_to_addr (const ACE_TCHAR *address) override;
+  int addr_to_string (ACE_TCHAR *s,
                               size_t size,
-                              int flags = 0) const;
-  virtual int accept (ACE_URL_Addr_Visitor* visitor);
+                              int flags = 0) const override;
+  int accept (ACE_URL_Addr_Visitor* visitor) override;
 
 private:
   /// Compute the size required to store the URL in a string
@@ -285,7 +285,7 @@ public:
   int set (const ACE_FTP_Addr &addr);
 
   /// Destructor
-  virtual ~ACE_FTP_Addr ();
+  ~ACE_FTP_Addr () override;
 
   /// Get the host name component in the URL
   const ACE_TCHAR *get_hostname () const;
@@ -304,11 +304,11 @@ public:
   ACE_INET_Addr get_inet_address () const;
 
   // = The ACE_Addr methods, see the documentation above.
-  virtual int string_to_addr (const ACE_TCHAR *address);
-  virtual int addr_to_string (ACE_TCHAR *s,
+  int string_to_addr (const ACE_TCHAR *address) override;
+  int addr_to_string (ACE_TCHAR *s,
                               size_t size,
-                              int flags = 0) const;
-  virtual int accept (ACE_URL_Addr_Visitor* visitor);
+                              int flags = 0) const override;
+  int accept (ACE_URL_Addr_Visitor* visitor) override;
 
 private:
   /// Compute the size required to store the URL in a string
@@ -365,7 +365,7 @@ public:
   int set (const ACE_Mailto_Addr &addr);
 
   /// Destructor
-  virtual ~ACE_Mailto_Addr ();
+  ~ACE_Mailto_Addr () override;
 
   /// Get the username component in the URL
   const ACE_TCHAR *get_user () const;
@@ -381,11 +381,11 @@ public:
   // headers would be nice also.
 
   // = The ACE_URL methods, see the documentation above.
-  virtual int string_to_addr (const ACE_TCHAR *address);
-  virtual int addr_to_string (ACE_TCHAR *s,
+  int string_to_addr (const ACE_TCHAR *address) override;
+  int addr_to_string (ACE_TCHAR *s,
                               size_t size,
-                              int flags = 0) const;
-  virtual int accept (ACE_URL_Addr_Visitor* visitor);
+                              int flags = 0) const override;
+  int accept (ACE_URL_Addr_Visitor* visitor) override;
 
 private:
   /// Compute the size required to store the URL in a string

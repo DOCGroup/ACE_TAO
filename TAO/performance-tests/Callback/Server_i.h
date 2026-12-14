@@ -15,12 +15,12 @@ public:
 
   /// Implement the CORBA methods
   //@{
-  void set_callback (Test::Callback_ptr callback);
+  void set_callback (Test::Callback_ptr callback) override;
 
   void request (Test::TimeStamp,
-                const Test::Payload &);
+                const Test::Payload &) override;
 
-  void shutdown ();
+  void shutdown () override;
 
   //@}
 

@@ -29,11 +29,11 @@ namespace Test
   {
   public:
     Client_ORBInitializer (PortableInterceptor::ClientRequestInterceptor_ptr interceptor);
-    virtual ~Client_ORBInitializer ();
+    ~Client_ORBInitializer () override;
 
-    virtual void pre_init(PortableInterceptor::ORBInitInfo*);
+    void pre_init(PortableInterceptor::ORBInitInfo*) override;
 
-    virtual void post_init(PortableInterceptor::ORBInitInfo*);
+    void post_init(PortableInterceptor::ORBInitInfo*) override;
 
   private:
     PortableInterceptor::ClientRequestInterceptor_var interceptor_;

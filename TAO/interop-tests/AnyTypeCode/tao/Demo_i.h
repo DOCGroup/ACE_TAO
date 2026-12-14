@@ -39,13 +39,13 @@ class  ATC_Test_i : public virtual POA_Demo::ATC_Test
 public:
   ATC_Test_i ();
 
-  virtual ~ATC_Test_i ();
+  ~ATC_Test_i () override;
 
-  virtual char * do_union (const ::CORBA::Any & a);
-  virtual char * do_struct (const ::CORBA::Any & a);
-  virtual char * do_value (const ::CORBA::Any & a);
+  char * do_union (const ::CORBA::Any & a) override;
+  char * do_struct (const ::CORBA::Any & a) override;
+  char * do_value (const ::CORBA::Any & a) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 };
 
 

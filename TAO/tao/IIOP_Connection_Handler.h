@@ -65,7 +65,7 @@ public:
   TAO_IIOP_Connection_Handler (TAO_ORB_Core *orb_core);
 
   /// Destructor.
-  ~TAO_IIOP_Connection_Handler ();
+  ~TAO_IIOP_Connection_Handler () override;
 
   /// Called by the @c Strategy_Acceptor when the handler is completely
   /// connected.  Argument is unused.

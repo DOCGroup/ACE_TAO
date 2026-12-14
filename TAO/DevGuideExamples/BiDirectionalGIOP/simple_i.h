@@ -8,13 +8,13 @@ class  Simple_i : public virtual POA_Simple
 public:
   Simple_i (CORBA::ORB_ptr orb, int iterations);
 
-  ~Simple_i () = default;
+  ~Simple_i () override = default;
 
-  virtual CORBA::Long test_method (CORBA::Boolean do_callback);
+  CORBA::Long test_method (CORBA::Boolean do_callback) override;
 
-  virtual void callback_object (Callback_ptr cb);
+  void callback_object (Callback_ptr cb) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
   /// Not part of the CORBA interface. This method is called
   /// by our special orb event loop in server main().

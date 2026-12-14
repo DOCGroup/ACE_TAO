@@ -18,9 +18,9 @@
 class test_i : public POA_test
 {
 public:
-  void deactivate_self ();
+  void deactivate_self () override;
 
-  PortableServer::POA_ptr _default_POA ();
+  PortableServer::POA_ptr _default_POA () override;
 
   PortableServer::POA_var poa_;
 

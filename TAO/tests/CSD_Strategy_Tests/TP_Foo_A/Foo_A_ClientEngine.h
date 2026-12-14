@@ -19,9 +19,9 @@ class CSD_TP_Foo_A_Export Foo_A_ClientEngine : public ClientEngine
 {
 public:
   Foo_A_ClientEngine(Foo_A_ptr obj, unsigned  client_id = 0);
-  virtual ~Foo_A_ClientEngine() = default;
+  ~Foo_A_ClientEngine() override = default;
 
-  virtual bool execute();
+  bool execute() override;
 
   static void expected_results(Foo_A_Statistics& stats);
 

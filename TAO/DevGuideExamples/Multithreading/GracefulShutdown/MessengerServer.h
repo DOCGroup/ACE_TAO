@@ -51,7 +51,7 @@ public:
       {
       }
 
-    virtual int svc()
+    int svc() override
       {
         char c;
         std::cin.get (c);

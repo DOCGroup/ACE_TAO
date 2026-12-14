@@ -55,18 +55,18 @@ public:
   {
   }
 
-  ~Handler ()
+  ~Handler () override
   {
     this->reactor (0);
   }
 
-  ACE_HANDLE get_handle () const
+  ACE_HANDLE get_handle () const override
   {
     return this->pipe_.read_handle ();
   }
 
   int handle_close (ACE_HANDLE,
-                    ACE_Reactor_Mask close_mask)
+                    ACE_Reactor_Mask close_mask) override
   {
     ACE_DEBUG ((LM_DEBUG,
                 "Handler::handle_close called with mask = %d\n",
@@ -74,7 +74,7 @@ public:
     return 0;
   }
 
-  int handle_input (ACE_HANDLE)
+  int handle_input (ACE_HANDLE) override
   {
     ACE_DEBUG ((LM_DEBUG, "Handler::handle_input\n"));
 
@@ -82,7 +82,7 @@ public:
     return -1;
   }
 
-  int handle_output (ACE_HANDLE handle)
+  int handle_output (ACE_HANDLE handle) override
   {
     ACE_UNUSED_ARG (handle);
     ACE_DEBUG ((LM_DEBUG, "Handler::handle_output\n"));
@@ -115,18 +115,18 @@ public:
   {
   }
 
-  ~Different_Handler ()
+  ~Different_Handler () override
   {
     this->reactor (0);
   }
 
-  ACE_HANDLE get_handle () const
+  ACE_HANDLE get_handle () const override
   {
     return this->pipe_.read_handle ();
   }
 
   int handle_close (ACE_HANDLE handle,
-                    ACE_Reactor_Mask close_mask)
+                    ACE_Reactor_Mask close_mask) override
   {
     ACE_UNUSED_ARG (handle);
     ACE_DEBUG ((LM_DEBUG,
@@ -135,7 +135,7 @@ public:
     return 0;
   }
 
-  int handle_input (ACE_HANDLE handle)
+  int handle_input (ACE_HANDLE handle) override
   {
     ACE_UNUSED_ARG (handle);
     ACE_DEBUG ((LM_DEBUG, "Different_Handler::handle_input\n"));
@@ -148,7 +148,7 @@ public:
     return 0;
   }
 
-  int handle_output (ACE_HANDLE handle)
+  int handle_output (ACE_HANDLE handle) override
   {
     ACE_UNUSED_ARG (handle);
     ACE_DEBUG ((LM_DEBUG, "Different_Handler::handle_output\n"));

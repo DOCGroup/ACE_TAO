@@ -21,7 +21,7 @@ class test_i :
 public:
   test_i (test_i *other);
 
-  ~test_i ();
+  ~test_i () override;
 
   test_i *other_;
 };

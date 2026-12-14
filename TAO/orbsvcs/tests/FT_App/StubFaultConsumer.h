@@ -37,7 +37,7 @@ public:
   virtual ~StubFaultConsumer ();
 
 
-  ::PortableServer::POA_ptr _default_POA ();
+  ::PortableServer::POA_ptr _default_POA () override;
   ::PortableServer::ObjectId objectId()const;
 
   /**
@@ -73,14 +73,14 @@ public:
 public:
     ////////////////
     // CORBA methods
-    virtual void push_structured_event(
-      const CosNotification::StructuredEvent &notification);
+    void push_structured_event(
+      const CosNotification::StructuredEvent &notification) override;
 
-   virtual void offer_change (
+   void offer_change (
         const CosNotification::EventTypeSeq & added,
-        const CosNotification::EventTypeSeq & removed);
+        const CosNotification::EventTypeSeq & removed) override;
 
-   virtual void disconnect_structured_push_consumer();
+   void disconnect_structured_push_consumer() override;
 
   ////////////////////
   // Forbidden methods

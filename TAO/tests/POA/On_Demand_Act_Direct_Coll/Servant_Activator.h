@@ -28,14 +28,14 @@ public:
    * that is not currently active.
    */
   PortableServer::Servant incarnate (const PortableServer::ObjectId &oid,
-                                     PortableServer::POA_ptr poa);
+                                     PortableServer::POA_ptr poa) override;
 
   /// This method is invoked whenever a test object is deactivated.
   void etherealize (const PortableServer::ObjectId &oid,
                     PortableServer::POA_ptr adapter,
                     PortableServer::Servant servant,
                     CORBA::Boolean cleanup_in_progress,
-                    CORBA::Boolean remaining_activations);
+                    CORBA::Boolean remaining_activations) override;
 
 private:
   /// A reference to the ORB.

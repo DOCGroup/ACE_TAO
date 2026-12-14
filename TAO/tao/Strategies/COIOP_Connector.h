@@ -47,7 +47,7 @@ public:
   TAO_COIOP_Connector ();
 
   /// Destructor.
-  ~TAO_COIOP_Connector () = default;
+  ~TAO_COIOP_Connector () override = default;
 
   /**
    * @name The TAO_Connector Methods

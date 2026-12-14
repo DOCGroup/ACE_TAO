@@ -47,7 +47,7 @@ public:
   int run ();
 
   /// Handle the user input.
-  virtual int handle_input (ACE_HANDLE);
+  int handle_input (ACE_HANDLE) override;
 
 private:
   /// Parse the command line arguments.

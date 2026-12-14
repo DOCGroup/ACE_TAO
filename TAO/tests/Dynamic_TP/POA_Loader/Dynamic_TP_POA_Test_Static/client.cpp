@@ -70,7 +70,7 @@ public:
     target_ (Test::Hello::_duplicate(h))
   {}
 
-  int svc ();
+  int svc () override;
 
   int replies_;
   int nis_;

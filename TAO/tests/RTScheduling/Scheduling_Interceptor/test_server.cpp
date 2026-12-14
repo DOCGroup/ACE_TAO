@@ -16,14 +16,14 @@ public:
   {
   }
 
-  virtual void one_way (const char * message)
+  void one_way (const char * message) override
   {
     ACE_DEBUG ((LM_DEBUG,
                 "One-Way Message = %s\n",
                 message));
   }
 
-  virtual char * two_way (const char * message)
+  char * two_way (const char * message) override
   {
     ACE_DEBUG ((LM_DEBUG,
                 "Two-Way Message = %s\n",
@@ -39,7 +39,7 @@ public:
   }
 
   //FUZZ: disable check_for_lack_ACE_OS
-  virtual void shutdown ()
+  void shutdown () override
   {
     orb_->shutdown ();
   }

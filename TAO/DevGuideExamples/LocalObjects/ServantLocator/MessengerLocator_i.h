@@ -12,17 +12,17 @@ class Messenger_Locator_i : public PortableServer::ServantLocator,
   Messenger_Locator_i();
 
   // Preinvoke function
-  virtual PortableServer::Servant preinvoke (const PortableServer::ObjectId &oid,
+  PortableServer::Servant preinvoke (const PortableServer::ObjectId &oid,
                                              PortableServer::POA_ptr poa,
                                              const char * operation,
-                                             void * & cookie);
+                                             void * & cookie) override;
 
   // Postinvoke function
-  virtual void postinvoke (const PortableServer::ObjectId & oid,
+  void postinvoke (const PortableServer::ObjectId & oid,
                            PortableServer::POA_ptr poa,
                            const char * operation,
                            void * cookie,
-                           PortableServer::Servant servant);
+                           PortableServer::Servant servant) override;
 };
 
 #endif

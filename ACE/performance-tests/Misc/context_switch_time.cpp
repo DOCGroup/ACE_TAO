@@ -74,9 +74,9 @@ class Low_Priority_Null_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
   Low_Priority_Null_Task ();
-  virtual ~Low_Priority_Null_Task ();
+  ~Low_Priority_Null_Task () override;
 
-  virtual int svc ();
+  int svc () override;
 
   // Called by other task:  it returns when this task is ready to
   // continue.
@@ -160,9 +160,9 @@ class Suspend_Resume_Test : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
   Suspend_Resume_Test (const ACE_UINT32 iterations);
-  virtual ~Suspend_Resume_Test ();
+  ~Suspend_Resume_Test () override;
 
-  virtual int svc ();
+  int svc () override;
 
   ACE_hrtime_t elapsed_time () const { return elapsed_time_; }
 private:
@@ -262,9 +262,9 @@ class High_Priority_Simple_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
   High_Priority_Simple_Task ();
-  virtual ~High_Priority_Simple_Task ();
+  ~High_Priority_Simple_Task () override;
 
-  virtual int svc ();
+  int svc () override;
 
   // called by other task:  it returns when this task is ready to
   // continue
@@ -369,9 +369,9 @@ class Ping_Suspend_Resume_Test : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
   Ping_Suspend_Resume_Test (const ACE_UINT32 iterations);
-  virtual ~Ping_Suspend_Resume_Test ();
+  ~Ping_Suspend_Resume_Test () override;
 
-  virtual int svc ();
+  int svc () override;
 
   ACE_hrtime_t elapsed_time () const { return elapsed_time_; }
 private:
@@ -496,9 +496,9 @@ class Yield_Test : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
   Yield_Test (const ACE_UINT32 iterations);
-  virtual ~Yield_Test ();
+  ~Yield_Test () override;
 
-  virtual int svc ();
+  int svc () override;
 
   ACE_hrtime_t elapsed_time () const { return elapsed_time_; }
 private:
@@ -723,9 +723,9 @@ public:
   High_Priority_Synchronized_Task (ACE_Thread_Semaphore &sem,
                                    ACE_Thread_Mutex &mutex,
                                    ACE_High_Res_Timer &timer);
-  virtual ~High_Priority_Synchronized_Task ();
+  ~High_Priority_Synchronized_Task () override;
 
-  virtual int svc ();
+  int svc () override;
 
   /// Called by other task:  it returns when this task is ready to
   /// continue
@@ -892,9 +892,9 @@ class Synchronized_Suspend_Resume_Test : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
   Synchronized_Suspend_Resume_Test (const ACE_UINT32 iterations);
-  virtual ~Synchronized_Suspend_Resume_Test ();
+  ~Synchronized_Suspend_Resume_Test () override;
 
-  virtual int svc ();
+  int svc () override;
 
   ACE_UINT32 average_context_switch_time ();
 

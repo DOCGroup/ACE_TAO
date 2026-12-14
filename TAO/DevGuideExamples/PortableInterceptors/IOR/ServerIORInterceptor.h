@@ -7,19 +7,19 @@ public virtual PortableInterceptor::IORInterceptor_3_0,
 public virtual ::CORBA::LocalObject
 {
  public:
-  virtual char * name ();
+  char * name () override;
 
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual void establish_components (PortableInterceptor::IORInfo_ptr info);
+  void establish_components (PortableInterceptor::IORInfo_ptr info) override;
 
-  virtual void components_established (PortableInterceptor::IORInfo_ptr info);
+  void components_established (PortableInterceptor::IORInfo_ptr info) override;
 
-  virtual void adapter_manager_state_changed (
+  void adapter_manager_state_changed (
     const char* id,
-    PortableInterceptor::AdapterState state);
+    PortableInterceptor::AdapterState state) override;
 
-  virtual void adapter_state_changed (
+  void adapter_state_changed (
     const PortableInterceptor::ObjectReferenceTemplateSeq& templates,
-    PortableInterceptor::AdapterState state);
+    PortableInterceptor::AdapterState state) override;
 };

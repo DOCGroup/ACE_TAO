@@ -13,8 +13,8 @@ class CB : public ACE_Event_Handler
 public:
   CB (int id) : id_(id) { }
 
-  virtual int handle_timeout (const ACE_Time_Value &,
-                              const void *arg)
+  int handle_timeout (const ACE_Time_Value &,
+                              const void *arg) override
   {
     ACE_TRACE ("CB::handle_timeout");
 

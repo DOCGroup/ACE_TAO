@@ -38,26 +38,26 @@ namespace Kokyu
     DSRT_Direct_Dispatcher_Impl &operator= (const DSRT_Direct_Dispatcher_Impl &) = delete;
     DSRT_Direct_Dispatcher_Impl &operator= (DSRT_Direct_Dispatcher_Impl &&) = delete;
 
-    int init_i (const DSRT_ConfigInfo&);
+    int init_i (const DSRT_ConfigInfo&) override;
 
     /// Schedule a thread dynamically based on the qos info supplied.
-    int schedule_i (Guid_t, const DSRT_QoSDescriptor&);
+    int schedule_i (Guid_t, const DSRT_QoSDescriptor&) override;
 
     /// Update the schedule for a thread. This could alter the current
     /// schedule.
-    int update_schedule_i (Guid_t, const DSRT_QoSDescriptor&);
+    int update_schedule_i (Guid_t, const DSRT_QoSDescriptor&) override;
 
     /// Inform the scheduler that the caller thread is about to
     /// block. This could alter the current schedule.
-    int update_schedule_i (Guid_t, Block_Flag_t);
+    int update_schedule_i (Guid_t, Block_Flag_t) override;
 
     /// Cancel the schedule for a thread. This could alter the current
     /// schedule.
-    int cancel_schedule_i (Guid_t);
+    int cancel_schedule_i (Guid_t) override;
 
     /// Shut down the dispatcher. The dispatcher will stop processing
     /// requests.
-    int shutdown_i ();
+    int shutdown_i () override;
 
   private:
     using cond_lock_t = ACE_SYNCH_MUTEX;
@@ -68,7 +68,7 @@ namespace Kokyu
     cond_t sched_queue_modified_cond_;
 
   private:
-    int svc ();
+    int svc () override;
   };
 }
 

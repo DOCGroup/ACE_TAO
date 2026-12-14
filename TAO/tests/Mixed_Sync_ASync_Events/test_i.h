@@ -27,15 +27,15 @@ public:
 
   void set_opponent (A::Test_ptr opp);
 
-  virtual void request (
+  void request (
     ::A::RequestMode mode,
     ::CORBA::ULong & counter,
-    ::A::FollowUp_out follow_up);
+    ::A::FollowUp_out follow_up) override;
 
-  virtual void report (
-    const char * msg);
+  void report (
+    const char * msg) override;
 
-  void shutdown ();
+  void shutdown () override;
 
 private:
   CORBA::ORB_var orb_;
@@ -63,10 +63,10 @@ public:
 
   void set_reply_handler (A::AMI_TestHandler_ptr rh);
 
-  virtual int handle_timeout (const ACE_Time_Value &tv,
-                              const void *arg);
+  int handle_timeout (const ACE_Time_Value &tv,
+                              const void *arg) override;
 
-  virtual int handle_exception (ACE_HANDLE fc = ACE_INVALID_HANDLE);
+  int handle_exception (ACE_HANDLE fc = ACE_INVALID_HANDLE) override;
 
   void handle_followup (A::FollowUp fup, CORBA::ULong counter);
 
@@ -94,18 +94,18 @@ public:
       CORBA::ULong max_count,
       A::RunMode mode);
 
-  virtual void request (
+  void request (
     ::CORBA::ULong counter,
-    ::A::FollowUp follow_up);
+    ::A::FollowUp follow_up) override;
 
-  virtual void request_excep (
-    ::Messaging::ExceptionHolder * excep_holder);
+  void request_excep (
+    ::Messaging::ExceptionHolder * excep_holder) override;
 
   virtual void report (
     void);
 
-  virtual void report_excep (
-    ::Messaging::ExceptionHolder * excep_holder);
+  void report_excep (
+    ::Messaging::ExceptionHolder * excep_holder) override;
 
   TestHandler& test_handler () { return this->evh_; }
 

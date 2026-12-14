@@ -30,7 +30,7 @@ public:
   Life_Cycle_Service_i (Life_Cycle_Service_i &&) = delete;
   Life_Cycle_Service_i &operator= (Life_Cycle_Service_i const &) = delete;
   Life_Cycle_Service_i &operator= (Life_Cycle_Service_i &&) = delete;
-  ~Life_Cycle_Service_i ();
+  ~Life_Cycle_Service_i () override;
 
   /// Returns true if the Generic Factory is able to forward a request
   /// for creating an object described by the <factory_key>.
@@ -47,7 +47,7 @@ public:
   void register_factory (char const * name,
                          char const * location,
                          char const * description,
-                         CORBA::Object_ptr object);
+                         CORBA::Object_ptr object) override;
 
   // Registers a factory with specified properties
 

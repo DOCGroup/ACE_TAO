@@ -35,14 +35,14 @@ public:
   TAO_Notify_Proxy_T ();
 
   /// Destructor
-  ~TAO_Notify_Proxy_T ();
+  ~TAO_Notify_Proxy_T () override;
 
   /// Implements TAO_Notify_Object::servant method.
   virtual PortableServer::Servant servant ();
 
   /// ServantBase refcount methods.
-  virtual void _add_ref ();
-  virtual void _remove_ref ();
+  void _add_ref () override;
+  void _remove_ref () override;
 
   virtual void validate_event_qos (
     const CosNotification::QoSProperties & required_qos,

@@ -6,7 +6,7 @@ class NodeFactory : public CORBA::ValueFactoryBase
 {
  public:
   static void register_new_factory(CORBA::ORB& orb);
-  virtual CORBA::ValueBase* create_for_unmarshal();
+  CORBA::ValueBase* create_for_unmarshal() override;
 };
 
 
@@ -14,7 +14,7 @@ class BoxedValueFactory : public CORBA::ValueFactoryBase
 {
  public:
   static void register_new_factory(CORBA::ORB& orb);
-  virtual CORBA::ValueBase* create_for_unmarshal();
+  CORBA::ValueBase* create_for_unmarshal() override;
 };
 
 
@@ -22,7 +22,7 @@ class BaseValueFactory : public CORBA::ValueFactoryBase
 {
  public:
   static void register_new_factory(CORBA::ORB& orb);
-  virtual CORBA::ValueBase* create_for_unmarshal();
+  CORBA::ValueBase* create_for_unmarshal() override;
 };
 
 
@@ -30,14 +30,14 @@ class TValueFactory : public CORBA::ValueFactoryBase
 {
  public:
   static void register_new_factory(CORBA::ORB& orb);
-  virtual CORBA::ValueBase* create_for_unmarshal();
+  CORBA::ValueBase* create_for_unmarshal() override;
 };
 
 class ConfigValueFactory : public CORBA::ValueFactoryBase
 {
  public:
   static void register_new_factory(CORBA::ORB& orb);
-  virtual CORBA::ValueBase* create_for_unmarshal();
+  CORBA::ValueBase* create_for_unmarshal() override;
 };
 
 class ConfigValueImpl : public ::OBV_demo::value::idl::ConfigValue

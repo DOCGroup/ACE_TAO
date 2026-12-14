@@ -28,14 +28,14 @@ public:
   /// Constructor.
   test_i (CORBA::ORB_ptr orb);
 
-  virtual void op ();
+  void op () override;
 
   /// Shutdown the ORB.
-  virtual void shutdown ();
+  void shutdown () override;
 
 protected:
   /// Destructor.
-  ~test_i ();
+  ~test_i () override;
 
 private:
   /// Pseudo-reference to the ORB.

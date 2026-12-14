@@ -41,7 +41,7 @@ public:
   enum {persistence_code = 2};
 
   /// Destructor
-  virtual ~TAO_Notify_Method_Request_Lookup ();
+  ~TAO_Notify_Method_Request_Lookup () override;
 
   /// Static method used to reconstruct a Method Request Dispatch
   static TAO_Notify_Method_Request_Lookup_Queueable * unmarshal (
@@ -60,7 +60,7 @@ protected:
   int execute_i ();
 
   ///= TAO_ESF_Worker method
-  virtual void work (TAO_Notify_ProxySupplier* proxy_supplier);
+  void work (TAO_Notify_ProxySupplier* proxy_supplier) override;
 
 protected:
   /// The Proxy
@@ -90,7 +90,7 @@ public:
     TAO_Notify_ProxyConsumer * proxy_consumer);
 
   /// Destructor
-  virtual ~TAO_Notify_Method_Request_Lookup_Queueable ();
+  ~TAO_Notify_Method_Request_Lookup_Queueable () override;
 
   /// Execute the Request
   int execute () override;
@@ -118,7 +118,7 @@ public:
     TAO_Notify_ProxyConsumer* proxy_consumer);
 
   /// Destructor
-  virtual ~TAO_Notify_Method_Request_Lookup_No_Copy ();
+  ~TAO_Notify_Method_Request_Lookup_No_Copy () override;
 
   /// Execute the Request
   int execute () override;

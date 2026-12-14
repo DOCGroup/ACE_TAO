@@ -34,13 +34,13 @@ public:
   TAO_Notify_Supplier (TAO_Notify_ProxyConsumer* proxy);
 
   /// Destructor
-  virtual ~TAO_Notify_Supplier ();
+  ~TAO_Notify_Supplier () override;
 
   /// Access Specific Proxy.
   TAO_Notify_ProxyConsumer* proxy_consumer ();
 
   /// Access Base Proxy.
-  virtual TAO_Notify_Proxy* proxy ();
+  TAO_Notify_Proxy* proxy () override;
 
   virtual CORBA::Object_ptr get_supplier () = 0;
 
@@ -48,8 +48,8 @@ public:
 
 protected:
   /// Dispatch updates implementation.
-  virtual void dispatch_updates_i (const CosNotification::EventTypeSeq& added,
-                                   const CosNotification::EventTypeSeq& removed);
+  void dispatch_updates_i (const CosNotification::EventTypeSeq& added,
+                                   const CosNotification::EventTypeSeq& removed) override;
 
   /// The proxy that we associate with.
   TAO_Notify_ProxyConsumer* proxy_;

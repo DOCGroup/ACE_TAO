@@ -19,11 +19,11 @@ public:
   ClientTask(Foo_ptr foo,
               Callback_ptr callback);
 
-  virtual ~ClientTask();
+  ~ClientTask() override;
 
   virtual int open(void* x = 0);
-  virtual int svc();
-  virtual int close(u_long);
+  int svc() override;
+  int close(u_long) override;
 
 private:
   Foo_var foo_;

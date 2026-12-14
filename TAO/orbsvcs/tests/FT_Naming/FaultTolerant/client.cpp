@@ -37,15 +37,15 @@ public:
   My_Test_Object (CORBA::Short id = 0);
   // Constructor.
 
-  ~My_Test_Object ();
+  ~My_Test_Object () override;
   // Destructor.
 
   // = Interface implementation accessor methods.
 
-  void id (CORBA::Short id);
+  void id (CORBA::Short id) override;
   // Sets id.
 
-  CORBA::Short id ();
+  CORBA::Short id () override;
   // Gets id.
 
 private:

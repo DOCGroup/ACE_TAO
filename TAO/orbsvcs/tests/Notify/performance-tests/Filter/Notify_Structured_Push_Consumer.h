@@ -22,7 +22,7 @@ public:
                         const char* name,
                         unsigned int expected,
                         Notify_Test_Client& client);
-  ~Notify_Structured_Push_Consumer ();
+  ~Notify_Structured_Push_Consumer () override;
 
   void _connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin);
 

@@ -14,19 +14,19 @@ class bug2926_Export DllORB: public ACE_Task_Base
 {
 public:
   DllORB ();
-  virtual ~DllORB ();
+  ~DllORB () override;
 
   inline CORBA::ORB_ptr orb () const
   {
     return CORBA::ORB::_duplicate (mv_orb_.in ());
   }
 
-  virtual int init (int argc, ACE_TCHAR *argv[]);
+  int init (int argc, ACE_TCHAR *argv[]) override;
 
-  virtual int fini ();
+  int fini () override;
 
 protected:
-  virtual int svc ();
+  int svc () override;
 
 private:
   unsigned int                   failPrePostInit_;

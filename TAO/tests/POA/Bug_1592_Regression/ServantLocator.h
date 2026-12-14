@@ -44,23 +44,23 @@ public:
   /// Constructor.
   ServantLocator (CORBA::ORB_ptr orb);
 
-  virtual PortableServer::Servant preinvoke (
+  PortableServer::Servant preinvoke (
       const PortableServer::ObjectId & oid,
       PortableServer::POA_ptr adapter,
       const char * operation,
-      PortableServer::ServantLocator::Cookie & the_cookie);
+      PortableServer::ServantLocator::Cookie & the_cookie) override;
 
-  virtual void postinvoke (
+  void postinvoke (
       const PortableServer::ObjectId & oid,
       PortableServer::POA_ptr adapter,
       const char * operation,
       PortableServer::ServantLocator::Cookie the_cookie,
-      PortableServer::Servant the_servant);
+      PortableServer::Servant the_servant) override;
 
   bool error_status_;
 protected:
   /// Destructor.
-  ~ServantLocator ();
+  ~ServantLocator () override;
 
 private:
   /// Pseudo-reference to the ORB.

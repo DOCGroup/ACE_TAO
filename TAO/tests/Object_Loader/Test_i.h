@@ -25,11 +25,11 @@ public:
   /// ctor
   Test_i (PortableServer::POA_ptr poa);
 
-  CORBA::Long instance_count ();
+  CORBA::Long instance_count () override;
 
-  void destroy ();
+  void destroy () override;
 
-  PortableServer::POA_ptr _default_POA ();
+  PortableServer::POA_ptr _default_POA () override;
 
 private:
   /// The default POA used for this object

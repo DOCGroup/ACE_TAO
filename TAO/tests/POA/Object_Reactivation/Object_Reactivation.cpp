@@ -50,7 +50,7 @@ class test_i : public POA_test
 public:
   test_i (ACE_Auto_Event &event);
 
-  void deactivate_self ();
+  void deactivate_self () override;
 
 private:
   ACE_Auto_Event &event_;
@@ -95,7 +95,7 @@ public:
              PortableServer::Servant servant,
              const ACE_CString &task_id,
              const PortableServer::ObjectId &id);
-  int svc ();
+  int svc () override;
 
 private:
   test_var test_;
@@ -162,7 +162,7 @@ class Deactivator : public ACE_Task_Base
 {
 public:
   Deactivator (test_ptr t);
-  int svc ();
+  int svc () override;
 
 private:
   test_var test_;

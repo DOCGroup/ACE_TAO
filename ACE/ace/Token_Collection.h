@@ -152,9 +152,9 @@ public:
    * value, etc.  Returns: 0 on success, -1 on failure with @c errno ==
    * problem.
    */
-  virtual int renew (int requeue_position = 0,
+  int renew (int requeue_position = 0,
                      ACE_Synch_Options &options =
-                     ACE_Synch_Options::defaults);
+                     ACE_Synch_Options::defaults) override;
 
 
   /// Renew the token corresponding to @a token_name.  The other
@@ -171,8 +171,8 @@ public:
    * value, etc.  Returns: 0 on success, -1 on failure with @c errno ==
    * problem.
    */
-  virtual int release (ACE_Synch_Options &options =
-                       ACE_Synch_Options::defaults);
+  int release (ACE_Synch_Options &options =
+                       ACE_Synch_Options::defaults) override;
 
 
   /// Release the token corresponding to <token_name>.  The other
@@ -188,7 +188,7 @@ public:
 
   /// Return the name of the collection.  Not very functionally
   /// important, but sometimes a useful debugging tool.
-  virtual const ACE_TCHAR *name () const;
+  const ACE_TCHAR *name () const override;
 
 protected:
   using TOKEN_NAME = ACE_Token_Name;
@@ -207,8 +207,8 @@ protected:
 
   // = I'm not sure what these mean, but they have to be defined since they're
   //   pure virtual in ACE_Token_Proxy.
-  virtual ACE_Token_Proxy *clone () const;
-  virtual ACE_Tokens *create_token (const ACE_TCHAR *name);
+  ACE_Token_Proxy *clone () const override;
+  ACE_Tokens *create_token (const ACE_TCHAR *name) override;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

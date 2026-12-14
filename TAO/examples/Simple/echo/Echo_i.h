@@ -31,16 +31,16 @@ public:
   Echo_i () = default;
 
   /// Destructor.
-  virtual ~Echo_i () = default;
+  ~Echo_i () override = default;
 
   /// Return the mesg string back from the server.
-  virtual Echo::List *echo_list (const char *mesg);
+  Echo::List *echo_list (const char *mesg) override;
 
   /// Return the mesg string back from the server.
-  virtual char *echo_string (const char *mesg);
+  char *echo_string (const char *mesg) override;
 
   /// Shutdown the server.
-  virtual void shutdown ();
+  void shutdown () override;
 
   /// Set the ORB pointer.
   void orb (CORBA::ORB_ptr o);

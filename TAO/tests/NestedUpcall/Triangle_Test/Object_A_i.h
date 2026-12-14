@@ -28,13 +28,13 @@ public:
   Object_A_i ();
 
   /// Destructor.
-  virtual ~Object_A_i ();
+  ~Object_A_i () override;
 
-  virtual void foo (Initiator_ptr theInitiator_ptr);
+  void foo (Initiator_ptr theInitiator_ptr) override;
 
-  virtual void finish ();
+  void finish () override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
   unsigned long finish_two_way_call_;
 };

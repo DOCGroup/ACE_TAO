@@ -43,7 +43,7 @@ public:
   explicit TAO_DynStruct_i (CORBA::Boolean allow_truncation=true);
 
   /// Destructor.
-  ~TAO_DynStruct_i () = default;
+  ~TAO_DynStruct_i () override = default;
 
   /// Initialize using just a TypeCode.
   void init (CORBA::TypeCode_ptr tc);

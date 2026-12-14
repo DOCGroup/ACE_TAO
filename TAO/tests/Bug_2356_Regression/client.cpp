@@ -57,7 +57,7 @@ public:
   Handler () = default;
 
   /// Destructor.
-  ~Handler () = default;
+  ~Handler () override = default;
 
   Handler (Handler const &) = delete;
   Handler &operator= (Handler const &) = delete;

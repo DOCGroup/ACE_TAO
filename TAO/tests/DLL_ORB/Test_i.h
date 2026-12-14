@@ -29,10 +29,10 @@ public:
 
   /// Simple two-way operation used to excercise the ORB transport
   /// internals.
-  virtual void invoke_me ();
+  void invoke_me () override;
 
   /// Shutdown the ORB.
-  virtual void shutdown ();
+  void shutdown () override;
 
   /// Set the ORB to be shutdown by the shutdown() method in this
   /// class.

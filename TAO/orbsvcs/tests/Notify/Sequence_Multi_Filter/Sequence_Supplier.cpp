@@ -40,12 +40,12 @@ public:
   {
   }
 
-  void go ()
+  void go () override
   {
     started_ = true;
   }
 
-  void done ()
+  void done () override
   {
     started_ = false;
   }
@@ -74,7 +74,7 @@ private:
 class Supplier_Client : public Notify_Test_Client
 {
 public:
-  virtual int parse_args (int argc, ACE_TCHAR *argv[]);
+  int parse_args (int argc, ACE_TCHAR *argv[]) override;
 };
 
 int

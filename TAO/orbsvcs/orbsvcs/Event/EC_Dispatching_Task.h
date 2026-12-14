@@ -135,7 +135,7 @@ public:
                            ACE_Allocator *mb_allocator = nullptr);
 
   /// Destructor
-  virtual ~TAO_EC_Dispatch_Command ();
+  ~TAO_EC_Dispatch_Command () override;
 
   /// Command callback
   virtual int execute () = 0;

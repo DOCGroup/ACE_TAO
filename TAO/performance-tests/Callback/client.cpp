@@ -31,7 +31,7 @@ public:
   int done ();
 
   /// Run the experiment
-  int svc ();
+  int svc () override;
 
 private:
   /// The consumer

@@ -107,9 +107,9 @@ class Thread_Mutex_Derived : public Mutex_Base
 {
 public:
   Thread_Mutex_Derived ();
-  virtual ~Thread_Mutex_Derived ();
-  virtual int acquire ();
-  virtual int release ();
+  ~Thread_Mutex_Derived () override;
+  int acquire () override;
+  int release () override;
 
 private:
   ACE_mutex_t mutex_;

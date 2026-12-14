@@ -15,10 +15,10 @@ class ClientApp : public TestAppBase
 {
   public:
     ClientApp();
-    virtual ~ClientApp();
+    ~ClientApp() override;
 
   protected:
-    virtual int run_i(int argc, ACE_TCHAR* argv[]);
+    int run_i(int argc, ACE_TCHAR* argv[]) override;
 
 
   private:

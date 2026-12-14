@@ -47,14 +47,14 @@ public:
   void send_event (const CORBA::Any &data);
 
   /// The POA_CosEventComm::PushSupplier method.
-  virtual void disconnect_push_supplier ();
+  void disconnect_push_supplier () override;
 
   /// Sends the events to the EC.
   void run ();
 
   // = Multiple methods.
   /// Parses the command line arguments.
-  virtual int parse_args (int argc, ACE_TCHAR *argv []);
+  int parse_args (int argc, ACE_TCHAR *argv []) override;
 private:
   /// We talk to the EC using this proxy.
   CosEventChannelAdmin::ProxyPushConsumer_var consumer_proxy_;

@@ -31,7 +31,7 @@ class Test_Supplier : public ACE_Task<ACE_SYNCH>
 public:
   Test_Supplier (ECMS_Driver *driver);
 
-  int svc ();
+  int svc () override;
   // Run the test, just forwards to the driver
 
   void connect (const char* name,

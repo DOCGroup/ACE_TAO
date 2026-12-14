@@ -12,7 +12,7 @@ class My_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
   My_Task (int n);
-  virtual int svc ();
+  int svc () override;
 
   static void sleep_hook (void *);
 

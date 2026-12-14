@@ -24,13 +24,13 @@ public:
   Gadget_Part_Impl (Gadget_ptr owner, const char* name, int size);
 
   /// Destructor.
-  virtual ~Gadget_Part_Impl ();
+  ~Gadget_Part_Impl () override;
 
   /// Ask the part to print information about itself.
-  virtual void print_info ();
+  void print_info () override;
 
   /// Ask the part to remove itself from the gadget that contains it.
-  virtual void remove_from_owner ();
+  void remove_from_owner () override;
 
 private:
   /// The gadget that contains this part.

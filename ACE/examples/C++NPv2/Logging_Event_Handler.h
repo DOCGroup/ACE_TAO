@@ -27,21 +27,21 @@ public:
     : ACE_Event_Handler (reactor),
       logging_handler_ (log_file_) {};
 
-  virtual ~Logging_Event_Handler () {}; // No-op destructor.
+  ~Logging_Event_Handler () override {}; // No-op destructor.
 
   // Activate the object.
   virtual int open ();
 
   // Called by a reactor when logging events arrive.
-  virtual int handle_input (ACE_HANDLE = ACE_INVALID_HANDLE);
+  int handle_input (ACE_HANDLE = ACE_INVALID_HANDLE) override;
 
   // Called when this object is destroyed, e.g., when it's
   // removed from a reactor.
-  virtual int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
-                            ACE_Reactor_Mask = 0);
+  int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
+                            ACE_Reactor_Mask = 0) override;
 
   // Return socket handle of the contained <Logging_Handler>.
-  virtual ACE_HANDLE get_handle () const {
+  ACE_HANDLE get_handle () const override {
     // Need a non-const reference to call peer(), but that's
     // safe since we call a const method using it.
     Logging_Handler& h =

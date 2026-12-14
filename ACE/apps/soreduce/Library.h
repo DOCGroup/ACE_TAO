@@ -46,8 +46,8 @@ public:
   MPC_ACE_Dep_Lib (const ACE_CString& libname);
 
 protected:
-  virtual void write_baseprojects();
-  virtual void write_projectinfo();
+  void write_baseprojects() override;
+  void write_projectinfo() override;
 };
 
 // Generates mpc files for libTAO_subset.so
@@ -57,8 +57,8 @@ public:
   MPC_TAO_Lib (const ACE_CString& libname);
 
 protected:
-  virtual void write_baseprojects();
-  virtual void write_projectinfo();
+  void write_baseprojects() override;
+  void write_projectinfo() override;
 };
 
 // Generates makefiles for libs dependant on TAO.  This has a problem when
@@ -69,8 +69,8 @@ public:
   MPC_TAO_Dep_Lib (const ACE_CString& );
 
 protected:
-  virtual void write_baseprojects();
-  virtual void write_projectinfo();
+  void write_baseprojects() override;
+  void write_projectinfo() override;
 };
 
 //----------------------------------------------------------------------------

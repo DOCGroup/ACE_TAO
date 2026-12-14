@@ -13,7 +13,7 @@ public:
   {
   }
 
-  void operator() (int which_signal)
+  void operator() (int which_signal) override
   {
     ACE_DEBUG ((LM_DEBUG,
                 "shutting down on signal %d\n", which_signal));

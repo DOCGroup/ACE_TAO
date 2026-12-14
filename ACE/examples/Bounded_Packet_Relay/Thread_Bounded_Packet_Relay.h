@@ -66,19 +66,19 @@ public:
                              int logging = 0);
 
   /// Destructor.
-  virtual ~Text_Input_Device_Wrapper ();
+  ~Text_Input_Device_Wrapper () override;
 
   /**
    * Modifies device settings based on passed pointer to a u_long.
    * Turns logging on if u_long is non-zero, off if u_long is zero,
    * and does nothing if the pointer is null.
    */
-  virtual int modify_device_settings (void *logging);
+  int modify_device_settings (void *logging) override;
 
 protected:
   /// Creates a new message block, carrying data read from the
   /// underlying input device.
-  virtual ACE_Message_Block *create_input_message ();
+  ACE_Message_Block *create_input_message () override;
 
 private:
   /// Length of the buffer into which to "read".
@@ -126,7 +126,7 @@ public:
    * Turns logging on if u_long is non-zero, off if u_long is zero,
    * and does nothing if the pointer is null.
    */
-  virtual int modify_device_settings (void *logging);
+  int modify_device_settings (void *logging) override;
 
 private:
   /// This value holds the logging level.
@@ -158,10 +158,10 @@ public:
                    Thread_Bounded_Packet_Relay_Driver &timer_queue_driver);
 
   /// Destructor.
-  virtual ~User_Input_Task ();
+  ~User_Input_Task () override;
 
   /// This method runs the event loop in the new thread.
-  virtual int svc ();
+  int svc () override;
 
   // = Some helper methods.
 
@@ -235,7 +235,7 @@ public:
                     Thread_Timer_Queue &queue);
 
   /// Destructor.
-  virtual ~BPR_Handler_Base ();
+  ~BPR_Handler_Base () override;
 
   // = Command accessible entry points.
 
@@ -281,11 +281,11 @@ public:
                 Thread_Bounded_Packet_Relay_Driver &driver);
 
   /// Destructor.
-  virtual ~Send_Handler ();
+  ~Send_Handler () override;
 
   /// Call back hook.
-  virtual int handle_timeout (const ACE_Time_Value &current_time,
-                              const void *arg);
+  int handle_timeout (const ACE_Time_Value &current_time,
+                              const void *arg) override;
 
   /// Cancellation hook.
   virtual int cancelled ();
@@ -326,11 +326,11 @@ public:
                        Thread_Bounded_Packet_Relay_Driver &driver);
 
   /// Destructor.
-  virtual ~Termination_Handler ();
+  ~Termination_Handler () override;
 
   /// Call back hook.
-  virtual int handle_timeout (const ACE_Time_Value &current_time,
-                              const void *arg);
+  int handle_timeout (const ACE_Time_Value &current_time,
+                              const void *arg) override;
 
   /// Cancellation hook.
   virtual int cancelled ();
@@ -361,16 +361,16 @@ public:
   Thread_Bounded_Packet_Relay_Driver (Bounded_Packet_Relay *relay);
 
   /// Destructor.
-  virtual ~Thread_Bounded_Packet_Relay_Driver ();
+  ~Thread_Bounded_Packet_Relay_Driver () override;
 
   /// Displays the user menu.
-  virtual int display_menu ();
+  int display_menu () override;
 
   /// Initializes the driver.
-  virtual int init ();
+  int init () override;
 
   /// Run the driver.
-  virtual int run ();
+  int run () override;
 
 private:
   /// User input task, subclassed from ACE_Task.

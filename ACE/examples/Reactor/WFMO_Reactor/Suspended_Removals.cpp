@@ -20,7 +20,7 @@
 class Event_Handler : public ACE_Event_Handler
 {
 public:
-  ACE_HANDLE get_handle () const
+  ACE_HANDLE get_handle () const override
   {
     return this->event_.handle ();
   }

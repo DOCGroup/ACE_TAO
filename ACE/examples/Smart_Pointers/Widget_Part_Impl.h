@@ -24,10 +24,10 @@ public:
   Widget_Part_Impl (Widget *owner, const char* name, int size);
 
   /// Destructor.
-  virtual ~Widget_Part_Impl ();
+  ~Widget_Part_Impl () override;
 
   /// Ask the part to print information about itself.
-  virtual void print_info ();
+  void print_info () override;
 
   /// Ask the part to remove itself from the widget that contains it.
   virtual void remove_from_owner ();

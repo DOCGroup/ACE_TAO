@@ -35,11 +35,11 @@ public:
                          ACE_UINT32 burst_messages);
 
   /// Destructor
-  virtual ~UDP_PerformanceClient ();
+  ~UDP_PerformanceClient () override;
 
 private:
   // Runs in a separate thread.
-  virtual int svc ();
+  int svc () override;
 
 private:
   CORBA::ORB_var orb_;

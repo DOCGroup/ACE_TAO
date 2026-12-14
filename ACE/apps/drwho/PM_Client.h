@@ -21,10 +21,10 @@ class PM_Client : public Protocol_Manager
 {
 public:
   PM_Client ();
-  virtual ~PM_Client ();
+  ~PM_Client () override;
 
-  virtual int encode (char *packet, int &total_bytes) = 0;
-  virtual int decode (char *packet, int &total_bytes) = 0;
+  int encode (char *packet, int &total_bytes) override = 0;
+  int decode (char *packet, int &total_bytes) override = 0;
   virtual void process ();
 
 protected:
@@ -34,7 +34,7 @@ protected:
                                          const char *key_name1,
                                          const char *key_name2 = 0);
 
-  virtual Protocol_Record *insert_protocol_info (Protocol_Record &protocol_record);
+  Protocol_Record *insert_protocol_info (Protocol_Record &protocol_record) override;
 };
 
 #endif /* _PM_CLIENT_H */

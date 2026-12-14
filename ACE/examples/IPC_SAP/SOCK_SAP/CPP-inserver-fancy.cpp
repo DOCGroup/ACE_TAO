@@ -68,7 +68,7 @@ public:
   virtual int open (void * = 0);
   // Generic initialization method.
 
-  virtual int close (u_long);
+  int close (u_long) override;
   // Close down and delete this.
   //FUZZ: enable check_for_lack_ACE_OS
 
@@ -86,7 +86,7 @@ protected:
   // Hook method called by the <svc> template method to do the actual
   // protocol.  Must be overridden by the subclass.
 
-  virtual int svc ();
+  int svc () override;
   // Template method entry point into the handler task.
 
   virtual void print_results ();
@@ -111,7 +111,7 @@ public:
   // Constructor.
 
 private:
-  virtual int run ();
+  int run () override;
   // Template Method hook called by <svc>.
 };
 
@@ -123,10 +123,10 @@ public:
   // Constructor.
 
 private:
-  virtual int run ();
+  int run () override;
   // Template Method hook called by <svc>.
 
-  virtual void print_results ();
+  void print_results () override;
   // Print the results.
 };
 

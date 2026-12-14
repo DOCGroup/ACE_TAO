@@ -55,7 +55,7 @@ public:
               Thread_Timer_Queue_Test_Driver &timer_queue_driver);
 
   /// This method runs the event loop in the new thread.
-  virtual int svc ();
+  int svc () override;
 
   // = Some helper methods.
 
@@ -100,11 +100,11 @@ class ACE_Svc_Export Thread_Timer_Queue_Test_Driver : public Timer_Queue_Test_Dr
 {
 public:
   Thread_Timer_Queue_Test_Driver ();
-  ~Thread_Timer_Queue_Test_Driver ();
+  ~Thread_Timer_Queue_Test_Driver () override;
 
-  virtual int display_menu ();
-  virtual int init ();
-  virtual int run_test ();
+  int display_menu () override;
+  int init () override;
+  int run_test () override;
 
 private:
   /// Subclassed from ACE_Task.
@@ -123,15 +123,15 @@ class Handler : public ACE_Event_Handler
 {
 public:
   Handler (const ACE_Time_Value &expiration_time);
-  ~Handler ();
+  ~Handler () override;
 
   /// Store an "id" for the Handler, which is only use to print better
   /// messages.
   void set_id (int id);
 
   /// Call back hook.
-  virtual int handle_timeout (const ACE_Time_Value &current_time,
-                              const void *arg);
+  int handle_timeout (const ACE_Time_Value &current_time,
+                              const void *arg) override;
 
 private:
   /// Store the expected time of expiration, it is used to print a nice

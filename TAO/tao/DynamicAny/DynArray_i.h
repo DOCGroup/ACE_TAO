@@ -43,7 +43,7 @@ public:
   explicit TAO_DynArray_i (CORBA::Boolean allow_truncation=true);
 
   /// Destructor.
-  ~TAO_DynArray_i ();
+  ~TAO_DynArray_i () override;
 
   /// Initialize using just a TypeCode.
   void init (CORBA::TypeCode_ptr tc);

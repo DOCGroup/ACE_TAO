@@ -21,7 +21,7 @@ public:
                CORBA::Boolean result);
 
   /// Thread entry point
-  int svc ();
+  int svc () override;
 
 private:
   const ACE_TCHAR *input_;

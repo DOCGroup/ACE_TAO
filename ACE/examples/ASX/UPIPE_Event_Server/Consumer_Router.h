@@ -28,7 +28,7 @@ class Consumer_Handler
 {
 public:
   Consumer_Handler (ACE_Thread_Manager *tm = 0);
-  virtual int open (void *);
+  int open (void *) override;
 };
 
 class Consumer_Router : public CONSUMER_ROUTER
@@ -39,12 +39,12 @@ public:
 protected:
   // ACE_Task hooks..
   virtual int open (void *a = 0);
-  virtual int close (u_long flags = 0);
+  int close (u_long flags = 0) override;
   virtual int put (ACE_Message_Block *msg, ACE_Time_Value * = 0);
-  virtual int svc ();
+  int svc () override;
 
   // Dynamic linking hooks.
-  virtual int info (ACE_TCHAR **info_string, size_t length) const;
+  int info (ACE_TCHAR **info_string, size_t length) const override;
 };
 #endif /* ACE_HAS_THREADS */
 #endif /* _CONSUMER_ROUTER_H */

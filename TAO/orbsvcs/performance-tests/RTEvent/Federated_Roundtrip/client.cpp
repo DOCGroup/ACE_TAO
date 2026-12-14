@@ -49,9 +49,9 @@ public:
   //@{
   /** @name The Federated_Test::Peer methods
    */
-  virtual Federated_Test::Experiment_Results *
+  Federated_Test::Experiment_Results *
       run_experiment (CORBA::Long experiment_id,
-                      CORBA::Long iterations);
+                      CORBA::Long iterations) override;
   //@}
 
 private:

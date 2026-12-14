@@ -16,9 +16,9 @@ public:
 
   void callme(Test::Peer_ptr callback,
               CORBA::ULong max_depth,
-              Test::Payload const &);
-  void crash();
-  void noop();
+              Test::Payload const &) override;
+  void crash() override;
+  void noop() override;
 
 private:
   CORBA::ORB_var orb_;

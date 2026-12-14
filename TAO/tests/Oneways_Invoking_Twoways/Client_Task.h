@@ -22,7 +22,7 @@ public:
                Receiver_i * receiver_impl);
 
   /// Thread entry point
-  int svc ();
+  int svc () override;
 
 private:
   /// Reference to the test interface

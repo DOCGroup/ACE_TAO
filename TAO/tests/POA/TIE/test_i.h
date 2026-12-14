@@ -35,10 +35,10 @@ public:
        PortableServer::POA_ptr poa);
 
   // Simple doit method
-  virtual CORBA::Long doit ();
+  CORBA::Long doit () override;
 
   // Returns the Default POA of this Servant object
-  virtual PortableServer::POA_ptr _default_POA ();
+  PortableServer::POA_ptr _default_POA () override;
 
 protected:
   CORBA::Long value_;
@@ -58,10 +58,10 @@ public:
          PortableServer::POA_ptr poa);
 
     // Simple doit method
-    virtual CORBA::Long doit ();
+    CORBA::Long doit () override;
 
     // Returns the Default POA of this Servant object
-    virtual PortableServer::POA_ptr _default_POA ();
+    PortableServer::POA_ptr _default_POA () override;
 
   protected:
     CORBA::Long value_;
@@ -81,10 +81,10 @@ public:
            PortableServer::POA_ptr poa);
 
       // Simple doit method
-      virtual CORBA::Long doit ();
+      CORBA::Long doit () override;
 
       // Returns the Default POA of this Servant object
-      virtual PortableServer::POA_ptr _default_POA ();
+      PortableServer::POA_ptr _default_POA () override;
 
     protected:
       CORBA::Long value_;

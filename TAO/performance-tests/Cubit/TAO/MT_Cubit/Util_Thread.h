@@ -27,7 +27,7 @@ public:
                ACE_Thread_Manager *thr_mgr);
 
   /// The thread entry point function.
-  virtual int svc ();
+  int svc () override;
 
   /// Gets the number of computations the thread was able to perform.
   u_long get_number_of_computations ();

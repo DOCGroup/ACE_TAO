@@ -63,7 +63,7 @@ class ConnectDisconnect : public Notify_Test_Client
 public:
   // Initialization and termination code.
   ConnectDisconnect ();
-  virtual ~ConnectDisconnect ();
+  ~ConnectDisconnect () override;
 
   /// Keeps track of how many objects were destroyed.
   void on_entity_destroyed ();

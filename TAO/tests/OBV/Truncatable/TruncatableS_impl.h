@@ -27,39 +27,39 @@ public:
   /// ctor
   Test_impl (CORBA::ORB_ptr orb);
 
-  virtual void op1 (
+  void op1 (
         const char * id,
         ::OBV_TruncatableTest::BaseValue * iv,
         ::OBV_TruncatableTest::BaseValue_out ov,
-        char *& desc);
+        char *& desc) override;
 
-  virtual void op2 (
+  void op2 (
         ::OBV_TruncatableTest::TValue1 * iv,
         const char * id,
         ::OBV_TruncatableTest::TValue1_out ov,
-        char *& desc);
+        char *& desc) override;
 
-  virtual void op3 (
+  void op3 (
         const char * id,
         ::OBV_TruncatableTest::TValue4 * iv,
         ::OBV_TruncatableTest::TValue4_out ov,
-        char *& desc);
+        char *& desc) override;
 
-  virtual ::OBV_TruncatableTest::BaseValue * op4 (
+  ::OBV_TruncatableTest::BaseValue * op4 (
       const char * id,
       ::OBV_TruncatableTest::TValue1 * iv1,
       ::CORBA::Short x,
       ::OBV_TruncatableTest::TValue4 * iv2,
       ::OBV_TruncatableTest::TValue4 * iv3,
       ::OBV_TruncatableTest::TValue1 * iv4,
-      char *& desc);
+      char *& desc) override;
 
-  virtual void op5 (const CORBA::Any& val,
+  void op5 (const CORBA::Any& val,
                     const char * id,
                     ::OBV_TruncatableTest::TValue1_out ov,
-                    char *& desc);
+                    char *& desc) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   /// The ORB

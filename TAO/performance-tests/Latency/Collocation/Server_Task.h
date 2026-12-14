@@ -23,7 +23,7 @@ public:
                ACE_Thread_Manager *thr_mgr);
 
   /// Thread entry point
-  int svc ();
+  int svc () override;
 
   //Test::Roundtrip_prt get_reference ();
   Test::Roundtrip * get_reference ();

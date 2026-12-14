@@ -61,7 +61,7 @@ class FooImpl : public POA_Test::Foo
 {
 public:
   FooImpl() = default;
-  ~FooImpl() = default;
+  ~FooImpl() override = default;
 
   //-----------------------------------------------------------
 
@@ -69,7 +69,7 @@ public:
     CORBA::Long a,
     CORBA::Long_out b,
     CORBA::Long &c
- )
+ ) override
   {
     ACE_DEBUG( (LM_INFO, ". in TestLong\n"));
     if (static_cast<CORBA::Long>(1) != a)
@@ -95,7 +95,7 @@ public:
     const char *a,
     CORBA::String_out b,
     char *&c
- )
+ ) override
   {
     ACE_DEBUG( (LM_INFO, ". in TestString\n"));
     if (0 == a)
@@ -141,7 +141,7 @@ public:
     const Test::MyNonVarStruct &a,
     Test::MyNonVarStruct_out b,
     Test::MyNonVarStruct &c
- )
+ ) override
   {
     Test::MyNonVarStruct
       newret;
@@ -178,7 +178,7 @@ public:
     const Test::MyVarStruct &a,
     Test::MyVarStruct_out b,
     Test::MyVarStruct &c
- )
+ ) override
   {
     ACE_DEBUG( (LM_INFO, ". in TestVarStruct\n"));
     if (0 == a.val.in())
@@ -240,7 +240,7 @@ public:
   Test::MyNonVarUnion TestNonVarUnion(
     const Test::MyNonVarUnion &a,
     Test::MyNonVarUnion_out b,
-    Test::MyNonVarUnion &c)
+    Test::MyNonVarUnion &c) override
   {
     Test::MyNonVarUnion
       newret;
@@ -287,7 +287,7 @@ public:
     const Test::MyVarUnion &a,
     Test::MyVarUnion_out b,
     Test::MyVarUnion &c
- )
+ ) override
   {
     ACE_DEBUG( (LM_INFO, ". in TestVarUnion\n") );
     if (static_cast<CORBA::Short>(1) != a._d())
@@ -336,7 +336,7 @@ public:
     const Test::MySeqOfLong &a,
     Test::MySeqOfLong_out b,
     Test::MySeqOfLong &c
- )
+ ) override
   {
     ACE_DEBUG( (LM_INFO, ". in TestSeqOfLong\n") );
     if (1u != a.length())
@@ -386,7 +386,7 @@ public:
     const CORBA::Any &a,
     CORBA::Any_out b,
     CORBA::Any &c
- )
+ ) override
   {
     ACE_DEBUG( (LM_INFO, ". in TestAny\n") );
     CORBA::Long aL;
@@ -510,7 +510,7 @@ public:
     CORBA::Object_ptr a,
     CORBA::Object_out b,
     CORBA::Object_ptr &c
-    )
+    ) override
   {
     b = CORBA::Object::_duplicate (a);
     return CORBA::Object::_duplicate (c);
@@ -519,7 +519,7 @@ public:
   //-----------------------------------------------------------
 
   void ShutdownServer(
- )
+ ) override
   {
     ACE_DEBUG( (LM_INFO, ". in ShutdownServer\n") );
     orb->shutdown(0);
@@ -532,18 +532,18 @@ public:
 class AnInterceptor : public PortableInterceptor::ServerRequestInterceptor
 {
 public:
-  char *name( )
+  char *name( ) override
   {
     return const_cast<char *>("");
   }
 
-  void destroy( )
+  void destroy( ) override
   {
   }
 
   void receive_request_service_contexts(
     PortableInterceptor::ServerRequestInfo_ptr
- )
+ ) override
   {
   }
   // Note this helper only deals with the types inserted into
@@ -705,7 +705,7 @@ public:
 
   void receive_request(
     PortableInterceptor::ServerRequestInfo_ptr ri
- )
+ ) override
   {
     ACE_DEBUG( (LM_INFO, "AnInterceptor::receive_request\n") );
     Dynamic::ParameterList
@@ -720,7 +720,7 @@ public:
   // be premiturely deleted before being sent back to the client.
   void send_reply(
     PortableInterceptor::ServerRequestInfo_ptr ri
- )
+ ) override
   {
     ACE_DEBUG( (LM_INFO, "AnInterceptor::send_reply\n") );
     Dynamic::ParameterList
@@ -735,12 +735,12 @@ public:
 
   void send_exception(
     PortableInterceptor::ServerRequestInfo_ptr
-  )
+  ) override
   {
   }
   void send_other(
     PortableInterceptor::ServerRequestInfo_ptr
- )
+ ) override
   {
   }
 };
@@ -757,13 +757,13 @@ public:
 
   void pre_init(
     PortableInterceptor::ORBInitInfo_ptr
- )
+ ) override
   {
   }
 
   void post_init(
      PortableInterceptor::ORBInitInfo_ptr info
- )
+ ) override
    {
      info->add_server_request_interceptor( interceptor_ );
    }

@@ -107,22 +107,22 @@ class My_HTTP_RequestHandler
 {
   public:
     My_HTTP_RequestHandler () : in_length_ (0), read_length_ (0) {}
-    virtual ~My_HTTP_RequestHandler () {}
+    ~My_HTTP_RequestHandler () override {}
 
   protected:
-    virtual void handle_request_error (const ACE::HTTP::URL& url)
+    void handle_request_error (const ACE::HTTP::URL& url) override
       {
         std::cout << "ERROR" << std::endl;
         std::cerr << "Failed to handle request for " << url.to_string ().c_str () << std::endl;
       }
 
-    virtual void handle_connection_error (const ACE::HTTP::URL& url)
+    void handle_connection_error (const ACE::HTTP::URL& url) override
       {
         std::cout << "ERROR" << std::endl;
         std::cerr << "Failed to set up connection for " << url.to_string ().c_str () << std::endl;
       }
 
-    virtual void after_read (const char_type* /*buffer*/, int length_read)
+    void after_read (const char_type* /*buffer*/, int length_read) override
       {
         if (this->read_length_ == 0)
           {
@@ -139,7 +139,7 @@ class My_HTTP_RequestHandler
         std::cout.flush ();
       }
 
-    virtual void on_eof ()
+    void on_eof () override
       {
         ACE::HTTP::ClientRequestHandler::on_eof ();
         std::cout << std::endl;

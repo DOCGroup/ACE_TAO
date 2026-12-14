@@ -35,13 +35,13 @@ public:
   Logging_Handler ();
 
   // = Hooks for opening and closing handlers.
-  virtual int open (void *);
+  int open (void *) override;
 
 protected:
   // = Demultiplexing hooks.
-  virtual int handle_input (ACE_HANDLE);
-  virtual int handle_timeout (const ACE_Time_Value &tv,
-                              const void *arg);
+  int handle_input (ACE_HANDLE) override;
+  int handle_timeout (const ACE_Time_Value &tv,
+                              const void *arg) override;
 
 private:
   char peer_name_[MAXHOSTNAMELEN + 1];

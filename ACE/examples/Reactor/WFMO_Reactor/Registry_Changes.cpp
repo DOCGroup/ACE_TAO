@@ -26,10 +26,10 @@ class Event_Handler : public ACE_Event_Handler
 {
 public:
   Event_Handler (ACE_Reactor &reactor);
-  ~Event_Handler ();
+  ~Event_Handler () override;
   int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0);
   int handle_close (ACE_HANDLE handle,
-                    ACE_Reactor_Mask close_mask);
+                    ACE_Reactor_Mask close_mask) override;
   ACE_Registry::Naming_Context &context ();
 
 private:

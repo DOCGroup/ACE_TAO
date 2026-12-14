@@ -13,13 +13,13 @@ struct Servant : virtual POA_Test::Hello
     : orb_ (orb)
   {}
 
-  char *get_string ()
+  char *get_string () override
   {
     CORBA::String_var str ("hello");
     return str._retn ();
   }
 
-  void shutdown ()
+  void shutdown () override
   {
     this->orb_->shutdown (false);
   }
@@ -33,7 +33,7 @@ struct ORBTask : ACE_Task_Base
     : orb_ (orb)
   {}
 
-  int svc ()
+  int svc () override
   {
     try
       {

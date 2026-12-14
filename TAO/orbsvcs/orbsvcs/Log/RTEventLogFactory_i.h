@@ -81,7 +81,7 @@ public:
 
    // = Implementation of the RtecEventChannelAdmin::ConsumerAdmin methods.
   RtecEventChannelAdmin::ProxyPushSupplier_ptr obtain_push_supplier (
-      );
+      ) override;
 
 protected:
   CORBA::RepositoryId create_repositoryid () override;

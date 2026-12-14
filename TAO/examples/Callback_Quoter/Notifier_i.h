@@ -39,7 +39,7 @@ public:
   Notifier_i () = default;
 
   /// Destructor.
-  ~Notifier_i () = default;
+  ~Notifier_i () override = default;
 
   /// Register a distributed callback handler that is invoked when the
   /// given stock reaches the desired threshold value.

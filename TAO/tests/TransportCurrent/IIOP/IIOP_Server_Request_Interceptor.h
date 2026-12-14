@@ -34,10 +34,10 @@ namespace Test
     IIOP_Server_Request_Interceptor (const char* orbid, TEST test);
 
     /// Destructor.
-    virtual ~IIOP_Server_Request_Interceptor () = default;
+    ~IIOP_Server_Request_Interceptor () override = default;
 
     /// queries the status of the test
-    virtual bool self_test ();
+    bool self_test () override;
 
     /**
      * @name Methods Required by the Server Request Interceptor
@@ -49,19 +49,19 @@ namespace Test
      */
     //@{
     /// Return the name of this ServerRequestinterceptor.
-    virtual char * name ();
+    char * name () override;
 
     /// incoming interception point
-    virtual void receive_request_service_contexts (PortableInterceptor::ServerRequestInfo_ptr);
+    void receive_request_service_contexts (PortableInterceptor::ServerRequestInfo_ptr) override;
 
     /// outgoing interception point
-    virtual void send_reply (PortableInterceptor::ServerRequestInfo_ptr ri);
+    void send_reply (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
     /// outgoing interception point
-    virtual void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri);
+    void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
     /// outgoing interception point
-    virtual void send_other (PortableInterceptor::ServerRequestInfo_ptr ri);
+    void send_other (PortableInterceptor::ServerRequestInfo_ptr ri) override;
     //@}
 
   protected:

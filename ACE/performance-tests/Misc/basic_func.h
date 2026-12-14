@@ -65,7 +65,7 @@ class Foo_v
 class Foo_d_v : public Foo_v
 {
   public:
-    virtual void v_func ();
+    void v_func () override;
 };
 
 #endif /* BASIC_FUNC_H */

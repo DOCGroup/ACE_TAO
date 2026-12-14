@@ -118,55 +118,55 @@ public:
         bool mask_signals = true,
         int s_queue = ACE_SELECT_TOKEN::FIFO);
 
-    virtual ~ACE_QtReactor ();
+    ~ACE_QtReactor () override;
 
     void qapplication (QApplication *qapp);
 
     // = Timer operations.
-    virtual long schedule_timer (ACE_Event_Handler *handler,
+    long schedule_timer (ACE_Event_Handler *handler,
         const void *arg,
         const ACE_Time_Value &delay_time,
-        const ACE_Time_Value &interval);
+        const ACE_Time_Value &interval) override;
 
-    virtual int  cancel_timer (ACE_Event_Handler *handler,
-        int dont_call_handle_close = 1);
+    int  cancel_timer (ACE_Event_Handler *handler,
+        int dont_call_handle_close = 1) override;
 
-    virtual int  cancel_timer (long timer_id,
+    int  cancel_timer (long timer_id,
         const void **arg = nullptr,
-        int dont_call_handle_close = 1);
+        int dont_call_handle_close = 1) override;
 
 protected:
     /// Register a single @a handler.
-    virtual int register_handler_i (ACE_HANDLE handle,
+    int register_handler_i (ACE_HANDLE handle,
         ACE_Event_Handler *handler,
-        ACE_Reactor_Mask mask);
+        ACE_Reactor_Mask mask) override;
 
     /// Register a set of <handlers> with Qt.
-    virtual int register_handler_i (const ACE_Handle_Set &handles,
+    int register_handler_i (const ACE_Handle_Set &handles,
         ACE_Event_Handler *handler,
-        ACE_Reactor_Mask mask);
+        ACE_Reactor_Mask mask) override;
 
 
     /// Remove the <handler> associated with this @a handle.
-    virtual int remove_handler_i (ACE_HANDLE handle,
-        ACE_Reactor_Mask mask);
+    int remove_handler_i (ACE_HANDLE handle,
+        ACE_Reactor_Mask mask) override;
 
     /// Remove a set of <handles>.
-    virtual int remove_handler_i (const ACE_Handle_Set &handles,
-        ACE_Reactor_Mask mask);
+    int remove_handler_i (const ACE_Handle_Set &handles,
+        ACE_Reactor_Mask mask) override;
 
     /// Wait for events to occur.
-    virtual int wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_set,
-        ACE_Time_Value *max_wait_time);
+    int wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_set,
+        ACE_Time_Value *max_wait_time) override;
 
     virtual int QtWaitForMultipleEvents (int width,
         ACE_Select_Reactor_Handle_Set &wait_set,
         ACE_Time_Value *max_wait_time);
 
-    virtual int bit_ops (ACE_HANDLE handle,
+    int bit_ops (ACE_HANDLE handle,
         ACE_Reactor_Mask mask,
         ACE_Select_Reactor_Handle_Set &handle_set,
-        int ops);
+        int ops) override;
 
     int set_enable_flag_by_mask (int flag_value, ACE_HANDLE handle, ACE_Reactor_Mask mask);
     void create_notifiers_for_handle (ACE_HANDLE handle);

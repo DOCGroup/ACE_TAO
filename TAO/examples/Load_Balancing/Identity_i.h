@@ -23,10 +23,10 @@ public:
   Identity_i (const char *name);
 
   /// Destructor.
-  ~Identity_i ();
+  ~Identity_i () override;
 
   /// Returns the name of this object.
-  virtual void get_name (CORBA::String_out name);
+  void get_name (CORBA::String_out name) override;
 
 private:
   /// Stores the name of this object.

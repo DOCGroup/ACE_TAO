@@ -17,14 +17,14 @@ public:
   //Destructor
   virtual ~Country_i ();
 
-  virtual void update_population (const char * country,
-                                  CORBA::Long population);
+  void update_population (const char * country,
+                                  CORBA::Long population) override;
 
-  virtual CORBA::Object_ptr get_typed_consumer ();
+  CORBA::Object_ptr get_typed_consumer () override;
 
-  virtual void push (const CORBA::Any & data);
+  void push (const CORBA::Any & data) override;
 
-  virtual void disconnect_push_consumer ();
+  void disconnect_push_consumer () override;
 
 private:
   /// The ORB

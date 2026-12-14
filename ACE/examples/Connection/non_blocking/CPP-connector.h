@@ -26,19 +26,19 @@ public:
   virtual int open (void * = 0);
   // Activate the handler when connection is established.
 
-  virtual int close (u_long flags = 0);
+  int close (u_long flags = 0) override;
   // Called on failed connection attempt.
 
   // = Demultiplexing hooks.
-  virtual int handle_output (ACE_HANDLE);
-  virtual int handle_input (ACE_HANDLE);
-  virtual int handle_close (ACE_HANDLE,
-                            ACE_Reactor_Mask mask);
+  int handle_output (ACE_HANDLE) override;
+  int handle_input (ACE_HANDLE) override;
+  int handle_close (ACE_HANDLE,
+                            ACE_Reactor_Mask mask) override;
   virtual int handle_signal (int signum,
                              siginfo_t * = 0,
                              ucontext_t * = 0);
-  virtual int handle_timeout (const ACE_Time_Value &time,
-                              const void *);
+  int handle_timeout (const ACE_Time_Value &time,
+                              const void *) override;
 protected:
   // = These methods implement the State pattern.
   int uninitialized ();
@@ -58,14 +58,14 @@ public:
   IPC_Client ();
   // Constructor.
 
-  ~IPC_Client ();
+  ~IPC_Client () override;
   // Destructor.
 
   // = Dynamic linking hooks.
-  virtual int init (int argc, ACE_TCHAR *argv[]);
+  int init (int argc, ACE_TCHAR *argv[]) override;
   // Initialize the IPC client.
 
-  virtual int fini ();
+  int fini () override;
   // Destroy the IPC client.
 
   virtual int svc ();

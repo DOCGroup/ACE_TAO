@@ -15,10 +15,10 @@ class  Messenger_i : public virtual POA_Messenger
   Messenger_i ();
 
   //Destructor
-  virtual ~Messenger_i ();
+  ~Messenger_i () override;
 
 
-  virtual void send_message (const CORBA::OctetSeq & user_name);
+  void send_message (const CORBA::OctetSeq & user_name) override;
 };
 
 #endif /* MESSENGERI_H_  */

@@ -34,8 +34,8 @@ public:
   /// Return 1 when all the messages have been received
   int done ();
 
-  virtual void push (const RtecEventComm::EventSet& events);
-  virtual void disconnect_push_consumer ();
+  void push (const RtecEventComm::EventSet& events) override;
+  void disconnect_push_consumer () override;
 
 private:
   /// Roundtrip delays are recorded here
@@ -56,7 +56,7 @@ public:
   /// Constructor
   EC_Latency_Supplier ();
 
-  virtual void disconnect_push_supplier ();
+  void disconnect_push_supplier () override;
 };
 
 // ****************************************************************
@@ -73,7 +73,7 @@ public:
   int done ();
 
   /// Run the experiment
-  int svc ();
+  int svc () override;
 
 private:
   /// The consumer

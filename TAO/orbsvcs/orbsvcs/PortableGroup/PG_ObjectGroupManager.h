@@ -48,7 +48,7 @@ public:
   TAO_PG_ObjectGroupManager ();
 
   /// Destructor.
-  ~TAO_PG_ObjectGroupManager ();
+  ~TAO_PG_ObjectGroupManager () override;
 
   /**
    * @name PortableGroup::ObjectGroupManager methods
@@ -107,9 +107,9 @@ public:
    * TAO-specific extension.
    * Return the ObjectGroup reference for the given ObjectGroupId.
    */
-   virtual PortableGroup::ObjectGroup_ptr get_object_group_ref_from_id (
+   PortableGroup::ObjectGroup_ptr get_object_group_ref_from_id (
         PortableGroup::ObjectGroupId group_id
-      );
+      ) override;
 
   //@}
 

@@ -49,8 +49,8 @@ public:
   TAO_EC_ConsumerControl_Adapter (TAO_EC_Reactive_ConsumerControl *adaptee);
 
   // = Documented in ACE_Event_Handler.
-  virtual int handle_timeout (const ACE_Time_Value &tv,
-                              void const *arg = nullptr);
+  int handle_timeout (const ACE_Time_Value &tv,
+                              void const *arg = nullptr) override;
 
 private:
   /// The adapted object
@@ -86,8 +86,8 @@ public:
   virtual int activate () override;
   virtual int shutdown () override;
   virtual void consumer_not_exist (TAO_EC_ProxyPushSupplier *proxy) override;
-  virtual void system_exception (TAO_EC_ProxyPushSupplier *proxy,
-                                 CORBA::SystemException &);
+  void system_exception (TAO_EC_ProxyPushSupplier *proxy,
+                                 CORBA::SystemException &) override;
 
 private:
   /// Check if the consumers still exists.  It is a helper method for

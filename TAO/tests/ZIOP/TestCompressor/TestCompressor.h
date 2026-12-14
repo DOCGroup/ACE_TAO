@@ -32,13 +32,13 @@ namespace TAO
       TestCompressor (::Compression::CompressorFactory_ptr compressor_factory,
                       ::Compression::CompressionLevel compression_level);
 
-      virtual void compress (
+      void compress (
           const ::Compression::Buffer &,
-          ::Compression::Buffer &);
+          ::Compression::Buffer &) override;
 
-      virtual void decompress (
+      void decompress (
           const ::Compression::Buffer &,
-          ::Compression::Buffer &);
+          ::Compression::Buffer &) override;
   };
 }
 

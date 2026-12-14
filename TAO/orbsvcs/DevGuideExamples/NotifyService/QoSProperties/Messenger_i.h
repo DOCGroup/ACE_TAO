@@ -9,11 +9,11 @@ class  Messenger_i : public POA_Messenger
  public:
   Messenger_i (CORBA::ORB_ptr orb);
 
-  virtual ~Messenger_i ();
+  ~Messenger_i () override;
 
   CORBA::Boolean send_message (const char * user_name,
                                const char * subject,
-                               char *& message);
+                               char *& message) override;
 
  private:
   CORBA::ORB_var orb_;

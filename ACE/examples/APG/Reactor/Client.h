@@ -31,10 +31,10 @@ public:
   virtual int open (void * = 0);
 
   // Called when input is available from the client.
-  virtual int handle_input (ACE_HANDLE fd = ACE_INVALID_HANDLE);
+  int handle_input (ACE_HANDLE fd = ACE_INVALID_HANDLE) override;
 
   // Called when output is possible.
-  virtual int handle_output (ACE_HANDLE fd = ACE_INVALID_HANDLE);
+  int handle_output (ACE_HANDLE fd = ACE_INVALID_HANDLE) override;
 
   // Called when a timer expires.
   virtual int handle_timeout (const ACE_Time_Value &current_time,

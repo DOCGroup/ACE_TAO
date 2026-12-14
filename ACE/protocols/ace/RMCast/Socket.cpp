@@ -34,7 +34,7 @@ namespace ACE_RMCast
   class Socket_Impl : protected Element
   {
   public:
-    ~Socket_Impl ();
+    ~Socket_Impl () override;
 
     Socket_Impl (Address const& a, bool loop, Parameters const& params);
 
@@ -56,7 +56,7 @@ namespace ACE_RMCast
 
   private:
     //FUZZ: disable check_for_lack_ACE_OS
-    virtual void recv (Message_ptr m);
+    void recv (Message_ptr m) override;
     //FUZZ: enable check_for_lack_ACE_OS
 
   private:

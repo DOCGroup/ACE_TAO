@@ -38,8 +38,8 @@ class ORB_Task : public ACE_Task_Base
 public:
   ORB_Task (CORBA::ORB_ptr orb)
   : orb_(CORBA::ORB::_duplicate(orb)) { }
-  virtual ~ORB_Task () { }
-  virtual int svc ()
+  ~ORB_Task () override { }
+  int svc () override
   {
     this->orb_->run();
     return 0;

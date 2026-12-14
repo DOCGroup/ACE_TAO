@@ -15,8 +15,8 @@ public:
   void disconnect ();
   // Disconnect from the event channel.
 
-  void push (const CORBA::Any& data);
-  void disconnect_push_consumer ();
+  void push (const CORBA::Any& data) override;
+  void disconnect_push_consumer () override;
 
 private:
   CosEventChannelAdmin::ProxyPushSupplier_var supplier_proxy_;

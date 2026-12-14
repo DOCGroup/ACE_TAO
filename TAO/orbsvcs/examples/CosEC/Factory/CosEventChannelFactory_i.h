@@ -29,7 +29,7 @@ public:
   TAO_CosEventChannelFactory_i ();
 
   /// Destructor.
-  ~TAO_CosEventChannelFactory_i () = default;
+  ~TAO_CosEventChannelFactory_i () override = default;
 
   /**
    * This method creates a child poa with <poa> as the
@@ -55,14 +55,14 @@ public:
             CosNaming::NamingContext_ptr naming = CosNaming::NamingContext::_nil ());
 
   // = CosEventChannelFactory::ChannelFactory methods.
-  virtual CosEventChannelAdmin::EventChannel_ptr create (const char * channel_id,
-                                                         CORBA::Boolean store_in_naming_service);
+  CosEventChannelAdmin::EventChannel_ptr create (const char * channel_id,
+                                                         CORBA::Boolean store_in_naming_service) override;
 
-  virtual void destroy (const char * channel_id, CORBA::Boolean unbind_from_naming_service);
+  void destroy (const char * channel_id, CORBA::Boolean unbind_from_naming_service) override;
 
-  virtual CosEventChannelAdmin::EventChannel_ptr find (const char * channel_id);
+  CosEventChannelAdmin::EventChannel_ptr find (const char * channel_id) override;
 
-  virtual char * find_channel_id (CosEventChannelAdmin::EventChannel_ptr channel);
+  char * find_channel_id (CosEventChannelAdmin::EventChannel_ptr channel) override;
 protected:
   /// The POA with which we activate all the Event Channels.
   PortableServer::POA_var poa_;

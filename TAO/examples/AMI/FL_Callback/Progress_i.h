@@ -69,9 +69,9 @@ public:
   Progress_i (Progress_Window* window);
 
   // = The Progress methods.
-  void sent_request (CORBA::Long id);
-  void recv_reply (CORBA::Long id);
-  CORBA::Long bind (Peer_ptr a_peer);
+  void sent_request (CORBA::Long id) override;
+  void recv_reply (CORBA::Long id) override;
+  CORBA::Long bind (Peer_ptr a_peer) override;
 
 private:
   /// Display the graphics...

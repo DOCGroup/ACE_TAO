@@ -28,7 +28,7 @@ public:
 
   void stop();
 
-  virtual int svc ();
+  int svc () override;
 
 private:
   ACE_TCHAR const * endpoint_;
@@ -46,7 +46,7 @@ public:
                   int iterations,
                   int period_in_usecs);
 
-  virtual int svc();
+  int svc() override;
 
   ACE_Sample_History sample_history;
 

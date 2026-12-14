@@ -43,7 +43,7 @@ public:
   Client_i ();
 
   /// destructor.
-  virtual ~Client_i ();
+  ~Client_i () override;
 
   /// Initialize the state of <Client_i>.
   int init (int argc, ACE_TCHAR *argv[]);

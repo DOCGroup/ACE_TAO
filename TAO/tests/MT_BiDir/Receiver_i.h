@@ -20,7 +20,7 @@ public:
   CORBA::Long get_event_count ();
 
   // = The skeleton methods
-  virtual void receive_payload (const Receiver::Payload &payload);
+  void receive_payload (const Receiver::Payload &payload) override;
 
 private:
   TAO_SYNCH_MUTEX mutex_;

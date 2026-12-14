@@ -97,11 +97,11 @@ public:
   size_t total_bytes () const;
 
   /// Perform timer-based Connection_Handler reconnection.
-  virtual int handle_timeout (const ACE_Time_Value &, const void *arg);
+  int handle_timeout (const ACE_Time_Value &, const void *arg) override;
 
   /// Perform Connection_Handler termination.
-  virtual int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
-                            ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK);
+  int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
+                            ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override;
 
 protected:
   /// Address of peer.

@@ -13,9 +13,9 @@ public:
 
   void set_other (test_ptr test);
 
-  void method ();
+  void method () override;
 
-  PortableServer::POA_ptr _default_POA ();
+  PortableServer::POA_ptr _default_POA () override;
 
   CORBA::ORB_var orb_;
 
@@ -92,7 +92,7 @@ class Task : public ACE_Task_Base
 public:
   Task (CORBA::ORB_ptr orb);
 
-  int svc ();
+  int svc () override;
 
   CORBA::ORB_var orb_;
 };

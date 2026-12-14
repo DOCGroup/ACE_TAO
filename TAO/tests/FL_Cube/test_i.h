@@ -28,7 +28,7 @@ public:
 
 private:
   /// from the Fl_Gl_Window...
-  virtual void draw ();
+  void draw () override;
 
   virtual void draw_cube ();
 
@@ -58,9 +58,9 @@ public:
                    Simple_Window* window);
 
   // = The Simple_Server methods.
-  void set_x_angle (CORBA::Long x);
-  void set_y_angle (CORBA::Long y);
-  void shutdown ();
+  void set_x_angle (CORBA::Long x) override;
+  void set_y_angle (CORBA::Long y) override;
+  void shutdown () override;
 
 private:
   /// The ORB

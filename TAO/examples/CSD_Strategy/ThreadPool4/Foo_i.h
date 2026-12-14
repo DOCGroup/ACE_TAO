@@ -13,30 +13,30 @@ class Foo_i : public virtual POA_Foo
 {
   public:
     Foo_i(const char* servant_name);
-    virtual ~Foo_i();
+    ~Foo_i() override;
 
-    virtual void op1();
+    void op1() override;
 
-    virtual void op2(CORBA::Long value);
+    void op2(CORBA::Long value) override;
 
-    virtual CORBA::Long op3();
+    CORBA::Long op3() override;
 
-    virtual void op4(CORBA::Long value);
+    void op4(CORBA::Long value) override;
 
-    virtual void op5();
+    void op5() override;
 
-    virtual CORBA::Boolean op6 (
+    CORBA::Boolean op6 (
         const char * user_name,
         char *& message
-      );
+      ) override;
 
-    virtual void test_unbounded_string_arg (
+    void test_unbounded_string_arg (
         const char * message
-      );
+      ) override;
 
-    virtual void test_bounded_string_arg (
+    void test_bounded_string_arg (
         const char * message
-      );
+      ) override;
 
     virtual void test_fixed_array_arg (
         const ::Fixed_Array message
@@ -46,38 +46,38 @@ class Foo_i : public virtual POA_Foo
         const ::Var_Array messages
       );
 
-    virtual void test_bounded_var_size_arg (
+    void test_bounded_var_size_arg (
         const ::Bounded_Var_Size & message
-      );
+      ) override;
 
-    virtual void test_unbounded_var_size_arg (
+    void test_unbounded_var_size_arg (
         const ::Unbounded_Var_Size & message
-      );
+      ) override;
 
-    virtual void test_fixed_size_arg (
+    void test_fixed_size_arg (
         const ::TimeOfDay & t
-      );
+      ) override;
 
-    virtual void test_fixed_size_arg_two_way (
+    void test_fixed_size_arg_two_way (
         const ::TimeOfDay & t
-      );
+      ) override;
 
-    virtual void test_special_basic_arg (
+    void test_special_basic_arg (
         ::CORBA::Boolean value
-      );
+      ) override;
 
-    virtual void test_objref_arg (
+    void test_objref_arg (
         ::Callback_ptr cb
-      );
+      ) override;
 
-    virtual void callback_object (
+    void callback_object (
         ::Callback_ptr cb
-      );
+      ) override;
 
-    virtual void test_callback (
-      );
+    void test_callback (
+      ) override;
 
-    virtual void done();
+    void done() override;
 
 
   private:

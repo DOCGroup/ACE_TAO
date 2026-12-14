@@ -22,7 +22,7 @@ public:
   Event_Handler (ACE_Reactor &reactor);
   int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0);
   int handle_close (ACE_HANDLE handle,
-                    ACE_Reactor_Mask close_mask);
+                    ACE_Reactor_Mask close_mask) override;
 };
 
 Event_Handler::Event_Handler (ACE_Reactor &reactor)

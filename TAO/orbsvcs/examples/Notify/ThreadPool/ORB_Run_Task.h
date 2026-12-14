@@ -24,10 +24,10 @@ public:
   TAO_Notify_ORB_Run_Task (TAO_Notify_ORB_Objects& orb_objects);
 
   /// Destructor
-  ~TAO_Notify_ORB_Run_Task ();
+  ~TAO_Notify_ORB_Run_Task () override;
 
   /// The thread entry point.
-  virtual int svc ();
+  int svc () override;
 
 private:
   /// ORB Objects.

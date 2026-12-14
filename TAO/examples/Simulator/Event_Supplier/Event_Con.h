@@ -45,7 +45,7 @@ public:
                      const char *my_name);
 
   /// The channel is disconnecting.
-  virtual void disconnect_push_consumer ();
+  void disconnect_push_consumer () override;
 
   // = (not protected to allow short-circuiting) protected:
   /**
@@ -53,7 +53,7 @@ public:
    * the supplier.  If its a shutdown message, the consumer
    * disconnects from the channel.
    */
-  virtual void push (const RtecEventComm::EventSet &events);
+  void push (const RtecEventComm::EventSet &events) override;
 
 protected:
   /// Disconnect from the Event Service.

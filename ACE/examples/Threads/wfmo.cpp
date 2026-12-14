@@ -23,10 +23,10 @@ class WFMO_Test : public ACE_Task <ACE_NULL_SYNCH>
 {
 public:
   //FUZZ: disable check_for_lack_ACE_OS
-  virtual int open (void *);
+  int open (void *) override;
   //FUZZ: enable check_for_lack_ACE_OS
 
-  virtual int svc ();
+  int svc () override;
 
   // Use two handles here..
   ACE_sema_t sema_handles_[2];

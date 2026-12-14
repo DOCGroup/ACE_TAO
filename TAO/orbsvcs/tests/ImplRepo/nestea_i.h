@@ -37,21 +37,21 @@ public:
   Nestea_i (CORBA::ORB_ptr orb, const ACE_TCHAR *filename = ACE_TEXT("nestea.dat"));
 
   /// Destructor
-  virtual ~Nestea_i ();
+  ~Nestea_i () override;
 
   /// Add <cans> number of cans to the bookshelf.
-  virtual void drink (CORBA::Long cans);
+  void drink (CORBA::Long cans) override;
 
   /// Removes <cans> number of cans from the bookshelf.
-  virtual void crush (CORBA::Long cans);
+  void crush (CORBA::Long cans) override;
 
   /// Returns the number of cans in the bookshelf.
-  virtual CORBA::Long bookshelf_size ();
+  CORBA::Long bookshelf_size () override;
 
   /// Returns comments about your collection.
-  virtual char *get_praise ();
+  char *get_praise () override;
 
-  virtual void shutdown();
+  void shutdown() override;
 private:
   /// Saves bookshelf data to a file.
   int save_data ();

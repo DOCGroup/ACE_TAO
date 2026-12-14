@@ -35,7 +35,7 @@ class TAO_RTEC_COSEC_Export CosEC_ServantBase :
   CosEC_ServantBase ();
 
   /// Destructor.
-  virtual ~CosEC_ServantBase () = default;
+  ~CosEC_ServantBase () override = default;
 
   /**
    * This method creates a local scheduler, rtec and cosec.
@@ -60,12 +60,12 @@ class TAO_RTEC_COSEC_Export CosEC_ServantBase :
   void deactivate ();
 
   // =  POA_CosEventChannelAdmin::EventChannel methods.
-  virtual CosEventChannelAdmin::ConsumerAdmin_ptr for_consumers ();
+  CosEventChannelAdmin::ConsumerAdmin_ptr for_consumers () override;
 
-  virtual CosEventChannelAdmin::SupplierAdmin_ptr for_suppliers ();
+  CosEventChannelAdmin::SupplierAdmin_ptr for_suppliers () override;
 
   /// Destroys this Event Channel object.
-  virtual void destroy ();
+  void destroy () override;
 
  protected:
   // = RtEC creation, activation and deactivation methods.

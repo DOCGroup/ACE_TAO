@@ -27,11 +27,11 @@ public:
   void method (CORBA::ULong request_number,
                CORBA::Long start_time,
                const test::data &,
-               CORBA::ULong work);
+               CORBA::ULong work) override;
 
-  void flush ();
+  void flush () override;
 
-  void shutdown (CORBA::Long start_time);
+  void shutdown (CORBA::Long start_time) override;
 
 private:
   /// The ORB.

@@ -51,7 +51,7 @@ protected:
 
   // = Really should be private...
   /// Ensure dynamic allocation.
-  virtual ~Logging_Handler ();
+  ~Logging_Handler () override;
 
 private:
   /// Host we are connected to.

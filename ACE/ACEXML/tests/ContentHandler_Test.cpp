@@ -19,9 +19,9 @@ public:
   /**
    * Receive notification of character data.
    */
-  virtual void characters (const ACEXML_Char *ch,
+  void characters (const ACEXML_Char *ch,
                            size_t start,
-                           size_t length);
+                           size_t length) override;
 
   const ACEXML_Char *get_test_string ()
     { return Basic_Content_Tester::test_string_; }

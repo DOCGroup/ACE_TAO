@@ -30,9 +30,9 @@ public:
   CORBA::Long foo (CORBA::Long_out out_l,
                    CORBA::Long in_l,
                    const char* in_str,
-                   const A::Payload &the_payload);
+                   const A::Payload &the_payload) override;
 
-  void shutdown ();
+  void shutdown () override;
 
 private:
   CORBA::ORB_var orb_;

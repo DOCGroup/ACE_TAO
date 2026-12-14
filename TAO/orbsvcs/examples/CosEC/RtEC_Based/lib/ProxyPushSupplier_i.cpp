@@ -25,7 +25,7 @@ public:
   TAO_CosEC_PushConsumerWrapper (CosEventComm::PushConsumer_ptr consumer);
   // Constructor.
 
-  ~TAO_CosEC_PushConsumerWrapper () = default;
+  ~TAO_CosEC_PushConsumerWrapper () override = default;
   // Destructor.
 
   void push (const RtecEventComm::EventSet & data) override;

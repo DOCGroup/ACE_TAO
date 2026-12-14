@@ -11,18 +11,18 @@ public:
 
   void get_price_and_names (CORBA::Double ami_return_val,
                            const char *symbol,
-                           const char *full_name);
+                           const char *full_name) override;
 
-  void get_price_and_names_excep (::Messaging::ExceptionHolder *);
+  void get_price_and_names_excep (::Messaging::ExceptionHolder *) override;
 
-  void get_symbol(const char *);
-  void get_symbol_excep (::Messaging::ExceptionHolder *);
+  void get_symbol(const char *) override;
+  void get_symbol_excep (::Messaging::ExceptionHolder *) override;
 
-  void get_full_name (const char *);
-  void get_full_name_excep (::Messaging::ExceptionHolder *);
+  void get_full_name (const char *) override;
+  void get_full_name_excep (::Messaging::ExceptionHolder *) override;
 
-  void price (double);
-  void price_excep (::Messaging::ExceptionHolder *);
+  void price (double) override;
+  void price_excep (::Messaging::ExceptionHolder *) override;
 
 private:
   int *response_count_;

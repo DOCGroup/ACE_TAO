@@ -47,7 +47,7 @@ class Simple_Test : public Naming_Test
 {
 public:
   /// Execute the simple test code.
-  virtual int execute (TAO_Naming_Client &root_context);
+  int execute (TAO_Naming_Client &root_context) override;
 };
 
 /**
@@ -67,10 +67,10 @@ public:
            int size = 10);
 
   /// Execute the MT test code.
-  virtual int execute (TAO_Naming_Client &root_context);
+  int execute (TAO_Naming_Client &root_context) override;
 
   /// This code is executed by each thread.
-  virtual int svc ();
+  int svc () override;
 
 private:
   /// Number of threads to spawn.  By default is set to 10.
@@ -122,7 +122,7 @@ class Tree_Test : public Naming_Test
 {
 public:
   /// Execute the tree test code.
-  virtual int execute (TAO_Naming_Client &root_context);
+  int execute (TAO_Naming_Client &root_context) override;
 };
 
 /**
@@ -141,7 +141,7 @@ class Iterator_Test : public Naming_Test
 {
 public:
   /// Execute the iterator test code.
-  virtual int execute (TAO_Naming_Client &root_context);
+  int execute (TAO_Naming_Client &root_context) override;
 };
 
 /**
@@ -167,7 +167,7 @@ class Exceptions_Test : public Naming_Test
 {
 public:
   /// Execute the exceptions test code.
-  virtual int execute (TAO_Naming_Client &root_context);
+  int execute (TAO_Naming_Client &root_context) override;
 
 private:
   // the following functions isolate specific tests due to the
@@ -197,7 +197,7 @@ class Destroy_Test : public Naming_Test
 {
 public:
   /// Execute the destroy test code.
-  virtual int execute (TAO_Naming_Client &root_context);
+  int execute (TAO_Naming_Client &root_context) override;
 
 private:
   // = The following functions isolate specific tests.
@@ -223,10 +223,10 @@ public:
                          FILE * ior_output_file);
 
   /// Destructor.
-  virtual ~Persistent_Test_Begin ();
+  ~Persistent_Test_Begin () override;
 
   /// Execute the persistent test (part 1) code.
-  virtual int execute (TAO_Naming_Client &root_context);
+  int execute (TAO_Naming_Client &root_context) override;
 
 private:
   /// A pointer to our ORB (needed for object/string conversion).
@@ -257,10 +257,10 @@ public:
                        const ACE_TCHAR * ior);
 
   /// Destructor.
-  virtual ~Persistent_Test_End ();
+  ~Persistent_Test_End () override;
 
   /// Execute the persistent test (part 2).
-  virtual int execute (TAO_Naming_Client &root_context);
+  int execute (TAO_Naming_Client &root_context) override;
 
 private:
   /// A pointer to our ORB (used for string/object conversion).
@@ -295,10 +295,10 @@ public:
   /// Execute client example code.
   int run ();
 
-  int svc ();
+  int svc () override;
 
   /// Initialize the client communication endpoint with server.
-  int init (int argc, ACE_TCHAR **argv);
+  int init (int argc, ACE_TCHAR **argv) override;
 
   // = Symbolic ids.
   enum OBJ_ID

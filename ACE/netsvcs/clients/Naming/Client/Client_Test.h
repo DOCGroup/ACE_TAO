@@ -16,7 +16,7 @@ public:
   int close ();
   // Close things down and free up resources.
 
-  virtual int handle_input (ACE_HANDLE handle);
+  int handle_input (ACE_HANDLE handle) override;
   // Handle user entered commands
 
   void list_options ();

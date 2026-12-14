@@ -29,7 +29,7 @@ public:
     : orb_ (orb)
   {}
 
-  int svc ()
+  int svc () override
   {
     this->orb_->run ();
     return 0;

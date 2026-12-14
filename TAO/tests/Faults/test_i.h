@@ -28,7 +28,7 @@ public:
   Callback_i (CORBA::ORB_ptr orb);
 
   /// The callback method
-  void shutdown (CORBA::Boolean is_clean);
+  void shutdown (CORBA::Boolean is_clean) override;
 
 private:
   /// The orb
@@ -51,11 +51,11 @@ public:
   // = The Simple_Server methods.
   CORBA::Long test_method (CORBA::Boolean do_callback,
                            CORBA::Boolean is_clean,
-                           Callback_ptr callback);
+                           Callback_ptr callback) override;
 
-  void shutdown_now (CORBA::Boolean is_clean);
+  void shutdown_now (CORBA::Boolean is_clean) override;
 
-  void shutdown ();
+  void shutdown () override;
 
 private:
   /// The ORB
@@ -79,11 +79,11 @@ public:
   // = The Simple_Server methods.
   CORBA::Long test_method (CORBA::Boolean do_callback,
                            CORBA::Boolean is_clean,
-                           Callback_ptr callback);
+                           Callback_ptr callback) override;
 
-  void shutdown_now (CORBA::Boolean is_clean);
+  void shutdown_now (CORBA::Boolean is_clean) override;
 
-  void shutdown ();
+  void shutdown () override;
 
 private:
   /// The ORB

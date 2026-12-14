@@ -27,7 +27,7 @@ public:
   AdminProperties_StructuredPushConsumer (AdminProperties* client);
 
   // = StructuredPushSupplier methods
-  virtual void push_structured_event (const CosNotification::StructuredEvent & notification);
+  void push_structured_event (const CosNotification::StructuredEvent & notification) override;
 
 protected:
   AdminProperties* client_;
@@ -52,10 +52,10 @@ public:
   /// Init this object.
   void init (TAO_Notify_Tests_StructuredPushSupplier *supplier, AdminProperties* client);
 
-  virtual int init (int argc, ACE_TCHAR *argv []);
+  int init (int argc, ACE_TCHAR *argv []) override;
 
   /// The thread entry point.
-  virtual int svc ();
+  int svc () override;
 
 private:
   /// Supplier
@@ -85,9 +85,9 @@ class AdminProperties : public Notify_Test_Client
 
 public:
   AdminProperties ();
-  ~AdminProperties ();
+  ~AdminProperties () override;
 
-  int parse_args (int argc, ACE_TCHAR *argv[]) ;
+  int parse_args (int argc, ACE_TCHAR *argv[]) override;
 
   // Initialization.
 

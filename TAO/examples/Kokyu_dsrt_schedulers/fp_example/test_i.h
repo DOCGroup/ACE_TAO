@@ -32,9 +32,9 @@ public:
                    int);
 
   // = The Simple_Server methods.
-  CORBA::Long test_method (CORBA::Long x);
+  CORBA::Long test_method (CORBA::Long x) override;
 
-  void shutdown ();
+  void shutdown () override;
 
 private:
   /// The ORB

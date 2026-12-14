@@ -19,7 +19,7 @@ class DT_Test :public ACE_Task <ACE_SYNCH>
 
   void check_supported_priorities ();
 
-  int init (int argc, ACE_TCHAR *argv []);
+  int init (int argc, ACE_TCHAR *argv []) override;
 
   void run (int argc, ACE_TCHAR *argv []);
 
@@ -36,7 +36,7 @@ class DT_Test :public ACE_Task <ACE_SYNCH>
 
   protected:
   /// task svc
-  virtual int svc ();
+  int svc () override;
 
 
  private:

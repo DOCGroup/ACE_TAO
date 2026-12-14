@@ -49,14 +49,14 @@ public:
     : msgs_sent_ (0),
       stream_ (ACE_SSL_Asynch_Stream::ST_CLIENT),
       block_ (1024) {}
-  ~Client_Handler ();
+  ~Client_Handler () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
   int open (ACE_HANDLE);
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:
-  virtual void handle_write_stream (const ACE_Asynch_Write_Stream::Result &result);
+  void handle_write_stream (const ACE_Asynch_Write_Stream::Result &result) override;
 
 private:
   size_t                  msgs_sent_;
@@ -71,14 +71,14 @@ public:
     : msgs_rcvd_ (0),
       stream_ (ACE_SSL_Asynch_Stream::ST_SERVER),
       block_ (1024) {}
-  ~Server_Handler ();
+  ~Server_Handler () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
   int open (ACE_HANDLE);
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:
-  virtual void handle_read_stream (const ACE_Asynch_Read_Stream::Result &result);
+  void handle_read_stream (const ACE_Asynch_Read_Stream::Result &result) override;
 
 private:
   size_t                  msgs_rcvd_;
@@ -94,13 +94,13 @@ public:
   //FUZZ: enable check_for_lack_ACE_OS
 
   // Get the I/O handle.
-  virtual ACE_HANDLE get_handle () const;
+  ACE_HANDLE get_handle () const override;
 
   // Called when a new connection is ready to accept.
-  virtual int handle_input (ACE_HANDLE fd = ACE_INVALID_HANDLE);
+  int handle_input (ACE_HANDLE fd = ACE_INVALID_HANDLE) override;
 
-  virtual int handle_close (ACE_HANDLE handle,
-                            ACE_Reactor_Mask close_mask);
+  int handle_close (ACE_HANDLE handle,
+                            ACE_Reactor_Mask close_mask) override;
 
 private:
   ACE_SSL_SOCK_Acceptor acceptor_;

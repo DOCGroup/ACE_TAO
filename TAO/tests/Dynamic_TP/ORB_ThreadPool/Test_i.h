@@ -15,9 +15,9 @@ public:
   Sleeper_i (CORBA::ORB_ptr orb);
 
   // = The skeleton methods
-  virtual void delay (CORBA::Short sec);
+  void delay (CORBA::Short sec) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   CORBA::ORB_var orb_;
@@ -32,9 +32,9 @@ public:
   Middle_i (CORBA::ORB_ptr orb, Test::Sleeper_ptr sleeper);
 
   // = The skeleton methods
-  virtual void call_delay (CORBA::Short sec);
+  void call_delay (CORBA::Short sec) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   CORBA::ORB_var orb_;

@@ -25,8 +25,8 @@ public:
   void num_loops(unsigned num_loops);
 
   virtual int open(void* arg = 0);
-  virtual int svc();
-  virtual int close(u_long);
+  int svc() override;
+  int close(u_long) override;
 
   unsigned failure_count() const;
 

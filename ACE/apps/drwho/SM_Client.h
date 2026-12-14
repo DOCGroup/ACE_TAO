@@ -18,10 +18,10 @@ class SM_Client : public Select_Manager, public CM_Client
 {
 public:
   SM_Client ();
-  virtual ~SM_Client ();
+  ~SM_Client () override;
 
-  virtual int mux (char *packet, int &packet_length);
-  virtual int demux (char *packet, int &packet_length);
+  int mux (char *packet, int &packet_length) override;
+  int demux (char *packet, int &packet_length) override;
   virtual void process ();
 
 private:

@@ -53,7 +53,7 @@ public:
   {
   }
 
-  virtual int svc ()
+  int svc () override
   {
     try
       {

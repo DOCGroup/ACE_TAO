@@ -57,20 +57,20 @@ public:
                  size_t size = DEFAULT_SIZE,
                  bool restart = false,
                  ACE_Sig_Handler * = 0);
-  virtual ~ACE_XtReactor ();
+  ~ACE_XtReactor () override;
 
   XtAppContext context () const;
   void context (XtAppContext);
 
   // = Timer operations.
-  virtual long schedule_timer (ACE_Event_Handler *event_handler,
+  long schedule_timer (ACE_Event_Handler *event_handler,
                                const void *arg,
                                const ACE_Time_Value &delay,
-                               const ACE_Time_Value &interval);
-  virtual int reset_timer_interval (long timer_id,
-                                    const ACE_Time_Value &interval);
-  virtual int cancel_timer (ACE_Event_Handler *handler,
-                            int dont_call_handle_close = 1);
+                               const ACE_Time_Value &interval) override;
+  int reset_timer_interval (long timer_id,
+                                    const ACE_Time_Value &interval) override;
+  int cancel_timer (ACE_Event_Handler *handler,
+                            int dont_call_handle_close = 1) override;
 
   virtual int cancel_timer (long timer_id,
                             const void **arg = 0,
@@ -79,28 +79,28 @@ public:
 protected:
   // = Register timers/handles with Xt.
   /// Register a single @a handler.
-  virtual int register_handler_i (ACE_HANDLE handle,
+  int register_handler_i (ACE_HANDLE handle,
                                   ACE_Event_Handler *handler,
-                                  ACE_Reactor_Mask mask);
+                                  ACE_Reactor_Mask mask) override;
 
   /// Register a set of <handlers>.
-  virtual int register_handler_i (const ACE_Handle_Set &handles,
+  int register_handler_i (const ACE_Handle_Set &handles,
                                   ACE_Event_Handler *handler,
-                                  ACE_Reactor_Mask mask);
+                                  ACE_Reactor_Mask mask) override;
 
   /// Remove the @a handler associated with this @a handle.
-  virtual int remove_handler_i (ACE_HANDLE handle,
-                                ACE_Reactor_Mask mask);
+  int remove_handler_i (ACE_HANDLE handle,
+                                ACE_Reactor_Mask mask) override;
 
   /// Remove a set of <handles>.
-  virtual int remove_handler_i (const ACE_Handle_Set &handles,
-                                ACE_Reactor_Mask);
+  int remove_handler_i (const ACE_Handle_Set &handles,
+                                ACE_Reactor_Mask) override;
 
   /// Suspend the <Event_Handler> associated with @a handle
-  virtual int suspend_i (ACE_HANDLE handle);
+  int suspend_i (ACE_HANDLE handle) override;
 
   /// Resume the <Event_Handler> associated with @a handle
-  virtual int resume_i (ACE_HANDLE handle);
+  int resume_i (ACE_HANDLE handle) override;
 
   /// Synchronize XtInputHandler for @a handle
   virtual void synchronize_XtInput(ACE_HANDLE handle);
@@ -109,8 +109,8 @@ protected:
   virtual int compute_Xt_condition(ACE_HANDLE handle);
 
   /// Wait for events to occur.
-  virtual int wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &,
-                                        ACE_Time_Value *);
+  int wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &,
+                                        ACE_Time_Value *) override;
 
   ///Wait for Xt events to occur.
   virtual int XtWaitForMultipleEvents (int,

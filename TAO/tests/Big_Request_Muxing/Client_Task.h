@@ -28,7 +28,7 @@ public:
                const ACE_CString& ident);
 
   /// Thread entry point
-  int svc ();
+  int svc () override;
 
   bool done() const;
   const char *ID () const;

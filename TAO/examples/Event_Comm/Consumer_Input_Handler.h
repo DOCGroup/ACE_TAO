@@ -38,14 +38,14 @@ public:
   Consumer_Input_Handler();
 
   /// Destructor.
-  ~Consumer_Input_Handler () = default;
+  ~Consumer_Input_Handler () override = default;
 
   /// registers the input event handler.
   /// returns 0 on success, -1 on error.
   int initialize (Consumer_Handler *);
 
   /// Dispatch the callback when events occur.
-  virtual int handle_input (ACE_HANDLE);
+  int handle_input (ACE_HANDLE) override;
 
   /// Close down the handler.
   int close ();

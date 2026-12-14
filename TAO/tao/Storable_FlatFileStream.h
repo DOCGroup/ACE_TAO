@@ -35,13 +35,13 @@ namespace TAO
                             bool use_backup = Storable_Base::use_backup_default,
                             bool retry_on_ebadf = Storable_Base::retry_on_ebadf_default);
 
-    virtual ~Storable_FlatFileStream();
+    ~Storable_FlatFileStream() override;
 
     /// Check if a file exists on disk (file is not open)
-    virtual int exists ();
+    int exists () override;
 
     /// Open a file (the remaining methods below all require an open file)
-    virtual int open ();
+    int open () override;
 
     /// When the locked file resides on an NFS mounted volume, occasionally
     /// the FD of the opened file becomes stale, when that happens the handle
@@ -49,50 +49,50 @@ namespace TAO
     virtual int reopen ();
 
     /// Acquire a file lock
-    virtual int close ();
+    int close () override;
 
     /// Acquire a file lock
-    virtual int flock (int whence, int start, int len);
+    int flock (int whence, int start, int len) override;
 
     /// Release a file lock
-    virtual int funlock (int whence, int start, int len);
+    int funlock (int whence, int start, int len) override;
 
     /// Returns the last time an open file was changed
-    virtual time_t last_changed ();
+    time_t last_changed () override;
 
-    virtual void rewind ();
+    void rewind () override;
 
-    virtual bool flush ();
+    bool flush () override;
 
     /// Force write of storable data to storage.
     /// Returns 0 on success, otherwise EOF
-    virtual int sync ();
+    int sync () override;
 
     virtual Storable_Base& operator << (const ACE_CString&);
     virtual Storable_Base& operator >> (ACE_CString&);
-    virtual Storable_Base& operator << (ACE_UINT32 );
-    virtual Storable_Base& operator >> (ACE_UINT32 &);
-    virtual Storable_Base& operator << (ACE_UINT64 );
-    virtual Storable_Base& operator >> (ACE_UINT64 &);
-    virtual Storable_Base& operator << (ACE_INT32 );
-    virtual Storable_Base& operator >> (ACE_INT32 &);
-    virtual Storable_Base& operator << (ACE_INT64 );
-    virtual Storable_Base& operator >> (ACE_INT64 &);
+    Storable_Base& operator << (ACE_UINT32 ) override;
+    Storable_Base& operator >> (ACE_UINT32 &) override;
+    Storable_Base& operator << (ACE_UINT64 ) override;
+    Storable_Base& operator >> (ACE_UINT64 &) override;
+    Storable_Base& operator << (ACE_INT32 ) override;
+    Storable_Base& operator >> (ACE_INT32 &) override;
+    Storable_Base& operator << (ACE_INT64 ) override;
+    Storable_Base& operator >> (ACE_INT64 &) override;
 
     virtual Storable_Base& operator << (const TAO_OutputCDR & cdr);
 
-    virtual size_t write (size_t size, const char * bytes);
+    size_t write (size_t size, const char * bytes) override;
 
-    virtual size_t read (size_t size, char * bytes);
+    size_t read (size_t size, char * bytes) override;
 
-    virtual int restore_backup ();
+    int restore_backup () override;
 
   protected:
-    virtual void do_remove ();
+    void do_remove () override;
 
-    virtual void remove_backup ();
+    void remove_backup () override;
 
-    virtual int create_backup ();
+    int create_backup () override;
 
   private:
     /// Throw a Storable_Read_Exception if the state

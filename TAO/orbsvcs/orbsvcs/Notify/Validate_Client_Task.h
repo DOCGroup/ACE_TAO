@@ -51,7 +51,7 @@ public:
                                      TAO_Notify_EventChannelFactory *ecf);
 
   /// destructor...
-  virtual ~TAO_Notify_validate_client_Task ();
+  ~TAO_Notify_validate_client_Task () override;
 
   int svc () override;
 

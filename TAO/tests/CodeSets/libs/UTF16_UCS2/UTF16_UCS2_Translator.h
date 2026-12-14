@@ -41,26 +41,26 @@ public:
   UTF16_UCS2_Translator (CONV_FRAME::CodeSetId tcs = ACE_CODESET_ID_ISO_UCS_2_LEVEL_1);
 
   /// Virtual destruction
-  virtual ~UTF16_UCS2_Translator ();
+  ~UTF16_UCS2_Translator () override;
 
   // = Documented in $ACE_ROOT/ace/CDR_Stream.h
-  virtual ACE_CDR::Boolean read_wchar (ACE_InputCDR &,
-                                       ACE_CDR::WChar &);
-  virtual ACE_CDR::Boolean read_wstring (ACE_InputCDR &,
-                                         ACE_CDR::WChar *&);
-  virtual ACE_CDR::Boolean read_wchar_array (ACE_InputCDR &,
+  ACE_CDR::Boolean read_wchar (ACE_InputCDR &,
+                                       ACE_CDR::WChar &) override;
+  ACE_CDR::Boolean read_wstring (ACE_InputCDR &,
+                                         ACE_CDR::WChar *&) override;
+  ACE_CDR::Boolean read_wchar_array (ACE_InputCDR &,
                                              ACE_CDR::WChar *,
-                                             ACE_CDR::ULong);
-  virtual ACE_CDR::Boolean write_wchar (ACE_OutputCDR &,
-                                        ACE_CDR::WChar);
-  virtual ACE_CDR::Boolean write_wstring (ACE_OutputCDR &,
+                                             ACE_CDR::ULong) override;
+  ACE_CDR::Boolean write_wchar (ACE_OutputCDR &,
+                                        ACE_CDR::WChar) override;
+  ACE_CDR::Boolean write_wstring (ACE_OutputCDR &,
                                           ACE_CDR::ULong,
-                                          const ACE_CDR::WChar *);
-  virtual ACE_CDR::Boolean write_wchar_array (ACE_OutputCDR &,
+                                          const ACE_CDR::WChar *) override;
+  ACE_CDR::Boolean write_wchar_array (ACE_OutputCDR &,
                                               const ACE_CDR::WChar *,
-                                              ACE_CDR::ULong);
-  virtual ACE_CDR::ULong ncs () {return 0x00010109;}
-  virtual ACE_CDR::ULong tcs () {return this->tcs_;}
+                                              ACE_CDR::ULong) override;
+  ACE_CDR::ULong ncs () override {return 0x00010109;}
+  ACE_CDR::ULong tcs () override {return this->tcs_;}
 
 private:
   ACE_CDR::Boolean read_wchar_array_i (ACE_InputCDR &,

@@ -29,7 +29,7 @@ public:
   Widget_Impl ();
 
   /// Destructor.
-  virtual ~Widget_Impl ();
+  ~Widget_Impl () override;
 
   /// Add a new part to the widget. The widget takes ownership of the part
   /// object.
@@ -40,7 +40,7 @@ public:
   virtual Widget_Part *remove_part ();
 
   /// Ask the widget to print information about the parts that it contains.
-  virtual void list_parts ();
+  void list_parts () override;
 
 private:
   /// The parts which make up this widget. The set actually contains instances

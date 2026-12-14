@@ -51,7 +51,7 @@ public:
   TAO_SHMIOP_Connector ();
 
   /// Default destructor
-  ~TAO_SHMIOP_Connector () = default;
+  ~TAO_SHMIOP_Connector () override = default;
 
   /**
    * @name The TAO_Connector Methods

@@ -39,7 +39,7 @@ public:
   {
   }
 
-  virtual void update () {
+  void update () override {
     if (this->type () == Monitor_Control_Types::MC_LIST)
       {
         Monitor_Control_Types::NameList list;
@@ -75,7 +75,7 @@ public:
   {
   }
 
-  virtual void update () {
+  void update () override {
     Monitor_Control_Types::NameList list;
     this->interf_->get_timedout_consumers (&list);
     this->receive (list);
@@ -97,7 +97,7 @@ public:
   {
   }
 
-  virtual void update ()
+  void update () override
   {
     if (this->type () == Monitor_Control_Types::MC_LIST)
       {
@@ -146,7 +146,7 @@ public:
   {
   }
 
-  virtual void update ()
+  void update () override
   {
     this->receive (this->interf_->calculate_queue_size (this->count_));
   }
@@ -168,7 +168,7 @@ public:
   {
   }
 
-  virtual void update ()
+  void update () override
   {
     this->receive (this->interf_->get_oldest_event ());
   }
@@ -187,7 +187,7 @@ public:
   {
   }
 
-  virtual void update ()
+  void update () override
   {
     Monitor_Control_Types::NameList list;
     this->interf_->determine_slowest_consumer (&list);
@@ -216,7 +216,7 @@ public:
   {
   }
 
-  virtual bool execute (const char* command)
+  bool execute (const char* command) override
   {
     if (ACE_OS::strcmp (command, TAO_NS_CONTROL_SHUTDOWN) == 0)
       {
@@ -248,7 +248,7 @@ public:
   {
   }
 
-  virtual bool execute (const char* command)
+  bool execute (const char* command) override
   {
     bool status = true;
 

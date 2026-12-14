@@ -31,7 +31,7 @@ public:
   TAO_CosEC_SupplierAdmin_i ();
 
   /// Destructor.
-  ~TAO_CosEC_SupplierAdmin_i () = default;
+  ~TAO_CosEC_SupplierAdmin_i () override = default;
 
   /// Initializes the SupplierAdmin.  Returns 0 on success, -1 on
   /// error.
@@ -39,10 +39,10 @@ public:
             RtecEventChannelAdmin::SupplierAdmin_ptr rtec_supplieradmin);
 
   /// Returns a new ProxyPushConsumer_ptr.
-  virtual CosEventChannelAdmin::ProxyPushConsumer_ptr obtain_push_consumer ();
+  CosEventChannelAdmin::ProxyPushConsumer_ptr obtain_push_consumer () override;
 
   /// Returns a new ProxyPullConsumer_ptr.
-  virtual CosEventChannelAdmin::ProxyPullConsumer_ptr obtain_pull_consumer();
+  CosEventChannelAdmin::ProxyPullConsumer_ptr obtain_pull_consumer() override;
 
 private:
   /// The SupplierQOS specified by the user of this class.

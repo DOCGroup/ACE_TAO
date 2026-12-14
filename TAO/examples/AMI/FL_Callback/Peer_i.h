@@ -22,9 +22,9 @@ public:
   /// The peer
   Peer_Handler_i (Peer_i *peer);
 
-  virtual void request (CORBA::Long retval);
+  void request (CORBA::Long retval) override;
 
-  virtual void request_excep (::Messaging::ExceptionHolder * excep_holder);
+  void request_excep (::Messaging::ExceptionHolder * excep_holder) override;
 
   virtual void start ();
 
@@ -42,7 +42,7 @@ public:
   Peer_i ();
 
   /// Destructor
-  virtual ~Peer_i ();
+  ~Peer_i () override;
 
   void init (CORBA::ORB_ptr orb,
              Progress_ptr progress,
@@ -53,12 +53,12 @@ public:
   void reply (CORBA::Long result);
 
    // = See test.idl for an explanation of these methods.
-  CORBA::Long request (CORBA::Long id);
+  CORBA::Long request (CORBA::Long id) override;
 
   void start (const PeerSet& the_peers,
-              CORBA::Long iterations);
+              CORBA::Long iterations) override;
 
-  void shutdown ();
+  void shutdown () override;
 
 private:
   /// The reply_handler
@@ -92,7 +92,7 @@ public:
              CORBA::Long id);
 
   /// The thread entry point
-  virtual int svc ();
+  int svc () override;
 
 private:
   /// The peers

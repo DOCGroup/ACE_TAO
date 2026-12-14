@@ -59,7 +59,7 @@ namespace TAO
       TP_Servant_State() = default;
 
       /// Virtual Destructor.
-      virtual ~TP_Servant_State();
+      ~TP_Servant_State() override;
 
       /// Accessor for the servant busy flag.
       bool busy_flag() const;

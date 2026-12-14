@@ -22,9 +22,9 @@ class test_i :
 public:
   test_i (PortableServer::POA_ptr poa);
 
-  ~test_i ();
+  ~test_i () override;
 
-  void method ();
+  void method () override;
 
   PortableServer::POA_var poa_;
 };
@@ -55,7 +55,7 @@ public:
   Object_Activator (ACE_Thread_Manager &thread_manager,
                     PortableServer::POA_ptr poa);
 
-  int svc ();
+  int svc () override;
 
   ACE_Auto_Event object_activated_;
 
@@ -106,13 +106,13 @@ public:
   Servant_Activator (PortableServer::POA_ptr poa);
 
   PortableServer::Servant incarnate (const PortableServer::ObjectId &oid,
-                                     PortableServer::POA_ptr poa);
+                                     PortableServer::POA_ptr poa) override;
 
   void etherealize (const PortableServer::ObjectId &oid,
                     PortableServer::POA_ptr adapter,
                     PortableServer::Servant servant,
                     CORBA::Boolean cleanup_in_progress,
-                    CORBA::Boolean remaining_activations);
+                    CORBA::Boolean remaining_activations) override;
 
   PortableServer::POA_var poa_;
 

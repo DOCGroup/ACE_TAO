@@ -29,11 +29,11 @@ public:
   {
   }
 
-  virtual void
-  running (MonitorTestInterface::Which proc);
+  void
+  running (MonitorTestInterface::Which proc) override;
 
-  virtual void
-  finished (MonitorTestInterface::Which proc);
+  void
+  finished (MonitorTestInterface::Which proc) override;
 
 private:
   void brain_dump (const char * context);

@@ -250,7 +250,7 @@ public:
   ~Client ();
 
   /// The thread function.
-  virtual int svc ();
+  int svc () override;
 
   /// Returns the latency of the high priority thread in usecs.
   ACE_timer_t get_high_priority_latency ();

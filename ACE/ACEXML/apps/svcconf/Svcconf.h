@@ -22,7 +22,7 @@ class ACEXML_Svcconf_Parser : public ACE_XML_Svc_Conf
 public:
   ACEXML_Svcconf_Parser ();
 
-  virtual ~ACEXML_Svcconf_Parser ();
+  ~ACEXML_Svcconf_Parser () override;
 
   virtual int parse_file (const ACE_TCHAR file[]);
 

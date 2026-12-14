@@ -22,7 +22,7 @@ public:
                                  unsigned int expected,
                                  Notify_Test_Client& client);
 
-  ~Notify_Sequence_Push_Consumer ();
+  ~Notify_Sequence_Push_Consumer () override;
 
   void _connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin);
 

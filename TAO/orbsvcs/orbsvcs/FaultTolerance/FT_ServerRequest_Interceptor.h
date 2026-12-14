@@ -52,7 +52,7 @@ namespace TAO
     FT_ServerRequest_Interceptor ();
 
     /// Destructor.
-    ~FT_ServerRequest_Interceptor ();
+    ~FT_ServerRequest_Interceptor () override;
 
     /**
      * @name Methods Required by the Server Request Interceptor

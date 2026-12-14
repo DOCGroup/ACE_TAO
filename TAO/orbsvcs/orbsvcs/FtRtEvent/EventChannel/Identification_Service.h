@@ -34,7 +34,7 @@ namespace FTRTEC
     */
     static Identification_Service* instance();
 
-    int init(int argc, ACE_TCHAR* argv[]);
+    int init(int argc, ACE_TCHAR* argv[]) override;
 
     const FtRtecEventComm::ObjectId& object_id() const;
     const CosNaming::Name& name() const;

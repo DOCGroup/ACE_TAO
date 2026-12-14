@@ -45,7 +45,7 @@ static int received_all_replies = 0;
 class Reply_Handler : public POA_AMI_testHandler
 {
 public:
-  void method (CORBA::ULong reply_number)
+  void method (CORBA::ULong reply_number) override
     {
       ACE_DEBUG ((LM_DEBUG,
                   "client: AMI Reply %d @ %T\n",
@@ -56,7 +56,7 @@ public:
         received_all_replies = 1;
     }
 
-  void method_excep (::Messaging::ExceptionHolder *holder)
+  void method_excep (::Messaging::ExceptionHolder *holder) override
   {
     try
       {
@@ -69,12 +69,12 @@ public:
   }
 
   //FUZZ: disable check_for_lack_ACE_OS
-  void shutdown ()
+  void shutdown () override
   {
   }
   //FUZZ: enable check_for_lack_ACE_OS
 
-  void shutdown_excep (::Messaging::ExceptionHolder *holder)
+  void shutdown_excep (::Messaging::ExceptionHolder *holder) override
   {
     try
       {

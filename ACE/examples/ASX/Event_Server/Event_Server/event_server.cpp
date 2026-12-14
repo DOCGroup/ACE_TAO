@@ -46,7 +46,7 @@ public:
   // Run the event-loop for the event server.
 
 private:
-  virtual int handle_input (ACE_HANDLE handle);
+  int handle_input (ACE_HANDLE handle) override;
   // Hook method called back when a user types something into the
   // STDIN in order to shut down the program.
 

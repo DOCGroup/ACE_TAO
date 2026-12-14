@@ -14,12 +14,12 @@ protected:
       ref_count_(0) {}
 
 public:
-  virtual void _add_ref ()
+  void _add_ref () override
   {
     ++this->ref_count_;
   }
 
-  virtual void _remove_ref ()
+  void _remove_ref () override
   {
     CORBA::ULong new_count = --this->ref_count_;
 

@@ -37,14 +37,14 @@ public:
 
   /// We override <handle_control> because it handles stop requests
   /// privately.
-  virtual void handle_control (DWORD control_code);
+  void handle_control (DWORD control_code) override;
 
   /// We override <handle_exception> so a 'stop' control code can wake
   /// the reactor off of its wait.
-  virtual int handle_exception (ACE_HANDLE h);
+  int handle_exception (ACE_HANDLE h) override;
 
   /// This is a virtual method inherited from ACE_NT_Service.
-  virtual int svc ();
+  int svc () override;
 
 private:
   friend class ACE_Singleton<Locator_NT_Service, MUTEX>;

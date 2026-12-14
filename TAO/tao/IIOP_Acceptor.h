@@ -47,7 +47,7 @@ public:
   TAO_IIOP_Acceptor ();
 
   /// Destructor.
-  ~TAO_IIOP_Acceptor ();
+  ~TAO_IIOP_Acceptor () override;
 
   /// @@ Helper method for the implementation repository, should go
   ///    away

@@ -36,7 +36,7 @@ public:
   TAO_Notify_Timer_Reactor ();
 
   /// Destructor
-  virtual ~TAO_Notify_Timer_Reactor ();
+  ~TAO_Notify_Timer_Reactor () override;
 
   /// Schedule a timer
   long schedule_timer (ACE_Event_Handler *handler,
@@ -52,7 +52,7 @@ protected:
 
 private:
   /// Release
-  virtual void release ();
+  void release () override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

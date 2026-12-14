@@ -21,9 +21,9 @@ class SL_Server : public Single_Lookup
 {
 public:
   SL_Server (const char *packet);
-  virtual Protocol_Record *insert (const char *key_name,
-                                   int max_len = MAXUSERIDNAMELEN);
-  virtual Protocol_Record *get_each_entry ();
+  Protocol_Record *insert (const char *key_name,
+                                   int max_len = MAXUSERIDNAMELEN) override;
+  Protocol_Record *get_each_entry () override;
 };
 
 #endif /* _SL_SERVER_H */

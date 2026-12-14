@@ -30,9 +30,9 @@ public:
   Simple_Server_i ();
 
   // = The Simple_Server methods.
-  CORBA::ULongLong remote_call ();
+  CORBA::ULongLong remote_call () override;
 
-  void shutdown ();
+  void shutdown () override;
 
 private:
   CORBA::ORB_var orb_;

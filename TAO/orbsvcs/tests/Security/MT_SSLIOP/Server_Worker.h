@@ -33,7 +33,7 @@ public:
   Server_Worker (CORBA::ORB_ptr orb);
 
   /// The thread entry point.
-  virtual int svc ();
+  int svc () override;
 
 
 private:

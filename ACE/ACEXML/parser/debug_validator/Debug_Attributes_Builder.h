@@ -35,13 +35,13 @@ public:
 
   ACEXML_Debug_Attribute_Builder (const ACEXML_Debug_Attribute_Builder &rhs);
 
-  virtual ~ACEXML_Debug_Attribute_Builder ();
+  ~ACEXML_Debug_Attribute_Builder () override;
 
   /**
    * Specify the name of the attribute.
    */
-  virtual int setName (const ACEXML_Char *n);
-  virtual const ACEXML_Char *getName ();
+  int setName (const ACEXML_Char *n) override;
+  const ACEXML_Char *getName () override;
 
   /**
    * Set the attribute type.
@@ -63,13 +63,13 @@ public:
    *
    * @retval 0 if the attribute is not a valid combo.
    */
-  virtual int validAttr ();
+  int validAttr () override;
 
 
   /**
    * Dump the content of the attribute definition.
    */
-  virtual void dump ();
+  void dump () override;
 private:
   /// Attribute name.
   ACEXML_String name_;
@@ -118,7 +118,7 @@ class ACEXML_DEBUG_DTD_MANAGER_Export ACEXML_Debug_Attributes_Builder
 public:
   ACEXML_Debug_Attributes_Builder ();
 
-  virtual ~ACEXML_Debug_Attributes_Builder ();
+  ~ACEXML_Debug_Attributes_Builder () override;
 
   /**
    * Set the element name that the attribute builder applies.
@@ -133,7 +133,7 @@ public:
   /**
    * Acquire an Attribute_Builder.
    */
-  virtual ACEXML_Attribute_Def_Builder *getAttribute_Def_Builder ();
+  ACEXML_Attribute_Def_Builder *getAttribute_Def_Builder () override;
 
   /**
    * Add a definition for one attribute.
@@ -144,7 +144,7 @@ public:
   /**
    * Dump the content of the attribute definition.
    */
-  virtual void dump ();
+  void dump () override;
 protected:
   /// The name of the element type these attributes applied.
   ACEXML_String element_name_;

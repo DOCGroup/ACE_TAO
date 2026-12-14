@@ -29,7 +29,7 @@ public:
   ClientTask () = default;
   ~ ClientTask () = default;
 
-  virtual int svc ()
+  int svc () override
   {
     CORBA::Object_var helloObj = orb->string_to_object(server1_ior);
 

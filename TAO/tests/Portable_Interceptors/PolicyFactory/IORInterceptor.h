@@ -53,14 +53,14 @@ public:
    */
   //@{
   /// Return the name of this IORInterceptor.
-  virtual char * name ();
+  char * name () override;
 
   /// Cleanup resources acquired by this IORInterceptor.
-  virtual void destroy ();
+  void destroy () override;
 
   /// Add the tagged components to the IOR.
-  virtual void establish_components (
-      PortableInterceptor::IORInfo_ptr info);
+  void establish_components (
+      PortableInterceptor::IORInfo_ptr info) override;
   //@}
 
 protected:
@@ -69,7 +69,7 @@ protected:
    * Protected destructor to enforce proper memory management through
    * the reference counting mechanism.
    */
-  ~IORInterceptor ();
+  ~IORInterceptor () override;
 
 private:
   /// IORInterceptor successfully called and executed.

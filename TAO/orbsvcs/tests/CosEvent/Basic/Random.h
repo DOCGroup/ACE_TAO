@@ -33,8 +33,8 @@ public:
   /// Constructor
   RND_Consumer (RND_Driver *driver);
 
-  void push (const CORBA::Any &event);
-  void disconnect_push_consumer ();
+  void push (const CORBA::Any &event) override;
+  void disconnect_push_consumer () override;
 
   void connect (CosEventChannelAdmin::ConsumerAdmin_ptr admin);
   void disconnect ();
@@ -76,10 +76,10 @@ public:
   void push_new_event ();
   void push (CORBA::Any &event);
 
-  virtual void disconnect_push_supplier ();
+  void disconnect_push_supplier () override;
 
   /// Active method
-  virtual int svc ();
+  int svc () override;
 
 private:
   /// The supplier.

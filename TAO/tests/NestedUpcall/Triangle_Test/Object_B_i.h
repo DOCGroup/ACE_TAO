@@ -28,11 +28,11 @@ public:
   Object_B_i ();
 
   /// Destructor.
-  virtual ~Object_B_i ();
+  ~Object_B_i () override;
 
-  virtual void foo(Object_A_ptr theObject_A_ptr);
+  void foo(Object_A_ptr theObject_A_ptr) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 };
 
 #endif /* OBJECT_B_IMPL_H */

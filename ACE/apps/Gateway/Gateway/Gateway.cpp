@@ -19,13 +19,13 @@ class ACE_Svc_Export Gateway : public ACE_Service_Object
 protected:
   // = Service configurator hooks.
   // Perform initialization.
-  virtual int init (int argc, ACE_TCHAR *argv[]);
+  int init (int argc, ACE_TCHAR *argv[]) override;
 
   // Perform termination when unlinked dynamically.
-  virtual int fini ();
+  int fini () override;
 
   // Return info about this service.
-  virtual int info (ACE_TCHAR **, size_t) const;
+  int info (ACE_TCHAR **, size_t) const override;
 
   // = Configuration methods.
   // Parse the proxy configuration file.
@@ -37,7 +37,7 @@ protected:
   // = Lifecycle management methods.
   // Shut down the Gateway when input comes in from the controlling
   // console.
-  int handle_input (ACE_HANDLE);
+  int handle_input (ACE_HANDLE) override;
 
   // Shut down the Gateway when a signal arrives.
   int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0);

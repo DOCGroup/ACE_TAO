@@ -11,12 +11,12 @@ class My_DII_Reply_Handler : public virtual TAO_DII_Reply_Handler,
 public:
   My_DII_Reply_Handler (TAO_AMH_DSI_Response_Handler_ptr rph,
                         CORBA::ORB_var orb);
-  virtual ~My_DII_Reply_Handler ();
+  ~My_DII_Reply_Handler () override;
 
   // Callback method for deferred synchronous requests.
-  virtual void handle_response (TAO_InputCDR &incoming);
-  virtual void handle_excep (TAO_InputCDR &incoming,
-                             CORBA::ULong reply_status);
+  void handle_response (TAO_InputCDR &incoming) override;
+  void handle_excep (TAO_InputCDR &incoming,
+                             CORBA::ULong reply_status) override;
 
 private:
   TAO_AMH_DSI_Response_Handler_var response_handler_;

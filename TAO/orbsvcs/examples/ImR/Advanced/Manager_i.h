@@ -13,13 +13,13 @@ class  Manager_i
 public:
   Manager_i (long retryCount);
 
-  virtual ~Manager_i ();
+  ~Manager_i () override;
 
-  virtual CORBA::Long registerServer ();
+  CORBA::Long registerServer () override;
 
-  virtual void startRetry (CORBA::Long count);
+  void startRetry (CORBA::Long count) override;
 
-  virtual CORBA::Long endRetry ();
+  CORBA::Long endRetry () override;
 
 private:
   long server_instance_;

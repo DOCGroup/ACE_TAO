@@ -5,9 +5,9 @@
 
 class foo_i : public virtual POA_foo
 {
-  virtual char * foo_op (const char * inarg);
+  char * foo_op (const char * inarg) override;
 
-  virtual char * base_op (const char * inarg);
+  char * base_op (const char * inarg) override;
 };
 
 class passer_i : public virtual POA_passer
@@ -15,13 +15,13 @@ class passer_i : public virtual POA_passer
 public:
   passer_i (CORBA::ORB_ptr orb, PortableServer::POA_ptr poa);
 
-  virtual void pass_ops (base_out outarg);
+  void pass_ops (base_out outarg) override;
 
-  virtual void pass_state (base_out outarg);
+  void pass_state (base_out outarg) override;
 
-  virtual void pass_nil (base_out outarg);
+  void pass_nil (base_out outarg) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 private:
   CORBA::ORB_var orb_;
   PortableServer::POA_var poa_;

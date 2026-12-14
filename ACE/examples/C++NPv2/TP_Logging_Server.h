@@ -26,7 +26,7 @@ public:
                    ACE_Time_Value *timeout = 0)
   { return putq (mblk, timeout); }
 
-  virtual int svc ();
+  int svc () override;
 };
 
 using TP_LOGGING_TASK = ACE_Unmanaged_Singleton<TP_Logging_Task, ACE_Null_Mutex>;
@@ -38,7 +38,7 @@ class TP_Logging_Acceptor;
 class TP_Logging_Handler : public Logging_Event_Handler {
   friend class TP_Logging_Acceptor;
 protected:
-  virtual ~TP_Logging_Handler () {} // No-op destructor.
+  ~TP_Logging_Handler () override {} // No-op destructor.
 
   // Number of pointers to this class instance that currently
   // reside in the <TP_LOGGING_TASK> singleton's message queue.
@@ -58,11 +58,11 @@ public:
       deferred_close_ (0) {}
 
   // Called when input events occur, e.g., connection or data.
-  virtual int handle_input (ACE_HANDLE);
+  int handle_input (ACE_HANDLE) override;
 
   // Called when this object is destroyed, e.g., when it's
   // removed from a reactor.
-  virtual int handle_close (ACE_HANDLE, ACE_Reactor_Mask);
+  int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
 };
 
 /*******************************************************/
@@ -72,7 +72,7 @@ public:
   TP_Logging_Acceptor (ACE_Reactor *r = ACE_Reactor::instance ())
     : Logging_Acceptor (r) {}
 
-  virtual int handle_input (ACE_HANDLE) {
+  int handle_input (ACE_HANDLE) override {
     TP_Logging_Handler *peer_handler = 0;
     ACE_NEW_RETURN (peer_handler,
                     TP_Logging_Handler (reactor ()), -1);
@@ -96,7 +96,7 @@ protected:
 public:
   TP_Logging_Server (): logging_dispatcher_ (0) {}
 
-  virtual int init (int argc, ACE_TCHAR *argv[]) {
+  int init (int argc, ACE_TCHAR *argv[]) override {
     int i;
     char **array = 0;
     ACE_NEW_RETURN (array, char*[argc], -1);
@@ -113,7 +113,7 @@ public:
     else return TP_LOGGING_TASK::instance ()->open ();
   }
 
-  virtual int fini () {
+  int fini () override {
     TP_LOGGING_TASK::instance ()->flush ();
     TP_LOGGING_TASK::instance ()->wait ();
     TP_LOGGING_TASK::close ();

@@ -22,9 +22,9 @@ public:
          SecurityLevel3::SecurityCurrent_ptr current);
 
   /// Test method.
-  virtual void baz ();
+  void baz () override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   /// Reference to the ORB.

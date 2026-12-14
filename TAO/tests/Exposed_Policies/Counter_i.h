@@ -23,17 +23,17 @@ class Counter_Servant : public POA_Counter
 public:
   // = Ctor-Dtor Declaration
   Counter_Servant (Policy_Tester *policy_tester);
-  virtual ~Counter_Servant () = default;
+  ~Counter_Servant () override = default;
 
   // = Counter Interface Methods Overloading.
 
-  virtual void increment ();
+  void increment () override;
 
-  virtual CORBA::Long get_count ();
+  CORBA::Long get_count () override;
 
-  virtual void reset ();
+  void reset () override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 protected:
   CORBA::Long count_;

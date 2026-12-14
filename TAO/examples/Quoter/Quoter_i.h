@@ -38,23 +38,23 @@ public:
             PortableServer::POA_ptr poa_ptr = 0);
 
   /// Destructor
-  ~Quoter_i ();
+  ~Quoter_i () override;
 
   /// Returns the current quote for the stock <stock_name>
-  virtual CORBA::Long get_quote (const char *stock_name);
+  CORBA::Long get_quote (const char *stock_name) override;
 
   // = Lifecycle methods
 
   /// Make a copy of this object
-  virtual CosLifeCycle::LifeCycleObject_ptr copy (CosLifeCycle::FactoryFinder_ptr there,
-                                                  const CosLifeCycle::Criteria &the_criteria);
+  CosLifeCycle::LifeCycleObject_ptr copy (CosLifeCycle::FactoryFinder_ptr there,
+                                                  const CosLifeCycle::Criteria &the_criteria) override;
 
   /// Move this object using <there>
-  virtual void move (CosLifeCycle::FactoryFinder_ptr there,
-                     const CosLifeCycle::Criteria &the_criteria);
+  void move (CosLifeCycle::FactoryFinder_ptr there,
+                     const CosLifeCycle::Criteria &the_criteria) override;
 
   /// Removes the object.
-  virtual void remove ();
+  void remove () override;
 
 private:
   /// This flag defines if a Generic Factory is used (0 by default) or
@@ -84,13 +84,13 @@ public:
   Quoter_Factory_i (size_t num, PortableServer::POA_ptr poa_ptr);
 
   /// Destructor.
-  ~Quoter_Factory_i ();
+  ~Quoter_Factory_i () override;
 
   /// Initialize everything in the factory
   int init ();
 
   /// Return the quoter by the id <name>.
-  virtual Stock::Quoter_ptr create_quoter (const char *name);
+  Stock::Quoter_ptr create_quoter (const char *name) override;
 
 private:
   /// Pointer to the poa.

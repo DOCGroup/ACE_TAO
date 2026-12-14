@@ -334,7 +334,7 @@ protected:
 class Shutdown: public Command
 {
 public:
-  virtual int execute (Worker* worker)
+  int execute (Worker* worker) override
   {
     if (debug)
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Shutdown cmd\n")));
@@ -356,7 +356,7 @@ public:
       leader_available_ (leader_available)
   {}
 
-  virtual int execute (Worker*)
+  int execute (Worker*) override
   {
     if (debug)
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Executing TSS_Assert(%d,%d,%d) cmd\n"),
@@ -384,7 +384,7 @@ public:
       transport_ (transport),
       lf_ (lf)
   {}
-  virtual int execute (Worker*)
+  int execute (Worker*) override
   {
     if (debug)
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Executing Wait_For_Event cmd\n")));
@@ -410,7 +410,7 @@ public:
       ref_count_ (2)
   {}
 
-  virtual int execute (Worker*)
+  int execute (Worker*) override
   {
     if (debug)
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Executing Cond_Signal cmd\n")));
@@ -425,7 +425,7 @@ public:
   {
     return cond_;
   }
-  virtual ACE_Message_Block *release ()
+  ACE_Message_Block *release () override
   {
     // we need to only release once both the main and worker thread
     // are done with this object - each signals this by calling this
@@ -450,7 +450,7 @@ public:
     : lf_ (lf), lf_strategy_ (lf_strategy)
   {}
 
-  virtual int execute (Worker* worker)
+  int execute (Worker* worker) override
   {
     if (debug)
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Executing Event_Loop_Thread cmd\n")));
@@ -475,7 +475,7 @@ public:
     : lf_ (lf)
   {}
 
-  virtual int execute (Worker*)
+  int execute (Worker*) override
   {
     if (debug)
       ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%P|%t) Executing Set_Upcall_Thread cmd\n")));

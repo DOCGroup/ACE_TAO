@@ -13,7 +13,7 @@ CORBA::ORB_var orb_;
 class Worker : public ACE_Task_Base
 {
 public:
-  int svc ()
+  int svc () override
   {
     ACE_DEBUG((LM_INFO,"(%P|%t) Running ORB in a separate thread\n"));
     try

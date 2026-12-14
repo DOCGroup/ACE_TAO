@@ -217,7 +217,7 @@ public:
   virtual ~ACE_TSS_TPQ_Entry () = default;
 
   /// Allows us to pass args to the construction of the TSS object.
-  virtual ACE_TPQ_Entry *make_TSS_TYPE () const;
+  ACE_TPQ_Entry *make_TSS_TYPE () const override;
 
   /// Operator overloading and inheritance don't mix.
   operator ACE_TPQ_Entry *();
@@ -509,12 +509,12 @@ public:
    * owner of the token.  If ignore_deadlock is passed as 1 and errnum
    * == EDEADLK, then deadlock was detected via ace_token_manager.
    */
-  virtual int acquire (ACE_TPQ_Entry *caller,
+  int acquire (ACE_TPQ_Entry *caller,
                        int ignore_deadlock,
-                       int notify);
+                       int notify) override;
 
   /// Same as acquire, but fails if would block
-  virtual int tryacquire (ACE_TPQ_Entry *caller);
+  int tryacquire (ACE_TPQ_Entry *caller) override;
 
   /**
    * An optimized method that efficiently reacquires the token if no
@@ -536,25 +536,25 @@ public:
    * <ACE_Token_Proxy::sleep_hook> has been called on the current
    * owner of the token.
    */
-  virtual int renew (ACE_TPQ_Entry *caller,
-                     int requeue_position);
+  int renew (ACE_TPQ_Entry *caller,
+                     int requeue_position) override;
 
   /**
    * Relinquish the token.  If there are any waiters then the next one
    * in line gets it.  If the caller is not the owner, caller is
    * removed from the waiter list.
    */
-  virtual int release (ACE_TPQ_Entry *caller);
+  int release (ACE_TPQ_Entry *caller) override;
 
   /// Dump the state of the class.
   void dump () const;
 
   /// Returns ACE_Tokens::MUTEX.
-  virtual int type () const;
+  int type () const override;
 
   /// Returns a stack of the current owners.  Returns -1 on error, 0 on
   /// success.  If @a id is non-zero, returns 1 if id is an owner.
-  virtual int owners (OWNER_STACK &o, const ACE_TCHAR *id);
+  int owners (OWNER_STACK &o, const ACE_TCHAR *id) override;
 
   /// Returns 1 if @a id is waiting for this token.  0 otherwise.
   virtual int is_waiting_for (const ACE_TCHAR *id);
@@ -604,12 +604,12 @@ public:
    * owner of the token.  If @a ignore_deadlock is passed as 1 and errnum
    * == EDEADLK, then deadlock was detected via ACE_Token_Manager.
    */
-  virtual int acquire (ACE_TPQ_Entry *caller,
+  int acquire (ACE_TPQ_Entry *caller,
                        int ignore_deadlock,
-                       int notify);
+                       int notify) override;
 
   /// Same as acquire except fails on would block
-  virtual int tryacquire (ACE_TPQ_Entry *caller);
+  int tryacquire (ACE_TPQ_Entry *caller) override;
 
   /**
    * An optimized method that efficiently reacquires the token if no
@@ -631,15 +631,15 @@ public:
    * <ACE_Token_Proxy::sleep_hook> has been called on the current
    * owner of the token.
    */
-  virtual int renew (ACE_TPQ_Entry *caller,
-                     int requeue_position);
+  int renew (ACE_TPQ_Entry *caller,
+                     int requeue_position) override;
 
   /**
    * Relinquish the token.  If there are any waiters then the next one
    * in line gets it.  If the caller is not the owner, caller is
    * removed from the waiter list.
    */
-  virtual int release (ACE_TPQ_Entry *caller);
+  int release (ACE_TPQ_Entry *caller) override;
 
   /// Dump the state of the class.
   void dump () const;
@@ -648,11 +648,11 @@ public:
   enum PROXY_TYPE { READER, WRITER };
 
   /// Returns READER or WRITER.
-  virtual int type () const;
+  int type () const override;
 
   /// Returns a stack of the current owners.  Returns -1 on error, 0 on
   /// success.  If @a id is non-zero, returns 1 if id is an owner.
-  virtual int owners (OWNER_STACK &o, const ACE_TCHAR *id);
+  int owners (OWNER_STACK &o, const ACE_TCHAR *id) override;
 
   /// Returns 1 if @a id is waiting for this token.  0 otherwise.
   virtual int is_waiting_for (const ACE_TCHAR *id);
@@ -906,7 +906,7 @@ public:
   ACE_Null_Token () = default;
 
   /// Destructor.
-  ~ACE_Null_Token () = default;
+  ~ACE_Null_Token () override = default;
 
   /// Acquire.
   virtual int acquire (int /* notify */ = 0,
@@ -915,29 +915,29 @@ public:
                        ACE_Synch_Options::defaults) { return 0; }
 
   /// Renew.
-  virtual int renew (int /* requeue_position */ = -1,
+  int renew (int /* requeue_position */ = -1,
                      ACE_Synch_Options & /* options */ =
-                     ACE_Synch_Options::defaults) { return 0; }
+                     ACE_Synch_Options::defaults) override { return 0; }
 
   /// Try acquire.
   virtual int tryacquire (void (* /* sleep_hook */)(void *) = 0) { return 0; }
 
   /// Release.
-  virtual int release (ACE_Synch_Options & /* options */ =
-                       ACE_Synch_Options::defaults) { return 0; }
+  int release (ACE_Synch_Options & /* options */ =
+                       ACE_Synch_Options::defaults) override { return 0; }
 
   /// Remove.
-  virtual int remove (ACE_Synch_Options & /* options */ =
-                      ACE_Synch_Options::defaults) { return 0; }
+  int remove (ACE_Synch_Options & /* options */ =
+                      ACE_Synch_Options::defaults) override { return 0; }
 
   /// Return a dynamically allocated clone of the derived class.
-  virtual ACE_Token_Proxy *clone () const { return new ACE_Null_Token; }
+  ACE_Token_Proxy *clone () const override { return new ACE_Null_Token; }
 
   /// Dump the state of the class.
   void dump () const;
 
   /// Do not allow the Token Manager to create us.
-  virtual ACE_Tokens *create_token (const ACE_TCHAR *) { return 0; }
+  ACE_Tokens *create_token (const ACE_TCHAR *) override { return 0; }
 };
 
 // 9..
@@ -973,17 +973,17 @@ public:
                    int debug = 0);
 
   /// Destructor
-  ~ACE_Local_Mutex ();
+  ~ACE_Local_Mutex () override;
 
   /// Dump the state of the class.
   void dump () const;
 
   /// Return deep copy.
-  virtual ACE_Token_Proxy *clone () const;
+  ACE_Token_Proxy *clone () const override;
 
 protected:
   /// Return a new ACE_Local_Mutex.
-  virtual ACE_Tokens *create_token (const ACE_TCHAR *name);
+  ACE_Tokens *create_token (const ACE_TCHAR *name) override;
 };
 
 // *.
@@ -1025,20 +1025,20 @@ public:
                    int debug = 0);
 
   /// Destructor
-  ~ACE_Local_RLock ();
+  ~ACE_Local_RLock () override;
 
   /// Dump the state of the class.
   void dump () const;
 
   /// Returns ACE_RW_Token::RLOCK.
-  virtual int type () const;
+  int type () const override;
 
   /// Return deep copy.
-  virtual ACE_Token_Proxy *clone () const;
+  ACE_Token_Proxy *clone () const override;
 
 protected:
   /// Return a new ACE_Local_Mutex.
-  virtual ACE_Tokens *create_token (const ACE_TCHAR *name);
+  ACE_Tokens *create_token (const ACE_TCHAR *name) override;
 };
 
 // *.
@@ -1080,20 +1080,20 @@ public:
                    int debug = 0);
 
   /// Destructor
-  ~ACE_Local_WLock ();
+  ~ACE_Local_WLock () override;
 
   /// Dump the state of the class.
   void dump () const;
 
   /// Returns ACE_RW_Token::WLOCK.
-  virtual int type () const;
+  int type () const override;
 
   /// Return deep copy.
-  virtual ACE_Token_Proxy *clone () const;
+  ACE_Token_Proxy *clone () const override;
 
 protected:
   /// Return a new ACE_Local_Mutex.
-  ACE_Tokens *create_token (const ACE_TCHAR *name);
+  ACE_Tokens *create_token (const ACE_TCHAR *name) override;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

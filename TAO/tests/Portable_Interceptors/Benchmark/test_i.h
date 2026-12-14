@@ -24,15 +24,15 @@ public:
   /// ctor
   Secure_Vault_i (CORBA::ORB_ptr orb);
 
-  virtual CORBA::Short ready ();
+  CORBA::Short ready () override;
 
   /// Passwd sent in the service context list
-  virtual void authenticate (const char * user);
+  void authenticate (const char * user) override;
 
-  virtual CORBA::Long update_records (CORBA::Long id,
-                                      const Test_Interceptors::Secure_Vault::Record & val);
+  CORBA::Long update_records (CORBA::Long id,
+                                      const Test_Interceptors::Secure_Vault::Record & val) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
  private:
   /// The ORB pointer (for shutdown.)

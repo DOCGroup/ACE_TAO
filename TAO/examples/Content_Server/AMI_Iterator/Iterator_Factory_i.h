@@ -42,9 +42,9 @@ public:
    * at a time.  The <metadata> reports information about the
    * <contents>.
    */
-  virtual void get_iterator (const char *pathname,
+  void get_iterator (const char *pathname,
                              Web_Server::Content_Iterator_out contents,
-                             Web_Server::Metadata_Type_out metadata);
+                             Web_Server::Metadata_Type_out metadata) override;
 
   /// Set the file modification date in the metadata structure.
   int modification_date (ACE_stat *file_status,

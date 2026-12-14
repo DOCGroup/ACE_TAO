@@ -19,13 +19,13 @@ class CSD_TP_Test_Export ClientTask : public ACE_Task_Base
 {
 public:
   ClientTask(bool shutdown_after_done = false);
-  virtual ~ClientTask();
+  ~ClientTask() override;
 
   void add_engine(ClientEngine* engine);
 
   virtual int open(void* arg = 0);
-  virtual int svc();
-  virtual int close(u_long);
+  int svc() override;
+  int close(u_long) override;
 
   unsigned failure_count () const;
 

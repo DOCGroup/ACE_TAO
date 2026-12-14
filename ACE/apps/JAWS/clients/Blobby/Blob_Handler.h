@@ -54,9 +54,9 @@ public:
   virtual int open (void * = 0);
 
   /// Close down the Blob
-  virtual int close (u_long flags = 0);
+  int close (u_long flags = 0) override;
 
-  ~ACE_Blob_Handler ();
+  ~ACE_Blob_Handler () override;
 
 protected:
   virtual int send_request ();
@@ -86,8 +86,8 @@ public:
                    const char *request_suffix = "HTTP/1.0\r\n\r\n");
 
 private:
-  int send_request ();
-  int receive_reply ();
+  int send_request () override;
+  int receive_reply () override;
   const char *request_prefix_;
   const char *request_suffix_;
 };
@@ -103,8 +103,8 @@ public:
                    const char *request_suffix = "HTTP/1.0\nContent-length:");
 
 private:
-  int send_request ();
-  int receive_reply ();
+  int send_request () override;
+  int receive_reply () override;
   const char *request_prefix_;
   const char *request_suffix_;
 };

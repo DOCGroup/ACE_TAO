@@ -13,9 +13,9 @@ public:
          const char *full_name,
          CORBA::Double price);
 
-  char *symbol ();
-  char *full_name ();
-  CORBA::Double price ();
+  char *symbol () override;
+  char *full_name () override;
+  CORBA::Double price () override;
 
 private:
   std::string symbol_;

@@ -101,7 +101,7 @@ public:
   Client &operator= (Client const &) = delete;
   Client &operator= (Client &&) = delete;
   /// dtor
-  ~Client ();
+  ~Client () override;
 
   /// The thread entry point.
   int svc () override;
@@ -193,7 +193,7 @@ public:
       ACE_DEBUG ((LM_DEBUG,
                   "Callback method <set_yadda_excep> called:\n"));
     }
-  ~Handler ()
+  ~Handler () override
   {
   }
 

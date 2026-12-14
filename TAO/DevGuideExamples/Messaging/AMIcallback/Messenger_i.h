@@ -23,14 +23,14 @@ public:
                CORBA::Boolean throw_exception = 0);
 
   //Destructor
-  virtual ~Messenger_i ();
+  ~Messenger_i () override;
 
-virtual CORBA::Boolean send_message (
+CORBA::Boolean send_message (
     const char * user_name,
     const char * subject,
     char *& message,
     CORBA::Long_out time_sent
-  );
+  ) override;
 
 private:
   // Specify an amount of time to wait inside

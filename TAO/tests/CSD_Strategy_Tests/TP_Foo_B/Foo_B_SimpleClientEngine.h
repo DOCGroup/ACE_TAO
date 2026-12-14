@@ -23,9 +23,9 @@ public:
                             Callback_ptr callback,
                             unsigned client_id = 0);
 
-  virtual ~Foo_B_SimpleClientEngine() = default;
+  ~Foo_B_SimpleClientEngine() override = default;
 
-  virtual bool execute();
+  bool execute() override;
 
   static void expected_results(Foo_B_Statistics& stats);
   static unsigned expected_callbacks ();

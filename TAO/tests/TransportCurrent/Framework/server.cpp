@@ -54,7 +54,7 @@ class Worker : public ACE_Task_Base
 {
 public:
   Worker (CORBA::ORB_ptr);
-  virtual int svc ();
+  int svc () override;
 
 private:
   // The ORB

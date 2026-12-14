@@ -15,8 +15,8 @@ class Echo
 public:
   Echo(CORBA::ORB_ptr orb);
 
-  virtual char * echo_operation(char const * the_input);
-  virtual void shutdown();
+  char * echo_operation(char const * the_input) override;
+  void shutdown() override;
 
 private:
   CORBA::ORB_var orb_;

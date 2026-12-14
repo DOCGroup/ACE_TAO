@@ -35,13 +35,13 @@ public:
                                  RtecEventChannelAdmin::ProxyPushSupplier_ptr pps);
 
   /// Destructor.
-  ~TAO_CosEC_ProxyPushSupplier_i () = default;
+  ~TAO_CosEC_ProxyPushSupplier_i () override = default;
 
   /// Ends the event communication and disposes this object.
-  virtual void disconnect_push_supplier ();
+  void disconnect_push_supplier () override;
 
   /// Connects the <push_consumer> to the Event Channel.
-  virtual void connect_push_consumer(CosEventComm::PushConsumer_ptr push_consumer);
+  void connect_push_consumer(CosEventComm::PushConsumer_ptr push_consumer) override;
 
 private:
   /// Returns 0 if a push_consumer is already connected to this

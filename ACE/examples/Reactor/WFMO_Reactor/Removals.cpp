@@ -42,7 +42,7 @@ public:
       this->event_.signal ();
     }
 
-  virtual int handle_signal (int, siginfo_t *, ucontext_t *)
+  int handle_signal (int, siginfo_t *, ucontext_t *) override
     {
       if (this->close_down_)
         return -1;
@@ -50,14 +50,14 @@ public:
         return 0;
     }
 
-  virtual int handle_close (ACE_HANDLE, ACE_Reactor_Mask)
+  int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override
     {
       ACE_DEBUG ((LM_DEBUG, "event handler %d closed.\n", event_number_));
       delete this;
       return 0;
     }
 
-  virtual ACE_HANDLE get_handle () const
+  ACE_HANDLE get_handle () const override
     {
       return event_.handle ();
     }

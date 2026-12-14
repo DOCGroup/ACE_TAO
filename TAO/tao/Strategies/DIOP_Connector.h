@@ -47,7 +47,7 @@ public:
   TAO_DIOP_Connector ();
 
   /// Destructor.
-  ~TAO_DIOP_Connector () = default;
+  ~TAO_DIOP_Connector () override = default;
 
   /**
    * @name The TAO_Connector Methods

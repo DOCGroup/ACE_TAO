@@ -57,7 +57,7 @@ namespace Test
       : h_ (Hang::_duplicate (h))
     {}
 
-    virtual int svc ()
+    int svc () override
     {
       try
         {
@@ -114,7 +114,7 @@ namespace Test
       : o_ (CORBA::ORB::_duplicate (o))
     {}
 
-    virtual int svc ()
+    int svc () override
     {
       try
         {

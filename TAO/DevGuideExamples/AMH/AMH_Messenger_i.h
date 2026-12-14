@@ -22,14 +22,14 @@ public:
   AMH_Messenger_i ();
 
   //Destructor
-  virtual ~AMH_Messenger_i ();
+  ~AMH_Messenger_i () override;
 
-  virtual void send_message (
+  void send_message (
     DevGuide::AMH_MessengerResponseHandler_ptr _tao_rh,
     const char * user_name,
     const char * subject,
     const char * message
-  );
+  ) override;
 };
 
 

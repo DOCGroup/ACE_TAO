@@ -157,7 +157,7 @@ public:
       ACE_DEBUG ((LM_DEBUG,
                   "Callback method <set_yadda_excep> called:\n"));
     };
-  ~Handler () = default;
+  ~Handler () override = default;
 
   void inout_arg_test (char const *) override
   {

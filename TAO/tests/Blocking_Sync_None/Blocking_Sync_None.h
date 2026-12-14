@@ -14,10 +14,10 @@ public:
   Blocking_Sync_None (CORBA::ORB_ptr orb);
 
   // = The skeleton methods
-  virtual void slow_operation (const Test::Payload &the_payload,
-                               CORBA::ULong sleep_microseconds);
+  void slow_operation (const Test::Payload &the_payload,
+                               CORBA::ULong sleep_microseconds) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   /// Use an ORB reference to shutdown the application.

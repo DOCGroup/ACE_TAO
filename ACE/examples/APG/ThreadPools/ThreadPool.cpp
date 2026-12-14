@@ -28,7 +28,7 @@ class Worker : public ACE_Task<ACE_MT_SYNCH>
 public:
   Worker (IManager *manager) : manager_(manager) { }
 
-  virtual int svc ()
+  int svc () override
   {
     ACE_Thread_ID id;
     thread_id_ = id;
@@ -93,7 +93,7 @@ public:
     ACE_TRACE ("Manager::Manager");
   }
 
-  int svc ()
+  int svc () override
   {
     ACE_TRACE ("Manager::svc");
 

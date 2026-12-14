@@ -23,7 +23,7 @@ public:
     {
     }
 
-  PortableServer::POA_ptr _default_POA ()
+  PortableServer::POA_ptr _default_POA () override
     {
       return PortableServer::POA::_duplicate (this->poa_.in ());
     }

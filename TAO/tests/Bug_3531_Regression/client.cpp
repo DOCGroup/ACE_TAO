@@ -20,7 +20,7 @@ public:
   // ctor
 
   // = The Simple_Server methods.
-  char *test_method (Simple_Server_ptr objref)
+  char *test_method (Simple_Server_ptr objref) override
   {
     ACE_DEBUG ((LM_DEBUG, "Client test_method() - sleeping\n"));
     ACE_OS::sleep (3);
@@ -38,7 +38,7 @@ public:
     ACE_ERROR ((LM_ERROR, "Unexpected call\n"));
   }
 
-  void shutdown ()
+  void shutdown () override
   {
   }
 

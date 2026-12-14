@@ -33,8 +33,8 @@ public:
     : poa_ (PortableServer::POA::_duplicate (poa))
   {}
 
-  virtual A_ptr
-  makeA ()
+  A_ptr
+  makeA () override
   {
     PortableServer::ServantBase_var servant = new A_i;
     PortableServer::ObjectId_var tmp = this->poa_->activate_object (servant.in());

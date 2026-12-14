@@ -45,15 +45,15 @@ protected:
   // = Methods
 
   // = NotifyPublish method
-  virtual void offer_change (
+  void offer_change (
         const CosNotification::EventTypeSeq & added,
-        const CosNotification::EventTypeSeq & removed);
+        const CosNotification::EventTypeSeq & removed) override;
 
   // = StructuredPushSupplier methods
-  virtual void push (const CORBA::Any &event);
+  void push (const CORBA::Any &event) override;
 
 
-  virtual void disconnect_push_consumer ();
+  void disconnect_push_consumer () override;
 
 private:
   CORBA::ULong event_count_;

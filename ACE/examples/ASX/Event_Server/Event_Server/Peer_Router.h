@@ -32,7 +32,7 @@ public:
   // Called by the ACE_Acceptor::handle_input() to activate this
   // object.
 
-  virtual int handle_input (ACE_HANDLE);
+  int handle_input (ACE_HANDLE) override;
   // Receive input from a peer.
 
   virtual int put (ACE_Message_Block *, ACE_Time_Value *tv = 0);
@@ -75,7 +75,7 @@ public:
   // selective, i.e., it would actually do "routing" based on
   // addressing information passed in the <ACE_Message_Block>.
 
-  int make_svc_handler (Peer_Handler *&sh);
+  int make_svc_handler (Peer_Handler *&sh) override;
   // Factory Method that creates a new <Peer_Handler> for each
   // connection.  This method overrides the default behavior in
   // <ACE_Acceptor>.

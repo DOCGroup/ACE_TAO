@@ -67,7 +67,7 @@ public:
                      CORBA::Short priority);
 
   /// Destructor.
-  ~TAO_IIOP_Endpoint () = default;
+  ~TAO_IIOP_Endpoint () override = default;
 
   // = Implementation of abstract TAO_Endpoint methods.  See
   // Endpoint.h for their documentation.

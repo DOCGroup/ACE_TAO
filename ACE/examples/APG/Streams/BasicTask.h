@@ -27,14 +27,14 @@ public:
 
   // Listing 101 code/ch18
   int put (ACE_Message_Block *message,
-           ACE_Time_Value *timeout)
+           ACE_Time_Value *timeout) override
   {
     return this->putq (message, timeout);
   }
   // Listing 101
 
   // Listing 1020 code/ch18
-  virtual int svc ()
+  int svc () override
   {
     for (ACE_Message_Block *message = 0; ; )
       {
@@ -95,7 +95,7 @@ public:
   }
 
   // Listing 103 code/ch18
-  virtual int close (u_long flags)
+  int close (u_long flags) override
   {
     int rval = 0;
 

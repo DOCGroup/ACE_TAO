@@ -20,9 +20,9 @@ public:
   Receiver ();
 
   // = The skeleton methods
-  virtual void receive_data (const Test::Message &message);
+  void receive_data (const Test::Message &message) override;
 
-  virtual void done ();
+  void done () override;
 
 private:
   /// The timestamp for the first message

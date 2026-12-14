@@ -16,7 +16,7 @@
 class test_i : public POA_test
 {
 public:
-  void destroy_poa ();
+  void destroy_poa () override;
 };
 
 void

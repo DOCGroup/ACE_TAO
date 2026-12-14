@@ -32,10 +32,10 @@ public:
   HTTP_Handler (const char * path);
 
   /// Open hook.
-  virtual int open (void *);
+  int open (void *) override;
 
   /// Entry points defined by the abstract Svc_Handler.
-  virtual int svc ();
+  int svc () override;
 
   /// Accessor to the file being fetched.
   const char *filename () const;

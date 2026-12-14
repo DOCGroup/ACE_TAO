@@ -51,17 +51,17 @@ public:
   Consumer_i ();
 
   /// Destructor.
-  ~Consumer_i ();
+  ~Consumer_i () override;
 
   /// set the ACE_Reactor to use when quitting.
   void set_reactor (ACE_Reactor *reactor);
 
   /// Pass the q event to the <Consumer>.
-  virtual void push (const Event_Comm::Event & event);
+  void push (const Event_Comm::Event & event) override;
 
   // Disconnect the <Consumer> from the <Notifier>, giving it the
   // @a reason.
-  virtual void disconnect (const char * reason);
+  void disconnect (const char * reason) override;
 
   /// Set the Shutdown callback.
   void set (ShutdownCallback *_shutdown);
@@ -92,11 +92,11 @@ public:
   Notifier_i (size_t size_hint = Notifier_i::DEFAULT_SIZE);
 
   /// Disconnect all the receivers, giving them the @a reason.
-  virtual void disconnect (const char *reason);
+  void disconnect (const char *reason) override;
 
   /// Send the @a event to all the consumers who have subscribed and who
   /// match the filtering criteria.
-  virtual void push (const Event_Comm::Event &event);
+  void push (const Event_Comm::Event &event) override;
 
   /// Subscribe the @a consumer to receive events that match
   /// @a filtering_criteria applied by the <Notifier>.
@@ -105,7 +105,7 @@ public:
 
   /// Unsubscribe the @a Consumer.
  void unsubscribe (Event_Comm::Consumer *consumer,
-                   const char *filtering_criteria);
+                   const char *filtering_criteria) override;
 
 private:
   using MAP_MANAGER = ACE_Map_Manager <Event_Comm::Consumer_ptr, Consumer_Entry *, ACE_Null_Mutex>;

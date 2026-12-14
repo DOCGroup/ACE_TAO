@@ -86,7 +86,7 @@ public:
               Synchronisers &synch);
 
   /// The thread runs inside this method..
-  int svc ();
+  int svc () override;
 
 private:
   /// Our referance to Synchronisers
@@ -109,7 +109,7 @@ public:
               Synchronisers &synch);
 
   /// The thread runs inside this method..
-  int svc ();
+  int svc () override;
 
   /// Need to overload this method to do anything useful..
   virtual int put (ACE_Message_Block *, ACE_Time_Value * = 0);
@@ -136,7 +136,7 @@ public:
                Synchronisers &synch);
 
   /// Methods in which the threads run on
-  int svc ();
+  int svc () override;
 
   /// Processed messages
   int processed ();
