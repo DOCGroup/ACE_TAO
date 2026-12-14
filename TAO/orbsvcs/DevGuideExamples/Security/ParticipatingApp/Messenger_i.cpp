@@ -1,5 +1,3 @@
-/* -*- C++ -*-  */
-
 #include "Messenger_i.h"
 #include "ace/OS_NS_string.h"
 #include <iostream>

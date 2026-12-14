@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 /**
  *  @file RT_Builder.h
  *
