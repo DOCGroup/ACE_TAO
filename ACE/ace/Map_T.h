@@ -663,7 +663,8 @@ protected:
   /// All implementation details are forwarded to this class.
   IMPLEMENTATION implementation_;
 
-  // = STL styled iterator factory functions.
+  /// @name Iterator factories
+  /// @{
 
   /// Return forward iterator.
   virtual ACE_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *begin_impl ();
@@ -672,6 +673,7 @@ protected:
   /// Return reverse iterator.
   virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *rbegin_impl ();
   virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *rend_impl ();
+  /// @}
 
 private:
   // = Disallow these operations.
@@ -944,7 +946,8 @@ protected:
   /// Adapts between the user key and the Active_Map_Manager_Key.
   KEY_ADAPTER key_adapter_;
 
-  // = STL styled iterator factory functions.
+  /// @name Iterator factories
+  /// @{
 
   /// Return forward iterator.
   virtual ACE_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *begin_impl ();
@@ -953,6 +956,7 @@ protected:
   /// Return reverse iterator.
   virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *rbegin_impl ();
   virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *rend_impl ();
+  /// @}
 
 private:
   // = Disallow these operations.
@@ -1217,7 +1221,8 @@ protected:
   /// Functor class used for generating key.
   KEY_GENERATOR key_generator_;
 
-  // = STL styled iterator factory functions.
+  /// @name Iterator factories
+  /// @{
 
   /// Return forward iterator.
   virtual ACE_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *begin_impl ();
@@ -1226,6 +1231,7 @@ protected:
   /// Return reverse iterator.
   virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *rbegin_impl ();
   virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *rend_impl ();
+  /// @}
 
 private:
   // = Disallow these operations.
@@ -1490,7 +1496,8 @@ protected:
   /// Functor class used for generating key.
   KEY_GENERATOR key_generator_;
 
-  // = STL styled iterator factory functions.
+  /// @name Iterator factories
+  /// @{
 
   /// Return forward iterator.
   virtual ACE_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *begin_impl ();
@@ -1499,6 +1506,7 @@ protected:
   /// Return reverse iterator.
   virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *rbegin_impl ();
   virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<const KEY, VALUE> > *rend_impl ();
+  /// @}
 
 private:
   // = Disallow these operations.

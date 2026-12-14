@@ -53,17 +53,17 @@ template <class T>
 class ACE_Intrusive_List
 {
 public:
-  /// Constructor.  Use user specified allocation strategy
-  /// if specified.
   ACE_Intrusive_List () = default;
 
   /// Destructor.
   ~ACE_Intrusive_List () = default;
 
-  // = Check boundary conditions.
+  /// @name Boundary conditions
+  /// @{
 
   /// Returns true if the container is empty, otherwise returns false.
   bool is_empty () const;
+  /// @}
 
   /// Insert an element at the beginning of the list
   void push_front (T *node);
