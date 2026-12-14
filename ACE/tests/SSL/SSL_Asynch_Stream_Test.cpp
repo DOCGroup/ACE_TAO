@@ -199,20 +199,20 @@ parse_args (int argc, ACE_TCHAR *argv[])
 
 Client_Handler::~Client_Handler ()
 {
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Client %@ handle %d down\n"),
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Client %@ handle %H down\n"),
               this, this->stream_.handle ()));
   if (this->stream_.handle () != ACE_INVALID_HANDLE)
     {
       if (this->msgs_sent_ != cli_req_no)
         ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%t) Client handle %d sent %d messages; ")
+                    ACE_TEXT ("(%t) Client handle %H sent %d messages; ")
                     ACE_TEXT ("expected %d\n"),
                     this->stream_.handle (),
                     this->msgs_sent_,
                     cli_req_no));
       else
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%t) Client handle %d sent %d messages; ")
+                    ACE_TEXT ("(%t) Client handle %H sent %d messages; ")
                     ACE_TEXT ("closing connection\n"),
                     this->stream_.handle (),
                     cli_req_no));
@@ -223,7 +223,7 @@ Client_Handler::~Client_Handler ()
 int
 Client_Handler::open (ACE_HANDLE handle)
 {
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Client %@ handle %d up\n"),
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Client %@ handle %H up\n"),
               this, handle));
   if (this->stream_.open (*this, handle) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -247,13 +247,13 @@ Client_Handler::handle_write_stream
     {
       errno = result.error ();
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%t) Client handle %d: %p\n"),
+                  ACE_TEXT ("(%t) Client handle %H: %p\n"),
                   this->stream_.handle (),
                   ACE_TEXT ("write")));
       delete this;
       return;
     }
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Client %@ handle %d sent %B of %B bytes\n"),
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Client %@ handle %H sent %B of %B bytes\n"),
               this, this->stream_.handle (),
               result.bytes_transferred (), result.bytes_to_write ()));
   ACE_Message_Block &b = result.message_block ();
@@ -282,7 +282,7 @@ Client_Handler::handle_write_stream
   else
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) Client handle %d done sending\n"),
+                  ACE_TEXT ("(%t) Client handle %H done sending\n"),
                   this->stream_.handle ()));
       delete this;
     }
@@ -291,20 +291,20 @@ Client_Handler::handle_write_stream
 
 Server_Handler::~Server_Handler ()
 {
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Server %@ handle %d down\n"),
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Server %@ handle %H down\n"),
               this, this->stream_.handle ()));
   if (this->stream_.handle () != ACE_INVALID_HANDLE)
     {
       if (this->msgs_rcvd_ != cli_req_no)
         ACE_ERROR ((LM_ERROR,
-                    ACE_TEXT ("(%t) Server handle %d received %d messages; ")
+                    ACE_TEXT ("(%t) Server handle %H received %d messages; ")
                     ACE_TEXT ("expected %d\n"),
                     this->stream_.handle (),
                     this->msgs_rcvd_,
                     cli_req_no));
       else
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%t) Server handle %d received %d messages; ")
+                    ACE_TEXT ("(%t) Server handle %H received %d messages; ")
                     ACE_TEXT ("closing connection\n"),
                     this->stream_.handle (),
                     cli_req_no));
@@ -315,7 +315,7 @@ Server_Handler::~Server_Handler ()
 int
 Server_Handler::open (ACE_HANDLE handle)
 {
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Server %@ handle %d up\n"),
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Server %@ handle %H up\n"),
               this, handle));
   if (this->stream_.open (*this, handle) == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -338,19 +338,19 @@ Server_Handler::handle_read_stream
     {
       errno = result.error ();
       ACE_ERROR ((LM_ERROR,
-                  ACE_TEXT ("(%t) Server handle %d: %p\n"),
+                  ACE_TEXT ("(%t) Server handle %H: %p\n"),
                   this->stream_.handle (),
                   ACE_TEXT ("read")));
       delete this;
       return;
     }
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Server %@ handle %d recv %B of %B bytes\n"),
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Server %@ handle %H recv %B of %B bytes\n"),
               this, this->stream_.handle (),
               result.bytes_transferred (), result.bytes_to_read ()));
   if (result.bytes_transferred () == 0)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) Server handle %d closed by peer\n"),
+                  ACE_TEXT ("(%t) Server handle %H closed by peer\n"),
                   this->stream_.handle ()));
       delete this;
       return;

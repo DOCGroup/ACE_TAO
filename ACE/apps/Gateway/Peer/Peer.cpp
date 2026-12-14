@@ -24,7 +24,7 @@ int
 Peer_Handler::open (void *a)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("handle = %d\n"),
+              ACE_TEXT ("handle = %H\n"),
               this->peer ().get_handle ()));
 
   // Call down to the base class to activate and register this handler
@@ -193,7 +193,7 @@ Peer_Handler::nonblk_put (ACE_Message_Block *mb)
     {
       // We didn't manage to send everything, so requeue.
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("queueing activated on handle %d to connection id %d\n"),
+                  ACE_TEXT ("queueing activated on handle %H to connection id %d\n"),
                  this->get_handle (),
                   this->connection_id_));
 
@@ -258,7 +258,7 @@ Peer_Handler::handle_output (ACE_HANDLE)
           if (this->msg_queue ()->is_empty ())
             {
               ACE_DEBUG ((LM_DEBUG,
-                          ACE_TEXT ("queue now empty on handle %d to connection id %d\n"),
+                          ACE_TEXT ("queue now empty on handle %H to connection id %d\n"),
                           this->get_handle (),
                           this->connection_id_));
 
@@ -469,7 +469,7 @@ int
 Peer_Handler::handle_input (ACE_HANDLE sd)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("in handle_input, sd = %d\n"),
+              ACE_TEXT ("in handle_input, sd = %H\n"),
               sd));
   if (sd == ACE_STDIN) // Handle event from stdin.
     return this->transmit_stdin ();
@@ -495,7 +495,7 @@ Peer_Handler::await_connection_id ()
                           -1);
       else
         ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("%p, bytes received on handle %d = %d\n"),
+                           ACE_TEXT ("%p, bytes received on handle %H = %d\n"),
                            ACE_TEXT ("recv"),
                            this->get_handle (),
                            n),
@@ -634,7 +634,7 @@ Peer_Handler::handle_close (ACE_HANDLE,
   if (this->get_handle () != ACE_INVALID_HANDLE)
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("shutting down Peer on handle %d\n"),
+                  ACE_TEXT ("shutting down Peer on handle %H\n"),
                   this->get_handle ()));
 
       ACE_Reactor_Mask mask =
@@ -651,7 +651,7 @@ Peer_Handler::handle_close (ACE_HANDLE,
       if (ACE_Reactor::instance ()->remove_handler
           (this, mask) == -1)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("handle = %d: %p\n"),
+                           ACE_TEXT ("handle = %H: %p\n"),
                            this->get_handle (),
                            ACE_TEXT ("remove_handler")),
                           -1);
