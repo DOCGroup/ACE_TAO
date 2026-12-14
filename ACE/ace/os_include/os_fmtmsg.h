@@ -1,8 +1,6 @@
 /**
  *  @file os_fmtmsg.h
- *
- *  message display structures
- *
+ *  @brief message display structures
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

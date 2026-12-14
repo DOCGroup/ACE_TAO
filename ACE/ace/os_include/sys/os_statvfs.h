@@ -1,8 +1,6 @@
 /**
  *  @file os_statvfs.h
- *
- *  VFS File System information structure
- *
+ *  @brief VFS File System information structure
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

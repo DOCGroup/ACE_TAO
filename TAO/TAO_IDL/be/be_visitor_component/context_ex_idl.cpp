@@ -1,7 +1,7 @@
 /**
  *  @file context_ex_idl.cpp
  *
- *  Visitor generating code for the contect class
+ *  @brief Visitor generating code for the contect class
  *  in the CIAO executor IDL.
  *
  *  @author Jeff Parsons

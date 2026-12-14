@@ -1,7 +1,7 @@
 /**
  *  @file component_fwd_ch.h
  *
- *  Concrete visitor for the Component Forward node.
+ *  @brief Concrete visitor for the Component Forward node.
  *  This one provides code generation for component forward node.
  *
  *  @author Jeff Parsons

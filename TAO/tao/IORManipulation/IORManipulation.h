@@ -1,8 +1,6 @@
 /**
  *  @file IORManipulation.h
- *
- *  This class implements IOR interface to the ORB
- *
+ *  @brief This class implements IOR interface to the ORB
  *  @author  Fred Kuhns <fredk@cs.wustl.edu>
  */
 

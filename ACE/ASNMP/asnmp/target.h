@@ -4,9 +4,7 @@
 #define TARGET_
 /**
  *  @file target.h
- *
  *  @brief
- *
  *  @author Peter E Mellquist Michael R. MacFaden (ported to ACE)
  */
 

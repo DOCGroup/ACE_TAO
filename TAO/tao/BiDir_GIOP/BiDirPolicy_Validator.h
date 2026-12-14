@@ -1,7 +1,7 @@
 /**
  *  @file BiDirPolicy_Validator.h
  *
- *  This file contains the declaration for the BiDir policy validator
+ *  @brief This file contains the declaration for the BiDir policy validator
  *  interface.
  *
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>

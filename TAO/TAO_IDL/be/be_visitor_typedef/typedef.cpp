@@ -1,8 +1,6 @@
 /**
  *  @file typedef.cpp
- *
- *  Generic visitor generating code for Typedefs
- *
+ *  @brief Generic visitor generating code for Typedefs
  *  @author Aniruddha Gokhale
  */
 

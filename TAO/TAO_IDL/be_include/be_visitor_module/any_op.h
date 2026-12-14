@@ -1,7 +1,7 @@
 /**
  *  @file any_op.h
  *
- *  Concrete visitor for the Module class
+ *  @brief Concrete visitor for the Module class
  *  This one provides visitors to generate the Any operators for elements in
  *  the Module's scope.
  *

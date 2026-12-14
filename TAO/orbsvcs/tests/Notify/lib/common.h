@@ -1,8 +1,6 @@
 /**
  *  @file common.h
- *
- * A couple of useful functions
- *
+ * @brief A couple of useful functions
  *  @author Chad Elliott <elliott_c@ociweb.com>
  */
 

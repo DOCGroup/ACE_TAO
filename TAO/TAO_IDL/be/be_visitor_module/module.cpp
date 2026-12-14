@@ -1,8 +1,6 @@
 /**
  *  @file module.cpp
- *
- *  Generic visitor generating code for Module
- *
+ *  @brief Generic visitor generating code for Module
  *  @author Aniruddha Gokhale
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file TP_Reactor_Test.h
- *
- *  Define class needed for generating templates.
- *
+ *  @brief Define class needed for generating templates.
  *  @author Alexander Libman <alibman@ihug.com.au>
  *  @author <alexl@rumblgroup.com>
  */

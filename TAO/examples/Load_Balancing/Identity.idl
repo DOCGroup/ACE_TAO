@@ -1,7 +1,7 @@
 /**
  *  @file Identity.idl
  *
- *  Interface for a toy CORBA service useful for
+ *  @brief Interface for a toy CORBA service useful for
  *  testing/demonstrating functionality of the Load
  *  Balancing service defined in Load_Balancer.idl.
  *

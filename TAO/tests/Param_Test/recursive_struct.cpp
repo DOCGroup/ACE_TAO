@@ -1,8 +1,6 @@
 /**
  *  @file recursive_struct.cpp
- *
- *  test structure that contains a sequence of itself
- *
+ *  @brief test structure that contains a sequence of itself
  *  @author Aniruddha Gokhale
  *  @author Jeff Parsons
  */

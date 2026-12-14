@@ -1,8 +1,6 @@
 /**
  *  @file os_sched.h
- *
- *  execution scheduling (REALTIME)
- *
+ *  @brief execution scheduling (REALTIME)
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

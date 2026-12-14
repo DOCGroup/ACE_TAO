@@ -1,7 +1,7 @@
 /**
  *  @file main_async.cpp
  *
- *    Implements an asynchronous timer queue.
+ *    @brief Implements an asynchronous timer queue.
  *    This code exercises the Timer_Queue_Test_Driver class using
  *    signals as an asynchronous mechanism to dispatch events.
  *

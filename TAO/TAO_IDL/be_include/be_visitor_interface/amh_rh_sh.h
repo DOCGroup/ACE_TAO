@@ -1,7 +1,7 @@
 /**
  *  @file amh_rh_sh.h
  *
- *  Specialized visitor for AMH ResponseHandler (RH) that generates
+ *  @brief Specialized visitor for AMH ResponseHandler (RH) that generates
  *  code for the RH interface in the skeleton header
  *
  *  @author Mayur Deshpande <mayur@ics.uci.edu>

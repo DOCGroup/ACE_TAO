@@ -1,7 +1,7 @@
 /**
  *  @file interface_ih.h
  *
- *  Concrete visitor for the Interface node.
+ *  @brief Concrete visitor for the Interface node.
  *  This provides for code generation in the implementation header
  *
  *  @author Yamuna Krishnamurthy (yamuna@cs.wustl.edu)

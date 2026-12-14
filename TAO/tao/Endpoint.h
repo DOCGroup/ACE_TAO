@@ -1,8 +1,6 @@
 /**
  *  @file Endpoint.h
- *
- * Endpoint interface, part of TAO pluggable protocol framework.
- *
+ * @brief Endpoint interface, part of TAO pluggable protocol framework.
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file ub_objref_seq.cpp
- *
- *  tests unbounded objref sequences
- *
+ *  @brief tests unbounded objref sequences
  *  @author   Aniruddha Gokhale
  */
 

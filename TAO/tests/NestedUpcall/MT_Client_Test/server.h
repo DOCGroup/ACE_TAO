@@ -1,7 +1,7 @@
 /**
  *  @file server.h
  *
- *    This class implements a simple server for the
+ *    @brief This class implements a simple server for the
  *    Nested Upcalls - MT Client test
  *
  *  @author Michael Kircher

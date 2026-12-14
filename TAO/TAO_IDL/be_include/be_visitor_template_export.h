@@ -1,7 +1,7 @@
 /**
  *  @file be_visitor_template_export.h
  *
- *  This visitor generates an explicit export of a sequence's
+ *  @brief This visitor generates an explicit export of a sequence's
  *  template base class. It is conditionally launched by a
  *  command line option and is motivated by a bug in Visual
  *  Studio C++ (.NET 2002, .NET 2003, and Express 2005), documented in

@@ -1,8 +1,6 @@
 /**
  *  @file client.cpp
- *
- *  A client, which uses the AMI callback model and timeouts.
- *
+ *  @brief A client, which uses the AMI callback model and timeouts.
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file typecode.h
- *
- *   Tests typecodes
- *
+ *   @brief Tests typecodes
  *  @author   Aniruddha Gokhale
  */
 

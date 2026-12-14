@@ -1,7 +1,7 @@
 /**
  *  @file TAO_Singleton.h
  *
- *   Header file for the TAO-specific Singleton implementation.
+ *   @brief Header file for the TAO-specific Singleton implementation.
  *   Based entirely on ace/Singleton.*.
  *
  *  @author  Ossama Othman <ossama@uci.edu>

@@ -1,7 +1,7 @@
 /**
  *  @file module_ch.h
  *
- *  Concrete visitor for the Module class
+ *  @brief Concrete visitor for the Module class
  *  This provides code generation for the module in the client header.
  *
  *  @author Aniruddha Gokhale

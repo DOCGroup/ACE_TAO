@@ -1,8 +1,6 @@
 /**
  *  @file UIPMC_Acceptor.h
- *
- *  MIOP specific acceptor processing
- *
+ *  @brief MIOP specific acceptor processing
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
 

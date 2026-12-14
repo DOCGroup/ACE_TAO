@@ -1,9 +1,6 @@
 /**
  *  @file module.idl
- *
- *  Tests of module IDL constructs
- *
- *
+ *  @brief Tests of module IDL constructs
  *  @author Andy Gokhale <gokhale@dre.vanderbilt.edu>
  */
 

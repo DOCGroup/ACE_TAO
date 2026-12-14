@@ -1,7 +1,7 @@
 /**
  *  @file exception.h
  *
- *  Visitor for Exceptions.
+ *  @brief Visitor for Exceptions.
  *  This is the generic (common) visitor for all exceptions.
  *
  *  @author Aniruddha Gokhale

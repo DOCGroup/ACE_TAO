@@ -5,8 +5,7 @@
 
 /**
  * @file Timer_Queue_Iterator.h
- *
- * Re-factored from Timer_Queue_T.h
+ * @brief Re-factored from Timer_Queue_T.h
  */
 
 #include "ace/Time_Value.h"

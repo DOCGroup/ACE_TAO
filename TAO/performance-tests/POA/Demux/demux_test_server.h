@@ -1,8 +1,6 @@
 /**
  *  @file demux_test_server.h
- *
- *  Server-side demux_test class
- *
+ *  @brief Server-side demux_test class
  *  @author Aniruddha Gokhale
  */
 

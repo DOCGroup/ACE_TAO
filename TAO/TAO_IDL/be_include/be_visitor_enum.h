@@ -1,8 +1,6 @@
 /**
  *  @file be_visitor_enum.h
- *
- *  Concrete visitor for the enum class
- *
+ *  @brief Concrete visitor for the enum class
  *  @author Aniruddha Gokhale
  */
 

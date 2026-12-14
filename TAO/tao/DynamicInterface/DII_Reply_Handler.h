@@ -1,6 +1,5 @@
 /**
  *  @file DII_Reply_Handler.h
- *
  *  @brief Handler of DII twoway asynch replies type.
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file Codeset_Registry.cpp
- *
- *  emulated codset regstry functions
- *
+ *  @brief emulated codset regstry functions
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
 

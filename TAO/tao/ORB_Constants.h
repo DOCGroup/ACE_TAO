@@ -1,8 +1,6 @@
 /**
  *  @file ORB_Constants.h
- *
- *  Constants needed by various files.
- *
+ *  @brief Constants needed by various files.
  *  @author  Jeff Parsons
  *  @author  Ossama Othman
  */

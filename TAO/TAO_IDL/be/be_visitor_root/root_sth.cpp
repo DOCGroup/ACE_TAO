@@ -1,8 +1,6 @@
 /**
  *  @file root_sth.cpp
- *
- *  Visitor generating code for Root in the server template header
- *
+ *  @brief Visitor generating code for Root in the server template header
  *  @author Jeff Parsons
  */
 

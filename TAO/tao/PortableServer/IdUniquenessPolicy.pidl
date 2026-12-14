@@ -1,6 +1,5 @@
 /**
  * @file IdUniquenessPolicy.pidl
- *
  * @brief PIDL source for the PortableServer module.
  */
 

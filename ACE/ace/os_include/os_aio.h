@@ -1,8 +1,6 @@
 /**
  *  @file os_aio.h
- *
- *  asynchronous input and output (REALTIME)
- *
+ *  @brief asynchronous input and output (REALTIME)
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

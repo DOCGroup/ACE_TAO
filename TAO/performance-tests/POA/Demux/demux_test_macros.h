@@ -3,9 +3,7 @@
 
 /**
  *  @file demux_test_macros.h
- *
- *  Constants used by both the server and client
- *
+ *  @brief Constants used by both the server and client
  *  @author Aniruddha Gokhale
  */
 

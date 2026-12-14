@@ -1,8 +1,6 @@
 /**
  *  @file Codeset_Translator_Factory_T.cpp
- *
- *  The template for creating a particular instance of a codeset translator
- *
+ *  @brief The template for creating a particular instance of a codeset translator
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
 

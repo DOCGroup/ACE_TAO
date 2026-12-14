@@ -1,7 +1,7 @@
 /**
  *  @file set.cpp
  *
- *  Sample application demonstrating synchronous Snmp::set API
+ *  @brief Sample application demonstrating synchronous Snmp::set API
  *  to update an oid in an SNMP Version 1 agent.
  */
 

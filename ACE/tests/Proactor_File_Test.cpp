@@ -1,7 +1,7 @@
 /**
  *  @file Proactor_File_Test.cpp
  *
- *  This program illustrates how the ACE_Proactor can be used to
+ *  @brief This program illustrates how the ACE_Proactor can be used to
  *  implement an application that does asynchronous file IO
  *  operations.
  *

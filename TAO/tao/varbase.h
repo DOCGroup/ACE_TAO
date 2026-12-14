@@ -1,8 +1,6 @@
 /**
  *  @file varbase.h
- *
- *   Contains a base class for the object _var classes.
- *
+ *   @brief Contains a base class for the object _var classes.
  *  @author  Jeff Parsons.
  */
 

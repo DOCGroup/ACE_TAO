@@ -1,8 +1,6 @@
 /**
  *  @file executor_exh.cpp
- *
- *  Visitor generating code in the exec impl header.
- *
+ *  @brief Visitor generating code in the exec impl header.
  *  @author Jeff Parsons
  */
 

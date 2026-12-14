@@ -1,6 +1,5 @@
 /**
  *  @file Special_Basic_SArgument_T.h
- *
  *  @authors Jeff Parsons, Carlos O'Ryan and Ossama Othman
  */
 #ifndef TAO_SPECIAL_BASIC_SARGUMENT_T_H

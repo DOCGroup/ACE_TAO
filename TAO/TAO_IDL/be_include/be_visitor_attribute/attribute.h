@@ -1,8 +1,6 @@
 /**
  *  @file attribute.h
- *
- *  Visitor for the Attribute class.
- *
+ *  @brief Visitor for the Attribute class.
  *  @author Aniruddha Gokhale
  */
 

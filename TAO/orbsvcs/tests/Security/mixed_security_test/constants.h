@@ -1,8 +1,6 @@
 /**
  * @file constants.h
- *
- * Set of constants shared between client and server
- *
+ * @brief Set of constants shared between client and server
  * @author Chris Cleeland <cleeland@ociweb.com>
  */
 

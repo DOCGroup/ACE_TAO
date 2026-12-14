@@ -2,9 +2,7 @@
 #define TAO_BOUNDED_SEQUENCE_CDR_T_H
 /**
  * @file
- *
  * @brief Extract the sequence
- *
  * @author Carlos O'Ryan
  * @author Johnny Willemsen
  */

@@ -1,6 +1,5 @@
 /**
  * @file ForwardRequest.pidl
- *
  * @brief PIDL source for the PortableServer module.
  */
 

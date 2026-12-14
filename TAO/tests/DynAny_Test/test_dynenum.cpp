@@ -1,8 +1,6 @@
 /**
  *  @file test_dynenum.cpp
- *
- *  Implementation of the simple DynEnum test
- *
+ *  @brief Implementation of the simple DynEnum test
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

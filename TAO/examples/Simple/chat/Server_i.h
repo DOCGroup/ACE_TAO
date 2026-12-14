@@ -1,8 +1,6 @@
 /**
  *  @file Server_i.h
- *
- *  Definition of the Chat Server_i class.
- *
+ *  @brief Definition of the Chat Server_i class.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 

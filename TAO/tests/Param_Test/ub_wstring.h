@@ -1,8 +1,6 @@
 /**
  *  @file ub_wstring.h
- *
- *   Tests unbounded wide string
- *
+ *   @brief Tests unbounded wide string
  *  @author   Jeff Parsons <parsons@cs.wustl.edu>
  */
 

@@ -1,9 +1,7 @@
 /**
  *  @file Value_TypeCode_Static.h
- *
- *  Header file for static @c tk_value and @c tk_event
+ *  @brief Header file for static @c tk_value and @c tk_event
  *  @c CORBA::TypeCodes.
- *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

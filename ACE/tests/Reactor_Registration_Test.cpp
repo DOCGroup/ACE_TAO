@@ -1,8 +1,6 @@
 /**
  *  @file Reactor_Registration_Test.cpp
- *
- *  This is a test of registering handlers with the Reactor.
- *
+ *  @brief This is a test of registering handlers with the Reactor.
  *  @author Irfan Pyarali <irfan@oomworks.com>
  */
 

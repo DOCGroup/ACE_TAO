@@ -1,8 +1,6 @@
 /**
  *  @file public_reset_cs.cpp
- *
- *  Visitor generating code for Union Branch in the client inline file.
- *
+ *  @brief Visitor generating code for Union Branch in the client inline file.
  *  @author Aniruddha Gokhale
  */
 

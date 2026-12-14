@@ -1,8 +1,6 @@
 /**
  *  @file PG_Utils.h
- *
- *  Utility methods
- *
+ *  @brief Utility methods
  *  @author Balachandran Natarajan <bala@dre.vanderbilt.edu>
  */
 #ifndef TAO_PORTABLEGROUP_UTILS_H

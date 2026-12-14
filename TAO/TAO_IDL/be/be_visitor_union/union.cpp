@@ -1,8 +1,6 @@
 /**
  *  @file union.cpp
- *
- *  Generic visitor generating code for Unions
- *
+ *  @brief Generic visitor generating code for Unions
  *  @author Aniruddha Gokhale
  */
 

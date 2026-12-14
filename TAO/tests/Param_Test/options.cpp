@@ -1,8 +1,6 @@
 /**
  *  @file options.cpp
- *
- *  Options for the Param_Test application
- *
+ *  @brief Options for the Param_Test application
  *  @author Aniruddha Gokhale
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file cdr_op_ch.cpp
- *
- *  Visitor generating code for Enums for the CDR operators
- *
+ *  @brief Visitor generating code for Enums for the CDR operators
  *  @author Aniruddha Gokhale
  */
 

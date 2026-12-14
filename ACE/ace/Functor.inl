@@ -1,7 +1,7 @@
 /**
  *  @file Functor.inl
  *
- *  Inlinable method definitions for non-templatized classes
+ *  @brief Inlinable method definitions for non-templatized classes
  *  and template specializations implementing the GOF Command Pattern,
  *  and STL-style functors.
  *

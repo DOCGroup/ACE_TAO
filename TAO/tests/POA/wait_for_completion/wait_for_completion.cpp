@@ -1,8 +1,6 @@
 /**
  *  @file wait_for_completion.cpp
- *
- *   This program tests the wait_for_completion feature of a POA.
- *
+ *   @brief This program tests the wait_for_completion feature of a POA.
  *  @author  Irfan Pyarali
  */
 #include "testS.h"

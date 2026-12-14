@@ -2,7 +2,7 @@
  *  @file Object_Manager_Flipping_Test.cpp
  *
 
- *  Tests the basic function of the ACE_Service_Config in scenarios
+ *  @brief Tests the basic function of the ACE_Service_Config in scenarios
  *  where the ACE_Object_Manager is being
  *  flipped. i.e. @c ACE::init and @c ACE::fini() are called in sequence
  *  (which can occur with loading DLLs).  More specifically we test

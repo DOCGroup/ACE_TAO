@@ -1,8 +1,6 @@
 /**
  *  @file Transport_Queueing_Strategies.h
- *
- *  Queueing strategies for the ORB Messaging layer.
- *
+ *  @brief Queueing strategies for the ORB Messaging layer.
  *  @author  Irfan Pyarali
  */
 

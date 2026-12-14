@@ -1,8 +1,6 @@
 /**
  *  @file proxy_impl_xh.h
- *
- *  Visitor for generating code for proxy implementations.
- *
+ *  @brief Visitor for generating code for proxy implementations.
  *  @author Angelo Corsaro
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file facet_exh.h
- *
- *  This provides code generation for facets in the exec impl header,
- *
+ *  @brief This provides code generation for facets in the exec impl header,
  *  @author Jeff Parsons
  */
 

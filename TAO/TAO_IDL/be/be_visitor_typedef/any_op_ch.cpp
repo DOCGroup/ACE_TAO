@@ -1,8 +1,6 @@
 /**
  *  @file any_op_ch.cpp
- *
- *  Visitor generating code for Any operators of a Typedef node
- *
+ *  @brief Visitor generating code for Any operators of a Typedef node
  *  @author Aniruddha Gokhale
  */
 

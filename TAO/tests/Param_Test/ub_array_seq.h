@@ -1,8 +1,6 @@
 /**
  *  @file ub_array_seq.h
- *
- *   Tests unbounded array sequence
- *
+ *   @brief Tests unbounded array sequence
  *  @author   Jeff Parsons <parsons@cs.wustl.edu>
  */
 

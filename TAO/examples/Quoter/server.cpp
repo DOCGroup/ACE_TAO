@@ -1,8 +1,6 @@
 /**
  *  @file server.cpp
- *
- *  The Server for the Quoter Factory
- *
+ *  @brief The Server for the Quoter Factory
  *  @author Darrell Brunsch (brunsch@cs.wustl.edu) Michael Kircher (mk1@cs.wustl.edu)
  */
 #include "server.h"

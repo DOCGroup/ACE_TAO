@@ -1,8 +1,6 @@
 /**
  *  @file Network_Priority_Hook.h
- *
- *  Provides default network priority hook for use by the POA
- *
+ *  @brief Provides default network priority hook for use by the POA
  *  @author  Jaiganesh Balasubramanian <jai@dre.vanderbilt.edu>
  *  @author  Johnny Willemsen <jwillemsen@remedy.nl>
  */

@@ -1,8 +1,6 @@
 /**
  *  @file client.cpp
- *
- *  This is the client for the UDP test.
- *
+ *  @brief This is the client for the UDP test.
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
 

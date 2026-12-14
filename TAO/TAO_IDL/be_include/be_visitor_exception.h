@@ -1,8 +1,6 @@
 /**
  *  @file be_visitor_exception.h
- *
- *  Concrete visitor for the Exception class
- *
+ *  @brief Concrete visitor for the Exception class
  *  @author Aniruddha Gokhale
  */
 

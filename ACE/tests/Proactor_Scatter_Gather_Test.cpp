@@ -1,7 +1,7 @@
 /**
  *  @file Proactor_Scatter_Gather_Test.cpp
  *
- *  The test runs on a single thread, and involves a single Sender,
+ *  @brief The test runs on a single thread, and involves a single Sender,
  *  two Receivers and a single Writer.  The Sender async-reads
  *  (scattered) from a file into chunks of @a page size.  It
  *  async-sends (gathered) the odd chunks to the first receiver over a

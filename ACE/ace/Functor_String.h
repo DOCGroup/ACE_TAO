@@ -1,7 +1,7 @@
 /**
  *  @file Functor_String.h
  *
- *   Class template specializations for ACE_*String types implementing
+ *   @brief Class template specializations for ACE_*String types implementing
  *   function objects that are used in  various places in ATC. They
  *   could be placed in Functor.h. But we don't want to couple string
  *   types to the rest of ACE+TAO. Hence they are placed in a separate

@@ -1,7 +1,7 @@
 /**
  *  @file rettype.h
  *
- *  Visitor for generating code for IDL operations. This generates the return
+ *  @brief Visitor for generating code for IDL operations. This generates the return
  *  type of the operation
  *
  *  @author Aniruddha Gokhale

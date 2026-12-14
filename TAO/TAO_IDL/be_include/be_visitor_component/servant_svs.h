@@ -1,7 +1,7 @@
 /**
  *  @file servant_svs.h
  *
- *  Concrete visitor for the Component node.
+ *  @brief Concrete visitor for the Component node.
  *  This provides for code generation for the Servant
  *  class definition
  *

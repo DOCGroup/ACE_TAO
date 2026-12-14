@@ -1,8 +1,6 @@
 /**
  *  @file CORBA_methods.h
- *
- *  Declarations of common methods in the CORBA namespace.
- *
+ *  @brief Declarations of common methods in the CORBA namespace.
  *  @author Jeff Parsons
  */
 

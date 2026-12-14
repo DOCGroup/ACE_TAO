@@ -1,7 +1,7 @@
 /**
  *  @file Fault_Tolerance_Service.h
  *
- *  A collection of the ORB and ORB core related properties that are
+ *  @brief A collection of the ORB and ORB core related properties that are
  *  specific to FT service. The TAO_ORB_Core holds an instance of this
  *  class.
  *

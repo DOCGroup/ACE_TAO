@@ -1,8 +1,6 @@
 /**
  *  @file public_cs.cpp
- *
- *  Visitor generating code for Union Branch in the client stubs
- *
+ *  @brief Visitor generating code for Union Branch in the client stubs
  *  @author Aniruddha Gokhale
  */
 

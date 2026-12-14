@@ -1,8 +1,6 @@
 /**
  *  @file FT_Notifier_i.cpp
- *
- *  This file is part of Fault Tolerant CORBA.
- *
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
 

@@ -1,7 +1,7 @@
 /**
  *  @file facet_svth.cpp
  *
- *  Visitor generating code for a facet servant class in the
+ *  @brief Visitor generating code for a facet servant class in the
  *  servant header.
  *
  *  @author Jeff Parsons

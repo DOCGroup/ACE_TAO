@@ -2,7 +2,7 @@
  *  @file Basic_Types.h
  *  @author David L. Levine
  *
- *  Defines the list of preprocessor macros below.  The config.h file can
+ *  @brief Defines the list of preprocessor macros below.  The config.h file can
  *  pre-define any of these to short-cut the definitions.  This is usually
  *  only necessary if the preprocessor does all of its math using integers.
  *

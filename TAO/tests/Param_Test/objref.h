@@ -1,8 +1,6 @@
 /**
  *  @file objref.h
- *
- *   Tests object references
- *
+ *   @brief Tests object references
  *  @author   Aniruddha Gokhale
  */
 

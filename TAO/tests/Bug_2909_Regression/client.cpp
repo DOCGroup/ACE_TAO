@@ -1,7 +1,7 @@
 /**
  *  @file client.cpp
  *
- * A client which uses the AMI callback model and tests whether exceptions
+ * @brief A client which uses the AMI callback model and tests whether exceptions
  * are redirected to the reply handler when client and servant are
  *
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>

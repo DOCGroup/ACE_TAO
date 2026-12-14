@@ -1,7 +1,7 @@
 /**
  *  @file client.cpp
  *
- *  Start one server thread calling a distant MT Object several times,
+ *  @brief Start one server thread calling a distant MT Object several times,
  *  also starting several client threads which call the MT Object too.
  *  The server does nested upcalls.
  *

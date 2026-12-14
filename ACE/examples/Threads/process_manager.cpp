@@ -1,7 +1,7 @@
 /**
  *  @file process_manager.cpp
  *
- * Test out the mechanisms provided by the ACE_Process_Manager.
+ * @brief Test out the mechanisms provided by the ACE_Process_Manager.
  * Using the global ACE_Process_Manager::instance(), we first spawn
  * some processes (re-invoke this program, and plain-old-fork on
  * systems that support it), and try the wait() functions.

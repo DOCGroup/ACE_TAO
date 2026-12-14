@@ -1,8 +1,6 @@
 /**
  *  @file integer.cpp
- *
- * Class implemtation for SMI Integer classes.
- *
+ * @brief Class implemtation for SMI Integer classes.
  *  @author Jeff MeyerMichael R MacFaden  mrm@cisco.com - rework & ACE port
  */
 

@@ -2,7 +2,7 @@
  *  @file FT_Naming_Server.h
  *
  *
- *    Implement functionality necessary for fault tolerant naming service.
+ *    @brief Implement functionality necessary for fault tolerant naming service.
  *    Adds support for Object Group Manager interfaces as well.  This class
  *    extends the TAO_Naming_Server.
  *

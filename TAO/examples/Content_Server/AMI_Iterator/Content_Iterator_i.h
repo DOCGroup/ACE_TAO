@@ -1,8 +1,6 @@
 /**
  *  @file Content_Iterator_i.h
- *
- *   Header file for the Web_Server::Content_Iterator implementation.
- *
+ *   @brief Header file for the Web_Server::Content_Iterator implementation.
  *  @author  Ossama Othman <ossama@uci.edu>
  */
 

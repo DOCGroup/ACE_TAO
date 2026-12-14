@@ -1,8 +1,6 @@
 /**
  *  @file ModuleDef_i.h
- *
- *  ModuleDef servant class.
- *
+ *  @brief ModuleDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

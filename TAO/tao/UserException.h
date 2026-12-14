@@ -1,8 +1,6 @@
 /**
  *  @file UserException.h
- *
- *  CORBA::UserException class header.
- *
+ *  @brief CORBA::UserException class header.
  *  @author DOC Group at Vanderbilt U, Wash U, and UCI
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */

@@ -1,7 +1,7 @@
 /**
  *  @file Oid_Test.cpp
  *
- *  Test all the member functions of the Oid class. An Object
+ *  @brief Test all the member functions of the Oid class. An Object
  *  representing an ASN.1 Integer64 SMI OID SYNTAX.
  *
  *  @author Michael R. MacFaden <mrm@cisco.com>

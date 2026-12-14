@@ -1,7 +1,7 @@
 /**
  *  @file be_structure_fwd.h
  *
- *  Extension of class AST_StructureFwd that provides additional
+ *  @brief Extension of class AST_StructureFwd that provides additional
  *  means for C++ mapping of a struct.
  *
  *  @author Jeff Parsons

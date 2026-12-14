@@ -1,7 +1,7 @@
 /**
  *  @file be_component_fwd.cpp
  *
- *  Extension of class AST_ComponentFwd that provides additional means for C++
+ *  @brief Extension of class AST_ComponentFwd that provides additional means for C++
  *  mapping of a forward declared component.
  *
  *  @author Jeff Parsons

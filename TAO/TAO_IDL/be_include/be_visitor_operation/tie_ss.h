@@ -1,8 +1,6 @@
 /**
  *  @file tie_ss.h
- *
- *  Visitor for generating code for IDL operations for the TIE class
- *
+ *  @brief Visitor for generating code for IDL operations for the TIE class
  *  @author Aniruddha Gokhale
  */
 

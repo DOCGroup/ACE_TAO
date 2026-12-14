@@ -1,7 +1,7 @@
 /**
  *  @file CDR_Base.h
  *
- * ACE Common Data Representation (CDR) basic types.
+ * @brief ACE Common Data Representation (CDR) basic types.
  *
  * The current implementation assumes that the host has 1-byte,
  * 2-byte and 4-byte integral types, and that it has single

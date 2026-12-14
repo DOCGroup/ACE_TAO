@@ -3,7 +3,7 @@
 /**
  *  @file snmperrs.h
  *
- * Definition of error macros and error strings.
+ * @brief Definition of error macros and error strings.
  *
  * @par Negative ASNMP result and error return codes
  * The library uses negative values for errors and callback reasons.

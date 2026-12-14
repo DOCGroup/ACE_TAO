@@ -1,7 +1,6 @@
 /**
  *  @file notifier.h
- *
- *  This class implements notifier  driver for the Publish/Subscribe example
+ *  @brief This class implements notifier  driver for the Publish/Subscribe example
  */
 
  /**

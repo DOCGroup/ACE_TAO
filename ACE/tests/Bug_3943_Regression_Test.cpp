@@ -1,5 +1,5 @@
 /// @file Bug_3943_Regression_Test.cpp
-/// When a large buffer is sent to ACE_OS::sendv, using winsock2,
+/// @brief When a large buffer is sent to ACE_OS::sendv, using winsock2,
 /// ENOBUFS occurs, which indicates that the buffer was too large
 /// for WSASend to accept. On other platforms ENOBUFS indicates a
 /// situation similar to EWOULDBLOCK, only that the buffer on the

@@ -1,8 +1,6 @@
 /**
  *  @file ExtLocalInterfaceDef_i.h
- *
- *  ExtLocalInterfaceDef_i servant class.
- *
+ *  @brief ExtLocalInterfaceDef_i servant class.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file Load_Protocol_Factory_T.h
- *
- *  Function templates to load a protocol factory.
- *
+ *  @brief Function templates to load a protocol factory.
  *  @author  Johnny Willemsen
  */
 

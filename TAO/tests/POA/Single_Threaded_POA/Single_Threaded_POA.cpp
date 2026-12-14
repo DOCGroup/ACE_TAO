@@ -1,7 +1,7 @@
 /**
  *  @file Single_Threaded_POA.cpp
  *
- *   This program tests to make sure that two threads cannot call
+ *   @brief This program tests to make sure that two threads cannot call
  *   servants in a single threaded POA simultaneously. At the same
  *   time, it makes sure that a servant can call itself or other
  *   servants in the same POA while in an upcall.

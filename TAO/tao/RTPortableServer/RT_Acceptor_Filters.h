@@ -1,8 +1,6 @@
 /**
  *  @file RT_Acceptor_Filters.h
- *
- *  RTCORBA strategies for populating mprofile.
- *
+ *  @brief RTCORBA strategies for populating mprofile.
  *  @author  Marina Spivak <marina@cs.wustl.edu>
  */
 

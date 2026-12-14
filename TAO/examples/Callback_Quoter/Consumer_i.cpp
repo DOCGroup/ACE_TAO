@@ -1,7 +1,7 @@
 /**
  *  @file Consumer_i.cpp
  *
- *  Implements the Consumer_i class, which is used by the
+ *  @brief Implements the Consumer_i class, which is used by the
  *  callback quoter client.
  *
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>

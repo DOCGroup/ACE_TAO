@@ -1,8 +1,7 @@
 /**
  *  @file post.h
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
- *
- *  This file restores the original alignment rules.
+ *  @brief This file restores the original alignment rules.
  */
 
 // No header guard

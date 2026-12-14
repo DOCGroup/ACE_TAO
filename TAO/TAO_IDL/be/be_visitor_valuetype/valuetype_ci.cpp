@@ -1,8 +1,6 @@
 /**
  *  @file valuetype_ci.cpp
- *
- *  Visitor generating code for Valuetypes in the client inline file
- *
+ *  @brief Visitor generating code for Valuetypes in the client inline file
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de> based on code from Aniruddha Gokhale
  */
 

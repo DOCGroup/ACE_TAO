@@ -1,8 +1,6 @@
 /**
  *  @file arglist.cpp
- *
- *  Visitor that generates the parameters in an Operation signature
- *
+ *  @brief Visitor that generates the parameters in an Operation signature
  *  @author Aniruddha Gokhale
  */
 

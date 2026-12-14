@@ -1,8 +1,6 @@
 /**
  *  @file UTF16_UCS2_Factory.cpp
- *
- *  A tempate instantiation of the codeset translator factory from TAO.
- *
+ *  @brief A tempate instantiation of the codeset translator factory from TAO.
  *  @author   Byron Harris <harrisb@ociweb.com>
  */
 

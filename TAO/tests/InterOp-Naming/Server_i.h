@@ -1,8 +1,6 @@
 /**
  *  @file Server_i.h
- *
- *  The class is the driver for the INS test server.
- *
+ *  @brief The class is the driver for the INS test server.
  *  @author Vishal Kachroo <vishal@cs.wustl.edu>
  */
 #ifndef SERVER_I_H

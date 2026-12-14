@@ -1,8 +1,6 @@
 /**
  *  @file PublishesDef_i.h
- *
- *  PublishesDef servant class.
- *
+ *  @brief PublishesDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file complex_any.h
- *
- *   Tests complex Anys
- *
+ *   @brief Tests complex Anys
  *  @author  Aniruddha Gokhale
  *  @author Jeff Parsons
  *  @author Frank Buschmann

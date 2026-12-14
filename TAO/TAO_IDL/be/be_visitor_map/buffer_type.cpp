@@ -1,8 +1,6 @@
 /**
  *  @file buffer_type.cpp
- *
- *  Visitor generating code for the internal buffer type of the Map node
- *
+ *  @brief Visitor generating code for the internal buffer type of the Map node
  *  @author Tyler Mayoff
  */
 

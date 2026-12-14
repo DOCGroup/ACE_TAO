@@ -1,8 +1,6 @@
 /**
  *  @file structure.h
- *
- *  Visitors for generation of code for Structure
- *
+ *  @brief Visitors for generation of code for Structure
  *  @author Aniruddha Gokhale
  */
 

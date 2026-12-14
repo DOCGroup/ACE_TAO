@@ -1,9 +1,7 @@
 /**
  *  @file String_TypeCode.h
- *
- *  Header file for @c CORBA::tk_string or @c CORBA::tk_wstring
+ *  @brief Header file for @c CORBA::tk_string or @c CORBA::tk_wstring
  *  @c CORBA::TypeCodes.
- *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

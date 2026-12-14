@@ -1,7 +1,7 @@
 /**
  *  @file Event_Service_Constants.h
  *
- *  Keep constants required by both Event Service implementation and
+ *  @brief Keep constants required by both Event Service implementation and
  *  the Scheduling Service implementation.
  *
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)

@@ -1,10 +1,7 @@
 /**
  *  @file os_stdio.h
- *
- *  standard buffered input/output
- *
+ *  @brief standard buffered input/output
  *  @note LynxOS requires stdarg.h to be included before stdio.h.
- *
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

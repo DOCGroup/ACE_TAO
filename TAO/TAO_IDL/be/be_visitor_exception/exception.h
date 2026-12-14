@@ -1,8 +1,6 @@
 /**
  *  @file exception.h
- *
- *  Visitors for generation of code for Exception
- *
+ *  @brief Visitors for generation of code for Exception
  *  @author Aniruddha Gokhale
  */
 

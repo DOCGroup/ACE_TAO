@@ -1,8 +1,6 @@
 /**
  *  @file FactoryDriver.h
- *
- *  This class implements the Factory driver.
- *
+ *  @brief This class implements the Factory driver.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 

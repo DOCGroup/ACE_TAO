@@ -1,7 +1,7 @@
 /**
  * @file
  *
- * This program checks if the compiler / platform supports partial
+ * @brief This program checks if the compiler / platform supports partial
  * template specialization.  The motivation for this test was a
  * discussion on the development mailing list, and the documentation
  * was captured in:

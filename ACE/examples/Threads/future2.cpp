@@ -1,7 +1,7 @@
 /**
  *  @file future2.cpp
  *
- *  This example tests the ACE Future.
+ *  @brief This example tests the ACE Future.
  *
  *  @author Andres Kruse <Andres.Kruse@cern.ch> and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *          and "Method_Request_work".

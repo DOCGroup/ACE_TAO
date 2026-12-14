@@ -1,7 +1,7 @@
 /**
  *  @file arglist.h
  *
- *  Visitors for generation of code for Arguments as parameter lists in the
+ *  @brief Visitors for generation of code for Arguments as parameter lists in the
  *  operation signature
  *
  *  @author Aniruddha Gokhale

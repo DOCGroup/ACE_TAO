@@ -1,8 +1,6 @@
 /**
  *  @file DII_CORBA_methods.h
- *
- *  Declarations of DII methods in the CORBA namespace.
- *
+ *  @brief Declarations of DII methods in the CORBA namespace.
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

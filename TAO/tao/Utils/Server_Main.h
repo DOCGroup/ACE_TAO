@@ -1,7 +1,7 @@
 /**
  *  @file Server_Main.h
  *
- *  Declares a generic object that acts as "main" for a CORBA server.
+ *  @brief Declares a generic object that acts as "main" for a CORBA server.
  *  @author Dale Wilson <wilson_d@ociweb.com>
  *
  *  This object supports creation of a relatively simple CORBA server.

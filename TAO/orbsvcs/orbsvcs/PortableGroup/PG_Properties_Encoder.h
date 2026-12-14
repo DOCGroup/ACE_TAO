@@ -1,8 +1,6 @@
 /**
  *  @file PG_Properties_Encoder.h
- *
- *  This file declares a class to help manage PortableGroup::Properties
- *
+ *  @brief This file declares a class to help manage PortableGroup::Properties
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
 #ifndef TAO_PG_PROPERTIES_ENCODER_H

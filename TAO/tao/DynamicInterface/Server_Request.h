@@ -1,7 +1,7 @@
 /**
  *  @file Server_Request.h
  *
- *  Header file for CORBA's Dynamic Server Skeleton Interface's
+ *  @brief Header file for CORBA's Dynamic Server Skeleton Interface's
  *  "Server Request" type.
  *
  *  @author  Copyright 1994-1995 by Sun Microsystems

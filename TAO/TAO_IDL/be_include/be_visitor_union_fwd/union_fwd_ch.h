@@ -1,8 +1,6 @@
 /**
  *  @file union_fwd_ch.h
- *
- *  Concrete visitor for the be_union_fwd node.
- *
+ *  @brief Concrete visitor for the be_union_fwd node.
  *  @author Jeff Parsons
  */
 

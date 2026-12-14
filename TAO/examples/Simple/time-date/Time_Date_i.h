@@ -1,8 +1,6 @@
 /**
  *  @file Time_Date_i.h
- *
- *  This class implements the Time_Date IDL interface.
- *
+ *  @brief This class implements the Time_Date IDL interface.
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu> and Michael Kircher.
  */
 

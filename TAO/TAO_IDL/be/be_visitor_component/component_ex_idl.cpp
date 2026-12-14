@@ -1,8 +1,6 @@
 /**
  *  @file component_ex_idl.cpp
- *
- *  Visitor generating code for Components in the CIAO executor IDL.
- *
+ *  @brief Visitor generating code for Components in the CIAO executor IDL.
  *  @author Jeff Parsons
  */
 

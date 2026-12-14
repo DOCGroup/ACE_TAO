@@ -1,8 +1,6 @@
 /**
  *  @file root_ih.cpp
- *
- *  Visitor generating code for Root in the server implementation header
- *
+ *  @brief Visitor generating code for Root in the server implementation header
  *  @author Yamuna  Krishnamurthy (yamuna@cs.wustl.edu)
  */
 

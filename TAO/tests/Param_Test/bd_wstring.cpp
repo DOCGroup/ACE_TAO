@@ -1,8 +1,6 @@
 /**
  *  @file bd_wstring.cpp
- *
- *  tests bounded wide strings
- *
+ *  @brief tests bounded wide strings
  *  @author   Jeff Parsons
  */
 

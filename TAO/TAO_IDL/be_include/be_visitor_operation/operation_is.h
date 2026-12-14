@@ -1,8 +1,6 @@
 /**
  *  @file operation_is.h
- *
- *  Visitor for generating code for IDL operations in implementation skeleton
- *
+ *  @brief Visitor for generating code for IDL operations in implementation skeleton
  *  @author Yamuna Krishnamurthy (yamuna@cs.wustl.edu)
  */
 

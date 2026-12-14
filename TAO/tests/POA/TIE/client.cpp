@@ -1,8 +1,6 @@
 /**
  *  @file client.cpp
- *
- *   This is a simple client implementation.
- *
+ *   @brief This is a simple client implementation.
  *  @author  Irfan Pyarali
  */
 #include "ace/streams.h"

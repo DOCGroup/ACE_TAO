@@ -1,8 +1,6 @@
 /**
  *  @file StringDef_i.h
- *
- *  StringDef servant class.
- *
+ *  @brief StringDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

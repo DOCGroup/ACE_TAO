@@ -1,8 +1,6 @@
 /**
  *  @file ArrayDef_i.h
- *
- *  ArrayDef servant class.
- *
+ *  @brief ArrayDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

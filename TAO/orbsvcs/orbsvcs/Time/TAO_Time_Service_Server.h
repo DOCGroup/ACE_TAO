@@ -1,8 +1,6 @@
 /**
  *  @file TAO_Time_Service_Server.h
- *
- *  This class implements the CosTime::TimeService IDL interface.
- *
+ *  @brief This class implements the CosTime::TimeService IDL interface.
  *  @author Vishal Kachroo  <vishal@cs.wustl.edu>
  */
 

@@ -1,7 +1,7 @@
 /**
  * @file test_i.h
  *
- * Implementation header for the "test" IDL interface for the
+ * @brief Implementation header for the "test" IDL interface for the
  * PortableInterceptor::ForwardRequest test.
  *
  * @author Ossama Othman <ossama@uci.edu>

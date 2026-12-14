@@ -1,8 +1,6 @@
 /**
  *  @file structure_fwd.h
- *
- *  Visitors for generation of code for be_structure_fwd
- *
+ *  @brief Visitors for generation of code for be_structure_fwd
  *  @author Jeff Parsons
  */
 

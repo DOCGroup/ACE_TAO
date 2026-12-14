@@ -1,7 +1,7 @@
 /**
  *  @file Counter_Test.cpp
  *
- *  Test all the member functions of the Counter class. An Object
+ *  @brief Test all the member functions of the Counter class. An Object
  *  representing an ASN.1 Counter SMI COUNTER SYNTAX.
  *
  *  @author Michael R. MacFaden <mrm@cisco.com>

@@ -1,7 +1,7 @@
 /**
  *  @file obv_module.h
  *
- *  Concrete visitor for the Module class
+ *  @brief Concrete visitor for the Module class
  *  This provides code generation for the module in the header
  *  for the OBV_ namespace
  *

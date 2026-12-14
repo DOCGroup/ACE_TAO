@@ -1,8 +1,6 @@
 /**
  *  @file Cache_Map_Manager_Test.h
- *
- *  Define class needed for generating templates.
- *
+ *  @brief Define class needed for generating templates.
  *  @author Kirthika Parameswaran  <kirthika@cs.wustl.edu>
  */
 

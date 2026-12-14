@@ -1,5 +1,5 @@
 /// @file OS_Test.cpp
-/// This simple test exercises and illustrates use of OS wrapper functions.
+/// @brief This simple test exercises and illustrates use of OS wrapper functions.
 ///
 /// @author Steve Huston <shuston@riverace.com>
 

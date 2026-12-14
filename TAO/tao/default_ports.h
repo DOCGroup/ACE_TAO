@@ -1,8 +1,6 @@
 /**
  *  @file default_ports.h
- *
- *  Port reservation details for all the services.
- *
+ *  @brief Port reservation details for all the services.
  *  @author  Copyright 1995 by Sun Microsystems, Inc.
  *  @author  Chris Cleeland
  *  @author  Douglas C. Schmidt

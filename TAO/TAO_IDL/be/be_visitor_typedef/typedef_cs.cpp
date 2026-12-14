@@ -1,8 +1,6 @@
 /**
  *  @file typedef_cs.cpp
- *
- *  Visitor generating code for Typedef in the client stubs
- *
+ *  @brief Visitor generating code for Typedef in the client stubs
  *  @author Aniruddha Gokhale
  */
 

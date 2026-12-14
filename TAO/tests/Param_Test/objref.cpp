@@ -1,8 +1,6 @@
 /**
  *  @file objref.cpp
- *
- *  tests object references
- *
+ *  @brief tests object references
  *  @author   Aniruddha Gokhale
  */
 

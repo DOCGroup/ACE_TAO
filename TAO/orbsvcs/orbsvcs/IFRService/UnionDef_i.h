@@ -1,8 +1,6 @@
 /**
  *  @file UnionDef_i.h
- *
- *  UnionDef servant class.
- *
+ *  @brief UnionDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file enum.h
- *
- *  Visitors for generation of code for Enum
- *
+ *  @brief Visitors for generation of code for Enum
  *  @author Aniruddha Gokhale
  */
 

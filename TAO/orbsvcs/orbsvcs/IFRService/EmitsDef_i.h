@@ -1,8 +1,6 @@
 /**
  *  @file EmitsDef_i.h
- *
- *  EmitsDef servant class.
- *
+ *  @brief EmitsDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

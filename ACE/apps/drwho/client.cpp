@@ -1,8 +1,6 @@
 /**
  *  @file client.cpp
- *
- *  Client driver program for drwho.
- *
+ *  @brief Client driver program for drwho.
  *  @author Douglas C. Schmidt
  */
 

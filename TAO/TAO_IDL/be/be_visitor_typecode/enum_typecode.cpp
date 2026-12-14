@@ -1,8 +1,6 @@
 /**
  *  @file enum_typecode.cpp
- *
- *  Enumeration TypeCode generation visitor.
- *
+ *  @brief Enumeration TypeCode generation visitor.
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

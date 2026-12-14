@@ -1,8 +1,6 @@
 /**
  *  @file sequence_base.cpp
- *
- *  Visitor generating code for the base type of the Sequence
- *
+ *  @brief Visitor generating code for the base type of the Sequence
  *  @author Aniruddha Gokhale
  */
 

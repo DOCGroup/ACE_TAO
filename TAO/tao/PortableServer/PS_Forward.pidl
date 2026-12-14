@@ -1,6 +1,5 @@
 /**
  * @file PS_Forward.pidl
- *
  * @brief Pre-compiled IDL source for the PortableServer module.
  */
 

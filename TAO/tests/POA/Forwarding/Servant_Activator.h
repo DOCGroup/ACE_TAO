@@ -1,7 +1,7 @@
 /**
  *  @file Servant_Activator.h
  *
- *   Defines a ServantActivator class, used with a POA having a
+ *   @brief Defines a ServantActivator class, used with a POA having a
  *   RETAIN policy
  *
  *  @author  Irfan Pyarali  Michael Kircher

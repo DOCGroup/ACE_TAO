@@ -1,8 +1,6 @@
 /**
  *  @file XML_Error_Handler.h
- *
  *  @brief Error handler for Xerces
- *
  *  @author Bala Natarajan <bala@dre.vanderbilt.edu>
  */
 #ifndef ACE_XML_ERROR_HANDLER_H

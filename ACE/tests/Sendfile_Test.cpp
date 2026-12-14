@@ -1,7 +1,7 @@
 /**
  *  @file Sendfile_Test.cpp
  *
- *  This is a test of the @c ACE_OS::sendfile() wrapper function.  It
+ *  @brief This is a test of the @c ACE_OS::sendfile() wrapper function.  It
  *  is primarily meant to test the case when ACE_HAS_SENDFILE is not
  *  defined, i.e. when sendfile() support is emulated.
  *

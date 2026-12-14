@@ -1,8 +1,6 @@
 /**
  *  @file array_cs.h
- *
- *  Visitors for generation of code for Arrays in client stubs.
- *
+ *  @brief Visitors for generation of code for Arrays in client stubs.
  *  @author Aniruddha Gokhale
  */
 

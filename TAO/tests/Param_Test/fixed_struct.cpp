@@ -1,8 +1,6 @@
 /**
  *  @file fixed_struct.cpp
- *
- *  tests fixed sized structs
- *
+ *  @brief tests fixed sized structs
  *  @author   Aniruddha Gokhale
  */
 

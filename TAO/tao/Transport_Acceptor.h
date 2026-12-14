@@ -1,7 +1,7 @@
 /**
  *  @file Transport_Acceptor.h
  *
- *  Interface for the Acceptor component of the TAO pluggable protocol
+ *  @brief Interface for the Acceptor component of the TAO pluggable protocol
  *  framework.
  *
  *  @author  Fred Kuhns <fredk@cs.wustl.edu>

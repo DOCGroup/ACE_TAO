@@ -1,8 +1,6 @@
 /**
  *  @file server.cpp
- *
- *  In this example,
- *
+ *  @brief In this example,
  *  @author Irfan Pyarali
  */
 #include "ace/streams.h"

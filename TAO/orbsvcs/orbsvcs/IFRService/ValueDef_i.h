@@ -1,8 +1,6 @@
 /**
  *  @file ValueDef_i.h
- *
- *  ValueDef servant class.
- *
+ *  @brief ValueDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

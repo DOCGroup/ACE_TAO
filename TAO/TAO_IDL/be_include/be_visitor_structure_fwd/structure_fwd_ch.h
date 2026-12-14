@@ -1,8 +1,6 @@
 /**
  *  @file structure_fwd_ch.h
- *
- *  Concrete visitor for the be_structure_fwd node.
- *
+ *  @brief Concrete visitor for the be_structure_fwd node.
  *  @author Jeff Parsons
  */
 

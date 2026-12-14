@@ -1,8 +1,6 @@
 /**
  *  @file typecode.idl
- *
- *  Test a sequence of typecodes
- *
+ *  @brief Test a sequence of typecodes
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

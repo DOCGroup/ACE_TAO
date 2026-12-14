@@ -1,8 +1,6 @@
 /**
  *  @file os_langinfo.h
- *
- *  language information constants
- *
+ *  @brief language information constants
  *  @author Don Hinton <dhinton@dresystem.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

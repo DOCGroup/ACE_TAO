@@ -1,8 +1,6 @@
 /**
  * @file Policy.h
- *
- * Implementation header for the test Policy.
- *
+ * @brief Implementation header for the test Policy.
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

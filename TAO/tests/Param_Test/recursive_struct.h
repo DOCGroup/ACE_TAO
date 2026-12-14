@@ -1,8 +1,6 @@
 /**
  *  @file recursive_struct.h
- *
- *  Tests a structure that contains a sequence of itself
- *
+ *  @brief Tests a structure that contains a sequence of itself
  *  @author Aniruddha Gokhale
  *  @author Jeff Parsons
  */

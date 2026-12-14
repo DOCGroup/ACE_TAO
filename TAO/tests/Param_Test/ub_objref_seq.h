@@ -1,8 +1,6 @@
 /**
  *  @file ub_objref_seq.h
- *
- *   Tests unbounded sequences of object references
- *
+ *   @brief Tests unbounded sequences of object references
  *  @author   Aniruddha Gokhale
  */
 

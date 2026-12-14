@@ -1,8 +1,6 @@
 /**
  *  @file big_union.cpp
- *
- *  tests Big_Unions
- *
+ *  @brief tests Big_Unions
  *  @author   Aniruddha Gokhale
  */
 

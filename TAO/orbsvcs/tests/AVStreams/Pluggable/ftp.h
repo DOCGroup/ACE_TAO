@@ -1,8 +1,6 @@
 /**
  *  @file ftp.h
- *
- *  Ftp client to send data
- *
+ *  @brief Ftp client to send data
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
 

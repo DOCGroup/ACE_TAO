@@ -1,8 +1,6 @@
 /**
  *  @file Obstack_Test.cpp
- *
- *  Checks the functionality of ACE_Obstack<T>
- *
+ *  @brief Checks the functionality of ACE_Obstack<T>
  *  @author Steve Huston  <shuston@riverace.com>
  */
 

@@ -1,7 +1,7 @@
 /**
  *  @file os_socket.h
  *
- *  main sockets header
+ *  @brief main sockets header
  *
  *  @note AF_ANY must be defined after sys/socket.h is included so the
  *  AF_FILE definition is available on Linux/glibc2.

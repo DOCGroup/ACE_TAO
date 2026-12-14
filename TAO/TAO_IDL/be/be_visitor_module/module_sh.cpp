@@ -1,8 +1,6 @@
 /**
  *  @file module_sh.cpp
- *
- *  Visitor generating code for Module in the server header
- *
+ *  @brief Visitor generating code for Module in the server header
  *  @author Aniruddha Gokhale
  */
 

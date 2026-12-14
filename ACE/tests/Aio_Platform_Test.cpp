@@ -1,7 +1,7 @@
 /**
  *  @file Aio_Platform_Test.cpp
  *
- *  Testing the platform for POSIX Asynchronous I/O. Basically
+ *  @brief Testing the platform for POSIX Asynchronous I/O. Basically
  *  prints the predefined constants and also checks for their run
  *  time values. If this test succeeds further tests at
  *  $ACE_ROOT/examples/Reactor/Proactor can be used to test the

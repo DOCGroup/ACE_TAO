@@ -2,9 +2,7 @@
 #define guard_unbounded_object_reference_sequence_hpp
 /**
  * @file
- *
  * @brief Implement unbounded sequences for object references.
- *
  * @author Carlos O'Ryan
  */
 #include "Unbounded_Reference_Allocation_Traits_T.h"

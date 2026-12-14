@@ -1,7 +1,6 @@
 /**
  *  @file Grid_i.h
- *
- *  This class implements the Grid IDL interface.
+ *  @brief This class implements the Grid IDL interface.
  */
 
 #ifndef GRID_I_H

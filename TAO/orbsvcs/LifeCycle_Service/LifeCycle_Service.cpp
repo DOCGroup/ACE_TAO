@@ -1,8 +1,6 @@
 /**
  *  @file LifeCycle_Service.cpp
- *
- *  The server for the LifeCycleService of the quoter example.
- *
+ *  @brief The server for the LifeCycleService of the quoter example.
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
 

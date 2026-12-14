@@ -1,8 +1,6 @@
 /**
  *  @file SSLIOP_Factory.h
- *
- *  SSLIOP implementation of PP Framework Protocol_Factory interface.
- *
+ *  @brief SSLIOP implementation of PP Framework Protocol_Factory interface.
  *  @author Carlos O'Ryan <coryan@uci.edu>
  *  @author Ossama Othman <ossama@uci.edu>
  */

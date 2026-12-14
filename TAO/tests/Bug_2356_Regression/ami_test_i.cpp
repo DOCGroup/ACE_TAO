@@ -1,8 +1,6 @@
 /**
  *  @file ami_test_i.cpp
- *
- *  Implementation of the AMI Test interface.
- *
+ *  @brief Implementation of the AMI Test interface.
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 #include "ami_test_i.h"

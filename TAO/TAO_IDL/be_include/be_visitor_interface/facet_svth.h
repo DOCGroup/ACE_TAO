@@ -1,7 +1,7 @@
 /**
  *  @file facet_svth.h
  *
- *  Concrete visitor for the Interface node.
+ *  @brief Concrete visitor for the Interface node.
  *  This provides for code generation for the facet servant
  *  class declaration
  *

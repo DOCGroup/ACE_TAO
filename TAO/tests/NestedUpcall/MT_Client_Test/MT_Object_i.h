@@ -1,7 +1,7 @@
 /**
  *  @file MT_Object_i.h
  *
- *  This class implements the Object A of the
+ *  @brief This class implements the Object A of the
  *  Nested Upcalls - MT Client test
  *
  *  @author Michael Kircher

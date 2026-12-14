@@ -1,7 +1,7 @@
 /**
  *  @file valuetype.h
  *
- *  Concrete visitor for the Valuetype node.
+ *  @brief Concrete visitor for the Valuetype node.
  *  This one provides the generic visitor for valuetypes from which others
  *  will inherit.
  *

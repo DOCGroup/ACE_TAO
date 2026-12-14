@@ -1,8 +1,6 @@
 /**
  *  @file field_cdr_ch.cpp
- *
- *  Visitor generating code for Field in the client header file.
- *
+ *  @brief Visitor generating code for Field in the client header file.
  *  @author Jeff Parsons
  */
 

@@ -1,7 +1,7 @@
 /**
  * @file Bug_3911_Regression_Test.cpp
  *
- * Reproduces the problem reported in bug 3911
+ * @brief Reproduces the problem reported in bug 3911
  *   https://github.com/DOCGroup/bugzilla/issues/3911
  */
 

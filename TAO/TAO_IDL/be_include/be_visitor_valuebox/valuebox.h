@@ -1,8 +1,6 @@
 /**
  *  @file valuebox.h
- *
- *  Concrete visitor for the Valuebox node.
- *
+ *  @brief Concrete visitor for the Valuebox node.
  *  @author Gary Maxey
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file os_iso646.h
- *
- *  alternative spellings
- *
+ *  @brief alternative spellings
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

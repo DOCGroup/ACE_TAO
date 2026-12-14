@@ -1,8 +1,6 @@
 /**
  *  @file be_visitor_interface.h
- *
- *  Concrete visitor for the Interface class
- *
+ *  @brief Concrete visitor for the Interface class
  *  @author Carlos O'Ryan and Aniruddha Gokhale
  */
 

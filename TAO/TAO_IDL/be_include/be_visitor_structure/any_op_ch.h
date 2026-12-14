@@ -1,7 +1,7 @@
 /**
  *  @file any_op_ch.h
  *
- *  Concrete visitor for the Structure class
+ *  @brief Concrete visitor for the Structure class
  *  This one provides code generation for the Any operators for the structure
  *  in the client header.
  *

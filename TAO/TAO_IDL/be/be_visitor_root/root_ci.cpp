@@ -1,8 +1,6 @@
 /**
  *  @file root_ci.cpp
- *
- *  Visitor generating code for the Root in the client inline
- *
+ *  @brief Visitor generating code for the Root in the client inline
  *  @author Aniruddha Gokhale
  */
 

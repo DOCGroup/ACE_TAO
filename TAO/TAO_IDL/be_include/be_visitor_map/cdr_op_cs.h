@@ -1,7 +1,7 @@
 /**
  *  @file cdr_op_cs.h
  *
- *  Visitors for generation of code for Map in client stubs. This one
+ *  @brief Visitors for generation of code for Map in client stubs. This one
  *  generates the CDR operators.
  *
  *  @author Tyler Mayoff

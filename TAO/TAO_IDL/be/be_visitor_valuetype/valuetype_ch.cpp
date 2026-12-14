@@ -1,7 +1,7 @@
 /**
  *  @file valuetype_ch.cpp
  *
- *  Visitor generating code for Valuetypes in the client header
+ *  @brief Visitor generating code for Valuetypes in the client header
  *  (see C++ mapping OMG 20.17)
  *
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de>

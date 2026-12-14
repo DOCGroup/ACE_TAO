@@ -1,7 +1,7 @@
 /**
  *  @file CDR_Size.h
  *
- * ACE Common Data Representation (CDR) size-calculating stream.
+ * @brief ACE Common Data Representation (CDR) size-calculating stream.
  *
  * The current implementation assumes that the host has 1-byte,
  * 2-byte and 4-byte integral types, and that it has single

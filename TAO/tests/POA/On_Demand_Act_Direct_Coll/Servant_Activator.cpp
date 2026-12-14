@@ -1,7 +1,7 @@
 /**
  *  @file Servant_Activator.cpp
  *
- *   Implementation of ServantActivator, which is used by a POA with
+ *   @brief Implementation of ServantActivator, which is used by a POA with
  *   a RETAIN policy.
  *
  *  @author  Irfan Pyarali

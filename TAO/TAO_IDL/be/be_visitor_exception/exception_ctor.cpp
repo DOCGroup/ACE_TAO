@@ -1,8 +1,6 @@
 /**
  *  @file exception_ctor.cpp
- *
- *  Visitor generating code for the special constructor for Exceptions
- *
+ *  @brief Visitor generating code for the special constructor for Exceptions
  *  @author Aniruddha Gokhale
  */
 

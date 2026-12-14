@@ -1,8 +1,6 @@
 /**
  *  @file be_codegen.cpp
- *
- * Code generation
- *
+ * @brief Code generation
  *  @author Aniruddha Gokhale
  */
 

@@ -1,7 +1,7 @@
 /**
  *  @file Barrier_Test.cpp
  *
- *   This program illustrates how the ACE barrier synchronization
+ *   @brief This program illustrates how the ACE barrier synchronization
  *   mechanisms work.
  *
  *  @author Prashant Jain <pjain@cs.wustl.edu> and Doug Schmidt <d.schmidt@vanderbilt.edu>

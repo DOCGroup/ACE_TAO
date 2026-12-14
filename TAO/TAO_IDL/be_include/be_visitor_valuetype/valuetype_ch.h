@@ -1,7 +1,7 @@
 /**
  *  @file valuetype_ch.h
  *
- *  Concrete visitor for the Valuetype node.
+ *  @brief Concrete visitor for the Valuetype node.
  *  This one provides code generation for valuetypes in the (client) header.
  *
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de>

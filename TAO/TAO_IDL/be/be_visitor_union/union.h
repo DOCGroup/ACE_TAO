@@ -1,8 +1,6 @@
 /**
  *  @file union.h
- *
- *  Visitors for generation of code for Union
- *
+ *  @brief Visitors for generation of code for Union
  *  @author Aniruddha Gokhale
  */
 

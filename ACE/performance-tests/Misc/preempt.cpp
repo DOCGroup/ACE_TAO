@@ -1,7 +1,7 @@
 /**
  *  @file preempt.cpp
  *
- *    This is a simple test to illustrate OS thread preemption.  One
+ *    @brief This is a simple test to illustrate OS thread preemption.  One
  *    ore more high priority threads periodically (every half
  *    second, by default) reads the clock.  They use select () to
  *    block for that duration.  Meanwhile, a low priority thread

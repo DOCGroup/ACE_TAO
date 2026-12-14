@@ -1,8 +1,6 @@
 /**
  *  @file array_ci.h
- *
- *  Visitors for generation of code for Arrays in client inline.
- *
+ *  @brief Visitors for generation of code for Arrays in client inline.
  *  @author Aniruddha Gokhale
  */
 

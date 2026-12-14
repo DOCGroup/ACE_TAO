@@ -1,7 +1,7 @@
 /**
  *  @file Codeset_Translator_Base.cpp
  *
- * factories are responsible for supplying the proper translator on
+ * @brief factories are responsible for supplying the proper translator on
  * demand.
  *
  *  @author   Phil Mesnier <mesnier_p@ociweb.com>

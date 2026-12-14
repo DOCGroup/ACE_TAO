@@ -1,7 +1,7 @@
 /**
  * @file Server_ORBInitializer.h
  *
- * Implementation header for the IOR test interceptor ORB
+ * @brief Implementation header for the IOR test interceptor ORB
  * initializer.
  *
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>

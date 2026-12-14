@@ -1,5 +1,5 @@
 /// @file EC_Mcast.h
-/// Test communication between UDP Event Channels using multicast.
+/// @brief Test communication between UDP Event Channels using multicast.
 ///
 /// The test reads a configuration file describing the events received by
 /// each federation. Each process is given its local federations on the

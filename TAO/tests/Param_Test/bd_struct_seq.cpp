@@ -1,8 +1,6 @@
 /**
  *  @file bd_struct_seq.cpp
- *
- *  tests bounded struct sequences
- *
+ *  @brief tests bounded struct sequences
  *  @author   Aniruddha Gokhale
  */
 

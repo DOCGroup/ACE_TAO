@@ -1,8 +1,6 @@
 /**
  *  @file test_dynany.cpp
- *
- *  Implementation of the basic test for simple DynAnys
- *
+ *  @brief Implementation of the basic test for simple DynAnys
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

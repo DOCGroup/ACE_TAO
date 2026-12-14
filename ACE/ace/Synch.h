@@ -1,8 +1,6 @@
 /**
  *  @file Synch.h
- *
- *   Wrapper Facades for various synchronization mechanisms.
- *
+ *   @brief Wrapper Facades for various synchronization mechanisms.
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

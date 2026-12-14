@@ -1,8 +1,6 @@
 /**
  *  @file bd_wstr_seq.h
- *
- *   Tests bounded sequences of wide strings
- *
+ *   @brief Tests bounded sequences of wide strings
  *  @author   Jeff Parsons
  */
 

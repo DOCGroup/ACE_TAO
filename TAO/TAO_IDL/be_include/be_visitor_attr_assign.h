@@ -1,8 +1,6 @@
 /**
  *  @file be_visitor_attr_assign.h
- *
- *  Encapsulation of rules for component attribute assignment.
- *
+ *  @brief Encapsulation of rules for component attribute assignment.
  *  @author Jeff Parsons
  */
 

@@ -1,9 +1,6 @@
 /**
  * @file client_i.h
- *
- *  *
- * Header for the SSLIOP Callback test client callback implementation.
- *
+ * @brief Header for the SSLIOP Callback test client callback implementation.
  * @author Robert Martin <martin_r@ociweb.com>
  */
 

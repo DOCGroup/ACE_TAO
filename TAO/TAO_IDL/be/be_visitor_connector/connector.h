@@ -1,8 +1,6 @@
 /**
  *  @file connector.h
- *
- *  Visitors for generation of code for Connector.
- *
+ *  @brief Visitors for generation of code for Connector.
  *  @author Jeff Parsons
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file SCIOP_Endpoint.h
- *
- *  SCIOP implementation of PP Framework Endpoint interface.
- *
+ *  @brief SCIOP implementation of PP Framework Endpoint interface.
  *  @author  Jason Cohen, Lockheed Martin ATL  <jcohen@atl.lmco.com>
  *  @author  Keith O'Hara, Lockheed Martin ATL
  */

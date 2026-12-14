@@ -1,8 +1,6 @@
 /**
  *  @file constant_ch.cpp
- *
- *  Visitor generating code for the Constant node in the client header.
- *
+ *  @brief Visitor generating code for the Constant node in the client header.
  *  @author Aniruddha Gokhale
  */
 

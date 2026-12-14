@@ -1,8 +1,6 @@
 /**
  *  @file be_visitor_array.h
- *
- *  Visitors for generation of code for Arrays
- *
+ *  @brief Visitors for generation of code for Arrays
  *  @author Aniruddha Gokhale
  */
 

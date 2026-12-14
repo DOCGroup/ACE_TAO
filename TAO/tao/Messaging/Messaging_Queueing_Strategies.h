@@ -1,8 +1,6 @@
 /**
  *  @file Messaging_Queueing_Strategies.h
- *
- *  Queueing strategies for the ORB Messaging layer.
- *
+ *  @brief Queueing strategies for the ORB Messaging layer.
  *  @author  Irfan Pyarali
  */
 #ifndef TAO_MESSAGING_QUEUEING_STRATEGIES_H

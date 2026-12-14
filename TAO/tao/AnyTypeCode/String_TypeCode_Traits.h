@@ -1,11 +1,9 @@
 /**
  *  @file String_TypeCode_Traits.h
- *
- *  Header file for bound
+ *  @brief Header file for bound
  *    @c tk_string,
  *    @c tk_wstring,
  *  @c CORBA::TypeCode factories.
- *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

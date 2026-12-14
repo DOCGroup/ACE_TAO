@@ -1,9 +1,7 @@
 /**
  *  @file Alias_TypeCode.h
- *
- *  Header file for a @c tk_alias and @c tk_value_box
+ *  @brief Header file for a @c tk_alias and @c tk_value_box
  *  @c CORBA::TypeCode.
- *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

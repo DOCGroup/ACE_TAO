@@ -2,9 +2,7 @@
 #define guard_unbounded_octet_sequence_hpp
 /**
  * @file
- *
  * @brief Implement octet sequences
- *
  * @author Johnny Willemsen
  */
 #include "tao/orbconf.h"

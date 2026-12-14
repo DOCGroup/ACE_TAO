@@ -1,8 +1,6 @@
 /**
  *  @file Consumer_Signal_Handler.cpp
- *
- *  Implementation of the Consumer_Signal_Handler class.
- *
+ *  @brief Implementation of the Consumer_Signal_Handler class.
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
 

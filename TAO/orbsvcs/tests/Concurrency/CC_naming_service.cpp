@@ -1,7 +1,7 @@
 /**
  *  @file CC_naming_service.cpp
  *
- *    This class implements the naming services necessary to test the
+ *    @brief This class implements the naming services necessary to test the
  *    concurrency service
  *
  *  @author Torben Worm <tworm@cs.wustl.edu>

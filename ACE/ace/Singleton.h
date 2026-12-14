@@ -1,8 +1,6 @@
 /**
  *  @file Singleton.h
- *
  *  @brief
- *
  *  @author Tim Harrison <harrison@cs.wustl.edu>
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Chris Lahey

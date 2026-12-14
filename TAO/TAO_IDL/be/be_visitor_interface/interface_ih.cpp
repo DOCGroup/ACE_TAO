@@ -1,8 +1,6 @@
 /**
  *  @file interface_ih.cpp
- *
- *  Visitor generating code for Interfaces in the implementation header
- *
+ *  @brief Visitor generating code for Interfaces in the implementation header
  *  @author Yamuna Krishnamurthy (yamuna@cs.wustl.edu)
  */
 

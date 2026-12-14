@@ -1,8 +1,6 @@
 /**
  *  @file os_semaphore.h
- *
- *  semaphores (REALTIME)
- *
+ *  @brief semaphores (REALTIME)
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

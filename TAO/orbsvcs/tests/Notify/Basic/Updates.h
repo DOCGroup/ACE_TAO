@@ -1,7 +1,7 @@
 /**
  *  @file Updates.h
  *
- * Test to check if @c offer_change() and @c subscription_change() messages are
+ * @brief Test to check if @c offer_change() and @c subscription_change() messages are
  * received correctly.
  *
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>

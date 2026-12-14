@@ -1,8 +1,6 @@
 /**
  *  @file os_stdarg.h
- *
- *  handle variable argument list
- *
+ *  @brief handle variable argument list
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

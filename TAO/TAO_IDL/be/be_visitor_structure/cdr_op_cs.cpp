@@ -1,8 +1,6 @@
 /**
  *  @file cdr_op_cs.cpp
- *
- *  Visitor generating code for CDR operators for structures
- *
+ *  @brief Visitor generating code for CDR operators for structures
  *  @author Aniruddha Gokhale
  */
 

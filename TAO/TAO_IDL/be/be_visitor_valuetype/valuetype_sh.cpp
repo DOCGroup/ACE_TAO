@@ -1,8 +1,6 @@
 /**
  *  @file valuetype_sh.cpp
- *
- *  Visitor generating code for value types in the server header
- *
+ *  @brief Visitor generating code for value types in the server header
  *  @author Jeff Parsons
  */
 

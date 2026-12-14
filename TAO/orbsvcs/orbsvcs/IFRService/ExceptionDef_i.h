@@ -1,8 +1,6 @@
 /**
  *  @file ExceptionDef_i.h
- *
- *  ExceptionDef servant class.
- *
+ *  @brief ExceptionDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file FixedDef_i.h
- *
- *  FixedDef servant class.
- *
+ *  @brief FixedDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

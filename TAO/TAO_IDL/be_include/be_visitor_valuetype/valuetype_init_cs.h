@@ -1,7 +1,7 @@
 /**
  *  @file valuetype_init_cs.h
  *
- *  Concrete visitor for the Valuetype node.
+ *  @brief Concrete visitor for the Valuetype node.
  *  This one provides code generation for valuetype factory
  *  in the (client) source.
  *

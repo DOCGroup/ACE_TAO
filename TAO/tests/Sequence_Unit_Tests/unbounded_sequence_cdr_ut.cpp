@@ -1,8 +1,6 @@
 /**
  * @file
- *
  * @brief Unit test for unbounded sequences of object references.
- *
  * @author Carlos O'Ryan
  */
 #include "testing_object_reference_traits.hpp"

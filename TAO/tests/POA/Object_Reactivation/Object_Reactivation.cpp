@@ -1,7 +1,7 @@
 /**
  *  @file Object_Reactivation.cpp
  *
- *   This program tests the reactivation of a servant that has been
+ *   @brief This program tests the reactivation of a servant that has been
  *   deactivated but not removed from the Active Object Map yet.
  *
  *  @author  Irfan Pyarali

@@ -1,7 +1,7 @@
 /**
  *  @file OC_Endpoint_Selector_Loader.h
  *
- * Strategies for selecting profile/endpoint from an IOR for making an
+ * @brief Strategies for selecting profile/endpoint from an IOR for making an
  * invocation.
  *
  *  @author Phil Mesnier <mesnier_p@ociweb.com>

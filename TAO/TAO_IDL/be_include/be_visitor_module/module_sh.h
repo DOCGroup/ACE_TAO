@@ -1,7 +1,7 @@
 /**
  *  @file module_sh.h
  *
- *  Concrete visitor for the Module class
+ *  @brief Concrete visitor for the Module class
  *  This provides code generation for the module in the server header.
  *
  *  @author Aniruddha Gokhale

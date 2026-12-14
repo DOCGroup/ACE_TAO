@@ -1,8 +1,6 @@
 /**
  *  @file sequence.h
- *
- *  Visitors for generation of code for Sequence
- *
+ *  @brief Visitors for generation of code for Sequence
  *  @author Aniruddha Gokhale and Carlos O'Ryan
  */
 

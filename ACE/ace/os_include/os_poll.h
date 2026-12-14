@@ -1,8 +1,6 @@
 /**
  *  @file os_poll.h
- *
- *  definitions for the poll() function
- *
+ *  @brief definitions for the poll() function
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

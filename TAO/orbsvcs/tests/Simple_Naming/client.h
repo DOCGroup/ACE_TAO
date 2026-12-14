@@ -1,8 +1,6 @@
 /**
  * @file client.h
- *
- * This class tests the facilities to connect to the Naming Service.
- *
+ * @brief This class tests the facilities to connect to the Naming Service.
  * @author Marina Spivak <marina@cs.wustl.edu>
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file ComponentRepository_i.h
- *
- *  ComponentRepository servant class.
- *
+ *  @brief ComponentRepository servant class.
  *  @author Jeff Parsons <j.parsons@vanderbiltl.edu>
  */
 

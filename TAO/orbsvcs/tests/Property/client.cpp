@@ -1,8 +1,6 @@
 /**
  *  @file client.cpp
- *
- *  Test client for the Property Service.
- *
+ *  @brief Test client for the Property Service.
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
 

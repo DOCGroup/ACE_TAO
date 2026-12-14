@@ -1,8 +1,6 @@
 /**
  *  @file union_fwd.h
- *
- *  Visitors for generation of code for be_union_fwd
- *
+ *  @brief Visitors for generation of code for be_union_fwd
  *  @author Jeff Parsons
  */
 

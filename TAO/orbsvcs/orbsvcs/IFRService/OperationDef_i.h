@@ -1,8 +1,6 @@
 /**
  *  @file OperationDef_i.h
- *
- *  OperationDef servant class.
- *
+ *  @brief OperationDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

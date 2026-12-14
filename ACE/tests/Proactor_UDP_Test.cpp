@@ -1,7 +1,7 @@
 /**
  *  @file Proactor_UDP_Test.cpp
  *
- *  This program illustrates how the ACE_Proactor can be used to
+ *  @brief This program illustrates how the ACE_Proactor can be used to
  *  implement an application that uses UDP/IP communications.
  *
  *  @author Steve Huston <shuston@riverace.com>, based on Proactor_Test.cpp

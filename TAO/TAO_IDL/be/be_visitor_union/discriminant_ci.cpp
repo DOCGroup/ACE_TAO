@@ -1,8 +1,6 @@
 /**
  *  @file discriminant_ci.cpp
- *
- *  Visitor generating code for discriminant of the union.
- *
+ *  @brief Visitor generating code for discriminant of the union.
  *  @author Aniruddha Gokhale
  */
 

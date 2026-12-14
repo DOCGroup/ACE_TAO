@@ -1,7 +1,7 @@
 /**
  *  @file sender.h
  *
- *  This application reads data from a file and sends it to s
+ *  @brief This application reads data from a file and sends it to s
  *  receiver through an RSVP enabled stream.
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>

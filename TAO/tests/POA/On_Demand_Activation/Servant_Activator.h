@@ -1,8 +1,6 @@
 /**
  *  @file Servant_Activator.h
- *
- *   Defines a ServantActivator class.
- *
+ *   @brief Defines a ServantActivator class.
  *  @author  Irfan Pyarali
  */
 

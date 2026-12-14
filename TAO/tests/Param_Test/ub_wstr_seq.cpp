@@ -1,8 +1,6 @@
 /**
  *  @file ub_wstr_seq.cpp
- *
- *  tests unbounded wide string sequences
- *
+ *  @brief tests unbounded wide string sequences
  *  @author   Jeff Parsons
  */
 

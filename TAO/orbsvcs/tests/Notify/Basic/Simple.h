@@ -1,8 +1,6 @@
 /**
  *  @file Simple.h
- *
- * Simple test any supplier to any consumer.
- *
+ * @brief Simple test any supplier to any consumer.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file enum_cs.h
- *
- *  Concrete visitor for Enums generating code in the client stubs.
- *
+ *  @brief Concrete visitor for Enums generating code in the client stubs.
  *  @author Aniruddha Gokhale
  */
 

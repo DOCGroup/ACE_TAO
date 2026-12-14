@@ -1,8 +1,6 @@
 /**
  *  @file nested_struct.cpp
- *
- *  tests nested structs
- *
+ *  @brief tests nested structs
  *  @author   Aniruddha Gokhale
  */
 

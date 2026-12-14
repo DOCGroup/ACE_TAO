@@ -1,7 +1,7 @@
 /**
  *  @file cdr_op_ch.h
  *
- *  Concrete visitor for the ComponentFwd class
+ *  @brief Concrete visitor for the ComponentFwd class
  *  This one provides code generation for the CDR operators for the forward
  *  declared component in the client header, if the node is not later defined
  *

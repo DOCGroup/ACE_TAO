@@ -1,8 +1,6 @@
 /**
  *  @file FT_TestReplica_i.cpp
- *
- *  Implements CORBA interface TestReplica.
- *
+ *  @brief Implements CORBA interface TestReplica.
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
 //

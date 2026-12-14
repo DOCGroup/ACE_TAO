@@ -1,8 +1,6 @@
 /**
  *  @file EventPortDef_i.h
- *
- *  EventPortDef_i servant class.
- *
+ *  @brief EventPortDef_i servant class.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

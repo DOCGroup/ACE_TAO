@@ -1,7 +1,7 @@
 /**
  *  @file cdr_op_cs.cpp
  *
- *  Visitor for code generation of Maps for the CDR operators
+ *  @brief Visitor for code generation of Maps for the CDR operators
  *  in the client stubs.
  *
  *  @author Tyler Mayoff

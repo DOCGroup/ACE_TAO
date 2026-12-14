@@ -1,7 +1,7 @@
 /**
  *  @file valuetype_fwd_ch.h
  *
- *  Concrete visitor for the Valuetype Forward node.
+ *  @brief Concrete visitor for the Valuetype Forward node.
  *  This one provides code generation for valuetype forward node.
  *
  *  @author Torsten Kuepper based on code from Aniruddha Gokhale

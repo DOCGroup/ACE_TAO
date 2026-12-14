@@ -1,8 +1,6 @@
 /**
  *  @file any_op_ch.cpp
- *
- *  Visitor generating code for Enums for the Any operators
- *
+ *  @brief Visitor generating code for Enums for the Any operators
  *  @author Aniruddha Gokhale
  */
 

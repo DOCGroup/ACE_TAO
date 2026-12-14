@@ -1,8 +1,6 @@
 /**
  *  @file ub_long_seq.cpp
- *
- *  tests unbounded long sequences
- *
+ *  @brief tests unbounded long sequences
  *  @author   Aniruddha Gokhale
  */
 

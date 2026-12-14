@@ -1,8 +1,6 @@
 /**
  *  @file var_array.cpp
- *
- *  tests fixed size arrays
- *
+ *  @brief tests fixed size arrays
  *  @author   Aniruddha Gokhale
  */
 

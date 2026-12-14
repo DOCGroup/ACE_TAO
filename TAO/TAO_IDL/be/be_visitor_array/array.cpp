@@ -1,8 +1,6 @@
 /**
  *  @file array.cpp
- *
- *  Generic visitor for code generation for Arrays
- *
+ *  @brief Generic visitor for code generation for Arrays
  *  @author Aniruddha Gokhale
  */
 

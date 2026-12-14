@@ -1,8 +1,6 @@
 /**
  *  @file small_union.cpp
- *
- *  tests Small_Unions
- *
+ *  @brief tests Small_Unions
  *  @author   Aniruddha Gokhale
  */
 

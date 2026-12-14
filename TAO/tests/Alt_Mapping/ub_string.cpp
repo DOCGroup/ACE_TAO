@@ -1,8 +1,6 @@
 /**
  *  @file ub_string.cpp
- *
- *  tests unbounded strings
- *
+ *  @brief tests unbounded strings
  *  @author   Aniruddha Gokhale
  */
 

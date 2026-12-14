@@ -1,7 +1,7 @@
 /**
  *  @file marshal_ss.cpp
  *
- *  Visitor that generates code that passes the argument variable to the
+ *  @brief Visitor that generates code that passes the argument variable to the
  *  marshal operations.
  *
  *  @author Aniruddha Gokhale

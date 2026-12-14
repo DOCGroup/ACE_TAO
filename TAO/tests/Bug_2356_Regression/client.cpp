@@ -1,8 +1,6 @@
 /**
  *  @file client.cpp
- *
- *  A very simple client which uses the AMI callback model.
- *
+ *  @brief A very simple client which uses the AMI callback model.
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 #include "ace/Get_Opt.h"

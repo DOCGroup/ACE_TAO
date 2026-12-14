@@ -1,8 +1,6 @@
 /**
  *  @file union_cs.cpp
- *
- *  Visitor generating code for Unions in the client stubs
- *
+ *  @brief Visitor generating code for Unions in the client stubs
  *  @author Aniruddha Gokhale
  */
 

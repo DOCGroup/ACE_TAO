@@ -1,8 +1,6 @@
 /**
  *  @file ast_visitor_context.cpp
- *
- *   Maintains the context information for visitors
- *
+ *   @brief Maintains the context information for visitors
  *  @author Jeff Parsons & Aniruddha Gokhale
  */
 

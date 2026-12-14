@@ -1,8 +1,6 @@
 /**
  *  @file rettype_return_cs.cpp
- *
- *  Visitor generating code for returning the return type variable.
- *
+ *  @brief Visitor generating code for returning the return type variable.
  *  @author Aniruddha Gokhale
  */
 

@@ -1,7 +1,7 @@
 /**
  *  @file bpr_thread.cpp
  *
- *  Exercises drivers for a bounded packet relay, based on threaded timer queues.
+ *  @brief Exercises drivers for a bounded packet relay, based on threaded timer queues.
  *
  *  @author Chris Gill <cdgill@cs.wustl.edu>
  *  @author Douglas C. Schmidt   <d.schmidt@vanderbilt.edu>

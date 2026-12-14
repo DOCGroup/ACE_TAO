@@ -1,8 +1,6 @@
 /**
  *  @file ORB.h
- *
- *  Header file for CORBA's ORB type.
- *
+ *  @brief Header file for CORBA's ORB type.
  *  @author DOC Center - Washington University at St. Louis
  *  @author DOC Group - Vanderbilt University
  *  @author DOC Laboratory - University of California at Irvine

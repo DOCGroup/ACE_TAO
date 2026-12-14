@@ -1,8 +1,6 @@
 /**
  *  @file IIOP_Connector.h
- *
- *  IIOP specific connector processing
- *
+ *  @brief IIOP specific connector processing
  *  @author Fred Kuhns <fredk@cs.wustl.edu>
  *  @author Ossama Othman <ossama@uci.edu>
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>

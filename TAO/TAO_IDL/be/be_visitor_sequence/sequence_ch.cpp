@@ -1,8 +1,6 @@
 /**
  *  @file sequence_ch.cpp
- *
- *  Visitor generating code for Sequence in the client header
- *
+ *  @brief Visitor generating code for Sequence in the client header
  *  @author Aniruddha Gokhale
  */
 

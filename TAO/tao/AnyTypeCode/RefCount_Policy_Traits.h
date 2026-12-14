@@ -1,7 +1,7 @@
 /**
  *  @file RefCount_Policy_Traits.h
  *
- *  Header file for TAO's reference count policy (unrelated to CORBA
+ *  @brief Header file for TAO's reference count policy (unrelated to CORBA
  *  policies) traits.
  *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>

@@ -1,8 +1,6 @@
 /**
  *  @file interface.h
- *
- *  Visitors for generation of code for Interface
- *
+ *  @brief Visitors for generation of code for Interface
  *  @author Aniruddha Gokhale and Carlos O'Ryan
  */
 

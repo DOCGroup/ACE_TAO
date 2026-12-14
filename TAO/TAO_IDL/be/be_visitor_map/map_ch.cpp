@@ -1,8 +1,6 @@
 /**
  *  @file map_ch.cpp
- *
- *  Visitor generating code for Map in the client header
- *
+ *  @brief Visitor generating code for Map in the client header
  *  @author Tyler Mayoff
  */
 

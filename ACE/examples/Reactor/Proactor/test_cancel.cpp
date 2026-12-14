@@ -1,7 +1,7 @@
 /**
  *  @file test_cancel.cpp
  *
- *  This program tests cancelling an Asynchronous Operation in the
+ *  @brief This program tests cancelling an Asynchronous Operation in the
  *  Proactor framework.
  *
  *  This tests accepts a connection and issues an Asynchronous Read

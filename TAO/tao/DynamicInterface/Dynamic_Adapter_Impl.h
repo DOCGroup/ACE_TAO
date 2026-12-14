@@ -1,8 +1,6 @@
 /**
  *  @file Dynamic_Adapter_Impl.h
- *
- *  Header file for class TAO_Dynamic_Adapter_Impl.
- *
+ *  @brief Header file for class TAO_Dynamic_Adapter_Impl.
  *  @author  Jeff Parsons <parsons@cs.wustl.edu>
  */
 

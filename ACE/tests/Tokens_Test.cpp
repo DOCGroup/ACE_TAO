@@ -1,7 +1,7 @@
 /**
  *  @file Tokens_Test.cpp
  *
- *   This application tests the ACE Token library including local
+ *   @brief This application tests the ACE Token library including local
  *   and remote readers/writer and mutex locks, and token
  *   collections.  This is accomplished with the ACE Token Invariant
  *   utilities that allow and application to check that

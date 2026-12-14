@@ -1,7 +1,7 @@
 /**
  *  @file buffer_type.h
  *
- *  Concrete visitor for the Map class
+ *  @brief Concrete visitor for the Map class
  *  This one provides code generation for the buffer type of the Map
  *  node.
  *

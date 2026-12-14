@@ -1,8 +1,6 @@
 /**
  *  @file public_ch.cpp
- *
- *  Visitor generating code for Union_branch in the public part.
- *
+ *  @brief Visitor generating code for Union_branch in the public part.
  *  @author Aniruddha Gokhale
  */
 

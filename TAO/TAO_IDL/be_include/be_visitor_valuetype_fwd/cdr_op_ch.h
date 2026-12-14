@@ -1,7 +1,7 @@
 /**
  *  @file cdr_op_ch.h
  *
- *  Concrete visitor for the valuetype_fwd class
+ *  @brief Concrete visitor for the valuetype_fwd class
  *  This one provides code generation for the CDR operators
  *  (actually just their declarations) for the valuetype forward
  *  declaration in the client inline.

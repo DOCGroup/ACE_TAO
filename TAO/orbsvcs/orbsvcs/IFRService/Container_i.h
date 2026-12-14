@@ -1,8 +1,6 @@
 /**
  *  @file Container_i.h
- *
- *  Container servant class.
- *
+ *  @brief Container servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

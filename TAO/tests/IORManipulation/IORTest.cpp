@@ -1,7 +1,7 @@
 /**
  * @file IORTest.cpp
  *
- * This program tests the basic functionality of the IORManipulation
+ * @brief This program tests the basic functionality of the IORManipulation
  * interface.
  *
  * @author Fred Kuhns

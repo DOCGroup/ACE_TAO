@@ -1,8 +1,6 @@
 /**
  *  @file public_constructor_cs.cpp
- *
- *  Visitor generating code for Union Branch for the constructor operator
- *
+ *  @brief Visitor generating code for Union Branch for the constructor operator
  *  @author Johnny Willemsen
  */
 

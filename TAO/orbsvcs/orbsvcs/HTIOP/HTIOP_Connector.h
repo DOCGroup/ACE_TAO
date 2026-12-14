@@ -1,8 +1,6 @@
 /**
  *  @file HTIOP_Connector.h
- *
- *  HTIOP specific connector processing
- *
+ *  @brief HTIOP specific connector processing
  *  @author Priyanka Gontla <gontla_p@ociweb.com>
  */
 

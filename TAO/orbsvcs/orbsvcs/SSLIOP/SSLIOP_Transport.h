@@ -1,8 +1,6 @@
 /**
  *  @file SSLIOP_Transport.h
- *
- *  SSLIOP Transport specific processing.
- *
+ *  @brief SSLIOP Transport specific processing.
  *  @author Carlos O'Ryan <coryan@ece.uci.edu>
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */

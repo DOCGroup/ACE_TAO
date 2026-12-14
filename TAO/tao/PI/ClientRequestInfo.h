@@ -1,7 +1,7 @@
 /**
  * @file ClientRequestInfo.h
  *
- * This is the implementation of the
+ * @brief This is the implementation of the
  * PortableInterceptor::ClientRequestInfo interface.
  *
  * @author Ossama Othman <ossama@uci.edu>

@@ -1,8 +1,6 @@
 /**
  *  @file POAManager.h
- *
- *   POAManager
- *
+ *   @brief POAManager
  *  @author  Irfan Pyarali
  */
 #ifndef TAO_POAMANAGER_H

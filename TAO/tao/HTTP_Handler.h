@@ -1,7 +1,7 @@
 /**
  *  @file HTTP_Handler.h
  *
- *   HTTP_Handler is a base class for HTTP_Reader and
+ *   @brief HTTP_Handler is a base class for HTTP_Reader and
  *   HTTP_Writer which are created in response to calls to
  *   read/write, as appropriate
  */

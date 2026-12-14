@@ -1,7 +1,7 @@
 /**
  *  @file ECG_Defaults.h
  *
- * In this file we set the compile time defaults for the event
+ * @brief In this file we set the compile time defaults for the event
  * channel multicast gateway.
  *
  *  @author Marina Spivak (marina@atdesk.com)

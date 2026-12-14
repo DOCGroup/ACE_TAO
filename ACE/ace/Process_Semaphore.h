@@ -1,7 +1,7 @@
 /**
  *  @file Process_Semaphore.h
  *
- *   Wrapper for Dijkstra style general semaphores that work
+ *   @brief Wrapper for Dijkstra style general semaphores that work
  *   across processes.
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>

@@ -1,7 +1,7 @@
 /**
  *  @file valuebox_ci.h
  *
- *  Concrete visitor for the Valuebox node.
+ *  @brief Concrete visitor for the Valuebox node.
  *  This provides code generation for valueboxes in the client inline.
  *
  *  @author Gary Maxey

@@ -1,8 +1,6 @@
 /**
  *  @file connector_dds_exs.cpp
- *
- *  Visitor generating code for Connectors in the exec impl source.
- *
+ *  @brief Visitor generating code for Connectors in the exec impl source.
  *  @author Jeff Parsons
  */
 

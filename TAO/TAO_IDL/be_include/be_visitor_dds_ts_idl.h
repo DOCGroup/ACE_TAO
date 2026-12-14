@@ -1,7 +1,7 @@
 /**
  *  @file be_visitor_dds_ts_idl.h
  *
- *  Concrete visitor.
+ *  @brief Concrete visitor.
  *  This one provides code generation for
  *  DDS type support IDL files.
  *

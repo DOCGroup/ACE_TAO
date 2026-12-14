@@ -1,7 +1,7 @@
 /**
  *  @file module_ih.h
  *
- *  Concrete visitor for the Module class
+ *  @brief Concrete visitor for the Module class
  *  This provides code generation for the module in the implementation header.
  *
  *  @author Yamuna Krishnamurthy (yamuna@cs.wustl.edu)

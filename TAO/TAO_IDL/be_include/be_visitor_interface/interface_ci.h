@@ -1,7 +1,7 @@
 /**
  *  @file interface_ci.h
  *
- *  Concrete visitor for the Interface node.
+ *  @brief Concrete visitor for the Interface node.
  *  This one provides code generation for interfaces in the client inline.
  *
  *  @author Aniruddha Gokhale

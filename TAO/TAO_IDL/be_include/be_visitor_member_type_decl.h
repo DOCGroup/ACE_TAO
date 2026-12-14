@@ -1,8 +1,6 @@
 /**
  *  @file be_visitor_member_type_decl.h
- *
- *  Encapsulation of rules for declaring C++ class members
- *
+ *  @brief Encapsulation of rules for declaring C++ class members
  *  @author Jeff Parsons
  */
 

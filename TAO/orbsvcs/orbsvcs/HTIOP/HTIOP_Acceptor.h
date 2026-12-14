@@ -1,8 +1,6 @@
 /**
  *  @file HTIOP_Acceptor.h
- *
- *  HTIOP specific acceptor processing
- *
+ *  @brief HTIOP specific acceptor processing
  *  @author Priyanka Gontla <gontla_p@ociweb.com>
  */
 

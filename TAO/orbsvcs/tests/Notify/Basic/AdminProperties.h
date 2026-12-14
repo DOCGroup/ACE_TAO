@@ -1,8 +1,6 @@
 /**
  *  @file AdminProperties.h
- *
- * Test for EC Admin QoS properties.
- *
+ * @brief Test for EC Admin QoS properties.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 

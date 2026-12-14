@@ -1,8 +1,6 @@
 /**
  *  @file server.cpp
- *
- *    A server program for the File IDL module
- *
+ *    @brief A server program for the File IDL module
  *  @author  Irfan Pyarali
  */
 

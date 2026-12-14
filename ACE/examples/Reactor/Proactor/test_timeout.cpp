@@ -1,7 +1,7 @@
 /**
  *  @file test_timeout.cpp
  *
- *  This example application shows how to write event loops that
+ *  @brief This example application shows how to write event loops that
  *  handle events for some fixed amount of time. Note that any
  *  thread in the Proactor thread pool can call back the handler. On
  *  POSIX4 systems, this test works only with POSIX_SIG_Proactor,

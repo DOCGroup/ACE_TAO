@@ -1,8 +1,6 @@
 /**
  *  @file component.h
- *
- *  Visitors for generation of code for Component.
- *
+ *  @brief Visitors for generation of code for Component.
  *  @author Jeff Parsons
  */
 

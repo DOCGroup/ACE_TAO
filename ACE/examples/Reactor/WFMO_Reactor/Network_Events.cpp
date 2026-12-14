@@ -1,7 +1,7 @@
 /**
  *  @file Network_Events.cpp
  *
- *  This application tests Reactor to make sure that it responds
+ *  @brief This application tests Reactor to make sure that it responds
  *  correctly to different kinds of network events.
  *
  *  The test starts off by creating a Network_Listener, that listens

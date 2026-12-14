@@ -1,7 +1,7 @@
 /**
  *  @file trap.cpp
  *
- *  Sample application demonstrating synchronous Snmp::trap API
+ *  @brief Sample application demonstrating synchronous Snmp::trap API
  *  to send to an SNMP Version 1 trap listener app.
  */
 

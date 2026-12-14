@@ -1,8 +1,6 @@
 /**
  *  @file Latency_Query_Client.h
- *
- *  This class tests the latency of queries made on the IFR.
- *
+ *  @brief This class tests the latency of queries made on the IFR.
  *  @author Jeff Parsons <parsons@isis-server.isis.vanderbilt.edu>
  */
 

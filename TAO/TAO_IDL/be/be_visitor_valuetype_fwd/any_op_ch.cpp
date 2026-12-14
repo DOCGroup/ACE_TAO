@@ -1,7 +1,7 @@
 /**
  *  @file any_op_ch.cpp
  *
- *  Visitor generating code for Any operators for a forward declared
+ *  @brief Visitor generating code for Any operators for a forward declared
  *  valuetype in the client header.
  *
  *  @author Jeff Parsons

@@ -1,8 +1,6 @@
 /**
  *  @file IIOP_Acceptor.h
- *
- *  IIOP specific acceptor processing
- *
+ *  @brief IIOP specific acceptor processing
  *  @author Fred Kuhns <fredk@cs.wustl.edu>
  *  @author Ossama Othman <ossama@uci.edu>
  */

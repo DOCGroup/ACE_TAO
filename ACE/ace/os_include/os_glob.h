@@ -1,8 +1,6 @@
 /**
  *  @file os_glob.h
- *
- *  pathname pattern-matching types
- *
+ *  @brief pathname pattern-matching types
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

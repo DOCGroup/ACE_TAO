@@ -1,8 +1,6 @@
 /**
  *  @file smart_proxy_cs.h
- *
- *  Visitor for generating code for IDL operations in client stubs
- *
+ *  @brief Visitor for generating code for IDL operations in client stubs
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file Default_Policy_Validator.h
- *
- *  This file contains the declaration for the default POA policy validator.
- *
+ *  @brief This file contains the declaration for the default POA policy validator.
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  *  @author  Frank Hunleth  <fhuntleth@cs.wustl.edu>
  */

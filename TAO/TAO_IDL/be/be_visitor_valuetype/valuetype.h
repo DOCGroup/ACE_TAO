@@ -1,8 +1,6 @@
 /**
  *  @file valuetype.h
- *
- *  Concrete visitor for the Valuetype class
- *
+ *  @brief Concrete visitor for the Valuetype class
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de>
  */
 

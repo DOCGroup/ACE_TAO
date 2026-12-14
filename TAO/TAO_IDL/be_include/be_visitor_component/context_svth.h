@@ -1,7 +1,7 @@
 /**
  *  @file context_svth.h
  *
- *  Concrete visitor for the Component node.
+ *  @brief Concrete visitor for the Component node.
  *  This provides for code generation for the Context
  *  class declaration
  *

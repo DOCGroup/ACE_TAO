@@ -1,8 +1,6 @@
 /**
  *  @file union_fwd_ch.cpp
- *
- *  Visitor generating code for be_union_fwd node in the client header.
- *
+ *  @brief Visitor generating code for be_union_fwd node in the client header.
  *  @author Jeff Parsons
  */
 

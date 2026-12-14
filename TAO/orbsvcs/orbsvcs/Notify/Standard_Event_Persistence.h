@@ -1,8 +1,6 @@
 /**
  *  @file Standard_Event_Persistence.h
- *
- *  The standard implementation of Event_Persistence_Factory.
- *
+ *  @brief The standard implementation of Event_Persistence_Factory.
  *  @author Jonathan Pollack <pollack_j@ociweb.com>
  */
 

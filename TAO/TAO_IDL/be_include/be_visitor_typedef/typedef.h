@@ -1,7 +1,7 @@
 /**
  *  @file typedef.h
  *
- *  Concrete visitor for the Typedef class
+ *  @brief Concrete visitor for the Typedef class
  *  This provides the generic visitors for the Typedef class.
  *
  *  @author Aniruddha Gokhale

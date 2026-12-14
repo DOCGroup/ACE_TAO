@@ -1,8 +1,6 @@
 /**
  *  @file objref_struct.cpp
- *
- *  test structures containing object references.
- *
+ *  @brief test structures containing object references.
  *  @author   Aniruddha Gokhale
  */
 

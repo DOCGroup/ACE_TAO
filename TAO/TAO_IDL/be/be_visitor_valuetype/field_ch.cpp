@@ -1,7 +1,7 @@
 /**
  *  @file field_ch.cpp
  *
- *  Visitor generating the accessor and modifier declarations
+ *  @brief Visitor generating the accessor and modifier declarations
  *  for valuetype fields in the valuetype class (header).
  *
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de>

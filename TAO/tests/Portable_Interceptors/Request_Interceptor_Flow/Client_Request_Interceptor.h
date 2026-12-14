@@ -1,7 +1,7 @@
 /**
  * @file Client_Request_Interceptor.h
  *
- * Implementation header for the client request interceptor for the
+ * @brief Implementation header for the client request interceptor for the
  * request interceptor flow test.
  *
  * @author Ossama Othman <ossama@uci.edu>

@@ -1,8 +1,6 @@
 /**
  *  @file operation_ss.h
- *
- *  Visitor for generating code for IDL operations in server skeletons
- *
+ *  @brief Visitor for generating code for IDL operations in server skeletons
  *  @author Aniruddha Gokhale
  */
 

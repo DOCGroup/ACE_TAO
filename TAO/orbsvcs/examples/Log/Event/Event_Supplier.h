@@ -1,8 +1,6 @@
 /**
  *  @file Event_Supplier.h
- *
- *  An example of using the Event_Logging_Service.
- *
+ *  @brief An example of using the Event_Logging_Service.
  *  @author D A Hanvey (d.hanvey@qub.ac.uk)
  */
 

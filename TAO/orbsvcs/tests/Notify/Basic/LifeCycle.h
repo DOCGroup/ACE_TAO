@@ -1,8 +1,6 @@
 /**
  *  @file LifeCycle.h
- *
- * Test to check it ec and admin objects are destroyed.
- *
+ * @brief Test to check it ec and admin objects are destroyed.
  *  @author Chanaka Liyanaarachchi <chanaka@ociweb.com>
  */
 

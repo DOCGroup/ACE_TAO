@@ -1,8 +1,6 @@
 /**
  *  @file os_times.h
- *
- *  file access and modification times structure
- *
+ *  @brief file access and modification times structure
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

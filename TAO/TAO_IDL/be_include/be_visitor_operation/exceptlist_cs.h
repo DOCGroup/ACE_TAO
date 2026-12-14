@@ -1,7 +1,7 @@
 /**
  *  @file exceptlist_cs.h
  *
- *  Visitor for generating code for IDL operations. This generates the tables
+ *  @brief Visitor for generating code for IDL operations. This generates the tables
  *  for the exceptions used by the stubs.
  *
  *  @author Aniruddha Gokhale

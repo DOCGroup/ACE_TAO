@@ -1,8 +1,6 @@
 /**
  *  @file component_fwd_ch.cpp
- *
- *  Visitor generating code for Component_Fwd node in the client header.
- *
+ *  @brief Visitor generating code for Component_Fwd node in the client header.
  *  @author Jeff Parsons
  */
 

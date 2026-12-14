@@ -1,8 +1,6 @@
 /**
  *  @file Value_CORBA_methods.h
- *
- *  Declarations of common ValueType methods in the CORBA namespace.
- *
+ *  @brief Declarations of common ValueType methods in the CORBA namespace.
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

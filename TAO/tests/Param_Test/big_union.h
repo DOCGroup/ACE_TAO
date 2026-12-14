@@ -1,8 +1,6 @@
 /**
  *  @file big_union.h
- *
- *   Tests Anys
- *
+ *   @brief Tests Anys
  *  @author   Aniruddha Gokhale
  */
 

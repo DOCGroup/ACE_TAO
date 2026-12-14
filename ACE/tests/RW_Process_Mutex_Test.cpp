@@ -1,8 +1,6 @@
 /**
  *  @file RW_Process_Mutex_Test.cpp
- *
- *  Tests an @c ACE_RW_Process_Mutex shared between multiple child processes.
- *
+ *  @brief Tests an @c ACE_RW_Process_Mutex shared between multiple child processes.
  *  @author Steve Huston <shuston@riverace.com>
  */
 

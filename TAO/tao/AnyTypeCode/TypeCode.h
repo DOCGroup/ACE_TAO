@@ -1,7 +1,7 @@
 /**
  *  @file TypeCode.h
  *
- *  Header file the @c CORBA::TypeCode class.
+ *  @brief Header file the @c CORBA::TypeCode class.
  *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  *  @author DOC group at Vanderbilt University, Washington University

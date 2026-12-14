@@ -1,7 +1,7 @@
 /**
  *  @file Transport_Connector.h
  *
- *  Define the interface for the Connector component in TAO's
+ *  @brief Define the interface for the Connector component in TAO's
  *  pluggable protocol framework.
  *
  *  @author  Fred Kuhns <fredk@cs.wustl.edu>

@@ -1,8 +1,6 @@
 /**
  *  @file ConnectDisconnect.h
- *
- * Test connect-disconnect methods of Notify.
- *
+ * @brief Test connect-disconnect methods of Notify.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 

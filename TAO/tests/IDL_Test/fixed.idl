@@ -1,7 +1,6 @@
 /**
  *  @file fixed.idl
- *
- *  Coverage for IDL fixed-point types and their generated C++ mappings.
+ *  @brief Coverage for IDL fixed-point types and their generated C++ mappings.
  */
 
 module FixedPoint

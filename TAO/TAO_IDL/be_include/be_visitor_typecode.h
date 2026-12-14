@@ -1,8 +1,6 @@
 /**
  *  @file be_visitor_typecode.h
- *
- *  Concrete visitor to generate code for TypeCodes
- *
+ *  @brief Concrete visitor to generate code for TypeCodes
  *  @author Aniruddha Gokhale
  */
 

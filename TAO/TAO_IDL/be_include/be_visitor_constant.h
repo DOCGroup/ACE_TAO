@@ -1,8 +1,6 @@
 /**
  *  @file be_visitor_constant.h
- *
- *  Concrete visitor for the constant class
- *
+ *  @brief Concrete visitor for the constant class
  *  @author Aniruddha Gokhale
  */
 

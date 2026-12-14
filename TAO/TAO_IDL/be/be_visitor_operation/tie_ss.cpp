@@ -1,8 +1,6 @@
 /**
  *  @file tie_ss.cpp
- *
- *  Visitor generating code for operations for the TIE class.
- *
+ *  @brief Visitor generating code for operations for the TIE class.
  *  @author Aniruddha Gokhale
  */
 

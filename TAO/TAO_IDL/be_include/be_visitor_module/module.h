@@ -1,7 +1,7 @@
 /**
  *  @file module.h
  *
- *  Concrete visitor for the Module class
+ *  @brief Concrete visitor for the Module class
  *  This one provides the generic visitor for the Module node.
  *
  *  @author Aniruddha Gokhale

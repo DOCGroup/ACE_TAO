@@ -1,7 +1,7 @@
 /**
  * @file Bug_2815_Regression_Test.cpp
  *
- * Verify that the notification queue can be used with large numbers
+ * @brief Verify that the notification queue can be used with large numbers
  * of event handlers.
  *
  * Normally the ACE_Reactor uses a pipe to implement the notify()

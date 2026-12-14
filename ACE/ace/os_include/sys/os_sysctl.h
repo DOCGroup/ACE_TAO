@@ -1,8 +1,6 @@
 /**
  *  @file os_sysctl.h
- *
- *  declarations for sysctl
- *
+ *  @brief declarations for sysctl
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

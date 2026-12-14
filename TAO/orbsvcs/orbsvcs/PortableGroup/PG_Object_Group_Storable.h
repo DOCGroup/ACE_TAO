@@ -1,8 +1,6 @@
 /**
  *  @file PG_Object_Group_Storable.h
- *
- * Contains declaration for class PG_Object_Group_Storable.
- *
+ * @brief Contains declaration for class PG_Object_Group_Storable.
  *  @author Byron Harris <harrisb@ociweb.com>
  */
 

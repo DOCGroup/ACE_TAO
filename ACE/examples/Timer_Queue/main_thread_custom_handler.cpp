@@ -1,7 +1,7 @@
 /**
  *  @file main_thread_custom_handler.cpp
  *
- *    Implements a threaded timer queue.
+ *    @brief Implements a threaded timer queue.
  *    This code exercises the Timer_Queue_Test_Driver class using
  *    threads.
  *    It also uses custom event handlers for timer events.

@@ -1,7 +1,7 @@
 /**
  *  @file address.cpp
  *
- * This module implements the Address class and its concrete network address
+ * @brief This module implements the Address class and its concrete network address
  * types used by ASNMP.
  *
  *  @author Peter E MellquistMichael R MacFaden  mrm@cisco.com - rework & ACE port

@@ -1,8 +1,6 @@
 /**
  *  @file native_ch.h
- *
- *  Concrete visitor for Native generating code in the client header.
- *
+ *  @brief Concrete visitor for Native generating code in the client header.
  *  @author Johnny Willemsen
  */
 

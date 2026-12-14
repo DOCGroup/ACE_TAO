@@ -1,7 +1,7 @@
 /**
  *  @file be_visitor_amh_pre_proc.cpp
  *
- *  This visitor creates for AMH implied IDL constructs the appropriate AST
+ *  @brief This visitor creates for AMH implied IDL constructs the appropriate AST
  *  (Abstract Syntax Tree) node, sets the corresponding interface or operation
  *  strategy on it and enteres the nodes into the AST.
 *

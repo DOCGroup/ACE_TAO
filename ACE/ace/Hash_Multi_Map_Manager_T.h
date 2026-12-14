@@ -1,7 +1,7 @@
 /**
  * @file Hash_Multi_Map_Manager_T.h
  *
- * The code in Hash_Multi_Map_Manager_T.* was based on the code in
+ * @brief The code in Hash_Multi_Map_Manager_T.* was based on the code in
  * Hash_Map_Manager_T.*.
  *
  * ACE_Hash_Multi_Map_Manager maps a key type to more than one value types.

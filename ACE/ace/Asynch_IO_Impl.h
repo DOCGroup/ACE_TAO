@@ -1,7 +1,7 @@
 /**
  *  @file Asynch_IO_Impl.h
  *
- *  This class contains asbtract base classes for all the concrete
+ *  @brief This class contains asbtract base classes for all the concrete
  *  implementation classes for the various asynchronous operations
  *  that are used with the Praoctor.
  *

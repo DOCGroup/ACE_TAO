@@ -1,7 +1,7 @@
 /**
  *  @file Dev_Poll_Reactor_Echo_Test.cpp
  *
- *  This test implements a simple echo server using the
+ *  @brief This test implements a simple echo server using the
  *  Dev_Poll_Reactor.  This forces the reactor to behave like a
  *  reactor would in a typical client/server application, i.e.,
  *  receive a message then send a messages.

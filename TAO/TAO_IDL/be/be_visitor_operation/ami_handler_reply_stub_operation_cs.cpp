@@ -1,8 +1,6 @@
 /**
  *  @file ami_handler_reply_stub_operation_cs.cpp
- *
- *  Visitor generating code for Operation in the stubs file.
- *
+ *  @brief Visitor generating code for Operation in the stubs file.
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
 

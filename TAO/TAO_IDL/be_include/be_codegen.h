@@ -1,8 +1,6 @@
 /**
  *  @file be_codegen.h
- *
- * The Code generator class
- *
+ * @brief The Code generator class
  *  @author Aniruddha Gokhale
  */
 

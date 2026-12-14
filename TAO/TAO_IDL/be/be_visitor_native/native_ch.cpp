@@ -1,8 +1,6 @@
 /**
  *  @file native_ch.cpp
- *
- *  Visitor generating code for Native in the client header
- *
+ *  @brief Visitor generating code for Native in the client header
  *  @author Johnny Willemsen
  */
 

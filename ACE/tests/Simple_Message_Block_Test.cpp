@@ -1,7 +1,7 @@
 /**
  *  @file Simple_Message_Block_Test.cpp
  *
- *    This test program is a torture test that illustrates how
+ *    @brief This test program is a torture test that illustrates how
  *    ACE_Message_Block reference counting works, how and when locks
  *    are used, how memory is managed, and how continuation chains
  *    of message blocks are made. Ideally used with purify :-)

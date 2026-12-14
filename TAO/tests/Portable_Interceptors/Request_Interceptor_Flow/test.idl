@@ -1,8 +1,6 @@
 /**
  * @file test.idl
- *
- * IDL file to test request interceptor flow.
- *
+ * @brief IDL file to test request interceptor flow.
  * @author Ossama Othman <ossama@uci.edu>
  */
 

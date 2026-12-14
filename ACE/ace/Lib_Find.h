@@ -1,7 +1,7 @@
 /**
  *  @file Lib_Find.h
  *
- *  All the static function calls needed to search and open shared
+ *  @brief All the static function calls needed to search and open shared
  *  libraries.
  */
 

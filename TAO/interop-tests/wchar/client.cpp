@@ -1,8 +1,6 @@
 /**
  *  @file client.cpp
- *
- *  C++ client side for testing interoperability with wchar data.
- *
+ *  @brief C++ client side for testing interoperability with wchar data.
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
 

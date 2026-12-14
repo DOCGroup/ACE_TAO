@@ -1,8 +1,6 @@
 /**
  *  @file os_wait.h
- *
- *  declarations for waiting
- *
+ *  @brief declarations for waiting
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

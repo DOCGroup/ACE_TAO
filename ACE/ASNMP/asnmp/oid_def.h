@@ -2,9 +2,7 @@
 #define OID_DEF
 /**
  *  @file oid_def.h
- *
- * Well known Oids defined in RFC 1215
- *
+ * @brief Well known Oids defined in RFC 1215
  *  @author Peter E Mellquist
  */
 

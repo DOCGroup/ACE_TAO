@@ -1,8 +1,6 @@
 /**
  *  @file Cached_Conn_Test.h
- *
- *  Define class needed for generating templates.
- *
+ *  @brief Define class needed for generating templates.
  *  @author Kirthika Parameswaran  <kirthika@cs.wustl.edu>
  */
 

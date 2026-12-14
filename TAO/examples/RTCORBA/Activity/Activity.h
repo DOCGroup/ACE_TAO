@@ -1,7 +1,7 @@
 /**
  *  @file Activity.h
  *
- *  An activity is a process that contains Tasks.
+ *  @brief An activity is a process that contains Tasks.
  *  Each Task is composed of certain units of Jobs.
  *  A Job can perform work that is local/remote.
  *  Each Job is identified with a name.

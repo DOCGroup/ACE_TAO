@@ -1,8 +1,6 @@
 /**
  *  @file COIOP_Profile.h
- *
- *   COIOP profile specific processing
- *
+ *   @brief COIOP profile specific processing
  *  @author  Johnny Willemsen <jwillemsen@remedy.nl>
  */
 

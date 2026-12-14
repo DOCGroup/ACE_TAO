@@ -1,8 +1,6 @@
 /**
  *  @file String_Alloc.h
- *
- *  Header file for the CORBA string types.
- *
+ *  @brief Header file for the CORBA string types.
  *  @author DOC Group at Wash U, UCI, and Vanderbilt U.
  */
 

@@ -1,7 +1,7 @@
 /**
  * @file UTF32_Encoding_Converter.h
  *
- * This class contains declarations for methods that convert between
+ * @brief This class contains declarations for methods that convert between
  * UTF-32 (both BE and LE) and UTF-8
  *
  * @author Chad Elliott <elliott_c@ociweb.com>

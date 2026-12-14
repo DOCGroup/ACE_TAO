@@ -1,8 +1,6 @@
 /**
  *  @file any_op_ch.cpp
- *
- *  Visitor generating code for Any operators for the Sequence
- *
+ *  @brief Visitor generating code for Any operators for the Sequence
  *  @author Aniruddha Gokhale
  */
 

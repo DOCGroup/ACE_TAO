@@ -1,7 +1,7 @@
 /**
  *  @file public_assign_cs.h
  *
- *   Visitor for the Union class.
+ *   @brief Visitor for the Union class.
  *   This one generates code for the assignment operator of the union class
  *   for the union members in the client stubs.
  *

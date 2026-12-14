@@ -1,8 +1,6 @@
 /**
  *  @file Sequence.h
- *
- * Test Sequence support in Notification.
- *
+ * @brief Test Sequence support in Notification.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 

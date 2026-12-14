@@ -1,8 +1,6 @@
 /**
  *  @file driver.cpp
- *
- *  Implementation file for the driver program.
- *
+ *  @brief Implementation file for the driver program.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

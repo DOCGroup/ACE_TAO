@@ -1,7 +1,7 @@
 /**
  * @file Bug_2740_Regression_Test.cpp
  *
- * Reproduces the problems reported in bug 2740
+ * @brief Reproduces the problems reported in bug 2740
  *   https://github.com/DOCGroup/bugzilla/issues/2740
  *
  * @author paolo.volpi@tvblob.com

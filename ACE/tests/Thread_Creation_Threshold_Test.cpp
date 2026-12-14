@@ -1,7 +1,7 @@
 /**
  *  @file Thread_Creation_Threshold_Test.cpp
  *
- *   This test program stresses how many threads can be
+ *   @brief This test program stresses how many threads can be
  *   consecutively (not simultaneously) created on a platform.
  *   Rather than testing exhaustively, it establishes a
  *   semi-arbitrary upper limit (MAX_THREAD)of threads.

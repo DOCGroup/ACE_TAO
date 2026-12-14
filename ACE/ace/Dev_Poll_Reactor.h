@@ -1,8 +1,6 @@
 /**
  *  @file Dev_Poll_Reactor.h
- *
- *  @c /dev/poll (or Linux @c sys_epoll) based Reactor implementation.
- *
+ *  @brief @c /dev/poll (or Linux @c sys_epoll) based Reactor implementation.
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

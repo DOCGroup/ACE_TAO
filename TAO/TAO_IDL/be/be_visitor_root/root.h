@@ -1,8 +1,6 @@
 /**
  *  @file root.h
- *
- *  Visitors for generation of code for Root
- *
+ *  @brief Visitors for generation of code for Root
  *  @author Aniruddha Gokhale
  */
 

@@ -2,9 +2,7 @@
 #define guard_unbounded_sequence_cdr
 /**
  * @file
- *
  * @brief Extract the sequence
- *
  * @author Carlos O'Ryan
  * @author Johnny Willemsen
  */

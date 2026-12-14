@@ -1,7 +1,7 @@
 /**
  *  @file Ptest.h
  *
- *  This code tests the persistence of the IFR by inserting
+ *  @brief This code tests the persistence of the IFR by inserting
  *  IR objects into the repository with one function, and querying the
  *  repository with another, with a repository shutdown in between.
  *

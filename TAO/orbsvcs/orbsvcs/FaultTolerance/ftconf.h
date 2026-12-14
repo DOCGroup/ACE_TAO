@@ -1,8 +1,6 @@
 /**
  *  @file ftconf.h
- *
- *  Build configuration file.
- *
+ *  @brief Build configuration file.
  *  @author  Copyright 1995 by Sun Microsystems, Inc.
  *  @author  Chris Cleeland
  *  @author  Douglas C. Schmidt

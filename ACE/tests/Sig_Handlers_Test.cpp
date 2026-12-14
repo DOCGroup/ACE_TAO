@@ -1,7 +1,7 @@
 /**
  *  @file Sig_Handlers_Test.cpp
  *
- *  This is a simple program that tests whether the ACE_Sig_Handlers
+ *  @brief This is a simple program that tests whether the ACE_Sig_Handlers
  *  class works properly.  To run this test, start the application
  *  and then type ^C.  If everything is working properly the test
  *  will shutdown gracefully.

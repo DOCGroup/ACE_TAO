@@ -1,7 +1,6 @@
 /**
  *  @file supplier.h
- *
- *  This class implements  driver for the Publish/Subscribe example
+ *  @brief This class implements  driver for the Publish/Subscribe example
  */
 
 /**

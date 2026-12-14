@@ -1,8 +1,6 @@
 /**
  *  @file bd_array_seq.cpp
- *
- *  tests bounded array sequences
- *
+ *  @brief tests bounded array sequences
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

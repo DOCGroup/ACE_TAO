@@ -4,7 +4,7 @@
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Tim Harrison <harrison@cs.wustl.edu>
  *
- * This file contains definitions for the following classes:
+ * @brief This file contains definitions for the following classes:
  *
  * public:
  *   7. ACE_Token_Proxy

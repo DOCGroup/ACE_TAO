@@ -1,8 +1,6 @@
 /**
  *  @file RTEventLogNotification.h
- *
- *  Methods to enable log-generated events.
- *
+ *  @brief Methods to enable log-generated events.
  *  @author D A Hanvey <d.hanvey@qub.ac.uk>
  */
 

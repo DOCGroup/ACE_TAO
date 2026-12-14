@@ -1,7 +1,7 @@
 /**
  *  @file be_interface_fwd.cpp
  *
- *  Extension of class AST_InterfaceFwd that provides additional means for C++
+ *  @brief Extension of class AST_InterfaceFwd that provides additional means for C++
  *  mapping of an interface.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems

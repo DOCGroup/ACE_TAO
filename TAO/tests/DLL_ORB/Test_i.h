@@ -1,7 +1,7 @@
 /**
  * @file Test_i.h
  *
- * Implementation header for the "Test" IDL interface for the DLL ORB
+ * @brief Implementation header for the "Test" IDL interface for the DLL ORB
  * test.
  *
  * @author Ossama Othman <ossama@uci.edu>

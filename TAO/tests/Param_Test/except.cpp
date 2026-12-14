@@ -1,8 +1,6 @@
 /**
  *  @file except.cpp
- *
- * tests exception
- *
+ * @brief tests exception
  *  @author Carlos O'Ryan
  */
 

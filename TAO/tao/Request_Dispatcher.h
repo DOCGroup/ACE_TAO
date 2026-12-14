@@ -1,8 +1,6 @@
 /**
  *  @file Request_Dispatcher.h
- *
- *  A class that strategizes the request dispatching procedure.
- *
+ *  @brief A class that strategizes the request dispatching procedure.
  *  @author  Frank Hunleth <fhunleth@cs.wustl.edu>
  */
 

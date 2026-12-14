@@ -1,8 +1,6 @@
 /**
  *  @file FT_TestReplica.idl
- *
- *  This file defines an interface used to test Fault Tolerant CORBA.
- *
+ *  @brief This file defines an interface used to test Fault Tolerant CORBA.
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
 ///

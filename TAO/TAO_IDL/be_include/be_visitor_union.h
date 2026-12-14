@@ -1,8 +1,6 @@
 /**
  *  @file be_visitor_union.h
- *
- *  Concrete visitor for the Union class
- *
+ *  @brief Concrete visitor for the Union class
  *  @author Aniruddha Gokhale
  */
 

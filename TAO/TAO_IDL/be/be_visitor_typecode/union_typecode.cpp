@@ -1,8 +1,6 @@
 /**
  *  @file union_typecode.cpp
- *
- *  Union TypeCode generation visitor.
- *
+ *  @brief Union TypeCode generation visitor.
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

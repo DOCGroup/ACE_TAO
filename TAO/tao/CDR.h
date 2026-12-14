@@ -1,7 +1,7 @@
 /**
  *  @file CDR.h
  *
- *   Common Data Representation (CDR) marshaling streams.
+ *   @brief Common Data Representation (CDR) marshaling streams.
  *
  *   This implementation assumes that the native numeric
  *   representation is two's complement for integers, IEEE

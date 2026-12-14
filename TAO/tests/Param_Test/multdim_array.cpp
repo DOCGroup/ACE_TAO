@@ -1,8 +1,6 @@
 /**
  *  @file multdim_array.cpp
- *
- *  tests multidimensional fixed size arrays
- *
+ *  @brief tests multidimensional fixed size arrays
  *  @author   Bala
  */
 

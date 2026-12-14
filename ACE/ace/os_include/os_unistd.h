@@ -1,8 +1,6 @@
 /**
  *  @file os_unistd.h
- *
- *  standard symbolic constants and types
- *
+ *  @brief standard symbolic constants and types
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

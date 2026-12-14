@@ -1,7 +1,7 @@
 /**
  *  @file field_ch.h
  *
- *   Visitor for the structure fields in valuebox class.
+ *   @brief Visitor for the structure fields in valuebox class.
  *   This one generates code for access to structure members
  *   in the client header.
  *

@@ -1,8 +1,6 @@
 /**
  *  @file multdim_array.h
- *
- *   Tests multi dimensional array
- *
+ *   @brief Tests multi dimensional array
  *  @author Bala
  */
 

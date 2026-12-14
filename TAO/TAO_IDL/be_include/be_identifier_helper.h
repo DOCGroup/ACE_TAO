@@ -1,8 +1,6 @@
 /**
  *  @file be_identifier_helper.h
- *
- *  Utilities associated with UTL_Identifier.
- *
+ *  @brief Utilities associated with UTL_Identifier.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file MProfile.h
- *
- *   Keep track of profile lists
- *
+ *   @brief Keep track of profile lists
  *  @author  Fred Kuhns <fredk@cs.wustl.edu>
  */
 

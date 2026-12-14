@@ -1,8 +1,6 @@
 /**
  *  @file os_stropts.h
- *
- *  STREAMS interface (STREAMS)
- *
+ *  @brief STREAMS interface (STREAMS)
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

@@ -1,8 +1,6 @@
 /**
  *  @file be_visitor_xplicit_pre_proc.h
- *
- *  This visitor creates the explicit home interface
- *
+ *  @brief This visitor creates the explicit home interface
  *  @author Jeff Parsons
  */
 

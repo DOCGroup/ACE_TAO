@@ -1,7 +1,7 @@
 /**
  *  @file home_svs.h
  *
- *  Concrete visitor for the Home node.
+ *  @brief Concrete visitor for the Home node.
  *  This provides for code generation in the servant source
  *
  *  @author Jeff Parsons

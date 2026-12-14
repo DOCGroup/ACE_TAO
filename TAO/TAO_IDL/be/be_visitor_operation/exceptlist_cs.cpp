@@ -1,7 +1,7 @@
 /**
  *  @file exceptlist_cs.cpp
  *
- *  Visitor generating code for the list of exceptions that an operation
+ *  @brief Visitor generating code for the list of exceptions that an operation
  *  raises.
  *
  *  @author Aniruddha Gokhale

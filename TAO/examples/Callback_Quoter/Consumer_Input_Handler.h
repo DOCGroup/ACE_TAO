@@ -1,8 +1,6 @@
 /**
  *  @file Consumer_Input_Handler.h
- *
- *  Definition of the Callback_Qouter Consumer Client class, Consumer_Input_Handler.
- *
+ *  @brief Definition of the Callback_Qouter Consumer Client class, Consumer_Input_Handler.
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
 

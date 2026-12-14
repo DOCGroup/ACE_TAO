@@ -1,7 +1,7 @@
 /**
  * @file Bug_2820_Regression_Test.cpp
  *
- * Verify that the event handler reference counting works correctly
+ * @brief Verify that the event handler reference counting works correctly
  * when the reactor is destroyed.
  *
  * Pushing a notification through the reactor increments the reference

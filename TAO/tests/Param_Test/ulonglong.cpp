@@ -1,8 +1,6 @@
 /**
  *  @file ulonglong.cpp
- *
- *  tests 64 bit longs
- *
+ *  @brief tests 64 bit longs
  *  @author   Aniruddha Gokhale
  */
 

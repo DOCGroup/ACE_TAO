@@ -1,7 +1,7 @@
 /**
  *  @file field_ci.cpp
  *
- *   Visitor for the Valuebox class.
+ *   @brief Visitor for the Valuebox class.
  *   This one generates code for accessor and modifier functions of
  *  for valuebox struct members.
  *

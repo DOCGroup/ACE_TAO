@@ -1,7 +1,7 @@
 /**
  *  @file any_op_ch.h
  *
- *  Concrete visitor for the forward declared Interface node.
+ *  @brief Concrete visitor for the forward declared Interface node.
  *  This one provides code generation for the Any operators.
  *
  *  @author Jeff Parsons

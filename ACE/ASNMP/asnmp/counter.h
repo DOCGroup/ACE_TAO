@@ -2,9 +2,7 @@
 #define COUNTER_
 /**
  *  @file counter.h
- *
- *  Class definition for SMI Counter32 class.
- *
+ *  @brief Class definition for SMI Counter32 class.
  *  @author Peter E Mellquist
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file root_svts.cpp
- *
- *  Visitor generating code for Root in the CIAO template servant source
- *
+ *  @brief Visitor generating code for Root in the CIAO template servant source
  *  @author Marcel Smit
  */
 

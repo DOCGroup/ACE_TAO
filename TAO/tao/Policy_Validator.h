@@ -1,7 +1,7 @@
 /**
  *  @file Policy_Validator.h
  *
- *  This file contains the declaration for the POA policy validator
+ *  @brief This file contains the declaration for the POA policy validator
  *  interface.
  *
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>

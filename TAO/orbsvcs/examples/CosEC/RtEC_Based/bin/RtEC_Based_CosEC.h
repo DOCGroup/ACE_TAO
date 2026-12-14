@@ -1,8 +1,7 @@
 /**
  *  @file RtEC_Based_CosEC.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
- *
- * The COS Event Channel service.
+ * @brief The COS Event Channel service.
  */
 
 #ifndef RTEC_BASED_COSEC_H

@@ -1,8 +1,6 @@
 /**
  *  @file bd_str_seq.cpp
- *
- *  tests bounded string sequences
- *
+ *  @brief tests bounded string sequences
  *  @author   Aniruddha Gokhale
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file operation_ch.h
- *
- *  Visitor for generating code for IDL operations in client header
- *
+ *  @brief Visitor for generating code for IDL operations in client header
  *  @author Aniruddha Gokhale
  */
 

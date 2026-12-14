@@ -1,8 +1,6 @@
 /**
  *  @file Context.h
- *
- *  Header file for CORBA Context class.
- *
+ *  @brief Header file for CORBA Context class.
  *  @author  Jeff Parsons <parsons@cs.wustl.edu>
  */
 

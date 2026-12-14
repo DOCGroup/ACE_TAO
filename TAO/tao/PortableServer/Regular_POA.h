@@ -1,8 +1,6 @@
 /**
  *  @file Regular_POA.h
- *
- *  Header file for CORBA's ORB type.
- *
+ *  @brief Header file for CORBA's ORB type.
  *  @author  Irfan Pyarali <irfan@cs.wustl.edu>
  */
 

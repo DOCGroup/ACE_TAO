@@ -1,8 +1,6 @@
 /**
  *  @file AliasDef_i.h
- *
- *  AliasDef servant class.
- *
+ *  @brief AliasDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

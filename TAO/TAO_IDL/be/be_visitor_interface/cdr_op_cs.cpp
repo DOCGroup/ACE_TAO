@@ -1,8 +1,6 @@
 /**
  *  @file cdr_op_cs.cpp
- *
- *  Visitor generating code for CDR operators for interfaces
- *
+ *  @brief Visitor generating code for CDR operators for interfaces
  *  @author Aniruddha Gokhale
  */
 

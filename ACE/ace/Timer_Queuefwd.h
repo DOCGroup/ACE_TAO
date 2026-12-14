@@ -1,8 +1,6 @@
 /**
  *  @file Timer_Queuefwd.h
- *
- *  Forward declarations and typedefs of ACE_Timer_Queue class.
- *
+ *  @brief Forward declarations and typedefs of ACE_Timer_Queue class.
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

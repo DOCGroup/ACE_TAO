@@ -1,8 +1,6 @@
 /**
  *  @file bd_array_seq.h
- *
- *   Tests bounded array sequence
- *
+ *   @brief Tests bounded array sequence
  *  @author   Jeff Parsons <parsons@cs.wustl.edu>
  */
 

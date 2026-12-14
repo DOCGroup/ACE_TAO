@@ -1,8 +1,6 @@
 /**
  *  @file Notify_Sequence_Push_Consumer.h
- *
- * A sequence push consumer implementation.
- *
+ * @brief A sequence push consumer implementation.
  *  @author Chad Elliott <elliott_c@ociweb.com>
  */
 

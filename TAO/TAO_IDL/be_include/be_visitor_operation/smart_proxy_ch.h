@@ -1,7 +1,7 @@
 /**
  *  @file smart_proxy_ch.h
  *
- *  Visitor for generating code for IDL operations for the smart proxy case
+ *  @brief Visitor for generating code for IDL operations for the smart proxy case
  *  inside of the client stubs header
  *
  *  @author Kirthika Parameswaran  <kirthika@cs.wustl.edu>

@@ -1,8 +1,6 @@
 /**
  *  @file tao_imr_i.h
- *
- *  This class implements the Implementation Repository helper application.
- *
+ *  @brief This class implements the Implementation Repository helper application.
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
 #ifndef TAO_IMR_I_H

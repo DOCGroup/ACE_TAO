@@ -1,7 +1,7 @@
 /**
  *  @file exception_cs.h
  *
- *  Visitor for Exceptions.
+ *  @brief Visitor for Exceptions.
  *  For code generation in client stubs.
  *
  *  @author Aniruddha Gokhale

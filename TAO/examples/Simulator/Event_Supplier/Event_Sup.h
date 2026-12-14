@@ -1,8 +1,6 @@
 /**
  *  @file Event_Sup.h
- *
- * Event Supplier for the simulation
- *
+ * @brief Event Supplier for the simulation
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file Supplier_i.cpp
- *
- *  Implementation of the Supplier class.
- *
+ *  @brief Implementation of the Supplier class.
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
 

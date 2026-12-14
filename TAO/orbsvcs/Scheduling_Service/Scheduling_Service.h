@@ -1,7 +1,7 @@
 /**
  *  @file Scheduling_Service.h
  *
- *    This class implements the functionality of a Scheduling Service in
+ *    @brief This class implements the functionality of a Scheduling Service in
  *    a stand-alone process.
  *
  *  @author   Chris Gill (cdgill@cs.wustl.edu) Based on the original

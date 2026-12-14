@@ -1,8 +1,6 @@
 /**
  *  @file server.cpp
- *
- *  Server-side driver program
- *
+ *  @brief Server-side driver program
  *  @author Aniruddha Gokhale
  */
 

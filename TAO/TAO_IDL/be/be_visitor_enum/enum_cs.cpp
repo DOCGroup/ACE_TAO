@@ -1,8 +1,6 @@
 /**
  *  @file enum_cs.cpp
- *
- *  Visitor generating code for Enums in the client stubs
- *
+ *  @brief Visitor generating code for Enums in the client stubs
  *  @author Aniruddha Gokhale
  */
 

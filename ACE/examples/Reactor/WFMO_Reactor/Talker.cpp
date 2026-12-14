@@ -1,7 +1,7 @@
 /**
  *  @file Talker.cpp
  *
- *  This test application tests a wide range of events that can be
+ *  @brief This test application tests a wide range of events that can be
  *  demultiplexed using various ACE utilities.  Events used include
  *  ^C events, reading from STDIN, vanilla Win32 events, thread
  *  exits, Reactor notifications, proactive reads, and proactive

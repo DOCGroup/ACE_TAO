@@ -1,7 +1,7 @@
 /**
  * @file CPP-inserver-fancy.cpp
  *
- * Tests ACE_SOCK_Acceptor, ACE_SOCK_Stream, and ACE_Svc_Handler. On
+ * @brief Tests ACE_SOCK_Acceptor, ACE_SOCK_Stream, and ACE_Svc_Handler. On
  * threaded platforms, it uses a thread-per-connection model; otherwise,
  * it uses a single-threaded iterative server model.
  */

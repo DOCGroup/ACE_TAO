@@ -1,7 +1,7 @@
 /**
  *  @file arglist.h
  *
- *  Visitor for generating code for IDL operations. This generates the
+ *  @brief Visitor for generating code for IDL operations. This generates the
  *  operation signature.
  *
  *  @author Aniruddha Gokhale

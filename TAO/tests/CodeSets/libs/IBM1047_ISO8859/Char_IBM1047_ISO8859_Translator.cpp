@@ -1,7 +1,7 @@
 /**
  *  @file Char_IBM1047_ISO8859_Translator.cpp
  *
- *  Defines the arrays required to convert between ISO8859 (aka
+ *  @brief Defines the arrays required to convert between ISO8859 (aka
  *  Latin/1) and IBM1047 (aka EBCDIC).
  *
  *  @author Jim Rogers (jrogers@viasoft.com)

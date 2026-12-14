@@ -1,8 +1,6 @@
 /**
  *  @file test_dynunion.cpp
- *
- *  Implementation of the simple DynUnion test
- *
+ *  @brief Implementation of the simple DynUnion test
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

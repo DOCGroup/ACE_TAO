@@ -1,8 +1,6 @@
 /**
  *  @file test_dynarray.h
- *
- *  Header file for class to test DynArray.
- *
+ *  @brief Header file for class to test DynArray.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file any_op_cs.cpp
- *
- *  Visitor generating code for Any operators in the client stubs
- *
+ *  @brief Visitor generating code for Any operators in the client stubs
  *  @author Aniruddha Gokhale
  */
 

@@ -1,7 +1,7 @@
 /**
  *  @file CC_LockSetFactory.h
  *
- *    This class implements the lock set factory interface from the
+ *    @brief This class implements the lock set factory interface from the
  *    concurrency service.
  *
  *  @author Torben Worm <tworm@cs.wustl.edu>

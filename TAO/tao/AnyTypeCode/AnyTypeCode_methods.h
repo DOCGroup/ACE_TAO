@@ -1,8 +1,6 @@
 /**
  *  @file AnyTypeCode_methods.h
- *
- *  Declarations of NamedValue and NVlist methods in the CORBA namespace.
- *
+ *  @brief Declarations of NamedValue and NVlist methods in the CORBA namespace.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

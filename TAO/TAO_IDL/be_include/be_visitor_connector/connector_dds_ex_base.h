@@ -1,8 +1,6 @@
 /**
  *  @file connector_dds_ex_base.h
- *
- *  Base class visitor for the DDS Connector node.
- *
+ *  @brief Base class visitor for the DDS Connector node.
  *  @author Jeff Parsons
  */
 

@@ -1,7 +1,7 @@
 /**
  *  @file ESF_Defaults.h
  *
- * In this file we set the compile time defaults for the framework.
+ * @brief In this file we set the compile time defaults for the framework.
  *
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *

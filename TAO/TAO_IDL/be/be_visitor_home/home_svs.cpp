@@ -1,8 +1,6 @@
 /**
  *  @file home_svs.cpp
- *
- *  Visitor generating code for Homes in the servant source.
- *
+ *  @brief Visitor generating code for Homes in the servant source.
  *  @author Jeff Parsons
  */
 

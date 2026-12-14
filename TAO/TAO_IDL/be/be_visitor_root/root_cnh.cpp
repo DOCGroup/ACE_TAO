@@ -1,7 +1,7 @@
 /**
  *  @file root_cnh.cpp
  *
- *  Visitor generating code for Root in the CIAO
+ *  @brief Visitor generating code for Root in the CIAO
  *  connector impl header
  *
  *  @author Jeff Parsons

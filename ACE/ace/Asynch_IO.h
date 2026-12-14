@@ -1,7 +1,7 @@
 /**
  *  @file Asynch_IO.h
  *
- *  This works on Win32 (defined (ACE_WIN32)) platforms and on
+ *  @brief This works on Win32 (defined (ACE_WIN32)) platforms and on
  *  POSIX4 platforms with {aio_*} routines (defined (ACE_HAS_AIO_CALLS))
  *
  *  On Win32 platforms, the implementation of

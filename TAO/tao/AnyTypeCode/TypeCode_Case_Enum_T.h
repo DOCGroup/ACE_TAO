@@ -1,8 +1,6 @@
 /**
  *  @file TypeCode_Case_Enum_T.h
- *
- *  Header file for @c TAO::TypeCode::Case_T template.
- *
+ *  @brief Header file for @c TAO::TypeCode::Case_T template.
  *  @author Ossama Othman
  */
 

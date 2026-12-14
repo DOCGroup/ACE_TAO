@@ -1,8 +1,6 @@
 /**
  *  @file udp_test.cpp
- *
- *  Measures UDP round-trip performance.
- *
+ *  @brief Measures UDP round-trip performance.
  *  @author Fred Kuhns and David L. Levine
  */
 #include "ace/OS_main.h"

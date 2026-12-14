@@ -1,7 +1,7 @@
 /**
  *  @file Dump.h
  *
- * A prototype mechanism that allow all ACE objects to be registered
+ * @brief A prototype mechanism that allow all ACE objects to be registered
  * with a central in-memory "database" that can dump the state of all
  * live ACE objects (e.g., from within a debugger).
  *

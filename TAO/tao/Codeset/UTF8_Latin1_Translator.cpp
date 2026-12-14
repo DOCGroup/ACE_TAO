@@ -1,7 +1,7 @@
 /**
  *  @file UTF8_Latin1_Translator.cpp
  *
- *  Defines the methods required to convert UTF-8 based unicode strings
+ *  @brief Defines the methods required to convert UTF-8 based unicode strings
  *  to the Latin-1 codeset.
  *
  *  @author Phil Mesnier <mesnier_p@ociweb.com>

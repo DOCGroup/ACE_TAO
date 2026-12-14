@@ -1,8 +1,6 @@
 /**
  *  @file be_visitor_null_return_value.h
- *
- *  Encapsulation of rules for generating null return values
- *
+ *  @brief Encapsulation of rules for generating null return values
  *  @author Jeff Parsons
  */
 

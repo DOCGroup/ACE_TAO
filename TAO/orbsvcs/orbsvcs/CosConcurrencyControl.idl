@@ -1,7 +1,7 @@
 /**
  *  @file CosConcurrencyControl.idl
  *
- *  Described in CORBAservices: Common Object Services
+ *  @brief Described in CORBAservices: Common Object Services
  *  Specification, chapter 7 The concurrency service description can
  *  be downloaded from
  *  ftp://www.omg.org/pub/docs/formal/97-11-02.idl

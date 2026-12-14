@@ -1,8 +1,6 @@
 /**
  *  @file IDLType_i.h
- *
- *  IDLType servant class.
- *
+ *  @brief IDLType servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

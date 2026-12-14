@@ -2,9 +2,7 @@
 #define ENTTRAPS_
 /**
  *  @file enttraps.h
- *
- * constants for Enterprise Traps
- *
+ * @brief constants for Enterprise Traps
  *  @author Peter E MellquistMichael R MacFaden  mrm@cisco.com - rework & ACE port
  */
 

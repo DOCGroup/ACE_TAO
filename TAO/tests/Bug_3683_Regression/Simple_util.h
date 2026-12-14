@@ -1,8 +1,6 @@
 /**
  *  @file Simple_util.h
- *
- *  The classe define the templates for the client and server.
- *
+ *  @brief The classe define the templates for the client and server.
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file ComponentContainer_i.h
- *
- *  ComponentContainer_i servant class.
- *
+ *  @brief ComponentContainer_i servant class.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

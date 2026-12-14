@@ -1,8 +1,6 @@
 /**
  *  @file timeout_client.h
- *
- *  Tests timeouts with AMI.
- *
+ *  @brief Tests timeouts with AMI.
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
 

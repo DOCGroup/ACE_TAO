@@ -1,8 +1,6 @@
 /**
  *  @file be_visitor_home.h
- *
- *  Concrete visitor for the Home class
- *
+ *  @brief Concrete visitor for the Home class
  *  @author Jeff Parsons
  */
 

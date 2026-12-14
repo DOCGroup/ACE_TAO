@@ -1,8 +1,6 @@
 /**
  *  @file NativeDef_i.h
- *
- *  NativeDef servant class.
- *
+ *  @brief NativeDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file DIOP_Connector.h
- *
- *  DIOP specific connector processing
- *
+ *  @brief DIOP specific connector processing
  *  @author  Michael Kircher
  */
 

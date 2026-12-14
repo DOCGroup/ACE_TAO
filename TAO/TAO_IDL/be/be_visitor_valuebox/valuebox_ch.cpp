@@ -1,8 +1,6 @@
 /**
  *  @file valuebox_ch.cpp
- *
- *  Visitor generating code for valueboxes in the client header
- *
+ *  @brief Visitor generating code for valueboxes in the client header
  *  @author Gary Maxey
  */
 

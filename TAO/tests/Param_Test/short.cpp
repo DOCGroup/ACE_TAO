@@ -1,8 +1,6 @@
 /**
  *  @file short.cpp
- *
- *  tests shorts
- *
+ *  @brief tests shorts
  *  @author   Aniruddha Gokhale
  */
 

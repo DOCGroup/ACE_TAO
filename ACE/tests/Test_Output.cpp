@@ -1,7 +1,7 @@
 /**
  *  @file Test_Output.cpp
  *
- *   This file factors out common macros and other utilities used by the
+ *   @brief This file factors out common macros and other utilities used by the
  *   ACE automated regression tests.
  *
  *  @author Prashant Jain <pjain@cs.wustl.edu>

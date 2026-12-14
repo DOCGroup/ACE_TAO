@@ -1,8 +1,6 @@
 /**
  *  @file os_stdint.h
- *
- *  integer types
- *
+ *  @brief integer types
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

@@ -1,8 +1,6 @@
 /**
  *  @file valuebox_cs.cpp
- *
- *  Visitor generating code for valueboxes in the client stub file
- *
+ *  @brief Visitor generating code for valueboxes in the client stub file
  *  @author Gary Maxey
  */
 

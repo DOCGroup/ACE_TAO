@@ -1,8 +1,6 @@
 /**
  *  @file Bound_Ptr_Test.h
- *
- *  Define class needed for generating templates.
- *
+ *  @brief Define class needed for generating templates.
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
 

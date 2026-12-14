@@ -1,8 +1,6 @@
 /**
  *  @file ZIOP_Stub.h
- *
- *  This file contains the declaration for the ZIOP Stub.
- *
+ *  @brief This file contains the declaration for the ZIOP Stub.
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

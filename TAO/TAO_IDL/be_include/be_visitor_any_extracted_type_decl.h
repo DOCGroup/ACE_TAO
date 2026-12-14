@@ -1,7 +1,7 @@
 /**
  *  @file be_visitor_any_extracted_type_decl.h
  *
- *  Encapsulation of rules for declaring variables
+ *  @brief Encapsulation of rules for declaring variables
  *  for Any extraction
  *
  *  @author Jeff Parsons

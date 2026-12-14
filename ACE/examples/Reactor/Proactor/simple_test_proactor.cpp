@@ -1,8 +1,6 @@
 /**
  *  @file simple_test_proactor.cpp
- *
- *  Very simple version of test_proactor.cpp.
- *
+ *  @brief Very simple version of test_proactor.cpp.
  *  @author Alexander Babu Arulanthu (alex@cs.wustl.edu)
  */
 

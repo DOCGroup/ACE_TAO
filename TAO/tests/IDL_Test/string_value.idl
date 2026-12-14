@@ -1,7 +1,7 @@
 /**
  *  @file string_value.idl
  *
- *  This IDL file depends on the TAO supplied StringValue type. Generated
+ *  @brief This IDL file depends on the TAO supplied StringValue type. Generated
  *  code based on such IDL failed to compile since the IDL compiler inserted a
  *  \#include of a non-existent StringValueA.h.
  *

@@ -1,8 +1,6 @@
 /**
  *  @file operation.cpp
- *
- *  Visitor generating code for Operation in the stubs file.
- *
+ *  @brief Visitor generating code for Operation in the stubs file.
  *  @author Aniruddha Gokhale
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file bd_wstr_seq.cpp
- *
- *  tests bounded wide string sequences
- *
+ *  @brief tests bounded wide string sequences
  *  @author   Jeff Parsons
  */
 

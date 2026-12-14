@@ -1,8 +1,6 @@
 /**
  *  @file connector_ami_exh.cpp
- *
- *  Visitor generating code for AMI4CCM Connectors in the exec impl header.
- *
+ *  @brief Visitor generating code for AMI4CCM Connectors in the exec impl header.
  *  @author Jeff Parsons
  */
 

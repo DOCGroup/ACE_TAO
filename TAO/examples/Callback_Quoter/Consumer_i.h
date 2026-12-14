@@ -1,8 +1,6 @@
 /**
  *  @file Consumer_i.h
- *
- *  Defines the implementation header for the Consumer interface.
- *
+ *  @brief Defines the implementation header for the Consumer interface.
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
 

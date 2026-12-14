@@ -1,7 +1,7 @@
 /**
  *  @file Encodable.h
  *
- *   Defines the interface for classes that wish to be
+ *   @brief Defines the interface for classes that wish to be
  *   encodable/decodable into/from a CDR representation.
  *
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>

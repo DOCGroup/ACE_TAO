@@ -1,8 +1,6 @@
 /**
  *  @file interface_fwd_ch.cpp
- *
- *  Visitor generating code for Interface_Fwd node in the client header.
- *
+ *  @brief Visitor generating code for Interface_Fwd node in the client header.
  *  @author Aniruddha Gokhale
  */
 

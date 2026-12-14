@@ -1,8 +1,6 @@
 /**
  *  @file GIOP_Message_Version.h
- *
- *   GIOP Version utility class definition
- *
+ *   @brief GIOP Version utility class definition
  *  @author  Chris Cleeland <cleeland@cs.wustl.edu>
  *  @author  Carlos O' Ryan <coryan@uci.edu>
  */

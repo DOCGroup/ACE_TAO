@@ -1,7 +1,7 @@
 /**
  *  @file FT_FaultDetectorFactory_i.h
  *
- *  This file is part of Fault Tolerant CORBA.
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  It declares the implementation of FaultDetectorFactory which
  *  creates and manages FaultDetectors as an agent for
  *  the ReplicationManager as defined in the FT CORBA specification.

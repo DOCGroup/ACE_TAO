@@ -1,7 +1,7 @@
 /**
  *  @file any_op_ch.cpp
  *
- *  Visitor generating code for Any operators for an Interface in the client
+ *  @brief Visitor generating code for Any operators for an Interface in the client
  *  header.
  *
  *  @author Aniruddha Gokhale

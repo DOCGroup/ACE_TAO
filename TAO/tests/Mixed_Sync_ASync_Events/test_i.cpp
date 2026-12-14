@@ -1,7 +1,6 @@
 /**
  *  @file test_i.cpp
- *
- *  Implementation of the Test interface.
+ *  @brief Implementation of the Test interface.
  */
 
 #include "test_i.h"

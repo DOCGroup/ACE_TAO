@@ -1,8 +1,6 @@
 /**
  *  @file test_i.h
- *
- *   Defines test_i class for the test interface
- *
+ *   @brief Defines test_i class for the test interface
  *  @author  Irfan Pyarali and Michael Kircher
  */
 

@@ -1,8 +1,6 @@
 /**
  * @file Trading_Loader.cpp
- *
  * @brief Loads the Trading Service dynamically.
- *
  * @author Priyanka Gontla <pgontla@ece.uci.edu>
  */
 

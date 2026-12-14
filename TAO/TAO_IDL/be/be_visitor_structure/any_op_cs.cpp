@@ -1,8 +1,6 @@
 /**
  *  @file any_op_cs.cpp
- *
- *  Visitor generating code for Any operators for structures
- *
+ *  @brief Visitor generating code for Any operators for structures
  *  @author Aniruddha Gokhale
  */
 

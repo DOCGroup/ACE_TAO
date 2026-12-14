@@ -1,8 +1,6 @@
 /**
  *  @file executor_exs.h
- *
- *  This provides code generation in the exec impl source.
- *
+ *  @brief This provides code generation in the exec impl source.
  *  @author Jeff Parsons
  */
 

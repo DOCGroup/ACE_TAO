@@ -2,7 +2,7 @@
  *  @file Configuration.h
  *  @author Chris Hafey <chafey@stentor.com>
  *
- *  The ACE configuration API provides a portable abstraction for
+ *  @brief The ACE configuration API provides a portable abstraction for
  *  program configuration similar to the Microsoft Windows registry.
  *  The API supports a tree based hierarchy of configuration sections.  Each
  *  section contains other sections or values.  Values may contain string,

@@ -1,8 +1,6 @@
 /**
  *  @file server.cpp
- *
- *  Explicit creation of servants.
- *
+ *  @brief Explicit creation of servants.
  *  @author Irfan Pyarali
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file be_visitor_structure_fwd.h
- *
- *  Concrete visitor for the be_structure_fwd class
- *
+ *  @brief Concrete visitor for the be_structure_fwd class
  *  @author Jeff Parsons
  */
 

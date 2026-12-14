@@ -1,7 +1,7 @@
 /**
  * @file CPP-inclient.h
  *
- * Defines the CPP-inclient Options class. IBM's C++ template auto-instantiator
+ * @brief Defines the CPP-inclient Options class. IBM's C++ template auto-instantiator
  * requires this class to be in a separate file.
  */
 

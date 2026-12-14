@@ -1,8 +1,6 @@
 /**
  *  @file attribute.cpp
- *
- *  Visitor for generation of code for Attribute
- *
+ *  @brief Visitor for generation of code for Attribute
  *  @author Aniruddha Gokhale
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file be_native.h
- *
- *  The native IDL type
- *
+ *  @brief The native IDL type
  *  @author Aniruddha Gokhale
  */
 

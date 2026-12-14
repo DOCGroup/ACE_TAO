@@ -1,7 +1,7 @@
 /**
  * @file Request_Interceptor.h
  *
- * Implementation header for the request interceptor base class for
+ * @brief Implementation header for the request interceptor base class for
  * the request interceptor flow test.
  *
  * @author Ossama Othman <ossama@uci.edu>

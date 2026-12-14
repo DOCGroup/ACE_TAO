@@ -1,7 +1,7 @@
 /**
  *  @file argument.h
  *
- *  Visitor for generating code for IDL operations. This is a generic visitor
+ *  @brief Visitor for generating code for IDL operations. This is a generic visitor
  *  that calls visitors for the Argument class.
  *
  *  @author Aniruddha Gokhale

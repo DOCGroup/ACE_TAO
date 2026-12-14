@@ -1,7 +1,7 @@
 /**
  *  @file Invocation_Endpoint_Selectors.h
  *
- * Strategies for selecting profile/endpoint from an IOR for making an
+ * @brief Strategies for selecting profile/endpoint from an IOR for making an
  * invocation.
  *
  *  @author Marina Spivak <marina@cs.wustl.edu>

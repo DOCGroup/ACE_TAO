@@ -1,7 +1,7 @@
 /**
  *  @file arglist.h
  *
- *  Visitor for generating code for IDL (valuetype) operations.
+ *  @brief Visitor for generating code for IDL (valuetype) operations.
  *  This generates the operation signature.
  */
 

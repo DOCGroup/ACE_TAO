@@ -1,7 +1,7 @@
 /**
  * @file Bug_3709_Regression_Test.cpp
  *
- * Reproduces the problems reported in bug 3709
+ * @brief Reproduces the problems reported in bug 3709
  *   https://github.com/DOCGroup/bugzilla/issues/3709
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file os_ctype.h
- *
- *  character types
- *
+ *  @brief character types
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

@@ -1,8 +1,6 @@
 /**
  *  @file test_dynany.h
- *
- *  Header file for class to test the simple dynany.
- *
+ *  @brief Header file for class to test the simple dynany.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

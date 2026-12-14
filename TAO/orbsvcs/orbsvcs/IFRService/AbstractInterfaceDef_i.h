@@ -1,8 +1,6 @@
 /**
  *  @file AbstractInterfaceDef_i.h
- *
- *  AbstractInterfaceDef servant class.
- *
+ *  @brief AbstractInterfaceDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

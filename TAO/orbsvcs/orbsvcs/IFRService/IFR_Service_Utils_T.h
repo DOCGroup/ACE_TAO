@@ -1,8 +1,6 @@
 /**
  *  @file IFR_Service_Utils_T.h
- *
- *  Template methods useful to IFR Service.
- *
+ *  @brief Template methods useful to IFR Service.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

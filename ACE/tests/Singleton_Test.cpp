@@ -1,8 +1,6 @@
 /**
  *  @file Singleton_Test.cpp
- *
- *    This is a simple test of ACE Singleton
- *
+ *    @brief This is a simple test of ACE Singleton
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

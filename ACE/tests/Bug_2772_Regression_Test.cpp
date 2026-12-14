@@ -1,5 +1,5 @@
 /// @file Bug_2772_Regression_Test.cpp
-/// Test bug 2772 regression
+/// @brief Test bug 2772 regression
 ///
 /// @author Johnny Willemsen
 

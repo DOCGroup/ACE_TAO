@@ -1,8 +1,6 @@
 /**
  *  @file objectid.h
- *
- *  ObjectIds redefined for TAO and recognized by CORBA
- *
+ *  @brief ObjectIds redefined for TAO and recognized by CORBA
  *  @author  Chris Cleeland
  *  @author  Douglas C. Schmidt
  */

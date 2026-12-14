@@ -1,8 +1,6 @@
 /**
  *  @file driver.cpp
- *
- *  Driver program
- *
+ *  @brief Driver program
  *  @author   Jeff Parsons
  */
 

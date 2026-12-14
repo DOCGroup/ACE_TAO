@@ -1,7 +1,7 @@
 /**
  *  @file component_ex_idl.h
  *
- *  Concrete visitor for the Component node.
+ *  @brief Concrete visitor for the Component node.
  *  Provides code generation for components in the CIAO executor IDL
  *
  *  @author Jeff Parsons

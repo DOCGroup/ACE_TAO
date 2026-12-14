@@ -2,9 +2,7 @@
 #define CTR64_
 /**
  *  @file ctr64.h
- *
- *  SNMP Counter64 class definition.
- *
+ *  @brief SNMP Counter64 class definition.
  *  @author Peter E Mellquist
  */
 

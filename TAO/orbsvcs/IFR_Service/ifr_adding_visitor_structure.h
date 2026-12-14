@@ -1,8 +1,6 @@
 /**
  *  @file ifr_adding_visitor_structure.h
- *
- *  Header file for class ifr_adding_visitor_structure.
- *
+ *  @brief Header file for class ifr_adding_visitor_structure.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

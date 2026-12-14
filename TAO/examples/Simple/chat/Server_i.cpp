@@ -1,8 +1,6 @@
 /**
  *  @file Server_i.cpp
- *
- *  Implementation of the Chat Server_i class.
- *
+ *  @brief Implementation of the Chat Server_i class.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 

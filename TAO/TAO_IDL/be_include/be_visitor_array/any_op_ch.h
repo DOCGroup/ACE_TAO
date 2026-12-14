@@ -1,7 +1,7 @@
 /**
  *  @file any_op_ch.h
  *
- *  Visitors for generation of code for Arrays in client header. This one
+ *  @brief Visitors for generation of code for Arrays in client header. This one
  *  generates the Any operators.
  *
  *  @author Aniruddha Gokhale

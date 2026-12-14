@@ -1,8 +1,6 @@
 /**
 *  @file Config_Backing_Store.h
-*
-*  These classes define ACE_Configuration implementations of the backing store.
-*
+*  @brief These classes define ACE_Configuration implementations of the backing store.
 *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
 *  @author Priyanka Gontla <gontla_p@ociweb.com>
 */

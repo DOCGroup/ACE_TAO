@@ -1,8 +1,6 @@
 /**
  *  @file bd_string.cpp
- *
- *  tests bounded strings
- *
+ *  @brief tests bounded strings
  *  @author   Carlos O'Ryan
  */
 

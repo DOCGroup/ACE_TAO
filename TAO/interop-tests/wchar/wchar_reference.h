@@ -1,7 +1,7 @@
 /**
  *  @file wchar_reference.h
  *
- *  C++ reference data for testing interoperability with wchars. This is
+ *  @brief C++ reference data for testing interoperability with wchars. This is
  *  linked into both clients and servers so that both sides have common
  *  values for testing what is received or sent.
  *

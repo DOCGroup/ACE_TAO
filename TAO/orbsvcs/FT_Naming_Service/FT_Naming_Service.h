@@ -1,7 +1,7 @@
 /**
  *  @file FT_Naming_Service.h
  *
- *    This class provides an override for the Naming_Service class factory
+ *    @brief This class provides an override for the Naming_Service class factory
  *    method: create_naming_server ()
  *
  *  @author Kevin Stanley <stanleyk@ociweb.com>

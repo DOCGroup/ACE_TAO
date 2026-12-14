@@ -1,8 +1,6 @@
 /**
  *  @file Filter.h
- *
- * Class to demo structured event filtering.
- *
+ * @brief Class to demo structured event filtering.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 

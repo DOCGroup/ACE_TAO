@@ -1,7 +1,7 @@
 /**
  *  @file File_i.h
  *
- *    Defines the implementation classes for the File IDL
+ *    @brief Defines the implementation classes for the File IDL
  *   module
  *
  *  @author  Irfan Pyarali

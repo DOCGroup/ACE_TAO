@@ -1,7 +1,7 @@
 /**
  *  @file cdr_op_cs.h
  *
- *  Concrete visitor for the Interface class
+ *  @brief Concrete visitor for the Interface class
  *  This one provides code generation for the CDR operators for the interface
  *  in the client stub.
  *

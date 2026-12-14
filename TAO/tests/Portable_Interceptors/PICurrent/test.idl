@@ -1,7 +1,7 @@
 /**
  * @file test.idl
  *
- * Simple IDL file to test PortableInterceptor::Current
+ * @brief Simple IDL file to test PortableInterceptor::Current
  * support.
  *
  * @author  Ossama Othman <ossama@uci.edu>

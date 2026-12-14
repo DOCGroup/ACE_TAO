@@ -1,7 +1,7 @@
 /**
  *  @file Non_Servant_Upcalls.cpp
  *
- *   This program tests the users ability to make calls on a POA
+ *   @brief This program tests the users ability to make calls on a POA
  *   during non-servant upcalls.  In this example, a servant which
  *   is being destroyed during because of a deactivate_object()
  *   call, tries to deactivate another object in its destructor.

@@ -1,8 +1,7 @@
 /**
  *  @file Multiple.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
- *
- * This is a test class for the Cos Event Service.
+ * @brief This is a test class for the Cos Event Service.
  */
 
 #ifndef COSECMULTIPLE_H

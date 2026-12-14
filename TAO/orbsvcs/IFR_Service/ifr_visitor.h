@@ -1,8 +1,6 @@
 /**
  *  @file ifr_visitor.h
- *
- *  The Interface Repository administration visitor base class.
- *
+ *  @brief The Interface Repository administration visitor base class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

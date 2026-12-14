@@ -1,7 +1,7 @@
 /**
  *  @file Signal_Test.cpp
  *
- *    This program tests the signal handling capabilities of ACE on
+ *    @brief This program tests the signal handling capabilities of ACE on
  *    various OS platforms that support sending signals between
  *    processes.
  *

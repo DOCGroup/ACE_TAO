@@ -1,9 +1,7 @@
 /**
  *  @file Indirected_Type_TypeCode.h
- *
- *  Header file for a indirected recursive type (@c struct, @c union or
+ *  @brief Header file for a indirected recursive type (@c struct, @c union or
  *  @c valuetype) CORBA::TypeCode.
- *
  *  @author Martin Corino
  */
 

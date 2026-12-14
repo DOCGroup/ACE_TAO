@@ -1,8 +1,6 @@
 /**
  *  @file PG_Property_Set_Find.h
- *
- *  Typed lookup helper for a property set.
- *
+ *  @brief Typed lookup helper for a property set.
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
 #ifndef TAO_PG_PROPERTY_SET_FIND_H

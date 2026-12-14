@@ -1,7 +1,7 @@
 /**
  *  @file cdr_op_ch.h
  *
- *  Concrete visitor for the Exception class
+ *  @brief Concrete visitor for the Exception class
  *  This one provides code generation for the CDR operators for the exception
  *  in the client header.
  *

@@ -1,8 +1,6 @@
 /**
  *  @file DTP_ORB_Loader.h
- *
- *   Header file for Loading DynamicTP.
- *
+ *   @brief Header file for Loading DynamicTP.
  *  @author  Phil Mesnier <mesnier_p@ociweb.com>
  */
 

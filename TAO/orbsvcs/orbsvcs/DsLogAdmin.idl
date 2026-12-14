@@ -1,7 +1,7 @@
 /**
  *  @file DsLogAdmin.idl
  *
- *  This module defines the Log, Iterator, LogMgr and LogFactory
+ *  @brief This module defines the Log, Iterator, LogMgr and LogFactory
  *  interfaces for the OMG's Telecom Event Log Service
  */
 

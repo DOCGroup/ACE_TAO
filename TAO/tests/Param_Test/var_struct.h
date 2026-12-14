@@ -1,8 +1,6 @@
 /**
  *  @file var_struct.h
- *
- *   Tests variable sized structures
- *
+ *   @brief Tests variable sized structures
  *  @author   Aniruddha Gokhale
  */
 

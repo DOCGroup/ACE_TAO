@@ -1,7 +1,7 @@
 /**
  *  @file interface_ex_idl.cpp
  *
- *  Visitor generating code for Interfaces in the
+ *  @brief Visitor generating code for Interfaces in the
  *  CIAO executor IDL file.
  *
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>

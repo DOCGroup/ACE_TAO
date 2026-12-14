@@ -1,7 +1,7 @@
 /**
  *  @file DOVE_Supplier.cpp
  *
- *  A wrapper around the event service initialization and
+ *  @brief A wrapper around the event service initialization and
  *  marshalling
  *
  *  @author Michael Kircher (mk1@cs.wustl.edu)

@@ -1,8 +1,6 @@
 /**
  *  @file invoke_cs.cpp
- *
- *  Visitor generating the code that passes arguments to the CDR operators
- *
+ *  @brief Visitor generating the code that passes arguments to the CDR operators
  *  @author Aniruddha Gokhale
  */
 

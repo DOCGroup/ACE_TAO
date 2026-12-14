@@ -1,8 +1,6 @@
 /**
  *  @file component.cpp
- *
- *  Visitor generating code for Components. This is a generic visitor.
- *
+ *  @brief Visitor generating code for Components. This is a generic visitor.
  *  @author Jeff Parsons
  */
 

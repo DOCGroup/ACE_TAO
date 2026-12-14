@@ -1,8 +1,6 @@
 /**
  *  @file SystemExceptionA.h
- *
- *  SystemException Any operator and typecode decls.
- *
+ *  @brief SystemException Any operator and typecode decls.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

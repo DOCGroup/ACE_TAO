@@ -1,8 +1,6 @@
 /**
  *  @file be_visitor_decl.h
- *
- *  Concrete visitor for the base "BE_Decl" node
- *
+ *  @brief Concrete visitor for the base "BE_Decl" node
  *  @author Aniruddha Gokhale and Carlos O'Ryan
  */
 

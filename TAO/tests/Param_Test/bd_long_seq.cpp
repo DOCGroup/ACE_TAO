@@ -1,8 +1,6 @@
 /**
  *  @file bd_long_seq.cpp
- *
- *  tests bounded long sequences
- *
+ *  @brief tests bounded long sequences
  *  @author   Aniruddha Gokhale
  */
 

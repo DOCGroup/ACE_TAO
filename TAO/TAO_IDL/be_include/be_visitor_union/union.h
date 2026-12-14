@@ -1,7 +1,7 @@
 /**
  *  @file union.h
  *
- *   Visitor for the Union class.
+ *   @brief Visitor for the Union class.
  *   This one is a generic visitor.
  *
  *  @author Aniruddha Gokhale

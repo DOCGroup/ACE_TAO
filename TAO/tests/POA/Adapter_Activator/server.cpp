@@ -1,7 +1,7 @@
 /**
  *  @file server.cpp
  *
- *  This example is very similar to the Explicit_Activation example
+ *  @brief This example is very similar to the Explicit_Activation example
  *  except that the POAs are deleted once the object references have
  *  been created. After this, an adapter activator is install in the
  *  RootPOA to reactivate the POAs on demand.

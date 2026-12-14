@@ -1,8 +1,6 @@
 /**
  *  @file typecode_defn.cpp
- *
- *  Visitor generating code for TypeCode definitions for types.
- *
+ *  @brief Visitor generating code for TypeCode definitions for types.
  *  @author Aniruddha Gokhale
  */
 

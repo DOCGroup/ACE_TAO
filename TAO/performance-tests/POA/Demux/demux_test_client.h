@@ -3,9 +3,7 @@
 
 /**
  *  @file demux_test_client.h
- *
- *  Definition of the client-side demux_test class
- *
+ *  @brief Definition of the client-side demux_test class
  *  @author Aniruddha Gokhale
  */
 

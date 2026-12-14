@@ -1,8 +1,6 @@
 /**
  *  @file test_dynarray.cpp
- *
- *  Implementation of the DynArray test
- *
+ *  @brief Implementation of the DynArray test
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

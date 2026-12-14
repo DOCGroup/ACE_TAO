@@ -1,7 +1,7 @@
 /**
  *  @file Today.h
  *
- *  This class denotes the Today magazine which is derived from
+ *  @brief This class denotes the Today magazine which is derived from
  *  Magazine.
  *
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>

@@ -1,7 +1,7 @@
 /**
  *  @file CDR_Stream.h
  *
- * ACE Common Data Representation (CDR) marshaling and demarshaling
+ * @brief ACE Common Data Representation (CDR) marshaling and demarshaling
  * classes.
  *
  * This implementation was inspired in the CDR class in SunSoft's

@@ -1,8 +1,6 @@
 /**
  *  @file enum_ch.h
- *
- *  Concrete visitor for Enums generating code in the client header.
- *
+ *  @brief Concrete visitor for Enums generating code in the client header.
  *  @author Aniruddha Gokhale
  */
 

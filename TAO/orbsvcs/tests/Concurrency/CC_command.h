@@ -1,7 +1,7 @@
 /**
  *  @file CC_command.h
  *
- *    This file implements the command possible to execute on the
+ *    @brief This file implements the command possible to execute on the
  *    concurrency service's lock set interface. The file also contains
  *    an implementation of a command list used by the command parser to
  *    store the commands to be executed.

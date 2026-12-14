@@ -1,8 +1,6 @@
 /**
  *  @file typedef_ch.cpp
- *
- *  Visitor generating code for Typedef in the client header
- *
+ *  @brief Visitor generating code for Typedef in the client header
  *  @author Aniruddha Gokhale
  */
 

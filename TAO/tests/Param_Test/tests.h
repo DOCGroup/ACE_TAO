@@ -1,8 +1,6 @@
 /**
  *  @file tests.h
- *
- *  All the test objects header files included here
- *
+ *  @brief All the test objects header files included here
  *  @author   Aniruddha Gokhale
  */
 

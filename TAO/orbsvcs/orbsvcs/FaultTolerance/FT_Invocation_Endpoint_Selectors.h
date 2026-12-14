@@ -1,7 +1,7 @@
 /**
  *  @file FT_Invocation_Endpoint_Selectors.h
  *
- * Strategies for selecting profile/endpoint from an IOR for making an
+ * @brief Strategies for selecting profile/endpoint from an IOR for making an
  * invocation.
  *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>

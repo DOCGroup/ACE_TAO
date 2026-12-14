@@ -1,8 +1,6 @@
 /**
  *  @file Codeset_Symbols.h
- *
- * Symbolic names for codeset ids.
- *
+ * @brief Symbolic names for codeset ids.
  *  @author Dale Wilson (wilson_d@ociweb.com)
  */
 #ifndef CODESET_SYMBOLS_H

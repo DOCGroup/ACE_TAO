@@ -1,8 +1,6 @@
 /**
  *  @file Object_T.h
- *
- *   Templatized utilities common to all IDL interfaces.
- *
+ *   @brief Templatized utilities common to all IDL interfaces.
  *  @author  Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

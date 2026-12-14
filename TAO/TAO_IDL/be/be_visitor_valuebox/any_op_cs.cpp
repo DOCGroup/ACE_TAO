@@ -1,7 +1,7 @@
 /**
  *  @file any_op_cs.cpp
  *
- *  Visitor generating code for Any operators for valueboxes in the stubs
+ *  @brief Visitor generating code for Any operators for valueboxes in the stubs
  *  file.
  *
  *  @author Gary Maxey

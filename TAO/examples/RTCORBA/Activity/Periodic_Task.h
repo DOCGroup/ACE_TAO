@@ -1,8 +1,6 @@
 /**
  *  @file Periodic_Task.h
- *
- *  Base class for Periodic Tasks
- *
+ *  @brief Base class for Periodic Tasks
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 #ifndef PERIODIC_TASK_H

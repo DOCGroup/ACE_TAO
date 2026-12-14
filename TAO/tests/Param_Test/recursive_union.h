@@ -1,8 +1,6 @@
 /**
  *  @file recursive_union.h
- *
- *  Tests a union that contains a sequence of itself
- *
+ *  @brief Tests a union that contains a sequence of itself
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

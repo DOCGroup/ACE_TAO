@@ -1,7 +1,7 @@
 /**
  *  @file Priority_Reactor_Test.cpp
  *
- *   This is a test of the @c ACE_Priority_Reactor.  The test forks
+ *   @brief This is a test of the @c ACE_Priority_Reactor.  The test forks
  *   two processes (for a total of three processes) which connect to
  *   the main process and The clients send data to a connector,
  *   interestingly enough the acceptor will give more priority to

@@ -1,8 +1,6 @@
 /**
  *  @file Naming_Client.h
- *
- *    Implement wrappers useful to Naming Service clients.
- *
+ *    @brief Implement wrappers useful to Naming Service clients.
  *  @author Nagarajan Surendran (naga@cs.wustl.edu)
  *  @author Matt Braun <mjb2@cs.wustl.edu>
  *  @author and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>.

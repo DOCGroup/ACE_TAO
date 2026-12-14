@@ -1,8 +1,6 @@
 /**
  *  @file Basic_Log_Test.h
- *
- *  An test of using the Basic_Logging_Service
- *
+ *  @brief An test of using the Basic_Logging_Service
  *  @author D A Hanvey (d.hanvey@qub.ac.uk)
  */
 

@@ -1,7 +1,7 @@
 /**
  * @file CPP-inclient.cpp
  *
- * Tests ACE_SOCK_Connector and ACE_SOCK_Stream. It can also measure
+ * @brief Tests ACE_SOCK_Connector and ACE_SOCK_Stream. It can also measure
  * one-way and two-way socket latency and throughput as a baseline for
  * ORB-level performance with the same data.
  */

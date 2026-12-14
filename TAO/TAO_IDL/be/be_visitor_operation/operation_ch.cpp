@@ -1,8 +1,6 @@
 /**
  *  @file operation_ch.cpp
- *
- *  Visitor generating code for Operation node in the client header.
- *
+ *  @brief Visitor generating code for Operation node in the client header.
  *  @author Aniruddha Gokhale
  */
 

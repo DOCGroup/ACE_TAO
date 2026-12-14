@@ -1,8 +1,6 @@
 /**
 *  @file amh_rh_ss.h
-*
-*  Creates code for AMH-RH operations.
-*
+*  @brief Creates code for AMH-RH operations.
 *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
 */
 

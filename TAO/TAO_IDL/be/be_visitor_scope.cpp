@@ -1,7 +1,7 @@
 /**
  *  @file be_visitor_scope.cpp
  *
- *  Visitor for the base be_scope node. This serves to maintain the current
+ *  @brief Visitor for the base be_scope node. This serves to maintain the current
  *  state (context) of code generation for the derived visitor.
  *
  *  @author Aniruddha Gokhale

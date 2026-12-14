@@ -1,7 +1,7 @@
 /**
  *  @file be_valuetype.cpp
  *
- *  Extension of class AST_Interface and be_interface that provides
+ *  @brief Extension of class AST_Interface and be_interface that provides
  *  additional means for C++ mapping of an valuetype.
  *
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de>

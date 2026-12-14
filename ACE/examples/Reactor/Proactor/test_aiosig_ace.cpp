@@ -1,7 +1,7 @@
 /**
  *  @file test_aiosig_ace.cpp
  *
- *  This program helps you to test the <aio_*> calls on a
+ *  @brief This program helps you to test the <aio_*> calls on a
  *  platform.
  *  Before running this test, make sure the platform can
  *  support POSIX @c aio_ calls, using ACE_ROOT/tests/Aio_Plaform_Test.cpp

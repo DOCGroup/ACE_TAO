@@ -1,8 +1,6 @@
 /**
  *  @file GOA.h
- *
- *  Header file for Group Object Adapter
- *
+ *  @brief Header file for Group Object Adapter
  *  @author  Several
  */
 

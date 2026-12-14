@@ -1,7 +1,7 @@
 /**
  *  @file nslist.cpp
  *
- *  Naming Service listing utility
+ *  @brief Naming Service listing utility
  *
  *  @author  Thomas Lockhart, NASA/JPL <Thomas.Lockhart@jpl.nasa.gov>
  *  @date 1999-06-03

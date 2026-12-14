@@ -2,7 +2,7 @@
  * @file Server_Task.cpp
  * @author Will Otte <wotte@dre.vanderbilt.edu>
  *
- * Implements the Server_Task class which acts as the process colocated
+ * @brief Implements the Server_Task class which acts as the process colocated
  * corba server for Bug_1495_Regression test.
  */
 

@@ -1,7 +1,7 @@
 /**
  *  @file valuetype_obv_ch.cpp
  *
- *  Visitor generating code for Valuetypes in the client header
+ *  @brief Visitor generating code for Valuetypes in the client header
  *  OBV_ class
  *  (see C++ mapping OMG 20.17)
  *

@@ -1,8 +1,6 @@
 /**
  *  @file component_exs.cpp
- *
- *  Visitor generating code for Components in the exec impl source.
- *
+ *  @brief Visitor generating code for Components in the exec impl source.
  *  @author Jeff Parsons
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file short.h
- *
- *   Tests shorts
- *
+ *   @brief Tests shorts
  *  @author   Aniruddha Gokhale
  */
 

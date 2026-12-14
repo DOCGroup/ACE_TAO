@@ -1,8 +1,6 @@
 /**
  *  @file be_visitor_root.h
- *
- *  Concrete visitor for the Root class
- *
+ *  @brief Concrete visitor for the Root class
  *  @author Aniruddha Gokhale and Carlos O'Ryan
  */
 

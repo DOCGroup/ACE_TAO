@@ -1,8 +1,6 @@
 /**
  *  @file be_visitor_dds_ts_idl.cpp
- *
- *  Visitor generating code for DDS type support IDL files.
- *
+ *  @brief Visitor generating code for DDS type support IDL files.
  *  @author Jeff Parsons
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file LogMgr_i.h
- *
- *  Implementation of the DsLogAdmin::LogMgr interface.
- *
+ *  @brief Implementation of the DsLogAdmin::LogMgr interface.
  *  @author Matthew Braun <mjb2@cs.wustl.edu>
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  *  @author David A. Hanvey <d.hanvey@qub.ac.uk>

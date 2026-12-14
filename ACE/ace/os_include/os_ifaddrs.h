@@ -1,8 +1,6 @@
 /**
  *  @file os_ifaddrs.h
- *
- *  os_ifaddrs.h include
- *
+ *  @brief os_ifaddrs.h include
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

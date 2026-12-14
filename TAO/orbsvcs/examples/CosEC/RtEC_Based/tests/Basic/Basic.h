@@ -1,8 +1,7 @@
 /**
  *  @file Basic.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
- *
- * This is a simple test class for the standard Cos Event Channel.
+ * @brief This is a simple test class for the standard Cos Event Channel.
  */
 
 #ifndef COSECBASIC_H

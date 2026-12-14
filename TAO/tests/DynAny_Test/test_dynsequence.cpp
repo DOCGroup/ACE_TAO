@@ -1,8 +1,6 @@
 /**
  *  @file test_dynsequence.cpp
- *
- *  Implementation of the simple DynSequence test
- *
+ *  @brief Implementation of the simple DynSequence test
  *  @author Jeff Parsons <jp4@cs.wustl.edu>
  */
 

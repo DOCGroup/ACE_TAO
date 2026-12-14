@@ -1,8 +1,6 @@
 /**
  *  @file BasicTypeTraits.h
- *
- *  Specializations of template traits in BasicTypeTraits_T.h.
- *
+ *  @brief Specializations of template traits in BasicTypeTraits_T.h.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

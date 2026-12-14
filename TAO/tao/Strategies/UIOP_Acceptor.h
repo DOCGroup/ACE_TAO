@@ -1,8 +1,6 @@
 /**
  *  @file UIOP_Acceptor.h
- *
- *  Unix Domain Socket (UIOP) specific acceptor processing
- *
+ *  @brief Unix Domain Socket (UIOP) specific acceptor processing
  *  @author Fred Kuhns <fredk@cs.wustl.edu>
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */

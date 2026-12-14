@@ -1,7 +1,7 @@
 /**
  *  @file typecode_decl.h
  *
- *  Concrete visitor for the generation of TypeCodes.
+ *  @brief Concrete visitor for the generation of TypeCodes.
  *  This one generates the declaration.
  *
  *  @author Aniruddha Gokhale

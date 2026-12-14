@@ -1,7 +1,7 @@
 /**
  *  @file Address_Test.cpp
  *
- *  Test all the member functions of the Address family:
+ *  @brief Test all the member functions of the Address family:
  *  GenAddress, MacAddress, IpxAddress, IpAddress, UdpAddress
  *  all which derive from abstract base class Address.
  *

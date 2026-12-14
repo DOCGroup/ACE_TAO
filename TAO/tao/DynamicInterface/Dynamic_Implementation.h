@@ -1,8 +1,6 @@
 /**
  *  @file Dynamic_Implementation.h
- *
- *  Header file for class TAO_DynamicImplementation.
- *
+ *  @brief Header file for class TAO_DynamicImplementation.
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
 

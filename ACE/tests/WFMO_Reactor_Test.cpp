@@ -1,7 +1,7 @@
 /**
  *  @file WFMO_Reactor_Test.cpp
  *
- *  This is a simple test of the WFMO_Reactor.  It makes sure that
+ *  @brief This is a simple test of the WFMO_Reactor.  It makes sure that
  *  removals and suspensions work correctly.
  *
  *  @author Irfan Pyarali <irfan@oomworks.com>

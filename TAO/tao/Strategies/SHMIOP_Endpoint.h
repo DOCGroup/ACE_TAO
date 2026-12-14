@@ -1,8 +1,6 @@
 /**
  * @file SHMIOP_Endpoint.h
- *
- * SHMIOP implementation of PP Framework Endpoint interface.
- *
+ * @brief SHMIOP implementation of PP Framework Endpoint interface.
  * @author Marina Spivak <marina@cs.wustl.edu>
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file os_ftw.h
- *
- *  file tree traversal
- *
+ *  @brief file tree traversal
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

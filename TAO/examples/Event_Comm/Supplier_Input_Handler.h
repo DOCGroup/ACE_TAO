@@ -1,8 +1,6 @@
 /**
  *  @file Supplier_Input_Handler.h
- *
- *  Handle input from the keyboard.
- *
+ *  @brief Handle input from the keyboard.
  *  @author Douglas C. Schmidt (d.schmidt@vanderbilt.edu) and Pradeep Gore (pradeep@cs.wustl.edu)
  */
 

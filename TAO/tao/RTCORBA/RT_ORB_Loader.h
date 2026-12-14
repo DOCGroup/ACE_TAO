@@ -1,8 +1,6 @@
 /**
  *  @file RT_ORB_Loader.h
- *
- *   Header file for Loading RT_ORB.
- *
+ *   @brief Header file for Loading RT_ORB.
  *  @author  Priyanka Gontla <gontla_p@ociweb.com>
  */
 

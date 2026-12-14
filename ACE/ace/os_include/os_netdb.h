@@ -1,8 +1,6 @@
 /**
  *  @file os_netdb.h
- *
- *  definitions for network database operations
- *
+ *  @brief definitions for network database operations
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

@@ -1,7 +1,7 @@
 /**
  *  @file Etherealization.cpp
  *
- *   This program tests for deactivation and etherealization of
+ *   @brief This program tests for deactivation and etherealization of
  *   reference counted and non reference counted servants.
  *
  *  @author  Irfan Pyarali

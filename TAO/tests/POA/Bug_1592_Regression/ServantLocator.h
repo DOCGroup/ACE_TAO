@@ -1,7 +1,7 @@
 /**
  * @file ServantLocator.h
  *
- * Implementation header for the PortableServer::ServantLocator for
+ * @brief Implementation header for the PortableServer::ServantLocator for
  * the PortableInterceptor / ServantLocator test.
  *
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>

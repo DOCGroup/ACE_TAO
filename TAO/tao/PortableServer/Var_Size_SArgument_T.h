@@ -1,6 +1,5 @@
 /**
  *  @file Var_Size_SArgument_T.h
- *
  *  @authors Jeff Parsons, Carlos O'Ryan and Ossama Othman
  */
 #ifndef TAO_VAR_SIZE_SARGUMENT_T_H

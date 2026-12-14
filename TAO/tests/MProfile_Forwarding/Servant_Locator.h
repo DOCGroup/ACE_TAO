@@ -1,7 +1,7 @@
 /**
  *  @file Servant_Locator.h
  *
- *   Defines a MyFooServantLocator class , used with a POA having
+ *   @brief Defines a MyFooServantLocator class , used with a POA having
  *   a NON_RETAIN policy
  *
  *  @author  Irfan Pyarali

@@ -1,8 +1,6 @@
 /**
  * @file Foo_i.h
- *
- * Implementation header for the Secure_Invocation test.
- *
+ * @brief Implementation header for the Secure_Invocation test.
  * @author Ossama Othman <ossama@uci.edu>
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file ub_long_seq.h
- *
- *   Tests unbounded long sequences
- *
+ *   @brief Tests unbounded long sequences
  *  @author   Aniruddha Gokhale
  */
 

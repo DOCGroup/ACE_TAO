@@ -1,8 +1,6 @@
 /**
  *  @file Notifier_i.h
- *
- *  Defines the implementation header for the Supplier interface.
- *
+ *  @brief Defines the implementation header for the Supplier interface.
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
 

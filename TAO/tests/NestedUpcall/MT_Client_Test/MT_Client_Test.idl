@@ -1,8 +1,6 @@
 /**
  *  @file MT_Client_Test.idl
- *
- *  An example of how nested upcalls work/fail?
- *
+ *  @brief An example of how nested upcalls work/fail?
  *  @author Michael Kircher
  */
 

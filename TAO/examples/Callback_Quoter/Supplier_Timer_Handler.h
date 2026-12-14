@@ -1,8 +1,6 @@
 /**
  *  @file Supplier_Timer_Handler.h
- *
- *  Definition of the Supplier_Timer_Handler class.
- *
+ *  @brief Definition of the Supplier_Timer_Handler class.
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
 

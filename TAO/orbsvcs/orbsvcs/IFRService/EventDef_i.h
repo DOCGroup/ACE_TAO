@@ -1,8 +1,6 @@
 /**
  *  @file EventDef_i.h
- *
- *  EventDef servant class.
- *
+ *  @brief EventDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

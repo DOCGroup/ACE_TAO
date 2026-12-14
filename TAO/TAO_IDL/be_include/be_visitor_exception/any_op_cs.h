@@ -1,7 +1,7 @@
 /**
  *  @file any_op_cs.h
  *
- *  Visitor for Exceptions.
+ *  @brief Visitor for Exceptions.
  *  For code generation of Any operator in client stubs
  *
  *  @author Aniruddha Gokhale

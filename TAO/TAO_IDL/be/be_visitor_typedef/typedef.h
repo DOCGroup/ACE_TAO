@@ -1,8 +1,6 @@
 /**
  *  @file typedef.h
- *
- *  Visitors for generation of code for Typedef
- *
+ *  @brief Visitors for generation of code for Typedef
  *  @author Aniruddha Gokhale
  */
 

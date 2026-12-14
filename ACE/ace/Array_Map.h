@@ -1,7 +1,7 @@
 /**
  * @file Array_Map.h
  *
- * Light weight array-based map with fast iteration but linear
+ * @brief Light weight array-based map with fast iteration but linear
  * (i.e. O(n)) search times.  STL-style interface is exposed.
  *
  * @note This class requires the STL generic algorithms and

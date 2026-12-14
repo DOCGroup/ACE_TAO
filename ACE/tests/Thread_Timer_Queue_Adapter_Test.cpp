@@ -2,7 +2,7 @@
  *  @file Thread_Timer_Queue_Adapter_Test.cpp
  *  @author Alon Diamant <diamant.alon@gmail.com>
  *
- * This test verifies the functionality of the ACE_Timer_Queue_Thread_Adapter.
+ * @brief This test verifies the functionality of the ACE_Timer_Queue_Thread_Adapter.
  * It also shows the usage of custom event handlers.
  */
 

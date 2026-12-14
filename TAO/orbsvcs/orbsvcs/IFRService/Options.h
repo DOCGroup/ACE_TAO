@@ -1,7 +1,7 @@
 /**
  *  @file Options.h
  *
- *  This class implements the Options container for the Interface
+ *  @brief This class implements the Options container for the Interface
  *  Repository.
  *
  *  @author Jeff Parsons

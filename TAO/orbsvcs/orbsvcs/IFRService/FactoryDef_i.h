@@ -1,8 +1,6 @@
 /**
  *  @file FactoryDef_i.h
- *
- *  FactoryDef servant class.
- *
+ *  @brief FactoryDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

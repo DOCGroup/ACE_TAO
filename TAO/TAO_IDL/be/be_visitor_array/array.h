@@ -1,8 +1,6 @@
 /**
  *  @file array.h
- *
- *  Visitors for generation of code for Array
- *
+ *  @brief Visitors for generation of code for Array
  *  @author Aniruddha Gokhale
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file exception_cs.cpp
- *
- *  Visitor generating code for Exception in the stubs file
- *
+ *  @brief Visitor generating code for Exception in the stubs file
  *  @author Aniruddha Gokhale
  */
 

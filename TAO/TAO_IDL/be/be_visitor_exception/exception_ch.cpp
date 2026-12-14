@@ -1,8 +1,6 @@
 /**
  *  @file exception_ch.cpp
- *
  *  @brief Generates client header declarations for IDL exceptions.
- *
  *  @author Aniruddha Gokhale
  */
 

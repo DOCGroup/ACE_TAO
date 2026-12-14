@@ -4,7 +4,7 @@
  *  @author Jesper S. M|ller<stophph@diku.dk>
  *  @author and a cast of thousands...
  *
- *  This file contains the contents of the old config-all.h in order to
+ *  @brief This file contains the contents of the old config-all.h in order to
  *  avoid a circular dependency problem caused by some of the new
  *  includes added to config-all.h, e.g., OS_main.h.
  */

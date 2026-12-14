@@ -1,7 +1,7 @@
 /**
  *  @file Task_Group_Test.cpp
  *
- *    This test program illustrates the logic of the grp_id handling
+ *    @brief This test program illustrates the logic of the grp_id handling
  *    mechanism in @c ACE_Task_Base and the @c ACE_Thread_Manager.
  *    Partially reuses test submitted by Paxton Mason in Bugzilla #2366
  *

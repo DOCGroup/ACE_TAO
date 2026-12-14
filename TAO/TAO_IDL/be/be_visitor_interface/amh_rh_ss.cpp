@@ -1,7 +1,7 @@
 /**
 *  @file amh_rh_ss.cpp
 *
-*  Specialized interface visitor for AMH-ResponseHandler that generates code for
+*  @brief Specialized interface visitor for AMH-ResponseHandler that generates code for
 *  RH in the skeleton source files.
 *
 *  @author Mayur Deshpande <mayur@ics.uci.edu>

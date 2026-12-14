@@ -1,8 +1,6 @@
 /**
  *  @file os_nl_types.h
- *
- *  data types
- *
+ *  @brief data types
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

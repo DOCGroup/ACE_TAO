@@ -1,7 +1,7 @@
 /**
  *  @file component_svh.h
  *
- *  Concrete visitor for the Component node.
+ *  @brief Concrete visitor for the Component node.
  *  This provides for code generation in the servant header
  *
  *  @author Jeff Parsons

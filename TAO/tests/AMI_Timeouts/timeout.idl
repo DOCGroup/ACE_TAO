@@ -1,9 +1,6 @@
 /**
  *  @file timeout.idl
- *
- *  Interface of the test CORBA object.
- *
- *
+ *  @brief Interface of the test CORBA object.
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
 

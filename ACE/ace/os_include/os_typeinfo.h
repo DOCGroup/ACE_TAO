@@ -1,8 +1,6 @@
 /**
  *  @file os_typeinfo.h
- *
- *  definitions for the typeinfo file
- *
+ *  @brief definitions for the typeinfo file
  *  @author Don Hinton Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

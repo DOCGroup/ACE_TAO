@@ -1,7 +1,7 @@
 /**
  * @file test_i.h
  *
- * Implementation header for the "test" IDL interface for the
+ * @brief Implementation header for the "test" IDL interface for the
  * PortableInterceptor ORB::shutdown() test.
  *
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>

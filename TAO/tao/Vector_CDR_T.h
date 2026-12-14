@@ -2,9 +2,7 @@
 #define guard_vector_cdr
 /**
  * @file
- *
  * @brief CDR (de)marshaling for std::vector
- *
  * @author Jeff Parsons
  */
 

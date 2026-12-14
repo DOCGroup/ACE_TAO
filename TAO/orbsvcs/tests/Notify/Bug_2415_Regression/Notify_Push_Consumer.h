@@ -1,8 +1,6 @@
 /**
  *  @file Notify_Push_Consumer.h
- *
- * A push consumer implementation.
- *
+ * @brief A push consumer implementation.
  *  @author Chad Elliott <elliott_c@ociweb.com>
  */
 

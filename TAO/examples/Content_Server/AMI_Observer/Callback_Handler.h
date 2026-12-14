@@ -1,7 +1,7 @@
 /**
  *  @file Callback_Handler.h
  *
- *   Header file for the Web_Server::AMI_CallbackHandler
+ *   @brief Header file for the Web_Server::AMI_CallbackHandler
  *   implementation.
  *
  *  @author  Ossama Othman <ossama@uci.edu>

@@ -1,7 +1,7 @@
 /**
  *  @file Auto_Event_Test.cpp
  *
- *  This test verifies the functionality of the @c ACE_Auto_Event
+ *  @brief This test verifies the functionality of the @c ACE_Auto_Event
  *  implementation.
  *
  *  @author Martin Corino <mcorino@remedy.nl>

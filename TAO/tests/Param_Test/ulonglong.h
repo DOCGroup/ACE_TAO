@@ -1,8 +1,6 @@
 /**
  *  @file ulonglong.h
- *
- *   Tests 64bit unsigned longs.
- *
+ *   @brief Tests 64bit unsigned longs.
  *  @author   Aniruddha Gokhale
  */
 

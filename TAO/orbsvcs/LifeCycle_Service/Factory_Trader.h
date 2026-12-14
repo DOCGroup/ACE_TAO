@@ -1,8 +1,6 @@
 /**
  *  @file Factory_Trader.h
- *
- * Factory Trader for the Generic Factory.
- *
+ * @brief Factory Trader for the Generic Factory.
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
 

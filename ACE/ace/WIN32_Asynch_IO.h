@@ -1,7 +1,7 @@
 /**
  *  @file WIN32_Asynch_IO.h
  *
- *  These classes only works on Win32 platforms.
+ *  @brief These classes only works on Win32 platforms.
  *
  *  The implementation of ACE_Asynch_Transmit_File,
  *  ACE_Asynch_Accept, and ACE_Asynch_Connect are only supported if

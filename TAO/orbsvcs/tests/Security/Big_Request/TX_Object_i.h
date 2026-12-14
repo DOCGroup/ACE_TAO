@@ -1,8 +1,6 @@
 /**
  * @file TX_Object_i.h
- *
- * Header for the SSLIOP Big_Request test server implementation.
- *
+ * @brief Header for the SSLIOP Big_Request test server implementation.
  * @author Andrew Finnell
  * @author Ossama Othman <ossama@uci.edu>
  */

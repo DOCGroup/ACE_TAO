@@ -1,8 +1,6 @@
 /**
  *  @file Linear_Network_Priority_Mapping.h
- *
- * Declares the Linear_Network_Priority_Mapping interface,
- *
+ * @brief Declares the Linear_Network_Priority_Mapping interface,
  *  @author Yamuna Krishnamurthy (yamuna@oomworks.com)
  */
 

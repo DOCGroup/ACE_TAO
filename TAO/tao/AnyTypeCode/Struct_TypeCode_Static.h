@@ -1,9 +1,7 @@
 /**
  *  @file Struct_TypeCode_Static.h
- *
- *  Header file for static @c tk_struct and @c tk_except
+ *  @brief Header file for static @c tk_struct and @c tk_except
  *  @c CORBA::TypeCodes.
- *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  *  @author Carlos O'Ryan
  */

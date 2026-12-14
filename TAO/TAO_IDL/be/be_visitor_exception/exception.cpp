@@ -1,8 +1,6 @@
 /**
  *  @file exception.cpp
- *
- *  Generic visitor generating code for Exceptions.
- *
+ *  @brief Generic visitor generating code for Exceptions.
  *  @author Aniruddha Gokhale
  */
 

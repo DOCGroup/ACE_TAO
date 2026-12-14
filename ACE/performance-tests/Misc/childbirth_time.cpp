@@ -1,7 +1,7 @@
 /**
  *  @file childbirth_time.cpp
  *
- * This program is used to measure various child-creation mechanisms
+ * @brief This program is used to measure various child-creation mechanisms
  * on various platforms.  By default, the program measure the time
  * to 'fork' a new process using ACE_Process.spawn ().  Other tests
  * are possible as described below.   James Hu provides the idea to

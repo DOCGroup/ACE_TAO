@@ -1,8 +1,6 @@
 /**
  *  @file ub_any_seq.h
- *
- *   Tests unbounded Any sequences
- *
+ *   @brief Tests unbounded Any sequences
  *  @author   Aniruddha Gokhale
  */
 

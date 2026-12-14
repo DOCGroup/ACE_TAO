@@ -1,8 +1,6 @@
 /**
  *  @file SHMIOP_Connector.h
- *
- *  SHMIOP specific connector processing
- *
+ *  @brief SHMIOP specific connector processing
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
 

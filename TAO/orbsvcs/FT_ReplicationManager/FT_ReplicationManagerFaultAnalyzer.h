@@ -1,7 +1,7 @@
 /**
  *  @file FT_ReplicationManagerFaultAnalyzer.h
  *
- *  This file is part of TAO's implementation of Fault Tolerant CORBA.
+ *  @brief This file is part of TAO's implementation of Fault Tolerant CORBA.
  *  This is the Replication Manager's implementation of a fault analyzer.
  *
  *  @author Steve Totten <totten_s@ociweb.com>

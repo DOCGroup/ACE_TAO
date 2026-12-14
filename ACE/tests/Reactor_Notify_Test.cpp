@@ -1,7 +1,7 @@
 /**
  *  @file Reactor_Notify_Test.cpp
  *
- *    This is a test that illustrates how the @c ACE_Reactor's
+ *    @brief This is a test that illustrates how the @c ACE_Reactor's
  *    @a notify method works under various @a max_notify_iterations
  *    settings.  It also tests that the @a disable_notify_pipe option
  *    works correctly.  Moreover, if the $ACE_ROOT/ace/config.h file

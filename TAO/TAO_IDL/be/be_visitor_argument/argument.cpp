@@ -1,8 +1,6 @@
 /**
  *  @file argument.cpp
- *
- *  generic visitor for Argument node
- *
+ *  @brief generic visitor for Argument node
  *  @author Aniruddha Gokhale
  */
 

@@ -1,7 +1,7 @@
 /**
  *  @file Request.h
  *
- *  Header file for CORBA's Dynamic Invocation Interface "Request"
+ *  @brief Header file for CORBA's Dynamic Invocation Interface "Request"
  *  type.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems, Inc.

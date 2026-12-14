@@ -1,8 +1,6 @@
 /**
  *  @file var_struct.cpp
- *
- *  test variable sized structures
- *
+ *  @brief test variable sized structures
  *  @author   Aniruddha Gokhale
  */
 

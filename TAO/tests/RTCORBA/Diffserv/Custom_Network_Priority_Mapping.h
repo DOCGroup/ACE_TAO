@@ -1,8 +1,6 @@
 /**
  *  @file Custom_Network_Priority_Mapping.h
- *
- * Declares the Custom_Network_Priority_Mapping interface,
- *
+ * @brief Declares the Custom_Network_Priority_Mapping interface,
  *  @author Yamuna Krishnamurthy (yamuna@oomworks.com)
  */
 #ifndef CUSTOM_NETWORK_PRIORITY_MAPPING_H

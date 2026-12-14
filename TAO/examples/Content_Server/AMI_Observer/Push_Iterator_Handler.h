@@ -1,8 +1,6 @@
 /**
  *  @file Push_Iterator_Handler.h
- *
- *   Header file for the AMI_Iterator_FactoryHandler implementation.
- *
+ *   @brief Header file for the AMI_Iterator_FactoryHandler implementation.
  *  @author  Ossama Othman <ossama@uci.edu>
  */
 

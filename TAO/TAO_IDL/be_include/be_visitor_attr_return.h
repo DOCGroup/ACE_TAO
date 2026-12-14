@@ -1,8 +1,6 @@
 /**
  *  @file be_visitor_attr_return.h
- *
- *  Encapsulation of rules for component attribute accessor.
- *
+ *  @brief Encapsulation of rules for component attribute accessor.
  *  @author Jeff Parsons
  */
 

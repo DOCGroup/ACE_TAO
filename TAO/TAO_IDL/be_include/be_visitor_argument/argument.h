@@ -1,8 +1,6 @@
 /**
  *  @file argument.h
- *
- *  Visitors for generation of code for Arguments
- *
+ *  @brief Visitors for generation of code for Arguments
  *  @author Aniruddha Gokhale
  */
 

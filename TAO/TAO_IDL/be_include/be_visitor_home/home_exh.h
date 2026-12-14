@@ -1,7 +1,7 @@
 /**
  *  @file home_exh.h
  *
- *  Concrete visitor for the Home node.
+ *  @brief Concrete visitor for the Home node.
  *  This provides for code generation in the exec impl header
  *
  *  @author Jeff Parsons

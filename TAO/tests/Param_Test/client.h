@@ -1,8 +1,6 @@
 /**
  *  @file client.h
- *
- *  Header file for the Param_Test client application.
- *
+ *  @brief Header file for the Param_Test client application.
  *  @author Aniruddha Gokhale
  */
 

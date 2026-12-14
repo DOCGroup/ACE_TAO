@@ -1,7 +1,7 @@
 /**
  *  @file TAO_Object_Group_Creator.cpp
  *
- *  This file is part of Fault Tolerant CORBA.
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  Utility to Create Object Group
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>

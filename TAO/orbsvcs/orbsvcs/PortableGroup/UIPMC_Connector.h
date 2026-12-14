@@ -1,8 +1,6 @@
 /**
  *  @file UIPMC_Connector.h
- *
- *  MIOP specific connector processing.
- *
+ *  @brief MIOP specific connector processing.
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
 

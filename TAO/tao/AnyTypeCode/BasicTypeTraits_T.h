@@ -1,8 +1,6 @@
 /**
  *  @file BasicTypeTraits_T.h
- *
- *  Template traits useful for programming with predefined types.
- *
+ *  @brief Template traits useful for programming with predefined types.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file interface_fwd.h
- *
- *  Visitors for generation of code for Interface_Fwd
- *
+ *  @brief Visitors for generation of code for Interface_Fwd
  *  @author Aniruddha Gokhale
  */
 

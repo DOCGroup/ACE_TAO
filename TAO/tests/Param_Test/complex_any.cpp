@@ -1,8 +1,6 @@
 /**
  *  @file complex_any.cpp
- *
- *  tests complex Anys
- *
+ *  @brief tests complex Anys
  *  @author Aniruddha Gokhale
  *  @author Jeff Parsons
  *  @author Frank Buschmann

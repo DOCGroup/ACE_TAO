@@ -1,7 +1,7 @@
 /**
  *  @file cdr_op_cs.h
  *
- *  Concrete visitor for the Typedef class
+ *  @brief Concrete visitor for the Typedef class
  *  This provides the code generation for the CDR operators of the Typedef
  *  class in the client stubs.
  *

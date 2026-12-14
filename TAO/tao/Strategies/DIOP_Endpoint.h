@@ -1,8 +1,6 @@
 /**
  *  @file DIOP_Endpoint.h
- *
- *   DIOP implementation of PP Framework Endpoint interface.
- *
+ *   @brief DIOP implementation of PP Framework Endpoint interface.
  *  @author  Michael Kircher
  */
 

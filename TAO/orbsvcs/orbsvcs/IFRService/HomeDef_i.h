@@ -1,8 +1,6 @@
 /**
  *  @file HomeDef_i.h
- *
- *  HomeDef servant class.
- *
+ *  @brief HomeDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

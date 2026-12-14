@@ -1,8 +1,6 @@
 /**
  *  @file Malloc_Test.h
- *
- *  It is only used by Malloc_Test.cpp.
- *
+ *  @brief It is only used by Malloc_Test.cpp.
  *  @author   Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

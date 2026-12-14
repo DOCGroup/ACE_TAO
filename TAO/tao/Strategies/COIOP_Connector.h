@@ -1,8 +1,6 @@
 /**
  *  @file COIOP_Connector.h
- *
- *  COIOP specific connector processing
- *
+ *  @brief COIOP specific connector processing
  *  @author  Johnny Willemsen <jwillemsen@remedy.nl>
  */
 

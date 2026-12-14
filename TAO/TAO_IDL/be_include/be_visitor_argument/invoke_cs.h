@@ -1,7 +1,7 @@
 /**
  *  @file invoke_cs.h
  *
- *  Visitors for generation of code for Arguments for passing the arguments
+ *  @brief Visitors for generation of code for Arguments for passing the arguments
  *  to the CDR << and >> operators
  *
  *  @author Aniruddha Gokhale

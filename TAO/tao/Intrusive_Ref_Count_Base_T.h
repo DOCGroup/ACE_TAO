@@ -1,6 +1,5 @@
 /**
  *  @file Intrusive_Ref_Count_Base_T.h
- *
  *  @authors Tim Bradley  <bradley_t@ociweb.com>
  */
 

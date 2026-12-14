@@ -1,8 +1,6 @@
 /**
  *  @file cdr_op_ch.cpp
- *
- *  Visitor generating CDR operator declarator for field in the client header
- *
+ *  @brief Visitor generating CDR operator declarator for field in the client header
  *  @author Aniruddha Gokhale
  */
 

@@ -1,8 +1,6 @@
 /**
 *  @file amh_sh.h
-*
-*  Creates code for AMH operations.
-*
+*  @brief Creates code for AMH operations.
 *  @author Mayur Deshpande <mayur@ics.uci.edu>
 */
 

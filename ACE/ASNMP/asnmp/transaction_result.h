@@ -2,9 +2,7 @@
 #define TRANSACTION_RESULT_H_
 /**
  *  @file transaction_result.h
- *
- *  An object respresenting a request/reply operation between mgr/agent
- *
+ *  @brief An object respresenting a request/reply operation between mgr/agent
  *  @author Michael R. MacFaden
  */
 

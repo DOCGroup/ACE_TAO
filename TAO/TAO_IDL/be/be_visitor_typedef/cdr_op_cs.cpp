@@ -1,8 +1,6 @@
 /**
  *  @file cdr_op_cs.cpp
- *
- *  Visitor generating code for Cdr operators in the client stubs
- *
+ *  @brief Visitor generating code for Cdr operators in the client stubs
  *  @author Aniruddha Gokhale
  */
 

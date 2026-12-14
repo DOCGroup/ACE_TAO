@@ -1,8 +1,6 @@
 /**
  *  @file test_dynstruct.cpp
- *
- *  Implementation of the DynStruct basic test
- *
+ *  @brief Implementation of the DynStruct basic test
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

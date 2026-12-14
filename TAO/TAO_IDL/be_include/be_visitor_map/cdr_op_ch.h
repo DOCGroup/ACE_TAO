@@ -1,7 +1,7 @@
 /**
  *  @file cdr_op_ch.h
  *
- *  Concrete visitor for the Map class
+ *  @brief Concrete visitor for the Map class
  *  This one provides code generation for the CDR operators for the map
  *  in the client header.
  *

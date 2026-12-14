@@ -1,7 +1,7 @@
 /**
  *  @file sequence_base.h
  *
- *  Concrete visitor for the Sequence class
+ *  @brief Concrete visitor for the Sequence class
  *  This one provides code generation for the base type of the Sequence node.
  *
  *  @author Aniruddha Gokhale

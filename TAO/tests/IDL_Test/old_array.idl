@@ -1,9 +1,6 @@
 /**
  *  @file old_array.idl
- *
- *  Tests of array IDL constructs
- *
- *
+ *  @brief Tests of array IDL constructs
  *  @author Andy Gokhale <gokhale@dre.vanderbilt.edu>
  */
 

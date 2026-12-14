@@ -1,8 +1,6 @@
 /**
  *  @file UIOP_Profile.h
- *
- *   Unix Domain Socket (UIOP) profile specific processing
- *
+ *   @brief Unix Domain Socket (UIOP) profile specific processing
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  *  @author Fred Kuhns <fredk@cs.wustl.edu>
  */

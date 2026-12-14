@@ -1,8 +1,6 @@
 /**
  *  @file Generic_Factory_i.h
- *
- *  A LifeCycle Service Generic Factory for the Quoter example.
- *
+ *  @brief A LifeCycle Service Generic Factory for the Quoter example.
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
 

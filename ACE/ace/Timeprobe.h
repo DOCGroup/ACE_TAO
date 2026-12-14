@@ -2,7 +2,7 @@
  *  @file Timeprobe.h
  *  @author Irfan Pyarali
  *
- * If users want to use time probes, the ACE_COMPILE_TIMEPROBES
+ * @brief If users want to use time probes, the ACE_COMPILE_TIMEPROBES
  * flag must be defined when compiling ACE.  This can be achieved
  * by doing one of the following:
  *

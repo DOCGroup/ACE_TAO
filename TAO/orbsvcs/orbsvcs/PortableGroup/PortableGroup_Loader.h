@@ -1,8 +1,6 @@
 /**
  *  @file PortableGroup_Loader.h
- *
- *  Loads and initializes the PortableGroup extensions to TAO.
- *
+ *  @brief Loads and initializes the PortableGroup extensions to TAO.
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
 

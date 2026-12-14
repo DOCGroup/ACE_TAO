@@ -1,7 +1,7 @@
 /**
  *  @file cdr_op_ch.cpp
  *
- *  Concrete visitor for valueboxes.
+ *  @brief Concrete visitor for valueboxes.
  *  This one provides code generation for the CDR operators.
  *
  *  @author Gary Maxey

@@ -1,8 +1,6 @@
 /**
  *  @file operation.h
- *
- *  Visitors for generation of code for Operation
- *
+ *  @brief Visitors for generation of code for Operation
  *  @author Aniruddha Gokhale
  */
 

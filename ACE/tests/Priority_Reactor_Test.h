@@ -1,8 +1,6 @@
 /**
  *  @file Priority_Reactor_Test.h
- *
- * It is only used by Priority_Reactor_Test.cpp.
- *
+ * @brief It is only used by Priority_Reactor_Test.cpp.
  *  @author Carlos O'Ryan <coryan@cs.wustl.edu>
  */
 

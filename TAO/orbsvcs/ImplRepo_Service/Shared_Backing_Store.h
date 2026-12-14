@@ -1,7 +1,7 @@
 /**
 *  @file Shared_Backing_Store.h
 *
-*  This class defines an implementation of the backing store as multiple XML files
+*  @brief This class defines an implementation of the backing store as multiple XML files
 *  shared between multiple Locators.
 *
 *  @author Darrell Brunsch <brunsch@cs.wustl.edu>

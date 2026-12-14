@@ -1,8 +1,6 @@
 /**
  *  @file client.h
- *
- *  Test for multithreaded client using one global ORB (and Reactor)
- *
+ *  @brief Test for multithreaded client using one global ORB (and Reactor)
  *  @author Michael Kircher
  */
 

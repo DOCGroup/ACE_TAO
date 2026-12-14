@@ -1,8 +1,6 @@
 /**
  *  @file UsesDef_i.h
- *
- *  UsesDef servant class.
- *
+ *  @brief UsesDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

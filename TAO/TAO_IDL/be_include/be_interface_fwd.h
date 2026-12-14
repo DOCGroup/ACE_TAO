@@ -1,7 +1,7 @@
 /**
  *  @file be_interface_fwd.h
  *
- *  Extension of class AST_InterfaceFwd that provides additional
+ *  @brief Extension of class AST_InterfaceFwd that provides additional
  *  means for C++ mapping of a forward declared interface.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems

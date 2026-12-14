@@ -1,7 +1,7 @@
 /**
  *  @file cdr_op_ch.cpp
  *
- *  Visitor generating code for CDR operators for maps. This uses
+ *  @brief Visitor generating code for CDR operators for maps. This uses
  *  compiled marshaling.
  *
  *  @author Tyler Mayoff

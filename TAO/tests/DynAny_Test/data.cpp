@@ -1,8 +1,6 @@
 /**
  *  @file data.cpp
- *
- *  Implementation file for the class containing test constants.
- *
+ *  @brief Implementation file for the class containing test constants.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

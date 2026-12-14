@@ -1,7 +1,7 @@
 /**
  * @file Server_Request_Interceptor.h
  *
- * Implementation header for the server request interceptor for the
+ * @brief Implementation header for the server request interceptor for the
  * PortableInterceptor / ServantLocator test.
  *
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>

@@ -1,8 +1,6 @@
 /**
  *  @file Account_i.h
- *
- *  This class implements the Bank IDL interface.
- *
+ *  @brief This class implements the Bank IDL interface.
  *  @author Vishal Kachroo <vishal@cs.wustl.edu>
  */
 

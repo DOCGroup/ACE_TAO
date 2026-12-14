@@ -1,8 +1,6 @@
 /**
  *  @file bd_short_seq.h
- *
- *   Tests bounded short sequence
- *
+ *   @brief Tests bounded short sequence
  *  @author   Aniruddha Gokhale
  */
 

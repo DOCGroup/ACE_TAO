@@ -1,7 +1,7 @@
 /**
  *  @file facet_ami_exh.cpp
  *
- *  Visitor generating code for facets in the AMI connector
+ *  @brief Visitor generating code for facets in the AMI connector
  *  impl header.
  *
  *  @author Jeff Parsons

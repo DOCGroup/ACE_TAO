@@ -1,8 +1,6 @@
 /**
  *  @file recursive_union.cpp
- *
- *  test union that contains a sequence of itself
- *
+ *  @brief test union that contains a sequence of itself
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

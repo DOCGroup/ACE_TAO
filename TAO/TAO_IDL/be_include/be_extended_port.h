@@ -1,8 +1,6 @@
 /**
  *  @file be_extended_port.h
- *
- *  Extension of class AST_Extended_Port for C++ code generation.
- *
+ *  @brief Extension of class AST_Extended_Port for C++ code generation.
  *  @author Jeff Parsons
  */
 

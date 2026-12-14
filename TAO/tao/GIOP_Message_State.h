@@ -1,8 +1,6 @@
 /**
  *  @file GIOP_Message_State.h
- *
- *   GIOP utility definitions
- *
+ *   @brief GIOP utility definitions
  *  @author  Chris Cleeland <cleeland@cs.wustl.edu>
  *  @author  Carlos O' Ryan <coryan@uci.edu>
  *  @author  Balachandran Natarajan <bala@cs.wustl.edu>

@@ -1,7 +1,7 @@
 /**
  *  @file Thread_Bounded_Packet_Relay.cpp
  *
- *  Method definitions for the threaded-bounded packet relay class.
+ *  @brief Method definitions for the threaded-bounded packet relay class.
  *
  *  @author Chris Gill <cdgill@cs.wustl.edu> and Douglas C. Schmidt
  *          <d.schmidt@vanderbilt.edu>. Based on Timer Queue Test by Carlos O'Ryan

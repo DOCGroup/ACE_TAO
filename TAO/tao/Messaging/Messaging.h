@@ -1,8 +1,6 @@
 /**
  *  @file Messaging.h
- *
- *  Include all the required headers to use CORBA Messaging easily.
- *
+ *  @brief Include all the required headers to use CORBA Messaging easily.
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
 
