@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_module_ch
  *
- * @brief be_visitor_module_ch
- *
- * This is a concrete visitor to generate the client header for module
+ * @brief This is a concrete visitor to generate the client header for module
  */
 class be_visitor_module_ch : public be_visitor_module
 {

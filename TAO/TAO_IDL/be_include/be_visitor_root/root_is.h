@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_root_is
  *
- * @brief be_visitor_root_is
- *
- * This is a concrete visitor to generate the implementation skeletons for root
+ * @brief This is a concrete visitor to generate the implementation skeletons for root
  */
 class be_visitor_root_is : public be_visitor_root
 {

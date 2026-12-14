@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_sequence_ch
  *
- * @brief be_visitor_sequence_ch
- *
- * This is a concrete visitor to generate the client header for
+ * @brief This is a concrete visitor to generate the client header for
  * sequences
  */
 class be_visitor_sequence_ch : public be_visitor_decl

@@ -12,9 +12,7 @@
 /**
  * @class be_visitor_operation_ih
  *
- * @brief be_visitor_operation_ih
- *
- * This is a concrete visitor to generate the implementation header for operation
+ * @brief This is a concrete visitor to generate the implementation header for operation
  */
 class be_visitor_operation_ih : public be_visitor_operation
 {

@@ -12,9 +12,7 @@
 /**
  * @class be_visitor_operation_is
  *
- * @brief be_visitor_operation_is
- *
- * This is a concrete visitor to generate the implementation skeleton for operation
+ * @brief This is a concrete visitor to generate the implementation skeleton for operation
  */
 class be_visitor_operation_is : public be_visitor_operation
 {

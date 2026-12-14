@@ -20,9 +20,7 @@ class AST_Interface;
 /**
  * @class be_visitor_template_export
  *
- * @brief be_visitor_template_export
- *
- * Generates sequence template base class export instantiation.
+ * @brief Generates sequence template base class export instantiation.
  */
 class be_visitor_template_export : public be_visitor_scope
 {

@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_union
  *
- * @brief be_visitor_union
- *
- * This is the base visitor for union
+ * @brief This is the base visitor for union
  */
 class be_visitor_union : public be_visitor_scope
 {

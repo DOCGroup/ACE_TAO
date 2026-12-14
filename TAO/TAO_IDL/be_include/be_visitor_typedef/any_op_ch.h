@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_typedef_any_op_ch
  *
- * @brief be_visitor_typedef_any_op_ch
- *
- * This is a concrete visitor for typedef that generates the Any operator
+ * @brief This is a concrete visitor for typedef that generates the Any operator
  * declarations and implementations
  */
 class be_visitor_typedef_any_op_ch : public be_visitor_typedef

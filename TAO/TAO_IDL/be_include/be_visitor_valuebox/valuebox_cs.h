@@ -15,9 +15,7 @@
 /**
  * @class be_visitor_valuebox_cs
  *
- * @brief be_visitor_valuebox_cs
- *
- * This is a concrete visitor to generate the client stubs for valuebox
+ * @brief This is a concrete visitor to generate the client stubs for valuebox
  */
 class be_visitor_valuebox_cs : public be_visitor_valuebox
 {

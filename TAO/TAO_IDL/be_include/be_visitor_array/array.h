@@ -10,9 +10,7 @@
 /**
  * @class be_visitor_array
  *
- * @brief be_visitor_array
- *
- * This is a generic visitor for arrays
+ * @brief This is a generic visitor for arrays
  */
 class be_visitor_array : public be_visitor_decl
 {

@@ -84,7 +84,6 @@ TAO_CodeGen::downcase (std::string const& str)
   return downcase_str;
 }
 
-// Set the client header stream.
 int
 TAO_CodeGen::start_client_header (const std::string &fname)
 {
@@ -282,14 +281,12 @@ TAO_CodeGen::start_client_header (const std::string &fname)
   return 0;
 }
 
-// Get the client header stream.
 TAO_OutStream *
 TAO_CodeGen::client_header ()
 {
   return this->client_header_.get ();
 }
 
-// Set the client stub stream.
 int
 TAO_CodeGen::start_client_stubs (const std::string &fname)
 {
@@ -327,14 +324,12 @@ TAO_CodeGen::start_client_stubs (const std::string &fname)
   return 0;
 }
 
-// Get the client stubs stream.
 TAO_OutStream *
 TAO_CodeGen::client_stubs ()
 {
   return this->client_stubs_.get ();
 }
 
-// Set the client inline stream.
 int
 TAO_CodeGen::start_client_inline (const std::string &fname)
 {
@@ -358,14 +353,12 @@ TAO_CodeGen::start_client_inline (const std::string &fname)
   return 0;
 }
 
-// Get the client inline stream.
 TAO_OutStream *
 TAO_CodeGen::client_inline ()
 {
   return this->client_inline_.get ();
 }
 
-// Set the server header stream.
 int
 TAO_CodeGen::start_server_header (const std::string &fname)
 {
@@ -469,7 +462,6 @@ TAO_CodeGen::start_server_header (const std::string &fname)
   return 0;
 }
 
-// Get the server header stream.
 TAO_OutStream *
 TAO_CodeGen::server_header ()
 {
@@ -526,7 +518,6 @@ TAO_CodeGen::server_template_header ()
   return this->server_template_header_.get ();
 }
 
-// Set the server skeletons stream.
 int
 TAO_CodeGen::start_server_skeletons (const std::string &fname)
 {
@@ -575,7 +566,6 @@ TAO_CodeGen::start_server_skeletons (const std::string &fname)
   return 0;
 }
 
-// Get the server skeletons stream.
 TAO_OutStream *
 TAO_CodeGen::server_skeletons ()
 {
@@ -621,7 +611,6 @@ TAO_CodeGen::start_server_template_skeletons (const std::string &fname)
   return 0;
 }
 
-// Get the server template skeletons stream.
 TAO_OutStream *
 TAO_CodeGen::server_template_skeletons ()
 {
@@ -1435,14 +1424,12 @@ TAO_CodeGen::start_implementation_header (const std::string &fname)
   return 0;
 }
 
-// Get the implementation header stream.
 TAO_OutStream *
 TAO_CodeGen::implementation_header ()
 {
   return this->implementation_header_.get ();
 }
 
-// Set the implementation skeleton stream.
 int
 TAO_CodeGen::start_implementation_skeleton (const std::string &fname)
 {

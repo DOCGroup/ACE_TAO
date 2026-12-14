@@ -18,9 +18,7 @@
 /**
  * @class be_visitor_interface_ch
  *
- * @brief be_visitor_interface_ch
- *
- * This is a concrete visitor to generate the client header for interface
+ * @brief This is a concrete visitor to generate the client header for interface
  */
 class be_visitor_interface_ch : public be_visitor_interface
 {

@@ -125,18 +125,15 @@ public:
   // Are we or do we contain a wstring?
   int contains_wstring () override;
 
-  // Determine this bit of state after we have
-  // be added to our aggregate type and before
-  // we are destroyed.
+  /// Determine this bit of state after we have
+  /// be added to our aggregate type and before
+  /// we are destroyed.
   void set_recursive_flag ();
 
-  // AST Dumping.
   void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Visiting.
   int ast_accept (ast_visitor *visitor) override;
 
-  // Cleanup.
   void destroy () override;
 
   static AST_Decl::NodeType const NT;

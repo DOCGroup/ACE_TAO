@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_typedef
  *
- * @brief be_visitor_typedef
- *
- * This is a concrete visitor for typedef that abstracts all common tasks
+ * @brief This is a concrete visitor for typedef that abstracts all common tasks
  */
 class be_visitor_typedef : public be_visitor_decl
 {

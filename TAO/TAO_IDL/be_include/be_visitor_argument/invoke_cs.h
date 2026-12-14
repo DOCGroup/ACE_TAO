@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_args_invoke_cs
  *
- * @brief be_visitor_args_invoke_cs
- *
- * Code to be generated when making the invocation
+ * @brief Code to be generated when making the invocation
  */
 class be_visitor_args_invoke_cs : public be_visitor_args
 {

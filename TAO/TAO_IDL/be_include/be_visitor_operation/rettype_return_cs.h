@@ -15,9 +15,7 @@
 /**
  * @class be_visitor_operation_rettype_return_cs
  *
- * @brief be_visitor_operation_rettype_return_cs
- *
- * This is a visitor to generate a variable declaration ofr an operation
+ * @brief This is a visitor to generate a variable declaration ofr an operation
  * return type
  */
 class be_visitor_operation_rettype_return_cs :public be_visitor_decl

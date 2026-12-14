@@ -10,9 +10,7 @@
 /**
  * @class be_visitor_enum_cdr_op_cs
  *
- * @brief be_visitor_enum_cdr_op_cs
- *
- * This is a concrete visitor for enum that generates the CDR operator
+ * @brief This is a concrete visitor for enum that generates the CDR operator
  * implementations
  */
 class be_visitor_enum_cdr_op_cs : public be_visitor_decl

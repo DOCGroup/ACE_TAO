@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_field_cdr_op_ch
  *
- * @brief be_visitor_cdr_op_ch
- *
- * This is a concrete visitor for the be_field node for the client header.
+ * @brief This is a concrete visitor for the be_field node for the client header.
  */
 class be_visitor_field_cdr_op_ch : public be_visitor_decl
 {
@@ -28,6 +26,7 @@ public:
   be_visitor_field_cdr_op_ch &operator= (const be_visitor_field_cdr_op_ch &) = delete;
   be_visitor_field_cdr_op_ch &operator= (be_visitor_field_cdr_op_ch &&) = delete;
 
+  /// Visit the field declaration.
   int visit_field (be_field *node) override;
 
   int visit_array (be_array *node) override;

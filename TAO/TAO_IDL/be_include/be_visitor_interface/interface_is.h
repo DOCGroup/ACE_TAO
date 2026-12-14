@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_interface_is
  *
- * @brief be_visitor_interface_is
- *
- * This is a concrete visitor to generate the implementation skeletons for interface
+ * @brief This is a concrete visitor to generate the implementation skeletons for interface
  */
 class be_visitor_interface_is : public be_visitor_interface
 {

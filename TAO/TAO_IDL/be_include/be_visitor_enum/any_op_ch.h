@@ -10,9 +10,7 @@
 /**
  * @class be_visitor_enum_any_op_ch
  *
- * @brief be_visitor_enum_any_op_ch
- *
- * This is a concrete visitor for enum that generates the Any operator
+ * @brief This is a concrete visitor for enum that generates the Any operator
  * declarations
  */
 class be_visitor_enum_any_op_ch : public be_visitor_scope

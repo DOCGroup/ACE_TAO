@@ -14,9 +14,7 @@ class TAO_OutStream;
 /**
  * @class be_visitor_attr_init
  *
- * @brief be_visitor_attr_init
- *
- * Contains overloaded methods that generate null return
+ * @brief Contains overloaded methods that generate null return
  * values, compliant with the CORBA IDL C++ mapping, and
  * portable to all platforms supported by ACE.
  */

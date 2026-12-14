@@ -16,9 +16,7 @@
 /**
  * @class be_visitor_valuetype_field_cs
  *
- * @brief be_visitor_valuetype_field_cs
- *
- * This visitor is used to generate the accessors and modifiers
+ * @brief This visitor is used to generate the accessors and modifiers
  * for the members of valuetype
  */
 class be_visitor_valuetype_field_cs : public be_visitor_decl

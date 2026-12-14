@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_valuetype_fwd_any_op_ch
  *
- * @brief be_visitor_valuetype_fwd_any_op_ch
- *
- * This is a concrete visitor for forward declared valuetypes that
+ * @brief This is a concrete visitor for forward declared valuetypes that
  * generates the Any operator declaration.
  */
 class be_visitor_valuetype_fwd_any_op_ch : public be_visitor_decl

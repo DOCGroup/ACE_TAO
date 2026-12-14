@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_servant_svh
  *
- * @brief be_visitor_servant_svh
- *
- * This is a concrete visitor to generate the servant class decl
+ * @brief This is a concrete visitor to generate the servant class decl
  * for a component.
  */
 class be_visitor_servant_svh : public be_visitor_component_scope

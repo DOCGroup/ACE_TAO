@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_typedef_cdr_op_ch
  *
- * @brief be_visitor_typedef_cdr_op_ch
- *
- * This is a concrete visitor for typedef that generates the CDR operator
+ * @brief This is a concrete visitor for typedef that generates the CDR operator
  * declarations and implementations
  */
 class be_visitor_typedef_cdr_op_ch : public be_visitor_typedef

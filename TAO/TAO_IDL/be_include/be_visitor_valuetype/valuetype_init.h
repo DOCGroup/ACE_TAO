@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_valuetype_init
  *
- * @brief be_visitor_valuetype_init
- *
- * This is a common visitor to generate valuetype factory constructs.
+ * @brief This is a common visitor to generate valuetype factory constructs.
  */
 class be_visitor_valuetype_init : public be_visitor_valuetype
 {

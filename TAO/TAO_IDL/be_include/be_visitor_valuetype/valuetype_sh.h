@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_valuetype_sh
  *
- * @brief be_visitor_valuetype_sh
- *
- * This is a concrete visitor to generate the server header for valuetype
+ * @brief This is a concrete visitor to generate the server header for valuetype
  */
 class be_visitor_valuetype_sh : public be_visitor_valuetype
 {

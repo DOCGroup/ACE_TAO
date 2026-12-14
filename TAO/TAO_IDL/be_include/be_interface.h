@@ -380,7 +380,7 @@ protected:
 };
 
 /**
- * @class TAO_IDL_Inheritance_Hierarcy_Worker
+ * @class TAO_IDL_Inheritance_Hierarchy_Worker
  *
  * @brief Implement the 'external form' of the iterator pattern for
  * the interface inheritance hierarchy.

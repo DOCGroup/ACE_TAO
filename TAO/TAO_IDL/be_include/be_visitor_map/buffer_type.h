@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_map_buffer_type
  *
- * @brief be_visitor_map_buffer_type
- *
- * This is a concrete visitor to generate the buffer type
+ * @brief This is a concrete visitor to generate the buffer type
  * for a map instantiation.
  */
 class be_visitor_map_buffer_type : public be_visitor_decl

@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_module
  *
- * @brief be_visitor_module
- *
- * This is a concrete visitor for module that abstracts all common tasks.
+ * @brief This is a concrete visitor for module that abstracts all common tasks.
  */
 class be_visitor_module : public be_visitor_scope
 {

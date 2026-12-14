@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_module_ih
  *
- * @brief be_visitor_module_ih
- *
- * This is a concrete visitor to generate the implementation header for module
+ * @brief This is a concrete visitor to generate the implementation header for module
  */
 class be_visitor_module_ih : public be_visitor_module
 {

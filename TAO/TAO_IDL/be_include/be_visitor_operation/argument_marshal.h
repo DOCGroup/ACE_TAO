@@ -50,9 +50,7 @@ private:
 /**
  * @class be_visitor_args_decl
  *
- * @brief be_visitor_compiled_args_decl
- *
- * This is a visitor to generate variables declarations in the
+ * @brief This is a visitor to generate variables declarations in the
  * compiled marshaling stubs.
  */
 class be_visitor_args_decl : public be_visitor_scope

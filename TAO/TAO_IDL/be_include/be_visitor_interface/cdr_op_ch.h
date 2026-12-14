@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_interface_cdr_op_ch
  *
- * @brief be_visitor_interface_cdr_op_ch
- *
- * This is a concrete visitor for interface that generates the CDR operator
+ * @brief This is a concrete visitor for interface that generates the CDR operator
  * declarations
  */
 class be_visitor_interface_cdr_op_ch : public be_visitor_interface

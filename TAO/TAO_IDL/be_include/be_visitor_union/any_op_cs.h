@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_union_any_op_cs
  *
- * @brief be_visitor_union_any_op_compiled_cs
- *
- * This is a visitor for unions that generates the Any
+ * @brief This is a visitor for unions that generates the Any
  * operator implementations.
  */
 class be_visitor_union_any_op_cs : public be_visitor_union

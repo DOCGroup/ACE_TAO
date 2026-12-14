@@ -16,9 +16,7 @@
 /**
  * @class be_visitor_valuebox_field_ci
  *
- * @brief be_visitor_valuebox_field_ci
- *
- * This visitor is used to generate the accessors and modifiers
+ * @brief This visitor is used to generate the accessors and modifiers
  * for valuebox struct members.
  */
 class be_visitor_valuebox_field_ci : public be_visitor_decl

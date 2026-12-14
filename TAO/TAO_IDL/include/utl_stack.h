@@ -92,28 +92,28 @@ public:
   /// The initial capacity reserved for scope stack entries.
   static constexpr size_t increments = 64;
 
-  // Return top element.
+  /// Return top element.
   UTL_Scope *top () const;
 
-  // Pop top element.
+  /// Pop top element.
   void pop ();
 
-  // Clear entire stack.
+  /// Clear entire stack.
   void clear ();
 
-  // Push an element on the stack and return stack.
+  /// Push an element on the stack and return stack.
   UTL_ScopeStack *push (UTL_Scope *el);
 
-  // How deep is the stack now?
+  /// How deep is the stack now?
   size_t depth () const;
 
-  // Return bottom element.
+  /// Return bottom element.
   UTL_Scope *bottom () const;
 
-  // Return (top - 1) element.
+  /// Return (top - 1) element.
   UTL_Scope *next_to_top () const;
 
-  // return topmost non-NULL element.
+  /// return topmost non-NULL element.
   UTL_Scope *top_non_null () const;
 
   /**
@@ -136,13 +136,13 @@ class TAO_IDL_FE_Export UTL_ScopeStackActiveIterator
 public:
   explicit UTL_ScopeStackActiveIterator (UTL_ScopeStack &s);
 
-  // Advance to next element.
+  /// Advance to next element.
   void next ();
 
-  // Get current item.
+  /// Get current item.
   UTL_Scope* item () const;
 
-  // Is the iteration finished?
+  /// Is the iteration finished?
   bool is_done () const;
 
 private:

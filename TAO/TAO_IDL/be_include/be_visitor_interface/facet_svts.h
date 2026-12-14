@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_facet_svts
  *
- * @brief be_visitor_facet_svts
- *
- * This is a concrete visitor to generate the facet servant defn
+ * @brief This is a concrete visitor to generate the facet servant defn
  * for a component.
  */
 class be_visitor_facet_svts : public be_visitor_interface

@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_field_ci
  *
- * @brief be_visitor_field_ci
- *
- * This is a concrete visitor for the be_field node for the client inline
+ * @brief This is a concrete visitor for the be_field node for the client inline
  * file
  */
 class be_visitor_field_ci : public be_visitor_decl

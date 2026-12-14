@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_root_ci
  *
- * @brief be_visitor_root_ci
- *
- * This is a concrete visitor to generate the
+ * @brief This is a concrete visitor to generate the
  * client inline for root
  */
 class be_visitor_root_ci : public be_visitor_root

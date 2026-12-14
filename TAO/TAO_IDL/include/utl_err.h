@@ -189,13 +189,13 @@ public:
                  AST_Decl *t2,
                  AST_Decl *t3);
 
-  // Report a syntax error in IDL input
+  /// Report a syntax error in IDL input
   void syntax_error (IDL_GlobalData::ParseState ps);
 
-  // Report clash of declared and referenced identifiers
+  /// Report clash of declared and referenced identifiers
   void redef_error (std::string const& n, std::string const& t);
 
-  // Report a name being used with different spellings
+  /// Report a name being used with different spellings
   void name_case_error (std::string const& n,
                         std::string const& t);
 
@@ -209,54 +209,54 @@ public:
   // Same as above, but doesn't increment the error count.
   void idl_keyword_warning (std::string const& n);
 
-  // Report an unsuccessful coercion attempt
+  /// Report an unsuccessful coercion attempt
   void coercion_error (AST_Expression *v,
                        AST_Expression::ExprType t);
 
-  // Report a failed name lookup attempt.
+  /// Report a failed name lookup attempt.
   void lookup_error (UTL_ScopedName *n);
 
   /// Report a failed name lookup attempt as a warning.
   void lookup_warning (UTL_ScopedName *n);
 
-  // Report an illegal #pragma version.
+  /// Report an illegal \#pragma version.
   void version_number_error (std::string const& n);
 
-  // Report an illegal #pragma version syntax
+  /// Report an illegal \#pragma version syntax
   void version_syntax_error (std::string const& msg);
 
   // Repost an attempt to reset the version.
   void version_reset_error ();
 
-  // Report an attempt to change the id once set.
+  /// Report an attempt to change the id once set.
   void id_reset_error (std::string const& o,
                        std::string const& n);
 
-  // Report an attempt to use a forward declared interface which
-  // hasn't been defined yet in an inheritance spec
+  /// Report an attempt to use a forward declared interface which
+  /// hasn't been defined yet in an inheritance spec
   void inheritance_fwd_error  (UTL_ScopedName *n,
                                AST_Interface *f);
 
-  // Report an attempt to inherit from something other than an interface
+  /// Report an attempt to inherit from something other than an interface
   void inheritance_error (UTL_ScopedName *n,
                           AST_Decl *d);
 
-  // Report an attempt to use a forward declared interface which
-  // hasn't been defined yet in an inheritance spec
+  /// Report an attempt to use a forward declared interface which
+  /// hasn't been defined yet in an inheritance spec
   void supports_fwd_error  (UTL_ScopedName *n,
                             AST_Interface *f);
 
-  // Report an attempt to support something other than an interface
+  /// Report an attempt to support something other than an interface
   void supports_error (UTL_ScopedName *n,
                        AST_Decl *d);
 
-  // Report an attempt to illegally inherit from an abstract type.
+  /// Report an attempt to illegally inherit from an abstract type.
   void abstract_inheritance_error (UTL_ScopedName *v,
                                    UTL_ScopedName *i);
 
-  // Report a situation where a non-local interface was expected but we got
-  // something else instead. This most likely is a case in a supports
-  // or inheritance list.
+  /// Report a situation where a non-local interface was expected but we got
+  /// something else instead. This most likely is a case in a supports
+  /// or inheritance list.
   void unconstrained_interface_expected (UTL_ScopedName *c,
                                          UTL_ScopedName *i);
 
@@ -266,83 +266,83 @@ public:
   void concrete_supported_inheritance_error (UTL_ScopedName *v,
                                              UTL_ScopedName *i);
 
-  // Report an error while evaluating an expression (division by zero, etc.)
+  /// Report an error while evaluating an expression (division by zero, etc.)
   void eval_error (AST_Expression *d);
 
-  // Report incompatible types in constant assignment
+  /// Report incompatible types in constant assignment
   void incompatible_type_error (AST_Expression *d);
 
-  // Report incompatible types in discriminator vs label.
+  /// Report incompatible types in discriminator vs label.
   void incompatible_disc_error (AST_Decl *d,
                                 AST_Expression *e);
 
-  // Report a situation where a constant was expected but we got
-  // something else instead. This most likely is a case where a union
-  // label did not evaluate to a constant
+  /// Report a situation where a constant was expected but we got
+  /// something else instead. This most likely is a case where a union
+  /// label did not evaluate to a constant
   void constant_expected (UTL_ScopedName *n,
                           AST_Decl *d);
 
-  // Report a situation where an interface was expected but we got
-  // something else instead. This most likely is a case in a supports
-  // or inheritance list.
+  /// Report a situation where an interface was expected but we got
+  /// something else instead. This most likely is a case in a supports
+  /// or inheritance list.
   void interface_expected (AST_Decl *d);
 
-  // Report a situation where a template module was expected but we got
-  // something else instead. This most likely is a case in a template
-  // module instantiation or alias.
+  /// Report a situation where a template module was expected but we got
+  /// something else instead. This most likely is a case in a template
+  /// module instantiation or alias.
   void template_module_expected (AST_Decl *d);
 
-  // Report a situation where a value type was expected but we got
-  // something else instead. This most likely is a case in a primary
-  // key, emits, publishes or consumes declaration.
+  /// Report a situation where a value type was expected but we got
+  /// something else instead. This most likely is a case in a primary
+  /// key, emits, publishes or consumes declaration.
   void valuetype_expected (AST_Decl *d);
 
-  // Report a situation where an abstract type was expected but we got
-  // something else instead. This is the case in an inheritance
-  // list where a concrete type appears after an abstract type, or
-  // where a valuetype inherits more than one concrete valuetype.
+  /// Report a situation where an abstract type was expected but we got
+  /// something else instead. This is the case in an inheritance
+  /// list where a concrete type appears after an abstract type, or
+  /// where a valuetype inherits more than one concrete valuetype.
   void abstract_expected (AST_Decl *d);
 
-  // Report a situation where an event type was expected but we got
-  // something else instead. This is the case in an 'emits', 'publishes',
-  // or 'consumes' declaration in a component and it's not an event type.
+  /// Report a situation where an event type was expected but we got
+  /// something else instead. This is the case in an 'emits', 'publishes',
+  /// or 'consumes' declaration in a component and it's not an event type.
   void eventtype_expected (AST_Decl *d);
 
-  // Report a situation where an enumerator was expected but we got
-  // something else instead. This occurs when a union with an enum
-  // discriminator is being parsed and one of the branch labels is
-  // not an enumerator in that enum
+  /// Report a situation where an enumerator was expected but we got
+  /// something else instead. This occurs when a union with an enum
+  /// discriminator is being parsed and one of the branch labels is
+  /// not an enumerator in that enum
   void enum_val_expected (AST_Union *t,
                           AST_UnionLabel *l);
 
-  // Report a failed enumerator lookup in an enum
+  /// Report a failed enumerator lookup in an enum
   void enum_val_lookup_failure (AST_Union *t,
                                 AST_Enum *e,
                                 UTL_ScopedName *n);
 
-  // Report an ambiguous name definition
+  /// Report an ambiguous name definition
   void ambiguous (UTL_Scope *s,
                   AST_Decl *l,
                   AST_Decl *d);
 
-  // Report a forward declared interface which was never defined
+  /// Report a forward declared interface which was never defined
   void fwd_decl_not_defined (AST_Type *d);
 
-  // Report attempt to lookup in forward declared interface
+  /// Report attempt to lookup in forward declared interface
   void fwd_decl_lookup (AST_Interface *d,
                         UTL_ScopedName *n);
 
-  // Report a redefinition in scope
+  /// Report a redefinition in scope
   void redefinition_in_scope (AST_Decl *t,
                               AST_Decl *s);
 
-  // Report not a type error
+  /// Report not a type error
   void not_a_type (AST_Decl *d);
 
   // Fixed data type is not supported
   void fixed_unsupported (AST_Fixed *f);
 
-  // Report local type used in remote operation.
+  /// Report local type used in remote operation.
   void local_remote_mismatch (AST_Decl *l,
                               UTL_Scope *s);
 
@@ -360,9 +360,9 @@ public:
   // 'T' must match a previous param in the list.
   void mismatch_seq_of_param (std::string const& param_id);
 
-  // Informative message when a lookup fails because a
-  // masking scope has not been correctly differentiated
-  // in the scoped name from the scope it masks.
+  /// Informative message when a lookup fails because a
+  /// masking scope has not been correctly differentiated
+  /// in the scoped name from the scope it masks.
   void scope_masking_error (AST_Decl *masked,
                             AST_Decl *loc);
 

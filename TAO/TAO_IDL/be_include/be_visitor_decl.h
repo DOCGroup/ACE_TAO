@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_decl
  *
- * @brief be_visitor_decl
- *
- * This is a concrete visitor for the be_decl node. Its only purpose is to
+ * @brief This is a concrete visitor for the be_decl node. Its only purpose is to
  * maintain state information for the derived visitor
  */
 class be_visitor_decl : public be_visitor

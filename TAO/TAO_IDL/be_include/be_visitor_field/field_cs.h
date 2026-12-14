@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_field_cs
  *
- * @brief be_visitor_field_cs
- *
- * This is a concrete visitor for the be_field node for the client stubs
+ * @brief This is a concrete visitor for the be_field node for the client stubs
  * file
  */
 class be_visitor_field_cs : public be_visitor_decl

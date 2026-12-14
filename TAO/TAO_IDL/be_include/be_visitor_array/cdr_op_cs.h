@@ -16,9 +16,7 @@
 /**
  * @class be_visitor_array_cdr_op_cs
  *
- * @brief be_visitor_array_cdr_op_cs
- *
- * This is a concrete visitor for array that generates the CDR operator
+ * @brief This is a concrete visitor for array that generates the CDR operator
  * implementations for the array's element type, if that type is
  * an anonymous sequence.
  */

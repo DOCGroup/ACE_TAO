@@ -17,9 +17,7 @@
 /**
  * @class be_visitor_operation_exs
  *
- * @brief be_visitor_operation_exs
- *
- * This is a concrete visitor to generate the CIAO executor
+ * @brief This is a concrete visitor to generate the CIAO executor
  * implementations for operation
  */
 class be_visitor_operation_exs : public be_visitor_scope

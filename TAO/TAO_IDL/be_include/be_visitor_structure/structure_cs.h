@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_structure_cs
  *
- * @brief be_visitor_structure_cs
- *
- * This is a concrete visitor to generate the client stubs for structure
+ * @brief This is a concrete visitor to generate the client stubs for structure
  */
 class be_visitor_structure_cs : public be_visitor_structure
 {

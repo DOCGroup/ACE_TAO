@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_union_discriminant_cs
  *
- * @brief be_visitor_union_discriminant_cs
- *
- * This is a concrete visitor to generate the client stubs for union
+ * @brief This is a concrete visitor to generate the client stubs for union
  * discriminant
  */
 class be_visitor_union_discriminant_cs : public be_visitor_decl

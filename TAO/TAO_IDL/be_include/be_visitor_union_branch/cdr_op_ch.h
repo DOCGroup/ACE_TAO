@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_union_branch_cdr_op_ch
  *
- * @brief be_visitor_cdr_op_ch
- *
- * This is a concrete visitor for the be_union_branch node for the client header.
+ * @brief This is a concrete visitor for the be_union_branch node for the client header.
  */
 class be_visitor_union_branch_cdr_op_ch : public be_visitor_decl
 {

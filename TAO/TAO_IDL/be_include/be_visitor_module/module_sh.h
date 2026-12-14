@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_module_sh
  *
- * @brief be_visitor_module_sh
- *
- * This is a concrete visitor to generate the server header for module
+ * @brief This is a concrete visitor to generate the server header for module
  */
 class be_visitor_module_sh : public be_visitor_module
 {

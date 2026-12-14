@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_args_upcall_ss
  *
- * @brief be_visitor_args_upcall_ss
- *
- * Visitor for passing argument to the upcall
+ * @brief Visitor for passing argument to the upcall
  */
 class be_visitor_args_upcall_ss : public be_visitor_args
 {

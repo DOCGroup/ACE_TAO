@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_valuetype_field_cdr_cs
  *
- * @brief be_visitor_valuetype_field_cdr_cs
- *
- * This is a concrete visitor for the be_field node for the client header.
+ * @brief Generates client stub code for streaming valuetype state members with CDR.
  */
 class be_visitor_valuetype_field_cdr_cs : public be_visitor_decl
 {
@@ -95,9 +93,7 @@ private:
 /**
  * @class be_visitor_valuetype_field_cdr_decl
  *
- * @brief be_visitor_cdr_valuetype_field_cdr_decl
- *
- * When generating CDR operators for fields of structures and/or
+ * @brief When generating CDR operators for fields of structures and/or
  * unions it may be necessary to define some local variables (for
  * instance to hold temporary T_forany objects); this visitor
  * generates that code.

@@ -18,9 +18,7 @@ class UTL_ExceptList;
 /**
  * @class be_scope
  *
- * @brief be_scope
- *
- * The back end extension of the UTL_Scope class
+ * @brief The back end extension of the UTL_Scope class
  */
 class be_scope : public virtual UTL_Scope
 {

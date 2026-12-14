@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_interface_fwd_cdr_op_ch
  *
- * @brief be_visitor_interface_fwd_cdr_op_ch
- *
- * This is a concrete visitor for forward declared interface that generates
+ * @brief This is a concrete visitor for forward declared interface that generates
  * the CDR operator declarations, if the node is not later defined.
  */
 class be_visitor_interface_fwd_cdr_op_ch : public be_visitor_decl

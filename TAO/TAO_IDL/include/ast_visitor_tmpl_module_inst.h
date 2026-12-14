@@ -98,10 +98,10 @@ protected:
   AST_Template_Module_Inst *tmi_ {};
 
 private:
-  // If arg is a param holder, return the matching template arg,
-  // otherwise return arg unchanged. If the arg is declared in
-  // the scope of a template module, the returned node will be a
-  // copy created in the scope of the template module instantiation.
+  /// If arg is a param holder, return the matching template arg,
+  /// otherwise return arg unchanged. If the arg is declared in
+  /// the scope of a template module, the returned node will be a
+  /// copy created in the scope of the template module instantiation.
   AST_Decl *reify_type (AST_Decl *d);
 
   // Utility method used for attributes and operations.

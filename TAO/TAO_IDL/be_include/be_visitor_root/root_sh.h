@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_root_sh
  *
- * @brief be_visitor_root_sh
- *
- * This is a concrete visitor to generate the server header for root
+ * @brief This is a concrete visitor to generate the server header for root
  */
 class be_visitor_root_sh : public be_visitor_root
 {

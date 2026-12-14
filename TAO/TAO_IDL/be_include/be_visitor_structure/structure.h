@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_structure
  *
- * @brief be_visitor_structure
- *
- * This is the base visitor for structure
+ * @brief This is the base visitor for structure
  */
 class be_visitor_structure : public be_visitor_scope
 {

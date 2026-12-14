@@ -15,9 +15,7 @@
 /**
  * @class be_visitor_home_exh
  *
- * @brief be_visitor_home_exh
- *
- * This is a concrete visitor to generate the
+ * @brief This is a concrete visitor to generate the
  * exec impl header for home.
  */
 class be_visitor_home_exh : public be_visitor_scope

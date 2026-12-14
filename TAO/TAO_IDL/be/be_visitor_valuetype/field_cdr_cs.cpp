@@ -8,8 +8,6 @@
 
 #include <string>
 
-//  Visitor for field in the client inline file.
-
 be_visitor_valuetype_field_cdr_cs::be_visitor_valuetype_field_cdr_cs (
     be_visitor_context *ctx
   )

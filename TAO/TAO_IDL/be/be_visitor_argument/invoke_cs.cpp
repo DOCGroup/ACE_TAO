@@ -6,8 +6,6 @@
 
 #include "argument.h"
 
-// visitor for arguments passing to the CDR operators.
-
 be_visitor_args_invoke_cs::
 be_visitor_args_invoke_cs (be_visitor_context *ctx)
   : be_visitor_args (ctx)

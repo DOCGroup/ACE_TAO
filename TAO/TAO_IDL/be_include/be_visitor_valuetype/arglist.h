@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_obv_operation_arglist
  *
- * @brief be_visitor_operaion_arglist
- *
- * This is a visitor to generate operation argument list
+ * @brief This is a visitor to generate operation argument list
  */
 class be_visitor_obv_operation_arglist : public be_visitor_scope
 {

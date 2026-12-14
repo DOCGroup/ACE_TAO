@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_root_sth
  *
- * @brief be_visitor_root_sth
- *
- * This is a concrete visitor to generate the server template
+ * @brief This is a concrete visitor to generate the server template
  * header for root.
  */
 class be_visitor_root_sth : public be_visitor_root

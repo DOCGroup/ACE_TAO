@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_interface_tie_sh
  *
- * @brief be_visitor_interface_tie_sh
- *
- * This is a concrete visitor to generate the server header for the TIE class
+ * @brief This is a concrete visitor to generate the server header for the TIE class
  */
 class be_visitor_interface_tie_sh : public be_visitor_interface
 {

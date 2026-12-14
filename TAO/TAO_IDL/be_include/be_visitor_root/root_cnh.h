@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_root_cnh
  *
- * @brief be_visitor_root_cnh
- *
- * This is a concrete visitor to generate the CIAO connector
+ * @brief This is a concrete visitor to generate the CIAO connector
  * header for root.
  */
 class be_visitor_root_cnh : public be_visitor_root

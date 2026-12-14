@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_root_cs
  *
- * @brief be_visitor_root_cs
- *
- * This is a concrete visitor to generate the client
+ * @brief This is a concrete visitor to generate the client
  * stubs for root
  */
 class be_visitor_root_cs : public be_visitor_root

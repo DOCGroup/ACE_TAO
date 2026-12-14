@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_valuetype_cs
  *
- * @brief be_visitor_valuetype_cs
- *
- * This is a concrete visitor to generate the client stubs for valuetype
+ * @brief This is a concrete visitor to generate the client stubs for valuetype
  */
 class be_visitor_valuetype_cs : public be_visitor_valuetype
 {

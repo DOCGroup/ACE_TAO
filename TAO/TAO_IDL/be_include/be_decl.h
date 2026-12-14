@@ -19,9 +19,7 @@ class be_type;
 /**
  * @class be_decl
  *
- * @brief be_decl
- *
- * The back end extension of the AST_Decl class. Provides an abstract
+ * @brief The back end extension of the AST_Decl class. Provides an abstract
  * interface.
  */
 class be_decl : public virtual AST_Decl
@@ -104,7 +102,7 @@ public:
   bool exec_src_facet_gen ();
   bool ami4ccm_ex_idl_gen ();
 
-  // Set the flag indicating that code generation is done.
+  /// Set the flag indicating that code generation is done.
   void cli_hdr_gen (bool);
   void cli_stub_gen (bool);
   void cli_inline_gen (bool);

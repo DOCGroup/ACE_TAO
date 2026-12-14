@@ -17,9 +17,7 @@
 /**
  * @class be_visitor_operation_rettype
  *
- * @brief be_visitor_operation_ch
- *
- * This is a visitor to generate operation return types
+ * @brief This is a visitor to generate operation return types
  */
 class be_visitor_operation_rettype : public be_visitor_decl
 {

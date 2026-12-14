@@ -10,9 +10,7 @@
 /**
  * @class be_visitor_native_ch
  *
- * @brief be_visitor_native_ch
- *
- * This is the base visitor for native for the header file
+ * @brief This is the base visitor for native for the header file
  */
 class be_visitor_native_ch : public be_visitor_scope
 {

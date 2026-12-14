@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_root_exh
  *
- * @brief be_visitor_root_exh
- *
- * This is a concrete visitor to generate the CIAO executor
+ * @brief This is a concrete visitor to generate the CIAO executor
  * header for root
  */
 class be_visitor_root_exh : public be_visitor_root

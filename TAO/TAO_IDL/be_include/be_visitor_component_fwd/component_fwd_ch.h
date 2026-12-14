@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_component_fwd_ch
  *
- * @brief be_visitor_component_fwd_ch
- *
- * This is the visitor for component_fwd for the header file
+ * @brief This is the visitor for component_fwd for the header file
  */
 class be_visitor_component_fwd_ch : public be_visitor_decl
 {

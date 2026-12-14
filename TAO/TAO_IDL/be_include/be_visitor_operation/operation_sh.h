@@ -12,9 +12,7 @@
 /**
  * @class be_visitor_operation_sh
  *
- * @brief be_visitor_operation_sh
- *
- * This is a concrete visitor to generate the server header for operation
+ * @brief This is a concrete visitor to generate the server header for operation
  */
 class be_visitor_operation_sh : public be_visitor_operation
 {

@@ -1,8 +1,7 @@
 /**
  *  @file cdr_op_cs.h
  *
- *  @brief Concrete visitor for the base "BE_Union_Branch" node
- *  This generates code for structure members in the client header.
+ *  @brief Generates client stub code for streaming union branches with CDR.
  *
  *  @author Aniruddha Gokhale
  */
@@ -13,9 +12,7 @@
 /**
  * @class be_visitor_union_branch_cdr_op_cs
  *
- * @brief be_visitor_union_branch_cdr_op_cs
- *
- * This is a concrete visitor for the be_union_branch node for the client header.
+ * @brief Generates client stub code for streaming union branches with CDR.
  */
 class be_visitor_union_branch_cdr_op_cs : public be_visitor_decl
 {

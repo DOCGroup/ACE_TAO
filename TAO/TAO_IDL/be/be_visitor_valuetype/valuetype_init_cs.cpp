@@ -1,9 +1,6 @@
 /**
  *  @file valuetype_init_cs.cpp
- *
- *  @brief Visitor generating code for Valuetypes factory in the client header
- *  (see IDL to C++ mapping)
- *
+ *  @brief Generates valuetype factory definitions in client stubs.
  *  @author Boris Kolpackov <bosk@ipmce.ru>
  */
 

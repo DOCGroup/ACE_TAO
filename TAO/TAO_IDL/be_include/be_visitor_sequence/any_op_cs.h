@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_sequence_any_op_cs
  *
- * @brief be_visitor_sequence_any_op_cs
- *
- * This is a concrete visitor for sequence that generates the Any operator
+ * @brief This is a concrete visitor for sequence that generates the Any operator
  * implementations
  */
 class be_visitor_sequence_any_op_cs : public be_visitor_decl

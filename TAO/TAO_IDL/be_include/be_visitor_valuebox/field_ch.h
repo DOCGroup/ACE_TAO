@@ -21,9 +21,7 @@
 /**
  * @class be_visitor_valuebox_field_ch
  *
- * @brief be_visitor_valuebox_field_ch
- *
- * inside a valuebox for the client header. This generates the code
+ * @brief inside a valuebox for the client header. This generates the code
  * for the public section of the "valuebox" class
  */
 class be_visitor_valuebox_field_ch : public be_visitor_decl

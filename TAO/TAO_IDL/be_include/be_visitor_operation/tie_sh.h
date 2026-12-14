@@ -15,9 +15,7 @@
 /**
  * @class be_visitor_operation_tie_sh
  *
- * @brief be_visitor_operation_tie_sh
- *
- * This is a concrete visitor to generate the operaton inside a TIE class
+ * @brief This is a concrete visitor to generate the operaton inside a TIE class
  */
 class be_visitor_operation_tie_sh : public be_visitor_scope
 {

@@ -15,9 +15,7 @@
 /**
  * @class be_visitor_operation_smart_proxy_ch
  *
- * @brief be_visitor_operation_smart_proxy_ch
- *
- * This is a concrete visitor to generate the client header for operation
+ * @brief This is a concrete visitor to generate the client header for operation
  * in the smart proxy class
  */
 class be_visitor_operation_smart_proxy_ch : public be_visitor_scope

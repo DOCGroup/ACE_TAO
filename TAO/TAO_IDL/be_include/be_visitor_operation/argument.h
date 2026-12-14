@@ -15,9 +15,7 @@
 /**
  * @class be_visitor_operation_argument
  *
- * @brief be_visitor_operation_argument
- *
- * This is a visitor to generate a variable declaration ofr an operation
+ * @brief This is a visitor to generate a variable declaration ofr an operation
  * return type
  */
 class be_visitor_operation_argument : public be_visitor_operation

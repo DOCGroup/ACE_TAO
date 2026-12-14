@@ -34,7 +34,7 @@ public:
   // Visiting.
   int accept (be_visitor *visitor) override;
 
-  // Add an argument to the scope.
+  /// Add an argument to the scope.
   AST_Argument *be_add_argument (AST_Argument *arg) override;
 };
 

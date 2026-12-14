@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_valuetype_ci
  *
- * @brief be_visitor_valuetype_ci
- *
- * This is a concrete visitor to generate the client inline for valuetype
+ * @brief This is a concrete visitor to generate the client inline for valuetype
  */
 class be_visitor_valuetype_ci : public be_visitor_valuetype
 {

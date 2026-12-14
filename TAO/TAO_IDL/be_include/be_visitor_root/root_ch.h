@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_root_ch
  *
- * @brief be_visitor_root_ch
- *
- * This is a concrete visitor to generate the client
+ * @brief This is a concrete visitor to generate the client
  * header for root
  */
 class be_visitor_root_ch : public be_visitor_root

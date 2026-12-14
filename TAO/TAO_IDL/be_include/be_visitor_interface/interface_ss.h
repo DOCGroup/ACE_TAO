@@ -15,9 +15,7 @@
 /**
  * @class be_visitor_interface_ss
  *
- * @brief be_visitor_interface_ss
- *
- * This is a concrete visitor to generate the server skeletons for
+ * @brief This is a concrete visitor to generate the server skeletons for
  * interface
  */
 class be_visitor_interface_ss : public be_visitor_interface

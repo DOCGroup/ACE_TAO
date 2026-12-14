@@ -13,7 +13,6 @@ be_visitor_structure_ci::be_visitor_structure_ci (be_visitor_context *ctx)
 {
 }
 
-// visit the Structure node and its scope
 int be_visitor_structure_ci::visit_structure (be_structure *node)
 {
   if (node->cli_inline_gen () || node->imported ())

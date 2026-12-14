@@ -15,9 +15,7 @@
 /**
  * @class be_visitor_home_svh
  *
- * @brief be_visitor_home_svh
- *
- * This is a concrete visitor to generate the servant header for component.
+ * @brief This is a concrete visitor to generate the servant header for component.
  */
 class be_visitor_home_svh : public be_visitor_scope
 {

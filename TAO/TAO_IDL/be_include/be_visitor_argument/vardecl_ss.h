@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_args_vardecl_ss
  *
- * @brief be_visitor_args_vardecl_ss
- *
- * Visitor for variable declaration for argument
+ * @brief Visitor for variable declaration for argument
  */
 class be_visitor_args_vardecl_ss : public be_visitor_args
 {

@@ -15,9 +15,7 @@
 /**
  * @class be_visitor_component_svts
  *
- * @brief be_visitor_component_svts
- *
- * This is a concrete visitor to generate the servant
+ * @brief This is a concrete visitor to generate the servant
  * source for component.
  */
 class be_visitor_component_svts : public be_visitor_component

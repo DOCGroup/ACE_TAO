@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_exception_any_op_cs
  *
- * @brief be_visitor_exception_any_op_cs
- *
- * This is a concrete visitor for exception that generates the Any operator
+ * @brief This is a concrete visitor for exception that generates the Any operator
  * implementations
  */
 class be_visitor_exception_any_op_cs : public be_visitor_scope

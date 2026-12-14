@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_operation_direct_proxy_impl_ss
  *
- * @brief be_visitor_operation_direct_proxy_impl_ss
- *
- * This visitor generates the code for the
+ * @brief This visitor generates the code for the
  * operation of the Direct Proxy Implementation.
  */
 class be_visitor_operation_direct_proxy_impl_ss : public be_visitor_operation

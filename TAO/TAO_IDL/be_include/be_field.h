@@ -30,7 +30,7 @@ public:
   // Non-virtual override of frontend method.
   be_type *field_type () const;
 
-  // Generate debugging ostream operator for members.
+  /// Generate debugging ostream operator for members.
   void gen_member_ostream_operator (TAO_OutStream *os,
                                     std::string const& instance_name,
                                     bool use_underscore,

@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_root_svts
  *
- * @brief be_visitor_root_svts
- *
- * This is a concrete visitor to generate the CIAO template servant
+ * @brief This is a concrete visitor to generate the CIAO template servant
  * source for root
  */
 class be_visitor_root_svts : public be_visitor_root

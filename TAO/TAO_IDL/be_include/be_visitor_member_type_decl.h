@@ -14,9 +14,7 @@ class TAO_OutStream;
 /**
  * @class be_visitor_member_type_decl
  *
- * @brief be_visitor_member_type_decl
- *
- * Contains overloaded methods that generate declarations of
+ * @brief Contains overloaded methods that generate declarations of
  * CORBA typenames for C++ class members.
  */
 class be_visitor_member_type_decl : public be_visitor_decl

@@ -11,7 +11,6 @@ be_visitor_union_cs::be_visitor_union_cs (be_visitor_context *ctx)
 {
 }
 
-// Visit the Union_cs node and its scope.
 int be_visitor_union_cs::visit_union (be_union *node)
 {
   if (node->cli_stub_gen () || node->imported ())

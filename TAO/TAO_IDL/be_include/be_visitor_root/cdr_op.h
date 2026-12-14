@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_root_cdr_op
  *
- * @brief be_visitor_root_cdr_op
- *
- * This is a concrete visitor for root that generates the CDR operator
+ * @brief This is a concrete visitor for root that generates the CDR operator
  * declarations and implementations
  */
 class be_visitor_root_cdr_op : public be_visitor_root

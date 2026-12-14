@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_interface_svth
  *
- * @brief be_visitor_interface_svth
- *
- * This is a concrete visitor to generate the
+ * @brief This is a concrete visitor to generate the
  * CIAO servant header for interface
  */
 class be_visitor_interface_svth : public be_visitor_interface

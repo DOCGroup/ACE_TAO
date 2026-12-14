@@ -15,9 +15,7 @@
 /**
  * @class be_visitor_valuetype_obv_cs
  *
- * @brief be_visitor_valuetype_obv_cs
- *
- * This is a concrete visitor to generate the implementation for valuetype
+ * @brief This is a concrete visitor to generate the implementation for valuetype
  * OBV_ class
  */
 class be_visitor_valuetype_obv_cs : public be_visitor_valuetype

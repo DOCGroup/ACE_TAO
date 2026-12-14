@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_root_ss
  *
- * @brief be_visitor_root_ss
- *
- * This is a concrete visitor to generate the server skeletons for root
+ * @brief This is a concrete visitor to generate the server skeletons for root
  */
 class be_visitor_root_ss : public be_visitor_root
 {

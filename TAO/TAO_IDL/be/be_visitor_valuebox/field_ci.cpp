@@ -53,8 +53,6 @@ be_visitor_valuebox_field_ci::visit_field (be_field *node)
   return 0;
 }
 
-// Visit operations on all possible data types that a field can be
-
 int
 be_visitor_valuebox_field_ci::visit_array (be_array *node)
 {

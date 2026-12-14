@@ -1069,8 +1069,6 @@ be_interface::convert_parent_ops (be_visitor *visitor)
   return 0;
 }
 
-// Output the header (type declaration and %%) to the gperf's input
-// file.
 void
 be_interface::gen_gperf_input_header (TAO_OutStream *os)
 {
@@ -1627,8 +1625,6 @@ be_interface::gen_gperf_things (std::string const &flat_name)
   return 0;
 }
 
-// Outputs the class definition for the perfect hashing. This class
-// will inherit from the TAO_Perfect_Hash_OpTable.
 void
 be_interface::gen_perfect_hash_class_definition (std::string const &flat_name)
 {
@@ -1884,7 +1880,6 @@ be_interface::gen_gperf_lookup_methods (std::string const &flat_name)
   return result;
 }
 
-// Create an instance of this perfect hash table.
 void
 be_interface::gen_perfect_hash_instance (std::string const &flat_name)
 {
@@ -1897,7 +1892,6 @@ be_interface::gen_perfect_hash_instance (std::string const &flat_name)
       << "tao_" << flat_name << "_optable;";
 }
 
-// Create an instance of the binary search optable.
 void
 be_interface::gen_binary_search_instance (std::string const &flat_name)
 {

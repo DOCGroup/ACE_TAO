@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_array_cdr_op_ci
  *
- * @brief be_visitor_array_cdr_op_ci
- *
- * This is a concrete visitor for array that generates the CDR operator
+ * @brief This is a concrete visitor for array that generates the CDR operator
  * implementations
  */
 class be_visitor_array_cdr_op_ci : public be_visitor_decl

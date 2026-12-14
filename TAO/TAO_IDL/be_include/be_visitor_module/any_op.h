@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_module_any_op
  *
- * @brief be_visitor_module_any_op
- *
- * This is a concrete visitor for module that generates the Any operator
+ * @brief This is a concrete visitor for module that generates the Any operator
  * declarations and implementations
  */
 class be_visitor_module_any_op : public be_visitor_module

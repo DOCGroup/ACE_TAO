@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_interface_sh
  *
- * @brief be_visitor_interface_sh
- *
- * This is a concrete visitor to generate the server header for interface
+ * @brief This is a concrete visitor to generate the server header for interface
  */
 class be_visitor_interface_sh : public be_visitor_interface
 {

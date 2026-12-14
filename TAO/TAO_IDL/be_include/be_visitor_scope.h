@@ -12,9 +12,7 @@
 /**
  * @class be_visitor_scope
  *
- * @brief be_visitor_scope
- *
- * This is a concrete visitor for the be_scope node. Its only purpose is to
+ * @brief This is a concrete visitor for the be_scope node. Its only purpose is to
  * iterate over the elements of the scope
  */
 class be_visitor_scope : public be_visitor_decl

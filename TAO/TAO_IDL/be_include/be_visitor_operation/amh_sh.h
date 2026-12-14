@@ -10,7 +10,7 @@
 #include <string>
 
 /**
-* @class be_visitor_operation_amh_sh
+* @class be_visitor_amh_operation_sh
 *
 * @brief This is a concrete visitor to generate the server header for
 *        AMH operations

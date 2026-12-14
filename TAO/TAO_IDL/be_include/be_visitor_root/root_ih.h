@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_root_ih
  *
- * @brief be_visitor_root_ih
- *
- * This is a concrete visitor to generate the implementation header for root
+ * @brief This is a concrete visitor to generate the implementation header for root
  */
 class be_visitor_root_ih : public be_visitor_root
 {

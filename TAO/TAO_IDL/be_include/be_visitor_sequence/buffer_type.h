@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_sequence_buffer_type
  *
- * @brief be_visitor_sequence_buffer_type
- *
- * This is a concrete visitor to generate the buffer type
+ * @brief This is a concrete visitor to generate the buffer type
  * for a TAO_*_Sequence instantiation.
  */
 class be_visitor_sequence_buffer_type : public be_visitor_decl

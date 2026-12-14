@@ -15,9 +15,7 @@
 /**
  * @class be_visitor_home_ex_idl
  *
- * @brief be_visitor_home_ex_idl
- *
- * This is a concrete visitor to generate the
+ * @brief This is a concrete visitor to generate the
  * CIAO executor IDL for home.
  */
 class be_visitor_home_ex_idl : public be_visitor_scope

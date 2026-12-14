@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_obv_module
  *
- * @brief be_visitor_obv_module
- *
- * This is a concrete visitor to generate the header for module
+ * @brief This is a concrete visitor to generate the header for module
  * OBV_ namespace
  */
 class be_visitor_obv_module : public be_visitor_scope

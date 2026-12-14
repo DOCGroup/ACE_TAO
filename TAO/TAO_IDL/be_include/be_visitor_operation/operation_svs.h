@@ -15,9 +15,7 @@
 /**
  * @class be_visitor_operation_svs
  *
- * @brief be_visitor_operation_svs
- *
- * This is a concrete visitor to generate the CIAO servant
+ * @brief This is a concrete visitor to generate the CIAO servant
  * implementations for operation
  */
 class be_visitor_operation_svs : public be_visitor_scope

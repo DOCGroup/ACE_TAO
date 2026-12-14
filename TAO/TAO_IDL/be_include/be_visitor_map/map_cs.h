@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_map_cs
  *
- * @brief be_visitor_map_cs
- *
- * This is a concrete visitor to generate the client stubs for
+ * @brief This is a concrete visitor to generate the client stubs for
  * maps
  */
 class TAO_OutStream;

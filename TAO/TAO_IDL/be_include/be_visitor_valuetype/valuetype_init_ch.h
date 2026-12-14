@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_valuetype_init_ch
  *
- * @brief be_visitor_valuetype_init_ch
- *
- * This is a concrete visitor to generate valuetype factory in
+ * @brief This is a concrete visitor to generate valuetype factory in
  * the client header
  */
 class be_visitor_valuetype_init_ch : public be_visitor_valuetype_init

@@ -12,9 +12,7 @@
 /**
  * @class be_visitor_operation_cs
  *
- * @brief be_visitor_operation_cs
- *
- * This is a concrete visitor to generate the client stubs for operation
+ * @brief This is a concrete visitor to generate the client stubs for operation
  */
 class be_visitor_operation_cs : public be_visitor_operation
 {

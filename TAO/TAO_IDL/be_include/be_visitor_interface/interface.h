@@ -25,9 +25,7 @@ class AST_Operation;
 /**
  * @class be_visitor_interface
  *
- * @brief be_visitor_interface
- *
- * This is a concrete visitor for interface that abstracts
+ * @brief This is a concrete visitor for interface that abstracts
  * all common tasks.
  */
 class be_visitor_interface : public be_visitor_scope

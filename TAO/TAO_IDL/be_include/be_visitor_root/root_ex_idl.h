@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_root_ex_idl
  *
- * @brief be_visitor_root_ex_idl
- *
- * This is a concrete visitor to generate the CIAO executor
+ * @brief This is a concrete visitor to generate the CIAO executor
  * IDL for root
  */
 class be_visitor_root_ex_idl : public be_visitor_root

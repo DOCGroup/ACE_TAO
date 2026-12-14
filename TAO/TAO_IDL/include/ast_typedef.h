@@ -107,13 +107,10 @@ public:
   void owns_base_type (bool val);
   // Sometimes this has to be accessed or managed from outside.
 
-  // AST Dumping.
   void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Visiting.
   int ast_accept (ast_visitor *visitor) override;
 
-  // Cleanup.
   void destroy () override;
 
   static AST_Decl::NodeType const NT;

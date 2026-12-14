@@ -10,9 +10,7 @@
 /**
  * @class be_visitor_enum_cs
  *
- * @brief be_visitor_enum_cs
- *
- * This is the visitor for enum for the impl file
+ * @brief This is the visitor for enum for the impl file
  */
 class be_visitor_enum_cs : public be_visitor_scope
 {

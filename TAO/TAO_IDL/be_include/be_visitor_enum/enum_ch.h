@@ -10,9 +10,7 @@
 /**
  * @class be_visitor_enum_ch
  *
- * @brief be_visitor_enum_ch
- *
- * This is the base visitor for enum for the header file
+ * @brief This is the base visitor for enum for the header file
  */
 class be_visitor_enum_ch : public be_visitor_scope
 {

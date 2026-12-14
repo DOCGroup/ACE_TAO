@@ -10,9 +10,7 @@
 /**
  * @class be_visitor_constant_cs
  *
- * @brief be_visitor_constant_cs
- *
- * This is the visitor for constant for the impl file
+ * @brief This is the visitor for constant for the impl file
  */
 class be_visitor_constant_cs : public be_visitor_decl
 {

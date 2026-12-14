@@ -19,9 +19,7 @@ class TAO_OutStream;
 /**
  * @class be_visitor_any_extracted_type_decl
  *
- * @brief be_visitor_any_extracted_type_decl
- *
- * Contains overloaded methods that generate declarations of
+ * @brief Contains overloaded methods that generate declarations of
  * CORBA typenames for Any extraction
  */
 class be_visitor_any_extracted_type_decl : public be_visitor_decl

@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_sequence_cs
  *
- * @brief be_visitor_sequence_cs
- *
- * This is a concrete visitor to generate the client stubs for
+ * @brief This is a concrete visitor to generate the client stubs for
  * sequences
  */
 class TAO_OutStream;

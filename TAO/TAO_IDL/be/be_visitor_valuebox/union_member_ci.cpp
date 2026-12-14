@@ -51,8 +51,6 @@ be_visitor_valuebox_union_member_ci::visit_union_member (be_union_branch *node)
   return 0;
 }
 
-// Visit operations on all possible data types that a union member can be
-
 int
 be_visitor_valuebox_union_member_ci::visit_array (be_array *node)
 {

@@ -25,9 +25,7 @@ class UTL_ExceptList;
 /**
  * @class be_visitor_ccm_pre_proc
  *
- * @brief be_visitor_ccm_pre_proc
- *
- * Adds CCM implied IDL code to the AST.
+ * @brief Adds CCM implied IDL code to the AST.
  */
 class be_visitor_ccm_pre_proc : public be_visitor_component_scope
 {

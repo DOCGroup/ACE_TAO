@@ -18,9 +18,7 @@
 /**
  * @class be_visitor_valuetype_obv_ch
  *
- * @brief be_visitor_valuetype_obv_ch
- *
- * This is a concrete visitor to generate the header for valuetype
+ * @brief This is a concrete visitor to generate the header for valuetype
  * OBV_ class
  */
 class be_visitor_valuetype_obv_ch : public be_visitor_valuetype

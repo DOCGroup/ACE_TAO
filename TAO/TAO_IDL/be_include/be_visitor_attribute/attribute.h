@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_attribute
  *
- * @brief be_visitor_attribute
- *
- * This is a concrete visitor to generate code for attributes. We have one
+ * @brief This is a concrete visitor to generate code for attributes. We have one
  * class for mapping into the client and server.
  */
 class be_visitor_attribute : public be_visitor_decl

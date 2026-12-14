@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_valuebox_any_op_ch
  *
- * @brief be_visitor_valuebox_any_op_ch
- *
- * This is a concrete visitor for valueboxes that generates the Any
+ * @brief This is a concrete visitor for valueboxes that generates the Any
  * operator declarations.
  */
 class be_visitor_valuebox_any_op_ch : public be_visitor_valuebox

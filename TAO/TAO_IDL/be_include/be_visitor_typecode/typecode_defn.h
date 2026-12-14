@@ -23,9 +23,7 @@ class be_interface_fwd;
 /**
  * @class be_visitor_typecode_defn
  *
- * @brief be_visitor_typecode_defn
- *
- * This is a concrete visitor for generating TypeCode definitions
+ * @brief This is a concrete visitor for generating TypeCode definitions
  */
 class be_visitor_typecode_defn : public be_visitor_scope
 {

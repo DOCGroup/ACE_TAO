@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_structure_ci
  *
- * @brief be_visitor_structure_ci
- *
- * This is a concrete visitor to generate the client inline for structure
+ * @brief This is a concrete visitor to generate the client inline for structure
  */
 class be_visitor_structure_ci : public be_visitor_structure
 {

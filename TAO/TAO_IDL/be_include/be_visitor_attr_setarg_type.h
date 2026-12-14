@@ -14,9 +14,7 @@ class TAO_OutStream;
 /**
  * @class be_visitor_attr_setarg_type
  *
- * @brief be_visitor_attr_setarg_type
- *
- * Contains overloaded methods that generate argument type
+ * @brief Contains overloaded methods that generate argument type
  * names for component attribute set operations.
  */
 class be_visitor_attr_setarg_type : public be_visitor_decl

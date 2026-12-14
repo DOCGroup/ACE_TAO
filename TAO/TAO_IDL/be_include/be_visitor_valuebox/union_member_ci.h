@@ -16,9 +16,7 @@
 /**
  * @class be_visitor_valuebox_union_member_ci
  *
- * @brief be_visitor_valuebox_union_member_ci
- *
- * This visitor is used to generate the accessors and modifiers
+ * @brief This visitor is used to generate the accessors and modifiers
  * for valuebox union members.
  */
 class be_visitor_valuebox_union_member_ci : public be_visitor_decl

@@ -10,9 +10,7 @@
 /**
  * @class be_visitor_array_ci
  *
- * @brief be_visitor_array_ci
- *
- * Code to be generated for arrays in the client inline file
+ * @brief Code to be generated for arrays in the client inline file
  */
 class be_visitor_array_ci : public be_visitor_array
 {

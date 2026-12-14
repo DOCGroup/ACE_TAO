@@ -12,9 +12,7 @@
 /**
  * @class be_visitor_operation_ss
  *
- * @brief be_visitor_operation_ss
- *
- * This is a concrete visitor to generate the server skeletons for operation
+ * @brief This is a concrete visitor to generate the server skeletons for operation
  */
 class be_visitor_operation_ss : public be_visitor_operation
 {
