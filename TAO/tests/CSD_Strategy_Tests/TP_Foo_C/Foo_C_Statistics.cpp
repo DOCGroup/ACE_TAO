@@ -15,9 +15,7 @@ Foo_C_Statistics::Foo_C_Statistics(unsigned num_remote_clients,
 }
 
 
-Foo_C_Statistics::~Foo_C_Statistics()
-{
-}
+Foo_C_Statistics::~Foo_C_Statistics() = default;
 
 
 void

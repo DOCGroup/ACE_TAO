@@ -9,9 +9,7 @@ JAWS_Reaper::JAWS_Reaper (JAWS_Concurrency_Base *concurrency)
 {
 }
 
-JAWS_Reaper::~JAWS_Reaper ()
-{
-}
+JAWS_Reaper::~JAWS_Reaper () = default;
 
 int
 JAWS_Reaper::open (void *)

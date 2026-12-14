@@ -6,9 +6,7 @@ Callback_i::Callback_i()
 }
 
 
-Callback_i::~Callback_i ()
-{
-}
+Callback_i::~Callback_i () = default;
 
 
 void

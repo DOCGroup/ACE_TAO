@@ -156,7 +156,7 @@ public:
 };
 
 // Make the globals a Singleton.
-typedef ACE_Singleton<Globals,ACE_Null_Mutex> GLOBALS;
+using GLOBALS = ACE_Singleton<Globals, ACE_Null_Mutex>;
 
 /**
  * @class MT_Priority

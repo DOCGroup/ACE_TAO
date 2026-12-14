@@ -12,9 +12,7 @@ Foo_C_i::Foo_C_i()
 }
 
 
-Foo_C_i::~Foo_C_i()
-{
-}
+Foo_C_i::~Foo_C_i() = default;
 
 
 void
