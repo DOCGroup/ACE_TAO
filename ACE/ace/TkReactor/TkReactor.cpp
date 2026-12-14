@@ -44,8 +44,8 @@ ACE_TkReactor::~ACE_TkReactor ()
     }
 }
 
-// This is just the <wait_for_multiple_events> from ace/Reactor.cpp
-// but we use the Tk functions to wait for an event, not <select>
+/// This is just the @c wait_for_multiple_events() from ace/Reactor.cpp,
+/// but we use the Tk functions to wait for an event, not @c select().
 
 int
 ACE_TkReactor::wait_for_multiple_events (ACE_Select_Reactor_Handle_Set &handle_set,
@@ -95,7 +95,7 @@ ACE_TkReactor::TimerCallbackProc (ClientData cd)
  *       ignore it, why?  In fact the following comment probably
  *       relates to that:
  *       This could be made shorter if we know which *kind* of event
- *       we were about to get.  Here we use <select> to find out which
+ *       we were about to get.  Here we use @c select() to find out which
  *       one might be available.
  */
 void
@@ -334,8 +334,8 @@ ACE_TkReactor::remove_handler_i (const ACE_Handle_Set &handles,
                                                mask);
 }
 
-// The following functions ensure that there is an Tk timeout for the
-// first timeout in the Reactor's Timer_Queue.
+/// These functions ensure that there is a Tk timeout for the first
+/// timeout in the reactor's Timer_Queue.
 
 void
 ACE_TkReactor::reset_timeout ()

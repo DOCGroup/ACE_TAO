@@ -1,9 +1,8 @@
 /**
  * @file INet_Log.h
  * @author Martin Corino <mcorino@remedy.nl>
- *  * Macros used for logging in INet
+ * Macros used for logging in INet.
  */
-
 
 #ifndef INET_LOG_MACROS_H_
 #define INET_LOG_MACROS_H_

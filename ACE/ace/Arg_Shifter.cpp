@@ -101,9 +101,6 @@ template <typename CHAR_TYPE>
 CHAR_TYPE const *
 ACE_Arg_Shifter_T<CHAR_TYPE>::get_the_parameter (CHAR_TYPE const *flag)
 {
-  // the return 0's abound because this method
-  // would otherwise be a deep if { } else { }
-
   // check to see if any arguments still exist
   if (!this->is_anything_left())
     return 0;

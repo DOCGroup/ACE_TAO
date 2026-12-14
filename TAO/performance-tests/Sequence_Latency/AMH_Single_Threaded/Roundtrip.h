@@ -18,7 +18,7 @@ public:
   /// Constructor
   Roundtrip (CORBA::ORB_ptr orb);
 
-  // = The skeleton methods
+  /// The skeleton methods
   void test_octet_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
                           const Test::octet_load& ol,
                           Test::Timestamp send_time);

@@ -3,10 +3,8 @@
 
 class RecordingDevice;
 
-/*
- * A factory class that creates an appropriate RecordingDevice
- * derivative based on command-line parameters.
- */
+/// A factory class that creates an appropriate RecordingDevice
+/// derivative based on command-line parameters.
 class RecordingDeviceFactory
 {
 public:

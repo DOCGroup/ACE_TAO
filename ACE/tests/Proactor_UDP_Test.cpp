@@ -250,7 +250,7 @@ MyTask::create_proactor (ProactorType type_proactor, size_t max_op)
 
 #endif /* ACE_WIN32 */
 
-  // always delete implementation  1 , not  !(proactor_impl == 0)
+  // Always delete the implementation, even when it is nullptr.
   ACE_NEW_RETURN (this->proactor_,
                   ACE_Proactor (proactor_impl, 1 ),
                   -1);
@@ -383,11 +383,11 @@ protected:
    *
    * These methods are called by the framework
    */
-  /// This is called when asynchronous <read> operation from the
+  /// This is called when asynchronous read operation from the
   /// socket completes.
   void handle_read_dgram (const ACE_Asynch_Read_Dgram::Result &result) override;
 
-  /// This is called when an asynchronous <write> to the socket
+  /// This is called when an asynchronous write to the socket
   /// completes.
   void handle_write_dgram (const ACE_Asynch_Write_Dgram::Result &result) override;
 

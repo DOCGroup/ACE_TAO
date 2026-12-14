@@ -38,7 +38,7 @@ ACE_HEAP_LCHILD (size_t X)
   return X + X + 1;
 }
 
-// Constructor that takes in an <ACE_Timer_Heap_T> to iterate over.
+/// Constructor that takes in an @c ACE_Timer_Heap_T to iterate over.
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY>
 ACE_Timer_Heap_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Heap_Iterator_T (
   Heap & heap)
@@ -48,7 +48,7 @@ ACE_Timer_Heap_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::ACE_Timer_Heap_
   this->first ();
 }
 
-// Positions the iterator at the first node in the heap array
+/// Positions the iterator at the first node in the heap array.
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY>
 void
 ACE_Timer_Heap_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::first ()
@@ -56,7 +56,7 @@ ACE_Timer_Heap_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::first ()
   this->position_ = 0;
 }
 
-// Positions the iterator at the next node in the heap array
+/// Positions the iterator at the next node in the heap array.
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY>
 void
 ACE_Timer_Heap_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::next ()
@@ -72,7 +72,7 @@ ACE_Timer_Heap_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::isdone () const
   return this->position_ == this->timer_heap_.cur_size_;
 }
 
-// Returns the node at the current position in the heap or 0 if at the end
+// Returns the node at the current position in the heap or nullptr if at the end
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY> ACE_Timer_Node_T<TYPE> *
 ACE_Timer_Heap_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::item ()
 {
@@ -81,7 +81,6 @@ ACE_Timer_Heap_Iterator_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::item ()
   return 0;
 }
 
-// Constructor
 // Note that timer_ids_curr_ and timer_ids_min_free_ both start at 0.
 // Since timer IDs are assigned by first incrementing the timer_ids_curr_
 // value, the first ID assigned will be 1 (just as in the previous design).
@@ -907,7 +906,7 @@ ACE_Timer_Heap_T<TYPE, FUNCTOR, ACE_LOCK, TIME_POLICY>::cancel (const TYPE &type
   return number_of_cancellations;
 }
 
-// Returns the earliest node or returns 0 if the heap is empty.
+// Returns the earliest node or returns nullptr if the heap is empty.
 
 template <class TYPE, class FUNCTOR, class ACE_LOCK, typename TIME_POLICY>
 ACE_Timer_Node_T <TYPE> *

@@ -32,13 +32,13 @@ Peer_Handler<PEER_STREAM>::open (void *)
   if (this->reactor ())
 
 #if defined (ACE_WIN32)
-    // On Win32, the stdin HANDLE must be registered directly (and not
-    // as a socket).
+      // On Win32, the stdin HANDLE must be registered directly (and not
+      // as a socket).
     this->reactor ()->register_handler (this,
                                         ACE_STDIN);
 #else
-    // On non-Win32, the stdin HANDLE must be registered as a normal
-    // handle with the <READ_Mask>.
+      // On non-Win32, the stdin HANDLE must be registered as a normal
+      // handle with the <READ_Mask>.
     this->reactor ()->register_handler (ACE_STDIN,
                                         this,
                                         ACE_Event_Handler::READ_MASK);
@@ -183,13 +183,13 @@ Peer_Handler<PEER_STREAM>::handle_close (ACE_HANDLE h,
 
       if (this->reactor ())
 #if defined (ACE_WIN32)
-        // On Win32, the std handle must be registered directly (and not
-        // as a socket)
+          // On Win32, the std handle must be registered directly (and not
+          // as a socket)
         return this->reactor ()->register_handler (this,
                                                    ACE_STDIN);
 #else
-        // On non-Win32, the std handle must be registered as a normal
-        // handle with the READ mask
+          // On non-Win32, the std handle must be registered as a normal
+          // handle with the READ mask
         return this->reactor ()->register_handler (ACE_STDIN,
                                                    this,
                                                    ACE_Event_Handler::READ_MASK);

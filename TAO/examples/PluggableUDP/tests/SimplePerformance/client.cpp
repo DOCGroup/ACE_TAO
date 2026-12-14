@@ -120,8 +120,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       client.svc ();
 
-      //ACE_DEBUG ((LM_DEBUG, "threads finished\n"));
-
       orb->destroy ();
     }
   catch (const CORBA::Exception& ex)

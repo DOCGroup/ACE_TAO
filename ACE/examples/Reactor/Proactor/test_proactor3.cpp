@@ -1,16 +1,12 @@
-
-//=============================================================================
 /**
  *  @file    test_proactor3.cpp
  *
- *  This program illustrates how the <ACE_Proactor> can be used to
+ *  This program illustrates how the @c ACE_Proactor can be used to
  *  implement an application that does various asynchronous
  *  operations.
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu> modified by  Alexander Libman <alibman@baltimore.com> from original test_proactor.cpp
  */
-//=============================================================================
-
 
 #include "ace/Signal.h"
 
@@ -190,11 +186,11 @@ public:
 protected:
   // These methods are called by the framework
 
-  /// This is called when asynchronous <read> operation from the socket
+  /// This is called when asynchronous read operation from the socket
   /// complete.
   virtual void handle_read_stream (const ACE_Asynch_Read_Stream::Result &result);
 
-  /// This is called when an asynchronous <write> to the file
+  /// This is called when an asynchronous write to the file
   /// completes.
   virtual void handle_write_stream (const ACE_Asynch_Write_Stream::Result &result);
 

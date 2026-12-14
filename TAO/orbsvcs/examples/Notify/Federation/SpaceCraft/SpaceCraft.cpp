@@ -88,7 +88,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     EventChannel_var channel (factory->create_channel (qosp, ap, id));
 
     // Create and install the filter. We want to reduce the amount
-    // of dicovery messages that are propagated between space crafts.
+    // of discovery messages that are propagated between space crafts.
     //
     FilterFactory_var filter_factory (channel->default_filter_factory ());
     Filter_var filter (filter_factory->create_filter ("EXTENDED_TCL"));

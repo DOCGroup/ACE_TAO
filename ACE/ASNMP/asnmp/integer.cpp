@@ -121,12 +121,8 @@ const char * SnmpUInt32::to_string()
   return output_buffer;
 }
 
-
-//====================================================================
 //  INT 32 Implementation
-//====================================================================
 
-// default constructor
 SnmpInt32::SnmpInt32 (const long i)
 {
   smival.value.sNumber=i;

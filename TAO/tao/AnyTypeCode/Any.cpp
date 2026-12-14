@@ -288,9 +288,7 @@ operator<< (std::ostream &strm, const CORBA::Any &)
 
 #endif /* GEN_OSTREAM_OPS */
 
-// =======================================================================
-
-// Insertion of the special basic types.
+/// Insertion of the special basic types.
 
 void
 CORBA::Any::operator<<= (CORBA::Any::from_boolean b)
@@ -354,7 +352,7 @@ CORBA::Any::operator<<= (CORBA::Any::from_wstring ws)
                ws.bound_);
 }
 
-// Insertion of the other basic types.
+/// Insertion of the other basic types.
 
 namespace CORBA
 {
@@ -412,7 +410,7 @@ operator<<= (CORBA::Any &any, CORBA::LongDouble ld)
   TAO::Any_Basic_Impl::insert (any, CORBA::_tc_longdouble, &ld);
 }
 
-// Insertion of Any - copying.
+/// Insertion of Any - copying.
 void
 operator<<= (CORBA::Any &any, const CORBA::Any &a)
 {
@@ -423,7 +421,7 @@ operator<<= (CORBA::Any &any, const CORBA::Any &a)
       a);
 }
 
-// Insertion of Any - non-copying.
+/// Insertion of Any - non-copying.
 void
 operator<<= (CORBA::Any &any, CORBA::Any *a)
 {
@@ -433,7 +431,7 @@ operator<<= (CORBA::Any &any, CORBA::Any *a)
                                             a);
 }
 
-// Insertion of TypeCode - copying.
+/// Insertion of TypeCode - copying.
 void
 operator<<= (CORBA::Any &any, CORBA::TypeCode_ptr tc)
 {
@@ -441,7 +439,7 @@ operator<<= (CORBA::Any &any, CORBA::TypeCode_ptr tc)
   any <<= &dup;
 }
 
-// Insertion of TypeCode - non-copying.
+/// Insertion of TypeCode - non-copying.
 void
 operator<<= (CORBA::Any &any, CORBA::TypeCode_ptr * tc)
 {
@@ -452,7 +450,7 @@ operator<<= (CORBA::Any &any, CORBA::TypeCode_ptr * tc)
       *tc);
 }
 
-// Insertion of CORBA object - copying.
+/// Insertion of CORBA object - copying.
 void
 operator<<= (CORBA::Any &any, const CORBA::Object_ptr obj)
 {
@@ -460,7 +458,7 @@ operator<<= (CORBA::Any &any, const CORBA::Object_ptr obj)
   any <<= &dup;
 }
 
-// Insertion of CORBA object - non-copying.
+/// Insertion of CORBA object - non-copying.
 void
 operator<<= (CORBA::Any &any, CORBA::Object_ptr *objptr)
 {
@@ -470,8 +468,8 @@ operator<<= (CORBA::Any &any, CORBA::Object_ptr *objptr)
                                           *objptr);
 }
 
-// These are copying versions for unbounded (w)strings. They are not inlined,
-// to avoid use in Any.inl before definition in ORB.inl.
+/// These are copying versions for unbounded (w)strings. They are not inlined,
+/// to avoid use in Any.inl before definition in ORB.inl.
 
 void
 operator<<= (CORBA::Any &any, const char *s)
@@ -527,11 +525,11 @@ operator <<= (CORBA::Any &, std::wstring *)
 }
 #endif
 
-// Extraction: these are safe and hence we have to check that the
-// typecode of the Any is equal to the one we are trying to extract
-// into.
+/// Extraction: these are safe and hence we have to check that the
+/// typecode of the Any is equal to the one we are trying to extract
+/// into.
 
-// Extraction into the special basic types.
+/// Extraction into the special basic types.
 
 CORBA::Boolean
 CORBA::Any::operator>>= (CORBA::Any::to_boolean b) const
@@ -605,7 +603,7 @@ CORBA::Any::operator>>= (CORBA::Any::to_value obj) const
   return this->checked_to_value (obj.ref_);
 }
 
-// Extraction into the other basic types.
+/// Extraction into the other basic types.
 
 CORBA::Boolean
 operator>>= (const CORBA::Any &any, CORBA::Short &s)
@@ -743,8 +741,7 @@ operator >>= (const CORBA::Any &any, std::wstring &str)
 
 }
 
-// ================================================================
-// Any_Impl_T template specializations.
+/// Any_Impl_T template specializations.
 
 namespace TAO
 {
