@@ -1,6 +1,5 @@
 /**
  *  @file    Receiver_Stats.h
- *
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
 

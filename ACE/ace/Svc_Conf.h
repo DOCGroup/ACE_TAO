@@ -1,6 +1,5 @@
 /**
  *  @file    Svc_Conf.h
- *
  *  @author Doug Schmidt
  */
 

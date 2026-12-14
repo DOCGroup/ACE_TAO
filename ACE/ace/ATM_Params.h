@@ -1,6 +1,5 @@
 /**
  *  @file    ATM_Params.h
- *
  *  @author Joe Hoffert <joeh@cs.wustl.edu>
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file   test_i.h
- *
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

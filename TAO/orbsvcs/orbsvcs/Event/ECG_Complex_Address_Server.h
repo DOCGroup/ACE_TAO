@@ -1,6 +1,5 @@
 /**
  *  @file   ECG_Complex_Address_Server.h
- *
  *  @author Marina Spivak (marina@atdesk.com)
  */
 

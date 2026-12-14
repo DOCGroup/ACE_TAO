@@ -1,6 +1,5 @@
 /**
  *  @file   Svc_Handler.h
- *
  *  @author Douglas Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */

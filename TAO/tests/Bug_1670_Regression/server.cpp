@@ -1,6 +1,5 @@
 /**
  * @file server.cpp
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
 #include "TestS.h"

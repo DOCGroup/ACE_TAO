@@ -1,6 +1,5 @@
 /**
  *  @file    AnyTypeCode_Adapter_Impl.h
- *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

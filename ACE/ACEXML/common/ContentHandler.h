@@ -1,6 +1,5 @@
 /**
  *  @file    ContentHandler.h
- *
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
 #ifndef _ACEXML_CONTENTHANDLER_H_

@@ -1,6 +1,5 @@
 /**
  *  @file    MEM_SAP.h
- *
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file    IORInterceptor_Adapter_Factory_Impl.h
- *
  *  @author  George Edwards <g.edwards@vanderbilt.edu>
  */
 

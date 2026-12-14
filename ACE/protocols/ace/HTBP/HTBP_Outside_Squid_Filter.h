@@ -1,6 +1,5 @@
 /**
  *  @file    HTBP_Outside_Squid_Filter.h
- *
  *  @author Phil Mesnier
  */
 

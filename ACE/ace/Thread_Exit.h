@@ -1,6 +1,5 @@
 /**
  *  @file    Thread_Exit.h
- *
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
 

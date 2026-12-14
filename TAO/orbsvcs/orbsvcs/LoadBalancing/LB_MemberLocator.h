@@ -1,6 +1,5 @@
 /**
  *  @file LB_MemberLocator.h
- *
  *  @author Ossama Othman <ossama@uci.edu>
  */
 

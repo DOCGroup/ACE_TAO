@@ -1,6 +1,5 @@
 /**
  *  @file    OrbTask.h
- *
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
 

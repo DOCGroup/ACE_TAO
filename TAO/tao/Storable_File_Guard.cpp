@@ -1,6 +1,5 @@
 /**
  *  @file   Storable_File_Guard.cpp
- *
  *  @author Rich Seibel (seibelr@ociweb.com)
  *  @author Byron Harris (harrisb@ociweb.com)
  */

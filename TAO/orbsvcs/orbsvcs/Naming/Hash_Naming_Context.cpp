@@ -1,6 +1,5 @@
 /**
  *  @file   Hash_Naming_Context.cpp
- *
  *  @author Marina Spivak <marina@cs.wustl.edu> and Sergio Flores-Gaitan <sergio@cs.wustl.edu>
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file   Time_Policy_Manager.h
- *
  *  @author Martin Corino <mcorino@remedy.nl>
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file    Drwho_Node.h
- *
  *  @author Douglas C. Schmidt
  */
 

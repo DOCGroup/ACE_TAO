@@ -1,6 +1,5 @@
 /**
  *  @file    Obchunk.h
- *
  *  @author Doug Schmidt
  */
 

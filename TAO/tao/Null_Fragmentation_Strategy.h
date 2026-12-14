@@ -1,6 +1,5 @@
 /**
  *  @file    Null_Fragmentation_Strategy.h
- *
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

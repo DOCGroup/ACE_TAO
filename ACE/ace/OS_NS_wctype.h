@@ -1,6 +1,5 @@
 /**
  *  @file   OS_NS_wctype.h
- *
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

@@ -1,6 +1,5 @@
 /**
  * @file RW_Thread_Mutex.cpp
- *
  * @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

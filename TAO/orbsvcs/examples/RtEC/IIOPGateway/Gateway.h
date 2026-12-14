@@ -1,6 +1,5 @@
 /**
  *  @file   Gateway.h
- *
  *  @author Johnny Willemsen  (jwillemsen@remedy.nl)
  *
  *  IIOP Gateway

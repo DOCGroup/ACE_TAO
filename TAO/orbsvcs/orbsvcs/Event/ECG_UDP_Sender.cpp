@@ -1,6 +1,5 @@
 /**
  * @file ECG_UDP_Sender.cpp
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  *
  * http://doc.ece.uci.edu/~coryan/EC/index.html

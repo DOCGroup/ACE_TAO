@@ -1,6 +1,5 @@
 /**
  *  @file   Malloc_Allocator.h
- *
  *  @author Based on code that formerly existed in another ACE file.
  */
 

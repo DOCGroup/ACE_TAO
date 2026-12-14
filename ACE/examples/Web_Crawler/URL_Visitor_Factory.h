@@ -1,6 +1,5 @@
 /**
  *  @file    URL_Visitor_Factory.h
- *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

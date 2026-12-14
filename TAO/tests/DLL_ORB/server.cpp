@@ -1,6 +1,5 @@
 /**
  * @file server.cpp
- *
  * @author Ossama Othman <ossama@uci.edu>
  */
 

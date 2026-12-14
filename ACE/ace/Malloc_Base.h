@@ -1,6 +1,5 @@
 /**
  *  @file    Malloc_Base.h
- *
  *  @author Doug Schmidt and Irfan Pyarali
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file    SOCK_Dgram_Mcast.h
- *
  *  @author Irfan Pyrali <irfan@cs.wustl.edu>
  *  @author Tim Harrison <harrison@cs.wustl.edu>
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>

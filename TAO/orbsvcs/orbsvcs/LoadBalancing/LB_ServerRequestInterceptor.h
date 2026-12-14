@@ -1,6 +1,5 @@
 /**
  * @file    LB_ServerRequestInterceptor.h
- *
  * @author  Ossama Othman <ossama@uci.edu>
  */
 

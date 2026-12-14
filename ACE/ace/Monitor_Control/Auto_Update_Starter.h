@@ -1,6 +1,5 @@
 /**
  * @file Auto_Update_Starter.h
- *
  * @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

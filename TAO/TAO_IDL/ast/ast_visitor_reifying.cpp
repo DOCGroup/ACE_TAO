@@ -1,6 +1,5 @@
 /**
  *  @file   ast_visitor_reifying.cpp
- *
  *  @author Jeff Parsons
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file   PI_Malloc.h
- *
  *  @author Priyanka Gontla <pgontla@ece.uci.edu>
  *  @author Based on code that existed in other ACE files.
  */

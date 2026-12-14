@@ -1,6 +1,5 @@
 /**
  *  @file    Reactor.h
- *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */

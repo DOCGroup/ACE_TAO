@@ -1,6 +1,5 @@
 /**
  *  @file    Cubit_Task.h
- *
  *  @author Andy Gokhale
  *  @author Sumedh Mungee
  *  @author Sergio Flores-Gaitan and Nagarajan Surendran.

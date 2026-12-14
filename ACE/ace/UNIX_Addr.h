@@ -1,6 +1,5 @@
 /**
  *  @file    UNIX_Addr.h
- *
  *  @author Doug Schmidt
  */
 

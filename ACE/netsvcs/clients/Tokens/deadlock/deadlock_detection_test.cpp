@@ -1,6 +1,5 @@
 /**
  *  @file    deadlock_detection_test.cpp
- *
  *  @author Tim Harrison
  */
 

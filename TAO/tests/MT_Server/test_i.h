@@ -1,6 +1,5 @@
 /**
  *  @file   test_i.h
- *
  *  @author Carlos O'Ryan
  */
 #ifndef TAO_MT_SERVER_TEST_I_H

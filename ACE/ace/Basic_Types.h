@@ -1,6 +1,5 @@
 /**
  *  @file    Basic_Types.h
- *
  *  @author David L. Levine
  *
  *  Defines the list of preprocessor macros below.  The config.h file can

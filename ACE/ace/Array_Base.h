@@ -1,6 +1,5 @@
 /**
  *  @file Array_Base.h
- *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

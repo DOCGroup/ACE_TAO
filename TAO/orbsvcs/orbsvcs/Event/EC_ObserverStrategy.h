@@ -1,6 +1,5 @@
 /**
  *  @file   EC_ObserverStrategy.h
- *
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *  @author Johnny Willemsen (jwillemsen@remedy.nl)
  *  @author Kees van Marle (kvmarle@remedy.nl)

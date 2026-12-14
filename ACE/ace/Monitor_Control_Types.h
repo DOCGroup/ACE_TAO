@@ -1,6 +1,5 @@
 /**
  * @file Monitor_Control_Types.h
- *
  * @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

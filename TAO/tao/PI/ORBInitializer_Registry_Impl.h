@@ -1,6 +1,5 @@
 /**
  *  @file   ORBInitializer_Registry_Impl.h
- *
  *  @author Ossama Othman <ossama@uci.edu>
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file   default_environment.h
- *
  * @author Balachandran Natarajan <bala@dre.vanderbilt.edu>
  */
 

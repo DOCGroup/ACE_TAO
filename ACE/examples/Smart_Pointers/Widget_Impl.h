@@ -1,6 +1,5 @@
 /**
  *  @file    Widget_Impl.h
- *
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file    UB_String_SArguments.h
- *
  *  @author Jeff Parsons
  *  @author Carlos O'Ryan
  */

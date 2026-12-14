@@ -1,6 +1,5 @@
 /**
  *  @file    nsgroup.cpp
- *
  *  @author Phillip LaBanca <labancap@ociweb.com>
  */
 

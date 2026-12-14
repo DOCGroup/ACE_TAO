@@ -1,6 +1,5 @@
 /**
  *  @file Activation_Manager.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 

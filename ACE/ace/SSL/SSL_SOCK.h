@@ -1,6 +1,5 @@
 /**
  *  @file    SSL_SOCK.h
- *
  *  @author Ossama Othman <ossama@ece.uci.edu>
  */
 

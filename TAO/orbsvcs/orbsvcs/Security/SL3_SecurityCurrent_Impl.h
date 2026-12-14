@@ -1,6 +1,5 @@
 /**
  *  @file SL3_SecurityCurrent_Impl.h
- *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

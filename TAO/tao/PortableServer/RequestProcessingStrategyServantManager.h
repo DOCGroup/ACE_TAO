@@ -1,6 +1,5 @@
 /**
  *  @file RequestProcessingStrategyServantManager.h
- *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 #ifndef TAO_REQUESTPROCESSINGSTRATEGYSERVANTMANAGER_H

@@ -1,6 +1,5 @@
 /**
  *  @file    Notifier_Handler.h
- *
  *  @author Douglas C. Schmidt (d.schmidt@vanderbilt.edu) and Pradeep Gore (pradeep@cs.wustl.edu)
  */
 

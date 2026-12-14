@@ -1,6 +1,5 @@
 /**
  *  @file   NULL_Connection_Purging_Strategy.h
- *
  *  @author Chad Elliott (elliott_c@ociweb.com)
  */
 

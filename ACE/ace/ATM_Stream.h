@@ -1,6 +1,5 @@
 /**
  *  @file    ATM_Stream.h
- *
  *  @author Joe Hoffert
  */
 

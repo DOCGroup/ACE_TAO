@@ -1,6 +1,5 @@
 /**
  *  @file    TkReactor.h
- *
  *  @author Nagarajan Surendran <naga@cs.wustl.edu>
  */
 

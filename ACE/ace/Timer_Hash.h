@@ -1,6 +1,5 @@
 /**
  *  @file    Timer_Hash.h
- *
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
 

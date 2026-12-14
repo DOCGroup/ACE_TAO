@@ -1,6 +1,5 @@
 /**
  *  @file   SSLIOP_Invocation_Interceptor.h
- *
  *  @author Ossama Othman <ossama@uci.edu>
  */
 

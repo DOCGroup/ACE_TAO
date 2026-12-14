@@ -1,6 +1,5 @@
 /**
  *  @file    SM_Client.h
- *
  *  @author Douglas C. Schmidt
  */
 

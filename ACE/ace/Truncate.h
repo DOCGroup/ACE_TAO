@@ -1,6 +1,5 @@
 /**
  * @file Truncate.h
- *
  * @author Steve Huston  <shuston@riverace.com>
  * @author Ossama Othman <ossama_othman@symantec.com>
  * @author Russell Mora  <russell_mora@symantec.com>

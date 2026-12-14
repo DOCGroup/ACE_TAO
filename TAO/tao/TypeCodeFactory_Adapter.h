@@ -1,6 +1,5 @@
 /**
  *  @file    TypeCodeFactory_Adapter.h
- *
  *  @author  Jeff Parsons <parsons@cs.wustl.edu>
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file MC_Default_Factory.h
- *
  *  @author Chad Elliott <elliott_c@ociweb.com>
  */
 

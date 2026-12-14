@@ -1,6 +1,5 @@
 /**
  *  @file    ImR_Client_Adapter.h
- *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 #ifndef TAO_IMR_CLIENT_ADAPTER_H

@@ -1,6 +1,5 @@
 /**
  *  @file     ValueFactory_Map.h
- *
  *  @author  Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de>
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file    Task_Ex_T.h
- *
  *  @author Kobi Cohen-Arazi <kobi-co@barak-online.net>
  */
 

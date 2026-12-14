@@ -1,7 +1,6 @@
 
 /**
  * @file Echo.h
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
 #ifndef TAO_TESTS_BUG1270_ECHO_H

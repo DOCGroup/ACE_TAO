@@ -1,6 +1,5 @@
 /**
  *  @file    Scheduler.h
- *
  *  @author David Levine
  */
 

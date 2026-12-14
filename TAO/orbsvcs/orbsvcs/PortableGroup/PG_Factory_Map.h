@@ -1,6 +1,5 @@
 /**
  *  @file     PG_Factory_Map.h
- *
  *  @author  Ossama Othman <ossama@uci.edu>
  */
 

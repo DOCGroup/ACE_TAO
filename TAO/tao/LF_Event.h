@@ -1,6 +1,5 @@
 /**
  *  @file LF_Event.h
- *
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
 

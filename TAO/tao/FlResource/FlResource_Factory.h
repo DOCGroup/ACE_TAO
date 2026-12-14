@@ -1,6 +1,5 @@
 /**
  *  @file   FlResource_Factory.h
- *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  *  @author Marek Brudka <mbrudka@aster.pl>
  */

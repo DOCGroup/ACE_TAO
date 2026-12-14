@@ -1,6 +1,5 @@
 /**
  *  @file   CEC_SupplierAdmin.h
- *
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * More details can be found in:

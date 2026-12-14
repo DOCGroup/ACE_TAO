@@ -1,6 +1,5 @@
 /**
  *  @file    Process.h
- *
  *  @author Tim Harrison <harrison@cs.wustl.edu>
  */
 

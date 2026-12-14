@@ -1,6 +1,5 @@
 /**
  *  @file    Timer_List.h
- *
  *  @author Doug Schmidt
  */
 

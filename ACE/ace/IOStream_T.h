@@ -1,6 +1,5 @@
 /**
  *  @file    IOStream_T.h
- *
  *  @author James CE Johnson <jcej@lads.com>
  *  @author Jim Crossley <jim@lads.com>
  *

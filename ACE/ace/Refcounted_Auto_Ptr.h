@@ -1,6 +1,5 @@
 /**
  *  @file    Refcounted_Auto_Ptr.h
- *
  *  @author John Tucker <JTucker@infoglide.com>
  */
 

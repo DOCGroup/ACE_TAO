@@ -1,6 +1,5 @@
 /**
  *  @file StructuredEvent.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 #ifndef TAO_Notify_STRUCTUREDEVENT_H

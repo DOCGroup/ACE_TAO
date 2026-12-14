@@ -1,6 +1,5 @@
 /**
  *  @file    URL_Properties.h
- *
  *  @author Nanbor Wang
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file    Metrics_Cache.h
- *
  *  @author Chris Gill
  */
 

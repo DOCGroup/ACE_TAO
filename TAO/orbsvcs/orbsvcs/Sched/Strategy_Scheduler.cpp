@@ -1,6 +1,5 @@
 /**
  *  @file    Strategy_Scheduler.cpp
- *
  *  @author Chris Gill
  */
 

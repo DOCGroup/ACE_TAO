@@ -1,6 +1,5 @@
 /**
  *  @file    PG_Location_Hash.h
- *
  *  @author  Ossama Othman <ossama@uci.edu>
  */
 

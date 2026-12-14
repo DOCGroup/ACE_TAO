@@ -1,6 +1,5 @@
 /**
  *  @file    Remote_Name_Space.h
- *
  *  @author Prashant Jain
  */
 

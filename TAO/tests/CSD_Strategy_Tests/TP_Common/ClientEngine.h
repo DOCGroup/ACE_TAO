@@ -1,6 +1,5 @@
 /**
  *  @file    ClientEngine.h
- *
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
 

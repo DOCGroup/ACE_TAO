@@ -1,6 +1,5 @@
 /**
  *  @file   simple_test_i.h
- *
  *  @author  Priyanka Gontla <pgontla@ece.uci.edu>
  */
 

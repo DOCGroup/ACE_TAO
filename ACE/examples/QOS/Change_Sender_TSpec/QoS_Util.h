@@ -1,6 +1,5 @@
 /**
  *  @file    QoS_Util.h
- *
  *  @author Vishal Kachroo <vishal@cs.wustl.edu>
  */
 

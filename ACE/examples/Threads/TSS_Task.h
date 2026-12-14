@@ -1,6 +1,5 @@
 /**
  *  @file    TSS_Task.h
- *
  *  @author Prashant Jain and Doug Schmidt
  */
 

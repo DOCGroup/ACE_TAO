@@ -1,6 +1,5 @@
 /**
  *  @file    Svcconf_Handler.h
- *
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
 

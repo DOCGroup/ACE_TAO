@@ -1,6 +1,5 @@
 /**
  *  @file    Load_Balancing_Service.cpp
- *
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
 

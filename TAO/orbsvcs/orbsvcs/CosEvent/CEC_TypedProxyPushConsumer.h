@@ -1,6 +1,5 @@
 /**
  *  @file   CEC_TypedProxyPushConsumer.h
- *
  *  @author Jon Astle (jon@astle45.fsnet.co.uk)
  *
  *  Based on the untyped version by Carlos O'Ryan (coryan@cs.wustl.edu)

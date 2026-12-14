@@ -1,6 +1,5 @@
 /**
  * @file Thread_Semaphore.cpp
- *
  * @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

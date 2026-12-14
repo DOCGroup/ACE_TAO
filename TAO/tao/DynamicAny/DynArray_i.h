@@ -1,6 +1,5 @@
 /**
  *  @file    DynArray_i.h
- *
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 #ifndef TAO_DYNARRAY_I_H

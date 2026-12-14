@@ -1,6 +1,5 @@
 /**
  *  @file    Foo_C_Custom_ClientEngine.h
- *
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
 

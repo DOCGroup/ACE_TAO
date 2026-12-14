@@ -1,6 +1,5 @@
 /**
  *  @file    FIFO.h
- *
  *  @author Doug Schmidt
  */
 

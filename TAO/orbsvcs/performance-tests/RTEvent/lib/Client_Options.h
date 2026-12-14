@@ -1,6 +1,5 @@
 /**
  * @file Client_Options.h
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 

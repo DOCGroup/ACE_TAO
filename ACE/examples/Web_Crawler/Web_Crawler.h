@@ -1,6 +1,5 @@
 /**
  *  @file    Web_Crawler.h
- *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

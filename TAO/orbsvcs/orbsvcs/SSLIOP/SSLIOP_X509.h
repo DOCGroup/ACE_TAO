@@ -1,6 +1,5 @@
 /**
  *  @file   SSLIOP_X509.h
- *
  *  @author Ossama Othman <ossama@uci.edu>
  */
 

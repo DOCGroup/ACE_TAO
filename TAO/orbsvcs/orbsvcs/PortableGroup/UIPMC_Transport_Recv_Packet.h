@@ -1,6 +1,5 @@
 /**
  *  @file     UIPMC_Transport_Recv_Packet.h
- *
  *  @author Vladimir Zykov <vz@prismtech.com>
  */
 

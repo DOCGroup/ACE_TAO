@@ -1,6 +1,5 @@
 /**
  *  @file    LOCK_SOCK_Acceptor.h
- *
  *  @author James Hu and Irfan Pyarali
  */
 

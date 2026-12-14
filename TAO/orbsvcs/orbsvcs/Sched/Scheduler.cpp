@@ -1,6 +1,5 @@
 /**
  *  @file    Scheduler.cpp
- *
  *  @author David Levine
  */
 

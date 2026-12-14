@@ -1,6 +1,5 @@
 /**
  *  @file    DII_Arguments.h
- *
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file Incoming_Message_Queue.h
- *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
 

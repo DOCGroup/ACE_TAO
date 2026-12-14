@@ -1,6 +1,5 @@
 /**
  *  @file LifespanStrategyPersistent.h
- *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 #ifndef TAO_LIFESPANSTRATEGYPERSISTENT_H

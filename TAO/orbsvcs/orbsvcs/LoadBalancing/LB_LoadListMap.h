@@ -1,6 +1,5 @@
 /**
  *  @file    LB_LoadListMap.h
- *
  *  @author  Ossama Othman <ossama@uci.edu>
  */
 

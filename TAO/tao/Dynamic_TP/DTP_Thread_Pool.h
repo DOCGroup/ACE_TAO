@@ -1,6 +1,5 @@
 /**
  *  @file DTP_Thread_Pool.h
- *
  *  @author Irfan Pyarali
  *  @author Johnny Willemsen
  *  @author Phil Mesnier

@@ -1,6 +1,5 @@
 /**
  *  @file    QoS_Session_Impl.h
- *
  *  @author Vishal Kachroo <vishal@cs.wustl.edu>
  */
 

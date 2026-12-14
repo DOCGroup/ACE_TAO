@@ -1,6 +1,5 @@
 /**
  *  @file ZIOP_ORBInitializer.h
- *
 *  @author  Johnny Willemsen
  */
 

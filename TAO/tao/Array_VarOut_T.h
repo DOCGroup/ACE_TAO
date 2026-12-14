@@ -1,6 +1,5 @@
 /**
  *  @file    Array_VarOut_T.h
- *
  *  @author Jeff Parsons
  *  @author Johnny Willemsen
  */

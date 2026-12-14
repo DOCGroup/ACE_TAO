@@ -1,6 +1,5 @@
 /**
  * @file   LB_LoadManager.h
- *
  * @author Ossama Othman <ossama@uci.edu>
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file    SchedEntry.cpp
- *
  *  @author Chris Gill
  */
 

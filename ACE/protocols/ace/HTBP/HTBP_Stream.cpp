@@ -1,6 +1,5 @@
 /**
  *  @file    HTBP_Stream.cpp
- *
  *  @author Phil Mesnier, Priyanka Gontla
  */
 #include "HTBP_Stream.h"

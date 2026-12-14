@@ -1,6 +1,5 @@
 /**
  * @file Client_Options.cpp
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 

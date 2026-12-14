@@ -1,6 +1,5 @@
 /**
  *  @file   TruncatableS_impl.h
- *
  *  @author Boris Kolpackov <bosk@ipmce.ru>
  */
 

@@ -1,6 +1,5 @@
 /**
 *  @file    Topology_Object.h
-*
 *  @author Jonathan Pollack <pollack_j@ociweb.com>
 */
 

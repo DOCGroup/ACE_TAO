@@ -1,6 +1,5 @@
 /**
  *  @file    Scheduler_Utilities.h
- *
  *  @author  Chris Gill <cdgill@cs.wustl.edu>
  */
 

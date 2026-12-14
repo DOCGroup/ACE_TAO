@@ -1,6 +1,5 @@
 /**
  * @file Server_Timer.cpp
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
 #include "Server_Timer.h"

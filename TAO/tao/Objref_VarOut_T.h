@@ -1,6 +1,5 @@
 /**
  *  @file    Objref_VarOut_T.h
- *
  *  @author Jeff Parsons
  */
 

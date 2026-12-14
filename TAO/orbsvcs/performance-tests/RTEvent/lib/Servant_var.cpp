@@ -1,6 +1,5 @@
 /**
  * @file Servant_var.cpp
- *
  * @author Jody Hagins <jody@atdesk.com>
  * @author Carlos O'Ryan <coryan@uci.edu>
  */

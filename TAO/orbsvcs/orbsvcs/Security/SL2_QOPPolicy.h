@@ -1,6 +1,5 @@
 /**
  *  @file   SL2_QOPPolicy.h
- *
  *  @author Ossama Othman <ossama@uci.edu>
  */
 

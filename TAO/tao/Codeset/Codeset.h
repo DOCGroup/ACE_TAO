@@ -1,6 +1,5 @@
 /**
  *  @file    Codeset.h
- *
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
 

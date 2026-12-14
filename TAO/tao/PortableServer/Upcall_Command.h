@@ -1,6 +1,5 @@
 /**
  *  @file    Upcall_Command.h
- *
  *  @author Ossama Othman
  */
 #ifndef TAO_UPCALL_COMMAND_H

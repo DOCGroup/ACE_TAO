@@ -1,6 +1,5 @@
 /**
  *  @file   AnyS_impl.h
- *
  *  @author Boris Kolpackov <bosk@ipmce.ru>
  */
 

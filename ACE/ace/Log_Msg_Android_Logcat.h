@@ -1,6 +1,5 @@
 /**
  * @file Log_Msg_Android_Logcat.h
- *
  * @author Frederick Hornsey <hornseyf@objectcomputing.com>
  */
 

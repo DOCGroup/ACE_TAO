@@ -1,6 +1,5 @@
 /**
  *  @file    Read_Buffer.h
- *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Seth Widoff
  */

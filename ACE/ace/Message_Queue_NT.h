@@ -1,6 +1,5 @@
 /**
  *  @file    Message_Queue_NT.h
- *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file   FT_ProxyAdmin_T.h
- *
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 #ifndef FT_PROXYADMIN_H

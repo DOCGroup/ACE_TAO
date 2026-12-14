@@ -5,7 +5,6 @@
 
 /**
  * @file Event_Handler_Handle_Timeout_Upcall.h
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  *
  * Based on classes and files developed by Doug Schmidt, Darrell

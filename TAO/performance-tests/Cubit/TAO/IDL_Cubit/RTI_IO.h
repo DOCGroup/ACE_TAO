@@ -1,6 +1,5 @@
 /**
  *  @file    RTI_IO.h
- *
  *  @author Dave Meyer <dmeyer@std.saic.com>
  */
 

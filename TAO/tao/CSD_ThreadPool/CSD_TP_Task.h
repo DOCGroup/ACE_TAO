@@ -1,6 +1,5 @@
 /**
  *  @file    CSD_TP_Task.h
- *
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
 #ifndef TAO_CSD_TP_TASK_H

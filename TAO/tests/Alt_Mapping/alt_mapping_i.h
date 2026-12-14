@@ -1,6 +1,5 @@
 /**
  *  @file    alt_mapping_i.h
- *
  *  @author Jeff Parsons
  */
 

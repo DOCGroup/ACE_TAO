@@ -1,6 +1,5 @@
 /**
  * @file Test.idl
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
 #ifndef Test__idl_

@@ -1,6 +1,5 @@
 /**
  *  @file   SL2_EstablishTrustPolicy.h
- *
  *  @author Ossama Othman <ossama@uci.edu>
  */
 

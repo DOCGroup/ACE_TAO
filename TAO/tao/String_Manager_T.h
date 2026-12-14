@@ -1,6 +1,5 @@
 /**
  *  @file    String_Manager_T.h
- *
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

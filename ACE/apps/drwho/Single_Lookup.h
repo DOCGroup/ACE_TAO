@@ -1,6 +1,5 @@
 /**
  *  @file    Single_Lookup.h
- *
  *  @author Douglas C. Schmidt
  */
 

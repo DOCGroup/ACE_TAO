@@ -1,6 +1,5 @@
 /**
  * @file Constraint_Visitor.h
- *
  * @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

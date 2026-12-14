@@ -1,6 +1,5 @@
 /**
  *  @file    Condition_Attributes.h
- *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

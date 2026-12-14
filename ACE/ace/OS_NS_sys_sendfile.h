@@ -1,6 +1,5 @@
 /**
  *  @file    OS_NS_sys_sendfile.h
- *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

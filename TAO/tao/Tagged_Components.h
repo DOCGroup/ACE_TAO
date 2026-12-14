@@ -1,6 +1,5 @@
 /**
  *  @file   Tagged_Components.h
- *
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

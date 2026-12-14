@@ -1,6 +1,5 @@
 /**
  *  @file   FoxReactor.h
- *
  *  @author Dmitriy Nikitinskiy <nick@bel.ru>
  *  @author Based in part in the ACE_XtReactor implementation by
  *  @author Eric C. Newton's <ecn@clark.net>

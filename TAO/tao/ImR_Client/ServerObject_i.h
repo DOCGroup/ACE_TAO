@@ -1,6 +1,5 @@
 /**
  *  @file    ServerObject_i.h
- *
  *  @author  Darrell Brunsch
  *  @author  Irfan Pyarali
  */

@@ -1,6 +1,5 @@
 /**
  *  @file   Security_Current_Impl.h
- *
  *  @author Ossama Othman <ossama@uci.edu>
  */
 

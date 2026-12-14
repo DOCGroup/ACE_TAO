@@ -1,6 +1,5 @@
 /**
  *  @file   SHMIOP_Connection_Handler.h
- *
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
 

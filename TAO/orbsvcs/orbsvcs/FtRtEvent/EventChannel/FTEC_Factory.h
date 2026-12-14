@@ -1,6 +1,5 @@
 /**
  *  @file   FTEC_Factory.h
- *
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 #ifndef FTEC_FACTORY_H

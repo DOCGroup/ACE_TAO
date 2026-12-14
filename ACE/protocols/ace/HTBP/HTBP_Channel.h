@@ -1,6 +1,5 @@
 /**
  *  @file    HTBP_Channel.h
- *
  *  @author Phil Mesnier, Priyanka Gontla
  */
 

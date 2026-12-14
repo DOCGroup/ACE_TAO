@@ -1,6 +1,5 @@
 /**
  *  @file    Log_Msg_NT_Event_Log.h
- *
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
 

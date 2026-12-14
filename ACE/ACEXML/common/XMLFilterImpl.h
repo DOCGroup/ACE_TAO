@@ -1,6 +1,5 @@
 /**
  *  @file    XMLFilterImpl.h
- *
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
 #ifndef ACEXML_XMLFILTERIMPL_H

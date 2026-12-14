@@ -1,6 +1,5 @@
 /**
  *  @file Refcounted_ObjectKey.h
- *
  *  @author Balachandran Natarajan <bala@dre.vanderbilt.edu>
  */
 

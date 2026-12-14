@@ -1,6 +1,5 @@
 /**
  *  @file    Comm_Manager.h
- *
  *  @author Douglas C. Schmidt
  */
 

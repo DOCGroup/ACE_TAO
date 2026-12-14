@@ -1,6 +1,5 @@
 /**
  *  @file    ParserContext.h
- *
  *  @author Krishnakumar B <kitty@cs.wustl.edu>
  */
 

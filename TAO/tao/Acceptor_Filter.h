@@ -1,6 +1,5 @@
 /**
  *  @file    Acceptor_Filter.h
- *
  *  @author Marina Spivak (marina@cs.wustl.edu)
  *  @author Carlos O'Ryan (coryan@uci.edu)
  */

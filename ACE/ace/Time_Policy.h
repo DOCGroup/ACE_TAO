@@ -2,7 +2,6 @@
 #define ACE_TIME_POLICY_H
 /**
  *  @file Time_Policy.h
- *
  *  @author Carlos O'Ryan <coryan@atdesk.com>
  *  @author Martin Corino <mcorino@remedy.nl>
  */

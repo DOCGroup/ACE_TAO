@@ -1,6 +1,5 @@
 /**
  *  @file    SOCK_SEQPACK_Connector.h
- *
  *  @author  Patrick J. Lardieri <plardier@atl.lmco.com>
  *  @author  Gaurav Naik, Lockheed Martin ATL
  *  @author  based on SOCK_STREAM_Connector

@@ -1,6 +1,5 @@
 /**
  *  @file    DynSched.cpp
- *
  *  @author Chris Gill
  */
 

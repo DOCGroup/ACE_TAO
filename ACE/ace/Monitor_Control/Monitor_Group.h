@@ -1,6 +1,5 @@
 /**
  * @file Monitor_Group.h
- *
  * @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file    Log_Msg_Callback.h
- *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

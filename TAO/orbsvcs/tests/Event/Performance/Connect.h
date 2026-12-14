@@ -1,6 +1,5 @@
 /**
  *  @file   Connect.h
- *
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

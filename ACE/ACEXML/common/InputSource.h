@@ -1,6 +1,5 @@
 /**
  *  @file    InputSource.h
- *
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
 

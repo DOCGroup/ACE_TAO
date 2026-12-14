@@ -1,6 +1,5 @@
 /**
  *  @file   EC_Busy_Lock.h
- *
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and

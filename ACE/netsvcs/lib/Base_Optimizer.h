@@ -1,6 +1,5 @@
 /**
  *  @file    Base_Optimizer.h
- *
  *  @author Per Andersson.
  */
 

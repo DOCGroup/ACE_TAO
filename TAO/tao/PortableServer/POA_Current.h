@@ -1,6 +1,5 @@
 /**
  *  @file    POA_Current.h
- *
  *  @author Irfan Pyarali
  */
 #ifndef TAO_POA_CURRENT_H

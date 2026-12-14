@@ -1,6 +1,5 @@
 /**
  *  @file    Log_Msg_IPC.h
- *
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file    Transport_Mux_Strategy.h
- *
  *  @author  Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
 

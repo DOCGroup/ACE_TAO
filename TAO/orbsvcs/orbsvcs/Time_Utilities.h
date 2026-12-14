@@ -1,6 +1,5 @@
 /**
  *  @file    Time_Utilities.h
- *
  *  @author  David Levine <levine@cs.wustl.edu>
  */
 

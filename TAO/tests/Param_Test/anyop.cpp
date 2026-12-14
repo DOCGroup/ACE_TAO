@@ -1,6 +1,5 @@
 /**
  *  @file   anyop.cpp
- *
  *  @author Carlos O'Ryan
  */
 

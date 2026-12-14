@@ -1,6 +1,5 @@
 /**
  *  @file ProxyPushConsumer.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 

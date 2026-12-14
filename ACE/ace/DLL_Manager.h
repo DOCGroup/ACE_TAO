@@ -1,6 +1,5 @@
 /**
  *  @file    DLL_Manager.h
- *
  *  @author Don Hinton <dhinton@ieee.org>
  */
 

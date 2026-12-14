@@ -1,6 +1,5 @@
 /**
  * @file Monitor_Control_Action.h
- *
  * @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

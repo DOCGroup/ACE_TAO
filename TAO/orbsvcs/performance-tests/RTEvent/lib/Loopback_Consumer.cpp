@@ -1,6 +1,5 @@
 /**
  * @file Loopback_Consumer.cpp
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 

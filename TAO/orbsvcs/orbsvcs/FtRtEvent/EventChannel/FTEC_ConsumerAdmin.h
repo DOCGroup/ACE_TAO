@@ -1,6 +1,5 @@
 /**
  *  @file   FTEC_ConsumerAdmin.h
- *
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 #ifndef TAO_FTEC_CONSUMERADMIN_H

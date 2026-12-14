@@ -1,6 +1,5 @@
 /**
  *  @file    Free_List.h
- *
  *  @author Darrell Brunsch (brunsch@cs.wustl.edu)
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file   Invocation_Retry_Params.h
- *
  *  @author Byron Harris (harrisb@ociweb.com)
  */
 

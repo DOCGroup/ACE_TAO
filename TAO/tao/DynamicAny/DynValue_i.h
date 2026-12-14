@@ -1,6 +1,5 @@
 /**
  *  @file    DynValue_i.h
- *
  *  @author simon dot massey at prismtech dot com
  */
 #ifndef TAO_DYNVALUE_I_H

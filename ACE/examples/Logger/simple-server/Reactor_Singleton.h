@@ -1,6 +1,5 @@
 /**
  *  @file    Reactor_Singleton.h
- *
  *  @author Doug Schmidt
  */
 

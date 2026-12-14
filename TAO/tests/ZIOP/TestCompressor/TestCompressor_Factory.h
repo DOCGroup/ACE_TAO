@@ -1,6 +1,5 @@
 /**
  *  @file   TestCompressor_Factory.h
- *
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 #ifndef TAO_TESTCOMPRESSOR_FACTORY_H

@@ -1,6 +1,5 @@
 /**
  *  @file Buffering_Strategy.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 

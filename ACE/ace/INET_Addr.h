@@ -1,6 +1,5 @@
 /**
  *  @file    INET_Addr.h
- *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

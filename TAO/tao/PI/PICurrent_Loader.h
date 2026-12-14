@@ -1,6 +1,5 @@
 /**
  *  @file    PICurrent_Loader.h
- *
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

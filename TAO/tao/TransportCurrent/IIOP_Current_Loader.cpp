@@ -1,6 +1,5 @@
 /**
  * @file IIOP_Current_Loader.cpp
- *
  * @author Iliyan Jeliazkov <iliyan@ociweb.com>
  */
 

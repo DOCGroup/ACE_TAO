@@ -1,6 +1,5 @@
 /**
  *  @file   CEC_TypedEventChannel.h
- *
  *  @author Jon Astle (jon@astle45.fsnet.co.uk)
  *
  * A new implementation of the COS Typed Event Channel, based on

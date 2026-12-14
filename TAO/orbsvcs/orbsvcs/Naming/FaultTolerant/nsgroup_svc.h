@@ -1,6 +1,5 @@
 /**
  *  @file nsgroup_svc.h
- *
  *  @author Phillip LaBanca <labancap@ociweb.com>
  */
 

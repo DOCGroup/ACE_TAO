@@ -1,6 +1,5 @@
 /**
  *  @file    HTTP_Response.h
- *
  *  @author James Hu
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file    Shared_Memory_SV.h
- *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file   System_Time_Policy_Strategy.h
- *
  *  @author Martin Corino <mcorino@remedy.nl>
  */
 

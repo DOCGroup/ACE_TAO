@@ -1,6 +1,5 @@
 /**
  *  @file    Timeprobe.h
- *
  *  @author Irfan Pyarali
  *
  * If users want to use time probes, the ACE_COMPILE_TIMEPROBES

@@ -1,6 +1,5 @@
 /**
  *  @file   IIOP_SSL_Connection_Handler.h
- *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

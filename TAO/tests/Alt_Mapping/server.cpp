@@ -1,6 +1,5 @@
 /**
  *  @file    server.cpp
- *
  *  @author Jeff Parsons
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file Resume_Handle.h
- *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
 

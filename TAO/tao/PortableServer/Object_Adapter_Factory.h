@@ -1,6 +1,5 @@
 /**
  *  @file    Object_Adapter_Factory.h
- *
  *  @author Irfan Pyarali
  */
 #ifndef TAO_OBJECT_ADAPTER_FACTORY_H

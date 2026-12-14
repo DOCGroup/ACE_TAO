@@ -1,6 +1,5 @@
 /**
  *  @file    HTBP_Session.h
- *
  *  @author Phil Mesnier
  */
 

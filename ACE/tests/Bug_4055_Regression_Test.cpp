@@ -1,6 +1,5 @@
 /**
  *  @file    Bug_4055_Regression_Test.cpp
- *
  *  @author Johnny Willemsen  (jwillemsen@remedy.nl)
  */
 

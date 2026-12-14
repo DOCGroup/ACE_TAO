@@ -1,6 +1,5 @@
 /**
  *  @file   CC_LockSet.cpp
- *
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file   Logger_i.h
- *
  *  @author Marina Spivak <marina@cs.wustl.edu>
  *  @author Sergio Flores-Gaitan <sergio@cs.wustl.edu>
  *  @author and Matthew Braun <mjb2@cec.wustl.edu>

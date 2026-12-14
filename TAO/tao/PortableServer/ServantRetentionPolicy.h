@@ -1,6 +1,5 @@
 /**
  *  @file ServantRetentionPolicy.h
- *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 #ifndef TAO_PORTABLESERVER_SERVANTRETENTIONPOLICY_H

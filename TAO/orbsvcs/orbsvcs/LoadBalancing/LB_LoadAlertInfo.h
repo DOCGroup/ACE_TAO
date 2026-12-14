@@ -1,6 +1,5 @@
 /**
  *  @file    LB_LoadAlertInfo.h
- *
  *  @author  Ossama Othman <ossama@uci.edu>
  */
 

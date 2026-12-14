@@ -1,6 +1,5 @@
 /**
  *  @file RTScheduler_Initializer.h
- *
  *  @author Yamuna Krishnamurthy <yamuna@oomworks.com>
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file     UIPMC_Mcast_Connection_Handler.h
- *
  *  @author Vadym Ridosh <vridosh@prismtech.com>
  */
 

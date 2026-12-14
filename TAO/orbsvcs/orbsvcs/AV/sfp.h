@@ -1,6 +1,5 @@
 /**
  *  @file  sfp.h
- *
  *  @author  Nagarajan Surendran <naga@cs.wustl.edu>
  */
 

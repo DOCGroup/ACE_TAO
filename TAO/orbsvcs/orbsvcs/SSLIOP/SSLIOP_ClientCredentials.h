@@ -1,6 +1,5 @@
 /**
  * @file SSLIOP_ClientCredentials.h
- *
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

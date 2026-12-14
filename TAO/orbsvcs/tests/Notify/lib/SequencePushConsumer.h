@@ -1,6 +1,5 @@
 /**
  *  @file SequencePushConsumer.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 

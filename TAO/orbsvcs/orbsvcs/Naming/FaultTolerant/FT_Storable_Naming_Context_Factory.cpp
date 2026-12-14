@@ -1,6 +1,5 @@
 /**
  * @file   FT_Storable_Naming_Context_Factory.cpp
- *
  * @author Kevin Stanley <stanleyk@ociweb.com>
  */
 

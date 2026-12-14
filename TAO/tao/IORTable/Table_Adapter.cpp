@@ -1,6 +1,5 @@
 /**
  * @file Table_Adapter.cpp
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 

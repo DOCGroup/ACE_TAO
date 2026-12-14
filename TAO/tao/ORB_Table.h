@@ -1,6 +1,5 @@
 /**
  *  @file     ORB_Table.h
- *
  *  @author Ossama Othman
  *  @author Carlos O'Ryan
  */

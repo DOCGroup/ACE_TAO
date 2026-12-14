@@ -1,6 +1,5 @@
 /**
  *  @file    pre.h
- *
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  *
  *  This file saves the original alignment rules and changes the alignment

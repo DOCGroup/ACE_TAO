@@ -1,6 +1,5 @@
 /**
  * @file Peer_Base.h
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 

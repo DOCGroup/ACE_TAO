@@ -1,6 +1,5 @@
 /**
  *  @file    SSL_Context.h
- *
  *  @author Carlos O'Ryan <coryan@ece.uci.edu>
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */

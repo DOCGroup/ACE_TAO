@@ -1,6 +1,5 @@
 /**
  *  @file   ECG_Mcast_Gateway.h
- *
  *  @author Marina Spivak (marina@atdesk.com)
  */
 

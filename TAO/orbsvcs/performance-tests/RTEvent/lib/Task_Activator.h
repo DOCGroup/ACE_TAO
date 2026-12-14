@@ -1,6 +1,5 @@
 /**
  * @file Task_Activator.h
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 

@@ -1,6 +1,5 @@
 /**
  * @file HTTP_IOStream.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

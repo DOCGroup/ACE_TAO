@@ -1,6 +1,5 @@
 /**
  *  @file    Service_Repository.h
- *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

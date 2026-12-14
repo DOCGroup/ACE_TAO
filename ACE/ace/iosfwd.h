@@ -1,6 +1,5 @@
 /**
  *  @file    iosfwd.h
- *
  *  @author Irfan Pyarali
  *
  *  This file contains the portability ugliness for the Standard C++

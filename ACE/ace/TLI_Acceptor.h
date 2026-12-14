@@ -1,6 +1,5 @@
 /**
  *  @file    TLI_Acceptor.h
- *
  *  @author Doug Schmidt
  */
 

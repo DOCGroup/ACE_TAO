@@ -1,6 +1,5 @@
 /**
  *  @file     FT_ServerPolicyFactory.h
- *
  *  @author  Bala Natarajan <bala@cs.wustl.edu>
  */
 

@@ -1,6 +1,5 @@
 /**
  * @file ECG_Adapters.h
- *
  * @author Marina Spivak <marina@atdesk.com>
  *
  * Define interfaces ECG Receivers and Mcast and UDP handlers can use

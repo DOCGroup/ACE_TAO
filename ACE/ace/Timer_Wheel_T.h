@@ -1,6 +1,5 @@
 /**
  *  @file    Timer_Wheel_T.h
- *
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
 

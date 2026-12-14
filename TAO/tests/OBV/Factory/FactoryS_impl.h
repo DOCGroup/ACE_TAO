@@ -1,6 +1,5 @@
 /**
  *  @file   FactoryS_impl.h
- *
  *  @author Boris Kolpackov <bosk@ipmce.ru>
  */
 

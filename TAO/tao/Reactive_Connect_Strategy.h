@@ -1,6 +1,5 @@
 /**
  *  @file Reactive_Connect_Strategy.h
- *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file   Service_Context_Handler_Registry.h
- *
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

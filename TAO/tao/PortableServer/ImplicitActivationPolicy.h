@@ -1,6 +1,5 @@
 /**
  *  @file ImplicitActivationPolicy.h
- *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 #ifndef TAO_PORTABLESERVER_IMPLICITACTIVATIONPOLICY_H

@@ -1,6 +1,5 @@
 /**
  *  @file    Hash_Map_Manager_T.cpp
- *
  *  @author Douglas C. Schmidt <schmidt@cse.wustl.edu>
  */
 

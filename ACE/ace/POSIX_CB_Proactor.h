@@ -1,6 +1,5 @@
 /**
  *  @file    POSIX_CB_Proactor.h
- *
  *  @author Alexander Libman <alibman@ihug.com.au>
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file    CSD_TP_Remote_Request.h
- *
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
 #ifndef TAO_CSD_TP_REMOTE_REQUEST_H

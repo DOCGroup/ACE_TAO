@@ -1,6 +1,5 @@
 /**
  *  @file    IFR_Service.h
- *
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

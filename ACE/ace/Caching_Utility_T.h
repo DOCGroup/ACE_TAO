@@ -1,6 +1,5 @@
 /**
  *  @file    Caching_Utility_T.h
- *
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
 

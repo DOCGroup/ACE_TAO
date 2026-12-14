@@ -1,6 +1,5 @@
 /**
  * @file HTTPS_Context.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

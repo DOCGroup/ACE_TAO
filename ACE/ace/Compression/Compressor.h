@@ -1,6 +1,5 @@
 /**
  *  @file   Compressor.h
- *
  *  @author ACE version by
  *  @author Derek Dominish <derek.dominish@dsto.defence.gov.au>
  */

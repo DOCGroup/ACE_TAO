@@ -1,6 +1,5 @@
 /**
  *  @file    receiver.cpp
- *
  *  @author Vishal Kachroo <vishal@cs.wustl.edu>
  */
 

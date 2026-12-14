@@ -1,6 +1,5 @@
 /**
  *  @file   ast_visitor_tmpl_module_inst.cpp
- *
  *  @author Jeff Parsons
  */
 

@@ -1,6 +1,5 @@
 /**
  * @file CPU_Load_Monitor.h
- *
  * @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

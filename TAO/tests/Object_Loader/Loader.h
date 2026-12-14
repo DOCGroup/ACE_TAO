@@ -1,6 +1,5 @@
 /**
  *  @file   Loader.h
- *
  *  @author Carlos O'Ryan
  */
 

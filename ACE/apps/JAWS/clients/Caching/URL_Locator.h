@@ -1,6 +1,5 @@
 /**
  *  @file    URL_Locator.h
- *
  *  @author Nanbor Wang
  */
 

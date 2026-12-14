@@ -1,6 +1,5 @@
 /**
  *  @file    Concurrency_Utils.cpp
- *
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
 

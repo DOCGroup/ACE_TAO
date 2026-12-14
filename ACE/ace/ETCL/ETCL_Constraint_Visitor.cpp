@@ -1,6 +1,5 @@
 /**
  * @file ETCL_Constraint_Visitor.cpp
- *
  * @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

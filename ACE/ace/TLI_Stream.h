@@ -1,6 +1,5 @@
 /**
  *  @file    TLI_Stream.h
- *
  *  @author Doug Schmidt
  */
 

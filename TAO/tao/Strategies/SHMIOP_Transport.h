@@ -1,6 +1,5 @@
 /**
  *  @file   SHMIOP_Transport.h
- *
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */

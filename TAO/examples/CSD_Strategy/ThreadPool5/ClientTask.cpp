@@ -1,6 +1,5 @@
 /**
  *  @file    ClientTask.cpp
- *
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
 

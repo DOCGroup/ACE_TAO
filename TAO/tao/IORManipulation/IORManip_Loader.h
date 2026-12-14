@@ -1,6 +1,5 @@
 /**
  *  @file    IORManip_Loader.h
- *
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
 

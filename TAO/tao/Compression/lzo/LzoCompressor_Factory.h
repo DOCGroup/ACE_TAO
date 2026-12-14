@@ -1,6 +1,5 @@
 /**
  *  @file   LzoCompressor_Factory.h
- *
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

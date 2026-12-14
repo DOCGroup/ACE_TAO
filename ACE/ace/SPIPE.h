@@ -1,6 +1,5 @@
 /**
  *  @file    SPIPE.h
- *
  *  @author Doug Schmidt
  */
 

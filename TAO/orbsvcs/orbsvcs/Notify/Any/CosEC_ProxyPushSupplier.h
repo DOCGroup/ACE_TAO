@@ -1,6 +1,5 @@
 /**
  *  @file CosEC_ProxyPushSupplier.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 

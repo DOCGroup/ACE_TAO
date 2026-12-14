@@ -1,6 +1,5 @@
 /**
  *  @file  Base_Transport_Property.h
- *
  *  @author Bala Natarajan <bala@cs.wustl.edu>
  */
 

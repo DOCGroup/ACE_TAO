@@ -1,6 +1,5 @@
 /**
  *  @file    params.h
- *
  *  @author Chris Cleeland
  */
 

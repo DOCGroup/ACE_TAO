@@ -1,6 +1,5 @@
 /**
  *  @file   ESF_Shutdown_Proxy.h
- *
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  *  http://doc.ece.uci.edu/~coryan/EC/index.html

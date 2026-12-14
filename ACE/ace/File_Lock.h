@@ -1,6 +1,5 @@
 /**
  *  @file    File_Lock.h
- *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

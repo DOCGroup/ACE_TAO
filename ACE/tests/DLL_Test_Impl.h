@@ -1,6 +1,5 @@
 /**
  *  @file    DLL_Test_Impl.h
- *
  *  @author  Kirthika Parameswaran  <kirthika@cs.wustl.edu>
  */
 

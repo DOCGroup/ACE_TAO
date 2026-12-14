@@ -1,6 +1,5 @@
 /**
  *  @file   Acceptor_Impl.h
- *
  *  @author Carlos O'Ryan <coryan@cs.wustl.edu>
  *  @author Ossama Othman <othman@cs.wustl.edu>
  */

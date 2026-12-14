@@ -1,6 +1,5 @@
 /**
  *  @file    UIPMC_Wait_Never.h
- *
  *  @author  Frank Hunleth <fhunleth@cs.wustl.edu>
  */
 

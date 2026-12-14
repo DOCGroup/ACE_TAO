@@ -1,6 +1,5 @@
 /**
  * @file test_i.h
- *
  * @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

@@ -1,6 +1,5 @@
 /**
  * @file HTTP_BasicAuthentication.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

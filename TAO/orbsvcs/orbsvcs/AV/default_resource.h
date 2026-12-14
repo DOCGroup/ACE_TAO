@@ -1,6 +1,5 @@
 /**
  *  @file   default_resource.h
- *
  *  @author Yamuna Krishnamurthy
  */
 

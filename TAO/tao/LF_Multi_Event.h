@@ -1,6 +1,5 @@
 /**
  *  @file LF_Multi_Event.h
- *
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
 

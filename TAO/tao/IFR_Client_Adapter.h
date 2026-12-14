@@ -1,6 +1,5 @@
 /**
  *  @file    IFR_Client_Adapter.h
- *
  *  @author  Jeff Parsons <parsons@cs.wustl.edu>
  */
 

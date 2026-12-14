@@ -1,6 +1,5 @@
 /**
  *  @file    Event.h
- *
  *  @author Doug Schmidt
  */
 

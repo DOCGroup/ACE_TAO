@@ -1,6 +1,5 @@
 /**
  *  @file    Activation_Queue.h
- *
  *  @author Andres Kruse <Andres.Kruse@cern.ch>
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */

@@ -1,6 +1,5 @@
 /**
  *  @file    ContentHandler_Test.cpp
- *
  *  @author Steve Huston  <shuston@riverace.com>
  */
 

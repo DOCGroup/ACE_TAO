@@ -1,6 +1,5 @@
 /**
  * @file Bytes_Sent_Monitor.h
- *
  * @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

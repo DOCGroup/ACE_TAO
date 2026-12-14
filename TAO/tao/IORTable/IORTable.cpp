@@ -1,6 +1,5 @@
 /**
  * @file IORTable.cpp
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 #include "tao/IORTable/IORTable.h"

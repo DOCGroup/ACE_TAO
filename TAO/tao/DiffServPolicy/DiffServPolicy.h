@@ -1,6 +1,5 @@
 /**
  *  @file   DiffServPolicy.h
- *
  *  @author  Jaiganesh Balasubramanian <jai@dre.vanderbilt.edu>
  *           Johnny Willemsen <jwillemsen@remedy.nl>
  */

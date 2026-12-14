@@ -1,6 +1,5 @@
 /**
  * @file HTTP_Header.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

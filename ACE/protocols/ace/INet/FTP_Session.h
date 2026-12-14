@@ -1,6 +1,5 @@
 /**
  * @file FTP_Session.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

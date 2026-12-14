@@ -1,6 +1,5 @@
 /**
  *  @file   XML_Codecs.h
- *
  *  @author Krishnakumar B <kitty@cs.wustl.edu>
  *
  *  XML_Codecs is a generic wrapper for various encoding and decoding

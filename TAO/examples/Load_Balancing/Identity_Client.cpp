@@ -1,6 +1,5 @@
 /**
  *  @file    Identity_Client.cpp
- *
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
 

@@ -1,6 +1,5 @@
 /**
  *  @file   DIOP_Transport.h
- *
  *  @author  Michael Kircher
  */
 

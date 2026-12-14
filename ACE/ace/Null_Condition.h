@@ -1,6 +1,5 @@
 /**
  *  @file    Null_Condition.h
- *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

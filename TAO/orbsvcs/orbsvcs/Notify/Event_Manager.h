@@ -1,6 +1,5 @@
 /**
  *  @file Event_Manager.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 

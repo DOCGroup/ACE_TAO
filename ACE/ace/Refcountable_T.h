@@ -1,6 +1,5 @@
 /**
  *  @file   Refcountable_T.h
- *
  * @author Doug Schmidt
  * @author Johnny Willemsen
  */

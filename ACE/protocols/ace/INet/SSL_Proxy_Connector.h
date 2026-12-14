@@ -1,6 +1,5 @@
 /**
  * @file SSL_Proxy_Connector.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

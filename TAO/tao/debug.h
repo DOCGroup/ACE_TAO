@@ -1,6 +1,5 @@
 /**
  *  @file debug.h
- *
  *  @author DOC Group
  */
 

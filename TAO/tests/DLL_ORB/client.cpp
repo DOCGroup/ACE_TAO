@@ -1,6 +1,5 @@
 /**
  * @file client.cpp
- *
  * @author Ossama Othman <ossama@uci.edu>
  */
 

@@ -1,6 +1,5 @@
 /**
  * @file Implicit_Deactivator.cpp
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 
