@@ -41,7 +41,6 @@ class TAO_RTCORBA_Export TAO_Priority_Mapping_Manager :
   public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   explicit TAO_Priority_Mapping_Manager (RTCORBA::PriorityMapping * mapping);
 
   ///
@@ -54,7 +53,8 @@ public:
   using _ptr_type = TAO_Priority_Mapping_Manager_ptr;
   using _var_type = TAO_Priority_Mapping_Manager_var;
 
-  // the static operations
+  /// @name Static operations
+  /// @{
   static TAO_Priority_Mapping_Manager_ptr _duplicate (TAO_Priority_Mapping_Manager_ptr obj);
   static TAO_Priority_Mapping_Manager_ptr _narrow (CORBA::Object_ptr obj);
 
@@ -62,6 +62,7 @@ public:
     {
       return nullptr;
     }
+  /// @}
 
   const char* _interface_repository_id () const override;
 
@@ -84,10 +85,10 @@ class TAO_RTCORBA_Export TAO_Priority_Mapping_Manager_var
   : private TAO_Base_var
 {
 public:
-  TAO_Priority_Mapping_Manager_var (); // default constructor
+  TAO_Priority_Mapping_Manager_var ();
   TAO_Priority_Mapping_Manager_var (TAO_Priority_Mapping_Manager_ptr);
   TAO_Priority_Mapping_Manager_var (const TAO_Priority_Mapping_Manager_var &); // copy constructor
-  ~TAO_Priority_Mapping_Manager_var (); // destructor
+  ~TAO_Priority_Mapping_Manager_var ();
 
   TAO_Priority_Mapping_Manager_var &operator= (TAO_Priority_Mapping_Manager_ptr);
   TAO_Priority_Mapping_Manager_var &operator= (const TAO_Priority_Mapping_Manager_var &);
@@ -102,8 +103,8 @@ public:
   TAO_Priority_Mapping_Manager_ptr _retn ();
   TAO_Priority_Mapping_Manager_ptr ptr () const;
 
-  // Hooks used by template sequence and object manager classes
-  // for non-defined forward declared interfaces.
+  /// Hooks used by template sequence and object manager classes for
+  /// forward-declared interfaces.
   static TAO_Priority_Mapping_Manager_ptr duplicate (TAO_Priority_Mapping_Manager_ptr);
   static void release (TAO_Priority_Mapping_Manager_ptr);
   static TAO_Priority_Mapping_Manager_ptr nil ();

@@ -1,17 +1,13 @@
-
-//=============================================================================
 /**
  *  @file    UPIPE_SAP_Test.cpp
  *
- *    This is a test that uses <ACE_UPIPE_SAP> and <ACE_Thread> for
+ *    This is a test that uses @c ACE_UPIPE_SAP and @c ACE_Thread for
  *    intra-process communication.
  *
  *  @author Gerhard Lenzer <Gerhard.Lenzer@med.siemens.de>
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author and Prashant Jain <pjain@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/Stream.h"

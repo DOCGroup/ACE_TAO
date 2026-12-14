@@ -375,16 +375,12 @@ test_longlong_seq (const CORBA::Object_var object)
                                          stats.samples_count ());
 }
 
-
-// The main() function starts here
-
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   int priority =
     (ACE_Sched_Params::priority_min (ACE_SCHED_FIFO)
      + ACE_Sched_Params::priority_max (ACE_SCHED_FIFO)) / 2;
-  // Enable FIFO scheduling
 
   if (ACE_OS::sched_params (ACE_Sched_Params (ACE_SCHED_FIFO,
                                               priority,

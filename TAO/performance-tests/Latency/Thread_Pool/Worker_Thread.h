@@ -13,7 +13,7 @@ public:
   /// Constructor
   Worker_Thread (CORBA::ORB_ptr orb);
 
-  // = The service method
+  /// The service method
   virtual int svc ();
 
 private:

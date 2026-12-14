@@ -37,7 +37,6 @@ namespace CORBA
 class TAO_IORManip_Export TAO_IORManip_Filter
 {
 public:
-  /// Constructor.
   TAO_IORManip_Filter ();
 
   /// Destructor.

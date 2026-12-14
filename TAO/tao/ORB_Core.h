@@ -178,9 +178,9 @@ public:
    * other components transparently.
    */
   /// Accessor to the POA current.
-  //@{
+  /// @{
   CORBA::Object_ptr poa_current();
-  //@}
+  /// @}
 
   /// Get the connector registry
   TAO_Connector_Registry *connector_registry ();
@@ -221,7 +221,7 @@ public:
   TAO_Adapter_Registry &adapter_registry ();
 
   /// @name Collocation Strategies as configured by the user
-  //@{
+  /// @{
   enum
   {
     /// Indicate object should refer to ORB for either one of the
@@ -241,7 +241,7 @@ public:
   };
 
   /// Set/get the collocation flags
-  //@{
+  /// @{
   void optimize_collocation_objects (CORBA::Boolean opt);
   CORBA::Boolean optimize_collocation_objects () const;
 
@@ -249,7 +249,7 @@ public:
   CORBA::Boolean use_global_collocation () const;
 
   CORBA::ULong get_collocation_strategy () const;
-  //@}
+  /// @}
 
   /// Get the adapter named "RootPOA" and cache the result, this is an
   /// optimization for the POA.
@@ -263,7 +263,8 @@ public:
    * instances to which the return pointers are stored in the Service
    * Repository.
    */
-  //@{
+  /// @{
+
   /// Returns pointer to the resource factory.
   TAO_Resource_Factory *resource_factory ();
 
@@ -291,7 +292,7 @@ public:
   /// Returns a pointer to the endpoint selector factory.
   TAO_Endpoint_Selector_Factory *endpoint_selector_factory ();
 
-  //@}
+  /// @}
 
   /// Sets the value of TAO_ORB_Core::resource_factory_
   static void set_resource_factory (const char *resource_factory_name);
@@ -429,10 +430,10 @@ public:
    * on the heap and/or as class members; we need to investigate the
    * tradeoffs and take a decision.
    */
-  //@{
+  /// @{
   CORBA::Environment *default_environment () const;
   void default_environment (CORBA::Environment*);
-  //@}
+  /// @}
 
 #if (TAO_HAS_CORBA_MESSAGING == 1)
 
@@ -451,6 +452,7 @@ public:
    * The timeout hook is used to determine if the timeout policy is
    * set and with what value.  If the ORB is compiled without support
    * for Messaging this feature does not take effect
+   * @param stub The object stub whose policies are checked.
    * \param has_timeout returns 0 if there is no timeout policy set.
    * \param time_value returns the timeout value in effect for the object,
    * thread and current ORB.
@@ -472,6 +474,7 @@ public:
    * The timeout hook is used to determine if the timeout policy is
    * set and with what value.  If the ORB is compiled without support
    * for Messaging this feature does not take effect
+   * @param stub The object stub whose policies are checked.
    * \param has_timeout returns 0 if there is no timeout policy set.
    * \param time_value returns the timeout value in effect for the object,
    * thread and current ORB.
@@ -609,7 +612,7 @@ public:
   /// Initialize a new object, use the adapter registry to initialize a
   /// collocated object, if not possible then initialize a regular
   /// object.
-  /// NOTE: Why would this method be required? The answer is if the
+  /// @note Why would this method be required? The answer is if the
   /// user decides to use lazy initialization of CORBA object, then
   /// this is the route that we have to take to do the
   /// initialization.
@@ -624,10 +627,10 @@ public:
   const char *orbid () const;
 
   /// Set/Get the IOR of the Implementation Repository service.
-  //@{
+  /// @{
   CORBA::Object_ptr implrepo_service ();
   void implrepo_service (const CORBA::Object_ptr ir);
-  //@}
+  /// @}
 
   /// Do we attempt to register with the Implementation Repository
   CORBA::Boolean use_implrepo ();
@@ -670,7 +673,7 @@ public:
   CORBA::Object_ptr resolve_monitor ();
 
   /// Resolve an initial reference via the -ORBInitRef and
-  // -ORBDefaultInitRef options.
+  /// -ORBDefaultInitRef options.
   CORBA::Object_ptr resolve_rir (const char *name);
 
 #if defined (TAO_HAS_CORBA_MESSAGING) && TAO_HAS_CORBA_MESSAGING != 0
@@ -707,12 +710,12 @@ public:
    * hooks would be used to call back on the services or other
    * features that are dynamically loaded.
    */
-  //@{
+  /// @{
   /**
    * The loaded service in the ORB_Core would determine if the profile
    * selection is going to be made by the services or not. If the
    * services do make the selection they would return the selected
-   * profile through <profile>.
+   * profile through @a profile.
    */
   CORBA::Boolean service_profile_selection (const TAO_MProfile &mprofile,
                                             TAO_Profile  *&profile);
@@ -733,7 +736,7 @@ public:
                                         const TAO_Profile *this_p,
                                         const TAO_Profile *that_p);
 
-  /// Hook for the services to determine the <hash> value of a
+  /// Hook for the services to determine the @c hash value of a
   /// profile.
   /**
    * For details on how this is used please see the FT service
@@ -762,7 +765,7 @@ public:
       IOP::ServiceContextList &clist,
       TAO_Profile *profile);
 
-  //@}
+  /// @}
 
   /**
    * @name Portable Interceptor Related Methods
@@ -771,7 +774,7 @@ public:
    * interceptor set (an array) access, in addition to PICurrent
    * access.
    */
-  //@{
+  /// @{
 #if TAO_HAS_INTERCEPTORS == 1
 
   /// Return a pointer to the cached TAO::PICurrent object.
@@ -810,7 +813,7 @@ public:
 
   /// Register an IOR interceptor.
   void add_interceptor (PortableInterceptor::IORInterceptor_ptr interceptor);
-  //@}
+  /// @}
 
   /// Return the valuetype adapter
   TAO_Valuetype_Adapter *valuetype_adapter ();
@@ -917,7 +920,6 @@ protected:
   int init (int &argc, char *argv[]);
 
   /// Final termination hook, typically called by CORBA::ORB's
-  /// destructor.
   int fini ();
 
   /// Routine that creates a ACE_Data_Block given the lock and allocators.
@@ -990,10 +992,10 @@ protected:
 
 private:
   /// The ORB Core should not be copied.
-  //@{
+  /// @{
   TAO_ORB_Core(const TAO_ORB_Core&);
   void operator=(const TAO_ORB_Core&);
-  //@}
+  /// @}
 
   /// Obtain and cache the ior table object reference.
   void resolve_ior_table_i ();
@@ -1109,11 +1111,11 @@ protected:
   /**
    * @name Service Level Hooks
    */
-  //@{
+  /// @{
   /// Fault Tolerant service hook.
   TAO_Fault_Tolerance_Service ft_service_;
 
-  //@}
+  /// @}
 
   /// TRUE transmits a full TAG_FT_GROUP component in place of the FT_GROUP_VERSION
   /// context on FT requests. This is contrary to the spec but enables more effective
@@ -1175,10 +1177,10 @@ protected:
   bool has_shutdown_;
 
   /// The value of the timeout if the flag above is not zero.
-  //@{
+  /// @{
   int thread_per_connection_use_timeout_;
   ACE_Time_Value thread_per_connection_timeout_;
-  //@}
+  /// @}
 
   /// Mutual exclusion for calling open.
   TAO_SYNCH_MUTEX open_lock_;
@@ -1358,7 +1360,6 @@ public:
   TAO_ORB_Core::Timeout_Hook alt_connection_timeout_hook_;
 
 //private:
-  /// Constructor.
   TAO_ORB_Core_Static_Resources ();
   TAO_ORB_Core_Static_Resources& operator= (const TAO_ORB_Core_Static_Resources&);
 

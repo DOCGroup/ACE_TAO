@@ -44,14 +44,13 @@ public:
  * - Constructor that accepts 0 in the constructor.
  * - Prefix increment.
  * - Assignment.
- * Note that a primitive types such as u_long, int, etc., are
+ * @note Primitive types such as u_long, int, etc., are
  * suitable for this class.
  */
 template <class T>
 class ACE_Incremental_Key_Generator
 {
 public:
-  /// Constructor.
   ACE_Incremental_Key_Generator () = default;
 
   /// Functor method: generates a new key.
@@ -76,7 +75,6 @@ template <class T>
 class ACE_Iterator_Impl
 {
 public:
-  /// Destructor.
   virtual ~ACE_Iterator_Impl () = default;
 
   /// Clone.
@@ -106,7 +104,6 @@ template <class T>
 class ACE_Reverse_Iterator_Impl
 {
 public:
-  /// Destructor.
   virtual ~ACE_Reverse_Iterator_Impl () = default;
 
   /// Clone.
@@ -136,20 +133,16 @@ template <class T>
 class ACE_Iterator
 {
 public:
-  // = Traits.
+  /// Type aliases.
   using value_type = T;
   using implementation = ACE_Iterator_Impl<T>;
 
-  /// Constructor.
   ACE_Iterator (ACE_Iterator_Impl<T> *impl);
 
-  /// Copy constructor.
   ACE_Iterator (const ACE_Iterator<T> &rhs);
 
-  /// Destructor.
   ~ACE_Iterator ();
 
-  /// Assignment operator.
   ACE_Iterator<T> &operator= (const ACE_Iterator<T> &rhs);
 
   /// Comparison operators.
@@ -190,20 +183,16 @@ template <class T>
 class ACE_Reverse_Iterator
 {
 public:
-  // = Traits.
+  /// Type aliases.
   using value_type = T;
   using implementation = ACE_Reverse_Iterator_Impl<T>;
 
-  /// Constructor.
   ACE_Reverse_Iterator (ACE_Reverse_Iterator_Impl<T> *impl);
 
-  /// Copy constructor.
   ACE_Reverse_Iterator (const ACE_Reverse_Iterator<T> &rhs);
 
-  /// Destructor.
   ~ACE_Reverse_Iterator ();
 
-  /// Assignment operator.
   ACE_Reverse_Iterator<T> &operator= (const ACE_Reverse_Iterator<T> &rhs);
 
   /**
@@ -211,10 +200,10 @@ public:
    *
    * The usual equality operators.
    */
-  //@{
+  /// @{
   bool operator== (const ACE_Reverse_Iterator<T> &rhs) const;
   bool operator!= (const ACE_Reverse_Iterator<T> &rhs) const;
-  //@}
+  /// @}
 
   /// Dereference operator.
   T operator *() const;
@@ -266,7 +255,7 @@ public:
   virtual int open (size_t length = ACE_DEFAULT_MAP_SIZE,
                     ACE_Allocator *alloc = nullptr) = 0;
 
-  /// Close down a <Map> and release dynamically allocated resources.
+  /// Close down a @c Map and release dynamically allocated resources.
   virtual int close () = 0;
 
   /**
@@ -281,7 +270,7 @@ public:
   /**
    * Add @a key / @a value pair to the map.  @a key is an "inout" parameter
    * and maybe modified/extended by the map to add additional
-   * information.  To recover original key, call the <recover_key>
+   * information.  To recover original key, call the @c recover_key
    * method.
    */
   virtual int bind_modify_key (const VALUE &value,
@@ -321,7 +310,7 @@ public:
   virtual int bind_create_key (const VALUE &value) = 0;
 
   /// Recovers the original key potentially modified by the map during
-  /// <bind_modify_key>.
+  /// @c bind_modify_key.
   virtual int recover_key (const KEY &modified_key,
                            KEY &original_key) = 0;
 
@@ -393,7 +382,8 @@ public:
   /// Dump the state of an object.
   virtual void dump () const = 0;
 
-  // = STL styled iterator factory functions.
+  /// @name Iterator factories
+  /// @{
 
   /// Return forward iterator.
   iterator begin ();
@@ -402,9 +392,9 @@ public:
   /// Return reverse iterator.
   reverse_iterator rbegin ();
   reverse_iterator rend ();
+  /// @}
 
 protected:
-  // = Protected no-op constructor.
   ACE_Map () = default;
 
   /// Return forward iterator.
@@ -426,13 +416,13 @@ private:
  *
  * @brief Defines a iterator implementation for the Map_Impl class.
  *
- * Implementation to be provided by <IMPLEMENTATION>.
+ * Implementation to be provided by @c IMPLEMENTATION.
  */
 template <class T, class IMPLEMENTATION, class ENTRY>
 class ACE_Map_Impl_Iterator_Adapter : public ACE_Iterator_Impl<T>
 {
 public:
-  // = Traits.
+  /// Type aliases.
   using implementation = IMPLEMENTATION;
 
   /// Constructor.
@@ -475,7 +465,7 @@ template <class T, class IMPLEMENTATION, class ENTRY>
 class ACE_Map_Impl_Reverse_Iterator_Adapter : public ACE_Reverse_Iterator_Impl<T>
 {
 public:
-  // = Traits.
+  /// Type aliases.
   using implementation = IMPLEMENTATION;
 
   /// Constructor.
@@ -512,7 +502,7 @@ protected:
  *
  * @brief Defines a map implementation.
  *
- * Implementation to be provided by <IMPLEMENTATION>.
+ * Implementation to be provided by @c IMPLEMENTATION.
  */
 template <class KEY, class VALUE, class IMPLEMENTATION, class ITERATOR, class REVERSE_ITERATOR, class ENTRY>
 class ACE_Map_Impl : public ACE_Map<KEY, VALUE>
@@ -554,7 +544,7 @@ public:
   /**
    * Add @a key / @a value pair to the map.  @a key is an "inout" parameter
    * and maybe modified/extended by the map to add additional
-   * information.  To recover original key, call the <recover_key>
+   * information.  To recover original key, call the @c recover_key
    * method.
    */
   virtual int bind_modify_key (const VALUE &value,
@@ -700,7 +690,7 @@ template <class T, class VALUE>
 class ACE_Active_Map_Manager_Iterator_Adapter : public ACE_Iterator_Impl<T>
 {
 public:
-  // = Traits.
+  /// Type aliases.
   using implementation = typename ACE_Active_Map_Manager<VALUE>::iterator;
 
   /// Constructor.
@@ -743,7 +733,7 @@ template <class T, class VALUE>
 class ACE_Active_Map_Manager_Reverse_Iterator_Adapter : public ACE_Reverse_Iterator_Impl<T>
 {
 public:
-  // = Traits.
+  /// Type aliases.
   using implementation = typename ACE_Active_Map_Manager<VALUE>::reverse_iterator;
 
   /// Constructor.
@@ -780,7 +770,7 @@ protected:
  *
  * @brief Defines a map implementation.
  *
- * Implementation to be provided by <ACE_Active_Map_Manager>.
+ * Implementation to be provided by @c ACE_Active_Map_Manager.
  */
 template <class KEY, class VALUE, class KEY_ADAPTER>
 class ACE_Active_Map_Manager_Adapter : public ACE_Map<KEY, VALUE>
@@ -981,7 +971,7 @@ template <class T, class KEY, class VALUE, class HASH_KEY, class COMPARE_KEYS>
 class ACE_Hash_Map_Manager_Ex_Iterator_Adapter : public ACE_Iterator_Impl<T>
 {
 public:
-  // = Traits.
+  /// Type aliases.
   using implementation = typename ACE_Hash_Map_Manager_Ex<KEY, VALUE, HASH_KEY, COMPARE_KEYS, ACE_Null_Mutex>::iterator;
 
   /// Constructor.
@@ -1024,7 +1014,7 @@ template <class T, class KEY, class VALUE, class HASH_KEY, class COMPARE_KEYS>
 class ACE_Hash_Map_Manager_Ex_Reverse_Iterator_Adapter : public ACE_Reverse_Iterator_Impl<T>
 {
 public:
-  // = Traits.
+  /// Type aliases.
   using implementation = typename ACE_Hash_Map_Manager_Ex<KEY, VALUE, HASH_KEY, COMPARE_KEYS, ACE_Null_Mutex>::reverse_iterator;
 
   /// Constructor.
@@ -1102,7 +1092,7 @@ public:
   /**
    * Add @a key / @a value pair to the map.  @a key is an "inout" parameter
    * and maybe modified/extended by the map to add additional
-   * information.  To recover original key, call the <recover_key>
+   * information.  To recover original key, call the @c recover_key
    * method.
    */
   virtual int bind_modify_key (const VALUE &value,
@@ -1254,7 +1244,7 @@ template <class T, class KEY, class VALUE>
 class ACE_Map_Manager_Iterator_Adapter : public ACE_Iterator_Impl<T>
 {
 public:
-  // = Traits.
+  /// Type aliases.
   using implementation = typename ACE_Map_Manager<KEY, VALUE, ACE_Null_Mutex>::iterator;
 
   /// Constructor.
@@ -1297,7 +1287,7 @@ template <class T, class KEY, class VALUE>
 class ACE_Map_Manager_Reverse_Iterator_Adapter : public ACE_Reverse_Iterator_Impl<T>
 {
 public:
-  // = Traits.
+  /// Type aliases.
   using implementation = typename ACE_Map_Manager<KEY, VALUE, ACE_Null_Mutex>::reverse_iterator;
 
   /// Constructor.
@@ -1375,7 +1365,7 @@ public:
   /**
    * Add @a key / @a value pair to the map.  @a key is an "inout" parameter
    * and maybe modified/extended by the map to add additional
-   * information.  To recover original key, call the <recover_key>
+   * information.  To recover original key, call the @c recover_key
    * method.
    */
   virtual int bind_modify_key (const VALUE &value,

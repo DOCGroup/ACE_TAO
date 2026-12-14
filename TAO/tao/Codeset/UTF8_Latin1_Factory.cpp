@@ -40,8 +40,8 @@ TAO_UTF8_Latin1_Factory::tcs () const
   return this->translator_->tcs();
 }
 
-// Assign either a reference to the existing translator or a new translator
-// for input CDR streams
+/// Assign either a reference to the existing translator or a new translator
+/// for input CDR streams
 void
 TAO_UTF8_Latin1_Factory::assign (TAO_InputCDR *cdr) const
 {
@@ -52,8 +52,8 @@ TAO_UTF8_Latin1_Factory::assign (TAO_InputCDR *cdr) const
     }
 }
 
-// Assign either a reference to the existing translator or a new translator
-// for output CDR streams
+/// Assign either a reference to the existing translator or a new translator
+/// for output CDR streams
 void
 TAO_UTF8_Latin1_Factory::assign (TAO_OutputCDR *cdr) const
 {

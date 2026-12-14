@@ -114,31 +114,25 @@ Vb& Vb::operator=( const Vb &vb)
    return *this; // return self reference
 }
 
- // set a Vb null, if its not already
+/// Set this variable binding to null if it is not already.
 void Vb::set_null()
 {
    free_vb();
 }
 
-//---------------[ Vb::set_oid( const Oid oid ) ]-----------------------
-// set value oid only with another oid
+/// Set the OID value.
 void Vb::set_oid( const Oid& oid)
 {
   iv_vb_oid_ = oid;
 }
 
-//---------------[ Vb::get_oid( Oid &oid) ]-----------------------------
-// get oid portion
+/// Get the OID portion.
 void Vb::get_oid( Oid &oid) const
 {
   oid = iv_vb_oid_;
 }
 
-//----------------[ void Vb::free_vb() ]--------------------------------
-// protected method to free memory
-// this methos is used to free memory when assigning new vbs
-// or destructing
-// in the case of oids and octets, we need to do a deep free
+/// Free the value storage and reset the exception status.
 void Vb::free_vb()
 {
   if (iv_vb_value_)
@@ -324,13 +318,8 @@ int Vb::get_value( SnmpSyntax &val)
   }
 }
 
-
-//-----[ misc]--------------------------------------------------------
-
-// return the current syntax
-// This method violates Object Orientation but may be useful if
-// the caller has a vb object and does not know what it is.
-// This would be useful in the implementation of a browser.
+/// Return the syntax, or the exception status if an exception is present.
+/// This can be useful when a caller does not know the value type.
 SmiUINT32 Vb::get_syntax()
 {
   if ( exception_status_ != SNMP_CLASS_SUCCESS)
@@ -348,13 +337,13 @@ const char  *Vb::to_string_value()
     return "";
 }
 
-// return the printable oid
+/// Return the printable OID.
 const char  *Vb::to_string_oid()
 {
   return iv_vb_oid_.to_string();
 }
 
-// generate string with name/ value format
+/// Generate a string in name/value format.
 const char  *Vb::to_string()
 {
   int len = ACE_OS::strlen(iv_vb_oid_.to_string());
@@ -365,14 +354,13 @@ const char  *Vb::to_string()
   return output_;
 }
 
-// friend function to set exception status
+/// Set the exception status.
 void set_exception_status( Vb *vb, const SmiUINT32 status)
 {
    vb->exception_status_ = status;
 }
 
-// equivlence operator overloaded
-// hack, by side effect, compare based on string formatting output_
+/// Compare variable bindings for equivalence using their formatted output.
 bool operator==( const Vb &lhs, const Vb &rhs)
 {
   if ( lhs.iv_vb_oid_ != rhs.iv_vb_oid_)

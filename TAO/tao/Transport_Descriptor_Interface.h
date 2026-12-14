@@ -32,7 +32,7 @@ class TAO_Endpoint;
  * on which the Transport Caching scheme is based on. Concrete
  * connection properties can be got by inheriting from this class and
  * implementing the virtual functions.
- * Note 1: Additional properties for connection like Qos,
+ * @note 1: Additional properties for connection like Qos,
  * Priority that the RT folks would need, can be added by
  * inheriting from this class and providing the following
  * methods.
@@ -43,7 +43,6 @@ class TAO_Endpoint;
 class TAO_Export TAO_Transport_Descriptor_Interface
 {
 public:
-  /// Destructor
   virtual ~TAO_Transport_Descriptor_Interface ();
 
   /// This call allocates and copies the contents of this class and

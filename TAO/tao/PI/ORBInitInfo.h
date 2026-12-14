@@ -51,7 +51,6 @@ class TAO_PI_Export TAO_ORBInitInfo
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   TAO_ORBInitInfo (TAO_ORB_Core *orb_core,
                    int argc,
                    char *argv[],
@@ -63,7 +62,8 @@ public:
    * These methods are exported by the
    * PortableInterceptor::ORBInitInfo interface.
    */
-  //@{
+  /// @{
+
   /// Return the argument vector for the ORB currently being
   /// initialized as a string sequence.
   CORBA::StringSeq * arguments () override;
@@ -79,8 +79,9 @@ public:
   /// reference with the ORB being initialized.
   /**
    * This method is particularly useful for registering references to
-   * local (locality constrained) objects.  Note that this method
-   * should be called in ORBInitializer::pre_init() so that the
+   * local (locality constrained) objects.
+   *
+   * @note This method should be called in ORBInitializer::pre_init() so that the
    * registered reference will be available to the
    * resolve_initial_references() that may be called in the
    * ORBInitializer::post_init() call.
@@ -135,8 +136,9 @@ public:
       CORBA::PolicyType type,
       PortableInterceptor::PolicyFactory_ptr policy_factory) override;
 
+  /// @}
+
   CORBA::ORB_ptr _get_orb () override;
-  //@}
 
   /**
    * @name TAO Extensions
@@ -144,7 +146,8 @@ public:
    * These methods are not part of the PortableInterceptor
    * specification, and are TAO-specific extensions.
    */
-  //@{
+  /// @{
+
   /// Allocate a slot in the ORB's TSS resources.
   /**
    * TAO uses a single TSS key for these resources, so it is useful to
@@ -178,14 +181,14 @@ public:
   /// Return the number of allocated slots in for the PICurrent
   /// object.
   PortableInterceptor::SlotId slot_count () const;
-  //@}
+  /// @}
 
   /**
    * @name Reference Related Methods
    *
    * TAO_ORBInitInfo-specific methods and types.
    */
-  //@{
+  /// @{
   using _ptr_type = TAO_ORBInitInfo_ptr;
   using _var_type = TAO_ORBInitInfo_var;
 
@@ -201,7 +204,7 @@ public:
     {
       return nullptr;
     }
-  //@}
+  /// @}
 
   const char* _interface_repository_id () const override;
 
@@ -240,10 +243,10 @@ private:
   PortableInterceptor::SlotId slot_count_;
 };
 
-// Traits specializations.
+/// Traits specializations.
 namespace TAO
 {
-  // Hand crafted. Not forward declared, but used by PortableServer.
+  /// Handcrafted. Not forward declared, but used by PortableServer.
   template<>
   struct TAO_PI_Export Objref_Traits<TAO_ORBInitInfo>
   {

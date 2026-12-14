@@ -1,10 +1,7 @@
-// ===================================================================
 /**
- *  @file   Big_Reply_i.h
- *
- *  @author Balachandran Natarajan <bala@cs.wustl.edu>
- **/
-// ===================================================================
+ * @file Big_Reply_i.h
+ * @author Balachandran Natarajan <bala@cs.wustl.edu>
+ */
 
 #ifndef TAO_TESTS_BIG_REPLY_I_H
 #define TAO_TESTS_BIG_REPLY_I_H
@@ -13,15 +10,11 @@
 #include "TestS.h"
 
 /// Implement the Test::Big_Reply interface
-/**
- * Simply return a Big_Reply
- */
-
+/// Simply returns a large reply.
 class Big_Reply_i
   : public virtual POA_Test::Big_Reply
 {
 public:
-  /// Constructor
   Big_Reply_i (CORBA::ORB_ptr orb,
                CORBA::ULong length);
   Big_Reply_i (Big_Reply_i const &) = delete;

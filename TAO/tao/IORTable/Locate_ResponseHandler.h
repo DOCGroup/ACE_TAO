@@ -1,12 +1,8 @@
-//=============================================================================
 /**
  *  @file    Locate_ResponseHandler.h
  *
- *  @author Phil Mesnier <mesnier_p@ociweb>
+ *  @author Phil Mesnier
  */
-//=============================================================================
-
-
 #ifndef TAO_LOCATE_RESPONSEHANDLER_H
 #define TAO_LOCATE_RESPONSEHANDLER_H
 
@@ -134,7 +130,7 @@ private:
 
 namespace IORTable
 {
-  // satisfy the native type requirement for the asnyc locate interface
+  /// Satisfies the native type requirement for the async locate interface.
   using Locate_ResponseHandler = TAO_AMH_Locate_ResponseHandler_var const &;
 }
 

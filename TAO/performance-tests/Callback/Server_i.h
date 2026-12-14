@@ -14,7 +14,7 @@ public:
   int done ();
 
   /// Implement the CORBA methods
-  //@{
+  /// @{
   void set_callback (Test::Callback_ptr callback);
 
   void request (Test::TimeStamp,
@@ -22,7 +22,7 @@ public:
 
   void shutdown ();
 
-  //@}
+  /// @}
 
 private:
   /// A flag to terminate the event loop

@@ -81,7 +81,7 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
 
   if (n == 0)
     {
-      // At end of file break the loop and end the sender.
+      // No more data is available to send back.
       ACE_DEBUG ((LM_DEBUG,"End of file\n"));
     }
   else
@@ -191,7 +191,7 @@ Receiver::init (int argc,
   if (result != 0)
     return result;
 
-    // Parse the command line arguments
+  // Parse the command line arguments
   result =
     this->parse_args (argc,
                       argv);

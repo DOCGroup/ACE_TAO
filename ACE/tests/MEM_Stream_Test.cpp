@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
  *  @file    MEM_Stream_Test.cpp
  *
- *   This is a test of the <ACE_MEM_Acceptor> and
- *   <ACE_MEM_Connector> classes.
+ *   This is a test of the @c ACE_MEM_Acceptor and
+ *   @c ACE_MEM_Connector classes.
  *
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/OS_NS_stdio.h"

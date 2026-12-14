@@ -42,13 +42,13 @@ Counter32::Counter32( const Counter32 &c)
    valid_flag = 1;
 }
 
-// syntax type
+/// Syntax type.
 SmiUINT32 Counter32::get_syntax()
 {
   return sNMP_SYNTAX_CNTR32;
 }
 
-// general assignment from any Value
+/// General assignment from any value.
 SnmpSyntax& Counter32::operator=( SnmpSyntax &in_val){
   if ( this == &in_val )        // handle assignment from itself
       return *this;
@@ -79,20 +79,20 @@ Counter32& Counter32::operator=( const unsigned long int i)
   return *this;
 }
 
-// overloaded assignment
+/// Overloaded assignment.
 Counter32& Counter32::operator=( const Counter32 &uli)
 {
   this->smival.value.uNumber = uli.smival.value.uNumber;
   return *this;
 }
 
-// otherwise, behave like an unsigned long int
+/// Otherwise, behave like an unsigned long integer.
 Counter32::operator unsigned long()
 {
   return this->smival.value.uNumber;
 }
 
-// clone
+/// Create a new instance of this value.
 SnmpSyntax * Counter32::clone() const
 {
   return ( SnmpSyntax *) new Counter32(*this);

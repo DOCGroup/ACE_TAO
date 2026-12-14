@@ -12,16 +12,19 @@ class Temperature_Monitor_Options
       return "serial:// s0/0x3e52";
     }
 
+  /// every 10 seconds
     int poll_interval ()
     {
       return 10; // every 10 seconds
     }
 
+  /// sixty seconds
     int reset_interval ()
     {
       return 60; // sixty seconds
     }
 
+  /// no response in 5 minutes
     int excessive_resets ()
     {
       return 5; // no response in 5 minutes
