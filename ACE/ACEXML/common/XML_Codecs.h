@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 /**
  *  @file   XML_Codecs.h
  *

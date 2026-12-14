@@ -1,5 +1,3 @@
-/* -*- C++ -*-  */
-
 #include "Messenger_i.h"
 #include <iostream>
 // Implementation skeleton constructor
