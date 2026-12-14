@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 /**
  *  @file    ServerInterceptorAdapter.h
  *

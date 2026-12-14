@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 /**
  *  @file    Standard_Event_Persistence.h
  *

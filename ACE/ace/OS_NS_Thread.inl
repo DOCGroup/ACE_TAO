@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "ace/OS_NS_macros.h"
 // for timespec_t, perhaps move it to os_time.h
 #include "ace/Time_Value.h"

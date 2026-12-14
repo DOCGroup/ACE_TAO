@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 /**
  *  @file Refcountable.h
  *
