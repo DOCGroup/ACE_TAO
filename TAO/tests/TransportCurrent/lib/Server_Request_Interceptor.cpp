@@ -13,9 +13,7 @@ namespace Test
   {
   }
 
-  Server_Request_Interceptor::~Server_Request_Interceptor ()
-  {
-  }
+  Server_Request_Interceptor::~Server_Request_Interceptor () = default;
 
   void
   Server_Request_Interceptor::test_transport_current (const ACE_TCHAR* amethod)

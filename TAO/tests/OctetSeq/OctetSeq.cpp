@@ -76,12 +76,8 @@ test_read_char (TAO_InputCDR &cdr,
   return 0;
 }
 
-typedef
-int (*Writer)(TAO_OutputCDR& cdr,
-              char* buf, size_t bufsize);
-typedef
-int (*Reader)(TAO_InputCDR& cdr,
-              char* buf, size_t bufsize);
+using Writer = int (*) (TAO_OutputCDR &cdr, char *buf, size_t bufsize);
+using Reader = int (*) (TAO_InputCDR &cdr, char *buf, size_t bufsize);
 
 int
 run (char* buf, size_t bufsize,

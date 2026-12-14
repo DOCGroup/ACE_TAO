@@ -34,9 +34,7 @@ namespace TAO_Notify
     Topology_Object::topology_parent_ = &parent;
   }
 
-  Reconnection_Registry::~Reconnection_Registry ()
-  {
-  }
+  Reconnection_Registry::~Reconnection_Registry () = default;
 
   //////////////////////////
   // During normal operation

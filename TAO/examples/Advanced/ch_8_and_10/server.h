@@ -100,7 +100,7 @@ public:
 
 private:
     // Map of known servants
-    typedef map<CCS::AssetType, Thermometer_impl *> AssetMap;
+    using AssetMap = map<CCS::AssetType, Thermometer_impl *>;
     AssetMap m_assets;
 
     // Copy and assignment not supported

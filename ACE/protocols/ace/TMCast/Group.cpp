@@ -484,9 +484,7 @@ namespace ACE_TMCast
   }
 
   Group::
-  ~Group ()
-  {
-  }
+  ~Group () = default;
 
   void
   Group::send (void const* msg, size_t size)

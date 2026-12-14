@@ -12,9 +12,7 @@ Foo_ClientEngine::Foo_ClientEngine(Foo_ptr obj, unsigned client_id)
 }
 
 
-Foo_ClientEngine::~Foo_ClientEngine()
-{
-}
+Foo_ClientEngine::~Foo_ClientEngine() = default;
 
 
 bool
