@@ -110,12 +110,16 @@ public:
   /// *sr receives the service record pointer and the caller is responsible
   /// for properly disposing of it.
   int remove (const ACE_TCHAR name[], ACE_Service_Type **sr = 0);
+  /// @}
 
+  /// @name Service suspension and resumption
+  /// @{
   /// Resume a service record.
   int resume (const ACE_TCHAR name[], const ACE_Service_Type **srp = 0);
 
   /// Suspend a service record.
   int suspend (const ACE_TCHAR name[], const ACE_Service_Type **srp = 0);
+  /// @}
 
   /// Return the current size of the repository.
   size_t current_size () const;
@@ -222,8 +226,8 @@ public:
 
 
 public:
-  // = Iteration methods.
-
+  /// @name Iteration methods
+  /// @{
   /// Pass back the @a next_item that hasn't been seen in the repository.
   /// Returns 0 when all items have been seen, else 1.
   int next (const ACE_Service_Type *&next_item);
@@ -234,7 +238,6 @@ public:
   /// Move forward by one element in the repository.  Returns 0 when all the
   /// items in the set have been seen, else 1.
   int advance ();
-
   /// @}
 
   /// Dump the state of an object.

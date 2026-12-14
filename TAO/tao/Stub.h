@@ -98,8 +98,11 @@ public:
             const TAO_MProfile &profiles,
             TAO_ORB_Core *orb_core);
 
+  /// @name Reference counting
+  /// @{
   void _incr_refcnt ();
   void _decr_refcnt ();
+  /// @}
 
   /// Return the Profile lock. This lock can be used at places where
   /// profiles need to be edited.

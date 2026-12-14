@@ -29,11 +29,14 @@ class Alt_Mapping_Client
 public:
   using TEST_OBJECT = T;
 
+  /// @name Construction and destruction
+  /// @{
   Alt_Mapping_Client (CORBA::ORB_ptr orb,
                      Alt_Mapping_ptr objref,
                      T *);
 
   ~Alt_Mapping_Client ();
+  /// @}
 
   /// run the SII test
   int run_sii_test ();

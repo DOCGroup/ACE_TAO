@@ -87,10 +87,12 @@ namespace CORBA
     /// @{
     static NamedValue * _duplicate (NamedValue *);
     static NamedValue * _nil ();
+    /// @}
 
+    /// @name Reference counting
+    /// @{
     ULong _incr_refcount ();
     ULong _decr_refcount ();
-
     /// @}
 
     /// Type aliases for template programming.
@@ -186,8 +188,10 @@ namespace CORBA
 
     ULong _incr_refcount ();
     ULong _decr_refcount ();
+    /// @}
 
-    // = TAO Extensions:
+    /// @name TAO extensions
+    /// @{
 
     /**
      * Set the incoming CDR stream, this is used by TAO to perform lazy

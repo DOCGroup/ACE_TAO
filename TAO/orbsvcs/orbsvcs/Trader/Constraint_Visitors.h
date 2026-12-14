@@ -119,6 +119,8 @@ public:
    */
   int validate (TAO_Constraint* root);
 
+  /// @name Visitor methods
+  /// @{
   int visit_constraint (TAO_Unary_Constraint* constraint) override;
 
   int visit_with (TAO_Unary_Constraint* unary_with) override;
@@ -165,6 +167,7 @@ public:
   /// The property must be defined in the service type description.
   int visit_literal (TAO_Literal_Constraint* literal) override;
   int visit_property (TAO_Property_Constraint* literal) override;
+  /// @}
 
 protected:
   /// A map gleaned from the ServiceTypeStruct, which correlates

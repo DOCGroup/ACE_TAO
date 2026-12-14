@@ -336,6 +336,8 @@ public:
   /// Implicitly and automatically acquire the thread-specific read lock.
   ACE_TSS_Read_Guard (ACE_LOCK &lock, bool block = true);
 
+  /// @name Lock accessors
+  /// @{
   /// Explicitly acquire the thread-specific read lock.
   int acquire_read ();
 
@@ -349,6 +351,7 @@ public:
   /// Conditionally acquire the thread-specific read lock (i.e., won't
   /// block).
   int tryacquire ();
+  /// @}
 
   // = Utility methods.
   /// Dump the state of an object.

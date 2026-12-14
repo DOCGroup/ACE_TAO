@@ -72,8 +72,11 @@ namespace CORBA
     static Context *_duplicate (Context*);
     static Context *_nil ();
 
+    /// @name Reference counting
+    /// @{
     CORBA::ULong _incr_refcount ();
     CORBA::ULong _decr_refcount ();
+    /// @}
 
     /// These specification-required operations throw CORBA::NO_IMPLEMENT.
 

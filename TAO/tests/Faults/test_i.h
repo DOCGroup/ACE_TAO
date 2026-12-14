@@ -37,6 +37,8 @@ public:
   /// ctor
   Simple_Server_i (CORBA::ORB_ptr orb);
 
+  /// @name Simple_Server operations
+  /// @{
   CORBA::Long test_method (CORBA::Boolean do_callback,
                            CORBA::Boolean is_clean,
                            Callback_ptr callback);
@@ -44,6 +46,7 @@ public:
   void shutdown_now (CORBA::Boolean is_clean);
 
   void shutdown ();
+  /// @}
 
 private:
   /// The ORB
@@ -63,6 +66,8 @@ public:
   Middle_i (CORBA::ORB_ptr orb,
             Simple_Server_ptr server);
 
+  /// @name Simple_Server operations
+  /// @{
   CORBA::Long test_method (CORBA::Boolean do_callback,
                            CORBA::Boolean is_clean,
                            Callback_ptr callback);
@@ -70,6 +75,7 @@ public:
   void shutdown_now (CORBA::Boolean is_clean);
 
   void shutdown ();
+  /// @}
 
 private:
   /// The ORB

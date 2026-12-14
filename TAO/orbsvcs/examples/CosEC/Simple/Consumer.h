@@ -27,9 +27,12 @@ public:
   /// Run the test
   int run (int argc, ACE_TCHAR* argv[]);
 
+  /// @name CosEventComm::PushConsumer operations
+  /// @{
   /// The skeleton methods.
   virtual void push (const CORBA::Any &event);
   virtual void disconnect_push_consumer ();
+  /// @}
 
 private:
   /// Keep track of the number of events received.

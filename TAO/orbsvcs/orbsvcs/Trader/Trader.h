@@ -146,6 +146,8 @@ public:
   TAO_Support_Attributes_i (TAO_Lockable &locker);
   ~TAO_Support_Attributes_i ();
 
+  /// @name Trading service property accessors
+  /// @{
   CORBA::Boolean supports_modifiable_properties () const;
   void supports_modifiable_properties (CORBA::Boolean);
 
@@ -159,6 +161,7 @@ public:
   void type_repos (CosTrading::TypeRepository_ptr);
 
   CosTradingRepos::ServiceTypeRepository_ptr service_type_repos () const;
+  /// @}
 
 private:
   /// A reference to the trader (needed for obtaining the lock.)

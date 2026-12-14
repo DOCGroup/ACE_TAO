@@ -48,6 +48,8 @@ class RtEC_Based_CosEC : public CosEC_ServantBase
   void shutdown ();
 
 protected:
+  /// @name CosEC_ServantBase hooks
+  /// @{
   /// Create a local rtec.
   virtual POA_RtecEventChannelAdmin::EventChannel_ptr
   create_rtec ();
@@ -57,6 +59,7 @@ protected:
 
   /// Deactivates the rtec.
   virtual void deactivate_rtec ();
+  /// @}
 
   /// initialize the ORB.
   void init_ORB (int& argc, ACE_TCHAR *argv []);

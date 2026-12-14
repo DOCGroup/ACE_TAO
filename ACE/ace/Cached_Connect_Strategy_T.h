@@ -104,6 +104,8 @@ protected:
   virtual int cleanup_hint_i (const void *recycling_act,
                               void **act_holder);
 
+  /// @name Connection helpers
+  /// @{
   int check_hint_i (SVC_HANDLER *&sh,
                     const ACE_PEER_CONNECTOR_ADDR &remote_addr,
                     ACE_Time_Value *timeout,
@@ -149,6 +151,7 @@ protected:
                               bool reuse_addr,
                               int flags,
                               int perms);
+  /// @}
 
   /// Table that maintains the cache of connected SVC_HANDLERs.
   CONNECTION_CACHE connection_cache_;

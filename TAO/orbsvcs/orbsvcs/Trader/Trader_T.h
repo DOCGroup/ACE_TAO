@@ -102,6 +102,8 @@ class TAO_Trader_Components :
 public:
   TAO_Trader_Components (const TAO_Trading_Components_i& comps);
 
+  /// @name CosTrading::TraderComponents operations
+  /// @{
   /// Returns an object reference to the Lookup interface of the trader.
   /// Returns nil if the trader does not support Lookup interface.
   CosTrading::Lookup_ptr lookup_if () override;
@@ -121,6 +123,7 @@ public:
   /// Returns object reference for the Admin interface of the trader.
   /// Returns nil if the trader does not support Admin interface.
   CosTrading::Admin_ptr admin_if () override;
+  /// @}
 
 private:
   const TAO_Trading_Components_i& comps_;
