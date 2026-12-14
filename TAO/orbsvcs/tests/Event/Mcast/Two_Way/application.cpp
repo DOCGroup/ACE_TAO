@@ -65,13 +65,13 @@ public:
 
   /// Send another heartbeat or, if we already sent/attempted the required
   /// number of heartbeats, perform shutdown().
-  int handle_timeout (const ACE_Time_Value& tv,
-                      const void* act);
+  int handle_timeout (ACE_Time_Value const& tv,
+                      void const* act);
 
   /// PushConsumer methods.
   //@{
   /// Update our <heartbeats_> database to reflect newly received heartbeats.
-  virtual void push (const RtecEventComm::EventSet &events);
+  virtual void push (RtecEventComm::EventSet const &events);
 
   /// Initiate shutdown().
   virtual void disconnect_push_consumer ();
@@ -89,8 +89,8 @@ private:
     /// Constructor.
     Timeout_Handler (Heartbeat_Application *recv);
     /// Reactor callback.
-    virtual int handle_timeout (const ACE_Time_Value& tv,
-                                const void* act);
+    virtual int handle_timeout (ACE_Time_Value const& tv,
+                                void const* act);
   private:
     /// We callback to this object when a message arrives.
     Heartbeat_Application* receiver_;
@@ -162,8 +162,8 @@ Timeout_Handler (Heartbeat_Application* r)
 
 int
 Heartbeat_Application::Timeout_Handler::
-handle_timeout (const ACE_Time_Value& tv,
-                const void* act)
+handle_timeout (ACE_Time_Value const& tv,
+                void const* act)
 {
   return this->receiver_->handle_timeout (tv, act);
 }
@@ -246,7 +246,7 @@ Heartbeat_Application::init (CORBA::ORB_var orb,
     {
       this->connect_as_consumer ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       this->consumer_proxy_disconnect_.execute ();
       throw;
@@ -355,8 +355,8 @@ Heartbeat_Application::connect_as_consumer ()
 }
 
 int
-Heartbeat_Application::handle_timeout (const ACE_Time_Value&,
-                                       const void*)
+Heartbeat_Application::handle_timeout (ACE_Time_Value const&,
+                                       void const*)
 {
   try
     {
@@ -386,7 +386,7 @@ Heartbeat_Application::handle_timeout (const ACE_Time_Value&,
           this->shutdown ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Suppressed the following exception in ""Heartbeat_Application::handle_timeout:\n");
@@ -395,7 +395,7 @@ Heartbeat_Application::handle_timeout (const ACE_Time_Value&,
 }
 
 void
-Heartbeat_Application::push (const RtecEventComm::EventSet &events)
+Heartbeat_Application::push (RtecEventComm::EventSet const &events)
 {
   for (CORBA::ULong i = 0; i < events.length (); ++i)
     {
@@ -454,7 +454,7 @@ Heartbeat_Application::destroy_ec ()
         {
           this->ec_->destroy ();
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception (
             "Suppressed the following exception in ""Application_Heartbeat::destroy_ec\n");
@@ -514,7 +514,7 @@ Heartbeat_Application::shutdown ()
     {
       this->orb_->shutdown (false);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "The following exception occurred in ""Heartbeat_Application::shutdown:\n");
@@ -523,7 +523,7 @@ Heartbeat_Application::shutdown ()
 
 ////////////////////////////////////////////////////////////
 int
-check_for_nil (CORBA::Object_ptr obj, const char *message)
+check_for_nil (CORBA::Object_ptr obj, char const *message)
 {
   if (CORBA::is_nil (obj))
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -607,7 +607,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Receive events from EC.
       orb->run ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception in Heartbeat Application:");
       // Since there was an exception, application might not have had

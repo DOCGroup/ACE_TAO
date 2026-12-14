@@ -27,14 +27,14 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-CORBA::Exception::Exception (const char * repository_id,
-                             const char * local_name)
+CORBA::Exception::Exception (char const * repository_id,
+                             char const * local_name)
   : id_ (CORBA::string_dup (repository_id)),
     name_ (CORBA::string_dup (local_name))
 {
 }
 
-CORBA::Exception::Exception (const CORBA::Exception &src)
+CORBA::Exception::Exception (CORBA::Exception const &src)
   : id_ (CORBA::string_dup (src.id_)),
     name_ (CORBA::string_dup (src.name_))
 {
@@ -45,7 +45,7 @@ CORBA::Exception::Exception (const CORBA::Exception &src)
 // can do this because it's got the local name and the id.
 
 CORBA::Exception &
-CORBA::Exception::operator= (const CORBA::Exception &src)
+CORBA::Exception::operator= (CORBA::Exception const &src)
 {
   if (this != &src)
     {
@@ -56,20 +56,20 @@ CORBA::Exception::operator= (const CORBA::Exception &src)
   return *this;
 }
 
-const char *
+char const *
 CORBA::Exception::_rep_id () const
 {
   return this->id_.in ();
 }
 
-const char *
+char const *
 CORBA::Exception::_name () const
 {
   return this->name_.in ();
 }
 
 void
-CORBA::Exception::_tao_print_exception (const char *user_provided_info,
+CORBA::Exception::_tao_print_exception (char const *user_provided_info,
                                         FILE *) const
 {
   TAOLIB_ERROR ((LM_ERROR,
@@ -81,7 +81,7 @@ CORBA::Exception::_tao_print_exception (const char *user_provided_info,
 
 #if defined (ACE_USES_WCHAR)
 void
-CORBA::Exception::_tao_print_exception (const ACE_WCHAR_T *info,
+CORBA::Exception::_tao_print_exception (ACE_WCHAR_T const *info,
                                         FILE *f) const
 {
   // Even though this call causes additional type conversions, this is
@@ -103,7 +103,7 @@ CORBA::Exception::_tao_any_destructor (void *x)
 namespace CORBA
 {
   ACE_OSTREAM_TYPE& operator<< (ACE_OSTREAM_TYPE &os,
-                                const CORBA::Exception &e)
+                                CORBA::Exception const &e)
   {
     os << e._name () << " (" << e._rep_id () << ')';
 
@@ -111,7 +111,7 @@ namespace CORBA
   }
 
   ACE_OSTREAM_TYPE& operator<< (ACE_OSTREAM_TYPE &os,
-                                const CORBA::Exception *e)
+                                CORBA::Exception const *e)
   {
     os << e->_name () << " (" << e->_rep_id () << ')';
 

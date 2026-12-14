@@ -121,7 +121,7 @@ PortableInterceptor::PolicyFactory::_tao_release (PolicyFactory_ptr obj)
 }
 
 ::CORBA::Boolean
-PortableInterceptor::PolicyFactory::_is_a (const char *value)
+PortableInterceptor::PolicyFactory::_is_a (char const *value)
 {
   if (
       !std::strcmp (value, "IDL:omg.org/PortableInterceptor/PolicyFactory:1.0") ||

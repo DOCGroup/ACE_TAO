@@ -9,7 +9,7 @@
 #include "ace/OS_NS_stdio.h"
 
 // = Static initialization.
-const char *const
+char const *const
 HTTP_Helper::months_[12]=
 {
   "Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -23,10 +23,10 @@ ACE_SYNCH_MUTEX HTTP_Helper::mutex_;
 
 ACE_SYNCH_MUTEX HTTP_Status_Code::lock_;
 int HTTP_Status_Code::instance_ = 0;
-const char *HTTP_Status_Code::Reason[HTTP_Status_Code::MAX_STATUS_CODE + 1];
+char const *HTTP_Status_Code::Reason[HTTP_Status_Code::MAX_STATUS_CODE + 1];
 
 time_t
-HTTP_Helper::HTTP_mktime (const char *httpdate)
+HTTP_Helper::HTTP_mktime (char const *httpdate)
 {
   char *buf;
 
@@ -35,7 +35,7 @@ HTTP_Helper::HTTP_mktime (const char *httpdate)
   // Make spaces in the date be semi-colons so we can parse robustly
   // with sscanf.
 
-  const char *ptr1 = httpdate;
+  char const *ptr1 = httpdate;
   char *ptr2 = buf;
 
   do
@@ -106,7 +106,7 @@ HTTP_Helper::HTTP_mktime (const char *httpdate)
   }
 }
 
-const char *
+char const *
 HTTP_Helper::HTTP_date ()
 {
   if (HTTP_Helper::date_string_ == 0)
@@ -129,7 +129,7 @@ HTTP_Helper::HTTP_date ()
   return HTTP_Helper::date_string_;
 }
 
-const char *
+char const *
 HTTP_Helper::HTTP_date (char *s)
 {
   // Return the date-string formatted per HTTP standards.  Time must
@@ -158,7 +158,7 @@ HTTP_Helper::HTTP_date (char *s)
 }
 
 int
-HTTP_Helper::HTTP_month (const char *month)
+HTTP_Helper::HTTP_month (char const *month)
 {
   for (size_t i = 0; i < 12; i++)
     if (std::strcmp(month, HTTP_Helper::months_[i]) == 0)
@@ -167,7 +167,7 @@ HTTP_Helper::HTTP_month (const char *month)
   return -1;
 }
 
-const char *
+char const *
 HTTP_Helper::HTTP_month (int month)
 {
   if (month < 0 || month >= 12)
@@ -378,7 +378,7 @@ HTTP_Helper::fixyear (int year)
   return year;
 }
 
-const char **
+char const **
 HTTP_Status_Code::instance ()
 {
   if (HTTP_Status_Code::instance_ == 0)

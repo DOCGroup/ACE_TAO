@@ -11,12 +11,12 @@ static ACE_CString command;
 class ControlTest : public TAO_NS_Control
 {
 public:
-  ControlTest (const ACE_CString& name)
+  ControlTest (ACE_CString const& name)
     : TAO_NS_Control (name.c_str ())
   {
   }
 
-  virtual bool execute (const char* cmd)
+  virtual bool execute (char const* cmd)
   {
     command = cmd;
     return (std::strcmp (cmd, TAO_NS_CONTROL_SHUTDOWN) == 0);
@@ -24,7 +24,7 @@ public:
 };
 
 void
-error (const char* msg)
+error (char const* msg)
 {
   ACE_ERROR ((LM_ERROR, "%s\n", msg));
   ACE_OS::exit (1);
@@ -62,7 +62,7 @@ ACE_TMAIN (int, ACE_TCHAR*[])
           error ("The TAO_NS_Control callback does not work");
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Control: ");
       error ("Caught a CORBA exception");

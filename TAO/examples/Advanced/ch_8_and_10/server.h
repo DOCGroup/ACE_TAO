@@ -32,23 +32,23 @@ public:
     virtual CCS::AssetType  asset_num();
     virtual CCS::TempType   temperature();
     virtual CCS::LocType    location();
-    virtual void            location(const char * loc);
+    virtual void            location(char const * loc);
 
     // Constructor and destructor
-    Thermometer_impl(CCS::AssetType anum, const char * location);
+    Thermometer_impl(CCS::AssetType anum, char const * location);
     virtual ~Thermometer_impl();
 
     static Controller_impl *    m_ctrl; // My controller
 
 protected:
-    const CCS::AssetType        m_anum; // My asset number
+    CCS::AssetType const        m_anum; // My asset number
 
 private:
     // Helper functions
     CCS::ModelType  get_model();
     CCS::TempType   get_temp();
     CCS::LocType    get_loc();
-    void            set_loc(const char * new_loc);
+    void            set_loc(char const * new_loc);
 
     // Copy and assignment not supported
     Thermometer_impl(const Thermometer_impl &);
@@ -66,7 +66,7 @@ public:
     // Constructor and destructor
     Thermostat_impl(
         CCS::AssetType  anum,
-        const char *    location,
+        char const *    location,
         CCS::TempType   nominal_temp
     );
     virtual ~Thermostat_impl() {}
@@ -77,8 +77,8 @@ private:
     CCS::TempType set_nominal_temp(CCS::TempType new_temp);
 
     // Copy and assignment not supported
-    Thermostat_impl(const Thermostat_impl &);
-    void operator=(const Thermostat_impl &);
+    Thermostat_impl(Thermostat_impl const &);
+    void operator=(Thermostat_impl const &);
 };
 
 class Controller_impl : public virtual POA_CCS::Controller {
@@ -86,7 +86,7 @@ public:
     // CORBA operations
     virtual CCS::Controller::ThermometerSeq* list();
     virtual void find(CCS::Controller::SearchSeq & slist);
-    virtual void change(const CCS::Controller::ThermostatSeq & tlist,
+    virtual void change(CCS::Controller::ThermostatSeq const & tlist,
                         CORBA::Short                           delta);
 
     // Constructor and destructor
@@ -114,10 +114,10 @@ private:
     public:
         StrFinder(
             CCS::Controller::SearchCriterion    sc,
-            const char *                        str
+            char const *                        str
         ) : m_sc(sc), m_str(str) {}
         bool operator()(
-            pair<const CCS::AssetType, Thermometer_impl *> & p) const
+            pair<CCS::AssetType const, Thermometer_impl *> & p) const
         {
             switch (m_sc) {
             case CCS::Controller::LOCATION:
@@ -133,7 +133,7 @@ private:
         }
     private:
         CCS::Controller::SearchCriterion    m_sc;
-        const char *                        m_str;
+        char const *                        m_str;
     };
 };
 

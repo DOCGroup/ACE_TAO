@@ -43,7 +43,7 @@ Test_i::request (
               (this->mode_ == A::RM_MASTER ? "master" : "slave"),
               counter));
 
-  const char* follow_up_str;
+  char const* follow_up_str;
   switch (ACE_OS::rand_r (&this->seed_) % 2)
   {
   case 0:
@@ -76,7 +76,7 @@ Test_i::request (
 
 void
 Test_i::report (
-  const char * msg)
+  char const * msg)
 {
   ACE_DEBUG ((LM_DEBUG,
               "%N:%l:(%P:%t):Test_i::report: %C - %C\n",
@@ -178,8 +178,8 @@ TestHandler::set_reply_handler (A::AMI_TestHandler_ptr rh)
 }
 
 int
-TestHandler::handle_timeout (const ACE_Time_Value &,
-                            const void *)
+TestHandler::handle_timeout (ACE_Time_Value const &,
+                            void const *)
 {
   this->orb_->orb_core ()->reactor ()->cancel_timer (this);
   if ((ACE_OS::rand_r (&this->seed_) % 2) == 0)

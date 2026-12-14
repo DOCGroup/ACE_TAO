@@ -39,7 +39,7 @@ public:
   /**
    * Return a string to identify this object for logging/console message purposes.
    */
-  const char * identity () const;
+  char const * identity () const;
 
   /**
    * idle time activity.
@@ -63,9 +63,9 @@ private:
   // Forbidden methods
 private:
   ReplicationManagerFaultConsumerAdapter (
-    const ReplicationManagerFaultConsumerAdapter & rhs);
+    ReplicationManagerFaultConsumerAdapter const & rhs);
   ReplicationManagerFaultConsumerAdapter & operator =
-    (const ReplicationManagerFaultConsumerAdapter & rhs);
+    (ReplicationManagerFaultConsumerAdapter const & rhs);
 
   /////////////////////////
   // Implementation methods
@@ -91,12 +91,12 @@ private:
   /**
    * a file to write to to signal "ready"
    */
-  const ACE_TCHAR * readyFile_;
+  ACE_TCHAR const * readyFile_;
 
   /**
    * Detector's IOR
    */
-  const ACE_TCHAR * detector_ior_;
+  ACE_TCHAR const * detector_ior_;
 
   /**
    * The FaultDetectorFactory object reference.
@@ -106,7 +106,7 @@ private:
   /**
    * A collection of replica IORs
    */
-  ACE_Vector < const char * > replica_iors_;
+  ACE_Vector < char const * > replica_iors_;
 
   /**
    * A collection of replica references.
@@ -116,7 +116,7 @@ private:
   /**
    * A file from which the notifier's IOR should be read.
    */
-  const ACE_TCHAR * notifier_ior_;
+  ACE_TCHAR const * notifier_ior_;
 
   /**
    * the fault notifier

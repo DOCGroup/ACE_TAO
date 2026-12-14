@@ -34,7 +34,7 @@ Test_Objref_Struct::~Test_Objref_Struct ()
   // (rather than pointers to objects)
 }
 
-const char *
+char const *
 Test_Objref_Struct::opname () const
 {
   return this->opname_;
@@ -51,7 +51,7 @@ Test_Objref_Struct::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  const Param_Test::Objref_Struct *tmp = 0;
+  Param_Test::Objref_Struct const *tmp = 0;
   req->return_value () >>= tmp;
   this->ret_ = new Param_Test::Objref_Struct (*tmp);
 
@@ -92,7 +92,7 @@ Test_Objref_Struct::init_parameters (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Objref_Struct::init_parameters\n");
     }
@@ -129,7 +129,7 @@ Test_Objref_Struct::run_sii_test (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Objref_Struct::run_sii_test\n");
     }
@@ -172,7 +172,7 @@ Test_Objref_Struct::check_validity ()
 
       return 1;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Objref_Struct::check_validity\n");
     }
@@ -238,7 +238,7 @@ Test_Objref_Struct::print_values ()
                   s_out->name.in (),
                   s_ret->name.in () ));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Objref_Struct::print_values\n");
     }

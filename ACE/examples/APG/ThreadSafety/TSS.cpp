@@ -7,7 +7,7 @@
 
 
 void*
-ClientContext::get_attribute (const char *name)
+ClientContext::get_attribute (char const *name)
 {
   void * value = 0;
   attributeMap_.find (name, value);
@@ -15,7 +15,7 @@ ClientContext::get_attribute (const char *name)
 }
 
 void
-ClientContext::set_attribute (const char *name, void *value)
+ClientContext::set_attribute (char const *name, void *value)
 {
   attributeMap_.bind (name, value);
 }

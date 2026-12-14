@@ -94,8 +94,8 @@ Event_Channel::compute_performance_statistics ()
 }
 
 int
-Event_Channel::handle_timeout (const ACE_Time_Value &,
-                               const void *)
+Event_Channel::handle_timeout (ACE_Time_Value const &,
+                               void const *)
 {
   // This is called periodically to compute performance statistics.
   return this->compute_performance_statistics ();
@@ -518,7 +518,7 @@ Event_Channel::bind_proxy (Connection_Handler *connection_handler)
 }
 
 int
-Event_Channel::subscribe (const Event_Key &event_addr,
+Event_Channel::subscribe (Event_Key const &event_addr,
                           Consumer_Dispatch_Set *cds)
 {
   int result = this->efd_.bind (event_addr, cds);

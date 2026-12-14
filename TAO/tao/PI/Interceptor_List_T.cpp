@@ -109,7 +109,7 @@ namespace TAO
   void
   Interceptor_List<InterceptorType,DetailsType>::add_interceptor (
     InterceptorType_ptr_type interceptor,
-    const CORBA::PolicyList& policies
+    CORBA::PolicyList const& policies
     )
   {
     if (!CORBA::is_nil (interceptor))

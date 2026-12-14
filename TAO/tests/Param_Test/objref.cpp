@@ -29,7 +29,7 @@ Test_ObjRef::~Test_ObjRef ()
   this->opname_ = 0;
 }
 
-const char *
+char const *
 Test_ObjRef::opname () const
 {
   return this->opname_;
@@ -61,7 +61,7 @@ Test_ObjRef::dii_req_invoke (CORBA::Request *req)
   this->out_ = Coffee::_duplicate (tmp);
 }
 
-static const char *Coffee_Flavor [] = {
+static char const *Coffee_Flavor [] = {
   "Italian Roast",
   "Irish Creme",
   "Costa Rican",
@@ -99,7 +99,7 @@ Test_ObjRef::init_parameters (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (msg_str);
     }
@@ -122,7 +122,7 @@ Test_ObjRef::reset_parameters ()
       // set the attribute of the object
       this->in_->description (desc); // set the attribute for the in object
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("set coffee attribute");
       return -1;
@@ -147,7 +147,7 @@ Test_ObjRef::run_sii_test (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_ObjRef::run_sii_test\n");
     }
@@ -172,21 +172,21 @@ Test_ObjRef::check_validity ()
       Coffee::Desc_var in_desc =
         this->in_->description ();
 
-      const char *in = in_desc->name.in ();
+      char const *in = in_desc->name.in ();
 
       Coffee::Desc_var inout_desc =
         this->inout_->description ();
 
-      const char *inout = inout_desc->name.in ();
+      char const *inout = inout_desc->name.in ();
 
       Coffee::Desc_var out_desc =
         this->out_->description ();
 
-      const char *out = out_desc->name.in ();
+      char const *out = out_desc->name.in ();
 
       Coffee::Desc_var ret_desc = this->out_->description ();
 
-      const char* ret = ret_desc->name.in ();
+      char const* ret = ret_desc->name.in ();
 
       // now compare them
       if (!std::strcmp (in, inout) &&
@@ -194,7 +194,7 @@ Test_ObjRef::check_validity ()
           !std::strcmp (in, ret))
         return 1; // success
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Retrieving description");
       return 0;
@@ -218,10 +218,10 @@ Test_ObjRef::print_values ()
   Coffee::Desc_var inout_desc;
   Coffee::Desc_var out_desc;
   Coffee::Desc_var ret_desc;
-  const char *in = 0;
-  const char *out = 0;
-  const char *inout = 0;
-  const char *ret = 0;
+  char const *in = 0;
+  char const *out = 0;
+  char const *inout = 0;
+  char const *ret = 0;
   try
     {
       if (!CORBA::is_nil (this->in_.in ()))
@@ -252,7 +252,7 @@ Test_ObjRef::print_values ()
           ret = ret_desc->name.in ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Retrieving Description");
       return;

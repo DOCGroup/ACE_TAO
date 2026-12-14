@@ -33,7 +33,7 @@ Thread_Task::svc ()
                       importance_));
         }
 
-      const char * name = 0;
+      char const * name = 0;
       CORBA::Policy_var implicit_sched_param = CORBA::Policy::_duplicate (sched_param_.in ());
       this->current_->begin_scheduling_segment (name,
                                                 sched_param_.in (),
@@ -60,11 +60,11 @@ Thread_Task::svc ()
 
       dt_creator_->dt_ended () ;
     }
-  catch (const CORBA::THREAD_CANCELLED &)
+  catch (CORBA::THREAD_CANCELLED const &)
     {
       // Threads can be cancelled.
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
     }
@@ -90,7 +90,7 @@ Thread_Task::perform_task ()
 }
 
 
-const char*
+char const*
 Thread_Task::job ()
 {
   return job_name_.in ();

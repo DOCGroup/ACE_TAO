@@ -61,26 +61,26 @@ TAO_UIPMC_Connection_Handler::~TAO_UIPMC_Connection_Handler ()
     }
 }
 
-const ACE_INET_Addr &
+ACE_INET_Addr const &
 TAO_UIPMC_Connection_Handler::addr () const
 {
   return this->addr_;
 }
 
 void
-TAO_UIPMC_Connection_Handler::addr (const ACE_INET_Addr &addr)
+TAO_UIPMC_Connection_Handler::addr (ACE_INET_Addr const &addr)
 {
   this->addr_ = addr;
 }
 
-const ACE_INET_Addr &
+ACE_INET_Addr const &
 TAO_UIPMC_Connection_Handler::local_addr () const
 {
   return this->local_addr_;
 }
 
 void
-TAO_UIPMC_Connection_Handler::local_addr (const ACE_INET_Addr &addr)
+TAO_UIPMC_Connection_Handler::local_addr (ACE_INET_Addr const &addr)
 {
   this->local_addr_ = addr;
 }
@@ -128,7 +128,7 @@ TAO_UIPMC_Connection_Handler::open (void*)
         {
           tph->client_protocol_properties_at_orb_level (protocol_properties);
         }
-      catch (const ::CORBA::Exception&)
+      catch (::CORBA::Exception const&)
         {
           return -1;
         }
@@ -354,8 +354,8 @@ TAO_UIPMC_Connection_Handler::handle_output (ACE_HANDLE handle)
 }
 
 int
-TAO_UIPMC_Connection_Handler::handle_timeout (const ACE_Time_Value &,
-                                              const void *)
+TAO_UIPMC_Connection_Handler::handle_timeout (ACE_Time_Value const &,
+                                              void const *)
 {
   // Using this to ensure this instance will be deleted (if necessary)
   // only after reset_state(). Without this, when this refcount==1 -
@@ -519,7 +519,7 @@ TAO_UIPMC_Connection_Handler::set_dscp_codepoint (CORBA::Boolean set_network_pri
 }
 
 int
-TAO_UIPMC_Connection_Handler::handle_write_ready (const ACE_Time_Value *t)
+TAO_UIPMC_Connection_Handler::handle_write_ready (ACE_Time_Value const *t)
 {
   return ACE::handle_write_ready (this->peer ().get_handle (), t);
 }

@@ -6,7 +6,7 @@
 #include "tao/debug.h"
 
 Notify_Structured_Push_Consumer::Notify_Structured_Push_Consumer (
-  const char* name,
+  char const* name,
   CORBA::Short policy,
   CORBA::Long max_events_per_consumer,
   Notify_Test_Client& client)
@@ -55,7 +55,7 @@ Notify_Structured_Push_Consumer::_connect (
 
 void
 Notify_Structured_Push_Consumer::push_structured_event (
-  const CosNotification::StructuredEvent& event)
+  CosNotification::StructuredEvent const& event)
 {
   ACE_DEBUG((LM_DEBUG, "-"));
 

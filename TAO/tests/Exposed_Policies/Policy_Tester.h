@@ -40,7 +40,7 @@ private:
   int create_objects ();
 
   CORBA::Boolean check_reference (CORBA::Object_ptr object,
-                                   const char *msg);
+                                   char const *msg);
 
 private:
   RTCORBA::RTORB_var rt_orb_;

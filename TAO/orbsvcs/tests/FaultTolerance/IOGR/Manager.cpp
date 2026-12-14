@@ -83,7 +83,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       Client_i client_imp (manager.orb ());
       client_imp.init ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught");
       return -1;
@@ -157,7 +157,7 @@ Manager::set_properties ()
   ft_tag_component.component_version.minor = (CORBA::Octet) 0;
 
   // Domain id
-  const char *id = "iogr_testing";
+  char const *id = "iogr_testing";
   ft_tag_component.group_domain_id = id;
 
   // Object group id
@@ -310,7 +310,7 @@ void run_test (Simple_Server_ptr server)
           server->shutdown ();
           ACE_OS::sleep (2);
         }
-      catch (const CORBA::TRANSIENT& t)
+      catch (CORBA::TRANSIENT const& t)
         {
           if (t.completed () != CORBA::COMPLETED_NO)
             {
@@ -325,13 +325,13 @@ void run_test (Simple_Server_ptr server)
               ACE_OS::sleep (1);
             }
         }
-      catch (const CORBA::COMM_FAILURE& f)
+      catch (CORBA::COMM_FAILURE const& f)
         {
           f._tao_print_exception ("A (sort of) expected COMM_FAILURE");
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("Automagically re-issuing request on COMM_FAILURE\n")));
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("Unexpected exception");
           throw;

@@ -25,7 +25,7 @@ ACE_Unbounded_Set_Ex<T, C>::size () const
 }
 
 template <class T, class C> int
-ACE_Unbounded_Set_Ex<T, C>::insert_tail (const T &item)
+ACE_Unbounded_Set_Ex<T, C>::insert_tail (T const &item)
 {
   // ACE_TRACE ("ACE_Unbounded_Set_Ex<T, C>::insert_tail");
   NODE *temp = nullptr;
@@ -83,7 +83,7 @@ ACE_Unbounded_Set_Ex<T, C>::dump () const
 }
 
 template <class T, class C> void
-ACE_Unbounded_Set_Ex<T, C>::copy_nodes (const ACE_Unbounded_Set_Ex<T, C> &us)
+ACE_Unbounded_Set_Ex<T, C>::copy_nodes (ACE_Unbounded_Set_Ex<T, C> const &us)
 {
   for (NODE *curr = us.head_->next_;
        curr != us.head_;
@@ -147,7 +147,7 @@ ACE_Unbounded_Set_Ex<T, C>::ACE_Unbounded_Set_Ex (ACE_Allocator *alloc)
 }
 
 template <class T, class C>
-ACE_Unbounded_Set_Ex<T, C>::ACE_Unbounded_Set_Ex (const C &comp,
+ACE_Unbounded_Set_Ex<T, C>::ACE_Unbounded_Set_Ex (C const &comp,
                                             ACE_Allocator *alloc)
   : head_ (0),
     cur_size_ (0),
@@ -167,7 +167,7 @@ ACE_Unbounded_Set_Ex<T, C>::ACE_Unbounded_Set_Ex (const C &comp,
 }
 
 template <class T, class C>
-ACE_Unbounded_Set_Ex<T, C>::ACE_Unbounded_Set_Ex (const ACE_Unbounded_Set_Ex<T, C> &us)
+ACE_Unbounded_Set_Ex<T, C>::ACE_Unbounded_Set_Ex (ACE_Unbounded_Set_Ex<T, C> const &us)
   : head_ (0),
     cur_size_ (0),
     allocator_ (us.allocator_),
@@ -186,7 +186,7 @@ ACE_Unbounded_Set_Ex<T, C>::ACE_Unbounded_Set_Ex (const ACE_Unbounded_Set_Ex<T, 
 }
 
 template <class T, class C> ACE_Unbounded_Set_Ex<T, C> &
-ACE_Unbounded_Set_Ex<T, C>::operator= (const ACE_Unbounded_Set_Ex<T, C> &us)
+ACE_Unbounded_Set_Ex<T, C>::operator= (ACE_Unbounded_Set_Ex<T, C> const &us)
 {
   ACE_TRACE ("ACE_Unbounded_Set_Ex<T, C>::operator=");
 
@@ -200,7 +200,7 @@ ACE_Unbounded_Set_Ex<T, C>::operator= (const ACE_Unbounded_Set_Ex<T, C> &us)
 }
 
 template <class T, class C> int
-ACE_Unbounded_Set_Ex<T, C>::find (const T &item) const
+ACE_Unbounded_Set_Ex<T, C>::find (T const &item) const
 {
   // ACE_TRACE ("ACE_Unbounded_Set_Ex<T, C>::find");
   const_iterator const the_end = this->end ();
@@ -212,7 +212,7 @@ ACE_Unbounded_Set_Ex<T, C>::find (const T &item) const
 }
 
 template <class T, class C> int
-ACE_Unbounded_Set_Ex<T, C>::insert (const T &item)
+ACE_Unbounded_Set_Ex<T, C>::insert (T const &item)
 {
   // ACE_TRACE ("ACE_Unbounded_Set_Ex<T, C>::insert");
   if (this->find (item) == 0)
@@ -222,7 +222,7 @@ ACE_Unbounded_Set_Ex<T, C>::insert (const T &item)
 }
 
 template <class T, class C> int
-ACE_Unbounded_Set_Ex<T, C>::remove (const T &item)
+ACE_Unbounded_Set_Ex<T, C>::remove (T const &item)
 {
   // ACE_TRACE ("ACE_Unbounded_Set_Ex<T, C>::remove");
 
@@ -377,14 +377,14 @@ ACE_Unbounded_Set_Ex_Iterator<T, C>::operator* ()
 }
 
 template <class T, class C> bool
-ACE_Unbounded_Set_Ex_Iterator<T, C>::operator== (const ACE_Unbounded_Set_Ex_Iterator<T, C> &rhs) const
+ACE_Unbounded_Set_Ex_Iterator<T, C>::operator== (ACE_Unbounded_Set_Ex_Iterator<T, C> const &rhs) const
 {
   //ACE_TRACE ("ACE_Unbounded_Set_Ex_Iterator<T, C>::operator==");
   return (this->set_ == rhs.set_ && this->current_ == rhs.current_);
 }
 
 template <class T, class C> bool
-ACE_Unbounded_Set_Ex_Iterator<T, C>::operator!= (const ACE_Unbounded_Set_Ex_Iterator<T, C> &rhs) const
+ACE_Unbounded_Set_Ex_Iterator<T, C>::operator!= (ACE_Unbounded_Set_Ex_Iterator<T, C> const &rhs) const
 {
   //ACE_TRACE ("ACE_Unbounded_Set_Ex_Iterator<T, C>::operator!=");
   return (this->set_ != rhs.set_ || this->current_ != rhs.current_);
@@ -402,7 +402,7 @@ ACE_Unbounded_Set_Ex_Const_Iterator<T, C>::dump () const
 
 template <class T, class C>
 ACE_Unbounded_Set_Ex_Const_Iterator<T, C>::ACE_Unbounded_Set_Ex_Const_Iterator (
-  const ACE_Unbounded_Set_Ex<T, C> &s,
+  ACE_Unbounded_Set_Ex<T, C> const &s,
   bool end)
   : current_ (!end ? s.head_->next_ : s.head_ ),
     set_ (&s)
@@ -484,14 +484,14 @@ ACE_Unbounded_Set_Ex_Const_Iterator<T, C>::operator* ()
 }
 
 template <class T, class C> bool
-ACE_Unbounded_Set_Ex_Const_Iterator<T, C>::operator== (const ACE_Unbounded_Set_Ex_Const_Iterator<T, C> &rhs) const
+ACE_Unbounded_Set_Ex_Const_Iterator<T, C>::operator== (ACE_Unbounded_Set_Ex_Const_Iterator<T, C> const &rhs) const
 {
   //ACE_TRACE ("ACE_Unbounded_Set_Ex_Const_Iterator<T, C>::operator==");
   return (this->set_ == rhs.set_ && this->current_ == rhs.current_);
 }
 
 template <class T, class C> bool
-ACE_Unbounded_Set_Ex_Const_Iterator<T, C>::operator!= (const ACE_Unbounded_Set_Ex_Const_Iterator<T, C> &rhs) const
+ACE_Unbounded_Set_Ex_Const_Iterator<T, C>::operator!= (ACE_Unbounded_Set_Ex_Const_Iterator<T, C> const &rhs) const
 {
   //ACE_TRACE ("ACE_Unbounded_Set_Ex_Const_Iterator<T, C>::operator!=");
   return (this->set_ != rhs.set_ || this->current_ != rhs.current_);

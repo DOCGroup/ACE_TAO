@@ -15,8 +15,8 @@
 // Data Section
 // ******************************************************************
 
-static const ACE_TCHAR *ior = ACE_TEXT ("file://test_monitor.ior");
-static const ACE_TCHAR *ready_output_file = ACE_TEXT ("ready.txt");
+static ACE_TCHAR const *ior = ACE_TEXT ("file://test_monitor.ior");
+static ACE_TCHAR const *ready_output_file = ACE_TEXT ("ready.txt");
 static unsigned int expected = 2000;
 static unsigned int delay_period = 5;
 static unsigned int delay_count = 0;
@@ -188,7 +188,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       sig->finished (MonitorTestInterface::Consumer);
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
     {
       e._tao_print_exception ("Consumer Error: ");
       status = 1;

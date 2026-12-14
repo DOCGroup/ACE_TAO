@@ -12,20 +12,20 @@
 class HTTPU_Export Parse_HTTP_Request : public HTTP_HCodes
 {
 public:
-  Parse_HTTP_Request (const char *request = 0);
+  Parse_HTTP_Request (char const *request = 0);
   ~Parse_HTTP_Request ();
 
-  void init (const char *request);
+  void init (char const *request);
 
   int method () const;
-  const char *method_str () const;
+  char const *method_str () const;
 
   int major_version () const;
   int minor_version () const;
 
-  const char *version () const;
+  char const *version () const;
 
-  const char *url () const;
+  char const *url () const;
 
   enum { HTTPU_OK, NO_MEMORY, BAD_REQUEST, NOT_IMPLEMENTED };
 

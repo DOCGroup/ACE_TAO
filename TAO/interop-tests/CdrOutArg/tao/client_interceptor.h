@@ -22,7 +22,7 @@ class Echo_Client_Request_Interceptor
 {
   // = Client-side echo interceptor.  For checking interceptor visually only.
 public:
-  Echo_Client_Request_Interceptor (const char *orb_id);
+  Echo_Client_Request_Interceptor (char const *orb_id);
   // ctor.
 
   virtual ~Echo_Client_Request_Interceptor ();
@@ -44,7 +44,7 @@ public:
   virtual void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri);
 
 private:
-  const char *myname_;
+  char const *myname_;
 
   CORBA::String_var orb_id_;
   // The ID of the ORB where this interceptor was created, usually

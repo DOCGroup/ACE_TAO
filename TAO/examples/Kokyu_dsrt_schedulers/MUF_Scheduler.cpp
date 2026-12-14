@@ -11,7 +11,7 @@ MUF_Sched_Param_Policy::MUF_Sched_Param_Policy ()
 }
 
 MUF_Sched_Param_Policy::MUF_Sched_Param_Policy (
-    const MUF_Sched_Param_Policy &rhs
+    MUF_Sched_Param_Policy const &rhs
   )
   : CORBA::Object (),
   CORBA::Policy (),
@@ -28,7 +28,7 @@ MUF_Sched_Param_Policy::value ()
 }
 
 void
-MUF_Sched_Param_Policy::value (const MUF_Scheduling::SchedulingParameter& value)
+MUF_Sched_Param_Policy::value (MUF_Scheduling::SchedulingParameter const& value)
 {
   this->value_ = value;
 }
@@ -113,7 +113,7 @@ MUF_Scheduler::shutdown ()
 }
 
 MUF_Scheduling::SchedulingParameterPolicy_ptr
-MUF_Scheduler::create_scheduling_parameter (const MUF_Scheduling::SchedulingParameter & value)
+MUF_Scheduler::create_scheduling_parameter (MUF_Scheduling::SchedulingParameter const & value)
 {
   MUF_Scheduling::SchedulingParameterPolicy_ptr sched_param_policy;
   ACE_NEW_THROW_EX (sched_param_policy,
@@ -131,8 +131,8 @@ MUF_Scheduler::create_scheduling_parameter (const MUF_Scheduling::SchedulingPara
 
 
 void
-MUF_Scheduler::begin_new_scheduling_segment (const RTScheduling::Current::IdType &guid,
-                                             const char *,
+MUF_Scheduler::begin_new_scheduling_segment (RTScheduling::Current::IdType const &guid,
+                                             char const *,
                                              CORBA::Policy_ptr sched_policy,
                                              CORBA::Policy_ptr)
 {
@@ -169,8 +169,8 @@ MUF_Scheduler::begin_new_scheduling_segment (const RTScheduling::Current::IdType
 
 
 void
-MUF_Scheduler::begin_nested_scheduling_segment (const RTScheduling::Current::IdType &guid,
-                                                           const char *name,
+MUF_Scheduler::begin_nested_scheduling_segment (RTScheduling::Current::IdType const &guid,
+                                                           char const *name,
                                                            CORBA::Policy_ptr sched_param,
                                                            CORBA::Policy_ptr implicit_sched_param)
 {
@@ -181,8 +181,8 @@ MUF_Scheduler::begin_nested_scheduling_segment (const RTScheduling::Current::IdT
 }
 
 void
-MUF_Scheduler::update_scheduling_segment (const RTScheduling::Current::IdType& guid,
-                                          const char* name,
+MUF_Scheduler::update_scheduling_segment (RTScheduling::Current::IdType const& guid,
+                                          char const* name,
                                           CORBA::Policy_ptr sched_policy,
                                           CORBA::Policy_ptr implicit_sched_param)
 {
@@ -211,8 +211,8 @@ MUF_Scheduler::update_scheduling_segment (const RTScheduling::Current::IdType& g
 }
 
 void
-MUF_Scheduler::end_scheduling_segment (const RTScheduling::Current::IdType &guid,
-                                       const char *)
+MUF_Scheduler::end_scheduling_segment (RTScheduling::Current::IdType const &guid,
+                                       char const *)
 {
 #ifdef KOKYU_DSRT_LOGGING
   int int_guid;
@@ -226,8 +226,8 @@ MUF_Scheduler::end_scheduling_segment (const RTScheduling::Current::IdType &guid
 }
 
 void
-MUF_Scheduler::end_nested_scheduling_segment (const RTScheduling::Current::IdType &,
-                                                         const char *,
+MUF_Scheduler::end_nested_scheduling_segment (RTScheduling::Current::IdType const &,
+                                                         char const *,
                                                          CORBA::Policy_ptr)
 {
 }
@@ -337,7 +337,7 @@ MUF_Scheduler::receive_request (PortableInterceptor::ServerRequestInfo_ptr ri,
                                 CORBA::Policy_out sched_param_out,
                                 CORBA::Policy_out /*implicit_sched_param_out*/)
 {
-  const Kokyu::Svc_Ctxt_DSRT_QoS* sc_qos_ptr = 0;
+  Kokyu::Svc_Ctxt_DSRT_QoS const* sc_qos_ptr = 0;
 
 #ifdef KOKYU_DSRT_LOGGING
   ACE_DEBUG ((LM_DEBUG, "(%t|%T):entered MUF_Scheduler::receive_request\n"));
@@ -571,7 +571,7 @@ MUF_Scheduler::receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri)
 
       //Don't store in a _var, since >>= returns a pointer to an internal buffer
       //and we are not supposed to free it.
-      const Kokyu::Svc_Ctxt_DSRT_QoS* sc_qos_ptr = 0;
+      Kokyu::Svc_Ctxt_DSRT_QoS const* sc_qos_ptr = 0;
       CORBA::Any sc_qos_as_any;
       CORBA::Any_var scqostmp = codec_->decode (oc_seq);
       sc_qos_as_any = scqostmp.in ();
@@ -609,7 +609,7 @@ MUF_Scheduler::receive_other (PortableInterceptor::ClientRequestInfo_ptr ri)
 }
 
 void
-MUF_Scheduler::cancel (const RTScheduling::Current::IdType &)
+MUF_Scheduler::cancel (RTScheduling::Current::IdType const &)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
@@ -621,7 +621,7 @@ MUF_Scheduler::scheduling_policies ()
 }
 
 void
-MUF_Scheduler::scheduling_policies (const CORBA::PolicyList &)
+MUF_Scheduler::scheduling_policies (CORBA::PolicyList const &)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
@@ -639,7 +639,7 @@ MUF_Scheduler::scheduling_discipline_name ()
 }
 
 RTScheduling::ResourceManager_ptr
-MUF_Scheduler::create_resource_manager (const char *,
+MUF_Scheduler::create_resource_manager (char const *,
                                         CORBA::Policy_ptr)
 {
   throw CORBA::NO_IMPLEMENT ();
@@ -647,7 +647,7 @@ MUF_Scheduler::create_resource_manager (const char *,
 
 void
 MUF_Scheduler::set_scheduling_parameter (PortableServer::Servant &,
-                                         const char *,
+                                         char const *,
                                          CORBA::Policy_ptr)
 {
   throw CORBA::NO_IMPLEMENT ();

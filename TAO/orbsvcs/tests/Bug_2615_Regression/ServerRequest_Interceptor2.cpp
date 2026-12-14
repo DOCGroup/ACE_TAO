@@ -64,7 +64,7 @@ ServerRequest_Interceptor2::receive_request (
       // No exception therefore there was a context
       has_ft_request_sc_ = true;
     }
-  catch (const CORBA::BAD_PARAM& ex)
+  catch (CORBA::BAD_PARAM const& ex)
     {
       ACE_UNUSED_ARG (ex);
       // No group version context

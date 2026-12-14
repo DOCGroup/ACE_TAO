@@ -155,7 +155,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           server->shutdown ();
         }
     }
-  catch (const test_exception& ex)
+  catch (test_exception const& ex)
     {
       if (test_user_exception == 1)
         ACE_DEBUG ((LM_DEBUG,
@@ -174,7 +174,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       return test_user_exception == 1 ? 0 : 1;
     }
-  catch (const CORBA::NO_PERMISSION& ex)
+  catch (CORBA::NO_PERMISSION const& ex)
     {
       if (test_system_exception == 1)
         ACE_DEBUG ((LM_DEBUG,
@@ -185,7 +185,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       return test_system_exception == 1 ? 0 : 1;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Client: exception caught - ");
       return 1;

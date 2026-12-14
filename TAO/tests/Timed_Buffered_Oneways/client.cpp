@@ -215,7 +215,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               // connection will be made initially.
               orb->run (sleep_interval);
             }
-          catch (const CORBA::TIMEOUT& )
+          catch (CORBA::TIMEOUT const& )
             {
               // The timeout could be from a previous loop.
               // A simplistic analysis could incorrectly conclude
@@ -248,7 +248,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // queues before main() ends.
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Client side exception caught:");
       return -1;

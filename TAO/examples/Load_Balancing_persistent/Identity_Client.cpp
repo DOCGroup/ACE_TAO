@@ -82,7 +82,7 @@ Identity_Client::init (int argc, ACE_TCHAR* argv[])
       if (result < 0)
         return result;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Identity_Client::init");
       return -1;
@@ -113,7 +113,7 @@ Identity_Client::run ()
                        "Identity_Client: problems using the factory ior\n"),
                       -1);
 
-  const char *group_name;
+  char const *group_name;
   if (this->use_random_)
     group_name = "Random group";
   else
@@ -229,7 +229,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     {
       result = client.run ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Identity_Client");
       return 1;

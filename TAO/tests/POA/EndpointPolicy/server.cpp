@@ -9,10 +9,10 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_unistd.h"
 
-const ACE_TCHAR *good_ior_file = ACE_TEXT ("good.ior");
-const ACE_TCHAR *bad_ior_file = ACE_TEXT ("bad.ior");
-const ACE_TCHAR *root_ior_file = ACE_TEXT("root.ior");
-const ACE_TCHAR *svc_conf_file = ACE_TEXT("multi_prot.conf");
+ACE_TCHAR const *good_ior_file = ACE_TEXT ("good.ior");
+ACE_TCHAR const *bad_ior_file = ACE_TEXT ("bad.ior");
+ACE_TCHAR const *root_ior_file = ACE_TEXT("root.ior");
+ACE_TCHAR const *svc_conf_file = ACE_TEXT("multi_prot.conf");
 
 int load_advanced_resources =
 ACE_Service_Config::process_directive (ace_svc_desc_TAO_Advanced_Resource_Factory);
@@ -28,7 +28,7 @@ enum HostNameForm
     multi_protocol
   };
 
-const ACE_TCHAR *form_arg;
+ACE_TCHAR const *form_arg;
 
 HostNameForm host_form = from_hostname;
 
@@ -98,7 +98,7 @@ int
 make_ior (CORBA::ORB_ptr orb,
           PortableServer::POA_ptr poa,
           Hello * servant,
-          const ACE_TCHAR *ior_file)
+          ACE_TCHAR const *ior_file)
 {
   CORBA::String_var poa_name = poa->the_name();
   ACE_DEBUG ((LM_DEBUG, "Creating IOR from %C\n", poa_name.in()));
@@ -137,8 +137,8 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (parse_args (argc, argv) != 0)
     return 1;
 
-  const ACE_TCHAR *e1_format= ACE_TEXT ("iiop://%s:%d");
-  const ACE_TCHAR *e2_format= ACE_TEXT ("iiop://%s:%d/hostname_in_ior=unreachable");
+  ACE_TCHAR const *e1_format= ACE_TEXT ("iiop://%s:%d");
+  ACE_TCHAR const *e2_format= ACE_TEXT ("iiop://%s:%d/hostname_in_ior=unreachable");
   ACE_TCHAR hostname[256];
   int num_extra = 4;
 
@@ -219,7 +219,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       poa_manager_factory
         = root_poa->the_POAManagerFactory ();
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception("initialization error ");
       return 1;
@@ -259,7 +259,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                              "defaulted hostname, but didn't.\n"),1);
         }
     }
-  catch (const CORBA::PolicyError &)
+  catch (CORBA::PolicyError const &)
     {
       if (host_form == use_defaulted)
         {
@@ -270,7 +270,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                          "ERROR: Unexpectedly caught PolicyError "
                          "exception host_form = %s\n", form_arg), 1);
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Failed to create reachable POA manager");
       return 1;
@@ -286,7 +286,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       bad_pm = poa_manager_factory->create_POAManager ("badPOAManager",
                                                         policies);
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("Failed to create unreachable POA manager");
       return 1;
@@ -340,7 +340,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) server - event loop finished\n"));
         }
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("cannot run server");
     }
@@ -350,7 +350,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("CORBA exception during shutdown");
     }

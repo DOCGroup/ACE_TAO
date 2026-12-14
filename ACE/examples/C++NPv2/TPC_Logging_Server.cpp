@@ -13,7 +13,7 @@
 #include "TPCLS_export.h"
 
 int TPC_Logging_Handler::open (void *) {
-  static const ACE_TCHAR LOGFILE_SUFFIX[] = ACE_TEXT (".log");
+  static ACE_TCHAR const LOGFILE_SUFFIX[] = ACE_TEXT (".log");
   ACE_TCHAR filename[MAXHOSTNAMELEN + sizeof (LOGFILE_SUFFIX)];
   ACE_INET_Addr logging_peer_addr;
 
@@ -44,7 +44,7 @@ int TPC_Logging_Handler::open (void *) {
 #endif /* !TPC_KEY_FILENAME */
 
 int TPC_Logging_Acceptor::open
-    (const ACE_SOCK_Acceptor::PEER_ADDR &local_addr,
+    (ACE_SOCK_Acceptor::PEER_ADDR const &local_addr,
            ACE_Reactor *reactor,
            int flags, int use_select, int reuse_addr) {
   if (PARENT::open (local_addr, reactor, flags,

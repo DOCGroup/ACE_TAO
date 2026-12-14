@@ -125,7 +125,7 @@ PortableInterceptor::ServerRequestInterceptor::_tao_release (ServerRequestInterc
 
 ::CORBA::Boolean
 PortableInterceptor::ServerRequestInterceptor::_is_a (
-    const char *value
+    char const *value
 
   )
 {

@@ -273,11 +273,11 @@ TAO_UIPMC_Mcast_Transport::recv_packet (
 TAO_PG::UIPMC_Recv_Packet *
 TAO_UIPMC_Mcast_Transport::recv_all (TAO_Resume_Handle &rh)
 {
-  const TAO_MIOP_Resource_Factory *const factory =
+  TAO_MIOP_Resource_Factory const *const factory =
     ACE_Dynamic_Service<TAO_MIOP_Resource_Factory>::instance (
       this->orb_core_->configuration(),
       ACE_TEXT ("MIOP_Resource_Factory"));
-  const bool eager_dequeue= factory->enable_eager_dequeue ();
+  bool const eager_dequeue= factory->enable_eager_dequeue ();
 
   // Only one thread will do recv at the same time.
   // FUZZ: disable check_for_ACE_Guard

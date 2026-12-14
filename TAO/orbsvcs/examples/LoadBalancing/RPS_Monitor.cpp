@@ -43,7 +43,7 @@ RPS_Monitor::the_location ()
 CosLoadBalancing::LoadList *
 RPS_Monitor::loads ()
 {
-  const ACE_Time_Value current_time = ACE_OS::gettimeofday ();
+  ACE_Time_Value const current_time = ACE_OS::gettimeofday ();
 
   ACE_Time_Value elapsed_time;
 
@@ -54,7 +54,7 @@ RPS_Monitor::loads ()
     this->last_time_ = current_time;
   }
 
-  const CORBA::Long request_count = this->interceptor_->request_count ();
+  CORBA::Long const request_count = this->interceptor_->request_count ();
 
   CosLoadBalancing::LoadList * tmp;
   ACE_NEW_THROW_EX (tmp,

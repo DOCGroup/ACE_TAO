@@ -47,7 +47,7 @@ public:
   /// Get minor version number
   CORBA::Octet minor_version () const;
 
-  TAO_GIOP_Message_Version (const TAO_GIOP_Message_Version &) = default;
+  TAO_GIOP_Message_Version (TAO_GIOP_Message_Version const &) = default;
   TAO_GIOP_Message_Version (TAO_GIOP_Message_Version &&) = default;
 
   TAO_GIOP_Message_Version (CORBA::Octet maj = TAO_DEF_GIOP_MAJOR,
@@ -57,12 +57,12 @@ public:
   void set_version (CORBA::Octet maj, CORBA::Octet min);
 
   /// Copy operator.
-  TAO_GIOP_Message_Version &operator= (const TAO_GIOP_Message_Version &) = default;
+  TAO_GIOP_Message_Version &operator= (TAO_GIOP_Message_Version const &) = default;
   TAO_GIOP_Message_Version &operator= (TAO_GIOP_Message_Version &&) = default;
 
   /// Equality operator
-  bool operator== (const TAO_GIOP_Message_Version &src) const;
-  bool operator!= (const TAO_GIOP_Message_Version &src) const;
+  bool operator== (TAO_GIOP_Message_Version const &src) const;
+  bool operator!= (TAO_GIOP_Message_Version const &src) const;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

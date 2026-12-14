@@ -52,7 +52,7 @@ TAO_DIOP_Acceptor::~TAO_DIOP_Acceptor ()
 //    2) For V1.[1,2] there are tagged components
 
 int
-TAO_DIOP_Acceptor::create_profile (const TAO::ObjectKey & object_key,
+TAO_DIOP_Acceptor::create_profile (TAO::ObjectKey const & object_key,
                                    TAO_MProfile &mprofile,
                                    CORBA::Short priority)
 {
@@ -70,7 +70,7 @@ TAO_DIOP_Acceptor::create_profile (const TAO::ObjectKey & object_key,
 }
 
 int
-TAO_DIOP_Acceptor::create_new_profile (const TAO::ObjectKey &object_key,
+TAO_DIOP_Acceptor::create_new_profile (TAO::ObjectKey const &object_key,
                                        TAO_MProfile &mprofile,
                                        CORBA::Short priority)
 {
@@ -125,7 +125,7 @@ TAO_DIOP_Acceptor::create_new_profile (const TAO::ObjectKey &object_key,
 }
 
 int
-TAO_DIOP_Acceptor::create_shared_profile (const TAO::ObjectKey &object_key,
+TAO_DIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
                                           TAO_MProfile &mprofile,
                                           CORBA::Short priority)
 {
@@ -200,10 +200,10 @@ TAO_DIOP_Acceptor::create_shared_profile (const TAO::ObjectKey &object_key,
 }
 
 int
-TAO_DIOP_Acceptor::is_collocated (const TAO_Endpoint *endpoint)
+TAO_DIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
 {
-  const TAO_DIOP_Endpoint *endp =
-    dynamic_cast<const TAO_DIOP_Endpoint *> (endpoint);
+  TAO_DIOP_Endpoint const *endp =
+    dynamic_cast<TAO_DIOP_Endpoint const *> (endpoint);
 
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
@@ -236,8 +236,8 @@ TAO_DIOP_Acceptor::open (TAO_ORB_Core *orb_core,
                          ACE_Reactor *reactor,
                          int major,
                          int minor,
-                         const char *address,
-                         const char *options)
+                         char const *address,
+                         char const *options)
 {
   this->orb_core_ = orb_core;
 
@@ -347,7 +347,7 @@ TAO_DIOP_Acceptor::open_default (TAO_ORB_Core *orb_core,
                                  ACE_Reactor *reactor,
                                  int major,
                                  int minor,
-                                 const char *options)
+                                 char const *options)
 {
   this->orb_core_ = orb_core;
 
@@ -386,7 +386,7 @@ TAO_DIOP_Acceptor::open_default (TAO_ORB_Core *orb_core,
 }
 
 int
-TAO_DIOP_Acceptor::open_i (const ACE_INET_Addr& addr,
+TAO_DIOP_Acceptor::open_i (ACE_INET_Addr const& addr,
                            ACE_Reactor *reactor)
 {
   unsigned short const requested_port = addr.get_port_number ();
@@ -486,7 +486,7 @@ int
 TAO_DIOP_Acceptor::hostname (TAO_ORB_Core *orb_core,
                              ACE_INET_Addr &addr,
                              char *&host,
-                             const char *specified_hostname)
+                             char const *specified_hostname)
 {
   if (orb_core->orb_params ()->use_dotted_decimal_addresses ())
     {
@@ -529,7 +529,7 @@ TAO_DIOP_Acceptor::hostname (TAO_ORB_Core *orb_core,
 }
 
 int
-TAO_DIOP_Acceptor::parse_address (const char *address,
+TAO_DIOP_Acceptor::parse_address (char const *address,
                                   ACE_INET_Addr &addr,
                                   ACE_CString &specified_hostname,
                                   int *def_type)
@@ -540,7 +540,7 @@ TAO_DIOP_Acceptor::parse_address (const char *address,
     specified_hostname.clear();
   }
 
-  const char *port_separator_loc = std::strchr (address, ':');
+  char const *port_separator_loc = std::strchr (address, ':');
   char tmp_host[MAXHOSTNAMELEN + 1];
   tmp_host[0] = '\0';
   bool host_defaulted = port_separator_loc == address;
@@ -980,7 +980,7 @@ TAO_DIOP_Acceptor::object_key (IOP::TaggedProfile &profile,
 }
 
 int
-TAO_DIOP_Acceptor::parse_options (const char *str)
+TAO_DIOP_Acceptor::parse_options (char const *str)
 {
   if (str == nullptr)
     return 0;  // No options to parse.  Not a problem.
@@ -989,9 +989,9 @@ TAO_DIOP_Acceptor::parse_options (const char *str)
   // HTTP URLs.
   // e.g.:  option1=foo&option2=bar
 
-  const ACE_CString options (str);
+  ACE_CString const options (str);
 
-  const size_t len = options.length ();
+  size_t const len = options.length ();
 
   static constexpr char option_delimiter = '&';
 

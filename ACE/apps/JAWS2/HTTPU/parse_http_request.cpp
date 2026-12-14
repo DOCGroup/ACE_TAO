@@ -1,7 +1,7 @@
 #include "HTTPU/parse_http_request.h"
 #include <cstring>
 
-Parse_HTTP_Request::Parse_HTTP_Request (const char *request)
+Parse_HTTP_Request::Parse_HTTP_Request (char const *request)
   : method_ (0),
     major_version_ (-1),
     minor_version_ (-1),
@@ -31,7 +31,7 @@ Parse_HTTP_Request::dump ()
 }
 
 void
-Parse_HTTP_Request::init (const char *request)
+Parse_HTTP_Request::init (char const *request)
 {
   char *method;
 

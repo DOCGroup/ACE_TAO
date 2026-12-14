@@ -40,7 +40,7 @@ CC_Test::create_lock_set ()
                            "null lock set objref returned by factory\n"),
                           0);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("CC_Client::create_lock_set");
       return 0;
@@ -132,7 +132,7 @@ Test_Single_Lock_With_Mode::run (int /* times_to_run */)
         }
 
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Single_Lock_With_Mode::run");
       return CC_FAIL;
@@ -173,7 +173,7 @@ Test_Setup_LockSet::run (int /* times_to_run */)
       ACE_DEBUG ((LM_DEBUG,
                   "Read lock set\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Against_Other_LockSet::run");
       return CC_FAIL;
@@ -210,7 +210,7 @@ Test_Use_Already_Created_LockSet::run (int /* times_to_run */)
 
       ccls->lock (CosConcurrencyControl::read);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Against_Other_LockSet::run");
       return CC_FAIL;
@@ -246,7 +246,7 @@ Test_Unlock_Already_Created_LockSet::run (int /* times_to_run */)
 
       ccls->unlock (CosConcurrencyControl::read);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Unlock_Already_Created_LockSet::run");
       return CC_FAIL;
@@ -312,7 +312,7 @@ Test_Release_Not_Held_Lock::run (int /* times_to_run */)
                   "attemptet to release %s lock\n",
                   get_lock_mode_name (mode_)));
     }
-  catch (const CosConcurrencyControl::LockNotHeld& userex)
+  catch (CosConcurrencyControl::LockNotHeld const& userex)
     {
       // We should end here
       ACE_UNUSED_ARG (userex);
@@ -320,7 +320,7 @@ Test_Release_Not_Held_Lock::run (int /* times_to_run */)
       return CC_SUCCESS;
     }
 
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Release_Not_Held_Lock::run");
       return CC_FAIL;

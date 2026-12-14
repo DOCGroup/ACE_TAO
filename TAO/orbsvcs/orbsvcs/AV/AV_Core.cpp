@@ -550,7 +550,7 @@ TAO_AV_Core::init_reverse_flows (TAO_Base_StreamEndPoint *endpoint,
 
 TAO_FlowSpec_Entry *
 TAO_AV_Core::get_flow_spec_entry (TAO_AV_FlowSpecSet &flow_spec_set,
-                                  const char *flowname)
+                                  char const *flowname)
 {
   TAO_AV_FlowSpecSetItor end = flow_spec_set.end ();
   TAO_AV_FlowSpecSetItor begin = flow_spec_set.begin ();
@@ -565,7 +565,7 @@ TAO_AV_Core::get_flow_spec_entry (TAO_AV_FlowSpecSet &flow_spec_set,
 }
 
 TAO_AV_Acceptor*
-TAO_AV_Core::get_acceptor (const char *flowname)
+TAO_AV_Core::get_acceptor (char const *flowname)
 {
   try
     {
@@ -580,7 +580,7 @@ TAO_AV_Core::get_acceptor (const char *flowname)
             return *acceptor;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("TAO_AV_Core::get_acceptor");
     }
@@ -588,7 +588,7 @@ TAO_AV_Core::get_acceptor (const char *flowname)
 }
 
 int
-TAO_AV_Core::remove_acceptor (const char *flowname)
+TAO_AV_Core::remove_acceptor (char const *flowname)
 {
   try
     {
@@ -606,7 +606,7 @@ TAO_AV_Core::remove_acceptor (const char *flowname)
             }
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("TAO_AV_Core::get_acceptor");
     }
@@ -614,7 +614,7 @@ TAO_AV_Core::remove_acceptor (const char *flowname)
 }
 
 TAO_AV_Connector*
-TAO_AV_Core::get_connector (const char *flowname)
+TAO_AV_Core::get_connector (char const *flowname)
 {
   TAO_AV_ConnectorSetItor connector =
     this->connector_registry_->begin ();
@@ -630,7 +630,7 @@ TAO_AV_Core::get_connector (const char *flowname)
 }
 
 int
-TAO_AV_Core::remove_connector (const char *flowname)
+TAO_AV_Core::remove_connector (char const *flowname)
 {
   TAO_AV_ConnectorSetItor connector =
     this->connector_registry_->begin ();
@@ -649,7 +649,7 @@ TAO_AV_Core::remove_connector (const char *flowname)
 }
 
 TAO_AV_Flow_Protocol_Factory *
-TAO_AV_Core::get_flow_protocol_factory(const char *flow_protocol)
+TAO_AV_Core::get_flow_protocol_factory(char const *flow_protocol)
 {
   if (flow_protocol == nullptr)
     return nullptr;
@@ -671,7 +671,7 @@ TAO_AV_Core::get_flow_protocol_factory(const char *flow_protocol)
 }
 
 TAO_AV_Transport_Factory *
-TAO_AV_Core::get_transport_factory(const char *transport_protocol)
+TAO_AV_Core::get_transport_factory(char const *transport_protocol)
 {
   if (transport_protocol == nullptr)
     return nullptr;
@@ -828,7 +828,7 @@ TAO_AV_Core::init_transport_factories ()
     {
       for (; factory != end; factory++)
         {
-          const ACE_CString &name = (*factory)->name ();
+          ACE_CString const &name = (*factory)->name ();
           if (TAO_debug_level > 0)
             ORBSVCS_DEBUG ((LM_DEBUG,
                         "%s\n",
@@ -1065,7 +1065,7 @@ TAO_AV_Core::init_flow_protocol_factories ()
     {
       for (; factory != end; factory++)
         {
-          const ACE_CString &name = (*factory)->name ();
+          ACE_CString const &name = (*factory)->name ();
           if (TAO_debug_level > 0)
             ORBSVCS_DEBUG ((LM_DEBUG,
                         "%s\n",
@@ -1112,7 +1112,7 @@ TAO_AV_Core::deactivate_servant (PortableServer::Servant servant)
 
       poa->deactivate_object (id.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("deactivate_servant");
       return -1;
@@ -1122,7 +1122,7 @@ TAO_AV_Core::deactivate_servant (PortableServer::Servant servant)
 
 /* static */
 char *
-TAO_AV_Core::get_flowname (const char *flow_spec_entry_str)
+TAO_AV_Core::get_flowname (char const *flow_spec_entry_str)
 {
   ACE_CString flow_spec_entry (flow_spec_entry_str);
   ACE_CString::size_type slash_pos = flow_spec_entry.find ('\\');
@@ -1135,7 +1135,7 @@ TAO_AV_Core::get_flowname (const char *flow_spec_entry_str)
 }
 
 ACE_CString
-TAO_AV_Core::get_control_flowname(const char *flowname)
+TAO_AV_Core::get_control_flowname(char const *flowname)
 {
   ACE_CString control_flowname;
   control_flowname = "c_";

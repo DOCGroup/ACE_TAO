@@ -13,7 +13,7 @@ TestCompressor::TestCompressor (
 
 void
 TestCompressor::compress (
-    const ::Compression::Buffer &,
+    ::Compression::Buffer const &,
     ::Compression::Buffer &)
 {
   throw ::Compression::CompressionException (0, "");
@@ -21,7 +21,7 @@ TestCompressor::compress (
 
 void
 TestCompressor::decompress (
-  const ::Compression::Buffer &,
+  ::Compression::Buffer const &,
   ::Compression::Buffer &)
 {
   throw ::Compression::CompressionException (0, "");

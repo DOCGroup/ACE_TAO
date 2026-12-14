@@ -140,7 +140,7 @@ RTCORBA::ProtocolProperties::_tao_release (ProtocolProperties_ptr obj)
 }
 
 ::CORBA::Boolean
-RTCORBA::ProtocolProperties::_is_a (const char *value)
+RTCORBA::ProtocolProperties::_is_a (char const *value)
 {
   if (
       !std::strcmp (value, "IDL:omg.org/RTCORBA/ProtocolProperties:1.0") ||

@@ -50,7 +50,7 @@ TAO_Notify_ProxyPushSupplier::MyType ()
   return CosNotifyChannelAdmin::PUSH_ANY;
 }
 
-const char *
+char const *
 TAO_Notify_ProxyPushSupplier::get_proxy_type_name () const
 {
   return "proxy_push_supplier";
@@ -74,7 +74,7 @@ TAO_Notify_ProxyPushSupplier::validate ()
 }
 
 void
-TAO_Notify_ProxyPushSupplier::load_attrs (const TAO_Notify::NVPList& attrs)
+TAO_Notify_ProxyPushSupplier::load_attrs (TAO_Notify::NVPList const& attrs)
 {
   SuperClass::load_attrs(attrs);
   ACE_CString ior;
@@ -93,7 +93,7 @@ TAO_Notify_ProxyPushSupplier::load_attrs (const TAO_Notify::NVPList& attrs)
             }
           this->connect_any_push_consumer(pc.in());
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           // if we can't reconnect, tough...
         }

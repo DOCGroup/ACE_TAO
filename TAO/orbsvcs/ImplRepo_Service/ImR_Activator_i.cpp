@@ -14,7 +14,7 @@
 
 #include "ace/os_include/os_netdb.h"
 
-static const char *unique_prefix = "\001\002\003\004";
+static char const *unique_prefix = "\001\002\003\004";
 static size_t unique_prefix_len = 4;
 
 static ACE_CString getHostName ()
@@ -89,7 +89,7 @@ ImR_Activator_i::ImR_Activator_i ()
 }
 
 static PortableServer::POA_ptr
-createPersistentPOA (PortableServer::POA_ptr root_poa, const char* poa_name)
+createPersistentPOA (PortableServer::POA_ptr root_poa, char const* poa_name)
 {
   PortableServer::LifespanPolicy_var life =
     root_poa->create_lifespan_policy (PortableServer::PERSISTENT);
@@ -167,7 +167,7 @@ ImR_Activator_i::register_with_imr (ImplementationRepository::Activator_ptr acti
       else if (this->debug_ > 1)
         ORBSVCS_DEBUG((LM_DEBUG, "(%P|%t) ImR Activator: ImplRepoService not found\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       if (debug_ > 1)
         {
@@ -254,7 +254,7 @@ ImR_Activator_i::init_with_orb (CORBA::ORB_ptr orb, const Activator_Options& opt
           ACE_OS::fclose (fp);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("ImR_Activator_i::init_with_orb");
       throw;
@@ -302,19 +302,19 @@ ImR_Activator_i::fini ()
                                                 this->registration_token_);
         }
     }
-  catch (const CORBA::COMM_FAILURE&)
+  catch (CORBA::COMM_FAILURE const&)
     {
       if (debug_ > 1)
         ORBSVCS_ERROR ((LM_ERROR,
                         ACE_TEXT ("(%P|%t) ImR Activator: COMM_FAILURE, unable to unregister from ImR\n")));
     }
-  catch (const CORBA::TRANSIENT&)
+  catch (CORBA::TRANSIENT const&)
     {
       if (debug_ > 1)
         ORBSVCS_ERROR ((LM_ERROR,
                         ACE_TEXT ("(%P|%t) ImR Activator: TRANSIENT, unable to unregister from ImR\n")));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("ImR Activator: fini");
       throw;
@@ -327,7 +327,7 @@ ImR_Activator_i::fini ()
       if (debug_ > 0)
         ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t) ImR Activator: Shut down successfully\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("ImR Activator: fini 2");
       throw;
@@ -356,7 +356,7 @@ ImR_Activator_i::in_upcall ()
       PortableServer::POA_var poa = current_->get_POA ();
       return !CORBA::is_nil (poa.in ());
     }
-  catch (const CORBA::Exception& )
+  catch (CORBA::Exception const& )
     {
       // no-op
     }
@@ -381,7 +381,7 @@ ImR_Activator_i::shutdown (bool signaled)
           this->locator_->unregister_activator (name_.c_str(),
                                                 this->registration_token_);
         }
-      catch (const CORBA::Exception& )
+      catch (CORBA::Exception const& )
         {
           // the locator may have already shutdown
         }
@@ -392,7 +392,7 @@ ImR_Activator_i::shutdown (bool signaled)
 }
 
 CORBA::Boolean
-ImR_Activator_i::kill_server (const char* name, CORBA::Long lastpid, CORBA::Short signum)
+ImR_Activator_i::kill_server (char const* name, CORBA::Long lastpid, CORBA::Short signum)
 {
   if (debug_ > 1)
     ORBSVCS_DEBUG((LM_DEBUG,
@@ -464,7 +464,7 @@ ImR_Activator_i::still_alive (CORBA::Long pid)
 }
 
 bool
-ImR_Activator_i::still_running_i (const char *name, pid_t &pid)
+ImR_Activator_i::still_running_i (char const *name, pid_t &pid)
 {
   bool is_running =  this->running_server_list_.find (name) == 0;
 
@@ -494,9 +494,9 @@ ImR_Activator_i::still_running_i (const char *name, pid_t &pid)
 }
 
 void
-ImR_Activator_i::start_server(const char* name,
-                              const char* cmdline,
-                              const char* dir,
+ImR_Activator_i::start_server(char const* name,
+                              char const* cmdline,
+                              char const* dir,
                               const ImplementationRepository::EnvironmentList & env)
 {
   bool unique = false;
@@ -611,7 +611,7 @@ ImR_Activator_i::start_server(const char* name,
                 {
                   this->locator_->spawn_pid (name, pid);
                 }
-              catch (const CORBA::Exception &ex)
+              catch (CORBA::Exception const &ex)
                 {
                   if (debug_ > 1)
                     {
@@ -664,7 +664,7 @@ ImR_Activator_i::handle_exit_i (pid_t pid)
         {
           this->locator_->child_death_pid (name.c_str(), pid);
         }
-      catch (const CORBA::Exception &ex)
+      catch (CORBA::Exception const &ex)
         {
           if (debug_ > 1)
             {
@@ -717,7 +717,7 @@ ImR_Activator_i::handle_exit (ACE_Process * process)
 }
 
 int
-ImR_Activator_i::handle_timeout (const ACE_Time_Value &, const void * tok)
+ImR_Activator_i::handle_timeout (ACE_Time_Value const &, void const * tok)
 {
   Act_token_type token = reinterpret_cast<Act_token_type>(tok);
   this->handle_exit_i (static_cast<pid_t>(token));

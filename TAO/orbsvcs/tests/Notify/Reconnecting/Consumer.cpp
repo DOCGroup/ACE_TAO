@@ -64,8 +64,8 @@ StructuredPushConsumer_i::set_expectations (size_t expected, size_t fail, size_t
 
 void
 StructuredPushConsumer_i::offer_change (
-    const CosNotification::EventTypeSeq & added,
-    const CosNotification::EventTypeSeq & removed
+    CosNotification::EventTypeSeq const & added,
+    CosNotification::EventTypeSeq const & removed
   )
 {
   ACE_UNUSED_ARG (added);
@@ -129,7 +129,7 @@ StructuredPushConsumer_i::check_serial_number (CORBA::ULong seq)
 
 void
 StructuredPushConsumer_i::push_structured_event (
-        const CosNotification::StructuredEvent & notification)
+        CosNotification::StructuredEvent const & notification)
 {
   this->received_ += 1;
   if (this->received_ == this->expect_ + 1)
@@ -155,7 +155,7 @@ StructuredPushConsumer_i::push_structured_event (
   {
     if (0 == std::strcmp (notification.filterable_data[0].name, "serial_number"))
     {
-      const CORBA::Any & data = notification.filterable_data[0].value;
+      CORBA::Any const & data = notification.filterable_data[0].value;
 
       CORBA::ULong seq = 0;
       if (data >>= seq)
@@ -175,14 +175,14 @@ StructuredPushConsumer_i::push_structured_event (
       this->problem_ = true;
       ACE_DEBUG ((LM_ERROR,
         ACE_TEXT ("(%P|%t) Structured Consumer received wrong filterable data name.%s. Expecting serial_number\n"),
-        static_cast<const char *>(notification.filterable_data[0].name)
+        static_cast<char const *>(notification.filterable_data[0].name)
         ));
     }
   }
   else if (0 == std::strcmp (notification.header.fixed_header.event_type.type_name, "%ANY") &&
            0 == std::strcmp (notification.header.fixed_header.event_type.domain_name, ""))
   {
-    const CORBA::Any * any;
+    CORBA::Any const * any;
     if (notification.remainder_of_body >>= any)
     {
       // this is a wrapped "Any"
@@ -277,8 +277,8 @@ SequencePushConsumer_i::set_expectations (size_t expected, size_t fail,size_t se
 
 void
 SequencePushConsumer_i::offer_change (
-    const CosNotification::EventTypeSeq & added,
-    const CosNotification::EventTypeSeq & removed
+    CosNotification::EventTypeSeq const & added,
+    CosNotification::EventTypeSeq const & removed
   )
 {
   ACE_UNUSED_ARG (added);
@@ -341,7 +341,7 @@ SequencePushConsumer_i::check_serial_number (CORBA::ULong seq)
 
 void
 SequencePushConsumer_i::push_structured_events (
-      const CosNotification::EventBatch & notifications
+      CosNotification::EventBatch const & notifications
     )
 {
   CORBA::ULong batch_size = notifications.length();
@@ -375,12 +375,12 @@ SequencePushConsumer_i::push_structured_events (
         ));
       throw CORBA::UNKNOWN();
     }
-    const CosNotification::StructuredEvent & notification = notifications[nevent];
+    CosNotification::StructuredEvent const & notification = notifications[nevent];
     if (notification.filterable_data.length () > 0)
     {
       if (0 == std::strcmp (notification.filterable_data[0].name, "serial_number"))
       {
-        const CORBA::Any & data = notification.filterable_data[0].value;
+        CORBA::Any const & data = notification.filterable_data[0].value;
 
         CORBA::ULong seq = 0;
         if (data >>= seq)
@@ -400,7 +400,7 @@ SequencePushConsumer_i::push_structured_events (
         this->problem_ = true;
         ACE_DEBUG ((LM_ERROR,
           ACE_TEXT ("(%P|%t) Sequence Consumer received wrong filterable data name.%s. Expecting serial_number\n"),
-          static_cast<const char *>(notification.filterable_data[0].name)
+          static_cast<char const *>(notification.filterable_data[0].name)
           ));
       }
     }
@@ -490,8 +490,8 @@ AnyPushConsumer_i::set_expectations (size_t expected, size_t fail, size_t serial
 
 void
 AnyPushConsumer_i::offer_change (
-    const CosNotification::EventTypeSeq & added,
-    const CosNotification::EventTypeSeq & removed
+    CosNotification::EventTypeSeq const & added,
+    CosNotification::EventTypeSeq const & removed
   )
 {
   ACE_UNUSED_ARG (added);
@@ -554,7 +554,7 @@ AnyPushConsumer_i::check_serial_number (CORBA::ULong seq)
 
 void
 AnyPushConsumer_i::push (
-        const CORBA::Any & data
+        CORBA::Any const & data
       )
 {
   this->received_ += 1;
@@ -584,14 +584,14 @@ AnyPushConsumer_i::push (
   }
   else
   {
-    const CosNotification::StructuredEvent * notification;
+    CosNotification::StructuredEvent const * notification;
     if (data >>= notification)
     {
       if (notification->filterable_data.length () > 0)
       {
         if (0 == std::strcmp (notification->filterable_data[0].name, "serial_number"))
         {
-          const CORBA::Any & data = notification->filterable_data[0].value;
+          CORBA::Any const & data = notification->filterable_data[0].value;
 
           CORBA::ULong seq = 0;
           if (data >>= seq)
@@ -611,7 +611,7 @@ AnyPushConsumer_i::push (
           this->problem_ = true;
           ACE_DEBUG ((LM_ERROR,
             ACE_TEXT ("(%P|%t) Any Consumer received wrong filterable data name in structured event: %s. Expecting serial_number\n"),
-            static_cast<const char *>(notification->filterable_data[0].name)
+            static_cast<char const *>(notification->filterable_data[0].name)
             ));
         }
       }
@@ -1607,7 +1607,7 @@ Consumer_Main::init_any_proxy_supplier ()
           ));
       }
     }
-    catch (const CORBA::Exception& ex)
+    catch (CORBA::Exception const& ex)
     {
       ACE_ERROR ((LM_ERROR,
         ACE_TEXT ("(%P|%t) Consumer: Get proxy supplier %d threw exception\n"),
@@ -1753,7 +1753,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       app.fini ();
     }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("Error: Consumer::main\t\n");
     result = -1;

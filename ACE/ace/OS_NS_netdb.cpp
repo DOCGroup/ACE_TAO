@@ -278,7 +278,7 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
 #elif defined ACE_VXWORKS
 
   int name[] = {CTL_NET, AF_ROUTE, 0, 0, NET_RT_IFLIST, 0};
-  static const size_t name_elts = sizeof name / sizeof name[0];
+  static size_t const name_elts = sizeof name / sizeof name[0];
 
   size_t result_sz = 0u;
   if (sysctl (name, name_elts, 0, &result_sz, 0, 0u) != 0)
@@ -335,7 +335,7 @@ ACE_OS::getmacaddress (struct macaddr_node_t *node)
 
 #ifdef ACE_LACKS_GETADDRINFO
 int
-ACE_OS::getaddrinfo_emulation (const char *name, addrinfo **result)
+ACE_OS::getaddrinfo_emulation (char const *name, addrinfo **result)
 {
   hostent entry;
   ACE_HOSTENT_DATA buffer;
@@ -431,12 +431,12 @@ ACE_OS::getnameinfo_emulation (const sockaddr *saddr, ACE_SOCKET_LEN saddr_len,
   if (saddr_len != sizeof (sockaddr_in) || saddr->sa_family != AF_INET)
     return EAI_FAMILY; // IPv6 support requries actual OS-provided getnameinfo
 
-  const void *addr = &((const sockaddr_in *) saddr)->sin_addr;
+  void const *addr = &((sockaddr_in const *) saddr)->sin_addr;
   int h_error;
   hostent hentry;
   ACE_HOSTENT_DATA buf;
   hostent *const hp =
-    ACE_OS::gethostbyaddr_r (static_cast<const char *> (addr),
+    ACE_OS::gethostbyaddr_r (static_cast<char const *> (addr),
 # ifdef ACE_LACKS_IN_ADDR_T
                              4,
 # else

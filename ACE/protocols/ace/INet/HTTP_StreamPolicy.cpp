@@ -39,7 +39,7 @@ namespace ACE
 
     template <class STREAM_BUFFER>
     int FixedLengthStreamPolicyBase<STREAM_BUFFER>::write_to_stream (
-        const char_type * buf,
+        char_type const * buf,
         std::streamsize length)
       {
         int n = 0;
@@ -66,7 +66,7 @@ namespace ACE
     template <class STREAM_BUFFER>
     int ChunkedTransferStreamPolicyBase<STREAM_BUFFER>::getc ()
       {
-        static const int eof_ =
+        static int const eof_ =
           std::char_traits<char_type>::eof ();
 
         char_type chbuf[1];
@@ -81,7 +81,7 @@ namespace ACE
         char_type * buf,
         std::streamsize length)
       {
-        static const int eof_ =
+        static int const eof_ =
           std::char_traits<char_type>::eof ();
 
         char_type lf = this->chunk_.widen ('\n');
@@ -126,7 +126,7 @@ namespace ACE
 
     template <class STREAM_BUFFER>
     int ChunkedTransferStreamPolicyBase<STREAM_BUFFER>::write_to_stream (
-        const char_type * buf,
+        char_type const * buf,
         std::streamsize length)
       {
         this->chunk_.clear ();
@@ -134,7 +134,7 @@ namespace ACE
         this->chunk_ << this->chunk_.widen ('\r') << this->chunk_.widen ('\n');
         this->chunk_.write (buf, length);
         this->chunk_ << this->chunk_.widen ('\r') << this->chunk_.widen ('\n');
-        const typename buffer_type::string_type& str = this->chunk_.str ();
+        typename buffer_type::string_type const& str = this->chunk_.str ();
         return this->write_to_stream_i (str.c_str (), str.length ());
       }
   }

@@ -1047,7 +1047,7 @@ ACE_WFMO_Reactor_Handler_Repository::dump () const
 /************************************************************/
 
 int
-ACE_WFMO_Reactor::work_pending (const ACE_Time_Value &)
+ACE_WFMO_Reactor::work_pending (ACE_Time_Value const &)
 {
   ACE_NOTSUP_RETURN (-1);
 }
@@ -1874,7 +1874,7 @@ ACE_WFMO_Reactor::dispatch_handles (DWORD wait_status)
        ;
        ++number_of_handlers_dispatched)
     {
-      const bool ok = (
+      bool const ok = (
 #if ! defined(__BORLANDC__) \
     && !defined (__MINGW32__) \
     && !defined (_MSC_VER)

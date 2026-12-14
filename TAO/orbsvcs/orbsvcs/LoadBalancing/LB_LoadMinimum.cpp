@@ -228,7 +228,7 @@ TAO_LB_LoadMinimum::analyze_loads (
   if (locations->length () == 0)
     throw CORBA::TRANSIENT ();
 
-  const CORBA::ULong len = locations->length ();
+  CORBA::ULong const len = locations->length ();
 
   CosLoadBalancing::Load total_load = { 0, 0 };
   CosLoadBalancing::Load avg_load = { 0, 0 };
@@ -244,7 +244,7 @@ TAO_LB_LoadMinimum::analyze_loads (
     {
       try
         {
-          const PortableGroup::Location & loc = locations[i];
+          PortableGroup::Location const & loc = locations[i];
 
           // Retrieve the load list for the location from the
           // LoadManager and push it to this Strategy's load
@@ -272,7 +272,7 @@ TAO_LB_LoadMinimum::analyze_loads (
           */
 
         }
-      catch (const CosLoadBalancing::LocationNotFound&)
+      catch (CosLoadBalancing::LocationNotFound const&)
         {
           // no location found
           //
@@ -294,7 +294,7 @@ TAO_LB_LoadMinimum::analyze_loads (
     {
       try
         {
-          const PortableGroup::Location & loc = locations[j];
+          PortableGroup::Location const & loc = locations[j];
 
          /*
           ORBSVCS_DEBUG ((LM_DEBUG,
@@ -345,7 +345,7 @@ TAO_LB_LoadMinimum::analyze_loads (
               }
             }
         }
-      catch (const CosLoadBalancing::LocationNotFound&)
+      catch (CosLoadBalancing::LocationNotFound const&)
         {
           // no location found
           //
@@ -373,7 +373,7 @@ TAO_LB_LoadMinimum::get_location (
   CORBA::Boolean found_location = 0;
   CORBA::Boolean found_load = 0;
 
-  const CORBA::ULong len = locations.length ();
+  CORBA::ULong const len = locations.length ();
 
   // Iterate through the entire location list to find the least loaded
   // of them.
@@ -381,7 +381,7 @@ TAO_LB_LoadMinimum::get_location (
     {
       try
         {
-          const PortableGroup::Location & loc = locations[i];
+          PortableGroup::Location const & loc = locations[i];
 
           // Retrieve the load list for the location from the LoadManager
           // and push it to this Strategy's load processor.
@@ -419,7 +419,7 @@ TAO_LB_LoadMinimum::get_location (
                       either load.value is negative and min_load is
                       positive, or vice versa.
                   */
-                  const CORBA::Float percent_diff =
+                  CORBA::Float const percent_diff =
                     (min_load / load.value) - 1;
                   /*
                     A "thundering herd" phenomenon may occur when
@@ -441,11 +441,11 @@ TAO_LB_LoadMinimum::get_location (
                   if (percent_diff <= TAO_LB::LM_DEFAULT_LOAD_PERCENT_DIFF_CUTOFF)
                     {
                       // Prevent integer arithmetic overflow.
-                      const CORBA::Float NUM_MEMBERS = 2;
+                      CORBA::Float const NUM_MEMBERS = 2;
 
                       // n == 0:  Use previously selected location.
                       // n == 1:  Use current location.
-                      const CORBA::ULong n =
+                      CORBA::ULong const n =
                         static_cast<CORBA::ULong> (NUM_MEMBERS * ACE_OS::rand ()
                                          / (RAND_MAX + 1.0));
 
@@ -492,7 +492,7 @@ TAO_LB_LoadMinimum::get_location (
 
           // ORBSVCS_DEBUG ((LM_DEBUG, "NEW MIN_LOAD == %f\n", min_load));
         }
-      catch (const CosLoadBalancing::LocationNotFound&)
+      catch (CosLoadBalancing::LocationNotFound const&)
         {
           // No load available for the requested location.  Try the
           // next location.

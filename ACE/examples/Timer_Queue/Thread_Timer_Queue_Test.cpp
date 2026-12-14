@@ -41,8 +41,8 @@ Handler::set_id (int id)
 // This is the method invoked when the Timer expires.
 
 int
-Handler::handle_timeout (const ACE_Time_Value &current_time,
-                         const void *)
+Handler::handle_timeout (ACE_Time_Value const &current_time,
+                         void const *)
 {
   ACE_Time_Value delay = current_time - this->expires_;
 

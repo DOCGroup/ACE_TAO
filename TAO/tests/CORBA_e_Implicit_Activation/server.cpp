@@ -35,12 +35,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       root_poa->destroy (true, true);
       orb->destroy ();
     }
-  catch (const PortableServer::POA::WrongPolicy&)
+  catch (PortableServer::POA::WrongPolicy const&)
     {
       ACE_DEBUG ((LM_DEBUG, "This test passes.\n"));
       status = 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
     }

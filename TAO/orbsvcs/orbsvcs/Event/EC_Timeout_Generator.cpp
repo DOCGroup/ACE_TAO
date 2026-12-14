@@ -15,8 +15,8 @@ TAO_EC_Timeout_Generator::~TAO_EC_Timeout_Generator ()
 // ****************************************************************
 
 int
-TAO_EC_Timeout_Adapter::handle_timeout (const ACE_Time_Value & /* tv */,
-                                        const void *vp)
+TAO_EC_Timeout_Adapter::handle_timeout (ACE_Time_Value const & /* tv */,
+                                        void const *vp)
 {
   //  ORBSVCS_DEBUG ((LM_DEBUG,
   //              "TAO_EC_Timeout_Adapter::handle_timeout -"
@@ -41,7 +41,7 @@ TAO_EC_Timeout_Adapter::handle_timeout (const ACE_Time_Value & /* tv */,
       filter->push_to_proxy (single_event,
                              qos_info);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       return -1;
     }

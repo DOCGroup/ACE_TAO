@@ -21,7 +21,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Initialize the ORB.
     CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-    const ACE_TCHAR *ecname = ACE_TEXT ("EventService");
+    ACE_TCHAR const *ecname = ACE_TEXT ("EventService");
     for (int i = 0; argv[i] != 0; i++) {
       if (ACE_OS::strcmp (argv[i], ACE_TEXT ("-ecname")) == 0) {
         if (argv[i+1] != 0) {
@@ -100,7 +100,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     return 0;
   }
-  catch (const CORBA::Exception& exc)
+  catch (CORBA::Exception const& exc)
   {
     ACE_ERROR ((LM_ERROR,
     "Caught CORBA::Exception\n%C (%C)\n",

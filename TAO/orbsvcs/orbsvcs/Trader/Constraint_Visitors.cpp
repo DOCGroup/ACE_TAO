@@ -237,7 +237,7 @@ visit_exist (TAO_Unary_Constraint* unary_exist)
 {
   TAO_Property_Constraint* operand =
     (TAO_Property_Constraint*) unary_exist->operand ();
-  CORBA::String_var property_name ((const char*) operand->name ());
+  CORBA::String_var property_name ((char const*) operand->name ());
 
   // Determine if a property is defined on this offer.
 
@@ -369,8 +369,8 @@ visit_twiddle (TAO_Binary_Constraint* binary_twiddle)
           TAO_Literal_Constraint& right_operand = this->queue_.get_right_operand ();
 
           CORBA::Boolean result = (CORBA::Boolean)
-            (ACE_OS::strstr ((const char*)right_operand,
-                             (const char*)left_operand) != 0);
+            (ACE_OS::strstr ((char const*)right_operand,
+                             (char const*)left_operand) != 0);
 
           this->queue_.dequeue_operand ();
           this->queue_.dequeue_operand ();
@@ -399,7 +399,7 @@ visit_in(TAO_Binary_Constraint* binary_in)
       if (this->visit_property ((TAO_Property_Constraint*) right) == 0)
         {
           TAO_Literal_Constraint& left_value = this->queue_.get_left_operand();
-          const CORBA::Any* any = (const CORBA::Any*) this->queue_.get_right_operand();
+          CORBA::Any const* any = (CORBA::Any const*) this->queue_.get_right_operand();
 
           if (any != nullptr)
             {
@@ -518,7 +518,7 @@ sequence_does_contain (CORBA::Any* sequence,
       sequence_type =
         TAO_Sequence_Extracter_Base::sequence_type (type.in ());
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       return return_value;
     }
@@ -584,7 +584,7 @@ sequence_does_contain (CORBA::Any* sequence,
       break;
     case CORBA::tk_string:
       {
-        const char* value = element;
+        char const* value = element;
         return_value = ::TAO_find (*sequence, value);
       }
       break;
@@ -608,7 +608,7 @@ operator () (TAO_DynSequence_i& dyn_any,
       CORBA::Short value = dyn_any.get_short ();
       return_value = (value == element);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
   return return_value;
@@ -625,7 +625,7 @@ operator () (TAO_DynSequence_i& dyn_any,
       CORBA::UShort value = dyn_any.get_ushort ();
       return_value = (value == element);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
   return return_value;
@@ -642,7 +642,7 @@ operator () (TAO_DynSequence_i& dyn_any,
       CORBA::Long value = dyn_any.get_long ();
       return_value = (value == element);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
   return return_value;
@@ -659,7 +659,7 @@ operator () (TAO_DynSequence_i& dyn_any,
       CORBA::ULong value = dyn_any.get_ulong ();
       return_value = (value == element);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
   return return_value;
@@ -676,7 +676,7 @@ operator () (TAO_DynSequence_i& dyn_any,
       CORBA::LongLong value = dyn_any.get_longlong ();
       return_value = (value == element);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
   return return_value;
@@ -693,7 +693,7 @@ operator () (TAO_DynSequence_i& dyn_any,
       CORBA::ULongLong value = dyn_any.get_ulonglong ();
       return_value = (value == element);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
   return return_value;
@@ -710,7 +710,7 @@ operator () (TAO_DynSequence_i& dyn_any,
       CORBA::Float value = dyn_any.get_float ();
       return_value = ACE::is_equal (value, element);
     }
-  catch (const CORBA::Exception&){}
+  catch (CORBA::Exception const&){}
   return return_value;
 }
 
@@ -725,7 +725,7 @@ operator () (TAO_DynSequence_i& dyn_any,
       CORBA::Double value = dyn_any.get_double ();
       return_value = ACE::is_equal (value, element);
     }
-  catch (const CORBA::Exception&){}
+  catch (CORBA::Exception const&){}
   return return_value;
 }
 
@@ -740,14 +740,14 @@ operator () (TAO_DynSequence_i& dyn_any,
     CORBA::Boolean value = (CORBA::Boolean) dyn_any.get_short ();
       return_value = (value == element);
     }
-  catch (const CORBA::Exception&){}
+  catch (CORBA::Exception const&){}
   return return_value;
 }
 
 int
-TAO_Element_Equal<const char*>::
+TAO_Element_Equal<char const*>::
 operator () (TAO_DynSequence_i& dyn_any,
-             const char* element) const
+             char const* element) const
 {
   int return_value = 0;
   try
@@ -755,7 +755,7 @@ operator () (TAO_DynSequence_i& dyn_any,
       CORBA::String_var value = dyn_any.get_string ();
       return_value = (std::strcmp (value.in(), element) == 0);
     }
-  catch (const CORBA::Exception&){}
+  catch (CORBA::Exception const&){}
   return return_value;
 }
 
@@ -1042,7 +1042,7 @@ visit_in (TAO_Binary_Constraint* binary_in)
           seq_type =
             TAO_Sequence_Extracter_Base::sequence_type (prop_type);
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           return return_value;
         }

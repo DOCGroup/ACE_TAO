@@ -2,7 +2,7 @@
 #include <cstring>
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -353,7 +353,7 @@ int test_basic_invocations (Test * test_object)
         OBV_VERITY (p3->_value () == (93*5));
         OBV_VERITY (lresult == (p1->_value()*3));
       }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("test_basic_invocations");
       fail = 1;
@@ -379,8 +379,8 @@ int test_basic_invocations (Test * test_object)
 int test_boxed_string()
 {
   int fail = 0;
-  const char *string1 = "First-string";
-  const char *string2 = "Second-string";
+  char const *string1 = "First-string";
+  char const *string2 = "Second-string";
 
   // Establish that we have data setup correctly...
   OBV_VERITY (std::strcmp (string1, string2) <  0);
@@ -520,7 +520,7 @@ int test_boxed_string_invocations (Test * test_object)
         OBV_VERITY (std::strcmp(p3->_value (), "2second string") == 0);
         OBV_VERITY (std::strcmp(sresult.in (), "1string") == 0);
       }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("test_boxed_string_invocations");
       fail = 1;
@@ -619,7 +619,7 @@ int test_boxed_sequence ()
       vbseqlong1->_remove_ref ();
       vbseqlong4->_remove_ref ();
     }
-  catch (const ::CORBA::Exception &ex)
+  catch (::CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("test_boxed_sequence");
       fail = 1;
@@ -696,7 +696,7 @@ int test_boxed_sequence_invocations (Test * test_object)
       OBV_VERITY ((*p3)[2] == (*p1)[2]*5);
       OBV_VERITY ((*p3)[3] == (*p1)[3]*5);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("test_boxed_sequence_invocations");
       fail = 1;
@@ -952,7 +952,7 @@ int test_boxed_struct_invocations (Test * test_object)
       p5->_remove_ref ();
       p6->_remove_ref ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("test_boxed_struct_invocations");
       fail = 1;
@@ -1189,7 +1189,7 @@ int test_boxed_array_invocations (Test * test_object)
       p5->_remove_ref ();
       p6->_remove_ref ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("test_boxed_array_invocations");
       fail = 1;
@@ -1237,7 +1237,7 @@ int test_boxed_union()
       valuebox1->_d (2);
       OBV_VERITY (false);
     }
-  catch (const CORBA::BAD_PARAM&)
+  catch (CORBA::BAD_PARAM const&)
     {
     }
   OBV_VERITY (valuebox1->_d () == 1);
@@ -1254,7 +1254,7 @@ int test_boxed_union()
       valuebox1->_value ()._d (2);
       OBV_VERITY (false);
     }
-  catch (const CORBA::BAD_PARAM&)
+  catch (CORBA::BAD_PARAM const&)
     {
     }
   OBV_VERITY (valuebox1->_d () == 1);
@@ -1434,7 +1434,7 @@ int test_boxed_union_invocations (Test * test_object)
       p5->_remove_ref ();
       p6->_remove_ref ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("test_boxed_union_invocations");
       fail = 1;
@@ -1478,7 +1478,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                           1);
       }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Initialization failure");
       return 1;
@@ -1525,7 +1525,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

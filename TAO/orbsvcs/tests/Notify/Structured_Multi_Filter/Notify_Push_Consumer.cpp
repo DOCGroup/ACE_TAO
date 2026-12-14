@@ -119,7 +119,7 @@ Notify_Push_Consumer::_connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consume
   this->_remove_ref ();
 }
 
-static void validate_expression(bool expr, const char* msg)
+static void validate_expression(bool expr, char const* msg)
 {
   if (! expr)
   {
@@ -131,7 +131,7 @@ static void validate_expression(bool expr, const char* msg)
 
 void
 Notify_Push_Consumer::push_structured_event (
-  const CosNotification::StructuredEvent& event)
+  CosNotification::StructuredEvent const& event)
 {
   ACE_DEBUG((LM_DEBUG, "-"));
   received_++;

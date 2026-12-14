@@ -56,15 +56,15 @@ public:
   virtual void start ();
 
   /// Register Supplier
-  void _register (TAO_Notify_Tests_Periodic_Supplier* supplier, const char* obj_name);
+  void _register (TAO_Notify_Tests_Periodic_Supplier* supplier, char const* obj_name);
   /// Registers a consumer.
-  void _register (TAO_Notify_Tests_Periodic_Consumer* consumer, const char* obj_name);
+  void _register (TAO_Notify_Tests_Periodic_Consumer* consumer, char const* obj_name);
 
   /// Resolves a supplier by object name.
-  void resolve (TAO_Notify_Tests_Periodic_Supplier*& supplier, const char* obj_name);
+  void resolve (TAO_Notify_Tests_Periodic_Supplier*& supplier, char const* obj_name);
 
   /// Resolves a consumer by object name.
-  void resolve (TAO_Notify_Tests_Periodic_Consumer*& consumer, const char* obj_name);
+  void resolve (TAO_Notify_Tests_Periodic_Consumer*& consumer, char const* obj_name);
 
   /// Activates all supplier tasks.
   int activate_suppliers ();
@@ -86,10 +86,10 @@ public:
   void dump_stats (int dump_samples);
 
   // Returns 0 if the file could be opened for write.
-  int ior_output_file (const ACE_TCHAR *file_name);
+  int ior_output_file (ACE_TCHAR const *file_name);
 
   /// Stores the file name used to read the peer's IOR and returns 0.
-  int ior_input_file (const ACE_TCHAR *file_name);
+  int ior_input_file (ACE_TCHAR const *file_name);
 
   void write_ior ();
   void wait_for_start_signal ();

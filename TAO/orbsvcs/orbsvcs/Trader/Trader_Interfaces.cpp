@@ -38,11 +38,11 @@ TAO_Lookup<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::~TAO_Lookup ()
 
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE> void
 TAO_Lookup<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-query (const char *type,
-       const char *constraint,
-       const char *preferences,
-       const CosTrading::PolicySeq &in_policies,
-       const CosTrading::Lookup::SpecifiedProps &desired_props,
+query (char const *type,
+       char const *constraint,
+       char const *preferences,
+       CosTrading::PolicySeq const &in_policies,
+       CosTrading::Lookup::SpecifiedProps const &desired_props,
        CORBA::ULong how_many,
        CosTrading::OfferSeq_out returned_offers,
        CosTrading::OfferIterator_out returned_offer_iterator,
@@ -53,7 +53,7 @@ query (const char *type,
 
   // If a federated query returns to us, ignore it to prevent
   // redundant results and infinite loops.
-  const CosTrading::Admin::OctetSeq* request_id = nullptr;
+  CosTrading::Admin::OctetSeq const* request_id = nullptr;
   int check = this->seen_request_id (policies, request_id);
 
   if (check)
@@ -70,14 +70,14 @@ query (const char *type,
 
   // If the importer has specified a starting trader, foward the
   // query.
-  const CosTrading::TraderName* trader_name =
+  CosTrading::TraderName const* trader_name =
     policies.starting_trader ();
 
   if (! CORBA::is_nil (link_if) && trader_name != nullptr)
     {
       CosTrading::PolicySeq policies_to_forward;
       policies.copy_to_forward (policies_to_forward, *trader_name);
-      const char* next_hop = (*trader_name)[0];
+      char const* next_hop = (*trader_name)[0];
       this->forward_query (next_hop,
                            type,
                            constraint,
@@ -92,7 +92,7 @@ query (const char *type,
     }
 
   // Retrieve the type description struct from the Service Type Repos.
-  const TAO_Support_Attributes_i& support_attrs =
+  TAO_Support_Attributes_i const& support_attrs =
     this->trader_.support_attributes ();
   CosTradingRepos::ServiceTypeRepository_ptr rep =
     support_attrs.service_type_repos ();
@@ -196,7 +196,7 @@ query (const char *type,
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 void
 TAO_Lookup<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-lookup_one_type (const char* type,
+lookup_one_type (char const* type,
                  TAO_Offer_Database<MAP_LOCK_TYPE>& offer_database,
                  TAO_Constraint_Interpreter& constr_inter,
                  TAO_Preference_Interpreter& pref_inter,
@@ -248,7 +248,7 @@ lookup_one_type (const char* type,
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 void
 TAO_Lookup<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-lookup_all_subtypes (const char* type,
+lookup_all_subtypes (char const* type,
                      CosTradingRepos::ServiceTypeRepository::IncarnationNumber& inc_num,
                      TAO_Offer_Database<MAP_LOCK_TYPE>& offer_database,
                      CosTradingRepos::ServiceTypeRepository_ptr rep,
@@ -314,9 +314,9 @@ lookup_all_subtypes (const char* type,
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 int
 TAO_Lookup<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-fill_receptacles (const char* /* type */,
+fill_receptacles (char const* /* type */,
                   CORBA::ULong how_many,
-                  const CosTrading::Lookup::SpecifiedProps& desired_props,
+                  CosTrading::Lookup::SpecifiedProps const& desired_props,
                   TAO_Policies& policies,
                   TAO_Preference_Interpreter& pref_inter,
                   CosTrading::OfferSeq& offers,
@@ -416,7 +416,7 @@ fill_receptacles (const char* /* type */,
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 TAO_Offer_Iterator *
 TAO_Lookup<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-create_offer_iterator (const TAO_Property_Filter& pfilter)
+create_offer_iterator (TAO_Property_Filter const& pfilter)
 {
   // This is the factory method that creates the appropriate type of
   // offer iterator. If there's no Register interface, then we can
@@ -513,14 +513,14 @@ retrieve_links (TAO_Policies& policies,
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 void
 TAO_Lookup<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-federated_query (const CosTrading::LinkNameSeq& links,
-                 const TAO_Policies& policies,
-                 const CosTrading::Admin::OctetSeq& request_id,
+federated_query (CosTrading::LinkNameSeq const& links,
+                 TAO_Policies const& policies,
+                 CosTrading::Admin::OctetSeq const& request_id,
                  TAO_Preference_Interpreter& pref_inter,
-                 const char *type,
-                 const char *constr,
-                 const char *pref,
-                 const CosTrading::Lookup::SpecifiedProps& desired_props,
+                 char const *type,
+                 char const *constr,
+                 char const *pref,
+                 CosTrading::Lookup::SpecifiedProps const& desired_props,
                  CORBA::ULong how_many,
                  CosTrading::OfferSeq& offers,
                  CosTrading::OfferIterator_ptr& offer_iter,
@@ -608,7 +608,7 @@ federated_query (const CosTrading::LinkNameSeq& links,
           for (j = 0; j < source_length; j++)
             offers[j + target_length] = out_offers_var[j];
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           // Ah, well, this query failed, move on to the next one.
         }
@@ -663,12 +663,12 @@ order_merged_sequence (TAO_Preference_Interpreter& pref_inter,
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 void
 TAO_Lookup<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-forward_query (const char* next_hop,
-               const char *type,
-               const char *constr,
-               const char *pref,
-               const CosTrading::PolicySeq& policy_seq,
-               const CosTrading::Lookup::SpecifiedProps& desired_props,
+forward_query (char const* next_hop,
+               char const *type,
+               char const *constr,
+               char const *pref,
+               CosTrading::PolicySeq const& policy_seq,
+               CosTrading::Lookup::SpecifiedProps const& desired_props,
                CORBA::ULong how_many,
                CosTrading::OfferSeq_out offers,
                CosTrading::OfferIterator_out offer_itr,
@@ -717,7 +717,7 @@ forward_query (const char* next_hop,
                        limits_applied);
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       CosTrading::Policy policy;
       policy.name = TAO_Policies::POLICY_NAMES[TAO_Policies::STARTING_TRADER];
@@ -730,7 +730,7 @@ template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 CORBA::Boolean
 TAO_Lookup<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
 seen_request_id (TAO_Policies& policies,
-                 const CosTrading::Admin::OctetSeq*& seq)
+                 CosTrading::Admin::OctetSeq const*& seq)
 {
   CORBA::Boolean return_value = false;
 
@@ -797,8 +797,8 @@ template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 CosTrading::OfferId
 TAO_Register<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
 _cxx_export (CORBA::Object_ptr reference,
-             const char *type,
-             const CosTrading::PropertySeq &properties)
+             char const *type,
+             CosTrading::PropertySeq const &properties)
 {
   // For robustness purposes --
   if (CORBA::is_nil (reference))
@@ -859,7 +859,7 @@ _cxx_export (CORBA::Object_ptr reference,
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 void
 TAO_Register<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-withdraw (const char *id)
+withdraw (char const *id)
 {
   // Get service type map.
   TAO_Offer_Database<MAP_LOCK_TYPE> &offer_database = this->trader_.offer_database ();
@@ -869,7 +869,7 @@ withdraw (const char *id)
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 CosTrading::Register::OfferInfo *
 TAO_Register<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-describe (const char *id)
+describe (char const *id)
 {
   // Get service type map.
   char* type = nullptr;
@@ -896,9 +896,9 @@ describe (const char *id)
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 void
 TAO_Register<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-modify (const char *id,
-        const CosTrading::PropertyNameSeq& del_list,
-        const CosTrading::PropertySeq& modify_list)
+modify (char const *id,
+        CosTrading::PropertyNameSeq const& del_list,
+        CosTrading::PropertySeq const& modify_list)
 {
   // Throw an exception if the trader is not configured
   // to support properties modification.
@@ -939,8 +939,8 @@ modify (const char *id,
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 void
 TAO_Register<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-withdraw_using_constraint (const char *type,
-                           const char *constr)
+withdraw_using_constraint (char const *type,
+                           char const *constr)
 {
   TAO_Support_Attributes_i&
     support_attrs = this->trader_.support_attributes ();
@@ -1003,7 +1003,7 @@ withdraw_using_constraint (const char *type,
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 CosTrading::Register_ptr
 TAO_Register<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-resolve (const CosTrading::TraderName &name)
+resolve (CosTrading::TraderName const &name)
 {
   // Determine if the first link is a legal link name.
   if (! TAO_Trader_Base::is_valid_link_name (name[0]))
@@ -1028,7 +1028,7 @@ resolve (const CosTrading::TraderName &name)
       remote_reg =
         CosTrading::Register::_narrow (link_info->target_reg.in ());
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       throw CosTrading::Register::UnknownTraderName (name);
     }
@@ -1055,12 +1055,12 @@ resolve (const CosTrading::TraderName &name)
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 void
 TAO_Register<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-validate_properties (const char* type,
-                     const CosTradingRepos::ServiceTypeRepository::TypeStruct* type_struct,
-                     const CosTrading::PropertySeq& properties)
+validate_properties (char const* type,
+                     CosTradingRepos::ServiceTypeRepository::TypeStruct const* type_struct,
+                     CosTrading::PropertySeq const& properties)
 {
   CORBA::ULong length = properties.length ();
-  const CosTradingRepos::ServiceTypeRepository::PropStructSeq&prop_types = type_struct->props;
+  CosTradingRepos::ServiceTypeRepository::PropStructSeq const&prop_types = type_struct->props;
   TAO_Property_Evaluator_By_Name prop_eval (properties);
 
   // Perform property validation
@@ -1068,9 +1068,9 @@ validate_properties (const char* type,
 
   for (CORBA::ULong i = 0; i < length; i++)
     {
-      const CosTradingRepos::ServiceTypeRepository::PropStruct&
+      CosTradingRepos::ServiceTypeRepository::PropStruct const&
         prop_struct = prop_types[i];
-      const char* prop_name  = prop_struct.name;
+      char const* prop_name  = prop_struct.name;
 
       // Obtain the type of the exported property.
       CORBA::TypeCode_var prop_type = prop_eval.property_type (prop_name);
@@ -1089,7 +1089,7 @@ validate_properties (const char* type,
           if (check)
             {
               // Offer cannot redefine the type of an property.
-              const CosTrading::Property* prop =
+              CosTrading::Property const* prop =
                 prop_eval.get_property (prop_name);
               throw CosTrading::PropertyTypeMismatch (type, *prop);
             }
@@ -1391,7 +1391,7 @@ set_type_repos (CosTrading::TypeRepository_ptr repository)
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 CosTrading::Admin::OctetSeq*
 TAO_Admin<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-set_request_id_stem (const CosTrading::Admin::OctetSeq& stem)
+set_request_id_stem (CosTrading::Admin::OctetSeq const& stem)
 {
   ACE_GUARD_RETURN (TRADER_LOCK_TYPE, trader_mon, this->lock_,
                     &this->stem_id_);
@@ -1455,7 +1455,7 @@ TAO_Link<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::~TAO_Link () = default;
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 void
 TAO_Link<TRADER_LOCK_TYPE, MAP_LOCK_TYPE>::
-add_link (const char *name,
+add_link (char const *name,
           CosTrading::Lookup_ptr target,
           CosTrading::FollowOption def_pass_on_follow_rule,
           CosTrading::FollowOption limiting_follow_rule)
@@ -1504,7 +1504,7 @@ add_link (const char *name,
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 void
 TAO_Link<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-remove_link (const char *name)
+remove_link (char const *name)
 {
   // Ensure the link name is valid.
   if (! TAO_Trader_Base::is_valid_link_name (name))
@@ -1521,7 +1521,7 @@ remove_link (const char *name)
 
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 CosTrading::Link::LinkInfo *
-TAO_Link<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::describe_link (const char *name)
+TAO_Link<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::describe_link (char const *name)
 {
   // Ensure the link name is valid.
   if (! TAO_Trader_Base::is_valid_link_name (name))
@@ -1579,7 +1579,7 @@ TAO_Link<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::list_links ()
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 void
 TAO_Link<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-modify_link (const char *name,
+modify_link (char const *name,
              CosTrading::FollowOption def_pass_on_follow_rule,
              CosTrading::FollowOption limiting_follow_rule)
 {
@@ -1632,11 +1632,11 @@ template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 CosTrading::OfferId
 TAO_Proxy<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
 export_proxy (CosTrading::Lookup_ptr,
-              const char *,
-              const CosTrading::PropertySeq&,
+              char const *,
+              CosTrading::PropertySeq const&,
               CORBA::Boolean,
-              const char *,
-              const CosTrading::PolicySeq&)
+              char const *,
+              CosTrading::PolicySeq const&)
 {
   throw CORBA::UNKNOWN ();
 
@@ -1646,7 +1646,7 @@ export_proxy (CosTrading::Lookup_ptr,
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 void
 TAO_Proxy<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-withdraw_proxy (const char *)
+withdraw_proxy (char const *)
 {
   throw CORBA::UNKNOWN ();
 }
@@ -1654,7 +1654,7 @@ withdraw_proxy (const char *)
 template <class TRADER_LOCK_TYPE, class MAP_LOCK_TYPE>
 CosTrading::Proxy::ProxyInfo *
 TAO_Proxy<TRADER_LOCK_TYPE,MAP_LOCK_TYPE>::
-describe_proxy (const char *)
+describe_proxy (char const *)
 {
   throw CORBA::UNKNOWN ();
 
