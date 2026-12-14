@@ -75,7 +75,7 @@ private:
   Broadcaster_var server_;
 
   /// The receiver object.
-  typedef TAO_Intrusive_Ref_Count_Handle<Receiver_i> Receiver_i_var;
+  using Receiver_i_var = TAO_Intrusive_Ref_Count_Handle<Receiver_i>;
   Receiver_i_var receiver_i_;
 
   /// Pointer to the receiver object registered with the ORB.

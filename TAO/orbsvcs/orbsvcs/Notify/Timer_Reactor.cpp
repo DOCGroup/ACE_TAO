@@ -15,9 +15,7 @@ TAO_Notify_Timer_Reactor::TAO_Notify_Timer_Reactor ()
   this->reactor_ =  orb->orb_core ()->reactor ();
 }
 
-TAO_Notify_Timer_Reactor::~TAO_Notify_Timer_Reactor ()
-{
-}
+TAO_Notify_Timer_Reactor::~TAO_Notify_Timer_Reactor () = default;
 
 void
 TAO_Notify_Timer_Reactor::release ()

@@ -22,8 +22,8 @@ CORBA::ULong const MAXIMUM = 32;
 template<class value_type>
 struct Tester
 {
-  typedef unbounded_value_allocation_traits<value_type,true> unbounded;
-  typedef bounded_value_allocation_traits<value_type,MAXIMUM,true> bounded;
+  using unbounded = unbounded_value_allocation_traits<value_type,true>;
+  using bounded = bounded_value_allocation_traits<value_type,MAXIMUM,true>;
 
   template<class aspect>
   int test_allocbuf()
