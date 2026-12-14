@@ -38,9 +38,7 @@ namespace ACE
         *this = url;
       }
 
-    URL::~URL ()
-      {
-      }
+    URL::~URL () = default;
 
     URL& URL::operator =(URL const& url)
       {
@@ -87,8 +85,7 @@ namespace ACE
         ACE::INet::URL_Base::register_factory (this);
       }
 
-    URL::Factory::~Factory ()
-      {}
+    URL::Factory::~Factory () = default;
 
     ACE_CString const& URL::Factory::protocol ()
       {

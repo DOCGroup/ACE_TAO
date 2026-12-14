@@ -25,9 +25,7 @@ Coffee_i::Coffee_i (char const *name)
 
 // Destructor
 
-Coffee_i::~Coffee_i ()
-{
-}
+Coffee_i::~Coffee_i () = default;
 
 // get attribute
 Coffee::Desc *
@@ -60,9 +58,7 @@ Param_Test_i::Param_Test_i (char const *coffee_name,
 
 // Destructor
 
-Param_Test_i::~Param_Test_i ()
-{
-}
+Param_Test_i::~Param_Test_i () = default;
 
 // test shorts
 CORBA::Short

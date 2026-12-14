@@ -84,8 +84,8 @@ enum Cubit_Datatypes
   CB_LOW_PRIORITY_RATE = 10
 };
 
-typedef ACE_Unbounded_Queue<ACE_timer_t> JITTER_ARRAY;
-typedef ACE_Unbounded_Queue_Iterator<ACE_timer_t> JITTER_ARRAY_ITERATOR;
+using JITTER_ARRAY = ACE_Unbounded_Queue<ACE_timer_t>;
+using JITTER_ARRAY_ITERATOR = ACE_Unbounded_Queue_Iterator<ACE_timer_t>;
 
 /**
  * @class Task_State

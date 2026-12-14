@@ -155,9 +155,8 @@ namespace ACE
       void reconnect () const;
       void reconnect_i (Channel *) const;
 
-      typedef ACE_Hash_Map_Manager<Session_Id_t, Session*,
-                                   ACE_SYNCH_MUTEX> Session_Map;
-      typedef ACE_Hash_Map_Entry <Session_Id_t, Session*> Map_Entry;
+      using Session_Map = ACE_Hash_Map_Manager<Session_Id_t, Session*, ACE_SYNCH_MUTEX>;
+      using Map_Entry = ACE_Hash_Map_Entry<Session_Id_t, Session*>;
       static Session_Map session_map_;
       static ACE_UINT32 last_session_id_;
       static ACE_SYNCH_MUTEX session_id_lock_;

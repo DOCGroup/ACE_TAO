@@ -10,17 +10,17 @@
 
 struct MIF_Scheduler_Traits
 {
-  typedef RTScheduling::Current::IdType Guid_t;
+  using Guid_t = RTScheduling::Current::IdType;
 
   struct _QoSDescriptor_t
   {
-    typedef long Importance_t;
+    using Importance_t = long;
     Importance_t importance_;
   };
 
-  typedef _QoSDescriptor_t QoSDescriptor_t;
+  using QoSDescriptor_t = _QoSDescriptor_t;
 
-  typedef Kokyu::MIF_Comparator<QoSDescriptor_t> QoSComparator_t;
+  using QoSComparator_t = Kokyu::MIF_Comparator<QoSDescriptor_t>;
 
   class _Guid_Hash
   {
@@ -32,7 +32,7 @@ struct MIF_Scheduler_Traits
       }
   };
 
-  typedef _Guid_Hash Guid_Hash;
+  using Guid_Hash = _Guid_Hash;
 };
 
 class Kokyu_DSRT_Schedulers_Export MIF_Sched_Param_Policy:

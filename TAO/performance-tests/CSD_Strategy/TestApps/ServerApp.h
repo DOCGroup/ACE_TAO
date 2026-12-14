@@ -53,7 +53,7 @@ private:
   PortableServer::POA_ptr create_poa(CORBA::ORB_ptr orb,
                                       char const* poa_name);
 
-  typedef ServantList<Foo_i> ServantListType;
+  using ServantListType = ServantList<Foo_i>;
 
   CORBA::ORB_var               orb_;
   PortableServer::POA_var      poa_;

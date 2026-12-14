@@ -671,8 +671,7 @@ MCT_Task::MCT_Task (MCT_Config const &config,
   this->reactor (reactor);
 }
 
-MCT_Task::~MCT_Task ()
-{}
+MCT_Task::~MCT_Task () = default;
 
 int
 MCT_Task::open (void *)

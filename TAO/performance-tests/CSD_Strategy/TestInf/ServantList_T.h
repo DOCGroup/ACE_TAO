@@ -11,9 +11,9 @@ template <class T>
 class ServantList
 {
   public:
-    typedef typename T::_stub_type     T_stub;
-    typedef typename T::_stub_ptr_type T_stub_ptr;
-    typedef typename T::_stub_var_type T_stub_var;
+    using T_stub = typename T::_stub_type;
+    using T_stub_ptr = typename T::_stub_ptr_type;
+    using T_stub_var = typename T::_stub_var_type;
 
     ServantList();
     ~ServantList();
@@ -44,7 +44,7 @@ class ServantList
       T_stub_var                      obj_;
     };
 
-    typedef ACE_Vector<ServantRecord> ServantRecordVector;
+    using ServantRecordVector = ACE_Vector<ServantRecord>;
 
     ServantRecordVector servant_records_;
 };

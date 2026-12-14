@@ -16,8 +16,7 @@ namespace ACE
     ConnectionKey::ConnectionKey ()
       {}
 
-    ConnectionKey::~ConnectionKey ()
-      {}
+    ConnectionKey::~ConnectionKey () = default;
 
     ConnectionCacheKey::ConnectionCacheKey ()
       : key_ (0),
@@ -76,10 +75,10 @@ namespace ACE
         return this->key_ ? this->key ().hash () : 0;
       }
 
-    ConnectionHolder::~ConnectionHolder () {}
+    ConnectionHolder::~ConnectionHolder () = default;
     ConnectionHolder::ConnectionHolder () {}
 
-    ConnectionFactory::~ConnectionFactory () {}
+    ConnectionFactory::~ConnectionFactory () = default;
     ConnectionFactory::ConnectionFactory () {}
 
     ConnectionCacheValue::ConnectionCacheValue ()

@@ -122,8 +122,7 @@ private:
 
   /// Typedef for ease of use: hash map associating group ids to
   /// <Object_Group> references.
-  typedef ACE_Hash_Map_Manager<ACE_CString,
-    Load_Balancer::Object_Group_var, ACE_Null_Mutex> HASH_MAP;
+  using HASH_MAP = ACE_Hash_Map_Manager<ACE_CString, Load_Balancer::Object_Group_var, ACE_Null_Mutex>;
 
   /// Map containing all random <Object_Group>s created by this factory.
   HASH_MAP random_groups_;
@@ -202,10 +201,9 @@ public:
 
 protected:
   /// Typedefs for ease of use.
-  typedef ACE_DLList<ACE_CString> LIST;
-  typedef ACE_DLList_Iterator<ACE_CString> ITERATOR;
-  typedef ACE_Hash_Map_Manager<ACE_CString, CORBA::Object_var,
-    ACE_Null_Mutex> HASH_MAP;
+  using LIST = ACE_DLList<ACE_CString>;
+  using ITERATOR = ACE_DLList_Iterator<ACE_CString>;
+  using HASH_MAP = ACE_Hash_Map_Manager<ACE_CString, CORBA::Object_var, ACE_Null_Mutex>;
 
   /// List of ids of all the members of this group.
   LIST member_id_list_;

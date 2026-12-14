@@ -66,9 +66,7 @@ TAO_ExtId::TAO_ExtId (TAO_ExtId const &rhs)
   kind_ = rhs.kind_;
 }
 
-TAO_ExtId::~TAO_ExtId ()
-{
-}
+TAO_ExtId::~TAO_ExtId () = default;
 
 char const *
 TAO_ExtId::id ()

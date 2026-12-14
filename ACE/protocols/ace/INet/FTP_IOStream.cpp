@@ -21,9 +21,7 @@ namespace ACE
       {
       }
 
-    StreamBuffer::~StreamBuffer ()
-      {
-      }
+    StreamBuffer::~StreamBuffer () = default;
 
     std::iostream* StreamBuffer::set_stream (std::iostream * stream)
       {
@@ -84,18 +82,14 @@ namespace ACE
       {
       }
 
-    OStream::~OStream()
-      {
-      }
+    OStream::~OStream() = default;
 
     IStream::IStream(std::iostream * stream)
       : IOS (stream), std::istream (&streambuf_)
       {
       }
 
-    IStream::~IStream()
-      {
-      }
+    IStream::~IStream() = default;
 
   }
 }

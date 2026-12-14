@@ -44,9 +44,7 @@
 //=================================================================
 
 // allow destruction of derived classes
-Address::~Address()
-{
-}
+Address::~Address() = default;
 
 
 //-----------------------------------------------------------------
@@ -294,9 +292,7 @@ IpAddress::IpAddress( GenAddress const &genaddr)
 }
 
 //-----[ destructor ]--------------------------------------------------
-IpAddress::~IpAddress()
-{
-}
+IpAddress::~IpAddress() = default;
 
 // assumes member data is word aligned to avoid sigbus
 int IpAddress::is_loopback() const
@@ -821,9 +817,7 @@ UdpAddress::UdpAddress( IpAddress const &ipaddr):IpAddress(ipaddr)
 
 
 //-----[ destructor ]--------------------------------------------------
-UdpAddress::~UdpAddress()
-{
-}
+UdpAddress::~UdpAddress() = default;
 
 
   // copy an instance of this Value
@@ -1068,9 +1062,7 @@ NetbiosAddress::NetbiosAddress( GenAddress const& genaddr)
   NetbiosAddress::format_output();
 }
 
-NetbiosAddress::~NetbiosAddress()
-{
-}
+NetbiosAddress::~NetbiosAddress() = default;
 
 char const *NetbiosAddress::to_string()
 {
@@ -1240,9 +1232,7 @@ IpxAddress::IpxAddress( GenAddress const &genaddr)
 
 
 //-----[ destructor ]--------------------------------------------------
-IpxAddress::~IpxAddress()
-{
-}
+IpxAddress::~IpxAddress() = default;
 
 
 //-----[ IPX Address general = operator ]-------------------------------
@@ -1595,9 +1585,7 @@ IpxSockAddress::IpxSockAddress( IpxAddress const &ipxaddr):IpxAddress(ipxaddr)
 }
 
 //-----[ destructor ]--------------------------------------------------
-IpxSockAddress::~IpxSockAddress()
-{
-}
+IpxSockAddress::~IpxSockAddress() = default;
 
 // copy an instance of this Value
 SnmpSyntax& IpxSockAddress::operator=( SnmpSyntax &val)
@@ -1806,9 +1794,7 @@ MacAddress::MacAddress( GenAddress const &genaddr)
 }
 
 //-----[ destructor ]--------------------------------------------------
-MacAddress::~MacAddress()
-{
-}
+MacAddress::~MacAddress() = default;
 
 //---------[ MacAddress clone ]-------------------------------------------
 SnmpSyntax *MacAddress::clone() const
@@ -2454,9 +2440,7 @@ DecNetAddress::DecNetAddress( GenAddress const& genaddr)
   DecNetAddress::format_output();
 }
 
-DecNetAddress::~DecNetAddress()
-{
-}
+DecNetAddress::~DecNetAddress() = default;
 
 char const *DecNetAddress::to_string()
 {
@@ -2590,9 +2574,7 @@ AppleTalkAddress::AppleTalkAddress( GenAddress const& genaddr)
   AppleTalkAddress::format_output();
 }
 
-AppleTalkAddress::~AppleTalkAddress()
-{
-}
+AppleTalkAddress::~AppleTalkAddress() = default;
 
 char const *AppleTalkAddress::to_string()
 {

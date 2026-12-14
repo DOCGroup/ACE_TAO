@@ -19,7 +19,7 @@ namespace ACE
   {
     SSL_Proxy_Connector::SSL_Proxy_Connector () {}
 
-    SSL_Proxy_Connector::~SSL_Proxy_Connector () {}
+    SSL_Proxy_Connector::~SSL_Proxy_Connector () = default;
 
     /*
      * This code is copied from ace/SSL/SSL_SOCK_Connector.cpp

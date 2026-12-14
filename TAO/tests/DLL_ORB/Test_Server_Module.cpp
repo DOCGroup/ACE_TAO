@@ -33,9 +33,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-Test_Server_Module::~Test_Server_Module ()
-{
-}
+Test_Server_Module::~Test_Server_Module () = default;
 
 int
 Test_Server_Module::init (int argc, ACE_TCHAR *argv[])

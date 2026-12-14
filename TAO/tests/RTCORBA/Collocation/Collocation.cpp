@@ -17,7 +17,7 @@ struct Test_Object_And_Servant
   test_i *servant_;
 };
 
-typedef ACE_Array_Base<Test_Object_And_Servant> Tests;
+using Tests = ACE_Array_Base<Test_Object_And_Servant>;
 
 void
 setup_test_parameters (Test_Object_And_Servant *test,

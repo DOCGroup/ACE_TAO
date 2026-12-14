@@ -47,7 +47,7 @@ public MIF_Scheduling::SegmentSchedulingParameterPolicy,
   CORBA::Short importance_;
 };
 
-typedef ACE_Message_Queue<ACE_NULL_SYNCH> DT_Message_Queue;
+using DT_Message_Queue = ACE_Message_Queue<ACE_NULL_SYNCH>;
 
 class MIF_Scheduler:
 public MIF_Scheduling::MIF_Scheduler,

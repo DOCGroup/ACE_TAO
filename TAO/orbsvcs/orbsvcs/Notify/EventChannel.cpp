@@ -49,9 +49,7 @@ TAO_Notify_EventChannel::TAO_Notify_EventChannel ()
 {
 }
 
-TAO_Notify_EventChannel::~TAO_Notify_EventChannel ()
-{
-}
+TAO_Notify_EventChannel::~TAO_Notify_EventChannel () = default;
 
 void
 TAO_Notify_EventChannel::init (TAO_Notify_EventChannelFactory* ecf

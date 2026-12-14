@@ -15,9 +15,7 @@ Echo_Client_Request_Interceptor (char const *id)
 {
 }
 
-Echo_Client_Request_Interceptor::~Echo_Client_Request_Interceptor ()
-{
-}
+Echo_Client_Request_Interceptor::~Echo_Client_Request_Interceptor () = default;
 
 char *
 Echo_Client_Request_Interceptor::name ()

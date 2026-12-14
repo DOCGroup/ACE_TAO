@@ -21,9 +21,7 @@ TAO_Notify_FilterAdmin::TAO_Notify_FilterAdmin ()
 
 
 // Implementation skeleton destructor
-TAO_Notify_FilterAdmin::~TAO_Notify_FilterAdmin ()
-{
-}
+TAO_Notify_FilterAdmin::~TAO_Notify_FilterAdmin () = default;
 
 CosNotifyFilter::FilterID
 TAO_Notify_FilterAdmin::add_filter (CosNotifyFilter::Filter_ptr new_filter)

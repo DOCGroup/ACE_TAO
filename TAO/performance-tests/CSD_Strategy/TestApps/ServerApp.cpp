@@ -28,9 +28,7 @@ ServerApp::ServerApp()
 }
 
 
-ServerApp::~ServerApp()
-{
-}
+ServerApp::~ServerApp() = default;
 
 
 int

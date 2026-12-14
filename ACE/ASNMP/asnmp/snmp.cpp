@@ -276,9 +276,7 @@ void Snmp::get_host_name(char* name, int len)
   }
 }
 
-Snmp_Result::~Snmp_Result()
-{
-}
+Snmp_Result::~Snmp_Result() = default;
 
 Snmp_Result::Snmp_Result()
 {

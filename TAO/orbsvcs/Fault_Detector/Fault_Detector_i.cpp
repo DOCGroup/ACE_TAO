@@ -59,9 +59,7 @@ TAO::Fault_Detector_i::Fault_Detector_i (
     ));
 }
 
-TAO::Fault_Detector_i::~Fault_Detector_i ()
-{
-}
+TAO::Fault_Detector_i::~Fault_Detector_i () = default;
 
 ////////////////////////////////////
 // Fault_Detector_i public interface

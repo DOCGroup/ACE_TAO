@@ -10,9 +10,7 @@ TAO_Notify_Tests_SupplierAdmin_Command::TAO_Notify_Tests_SupplierAdmin_Command (
 {
 }
 
-TAO_Notify_Tests_SupplierAdmin_Command::~TAO_Notify_Tests_SupplierAdmin_Command ()
-{
-}
+TAO_Notify_Tests_SupplierAdmin_Command::~TAO_Notify_Tests_SupplierAdmin_Command () = default;
 
 char const*
 TAO_Notify_Tests_SupplierAdmin_Command::get_name ()

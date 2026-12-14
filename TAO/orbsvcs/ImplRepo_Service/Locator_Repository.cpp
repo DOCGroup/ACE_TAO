@@ -688,9 +688,7 @@ No_Backing_Store::No_Backing_Store (const Options& opts,
 {
 }
 
-No_Backing_Store::~No_Backing_Store ()
-{
-}
+No_Backing_Store::~No_Backing_Store () = default;
 
 ACE_TCHAR const*
 No_Backing_Store::repo_mode () const

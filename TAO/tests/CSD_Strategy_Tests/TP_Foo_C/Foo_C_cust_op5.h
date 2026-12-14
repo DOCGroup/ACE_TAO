@@ -16,7 +16,7 @@
 class Foo_C_i;
 
 class Foo_C_cust_op5;
-typedef TAO_Intrusive_Ref_Count_Handle<Foo_C_cust_op5> Foo_C_cust_op5_Handle;
+using Foo_C_cust_op5_Handle = TAO_Intrusive_Ref_Count_Handle<Foo_C_cust_op5>;
 
 class CSD_TP_Foo_C_Export Foo_C_cust_op5 : public TAO::CSD::TP_Custom_Request_Operation
 {

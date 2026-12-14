@@ -224,7 +224,7 @@ namespace ACE
       int close ();
 
       // = Meta-type info
-      typedef Addr PEER_ADDR;
+      using PEER_ADDR = Addr;
 
       /// Dump the state of an object.
       void dump () const;

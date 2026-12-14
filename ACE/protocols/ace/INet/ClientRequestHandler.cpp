@@ -14,7 +14,7 @@ namespace ACE
   {
     ClientRequestHandler::ClientRequestHandler () {}
 
-    ClientRequestHandler::~ClientRequestHandler () {}
+    ClientRequestHandler::~ClientRequestHandler () = default;
 
     ConnectionCache& ClientRequestHandler::connection_cache ()
       {
@@ -23,7 +23,7 @@ namespace ACE
 
     ClientINetRequestHandler::ClientINetRequestHandler () {}
 
-    ClientINetRequestHandler::~ClientINetRequestHandler () {}
+    ClientINetRequestHandler::~ClientINetRequestHandler () = default;
 
     ClientINetRequestHandler::INetConnectionKey::INetConnectionKey (
         ACE_CString const& host,
@@ -34,8 +34,7 @@ namespace ACE
       {
       }
 
-    ClientINetRequestHandler::INetConnectionKey::~INetConnectionKey ()
-      {}
+    ClientINetRequestHandler::INetConnectionKey::~INetConnectionKey () = default;
 
     u_long ClientINetRequestHandler::INetConnectionKey::hash () const
       {

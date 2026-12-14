@@ -6,9 +6,7 @@ ACEXML_DefaultHandler::ACEXML_DefaultHandler ()
 {
 }
 
-ACEXML_DefaultHandler::~ACEXML_DefaultHandler ()
-{
-}
+ACEXML_DefaultHandler::~ACEXML_DefaultHandler () = default;
 
 void
 ACEXML_DefaultHandler::characters (ACEXML_Char const *,

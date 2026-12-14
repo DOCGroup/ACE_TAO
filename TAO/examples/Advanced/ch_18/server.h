@@ -115,7 +115,7 @@ public:
 private:
     // Map of existing assets. The servant pointer is null
     // the corresponding servant is not in memory.
-    typedef map<CCS::AssetType, Thermometer_impl *> AssetMap;
+    using AssetMap = map<CCS::AssetType, Thermometer_impl *>;
     AssetMap m_assets;
 
     // POA for thermometers and thermostats
@@ -181,9 +181,8 @@ public:
 private:
     Controller_impl *                   m_ctrl;
 
-    typedef list<Thermometer_impl *>    EvictorQueue;
-    typedef map<CCS::AssetType, EvictorQueue::iterator>
-                                        ActiveObjectMap;
+    using EvictorQueue = list<Thermometer_impl *>;
+    using ActiveObjectMap = map<CCS::AssetType, EvictorQueue::iterator>;
 
     static const unsigned int           MAX_EQ_SIZE;// = 100;
     EvictorQueue                        m_eq;

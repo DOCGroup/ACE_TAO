@@ -55,9 +55,7 @@ Stock_StockBroker_i::Stock_StockBroker_i (CORBA::ORB_ptr orb,
 }
 
 // Implementation skeleton destructor
-Stock_StockBroker_i::~Stock_StockBroker_i ()
-{
-}
+Stock_StockBroker_i::~Stock_StockBroker_i () = default;
 
 ::Stock::StockNameConsumer_ptr Stock_StockBroker_i::get_consumer_notifier ()
 {
@@ -126,9 +124,7 @@ Stock_StockBrokerHome_i::Stock_StockBrokerHome_i (CORBA::ORB_ptr orb)
 }
 
 // Implementation skeleton destructor
-Stock_StockBrokerHome_i::~Stock_StockBrokerHome_i ()
-{
-}
+Stock_StockBrokerHome_i::~Stock_StockBrokerHome_i () = default;
 
 ::Stock::StockBroker_ptr
 Stock_StockBrokerHome_i::create (Stock::StockDistributor_ptr dist,

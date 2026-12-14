@@ -72,9 +72,7 @@ TAO::HTIOP::Endpoint::Endpoint (char const *host,
     this->htid_ = htid;
 }
 
-TAO::HTIOP::Endpoint::~Endpoint ()
-{
-}
+TAO::HTIOP::Endpoint::~Endpoint () = default;
 
 int
 TAO::HTIOP::Endpoint::set (ACE::HTBP::Addr const &addr,

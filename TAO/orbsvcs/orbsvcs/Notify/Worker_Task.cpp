@@ -6,9 +6,7 @@ TAO_Notify_Worker_Task::TAO_Notify_Worker_Task ()
 {
 }
 
-TAO_Notify_Worker_Task::~TAO_Notify_Worker_Task ()
-{
-}
+TAO_Notify_Worker_Task::~TAO_Notify_Worker_Task () = default;
 
 void
 TAO_Notify_Worker_Task::update_qos_properties (TAO_Notify_QoSProperties const& /*qos_properties*/)

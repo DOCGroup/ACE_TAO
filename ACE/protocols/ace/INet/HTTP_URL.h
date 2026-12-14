@@ -97,8 +97,7 @@ namespace ACE
                     virtual ACE::INet::URL_Base* create_from_string (ACE_CString const& url_string);
                 };
 
-              typedef ACE_Singleton<Factory,
-                                    ACE_Null_Mutex> TURLFactorySingleton;
+              using TURLFactorySingleton = ACE_Singleton<Factory, ACE_Null_Mutex>;
               static Factory const& factory_;
           };
       }

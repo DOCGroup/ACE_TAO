@@ -12,9 +12,7 @@ TAO_Notify_Tests_EventChannel_Command::TAO_Notify_Tests_EventChannel_Command ()
 {
 }
 
-TAO_Notify_Tests_EventChannel_Command::~TAO_Notify_Tests_EventChannel_Command ()
-{
-}
+TAO_Notify_Tests_EventChannel_Command::~TAO_Notify_Tests_EventChannel_Command () = default;
 
 char const*
 TAO_Notify_Tests_EventChannel_Command::get_name ()

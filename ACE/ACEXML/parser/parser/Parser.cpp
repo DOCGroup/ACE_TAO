@@ -52,9 +52,7 @@ ACEXML_Parser::ACEXML_Parser ()
 {
 }
 
-ACEXML_Parser::~ACEXML_Parser ()
-{
-}
+ACEXML_Parser::~ACEXML_Parser () = default;
 
 int
 ACEXML_Parser::initialize(ACEXML_InputSource* input)
