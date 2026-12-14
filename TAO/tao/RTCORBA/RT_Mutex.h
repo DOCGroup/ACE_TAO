@@ -65,7 +65,6 @@ public:
   /// Returns the name of the mutex.
   virtual char const *name () const;
 
-  /// Destructor.
   ~TAO_RT_Mutex () override;
 
 protected:

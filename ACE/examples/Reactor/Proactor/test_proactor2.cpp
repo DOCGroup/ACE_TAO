@@ -1,18 +1,14 @@
-
-//=============================================================================
 /**
  *  @file    test_proactor2.cpp
  *
  *  Alexander Libman <Alibman@baltimore.com> modified
- *  <test_proactor> and made this test. Instead of writing received
+ *  @a test_proactor and made this test. Instead of writing received
  *  data to the file, the receiver sends them back to the
  *  sender,i.e. ACE_Asynch_Write_File wf_  has been changed to
  *  ACE_Asynch_Write_Stream wf_.
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu> and Alexander Libman <Alibman@baltimore.com>.
  */
-//=============================================================================
-
 
 #include "ace/Signal.h"
 
@@ -117,12 +113,12 @@ public:
 protected:
   // These methods are called by the framework
 
-  /// This is called when asynchronous <read> operation from the socket
+  /// This is called when asynchronous read operation from the socket
   /// complete.
   virtual void handle_read_stream (const ACE_Asynch_Read_Stream::Result
                                    &result);
 
-  /// This is called when an asynchronous <write> to the file
+  /// This is called when an asynchronous write to the file
   /// completes.
   virtual void handle_write_stream (const ACE_Asynch_Write_Stream::Result
                                     &result);

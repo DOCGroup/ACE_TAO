@@ -61,8 +61,7 @@ namespace TAO
     void unbind_after_failed_send (TAO_Bind_Dispatcher_Guard &guard);
 
   protected:
-    // To prevent leaking memory from the reply dispatcher that we
-    // are given
+    /// Prevents leaking memory from the reply dispatcher that was given.
     ACE_Utils::Auto_Functor <TAO_Asynch_Reply_Dispatcher_Base,
                              ARDB_Refcount_Functor> safe_rd_;
   };

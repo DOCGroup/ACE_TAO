@@ -808,7 +808,7 @@ Test_ECG::push_consumer (void *consumer_cookie,
       return;
     }
 
-  // ACE_DEBUG ((LM_DEBUG, "%d event(s)\n", events.length ()));
+  // ACE_DEBUG ((LM_DEBUG, "%u event(s)\n", events.length ()));
 
 #if 0
   const int bufsize = 128;
@@ -1300,7 +1300,6 @@ Test_Supplier::activate (const char* name,
                             timeout,
                             rt_info);
 
-  // = Connect as a consumer.
   RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
     ec->for_consumers ();
 
@@ -1430,7 +1429,6 @@ Test_Consumer::open (const char* name,
   qos.insert_type (event_a, rt_info);
   qos.insert_type (event_b, rt_info);
 
-  // = Connect as a consumer.
   RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
     ec->for_consumers ();
 

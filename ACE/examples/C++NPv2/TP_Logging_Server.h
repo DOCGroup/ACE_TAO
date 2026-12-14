@@ -40,15 +40,15 @@ class TP_Logging_Handler : public Logging_Event_Handler {
 protected:
   virtual ~TP_Logging_Handler () {} // No-op destructor.
 
-  // Number of pointers to this class instance that currently
-  // reside in the <TP_LOGGING_TASK> singleton's message queue.
+  /// Number of pointers to this class instance that currently
+  /// reside in the @c TP_LOGGING_TASK singleton's message queue.
   int queued_count_;
 
   // Indicates whether <Logging_Event_Handler::handle_close()>
   // must be called to cleanup and delete this object.
   int deferred_close_;
 
-  // Serialize access to <queued_count_> and <deferred_close_>.
+  /// Serialize access to @c queued_count_ and @c deferred_close_.
   ACE_SYNCH_MUTEX lock_;
 
 public:
@@ -89,7 +89,7 @@ public:
 
 class TP_Logging_Server : public ACE_Service_Object {
 protected:
-  // Contains the reactor, acceptor, and handlers.
+  /// Contains the reactor, acceptor, and handlers.
   using LOGGING_DISPATCHER = Reactor_Logging_Server<TP_Logging_Acceptor>;
   LOGGING_DISPATCHER *logging_dispatcher_;
 

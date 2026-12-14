@@ -47,7 +47,7 @@ CORBA::Environment::~Environment ()
 {
   this->clear ();
 
-  // If previous is 0 then this is the first Environment, allocated
+  // If previous is nullptr then this is the first Environment, allocated
   // with the ORB, it shouldn't try to pop because the ORB is being
   // destroyed also.
   if (this->previous_ != nullptr)

@@ -26,7 +26,6 @@ StockDistributor_i::StockDistributor_i (RTPortableServer::POA_ptr poa)
 {
 }
 
-// Implementation skeleton destructor
 StockDistributor_i::~StockDistributor_i ()
 {
   this->active_ = false;

@@ -128,14 +128,9 @@ CORBA::Boolean Messenger_i::send_message (
   // string
   event.header.fixed_header.event_type.type_name =
     CORBA::string_dup ("examples");
-  // string
   event.header.fixed_header.event_name =
     CORBA::string_dup ("myevent");
 
-  // OptionalHeaderFields
-  // PropertySeq
-
-  // sequence<Property>: string name, any value
   event.filterable_data.length (3);
   event.filterable_data[0].name = CORBA::string_dup ("Message from:");
   event.filterable_data[0].value <<= user_name;

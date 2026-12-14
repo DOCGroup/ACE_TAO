@@ -97,14 +97,14 @@ namespace CORBA
      * optional name. Returns reference to Any for insertion using
      * <<=.
      */
-    //@{
+    /// @{
     CORBA::Any &add_in_arg ();
     CORBA::Any &add_in_arg (char const* name);
     CORBA::Any &add_inout_arg ();
     CORBA::Any &add_inout_arg (char const* name);
     CORBA::Any &add_out_arg ();
     CORBA::Any &add_out_arg (char const* name);
-    //@}
+    /// @}
 
     /// Initialize the return type.
     void set_return_type (CORBA::TypeCode_ptr tc);
@@ -139,11 +139,11 @@ namespace CORBA
      *
      * The 'deferred synchronous' methods.
      */
-    //@{
+    /// @{
     void send_deferred ();
     void get_response ();
     CORBA::Boolean poll_response ();
-    //@}
+    /// @}
 
     /// Callback method for deferred synchronous requests. A
     /// LOCATION_FORWARD reply isn't followed, it completes the request
@@ -180,7 +180,6 @@ namespace CORBA
     static CORBA::Request* _duplicate (CORBA::Request*);
     static CORBA::Request* _nil ();
 
-    // = Reference counting.
     CORBA::ULong _incr_refcount ();
     CORBA::ULong _decr_refcount ();
 

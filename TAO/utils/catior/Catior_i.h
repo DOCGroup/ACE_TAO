@@ -32,7 +32,7 @@ public:
   CORBA::Boolean decode (const ACE_CString& input, ACE_CString& output);
 
 private:
-  // These methods used to be functions in catior.cpp
+  /// These methods used to be functions in catior.cpp
   CORBA::Boolean catiiop (char* string);
 
 

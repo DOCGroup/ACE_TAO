@@ -1,8 +1,7 @@
 //
 // IFRBrowser.cpp
 //
-// A rudimentary interface repository
-// browser, very rudimentary
+// A rudimentary interface repository browser.
 //
 
 #include "tao/IFR_Client/IFR_BasicC.h"

@@ -72,7 +72,7 @@ public:
   void close_all_transports ();
 
   /// @name Accessors
-  //@{
+  /// @{
   TAO_Acceptor_Registry &acceptor_registry ();
 
   /**
@@ -140,7 +140,7 @@ public:
    * This allocator is global.
    */
   ACE_Allocator *ami_response_handler_allocator ();
-  //@}
+  /// @}
 
 private:
   /// Checks if the acceptor registry has been created.

@@ -14,12 +14,12 @@ class Consumer_i
     Consumer_i(CORBA::ORB_ptr orb,
                CORBA::Object_ptr obj);
 
-    // Override operations from TypedPushConsumer interface.
     Consumer_i (Consumer_i const &) = delete;
     Consumer_i (Consumer_i &&) = delete;
     Consumer_i &operator= (Consumer_i const &) = delete;
     Consumer_i &operator= (Consumer_i &&) = delete;
 
+  // Override operations from TypedPushConsumer interface.
     CORBA::Object_ptr get_typed_consumer () override;
 
     void push (CORBA::Any const & data) override;

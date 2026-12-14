@@ -215,15 +215,16 @@ public:
   using ALLOCATOR = MALLOC;
   using MEMORY_POOL_OPTIONS = const typename MALLOC::MEMORY_POOL_OPTIONS *;
 
-  // = Initialization.
+  /// @name Initialization
+  /// @{
   /**
-   * Note that @a pool_name should be located in
+   * @note @a pool_name should be located in
    * a directory with the appropriate visibility and protection so
    * that all processes that need to access it can do so. */
   ACE_Allocator_Adapter (const char *pool_name = nullptr);
 
   /**
-   * Note that @a pool_name should be located in
+   * @note @a pool_name should be located in
    * a directory with the appropriate visibility and protection so
    * that all processes that need to access it can do so.
    */
@@ -248,10 +249,11 @@ public:
                          MEMORY_POOL_OPTIONS options = 0);
 #endif /* ACE_HAS_WCHAR */
 
-  /// Destructor.
   ~ACE_Allocator_Adapter () override;
+  /// @}
 
-  // = Memory Management
+  /// @name Memory management
+  /// @{
 
   /// Allocate @a nbytes, but don't give them any initial value.
   void *malloc (size_t nbytes) override;
@@ -270,8 +272,10 @@ public:
 
   /// Remove any resources associated with this memory manager.
   int remove () override;
+  /// @}
 
-  // = Map manager like functions
+  /// @name Map operations
+  /// @{
 
   /**
    * Associate @a name with @a pointer.  If @a duplicates == 0 then do
@@ -310,8 +314,10 @@ public:
   /// Break any association of name.  Returns the value of pointer in
   /// case the caller needs to deallocate memory.
   int unbind (const char *name, void *&pointer) override;
+  /// @}
 
-  // = Protection and "sync" (i.e., flushing data to backing store).
+  /// @name Memory protection and synchronization
+  /// @{
 
   /**
    * Sync @a len bytes of the memory region to the backing store
@@ -334,6 +340,7 @@ public:
   /// Change the protection of the pages of the mapped region to @a prot
   /// starting at @a addr up to @a len bytes.
   int protect (void *addr, size_t len, int prot = PROT_RDWR) override;
+  /// @}
 
   /// Returns the underlying allocator.
   ALLOCATOR &alloc ();
@@ -410,8 +417,8 @@ class ACE_Malloc_FIFO_Iterator_T;
  *   - ACE_Sbrk_Memory_Pool
  *
  * The MEMORY_POOL class must provide the following methods:
- *   - constructor (const ACE_TCHAR *pool_name)
- *   - constructor (const ACE_TCHAR *pool_name, const MEMORY_POOL_OPTIONS *options)
+ *   - constructor (ACE_TCHAR const *pool_name)
+ *   - constructor (ACE_TCHAR const *pool_name, const MEMORY_POOL_OPTIONS *options)
  *   - void dump () const (needed if ACE is built with ACE_HAS_DUMP defined)
  *   - void *init_acquire (size_t nbytes, size_t &rounded_bytes, int &first_time);
  *   - int release ()
@@ -419,10 +426,10 @@ class ACE_Malloc_FIFO_Iterator_T;
  *   - void *base_addr ()
  *   - seh_selector() (only needed on Windows)
  *
- * Note that the ACE_Allocator_Adapter class can be used to integrate allocator
+ * @note The ACE_Allocator_Adapter class can be used to integrate allocator
  * classes which do not meet the interface requirements of ACE_Malloc_T.
  *
- * @Note The bind() and find() methods use linear search, so
+ * @note The bind() and find() methods use linear search, so
  * it's not a good idea to use them for managing a large number of
  * entities.  If you need to manage a large number of entities, it's
  * recommended that you bind() an ACE_Hash_Map_Manager that
@@ -446,7 +453,7 @@ public:
    * automatically extract out the name used for the underlying lock
    * name (if necessary).
    *
-   * Note that @a pool_name should be located in
+   * @note @a pool_name should be located in
    * a directory with the appropriate visibility and protection so
    * that all processes that need to access it can do so.
    */
@@ -459,7 +466,7 @@ public:
    * necessary).  In addition, @a options is passed through to
    * initialize the underlying memory pool.
    *
-   * Note that @a pool_name should be located in
+   * @note @a pool_name should be located in
    * a directory with the appropriate visibility and protection so
    * that all processes that need to access it can do so.
    */
@@ -477,7 +484,6 @@ public:
                 const ACE_MEM_POOL_OPTIONS *options,
                 ACE_LOCK *lock);
 
-  /// Destructor
   ~ACE_Malloc_T ();
 
   /// Get Reference counter.
@@ -492,7 +498,8 @@ public:
   /// Releases resources allocated by this object.
   int remove ();
 
-  // = Memory management
+  /// @name Memory management
+  /// @{
 
   /// Allocate @a nbytes, but don't give them any initial value.
   void *malloc (size_t nbytes);
@@ -512,8 +519,10 @@ public:
 
   /// Returns a reference to the underlying memory pool.
   MEMORY_POOL &memory_pool ();
+  /// @}
 
-  // = Map manager like functions
+  /// @name Map operations
+  /// @{
 
   /**
    * Associate @a name with @a pointer.  If @a duplicates == 0 then do
@@ -559,8 +568,10 @@ public:
    * need to call this method multiple times until it fails...
    */
   int unbind (const char *name, void *&pointer);
+  /// @}
 
-  // = Protection and "sync" (i.e., flushing data to backing store).
+  /// @name Memory protection and synchronization
+  /// @{
 
   /**
    * Sync @a len bytes of the memory region to the backing store
@@ -583,6 +594,7 @@ public:
   /// Change the protection of the pages of the mapped region to @a prot
   /// starting at @a addr up to @a len bytes.
   int protect (void *addr, size_t len, int prot = PROT_RDWR);
+  /// @}
 
   /**
    * Returns a count of the number of available chunks that can hold
@@ -703,10 +715,10 @@ public:
   ACE_Malloc_LIFO_Iterator_T (ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB> &malloc,
                               const char *name = nullptr);
 
-  /// Destructor.
   ~ACE_Malloc_LIFO_Iterator_T ();
 
-  // = Iteration methods.
+  /// @name Iteration methods
+  /// @{
 
   /// Returns 1 when all items have been seen, else 0.
   int done () const;
@@ -725,6 +737,7 @@ public:
   /// Move forward by one element in the set.  Returns 0 when all the
   /// items in the set have been seen, else 1.
   int advance ();
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;
@@ -771,10 +784,10 @@ public:
   ACE_Malloc_FIFO_Iterator_T (ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB> &malloc,
                               const char *name = nullptr);
 
-  /// Destructor.
   ~ACE_Malloc_FIFO_Iterator_T ();
 
-  // = Iteration methods.
+  /// @name Iteration methods
+  /// @{
 
   /// Returns 1 when all items have been seen, else 0.
   int done () const;
@@ -797,6 +810,7 @@ public:
   /// Go to the starting element that was inserted first. Returns 0
   /// when there is no item in the set, else 1.
   int start ();
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;

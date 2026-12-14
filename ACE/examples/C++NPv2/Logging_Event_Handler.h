@@ -15,10 +15,10 @@
 class Logging_Event_Handler : public ACE_Event_Handler
 {
 protected:
-  // File where log records are written.
+  /// File where log records are written.
   ACE_FILE_IO log_file_;
 
-  // Connection to remote peer.
+  /// Connection to remote peer.
   Logging_Handler logging_handler_;
 
 public:
@@ -49,10 +49,10 @@ public:
     return h.peer ().get_handle ();
   };
 
-  // Get a reference to the contained <ACE_SOCK_Stream>.
+  /// Get a reference to the contained @c ACE_SOCK_Stream.
   ACE_SOCK_Stream &peer () { return logging_handler_.peer (); };
 
-  // Return a reference to the <log_file_>.
+  /// Return a reference to the @c log_file_.
   ACE_FILE_IO &log_file () { return log_file_; };
 };
 

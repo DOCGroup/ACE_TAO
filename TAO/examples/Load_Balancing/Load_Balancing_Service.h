@@ -22,7 +22,7 @@
  * @class Load_Balancing_Service
  *
  * Server, which creates and initializes a
- * <Load_Balancer::Object_Group_Factory>
+ * @c Load_Balancer::Object_Group_Factory
  * object, and runs the orb loop.
  */
 class Load_Balancing_Service
@@ -34,7 +34,7 @@ public:
   /// Destructor.
   ~Load_Balancing_Service ();
 
-  /// Initialize the <Load_Balancing_Service>: initializes the ORB, parses
+  /// Initialize the @c Load_Balancing_Service: initializes the ORB, parses
   /// arguments, creates a servant ...
   int init (int argc, ACE_TCHAR *argv[]);
 

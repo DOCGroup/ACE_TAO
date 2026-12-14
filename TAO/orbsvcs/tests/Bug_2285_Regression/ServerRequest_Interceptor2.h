@@ -40,7 +40,7 @@ TAO249_ServerRequest_Interceptor2 &operator= (TAO249_ServerRequest_Interceptor2 
  * virtual in the abstract base class.  They are the canonical
  * methods required for all server request interceptors.
  */
-//@{
+/// @{
 /// Return the name of this ServerRequestinterceptor.
 char * name () override;
 
@@ -60,7 +60,7 @@ void send_exception (
 
 void send_other (
   PortableInterceptor::ServerRequestInfo_ptr ri) override;
-//@}
+  /// @}
 
 protected:
   TimeBase::TimeT get_now ();

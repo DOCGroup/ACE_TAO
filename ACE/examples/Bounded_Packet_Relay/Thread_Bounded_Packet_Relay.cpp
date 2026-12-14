@@ -167,8 +167,6 @@ User_Input_Task::User_Input_Task (Bounded_Packet_Relay *relay,
 {
 }
 
-// Destructor.
-
 User_Input_Task::~User_Input_Task ()
 {
   this->clear_all_timers ();
@@ -619,8 +617,6 @@ Termination_Handler::cancelled ()
   delete this;
   return 0;
 }
-
-// Constructor.
 
 Thread_Bounded_Packet_Relay_Driver::Thread_Bounded_Packet_Relay_Driver (Bounded_Packet_Relay *relay)
   : input_task_ (relay, &timer_queue_, *this)

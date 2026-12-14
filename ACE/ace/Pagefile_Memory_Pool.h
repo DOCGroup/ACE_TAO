@@ -63,7 +63,6 @@ public:
   ACE_Pagefile_Memory_Pool (const ACE_TCHAR *backing_store_name = nullptr,
                             const OPTIONS *options = nullptr);
 
-  /// Destructor
   virtual ~ACE_Pagefile_Memory_Pool () = default;
 
   /// Ask system for initial chunk of shared memory.
@@ -71,7 +70,7 @@ public:
                       size_t &rounded_bytes,
                       int &first_time);
 
-  /// Acquire at least @a nbytes from the memory pool.  <rounded_bytes>
+  /// Acquire at least @a nbytes from the memory pool.  @c rounded_bytes
   /// is the actual number of bytes allocated.
   void *acquire (size_t nbytes,
                  size_t &rounded_bytes);
@@ -104,7 +103,6 @@ public:
   /// Round up to the chunk size required by the operation system
   size_t round_to_chunk_size (size_t nbytes);
 
-  // = Don't need this methods here ...
   int sync (ssize_t = -1, int = MS_SYNC);
   int sync (void *, size_t, int = MS_SYNC);
   int protect (ssize_t = -1, int = PROT_RDWR);
