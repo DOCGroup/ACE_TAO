@@ -121,7 +121,7 @@ Client::handle_output (ACE_HANDLE handle)
   ssize_t bytes_sent = this->peer ().send (buffer.data (), buffer.size ());
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) Client::handle_output; handle = %d")
+              ACE_TEXT ("(%t) Client::handle_output; handle = %H")
               ACE_TEXT (" bytes sent %d\n"),
               handle,
               bytes_sent));
@@ -134,7 +134,7 @@ Client::handle_output (ACE_HANDLE handle)
         {
           ACE_DEBUG ((LM_DEBUG,
                       ACE_TEXT ("(%t) Client::handle_output; server ")
-                      ACE_TEXT ("closed handle %d\n"),
+                      ACE_TEXT ("closed handle %H\n"),
                       this->peer ().get_handle ()));
           return -1;
         }
@@ -160,7 +160,7 @@ Client::handle_input (ACE_HANDLE handle)
       char buffer[BUFSIZ];
       ssize_t bytes_read = this->peer ().recv (buffer, BUFSIZ);
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) Client::handle_input handle = %d bytes_read = %d\n"),
+                  ACE_TEXT ("(%t) Client::handle_input handle = %H bytes_read = %b\n"),
                   handle, bytes_read));
 
       if (bytes_read == -1 && errno == EWOULDBLOCK)
@@ -220,7 +220,8 @@ Client::handle_close (ACE_HANDLE handle,
                       ACE_Reactor_Mask mask)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) Client::handle_close handle = %d mask = %xd\n"), handle, mask));
+              ACE_TEXT ("(%t) Client::handle_close handle = %H mask = %Q\n"),
+              handle, static_cast<ACE_UINT64> (mask)));
   return 0;
   //return SVC_HANDLER::handle_close (handle, mask);
 }
@@ -238,13 +239,13 @@ Server::handle_input (ACE_HANDLE handle)
       char buffer[BUFSIZ];
       ssize_t bytes_read = this->peer ().recv (buffer, BUFSIZ);
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) Server::handle_input handle = %d bytes_read = %d\n"),
+                  ACE_TEXT ("(%t) Server::handle_input handle = %H bytes_read = %b\n"),
                   handle, bytes_read));
 
       if (bytes_read == -1 && errno == EWOULDBLOCK)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%t) Server::handle_input handle = %d EWOULDBLOCK\n"),
+                      ACE_TEXT ("(%t) Server::handle_input handle = %H EWOULDBLOCK\n"),
                       handle));
           return 0;
         }
@@ -252,7 +253,7 @@ Server::handle_input (ACE_HANDLE handle)
         {
           // Closed.
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%t) Server::handle_input handle = %d CLOSED\n"),
+                      ACE_TEXT ("(%t) Server::handle_input handle = %H CLOSED\n"),
                       handle));
           return -1;
         }
@@ -299,7 +300,7 @@ Server::handle_output (ACE_HANDLE handle)
       ssize_t bytes_sent = this->peer ().send (buffer_list_.front ()->data () + offset_, bytes_to_send);
 
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) Server::handle_output; handle = %d")
+                  ACE_TEXT ("(%t) Server::handle_output; handle = %H")
                   ACE_TEXT (" bytes sent %d\n"),
                   handle, bytes_sent));
 
@@ -311,7 +312,7 @@ Server::handle_output (ACE_HANDLE handle)
             {
               ACE_DEBUG ((LM_DEBUG,
                           ACE_TEXT ("(%t) Client::handle_output; server ")
-                          ACE_TEXT ("closed handle %d\n"),
+                          ACE_TEXT ("closed handle %H\n"),
                           this->peer ().get_handle ()));
               return -1;
             }
@@ -346,7 +347,8 @@ Server::handle_close (ACE_HANDLE handle,
                       ACE_Reactor_Mask mask)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) Server::handle_close handle = %d mask = %xd\n"), handle, mask));
+              ACE_TEXT ("(%t) Server::handle_close handle = %H mask = %Q\n"),
+              handle, static_cast<ACE_UINT64> (mask)));
   return 0;
   //return SVC_HANDLER::handle_close (handle, mask);
 }
@@ -373,7 +375,7 @@ public:
 
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("(%t) Accepted connection.  ")
-                ACE_TEXT ("Stream handle: <%d>\n"),
+                ACE_TEXT ("Stream handle: <%H>\n"),
                 handler->get_handle ()));
 
     return result;

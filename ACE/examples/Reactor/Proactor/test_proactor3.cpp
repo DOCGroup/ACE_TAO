@@ -324,7 +324,7 @@ Receiver::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
       ACE_DEBUG ((LM_DEBUG, "handle_read_stream called\n"));
       ACE_DEBUG ((LM_DEBUG, "********************\n"));
       ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_to_read", result.bytes_to_read ()));
-      ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "handle", result.handle ()));
+      ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "handle", result.handle ()));
       ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_transfered", result.bytes_transferred ()));
       ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "act", (u_long) result.act ()));
       ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "success", result.success ()));
@@ -373,7 +373,7 @@ Receiver::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
 
       ACE_DEBUG ((LM_DEBUG, "********************\n"));
       ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_to_write", result.bytes_to_write ()));
-      ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "handle", result.handle ()));
+      ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "handle", result.handle ()));
       ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_transfered", result.bytes_transferred ()));
       ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "act", (u_long) result.act ()));
       ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "success", result.success ()));
@@ -580,7 +580,7 @@ Sender::handle_write_stream (ACE_Asynch_Write_Stream::Result const &result)
 
       ACE_DEBUG ((LM_DEBUG, "********************\n"));
       ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_to_write", result.bytes_to_write ()));
-      ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "handle", result.handle ()));
+      ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "handle", result.handle ()));
       ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_transfered", result.bytes_transferred ()));
       ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "act", (u_long) result.act ()));
       ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "success", result.success ()));
@@ -618,7 +618,7 @@ Sender::handle_read_stream (ACE_Asynch_Read_Stream::Result const &result)
 
       ACE_DEBUG ((LM_DEBUG, "********************\n"));
       ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_to_read", result.bytes_to_read ()));
-      ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "handle", result.handle ()));
+      ACE_DEBUG ((LM_DEBUG, "%s = %H\n", "handle", result.handle ()));
       ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "bytes_transfered", result.bytes_transferred ()));
       ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "act", (u_long) result.act ()));
       ACE_DEBUG ((LM_DEBUG, "%s = %d\n", "success", result.success ()));

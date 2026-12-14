@@ -73,7 +73,7 @@ namespace {
            ++iter)
         {
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("   handle %d: %u\n"),
+                      ACE_TEXT ("   handle %H: %u\n"),
                       (*iter).first, (*iter).second));
           if ((*iter).second > max_chunks)
             max_chunks = (*iter).second;
@@ -100,7 +100,7 @@ Read_Handler::handle_input (ACE_HANDLE h)
   ssize_t result = this->peer ().recv (buf, ACE_OS::strlen(ACE_ALPHABET));
   if (opt_debug)
     ACE_DEBUG((LM_DEBUG,
-               ACE_TEXT ("(%t) Read_Handler::handle_input h %d, result %b\n"),
+               ACE_TEXT ("(%t) Read_Handler::handle_input h %H, result %b\n"),
                h, result));
   if (result > 0)
     {
@@ -108,7 +108,7 @@ Read_Handler::handle_input (ACE_HANDLE h)
         {
           buf[result] = 0;
           ACE_DEBUG ((LM_DEBUG,
-                      ACE_TEXT ("(%t) Read_Handler::handle_input: h %d: %C\n"),
+                      ACE_TEXT ("(%t) Read_Handler::handle_input: h %H: %C\n"),
                       h,
                       buf));
         }
@@ -121,7 +121,7 @@ Read_Handler::handle_input (ACE_HANDLE h)
       else
         {
           ACE_ERROR ((LM_ERROR,
-                      ACE_TEXT ("handle_input: h %d: %p (errno: %d)\n"),
+                      ACE_TEXT ("handle_input: h %H: %p (errno: %d)\n"),
                       h, ACE_TEXT ("recv"), ACE_ERRNO_GET));
 
           // This will cause handle_close to get called.
@@ -131,7 +131,7 @@ Read_Handler::handle_input (ACE_HANDLE h)
   else // result == 0
     {
       if (opt_debug)
-        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Handle %d closing\n"), h));
+        ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) Handle %H closing\n"), h));
       // This will cause handle_close to get called.
       return -1;
     }
@@ -146,7 +146,7 @@ Read_Handler::handle_close (ACE_HANDLE handle,
                             ACE_Reactor_Mask /*close_mask*/)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) Read_Handler handle %d close; %u chunks\n"),
+              ACE_TEXT ("(%t) Read_Handler handle %H close; %u chunks\n"),
               handle, chunks_in));
   results.report (handle, this->chunks_in);
 
@@ -215,7 +215,7 @@ sender (void *arg)
           ssize_t cnt = socks[i].send (ACE_ALPHABET, send_cnt);
           if (opt_debug)
             ACE_DEBUG ((LM_DEBUG,
-                        ACE_TEXT ("(%t) h %d sent %b\n"),
+                        ACE_TEXT ("(%t) h %H sent %b\n"),
                         socks[i].get_handle(),
                         cnt));
           if (cnt > 0)
