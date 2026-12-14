@@ -29,7 +29,7 @@ Test_DynArray::~Test_DynArray ()
   this->test_name_ = 0;
 }
 
-const char*
+char const*
 Test_DynArray::test_name () const
 {
   return this->test_name_;
@@ -169,7 +169,7 @@ Test_DynArray::run_test ()
 
       ftc1->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("test_dynarray::run_test");
       ++this->error_count_;

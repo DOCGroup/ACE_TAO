@@ -82,7 +82,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
     orb->destroy ();
   }
-  catch( const CORBA::SystemException &ex) {
+  catch( CORBA::SystemException const &ex) {
     ex._tao_print_exception ("Caught CORBA exception: ");
     return 1;
   }

@@ -12,7 +12,7 @@ FTP_Server_FlowEndPoint::FTP_Server_FlowEndPoint ()
     {
       this->set_protocol_restriction (protocols);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "FTP_Server_FlowEndPoint::FTP_Server_FlowEndPoint\n");
@@ -20,7 +20,7 @@ FTP_Server_FlowEndPoint::FTP_Server_FlowEndPoint ()
 }
 
 int
-FTP_Server_FlowEndPoint::get_callback (const char *,
+FTP_Server_FlowEndPoint::get_callback (char const *,
                                        TAO_AV_Callback *&callback)
 {
   ACE_NEW_RETURN (callback,
@@ -45,7 +45,7 @@ FTP_Server_Callback::handle_stop ()
 int
 FTP_Server_Callback::receive_frame (ACE_Message_Block *frame,
                                     TAO_AV_frame_info *,
-                                    const ACE_Addr &)
+                                    ACE_Addr const &)
 {
   ACE_DEBUG ((LM_DEBUG,"FTP_Server_Callback::receive_frame\n"));
   while (frame != 0)
@@ -87,7 +87,7 @@ Server::protocols ()
   return protocols;
 }
 
-const char*
+char const*
 Server::format ()
 {
   return "UNS:ftp";
@@ -137,7 +137,7 @@ Server::init (int argc,
       this->my_naming_client_->rebind (server_sep_b_name,
                                        sep_b_.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("server::init");
       return -1;
@@ -152,7 +152,7 @@ Server::run ()
     {
       this->orb_->run ();
     }
-    catch (const CORBA::Exception& ex)
+    catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("server::run\n");
       return -1;
@@ -218,7 +218,7 @@ ACE_TMAIN (int argc,
       TAO_AV_CORE::instance ()->init (orb.in (),
                                       poa.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("server::init");
       return -1;

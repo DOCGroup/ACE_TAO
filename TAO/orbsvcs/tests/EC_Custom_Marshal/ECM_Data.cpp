@@ -15,7 +15,7 @@ operator<< (TAO_OutputCDR& cdr, ECM_Data& x)
            i != x.inventory.end () && cdr.good_bit ();
            ++i)
         {
-          const ECM_Data::Inventory::ENTRY& v = *i;
+          ECM_Data::Inventory::ENTRY const& v = *i;
           cdr << v.ext_id_;
           cdr << v.int_id_;
         }

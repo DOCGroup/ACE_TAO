@@ -10,7 +10,7 @@
 const int MAX_ITERATIONS = 100 * 1000;
 const int NUM_TEST_STRS = 6;
 
-static bool is_escaped(const ACEXML_String& s)
+static bool is_escaped(ACEXML_String const& s)
 {
   if (s[0] != ACE_TEXT('&'))
     return false;

@@ -41,7 +41,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 
 #if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
   // Create a persistent store.
-  const char *filename = "output";
+  char const *filename = "output";
   ofstream outfile (filename, ios::out | ios::trunc);
 
   // Check for errors.

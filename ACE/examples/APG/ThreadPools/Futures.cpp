@@ -18,7 +18,7 @@
 class CompletionCallBack: public ACE_Future_Observer<ACE_CString*>
 {
 public:
-  void update (const ACE_Future<ACE_CString*> & future) override
+  void update (ACE_Future<ACE_CString*> const & future) override
   {
     ACE_CString *result = nullptr;
 

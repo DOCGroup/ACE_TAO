@@ -257,7 +257,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     // Find which space craft we are on.
     //
     ACE_INET_Addr addr;
-    const ACE_TCHAR *space_craft_name = 0;
+    ACE_TCHAR const *space_craft_name = 0;
 
     if (argc < 3)
       space_craft_name = ACE_TEXT("a");  // Default to spacecraft "a".
@@ -305,12 +305,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
     return 0;
   }
-  catch (const CORBA::UserException& ue)
+  catch (CORBA::UserException const& ue)
   {
     ue._tao_print_exception ("User exception: ");
     return 1;
   }
-  catch (const CORBA::SystemException& se)
+  catch (CORBA::SystemException const& se)
   {
     se._tao_print_exception ("System exception: ");
     return 1;

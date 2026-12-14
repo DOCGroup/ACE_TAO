@@ -16,7 +16,7 @@ public:
   // = The skeleton methods
   virtual char * get_string ();
 
-  virtual void set_string (const char * s);
+  virtual void set_string (char const * s);
 
   virtual void shutdown ();
 

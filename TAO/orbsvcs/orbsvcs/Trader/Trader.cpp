@@ -27,7 +27,7 @@ TAO_Trader_Base::import_attributes ()
   return this->import_attributes_;
 }
 
-const TAO_Import_Attributes_i &
+TAO_Import_Attributes_i const &
 TAO_Trader_Base::import_attributes () const
 {
   return this->import_attributes_;
@@ -39,7 +39,7 @@ TAO_Trader_Base::support_attributes ()
   return this->support_attributes_;
 }
 
-const TAO_Support_Attributes_i &
+TAO_Support_Attributes_i const &
 TAO_Trader_Base::support_attributes () const
 {
   return this->support_attributes_;
@@ -51,7 +51,7 @@ TAO_Trader_Base::link_attributes ()
   return this->link_attributes_;
 }
 
-const TAO_Link_Attributes_i &
+TAO_Link_Attributes_i const &
 TAO_Trader_Base::link_attributes () const
 {
   return this->link_attributes_;
@@ -63,14 +63,14 @@ TAO_Trader_Base::trading_components ()
   return this->trading_components_;
 }
 
-const TAO_Trading_Components_i &
+TAO_Trading_Components_i const &
 TAO_Trader_Base::trading_components () const
 {
   return this->trading_components_;
 }
 
 CORBA::Boolean
-TAO_Trader_Base::is_valid_property_name (const char* ident)
+TAO_Trader_Base::is_valid_property_name (char const* ident)
 {
   bool return_value = false;
 
@@ -95,7 +95,7 @@ TAO_Trader_Base::is_valid_property_name (const char* ident)
 }
 
 CORBA::Boolean
-TAO_Trader_Base::is_valid_identifier_name (const char* ident)
+TAO_Trader_Base::is_valid_identifier_name (char const* ident)
 {
   static char const * const double_colon = "::";
 
@@ -571,8 +571,8 @@ TAO_Link_Attributes_i::max_link_follow_policy (CosTrading::FollowOption new_valu
 }
 
 bool
-operator< (const CosTradingRepos::ServiceTypeRepository::IncarnationNumber &l,
-           const CosTradingRepos::ServiceTypeRepository::IncarnationNumber &r)
+operator< (CosTradingRepos::ServiceTypeRepository::IncarnationNumber const &l,
+           CosTradingRepos::ServiceTypeRepository::IncarnationNumber const &r)
 {
   if (l.high < r.high)
     return true;
@@ -583,20 +583,20 @@ operator< (const CosTradingRepos::ServiceTypeRepository::IncarnationNumber &l,
 }
 
 bool
-operator> (const CosTradingRepos::ServiceTypeRepository::IncarnationNumber &l,
-           const CosTradingRepos::ServiceTypeRepository::IncarnationNumber &r)
+operator> (CosTradingRepos::ServiceTypeRepository::IncarnationNumber const &l,
+           CosTradingRepos::ServiceTypeRepository::IncarnationNumber const &r)
 {
   return (r < l);
 }
 
 bool
-operator== (const CosTrading::Admin::OctetSeq& left,
-            const CosTrading::Admin::OctetSeq& right)
+operator== (CosTrading::Admin::OctetSeq const& left,
+            CosTrading::Admin::OctetSeq const& right)
 {
   bool return_value = false;
 
-  const CORBA::ULong left_length = left.length ();
-  const CORBA::ULong right_length = right.length ();
+  CORBA::ULong const left_length = left.length ();
+  CORBA::ULong const right_length = right.length ();
 
   if (left_length == right_length)
     {
@@ -708,7 +708,7 @@ TAO_Trader_Factory::parse_args (int& argc, ACE_TCHAR** argv)
 
   while (arg_shifter.is_anything_left ())
     {
-      const ACE_TCHAR* current_arg = arg_shifter.get_current ();
+      ACE_TCHAR const* current_arg = arg_shifter.get_current ();
 
       if (ACE_OS::strcmp (current_arg, ACE_TEXT("-TSthreadsafe")) == 0)
         {
@@ -720,7 +720,7 @@ TAO_Trader_Factory::parse_args (int& argc, ACE_TCHAR** argv)
           arg_shifter.consume_arg ();
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR* conformance_str = arg_shifter.get_current ();
+              ACE_TCHAR const* conformance_str = arg_shifter.get_current ();
 
               if (ACE_OS::strcasecmp (conformance_str, ACE_TEXT("Linked")) == 0)
                 this->conformance_ = TAO_TRADER_LINKED;
@@ -739,7 +739,7 @@ TAO_Trader_Factory::parse_args (int& argc, ACE_TCHAR** argv)
           arg_shifter.consume_arg ();
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR* arg_str = arg_shifter.get_current ();
+              ACE_TCHAR const* arg_str = arg_shifter.get_current ();
 
               if (ACE_OS::strcasecmp (arg_str, ACE_TEXT("true")) == 0)
                 this->supports_dynamic_properties_ = true;
@@ -755,7 +755,7 @@ TAO_Trader_Factory::parse_args (int& argc, ACE_TCHAR** argv)
           arg_shifter.consume_arg ();
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR* arg_str = arg_shifter.get_current ();
+              ACE_TCHAR const* arg_str = arg_shifter.get_current ();
 
               if (ACE_OS::strcasecmp (arg_str, ACE_TEXT("true")) == 0)
                 this->supports_modifiable_properties_ = true;
@@ -817,7 +817,7 @@ TAO_Trader_Factory::parse_args (int& argc, ACE_TCHAR** argv)
           arg_shifter.consume_arg ();
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR* arg_str = arg_shifter.get_current ();
+              ACE_TCHAR const* arg_str = arg_shifter.get_current ();
               CosTrading::FollowOption follow_option;
 
               if (ACE_OS::strcasecmp (arg_str, ACE_TEXT("always")) == 0)

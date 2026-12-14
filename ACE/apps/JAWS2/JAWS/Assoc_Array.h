@@ -12,10 +12,10 @@ public:
   JAWS_Assoc_Array (int maxsize = 1024);
   ~JAWS_Assoc_Array ();
 
-  int index (const KEY &k);
+  int index (KEY const &k);
 
   /// Return the data associated with key k, or nullptr if not found.
-  DATA * find (const KEY &k);
+  DATA * find (KEY const &k);
 
   /// Return the data at index i, or nullptr if the index is invalid.
   DATA * find_by_index (int i);
@@ -33,7 +33,7 @@ public:
   // Destroys all keys and associated data.
 
 protected:
-  int find_i (const KEY &k);
+  int find_i (KEY const &k);
   // If k points to an associated data item, then this function
   // returns the index into the arrays that hold it.  Otherwise, it
   // returns an index suitable to insert the item.  If the item is not

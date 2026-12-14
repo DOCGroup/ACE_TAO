@@ -28,12 +28,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
     }
-  catch (const CORBA::NO_MEMORY&)
+  catch (CORBA::NO_MEMORY const&)
     {
       // Initializer1 throws this exception and we should get it here
       caught_exception = true;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception in client:");
       return 1;

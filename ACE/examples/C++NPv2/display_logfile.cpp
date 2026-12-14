@@ -21,7 +21,7 @@ template <class TASK>
 class Logrec_Module : public ACE_Module<ACE_SYNCH>
 {
 public:
-  Logrec_Module (const ACE_TCHAR *name)
+  Logrec_Module (ACE_TCHAR const *name)
   {
     this->open (name,
                 &task_, // Initialize writer-side task.
@@ -45,7 +45,7 @@ public:
   enum {MB_CLIENT = ACE_Message_Block::MB_USER,
         MB_TYPE, MB_PID, MB_TIME, MB_TEXT};
 
-  Logrec_Reader (const ACE_TString &file): filename_ (file) {}
+  Logrec_Reader (ACE_TString const &file): filename_ (file) {}
 
   //FUZZ: disable check_for_lack_ACE_OS
   virtual int open (void *) {
@@ -59,7 +59,7 @@ public:
   }
 
   virtual int svc () {
-    const size_t FileReadSize = 8 * 1024;
+    size_t const FileReadSize = 8 * 1024;
     ACE_Message_Block mblk (FileReadSize);
 
     for (;; mblk.crunch ()) {
@@ -195,7 +195,7 @@ public:
 class Logrec_Reader_Module : public ACE_Module<ACE_SYNCH>
 {
 public:
-  Logrec_Reader_Module (const ACE_TString &filename)
+  Logrec_Reader_Module (ACE_TString const &filename)
     : task_ (filename)
   {
     this->open (ACE_TEXT ("Logrec Reader"),

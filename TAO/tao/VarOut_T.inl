@@ -21,7 +21,7 @@ TAO_Var_Base_T<T>::~TAO_Var_Base_T ()
 
 template<typename T>
 ACE_INLINE
-const T *
+T const *
 TAO_Var_Base_T<T>::operator-> () const
 {
   return this->ptr_;
@@ -37,7 +37,7 @@ TAO_Var_Base_T<T>::operator-> ()
 
 template<typename T>
 ACE_INLINE
-const T &
+T const &
 TAO_Var_Base_T<T>::in () const
 {
   return *this->ptr_;
@@ -81,14 +81,14 @@ TAO_Fixed_Var_T<T>::TAO_Fixed_Var_T (T * p)
 
 template<typename T>
 ACE_INLINE
-TAO_Fixed_Var_T<T>::TAO_Fixed_Var_T (const TAO_Fixed_Var_T<T> & p)
+TAO_Fixed_Var_T<T>::TAO_Fixed_Var_T (TAO_Fixed_Var_T<T> const & p)
   : TAO_Var_Base_T<T> (p)
 {}
 
 // Fixed-size types only.
 template<typename T>
 ACE_INLINE
-TAO_Fixed_Var_T<T>::TAO_Fixed_Var_T (const T & p)
+TAO_Fixed_Var_T<T>::TAO_Fixed_Var_T (T const & p)
 {
   ACE_NEW (this->ptr_,
            T (p));
@@ -106,7 +106,7 @@ TAO_Fixed_Var_T<T>::operator= (T * p)
 
 template<typename T>
 ACE_INLINE
-TAO_Fixed_Var_T<T>::operator const T & () const
+TAO_Fixed_Var_T<T>::operator T const & () const
 {
   return *this->ptr_;
 }
@@ -173,7 +173,7 @@ TAO_Var_Var_T<T>::TAO_Var_Var_T (T * p)
 
 template<typename T>
 ACE_INLINE
-TAO_Var_Var_T<T>::TAO_Var_Var_T (const TAO_Var_Var_T<T> & p)
+TAO_Var_Var_T<T>::TAO_Var_Var_T (TAO_Var_Var_T<T> const & p)
   : TAO_Var_Base_T<T> (p)
 {}
 
@@ -189,7 +189,7 @@ TAO_Var_Var_T<T>::operator= (T * p)
 
 template<typename T>
 ACE_INLINE
-TAO_Var_Var_T<T>::operator const T & () const
+TAO_Var_Var_T<T>::operator T const & () const
 {
   return *this->ptr_;
 }
@@ -250,14 +250,14 @@ TAO_Out_T<T>::TAO_Out_T (T_var & p)
 
 template<typename T>
 ACE_INLINE
-TAO_Out_T<T>::TAO_Out_T (const TAO_Out_T<T> & p)
+TAO_Out_T<T>::TAO_Out_T (TAO_Out_T<T> const & p)
   : ptr_ (p.ptr_)
 {}
 
 template<typename T>
 ACE_INLINE
 TAO_Out_T<T> &
-TAO_Out_T<T>::operator= (const TAO_Out_T<T> & p)
+TAO_Out_T<T>::operator= (TAO_Out_T<T> const & p)
 {
   this->ptr_ = p.ptr_;
   return *this;

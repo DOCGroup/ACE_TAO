@@ -40,7 +40,7 @@ Test_Bounded_String::~Test_Bounded_String ()
   this->ret_ = 0;
 }
 
-const char *
+char const *
 Test_Bounded_String::opname () const
 {
   return this->opname_;
@@ -123,7 +123,7 @@ Test_Bounded_String::run_sii_test (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Bounded_String::run_sii_test\n");
     }

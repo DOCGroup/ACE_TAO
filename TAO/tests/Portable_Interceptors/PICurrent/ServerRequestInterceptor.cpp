@@ -46,7 +46,7 @@ ServerRequestInterceptor::receive_request_service_contexts (
                   "(%P|%t) Inserted number <%d> into RSC.\n",
                   number));
     }
-  catch (const PortableInterceptor::InvalidSlot& ex)
+  catch (PortableInterceptor::InvalidSlot const& ex)
     {
       ex._tao_print_exception (
         "Exception thrown in ""receive_request_service_contexts()\n");
@@ -89,7 +89,7 @@ ServerRequestInterceptor::receive_request (
           throw CORBA::INTERNAL ();
         }
     }
-  catch (const PortableInterceptor::InvalidSlot& ex)
+  catch (PortableInterceptor::InvalidSlot const& ex)
     {
       ex._tao_print_exception ("Exception thrown in ""send_reply()\n");
 
@@ -128,7 +128,7 @@ ServerRequestInterceptor::send_reply (
       // following extraction from the CORBA::Any fails, then the
       // original data in the RSC was not replaced with the data in
       // the TSC after the test method completed.
-      const char *str = 0;
+      char const *str = 0;
       if (data.in () >>= str)
         {
           ACE_DEBUG ((LM_DEBUG,
@@ -162,7 +162,7 @@ ServerRequestInterceptor::send_reply (
       CORBA::Any_var data2 =
         ri->get_slot (this->slot_id_);
 
-      const char *str2 = 0;
+      char const *str2 = 0;
       if (!(data2.in () >>= str2)
           || ACE_OS::strcmp (str, str2) != 0)
         {
@@ -173,7 +173,7 @@ ServerRequestInterceptor::send_reply (
           throw CORBA::INTERNAL ();
         }
     }
-  catch (const PortableInterceptor::InvalidSlot& ex)
+  catch (PortableInterceptor::InvalidSlot const& ex)
     {
       ex._tao_print_exception ("Exception thrown in ""send_reply()\n");
 

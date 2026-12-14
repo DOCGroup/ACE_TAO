@@ -13,7 +13,7 @@
 #include "ace/OS_NS_stdio.h"
 
 
-const ACE_TCHAR *ior_output_file = 0;
+ACE_TCHAR const *ior_output_file = 0;
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -132,7 +132,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // We choose to run the main Qt event loop..
       app.exec ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

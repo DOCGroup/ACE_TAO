@@ -20,7 +20,7 @@ TAO_Service_Context::set_context_i (IOP::ServiceId id, TAO_OutputCDR &cdr)
   context.context_data.length (static_cast<CORBA::ULong> (length));
   CORBA::Octet *buf = context.context_data.get_buffer ();
 
-  for (const ACE_Message_Block *i = cdr.begin ();
+  for (ACE_Message_Block const *i = cdr.begin ();
        i != nullptr;
        i = i->cont ())
     {
@@ -40,7 +40,7 @@ TAO_Service_Context::set_context_i (IOP::ServiceContext &context,
   context.context_data.length (static_cast<CORBA::ULong> (length));
   CORBA::Octet *buf = context.context_data.get_buffer ();
 
-  for (const ACE_Message_Block *i = cdr.begin ();
+  for (ACE_Message_Block const *i = cdr.begin ();
        i != nullptr;
        i = i->cont ())
     {
@@ -50,13 +50,13 @@ TAO_Service_Context::set_context_i (IOP::ServiceContext &context,
 }
 
 void
-TAO_Service_Context::set_context (const IOP::ServiceContext &context)
+TAO_Service_Context::set_context (IOP::ServiceContext const &context)
 {
   this->add_context_i (context);
 }
 
 int
-TAO_Service_Context::set_context (const IOP::ServiceContext &context,
+TAO_Service_Context::set_context (IOP::ServiceContext const &context,
                                   CORBA::Boolean replace)
 {
   for (CORBA::ULong i = 0; i != this->service_context_.length (); ++i)
@@ -80,7 +80,7 @@ TAO_Service_Context::set_context (const IOP::ServiceContext &context,
 }
 
 void
-TAO_Service_Context::set_context_i (const IOP::ServiceContext& context)
+TAO_Service_Context::set_context_i (IOP::ServiceContext const& context)
 {
   // @@ TODO Some contexts can show up multiple times, others
   //    can't find out and take appropriate action.
@@ -129,7 +129,7 @@ TAO_Service_Context::add_context_i (IOP::ServiceContext& context)
 }
 
 void
-TAO_Service_Context::add_context_i (const IOP::ServiceContext& context)
+TAO_Service_Context::add_context_i (IOP::ServiceContext const& context)
 {
   // @@ TODO Some contexts can show up multiple times, others
   //    can't find out and take appropriate action.
@@ -155,7 +155,7 @@ TAO_Service_Context::get_context (IOP::ServiceContext& context) const
 
 int
 TAO_Service_Context::get_context (IOP::ServiceId id,
-                                  const IOP::ServiceContext **context) const
+                                  IOP::ServiceContext const **context) const
 {
   for (CORBA::ULong i = 0; i != this->service_context_.length (); ++i)
     {

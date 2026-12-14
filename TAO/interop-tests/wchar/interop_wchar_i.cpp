@@ -59,7 +59,7 @@ interop_WChar_Passer_i::warray_from_server (CORBA::Short key)
 }
 
 CORBA::Boolean
-interop_WChar_Passer_i::wstruct_to_server (const interop::wstruct & test,
+interop_WChar_Passer_i::wstruct_to_server (interop::wstruct const & test,
                                            CORBA::Short key)
 {
   return
@@ -81,7 +81,7 @@ interop_WChar_Passer_i::wstruct_from_server (CORBA::Short key)
 }
 
 CORBA::Boolean
-interop_WChar_Passer_i::wstructseq_to_server (const interop::wstructseq & test,
+interop_WChar_Passer_i::wstructseq_to_server (interop::wstructseq const & test,
                                               CORBA::Short key)
 {
   CORBA::Boolean result = 1;
@@ -107,7 +107,7 @@ interop_WChar_Passer_i::wstructseq_from_server (CORBA::Short key)
       // it won't cast a wide character literal (i.e. L"")
       // to a CORBA::WChar *.  +
       // {I wonder if sizeof(wchar_t) != sizeof (CORBA::WChar)?}
-      const CORBA::WChar empty_wstring[] = {0};
+      CORBA::WChar const empty_wstring[] = {0};
       wsListI[i].st_any <<= CORBA::wstring_dup(empty_wstring);
     }
   return wsListI._retn();
@@ -155,7 +155,7 @@ interop_WChar_Passer_i::any_to_server (const CORBA::Any &test,
                                        CORBA::Short key)
 {
   CORBA::WChar wc;
-  const CORBA::WChar *ws;
+  CORBA::WChar const *ws;
   CORBA::WString_var wstr;
   interop::warray_forany forany;
 

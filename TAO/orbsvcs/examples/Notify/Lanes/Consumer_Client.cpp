@@ -177,7 +177,7 @@ TAO_Notify_Lanes_Consumer_Client::svc ()
 
       this->run ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Supplier error "));
     }
@@ -227,7 +227,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       orb_run_task.thr_mgr ()->wait ();
       client.thr_mgr ()->wait ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Consumer Client error "));
     }

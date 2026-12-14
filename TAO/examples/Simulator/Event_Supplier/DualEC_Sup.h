@@ -177,8 +177,8 @@ private:
   int dump_schedule_headers_;
   int use_runtime_schedulers_;
   int suppress_priority_;
-  const ACE_TCHAR * hi_schedule_file_name_;
-  const ACE_TCHAR * lo_schedule_file_name_;
+  ACE_TCHAR const * hi_schedule_file_name_;
+  ACE_TCHAR const * lo_schedule_file_name_;
   CORBA::Long nav_roll_;
   CORBA::Long nav_pitch_;
 };

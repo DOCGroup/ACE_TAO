@@ -68,7 +68,7 @@ foo_i::destroy ()
       // This should case an BAD_INV_ORDER exception
       this->orb_->destroy ();
     }
-  catch (const CORBA::BAD_INV_ORDER& ex)
+  catch (CORBA::BAD_INV_ORDER const& ex)
     {
       if ((ex.minor() & 0xFFFU) == 3)
         {
@@ -140,7 +140,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       root_poa->destroy (true, true);
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("CORBA::Exception");
     }

@@ -52,7 +52,7 @@ namespace TAO
     {
     public:
       /// Constructor
-      EstablishTrustPolicy (const ::Security::EstablishTrust &trust);
+      EstablishTrustPolicy (::Security::EstablishTrust const &trust);
 
       /**
        * @name CORBA::Policy Methods

@@ -73,7 +73,7 @@ int AMI_Primary_Replication_Strategy::svc()
     }
     orb_->destroy();
   }
-  catch (const CORBA::Exception& ex){
+  catch (CORBA::Exception const& ex){
     ex._tao_print_exception ("AMI_Primary_Replication_Strategy::svc");
     running_ = false;
     return -1;
@@ -84,9 +84,9 @@ int AMI_Primary_Replication_Strategy::svc()
 
 void
 AMI_Primary_Replication_Strategy::replicate_request(
-  const FTRT::State& state,
+  FTRT::State const& state,
   RollbackOperation rollback,
-  const FtRtecEventChannelAdmin::ObjectId& oid)
+  FtRtecEventChannelAdmin::ObjectId const& oid)
 {
    ACE_Auto_Event event;
    Update_Manager* manager = nullptr;
@@ -95,7 +95,7 @@ AMI_Primary_Replication_Strategy::replicate_request(
     FTRT::TransactionDepth transaction_depth =
       Request_Context_Repository().get_transaction_depth();
 
-   const FtRtecEventChannelAdmin::EventChannelList& backups =
+   FtRtecEventChannelAdmin::EventChannelList const& backups =
      GroupInfoPublisher::instance()->backups();
 
    size_t num_backups = backups.length();
@@ -122,7 +122,7 @@ AMI_Primary_Replication_Strategy::replicate_request(
 
           obj->sendc_set_update(handler, state);
        }
-       catch (const CORBA::Exception& ex){
+       catch (CORBA::Exception const& ex){
          ex._tao_print_exception (
            "AMI_Primary_Replication_Strategy::replicate_request : ");
          manager->handle_exception(i);
@@ -149,11 +149,11 @@ AMI_Primary_Replication_Strategy::replicate_request(
 }
 
 void
-AMI_Primary_Replication_Strategy::add_member(const FTRT::ManagerInfo & info,
+AMI_Primary_Replication_Strategy::add_member(FTRT::ManagerInfo const & info,
                                              CORBA::ULong object_group_ref_version)
 {
   ACE_Auto_Event event;
-  const FtRtecEventChannelAdmin::EventChannelList& backups =
+  FtRtecEventChannelAdmin::EventChannelList const& backups =
      GroupInfoPublisher::instance()->backups();
 
   size_t num_backups = backups.length();

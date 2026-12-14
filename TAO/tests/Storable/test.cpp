@@ -19,7 +19,7 @@
 
 #include <iostream>
 
-const ACE_TCHAR *persistence_file = ACE_TEXT("test.dat");
+ACE_TCHAR const *persistence_file = ACE_TEXT("test.dat");
 
 int num_loops = 1;
 int sleep_msecs = 100;
@@ -187,7 +187,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       exit_status = 1;
     }
 
-  catch (const CORBA::PERSIST_STORE &)
+  catch (CORBA::PERSIST_STORE const &)
     {
       std::cout << "CORBA::PERSIST_STORE thrown" << std::endl;
       exit_status = 1;

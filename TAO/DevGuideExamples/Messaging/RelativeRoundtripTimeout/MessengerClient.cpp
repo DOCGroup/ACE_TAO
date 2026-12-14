@@ -93,11 +93,11 @@ int ACE_TMAIN(int argc, ACE_TCHAR * argv[])
     try {
       messenger->send_message ("TAO User", "TAO Test", message.inout());
       std::cerr << "ERROR: Message did not timeout." << std::endl;
-    } catch(const CORBA::TIMEOUT&) {
+    } catch(CORBA::TIMEOUT const&) {
       std::cout << "Message Timed out as expected." << std::endl;
     }
   }
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const& ex) {
     std::cerr << "Caught a CORBA exception: " << ex << std::endl;
     return 1;
   }

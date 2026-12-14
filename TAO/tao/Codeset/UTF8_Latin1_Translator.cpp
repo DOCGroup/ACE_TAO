@@ -121,7 +121,7 @@ TAO_UTF8_Latin1_Translator::read_string (ACE_InputCDR &cdr,
         {
           x.resize (len);
         }
-      catch (const std::bad_alloc&)
+      catch (std::bad_alloc const&)
         {
           return false;
         }
@@ -202,7 +202,7 @@ TAO_UTF8_Latin1_Translator::write_char_i (ACE_OutputCDR &cdr,
 ACE_CDR::Boolean
 TAO_UTF8_Latin1_Translator::write_string (ACE_OutputCDR & cdr,
                                      ACE_CDR::ULong len,
-                                     const ACE_CDR::Char *x)
+                                     ACE_CDR::Char const *x)
 {
   // we'll accept a null pointer but only for an empty string
   if (x == nullptr && len != 0)
@@ -230,7 +230,7 @@ TAO_UTF8_Latin1_Translator::write_string (ACE_OutputCDR & cdr,
 
 ACE_CDR::Boolean
 TAO_UTF8_Latin1_Translator::write_char_array (ACE_OutputCDR & cdr,
-                                         const ACE_CDR::Char *x,
+                                         ACE_CDR::Char const *x,
                                          ACE_CDR::ULong length)
 {
   if (length == 0)

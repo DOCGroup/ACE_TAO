@@ -10,14 +10,14 @@
 #include "ace/CDR_Stream.h"
 
 static u_short LOGGER_PORT = ACE_DEFAULT_SERVER_PORT;
-static const ACE_TCHAR *const LOGGER_HOST = ACE_DEFAULT_SERVER_HOST;
-static const ACE_TCHAR *const DATA = ACE_TEXT ("hello world\n");
+static ACE_TCHAR const *const LOGGER_HOST = ACE_DEFAULT_SERVER_HOST;
+static ACE_TCHAR const *const DATA = ACE_TEXT ("hello world\n");
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   u_short logger_port  = argc > 1 ? ACE_OS::atoi (argv[1]) : LOGGER_PORT;
-  const ACE_TCHAR *logger_host = argc > 2 ? argv[2] : LOGGER_HOST;
+  ACE_TCHAR const *logger_host = argc > 2 ? argv[2] : LOGGER_HOST;
 
   ACE_SOCK_Stream logger;
   ACE_SOCK_Connector connector;
@@ -30,7 +30,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "open"), -1);
 
   log_record.msg_data (DATA);
-  const size_t max_payload_size =
+  size_t const max_payload_size =
     4 // type()
     + 8 // timestamp
     + 4 // process id

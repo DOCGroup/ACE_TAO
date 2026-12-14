@@ -15,7 +15,7 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_EC_Event_Channel_Base::
-TAO_EC_Event_Channel_Base (const TAO_EC_Event_Channel_Attributes& attr,
+TAO_EC_Event_Channel_Base (TAO_EC_Event_Channel_Attributes const& attr,
                            TAO_EC_Factory* factory,
                            int own_factory)
   : supplier_poa_ (PortableServer::POA::_duplicate (attr.supplier_poa)),
@@ -171,7 +171,7 @@ TAO_EC_Event_Channel_Base::deactivate_supplier_admin ()
         supplier_poa->servant_to_id (this->supplier_admin_);
       supplier_poa->deactivate_object (supplier_id.in ());
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
             // The deactivation can throw...
     }
@@ -188,7 +188,7 @@ TAO_EC_Event_Channel_Base::deactivate_consumer_admin ()
         consumer_poa->servant_to_id (this->consumer_admin_);
       consumer_poa->deactivate_object (consumer_id.in ());
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
             // The deactivation can throw...
     }

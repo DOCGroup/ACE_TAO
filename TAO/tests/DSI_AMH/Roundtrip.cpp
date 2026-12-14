@@ -85,7 +85,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request,
 }
 
 CORBA::RepositoryId
-Roundtrip::_primary_interface (const PortableServer::ObjectId &,
+Roundtrip::_primary_interface (PortableServer::ObjectId const &,
                                PortableServer::POA_ptr)
 {
   return CORBA::string_dup ("IDL:Test/Roundtrip:1.0");
@@ -130,7 +130,7 @@ Roundtrip::_dispatch (TAO_ServerRequest &request,
       // Delegate to user.
       this->invoke (dsi_request, rh.in());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
 
     {
       // Only if the client is waiting.

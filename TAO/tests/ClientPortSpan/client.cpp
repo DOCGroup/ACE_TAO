@@ -62,19 +62,19 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_OS::sleep (1);
           hello->shutdown ();
         }
-      catch (const CORBA::TRANSIENT& )
+      catch (CORBA::TRANSIENT const& )
         {
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) - caught expected transient\n"));
           result = 1;
         }
-      catch (const CORBA::COMM_FAILURE& )
+      catch (CORBA::COMM_FAILURE const& )
         {
           ACE_DEBUG ((LM_DEBUG, "(%P|%t) - caught expected comm failure\n"));
         }
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       result = 100;

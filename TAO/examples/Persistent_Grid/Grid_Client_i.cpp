@@ -54,7 +54,7 @@ Grid_Client_i::parse_args (int argc,
 }
 
 int
-Grid_Client_i::run (const char *name,
+Grid_Client_i::run (char const *name,
                     int argc,
                     ACE_TCHAR *argv[])
 {
@@ -98,12 +98,12 @@ Grid_Client_i::run (const char *name,
       }
 
     }
-  catch (const CORBA::UserException& range_ex)
+  catch (CORBA::UserException const& range_ex)
     {
       range_ex._tao_print_exception ("\tFrom get and set grid");
       return -1;
     }
-  catch (const CORBA::SystemException& memex)
+  catch (CORBA::SystemException const& memex)
     {
       memex._tao_print_exception ("Cannot make grid as Memory exhausted");
       return -1;

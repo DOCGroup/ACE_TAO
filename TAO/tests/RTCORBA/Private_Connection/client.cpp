@@ -4,8 +4,8 @@
 #include "tao/Policy_CurrentC.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior1 = ACE_TEXT("file://test1.ior");
-const ACE_TCHAR *ior2 = ACE_TEXT("file://test2.ior");
+ACE_TCHAR const *ior1 = ACE_TEXT("file://test1.ior");
+ACE_TCHAR const *ior2 = ACE_TEXT("file://test2.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -37,7 +37,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-check_for_nil (CORBA::Object_ptr obj, const char *msg)
+check_for_nil (CORBA::Object_ptr obj, char const *msg)
 {
   if (CORBA::is_nil (obj))
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -145,7 +145,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   "\n  Testing over - shutting down\n"));
       server1->shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Unexpected exception caught in Private_Connection test client:");

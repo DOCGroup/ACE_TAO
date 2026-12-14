@@ -4,7 +4,7 @@
 #include "tao/RTCORBA/RTCORBA.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior_file = ACE_TEXT ("file://Messenger.ior");
+ACE_TCHAR const *ior_file = ACE_TEXT ("file://Messenger.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -94,7 +94,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-    static const CORBA::Short increment = get_increment();
+    static CORBA::Short const increment = get_increment();
     for(CORBA::ULong i = 0; i < get_total_lanes(); i++) {
       // Set the priority to one that matches one of the lanes
       CORBA::Short priority = i * increment;
@@ -105,7 +105,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       messenger->send_message( "TAO User", "TAO Test", message.inout() );
     }
   }
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const& ex) {
     std::cerr << "MessengerClient caught CORBA exception: " << ex << std::endl;
     return 1;
   }

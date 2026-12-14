@@ -124,7 +124,7 @@ Nestea_Client_i::init (int argc, ACE_TCHAR **argv)
         ACE_ERROR_RETURN ((LM_ERROR,
           "Error: invalid server key <%s>\n", this->server_key_), -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Nestea_Client_i::init");
       return -1;

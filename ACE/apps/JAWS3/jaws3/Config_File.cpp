@@ -24,10 +24,10 @@ public:
       ACE_OS::free (p);
   }
 
-  const ACE_TCHAR * duplicate (const ACE_TCHAR *s)
+  ACE_TCHAR const * duplicate (ACE_TCHAR const *s)
   {
     void **x;
-    const ACE_TCHAR *d = 0;
+    ACE_TCHAR const *d = 0;
     ACE_Unbounded_Queue_Iterator<void *> iter (this->queue_);
 
     while (iter.next (x))
@@ -59,9 +59,9 @@ private:
 class JAWS_Config_File_Impl
 {
 public:
-  JAWS_Config_File_Impl (const ACE_TCHAR *config_file);
+  JAWS_Config_File_Impl (ACE_TCHAR const *config_file);
   ~JAWS_Config_File_Impl ();
-  int find (const ACE_TCHAR *key, const ACE_TCHAR *&value);
+  int find (ACE_TCHAR const *key, ACE_TCHAR const *&value);
 
   void parse_file ();
   void reset ();
@@ -75,7 +75,7 @@ private:
   JAWS_Symbol_Table *symbols_;
 };
 
-JAWS_Config_File_Impl::JAWS_Config_File_Impl (const ACE_TCHAR *config_file)
+JAWS_Config_File_Impl::JAWS_Config_File_Impl (ACE_TCHAR const *config_file)
   : faddr_ (config_file)
   , strings_ (0)
   , symbols_ (0)
@@ -94,7 +94,7 @@ JAWS_Config_File_Impl::~JAWS_Config_File_Impl ()
 }
 
 int
-JAWS_Config_File_Impl::find (const ACE_TCHAR *key, const ACE_TCHAR *&value)
+JAWS_Config_File_Impl::find (ACE_TCHAR const *key, ACE_TCHAR const *&value)
 {
   return this->symbols_->find (key, value);
 }
@@ -117,8 +117,8 @@ JAWS_Config_File_Impl::parse_file ()
   ACE_Message_Block buffer (8192);
   ACE_Message_Block line (4096);
   ssize_t count = 0;
-  const ACE_TCHAR *sym_name;
-  const ACE_TCHAR *sym_value;
+  ACE_TCHAR const *sym_name;
+  ACE_TCHAR const *sym_value;
   int last_line_was_read = 0;
   ACE_TCHAR *end_of_current_line = 0;
   ACE_TCHAR *p = 0;
@@ -266,8 +266,8 @@ JAWS_Config_File_Impl::dump ()
     }
 }
 
-JAWS_Config_File::JAWS_Config_File (const ACE_TCHAR *config_file,
-                                    const ACE_TCHAR *config_dir)
+JAWS_Config_File::JAWS_Config_File (ACE_TCHAR const *config_file,
+                                    ACE_TCHAR const *config_dir)
 {
   ACE_TCHAR filename[MAXPATHLEN];
   ACE_OS::strcpy (filename, config_dir);
@@ -277,7 +277,7 @@ JAWS_Config_File::JAWS_Config_File (const ACE_TCHAR *config_file,
 }
 
 int
-JAWS_Config_File::find (const ACE_TCHAR *key, const ACE_TCHAR *&value)
+JAWS_Config_File::find (ACE_TCHAR const *key, ACE_TCHAR const *&value)
 {
   return this->impl_->find (key, value);
 }

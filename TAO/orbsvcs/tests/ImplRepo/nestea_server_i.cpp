@@ -94,7 +94,7 @@ Nestea_Server_i::init (int argc, ACE_TCHAR** argv)
   printEnvVars();
   // Since the Implementation Repository keys off of the POA name, we need
   // to use the SERVER_NAME as the POA's name.
-  const char *poa_name = SERVER_NAME;
+  char const *poa_name = SERVER_NAME;
 
   try
     {
@@ -181,7 +181,7 @@ Nestea_Server_i::init (int argc, ACE_TCHAR** argv)
           ACE_OS::fclose (this->ior_output_file_);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Nestea_i::init");
       throw;
@@ -205,7 +205,7 @@ Nestea_Server_i::run ()
       this->root_poa_->destroy(1, 1);
       this->orb_->destroy();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       status = -1;
       ex._tao_print_exception ("Nestea_i::run");

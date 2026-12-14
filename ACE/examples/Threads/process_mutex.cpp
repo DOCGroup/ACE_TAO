@@ -21,7 +21,7 @@ handler (int)
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
-  const ACE_TCHAR *name = argc > 1 ? argv[1] : ACE_TEXT("hello");
+  ACE_TCHAR const *name = argc > 1 ? argv[1] : ACE_TEXT("hello");
   int iterations =  argc > 2 ? ACE_OS::atoi (argv[2]) : 100;
 
   ACE_Process_Mutex pm (name);

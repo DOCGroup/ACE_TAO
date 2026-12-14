@@ -149,7 +149,7 @@ ACE_Ping_Socket::receive_echo_reply (ACE_Time_Value const * timeout)
   ACE_Time_Value after;
   ACE_Time_Value time_left;
   ACE_Time_Value *wait_time = const_cast<ACE_Time_Value *> (timeout);
-  const ACE_Time_Value half_millisec (0, 500);
+  ACE_Time_Value const half_millisec (0, 500);
 
   ACE_OS::memset (icmp_recv_buff_, 0, sizeof icmp_recv_buff_);
 
