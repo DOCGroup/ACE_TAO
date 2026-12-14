@@ -1,4 +1,5 @@
 #include "ace/Monitor_Control/BSD_Network_Interface_Monitor.h"
+#include <cstring>
 
 #if defined (__NetBSD__) || defined (__OpenBSD__)
 
@@ -71,7 +72,7 @@ namespace ACE
 
       for (ifa = ifap; ifa != 0; ifa = ifa->ifa_next)
         {
-          if (p && strcmp (p, ifa->ifa_name) == 0)
+          if (p && std::strcmp (p, ifa->ifa_name) == 0)
             {
               continue;
             }

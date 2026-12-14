@@ -1,4 +1,5 @@
 #include "TestC.h"
+#include <cstring>
 #include <iostream>
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
@@ -115,7 +116,7 @@ public:
       }
 
     CORBA::String_var op = ri->operation ();
-    if (ACE_OS::strcmp (op.in (), "send_message") != 0)
+    if (std::strcmp (op.in (), "send_message") != 0)
       return;
 
     CORBA::ULong v (0);

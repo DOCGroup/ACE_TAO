@@ -4,6 +4,7 @@
  * @author Like Ma <likemartinma@gmail.com>
  */
 #include "test_config.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/UNIX_Addr.h"
 #include "ace/Log_Msg.h"
@@ -170,7 +171,7 @@ int run_main (int, ACE_TCHAR *[])
   // Test path with embedded null
   char null_path[] = "@/tmp/te\0st";
   ACE_TEST_ASSERT(addr.set(null_path) == 0);
-  ACE_TEST_ASSERT(ACE_OS::strcmp(addr.get_path_name() + 1, "/tmp/te") == 0);
+  ACE_TEST_ASSERT(std::strcmp(addr.get_path_name() + 1, "/tmp/te") == 0);
 
   // Abstract paths with difference at the end
   {

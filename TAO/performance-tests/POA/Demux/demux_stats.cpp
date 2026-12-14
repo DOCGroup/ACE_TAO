@@ -9,6 +9,7 @@
 
 // FUZZ: disable check_for_math_include
 #include <math.h>
+#include <cstring>
 #include "ace/Get_Opt.h"
 #include "tao/corba.h"
 
@@ -94,7 +95,7 @@ Demux_Stats::calculate_avg_latency ()
 
   while (fscanf (this->result_fp_, "%s %s %s %ld %ld", &str1, &str2, &str3, &i, &time) != EOF)
     {
-      if(ACE_OS::strcmp (str1,"POA::locate_poa_i")==0 && (ACE_OS::strcmp (str3,"end") == 0))
+      if(std::strcmp (str1,"POA::locate_poa_i")==0 && (std::strcmp (str3,"end") == 0))
         {
           if (items < 1) { items = items + 1; counter++; }
           else
@@ -106,7 +107,7 @@ Demux_Stats::calculate_avg_latency ()
             }
         }
 
-      if(ACE_OS::strcmp (str1,"POA::find_servant")==0 && (ACE_OS::strcmp (str3,"end") == 0))
+      if(std::strcmp (str1,"POA::find_servant")==0 && (std::strcmp (str3,"end") == 0))
         {
           if (items < 1) { items = items + 1; counter++; }
           else
@@ -118,7 +119,7 @@ Demux_Stats::calculate_avg_latency ()
             }
         }
 
-      if(ACE_OS::strcmp (str1,"Servant::_dispatch")==0 && (ACE_OS::strcmp (str3,"end") == 0))
+      if(std::strcmp (str1,"Servant::_dispatch")==0 && (std::strcmp (str3,"end") == 0))
         {
           if (items < 1) { ++items; counter++; }
           else
@@ -130,7 +131,7 @@ Demux_Stats::calculate_avg_latency ()
             }
         }
 
-      if(ACE_OS::strcmp (str1,"TAO_Dynamic_Hash_OpTable::find")==0 && (ACE_OS::strcmp (str3,"end") == 0))
+      if(std::strcmp (str1,"TAO_Dynamic_Hash_OpTable::find")==0 && (std::strcmp (str3,"end") == 0))
         {
           if (items < 1) { ++items; counter++; }
           else
@@ -142,7 +143,7 @@ Demux_Stats::calculate_avg_latency ()
             }
         }
 
-      if(ACE_OS::strcmp (str1,"TAO_Linear_Search_OpTable::find")==0 && (ACE_OS::strcmp (str3,"end") == 0))
+      if(std::strcmp (str1,"TAO_Linear_Search_OpTable::find")==0 && (std::strcmp (str3,"end") == 0))
         {
           if (items < 1) { items++; counter++; }
           else
@@ -154,7 +155,7 @@ Demux_Stats::calculate_avg_latency ()
             }
         }
 
-      if(ACE_OS::strcmp (str1,"TAO_Perfect_Hash_OpTable::find")==0 && (ACE_OS::strcmp (str3,"end") == 0))
+      if(std::strcmp (str1,"TAO_Perfect_Hash_OpTable::find")==0 && (std::strcmp (str3,"end") == 0))
         {
           if (items < 1) { items++; counter++; }
           else
@@ -166,7 +167,7 @@ Demux_Stats::calculate_avg_latency ()
             }
         }
 
-      if(ACE_OS::strcmp (str1,"TAO_Binary_Search_OpTable::find")==0 && (ACE_OS::strcmp (str3,"end") == 0))
+      if(std::strcmp (str1,"TAO_Binary_Search_OpTable::find")==0 && (std::strcmp (str3,"end") == 0))
         {
           if (items < 1) { items++; counter++; }
           else
@@ -178,7 +179,7 @@ Demux_Stats::calculate_avg_latency ()
             }
         }
 
-      if(ACE_OS::strcmp (str1,"POA::parse_key")==0 && (ACE_OS::strcmp (str3,"end") == 0))
+      if(std::strcmp (str1,"POA::parse_key")==0 && (std::strcmp (str3,"end") == 0))
         {
           if (items < 1) { items++; counter++; }
           else

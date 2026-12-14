@@ -1,4 +1,5 @@
 #include "Load_Balancer_i.h"
+#include <cstring>
 #include <memory>
 #include "ace/Hash_Map_Manager_T.h"
 
@@ -744,7 +745,7 @@ Object_Group_i::unbind (const char * id)
 
   Object_Group_i::ITERATOR iter (*(this->member_id_list_));
 
-  while (ACE_OS::strcmp (id,*(iter.next ())))
+  while (std::strcmp (id,*(iter.next ())))
     iter.advance ();
 
   this->allocator_->free ((void *) iter.next ());
@@ -981,7 +982,7 @@ RR_Object_Group::unbind (const char *id)
 
   size_t position = 0;
   Object_Group_i::ITERATOR iter (*member_id_list_);
-  while (ACE_OS::strcmp (id ,*(iter.next ())))
+  while (std::strcmp (id ,*(iter.next ())))
     {
       iter.advance ();
       position++;

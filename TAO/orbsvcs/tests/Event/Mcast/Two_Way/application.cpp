@@ -1,4 +1,5 @@
 #include "Constants.h"
+#include <cstring>
 
 #include "orbsvcs/Event_Utilities.h"
 #include "orbsvcs/Event/EC_Lifetime_Utils_T.h"
@@ -409,7 +410,7 @@ Heartbeat_Application::push (const RtecEventComm::EventSet &events)
       for (size_t j = 0; j < size; ++j)
         {
           if (this->heartbeats_[j].pid == pid
-              && ACE_OS::strcmp (this->heartbeats_[j].hostname, host)
+              && std::strcmp (this->heartbeats_[j].hostname, host)
               == 0)
             {
               this->heartbeats_[j].total++;

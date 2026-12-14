@@ -6,6 +6,7 @@
 // other things.
 
 #include "ace/High_Res_Timer.h"
+#include <cstring>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/High_Res_Timer.inl"
@@ -117,10 +118,10 @@ ACE_High_Res_Timer::get_cpuinfo ()
             {
               // But if we don't have the right kind of Intel chip,
               // just quit.
-              if (ACE_OS::strcmp (arg, "II") == 0
-                  || ACE_OS::strcmp (arg, "III") == 0
-                  || ACE_OS::strcmp (arg, "IV") == 0
-                  || ACE_OS::strcmp (arg, "Pro") == 0)
+              if (std::strcmp (arg, "II") == 0
+                  || std::strcmp (arg, "III") == 0
+                  || std::strcmp (arg, "IV") == 0
+                  || std::strcmp (arg, "Pro") == 0)
                 {
                   supported = true;
                 }

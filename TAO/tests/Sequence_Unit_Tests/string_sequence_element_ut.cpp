@@ -7,6 +7,7 @@
  * @author Carlos O'Ryan
  */
 #include "testing_string_traits.hpp"
+#include <cstring>
 #include "tao/String_Sequence_Element_T.h"
 #include "tao/String_Manager_T.h"
 #include "tao/CORBA_String.h"
@@ -55,7 +56,7 @@ struct helper <char>
   static bool
   equal (char const *lhs, char const *rhs)
   {
-    return ACE_OS::strcmp (lhs, rhs) == 0;
+    return std::strcmp (lhs, rhs) == 0;
   }
 };
 

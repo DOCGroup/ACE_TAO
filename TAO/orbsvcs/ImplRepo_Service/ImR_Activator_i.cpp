@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "ImR_Activator_i.h"
 
 #include "Activator_Options.h"
@@ -474,7 +475,7 @@ ImR_Activator_i::still_running_i (const char *name, pid_t &pid)
            iter != process_map_.end ();
            iter++)
         {
-          if (ACE_OS::strcmp (name, iter->item ().c_str()) == 0)
+          if (std::strcmp (name, iter->item ().c_str()) == 0)
             {
               pid = iter->key ();
               break;

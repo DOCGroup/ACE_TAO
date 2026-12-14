@@ -1,4 +1,5 @@
 #include "Subscribe.h"
+#include <cstring>
 
 #define NOTIFY_FACTORY_NAME "NotifyEventChannelFactory"
 #define NAMING_SERVICE_NAME "NameService"
@@ -315,7 +316,7 @@ Subscribe_StructuredPushConsumer::push_structured_event
 
   for (CORBA::ULong i = 0; i < expected_subscription_.length (); i++)
   {
-    if ( ACE_OS::strcmp (expected_subscription_[i].domain_name, domain_name) == 0)
+    if ( std::strcmp (expected_subscription_[i].domain_name, domain_name) == 0)
       found = true;
   }
 

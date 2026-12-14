@@ -1,4 +1,5 @@
 #include "HTTPU/parse_http_request.h"
+#include <cstring>
 
 Parse_HTTP_Request::Parse_HTTP_Request (const char *request)
   : method_ (0),
@@ -89,15 +90,15 @@ Parse_HTTP_Request::init (const char *request)
           *p++ = '\0';
         }
 
-      if (ACE_OS::strcmp (method, "GET") == 0)
+      if (std::strcmp (method, "GET") == 0)
         this->method_ = &GET;
-      else if (ACE_OS::strcmp (method, "HEAD") == 0)
+      else if (std::strcmp (method, "HEAD") == 0)
         this->method_ = &HEAD;
-      else if (ACE_OS::strcmp (method, "POST") == 0)
+      else if (std::strcmp (method, "POST") == 0)
         this->method_ = &POST;
-      else if (ACE_OS::strcmp (method, "PUT") == 0)
+      else if (std::strcmp (method, "PUT") == 0)
         this->method_ = &PUT;
-      else if (ACE_OS::strcmp (method, "QUIT") == 0)
+      else if (std::strcmp (method, "QUIT") == 0)
         this->method_ = &QUIT;
       else
         {

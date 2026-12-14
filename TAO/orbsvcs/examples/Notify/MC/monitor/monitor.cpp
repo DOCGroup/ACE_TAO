@@ -1,4 +1,5 @@
 #include "ace/Get_Opt.h"
+#include <cstring>
 #include "ace/OS_NS_ctype.h"
 
 #include "orbsvcs/Notify/MonitorControl/NotificationServiceMCC.h"
@@ -68,23 +69,23 @@ process_command (CosNotification::NotificationServiceMonitorControl_ptr nsm,
             {
               const char* start = name + i;
 
-              if (ACE_OS::strcmp (command, shutdown_cmd) == 0)
+              if (std::strcmp (command, shutdown_cmd) == 0)
                 {
                   nsm->shutdown_event_channel (start);
                 }
-              else if (ACE_OS::strcmp (command, rm_consumer) == 0)
+              else if (std::strcmp (command, rm_consumer) == 0)
                 {
                   nsm->remove_consumer (start);
                 }
-              else if (ACE_OS::strcmp (command, rm_supplier) == 0)
+              else if (std::strcmp (command, rm_supplier) == 0)
                 {
                   nsm->remove_supplier (start);
                 }
-              else if (ACE_OS::strcmp (command, rm_consumeradmin) == 0)
+              else if (std::strcmp (command, rm_consumeradmin) == 0)
                 {
                   nsm->remove_consumeradmin (start);
                 }
-              else if (ACE_OS::strcmp (command, rm_supplieradmin) == 0)
+              else if (std::strcmp (command, rm_supplieradmin) == 0)
                 {
                   nsm->remove_supplieradmin (start);
                 }

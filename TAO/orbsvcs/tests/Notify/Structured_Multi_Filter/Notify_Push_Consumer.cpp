@@ -1,4 +1,5 @@
 #include "Notify_Push_Consumer.h"
+#include <cstring>
 #include "Notify_Test_Client.h"
 #include "tao/debug.h"
 
@@ -140,9 +141,9 @@ Notify_Push_Consumer::push_structured_event (
   CORBA::ULong type = 0;
 
   ACE_ASSERT(event.filterable_data.length() == 3);
-  ACE_ASSERT(ACE_OS::strcmp(event.filterable_data[0].name.in(), "id") == 0);
-  ACE_ASSERT(ACE_OS::strcmp(event.filterable_data[1].name.in(), "group") == 0);
-  ACE_ASSERT(ACE_OS::strcmp(event.filterable_data[2].name.in(), "type") == 0);
+  ACE_ASSERT(std::strcmp(event.filterable_data[0].name.in(), "id") == 0);
+  ACE_ASSERT(std::strcmp(event.filterable_data[1].name.in(), "group") == 0);
+  ACE_ASSERT(std::strcmp(event.filterable_data[2].name.in(), "type") == 0);
   event.filterable_data[0].value >>= id;
   event.filterable_data[1].value >>= group;
   event.filterable_data[2].value >>= type;

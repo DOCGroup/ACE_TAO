@@ -16,6 +16,7 @@
 #define server_HH_
 
 #include "CCSS.h"
+#include <cstring>
 #include "icp.h"
 #include <map>
 #include <list>
@@ -150,7 +151,7 @@ private:
             default:
                 assert(0);  // Precondition violation
             }
-            return strcmp(buf, m_str) == 0;
+            return std::strcmp(buf, m_str) == 0;
         }
     private:
         CCS::Controller::SearchCriterion    m_sc;

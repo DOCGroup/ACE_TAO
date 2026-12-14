@@ -1,4 +1,5 @@
 #include "ace/Svc_Conf_Lexer.h"
+#include <cstring>
 
 #if (ACE_USES_CLASSIC_SVC_CONF == 1)
 
@@ -425,57 +426,57 @@ ACE_Svc_Conf_Lexer::scan (ACE_YYSTYPE* ace_yylval,
                 ACE_OS::strncpy (str, buffer->input_ + buffer->index_, size - 1);
                 str[size - 1] = '\0';
 
-                if (ACE_OS::strcmp (str, "dynamic") == 0)
+                if (std::strcmp (str, "dynamic") == 0)
                   {
                     buffer->index_ = current;
                     return ACE_DYNAMIC;
                   }
-                else if (ACE_OS::strcmp (str, "static") == 0)
+                else if (std::strcmp (str, "static") == 0)
                   {
                     buffer->index_ = current;
                     return ACE_STATIC;
                   }
-                else if (ACE_OS::strcmp (str, "suspend") == 0)
+                else if (std::strcmp (str, "suspend") == 0)
                   {
                     buffer->index_ = current;
                     return ACE_SUSPEND;
                   }
-                else if (ACE_OS::strcmp (str, "resume") == 0)
+                else if (std::strcmp (str, "resume") == 0)
                   {
                     buffer->index_ = current;
                     return ACE_RESUME;
                   }
-                else if (ACE_OS::strcmp (str, "remove") == 0)
+                else if (std::strcmp (str, "remove") == 0)
                   {
                     buffer->index_ = current;
                     return ACE_REMOVE;
                   }
-                else if (ACE_OS::strcmp (str, "stream") == 0)
+                else if (std::strcmp (str, "stream") == 0)
                   {
                     buffer->index_ = current;
                     return ACE_USTREAM;
                   }
-                else if (ACE_OS::strcmp (str, "Module") == 0)
+                else if (std::strcmp (str, "Module") == 0)
                   {
                     buffer->index_ = current;
                     return ACE_MODULE_T;
                   }
-                else if (ACE_OS::strcmp (str, "Service_Object") == 0)
+                else if (std::strcmp (str, "Service_Object") == 0)
                   {
                     buffer->index_ = current;
                     return ACE_SVC_OBJ_T;
                   }
-                else if (ACE_OS::strcmp (str, "STREAM") == 0)
+                else if (std::strcmp (str, "STREAM") == 0)
                   {
                     buffer->index_ = current;
                     return ACE_STREAM_T;
                   }
-                else if (ACE_OS::strcmp (str, "active") == 0)
+                else if (std::strcmp (str, "active") == 0)
                   {
                     buffer->index_ = current;
                     return ACE_ACTIVE;
                   }
-                else if (ACE_OS::strcmp (str, "inactive") == 0)
+                else if (std::strcmp (str, "inactive") == 0)
                   {
                     buffer->index_ = current;
                     return ACE_INACTIVE;

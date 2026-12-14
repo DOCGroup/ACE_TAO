@@ -1,5 +1,6 @@
 // author    : Boris Kolpackov <boris@kolpackov.net>
 #include "tao/AnyTypeCode/AnyTypeCode_methods.h"
+#include <cstring>
 
 #include "tao/PI/PI.h"
 #include "tao/PI_Server/PI_Server.h"
@@ -61,7 +62,7 @@ namespace
       op= ri->operation ();
 
     const bool correctOperation=
-      (0 == ACE_OS::strcmp( op.in (), "invoke_me" ));
+      (0 == std::strcmp( op.in (), "invoke_me" ));
 
     if (correctOperation)
     {
@@ -152,7 +153,7 @@ namespace
         correctTSCvalue,
         correctRSCvalue);
 
-    if (number && (0 != ACE_OS::strcmp( location, "receive_request" )))
+    if (number && (0 != std::strcmp( location, "receive_request" )))
     {
       // Insert data into the RSC (request scope current).
       CORBA::Any data;

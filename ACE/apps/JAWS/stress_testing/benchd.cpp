@@ -2,6 +2,7 @@
 // Sumedh Mungee
 
 #include "ace/Process.h"
+#include <cstring>
 #include "ace/INET_Addr.h"
 #include "ace/SOCK_Dgram_Mcast.h"
 #include "ace/Reactor.h"
@@ -153,7 +154,7 @@ Handle_Events::serve (char *buf)
 {
   ACE_ARGV arguments (buf);
 
-  if (ACE_OS::strcmp (arguments[0], TESTER) == 0)
+  if (std::strcmp (arguments[0], TESTER) == 0)
     {
       ACE_Process_Options po;
       ACE_Process p;

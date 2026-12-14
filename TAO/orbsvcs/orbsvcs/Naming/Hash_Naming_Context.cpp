@@ -8,6 +8,7 @@
 
 
 #include "orbsvcs/Naming/Hash_Naming_Context.h"
+#include <cstring>
 #include "orbsvcs/Naming/nsconf.h"
 #include <memory>
 
@@ -579,7 +580,7 @@ TAO_Hash_Naming_Context::destroy ()
 int
 TAO_Hash_Naming_Context::root ()
 {
-  return (ACE_OS::strcmp (this->poa_id_.fast_rep (),
+  return (std::strcmp (this->poa_id_.fast_rep (),
                           TAO_ROOT_NAMING_CONTEXT) == 0);
 }
 

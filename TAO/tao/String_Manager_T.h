@@ -10,6 +10,7 @@
 #define TAO_STRING_MANAGER_T
 
 #include /**/ "ace/pre.h"
+#include <cstring>
 
 #include /**/ "tao/TAO_Export.h"
 
@@ -132,7 +133,7 @@ private:
 
 inline bool operator< (const TAO::String_Manager &lhs, const TAO::String_Manager &rhs)
 {
-  return ACE_OS::strcmp (lhs.in(), rhs.in ()) < 0;
+  return std::strcmp (lhs.in(), rhs.in ()) < 0;
 }
 
 inline bool operator< (const TAO::WString_Manager &lhs, const TAO::WString_Manager &rhs)

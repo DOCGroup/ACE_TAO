@@ -1,4 +1,5 @@
 #include "server_interceptor.h"
+#include <cstring>
 #include "tao/OctetSeqC.h"
 
 #include "ace/Log_Msg.h"
@@ -38,7 +39,7 @@ Ping_Death_Request_Interceptor::receive_request_service_contexts (
 {
   CORBA::String_var operation = ri->operation ();
 
-  if (ACE_OS::strcmp (operation.in(), "ping") != 0)
+  if (std::strcmp (operation.in(), "ping") != 0)
     {
       return;
     }

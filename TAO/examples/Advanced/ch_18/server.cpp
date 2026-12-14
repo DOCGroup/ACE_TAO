@@ -12,6 +12,7 @@
 
 
 #include <ace/streams.h>
+#include <cstring>
 #include <strstream>
 #include "server.h"
 #include <algorithm>
@@ -105,7 +106,7 @@ make_dref (PortableServer::POA_ptr poa, CCS::AssetType anum)
   // the repository ID.
   char buf[32];
   assert (ICP_get (anum, "model", buf, sizeof (buf)) == 0);
-  const char * rep_id = ACE_OS::strcmp (buf, "Sens-A-Temp") == 0
+  const char * rep_id = std::strcmp (buf, "Sens-A-Temp") == 0
     ? "IDL:acme.com/CCS/Thermometer:1.0"
     : "IDL:acme.com/CCS/Thermostat:1.0";
 
@@ -586,7 +587,7 @@ preinvoke (
         throw CORBA::OBJECT_NOT_EXIST ();
     }
 
-    if (ACE_OS::strcmp (oid_string.in (), Controller_oid) == 0)
+    if (std::strcmp (oid_string.in (), Controller_oid) == 0)
         return m_ctrl;
 
     istrstream istr (oid_string.in ());
@@ -615,7 +616,7 @@ preinvoke (
         // Instantiate correct type of servant.
         char buf[32];
         assert (ICP_get (anum, "model", buf, sizeof (buf)) == 0);
-        if (ACE_OS::strcmp (buf, "Sens-A-Temp") == 0)
+        if (std::strcmp (buf, "Sens-A-Temp") == 0)
             servant = new Thermometer_impl (anum);
         else
             servant = new Thermostat_impl (anum);
@@ -626,7 +627,7 @@ preinvoke (
 
         // If operation is "remove", also remove entry from
         // active object map -- the object is about to be deleted.
-        if (ACE_OS::strcmp (operation, "remove") == 0)
+        if (std::strcmp (operation, "remove") == 0)
             m_aom.erase (servant_pos);
     }
 
@@ -634,7 +635,7 @@ preinvoke (
     // If the operation is not a remove, move
     // the servant to the tail of the evictor queue
     // and update its queue position in the map.
-    if (ACE_OS::strcmp (operation, "remove") != 0) {
+    if (std::strcmp (operation, "remove") != 0) {
         m_eq.push_front (servant);
         m_aom[anum] = m_eq.begin ();
     }

@@ -1,4 +1,5 @@
 #include "orbsvcs/PortableGroup/Portable_Group_Map.h"
+#include <cstring>
 #include "tao/ORB_Core.h"
 #include "tao/TAO_Server_Request.h"
 #include "tao/CDR.h"
@@ -143,7 +144,7 @@ TAO_GroupId_Equal_To::operator () (
   const PortableGroup::TagGroupTaggedComponent *rhs) const
 {
   return
-    ACE_OS::strcmp (lhs->group_domain_id, rhs->group_domain_id) == 0
+    std::strcmp (lhs->group_domain_id, rhs->group_domain_id) == 0
     && lhs->object_group_id == rhs->object_group_id
     && lhs->object_group_ref_version == rhs->object_group_ref_version;
 }

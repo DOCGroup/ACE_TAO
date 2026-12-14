@@ -1,4 +1,5 @@
 #include "tao/ORB_Table.h"
+#include <cstring>
 #include "tao/ORB_Core.h"
 #include "tao/TAO_Singleton.h"
 
@@ -147,7 +148,7 @@ TAO::ORB_Table::not_default (char const * orb_id)
   // anything.
   if (this->first_orb_ != nullptr)
     {
-      if (ACE_OS::strcmp (this->first_orb_->orbid (), orb_id) != 0)
+      if (std::strcmp (this->first_orb_->orbid (), orb_id) != 0)
         {
           // There is another default ORB. No need to change anything
           return;

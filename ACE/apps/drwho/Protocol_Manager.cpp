@@ -1,4 +1,5 @@
 #include "ace/config-all.h"
+#include <cstring>
 #include "ace/Log_Msg.h"
 #include "ace/OS_Memory.h"
 #include "ace/OS_NS_string.h"
@@ -16,7 +17,7 @@ Protocol_Manager::get_drwho_node (char *key_name, Drwho_Node *&head)
 {
   Drwho_Node **temp = &head;
   for (; *temp != 0; temp = &(*temp)->next_)
-    if (ACE_OS::strcmp (key_name,
+    if (std::strcmp (key_name,
                         (*temp)->get_login_name ()) == 0)
       break;
 

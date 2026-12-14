@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/Notify/ETCL_FilterFactory.h"
 #include "orbsvcs/Notify/ETCL_Filter.h"
 #include "orbsvcs/Notify/Properties.h"
@@ -79,9 +80,9 @@ CosNotifyFilter::Filter_ptr
 TAO_Notify_ETCL_FilterFactory::create_filter (const char *constraint_grammar)
 {
   // @@: change to "ExTCL" later.
-  if (ACE_OS::strcmp (constraint_grammar, "TCL") != 0 &&
-      ACE_OS::strcmp (constraint_grammar, "ETCL") != 0 &&
-      ACE_OS::strcmp (constraint_grammar, "EXTENDED_TCL") != 0)
+  if (std::strcmp (constraint_grammar, "TCL") != 0 &&
+      std::strcmp (constraint_grammar, "ETCL") != 0 &&
+      std::strcmp (constraint_grammar, "EXTENDED_TCL") != 0)
     throw CosNotifyFilter::InvalidGrammar ();
 
   TAO_Notify_Object::ID id = filter_ids_.id ();

@@ -11,6 +11,7 @@
 
 
 #include "Event_Sup.h"
+#include <cstring>
 #include "NavWeapC.h"
 
 #include "orbsvcs/Event_Utilities.h"
@@ -239,13 +240,13 @@ Event_Supplier::insert_event_data (CORBA::Any &data,
 
     if ((schedule_iter.next (sched_data)) && (sched_data) && (*sched_data))
     {
-      if ((ACE_OS::strcmp((*sched_data)->operation_name, "high_20") == 0) ||
-           (ACE_OS::strcmp((*sched_data)->operation_name, "low_20") == 0)  ||
-           (ACE_OS::strcmp((*sched_data)->operation_name, "high_1") == 0)  ||
-           (ACE_OS::strcmp((*sched_data)->operation_name, "low_1") == 0))
+      if ((std::strcmp((*sched_data)->operation_name, "high_20") == 0) ||
+           (std::strcmp((*sched_data)->operation_name, "low_20") == 0)  ||
+           (std::strcmp((*sched_data)->operation_name, "high_1") == 0)  ||
+           (std::strcmp((*sched_data)->operation_name, "low_1") == 0))
       {
-        if ((ACE_OS::strcmp((*sched_data)->operation_name, "high_20") == 0) ||
-            (ACE_OS::strcmp((*sched_data)->operation_name, "high_1") == 0))
+        if ((std::strcmp((*sched_data)->operation_name, "high_20") == 0) ||
+            (std::strcmp((*sched_data)->operation_name, "high_1") == 0))
           {
             navigation_.criticality = 1;
           }
@@ -276,13 +277,13 @@ Event_Supplier::insert_event_data (CORBA::Any &data,
 
         data <<= navigation_;
       }
-      else if ((ACE_OS::strcmp((*sched_data)->operation_name, "high_10") == 0) ||
-               (ACE_OS::strcmp((*sched_data)->operation_name, "low_10") == 0)  ||
-                (ACE_OS::strcmp((*sched_data)->operation_name, "high_5") == 0)  ||
-                (ACE_OS::strcmp((*sched_data)->operation_name, "low_5") == 0))
+      else if ((std::strcmp((*sched_data)->operation_name, "high_10") == 0) ||
+               (std::strcmp((*sched_data)->operation_name, "low_10") == 0)  ||
+                (std::strcmp((*sched_data)->operation_name, "high_5") == 0)  ||
+                (std::strcmp((*sched_data)->operation_name, "low_5") == 0))
       {
-        if ((ACE_OS::strcmp((*sched_data)->operation_name, "high_10") == 0) ||
-            (ACE_OS::strcmp((*sched_data)->operation_name, "high_5") == 0))
+        if ((std::strcmp((*sched_data)->operation_name, "high_10") == 0) ||
+            (std::strcmp((*sched_data)->operation_name, "high_5") == 0))
           {
             weapons_.criticality = 1;
           }

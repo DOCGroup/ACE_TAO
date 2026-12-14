@@ -10,6 +10,7 @@
 // ============================================================================
 
 #include "test_config.h"
+#include <cstring>
 
 #if defined (ACE_HAS_THREADS) && (defined (ACE_HAS_WIN32_OVERLAPPED_IO) || defined (ACE_HAS_AIO_CALLS))
   // This only works on Win32 platforms and on Unix platforms
@@ -1166,7 +1167,7 @@ Server::handle_read_dgram (const ACE_Asynch_Read_Dgram::Result &result)
 
         // If client says we're done, ack it; we're done reading.
         size_t to_send = result.bytes_transferred ();
-        if (ACE_OS::strcmp (mb->rd_ptr (), close_req_msg) == 0)
+        if (std::strcmp (mb->rd_ptr (), close_req_msg) == 0)
           {
             ACE_DEBUG ((LM_DEBUG,
                         ACE_TEXT ("(%t) Server %d saw close request; ack\n"),
@@ -1940,7 +1941,7 @@ Client::handle_read_dgram (const ACE_Asynch_Read_Dgram::Result &result)
 
         // If we've closed and the server acked, we're done.
         if (this->stop_writing_ &&
-            ACE_OS::strcmp (mb->rd_ptr (), close_ack_msg) == 0)
+            std::strcmp (mb->rd_ptr (), close_ack_msg) == 0)
           {
             ACE_DEBUG ((LM_DEBUG,
                         ACE_TEXT ("(%t) Client %d recvd close-ack\n"),

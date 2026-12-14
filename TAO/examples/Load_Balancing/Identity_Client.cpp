@@ -8,6 +8,7 @@
 
 
 #include "Identity_Client.h"
+#include <cstring>
 #include "IdentityC.h"
 #include "Load_BalancerC.h"
 
@@ -121,7 +122,7 @@ Identity_Client::run ()
   // List <Object_Group>'s id.
   CORBA::String_var id = object_group->id ();
 
-  if (ACE_OS::strcmp (id.in (), group_name) != 0)
+  if (std::strcmp (id.in (), group_name) != 0)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Identity_Client: incorrect object group"
                        "returned from factory->resolve\n"),

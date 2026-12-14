@@ -13,6 +13,7 @@
 
 
 #include "test_config.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/INET_Addr.h"
 #include "ace/Log_Msg.h"
@@ -368,7 +369,7 @@ int run_main (int, ACE_TCHAR *[])
         }
 
       if (addr.get_host_addr () != nullptr &&
-          ACE_OS::strcmp (addr.get_host_addr(), ipv4_addresses[i]) != 0)
+          std::strcmp (addr.get_host_addr(), ipv4_addresses[i]) != 0)
         {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("%C failed get_host_addr() check\n")
@@ -382,7 +383,7 @@ int run_main (int, ACE_TCHAR *[])
       // Now we check the operation of get_host_addr(char*,int)
       const char* haddr = addr.get_host_addr (&hostaddr[0], sizeof(hostaddr));
       if (haddr != nullptr &&
-          ACE_OS::strcmp (&hostaddr[0], haddr) != 0)
+          std::strcmp (&hostaddr[0], haddr) != 0)
         {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("%C failed get_host_addr(char* buf,int) check\n")
@@ -392,7 +393,7 @@ int run_main (int, ACE_TCHAR *[])
                       haddr));
           status = 1;
         }
-      if (ACE_OS::strcmp (&hostaddr[0], ipv4_addresses[i]) != 0)
+      if (std::strcmp (&hostaddr[0], ipv4_addresses[i]) != 0)
         {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("%C failed get_host_addr(char*,int) check\n")
@@ -418,7 +419,7 @@ int run_main (int, ACE_TCHAR *[])
       status |= check_type_consistency(addr);
 
       if (addr.get_host_addr () != nullptr &&
-          ACE_OS::strcmp (addr.get_host_addr (), ipv4_addresses[i]) != 0)
+          std::strcmp (addr.get_host_addr (), ipv4_addresses[i]) != 0)
         {
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT ("%C failed second get_host_addr() check\n")
@@ -496,7 +497,7 @@ int run_main (int, ACE_TCHAR *[])
           ACE_INET_Addr addr (80, ipv6_addresses[i]);
           status |= check_type_consistency (addr);
 
-          if (0 != ACE_OS::strcmp (addr.get_host_addr (), ipv6_addresses[i]))
+          if (0 != std::strcmp (addr.get_host_addr (), ipv6_addresses[i]))
             {
               ACE_ERROR ((LM_ERROR,
                           ACE_TEXT ("IPv6 get_host_addr failed: %C != %C\n"),
@@ -516,7 +517,7 @@ int run_main (int, ACE_TCHAR *[])
           ACE_INET_Addr addr (80, ipv6_names[i]);
           status |= check_type_consistency (addr);
 
-          if (0 != ACE_OS::strcmp (addr.get_host_name (), ipv6_names[i]))
+          if (0 != std::strcmp (addr.get_host_name (), ipv6_names[i]))
             {
               // Alias? Check lookup on the reverse.
               ACE_INET_Addr alias_check;

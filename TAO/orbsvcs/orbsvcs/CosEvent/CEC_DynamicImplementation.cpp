@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/CosEvent/CEC_DynamicImplementation.h"
 #include "tao/DynamicInterface/Request.h"
 #include "tao/DynamicInterface/Unknown_User_Exception.h"
@@ -16,7 +17,7 @@ void
 TAO_CEC_DynamicImplementationServer::invoke (CORBA::ServerRequest_ptr request)
 {
   // Trap the _is_a request
-  if (ACE_OS::strcmp ("_is_a", request->operation () ) == 0)
+  if (std::strcmp ("_is_a", request->operation () ) == 0)
     {
       this->is_a (request);
     }
@@ -111,8 +112,8 @@ TAO_CEC_DynamicImplementationServer::is_a (CORBA::ServerRequest_ptr request)
     }
 
   CORBA::Boolean result = 0;
-  if (ACE_OS::strcmp (value, this->repository_id_) == 0
-      || ACE_OS::strcmp (value, object_id) == 0)
+  if (std::strcmp (value, this->repository_id_) == 0
+      || std::strcmp (value, object_id) == 0)
     {
       result = 1;
     }
@@ -128,7 +129,7 @@ TAO_CEC_DynamicImplementationServer::is_a (CORBA::ServerRequest_ptr request)
                           this->typed_event_channel_->base_interfaces (base) ));
             }
 
-          if (ACE_OS::strcmp (value, this->typed_event_channel_->base_interfaces (base) ) == 0)
+          if (std::strcmp (value, this->typed_event_channel_->base_interfaces (base) ) == 0)
             {
               result = 1;
             }

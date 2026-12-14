@@ -1,4 +1,5 @@
 #include "ace/Argv_Type_Converter.h"
+#include <cstring>
 
 #if !defined (__ACE_INLINE__)
 #include "ace/Argv_Type_Converter.inl"
@@ -107,14 +108,14 @@ ACE_Argv_Type_Converter::align_char_with_wchar ()
     {
       wchar_t *match_argv = this->wchar_argv_[wchar_argv_index];
       // if n'th entries of both argv lists are different
-      if (ACE_OS::strcmp (this->char_argv_[wchar_argv_index],
+      if (std::strcmp (this->char_argv_[wchar_argv_index],
                           ACE_TEXT_ALWAYS_CHAR (match_argv)) != 0)
         {
           // loop through the wchar argv list entries that are after
           // wchar_argv_index
           for (int i = wchar_argv_index + 1; i < before_pass_argc_; ++i)
             {
-              if (ACE_OS::strcmp (this->char_argv_[i],
+              if (std::strcmp (this->char_argv_[i],
                                   ACE_TEXT_ALWAYS_CHAR (match_argv)) == 0)
                 {
                   // swap the pointers in the char argv list
@@ -138,7 +139,7 @@ ACE_Argv_Type_Converter::align_wchar_with_char ()
     {
       char* match_argv = this->char_argv_[char_argv_index];
       // if n'th entries of both argv lists are different
-      if (ACE_OS::strcmp (
+      if (std::strcmp (
             ACE_TEXT_ALWAYS_CHAR (this->wchar_argv_[char_argv_index]),
             match_argv) != 0)
         {
@@ -146,7 +147,7 @@ ACE_Argv_Type_Converter::align_wchar_with_char ()
           // wchar_argv_index
           for (int i = char_argv_index + 1; i < this->before_pass_argc_; ++i)
             {
-              if (ACE_OS::strcmp (
+              if (std::strcmp (
                     ACE_TEXT_ALWAYS_CHAR(this->wchar_argv_[i]),
                     match_argv) == 0) {
                 // swap the pointers in the char argv list

@@ -13,6 +13,7 @@
 //===========================================================================
 
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Trader/Trading_Loader.h"
 
@@ -319,7 +320,7 @@ TAO_Trading_Loader::bootstrap_to_federation ()
        i--)
     {
       // Avoid linking to ourselves.
-      if (ACE_OS::strcmp (static_cast<const char *> (link_name_seq[i]),
+      if (std::strcmp (static_cast<const char *> (link_name_seq[i]),
                           this->name_.in ()) != 0)
         {
           ORBSVCS_DEBUG ((LM_DEBUG,

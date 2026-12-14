@@ -579,7 +579,7 @@ TAO_IIOP_Endpoint::is_equivalent (const TAO_Endpoint *other_endpoint)
     return false;
 
   return (this->port_ == endpoint->port_
-          && (ACE_OS::strcmp (this->host (), endpoint->host ()) == 0));
+          && (std::strcmp (this->host (), endpoint->host ()) == 0));
 }
 
 CORBA::ULong

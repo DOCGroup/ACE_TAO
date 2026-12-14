@@ -9,6 +9,7 @@
 //=============================================================================
 
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "FT_DefaultFaultAnalyzer.h"
 #include "orbsvcs/CosNotifyCommC.h"
 #include "orbsvcs/FT_NotifierC.h"
@@ -53,8 +54,8 @@ int TAO::FT_DefaultFaultAnalyzer::validate_event_type (
 
   if (result == 0)
   {
-    if (ACE_OS::strcmp (domain_name.in(), FT::FT_EVENT_TYPE_DOMAIN) != 0 ||
-        ACE_OS::strcmp (type_name.in(), FT::FT_EVENT_TYPE_NAME) != 0)
+    if (std::strcmp (domain_name.in(), FT::FT_EVENT_TYPE_DOMAIN) != 0 ||
+        std::strcmp (type_name.in(), FT::FT_EVENT_TYPE_NAME) != 0)
     {
       if (TAO_debug_level > 6)
       {
@@ -92,7 +93,7 @@ int TAO::FT_DefaultFaultAnalyzer::validate_event_type (
     if (event.filterable_data.length () >= 2)
     {
       // Check for FTDomainId.
-      if (ACE_OS::strcmp (
+      if (std::strcmp (
             event.filterable_data[0].name.in(), FT::FT_DOMAIN_ID) != 0)
       {
         if (TAO_debug_level > 6)
@@ -106,7 +107,7 @@ int TAO::FT_DefaultFaultAnalyzer::validate_event_type (
         }
         result = -1;
       }
-      else if (ACE_OS::strcmp (
+      else if (std::strcmp (
             event.filterable_data[1].name.in(), FT::FT_LOCATION) != 0)
       {
         if (TAO_debug_level > 6)

@@ -1,4 +1,5 @@
 #include "orbsvcs/Trader/Interpreter.h"
+#include <cstring>
 #include "orbsvcs/Trader/Constraint_Visitors.h"
 #include "ace/OS_NS_string.h"
 
@@ -120,7 +121,7 @@ Literal_Interpreter<T>::test (const char* str,
 template<> bool
 Literal_Interpreter<const char*>::compare (const char* expected) const
 {
-  return (ACE_OS::strcmp(static_cast<const char*> (this->constraint_),
+  return (std::strcmp(static_cast<const char*> (this->constraint_),
                          expected) == 0);
 }
 

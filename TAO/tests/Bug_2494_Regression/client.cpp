@@ -1,4 +1,5 @@
 #include "ace/Get_Opt.h"
+#include <cstring>
 #include "ace/Task.h"
 #include "ace/OS_NS_string.h"
 #include "testC.h"
@@ -82,7 +83,7 @@ struct Worker : ACE_Task_Base
         try
           {
             CORBA::String_var ret = srv_->test_method (str.in ());
-            if (ACE_OS::strcmp (str.in (), ret.in ()) != 0)
+            if (std::strcmp (str.in (), ret.in ()) != 0)
               return 1;
           }
         catch (const CORBA::Exception& ex)

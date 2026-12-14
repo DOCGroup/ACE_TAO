@@ -1,4 +1,5 @@
 #include "orbsvcs/HTIOP/HTIOP_Endpoint.h"
+#include <cstring>
 #include "orbsvcs/HTIOP/HTIOP_Profile.h"
 
 #include "ace/os_include/os_netdb.h"
@@ -195,10 +196,10 @@ TAO::HTIOP::Endpoint::is_equivalent (const TAO_Endpoint *other_endpoint)
 
   if (this->htid_.in() && ACE_OS::strlen (this->htid_.in()))
     return (endpoint->htid() &&
-            ACE_OS::strcmp (this->htid_.in(),endpoint->htid()) == 0);
+            std::strcmp (this->htid_.in(),endpoint->htid()) == 0);
 
   return (this->port_ == endpoint->port_
-          && (ACE_OS::strcmp(this->host(), endpoint->host()) == 0));
+          && (std::strcmp(this->host(), endpoint->host()) == 0));
 }
 
 CORBA::ULong

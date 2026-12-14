@@ -9,6 +9,7 @@
 //=============================================================================
 
 #include "ace/Codeset_Registry.h"
+#include <cstring>
 #include "ace/OS_Memory.h"
 #include "ace/OS_NS_string.h"
 
@@ -26,7 +27,7 @@ ACE_Codeset_Registry::locale_to_registry_i (const ACE_CString &locale,
 {
   registry_entry const *element = nullptr;
   for (size_t i = 0; element == nullptr && i < num_registry_entries_; i++)
-    if (ACE_OS::strcmp (registry_db_[i].loc_name_, locale.c_str ()) == 0)
+    if (std::strcmp (registry_db_[i].loc_name_, locale.c_str ()) == 0)
       element = &registry_db_[i];
   if (element == nullptr)
     return 0;

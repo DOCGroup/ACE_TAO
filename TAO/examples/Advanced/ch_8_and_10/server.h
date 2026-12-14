@@ -16,6 +16,7 @@
 #define server_HH_
 
 #include "CCSS.h"
+#include <cstring>
 #include <map>
 #include <iostream>
 #include <assert.h>
@@ -120,10 +121,10 @@ private:
         {
             switch (m_sc) {
             case CCS::Controller::LOCATION:
-                return strcmp(p.second->location(), m_str) == 0;
+                return std::strcmp(p.second->location(), m_str) == 0;
                 break;
             case CCS::Controller::MODEL:
-                return strcmp(p.second->model(), m_str) == 0;
+                return std::strcmp(p.second->model(), m_str) == 0;
                 break;
             default:
               assert(0);  // Precondition violation

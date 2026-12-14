@@ -7,6 +7,7 @@
 //=============================================================================
 
 #include "orbsvcs/Naming/Persistent_Entries.h"
+#include <cstring>
 #include "ace/SString.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -79,15 +80,15 @@ TAO_Persistent_ExtId::operator= (const TAO_Persistent_ExtId &rhs)
 bool
 TAO_Persistent_ExtId::operator== (const TAO_Persistent_ExtId &rhs) const
 {
-  return (ACE_OS::strcmp (id_, rhs.id_) == 0)
-    && (ACE_OS::strcmp (kind_, rhs.kind_) == 0);
+  return (std::strcmp (id_, rhs.id_) == 0)
+    && (std::strcmp (kind_, rhs.kind_) == 0);
 }
 
 bool
 TAO_Persistent_ExtId::operator!= (const TAO_Persistent_ExtId &rhs) const
 {
-  return (ACE_OS::strcmp (id_, rhs.id_) != 0)
-    || (ACE_OS::strcmp (kind_, rhs.kind_) != 0);
+  return (std::strcmp (id_, rhs.id_) != 0)
+    || (std::strcmp (kind_, rhs.kind_) != 0);
 }
 
 u_long
@@ -174,13 +175,13 @@ TAO_Persistent_Index_ExtId::operator= (const TAO_Persistent_Index_ExtId &rhs)
 bool
 TAO_Persistent_Index_ExtId::operator== (const TAO_Persistent_Index_ExtId &rhs) const
 {
-  return (ACE_OS::strcmp (poa_id_, rhs.poa_id_) == 0);
+  return (std::strcmp (poa_id_, rhs.poa_id_) == 0);
 }
 
 bool
 TAO_Persistent_Index_ExtId::operator!= (const TAO_Persistent_Index_ExtId &rhs) const
 {
-  return (ACE_OS::strcmp (poa_id_, rhs.poa_id_) != 0);
+  return (std::strcmp (poa_id_, rhs.poa_id_) != 0);
 }
 
 u_long

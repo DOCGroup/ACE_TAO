@@ -1,4 +1,5 @@
 #include "ace/Monitor_Control/Constraint_Visitor.h"
+#include <cstring>
 
 #if defined (ACE_HAS_MONITOR_FRAMEWORK) && (ACE_HAS_MONITOR_FRAMEWORK == 1)
 
@@ -51,7 +52,7 @@ namespace ACE
     {
       /// TODO - check for strings related to other identifiers
       /// relevant in MonitorControl, for example the data timestamp.
-      if (ACE_OS::strcmp (ident->value (), "value") == 0)
+      if (std::strcmp (ident->value (), "value") == 0)
         {
           this->queue_.enqueue_head (
             ETCL_Literal_Constraint (this->data_.value_));

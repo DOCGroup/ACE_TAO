@@ -4,6 +4,7 @@
 #define REPLICA_CONTROLLER_H
 
 #include "ace/TMCast/GroupFwd.hpp"
+#include <cstring>
 
 #include "tao/LocalObject.h"
 #include "tao/PortableInterceptorC.h"
@@ -86,7 +87,7 @@ private:
     friend bool
     operator< (RecordId const& a, RecordId const& b)
     {
-      int r (ACE_OS::strcmp (a.client_id_.in (), b.client_id_.in ()));
+      int r (std::strcmp (a.client_id_.in (), b.client_id_.in ()));
 
       return (r < 0) || (r == 0 && a.retention_id_ < b.retention_id_);
     }

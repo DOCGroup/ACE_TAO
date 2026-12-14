@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Notify/MonitorControlExt/MonitorSupplierAdmin.h"
 #include "orbsvcs/Notify/MonitorControlExt/MonitorEventChannel.h"
@@ -21,7 +22,7 @@ public:
   }
 
   virtual bool execute (const char* command) {
-    if (ACE_OS::strcmp (command, TAO_NS_CONTROL_REMOVE_SUPPLIERADMIN) == 0)
+    if (std::strcmp (command, TAO_NS_CONTROL_REMOVE_SUPPLIERADMIN) == 0)
       {
         CosNotifyChannelAdmin::SupplierAdmin_var admin =
           this->ec_->get_supplieradmin (this->id_);

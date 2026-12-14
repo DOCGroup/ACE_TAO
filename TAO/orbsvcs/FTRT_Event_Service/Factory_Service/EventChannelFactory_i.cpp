@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "EventChannelFactory_i.h"
 #include "ace/Process.h"
 #include "ace/Read_Buffer.h"
@@ -38,7 +39,7 @@ CORBA::Object_ptr EventChannelFactory_i::create_object (
     while ((id_str = read_buf.read (' ')) != nullptr &&
       (prog = read_buf.read ('\n')) != nullptr) {
         id_str[strlen(id_str)-1] = '\0';
-        if (ACE_OS::strcmp(id_str, type_id) == 0) {
+        if (std::strcmp(id_str, type_id) == 0) {
           return create_process(prog, the_criteria, factory_creation_id);
       }
     }

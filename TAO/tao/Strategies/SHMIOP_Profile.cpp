@@ -194,7 +194,7 @@ TAO_SHMIOP_Profile::parse_string_i (const char *string)
 
   ACE_INET_Addr host_addr;
 
-  if (ACE_OS::strcmp (this->endpoint_.host_.in (), "") == 0)
+  if (std::strcmp (this->endpoint_.host_.in (), "") == 0)
     {
       char tmp_host [MAXHOSTNAMELEN + 1];
 

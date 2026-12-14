@@ -79,7 +79,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     ACE_DEBUG ((LM_DEBUG,
                 "Second element has length %u, value: <%C>\n",
                 length, value));
-    if (strcmp(value, "Hello World") != 0)
+    if (std::strcmp(value, "Hello World") != 0)
     {
        ACE_ERROR_RETURN ((LM_ERROR, "Expected \"Hello World\""), -1);
     }

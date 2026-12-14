@@ -1,4 +1,5 @@
 #include "ServerRequest_Interceptor.h"
+#include <cstring>
 #include "orbsvcs/FT_CORBA_ORBC.h"
 #include "tao/IOPC.h"
 #include "tao/ORB_Constants.h"
@@ -65,12 +66,12 @@ TAO249_ServerRequest_Interceptor::receive_request (
     Hello::normal_context_ok_ = false;
     Hello::extended_context_ok_ = false;
 
-    if (! ACE_OS::strcmp (op.in (), "check_normal_context"))
+    if (! std::strcmp (op.in (), "check_normal_context"))
       {
         FT::FTGroupVersionServiceContext ftrsc;
         Hello::normal_context_ok_ = (cdr >> ftrsc) != 0;
       }
-    else if (! ACE_OS::strcmp (op.in (), "check_extended_context"))
+    else if (! std::strcmp (op.in (), "check_extended_context"))
       {
         FT::TagFTGroupTaggedComponent tftgtc;
         Hello::extended_context_ok_ = (cdr >> tftgtc) != 0;

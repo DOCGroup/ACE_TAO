@@ -1,4 +1,5 @@
 #include "tao/Strategies/UIOP_Endpoint.h"
+#include <cstring>
 #include "tao/Strategies/UIOP_Connection_Handler.h"
 #include "tao/ORB_Constants.h"
 #include "ace/OS_NS_string.h"
@@ -63,7 +64,7 @@ TAO_UIOP_Endpoint::is_equivalent (const TAO_Endpoint *other_endpoint)
   if (endpoint == nullptr)
     return 0;
 
-  return ACE_OS::strcmp (this->rendezvous_point (),
+  return std::strcmp (this->rendezvous_point (),
                          endpoint->rendezvous_point ()) == 0;
 }
 

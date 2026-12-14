@@ -1,4 +1,5 @@
 #include "tao/AnyTypeCode/TypeCode.h"
+#include <cstring>
 #include "tao/AnyTypeCode/Any_Unknown_IDL_Type.h"
 #include "tao/AnyTypeCode/AnyTypeCode_methods.h"
 
@@ -456,7 +457,7 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
               }
           }
 
-        return ACE_OS::strcmp (rhs_v, lhs_v) == 0;
+        return std::strcmp (rhs_v, lhs_v) == 0;
       }
     case CORBA::tk_wstring:
       {

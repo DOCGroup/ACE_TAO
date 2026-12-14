@@ -1,4 +1,5 @@
 #include "tao/PortableServer/Root_POA.h"
+#include <cstring>
 #include "tao/PortableServer/Regular_POA.h"
 
 #include "tao/PortableServer/ThreadPolicy.h"
@@ -244,7 +245,7 @@ TAO_Root_POA::TAO_Root_POA (const TAO_Root_POA::String &name,
   // minimum POA builds, remove this code and remove the guards
   // in Object_Adapter.cpp when changing the default policy for the
   // RootPOA.
-  if (ACE_OS::strcmp (this->name_.c_str (), TAO_DEFAULT_ROOTPOA_NAME) == 0)
+  if (std::strcmp (this->name_.c_str (), TAO_DEFAULT_ROOTPOA_NAME) == 0)
     {
       this->cached_policies_.implicit_activation (PortableServer::IMPLICIT_ACTIVATION);
     }

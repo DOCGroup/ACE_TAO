@@ -8,6 +8,7 @@
 //=============================================================================
 
 #include "tao/Storable_FlatFileStream.h"
+#include <cstring>
 
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_fcntl.h"
@@ -250,7 +251,7 @@ TAO::Storable_FlatFileStream::flock (int whence, int start, int len)
   ACE_UNUSED_ARG (start);
   ACE_UNUSED_ARG (len);
 #else
-  bool shared = ACE_OS::strcmp(mode_.c_str(), "r") == 0;
+  bool shared = std::strcmp(mode_.c_str(), "r") == 0;
   result = -1;
   bool retry = false;
   for (int attempts = this->retry_on_ebadf_ ? 2 : 1;

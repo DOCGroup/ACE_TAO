@@ -1,4 +1,5 @@
 #include "tao/ORB_Core.h"
+#include <cstring>
 #include "tao/StringSeqC.h"
 
 void
@@ -28,13 +29,13 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ts[0] = CORBA::string_dup ("Hello World");
 
       StringOutTest (ts[0].out ());
-      ACE_ASSERT (ACE_OS::strcmp (ts[0].in (), "StringOutTest") == 0);
+      ACE_ASSERT (std::strcmp (ts[0].in (), "StringOutTest") == 0);
 
       StringInoutTest (ts[0].inout ());
-      ACE_ASSERT (ACE_OS::strcmp (ts[0].in (), "StringInoutTest") == 0);
+      ACE_ASSERT (std::strcmp (ts[0].in (), "StringInoutTest") == 0);
 
       CORBA::String_var sv = ts[0]._retn ();
-      ACE_ASSERT (ACE_OS::strcmp (ts[0].in (), "") == 0);
+      ACE_ASSERT (std::strcmp (ts[0].in (), "") == 0);
 
       ts[0] = CORBA::string_dup ("Hello Again");
     }

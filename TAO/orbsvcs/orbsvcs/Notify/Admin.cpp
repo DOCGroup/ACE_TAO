@@ -1,4 +1,5 @@
 #include "orbsvcs/Notify/Admin.h"
+#include <cstring>
 #include "orbsvcs/Notify/Validate_Worker_T.h"
 
 #if ! defined (__ACE_INLINE__)
@@ -170,7 +171,7 @@ TAO_Notify_Admin::load_attrs(const TAO_Notify::NVPList& attrs)
 
   if (attrs.find ("default", value))
     {
-      this->is_default_ = (ACE_OS::strcmp (value, "yes") == 0);
+      this->is_default_ = (std::strcmp (value, "yes") == 0);
     }
 }
 

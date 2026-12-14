@@ -1,4 +1,5 @@
 #include "tao/PortableServer/POAManagerFactory.h"
+#include <cstring>
 #include "tao/PortableServer/POAManager.h"
 
 #include "ace/OS_NS_string.h"
@@ -110,7 +111,7 @@ TAO_POAManager_Factory::find (const char * id)
     {
       CORBA::String_var poamanagerid = (*iterator)->get_id ();
 
-      if (ACE_OS::strcmp (id, poamanagerid.in()) == 0)
+      if (std::strcmp (id, poamanagerid.in()) == 0)
         {
           poamanager = PortableServer::POAManager::_duplicate (*iterator);
           break;

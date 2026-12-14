@@ -1,4 +1,5 @@
 #include "ClientRequestInterceptor.h"
+#include <cstring>
 #include "tao/CORBA_String.h"
 #include "ace/Log_Msg.h"
 #include "ace/OS_NS_string.h"
@@ -28,7 +29,7 @@ ClientRequestInterceptor::send_request (
 {
   CORBA::String_var op = ri->operation ();
 
-  if (ACE_OS::strcmp (op.in (), "invoke_me") != 0)
+  if (std::strcmp (op.in (), "invoke_me") != 0)
     return; // Don't mess with PICurrent if not invoking test method.
 
   try

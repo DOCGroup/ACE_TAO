@@ -12,6 +12,7 @@
 
 
 #include "ace/OS_main.h"
+#include <cstring>
 #include "ace/ACE.h"
 #include "ace/SString.h"
 #include "ace/Naming_Context.h"
@@ -124,7 +125,7 @@ find (ACE_Naming_Context *ns_context, int sign, int result)
           ACE_ASSERT (w_value == val);
           if (type_out)
             {
-              ACE_ASSERT (ACE_OS::strcmp (type_out, temp_type) == 0);
+              ACE_ASSERT (std::strcmp (type_out, temp_type) == 0);
               delete[] type_out;
             }
         }

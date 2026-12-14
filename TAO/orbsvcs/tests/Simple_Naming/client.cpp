@@ -10,6 +10,7 @@
  */
 
 #include "client.h"
+#include <cstring>
 #include "tao/debug.h"
 #include "ace/Get_Opt.h"
 
@@ -763,7 +764,7 @@ Exceptions_Test::not_found_test (TAO_Naming_Client &root_context)
     {
       if (ex.why == CosNaming::NamingContext::missing_node &&
           ex.rest_of_name.length () == 1
-          && ACE_OS::strcmp (ex.rest_of_name[0].id.in (),
+          && std::strcmp (ex.rest_of_name[0].id.in (),
                              "bar") == 0)
         ACE_DEBUG ((LM_DEBUG,
                     "NotFound  exception (case 1) works properly\n"));
@@ -797,9 +798,9 @@ Exceptions_Test::not_found_test2 (TAO_Naming_Client &root_context)
     {
       if (ex.why == CosNaming::NamingContext::missing_node
           && ex.rest_of_name.length () == 2
-          && ACE_OS::strcmp (ex.rest_of_name[0].id.in (),
+          && std::strcmp (ex.rest_of_name[0].id.in (),
                              "level3_context") == 0
-          && ACE_OS::strcmp (ex.rest_of_name[1].id.in (),
+          && std::strcmp (ex.rest_of_name[1].id.in (),
                              "foo") == 0)
         ACE_DEBUG ((LM_DEBUG,
                     "NotFound  exception (case 2) works properly\n"));
@@ -834,9 +835,9 @@ Exceptions_Test::not_found_test3 (TAO_Naming_Client &root_context)
     {
       if (ex.why == CosNaming::NamingContext::not_context
           && ex.rest_of_name.length () == 2
-          && ACE_OS::strcmp (ex.rest_of_name[0].id.in (),
+          && std::strcmp (ex.rest_of_name[0].id.in (),
                              "foo") == 0
-          && ACE_OS::strcmp (ex.rest_of_name[1].id.in (),
+          && std::strcmp (ex.rest_of_name[1].id.in (),
                              "foo") == 0)
         ACE_DEBUG ((LM_DEBUG,
                     "NotFound  exception (case 3) works properly\n"));

@@ -1,4 +1,5 @@
 #include "ServerRequest_Interceptor2.h"
+#include <cstring>
 #include "orbsvcs/FT_CORBA_ORBC.h"
 #include "tao/IOPC.h"
 #include "tao/ORB_Constants.h"
@@ -44,7 +45,7 @@ TAO249_ServerRequest_Interceptor2::receive_request (
 {
   CORBA::String_var op = ri->operation ();
 
-  if (ACE_OS::strcmp (op.in (), "throw_location_forward"))
+  if (std::strcmp (op.in (), "throw_location_forward"))
   {
       // Ignore operations that are not relevant to this regression.
     return;

@@ -1,4 +1,5 @@
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_stdlib.h"
 #include "ace/Log_Msg.h"
 #include "HTTPU/parse_url.h"
@@ -244,7 +245,7 @@ HTTP_Parse_URL::parse_host (char *&p)
 void
 HTTP_Parse_URL::set_port_from_scheme ()
 {
-  if (ACE_OS::strcmp (this->scheme_, "ftp") == 0)
+  if (std::strcmp (this->scheme_, "ftp") == 0)
     {
       if (this->port_ == -1)
         this->port_ = 21;
@@ -256,7 +257,7 @@ HTTP_Parse_URL::set_port_from_scheme ()
           this->passwd_ = "a@b.c";
         }
     }
-  else if (ACE_OS::strcmp (this->scheme_, "http") == 0)
+  else if (std::strcmp (this->scheme_, "http") == 0)
     {
       if (this->port_ == -1)
         this->port_ = 80;

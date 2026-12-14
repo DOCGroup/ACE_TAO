@@ -1,4 +1,5 @@
 #include "RT_Properties.h"
+#include <cstring>
 
 #include "tao/ORB_Constants.h"
 
@@ -31,21 +32,21 @@ RT_Properties::read_from (const ACE_TCHAR *file_name)
 
   while (fscanf (fp, "%s", string_field) != EOF )
     {
-      if (ACE_OS::strcmp (string_field, "Priority") == 0)
+      if (std::strcmp (string_field, "Priority") == 0)
         {
           n_matched = fscanf (fp, "%d", &int_field);
           ACE_UNUSED_ARG (n_matched);
 
           rt_properties->priority (int_field);
         }
-      else if (ACE_OS::strcmp (string_field, "Priority_Bands") == 0)
+      else if (std::strcmp (string_field, "Priority_Bands") == 0)
         {
           n_matched = fscanf (fp, "%d", &int_field);
           ACE_UNUSED_ARG (n_matched);
 
           rt_properties->priority_bands_.length (int_field);
         }
-      else if (ACE_OS::strcmp (string_field, "Priority_Range") == 0)
+      else if (std::strcmp (string_field, "Priority_Range") == 0)
         {
           n_matched = fscanf (fp, "%d", &int_field);
           ACE_UNUSED_ARG (n_matched);

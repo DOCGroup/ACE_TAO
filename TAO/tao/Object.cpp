@@ -7,6 +7,7 @@
 // ORB:         CORBA::Object operations
 
 #include "tao/Object.h"
+#include <cstring>
 #include "tao/Stub.h"
 #include "tao/Profile.h"
 #include "tao/ORB_Core.h"
@@ -219,7 +220,7 @@ CORBA::Object::_is_a (const char *type_id)
     }
 
   if (this->_stubobj ()->type_id.in () != nullptr
-      && ACE_OS::strcmp (type_id,
+      && std::strcmp (type_id,
                          this->_stubobj ()->type_id.in ()) == 0)
     return true;
 

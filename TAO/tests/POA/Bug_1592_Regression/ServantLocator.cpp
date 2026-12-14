@@ -1,4 +1,5 @@
 #include "ServantLocator.h"
+#include <cstring>
 #include "test_i.h"
 
 extern CORBA::Boolean receive_request_service_contexts_called;
@@ -22,7 +23,7 @@ ServantLocator::preinvoke (
     const char * operation,
     PortableServer::ServantLocator::Cookie & /* the_cookie */)
 {
-  if (ACE_OS::strcmp (operation, "shutdown") != 0)
+  if (std::strcmp (operation, "shutdown") != 0)
     {
       if (receive_request_service_contexts_called == 0)
         {
@@ -60,7 +61,7 @@ ServantLocator::postinvoke (
     PortableServer::ServantLocator::Cookie /* the_cookie */,
     PortableServer::Servant /* the_servant */)
 {
-  if (ACE_OS::strcmp (operation, "shutdown") != 0)
+  if (std::strcmp (operation, "shutdown") != 0)
     {
       // Ending interception points should be called after postinvoke().
       if (::ending_interception_point_called != 0)

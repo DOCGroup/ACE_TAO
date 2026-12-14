@@ -14,6 +14,7 @@
 #define ISERVER_REQUEST_INTERCEPTOR_H
 
 #include "ace/config-all.h"
+#include <cstring>
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
@@ -100,7 +101,7 @@ namespace Test
       bool operator== (const struct EP &ep) const
       {
         return (this->port_ == ep.port_) &&
-          (strcmp (this->host_.in (), ep.host_.in ()) == 0);
+          (std::strcmp (this->host_.in (), ep.host_.in ()) == 0);
       };
       bool operator!= (const struct EP &ep) const
       {

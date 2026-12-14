@@ -12,6 +12,7 @@
 
 
 #include "ace/Get_Opt.h"
+#include <cstring>
 #include "ace/Task.h"
 
 #include "ami_testS.h"
@@ -91,7 +92,7 @@ public:
                           ex.id));
               result = 1;
             }
-          if (ACE_OS::strcmp (ex.whatDidTheRightThing.in (), "Hello world") != 0)
+          if (std::strcmp (ex.whatDidTheRightThing.in (), "Hello world") != 0)
             {
               ACE_ERROR ((LM_ERROR,
                           "ERROR: ex.whatDidTheRightThing not ok: <%C>\n",
@@ -133,7 +134,7 @@ public:
                           ex.id));
               result = 1;
             }
-          if (ACE_OS::strcmp (ex.whatDidTheRightThing.in (), "Hello world") != 0)
+          if (std::strcmp (ex.whatDidTheRightThing.in (), "Hello world") != 0)
             {
               ACE_ERROR ((LM_ERROR,
                           "ERROR: ex.whatDidTheRightThing not ok: <%C>\n",
@@ -176,7 +177,7 @@ public:
                           ex.id));
               result = 1;
             }
-          if (ACE_OS::strcmp (ex.whatDidTheRightThing.in (), "Hello world") != 0)
+          if (std::strcmp (ex.whatDidTheRightThing.in (), "Hello world") != 0)
             {
               ACE_ERROR ((LM_ERROR,
                           "ERROR: ex.whatDidTheRightThing not ok: <%C>\n",

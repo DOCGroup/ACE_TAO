@@ -1,4 +1,5 @@
 #include "ace/Log_Msg.h"
+#include <cstring>
 
 #include "orbsvcs/Notify/MonitorControl/Control.h"
 #include "tao/Exception.h"
@@ -18,7 +19,7 @@ public:
   virtual bool execute (const char* cmd)
   {
     command = cmd;
-    return (ACE_OS::strcmp (cmd, TAO_NS_CONTROL_SHUTDOWN) == 0);
+    return (std::strcmp (cmd, TAO_NS_CONTROL_SHUTDOWN) == 0);
   }
 };
 

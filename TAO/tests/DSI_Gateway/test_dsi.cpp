@@ -1,4 +1,5 @@
 #include "test_dsi.h"
+#include <cstring>
 #include "tao/DynamicInterface/Request.h"
 #include "tao/DynamicInterface/Unknown_User_Exception.h"
 
@@ -48,7 +49,7 @@ DSI_Simple_Server::invoke (CORBA::ServerRequest_ptr request)
   // Outgoing reply must have the same byte order as the incoming one.
   request->_tao_reply_byte_order (target_request->_tao_byte_order ());
 
-  if (ACE_OS::strcmp ("shutdown", request->operation ()) == 0)
+  if (std::strcmp ("shutdown", request->operation ()) == 0)
     {
       this->orb_->shutdown (false);
     }

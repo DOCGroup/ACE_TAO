@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/SString.h"
 #include "orbsvcs/FT_CORBA_ORBC.h"
@@ -195,7 +196,7 @@ void
 FtEventServiceInterceptor::receive_request (PortableInterceptor::ServerRequestInfo_ptr ri)
 {
   CORBA::String_var operation = ri->operation ();
-  if (ACE_OS::strcmp(operation.in(), "push") == 0) {
+  if (std::strcmp(operation.in(), "push") == 0) {
     TAO_FTRTEC::Log(3, ACE_TEXT ("Received push command\n"));
     return;
   }

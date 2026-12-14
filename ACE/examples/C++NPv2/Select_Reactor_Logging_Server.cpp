@@ -4,6 +4,7 @@
 
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
+#include <cstring>
 
 #include "ace/Reactor.h"
 #include "ace/Select_Reactor.h"
@@ -58,7 +59,7 @@ static ACE_THR_FUNC_RETURN controller (void *arg) {
   for (;;) {
     char user_input[80];
     ACE_OS::fgets (user_input, sizeof (user_input), stdin);
-    if (ACE_OS::strcmp (user_input, "quit") == 0) {
+    if (std::strcmp (user_input, "quit") == 0) {
       reactor->notify (quit_handler);
       break;
     }

@@ -8,6 +8,7 @@
 #define TAO_INTERPRETER_UTILS_H
 
 #include /**/ "ace/pre.h"
+#include <cstring>
 
 #include "ace/Hash_Map_Manager.h"
 #include "ace/Null_Mutex.h"
@@ -41,7 +42,7 @@ public:
   int operator () (CORBA::String_var const& lhs,
                    CORBA::String_var const& rhs) const
   {
-    return ACE_OS::strcmp (lhs.in (), rhs.in ()) < 0;
+    return std::strcmp (lhs.in (), rhs.in ()) < 0;
   }
 };
 
@@ -52,7 +53,7 @@ public:
   int operator () (CORBA::String_var const& lhs,
                    CORBA::String_var const& rhs) const
   {
-    return ACE_OS::strcmp (lhs.in (), rhs.in ()) == 0;
+    return std::strcmp (lhs.in (), rhs.in ()) == 0;
   }
 };
 

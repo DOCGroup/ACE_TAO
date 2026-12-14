@@ -1,5 +1,6 @@
 
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/Naming/FaultTolerant/FT_PG_Object_Group_Storable.h"
 #include "orbsvcs/PortableGroup/PG_Object_Group_Storable.h"
 #include "orbsvcs/Naming/FaultTolerant/FT_PG_Group_Factory.h"
@@ -122,7 +123,7 @@ TAO::FT_PG_Object_Group_Storable::add_member_to_iogr (CORBA::Object_ptr member)
   const char* member_type_id = member->_stubobj ()->type_id.in ();
 
   if ((this->members_.current_size () == 0) &&
-      (ACE_OS::strcmp (this->type_id_, member_type_id) != 0) )
+      (std::strcmp (this->type_id_, member_type_id) != 0) )
     {
       try {
         this->type_id_ = member_type_id;
