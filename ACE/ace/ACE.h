@@ -212,17 +212,14 @@ namespace ACE
                   const ACE_Time_Value *timeout = nullptr,
                   size_t *bytes_transferred = nullptr);
 
-  /// Receive into a variable number of pieces.
-  /**
-   * Accepts a variable, caller-specified, number of pointer/length
-   * pairs. Arguments following @a n are char *, size_t pairs.
-   *
-   * The @a handle is the I/O handle to receive on.
-   * @c n is the total number of char *, size_t pairs following it.
-   *
-   * @return -1 on error, else total number of bytes received.
-   */
 #if !defined (ACE_LACKS_VA_FUNCTIONS)
+  /**
+   * Receive data using a variable number of buffers.
+   * @param handle The I/O handle to receive from.
+   * @param n Number of variadic arguments, two per buffer.
+   * @param ... Pairs consisting of a @c char* buffer and an @c int byte count.
+   * @return The total number of bytes received, or -1 on error.
+   */
   extern ACE_Export ssize_t recv (ACE_HANDLE handle, size_t n, ...);
 #endif /* ACE_LACKS_VA_FUNCTIONS */
 
@@ -304,8 +301,14 @@ namespace ACE
                   const ACE_Time_Value *timeout = nullptr,
                   size_t *bytes_transferred = nullptr);
 
-  /// Varargs variant.
 #if !defined (ACE_LACKS_VA_FUNCTIONS)
+  /**
+   * Send data using a variable number of buffers.
+   * @param handle The I/O handle to send to.
+   * @param n Number of variadic arguments, two per buffer.
+   * @param ... Pairs consisting of a @c char* buffer and an @c int byte count.
+   * @return The total number of bytes sent, or -1 on error.
+   */
   extern ACE_Export ssize_t send (ACE_HANDLE handle, size_t n, ...);
 #endif /* ACE_LACKS_VA_FUNCTIONS */
 
