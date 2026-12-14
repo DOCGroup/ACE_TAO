@@ -262,7 +262,7 @@ ACE_TkReactor::register_handler_i (ACE_HANDLE handle,
 }
 
 int
-ACE_TkReactor::register_handler_i (const ACE_Handle_Set &handles,
+ACE_TkReactor::register_handler_i (ACE_Handle_Set const &handles,
                                    ACE_Event_Handler *handler,
                                    ACE_Reactor_Mask mask)
 {
@@ -327,7 +327,7 @@ ACE_TkReactor::remove_TkFileHandler (ACE_HANDLE handle)
 }
 
 int
-ACE_TkReactor::remove_handler_i (const ACE_Handle_Set &handles,
+ACE_TkReactor::remove_handler_i (ACE_Handle_Set const &handles,
                                  ACE_Reactor_Mask mask)
 {
   return ACE_Select_Reactor::remove_handler_i (handles,
@@ -356,7 +356,7 @@ ACE_TkReactor::reset_timeout ()
 int
 ACE_TkReactor::reset_timer_interval
   (long timer_id,
-   const ACE_Time_Value &interval)
+   ACE_Time_Value const &interval)
 {
   ACE_TRACE ("ACE_TkReactor::reset_timer_interval");
   ACE_MT (ACE_GUARD_RETURN (ACE_Select_Reactor_Token, ace_mon, this->token_, -1));
@@ -376,9 +376,9 @@ ACE_TkReactor::reset_timer_interval
 
 long
 ACE_TkReactor::schedule_timer (ACE_Event_Handler *event_handler,
-                               const void *arg,
-                const ACE_Time_Value &delay,
-                               const ACE_Time_Value &interval)
+                               void const *arg,
+                ACE_Time_Value const &delay,
+                               ACE_Time_Value const &interval)
 {
   ACE_TRACE ("ACE_TkReactor::schedule_timer");
   ACE_MT (ACE_GUARD_RETURN (ACE_Select_Reactor_Token, ace_mon, this->token_, -1));
@@ -414,7 +414,7 @@ ACE_TkReactor::cancel_timer (ACE_Event_Handler *handler,
 
 int
 ACE_TkReactor::cancel_timer (long timer_id,
-                             const void **arg,
+                             void const **arg,
                              int dont_call_handle_close)
 {
   ACE_TRACE ("ACE_TkReactor::cancel_timer");

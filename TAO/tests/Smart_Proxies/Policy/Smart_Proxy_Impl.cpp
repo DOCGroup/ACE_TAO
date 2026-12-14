@@ -35,7 +35,7 @@ Smart_Test_Proxy::method (CORBA::Short boo)
     {
       retval = TAO_Test_Smart_Proxy_Base::method (boo);
     }
-  catch (const Test::Oops& reason)
+  catch (Test::Oops const& reason)
     {
       reason._tao_print_exception ("User Exception");
       return -1;

@@ -70,7 +70,7 @@ UDP_Client_i::svc ()
           // in the main thread.
       orb_->shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("\tException");
       return -1;

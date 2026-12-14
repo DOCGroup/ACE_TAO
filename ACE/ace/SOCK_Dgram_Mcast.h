@@ -232,8 +232,8 @@ public:
    * the address, port, and/or interface parameters or during system open()
    * or socket option processing.
    */
-  int open (const ACE_INET_Addr &mcast_addr,
-            const ACE_TCHAR *net_if = nullptr,
+  int open (ACE_INET_Addr const &mcast_addr,
+            ACE_TCHAR const *net_if = nullptr,
             int reuse_addr = 1);
 
   /// @name Multicast group subscriptions
@@ -268,9 +268,9 @@ public:
    * Uses the mcast_addr to determine protocol_family, and protocol which
    * we always pass as 0 anyway.
    */
-  int join (const ACE_INET_Addr &mcast_addr,
+  int join (ACE_INET_Addr const &mcast_addr,
             int reuse_addr = 1,               // (see above)
-            const ACE_TCHAR *net_if = nullptr);
+            ACE_TCHAR const *net_if = nullptr);
 
 
   /// Leave a multicast group on a given interface (or all interfaces, if
@@ -290,8 +290,8 @@ public:
    * leave() replaces unsubscribe() and uses mcast_addr to determine
    * protocol_family, and protocol which we always pass as 0 anyway.
    */
-  int leave (const ACE_INET_Addr &mcast_addr,
-             const ACE_TCHAR *net_if = nullptr);
+  int leave (ACE_INET_Addr const &mcast_addr,
+             ACE_TCHAR const *net_if = nullptr);
   /// @}
 
   /// @name Data transfer
@@ -299,7 +299,7 @@ public:
 
   /// Send @a n bytes in @a buf, using the multicast address and network interface
   /// defined by the first open() or subscribe().
-  ssize_t send (const void *buf,
+  ssize_t send (void const *buf,
                 size_t n,
                 int flags = 0) const;
 
@@ -349,30 +349,30 @@ public:
 private:
   /// Subscribe to a multicast address on one or more network interface(s).
   /// (No QoS support.)
-  int subscribe_ifs (const ACE_INET_Addr &mcast_addr,
-                     const ACE_TCHAR *net_if,
+  int subscribe_ifs (ACE_INET_Addr const &mcast_addr,
+                     ACE_TCHAR const *net_if,
                      int reuse_addr);
 
   /// Do subscription processing w/out updating the subscription list.
   /// (Layered method for subscribe() processing).
-  int subscribe_i (const ACE_INET_Addr &mcast_addr,
+  int subscribe_i (ACE_INET_Addr const &mcast_addr,
                    int reuse_addr = 1,
-                   const ACE_TCHAR *net_if = nullptr);
+                   ACE_TCHAR const *net_if = nullptr);
 
   /// Unsubscribe from a multicast address on one or more network interface(s).
-  int unsubscribe_ifs (const ACE_INET_Addr &mcast_addr,
-                       const ACE_TCHAR *net_if = nullptr);
+  int unsubscribe_ifs (ACE_INET_Addr const &mcast_addr,
+                       ACE_TCHAR const *net_if = nullptr);
 
   /// Do unsubscription processing w/out udpating subscription list.
   ///  (Layered method for @c unsubscribe processing).
-  int unsubscribe_i (const ACE_INET_Addr &mcast_addr,
-                     const ACE_TCHAR *net_if = nullptr);
+  int unsubscribe_i (ACE_INET_Addr const &mcast_addr,
+                     ACE_TCHAR const *net_if = nullptr);
 
 protected:
   /// Contains common open functionality so that inheriting classes can
   /// reuse it.
-  int open_i (const ACE_INET_Addr &mcast_addr,        // Bound & sendto address.
-              const ACE_TCHAR *net_if = nullptr,      // Net interface for sends.
+  int open_i (ACE_INET_Addr const &mcast_addr,        // Bound & sendto address.
+              ACE_TCHAR const *net_if = nullptr,      // Net interface for sends.
               int reuse_addr = 1);
 
   /// Empty the dynamic subscription list.

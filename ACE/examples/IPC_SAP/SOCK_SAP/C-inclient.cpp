@@ -18,7 +18,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   struct sockaddr_in saddr;
   struct hostent *hp;
-  const ACE_TCHAR *host = argc > 1 ? argv[1] : ACE_DEFAULT_SERVER_HOST;
+  ACE_TCHAR const *host = argc > 1 ? argv[1] : ACE_DEFAULT_SERVER_HOST;
   u_short port_num =
     ACE_HTONS (argc > 2 ? ACE_OS::atoi (argv[2]) : ACE_DEFAULT_SERVER_PORT);
   int sockbufsize = argc > 3 ? ACE_OS::atoi (argv[3]) : 0;
@@ -36,11 +36,11 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   if (sockbufsize > 0)
     {
       if (ACE_OS::setsockopt (s_handle, SOL_SOCKET, SO_SNDBUF,
-                              (const char *) &sockbufsize,
+                              (char const *) &sockbufsize,
                               sizeof (sockbufsize)) != 0)
         ACE_OS::perror (ACE_TEXT("SO_SNDBUF")), ACE_OS::exit (1);
       if (ACE_OS::setsockopt (s_handle, SOL_SOCKET, SO_RCVBUF,
-                              (const char *) &sockbufsize,
+                              (char const *) &sockbufsize,
                               sizeof (sockbufsize)) != 0)
         ACE_OS::perror (ACE_TEXT("SO_RCVBUF")), ACE_OS::exit (1);
     }

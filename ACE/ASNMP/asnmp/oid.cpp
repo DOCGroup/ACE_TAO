@@ -47,7 +47,7 @@ SmiUINT32 Oid::get_syntax()
 }
 
 /// Construct an OID from its dotted string representation.
-Oid::Oid( const char * dotted_oid_string, size_t size)
+Oid::Oid( char const * dotted_oid_string, size_t size)
 {
   // can't init enum SmiValue so just memset it clean
   set_null();
@@ -80,7 +80,7 @@ Oid::Oid( const char * dotted_oid_string, size_t size)
 }
 
 /// Copy an OID.
-Oid::Oid ( const Oid &oid)
+Oid::Oid ( Oid const &oid)
   : SnmpSyntax (oid)
 {
   set_null();
@@ -101,7 +101,7 @@ Oid::Oid ( const Oid &oid)
 // constructor using raw numeric form
 //
 // copy the integer values into the private member
-Oid::Oid(const unsigned long *raw_oid, size_t oid_len)
+Oid::Oid(unsigned long const *raw_oid, size_t oid_len)
 {
   set_null();
 
@@ -139,7 +139,7 @@ Oid::~Oid()
 // free the existing oid
 // create the new oid from the string
 // return this object
-void Oid::set_data( const char *dotted_oid_string)
+void Oid::set_data( char const *dotted_oid_string)
 {
   // delete the old value
   if ( smival.value.oid.ptr ) {
@@ -159,7 +159,7 @@ void Oid::set_data( const char *dotted_oid_string)
 // free the existing oid
 // create a new one from the object passed in
 // TODO: measure perf vs memory of no realloc in case where len >= oid.len
-Oid& Oid::operator=( const Oid &oid)
+Oid& Oid::operator=( Oid const &oid)
 {
   // protect against assignment from self
   if ( this == &oid)
@@ -185,7 +185,7 @@ void Oid::init_value(const SmiLPOID srcOid, size_t len)
   OidCopy( srcOid, (SmiLPOID) &smival.value.oid, byte_counter);
 }
 
-void Oid::init_value(const unsigned long *raw_oid, size_t oid_len)
+void Oid::init_value(unsigned long const *raw_oid, size_t oid_len)
 {
   if (smival.value.oid.ptr)
     delete [] smival.value.oid.ptr;
@@ -206,7 +206,7 @@ void Oid::init_value(const unsigned long *raw_oid, size_t oid_len)
 // free up existing oid
 // make a new oid from string
 // delete allocated space
-Oid& Oid::operator+=( const char *a)
+Oid& Oid::operator+=( char const *a)
 {
   unsigned long n;
 
@@ -251,7 +251,7 @@ Oid& Oid::operator+=( const char *a)
 }
 
 /// Compare two OIDs for equality.
-bool operator==( const Oid &lhs, const Oid &rhs)
+bool operator==( Oid const &lhs, Oid const &rhs)
 {
   // ensure same len, then use left_comparison
   if (rhs.length() != lhs.length())
@@ -263,13 +263,13 @@ bool operator==( const Oid &lhs, const Oid &rhs)
 }
 
 /// Compare two OIDs for inequality.
-bool operator!=( const Oid &lhs,const Oid &rhs)
+bool operator!=( Oid const &lhs,Oid const &rhs)
 {
   return (!(lhs == rhs));
 }
 
 /// Compare two OIDs for ordering.
-bool operator<( const Oid &lhs,const Oid &rhs)
+bool operator<( Oid const &lhs,Oid const &rhs)
 {
   int result;
 
@@ -291,7 +291,7 @@ bool operator<( const Oid &lhs,const Oid &rhs)
 
 //==============[ bool operator<=( Oid &x,Oid &y) ]=======================
 // less than <= overloaded
-bool operator<=( const Oid &x,const Oid &y)
+bool operator<=( Oid const &x,Oid const &y)
 {
   if ( (x < y) || (x == y) )
     return true;
@@ -301,7 +301,7 @@ bool operator<=( const Oid &x,const Oid &y)
 
 //==============[ bool operator>( Oid &x,Oid &y) ]========================
 // greater than > overloaded
-bool operator>( const Oid &x,const Oid &y)
+bool operator>( Oid const &x,Oid const &y)
 {
   // just invert existing <=
   if (!(x<=y))
@@ -312,7 +312,7 @@ bool operator>( const Oid &x,const Oid &y)
 
 //==============[ bool operator>=( Oid &x,Oid &y) ]=======================
 // greater than >= overloaded
-bool operator>=( const Oid &x,const Oid &y)
+bool operator>=( Oid const &x,Oid const &y)
 {
   // just invert existing <
   if (!(x<y))
@@ -329,7 +329,7 @@ SmiLPOID Oid::oidval()
 }
 
 /// Set this OID from raw integer values.
-void Oid::set_data( const unsigned long *raw_oid, const size_t oid_len)
+void Oid::set_data( unsigned long const *raw_oid, size_t const oid_len)
 {
   if (smival.value.oid.len < oid_len) {
     if ( smival.value.oid.ptr) {
@@ -347,7 +347,7 @@ size_t Oid::length() const
 
 /// Trim the requested number of leftmost sub-identifiers.
 /// The allocated storage is retained for speed.
-void Oid::trim( const size_t n)
+void Oid::trim( size_t const n)
 {
   // verify that n is legal
   if ((n<=smival.value.oid.len)&&(n>0)) {
@@ -434,7 +434,7 @@ Oid& Oid::operator+=( const unsigned long i)
 // free up existing oid
 // make a new oid from string
 // delete allocated space
-Oid& Oid::operator+=( const Oid &o)
+Oid& Oid::operator+=( Oid const &o)
 {
   SmiLPUINT32 new_oid;
 
@@ -463,7 +463,7 @@ Oid& Oid::operator+=( const Oid &o)
 }
 
 /// Return this OID's dotted string representation.
-const char * Oid::to_string()
+char const * Oid::to_string()
 {
   unsigned long n;
   if (!valid())
@@ -522,7 +522,7 @@ int Oid::suboid(Oid& new_oid, size_t start, size_t how_many)
 
 //=============[Oid::StrToOid( char *string, SmiLPOID dst) ]==============
 // convert a string to an oid
-int Oid::StrToOid( const char *string, SmiLPOID dstOid, size_t& how_many)
+int Oid::StrToOid( char const *string, SmiLPOID dstOid, size_t& how_many)
 {
   size_t index = 0;
   size_t number = 0;
@@ -606,7 +606,7 @@ int Oid::OidCopy( SmiLPOID srcOid, SmiLPOID dstOid, size_t& how_many_bytes)
 
 /// Compare the requested number of leftmost sub-identifiers.
 /// Returns 0 when equal, -1 when this OID is less, and 1 when greater.
-int Oid::left_comparison( const unsigned long n, const Oid &o) const
+int Oid::left_comparison( const unsigned long n, Oid const &o) const
 {
   unsigned long z;
   unsigned long len = n;
@@ -656,7 +656,7 @@ int Oid::left_comparison( const unsigned long n, const Oid &o) const
 // returns 0, equal
 // returns -1, <
 // returns 1 , >
-int Oid::right_comparison( const unsigned long n, const Oid &o) const
+int Oid::right_comparison( const unsigned long n, Oid const &o) const
 {
    // oid to compare must have at least the same number
    // of sub-ids to comparison else the argument Oid is

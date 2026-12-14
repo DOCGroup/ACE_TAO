@@ -19,7 +19,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_SHMIOP_Endpoint::~TAO_SHMIOP_Endpoint () = default;
 
-TAO_SHMIOP_Endpoint::TAO_SHMIOP_Endpoint (const ACE_MEM_Addr &addr,
+TAO_SHMIOP_Endpoint::TAO_SHMIOP_Endpoint (ACE_MEM_Addr const &addr,
                                           int use_dotted_decimal_addresses)
   : TAO_Endpoint (TAO_TAG_SHMEM_PROFILE)
     , host_ ()
@@ -28,7 +28,7 @@ TAO_SHMIOP_Endpoint::TAO_SHMIOP_Endpoint (const ACE_MEM_Addr &addr,
   this->set (addr.get_remote_addr (), use_dotted_decimal_addresses);
 }
 
-TAO_SHMIOP_Endpoint::TAO_SHMIOP_Endpoint (const ACE_INET_Addr &addr,
+TAO_SHMIOP_Endpoint::TAO_SHMIOP_Endpoint (ACE_INET_Addr const &addr,
                                           int use_dotted_decimal_addresses)
   : TAO_Endpoint (TAO_TAG_SHMEM_PROFILE)
     , host_ ()
@@ -37,9 +37,9 @@ TAO_SHMIOP_Endpoint::TAO_SHMIOP_Endpoint (const ACE_INET_Addr &addr,
   this->set (addr, use_dotted_decimal_addresses);
 }
 
-TAO_SHMIOP_Endpoint::TAO_SHMIOP_Endpoint (const char *host,
+TAO_SHMIOP_Endpoint::TAO_SHMIOP_Endpoint (char const *host,
                                           CORBA::UShort port,
-                                          const ACE_INET_Addr &addr,
+                                          ACE_INET_Addr const &addr,
                                           CORBA::Short priority)
   : TAO_Endpoint (TAO_TAG_SHMEM_PROFILE, priority)
     , host_ ()
@@ -57,7 +57,7 @@ TAO_SHMIOP_Endpoint::TAO_SHMIOP_Endpoint ()
 {
 }
 
-TAO_SHMIOP_Endpoint::TAO_SHMIOP_Endpoint (const char *host,
+TAO_SHMIOP_Endpoint::TAO_SHMIOP_Endpoint (char const *host,
                                           CORBA::UShort port,
                                           CORBA::Short priority)
   : TAO_Endpoint (TAO_TAG_SHMEM_PROFILE)
@@ -72,7 +72,7 @@ TAO_SHMIOP_Endpoint::TAO_SHMIOP_Endpoint (const char *host,
 }
 
 int
-TAO_SHMIOP_Endpoint::set (const ACE_INET_Addr &addr,
+TAO_SHMIOP_Endpoint::set (ACE_INET_Addr const &addr,
                           int use_dotted_decimal_addresses)
 {
   char tmp_host[MAXHOSTNAMELEN + 1];
@@ -127,8 +127,8 @@ TAO_SHMIOP_Endpoint::addr_to_string (char *buffer, size_t length)
   return 0;
 }
 
-const char *
-TAO_SHMIOP_Endpoint::host (const char *h)
+char const *
+TAO_SHMIOP_Endpoint::host (char const *h)
 {
   this->host_ = h;
 
@@ -157,9 +157,9 @@ TAO_SHMIOP_Endpoint::duplicate ()
 
 
 CORBA::Boolean
-TAO_SHMIOP_Endpoint::is_equivalent (const TAO_Endpoint *other_endpoint)
+TAO_SHMIOP_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
 {
-  const TAO_SHMIOP_Endpoint *endpoint = dynamic_cast <const TAO_SHMIOP_Endpoint *>
+  TAO_SHMIOP_Endpoint const *endpoint = dynamic_cast <TAO_SHMIOP_Endpoint const *>
                                                      (other_endpoint);
 
   if (endpoint == nullptr)
@@ -192,7 +192,7 @@ TAO_SHMIOP_Endpoint::hash ()
   return this->hash_val_;
 }
 
-const ACE_INET_Addr &
+ACE_INET_Addr const &
 TAO_SHMIOP_Endpoint::object_addr () const
 {
   // The object_addr_ is initialized here, rather than at IOR decode

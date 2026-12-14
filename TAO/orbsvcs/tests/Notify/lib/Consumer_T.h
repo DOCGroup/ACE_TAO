@@ -69,8 +69,8 @@ protected:
                                          , CosNotification::QoSProperties& qos);
 
   // = NotifyPublish method
-  virtual void offer_change (const CosNotification::EventTypeSeq & added,
-        const CosNotification::EventTypeSeq & removed);
+  virtual void offer_change (CosNotification::EventTypeSeq const & added,
+        CosNotification::EventTypeSeq const & removed);
 };
 
 #include "Consumer_T.cpp"

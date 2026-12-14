@@ -70,7 +70,7 @@ namespace Test
           this->h_->send_stuff ("Testing",
                                 true);
         }
-      catch (const CORBA::COMM_FAILURE& f)
+      catch (CORBA::COMM_FAILURE const& f)
         {
           ACE_UNUSED_ARG (f);
           ACE_DEBUG ((LM_DEBUG,
@@ -81,7 +81,7 @@ namespace Test
 
           return 0;
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("Caught CORBA Exception\n");
 
@@ -210,7 +210,7 @@ namespace Test
 
         orb->destroy ();
       }
-    catch (const CORBA::Exception& ex)
+    catch (CORBA::Exception const& ex)
       {
         ex._tao_print_exception ("CORBA Exception caught\n");
         ACE_ERROR ((LM_ERROR,

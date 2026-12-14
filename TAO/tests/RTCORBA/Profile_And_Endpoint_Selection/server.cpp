@@ -17,9 +17,9 @@ static CORBA::Boolean allow_borrowing = 0;
 
 static int debug = 1;
 static int ior_file_count = 1;
-static const ACE_TCHAR *ior_file_base = ACE_TEXT ("ior");
-static const ACE_TCHAR *bands_file = ACE_TEXT ("empty_file");
-static const ACE_TCHAR *lanes_file = ACE_TEXT ("empty_file");
+static ACE_TCHAR const *ior_file_base = ACE_TEXT ("ior");
+static ACE_TCHAR const *bands_file = ACE_TEXT ("empty_file");
+static ACE_TCHAR const *lanes_file = ACE_TEXT ("empty_file");
 
 class test_i :
   public POA_test
@@ -337,7 +337,7 @@ Task::svc ()
 
       this->orb_->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;
@@ -401,7 +401,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         thread_manager.wait ();
       ACE_ASSERT (result != -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

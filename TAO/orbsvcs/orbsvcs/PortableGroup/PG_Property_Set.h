@@ -51,11 +51,11 @@ namespace TAO
   {
     using ValueMap = ACE_Hash_Map_Manager<
       ACE_CString,
-      const PortableGroup::Value *,
+      PortableGroup::Value const *,
       ACE_SYNCH_NULL_MUTEX>;
     using ValueMapIterator = ACE_Hash_Map_Iterator<
       ACE_CString,
-      const PortableGroup::Value *,
+      PortableGroup::Value const *,
       ACE_SYNCH_NULL_MUTEX>;
 
   public:
@@ -68,22 +68,22 @@ namespace TAO
      * constructor
      * @param property_set the properties to be decoded
      */
-    PG_Property_Set (const PortableGroup::Properties & property_set);
+    PG_Property_Set (PortableGroup::Properties const & property_set);
 
     /**
      * constructor with defaults
      * @param property_set the properties to be decoded
      * @param defaults a propert set decoder that supplies default values.
      */
-    PG_Property_Set (const PortableGroup::Properties & property_set,
-                     const PG_Property_Set_var & defaults);
+    PG_Property_Set (PortableGroup::Properties const & property_set,
+                     PG_Property_Set_var const & defaults);
 
     /**
      * constructor with defaults, but no properties (yet)
      * (note this is not a copy constructor)
      * @param defaults a propert set decoder that supplies default values.
      */
-    PG_Property_Set (const PG_Property_Set_var & defaults);
+    PG_Property_Set (PG_Property_Set_var const & defaults);
 
     ~PG_Property_Set ();
 
@@ -97,7 +97,7 @@ namespace TAO
      * @param pValue an out parameter to receive a pointer to the Any containing the value
      * @returns boolean true if found
      */
-    int find (const ACE_CString & key, const PortableGroup::Value *& pValue) const;
+    int find (ACE_CString const & key, PortableGroup::Value const *& pValue) const;
 
 
     /**
@@ -105,7 +105,7 @@ namespace TAO
      * Duplicate values replace previous values.
      * @param property_set the properties to be decoded
      */
-    void decode (const PortableGroup::Properties & property_set);
+    void decode (PortableGroup::Properties const & property_set);
 
     /**
      * Clear properties
@@ -113,14 +113,14 @@ namespace TAO
      */
     void clear ();
 
-    void remove (const PortableGroup::Properties & property_set);
+    void remove (PortableGroup::Properties const & property_set);
 
     /**
      * set or replace a single property
      */
     void set_property (
-      const char * name,
-      const PortableGroup::Value & value);
+      char const * name,
+      PortableGroup::Value const & value);
 
 
     /**

@@ -50,7 +50,7 @@ TAO_EndpointPolicy_ORBInitializer::register_policy_factories (
       info->register_policy_factory (EndpointPolicy::ENDPOINT_POLICY_TYPE,
                                      policy_factory.in ());
     }
-  catch (const ::CORBA::BAD_INV_ORDER& ex)
+  catch (::CORBA::BAD_INV_ORDER const& ex)
     {
       if (ex.minor () == (CORBA::OMGVMCID | 16))
         {

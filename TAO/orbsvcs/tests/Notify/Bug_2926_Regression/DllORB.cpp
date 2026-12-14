@@ -27,7 +27,7 @@ DllORB::init (int argc, ACE_TCHAR *argv[])
   try
     {
       ACE_Arg_Shifter as (argc, argv);
-      const ACE_TCHAR *currentArg = 0;
+      ACE_TCHAR const *currentArg = 0;
       while (as.is_anything_left ())
         {
           if ((currentArg = as.get_the_parameter (ACE_TEXT ("-NumThreads"))))
@@ -113,7 +113,7 @@ DllORB::init (int argc, ACE_TCHAR *argv[])
 
       mv_poaManager_->activate ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("DllORB::init: ");
     return -1;
@@ -146,7 +146,7 @@ DllORB::fini ()
 
       mv_orb_->shutdown (true);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("DllORB::fini: ");
       return -1;
@@ -168,7 +168,7 @@ DllORB::fini ()
       mv_orb_->destroy ();
       mv_orb_ = CORBA::ORB::_nil ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -224,7 +224,7 @@ int DllORB::svc ()
     {
       mv_orb_->run ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("DllORB::svc: ");
       result = 1;

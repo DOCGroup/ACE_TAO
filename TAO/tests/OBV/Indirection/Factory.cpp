@@ -95,7 +95,7 @@ ConfigValueFactory::create_for_unmarshal ()
   return ret_val;
 }
 
-ConfigValueImpl::ConfigValueImpl (const char* name, const char* value)
+ConfigValueImpl::ConfigValueImpl (char const* name, char const* value)
 {
   this->name (name);
   this->value () <<= value;

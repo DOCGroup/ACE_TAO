@@ -125,7 +125,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                       "ERROR: No response handled "));
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
@@ -267,7 +267,7 @@ wait_for_exception (CORBA::ORB_ptr orb,
           CORBA::String_var dummy =
             echo->echo_operation ("foo");
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           exception_detected = true;
         }

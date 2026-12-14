@@ -87,7 +87,7 @@ TAO::ORB_Table::find (char const * orb_id)
 }
 
 int
-TAO::ORB_Table::unbind (const char *orb_id)
+TAO::ORB_Table::unbind (char const *orb_id)
 {
   ACE_GUARD_RETURN (TAO_SYNCH_MUTEX,
                     guard,

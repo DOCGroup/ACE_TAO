@@ -36,7 +36,7 @@ public:
   virtual int handle_timeout (const ACE_Time_Value &tv,
                               const void *arg);
 
-  bool trigger_in(const ACE_Time_Value &delay);
+  bool trigger_in(ACE_Time_Value const &delay);
 
   bool timeout_triggered () { return this->timeout_triggered_; }
 
@@ -45,8 +45,8 @@ private:
   bool timeout_triggered_;
 };
 
-int TestHandler::handle_timeout (const ACE_Time_Value &,
-                                 const void *)
+int TestHandler::handle_timeout (ACE_Time_Value const &,
+                                 void const *)
 {
   ACE_DEBUG ((LM_DEBUG, "TestHandler::handle_timeout - timeout triggered\n"));
   this->timeout_triggered_ = true;
@@ -54,7 +54,7 @@ int TestHandler::handle_timeout (const ACE_Time_Value &,
   return 0;
 }
 
-bool TestHandler::trigger_in(const ACE_Time_Value &delay)
+bool TestHandler::trigger_in(ACE_Time_Value const &delay)
 {
   return -1 != this->orb_->orb_core ()->reactor ()->schedule_timer (this, 0, delay, ACE_Time_Value (0));
 }
@@ -140,7 +140,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           return 1;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

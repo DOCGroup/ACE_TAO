@@ -21,7 +21,7 @@ namespace ACE
     SessionFactoryRegistry::~SessionFactoryRegistry () = default;
 
     void SessionFactoryRegistry::register_session_factory (
-        const ACE_CString& scheme,
+        ACE_CString const& scheme,
         SessionFactory* factory)
       {
         if (factory == 0)
@@ -31,7 +31,7 @@ namespace ACE
       }
 
     SessionFactory*
-    SessionFactoryRegistry::find_session_factory (const ACE_CString& scheme)
+    SessionFactoryRegistry::find_session_factory (ACE_CString const& scheme)
       {
         SessionFactory* factory = 0;
         this->factory_map_.find (scheme, factory);
@@ -77,12 +77,12 @@ namespace ACE
 
     ACE::INet::ConnectionHolder*
     SessionFactory_Impl::create_connection (
-        const ACE::INet::ConnectionKey& key) const
+        ACE::INet::ConnectionKey const& key) const
       {
         INET_TRACE ("HTTP_SessionFactory_Impl::create_connection");
 
-        const ClientRequestHandler::HttpConnectionKey& ikey =
-            dynamic_cast<const ClientRequestHandler::HttpConnectionKey&> (key);
+        ClientRequestHandler::HttpConnectionKey const& ikey =
+            dynamic_cast<ClientRequestHandler::HttpConnectionKey const&> (key);
 
         SessionHolder_Impl* session_holder = 0;
         ACE_NEW_RETURN (session_holder,
@@ -106,7 +106,7 @@ namespace ACE
       }
 
     ClientRequestHandler::HttpConnectionKey::HttpConnectionKey (
-        const ACE_CString& host,
+        ACE_CString const& host,
         u_short port)
       : INetConnectionKey (host, port),
         proxy_connection_ (false),
@@ -115,9 +115,9 @@ namespace ACE
       }
 
     ClientRequestHandler::HttpConnectionKey::HttpConnectionKey (
-        const ACE_CString& proxy_host,
+        ACE_CString const& proxy_host,
         u_short proxy_port,
-        const ACE_CString& host,
+        ACE_CString const& host,
         u_short port)
       : INetConnectionKey (proxy_host, proxy_port),
         proxy_connection_ (true),
@@ -159,10 +159,10 @@ namespace ACE
         return k;
       }
 
-    bool ClientRequestHandler::HttpConnectionKey::equal (const ACE::INet::ConnectionKey& key) const
+    bool ClientRequestHandler::HttpConnectionKey::equal (ACE::INet::ConnectionKey const& key) const
       {
         try {
-          const HttpConnectionKey& http_key = dynamic_cast<const HttpConnectionKey&> (key);
+          HttpConnectionKey const& http_key = dynamic_cast<HttpConnectionKey const&> (key);
           return (INetConnectionKey::equal (key) &&
                     this->proxy_connection_ == http_key.is_proxy_connection () &&
                     (!this->proxy_connection_ ||
@@ -192,14 +192,14 @@ namespace ACE
       }
 
     std::istream& ClientRequestHandler::handle_open_request (
-        const ACE::INet::URL_Base& url)
+        ACE::INet::URL_Base const& url)
       {
-        const URL& http_url = dynamic_cast<const URL&> (url);
+        URL const& http_url = dynamic_cast<URL const&> (url);
         return this->handle_get_request (http_url);
       }
 
     std::istream& ClientRequestHandler::handle_get_request (
-        const URL& http_url)
+        URL const& http_url)
       {
         bool connected = false;
         if (http_url.has_proxy ())
@@ -245,11 +245,11 @@ namespace ACE
         this->release_connection ();
       }
 
-    bool ClientRequestHandler::initialize_connection (const ACE_CString& scheme,
-                                                      const ACE_CString& host,
+    bool ClientRequestHandler::initialize_connection (ACE_CString const& scheme,
+                                                      ACE_CString const& host,
                                                       u_short port,
                                                       bool proxy_conn,
-                                                      const ACE_CString& proxy_host,
+                                                      ACE_CString const& proxy_host,
                                                       u_short proxy_port)
       {
         SessionFactory* session_factory =
@@ -288,15 +288,15 @@ namespace ACE
         return true;
       }
 
-    void ClientRequestHandler::initialize_request (const URL& /*url*/, Request& /*request*/)
+    void ClientRequestHandler::initialize_request (URL const& /*url*/, Request& /*request*/)
       {
       }
 
-    void ClientRequestHandler::handle_request_error (const URL& /*url*/)
+    void ClientRequestHandler::handle_request_error (URL const& /*url*/)
       {
       }
 
-    void ClientRequestHandler::handle_connection_error (const URL& /*url*/)
+    void ClientRequestHandler::handle_connection_error (URL const& /*url*/)
       {
       }
 

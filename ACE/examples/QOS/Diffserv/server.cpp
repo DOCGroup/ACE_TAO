@@ -19,7 +19,7 @@ static u_short port1;
 class Dgram_Endpoint : public ACE_Event_Handler
 {
 public:
-  Dgram_Endpoint (const ACE_INET_Addr &local_addr);
+  Dgram_Endpoint (ACE_INET_Addr const &local_addr);
 
   // = Hook methods inherited from the <ACE_Event_Handler>.
   virtual ACE_HANDLE get_handle () const;
@@ -30,7 +30,7 @@ public:
                             ACE_Reactor_Mask close_mask);
 
   //FUZZ: disable check_for_lack_ACE_OS
-  int send (const char *buf, size_t len, const ACE_INET_Addr &);
+  int send (const char *buf, size_t len, ACE_INET_Addr const &);
   // Send the <buf> to the peer.
   //FUZZ: enable check_for_lack_ACE_OS
 
@@ -42,12 +42,12 @@ private:
 int
 Dgram_Endpoint::send (const char *buf,
                       size_t len,
-                      const ACE_INET_Addr &addr)
+                      ACE_INET_Addr const &addr)
 {
   return this->endpoint_.send (buf, len, addr);
 }
 
-Dgram_Endpoint::Dgram_Endpoint (const ACE_INET_Addr &local_addr)
+Dgram_Endpoint::Dgram_Endpoint (ACE_INET_Addr const &local_addr)
   : endpoint_ (local_addr)
 {
 }

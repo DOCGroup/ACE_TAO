@@ -24,15 +24,15 @@ public:
   virtual ~TAO_NS_Control ();
 
   /// Return the name of this control object.
-  const ACE_CString& name () const;
+  ACE_CString const& name () const;
 
   /// Execute the control object.  Only return false if the command
   /// specified is not supported.
-  virtual bool execute (const char* command) = 0;
+  virtual bool execute (char const* command) = 0;
 
 protected:
   /// Construct a control object.
-  TAO_NS_Control (const char* name);
+  TAO_NS_Control (char const* name);
 
 private:
   ACE_CString name_;

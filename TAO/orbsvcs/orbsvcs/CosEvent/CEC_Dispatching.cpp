@@ -25,7 +25,7 @@ TAO_CEC_Reactive_Dispatching::shutdown ()
 
 void
 TAO_CEC_Reactive_Dispatching::push (TAO_CEC_ProxyPushSupplier* proxy,
-                                    const CORBA::Any& event)
+                                    CORBA::Any const& event)
 {
   proxy->reactive_push_to_consumer (event);
 }
@@ -40,7 +40,7 @@ TAO_CEC_Reactive_Dispatching::push_nocopy (TAO_CEC_ProxyPushSupplier* proxy,
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
 void
 TAO_CEC_Reactive_Dispatching::invoke (TAO_CEC_ProxyPushSupplier* proxy,
-                                      const TAO_CEC_TypedEvent& typed_event)
+                                      TAO_CEC_TypedEvent const& typed_event)
 {
   proxy->reactive_invoke_to_consumer (typed_event);
 }

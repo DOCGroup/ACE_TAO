@@ -43,7 +43,7 @@ ACE_Based_Pointer<CONCRETE>::ACE_Based_Pointer (CONCRETE *initial)
 }
 
 template <class CONCRETE>
-ACE_Based_Pointer<CONCRETE>::ACE_Based_Pointer (const void *base_addr, int)
+ACE_Based_Pointer<CONCRETE>::ACE_Based_Pointer (void const *base_addr, int)
   : ACE_Based_Pointer_Basic<CONCRETE> (base_addr, 0)
 {
   ACE_TRACE ("ACE_Based_Pointer_Basic<CONCRETE>::ACE_Based_Pointer_Basic");
@@ -66,12 +66,12 @@ ACE_Based_Pointer_Basic<CONCRETE>::ACE_Based_Pointer_Basic ()
 }
 
 template <class CONCRETE>
-ACE_Based_Pointer_Basic<CONCRETE>::ACE_Based_Pointer_Basic (const void *base_addr, int)
+ACE_Based_Pointer_Basic<CONCRETE>::ACE_Based_Pointer_Basic (void const *base_addr, int)
   : target_ (0),
     base_offset_ (0)
 {
   ACE_TRACE ("ACE_Based_Pointer_Basic<CONCRETE>::ACE_Based_Pointer_Basic");
-  this->base_offset_ = (const char *) this - (const char *) base_addr;
+  this->base_offset_ = (char const *) this - (char const *) base_addr;
 }
 
 template <class CONCRETE>

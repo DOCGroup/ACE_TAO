@@ -193,7 +193,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             i, average);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught unexpected CORBA exception:");
 

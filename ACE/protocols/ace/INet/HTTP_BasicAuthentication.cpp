@@ -13,18 +13,18 @@ namespace ACE
 {
   namespace HTTP
   {
-    const char* BasicAuthentication::SCHEME = "Basic";
+    char const* BasicAuthentication::SCHEME = "Basic";
 
     BasicAuthentication::BasicAuthentication()
       {
       }
 
-    BasicAuthentication::BasicAuthentication(const ACE_CString& user, const ACE_CString& passwd)
+    BasicAuthentication::BasicAuthentication(ACE_CString const& user, ACE_CString const& passwd)
       : user_ (user), passwd_ (passwd)
       {
       }
 
-    BasicAuthentication::BasicAuthentication(const Request& request)
+    BasicAuthentication::BasicAuthentication(Request const& request)
       {
         if (request.has_credentials ())
         {
@@ -34,7 +34,7 @@ namespace ACE
           if (scheme == SCHEME)
             {
               size_t out_len = 0;
-              std::unique_ptr<ACE_Byte[]> safe_buf (ACE_Base64::decode ((const ACE_Byte*)info.c_str (),
+              std::unique_ptr<ACE_Byte[]> safe_buf (ACE_Base64::decode ((ACE_Byte const*)info.c_str (),
                                                                          &out_len));
               ACE_CString credentials ((char*)safe_buf.get (), out_len);
               ACE_CString::size_type pos = credentials.find (':');
@@ -56,7 +56,7 @@ namespace ACE
         credentials += this->passwd_;
         size_t out_len = 0;
         std::unique_ptr<ACE_Byte[]> safe_buf (
-            ACE_Base64::encode ((const ACE_Byte*)credentials.c_str (),
+            ACE_Base64::encode ((ACE_Byte const*)credentials.c_str (),
                                 credentials.length (),
                                 &out_len,
                                 false));

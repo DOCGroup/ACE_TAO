@@ -129,7 +129,7 @@ TAO_PropertySetFactory::create_constrained_propertyset (
       // All done.
       propset_ptr = new_set->_this ();
     }
-  catch (const CORBA::UserException& )
+  catch (CORBA::UserException const& )
     {
       // Release the memory.
       delete new_set;
@@ -254,7 +254,7 @@ TAO_PropertySetDefFactory::create_constrained_propertysetdef (
       // All done. Return the pointer.
       propsetdef_ptr = new_set->_this ();
     }
-  catch (const CORBA::UserException& )
+  catch (CORBA::UserException const& )
     {
       // Release the memory.
       delete new_set;
@@ -350,7 +350,7 @@ TAO_PropertySet::TAO_PropertySet (CosPropertyService::PropertyTypes const allowe
     {
       this->define_properties (allowed_properties);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("TAO_PropertySet-Constructor");
       throw;
@@ -379,7 +379,7 @@ TAO_PropertySet::TAO_PropertySet (CosPropertyService::Properties const initial_p
     {
       this->define_properties (initial_properties);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("TAO_PropertySet-Constructor");
       throw;
@@ -497,7 +497,7 @@ TAO_PropertySet::is_type_allowed (CORBA::TypeCode_ptr type)
           if (ret_val == 1)
             return 1;
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("TAO_PropertySet::is_type_allowed failed");
           return ret_val;
@@ -552,7 +552,7 @@ TAO_PropertySet::define_properties (CosPropertyService::Properties const &nprope
           this->define_property (nproperties [pi].property_name.in (),
                                  nproperties [pi].property_value);
         }
-      catch (const CosPropertyService::InvalidPropertyName& )
+      catch (CosPropertyService::InvalidPropertyName const& )
         {
           CORBA::ULong len = multi_ex.exceptions.length ();
           multi_ex.exceptions.length (len + 1);
@@ -561,7 +561,7 @@ TAO_PropertySet::define_properties (CosPropertyService::Properties const &nprope
           multi_ex.exceptions[len].failing_property_name =
             nproperties[pi].property_name;
         }
-      catch (const CosPropertyService::ConflictingProperty& )
+      catch (CosPropertyService::ConflictingProperty const& )
         {
           CORBA::ULong len = multi_ex.exceptions.length ();
           multi_ex.exceptions.length (len + 1);
@@ -570,7 +570,7 @@ TAO_PropertySet::define_properties (CosPropertyService::Properties const &nprope
           multi_ex.exceptions[len].failing_property_name =
             nproperties[pi].property_name;
         }
-      catch (const CosPropertyService::ReadOnlyProperty& )
+      catch (CosPropertyService::ReadOnlyProperty const& )
         {
           CORBA::ULong len = multi_ex.exceptions.length ();
           multi_ex.exceptions.length (len + 1);
@@ -579,7 +579,7 @@ TAO_PropertySet::define_properties (CosPropertyService::Properties const &nprope
           multi_ex.exceptions[len].failing_property_name =
             nproperties[pi].property_name;
         }
-      catch (const CosPropertyService::UnsupportedTypeCode& )
+      catch (CosPropertyService::UnsupportedTypeCode const& )
         {
           CORBA::ULong len = multi_ex.exceptions.length ();
           multi_ex.exceptions.length (len + 1);
@@ -588,7 +588,7 @@ TAO_PropertySet::define_properties (CosPropertyService::Properties const &nprope
           multi_ex.exceptions[len].failing_property_name =
             nproperties[pi].property_name;
         }
-      catch (const CosPropertyService::UnsupportedProperty& )
+      catch (CosPropertyService::UnsupportedProperty const& )
          {
            CORBA::ULong len = multi_ex.exceptions.length ();
            multi_ex.exceptions.length (len + 1);
@@ -597,7 +597,7 @@ TAO_PropertySet::define_properties (CosPropertyService::Properties const &nprope
            multi_ex.exceptions[len].failing_property_name =
              nproperties[pi].property_name;
          }
-       catch (const CORBA::SystemException& )
+       catch (CORBA::SystemException const& )
          {
            throw;
          }
@@ -931,7 +931,7 @@ TAO_PropertySet::delete_properties (CosPropertyService::PropertyNames const &pro
           // Delete this property.
           this->delete_property (property_names[pi]);
         }
-      catch (const CosPropertyService::InvalidPropertyName& )
+      catch (CosPropertyService::InvalidPropertyName const& )
         {
           // Put this exception in the multiple exception.
           CORBA::ULong len = multi_ex.exceptions.length ();
@@ -941,7 +941,7 @@ TAO_PropertySet::delete_properties (CosPropertyService::PropertyNames const &pro
           multi_ex.exceptions[len].failing_property_name =
             property_names[pi];
         }
-      catch (const CosPropertyService::PropertyNotFound& )
+      catch (CosPropertyService::PropertyNotFound const& )
         {
           // Put this exception in the multiple exception.
           CORBA::ULong len = multi_ex.exceptions.length ();
@@ -951,7 +951,7 @@ TAO_PropertySet::delete_properties (CosPropertyService::PropertyNames const &pro
           multi_ex.exceptions[len].failing_property_name =
             property_names[pi];
         }
-      catch (const CosPropertyService::FixedProperty& )
+      catch (CosPropertyService::FixedProperty const& )
         {
           // Put this exception in the multiple exception.
           CORBA::ULong len = multi_ex.exceptions.length ();
@@ -961,7 +961,7 @@ TAO_PropertySet::delete_properties (CosPropertyService::PropertyNames const &pro
           multi_ex.exceptions[len].failing_property_name =
             property_names[pi];
         }
-      catch (const CORBA::SystemException& )
+      catch (CORBA::SystemException const& )
         {
           // We cant afford to get this. Throw this.
           throw;
@@ -1045,7 +1045,7 @@ TAO_PropertySetDef::TAO_PropertySetDef (CosPropertyService::PropertyTypes const 
     {
       this->define_properties_with_modes (allowed_property_defs);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       throw;
     }
@@ -1187,7 +1187,7 @@ TAO_PropertySetDef::define_properties_with_modes (CosPropertyService::PropertyDe
                                            property_defs[i].property_value,
                                            property_defs[i].property_mode);
         }
-      catch (const CosPropertyService::InvalidPropertyName& )
+      catch (CosPropertyService::InvalidPropertyName const& )
         {
           CORBA::ULong len = multi_ex.exceptions.length ();
           multi_ex.exceptions.length (len + 1);
@@ -1196,7 +1196,7 @@ TAO_PropertySetDef::define_properties_with_modes (CosPropertyService::PropertyDe
           multi_ex.exceptions[len].failing_property_name =
             property_defs[i].property_name;
         }
-      catch (const CosPropertyService::ConflictingProperty& )
+      catch (CosPropertyService::ConflictingProperty const& )
         {
           CORBA::ULong len = multi_ex.exceptions.length ();
           multi_ex.exceptions.length (len + 1);
@@ -1205,7 +1205,7 @@ TAO_PropertySetDef::define_properties_with_modes (CosPropertyService::PropertyDe
           multi_ex.exceptions[len].failing_property_name =
             property_defs[i].property_name;
         }
-      catch (const CosPropertyService::ReadOnlyProperty& )
+      catch (CosPropertyService::ReadOnlyProperty const& )
         {
           CORBA::ULong len = multi_ex.exceptions.length ();
           multi_ex.exceptions.length (len + 1);
@@ -1214,7 +1214,7 @@ TAO_PropertySetDef::define_properties_with_modes (CosPropertyService::PropertyDe
           multi_ex.exceptions[len].failing_property_name =
             property_defs[i].property_name;
         }
-      catch (const CosPropertyService::UnsupportedTypeCode& )
+      catch (CosPropertyService::UnsupportedTypeCode const& )
         {
           CORBA::ULong len = multi_ex.exceptions.length ();
           multi_ex.exceptions.length (len + 1);
@@ -1223,7 +1223,7 @@ TAO_PropertySetDef::define_properties_with_modes (CosPropertyService::PropertyDe
           multi_ex.exceptions[len].failing_property_name =
             property_defs[i].property_name;
         }
-      catch (const CosPropertyService::UnsupportedProperty& )
+      catch (CosPropertyService::UnsupportedProperty const& )
          {
            CORBA::ULong len = multi_ex.exceptions.length ();
            multi_ex.exceptions.length (len + 1);
@@ -1232,7 +1232,7 @@ TAO_PropertySetDef::define_properties_with_modes (CosPropertyService::PropertyDe
            multi_ex.exceptions[len].failing_property_name =
              property_defs[i].property_name;
          }
-      catch (const CosPropertyService::UnsupportedMode& )
+      catch (CosPropertyService::UnsupportedMode const& )
         {
           CORBA::ULong len = multi_ex.exceptions.length ();
           multi_ex.exceptions.length (len + 1);
@@ -1241,7 +1241,7 @@ TAO_PropertySetDef::define_properties_with_modes (CosPropertyService::PropertyDe
           multi_ex.exceptions[len].failing_property_name =
             property_defs[i].property_name;
         }
-      catch (const CORBA::SystemException& )
+      catch (CORBA::SystemException const& )
         {
           throw;
         }
@@ -1319,7 +1319,7 @@ TAO_PropertySetDef::get_property_modes (CosPropertyService::PropertyNames const 
           property_modes[i].property_name = property_names[i];
           property_modes[i].property_mode = mode;
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           // Return value becomes false.
           ret = 1;
@@ -1446,7 +1446,7 @@ TAO_PropertySetDef::set_property_modes (CosPropertyService::PropertyModes const 
           this->set_property_mode (property_modes[i].property_name,
                                    property_modes[i].property_mode);
         }
-      catch (const CosPropertyService::PropertyNotFound& )
+      catch (CosPropertyService::PropertyNotFound const& )
         {
           // Put this exception in the multiple exception.
           CORBA::ULong len = multi_ex.exceptions.length ();
@@ -1456,7 +1456,7 @@ TAO_PropertySetDef::set_property_modes (CosPropertyService::PropertyModes const 
           multi_ex.exceptions[len].failing_property_name =
             property_modes[i].property_name;
         }
-      catch (const CosPropertyService::InvalidPropertyName& )
+      catch (CosPropertyService::InvalidPropertyName const& )
         {
           // Put this exception in the multiple exception.
           CORBA::ULong len = multi_ex.exceptions.length ();
@@ -1466,7 +1466,7 @@ TAO_PropertySetDef::set_property_modes (CosPropertyService::PropertyModes const 
           multi_ex.exceptions[len].failing_property_name =
             property_modes[i].property_name;
         }
-      catch (const CosPropertyService::UnsupportedMode& )
+      catch (CosPropertyService::UnsupportedMode const& )
         {
           // Put this exception in the multiple exception.
           CORBA::ULong len = multi_ex.exceptions.length ();
@@ -1476,7 +1476,7 @@ TAO_PropertySetDef::set_property_modes (CosPropertyService::PropertyModes const 
           multi_ex.exceptions[len].failing_property_name =
             property_modes[i].property_name;
         }
-      catch (const CORBA::SystemException& )
+      catch (CORBA::SystemException const& )
         {
           throw;
         }

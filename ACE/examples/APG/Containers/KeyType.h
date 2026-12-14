@@ -5,7 +5,7 @@
 class KeyType
 {
 public:
-  friend bool operator == (const KeyType&, const KeyType&);
+  friend bool operator == (KeyType const&, KeyType const&);
 
   KeyType () = default;
   KeyType (int i) : val_(i) {}
@@ -19,7 +19,7 @@ private:
   int val_ {};
 };
 
-bool operator == (const KeyType& a, const KeyType& b)
+bool operator == (KeyType const& a, KeyType const& b)
 {
   return (a.val_ == b.val_);
 }

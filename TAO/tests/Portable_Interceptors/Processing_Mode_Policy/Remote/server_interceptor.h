@@ -49,7 +49,7 @@ public:
   static CORBA::ULong server_interceptor_check_;
 
 private:
-  const char *myname_;
+  char const *myname_;
 };
 
 #if defined (_MSC_VER)

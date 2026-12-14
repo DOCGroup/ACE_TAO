@@ -15,13 +15,13 @@ TAO_Notify_Tests_Application_Command::TAO_Notify_Tests_Application_Command ()
 
 TAO_Notify_Tests_Application_Command::~TAO_Notify_Tests_Application_Command () = default;
 
-const char*
+char const*
 TAO_Notify_Tests_Application_Command::get_name ()
 {
   return TAO_Notify_Tests_Application_Command::name ();
 }
 
-const char*
+char const*
 TAO_Notify_Tests_Application_Command::name ()
 {
   return TAO_Notify_Tests_Name::application_command;

@@ -11,7 +11,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-CORBA::Environment::Environment (const CORBA::Environment& rhs)
+CORBA::Environment::Environment (CORBA::Environment const& rhs)
   : exception_ (nullptr)
   , previous_ (nullptr)
 {
@@ -27,7 +27,7 @@ CORBA::Environment::Environment (TAO_ORB_Core* orb_core)
 }
 
 CORBA::Environment&
-CORBA::Environment::operator= (const CORBA::Environment& rhs)
+CORBA::Environment::operator= (CORBA::Environment const& rhs)
 {
   CORBA::Environment tmp (rhs);
   {
@@ -136,7 +136,7 @@ CORBA::Environment::exception_type () const
   // are system exceptions ... except for a couple that are related to
   // TypeCodes.
 
-  const char *id = this->exception_->_rep_id ();
+  char const *id = this->exception_->_rep_id ();
 
   if ((ACE_OS::strncmp (id,
                         sysex_prefix,
@@ -149,7 +149,7 @@ CORBA::Environment::exception_type () const
     return CORBA::USER_EXCEPTION;
 }
 
-const char*
+char const*
 CORBA::Environment::exception_id () const
 {
   if (this->exception_ == nullptr)
@@ -162,12 +162,12 @@ CORBA::Environment::exception_id () const
 // standard I/O stream passed as a parameter.
 
 void
-CORBA::Environment::print_exception (const char *info,
+CORBA::Environment::print_exception (char const *info,
                                      FILE *) const
 {
   if (this->exception_)
     {
-      const char *id = this->exception_->_rep_id ();
+      char const *id = this->exception_->_rep_id ();
 
       TAOLIB_ERROR ((LM_ERROR,
                   ACE_TEXT ("TAO: (%P|%t) EXCEPTION, %C\n"),

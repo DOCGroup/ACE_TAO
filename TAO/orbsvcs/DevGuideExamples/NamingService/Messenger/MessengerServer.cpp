@@ -33,7 +33,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     try {
       CORBA::Object_var dummy = root->resolve( name );
     }
-    catch(const CosNaming::NamingContext::NotFound&) {
+    catch(CosNaming::NamingContext::NotFound const&) {
       CosNaming::NamingContext_var dummy = root->bind_new_context( name );
     }
 

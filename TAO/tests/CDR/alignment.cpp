@@ -63,7 +63,7 @@ int ACE_TMAIN (int, ACE_TCHAR *[])
                       "ERROR: mismatched doubles,"
                       " got %f, expected %f\n",
                       read_dbl, dbl));
-          for (const ACE_Message_Block *j = cdr.begin ();
+          for (ACE_Message_Block const *j = cdr.begin ();
                j != cdr.end ();
                j = j->cont ())
             {

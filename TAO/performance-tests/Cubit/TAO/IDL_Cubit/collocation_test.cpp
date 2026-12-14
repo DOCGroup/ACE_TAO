@@ -22,7 +22,7 @@ struct Barriers
   ACE_Barrier client_fini_;
 };
 
-static const ACE_TCHAR *server_cmd = 0;
+static ACE_TCHAR const *server_cmd = 0;
 
 void *
 svr_worker (void *arg)
@@ -69,7 +69,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("s:c:"));
   int c = -1;
-  const ACE_TCHAR *client_cmd = 0;
+  ACE_TCHAR const *client_cmd = 0;
 
   while ((c = get_opts ()) != -1)
     switch (c)

@@ -2,7 +2,7 @@
 #include "ExtraC.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 
 int fail = 0;
 int pretest = 0;
@@ -251,7 +251,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                           desc.in ()));
             test->op1 ("case4", v3.in (), ov3.out (), desc.inout ());
           }
-        catch (const CORBA::MARSHAL&)
+        catch (CORBA::MARSHAL const&)
           {
             if (verbose)
               ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("passed\n")));
@@ -477,7 +477,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       else
         ACE_DEBUG ((LM_DEBUG, "(%P|%t) client: test passed\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

@@ -63,7 +63,7 @@ static void TestGenAddr()
   GenAddress ga8(ip); // Address conversion
   ACE_ASSERT(ga8.valid() == 1);
 
-  const char *ptr = (const char *)ga8;
+  char const *ptr = (char const *)ga8;
 
   ACE_ASSERT(ga1 != 0);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) GenAddress:ga1(\"1.2.3.4\") [%s]\n",
@@ -169,7 +169,7 @@ static void TestIpAddress()
 
   // other routines
   int status = 1;
-  const char *ptr = ia5.resolve_hostname(status);
+  char const *ptr = ia5.resolve_hostname(status);
   ACE_ASSERT(status == 0);
   ACE_ASSERT(ptr != 0);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpAddress:ia5.resolve_hostname():(\"\") [%s]\n",
@@ -182,7 +182,7 @@ static void TestIpAddress()
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpAddress:ia3.resolve_hostname()(\"localhost\") [%s]\n",
     ptr));
 
-   ptr = (const char *)ia5;
+   ptr = (char const *)ia5;
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpAddress:(const char *)(\"255.255.255.255\") [%s]\n",
     ptr));
 
@@ -251,7 +251,7 @@ static void TestNetbiosAddress()
 
   n1 = n4;
   ACE_ASSERT(n1 == n4);
-  ACE_ASSERT(ACE_OS::strcmp((const char *)n1, (const char *)n4) == 0);
+  ACE_ASSERT(ACE_OS::strcmp((char const *)n1, (char const *)n4) == 0);
 
   n1.set_service_type(nb_server);
   ACE_ASSERT(nb_server == n1.get_service_type());
@@ -349,7 +349,7 @@ static void TestIpxAddress()
   ACE_ASSERT(mac.valid() == 1);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpxAddress:xa4:get_hostid(\"01:23:45:67:89:ab\") [%s]\n", mac.to_string()));
 
-  const char *ptr = (const char *)xa7;
+  char const *ptr = (char const *)xa7;
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) IpxAddress:xa7-ptr(\"01234567-012345-6789AB\") [%s]\n", ptr));
 }
 
@@ -416,7 +416,7 @@ static void TestMacAddress()
     ma4.to_string()));
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) MacAddress:ma5(\"\") [%s]\n",
     ma5.to_string()));
-  const char * ptr = (const char *)ma5;
+  char const * ptr = (char const *)ma5;
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) MacAddress:ma5(\"\") [%s]\n",
     ptr));
 
@@ -516,7 +516,7 @@ static void TestUdpAddress()
   ua1.set_port(333);
   ACE_ASSERT(ua1.get_port() == 333);
   ACE_DEBUG ((LM_DEBUG, "(%P|%t) UdpAddress:ua1.set_port()(\"333\") [%s]\n",
-    (const char *)ua1));
+    (char const *)ua1));
 }
 
 int

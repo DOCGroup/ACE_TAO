@@ -93,7 +93,7 @@ Timer_Queue_Test_Driver<TQ, RECEIVER, ACTION>::read_input (char *buf, size_t buf
 // Parse the input and executes the corresponding operation
 
 template <class TQ, class RECEIVER, class ACTION> int
-Timer_Queue_Test_Driver<TQ, RECEIVER, ACTION>::parse_commands (const char *buf)
+Timer_Queue_Test_Driver<TQ, RECEIVER, ACTION>::parse_commands (char const *buf)
 {
   int option;
 
