@@ -14,10 +14,7 @@ public:
   using RecordValueType = RV;
 
 private:
-  using Map_ = ACE_RB_Tree<RecordIdType,
-                           RecordValueType,
-                           ACE_Less_Than<RecordIdType>,
-                           ACE_Null_Mutex>;
+  using Map_ = ACE_RB_Tree<RecordIdType, RecordValueType, ACE_Less_Than<RecordIdType>, ACE_Null_Mutex>;
 
 public:
   class Duplicate {};

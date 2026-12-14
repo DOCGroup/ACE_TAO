@@ -56,8 +56,7 @@ Control::join (Federated_Test::Peer_ptr peer)
   ACE_Utils::Auto_Functor<CORBA::ORB,ORB_Shutdown> orb_shutdown (this->orb_.in ());
 
   /// Automatically shutdown the peers
-  using Peer_Shutdown = ACE_Utils::Auto_Functor<Federated_Test::Peer,
-                                                Shutdown<Federated_Test::Peer>>;
+  using Peer_Shutdown = ACE_Utils::Auto_Functor<Federated_Test::Peer, Shutdown<Federated_Test::Peer>>;
   std::unique_ptr<Peer_Shutdown[]> peer_shutdown =
     std::make_unique<Peer_Shutdown[]> (this->peers_count_);
 

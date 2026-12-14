@@ -26,11 +26,9 @@ inline RtecScheduler::Period_t time_val_to_period (ACE_Time_Value const &tv)
 
 int parse_args (int argc, ACE_TCHAR *argv[], std::string &sched_type);
 
-using RECONFIG_RMS_SCHED_TYPE =
-  TAO_Reconfig_Scheduler<TAO_RMS_FAIR_Reconfig_Sched_Strategy, TAO_SYNCH_MUTEX>;
+using RECONFIG_RMS_SCHED_TYPE = TAO_Reconfig_Scheduler<TAO_RMS_FAIR_Reconfig_Sched_Strategy, TAO_SYNCH_MUTEX>;
 
-using RECONFIG_MUF_SCHED_TYPE =
-  TAO_Reconfig_Scheduler<TAO_MUF_FAIR_Reconfig_Sched_Strategy, TAO_SYNCH_MUTEX>;
+using RECONFIG_MUF_SCHED_TYPE = TAO_Reconfig_Scheduler<TAO_MUF_FAIR_Reconfig_Sched_Strategy, TAO_SYNCH_MUTEX>;
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])

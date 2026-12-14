@@ -79,9 +79,7 @@ private:
   PortableServer::POA_var poa_;
 
   using Account_i_var = TAO_Intrusive_Ref_Count_Handle<Account_i>;
-  using MAP_MANAGER_TYPE = ACE_Hash_Map_Manager<ACE_CString,
-                                                Account_i_var,
-                                                ACE_Null_Mutex>;
+  using MAP_MANAGER_TYPE = ACE_Hash_Map_Manager<ACE_CString, Account_i_var, ACE_Null_Mutex>;
 
   /**
    * Calls to @c open will create a new instance of @c Account_i and
