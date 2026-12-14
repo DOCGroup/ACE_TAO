@@ -358,7 +358,7 @@ TAO_ECG_CDR_Message_Receiver::handle_input (
 }
 
 int
-TAO_ECG_CDR_Message_Receiver::mark_received (const ACE_INET_Addr &from,
+TAO_ECG_CDR_Message_Receiver::mark_received (ACE_INET_Addr const &from,
                                              CORBA::ULong request_id)
 {
   // ACE_GUARD_RETURN (ACE_Lock, guard, *this->lock_, -1);
@@ -395,8 +395,8 @@ TAO_ECG_CDR_Message_Receiver::mark_received (const ACE_INET_Addr &from,
 
 int
 TAO_ECG_CDR_Message_Receiver::process_fragment (
-                                   const ACE_INET_Addr &from,
-                                   const Mcast_Header &header,
+                                   ACE_INET_Addr const &from,
+                                   Mcast_Header const &header,
                                    char * data_buf,
                                    TAO_ECG_CDR_Processor *cdr_processor)
 {
@@ -478,7 +478,7 @@ TAO_ECG_CDR_Message_Receiver::process_fragment (
 }
 
 TAO_ECG_CDR_Message_Receiver::Request_Map::ENTRY*
-TAO_ECG_CDR_Message_Receiver::get_source_entry (const ACE_INET_Addr &from)
+TAO_ECG_CDR_Message_Receiver::get_source_entry (ACE_INET_Addr const &from)
 {
   // Get the entry for <from> from the <request_map_>.
   Request_Map::ENTRY * entry = nullptr;

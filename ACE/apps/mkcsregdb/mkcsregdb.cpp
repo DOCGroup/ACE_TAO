@@ -24,13 +24,13 @@ class csdb_generator : public ACE_Codeset_Registry
 {
 public:
   csdb_generator ();
-  int read_from (const char *source);
-  int init_output (const char *srcfile);
+  int read_from (char const *source);
+  int init_output (char const *srcfile);
   int write_entry ();
-  int fini_output (const char *target);
+  int fini_output (char const *target);
   int read_line ();
   void write_dummy_entry();
-  void fail(const char *msg);
+  void fail(char const *msg);
 private:
   static const char * tags_[];
   static int max_line_;
@@ -47,7 +47,7 @@ private:
 };
 
 int csdb_generator::max_line_ = 1024;
-const char * csdb_generator::tags_[] = {
+char const * csdb_generator::tags_[] = {
   "start",
   "end",
   "description ",
@@ -72,7 +72,7 @@ csdb_generator::csdb_generator ()
 }
 
 void
-csdb_generator::fail (const char *msg)
+csdb_generator::fail (char const *msg)
 {
   ACE_ERROR ((LM_ERROR,"Error, line %d: %s\n",linecounter_,msg));
   ACE_OS::fclose (outf_);
@@ -124,7 +124,7 @@ csdb_generator::read_line()
 }
 
 int
-csdb_generator::read_from (const char *srcfile)
+csdb_generator::read_from (char const *srcfile)
 {
   inf_ = new ifstream(srcfile);
   char *ptr;
@@ -218,7 +218,7 @@ csdb_generator::read_from (const char *srcfile)
 }
 
 int
-csdb_generator::init_output (const char *srcfile)
+csdb_generator::init_output (char const *srcfile)
 {
   ACE_stat buf;
   if (ACE_OS::stat (srcfile,&buf) != 0)
@@ -295,7 +295,7 @@ csdb_generator::write_dummy_entry()
 }
 
 int
-csdb_generator::fini_output (const char *tgt)
+csdb_generator::fini_output (char const *tgt)
 {
   char *target = new char [ACE_OS::strlen(ace_src_) + ACE_OS::strlen(tgt) + 6];
   ACE_OS::sprintf (target,"%s/ace/%s",ace_src_,tgt);

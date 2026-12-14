@@ -12,7 +12,7 @@
 #include "ace/OS_NS_unistd.h"
 
 static u_short LOGGER_PORT = ACE_DEFAULT_SERVER_PORT;
-static const ACE_TCHAR *const LOGGER_HOST = ACE_DEFAULT_SERVER_HOST;
+static ACE_TCHAR const *const LOGGER_HOST = ACE_DEFAULT_SERVER_HOST;
 static constexpr int MAX_ITERATIONS = 10;
 
 int
@@ -39,7 +39,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_OS::sprintf (buf, ACE_TEXT ("message = %d\n"), i + 1);
       log_record.msg_data (buf);
 
-      const size_t max_payload_size =
+      size_t const max_payload_size =
         4 // type()
         + 8 // timestamp
         + 4 // process id

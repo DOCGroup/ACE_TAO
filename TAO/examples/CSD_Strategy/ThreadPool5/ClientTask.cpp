@@ -83,7 +83,7 @@ ClientTask::svc()
         this->foo_->op5();
         ACE_DEBUG((LM_DEBUG, "(%P|%t) ===> No exception raised from op5().  :-(\n"));
       }
-      catch (const FooException& )
+      catch (FooException const& )
       {
         ACE_DEBUG((LM_DEBUG,
                    "(%P|%t) ===> Caught FooException - as expected.\n"));
@@ -170,7 +170,7 @@ ClientTask::svc()
     ACE_DEBUG((LM_DEBUG,
                "(%P|%t) ClientTask::svc - Back from foo->done()\n"));
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
      ex._tao_print_exception ("Caught exception in ClientTask::svc:");
   }
@@ -217,7 +217,7 @@ ClientTask::validate_connection ()
 #endif /* TAO_HAS_MESSAGING == 1 */
           return true;
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
         }
     }

@@ -27,7 +27,7 @@ Client_Worker::validate_connection ()
             ACE_DEBUG (( LM_DEBUG,
                          "******** VALIDATED *******\n"));
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
         }
    }
@@ -52,7 +52,7 @@ Client_Worker::svc ()
                          i));
          }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Client_Worker : Exception Raised");
     }

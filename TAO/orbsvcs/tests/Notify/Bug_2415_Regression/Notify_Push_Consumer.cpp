@@ -48,7 +48,7 @@ Notify_Push_Consumer::_connect (
 
 void
 Notify_Push_Consumer::push_structured_event (
-  const CosNotification::StructuredEvent& event)
+  CosNotification::StructuredEvent const& event)
 {
   messages_received_++;
   ACE_DEBUG((LM_DEBUG, "{%d} domain = %s\n", messages_received_,

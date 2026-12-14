@@ -38,7 +38,7 @@ ACEXML_URL_Addr::addr_to_string (ACEXML_Char *s,
     }
 }
 
-const ACEXML_Char *
+ACEXML_Char const *
 ACEXML_URL_Addr::addr_to_string (int ipaddr_format)
 {
   size_t size = this->calculate_length (ipaddr_format);
@@ -61,7 +61,7 @@ ACEXML_URL_Addr::addr_to_string (int ipaddr_format)
 
 #if defined (ACE_USES_WCHAR)
 int
-ACEXML_URL_Addr::string_to_addr (const char* s,
+ACEXML_URL_Addr::string_to_addr (char const* s,
                                  int address_family)
 {
   return this->string_to_addr (ACE_TEXT_CHAR_TO_TCHAR (s), address_family);
@@ -69,20 +69,20 @@ ACEXML_URL_Addr::string_to_addr (const char* s,
 #endif /* ACE_USES_WCHAR */
 
 int
-ACEXML_URL_Addr::string_to_addr (const ACEXML_Char* s,
+ACEXML_URL_Addr::string_to_addr (ACEXML_Char const* s,
                                  int /*address_family */)
 {
   if (s == 0)
     return -1;
 
-  const ACEXML_Char* http = ACE_TEXT ("http://");
+  ACEXML_Char const* http = ACE_TEXT ("http://");
   size_t http_len = ACE_OS::strlen (http);
 
   // Check validity of URL
   if (ACE_OS::strncmp (http, s, http_len) != 0)
     ACE_ERROR_RETURN ((LM_ERROR, ACE_TEXT ("Invalid URL %s\n"), s), -1);
 
-  const ACEXML_Char* url = 0;
+  ACEXML_Char const* url = 0;
   // Get the host name
   for (url = s + http_len; *url != '\0' && *url != ':' && *url != '/'; ++url)
     ;
@@ -112,7 +112,7 @@ ACEXML_URL_Addr::string_to_addr (const ACEXML_Char* s,
     return -1;
 
   // Get the path name
-  const ACEXML_Char* path_name = 0;
+  ACEXML_Char const* path_name = 0;
   if (*url == '\0')
     path_name = ACE_TEXT ("/");
   else
@@ -122,7 +122,7 @@ ACEXML_URL_Addr::string_to_addr (const ACEXML_Char* s,
   return result;
 }
 
-ACEXML_URL_Addr::ACEXML_URL_Addr (const ACEXML_URL_Addr &addr)
+ACEXML_URL_Addr::ACEXML_URL_Addr (ACEXML_URL_Addr const &addr)
   : ACE_INET_Addr (),
     path_name_ (0),
     addr_string_ (0),
@@ -135,7 +135,7 @@ ACEXML_URL_Addr::ACEXML_URL_Addr (const ACEXML_URL_Addr &addr)
 }
 
 int
-ACEXML_URL_Addr::set (const ACEXML_URL_Addr &addr)
+ACEXML_URL_Addr::set (ACEXML_URL_Addr const &addr)
 {
   ACE_OS::free (this->path_name_);
   ACE_OS::free (this->addr_string_);
@@ -156,8 +156,8 @@ ACEXML_URL_Addr::set (const ACEXML_URL_Addr &addr)
     }
 }
 
-ACEXML_URL_Addr::ACEXML_URL_Addr (const ACEXML_Char *host_name,
-                            const ACEXML_Char *path_name,
+ACEXML_URL_Addr::ACEXML_URL_Addr (ACEXML_Char const *host_name,
+                            ACEXML_Char const *path_name,
                             unsigned short port)
   : ACE_INET_Addr (port, host_name),
     path_name_ (ACE_OS::strdup (path_name)),

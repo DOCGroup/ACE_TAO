@@ -19,9 +19,9 @@
 #include "ace/OS_NS_fcntl.h"
 #include "ace/OS_NS_unistd.h"
 
-static const ACE_TCHAR *iorfile = 0;
-static const ACE_TCHAR *filename = ACE_TEXT ("test");
-static const ACE_TCHAR *message = ACE_TEXT ("POA rules!!");
+static ACE_TCHAR const *iorfile = 0;
+static ACE_TCHAR const *filename = ACE_TEXT ("test");
+static ACE_TCHAR const *message = ACE_TEXT ("POA rules!!");
 
 static int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -133,7 +133,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught in main");
       return -1;

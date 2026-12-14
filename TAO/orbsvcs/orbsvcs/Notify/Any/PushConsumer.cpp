@@ -76,12 +76,12 @@ TAO_Notify_PushConsumer::init (CosEventComm::PushConsumer_ptr push_consumer)
         //--cj end
       }
   }
-  catch (const CORBA::TRANSIENT& ex)
+  catch (CORBA::TRANSIENT const& ex)
     {
       ex._tao_print_exception ("Got a TRANSIENT in NS_PushConsumer::init");
       ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t) got it for NS_PushConsumer %@\n", this));
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       // _narrow failed which probably means the interface is CosEventComm type.
     }
@@ -95,7 +95,7 @@ TAO_Notify_PushConsumer::release ()
 }
 
 void
-TAO_Notify_PushConsumer::push (const CORBA::Any& payload)
+TAO_Notify_PushConsumer::push (CORBA::Any const& payload)
 {
   //--cj verify dispatching ORB
   if (TAO_debug_level >= 10) {
@@ -109,7 +109,7 @@ TAO_Notify_PushConsumer::push (const CORBA::Any& payload)
 }
 
 void
-TAO_Notify_PushConsumer::push (const CosNotification::StructuredEvent& event)
+TAO_Notify_PushConsumer::push (CosNotification::StructuredEvent const& event)
 {
   CORBA::Any any;
 
@@ -121,7 +121,7 @@ TAO_Notify_PushConsumer::push (const CosNotification::StructuredEvent& event)
 
 /// Push a batch of events to this consumer.
 void
-TAO_Notify_PushConsumer::push (const CosNotification::EventBatch& event)
+TAO_Notify_PushConsumer::push (CosNotification::EventBatch const& event)
 {
   ACE_ASSERT(false);
   ACE_UNUSED_ARG (event);
@@ -136,9 +136,9 @@ TAO_Notify_PushConsumer::get_ior () const
   try
     {
       CORBA::String_var ior = orb->object_to_string(this->push_consumer_.in());
-      result = static_cast<const char*> (ior.in ());
+      result = static_cast<char const*> (ior.in ());
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       result.fast_clear();
     }

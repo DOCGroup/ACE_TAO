@@ -50,7 +50,7 @@ class Prime_Scheduler : public ACE_Task_Base
   friend class Method_Request_name;
   friend class Method_Request_end;
 public:
-  Prime_Scheduler (const ACE_TCHAR *,
+  Prime_Scheduler (ACE_TCHAR const *,
                    Prime_Scheduler * = nullptr);
 
   //FUZZ: disable check_for_lack_ACE_OS
@@ -66,7 +66,7 @@ public:
   /// @name Active Object proxy methods
   /// @{
   ACE_Future<u_long> work (u_long param, int count = 1);
-  ACE_Future<const ACE_TCHAR*> name ();
+  ACE_Future<ACE_TCHAR const*> name ();
   void end ();
   /// @}
 
@@ -78,7 +78,7 @@ protected:
   /// @name Servant methods
   /// @{
   u_long work_i (u_long, int);
-  const ACE_TCHAR *name_i ();
+  ACE_TCHAR const *name_i ();
   /// @}
 
 private:
@@ -159,7 +159,7 @@ class Method_Request_name : public ACE_Method_Request
 {
 public:
   Method_Request_name (Prime_Scheduler *,
-                       ACE_Future<const ACE_TCHAR*> &);
+                       ACE_Future<ACE_TCHAR const*> &);
   ~Method_Request_name () override;
 
   /// This is the entry point into the Active Object method.
@@ -167,11 +167,11 @@ public:
 
 private:
   Prime_Scheduler *scheduler_;
-  ACE_Future<const ACE_TCHAR*> future_result_;
+  ACE_Future<ACE_TCHAR const*> future_result_;
 };
 
 Method_Request_name::Method_Request_name (Prime_Scheduler *new_scheduler,
-                                          ACE_Future<const ACE_TCHAR*> &new_result)
+                                          ACE_Future<ACE_TCHAR const*> &new_result)
   : scheduler_ (new_scheduler),
     future_result_ (new_result)
 {
@@ -224,7 +224,7 @@ Method_Request_end::call ()
   return -1;
 }
 
-Prime_Scheduler::Prime_Scheduler (const ACE_TCHAR *newname,
+Prime_Scheduler::Prime_Scheduler (ACE_TCHAR const *newname,
                                   Prime_Scheduler *new_scheduler)
   : scheduler_ (new_scheduler)
 {
@@ -311,13 +311,13 @@ Prime_Scheduler::work_i (u_long param,
   return ACE::is_prime (param, 2, param / 2);
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 Prime_Scheduler::name_i ()
 {
   return this->name_;
 }
 
-ACE_Future<const ACE_TCHAR *>
+ACE_Future<ACE_TCHAR const *>
 Prime_Scheduler::name ()
 {
   if (this->scheduler_)
@@ -325,7 +325,7 @@ Prime_Scheduler::name ()
     return this->scheduler_->name ();
   else
     {
-      ACE_Future<const ACE_TCHAR*> new_future;
+      ACE_Future<ACE_TCHAR const*> new_future;
 
       // @@ What happens if new fails here?
       this->activation_queue_.enqueue
@@ -362,8 +362,8 @@ static int n_loops = 100;
 using u_long_key = ACE_Future_Rep<u_long> *;
 using u_long_value = ACE_Future_Holder<u_long> *;
 
-using char_star_key = ACE_Future_Rep<const ACE_TCHAR *> *;
-using char_star_value = ACE_Future_Holder<const ACE_TCHAR *> *;
+using char_star_key = ACE_Future_Rep<ACE_TCHAR const *> *;
+using char_star_value = ACE_Future_Holder<ACE_TCHAR const *> *;
 
 #endif /* ACE_HAS_THREADS */
 
@@ -405,13 +405,13 @@ run_main (int, ACE_TCHAR *[])
   ACE_Future<u_long> fresultb;
   ACE_Future<u_long> fresultc;
   ACE_Future<u_long> fresultd;
-  ACE_Future<const ACE_TCHAR *> fname;
+  ACE_Future<ACE_TCHAR const *> fname;
 
   ACE_Future_Set<u_long> fseta;
   ACE_Future_Set<u_long> fsetb;
   ACE_Future_Set<u_long> fsetc;
   ACE_Future_Set<u_long> fsetd;
-  ACE_Future_Set<const ACE_TCHAR *> fsetname;
+  ACE_Future_Set<ACE_TCHAR const *> fsetname;
 
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("(%t) initializing future sets with non-blocking call\n")));
@@ -515,7 +515,7 @@ run_main (int, ACE_TCHAR *[])
                   (u_int) resultd));
     }
 
-  const ACE_TCHAR *name = nullptr;
+  ACE_TCHAR const *name = nullptr;
   count = 0;
   while (fsetname.next_readable (fname))
     {

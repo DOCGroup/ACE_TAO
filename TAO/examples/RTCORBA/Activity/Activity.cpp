@@ -161,7 +161,7 @@ Activity::activate_job_list ()
       CORBA::String_var ior =
         orb_->object_to_string (server.in ());
 
-      const ACE_CString &job_name = job->name ();
+      ACE_CString const &job_name = job->name ();
 
       CosNaming::Name_var name =
         this->naming_->to_name (job_name.c_str ());
@@ -347,7 +347,7 @@ Activity::create_started_flag_file (int argc, ACE_TCHAR *argv[])
 {
   ACE_Arg_Shifter arg_shifter (argc, argv);
 
-  const ACE_TCHAR* current_arg = 0;
+  ACE_TCHAR const* current_arg = 0;
 
   while (arg_shifter.is_anything_left ())
     {
@@ -388,7 +388,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     {
       ACTIVITY::instance()->run (argc, argv);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       rc = 1;

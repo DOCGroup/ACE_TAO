@@ -1,6 +1,6 @@
 ACEXML_INLINE int
-ACEXML_Entity_Manager::add_entity (const ACEXML_Char *ref,
-                                   const ACEXML_Char *v)
+ACEXML_Entity_Manager::add_entity (ACEXML_Char const *ref,
+                                   ACEXML_Char const *v)
 {
   if (!this->entities_ )
     ACE_NEW_RETURN (this->entities_, ACEXML_ENTITIES_MANAGER, -1);
@@ -9,8 +9,8 @@ ACEXML_Entity_Manager::add_entity (const ACEXML_Char *ref,
   return this->entities_->bind (name, value);
 }
 
-ACEXML_INLINE const ACEXML_Char*
-ACEXML_Entity_Manager::resolve_entity (const ACEXML_Char *ref)
+ACEXML_INLINE ACEXML_Char const*
+ACEXML_Entity_Manager::resolve_entity (ACEXML_Char const *ref)
 {
   if (!this->entities_)
     return 0;
@@ -24,7 +24,7 @@ ACEXML_Entity_Manager::resolve_entity (const ACEXML_Char *ref)
 }
 
 ACEXML_INLINE int
-ACEXML_Entity_Manager::resolve_entity (const ACEXML_Char* ref,
+ACEXML_Entity_Manager::resolve_entity (ACEXML_Char const* ref,
                                        ACEXML_Char*& systemId,
                                        ACEXML_Char*& publicId)
 {

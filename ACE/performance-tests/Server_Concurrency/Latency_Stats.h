@@ -3,12 +3,12 @@ class Latency_Stats
 public:
   Latency_Stats ();
 
-  void dump_results (const ACE_TCHAR* test_name,
-                     const ACE_TCHAR* sub_test);
+  void dump_results (ACE_TCHAR const* test_name,
+                     ACE_TCHAR const* sub_test);
 
   void sample (ACE_hrtime_t sample);
 
-  void accumulate (const Latency_Stats& stats);
+  void accumulate (Latency_Stats const& stats);
   // Useful to merge several Latency_Stats.
 
 private:
@@ -47,8 +47,8 @@ Latency_Stats::sample (ACE_hrtime_t sample)
 }
 
 inline void
-Latency_Stats::dump_results (const ACE_TCHAR *test_name,
-                             const ACE_TCHAR *sub_test)
+Latency_Stats::dump_results (ACE_TCHAR const *test_name,
+                             ACE_TCHAR const *sub_test)
 {
   if (this->n_ < 1)
     return;
@@ -70,7 +70,7 @@ Latency_Stats::dump_results (const ACE_TCHAR *test_name,
 }
 
 inline void
-Latency_Stats::accumulate (const Latency_Stats& rhs)
+Latency_Stats::accumulate (Latency_Stats const& rhs)
 {
   if (rhs.n_ == 0)
     return;
@@ -100,13 +100,13 @@ class Throughput_Stats
 public:
   Throughput_Stats ();
 
-  void dump_results (const ACE_TCHAR* test_name,
-                     const ACE_TCHAR* sub_test);
+  void dump_results (ACE_TCHAR const* test_name,
+                     ACE_TCHAR const* sub_test);
 
   void sample ();
   // An event has been received
 
-  void accumulate (const Throughput_Stats& stats);
+  void accumulate (Throughput_Stats const& stats);
   // Useful to merge several Throughput_Stats.
 
 private:
@@ -116,7 +116,7 @@ private:
 };
 
 inline void
-Throughput_Stats::accumulate (const Throughput_Stats& rhs)
+Throughput_Stats::accumulate (Throughput_Stats const& rhs)
 {
   if (rhs.n_ == 0)
     return;
@@ -139,8 +139,8 @@ Throughput_Stats::accumulate (const Throughput_Stats& rhs)
 }
 
 inline void
-Throughput_Stats::dump_results (const ACE_TCHAR *test_name,
-                                const ACE_TCHAR *subtest)
+Throughput_Stats::dump_results (ACE_TCHAR const *test_name,
+                                ACE_TCHAR const *subtest)
 {
   if (this->n_ == 0)
     {

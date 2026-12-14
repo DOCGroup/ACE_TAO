@@ -6,7 +6,7 @@
 #include <FL/Fl.H>
 #include <FL/Fl_Window.H>
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("progress.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT("progress.ior");
 int n_iterations = 1000;
 int n_peers = 1;
 
@@ -119,7 +119,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "Fl::run"), -1);
       ACE_DEBUG ((LM_DEBUG, "event loop finished\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

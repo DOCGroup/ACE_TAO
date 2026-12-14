@@ -243,7 +243,7 @@ class ACE_Export ACE_Hash<ACE_UINT64>
 {
 public:
   /// Simply returns t
-  unsigned long operator () (const ACE_UINT64 &t) const;
+  unsigned long operator () (ACE_UINT64 const &t) const;
 };
 #endif /* ACE_SIZEOF_LONG < 8 */
 
@@ -251,11 +251,11 @@ public:
  * @brief Function object for hashing a const string
  */
 template<>
-class ACE_Export ACE_Hash<const char *>
+class ACE_Export ACE_Hash<char const *>
 {
 public:
   /// Calls ACE::hash_pjw
-  unsigned long operator () (const char *t) const;
+  unsigned long operator () (char const *t) const;
 };
 
 /**
@@ -266,7 +266,7 @@ class ACE_Export ACE_Hash<char *>
 {
 public:
   /// Calls ACE::hash_pjw
-  unsigned long operator () (const char *t) const;
+  unsigned long operator () (char const *t) const;
 };
 
 /**
@@ -275,19 +275,19 @@ template<>
 class ACE_Export ACE_Hash<void *>
 {
 public:
-  unsigned long operator () (const void *) const;
+  unsigned long operator () (void const *) const;
 };
 
 /**
  * @brief Function object for determining whether two const strings are equal.
  */
 template<>
-class ACE_Export ACE_Equal_To<const char *>
+class ACE_Export ACE_Equal_To<char const *>
 {
 public:
   /// Simply calls std::strcmp
-  int operator () (const char *lhs,
-                   const char *rhs) const;
+  int operator () (char const *lhs,
+                   char const *rhs) const;
 };
 
 /**
@@ -299,8 +299,8 @@ class ACE_Export ACE_Equal_To<char *>
 {
 public:
   /// Simply calls std::strcmp
-  int operator () (const char *lhs,
-                   const char *rhs) const;
+  int operator () (char const *lhs,
+                   char const *rhs) const;
 };
 
 /**
@@ -312,8 +312,8 @@ class ACE_Export ACE_Equal_To<ACE_UINT16>
 {
 public:
   /// Simply calls built-in operators
-  int operator () (const ACE_UINT16 lhs,
-                   const ACE_UINT16 rhs) const;
+  int operator () (ACE_UINT16 const lhs,
+                   ACE_UINT16 const rhs) const;
 };
 
 /**
@@ -325,8 +325,8 @@ class ACE_Export ACE_Equal_To<ACE_INT16>
 {
 public:
   /// Simply calls built-in operators
-  int operator () (const ACE_INT16 lhs,
-                   const ACE_INT16 rhs) const;
+  int operator () (ACE_INT16 const lhs,
+                   ACE_INT16 const rhs) const;
 };
 
 /**
@@ -338,8 +338,8 @@ class ACE_Export ACE_Equal_To<ACE_UINT32>
 {
 public:
   /// Simply calls built-in operators
-  int operator () (const ACE_UINT32 lhs,
-                   const ACE_UINT32 rhs) const;
+  int operator () (ACE_UINT32 const lhs,
+                   ACE_UINT32 const rhs) const;
 };
 
 /**
@@ -351,8 +351,8 @@ class ACE_Export ACE_Equal_To<ACE_INT32>
 {
 public:
   /// Simply calls built-in operators
-  int operator () (const ACE_INT32 lhs,
-                   const ACE_INT32 rhs) const;
+  int operator () (ACE_INT32 const lhs,
+                   ACE_INT32 const rhs) const;
 };
 
 /**
@@ -364,8 +364,8 @@ class ACE_Export ACE_Equal_To<ACE_UINT64>
 {
 public:
   /// Simply calls built-in operators
-  int operator () (const ACE_UINT64 lhs,
-                   const ACE_UINT64 rhs) const;
+  int operator () (ACE_UINT64 const lhs,
+                   ACE_UINT64 const rhs) const;
 };
 
 /**
@@ -373,12 +373,12 @@ public:
  * is less than the second const string.
  */
 template<>
-class ACE_Export ACE_Less_Than<const char *>
+class ACE_Export ACE_Less_Than<char const *>
 {
 public:
   /// Simply calls std::strcmp
-  int operator () (const char *lhs,
-                   const char *rhs) const;
+  int operator () (char const *lhs,
+                   char const *rhs) const;
 };
 
 /**
@@ -390,8 +390,8 @@ class ACE_Export ACE_Less_Than<char *>
 {
 public:
   /// Simply calls std::strcmp
-  int operator () (const char *lhs,
-                   const char *rhs) const;
+  int operator () (char const *lhs,
+                   char const *rhs) const;
 };
 
 #if defined (ACE_HAS_WCHAR)

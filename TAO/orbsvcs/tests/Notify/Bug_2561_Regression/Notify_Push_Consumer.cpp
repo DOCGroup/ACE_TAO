@@ -59,7 +59,7 @@ Notify_Sequence_Push_Consumer::_connect (
 
 void
 Notify_Sequence_Push_Consumer::push_structured_events (
-  const CosNotification::EventBatch& events)
+  CosNotification::EventBatch const& events)
 {
   this->count_ += events.length ();
   if (this->count_ >= max_events)

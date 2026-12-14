@@ -19,22 +19,22 @@ public:
   Roundtrip (CORBA::ORB_ptr orb);
 
   // = The skeleton methods
-  Test::Timestamp test_octet_method (const Test::octet_load& ol,
+  Test::Timestamp test_octet_method (Test::octet_load const& ol,
                                      Test::Timestamp send_time);
 
-  Test::Timestamp test_long_method (const Test::long_load& ol,
+  Test::Timestamp test_long_method (Test::long_load const& ol,
                                     Test::Timestamp send_time);
 
-  Test::Timestamp test_short_method (const Test::short_load& ol,
+  Test::Timestamp test_short_method (Test::short_load const& ol,
                                      Test::Timestamp send_time);
 
-  Test::Timestamp test_char_method (const Test::char_load& ol,
+  Test::Timestamp test_char_method (Test::char_load const& ol,
                                      Test::Timestamp send_time);
 
-  Test::Timestamp test_longlong_method (const Test::longlong_load& ol,
+  Test::Timestamp test_longlong_method (Test::longlong_load const& ol,
                                         Test::Timestamp send_time);
 
-  Test::Timestamp test_double_method (const Test::double_load& ol,
+  Test::Timestamp test_double_method (Test::double_load const& ol,
                                       Test::Timestamp send_time);
 
   virtual void shutdown ();

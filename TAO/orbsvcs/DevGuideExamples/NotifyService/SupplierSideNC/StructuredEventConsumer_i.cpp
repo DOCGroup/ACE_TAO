@@ -11,7 +11,7 @@ void
 StructuredEventConsumer_i::push_structured_event (
   CosNotification::StructuredEvent const & event)
 {
-   const char *value;
+   char const *value;
 
    for (unsigned int i=0; i<event.filterable_data.length(); i++) {
      event.filterable_data[i].value >>= value;

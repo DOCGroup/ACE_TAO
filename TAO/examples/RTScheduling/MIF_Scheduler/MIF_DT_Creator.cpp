@@ -52,7 +52,7 @@ MIF_DT_Creator::yield (time_t suspend_time,
           ACE_OS::sleep (1);
           CORBA::Policy_var sched_param;
           sched_param = this->sched_param (100);
-          const char * name = 0;
+          char const * name = 0;
           current->update_scheduling_segment (name,
                                               sched_param.in (),
                                               sched_param.in ());
@@ -61,7 +61,7 @@ MIF_DT_Creator::yield (time_t suspend_time,
             break;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
     }
@@ -82,7 +82,7 @@ MIF_DT_Creator::wait ()
         {
           (void)this->orb_->work_pending ();
         }
-      catch (const CORBA::BAD_INV_ORDER &)
+      catch (CORBA::BAD_INV_ORDER const &)
         {
           // If there is BAD_INV_ORDER exception there is
           // no point in running this loop any more.

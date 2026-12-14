@@ -5,7 +5,7 @@
 #include "OrbShutdownTask.h"
 #include "ace/OS_NS_unistd.h"
 
-FooServantList::FooServantList(const ACE_TCHAR* prefix,
+FooServantList::FooServantList(ACE_TCHAR const* prefix,
                                unsigned    num_servants,
                                unsigned    num_clients,
                                int         collocated_test,

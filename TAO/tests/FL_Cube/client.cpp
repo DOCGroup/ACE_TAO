@@ -70,7 +70,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
       Fl::run ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;
@@ -134,7 +134,7 @@ Client::x_changed ()
       CORBA::Long x = CORBA::Long (this->x_roller_->value ());
       this->server_->set_x_angle (x);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Client::x_changed");
     }
@@ -148,7 +148,7 @@ Client::y_changed ()
       CORBA::Long y = CORBA::Long (this->y_roller_->value ());
       this->server_->set_y_angle (y);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Client::x_changed");
     }
@@ -157,7 +157,7 @@ Client::y_changed ()
 void
 Client::parse_args (int argc, ACE_TCHAR *argv[])
 {
-  const ACE_TCHAR *ior = ACE_TEXT ("file://test.ior");
+  ACE_TCHAR const *ior = ACE_TEXT ("file://test.ior");
 
   ACE_Get_Opt get_opts (argc, argv, ACE_TEXT("k:"));
   int c;

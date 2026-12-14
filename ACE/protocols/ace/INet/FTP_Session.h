@@ -44,7 +44,7 @@ namespace ACE
 
               Session_T ();
 
-              Session_T (const ACE_Time_Value& timeout);
+              Session_T (ACE_Time_Value const& timeout);
 
               virtual ~Session_T ();
 
@@ -52,13 +52,13 @@ namespace ACE
 
               bool is_new_connection () const;
 
-              void set_host (const ACE_CString& host, u_short port);
+              void set_host (ACE_CString const& host, u_short port);
 
-              void set_host (const ACE_CString& host);
+              void set_host (ACE_CString const& host);
 
               void set_port (u_short port);
 
-              const ACE_CString& get_host () const;
+              ACE_CString const& get_host () const;
 
               u_short get_port () const;
 
@@ -80,7 +80,7 @@ namespace ACE
 
               bool is_reactive () const;
 
-              const ACE_Time_Value& timeout () const;
+              ACE_Time_Value const& timeout () const;
 
               void get_local_addr (ACE_INET_Addr& loc_addr) const;
 

@@ -33,7 +33,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
 
       CORBA::NamedValue_ptr nv = list->item (0);
 
-      const char *arg;
+      char const *arg;
       *(nv->value ()) >>= arg;
 
       CORBA::Boolean type_matches = 0;
@@ -207,7 +207,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request)
 }
 
 CORBA::RepositoryId
-Roundtrip::_primary_interface (const PortableServer::ObjectId &,
+Roundtrip::_primary_interface (PortableServer::ObjectId const &,
                                PortableServer::POA_ptr)
 {
   return CORBA::string_dup ("IDL:Test/Roundtrip:1.0");

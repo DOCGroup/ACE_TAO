@@ -16,11 +16,11 @@
 // Data Section
 // ******************************************************************
 
-static const ACE_TCHAR *ior = ACE_TEXT ("file://supplier.ior");
+static ACE_TCHAR const *ior = ACE_TEXT ("file://supplier.ior");
 static unsigned int low = 10;
 static unsigned int high = 20;
 static CORBA::Boolean filter = 1;
-static const ACE_TCHAR *constraintString = ACE_TEXT ("Number == 10");
+static ACE_TCHAR const *constraintString = ACE_TEXT ("Number == 10");
 
 // ******************************************************************
 // Subroutine Section
@@ -164,7 +164,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     return 0;
   }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
   {
     e._tao_print_exception ("Error: Consumer exception: ");
   }

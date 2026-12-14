@@ -14,7 +14,7 @@ public:
   Blocking_Sync_None (CORBA::ORB_ptr orb);
 
   // = The skeleton methods
-  virtual void slow_operation (const Test::Payload &the_payload,
+  virtual void slow_operation (Test::Payload const &the_payload,
                                CORBA::ULong sleep_microseconds);
 
   virtual void shutdown ();

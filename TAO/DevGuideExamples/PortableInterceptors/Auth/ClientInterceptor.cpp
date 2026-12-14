@@ -46,7 +46,7 @@ ClientInterceptor::send_request (
   IOP::ServiceContext sc;
   sc.context_id = service_ctx_id;
 
-  const char user_name[] = "Ron Klein";
+  char const user_name[] = "Ron Klein";
   std::cout << "User's Name: " << user_name << std::endl;
   CORBA::ULong string_len = sizeof (user_name) + 1;
   CORBA::Octet *buf = 0;

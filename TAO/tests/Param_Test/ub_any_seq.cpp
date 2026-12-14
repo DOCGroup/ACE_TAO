@@ -14,8 +14,8 @@
 #include "ub_any_seq.h"
 #include "tao/debug.h"
 
-const CORBA::ULong TEST_SEQ_LENGTH = 5;
-const CORBA::ULong NUM_TEST_TYPES = 4;
+CORBA::ULong const TEST_SEQ_LENGTH = 5;
+CORBA::ULong const NUM_TEST_TYPES = 4;
 
 // ************************************************************************
 //               Test_AnySeq
@@ -36,7 +36,7 @@ Test_AnySeq::~Test_AnySeq ()
   this->opname_ = 0;
 }
 
-const char *
+char const *
 Test_AnySeq::opname () const
 {
   return this->opname_;
@@ -53,7 +53,7 @@ Test_AnySeq::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  const CORBA::AnySeq* tmp = 0;
+  CORBA::AnySeq const* tmp = 0;
   req->return_value () >>= tmp;
   this->ret_ = new CORBA::AnySeq (*tmp);
 
@@ -118,7 +118,7 @@ Test_AnySeq::init_parameters (Param_Test_ptr objref)
                 this->in_[i] <<= cobj.in ();
                 this->inout_[i] <<= 0; // different from in_
               }
-            catch (const CORBA::SystemException& sysex)
+            catch (CORBA::SystemException const& sysex)
               {
                 sysex._tao_print_exception (
                   "System Exception doing make_coffee");
@@ -195,7 +195,7 @@ Test_AnySeq::run_sii_test (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_AnySeq::run_sii_test\n");
     }
@@ -206,10 +206,10 @@ CORBA::Boolean
 Test_AnySeq::check_validity ()
 {
   CORBA::Short short_in, short_inout, short_out, short_ret;
-  const char *str_in;
-  const char *str_inout;
-  const char *str_out;
-  const char *str_ret;
+  char const *str_in;
+  char const *str_inout;
+  char const *str_out;
+  char const *str_ret;
   Coffee_ptr obj_in, obj_inout, obj_out, obj_ret;
 
   for (CORBA::ULong i=0; i < this->in_->length (); i++)
@@ -307,7 +307,7 @@ Test_AnySeq::print_values ()
 }
 
 void
-Test_AnySeq::print_sequence (const CORBA::AnySeq &s)
+Test_AnySeq::print_sequence (CORBA::AnySeq const &s)
 {
   ACE_DEBUG ((LM_DEBUG,
               "maximum = %d\n"

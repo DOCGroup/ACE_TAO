@@ -42,7 +42,7 @@ public:
       {
         this->run_test ();
       }
-    catch (const CORBA::Exception&)
+    catch (CORBA::Exception const&)
       {
       }
 
@@ -98,7 +98,7 @@ public:
         try{
           ACE_hrtime_t start = ACE_OS::gethrtime ();
           (void) session->sample (start);
-        } catch (const CORBA::Exception&) {
+        } catch (CORBA::Exception const&) {
         }
       }
   }
@@ -157,7 +157,7 @@ public:
         try{
           CORBA::ULongLong dummy = 0;
           (void) session->sample (dummy);
-        } catch (const CORBA::Exception&) {
+        } catch (CORBA::Exception const&) {
         }
       }
   }
@@ -289,7 +289,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - starting cleanup\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

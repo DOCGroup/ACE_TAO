@@ -6,7 +6,7 @@
 #include "FP_Scheduler.h"
 #include "Task_Stats.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT("test.ior");
 
 int nthreads = 2;
 int enable_dynamic_scheduling = 0;
@@ -205,7 +205,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;
@@ -233,7 +233,7 @@ Worker::svc ()
     {
       this->orb_->run (tv);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
   ACE_DEBUG ((LM_DEBUG, "(%t|%T): Worker thread exiting...\n"));

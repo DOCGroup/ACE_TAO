@@ -22,8 +22,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_Profile::TAO_Profile (CORBA::ULong tag,
                           TAO_ORB_Core *orb_core,
-                          const TAO::ObjectKey &obj_key,
-                          const TAO_GIOP_Message_Version &version)
+                          TAO::ObjectKey const &obj_key,
+                          TAO_GIOP_Message_Version const &version)
   : version_ (version)
     , are_policies_parsed_ (false)
     , addressing_mode_ (0)
@@ -42,7 +42,7 @@ TAO_Profile::TAO_Profile (CORBA::ULong tag,
 
 TAO_Profile::TAO_Profile (CORBA::ULong tag,
                           TAO_ORB_Core *orb_core,
-                          const TAO_GIOP_Message_Version &version)
+                          TAO_GIOP_Message_Version const &version)
   : version_ (version)
     , are_policies_parsed_ (false)
     , addressing_mode_ (0)
@@ -68,7 +68,7 @@ TAO_Profile::~TAO_Profile ()
 }
 
 void
-TAO_Profile::add_tagged_component (const IOP::TaggedComponent &component)
+TAO_Profile::add_tagged_component (IOP::TaggedComponent const &component)
 {
   // Sanity checks.
   this->verify_orb_configuration ();
@@ -277,7 +277,7 @@ TAO_Profile::create_tagged_profile ()
       CORBA::Octet *buffer =
         this->tagged_profile_->profile_data.get_buffer ();
 
-      for (const ACE_Message_Block *i = encap.begin ();
+      for (ACE_Message_Block const *i = encap.begin ();
            i != encap.end ();
            i = i->next ())
         {
@@ -302,7 +302,7 @@ TAO_Profile::set_tagged_components (TAO_OutputCDR &out_cdr)
   tagged_component.component_data.length (length);
   CORBA::Octet *buf = tagged_component.component_data.get_buffer ();
 
-  for (const ACE_Message_Block *iterator = out_cdr.begin ();
+  for (ACE_Message_Block const *iterator = out_cdr.begin ();
        iterator != nullptr;
        iterator = iterator->cont ())
     {
@@ -362,7 +362,7 @@ TAO_Profile::policies (CORBA::PolicyList *policy_list)
 
       // Copy the CDR buffer data into the octet sequence buffer.
 
-      for (const ACE_Message_Block *iterator = out_CDR.begin ();
+      for (ACE_Message_Block const *iterator = out_CDR.begin ();
            iterator != nullptr;
            iterator = iterator->cont ())
         {
@@ -389,7 +389,7 @@ TAO_Profile::policies (CORBA::PolicyList *policy_list)
   tagged_component.component_data.length (static_cast <CORBA::ULong>(length));
   buf = tagged_component.component_data.get_buffer ();
 
-  for (const ACE_Message_Block *iterator = out_cdr.begin ();
+  for (ACE_Message_Block const *iterator = out_cdr.begin ();
        iterator != nullptr;
        iterator = iterator->cont ())
     {
@@ -419,10 +419,10 @@ TAO_Profile::get_policies (CORBA::PolicyList& pl)
       // if it exists.
       if (this->tagged_components_.get_component (tagged_component))
         {
-          const CORBA::Octet *buf =
+          CORBA::Octet const *buf =
             tagged_component.component_data.get_buffer ();
 
-          TAO_InputCDR in_cdr (reinterpret_cast <const char *> (buf),
+          TAO_InputCDR in_cdr (reinterpret_cast <char const *> (buf),
                                tagged_component.component_data.length ());
 
           // Extract the Byte Order
@@ -461,7 +461,7 @@ TAO_Profile::get_policies (CORBA::PolicyList& pl)
                       buf = policy_value_seq[i].pvalue.get_buffer ();
 
                       TAO_InputCDR in_cdr_policy (
-                        reinterpret_cast <const char*>  (buf),
+                        reinterpret_cast <char const*>  (buf),
                         policy_value_seq[i].pvalue.length ());
 
                       if (!(in_cdr_policy >> ACE_InputCDR::to_boolean (byte_order)))
@@ -491,7 +491,7 @@ TAO_Profile::get_policies (CORBA::PolicyList& pl)
                                     ACE_TEXT ("policies.\n")));
                     }
                 }
-              catch (const ::CORBA::Exception& ex)
+              catch (::CORBA::Exception const& ex)
                 {
                   // This case should occur when in the IOR are
                   // embedded policies that TAO doesn't support, so as
@@ -610,7 +610,7 @@ TAO_Profile::addressing_mode (CORBA::Short addr)
 }
 
 void
-TAO_Profile::parse_string (const char *ior)
+TAO_Profile::parse_string (char const *ior)
 {
   if (!ior || !*ior)
     {
@@ -657,7 +657,7 @@ TAO_Profile::parse_string (const char *ior)
 }
 
 CORBA::Boolean
-TAO_Profile::is_equivalent (const TAO_Profile *other)
+TAO_Profile::is_equivalent (TAO_Profile const *other)
 {
   CORBA::Boolean result = false;
   if (other)
@@ -683,7 +683,7 @@ TAO_Profile::is_equivalent (const TAO_Profile *other)
 }
 
 CORBA::Boolean
-TAO_Profile::compare_key (const TAO_Profile *other) const
+TAO_Profile::compare_key (TAO_Profile const *other) const
 {
   return (this->ref_object_key_ == other->ref_object_key_) ||
     ((this->ref_object_key_ != nullptr &&
@@ -714,7 +714,7 @@ TAO_Profile::add_generic_endpoint (TAO_Endpoint *)
 }
 
 TAO_Service_Callbacks::Profile_Equivalence
-TAO_Profile::is_equivalent_hook (const TAO_Profile *other)
+TAO_Profile::is_equivalent_hook (TAO_Profile const *other)
 {
   // Allow services to apply their own definition of "equivalence."
   return this->orb_core_->is_profile_equivalent (this, other);
@@ -768,13 +768,13 @@ TAO_Unknown_Profile::endpoint_count () const
 }
 
 void
-TAO_Unknown_Profile::parse_string (const char *)
+TAO_Unknown_Profile::parse_string (char const *)
 {
   // @@ THROW something????
 }
 
 void
-TAO_Unknown_Profile::parse_string_i (const char *)
+TAO_Unknown_Profile::parse_string_i (char const *)
 {
   // @@ THROW something????
 }
@@ -835,16 +835,16 @@ TAO_Unknown_Profile::_key () const
 }
 
 CORBA::Boolean
-TAO_Unknown_Profile::do_is_equivalent (const TAO_Profile* other_profile)
+TAO_Unknown_Profile::do_is_equivalent (TAO_Profile const* other_profile)
 {
-  const TAO_Unknown_Profile * op =
-    dynamic_cast <const TAO_Unknown_Profile *> (other_profile);
+  TAO_Unknown_Profile const * op =
+    dynamic_cast <TAO_Unknown_Profile const *> (other_profile);
 
   return (CORBA::Boolean) (op == nullptr ? 0 : this->body_ == op->body_);
 }
 
 TAO_Service_Callbacks::Profile_Equivalence
-TAO_Unknown_Profile::is_equivalent_hook (const TAO_Profile * /* other */)
+TAO_Unknown_Profile::is_equivalent_hook (TAO_Profile const * /* other */)
 {
   // Override the default implementation since we don't need the
   // additional checks it performs.
@@ -855,7 +855,7 @@ TAO_Unknown_Profile::is_equivalent_hook (const TAO_Profile * /* other */)
 CORBA::ULong
 TAO_Unknown_Profile::hash (CORBA::ULong max)
 {
-  return (ACE::hash_pjw (reinterpret_cast <const char*>
+  return (ACE::hash_pjw (reinterpret_cast <char const*>
                                           (this->body_.get_buffer ()),
                          this->body_.length ()) % max);
 }
@@ -873,7 +873,7 @@ TAO_Unknown_Profile::create_profile_body (TAO_OutputCDR &) const
 // *************************************************************
 
 CORBA::Boolean
-operator<< (TAO_OutputCDR& cdr, const TAO_opaque& x)
+operator<< (TAO_OutputCDR& cdr, TAO_opaque const& x)
 {
   CORBA::ULong const length = x.length ();
   cdr.write_ulong (length);

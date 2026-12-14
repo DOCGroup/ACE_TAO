@@ -67,7 +67,7 @@ TAO_CEC_MT_Dispatching::shutdown ()
 
 void
 TAO_CEC_MT_Dispatching::push (TAO_CEC_ProxyPushSupplier* proxy,
-                              const CORBA::Any& event)
+                              CORBA::Any const& event)
 {
   CORBA::Any event_copy = event;
   this->push_nocopy (proxy, event_copy);
@@ -87,7 +87,7 @@ TAO_CEC_MT_Dispatching::push_nocopy (TAO_CEC_ProxyPushSupplier* proxy,
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
 void
 TAO_CEC_MT_Dispatching::invoke (TAO_CEC_ProxyPushSupplier* proxy,
-                                const TAO_CEC_TypedEvent& typed_event)
+                                TAO_CEC_TypedEvent const& typed_event)
 {
   TAO_CEC_TypedEvent typed_event_copy = typed_event;
   this->invoke_nocopy (proxy, typed_event_copy);

@@ -97,7 +97,7 @@ Server_i::run ()
 }
 
 int
-Server_i::write_IOR (const char* ior)
+Server_i::write_IOR (char const* ior)
 {
   FILE* ior_output_file_ =
     ACE_OS::fopen (this->ior_file_name_, "w");

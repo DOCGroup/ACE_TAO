@@ -16,7 +16,7 @@ public:
   Payload_Receiver ();
 
   // = The skeleton methods
-  virtual void more_data (const Test::Payload &payload,
+  virtual void more_data (Test::Payload const &payload,
                           CORBA::Boolean maybe_lost);
 
   virtual void ping ();

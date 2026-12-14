@@ -41,7 +41,7 @@ Server_Timer::handle_timeout (ACE_Time_Value const &, void const *)
 
       echo->echo_payload (pload);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       this->echo_ = Test::Echo::_nil ();
       this->reactor ()->cancel_timer (this);

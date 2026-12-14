@@ -4,8 +4,8 @@
 #include "orbsvcs/CosNamingC.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT("ns.ior");
-const ACE_TCHAR *ior_shutdown_file = ACE_TEXT("shutdown.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT("ns.ior");
+ACE_TCHAR const *ior_shutdown_file = ACE_TEXT("shutdown.ior");
 
 class TestTask : public ACE_Task_Base
 {
@@ -168,7 +168,7 @@ int TestTask::svc()
 
     return 0;
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("CORBA exception: ");
   }

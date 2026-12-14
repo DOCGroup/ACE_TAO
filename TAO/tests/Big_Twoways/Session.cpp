@@ -70,7 +70,7 @@ Session::svc ()
       }
       this->terminate (1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ACE_ERROR ((LM_ERROR,
                           "(%P|%t) ERROR: Session::svc, "
@@ -84,7 +84,7 @@ Session::svc ()
 }
 
 void
-Session::start (const Test::Session_List &other_sessions)
+Session::start (Test::Session_List const &other_sessions)
 {
   if (other_sessions.length () == 0)
     throw Test::No_Peers ();
@@ -115,7 +115,7 @@ Session::start (const Test::Session_List &other_sessions)
                 this->active_thread_count_++;
               }
           }
-        catch (const CORBA::Exception& ex)
+        catch (CORBA::Exception const& ex)
           {
             ex._tao_print_exception ("Session::start, ignored");
           }
@@ -138,7 +138,7 @@ Session::start (const Test::Session_List &other_sessions)
 }
 
 Test::Payload *
-Session::echo_payload (const Test::Payload &the_payload)
+Session::echo_payload (Test::Payload const &the_payload)
 {
   if (the_payload.length () != this->payload_size_)
     {
@@ -208,7 +208,7 @@ Session::more_work () const
 void
 Session::validate_connections ()
 {
-  const CORBA::ULong session_count =
+  CORBA::ULong const session_count =
     this->other_sessions_.length ();
   for (CORBA::ULong j = 0; j != session_count; ++j)
     {
@@ -221,7 +221,7 @@ Session::validate_connections ()
           (void) this->other_sessions_[j]->_is_a ("Not_An_IDL_Type");
 #endif /* TAO_HAS_MESSAGING == 1 */
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
         }
     }
@@ -235,7 +235,7 @@ Session::terminate (CORBA::Boolean success)
     {
       this->control_->session_finished (success);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Session::terminate, ignored");
     }

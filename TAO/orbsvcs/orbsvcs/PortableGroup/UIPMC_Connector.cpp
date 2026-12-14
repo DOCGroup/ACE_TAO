@@ -51,7 +51,7 @@ TAO_UIPMC_Connector::set_validate_endpoint (TAO_Endpoint *endpoint)
   if (uipmc_endpoint == nullptr)
     return -1;
 
-  const ACE_INET_Addr &remote_address =
+  ACE_INET_Addr const &remote_address =
     uipmc_endpoint->object_addr ();
 
   // Verify that the remote ACE_INET_Addr was initialized properly.
@@ -90,7 +90,7 @@ TAO_UIPMC_Connector::make_connection (TAO::Profile_Transport_Resolver *,
   if (uipmc_endpoint == nullptr)
     return 0;
 
-  const ACE_INET_Addr &remote_address =
+  ACE_INET_Addr const &remote_address =
     uipmc_endpoint->object_addr ();
 
 #if defined (ACE_HAS_IPV6) && !defined (ACE_HAS_IPV6_V6ONLY)
@@ -126,7 +126,7 @@ TAO_UIPMC_Connector::make_connection (TAO::Profile_Transport_Resolver *,
   ACE_Event_Handler_var svc_handler_auto_ptr (svc_handler);
 
   u_short port = 0;
-  const ACE_UINT32 ia_any = INADDR_ANY;
+  ACE_UINT32 const ia_any = INADDR_ANY;
   ACE_INET_Addr any_addr(port, ia_any);
 
 #if defined (ACE_HAS_IPV6)
@@ -309,13 +309,13 @@ TAO_UIPMC_Connector::make_profile ()
 }
 
 int
-TAO_UIPMC_Connector::check_prefix (const char *endpoint)
+TAO_UIPMC_Connector::check_prefix (char const *endpoint)
 {
   // Check for a valid string
   if (!endpoint || !*endpoint)
     return -1;  // Failure
 
-  static const char protocol[] = "miop";
+  static char const protocol[] = "miop";
   static size_t const len = sizeof (protocol) - 1;
 
   size_t const slot = ACE_OS::strchr (endpoint, ':') - endpoint;

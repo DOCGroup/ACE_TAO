@@ -97,7 +97,7 @@ Server_i::init (int& argc,
       poa->destroy (true, true);
       this->orb_->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("client");
       return 1;

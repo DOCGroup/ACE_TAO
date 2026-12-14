@@ -19,7 +19,7 @@ namespace ACE
   namespace Monitor_Control
   {
     FreeBSD_Network_Interface_Monitor::FreeBSD_Network_Interface_Monitor (
-      const ACE_TCHAR *lookup_str)
+      ACE_TCHAR const *lookup_str)
       : value_ (0UL),
         start_ (0UL),
         lookup_str_ (lookup_str)

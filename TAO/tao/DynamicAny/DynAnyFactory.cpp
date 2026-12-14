@@ -69,7 +69,7 @@ TAO_DynAnyFactory::create_multiple_dyn_anys (
   // within each any, indirection will occur if a DynValue
   // self references with one of its own members.
 
-  const CORBA::ULong length = values.length ();
+  CORBA::ULong const length = values.length ();
 
   DynamicAny::DynAnySeq_var retseq;
   ACE_NEW_THROW_EX (
@@ -101,7 +101,7 @@ TAO_DynAnyFactory::create_multiple_anys (
   // within each any, indirection will occur if a DynValue
   // self references with one of its own members.
 
-  const CORBA::ULong length = values.length ();
+  CORBA::ULong const length = values.length ();
 
   DynamicAny::AnySeq_var retseq;
   ACE_NEW_THROW_EX (

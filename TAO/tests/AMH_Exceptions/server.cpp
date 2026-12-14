@@ -130,7 +130,7 @@ ST_AMH_Server::~ST_AMH_Server ()
 
       this->orb_->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
     }
@@ -159,7 +159,7 @@ ST_AMH_Server::start_orb_and_poa ()
 
       poa_manager->activate ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;
@@ -192,7 +192,7 @@ ST_AMH_Server::register_servant (ST_AMH_Servant *servant)
 
       (void) this->write_ior_to_file (ior);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
     }
@@ -209,7 +209,7 @@ ST_AMH_Server::run_event_loop ()
               this->orb_->perform_work (&period);
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {}
 }
 

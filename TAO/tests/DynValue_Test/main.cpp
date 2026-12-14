@@ -11,7 +11,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // DynValue_Test::BoxedLong
       ////////////////////////////////////////////
 
-      const CORBA::Long l1= -157;
+      CORBA::Long const l1= -157;
 
       ACE_DEBUG ((LM_DEBUG,
                   "%N:%l Creating DynValue_Test::BoxedLong\n"));
@@ -257,8 +257,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // DynValue_Test::NestedValue
       ////////////////////////////////////////////
 
-      const CORBA::Short s1= -17;
-      const CORBA::Short s2= -23;
+      CORBA::Short const s1= -17;
+      CORBA::Short const s2= -23;
 
       ACE_DEBUG ((LM_DEBUG,
                   "\n%N:%l Creating DynValue_Test::NestedValue\n"));
@@ -492,7 +492,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               return 1;
             }
         }
-      catch (const CORBA::MARSHAL &)
+      catch (CORBA::MARSHAL const &)
         {
           // Expected with no factory registered
         }
@@ -722,7 +722,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               return 1;
             }
         }
-      catch (const CORBA::MARSHAL &)
+      catch (CORBA::MARSHAL const &)
         {
           // Expected with no factory registered
         }
@@ -760,8 +760,8 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // DynValue_Test::Trunc
       ////////////////////////////////////////////
 
-      const CORBA::Short us1= 12345;
-      const CORBA::Short us2= 321;
+      CORBA::Short const us1= 12345;
+      CORBA::Short const us2= 321;
 
       DynValue_Test::NullValue *p_myNullValue2 =0;
       ACE_NEW_THROW_EX (p_myNullValue2, NullValue_impl, CORBA::NO_MEMORY ());
@@ -1034,7 +1034,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               return 1;
             }
         }
-      catch (const CORBA::MARSHAL &)
+      catch (CORBA::MARSHAL const &)
         {
           // Expected with no factory registered
         }
@@ -1200,22 +1200,22 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           analyzer.analyze (dany_base.in ());
           return 1;
         }
-      catch (const DynamicAny::MustTruncate &)
+      catch (DynamicAny::MustTruncate const &)
         {
           ACE_DEBUG ((LM_DEBUG, "..%N:%l obtained MustTruncate as expected\n"));
         }
 
       ACE_DEBUG ((LM_DEBUG, "\nAll tests passed\n"));
     }
-  catch (const CORBA::TRANSIENT &)
+  catch (CORBA::TRANSIENT const &)
     {
       ACE_DEBUG ((LM_INFO, "Transient\n"));
     }
-  catch (const CORBA::COMM_FAILURE &)
+  catch (CORBA::COMM_FAILURE const &)
     {
       ACE_DEBUG ((LM_INFO, "COMM_FAILURE\n"));
     }
-  catch (const CORBA::Exception & ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Tests failed with CORBA exception:");
       return 1;

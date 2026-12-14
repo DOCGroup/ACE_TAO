@@ -37,8 +37,8 @@ TAO_Notify_ThreadPool_Task::buffering_strategy ()
 }
 
 void
-TAO_Notify_ThreadPool_Task::init (const NotifyExt::ThreadPoolParams& tp_params,
-                                  const TAO_Notify_AdminProperties::Ptr& admin_properties)
+TAO_Notify_ThreadPool_Task::init (NotifyExt::ThreadPoolParams const& tp_params,
+                                  TAO_Notify_AdminProperties::Ptr const& admin_properties)
 {
   ACE_ASSERT (this->timer_.get() == nullptr);
 
@@ -150,7 +150,7 @@ TAO_Notify_ThreadPool_Task::svc ()
                 ORBSVCS_DEBUG ((LM_DEBUG, "(%P|%t)ThreadPool_Task dequeue failed\n"));
             }
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception (
                                    "ThreadPool_Task (%P|%t) exception in method request\n");
@@ -188,7 +188,7 @@ TAO_Notify_ThreadPool_Task::close (u_long)
 }
 
 void
-TAO_Notify_ThreadPool_Task::update_qos_properties (const TAO_Notify_QoSProperties& qos_properties)
+TAO_Notify_ThreadPool_Task::update_qos_properties (TAO_Notify_QoSProperties const& qos_properties)
 {
   this->buffering_strategy_->update_qos_properties (qos_properties);
 }

@@ -4,11 +4,11 @@
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_unistd.h"
 
-const ACE_TCHAR *group_file = ACE_TEXT("group.ior");
-const ACE_TCHAR *group_ior = ACE_TEXT("file://group.ior");
-const ACE_TCHAR *direct_obj_file = ACE_TEXT("direct_obj2.ior");
-const ACE_TCHAR *direct_obj_ior = ACE_TEXT("file://direct_obj2.ior");
-const ACE_TCHAR *strategy = ACE_TEXT("roundrobin");
+ACE_TCHAR const *group_file = ACE_TEXT("group.ior");
+ACE_TCHAR const *group_ior = ACE_TEXT("file://group.ior");
+ACE_TCHAR const *direct_obj_file = ACE_TEXT("direct_obj2.ior");
+ACE_TCHAR const *direct_obj_ior = ACE_TEXT("file://direct_obj2.ior");
+ACE_TCHAR const *strategy = ACE_TEXT("roundrobin");
 
 bool ping_timedout2 = false;
 
@@ -442,7 +442,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught in client.cpp:");
       status = 1;

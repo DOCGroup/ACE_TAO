@@ -134,7 +134,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         ft_tag_component.object_group_ref_version = 0;
 
         // Domain id
-        const char *id = "iogr_testing";
+        char const *id = "iogr_testing";
         ft_tag_component.group_domain_id = id;
 
         // Object group id
@@ -206,7 +206,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       server->shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return -1;

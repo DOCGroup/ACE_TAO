@@ -14,7 +14,7 @@
 
 int iterations = 1000;
 int do_dump_history = 0;
-const ACE_TCHAR *ec_ior = ACE_TEXT("file://ec.ior");
+ACE_TCHAR const *ec_ior = ACE_TEXT("file://ec.ior");
 
 /// Parse the arguments.
 static int parse_args (int argc, ACE_TCHAR *argv[]);
@@ -224,7 +224,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (argv[0]);
     }
@@ -287,7 +287,7 @@ EC_Latency_Consumer::done ()
 }
 
 void
-EC_Latency_Consumer::push (const RtecEventComm::EventSet& events)
+EC_Latency_Consumer::push (RtecEventComm::EventSet const& events)
 {
   ACE_hrtime_t creation;
   ORBSVCS_Time::TimeT_to_hrtime (creation,
@@ -371,7 +371,7 @@ Task::svc ()
             return 0;
         }
     }
-  catch (const CORBA::SystemException& ex)
+  catch (CORBA::SystemException const& ex)
     {
       ex._tao_print_exception ("Task::svc");
     }

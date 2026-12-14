@@ -162,7 +162,7 @@ NContextExt_Client_i::run ()
           factory_object =
             this->naming_context_->resolve_str (str_name.in ());
         }
-      catch (const CosNaming::NamingContext::NotFound&)
+      catch (CosNaming::NamingContext::NotFound const&)
         {
         }
 
@@ -221,12 +221,12 @@ NContextExt_Client_i::run ()
       ex._tao_print_exception ("A system exception oc client side");
       return -1;
     }
-  catch (const CORBA::SystemException& ex)
+  catch (CORBA::SystemException const& ex)
     {
       ex._tao_print_exception ("A system exception oc client side");
       return -1;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("client");
       return -1;
@@ -270,7 +270,7 @@ NContextExt_Client_i::init (int argc, ACE_TCHAR *argv[])
                            "Cannot narrow Naming Service\n"),
                           1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("client");
       return 1;

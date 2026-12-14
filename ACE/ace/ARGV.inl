@@ -12,7 +12,7 @@ ACE_ARGV_Queue_Entry_T<CHAR_TYPE>::ACE_ARGV_Queue_Entry_T ()
 }
 
 template <typename CHAR_TYPE> ACE_INLINE
-ACE_ARGV_Queue_Entry_T<CHAR_TYPE>::ACE_ARGV_Queue_Entry_T (const CHAR_TYPE *arg,
+ACE_ARGV_Queue_Entry_T<CHAR_TYPE>::ACE_ARGV_Queue_Entry_T (CHAR_TYPE const *arg,
                                                            bool quote_arg)
   : arg_(arg),
     quote_arg_(quote_arg)
@@ -43,7 +43,7 @@ ACE_ARGV_T<CHAR_TYPE>::argc () const
 
 /// Return the arguments in a space-separated string
 template <typename CHAR_TYPE>
-ACE_INLINE const CHAR_TYPE *
+ACE_INLINE CHAR_TYPE const *
 ACE_ARGV_T<CHAR_TYPE>::buf ()
 {
   ACE_TRACE ("ACE_ARGV_T::buf");
@@ -79,7 +79,7 @@ ACE_ARGV_T<CHAR_TYPE>::argv ()
 /// Subscript operator.
 
 template <typename CHAR_TYPE>
-ACE_INLINE const CHAR_TYPE *
+ACE_INLINE CHAR_TYPE const *
 ACE_ARGV_T<CHAR_TYPE>::operator[] (size_t i)
 {
   ACE_TRACE ("ACE_ARGV_T::operator[]");
