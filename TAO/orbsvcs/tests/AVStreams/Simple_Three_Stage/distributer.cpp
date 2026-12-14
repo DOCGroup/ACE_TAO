@@ -6,7 +6,7 @@
 // order related problems since the underlying singleton object
 // contains references to static TypeCodes.
 
-typedef ACE_Unmanaged_Singleton<Distributer, ACE_Null_Mutex> DISTRIBUTER;
+using DISTRIBUTER = ACE_Unmanaged_Singleton<Distributer, ACE_Null_Mutex>;
 
 int
 Distributer_Sender_StreamEndPoint::get_callback (const char *,

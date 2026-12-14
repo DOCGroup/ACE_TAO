@@ -55,9 +55,7 @@ int SnmpTarget::valid() const
 }
 
 // allow destruction of derived classes
-SnmpTarget::~SnmpTarget()
-{
-}
+SnmpTarget::~SnmpTarget() = default;
 
 // set the timeout
 void SnmpTarget::set_timeout( const u_long t)
@@ -193,9 +191,7 @@ UdpTarget::UdpTarget(const UdpAddress& udp) : udp_address_(udp)
 // - copy constructor can be synthesised by compiler
 
 //-----------[ UdpTarget::~UdpTarget() ]--------------------------------
-UdpTarget::~UdpTarget()
-{
-}
+UdpTarget::~UdpTarget() = default;
 
 //-----------[ UdpTarget::clone() ]--------------------------------
 SnmpTarget * UdpTarget::clone() const

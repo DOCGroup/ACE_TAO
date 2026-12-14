@@ -42,9 +42,7 @@ namespace ACE_TMCast
     char payload_[Protocol::MAX_PAYLOAD_SIZE];
   };
 
-  typedef
-  ACE_Strong_Bound_Ptr<Send, ACE_SYNCH_MUTEX>
-  SendPtr;
+  using SendPtr = ACE_Strong_Bound_Ptr<Send, ACE_SYNCH_MUTEX>;
 
 
   class Recv : public virtual Message
@@ -73,9 +71,7 @@ namespace ACE_TMCast
     char payload_[Protocol::MAX_PAYLOAD_SIZE];
   };
 
-  typedef
-  ACE_Strong_Bound_Ptr<Recv, ACE_SYNCH_MUTEX>
-  RecvPtr;
+  using RecvPtr = ACE_Strong_Bound_Ptr<Recv, ACE_SYNCH_MUTEX>;
 
   class Aborted : public virtual Message {};
 

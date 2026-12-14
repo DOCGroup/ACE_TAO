@@ -8,9 +8,7 @@
 
 #include "Protocol.h"
 
-typedef
-ACE_Vector<unsigned char, ACE_VECTOR_DEFAULT_SIZE>
-Status_List;
+using Status_List = ACE_Vector<unsigned char, ACE_VECTOR_DEFAULT_SIZE>;
 
 class args {};
 

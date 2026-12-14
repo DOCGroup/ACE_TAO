@@ -50,13 +50,13 @@ class ACE_Svc_Export ACE_Name_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, 
 {
 public:
   /// Pointer to a member function of ACE_Name_Handler returning int
-  typedef int (ACE_Name_Handler::*OPERATION) ();
+  using OPERATION = int (ACE_Name_Handler::*) ();
 
   /// Pointer to a member function of ACE_Naming_Context returning int
-  typedef int (ACE_Naming_Context::*LIST_OP) (ACE_PWSTRING_SET &, const ACE_NS_WString &);
+  using LIST_OP = int (ACE_Naming_Context::*) (ACE_PWSTRING_SET &, const ACE_NS_WString &);
 
   /// Pointer to a member function of ACE_Name_Handler returning ACE_Name_Request
-  typedef ACE_Name_Request (ACE_Name_Handler::*REQUEST) (ACE_NS_WString *);
+  using REQUEST = ACE_Name_Request (ACE_Name_Handler::*) (ACE_NS_WString *);
 
   /// Default constructor.
   ACE_Name_Handler (ACE_Thread_Manager * = 0);

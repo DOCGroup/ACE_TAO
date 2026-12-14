@@ -105,9 +105,7 @@ public:
   int svn ();
 
   /// The map that stores the subscribed StockNameConsumer object.
-  typedef std::map <std::string,
-                    std::pair <Stock::StockNameConsumer_var,
-                               RTCORBA::Priority> > CookieMap;
+  using CookieMap = std::map<std::string, std::pair<Stock::StockNameConsumer_var, RTCORBA::Priority>>;
 
 private:
   /// Notification rate for distributor in seconds.
@@ -197,7 +195,7 @@ private:
 
 
 // Define typedefs for our version of the stock database.
-typedef ACE_Singleton<Stock_Database<StockDistributor_i>, TAO_SYNCH_MUTEX> Stock_Database_Singleton;
+using Stock_Database_Singleton = ACE_Singleton<Stock_Database<StockDistributor_i>, TAO_SYNCH_MUTEX>;
 #define STOCK_DATABASE Stock_Database_Singleton::instance()
 
 #endif /* DISTRIBUTORI_H_  */

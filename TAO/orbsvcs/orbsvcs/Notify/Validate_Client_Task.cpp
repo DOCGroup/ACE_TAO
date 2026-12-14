@@ -27,9 +27,7 @@ TAO_Notify_validate_client_Task::
 }
 
 
-TAO_Notify_validate_client_Task::~TAO_Notify_validate_client_Task ()
-{
-}
+TAO_Notify_validate_client_Task::~TAO_Notify_validate_client_Task () = default;
 
 
 int

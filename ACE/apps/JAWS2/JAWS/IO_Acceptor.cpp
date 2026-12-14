@@ -8,9 +8,7 @@ JAWS_IO_Acceptor::JAWS_IO_Acceptor ()
 {
 }
 
-JAWS_IO_Acceptor::~JAWS_IO_Acceptor ()
-{
-}
+JAWS_IO_Acceptor::~JAWS_IO_Acceptor () = default;
 
 int
 JAWS_IO_Acceptor::open (const ACE_INET_Addr &, int)

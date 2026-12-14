@@ -11,7 +11,7 @@
 #include "ace/Log_Msg.h"
 
 CORBA::ULong const MAXIMUM = 42;
-typedef TAO::bounded_basic_string_sequence<char, MAXIMUM> s_sequence;
+using s_sequence = TAO::bounded_basic_string_sequence<char, MAXIMUM>;
 
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
