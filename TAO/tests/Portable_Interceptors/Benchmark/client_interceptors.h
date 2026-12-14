@@ -44,7 +44,7 @@ public:
   virtual void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri);
 
 private:
-  const char *myname_;
+  char const *myname_;
 };
 
 class Vault_Client_Request_Context_Interceptor
@@ -74,7 +74,7 @@ public:
   virtual void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri);
 
 private:
-  const char *myname_;
+  char const *myname_;
 };
 
 class Vault_Client_Request_Dynamic_Interceptor
@@ -104,7 +104,7 @@ public:
   virtual void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri);
 
 private:
-  const char *myname_;
+  char const *myname_;
 };
 
 class Vault_Client_Request_NOOP_Interceptor
@@ -134,7 +134,7 @@ public:
   virtual void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri);
 
 private:
-  const char *myname_;
+  char const *myname_;
 };
 
 #if defined(_MSC_VER)

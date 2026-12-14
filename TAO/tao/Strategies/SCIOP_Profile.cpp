@@ -11,7 +11,7 @@
 #include "tao/Strategies/sciop_endpointsC.h"
 #include "ace/os_include/os_netdb.h"
 
-static const char prefix_[] = "sciop";
+static char const prefix_[] = "sciop";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -21,9 +21,9 @@ TAO_SCIOP_Profile::object_key_delimiter () const
   return TAO_SCIOP_Profile::object_key_delimiter_;
 }
 
-TAO_SCIOP_Profile::TAO_SCIOP_Profile (const ACE_INET_Addr &addr,
-                                    const TAO::ObjectKey &object_key,
-                                    const TAO_GIOP_Message_Version &version,
+TAO_SCIOP_Profile::TAO_SCIOP_Profile (ACE_INET_Addr const &addr,
+                                    TAO::ObjectKey const &object_key,
+                                    TAO_GIOP_Message_Version const &version,
                                     TAO_ORB_Core *orb_core)
   : TAO_Profile (TAO_TAG_SCIOP_PROFILE,
                  orb_core,
@@ -34,11 +34,11 @@ TAO_SCIOP_Profile::TAO_SCIOP_Profile (const ACE_INET_Addr &addr,
 {
 }
 
-TAO_SCIOP_Profile::TAO_SCIOP_Profile (const char* host,
+TAO_SCIOP_Profile::TAO_SCIOP_Profile (char const* host,
                                     CORBA::UShort port,
-                                    const TAO::ObjectKey &object_key,
-                                    const ACE_INET_Addr &addr,
-                                    const TAO_GIOP_Message_Version &version,
+                                    TAO::ObjectKey const &object_key,
+                                    ACE_INET_Addr const &addr,
+                                    TAO_GIOP_Message_Version const &version,
                                     TAO_ORB_Core *orb_core)
   : TAO_Profile (TAO_TAG_SCIOP_PROFILE,
                  orb_core,
@@ -126,12 +126,12 @@ TAO_SCIOP_Profile::decode_profile (TAO_InputCDR& cdr)
 }
 
 void
-TAO_SCIOP_Profile::parse_string_i (const char *ior)
+TAO_SCIOP_Profile::parse_string_i (char const *ior)
 {
   // Pull off the "hostname:port/" part of the objref
   // Copy the string because we are going to modify it...
 
-  const char *okd = std::strchr (ior, this->object_key_delimiter_);
+  char const *okd = std::strchr (ior, this->object_key_delimiter_);
 
   if (okd == nullptr || okd == ior)
     {
@@ -146,7 +146,7 @@ TAO_SCIOP_Profile::parse_string_i (const char *ior)
   // Length of host string.
   CORBA::ULong length_host = 0;
 
-  const char *cp_pos = std::strchr (ior, ':');  // Look for a port
+  char const *cp_pos = std::strchr (ior, ':');  // Look for a port
 
   if (cp_pos == ior)
     {
@@ -226,16 +226,16 @@ TAO_SCIOP_Profile::parse_string_i (const char *ior)
 }
 
 CORBA::Boolean
-TAO_SCIOP_Profile::do_is_equivalent (const TAO_Profile *other_profile)
+TAO_SCIOP_Profile::do_is_equivalent (TAO_Profile const *other_profile)
 {
-  const TAO_SCIOP_Profile *op =
-    dynamic_cast<const TAO_SCIOP_Profile *> (other_profile);
+  TAO_SCIOP_Profile const *op =
+    dynamic_cast<TAO_SCIOP_Profile const *> (other_profile);
 
   if (op == nullptr)
     return false;
 
   // Check endpoints equivalence.
-  const TAO_SCIOP_Endpoint *other_endp = &op->endpoint_;
+  TAO_SCIOP_Endpoint const *other_endp = &op->endpoint_;
   for (TAO_SCIOP_Endpoint *endp = &this->endpoint_;
        endp != nullptr;
        endp = endp->next_)
@@ -264,7 +264,7 @@ TAO_SCIOP_Profile::hash (CORBA::ULong max)
   hashval += this->version_.minor;
   hashval += this->tag ();
 
-  const TAO::ObjectKey &ok =
+  TAO::ObjectKey const &ok =
     this->ref_object_key_->object_key ();
 
   if (ok.length () >= 4)
@@ -322,7 +322,7 @@ TAO_SCIOP_Profile::to_string () const
 
   char * buf = CORBA::string_alloc (static_cast<CORBA::ULong> (buflen));
 
-  static const char digits [] = "0123456789";
+  static char const digits [] = "0123456789";
 
   ACE_OS::sprintf (buf,
                    "corbaloc:%s:%c.%c@%s:%d%c%s",
@@ -337,7 +337,7 @@ TAO_SCIOP_Profile::to_string () const
   return buf;
 }
 
-const char *
+char const *
 TAO_SCIOP_Profile::prefix ()
 {
   return ::prefix_;
@@ -358,7 +358,7 @@ TAO_SCIOP_Profile::create_profile_body (TAO_OutputCDR &encap) const
   CORBA::StringSeq strseq;
   strseq.length(this->count_);
 
-  const TAO_SCIOP_Endpoint *endpoint = &this->endpoint_;
+  TAO_SCIOP_Endpoint const *endpoint = &this->endpoint_;
   for (CORBA::ULong i = 0;
        i < this->count_;
        ++i)
@@ -395,7 +395,7 @@ TAO_SCIOP_Profile::encode_endpoints ()
 {
   CORBA::ULong actual_count = 0;
 
-  const TAO_SCIOP_Endpoint *endpoint = &this->endpoint_;
+  TAO_SCIOP_Endpoint const *endpoint = &this->endpoint_;
 
   // Count the number of endpoints that needs to be encoded
   for (CORBA::ULong c = 0;
@@ -454,10 +454,10 @@ TAO_SCIOP_Profile::decode_endpoints ()
 
   if (this->tagged_components_.get_component (tagged_component))
     {
-      const CORBA::Octet *buf =
+      CORBA::Octet const *buf =
         tagged_component.component_data.get_buffer ();
 
-      TAO_InputCDR in_cdr (reinterpret_cast<const char*> (buf),
+      TAO_InputCDR in_cdr (reinterpret_cast<char const*> (buf),
                            tagged_component.component_data.length ());
 
       // Extract the Byte Order.

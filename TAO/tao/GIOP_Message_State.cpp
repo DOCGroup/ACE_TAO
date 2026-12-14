@@ -190,7 +190,7 @@ TAO_GIOP_Message_State::get_payload_size (char *rd_ptr)
 }
 
 CORBA::ULong
-TAO_GIOP_Message_State::read_ulong (const char *rd_ptr) const
+TAO_GIOP_Message_State::read_ulong (char const *rd_ptr) const
 {
   CORBA::ULong x = 0;
 

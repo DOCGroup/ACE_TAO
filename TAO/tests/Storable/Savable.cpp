@@ -14,7 +14,7 @@ public:
 
   ~Savable_File_Guard ();
 
-  virtual void set_object_last_changed (const time_t & time);
+  virtual void set_object_last_changed (time_t const & time);
 
   virtual time_t get_object_last_changed ();
 
@@ -22,7 +22,7 @@ public:
 
   virtual bool is_loaded_from_stream ();
 
-  virtual TAO::Storable_Base * create_stream (const char * mode);
+  virtual TAO::Storable_Base * create_stream (char const * mode);
 
 private:
   Savable & savable_;
@@ -49,7 +49,7 @@ Savable_File_Guard::~Savable_File_Guard ()
 }
 
 void
-Savable_File_Guard::set_object_last_changed (const time_t & time)
+Savable_File_Guard::set_object_last_changed (time_t const & time)
 {
   savable_.last_changed_ = time;
 }
@@ -79,7 +79,7 @@ Savable_File_Guard::is_loaded_from_stream ()
 }
 
 TAO::Storable_Base *
-Savable_File_Guard::create_stream (const char * mode)
+Savable_File_Guard::create_stream (char const * mode)
 {
   return savable_.storable_factory_.create_stream ("test.dat", mode);
 }

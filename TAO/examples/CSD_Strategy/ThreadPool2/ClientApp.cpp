@@ -67,7 +67,7 @@ ClientApp::run(int argc, ACE_TCHAR* argv[])
       {
         foo->op5();
       }
-      catch (const FooException& )
+      catch (FooException const& )
       {
         ACE_DEBUG((LM_DEBUG,
                   "(%P|%t) ===> Caught FooException - as expected.\n"));

@@ -80,7 +80,7 @@ TAO_Offer_Exporter::export_to (CosTrading::Register_ptr reg)
             }
         }
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
     {
       e._tao_print_exception ("TAO_Offer_Exporter::export_to");
       throw;
@@ -120,7 +120,7 @@ TAO_Offer_Exporter::export_offers_to_all ()
           if (this->verbose_)
             {
               ACE_DEBUG ((LM_DEBUG, "Getting link information for %C\n",
-                          static_cast<const char*> (link_name_seq[i])));
+                          static_cast<char const*> (link_name_seq[i])));
             }
 
           CosTrading::Link::LinkInfo_var link_info =
@@ -137,12 +137,12 @@ TAO_Offer_Exporter::export_offers_to_all ()
           if (this->verbose_)
             {
               ACE_DEBUG ((LM_DEBUG, "Exporting offers to %C\n",
-                          static_cast<const char*> (link_name_seq[i])));
+                          static_cast<char const*> (link_name_seq[i])));
             }
 
           this->export_to (link_info->target_reg.in ());
         }
-      catch (const CORBA::Exception& e)
+      catch (CORBA::Exception const& e)
         {
           e._tao_print_exception ("TAO_Offer_Exporter::export_offers_to_all");
           throw;
@@ -171,7 +171,7 @@ TAO_Offer_Exporter::withdraw_offers ()
             }
         }
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
     {
       e._tao_print_exception ("TAO_Offer_Exporter::withdraw_offers");
       throw;
@@ -202,7 +202,7 @@ TAO_Offer_Exporter::describe_offers ()
 
               if (this->verbose_)
                 {
-                  ACE_DEBUG ((LM_DEBUG, "Offer Id: %C\n", (const char *) offer_id_seq[i]));
+                  ACE_DEBUG ((LM_DEBUG, "Offer Id: %C\n", (char const *) offer_id_seq[i]));
                   ACE_DEBUG ((LM_DEBUG, "Service Type: %C\n", offer_info->type.in ()));
                   TT_Info::dump_properties (offer_info->properties, 0);
                   ACE_DEBUG ((LM_DEBUG, "------------------------------\n"));
@@ -210,7 +210,7 @@ TAO_Offer_Exporter::describe_offers ()
             }
         }
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
     {
       e._tao_print_exception ("TAO_Offer_Exporter::describe_offers");
       throw;
@@ -248,7 +248,7 @@ TAO_Offer_Exporter::modify_offers ()
             }
         }
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
     {
       e._tao_print_exception ("TAO_Offer_Exporter::modify_offers");
       throw;
@@ -261,7 +261,7 @@ withdraw_offers_using_constraints ()
 {
   ACE_DEBUG ((LM_DEBUG, "*** TAO_Offer_Exporter::Withdrawing with constraint.\n"));
 
-  const char* constraint =
+  char const* constraint =
     "(not exist Description) and (Location == 'MODIFIED') and (exist Name)";
 
   if (this->verbose_)
@@ -281,7 +281,7 @@ withdraw_offers_using_constraints ()
         withdraw_using_constraint (TT_Info::INTERFACE_NAMES[TT_Info::FILESYSTEM],
                                    constraint);
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
     {
       e._tao_print_exception ("TAO_Offer_Exporter::withdraw_offers_using_constraints");
       throw;
@@ -339,7 +339,7 @@ TAO_Offer_Exporter::grab_offerids ()
             ACE_DEBUG ((LM_DEBUG, "Offer Id: %C\n", offer_id_seq_result[i].in()));
         }
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
     {
       e._tao_print_exception ("TAO_Offer_Exporter::grab_offerids");
       throw;
@@ -367,7 +367,7 @@ TAO_Offer_Exporter::create_offers ()
   CosTradingDynamic::DynamicProp* dp_space_left;
 
   ACE_INET_Addr addr ((u_short) 0);
-  const char* hostname = addr.get_host_name ();
+  char const* hostname = addr.get_host_name ();
 
   // Initialize plotters
   string_seq.length (QUEUE_SIZE);

@@ -5,7 +5,7 @@
 #include "tao/Strategies/advanced_resource.h"
 
 // Name of file contains ior.
-static const ACE_TCHAR *IOR = ACE_TEXT ("file://ior");
+static ACE_TCHAR const *IOR = ACE_TEXT ("file://ior");
 
 // Default event_loop_depth.
 static CORBA::ULong event_loop_depth = 6;
@@ -111,7 +111,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       root_poa->destroy (true, true);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;

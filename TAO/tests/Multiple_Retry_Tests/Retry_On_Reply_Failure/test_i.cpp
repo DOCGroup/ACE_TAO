@@ -12,7 +12,7 @@ Simple_Server_i::Simple_Server_i (CORBA::ORB_ptr orb, int num_exceptions_to_thro
 }
 
 CORBA::Boolean
-Simple_Server_i::test_is_a (const char * /* type */)
+Simple_Server_i::test_is_a (char const * /* type */)
 {
   if (this->num_exceptions_thrown_ ==
       this->num_exceptions_to_throw_)

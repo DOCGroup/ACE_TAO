@@ -29,7 +29,7 @@ LB_server::run ()
           this->orb_->perform_work (&period);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught while running LB_server\n");
       return -1;
@@ -49,7 +49,7 @@ LB_server::destroy ()
 
       this->orb_->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Exception caught while destroying LB_server\n");
@@ -59,7 +59,7 @@ LB_server::destroy ()
 }
 
 int
-LB_server::write_ior_to_file (const char *ior)
+LB_server::write_ior_to_file (char const *ior)
 {
   FILE *output_file =
     ACE_OS::fopen (this->ior_output_file_, "w");
@@ -136,7 +136,7 @@ LB_server::start_orb_and_poa ()
                            " (%P|%t) Unable to get Load Manager Reference\n"),
                           1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception raised initialising ORB or POA");
       return -1;
@@ -146,11 +146,11 @@ LB_server::start_orb_and_poa ()
 }
 
 int
-LB_server::create_object_group (const char *loc_1, const char *loc_2)
+LB_server::create_object_group (char const *loc_1, char const *loc_2)
 {
   try
     {
-      const char *repository_id = "IDL:Test/Simple:1.0";
+      char const *repository_id = "IDL:Test/Simple:1.0";
 
       Factory factory_object1;
       Factory factory_object2;
@@ -229,7 +229,7 @@ LB_server::create_object_group (const char *loc_1, const char *loc_2)
 
       this->write_ior_to_file (ior.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Exception raised while creating object group");

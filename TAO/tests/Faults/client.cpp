@@ -133,7 +133,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             {
               server->shutdown_now (0);
             }
-          catch (const CORBA::COMM_FAILURE&)
+          catch (CORBA::COMM_FAILURE const&)
             {
               // Expected exception, continue....
             }
@@ -144,7 +144,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
             {
               server->shutdown_now (1);
             }
-          catch (const CORBA::COMM_FAILURE&)
+          catch (CORBA::COMM_FAILURE const&)
             {
               // Expected exception, continue....
             }
@@ -169,7 +169,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       root_poa->destroy (true, true);
     }
-  catch (const CORBA::COMM_FAILURE& x)
+  catch (CORBA::COMM_FAILURE const& x)
     {
       // For other case this is expected.
       if (do_self_shutdown == 0)
@@ -177,7 +177,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           x._tao_print_exception ("ERROR: Unexpected exception\n");
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught in client:");
       return -1;

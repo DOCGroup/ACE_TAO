@@ -35,7 +35,7 @@ TAO_SHMIOP_Acceptor::~TAO_SHMIOP_Acceptor ()
 
 // TODO: Create one profile for each interface used by a wildcard endpoint.
 int
-TAO_SHMIOP_Acceptor::create_profile (const TAO::ObjectKey &object_key,
+TAO_SHMIOP_Acceptor::create_profile (TAO::ObjectKey const &object_key,
                                      TAO_MProfile &mprofile,
                                      CORBA::Short priority)
 {
@@ -48,7 +48,7 @@ TAO_SHMIOP_Acceptor::create_profile (const TAO::ObjectKey &object_key,
 }
 
 int
-TAO_SHMIOP_Acceptor::create_new_profile (const TAO::ObjectKey &object_key,
+TAO_SHMIOP_Acceptor::create_new_profile (TAO::ObjectKey const &object_key,
                                          TAO_MProfile &mprofile,
                                          CORBA::Short priority)
 {
@@ -92,7 +92,7 @@ TAO_SHMIOP_Acceptor::create_new_profile (const TAO::ObjectKey &object_key,
 }
 
 int
-TAO_SHMIOP_Acceptor::create_shared_profile (const TAO::ObjectKey &object_key,
+TAO_SHMIOP_Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
                                             TAO_MProfile &mprofile,
                                             CORBA::Short priority)
 {
@@ -134,10 +134,10 @@ TAO_SHMIOP_Acceptor::create_shared_profile (const TAO::ObjectKey &object_key,
 }
 
 int
-TAO_SHMIOP_Acceptor::is_collocated (const TAO_Endpoint *endpoint)
+TAO_SHMIOP_Acceptor::is_collocated (TAO_Endpoint const *endpoint)
 {
-  const TAO_SHMIOP_Endpoint *endp =
-    dynamic_cast <const TAO_SHMIOP_Endpoint *> (endpoint);
+  TAO_SHMIOP_Endpoint const *endp =
+    dynamic_cast <TAO_SHMIOP_Endpoint const *> (endpoint);
 
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
@@ -160,8 +160,8 @@ TAO_SHMIOP_Acceptor::open (TAO_ORB_Core *orb_core,
                            ACE_Reactor *reactor,
                            int major,
                            int minor,
-                           const char *port,
-                           const char *options)
+                           char const *port,
+                           char const *options)
 {
   if (major >=0 && minor >= 0)
     this->version_.set_version (static_cast <CORBA::Octet>(major),
@@ -186,7 +186,7 @@ TAO_SHMIOP_Acceptor::open_default (TAO_ORB_Core *orb_core,
                                    ACE_Reactor *reactor,
                                    int major,
                                    int minor,
-                                   const char *options)
+                                   char const *options)
 {
   if (major >=0 && minor >= 0)
     this->version_.set_version (static_cast <CORBA::Octet>(major),
@@ -205,7 +205,7 @@ TAO_SHMIOP_Acceptor::open_default (TAO_ORB_Core *orb_core,
 }
 
 int
-TAO_SHMIOP_Acceptor::set_mmap_options (const ACE_TCHAR *prefix, ACE_OFF_T size)
+TAO_SHMIOP_Acceptor::set_mmap_options (ACE_TCHAR const *prefix, ACE_OFF_T size)
 {
   this->mmap_file_prefix_ = prefix;
   this->mmap_size_ = size;
@@ -267,7 +267,7 @@ TAO_SHMIOP_Acceptor::open_i (TAO_ORB_Core* orb_core, ACE_Reactor *reactor)
       // Get the ip address, we get the remote addr to put in the IOR, don't
       // calls get_host_addr() directly on address_, we then get the internal
       // address back
-      const char *tmp = this->address_.get_remote_addr().get_host_addr ();
+      char const *tmp = this->address_.get_remote_addr().get_host_addr ();
 
       if (tmp == nullptr)
         {
@@ -388,7 +388,7 @@ TAO_SHMIOP_Acceptor::endpoint_count ()
 }
 
 int
-TAO_SHMIOP_Acceptor::parse_options (const char *str)
+TAO_SHMIOP_Acceptor::parse_options (char const *str)
 {
   if (str == nullptr)
     return 0;  // No options to parse.  Not a problem.
@@ -401,7 +401,7 @@ TAO_SHMIOP_Acceptor::parse_options (const char *str)
 
   size_t const len = options.length ();
 
-  const char option_delimiter = '&';
+  char const option_delimiter = '&';
 
   // Count the number of options.
 

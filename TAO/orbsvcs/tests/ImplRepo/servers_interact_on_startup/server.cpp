@@ -20,7 +20,7 @@ namespace
 }
 
 PortableServer::POA_ptr
-createPOA(PortableServer::POA_ptr root_poa, const char* poa_name)
+createPOA(PortableServer::POA_ptr root_poa, char const* poa_name)
 {
   PortableServer::LifespanPolicy_var life =
     root_poa->create_lifespan_policy(PortableServer::PERSISTENT);
@@ -147,7 +147,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                         ACE_TEXT ("(%P|%t|%T) Server %d received reply from server %d\n"),
                         server_num, n));
           }
-        catch (const CORBA::TRANSIENT &)
+        catch (CORBA::TRANSIENT const &)
           {
             if (expect_transient)
               {
@@ -197,7 +197,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 ACE_TEXT ("(%P|%t|%T) Server %d ending serving of %C\n"),
                 server_num, poa_name.c_str ()));
   }
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const& ex) {
     ex._tao_print_exception (ACE_TEXT ("Server main()"));
     return 1;
   }

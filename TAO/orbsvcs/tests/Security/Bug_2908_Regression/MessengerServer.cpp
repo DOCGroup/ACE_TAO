@@ -90,7 +90,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
     orb->destroy();
   }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
   {
     ACE_ERROR((LM_ERROR, "Caught a CORBA exception: "));
     return 1;

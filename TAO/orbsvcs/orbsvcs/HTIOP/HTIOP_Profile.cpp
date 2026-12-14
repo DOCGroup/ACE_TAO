@@ -15,7 +15,7 @@ static const char the_prefix[] = "htiop";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-const char TAO::HTIOP::Profile::object_key_delimiter_ = '/';
+char const TAO::HTIOP::Profile::object_key_delimiter_ = '/';
 
 char
 TAO::HTIOP::Profile::object_key_delimiter () const
@@ -23,9 +23,9 @@ TAO::HTIOP::Profile::object_key_delimiter () const
   return TAO::HTIOP::Profile::object_key_delimiter_;
 }
 
-TAO::HTIOP::Profile::Profile (const ACE::HTBP::Addr &addr,
-                                      const TAO::ObjectKey &object_key,
-                                      const TAO_GIOP_Message_Version &version,
+TAO::HTIOP::Profile::Profile (ACE::HTBP::Addr const &addr,
+                                      TAO::ObjectKey const &object_key,
+                                      TAO_GIOP_Message_Version const &version,
                                       TAO_ORB_Core *orb_core)
   : TAO_Profile (OCI_TAG_HTIOP_PROFILE,
                  orb_core,
@@ -37,12 +37,12 @@ TAO::HTIOP::Profile::Profile (const ACE::HTBP::Addr &addr,
 {
 }
 
-TAO::HTIOP::Profile::Profile (const char* host,
+TAO::HTIOP::Profile::Profile (char const* host,
                                       CORBA::UShort port,
-                                      const char* htid,
-                                      const TAO::ObjectKey &object_key,
-                                      const ACE::HTBP::Addr &addr,
-                                      const TAO_GIOP_Message_Version &version,
+                                      char const* htid,
+                                      TAO::ObjectKey const &object_key,
+                                      ACE::HTBP::Addr const &addr,
+                                      TAO_GIOP_Message_Version const &version,
                                       TAO_ORB_Core *orb_core)
   : TAO_Profile (OCI_TAG_HTIOP_PROFILE,
                  orb_core,
@@ -108,12 +108,12 @@ TAO::HTIOP::Profile::decode_profile (TAO_InputCDR& cdr)
 }
 
 void
-TAO::HTIOP::Profile::parse_string_i (const char *ior)
+TAO::HTIOP::Profile::parse_string_i (char const *ior)
 {
   // Pull off the "hostname:port#token/" part of the objref
   // Copy the string because we are going to modify it...
 
-  const char *okd = ACE_OS::strchr (ior, this->object_key_delimiter_);
+  char const *okd = ACE_OS::strchr (ior, this->object_key_delimiter_);
 
   if (okd == nullptr || okd == ior)
     {
@@ -128,7 +128,7 @@ TAO::HTIOP::Profile::parse_string_i (const char *ior)
   // Length of host string.
   CORBA::ULong length_host = 0;
 
-  const char *cp_pos = ACE_OS::strchr (ior, ':');  // Look for a port
+  char const *cp_pos = ACE_OS::strchr (ior, ':');  // Look for a port
 
   if (cp_pos == ior)
     {
@@ -205,16 +205,16 @@ TAO::HTIOP::Profile::parse_string_i (const char *ior)
 }
 
 CORBA::Boolean
-TAO::HTIOP::Profile::do_is_equivalent (const TAO_Profile *other_profile)
+TAO::HTIOP::Profile::do_is_equivalent (TAO_Profile const *other_profile)
 {
-  const TAO::HTIOP::Profile *op =
-    dynamic_cast<const TAO::HTIOP::Profile *> (other_profile);
+  TAO::HTIOP::Profile const *op =
+    dynamic_cast<TAO::HTIOP::Profile const *> (other_profile);
 
   if (op == nullptr)
     return 0;
 
   // Check endpoints equivalence.
-  const TAO::HTIOP::Endpoint *other_endp = &op->endpoint_;
+  TAO::HTIOP::Endpoint const *other_endp = &op->endpoint_;
   for (TAO::HTIOP::Endpoint *endp = &this->endpoint_;
        endp != nullptr;
        endp = endp->next_)
@@ -243,7 +243,7 @@ TAO::HTIOP::Profile::hash (CORBA::ULong max)
   hashval += this->version_.minor;
   hashval += this->tag ();
 
-  const TAO::ObjectKey &ok =
+  TAO::ObjectKey const &ok =
     this->ref_object_key_->object_key ();
 
   if (ok.length () >= 4)
@@ -315,7 +315,7 @@ TAO::HTIOP::Profile::to_string () const
 }
 
 
-const char *
+char const *
 TAO::HTIOP::Profile::prefix ()
 {
   return ::the_prefix;
@@ -367,7 +367,7 @@ TAO::HTIOP::Profile::encode_endpoints ()
   HTIOPEndpointSequence endpoints;
   endpoints.length (this->count_);
 
-  const TAO::HTIOP::Endpoint *endpoint = &this->endpoint_;
+  TAO::HTIOP::Endpoint const *endpoint = &this->endpoint_;
   for (CORBA::ULong i = 0;
        i < this->count_;
        ++i)
@@ -392,7 +392,7 @@ TAO::HTIOP::Profile::encode_endpoints ()
   CORBA::Octet *buf =
     tagged_component.component_data.get_buffer ();
 
-  for (const ACE_Message_Block *iterator = out_cdr.begin ();
+  for (ACE_Message_Block const *iterator = out_cdr.begin ();
        iterator != nullptr;
        iterator = iterator->cont ())
     {
@@ -417,10 +417,10 @@ TAO::HTIOP::Profile::decode_endpoints ()
 
   if (this->tagged_components_.get_component (tagged_component))
     {
-      const CORBA::Octet *buf =
+      CORBA::Octet const *buf =
         tagged_component.component_data.get_buffer ();
 
-      TAO_InputCDR in_cdr (reinterpret_cast<const char*> (buf),
+      TAO_InputCDR in_cdr (reinterpret_cast<char const*> (buf),
                            tagged_component.component_data.length ());
 
       // Extract the Byte Order.

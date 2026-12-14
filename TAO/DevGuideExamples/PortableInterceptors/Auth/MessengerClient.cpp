@@ -6,7 +6,7 @@
 #include <iostream>
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://Messenger.ior");
+ACE_TCHAR const *ior = ACE_TEXT ("file://Messenger.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -66,7 +66,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::String_var message = CORBA::string_dup( "Hello!" );
       messenger->send_message( "TAO User", "TAO Test", message.inout() );
     }
-  catch(const CORBA::Exception& ex)
+  catch(CORBA::Exception const& ex)
     {
       std::cerr << "Caught CORBA exception: " << ex << std::endl;
       return 1;

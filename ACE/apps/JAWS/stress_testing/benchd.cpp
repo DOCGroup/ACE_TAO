@@ -18,12 +18,12 @@
 // Maximum number of arguments supported for a request
 static constexpr int MAX_ARGS = 16;
 // Name of the client benchmarking tool
-static const char *TESTER = "http_tester";
+static char const *TESTER = "http_tester";
 static int QUIET = 0;
-static const char *INTERFACE = "le0";
-static const char *MCAST_ADDR = ACE_DEFAULT_MULTICAST_ADDR;
+static char const *INTERFACE = "le0";
+static char const *MCAST_ADDR = ACE_DEFAULT_MULTICAST_ADDR;
 static const u_short UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;
-static const char *OUTPUT_FILE_NAME = "benchd.log";
+static char const *OUTPUT_FILE_NAME = "benchd.log";
 static ACE_HANDLE OUTPUT_FILE;
 
 // Handle both multicast and stdin events.
@@ -32,8 +32,8 @@ class Handle_Events : public ACE_Event_Handler
 {
 public:
   Handle_Events (u_short udp_port,
-                 const char *ip_addr,
-                 const char *interface_,
+                 char const *ip_addr,
+                 char const *interface_,
                  ACE_Reactor &reactor);
   ~Handle_Events ();
 
@@ -110,8 +110,8 @@ Handle_Events::~Handle_Events ()
 }
 
 Handle_Events::Handle_Events (u_short udp_port,
-                              const char *ip_addr,
-                              const char *interface_,
+                              char const *ip_addr,
+                              char const *interface_,
                               ACE_Reactor &reactor)
 {
   // Create multicast address to listen on.

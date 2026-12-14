@@ -14,9 +14,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       // Initialize the ORB.
       CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-      const ACE_TCHAR *ior_file_name = ACE_TEXT ("as.ior");
-      const char *address = "224.6.6.1";
-      const char *address6 = "FF01::ABCD";
+      ACE_TCHAR const *ior_file_name = ACE_TEXT ("as.ior");
+      char const *address = "224.6.6.1";
+      char const *address6 = "FF01::ABCD";
       u_short port = 12345;
 
       for (int i = 0; argv[i] != 0; i++)
@@ -65,7 +65,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       orb->destroy();
       return 0;
     }
-  catch (const CORBA::Exception& exc)
+  catch (CORBA::Exception const& exc)
     {
       ACE_ERROR ((LM_ERROR,
                   "Caught CORBA::Exception\n%C (%C)\n",

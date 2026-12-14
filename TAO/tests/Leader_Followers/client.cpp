@@ -139,7 +139,7 @@ public:
 
           ACE_DEBUG ((LM_DEBUG, "Client: client loop finished for thread %t @ %T\n"));
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("Exception caught in thread:");
           return -1;
@@ -196,7 +196,7 @@ public:
 
           ACE_DEBUG ((LM_DEBUG, "Client: Event loop finished for thread %t @ %T\n"));
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("Exception caught in thread:");
           return -1;
@@ -269,7 +269,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           server->shutdown ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return -1;

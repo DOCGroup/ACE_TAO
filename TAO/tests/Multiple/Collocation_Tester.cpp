@@ -17,9 +17,9 @@ Collocation_Tester::~Collocation_Tester ()
 }
 
 int
-Collocation_Tester::match_answer (const char *actual_answer,
-                                  const char *right_answer,
-                                  const char *method_name)
+Collocation_Tester::match_answer (char const *actual_answer,
+                                  char const *right_answer,
+                                  char const *method_name)
 {
   if (ACE_OS::strcmp (actual_answer, right_answer))
     {

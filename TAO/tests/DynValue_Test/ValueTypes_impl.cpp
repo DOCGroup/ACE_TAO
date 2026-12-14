@@ -26,7 +26,7 @@ BaseValue_impl::print ()
               this->Base_us2 () ));
 }
 
-const char * BaseValue_Factory::id () const
+char const * BaseValue_Factory::id () const
 {
   return DynValue_Test::_tc_BaseValue->id ();
 }
@@ -54,7 +54,7 @@ CORBA::ValueBase * NestedValue_impl::_copy_value ()
   return vb;
 }
 
-const char * NestedValue_Factory::id () const
+char const * NestedValue_Factory::id () const
 {
   return DynValue_Test::_tc_NestedValue->id ();
 }
@@ -79,7 +79,7 @@ CORBA::ValueBase * NullValue_impl::_copy_value ()
   return vb;
 }
 
-const char * NullValue_Factory::id () const
+char const * NullValue_Factory::id () const
 {
   return DynValue_Test::_tc_NullValue->id ();
 }
@@ -137,7 +137,7 @@ Trunc_impl::print ()
               (void *) this->Trunc_null3()  ));
 }
 
-const char * Trunc_Factory::id () const
+char const * Trunc_Factory::id () const
 {
   return DynValue_Test::_tc_Trunc->id ();
 }

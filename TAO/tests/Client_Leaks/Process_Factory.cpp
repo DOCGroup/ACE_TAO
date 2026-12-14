@@ -41,7 +41,7 @@ Process_Factory::create_new_process ()
   CORBA::String_var ior =
     this->orb_->object_to_string (startup_callback.in ());
 
-  const ACE_TCHAR* argv[3] = {
+  ACE_TCHAR const* argv[3] = {
     ACE_TEXT("child"),
     ACE_TEXT_CHAR_TO_TCHAR(ior.in ()),
     0};
@@ -84,7 +84,7 @@ Process_Factory::create_new_process ()
         poa->servant_to_id (startup_callback_impl);
       poa->deactivate_object (id.in ());
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
 

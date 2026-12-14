@@ -12,7 +12,7 @@
 #include "ace/Unbounded_Queue.h"
 
 Gadget_Part_Impl::Gadget_Part_Impl (Gadget_ptr owner,
-                                    const char* name,
+                                    char const* name,
                                     int size)
   : owner_ (owner),
     name_ (ACE::strnew (name)),

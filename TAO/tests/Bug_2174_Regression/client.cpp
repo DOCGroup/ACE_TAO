@@ -75,16 +75,16 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::OBJECT_NOT_EXIST& ex)
+  catch (CORBA::OBJECT_NOT_EXIST const& ex)
   {
       ex._tao_print_exception ("ERROR: Exception caught:");
       result = 4;
   }
-  catch (const CORBA::TRANSIENT&)
+  catch (CORBA::TRANSIENT const&)
   {
       result = 5;
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("ERROR: Exception caught:");
       result = 6;

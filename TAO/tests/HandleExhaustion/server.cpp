@@ -55,7 +55,7 @@ public:
     return 0;
   }
 
-  void leak (const ACE_TCHAR* file)
+  void leak (ACE_TCHAR const* file)
   {
     for (size_t i = 0; i < 0xffff; i++)
       {
@@ -233,7 +233,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           ACE_ERROR_RETURN ((LM_ERROR, "The accept error never occurred\n"), 1);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

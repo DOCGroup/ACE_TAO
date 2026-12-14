@@ -78,7 +78,7 @@ void ForwardCtrlServerInterceptor::receive_request (PortableInterceptor::ServerR
     IOP::ServiceContext_var service_context =
       ri->get_request_service_context(IOP::FT_GROUP_VERSION);
   }
-  catch (const CORBA::Exception&){
+  catch (CORBA::Exception const&){
     // not an FT call , continue to process the request
     return;
   }
@@ -99,7 +99,7 @@ void ForwardCtrlServerInterceptor::receive_request_service_contexts (
 
 FT::ObjectGroupRefVersion get_ft_group_version(IOP::ServiceContext_var service_context)
 {
-  Safe_InputCDR cdr (reinterpret_cast<const char*> (service_context->context_data.get_buffer ()),
+  Safe_InputCDR cdr (reinterpret_cast<char const*> (service_context->context_data.get_buffer ()),
                       service_context->context_data.length ());
 
   CORBA::Boolean byte_order;

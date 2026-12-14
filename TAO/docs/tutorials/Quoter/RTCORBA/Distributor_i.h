@@ -146,7 +146,7 @@ public:
    * @param stock_name The name of the stock whose detailed info is needed.
    * @throw ::Stock::Invalid_Stock
    */
-  virtual ::Stock::StockInfo *get_stock_info (const char *stock_name);
+  virtual ::Stock::StockInfo *get_stock_info (char const *stock_name);
 };
 
 /**

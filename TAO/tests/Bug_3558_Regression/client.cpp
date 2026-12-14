@@ -11,8 +11,8 @@
 #include <cstdint>
 #include <vector>
 
-const ACE_TCHAR *ior1 = ACE_TEXT ("file://server1.ior");
-const ACE_TCHAR *ior2 = ACE_TEXT ("file://server2.ior");
+ACE_TCHAR const *ior1 = ACE_TEXT ("file://server1.ior");
+ACE_TCHAR const *ior2 = ACE_TEXT ("file://server2.ior");
 
 int debug_level = 0;
 
@@ -107,7 +107,7 @@ test_server (void *arg)
                   ACE_TEXT ("%D (%P|%t) - string <%C> returned from server %d\n"),
                   the_string.in (), server_nr));
     }
-  catch (const CORBA::TRANSIENT &e)
+  catch (CORBA::TRANSIENT const &e)
     {
       if (server_nr == 2)
        {

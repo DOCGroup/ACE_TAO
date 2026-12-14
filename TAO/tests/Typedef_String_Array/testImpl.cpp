@@ -1,7 +1,7 @@
 #include "testImpl.h"
 
 static const CORBA::ULong maxd = 15;
-static const char* data[maxd] = { "Hi there",
+static char const* data[maxd] = { "Hi there",
                                   "This is a test",
                                   "of typedefed string",
                                   "arrays",

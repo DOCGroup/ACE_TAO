@@ -35,7 +35,7 @@ Test_DynAny::~Test_DynAny ()
   this->test_name_ = 0;
 }
 
-const char*
+char const*
 Test_DynAny::test_name () const
 {
   return this->test_name_;
@@ -655,7 +655,7 @@ Test_DynAny::run_test ()
       analyzer.analyze (ftc3.in ());
       CORBA::Any_var out_any3 = ftc3->to_any ();
 
-      const CORBA::ShortSeq *outseq = 0;
+      CORBA::ShortSeq const *outseq = 0;
       out_any3.in () >>= outseq;
 
       good =
@@ -744,7 +744,7 @@ Test_DynAny::run_test ()
         }
 
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ACE_ERROR ((LM_ERROR,
                   "fixed DynAny test failed during %C\n",

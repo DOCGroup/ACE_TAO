@@ -114,7 +114,7 @@ ACE_Task_Base::activate (long flags,
                          void *stack[],
                          size_t stack_size[],
                          ACE_thread_t thread_ids[],
-                         const char* thr_name[])
+                         char const* thr_name[])
 {
   ACE_TRACE ("ACE_Task_Base::activate");
 

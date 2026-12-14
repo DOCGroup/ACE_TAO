@@ -56,7 +56,7 @@ Client_Task::svc ()
           ACE_OS::sleep(ACE_Time_Value(0,250000));
          }
        }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught Exception");
       return -1;

@@ -17,7 +17,7 @@ TAO_EC_Default_ProxyPushConsumer::
 void
 TAO_EC_Default_ProxyPushConsumer::connect_push_supplier (
       RtecEventComm::PushSupplier_ptr push_supplier,
-      const RtecEventChannelAdmin::SupplierQOS& qos)
+      RtecEventChannelAdmin::SupplierQOS const& qos)
 {
   {
     ACE_GUARD_THROW_EX (
@@ -74,7 +74,7 @@ TAO_EC_Default_ProxyPushConsumer::connect_push_supplier (
 }
 
 void
-TAO_EC_Default_ProxyPushConsumer::push (const RtecEventComm::EventSet& event)
+TAO_EC_Default_ProxyPushConsumer::push (RtecEventComm::EventSet const& event)
 {
   TAO_EC_ProxyPushConsumer_Guard ace_mon (this->lock_,
                                           this->ec_refcount_,
@@ -120,7 +120,7 @@ TAO_EC_Default_ProxyPushConsumer::disconnect_push_consumer ()
         {
           supplier->disconnect_push_supplier ();
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           // Ignore exceptions, we must isolate other clients from
           // failures on this one.

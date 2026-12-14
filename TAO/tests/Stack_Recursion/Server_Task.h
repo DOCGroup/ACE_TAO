@@ -18,7 +18,7 @@ class Server_Task : public ACE_Task_Base
 public:
   /// Constructor
   Server_Task (CORBA::ORB_ptr orb,
-               const Sender *ptr,
+               Sender const *ptr,
                ACE_Thread_Manager *thr_mgr);
 
   /// Thread entry point
@@ -29,7 +29,7 @@ private:
   CORBA::ORB_var orb_;
 
   /// The sender pointer
-  const Sender *sender_;
+  Sender const *sender_;
 };
 
 #include /**/ "ace/post.h"

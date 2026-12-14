@@ -28,8 +28,8 @@ public:
   void priority (RTCORBA::Priority priority);
   RTCORBA::Priority priority ();
 
-  void priority_bands (const RTCORBA::PriorityBands& priority_bands);
-  const RTCORBA::PriorityBands& priority_bands ();
+  void priority_bands (RTCORBA::PriorityBands const& priority_bands);
+  RTCORBA::PriorityBands const& priority_bands ();
 
   void ior_source (const ACE_TCHAR *s);
   const ACE_TCHAR* ior_source ();

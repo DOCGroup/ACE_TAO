@@ -38,7 +38,7 @@ LB_Factory_Server::run ()
       //    this->orb_->perform_work (&period);
       //  }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught while running LB_Factory_Server\n");
       return -1;
@@ -58,7 +58,7 @@ LB_Factory_Server::destroy ()
 
       this->orb_->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Exception caught while destroying LB_Factory_Server\n");
@@ -68,7 +68,7 @@ LB_Factory_Server::destroy ()
 }
 
 int
-LB_Factory_Server::write_ior_to_file (const char *ior, const char * ior_file)
+LB_Factory_Server::write_ior_to_file (char const *ior, char const * ior_file)
 {
   FILE *output_file =
     ACE_OS::fopen (ior_file, "w");
@@ -186,7 +186,7 @@ LB_Factory_Server::init ()
           ACE_TEXT_ALWAYS_CHAR (direct_obj2_file));
       }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception raised in LB_Factory_Server::init()");
       return -1;

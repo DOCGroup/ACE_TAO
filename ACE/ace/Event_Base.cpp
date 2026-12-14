@@ -42,7 +42,7 @@ ACE_Event_Base::wait ()
 }
 
 int
-ACE_Event_Base::wait (const ACE_Time_Value *abstime, int use_absolute_time)
+ACE_Event_Base::wait (ACE_Time_Value const *abstime, int use_absolute_time)
 {
   return ACE_OS::event_timedwait (&this->handle_,
                                   const_cast <ACE_Time_Value *> (abstime),

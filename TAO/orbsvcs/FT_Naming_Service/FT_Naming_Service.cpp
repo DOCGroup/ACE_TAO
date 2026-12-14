@@ -51,7 +51,7 @@ TAO_FT_Naming_Service::init (int argc, ACE_TCHAR* argv[])
       if (result == -1)
         return result;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("TAO_FT_Naming_Service::init");
       return -1;
@@ -195,7 +195,7 @@ TAO_FT_Naming_Service::fini ()
         this->orb_->destroy ();
       }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("TAO_FT_Naming_Service::fini");
     return -1;

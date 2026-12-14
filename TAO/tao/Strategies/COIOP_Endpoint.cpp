@@ -17,7 +17,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-TAO_COIOP_Endpoint::TAO_COIOP_Endpoint (const ACE_Utils::UUID& uuid)
+TAO_COIOP_Endpoint::TAO_COIOP_Endpoint (ACE_Utils::UUID const& uuid)
   : TAO_Endpoint (TAO_TAG_COIOP_PROFILE)
     , uuid_ (uuid)
 {
@@ -32,7 +32,7 @@ TAO_COIOP_Endpoint::TAO_COIOP_Endpoint ()
 int
 TAO_COIOP_Endpoint::addr_to_string (char *buffer, size_t length)
 {
-  const ACE_CString *str = uuid_.to_string ();
+  ACE_CString const *str = uuid_.to_string ();
   size_t const actual_len =
     str->length ();
 
@@ -64,7 +64,7 @@ TAO_COIOP_Endpoint::duplicate ()
 }
 
 CORBA::Boolean
-TAO_COIOP_Endpoint::is_equivalent (const TAO_Endpoint *other_endpoint)
+TAO_COIOP_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
 {
   TAO_Endpoint *endpt = const_cast<TAO_Endpoint *> (other_endpoint);
 
@@ -90,7 +90,7 @@ TAO_COIOP_Endpoint::hash ()
     if (this->hash_val_ != 0)
       return this->hash_val_;
 
-    const ACE_CString *stringval = this->uuid_.to_string ();
+    ACE_CString const *stringval = this->uuid_.to_string ();
     this->hash_val_ =
       stringval->hash ();
   }

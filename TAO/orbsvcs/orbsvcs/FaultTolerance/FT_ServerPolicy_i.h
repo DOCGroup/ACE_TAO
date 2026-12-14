@@ -32,13 +32,13 @@ class TAO_FT_Heart_Beat_Enabled_Policy
 {
 public:
   /// Constructor.
-  TAO_FT_Heart_Beat_Enabled_Policy (const CORBA::Boolean boolean);
+  TAO_FT_Heart_Beat_Enabled_Policy (CORBA::Boolean const boolean);
 
   /// Copy constructor.
   TAO_FT_Heart_Beat_Enabled_Policy (
-      const TAO_FT_Heart_Beat_Enabled_Policy &rhs);
+      TAO_FT_Heart_Beat_Enabled_Policy const &rhs);
 
-  static CORBA::Policy_ptr create (const CORBA::Any& val);
+  static CORBA::Policy_ptr create (CORBA::Any const& val);
 
   /// Returns a copy of @c *this.
   TAO_FT_Heart_Beat_Enabled_Policy *clone () const;

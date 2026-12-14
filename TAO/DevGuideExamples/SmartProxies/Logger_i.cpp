@@ -12,7 +12,7 @@ Logger_i::~Logger_i ()
   log_file.close();
 }
 
-CORBA::Boolean Logger_i::log_message (const char * message)
+CORBA::Boolean Logger_i::log_message (char const * message)
 {
   ACE_OS::time(&log_time);
   log_time_string = ACE_OS::ctime(&log_time);

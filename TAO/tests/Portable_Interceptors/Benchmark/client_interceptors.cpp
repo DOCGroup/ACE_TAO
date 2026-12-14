@@ -47,7 +47,7 @@ Vault_Client_Request_Interceptor::send_request (
       IOP::ServiceContext sc;
       sc.context_id = request_ctx_id;
 
-      const char passwd[] = "root123";
+      char const passwd[] = "root123";
       CORBA::ULong string_len = sizeof (passwd) + 1;
       CORBA::Octet *buf = 0;
       ACE_NEW (buf,
@@ -65,7 +65,7 @@ Vault_Client_Request_Interceptor::send_request (
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
-      const Test_Interceptors::Secure_Vault::Record *record = 0;
+      Test_Interceptors::Secure_Vault::Record const *record = 0;
       CORBA::Long id;
       CORBA::ULong i = 0;  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
@@ -104,7 +104,7 @@ Vault_Client_Request_Interceptor::receive_exception (
 
   CORBA::TypeCode_var tc = any->type ();
 
-  const char *id = tc->id ();
+  char const *id = tc->id ();
 
   CORBA::String_var exception_id =
     ri->received_exception_id ();
@@ -154,7 +154,7 @@ Vault_Client_Request_Context_Interceptor::send_request (
   IOP::ServiceContext sc;
   sc.context_id = request_ctx_id;
 
-  const char passwd[] = "root123";
+  char const passwd[] = "root123";
   CORBA::ULong string_len = sizeof (passwd) + 1;
   CORBA::Octet *buf = 0;
   ACE_NEW_THROW_EX (buf,
@@ -190,7 +190,7 @@ Vault_Client_Request_Context_Interceptor::receive_exception (
 
   CORBA::TypeCode_var tc = any->type ();
 
-  const char *id = tc->id ();
+  char const *id = tc->id ();
 
   CORBA::String_var exception_id =
     ri->received_exception_id ();
@@ -243,7 +243,7 @@ Vault_Client_Request_Dynamic_Interceptor::send_request (
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
-      const char *user;
+      char const *user;
       CORBA::ULong i = 0;  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i].argument >>= user;
@@ -254,7 +254,7 @@ Vault_Client_Request_Dynamic_Interceptor::send_request (
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
-      const Test_Interceptors::Secure_Vault::Record *record = 0;
+      Test_Interceptors::Secure_Vault::Record const *record = 0;
       CORBA::Long id;
       CORBA::ULong i = 0;  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
@@ -303,7 +303,7 @@ Vault_Client_Request_Dynamic_Interceptor::receive_exception (
 
   CORBA::TypeCode_var tc = any->type ();
 
-  const char *id = tc->id ();
+  char const *id = tc->id ();
 
   CORBA::String_var exception_id =
     ri->received_exception_id ();
@@ -372,7 +372,7 @@ Vault_Client_Request_NOOP_Interceptor::receive_exception (
 
   CORBA::TypeCode_var tc = any->type ();
 
-  const char *id = tc->id ();
+  char const *id = tc->id ();
 
   CORBA::String_var exception_id =
     ri->received_exception_id ();

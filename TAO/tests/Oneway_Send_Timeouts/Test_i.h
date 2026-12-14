@@ -13,7 +13,7 @@ public:
 
   virtual void unsleep ();
 
-  virtual void dummy_one_way (const char* msg);
+  virtual void dummy_one_way (char const* msg);
 
   virtual void dummy_two_way ();
 

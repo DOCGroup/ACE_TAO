@@ -2,19 +2,19 @@
 #include <memory>
 #include "ace/Hash_Map_Manager_T.h"
 
-const char *rr_name_bind = "RR_Group";
+char const *rr_name_bind = "RR_Group";
 // Name binding for the location of the Round Robin info in the mem pool
 
-const char *random_name_bind = "Random_Group";
+char const *random_name_bind = "Random_Group";
 // Name binding for the location of the Random info in the mem pool
 
-const char *flags_name_bind = "FLAGS";
+char const *flags_name_bind = "FLAGS";
 // Name binding for the location of the flags info in the mem pool
 
-const char *dll_name_bind = "DLL_LIST";
+char const *dll_name_bind = "DLL_LIST";
 // Name binding for the DLL_LIst in the me_pool;
 
-const char *server_id_name_bind = "server_id";
+char const *server_id_name_bind = "server_id";
 // Some cookie that is used for appending names
 
 Object_Group_Factory_i::Object_Group_Factory_i (CORBA::ORB_ptr orb,
@@ -45,7 +45,7 @@ Object_Group_Factory_i::_default_POA ()
 
 
 Load_Balancer::Object_Group_ptr
-Object_Group_Factory_i::make_round_robin (const char * id)
+Object_Group_Factory_i::make_round_robin (char const * id)
 {
   void *tmp_rr (0);
 
@@ -78,7 +78,7 @@ Object_Group_Factory_i::make_round_robin (const char * id)
 }
 
 void
-Object_Group_Factory_i::unbind_round_robin (const char * id)
+Object_Group_Factory_i::unbind_round_robin (char const * id)
 {
   if (this->rr_groups_ == 0)
     {
@@ -123,7 +123,7 @@ Object_Group_Factory_i::unbind_round_robin (const char * id)
 }
 
 Load_Balancer::Object_Group_ptr
-Object_Group_Factory_i::make_random (const char * id)
+Object_Group_Factory_i::make_random (char const * id)
 {
   void *tmp_random (0);
 
@@ -156,7 +156,7 @@ Object_Group_Factory_i::make_random (const char * id)
 
 
 void
-Object_Group_Factory_i::unbind_random (const char * id)
+Object_Group_Factory_i::unbind_random (char const * id)
 {
   if (this->random_groups_ == 0)
     {
@@ -202,7 +202,7 @@ Object_Group_Factory_i::unbind_random (const char * id)
 
 Load_Balancer::Object_Group_ptr
 Object_Group_Factory_i::make_group (int random,
-                                    const char * id)
+                                    char const * id)
 {
   // Store our result here for return.
   Load_Balancer::Object_Group_var group;
@@ -301,7 +301,7 @@ Object_Group_Factory_i::make_group (int random,
 
 
 Load_Balancer::Object_Group_ptr
-Object_Group_Factory_i::resolve (const char * id)
+Object_Group_Factory_i::resolve (char const * id)
 {
 #if defined (DOORS_MEASURE_STATS)
   // Time the calls
@@ -544,7 +544,7 @@ Object_Group_Factory_i::update_objects ()
 }
 
 
-Object_Group_i::Object_Group_i (const char * id,
+Object_Group_i::Object_Group_i (char const * id,
                                 PortableServer::POA_ptr poa)
   :poa_ (PortableServer::POA::_duplicate (poa)),
    member_id_list_ (0),
@@ -592,7 +592,7 @@ Object_Group_i::id ()
 }
 
 void
-Object_Group_i::bind (const Load_Balancer::Member & member)
+Object_Group_i::bind (Load_Balancer::Member const & member)
 {
   if (this->members_ == 0)
     {
@@ -626,7 +626,7 @@ Object_Group_i::bind (const Load_Balancer::Member & member)
     }
 
   // Check whether the element already exists..
-  if (this->members_->find (const_cast<char *> ((const char *) member.id),
+  if (this->members_->find (const_cast<char *> ((char const *) member.id),
                             this->allocator_) == 0)
     throw Load_Balancer::duplicate_member ();
 
@@ -698,7 +698,7 @@ Object_Group_i::bind (const Load_Balancer::Member & member)
 }
 
 void
-Object_Group_i::unbind (const char * id)
+Object_Group_i::unbind (char const * id)
 {
   // Check whether the this->member_ is NULL
   if (this->members_ == 0)
@@ -753,7 +753,7 @@ Object_Group_i::unbind (const char * id)
 }
 
 char *
-Object_Group_i::resolve_with_id (const char * id)
+Object_Group_i::resolve_with_id (char const * id)
 {
   CORBA::String_var ior;
 
@@ -858,7 +858,7 @@ Object_Group_i::read_from_memory ()
 }
 
 
-Random_Object_Group::Random_Object_Group (const char *id,
+Random_Object_Group::Random_Object_Group (char const *id,
                                           PortableServer::POA_ptr poa)
   : Object_Group_i (id, poa)
 {
@@ -894,7 +894,7 @@ Random_Object_Group::resolve ()
   return string_ptr;
 }
 
-RR_Object_Group::RR_Object_Group (const char *id,
+RR_Object_Group::RR_Object_Group (char const *id,
                                   PortableServer::POA_ptr poa)
   : Object_Group_i (id, poa),
     next_ (0)
@@ -934,7 +934,7 @@ RR_Object_Group::resolve ()
 }
 
 void
-RR_Object_Group::unbind (const char *id)
+RR_Object_Group::unbind (char const *id)
 {
   if (this->members_ == 0)
     {

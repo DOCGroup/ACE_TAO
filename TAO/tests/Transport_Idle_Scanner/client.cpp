@@ -28,7 +28,7 @@ bool expect_close_connection (ACE_SOCK_Stream &stream)
   unsigned char message[12];
   ACE_Time_Value timeout (5);
   ssize_t const result = stream.recv_n (message, sizeof message, &timeout);
-  const unsigned char expected[] = {
+  unsigned char const expected[] = {
     'G', 'I', 'O', 'P', 1, 2, ACE_CDR_BYTE_ORDER, 5, 0, 0, 0, 0
   };
   if (result != static_cast<ssize_t> (sizeof expected)
@@ -60,11 +60,11 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     }
 
   // Big-endian GIOP 1.2 CancelRequest, request id 1.
-  const unsigned char cancel[] = {
+  unsigned char const cancel[] = {
     'G','I','O','P', 1,2,0,2, 0,0,0,4, 0,0,0,1
   };
   // Incomplete GIOP 1.2 Request with more-fragments flag, request id 1.
-  const unsigned char fragment[] = {
+  unsigned char const fragment[] = {
     'G','I','O','P', 1,2,2,0, 0,0,0,4, 0,0,0,1
   };
   if (partial.send_n (cancel, 6) != 6

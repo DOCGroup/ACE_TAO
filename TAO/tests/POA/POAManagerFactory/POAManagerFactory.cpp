@@ -130,7 +130,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
          = poa_manager_factory->create_POAManager ("POAManager1",
                                                    policies);
       }
-      catch (const PortableServer::POAManagerFactory::ManagerAlreadyExists& )
+      catch (PortableServer::POAManagerFactory::ManagerAlreadyExists const& )
       {
         got_expected_exception = true;
       }
@@ -200,7 +200,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                         name.in()));
           pretest = fail;
 
-          const PortableServer::POAManager_ptr tmp_pm = managers[i];
+          PortableServer::POAManager_ptr const tmp_pm = managers[i];
           if ((ACE_OS::strcmp (name.in (), "RootPOAManager") == 0
             && tmp_pm == root_poa_manager.in ())
             || (ACE_OS::strcmp (name.in (), "POAManager1") == 0
@@ -261,7 +261,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (verbose)
         ACE_DEBUG ((LM_DEBUG,ACE_TEXT ("passed\n")));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       fail++;
       if (verbose)

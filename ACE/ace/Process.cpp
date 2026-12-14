@@ -245,8 +245,8 @@ ACE_Process::spawn (ACE_Process_Options &options)
         procenv[i] = ACE_Wide_To_Ascii::convert (wargv[i]);
     }
 # else
-  const char **procargv = const_cast<const char**> (options.command_line_argv ());
-  const char **procenv = const_cast<const char**> (options.env_argv ());
+  char const **procargv = const_cast<char const**> (options.command_line_argv ());
+  char const **procenv = const_cast<char const**> (options.env_argv ());
 # endif /* ACE_USES_WCHAR */
 
   this->child_id_ = ::rtpSpawn (procargv[0],
@@ -416,7 +416,7 @@ ACE_Process::spawn (ACE_Process_Options &options)
         // process will either exec() or exit() shortly.
 # if defined (ACE_USES_WCHAR)
         ACE_Wide_To_Ascii n_procname (options.process_name ());
-        const char *procname = n_procname.char_rep ();
+        char const *procname = n_procname.char_rep ();
 
         wchar_t * const *wargv = options.command_line_argv ();
         size_t vcount, i;
@@ -435,7 +435,7 @@ ACE_Process::spawn (ACE_Process_Options &options)
         for (i = 0; i < vcount; ++i)
           procenv[i] = ACE_Wide_To_Ascii::convert (wargv[i]);
 # else
-        const char *procname = options.process_name ();
+        char const *procname = options.process_name ();
         char *const *procargv = options.command_line_argv ();
         char *const *procenv = options.env_argv ();
 # endif /* ACE_USES_WCHAR */
@@ -516,7 +516,7 @@ ACE_Process::running () const
 }
 
 pid_t
-ACE_Process::wait (const ACE_Time_Value &tv,
+ACE_Process::wait (ACE_Time_Value const &tv,
                    ACE_exitcode *status)
 {
 #if defined (ACE_WIN32)
@@ -678,7 +678,7 @@ ACE_Process::close_passed_handles ()
 #if defined (ACE_WIN32) && \
     defined (ACE_HAS_WCHAR) && !defined (ACE_USES_WCHAR)
 wchar_t*
-ACE_Process::convert_env_buffer (const char* env) const
+ACE_Process::convert_env_buffer (char const* env) const
 {
   // Total starts out at 1 due to the final block nul terminator
   size_t total = 1;
@@ -899,7 +899,7 @@ ACE_Process_Options::setenv (ACE_TCHAR *envp[])
 
 #ifndef ACE_LACKS_VA_FUNCTIONS
 int
-ACE_Process_Options::setenv (const ACE_TCHAR *format, ...)
+ACE_Process_Options::setenv (ACE_TCHAR const *format, ...)
 {
   ACE_TCHAR stack_buf[DEFAULT_COMMAND_LINE_BUF_LEN];
 
@@ -928,8 +928,8 @@ ACE_Process_Options::setenv (const ACE_TCHAR *format, ...)
 }
 
 int
-ACE_Process_Options::setenv (const ACE_TCHAR *variable_name,
-                             const ACE_TCHAR *format, ...)
+ACE_Process_Options::setenv (ACE_TCHAR const *variable_name,
+                             ACE_TCHAR const *format, ...)
 {
   // To address the potential buffer overflow,
   // we now allocate the buffer on heap with a variable size.
@@ -1169,7 +1169,7 @@ ACE_Process_Options::~ACE_Process_Options ()
 }
 
 int
-ACE_Process_Options::command_line (const ACE_TCHAR *const argv[])
+ACE_Process_Options::command_line (ACE_TCHAR const *const argv[])
 {
   int i = 0;
 
@@ -1207,7 +1207,7 @@ ACE_Process_Options::command_line (const ACE_TCHAR *const argv[])
 
 #ifndef ACE_LACKS_VA_FUNCTIONS
 int
-ACE_Process_Options::command_line (const ACE_TCHAR *format, ...)
+ACE_Process_Options::command_line (ACE_TCHAR const *format, ...)
 {
   // Store all ... args in argp.
   va_list argp;
@@ -1232,7 +1232,7 @@ ACE_Process_Options::command_line (const ACE_TCHAR *format, ...)
 
 #if defined (ACE_HAS_WCHAR)
 int
-ACE_Process_Options::command_line (const ACE_ANTI_TCHAR *format, ...)
+ACE_Process_Options::command_line (ACE_ANTI_TCHAR const *format, ...)
 {
   ACE_ANTI_TCHAR *anti_clb = nullptr;
   ACE_NEW_RETURN (anti_clb,

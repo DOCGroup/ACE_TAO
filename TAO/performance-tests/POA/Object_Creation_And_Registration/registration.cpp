@@ -149,7 +149,7 @@ void
 reverse_map_effectiveness (test_i *servants)
 {
   // Size of the active object map
-  const TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters &parameters =
+  TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters const &parameters =
     TAO_ORB_Core_instance ()->server_factory ()->active_object_map_creation_parameters ();
 
   u_long active_object_map_size = parameters.active_object_map_size_;
@@ -190,7 +190,7 @@ class stats
 {
 public:
   stats (int quantify,
-         const char *test_name)
+         char const *test_name)
     : quantify_ (quantify),
       test_name_ (test_name)
   {
@@ -234,7 +234,7 @@ private:
   // Profile timer
   ACE_Profile_Timer timer_;
   int quantify_;
-  const char *test_name_;
+  char const *test_name_;
 };
 
 void

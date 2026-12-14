@@ -375,12 +375,12 @@ ACE_TMAIN (
     orb->shutdown(true);
     orb->destroy();
   }
-  catch (const CORBA::SystemException& ex)
+  catch (CORBA::SystemException const& ex)
   {
     ex._tao_print_exception ("CORBA::SystemException: ");
     testFailed= 1;
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("CORBA::Exception: ");
     testFailed= 1;

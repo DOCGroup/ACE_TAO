@@ -443,11 +443,11 @@ public:
                       = ACE_SOCK_Dgram_Mcast::DEFOPTS);
   ~MCT_Event_Handler () override;
 
-  int join (const ACE_INET_Addr &mcast_addr,
+  int join (ACE_INET_Addr const &mcast_addr,
             int reuse_addr = 1,
-            const ACE_TCHAR *net_if = nullptr);
-  int leave (const ACE_INET_Addr &mcast_addr,
-             const ACE_TCHAR *net_if = nullptr);
+            ACE_TCHAR const *net_if = nullptr);
+  int leave (ACE_INET_Addr const &mcast_addr,
+             ACE_TCHAR const *net_if = nullptr);
 
   // = Event Handler hooks.
   int handle_input (ACE_HANDLE handle) override;
@@ -460,7 +460,7 @@ public:
 
 protected:
   ACE_SOCK_Dgram_Mcast *mcast ();
-  int find (const char *buf);
+  int find (char const *buf);
 
 private:
   ACE_SOCK_Dgram_Mcast mcast_;
@@ -502,7 +502,7 @@ MCT_Event_Handler::mcast ()
 }
 
 int
-MCT_Event_Handler::find (const char *buf)
+MCT_Event_Handler::find (char const *buf)
 {
   size_t const size = this->address_vec_.size ();
   size_t i = 0;
@@ -529,9 +529,9 @@ MCT_Event_Handler::find (const char *buf)
 
 
 int
-MCT_Event_Handler::join (const ACE_INET_Addr &mcast_addr,
+MCT_Event_Handler::join (ACE_INET_Addr const &mcast_addr,
                          int reuse_addr,
-                         const ACE_TCHAR *net_if)
+                         ACE_TCHAR const *net_if)
 {
   char buf[MAX_STRING_SIZE];
   ACE_OS::snprintf (buf, MAX_STRING_SIZE, "%s/%d",
@@ -553,8 +553,8 @@ MCT_Event_Handler::join (const ACE_INET_Addr &mcast_addr,
 }
 
 int
-MCT_Event_Handler::leave (const ACE_INET_Addr &mcast_addr,
-                          const ACE_TCHAR *net_if)
+MCT_Event_Handler::leave (ACE_INET_Addr const &mcast_addr,
+                          ACE_TCHAR const *net_if)
 {
   if (this->mcast_.leave (mcast_addr, net_if) == 0)
     {
@@ -649,7 +649,7 @@ MCT_Event_Handler::loopback (bool on_off)
 class MCT_Task : public ACE_Task<ACE_NULL_SYNCH>
 {
 public:
-  MCT_Task (const MCT_Config &config,
+  MCT_Task (MCT_Config const &config,
             ACE_Reactor *reactor = ACE_Reactor::instance ());
   ~MCT_Task () override;
 
@@ -661,10 +661,10 @@ public:
   int svc () override;
 
 private:
-  const MCT_Config &config_;
+  MCT_Config const &config_;
 };
 
-MCT_Task::MCT_Task (const MCT_Config &config,
+MCT_Task::MCT_Task (MCT_Config const &config,
                     ACE_Reactor *reactor)
   : config_ (config)
 {
@@ -760,7 +760,7 @@ int send_dgram (ACE_SOCK_Dgram &socket, ACE_INET_Addr addr, int done = 0)
   // Send each message twice, once to the right port, and once to the "wrong"
   // port.  This helps generate noise and lets us see if port filtering is
   // working properly.
-  const char *address = addr.get_host_addr ();
+  char const *address = addr.get_host_addr ();
   int port = addr.get_port_number ();
 
   for (int i = 0; i < 2; ++i)
@@ -881,7 +881,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   if (retval != 0)
     return 1;
 
-  const ACE_TCHAR *temp = ACE_TEXT ("Multicast_Test");
+  ACE_TCHAR const *temp = ACE_TEXT ("Multicast_Test");
   ACE_TString test = temp;
 
   u_long role = config.role ();

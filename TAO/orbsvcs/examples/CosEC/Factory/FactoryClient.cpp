@@ -36,21 +36,21 @@ public:
 
 protected:
   CosEventChannelAdmin::EventChannel_ptr
-      create_channel (const char *channel_id,
+      create_channel (char const *channel_id,
                      CosEventChannelFactory::ChannelFactory_ptr factory);
 
   /// Destroys a channel.
-  void destroy_channel (const char *channel_id);
+  void destroy_channel (char const *channel_id);
 
   /// Finds a channel by ID.
-  void find_channel (const char* channel_id);
+  void find_channel (char const* channel_id);
 
   /// Finds the ID of a channel.
   void find_channel_id (CosEventChannelAdmin::EventChannel_ptr channel);
   // Find a channel.
 
   // = Protected Data members.
-  const char* factory_name_;
+  char const* factory_name_;
   // The name of the factory registered with the naming service.
 
   CORBA::ORB_var orb_;
@@ -123,7 +123,7 @@ FactoryClient::create_factory ()
 }
 
 CosEventChannelAdmin::EventChannel_ptr
-FactoryClient::create_channel (const char *channel_id,
+FactoryClient::create_channel (char const *channel_id,
                             CosEventChannelFactory::ChannelFactory_ptr factory)
 {
   ACE_DEBUG ((LM_DEBUG,
@@ -143,12 +143,12 @@ FactoryClient::create_channel (const char *channel_id,
                   "Created Cos Event Channel \"%s \"\n",
                   channel_id));
     }
- catch (const CORBA::UserException& ue)
+ catch (CORBA::UserException const& ue)
    {
      ue._tao_print_exception ("User Exception in createChannel: ");
      return CosEventChannelAdmin::EventChannel::_nil ();
    }
-  catch (const CORBA::SystemException& se)
+  catch (CORBA::SystemException const& se)
     {
       se._tao_print_exception ("System Exception in createChannel: ");
       return CosEventChannelAdmin::EventChannel::_nil ();
@@ -158,7 +158,7 @@ FactoryClient::create_channel (const char *channel_id,
 }
 
 void
-FactoryClient::destroy_channel (const char *channel_id)
+FactoryClient::destroy_channel (char const *channel_id)
 {
   ACE_DEBUG ((LM_DEBUG,
               "Destroying Cos Event Channel \"%s \"\n",
@@ -169,7 +169,7 @@ FactoryClient::destroy_channel (const char *channel_id)
 }
 
 void
-FactoryClient::find_channel (const char* channel_id)
+FactoryClient::find_channel (char const* channel_id)
 {
   try
     {
@@ -190,11 +190,11 @@ FactoryClient::find_channel (const char* channel_id)
 
       this->find_channel_id (channel.in ());
     }
-  catch (const CORBA::UserException& ue)
+  catch (CORBA::UserException const& ue)
     {
       ue._tao_print_exception ("User Exception in findchannel: ");
     }
-  catch (const CORBA::SystemException& se)
+  catch (CORBA::SystemException const& se)
     {
       se._tao_print_exception ("System Exception in findchannel: ");
     }
@@ -226,7 +226,7 @@ FactoryClient::run_test ()
 {
   ACE_ASSERT (!CORBA::is_nil (this->factory_.in ()));
 
-  const char *channel_id [3] = {"cosec1", "cosec2", "cosec3"};
+  char const *channel_id [3] = {"cosec1", "cosec2", "cosec3"};
   CosEventChannelAdmin::EventChannel_var cosec [3];
 
   // create the first cosec
@@ -302,7 +302,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
           ft.resolve_factory ();
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("Failed to resolve the naming service");
           ACE_DEBUG ((LM_DEBUG,
@@ -313,13 +313,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ft.run_test ();
     }
-  catch (const CORBA::UserException& ue)
+  catch (CORBA::UserException const& ue)
     {
       ue._tao_print_exception (
         "test failed: User Exception in FactoryClient: ");
       return 1;
     }
-  catch (const CORBA::SystemException& se)
+  catch (CORBA::SystemException const& se)
     {
       se._tao_print_exception (
         "test failed: System Exception in FactoryClient: ");

@@ -36,7 +36,7 @@ EC_Connect::parse_args (int& argc, ACE_TCHAR* argv[])
 
   while (arg_shifter.is_anything_left ())
     {
-      const ACE_TCHAR *arg = arg_shifter.get_current ();
+      ACE_TCHAR const *arg = arg_shifter.get_current ();
 
       if (ACE_OS::strcmp (arg, ACE_TEXT("-connection_order")) == 0)
         {
@@ -44,7 +44,7 @@ EC_Connect::parse_args (int& argc, ACE_TCHAR* argv[])
 
           if (arg_shifter.is_parameter_next ())
             {
-              const ACE_TCHAR* opt = arg_shifter.get_current ();
+              ACE_TCHAR const* opt = arg_shifter.get_current ();
               if (ACE_OS::strcasecmp (opt, ACE_TEXT("consumers")) == 0)
                 this->order_ = 0;
               else if (ACE_OS::strcasecmp (opt, ACE_TEXT("suppliers")) == 0)
@@ -301,7 +301,7 @@ ECC_Consumer::ECC_Consumer (EC_Driver* driver, void* cookie)
 void
 ECC_Consumer::connect (
     RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin,
-    const RtecEventChannelAdmin::ConsumerQOS& qos,
+    RtecEventChannelAdmin::ConsumerQOS const& qos,
     int shutdown_event_type)
 {
   this->EC_Consumer::connect (consumer_admin,
@@ -311,7 +311,7 @@ ECC_Consumer::connect (
 
 void
 ECC_Consumer::connect (
-    const RtecEventChannelAdmin::ConsumerQOS& qos,
+    RtecEventChannelAdmin::ConsumerQOS const& qos,
     int shutdown_event_type)
 {
   ACE_hrtime_t start = ACE_OS::gethrtime ();
@@ -322,7 +322,7 @@ ECC_Consumer::connect (
 }
 
 void
-ECC_Consumer::dump_results (const ACE_TCHAR* name,
+ECC_Consumer::dump_results (ACE_TCHAR const* name,
                             ACE_High_Res_Timer::global_scale_factor_type gsf)
 {
   this->connect_time_.dump_results (name, gsf);
@@ -339,7 +339,7 @@ ECC_Supplier::ECC_Supplier (EC_Driver* driver, void* cookie)
 void
 ECC_Supplier::connect (
     RtecEventChannelAdmin::SupplierAdmin_ptr supplier_admin,
-    const RtecEventChannelAdmin::SupplierQOS& qos,
+    RtecEventChannelAdmin::SupplierQOS const& qos,
     int shutdown_event_type)
 {
   this->EC_Supplier::connect (supplier_admin,
@@ -349,7 +349,7 @@ ECC_Supplier::connect (
 
 void
 ECC_Supplier::connect (
-    const RtecEventChannelAdmin::SupplierQOS& qos,
+    RtecEventChannelAdmin::SupplierQOS const& qos,
     int shutdown_event_type)
 {
   ACE_hrtime_t start = ACE_OS::gethrtime ();
@@ -360,7 +360,7 @@ ECC_Supplier::connect (
 }
 
 void
-ECC_Supplier::dump_results (const ACE_TCHAR* name,
+ECC_Supplier::dump_results (ACE_TCHAR const* name,
                             ACE_High_Res_Timer::global_scale_factor_type gsf)
 {
   this->connect_time_.dump_results (name, gsf);
