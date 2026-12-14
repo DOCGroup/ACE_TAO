@@ -68,7 +68,7 @@ Read_Handler::open (void *)
                       -1);
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) created svc_handler for handle %d\n"),
+              ACE_TEXT ("(%t) created svc_handler for handle %H\n"),
               get_handle ()));
   return 0;
 }

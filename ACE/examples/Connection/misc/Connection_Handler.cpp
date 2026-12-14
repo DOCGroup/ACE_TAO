@@ -135,13 +135,13 @@ Connection_Handler::handle_input (ACE_HANDLE)
                         -1);
     case 0:
       ACE_ERROR_RETURN ((LM_ERROR,
-                         ACE_TEXT ("(%P|%t) closing log daemon (fd = %d)\n"),
+                         ACE_TEXT ("(%P|%t) closing log daemon (fd = %H)\n"),
                          this->get_handle ()),
                         -1);
     default:
       if (buf[0] == (char) EOF)
         ACE_ERROR_RETURN ((LM_ERROR,
-                           ACE_TEXT ("(%P|%t) closing log daemon (fd = %d)\n"),
+                           ACE_TEXT ("(%P|%t) closing log daemon (fd = %H)\n"),
                            this->get_handle ()),
                           -1);
       else
