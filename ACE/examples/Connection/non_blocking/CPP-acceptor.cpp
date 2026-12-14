@@ -48,7 +48,7 @@ Svc_Handler<PEER_STREAM>::open (void *)
                       -1);
   else
     ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("client addr %s on handle %d\n"),
+                ACE_TEXT ("client addr %s on handle %H\n"),
                 buf,
                 this->peer ().get_handle ()));
 
@@ -192,7 +192,7 @@ IPC_Server<SVC_HANDLER, PEER_ACCEPTOR>::svc ()
                       -1);
   else
     ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("starting server addr %s on handle %d\n"),
+                ACE_TEXT ("starting server addr %s on handle %H\n"),
                 buf,
                 this->get_handle ()));
 
@@ -218,7 +218,7 @@ IPC_Server<SVC_HANDLER, PEER_ACCEPTOR>::svc ()
           else
             // We've probably timed out...
             ACE_ERROR ((LM_ERROR,
-                        ACE_TEXT ("%p on handle %d\n"),
+                        ACE_TEXT ("%p on handle %H\n"),
                         ACE_TEXT ("accept"),
                         this->acceptor ().get_handle ()));
         }

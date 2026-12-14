@@ -218,7 +218,7 @@ ACE_Message_Queue_NT::dump () const
               ACE_TEXT ("cur_bytes = %d\n")
               ACE_TEXT ("cur_length = %d\n")
               ACE_TEXT ("cur_count = %d\n")
-              ACE_TEXT ("completion_port_ = %x\n"),
+              ACE_TEXT ("completion_port_ = %H\n"),
               this->max_cthrs_,
               this->cur_thrs_,
               this->cur_bytes_,

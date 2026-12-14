@@ -35,7 +35,7 @@ Peer_Router_Context::send_peers (ACE_Message_Block *mb)
     {
       if (Options::instance ()->debug ())
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%t) sending to peer via handle %d\n"),
+                    ACE_TEXT ("(%t) sending to peer via handle %H\n"),
                     ss->ext_id_));
 
       iterations++;
@@ -103,12 +103,12 @@ Peer_Router_Context::Peer_Router_Context (u_short port)
 
       if (this->acceptor ().get_local_addr (addr) != -1)
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%t) initializing %C on port = %d, handle = %d, this = %u\n"),
+                    ACE_TEXT ("(%t) initializing %C on port = %d, handle = %H, this = %@\n"),
                     addr.get_port_number () == Options::instance ()->supplier_port ()
                       ? "Supplier_Handler" : "Consumer_Handler",
                     addr.get_port_number (),
                     this->acceptor().get_handle (),
-                    this));
+                    static_cast<void *> (this)));
       else
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("%p\n"),
@@ -136,7 +136,7 @@ Peer_Router_Context::~Peer_Router_Context ()
     {
       if (Options::instance ()->debug ())
         ACE_DEBUG ((LM_DEBUG,
-                    ACE_TEXT ("(%t) closing down peer on handle %d\n"),
+                    ACE_TEXT ("(%t) closing down peer on handle %H\n"),
                     ss->ext_id_));
 
       if (ACE_Reactor::instance ()->remove_handler(ss->ext_id_,
@@ -214,7 +214,7 @@ Peer_Handler::open (void *)
   if (this->peer_router_context_->peer_router ()->info (&p,
                                                         sizeof buf) != -1)
     ACE_DEBUG ((LM_DEBUG,
-                ACE_TEXT ("(%t) creating handler for %s, handle = %d\n"),
+                ACE_TEXT ("(%t) creating handler for %s, handle = %H\n"),
                 buf,
                 this->get_handle ()));
   else
@@ -260,7 +260,7 @@ int
 Peer_Handler::handle_input (ACE_HANDLE h)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%t) input arrived on handle %d\n"),
+              ACE_TEXT ("(%t) input arrived on handle %H\n"),
               h));
 
   ACE_Message_Block *db;
@@ -294,7 +294,7 @@ Peer_Handler::handle_input (ACE_HANDLE h)
                           -1);
 
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%t) shutting down handle %d\n"), h));
+                  ACE_TEXT ("(%t) shutting down handle %H\n"), h));
       // Instruct the <ACE_Reactor> to deregister us by returning -1.
       return -1;
     }

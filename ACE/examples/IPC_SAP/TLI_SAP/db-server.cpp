@@ -47,7 +47,7 @@ lookup_name (ACE_HANDLE handle)
   char sendline[MAXLINE];
 
   ACE_DEBUG ((LM_DEBUG,
-              "stream handle = %d, thread id = %t\n",
+              "stream handle = %H, thread id = %t\n",
               handle));
   stream.set_handle (handle);
 

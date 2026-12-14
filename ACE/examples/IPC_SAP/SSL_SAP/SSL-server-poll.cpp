@@ -67,7 +67,7 @@ init_buffer (size_t index)
     {
       len = ntohl (len);
       ACE_DEBUG ((LM_DEBUG,
-                  "(%P|%t) reading messages of size %d from handle %d\n",
+                  "(%P|%t) reading messages of size %d from handle %H\n",
                   len,
                   poll_array[index].fd));
 
@@ -113,7 +113,7 @@ handle_data (size_t &n_handles)
           else if (n == 0)
             {
               ACE_DEBUG ((LM_DEBUG,
-                          "(%P|%t) closing oneway server at handle %d\n",
+                          "(%P|%t) closing oneway server at handle %H\n",
                           poll_array[index].fd));
 
               // Handle client connection shutdown.
