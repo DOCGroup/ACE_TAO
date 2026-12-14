@@ -6,6 +6,4 @@ ClientEngine::ClientEngine()
 }
 
 
-ClientEngine::~ClientEngine()
-{
-}
+ClientEngine::~ClientEngine() = default;

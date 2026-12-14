@@ -87,9 +87,7 @@ namespace ACE
         return *ACE_Unmanaged_Singleton<Context, ACE_SYNCH::MUTEX>::instance ();
       }
 
-    Context::~Context ()
-      {
-      }
+    Context::~Context () = default;
 
     bool Context::load_trusted_ca (const char* ca_location)
       {

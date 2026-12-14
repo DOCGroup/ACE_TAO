@@ -32,9 +32,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 namespace TAO_Notify
 {
   // virtual
-  Topology_Factory::~Topology_Factory ()
-  {
-  }
+  Topology_Factory::~Topology_Factory () = default;
 }
 
 using TAO_Notify_EventChannel_Find_Worker =
@@ -53,9 +51,7 @@ TAO_Notify_EventChannelFactory::TAO_Notify_EventChannelFactory ()
 {
 }
 
-TAO_Notify_EventChannelFactory::~TAO_Notify_EventChannelFactory ()
-{
-}
+TAO_Notify_EventChannelFactory::~TAO_Notify_EventChannelFactory () = default;
 
 void
 TAO_Notify_EventChannelFactory::destroy ()

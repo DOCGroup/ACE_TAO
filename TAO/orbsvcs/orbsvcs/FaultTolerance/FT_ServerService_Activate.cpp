@@ -13,9 +13,7 @@ TAO_FT_ServerService_Activate::TAO_FT_ServerService_Activate ()
 {
 }
 
-TAO_FT_ServerService_Activate::~TAO_FT_ServerService_Activate ()
-{
-}
+TAO_FT_ServerService_Activate::~TAO_FT_ServerService_Activate () = default;
 
 int
 TAO_FT_ServerService_Activate::Initializer ()
