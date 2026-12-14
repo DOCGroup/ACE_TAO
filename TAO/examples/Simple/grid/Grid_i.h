@@ -71,7 +71,7 @@ private:
   CORBA::Short height_;
 
   /// Pointer to the matrix.  This is organized as an "array of arrays."
-  typedef std::unique_ptr<CORBA::Long[]> GridArray;
+  using GridArray = std::unique_ptr<CORBA::Long[]>;
   GridArray array_;
 
   /// Some Windows compilers don't have min in std namespaces
@@ -104,7 +104,7 @@ public:
 
 private:
   /// This container is here only for proper clean up.
-  typedef ACE_Vector<PortableServer::ServantBase_var> GridsHolder;
+  using GridsHolder = ACE_Vector<PortableServer::ServantBase_var>;
   GridsHolder grids_holder_;
 
   /// ORB pointer.

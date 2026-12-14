@@ -84,9 +84,9 @@ public:
     CORBA::Long desired_value_;
   };
 
-  typedef ACE_Unbounded_Set<Consumer_Data> CONSUMERS;
+  using CONSUMERS = ACE_Unbounded_Set<Consumer_Data>;
 
-  typedef ACE_Hash_Map_Manager<ACE_CString, CONSUMERS *, ACE_Null_Mutex> CONSUMER_MAP;
+  using CONSUMER_MAP = ACE_Hash_Map_Manager<ACE_CString, CONSUMERS *, ACE_Null_Mutex>;
 
   /// This is the hash map with each hash_entry consisting of the stockname
   /// and an unbounded set of consumer object pointer and the desired stockvalue.

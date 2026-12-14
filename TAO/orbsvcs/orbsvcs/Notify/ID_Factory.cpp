@@ -11,8 +11,6 @@ TAO_Notify_ID_Factory::TAO_Notify_ID_Factory ()
 {
 }
 
-TAO_Notify_ID_Factory::~TAO_Notify_ID_Factory ()
-{
-}
+TAO_Notify_ID_Factory::~TAO_Notify_ID_Factory () = default;
 
 TAO_END_VERSIONED_NAMESPACE_DECL

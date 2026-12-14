@@ -75,9 +75,7 @@ HTTP_SCode::HTTP_SCode ()
     }
 }
 
-HTTP_SCode::~HTTP_SCode ()
-{
-}
+HTTP_SCode::~HTTP_SCode () = default;
 
 #if !defined (ACE_HAS_INLINED_OSCALLS)
 #   include "HTTPU/http_status.inl"

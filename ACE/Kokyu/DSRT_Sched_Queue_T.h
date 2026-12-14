@@ -63,8 +63,7 @@ namespace Kokyu
     /// Extract the necessary types from the traits class
     using Guid_t = typename DSRT_Scheduler_Traits::Guid_t;
 
-    typedef typename
-    DSRT_Scheduler_Traits::QoSDescriptor_t DSRT_QoSDescriptor_t;
+    using DSRT_QoSDescriptor_t = typename DSRT_Scheduler_Traits::QoSDescriptor_t;
 
   public:
     /**
@@ -150,41 +149,37 @@ namespace Kokyu
     };
 
     // RB_Tree related typedefs
-    typedef ACE_RB_Tree <DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits>,
-                         DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits>,
-                         More_Eligible_Comparator,
-                         ACE_SYNCH_NULL_MUTEX> Dispatch_Items_Priority_Queue;
+    using Dispatch_Items_Priority_Queue =
+      ACE_RB_Tree<DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits>,
+                  DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits>,
+                  More_Eligible_Comparator,
+                  ACE_SYNCH_NULL_MUTEX>;
 
 
-    typedef
-    ACE_RB_Tree_Node<DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits>,
-                     DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits> >
-    RB_Tree_Dispatch_Item_Node;
+    using RB_Tree_Dispatch_Item_Node =
+      ACE_RB_Tree_Node<DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits>,
+                       DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits>>;
 
-    typedef typename
-    Dispatch_Items_Priority_Queue::ITERATOR PRIO_QUEUE_ITERATOR;
+    using PRIO_QUEUE_ITERATOR = typename Dispatch_Items_Priority_Queue::ITERATOR;
 
-    typedef typename
-    Dispatch_Items_Priority_Queue::ENTRY PRIO_QUEUE_ENTRY;
+    using PRIO_QUEUE_ENTRY = typename Dispatch_Items_Priority_Queue::ENTRY;
 
     // Hash map related typedefs
-    typedef ACE_Hash_Map_Manager_Ex<Guid_t,
-                                    RB_Tree_Dispatch_Item_Node*,
-                                    Guid_Hash,
-                                    ACE_Equal_To<Guid_t>,
-                                    ACE_SYNCH_NULL_MUTEX>
-    Dispatch_Items_Hash_Map;
+    using Dispatch_Items_Hash_Map =
+      ACE_Hash_Map_Manager_Ex<Guid_t,
+                              RB_Tree_Dispatch_Item_Node *,
+                              Guid_Hash,
+                              ACE_Equal_To<Guid_t>,
+                              ACE_SYNCH_NULL_MUTEX>;
 
-    typedef ACE_Hash_Map_Iterator_Ex<Guid_t,
-                                     RB_Tree_Dispatch_Item_Node*,
-                                     Guid_Hash,
-                                     ACE_Equal_To<Guid_t>,
-                                     ACE_SYNCH_NULL_MUTEX>
-    Dispatch_Items_Hash_Map_Iterator;
+    using Dispatch_Items_Hash_Map_Iterator =
+      ACE_Hash_Map_Iterator_Ex<Guid_t,
+                               RB_Tree_Dispatch_Item_Node *,
+                               Guid_Hash,
+                               ACE_Equal_To<Guid_t>,
+                               ACE_SYNCH_NULL_MUTEX>;
 
-    typedef ACE_Hash_Map_Entry <Guid_t,
-                                RB_Tree_Dispatch_Item_Node*>
-    Dispatch_Items_Hash_Map_Entry;
+    using Dispatch_Items_Hash_Map_Entry = ACE_Hash_Map_Entry<Guid_t, RB_Tree_Dispatch_Item_Node *>;
 
     /**
      * Lock used to protect the state of the scheduler queue. A

@@ -12,9 +12,7 @@ namespace TAO
   {
   }
 
-  GUIResource_Factory::~GUIResource_Factory ()
-  {
-  }
+  GUIResource_Factory::~GUIResource_Factory () = default;
 
   ACE_Reactor *
   GUIResource_Factory::get_reactor ()

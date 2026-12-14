@@ -14,9 +14,7 @@ TAO_FT_ClientService_Activate::TAO_FT_ClientService_Activate ()
 {
 }
 
-TAO_FT_ClientService_Activate::~TAO_FT_ClientService_Activate ()
-{
-}
+TAO_FT_ClientService_Activate::~TAO_FT_ClientService_Activate () = default;
 
 
 TAO_Service_Callbacks *

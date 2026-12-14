@@ -133,6 +133,4 @@ PM_Client::PM_Client ()
 {
 }
 
-PM_Client::~PM_Client ()
-{
-}
+PM_Client::~PM_Client () = default;
