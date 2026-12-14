@@ -162,7 +162,7 @@ Manipulation::perform_iteration (unsigned int *seed,
       int const SAVE_MANAGER_POLICIES    = 8;
       // const int RESTORE_MANAGER_POLICIES = 9;
       int const LAST_OPERATION   = 10;
-      const int operation = r % LAST_OPERATION;
+      int const operation = r % LAST_OPERATION;
 
       if (operation == ADD_OBJECT_POLICY
           || operation == ADD_CURRENT_POLICY
