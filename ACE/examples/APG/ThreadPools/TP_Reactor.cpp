@@ -79,7 +79,7 @@ Request_Handler::handle_input (ACE_HANDLE fd)
     {
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("(%t) Request_Handler: %@ peer closed (%H)\n"),
-                  this, fd));
+                  static_cast<void *> (this), fd));
     }
   return -1;
 }
@@ -96,7 +96,7 @@ Request_Handler::handle_close (ACE_HANDLE fd, ACE_Reactor_Mask)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("(%t) Handler %@: Expected %B messages; got %B\n"),
-                  this,
+                  static_cast<void *> (this),
                   cli_req_no,
                   this->nr_msgs_rcvd_));
     }

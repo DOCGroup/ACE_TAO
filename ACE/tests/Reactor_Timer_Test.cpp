@@ -58,11 +58,11 @@ Time_Handler::handle_close (ACE_HANDLE handle,
                             ACE_Reactor_Mask close_mask)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("[%@] handle = %H, close_mask = %Lu, timer id = %Ld\n"),
+              ACE_TEXT ("[%@] handle = %H, close_mask = %Q, timer id = %q\n"),
               static_cast<void *> (this),
               handle,
-              close_mask,
-              this->timer_id ()));
+              static_cast<ACE_UINT64> (close_mask),
+              static_cast<ACE_INT64> (this->timer_id ())));
   return 0;
 }
 
@@ -77,12 +77,12 @@ Time_Handler::handle_timeout (ACE_Time_Value const &tv,
   }
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("[%@] Timer id %Ld with count #%d|%Ld timed out at %:!\n"),
+              ACE_TEXT ("[%@] Timer id %q with count #%d|%q timed out at %q!\n"),
               static_cast<void *> (this),
-              this->timer_id (),
+              static_cast<ACE_INT64> (this->timer_id ()),
               the_count,
-              current_count,
-              tv.sec ()));
+              static_cast<ACE_INT64> (current_count),
+              static_cast<ACE_INT64> (tv.sec ())));
 
   if (current_count == long (ACE_MAX_TIMERS - 1))
     {
