@@ -125,9 +125,7 @@ namespace ACE
               static SessionFactoryRegistry& instance ();
 
             private:
-              typedef ACE_Map_Manager<ACE_CString,
-                                      SessionFactory*,
-                                      ACE_SYNCH::MUTEX> TSessionFactoryMap;
+              using TSessionFactoryMap = ACE_Map_Manager<ACE_CString, SessionFactory*, ACE_SYNCH::MUTEX>;
 
               TSessionFactoryMap factory_map_;
           };

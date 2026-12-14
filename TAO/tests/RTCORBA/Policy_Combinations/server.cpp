@@ -164,7 +164,7 @@ public:
   void test_root_poa ();
   void test_child_poa ();
 
-  typedef void (server::*test_function) (CORBA::PolicyList &policies,
+  using test_function = void (server::*) (CORBA::PolicyList &policies,
                                          CORBA::Short server_priority,
                                          CORBA::Short client_priority,
                                          const char *test_name);
