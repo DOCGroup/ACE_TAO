@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "Country_i.h"
 
 // Implementation skeleton constructor

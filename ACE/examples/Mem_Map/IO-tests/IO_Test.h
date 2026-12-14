@@ -1,4 +1,3 @@
-/* -*- C++ -*- */
 /* Class hierarchy for the File I/O tests. */
 
 #include "ace/Profile_Timer.h"

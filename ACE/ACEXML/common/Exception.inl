@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 ACEXML_INLINE ACEXML_Char const *
 ACEXML_Exception::id () const
 {

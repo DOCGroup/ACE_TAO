@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 /**
  * @file Condition_Recursive_Thread_Mutex.cpp
  *

@@ -1,4 +1,3 @@
-// -*- C++ -*-
 #include "ace/Log_Category.h"
 #include "ace/OS_NS_errno.h"
 #include <memory>

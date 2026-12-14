@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 /**
  *  @file ProxyConsumer_T.h
  *
