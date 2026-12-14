@@ -328,7 +328,6 @@ TAO_AV_RTCP::rtcp_interval (int members,
 //  return t * (drand48() + 0.5);
 }
 
-
 // TAO_AV_RTCP_Flow_Factory
 TAO_AV_RTCP_Flow_Factory::TAO_AV_RTCP_Flow_Factory ()
 {

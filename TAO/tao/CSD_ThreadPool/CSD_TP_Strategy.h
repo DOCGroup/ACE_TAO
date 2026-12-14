@@ -160,7 +160,6 @@ namespace TAO
       TP_Servant_State::HandleType get_servant_state
                                       (PortableServer::Servant servant);
 
-
       /// This is the active object used by the worker threads.
       /// The request queue is owned/managed by the task object.
       /// The strategy object puts requests into the task's request

@@ -110,7 +110,6 @@
 
 #define RTP_SEQ_MOD (1<<16)
 
-
 /*
  * Parameters controling the RTCP report rate timer.
  */
@@ -379,7 +378,6 @@ protected:
 
   int connection_gone_;
 };
-
 
 /**
  * @class TAO_AV_RTP_Flow_Factory

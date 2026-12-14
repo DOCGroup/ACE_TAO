@@ -1421,7 +1421,6 @@ ACE_POSIX_Asynch_Connect::connect_i (ACE_POSIX_Asynch_Connect_Result *result,
   ACE_NOTREACHED (return 0);
 }
 
-
 //@@ New method cancel_uncompleted
 // It performs cancellation of all pending requests
 //

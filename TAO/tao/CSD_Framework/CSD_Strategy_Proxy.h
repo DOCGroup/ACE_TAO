@@ -64,7 +64,6 @@ namespace TAO
       void dispatch_request(TAO_ServerRequest& server_request,
                             TAO::Portable_Server::Servant_Upcall& upcall);
 
-
       /// Event - The POA has been (or is being) activated.
       bool poa_activated_event(TAO_ORB_Core& orb_core);
 

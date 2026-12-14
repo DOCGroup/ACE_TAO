@@ -90,7 +90,6 @@ class TAO_RTEC_COSEC_Export CosEC_ServantBase :
                          ACE_SupplierQOS_Factory &supplier_qos,
                          ACE_TCHAR *source_type_pairs);
 
-
   /// Initialize the ConsumerQOS Factory.
   void init_ConsumerQOS (RtecBase::handle_t cons_handle,
                          ACE_ConsumerQOS_Factory &consumer_qos,

@@ -116,7 +116,6 @@ Token_Strategy_Test::svc ()
   ACE_Auto_IncDec<ACE_Atomic_Op<ACE_Thread_Mutex, int> > active_counter (this->active_);
   this->barrier_.wait ();
 
-
   //ACE_DEBUG ((LM_DEBUG, ACE_TEXT (" (tid = %t) starting loop\n")));
   for (int i = 0; i < this->invocations_; i++)
     {

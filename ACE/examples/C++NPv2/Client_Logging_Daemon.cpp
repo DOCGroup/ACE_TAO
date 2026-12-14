@@ -279,7 +279,6 @@ int CLD_Acceptor::handle_close (ACE_HANDLE, ACE_Reactor_Mask) {
   return 0;
 }
 
-
 /***************************************************/
 
 
@@ -319,7 +318,6 @@ int CLD_Connector::reconnect () {
   }
   return i == MAX_RETRIES ? -1 : 0;
 }
-
 
 /*******************************************************/
 

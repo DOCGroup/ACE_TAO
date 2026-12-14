@@ -133,7 +133,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ACE_OS::fclose (output_file);
         }
 
-
       // Get the main thread id..
       ACE_thread_t thr_id = ACE_Thread::self ();
 

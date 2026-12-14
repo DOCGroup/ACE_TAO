@@ -344,7 +344,6 @@ testLoadingServiceConfFile (int argc, ACE_TCHAR *argv[])
   ACE_Thread_Manager::instance ()->wait ();
 }
 
-
 // Loading and unloading the ACE logger service should not smash singletons.
 void
 testUnloadingACELoggingStrategy (int, ACE_TCHAR *[])

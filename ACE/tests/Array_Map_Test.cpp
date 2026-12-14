@@ -174,7 +174,6 @@ insertion_removal_test ()
                         false);
     }
 
-
   // Remove range of letters from map.
   static size_t const removed_len = 3;
   Map::iterator const first = B.begin () + 2;

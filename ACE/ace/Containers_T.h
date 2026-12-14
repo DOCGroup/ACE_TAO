@@ -33,7 +33,6 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class ACE_Allocator;
 
-
 /**
  * @class ACE_Bounded_Stack
  *
@@ -329,7 +328,6 @@ private:
   T item_;
 };
 
-
 /**
  * @class ACE_Unbounded_Stack
  *
@@ -404,7 +402,6 @@ public:
   /// @}
   /// @name Classic Stack operations
   /// @{
-
 
   ///Push an element onto the top of stack.
   /**
@@ -777,7 +774,6 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 };
-
 
 /**
  * @class ACE_Double_Linked_List
@@ -1542,7 +1538,6 @@ private:
   ssize_t next_;
 };
 
-
 /**
  * @class ACE_Bounded_Set
  *
@@ -1760,7 +1755,6 @@ private:
   /// Pointer to the set we're iterating over.
   ACE_Ordered_MultiSet<T> &set_;
 };
-
 
 /**
  * @class ACE_Ordered_MultiSet

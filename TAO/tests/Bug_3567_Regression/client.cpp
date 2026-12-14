@@ -77,7 +77,6 @@ private:
   // The orb
 };
 
-
 /**
  * @class Client
  *

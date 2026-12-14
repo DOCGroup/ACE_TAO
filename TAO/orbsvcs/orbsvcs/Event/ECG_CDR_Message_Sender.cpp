@@ -201,7 +201,6 @@ TAO_ECG_CDR_Message_Sender::send_fragment (const ACE_INET_Addr &addr,
   cdr.write_ulong (fragment_count);
   CORBA::Octet padding[4];
 
-
   // MRH
   if (checksum_)
   {

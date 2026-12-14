@@ -120,7 +120,6 @@ Synchronisers::end_synchronization ()
         return 0;
       }
 
-
     // If we are not the last thread, let go off the lock
   }
 
@@ -300,7 +299,6 @@ Input_Task::svc ()
                   "(%t) Sending close messages\n"));
     }
 
-
   // Stop messages
   for (i = 0;
        i < number_of_workers;
@@ -431,7 +429,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 /*******************************************************************/
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -515,7 +512,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             }
         }
     }
-
 
   // Activate the input and output threads
   result = input_task.activate (flags,

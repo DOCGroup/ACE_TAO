@@ -77,7 +77,6 @@ Data::Data (CORBA::ORB_var orb)
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (obj.in ());
 
-
       // Generate values for the member variables.
      this->m_objref1 =
         root_poa->create_reference ("foo");

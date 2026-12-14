@@ -454,7 +454,6 @@ protected:
   static void intrusive_remove_ref (ACE_Service_Gestalt*);
 }; /* class ACE_Service_Gestalt */
 
-
 /**
  * @class ACE_Service_Type_Dynamic_Guard
  *

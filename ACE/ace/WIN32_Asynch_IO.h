@@ -1209,7 +1209,6 @@ protected:
   ACE_HANDLE  connect_handle_;
 };
 
-
 /**
  * @class ACE_WIN32_Asynch_Connect
  */

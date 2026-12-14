@@ -115,7 +115,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         orb->create_policy (BiDirPolicy::BIDIRECTIONAL_POLICY_TYPE,
                             pol);
 
-
       // Creating thirdPOA.
       name = "thirdPOA";
 

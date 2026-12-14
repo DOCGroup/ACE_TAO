@@ -31,7 +31,6 @@ PortableServer::ObjectId StubBatchConsumer::objectId()const
   return this->object_id_.in();
 }
 
-
 /**
  * register this object
  */
@@ -41,7 +40,6 @@ int StubBatchConsumer::init (CORBA::ORB_ptr orb, ::FT::FaultNotifier_var & notif
   this->orb_ = CORBA::ORB::_duplicate (orb);
   this->notifier_ = notifier;
   this->identity_ = "StubBatchConsumer";
-
 
   // Use the ROOT POA for now
   CORBA::Object_var poa_object =
@@ -111,7 +109,6 @@ int StubBatchConsumer::idle(int & result)
 
 ////////////////
 // CORBA methods
-
 
 //virtual
 void StubBatchConsumer::push_structured_events (

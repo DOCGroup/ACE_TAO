@@ -246,7 +246,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                  static_cast<RtecScheduler::Info_Type_t> (config_infos[i].info_type));
         }
 
-
       // register dependency of good consumer on good supplier
       ACE_Scheduler_Factory::server ()->
         add_dependency (config_infos[1].handle,

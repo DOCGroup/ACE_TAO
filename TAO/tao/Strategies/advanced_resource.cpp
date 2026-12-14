@@ -107,7 +107,6 @@ TAO_Advanced_Resource_Factory::init (int argc, ACE_TCHAR **argv)
     }
   this->options_processed_ = 1;
 
-
   // If the default resource factory exists, then disable it.
   // This causes any directives for the "Resource_Factory" to
   // report warnings.

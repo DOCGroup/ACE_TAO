@@ -435,7 +435,6 @@ run_main (int, ACE_TCHAR *[])
       fsetname.insert (fname);
     }
 
-
   // See if the result is available...
 
   if (!fseta.is_empty ())

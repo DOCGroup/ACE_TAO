@@ -391,7 +391,6 @@ TAO_Stub::forward_back_one ()
     }
 }
 
-
 // Note that if the repository ID (typeID) is NULL, it will make
 // narrowing rather expensive, though it does ensure that type-safe
 // narrowing code gets thoroughly exercised/debugged!  Without a

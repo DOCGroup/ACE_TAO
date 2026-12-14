@@ -62,7 +62,6 @@ using Synch_Thr_Logging_Handler_Receiver_Acceptor =
                                 Synch_Receiver,
                                 ACE_Schedule_All_Threaded_Strategy<Synch_Thr_Logging_Handler_Receiver>>;
 
-
 // Define external acceptors
 
 // Acceptors that use static/type based log message receiver.

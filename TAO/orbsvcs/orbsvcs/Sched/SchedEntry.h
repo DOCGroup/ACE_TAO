@@ -21,7 +21,6 @@ class Dispatch_Entry;
 class Dispatch_Entry_Link;
 class Dispatch_Proxy_Iterator;
 
-
 /**
  * @class Dispatch_Entry_Link
  *
@@ -62,7 +61,6 @@ private:
   /// Dispatch entry to which the smart pointer refers.
   Dispatch_Entry &dispatch_entry_;
 };
-
 
 /**
  * @class Task_Entry
@@ -310,7 +308,6 @@ private:
   /// the type of call dependency
   Dependency_Type dependency_type_;
 };
-
 
 /**
  * @class Dispatch_Entry

@@ -536,7 +536,6 @@ ACE_RB_Tree_Test<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::run_test ()
   test_post_deletion_iteration ();
 }
 
-
 // Tests stable and deprecated insertion interfaces.
 
 template <class EXT_ID, class INT_ID, class COMPARE_KEYS, class ACE_LOCK> void
@@ -639,7 +638,6 @@ ACE_RB_Tree_Test<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::test_post_insertion_it
   ++stable_rev_iter_;
   ++deprecated_fwd_iter_;
   ++deprecated_rev_iter_;
-
 
   // Make sure each item in each tree has been visited
   if (stable_fwd_iter_.done () != 1)

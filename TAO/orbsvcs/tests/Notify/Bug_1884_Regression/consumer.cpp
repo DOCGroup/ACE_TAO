@@ -156,7 +156,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     std::cout << "The filter's event_types[1].domain_name=" <<  event_types[1].domain_name << std::endl;
     std::cout << "The filter's event_types[1].type_name=" <<  event_types[1].type_name << std::endl;
 
-
     //Connecting a Supplier to a Proxy Consumer
     try
     {

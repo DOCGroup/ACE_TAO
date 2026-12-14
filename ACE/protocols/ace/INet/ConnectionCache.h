@@ -90,7 +90,6 @@ namespace ACE
               ConnectionHolder ();
           };
 
-
         /**
         * @class ACE_INet_ConnectionFactory
         *
@@ -109,7 +108,6 @@ namespace ACE
               virtual ConnectionHolder* create_connection (
                   const ConnectionKey& key) const = 0;
           };
-
 
         /**
         * @class ACE_INet_ConnectionCacheValue
@@ -158,7 +156,6 @@ namespace ACE
               State state_;
               connection_type* connection_;
           };
-
 
         /**
         * @class ACE_INet_ConnectionCache

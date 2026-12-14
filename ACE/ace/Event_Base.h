@@ -105,7 +105,6 @@ protected:
   /// Only derived classes allowed to construct event.
   ACE_Event_Base ();
 
-
   /// The underlying handle.
   ACE_event_t handle_;
 

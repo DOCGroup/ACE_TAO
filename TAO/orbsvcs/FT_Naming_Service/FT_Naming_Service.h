@@ -13,7 +13,6 @@
 #include "tao/ORB.h"
 #include "orbsvcs/Naming/FaultTolerant/FT_Naming_Server.h"
 
-
 /**
  * @class TAO_FT_Naming_Service
  *

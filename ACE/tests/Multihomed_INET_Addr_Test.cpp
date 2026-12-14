@@ -90,7 +90,6 @@ int run_main (int, ACE_TCHAR *[])
   for (i = 0; i <= num_secondaries; ++i)  {
     /****** Clear the in_out array and test subject ******/
 
-
     // Clear the in_out array by setting every port to 0 and every
     // address to 1
     for (j = 0; j < num_secondaries; ++j)  {
@@ -179,7 +178,6 @@ int run_main (int, ACE_TCHAR *[])
                     num_secondaries));
         status = 1;
     }
-
 
     /**** Test set (u_short, const char[], int, int, const char *([]), size_t) ****/
 
@@ -280,9 +278,7 @@ int run_main (int, ACE_TCHAR *[])
       status = 1;
     }
 
-
     /****** Clear the in_out array and test subject AGAIN ******/
-
 
     // Clear the in_out array by setting every port to 0 and every
     // address to 1
@@ -353,7 +349,6 @@ int run_main (int, ACE_TCHAR *[])
                     num_secondaries));
         status = 1;
     }
-
 
     /**** Test set (u_short, ACE_UINT32, int, const ACE_UINT32 *, size_t) ****/
 

@@ -364,7 +364,6 @@ public:
                 ACE_CDR::Octet minor_version = TAO_DEF_GIOP_MINOR,
                 TAO_ORB_Core* orb_core = nullptr);
 
-
   /// Create an input stream from an ACE_Data_Block
   TAO_InputCDR (ACE_Data_Block *data,
                 ACE_Message_Block::Message_Flags flag = 0,

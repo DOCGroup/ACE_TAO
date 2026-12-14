@@ -204,7 +204,6 @@ Test_Struct_Sequence::print_sequence (const Param_Test::StructSeq &s)
     }
 }
 
-
 // ************************************************************************
 //               Test_Unbounded_Struct_Sequence
 // ************************************************************************

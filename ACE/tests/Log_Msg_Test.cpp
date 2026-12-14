@@ -570,7 +570,6 @@ test_ostream ()
   return 0;
 }
 
-
 // For testing the format specifiers, a class is defined as a callback
 // mechanism. It will get the formatted messages and check them for
 // correctness. The test_format_specs() function will set the first

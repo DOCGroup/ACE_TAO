@@ -166,7 +166,6 @@ NContextExt_Client_i::run ()
       Web_Server::Iterator_Factory_var factory =
         Web_Server::Iterator_Factory::_narrow (factory_object.in ());
 
-
       // Create bindings
       CosNaming::BindingIterator_var iter;
       CosNaming::BindingList_var bindings_list;

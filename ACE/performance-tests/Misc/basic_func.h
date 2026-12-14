@@ -35,7 +35,6 @@ extern int A,BB,C,D,E,F;
 /// An external (global) function.
 void func ();
 
-
 // A class with no virtual functions.
 class Foo
 {
@@ -43,7 +42,6 @@ class Foo
     void inline_func () { DO_SOMETHING }
     void func ();
 };
-
 
 // A class with a virtual function.
 class Foo_v
@@ -54,7 +52,6 @@ class Foo_v
     void func ();
     virtual void v_func ();
 };
-
 
 // A derived class.
 class Foo_d_v : public Foo_v

@@ -131,7 +131,6 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Log_Msg;
 class ACE_Log_Category;
 
-
 /**
  * @class ACE_Log_Category_TSS
  *

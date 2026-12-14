@@ -64,7 +64,6 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
 
       ACE_ASSERT (!CORBA::is_nil (this->event_log_factory_.in ()));
 
-
       // create a log..
 
       ACE_DEBUG ((LM_DEBUG,

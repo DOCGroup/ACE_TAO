@@ -8,7 +8,6 @@
 #include "testS.h"
 #include "timer.h"
 
-
 /**
  * @class Stopwatch_imp
  *

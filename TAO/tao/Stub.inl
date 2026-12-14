@@ -226,7 +226,6 @@ TAO_Stub::base_profiles (const TAO_MProfile &mprofiles)
                   ACE_TEXT ("TAO (%P|%t) - Stub::base_profiles, acquired profile lock this = 0x%x\n"), this));
     }
 
-
   // first reset things so we start from scratch!
 
   // @note This reset forward could effect the collocation status

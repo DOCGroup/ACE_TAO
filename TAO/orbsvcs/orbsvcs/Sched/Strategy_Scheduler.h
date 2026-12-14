@@ -161,7 +161,6 @@ protected:
   ACE_DynScheduler::Preemption_Priority minimum_critical_priority_;
 };
 
-
 /**
  * @class ACE_MUF_Scheduler_Strategy
  *
@@ -233,7 +232,6 @@ private:
   static ACE_MUF_Scheduler_Strategy *instance_;
 };
 
-
 /**
  * @class ACE_RMS_Scheduler_Strategy
  *
@@ -296,7 +294,6 @@ private:
     /// = Instance of the strategy.
   static ACE_RMS_Scheduler_Strategy *instance_;
 };
-
 
 /**
  * @class ACE_MLF_Scheduler_Strategy
@@ -361,7 +358,6 @@ private:
     /// = Instance of the strategy
   static ACE_MLF_Scheduler_Strategy *instance_;
 };
-
 
 /**
  * @class ACE_EDF_Scheduler_Strategy
@@ -429,7 +425,6 @@ private:
     /// = Instance of the strategy.
   static ACE_EDF_Scheduler_Strategy *instance_;
 };
-
 
 /**
  * @class ACE_Criticality_Scheduler_Strategy

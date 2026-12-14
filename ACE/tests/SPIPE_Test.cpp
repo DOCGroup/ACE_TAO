@@ -68,7 +68,6 @@ client (void *)
                    PIPE_READMODE_BYTE) == -1)
     ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n%a"), rendezvous, 1));
 
-
   // Write out the alphabet all at once.
   if (cli_stream.send_n (ACE_ALPHABET,
                          ACE_OS::strlen (ACE_ALPHABET)) != (ssize_t) ACE_OS::strlen (ACE_ALPHABET))

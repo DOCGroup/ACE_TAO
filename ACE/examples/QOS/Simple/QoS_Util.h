@@ -59,4 +59,3 @@ private:
 };
 
 #endif /* QOS_UTIL_H */
-

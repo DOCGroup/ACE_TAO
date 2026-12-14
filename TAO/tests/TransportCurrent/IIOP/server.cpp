@@ -81,7 +81,6 @@ Worker::svc ()
   return 0;
 }
 
-
 /// Main driver
 
 int

@@ -14,7 +14,6 @@
 
 #include "orbsvcs/CosLoadBalancingC.h"
 
-
 /**
  * @class TAO_LB_Monitor_Signal_Handler
  *

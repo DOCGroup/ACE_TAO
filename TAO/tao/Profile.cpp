@@ -866,7 +866,6 @@ TAO_Unknown_Profile::create_profile_body (TAO_OutputCDR &) const
   return;
 }
 
-
 // *************************************************************
 // Operators for TAO_opaque encoding and decoding
 // *************************************************************

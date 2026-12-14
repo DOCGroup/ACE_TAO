@@ -65,7 +65,6 @@ public:
   /// Destructor is to be called only through @c _decr_refcnt.
   ~TAO_SHMIOP_Profile ();
 
-
   /// Template methods, please see Profile.h for documentation.
   char *to_string () const override;
   int encode_endpoints () override;

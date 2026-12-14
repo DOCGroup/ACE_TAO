@@ -75,7 +75,6 @@ ACE_Cleanup_Info_Node::operator!= (const ACE_Cleanup_Info_Node &o) const
   return !(*this == o);
 }
 
-
 /*****************************************************************************/
 
 int

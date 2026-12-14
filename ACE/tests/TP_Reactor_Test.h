@@ -22,7 +22,6 @@
 const  size_t MAX_SENDERS = 1000;
 const  size_t MAX_RECEIVERS = 1000;
 
-
 // *************************************************************
 //   Receiver and Acceptor
 // *************************************************************
@@ -99,7 +98,6 @@ private:
   void on_new_receiver (Receiver & rcvr);
   void on_delete_receiver (Receiver & rcvr);
 };
-
 
 // *******************************************
 //   Sender

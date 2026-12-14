@@ -551,7 +551,6 @@ void ACE_Scheduler_Factory::log_scheduling_entry(TAO_Reconfig_Scheduler_Entry * 
                     actual_info->preemption_priority,
                     actual_info->enabled);
 
-
    // Print out the current admitted tuple
    const char* admitted_tuple_format = "             {"
                                        "%13d, /* handle */\n"
@@ -657,7 +656,6 @@ ACE_Scheduler_Factory::log_scheduling_entries(TAO_Reconfig_Scheduler_Entry ** en
       if (file == nullptr)
         return -1;
     }
-
 
    // Iterate through the array.  The index is the (handle - 1) of the rt_info in the array
    for(int index = 0; index < entry_ptr_array_size; ++index)

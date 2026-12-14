@@ -86,7 +86,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       policy_current->set_policy_overrides (policy_list,
                                             CORBA::ADD_OVERRIDE);
 
-
       // Let the client perform the test in a separate thread
       Client_Task client (hello.in (),
                           orb.in (),

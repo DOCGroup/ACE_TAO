@@ -63,7 +63,6 @@ public:
 
   PortableServer::ObjectId objectId()const;
 
-
   /**
    * Clean house for process shut down.
    */

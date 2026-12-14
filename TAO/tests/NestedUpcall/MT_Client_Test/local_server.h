@@ -85,7 +85,6 @@ private:
   CORBA::String_var str_;
 };
 
-
 /**
  * @class MT_Server_Task
  *

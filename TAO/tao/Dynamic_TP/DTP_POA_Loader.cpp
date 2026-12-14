@@ -36,7 +36,6 @@ TAO_DTP_POA_Loader::init (int argc, ACE_TCHAR* argv[])
     ACE_Dynamic_Service<TAO_CSD_Strategy_Repository>::instance
     ("TAO_CSD_Strategy_Repository");
 
-
   /* Now create a POA Configuration Map Registry to look up what
      thread pool settings are associated with each POA
   */

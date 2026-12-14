@@ -157,7 +157,6 @@ public:
                   int s_queue = ACE_Select_Reactor_Token::FIFO)
     : ACE_TP_Reactor (max_number_of_handles, restart, sh, tq, mask_signals, s_queue) {}
 
-
   // This is the method that the Leader_Follower object calls.
   int handle_events (ACE_Time_Value * = nullptr) override
   {

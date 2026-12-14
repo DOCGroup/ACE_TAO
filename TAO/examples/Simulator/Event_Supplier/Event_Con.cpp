@@ -69,7 +69,6 @@ Demo_Consumer::open_consumer (RtecEventChannelAdmin::EventChannel_ptr ec,
                    1,
                    RtecScheduler::OPERATION);
 
-
       // Create the event that we're registering for.
 
       ACE_ConsumerQOS_Factory dependencies;

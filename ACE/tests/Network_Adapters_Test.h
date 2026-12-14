@@ -198,7 +198,6 @@ private:
   ACE_Sig_Set registered_signals_;
 };
 
-
 /*
  * TODO comment
  */

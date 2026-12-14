@@ -46,7 +46,6 @@ public:
             const ACE_TCHAR *hostname = ACE_DEFAULT_SERVER_HOST,
             u_short port = 80);
 
-
   /**
    * starts a connection, and reads a file from the server,
    *   of length and offset as specified, into Message_Block mb

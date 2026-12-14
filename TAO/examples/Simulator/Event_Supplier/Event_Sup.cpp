@@ -265,7 +265,6 @@ Event_Supplier::insert_event_data (CORBA::Any &data,
         navigation_.computation_time = (*sched_data)->computation_time;
         navigation_.update_data =      0;
 
-
         // because the scheduler data does not supply these values
         navigation_.utilization = (double) (20.0 + ACE_OS::rand() % 10);
         navigation_.overhead = (double) (ACE_OS::rand() % 10);
@@ -354,7 +353,6 @@ Event_Supplier::insert_event_data (CORBA::Any &data,
   }
 }
 
-
 // Function get_options.
 
 unsigned int
@@ -431,7 +429,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb_Manager.init (argc,
                         argv);
-
 
       // Create the demo supplier.
       Event_Supplier *event_Supplier_ptr;

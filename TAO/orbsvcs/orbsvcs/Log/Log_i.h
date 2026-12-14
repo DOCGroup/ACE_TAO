@@ -160,7 +160,6 @@ public:
   /// Delete records matching IDs in @a ids.
   CORBA::ULong delete_records_by_id (DsLogAdmin::RecordIdList const & ids) override;
 
-
   /// Write records to the log storage.
   void write_records (DsLogAdmin::Anys const & records) override;
 

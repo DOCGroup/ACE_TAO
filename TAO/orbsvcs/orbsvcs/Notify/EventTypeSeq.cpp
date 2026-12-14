@@ -207,7 +207,6 @@ TAO_Notify_EventTypeSeq::add_and_remove (TAO_Notify_EventTypeSeq& seq_added, TAO
               // update the current subscription.
               this->insert_seq (seq_added);
 
-
               // Similarly for removed.. if we're removing EA and now our current list looks like ABC we should emd up with
               // current subscription BC and Removed {A}
               common.reset ();

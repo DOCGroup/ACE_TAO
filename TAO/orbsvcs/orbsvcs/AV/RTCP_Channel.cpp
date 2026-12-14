@@ -92,7 +92,6 @@ RTCP_Channel_In::updateStatistics(RTP_Packet* dataPkt)
                 (double)this->init_local_time_.usec ()) * samples_per_usec)  +
             this->init_time_stamp_);
 
-
   // jitter calc from RFC 1889 app a.8
   transit = arrival - dataPkt->ts ();
   d = transit - this->transit_;

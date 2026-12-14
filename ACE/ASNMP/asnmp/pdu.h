@@ -180,7 +180,6 @@ private:
   char *output_;
 };
 
-
 /**
  * @class VbIter
  *

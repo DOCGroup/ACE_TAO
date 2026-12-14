@@ -36,7 +36,6 @@ TAO_AV_Payload_Type_Policy::value ()
   return this->payload_type_;
 }
 
-
 // TAO_AV_RTCP_Sdes_Policy
 ACE_INLINE TAO_AV_RTCP_Sdes &
 TAO_AV_RTCP_Sdes_Policy::value ()

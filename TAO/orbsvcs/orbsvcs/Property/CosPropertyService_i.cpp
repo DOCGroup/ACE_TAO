@@ -1010,7 +1010,6 @@ TAO_PropertySet::is_property_defined (char const *property_name)
     return 0;
 }
 
-
 // Makes default sized hash_table_.
 
 TAO_PropertySetDef::TAO_PropertySetDef () = default;

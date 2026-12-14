@@ -471,7 +471,6 @@ pre_recurse_action (TAO_Reconfig_Scheduler_Entry &entry,
         }
     }
 
-
   // Do not recurse on the successor node, just continue to the next successor.
   return 1;
 }

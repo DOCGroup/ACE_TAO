@@ -54,7 +54,6 @@ TAO_Basic_StreamCtrl::TAO_Basic_StreamCtrl ()
 {
 }
 
-
 // Stop the transfer of data of the stream
 // Empty the_spec means apply operation to all flows
 void
@@ -830,7 +829,6 @@ TAO_StreamCtrl::bind_devs (AVStreams::MMDevice_ptr a_party,
                                        this->vdev_a_.in (),
                                        the_qos,
                                        the_flows);
-
 
               // Now connect the streams together. This will
               // establish the connection
@@ -2315,7 +2313,6 @@ TAO_StreamEndPoint::set_negotiator (AVStreams::Negotiator_ptr new_negotiator)
     }
 }
 
-
 // Sets the public key used for this streamendpoint.
 void
 TAO_StreamEndPoint::set_key (const char *flow_name,
@@ -3157,7 +3154,6 @@ TAO_MMDevice::create_B (AVStreams::StreamCtrl_ptr streamctrl,
   return sep_b;
 }
 
-
 // destroys the streamendpoint and the Vdev.
 void
 TAO_MMDevice::destroy (AVStreams::StreamEndPoint_ptr /* the_ep */,
@@ -3223,7 +3219,6 @@ TAO_MMDevice::add_fdev (CORBA::Object_ptr fdev_obj)
       flow_name =
         this->add_fdev_i (fdev.in ());
     }
-
 
   // Add it to the sequence of flowNames supported.
   // put the flowname and the fdev in a hashtable.

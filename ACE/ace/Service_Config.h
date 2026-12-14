@@ -185,7 +185,6 @@ public:
   bool operator!= (ACE_Static_Svc_Descriptor &) const;
 };
 
-
 /**
  * @class ACE_Threading_Helper
  *

@@ -55,7 +55,6 @@ Text_Input_Device_Wrapper::modify_device_settings (void *logging)
   return 0;
 }
 
-
 // Creates a new message block, carrying data
 // read from the underlying input device.
 

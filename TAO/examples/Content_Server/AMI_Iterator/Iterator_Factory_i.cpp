@@ -36,7 +36,6 @@ Iterator_Factory_i::get_iterator (const char *pathname,
         throw Web_Server::Error_Result (500);
     }
 
-
   // Activate the Content_Iterator object.
   Web_Server::Content_Iterator_var iterator =
     iterator_servant->_this ();

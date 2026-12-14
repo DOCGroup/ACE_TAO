@@ -69,7 +69,6 @@ public:
                        , const CosNotifyChannelAdmin::ChannelID id
                        , char const *ec_name = nullptr);
 
-
   /// Build ConsumerAdmin
   virtual CosNotifyChannelAdmin::ConsumerAdmin_ptr
   build_consumer_admin (TAO_Notify_EventChannel* ec

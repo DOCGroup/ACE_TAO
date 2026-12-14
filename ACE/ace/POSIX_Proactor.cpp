@@ -1509,7 +1509,6 @@ ACE_POSIX_AIOCB_Proactor::cancel_aiocb (ACE_POSIX_Asynch_Result * result)
     return 2;
 }
 
-
 // *********************************************************************
 
 #if defined(ACE_HAS_POSIX_REALTIME_SIGNALS)
@@ -1903,7 +1902,6 @@ ACE_POSIX_Asynch_Timer::complete (size_t       /* bytes_transferred */,
   if (handler != nullptr)
     handler->handle_time_out (this->time_, this->act ());
 }
-
 
 // *********************************************************************
 

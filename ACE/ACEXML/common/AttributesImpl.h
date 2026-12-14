@@ -167,7 +167,6 @@ public:
    */
   virtual int removeAttribute (size_t index);
 
-
   /**
    * Look up the index of an attribute by XML 1.0 qualified name.
    * Return -1 if we fail to find a match.

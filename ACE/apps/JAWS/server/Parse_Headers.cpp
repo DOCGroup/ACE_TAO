@@ -159,7 +159,6 @@ Headers::end_of_line (char *&line, int &offset) const
   return 1;
 }
 
-
 // Implementation of class Headers_Map
 
 Headers_Map::Headers_Map ()

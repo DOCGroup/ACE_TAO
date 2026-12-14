@@ -113,7 +113,6 @@ public:
   ACE_Service_Gestalt *config;
 };
 
-
 // Parameter that is passed down to the yyparse() function, and
 // eventually to yylex().
 #define ACE_YYPARSE_PARAM ace_svc_conf_parameter

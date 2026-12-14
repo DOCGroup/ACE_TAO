@@ -20,7 +20,6 @@
 static char THIS_FILE[] = __FILE__;
 #endif
 
-
 /////////////////////////////////////////////////////////////////////////////
 // CServerApp
 
@@ -36,7 +35,6 @@ BEGIN_MESSAGE_MAP(CServerApp, CWinApp)
         // Standard print setup command
         ON_COMMAND(ID_FILE_PRINT_SETUP, CWinApp::OnFilePrintSetup)
 END_MESSAGE_MAP()
-
 
 // Thread-Function!
 static unsigned long
@@ -188,7 +186,6 @@ BOOL CServerApp::InitInstance()
 
   return TRUE;
 }
-
 
 /////////////////////////////////////////////////////////////////////////////
 // CAboutDlg dialog used for App About

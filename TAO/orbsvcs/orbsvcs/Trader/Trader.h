@@ -131,7 +131,6 @@ protected:
   TAO_Lockable () = default;
 };
 
-
 /**
  * @class TAO_Support_Attributes_i
  *
@@ -479,7 +478,6 @@ protected:
   TAO_Trader_Base (TAO_Trader_Base&&) = delete;
   TAO_Trader_Base& operator= (TAO_Trader_Base&&) = delete;
 };
-
 
 // Helpful typedefs
 // Should probably be private to TAO_Offer_Database, but g++ has a

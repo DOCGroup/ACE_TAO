@@ -324,7 +324,6 @@ class ACE_Export ACE_Dev_Poll_Reactor : public ACE_Reactor_Impl
     /// If there is none associated, returns 0 and sets errno.
     Event_Tuple *find (ACE_HANDLE handle);
 
-
     /// Bind the ACE_Event_Handler to the @c ACE_HANDLE with the
     /// appropriate ACE_Reactor_Mask settings.
     int bind (ACE_HANDLE handle,
@@ -1145,7 +1144,6 @@ protected:
     bool owner_;
   };
 };
-
 
 /**
  * @class ACE_Dev_Poll_Handler_Guard

@@ -312,7 +312,6 @@ int IpAddress::is_private() const
   return 0;
 }
 
-
 // convert address into octet string format in network byte order
 void IpAddress::to_octet(OctetStr& octet) const
 {
@@ -1216,7 +1215,6 @@ IpxAddress& IpxAddress::operator=( const IpxAddress &ipxaddress)
   return *this;
 }
 
-
 // create a new instance of this Value
 SnmpSyntax *IpxAddress::clone() const
 {
@@ -1255,7 +1253,6 @@ int IpxAddress::parse_address( const char *inaddr)
   char temp[30];    // don't destroy original
   char unsigned *tmp;
   size_t z, tmplen;
-
 
   // save the orginal source
   if (!inaddr || (ACE_OS::strlen( inaddr) >(sizeof(temp)-1))) return 0;
@@ -1388,7 +1385,6 @@ void IpxAddress::format_output()
   else
     output_buffer[0] = 0;
 }
-
 
 // get the host id portion of an ipx address
 int IpxAddress::get_hostid( MacAddress& mac)
@@ -1770,7 +1766,6 @@ int MacAddress::parse_address( const char *inaddr)
   char unsigned *tmp;
   size_t z;
 
-
   // save the orginal source
   if ( !inaddr || (ACE_OS::strlen( inaddr) > 30)) return 0;
   ACE_OS::strcpy( temp, inaddr);
@@ -2144,7 +2139,6 @@ SnmpSyntax& GenAddress::operator=( SnmpSyntax &val)
   format_output();
   return *this;
 }
-
 
 // redefined parse address for macs
 // TODO: Add netbios, appletalk, and decnet addresses here

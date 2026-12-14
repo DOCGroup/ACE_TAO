@@ -75,7 +75,6 @@ ServantList<T>::create_and_activate(unsigned                num_servants,
     }
 }
 
-
 // Code for reference - doesn't work right now
 #if 0
 template <typename T>

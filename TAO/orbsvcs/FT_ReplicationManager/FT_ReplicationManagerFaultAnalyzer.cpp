@@ -748,7 +748,6 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::remove_failed_member (
   return result;
 }
 
-
 // Choose a new primary member for the ObjectGroup.
 // Sets <new_iogr> and returns 0 on success.
 // Returns -1 on failure.
@@ -827,7 +826,6 @@ int TAO::FT_ReplicationManagerFaultAnalyzer::add_members (
       PortableGroup::FactoryRegistry_var factory_registry =
         this->replication_manager_->get_factory_registry (
           fake_criteria);
-
 
       // @@ DLW SAYS: we need to find out the role played by this object
       // group so we can use the correct set of factories.

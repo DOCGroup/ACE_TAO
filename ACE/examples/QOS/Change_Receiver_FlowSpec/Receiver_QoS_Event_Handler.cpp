@@ -122,7 +122,6 @@ Receiver_QoS_Event_Handler::handle_qos (ACE_HANDLE fd)
               ace_get_qos.receiving_flowspec ()->minimum_policed_size (),
               ace_get_qos.sending_flowspec ()->minimum_policed_size ()));
 
-
   //
   // create a dynamic flow spec on each callback to test QoS retransmits
   //

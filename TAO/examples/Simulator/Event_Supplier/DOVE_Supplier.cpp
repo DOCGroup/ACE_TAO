@@ -111,7 +111,6 @@ DOVE_Supplier::connect (const char* MIB_name,
                         -1);
     }
 
-
   // Grab the default RT_Info settings if others were not provided.
   if (pod_rt_info == 0)
     {
@@ -203,7 +202,6 @@ DOVE_Supplier::connect (const char* MIB_name,
   return 0;
 }
 
-
 // This method is invoked after all connect calls are done.
 
 void
@@ -261,7 +259,6 @@ DOVE_Supplier::notify (CORBA::Any &message)
   }
 }
 
-
 // Use the next connection in the list of established connections.
 
 void
@@ -277,7 +274,6 @@ DOVE_Supplier::use_next_connection ()
         connection_params_list_ [current_connection_index_];
     }
 }
-
 
 // Use the previous connection in the list of established connections.
 
@@ -295,7 +291,6 @@ DOVE_Supplier::use_prev_connection ()
         connection_params_list_ [current_connection_index_];
     }
 }
-
 
 // -------------------- Internal Demo Supplier -----------------------------
 
@@ -391,7 +386,6 @@ DOVE_Supplier::connect_Supplier ()
            this->current_connection_params_->pod_rt_info_.threads,
            static_cast<RtecScheduler::Info_Type_t> (this->current_connection_params_->pod_rt_info_.info_type));
 
-
     // Set the publications to report them to the event channel.
 
     CORBA::Short x = 0;
@@ -434,7 +428,6 @@ DOVE_Supplier::connect_Supplier ()
 
   return 0;
 }
-
 
 // Access the default rt_info singleton.
 

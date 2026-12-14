@@ -106,7 +106,6 @@ ACE_TIMEPROBE_EVENT_DESCRIPTIONS (Cubit_Client_Timeprobe_Description,
 
 #endif /* ACE_ENABLE_TIMEPROBES */
 
-
 // Bitmasks for each of the Cubit tests
 #define TAO_ENABLE_CUBIT_VOID              1 << 0
 #define TAO_ENABLE_CUBIT_OCTET             1 << 1
@@ -768,7 +767,6 @@ Cubit_Client::cube_octet_sequence (int,
         }
 #endif /* TAO_NO_COPY_OCTET_SEQUENCES == 1 */
 
-
       // Just set the first item, otherwise it is hard to compare the
       // results for longer sequences, i.e. more than just marshalling
       // gets in the way.
@@ -1000,7 +998,6 @@ Cubit_Client::cube_rti_data (int,
     }
 }
 
-
 // calculate the cube from long contained in an any
 
 void
@@ -1053,7 +1050,6 @@ Cubit_Client::cube_any (int i)
       this->error_count_++;
     }
 }
-
 
 // Cube the numbers in a struct
 

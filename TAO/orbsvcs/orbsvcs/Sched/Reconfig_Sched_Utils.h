@@ -88,7 +88,6 @@ struct TAO_RTSched_Export TAO_RT_Info_Tuple
   // Index of the tuple in the operation's ordered available rates
 };
 
-
 /**
  * @class TAO_Reconfig_Scheduler_Entry
  *
@@ -377,7 +376,6 @@ private:
   RtecScheduler::Period_t effective_period_;
   */
 };
-
 
 /**
  * @class TAO_Reconfig_Sched_Entry_Visitor

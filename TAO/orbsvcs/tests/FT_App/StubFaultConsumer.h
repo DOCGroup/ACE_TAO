@@ -12,7 +12,6 @@
 
 #include "ace/SString.h"
 
-
 //////////////////////
 // Forward references
 
@@ -102,7 +101,6 @@ private:
    * The CORBA object id assigned to this object.
    */
   PortableServer::ObjectId_var object_id_;
-
 
   /**
    * A human-readable string to distinguish this from other FaultConsumers.

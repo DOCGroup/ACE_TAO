@@ -3,7 +3,6 @@
 #include "tao/debug.h"
 #include "MultiTypes.h"
 
-
 //*****************************************************************************************************
 
 MultiTypes_PushConsumer::MultiTypes_PushConsumer (MultiTypes* client)

@@ -193,7 +193,6 @@ size_t count_potential_surrogates (
   return count;
 }
 
-
 /////////////////////////////
 // WUCS4_UTF16 implementation
 

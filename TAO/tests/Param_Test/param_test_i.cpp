@@ -387,7 +387,6 @@ Param_Test_i::test_unbounded_struct_sequence (const Param_Test::PathSpec & s1,
   return ret;
 }
 
-
 // test for array sequences
 Param_Test::ArraySeq *
 Param_Test_i::test_array_sequence (const Param_Test::ArraySeq &s1,

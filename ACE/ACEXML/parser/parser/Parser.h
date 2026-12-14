@@ -355,7 +355,6 @@ protected:
    */
   int parse_defaultdecl ();
 
-
   /**
    * Parse the "children" and "Mixed" non-terminals in contentspec.
    *

@@ -65,7 +65,6 @@ private:
   TAO_AMH_Locate_ResponseHandler_ptr ptr_;
 };
 
-
 /**
  * @class TAO_AMH_Locate_ResponseHandler
  *

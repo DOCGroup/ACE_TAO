@@ -46,7 +46,6 @@ public:
   /// Remove the consumer object.
   void unregister_callback (Callback_Quoter::Consumer_ptr consumer_handler) override;
 
-
   /// Get the market status.
   void market_status (const char *stock_name, CORBA::Long stock_value) override;
 

@@ -17,7 +17,6 @@
 
 #include "ace/SString.h"
 
-
 // Forward declaration.
 class URL_Visitor;
 

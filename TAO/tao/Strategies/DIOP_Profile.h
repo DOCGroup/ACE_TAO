@@ -64,7 +64,6 @@ public:
   /// Destructor is to be called only through @c _decr_refcnt.
   ~TAO_DIOP_Profile ();
 
-
   /// Template methods. Please tao/Profile.h for documentation.
   char *to_string () const override;
   int encode_endpoints () override;

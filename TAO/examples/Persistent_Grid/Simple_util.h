@@ -74,7 +74,6 @@ public:
   ACE_TCHAR **argv_;
 };
 
-
 // Client Class starts here
 
 /**

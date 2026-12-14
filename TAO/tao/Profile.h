@@ -201,7 +201,6 @@ public:
    */
   virtual TAO_Endpoint *endpoint () = 0;
 
-
   /**
    * Return a pointer to this profile's endpoint.  If the most derived
    * profile type uses an endpoint that is a type that does not derive

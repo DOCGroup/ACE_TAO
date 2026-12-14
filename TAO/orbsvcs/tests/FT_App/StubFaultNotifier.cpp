@@ -126,7 +126,6 @@ int StubFaultNotifier::fini ()
   return 0;
 }
 
-
 /**
  * Publish this objects IOR.
  */

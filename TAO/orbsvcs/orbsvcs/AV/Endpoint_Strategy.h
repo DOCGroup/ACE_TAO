@@ -160,7 +160,6 @@ protected:
   int create_B (AVStreams::StreamEndPoint_B_ptr &stream_endpoint,
                 AVStreams::VDev_ptr &vdev) override;
 
-
   /// Gets the object reference of the "B" type streamendpoint.
   int get_stream_endpoint () override;
 };

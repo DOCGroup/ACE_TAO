@@ -310,7 +310,6 @@ TAO::HTIOP::Connector::cancel_svc_handler (
   return -1;
 }
 
-
 /**
  * @brief Create a profile and initialize it based on the
  * encapsulation in @a cdr

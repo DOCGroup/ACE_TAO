@@ -29,7 +29,6 @@ private :
   int iterations;
 };
 
-
 // parse command line arguments (if any).
 int
 Demux_Stats::parse_args (int argc_, char * argv_ [])

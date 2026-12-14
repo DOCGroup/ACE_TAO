@@ -122,7 +122,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           adapter->bind ( another_table_name, another_ior.in());
         }
 
-
       // If the ior_output_file exists, output the ior to it
       if (ior_output_file != 0)
         {

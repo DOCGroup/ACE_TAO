@@ -74,7 +74,6 @@ int Consumer::svc ()
   return 0;
 }
 
-
 /// producer function produces user defined messages.
 ACE_THR_FUNC_RETURN producer (void *arg)
 {

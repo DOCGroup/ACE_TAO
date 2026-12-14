@@ -25,7 +25,6 @@ class TAO_Priority_Mapping_Manager;
 class TAO_Priority_Mapping_Manager_var;
 using TAO_Priority_Mapping_Manager_ptr = TAO_Priority_Mapping_Manager *;
 
-
 /**
  * @class TAO_Priority_Mapping_Manager
  *

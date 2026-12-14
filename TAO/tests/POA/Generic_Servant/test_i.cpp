@@ -62,7 +62,6 @@ test_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-
 // This is the point of entry into this library.
 extern "C" GENERIC_SERVANT_Export PortableServer::Servant create_test_i (CORBA::ORB_ptr orb,
                                                                          PortableServer::POA_ptr poa);

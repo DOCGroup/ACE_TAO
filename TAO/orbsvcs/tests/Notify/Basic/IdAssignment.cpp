@@ -421,7 +421,6 @@ IdAssignment::run_test()
 
     } // for
 
-
   //******************************************************************************
   // Repeat, but this time destroy the admins explicity.
   for (i = 0; i < this->iter_; ++i)

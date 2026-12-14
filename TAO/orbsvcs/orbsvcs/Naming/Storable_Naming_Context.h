@@ -94,7 +94,6 @@ public:
   /// @}
 };
 
-
 /**
  * @class TAO_Storable_Bindings_Map
  *
@@ -245,7 +244,6 @@ public:
                               TAO_Storable_Naming_Context_Factory *cxt_factory,
                               TAO::Storable_Factory *pers_factory,
                               int use_redundancy);
-
 
   /**
    * This operation returns a new naming context implemented by the

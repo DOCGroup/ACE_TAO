@@ -20,7 +20,6 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 
 class JAWS_IO_Handler;
 
-
 /**
  * @class JAWS_IO
  *

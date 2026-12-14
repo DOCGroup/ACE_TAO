@@ -48,7 +48,6 @@ Do_Nothing_Task::close (u_long)
   return 0;
 }
 
-
 // svc just waits a second then exits.
 int
 Do_Nothing_Task::svc ()

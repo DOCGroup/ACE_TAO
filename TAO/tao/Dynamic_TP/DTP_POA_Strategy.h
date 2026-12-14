@@ -41,7 +41,6 @@ namespace TAO
   }
 }
 
-
 /**
  * @class TAO_DTP_POA_Strategy
  *
@@ -188,7 +187,6 @@ class TAO_Dynamic_TP_Export TAO_DTP_POA_Strategy:
   /// queue, and the worker threads service the queued requests
   /// by performing the actual servant request dispatching logic.
   TAO_DTP_Task dtp_task_;
-
 
   /// This boolean is used to determine if the configuration has
   /// been sent in from an application or, if false, needs to be

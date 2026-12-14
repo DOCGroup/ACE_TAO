@@ -971,7 +971,6 @@ ACE_Select_Reactor_Impl::purge_pending_notifications (ACE_Event_Handler *eh,
     return this->notify_handler_->purge_pending_notifications (eh, mask);
 }
 
-
 // Perform GET, CLR, SET, and ADD operations on the Handle_Sets.
 //
 // GET = 1, Retrieve current value

@@ -35,7 +35,6 @@
 
 #include "test_proactor.h"
 
-
 // Host that we're connecting to.
 static ACE_TCHAR *host = nullptr;
 

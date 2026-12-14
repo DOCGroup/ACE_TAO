@@ -117,7 +117,6 @@ public:
 protected:
   ~TAO_Basic_StreamCtrl () override;
 
-
   /// The Virtual Devices for this stream
   AVStreams::VDev_var vdev_a_;
   AVStreams::VDev_var vdev_b_;
@@ -359,7 +358,6 @@ protected:
 
   ACE_Hash_Map_Manager<ACE_CString,AVStreams::QoS,ACE_Null_Mutex> qos_map_;
 };
-
 
 // Forward declarations.
 class TAO_AV_TCP_Flow_Handler;
@@ -913,7 +911,6 @@ public:
   /// unlock the flow endpoint for subsequent use.
   void unlock () override;
 
-
   /// destroy this flow.
   void destroy () override;
 
@@ -959,7 +956,6 @@ public:
   CORBA::Boolean set_Mcast_peer (AVStreams::FlowConnection_ptr the_fc,
                                  AVStreams::MCastConfigIf_ptr a_mcastconfigif,
                                  AVStreams::QoS &the_qos) override;
-
 
   /**
    * This should be implemented in both the FlowProducer and consumer and hence is

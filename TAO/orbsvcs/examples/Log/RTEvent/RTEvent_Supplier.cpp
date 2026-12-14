@@ -121,7 +121,6 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
       RtecEventComm::PushSupplier_var supplier =
         this->_this ();
 
-
       // Simple publication, but usually the helper classes in
       // $TAO_ROOT/orbsvcs/Event_Utils.h are a better way to do this.
       RtecEventChannelAdmin::SupplierQOS qos;

@@ -46,7 +46,6 @@ private:
   TAO_Notify_Tests_Command_Builder* cmd_builder_;
 };
 
-
 /**
  * Run a server thread
  *
@@ -72,7 +71,6 @@ private:
   /// ORB Run Period.
   ACE_Time_Value run_period_;
 };
-
 
 /**
  * @class TAO_Notify_Tests_Driver

@@ -67,7 +67,6 @@ private:
   ACE_EH_Dispatch_Info &operator= (ACE_EH_Dispatch_Info &&) = delete;
 };
 
-
 /**
  * @class ACE_TP_Token_Guard
  *

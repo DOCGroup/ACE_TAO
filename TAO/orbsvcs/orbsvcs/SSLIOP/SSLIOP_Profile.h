@@ -92,7 +92,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
        */
       void add_endpoint (TAO_SSLIOP_Endpoint * endp);
 
-
       /**
        * Remove @a endp from this profile's list of endpoints.
        */

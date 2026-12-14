@@ -18,7 +18,6 @@
 
 #include "ace/Event_Handler.h"
 
-
 /**
  * @class TAO_LB_Push_Handler
  *

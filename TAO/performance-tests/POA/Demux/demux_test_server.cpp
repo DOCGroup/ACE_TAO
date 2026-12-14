@@ -129,7 +129,6 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
             this->root_poa_->create_id_assignment_policy (PortableServer::SYSTEM_ID);
         }
 
-
       // Choose the LifeSpan Policy. Default is PERSISTENT.
       if (this->use_transient_poas_)
         {

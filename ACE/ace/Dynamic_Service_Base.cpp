@@ -53,7 +53,6 @@ ACE_Dynamic_Service_Base::find_i (const ACE_Service_Gestalt* &repo,
   return svc_rec;
 }
 
-
 // Get the instance using <name> for specific configuration repository.
 void *
 ACE_Dynamic_Service_Base::instance (const ACE_Service_Gestalt* repo,

@@ -671,7 +671,6 @@ TAO_FT_Naming_Server::fini ()
   naming_manager_poa_ = PortableServer::POA::_nil ();
   iors_[GROUP].ref_ =  FT_Naming::NamingManager::_nil ();
 
-
   // Invoke the base class fini
   return TAO_Naming_Server::fini ();
 }

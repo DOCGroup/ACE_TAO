@@ -1190,7 +1190,6 @@ TAO_RMS_FAIR_Reconfig_Sched_Strategy::total_priority_comp (const void *s, const 
     return -1;
   }
 
-
   // Check whether they are distinguished by priority, and if not,
   // then by subpriority.
 
@@ -1404,7 +1403,6 @@ TAO_RMS_MLF_Reconfig_Sched_Strategy::total_priority_comp (const void *s, const v
     {
       return -1;
     }
-
 
   // Check whether they are distinguished by priority, and if not,
   // then by subpriority.

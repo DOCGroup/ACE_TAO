@@ -61,7 +61,6 @@ Consumer_Router::close (u_long)
   return 0;
 }
 
-
 // Handle incoming messages in a separate thread..
 
 int

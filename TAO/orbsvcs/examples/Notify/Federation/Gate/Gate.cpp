@@ -67,7 +67,6 @@ init (ConsumerAdmin_ptr consumer_admin,
   consumer_->connect_structured_push_supplier (
     StructuredPushSupplier::_nil ());
 
-
   // Register as consumer.
   StructuredPushConsumer_var ref (_this ()); // Activate on default POA.
 
@@ -78,7 +77,6 @@ init (ConsumerAdmin_ptr consumer_admin,
   supplier_ = StructuredProxyPushSupplier::_narrow (ps.in ());
 
   supplier_->connect_structured_push_consumer (ref.in ());
-
 
   // Create tracker thread.
   thread_mgr_.spawn (tracker_thunk, this);

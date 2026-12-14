@@ -36,7 +36,6 @@
 #include "ace/Asynch_Connector.h"
 #include "ace/Time_Value.h"
 
-
 // How long are our fake serial I/O frames?
 #define FILE_FRAME_SIZE 16
 

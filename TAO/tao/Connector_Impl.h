@@ -51,7 +51,6 @@ private:
   TAO_ORB_Core * const orb_core_;
 };
 
-
 /**
  * @class TAO_Connect_Concurrency_Strategy
  *

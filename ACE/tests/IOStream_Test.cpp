@@ -258,7 +258,6 @@ client (void *arg = 0)
   return 0;
 }
 
-
 // Test the server's ability to receive data from the client and then
 // begin a two-way conversation.
 

@@ -68,7 +68,6 @@ Life_Cycle_Service_i::create_object (CosLifeCycle::Key const & factory_key,
       // Now we have a proper reference to a Generic Factory
       // the create_object call will be forwarded to this factory
 
-
       // Check if it is a valid Generic Factory reference
       if (CORBA::is_nil (genericFactoryObj_ptr))
         throw CosLifeCycle::NoFactory (factory_key);

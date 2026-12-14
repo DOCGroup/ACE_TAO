@@ -636,7 +636,6 @@ private:
 /// Default thread-safe message queue type.
 using ACE_DEFAULT_MESSAGE_QUEUE_TYPE = ACE_Message_Queue<ACE_MT_SYNCH>;
 
-
 /**
  * @class ACE_Message_Queue_Iterator
  *

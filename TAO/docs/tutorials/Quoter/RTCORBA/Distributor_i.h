@@ -193,7 +193,6 @@ private:
   PortableServer::ObjectId_var dist_id_;
 };
 
-
 // Define typedefs for our version of the stock database.
 using Stock_Database_Singleton = ACE_Singleton<Stock_Database<StockDistributor_i>, TAO_SYNCH_MUTEX>;
 #define STOCK_DATABASE Stock_Database_Singleton::instance()

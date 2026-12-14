@@ -44,7 +44,6 @@ public:
 
   int register_groups ();
 
-
   /// Run the server.
   int run ();
 
@@ -57,7 +56,6 @@ private:
    */
   void create_objects (size_t number_of_objects,
                        Load_Balancer::Object_Group_ptr group);
-
 
   /// The ORB manager.
   TAO_ORB_Manager orb_manager_;

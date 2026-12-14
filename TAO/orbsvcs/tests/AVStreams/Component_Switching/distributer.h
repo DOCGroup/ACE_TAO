@@ -26,7 +26,6 @@ public:
   int handle_signal(int signum, siginfo_t*,ucontext_t*);
 };
 
-
 /**
  * @class Distributer_Receiver_Callback
  *

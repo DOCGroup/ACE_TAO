@@ -276,7 +276,6 @@ test_cancel_repeat_timer ()
   return;
 }
 
-
 // If any command line arg is given, run the test with high res timer
 // queue. Else run it normally.
 int

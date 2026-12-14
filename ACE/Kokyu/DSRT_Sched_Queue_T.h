@@ -77,7 +77,6 @@ namespace Kokyu
              DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits>&
              found_item);
 
-
     /**
      * Insert an item in the priority queue. If item with same guid is
      * already in the queue, the existing one is deleted and the new

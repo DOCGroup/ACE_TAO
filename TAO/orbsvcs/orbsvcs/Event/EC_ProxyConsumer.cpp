@@ -225,7 +225,6 @@ TAO_EC_ProxyPushConsumer::_decr_refcnt ()
   return 0;
 }
 
-
 // ****************************************************************
 
 TAO_EC_ProxyPushConsumer_Guard::

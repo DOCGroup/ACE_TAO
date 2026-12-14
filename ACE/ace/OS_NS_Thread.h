@@ -1693,7 +1693,6 @@ namespace ACE_OS {
                         size_t cpu_set_size,
                         cpu_set_t * cpu_mask);
 
-
   /**
    * Set the thread affinity
    *

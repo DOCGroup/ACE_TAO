@@ -211,7 +211,6 @@ DII_Cubit_Client::init (int argc, ACE_TCHAR **argv)
       // Get a Cubit object with a DII request on the Cubit factory.
       CORBA::Request_var mc_req (this->factory_var_->_request ("make_cubit"));
 
-
       // make_cubit takes a char* arg that it doesn't use, but we must
       // still include it in the request.
       const char * dummy = "";
@@ -505,7 +504,6 @@ DII_Cubit_Client::cube_union_dii ()
 
       req->invoke ();
 
-
       // Extract the result and check validity.
       const Cubit::oneof* ret_ptr = 0;
       req->return_value () >>= ret_ptr;
@@ -582,7 +580,6 @@ DII_Cubit_Client::cube_octet_seq_dii (int length)
       // Create the request ...
       CORBA::Request_var req (this->obj_var_->_request ("cube_octet_sequence"));
 
-
       // Same length as in IDL_Cubit tests so timings can be compared.
       // Return value holder is set to a different length to test resizing.
       Cubit::octet_seq arg_octet_seq (length);
@@ -637,7 +634,6 @@ DII_Cubit_Client::cube_long_seq_dii (int length)
     {
       // Create the request ...
       CORBA::Request_var req (this->obj_var_->_request ("cube_long_sequence"));
-
 
       // Same length as in IDL_Cubit tests so timings can be compared.
       // Return value holder is set to a different length to test
@@ -762,7 +758,6 @@ DII_Cubit_Client::run ()
       if (this->shutdown_)
         {
           CORBA::Request_var req (this->obj_var_->_request ("shutdown"));
-
 
           // Cubit::shutdown () is a oneway operation.
           req->send_oneway ();

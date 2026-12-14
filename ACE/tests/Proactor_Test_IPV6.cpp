@@ -1412,7 +1412,6 @@ Client::initiate_read_stream ()
   mb4->cont (mb5);
   mb5->cont (mb6);
 
-
   // hide last byte in each message block, reserving it for later to set '\0'
   // for proper printouts
   mb1->size (mb1->size () - 1);

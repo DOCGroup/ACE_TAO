@@ -63,7 +63,6 @@ Server<Servant>::parse_args ()
   return 0;
 }
 
-
 // Initialize the server.
 template <class Servant> int
 Server<Servant>::init (const char *servant_name,
@@ -142,7 +141,6 @@ Server<Servant>::run ()
 
   return 0;
 }
-
 
 /////////////////////////////////////////////////////////////////
 //      Client code Starts here

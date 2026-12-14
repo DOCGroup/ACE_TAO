@@ -205,7 +205,6 @@ order_producer (void *args)
       *mb->wr_ptr () = *c;
       mb->wr_ptr (1);
 
-
       // Enqueue the message block in priority order.
       if (msg_queue->enqueue_prio (mb) == -1)
         break;

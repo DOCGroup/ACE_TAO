@@ -510,7 +510,6 @@ ACE_Double_Linked_List_Iterator<T>::operator++ ()
   return *this;
 }
 
-
 // Postfix advance.
 
 template <class T>
@@ -522,7 +521,6 @@ ACE_Double_Linked_List_Iterator<T>::operator++ (int)
   return retv;
 }
 
-
 // Prefix reverse.
 
 template <class T>
@@ -532,7 +530,6 @@ ACE_Double_Linked_List_Iterator<T>::operator-- ()
   this->do_retreat ();
   return *this;
 }
-
 
 // Postfix reverse.
 
@@ -615,7 +612,6 @@ ACE_Double_Linked_List_Reverse_Iterator<T>::operator++ ()
   return *this;
 }
 
-
 // Postfix advance.
 
 template <class T>
@@ -627,7 +623,6 @@ ACE_Double_Linked_List_Reverse_Iterator<T>::operator++ (int)
   return retv;
 }
 
-
 // Prefix reverse.
 
 template <class T>
@@ -637,7 +632,6 @@ ACE_Double_Linked_List_Reverse_Iterator<T>::operator-- ()
   this->do_advance ();
   return *this;
 }
-
 
 // Postfix reverse.
 

@@ -698,7 +698,6 @@ ACE_Asynch_Accept::Result::implementation () const
   return this->implementation_;
 }
 
-
 // *********************************************************************
 
 ACE_Asynch_Connect::ACE_Asynch_Connect ()
@@ -1169,7 +1168,6 @@ ACE_Service_Handler::open (ACE_HANDLE,
                            ACE_Message_Block &)
 {
 }
-
 
 // ************************************************************
 

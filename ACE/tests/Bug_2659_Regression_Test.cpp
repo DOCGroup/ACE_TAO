@@ -19,7 +19,6 @@
 
 bool reactor_task_ready = false;
 
-
 //#define RUN_DEBUG 1
 
 #if defined RUN_DEBUG

@@ -138,7 +138,6 @@ TimeoutClient::send (CORBA::Boolean async,
                                                  CORBA::SET_OVERRIDE);
         }
 
-
       // Start time measurement at the reply handler
       timeoutHandler_i_->start ();
 

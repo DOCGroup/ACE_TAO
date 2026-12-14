@@ -28,7 +28,6 @@ private:
   CORBA::OctetSeq payload_;
 };
 
-
 /**
  * @class Callback_i
  *

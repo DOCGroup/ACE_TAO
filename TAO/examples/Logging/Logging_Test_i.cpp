@@ -170,7 +170,6 @@ Logger_Client::init_loggers ()
   return 0;
 }
 
-
 // Execute client example code.
 
 int

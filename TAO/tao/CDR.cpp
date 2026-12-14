@@ -256,7 +256,6 @@ TAO_OutputCDR::offset (char* pos)
   return offset;
 }
 
-
 // ****************************************************************
 
 TAO_InputCDR::TAO_InputCDR (const TAO_OutputCDR& rhs,

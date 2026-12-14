@@ -611,7 +611,6 @@ TAO_Default_Resource_Factory::add_to_ior_parser_names (const char *curarg)
   return 0;
 }
 
-
 // This is virtual and protected...
 int
 TAO_Default_Resource_Factory::load_default_protocols ()

@@ -267,7 +267,6 @@ static int n_loops = 10;
 
 #endif /* ACE_HAS_THREADS */
 
-
 // This will be used in a single thread to test the reset and release
 // methods. See Bugzilla #1925 for history.
 

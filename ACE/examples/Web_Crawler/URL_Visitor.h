@@ -321,7 +321,6 @@ protected:
   CACHING_STRATEGY caching_strategy_;
 };
 
-
 /**
  * @class URL_Download_Visitor
  *

@@ -64,7 +64,6 @@ protected:
   MultiTypes* client_;
 };
 
-
 /***************************************************************************/
 
 class MultiTypes : public Notify_Test_Client

@@ -153,7 +153,6 @@ Quoter_Factory_Finder_Server::run ()
   return 0;
 }
 
-
 // Function get_options.
 
 u_int

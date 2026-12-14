@@ -53,7 +53,6 @@ RT_Thread_Per_Connection_Logging_Server::handle_data (ACE_SOCK_Stream *client)
   return Thread_Per_Connection_Logging_Server::handle_data (client);
 }
 
-
 // For simplicity, the Thread_Per_Connection_Logging_Server methods
 // are duplicated here.
 

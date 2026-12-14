@@ -45,7 +45,6 @@ class Custom_Handler
         int id_;
 };
 
-
 /// CWorkItemAndParamTupleUpcall
 ///
 /// Implements the Upcall interface used by the ACE_Timer_Queue, specifically for the

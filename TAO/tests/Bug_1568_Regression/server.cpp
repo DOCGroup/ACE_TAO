@@ -33,7 +33,6 @@ protected:
   CORBA::ORB_var orb_;
 };
 
-
 /***************************/
 /*** Servant Definition ***/
 

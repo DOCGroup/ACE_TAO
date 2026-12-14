@@ -28,7 +28,6 @@ enum DEBUGGING_RANGE
   DEBUG
 };
 
-
 /**
  * @class Synchronisers
  *
@@ -59,7 +58,6 @@ private:
   /// A manual event
   ACE_Manual_Event event_;
 };
-
 
 /**
  * @class Leader_Follower_Task

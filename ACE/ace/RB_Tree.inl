@@ -659,7 +659,6 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::current_size () const
   return current_size_;
 }
 
-
 ///////////////////////////////////////////////////////////////////////
 // template class                                                    //
 // ACE_RB_Tree_Iterator_Base<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK> //
@@ -770,7 +769,6 @@ ACE_RB_Tree_Iterator_Base<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::reverse_i ()
 
   return node_ ? 1 : 0;
 }
-
 
 //////////////////////////////////////////////////////////////////
 // template class                                               //
@@ -961,7 +959,6 @@ ACE_RB_Tree_Iterator<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::is_done ()
   ACE_TRACE ("ACE_RB_Tree_Iterator<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::is_done");
   return this->node_ ? 0 : 1;
 }
-
 
 //////////////////////////////////////////////////////////////////////////
 // template class                                                       //

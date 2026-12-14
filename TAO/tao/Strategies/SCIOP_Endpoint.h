@@ -127,7 +127,6 @@ private:
   TAO_SCIOP_Endpoint (TAO_SCIOP_Endpoint &&) = delete;
   TAO_SCIOP_Endpoint &operator= (TAO_SCIOP_Endpoint &&) = delete;
 
-
   /// String representing the host name.
   CORBA::String_var host_;
 

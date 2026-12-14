@@ -187,7 +187,6 @@ create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
   supplier_1->connect (admin);
 }
 
-
 // ******************************************************************
 // Main Section
 // ******************************************************************

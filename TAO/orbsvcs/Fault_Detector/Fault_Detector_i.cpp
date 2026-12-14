@@ -18,7 +18,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_Time_Value TAO::Fault_Detector_i::sleep_time_(1,0);
 
-
 /////////////////////////////////////////
 // Fault_Detector_i public static methods
 
@@ -177,7 +176,6 @@ void TAO::Fault_Detector_i::notify()
       ));
   }
 }
-
 
 /////////////////////////////////////////////////////////
 // Fault_Detector_i private static implementation methods

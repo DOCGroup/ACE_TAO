@@ -137,7 +137,6 @@ print_stats (ACE_Profile_Timer::ACE_Elapsed_Time &elapsed_time)
                 "\tNo time stats printed.  Zero iterations or error occurred.\n"));
 }
 
-
 //
 // Measures how well the reverse hash map works.
 //

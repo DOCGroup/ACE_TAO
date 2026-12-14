@@ -80,7 +80,6 @@ Consumer::run (int argc, ACE_TCHAR* argv[])
       this->event_log_factory_ =
         RTEventLogAdmin::EventLogFactory::_narrow (obj.in ());
 
-
       // The canonical protocol to connect to the EC
 
       this->supplier_ =

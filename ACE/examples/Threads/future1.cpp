@@ -230,7 +230,6 @@ Scheduler::end ()
   this->activation_queue_.enqueue (new Method_Request_end (this));
 }
 
-
 // Here's where the Work takes place.
 u_long
 Scheduler::work_i (u_long param,

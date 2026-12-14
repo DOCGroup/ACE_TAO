@@ -371,7 +371,6 @@ void Pdu::set_type( unsigned short type)
    pdu_type_ = type;
 }
 
-
 // trim off the last vb
 int Pdu::trim(const int p)
 {
@@ -390,7 +389,6 @@ int Pdu::trim(const int p)
    }
    return 1;
 }
-
 
 // delete a Vb anywhere within the Pdu
 int Pdu::delete_vb( const int p)
@@ -417,13 +415,11 @@ void Pdu::delete_all_vbs()
    vb_count_ = 0;
 }
 
-
 // set notify timestamp
 void Pdu::set_notify_timestamp( const TimeTicks & timestamp)
 {
    notify_timestamp_ = timestamp;
 }
-
 
 // get notify timestamp
 void Pdu::get_notify_timestamp( TimeTicks & timestamp) const

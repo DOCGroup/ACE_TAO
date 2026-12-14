@@ -116,7 +116,6 @@ Simple_Tester::open ()
   ACE_DEBUG ((LM_DEBUG,
               "Simple_Tester::open: Files and Asynch Operations opened successfully\n"));
 
-
   // Start an asynchronous read file
   if (this->initiate_read_file () == -1)
     return -1;

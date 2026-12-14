@@ -180,7 +180,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                0,
                                "");
 
-
       // Trigger the DidTheRightThing exception on the server side
       // by sending 0 to it.
       ACE_DEBUG ((LM_DEBUG,

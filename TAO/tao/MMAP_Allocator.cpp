@@ -34,7 +34,6 @@ namespace
     true); // Generate for each mmap an unqiue pool
 }
 
-
 // Ideally we should open the backing store with shm_open() so that we
 // can avoid creating an on-disk backing store.  An on-disk backing
 // store could potentially cause sendfile() to block on disk I/O,

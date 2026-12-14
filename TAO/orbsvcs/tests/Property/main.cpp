@@ -122,7 +122,6 @@ TAO_PropertySet_Tester::test_define_property ()
   property_set_.define_property ("short_property",
                                  anyval);
 
-
   // Prepare a Long and "define" that in the PropertySet.
   CORBA::Long l = 931232;
   anyval <<= l;

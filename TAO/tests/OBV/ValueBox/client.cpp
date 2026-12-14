@@ -701,7 +701,6 @@ int test_boxed_sequence_invocations (Test * test_object)
   return fail;
 }
 
-
 //
 // Test a boxed struct type. This is not templated since the struct
 // members are accessed by name, so this is specific to a certain IDL.
@@ -1172,7 +1171,6 @@ int test_boxed_array_invocations (Test * test_object)
 
   return fail;
 }
-
 
 //
 // Test a boxed union type.

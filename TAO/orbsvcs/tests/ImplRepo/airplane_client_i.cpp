@@ -78,7 +78,6 @@ Airplane_Client_i::get_planes (size_t count)
   return rc;
 }
 
-
 // Execute client example code.
 
 int

@@ -83,7 +83,6 @@ Load_Balancing_Service::init (int argc, ACE_TCHAR* argv[])
                                                    this->orb_manager_.poa_manager (),
                                                    policies);
 
-
       // Destroy policy objects
       for (CORBA::ULong i = 0;
            i < policies.length ();

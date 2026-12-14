@@ -1267,7 +1267,6 @@ private:
   ACE_Asynch_Transmit_File (const ACE_Asynch_Transmit_File &) = delete;
 };
 
-
 // Forward declarations
 class ACE_Asynch_Read_Dgram_Result_Impl;
 class ACE_Asynch_Read_Dgram_Impl;

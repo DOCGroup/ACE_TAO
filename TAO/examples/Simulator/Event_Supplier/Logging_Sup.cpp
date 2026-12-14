@@ -284,7 +284,6 @@ Logging_Supplier::insert_event_data (CORBA::Any &data,
         navigation_.computation_time =  ORBSVCS_Time::zero ();
         navigation_.update_data =       update_data_;
 
-
         // because the scheduler data does not supply these values
         navigation_.utilization = (double) (20.0 + ACE_OS::rand() % 10);
         navigation_.overhead = (double) (ACE_OS::rand() % 10);
@@ -472,7 +471,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb_Manager.init (argc,
                         argv);
-
 
       // Create the demo supplier.
       Logging_Supplier *event_Supplier_ptr;

@@ -71,7 +71,6 @@ private:
   TimeBase::TimeT request_duration_;
 };
 
-
 /**
  * @class TAO_FT_Heart_Beat_Policy
  *

@@ -23,7 +23,6 @@ ACE_RT_Info::ACE_RT_Info (const char* entry_point_,
     this->threads = threads_;
 }
 
-
 // Construct a helper class instance from the IDL struct it wraps.
 
 ACE_INLINE

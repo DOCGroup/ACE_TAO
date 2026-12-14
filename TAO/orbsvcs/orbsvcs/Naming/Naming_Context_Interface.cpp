@@ -266,7 +266,6 @@ TAO_Naming_Context::to_name (const char *sn)
       ++len;
     }
 
-
   // Check for InvalidName i.e. Invalid stringified name
   //
   if (len == 0)
@@ -381,7 +380,6 @@ TAO_Naming_Context::to_url (const char * addr,
   /// Compute how many characters will be required for the URL
   size_t no_char =
     TAO_Naming_Context::to_url_validate_and_compute_size (addr, sn);
-
 
   // The 'corbaname:' tag is to be prepended at the starting of the
   // return parameter.

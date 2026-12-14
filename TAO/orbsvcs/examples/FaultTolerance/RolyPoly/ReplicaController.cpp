@@ -262,7 +262,6 @@ ReplicaController::send_reply (
               ftr->client_id.in (),
               ftr->retention_id));
 
-
   // Prepare reply for logging.
 
   CORBA::Any_var result =
@@ -396,7 +395,6 @@ ReplicaController::send_reply (
     }
   }
 
-
   // Now perform local logging.
   //
   RecordId rid (ftr->client_id.in (), ftr->retention_id);
@@ -404,7 +402,6 @@ ReplicaController::send_reply (
   // This is slow but eh-safe ;-).
   //
   log_.insert (rid, reply);
-
 
   // Crash point 2.
   //

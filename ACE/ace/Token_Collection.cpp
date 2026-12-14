@@ -251,7 +251,6 @@ ACE_Token_Collection::~ACE_Token_Collection ()
     }
 }
 
-
 // This method doesn't mean anything for a collection.
 ACE_Token_Proxy *
 ACE_Token_Collection::clone () const

@@ -55,7 +55,6 @@ class TAO_Notify_Serv_Export TAO_Notify_FilterAdmin
 
   virtual void remove_all_filters ();
 
-
   // TAO_Notify::Topology_Object
 
   virtual void save_persistent (TAO_Notify::Topology_Saver& saver);

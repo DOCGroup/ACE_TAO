@@ -122,7 +122,6 @@ public:
   find_servant_using_user_id (const PortableServer::ObjectId &user_id,
                               PortableServer::Servant &servant);
 
-
   /// Can be used with any policy.
   int
   find_servant_using_system_id_and_user_id (

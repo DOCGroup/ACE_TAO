@@ -32,7 +32,6 @@ struct Schedule_Viewer_Data
   u_long computation_time;
 };
 
-
 /**
  * @class DualEC_Supplier
  *

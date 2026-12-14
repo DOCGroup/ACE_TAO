@@ -448,7 +448,6 @@ Bounded_Packet_Relay::queue_hwm ()
   return queue_lwm_;
 }
 
-
 // Set high water mark for relay queue.
 
 void
@@ -472,7 +471,6 @@ Bounded_Packet_Relay::queue_lwm (ACE_UINT32 lwm)
 {
   queue_lwm_ = lwm;
 }
-
 
 // Returns string corresponding to current status.
 

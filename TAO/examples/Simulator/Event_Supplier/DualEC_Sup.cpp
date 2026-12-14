@@ -266,7 +266,6 @@ DualEC_Supplier::Terminator::shutdown ()
   TAO_ORB_Core_instance ()->orb ()->shutdown ();
 }
 
-
 // Run the ORB event loop.
 
 ACE_THR_FUNC_RETURN
@@ -275,7 +274,6 @@ DualEC_Supplier::run_orb (void *)
   TAO_ORB_Core_instance ()->orb ()->run ();
   return 0;
 }
-
 
 // Run navigation event generation thread.
 
@@ -354,7 +352,6 @@ DualEC_Supplier::run_nav_thread (void *arg)
   return 0;
 }
 
-
 // Run weapons event generation thread.
 
 ACE_THR_FUNC_RETURN
@@ -420,7 +417,6 @@ DualEC_Supplier::run_weap_thread (void *arg)
 
   return 0;
 }
-
 
 // Create two scheduling service instances, register
 // them with the Naming Service.
@@ -549,7 +545,6 @@ DualEC_Supplier::create_schedulers ()
   return 0;
 }
 
-
 // Create two event service instances, registers
 // them with the Naming Service.
 
@@ -659,7 +654,6 @@ DualEC_Supplier::start_generating_events ()
 
       // Compute the scheduling information, based on the provided RT_Infos.
       this->compute_schedules ();
-
 
       // Load the scheduling data for the simulation.
       this->load_schedule_data ();
@@ -860,7 +854,6 @@ DualEC_Supplier::load_schedule_data ()
     }
 }
 
-
 // Get command line options.
 
 unsigned int
@@ -1026,7 +1019,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb_Manager.init (argc,
                         argv);
-
 
       // Create the demo supplier.
       DualEC_Supplier *event_Supplier_ptr;

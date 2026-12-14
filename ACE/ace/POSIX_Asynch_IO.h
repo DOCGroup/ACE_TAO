@@ -613,7 +613,6 @@ protected:
   ACE_HANDLE listen_handle_;
 };
 
-
 /**
  * @class ACE_POSIX_Asynch_Accept
  *
@@ -755,7 +754,6 @@ protected:
   /// I/O handle for the new connection.
   void connect_handle (ACE_HANDLE handle);
 };
-
 
 /**
  * @class ACE_POSIX_Asynch_Connect
@@ -1154,7 +1152,6 @@ protected:
   /// Do-nothing constructor.
   ACE_POSIX_Asynch_Write_Dgram ();
 };
-
 
 /*****************************************************/
 

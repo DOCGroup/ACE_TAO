@@ -28,10 +28,3 @@ extern "C" {
 }
 
 #endif /* _ICP_H */
-
-
-
-
-
-
-

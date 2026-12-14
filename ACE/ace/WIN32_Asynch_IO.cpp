@@ -2606,7 +2606,6 @@ ACE_WIN32_Asynch_Connect::connect_i (ACE_WIN32_Asynch_Connect_Result *result,
     }
 }
 
-
 // cancel_uncompleted
 // It performs cancellation of all pending requests
 //
@@ -3600,7 +3599,6 @@ ACE_WIN32_Asynch_Write_Dgram_Result::complete (size_t bytes_transferred,
 }
 
 ACE_WIN32_Asynch_Write_Dgram_Result::~ACE_WIN32_Asynch_Write_Dgram_Result () = default;
-
 
 //***********************************************
 

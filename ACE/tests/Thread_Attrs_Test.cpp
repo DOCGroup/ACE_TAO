@@ -114,7 +114,6 @@ Cancel_Check::open (void *)
   return 0;
 }
 
-
 /**
  * @class Stack_Size_Check
  *

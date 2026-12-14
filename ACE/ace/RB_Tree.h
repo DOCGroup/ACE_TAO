@@ -225,7 +225,6 @@ public:
             const INT_ID &int_id,
             ACE_RB_Tree_Node<EXT_ID, INT_ID> *&entry);
 
-
   /**
    * Associate @a ext_id with @a int_id if and only if @a ext_id is not
    * in the tree.  If @a ext_id is already in the tree then the @a int_id

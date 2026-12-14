@@ -485,7 +485,6 @@ ACE_Thread_Manager::~ACE_Thread_Manager ()
   this->close ();
 }
 
-
 // Run the entry point for thread spawned under the control of the
 // <ACE_Thread_Manager>.  This must be an extern "C" to make certain
 // compilers happy...

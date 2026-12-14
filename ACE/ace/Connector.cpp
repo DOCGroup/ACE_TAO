@@ -828,7 +828,6 @@ ACE_Strategy_Connector<SVC_HANDLER, PEER_CONNECTOR>::open
       this->delete_creation_strategy_ = true;
     }
 
-
   // Initialize the accept strategy.
 
   if (this->connect_strategy_ != 0 &&

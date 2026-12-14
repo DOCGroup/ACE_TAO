@@ -31,7 +31,6 @@ private:
   CORBA::ORB_var orb_;
 };
 
-
 /**
  * @class Another_One_i
  *

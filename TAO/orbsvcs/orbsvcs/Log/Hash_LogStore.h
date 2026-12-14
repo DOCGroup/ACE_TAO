@@ -40,7 +40,6 @@ public:
 
   ~TAO_Hash_LogStore () override;
 
-
   /// Lists all logs created by the log factory.
   DsLogAdmin::LogList *list_logs () override;
 

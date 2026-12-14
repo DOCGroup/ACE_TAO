@@ -18,7 +18,6 @@
 #include "ace/Barrier.h"
 #include "ace/Task.h"
 
-
 /*
  * Exchange_Test tests the exchange() operation in ACE_Atomic_Op. It runs
  * a number of threads and each tries to "claim" the op_ by exchanging it

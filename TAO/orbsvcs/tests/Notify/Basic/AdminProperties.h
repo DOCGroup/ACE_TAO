@@ -32,7 +32,6 @@ protected:
   ACE_Atomic_Op <TAO_SYNCH_MUTEX, CORBA::Long> events_received_;
 };
 
-
 /**
  * @class AdminProperties_Task
  *

@@ -66,7 +66,6 @@ public:
    */
   virtual int determine_encoding ();
 
-
   /**
    * Peek the next ACEXML_Char in the CharStream.  Return the
    * character if success, -1 if EOF is reached.

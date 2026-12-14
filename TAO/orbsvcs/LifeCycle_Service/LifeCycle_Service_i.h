@@ -56,9 +56,3 @@ private:
 };
 
 #endif /* LIFECYCLE_SERVICE_IMPL_H */
-
-
-
-
-
-

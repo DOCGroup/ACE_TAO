@@ -209,7 +209,6 @@ TAO_Accept_Strategy<SVC_HANDLER, ACE_PEER_ACCEPTOR_2>::accept_svc_handler (SVC_H
   return result;
 }
 
-
 /////////////////////////////////////////////////////////////////////
 
 TAO_END_VERSIONED_NAMESPACE_DECL

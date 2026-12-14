@@ -201,7 +201,6 @@ static void TestIpAddress()
    ACE_ASSERT(ia5.valid() == 1);
 }
 
-
 // --------------- Netbios ---------------
 /*
    NetbiosAddress( const char *inaddr = "");

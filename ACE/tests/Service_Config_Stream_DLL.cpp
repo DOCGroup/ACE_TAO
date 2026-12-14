@@ -87,7 +87,6 @@ make_close ()
                         new Test_Task, new Test_Task);
 }
 
-
 // Task to verify the order and operation of the stream assembly
 // Command line args give the stream name (to look it up) and the names
 // of the tasks that should be there, from head to tail.

@@ -252,7 +252,6 @@ public:
   void initialize (CORBA::ORB_ptr orb,
                    PortableServer::POA_ptr root_poa);
 
-
   /// Utilizing the load balancing strategy identified by the object
   /// group property, return the next object reference from the object
   /// group which should be used to service the next CORBA request

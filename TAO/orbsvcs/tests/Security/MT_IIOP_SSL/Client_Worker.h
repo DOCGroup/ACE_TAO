@@ -15,7 +15,6 @@
 
 #include "testC.h"
 
-
 /**
  * @class Client_Worker
  *

@@ -107,7 +107,6 @@ TAO_AV_UDP_QoS_Session_Helper::open_qos_session (TAO_AV_UDP_QoS_Flow_Handler *ha
                  0,
                  ace_qos);
 
-
   // Create a QoS Session Factory.
   ACE_QoS_Session_Factory session_factory;
 

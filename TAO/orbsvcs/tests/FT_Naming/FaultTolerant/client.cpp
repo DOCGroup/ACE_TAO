@@ -1167,7 +1167,6 @@ do_persistence_name_test (
         ACE_OS::thr_yield ();
       }
 
-
       // See if the newly bound object is available in the repository
       try {
         CORBA::Object_var obj1_on_replica = root_context_1->resolve (level1);
@@ -1293,7 +1292,6 @@ do_persistence_name_test (
 
   return RC_SUCCESS;
 }
-
 
 /// Persistence ObjectGroup Test
 int
@@ -2180,7 +2178,6 @@ do_equivalence_name_test (
   return RC_SUCCESS;
 }
 
-
 /// Equivalence ObjectGroup Test
 int
 do_equivalence_objectgroup_test (
@@ -2300,7 +2297,6 @@ do_equivalence_objectgroup_test (
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("INFO: nm2ref profile count: %d\n"),
                 nm2_count));
-
 
     /// Setup 1st NS_group_svc with 1st Naming Manager
     NS_group_svc svc1;

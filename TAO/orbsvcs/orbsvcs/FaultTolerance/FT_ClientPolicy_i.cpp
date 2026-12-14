@@ -84,7 +84,6 @@ TAO_FT_Request_Duration_Policy::set_time_value (ACE_Time_Value &time_value)
     }
 }
 
-
 /*****************************************************************/
 
 FT::HeartbeatPolicyValue

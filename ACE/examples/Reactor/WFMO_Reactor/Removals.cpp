@@ -16,7 +16,6 @@
 #include "ace/Service_Config.h"
 #include "ace/Event.h"
 
-
 /**
  * @class Event_Handler
  *

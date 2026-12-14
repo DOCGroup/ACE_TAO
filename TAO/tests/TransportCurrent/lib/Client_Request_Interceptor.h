@@ -29,7 +29,6 @@ namespace Test
   /// different traits implementations
   using TEST = int (*) (CORBA::ORB_ptr);
 
-
   /**
    * @class Client_Request_Interceptor
    *

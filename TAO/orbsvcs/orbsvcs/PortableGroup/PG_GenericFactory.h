@@ -28,7 +28,6 @@ class TAO_PG_PropertyManager;
 
 struct TAO_PG_ObjectGroup_Map_Entry;
 
-
 /**
  * @class TAO_PG_GenericFactory
  *

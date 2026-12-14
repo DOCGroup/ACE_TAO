@@ -62,7 +62,6 @@ Param_Test_Client<T>::run_sii_test ()
                         -1);
     }
 
-
   // Make the calls in a loop.
   for (i = 0; i < opt->loop_count (); i++)
     {

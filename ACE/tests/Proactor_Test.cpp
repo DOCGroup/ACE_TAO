@@ -53,7 +53,6 @@
 
 #include "Proactor_Test.h"
 
-
 // Proactor Type (UNIX only, Win32 ignored)
 using ProactorType = enum { DEFAULT = 0, AIOCB, SIG, CB };
 static ProactorType proactor_type = DEFAULT;
@@ -104,7 +103,6 @@ public:
   virtual ~LogLocker () { ACE_LOG_MSG->release (); }
 };
 
-
 // Function to remove signals from the signal mask.
 static int
 disable_signal (int sigmin, int sigmax)
@@ -138,7 +136,6 @@ disable_signal (int sigmin, int sigmax)
 
   return 0;
 }
-
 
 // *************************************************************
 //  MyTask is ACE_Task resposible for :
@@ -340,7 +337,6 @@ MyTask::svc ()
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("(%t) MyTask finished\n")));
   return 0;
 }
-
 
 // TestData collects and reports on test-related transfer and connection
 // statistics.
@@ -1373,7 +1369,6 @@ Client::initiate_read_stream ()
   mb3->cont (mb4);
   mb4->cont (mb5);
   mb5->cont (mb6);
-
 
   // hide last byte in each message block, reserving it for later to set '\0'
   // for proper printouts

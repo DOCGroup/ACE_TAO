@@ -575,7 +575,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   // TODO: Cleanup namespace
 
-
   // TODO: Create object groups and bind them. Check the replica.
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Redundancy test OK.\n")

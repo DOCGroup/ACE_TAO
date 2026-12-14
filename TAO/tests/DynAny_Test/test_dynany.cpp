@@ -726,7 +726,6 @@ Test_DynAny::run_test ()
       DynamicAny::DynAny_var fa7 =
         dynany_factory->create_dyn_any (in7);
 
-
       // is equal to identical sequence, not self
       good = good && fa4->equal(fa7.in ());
 

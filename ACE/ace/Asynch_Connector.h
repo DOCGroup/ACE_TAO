@@ -70,7 +70,6 @@ public:
    */
   virtual int cancel ();
 
-
   /**
    * Template method to validate peer before service is opened.
    * This method is called when the connection attempt completes,

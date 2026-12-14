@@ -11,7 +11,6 @@
 
 #include "tao/ORB.h"
 
-
 /// Implement a Task to run the experiments using multiple threads.
 class Client_Task : public ACE_Task_Base
 {

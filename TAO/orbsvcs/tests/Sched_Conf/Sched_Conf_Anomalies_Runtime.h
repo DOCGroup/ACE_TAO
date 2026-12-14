@@ -3,7 +3,6 @@
 
 #include "orbsvcs/Scheduler_Factory.h"
 
-
 // The following scheduling anomalies were detected:
 ERROR: ST_UNRESOLVED_LOCAL_DEPENDENCIES
 ERROR: The following entry points have unresolved local dependencies:
@@ -46,7 +45,6 @@ static ACE_Scheduler_Factory::POD_Config_Info configs[] = {
 };
 
 static int configs_size = sizeof(configs)/sizeof(configs[0]);
-
 
 // This sets up Scheduler_Factory to use the runtime version.
 int scheduler_factory_setup =

@@ -52,7 +52,6 @@ Activator_NT_Service::handle_exception (ACE_HANDLE)
   return 0;
 }
 
-
 /**
  * We do almost the same thing as we do in run_standalone () except that
  * we update the report_status after init.

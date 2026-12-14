@@ -194,7 +194,6 @@ protected:
   ACE_Pipe &pipe_;
 };
 
-
 //
 // Selection of which reactor should get created
 //

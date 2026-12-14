@@ -20,7 +20,6 @@
 #pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
-
 /////////////////////////////////
 // Includes needed by this header
 #include "orbsvcs/PortableGroup/PG_Property_Set.h"
@@ -165,7 +164,6 @@ namespace TAO
      */
     PortableGroup::InitialNumberMembersValue get_initial_number_members () const;
 
-
     /**
      * @@TODO DOC
      */
@@ -238,7 +236,6 @@ namespace TAO
      * @@TODO DOC
      */
     virtual void minimum_populate ();
-
 
     /**
      * @@TODO DOC

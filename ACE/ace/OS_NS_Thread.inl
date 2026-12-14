@@ -3475,7 +3475,6 @@ ACE_OS_Recursive_Thread_Mutex_Guard::~ACE_OS_Recursive_Thread_Mutex_Guard ()
 
 #endif /* ACE_MT_SAFE && ACE_MT_SAFE != 0 */
 
-
 /*****************************************************************************/
 
 ACE_INLINE

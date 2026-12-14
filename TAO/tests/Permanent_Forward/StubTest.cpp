@@ -122,7 +122,6 @@ test_forward_permanent (CORBA::ORB_ptr orb)
 
   FRANKS_ASSERT (is_endpoint (profile, "192.168.1.3", 4444));
 
-
   // ----- reached end, next_profile() must yield NULL
 
   profile = stub1->next_profile ();

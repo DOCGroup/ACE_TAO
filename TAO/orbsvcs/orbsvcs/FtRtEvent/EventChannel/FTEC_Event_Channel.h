@@ -56,7 +56,6 @@ public:
    */
   void set_listener(TAO_FTEC_Become_Primary_Listener* listener);
 
-
   /// RtecEventChannelAdmin::EventChannel Interface
 
   RtecEventChannelAdmin::ConsumerAdmin_ptr

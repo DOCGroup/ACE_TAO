@@ -31,7 +31,6 @@ CC_CommandList *cmdlist;
 extern FILE *ace_cc_yyin;
 // end of parser stuff
 
-
 /**
  * @class CC_Client
  *

@@ -539,7 +539,6 @@ set (::RtecScheduler::handle_t handle,
                cached_time, period, importance, quantum,
                threads, info_type);
 
-
   // Update stability flags.  For now, just mark everything as unstable.
   // @@ TODO - revisit this and see if we can efficiently detect when
   //           changes do not affect stability of various aspects.
@@ -604,7 +603,6 @@ reset (RtecScheduler::handle_t handle,
   this->set_i (rt_info_ptr, criticality, time, typical_time,
                cached_time, period, importance, quantum,
                threads, info_type);
-
 
   // Update stability flags.  For now, just mark everything as unstable.
   // @@ TODO - revisit this and see if we can efficiently detect when
@@ -1614,7 +1612,6 @@ set_i (TAO_RT_Info_Ex *rt_info,
       throw RtecScheduler::INTERNAL ();
     }
 
-
   // Set the base RT_Info to have the attributes of the latest values.
   rt_info->criticality = criticality;
   rt_info->worst_case_execution_time = time;
@@ -1649,7 +1646,6 @@ set_i (TAO_RT_Info_Ex *rt_info,
           ACE_NEW_THROW_EX (tuple_ptr,
                             TAO_RT_Info_Tuple (*rt_info),
                             CORBA::NO_MEMORY ());
-
 
           // Make sure the new tuple is cleaned up if we exit abruptly.
           std::unique_ptr<TAO_RT_Info_Tuple> tuple_auto_ptr (tuple_ptr);
@@ -2261,7 +2257,6 @@ perform_admission_i ()
           throw RtecScheduler::INTERNAL ();
         }
     }
-
 
   // Store the values accumulated by the visitor.
   this->noncritical_utilization_ =

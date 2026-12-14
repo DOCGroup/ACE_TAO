@@ -117,7 +117,6 @@ int TAO::FT_FaultNotifier_i::idle(int &result)
 ////////////////////////////////////////////
 // FT_FaultNotifier_i private methods
 
-
 // TODO: find this a common home
 int TAO::FT_FaultNotifier_i::write_ior()
 {
@@ -283,7 +282,6 @@ int TAO::FT_FaultNotifier_i::init (CORBA::ORB_ptr orb )
     this->poa_->id_to_reference (object_id_.in ());
 
   this->ior_ = this->orb_->object_to_string (this_obj.in ());
-
 
   ////////////////////////////////////////////////
   // Register with coresident Notification Channel

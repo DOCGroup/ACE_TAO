@@ -1427,7 +1427,6 @@ ACEXML_Parser::parse_tokenized_type ()
   return 0;
 }
 
-
 /**
  * AttType    ::=    StringType | TokenizedType | EnumeratedType
  * StringType ::=    'CDATA'
@@ -2063,7 +2062,6 @@ ACEXML_Parser::parse_entity_reference ()
         }
       this->external_entity_++;
     }
-
 
   // [WFC: No Recursion]
   ACEXML_Char* ref_name = replace;

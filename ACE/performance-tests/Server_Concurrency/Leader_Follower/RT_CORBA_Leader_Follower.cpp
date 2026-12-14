@@ -127,7 +127,6 @@ Synchronisers::end_synchronization ()
   return 0;
 }
 
-
 /*******************************************************************/
 
 Leader_Follower_Task::Leader_Follower_Task (Synchronisers &synch)

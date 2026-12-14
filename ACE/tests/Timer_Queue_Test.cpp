@@ -688,7 +688,6 @@ run_main (int argc, ACE_TCHAR *argv[])
                                      tq_stack),
                   -1);
 
-
   // Create the Timer ID array
   ACE_NEW_RETURN (timer_ids,
                   long[max_iterations],

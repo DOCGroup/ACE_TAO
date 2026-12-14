@@ -272,7 +272,6 @@ protected:
   /// The map of RecordId's to LogRecord's
   LOG_RECORD_STORE      rec_map_;
 
-
   /// The administrative state of the log
   DsLogAdmin::AdministrativeState       admin_state_;
 

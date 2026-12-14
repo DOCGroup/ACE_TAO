@@ -549,7 +549,6 @@ int Oid::StrToOid( const char *string, SmiLPOID dstOid, size_t& how_many)
     index++;  // bump the counter
   }
 
-
   // get some space for the real oid
   ACE_NEW_RETURN(dstOid->ptr, SmiUINT32[ index], -1);
   // TODO: make tmp autoptr type delete [] temp to prevent leak
