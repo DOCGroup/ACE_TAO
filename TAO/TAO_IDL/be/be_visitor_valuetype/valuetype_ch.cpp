@@ -12,9 +12,7 @@
 
 #include <cstddef>
 
-// ******************************************************
 // Valuetype visitor for client header
-// ******************************************************
 
 be_visitor_valuetype_ch::be_visitor_valuetype_ch (be_visitor_context *ctx)
   : be_visitor_valuetype (ctx)
@@ -120,7 +118,6 @@ be_visitor_valuetype_ch::visit_valuetype (be_valuetype *node)
   **      2.6) Generate the right throw spec for the AMH ExceptionHolders
   ************************************************************************/
 
-  /****************************************************************/
   // 1) Find out if the ValueType is an AMH_*ExceptionHolder
   bool const is_an_amh_exception_holder = this->is_amh_exception_holder (node);
 
@@ -324,7 +321,6 @@ be_visitor_valuetype_ch::visit_valuetype (be_valuetype *node)
       << "void operator= (" << node->local_name () << " const &);"
       << be_nl;
 
-  /*********************************************************/
   // 2.4
   if (is_an_amh_exception_holder)
     {
@@ -332,7 +328,6 @@ be_visitor_valuetype_ch::visit_valuetype (be_valuetype *node)
           << "::CORBA::Exception *exception;"
           << be_nl;
     }
-  /*********************************************************/
 
   // Map fields to private data (if optimizing).
   if (node->opt_accessor ())

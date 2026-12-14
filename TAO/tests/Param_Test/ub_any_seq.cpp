@@ -13,9 +13,7 @@
 const CORBA::ULong TEST_SEQ_LENGTH = 5;
 const CORBA::ULong NUM_TEST_TYPES = 4;
 
-// ************************************************************************
 //               Test_AnySeq
-// ************************************************************************
 
 Test_AnySeq::Test_AnySeq ()
   : opname_ (CORBA::string_dup ("test_anyseq")),

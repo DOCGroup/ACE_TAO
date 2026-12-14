@@ -12,9 +12,7 @@
 
 #include <string>
 
-// ***********************************************************************
 // Operation visitor for return types in the signature of the operation
-// ***********************************************************************
 
 /**
  * @class be_visitor_operation_rettype

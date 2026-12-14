@@ -9,9 +9,7 @@
 #ifndef _BE_VISITOR_OPERATION_TIE_SS_H_
 #define _BE_VISITOR_OPERATION_TIE_SS_H_
 
-// ***********************************************************************
 // Operation visitor for operation declaration inside the TIE class
-// ***********************************************************************
 
 /**
  * @class be_visitor_operation_tie_ss

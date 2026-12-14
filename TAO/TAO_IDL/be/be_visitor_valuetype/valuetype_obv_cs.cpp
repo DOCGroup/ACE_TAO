@@ -11,9 +11,7 @@
 
 #include "valuetype.h"
 
-// ******************************************************
 // Valuetype visitor for OBV_ class implementation
-// ******************************************************
 
 be_visitor_valuetype_obv_cs::be_visitor_valuetype_obv_cs (
     be_visitor_context *ctx

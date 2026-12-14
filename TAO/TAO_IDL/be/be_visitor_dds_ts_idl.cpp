@@ -6,9 +6,7 @@
  *  @author Jeff Parsons
  */
 
-// ********************************
 // Visitor for DDS type support IDL
-// ********************************
 
 #include "be_visitor_dds_ts_idl.h"
 #include "be_visitor_context.h"

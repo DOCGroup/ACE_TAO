@@ -53,8 +53,6 @@ CD_DECLARE_ENTITY(PushSupplier)
 CD_DECLARE_ENTITY(StructuredPushSupplier)
 CD_DECLARE_ENTITY(SequencePushSupplier)
 
-/***************************************************************************/
-
 class ConnectDisconnect : public Notify_Test_Client
 {
 public:
@@ -123,8 +121,6 @@ protected:
   int suppliers_;
   /// @}
 };
-
-/***************************************************************************/
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

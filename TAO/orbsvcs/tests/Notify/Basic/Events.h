@@ -35,8 +35,6 @@ protected:
   Events * test_client_;
 };
 
-/***************************************************************************/
-
 class Event_StructuredPushSupplier : public TAO_Notify_Tests_StructuredPushSupplier
 {
 public:
@@ -49,8 +47,6 @@ public:
 protected:
   Events* test_client_;
 };
-
-/***************************************************************************/
 
 class Events : public Notify_Test_Client
 {
@@ -110,8 +106,6 @@ private:
   friend class Event_StructuredPushSupplier;
   friend class Event_StructuredPushConsumer;
 };
-
-/***************************************************************************/
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

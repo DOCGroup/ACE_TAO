@@ -132,8 +132,6 @@ TAO_CEC_Reactive_Pulling_Strategy::shutdown ()
   this->adapter_.reactor (nullptr);
 }
 
-// ****************************************************************
-
 TAO_CEC_Pulling_Strategy_Adapter::TAO_CEC_Pulling_Strategy_Adapter (
       TAO_CEC_Reactive_Pulling_Strategy *adaptee)
   :  adaptee_ (adaptee)
@@ -148,8 +146,6 @@ TAO_CEC_Pulling_Strategy_Adapter::handle_timeout (
   this->adaptee_->handle_timeout (tv, arg);
   return 0;
 }
-
-// ****************************************************************
 
 void
 TAO_CEC_Pull_Event::work (TAO_CEC_ProxyPullConsumer *consumer)

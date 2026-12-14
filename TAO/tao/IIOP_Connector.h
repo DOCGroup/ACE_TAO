@@ -32,8 +32,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_IIOP_Endpoint;
 
-// ****************************************************************
-
 /**
  * @class TAO_IIOP_Connector
  *

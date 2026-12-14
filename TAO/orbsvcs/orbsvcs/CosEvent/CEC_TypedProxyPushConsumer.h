@@ -136,8 +136,6 @@ private:
   PortableServer::POA_var default_POA_;
 };
 
-// ****************************************************************
-
 /**
  * @class TAO_CEC_TypedProxyPushConsumer_Guard
  *

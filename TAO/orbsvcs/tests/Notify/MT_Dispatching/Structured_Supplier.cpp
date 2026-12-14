@@ -1,6 +1,4 @@
-// ******************************************************************
 // Include Section
-// ******************************************************************
 
 #include "ace/Get_Opt.h"
 
@@ -17,9 +15,7 @@
 #include "ace/OS_NS_unistd.h"
 #include <memory>
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
 static const unsigned int supplier_max = 32;
 static TAO_Notify_Tests_StructuredPushSupplier* suppliers[supplier_max] = {0};
@@ -27,9 +23,7 @@ static unsigned int supplier_count = 1;
 static int event_count = 1;
 static const ACE_TCHAR *ior_output_file = ACE_TEXT ("supplier.ior");
 
-// ******************************************************************
 // Subroutine Section
-// ******************************************************************
 class sig_i : public POA_sig
 {
 public:
@@ -177,9 +171,7 @@ disconnect_suppliers ()
   }
 }
 
-// ******************************************************************
 // Main Section
-// ******************************************************************
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

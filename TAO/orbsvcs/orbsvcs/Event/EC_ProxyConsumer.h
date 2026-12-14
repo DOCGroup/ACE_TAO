@@ -163,8 +163,6 @@ private:
   virtual PortableServer::ObjectId object_id () = 0;
 };
 
-// ****************************************************************
-
 /**
  * @class TAO_EC_ProxyPushConsumer_Guard
  *

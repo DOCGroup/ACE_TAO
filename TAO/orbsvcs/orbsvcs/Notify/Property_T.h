@@ -78,7 +78,6 @@ protected:
   CORBA::Boolean valid_;
 };
 
-/*******************************************************************************/
 /**
  * @class TAO_Notify_Property_T
  *
@@ -103,7 +102,6 @@ public:
   int set (const CosNotification::PropertyValue &value);
 };
 
-/*******************************************************************************/
 /**
  * @class TAO_Notify_StructProperty_T
  *

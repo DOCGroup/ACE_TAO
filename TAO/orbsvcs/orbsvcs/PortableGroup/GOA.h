@@ -193,8 +193,6 @@ protected:
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 
-// ****************************************************************
-
 #if defined(_MSC_VER)
 #pragma warning(pop)
 #endif /* _MSC_VER */

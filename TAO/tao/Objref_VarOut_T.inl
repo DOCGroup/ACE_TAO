@@ -97,8 +97,6 @@ TAO_Objref_Var_T<T>::reset (T * p)
   this->ptr_ = p;
 }
 
-// ******************************************************
-
 template <typename T>
 ACE_INLINE
 TAO_Objref_Out_T<T>::TAO_Objref_Out_T (T *& p)

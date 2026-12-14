@@ -105,21 +105,15 @@ TAO_CEC_Dispatching_Task::invoke (TAO_CEC_ProxyPushSupplier *proxy,
 }
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
-// ****************************************************************
-
 TAO_CEC_Dispatch_Command::~TAO_CEC_Dispatch_Command ()
 {
 }
-
-// ****************************************************************
 
 int
 TAO_CEC_Shutdown_Task_Command::execute ()
 {
   return -1;
 }
-
-// ****************************************************************
 
 TAO_CEC_Push_Command::~TAO_CEC_Push_Command ()
 {
@@ -132,8 +126,6 @@ TAO_CEC_Push_Command::execute ()
   this->proxy_->push_to_consumer (this->event_);
   return 0;
 }
-
-// ****************************************************************
 
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
 TAO_CEC_Invoke_Command::~TAO_CEC_Invoke_Command ()

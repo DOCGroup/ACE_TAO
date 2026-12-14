@@ -8,10 +8,8 @@
 
 #include "typedef.h"
 
-// ***************************************************************************
 // Typedef visitor for generating Any operator declarations in the client
 // stubs file
-// ***************************************************************************
 
 be_visitor_typedef_any_op_cs::be_visitor_typedef_any_op_cs (
     be_visitor_context *ctx)

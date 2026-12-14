@@ -94,8 +94,6 @@ TAO_Async_Table_Adapter::find_object (IORTable::Locate_ResponseHandler rh,
     }
 }
 
-// ****************************************************************
-
 TAO_Adapter*
 TAO_Async_Table_Adapter_Factory::create (TAO_ORB_Core *oc)
 {

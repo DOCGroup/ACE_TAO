@@ -9,10 +9,8 @@
 
 #include "sequence.h"
 
-// ***************************************************************************
 // Sequence visitor for generating CDR operator declarations in the client
 // stubs file.
-// ***************************************************************************
 
 be_visitor_sequence_cdr_op_cs::be_visitor_sequence_cdr_op_cs (
     be_visitor_context *ctx

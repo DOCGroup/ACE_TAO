@@ -204,8 +204,6 @@ private:
   TAO_EC_Event_Initializer event_initializer_;
 };
 
-// ************************************************************
-
 class TAO_RTEvent_Export ACE_SupplierQOS_Factory
 {
 public:

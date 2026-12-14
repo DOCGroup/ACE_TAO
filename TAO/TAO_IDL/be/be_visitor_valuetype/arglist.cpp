@@ -9,11 +9,9 @@
 
 #include "valuetype.h"
 
-// ************************************************************
 //   Operation visitor to generate the argument list.
 //   We have separated code generation for this from the 4 main
 //   visitors to avoid code duplication and tight coupling.
-// ************************************************************
 
 be_visitor_obv_operation_arglist::be_visitor_obv_operation_arglist (
     be_visitor_context *ctx

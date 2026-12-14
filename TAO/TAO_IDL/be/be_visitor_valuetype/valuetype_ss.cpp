@@ -9,9 +9,7 @@
 #include "valuetype.h"
 #include "nr_extern.h"
 
-// ************************************************************
 // Interface visitor for server skeletons.
-// ************************************************************
 
 be_visitor_valuetype_ss::be_visitor_valuetype_ss (be_visitor_context *ctx)
   : be_visitor_valuetype (ctx)

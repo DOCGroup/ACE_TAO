@@ -7,8 +7,6 @@
 #include "orbsvcs/Event/EC_ProxyConsumer.h" // @@ MSVC 6 bug
 
 
-// ****************************************************************
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_EC_Trivial_Supplier_Filter::
@@ -77,8 +75,6 @@ TAO_EC_Trivial_Supplier_Filter::_decr_refcnt ()
 {
   return 1;
 }
-
-// ****************************************************************
 
 TAO_EC_Trivial_Supplier_Filter_Builder::
   TAO_EC_Trivial_Supplier_Filter_Builder (TAO_EC_Event_Channel_Base *ec)

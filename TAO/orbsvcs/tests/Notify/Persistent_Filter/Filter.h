@@ -149,7 +149,6 @@ class FilterClient
   /// @}
 };
 
-/*****************************************************************/
 /**
  * @class Filter_StructuredPushConsumer
  *
@@ -200,8 +199,6 @@ protected:
   virtual void disconnect_structured_push_consumer ();
 };
 
-/*****************************************************************/
-
  /**
   * @class Filter_StructuredPushSupplier
   *
@@ -247,8 +244,6 @@ protected:
   // = StructuredPushSupplier method
   virtual void disconnect_structured_push_supplier ();
 };
-
-/***************************************************************************/
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

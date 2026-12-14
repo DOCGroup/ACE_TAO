@@ -9,9 +9,7 @@
 #include "exception.h"
 #include "be_visitor_typecode/typecode_defn.h"
 
-// ***************************************************************************
 // For client stubs.
-// ***************************************************************************
 
 be_visitor_exception_cs::be_visitor_exception_cs (be_visitor_context *ctx)
   : be_visitor_exception (ctx)

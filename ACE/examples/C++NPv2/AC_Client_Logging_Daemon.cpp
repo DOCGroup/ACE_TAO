@@ -134,8 +134,6 @@ public:
   //virtual int resume ();
 };
 
-/******************************************************/
-
 #if !defined (FLUSH_TIMEOUT)
 #define FLUSH_TIMEOUT 120 /* 120 seconds == 2 minutes. */
 #endif /* FLUSH_TIMEOUT */
@@ -240,8 +238,6 @@ int AC_Output_Handler::send (ACE_Message_Block *chunk[], size_t &count) {
   return result;
 }
 
-/******************************************************/
-
 int AC_Input_Handler::open (void *) {
   ACE_HANDLE handle = peer ().get_handle ();
   if (reactor ()->register_handler
@@ -290,8 +286,6 @@ int AC_Input_Handler::handle_close (ACE_HANDLE handle,
   return ACE_OS::closesocket (handle);
 }
 
-/********************************************************/
-
 int AC_CLD_Acceptor::make_svc_handler (AC_Input_Handler *&sh)
 { sh = &input_handler_; return 0; }
 
@@ -302,8 +296,6 @@ int AC_CLD_Acceptor::handle_close (ACE_HANDLE,
   input_handler_.close ();
   return 0;
 }
-
-/*******************************************************/
 
 #if !defined (CLD_CERTIFICATE_FILENAME)
 #  define CLD_CERTIFICATE_FILENAME "cld-cert.pem"
@@ -385,8 +377,6 @@ int AC_CLD_Connector::reconnect () {
   }
   return i == MAX_RETRIES ? -1 : 0;
 }
-
-/******************************************************/
 
 int AC_Client_Logging_Daemon::init
       (int argc, ACE_TCHAR *argv[]) {

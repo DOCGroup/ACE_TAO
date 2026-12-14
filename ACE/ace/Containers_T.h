@@ -1893,15 +1893,13 @@ private:
                    ACE_DNode<T> **new_position);
 
   /**
-   * Looks for first occurrence of @a item in the ordered set, using the
-   * passed starting position as a hint: if there is such an instance, it
-   * updates the new_position pointer to point to this node and returns 0;
-   * if there is no such node, then if there is a node before where the
-   * item would have been, it updates the new_position pointer to point
-   * to this node and returns -1; if there is no such node, then if there
-   * is a node after where the item would have been, it updates the
-   * new_position pointer to point to this node (or 0 if there is no such
-   * node) and returns 1;
+   * Locate @a item using @a start_position as a hint.
+   * @param item Value to search for.
+   * @param start_position Node at which to start, or nullptr to start at the head.
+   * @param[out] new_position Node where the search stopped, or nullptr for an empty set.
+   * @retval 0 The node compares equal to @a item.
+   * @retval -1 The node precedes @a item.
+   * @retval 1 The node follows @a item, or the set is empty.
    */
   int locate (const T &item, ACE_DNode<T> *start_position,
               ACE_DNode<T> *&new_position) const;
@@ -1924,8 +1922,6 @@ private:
   /// Allocation strategy of the set.
   ACE_Allocator *allocator_;
 };
-
-// ****************************************************************
 
 /**
  * @class ACE_Array
@@ -2005,20 +2001,10 @@ public:
   /// @name Compare operators
   /// @{
 
-  ///Equality comparison operator.
-  /**
-   * Compare this array with {s} for equality.  Two arrays are equal
-   * if their {size}'s are equal and all the elements from 0 .. {size}
-   * are equal.
-   */
+  /// @return true if this array and @a s have the same size and equal elements in order.
   bool operator== (const ACE_Array<T> &s) const;
 
-  ///Inequality comparison operator.
-  /**
-   * Compare this array with {s} for inequality such that {*this} !=
-   * {s} is always the complement of the boolean return value of
-   * {*this} == {s}.
-   */
+  /// @return true if this array and @a s differ in size or in any corresponding element.
   bool operator!= (const ACE_Array<T> &s) const;
   /// @}
 };

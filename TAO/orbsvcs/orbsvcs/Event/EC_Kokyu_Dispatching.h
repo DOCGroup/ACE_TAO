@@ -84,8 +84,6 @@ private:
   int disp_sched_scope_;
 };
 
-// ****************************************************************
-
 class TAO_RTKokyuEvent_Export TAO_EC_Kokyu_Shutdown_Command : public Kokyu::Dispatch_Command
 {
 public:
@@ -99,8 +97,6 @@ protected:
   //Protected so can't be put on stack; must be dynamically allocated
   virtual ~TAO_EC_Kokyu_Shutdown_Command () override;
 };
-
-// ****************************************************************
 
 class TAO_RTKokyuEvent_Export TAO_EC_Kokyu_Push_Command : public Kokyu::Dispatch_Command
 {

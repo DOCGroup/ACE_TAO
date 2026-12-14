@@ -27,8 +27,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_EC_Event_Channel_Base;
 class TAO_EC_ProxyPushSupplier_Set;
 
-// ****************************************************************
-
 /**
  * @class TAO_EC_Trivial_Supplier_Filter
  *
@@ -63,8 +61,6 @@ private:
   /// The event channel, used to locate the set of consumers.
   TAO_EC_Event_Channel_Base *event_channel_;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_EC_Trivial_Supplier_Filter_Builder

@@ -9,9 +9,7 @@
 #include "helper.h"
 #include "ub_string.h"
 
-// ************************************************************************
 //               Test_Unbounded_String
-// ************************************************************************
 
 Test_Unbounded_String::Test_Unbounded_String ()
   : opname_ (CORBA::string_dup ("test_unbounded_string")),

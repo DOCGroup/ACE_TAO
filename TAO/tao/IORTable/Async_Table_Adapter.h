@@ -47,8 +47,6 @@ private:
   TAO_Async_Table_Adapter &operator= (TAO_Async_Table_Adapter &&) = delete;
 };
 
-// ****************************************************************
-
 class TAO_Async_IORTable_Export TAO_Async_Table_Adapter_Factory :
   public TAO_Table_Adapter_Factory
 {

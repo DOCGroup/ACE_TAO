@@ -77,9 +77,7 @@ private:
   int total_r_;
 };
 
-// *******************************************
 //   Client
-// *******************************************
 
 class Client : public ACE_Service_Handler
 {

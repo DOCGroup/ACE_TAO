@@ -9,9 +9,7 @@
 #ifndef _BE_VISITOR_OPERATION_OPERATION_SS_H_
 #define _BE_VISITOR_OPERATION_OPERATION_SS_H_
 
-// ************************************************************
 // Operation visitor for server skeletons
-// ************************************************************
 
 /**
  * @class be_visitor_operation_ss

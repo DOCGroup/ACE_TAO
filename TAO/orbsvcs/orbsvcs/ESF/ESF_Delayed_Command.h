@@ -53,8 +53,6 @@ private:
   Object *object_;
 };
 
-// ****************************************************************
-
 /**
  * @class TAO_ESF_Reconnected_Command
  *
@@ -89,8 +87,6 @@ private:
   /// The argument
   Object *object_;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_ESF_Disconnected_Command
@@ -127,8 +123,6 @@ private:
   /// The argument
   Object *object_;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_ESF_Shutdown_Command

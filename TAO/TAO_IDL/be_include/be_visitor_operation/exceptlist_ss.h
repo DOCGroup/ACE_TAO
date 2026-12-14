@@ -10,10 +10,8 @@
 #ifndef _BE_VISITOR_OPERATION_EXCEPTIONLIST_SS_H_
 #define _BE_VISITOR_OPERATION_EXCEPTIONLIST_SS_H_
 
-// ***************************************************************************
 // Visitor for generating the user exception TypeCode list used by the
 // skeletons.
-// ***************************************************************************
 
 /**
  * @class be_visitor_operation_exceptlist_ss

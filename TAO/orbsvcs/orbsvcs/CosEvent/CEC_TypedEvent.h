@@ -17,8 +17,6 @@
 #include "tao/CORBA_String.h"
 #include "tao/CORBA_methods.h"
 
-// ****************************************************************
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**

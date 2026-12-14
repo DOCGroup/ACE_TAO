@@ -48,9 +48,7 @@ namespace
 // In both cases the context will hold sufficient information to indicate that
 // the operation node is really an attribute node.
 
-// *************************************************************************
 // primary visitor for "attribute". The context state decides the next state
-// *************************************************************************
 
 be_visitor_attribute::be_visitor_attribute (be_visitor_context *ctx)
   : be_visitor_decl (ctx)

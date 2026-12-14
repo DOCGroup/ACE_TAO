@@ -9,9 +9,7 @@
 #include "operation.h"
 #include "be_interface.h"
 
-// ******************************************************
 // Primary visitor for "operation" in client header.
-// ******************************************************
 
 be_visitor_operation_ch::be_visitor_operation_ch (be_visitor_context *ctx)
   : be_visitor_operation (ctx)

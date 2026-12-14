@@ -62,8 +62,6 @@ TAO_END_VERSIONED_NAMESPACE_DECL
 
 #endif
 
-// ****************************************************************
-
 #if defined (__ACE_INLINE__)
 # include "tao/PortableServer/Regular_POA.inl"
 #endif /* __ACE_INLINE__ */

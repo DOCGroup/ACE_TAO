@@ -56,10 +56,8 @@ be_visitor_union_branch_public_reset_cs::requires_reset (be_type *node)
       || dynamic_cast<be_union_fwd*> (node) != nullptr;
 }
 
-// *****************************************************
 //  visitor for union_branch in the client
 //  stubs file for the reset method
-// *****************************************************
 
 be_visitor_union_branch_public_reset_cs::
 be_visitor_union_branch_public_reset_cs (be_visitor_context *ctx)

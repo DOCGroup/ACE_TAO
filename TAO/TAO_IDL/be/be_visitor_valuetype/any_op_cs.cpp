@@ -9,10 +9,8 @@
 
 #include "valuetype.h"
 
-// ***************************************************************************
 // Valuetype visitor for generating Any operator declarations in the client
 // stubs file
-// ***************************************************************************
 
 be_visitor_valuetype_any_op_cs::be_visitor_valuetype_any_op_cs (
     be_visitor_context *ctx

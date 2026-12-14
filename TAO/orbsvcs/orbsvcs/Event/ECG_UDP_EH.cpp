@@ -83,5 +83,3 @@ TAO_ECG_UDP_EH::handle_input (ACE_HANDLE)
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
-// ****************************************************************

@@ -12,9 +12,7 @@
 const CORBA::ULong MAX_DEPTH = 5;
 const CORBA::ULong MAX_SEQ_LENGTH = 3;
 
-// ************************************************************************
 //               Test_Recursive_Struct
-// ************************************************************************
 
 Test_Recursive_Struct::Test_Recursive_Struct ()
   : opname_ (CORBA::string_dup ("test_recursive_struct"))

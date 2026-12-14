@@ -133,8 +133,6 @@ private:
 #endif /* TAO_HAS_CORBA_MESSAGING */
 };
 
-// ****************************************************************
-
 class TAO_EC_Ping_Supplier : public TAO_ESF_Worker<TAO_EC_ProxyPushConsumer>
 {
 public:

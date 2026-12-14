@@ -39,8 +39,6 @@ public:
   virtual TAO_Notify_Method_Request_Queueable* copy () = 0;
 };
 
-/***********************************************************************/
-
 /**
  * @class TAO_Notify_Method_Request_Queueable
  *

@@ -9,9 +9,7 @@
 #include "helper.h"
 #include "multdim_array.h"
 
-// ************************************************************************
 //               Test_Multdim_Array
-// ************************************************************************
 
 Test_Multdim_Array::Test_Multdim_Array ()
   : opname_ (CORBA::string_dup ("test_multdim_array")),

@@ -8,9 +8,7 @@
 
 #include "valuetype.h"
 
-// **********************************************
 //  Visitor for field in the client header file.
-// **********************************************
 
 be_visitor_valuetype_field_cdr_ch::be_visitor_valuetype_field_cdr_ch (
     be_visitor_context *ctx

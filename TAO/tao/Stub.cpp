@@ -402,7 +402,6 @@ TAO_Stub::forward_back_one ()
 // routines need only ensure that the data being passed in is not
 // being modified by any other thread.
 //
-// ****************************************************************
 
 #if (TAO_HAS_CORBA_MESSAGING == 1)
 

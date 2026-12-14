@@ -37,7 +37,6 @@ private:
   // Mechanism for synchronization with other worker threads.
 };
 
-// ****************************************************************
 const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
 int iterations = 100;
 CORBA::Short priority1 = -1;
@@ -331,8 +330,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   return 0;
 }
-
-// ****************************************************************
 
 Worker_Thread::Worker_Thread (CORBA::ORB_ptr orb,
                               Test_ptr server,

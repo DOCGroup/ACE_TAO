@@ -518,10 +518,6 @@ ACE_Token_Handler::abandon (int send_error)
     return -1;
 }
 
-// ************************************************************
-// ************************************************************
-// ************************************************************
-
 ACE_TS_Mutex::ACE_TS_Mutex (const ACE_TCHAR *name,
                             ACE_Token_Handler *th)
 : ACE_Local_Mutex (name, 0, 1), // The 1 is debug.
@@ -563,8 +559,6 @@ ACE_TS_Mutex::clone () const
   ACE_NEW_RETURN (temp, ACE_TS_Mutex (*this), 0);
   return temp;
 }
-
-// ************************************************************
 
 ACE_TS_RLock::ACE_TS_RLock (const ACE_TCHAR *name,
                             ACE_Token_Handler *th)
@@ -608,8 +602,6 @@ ACE_TS_RLock::clone () const
   ACE_NEW_RETURN (temp, ACE_TS_RLock (*this), 0);
   return temp;
 }
-
-// ************************************************************
 
 ACE_TS_WLock::ACE_TS_WLock (const ACE_TCHAR *name,
                             ACE_Token_Handler *th)

@@ -17,8 +17,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return channel.run (argc, argv);
 }
 
-// ****************************************************************
-
 EC::EC ()
 {
 }

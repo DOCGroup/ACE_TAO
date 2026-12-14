@@ -17,8 +17,6 @@
 #include "tao/Versioned_Namespace.h"
 #include "ace/CDR_Stream.h"
 
-// ****************************************************************
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**

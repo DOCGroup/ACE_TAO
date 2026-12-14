@@ -9,9 +9,7 @@
 #include "helper.h"
 #include "objref.h"
 
-// ************************************************************************
 //               Test_ObjRef
-// ************************************************************************
 
 Test_ObjRef::Test_ObjRef ()
   : opname_ (CORBA::string_dup ("test_objref"))

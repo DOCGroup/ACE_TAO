@@ -10,10 +10,6 @@
 #include "WUCS4_UTF16.h"
 #include "ace/OS_Memory.h"
 
-// ****************************************************************
-
-// ****************************************************************
-
 // @@ TODO: Find a better home for these definition
 // Note: unlike the UNICODE standard we define these as
 // half-closed ranges i.e.

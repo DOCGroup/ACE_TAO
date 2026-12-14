@@ -9,9 +9,7 @@
 #ifndef _BE_VISITOR_OPERATION_OPERATION_SMART_PROXY_CS_H_
 #define _BE_VISITOR_OPERATION_OPERATION_SMART_PROXY_CS_H_
 
-// ************************************************************
 // Operation visitor for client stubs
-// ************************************************************
 
 /**
  * @class be_visitor_operation_smart_proxy_cs

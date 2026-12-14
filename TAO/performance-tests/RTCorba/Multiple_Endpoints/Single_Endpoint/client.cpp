@@ -55,8 +55,6 @@ private:
   ACE_Barrier *after_connection_;
 };
 
-// ****************************************************************
-
 const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
 int nthreads = 0;
 int niterations = 1000;
@@ -223,8 +221,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   return 0;
 }
-
-// ****************************************************************
 
 Client::Client ()
 {

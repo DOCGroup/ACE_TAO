@@ -140,12 +140,10 @@ disable_signal (int sigmin, int sigmax)
   return 0;
 }
 
-// *************************************************************
 //  MyTask is ACE_Task resposible for :
 //  1. creation and deletion of
 //     Proactor and Proactor thread pool
 //  2. running Proactor event loop
-// *************************************************************
 
 /**
  * @class MyTask
@@ -613,7 +611,6 @@ private:
   TestData *tester_;
 };
 
-// *************************************************************
 Acceptor::Acceptor (TestData *tester)
   : tester_ (tester)
 {
@@ -630,7 +627,6 @@ Acceptor::make_handler ()
   return this->tester_->server_up ();
 }
 
-// ***************************************************
 Server::Server ()
 {
   ACE_ERROR ((LM_ERROR, ACE_TEXT ("Shouldn't use this constructor!\n")));
@@ -1030,9 +1026,7 @@ Server::handle_write_stream (const ACE_Asynch_Write_Stream::Result &result)
   delete this;
 }
 
-// *******************************************
 //  Connector
-// *******************************************
 
 class Connector : public ACE_Asynch_Connector<Client>
 {
@@ -1048,8 +1042,6 @@ public:
 private:
   TestData *tester_;
 };
-
-// *************************************************************
 
 Connector::Connector (TestData *tester)
   : tester_ (tester)
@@ -1731,9 +1723,7 @@ Client::handle_read_stream (const ACE_Asynch_Read_Stream::Result &result)
   delete this;
 }
 
-// *************************************************************
 //   Configuration helpers
-// *************************************************************
 int
 print_usage (int /* argc */, ACE_TCHAR *argv[])
 {

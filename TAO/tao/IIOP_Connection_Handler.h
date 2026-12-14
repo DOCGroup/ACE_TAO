@@ -37,8 +37,6 @@ namespace IIOP
   class ListenPointList;
 }
 
-// ****************************************************************
-
 /**
  * @class TAO_IIOP_Connection_Handler
  *

@@ -29,8 +29,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return driver.run (argc, argv);
 }
 
-// ****************************************************************
-
 ECT_Throughput::ECT_Throughput ()
   : n_consumers_ (1),
     n_suppliers_ (1),

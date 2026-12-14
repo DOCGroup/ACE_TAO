@@ -9,9 +9,7 @@
 #include "helper.h"
 #include "ub_array_seq.h"
 
-// ************************************************************************
 //               Test_Array_Sequence
-// ************************************************************************
 
 Test_Array_Sequence::Test_Array_Sequence ()
   : opname_ (CORBA::string_dup ("test_array_sequence")),

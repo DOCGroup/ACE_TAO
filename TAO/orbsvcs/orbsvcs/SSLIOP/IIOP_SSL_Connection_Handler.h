@@ -48,8 +48,6 @@ namespace TAO
     ~IIOP_SSL_Connection_Handler () override;
   };
 
-  // ****************************************************************
-
   /**
    * @class Null_SSL_State_Guard
    *

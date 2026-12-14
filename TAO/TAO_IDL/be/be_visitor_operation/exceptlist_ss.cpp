@@ -9,9 +9,7 @@
 
 #include "operation.h"
 
-// ****************************************************************************
 // visitor to generate the exception list for operations (skeleton/server_side)
-// ****************************************************************************
 
 be_visitor_operation_exceptlist_ss::be_visitor_operation_exceptlist_ss (
     be_visitor_context *ctx

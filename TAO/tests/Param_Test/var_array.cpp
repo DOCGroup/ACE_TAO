@@ -9,9 +9,7 @@
 #include "helper.h"
 #include "var_array.h"
 
-// ************************************************************************
 //               Test_Var_Array
-// ************************************************************************
 
 Test_Var_Array::Test_Var_Array ()
   : opname_ (CORBA::string_dup ("test_var_array")),

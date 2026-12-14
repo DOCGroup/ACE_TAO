@@ -8,9 +8,7 @@
 
 #include "typedef.h"
 
-// ******************************************************
 // Typedef visitor for client stubs
-// ******************************************************
 
 be_visitor_typedef_cs::be_visitor_typedef_cs (be_visitor_context *ctx)
   : be_visitor_typedef (ctx)

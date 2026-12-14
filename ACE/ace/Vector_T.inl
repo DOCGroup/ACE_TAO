@@ -67,8 +67,6 @@ ACE_Vector<T, DEFAULT_SIZE>::swap (ACE_Vector &rhs)
   std::swap (this->curr_max_size_, rhs.curr_max_size_);
 }
 
-// ****************************************************************
-
 template <class T, size_t DEFAULT_SIZE> ACE_INLINE void
 ACE_Vector_Iterator<T, DEFAULT_SIZE>::dump () const
 {

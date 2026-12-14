@@ -8,9 +8,7 @@
 
 #include "operation.h"
 
-// ******************************************************
 // Primary visitor for "operation" in client header.
-// ******************************************************
 
 be_visitor_operation_smart_proxy_ch::be_visitor_operation_smart_proxy_ch (
     be_visitor_context *ctx)

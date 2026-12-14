@@ -8,9 +8,7 @@
 
 #include "valuetype.h"
 
-// **************************************************
 // Valuetype visitor for client inline.
-// **************************************************
 
 be_visitor_valuetype_ci::be_visitor_valuetype_ci (be_visitor_context *ctx)
   : be_visitor_valuetype (ctx)

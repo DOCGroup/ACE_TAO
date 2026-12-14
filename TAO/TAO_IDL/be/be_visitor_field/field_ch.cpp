@@ -12,9 +12,7 @@
 #include "be_visitor_map/map_ch.h"
 #include "nr_extern.h"
 
-// **********************************************
 //  Visitor for field in the client header file.
-// **********************************************
 
 be_visitor_field_ch::be_visitor_field_ch (be_visitor_context *ctx)
   : be_visitor_decl (ctx)

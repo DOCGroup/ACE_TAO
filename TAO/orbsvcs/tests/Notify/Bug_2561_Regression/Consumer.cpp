@@ -1,6 +1,4 @@
-// ******************************************************************
 // Include Section
-// ******************************************************************
 
 #include "Notify_Push_Consumer.h"
 #include "goC.h"
@@ -9,17 +7,13 @@
 #include "ace/Get_Opt.h"
 #include "ace/Argv_Type_Converter.h"
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
 static const ACE_TCHAR* ior = ACE_TEXT ("file://supplier.ior");
 static Notify_Sequence_Push_Consumer* consumer_1;
 static bool go = false;
 
-// ******************************************************************
 // Subroutine Section
-// ******************************************************************
 
 class Consumer_Client : public Notify_Test_Client
 {
@@ -86,9 +80,7 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
   consumer_1->_connect (admin);
 }
 
-// ******************************************************************
 // Main Section
-// ******************************************************************
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR* argv[])

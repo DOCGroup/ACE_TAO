@@ -40,8 +40,6 @@ ACE_Thread_Semaphore::ACE_Thread_Semaphore (unsigned int count,
 // ACE_TRACE ("ACE_Thread_Semaphore::ACE_Thread_Semaphore");
 }
 
-/*****************************************************************************/
-
 ACE_Thread_Semaphore *
 ACE_Malloc_Lock_Adapter_T<ACE_Thread_Semaphore>::operator () (const ACE_TCHAR *name)
 {

@@ -40,8 +40,6 @@ private:
   TARGET *target_;
 };
 
-// ************************************************************
-
 /**
  * @class ACE_PushSupplier_Adapter
  *

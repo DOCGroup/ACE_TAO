@@ -1044,8 +1044,6 @@ ACE_WFMO_Reactor_Handler_Repository::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-/************************************************************/
-
 int
 ACE_WFMO_Reactor::work_pending (const ACE_Time_Value &)
 {

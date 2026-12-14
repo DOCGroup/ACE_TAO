@@ -257,8 +257,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return invalid_exception;
 }
 
-// ****************************************************************
-
 Client::Client (A::AMI_Test_ptr server,
                 int niterations)
   : ami_test_var_ (A::AMI_Test::_duplicate (server))

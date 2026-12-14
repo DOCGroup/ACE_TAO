@@ -198,8 +198,6 @@ ACE_IBM1047_ISO8859::write_char_array (ACE_OutputCDR& out,
   return 0;
 }
 
-// ****************************************************************
-
 ACE_CDR::ULong
 ACE_ISO8859_IBM1047::ncs ()
 {

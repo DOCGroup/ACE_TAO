@@ -131,8 +131,6 @@ public:
   virtual int visit (ACE_Mailto_Addr*);
 };
 
-// ****************************************************************
-
 /**
  * @class ACE_HTTP_Addr
  *
@@ -232,8 +230,6 @@ private:
   ACE_TCHAR *query_;
 };
 
-// ****************************************************************
-
 /**
  * @class ACE_FTP_Addr
  *
@@ -315,8 +311,6 @@ private:
   /// The other components.
   ACE_TCHAR *path_;
 };
-
-// ****************************************************************
 
 /**
  * @class ACE_Mailto_Addr

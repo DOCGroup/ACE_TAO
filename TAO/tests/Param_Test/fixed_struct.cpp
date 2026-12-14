@@ -9,9 +9,7 @@
 #include "helper.h"
 #include "fixed_struct.h"
 
-// ************************************************************************
 //               Test_Fixed_Struct
-// ************************************************************************
 
 Test_Fixed_Struct::Test_Fixed_Struct ()
   : opname_ (CORBA::string_dup ("test_fixed_struct"))

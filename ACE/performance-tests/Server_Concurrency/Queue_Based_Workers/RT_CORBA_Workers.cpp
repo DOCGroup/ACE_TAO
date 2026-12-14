@@ -135,8 +135,6 @@ Synchronisers::end_synchronization ()
   return 0;
 }
 
-/*******************************************************************/
-
 Worker_Task::Worker_Task (Message_Queue *mq,
                           Synchronisers &synch)
   : ACE_Task<ACE_MT_SYNCH> (0, mq),
@@ -248,8 +246,6 @@ Worker_Task::processed ()
   return this->messages_processed_;
 }
 
-/*******************************************************************/
-
 Input_Task::Input_Task (Message_Queue *mq,
                         Synchronisers &synch)
   : ACE_Task<ACE_MT_SYNCH> (0, mq),
@@ -329,8 +325,6 @@ Input_Task::svc ()
   return 0;
 }
 
-/*******************************************************************/
-
 Output_Task::Output_Task (Message_Queue *mq,
                           Synchronisers &synch)
   : ACE_Task<ACE_MT_SYNCH> (0, mq),
@@ -388,8 +382,6 @@ Output_Task::put (ACE_Message_Block *mb, ACE_Time_Value *)
   return this->putq (mb);
 }
 
-/*******************************************************************/
-
 static int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
@@ -429,7 +421,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-/*******************************************************************/
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

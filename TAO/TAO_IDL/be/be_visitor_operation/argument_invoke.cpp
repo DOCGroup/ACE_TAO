@@ -10,9 +10,7 @@
 
 #include "operation.h"
 
-// ************************************************************
 // operation visitor to handle the passing of arguments to the CDR operators
-// ************************************************************
 
 be_visitor_operation_argument_invoke::be_visitor_operation_argument_invoke (
     be_visitor_context

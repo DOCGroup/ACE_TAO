@@ -9,9 +9,7 @@
 #include "helper.h"
 #include "ub_struct_seq.h"
 
-// ************************************************************************
 //               Test_Struct_Sequence
-// ************************************************************************
 
 Test_Unbounded_Struct_Sequence::Test_Unbounded_Struct_Sequence (
   void)

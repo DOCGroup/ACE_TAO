@@ -13,9 +13,7 @@
 #include "be_visitor_structure/structure_cs.h"
 #include "be_visitor_union/union_cs.h"
 
-// **********************************************
 //  Visitor for field in the client stubs file.
-// **********************************************
 
 be_visitor_field_cs::be_visitor_field_cs (be_visitor_context *ctx)
   : be_visitor_decl (ctx)

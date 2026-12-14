@@ -23,8 +23,6 @@
 extern IBM1047_ISO8859_Export char to_IBM1047[257];
 extern IBM1047_ISO8859_Export char from_IBM1047[257];
 
-// ****************************************************************
-
 /**
  * @class IBM1047_ISO8859
  *

@@ -9,10 +9,8 @@
 
 #include "root.h"
 
-// ***************************************************************************
 // Root visitor for generating Any operator declarations in the client header
 // and stub
-// ***************************************************************************
 
 be_visitor_root_any_op::be_visitor_root_any_op (be_visitor_context *ctx)
   : be_visitor_root (ctx)

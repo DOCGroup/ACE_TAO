@@ -59,8 +59,6 @@ protected:
   char const *name_;
 };
 
-// ****************************************************************
-
 /**
  * @class CEC_Pull_Counting_Consumer
  *
@@ -104,8 +102,6 @@ protected:
   /// The name
   char const *name_;
 };
-
-// ****************************************************************
 
 class CEC_Test_Export CEC_Counting_Consumer_Task : public ACE_Task_Base
 {

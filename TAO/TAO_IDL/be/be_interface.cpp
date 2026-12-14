@@ -561,8 +561,6 @@ be_interface::gen_var_out_seq_decls ()
   this->var_out_seq_decls_gen_ = true;
 }
 
-// ****************************************************************
-
 TAO_IDL_Inheritance_Hierarchy_Worker::~TAO_IDL_Inheritance_Hierarchy_Worker () = default;
 
 class TAO_IDL_Gen_OpTable_Worker
@@ -1432,8 +1430,6 @@ be_interface::gen_member_ostream_operator (TAO_OutStream *os,
   *os << instance_name << (accessor ? " ()" : ".in ()");
 }
 
-// ****************************************************************
-
 be_code_emitter_wrapper::be_code_emitter_wrapper (
       be_interface::tao_code_emitter emitter)
   : emitter_ (emitter)
@@ -1449,8 +1445,6 @@ be_code_emitter_wrapper::emit (be_interface *derived_interface,
                          base_interface,
                          output_stream);
 }
-
-// ****************************************************************
 
 // Template method that traverses the inheritance graph in a breadth-first
 // style. The actual work on each element in the inheritance graph is carried

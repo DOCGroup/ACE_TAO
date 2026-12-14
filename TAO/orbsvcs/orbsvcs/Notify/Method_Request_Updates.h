@@ -46,8 +46,6 @@ public:
   int execute () override;
 };
 
-/*****************************************************************************/
-
 using TAO_Notify_Method_Request_Updates_No_Copy_Base =
   TAO_Notify_Method_Request_Updates_T<const TAO_Notify_EventTypeSeq&,
                                       TAO_Notify_Proxy *,

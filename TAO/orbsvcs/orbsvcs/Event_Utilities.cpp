@@ -154,7 +154,6 @@ ACE_ConsumerQOS_Factory::debug (const RtecEventChannelAdmin::ConsumerQOS& qos)
   ORBSVCS_DEBUG ((LM_DEBUG, "}\n"));
 }
 
-// ************************************************************
 ACE_SupplierQOS_Factory::
     ACE_SupplierQOS_Factory (TAO_EC_Event_Initializer initializer,
                              CORBA::ULong qos_max_len)

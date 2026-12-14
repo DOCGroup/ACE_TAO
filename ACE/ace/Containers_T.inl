@@ -253,8 +253,6 @@ ACE_Ordered_MultiSet<T>::size () const
   return this->cur_size_;
 }
 
-// ****************************************************************
-
 template <class T> ACE_INLINE
 ACE_Array<T>::ACE_Array (size_t size,
                          ACE_Allocator *alloc)
@@ -296,10 +294,6 @@ ACE_Array<T>::operator!= (const ACE_Array<T> &s) const
 {
   return !(*this == s);
 }
-
-// ****************************************************************
-
-// ****************************************************************
 
 template <class T> ACE_INLINE void
 ACE_DLList<T>::operator= (const ACE_DLList<T> &l)

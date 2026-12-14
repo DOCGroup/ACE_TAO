@@ -11,8 +11,6 @@ namespace TAO
 {
   Transport_Queueing_Strategy::~Transport_Queueing_Strategy () = default;
 
-// ****************************************************************
-
   bool
   Flush_Transport_Queueing_Strategy::must_queue (bool) const
   {

@@ -150,7 +150,6 @@ private:
   /// Manages our connection to Consumer Proxy.
   Consumer_Proxy_Disconnect consumer_proxy_disconnect_;
 };
-// **************************************************************************
 
 Heartbeat_Application::Timeout_Handler::
 Timeout_Handler (Heartbeat_Application* r)
@@ -165,8 +164,6 @@ handle_timeout (const ACE_Time_Value& tv,
 {
   return this->receiver_->handle_timeout (tv, act);
 }
-
-// **************************************************************************
 
 Heartbeat_Application::Heartbeat_Application ()
   : initialized_ (0)

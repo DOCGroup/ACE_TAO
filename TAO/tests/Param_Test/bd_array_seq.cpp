@@ -11,9 +11,7 @@
 
 const CORBA::ULong MAX_ARRAYSEQ_LEN = 1;
 
-// ************************************************************************
 //               Test_Bounded_Array_Sequence
-// ************************************************************************
 
 Test_Bounded_Array_Sequence::Test_Bounded_Array_Sequence ()
   : opname_ (CORBA::string_dup ("test_bounded_array_sequence")),

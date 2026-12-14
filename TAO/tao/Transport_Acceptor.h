@@ -44,8 +44,6 @@ namespace TAO
   class ObjectKey;
 }
 
-// ****************************************************************
-
 /// The TAO-specific OMG assigned value for the TAG_ORB_TYPE tagged
 /// component.
 /**
@@ -54,8 +52,6 @@ namespace TAO
  * types later.
  */
 const CORBA::ULong TAO_ORB_TYPE = 0x54414f00U;
-
-// ****************************************************************
 
 /**
  * @class TAO_Acceptor

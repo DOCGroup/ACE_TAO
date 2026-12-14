@@ -47,8 +47,6 @@ protected:
   };
 };
 
-// ****************************************************************
-
 class ACE_ETCL_Export ETCL_Literal_Constraint
   : public ETCL_Constraint
 {
@@ -144,8 +142,6 @@ protected:
   Literal_Type type_;
 };
 
-// ****************************************************************
-
 class ACE_ETCL_Export ETCL_Identifier : public ETCL_Constraint
 {
 public:
@@ -161,8 +157,6 @@ private:
   /// The value
   ACE_CString string_;
 };
-
-// ****************************************************************
 
 class ACE_ETCL_Export ETCL_Union_Value : public ETCL_Constraint
 {

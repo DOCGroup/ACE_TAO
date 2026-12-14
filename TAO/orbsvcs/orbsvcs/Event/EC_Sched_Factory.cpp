@@ -166,8 +166,6 @@ TAO_EC_Sched_Factory::fini ()
   return 0;
 }
 
-// ****************************************************************
-
 TAO_EC_Dispatching*
 TAO_EC_Sched_Factory::create_dispatching (TAO_EC_Event_Channel_Base *ec)
 {
@@ -211,8 +209,6 @@ TAO_EC_Sched_Factory::create_scheduling_strategy (TAO_EC_Event_Channel_Base* ec)
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
-// ****************************************************************
 
 ACE_STATIC_SVC_DEFINE (TAO_EC_Sched_Factory,
                        ACE_TEXT ("EC_Factory"),

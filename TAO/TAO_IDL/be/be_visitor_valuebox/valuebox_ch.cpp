@@ -9,9 +9,7 @@
 #include "valuebox.h"
 #include "valuebox_type_name.h"
 
-// ******************************************************
 // Valuebox visitor for client header
-// ******************************************************
 
 be_visitor_valuebox_ch::be_visitor_valuebox_ch (be_visitor_context *ctx)
   : be_visitor_valuebox (ctx)

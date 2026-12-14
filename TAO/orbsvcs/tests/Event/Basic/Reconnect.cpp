@@ -12,8 +12,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return driver.run (argc, argv);
 }
 
-// ****************************************************************
-
 EC_Reconnect::EC_Reconnect ()
   : allow_consumer_reconnect_ (0),
     allow_supplier_reconnect_ (0),

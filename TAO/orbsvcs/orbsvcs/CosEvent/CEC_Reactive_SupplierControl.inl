@@ -7,8 +7,6 @@ TAO_CEC_Ping_Push_Supplier::
 {
 }
 
-// ****************************************************************
-
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
 ACE_INLINE
 TAO_CEC_Ping_Typed_Push_Supplier::
@@ -17,8 +15,6 @@ TAO_CEC_Ping_Typed_Push_Supplier::
 {
 }
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
-
-// ****************************************************************
 
 ACE_INLINE
 TAO_CEC_Ping_Pull_Supplier::

@@ -7,18 +7,14 @@
 #include "Notify_StructuredPushSupplier.h"
 #include "Notify_Test_Client.h"
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
 static TAO_Notify_Tests_StructuredPushSupplier* supplier_1 = 0;
 static int max_events = 2000;
 static const ACE_TCHAR *ior_output_file = ACE_TEXT ("supplier.ior");
 static const ACE_TCHAR *ior = ACE_TEXT ("file://test_monitor.ior");
 
-// ******************************************************************
 // Subroutine Section
-// ******************************************************************
 
 class Supplier_Client : public Notify_Test_Client
 {

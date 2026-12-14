@@ -9,9 +9,7 @@
 #ifndef _BE_VISITOR_OPERATION_OPERATION_IS_CPP_
 #define _BE_VISITOR_OPERATION_OPERATION_IS_CPP_
 
-// ************************************************************
 // Operation visitor for implementation skeleton
-// ************************************************************
 
 /**
  * @class be_visitor_operation_is

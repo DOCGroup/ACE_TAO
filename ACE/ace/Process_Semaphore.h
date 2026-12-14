@@ -125,8 +125,6 @@ protected:
 #endif /* ACE_WIN32 || ACE_HAS_POSIX_SEM */
 };
 
-/*****************************************************************************/
-
 template <class T> class ACE_Malloc_Lock_Adapter_T;
 
 /**

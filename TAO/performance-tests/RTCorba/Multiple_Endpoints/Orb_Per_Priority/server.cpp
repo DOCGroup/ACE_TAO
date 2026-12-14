@@ -32,8 +32,6 @@ private:
   ACE_TCHAR *argv_[256];
 };
 
-// ****************************************************************
-
 int nthreads = 0;
 const int MAX_THREADS = 128;
 Server servers[MAX_THREADS];
@@ -160,8 +158,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   return 0;
 }
-
-// ****************************************************************
 
 Server::Server ()
 {

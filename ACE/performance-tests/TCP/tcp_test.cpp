@@ -83,8 +83,6 @@ usage ()
               "  targethost\n"));
 }
 
-// ****************************************************************
-
 class Client : public ACE_Event_Handler
 {
 public:
@@ -280,8 +278,6 @@ Client::shutdown ()
 
   return n;
 }
-
-// ****************************************************************
 
 class Server : public ACE_Event_Handler
 {

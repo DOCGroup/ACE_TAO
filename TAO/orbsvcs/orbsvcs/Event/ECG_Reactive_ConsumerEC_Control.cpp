@@ -200,8 +200,6 @@ TAO_ECG_Reactive_ConsumerEC_Control::system_exception (
     }
 }
 
-// ****************************************************************
-
 TAO_ECG_Reactive_ConsumerEC_Control_Adapter::TAO_ECG_Reactive_ConsumerEC_Control_Adapter (
       TAO_ECG_Reactive_ConsumerEC_Control *adaptee)
   :  adaptee_ (adaptee)

@@ -8,10 +8,8 @@
 
 #include "sequence.h"
 
-// ****************************************************************
 // We have to generate the parameters for the template that implements
 // each sequence type.
-// ****************************************************************
 
 be_visitor_sequence_base::be_visitor_sequence_base (be_visitor_context *ctx)
   : be_visitor_decl (ctx)

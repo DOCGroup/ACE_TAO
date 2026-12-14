@@ -742,8 +742,6 @@ TAO_Profile::remove_generic_endpoint (TAO_Endpoint *)
   // default for virtual methods, thus a no-op
 }
 
-// ****************************************************************
-
 TAO_Unknown_Profile::TAO_Unknown_Profile (CORBA::ULong tag,
                                           TAO_ORB_Core *orb_core)
   : TAO_Profile (tag,
@@ -865,9 +863,7 @@ TAO_Unknown_Profile::create_profile_body (TAO_OutputCDR &) const
   return;
 }
 
-// *************************************************************
 // Operators for TAO_opaque encoding and decoding
-// *************************************************************
 
 CORBA::Boolean
 operator<< (TAO_OutputCDR& cdr, const TAO_opaque& x)

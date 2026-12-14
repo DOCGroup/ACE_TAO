@@ -9,9 +9,7 @@
 #include "helper.h"
 #include "var_struct.h"
 
-// ************************************************************************
 //               Test_Var_Struct
-// ************************************************************************
 
 Test_Var_Struct::Test_Var_Struct ()
   : opname_ (CORBA::string_dup ("test_var_struct")),

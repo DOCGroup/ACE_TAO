@@ -66,8 +66,6 @@ protected:
   TAO_Notify_ProxyConsumer* proxy_consumer_;
 };
 
-/***************************************************************/
-
 /**
  * @class TAO_Notify_Method_Request_Lookup_Queueable
  *
@@ -98,8 +96,6 @@ private:
   TAO_Notify_Event::Ptr event_var_;
   TAO_Notify_ProxyConsumer::Ptr proxy_guard_;
 };
-
-/*****************************************************************************************************************************/
 
 /**
  * @class TAO_Notify_Method_Request_Lookup_No_Copy

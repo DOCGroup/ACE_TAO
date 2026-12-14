@@ -55,8 +55,6 @@ class TAO_Valuetype_Adapter;
 class TAO_Acceptor_Filter;
 class TAO_ORB_Core;
 
-// ****************************************************************
-
 namespace CORBA
 {
   class EnumMemberSeq;

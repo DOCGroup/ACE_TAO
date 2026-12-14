@@ -35,8 +35,6 @@ protected:
   Updates * test_client_;
 };
 
-/***************************************************************************/
-
 class Updates_StructuredPushSupplier : public TAO_Notify_Tests_StructuredPushSupplier
 {
 public:
@@ -54,8 +52,6 @@ public:
 protected:
   Updates* test_client_;
 };
-
-/***************************************************************************/
 
 class Updates : public Notify_Test_Client
 {
@@ -124,8 +120,6 @@ private:
   friend class Updates_StructuredPushSupplier;
   friend class Updates_StructuredPushConsumer;
 };
-
-/***************************************************************************/
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

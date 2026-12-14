@@ -71,8 +71,6 @@ private:
   int order_;
 };
 
-// ****************************************************************
-
 class ECC_Consumer : public EC_Consumer
 {
 public:
@@ -91,8 +89,6 @@ public:
 private:
   ACE_Throughput_Stats connect_time_;
 };
-
-// ****************************************************************
 
 class ECC_Supplier : public EC_Supplier
 {

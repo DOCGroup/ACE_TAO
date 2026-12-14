@@ -39,7 +39,6 @@ TAO_ECG_UDP_Sender::get_local_addr (ACE_INET_Addr& addr)
 {
   return this->cdr_sender_.get_local_addr (addr);
 }
-//***************************************************************************
 
 ACE_INLINE
 TAO_ECG_UDP_Sender_Disconnect_Command::

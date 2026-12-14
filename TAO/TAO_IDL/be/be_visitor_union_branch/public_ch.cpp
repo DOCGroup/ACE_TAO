@@ -8,9 +8,7 @@
 
 #include "union_branch.h"
 
-// **********************************************
 //  Visitor for union_branch in the client header file.
-// **********************************************
 
 be_visitor_union_branch_public_ch::be_visitor_union_branch_public_ch (
     be_visitor_context *ctx

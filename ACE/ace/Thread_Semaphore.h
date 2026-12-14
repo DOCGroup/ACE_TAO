@@ -47,8 +47,6 @@ public:
   ACE_ALLOC_HOOK_DECLARE;
 };
 
-/*****************************************************************************/
-
 template <class T> class ACE_Malloc_Lock_Adapter_T;
 
 /**

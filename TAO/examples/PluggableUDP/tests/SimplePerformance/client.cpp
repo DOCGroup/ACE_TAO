@@ -124,8 +124,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-// ****************************************************************
-
 Client::Client (Simple_Server_ptr server,
                 ACE_UINT32 niterations)
   :  server_ (Simple_Server::_duplicate (server)),

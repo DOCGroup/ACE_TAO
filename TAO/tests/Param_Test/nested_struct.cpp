@@ -9,9 +9,7 @@
 #include "helper.h"
 #include "nested_struct.h"
 
-// ************************************************************************
 //               Test_Nested_Struct
-// ************************************************************************
 
 Test_Nested_Struct::Test_Nested_Struct ()
   : opname_ (CORBA::string_dup ("test_nested_struct")),

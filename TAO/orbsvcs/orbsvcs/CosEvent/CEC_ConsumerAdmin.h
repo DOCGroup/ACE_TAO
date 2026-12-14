@@ -106,8 +106,6 @@ private:
                       CosEventChannelAdmin::ProxyPullSupplier> pull_admin_;
 };
 
-// ****************************************************************
-
 class TAO_CEC_Propagate_Event_Push : public TAO_ESF_Worker<TAO_CEC_ProxyPushSupplier>
 {
 public:
@@ -124,8 +122,6 @@ private:
   /// The event
   CORBA::Any event_;
 };
-
-// ****************************************************************
 
 class TAO_CEC_Propagate_Event_Pull : public TAO_ESF_Worker<TAO_CEC_ProxyPullSupplier>
 {

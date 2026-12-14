@@ -15,8 +15,6 @@ TAO_Seq_Var_Base_T<T>::TAO_Seq_Var_Base_T (const TAO_Seq_Var_Base_T<T> & p)
 {
 }
 
-// ****************************************************************************
-
 template<typename T>
 TAO_FixedSeq_Var_T<T> &
 TAO_FixedSeq_Var_T<T>::operator= (const TAO_FixedSeq_Var_T<T> & p)
@@ -47,8 +45,6 @@ TAO_FixedSeq_Var_T<T>::operator= (const T & p)
 
   return *this;
 }
-
-// ****************************************************************************
 
 template<typename T>
 TAO_VarSeq_Var_T<T> &

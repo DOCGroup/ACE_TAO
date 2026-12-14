@@ -25,8 +25,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 // Forward references
 class TAO_Default_Endpoint_Selector;
 
-// ****************************************************************
-
 /**
  * @class TAO_Default_Endpoint_Selector_Factory
  *

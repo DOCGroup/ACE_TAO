@@ -152,7 +152,6 @@ ACE_Hash<void *>::operator () (const void *t) const
   return static_cast<unsigned long> (reinterpret_cast<uintptr_t> (t));
 }
 
-/***********************************************************************/
 ACE_INLINE int
 ACE_Equal_To<const char *>::operator () (const char *lhs, const char *rhs) const
 {
@@ -195,7 +194,6 @@ ACE_Equal_To<ACE_UINT64>::operator () (const ACE_UINT64 lhs, const ACE_UINT64 rh
   return (lhs == rhs);
 }
 
-/****************************************************************************/
 ACE_INLINE int
 ACE_Less_Than<const char *>::operator () (const char *lhs, const char *rhs) const
 {

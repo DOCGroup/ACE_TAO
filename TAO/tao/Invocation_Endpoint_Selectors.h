@@ -61,8 +61,6 @@ public:
                                 ACE_Time_Value *val) = 0;
 };
 
-// ****************************************************************
-
 /**
  * @class TAO_Default_Endpoint_Selector
  *

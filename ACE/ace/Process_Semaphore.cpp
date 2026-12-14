@@ -94,8 +94,6 @@ ACE_Process_Semaphore::release ()
 #endif /* defined (ACE_WIN32) || defined (ACE_HAS_POSIX_SEM) */
 }
 
-/*****************************************************************************/
-
 ACE_Process_Semaphore *
 ACE_Malloc_Lock_Adapter_T<ACE_Process_Semaphore>::operator () (const ACE_TCHAR *name)
 {

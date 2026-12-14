@@ -86,8 +86,6 @@ private:
   TAO_SYNCH_MUTEX lock_;
 };
 
-// ****************************************************************
-
 /**
  * @class CEC_Pull_Counting_Supplier
  *

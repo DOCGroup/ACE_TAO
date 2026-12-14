@@ -12,9 +12,7 @@
 
 #include "tao/DynamicInterface/Unknown_User_Exception.h"
 
-// ************************************************************************
 //               Test_Exception
-// ************************************************************************
 
 Test_Exception::Test_Exception ()
   : opname_ (CORBA::string_dup ("test_exception")),

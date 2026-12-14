@@ -10,9 +10,7 @@
 
 #include <string>
 
-// *****************************************************
 //  Visitor for union_branch in the client inline file.
-// *****************************************************
 
 be_visitor_union_branch_public_ci::be_visitor_union_branch_public_ci (
     be_visitor_context *ctx

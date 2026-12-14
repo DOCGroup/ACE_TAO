@@ -10,9 +10,7 @@
 #ifndef _BE_VISITOR_OPERATION_ARGUMENT_H_
 #define _BE_VISITOR_OPERATION_ARGUMENT_H_
 
-// ************************************************************
 // generic operation visitor for docall, upcall, pre/post
-// ************************************************************
 
 /**
  * @class be_visitor_operation_argument

@@ -96,8 +96,6 @@ Peer_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-// ****************************************************************
-
 Peer_Task::Peer_Task (const PeerSet& the_peers,
                       CORBA::Long iterations,
                       Progress_ptr progress,

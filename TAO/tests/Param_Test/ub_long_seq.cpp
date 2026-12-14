@@ -9,9 +9,7 @@
 #include "helper.h"
 #include "ub_long_seq.h"
 
-// ************************************************************************
 //               Test_Long_Sequence
-// ************************************************************************
 
 Test_Long_Sequence::Test_Long_Sequence ()
   : opname_ (CORBA::string_dup ("test_long_sequence")),

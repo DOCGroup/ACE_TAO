@@ -10,10 +10,8 @@
 
 #include <string>
 
-// **********************************************
 //  visitor for union_branch in the client stubs file generating the code for
 //  the copy ctor and assignment operator
-// **********************************************
 
 be_visitor_union_branch_public_constructor_cs::
 be_visitor_union_branch_public_constructor_cs (be_visitor_context *ctx)

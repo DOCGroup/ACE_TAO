@@ -9,9 +9,7 @@
 
 #include "structure.h"
 
-// ***************************************************************************
 // Structure visitor for generating CDR operator declarations in the client header
-// ***************************************************************************
 
 be_visitor_structure_cdr_op_ch::be_visitor_structure_cdr_op_ch (
     be_visitor_context *ctx)

@@ -19,8 +19,6 @@
 #include "tao/CONV_FRAMEC.h"
 #include "UTF16_UCS2_export.h"
 
-// ****************************************************************
-
 /**
  * @class UTF16_UCS2_Translator
  *

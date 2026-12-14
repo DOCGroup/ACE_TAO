@@ -3,9 +3,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// *************************************************************
 // Inline operations for class TAO_RTScheduler_Manager_var
-// *************************************************************
 
 ACE_INLINE
 TAO_RTScheduler_Manager_var::TAO_RTScheduler_Manager_var ()

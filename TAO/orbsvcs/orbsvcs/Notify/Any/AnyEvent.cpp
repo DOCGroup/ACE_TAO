@@ -117,8 +117,6 @@ TAO_Notify_AnyEvent_No_Copy::copy () const
   return new_event;
 }
 
-/*****************************************************************************/
-
 TAO_Notify_AnyEvent::TAO_Notify_AnyEvent (const CORBA::Any &event)
   : TAO_Notify_AnyEvent_No_Copy (event)
     , any_copy_ (event)

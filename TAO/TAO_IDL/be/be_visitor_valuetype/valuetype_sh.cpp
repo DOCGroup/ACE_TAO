@@ -10,9 +10,7 @@
 
 #include <string>
 
-// ************************************************************
 // Valuetype visitor for server header.
-// ************************************************************
 
 be_visitor_valuetype_sh::be_visitor_valuetype_sh (be_visitor_context *ctx)
   : be_visitor_valuetype (ctx)

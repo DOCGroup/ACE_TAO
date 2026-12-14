@@ -9,10 +9,8 @@
 
 #include "valuebox.h"
 
-// ***************************************************************************
 // Valuebox visitor for generating Any operator declarations in the client
 // stubs file
-// ***************************************************************************
 
 be_visitor_valuebox_any_op_cs::be_visitor_valuebox_any_op_cs (
     be_visitor_context *ctx

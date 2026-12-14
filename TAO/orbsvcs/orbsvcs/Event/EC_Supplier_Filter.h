@@ -111,8 +111,6 @@ public:
   virtual CORBA::ULong _decr_refcnt () = 0;
 };
 
-// ****************************************************************
-
 class TAO_EC_Filter_Worker : public TAO_ESF_Worker<TAO_EC_ProxyPushSupplier>
 {
 public:

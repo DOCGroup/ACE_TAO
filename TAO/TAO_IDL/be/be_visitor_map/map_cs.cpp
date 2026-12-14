@@ -8,9 +8,7 @@
 
 #include "map.h"
 
-// ************************************************************
 // Root visitor for client stub class
-// ************************************************************
 
 be_visitor_map_cs::be_visitor_map_cs (be_visitor_context *ctx)
   : be_visitor_decl (ctx)

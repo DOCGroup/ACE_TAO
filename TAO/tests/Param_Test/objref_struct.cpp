@@ -9,9 +9,7 @@
 #include "helper.h"
 #include "objref_struct.h"
 
-// ************************************************************************
 //               Test_Objref_Struct
-// ************************************************************************
 
 Test_Objref_Struct::Test_Objref_Struct ()
   : opname_ (CORBA::string_dup ("test_objref_struct")),

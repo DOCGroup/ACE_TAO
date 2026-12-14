@@ -7,8 +7,6 @@
 # include "ace/CDR_Stream.inl"
 #endif /* ! __ACE_INLINE__ */
 
-// ****************************************************************
-
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 size_t ACE_OutputCDR::wchar_maxbytes_ = sizeof (ACE_CDR::WChar);
@@ -1059,8 +1057,6 @@ ACE_OutputCDR::unregister_monitor ()
 }
 
 #endif /* ACE_HAS_MONITOR_POINTS==1 */
-
-// ****************************************************************
 
 ACE_InputCDR::ACE_InputCDR (const char *buf,
                             size_t bufsiz,

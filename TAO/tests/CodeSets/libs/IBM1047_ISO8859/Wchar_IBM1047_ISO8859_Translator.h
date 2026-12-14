@@ -23,8 +23,6 @@
 extern IBM1047_ISO8859_Export ACE_CDR::WChar Wchar_to_IBM1047[257];
 extern IBM1047_ISO8859_Export ACE_CDR::WChar Wchar_from_IBM1047[257];
 
-// ****************************************************************
-
 /**
  * @class WIBM1047_ISO8859
  *

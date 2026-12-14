@@ -104,8 +104,6 @@ TAO_Pseudo_Var_T<T>::ptr () const
   return this->ptr_;
 }
 
-// *************************************************************
-
 template <typename T>
 ACE_INLINE
 TAO_Pseudo_Out_T<T>::TAO_Pseudo_Out_T (typename T::_ptr_type & p)

@@ -38,8 +38,6 @@ private:
   CORBA::ULong refcount_;
 };
 
-// ****************************************************************
-
 /**
  * @class TAO_ESF_Copy_On_Write_Read_Guard
  *
@@ -64,8 +62,6 @@ public:
 private:
   ACE_LOCK &mutex;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_ESF_Copy_On_Write_Write_Guard
@@ -98,8 +94,6 @@ private:
   int &writing_flag;
   Collection *&collection;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_ESF_Copy_On_Write

@@ -131,8 +131,6 @@ private:
   RtecEventComm::PushSupplier_var myself_;
 };
 
-// ****************************************************************
-
 /**
  * @class EC_Supplier_Task
  */

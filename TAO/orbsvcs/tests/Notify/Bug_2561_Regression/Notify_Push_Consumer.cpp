@@ -1,23 +1,17 @@
-// ******************************************************************
 // Include Section
-// ******************************************************************
 
 #include "Notify_Push_Consumer.h"
 #include "Notify_Test_Client.h"
 #include "orbsvcs/TimeBaseC.h"
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
 // This should be less than or equal to the value of num_events in
 // Supplier.cpp
 static const int max_events = 70;
 static const TimeBase::TimeT PACING = 1000;
 
-// ******************************************************************
 // Subroutine Section
-// ******************************************************************
 
 Notify_Sequence_Push_Consumer::Notify_Sequence_Push_Consumer (
   Notify_Test_Client& client)

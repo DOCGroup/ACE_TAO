@@ -1,6 +1,4 @@
-// ******************************************************************
 // Include Section
-// ******************************************************************
 
 #include "ace/OS_NS_unistd.h"
 #include "Notify_Structured_Push_Consumer.h"
@@ -8,9 +6,7 @@
 #include "orbsvcs/Notify/Notify_Extensions.h"
 #include "common.h"
 
-// ******************************************************************
 // Subroutine Section
-// ******************************************************************
 
 Notify_Structured_Push_Consumer::Notify_Structured_Push_Consumer (
                                             const char* name,

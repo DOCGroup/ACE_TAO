@@ -314,8 +314,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return parameter_corruption;
 }
 
-// ****************************************************************
-
 Client::Client (A::AMI_Test_ptr server,
                 int niterations,
                 A::AMI_AMI_TestHandler_ptr hnd)

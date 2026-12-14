@@ -38,8 +38,6 @@ static const char usage [] =
 
 static int received = 0;
 
-// ************************************************************
-
 Demo_Consumer::Demo_Consumer ()
 {
 }

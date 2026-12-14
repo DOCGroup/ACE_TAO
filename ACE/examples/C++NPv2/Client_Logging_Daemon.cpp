@@ -119,8 +119,6 @@ protected:
   CLD_Handler *handler_;
 };
 
-/****************************************************/
-
 int CLD_Handler::handle_input (ACE_HANDLE handle)
 {
   ACE_Message_Block *mblk = nullptr;
@@ -241,9 +239,6 @@ int CLD_Handler::close () {
   return thr_mgr_.wait ();
 }
 
-/**************************************************************/
-
-
 int CLD_Acceptor::open (CLD_Handler *handler,
                         const ACE_INET_Addr &local_addr,
                         ACE_Reactor *r) {
@@ -278,9 +273,6 @@ int CLD_Acceptor::handle_close (ACE_HANDLE, ACE_Reactor_Mask) {
   handler_->close ();
   return 0;
 }
-
-/***************************************************/
-
 
 int CLD_Connector::connect
   (CLD_Handler *handler,
@@ -318,8 +310,6 @@ int CLD_Connector::reconnect () {
   }
   return i == MAX_RETRIES ? -1 : 0;
 }
-
-/*******************************************************/
 
 class Client_Logging_Daemon : public ACE_Service_Object {
 public:

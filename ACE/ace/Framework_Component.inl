@@ -14,8 +14,6 @@ ACE_Framework_Component::ACE_Framework_Component (void *_this,
   ACE_TRACE ("ACE_Framework_Component::ctor");
 }
 
-/***************************************************************/
-
 ACE_INLINE int
 ACE_Framework_Repository::current_size () const
 {

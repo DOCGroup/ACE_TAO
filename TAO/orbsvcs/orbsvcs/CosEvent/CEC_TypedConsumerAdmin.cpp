@@ -86,8 +86,6 @@ TAO_CEC_TypedConsumerAdmin::_default_POA ()
   return PortableServer::POA::_duplicate (this->default_POA_.in ());
 }
 
-// ****************************************************************
-
 void
 TAO_CEC_Propagate_Typed_Event::work (TAO_CEC_ProxyPushSupplier *supplier)
 {

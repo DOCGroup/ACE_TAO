@@ -11,9 +11,7 @@
 #ifndef _BE_VISITOR_OPERATION_ARGUMENT_MARSHAL_H_
 #define _BE_VISITOR_OPERATION_ARGUMENT_MARSHAL_H_
 
-// ************************************************************
 // generic operation visitor for docall, upcall, pre/post
-// ************************************************************
 
 /**
  * This is a visitor to generate a variable declaration of an operation
@@ -48,8 +46,6 @@ public:
 private:
   LAST_ARG_PRINTED last_arg_printed_;
 };
-
-// ****************************************************************
 
 /**
  * @class be_visitor_args_decl

@@ -78,8 +78,6 @@ private:
   TAO_SYNCH_MUTEX lock_;
 };
 
-// ****************************************************************
-
 /**
  * @class TAO_EC_Per_Supplier_Filter_Builder
  *

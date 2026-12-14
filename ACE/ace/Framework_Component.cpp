@@ -20,8 +20,6 @@ ACE_Framework_Component::~ACE_Framework_Component ()
   ACE::strdelete (const_cast<ACE_TCHAR*> (this->name_));
 }
 
-/***************************************************************/
-
 ACE_ALLOC_HOOK_DEFINE(ACE_Framework_Repository)
 
 sig_atomic_t ACE_Framework_Repository::shutting_down_ = 0;

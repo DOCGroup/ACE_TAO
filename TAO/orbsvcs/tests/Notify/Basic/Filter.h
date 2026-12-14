@@ -75,8 +75,6 @@ protected:
   TAO_Notify_Tests_PushSupplier* supplier_;
 };
 
-/***************************************************************************/
-
 #if defined(_MSC_VER)
 #pragma warning(pop)
 #endif /* _MSC_VER */

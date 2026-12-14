@@ -8,8 +8,6 @@ TAO_CEC_Dispatching_Task (ACE_Thread_Manager* thr_manager)
 {
 }
 
-// ****************************************************************
-
 ACE_INLINE
 TAO_CEC_Dispatch_Command::TAO_CEC_Dispatch_Command (ACE_Allocator *mb_allocator)
   :  ACE_Message_Block (mb_allocator)
@@ -23,16 +21,12 @@ TAO_CEC_Dispatch_Command::TAO_CEC_Dispatch_Command (ACE_Data_Block *data_block,
 {
 }
 
-// ****************************************************************
-
 ACE_INLINE
 TAO_CEC_Shutdown_Task_Command::
     TAO_CEC_Shutdown_Task_Command (ACE_Allocator *mb_allocator)
   :  TAO_CEC_Dispatch_Command (mb_allocator)
 {
 }
-
-// ****************************************************************
 
 ACE_INLINE
 TAO_CEC_Push_Command::TAO_CEC_Push_Command (TAO_CEC_ProxyPushSupplier* proxy,
@@ -53,8 +47,6 @@ TAO_CEC_Push_Command::TAO_CEC_Push_Command (TAO_CEC_ProxyPushSupplier* proxy,
 
   this->proxy_->_incr_refcnt ();
 }
-
-// ****************************************************************
 
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
 ACE_INLINE

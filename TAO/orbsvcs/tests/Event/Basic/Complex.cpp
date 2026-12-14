@@ -24,8 +24,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         poa->the_POAManager ();
       poa_manager->activate ();
 
-      // ****************************************************************
-
       TAO_EC_Event_Channel_Attributes attributes (poa.in (),
                                                   poa.in ());
 
@@ -35,8 +33,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       RtecEventChannelAdmin::EventChannel_var event_channel =
         ec_impl._this ();
 
-      // ****************************************************************
-
       // Obtain the consumer admin..
       RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
         event_channel->for_consumers ();
@@ -44,8 +40,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Obtain the supplier admin..
       RtecEventChannelAdmin::SupplierAdmin_var supplier_admin =
         event_channel->for_suppliers ();
-
-      // ****************************************************************
 
       const int event_type = 20;
       const int event_source = 10;
@@ -61,8 +55,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                            event_source,
                            event_type);
 
-      // ****************************************************************
-
       EC_Counting_Supplier supplier_01;
 
       supplier_01.activate (consumer_admin.in (),
@@ -72,8 +64,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                            event_type + 1,
                            event_source,
                            event_type + 1);
-
-      // ****************************************************************
 
       EC_Counting_Supplier supplier_10;
 
@@ -85,8 +75,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                            event_source + 1,
                            event_type);
 
-      // ****************************************************************
-
       EC_Counting_Supplier supplier_11;
 
       supplier_11.activate (consumer_admin.in (),
@@ -96,8 +84,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                            event_type + 1,
                            event_source + 1,
                            event_type + 1);
-
-      // ****************************************************************
 
       EC_Counting_Consumer consumer_00 ("Consumer/00");
       // Create a consumer, intialize its RT_Info structures, and
@@ -115,8 +101,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                              consumer_qos.get_ConsumerQOS ());
       }
 
-      // ****************************************************************
-
       EC_Counting_Consumer consumer_01 ("Consumer/01");
       // Create a consumer, intialize its RT_Info structures, and
       // connnect to the event channel....
@@ -133,14 +117,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                              consumer_qos.get_ConsumerQOS ());
       }
 
-      // ****************************************************************
-
       ACE_Time_Value tv (5, 0);
       // Wait for events, using work_pending()/perform_work() may help
       // or using another thread, this example is too simple for that.
       orb->run (tv);
-
-      // ****************************************************************
 
       consumer_01.disconnect ();
 
@@ -156,17 +136,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       supplier_01.disconnect ();
       supplier_00.disconnect ();
 
-      // ****************************************************************
-
       event_channel->destroy ();
-
-      // ****************************************************************
 
       poa->destroy (true, true);
 
       orb->destroy ();
-
-      // ****************************************************************
 
       CORBA::ULong expected =
         supplier_00.event_count;

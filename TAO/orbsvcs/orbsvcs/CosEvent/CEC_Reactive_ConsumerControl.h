@@ -166,8 +166,6 @@ private:
 #endif /* TAO_HAS_CORBA_MESSAGING */
 };
 
-// ****************************************************************
-
 class TAO_CEC_Ping_Push_Consumer
   : public TAO_ESF_Worker<TAO_CEC_ProxyPushSupplier>
 {
@@ -184,8 +182,6 @@ public:
 private:
   TAO_CEC_ConsumerControl *control_;
 };
-
-// ****************************************************************
 
 class TAO_CEC_Ping_Pull_Consumer
   : public TAO_ESF_Worker<TAO_CEC_ProxyPullSupplier>

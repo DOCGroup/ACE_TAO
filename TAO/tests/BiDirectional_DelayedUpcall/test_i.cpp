@@ -26,8 +26,6 @@ Callback_i::callback_method ()
     ACE_DEBUG ((LM_DEBUG, "Callback method called\n"));
 }
 
-// ****************************************************************
-
 int
 Simple_Server_i::handle_timeout (const ACE_Time_Value &,
                                  const void *)

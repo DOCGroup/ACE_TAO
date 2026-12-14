@@ -8,9 +8,7 @@
 
 #include "structure.h"
 
-// ******************************************************
 // for client inline
-// ******************************************************
 
 be_visitor_structure_ci::be_visitor_structure_ci (be_visitor_context *ctx)
   : be_visitor_structure (ctx)

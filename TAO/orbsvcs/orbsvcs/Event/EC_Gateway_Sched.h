@@ -16,8 +16,6 @@
 #include "orbsvcs/RtecSchedulerC.h"
 #include "orbsvcs/Event/sched_event_export.h"
 
-// ****************************************************************
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**

@@ -28,7 +28,6 @@ enum DEBUGGING_RANGE
 
 using Message_Queue = ACE_Message_Queue<ACE_MT_SYNCH>;
 
-/**************************************************************/
 /**
  * @class Synchronisers
  *
@@ -66,7 +65,6 @@ private:
   ACE_Manual_Event event_;
 };
 
-/**************************************************************/
 /**
  * @class Input_Task
  *
@@ -88,7 +86,6 @@ private:
   Synchronisers &synch_;
 };
 
-/**************************************************************/
 /**
  * @class Output_Task
  *
@@ -113,7 +110,6 @@ private:
   Synchronisers &synch_;
 };
 
-/**************************************************************/
 /**
  * @class Synchronisers
  *

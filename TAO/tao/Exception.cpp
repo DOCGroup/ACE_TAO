@@ -23,8 +23,6 @@
 
 #include "ace/OS_NS_stdio.h"
 
-// ****************************************************************
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 CORBA::Exception::Exception (const char * repository_id,

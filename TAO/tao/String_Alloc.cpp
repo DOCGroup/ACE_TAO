@@ -65,8 +65,6 @@ CORBA::string_free (char *str)
   delete [] str;
 }
 
-// ****************************************************************
-
 CORBA::WChar*
 CORBA::wstring_dup (const WChar *const str)
 {

@@ -116,8 +116,6 @@ ACE_Scheduler::~ACE_Scheduler ()
 }
 
 
-// ************************************************************
-
 ACE_Scheduler::status_t
 ACE_Scheduler::get_rt_info (Object_Name name,
                         RT_Info* &rtinfo)

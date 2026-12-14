@@ -86,8 +86,6 @@ RND_Supplier::RND_Supplier ()
 {
 }
 
-// ****************************************************************
-
 class RND_Driver
 {
 public:

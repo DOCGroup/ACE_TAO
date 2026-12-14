@@ -89,8 +89,6 @@ private:
                       CosEventChannelAdmin::ProxyPushSupplier> typed_push_admin_;
 };
 
-// ****************************************************************
-
 class TAO_CEC_Propagate_Typed_Event : public TAO_ESF_Worker<TAO_CEC_ProxyPushSupplier>
 {
 public:

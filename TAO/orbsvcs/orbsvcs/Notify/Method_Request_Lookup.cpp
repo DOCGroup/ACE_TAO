@@ -157,8 +157,6 @@ TAO_Notify_Method_Request_Lookup::unmarshal (
   return result;
 }
 
-/****************************************************************/
-
 TAO_Notify_Method_Request_Lookup_Queueable::TAO_Notify_Method_Request_Lookup_Queueable (
       const TAO_Notify_Event::Ptr& event,
       TAO_Notify_ProxyConsumer* proxy_consumer)
@@ -189,8 +187,6 @@ TAO_Notify_Method_Request_Lookup_Queueable::execute ()
 {
   return this->execute_i ();
 }
-
-/******************************************************************************************************/
 
 TAO_Notify_Method_Request_Lookup_No_Copy::TAO_Notify_Method_Request_Lookup_No_Copy (
         const TAO_Notify_Event* event,

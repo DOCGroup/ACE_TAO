@@ -32,9 +32,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 // Forward Declaration.
 class TAO_Trader_Base;
 
-  // *************************************************************
   // TAO_Trader_Factory
-  // *************************************************************
 
 /**
  * @class TAO_Trader_Factory
@@ -105,9 +103,7 @@ private:
   CosTrading::FollowOption max_follow_policy_;
 };
 
-  // *************************************************************
   // Attribute Classes
-  // *************************************************************
 
 /**
  * @class TAO_Lockable
@@ -385,9 +381,7 @@ private:
   TAO_Trading_Components_i& operator= (TAO_Trading_Components_i&&) = delete;
 };
 
-  // *************************************************************
   // TAO_Trader_Base
-  // *************************************************************
 
 /**
  * @class TAO_Trader_Base

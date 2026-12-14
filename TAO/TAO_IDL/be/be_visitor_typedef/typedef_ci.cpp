@@ -8,9 +8,7 @@
 
 #include "typedef.h"
 
-// ******************************************************
 // Typedef visitor for client inline
-// ******************************************************
 
 be_visitor_typedef_ci::be_visitor_typedef_ci (be_visitor_context *ctx)
   : be_visitor_typedef (ctx)

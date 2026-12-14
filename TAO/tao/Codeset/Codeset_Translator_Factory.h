@@ -28,8 +28,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_InputCDR;
 class TAO_OutputCDR;
 
-// ****************************************************************
-
 /**
  * @class TAO_Codeset_Translator_Factory
  *

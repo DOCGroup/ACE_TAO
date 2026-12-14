@@ -12,8 +12,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return driver.run (argc, argv);
 }
 
-// ****************************************************************
-
 void
 deactivate_servant (PortableServer::Servant servant)
 {
@@ -90,8 +88,6 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
             arg_shifter.ignore_arg ();
         }
 
-      // ****************************************************************
-
       CORBA::Object_var object =
         orb->resolve_initial_references ("RootPOA");
       PortableServer::POA_var poa =
@@ -147,8 +143,6 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
           CORBA::Object_var obj =
             this->suppliers_[j]->_this ();
         }
-
-      // ****************************************************************
 
       for (int event_count = 0; event_count != 500; ++event_count)
         {

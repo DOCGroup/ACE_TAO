@@ -9,9 +9,7 @@
 #ifndef _BE_VISITOR_OPERATION_OPERATION_IH_H_
 #define _BE_VISITOR_OPERATION_OPERATION_IH_H_
 
-// ************************************************************
 // Operation visitor for implementation header
-// ************************************************************
 
 /**
  * @class be_visitor_operation_ih

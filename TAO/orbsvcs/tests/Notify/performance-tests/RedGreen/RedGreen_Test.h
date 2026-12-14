@@ -213,8 +213,6 @@ protected:
   virtual void disconnect_structured_push_consumer ();
 };
 
-/*****************************************************************/
-
 class SlowConsumer : public RedGreen_Test_StructuredPushConsumer
 {
 public:
@@ -272,8 +270,6 @@ protected:
   // = StructuredPushSupplier method
   virtual void disconnect_structured_push_supplier ();
 };
-
-/*****************************************************************/
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

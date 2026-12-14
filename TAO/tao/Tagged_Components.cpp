@@ -62,8 +62,6 @@ TAO_Tagged_Components::set_code_sets_i (
   lhs.conversion_code_sets.replace (max, len, buffer, true);
 }
 
-// ****************************************************************
-
 void
 TAO_Tagged_Components::set_component_i (IOP::ComponentId tag,
                                         TAO_OutputCDR &cdr)
@@ -292,8 +290,6 @@ TAO_Tagged_Components::get_component (IOP::TaggedComponent& component) const
 
   return 0;
 }
-
-// ****************************************************************
 
 int
 TAO_Tagged_Components::encode (TAO_OutputCDR& cdr) const

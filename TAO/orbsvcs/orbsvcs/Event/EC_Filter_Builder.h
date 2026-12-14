@@ -49,8 +49,6 @@ public:
              RtecEventChannelAdmin::ConsumerQOS& qos) const = 0;
 };
 
-// ****************************************************************
-
 /**
  * @class TAO_EC_Null_Filter_Builder
  *
@@ -74,8 +72,6 @@ public:
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
-// ****************************************************************
 
 #if defined (__ACE_INLINE__)
 #include "orbsvcs/Event/EC_Filter_Builder.inl"

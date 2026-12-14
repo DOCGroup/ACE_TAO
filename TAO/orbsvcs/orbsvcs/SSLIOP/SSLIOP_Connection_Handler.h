@@ -114,8 +114,6 @@ namespace TAO
       TAO::SSLIOP::Current_var current_;
     };
 
-    // ****************************************************************
-
     /**
      * @class State_Guard
      *

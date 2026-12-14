@@ -76,8 +76,6 @@ protected:
   const TAO_Notify_EventType type_;
 };
 
-/*****************************************************************************/
-
 /**
  * @class TAO_Notify_StructuredEvent
  *

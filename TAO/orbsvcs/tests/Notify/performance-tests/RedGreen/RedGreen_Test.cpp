@@ -367,8 +367,6 @@ RedGreen_Test::dump_results ()
   suppliers.dump_results (ACE_TEXT("Notify_Supplier/totals"), gsf);
 }
 
-// *****************************************************************
-
 RedGreen_Test_StructuredPushConsumer::RedGreen_Test_StructuredPushConsumer (
     RedGreen_Test* RedGreen_Test
   )
@@ -498,8 +496,6 @@ RedGreen_Test_StructuredPushConsumer::get_proxy_supplier ()
   return this->proxy_supplier_.in ();
 }
 
-// *****************************************************************
-
 SlowConsumer::SlowConsumer (RedGreen_Test* RedGreen_Test)
   : RedGreen_Test_StructuredPushConsumer (RedGreen_Test)
 {
@@ -515,8 +511,6 @@ SlowConsumer::push_structured_event (
 
   RedGreen_Test_StructuredPushConsumer::push_structured_event (notification);
 }
-
-// *****************************************************************
 
 RedGreen_Test_StructuredPushSupplier::RedGreen_Test_StructuredPushSupplier ()
 {
@@ -610,8 +604,6 @@ RedGreen_Test_StructuredPushSupplier::disconnect_structured_push_supplier ()
 {
   // No-Op.
 }
-
-//*****************************************************************
 
 Worker::Worker ()
 {

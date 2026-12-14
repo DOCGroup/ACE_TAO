@@ -263,8 +263,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-// ****************************************************************
-
 Worker::Worker (CORBA::ORB_ptr orb,
                 Simple_Server_ptr server_ptr,
                 RTScheduling::Current_ptr current,

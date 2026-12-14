@@ -11,9 +11,7 @@
 
 #include <string>
 
-// ************************************************************
 // Generic Operation visitor with some helper methods
-// ************************************************************
 
 /**
  * @class be_visitor_operation

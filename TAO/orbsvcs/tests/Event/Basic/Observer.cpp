@@ -14,8 +14,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return master.run (argc, argv);
 }
 
-// ****************************************************************
-
 EC_Master::EC_Master ()
   :  seed_ (0),
      n_channels_ (4),
@@ -203,8 +201,6 @@ EC_Master::channel (int i) const
 {
   return this->channels_[i];
 }
-
-// ****************************************************************
 
 EC_Observer::EC_Observer (EC_Master *master,
                           unsigned int seed,

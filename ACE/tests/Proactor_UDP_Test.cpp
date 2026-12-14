@@ -135,12 +135,10 @@ disable_signal (int sigmin, int sigmax)
   return 0;
 }
 
-// *************************************************************
 //  MyTask is ACE_Task resposible for :
 //  1. creation and deletion of
 //     Proactor and Proactor thread pool
 //  2. running Proactor event loop
-// *************************************************************
 
 /**
  * @class MyTask
@@ -410,9 +408,7 @@ private:
   int total_r_;              // Number of read operations
 };
 
-// *******************************************
 //   Client
-// *******************************************
 
 class Client : public ACE_Handler
 {
@@ -759,7 +755,6 @@ private:
   volatile bool recv_in_progress_;
 };
 
-// *************************************************************
 Master::Master (TestData *tester, const ACE_INET_Addr &recv_addr, int expected)
   : tester_ (tester),
     recv_addr_ (recv_addr),
@@ -912,7 +907,6 @@ Master::start_recv ()
     this->recv_in_progress_ = true;
 }
 
-// ***************************************************
 Server::Server ()
 {
   ACE_ERROR ((LM_ERROR, ACE_TEXT ("Shouldn't use this constructor!\n")));
@@ -1286,12 +1280,10 @@ Server::handle_write_dgram (const ACE_Asynch_Write_Dgram::Result &result)
   delete this;
 }
 
-// *******************************************
 //  Connector
 //
 //  Connector creates the proper number of Clients and initiates
 //  sessions on them.
-// *******************************************
 
 class Connector
 {
@@ -1303,8 +1295,6 @@ public:
 private:
   TestData *tester_;
 };
-
-// *************************************************************
 
 Connector::Connector (TestData *tester)
   : tester_ (tester)
@@ -1960,9 +1950,7 @@ Client::handle_read_dgram (const ACE_Asynch_Read_Dgram::Result &result)
   delete this;
 }
 
-// *************************************************************
 //   Configuration helpers
-// *************************************************************
 int
 print_usage (int /* argc */, ACE_TCHAR *argv[])
 {

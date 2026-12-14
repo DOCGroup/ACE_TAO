@@ -11,8 +11,6 @@
 #include "ace/OS_Memory.h"
 #include "ace/OS_NS_string.h"
 
-// ****************************************************************
-
 IBM1047_ISO8859::IBM1047_ISO8859 ()
 {
 }
@@ -121,8 +119,6 @@ IBM1047_ISO8859::write_char_array (ACE_OutputCDR& out,
   this->good_bit(out, 0);
   return false;
 }
-
-// ****************************************************************
 
 char to_IBM1047[257] =
 {

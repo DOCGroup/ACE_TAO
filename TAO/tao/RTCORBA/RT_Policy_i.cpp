@@ -210,8 +210,6 @@ TAO_ThreadpoolPolicy::_tao_scope () const
                           TAO_POLICY_POA_SCOPE);
 }
 
-// ****************************************************************
-
 TAO_PrivateConnectionPolicy::TAO_PrivateConnectionPolicy (const TAO_PrivateConnectionPolicy &)
   : ::CORBA::Object ()
   , ::CORBA::Policy ()
@@ -268,8 +266,6 @@ TAO_PrivateConnectionPolicy::_tao_scope () const
                           TAO_POLICY_THREAD_SCOPE |
                           TAO_POLICY_ORB_SCOPE);
 }
-
-// ****************************************************************
 
 TAO_PriorityBandedConnectionPolicy::TAO_PriorityBandedConnectionPolicy (const RTCORBA::PriorityBands &bands)
   : ::CORBA::Object ()
@@ -371,8 +367,6 @@ TAO_PriorityBandedConnectionPolicy::priority_bands_rep ()
   return this->priority_bands_;
 }
 
-// ****************************************************************
-
 TAO_ServerProtocolPolicy::TAO_ServerProtocolPolicy (const RTCORBA::ProtocolList &protocols)
   : ::CORBA::Object ()
   , ::CORBA::Policy ()
@@ -460,8 +454,6 @@ TAO_ServerProtocolPolicy::protocols_rep ()
 {
   return protocols_;
 }
-
-// ****************************************************************
 
 TAO_ClientProtocolPolicy::TAO_ClientProtocolPolicy (const RTCORBA::ProtocolList &protocols)
   : ::CORBA::Object ()

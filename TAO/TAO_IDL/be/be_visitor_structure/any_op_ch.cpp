@@ -8,9 +8,7 @@
 
 #include "structure.h"
 
-// ***************************************************************************
 // Structure visitor for generating Any operator declarations in the client header
-// ***************************************************************************
 
 be_visitor_structure_any_op_ch::be_visitor_structure_any_op_ch (
                                                                 be_visitor_context *ctx

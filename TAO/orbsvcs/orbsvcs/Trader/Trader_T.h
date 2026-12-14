@@ -14,9 +14,7 @@
 #include "ace/Containers.h"
 #include "ace/Lock_Adapter_T.h"
 
-// *************************************************************
 // TAO_Trader
-// *************************************************************
 
 #if defined(_MSC_VER)
 #pragma warning(push)
@@ -91,9 +89,7 @@ private:
   TAO_Trader& operator= (TAO_Trader&&) = delete;
 };
 
-  // *************************************************************
   // Template Attribute Classes
-  // *************************************************************
 
 template <class IF>
 class TAO_Trader_Components :
@@ -222,9 +218,7 @@ private:
   TAO_Link_Attributes& operator= (TAO_Link_Attributes&&) = delete;
 };
 
-  // *************************************************************
   // TAO_Sequence_Extracter
-  // *************************************************************
 
 /**
  * @class TAO_Element_Equal

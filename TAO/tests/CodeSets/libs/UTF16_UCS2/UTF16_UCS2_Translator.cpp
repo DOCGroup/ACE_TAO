@@ -22,7 +22,6 @@
 #include "UTF16_UCS2_Translator.h"
 #include "tao/debug.h"
 #include "ace/Log_Msg.h"
-// ****************************************************************
 
 using ACE_UTF16_T = ACE_CDR::UShort;
 static const size_t ACE_UTF16_CODEPOINT_SIZE = sizeof (ACE_UTF16_T);

@@ -9,9 +9,7 @@
 
 #include "union_branch.h"
 
-// **********************************************
 //  visitor for union_branch in the client header generating the private information
-// **********************************************
 
 be_visitor_union_branch_private_ch::be_visitor_union_branch_private_ch (
     be_visitor_context *ctx

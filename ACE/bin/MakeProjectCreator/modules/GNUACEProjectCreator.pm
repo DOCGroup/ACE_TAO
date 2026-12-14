@@ -1,14 +1,10 @@
 package GNUACEProjectCreator;
 
-# ************************************************************
 # Description   : A GNU Project Creator for ACE
 # Author        : Chad Elliott
 # Create Date   : 3/13/2002
-# ************************************************************
 
-# ************************************************************
 # Pragmas
-# ************************************************************
 
 use strict;
 use File::Basename;
@@ -19,9 +15,7 @@ use ProjectCreator;
 use vars qw(@ISA);
 @ISA = qw(MakeProjectBase ProjectCreator);
 
-# ************************************************************
 # Subroutine Section
-# ************************************************************
 
 sub expand_variables_from_template_values {
   #my($self) = shift;

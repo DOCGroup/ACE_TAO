@@ -25,8 +25,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         poa->the_POAManager ();
       poa_manager->activate ();
 
-      // ****************************************************************
-
       TAO_EC_Event_Channel_Attributes attributes (poa.in (),
                                                   poa.in ());
       attributes.consumer_reconnect = 1;
@@ -38,15 +36,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       RtecEventChannelAdmin::EventChannel_var event_channel_1 =
         ec_impl_1._this ();
 
-      // ****************************************************************
-
       TAO_EC_Event_Channel ec_impl_2 (attributes);
       ec_impl_2.activate ();
 
       RtecEventChannelAdmin::EventChannel_var event_channel_2 =
         ec_impl_2._this ();
-
-      // ****************************************************************
 
       // Obtain the consumer admin..
       RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin_1 =
@@ -56,8 +50,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       RtecEventChannelAdmin::SupplierAdmin_var supplier_admin_1 =
         event_channel_1->for_suppliers ();
 
-      // ****************************************************************
-
       // Obtain the consumer admin..
       RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin_2 =
         event_channel_2->for_consumers ();
@@ -65,8 +57,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Obtain the supplier admin..
       RtecEventChannelAdmin::SupplierAdmin_var supplier_admin_2 =
         event_channel_2->for_suppliers ();
-
-      // ****************************************************************
 
       TAO_EC_Gateway_IIOP gateway;
       gateway.init (event_channel_1.in (),
@@ -79,8 +69,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         event_channel_2->append_observer (obs.in ());
 
       gateway.observer_handle (h);
-
-      // ****************************************************************
 
       const int event_type = 20;
       const int event_source = 10;
@@ -106,8 +94,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                            event_source,
                            event_type + 1);
 
-      // ****************************************************************
-
       EC_Counting_Consumer consumer_00 ("Consumer/00");
       // Create a consumer, intialize its RT_Info structures, and
       // connnect to the event channel....
@@ -122,14 +108,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                              consumer_qos.get_ConsumerQOS ());
       }
 
-      // ****************************************************************
-
       ACE_Time_Value tv (5, 0);
       // Wait for events, using work_pending()/perform_work() may help
       // or using another thread, this example is too simple for that.
       orb->run (tv);
-
-      // ****************************************************************
 
       CORBA::ULong expected =
         supplier_00.event_count;
@@ -138,8 +120,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::ULong last_count = consumer_00.event_count;
       CORBA::ULong last_supplier_00 = supplier_00.event_count;
       CORBA::ULong last_supplier_01 = supplier_01.event_count;
-
-      // ****************************************************************
 
       {
         ACE_ConsumerQOS_Factory consumer_qos;
@@ -151,8 +131,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                              consumer_qos.get_ConsumerQOS ());
       }
 
-      // ****************************************************************
-
       tv = ACE_Time_Value (5, 0);
       orb->run (tv);
 
@@ -165,8 +143,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       last_supplier_00 = supplier_00.event_count;
       last_supplier_01 = supplier_01.event_count;
 
-      // ****************************************************************
-
       {
         ACE_ConsumerQOS_Factory consumer_qos;
         consumer_qos.start_disjunction_group (1);
@@ -175,8 +151,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         consumer_00.connect (consumer_admin_2.in (),
                              consumer_qos.get_ConsumerQOS ());
       }
-
-      // ****************************************************************
 
       tv = ACE_Time_Value (5, 0);
       orb->run (tv);
@@ -189,11 +163,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       last_supplier_00 = supplier_00.event_count;
       last_supplier_01 = supplier_01.event_count;
 
-      // ****************************************************************
-
       consumer_00.disconnect ();
-
-      // ****************************************************************
 
       {
         ACE_ConsumerQOS_Factory consumer_qos;
@@ -204,14 +174,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                              consumer_qos.get_ConsumerQOS ());
       }
 
-      // ****************************************************************
-
       tv = ACE_Time_Value (5, 0);
       // Wait for events, using work_pending()/perform_work() may help
       // or using another thread, this example is too simple for that.
       orb->run (tv);
-
-      // ****************************************************************
 
       expected = last_count
         + supplier_00.event_count - last_supplier_00;
@@ -220,8 +186,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       last_count = consumer_00.event_count;
       last_supplier_00 = supplier_00.event_count;
       last_supplier_01 = supplier_01.event_count;
-
-      // ****************************************************************
 
       {
         ACE_ConsumerQOS_Factory consumer_qos;
@@ -233,8 +197,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                              consumer_qos.get_ConsumerQOS ());
       }
 
-      // ****************************************************************
-
       tv = ACE_Time_Value (5, 0);
       orb->run (tv);
 
@@ -247,8 +209,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       last_supplier_00 = supplier_00.event_count;
       last_supplier_01 = supplier_01.event_count;
 
-      // ****************************************************************
-
       {
         ACE_ConsumerQOS_Factory consumer_qos;
         consumer_qos.start_disjunction_group (1);
@@ -257,8 +217,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         consumer_00.connect (consumer_admin_2.in (),
                              consumer_qos.get_ConsumerQOS ());
       }
-
-      // ****************************************************************
 
       tv = ACE_Time_Value (5, 0);
       orb->run (tv);
@@ -271,8 +229,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       last_supplier_00 = supplier_00.event_count;
       last_supplier_01 = supplier_01.event_count;
 
-      // ****************************************************************
-
       consumer_00.disconnect ();
 
       supplier_01.deactivate ();
@@ -283,13 +239,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       gateway.shutdown ();
 
-      // ****************************************************************
-
       event_channel_1->destroy ();
 
       event_channel_2->destroy ();
-
-      // ****************************************************************
 
       poa->destroy (true, true);
 

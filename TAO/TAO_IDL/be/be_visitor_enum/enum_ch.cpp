@@ -9,10 +9,8 @@
 #include "enum.h"
 #include "be_visitor_typecode/typecode_decl.h"
 
-// ********************************************************************
 // Visitor implementation for the Enum type
 // This one for the client header file
-// ********************************************************************
 
 be_visitor_enum_ch::be_visitor_enum_ch (be_visitor_context *ctx)
   : be_visitor_scope (ctx)

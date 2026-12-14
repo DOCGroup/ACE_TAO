@@ -10,9 +10,7 @@
 
 #include <string>
 
-// **********************************************
 //  Visitor for field in the client inline file.
-// **********************************************
 
 be_visitor_valuetype_field_cdr_cs::be_visitor_valuetype_field_cdr_cs (
     be_visitor_context *ctx
@@ -857,8 +855,6 @@ be_visitor_valuetype_field_cdr_cs::visit_union (be_union *node)
 
   return 0;
 }
-
-// ****************************************************************
 
 be_visitor_valuetype_field_cdr_decl::be_visitor_valuetype_field_cdr_decl (
     be_visitor_context *ctx

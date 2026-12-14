@@ -39,7 +39,6 @@ public:
   virtual int decode (TAO_InputCDR &cdr) = 0;
 };
 
-// ****************************************************************
 /**
  * @class TAO_ECG_UDP_Request_Entry
  *
@@ -103,8 +102,6 @@ private:
   CORBA::ULong received_fragments_size_;
   CORBA::ULong default_received_fragments_[ECG_DEFAULT_FRAGMENT_BUFSIZ];
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_ECG_CDR_Message_Receiver
@@ -226,8 +223,6 @@ private:
   CORBA::Boolean check_crc_;
 };
 
-// ****************************************************************
-
 /// Helper for decoding, validating and storing mcast header.
 struct TAO_ECG_CDR_Message_Receiver::Mcast_Header
 {
@@ -243,8 +238,6 @@ struct TAO_ECG_CDR_Message_Receiver::Mcast_Header
             size_t bytes_received,
             CORBA::Boolean checkcrc = 0);
 };
-
-// ****************************************************************
 
 /// Once init() has been called:
 /// Invariant: id_range_high_- id_range_low_ == size_ - 1

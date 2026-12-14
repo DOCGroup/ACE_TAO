@@ -10,9 +10,7 @@
 #ifndef _BE_VISITOR_OPERATION_EXCEPTIONLIST_CS_H_
 #define _BE_VISITOR_OPERATION_EXCEPTIONLIST_CS_H_
 
-// ******************************************************************************
 // Visitor for generating the exception list
-// ******************************************************************************
 
 /**
  * @class be_visitor_operation_exceptlist_cs

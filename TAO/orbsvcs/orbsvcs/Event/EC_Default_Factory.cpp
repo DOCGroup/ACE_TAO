@@ -503,8 +503,6 @@ TAO_EC_Default_Factory::fini ()
   return 0;
 }
 
-// ****************************************************************
-
 TAO_EC_Queue_Full_Service_Object*
 TAO_EC_Default_Factory::find_service_object (const ACE_TCHAR* wanted,
                                              const ACE_TCHAR* fallback)
@@ -994,8 +992,6 @@ TAO_EC_Default_Factory::destroy_supplier_control (TAO_EC_SupplierControl* x)
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
-// ****************************************************************
 
 ACE_STATIC_SVC_DEFINE (TAO_EC_Default_Factory,
                        ACE_TEXT ("EC_Factory"),

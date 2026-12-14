@@ -40,8 +40,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CosEventChannelAdmin::SupplierAdmin_var supplier_admin =
         event_channel->for_suppliers ();
 
-      // ****************************************************************
-
       const int milliseconds = 50;
 
       CEC_Counting_Supplier supplier_00;
@@ -115,8 +113,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       poa->destroy (true, true);
 
       orb->destroy ();
-
-      // ****************************************************************
 
       CORBA::ULong expected =
         task_00.push_count ()

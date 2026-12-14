@@ -250,8 +250,6 @@ using ACE_TString = ACE_WString;
 using ACE_TString = ACE_CString;
 #endif /* ACE_USES_WCHAR */
 
-// ****************************************************************
-
 /**
  * @class ACE_Auto_String_Free
  *

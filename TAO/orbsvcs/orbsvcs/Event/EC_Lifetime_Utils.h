@@ -96,8 +96,6 @@ private:
   int deactivate_;
 };
 
-//***************************************************************************
-
 /**
  * @class TAO_EC_Deactivated_Object
  *
@@ -131,8 +129,6 @@ protected:
   TAO_EC_Object_Deactivator deactivator_;
 };
 
-//***************************************************************************
-
 /**
  * @class TAO_EC_ORB_Holder
  *
@@ -164,8 +160,6 @@ private:
   /// ORB to be destroyed.
   CORBA::ORB_var orb_;
 };
-
-//***************************************************************************
 
 /**
  * @class TAO_EC_Event_Channel_Holder

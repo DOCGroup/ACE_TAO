@@ -58,8 +58,6 @@ protected:
   TAO_Notify::Delivery_Request_Ptr delivery_request_;
 };
 
-/***************************************************************/
-
 /**
  * @class TAO_Notify_Method_Request_Event_Queueable
  *

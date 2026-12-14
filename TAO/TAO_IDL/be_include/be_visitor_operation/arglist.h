@@ -10,9 +10,7 @@
 #ifndef _BE_VISITOR_OPERATION_ARGLIST_H_
 #define _BE_VISITOR_OPERATION_ARGLIST_H_
 
-// ******************************************************************************
 // Operation visitor for argument list - generates parameters in the signature
-// ******************************************************************************
 
 /**
  * @class be_visitor_operation_arglist

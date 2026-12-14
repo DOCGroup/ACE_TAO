@@ -14,9 +14,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// *************************************************************
 // C++ iostream operators for (W)String_var and (W)String_out
-// *************************************************************
 
 #if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
 

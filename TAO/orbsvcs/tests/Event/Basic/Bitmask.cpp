@@ -25,8 +25,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         poa->the_POAManager ();
       poa_manager->activate ();
 
-      // ****************************************************************
-
       TAO_EC_Event_Channel_Attributes attributes (poa.in (),
                                                   poa.in ());
       attributes.consumer_reconnect = 1;
@@ -38,8 +36,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       RtecEventChannelAdmin::EventChannel_var event_channel =
         ec_impl._this ();
 
-      // ****************************************************************
-
       // Obtain the consumer admin..
       RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
         event_channel->for_consumers ();
@@ -47,8 +43,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Obtain the supplier admin..
       RtecEventChannelAdmin::SupplierAdmin_var supplier_admin =
         event_channel->for_suppliers ();
-
-      // ****************************************************************
 
       const int milliseconds = 50;
 
@@ -72,8 +66,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                0x01100000UL,
                                0x00000110UL);
 
-      // ****************************************************************
-
       EC_Counting_Consumer consumer_bitmask_reject ("Consumer/bitmask/reject");
       // Create a consumer, intialize its RT_Info structures, and
       // connnect to the event channel....
@@ -88,8 +80,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                          consumer_qos.get_ConsumerQOS ());
       }
 
-      // ****************************************************************
-
       EC_Counting_Consumer consumer_bitmask_accept ("Consumer/bitmask/accept");
       // Create a consumer, intialize its RT_Info structures, and
       // connnect to the event channel....
@@ -103,8 +93,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                          consumer_qos.get_ConsumerQOS ());
       }
 
-      // ****************************************************************
-
       EC_Counting_Consumer consumer_bitmask_filter ("Consumer/bitmask/filter");
       // Create a consumer, intialize its RT_Info structures, and
       // connnect to the event channel....
@@ -117,8 +105,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         consumer_bitmask_filter.connect (consumer_admin.in (),
                                          consumer_qos.get_ConsumerQOS ());
       }
-
-      // ****************************************************************
 
       EC_Counting_Consumer consumer_bitmask_value ("Consumer/bitmask/value");
       // Create a consumer, intialize its RT_Info structures, and
@@ -134,8 +120,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                         consumer_qos.get_ConsumerQOS ());
       }
 
-      // ****************************************************************
-
       EC_Counting_Consumer consumer_bitmask_loose ("Consumer/bitmask/loose");
       // Create a consumer, intialize its RT_Info structures, and
       // connnect to the event channel....
@@ -150,14 +134,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                         consumer_qos.get_ConsumerQOS ());
       }
 
-      // ****************************************************************
-
       ACE_Time_Value tv (5, 0);
       // Wait for events, using work_pending()/perform_work() may help
       // or using another thread, this example is too simple for that.
       orb->run (tv);
-
-      // ****************************************************************
 
       consumer_bitmask_loose.disconnect ();
       consumer_bitmask_value.disconnect ();
@@ -165,22 +145,14 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       consumer_bitmask_accept.disconnect ();
       consumer_bitmask_reject.disconnect ();
 
-      // ****************************************************************
-
       second_supplier.deactivate ();
       second_supplier.disconnect ();
       first_supplier.deactivate ();
       first_supplier.disconnect ();
 
-      // ****************************************************************
-
       event_channel->destroy ();
 
-      // ****************************************************************
-
       poa->destroy (true, true);
-
-      // ****************************************************************
 
       consumer_bitmask_reject.dump_results (0, 5);
       CORBA::ULong expected =

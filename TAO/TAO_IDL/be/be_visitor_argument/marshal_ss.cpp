@@ -9,10 +9,8 @@
 
 #include "argument.h"
 
-// ************************************************************************
 // Visitor to generate code for passing argument to the marshal/demarshal
 // routines
-// ************************************************************************
 
 be_visitor_args_marshal_ss::
 be_visitor_args_marshal_ss (be_visitor_context *ctx)

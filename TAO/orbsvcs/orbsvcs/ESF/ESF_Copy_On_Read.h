@@ -18,8 +18,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template<class Target> class TAO_ESF_Worker;
 
-// ****************************************************************
-
 /**
  * @class TAO_ESF_Copy_On_Read
  *

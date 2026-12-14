@@ -9,9 +9,7 @@
 #include "helper.h"
 #include "ub_objref_seq.h"
 
-// ************************************************************************
 //               Test_ObjRef_Sequence
-// ************************************************************************
 
 static const char *Coffee_Flavor [] = {
   "Italian Roast",

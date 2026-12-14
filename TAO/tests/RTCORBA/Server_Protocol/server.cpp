@@ -36,8 +36,6 @@ Test_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-//*************************************************************************
-
 const ACE_TCHAR *ior_output_file = ACE_TEXT("test.ior");
 int protocol_chosen = 0;
 CORBA::ULong protocol_type = 0;

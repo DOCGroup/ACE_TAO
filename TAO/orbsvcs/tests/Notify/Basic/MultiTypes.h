@@ -24,8 +24,6 @@
 
 class MultiTypes;
 
-/***************************************************************************/
-
 class MultiTypes_PushConsumer : public TAO_Notify_Tests_PushConsumer
 {
 public:
@@ -36,8 +34,6 @@ public:
 protected:
   MultiTypes* client_;
 };
-
-/***************************************************************************/
 
 class MultiTypes_StructuredPushConsumer : public TAO_Notify_Tests_StructuredPushConsumer
 {
@@ -63,8 +59,6 @@ public:
 protected:
   MultiTypes* client_;
 };
-
-/***************************************************************************/
 
 class MultiTypes : public Notify_Test_Client
 {
@@ -131,8 +125,6 @@ protected:
   /// disconnect_on_last_event_
   int disconnect_on_last_event_;
 };
-
-/***************************************************************************/
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

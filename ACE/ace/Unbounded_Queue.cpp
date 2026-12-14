@@ -316,8 +316,6 @@ ACE_Unbounded_Queue<T>::set (const T &item,
     }
 }
 
-// ****************************************************************
-
 template <class T> void
 ACE_Unbounded_Queue_Const_Iterator<T>::dump () const
 {
@@ -370,8 +368,6 @@ ACE_Unbounded_Queue_Const_Iterator<T>::next (T *&item)
       return 1;
     }
 }
-
-// ****************************************************************
 
 template <class T> void
 ACE_Unbounded_Queue_Iterator<T>::dump () const

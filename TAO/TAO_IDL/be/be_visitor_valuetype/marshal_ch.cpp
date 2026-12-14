@@ -9,9 +9,7 @@
 
 #include "valuetype.h"
 
-// ***************************************************************************
 // Structure visitor for generating  declarations
-// ***************************************************************************
 
 be_visitor_valuetype_marshal_ch::be_visitor_valuetype_marshal_ch (
     be_visitor_context *ctx

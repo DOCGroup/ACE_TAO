@@ -7,9 +7,7 @@
 
 #include "Notify_Test_Client.h"
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
 static const ACE_TCHAR *ior = ACE_TEXT ("file://test_monitor.ior");
 static const ACE_TCHAR *ready_output_file = ACE_TEXT ("ready.txt");

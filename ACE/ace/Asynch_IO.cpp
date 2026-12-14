@@ -88,8 +88,6 @@ ACE_Asynch_Result::implementation () const
   return this->implementation_;
 }
 
-// *********************************************************************
-
 int
 ACE_Asynch_Operation::open (ACE_Handler &handler,
                             ACE_HANDLE handle,
@@ -138,8 +136,6 @@ ACE_Asynch_Operation::get_proactor (ACE_Proactor *user_proactor,
 
   return user_proactor;
 }
-
-// ************************************************************
 
 ACE_Asynch_Read_Stream::ACE_Asynch_Read_Stream ()
   : implementation_ (nullptr)
@@ -219,8 +215,6 @@ ACE_Asynch_Read_Stream::implementation () const
   return this->implementation_;
 }
 
-// ************************************************************
-
 size_t
 ACE_Asynch_Read_Stream::Result::bytes_to_read () const
 {
@@ -256,8 +250,6 @@ ACE_Asynch_Read_Stream::Result::implementation () const
 {
   return this->implementation_;
 }
-
-// ***************************************************
 
 ACE_Asynch_Write_Stream::ACE_Asynch_Write_Stream ()
   : implementation_ (nullptr)
@@ -337,8 +329,6 @@ ACE_Asynch_Write_Stream::implementation () const
   return this->implementation_;
 }
 
-// ************************************************************
-
 size_t
 ACE_Asynch_Write_Stream::Result::bytes_to_write () const
 {
@@ -374,8 +364,6 @@ ACE_Asynch_Write_Stream::Result::implementation () const
 {
   return this->implementation_;
 }
-
-// ************************************************************
 
 ACE_Asynch_Read_File::ACE_Asynch_Read_File ()
   : implementation_ (nullptr)
@@ -463,8 +451,6 @@ ACE_Asynch_Read_File::implementation () const
   return this->implementation_;
 }
 
-// ************************************************************
-
 ACE_Asynch_Read_File::Result::Result (ACE_Asynch_Read_File_Result_Impl *implementation)
   : ACE_Asynch_Read_Stream::Result (implementation),
     implementation_ (implementation)
@@ -482,8 +468,6 @@ ACE_Asynch_Read_File::Result::implementation () const
 {
   return this->implementation_;
 }
-
-// ************************************************************
 
 ACE_Asynch_Write_File::ACE_Asynch_Write_File ()
   : implementation_ (nullptr)
@@ -571,8 +555,6 @@ ACE_Asynch_Write_File::implementation () const
   return this->implementation_;
 }
 
-// ************************************************************
-
 ACE_Asynch_Write_File::Result::Result (ACE_Asynch_Write_File_Result_Impl *implementation)
   : ACE_Asynch_Write_Stream::Result (implementation),
     implementation_ (implementation)
@@ -590,8 +572,6 @@ ACE_Asynch_Write_File::Result::implementation () const
 {
   return this->implementation_;
 }
-
-// *********************************************************************
 
 ACE_Asynch_Accept::ACE_Asynch_Accept ()
   : implementation_ (nullptr)
@@ -654,8 +634,6 @@ ACE_Asynch_Accept::implementation ()  const
   return this->implementation_;
 }
 
-// ************************************************************
-
 size_t
 ACE_Asynch_Accept::Result::bytes_to_read () const
 {
@@ -697,8 +675,6 @@ ACE_Asynch_Accept::Result::implementation () const
 {
   return this->implementation_;
 }
-
-// *********************************************************************
 
 ACE_Asynch_Connect::ACE_Asynch_Connect ()
   : implementation_ (nullptr)
@@ -761,8 +737,6 @@ ACE_Asynch_Connect::implementation ()  const
   return this->implementation_;
 }
 
-// ************************************************************
-
 ACE_Asynch_Connect::Result::Result (ACE_Asynch_Connect_Result_Impl *implementation)
   : ACE_Asynch_Result (implementation),
     implementation_ (implementation)
@@ -787,8 +761,6 @@ ACE_Asynch_Connect::Result::implementation () const
 {
   return this->implementation_;
 }
-
-// ************************************************************
 
 ACE_Asynch_Transmit_File::ACE_Asynch_Transmit_File ()
   : implementation_ (nullptr)
@@ -857,8 +829,6 @@ ACE_Asynch_Transmit_File::implementation () const
   return this->implementation_;
 }
 
-// ****************************************************************************
-
 ACE_HANDLE
 ACE_Asynch_Transmit_File::Result::socket () const
 {
@@ -908,8 +878,6 @@ ACE_Asynch_Transmit_File::Result::implementation () const
 {
   return this->implementation_;
 }
-
-// ************************************************************
 
 ACE_Asynch_Transmit_File::Header_And_Trailer::Header_And_Trailer (ACE_Message_Block *header,
                                                                   size_t header_bytes,
@@ -1035,8 +1003,6 @@ ACE_Asynch_Transmit_File::Header_And_Trailer::transmit_buffers ()
     }
 }
 
-// *********************************************************************
-
 ACE_Handler::ACE_Handler ()
   : proactor_ (nullptr), handle_ (ACE_INVALID_HANDLE)
 {
@@ -1146,8 +1112,6 @@ ACE_Handler::proxy ()
   return this->proxy_;
 }
 
-// ************************************************************
-
 ACE_Service_Handler::ACE_Service_Handler () = default;
 
 ACE_Service_Handler::~ACE_Service_Handler () = default;
@@ -1168,8 +1132,6 @@ ACE_Service_Handler::open (ACE_HANDLE,
                            ACE_Message_Block &)
 {
 }
-
-// ************************************************************
 
 ACE_Asynch_Read_Dgram::ACE_Asynch_Read_Dgram ()
   : implementation_ (nullptr)
@@ -1232,8 +1194,6 @@ ACE_Asynch_Read_Dgram::implementation () const
   return this->implementation_;
 }
 
-// ************************************************************
-
 int
 ACE_Asynch_Read_Dgram::Result::remote_address (ACE_Addr& addr) const
 {
@@ -1277,9 +1237,6 @@ ACE_Asynch_Read_Dgram::Result::implementation () const
 {
   return this->implementation_;
 }
-
-// ************************************************************
-
 
 ACE_Asynch_Write_Dgram::ACE_Asynch_Write_Dgram ()
   : implementation_ (nullptr)
@@ -1341,8 +1298,6 @@ ACE_Asynch_Write_Dgram::implementation () const
 {
   return this->implementation_;
 }
-
-// ************************************************************
 
 size_t
 ACE_Asynch_Write_Dgram::Result::bytes_to_write () const

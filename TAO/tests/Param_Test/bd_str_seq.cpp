@@ -9,9 +9,7 @@
 #include "helper.h"
 #include "bd_str_seq.h"
 
-// ************************************************************************
 //               Test_Bounded_String_Sequence
-// ************************************************************************
 
 Test_Bounded_String_Sequence::Test_Bounded_String_Sequence ()
   : opname_ (CORBA::string_dup ("test_bounded_strseq")),

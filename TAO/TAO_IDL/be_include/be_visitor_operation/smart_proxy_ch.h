@@ -10,9 +10,7 @@
 #ifndef _BE_VISITOR_OPERATION_SMART_PROXY_CH_H_
 #define _BE_VISITOR_OPERATION_SMART_PROXY_CH_H_
 
-// ************************************************************
 // Operation visitor for client header in the smart proxy class
-// ************************************************************
 
 /**
  * @class be_visitor_operation_smart_proxy_ch

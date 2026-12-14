@@ -11,9 +11,7 @@
 const CORBA::ULong MAX_DEPTH = 3;
 const CORBA::ULong MAX_SEQ_LENGTH = 2;
 
-// ************************************************************************
 //               Test_Recursive_Union
-// ************************************************************************
 
 Test_Recursive_Union::Test_Recursive_Union ()
   : opname_ (CORBA::string_dup ("test_recursive_union"))

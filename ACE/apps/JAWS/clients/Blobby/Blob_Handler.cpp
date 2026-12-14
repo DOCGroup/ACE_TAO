@@ -141,7 +141,6 @@ ACE_Blob_Reader::receive_reply ()
   else
     ACE_ERROR_RETURN ((LM_ERROR, "%p\n", "ACE_Blob_Reader::receiveReply():Error while reading header"), -1);
 
-  // ***************************************************************
   // At this point, we have stripped off the header and are ready to
   // process data. buf_ptr points to the data
 
@@ -212,7 +211,6 @@ ACE_Blob_Reader::receive_reply ()
       offset_left -= len;
     }
 
-  // *****************************************************************
   // At this point we are all set to receive the actual data which the
   // user wants. We have made adjustments for offset and are ready to
   // receive the actual data. Receive the data directly into the

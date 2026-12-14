@@ -673,8 +673,6 @@ private:
   int bad_flag_;
 };
 
-/*****************************************************************************/
-
 /**
  * @class ACE_Malloc_Lock_Adapter_T
  *
@@ -687,7 +685,6 @@ private:
  * signature.  See ACE_Process_Semaphore and ACE_Thread_Semaphore for
  * examples.
  */
-/*****************************************************************************/
 
 /**
  * @class ACE_Malloc_LIFO_Iterator_T

@@ -42,8 +42,6 @@ class TAO_Codeset_Manager;
 class TAO_GIOP_Fragmentation_Strategy;
 class TAO_Transport;
 
-// ****************************************************************
-
 class TAO_Export TAO_Protocol_Item
 {
 public:
@@ -87,8 +85,6 @@ private:
 using TAO_ProtocolFactorySet = ACE_Unbounded_Set<TAO_Protocol_Item*>;
 
 using TAO_ProtocolFactorySetItor = ACE_Unbounded_Set_Iterator<TAO_Protocol_Item*>;
-
-// ****************************************************************
 
 /**
  * @class TAO_Resource_Factory

@@ -252,8 +252,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-// ****************************************************************
-
 Client::Client (A::AMI_Test_ptr server,
                 int niterations)
                 :  ami_test_var_ (A::AMI_Test::_duplicate (server)),

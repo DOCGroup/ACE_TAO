@@ -11,9 +11,7 @@
 
 const CORBA::ULong MAX_STRUCTSEQ_LEN = 1;
 
-// ************************************************************************
 //               Test_Bounded_Struct_Sequence
-// ************************************************************************
 
 Test_Bounded_Struct_Sequence::Test_Bounded_Struct_Sequence ()
   : opname_ (CORBA::string_dup ("test_bounded_struct_sequence")),

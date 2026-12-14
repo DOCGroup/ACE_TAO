@@ -15,9 +15,7 @@ int calls_received = 0;
 ACE_TCHAR const *ior      = ACE_TEXT("file://test.ior");
 ACE_TCHAR const *ior_file = ACE_TEXT("test.ior");
 
-/***************************/
 /*** Servant Declaration ***/
-/***************************/
 
 class ST_AMH_Servant : public virtual POA_Test::AMH_Roundtrip
 {
@@ -35,9 +33,7 @@ protected:
   CORBA::ORB_ptr orb_;
 };
 
-/****************************/
 /**** Server Declaration ****/
-/****************************/
 
 /**
  Class that performs all 'dirty' initialisation work that is common to
@@ -96,9 +92,7 @@ int parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-/***************************/
 /*** Servant Definition ***/
-/***************************/
 
 // ------------------------------------------------------------------------
 //

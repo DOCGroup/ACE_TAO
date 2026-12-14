@@ -37,8 +37,6 @@ TAO_ESF_Copy_On_Write_Collection<COLLECTION,ITERATOR>::_decr_refcnt ()
   return 0;
 }
 
-// ****************************************************************
-
 template<class PROXY, class COLLECTION, class ITERATOR, ACE_SYNCH_DECL>
 TAO_ESF_Copy_On_Write<PROXY,COLLECTION,ITERATOR,ACE_SYNCH_USE>::
     TAO_ESF_Copy_On_Write ()
@@ -191,8 +189,6 @@ TAO_ESF_Copy_On_Write_Write_Guard<COLLECTION,ITERATOR,ACE_SYNCH_USE>::
   // Delete outside the mutex, because it may take a long time.
   tmp->_decr_refcnt ();
 }
-
-// ****************************************************************
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

@@ -171,8 +171,6 @@ ACE_Proactor_Timer_Handler::svc ()
   return 0;
 }
 
-// *********************************************************************
-
 ACE_Proactor_Handle_Timeout_Upcall::ACE_Proactor_Handle_Timeout_Upcall ()
   : proactor_ (nullptr)
 {
@@ -298,8 +296,6 @@ ACE_Proactor_Handle_Timeout_Upcall::proactor (ACE_Proactor &proactor)
                        ACE_TEXT (" to be used with ONE (and only one) Proactor\n")),
                       -1);
 }
-
-// *********************************************************************
 
 ACE_Proactor::ACE_Proactor (ACE_Proactor_Impl *implementation,
                             bool delete_implementation,

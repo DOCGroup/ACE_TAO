@@ -9,9 +9,7 @@
 
 #include "operation.h"
 
-// ****************************************************************************
 // visitor to generate the exception list for operations
-// ****************************************************************************
 
 be_visitor_operation_exceptlist_cs::be_visitor_operation_exceptlist_cs (
     be_visitor_context *ctx

@@ -9,9 +9,7 @@
 
 #include "argument.h"
 
-// ************************************************************************
 // visitor for passing arguments to the upcall
-// ************************************************************************
 
 be_visitor_args_upcall_ss::be_visitor_args_upcall_ss (be_visitor_context *ctx)
   : be_visitor_args (ctx)

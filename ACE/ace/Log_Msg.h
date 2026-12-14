@@ -169,8 +169,6 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Log_Msg_Callback;
 class ACE_Log_Msg_Backend;
 
-// ****************************************************************
-
 #define ACE_LOG_MSG ACE_Log_Msg::instance ()
 
 // Forward declaration

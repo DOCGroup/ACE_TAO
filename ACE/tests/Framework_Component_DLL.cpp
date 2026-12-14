@@ -32,8 +32,6 @@ Simple_Service::name ()
   return ACE_TEXT ("Simple_Service");
 }
 
-/***************************************************************************/
-
 template <int which>
 class Server_T : public ACE_Service_Object
 {

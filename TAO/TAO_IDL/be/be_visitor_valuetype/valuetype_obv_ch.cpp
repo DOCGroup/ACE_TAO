@@ -11,9 +11,7 @@
 
 #include "valuetype.h"
 
-// ******************************************************
 // Valuetype visitor for client header
-// ******************************************************
 
 be_visitor_valuetype_obv_ch::be_visitor_valuetype_obv_ch (
     be_visitor_context *ctx

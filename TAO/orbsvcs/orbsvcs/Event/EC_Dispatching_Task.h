@@ -121,8 +121,6 @@ private:
   TAO_EC_Queue_Full_Service_Object* queue_full_service_object_;
 };
 
-// ****************************************************************
-
 class TAO_RTEvent_Serv_Export TAO_EC_Dispatch_Command : public ACE_Message_Block
 {
 public:
@@ -140,8 +138,6 @@ public:
   virtual int execute () = 0;
 };
 
-// ****************************************************************
-
 class TAO_RTEvent_Serv_Export TAO_EC_Shutdown_Task_Command : public TAO_EC_Dispatch_Command
 {
 public:
@@ -150,8 +146,6 @@ public:
   /// Command callback
   virtual int execute () override;
 };
-
-// ****************************************************************
 
 class TAO_RTEvent_Serv_Export TAO_EC_Push_Command : public TAO_EC_Dispatch_Command
 {

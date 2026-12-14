@@ -36,8 +36,6 @@ private:
   PEER* peer_;
 };
 
-// ****************************************************************
-
 /**
  * @class TAO_ESF_Peer_Reconnected
  *
@@ -57,8 +55,6 @@ public:
 private:
   PEER* peer_;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_ESF_Peer_Disconnected

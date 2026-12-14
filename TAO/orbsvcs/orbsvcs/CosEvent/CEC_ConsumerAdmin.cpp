@@ -94,15 +94,11 @@ TAO_CEC_ConsumerAdmin::_default_POA ()
   return PortableServer::POA::_duplicate (this->default_POA_.in ());
 }
 
-// ****************************************************************
-
 void
 TAO_CEC_Propagate_Event_Push::work (TAO_CEC_ProxyPushSupplier *supplier)
 {
   supplier->push (this->event_);
 }
-
-// ****************************************************************
 
 void
 TAO_CEC_Propagate_Event_Pull::work (TAO_CEC_ProxyPullSupplier *supplier)

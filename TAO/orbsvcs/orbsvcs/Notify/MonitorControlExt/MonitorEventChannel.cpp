@@ -20,9 +20,7 @@ using namespace ACE_VERSIONED_NAMESPACE_NAME::ACE::Monitor_Control;
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// ******************************************************************
 // Dynamic Statistic Classes
-// ******************************************************************
 
 class EventChannelConsumersSuppliers
   : public TAO_Dynamic_Statistic<TAO_MonitorEventChannel>
@@ -286,9 +284,7 @@ private:
   bool is_supplier_;
 };
 
-// ******************************************************************
 // TAO_MonitorEventChannel Methods
-// ******************************************************************
 
 TAO_MonitorEventChannel::TAO_MonitorEventChannel (const char* name)
   : name_ (name)

@@ -275,8 +275,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return parameter_corruption;
 }
 
-// ****************************************************************
-
 void
 Client::clear ()
 {

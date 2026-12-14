@@ -20,7 +20,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     {
       // Retrieve the ORB.
       CORBA::ORB_var orb_ = CORBA::ORB_init (argc, argv);
-      // **********************************************************************
 
       // Get an object reference for the ORBs IORManipulation object!
       CORBA::Object_var IORM =
@@ -28,7 +27,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       TAO_IOP::TAO_IOR_Manipulation_var iorm =
                TAO_IOP::TAO_IOR_Manipulation::_narrow (IORM.in ());
-      // **********************************************************************
 
       // Create a few fictitious IORs
       CORBA::Object_var name1 =
@@ -36,13 +34,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::Object_var name2 =
         orb_->string_to_object ("iiop://tango.cs.wustl.edu:7070/xyz");
 
-      // **********************************************************************
       // Create IOR list for use with merge_iors.
       TAO_IOP::TAO_IOR_Manipulation::IORList iors (2);
       iors.length (2);
       iors [0] = name1;
       iors [1] = name2;
-      // **********************************************************************
 
       CORBA::Object_var merged = iorm->merge_iors (iors);
 
@@ -101,7 +97,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                       ACE_TEXT ("\tSo exiting\n")));
           return -1;
         }
-      // **********************************************************************
       // Set properties
       // Property values
 

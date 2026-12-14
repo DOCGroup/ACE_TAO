@@ -9,8 +9,6 @@
 #include "orbsvcs/Notify/Service.h"
 #include "orbsvcs/Time_Utilities.h"
 
-/***************************************************************************/
-
 Throughput_StructuredPushConsumer::Throughput_StructuredPushConsumer (
     Notify_Throughput *test_client
   )
@@ -84,8 +82,6 @@ Throughput_StructuredPushConsumer::push_structured_event (
     test_client_->peer_done ();
   }
 }
-
-/***************************************************************************/
 
 Throughput_StructuredPushSupplier::Throughput_StructuredPushSupplier (
     Notify_Throughput* test_client
@@ -178,7 +174,6 @@ Throughput_StructuredPushSupplier::svc ()
   return 0;
 }
 
-/***************************************************************************/
 Notify_Throughput::Notify_Throughput ()
   : collocated_ec_ (0),
     burst_count_ (1),
@@ -536,8 +531,6 @@ Notify_Throughput::dump_results ()
   suppliers.dump_results (ACE_TEXT("Notify_Supplier/totals"), gsf);
 }
 
-/***************************************************************************/
-
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
@@ -570,8 +563,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   return 0;
 }
-
-// ****************************************************************
 
 Worker::Worker ()
 :done_ (0)

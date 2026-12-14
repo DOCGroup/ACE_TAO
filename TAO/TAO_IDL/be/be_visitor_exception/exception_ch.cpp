@@ -11,9 +11,7 @@
 #include "global_extern.h"
 #include "utl_err.h"
 
-// ******************************************************
 // For client header.
-// ******************************************************
 
 be_visitor_exception_ch::be_visitor_exception_ch (be_visitor_context *ctx)
   : be_visitor_exception (ctx)

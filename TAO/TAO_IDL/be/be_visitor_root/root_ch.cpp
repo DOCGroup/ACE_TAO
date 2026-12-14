@@ -8,9 +8,7 @@
 
 #include "root.h"
 
-// ********************************
 // Root visitor for client header
-// ********************************
 
 be_visitor_root_ch::be_visitor_root_ch (be_visitor_context *ctx)
   : be_visitor_root (ctx)

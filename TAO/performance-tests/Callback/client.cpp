@@ -182,8 +182,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-// ****************************************************************
-
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
@@ -219,8 +217,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   // Indicates successful parsing of the command line
   return 0;
 }
-
-// ****************************************************************
 
 Task::Task (Test::Server_ptr server,
             int iterations)

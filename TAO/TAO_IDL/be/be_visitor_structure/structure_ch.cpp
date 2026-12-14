@@ -8,9 +8,7 @@
 
 #include "structure.h"
 
-// ******************************************************
 // for client header
-// ******************************************************
 
 be_visitor_structure_ch::be_visitor_structure_ch (be_visitor_context *ctx)
   : be_visitor_structure (ctx)

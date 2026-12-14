@@ -168,8 +168,6 @@ private:
 #endif /* TAO_HAS_CORBA_MESSAGING */
 };
 
-// ****************************************************************
-
 class TAO_CEC_Ping_Push_Supplier : public TAO_ESF_Worker<TAO_CEC_ProxyPushConsumer>
 {
 public:
@@ -185,8 +183,6 @@ public:
 private:
   TAO_CEC_SupplierControl *control_;
 };
-
-// ****************************************************************
 
 #if defined (TAO_HAS_TYPED_EVENT_CHANNEL)
 class TAO_CEC_Ping_Typed_Push_Supplier : public TAO_ESF_Worker<TAO_CEC_TypedProxyPushConsumer>
@@ -206,8 +202,6 @@ private:
   TAO_CEC_SupplierControl *control_;
 };
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
-
-// ****************************************************************
 
 class TAO_CEC_Ping_Pull_Supplier : public TAO_ESF_Worker<TAO_CEC_ProxyPullConsumer>
 {

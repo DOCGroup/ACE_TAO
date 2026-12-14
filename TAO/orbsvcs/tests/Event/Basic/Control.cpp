@@ -30,8 +30,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         poa->the_POAManager ();
       poa_manager->activate ();
 
-      // ****************************************************************
-
       TAO_EC_Event_Channel_Attributes attributes (poa.in (),
                                                   poa.in ());
       attributes.consumer_reconnect = 1;
@@ -43,8 +41,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       RtecEventChannelAdmin::EventChannel_var event_channel =
         ec_impl._this ();
 
-      // ****************************************************************
-
       // Obtain the consumer admin..
       RtecEventChannelAdmin::ConsumerAdmin_var consumer_admin =
         event_channel->for_consumers ();
@@ -53,8 +49,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       RtecEventChannelAdmin::SupplierAdmin_var supplier_admin =
         event_channel->for_suppliers ();
 
-      // ****************************************************************
-
       EC_Counting_Supplier supplier0;
 
       supplier0.connect (supplier_admin.in (),
@@ -62,8 +56,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                          event_type,
                          event_source,
                          event_type);
-
-      // ****************************************************************
 
       // Create a consumer, intialize its RT_Info structures, and
       // connnect to the event channel....
@@ -83,13 +75,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       consumer1.connect (consumer_admin.in (),
                          consumer_qos0.get_ConsumerQOS ());
 
-      // ****************************************************************
-
       EC_Counting_Supplier_Task task0 (&supplier0);
 
       task0.activate ();
-
-      // ****************************************************************
 
       ACE_Time_Value tv (10, 0);
       ACE_OS::sleep (tv);
@@ -98,8 +86,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_Thread_Manager::instance ()->wait ();
 
-      // ****************************************************************
-
       // Cleanup..
 
       // The consumers should be disconnected already, but make sure
@@ -107,23 +93,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       //consumer1.disconnect ();
       //consumer0.disconnect ();
 
-      // ****************************************************************
-
       supplier0.disconnect ();
-
-      // ****************************************************************
 
       event_channel->destroy ();
 
-      // ****************************************************************
-
       poa->destroy (true, true);
 
-      // ****************************************************************
-
       orb->destroy ();
-
-      // ****************************************************************
 
       ACE_DEBUG ((LM_DEBUG,
                   "Task 0 pushed %d events\n", task0.push_count ()));
@@ -140,8 +116,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     }
   return 0;
 }
-
-// ****************************************************************
 
 Consumer::Consumer (const char* name,
                     int shutdown_count)

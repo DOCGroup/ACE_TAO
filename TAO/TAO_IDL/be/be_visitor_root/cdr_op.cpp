@@ -9,10 +9,8 @@
 
 #include "root.h"
 
-// ***************************************************************************
 // Root visitor for generating CDR operator declarations in the client header
 // and stub
-// ***************************************************************************
 
 be_visitor_root_cdr_op::be_visitor_root_cdr_op (be_visitor_context *ctx)
   : be_visitor_root (ctx)

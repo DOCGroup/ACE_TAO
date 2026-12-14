@@ -25,13 +25,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         poa->the_POAManager ();
       poa_manager->activate ();
 
-      // ****************************************************************
-
       run_test (poa.in (), 0);
 
       run_test (poa.in (), 1);
-
-      // ****************************************************************
 
       poa->destroy (true, true);
 
@@ -77,8 +73,6 @@ run_test (PortableServer::POA_ptr poa,
   CosEventChannelAdmin::SupplierAdmin_var supplier_admin =
     event_channel->for_suppliers ();
 
-  // ****************************************************************
-
   CEC_Counting_Consumer **consumer = 0;
   CEC_Counting_Supplier **supplier = 0;
 
@@ -108,8 +102,6 @@ run_test (PortableServer::POA_ptr poa,
   // clients.
   event_channel->destroy ();
 
-  // ****************************************************************
-
   for (i = 0; i != n; ++i)
     {
       if (consumer[i]->disconnect_count != 1)
@@ -126,8 +118,6 @@ run_test (PortableServer::POA_ptr poa,
                     supplier[i]->disconnect_count,
                     i));
     }
-
-  // ****************************************************************
 
   for (i = 0; i != n; ++i)
     {

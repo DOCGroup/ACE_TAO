@@ -181,8 +181,6 @@ TAO_EC_Per_Supplier_Filter::_decr_refcnt ()
   return 0;
 }
 
-// ****************************************************************
-
 TAO_EC_Supplier_Filter*
 TAO_EC_Per_Supplier_Filter_Builder::create (
     RtecEventChannelAdmin::SupplierQOS&)

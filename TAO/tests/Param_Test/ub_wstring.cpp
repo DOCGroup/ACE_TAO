@@ -10,9 +10,7 @@
 #include "ub_wstring.h"
 #include "ace/OS_NS_wchar.h"
 
-// ************************************************************************
 //               Test_Unbounded_WString
-// ************************************************************************
 
 Test_Unbounded_WString::Test_Unbounded_WString ()
   : opname_ (CORBA::string_dup ("test_unbounded_wstring")),

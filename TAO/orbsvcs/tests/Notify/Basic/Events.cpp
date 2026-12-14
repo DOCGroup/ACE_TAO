@@ -3,8 +3,6 @@
 #include "tao/debug.h"
 #include "Events.h"
 
-/***************************************************************************/
-
 Event_StructuredPushConsumer::Event_StructuredPushConsumer (Events *test_client)
   : test_client_ (test_client)
 {
@@ -26,8 +24,6 @@ Event_StructuredPushConsumer::push_structured_event (
   this->test_client_->on_event_received ();
 }
 
-/***************************************************************************/
-
 Event_StructuredPushSupplier::Event_StructuredPushSupplier (
     Events* test_client
   )
@@ -37,7 +33,6 @@ Event_StructuredPushSupplier::Event_StructuredPushSupplier (
 
 Event_StructuredPushSupplier::~Event_StructuredPushSupplier () = default;
 
-/***************************************************************************/
 Events::Events ()
   : use_default_admin_ (0), event_count_ (5)
 {
@@ -162,7 +157,6 @@ Events::create_EC ()
                                                this->initial_admin_,
                                                id);
 
-  /****************************************************************/
   /*
   CosNotification::AdminProperties admin(2);
   admin.length (2);
@@ -180,7 +174,6 @@ Events::create_EC ()
   ec_->set_admin (admin);
   */
 
-  /****************************************************************/
   ACE_ASSERT (!CORBA::is_nil (this->ec_.in ()));
 }
 
@@ -276,8 +269,6 @@ Events::check_results ()
       return 1;
     }
 }
-
-/***************************************************************************/
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])

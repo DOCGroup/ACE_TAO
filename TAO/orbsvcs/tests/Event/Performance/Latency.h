@@ -43,8 +43,6 @@ private:
   int remaining_messages_;
 };
 
-// ****************************************************************
-
 class EC_Latency_Supplier : public POA_RtecEventComm::PushSupplier
 {
 public:
@@ -53,8 +51,6 @@ public:
 
   virtual void disconnect_push_supplier ();
 };
-
-// ****************************************************************
 
 /// Send events in another thread
 class Task : public ACE_Task_Base

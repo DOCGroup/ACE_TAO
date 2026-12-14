@@ -668,8 +668,6 @@ ACE_Mutex_Token::type () const
   return (int) ACE_Tokens::MUTEX;
 }
 
-// ************************************************************
-
 int
 ACE_RW_Token::type () const
 {
@@ -1498,8 +1496,6 @@ ACE_Token_Name::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-// ************************************************************
-
 ACE_Token_Proxy *
 ACE_Local_Mutex::clone () const
 {
@@ -1523,8 +1519,6 @@ ACE_Local_Mutex::create_token (const ACE_TCHAR *name)
 }
 
 ACE_Local_Mutex::~ACE_Local_Mutex () = default;
-
-// ************************************************************
 
 ACE_Local_RLock::~ACE_Local_RLock () = default;
 
@@ -1555,8 +1549,6 @@ ACE_Local_RLock::clone () const
                   0);
   return temp;
 }
-
-// ************************************************************
 
 ACE_Local_WLock::~ACE_Local_WLock () = default;
 

@@ -511,8 +511,6 @@ be_visitor_ccm_pre_proc::gen_implicit_ops (be_home *node,
   return 0;
 }
 
-// **************************************************************
-
 int
 be_visitor_ccm_pre_proc::gen_connect_single (be_uses *node)
 {

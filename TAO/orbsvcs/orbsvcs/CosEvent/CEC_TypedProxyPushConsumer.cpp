@@ -348,8 +348,6 @@ TAO_CEC_TypedProxyPushConsumer::invoke (const TAO_CEC_TypedEvent& typed_event)
   this->typed_event_channel_->typed_consumer_admin ()->invoke (typed_event);
 }
 
-// ****************************************************************
-
 TAO_CEC_TypedProxyPushConsumer_Guard::
     TAO_CEC_TypedProxyPushConsumer_Guard (ACE_Lock *lock,
                                           CORBA::ULong &refcount,

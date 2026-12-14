@@ -10,10 +10,8 @@
 
 #include "be_map.h"
 
-// ************************************************************
 // be_visitor_args_arglist for parameter list in method declarations and
 // definitions
-// ************************************************************
 
 be_visitor_args_arglist::be_visitor_args_arglist (be_visitor_context *ctx)
   : be_visitor_args (ctx)

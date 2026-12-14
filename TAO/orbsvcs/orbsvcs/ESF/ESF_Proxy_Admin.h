@@ -118,7 +118,6 @@ private:
   Collection *collection_;
 };
 
-// ****************************************************************
 template <class COUNTED>
 class TAO_ESF_RefCountedRef
 {

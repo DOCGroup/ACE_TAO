@@ -8,9 +8,7 @@
 
 #include "map.h"
 
-// ****************************************************************
 // We have to generate the buffer type in the constructor
-// ****************************************************************
 
 be_visitor_map_buffer_type::be_visitor_map_buffer_type (be_visitor_context *ctx)
   : be_visitor_decl (ctx)

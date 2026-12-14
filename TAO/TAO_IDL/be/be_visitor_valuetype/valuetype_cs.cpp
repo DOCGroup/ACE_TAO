@@ -10,9 +10,7 @@
 
 #include <string>
 
-// ************************************************************
 // Valuetype visitor for client stubs.
-// ************************************************************
 
 be_visitor_valuetype_cs::be_visitor_valuetype_cs (be_visitor_context *ctx)
   : be_visitor_valuetype (ctx)

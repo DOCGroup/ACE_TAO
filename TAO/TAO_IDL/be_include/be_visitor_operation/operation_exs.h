@@ -12,9 +12,7 @@
 
 #include <string>
 
-// ************************************************************
 // Operation visitor for CIAO executor implementations
-// ************************************************************
 
 /**
  * @class be_visitor_operation_exs

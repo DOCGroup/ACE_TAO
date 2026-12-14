@@ -372,7 +372,6 @@
             } \
         } \
      while (0)
-/*******************************************************************/
 
 /// Service Objects, i.e., objects dynamically loaded via the service
 /// configurator, must provide a destructor function with the

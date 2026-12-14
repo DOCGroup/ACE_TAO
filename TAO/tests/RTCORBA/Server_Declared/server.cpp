@@ -66,8 +66,6 @@ Test_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-//*************************************************************************
-
 const ACE_TCHAR *ior_output_file1 = ACE_TEXT("test1.ior");
 const ACE_TCHAR *ior_output_file2 = ACE_TEXT("test2.ior");
 CORBA::Short poa_priority = -1;

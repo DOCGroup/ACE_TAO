@@ -9,9 +9,7 @@
 #include "helper.h"
 #include "bd_long_seq.h"
 
-// ************************************************************************
 //               Test_Bounded_Long_Sequence
-// ************************************************************************
 
 Test_Bounded_Long_Sequence::Test_Bounded_Long_Sequence ()
   : opname_ (CORBA::string_dup ("test_bounded_long_sequence")),

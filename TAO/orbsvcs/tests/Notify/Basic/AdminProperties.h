@@ -15,7 +15,6 @@
 #include "Notify_StructuredPushSupplier.h"
 
 class AdminProperties;
-/***************************************************************************/
 
 class AdminProperties_StructuredPushConsumer : public TAO_Notify_Tests_StructuredPushConsumer
 {
@@ -59,8 +58,6 @@ private:
   /// Client Object.
   AdminProperties* client_;
 };
-
-/***************************************************************************/
 
 /**
  * @class AdminProperties

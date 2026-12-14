@@ -10,9 +10,7 @@
 
 #include <string>
 
-// ******************************************************
 // Typedef visitor for client header
-// ******************************************************
 
 be_visitor_typedef_ch::be_visitor_typedef_ch (be_visitor_context *ctx)
   : be_visitor_typedef (ctx)

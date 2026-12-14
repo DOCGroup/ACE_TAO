@@ -9,9 +9,7 @@
 #include "helper.h"
 #include "ub_short_seq.h"
 
-// ************************************************************************
 //               Test_Short_Sequence
-// ************************************************************************
 
 Test_Short_Sequence::Test_Short_Sequence ()
   : opname_ (CORBA::string_dup ("test_short_sequence")),

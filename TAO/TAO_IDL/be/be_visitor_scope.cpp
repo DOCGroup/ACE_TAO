@@ -13,11 +13,9 @@
 #include "be_visitor_context.h"
 #include "ace/Log_Msg.h"
 
-// ******************************************************
 //  Generic visitor for a scope.
 //  All elements that give rise to a scope inherit from
 //  this class.
-// ******************************************************
 
 be_visitor_scope::be_visitor_scope (be_visitor_context *ctx)
   : be_visitor_decl (ctx)

@@ -31,8 +31,6 @@ namespace CORBA
 
 class TAO_Invocation_Endpoint_Selector;
 
-// ****************************************************************
-
 /**
  * @class TAO_Endpoint_Selector_Factory
  *

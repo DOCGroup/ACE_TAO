@@ -64,8 +64,6 @@ public:
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 };
 
-// ****************************************************************
-
 /**
  * @class TAO_CEC_Reactive_Dispatching
  *

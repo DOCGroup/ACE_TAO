@@ -9,9 +9,7 @@
 #include "helper.h"
 #include "fixed_array.h"
 
-// ************************************************************************
 //               Test_Fixed_Array
-// ************************************************************************
 
 Test_Fixed_Array::Test_Fixed_Array ()
   : opname_ (CORBA::string_dup ("test_fixed_array")),

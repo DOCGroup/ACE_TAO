@@ -323,8 +323,6 @@ TAO_InputCDR::reset_vt_indirect_maps ()
   }
 }
 
-// ****************************************************************
-
 ACE_INLINE CORBA::Boolean operator<< (TAO_OutputCDR &os,
                                       CORBA::Short x)
 {
@@ -504,8 +502,6 @@ ACE_INLINE CORBA::Boolean operator<< (TAO_OutputCDR &os,
   return os << x.val_;
 }
 #endif /* ACE_LACKS_STD_WSTRING */
-
-// ****************************************************************
 
 ACE_INLINE CORBA::Boolean operator>> (TAO_InputCDR &is,
                                       CORBA::Short &x)

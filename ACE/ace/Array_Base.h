@@ -181,8 +181,6 @@ protected:
   friend class ACE_Array_Iterator<T>;
 };
 
-// ****************************************************************
-
 /**
  * @class ACE_Array_Iterator
  *

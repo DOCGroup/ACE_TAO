@@ -20,8 +20,6 @@ Updates_StructuredPushConsumer::offer_change (
   this->test_client_->types_changed (added, removed);
 }
 
-/***************************************************************************/
-
 Updates_StructuredPushSupplier::Updates_StructuredPushSupplier (Updates* test_client)
   :test_client_ (test_client)
 {
@@ -39,8 +37,6 @@ Updates_StructuredPushSupplier::subscription_change (
     ACE_DEBUG ((LM_DEBUG, "StructuredPushSupplier::subscription_change invoked:\n"));
   this->test_client_->types_changed (added, removed);
 }
-
-/***************************************************************************/
 
 Updates::Updates ()
   : added_count_ (0), removed_count_ (0)
@@ -400,8 +396,6 @@ Updates::test_offer_change ()
   }
 
 }
-
-/***************************************************************************/
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])

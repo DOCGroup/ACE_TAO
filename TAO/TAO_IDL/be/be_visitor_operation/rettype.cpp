@@ -8,10 +8,8 @@
 
 #include "operation.h"
 
-// ****************************************************************************
 // Operation visitor for return types. This generates the mapping for a return
 // type in an operation signature
-// ****************************************************************************
 
 be_visitor_operation_rettype::be_visitor_operation_rettype (be_visitor_context
                                                             *ctx)

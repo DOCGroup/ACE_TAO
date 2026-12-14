@@ -11,9 +11,7 @@
 
 #include <utility>
 
-// ******************************************************
 // TypeCode Definitions
-// ******************************************************
 
 be_visitor_typecode_defn::be_visitor_typecode_defn (be_visitor_context * ctx)
     : be_visitor_scope (ctx)

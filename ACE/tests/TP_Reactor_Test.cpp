@@ -97,15 +97,12 @@ static char data[] =
   "Connection: Keep-Alive\r\n"
   "\r\n" ;
 
-// *************************************************************
-
 class LogLocker
 {
 public:
   LogLocker () { ACE_LOG_MSG->acquire (); }
   virtual ~LogLocker () { ACE_LOG_MSG->release (); }
 };
-// *************************************************************
 
 /**
  * @class MyTask
@@ -248,8 +245,6 @@ MyTask::svc ()
   return 0;
 }
 
-// *************************************************************
-
 Acceptor::Acceptor ()
   : ACE_Acceptor<Receiver,ACE_SOCK_ACCEPTOR> ((ACE_Reactor *) nullptr),
     sessions_ (0),
@@ -362,8 +357,6 @@ Acceptor::make_svc_handler (Receiver *&sh)
       }
   return -1;
 }
-
-// *************************************************************
 
 Receiver::Receiver (Acceptor * acceptor, size_t index)
   : acceptor_ (acceptor),
@@ -607,8 +600,6 @@ Receiver::handle_output (ACE_HANDLE h)
   return check_destroy ();
 }
 
-// *************************************************************
-
 Connector::Connector ()
   : ACE_Connector<Sender,ACE_SOCK_CONNECTOR> ((ACE_Reactor *) nullptr),
     sessions_ (0),
@@ -737,8 +728,6 @@ Connector::make_svc_handler (Sender * & sh)
 
   return -1;
 }
-
-// *************************************************************
 
 Sender::Sender (Connector* connector, size_t index)
   : connector_ (connector),
@@ -1010,9 +999,7 @@ Sender::handle_output (ACE_HANDLE h)
   return check_destroy ();
 }
 
-// *************************************************************
 //   Configuration helpers
-// *************************************************************
 int
 print_usage (int /* argc */, ACE_TCHAR *argv[])
 {

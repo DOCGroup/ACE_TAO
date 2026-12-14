@@ -20,8 +20,6 @@
 #  include "ace/MQX_Filesystem.h"
 #endif
 
-/*****************************************************************************/
-
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 #if defined (ACE_WIN32)
