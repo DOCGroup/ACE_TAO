@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 #include "RedGreen_Test.h"
 #include "ace/Arg_Shifter.h"
 #include "ace/Get_Opt.h"

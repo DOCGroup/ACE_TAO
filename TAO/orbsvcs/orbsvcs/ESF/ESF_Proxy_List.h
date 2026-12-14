@@ -1,5 +1,3 @@
-// -*- C++ -*-
-
 /**
  *  @file   ESF_Proxy_List.h
  *
