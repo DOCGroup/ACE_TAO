@@ -24,9 +24,7 @@ TAO_Notify_Method_Request_Event::TAO_Notify_Method_Request_Event (
 {
 }
 
-TAO_Notify_Method_Request_Event::~TAO_Notify_Method_Request_Event()
-{
-}
+TAO_Notify_Method_Request_Event::~TAO_Notify_Method_Request_Event() = default;
 
 void
 TAO_Notify_Method_Request_Event::complete ()

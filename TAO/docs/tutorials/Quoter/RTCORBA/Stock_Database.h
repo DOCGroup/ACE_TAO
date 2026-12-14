@@ -35,14 +35,14 @@ public:
   /// @param file The name of a file to read initial stocks and values from.
   Stock_Database (const char *file, u_int rate = 1);
 
-  typedef std::map <std::string, unsigned int> Init_Map;
+  using Init_Map = std::map<std::string, unsigned int>;
 
   /// Constructor
   /// @param stockmap  A map containing stocks and initial values.  An initial value
   /// of 0 will be assigned a random start value.
   Stock_Database (const Init_Map &stockmap, u_int rate = 0);
 
-  typedef std::string Cookie;
+  using Cookie = std::string;
 
   /**
    * Register a callback object with the database. The callback object must have
@@ -99,7 +99,7 @@ public:
   /// Stop the active object
   void stop ();
 
-  typedef std::map <std::string, StockInfo> Stock_Map;
+  using Stock_Map = std::map<std::string, StockInfo>;
 
   /// This method is not intended to be called by clients of this class,
   /// it is public only by necessity.
@@ -107,7 +107,7 @@ public:
                              siginfo_t * = 0,
                              ucontext_t * = 0);
 
-  typedef std::map <Cookie, CALLBACK_TYPE *> Callback_Map;
+  using Callback_Map = std::map<Cookie, CALLBACK_TYPE *>;
 
 private:
   /// The filname initialized from, if any.

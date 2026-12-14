@@ -13,9 +13,7 @@ namespace ACE
       {
       }
 
-    SessionFactory_Impl::SessionHolder_Impl::~SessionHolder_Impl()
-      {
-      }
+    SessionFactory_Impl::SessionHolder_Impl::~SessionHolder_Impl() = default;
 
     ACE::HTTP::SessionBase& SessionFactory_Impl::SessionHolder_Impl::session ()
       {
@@ -34,9 +32,7 @@ namespace ACE
         ACE::HTTP::SessionFactoryRegistry::instance ().register_session_factory (URL::protocol (), this);
       }
 
-    SessionFactory_Impl::~SessionFactory_Impl ()
-      {
-      }
+    SessionFactory_Impl::~SessionFactory_Impl () = default;
 
     ACE::INet::ConnectionHolder*
     SessionFactory_Impl::create_connection (

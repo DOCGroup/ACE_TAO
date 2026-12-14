@@ -28,7 +28,7 @@ namespace TAO
 {
   class Object_Group_Creator
   {
-    typedef ACE_Vector<ACE_CString> StringVec;
+    using StringVec = ACE_Vector<ACE_CString>;
    public:
     ///////////////////////////
     // construction/destruction
