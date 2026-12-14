@@ -1,5 +1,5 @@
 /**
- *  @file    CC_tests.cpp
+ *  @file CC_tests.cpp
  *
  *    This class implements a number of test objects to test the
  *    concurrency service.

@@ -1,5 +1,5 @@
 /**
- *  @file    Scheduling_Service.h
+ *  @file Scheduling_Service.h
  *
  *    This class implements the functionality of a Scheduling Service in
  *    a stand-alone process.

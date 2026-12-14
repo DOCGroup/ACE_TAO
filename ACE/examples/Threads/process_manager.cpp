@@ -1,5 +1,5 @@
 /**
- *  @file    process_manager.cpp
+ *  @file process_manager.cpp
  *
  * Test out the mechanisms provided by the ACE_Process_Manager.
  * Using the global ACE_Process_Manager::instance(), we first spawn

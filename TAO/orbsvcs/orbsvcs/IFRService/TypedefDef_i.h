@@ -1,5 +1,5 @@
 /**
- *  @file    TypedefDef_i.h
+ *  @file TypedefDef_i.h
  *
  *  TypedefDef servant class.
  *

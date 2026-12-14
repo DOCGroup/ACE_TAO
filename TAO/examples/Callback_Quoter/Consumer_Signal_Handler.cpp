@@ -1,5 +1,5 @@
 /**
- *  @file    Consumer_Signal_Handler.cpp
+ *  @file Consumer_Signal_Handler.cpp
  *
  *  Implementation of the Consumer_Signal_Handler class.
  *

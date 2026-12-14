@@ -1,5 +1,5 @@
 /**
- *  @file    UPIPE_Addr.h
+ *  @file UPIPE_Addr.h
  *  @author Doug Schmidt
  */
 

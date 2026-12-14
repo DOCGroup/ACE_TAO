@@ -1,5 +1,5 @@
 /**
- *  @file    Barrier.h
+ *  @file Barrier.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

@@ -1,5 +1,5 @@
 /**
- *  @file    os_cpio.h
+ *  @file os_cpio.h
  *
  *  cpio archive values
  *

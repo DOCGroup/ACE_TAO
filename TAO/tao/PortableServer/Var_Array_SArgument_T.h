@@ -1,5 +1,5 @@
 /**
- *  @file    Var_Array_SArgument_T.h
+ *  @file Var_Array_SArgument_T.h
  *
  *  @authors Jeff Parsons, Carlos O'Ryan and Ossama Othman
  */

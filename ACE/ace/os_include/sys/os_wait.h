@@ -1,5 +1,5 @@
 /**
- *  @file    os_wait.h
+ *  @file os_wait.h
  *
  *  declarations for waiting
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    Receiver_i.h
+ *  @file Receiver_i.h
  *
  *  Defines the implementation header for the Receiver interface.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    fixed_struct.cpp
+ *  @file fixed_struct.cpp
  *
  *  tests fixed sized structs
  *

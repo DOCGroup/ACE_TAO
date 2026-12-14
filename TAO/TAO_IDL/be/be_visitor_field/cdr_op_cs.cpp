@@ -1,5 +1,5 @@
 /**
- *  @file    cdr_op_cs.cpp
+ *  @file cdr_op_cs.cpp
  *
  *  Visitor generating code for Field in the client stubs file.
  *

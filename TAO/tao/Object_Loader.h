@@ -1,5 +1,5 @@
 /**
- *  @file   Object_Loader.h
+ *  @file Object_Loader.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

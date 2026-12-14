@@ -1,5 +1,5 @@
 /**
- *  @file    octet.cpp
+ *  @file octet.cpp
  *
  *  Implements the SMI Octet datatype (RFC 1155)
  *  This class is fully contained and does not rely on or any other

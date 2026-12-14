@@ -1,5 +1,5 @@
 /**
- *  @file    home.h
+ *  @file home.h
  *
  *  Visitors for generation of code for a component home.
  *

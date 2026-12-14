@@ -1,5 +1,5 @@
 /**
- *  @file    component_fwd.h
+ *  @file component_fwd.h
  *
  *  Visitors for generation of code for forward declared Component
  *

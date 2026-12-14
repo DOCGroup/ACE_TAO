@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_ami_pre_proc.cpp
+ *  @file be_visitor_ami_pre_proc.cpp
  *
  *  This visitor creates for AMI implied IDL constructs
  *  the appropriate AST (Abstract Syntax Tree) node,

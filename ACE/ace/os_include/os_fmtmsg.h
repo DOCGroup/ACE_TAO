@@ -1,5 +1,5 @@
 /**
- *  @file    os_fmtmsg.h
+ *  @file os_fmtmsg.h
  *
  *  message display structures
  *

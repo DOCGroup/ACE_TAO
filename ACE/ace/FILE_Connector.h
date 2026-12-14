@@ -1,5 +1,5 @@
 /**
- *  @file    FILE_Connector.h
+ *  @file FILE_Connector.h
  *  @author Doug Schmidt <d.schmidt@vanderbilt.edu>
  */
 

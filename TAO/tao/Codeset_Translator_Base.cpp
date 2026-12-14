@@ -1,5 +1,5 @@
 /**
- *  @file    Codeset_Translator_Base.cpp
+ *  @file Codeset_Translator_Base.cpp
  *
  * factories are responsible for supplying the proper translator on
  * demand.

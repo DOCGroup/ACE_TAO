@@ -1,5 +1,5 @@
 /**
- *  @file    os_dlfcn.h
+ *  @file os_dlfcn.h
  *
  *  dynamic linking
  *

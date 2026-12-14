@@ -1,5 +1,5 @@
 /**
- *  @file    Union_TypeCode_Static.h
+ *  @file Union_TypeCode_Static.h
  *
  *  Header file for a static @c tk_union CORBA::TypeCode.
  *

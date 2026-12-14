@@ -1,5 +1,5 @@
 /**
- *  @file   Throughput.h
+ *  @file Throughput.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
 

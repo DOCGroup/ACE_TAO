@@ -1,5 +1,5 @@
 /**
- *  @file     IIOP_Endpoint.h
+ *  @file IIOP_Endpoint.h
  *
  *  IIOP implementation of PP Framework Endpoint interface.
  *

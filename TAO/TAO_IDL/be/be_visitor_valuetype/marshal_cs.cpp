@@ -1,5 +1,5 @@
 /**
- *  @file    marshal_cs.cpp
+ *  @file marshal_cs.cpp
  *
  *  Concrete visitor for valuetypes.
  *  This one provides code generation for marshalling.

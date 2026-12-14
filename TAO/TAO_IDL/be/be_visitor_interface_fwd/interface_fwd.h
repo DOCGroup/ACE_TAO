@@ -1,5 +1,5 @@
 /**
- *  @file    interface_fwd.h
+ *  @file interface_fwd.h
  *
  *  Visitors for generation of code for Interface_Fwd
  *

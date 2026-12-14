@@ -1,5 +1,5 @@
 /**
- *  @file     PG_Location_Map.h
+ *  @file PG_Location_Map.h
  *  @author  Ossama Othman <ossama@uci.edu>
  */
 

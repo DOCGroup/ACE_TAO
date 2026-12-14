@@ -1,5 +1,5 @@
 /**
- *  @file    Acceptor.h
+ *  @file Acceptor.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

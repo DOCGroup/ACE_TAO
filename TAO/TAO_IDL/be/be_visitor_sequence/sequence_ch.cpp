@@ -1,5 +1,5 @@
 /**
- *  @file    sequence_ch.cpp
+ *  @file sequence_ch.cpp
  *
  *  Visitor generating code for Sequence in the client header
  *

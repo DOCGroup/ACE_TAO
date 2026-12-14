@@ -1,5 +1,5 @@
 /**
- *  @file    nsadd.cpp
+ *  @file nsadd.cpp
  *
  *  Naming Service add utility
  *

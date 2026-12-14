@@ -1,5 +1,5 @@
 /**
- *  @file    Concurrency_Service.cpp
+ *  @file Concurrency_Service.cpp
  *
  *    This class implements a Concurrency_Service object.
  *

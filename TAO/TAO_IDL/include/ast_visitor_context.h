@@ -1,5 +1,5 @@
 /**
- *  @file    ast_visitor_context.h
+ *  @file ast_visitor_context.h
  *
  *  This class serves to provide the necessary context information to the
  *  visitor as it generates code. This may include the scope inside which the

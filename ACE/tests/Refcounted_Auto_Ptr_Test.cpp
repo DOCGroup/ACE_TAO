@@ -1,5 +1,5 @@
 /**
- *  @file    Refcounted_Auto_Ptr_Test.cpp
+ *  @file Refcounted_Auto_Ptr_Test.cpp
  *
  *  This example tests the @c ACE_Refcounted_Auto_Ptr and illustrates
  *  how they may be dispersed between multiple threads using an

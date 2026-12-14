@@ -1,5 +1,5 @@
 /**
- *  @file    public_assign_cs.h
+ *  @file public_assign_cs.h
  *
  *   Visitor for the Union class.
  *   This one generates code for the assignment operator of the union class

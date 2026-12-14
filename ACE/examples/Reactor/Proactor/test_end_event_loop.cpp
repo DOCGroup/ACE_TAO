@@ -1,5 +1,5 @@
 /**
- *  @file     test_end_event_loop.cpp
+ *  @file test_end_event_loop.cpp
  *
  *  This program tests the event loop mechanism of the
  *  Proactor. To end the event loop, threads that are blocked in

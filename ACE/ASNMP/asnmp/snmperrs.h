@@ -1,7 +1,7 @@
 #ifndef SNMPERRS_H_
 #define SNMPERRS_H_
 /**
- *  @file    snmperrs.h
+ *  @file snmperrs.h
  *
  * Definition of error macros and error strings.
  *

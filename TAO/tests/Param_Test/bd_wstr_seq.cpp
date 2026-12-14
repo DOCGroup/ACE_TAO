@@ -1,5 +1,5 @@
 /**
- *  @file    bd_wstr_seq.cpp
+ *  @file bd_wstr_seq.cpp
  *
  *  tests bounded wide string sequences
  *

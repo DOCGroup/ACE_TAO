@@ -1,5 +1,5 @@
 /**
- *  @file    TAO_Time_Service_Clerk.h
+ *  @file TAO_Time_Service_Clerk.h
  *
  *  This class implements the CosTime::TimeService IDL interface.
  *

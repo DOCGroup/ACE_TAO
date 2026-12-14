@@ -1,5 +1,5 @@
 /**
- *  @file    High_Res_Timer_Test.cpp
+ *  @file High_Res_Timer_Test.cpp
  *
  *  Simple test of ACE_High_Res_Timer.
  *

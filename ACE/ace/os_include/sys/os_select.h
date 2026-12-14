@@ -1,5 +1,5 @@
 /**
- *  @file    os_select.h
+ *  @file os_select.h
  *
  *  select types
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    Thread_Manager_Test.cpp
+ *  @file Thread_Manager_Test.cpp
  *
  *    This program tests the group management mechanisms provided by
  *    the @c ACE_Thread_Manager, including the group signal handling,

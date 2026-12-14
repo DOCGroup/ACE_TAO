@@ -1,5 +1,5 @@
 /**
- *  @file    os_ipc.h
+ *  @file os_ipc.h
  *
  *  XSI interprocess communication access structure
  *

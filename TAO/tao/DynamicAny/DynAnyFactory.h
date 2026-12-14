@@ -1,5 +1,5 @@
 /**
- *  @file    DynAnyFactory.h
+ *  @file DynAnyFactory.h
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
 #ifndef TAO_DYNANYFACTORY_H

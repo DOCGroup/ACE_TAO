@@ -1,5 +1,5 @@
 /**
- *  @file    ArrayDef_i.h
+ *  @file ArrayDef_i.h
  *
  *  ArrayDef servant class.
  *

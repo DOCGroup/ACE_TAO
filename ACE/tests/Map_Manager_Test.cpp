@@ -1,5 +1,5 @@
 /**
- *  @file    Map_Manager_Test.cpp
+ *  @file Map_Manager_Test.cpp
  *
  *   This is a simple test of the @c ACE_Map_Manager and
  *   @c ACE_Hash_Map_Manager that illustrates how to use the forward

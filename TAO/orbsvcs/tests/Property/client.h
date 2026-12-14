@@ -1,5 +1,5 @@
 /**
- *  @file    client.h
+ *  @file client.h
  *
  *  Test client for the Property Service.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    results.cpp
+ *  @file results.cpp
  *
  *  Printing the results
  *

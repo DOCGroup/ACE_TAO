@@ -1,5 +1,5 @@
 /**
- *  @file    Regular_POA.h
+ *  @file Regular_POA.h
  *
  *  Header file for CORBA's ORB type.
  *

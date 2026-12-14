@@ -1,5 +1,5 @@
 /**
- *  @file    HTIOP_Acceptor.h
+ *  @file HTIOP_Acceptor.h
  *
  *  HTIOP specific acceptor processing
  *

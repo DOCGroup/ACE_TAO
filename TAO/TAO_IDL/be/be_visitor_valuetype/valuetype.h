@@ -1,5 +1,5 @@
 /**
- *  @file    valuetype.h
+ *  @file valuetype.h
  *
  *  Concrete visitor for the Valuetype class
  *

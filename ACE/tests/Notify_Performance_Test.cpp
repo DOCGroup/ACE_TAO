@@ -1,5 +1,5 @@
 /**
- *  @file    Notify_Performance_Test.cpp
+ *  @file Notify_Performance_Test.cpp
  *
  *  This test is used to time the notification mechanisms of the
  *  ACE_Reactors. Both the WFMO_Reactor and Select_Reactor can be

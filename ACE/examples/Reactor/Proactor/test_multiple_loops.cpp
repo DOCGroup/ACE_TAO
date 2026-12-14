@@ -1,5 +1,5 @@
 /**
- *  @file    test_multiple_loops.cpp
+ *  @file test_multiple_loops.cpp
  *
  *  This example application shows how to write programs that
  *  combine the Proactor and Reactor event loops. This is possible

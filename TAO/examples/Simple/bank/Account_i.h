@@ -1,5 +1,5 @@
 /**
- *  @file    Account_i.h
+ *  @file Account_i.h
  *
  *  This class implements the Bank IDL interface.
  *

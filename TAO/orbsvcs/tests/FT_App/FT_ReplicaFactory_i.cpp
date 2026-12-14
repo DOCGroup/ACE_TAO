@@ -1,5 +1,5 @@
 /**
- *  @file    FT_ReplicaFactory_i.cpp
+ *  @file FT_ReplicaFactory_i.cpp
  *
  *  This file is part of Fault Tolerant CORBA.
  *

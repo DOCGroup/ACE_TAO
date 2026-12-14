@@ -1,5 +1,5 @@
 /**
- *  @file    field_cs.cpp
+ *  @file field_cs.cpp
  *
  *  Visitor generating code for Field in the client stubs file.
  *

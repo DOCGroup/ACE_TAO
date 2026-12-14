@@ -1,5 +1,5 @@
 /**
- *  @file    array_cs.cpp
+ *  @file array_cs.cpp
  *
  *  Visitor for code generation of Arrays in the client stubs
  *

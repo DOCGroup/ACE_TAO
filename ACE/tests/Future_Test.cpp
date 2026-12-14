@@ -1,5 +1,5 @@
 /**
- *  @file    Future_Test.cpp
+ *  @file Future_Test.cpp
  *
  *  This example tests the ACE Future and illustrates an
  *  implementation of the Active Object pattern, which is described in

@@ -1,5 +1,5 @@
 /**
- *  @file    Config_Test.cpp
+ *  @file Config_Test.cpp
  *
  *    This is a test that makes sure various classes in
  *    @c ACE_Configuration work correctly.

@@ -1,5 +1,5 @@
 /**
- *  @file    SOCK_Dgram_Bcast_Test.cpp
+ *  @file SOCK_Dgram_Bcast_Test.cpp
  *
  *   This simple broadcast test is intended to check if ACE is capable
  *   of sending and receiving broadcasts. In single host environment most

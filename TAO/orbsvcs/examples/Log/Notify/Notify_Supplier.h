@@ -1,5 +1,5 @@
 /**
- *  @file   Notify_Supplier.h
+ *  @file Notify_Supplier.h
  *
  *  An example of using the Notify_Logging_Service.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    server.cpp
+ *  @file server.cpp
  *
  *  Entry point for the chat server.
  *

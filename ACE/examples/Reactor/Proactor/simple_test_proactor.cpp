@@ -1,5 +1,5 @@
 /**
- *  @file    simple_test_proactor.cpp
+ *  @file simple_test_proactor.cpp
  *
  *  Very simple version of test_proactor.cpp.
  *

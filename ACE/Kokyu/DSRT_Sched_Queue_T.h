@@ -1,5 +1,5 @@
 /**
- *  @file  DSRT_Sched_Queue_T.h
+ *  @file DSRT_Sched_Queue_T.h
  *  @author Venkita Subramonian (venkita@cs.wustl.edu)
  */
 

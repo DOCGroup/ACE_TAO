@@ -1,5 +1,5 @@
 /**
- *  @file    os_semaphore.h
+ *  @file os_semaphore.h
  *
  *  semaphores (REALTIME)
  *

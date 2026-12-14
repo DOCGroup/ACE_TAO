@@ -1,5 +1,5 @@
 /**
- *  @file    operation_sh.cpp
+ *  @file operation_sh.cpp
  *
  *  Visitor generating code for Operation in the server header
  *

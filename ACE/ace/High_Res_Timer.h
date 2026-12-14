@@ -1,5 +1,5 @@
 /**
- *  @file    High_Res_Timer.h
+ *  @file High_Res_Timer.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

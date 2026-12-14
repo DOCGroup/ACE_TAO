@@ -1,5 +1,5 @@
 /**
- *  @file     Collocation_Tester.h
+ *  @file Collocation_Tester.h
  *
  *   Server class to perform testing of TAO's collocation mechanism.
  *

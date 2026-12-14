@@ -1,5 +1,5 @@
 /**
- *  @file    amh_sh.cpp
+ *  @file amh_sh.cpp
  *
  *  Visitor generating AMH skeleton code for Operation node in the
  *  skeleton header.

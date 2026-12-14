@@ -1,5 +1,5 @@
 /**
- *  @file    exception.h
+ *  @file exception.h
  *
  *  Visitors for generation of code for Exception
  *

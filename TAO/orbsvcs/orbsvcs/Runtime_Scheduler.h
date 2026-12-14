@@ -1,5 +1,5 @@
 /**
- *  @file    Runtime_Scheduler.h
+ *  @file Runtime_Scheduler.h
  *  @author  Chris Gill <cdgill@cs.wustl.edu>
  */
 

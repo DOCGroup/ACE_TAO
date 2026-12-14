@@ -1,5 +1,5 @@
 /**
- *  @file    ORB.h
+ *  @file ORB.h
  *
  *  Header file for CORBA's ORB type.
  *

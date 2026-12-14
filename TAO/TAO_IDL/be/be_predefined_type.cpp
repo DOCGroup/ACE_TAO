@@ -1,5 +1,5 @@
 /**
- *  @file    be_predefined_type.cpp
+ *  @file be_predefined_type.cpp
  *
  *  Extension of class AST_PredefinedType that provides additional means for C++
  *  mapping.

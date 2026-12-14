@@ -1,5 +1,5 @@
 /**
- *  @file    client.cpp
+ *  @file client.cpp
  *
  *  Test client for the Property Service.
  *

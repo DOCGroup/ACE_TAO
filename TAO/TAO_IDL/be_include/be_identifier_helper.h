@@ -1,5 +1,5 @@
 /**
- *  @file    be_identifier_helper.h
+ *  @file be_identifier_helper.h
  *
  *  Utilities associated with UTL_Identifier.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    Naming_Test.cpp
+ *  @file Naming_Test.cpp
  *
  *    This is a test to illustrate the Naming Services. The test
  *    does binds, rebinds, finds, and unbinds on name bindings using

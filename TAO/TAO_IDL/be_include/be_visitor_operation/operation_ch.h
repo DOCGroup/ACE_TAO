@@ -1,5 +1,5 @@
 /**
- *  @file    operation_ch.h
+ *  @file operation_ch.h
  *
  *  Visitor for generating code for IDL operations in client header
  *

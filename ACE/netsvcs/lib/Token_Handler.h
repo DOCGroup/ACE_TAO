@@ -1,5 +1,5 @@
 /**
- *  @file    Token_Handler.h
+ *  @file Token_Handler.h
  *  @author Douglas C. Schmidt (d.schmidt@vanderbilt.edu)
  *          Tim Harrison (harrison@cs.wustl.edu)
  */

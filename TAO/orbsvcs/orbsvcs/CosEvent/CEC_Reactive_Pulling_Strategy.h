@@ -1,5 +1,5 @@
 /**
- *  @file   CEC_Reactive_Pulling_Strategy.h
+ *  @file CEC_Reactive_Pulling_Strategy.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

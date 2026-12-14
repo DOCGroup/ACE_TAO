@@ -1,5 +1,5 @@
 /**
- *  @file    Contained_i.h
+ *  @file Contained_i.h
  *
  *  Contained servant class.
  *

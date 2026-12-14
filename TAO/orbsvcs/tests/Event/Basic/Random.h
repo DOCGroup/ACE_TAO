@@ -1,5 +1,5 @@
 /**
- *  @file   Random.h
+ *  @file Random.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

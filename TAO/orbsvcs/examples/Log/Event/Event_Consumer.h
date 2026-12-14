@@ -1,5 +1,5 @@
 /**
- *  @file   Event_Consumer.h
+ *  @file Event_Consumer.h
  *
  *  An example of using the Event_Logging_Service.
  *  The Event_Consumer consumes log-generated events.

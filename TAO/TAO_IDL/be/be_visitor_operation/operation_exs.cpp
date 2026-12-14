@@ -1,5 +1,5 @@
 /**
- *  @file    operation_exs.cpp
+ *  @file operation_exs.cpp
  *
  *  Visitor generating code for Operation in the CIAO executor file.
  *

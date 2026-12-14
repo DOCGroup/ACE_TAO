@@ -1,5 +1,5 @@
 /**
- *  @file    be_decl.h
+ *  @file be_decl.h
  *
  *  Extension of the AST_Decl class.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    Target_Test.cpp
+ *  @file Target_Test.cpp
  *
  *  Test all the member functions of the Target class.
  *  Not sure if this object is really required or not in the new framework

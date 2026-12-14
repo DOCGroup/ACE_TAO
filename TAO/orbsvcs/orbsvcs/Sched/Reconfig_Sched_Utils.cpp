@@ -1,5 +1,5 @@
 /**
- *  @file    Reconfig_Sched_Utils.cpp
+ *  @file Reconfig_Sched_Utils.cpp
  *  @author  Chris Gill <cdgill@cs.wustl.edu>
  */
 

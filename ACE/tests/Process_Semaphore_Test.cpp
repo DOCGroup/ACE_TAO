@@ -1,5 +1,5 @@
 /**
- *  @file    Process_Semaphore_Test.cpp
+ *  @file Process_Semaphore_Test.cpp
  *
  *  Tests an ACE Semaphore shared between multiple child processes.
  *

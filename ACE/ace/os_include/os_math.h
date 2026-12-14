@@ -1,5 +1,5 @@
 /**
- *  @file    os_math.h
+ *  @file os_math.h
  *
  *  mathematical declarations
  *

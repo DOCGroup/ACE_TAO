@@ -1,5 +1,5 @@
 /**
- *  @file    IIOP_Acceptor.h
+ *  @file IIOP_Acceptor.h
  *
  *  IIOP specific acceptor processing
  *

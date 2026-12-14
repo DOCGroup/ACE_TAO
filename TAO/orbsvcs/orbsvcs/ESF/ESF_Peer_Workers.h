@@ -1,5 +1,5 @@
 /**
- *  @file   ESF_Peer_Workers.h
+ *  @file ESF_Peer_Workers.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  *  http://doc.ece.uci.edu/~coryan/ESF/index.html

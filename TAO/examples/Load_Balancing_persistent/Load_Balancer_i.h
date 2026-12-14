@@ -1,5 +1,5 @@
 /**
- *  @file   Load_Balancer_i.h
+ *  @file Load_Balancer_i.h
  *
  *  Defines classes that implement interfaces in Load_Balancer.idl
  *

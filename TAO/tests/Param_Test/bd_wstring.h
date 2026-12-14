@@ -1,5 +1,5 @@
 /**
- *  @file    bd_wstring.h
+ *  @file bd_wstring.h
  *
  *   Tests bounded wide string
  *

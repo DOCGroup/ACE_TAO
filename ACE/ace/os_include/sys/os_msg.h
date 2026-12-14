@@ -1,5 +1,5 @@
 /**
- *  @file    os_msg.h
+ *  @file os_msg.h
  *
  *  XSI message queue structures
  *

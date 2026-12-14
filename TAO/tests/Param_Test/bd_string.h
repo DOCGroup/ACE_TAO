@@ -1,5 +1,5 @@
 /**
- *  @file    bd_string.h
+ *  @file bd_string.h
  *
  *   Tests bounded string
  *

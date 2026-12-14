@@ -1,5 +1,5 @@
 /**
- *  @file    os_ifaddrs.h
+ *  @file os_ifaddrs.h
  *
  *  os_ifaddrs.h include
  *

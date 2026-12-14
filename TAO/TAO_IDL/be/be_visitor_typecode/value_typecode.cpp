@@ -1,5 +1,5 @@
 /**
- *  @file  value_typecode.cpp
+ *  @file value_typecode.cpp
  *
  *  Structure TypeCode generation visitor.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    Chrono_Test.cpp
+ *  @file Chrono_Test.cpp
  *
  *  This is a test of the usage of 'std::chrono' throughout ACE
  *  The following items are tested:

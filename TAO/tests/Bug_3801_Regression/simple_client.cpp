@@ -1,5 +1,5 @@
 /**
- *  @file    simple_client.cpp
+ *  @file simple_client.cpp
  *
  *  A very simple client which uses the AMI callback model.
  *

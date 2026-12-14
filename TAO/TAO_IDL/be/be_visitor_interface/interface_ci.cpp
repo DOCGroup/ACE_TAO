@@ -1,5 +1,5 @@
 /**
- *  @file    interface_ci.cpp
+ *  @file interface_ci.cpp
  *
  *  Visitor generating code for Interfaces in the client inline file
  *

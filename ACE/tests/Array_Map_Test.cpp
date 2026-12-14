@@ -1,5 +1,5 @@
 /**
- * @file    Array_Map_Test.cpp
+ * @file Array_Map_Test.cpp
  *
  * Regression test for ACE_Array_Map.
  *

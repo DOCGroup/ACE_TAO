@@ -1,5 +1,5 @@
 /**
- *  @file    Functor.inl
+ *  @file Functor.inl
  *
  *  Inlinable method definitions for non-templatized classes
  *  and template specializations implementing the GOF Command Pattern,

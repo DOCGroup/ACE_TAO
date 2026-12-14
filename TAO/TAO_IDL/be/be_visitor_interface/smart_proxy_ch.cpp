@@ -1,5 +1,5 @@
 /**
- *  @file    smart_proxy_ch.cpp
+ *  @file smart_proxy_ch.cpp
  *
  *  This provides code generation for smart proxy classes for an
  *  interface in the client header.

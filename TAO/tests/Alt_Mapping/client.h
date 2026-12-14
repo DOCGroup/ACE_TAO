@@ -1,5 +1,5 @@
 /**
- *  @file    client.h
+ *  @file client.h
  *
  *  Header file for the Alt_Mapping_Test client application.
  *

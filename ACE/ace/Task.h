@@ -1,5 +1,5 @@
 /**
- *  @file    Task.h
+ *  @file Task.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

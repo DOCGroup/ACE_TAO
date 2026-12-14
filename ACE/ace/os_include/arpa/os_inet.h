@@ -1,5 +1,5 @@
 /**
- *  @file    os_inet.h
+ *  @file os_inet.h
  *
  *  definitions for internet operations
  *

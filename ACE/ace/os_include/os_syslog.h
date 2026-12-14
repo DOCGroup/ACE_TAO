@@ -1,5 +1,5 @@
 /**
- *  @file    os_syslog.h
+ *  @file os_syslog.h
  *
  *  definitions for system error logging
  *

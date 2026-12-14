@@ -1,5 +1,5 @@
 /**
- *  @file     Client_Strategy_Factory.h
+ *  @file Client_Strategy_Factory.h
  *  @author  Chris Cleeland <cleeland@cs.wustl.edu>
  */
 

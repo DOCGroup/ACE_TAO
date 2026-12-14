@@ -1,5 +1,5 @@
 /**
- *  @file    AnyTypeCode_methods.h
+ *  @file AnyTypeCode_methods.h
  *
  *  Declarations of NamedValue and NVlist methods in the CORBA namespace.
  *

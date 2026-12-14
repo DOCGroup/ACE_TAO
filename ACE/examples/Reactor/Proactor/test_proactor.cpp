@@ -1,5 +1,5 @@
 /**
- *  @file    test_proactor.cpp
+ *  @file test_proactor.cpp
  *
  *  This program illustrates how the @c ACE_Proactor can be used to
  *  implement an application that does various asynchronous

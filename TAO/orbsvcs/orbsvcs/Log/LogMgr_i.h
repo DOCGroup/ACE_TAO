@@ -1,5 +1,5 @@
 /**
- *  @file   LogMgr_i.h
+ *  @file LogMgr_i.h
  *
  *  Implementation of the DsLogAdmin::LogMgr interface.
  *

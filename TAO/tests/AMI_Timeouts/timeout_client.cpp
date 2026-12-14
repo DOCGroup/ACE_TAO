@@ -1,5 +1,5 @@
 /**
- *  @file    timeout_client.cpp
+ *  @file timeout_client.cpp
  *
  *  Tests for proper handling of timeouts with AMI
  *

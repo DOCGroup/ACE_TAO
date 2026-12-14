@@ -1,5 +1,5 @@
 /**
- *  @file    transaction.cpp
+ *  @file transaction.cpp
  *
  *  implements blocking SNMPv1 API using a simple state machine
  * transactions over UDP/IP networks

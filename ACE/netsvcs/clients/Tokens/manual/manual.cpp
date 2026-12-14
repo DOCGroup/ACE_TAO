@@ -1,5 +1,5 @@
 /**
- *  @file    manual.cpp
+ *  @file manual.cpp
  *
  *  Allows manual operations on local and remote tokens.
  *

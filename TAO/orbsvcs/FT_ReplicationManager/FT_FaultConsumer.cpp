@@ -1,5 +1,5 @@
 /**
- *  @file    FT_FaultConsumer.cpp
+ *  @file FT_FaultConsumer.cpp
  *
  *  This file is part of TAO's implementation of Fault Tolerant CORBA.
  *  This file provides the implementation of the TAO::FT_FaultConsumer

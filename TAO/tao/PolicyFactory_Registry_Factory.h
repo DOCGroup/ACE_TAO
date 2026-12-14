@@ -1,5 +1,5 @@
 /**
- *  @file   PolicyFactory_Registry_Factory.h
+ *  @file PolicyFactory_Registry_Factory.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

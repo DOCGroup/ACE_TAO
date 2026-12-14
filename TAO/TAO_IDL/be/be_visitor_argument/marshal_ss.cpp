@@ -1,5 +1,5 @@
 /**
- *  @file    marshal_ss.cpp
+ *  @file marshal_ss.cpp
  *
  *  Visitor that generates code that passes the argument variable to the
  *  marshal operations.

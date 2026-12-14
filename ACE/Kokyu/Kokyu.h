@@ -1,5 +1,5 @@
 /**
- *  @file   Kokyu.h
+ *  @file Kokyu.h
  *  @author Venkita Subramonian (venkita@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison Chris Gill,

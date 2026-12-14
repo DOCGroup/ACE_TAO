@@ -1,5 +1,5 @@
 /**
- *  @file    Notifier_i.h
+ *  @file Notifier_i.h
  *
  *  Defines the implementation header for the Supplier interface.
  *

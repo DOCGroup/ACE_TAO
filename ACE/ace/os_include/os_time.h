@@ -1,5 +1,5 @@
 /**
- *  @file    os_time.h
+ *  @file os_time.h
  *
  *  time types
  *

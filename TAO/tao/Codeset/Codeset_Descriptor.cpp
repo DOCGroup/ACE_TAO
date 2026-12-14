@@ -1,5 +1,5 @@
 /**
- *  @file    Codeset_Descriptor.cpp
+ *  @file Codeset_Descriptor.cpp
  *
  *  The base for all the translator factories. Translator factories are
  *  responsible for supplying the proper translator on demand.

@@ -1,5 +1,5 @@
 /**
- *  @file   UUID.h
+ *  @file UUID.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 #ifndef UUID_H

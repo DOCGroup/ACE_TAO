@@ -1,5 +1,5 @@
 /**
- *  @file   OS_main.h
+ *  @file OS_main.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Jesper S. M|ller<stophph@diku.dk>
  *  @author and a cast of thousands...

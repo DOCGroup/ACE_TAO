@@ -1,5 +1,5 @@
 /**
- *  @file   XtResource_Factory.h
+ *  @file XtResource_Factory.h
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  *  @author Marek Brudka <mbrudka@aster.pl>
  */

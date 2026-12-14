@@ -1,5 +1,5 @@
 /**
- *  @file    HTBP_Inside_Squid_Filter.h
+ *  @file HTBP_Inside_Squid_Filter.h
  *  @author Phil Mesnier
  */
 

@@ -1,5 +1,5 @@
 /**
- *  @file    Connector_Registry.h
+ *  @file Connector_Registry.h
  *
  *  Interface for the TAO Connector Registry
  *

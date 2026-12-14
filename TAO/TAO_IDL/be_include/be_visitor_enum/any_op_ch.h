@@ -1,5 +1,5 @@
 /**
- *  @file    any_op_ch.h
+ *  @file any_op_ch.h
  *
  *  Concrete visitor for Enums generating code for the Any operators
  *

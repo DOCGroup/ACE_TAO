@@ -1,5 +1,5 @@
 /**
- *  @file    Objref_TypeCode.h
+ *  @file Objref_TypeCode.h
  *
  *  Header file for
  *    @c tk_abstract_interface,

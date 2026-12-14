@@ -1,5 +1,5 @@
 /**
- *  @file    Naming_Service_Container.cpp
+ *  @file Naming_Service_Container.cpp
  *  @author Bruce Trask <trask_b@ociweb.com>
  */
 

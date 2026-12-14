@@ -1,5 +1,5 @@
 /**
- *  @file   test_i.h
+ *  @file test_i.h
  */
 
 #ifndef TAO_MSAE_TEST_I_H

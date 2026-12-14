@@ -1,5 +1,5 @@
 /**
- *  @file    Peer.h
+ *  @file Peer.h
  *
  *  These classes process Supplier/Consumer events sent from the
  *  gateway (gatewayd) to its various peers (peerd).  The general

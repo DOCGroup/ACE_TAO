@@ -1,5 +1,5 @@
 /**
- *  @file    test_log_msg.cpp
+ *  @file test_log_msg.cpp
  *
  *   This program tests the ACE_Log_Msg abstraction and demontrates
  *   several common use cases.

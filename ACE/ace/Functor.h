@@ -1,5 +1,5 @@
 /**
- *  @file    Functor.h
+ *  @file Functor.h
  *
  *   Non-templatized classes and class template specializations for
  *   implementing function objects that are used in  various places

@@ -1,5 +1,5 @@
 /**
- *  @file    Buffer_Stream_Test.cpp
+ *  @file Buffer_Stream_Test.cpp
  *
  *   This program illustrates an implementation of the classic
  *   "bounded buffer" program using an ASX STREAM containing two

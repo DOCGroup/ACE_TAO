@@ -1,5 +1,5 @@
 /**
- *  @file   octet_sequence.cpp
+ *  @file octet_sequence.cpp
  *
  * Verifies that reference counting is performed correctly for octet
  * sequence marshaling.

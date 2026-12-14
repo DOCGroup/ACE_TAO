@@ -1,5 +1,5 @@
 /**
- *  @file    any_op_cs.cpp
+ *  @file any_op_cs.cpp
  *
  *  Visitor generating code for Any operators for structures
  *

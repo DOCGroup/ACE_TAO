@@ -1,5 +1,5 @@
 /**
- *  @file   Storable_Naming_Context_Factory.h
+ *  @file Storable_Naming_Context_Factory.h
  *  @author Kevin Stanley stanleyk@ociweb.com>
  */
 

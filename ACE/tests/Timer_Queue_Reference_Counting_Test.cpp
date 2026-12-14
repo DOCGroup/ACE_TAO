@@ -1,5 +1,5 @@
 /**
- *  @file    Timer_Queue_Reference_Counting_Test.cpp
+ *  @file Timer_Queue_Reference_Counting_Test.cpp
  *
  *  This test is used to check reference counting of the Event
  *  Handler when it interacts with Timer Queues.

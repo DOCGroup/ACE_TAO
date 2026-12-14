@@ -1,5 +1,5 @@
 /**
- *  @file    Enum_Interfaces_Test.cpp
+ *  @file Enum_Interfaces_Test.cpp
  *
  *   This is a simple test of @c ACE::get_ip_interfaces.  This call
  *   retrieves the IP addresses assigned to the host by

@@ -1,5 +1,5 @@
 /**
- *  @file    CORBA_String.h
+ *  @file CORBA_String.h
  *
  *  Header file for the CORBA string types.
  *

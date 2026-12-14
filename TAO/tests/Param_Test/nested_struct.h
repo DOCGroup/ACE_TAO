@@ -1,5 +1,5 @@
 /**
- *  @file    nested_struct.h
+ *  @file nested_struct.h
  *
  *   Tests nested structures
  *

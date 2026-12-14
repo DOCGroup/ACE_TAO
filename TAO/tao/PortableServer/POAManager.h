@@ -1,5 +1,5 @@
 /**
- *  @file    POAManager.h
+ *  @file POAManager.h
  *
  *   POAManager
  *

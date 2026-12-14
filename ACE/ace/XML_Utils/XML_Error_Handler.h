@@ -1,5 +1,5 @@
 /**
- *  @file  XML_Error_Handler.h
+ *  @file XML_Error_Handler.h
  *
  *  @brief Error handler for Xerces
  *

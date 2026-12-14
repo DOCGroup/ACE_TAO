@@ -1,5 +1,5 @@
 /**
- *  @file    server.cpp
+ *  @file server.cpp
  *
  * This directory contains an example that illustrates how the ACE
  * Service Configurator can dynamically configure an ORB and its

@@ -1,5 +1,5 @@
 /**
- *  @file   timer.h
+ *  @file timer.h
  *  @author Bala <bala@cs.wustl.edu>
  */
 #ifndef TIMER_H

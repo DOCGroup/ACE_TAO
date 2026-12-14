@@ -1,5 +1,5 @@
 /**
- *  @file    SArg_Traits_T.h
+ *  @file SArg_Traits_T.h
  *  @author Jeff Parsons
  *  @author Carlos O'Ryan
  */

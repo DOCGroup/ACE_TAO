@@ -1,5 +1,5 @@
 /**
- *  @file    PrimitiveDef_i.h
+ *  @file PrimitiveDef_i.h
  *
  *  PrimitiveDef servant class.
  *

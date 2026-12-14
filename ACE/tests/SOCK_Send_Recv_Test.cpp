@@ -1,5 +1,5 @@
 /**
- *  @file    SOCK_Send_Recv_Test.cpp
+ *  @file SOCK_Send_Recv_Test.cpp
  *
  *   This is a test of the @c ACE_SOCK's various send and receive
  *   methods.  The test forks two processes or spawns two threads

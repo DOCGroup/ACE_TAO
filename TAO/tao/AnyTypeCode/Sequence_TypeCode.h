@@ -1,5 +1,5 @@
 /**
- *  @file    Sequence_TypeCode.h
+ *  @file Sequence_TypeCode.h
  *
  *  Header file for @c tk_sequence and @c tk_array @c CORBA::TypeCodes.
  *

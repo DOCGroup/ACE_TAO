@@ -1,5 +1,5 @@
 /**
- *  @file    Task_Test.cpp
+ *  @file Task_Test.cpp
  *
  *    This test program illustrates how the ACE barrier
  *    synchronization mechanisms work in conjunction with the

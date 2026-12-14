@@ -1,5 +1,5 @@
 /**
- *  @file    client.cpp
+ *  @file client.cpp
  *
  *  A client, which uses the AMI callback model and timeouts.
  *

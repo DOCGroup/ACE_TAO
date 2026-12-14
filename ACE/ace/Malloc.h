@@ -1,5 +1,5 @@
 /**
- *  @file    Malloc.h
+ *  @file Malloc.h
  *  @author Doug Schmidt and Irfan Pyarali
  */
 

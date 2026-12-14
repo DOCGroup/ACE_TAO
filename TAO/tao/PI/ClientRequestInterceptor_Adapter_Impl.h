@@ -1,5 +1,5 @@
 /**
- *  @file    ClientRequestInterceptor_Adapter_Impl.h
+ *  @file ClientRequestInterceptor_Adapter_Impl.h
  *
  *   This file an adapter class to simplify the support of
  *   interceptors.

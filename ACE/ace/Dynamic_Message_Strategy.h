@@ -1,5 +1,5 @@
 /**
- *  @file    Dynamic_Message_Strategy.h
+ *  @file Dynamic_Message_Strategy.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

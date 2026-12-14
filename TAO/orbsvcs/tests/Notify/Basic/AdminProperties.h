@@ -1,5 +1,5 @@
 /**
- *  @file   AdminProperties.h
+ *  @file AdminProperties.h
  *
  * Test for EC Admin QoS properties.
  *

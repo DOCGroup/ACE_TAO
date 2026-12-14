@@ -1,5 +1,5 @@
 /**
- *  @file    valuetype.cpp
+ *  @file valuetype.cpp
  *
  *  Visitor generating code for Valuetypes. This is a generic visitor.
  *

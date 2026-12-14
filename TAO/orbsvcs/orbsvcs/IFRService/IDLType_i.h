@@ -1,5 +1,5 @@
 /**
- *  @file    IDLType_i.h
+ *  @file IDLType_i.h
  *
  *  IDLType servant class.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    valuetype_init_cs.cpp
+ *  @file valuetype_init_cs.cpp
  *
  *  Visitor generating code for Valuetypes factory in the client header
  *  (see IDL to C++ mapping)

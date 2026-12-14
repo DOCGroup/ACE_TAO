@@ -1,5 +1,5 @@
 /**
- *  @file    Condition_Thread_Mutex.h
+ *  @file Condition_Thread_Mutex.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

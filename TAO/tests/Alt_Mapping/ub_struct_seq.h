@@ -1,5 +1,5 @@
 /**
- *  @file    ub_struct_seq.h
+ *  @file ub_struct_seq.h
  *
  *   Tests unbounded struct sequence
  *

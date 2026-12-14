@@ -1,5 +1,5 @@
 /**
- *  @file    Entries.cpp
+ *  @file Entries.cpp
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
 

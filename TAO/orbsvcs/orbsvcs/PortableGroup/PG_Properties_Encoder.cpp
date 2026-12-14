@@ -1,5 +1,5 @@
 /**
- *  @file    PG_Properties_Encoder.cpp
+ *  @file PG_Properties_Encoder.cpp
  *
  *  This file implements classes to help manage the Properties
  *  defined in the Portable Object Group.

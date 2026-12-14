@@ -1,5 +1,5 @@
 /**
- *  @file    Pipe_Test.cpp
+ *  @file Pipe_Test.cpp
  *
  *  Tests the construction of multiple pipes in a process.
  *

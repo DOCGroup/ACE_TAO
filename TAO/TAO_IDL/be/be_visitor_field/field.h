@@ -1,5 +1,5 @@
 /**
- *  @file    field.h
+ *  @file field.h
  *
  *  Concrete visitor for the base "BE_Field" node
  *

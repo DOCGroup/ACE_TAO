@@ -1,5 +1,5 @@
 /**
- *  @file    ub_objref_seq.cpp
+ *  @file ub_objref_seq.cpp
  *
  *  tests unbounded objref sequences
  *

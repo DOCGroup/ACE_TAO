@@ -1,5 +1,5 @@
 /**
- *  @file     oid.cpp
+ *  @file oid.cpp
  *
  * This module contains the implementation of the oid class. This
  * includes all protected and public member functions. The oid class

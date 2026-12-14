@@ -1,5 +1,5 @@
 /**
- *  @file   RedGreen_Test.h
+ *  @file RedGreen_Test.h
  *
  * Performance test to show improvement in Notify performance by picking the
  * correcting configuration.

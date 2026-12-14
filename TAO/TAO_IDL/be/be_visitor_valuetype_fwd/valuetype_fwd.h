@@ -1,5 +1,5 @@
 /**
- *  @file    valuetype_fwd.h
+ *  @file valuetype_fwd.h
  *
  *  Visitors for generation of code for Valuetype_Fwd
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    be_string.cpp
+ *  @file be_string.cpp
  *
  *  Extension of class AST_String that provides additional means for C++
  *  mapping.

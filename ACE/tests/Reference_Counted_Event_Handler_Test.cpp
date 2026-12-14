@@ -1,5 +1,5 @@
 /**
- *  @file    Reference_Counted_Event_Handler_Test.cpp
+ *  @file Reference_Counted_Event_Handler_Test.cpp
  *
  *  This test is used to check reference counting of the Event
  *  Handler when it interacts with the Reactor.

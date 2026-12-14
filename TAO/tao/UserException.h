@@ -1,5 +1,5 @@
 /**
- *  @file    UserException.h
+ *  @file UserException.h
  *
  *  CORBA::UserException class header.
  *

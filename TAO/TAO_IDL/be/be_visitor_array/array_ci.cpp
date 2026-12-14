@@ -1,5 +1,5 @@
 /**
- *  @file    array_ci.cpp
+ *  @file array_ci.cpp
  *
  *  Visitor generating code for Arrays in the client inline.
  *

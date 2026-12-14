@@ -1,5 +1,5 @@
 /**
- *  @file    CDR.h
+ *  @file CDR.h
  *
  *   Common Data Representation (CDR) marshaling streams.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file   NotifyLogFactory_i.h
+ *  @file NotifyLogFactory_i.h
  *
  *  Implements the Factory for NotifyLog Objects.
  *

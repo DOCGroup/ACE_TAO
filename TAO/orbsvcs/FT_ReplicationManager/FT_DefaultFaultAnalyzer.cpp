@@ -1,5 +1,5 @@
 /**
- *  @file    FT_DefaultFaultAnalyzer.cpp
+ *  @file FT_DefaultFaultAnalyzer.cpp
  *
  *  This file is part of TAO's implementation of Fault Tolerant CORBA.
  *

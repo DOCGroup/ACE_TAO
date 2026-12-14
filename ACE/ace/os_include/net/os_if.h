@@ -1,5 +1,5 @@
 /**
- *  @file    os_if.h
+ *  @file os_if.h
  *
  *  sockets local interfaces
  *

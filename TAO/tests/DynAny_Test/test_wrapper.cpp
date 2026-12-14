@@ -1,5 +1,5 @@
 /**
- *  @file    test_wrapper.cpp
+ *  @file test_wrapper.cpp
  *
  *  This file contains the implementation of the DynAny basic test manager
  *

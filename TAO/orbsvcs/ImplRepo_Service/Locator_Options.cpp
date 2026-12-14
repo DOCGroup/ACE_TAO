@@ -1,5 +1,5 @@
 /**
- *  @file    Locator_Options.cpp
+ *  @file Locator_Options.cpp
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
 

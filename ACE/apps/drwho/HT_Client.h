@@ -1,5 +1,5 @@
 /**
- *  @file    HT_Client.h
+ *  @file HT_Client.h
  *  @author Douglas C. Schmidt
  */
 

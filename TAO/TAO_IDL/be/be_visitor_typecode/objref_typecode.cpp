@@ -1,5 +1,5 @@
 /**
- *  @file  objref_typecode.cpp
+ *  @file objref_typecode.cpp
  *
  *  Object reference TypeCode generation visitor.
  *

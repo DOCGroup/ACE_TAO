@@ -1,5 +1,5 @@
 /**
- *  @file    MEM_Stream.h
+ *  @file MEM_Stream.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
 

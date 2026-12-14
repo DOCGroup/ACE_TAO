@@ -1,5 +1,5 @@
 /**
- *  @file    argument.h
+ *  @file argument.h
  *
  *  Visitors for generation of code for Arguments
  *

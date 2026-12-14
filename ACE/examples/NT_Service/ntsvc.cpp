@@ -1,5 +1,5 @@
 /**
- *  @file    ntsvc.cpp
+ *  @file ntsvc.cpp
  *
  *    This is the implementation of the NT service.  It beeps every 2
  *    seconds until the service is stopped.

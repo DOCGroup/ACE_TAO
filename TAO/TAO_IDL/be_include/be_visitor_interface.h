@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_interface.h
+ *  @file be_visitor_interface.h
  *
  *  Concrete visitor for the Interface class
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    server_A.h
+ *  @file server_A.h
  *
  *    This class implements a simple server for the
  *    Nested Upcalls - Triangle test

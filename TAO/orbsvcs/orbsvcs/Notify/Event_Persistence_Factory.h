@@ -1,5 +1,5 @@
 /**
- *  @file    Event_Persistence_Factory.h
+ *  @file Event_Persistence_Factory.h
  *
  *  A factory class that creates a Routing_Slip_Persistence_Manager.
  *

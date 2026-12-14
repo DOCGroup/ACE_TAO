@@ -1,5 +1,5 @@
 /**
- *  @file    Synch.h
+ *  @file Synch.h
  *
  *   Wrapper Facades for various synchronization mechanisms.
  *

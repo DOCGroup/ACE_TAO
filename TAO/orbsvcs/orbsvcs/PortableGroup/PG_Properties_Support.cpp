@@ -1,5 +1,5 @@
 /**
- *  @file    PG_Properties_Support.cpp
+ *  @file PG_Properties_Support.cpp
  *
  *  This file implements classes to help manage PortableGroup::Properties
  *

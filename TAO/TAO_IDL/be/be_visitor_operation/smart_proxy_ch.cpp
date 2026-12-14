@@ -1,5 +1,5 @@
 /**
- *  @file    smart_proxy_ch.cpp
+ *  @file smart_proxy_ch.cpp
  *
  *  Visitor generating code for Operation node in the client header.
  *

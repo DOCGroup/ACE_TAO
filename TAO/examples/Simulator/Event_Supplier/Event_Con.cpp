@@ -1,5 +1,5 @@
 /**
- *  @file    Event_Con.cpp
+ *  @file Event_Con.cpp
  *
  * This demo just tests the basic functionality of the Event Service
  * One Conumer which inherits from the Rtec Consumer.  One Supplier

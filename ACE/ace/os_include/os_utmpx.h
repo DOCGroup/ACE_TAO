@@ -1,5 +1,5 @@
 /**
- *  @file    os_utmpx.h
+ *  @file os_utmpx.h
  *
  *  user accounting database definitions
  *

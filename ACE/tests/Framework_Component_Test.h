@@ -1,5 +1,5 @@
 /**
- *  @file    Framework_Component_Test.h
+ *  @file Framework_Component_Test.h
  *
  *  Define class needed for generating templates.
  *

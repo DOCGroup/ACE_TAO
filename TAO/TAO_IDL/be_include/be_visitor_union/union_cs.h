@@ -1,5 +1,5 @@
 /**
- *  @file    union_cs.h
+ *  @file union_cs.h
  *
  *   Visitor for the Union class.
  *   This one generates code in the client stubs.

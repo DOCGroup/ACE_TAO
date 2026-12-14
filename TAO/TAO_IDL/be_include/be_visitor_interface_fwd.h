@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_interface_fwd.h
+ *  @file be_visitor_interface_fwd.h
  *
  *  Concrete visitor for the interface_fwd class
  *

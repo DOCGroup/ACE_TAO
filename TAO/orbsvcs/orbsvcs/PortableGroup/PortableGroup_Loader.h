@@ -1,5 +1,5 @@
 /**
- *  @file     PortableGroup_Loader.h
+ *  @file PortableGroup_Loader.h
  *
  *  Loads and initializes the PortableGroup extensions to TAO.
  *

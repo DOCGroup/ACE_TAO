@@ -1,5 +1,5 @@
 /**
- *  @file    os_shm.h
+ *  @file os_shm.h
  *
  *  XSI shared memory facility
  *

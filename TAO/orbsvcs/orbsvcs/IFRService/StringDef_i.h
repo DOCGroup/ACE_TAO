@@ -1,5 +1,5 @@
 /**
- *  @file    StringDef_i.h
+ *  @file StringDef_i.h
  *
  *  StringDef servant class.
  *

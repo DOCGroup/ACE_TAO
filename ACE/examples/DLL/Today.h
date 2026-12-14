@@ -1,5 +1,5 @@
 /**
- *  @file    Today.h
+ *  @file Today.h
  *
  *  This class denotes the Today magazine which is derived from
  *  Magazine.

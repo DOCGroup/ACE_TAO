@@ -1,5 +1,5 @@
 /**
- *  @file    Cache_Map_Manager_Test.h
+ *  @file Cache_Map_Manager_Test.h
  *
  *  Define class needed for generating templates.
  *

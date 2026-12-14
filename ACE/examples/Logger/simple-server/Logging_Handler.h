@@ -1,5 +1,5 @@
 /**
- *  @file    Logging_Handler.h
+ *  @file Logging_Handler.h
  *  @author Doug Schmidt
  */
 

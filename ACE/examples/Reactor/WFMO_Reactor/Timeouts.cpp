@@ -1,5 +1,5 @@
 /**
- *  @file    Timeouts.cpp
+ *  @file Timeouts.cpp
  *
  *  This example application shows how to write Reactor event
  *  loops that handle events for some fixed amount of time.

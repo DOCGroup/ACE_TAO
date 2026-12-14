@@ -1,5 +1,5 @@
 /**
- *  @file    DsEventLogAdmin.idl
+ *  @file DsEventLogAdmin.idl
  *
  *  This module defines the EventLog and
  *  EventLogFactory interfaces.

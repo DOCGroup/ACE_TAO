@@ -1,5 +1,5 @@
 /**
- *  @file    map_ch.cpp
+ *  @file map_ch.cpp
  *
  *  Visitor generating code for Map in the client header
  *

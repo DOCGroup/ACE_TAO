@@ -1,5 +1,5 @@
 /**
- *  @file    Time_Date_Client_i.h
+ *  @file Time_Date_Client_i.h
  *
  *  This class implements the interface calls for RMI.
  *

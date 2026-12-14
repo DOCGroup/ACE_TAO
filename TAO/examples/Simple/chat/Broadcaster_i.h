@@ -1,5 +1,5 @@
 /**
- *  @file    Broadcaster_i.h
+ *  @file Broadcaster_i.h
  *
  *  Defines the implementation header for the Broadcaster interface.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    test_dynarray.h
+ *  @file test_dynarray.h
  *
  *  Header file for class to test DynArray.
  *

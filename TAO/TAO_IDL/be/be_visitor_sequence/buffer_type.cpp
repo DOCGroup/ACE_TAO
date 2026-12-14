@@ -1,5 +1,5 @@
 /**
- *  @file    buffer_type.cpp
+ *  @file buffer_type.cpp
  *
  *  Visitor generating code for the internal buffer type of the Sequence node
  *

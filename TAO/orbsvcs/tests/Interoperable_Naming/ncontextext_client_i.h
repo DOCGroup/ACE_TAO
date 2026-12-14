@@ -1,5 +1,5 @@
 /**
- *  @file    ncontextext_client_i.h
+ *  @file ncontextext_client_i.h
  *
  *  This class implements a simple CORBA client which
  *  converts a Name to a string and viceversa, forms a IIOPNAME

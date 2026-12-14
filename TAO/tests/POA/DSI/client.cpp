@@ -1,5 +1,5 @@
 /**
- *  @file     client.cpp
+ *  @file client.cpp
  *
  *    A client program for the Database IDL module
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    operation.h
+ *  @file operation.h
  *
  *  Visitors for generation of code for Operation
  *

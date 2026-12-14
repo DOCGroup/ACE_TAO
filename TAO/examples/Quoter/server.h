@@ -1,5 +1,5 @@
 /**
- *  @file    server.h
+ *  @file server.h
  *
  *  Implements the Quoter_Server class which handles the initialization of
  *  the quoter implementations.

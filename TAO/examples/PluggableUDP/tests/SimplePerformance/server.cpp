@@ -1,5 +1,5 @@
 /**
- *  @file    server.cpp
+ *  @file server.cpp
  *
  *  Implementation of the server running the UDP object.
  *

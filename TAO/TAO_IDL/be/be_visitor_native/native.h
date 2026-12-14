@@ -1,5 +1,5 @@
 /**
- *  @file    native.h
+ *  @file native.h
  *
  *  Visitors for generation of code for native
  *

@@ -1,5 +1,5 @@
 /**
- *  @file   Replication_Strategy.h
+ *  @file Replication_Strategy.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 

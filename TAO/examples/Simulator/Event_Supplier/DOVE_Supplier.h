@@ -1,5 +1,5 @@
 /**
- *  @file    DOVE_Supplier.h
+ *  @file DOVE_Supplier.h
  *
  *  A wrapper around the event service initialization and marshalling.
  *

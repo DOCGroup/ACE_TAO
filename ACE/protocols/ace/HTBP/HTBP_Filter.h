@@ -1,5 +1,5 @@
 /**
- *  @file    HTBP_Filter.h
+ *  @file HTBP_Filter.h
  *  @author Phil Mesnier
  */
 

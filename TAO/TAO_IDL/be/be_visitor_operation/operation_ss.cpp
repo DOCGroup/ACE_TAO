@@ -1,5 +1,5 @@
 /**
- *  @file    operation_ss.cpp
+ *  @file operation_ss.cpp
  *
  *  Visitor generating code for Operation in the server skeleton
  *

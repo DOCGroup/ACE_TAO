@@ -1,5 +1,5 @@
 /**
- *  @file    exception_cs.h
+ *  @file exception_cs.h
  *
  *  Visitor for Exceptions.
  *  For code generation in client stubs.

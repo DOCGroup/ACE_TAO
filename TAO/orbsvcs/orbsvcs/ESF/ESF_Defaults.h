@@ -1,5 +1,5 @@
 /**
- *  @file   ESF_Defaults.h
+ *  @file ESF_Defaults.h
  *
  * In this file we set the compile time defaults for the framework.
  *

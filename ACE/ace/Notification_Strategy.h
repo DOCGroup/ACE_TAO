@@ -1,5 +1,5 @@
 /**
- *  @file   Notification_Strategy.h
+ *  @file Notification_Strategy.h
  *  @author Doug Schmidt
  */
 #ifndef ACE_NOTIFICATION_STRATEGY_H

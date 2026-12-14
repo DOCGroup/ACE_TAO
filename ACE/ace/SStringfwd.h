@@ -1,5 +1,5 @@
 /**
- *  @file    SStringfwd.h
+ *  @file SStringfwd.h
  *
  *  Forward declarations and typedefs of ACE string types.
  *

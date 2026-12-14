@@ -1,5 +1,5 @@
 /**
- *  @file    Connection_Handler.cpp
+ *  @file Connection_Handler.cpp
  *
  *    This test illustrates how to use the Acceptor role of the
  *    Acceptor-Connector pattern to create multiple threads, each

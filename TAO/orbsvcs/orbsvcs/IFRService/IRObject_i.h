@@ -1,5 +1,5 @@
 /**
- *  @file    IRObject_i.h
+ *  @file IRObject_i.h
  *
  *  IRObject servant class.
  *

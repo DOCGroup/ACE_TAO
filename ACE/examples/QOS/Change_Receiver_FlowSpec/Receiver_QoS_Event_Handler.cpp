@@ -1,5 +1,5 @@
 /**
- *  @file    Receiver_QoS_Event_Handler.cpp
+ *  @file Receiver_QoS_Event_Handler.cpp
  *  @author Vishal Kachroo <vishal@cs.wustl.edu>
  */
 

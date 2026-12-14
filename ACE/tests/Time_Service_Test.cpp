@@ -1,5 +1,5 @@
 /**
- *  @file    Time_Service_Test.cpp
+ *  @file Time_Service_Test.cpp
  *
  *  This example tests the Time Service server and clerk
  *  components. The test forks and execs two processes to run both

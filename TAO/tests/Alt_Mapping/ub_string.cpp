@@ -1,5 +1,5 @@
 /**
- *  @file    ub_string.cpp
+ *  @file ub_string.cpp
  *
  *  tests unbounded strings
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    CC_client.h
+ *  @file CC_client.h
  *
  *    This class implements a client used to test the CosConcurrency
  *    service.

@@ -1,5 +1,5 @@
 /**
- *  @file    Client_i.h
+ *  @file Client_i.h
  *
  *  This class is a template for a CORBA client.
  *  run () sends some valuetypes to a server and

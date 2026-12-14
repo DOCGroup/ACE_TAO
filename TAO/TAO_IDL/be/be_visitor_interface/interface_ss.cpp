@@ -1,5 +1,5 @@
 /**
- *  @file    interface_ss.cpp
+ *  @file interface_ss.cpp
  *
  *  Visitor generating code for Interfaces in the server skeletons file.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    PG_Properties_Support.h
+ *  @file PG_Properties_Support.h
  *
  *  This file declares classes to help manage the PortableGroup::Properties
  *  It serves roughly the same purpose as PG_PropertiesManager, but takes a

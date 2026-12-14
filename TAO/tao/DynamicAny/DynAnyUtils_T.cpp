@@ -1,5 +1,5 @@
 /**
- *  @file    DynAnyUtils_T.cpp
+ *  @file DynAnyUtils_T.cpp
  *
  *  Implementation of templatized common code used in Dynamic Any
  *

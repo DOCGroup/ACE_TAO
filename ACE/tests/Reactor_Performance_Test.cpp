@@ -1,5 +1,5 @@
 /**
- *  @file    Reactor_Performance_Test.cpp
+ *  @file Reactor_Performance_Test.cpp
  *
  *  This test is used to time the dispatching mechanisms of the
  *  @c ACE_Reactors. Both the @c ACE_WFMO_Reactor and

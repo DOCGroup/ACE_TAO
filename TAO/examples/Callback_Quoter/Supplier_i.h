@@ -1,5 +1,5 @@
 /**
- *  @file    Supplier_i.h
+ *  @file Supplier_i.h
  *
  *  This class implements a simple CORBA server that keeps
  *   on sending stock values to the Notifier.

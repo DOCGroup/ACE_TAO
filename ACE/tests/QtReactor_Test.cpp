@@ -1,5 +1,5 @@
 /**
- *  @file    QtReactor_Test.cpp
+ *  @file QtReactor_Test.cpp
  *
  *  Simple test of QtReactor. Test is intended to verify if QtReactor
  *  correctly cooperates with Qt event loop in typical application. Test

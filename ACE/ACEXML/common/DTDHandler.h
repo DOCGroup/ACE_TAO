@@ -1,5 +1,5 @@
 /**
- *  @file    DTDHandler.h
+ *  @file DTDHandler.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
 #ifndef _ACEXML_DTDHANDLER_H_

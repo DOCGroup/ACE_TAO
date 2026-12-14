@@ -1,5 +1,5 @@
 /**
- *  @file    FT_FaultAnalyzer.h
+ *  @file FT_FaultAnalyzer.h
  *
  *  This file is part of TAO's implementation of Fault Tolerant CORBA.
  *

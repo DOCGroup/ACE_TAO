@@ -1,5 +1,5 @@
 /**
- *  @file    test.idl
+ *  @file test.idl
  *
  *  A simple test of nested upcalls.
  *

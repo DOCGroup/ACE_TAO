@@ -1,5 +1,5 @@
 /**
- *  @file    proxy_impl_xh.h
+ *  @file proxy_impl_xh.h
  *
  *  Visitor for generating code for proxy implementations.
  *

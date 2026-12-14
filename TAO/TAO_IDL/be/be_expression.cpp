@@ -1,5 +1,5 @@
 /**
- *  @file    be_expression.cpp
+ *  @file be_expression.cpp
  *
  *  Extension of class AST_Expression that provides additional means for C++
  *  mapping.

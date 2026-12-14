@@ -1,5 +1,5 @@
 /**
- *  @file     objectid.h
+ *  @file objectid.h
  *
  *  ObjectIds redefined for TAO and recognized by CORBA
  *

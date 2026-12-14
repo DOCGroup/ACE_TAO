@@ -1,5 +1,5 @@
 /**
- *  @file    ub_str_seq.cpp
+ *  @file ub_str_seq.cpp
  *
  *  tests unbounded string sequences
  *

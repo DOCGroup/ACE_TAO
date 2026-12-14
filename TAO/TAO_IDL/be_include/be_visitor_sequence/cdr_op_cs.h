@@ -1,5 +1,5 @@
 /**
- *  @file    cdr_op_cs.h
+ *  @file cdr_op_cs.h
  *
  *  Visitors for generation of code for Sequences in client stubs. This one
  *  generates the CDR operators.

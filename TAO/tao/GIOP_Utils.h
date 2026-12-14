@@ -1,5 +1,5 @@
 /**
- *  @file     GIOP_Utils.h
+ *  @file GIOP_Utils.h
  *
  *   GIOP utility definitions
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    typecode.h
+ *  @file typecode.h
  *
  *   Tests typecodes
  *

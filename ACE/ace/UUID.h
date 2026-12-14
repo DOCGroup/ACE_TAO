@@ -1,5 +1,5 @@
 /**
- *  @file  UUID.h
+ *  @file UUID.h
  *  @author Andrew T. Finnel <andrew@activesol.net>
  *  @author Yamuna Krishnmaurthy <yamuna@oomworks.com>
  */

@@ -1,5 +1,5 @@
 /**
- *  @file    os_signal.h
+ *  @file os_signal.h
  *
  *  signals
  *

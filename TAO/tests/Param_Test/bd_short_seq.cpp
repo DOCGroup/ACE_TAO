@@ -1,5 +1,5 @@
 /**
- *  @file    bd_short_seq.cpp
+ *  @file bd_short_seq.cpp
  *
  *  tests bounded short sequences
  *

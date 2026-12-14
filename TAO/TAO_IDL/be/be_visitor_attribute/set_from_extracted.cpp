@@ -1,5 +1,5 @@
 /**
- *  @file    set_from_extracted.cpp
+ *  @file set_from_extracted.cpp
  *
  *  Visitor for generation of arguments to attribute mutators
  *  that were first extracted from an Any

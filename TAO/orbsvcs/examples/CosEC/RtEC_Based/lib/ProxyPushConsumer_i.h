@@ -1,5 +1,5 @@
 /**
- *  @file   ProxyPushConsumer_i.h
+ *  @file ProxyPushConsumer_i.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  *
  * This has the implementation of the

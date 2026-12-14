@@ -1,5 +1,5 @@
 /**
- *  @file   EC_Gateway_IIOP_Factory.h
+ *  @file EC_Gateway_IIOP_Factory.h
  *  @author Johnny Willemsen  (jwillemsen@remedy.nl)
  */
 

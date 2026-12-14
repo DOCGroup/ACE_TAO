@@ -1,5 +1,5 @@
 /**
- *  @file     integer.cpp
+ *  @file integer.cpp
  *
  * Class implemtation for SMI Integer classes.
  *

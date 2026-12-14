@@ -1,5 +1,5 @@
 /**
- *  @file     Single_Threaded_POA.cpp
+ *  @file Single_Threaded_POA.cpp
  *
  *   This program tests to make sure that two threads cannot call
  *   servants in a single threaded POA simultaneously. At the same

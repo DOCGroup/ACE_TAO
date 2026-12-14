@@ -1,5 +1,5 @@
 /**
- *  @file    Refcounted_Auto_Ptr_Test.h
+ *  @file Refcounted_Auto_Ptr_Test.h
  *
  *  Define class needed for generating templates. IBM C++ requires this to
  *  be in its own file for auto template instantiation.

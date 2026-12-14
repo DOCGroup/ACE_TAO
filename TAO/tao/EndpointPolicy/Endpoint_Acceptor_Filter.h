@@ -1,5 +1,5 @@
 /**
- *  @file    Endpoint_Acceptor_Filter.h
+ *  @file Endpoint_Acceptor_Filter.h
  *
  *  Subclass of TAO_Default_Acceptor_Filter that populates mprofile and filters
  *  mprofile with the endpoint policy in TAO_POA_Manager.

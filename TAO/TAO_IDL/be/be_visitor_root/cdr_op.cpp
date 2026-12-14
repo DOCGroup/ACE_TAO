@@ -1,5 +1,5 @@
 /**
- *  @file    cdr_op.cpp
+ *  @file cdr_op.cpp
  *
  *  Visitor generating code for the CDR operators for types defined
  *  in Root's scope.

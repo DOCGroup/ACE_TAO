@@ -1,5 +1,5 @@
 /**
- *  @file    valuebox.h
+ *  @file valuebox.h
  *
  *  Concrete visitor for the Valuebox class
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    interface_ex_idl.cpp
+ *  @file interface_ex_idl.cpp
  *
  *  Visitor generating code for Interfaces in the
  *  CIAO executor IDL file.

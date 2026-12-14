@@ -1,5 +1,5 @@
 /**
- *  @file    home_svh.cpp
+ *  @file home_svh.cpp
  *
  *  Visitor generating code for Homes in the servant header.
  *

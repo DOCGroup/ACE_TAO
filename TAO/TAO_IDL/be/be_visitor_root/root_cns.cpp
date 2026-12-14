@@ -1,5 +1,5 @@
 /**
- *  @file    root_cns.cpp
+ *  @file root_cns.cpp
  *
  *  Visitor generating code for Root in the CIAO
  *  connector impl source

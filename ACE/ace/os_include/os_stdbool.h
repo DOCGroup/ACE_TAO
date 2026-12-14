@@ -1,5 +1,5 @@
 /**
- *  @file    os_stdbool.h
+ *  @file os_stdbool.h
  *
  *  boolean type and values
  *

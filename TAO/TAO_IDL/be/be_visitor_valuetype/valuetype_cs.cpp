@@ -1,5 +1,5 @@
 /**
- *  @file    valuetype_cs.cpp
+ *  @file valuetype_cs.cpp
  *
  *  Visitor generating code for Valuetypes in the client stubs file.
  *

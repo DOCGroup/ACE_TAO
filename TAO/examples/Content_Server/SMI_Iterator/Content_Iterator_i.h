@@ -1,5 +1,5 @@
 /**
- *  @file     Content_Iterator_i.h
+ *  @file Content_Iterator_i.h
  *
  *   Header file for the Web_Server::Content_Iterator implementation.
  *

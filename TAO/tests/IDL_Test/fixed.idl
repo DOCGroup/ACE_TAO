@@ -1,5 +1,5 @@
 /**
- *  @file    fixed.idl
+ *  @file fixed.idl
  *
  *  Coverage for IDL fixed-point types and their generated C++ mappings.
  */

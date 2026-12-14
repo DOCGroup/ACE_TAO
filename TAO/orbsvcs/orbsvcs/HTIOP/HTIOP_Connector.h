@@ -1,5 +1,5 @@
 /**
- *  @file    HTIOP_Connector.h
+ *  @file HTIOP_Connector.h
  *
  *  HTIOP specific connector processing
  *

@@ -1,5 +1,5 @@
 /**
- *  @file   Policy_Current.h
+ *  @file Policy_Current.h
  *
  * An implementation for the CORBA::PolicyCurrent interface.
  *

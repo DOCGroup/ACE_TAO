@@ -1,5 +1,5 @@
 /**
- *  @file    LifeCycle_Service_i.h
+ *  @file LifeCycle_Service_i.h
  *
  *  A Life Cycle Service for the Quoter example.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    operation_ss.h
+ *  @file operation_ss.h
  *
  *  Visitor for generating code for IDL operations in server skeletons
  *

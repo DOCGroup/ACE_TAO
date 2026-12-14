@@ -1,5 +1,5 @@
 /**
- *  @file    fixed_array.h
+ *  @file fixed_array.h
  *
  *   Tests fixed size array
  *

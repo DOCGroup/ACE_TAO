@@ -1,5 +1,5 @@
 /**
- *  @file   Safe_InputCDR.h
+ *  @file Safe_InputCDR.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 #ifndef SAFE_INPUTCDR_H

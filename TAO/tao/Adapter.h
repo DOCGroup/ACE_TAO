@@ -1,5 +1,5 @@
 /**
- *  @file    Adapter.h
+ *  @file Adapter.h
  *  @author Carlos O'Ryan (coryan@uci.edu)
  */
 

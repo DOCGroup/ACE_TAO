@@ -1,5 +1,5 @@
 /**
- *  @file    Cached_Accept_Conn_Test.cpp
+ *  @file Cached_Accept_Conn_Test.cpp
  *
  *  The test illustrates how the @c ACE_Strategy_Connector works by
  *  showing how you can cache connections on the client using

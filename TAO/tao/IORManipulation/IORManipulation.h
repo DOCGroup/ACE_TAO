@@ -1,5 +1,5 @@
 /**
- *  @file    IORManipulation.h
+ *  @file IORManipulation.h
  *
  *  This class implements IOR interface to the ORB
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_native.h
+ *  @file be_visitor_native.h
  *
  *  Concrete visitor for the native class
  *

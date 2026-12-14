@@ -1,5 +1,5 @@
 /**
- *  @file    Logging_Sup.cpp
+ *  @file Logging_Sup.cpp
  *
  * Event Supplier for visualizing scheduling behavior, using arrival
  * and dispatch data logged by an event channel dispatch command object

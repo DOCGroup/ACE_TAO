@@ -1,5 +1,5 @@
 /**
- *  @file    Manager.h
+ *  @file Manager.h
  *
  *  A manager class that merger IORS and designates primary
  *

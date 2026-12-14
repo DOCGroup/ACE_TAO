@@ -1,5 +1,5 @@
 /**
- *  @file    be_attribute.h
+ *  @file be_attribute.h
  *
  *  Extension of class AST_Attribute that provides additional means for C++
  *  mapping.

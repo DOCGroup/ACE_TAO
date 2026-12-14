@@ -1,5 +1,5 @@
 /**
- *  @file    operation_is.cpp
+ *  @file operation_is.cpp
  *
  *  Visitor generating code for Operation in the implementation skeleton
  *

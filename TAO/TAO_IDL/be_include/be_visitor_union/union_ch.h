@@ -1,5 +1,5 @@
 /**
- *  @file    union_ch.h
+ *  @file union_ch.h
  *
  *   Visitor for the Union class.
  *   This one generates code in the client header.

@@ -1,5 +1,5 @@
 /**
- *  @file   PushConsumer.h
+ *  @file PushConsumer.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 

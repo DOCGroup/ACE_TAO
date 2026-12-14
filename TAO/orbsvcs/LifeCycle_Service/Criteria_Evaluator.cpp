@@ -1,5 +1,5 @@
 /**
- *  @file    Criteria_Evaluator.cpp
+ *  @file Criteria_Evaluator.cpp
  *
  *  An Evaluator for the CosLifeCycle Criteria
  *

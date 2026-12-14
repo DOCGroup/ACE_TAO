@@ -1,5 +1,5 @@
 /**
- *  @file    TypeCode.h
+ *  @file TypeCode.h
  *
  *  Header file the @c CORBA::TypeCode class.
  *

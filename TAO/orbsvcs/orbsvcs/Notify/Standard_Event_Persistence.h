@@ -1,5 +1,5 @@
 /**
- *  @file    Standard_Event_Persistence.h
+ *  @file Standard_Event_Persistence.h
  *
  *  The standard implementation of Event_Persistence_Factory.
  *

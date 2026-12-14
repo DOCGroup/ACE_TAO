@@ -1,5 +1,5 @@
 /**
- *  @file    interface_ex_idl.h
+ *  @file interface_ex_idl.h
  *
  *  Concrete visitor for the Interface node.
  *  This provides for code generation in the CIAO

@@ -1,5 +1,5 @@
 /**
- *  @file    component_svs.h
+ *  @file component_svs.h
  *
  *  Concrete visitor for the Component node.
  *  This provides for code generation in the servant source

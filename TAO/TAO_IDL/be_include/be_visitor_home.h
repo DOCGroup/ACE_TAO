@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_home.h
+ *  @file be_visitor_home.h
  *
  *  Concrete visitor for the Home class
  *

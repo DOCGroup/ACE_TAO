@@ -1,5 +1,5 @@
 /**
- *  @file    nsdel.cpp
+ *  @file nsdel.cpp
  *
  *  Naming Service del utility
  *

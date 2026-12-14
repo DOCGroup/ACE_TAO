@@ -1,5 +1,5 @@
 /**
- *  @file    Compiler_Features_20_DLL.h
+ *  @file Compiler_Features_20_DLL.h
  *
  *  Test DLL export with default constructor
  */

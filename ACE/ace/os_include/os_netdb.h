@@ -1,5 +1,5 @@
 /**
- *  @file    os_netdb.h
+ *  @file os_netdb.h
  *
  *  definitions for network database operations
  *

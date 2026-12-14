@@ -1,5 +1,5 @@
 /**
- *  @file    Monotonic_Task_Test.cpp
+ *  @file Monotonic_Task_Test.cpp
  *
  *    This is a test that verifies the time policy features of the
  *    ACE_Task template.

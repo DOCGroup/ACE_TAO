@@ -1,5 +1,5 @@
 /**
- *  @file    HTBP_Channel.cpp
+ *  @file HTBP_Channel.cpp
  *  @author Phil Mesnier, Priyanka Gontla
  */
 #include "HTBP_Channel.h"

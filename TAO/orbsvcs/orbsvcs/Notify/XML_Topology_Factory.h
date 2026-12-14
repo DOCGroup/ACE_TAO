@@ -1,5 +1,5 @@
 /**
- *  @file    XML_Topology_Factory.h
+ *  @file XML_Topology_Factory.h
  *  @author Jonathan Pollack <pollack_j@ociweb.com>
  */
 

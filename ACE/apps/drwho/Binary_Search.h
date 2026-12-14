@@ -1,5 +1,5 @@
 /**
- *  @file    Binary_Search.h
+ *  @file Binary_Search.h
  *
  *  Defines a binary search abstraction for friend records.
  *

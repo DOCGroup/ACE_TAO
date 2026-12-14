@@ -1,5 +1,5 @@
 /**
- *  @file     wait_for_completion.cpp
+ *  @file wait_for_completion.cpp
  *
  *   This program tests the wait_for_completion feature of a POA.
  *

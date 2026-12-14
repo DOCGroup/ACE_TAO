@@ -1,5 +1,5 @@
 /**
- *  @file    Enum_TypeCode.h
+ *  @file Enum_TypeCode.h
  *
  *  Header file for a @c tk_enum CORBA::TypeCode.
  *

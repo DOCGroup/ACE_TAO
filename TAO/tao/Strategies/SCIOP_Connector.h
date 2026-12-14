@@ -1,5 +1,5 @@
 /**
- *  @file    SCIOP_Connector.h
+ *  @file SCIOP_Connector.h
  *
  *  SCIOP specific connector processing
  *

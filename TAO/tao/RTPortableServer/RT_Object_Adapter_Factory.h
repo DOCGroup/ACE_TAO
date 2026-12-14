@@ -1,5 +1,5 @@
 /**
- *  @file    RT_Object_Adapter_Factory.h
+ *  @file RT_Object_Adapter_Factory.h
  *  @author  Frank Hunleth
  */
 

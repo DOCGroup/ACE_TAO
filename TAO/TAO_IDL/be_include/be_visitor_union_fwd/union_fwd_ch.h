@@ -1,5 +1,5 @@
 /**
- *  @file    union_fwd_ch.h
+ *  @file union_fwd_ch.h
  *
  *  Concrete visitor for the be_union_fwd node.
  *

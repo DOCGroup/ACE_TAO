@@ -1,5 +1,5 @@
 /**
- *  @file    connector_ami_exs.cpp
+ *  @file connector_ami_exs.cpp
  *
  *  Visitor generating code for AMI4CCM Connectors in the exec
  *  impl source.

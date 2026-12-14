@@ -1,5 +1,5 @@
 /**
- *  @file    be_native.h
+ *  @file be_native.h
  *
  *  The native IDL type
  *

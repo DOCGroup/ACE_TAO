@@ -1,5 +1,5 @@
 /**
- *  @file    ComponentDef_i.h
+ *  @file ComponentDef_i.h
  *
  *  ComponentDef servant class.
  *

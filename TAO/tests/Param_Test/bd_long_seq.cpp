@@ -1,5 +1,5 @@
 /**
- *  @file    bd_long_seq.cpp
+ *  @file bd_long_seq.cpp
  *
  *  tests bounded long sequences
  *

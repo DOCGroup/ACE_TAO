@@ -1,5 +1,5 @@
 /**
- *  @file    CosEventChannelFactory_i.h
+ *  @file CosEventChannelFactory_i.h
  *
  *  This class implements the CosEventChannelFactory
  *

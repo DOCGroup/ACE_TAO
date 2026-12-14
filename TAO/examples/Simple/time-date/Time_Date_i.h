@@ -1,5 +1,5 @@
 /**
- *  @file    Time_Date_i.h
+ *  @file Time_Date_i.h
  *
  *  This class implements the Time_Date IDL interface.
  *

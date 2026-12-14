@@ -1,5 +1,5 @@
 /**
- *  @file    SPIPE_Connector.h
+ *  @file SPIPE_Connector.h
  *  @author Doug Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Prashant Jain <pjain@cs.wustl.edu>
  */

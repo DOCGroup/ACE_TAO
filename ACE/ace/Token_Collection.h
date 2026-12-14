@@ -1,5 +1,5 @@
 /**
- *  @file    Token_Collection.h
+ *  @file Token_Collection.h
  *
  *  The ACE_Token class offers methods for acquiring, renewing,
  *  and releasing a synchronization token on a per-token basis.  The

@@ -3,7 +3,7 @@
 #ifndef OID_CLS_
 #define OID_CLS_
 /**
- *  @file    oid.h
+ *  @file oid.h
  *
  * This class is fully contained and does not rely on or any other
  * SNMP libraries. This class is portable across any platform

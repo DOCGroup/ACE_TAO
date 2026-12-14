@@ -1,5 +1,5 @@
 /**
- *  @file   CORBALOC_Parser.h
+ *  @file CORBALOC_Parser.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *  @author Priyanka Gontla (pgontla@uci.edu)
  */

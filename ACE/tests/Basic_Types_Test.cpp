@@ -1,5 +1,5 @@
 /**
- *  @file    Basic_Types_Test.cpp
+ *  @file Basic_Types_Test.cpp
  *
  *  Checks the #defines in ace/Basic_Types.h, and a few other basics.
  *

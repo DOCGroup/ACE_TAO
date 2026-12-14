@@ -1,5 +1,5 @@
 /**
- *  @file   Codeset_Registry.h
+ *  @file Codeset_Registry.h
  *
  * ACE wrapper around access functions for the OSF's DCE codeset registry
  * access functions

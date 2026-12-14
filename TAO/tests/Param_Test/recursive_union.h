@@ -1,5 +1,5 @@
 /**
- *  @file    recursive_union.h
+ *  @file recursive_union.h
  *
  *  Tests a union that contains a sequence of itself
  *

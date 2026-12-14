@@ -1,5 +1,5 @@
 /**
- *  @file    Consumer_Input_Handler.cpp
+ *  @file Consumer_Input_Handler.cpp
  *
  *  Implementation of the Consumer_Input_Handler class.
  *

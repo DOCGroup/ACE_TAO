@@ -1,5 +1,5 @@
 /**
- *  @file    bd_str_seq.h
+ *  @file bd_str_seq.h
  *
  *   Tests bounded sequences of strings
  *

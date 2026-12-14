@@ -1,5 +1,5 @@
 /**
- *  @file    RTPortableServer.h
+ *  @file RTPortableServer.h
  *  @author  Frank Hunleth  <fhuntleth@cs.wustl.edu>
  */
 

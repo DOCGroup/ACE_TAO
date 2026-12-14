@@ -1,5 +1,5 @@
 /**
- *  @file    TSS_Test_Errno.h
+ *  @file TSS_Test_Errno.h
  *
  *  This file contains the definition of Errno.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    Object_T.h
+ *  @file Object_T.h
  *
  *   Templatized utilities common to all IDL interfaces.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file   Cleanup_Func_Registry.h
+ *  @file Cleanup_Func_Registry.h
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

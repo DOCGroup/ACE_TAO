@@ -1,5 +1,5 @@
 /**
- *  @file    RT_Policy_Validator.h
+ *  @file RT_Policy_Validator.h
  *
  *  This file contains the declaration for the RTCORBA policy validator.
  *

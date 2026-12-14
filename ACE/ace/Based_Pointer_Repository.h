@@ -1,5 +1,5 @@
 /**
- *  @file    Based_Pointer_Repository.h
+ *  @file Based_Pointer_Repository.h
  *  @author Dietrich Quehl <Dietrich.Quehl@med.siemens.de>
  *  @author Douglas C. Schmidt <schmidt@.cs.wustl.edu>
  */

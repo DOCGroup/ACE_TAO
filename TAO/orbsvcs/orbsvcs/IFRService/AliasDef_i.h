@@ -1,5 +1,5 @@
 /**
- *  @file    AliasDef_i.h
+ *  @file AliasDef_i.h
  *
  *  AliasDef servant class.
  *

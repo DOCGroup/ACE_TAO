@@ -1,5 +1,5 @@
 /**
- *  @file    be_interface_fwd.cpp
+ *  @file be_interface_fwd.cpp
  *
  *  Extension of class AST_InterfaceFwd that provides additional means for C++
  *  mapping of an interface.

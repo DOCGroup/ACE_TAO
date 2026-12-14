@@ -1,5 +1,5 @@
 /**
- *  @file    small_union.h
+ *  @file small_union.h
  *
  *   Tests Anys
  *

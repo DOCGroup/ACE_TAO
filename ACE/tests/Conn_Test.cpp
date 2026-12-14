@@ -1,5 +1,5 @@
 /**
- *  @file    Conn_Test.cpp
+ *  @file Conn_Test.cpp
  *
  *   This is a test of the @c ACE_Acceptor and @c ACE_Connector
  *   classes. The test forks processes or spawns threads (depending

@@ -1,5 +1,5 @@
 /**
- *  @file    field_cdr_cs.h
+ *  @file field_cdr_cs.h
  *
  *  Visitor generating code for Field in the client stubs file.
  *

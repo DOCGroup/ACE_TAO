@@ -1,5 +1,5 @@
 /**
- *  @file    bd_wstring.cpp
+ *  @file bd_wstring.cpp
  *
  *  tests bounded wide strings
  *

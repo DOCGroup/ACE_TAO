@@ -1,5 +1,5 @@
 /**
- *  @file   default_resource.h
+ *  @file default_resource.h
  *  @author Chris Cleeland
  *  @author Carlos O'Ryan
  */

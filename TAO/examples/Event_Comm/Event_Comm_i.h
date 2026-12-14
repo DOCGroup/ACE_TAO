@@ -1,5 +1,5 @@
 /**
- *  @file    Event_Comm_i.h
+ *  @file Event_Comm_i.h
  *
  *  Class interface for the implementation of the distributed
  *  event notification mechanism.

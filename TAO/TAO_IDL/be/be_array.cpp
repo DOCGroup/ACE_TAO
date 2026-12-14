@@ -1,5 +1,5 @@
 /**
- *  @file    be_array.cpp
+ *  @file be_array.cpp
  *
  *  Extension of class AST_Array that provides additional means for C++
  *  mapping.

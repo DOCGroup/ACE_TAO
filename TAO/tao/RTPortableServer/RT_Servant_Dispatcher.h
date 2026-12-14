@@ -1,5 +1,5 @@
 /**
- *  @file    RT_Servant_Dispatcher.h
+ *  @file RT_Servant_Dispatcher.h
  *  @author Frank Hunleth (fhunleth@cs.wustl.edu)
  */
 

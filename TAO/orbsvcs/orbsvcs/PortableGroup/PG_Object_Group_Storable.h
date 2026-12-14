@@ -1,5 +1,5 @@
 /**
- *  @file    PG_Object_Group_Storable.h
+ *  @file PG_Object_Group_Storable.h
  *
  * Contains declaration for class PG_Object_Group_Storable.
  *

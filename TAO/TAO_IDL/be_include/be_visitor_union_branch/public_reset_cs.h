@@ -1,5 +1,5 @@
 /**
- *  @file    public_reset_cs.h
+ *  @file public_reset_cs.h
  *
  *   Visitor for the Union class.
  *   This one generates code for the reset method of the union class

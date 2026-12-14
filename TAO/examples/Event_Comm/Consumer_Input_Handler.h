@@ -1,5 +1,5 @@
 /**
- *  @file    Consumer_Input_Handler.h
+ *  @file Consumer_Input_Handler.h
  *  @author Douglas C. Schmidt (d.schmidt@vanderbilt.edu)
  */
 

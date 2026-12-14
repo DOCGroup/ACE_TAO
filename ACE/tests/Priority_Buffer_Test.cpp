@@ -1,5 +1,5 @@
 /**
- *  @file    Priority_Buffer_Test.cpp
+ *  @file Priority_Buffer_Test.cpp
  *
  *    This is a simple test to illustrate the priority mechanism of
  *    @c ACE_Message_Queues. The producer uses an @c ACE_Message_Queue

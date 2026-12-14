@@ -1,5 +1,5 @@
 /**
- *  @file    os_utsname.h
+ *  @file os_utsname.h
  *
  *  system name structure
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    exception_ch.cpp
+ *  @file exception_ch.cpp
  *
  *  Visitor generating code for Exception in the client header
  *

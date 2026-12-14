@@ -1,5 +1,5 @@
 /**
- *  @file    Event_Sup.cpp
+ *  @file Event_Sup.cpp
  *
  * Event Supplier for the flight simulator
  *

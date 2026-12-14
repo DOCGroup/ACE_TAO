@@ -1,5 +1,5 @@
 /**
- *  @file    Policy_Validator.h
+ *  @file Policy_Validator.h
  *
  *  This file contains the declaration for the POA policy validator
  *  interface.

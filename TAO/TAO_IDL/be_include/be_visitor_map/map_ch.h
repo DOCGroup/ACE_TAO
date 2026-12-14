@@ -1,5 +1,5 @@
 /**
- *  @file    map_ch.h
+ *  @file map_ch.h
  *
  *  Concrete visitor for the Map class
  *  This one provides code generation for the Map node in the client

@@ -1,5 +1,5 @@
 /**
- *  @file    Bug_3729_Regression_Test.cpp
+ *  @file Bug_3729_Regression_Test.cpp
  */
 
 #include "test_config.h"

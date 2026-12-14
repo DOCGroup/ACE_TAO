@@ -1,5 +1,5 @@
 /**
- *  @file    PG_Property_Set.h
+ *  @file PG_Property_Set.h
  *
  *  This file declares classes to help manage the Properties
  *  defined in the Portable Object Group.

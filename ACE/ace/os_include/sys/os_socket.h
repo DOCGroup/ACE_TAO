@@ -1,5 +1,5 @@
 /**
- *  @file    os_socket.h
+ *  @file os_socket.h
  *
  *  main sockets header
  *

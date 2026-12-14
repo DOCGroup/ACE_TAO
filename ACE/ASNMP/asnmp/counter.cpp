@@ -1,5 +1,5 @@
 /**
- *  @file     counter.cpp
+ *  @file counter.cpp
  *
  *  Class implementation for SMI Counter32 class.
  *

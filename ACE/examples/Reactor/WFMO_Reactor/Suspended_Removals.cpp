@@ -1,5 +1,5 @@
 /**
- *  @file    Suspended_Removals.cpp
+ *  @file Suspended_Removals.cpp
  *
  *  Tests the Reactor's ability to handle removal of suspended
  *  handles.

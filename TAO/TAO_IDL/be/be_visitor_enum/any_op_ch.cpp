@@ -1,5 +1,5 @@
 /**
- *  @file    any_op_ch.cpp
+ *  @file any_op_ch.cpp
  *
  *  Visitor generating code for Enums for the Any operators
  *

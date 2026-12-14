@@ -1,5 +1,5 @@
 /**
- *  @file    typedef_ch.cpp
+ *  @file typedef_ch.cpp
  *
  *  Visitor generating code for Typedef in the client header
  *

@@ -1,5 +1,5 @@
 /**
-*  @file   amh_rh_ss.h
+*  @file amh_rh_ss.h
 *
 *  Creates code for AMH-RH operations.
 *

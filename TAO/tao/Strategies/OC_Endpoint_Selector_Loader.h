@@ -1,5 +1,5 @@
 /**
- *  @file   OC_Endpoint_Selector_Loader.h
+ *  @file OC_Endpoint_Selector_Loader.h
  *
  * Strategies for selecting profile/endpoint from an IOR for making an
  * invocation.

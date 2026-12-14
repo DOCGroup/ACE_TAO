@@ -1,5 +1,5 @@
 /**
- *  @file    field_ch.h
+ *  @file field_ch.h
  *
  *  Visitor generating code for valuetype fields in the valuetype class
  *  (header).

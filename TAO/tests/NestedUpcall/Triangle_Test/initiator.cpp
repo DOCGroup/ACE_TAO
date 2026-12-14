@@ -1,5 +1,5 @@
 /**
- *  @file    initiator.cpp
+ *  @file initiator.cpp
  *
  *  This class implements a simple server for the
  *  Nested Upcalls - Triangle test.

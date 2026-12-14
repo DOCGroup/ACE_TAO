@@ -1,5 +1,5 @@
 /**
- *  @file    Supplier_Timer_Handler.h
+ *  @file Supplier_Timer_Handler.h
  *
  *  Definition of the Supplier_Timer_Handler class.
  *

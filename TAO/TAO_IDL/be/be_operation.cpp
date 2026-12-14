@@ -1,5 +1,5 @@
 /**
- *  @file    be_operation.cpp
+ *  @file be_operation.cpp
  *
  *  Extension of class AST_Operation that provides additional means for C++
  *  mapping.

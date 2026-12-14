@@ -1,5 +1,5 @@
 /**
- *  @file   ConnectDisconnect.h
+ *  @file ConnectDisconnect.h
  *
  * Test connect-disconnect methods of Notify.
  *

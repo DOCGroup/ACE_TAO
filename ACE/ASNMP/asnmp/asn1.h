@@ -1,7 +1,7 @@
 #ifndef ASN1
 #define ASN1
 /**
- *  @file    asn1.h
+ *  @file asn1.h
  *
  * Abstract Syntax Notation One, ASN.1
  * As defined in ISO/IS 8824 and ISO/IS 8825

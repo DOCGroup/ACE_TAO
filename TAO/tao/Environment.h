@@ -1,5 +1,5 @@
 /**
- *  @file   Environment.h
+ *  @file Environment.h
  *
  * Declare the CORBA::Environment class.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    LocateRequest_Invocation.h
+ *  @file LocateRequest_Invocation.h
  *  @author Balachandran Natarajan <bala@dre.vanderbilt.edu>
  */
 

@@ -1,5 +1,5 @@
 /**
- *  @file   Codeset_Symbols.h
+ *  @file Codeset_Symbols.h
  *
  * Symbolic names for codeset ids.
  *

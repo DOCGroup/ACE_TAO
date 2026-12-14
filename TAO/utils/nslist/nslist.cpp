@@ -1,5 +1,5 @@
 /**
- *  @file    nslist.cpp
+ *  @file nslist.cpp
  *
  *  Naming Service listing utility
  *

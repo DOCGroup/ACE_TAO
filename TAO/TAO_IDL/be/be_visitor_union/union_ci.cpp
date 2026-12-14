@@ -1,5 +1,5 @@
 /**
- *  @file    union_ci.cpp
+ *  @file union_ci.cpp
  *
  *  Visitor generating code for Union in the client inline file
  *

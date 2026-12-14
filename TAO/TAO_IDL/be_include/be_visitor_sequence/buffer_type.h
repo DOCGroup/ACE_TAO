@@ -1,5 +1,5 @@
 /**
- *  @file    buffer_type.h
+ *  @file buffer_type.h
  *
  *  Concrete visitor for the Sequence class
  *  This one provides code generation for the buffer type of the Sequence

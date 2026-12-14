@@ -1,5 +1,5 @@
 /**
- *  @file    field_ci.cpp
+ *  @file field_ci.cpp
  *
  *   Visitor for the Valuetype class.
  *   This one generates code for accessor and modifier functions of

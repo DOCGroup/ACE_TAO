@@ -1,5 +1,5 @@
 /**
- *  @file     test_i.cpp
+ *  @file test_i.cpp
  *
  *   This is a simple test servant implementation
  *

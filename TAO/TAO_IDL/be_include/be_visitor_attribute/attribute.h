@@ -1,5 +1,5 @@
 /**
- *  @file    attribute.h
+ *  @file attribute.h
  *
  *  Visitor for the Attribute class.
  *

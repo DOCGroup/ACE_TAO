@@ -1,5 +1,5 @@
 /**
- *  @file    Integer_Test.cpp
+ *  @file Integer_Test.cpp
  *
  *  Test all the member functions of the Integer class. An Object
  *  representing an ASN.1 Integer64 SMI 32 bit Integer SYNTAX.

@@ -1,5 +1,5 @@
 /**
- *  @file    os_inttypes.h
+ *  @file os_inttypes.h
  *
  *  fixed size integer types
  *

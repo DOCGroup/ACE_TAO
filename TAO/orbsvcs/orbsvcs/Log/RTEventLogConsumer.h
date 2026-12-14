@@ -1,5 +1,5 @@
 /**
- *  @file   RTEventLogConsumer.h
+ *  @file RTEventLogConsumer.h
  *
  *  The RTEventLogConsumer connects to the RTEventLog and logs the events
  *  that are pushed to the RTEventLog.

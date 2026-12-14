@@ -1,5 +1,5 @@
 /**
- *  @file    TkReactor_Test.cpp
+ *  @file TkReactor_Test.cpp
  *
  *    This is a simple test that illustrates the possibility to integrate
  *    ACE to the Tk Main Loop. This program uses ACE_TkReactor class to

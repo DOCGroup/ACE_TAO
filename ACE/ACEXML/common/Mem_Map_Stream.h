@@ -1,4 +1,4 @@
-/** @file   Mem_Map_Stream.h
+/** @file Mem_Map_Stream.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Krishnakumar B <kitty@cs.wustl.edu>
  */

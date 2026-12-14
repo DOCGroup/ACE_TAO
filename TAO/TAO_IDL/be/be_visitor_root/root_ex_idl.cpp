@@ -1,5 +1,5 @@
 /**
- *  @file    root_ex_idl.cpp
+ *  @file root_ex_idl.cpp
  *
  *  Visitor generating code for Root in the CIAO executor IDL
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    DEV.h
+ *  @file DEV.h
  *  @author Gerhard Lenzer
  */
 

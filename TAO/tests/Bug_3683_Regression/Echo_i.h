@@ -1,5 +1,5 @@
 /**
- *  @file    Echo_i.h
+ *  @file Echo_i.h
  *
  *  This class implements the Echo IDL interface.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file     Acceptor_Registry.h
+ *  @file Acceptor_Registry.h
  *
  *  Interface for the TAO pluggable protocol framework.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    os_langinfo.h
+ *  @file os_langinfo.h
  *
  *  language information constants
  *

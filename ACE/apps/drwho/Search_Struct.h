@@ -1,5 +1,5 @@
 /**
- *  @file    Search_Struct.h
+ *  @file Search_Struct.h
  *  @author Douglas C. Schmidt
  */
 

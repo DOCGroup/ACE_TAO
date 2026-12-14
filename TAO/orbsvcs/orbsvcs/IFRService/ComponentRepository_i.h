@@ -1,5 +1,5 @@
 /**
- *  @file    ComponentRepository_i.h
+ *  @file ComponentRepository_i.h
  *
  *  ComponentRepository servant class.
  *

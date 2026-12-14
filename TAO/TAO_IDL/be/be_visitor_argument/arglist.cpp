@@ -1,5 +1,5 @@
 /**
- *  @file    arglist.cpp
+ *  @file arglist.cpp
  *
  *  Visitor that generates the parameters in an Operation signature
  *

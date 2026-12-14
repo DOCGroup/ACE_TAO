@@ -1,5 +1,5 @@
 /**
- *  @file    SSLIOP_Acceptor.h
+ *  @file SSLIOP_Acceptor.h
  *
  *  IIOP/SSL specific acceptor processing
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    Stream_Modules.h
+ *  @file Stream_Modules.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

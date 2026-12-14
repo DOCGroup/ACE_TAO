@@ -1,5 +1,5 @@
 /**
- *  @file    be_template_module.h
+ *  @file be_template_module.h
  *
  *  Extension of class AST_Template_Module that provides additional means for C++
  *  mapping of a module.

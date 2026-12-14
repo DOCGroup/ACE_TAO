@@ -1,5 +1,5 @@
 /**
- *  @file    root.cpp
+ *  @file root.cpp
  *
  *  Visitor generating code for the Root node. This is a generic visitor.
  *

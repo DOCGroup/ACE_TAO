@@ -1,5 +1,5 @@
 /**
- *  @file    public_assign_cs.cpp
+ *  @file public_assign_cs.cpp
  *
  *  Visitor generating code for Union Branch for the assignment operator
  *

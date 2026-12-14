@@ -1,5 +1,5 @@
 /**
- *  @file    Multithreading.cpp
+ *  @file Multithreading.cpp
  *
  *  This application tests multiple threads simultaneously calling
  *  Reactor::handle_events(). It also shows how different threads

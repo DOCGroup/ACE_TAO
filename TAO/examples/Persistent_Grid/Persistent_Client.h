@@ -1,5 +1,5 @@
 /**
- *  @file    Persistent_Client.h
+ *  @file Persistent_Client.h
  *
  *  This class implements the interface calls for RMI.
  *

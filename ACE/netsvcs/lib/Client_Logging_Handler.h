@@ -1,5 +1,5 @@
 /**
- *  @file    Client_Logging_Handler.h
+ *  @file Client_Logging_Handler.h
  *  @author Doug Schmidt <schmidt@.cs.wustl.edu>
  */
 

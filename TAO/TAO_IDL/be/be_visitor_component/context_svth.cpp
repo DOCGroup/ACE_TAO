@@ -1,5 +1,5 @@
 /**
- *  @file    context_svth.cpp
+ *  @file context_svth.cpp
  *
  *  Visitor generating code for a context class in the
  *  servant header.

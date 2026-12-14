@@ -1,5 +1,5 @@
 /**
- *  @file    ExtAttributeDef_i.h
+ *  @file ExtAttributeDef_i.h
  *
  *  ExtAttributeDef_i servant class.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    constant.h
+ *  @file constant.h
  *
  *  Visitors for generation of code for Constant
  *

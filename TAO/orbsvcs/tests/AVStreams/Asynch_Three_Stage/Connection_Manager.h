@@ -1,5 +1,5 @@
 /**
- *  @file    Connection_Manager.h
+ *  @file Connection_Manager.h
  *
  *  This is a helper class that allows the senders bind to multiple
  *  receivers and receivers to bind to senders. It also lets the

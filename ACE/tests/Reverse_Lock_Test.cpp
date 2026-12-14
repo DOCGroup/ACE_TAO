@@ -1,5 +1,5 @@
 /**
- *  @file    Reverse_Lock_Test.cpp
+ *  @file Reverse_Lock_Test.cpp
  *
  *  This is a simple test to illustrate the functionality of
  *  ACE_Reverse_Lock. The test acquires and releases mutexes. No

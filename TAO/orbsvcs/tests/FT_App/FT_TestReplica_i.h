@@ -1,5 +1,5 @@
 /**
- *  @file    FT_TestReplica_i.h
+ *  @file FT_TestReplica_i.h
  *
  *  This file declares an implementation of CORBA interface TestReplica.
  *

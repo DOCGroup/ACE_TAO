@@ -1,5 +1,5 @@
 /**
- *  @file   ping_i.h
+ *  @file ping_i.h
  *  @author Carlos O'Ryan
  */
 

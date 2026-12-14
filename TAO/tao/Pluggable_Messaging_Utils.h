@@ -1,5 +1,5 @@
 /**
- *  @file     Pluggable_Messaging_Utils.h
+ *  @file Pluggable_Messaging_Utils.h
  *
  *   Utility classes for the TAO pluggable messaging framework.
  *

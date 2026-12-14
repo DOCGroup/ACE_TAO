@@ -1,5 +1,5 @@
 /**
- *  @file   RT_Endpoint_Selector_Factory.h
+ *  @file RT_Endpoint_Selector_Factory.h
  *
  * Strategies for selecting profile/endpoint from an IOR for making an
  * invocation.

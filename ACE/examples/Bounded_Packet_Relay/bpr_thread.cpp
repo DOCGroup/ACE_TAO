@@ -1,5 +1,5 @@
 /**
- *  @file    bpr_thread.cpp
+ *  @file bpr_thread.cpp
  *
  *  Exercises drivers for a bounded packet relay, based on threaded timer queues.
  *

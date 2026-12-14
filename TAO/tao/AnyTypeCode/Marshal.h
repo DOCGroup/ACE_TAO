@@ -1,5 +1,5 @@
 /**
- *  @file    Marshal.h
+ *  @file Marshal.h
  *
  *   Classes that marshal various IDL data types.
  *

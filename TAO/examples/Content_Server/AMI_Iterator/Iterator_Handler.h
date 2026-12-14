@@ -1,5 +1,5 @@
 /**
- *  @file     Iterator_Handler.h
+ *  @file Iterator_Handler.h
  *
  *   Header file for the Web_Server::AMI_Content_IteratorHandler
  *   implementation.

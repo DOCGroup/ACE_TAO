@@ -1,5 +1,5 @@
 /**
- *  @file    Counter64_Test.cpp
+ *  @file Counter64_Test.cpp
  *
  *  Test all the member functions of the Counter64 class. An Object
  *  representing an ASN.1 Counter64 SMI 64 bit Integer SYNTAX.

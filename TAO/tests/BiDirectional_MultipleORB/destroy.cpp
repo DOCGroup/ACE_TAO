@@ -1,5 +1,5 @@
 /**
- *  @file     destroy.cpp
+ *  @file destroy.cpp
  *
  *   Modified ORB destruction test.
  *

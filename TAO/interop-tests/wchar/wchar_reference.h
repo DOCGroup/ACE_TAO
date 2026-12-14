@@ -1,5 +1,5 @@
 /**
- *  @file    wchar_reference.h
+ *  @file wchar_reference.h
  *
  *  C++ reference data for testing interoperability with wchars. This is
  *  linked into both clients and servers so that both sides have common

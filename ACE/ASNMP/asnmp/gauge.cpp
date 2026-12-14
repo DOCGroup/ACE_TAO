@@ -1,5 +1,5 @@
 /**
- *  @file     gauge.cpp
+ *  @file gauge.cpp
  *
  * Class implemtation for SMI Gauge32 class.
  * @note This does not behave exactly as a Gauge described in RFC 1155

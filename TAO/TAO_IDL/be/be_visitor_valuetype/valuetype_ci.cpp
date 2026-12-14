@@ -1,5 +1,5 @@
 /**
- *  @file    valuetype_ci.cpp
+ *  @file valuetype_ci.cpp
  *
  *  Visitor generating code for Valuetypes in the client inline file
  *

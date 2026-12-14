@@ -1,5 +1,5 @@
 /**
- *  @file    test_dynsequence.h
+ *  @file test_dynsequence.h
  *
  *  Header file for class to test DynSequence.
  *

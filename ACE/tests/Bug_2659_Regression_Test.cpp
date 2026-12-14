@@ -1,5 +1,5 @@
 /**
- *  @file    Bug_2659_Regression_Test.cpp
+ *  @file Bug_2659_Regression_Test.cpp
  *
  *     Reproduces the problems reported in bug 2659:
  *      https://github.com/DOCGroup/bugzilla/issues/2659

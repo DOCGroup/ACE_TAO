@@ -1,5 +1,5 @@
 /**
- *  @file    direct_proxy_impl_ss.h
+ *  @file direct_proxy_impl_ss.h
  *
  *  Visitor that generates the code for the operation
  *  in the Direct Proxy Implementation.

@@ -1,5 +1,5 @@
 /**
- *  @file   GUIResource_Factory.h
+ *  @file GUIResource_Factory.h
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  *  @author Marek Brudka <mbrudka@aster.pl>
  */

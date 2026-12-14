@@ -1,5 +1,5 @@
 /**
- *  @file    TypeCode_Case_Base_T.h
+ *  @file TypeCode_Case_Base_T.h
  *
  *  Header file for @c TAO::TypeCode::Case type.
  *

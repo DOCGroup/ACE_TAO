@@ -1,5 +1,5 @@
 /**
- *  @file    Reactor_Fairness_Test.h
+ *  @file Reactor_Fairness_Test.h
  *
  *  This file includes template class definitions for the
  *  Reactor_Fairness_Test.cpp program.

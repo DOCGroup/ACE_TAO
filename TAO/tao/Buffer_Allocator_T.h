@@ -1,5 +1,5 @@
 /**
- *  @file    Buffer_Allocator_T.h
+ *  @file Buffer_Allocator_T.h
  *  @author Johnny Willemsen (jwillemsen@remedy.nl)
  */
 

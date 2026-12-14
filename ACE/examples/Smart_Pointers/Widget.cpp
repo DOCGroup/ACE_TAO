@@ -1,5 +1,5 @@
 /**
- *  @file    Widget.cpp
+ *  @file Widget.cpp
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
 

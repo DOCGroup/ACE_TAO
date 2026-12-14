@@ -1,5 +1,5 @@
 /**
- *  @file    os_stdlib.h
+ *  @file os_stdlib.h
  *
  *  standard library definitions
  *

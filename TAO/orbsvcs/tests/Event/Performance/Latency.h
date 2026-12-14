@@ -1,5 +1,5 @@
 /**
- *  @file   Latency.h
+ *  @file Latency.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

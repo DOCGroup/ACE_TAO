@@ -1,5 +1,5 @@
 /**
- *  @file    test_cancel.cpp
+ *  @file test_cancel.cpp
  *
  *  This program tests cancelling an Asynchronous Operation in the
  *  Proactor framework.

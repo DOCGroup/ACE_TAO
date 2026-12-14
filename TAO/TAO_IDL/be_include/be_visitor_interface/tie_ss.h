@@ -1,5 +1,5 @@
 /**
- *  @file    tie_ss.h
+ *  @file tie_ss.h
  *
  *  Concrete visitor for the Interface node.
  *  This one provides the code generation for TIE classes

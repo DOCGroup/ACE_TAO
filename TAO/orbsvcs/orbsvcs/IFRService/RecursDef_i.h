@@ -1,5 +1,5 @@
 /**
- *  @file    RecursDef_i.h
+ *  @file RecursDef_i.h
  *
  *  StructDef & UnionDef support class.
  *

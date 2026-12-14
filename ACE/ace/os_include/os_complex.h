@@ -1,5 +1,5 @@
 /**
- *  @file    os_complex.h
+ *  @file os_complex.h
  *
  *  complex arithmetic
  *

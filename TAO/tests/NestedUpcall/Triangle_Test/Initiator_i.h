@@ -1,5 +1,5 @@
 /**
- *  @file    Initiator_i.h
+ *  @file Initiator_i.h
  *
  *  This class implements the Initiator of the
  *  Nested Upcalls - Triangle test.

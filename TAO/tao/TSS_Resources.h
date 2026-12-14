@@ -1,5 +1,5 @@
 /**
- *  @file   TSS_Resources.h
+ *  @file TSS_Resources.h
  *  @author DOC Group - ISIS at Vanderbilt University
  *  @author DOC Center - Washington University at St. Louis
  *  @author DOC Laboratory - University of California at Irvine

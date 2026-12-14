@@ -1,5 +1,5 @@
 /**
- *  @file    public_ch.cpp
+ *  @file public_ch.cpp
  *
  *  Visitor generating code for Union_branch in the public part.
  *

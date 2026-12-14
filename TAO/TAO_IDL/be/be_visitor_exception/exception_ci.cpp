@@ -1,5 +1,5 @@
 /**
- *  @file    exception_ci.cpp
+ *  @file exception_ci.cpp
  *
  *  Visitor generating code for Exception in the inline file.
  *

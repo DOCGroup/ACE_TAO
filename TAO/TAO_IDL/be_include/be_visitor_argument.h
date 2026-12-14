@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_argument.h
+ *  @file be_visitor_argument.h
  *
  *  Visitors for generation of code for Arguments. These are used for the
  *  interpretive styled stubs and skeletons

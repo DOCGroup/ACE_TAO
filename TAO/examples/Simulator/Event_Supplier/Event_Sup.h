@@ -1,5 +1,5 @@
 /**
- *  @file    Event_Sup.h
+ *  @file Event_Sup.h
  *
  * Event Supplier for the simulation
  *

@@ -1,5 +1,5 @@
 /**
- *  @file     Current.cpp
+ *  @file Current.cpp
  *
  *   This program tests if accessing the POA current before the
  *   RootPOA can cause any problems.

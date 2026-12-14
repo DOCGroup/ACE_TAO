@@ -1,5 +1,5 @@
 /**
- *  @file     RootPOA.cpp
+ *  @file RootPOA.cpp
  *
  *   This program gets the name of the Root POA and prints it out on
  *   the standard output.

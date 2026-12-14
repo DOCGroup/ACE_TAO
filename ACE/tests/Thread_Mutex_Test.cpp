@@ -1,5 +1,5 @@
 /**
- *  @file    Thread_Mutex_Test.cpp
+ *  @file Thread_Mutex_Test.cpp
  *
  *   This test illustrates the functionality of the
  *   ACE_Thread_Mutex. The test acquires and releases mutexes. No

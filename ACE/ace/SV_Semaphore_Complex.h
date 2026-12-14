@@ -1,5 +1,5 @@
 /**
- *  @file   SV_Semaphore_Complex.h
+ *  @file SV_Semaphore_Complex.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

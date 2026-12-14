@@ -1,5 +1,5 @@
 /**
- *  @file    os_float.h
+ *  @file os_float.h
  *
  *  floating types
  *

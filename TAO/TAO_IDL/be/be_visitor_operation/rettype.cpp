@@ -1,5 +1,5 @@
 /**
- *  @file    rettype.cpp
+ *  @file rettype.cpp
  *
  *  Visitor generating code for return type of the Operation node
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_scope.h
+ *  @file be_visitor_scope.h
  *
  *  Concrete visitor for the base "BE_Scope" node
  *

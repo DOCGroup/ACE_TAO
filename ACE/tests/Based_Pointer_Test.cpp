@@ -1,5 +1,5 @@
 /**
- *  @file    Based_Pointer_Test.cpp
+ *  @file Based_Pointer_Test.cpp
  *
  *  This test check the Based_Pointer and Based_Pointer_repository classes.
  *

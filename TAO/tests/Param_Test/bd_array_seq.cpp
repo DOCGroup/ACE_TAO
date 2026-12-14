@@ -1,5 +1,5 @@
 /**
- *  @file    bd_array_seq.cpp
+ *  @file bd_array_seq.cpp
  *
  *  tests bounded array sequences
  *

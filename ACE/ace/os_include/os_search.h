@@ -1,5 +1,5 @@
 /**
- *  @file    os_search.h
+ *  @file os_search.h
  *
  *  search tables
  *

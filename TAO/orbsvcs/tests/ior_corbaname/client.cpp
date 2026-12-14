@@ -1,5 +1,5 @@
 /**
- *  @file    client.cpp
+ *  @file client.cpp
  *
  *   This implements a simple CORBA client for the
  *   corbaname: style IOR parser

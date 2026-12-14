@@ -1,5 +1,5 @@
 /**
- *  @file    airplane_i.h
+ *  @file airplane_i.h
  *
  *  This class implements a simple CORBA server which returns a random
  *  paper airplane from the book "Oddballs, Wing-Flappers, & Spinners:

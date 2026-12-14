@@ -1,5 +1,5 @@
 /**
- *  @file    Factory_Finder_i.h
+ *  @file Factory_Finder_i.h
  *
  *  Factory Finder Implementation for the Quoter example
  *

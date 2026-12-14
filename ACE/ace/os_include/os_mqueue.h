@@ -1,5 +1,5 @@
 /**
- *  @file    os_mqueue.h
+ *  @file os_mqueue.h
  *
  *  message queues (REALTIME)
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    operation_cs.cpp
+ *  @file operation_cs.cpp
  *
  *  Visitor generating code for Operation in the stubs file.
  *

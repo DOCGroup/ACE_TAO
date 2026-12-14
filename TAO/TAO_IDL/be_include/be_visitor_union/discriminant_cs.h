@@ -1,5 +1,5 @@
 /**
- *  @file    discriminant_cs.h
+ *  @file discriminant_cs.h
  *
  *   Visitor for the Union class.
  *   This one generates code for the discriminant of the Union in the client

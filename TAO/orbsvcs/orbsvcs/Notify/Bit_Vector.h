@@ -1,5 +1,5 @@
 /**
- *  @file    Bit_Vector.h
+ *  @file Bit_Vector.h
  *
  *  This is a basic bit vector class.
  *

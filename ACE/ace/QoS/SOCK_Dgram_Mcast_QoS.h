@@ -1,5 +1,5 @@
 /**
- *  @file    SOCK_Dgram_Mcast_QoS.h
+ *  @file SOCK_Dgram_Mcast_QoS.h
  *  @author Vishal Kachroo <vishal@cs.wustl.edu>
  */
 

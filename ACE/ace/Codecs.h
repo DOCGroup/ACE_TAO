@@ -1,5 +1,5 @@
 /**
- *  @file   Codecs.h
+ *  @file Codecs.h
  *  @author Krishnakumar B <kitty@cs.wustl.edu>
  *
  *  Codecs is a generic wrapper for various encoding and decoding

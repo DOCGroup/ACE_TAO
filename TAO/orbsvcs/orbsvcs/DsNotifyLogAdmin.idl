@@ -1,5 +1,5 @@
 /**
- *  @file    DsNotifyLogAdmin.idl
+ *  @file DsNotifyLogAdmin.idl
  *
  *  This module defines the NotifyLog and
  *  NotifyLogFactory interfaces.

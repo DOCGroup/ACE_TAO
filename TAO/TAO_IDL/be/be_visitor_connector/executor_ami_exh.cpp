@@ -1,5 +1,5 @@
 /**
- *  @file    executor_ami_exh.cpp
+ *  @file executor_ami_exh.cpp
  *
  *  Visitor generating code for executors in the AMI connector
  *  impl header.

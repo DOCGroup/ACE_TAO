@@ -1,5 +1,5 @@
 /**
- *  @file    be_type.cpp
+ *  @file be_type.cpp
  *
  *  Extension of class AST_Type that provides additional means for C++
  *  mapping.

@@ -1,5 +1,5 @@
 /**
- *  @file    FT_ReplicationManagerFaultAnalyzer.cpp
+ *  @file FT_ReplicationManagerFaultAnalyzer.cpp
  *
  *  This file is part of TAO's implementation of Fault Tolerant CORBA.
  *

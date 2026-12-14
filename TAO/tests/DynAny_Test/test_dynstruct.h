@@ -1,5 +1,5 @@
 /**
- *  @file    test_dynstruct.h
+ *  @file test_dynstruct.h
  *
  *  Header file for class to test DynStruct.
  *

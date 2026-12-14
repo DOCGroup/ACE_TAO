@@ -1,5 +1,5 @@
 /**
- *  @file    FT_Creator.h
+ *  @file FT_Creator.h
  *
  *  This file is part of Fault Tolerant CORBA.
  *  Main wrapped around TAO_Object_Group_Creator

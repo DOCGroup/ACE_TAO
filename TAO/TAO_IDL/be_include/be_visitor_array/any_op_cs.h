@@ -1,5 +1,5 @@
 /**
- *  @file    any_op_cs.h
+ *  @file any_op_cs.h
  *
  *  Visitors for generation of code for Arrays in client stubs. This one
  *  generates the Any operators.

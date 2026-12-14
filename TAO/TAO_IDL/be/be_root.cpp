@@ -1,5 +1,5 @@
 /**
- *  @file    be_root.cpp
+ *  @file be_root.cpp
  *
  *  Extension of class AST_Root that provides additional means for C++
  *  mapping.

@@ -1,5 +1,5 @@
 /**
- *  @file     ctr64.cpp
+ *  @file ctr64.cpp
  *
  *  Implementation for Counter64 ( 64 bit counter class).
  *

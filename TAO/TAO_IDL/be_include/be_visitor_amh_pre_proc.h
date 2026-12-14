@@ -1,5 +1,5 @@
 /**
-*  @file   be_visitor_amh_pre_proc.h
+*  @file be_visitor_amh_pre_proc.h
 *
 *  This visitor creates for AMH implied IDL constructs for the ResponseHandler,
 *  the appropriate AST

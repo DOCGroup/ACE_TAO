@@ -1,5 +1,5 @@
 /**
- *  @file    peerd.cpp
+ *  @file peerd.cpp
  *
  *  Driver for the peer daemon (peerd).  Note that this is
  *  completely generic code due to the Service Configurator

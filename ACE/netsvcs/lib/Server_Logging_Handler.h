@@ -1,5 +1,5 @@
 /**
- *  @file    Server_Logging_Handler.h
+ *  @file Server_Logging_Handler.h
  *  @author Doug Schmidt and Per Andersson <Per.Andersson@hfera.ericsson.se>
  */
 

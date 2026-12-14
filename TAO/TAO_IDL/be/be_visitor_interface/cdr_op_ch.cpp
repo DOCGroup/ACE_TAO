@@ -1,5 +1,5 @@
 /**
- *  @file    cdr_op_ch.cpp
+ *  @file cdr_op_ch.cpp
  *
  *  Visitor generating code for CDR operators for interfaces. This uses
  *  compiled marshaling.

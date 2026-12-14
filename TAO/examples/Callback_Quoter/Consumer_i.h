@@ -1,5 +1,5 @@
 /**
- *  @file    Consumer_i.h
+ *  @file Consumer_i.h
  *
  *  Defines the implementation header for the Consumer interface.
  *

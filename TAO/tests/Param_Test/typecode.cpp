@@ -1,5 +1,5 @@
 /**
- *  @file    typecode.cpp
+ *  @file typecode.cpp
  *
  *  tests typecodes
  *

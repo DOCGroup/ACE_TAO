@@ -1,5 +1,5 @@
 /**
- *  @file    Thread_Manager.h
+ *  @file Thread_Manager.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

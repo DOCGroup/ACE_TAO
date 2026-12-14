@@ -1,5 +1,5 @@
 /**
- *  @file    typedef_cs.cpp
+ *  @file typedef_cs.cpp
  *
  *  Visitor generating code for Typedef in the client stubs
  *

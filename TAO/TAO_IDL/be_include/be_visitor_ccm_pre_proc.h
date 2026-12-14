@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_ccm_pre_proc.h
+ *  @file be_visitor_ccm_pre_proc.h
  *
  *  This visitor creates for components the appropriate AST
  *  (Abstract Syntax Tree) nodes, corresponding to provides, uses,

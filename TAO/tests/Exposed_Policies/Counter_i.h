@@ -1,5 +1,5 @@
 /**
- *  @file    Counter_i.h
+ *  @file Counter_i.h
  *
  *   This class implements the Counter IDL interface.
  *

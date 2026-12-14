@@ -1,5 +1,5 @@
 /**
- *  @file    ProvidesDef_i.h
+ *  @file ProvidesDef_i.h
  *
  *  ProvidesDef servant class.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    var_array.h
+ *  @file var_array.h
  *
  *   Tests arrays whose base types are of variable size
  *

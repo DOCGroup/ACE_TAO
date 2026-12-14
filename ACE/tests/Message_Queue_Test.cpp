@@ -1,5 +1,5 @@
 /**
- *  @file    Message_Queue_Test.cpp
+ *  @file Message_Queue_Test.cpp
  *
  *    This is:
  *    0) a test that ensures key ACE_Message_Queue features are

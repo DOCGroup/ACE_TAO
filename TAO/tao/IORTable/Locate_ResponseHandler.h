@@ -1,5 +1,5 @@
 /**
- *  @file    Locate_ResponseHandler.h
+ *  @file Locate_ResponseHandler.h
  *  @author Phil Mesnier
  */
 #ifndef TAO_LOCATE_RESPONSEHANDLER_H

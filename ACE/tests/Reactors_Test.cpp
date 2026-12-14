@@ -1,5 +1,5 @@
 /**
- *  @file    Reactors_Test.cpp
+ *  @file Reactors_Test.cpp
  *
  *    This is a test that performs a torture test of multiple
  *    @c ACE_Reactors and @c ACE_Tasks in the same process.

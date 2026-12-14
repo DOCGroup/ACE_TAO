@@ -1,5 +1,5 @@
 /**
- *  @file    TP_Reactor_Test.h
+ *  @file TP_Reactor_Test.h
  *
  *  Define class needed for generating templates.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    ub_short_seq.h
+ *  @file ub_short_seq.h
  *
  *   Tests unbounded short sequence
  *

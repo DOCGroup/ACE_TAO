@@ -1,5 +1,5 @@
 /**
- *  @file    Simple_util.h
+ *  @file Simple_util.h
  *
  *  The classe define the templates for the client and server.
  *

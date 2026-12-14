@@ -5,7 +5,7 @@
 #include "orbsvcs/AV/Protocol_Factory.h"
 
 /**
- *  @file    receiver.h
+ *  @file receiver.h
  *
  *  This application receives data from a AV sender and writes it to
  *  a file.

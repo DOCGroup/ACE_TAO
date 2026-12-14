@@ -1,5 +1,5 @@
 /**
- *  @file    interface_sh.cpp
+ *  @file interface_sh.cpp
  *
  *  Visitor generating code for Interfaces in the server header
  *

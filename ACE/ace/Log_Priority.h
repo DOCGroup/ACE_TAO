@@ -1,5 +1,5 @@
 /**
- *  @file    Log_Priority.h
+ *  @file Log_Priority.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

@@ -1,5 +1,5 @@
 /**
- *  @file    Reconfig_Scheduler_T.cpp
+ *  @file Reconfig_Scheduler_T.cpp
  *  @author  Chris Gill <cdgill@cs.wustl.edu>
  */
 

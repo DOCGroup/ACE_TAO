@@ -1,5 +1,5 @@
 /**
- *  @file    os_in.h
+ *  @file os_in.h
  *
  *  Internet address family
  *

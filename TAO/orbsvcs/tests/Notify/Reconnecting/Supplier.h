@@ -1,5 +1,5 @@
 /**
- *  @file   Supplier.h
+ *  @file Supplier.h
  *
  * Test Supplier reconnect to existing channel/admin/proxy Notification Service
  *

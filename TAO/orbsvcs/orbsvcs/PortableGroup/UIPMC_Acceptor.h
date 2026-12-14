@@ -1,5 +1,5 @@
 /**
- *  @file     UIPMC_Acceptor.h
+ *  @file UIPMC_Acceptor.h
  *
  *  MIOP specific acceptor processing
  *

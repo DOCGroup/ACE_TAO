@@ -1,5 +1,5 @@
 /**
- *  @file    get.cpp
+ *  @file get.cpp
  *
  *  Sample application demonstrating synchronous Snmp::get API
  *  to access an SNMP Version 1 agent.

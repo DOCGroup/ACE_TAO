@@ -1,5 +1,5 @@
 /**
- *  @file    client.cpp
+ *  @file client.cpp
  *
  * receive methods, over HTBP.  The test forks two processes or spawns
  * two threads (depending upon the platform) and then executes client

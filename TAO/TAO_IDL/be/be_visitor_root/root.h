@@ -1,5 +1,5 @@
 /**
- *  @file    root.h
+ *  @file root.h
  *
  *  Visitors for generation of code for Root
  *

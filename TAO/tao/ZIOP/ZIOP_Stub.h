@@ -1,5 +1,5 @@
 /**
- *  @file    ZIOP_Stub.h
+ *  @file ZIOP_Stub.h
  *
  *  This file contains the declaration for the ZIOP Stub.
  *

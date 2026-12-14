@@ -1,5 +1,5 @@
 /**
- *  @file    bd_string.cpp
+ *  @file bd_string.cpp
  *
  *  tests bounded strings
  *

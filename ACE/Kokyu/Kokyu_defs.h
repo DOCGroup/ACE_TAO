@@ -1,5 +1,5 @@
 /**
- *  @file   Kokyu_defs.h
+ *  @file Kokyu_defs.h
  *  @author Venkita Subramonian (venkita@cs.wustl.edu)
  */
 

@@ -1,5 +1,5 @@
 /**
- *  @file    Timer_Queuefwd.h
+ *  @file Timer_Queuefwd.h
  *
  *  Forward declarations and typedefs of ACE_Timer_Queue class.
  *

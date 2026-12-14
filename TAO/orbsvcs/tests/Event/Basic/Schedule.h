@@ -1,5 +1,5 @@
 /**
- *  @file   Schedule.h
+ *  @file Schedule.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

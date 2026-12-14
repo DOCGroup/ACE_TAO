@@ -1,5 +1,5 @@
 /**
- *  @file    be_constant.h
+ *  @file be_constant.h
  *
  *  Extension of class AST_Constant that provides additional means for C++
  *  mapping.

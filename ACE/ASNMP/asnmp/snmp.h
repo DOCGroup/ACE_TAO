@@ -1,7 +1,7 @@
 #ifndef SNMP_CLS_
 #define SNMP_CLS_
 /**
- *  @file    snmp.h
+ *  @file snmp.h
  *
  * SNMP class definition. The Snmp class provides an object oriented
  * approach to SNMP. The SNMP class is an encapsulation of SNMP

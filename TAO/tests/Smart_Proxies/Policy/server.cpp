@@ -1,5 +1,5 @@
 /**
- *  @file     server.cpp
+ *  @file server.cpp
  *
  *   This is the server program that tests TAO's Smart Proxy extension.
  *

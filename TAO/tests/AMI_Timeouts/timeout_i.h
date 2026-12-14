@@ -1,5 +1,5 @@
 /**
- *  @file    timeout_i.h
+ *  @file timeout_i.h
  *
  *  Implements the CORBA object.
  *

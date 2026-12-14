@@ -1,5 +1,5 @@
 /**
- *  @file     nsconf.h
+ *  @file nsconf.h
  *
  *  Name service configuration file.
  *

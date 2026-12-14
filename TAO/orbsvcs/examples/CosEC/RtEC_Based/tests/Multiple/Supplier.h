@@ -1,5 +1,5 @@
 /**
- *  @file   Supplier.h
+ *  @file Supplier.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  *
  * Defines a simple Push Supplier.

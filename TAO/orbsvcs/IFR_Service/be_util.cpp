@@ -1,5 +1,5 @@
 /**
- *  @file    be_util.cpp
+ *  @file be_util.cpp
  *
  *  Static helper methods used by multiple visitors.
  *

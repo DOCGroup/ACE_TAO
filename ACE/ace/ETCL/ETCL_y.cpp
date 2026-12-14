@@ -50,7 +50,7 @@
 
 
 /**
- *  @file   ETCL_y.cpp
+ *  @file ETCL_y.cpp
  *  @author Carlos O'Ryan <coryan@uci.edu> based on previous work by Seth Widoff <sbw1@cs.wustl.edu>
  */
 

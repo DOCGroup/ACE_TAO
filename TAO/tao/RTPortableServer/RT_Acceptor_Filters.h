@@ -1,5 +1,5 @@
 /**
- *  @file    RT_Acceptor_Filters.h
+ *  @file RT_Acceptor_Filters.h
  *
  *  RTCORBA strategies for populating mprofile.
  *

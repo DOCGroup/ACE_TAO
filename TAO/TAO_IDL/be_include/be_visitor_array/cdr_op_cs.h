@@ -1,5 +1,5 @@
 /**
- *  @file    cdr_op_cs.h
+ *  @file cdr_op_cs.h
  *
  *  The array's own CDR operators are generated in the .i file, but if the
  *  array contains an anonymous sequence, those CDR operators will not

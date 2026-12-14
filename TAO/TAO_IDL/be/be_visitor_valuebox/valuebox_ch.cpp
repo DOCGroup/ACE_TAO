@@ -1,5 +1,5 @@
 /**
- *  @file    valuebox_ch.cpp
+ *  @file valuebox_ch.cpp
  *
  *  Visitor generating code for valueboxes in the client header
  *

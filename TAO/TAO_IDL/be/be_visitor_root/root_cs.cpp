@@ -1,5 +1,5 @@
 /**
- *  @file    root_cs.cpp
+ *  @file root_cs.cpp
  *
  *  Visitor generating code for Root in the client stubs file.
  *

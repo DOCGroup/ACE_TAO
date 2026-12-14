@@ -1,5 +1,5 @@
 /**
- *  @file   Flag_Manip.h
+ *  @file Flag_Manip.h
  *
  *  This class includes the functions used for the Flag Manipulation.
  *

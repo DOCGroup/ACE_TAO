@@ -1,5 +1,5 @@
 /**
- *  @file    typedef_ci.cpp
+ *  @file typedef_ci.cpp
  *
  *  Visitor generating code for Typedefs in the client inline file.
  *

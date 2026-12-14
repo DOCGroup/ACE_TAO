@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_constant.h
+ *  @file be_visitor_constant.h
  *
  *  Concrete visitor for the constant class
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    be_module.h
+ *  @file be_module.h
  *
  *  Extension of class AST_Module that provides additional means for C++
  *  mapping.

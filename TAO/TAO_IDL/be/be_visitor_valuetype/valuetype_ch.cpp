@@ -1,5 +1,5 @@
 /**
- *  @file    valuetype_ch.cpp
+ *  @file valuetype_ch.cpp
  *
  *  Visitor generating code for Valuetypes in the client header
  *  (see C++ mapping OMG 20.17)

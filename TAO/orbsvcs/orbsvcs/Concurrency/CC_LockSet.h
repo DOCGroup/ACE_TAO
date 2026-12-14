@@ -1,5 +1,5 @@
 /**
- *  @file      CC_LockSet.h
+ *  @file CC_LockSet.h
  *
  *    This class implements the lock set interface from the
  *    concurrency service.

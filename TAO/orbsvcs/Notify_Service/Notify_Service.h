@@ -1,5 +1,5 @@
 /**
- *  @file   Notify_Service.h
+ *  @file Notify_Service.h
  *
  * Notification Service front end.
  *

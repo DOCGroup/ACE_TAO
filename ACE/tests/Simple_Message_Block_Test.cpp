@@ -1,5 +1,5 @@
 /**
- *  @file    Simple_Message_Block_Test.cpp
+ *  @file Simple_Message_Block_Test.cpp
  *
  *    This test program is a torture test that illustrates how
  *    ACE_Message_Block reference counting works, how and when locks

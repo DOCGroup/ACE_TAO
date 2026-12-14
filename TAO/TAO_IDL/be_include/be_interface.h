@@ -1,5 +1,5 @@
 /**
- *  @file    be_interface.h
+ *  @file be_interface.h
  *
  *  Extension of class AST_Interface that provides additional means for C++
  *  mapping of an interface.

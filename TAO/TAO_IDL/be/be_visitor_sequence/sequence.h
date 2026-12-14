@@ -1,5 +1,5 @@
 /**
- *  @file    sequence.h
+ *  @file sequence.h
  *
  *  Visitors for generation of code for Sequence
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    Config_Test.h
+ *  @file Config_Test.h
  *
  *    This is a test that makes sure the @a import_config_as_strings of
  *    @c ACE_Configuration_Heap class works correctly.

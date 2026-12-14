@@ -1,5 +1,5 @@
 /**
- *  @file    ftp.h
+ *  @file ftp.h
  *
  *  Ftp client to send data
  *

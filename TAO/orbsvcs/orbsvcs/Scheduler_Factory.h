@@ -1,5 +1,5 @@
 /**
- *  @file    Scheduler_Factory.h
+ *  @file Scheduler_Factory.h
  *  @author  Chris Gill <cdgill@cs.wustl.edu>
  */
 

@@ -1,5 +1,5 @@
 /**
- *  @file    RT_Stub.h
+ *  @file RT_Stub.h
  *
  *  This file contains the declaration for the RTCORBA Stub.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file   Simple.h
+ *  @file Simple.h
  *
  * Simple test any supplier to any consumer.
  *

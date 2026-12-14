@@ -1,5 +1,5 @@
 /**
- *  @file    main.cpp
+ *  @file main.cpp
  *
  *  We test the pragma prefixes generated in pragma.idl, and
  *  the values of some generated constants in constants.idl.

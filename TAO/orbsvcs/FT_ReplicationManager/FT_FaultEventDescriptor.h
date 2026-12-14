@@ -1,5 +1,5 @@
 /**
- *  @file    FT_FaultEventDescriptor.h
+ *  @file FT_FaultEventDescriptor.h
  *
  *  This file is part of TAO's implementation of Fault Tolerant CORBA.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    executor_exs.cpp
+ *  @file executor_exs.cpp
  *
  *  Visitor generating code in the exec impl source.
  *

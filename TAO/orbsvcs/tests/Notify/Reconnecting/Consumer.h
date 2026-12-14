@@ -1,5 +1,5 @@
 /**
- *  @file   Consumer.h
+ *  @file Consumer.h
  *
  * Test Consumer reconnect to existing channel/admin/proxy Notification Service
  *

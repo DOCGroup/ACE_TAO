@@ -1,5 +1,5 @@
 /**
- *  @file    ami4ccm_rh_ex_idl.cpp
+ *  @file ami4ccm_rh_ex_idl.cpp
  *
  *  Visitor generating code for AMI4CCM Interfaces in the executor IDL
  *

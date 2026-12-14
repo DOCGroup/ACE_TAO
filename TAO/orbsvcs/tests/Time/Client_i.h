@@ -1,5 +1,5 @@
 /**
- *  @file    Client_i.h
+ *  @file Client_i.h
  *
  *  This class implements a simple CORBA client that accesses a Time Service
  *  server.

@@ -1,5 +1,5 @@
 /**
- *  @file    structure_ci.cpp
+ *  @file structure_ci.cpp
  *
  *  Visitor generating code for Structure in the inline file.
  *

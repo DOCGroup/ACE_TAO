@@ -1,5 +1,5 @@
 /**
- *  @file   RLECompressor.h
+ *  @file RLECompressor.h
  *  @author TAO version by
  *  @author Derek Dominish <derek.dominish@dsto.defence.gov.au>
  *  @author ACE version by

@@ -1,5 +1,5 @@
 /**
- *  @file    tie_sh.h
+ *  @file tie_sh.h
  *
  *  Visitor for generating code for IDL operations for the TIE class inside
  *  the server header

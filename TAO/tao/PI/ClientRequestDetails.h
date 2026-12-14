@@ -1,5 +1,5 @@
 /**
- *  @file    ClientRequestDetails.h
+ *  @file ClientRequestDetails.h
  *
  *   This file declares a class that manages the details
  *   about a registered client request interceptor.  Policies can be

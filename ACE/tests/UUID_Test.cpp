@@ -1,5 +1,5 @@
 /**
- *  @file    UUID_Test.cpp
+ *  @file UUID_Test.cpp
  *
  *  Test the ACE UUID class which generates unique id's
  *

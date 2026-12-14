@@ -1,5 +1,5 @@
 /**
- *  @file    constant_cs.cpp
+ *  @file constant_cs.cpp
  *
  *  Visitor for code generation of Constant code in the client stubs file.
  *

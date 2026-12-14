@@ -1,5 +1,5 @@
 /**
- *  @file     IIOP_Profile.h
+ *  @file IIOP_Profile.h
  *
  *  IIOP profile specific processing.
  *

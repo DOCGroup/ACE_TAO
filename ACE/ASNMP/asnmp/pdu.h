@@ -1,7 +1,7 @@
 #ifndef PDU_CLS_
 #define PDU_CLS_
 /**
- *  @file     pdu.h
+ *  @file pdu.h
  *
  * Pdu class definition. Encapsulation of an SMI Protocol
  * Data Unit (PDU) aka Packet in C++.

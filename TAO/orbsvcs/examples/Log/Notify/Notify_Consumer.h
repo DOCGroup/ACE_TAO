@@ -1,5 +1,5 @@
 /**
- *  @file   Notify_Consumer.h
+ *  @file Notify_Consumer.h
  *
  *  An example of using the Notify_Logging_Service.
  *  The Notify_Consumer consumes log-generated events.

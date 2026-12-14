@@ -1,5 +1,5 @@
 /**
- *  @file    MFC_Log.h
+ *  @file MFC_Log.h
  *  @author Craig Rodrigues <crodrigu@bbn.com>
  *  @author Chris Hafey <chafey@stentor.com>
  *  @author Don Hinton <dhinton@ieee.org>

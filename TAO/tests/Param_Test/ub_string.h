@@ -1,5 +1,5 @@
 /**
- *  @file    ub_string.h
+ *  @file ub_string.h
  *
  *   Tests unbounded string
  *

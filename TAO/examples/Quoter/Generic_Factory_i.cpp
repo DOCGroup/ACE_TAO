@@ -1,5 +1,5 @@
 /**
- *  @file    Generic_Factory_i.cpp
+ *  @file Generic_Factory_i.cpp
  *
  *  The implementation of a LifeCycle Service GenericFactory for the
  *  Quoter example.

@@ -1,5 +1,5 @@
 /**
- *  @file    os_grp.h
+ *  @file os_grp.h
  *
  *  group structure
  *

@@ -1,5 +1,5 @@
 /**
- *  @file   EndpointPolicy_i.h
+ *  @file EndpointPolicy_i.h
  *  @author  Yan Dai <dai_y@ociweb.com>
  */
 

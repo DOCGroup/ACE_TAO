@@ -1,5 +1,5 @@
 /**
- *  @file    Dynamic_Priority_Test.cpp (based on Priority_Buffer_Test.cpp)
+ *  @file Dynamic_Priority_Test.cpp (based on Priority_Buffer_Test.cpp)
  *
  *  This is a test to verify and illustrate the static and dynamic
  *  priority mechanisms of the @c ACE_Message_Queue class and the

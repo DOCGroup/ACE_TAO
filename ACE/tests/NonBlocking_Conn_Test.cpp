@@ -1,5 +1,5 @@
 /**
- *  @file    NonBlocking_Conn_Test.cpp
+ *  @file NonBlocking_Conn_Test.cpp
  *
  *  This test checks for the proper working of the following:
  *  - blocking connections

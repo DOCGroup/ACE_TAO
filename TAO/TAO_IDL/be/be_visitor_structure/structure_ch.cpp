@@ -1,5 +1,5 @@
 /**
- *  @file    structure_ch.cpp
+ *  @file structure_ch.cpp
  *
  *  Visitor generating code for Structure in the client header.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    sink_i.h
+ *  @file sink_i.h
  *
  *  This class implements the ThreeTier IDL interface.
  *  It acts as the "end of the line" for tick and tock

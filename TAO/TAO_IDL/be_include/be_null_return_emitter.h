@@ -1,5 +1,5 @@
 /**
- *  @file    be_null_return_emitter.h
+ *  @file be_null_return_emitter.h
  *
  *  Emits 'return x;' for all CORBA types and ACE-supported
  *  platforms.

@@ -1,5 +1,5 @@
 /**
- *  @file    be_factory.cpp
+ *  @file be_factory.cpp
  *
  *  Extension of class AST_Factory that provides additional means for C++
  *  mapping.

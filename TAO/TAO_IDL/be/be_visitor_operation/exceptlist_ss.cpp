@@ -1,5 +1,5 @@
 /**
- *  @file    exceptlist_ss.cpp
+ *  @file exceptlist_ss.cpp
  *
  *  Visitor generating code for the list of exceptions that an operation
  *  raises (skeleton/server side).

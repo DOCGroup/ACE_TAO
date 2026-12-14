@@ -1,5 +1,5 @@
 /**
- *  @file    server.h
+ *  @file server.h
  *
  *  Test server for the CosPropertyService.
  *

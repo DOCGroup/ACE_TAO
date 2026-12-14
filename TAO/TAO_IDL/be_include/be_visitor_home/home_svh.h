@@ -1,5 +1,5 @@
 /**
- *  @file    home_svh.h
+ *  @file home_svh.h
  *
  *  Concrete visitor for the Home node.
  *  This provides for code generation in the servant header

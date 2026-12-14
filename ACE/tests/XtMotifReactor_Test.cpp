@@ -1,5 +1,5 @@
 /**
- *  @file    XtMotifReactor_Test.cpp
+ *  @file XtMotifReactor_Test.cpp
  *
  *    This is a simple test that illustrates the possibility to integrate
  *    ACE to the X Main Loop. This program uses ACE_XtReactor class to

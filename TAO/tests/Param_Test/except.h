@@ -1,5 +1,5 @@
 /**
- *  @file   except.h
+ *  @file except.h
  *
  * Tests system and user exceptions
  *

@@ -1,5 +1,5 @@
 /**
- *  @file     Servant_Manager.cpp
+ *  @file Servant_Manager.cpp
  *
  *   Implementation of the helper class for the ServantActivator_i
  *   and the ServantLocator_i.

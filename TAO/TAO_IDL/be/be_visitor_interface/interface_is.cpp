@@ -1,5 +1,5 @@
 /**
- *  @file    interface_is.cpp
+ *  @file interface_is.cpp
  *
  *  Visitor generating code for Interfaces in the implementation skeletons file.
  *

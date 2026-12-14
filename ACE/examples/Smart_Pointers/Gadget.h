@@ -1,5 +1,5 @@
 /**
- *  @file    Gadget.h
+ *  @file Gadget.h
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
 

@@ -1,5 +1,5 @@
 /**
- *  @file    results.h
+ *  @file results.h
  *
  *  Printing the results
  *

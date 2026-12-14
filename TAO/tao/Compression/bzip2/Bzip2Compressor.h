@@ -1,5 +1,5 @@
 /**
- *  @file   Bzip2Compressor.h
+ *  @file Bzip2Compressor.h
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

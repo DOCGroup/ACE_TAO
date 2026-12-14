@@ -1,5 +1,5 @@
 /**
- *  @file    Char_IBM1047_ISO8859_Translator.h
+ *  @file Char_IBM1047_ISO8859_Translator.h
  *
  *  Declares the arrays required to convert between ISO8859 (aka
  *  Latin/1) and IBM1047 (aka EBCDIC).

@@ -1,5 +1,5 @@
 /**
- *  @file    Echo_Client_i.h
+ *  @file Echo_Client_i.h
  *
  *  This class implements the  interface calls for RMI.
  *

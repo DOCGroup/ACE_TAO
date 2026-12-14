@@ -1,5 +1,5 @@
 /**
- *  @file   Recyclable.h
+ *  @file Recyclable.h
  *  @author Doug Schmidt
  */
 #ifndef ACE_RECYCLABLE_H

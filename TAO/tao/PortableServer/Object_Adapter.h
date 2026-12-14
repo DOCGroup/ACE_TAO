@@ -1,5 +1,5 @@
 /**
- *  @file    Object_Adapter.h
+ *  @file Object_Adapter.h
  *  @author Irfan Pyarali
  */
 #ifndef TAO_OBJECT_ADAPTER_H

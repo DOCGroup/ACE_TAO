@@ -1,5 +1,5 @@
 /**
- *  @file    ValueBoxDef_i.h
+ *  @file ValueBoxDef_i.h
  *
  *  ValueBoxDef servant class.
  *

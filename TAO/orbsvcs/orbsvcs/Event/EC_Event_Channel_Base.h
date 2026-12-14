@@ -1,5 +1,5 @@
 /**
- *  @file   EC_Event_Channel_Base.h
+ *  @file EC_Event_Channel_Base.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *  @author Marina Spivak (marina@atdesk.com)
  *  @author Jason Smith (jason@atdesk.com)

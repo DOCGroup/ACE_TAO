@@ -1,5 +1,5 @@
 /**
- *  @file   alignment.cpp
+ *  @file alignment.cpp
  *
  * Verifies that octet sequence marshaling does not affect
  * marshaling.

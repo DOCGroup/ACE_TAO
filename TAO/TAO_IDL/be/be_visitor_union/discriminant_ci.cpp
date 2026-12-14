@@ -1,5 +1,5 @@
 /**
- *  @file    discriminant_ci.cpp
+ *  @file discriminant_ci.cpp
  *
  *  Visitor generating code for discriminant of the union.
  *

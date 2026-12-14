@@ -1,5 +1,5 @@
 /**
- *  @file    connector_dds_exs.cpp
+ *  @file connector_dds_exs.cpp
  *
  *  Visitor generating code for Connectors in the exec impl source.
  *

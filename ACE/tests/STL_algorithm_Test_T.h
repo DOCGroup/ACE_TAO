@@ -1,5 +1,5 @@
 /**
- *  @file    STL_algorithm_Test_T.h
+ *  @file STL_algorithm_Test_T.h
  *
  *  Test ACE containers compatibility with STL @a algorithm header.
  *

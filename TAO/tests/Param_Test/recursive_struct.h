@@ -1,5 +1,5 @@
 /**
- *  @file    recursive_struct.h
+ *  @file recursive_struct.h
  *
  *  Tests a structure that contains a sequence of itself
  *

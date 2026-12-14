@@ -1,5 +1,5 @@
 /**
- *  @file    FT_TestReplica_i.cpp
+ *  @file FT_TestReplica_i.cpp
  *
  *  Implements CORBA interface TestReplica.
  *

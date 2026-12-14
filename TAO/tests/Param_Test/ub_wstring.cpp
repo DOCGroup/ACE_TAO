@@ -1,5 +1,5 @@
 /**
- *  @file    ub_wstring.cpp
+ *  @file ub_wstring.cpp
  *
  *  tests unbounded wide strings
  *

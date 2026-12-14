@@ -1,5 +1,5 @@
 /**
- *  @file    server.cpp
+ *  @file server.cpp
  *
  *  A simple server to demonstrate the use of codeset translation
  *

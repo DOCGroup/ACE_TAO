@@ -1,5 +1,5 @@
 /**
- *  @file    attribute.h
+ *  @file attribute.h
  *
  *  Visitors for generation of code for Attribute
  *

@@ -1,5 +1,5 @@
 /**
- *  @file     FindPOA.cpp
+ *  @file FindPOA.cpp
  *
  *   This Program tests the find_POA method of a POA.
  *

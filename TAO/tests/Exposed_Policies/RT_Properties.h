@@ -1,5 +1,5 @@
 /**
- *  @file    RT_Properties.h
+ *  @file RT_Properties.h
  *
  *   Defines a series of "real time" property that an Object
  *   or a POA created on a RT-ORB can have.

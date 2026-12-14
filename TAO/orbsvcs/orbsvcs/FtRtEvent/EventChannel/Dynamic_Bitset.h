@@ -1,5 +1,5 @@
 /**
- *  @file   Dynamic_Bitset.h
+ *  @file Dynamic_Bitset.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 #ifndef DYNAMIC_BITSET_H

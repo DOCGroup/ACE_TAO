@@ -1,5 +1,5 @@
 /**
- *  @file    Generic_Factory.cpp
+ *  @file Generic_Factory.cpp
  *
  *  The server for the GenericFactory for the quoter example.
  *

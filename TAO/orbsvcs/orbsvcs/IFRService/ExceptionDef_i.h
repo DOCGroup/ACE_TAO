@@ -1,5 +1,5 @@
 /**
- *  @file    ExceptionDef_i.h
+ *  @file ExceptionDef_i.h
  *
  *  ExceptionDef servant class.
  *

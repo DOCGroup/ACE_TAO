@@ -1,5 +1,5 @@
 /**
- *  @file    LifeCycle_Service.h
+ *  @file LifeCycle_Service.h
  *
  *  A creation service for objects using the CosLifeCycle GenericFactory.
  *

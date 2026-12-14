@@ -1,5 +1,5 @@
 /**
- *  @file    interface_ss.h
+ *  @file interface_ss.h
  *
  *  Concrete visitor for the Interface node.
  *  This provides for code generation in the server skeleton

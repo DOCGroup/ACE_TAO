@@ -1,5 +1,5 @@
 /**
- *  @file    Process_Strategy_Test.h
+ *  @file Process_Strategy_Test.h
  *
  *  This file contains the definition of Counting_Service and
  *  Options.

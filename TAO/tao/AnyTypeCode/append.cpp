@@ -1,5 +1,5 @@
 /**
- *  @file     append.cpp
+ *  @file append.cpp
  *
  *   Appends a CDR stream to another CDR stream. Due to the
  *   stringent alignment requirements, it is not possible to simply

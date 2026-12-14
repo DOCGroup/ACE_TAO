@@ -1,5 +1,5 @@
 /**
- *  @file     vb.cpp
+ *  @file vb.cpp
  *
  *  The Vb class is an encapsulation of the snmp variable binding.
  * This module contains the class definition for the variable binding (VB)

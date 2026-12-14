@@ -1,5 +1,5 @@
 /**
- *  @file     SHMIOP_Profile.h
+ *  @file SHMIOP_Profile.h
  *
  *   SHMIOP profile specific processing
  *

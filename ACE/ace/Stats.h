@@ -1,5 +1,5 @@
 /**
- *  @file    Stats.h
+ *  @file Stats.h
  *  @author David L. Levine
  */
 

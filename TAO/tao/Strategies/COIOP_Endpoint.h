@@ -1,5 +1,5 @@
 /**
- *  @file     COIOP_Endpoint.h
+ *  @file COIOP_Endpoint.h
  *
  *   COIOP implementation of PP Framework Endpoint interface.
  *

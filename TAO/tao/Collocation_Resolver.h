@@ -1,5 +1,5 @@
 /**
- *  @file    Collocation_Resolver.h
+ *  @file Collocation_Resolver.h
  *  @author  Irfan Pyarali
  */
 

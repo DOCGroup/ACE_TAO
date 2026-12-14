@@ -1,5 +1,5 @@
 /**
- *  @file    TypeCode_Struct_Field.h
+ *  @file TypeCode_Struct_Field.h
  *
  *  Header file for @c TAO::TypeCode::Struct_Field type.
  *

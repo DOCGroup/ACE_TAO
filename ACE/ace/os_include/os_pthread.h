@@ -1,5 +1,5 @@
 /**
- *  @file    os_pthread.h
+ *  @file os_pthread.h
  *
  *  threads
  *

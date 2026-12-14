@@ -1,5 +1,5 @@
 /**
- *  @file    bd_short_seq.h
+ *  @file bd_short_seq.h
  *
  *   Tests bounded short sequence
  *

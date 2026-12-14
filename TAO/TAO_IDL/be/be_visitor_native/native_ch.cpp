@@ -1,5 +1,5 @@
 /**
- *  @file    native_ch.cpp
+ *  @file native_ch.cpp
  *
  *  Visitor generating code for Native in the client header
  *

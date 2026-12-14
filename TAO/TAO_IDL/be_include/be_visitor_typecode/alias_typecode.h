@@ -1,5 +1,5 @@
 /**
- *  @file  alias_typecode.h
+ *  @file alias_typecode.h
  *
  *  Alias (typedef) TypeCode generation visitor.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    argument_marshal.h
+ *  @file argument_marshal.h
  *
  *  Visitor for generating code for IDL operations. This is a visitor for
  *  passing arguments to the CDR operators in a compiled marshaling

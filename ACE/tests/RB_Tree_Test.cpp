@@ -1,5 +1,5 @@
 /**
- *  @file    RB_Tree_Test.cpp
+ *  @file RB_Tree_Test.cpp
  *
  *  This is a test to verify and illustrate the use of the
  *  @c ACE_RB_Tree @c ACE_RB_Tree_Iterator and

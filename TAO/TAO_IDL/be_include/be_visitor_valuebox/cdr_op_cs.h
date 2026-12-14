@@ -1,5 +1,5 @@
 /**
- *  @file    cdr_op_cs.h
+ *  @file cdr_op_cs.h
  *
  *  Concrete visitor for valueboxes.
  *  This one provides code generation for the CDR operators.

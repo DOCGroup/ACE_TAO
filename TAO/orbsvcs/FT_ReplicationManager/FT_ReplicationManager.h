@@ -1,5 +1,5 @@
 /**
- *  @file    FT_ReplicationManager.h
+ *  @file FT_ReplicationManager.h
  *
  *  This file is part of Fault Tolerant CORBA.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    typecode.h
+ *  @file typecode.h
  *
  *  Visitors for generation of code for TypeCodes for various types
  *

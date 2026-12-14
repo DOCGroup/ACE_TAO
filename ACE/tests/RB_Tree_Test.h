@@ -1,5 +1,5 @@
 /**
- *  @file    RB_Tree_Test.h
+ *  @file RB_Tree_Test.h
  *
  *  Header file for a test to verify and illustrate the use of the
  *  ACE_RB_Tree ACE_RB_Tree_Iterator, and

@@ -1,5 +1,5 @@
 /**
- *  @file    MEM_Stream_Test.cpp
+ *  @file MEM_Stream_Test.cpp
  *
  *   This is a test of the @c ACE_MEM_Acceptor and
  *   @c ACE_MEM_Connector classes.

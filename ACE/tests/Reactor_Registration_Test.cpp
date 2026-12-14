@@ -1,5 +1,5 @@
 /**
- *  @file    Reactor_Registration_Test.cpp
+ *  @file Reactor_Registration_Test.cpp
  *
  *  This is a test of registering handlers with the Reactor.
  *

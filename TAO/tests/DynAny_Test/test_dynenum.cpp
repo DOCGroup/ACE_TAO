@@ -1,5 +1,5 @@
 /**
- *  @file    test_dynenum.cpp
+ *  @file test_dynenum.cpp
  *
  *  Implementation of the simple DynEnum test
  *

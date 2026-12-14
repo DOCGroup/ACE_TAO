@@ -1,5 +1,5 @@
 /**
- *  @file    Tokenizer_T.h
+ *  @file Tokenizer_T.h
  *  @author Douglas C. Schmidt (d.schmidt@vanderbilt.edu)
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */

@@ -1,5 +1,5 @@
 /**
- *  @file    tc.cpp
+ *  @file tc.cpp
  *
  * Verify that the basic typecodes are able to interpret their CDR
  * buffers.

@@ -3,7 +3,7 @@
 #ifndef VB_CLS_
 #define VB_CLS_
 /**
- *  @file     vb.h
+ *  @file vb.h
  *
  * This module contains the class definition for the variable binding (VB)
  * class. The VB class is an encapsulation of a SNMP VB. A VB object is

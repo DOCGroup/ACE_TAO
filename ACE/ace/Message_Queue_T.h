@@ -1,5 +1,5 @@
 /**
- *  @file    Message_Queue_T.h
+ *  @file Message_Queue_T.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

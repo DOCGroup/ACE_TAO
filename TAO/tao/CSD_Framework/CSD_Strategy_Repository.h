@@ -1,5 +1,5 @@
 /**
- *  @file    CSD_Strategy_Repository.h
+ *  @file CSD_Strategy_Repository.h
  *  @author  Yan Dai <dai_y@ociweb.com>
  */
 

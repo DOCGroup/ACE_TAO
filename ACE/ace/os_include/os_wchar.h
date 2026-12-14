@@ -1,5 +1,5 @@
 /**
- *  @file    os_wchar.h
+ *  @file os_wchar.h
  *
  *  wide-character handling
  *

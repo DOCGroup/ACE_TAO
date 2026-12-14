@@ -1,5 +1,5 @@
 /**
- *  @file    CC_client.cpp
+ *  @file CC_client.cpp
  *
  *    This is the test class for the concurrency service. The class
  *    implements a client to the concurrency service.

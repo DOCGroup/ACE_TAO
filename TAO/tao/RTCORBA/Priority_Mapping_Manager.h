@@ -1,5 +1,5 @@
 /**
- *  @file   Priority_Mapping_Manager.h
+ *  @file Priority_Mapping_Manager.h
  *  @author Marina Spivak (marina@cs.wustl.edu)
  */
 

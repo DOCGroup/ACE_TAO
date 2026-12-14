@@ -1,5 +1,5 @@
 /**
- *  @file    smart_proxy_ch.h
+ *  @file smart_proxy_ch.h
  *
  *  Concrete visitor for the Interface node.
  *  This provides code generation for smart proxy classes for an

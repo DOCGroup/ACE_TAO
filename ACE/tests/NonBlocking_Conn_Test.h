@@ -1,5 +1,5 @@
 /**
- *  @file    NonBlocking_Conn_Test.h
+ *  @file NonBlocking_Conn_Test.h
  *
  *  This test checks for the proper working of the following:
  *  - blocking connections

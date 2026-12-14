@@ -1,5 +1,5 @@
 /**
- *  @file    Concurrency_Utils.h
+ *  @file Concurrency_Utils.h
  *
  *    This class implements a Concurrency Server wrapper class which
  *    holds a number of lock sets.  The server must run in the

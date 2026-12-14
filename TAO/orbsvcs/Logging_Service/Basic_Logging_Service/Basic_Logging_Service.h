@@ -1,5 +1,5 @@
 /**
- *  @file   Basic_Logging_Service.h
+ *  @file Basic_Logging_Service.h
  *
  *  Front End of the Telecom Log Service
  *  Basic_Logging_Service

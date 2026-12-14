@@ -1,5 +1,5 @@
 /**
- *  @file    MT_SOCK_Test.cpp
+ *  @file MT_SOCK_Test.cpp
  *
  *   This is a multi-threaded torture test of the
  *   @c ACE_SOCK_Acceptor and @c ACE_SOCK_Connector classes. The test

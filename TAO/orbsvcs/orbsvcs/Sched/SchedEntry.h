@@ -1,5 +1,5 @@
 /**
- *  @file    SchedEntry.h
+ *  @file SchedEntry.h
  *  @author Chris Gill <cdgill@cs.wustl.edu>
  */
 

@@ -1,5 +1,5 @@
 /**
- *  @file    New_Fail_Test.cpp
+ *  @file New_Fail_Test.cpp
  *
  *  Checks to be sure that a failed ACE_NEW[_RETURN | _NORETURN] doesn't end
  *  up throwing an exception up to the caller.

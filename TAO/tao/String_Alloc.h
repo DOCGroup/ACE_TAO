@@ -1,5 +1,5 @@
 /**
- *  @file    String_Alloc.h
+ *  @file String_Alloc.h
  *
  *  Header file for the CORBA string types.
  *

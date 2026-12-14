@@ -1,5 +1,5 @@
 /**
- *  @file    rettype.h
+ *  @file rettype.h
  *
  *  Visitor for generating code for IDL operations. This generates the return
  *  type of the operation

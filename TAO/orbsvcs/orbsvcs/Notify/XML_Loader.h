@@ -1,5 +1,5 @@
 /**
- *  @file    XML_Loader.h
+ *  @file XML_Loader.h
  *
  *  A topology saver class that outputs XML.
  *

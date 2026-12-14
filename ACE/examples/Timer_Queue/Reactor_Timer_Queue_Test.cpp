@@ -1,5 +1,5 @@
 /**
-*  @file    Reactor_Timer_Queue_Test.cpp
+*  @file Reactor_Timer_Queue_Test.cpp
  *
  *  This example tests the timer queue mechanism of ACE_Reactor.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    multdim_array.h
+ *  @file multdim_array.h
  *
  *   Tests multi dimensional array
  *

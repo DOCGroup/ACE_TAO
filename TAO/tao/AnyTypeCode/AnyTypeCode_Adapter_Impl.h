@@ -1,5 +1,5 @@
 /**
- *  @file    AnyTypeCode_Adapter_Impl.h
+ *  @file AnyTypeCode_Adapter_Impl.h
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

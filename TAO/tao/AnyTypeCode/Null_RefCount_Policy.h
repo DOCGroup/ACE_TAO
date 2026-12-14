@@ -1,5 +1,5 @@
 /**
- *  @file    Null_RefCount_Policy.h
+ *  @file Null_RefCount_Policy.h
  *
  *  Header file for TAO's reference count policy (unrelated to CORBA
  *  policies).

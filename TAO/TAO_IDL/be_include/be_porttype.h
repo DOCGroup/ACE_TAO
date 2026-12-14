@@ -1,5 +1,5 @@
 /**
- *  @file    be_porttype.h
+ *  @file be_porttype.h
  *
  *  Extension of class AST_PortType for C++ code generation.
  *

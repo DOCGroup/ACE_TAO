@@ -1,5 +1,5 @@
 /**
- *  @file    FT_ReplicaFactory_i.h
+ *  @file FT_ReplicaFactory_i.h
  *
  *  This file is part of Fault Tolerant CORBA.
  *  It declares the implementation of ReplicaFactory which

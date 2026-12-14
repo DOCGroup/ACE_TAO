@@ -1,5 +1,5 @@
 /**
- *  @file    FT_Notifier_i.cpp
+ *  @file FT_Notifier_i.cpp
  *
  *  This file is part of Fault Tolerant CORBA.
  *

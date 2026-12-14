@@ -1,5 +1,5 @@
 /**
- *  @file    UIOP_Acceptor.h
+ *  @file UIOP_Acceptor.h
  *
  *  Unix Domain Socket (UIOP) specific acceptor processing
  *

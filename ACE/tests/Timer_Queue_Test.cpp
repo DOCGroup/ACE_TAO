@@ -1,5 +1,5 @@
 /**
- *  @file    Timer_Queue_Test.cpp
+ *  @file Timer_Queue_Test.cpp
  *
  *    This is a simple test of @c ACE_Timer_Queue and four of its
  *    subclasses (@c ACE_Timer_List, @c ACE_Timer_Heap,

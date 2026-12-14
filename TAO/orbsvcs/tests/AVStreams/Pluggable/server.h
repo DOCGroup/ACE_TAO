@@ -1,5 +1,5 @@
 /**
- *  @file    server.h
+ *  @file server.h
  *
  *  Ftp server to receive data
  *

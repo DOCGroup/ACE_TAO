@@ -1,5 +1,5 @@
 /**
- *  @file    union.cpp
+ *  @file union.cpp
  *
  *  Generic visitor generating code for Unions
  *

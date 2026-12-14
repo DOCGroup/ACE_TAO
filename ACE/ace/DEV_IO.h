@@ -1,5 +1,5 @@
 /**
- *  @file    DEV_IO.h
+ *  @file DEV_IO.h
  *  @author Gerhard Lenzer
  *  @author Douglas C. Schmidt
  */

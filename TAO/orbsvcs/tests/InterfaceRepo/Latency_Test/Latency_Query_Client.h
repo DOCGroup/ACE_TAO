@@ -1,5 +1,5 @@
 /**
- *  @file    Latency_Query_Client.h
+ *  @file Latency_Query_Client.h
  *
  *  This class tests the latency of queries made on the IFR.
  *

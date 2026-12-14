@@ -1,5 +1,5 @@
 /**
- *  @file    os_limits.h
+ *  @file os_limits.h
  *
  *  implementation-defined constants
  *

@@ -1,5 +1,5 @@
 /**
- *  @file   Basic_Log_Test.h
+ *  @file Basic_Log_Test.h
  *
  *  An test of using the Basic_Logging_Service
  *

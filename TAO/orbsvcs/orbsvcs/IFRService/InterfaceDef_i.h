@@ -1,5 +1,5 @@
 /**
- *  @file    InterfaceDef_i.h
+ *  @file InterfaceDef_i.h
  *
  *  InterfaceDef servant class.
  *

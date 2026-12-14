@@ -1,5 +1,5 @@
 /**
- *  @file    component_exh.cpp
+ *  @file component_exh.cpp
  *
  *  Visitor generating code for Components in the exec impl header.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file   Notify_StructuredPushSupplier.h
+ *  @file Notify_StructuredPushSupplier.h
  *
  * This class is to be used by clients of the Notification Service
  * to implement Structured Push Suppliers.

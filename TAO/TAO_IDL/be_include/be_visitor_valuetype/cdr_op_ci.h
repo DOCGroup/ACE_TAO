@@ -1,5 +1,5 @@
 /**
- *  @file    cdr_op_ci.h
+ *  @file cdr_op_ci.h
  *
  *  Concrete visitor for valuetypes.
  *  This one provides code generation for the CDR operators.

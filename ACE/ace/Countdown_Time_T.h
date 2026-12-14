@@ -1,5 +1,5 @@
 /**
- *  @file    Countdown_Time_T.h
+ *  @file Countdown_Time_T.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

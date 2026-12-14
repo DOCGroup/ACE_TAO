@@ -1,5 +1,5 @@
 /**
- *  @file    UDP_PerformanceClient.h
+ *  @file UDP_PerformanceClient.h
  *
  *  This class implements the client functionality of the UDP test.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    Bank_Client_i.h
+ *  @file Bank_Client_i.h
  *
  *  This class implements the  interface calls for RMI.
  *

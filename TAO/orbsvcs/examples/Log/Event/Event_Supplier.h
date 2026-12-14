@@ -1,5 +1,5 @@
 /**
- *  @file   Event_Supplier.h
+ *  @file Event_Supplier.h
  *
  *  An example of using the Event_Logging_Service.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    NT_Naming_Server.cpp
+ *  @file NT_Naming_Server.cpp
  *
  *  Driver program that runs the TAO Naming Service as a Windows NT
  *  Service.

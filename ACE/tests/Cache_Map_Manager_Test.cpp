@@ -1,5 +1,5 @@
 /**
- *  @file    Cache_Map_Manager_Test.cpp
+ *  @file Cache_Map_Manager_Test.cpp
  *
  *   This is a test of the @c ACE_Cache_Map_Manager and
  *   @c ACE_Hash_Cache_Map_Manager that illustrates how to use the

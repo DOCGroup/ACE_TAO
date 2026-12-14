@@ -1,5 +1,5 @@
 /**
- *  @file    os_intrin.h
+ *  @file os_intrin.h
  *
  *  Intrinsic methods
  *

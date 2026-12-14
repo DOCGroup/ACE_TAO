@@ -1,5 +1,5 @@
 /**
- *  @file     Servant_Locator.h
+ *  @file Servant_Locator.h
  *
  *   Defines a MyFooServantLocator class , used with a POA having
  *   a NON_RETAIN policy

@@ -1,5 +1,5 @@
 /**
- *  @file    cdr_op.h
+ *  @file cdr_op.h
  *
  *  Concrete visitor for the Module class
  *  This one provides visitors to generate the CDR operators for elements in

@@ -1,5 +1,5 @@
 /**
- *  @file    SOCK_Netlink_Test.cpp
+ *  @file SOCK_Netlink_Test.cpp
  *
  *  Tests adding of a secondary IP-address, using linux netlink
  *   sockets.

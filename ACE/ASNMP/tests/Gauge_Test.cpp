@@ -1,5 +1,5 @@
 /**
- *  @file    Gauge_Test.cpp
+ *  @file Gauge_Test.cpp
  *
  *  Test all the member functions of the Guage class. An Object
  *  representing an ASN.1 Counter SMI GUAGE SYNTAX.

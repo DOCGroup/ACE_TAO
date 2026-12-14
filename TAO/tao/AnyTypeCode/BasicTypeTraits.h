@@ -1,5 +1,5 @@
 /**
- *  @file    BasicTypeTraits.h
+ *  @file BasicTypeTraits.h
  *
  *  Specializations of template traits in BasicTypeTraits_T.h.
  *

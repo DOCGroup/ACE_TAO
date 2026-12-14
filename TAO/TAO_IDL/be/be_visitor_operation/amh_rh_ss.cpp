@@ -1,5 +1,5 @@
 /**
- *  @file   amh_rh_ss.cpp
+ *  @file amh_rh_ss.cpp
  *
  *  Creates code for AMH-RH operations.
  *

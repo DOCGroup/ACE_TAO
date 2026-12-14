@@ -1,5 +1,5 @@
 /**
- *  @file    test_early_timeouts.cpp
+ *  @file test_early_timeouts.cpp
  *
  *  On some platforms, select() returns before the time value
  *  specified.  This tests counts the number of times this happens

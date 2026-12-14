@@ -1,5 +1,5 @@
 /**
- *  @file    String_Base.h
+ *  @file String_Base.h
  *  @author Douglas C. Schmidt (d.schmidt@vanderbilt.edu)
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */

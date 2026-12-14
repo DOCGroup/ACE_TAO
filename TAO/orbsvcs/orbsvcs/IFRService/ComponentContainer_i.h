@@ -1,5 +1,5 @@
 /**
- *  @file    ComponentContainer_i.h
+ *  @file ComponentContainer_i.h
  *
  *  ComponentContainer_i servant class.
  *

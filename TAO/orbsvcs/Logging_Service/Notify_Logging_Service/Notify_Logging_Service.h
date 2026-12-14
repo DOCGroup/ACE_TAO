@@ -1,5 +1,5 @@
 /**
- *  @file   Notify_Logging_Service.h
+ *  @file Notify_Logging_Service.h
  *
  *  Front End of the Telecom Log Service
  *  Notify_Logging_Service

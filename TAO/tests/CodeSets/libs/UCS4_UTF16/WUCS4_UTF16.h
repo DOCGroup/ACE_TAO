@@ -1,5 +1,5 @@
 /**
- *  @file    WUCS4_UTF16.h
+ *  @file WUCS4_UTF16.h
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
 

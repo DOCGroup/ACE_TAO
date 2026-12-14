@@ -1,5 +1,5 @@
 /**
- *  @file    Cached_Accept_Conn_Test.h
+ *  @file Cached_Accept_Conn_Test.h
  *
  *  Define class needed for generating templates.
  *

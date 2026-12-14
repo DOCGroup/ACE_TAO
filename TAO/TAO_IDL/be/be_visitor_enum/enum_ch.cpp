@@ -1,5 +1,5 @@
 /**
- *  @file    enum_ch.cpp
+ *  @file enum_ch.cpp
  *
  *  Visitor generating code for Enums in the client header
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    tss1.cpp
+ *  @file tss1.cpp
  *
  *   This program tests thread specific storage of data. The ACE_TSS
  *   wrapper transparently ensures that the objects of this class

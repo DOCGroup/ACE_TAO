@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_structure.h
+ *  @file be_visitor_structure.h
  *
  *  Concrete visitor for the Structure class
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    Adapter_Factory.h
+ *  @file Adapter_Factory.h
  *  @author Carlos O'Ryan (coryan@uci.edu)
  */
 

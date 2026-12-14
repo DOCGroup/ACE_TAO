@@ -1,5 +1,5 @@
 /**
- *  @file    Message_Queue_Notifications_Test.cpp
+ *  @file Message_Queue_Notifications_Test.cpp
  *
  *    There are two tests that test 2 different notification
  *    mechanisms in Message Queue.

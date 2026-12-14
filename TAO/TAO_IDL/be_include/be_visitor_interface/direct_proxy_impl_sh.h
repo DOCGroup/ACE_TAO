@@ -1,5 +1,5 @@
 /**
- *  @file    direct_proxy_impl_sh.h
+ *  @file direct_proxy_impl_sh.h
  *
  *   Concrete visitor for the Interface node. This
  *   visitor handle the generation of the proxy

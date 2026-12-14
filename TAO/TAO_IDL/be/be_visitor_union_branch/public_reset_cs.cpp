@@ -1,5 +1,5 @@
 /**
- *  @file    public_reset_cs.cpp
+ *  @file public_reset_cs.cpp
  *
  *  Visitor generating code for Union Branch in the client inline file.
  *

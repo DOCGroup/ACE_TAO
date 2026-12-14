@@ -1,5 +1,5 @@
 /**
- *  @file    root_cnh.cpp
+ *  @file root_cnh.cpp
  *
  *  Visitor generating code for Root in the CIAO
  *  connector impl header

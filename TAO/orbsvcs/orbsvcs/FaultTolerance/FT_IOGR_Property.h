@@ -1,5 +1,5 @@
 /**
- *  @file    FT_IOGR_Property.h
+ *  @file FT_IOGR_Property.h
  *
  *  This class implements the IOGR properties for the FT service
  *

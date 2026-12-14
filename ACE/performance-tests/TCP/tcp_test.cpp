@@ -1,5 +1,5 @@
 /**
- *  @file   tcp_test.cpp
+ *  @file tcp_test.cpp
  *
  * Measures TCP round-trip performance.
  *

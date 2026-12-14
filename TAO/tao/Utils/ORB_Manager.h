@@ -1,5 +1,5 @@
 /**
- *  @file   ORB_Manager.h
+ *  @file ORB_Manager.h
  *  @author Chris Cleeland <cleeland@cs.wustl.edu>
  */
 

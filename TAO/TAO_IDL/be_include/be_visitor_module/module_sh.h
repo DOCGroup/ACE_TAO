@@ -1,5 +1,5 @@
 /**
- *  @file    module_sh.h
+ *  @file module_sh.h
  *
  *  Concrete visitor for the Module class
  *  This provides code generation for the module in the server header.

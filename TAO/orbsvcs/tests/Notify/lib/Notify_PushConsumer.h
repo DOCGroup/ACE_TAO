@@ -1,5 +1,5 @@
 /**
- *  @file   Notify_PushConsumer.h
+ *  @file Notify_PushConsumer.h
  *
  * This utility class is used by clients of the Notification
  * Service to implement the servant for CosNotifyComm::PushConsumer

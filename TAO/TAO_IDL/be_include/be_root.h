@@ -1,5 +1,5 @@
 /**
- *  @file    be_root.h
+ *  @file be_root.h
  *
  *  Extension of class AST_Root that provides the backend
  *

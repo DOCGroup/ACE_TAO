@@ -1,5 +1,5 @@
 /**
- *  @file    Reconfig_Sched_Utils.h
+ *  @file Reconfig_Sched_Utils.h
  *  @author  Chris Gill <cdgill@cs.wustl.edu>
  */
 

@@ -1,5 +1,5 @@
 /**
- *  @file    Message_Queue_Test_Ex.cpp
+ *  @file Message_Queue_Test_Ex.cpp
  *
  *    This is:
  *    1. A simple test of the ACE_Message_Queue_Ex that executes

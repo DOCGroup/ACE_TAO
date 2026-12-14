@@ -1,5 +1,5 @@
 /**
- *  @file    nestea_i.h
+ *  @file nestea_i.h
  *
  *  This class is an implementation of the Nestea Bookshelf interface.
  *

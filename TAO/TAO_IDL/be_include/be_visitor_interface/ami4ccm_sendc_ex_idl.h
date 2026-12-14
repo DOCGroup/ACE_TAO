@@ -1,5 +1,5 @@
 /**
- *  @file    ami4ccm_sendc_ex_idl.h
+ *  @file ami4ccm_sendc_ex_idl.h
  *
  *  Concrete visitor for the AMI4CCM Interface node.
  *  This one provides code generation for interfaces in the executor IDL.

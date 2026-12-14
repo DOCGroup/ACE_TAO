@@ -1,5 +1,5 @@
 /**
- *  @file    Caching_Strategies_T.h
+ *  @file Caching_Strategies_T.h
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
 

@@ -1,5 +1,5 @@
 /**
- *  @file  enum_typecode.cpp
+ *  @file enum_typecode.cpp
  *
  *  Enumeration TypeCode generation visitor.
  *

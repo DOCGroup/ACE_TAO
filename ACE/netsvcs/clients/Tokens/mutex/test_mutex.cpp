@@ -1,5 +1,5 @@
 /**
- *  @file    test_mutex.cpp
+ *  @file test_mutex.cpp
  *  @author Tim Harrison
  */
 

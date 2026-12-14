@@ -1,5 +1,5 @@
 /**
- *  @file    UTF16_UCS2_Factory.cpp
+ *  @file UTF16_UCS2_Factory.cpp
  *
  *  A tempate instantiation of the codeset translator factory from TAO.
  *

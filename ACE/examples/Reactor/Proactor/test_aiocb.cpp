@@ -1,5 +1,5 @@
 /**
- *  @file    test_aiocb.cpp
+ *  @file test_aiocb.cpp
  *
  *  Checkout $ACE_ROOT/examples/Reactor/Proactor/test_aiocb_ace.cpp,
  *  which is the ACE'ified version of this program.

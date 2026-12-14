@@ -1,5 +1,5 @@
 /**
- *  @file   ExtendedFilter.h
+ *  @file ExtendedFilter.h
  *
  * Filter test any supplier to any consumer.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file   Time_Policy_Strategy.h
+ *  @file Time_Policy_Strategy.h
  *  @author Martin Corino <mcorino@remedy.nl>
  */
 

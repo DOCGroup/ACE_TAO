@@ -1,5 +1,5 @@
 /**
- *  @file    Bound_Ptr_Test.cpp
+ *  @file Bound_Ptr_Test.cpp
  *
  *  This example tests the @c ACE_Strong_Bound_Ptr and
  *  @c ACE_Weak_Bound_Ptr and illustrates how they may be dispersed

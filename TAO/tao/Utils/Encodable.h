@@ -1,5 +1,5 @@
 /**
- *  @file    Encodable.h
+ *  @file Encodable.h
  *
  *   Defines the interface for classes that wish to be
  *   encodable/decodable into/from a CDR representation.

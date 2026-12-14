@@ -1,5 +1,5 @@
 /**
- *  @file    be_valuebox.h
+ *  @file be_valuebox.h
  *
  *  Extension of class AST_Valuebox that provides additional means for C++
  *  mapping.

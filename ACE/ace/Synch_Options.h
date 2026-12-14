@@ -1,5 +1,5 @@
 /**
- *  @file   Synch_Options.h
+ *  @file Synch_Options.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

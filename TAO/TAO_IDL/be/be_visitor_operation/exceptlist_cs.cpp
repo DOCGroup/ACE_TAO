@@ -1,5 +1,5 @@
 /**
- *  @file    exceptlist_cs.cpp
+ *  @file exceptlist_cs.cpp
  *
  *  Visitor generating code for the list of exceptions that an operation
  *  raises.

@@ -1,5 +1,5 @@
 /**
- *  @file     server.cpp
+ *  @file server.cpp
  *
  *   Server application to test the Servant Activator and Servant Locator.
  *

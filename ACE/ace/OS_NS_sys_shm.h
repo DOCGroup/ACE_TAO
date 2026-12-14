@@ -1,5 +1,5 @@
 /**
- *  @file   OS_NS_sys_shm.h
+ *  @file OS_NS_sys_shm.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Jesper S. M|ller<stophph@diku.dk>
  *  @author and a cast of thousands...

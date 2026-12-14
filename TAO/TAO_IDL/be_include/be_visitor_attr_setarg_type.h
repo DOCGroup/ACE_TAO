@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_attr_setarg_type.h
+ *  @file be_visitor_attr_setarg_type.h
  *
  *  Encapsulation of rules for component attribute set arg.
  *

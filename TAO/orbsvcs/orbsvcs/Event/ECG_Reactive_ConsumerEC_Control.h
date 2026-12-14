@@ -1,5 +1,5 @@
 /**
- *  @file   ECG_Reactive_ConsumerEC_Control.h
+ *  @file ECG_Reactive_ConsumerEC_Control.h
  *  @author Johnny Willemsen (jwillemsen@remedy.nl)
  */
 

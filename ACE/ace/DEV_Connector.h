@@ -1,5 +1,5 @@
 /**
- *  @file    DEV_Connector.h
+ *  @file DEV_Connector.h
  *  @author Gerhard Lenzer and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

@@ -1,5 +1,5 @@
 /**
- *  @file    os_stdint.h
+ *  @file os_stdint.h
  *
  *  integer types
  *

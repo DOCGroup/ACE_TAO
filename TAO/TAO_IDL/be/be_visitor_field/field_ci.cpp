@@ -1,5 +1,5 @@
 /**
- *  @file    field_ci.cpp
+ *  @file field_ci.cpp
  *
  *  Visitor generating code for Field in the client inline file
  *

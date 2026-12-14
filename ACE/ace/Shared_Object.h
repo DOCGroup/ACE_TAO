@@ -1,5 +1,5 @@
 /**
- *  @file    Shared_Object.h
+ *  @file Shared_Object.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

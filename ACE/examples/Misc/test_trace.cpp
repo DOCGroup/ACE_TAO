@@ -1,5 +1,5 @@
 /**
- *  @file    test_trace.cpp
+ *  @file test_trace.cpp
  *
  *  This example illustrates how to use the ACE tracing feature and
  *  the ACE_TRACE macro.  It also shows the use of the ACE_Task_Base

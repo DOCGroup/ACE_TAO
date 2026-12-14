@@ -1,5 +1,5 @@
 /**
- *  @file     SSLIOP_Endpoint.h
+ *  @file SSLIOP_Endpoint.h
  *
  *  SSLIOP implementation of PP Framework Endpoint interface.
  *

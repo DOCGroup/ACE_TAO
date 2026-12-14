@@ -1,5 +1,5 @@
 /**
- *  @file    Remote_Object_Proxy_Broker.h
+ *  @file Remote_Object_Proxy_Broker.h
  *
  *  This files contains the Remote Proxy Broker implementation
  *  for the CORBA Object.

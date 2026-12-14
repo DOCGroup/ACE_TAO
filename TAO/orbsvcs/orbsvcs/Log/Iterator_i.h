@@ -1,5 +1,5 @@
 /**
- *  @file   Iterator_i.h
+ *  @file Iterator_i.h
  *
  *  Implementation of the DsLogAdmin::Iterator interface.
  *

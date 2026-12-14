@@ -1,5 +1,5 @@
 /**
- *  @file    ExtInterfaceDef_i.h
+ *  @file ExtInterfaceDef_i.h
  *
  *  ExtInterfaceDef_i servant class.
  *

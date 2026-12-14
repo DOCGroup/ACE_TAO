@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_attribute.h
+ *  @file be_visitor_attribute.h
  *
  *  Concrete visitor for the Attribute class
  *

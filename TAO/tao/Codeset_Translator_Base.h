@@ -1,5 +1,5 @@
 /**
- *  @file   Codeset_Translator_Base.h
+ *  @file Codeset_Translator_Base.h
  *  @author   Phil Mesnier <mesnier_p@ociweb.com>
  */
 

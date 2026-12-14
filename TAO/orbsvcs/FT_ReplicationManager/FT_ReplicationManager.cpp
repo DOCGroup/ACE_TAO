@@ -1,5 +1,5 @@
 /**
- *  @file    FT_ReplicationManager.cpp
+ *  @file FT_ReplicationManager.cpp
  *
  *  This file is part of Fault Tolerant CORBA.
  *  This file implements the FT_ReplicationManager class as declared in

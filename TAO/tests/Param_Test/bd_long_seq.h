@@ -1,5 +1,5 @@
 /**
- *  @file    bd_long_seq.h
+ *  @file bd_long_seq.h
  *
  *   Tests bounded long sequences
  *

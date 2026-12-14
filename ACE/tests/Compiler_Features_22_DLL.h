@@ -1,5 +1,5 @@
 /**
- *  @file    Compiler_Features_22_DLL.h
+ *  @file Compiler_Features_22_DLL.h
  *
  *  Test DLL export with a template method specialization
  */

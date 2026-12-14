@@ -1,5 +1,5 @@
 /**
- *  @file    Event_Channel.h
+ *  @file Event_Channel.h
  *  @author Doug Schmidt <d.schmidt@vanderbilt.edu>
  */
 

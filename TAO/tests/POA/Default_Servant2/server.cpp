@@ -1,5 +1,5 @@
 /**
- *  @file      server.cpp
+ *  @file server.cpp
  *
  *    A server program for the File IDL module
  *

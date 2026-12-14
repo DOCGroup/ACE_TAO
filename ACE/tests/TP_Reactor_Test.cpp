@@ -1,5 +1,5 @@
 /**
- *  @file    TP_Reactor_Test.cpp
+ *  @file TP_Reactor_Test.cpp
  *
  *  This program illustrates how the @c ACE_TP_Reactor can be used to
  *  implement an application that does various  operations.

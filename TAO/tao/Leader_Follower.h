@@ -1,5 +1,5 @@
 /**
- *  @file   Leader_Follower.h
+ *  @file Leader_Follower.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

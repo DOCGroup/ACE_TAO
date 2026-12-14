@@ -1,5 +1,5 @@
 /**
- *  @file    Recursive_Condition_Test.cpp
+ *  @file Recursive_Condition_Test.cpp
  *
  *    This test program validates the functionality of the
  *    ACE_Condition<ACE_Recursive_Thread_Mutex> template

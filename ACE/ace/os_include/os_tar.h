@@ -1,5 +1,5 @@
 /**
- *  @file    os_tar.h
+ *  @file os_tar.h
  *
  *  extended tar definitions
  *

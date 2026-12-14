@@ -1,5 +1,5 @@
 /**
- *  @file    operation_exs.h
+ *  @file operation_exs.h
  *
  *  Visitor for generating code for IDL operations in
  *  CIAO executor implementations

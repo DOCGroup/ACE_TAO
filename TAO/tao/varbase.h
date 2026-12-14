@@ -1,5 +1,5 @@
 /**
- *  @file     varbase.h
+ *  @file varbase.h
  *
  *   Contains a base class for the object _var classes.
  *

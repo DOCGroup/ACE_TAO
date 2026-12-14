@@ -1,5 +1,5 @@
 /**
- *  @file    os_iso646.h
+ *  @file os_iso646.h
  *
  *  alternative spellings
  *

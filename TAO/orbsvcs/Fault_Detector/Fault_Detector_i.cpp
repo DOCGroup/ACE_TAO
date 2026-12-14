@@ -1,5 +1,5 @@
 /**
- *  @file    Fault_Detector_i.cpp
+ *  @file Fault_Detector_i.cpp
  *
  *  This file is part of Fault Tolerant CORBA.
  *  This file implements the Fault_Detector_i class as declared in Fault_Detector_i.h.

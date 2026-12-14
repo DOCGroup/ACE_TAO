@@ -1,5 +1,5 @@
 /**
- *  @file    cdr_op_cs.cpp
+ *  @file cdr_op_cs.cpp
  *
  *  Concrete visitor for valuetypes.
  *  This one provides code generation for the CDR operators.

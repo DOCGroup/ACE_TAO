@@ -1,5 +1,5 @@
 /**
- *  @file    objref_struct.h
+ *  @file objref_struct.h
  *
  *   Tests variable sized structures
  *

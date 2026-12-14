@@ -1,5 +1,5 @@
 /**
- *  @file    SV_Message.h
+ *  @file SV_Message.h
  *  @author Doug Schmidt
  */
 

@@ -1,5 +1,5 @@
 /**
- *  @file    exception.cpp
+ *  @file exception.cpp
  *
  *  Generic visitor generating code for Exceptions.
  *

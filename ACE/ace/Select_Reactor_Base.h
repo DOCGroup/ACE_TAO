@@ -1,5 +1,5 @@
 /**
- *  @file    Select_Reactor_Base.h
+ *  @file Select_Reactor_Base.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

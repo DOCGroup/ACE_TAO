@@ -1,5 +1,5 @@
 /**
- *  @file    os_wctype.h
+ *  @file os_wctype.h
  *
  *  wide-character classification and mapping utilities
  *

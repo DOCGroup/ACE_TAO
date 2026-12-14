@@ -1,5 +1,5 @@
 /**
- *  @file    Locate_ResponseHandler.cpp
+ *  @file Locate_ResponseHandler.cpp
  *  @author Phil Mesnier
  */
 #include "Locate_ResponseHandler.h"

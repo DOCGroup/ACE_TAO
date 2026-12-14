@@ -1,5 +1,5 @@
 /**
- *  @file    valuetype_sh.cpp
+ *  @file valuetype_sh.cpp
  *
  *  Visitor generating code for value types in the server header
  *

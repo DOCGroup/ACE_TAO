@@ -1,5 +1,5 @@
 /**
- *  @file    LocalInterfaceDef_i.h
+ *  @file LocalInterfaceDef_i.h
  *
  *  LocalInterfaceDef servant class.
  *

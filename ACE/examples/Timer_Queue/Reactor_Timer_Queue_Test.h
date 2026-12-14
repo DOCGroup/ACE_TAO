@@ -1,5 +1,5 @@
 /**
- *  @file    Reactor_Timer_Queue_Test.h
+ *  @file Reactor_Timer_Queue_Test.h
  *
  *  This code is an implementation of a test driver for a reactor based
  *  timer queue.

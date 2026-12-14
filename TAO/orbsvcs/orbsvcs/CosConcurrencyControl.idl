@@ -1,5 +1,5 @@
 /**
- *  @file    CosConcurrencyControl.idl
+ *  @file CosConcurrencyControl.idl
  *
  *  Described in CORBAservices: Common Object Services
  *  Specification, chapter 7 The concurrency service description can

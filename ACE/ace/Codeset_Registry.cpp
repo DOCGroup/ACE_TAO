@@ -1,5 +1,5 @@
 /**
- *  @file   Codeset_Registry.cpp
+ *  @file Codeset_Registry.cpp
  *
  *  emulated codset regstry functions
  *

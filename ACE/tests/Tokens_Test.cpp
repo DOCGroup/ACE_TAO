@@ -1,5 +1,5 @@
 /**
- *  @file    Tokens_Test.cpp
+ *  @file Tokens_Test.cpp
  *
  *   This application tests the ACE Token library including local
  *   and remote readers/writer and mutex locks, and token

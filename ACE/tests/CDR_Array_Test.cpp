@@ -1,5 +1,5 @@
 /**
- *  @file    CDR_Array_Test.cpp
+ *  @file CDR_Array_Test.cpp
  *
  *  Checks ACE_OutputCDR::write_XX_array.
  *  Checks ACE_InputCDR::read_XX_array.

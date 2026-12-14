@@ -1,5 +1,5 @@
 /**
- *  @file    PG_Property_Set_Find.h
+ *  @file PG_Property_Set_Find.h
  *
  *  Typed lookup helper for a property set.
  *

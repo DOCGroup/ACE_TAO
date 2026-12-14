@@ -1,5 +1,5 @@
 /**
- *  @file   FtEventServiceInterceptor.h
+ *  @file FtEventServiceInterceptor.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 

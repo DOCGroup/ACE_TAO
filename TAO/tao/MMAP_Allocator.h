@@ -1,5 +1,5 @@
 /**
- *  @file    MMAP_Allocator.h
+ *  @file MMAP_Allocator.h
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

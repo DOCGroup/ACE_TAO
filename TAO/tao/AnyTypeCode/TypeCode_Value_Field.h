@@ -1,5 +1,5 @@
 /**
- *  @file    TypeCode_Value_Field.h
+ *  @file TypeCode_Value_Field.h
  *
  *  Header file for @c TAO::TypeCode::Value_Field type.
  *

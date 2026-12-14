@@ -1,5 +1,5 @@
 /**
- *  @file    Encoding.h
+ *  @file Encoding.h
  *
  * This file provides utility functions to determine the encoding of a file
  * or a byte stream automatically.

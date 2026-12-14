@@ -1,5 +1,5 @@
 /**
- *  @file    global.h
+ *  @file global.h
  *
  *  Here are all the declarations that are needed throughout the program.
  *

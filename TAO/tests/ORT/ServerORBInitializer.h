@@ -1,5 +1,5 @@
 /**
- * @file   ServerORBInitializer.h
+ * @file ServerORBInitializer.h
  * @author Ossama Othman <ossama@uci.edu>
  */
 

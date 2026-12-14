@@ -1,5 +1,5 @@
 /**
- *  @file    os_setjmp.h
+ *  @file os_setjmp.h
  *
  *  stack environment declarations
  *

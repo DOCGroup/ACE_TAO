@@ -1,5 +1,5 @@
 /**
- *  @file   CDR_Size.h
+ *  @file CDR_Size.h
  *
  * ACE Common Data Representation (CDR) size-calculating stream.
  *

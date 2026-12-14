@@ -1,5 +1,5 @@
 /**
- *  @file    ifr_adding_visitor_exception.h
+ *  @file ifr_adding_visitor_exception.h
  *
  *  Header file for class ifr_adding_visitor_exception.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    blobby.cpp
+ *  @file blobby.cpp
  *
  *   Simple client application to illustrate the use of the ACE_Blob class
  *

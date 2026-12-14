@@ -1,5 +1,5 @@
 /**
- *  @file     PortableGroup_Acceptor_Registry.h
+ *  @file PortableGroup_Acceptor_Registry.h
  *
  *  Registry for dynamically created acceptors.
  *

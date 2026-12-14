@@ -1,5 +1,5 @@
 /**
- *  @file   Control.h
+ *  @file Control.h
  *  @author Balachandran  Natarajan <bala@cs.wustl.edu>
  */
 #ifndef CONTROL_H

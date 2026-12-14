@@ -1,5 +1,5 @@
 /**
- *  @file    os_utime.h
+ *  @file os_utime.h
  *
  *  access and modification times structure
  *

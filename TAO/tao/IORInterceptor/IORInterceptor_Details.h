@@ -1,5 +1,5 @@
 /**
- *  @file    IORInterceptor_Details.h
+ *  @file IORInterceptor_Details.h
  *
  *   This file declares a class that manages the details
  *   about a registered client request interceptor.  Policies can be

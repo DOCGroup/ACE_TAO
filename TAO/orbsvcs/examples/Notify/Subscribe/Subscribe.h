@@ -1,5 +1,5 @@
 /**
- *  @file   Subscribe.h
+ *  @file Subscribe.h
  *
  * Class to demo structured event subscription.
  *

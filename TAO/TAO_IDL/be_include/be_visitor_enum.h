@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_enum.h
+ *  @file be_visitor_enum.h
  *
  *  Concrete visitor for the enum class
  *

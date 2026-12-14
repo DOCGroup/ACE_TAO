@@ -1,5 +1,5 @@
 /**
- *  @file    ub_any_seq.h
+ *  @file ub_any_seq.h
  *
  *   Tests unbounded Any sequences
  *

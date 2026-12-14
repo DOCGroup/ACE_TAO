@@ -1,5 +1,5 @@
 /**
- *  @file    Collection_Test.cpp
+ *  @file Collection_Test.cpp
  *
  *   This is a simple test of the ACE collection classes and its
  *   iterators.

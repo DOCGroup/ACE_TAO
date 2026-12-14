@@ -1,5 +1,5 @@
 /**
- *  @file    Valuetype_Adapter.h
+ *  @file Valuetype_Adapter.h
  *  @author  Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

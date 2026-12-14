@@ -1,5 +1,5 @@
 /**
- *  @file     server.cpp
+ *  @file server.cpp
  *
  *   In this example, a new POA (childPOA) is created and its
  *   policy is set so that it object references are persistent.

@@ -1,5 +1,5 @@
 /**
- *  @file    component.h
+ *  @file component.h
  *
  *  Visitors for generation of code for Component.
  *

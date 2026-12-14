@@ -1,5 +1,5 @@
 /**
- *  @file    cdr_op_ch.h
+ *  @file cdr_op_ch.h
  *
  *  Concrete visitor for the ComponentFwd class
  *  This one provides code generation for the CDR operators for the forward

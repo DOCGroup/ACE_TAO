@@ -1,5 +1,5 @@
 /**
- *  @file    Process_Semaphore.h
+ *  @file Process_Semaphore.h
  *
  *   Wrapper for Dijkstra style general semaphores that work
  *   across processes.

@@ -1,5 +1,5 @@
 /**
- *  @file    DIOP_Connector.h
+ *  @file DIOP_Connector.h
  *
  *  DIOP specific connector processing
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    typecode_decl.h
+ *  @file typecode_decl.h
  *
  *  Concrete visitor for the generation of TypeCodes.
  *  This one generates the declaration.

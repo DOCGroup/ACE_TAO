@@ -1,5 +1,5 @@
 /**
- *  @file   Identity_i.h
+ *  @file Identity_i.h
  *
  *  Implements the interface in Identity.idl.
  *

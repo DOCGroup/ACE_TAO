@@ -1,5 +1,5 @@
 /**
- *  @file    test_dynany.cpp
+ *  @file test_dynany.cpp
  *
  *  Implementation of the basic test for simple DynAnys
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    client.cpp
+ *  @file client.cpp
  *
  * A simple client to demonstrate the use of codeset translation
  *

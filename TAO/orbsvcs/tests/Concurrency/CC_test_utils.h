@@ -1,5 +1,5 @@
 /**
- *  @file    CC_test_utils.h
+ *  @file CC_test_utils.h
  *
  *    This class provides a namespace for utility functions for the
  *    concurrency service test.

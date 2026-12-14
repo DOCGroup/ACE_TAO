@@ -1,5 +1,5 @@
 /**
- *  @file    distributer.h
+ *  @file distributer.h
  *
  *  Process to receive data from the sender and send it to the
  *  receiver.

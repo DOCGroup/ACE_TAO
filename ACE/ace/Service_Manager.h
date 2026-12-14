@@ -1,5 +1,5 @@
 /**
- *  @file    Service_Manager.h
+ *  @file Service_Manager.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

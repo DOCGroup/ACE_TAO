@@ -1,5 +1,5 @@
 /**
- *  @file    root_sh.h
+ *  @file root_sh.h
  *
  *  Concrete visitor for the Root class
  *  This one provides code generation for elements of the Root node in the

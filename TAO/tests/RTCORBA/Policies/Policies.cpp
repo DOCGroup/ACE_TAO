@@ -1,5 +1,5 @@
 /**
- *  @file     Policies.cpp
+ *  @file Policies.cpp
  *
  *   This program tests the construction of RTCORBA policies, both
  *   through the generic ORB::create_policy interface and the

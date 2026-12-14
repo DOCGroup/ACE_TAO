@@ -1,5 +1,5 @@
 /**
- *  @file    test_timeout.cpp
+ *  @file test_timeout.cpp
  *
  *  This example application shows how to write event loops that
  *  handle events for some fixed amount of time. Note that any

@@ -1,5 +1,5 @@
 /**
- *  @file    DLList_Test.cpp
+ *  @file DLList_Test.cpp
  *
  *    This test illustrates the use of @c ACE_DLList.
  *

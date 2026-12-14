@@ -1,5 +1,5 @@
 /**
- *  @file   SSLIOP_SSL.h
+ *  @file SSLIOP_SSL.h
  *
  *  OpenSSL @c SSL data structure specializations and typedefs.
  *

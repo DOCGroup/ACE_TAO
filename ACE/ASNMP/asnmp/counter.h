@@ -1,7 +1,7 @@
 #ifndef COUNTER_
 #define COUNTER_
 /**
- *  @file    counter.h
+ *  @file counter.h
  *
  *  Class definition for SMI Counter32 class.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    Memcpy_Test.cpp
+ *  @file Memcpy_Test.cpp
  *  @author Mike Marinez <mmartinez@oci.com>
  *
  * This test compares the performance of ACE_OS::memcpy with

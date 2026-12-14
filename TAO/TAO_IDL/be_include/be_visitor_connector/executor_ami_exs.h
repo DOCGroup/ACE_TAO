@@ -1,5 +1,5 @@
 /**
- *  @file    executor_ami_exs.h
+ *  @file executor_ami_exs.h
  *
  *  This provides code generation for executors in the AMI connector
  *  impl source

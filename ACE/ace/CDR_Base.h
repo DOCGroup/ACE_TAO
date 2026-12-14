@@ -1,5 +1,5 @@
 /**
- *  @file   CDR_Base.h
+ *  @file CDR_Base.h
  *
  * ACE Common Data Representation (CDR) basic types.
  *

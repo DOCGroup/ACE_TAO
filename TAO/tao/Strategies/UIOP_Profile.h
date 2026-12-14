@@ -1,5 +1,5 @@
 /**
- *  @file     UIOP_Profile.h
+ *  @file UIOP_Profile.h
  *
  *   Unix Domain Socket (UIOP) profile specific processing
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    be_global.h
+ *  @file be_global.h
  *
  *  Header file for class containing compiler back end global data.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file   CEC_ProxyPushSupplier.h
+ *  @file CEC_ProxyPushSupplier.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *  @author Jon Astle (jon@astle45.fsnet.co.uk)
  */

@@ -1,5 +1,5 @@
 /**
- *  @file    operation_ch.cpp
+ *  @file operation_ch.cpp
  *
  *  Visitor generating code for Operation node in the client header.
  *

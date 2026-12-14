@@ -1,5 +1,5 @@
 /**
- *  @file    SOCK_Dgram_Test.cpp
+ *  @file SOCK_Dgram_Test.cpp
  *
  *   Tests that a call to open with an any address binds to the any address
  *   for the protocol passed in.

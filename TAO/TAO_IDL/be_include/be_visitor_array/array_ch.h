@@ -1,5 +1,5 @@
 /**
- *  @file    array_ch.h
+ *  @file array_ch.h
  *
  *  Visitors for generation of code for Arrays in client header.
  *

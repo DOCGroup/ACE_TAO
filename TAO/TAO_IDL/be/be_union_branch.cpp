@@ -1,5 +1,5 @@
 /**
- *  @file    be_union_branch.cpp
+ *  @file be_union_branch.cpp
  *
  *  Extension of class AST_UnionBranch that provides additional means for C++
  *  mapping.

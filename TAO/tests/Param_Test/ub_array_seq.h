@@ -1,5 +1,5 @@
 /**
- *  @file    ub_array_seq.h
+ *  @file ub_array_seq.h
  *
  *   Tests unbounded array sequence
  *

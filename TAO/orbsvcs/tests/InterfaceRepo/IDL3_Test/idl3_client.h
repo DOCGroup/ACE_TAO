@@ -1,5 +1,5 @@
 /**
- *  @file    idl3_client.h
+ *  @file idl3_client.h
  *
  *  This class tests the IFR support for CCM-related types.
  *

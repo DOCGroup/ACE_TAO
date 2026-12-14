@@ -1,5 +1,5 @@
 /**
- *  @file    Fixed_TypeCode.h
+ *  @file Fixed_TypeCode.h
  *
  *  Header file for @c CORBA::tk_fixed @c CORBA::TypeCodes.
  *

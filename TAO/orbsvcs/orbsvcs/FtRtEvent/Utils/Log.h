@@ -1,5 +1,5 @@
 /**
- *  @file   Log.h
+ *  @file Log.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 #ifndef FTRTEC_LOG_H

@@ -1,5 +1,5 @@
 /**
- *  @file    be_interface_fwd.h
+ *  @file be_interface_fwd.h
  *
  *  Extension of class AST_InterfaceFwd that provides additional
  *  means for C++ mapping of a forward declared interface.

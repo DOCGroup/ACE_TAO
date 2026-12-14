@@ -1,5 +1,5 @@
 /**
- *  @file    Bug_3539_Regression_Test.cpp
+ *  @file Bug_3539_Regression_Test.cpp
  *
  *  This test is similar to TSS_Test but it's a bit simpler and it uses
  *  ACE_TSS in a main() thread. It uses TSS_Test_Errno.h.

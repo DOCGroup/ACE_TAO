@@ -1,5 +1,5 @@
 /**
- *  @file    valuetype_obv_ch.cpp
+ *  @file valuetype_obv_ch.cpp
  *
  *  Visitor generating code for Valuetypes in the client header
  *  OBV_ class

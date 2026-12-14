@@ -1,5 +1,5 @@
 /**
- *  @file    SequenceDef_i.h
+ *  @file SequenceDef_i.h
  *
  *  SequenceDef servant class.
  *

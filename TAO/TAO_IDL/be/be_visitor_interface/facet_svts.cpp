@@ -1,5 +1,5 @@
 /**
- *  @file    facet_svts.cpp
+ *  @file facet_svts.cpp
  *
  *  Visitor generating code for a facet servant class in the
  *  servant source.

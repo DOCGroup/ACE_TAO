@@ -1,5 +1,5 @@
 /**
- *  @file    upcall_ss.h
+ *  @file upcall_ss.h
  *
  *  Visitors for generation of code for Arguments. This generates the
  *  passing of arguments to the upcall.

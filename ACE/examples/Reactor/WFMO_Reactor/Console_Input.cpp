@@ -1,5 +1,5 @@
 /**
- *  @file    Console_Input.cpp
+ *  @file Console_Input.cpp
  *
  *  This application tests the working of WFMO_Reactor when users
  *  are interested in console input.

@@ -1,5 +1,5 @@
 /**
- *  @file    ub_str_seq.h
+ *  @file ub_str_seq.h
  *
  *   Tests sequences of strings
  *

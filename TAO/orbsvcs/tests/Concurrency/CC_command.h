@@ -1,5 +1,5 @@
 /**
- *  @file    CC_command.h
+ *  @file CC_command.h
  *
  *    This file implements the command possible to execute on the
  *    concurrency service's lock set interface. The file also contains

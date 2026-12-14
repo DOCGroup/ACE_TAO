@@ -1,5 +1,5 @@
 /**
- *  @file     test_aiosig.cpp
+ *  @file test_aiosig.cpp
  *
  *  Check out test_aiosig_ace.cpp, the ACE'ified version of this
  *  program. This program may not be uptodate.

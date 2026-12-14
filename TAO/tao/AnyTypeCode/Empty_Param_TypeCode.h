@@ -1,5 +1,5 @@
 /**
- *  @file    Empty_Param_TypeCode.h
+ *  @file Empty_Param_TypeCode.h
  *
  *  Header file for @c CORBA::TypeCodes with empty parameter lists.
  *

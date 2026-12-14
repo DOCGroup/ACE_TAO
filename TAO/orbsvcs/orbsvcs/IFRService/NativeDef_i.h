@@ -1,5 +1,5 @@
 /**
- *  @file    NativeDef_i.h
+ *  @file NativeDef_i.h
  *
  *  NativeDef servant class.
  *

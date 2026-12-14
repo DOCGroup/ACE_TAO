@@ -1,5 +1,5 @@
 /**
- *  @file     File.idl
+ *  @file File.idl
  *
  *   A simple File Descriptor and File System IDL interface.
  *

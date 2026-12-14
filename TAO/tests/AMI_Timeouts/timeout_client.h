@@ -1,5 +1,5 @@
 /**
- *  @file    timeout_client.h
+ *  @file timeout_client.h
  *
  *  Tests timeouts with AMI.
  *

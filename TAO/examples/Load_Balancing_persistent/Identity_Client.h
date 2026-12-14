@@ -1,5 +1,5 @@
 /**
- *  @file    Identity_Client.h
+ *  @file Identity_Client.h
  *
  *  Code for Identity_Client, which is used in conjunction with
  *  Identity_Server to test/demonstrate the functionality of the

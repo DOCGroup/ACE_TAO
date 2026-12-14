@@ -1,5 +1,5 @@
 /**
- *  @file    os_un.h
+ *  @file os_un.h
  *
  *  definitions for UNIX domain sockets
  *

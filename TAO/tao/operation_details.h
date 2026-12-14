@@ -1,5 +1,5 @@
 /**
- *  @file    operation_details.h
+ *  @file operation_details.h
  *  @author Bala Natarajan <bala@cs.wustl.edu>
  */
 

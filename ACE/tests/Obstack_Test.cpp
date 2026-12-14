@@ -1,5 +1,5 @@
 /**
- *  @file    Obstack_Test.cpp
+ *  @file Obstack_Test.cpp
  *
  *  Checks the functionality of ACE_Obstack<T>
  *

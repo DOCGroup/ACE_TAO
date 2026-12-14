@@ -1,5 +1,5 @@
 /**
- *  @file    Timer_Cancellation_Test.cpp
+ *  @file Timer_Cancellation_Test.cpp
  *
  *  A test to ensure the timer cancellation works correctly.
  *

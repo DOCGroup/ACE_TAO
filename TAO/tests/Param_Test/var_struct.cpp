@@ -1,5 +1,5 @@
 /**
- *  @file    var_struct.cpp
+ *  @file var_struct.cpp
  *
  *  test variable sized structures
  *

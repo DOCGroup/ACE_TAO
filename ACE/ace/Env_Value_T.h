@@ -1,5 +1,5 @@
 /**
- *  @file    Env_Value_T.h
+ *  @file Env_Value_T.h
  *
  *  Template to encapsulate getting a value from an environment variable
  *  and using a supplied default value if not in the environment.

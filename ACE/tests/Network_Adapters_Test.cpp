@@ -1,5 +1,5 @@
 /**
- *  @file    Network_Adapters_Test.cpp
+ *  @file Network_Adapters_Test.cpp
  *
  *  Tests the ICMP-echo support in ACE.
  *

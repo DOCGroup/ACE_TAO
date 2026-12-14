@@ -1,5 +1,5 @@
 /**
- *  @file    ior_corbaname_client_i.h
+ *  @file ior_corbaname_client_i.h
  *
  *  This class implements a simple client which sends a corbaname:
  *  style url to the server and gets a response from the

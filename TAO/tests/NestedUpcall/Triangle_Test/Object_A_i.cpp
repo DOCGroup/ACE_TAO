@@ -1,5 +1,5 @@
 /**
- *  @file    Object_A_i.cpp
+ *  @file Object_A_i.cpp
  *
  *  This class implements the Object A  of the
  *  Nested Upcalls - Triangle test.

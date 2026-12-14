@@ -1,5 +1,5 @@
 /**
- *  @file    Log_Msg_Backend_Test.cpp
+ *  @file Log_Msg_Backend_Test.cpp
  *
  *   This program tests the ACE_Log_Msg class's use of a custom backend,
  *   including its initialization and reset as well as logging information

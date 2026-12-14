@@ -1,5 +1,5 @@
 /**
- *  @file    be_native.cpp
+ *  @file be_native.cpp
  *
  *  The native IDL type
  *

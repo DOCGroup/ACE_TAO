@@ -1,5 +1,5 @@
 /**
- *  @file    Server_Request.h
+ *  @file Server_Request.h
  *
  *  Header file for CORBA's Dynamic Server Skeleton Interface's
  *  "Server Request" type.

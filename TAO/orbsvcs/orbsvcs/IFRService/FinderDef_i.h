@@ -1,5 +1,5 @@
 /**
- *  @file    FinderDef_i.h
+ *  @file FinderDef_i.h
  *
  *  FinderDef servant class.
  *

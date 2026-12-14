@@ -1,5 +1,5 @@
 /**
- *  @file    COIOP_Connector.h
+ *  @file COIOP_Connector.h
  *
  *  COIOP specific connector processing
  *

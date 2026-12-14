@@ -1,5 +1,5 @@
 /**
- *  @file   resolve_init.h
+ *  @file resolve_init.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 #ifndef RESOVLE_INIT_H

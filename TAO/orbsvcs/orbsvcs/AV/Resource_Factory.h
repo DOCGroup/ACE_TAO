@@ -1,5 +1,5 @@
 /**
- *  @file   Resource_Factory.h
+ *  @file Resource_Factory.h
  *  @author Yamuna Krishnamurthy
  */
 

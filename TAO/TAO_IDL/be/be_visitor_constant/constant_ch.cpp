@@ -1,5 +1,5 @@
 /**
- *  @file    constant_ch.cpp
+ *  @file constant_ch.cpp
  *
  *  Visitor generating code for the Constant node in the client header.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    enum_cs.h
+ *  @file enum_cs.h
  *
  *  Concrete visitor for Enums generating code in the client stubs.
  *

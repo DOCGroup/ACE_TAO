@@ -1,5 +1,5 @@
 /**
- *  @file    test_dynenum.h
+ *  @file test_dynenum.h
  *
  *  Header file for class to test DynEnum.
  *

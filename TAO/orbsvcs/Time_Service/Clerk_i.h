@@ -1,5 +1,5 @@
 /**
- *  @file    Clerk_i.h
+ *  @file Clerk_i.h
  *  @author Vishal Kachroo <vishal@cs.wustl.edu>
  */
 

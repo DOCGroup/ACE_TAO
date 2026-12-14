@@ -1,5 +1,5 @@
 /**
- *  @file    PG_FactoryRegistry.h
+ *  @file PG_FactoryRegistry.h
  *
  *  This file declares the implementation of PortableGroup::FactoryRegistry.
  *  Eventually this should be folded into the Fault Tolerance ReplicationManager

@@ -1,5 +1,5 @@
 /**
- *  @file     Iterator_Factory_i.h
+ *  @file Iterator_Factory_i.h
  *
  *   Header file for the Web_Server::Iterator_Factory implementation.
  *

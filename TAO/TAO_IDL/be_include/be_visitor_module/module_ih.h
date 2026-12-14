@@ -1,5 +1,5 @@
 /**
- *  @file    module_ih.h
+ *  @file module_ih.h
  *
  *  Concrete visitor for the Module class
  *  This provides code generation for the module in the implementation header.

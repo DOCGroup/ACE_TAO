@@ -1,5 +1,5 @@
 /**
- *  @file    SM_Server.h
+ *  @file SM_Server.h
  *  @author Douglas C. Schmidt
  */
 

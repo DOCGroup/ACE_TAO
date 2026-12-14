@@ -1,5 +1,5 @@
 /**
- *  @file    os_errno.h
+ *  @file os_errno.h
  *
  *  system error numbers
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    Dirent.h
+ *  @file Dirent.h
  *
  *  Define a portable C++ interface to ACE_OS_Dirent directory-entry
  *  manipulation.

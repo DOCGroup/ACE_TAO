@@ -1,5 +1,5 @@
 /**
- *  @file    Map_Manager.h
+ *  @file Map_Manager.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

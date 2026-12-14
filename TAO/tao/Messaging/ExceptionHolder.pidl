@@ -1,5 +1,5 @@
 /**
- *  @file   ExceptionHolder.pidl
+ *  @file ExceptionHolder.pidl
  *
  *   tao_idl
  *        -o orig -Gp -Gd -GA -SS

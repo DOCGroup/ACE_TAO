@@ -1,5 +1,5 @@
 /**
- *  @file    HttpCharStream.h
+ *  @file HttpCharStream.h
  *  @author Krishnakumar B <kitty@cs.wustl.edu>
  */
 

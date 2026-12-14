@@ -1,5 +1,5 @@
 /**
- *  @file    source_i.h
+ *  @file source_i.h
  *
  *  This class implements the source for a three tier system
  *  Adapted from TAO/examples/Simple/time

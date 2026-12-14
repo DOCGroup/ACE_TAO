@@ -1,5 +1,5 @@
 /**
- *  @file    Protocol_Manager.h
+ *  @file Protocol_Manager.h
  *  @author Douglas C. Schmidt
  */
 

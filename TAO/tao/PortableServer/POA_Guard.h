@@ -1,5 +1,5 @@
 /**
- *  @file    POA_Guard.h
+ *  @file POA_Guard.h
  */
 #ifndef TAO_POA_GUARD_H
 #define TAO_POA_GUARD_H

@@ -1,5 +1,5 @@
 /**
- *  @file    os_assert.h
+ *  @file os_assert.h
  *
  *  verify program assertion
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    Options.h
+ *  @file Options.h
  *  @author Douglas C. Schmidt
  */
 

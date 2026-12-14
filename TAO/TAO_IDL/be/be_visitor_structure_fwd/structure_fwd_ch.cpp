@@ -1,5 +1,5 @@
 /**
- *  @file    structure_fwd_ch.cpp
+ *  @file structure_fwd_ch.cpp
  *
  *  Visitor generating code for be_structure_fwd node in the client header.
  *

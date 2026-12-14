@@ -1,5 +1,5 @@
 /**
- *  @file    Thread_Semaphore.h
+ *  @file Thread_Semaphore.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

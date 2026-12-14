@@ -1,5 +1,5 @@
 /**
- *  @file   Identity_i.cpp
+ *  @file Identity_i.cpp
  *
  *  Implements the interface in Identity.idl.
  *

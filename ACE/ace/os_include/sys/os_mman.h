@@ -1,5 +1,5 @@
 /**
- *  @file    os_mman.h
+ *  @file os_mman.h
  *
  *  memory management declarations
  *

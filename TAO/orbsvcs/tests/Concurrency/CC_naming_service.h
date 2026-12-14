@@ -1,5 +1,5 @@
 /**
- *  @file    CC_naming_service.h
+ *  @file CC_naming_service.h
  *
  *    This class implements the naming services necessary to test the
  *    concurrency service.

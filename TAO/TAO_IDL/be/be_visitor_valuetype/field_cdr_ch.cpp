@@ -1,5 +1,5 @@
 /**
- *  @file    field_cdr_ch.cpp
+ *  @file field_cdr_ch.cpp
  *
  *  Visitor generating code for Field in the client header file.
  *

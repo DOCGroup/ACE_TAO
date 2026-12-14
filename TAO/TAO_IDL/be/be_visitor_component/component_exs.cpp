@@ -1,5 +1,5 @@
 /**
- *  @file    component_exs.cpp
+ *  @file component_exs.cpp
  *
  *  Visitor generating code for Components in the exec impl source.
  *

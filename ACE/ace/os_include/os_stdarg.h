@@ -1,5 +1,5 @@
 /**
- *  @file    os_stdarg.h
+ *  @file os_stdarg.h
  *
  *  handle variable argument list
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    SOCK_Dgram.h
+ *  @file SOCK_Dgram.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

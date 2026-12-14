@@ -1,5 +1,5 @@
 /**
- *  @file    Identity.idl
+ *  @file Identity.idl
  *
  *  Interface for a toy CORBA service useful for
  *  testing/demonstrating functionality of the Load

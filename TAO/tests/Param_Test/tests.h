@@ -1,5 +1,5 @@
 /**
- *  @file    tests.h
+ *  @file tests.h
  *
  *  All the test objects header files included here
  *

@@ -1,5 +1,5 @@
 /**
- *  @file   Bindings_Iterator_T.h
+ *  @file Bindings_Iterator_T.h
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
 

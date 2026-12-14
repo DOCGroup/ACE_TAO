@@ -1,5 +1,5 @@
 /**
- *  @file    PG_Properties_Encoder.inl
+ *  @file PG_Properties_Encoder.inl
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
 

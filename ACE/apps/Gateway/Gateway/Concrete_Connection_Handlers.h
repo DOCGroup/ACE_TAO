@@ -1,5 +1,5 @@
 /**
- *  @file    Concrete_Connection_Handlers.h
+ *  @file Concrete_Connection_Handlers.h
  *
  *  These are all the subclasses of Connection_Handler that define the
  *  appropriate threaded/reactive Consumer/Supplier behavior.

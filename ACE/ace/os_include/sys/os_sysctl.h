@@ -1,5 +1,5 @@
 /**
- *  @file    os_sysctl.h
+ *  @file os_sysctl.h
  *
  *  declarations for sysctl
  *

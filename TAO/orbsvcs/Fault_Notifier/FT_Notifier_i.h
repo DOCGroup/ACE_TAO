@@ -1,5 +1,5 @@
 /**
- *  @file    FT_Notifier_i.h
+ *  @file FT_Notifier_i.h
  *
  *  This file is part of Fault Tolerant CORBA.
  *  This file declares the Fault_Notifier_i class.

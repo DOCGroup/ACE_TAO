@@ -1,5 +1,5 @@
 /**
- *  @file    HomeDef_i.h
+ *  @file HomeDef_i.h
  *
  *  HomeDef servant class.
  *

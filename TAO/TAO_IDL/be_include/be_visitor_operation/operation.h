@@ -1,5 +1,5 @@
 /**
- *  @file    operation.h
+ *  @file operation.h
  *
  *  Visitor for generating code for IDL operations in client stubs
  *

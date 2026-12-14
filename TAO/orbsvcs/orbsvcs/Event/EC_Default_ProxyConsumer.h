@@ -1,5 +1,5 @@
 /**
- *  @file   EC_Default_ProxyConsumer.h
+ *  @file EC_Default_ProxyConsumer.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *  @author Marina Spivak (marina@atdesk.com)
  *  @author Jason Smith (jason@atdesk.com)

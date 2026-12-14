@@ -1,5 +1,5 @@
 /**
- *  @file    typedef.cpp
+ *  @file typedef.cpp
  *
  *  Generic visitor generating code for Typedefs
  *

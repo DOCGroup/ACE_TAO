@@ -1,5 +1,5 @@
 /**
- *  @file    tests_svc_loader.cpp
+ *  @file tests_svc_loader.cpp
  *
  * This directory contains a client that checks if a given object
  * reference points to an existing object or not and prints a debug

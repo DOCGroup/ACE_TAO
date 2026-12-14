@@ -1,5 +1,5 @@
 /**
- *  @file    Acceptor_Filter_Factory.h
+ *  @file Acceptor_Filter_Factory.h
  *
  *  Provides default acceptor filters for use by the POA.
  *

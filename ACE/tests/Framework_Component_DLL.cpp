@@ -1,5 +1,5 @@
 /**
- *  @file    Framework_Component_DLL.cpp
+ *  @file Framework_Component_DLL.cpp
  *
  * This is a simple server that can be loaded via the ACE
  * Service Configuration framework and uses the singleton that

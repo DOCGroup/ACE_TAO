@@ -1,5 +1,5 @@
 /**
- *  @file    structure_cs.cpp
+ *  @file structure_cs.cpp
  *
  *  Visitor generating code for Structures in the client stubs file.
  *

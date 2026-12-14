@@ -1,5 +1,5 @@
 /**
- *  @file    be_enum.cpp
+ *  @file be_enum.cpp
  *
  *  Extension of class AST_Enum that provides additional means for C++
  *  mapping.

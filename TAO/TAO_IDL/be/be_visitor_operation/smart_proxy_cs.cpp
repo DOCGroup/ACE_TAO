@@ -1,5 +1,5 @@
 /**
- *  @file    smart_proxy_cs.cpp
+ *  @file smart_proxy_cs.cpp
  *
  *  Visitor generating code for Operation in the stubs file.
  *

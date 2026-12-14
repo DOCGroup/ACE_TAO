@@ -1,5 +1,5 @@
 /**
- *  @file    exceptlist_ss.h
+ *  @file exceptlist_ss.h
  *
  *  Generates the array of user exception TypeCodes used by the
  *  skeletons.

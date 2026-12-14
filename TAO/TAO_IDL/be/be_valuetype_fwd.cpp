@@ -1,5 +1,5 @@
 /**
- *  @file    be_valuetype_fwd.cpp
+ *  @file be_valuetype_fwd.cpp
  *
  *  Extension of class be_interface_fwd that provides additional
  *  means for C++ mapping of an valuetype.

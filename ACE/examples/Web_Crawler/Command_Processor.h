@@ -1,5 +1,5 @@
 /**
- *  @file    Command_Processor.h
+ *  @file Command_Processor.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

@@ -1,5 +1,5 @@
 /**
- *  @file    data.cpp
+ *  @file data.cpp
  *
  *  Implementation file for the class containing test constants.
  *

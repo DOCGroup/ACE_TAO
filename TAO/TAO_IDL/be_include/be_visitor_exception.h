@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_exception.h
+ *  @file be_visitor_exception.h
  *
  *  Concrete visitor for the Exception class
  *

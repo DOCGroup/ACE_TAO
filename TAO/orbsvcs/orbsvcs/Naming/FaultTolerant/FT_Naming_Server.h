@@ -1,5 +1,5 @@
 /**
- *  @file    FT_Naming_Server.h
+ *  @file FT_Naming_Server.h
  *
  *
  *    Implement functionality necessary for fault tolerant naming service.

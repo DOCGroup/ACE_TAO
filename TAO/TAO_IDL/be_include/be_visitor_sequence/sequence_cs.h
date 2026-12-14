@@ -1,5 +1,5 @@
 /**
- *  @file    sequence_cs.h
+ *  @file sequence_cs.h
  *
  *  Concrete visitor for the Sequence class
  *  This one provides code generation for the Sequence node in the client

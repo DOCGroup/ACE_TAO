@@ -1,5 +1,5 @@
 /**
- *  @file    constant_cs.h
+ *  @file constant_cs.h
  *
  *  Concrete visitor for the constant class generating code in the client stub.
  *

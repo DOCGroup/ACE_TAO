@@ -1,5 +1,5 @@
 /**
- *  @file    Service_Config_DLL.cpp
+ *  @file Service_Config_DLL.cpp
  *
  *  This file is related to, and used with, Service_Config_Test. It's
  *  used when testing the reentrance/thread-safety of the

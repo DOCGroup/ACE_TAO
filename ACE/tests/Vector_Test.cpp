@@ -1,5 +1,5 @@
 /**
- *  @file    Vector_Test.cpp
+ *  @file Vector_Test.cpp
  *
  *   This is a simple test of the ACE_Vector class and its iterators.
  *

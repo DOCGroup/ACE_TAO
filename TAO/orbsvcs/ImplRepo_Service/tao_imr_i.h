@@ -1,5 +1,5 @@
 /**
- *  @file    tao_imr_i.h
+ *  @file tao_imr_i.h
  *
  *  This class implements the Implementation Repository helper application.
  *

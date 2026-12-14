@@ -1,5 +1,5 @@
 /**
- *  @file    direct_proxy_impl_ss.h
+ *  @file direct_proxy_impl_ss.h
  *
  *  Visitor that takes care of generation the implementation
  *  for the direct proxy implementation.

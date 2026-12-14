@@ -1,5 +1,5 @@
 /**
- *  @file   Invocation_Endpoint_Selectors.h
+ *  @file Invocation_Endpoint_Selectors.h
  *
  * Strategies for selecting profile/endpoint from an IOR for making an
  * invocation.

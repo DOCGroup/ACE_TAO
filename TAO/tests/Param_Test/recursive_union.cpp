@@ -1,5 +1,5 @@
 /**
- *  @file    recursive_union.cpp
+ *  @file recursive_union.cpp
  *
  *  test union that contains a sequence of itself
  *

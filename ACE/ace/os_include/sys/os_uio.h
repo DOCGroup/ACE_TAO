@@ -1,5 +1,5 @@
 /**
- *  @file    os_uio.h
+ *  @file os_uio.h
  *
  *  definitions for vector I/O operations
  *

@@ -1,5 +1,5 @@
 /**
-*  @file   amh_rh_sh.cpp
+*  @file amh_rh_sh.cpp
 *
 *  Specialized interface visitor for AMH-RH that generates code
 *  for RH interfaces in skeleton source files

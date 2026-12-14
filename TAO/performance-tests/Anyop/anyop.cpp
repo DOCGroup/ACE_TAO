@@ -1,5 +1,5 @@
 /**
- *  @file   anyop.cpp
+ *  @file anyop.cpp
  *
  * Modified from anyop.cpp in Param_Test to benchmark Any insertion and
  * extraction operators for various IDL types.

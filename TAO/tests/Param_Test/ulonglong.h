@@ -1,5 +1,5 @@
 /**
- *  @file    ulonglong.h
+ *  @file ulonglong.h
  *
  *   Tests 64bit unsigned longs.
  *

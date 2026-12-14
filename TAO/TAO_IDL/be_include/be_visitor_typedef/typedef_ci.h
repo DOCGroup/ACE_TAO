@@ -1,5 +1,5 @@
 /**
- *  @file    typedef_ci.h
+ *  @file typedef_ci.h
  *
  *  Concrete visitor for the Typedef class
  *  This provides the code generation for the Typedef class in the client

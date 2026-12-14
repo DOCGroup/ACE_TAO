@@ -1,5 +1,5 @@
 /**
- *  @file    Hello.h
+ *  @file Hello.h
  *
  *  Header file for recursive type Any insertion and extraction test.
  *

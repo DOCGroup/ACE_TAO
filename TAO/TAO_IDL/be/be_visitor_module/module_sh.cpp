@@ -1,5 +1,5 @@
 /**
- *  @file    module_sh.cpp
+ *  @file module_sh.cpp
  *
  *  Visitor generating code for Module in the server header
  *

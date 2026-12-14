@@ -1,5 +1,5 @@
 /**
- *  @file   Buffering_Constraint_Policy.h
+ *  @file Buffering_Constraint_Policy.h
  *  @author Irfan Pyarali (irfan@cs.wustl.edu)
  */
 

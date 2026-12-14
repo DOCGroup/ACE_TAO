@@ -1,5 +1,5 @@
 /**
- *  @file    be_argument.h
+ *  @file be_argument.h
  *
  *  Extension of class AST_Argument that provides additional means for C++
  *  mapping.

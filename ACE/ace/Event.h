@@ -1,5 +1,5 @@
 /**
- *  @file    Event.h
+ *  @file Event.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

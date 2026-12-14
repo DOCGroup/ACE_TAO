@@ -1,5 +1,5 @@
 /**
- *  @file    test_dynstruct.cpp
+ *  @file test_dynstruct.cpp
  *
  *  Implementation of the DynStruct basic test
  *

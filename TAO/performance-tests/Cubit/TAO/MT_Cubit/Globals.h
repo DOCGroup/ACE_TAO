@@ -2,7 +2,7 @@
 #define GLOBALS_H
 
 /**
- *  @file    Globals.h
+ *  @file Globals.h
  *
  *  All the globally defined classes, functions, types, and macros
  *  are centralized here.

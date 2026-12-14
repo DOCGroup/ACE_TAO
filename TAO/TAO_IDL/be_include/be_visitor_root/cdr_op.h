@@ -1,5 +1,5 @@
 /**
- *  @file    cdr_op.h
+ *  @file cdr_op.h
  *
  *  Concrete visitor for the Root class
  *  This one provides code generation for the CDR operators for elements of

@@ -1,5 +1,5 @@
 /**
- *  @file    facet_exs.cpp
+ *  @file facet_exs.cpp
  *
  *  Visitor generating code for facets in the exec impl source.
  *

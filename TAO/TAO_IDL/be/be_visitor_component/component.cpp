@@ -1,5 +1,5 @@
 /**
- *  @file    component.cpp
+ *  @file component.cpp
  *
  *  Visitor generating code for Components. This is a generic visitor.
  *

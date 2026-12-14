@@ -1,5 +1,5 @@
 /**
- *  @file    Exception.h
+ *  @file Exception.h
  *
  *   This file defines way in which CORBA exceptions are reported.
  *

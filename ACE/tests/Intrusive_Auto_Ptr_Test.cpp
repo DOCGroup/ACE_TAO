@@ -1,5 +1,5 @@
 /**
- *  @file    Intrusive_Auto_Ptr_Test.cpp
+ *  @file Intrusive_Auto_Ptr_Test.cpp
  *
  *  This test verifies the functionality of the @c ACE_Intrusive_Auto_Ptr
  *  implementation.

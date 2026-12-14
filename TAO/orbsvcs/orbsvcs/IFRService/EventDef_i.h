@@ -1,5 +1,5 @@
 /**
- *  @file    EventDef_i.h
+ *  @file EventDef_i.h
  *
  *  EventDef servant class.
  *

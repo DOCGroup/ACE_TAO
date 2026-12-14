@@ -1,5 +1,5 @@
 /**
- *  @file    SSL_Asynch_Stream_Test.cpp
+ *  @file SSL_Asynch_Stream_Test.cpp
  *
  *    This program is a functionality test of ACE_SSL_Asynch_Stream.
  *    It demonstrates one proper use case of ACE_SSL_Asynch_Stream in the

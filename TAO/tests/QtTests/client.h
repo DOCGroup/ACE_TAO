@@ -1,5 +1,5 @@
 /**
- *  @file   client.h
+ *  @file client.h
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
 

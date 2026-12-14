@@ -1,5 +1,5 @@
 /**
- *  @file    Bug_2434_Regression_Test.cpp
+ *  @file Bug_2434_Regression_Test.cpp
  *
  *    This is a simple test of ACE_Time_Value.  No command line arguments
  *    are needed to run the test.

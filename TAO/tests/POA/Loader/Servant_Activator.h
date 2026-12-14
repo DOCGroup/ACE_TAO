@@ -1,5 +1,5 @@
 /**
- *  @file     Servant_Activator.h
+ *  @file Servant_Activator.h
  *
  *   Defines a @c ServantActivator class, which activates a servant by
  *   obtaining it and associates it with an object on-demand.

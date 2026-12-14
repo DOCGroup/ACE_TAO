@@ -1,5 +1,5 @@
 /**
- *  @file    os_string.h
+ *  @file os_string.h
  *
  *  string operations
  *

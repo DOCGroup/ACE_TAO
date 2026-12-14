@@ -1,5 +1,5 @@
 /**
- *  @file    Trader_Interfaces.h
+ *  @file Trader_Interfaces.h
  *  @author Marina Spivak <marina@cs.wustl.edu>
  *  @author Seth Widoff <sbw1@cs.wustl.edu>
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>

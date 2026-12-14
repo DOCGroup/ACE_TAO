@@ -1,5 +1,5 @@
 /**
- *  @file    AttributeDef_i.h
+ *  @file AttributeDef_i.h
  *
  *  AttributeDef servant class.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_null_return_value.h
+ *  @file be_visitor_null_return_value.h
  *
  *  Encapsulation of rules for generating null return values
  *

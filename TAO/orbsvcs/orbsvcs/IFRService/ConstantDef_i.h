@@ -1,5 +1,5 @@
 /**
- *  @file    ConstantDef_i.h
+ *  @file ConstantDef_i.h
  *
  *  ConstantDef servant class.
  *

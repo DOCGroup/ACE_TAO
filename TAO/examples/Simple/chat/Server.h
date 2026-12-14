@@ -1,5 +1,5 @@
 /**
- *  @file    Server.h
+ *  @file Server.h
  *
  *  Definition of the Server class for the chat.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    cdr_op_ch.cpp
+ *  @file cdr_op_ch.cpp
  *
  *  Visitor generating CDR operator declarator for field in the client header
  *

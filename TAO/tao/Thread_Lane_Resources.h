@@ -1,5 +1,5 @@
 /**
- *  @file    Thread_Lane_Resources.h
+ *  @file Thread_Lane_Resources.h
  *  @author  Irfan Pyarali
  */
 

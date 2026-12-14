@@ -1,5 +1,5 @@
 /**
- *  @file    XML_Util.h
+ *  @file XML_Util.h
  *
  * Initially contains a function to escape strings for use in XML files.
  *

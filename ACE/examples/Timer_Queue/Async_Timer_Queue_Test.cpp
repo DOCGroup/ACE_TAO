@@ -1,5 +1,5 @@
 /**
- *  @file    Async_Timer_Queue_Test.cpp
+ *  @file Async_Timer_Queue_Test.cpp
  *
  *    This test exercises the @c ACE_Asynch_Timer_Queue_Adapter
  *    using an @c ACE_Timer_Heap.

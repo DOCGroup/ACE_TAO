@@ -1,5 +1,5 @@
 /**
- *  @file    os_poll.h
+ *  @file os_poll.h
  *
  *  definitions for the poll() function
  *

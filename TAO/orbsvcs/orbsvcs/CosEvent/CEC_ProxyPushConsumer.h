@@ -1,5 +1,5 @@
 /**
- *  @file   CEC_ProxyPushConsumer.h
+ *  @file CEC_ProxyPushConsumer.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

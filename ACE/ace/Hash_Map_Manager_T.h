@@ -1,5 +1,5 @@
 /**
- *  @file    Hash_Map_Manager_T.h
+ *  @file Hash_Map_Manager_T.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

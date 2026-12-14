@@ -1,5 +1,5 @@
 /**
- *  @file    os_sched.h
+ *  @file os_sched.h
  *
  *  execution scheduling (REALTIME)
  *

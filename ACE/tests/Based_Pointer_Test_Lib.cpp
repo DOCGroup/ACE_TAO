@@ -1,5 +1,5 @@
 /**
- *  @file    Based_Pointer_Test_Lib.cpp
+ *  @file Based_Pointer_Test_Lib.cpp
  *
  *  This test confirms the function of the Based_Pointer_Repository
  *

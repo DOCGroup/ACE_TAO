@@ -1,5 +1,5 @@
 /**
- *  @file    nested_struct.cpp
+ *  @file nested_struct.cpp
  *
  *  tests nested structs
  *

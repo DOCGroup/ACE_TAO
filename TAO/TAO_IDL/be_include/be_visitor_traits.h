@@ -1,5 +1,5 @@
 /**
-*  @file   be_visitor_traits.h
+*  @file be_visitor_traits.h
 *
 *  This visitor generates template specializations for traits of various
 *  kinds for IDL declarations. These specialized template classes are then

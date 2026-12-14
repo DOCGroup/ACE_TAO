@@ -1,5 +1,5 @@
 /**
- *  @file    array.h
+ *  @file array.h
  *
  *  Visitors for generation of code for Arrays.
  *

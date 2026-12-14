@@ -1,5 +1,5 @@
 /**
- *  @file    growth.cpp
+ *  @file growth.cpp
  *
  * Helps in measuring how the growth strategy affects the
  * performance of CDR streams.

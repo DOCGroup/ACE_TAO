@@ -1,5 +1,5 @@
 /**
- *  @file    Offer_Database.h
+ *  @file Offer_Database.h
  *  @author Seth Widoff <sbw1@cs.wustl.edu>
  */
 

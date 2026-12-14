@@ -1,5 +1,5 @@
 /**
- *  @file    Lazy_Map_Manager_Test.cpp
+ *  @file Lazy_Map_Manager_Test.cpp
  *
  *   This is a simple test of the @c ACE_Map_Manager and
  *   @c ACE_Active_Map_Manager that illustrates how lazy map managers

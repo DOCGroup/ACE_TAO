@@ -1,5 +1,5 @@
 /**
- *  @file    module_ih.cpp
+ *  @file module_ih.cpp
  *
  *  Visitor generating code for Module in the implementation header
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    Malloc_Test.cpp
+ *  @file Malloc_Test.cpp
  *
  *   This is a test of the position-independent @c ACE_Malloc memory
  *   manager using the @c ACE_MMAP_Memory_Pool and @c ACE_Process_Mutex.

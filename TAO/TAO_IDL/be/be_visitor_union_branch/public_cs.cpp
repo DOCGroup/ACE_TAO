@@ -1,5 +1,5 @@
 /**
- *  @file    public_cs.cpp
+ *  @file public_cs.cpp
  *
  *  Visitor generating code for Union Branch in the client stubs
  *

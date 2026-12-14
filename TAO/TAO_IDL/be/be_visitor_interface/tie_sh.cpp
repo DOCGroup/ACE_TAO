@@ -1,5 +1,5 @@
 /**
- *  @file    tie_sh.cpp
+ *  @file tie_sh.cpp
  *
  *  Visitor generating code for TIE class for an Interface in the header
  *  file.

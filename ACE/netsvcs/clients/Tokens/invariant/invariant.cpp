@@ -1,5 +1,5 @@
 /**
- *  @file    invariant.cpp
+ *  @file invariant.cpp
  *  @author Tim Harrison
  */
 

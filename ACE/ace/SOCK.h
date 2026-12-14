@@ -1,5 +1,5 @@
 /**
- *  @file    SOCK.h
+ *  @file SOCK.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

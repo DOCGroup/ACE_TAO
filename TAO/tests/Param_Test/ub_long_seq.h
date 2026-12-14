@@ -1,5 +1,5 @@
 /**
- *  @file    ub_long_seq.h
+ *  @file ub_long_seq.h
  *
  *   Tests unbounded long sequences
  *

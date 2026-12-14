@@ -1,5 +1,5 @@
 /**
- *  @file    any_op_cs.h
+ *  @file any_op_cs.h
  *
  *  Concrete visitor for the Structure class
  *  This one provides code generation for the Any operators for the structure

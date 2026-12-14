@@ -1,5 +1,5 @@
 /**
- *  @file    os_fenv.h
+ *  @file os_fenv.h
  *
  *  floating-point environment
  *

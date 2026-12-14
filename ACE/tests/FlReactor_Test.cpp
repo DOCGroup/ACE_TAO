@@ -1,5 +1,5 @@
 /**
- *  @file   FlReactor_Test.cpp
+ *  @file FlReactor_Test.cpp
  *
  * A simple test that ilustrates the integration of the fast-light
  * toolkit (http://fltk.easysw.org/) with ACE, it uses FL to create

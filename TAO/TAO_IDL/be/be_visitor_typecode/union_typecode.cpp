@@ -1,5 +1,5 @@
 /**
- *  @file  union_typecode.cpp
+ *  @file union_typecode.cpp
  *
  *  Union TypeCode generation visitor.
  *

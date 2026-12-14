@@ -1,5 +1,5 @@
 /**
- *  @file    Multicast_Interfaces_Test.cpp
+ *  @file Multicast_Interfaces_Test.cpp
  *
  *   This is a sanity-check test of ACE_SOCK_Dgram_Mcast::join by
  *   interface name on platforms that support it.

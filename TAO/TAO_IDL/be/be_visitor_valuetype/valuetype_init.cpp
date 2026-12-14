@@ -1,5 +1,5 @@
 /**
- *  @file    valuetype_init.cpp
+ *  @file valuetype_init.cpp
  *
  *  Coomon visitor for valuetypes factory construct
  *  (see IDL to C++ mapping). Based on ptc/00-01-02.

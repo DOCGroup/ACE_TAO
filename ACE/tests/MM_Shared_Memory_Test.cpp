@@ -1,5 +1,5 @@
 /**
- *  @file    MM_Shared_Memory_Test.cpp
+ *  @file MM_Shared_Memory_Test.cpp
  *
  *   This is a simple test of @c ACE_Shared_Memory_MM.  The test
  *   forks two processes or spawns two threads (depending upon the

@@ -1,5 +1,5 @@
 /**
- *  @file    os_typeinfo.h
+ *  @file os_typeinfo.h
  *
  *  definitions for the typeinfo file
  *

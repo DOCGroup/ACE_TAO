@@ -1,5 +1,5 @@
 /**
- *  @file    Time_Value_Test.cpp
+ *  @file Time_Value_Test.cpp
  *
  *    This is a simple test of ACE_Time_Value.  No command line arguments
  *    are needed to run the test.

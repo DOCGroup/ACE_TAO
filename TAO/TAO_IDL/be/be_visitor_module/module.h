@@ -1,5 +1,5 @@
 /**
- *  @file    module.h
+ *  @file module.h
  *
  *  Visitors for generation of code for Module
  *

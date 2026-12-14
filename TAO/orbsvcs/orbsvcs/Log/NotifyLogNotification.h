@@ -1,5 +1,5 @@
 /**
- *  @file   NotifyLogNotification.h
+ *  @file NotifyLogNotification.h
  *
  *  Methods to enable log-generated events.
  *

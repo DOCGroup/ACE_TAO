@@ -1,5 +1,5 @@
 /**
- *  @file    union.h
+ *  @file union.h
  *
  *   Visitor for the Union class.
  *   This one is a generic visitor.

@@ -1,5 +1,5 @@
 /**
- *  @file    FIFO_Test.cpp
+ *  @file FIFO_Test.cpp
  *
  *   This is a test of basic ACE_FIFO_* class functionality.
  *   The test forks two processes or spawns two threads (depending

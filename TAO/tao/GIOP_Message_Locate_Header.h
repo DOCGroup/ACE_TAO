@@ -1,5 +1,5 @@
 /**
- *  @file     GIOP_Message_Locate_Header.h
+ *  @file GIOP_Message_Locate_Header.h
  *
  *   Some assorted GIOP structure mappings
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    Aio_Platform_Test_C.cpp
+ *  @file Aio_Platform_Test_C.cpp
  *
  *  Testing the platform for POSIX Asynchronous I/O. This is the C
  *  version of the  $ACE_ROOT/tests/Aio_Platform_Test.cpp. Useful

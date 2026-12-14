@@ -1,5 +1,5 @@
 /**
- *  @file  ORB_Constants.h
+ *  @file ORB_Constants.h
  *
  *  Constants needed by various files.
  *

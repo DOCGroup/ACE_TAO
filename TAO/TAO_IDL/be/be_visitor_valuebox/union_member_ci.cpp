@@ -1,5 +1,5 @@
 /**
- *  @file    union_member_ci.cpp
+ *  @file union_member_ci.cpp
  *
  *   Visitor for the Valuebox class.
  *   This one generates code for accessor and modifier functions of

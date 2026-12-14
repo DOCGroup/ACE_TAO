@@ -1,5 +1,5 @@
 /**
- *  @file    ast_visitor_tmpl_module_inst.h
+ *  @file ast_visitor_tmpl_module_inst.h
  *
  *  This visitor creates nodes resulting
  *  from the instantiation of a template module, or from a

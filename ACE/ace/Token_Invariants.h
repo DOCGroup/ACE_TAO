@@ -1,5 +1,5 @@
 /**
- *  @file    Token_Invariants.h
+ *  @file Token_Invariants.h
  *  @author Tim Harrison (harrison@cs.wustl.edu)
  *
  *   Allows applications to test that invariants are always

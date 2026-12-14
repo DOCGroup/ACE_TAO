@@ -1,5 +1,5 @@
 /**
- *  @file    Naming_Client.h
+ *  @file Naming_Client.h
  *
  *    Implement wrappers useful to Naming Service clients.
  *

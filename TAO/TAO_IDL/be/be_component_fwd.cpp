@@ -1,5 +1,5 @@
 /**
- *  @file    be_component_fwd.cpp
+ *  @file be_component_fwd.cpp
  *
  *  Extension of class AST_ComponentFwd that provides additional means for C++
  *  mapping of a forward declared component.

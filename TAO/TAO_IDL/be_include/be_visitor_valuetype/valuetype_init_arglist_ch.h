@@ -1,5 +1,5 @@
 /**
- *  @file    valuetype_init_arglist_ch.h
+ *  @file valuetype_init_arglist_ch.h
  *
  *  Visitor for generating code for OBV factory. This generates the
  *  operation signature.

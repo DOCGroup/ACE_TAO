@@ -1,5 +1,5 @@
 /**
- *  @file     timetick.cpp
+ *  @file timetick.cpp
  *
  * Class implentation for SMI Timeticks class.
  *

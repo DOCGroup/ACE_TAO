@@ -1,5 +1,5 @@
 /**
- *  @file    client.h
+ *  @file client.h
  *
  *    This class tests the facilities to connect to the naming service.
  *

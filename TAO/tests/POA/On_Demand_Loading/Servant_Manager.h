@@ -1,5 +1,5 @@
 /**
- *  @file     Servant_Manager.h
+ *  @file Servant_Manager.h
  *
  *   Helper class for @c ServantActivator_i and @c ServantLocator_i.
  *

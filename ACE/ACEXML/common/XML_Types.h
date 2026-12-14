@@ -1,5 +1,5 @@
 /**
- *  @file    XML_Types.h
+ *  @file XML_Types.h
  *
  * This file collects the type definitions for data types
  * used in ACE XML parser.

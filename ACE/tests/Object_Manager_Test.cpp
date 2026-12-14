@@ -1,5 +1,5 @@
 /**
- *  @file    Object_Manager_Test.cpp
+ *  @file Object_Manager_Test.cpp
  *
  *  Tests the basic functions of the ACE_Object_Manager.
  *

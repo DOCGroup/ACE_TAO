@@ -1,5 +1,5 @@
 /**
- *  @file   Iterator.cpp
+ *  @file Iterator.cpp
  *
  *  @brief  This file declares ImR's iterator.
  *

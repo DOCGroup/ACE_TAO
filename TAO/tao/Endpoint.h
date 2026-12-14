@@ -1,5 +1,5 @@
 /**
- *  @file   Endpoint.h
+ *  @file Endpoint.h
  *
  * Endpoint interface, part of TAO pluggable protocol framework.
  *

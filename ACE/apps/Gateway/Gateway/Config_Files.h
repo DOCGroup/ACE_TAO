@@ -1,5 +1,5 @@
 /**
- *  @file    Config_Files.h
+ *  @file Config_Files.h
  *  @author Doug Schmidt
  */
 

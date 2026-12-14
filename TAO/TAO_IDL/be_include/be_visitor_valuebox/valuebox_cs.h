@@ -1,5 +1,5 @@
 /**
- *  @file    valuebox_cs.h
+ *  @file valuebox_cs.h
  *
  *  Concrete visitor for the Valuebox node.
  *  This provides code generation for valueboxes in the client stubs.

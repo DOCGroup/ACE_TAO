@@ -1,5 +1,5 @@
 /**
- *  @file   Codeset_Descriptor.h
+ *  @file Codeset_Descriptor.h
  *  @author Phil Mesnier
  */
 

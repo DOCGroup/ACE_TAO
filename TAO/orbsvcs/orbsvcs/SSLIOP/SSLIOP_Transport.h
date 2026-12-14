@@ -1,5 +1,5 @@
 /**
- *  @file   SSLIOP_Transport.h
+ *  @file SSLIOP_Transport.h
  *
  *  SSLIOP Transport specific processing.
  *

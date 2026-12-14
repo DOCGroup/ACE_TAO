@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_union.h
+ *  @file be_visitor_union.h
  *
  *  Concrete visitor for the Union class
  *

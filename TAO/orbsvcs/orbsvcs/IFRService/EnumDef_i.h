@@ -1,5 +1,5 @@
 /**
- *  @file    EnumDef_i.h
+ *  @file EnumDef_i.h
  *
  *  EnumDef servant class.
  *

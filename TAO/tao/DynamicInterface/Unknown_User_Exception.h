@@ -1,5 +1,5 @@
 /**
- *  @file   Unknown_User_Exception.h
+ *  @file Unknown_User_Exception.h
  *
  *  Defines the way an exception is reported by a DII request.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    OS_Log_Msg_Attributes.h
+ *  @file OS_Log_Msg_Attributes.h
  *  @author Carlos O'Ryan
  */
 

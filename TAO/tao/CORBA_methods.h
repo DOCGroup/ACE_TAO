@@ -1,5 +1,5 @@
 /**
- *  @file    CORBA_methods.h
+ *  @file CORBA_methods.h
  *
  *  Declarations of common methods in the CORBA namespace.
  *

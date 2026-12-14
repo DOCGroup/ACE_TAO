@@ -3,7 +3,7 @@
 #define CATIOR_I_H
 
 /**
- *  @file    Catior_i.h
+ *  @file Catior_i.h
  *
  *  Reads stringified IORs and outputs the encoded information.
  *

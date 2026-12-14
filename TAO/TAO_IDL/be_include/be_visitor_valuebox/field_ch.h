@@ -1,5 +1,5 @@
 /**
- *  @file    field_ch.h
+ *  @file field_ch.h
  *
  *   Visitor for the structure fields in valuebox class.
  *   This one generates code for access to structure members

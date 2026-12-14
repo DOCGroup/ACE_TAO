@@ -1,5 +1,5 @@
 /**
- *  @file    cdr_op_cs.h
+ *  @file cdr_op_cs.h
  *
  *  Concrete visitor for Enums generating code for the CDR operators
  *

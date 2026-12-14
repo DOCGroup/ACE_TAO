@@ -1,5 +1,5 @@
 /**
- *  @file   RTEvent_Supplier.h
+ *  @file RTEvent_Supplier.h
  *
  *  An example of using the RTEvent_Logging_Service.
  *

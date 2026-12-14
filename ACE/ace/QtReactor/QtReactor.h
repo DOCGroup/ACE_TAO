@@ -1,5 +1,5 @@
 /**
- *  @file    QtReactor.h
+ *  @file QtReactor.h
  *  @author Hamish Friedlander <ullexco@wave.co.nz>
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */

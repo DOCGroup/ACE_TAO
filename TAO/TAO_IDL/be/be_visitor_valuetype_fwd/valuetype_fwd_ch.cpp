@@ -1,5 +1,5 @@
 /**
- *  @file    valuetype_fwd_ch.cpp
+ *  @file valuetype_fwd_ch.cpp
  *
  *  Visitor generating code for ValueTypeFwd node in the client header.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    be_eventtype_fwd.h
+ *  @file be_eventtype_fwd.h
  *
  *  Extension of class AST_EventType_Fwd that provides additional
  *  means for C++ mapping of an eventtype.

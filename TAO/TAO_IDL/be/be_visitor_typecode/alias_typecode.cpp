@@ -1,5 +1,5 @@
 /**
- *  @file  alias_typecode.cpp
+ *  @file alias_typecode.cpp
  *
  *  Alias (typedef) TypeCode generation visitor.
  *

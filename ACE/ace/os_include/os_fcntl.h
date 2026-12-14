@@ -1,5 +1,5 @@
 /**
- *  @file    os_fcntl.h
+ *  @file os_fcntl.h
  *
  *  file control options
  *

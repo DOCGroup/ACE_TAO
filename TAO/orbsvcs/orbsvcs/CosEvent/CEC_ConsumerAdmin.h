@@ -1,5 +1,5 @@
 /**
- *  @file   CEC_ConsumerAdmin.h
+ *  @file CEC_ConsumerAdmin.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

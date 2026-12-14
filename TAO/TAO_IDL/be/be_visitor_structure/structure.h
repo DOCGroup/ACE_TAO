@@ -1,5 +1,5 @@
 /**
- *  @file    structure.h
+ *  @file structure.h
  *
  *  Visitors for generation of code for Structure
  *

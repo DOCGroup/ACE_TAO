@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_decl.h
+ *  @file be_visitor_decl.h
  *
  *  Concrete visitor for the base "BE_Decl" node
  *

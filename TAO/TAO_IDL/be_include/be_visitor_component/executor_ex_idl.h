@@ -1,5 +1,5 @@
 /**
- *  @file    executor_ex_idl.h
+ *  @file executor_ex_idl.h
  *
  *  Provides code generation for components in the CIAO executor IDL.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file   EC.h
+ *  @file EC.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  *  Event channel

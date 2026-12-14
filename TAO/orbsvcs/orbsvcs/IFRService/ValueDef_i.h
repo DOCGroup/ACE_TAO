@@ -1,5 +1,5 @@
 /**
- *  @file    ValueDef_i.h
+ *  @file ValueDef_i.h
  *
  *  ValueDef servant class.
  *

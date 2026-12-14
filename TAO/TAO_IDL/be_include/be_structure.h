@@ -1,5 +1,5 @@
 /**
- *  @file    be_structure.h
+ *  @file be_structure.h
  *
  *  Extension of class AST_Structure that provides additional means for C++
  *  mapping.

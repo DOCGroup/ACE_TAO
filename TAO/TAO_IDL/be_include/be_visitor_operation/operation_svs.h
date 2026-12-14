@@ -1,5 +1,5 @@
 /**
- *  @file    operation_svs.h
+ *  @file operation_svs.h
  *
  *  Visitor for generating code for IDL operations in
  *  CIAO servant implementations

@@ -1,5 +1,5 @@
 /**
- *  @file   ping.h
+ *  @file ping.h
  *  @author Carlos O'Ryan
  */
 #ifndef TAO_PING_H

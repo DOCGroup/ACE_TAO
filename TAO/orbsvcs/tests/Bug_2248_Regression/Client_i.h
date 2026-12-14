@@ -1,5 +1,5 @@
 /**
- *  @file    Client_i.h
+ *  @file Client_i.h
  *
  *  A helper class for the client
  */

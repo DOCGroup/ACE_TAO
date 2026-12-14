@@ -1,5 +1,5 @@
 /**
- *  @file    FT_FaultDetectorFactory_i.h
+ *  @file FT_FaultDetectorFactory_i.h
  *
  *  This file is part of Fault Tolerant CORBA.
  *  It declares the implementation of FaultDetectorFactory which

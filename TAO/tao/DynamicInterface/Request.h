@@ -1,5 +1,5 @@
 /**
- *  @file    Request.h
+ *  @file Request.h
  *
  *  Header file for CORBA's Dynamic Invocation Interface "Request"
  *  type.

@@ -1,5 +1,5 @@
 /**
- *  @file    component_ami_rh_exs.h
+ *  @file component_ami_rh_exs.h
  *
  *  Concrete visitor for the AMI4CCM component receptacle.
  *  This provides for code generation of the AMI4CCM reply

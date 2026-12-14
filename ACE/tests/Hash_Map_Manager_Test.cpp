@@ -1,5 +1,5 @@
 /**
- *  @file    Hash_Map_Manager_Test.cpp
+ *  @file Hash_Map_Manager_Test.cpp
  *
  *    This test illustrates the use of @c ACE_Hash_Map_Manager to
  *    maintain a hash table using strings.  In addition, it also

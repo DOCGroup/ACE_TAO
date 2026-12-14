@@ -1,5 +1,5 @@
 /**
- *  @file    interface_ch.h
+ *  @file interface_ch.h
  *
  *  Concrete visitor for the Interface node.
  *  This one provides code generation for interfaces in the client header.

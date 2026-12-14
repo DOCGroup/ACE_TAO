@@ -1,5 +1,5 @@
 /**
- *  @file     Server_Manager.h
+ *  @file Server_Manager.h
  *
  *   Helper class for the server application.
  *

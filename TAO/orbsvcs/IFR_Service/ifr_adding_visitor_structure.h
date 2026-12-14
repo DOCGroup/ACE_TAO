@@ -1,5 +1,5 @@
 /**
- *  @file    ifr_adding_visitor_structure.h
+ *  @file ifr_adding_visitor_structure.h
  *
  *  Header file for class ifr_adding_visitor_structure.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    EmitsDef_i.h
+ *  @file EmitsDef_i.h
  *
  *  EmitsDef servant class.
  *

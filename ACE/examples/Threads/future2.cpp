@@ -1,5 +1,5 @@
 /**
- *  @file    future2.cpp
+ *  @file future2.cpp
  *
  *  This example tests the ACE Future.
  *

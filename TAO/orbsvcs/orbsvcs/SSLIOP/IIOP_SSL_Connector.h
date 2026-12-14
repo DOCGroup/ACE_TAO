@@ -1,5 +1,5 @@
 /**
- *  @file    IIOP_SSL_Connector.h
+ *  @file IIOP_SSL_Connector.h
  *
  *  IIOP specific connector processing -- SSL aware version
  *

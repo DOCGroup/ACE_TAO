@@ -1,5 +1,5 @@
 /**
- *  @file    be_home.h
+ *  @file be_home.h
  *
  *  Extension of class AST_Home that provides additional
  *  means for C++ mapping of a component home.

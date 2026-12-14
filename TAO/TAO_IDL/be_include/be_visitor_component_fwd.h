@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_component_fwd.h
+ *  @file be_visitor_component_fwd.h
  *
  *  Concrete visitor for the forward declared component class.
  *

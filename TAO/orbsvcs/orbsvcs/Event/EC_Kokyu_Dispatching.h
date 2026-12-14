@@ -1,5 +1,5 @@
 /**
- *  @file   EC_Kokyu_Dispatching.h
+ *  @file EC_Kokyu_Dispatching.h
  *  @author Bryan Thrall (thrall@cs.wustl.edu)
  *
  * Based on previous work by Carlos O'Ryan (coryan@cs.wustl.edu) and

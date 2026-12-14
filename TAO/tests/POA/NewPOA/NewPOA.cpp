@@ -1,5 +1,5 @@
 /**
- *  @file    NewPOA.cpp
+ *  @file NewPOA.cpp
  *
  *  This program demonstrates creation of new POAs, as children of the root POA or the
  *  existing POA.

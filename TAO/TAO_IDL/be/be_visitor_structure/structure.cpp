@@ -1,5 +1,5 @@
 /**
- *  @file    structure.cpp
+ *  @file structure.cpp
  *
  *  Visitor generating code for Structures. This is a generic visitor.
  *

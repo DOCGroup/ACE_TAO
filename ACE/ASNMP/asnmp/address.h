@@ -1,7 +1,7 @@
 #ifndef ADDRESS_
 #define ADDRESS_
 /**
- *  @file    address.h
+ *  @file address.h
  *
  *  Address class definition. Encapsulates various network
  *  addresses into easy to use, safe and portable classes.

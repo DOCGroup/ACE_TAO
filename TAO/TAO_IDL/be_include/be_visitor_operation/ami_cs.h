@@ -1,5 +1,5 @@
 /**
- *  @file    ami_cs.h
+ *  @file ami_cs.h
  *
  *  Visitor for generating code for IDL operations in client stubs
  *

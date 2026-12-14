@@ -1,5 +1,5 @@
 /**
- *  @file   Factory_Trader.h
+ *  @file Factory_Trader.h
  *
  * Factory Trader for the Generic Factory.
  *

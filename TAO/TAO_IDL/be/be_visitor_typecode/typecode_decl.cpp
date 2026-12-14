@@ -1,5 +1,5 @@
 /**
- *  @file    typecode_decl.cpp
+ *  @file typecode_decl.cpp
  *
  *  Visitor generating code for TypeCode declaration for a type
  *

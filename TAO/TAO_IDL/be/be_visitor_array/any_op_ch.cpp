@@ -1,5 +1,5 @@
 /**
- *  @file    any_op_ch.cpp
+ *  @file any_op_ch.cpp
  *
  *  Visitor for code generation of Arrays for the Any operators in the client
  *  header.

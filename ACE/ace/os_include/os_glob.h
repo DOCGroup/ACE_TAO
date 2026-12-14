@@ -1,5 +1,5 @@
 /**
- *  @file    os_glob.h
+ *  @file os_glob.h
  *
  *  pathname pattern-matching types
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    Indirected_Type_TypeCode.h
+ *  @file Indirected_Type_TypeCode.h
  *
  *  Header file for a indirected recursive type (@c struct, @c union or
  *  @c valuetype) CORBA::TypeCode.

@@ -1,5 +1,5 @@
 /**
- *  @file    COIOP_Acceptor.h
+ *  @file COIOP_Acceptor.h
  *
  *  COIOP specific acceptor processing
  *

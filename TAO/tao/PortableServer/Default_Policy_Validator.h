@@ -1,5 +1,5 @@
 /**
- *  @file    Default_Policy_Validator.h
+ *  @file Default_Policy_Validator.h
  *
  *  This file contains the declaration for the default POA policy validator.
  *

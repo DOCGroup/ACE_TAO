@@ -1,5 +1,5 @@
 /**
- *  @file     Endpoint_Value_Impl.h
+ *  @file Endpoint_Value_Impl.h
  *
  *  Implementation of the IIOP-Specific endpoint policy value
  *

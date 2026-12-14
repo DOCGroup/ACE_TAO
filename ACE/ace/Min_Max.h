@@ -1,5 +1,5 @@
 /**
- *  @file   Min_Max.h
+ *  @file Min_Max.h
  *
  * Define an appropriate set of min()/max() functions using templates.
  *

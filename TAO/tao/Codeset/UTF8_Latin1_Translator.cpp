@@ -1,5 +1,5 @@
 /**
- *  @file    UTF8_Latin1_Translator.cpp
+ *  @file UTF8_Latin1_Translator.cpp
  *
  *  Defines the methods required to convert UTF-8 based unicode strings
  *  to the Latin-1 codeset.

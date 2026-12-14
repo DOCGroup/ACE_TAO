@@ -1,5 +1,5 @@
 /**
- *  @file    MEM_Acceptor.h
+ *  @file MEM_Acceptor.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
 

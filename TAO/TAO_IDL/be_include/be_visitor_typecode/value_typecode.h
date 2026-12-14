@@ -1,5 +1,5 @@
 /**
- *  @file  value_typecode.h
+ *  @file value_typecode.h
  *
  *  Structure TypeCode generation visitor.
  *

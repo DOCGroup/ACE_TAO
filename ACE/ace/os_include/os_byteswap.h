@@ -1,5 +1,5 @@
 /**
- *  @file    os_byteswap.h
+ *  @file os_byteswap.h
  *
  *  Byteswap methods
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    smart_proxy_ch.h
+ *  @file smart_proxy_ch.h
  *
  *  Visitor for generating code for IDL operations for the smart proxy case
  *  inside of the client stubs header

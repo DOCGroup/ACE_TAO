@@ -1,5 +1,5 @@
 /**
- *  @file   Persistent_Entries.h
+ *  @file Persistent_Entries.h
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
 

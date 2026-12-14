@@ -1,5 +1,5 @@
 /**
- *  @file    test_dynunion.cpp
+ *  @file test_dynunion.cpp
  *
  *  Implementation of the simple DynUnion test
  *

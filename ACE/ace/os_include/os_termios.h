@@ -1,5 +1,5 @@
 /**
- *  @file    os_termios.h
+ *  @file os_termios.h
  *
  *  define values for termios
  *

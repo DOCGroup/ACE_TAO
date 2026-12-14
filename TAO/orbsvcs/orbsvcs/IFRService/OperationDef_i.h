@@ -1,5 +1,5 @@
 /**
- *  @file    OperationDef_i.h
+ *  @file OperationDef_i.h
  *
  *  OperationDef servant class.
  *

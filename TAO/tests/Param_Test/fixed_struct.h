@@ -1,5 +1,5 @@
 /**
- *  @file    fixed_struct.h
+ *  @file fixed_struct.h
  *
  *   Tests fixed size structs
  *

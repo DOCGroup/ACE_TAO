@@ -1,5 +1,5 @@
 /**
- *  @file    be_map.h
+ *  @file be_map.h
  *
  *  Extension of class AST_Map that provides additional means for C++
  *  mapping.

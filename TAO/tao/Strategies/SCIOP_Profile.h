@@ -1,5 +1,5 @@
 /**
- *  @file     SCIOP_Profile.h
+ *  @file SCIOP_Profile.h
  *  @author  Jason Cohen, Lockheed Martin ATL  <jcohen@atl.lmco.com>
  *  @author  Keith O'Hara, Lockheed Martin ATL
  */

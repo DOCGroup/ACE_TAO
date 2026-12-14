@@ -1,5 +1,5 @@
 /**
- *  @file    BasicTypeTraits.cpp
+ *  @file BasicTypeTraits.cpp
  *
  *  Assign values to specialization members in BasicTypeTraits.h.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file   Entries.h
+ *  @file Entries.h
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
 

@@ -1,5 +1,5 @@
 /**
- *  @file    be_util.h
+ *  @file be_util.h
  *
  *  Static helper methods used by multiple visitors.
  *

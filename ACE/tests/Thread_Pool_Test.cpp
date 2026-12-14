@@ -1,5 +1,5 @@
 /**
- *  @file    Thread_Pool_Test.cpp
+ *  @file Thread_Pool_Test.cpp
  *
  *   This test program illustrates how the @c ACE_Task
  *   synchronization mechanisms work in conjunction with the

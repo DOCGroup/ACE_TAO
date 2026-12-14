@@ -1,5 +1,5 @@
 /**
- *  @file      Reactor_Notify_Test.cpp
+ *  @file Reactor_Notify_Test.cpp
  *
  *    This is a test that illustrates how the @c ACE_Reactor's
  *    @a notify method works under various @a max_notify_iterations

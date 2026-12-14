@@ -1,5 +1,5 @@
 /**
- *  @file    os_statvfs.h
+ *  @file os_statvfs.h
  *
  *  VFS File System information structure
  *

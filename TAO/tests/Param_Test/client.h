@@ -1,5 +1,5 @@
 /**
- *  @file    client.h
+ *  @file client.h
  *
  *  Header file for the Param_Test client application.
  *

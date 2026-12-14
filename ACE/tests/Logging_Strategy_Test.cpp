@@ -1,5 +1,5 @@
 /**
- *  @file    Logging_Strategy_Test.cpp
+ *  @file Logging_Strategy_Test.cpp
  *
  *   This program tests the @c ACE_Logging_Strategy class in various
  *   ways and also illustrates many of the features of the

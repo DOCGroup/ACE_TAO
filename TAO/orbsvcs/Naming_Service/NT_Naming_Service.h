@@ -1,5 +1,5 @@
 /**
- *  @file    NT_Naming_Service.h
+ *  @file NT_Naming_Service.h
  *
  *  Run the TAO Naming Service as a Windows NT Service.
  *

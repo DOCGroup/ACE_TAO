@@ -1,5 +1,5 @@
 /**
- *  @file    OrbShutdownTask.cpp
+ *  @file OrbShutdownTask.cpp
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
 

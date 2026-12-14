@@ -1,5 +1,5 @@
 /**
- *  @file    tie_ss.h
+ *  @file tie_ss.h
  *
  *  Visitor for generating code for IDL operations for the TIE class
  *

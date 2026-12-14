@@ -1,5 +1,5 @@
 /**
- *  @file    bd_struct_seq.cpp
+ *  @file bd_struct_seq.cpp
  *
  *  tests bounded struct sequences
  *

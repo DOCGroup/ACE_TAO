@@ -1,5 +1,5 @@
 /**
- *  @file    operation_ih.h
+ *  @file operation_ih.h
  *
  *  Visitor for generating code for IDL operations in implementation header
  *

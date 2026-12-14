@@ -1,5 +1,5 @@
 /**
- *  @file    bd_struct_seq.h
+ *  @file bd_struct_seq.h
  *
  *   Tests bounded struct sequence
  *

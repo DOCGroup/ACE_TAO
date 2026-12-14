@@ -1,5 +1,5 @@
 /**
- *  @file   Hash_Naming_Context.h
+ *  @file Hash_Naming_Context.h
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
 

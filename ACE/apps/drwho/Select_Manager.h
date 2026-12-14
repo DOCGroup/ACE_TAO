@@ -1,5 +1,5 @@
 /**
- *  @file    Select_Manager.h
+ *  @file Select_Manager.h
  *  @author Douglas C. Schmidt
  */
 

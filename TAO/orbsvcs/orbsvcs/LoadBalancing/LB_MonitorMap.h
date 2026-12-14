@@ -1,5 +1,5 @@
 /**
- * @file   LB_MonitorMap.h
+ * @file LB_MonitorMap.h
  * @author Ossama Othman <ossama@uci.edu>
  */
 

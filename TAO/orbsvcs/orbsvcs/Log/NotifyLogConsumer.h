@@ -1,5 +1,5 @@
 /**
- *  @file   NotifyLogConsumer.h
+ *  @file NotifyLogConsumer.h
  *
  *  The NotifyLogConsumer connects to the NotifyLog and logs the events
  *  that are pushed to the NotifyLog.

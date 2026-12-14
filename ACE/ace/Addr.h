@@ -1,5 +1,5 @@
 /**
- *  @file    Addr.h
+ *  @file Addr.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

@@ -1,5 +1,5 @@
 /**
- *  @file     Non_Servant_Upcalls.cpp
+ *  @file Non_Servant_Upcalls.cpp
  *
  *   This program tests the users ability to make calls on a POA
  *   during non-servant upcalls.  In this example, a servant which

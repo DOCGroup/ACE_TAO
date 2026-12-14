@@ -1,5 +1,5 @@
 /**
- *  @file    Timeprobe_Test.cpp
+ *  @file Timeprobe_Test.cpp
  *
  *    This is a simple test of ACE Timeprobes.
  *

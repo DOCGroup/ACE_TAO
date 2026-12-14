@@ -1,5 +1,5 @@
 /**
- *  @file    Options.h
+ *  @file Options.h
  *
  *  This class implements the Options container for the Interface
  *  Repository.

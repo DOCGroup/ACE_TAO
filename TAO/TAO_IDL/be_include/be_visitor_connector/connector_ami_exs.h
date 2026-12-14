@@ -1,5 +1,5 @@
 /**
- *  @file    connector_ami_exs.h
+ *  @file connector_ami_exs.h
  *
  *  Concrete connector_ami_exs for the AMI4CCM Connector node.
  *  This provides for code generation in the exec impl source

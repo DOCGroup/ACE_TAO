@@ -1,5 +1,5 @@
 /**
- *  @file    public_ci.cpp
+ *  @file public_ci.cpp
  *
  *  Visitor generating code for Union Branch in the client inline file.
  *

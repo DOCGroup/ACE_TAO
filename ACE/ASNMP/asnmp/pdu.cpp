@@ -1,5 +1,5 @@
 /**
- *  @file     pdu.cpp
+ *  @file pdu.cpp
  *
  *  Pdu class implementation. Encapsulation of an SMI Protocol
  *  Data Unit (PDU) in C++.

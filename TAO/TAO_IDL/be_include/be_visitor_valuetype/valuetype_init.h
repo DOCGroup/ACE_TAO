@@ -1,5 +1,5 @@
 /**
- *  @file    valuetype_init.h
+ *  @file valuetype_init.h
  *
  *  Coomon visitor for the Valuetype node.
  *  This one provides code generation for valuetype factory construct.

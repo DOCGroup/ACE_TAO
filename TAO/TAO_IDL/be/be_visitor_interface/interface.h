@@ -1,5 +1,5 @@
 /**
- *  @file    interface.h
+ *  @file interface.h
  *
  *  Visitors for generation of code for Interface
  *

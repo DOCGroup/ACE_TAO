@@ -1,5 +1,5 @@
 /**
- *  @file    connector_dds_ex_base.h
+ *  @file connector_dds_ex_base.h
  *
  *  Base class visitor for the DDS Connector node.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    TAO_UTO.h
+ *  @file TAO_UTO.h
  *
  *  This class implements the CosTime::UTO IDL interface.
  *

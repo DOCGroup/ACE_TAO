@@ -1,5 +1,5 @@
 /**
- *  @file    ntsvc.h
+ *  @file ntsvc.h
  *
  *    This is the definition of the sample NT Service class.  This example
  *    only runs on Win32 platforms.

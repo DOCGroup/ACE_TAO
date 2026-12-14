@@ -1,5 +1,5 @@
 /**
- *  @file    BasicTypeTraits_T.h
+ *  @file BasicTypeTraits_T.h
  *
  *  Template traits useful for programming with predefined types.
  *

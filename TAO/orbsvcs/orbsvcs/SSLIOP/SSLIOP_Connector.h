@@ -1,5 +1,5 @@
 /**
- *  @file     SSLIOP_Connector.h
+ *  @file SSLIOP_Connector.h
  *
  *  SSLIOP specific connector processing
  *

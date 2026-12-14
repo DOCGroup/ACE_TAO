@@ -1,5 +1,5 @@
 /**
- *  @file    SystemException.h
+ *  @file SystemException.h
  *
  *  CORBA::SystemException class header.
  *

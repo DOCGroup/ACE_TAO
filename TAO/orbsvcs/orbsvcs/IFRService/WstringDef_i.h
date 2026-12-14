@@ -1,5 +1,5 @@
 /**
- *  @file    WstringDef_i.h
+ *  @file WstringDef_i.h
  *
  *  WstringDef servant class.
  *

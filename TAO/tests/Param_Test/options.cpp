@@ -1,5 +1,5 @@
 /**
- *  @file    options.cpp
+ *  @file options.cpp
  *
  *  Options for the Param_Test application
  *

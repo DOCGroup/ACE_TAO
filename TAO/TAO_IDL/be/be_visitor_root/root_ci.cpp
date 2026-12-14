@@ -1,5 +1,5 @@
 /**
- *  @file    root_ci.cpp
+ *  @file root_ci.cpp
  *
  *  Visitor generating code for the Root in the client inline
  *

@@ -1,5 +1,5 @@
 /**
- *  @file     sslconf.h
+ *  @file sslconf.h
  *  @author   Carlos O'Ryan <coryan@ece.uci.edu>
  */
 

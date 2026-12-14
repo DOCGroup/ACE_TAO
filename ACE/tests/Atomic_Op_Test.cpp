@@ -1,5 +1,5 @@
 /**
- *  @file    Atomic_Op_Test.cpp
+ *  @file Atomic_Op_Test.cpp
  *
  *    This is a simple test of the Atomic Operations Class in ACE.
  *    On platforms like Win32, ACE uses template specialization to

@@ -1,5 +1,5 @@
 /**
- *  @file    Struct_TypeCode.h
+ *  @file Struct_TypeCode.h
  *
  *  Header file for a @c tk_struct and @c tk_except
  *  @c CORBA::TypeCodes.

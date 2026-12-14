@@ -1,5 +1,5 @@
 /**
- *  @file    FT_FaultDetectorFactory_i.cpp
+ *  @file FT_FaultDetectorFactory_i.cpp
  *
  *  This file is part of Fault Tolerant CORBA.
  *

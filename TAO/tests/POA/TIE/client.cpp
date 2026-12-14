@@ -1,5 +1,5 @@
 /**
- *  @file     client.cpp
+ *  @file client.cpp
  *
  *   This is a simple client implementation.
  *

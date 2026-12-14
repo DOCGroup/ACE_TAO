@@ -1,5 +1,5 @@
 /**
- *  @file   Notify_Structured_Push_Consumer.h
+ *  @file Notify_Structured_Push_Consumer.h
  *
  *  A structured push consumer implementation.
  *

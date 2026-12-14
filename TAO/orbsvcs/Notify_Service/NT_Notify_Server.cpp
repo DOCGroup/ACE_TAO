@@ -1,5 +1,5 @@
 /**
- *  @file    NT_Notify_Server.cpp
+ *  @file NT_Notify_Server.cpp
  *
  *  Driver program that runs the TAO Notification Service as a Windows NT
  *  Service.

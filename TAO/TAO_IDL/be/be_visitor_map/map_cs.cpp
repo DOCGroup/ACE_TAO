@@ -1,5 +1,5 @@
 /**
- *  @file    map_cs.cpp
+ *  @file map_cs.cpp
  *
  *  Visitor generating code for Maps in the client stubs file
  *

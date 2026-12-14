@@ -1,5 +1,5 @@
 /**
- *  @file    be_union.h
+ *  @file be_union.h
  *
  *  Extension of class AST_Union that provides additional means for C++
  *  mapping.

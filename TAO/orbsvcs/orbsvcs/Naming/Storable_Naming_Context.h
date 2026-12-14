@@ -1,5 +1,5 @@
 /**
- *  @file   Storable_Naming_Context.h
+ *  @file Storable_Naming_Context.h
  *  @author Bruce Trask <trask_b@ociweb.com>
  */
 

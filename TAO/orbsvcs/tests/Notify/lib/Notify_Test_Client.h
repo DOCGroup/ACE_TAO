@@ -1,5 +1,5 @@
 /**
- *  @file   Notify_Test_Client.h
+ *  @file Notify_Test_Client.h
  *
  * Prototype Test Driver for all the Notify tests.
  *

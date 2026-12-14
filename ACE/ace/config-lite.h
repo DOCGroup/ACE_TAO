@@ -1,5 +1,5 @@
 /**
- *  @file   config-lite.h
+ *  @file config-lite.h
  *  @author Doug Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Jesper S. M|ller<stophph@diku.dk>
  *  @author and a cast of thousands...

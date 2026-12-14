@@ -1,5 +1,5 @@
 /**
- * @file    id_map.hpp
+ * @file id_map.hpp
  *
  * This file contains the ID_Map class which links XML IDREF objects to their
  * XML ID counterparts. In the output files, this means that an

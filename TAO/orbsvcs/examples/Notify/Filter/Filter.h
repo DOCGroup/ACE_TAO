@@ -1,5 +1,5 @@
 /**
- *  @file   Filter.h
+ *  @file Filter.h
  *
  * Class to demo structured event filtering.
  *

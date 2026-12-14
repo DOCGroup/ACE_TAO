@@ -1,5 +1,5 @@
 /**
- * @file  FT_PG_Group_Factory.h
+ * @file FT_PG_Group_Factory.h
  * @author Byron Harris <harrisb@ociweb.com>
  */
 

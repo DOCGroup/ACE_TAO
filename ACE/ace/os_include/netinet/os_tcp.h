@@ -1,5 +1,5 @@
 /**
- *  @file    os_tcp.h
+ *  @file os_tcp.h
  *
  *  definitions for the Internet Transmission Control Protocol (TCP)
  *

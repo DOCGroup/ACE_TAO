@@ -1,5 +1,5 @@
 /**
- *  @file   Replication_Service.h
+ *  @file Replication_Service.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 

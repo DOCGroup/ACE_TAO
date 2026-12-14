@@ -1,5 +1,5 @@
 /**
- *  @file    ast_visitor.h
+ *  @file ast_visitor.h
  *
  *  The abstract AST visitor base class.
  *

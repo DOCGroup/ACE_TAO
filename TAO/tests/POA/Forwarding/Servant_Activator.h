@@ -1,5 +1,5 @@
 /**
- *  @file     Servant_Activator.h
+ *  @file Servant_Activator.h
  *
  *   Defines a ServantActivator class, used with a POA having a
  *   RETAIN policy

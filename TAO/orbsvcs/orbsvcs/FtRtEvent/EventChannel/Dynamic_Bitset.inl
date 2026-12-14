@@ -1,5 +1,5 @@
 /**
- *  @file   Dynamic_Bitset.inl
+ *  @file Dynamic_Bitset.inl
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 

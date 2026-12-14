@@ -1,5 +1,5 @@
 /**
- *  @file    os_stddef.h
+ *  @file os_stddef.h
  *
  *  standard type definitions
  *

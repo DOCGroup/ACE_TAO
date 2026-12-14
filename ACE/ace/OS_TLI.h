@@ -1,5 +1,5 @@
 /**
- *  @file   OS_TLI.h
+ *  @file OS_TLI.h
  *  @author Doug Schmidt <d.schmidt@vanderbilt.edu>
  */
 

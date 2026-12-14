@@ -1,5 +1,5 @@
 /**
- *  @file    root_is.cpp
+ *  @file root_is.cpp
  *
  *  Visitor generating code for the Root in the implementation skeletons file
  *

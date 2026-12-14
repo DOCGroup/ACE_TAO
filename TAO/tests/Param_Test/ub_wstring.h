@@ -1,5 +1,5 @@
 /**
- *  @file    ub_wstring.h
+ *  @file ub_wstring.h
  *
  *   Tests unbounded wide string
  *

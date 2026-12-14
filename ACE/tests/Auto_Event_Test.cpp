@@ -1,5 +1,5 @@
 /**
- *  @file    Auto_Event_Test.cpp
+ *  @file Auto_Event_Test.cpp
  *
  *  This test verifies the functionality of the @c ACE_Auto_Event
  *  implementation.

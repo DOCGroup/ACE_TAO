@@ -1,5 +1,5 @@
 /**
- *  @file    DynFixed_i.h
+ *  @file DynFixed_i.h
  *  @author Johnny Willemsen <jwillemsen@remedy.nl>
  */
 #ifndef TAO_DYNFIXED_I_H

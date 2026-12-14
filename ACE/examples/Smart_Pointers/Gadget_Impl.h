@@ -1,5 +1,5 @@
 /**
- *  @file    Gadget_Impl.h
+ *  @file Gadget_Impl.h
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
 

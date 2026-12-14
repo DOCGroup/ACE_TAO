@@ -1,5 +1,5 @@
 /**
- *  @file    os_wordexp.h
+ *  @file os_wordexp.h
  *
  *  word-expansion types
  *

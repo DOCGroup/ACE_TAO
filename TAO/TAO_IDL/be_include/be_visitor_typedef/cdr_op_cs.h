@@ -1,5 +1,5 @@
 /**
- *  @file    cdr_op_cs.h
+ *  @file cdr_op_cs.h
  *
  *  Concrete visitor for the Typedef class
  *  This provides the code generation for the CDR operators of the Typedef

@@ -1,5 +1,5 @@
 /**
- *  @file    CC_LockSetFactory.h
+ *  @file CC_LockSetFactory.h
  *
  *    This class implements the lock set factory interface from the
  *    concurrency service.

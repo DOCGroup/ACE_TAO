@@ -1,5 +1,5 @@
 /**
- *  @file   DIOP_Factory.h
+ *  @file DIOP_Factory.h
  *  @author  Michael Kircher
  */
 

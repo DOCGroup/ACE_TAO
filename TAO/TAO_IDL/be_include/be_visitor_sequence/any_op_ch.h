@@ -1,5 +1,5 @@
 /**
- *  @file    any_op_ch.h
+ *  @file any_op_ch.h
  *
  *  Concrete visitor for the Sequence class
  *  This one provides code generation for the Any operators for the Sequence

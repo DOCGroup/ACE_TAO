@@ -1,5 +1,5 @@
 /**
- *  @file    Oid_Test.cpp
+ *  @file Oid_Test.cpp
  *
  *  Test all the member functions of the Oid class. An Object
  *  representing an ASN.1 Integer64 SMI OID SYNTAX.

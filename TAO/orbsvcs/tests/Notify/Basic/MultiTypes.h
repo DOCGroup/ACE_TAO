@@ -1,5 +1,5 @@
 /**
- *  @file   MultiTypes.h
+ *  @file MultiTypes.h
  *
  * Test connect-disconnect methods of Notify.
  *

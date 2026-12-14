@@ -1,5 +1,5 @@
 /**
- *  @file   RTEvent_Consumer.h
+ *  @file RTEvent_Consumer.h
  *
  *  An example of using the RTEvent_Logging_Service.
  *  The RTEvent_Consumer consumes log-generated events.

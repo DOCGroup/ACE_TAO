@@ -1,5 +1,5 @@
 /**
- *  @file     Push_Iterator_Factory_i.h
+ *  @file Push_Iterator_Factory_i.h
  *
  *   Header file for the push Web_Server::Iterator_Factory implementation.
  *

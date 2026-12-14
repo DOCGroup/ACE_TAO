@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_template_export.h
+ *  @file be_visitor_template_export.h
  *
  *  This visitor generates an explicit export of a sequence's
  *  template base class. It is conditionally launched by a

@@ -1,5 +1,5 @@
 /**
- *  @file    any_op_ch.cpp
+ *  @file any_op_ch.cpp
  *
  *  Visitor generating code for Any operators for a valuetype in the client
  *  header.

@@ -1,5 +1,5 @@
 /**
- *  @file    Talker.cpp
+ *  @file Talker.cpp
  *
  *  This test application tests a wide range of events that can be
  *  demultiplexed using various ACE utilities.  Events used include

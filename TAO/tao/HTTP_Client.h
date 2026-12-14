@@ -1,5 +1,5 @@
 /**
- *  @file    HTTP_Client.h
+ *  @file HTTP_Client.h
  *
  *   This is the HTTP_Client class, which is the API for doing file
  *   uploads/downloads.

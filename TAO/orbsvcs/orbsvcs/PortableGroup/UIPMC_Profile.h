@@ -1,5 +1,5 @@
 /**
- *  @file     UIPMC_Profile.h
+ *  @file UIPMC_Profile.h
  *
  *  UIPMC profile specific processing
  *

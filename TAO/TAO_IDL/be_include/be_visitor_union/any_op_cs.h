@@ -1,5 +1,5 @@
 /**
- *  @file    any_op_cs.h
+ *  @file any_op_cs.h
  *
  *   Visitor for the Union class.
  *   This one generates code for the Any operators for the Union in the client

@@ -1,5 +1,5 @@
 /**
- *  @file    client.cpp
+ *  @file client.cpp
  *
  *  C++ client side for testing interoperability with wchar data.
  *

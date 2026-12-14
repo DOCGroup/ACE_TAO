@@ -1,5 +1,5 @@
 /**
- *  @file    interface_fwd_ch.h
+ *  @file interface_fwd_ch.h
  *
  *  Concrete visitor for the Interface Forward node.
  *  This one provides code generation for interface forward node.

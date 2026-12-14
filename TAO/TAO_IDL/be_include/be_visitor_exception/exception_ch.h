@@ -1,5 +1,5 @@
 /**
- *  @file    exception_ch.h
+ *  @file exception_ch.h
  *
  *  Visitor for Exceptions.
  *  For code generation in client header

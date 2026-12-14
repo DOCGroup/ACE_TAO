@@ -1,5 +1,5 @@
 /**
- *  @file     IOGRTest.cpp
+ *  @file IOGRTest.cpp
  *
  * This program tests the basic functionality FT IOGR implementation
  *

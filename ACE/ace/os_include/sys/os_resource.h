@@ -1,5 +1,5 @@
 /**
- *  @file    os_resource.h
+ *  @file os_resource.h
  *
  *  definitions for XSI resource operations
  *

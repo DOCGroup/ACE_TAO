@@ -1,5 +1,5 @@
 /**
- *  @file    connector.h
+ *  @file connector.h
  *
  *  Visitors for generation of code for Connector.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    var_array.cpp
+ *  @file var_array.cpp
  *
  *  tests fixed size arrays
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    Client_i.h
+ *  @file Client_i.h
  *
  *  Definition of the Chat Client class, Client_i.
  *

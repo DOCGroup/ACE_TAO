@@ -1,5 +1,5 @@
 /**
- *  @file    Load_Balancing_Service.h
+ *  @file Load_Balancing_Service.h
  *
  *  Driver for Load Balancing service.
  *

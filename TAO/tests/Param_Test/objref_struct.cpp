@@ -1,5 +1,5 @@
 /**
- *  @file    objref_struct.cpp
+ *  @file objref_struct.cpp
  *
  *  test structures containing object references.
  *

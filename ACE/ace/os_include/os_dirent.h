@@ -1,5 +1,5 @@
 /**
- *  @file    os_dirent.h
+ *  @file os_dirent.h
  *
  *  format of directory entries
  *

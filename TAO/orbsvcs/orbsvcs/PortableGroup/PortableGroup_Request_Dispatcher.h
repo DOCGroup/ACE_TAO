@@ -1,5 +1,5 @@
 /**
- *  @file    PortableGroup_Request_Dispatcher.h
+ *  @file PortableGroup_Request_Dispatcher.h
  *
  *  A class that strategizes the request dispatching procedure.
  *

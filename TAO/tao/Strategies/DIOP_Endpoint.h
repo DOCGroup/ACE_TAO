@@ -1,5 +1,5 @@
 /**
- *  @file     DIOP_Endpoint.h
+ *  @file DIOP_Endpoint.h
  *
  *   DIOP implementation of PP Framework Endpoint interface.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    Generic_Factory_i.h
+ *  @file Generic_Factory_i.h
  *
  *  A LifeCycle Service Generic Factory for the Quoter example.
  *

@@ -1,7 +1,7 @@
 #ifndef ENTTRAPS_
 #define ENTTRAPS_
 /**
- *  @file     enttraps.h
+ *  @file enttraps.h
  *
  * constants for Enterprise Traps
  *

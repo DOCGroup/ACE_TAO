@@ -1,5 +1,5 @@
 /**
- *  @file    ub_wstr_seq.h
+ *  @file ub_wstr_seq.h
  *
  *   Tests sequences of wide strings
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    valuetype_obv_cs.h
+ *  @file valuetype_obv_cs.h
  *
  *  Visitor generating code for Valuetypes
  *  OBV_ class implementation

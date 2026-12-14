@@ -1,5 +1,5 @@
 /**
- *  @file    SystemExceptionA.h
+ *  @file SystemExceptionA.h
  *
  *  SystemException Any operator and typecode decls.
  *

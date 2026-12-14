@@ -1,5 +1,5 @@
 /**
- *  @file    multdim_array.cpp
+ *  @file multdim_array.cpp
  *
  *  tests multidimensional fixed size arrays
  *

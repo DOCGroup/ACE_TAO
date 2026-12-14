@@ -1,5 +1,5 @@
 /**
- * @file    Numeric_Limits.h
+ * @file Numeric_Limits.h
  *
  * Traits containing basic integer limits.  Useful for template-based
  * code on platforms that lack @c std::numeric_limits<>.

@@ -1,5 +1,5 @@
 /**
- *  @file    Singleton.h
+ *  @file Singleton.h
  *
  *  @brief
  *

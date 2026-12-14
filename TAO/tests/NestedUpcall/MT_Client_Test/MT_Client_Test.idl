@@ -1,5 +1,5 @@
 /**
- *  @file    MT_Client_Test.idl
+ *  @file MT_Client_Test.idl
  *
  *  An example of how nested upcalls work/fail?
  *

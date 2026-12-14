@@ -1,5 +1,5 @@
 /**
- *  @file    private_ch.h
+ *  @file private_ch.h
  *
  *   Visitor for the Union class.
  *   This one generates code for private part of the union class for the union

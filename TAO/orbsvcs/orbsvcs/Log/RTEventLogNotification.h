@@ -1,5 +1,5 @@
 /**
- *  @file   RTEventLogNotification.h
+ *  @file RTEventLogNotification.h
  *
  *  Methods to enable log-generated events.
  *

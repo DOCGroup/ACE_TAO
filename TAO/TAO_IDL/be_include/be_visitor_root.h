@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_root.h
+ *  @file be_visitor_root.h
  *
  *  Concrete visitor for the Root class
  *

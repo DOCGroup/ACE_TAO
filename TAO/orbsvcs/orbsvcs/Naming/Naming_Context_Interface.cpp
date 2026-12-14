@@ -1,5 +1,5 @@
 /**
- *  @file   Naming_Context_Interface.cpp
+ *  @file Naming_Context_Interface.cpp
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
 

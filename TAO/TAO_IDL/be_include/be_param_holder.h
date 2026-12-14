@@ -1,5 +1,5 @@
 /**
- *  @file    be_param_holder.h
+ *  @file be_param_holder.h
  *
  *  Place holder referenced by AST_Field (or subclass)
  *  representing a corresponding template parameter in IDL.

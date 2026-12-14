@@ -1,5 +1,5 @@
 /**
- *  @file    array_ci.h
+ *  @file array_ci.h
  *
  *  Visitors for generation of code for Arrays in client inline.
  *

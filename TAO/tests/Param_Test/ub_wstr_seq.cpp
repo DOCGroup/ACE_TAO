@@ -1,5 +1,5 @@
 /**
- *  @file    ub_wstr_seq.cpp
+ *  @file ub_wstr_seq.cpp
  *
  *  tests unbounded wide string sequences
  *

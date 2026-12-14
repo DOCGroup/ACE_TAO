@@ -1,5 +1,5 @@
 /**
- *  @file    Services_Activate.h
+ *  @file Services_Activate.h
  *
  * This is a generic interface that would be used to activate
  * the services that are loaded through the svc.conf file

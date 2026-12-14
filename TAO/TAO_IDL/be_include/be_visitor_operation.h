@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_operation.h
+ *  @file be_visitor_operation.h
  *
  *  Concrete visitor for the Operation class
  *

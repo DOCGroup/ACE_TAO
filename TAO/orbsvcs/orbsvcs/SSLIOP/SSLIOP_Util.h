@@ -1,5 +1,5 @@
 /**
- *  @file    SSLIOP_Util.h
+ *  @file SSLIOP_Util.h
  *
  *  Utility class used by the SSLIOP pluggable protocol.
  *

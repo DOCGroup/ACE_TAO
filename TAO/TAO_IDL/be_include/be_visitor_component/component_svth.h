@@ -1,5 +1,5 @@
 /**
- *  @file    component_svth.h
+ *  @file component_svth.h
  *
  *  Concrete visitor for the Component node.
  *  This provides for code generation in the templated servant header

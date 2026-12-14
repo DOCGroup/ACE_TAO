@@ -1,5 +1,5 @@
 /**
- *  @file    Protocol_Record.h
+ *  @file Protocol_Record.h
  *  @author Douglas C. Schmidt
  */
 

@@ -1,5 +1,5 @@
 /**
- *  @file    Direct_Priority_Mapping.h
+ *  @file Direct_Priority_Mapping.h
  *
  *  Declares the Direct_Priority_Mapping interface, as defined in the
  *  RT-CORBA spec.

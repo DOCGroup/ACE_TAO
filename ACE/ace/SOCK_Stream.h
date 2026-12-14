@@ -1,5 +1,5 @@
 /**
- *  @file    SOCK_Stream.h
+ *  @file SOCK_Stream.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

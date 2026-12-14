@@ -1,5 +1,5 @@
 /**
- *  @file    Max_Default_Port_Test.h
+ *  @file Max_Default_Port_Test.h
  *
  *   This is a test to verify ACE_MAX_DEFAULT_PORT is correct.
  *

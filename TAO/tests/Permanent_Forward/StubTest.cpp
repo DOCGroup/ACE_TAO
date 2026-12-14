@@ -1,5 +1,5 @@
 /**
- * @file  StubTest.cpp
+ * @file StubTest.cpp
  *
  * This program tests the basic functionality of the TAO_Stub in case
  * of permanent_forward

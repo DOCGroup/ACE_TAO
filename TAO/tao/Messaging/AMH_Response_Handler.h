@@ -1,5 +1,5 @@
 /**
- *  @file   AMH_Response_Handler.h
+ *  @file AMH_Response_Handler.h
  *  @author Mayur Deshpande <mayur@ics.uci.edu>
  */
 

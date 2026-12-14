@@ -1,5 +1,5 @@
 /**
- *  @file    rettype_return_cs.cpp
+ *  @file rettype_return_cs.cpp
  *
  *  Visitor generating code for returning the return type variable.
  *

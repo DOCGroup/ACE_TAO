@@ -1,5 +1,5 @@
 /**
- *  @file    upcall_ss.cpp
+ *  @file upcall_ss.cpp
  *
  *  Visitor that generates code that passes argument variables to the
  *  upcall.

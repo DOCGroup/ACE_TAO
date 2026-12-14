@@ -1,5 +1,5 @@
 /**
- * @file   ServerORBInitializer.h
+ * @file ServerORBInitializer.h
  *
  * Implementation header for the PICurrentTest server-side ORB
  * initializer.

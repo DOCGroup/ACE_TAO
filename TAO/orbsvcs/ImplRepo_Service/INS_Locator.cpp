@@ -1,5 +1,5 @@
 /**
-*  @file   INS_Locator.cpp
+*  @file INS_Locator.cpp
 *
 *  @brief  Implementation of the ImR's INS Locator class
 *

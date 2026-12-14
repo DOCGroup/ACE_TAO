@@ -1,5 +1,5 @@
 /**
- *  @file    Constraint_Nodes.h
+ *  @file Constraint_Nodes.h
  *  @author Seth Widoff <sbw1@cs.wustl.edu>
  */
 

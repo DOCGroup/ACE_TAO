@@ -1,5 +1,5 @@
 /**
- *  @file    Network_Events.cpp
+ *  @file Network_Events.cpp
  *
  *  This application tests Reactor to make sure that it responds
  *  correctly to different kinds of network events.

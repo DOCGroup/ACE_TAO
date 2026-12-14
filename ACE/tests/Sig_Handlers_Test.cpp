@@ -1,5 +1,5 @@
 /**
- *  @file    Sig_Handlers_Test.cpp
+ *  @file Sig_Handlers_Test.cpp
  *
  *  This is a simple program that tests whether the ACE_Sig_Handlers
  *  class works properly.  To run this test, start the application

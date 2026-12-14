@@ -1,5 +1,5 @@
 /**
- *  @file    Reactor_Disp_Order_Test.cpp
+ *  @file Reactor_Disp_Order_Test.cpp
  *
  *  This is a simple test that checks the order of dispatching of
  *  ACE Reactors.  Order should be: timeout, output, and then input.

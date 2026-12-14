@@ -1,5 +1,5 @@
 /**
- *  @file   ESF_Proxy_List.h
+ *  @file ESF_Proxy_List.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  *  http://doc.ece.uci.edu/~coryan/EC/index.html

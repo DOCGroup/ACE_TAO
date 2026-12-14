@@ -1,5 +1,5 @@
 /**
- *  @file    Stub.h
+ *  @file Stub.h
  *  @author  Portions Copyright 1994-1995 by Sun Microsystems Inc.
  *  @author  Portions Copyright 1997-2002 by Washington University
  */

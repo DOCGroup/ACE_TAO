@@ -1,5 +1,5 @@
 /**
- *  @file    NT_Notify_Service.h
+ *  @file NT_Notify_Service.h
  *
  *  Run the TAO Notify Service as a Windows NT Service.
  *

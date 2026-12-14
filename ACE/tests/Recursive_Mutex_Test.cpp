@@ -1,5 +1,5 @@
 /**
- *  @file    Recursive_Mutex_Test.cpp
+ *  @file Recursive_Mutex_Test.cpp
  *
  *    This test program verifies the functionality of the ACE_OS
  *    implementation of recursive mutexes on Win32 and Posix

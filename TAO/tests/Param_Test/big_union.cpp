@@ -1,5 +1,5 @@
 /**
- *  @file    big_union.cpp
+ *  @file big_union.cpp
  *
  *  tests Big_Unions
  *

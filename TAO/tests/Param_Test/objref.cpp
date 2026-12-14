@@ -1,5 +1,5 @@
 /**
- *  @file    objref.cpp
+ *  @file objref.cpp
  *
  *  tests object references
  *

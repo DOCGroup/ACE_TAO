@@ -1,5 +1,5 @@
 /**
- *  @file     skip.cpp
+ *  @file skip.cpp
  *
  *   Code for skipping different data types
  *

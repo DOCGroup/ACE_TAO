@@ -1,5 +1,5 @@
 /**
- *  @file    SString.h
+ *  @file SString.h
  *  @author Douglas C. Schmidt (d.schmidt@vanderbilt.edu)
  */
 

@@ -1,5 +1,5 @@
 /**
- *  @file    If_Then_Else.h
+ *  @file If_Then_Else.h
  *
  *  @c ACE::If_Then_Else traits template based on the @c IfThenElse
  *  template described in the book "C++ Templates" by Vandevoorde and

@@ -1,5 +1,5 @@
 /**
- *  @file    fwd.idl
+ *  @file fwd.idl
  *
  *  This file contains examples of IDL code that has
  *  caused problems in the past for the TAO IDL

@@ -1,5 +1,5 @@
 /**
- *  @file    module_ch.h
+ *  @file module_ch.h
  *
  *  Concrete visitor for the Module class
  *  This provides code generation for the module in the client header.

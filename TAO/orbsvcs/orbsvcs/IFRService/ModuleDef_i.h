@@ -1,5 +1,5 @@
 /**
- *  @file    ModuleDef_i.h
+ *  @file ModuleDef_i.h
  *
  *  ModuleDef servant class.
  *

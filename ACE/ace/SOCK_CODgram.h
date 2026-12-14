@@ -1,5 +1,5 @@
 /**
- *  @file    SOCK_CODgram.h
+ *  @file SOCK_CODgram.h
  *  @author Doug Schmidt
  */
 

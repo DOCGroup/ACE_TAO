@@ -1,5 +1,5 @@
 /**
- *  @file     test_aiosig_ace.cpp
+ *  @file test_aiosig_ace.cpp
  *
  *  This program helps you to test the <aio_*> calls on a
  *  platform.

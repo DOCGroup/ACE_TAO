@@ -1,5 +1,5 @@
 /**
- *  @file    be_sequence.cpp
+ *  @file be_sequence.cpp
  *
  *  Extension of class AST_Sequence that provides additional means for C++
  *  mapping.

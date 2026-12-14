@@ -1,7 +1,7 @@
 #ifndef OID_DEF
 #define OID_DEF
 /**
- *  @file    oid_def.h
+ *  @file oid_def.h
  *
  * Well known Oids defined in RFC 1215
  *

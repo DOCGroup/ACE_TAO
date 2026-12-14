@@ -1,5 +1,5 @@
 /**
- *  @file    Consumer_Signal_Handler.h
+ *  @file Consumer_Signal_Handler.h
  *
  *  Definition of the Consumer_Signal_Handler class.
  *

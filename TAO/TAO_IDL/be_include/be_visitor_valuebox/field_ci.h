@@ -1,5 +1,5 @@
 /**
- *  @file    field_ci.h
+ *  @file field_ci.h
  *
  *   Visitor for the Valuebox class.
  *   This one generates code for accessor and modifier functions of

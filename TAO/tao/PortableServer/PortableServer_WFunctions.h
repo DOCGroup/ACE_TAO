@@ -1,5 +1,5 @@
 /**
- *  @file    PortableServer_WFunctions.h
+ *  @file PortableServer_WFunctions.h
  *
  *  PortableServer helper functions
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    Singleton_Test.cpp
+ *  @file Singleton_Test.cpp
  *
  *    This is a simple test of ACE Singleton
  *

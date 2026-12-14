@@ -1,5 +1,5 @@
 /**
- *  @file    RW_Process_Mutex_Test.cpp
+ *  @file RW_Process_Mutex_Test.cpp
  *
  *  Tests an @c ACE_RW_Process_Mutex shared between multiple child processes.
  *

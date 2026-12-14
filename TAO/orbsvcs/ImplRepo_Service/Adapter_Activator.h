@@ -1,5 +1,5 @@
 /**
- *  @file   Adapter_Activator.h
+ *  @file Adapter_Activator.h
  *
  *  @brief  This class implements ImR's Adapter Activator.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file   Dispatcher_Task.h
+ *  @file Dispatcher_Task.h
  *  @author Venkita Subramonian (venkita@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu),

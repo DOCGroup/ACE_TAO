@@ -1,5 +1,5 @@
 /**
- *  @file    Functor_String.h
+ *  @file Functor_String.h
  *
  *   Class template specializations for ACE_*String types implementing
  *   function objects that are used in  various places in ATC. They

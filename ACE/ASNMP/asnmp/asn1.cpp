@@ -1,5 +1,5 @@
 /**
- *  @file     asn1.cpp
+ *  @file asn1.cpp
  *
  *  The Vb class is an encapsulation of the snmp variable binding.
  * This module contains the class definition for the variable binding (VB)

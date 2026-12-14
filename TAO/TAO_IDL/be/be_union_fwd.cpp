@@ -1,5 +1,5 @@
 /**
- *  @file    be_union_fwd.cpp
+ *  @file be_union_fwd.cpp
  *
  *  Extension of class AST_UnionFwd that provides additional means for C++
  *  mapping of a union.

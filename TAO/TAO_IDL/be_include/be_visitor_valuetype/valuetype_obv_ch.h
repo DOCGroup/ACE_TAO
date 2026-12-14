@@ -1,5 +1,5 @@
 /**
- *  @file    valuetype_obv_ch.h
+ *  @file valuetype_obv_ch.h
  *
  *  Concrete visitor for the Valuetype node.
  *  This one provides code generation for valuetype OBV_ class

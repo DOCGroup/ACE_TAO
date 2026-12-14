@@ -1,5 +1,5 @@
 /**
- *  @file    BiDirPolicy_Validator.h
+ *  @file BiDirPolicy_Validator.h
  *
  *  This file contains the declaration for the BiDir policy validator
  *  interface.

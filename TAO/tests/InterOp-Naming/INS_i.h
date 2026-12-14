@@ -1,5 +1,5 @@
 /**
- *  @file    INS_i.h
+ *  @file INS_i.h
  *
  *  This class implements the INS interface.
  *

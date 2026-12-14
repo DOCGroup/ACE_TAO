@@ -1,5 +1,5 @@
 /**
- *  @file     UIPMC_Connector.h
+ *  @file UIPMC_Connector.h
  *
  *  MIOP specific connector processing.
  *

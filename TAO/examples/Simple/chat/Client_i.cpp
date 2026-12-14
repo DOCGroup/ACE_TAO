@@ -1,5 +1,5 @@
 /**
- *  @file    Client_i.cpp
+ *  @file Client_i.cpp
  *
  *  Implementation of the Client_i class.
  *

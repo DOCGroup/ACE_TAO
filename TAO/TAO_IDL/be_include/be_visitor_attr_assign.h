@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_attr_assign.h
+ *  @file be_visitor_attr_assign.h
  *
  *  Encapsulation of rules for component attribute assignment.
  *

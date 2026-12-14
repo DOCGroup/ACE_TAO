@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor.cpp
+ *  @file be_visitor.cpp
  *
  *  Abstract class for back end visitors.
  *

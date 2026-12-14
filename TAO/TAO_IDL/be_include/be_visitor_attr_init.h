@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_attr_init.h
+ *  @file be_visitor_attr_init.h
  *
  *  Encapsulation of rules for generating attribute initializatin
  *

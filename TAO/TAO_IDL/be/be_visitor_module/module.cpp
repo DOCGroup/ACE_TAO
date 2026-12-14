@@ -1,5 +1,5 @@
 /**
- *  @file    module.cpp
+ *  @file module.cpp
  *
  *  Generic visitor generating code for Module
  *

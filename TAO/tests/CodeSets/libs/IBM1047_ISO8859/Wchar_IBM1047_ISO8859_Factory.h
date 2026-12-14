@@ -1,5 +1,5 @@
 /**
- *  @file    Wchar_IBM1047_ISO8859_Factory.h
+ *  @file Wchar_IBM1047_ISO8859_Factory.h
  *
  *  A tempate instantiation of the codeset translator factory from TAO. This
  *  one loads a modified version of ACE's IBM1047 (EBCDIC) to ISO8859 (ASCII)

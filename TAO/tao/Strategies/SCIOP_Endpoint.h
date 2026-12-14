@@ -1,5 +1,5 @@
 /**
- *  @file     SCIOP_Endpoint.h
+ *  @file SCIOP_Endpoint.h
  *
  *  SCIOP implementation of PP Framework Endpoint interface.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file     Acceptor_Impl.cpp
+ *  @file Acceptor_Impl.cpp
  *  @author  Carlos O'Ryan <coryan@uci.edu>  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

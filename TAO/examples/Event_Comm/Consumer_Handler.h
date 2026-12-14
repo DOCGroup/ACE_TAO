@@ -1,5 +1,5 @@
 /**
- *  @file    Consumer_Handler.h
+ *  @file Consumer_Handler.h
  *
  *  Subclass of Corba_Handler that sets up the Consumer handler
  *  for use with the ACE ACE_Reactor.

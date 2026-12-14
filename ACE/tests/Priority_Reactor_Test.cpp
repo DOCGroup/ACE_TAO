@@ -1,5 +1,5 @@
 /**
- *  @file    Priority_Reactor_Test.cpp
+ *  @file Priority_Reactor_Test.cpp
  *
  *   This is a test of the @c ACE_Priority_Reactor.  The test forks
  *   two processes (for a total of three processes) which connect to

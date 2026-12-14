@@ -1,5 +1,5 @@
 /**
- *  @file   Atomic_Reconnect.h
+ *  @file Atomic_Reconnect.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

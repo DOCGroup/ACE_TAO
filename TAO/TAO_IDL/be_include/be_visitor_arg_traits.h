@@ -1,5 +1,5 @@
 /**
-*  @file   be_visitor_arg_traits.h
+*  @file be_visitor_arg_traits.h
 *
 *  This visitor generates template specializations for argument traits classes.
 *

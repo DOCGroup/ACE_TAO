@@ -1,5 +1,5 @@
 /**
- *  @file   IdAssignment.h
+ *  @file IdAssignment.h
  *
  * Test to check if ec, admin  are assigned id's correctly.
  *

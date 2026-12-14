@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_typedef.h
+ *  @file be_visitor_typedef.h
  *
  *  Concrete visitor for the Typedef class
  *

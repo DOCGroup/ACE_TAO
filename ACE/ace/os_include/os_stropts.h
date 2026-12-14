@@ -1,5 +1,5 @@
 /**
- *  @file    os_stropts.h
+ *  @file os_stropts.h
  *
  *  STREAMS interface (STREAMS)
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    structure_cs.h
+ *  @file structure_cs.h
  *
  *  Concrete visitor for the Structure class
  *  This one provides code generation for the structure in the client stubs.

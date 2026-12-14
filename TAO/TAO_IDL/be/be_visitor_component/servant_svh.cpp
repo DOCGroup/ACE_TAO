@@ -1,5 +1,5 @@
 /**
- *  @file    servant_svh.cpp
+ *  @file servant_svh.cpp
  *
  *  Visitor generating code for a servant class in the
  *  servant header.

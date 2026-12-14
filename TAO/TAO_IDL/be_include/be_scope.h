@@ -1,5 +1,5 @@
 /**
- *  @file    be_scope.h
+ *  @file be_scope.h
  *
  *  Extension of the UTL_Scope CFE class
  *

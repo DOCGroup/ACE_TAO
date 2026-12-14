@@ -1,5 +1,5 @@
 /**
- *  @file    bd_array_seq.h
+ *  @file bd_array_seq.h
  *
  *   Tests bounded array sequence
  *

@@ -1,5 +1,5 @@
 /**
- *  @file   Codeset_Registry.inl
+ *  @file Codeset_Registry.inl
  *
  * ACE wrapper around access functions for the OSF's DCE codeset registry
  * access functions - the inline functions either call the system supplied

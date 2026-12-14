@@ -1,5 +1,5 @@
 /**
- *  @file  FTEC_Gateway.h
+ *  @file FTEC_Gateway.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 #ifndef FTEC_GATEWAY_H

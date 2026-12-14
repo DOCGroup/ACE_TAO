@@ -1,5 +1,5 @@
 /**
- *  @file     SSLIOP_Factory.h
+ *  @file SSLIOP_Factory.h
  *
  *  SSLIOP implementation of PP Framework Protocol_Factory interface.
  *

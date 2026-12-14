@@ -1,5 +1,5 @@
 /**
- *  @file    UIOP_Connector.h
+ *  @file UIOP_Connector.h
  *
  *  UIOP specific connector processing
  *

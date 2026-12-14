@@ -1,5 +1,5 @@
 /**
- *  @file    bd_str_seq.cpp
+ *  @file bd_str_seq.cpp
  *
  *  tests bounded string sequences
  *

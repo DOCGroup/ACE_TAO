@@ -1,5 +1,5 @@
 /**
- *  @file   Network_Priority_Mapping.h
+ *  @file Network_Priority_Mapping.h
  *
  *  Class that declares the Network Priority Mapping
  *  that can be overriden to provide different mappings

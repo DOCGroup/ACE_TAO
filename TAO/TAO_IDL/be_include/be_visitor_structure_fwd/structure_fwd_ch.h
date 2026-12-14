@@ -1,5 +1,5 @@
 /**
- *  @file    structure_fwd_ch.h
+ *  @file structure_fwd_ch.h
  *
  *  Concrete visitor for the be_structure_fwd node.
  *

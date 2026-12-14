@@ -1,5 +1,5 @@
 /**
- *  @file    be_field.h
+ *  @file be_field.h
  *
  *  Extension of class AST_Field that provides additional means for C++
  *  mapping.

@@ -1,5 +1,5 @@
 /**
- *  @file     ftconf.h
+ *  @file ftconf.h
  *
  *  Build configuration file.
  *

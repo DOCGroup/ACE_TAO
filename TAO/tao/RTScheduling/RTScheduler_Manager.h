@@ -1,5 +1,5 @@
 /**
- *  @file   RTScheduler_Manager.h
+ *  @file RTScheduler_Manager.h
  *  @author Yamuna Krishnmaurthy <yamuna@oomworks.com>
  */
 

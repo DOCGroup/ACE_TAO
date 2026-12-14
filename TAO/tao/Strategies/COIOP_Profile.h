@@ -1,5 +1,5 @@
 /**
- *  @file     COIOP_Profile.h
+ *  @file COIOP_Profile.h
  *
  *   COIOP profile specific processing
  *

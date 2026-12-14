@@ -1,5 +1,5 @@
 /**
- *  @file    Max_Default_Port_Test.cpp
+ *  @file Max_Default_Port_Test.cpp
  *
  *  This is a test for ACE_MAX_DEFAULT_PORT value. The test tests the
  *  highest value of the port number at which an event handler can be

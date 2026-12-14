@@ -1,5 +1,5 @@
 /**
- *  @file    interface.cpp
+ *  @file interface.cpp
  *
  *  Visitor generating code for Interfaces. This is a generic visitor.
  *

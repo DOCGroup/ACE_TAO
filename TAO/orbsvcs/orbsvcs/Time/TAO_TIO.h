@@ -1,5 +1,5 @@
 /**
- *  @file    TAO_TIO.h
+ *  @file TAO_TIO.h
  *
  *  This class implements the CosTime::TIO IDL interface.
  *

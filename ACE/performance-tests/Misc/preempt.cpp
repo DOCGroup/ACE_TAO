@@ -1,5 +1,5 @@
 /**
- *  @file    preempt.cpp
+ *  @file preempt.cpp
  *
  *    This is a simple test to illustrate OS thread preemption.  One
  *    ore more high priority threads periodically (every half

@@ -1,5 +1,5 @@
 /**
- *  @file    root_svts.cpp
+ *  @file root_svts.cpp
  *
  *  Visitor generating code for Root in the CIAO template servant source
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    be_decl.cpp
+ *  @file be_decl.cpp
  *
  *  Extension of class AST_Decl that provides additional means for C++
  *  mapping.

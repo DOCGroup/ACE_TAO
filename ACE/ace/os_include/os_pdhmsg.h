@@ -1,5 +1,5 @@
 /**
- *  @file    os_pdhmsg.h
+ *  @file os_pdhmsg.h
  *
  *  definitions for the windows pdh API
  *

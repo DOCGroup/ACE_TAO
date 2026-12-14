@@ -1,5 +1,5 @@
 /**
- *  @file   except.cpp
+ *  @file except.cpp
  *
  * tests exception
  *

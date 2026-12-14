@@ -1,5 +1,5 @@
 /**
- *  @file    GOA.h
+ *  @file GOA.h
  *
  *  Header file for Group Object Adapter
  *

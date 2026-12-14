@@ -1,5 +1,5 @@
 /**
- *  @file    TypeCode_CDR_Extraction.h
+ *  @file TypeCode_CDR_Extraction.h
  *
  *  Header file for TAO TypeCode CDR extraction operations.
  *

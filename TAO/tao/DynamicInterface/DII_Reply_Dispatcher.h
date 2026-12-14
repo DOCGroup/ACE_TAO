@@ -1,5 +1,5 @@
 /**
- *  @file    DII_Reply_Dispatcher.h
+ *  @file DII_Reply_Dispatcher.h
  *
  *  @brief Dispatch the reply appropriately.
  *

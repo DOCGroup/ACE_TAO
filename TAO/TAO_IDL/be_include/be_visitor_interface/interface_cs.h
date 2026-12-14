@@ -1,5 +1,5 @@
 /**
- *  @file    interface_cs.h
+ *  @file interface_cs.h
  *
  *  Concrete visitor for the Interface node.
  *  This one provides code generation for interfaces in the client stubs.

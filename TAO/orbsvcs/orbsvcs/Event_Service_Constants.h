@@ -1,5 +1,5 @@
 /**
- *  @file    Event_Service_Constants.h
+ *  @file Event_Service_Constants.h
  *
  *  Keep constants required by both Event Service implementation and
  *  the Scheduling Service implementation.

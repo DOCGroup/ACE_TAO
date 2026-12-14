@@ -1,5 +1,5 @@
 /**
- *  @file    Quoter_i.cpp
+ *  @file Quoter_i.cpp
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
 

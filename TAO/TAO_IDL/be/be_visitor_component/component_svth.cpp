@@ -1,5 +1,5 @@
 /**
- *  @file    component_svth.cpp
+ *  @file component_svth.cpp
  *
  *  Visitor generating code for Components in the servant header.
  *

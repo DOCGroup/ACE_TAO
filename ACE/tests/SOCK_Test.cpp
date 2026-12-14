@@ -1,5 +1,5 @@
 /**
- *  @file    SOCK_Test.cpp
+ *  @file SOCK_Test.cpp
  *
  *   This is a test of the @c ACE_SOCK_Acceptor and
  *   @c ACE_SOCK_Connector classes. The test forks two processes or

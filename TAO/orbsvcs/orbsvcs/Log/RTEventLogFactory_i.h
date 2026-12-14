@@ -1,5 +1,5 @@
 /**
- *  @file   RTEventLogFactory_i.h
+ *  @file RTEventLogFactory_i.h
  *
  *  Implements the Factory for NotifyLog Objects.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file   RT_Current.h
+ *  @file RT_Current.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

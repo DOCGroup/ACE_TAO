@@ -1,5 +1,5 @@
 /**
- *  @file    be_helper.cpp
+ *  @file be_helper.cpp
  *
  * Provides helper classes to print generated code to the output
  *

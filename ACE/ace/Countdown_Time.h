@@ -1,5 +1,5 @@
 /**
- *  @file    Countdown_Time.h
+ *  @file Countdown_Time.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */

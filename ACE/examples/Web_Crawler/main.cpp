@@ -1,5 +1,5 @@
 /**
- *  @file    main.cpp
+ *  @file main.cpp
  *
  *   This program implements a Web crawler that can be configured to
  *   apply various strategies to URLs that it visits.

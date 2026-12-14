@@ -1,5 +1,5 @@
 /**
- *  @file    Messaging_Queueing_Strategies.h
+ *  @file Messaging_Queueing_Strategies.h
  *
  *  Queueing strategies for the ORB Messaging layer.
  *

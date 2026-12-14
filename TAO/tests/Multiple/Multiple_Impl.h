@@ -1,5 +1,5 @@
 /**
- *  @file    Multiple_Impl.h
+ *  @file Multiple_Impl.h
  *
  *   This file contains the servant implementation used to test the
  *   new collocation collocation scheme.

@@ -1,5 +1,5 @@
 /**
- *  @file    Offer_Iterators.h
+ *  @file Offer_Iterators.h
  *  @author Marina Spivak <marina@cs.wustl.edu>
  *  @author Seth Widoff <sbw1@cs.wustl.edu>
  */

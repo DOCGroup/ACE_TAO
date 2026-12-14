@@ -1,5 +1,5 @@
 /**
- *  @file   Event_Logging_Service.h
+ *  @file Event_Logging_Service.h
  *
  *  Front End of the Telecom Log Service
  *  Event_Logging_Service

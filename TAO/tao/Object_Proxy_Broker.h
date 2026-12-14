@@ -1,5 +1,5 @@
 /**
- *  @file    Object_Proxy_Broker.h
+ *  @file Object_Proxy_Broker.h
  *
  *  This files contains the abstract class for the CORBA Object
  *  proxy brokers.

@@ -1,5 +1,5 @@
 /**
- *  @file     HTIOP_Profile.h
+ *  @file HTIOP_Profile.h
  *
  *   HTIOP profile specific processing
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    Factory_Finder.cpp
+ *  @file Factory_Finder.cpp
  *
  *  A Factory Finder for the Quoter example. This example conforms
  *  to the CosLifeCycle Factory Finder notion.

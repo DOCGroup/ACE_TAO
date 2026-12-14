@@ -1,5 +1,5 @@
 /**
- *  @file    valuetype_ch.h
+ *  @file valuetype_ch.h
  *
  *  Concrete visitor for the Valuetype node.
  *  This one provides code generation for valuetypes in the (client) header.

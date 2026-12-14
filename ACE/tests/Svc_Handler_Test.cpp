@@ -1,5 +1,5 @@
 /**
- *  @file    Svc_Handler_Test.cpp
+ *  @file Svc_Handler_Test.cpp
  *
  *  This tests illustrates the "buffering" strategy of the
  *  @c ACE_Buffered_Svc_Handler.  This test also illustrates how the

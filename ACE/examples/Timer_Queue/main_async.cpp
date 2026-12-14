@@ -1,5 +1,5 @@
 /**
- *  @file    main_async.cpp
+ *  @file main_async.cpp
  *
  *    Implements an asynchronous timer queue.
  *    This code exercises the Timer_Queue_Test_Driver class using

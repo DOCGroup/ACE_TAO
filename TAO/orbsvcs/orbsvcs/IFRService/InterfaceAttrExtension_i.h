@@ -1,5 +1,5 @@
 /**
- *  @file    InterfaceAttrExtension_i.h
+ *  @file InterfaceAttrExtension_i.h
  *
  *  InterfaceAttrExtension_i servant class.
  *

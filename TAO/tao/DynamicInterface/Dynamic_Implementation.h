@@ -1,5 +1,5 @@
 /**
- *  @file    Dynamic_Implementation.h
+ *  @file Dynamic_Implementation.h
  *
  *  Header file for class TAO_DynamicImplementation.
  *

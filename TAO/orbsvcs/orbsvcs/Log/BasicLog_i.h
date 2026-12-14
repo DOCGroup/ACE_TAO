@@ -1,5 +1,5 @@
 /**
- *  @file   BasicLog_i.h
+ *  @file BasicLog_i.h
  *
  *  Implementation of the DsLogAdmin::BasicLog interface.
  *

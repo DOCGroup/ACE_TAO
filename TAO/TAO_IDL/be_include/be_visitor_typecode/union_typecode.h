@@ -1,5 +1,5 @@
 /**
- *  @file  union_typecode.h
+ *  @file union_typecode.h
  *
  *  Union TypeCode generation visitor.
  *

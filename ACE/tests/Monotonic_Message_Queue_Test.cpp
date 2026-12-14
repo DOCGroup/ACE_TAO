@@ -1,5 +1,5 @@
 /**
- *  @file    Monotonic_Message_Queue_Test.cpp
+ *  @file Monotonic_Message_Queue_Test.cpp
  *
  *    This is a test that verifies the time policy features of the
  *    ACE_Message_Queue template.

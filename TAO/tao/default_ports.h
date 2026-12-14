@@ -1,5 +1,5 @@
 /**
- *  @file     default_ports.h
+ *  @file default_ports.h
  *
  *  Port reservation details for all the services.
  *

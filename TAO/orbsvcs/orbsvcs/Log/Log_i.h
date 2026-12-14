@@ -1,5 +1,5 @@
 /**
- *  @file   Log_i.h
+ *  @file Log_i.h
  *
  *  Implementation of the DsLogAdmin::Log interface.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    component_ex_idl.cpp
+ *  @file component_ex_idl.cpp
  *
  *  Visitor generating code for Components in the CIAO executor IDL.
  *

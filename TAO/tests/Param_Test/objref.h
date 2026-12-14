@@ -1,5 +1,5 @@
 /**
- *  @file    objref.h
+ *  @file objref.h
  *
  *   Tests object references
  *

@@ -1,5 +1,5 @@
 /**
- * @file   test.idl
+ * @file test.idl
  *
  * Simple IDL file to test PortableInterceptor::Current
  * support.

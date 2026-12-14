@@ -1,5 +1,5 @@
 /**
- *  @file    root_ch.cpp
+ *  @file root_ch.cpp
  *
  *  Visitor generating code for Root in the client header
  *

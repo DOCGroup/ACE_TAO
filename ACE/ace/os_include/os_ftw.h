@@ -1,5 +1,5 @@
 /**
- *  @file    os_ftw.h
+ *  @file os_ftw.h
  *
  *  file tree traversal
  *

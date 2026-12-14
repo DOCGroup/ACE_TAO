@@ -1,5 +1,5 @@
 /**
- *  @file    ub_objref_seq.h
+ *  @file ub_objref_seq.h
  *
  *   Tests unbounded sequences of object references
  *

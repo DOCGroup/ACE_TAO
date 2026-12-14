@@ -1,5 +1,5 @@
 /**
- *  @file    attribute.cpp
+ *  @file attribute.cpp
  *
  *  Visitor for generation of code for Attribute
  *

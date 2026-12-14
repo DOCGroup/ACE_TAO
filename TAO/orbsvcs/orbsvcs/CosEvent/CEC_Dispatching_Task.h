@@ -1,5 +1,5 @@
 /**
- *  @file   CEC_Dispatching_Task.h
+ *  @file CEC_Dispatching_Task.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
 

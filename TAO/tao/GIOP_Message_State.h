@@ -1,5 +1,5 @@
 /**
- *  @file     GIOP_Message_State.h
+ *  @file GIOP_Message_State.h
  *
  *   GIOP utility definitions
  *

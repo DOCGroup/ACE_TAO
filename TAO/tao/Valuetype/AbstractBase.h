@@ -1,5 +1,5 @@
 /**
- *  @file     AbstractBase.h
+ *  @file AbstractBase.h
  *  @author  Jeff Parsons  <parsons@cs.wust.edu>
  */
 

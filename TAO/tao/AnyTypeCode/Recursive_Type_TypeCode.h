@@ -1,5 +1,5 @@
 /**
- *  @file    Recursive_Type_TypeCode.h
+ *  @file Recursive_Type_TypeCode.h
  *
  *  Header file for a recursive type (@c struct, @c union or
  *  @c valuetype) CORBA::TypeCode.

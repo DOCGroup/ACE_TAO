@@ -1,5 +1,5 @@
 /**
- *  @file  objref_typecode.h
+ *  @file objref_typecode.h
  *
  *  Object reference TypeCode generation visitor.
  *

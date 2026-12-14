@@ -1,5 +1,5 @@
 /**
- *  @file    MEM_Connector.h
+ *  @file MEM_Connector.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
 

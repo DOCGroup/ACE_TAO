@@ -1,5 +1,5 @@
 /**
- *  @file    os_types.h
+ *  @file os_types.h
  *
  *  data types
  *

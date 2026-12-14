@@ -1,5 +1,5 @@
 /**
- *  @file    cdr_op_cs.cpp
+ *  @file cdr_op_cs.cpp
  *
  *  Visitor for code generation of Arrays for the CDR operators in the client
  *  stubs.

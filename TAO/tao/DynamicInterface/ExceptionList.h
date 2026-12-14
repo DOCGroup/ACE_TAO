@@ -1,5 +1,5 @@
 /**
- *  @file    ExceptionList.h
+ *  @file ExceptionList.h
  *
  *  This file defines the ExceptionList datatype used in
  *  dynamic invocations.

@@ -1,5 +1,5 @@
 /**
- *  @file     UIPMC_Endpoint.h
+ *  @file UIPMC_Endpoint.h
  *
  *  UIPMC implementation of PP Framework Endpoint interface.
  *

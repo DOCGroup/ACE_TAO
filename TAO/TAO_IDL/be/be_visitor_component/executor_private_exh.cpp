@@ -1,5 +1,5 @@
 /**
- *  @file    executor_private_exh.cpp
+ *  @file executor_private_exh.cpp
  *
  *  Visitor generating code for private facet members
  *  in the exec impl header.

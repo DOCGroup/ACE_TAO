@@ -1,5 +1,5 @@
 /**
- *  @file    os_timeb.h
+ *  @file os_timeb.h
  *
  *  additional definitions for date and time
  *

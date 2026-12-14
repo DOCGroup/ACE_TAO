@@ -1,5 +1,5 @@
 /**
- *  @file    CharStream.h
+ *  @file CharStream.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
 

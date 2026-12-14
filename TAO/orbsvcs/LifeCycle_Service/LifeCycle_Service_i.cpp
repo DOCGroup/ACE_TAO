@@ -1,5 +1,5 @@
 /**
- *  @file    LifeCycle_Service_i.cpp
+ *  @file LifeCycle_Service_i.cpp
  *
  *  The implementation of a LifeCycle Service GenericFactory.
  *

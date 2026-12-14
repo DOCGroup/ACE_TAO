@@ -1,5 +1,5 @@
 /**
- *  @file    be_global.cpp
+ *  @file be_global.cpp
  *
  *  Stores global data specific to the compiler back end.
  *

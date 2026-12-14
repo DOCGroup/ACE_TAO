@@ -1,5 +1,5 @@
 /**
- *  @file    typedef.h
+ *  @file typedef.h
  *
  *  Visitors for generation of code for Typedef
  *

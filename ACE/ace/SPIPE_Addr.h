@@ -1,5 +1,5 @@
 /**
- *  @file    SPIPE_Addr.h
+ *  @file SPIPE_Addr.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

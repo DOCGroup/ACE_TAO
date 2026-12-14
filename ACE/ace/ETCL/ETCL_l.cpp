@@ -445,7 +445,7 @@ char *yytext;
 ACE_END_VERSIONED_NAMESPACE_DECL
 
 /**
- *  @file   ETCL_l.cpp
+ *  @file ETCL_l.cpp
  *  @author Carlos O'Ryan <coryan@uci.edu> based on previous work by Seth Widoff <sbw1@cs.wustl.edu>
  */
 

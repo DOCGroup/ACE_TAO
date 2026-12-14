@@ -1,5 +1,5 @@
 /**
- *  @file    any_op.h
+ *  @file any_op.h
  *
  *  Concrete visitor for the Root class
  *  This one provides code generation for the Any operators for elements of

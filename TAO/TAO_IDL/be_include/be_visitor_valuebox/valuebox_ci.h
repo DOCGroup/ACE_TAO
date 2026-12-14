@@ -1,5 +1,5 @@
 /**
- *  @file    valuebox_ci.h
+ *  @file valuebox_ci.h
  *
  *  Concrete visitor for the Valuebox node.
  *  This provides code generation for valueboxes in the client inline.

@@ -1,5 +1,5 @@
 /**
- *  @file    PortableServer_Functions.h
+ *  @file PortableServer_Functions.h
  *
  *  PortableServer helper functions
  *

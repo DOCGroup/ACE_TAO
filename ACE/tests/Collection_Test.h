@@ -1,5 +1,5 @@
 /**
- *  @file    Collection_Test.h
+ *  @file Collection_Test.h
  *
  *  Define class needed for generating templates.
  *

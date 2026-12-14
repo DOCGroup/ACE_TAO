@@ -1,5 +1,5 @@
 /**
- *  @file   SSLIOP_Current.h
+ *  @file SSLIOP_Current.h
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

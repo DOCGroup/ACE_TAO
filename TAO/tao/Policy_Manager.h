@@ -1,5 +1,5 @@
 /**
- *  @file   Policy_Manager.h
+ *  @file Policy_Manager.h
  *
  * An implementation for the CORBA::PolicyManager interface.
  *

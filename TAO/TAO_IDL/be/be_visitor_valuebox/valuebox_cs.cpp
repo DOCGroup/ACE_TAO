@@ -1,5 +1,5 @@
 /**
- *  @file    valuebox_cs.cpp
+ *  @file valuebox_cs.cpp
  *
  *  Visitor generating code for valueboxes in the client stub file
  *

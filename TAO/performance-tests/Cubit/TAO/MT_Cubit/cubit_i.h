@@ -1,5 +1,5 @@
 /**
- *  @file    cubit_i.h
+ *  @file cubit_i.h
  *  @author Andy Gokhale
  *  @author Sumedh Mungee
  *  @author Sergio Flores-Gaitan and Nagarajan Surendran.

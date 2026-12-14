@@ -1,5 +1,5 @@
 /**
- *  @file    StructDef_i.h
+ *  @file StructDef_i.h
  *
  *  StructDef servant class.
  *

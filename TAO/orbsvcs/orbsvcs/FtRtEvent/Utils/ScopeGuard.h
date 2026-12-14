@@ -1,5 +1,5 @@
 /**
- *  @file   ScopeGuard.h
+ *  @file ScopeGuard.h
  *
  *  @brief This is the code published at
  *         http://www.cuj.com/documents/s=8000/cujcexp1812alexandr/alexandr.htm

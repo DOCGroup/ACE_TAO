@@ -1,5 +1,5 @@
 /**
- *  @file    exception_ctor.cpp
+ *  @file exception_ctor.cpp
  *
  *  Visitor generating code for the special constructor for Exceptions
  *

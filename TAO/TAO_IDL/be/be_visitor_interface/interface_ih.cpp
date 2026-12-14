@@ -1,5 +1,5 @@
 /**
- *  @file    interface_ih.cpp
+ *  @file interface_ih.cpp
  *
  *  Visitor generating code for Interfaces in the implementation header
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    array.cpp
+ *  @file array.cpp
  *
  *  Generic visitor for code generation for Arrays
  *

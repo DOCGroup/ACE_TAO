@@ -1,5 +1,5 @@
 /**
- *  @file    os_sem.h
+ *  @file os_sem.h
  *
  *  XSI semaphore facility
  *

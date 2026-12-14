@@ -1,5 +1,5 @@
 /**
- *  @file    Seq_Var_T.h
+ *  @file Seq_Var_T.h
  *  @author Jeff Parsons
  */
 

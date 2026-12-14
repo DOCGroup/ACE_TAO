@@ -1,5 +1,5 @@
 /**
- *  @file   ex2.cpp
+ *  @file ex2.cpp
  *
  *  Example for using @c ACE_UPIPE_SAP and @c ACE_Thread for
  *  intra-process communication.

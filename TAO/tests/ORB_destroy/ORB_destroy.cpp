@@ -1,5 +1,5 @@
 /**
- *  @file     ORB_destroy.cpp
+ *  @file ORB_destroy.cpp
  *
  *   Simple ORB destruction test.
  *

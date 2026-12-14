@@ -1,5 +1,5 @@
 /**
- *  @file  DSRT_Direct_Dispatcher_Impl_T.h
+ *  @file DSRT_Direct_Dispatcher_Impl_T.h
  *  @author Venkita Subramonian (venkita@cs.wustl.edu)
  */
 

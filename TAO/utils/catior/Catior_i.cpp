@@ -1,5 +1,5 @@
 /**
- *  @file    Catior_i.cpp
+ *  @file Catior_i.cpp
  *
  *  Reads stringified IORs and outputs the encoded information.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    arglist.h
+ *  @file arglist.h
  *
  *  Visitors for generation of code for Arguments as parameter lists in the
  *  operation signature

@@ -1,5 +1,5 @@
 /**
- *  @file    IOStream_Test.cpp
+ *  @file IOStream_Test.cpp
  *
  *  This is a simple test of the IOStream class that illustrates
  *  how to use iostream operations on almost arbitrary I/O classes.

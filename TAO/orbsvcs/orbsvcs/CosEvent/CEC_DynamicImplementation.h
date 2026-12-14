@@ -1,5 +1,5 @@
 /**
- *  @file   CEC_DynamicImplementation.h
+ *  @file CEC_DynamicImplementation.h
  *  @author Jon Astle (jon@astle45.fsnet.co.uk)
  */
 

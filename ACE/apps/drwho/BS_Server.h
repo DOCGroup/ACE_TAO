@@ -1,5 +1,5 @@
 /**
- *  @file    BS_Server.h
+ *  @file BS_Server.h
  *
  *  Provides the server's binary search lookup table abstraction.
  *

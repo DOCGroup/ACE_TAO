@@ -1,5 +1,5 @@
 /**
- *  @file   amh_ss.h
+ *  @file amh_ss.h
  *
  *  Specialized interface visitor for AMH
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    Policy_Verifier.h
+ *  @file Policy_Verifier.h
  *
  *   This class verifies that the policy are correctly embedded
  *   in the IOR.

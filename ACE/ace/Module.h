@@ -1,5 +1,5 @@
 /**
- *  @file    Module.h
+ *  @file Module.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

@@ -1,5 +1,5 @@
 /**
- *  @file    interface_sh.h
+ *  @file interface_sh.h
  *
  *  Concrete visitor for the Interface node.
  *  This provides for code generation in the server header

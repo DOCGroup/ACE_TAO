@@ -1,5 +1,5 @@
 /**
- *  @file    FIFO_Recv.h
+ *  @file FIFO_Recv.h
  *  @author Doug Schmidt
  */
 

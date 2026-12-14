@@ -1,5 +1,5 @@
 /**
- *  @file     ClientORBInitializer.h
+ *  @file ClientORBInitializer.h
  */
 #ifndef CLIENTORBINITIALIZER_H
 #define CLIENTORBINITIALIZER_H

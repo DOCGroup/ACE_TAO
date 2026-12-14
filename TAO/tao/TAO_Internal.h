@@ -1,5 +1,5 @@
 /**
- *  @file    TAO_Internal.h
+ *  @file TAO_Internal.h
  *
  *  Structures and methods completely internal to TAO.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file   EventLogFactory_i.h
+ *  @file EventLogFactory_i.h
  *
  *  Implementation of the DsEventLogAdmin::EventLogFactory interface.
  *

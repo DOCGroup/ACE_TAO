@@ -1,5 +1,5 @@
 /**
- *  @file    Codeset_Manager_Factory.h
+ *  @file Codeset_Manager_Factory.h
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
 

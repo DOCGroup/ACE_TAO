@@ -1,5 +1,5 @@
 /**
- *  @file    server.cpp
+ *  @file server.cpp
  *
  *  This class implements a simple server for the
  *  Nested Upcalls - MT_Client test.

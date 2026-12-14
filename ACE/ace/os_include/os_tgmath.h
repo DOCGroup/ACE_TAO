@@ -1,5 +1,5 @@
 /**
- *  @file    os_tgmath.h
+ *  @file os_tgmath.h
  *
  *  type-generic macros
  *

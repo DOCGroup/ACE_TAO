@@ -1,5 +1,5 @@
 /**
- *  @file    Hash_Map_Manager.h
+ *  @file Hash_Map_Manager.h
  *
  *  Backward compatibility header.
  *

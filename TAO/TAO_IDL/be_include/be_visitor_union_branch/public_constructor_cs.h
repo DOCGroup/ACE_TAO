@@ -1,5 +1,5 @@
 /**
- *  @file    public_constructor_cs.h
+ *  @file public_constructor_cs.h
  *
  *   Visitor for the Union class.
  *   This one generates code for the constructor of the union class

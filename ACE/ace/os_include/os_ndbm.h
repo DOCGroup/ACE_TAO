@@ -1,5 +1,5 @@
 /**
- *  @file    os_ndbm.h
+ *  @file os_ndbm.h
  *
  *  definitions for ndbm database operations
  *

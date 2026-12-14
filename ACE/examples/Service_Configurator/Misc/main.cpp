@@ -1,5 +1,5 @@
 /**
- *  @file    main.cpp
+ *  @file main.cpp
  *
  * This directory contains an example that illustrates how the ACE
  * Service Configurator can configure static and dynamic services,

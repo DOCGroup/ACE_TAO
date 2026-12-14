@@ -1,5 +1,5 @@
 /**
- *  @file    DOVE_Supplier.cpp
+ *  @file DOVE_Supplier.cpp
  *
  *  A wrapper around the event service initialization and
  *  marshalling

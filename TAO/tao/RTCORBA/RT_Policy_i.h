@@ -1,5 +1,5 @@
 /**
- *  @file   RT_Policy_i.h
+ *  @file RT_Policy_i.h
  *  @author Marina Spivak (marina@cs.wustl.edu)
  */
 

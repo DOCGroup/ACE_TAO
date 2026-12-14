@@ -1,5 +1,5 @@
 /**
- *  @file   Portable_Group_Map.h
+ *  @file Portable_Group_Map.h
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
 

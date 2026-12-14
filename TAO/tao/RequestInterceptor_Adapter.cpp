@@ -1,5 +1,5 @@
 /**
- *  @file    RequestInterceptor_Adapter.cpp
+ *  @file RequestInterceptor_Adapter.cpp
  *
  *   This file an adapter class to simplify the support of
  *   interceptors.

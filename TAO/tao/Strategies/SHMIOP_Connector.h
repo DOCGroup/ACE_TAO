@@ -1,5 +1,5 @@
 /**
- *  @file    SHMIOP_Connector.h
+ *  @file SHMIOP_Connector.h
  *
  *  SHMIOP specific connector processing
  *

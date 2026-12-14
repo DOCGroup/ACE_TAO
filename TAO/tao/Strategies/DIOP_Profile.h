@@ -1,5 +1,5 @@
 /**
- *  @file     DIOP_Profile.h
+ *  @file DIOP_Profile.h
  *
  *   DIOP profile specific processing
  *

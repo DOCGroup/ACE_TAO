@@ -1,5 +1,5 @@
 /**
- * @file  Reactor_Remove_Resume_Test.cpp
+ * @file Reactor_Remove_Resume_Test.cpp
  *
  * This test verifies that ACE reactors only remove or resume the event
  * handler used during an upcall, not another with same handle value.

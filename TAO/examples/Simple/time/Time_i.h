@@ -1,5 +1,5 @@
 /**
- *  @file    Time_i.h
+ *  @file Time_i.h
  *
  *  This class implements the Time IDL interface.
  *

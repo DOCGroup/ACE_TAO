@@ -1,5 +1,5 @@
 /**
- *  @file    Svc_Conf_Tokens.h
+ *  @file Svc_Conf_Tokens.h
  *  @author Iliyan Jeliazkov <iliyan@ociweb.com>
  */
 

@@ -1,5 +1,5 @@
 /**
- *  @file    basic_types.cpp
+ *  @file basic_types.cpp
  *
  * Test the basic funcionality of a CDR stream by encoding some
  * basic types and then decoding them again.

@@ -1,5 +1,5 @@
 /**
- *  @file   CDR_Stream.h
+ *  @file CDR_Stream.h
  *
  * ACE Common Data Representation (CDR) marshaling and demarshaling
  * classes.

@@ -1,5 +1,5 @@
 /**
- *  @file    sequence_cs.cpp
+ *  @file sequence_cs.cpp
  *
  *  Visitor generating code for Sequences in the client stubs file
  *

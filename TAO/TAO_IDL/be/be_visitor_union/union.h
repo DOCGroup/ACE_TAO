@@ -1,5 +1,5 @@
 /**
- *  @file    union.h
+ *  @file union.h
  *
  *  Visitors for generation of code for Union
  *

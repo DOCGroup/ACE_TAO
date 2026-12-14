@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_array.h
+ *  @file be_visitor_array.h
  *
  *  Visitors for generation of code for Arrays
  *

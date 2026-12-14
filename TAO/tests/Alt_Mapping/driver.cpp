@@ -1,5 +1,5 @@
 /**
- *  @file    driver.cpp
+ *  @file driver.cpp
  *
  *  Driver program
  *

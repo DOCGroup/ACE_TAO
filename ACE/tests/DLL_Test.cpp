@@ -1,5 +1,5 @@
 /**
- *  @file    DLL_Test.cpp
+ *  @file DLL_Test.cpp
  *
  *  This test illustrates the use of @c ACE_DLL wrapper class.
  *

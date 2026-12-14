@@ -1,5 +1,5 @@
 /**
- *  @file    test_config.h
+ *  @file test_config.h
  *  @author Prashant Jain <pjain@cs.wustl.edu>
  *  @author Tim Harrison <harrison@cs.wustl.edu>
  *  @author and David Levine <levine@cs.wustl.edu>

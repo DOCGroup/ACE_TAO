@@ -1,5 +1,5 @@
 /**
- *  @file     Auto_IncDec_Test.cpp
+ *  @file Auto_IncDec_Test.cpp
  *
  *   This is a simple test of the Auto Increment/Decrement Class in
  *   ACE.

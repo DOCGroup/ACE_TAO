@@ -1,5 +1,5 @@
 /**
- *  @file    Log_Msg_Test.cpp
+ *  @file Log_Msg_Test.cpp
  *
  *   This program tests the @c ACE_Log_Msg class in various ways and
  *   also illustrates many of the features of the @c ACE_Log_Msg For

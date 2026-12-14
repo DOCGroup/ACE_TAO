@@ -1,5 +1,5 @@
 /**
- *  @file   RT_Endpoint_Utils.h
+ *  @file RT_Endpoint_Utils.h
  *
  *  Commonly used utility methods used by RT_Endpoint_Selectors.
  *

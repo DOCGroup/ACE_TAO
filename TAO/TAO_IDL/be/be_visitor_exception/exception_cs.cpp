@@ -1,5 +1,5 @@
 /**
- *  @file    exception_cs.cpp
+ *  @file exception_cs.cpp
  *
  *  Visitor generating code for Exception in the stubs file
  *

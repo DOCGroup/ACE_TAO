@@ -1,5 +1,5 @@
 /**
- *  @file    Codeset_Translator_Factory_T.cpp
+ *  @file Codeset_Translator_Factory_T.cpp
  *
  *  The template for creating a particular instance of a codeset translator
  *

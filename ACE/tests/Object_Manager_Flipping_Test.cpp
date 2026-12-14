@@ -1,5 +1,5 @@
 /**
- *  @file    Object_Manager_Flipping_Test.cpp
+ *  @file Object_Manager_Flipping_Test.cpp
  *
 
  *  Tests the basic function of the ACE_Service_Config in scenarios

@@ -1,5 +1,5 @@
 /**
- *  @file     orbconf.h
+ *  @file orbconf.h
  *
  *  Build configuration file.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    arglist.cpp
+ *  @file arglist.cpp
  *
  *  Visitor generating the parameter list of operations
  *  in the Valuetype class.

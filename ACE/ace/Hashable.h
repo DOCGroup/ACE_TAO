@@ -1,5 +1,5 @@
 /**
- *  @file   Hashable.h
+ *  @file Hashable.h
  *  @author Doug Schmidt
  */
 

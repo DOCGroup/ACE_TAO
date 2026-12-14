@@ -1,5 +1,5 @@
 /**
- *  @file    sequence_base.cpp
+ *  @file sequence_base.cpp
  *
  *  Visitor generating code for the base type of the Sequence
  *

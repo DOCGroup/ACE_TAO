@@ -1,5 +1,5 @@
 /**
- *  @file   FTEC_SupplierAdmin.h
+ *  @file FTEC_SupplierAdmin.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 

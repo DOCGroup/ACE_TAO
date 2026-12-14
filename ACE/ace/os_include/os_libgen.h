@@ -1,5 +1,5 @@
 /**
- *  @file    os_libgen.h
+ *  @file os_libgen.h
  *
  *  definitions for pattern matching functions
  *

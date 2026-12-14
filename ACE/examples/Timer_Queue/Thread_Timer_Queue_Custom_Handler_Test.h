@@ -1,5 +1,5 @@
 /**
- *  @file    Thread_Timer_Queue_Custom_Handler_Test.h
+ *  @file Thread_Timer_Queue_Custom_Handler_Test.h
  *
  *  This code exercises the @c ACE_Thread_Timer_Queue_Adapter using
  *  an @c ACE_Timer_Heap_T. It also demonstrates using a custom handler for

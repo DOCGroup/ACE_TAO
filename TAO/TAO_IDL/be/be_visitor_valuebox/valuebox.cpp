@@ -1,5 +1,5 @@
 /**
- *  @file    valuebox.cpp
+ *  @file valuebox.cpp
  *
  *  Visitor for generation of code for valuebox
  *

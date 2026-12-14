@@ -1,5 +1,5 @@
 /**
- *  @file    facet_ami_exs.cpp
+ *  @file facet_ami_exs.cpp
  *
  *  Visitor generating code for facets in the AMI connector
  *  impl source.

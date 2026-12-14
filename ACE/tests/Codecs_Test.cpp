@@ -1,5 +1,5 @@
 /**
- *  @file    Codecs_Test.cpp
+ *  @file Codecs_Test.cpp
  *
  *  Checks the functionality of the ACE Codecs class.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    EventPortDef_i.h
+ *  @file EventPortDef_i.h
  *
  *  EventPortDef_i servant class.
  *

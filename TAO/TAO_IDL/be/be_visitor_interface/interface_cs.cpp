@@ -1,5 +1,5 @@
 /**
- *  @file    interface_cs.cpp
+ *  @file interface_cs.cpp
  *
  *  Visitor generating code for Interfaces in the client stubs file.
  *

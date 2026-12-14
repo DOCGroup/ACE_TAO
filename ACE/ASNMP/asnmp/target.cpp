@@ -1,5 +1,5 @@
 /**
- *  @file     target.cpp
+ *  @file target.cpp
  *
  * Target class defines target SNMP agents.
  *

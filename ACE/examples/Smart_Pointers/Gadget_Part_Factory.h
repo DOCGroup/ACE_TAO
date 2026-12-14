@@ -1,5 +1,5 @@
 /**
- *  @file    Gadget_Part_Factory.h
+ *  @file Gadget_Part_Factory.h
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
 

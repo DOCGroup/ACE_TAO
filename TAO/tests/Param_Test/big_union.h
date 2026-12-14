@@ -1,5 +1,5 @@
 /**
- *  @file    big_union.h
+ *  @file big_union.h
  *
  *   Tests Anys
  *

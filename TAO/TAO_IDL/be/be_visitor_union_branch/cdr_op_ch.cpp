@@ -1,5 +1,5 @@
 /**
- *  @file    cdr_op_ch.cpp
+ *  @file cdr_op_ch.cpp
  *
  *  Visitor generating CDR operator declarator for union_branch in the client header
  *

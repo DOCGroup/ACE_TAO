@@ -1,5 +1,5 @@
 /**
- *  @file   EventLogNotification.h
+ *  @file EventLogNotification.h
  *
  *  Methods to enable log-generated events.
  *

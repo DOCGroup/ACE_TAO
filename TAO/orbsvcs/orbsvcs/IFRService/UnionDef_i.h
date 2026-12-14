@@ -1,5 +1,5 @@
 /**
- *  @file    UnionDef_i.h
+ *  @file UnionDef_i.h
  *
  *  UnionDef servant class.
  *

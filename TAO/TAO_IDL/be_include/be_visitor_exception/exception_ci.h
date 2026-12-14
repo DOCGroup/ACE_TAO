@@ -1,5 +1,5 @@
 /**
- *  @file    exception_ci.h
+ *  @file exception_ci.h
  *
  *  Visitor for Exceptions.
  *  For code generation in client inline.

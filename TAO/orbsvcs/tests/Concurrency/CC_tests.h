@@ -1,5 +1,5 @@
 /**
- *  @file    CC_tests.h
+ *  @file CC_tests.h
  *
  *    This class implements a number of test objects to test the
  *    concurrency service.

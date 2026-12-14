@@ -1,5 +1,5 @@
 /**
- *  @file   corbafwd.h
+ *  @file corbafwd.h
  *
  * Forward declare the basic types used in the ORB
  * implementation. Regular users of the ORB should only include

@@ -1,5 +1,5 @@
 /**
- *  @file    component_svs.cpp
+ *  @file component_svs.cpp
  *
  *  Visitor generating code for Components in the servant source.
  *

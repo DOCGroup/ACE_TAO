@@ -1,5 +1,5 @@
 /**
- *  @file    timeout_i.cpp
+ *  @file timeout_i.cpp
  *
  *  Implements the timeout CORBA Object and its reply handler.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    component_ami_rh_exs.cpp
+ *  @file component_ami_rh_exs.cpp
  *
  *  Visitor generating code for AMI4CCM reply handler impl source
  *  files.

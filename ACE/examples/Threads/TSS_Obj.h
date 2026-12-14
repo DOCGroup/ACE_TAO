@@ -1,5 +1,5 @@
 /**
- *  @file    TSS_Obj.h
+ *  @file TSS_Obj.h
  *
  *   This program tests various features of ACE_Thread and the
  *   thread-specific storage variant of @c ACE_SingletonEx.

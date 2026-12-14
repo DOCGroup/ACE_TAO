@@ -1,5 +1,5 @@
 /**
- *  @file   IIOP_Factory.h
+ *  @file IIOP_Factory.h
  *  @author Fred Kuhns <fredk@cs.wustl.edu>
  */
 

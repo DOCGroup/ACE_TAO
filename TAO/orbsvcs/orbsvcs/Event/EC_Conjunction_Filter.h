@@ -1,5 +1,5 @@
 /**
- *  @file   EC_Conjunction_Filter.h
+ *  @file EC_Conjunction_Filter.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and

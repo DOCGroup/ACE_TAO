@@ -1,5 +1,5 @@
 /**
- *  @file    root.h
+ *  @file root.h
  *
  *  Concrete visitor for the Root class
  *  This one provides the generic visitor for the Root node.

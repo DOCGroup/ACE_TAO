@@ -1,5 +1,5 @@
 /**
- *  @file   OS_NS_sys_uio.h
+ *  @file OS_NS_sys_uio.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Jesper S. M|ller<stophph@diku.dk>
  *  @author and a cast of thousands...

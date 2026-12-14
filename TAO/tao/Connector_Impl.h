@@ -1,5 +1,5 @@
 /**
- *  @file   Connector_Impl.h
+ *  @file Connector_Impl.h
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
 

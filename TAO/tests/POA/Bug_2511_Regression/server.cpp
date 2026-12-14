@@ -1,5 +1,5 @@
 /**
- *  @file     server.cpp
+ *  @file server.cpp
  *
  *   This program tests that multiple calls to the Servant Locator
  *   can take place simultaneously.

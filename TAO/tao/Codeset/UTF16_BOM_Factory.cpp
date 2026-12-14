@@ -1,5 +1,5 @@
 /**
- *  @file    UTF16_BOM_Factory.cpp
+ *  @file UTF16_BOM_Factory.cpp
  *
  *  Loader for an instance of the UTF16_BOM_Translator.
  *

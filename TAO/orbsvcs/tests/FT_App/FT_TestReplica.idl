@@ -1,5 +1,5 @@
 /**
- *  @file    FT_TestReplica.idl
+ *  @file FT_TestReplica.idl
  *
  *  This file defines an interface used to test Fault Tolerant CORBA.
  *

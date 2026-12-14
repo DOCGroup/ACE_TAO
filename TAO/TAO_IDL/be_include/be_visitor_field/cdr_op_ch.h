@@ -1,5 +1,5 @@
 /**
- *  @file    cdr_op_ch.h
+ *  @file cdr_op_ch.h
  *
  *  Concrete visitor for the base "BE_Field" node
  *  This generates code for structure members in the client header.

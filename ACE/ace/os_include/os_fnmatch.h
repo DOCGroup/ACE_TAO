@@ -1,5 +1,5 @@
 /**
- *  @file    os_fnmatch.h
+ *  @file os_fnmatch.h
  *
  *  filename-matching types
  *

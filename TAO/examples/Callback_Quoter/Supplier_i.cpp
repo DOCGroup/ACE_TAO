@@ -1,5 +1,5 @@
 /**
- *  @file    Supplier_i.cpp
+ *  @file Supplier_i.cpp
  *
  *  Implementation of the Supplier class.
  *

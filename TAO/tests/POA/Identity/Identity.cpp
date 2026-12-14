@@ -1,5 +1,5 @@
 /**
- *  @file    Identity.cpp
+ *  @file Identity.cpp
  *
  *  This program demonstrates and tests how to move between id,
  *  reference, and servants.

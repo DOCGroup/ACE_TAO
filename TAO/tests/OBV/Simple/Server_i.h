@@ -1,5 +1,5 @@
 /**
- *  @file    Server_i.h
+ *  @file Server_i.h
  *
  *  This class implements the Event_Types IDL interface.
  *

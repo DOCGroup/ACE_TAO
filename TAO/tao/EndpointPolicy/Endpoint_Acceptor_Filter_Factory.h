@@ -1,5 +1,5 @@
 /**
- *  @file    Endpoint_Acceptor_Filter_Factory.h
+ *  @file Endpoint_Acceptor_Filter_Factory.h
  *
  *  The factory of the TAO_Endpoint_Acceptor_Filter objects.
  *

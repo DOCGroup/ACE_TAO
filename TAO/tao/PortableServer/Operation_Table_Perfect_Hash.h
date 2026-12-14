@@ -1,5 +1,5 @@
 /**
- *  @file    Operation_Table_Perfect_Hash.h
+ *  @file Operation_Table_Perfect_Hash.h
  *  @author Aniruddha Gokhale
  */
 #ifndef TAO_OPERATION_TABLE_PERFECT_HASH_H

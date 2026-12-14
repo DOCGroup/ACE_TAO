@@ -1,5 +1,5 @@
 /**
- *  @file    RW_Thread_Mutex.h
+ *  @file RW_Thread_Mutex.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

@@ -1,5 +1,5 @@
 /**
- *  @file    DynUnion_i.h
+ *  @file DynUnion_i.h
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 #ifndef TAO_DYNUNION_I_H

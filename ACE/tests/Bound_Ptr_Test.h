@@ -1,5 +1,5 @@
 /**
- *  @file    Bound_Ptr_Test.h
+ *  @file Bound_Ptr_Test.h
  *
  *  Define class needed for generating templates.
  *

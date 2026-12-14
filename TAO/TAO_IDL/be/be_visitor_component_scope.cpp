@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_component_scope.cpp
+ *  @file be_visitor_component_scope.cpp
  *
  *  Abstract visitor providing ancestor scope visitation.
  *

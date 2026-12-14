@@ -1,5 +1,5 @@
 /**
- *  @file   IOGR_Maker.h
+ *  @file IOGR_Maker.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
 

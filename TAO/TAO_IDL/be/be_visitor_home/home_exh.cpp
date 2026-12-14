@@ -1,5 +1,5 @@
 /**
- *  @file    home_exh.cpp
+ *  @file home_exh.cpp
  *
  *  Visitor generating code for homes in the exec impl header.
  *

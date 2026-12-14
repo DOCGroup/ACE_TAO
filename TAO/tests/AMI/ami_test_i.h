@@ -1,5 +1,5 @@
 /**
- *  @file   ami_test_i.h
+ *  @file ami_test_i.h
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
 

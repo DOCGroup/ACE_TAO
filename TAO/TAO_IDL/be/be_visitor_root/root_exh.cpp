@@ -1,5 +1,5 @@
 /**
- *  @file    root_exh.cpp
+ *  @file root_exh.cpp
  *
  *  Visitor generating code for Root in the CIAO
  *  exec impl header

@@ -1,5 +1,5 @@
 /**
- *  @file    PG_Servant_Dispatcher.h
+ *  @file PG_Servant_Dispatcher.h
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

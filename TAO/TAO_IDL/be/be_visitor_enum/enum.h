@@ -1,5 +1,5 @@
 /**
- *  @file    enum.h
+ *  @file enum.h
  *
  *  Visitors for generation of code for Enum
  *

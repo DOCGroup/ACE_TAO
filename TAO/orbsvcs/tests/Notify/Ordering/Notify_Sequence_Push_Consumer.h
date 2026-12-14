@@ -1,5 +1,5 @@
 /**
- *  @file   Notify_Sequence_Push_Consumer.h
+ *  @file Notify_Sequence_Push_Consumer.h
  *
  * A sequence push consumer implementation.
  *

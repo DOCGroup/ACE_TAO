@@ -1,5 +1,5 @@
 /**
- *  @file     test.cpp
+ *  @file test.cpp
  *
  *   This program verifies that a POA using the NON_RETAIN policy creates
  *   unique system IDs, also that objects created with a USER id policy is

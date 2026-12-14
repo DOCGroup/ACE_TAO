@@ -1,5 +1,5 @@
 /**
- *  @file    RT_CORBA_Leader_Follower.h
+ *  @file RT_CORBA_Leader_Follower.h
  *
  *   The leader follower test modified to suit RTCORBA tests. The
  *   original  leader follower test has too many things that doesnt

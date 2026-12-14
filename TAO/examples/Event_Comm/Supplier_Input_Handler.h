@@ -1,5 +1,5 @@
 /**
- *  @file    Supplier_Input_Handler.h
+ *  @file Supplier_Input_Handler.h
  *
  *  Handle input from the keyboard.
  *

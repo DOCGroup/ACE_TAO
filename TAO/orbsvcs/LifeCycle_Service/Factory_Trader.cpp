@@ -1,5 +1,5 @@
 /**
- *  @file   Factory_Trader.cpp
+ *  @file Factory_Trader.cpp
  *
  * A colocated instance of the Trading Service, only part of
  * the functionality provided is used. This class serves

@@ -1,5 +1,5 @@
 /**
- *  @file    Principal.h
+ *  @file Principal.h
  *
  *  The CORBA::Principal pseudo-object implementation.
  *

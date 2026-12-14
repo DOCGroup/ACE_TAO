@@ -1,5 +1,5 @@
 /**
- *  @file   CEC_TypedEvent.h
+ *  @file CEC_TypedEvent.h
  *  @author Jon Astle (jon@astle45.fsnet.co.uk)
  */
 

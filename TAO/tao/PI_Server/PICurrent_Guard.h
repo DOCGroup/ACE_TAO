@@ -1,5 +1,5 @@
 /**
- *  @file   PICurrent_Guard.h
+ *  @file PICurrent_Guard.h
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

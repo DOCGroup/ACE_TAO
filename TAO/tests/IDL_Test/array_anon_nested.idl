@@ -1,5 +1,5 @@
 /**
- *  @file    array_anon_nested.idl
+ *  @file array_anon_nested.idl
  *
  *  This file contains examples of IDL code that has
  *  caused problems in the past for the TAO IDL

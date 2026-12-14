@@ -1,5 +1,5 @@
 /**
- *  @file    SPIPE_Test.cpp
+ *  @file SPIPE_Test.cpp
  *
  *    This is a simple test of Named Pipes that uses
  *    ACE_SPIPE_Acceptor and ACE_SPIPE_Connector classes. The test

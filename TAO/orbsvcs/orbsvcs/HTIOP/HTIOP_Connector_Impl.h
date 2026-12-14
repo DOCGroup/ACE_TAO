@@ -1,5 +1,5 @@
 /**
- *  @file   HTIOP_Connector_Impl.h
+ *  @file HTIOP_Connector_Impl.h
  *  @author Priyanka Gontla <gontla_p@ociweb.com>
  */
 

@@ -1,5 +1,5 @@
 /**
- *  @file    SOCK_Connector.h
+ *  @file SOCK_Connector.h
  *  @author Doug Schmidt <d.schmidt@vanderbilt.edu>
  */
 

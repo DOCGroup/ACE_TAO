@@ -1,5 +1,5 @@
 /**
- * @file    Versioned_Namespace.h
+ * @file Versioned_Namespace.h
  *
  * Versioned namespace support.
  *

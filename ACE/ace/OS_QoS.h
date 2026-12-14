@@ -1,5 +1,5 @@
 /**
- *  @file   OS_QoS.h
+ *  @file OS_QoS.h
  *
  *  @brief  Contains OS specific data structures for QoS networking.
  *

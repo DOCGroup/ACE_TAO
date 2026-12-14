@@ -1,5 +1,5 @@
 /**
- *  @file    Active_Object_Map.h
+ *  @file Active_Object_Map.h
  *  @author Irfan Pyarali
  */
 #ifndef TAO_ACTIVE_OBJECT_MAP_H

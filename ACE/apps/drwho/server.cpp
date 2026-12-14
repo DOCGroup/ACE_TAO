@@ -1,5 +1,5 @@
 /**
- *  @file    server.cpp
+ *  @file server.cpp
  *
  * Driver program for the server.  Note that it is easy to reuse the
  * server for other distributed programs.  Pretty much all that must

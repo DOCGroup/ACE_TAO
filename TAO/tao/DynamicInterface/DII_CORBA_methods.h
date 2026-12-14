@@ -1,5 +1,5 @@
 /**
- *  @file    DII_CORBA_methods.h
+ *  @file DII_CORBA_methods.h
  *
  *  Declarations of DII methods in the CORBA namespace.
  *

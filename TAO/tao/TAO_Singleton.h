@@ -1,5 +1,5 @@
 /**
- *  @file    TAO_Singleton.h
+ *  @file TAO_Singleton.h
  *
  *   Header file for the TAO-specific Singleton implementation.
  *   Based entirely on ace/Singleton.*.

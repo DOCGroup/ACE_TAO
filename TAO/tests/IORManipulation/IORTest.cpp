@@ -1,5 +1,5 @@
 /**
- * @file  IORTest.cpp
+ * @file IORTest.cpp
  *
  * This program tests the basic functionality of the IORManipulation
  * interface.

@@ -1,5 +1,5 @@
 /**
- *  @file    client.h
+ *  @file client.h
  *
  *  Contains classes that do the work of the client side of the Quoter Test
  *

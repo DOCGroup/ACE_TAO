@@ -1,5 +1,5 @@
 /**
- *  @file   OS_Memory.h
+ *  @file OS_Memory.h
  *  @author Doug Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Jesper S. M|ller<stophph@diku.dk>
  *  @author and a cast of thousands...

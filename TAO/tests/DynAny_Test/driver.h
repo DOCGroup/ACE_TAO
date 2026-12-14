@@ -1,5 +1,5 @@
 /**
- *  @file    driver.h
+ *  @file driver.h
  *
  *  Header file for the driver program.
  *

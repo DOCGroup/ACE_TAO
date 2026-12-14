@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_module.h
+ *  @file be_visitor_module.h
  *
  *  Concrete visitor for the Module class
  *

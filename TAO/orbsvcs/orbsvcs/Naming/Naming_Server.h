@@ -1,5 +1,5 @@
 /**
- *  @file    Naming_Server.h
+ *  @file Naming_Server.h
  *
  *    Implement wrappers useful to Naming Service servers.
  *

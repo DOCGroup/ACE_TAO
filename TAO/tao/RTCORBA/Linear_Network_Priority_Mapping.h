@@ -1,5 +1,5 @@
 /**
- *  @file   Linear_Network_Priority_Mapping.h
+ *  @file Linear_Network_Priority_Mapping.h
  *
  * Declares the Linear_Network_Priority_Mapping interface,
  *

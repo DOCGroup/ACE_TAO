@@ -1,5 +1,5 @@
 /**
- * @file    test_i.h
+ * @file test_i.h
  *
  * Implementation header for the "test" IDL interface for the
  * PortableInterceptor::Current test.

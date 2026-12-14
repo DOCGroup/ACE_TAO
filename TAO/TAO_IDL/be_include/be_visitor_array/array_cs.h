@@ -1,5 +1,5 @@
 /**
- *  @file    array_cs.h
+ *  @file array_cs.h
  *
  *  Visitors for generation of code for Arrays in client stubs.
  *

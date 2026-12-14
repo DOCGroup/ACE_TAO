@@ -1,5 +1,5 @@
 /**
- *  @file    any_op_ch.h
+ *  @file any_op_ch.h
  *
  *  Concrete visitor for the Typedef class
  *  This provides the code generation for the Any operators of the Typedef

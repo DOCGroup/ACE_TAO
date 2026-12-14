@@ -1,5 +1,5 @@
 /**
- *  @file    Pseudo_VarOut_T.h
+ *  @file Pseudo_VarOut_T.h
  *
  * @note This header should be included after all types to be passed
  * as template parameters to the TAO_Pseudo_{Var,Out}_T template

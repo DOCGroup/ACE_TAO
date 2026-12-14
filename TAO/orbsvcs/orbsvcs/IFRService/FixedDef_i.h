@@ -1,5 +1,5 @@
 /**
- *  @file    FixedDef_i.h
+ *  @file FixedDef_i.h
  *
  *  FixedDef servant class.
  *

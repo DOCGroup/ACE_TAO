@@ -1,5 +1,5 @@
 /**
- *  @file    SOCK_Acceptor_Test.cpp
+ *  @file SOCK_Acceptor_Test.cpp
  *
  *   This is a test of the @c ACE_SOCK_Acceptor class.
  *

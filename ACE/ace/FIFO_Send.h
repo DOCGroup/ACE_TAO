@@ -1,5 +1,5 @@
 /**
- *  @file    FIFO_Send.h
+ *  @file FIFO_Send.h
  *  @author Doug Schmidt
  */
 

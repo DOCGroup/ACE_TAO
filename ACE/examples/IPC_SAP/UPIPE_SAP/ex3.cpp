@@ -1,5 +1,5 @@
 /**
- *  @file   ex3.cpp
+ *  @file ex3.cpp
  *
  *  Example for using @c ACE_UPIPE_SAP and @c ACE_Thread for intra-process
  *  communication.  This example uses char buffers as input/output

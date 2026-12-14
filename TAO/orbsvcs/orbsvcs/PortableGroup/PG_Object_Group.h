@@ -1,5 +1,5 @@
 /**
- *  @file    PG_Object_Group.h
+ *  @file PG_Object_Group.h
  *
  *  Manage all information related to an object group.
  *  @note The above description is optimistic. The goal is to eventually

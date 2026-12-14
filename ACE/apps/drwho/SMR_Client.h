@@ -1,5 +1,5 @@
 /**
- *  @file    SMR_Client.h
+ *  @file SMR_Client.h
  *  @author Douglas C. Schmidt
  */
 

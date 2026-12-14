@@ -1,5 +1,5 @@
 /**
- *  @file    Grid_Client_i.h
+ *  @file Grid_Client_i.h
  *
  *  This class implements the interface calls for RMI.
  *

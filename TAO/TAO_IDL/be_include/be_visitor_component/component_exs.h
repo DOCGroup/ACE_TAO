@@ -1,5 +1,5 @@
 /**
- *  @file    component_exs.h
+ *  @file component_exs.h
  *
  *  Concrete visitor for the Component node.
  *  This provides for code generation in the exec impl source

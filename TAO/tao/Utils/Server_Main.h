@@ -1,5 +1,5 @@
 /**
- *  @file    Server_Main.h
+ *  @file Server_Main.h
  *
  *  Declares a generic object that acts as "main" for a CORBA server.
  *  @author Dale Wilson <wilson_d@ociweb.com>

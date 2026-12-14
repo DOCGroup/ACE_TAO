@@ -1,5 +1,5 @@
 /**
- *  @file    childbirth_time.cpp
+ *  @file childbirth_time.cpp
  *
  * This program is used to measure various child-creation mechanisms
  * on various platforms.  By default, the program measure the time

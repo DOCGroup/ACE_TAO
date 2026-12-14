@@ -1,5 +1,5 @@
 /**
- *  @file    be_visitor_valuetype_fwd.h
+ *  @file be_visitor_valuetype_fwd.h
  *
  *  Concrete visitor for the valuetype_fwd class
  *

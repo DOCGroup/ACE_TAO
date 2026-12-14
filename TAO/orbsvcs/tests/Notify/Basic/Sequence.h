@@ -1,5 +1,5 @@
 /**
- *  @file   Sequence.h
+ *  @file Sequence.h
  *
  * Test Sequence support in Notification.
  *

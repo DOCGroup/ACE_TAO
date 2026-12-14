@@ -1,5 +1,5 @@
 /**
- *  @file    FT_PG_Object_Group_Storable.h
+ *  @file FT_PG_Object_Group_Storable.h
  *
  *
  * Contains declaration for class FT_PG_Object_Group_Storable.

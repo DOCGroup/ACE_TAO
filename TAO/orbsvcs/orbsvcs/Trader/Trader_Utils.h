@@ -1,5 +1,5 @@
 /**
- *  @file    Trader_Utils.h
+ *  @file Trader_Utils.h
  *  @author Seth Widoff <sbw1@cs.wustl.edu>
  */
 

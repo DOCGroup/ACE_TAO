@@ -1,5 +1,5 @@
 /**
- *  @file    UTF16_UCS2_Translator.cpp
+ *  @file UTF16_UCS2_Translator.cpp
  *
  *  Defines the arrays required to convert between UCS-2, a 2 byte wide char
  *  codeset, and UCS-16, aka unicode, a 2-byte codeset. As a bit-pattern

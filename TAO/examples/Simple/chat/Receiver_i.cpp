@@ -1,5 +1,5 @@
 /**
- *  @file    Receiver_i.cpp
+ *  @file Receiver_i.cpp
  *
  *  Implements the Receiver_i class, which is used by the chat client.
  *

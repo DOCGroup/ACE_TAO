@@ -1,5 +1,5 @@
 /**
- *  @file    DIOP_Acceptor.h
+ *  @file DIOP_Acceptor.h
  *
  *  DIOP specific acceptor processing
  *

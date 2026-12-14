@@ -1,5 +1,5 @@
 /**
- *  @file   ZlibCompressor.h
+ *  @file ZlibCompressor.h
  *
  *  See http://www.zlib.net/manual.html for the zlib interface itself
  *

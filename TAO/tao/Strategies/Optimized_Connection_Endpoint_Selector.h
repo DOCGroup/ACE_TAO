@@ -1,5 +1,5 @@
 /**
- *  @file   Optimized_Connection_Endpoint_Selector.h
+ *  @file Optimized_Connection_Endpoint_Selector.h
  *
  * Strategies for selecting profile/endpoint from an IOR for making an
  * invocation.

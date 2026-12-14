@@ -1,5 +1,5 @@
 /**
- *  @file    os_unistd.h
+ *  @file os_unistd.h
  *
  *  standard symbolic constants and types
  *

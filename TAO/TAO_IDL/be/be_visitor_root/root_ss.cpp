@@ -1,5 +1,5 @@
 /**
- *  @file    root_ss.cpp
+ *  @file root_ss.cpp
  *
  *  Visitor generating code for the Root in the server skeletons file
  *

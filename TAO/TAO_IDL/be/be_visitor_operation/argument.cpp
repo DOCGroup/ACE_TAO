@@ -1,5 +1,5 @@
 /**
- *  @file    argument.cpp
+ *  @file argument.cpp
  *
  *  Visitor that calls the visitor for arguments.
  *

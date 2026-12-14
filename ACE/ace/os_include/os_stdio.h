@@ -1,5 +1,5 @@
 /**
- *  @file    os_stdio.h
+ *  @file os_stdio.h
  *
  *  standard buffered input/output
  *

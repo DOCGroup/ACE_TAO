@@ -1,5 +1,5 @@
 /**
- *  @file    ami_handler_reply_stub_operation_cs.h
+ *  @file ami_handler_reply_stub_operation_cs.h
  *
  *  Visitor for generating code skelton code for IDL operations
  *  of AMI Reply Handlers.

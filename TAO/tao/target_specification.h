@@ -1,5 +1,5 @@
 /**
- *  @file    target_specification.h
+ *  @file target_specification.h
  *
  *  A class that encapsulates the target identification details.
  *

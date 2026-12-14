@@ -1,5 +1,5 @@
 /**
- *  @file    Log_Record.h
+ *  @file Log_Record.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

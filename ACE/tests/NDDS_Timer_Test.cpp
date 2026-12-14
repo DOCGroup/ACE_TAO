@@ -1,5 +1,5 @@
 /**
- *  @file    NDDS_Timer_Test.cpp
+ *  @file NDDS_Timer_Test.cpp
  *
  *  Simple test of NDDS_Timer. Copied from NDDS_Timer_Test.
  *

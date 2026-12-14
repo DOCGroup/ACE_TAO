@@ -1,5 +1,5 @@
 /**
- *  @file     miopconf.h
+ *  @file miopconf.h
  *
  *  Build configuration file.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    Magazine.h
+ *  @file Magazine.h
  *
  *  Abstract class whose methods are implemented by the derived
  *  classes.

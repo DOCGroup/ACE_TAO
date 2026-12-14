@@ -1,5 +1,5 @@
 /**
- *  @file   amh_rh_ss.h
+ *  @file amh_rh_ss.h
  *
  *  Specialized visitor for AMH-ResponseHandler that generates code for the
  *  RH in the skeleton source file

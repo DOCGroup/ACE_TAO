@@ -1,5 +1,5 @@
 /**
- *  @file   Log_Flush_Handler.h
+ *  @file Log_Flush_Handler.h
  */
 
 #ifndef TAO_TLS_FLUSH_HANDLER_H

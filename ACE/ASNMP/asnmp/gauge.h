@@ -1,7 +1,7 @@
 #ifndef GAUGE_
 #define GAUGE_
 /**
- *  @file    gauge.h
+ *  @file gauge.h
  *
  *  Class definition for SMI Gauge32 class.
  *  This class currently does not behave as defined by the abstract model

@@ -1,5 +1,5 @@
 /**
- *  @file    Collocation_Tester.h
+ *  @file Collocation_Tester.h
  *
  *   This file contains the class that tests the TAO's collocation
  *   mechanism.

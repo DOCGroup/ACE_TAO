@@ -1,5 +1,5 @@
 /**
- *  @file    String_TypeCode_Traits.h
+ *  @file String_TypeCode_Traits.h
  *
  *  Header file for bound
  *    @c tk_string,

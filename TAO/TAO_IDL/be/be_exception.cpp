@@ -1,5 +1,5 @@
 /**
- *  @file    be_exception.cpp
+ *  @file be_exception.cpp
  *
  *  Extension of class AST_Exception that provides additional means for C++
  *  mapping of an interface.

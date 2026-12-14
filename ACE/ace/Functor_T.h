@@ -1,5 +1,5 @@
 /**
- *  @file    Functor_T.h
+ *  @file Functor_T.h
  *
  *   Templatized classes for implementing function objects that are
  *   used in various places in ACE.  There are currently two major

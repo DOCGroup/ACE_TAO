@@ -1,5 +1,5 @@
 /**
- *  @file     RT_PolicyFactory.h
+ *  @file RT_PolicyFactory.h
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  *  @author  Ossama Othman <ossama@uci.edu>
  */

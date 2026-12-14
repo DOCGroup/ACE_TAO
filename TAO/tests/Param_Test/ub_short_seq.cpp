@@ -1,5 +1,5 @@
 /**
- *  @file    ub_short_seq.cpp
+ *  @file ub_short_seq.cpp
  *
  *  tests unbounded short sequences
  *

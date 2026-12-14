@@ -1,5 +1,5 @@
 /**
- *  @file    os_ctype.h
+ *  @file os_ctype.h
  *
  *  character types
  *

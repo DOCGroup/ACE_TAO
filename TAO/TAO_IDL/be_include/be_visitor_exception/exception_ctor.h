@@ -1,5 +1,5 @@
 /**
- *  @file    exception_ctor.h
+ *  @file exception_ctor.h
  *
  *  Visitor for Exceptions.
  *  For code generation for the special constructor for exceptions

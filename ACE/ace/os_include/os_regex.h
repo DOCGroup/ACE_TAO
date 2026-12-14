@@ -1,5 +1,5 @@
 /**
- *  @file    os_regex.h
+ *  @file os_regex.h
  *
  *  regular expression matching types
  *

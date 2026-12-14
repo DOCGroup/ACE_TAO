@@ -1,5 +1,5 @@
 /**
- *  @file    Options.h
+ *  @file Options.h
  *
  *   Options is an Singleton for blobby
  *

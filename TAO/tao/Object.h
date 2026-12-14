@@ -1,5 +1,5 @@
 /**
- *  @file    Object.h
+ *  @file Object.h
  *
  *   A "Object" is an entity that can be the target of an invocation
  *   using an ORB.  All CORBA objects provide this functionality.

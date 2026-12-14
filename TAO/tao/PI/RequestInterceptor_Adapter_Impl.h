@@ -1,5 +1,5 @@
 /**
- *  @file    RequestInterceptor_Adapter_Impl.h
+ *  @file RequestInterceptor_Adapter_Impl.h
  */
 
 #ifndef TAO_REQUEST_INTERCEPTOR_ADAPTER_IMPL_H

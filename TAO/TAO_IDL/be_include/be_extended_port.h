@@ -1,5 +1,5 @@
 /**
- *  @file    be_extended_port.h
+ *  @file be_extended_port.h
  *
  *  Extension of class AST_Extended_Port for C++ code generation.
  *

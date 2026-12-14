@@ -1,5 +1,5 @@
 /**
- *  @file    Default_Acceptor_Filter.h
+ *  @file Default_Acceptor_Filter.h
  *
  *  Default strategy for populating mprofile
  *

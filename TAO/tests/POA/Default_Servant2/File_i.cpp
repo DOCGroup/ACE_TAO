@@ -1,5 +1,5 @@
 /**
- *  @file     File_i.cpp
+ *  @file File_i.cpp
  *
  *    Implementation of the File IDL module and the interfaces
  *    Descriptor and System in it.

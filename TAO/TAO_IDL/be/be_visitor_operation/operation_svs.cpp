@@ -1,5 +1,5 @@
 /**
- *  @file    operation_svs.cpp
+ *  @file operation_svs.cpp
  *
  *  Visitor generating code for Operation in the CIAO servants file.
  *

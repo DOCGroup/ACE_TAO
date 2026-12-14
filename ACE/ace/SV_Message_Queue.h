@@ -1,5 +1,5 @@
 /**
- *  @file    SV_Message_Queue.h
+ *  @file SV_Message_Queue.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

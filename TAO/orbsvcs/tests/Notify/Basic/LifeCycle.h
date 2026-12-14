@@ -1,5 +1,5 @@
 /**
- *  @file   LifeCycle.h
+ *  @file LifeCycle.h
  *
  * Test to check it ec and admin objects are destroyed.
  *

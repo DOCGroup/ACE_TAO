@@ -1,5 +1,5 @@
 /**
- *  @file    ub_array_seq.cpp
+ *  @file ub_array_seq.cpp
  *
  *  tests unbounded array sequences
  *

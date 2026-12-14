@@ -1,5 +1,5 @@
 /**
- *  @file    RefCount_Policy_Traits.h
+ *  @file RefCount_Policy_Traits.h
  *
  *  Header file for TAO's reference count policy (unrelated to CORBA
  *  policies) traits.

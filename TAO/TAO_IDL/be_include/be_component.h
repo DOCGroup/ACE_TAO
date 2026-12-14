@@ -1,5 +1,5 @@
 /**
- *  @file    be_component.h
+ *  @file be_component.h
  *
  *  Extension of class AST_Component that provides additional means for C++
  *  mapping of an interface.

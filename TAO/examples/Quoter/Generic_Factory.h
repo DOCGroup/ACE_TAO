@@ -1,5 +1,5 @@
 /**
- *  @file    Generic_Factory.h
+ *  @file Generic_Factory.h
  *
  *  A generic factory, customized for the use with the Quoter example.
  *

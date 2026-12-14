@@ -1,5 +1,5 @@
 /**
- *  @file    ast_visitor_reifying.h
+ *  @file ast_visitor_reifying.h
  *
  *  This visitor visits an AST_Param_Holder, finds the corresponding
  *  template argument, looks up or creates the type, and stores

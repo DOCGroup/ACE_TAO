@@ -1,5 +1,5 @@
 /**
- *  @file    connector_dds_exs.h
+ *  @file connector_dds_exs.h
  *
  *  Concrete visitor for the DDS Connector node.
  *  This provides for code generation in the exec impl source.

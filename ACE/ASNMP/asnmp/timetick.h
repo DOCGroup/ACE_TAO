@@ -1,7 +1,7 @@
 #ifndef TIMETICKS_
 #define TIMETICKS_
 /**
- *  @file     timetick.h
+ *  @file timetick.h
  *
  * Class definition for SMI Timeticks class.
  *

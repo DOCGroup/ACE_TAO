@@ -1,5 +1,5 @@
 /**
- *  @file    test_dynsequence.cpp
+ *  @file test_dynsequence.cpp
  *
  *  Implementation of the simple DynSequence test
  *

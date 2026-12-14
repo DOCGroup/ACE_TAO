@@ -1,5 +1,5 @@
 /**
- *  @file    CDR_Test.cpp
+ *  @file CDR_Test.cpp
  *
  *  Checks the functionality of the ACE CDR streams.
  *

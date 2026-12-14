@@ -1,5 +1,5 @@
 /**
- *  @file    amh_ch.h
+ *  @file amh_ch.h
  *
  *  Concrete visitor for the AMH-RH Interface node.
  *  This one provides code generation for interfaces in the client

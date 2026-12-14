@@ -1,5 +1,5 @@
 /**
- *  @file    System_Time.h
+ *  @file System_Time.h
  *  @author Prashant Jain
  *  @author Tim H. Harrison
  *  @author Douglas C. Schmidt

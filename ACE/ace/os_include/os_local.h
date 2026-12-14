@@ -1,5 +1,5 @@
 /**
- *  @file    os_local.h
+ *  @file os_local.h
  *
  *  category macros
  *

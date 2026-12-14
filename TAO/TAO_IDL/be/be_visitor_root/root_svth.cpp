@@ -1,5 +1,5 @@
 /**
- *  @file    root_svth.cpp
+ *  @file root_svth.cpp
  *
  *  Visitor generating code for Root in the CIAO template servant header
  *

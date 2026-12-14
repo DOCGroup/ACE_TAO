@@ -1,5 +1,5 @@
 /**
- *  @file    SSLIOP_Accept_Strategy.h
+ *  @file SSLIOP_Accept_Strategy.h
  *
  *  IIOP/SSL specific accept strategy
  *

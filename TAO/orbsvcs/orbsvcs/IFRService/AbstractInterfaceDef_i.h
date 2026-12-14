@@ -1,5 +1,5 @@
 /**
- *  @file    AbstractInterfaceDef_i.h
+ *  @file AbstractInterfaceDef_i.h
  *
  *  AbstractInterfaceDef servant class.
  *

@@ -1,5 +1,5 @@
 /**
- *  @file    var_struct.h
+ *  @file var_struct.h
  *
  *   Tests variable sized structures
  *

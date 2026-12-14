@@ -1,5 +1,5 @@
 /**
- *  @file    Dirent_Selector.h
+ *  @file Dirent_Selector.h
  *
  *  Define a portable C++ interface to the @c ACE_OS::scandir method.
  *
