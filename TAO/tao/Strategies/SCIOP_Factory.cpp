@@ -7,7 +7,7 @@
 
 #include "tao/IOPC.h"
 
-static const char prefix_[] = "sciop";
+static char const prefix_[] = "sciop";
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -23,7 +23,7 @@ TAO_SCIOP_Protocol_Factory::match_prefix (const ACE_CString &prefix)
   return (ACE_OS::strcasecmp (prefix.c_str (), ::prefix_) == 0);
 }
 
-const char *
+char const *
 TAO_SCIOP_Protocol_Factory::prefix () const
 {
   return ::prefix_;

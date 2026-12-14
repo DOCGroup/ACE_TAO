@@ -80,7 +80,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                             "Error - the remote call succeeded which is bloody miraculous given that no server is running !!\n"),
                             1);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       if (ClientRequest_Interceptor::success_flag_)
         {

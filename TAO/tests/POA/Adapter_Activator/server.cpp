@@ -51,7 +51,7 @@ public:
                      CORBA::ORB_ptr orb);
 
   CORBA::Boolean unknown_adapter (PortableServer::POA_ptr parent,
-                                  const char *name);
+                                  char const *name);
 
   CORBA::PolicyList first_poa_policies_;
   CORBA::PolicyList second_poa_policies_;
@@ -70,7 +70,7 @@ Adapter_Activator::Adapter_Activator (PortableServer::POAManager_ptr poa_manager
 
 CORBA::Boolean
 Adapter_Activator::unknown_adapter (PortableServer::POA_ptr parent,
-                                    const char *name)
+                                    char const *name)
 {
   if (ACE_OS::strcmp (name, "firstPOA") == 0)
     {
@@ -169,9 +169,9 @@ parse_args (int argc, ACE_TCHAR **argv)
 }
 
 static int
-write_iors_to_file (const char *first_ior,
-                    const char *second_ior,
-                    const char *third_ior)
+write_iors_to_file (char const *first_ior,
+                    char const *second_ior,
+                    char const *third_ior)
 {
   char ior_output_file_1[BUFSIZ];
   char ior_output_file_2[BUFSIZ];
@@ -362,7 +362,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

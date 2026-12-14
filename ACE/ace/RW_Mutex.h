@@ -37,7 +37,7 @@ class ACE_Export ACE_RW_Mutex
 public:
   /// Initialize a readers/writer lock.
   ACE_RW_Mutex (int type = USYNC_THREAD,
-                const ACE_TCHAR *name = nullptr,
+                ACE_TCHAR const *name = nullptr,
                 void *arg = nullptr);
 
   /// Implicitly destroy a readers/writer lock
@@ -100,7 +100,7 @@ public:
   int release ();
 
   /// Return the underlying lock.
-  const ACE_rwlock_t &lock () const;
+  ACE_rwlock_t const &lock () const;
 
   /// Dump the state of an object.
   void dump () const;

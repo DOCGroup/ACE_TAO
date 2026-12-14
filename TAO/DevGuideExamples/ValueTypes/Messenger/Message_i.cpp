@@ -16,18 +16,18 @@ MessageImpl::~MessageImpl()
 
 MessageImpl::MessageImpl
 (Message::AddrList &address,
- const char* user,
- const char* subject,
- const char* txt
+ char const* user,
+ char const* subject,
+ char const* txt
  ) : OBV_Message(address, user, subject, txt)
 {
 }
 
 MessageImpl::MessageImpl
-(const char* address,
- const char* user,
- const char* subject,
- const char* txt
+(char const* address,
+ char const* user,
+ char const* subject,
+ char const* txt
  ) : OBV_Message(Message::AddrList(), user, subject, txt)
 {
   addAddress(address);
@@ -54,7 +54,7 @@ Message::AddrList* MessageImpl::getAddresses() {
   return new AddrList(addrs_());
 }
 
-void MessageImpl::addAddress(const char* s) {
+void MessageImpl::addAddress(char const* s) {
   AddrList& al = addrs_();
   CORBA::ULong idx = al.length();
   al.length(idx + 1);
@@ -64,21 +64,21 @@ void MessageImpl::addAddress(const char* s) {
 char* MessageImpl::user() {
   return CORBA::string_dup(user_());
 }
-void MessageImpl::user(const char* s) {
+void MessageImpl::user(char const* s) {
   user_(s);
 }
 
 char* MessageImpl::subject() {
   return CORBA::string_dup(subject_());
 }
-void MessageImpl::subject(const char* s) {
+void MessageImpl::subject(char const* s) {
   subject_(s);
 }
 
 char* MessageImpl::text() {
   return CORBA::string_dup(text_());
 }
-void MessageImpl::text(const char* s) {
+void MessageImpl::text(char const* s) {
   text_(s);
 }
 

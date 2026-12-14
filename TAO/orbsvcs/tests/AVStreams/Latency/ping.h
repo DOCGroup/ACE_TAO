@@ -34,7 +34,7 @@ class Ping_Recv : public TAO_FlowConsumer
 public:
   Ping_Recv ();
 
-  int get_callback (const char *flowname,
+  int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
 private:
@@ -59,7 +59,7 @@ class Pong_Send : public TAO_FlowProducer
 {
 public:
   Pong_Send ();
-  int get_callback (const char *flowname,
+  int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 };
 

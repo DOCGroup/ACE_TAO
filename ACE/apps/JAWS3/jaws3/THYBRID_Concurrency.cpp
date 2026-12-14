@@ -18,7 +18,7 @@ JAWS_THYBRID_Concurrency::JAWS_THYBRID_Concurrency ()
   , shutdown_task_ (0)
   , error_ (0)
 {
-  const char *value;
+  char const *value;
 
   value = JAWS_Options::instance ()->getenv ("JAWS_MIN_THYBRID_THREADS");
   if (value != 0)

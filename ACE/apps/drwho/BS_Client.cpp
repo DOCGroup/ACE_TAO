@@ -43,7 +43,7 @@ BS_Client::BS_Client ()
 // binary search.
 
 Protocol_Record *
-BS_Client::insert (const char *key_name, int)
+BS_Client::insert (char const *key_name, int)
 {
 #if 0
   Protocol_Record *pr = (Protocol_Record *)

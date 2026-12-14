@@ -39,7 +39,7 @@ Client_Task::svc ()
 
            hello->shutdown ();
         }
-      catch (const CORBA::INTERNAL&)
+      catch (CORBA::INTERNAL const&)
         {
           exception = true;
           ACE_DEBUG ((LM_DEBUG, "OK: Client_Task Expected exception received\n"));
@@ -47,7 +47,7 @@ Client_Task::svc ()
           return 0;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught:");
       return 1;

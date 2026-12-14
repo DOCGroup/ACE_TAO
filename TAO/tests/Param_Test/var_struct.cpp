@@ -33,7 +33,7 @@ Test_Var_Struct::~Test_Var_Struct ()
   // (rather than pointers to objects)
 }
 
-const char *
+char const *
 Test_Var_Struct::opname () const
 {
   return this->opname_;
@@ -50,7 +50,7 @@ Test_Var_Struct::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  const Param_Test::Var_Struct *tmp = 0;
+  Param_Test::Var_Struct const *tmp = 0;
   req->return_value () >>= tmp;
   this->ret_ = new Param_Test::Var_Struct (*tmp);
 
@@ -131,7 +131,7 @@ Test_Var_Struct::run_sii_test (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Var_Struct::run_sii_test\n");
     }
@@ -214,7 +214,7 @@ Test_Var_Struct::print_values ()
                   "Element #%d\n"
                   "in.seq : %C\n",
                   i,
-                  (this->in_.seq[i]? (const char *)this->in_.seq[i]:"<nul>")));
+                  (this->in_.seq[i]? (char const *)this->in_.seq[i]:"<nul>")));
     }
   ACE_DEBUG ((LM_DEBUG, "\n*=*=*=*=*=*=*=*=*=*=\n"));
   for (i=0; this->inout_.ptr () && (i < this->inout_->seq.length ()); i++)
@@ -223,7 +223,7 @@ Test_Var_Struct::print_values ()
                   "Element #%d\n"
                   "inout : %C\n",
                   i,
-                  (this->inout_->seq[i]? (const char *)this->inout_->seq[i]:"<nul>")));
+                  (this->inout_->seq[i]? (char const *)this->inout_->seq[i]:"<nul>")));
     }
   if (!this->inout_.ptr ())
     ACE_DEBUG ((LM_DEBUG, "\ninout struct does not exist\n"));
@@ -234,7 +234,7 @@ Test_Var_Struct::print_values ()
                   "Element #%d\n"
                   "in : %C\n",
                   i,
-                  (this->out_->seq[i]? (const char *)this->out_->seq[i]:"<nul>")));
+                  (this->out_->seq[i]? (char const *)this->out_->seq[i]:"<nul>")));
     }
   if (!this->out_.ptr ())
     ACE_DEBUG ((LM_DEBUG, "\nout struct is NUL\n"));
@@ -245,7 +245,7 @@ Test_Var_Struct::print_values ()
                   "Element #%d\n"
                   "in : %C\n",
                   i,
-                  (this->ret_->seq[i]? (const char *)this->ret_->seq[i]:"<nul>")));
+                  (this->ret_->seq[i]? (char const *)this->ret_->seq[i]:"<nul>")));
     }
   if (!this->ret_.ptr ())
     ACE_DEBUG ((LM_DEBUG, "\nret struct is NUL\n"));

@@ -86,7 +86,7 @@ TAO_Queued_Message::push_front (TAO_Queued_Message *&head,
 }
 
 bool
-TAO_Queued_Message::is_expired (const ACE_Time_Value &) const
+TAO_Queued_Message::is_expired (ACE_Time_Value const &) const
 {
   return false;
 }

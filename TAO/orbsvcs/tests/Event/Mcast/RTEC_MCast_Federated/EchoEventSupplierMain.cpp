@@ -38,9 +38,9 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     // Initialize the ORB.
     CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);
 
-    const ACE_TCHAR *ecname = ACE_TEXT ("EventService");
-    const ACE_TCHAR *address = ACE_TEXT ("localhost");
-    const ACE_TCHAR *iorfile = 0;
+    ACE_TCHAR const *ecname = ACE_TEXT ("EventService");
+    ACE_TCHAR const *address = ACE_TEXT ("localhost");
+    ACE_TCHAR const *iorfile = 0;
     u_short port = 12345;
     u_short listenport = 12345;
 
@@ -222,7 +222,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 #if !defined (TAO_LACKS_EVENT_CHANNEL_ANY)
     // Initialize data fields in event.
-    const CORBA::String_var eventData =
+    CORBA::String_var const eventData =
       CORBA::string_dup (ACE_TEXT_ALWAYS_CHAR (ecname));
 
     event[0].data.any_value <<= eventData;
@@ -257,7 +257,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     orb->destroy();
     return 0;
   }
-  catch (const CORBA::Exception& exc)
+  catch (CORBA::Exception const& exc)
   {
     ACE_ERROR ((LM_ERROR,
     "Caught CORBA::Exception\n%C (%C)\n",

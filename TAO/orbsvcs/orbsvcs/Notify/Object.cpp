@@ -88,7 +88,7 @@ TAO_Notify_Object::deactivate ()
   {
     this->poa_->deactivate (this->id_);
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     // Do not propagate any exceptions
     if (TAO_debug_level > 2)
@@ -157,7 +157,7 @@ TAO_Notify_Object::destroy_proxy_poa ()
       }
       this->proxy_poa_ = nullptr;
     }
-    catch (const CORBA::Exception& ex)
+    catch (CORBA::Exception const& ex)
     {
       if (TAO_debug_level > 2)
         ex._tao_print_exception ("Proxy shutdown error (%P|%t)\n");
@@ -183,7 +183,7 @@ TAO_Notify_Object::destroy_object_poa ()
       }
       this->object_poa_ = nullptr;
     }
-    catch (const CORBA::Exception& ex)
+    catch (CORBA::Exception const& ex)
     {
       if (TAO_debug_level > 2)
         ex._tao_print_exception ("Proxy shutdown error (%P|%t)\n");
@@ -239,7 +239,7 @@ TAO_Notify_Object::set_poa (TAO_Notify_POA_Helper* poa)
 }
 
 void
-TAO_Notify_Object::set_qos (const CosNotification::QoSProperties & qos)
+TAO_Notify_Object::set_qos (CosNotification::QoSProperties const & qos)
 {
   CosNotification::PropertyErrorSeq err_seq;
 
@@ -295,7 +295,7 @@ TAO_Notify_Object::get_qos ()
 
 bool
 TAO_Notify_Object::find_qos_property_value (
-  const char * name,
+  char const * name,
   CosNotification::PropertyValue & value) const
 {
   // qos_properties_ is essentially a map and the find() method returns
@@ -305,7 +305,7 @@ TAO_Notify_Object::find_qos_property_value (
 
 
 void
-TAO_Notify_Object::qos_changed (const TAO_Notify_QoSProperties& /*qos_properties*/)
+TAO_Notify_Object::qos_changed (TAO_Notify_QoSProperties const& /*qos_properties*/)
 {
   // NOP.
 }
@@ -320,7 +320,7 @@ TAO_Notify_Object::timer ()
 namespace
 {
   template<class T>
-  void add_qos_attr(TAO_Notify::NVPList& attrs, const T& prop)
+  void add_qos_attr(TAO_Notify::NVPList& attrs, T const& prop)
   {
     if (prop.is_valid())
     {
@@ -342,7 +342,7 @@ TAO_Notify_Object::save_attrs (TAO_Notify::NVPList& attrs)
 }
 
 void
-TAO_Notify_Object::load_attrs(const TAO_Notify::NVPList& attrs)
+TAO_Notify_Object::load_attrs(TAO_Notify::NVPList const& attrs)
 {
   attrs.load (this->qos_properties_.event_reliability ());
   attrs.load (this->qos_properties_.connection_reliability ());

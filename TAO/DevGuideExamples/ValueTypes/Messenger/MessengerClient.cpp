@@ -3,7 +3,7 @@
 #include <iostream>
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior = ACE_TEXT ("file://server.ior");
+ACE_TCHAR const *ior = ACE_TEXT ("file://server.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -61,7 +61,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR* argv[]) {
     }
 
     orb->destroy();
-  } catch(const CORBA::Exception& e) {
+  } catch(CORBA::Exception const& e) {
     std::cerr << e << std::endl;
     return 1;
   }

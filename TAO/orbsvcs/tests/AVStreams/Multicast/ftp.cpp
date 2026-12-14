@@ -57,7 +57,7 @@ FTP_Client_Callback::handle_timeout (void *)
                   TAO_AV_CORE::instance ()->orb ()->shutdown (0);
                   return 0;
                 }
-              catch (const CORBA::Exception& ex)
+              catch (CORBA::Exception const& ex)
                 {
                   ex._tao_print_exception (
                     "FTP_Client_Callback::handle_timeout\n");
@@ -80,7 +80,7 @@ FTP_Client_Callback::handle_timeout (void *)
 }
 
 int
-FTP_Client_StreamEndPoint::get_callback (const char *,
+FTP_Client_StreamEndPoint::get_callback (char const *,
                                          TAO_AV_Callback *&callback)
 {
   ACE_NEW_RETURN (this->callback_,
@@ -91,7 +91,7 @@ FTP_Client_StreamEndPoint::get_callback (const char *,
 }
 
 int
-FTP_Client_StreamEndPoint::set_protocol_object (const char *flowname,
+FTP_Client_StreamEndPoint::set_protocol_object (char const *flowname,
                                                 TAO_AV_Protocol_Object *object)
 {
   this->callback_->set_protocol_object (object);
@@ -179,7 +179,7 @@ Client::Client ()
 
 
 int
-Client::bind_to_server (const char *name)
+Client::bind_to_server (char const *name)
 {
   try
     {
@@ -199,7 +199,7 @@ Client::bind_to_server (const char *name)
                            name),
                           -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Client::bind_to_server\n");
       return -1;
@@ -312,7 +312,7 @@ Client::run ()
 
       ACE_DEBUG ((LM_DEBUG, "Exited the TAO_AV_Core::run\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Client::run");
       return -1;
@@ -344,7 +344,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       if (result < 0)
         ACE_ERROR_RETURN ((LM_ERROR,"client::run failed\n"),1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
 
     {
       ex._tao_print_exception ("Client Failed\n");

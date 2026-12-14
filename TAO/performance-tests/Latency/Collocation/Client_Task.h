@@ -24,7 +24,7 @@ public:
   int svc ();
 
 private:
-  const int niterations;
+  int const niterations;
   Test::Roundtrip_var remote_ref_;
 };
 

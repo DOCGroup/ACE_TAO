@@ -143,7 +143,7 @@ class ACE_Wide_To_Ascii
 {
 public:
   /// Constructor must take a wchar string.
-  ACE_Wide_To_Ascii (const wchar_t *s);
+  ACE_Wide_To_Ascii (wchar_t const *s);
 
   /// Destructor will free up the memory.
   ~ACE_Wide_To_Ascii ();
@@ -181,7 +181,7 @@ class ACE_Ascii_To_Wide
 {
 public:
   /// Constructor must take a wchar string.
-  ACE_Ascii_To_Wide (const char *s);
+  ACE_Ascii_To_Wide (char const *s);
 
   /// Destructor will free up the memory.
   ~ACE_Ascii_To_Wide ();
@@ -190,7 +190,7 @@ public:
   wchar_t *wchar_rep ();
 
   /// Converts an char string to unicode/wide and returns a new string.
-  static wchar_t *convert (const char *str);
+  static wchar_t *convert (char const *str);
 
 private:
   /// Internal pointer to the converted string.

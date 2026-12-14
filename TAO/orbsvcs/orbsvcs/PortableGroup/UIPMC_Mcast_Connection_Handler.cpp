@@ -71,26 +71,26 @@ TAO_UIPMC_Mcast_Connection_Handler::~TAO_UIPMC_Mcast_Connection_Handler ()
     }
 }
 
-const ACE_INET_Addr &
+ACE_INET_Addr const &
 TAO_UIPMC_Mcast_Connection_Handler::addr () const
 {
   return this->addr_;
 }
 
 void
-TAO_UIPMC_Mcast_Connection_Handler::addr (const ACE_INET_Addr &addr)
+TAO_UIPMC_Mcast_Connection_Handler::addr (ACE_INET_Addr const &addr)
 {
   this->addr_ = addr;
 }
 
-const ACE_INET_Addr &
+ACE_INET_Addr const &
 TAO_UIPMC_Mcast_Connection_Handler::local_addr () const
 {
   return this->local_addr_;
 }
 
 void
-TAO_UIPMC_Mcast_Connection_Handler::local_addr (const ACE_INET_Addr &addr)
+TAO_UIPMC_Mcast_Connection_Handler::local_addr (ACE_INET_Addr const &addr)
 {
   this->local_addr_ = addr;
 }
@@ -273,8 +273,8 @@ TAO_UIPMC_Mcast_Connection_Handler::handle_output (ACE_HANDLE handle)
 
 int
 TAO_UIPMC_Mcast_Connection_Handler::handle_timeout (
-  const ACE_Time_Value &,
-  const void *)
+  ACE_Time_Value const &,
+  void const *)
 {
   // Using this to ensure this instance will be deleted (if necessary)
   // only after reset_state(). Without this, when this refcount==1 -
@@ -343,7 +343,7 @@ TAO_UIPMC_Mcast_Connection_Handler::add_transport_to_cache ()
 
 int
 TAO_UIPMC_Mcast_Connection_Handler::handle_write_ready
-  (const ACE_Time_Value *t)
+  (ACE_Time_Value const *t)
 {
   return ACE::handle_write_ready (this->peer ().get_handle (), t);
 }
@@ -355,7 +355,7 @@ TAO_UIPMC_Mcast_Connection_Handler::listen_on_all(bool value)
 }
 
 void
-TAO_UIPMC_Mcast_Connection_Handler::listener_interfaces (const char *value)
+TAO_UIPMC_Mcast_Connection_Handler::listener_interfaces (char const *value)
 {
   this->listener_interfaces_ = value;
 }

@@ -19,29 +19,29 @@ public:
   /**
    * Receive notification of character data.
    */
-  virtual void characters (const ACEXML_Char *ch,
+  virtual void characters (ACEXML_Char const *ch,
                            size_t start,
                            size_t length);
 
-  const ACEXML_Char *get_test_string ()
+  ACEXML_Char const *get_test_string ()
     { return Basic_Content_Tester::test_string_; }
 
 private:
-  static const ACEXML_Char *test_string_;
+  static ACEXML_Char const *test_string_;
 };
 
-const ACEXML_Char * Basic_Content_Tester::test_string_ =
+ACEXML_Char const * Basic_Content_Tester::test_string_ =
   ACE_TEXT ("<?xml version=\"1.0\"?>")
   ACE_TEXT ("<translation type=\"unfinished\">Example\n")
   ACE_TEXT ("d&apos;internationalisation</translation>");
 
 void
-Basic_Content_Tester::characters (const ACEXML_Char *ch,
+Basic_Content_Tester::characters (ACEXML_Char const *ch,
                                   size_t start,
                                   size_t length)
 {
   static bool already_called = false;
-  static const ACEXML_Char *expect =
+  static ACEXML_Char const *expect =
     ACE_TEXT ("Example\nd'internationalisation");
 
   if (already_called)
@@ -85,7 +85,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
                        0);
     parser.parse (&input);
   }
-  catch (const ACEXML_SAXException& ex)
+  catch (ACEXML_SAXException const& ex)
   {
     ex.print();
     status = 1;

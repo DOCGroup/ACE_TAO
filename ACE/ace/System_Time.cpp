@@ -11,7 +11,7 @@
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-ACE_System_Time::ACE_System_Time (const ACE_TCHAR *poolname)
+ACE_System_Time::ACE_System_Time (ACE_TCHAR const *poolname)
   : shmem_ (nullptr)
   , delta_time_ (nullptr)
 {

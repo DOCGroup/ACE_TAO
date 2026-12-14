@@ -22,7 +22,7 @@ Connection_Manager::init (CORBA::ORB_ptr orb)
 }
 
 void
-Connection_Manager::bind_to_receivers (const ACE_CString &sender_name,
+Connection_Manager::bind_to_receivers (ACE_CString const &sender_name,
                                        AVStreams::MMDevice_ptr sender)
 {
   this->sender_name_ =
@@ -56,7 +56,7 @@ Connection_Manager::bind_to_receivers (const ACE_CString &sender_name,
       this->receiver_context_ =
         this->sender_context_->bind_new_context (name);
     }
-  catch (const CosNaming::NamingContext::AlreadyBound&)
+  catch (CosNaming::NamingContext::AlreadyBound const&)
     {
       //
       // The sender context already exists, probably created by the
@@ -99,7 +99,7 @@ Connection_Manager::find_receivers ()
 {
   CosNaming::BindingIterator_var iterator;
   CosNaming::BindingList_var binding_list;
-  const CORBA::ULong chunk = 100;
+  CORBA::ULong const chunk = 100;
 
   // Get the list of receivers registered for this sender.
   this->receiver_context_->list (chunk,
@@ -214,8 +214,8 @@ Connection_Manager::connect_to_receivers ()
 }
 
 void
-Connection_Manager::bind_to_sender (const ACE_CString &sender_name,
-                                    const ACE_CString &receiver_name,
+Connection_Manager::bind_to_sender (ACE_CString const &sender_name,
+                                    ACE_CString const &receiver_name,
                                     AVStreams::MMDevice_ptr receiver)
 {
   this->sender_name_ =
@@ -262,7 +262,7 @@ Connection_Manager::bind_to_sender (const ACE_CString &sender_name,
       this->receiver_context_ =
         CosNaming::NamingContext::_narrow (object.in ());
     }
-  catch (const CosNaming::NamingContext::NotFound&)
+  catch (CosNaming::NamingContext::NotFound const&)
     {
       name [0].id =
         CORBA::string_dup (this->sender_name_.c_str ());
@@ -308,7 +308,7 @@ Connection_Manager::bind_to_sender (const ACE_CString &sender_name,
           this->sender_ =
             AVStreams::MMDevice::_narrow (object.in ());
         }
-      catch (const CosNaming::NamingContext::NotFound&)
+      catch (CosNaming::NamingContext::NotFound const&)
         {
           // No problem if the sender was not there.
         }
@@ -378,7 +378,7 @@ Connection_Manager::connect_to_sender ()
 }
 
 void
-Connection_Manager::add_streamctrl (const ACE_CString &flowname,
+Connection_Manager::add_streamctrl (ACE_CString const &flowname,
                                     TAO_StreamEndPoint *endpoint)
 {
   // Get the stream controller for this endpoint.
@@ -399,7 +399,7 @@ Connection_Manager::add_streamctrl (const ACE_CString &flowname,
 
 
 void
-Connection_Manager::destroy (const ACE_CString &flowname)
+Connection_Manager::destroy (ACE_CString const &flowname)
 {
   this->protocol_objects_.unbind (flowname);
   this->receivers_.unbind (flowname);
@@ -408,7 +408,7 @@ Connection_Manager::destroy (const ACE_CString &flowname)
 }
 
 void
-Connection_Manager::unbind_sender (const ACE_CString &sender_name,
+Connection_Manager::unbind_sender (ACE_CString const &sender_name,
                                    AVStreams::MMDevice_ptr sender_mmdevice_obj)
 {
   if (TAO_debug_level > 0)
@@ -451,7 +451,7 @@ Connection_Manager::unbind_sender (const ACE_CString &sender_name,
                           "Sender Unbound\n"));
           }
         }
-      catch (const CosNaming::NamingContext::NotFound&)
+      catch (CosNaming::NamingContext::NotFound const&)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Sender object not found\n"));
@@ -459,7 +459,7 @@ Connection_Manager::unbind_sender (const ACE_CString &sender_name,
         }
 
     }
-  catch (const CosNaming::NamingContext::NotFound&)
+  catch (CosNaming::NamingContext::NotFound const&)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Sender Context Not Found\n"));
@@ -469,8 +469,8 @@ Connection_Manager::unbind_sender (const ACE_CString &sender_name,
 }
 
 void
-Connection_Manager::unbind_receiver (const ACE_CString &sender_name,
-                                     const ACE_CString &receiver_name,
+Connection_Manager::unbind_receiver (ACE_CString const &sender_name,
+                                     ACE_CString const &receiver_name,
                                      AVStreams::MMDevice_ptr receiver_mmdevice)
 {
   if (TAO_debug_level > 0)
@@ -529,7 +529,7 @@ Connection_Manager::unbind_receiver (const ACE_CString &sender_name,
                           "Receiver Unbound\n"));
           }
         }
-      catch (const CosNaming::NamingContext::NotFound&)
+      catch (CosNaming::NamingContext::NotFound const&)
         {
           ACE_DEBUG ((LM_DEBUG,
                       "Receiver Not found\n"));
@@ -537,7 +537,7 @@ Connection_Manager::unbind_receiver (const ACE_CString &sender_name,
         }
 
     }
-  catch (const CosNaming::NamingContext::NotFound&)
+  catch (CosNaming::NamingContext::NotFound const&)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Sender Context Not Found\n"));

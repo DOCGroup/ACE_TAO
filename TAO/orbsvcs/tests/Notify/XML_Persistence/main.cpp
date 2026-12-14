@@ -26,8 +26,8 @@ class TestSupplier
   {
   }
 
-  virtual void subscription_change( const CosNotification::EventTypeSeq&,
-                                    const CosNotification::EventTypeSeq&)
+  virtual void subscription_change( CosNotification::EventTypeSeq const&,
+                                    CosNotification::EventTypeSeq const&)
   {
   }
 };
@@ -39,11 +39,11 @@ class TestConsumer
   {
   }
 
-  virtual void offer_change( const CosNotification::EventTypeSeq&, const CosNotification::EventTypeSeq&)
+  virtual void offer_change( CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&)
   {
   }
 
-  virtual void push_structured_event(const CosNotification::StructuredEvent&)
+  virtual void push_structured_event(CosNotification::StructuredEvent const&)
   {
   }
 };

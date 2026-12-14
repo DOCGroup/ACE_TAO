@@ -75,7 +75,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR * argv[])
 
     return 0;
   }
-  catch(const CORBA::Exception& ex)
+  catch(CORBA::Exception const& ex)
   {
     std::cerr << "Consumer: Caught CORBA::Exception:  " << ex << std::endl;
   }

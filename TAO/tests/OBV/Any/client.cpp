@@ -69,7 +69,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (va1.inout (), OBV_OBV_AnyTest::VA, 1);
       ACE_NEW_RETURN (va2.inout (), OBV_OBV_AnyTest::VA, 1);
 
-      const CORBA::ULong magic = 3145;
+      CORBA::ULong const magic = 3145;
 
       va1->id (magic);
       va2->id (magic);
@@ -204,7 +204,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "(%P|%t) client - test finished.\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught in client:");
       return 1;

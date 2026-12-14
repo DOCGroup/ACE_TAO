@@ -40,7 +40,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           ACE_DEBUG ((LM_DEBUG, ACE_TEXT("Successfully retrieved Challel2\n")));
         }
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
     {
       e._tao_print_exception ("Error: ");
       status = 1;

@@ -16,14 +16,14 @@ EchoEventConsumer_i::EchoEventConsumer_i(CORBA::ORB_ptr orb, int event_limit)
 }
 
 // Implement the push() operation.
-void EchoEventConsumer_i::push(const RtecEventComm::EventSet& events)
+void EchoEventConsumer_i::push(RtecEventComm::EventSet const& events)
 {
   // Loop through the events, looking for shutdown events.
   for (u_int i = 0; i < events.length (); ++i)
     {
       //ACE_OS::printf(".");
       // Extract event data from the any.
-      const char* eventData {};
+      char const* eventData {};
       std::ostringstream out;
 
 #ifndef ACE_LACKS_GETPID
@@ -42,7 +42,7 @@ void EchoEventConsumer_i::push(const RtecEventComm::EventSet& events)
       if (events[i].data.payload.length() > 0)
         {
           out << "  text: " <<
-            (const char *)events[i].data.payload.get_buffer();
+            (char const *)events[i].data.payload.get_buffer();
         }
 #endif  /* !TAO_LACKS_EVENT_CHANNEL_ANY */
       ACE_OS::printf("%s\n", out.str().c_str()); // printf is synchronized

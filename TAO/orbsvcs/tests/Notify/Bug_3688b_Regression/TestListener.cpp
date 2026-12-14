@@ -80,7 +80,7 @@ TestListener::~TestListener()
 
 
 void TestListener::push_structured_event (
-  const CosNotification::StructuredEvent & notification)
+  CosNotification::StructuredEvent const & notification)
 {
   CORBA::Long data;
   notification.remainder_of_body >>= data;
@@ -93,8 +93,8 @@ void TestListener::disconnect_structured_push_consumer ()
 }
 
 void TestListener::offer_change(
-  const CosNotification::EventTypeSeq & ,
-  const CosNotification::EventTypeSeq &
+  CosNotification::EventTypeSeq const & ,
+  CosNotification::EventTypeSeq const &
 )
 {
 }

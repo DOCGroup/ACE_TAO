@@ -11,10 +11,10 @@ JAWS_Options::JAWS_Options ()
   this->cf_ = new JAWS_Config_File ("jaws.conf");
 }
 
-const char *
-JAWS_Options::getenv (const char *key)
+char const *
+JAWS_Options::getenv (char const *key)
 {
-  const char *value = 0;
+  char const *value = 0;
   if (this->cf_ == 0 || this->cf_->find (key, value) < 0)
     value = ACE_OS::getenv (key);
 

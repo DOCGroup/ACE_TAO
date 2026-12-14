@@ -76,7 +76,7 @@ DAMAGES.
 
 static void TestOctet()
 {
-  const char *str = "A test of octet strings...!@@#$%^&*()_+|~{}:,./<>?";
+  char const *str = "A test of octet strings...!@@#$%^&*()_+|~{}:,./<>?";
   OctetStr o1;
   ACE_ASSERT(o1.valid() == 1);
   ACE_ASSERT(o1.length() == 0);

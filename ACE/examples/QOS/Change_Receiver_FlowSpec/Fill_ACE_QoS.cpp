@@ -2,7 +2,7 @@
 #include "Fill_ACE_QoS.h"
 
 
-const iovec Fill_ACE_QoS::iov_ = {0,0};
+iovec const Fill_ACE_QoS::iov_ = {0,0};
 
 Fill_ACE_QoS::Fill_ACE_QoS ()
 {
@@ -25,7 +25,7 @@ Fill_ACE_QoS::~Fill_ACE_QoS ()
 
 int
 Fill_ACE_QoS::fill_simplex_receiver_qos (ACE_QoS &ace_qos,
-                                         const ACE_CString &recv_flow_name)
+                                         ACE_CString const &recv_flow_name)
 {
   ACE_Flow_Spec *recv_flow_spec = 0;
 
@@ -44,7 +44,7 @@ Fill_ACE_QoS::fill_simplex_receiver_qos (ACE_QoS &ace_qos,
 
 int
 Fill_ACE_QoS::fill_simplex_sender_qos (ACE_QoS &ace_qos,
-                                       const ACE_CString &send_flow_name)
+                                       ACE_CString const &send_flow_name)
 {
   ACE_Flow_Spec *send_flow_spec = 0;
 
@@ -63,8 +63,8 @@ Fill_ACE_QoS::fill_simplex_sender_qos (ACE_QoS &ace_qos,
 
 int
 Fill_ACE_QoS::fill_duplex_qos (ACE_QoS &ace_qos,
-                               const ACE_CString &recv_flow_name,
-                               const ACE_CString &send_flow_name)
+                               ACE_CString const &recv_flow_name,
+                               ACE_CString const &send_flow_name)
 {
   ACE_Flow_Spec *send_flow_spec = 0;
   ACE_Flow_Spec *recv_flow_spec = 0;

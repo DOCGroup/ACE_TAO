@@ -51,7 +51,7 @@ FTP_Client_Callback::handle_timeout (void *)
                   TAO_AV_CORE::instance ()->orb ()->shutdown (0);
                   return 0;
                 }
-              catch (const CORBA::Exception& ex)
+              catch (CORBA::Exception const& ex)
                 {
                   ex._tao_print_exception (
                     "FTP_Client_Callback::handle_timeout\n");
@@ -78,7 +78,7 @@ FTP_Client_Producer::FTP_Client_Producer ()
 }
 
 int
-FTP_Client_Producer::set_protocol_object (const char *,
+FTP_Client_Producer::set_protocol_object (char const *,
                                           TAO_AV_Protocol_Object *object)
 {
   this->callback_->set_protocol_object (object);
@@ -86,7 +86,7 @@ FTP_Client_Producer::set_protocol_object (const char *,
 }
 
 int
-FTP_Client_Producer::get_callback (const char *,
+FTP_Client_Producer::get_callback (char const *,
                                    TAO_AV_Callback *&callback)
 {
    ACE_NEW_RETURN (this->callback_,
@@ -153,7 +153,7 @@ Client::protocols ()
   return protocols;
 }
 
-const char *
+char const *
 Client::format ()
 {
   return "UNS:ftp";
@@ -184,7 +184,7 @@ Client::Client ()
 
 
 int
-Client::bind_to_server (const char *name)
+Client::bind_to_server (char const *name)
 {
   try
     {
@@ -210,7 +210,7 @@ Client::bind_to_server (const char *name)
                            name),
                           -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Command_Handler::resolve_reference");
@@ -262,7 +262,7 @@ Client::init (int argc, ACE_TCHAR *argv[])
           ACE_DEBUG ((LM_DEBUG,"file opened successfully\n"));
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Client::init");
       return -1;
@@ -342,7 +342,7 @@ Client::run ()
 
       ACE_DEBUG ((LM_DEBUG, "Exited the TAO_AV_Core::run\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Client::run");
       return -1;
@@ -366,7 +366,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       TAO_AV_CORE::instance ()->init (orb.in (),
                                       poa.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("server::init");
       return -1;

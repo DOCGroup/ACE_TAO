@@ -17,7 +17,7 @@ public:
 
   KeyType (int i) : val_(i) {}
 
-  KeyType (const KeyType& kt) { this->val_ = kt.val_; };
+  KeyType (KeyType const& kt) { this->val_ = kt.val_; };
 
   operator int () const { return val_; };
 
@@ -28,7 +28,7 @@ private:
 template<>
 int
 ACE_Map_Manager<KeyType, DataElement, ACE_Null_Mutex>::equal
-(const KeyType& r1, const KeyType &r2)
+(KeyType const& r1, KeyType const &r2)
 {
   return (r1 == r2);
 }
@@ -38,7 +38,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 template<>
 int
 ACE_Map_Manager<KeyType, DataElement, ACE_Null_Mutex>::equal
-(const KeyType& r1, const KeyType &r2)
+(KeyType const& r1, KeyType const &r2)
 {
   return (r1 == r2);
 }

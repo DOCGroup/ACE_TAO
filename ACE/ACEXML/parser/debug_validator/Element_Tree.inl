@@ -17,14 +17,14 @@ ACEXML_Element_Tree_Node::next (ACEXML_Element_Tree_Node * n)
 }
 
 ACEXML_INLINE
-ACEXML_Element_Tree_Name_Node::ACEXML_Element_Tree_Name_Node (const ACEXML_Char *name,
+ACEXML_Element_Tree_Name_Node::ACEXML_Element_Tree_Name_Node (ACEXML_Char const *name,
                                                               int release)
   : name_ (name, 0, release)
 {
 }
 
 ACEXML_INLINE void
-ACEXML_Element_Tree_Name_Node::set (const ACEXML_Char *name,
+ACEXML_Element_Tree_Name_Node::set (ACEXML_Char const *name,
                                     int release)
 {
   this->name_.set (name, release);

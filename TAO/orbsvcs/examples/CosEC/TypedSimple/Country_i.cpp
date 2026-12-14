@@ -11,7 +11,7 @@ Country_i::~Country_i ()
 {
 }
 
-void Country_i::update_population (const char * country,
+void Country_i::update_population (char const * country,
                                    CORBA::Long population)
 
 {
@@ -35,7 +35,7 @@ Country_i::get_typed_consumer ()
 }
 
 void
-Country_i::push (const CORBA::Any & /* data */)
+Country_i::push (CORBA::Any const & /* data */)
 {
 }
 

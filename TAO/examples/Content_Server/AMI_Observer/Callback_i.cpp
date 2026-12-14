@@ -41,7 +41,7 @@ Callback_i::~Callback_i ()
 }
 
 void
-Callback_i::next_chunk (const Web_Server::Chunk_Type & chunk_data,
+Callback_i::next_chunk (Web_Server::Chunk_Type const & chunk_data,
                         CORBA::Boolean last_chunk)
 {
   if (!last_chunk)
@@ -95,7 +95,7 @@ Callback_i::next_chunk (const Web_Server::Chunk_Type & chunk_data,
 }
 
 void
-Callback_i::metadata (const Web_Server::Metadata_Type &metadata)
+Callback_i::metadata (Web_Server::Metadata_Type const &metadata)
 {
   try
     {
@@ -123,7 +123,7 @@ Callback_i::metadata (const Web_Server::Metadata_Type &metadata)
           (void) this->spawn_viewer ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         ACE_TEXT ("Caught unexpected exception ")
@@ -157,7 +157,7 @@ int
 Callback_i::get_viewer (char *viewer,
                         size_t length)
 {
-  const char *content_type =
+  char const *content_type =
     this->metadata_.content_type.in ();
 
   if (ACE_OS::strcasecmp (content_type, "text/html") == 0)

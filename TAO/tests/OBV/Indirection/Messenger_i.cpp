@@ -103,7 +103,7 @@ Messenger_i::receive_truncatable (::demo::value::idl::TValue *& v)
 }
 
 char *
-Messenger_i::receive_sequence (const ::demo::value::idl::ConfigValues & v)
+Messenger_i::receive_sequence (::demo::value::idl::ConfigValues const & v)
 {
   std::ostringstream os;
   os << "valuetype sequence: " << std::endl;
@@ -111,7 +111,7 @@ Messenger_i::receive_sequence (const ::demo::value::idl::ConfigValues & v)
   for (CORBA::ULong i = 0; i < len; ++i)
   {
     os << v[i]->name();
-    const char* str;
+    char const* str;
     v[i]->value () >>= str;
     os << " - " << str << std::endl;
   }

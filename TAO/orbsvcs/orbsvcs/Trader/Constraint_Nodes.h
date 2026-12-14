@@ -185,7 +185,7 @@ private:
 class TAO_Trading_Serv_Export TAO_Property_Constraint : public TAO_Constraint
 {
 public:
-  TAO_Property_Constraint (const char* name);
+  TAO_Property_Constraint (char const* name);
 
   ~TAO_Property_Constraint () override;
 
@@ -194,7 +194,7 @@ public:
   TAO_Expression_Type expr_type () const override;
 
   /// Returns the name of the property.
-  const char* name () const;
+  char const* name () const;
 
 private:
   TAO_Property_Constraint (TAO_Property_Constraint const&) = delete;
@@ -224,10 +224,10 @@ public:
   TAO_Literal_Constraint (CORBA::LongLong integer);
   TAO_Literal_Constraint (CORBA::Boolean boolean);
   TAO_Literal_Constraint (CORBA::Double doub);
-  TAO_Literal_Constraint (const char* str);
+  TAO_Literal_Constraint (char const* str);
 
   /// Copy constructor
-  TAO_Literal_Constraint (const TAO_Literal_Constraint& lit);
+  TAO_Literal_Constraint (TAO_Literal_Constraint const& lit);
 
   /// Destructor.
   ~TAO_Literal_Constraint () override;
@@ -238,7 +238,7 @@ public:
   TAO_Expression_Type expr_type () const override
     { return type_; }
 
-  void operator= (const TAO_Literal_Constraint& co);
+  void operator= (TAO_Literal_Constraint const& co);
 
   /// @name Conversion operators
   /// @{
@@ -246,65 +246,65 @@ public:
   operator CORBA::ULongLong () const;
   operator CORBA::LongLong () const;
   operator CORBA::Double () const;
-  operator const char* () const;
-  operator const CORBA::Any* () const;
+  operator char const* () const;
+  operator CORBA::Any const* () const;
   /// @}
 
   friend TAO_Trading_Serv_Export bool
-    operator< (const TAO_Literal_Constraint& left,
-               const TAO_Literal_Constraint& right);
+    operator< (TAO_Literal_Constraint const& left,
+               TAO_Literal_Constraint const& right);
 
   friend TAO_Trading_Serv_Export bool
-    operator<= (const TAO_Literal_Constraint& left,
-                const TAO_Literal_Constraint& right);
+    operator<= (TAO_Literal_Constraint const& left,
+                TAO_Literal_Constraint const& right);
 
   friend TAO_Trading_Serv_Export bool
-    operator> (const TAO_Literal_Constraint& left,
-               const TAO_Literal_Constraint& right);
+    operator> (TAO_Literal_Constraint const& left,
+               TAO_Literal_Constraint const& right);
 
   friend TAO_Trading_Serv_Export bool
-    operator>= (const TAO_Literal_Constraint& left,
-                const TAO_Literal_Constraint& right);
+    operator>= (TAO_Literal_Constraint const& left,
+                TAO_Literal_Constraint const& right);
 
   friend TAO_Trading_Serv_Export bool
-    operator== (const TAO_Literal_Constraint& left,
-                const TAO_Literal_Constraint& right);
+    operator== (TAO_Literal_Constraint const& left,
+                TAO_Literal_Constraint const& right);
 
   friend TAO_Trading_Serv_Export bool
-    operator!= (const TAO_Literal_Constraint& left,
-                const TAO_Literal_Constraint& right);
+    operator!= (TAO_Literal_Constraint const& left,
+                TAO_Literal_Constraint const& right);
 
   friend TAO_Trading_Serv_Export bool
     operator== (double left,
-                const TAO_Literal_Constraint& right);
+                TAO_Literal_Constraint const& right);
 
   friend TAO_Trading_Serv_Export bool
-    operator== (const TAO::String_Manager& left,
-                const TAO_Literal_Constraint& right);
+    operator== (TAO::String_Manager const& left,
+                TAO_Literal_Constraint const& right);
 
   friend TAO_Trading_Serv_Export TAO_Literal_Constraint
-    operator+ (const TAO_Literal_Constraint& left,
-               const TAO_Literal_Constraint& right);
+    operator+ (TAO_Literal_Constraint const& left,
+               TAO_Literal_Constraint const& right);
 
   friend TAO_Trading_Serv_Export TAO_Literal_Constraint
-    operator- (const TAO_Literal_Constraint& left,
-               const TAO_Literal_Constraint& right);
+    operator- (TAO_Literal_Constraint const& left,
+               TAO_Literal_Constraint const& right);
 
   friend TAO_Trading_Serv_Export TAO_Literal_Constraint
-    operator* (const TAO_Literal_Constraint& left,
-               const TAO_Literal_Constraint& right);
+    operator* (TAO_Literal_Constraint const& left,
+               TAO_Literal_Constraint const& right);
 
   friend TAO_Trading_Serv_Export TAO_Literal_Constraint
-    operator/ (const TAO_Literal_Constraint& left,
-               const TAO_Literal_Constraint& right);
+    operator/ (TAO_Literal_Constraint const& left,
+               TAO_Literal_Constraint const& right);
 
   friend TAO_Trading_Serv_Export TAO_Literal_Constraint
-    operator- (const TAO_Literal_Constraint& operand);
+    operator- (TAO_Literal_Constraint const& operand);
 
   /// Ensure both operands are of the same simple numeric type.
   static TAO_Expression_Type
-    widest_type (const TAO_Literal_Constraint& left,
-                 const TAO_Literal_Constraint& right);
+    widest_type (TAO_Literal_Constraint const& left,
+                 TAO_Literal_Constraint const& right);
 
   /// Determine the comparable Expression Type from the CORBA type
   static TAO_Expression_Type
@@ -312,7 +312,7 @@ public:
 
  private:
   /// Private copy method.
-  void copy (const TAO_Literal_Constraint& co);
+  void copy (TAO_Literal_Constraint const& co);
 
   union
   {
