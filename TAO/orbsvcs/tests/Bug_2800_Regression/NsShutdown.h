@@ -5,7 +5,7 @@
 
 #include "TestS.h"
 
-/// Implement the Test::Hello interface
+/// Implement the Test::NsShutdown interface
 class NsShutdown
   : public virtual POA_Test::NsShutdown
 {
@@ -27,4 +27,4 @@ private:
 };
 
 #include /**/ "ace/post.h"
-#endif /* HELLO_H */
+#endif /* SHUTDOWN_H */

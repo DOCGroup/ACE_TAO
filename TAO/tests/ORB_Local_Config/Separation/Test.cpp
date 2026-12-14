@@ -8,9 +8,8 @@
 
 #include "Service_Configuration_Per_ORB.h"
 
-// @brief Services registered with separate repositories must remain separate
-// and inaccesible through anyone but the one they were gegistered with
-
+/// Verifies that services registered with separate repositories remain
+/// visible only through the gestalt where each service was registered.
 int
 testSeparation (int , ACE_TCHAR *[])
 {

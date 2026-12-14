@@ -1,17 +1,13 @@
-
-//=============================================================================
 /**
  *  @file    Cache_Map_Manager_Test.cpp
  *
- *   This is a test of the <ACE_Cache_Map_Manager> and
- *   <ACE_Hash_Cache_Map_Manager> that illustrates how to use the
+ *   This is a test of the @c ACE_Cache_Map_Manager and
+ *   @c ACE_Hash_Cache_Map_Manager that illustrates how to use the
  *   forward and reverse iterators, as well as the purging and
  *   caching features.
  *
  *  @author Kirthika Parameswaran  <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/OS_NS_string.h"
 
@@ -48,7 +44,8 @@ using HASH_MAP_CACHING_UTILITY = ACE_Pair_Caching_Utility<KEY, CACHE_VALUE, HASH
 
 using MAP_CACHING_UTILITY = ACE_Pair_Caching_Utility<KEY, CACHE_VALUE, MAP_MANAGER, MAP_ITERATOR, ATTR>;
 
-// = Hash_Map_Manager related
+/// @name Hash_Map_Manager related types
+/// @{
 using HASH_MAP_CACHING_STRATEGY = ACS<ATTR, HASH_MAP_CACHING_UTILITY>;
 using HASH_MAP_LRU = ALRU<ATTR, HASH_MAP_CACHING_UTILITY>;
 using HASH_MAP_LFU = ALFU<ATTR, HASH_MAP_CACHING_UTILITY>;
@@ -58,8 +55,10 @@ using HASH_MAP_LRU_ADAPTER = ACSA<ATTR, HASH_MAP_CACHING_UTILITY, HASH_MAP_LRU>;
 using HASH_MAP_LFU_ADAPTER = ACSA<ATTR, HASH_MAP_CACHING_UTILITY, HASH_MAP_LFU>;
 using HASH_MAP_FIFO_ADAPTER = ACSA<ATTR, HASH_MAP_CACHING_UTILITY, HASH_MAP_FIFO>;
 using HASH_MAP_NULL_ADAPTER = ACSA<ATTR, HASH_MAP_CACHING_UTILITY, HASH_MAP_NULL>;
+/// @}
 
-// = Map_Manager related
+/// @name Map_Manager related types
+/// @{
 using MAP_CACHING_STRATEGY = ACS<ATTR, MAP_CACHING_UTILITY>;
 using MAP_LRU = ALRU<ATTR, MAP_CACHING_UTILITY>;
 using MAP_LFU = ALFU<ATTR, MAP_CACHING_UTILITY>;
@@ -69,6 +68,7 @@ using MAP_LRU_ADAPTER = ACSA<ATTR, MAP_CACHING_UTILITY, MAP_LRU>;
 using MAP_LFU_ADAPTER = ACSA<ATTR, MAP_CACHING_UTILITY, MAP_LFU>;
 using MAP_FIFO_ADAPTER = ACSA<ATTR, MAP_CACHING_UTILITY, MAP_FIFO>;
 using MAP_NULL_ADAPTER = ACSA<ATTR, MAP_CACHING_UTILITY, MAP_NULL>;
+/// @}
 
 using HASH_MAP_CACHE = ACE_Hash_Cache_Map_Manager<KEY, VALUE, Hash_Key, ACE_Equal_To<KEY>, HASH_MAP_CACHING_STRATEGY, ATTR>;
 using MAP_CACHE = ACMM<KEY, VALUE, MAP_MANAGER, MAP_ITERATOR, MAP_REVERSE_ITERATOR, MAP_CACHING_STRATEGY, ATTR>;

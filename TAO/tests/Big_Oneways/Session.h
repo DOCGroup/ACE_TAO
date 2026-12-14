@@ -17,7 +17,6 @@ class Session
   : public virtual POA_Test::Session
 {
 public:
-  /// Constructor
   Session (Test::Session_Control_ptr control,
            CORBA::ULong payload_size,
            CORBA::ULong thread_count,
@@ -34,7 +33,8 @@ public:
   /// Run one of the experiment threads
   int svc ();
 
-  // = The skeleton methods
+  /// @name Skeleton methods
+  /// @{
   void start (Test::Session_List const &other_sessions) override;
 
   void ping () override;
@@ -42,6 +42,7 @@ public:
   void receive_payload (Test::Payload const &the_payload) override;
 
   void destroy () override;
+  /// @}
 
 private:
   /// Helper function used to report any problems and destroy local

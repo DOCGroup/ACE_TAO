@@ -36,7 +36,7 @@ public:
   /**
    * @name Service Configurator Hooks
    */
-  //@{
+  /// @{
   /// Dynamic linking hook
   virtual int init (int argc, ACE_TCHAR *argv[]) = 0;
 };

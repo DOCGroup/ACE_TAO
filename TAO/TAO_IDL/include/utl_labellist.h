@@ -71,14 +71,7 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 
 class AST_UnionLabel;
 
-// List of AST_UnionBranch nodes.
-
-// NOTE: This list class only works correctly because we use single public
-//       inheritance, as opposed to multiple inheritance or public virtual.
-//       It relies on a type-unsafe cast from UTL_List to subclasses, which
-//       will cease to operate correctly if you use either multiple or
-//       public virtual inheritance.
-
+/// List of AST_UnionLabel nodes.
 class TAO_IDL_FE_Export UTL_LabelList : public UTL_List
 {
 public:
@@ -111,13 +104,13 @@ private:
   Union_Label_Owner pd_car_data;
 };
 
-// Active iterator for UTL_LabelList.
+/// Active iterator for UTL_LabelList.
 class UTL_LabellistActiveIterator : public UTL_ListActiveIterator
 {
 public:
   explicit UTL_LabellistActiveIterator (UTL_LabelList *source);
 
-  // Get current item.
+  /// Get the current item.
   AST_UnionLabel *item () const;
 };
 

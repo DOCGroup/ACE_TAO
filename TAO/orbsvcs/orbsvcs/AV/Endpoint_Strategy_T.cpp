@@ -193,13 +193,8 @@ TAO_AV_Endpoint_Reactive_Strategy<T_StreamEndpoint, T_VDev, T_MediaCtrl>::make_m
 }
 
 
-// ----------------------------------------------------------------------
-
-// ----------------------------------------------------------------------
 // TAO_AV_Endpoint_Reactive_Strategy_A
-// ----------------------------------------------------------------------
 
-//Constructor
 template <class T_StreamEndpoint, class T_VDev , class T_MediaCtrl>
 TAO_AV_Endpoint_Reactive_Strategy_A <T_StreamEndpoint, T_VDev, T_MediaCtrl>::TAO_AV_Endpoint_Reactive_Strategy_A ()
 {
@@ -260,12 +255,8 @@ TAO_AV_Endpoint_Reactive_Strategy_A <T_StreamEndpoint, T_VDev, T_MediaCtrl>::act
   return 0;
 }
 
-// ----------------------------------------------------------------------
 // TAO_AV_Endpoint_Reactive_Strategy_B
-// ----------------------------------------------------------------------
 
-
-// Constructor
 template <class T_StreamEndpoint, class T_VDev , class T_MediaCtrl>
 TAO_AV_Endpoint_Reactive_Strategy_B <T_StreamEndpoint, T_VDev, T_MediaCtrl>::TAO_AV_Endpoint_Reactive_Strategy_B ()
 {
@@ -323,11 +314,8 @@ TAO_AV_Endpoint_Reactive_Strategy_B<T_StreamEndpoint, T_VDev, T_MediaCtrl>::crea
   return 0;
 }
 
-// ----------------------------------------------------------------------
 // TAO_AV_Child_Process
-// ----------------------------------------------------------------------
 
-// Constructor
 template <class T_StreamEndpoint_B, class T_VDev , class T_MediaCtrl>
 TAO_AV_Child_Process <T_StreamEndpoint_B, T_VDev, T_MediaCtrl>::TAO_AV_Child_Process ()
   : stream_endpoint_name_ (0),

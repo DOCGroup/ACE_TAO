@@ -31,13 +31,11 @@ template<class Client>
 class Auto_Disconnect : public ACE_Utils::Auto_Functor<Client,Disconnect<Client> >
 {
 public:
-  /// Constructor
   /**
-   * @param client The client
+   * @param s The client
    */
   explicit Auto_Disconnect (Client *s = 0);
 
-  /// Assignment operator
   Auto_Disconnect<Client>& operator= (Client *client);
 };
 

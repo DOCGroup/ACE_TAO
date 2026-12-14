@@ -333,7 +333,6 @@ Worker::Worker (CORBA::ORB_ptr orb,
                 TimeBase::TimeT estimated_initial_execution_time,
                 long criticality,
                 CORBA::Long server_load)
-  //                int sleep_time)
   :  orb_ (CORBA::ORB::_duplicate (orb)),
      server_ (Simple_Server::_duplicate (server_ptr)),
      scheduler_current_ (RTScheduling::Current::_duplicate (current)),
@@ -342,7 +341,6 @@ Worker::Worker (CORBA::ORB_ptr orb,
      estimated_initial_execution_time_ ( estimated_initial_execution_time),
      criticality_ (criticality),
      server_load_ (server_load)
-     //     sleep_time_ (sleep_time)
 {
 }
 

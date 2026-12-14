@@ -83,7 +83,6 @@ void seqstrseq_time_test (CORBA::ULong num_seq_loops,
       strs.second_str[str_len] = use_long_str ? long_str : short_str;
     }
   }
-  // end timing
   timer.stop();
   timer.elapsed_time(time);
 

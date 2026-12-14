@@ -14,16 +14,16 @@
 class Logging_Event_Handler_Ex : public Logging_Event_Handler
 {
 private:
-  // Time when a client last sent a log record.
+  /// Time when a client last sent a log record.
   ACE_Time_Value time_of_last_log_record_;
 
-  // Maximum time to wait for a client log record.
+  /// Maximum time to wait for a client log record.
   const ACE_Time_Value max_client_timeout_;
 
 public:
   using PARENT = Logging_Event_Handler;
 
-  // 3600 seconds == one hour.
+  /// 3600 seconds == one hour.
   enum { MAX_CLIENT_TIMEOUT = 3600 };
 
   Logging_Event_Handler_Ex

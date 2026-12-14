@@ -67,7 +67,7 @@ ACE_Pair_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUTES>::clear_cac
                      key_to_remove,
                      value_to_remove);
 
-      // Simply verifying that the key is non-zero.
+      // Simply verifying that the key is non-null.
       // This is important for strategies where the minimum
       // entry cant be found due to constraints on the type of entry
       // to remove.
@@ -167,7 +167,7 @@ ACE_Recyclable_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATOR, ATTRIBUT
                      key_to_remove,
                      value_to_remove);
 
-      // Simply verifying that the key is non-zero.
+      // Simply verifying that the key is non-null.
       // This is important for strategies where the minimum
       // entry cant be found due to constraints on the type of entry
       // to remove.
@@ -290,7 +290,7 @@ ACE_Refcounted_Recyclable_Handler_Caching_Utility<KEY, VALUE, CONTAINER, ITERATO
                      key_to_remove,
                      value_to_remove);
 
-      // Simply verifying that the key is non-zero.
+      // Simply verifying that the key is non-null.
       // This is important for strategies where the minimum
       // entry cant be found due to constraints on the type of entry
       // to remove.

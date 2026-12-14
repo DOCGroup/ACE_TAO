@@ -15,7 +15,6 @@
 class Client_Task : public ACE_Task_Base
 {
 public:
-  /// Constructor
   Client_Task (Test::Sender_ptr receiver,
                CORBA::Long event_count,
                CORBA::ULong event_size,

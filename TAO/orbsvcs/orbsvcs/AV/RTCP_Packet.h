@@ -96,7 +96,6 @@ public:
   RTCP_BYE_Packet (char *buffer,
                    int *len);
 
-  /// Destructor.
   ~RTCP_BYE_Packet () override;
   RTCP_BYE_Packet (RTCP_BYE_Packet const &) = delete;
   RTCP_BYE_Packet &operator= (RTCP_BYE_Packet const &) = delete;
@@ -292,7 +291,6 @@ public:
   /// Constructor for outgoing SDES packets.
   RTCP_SDES_Packet();
 
-  /// Destructor.
   ~RTCP_SDES_Packet () override;
   RTCP_SDES_Packet (RTCP_SDES_Packet const &) = delete;
   RTCP_SDES_Packet &operator= (RTCP_SDES_Packet const &) = delete;

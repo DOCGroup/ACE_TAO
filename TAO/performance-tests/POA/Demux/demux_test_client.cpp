@@ -89,12 +89,12 @@ Demux_Test_Client::init (int argc, ACE_TCHAR *argv [])
                               -1);
           }
 
-        // Get the IOR and output it to the file
+          // Get the IOR and output it to the file
         try
           {
             CORBA::Object_var objref = this->orb_->string_to_object (str);
 
-            // now narrow to Demux_Test object
+              // now narrow to Demux_Test object
 
             this->demux_test_[i * j] = Demux_Test::_narrow (objref.in ());
 

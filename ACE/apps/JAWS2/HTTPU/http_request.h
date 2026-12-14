@@ -1,7 +1,3 @@
-// There are two kinds of HTTP Requests in a proxy.
-// One is the kind you have to read in from the HTTP client.
-// The other is the kind you issue to the server.
-
 #ifndef HTTPU_HTTP_REQUEST_HPP
 #define HTTPU_HTTP_REQUEST_HPP
 
@@ -17,6 +13,7 @@
 #include "HTTPU/parse_http_request.h"
 #include "HTTPU/parse_url.h"
 
+/// Represents an HTTP request read from a client or sent to a server.
 class HTTPU_Export HTTP_Request : public HTTP_Base
 {
 public:
@@ -24,8 +21,8 @@ public:
   virtual ~HTTP_Request ();
 
   Parse_HTTP_Request *request_line ();
-  // Returns the parsed request line.
 
+  /// Return the parsed request line.
   const Parse_HTTP_Request *request_line () const;
   // Returns the parsed request line.
 

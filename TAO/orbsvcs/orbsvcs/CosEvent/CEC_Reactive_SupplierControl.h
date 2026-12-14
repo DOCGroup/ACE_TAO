@@ -57,7 +57,7 @@ public:
   TAO_CEC_SupplierControl_Adapter &operator= (TAO_CEC_SupplierControl_Adapter const &) = delete;
   TAO_CEC_SupplierControl_Adapter &operator= (TAO_CEC_SupplierControl_Adapter &&) = delete;
 
-  // = Documented in ACE_Event_Handler.
+  /// Documented in ACE_Event_Handler.
   int handle_timeout (ACE_Time_Value const &tv,
                       void const *arg = nullptr) override;
 
@@ -73,9 +73,6 @@ private:
  *
  * Defines the interface for the supplier control strategy.
  * This strategy handles misbehaving or failing suppliers.
- * = MEMORY MANAGEMENT
- * = LOCKING
- * = TODO
  */
 class TAO_Event_Serv_Export TAO_CEC_Reactive_SupplierControl
   : public TAO_CEC_SupplierControl
@@ -99,7 +96,6 @@ public:
       CORBA::ORB_ptr orb);
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
-  /// destructor...
   ~TAO_CEC_Reactive_SupplierControl () override = default;
 
   TAO_CEC_Reactive_SupplierControl (TAO_CEC_Reactive_SupplierControl const &) = delete;
@@ -111,7 +107,7 @@ public:
   void handle_timeout (const ACE_Time_Value &tv,
                        const void* arg);
 
-  // = Documented in TAO_CEC_SupplierControl
+  /// Documented in TAO_CEC_SupplierControl
   int activate () override;
   int shutdown () override;
   void supplier_not_exist (TAO_CEC_ProxyPushConsumer *proxy) override;

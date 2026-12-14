@@ -155,10 +155,10 @@ public:
   ACE_Sig_Action& operator = (ACE_Sig_Action const &) = default;
   ACE_Sig_Action &operator = (ACE_Sig_Action&&)  = default;
 
-  /// Default dtor.
   ~ACE_Sig_Action ();
 
-  // = Signal action management.
+  /// @name Signal action management
+  /// @{
   /// Register @c this as the current disposition and store old
   /// disposition into @a oaction if it is non-NULL.
   int register_action (int signum,
@@ -197,6 +197,7 @@ public:
 
   /// Get current signal handler (pointer to function).
   ACE_SignalHandler handler ();
+  /// @}
 
   /// Dump the state of an object.
   void dump () const;
@@ -213,7 +214,7 @@ private:
  * @class ACE_Sig_Guard
  *
  * @brief Hold signals in MASK for duration of a C++ statement block.
- * Note that a "0" for mask causes all signals to be held.
+ * @note A "0" for mask causes all signals to be held.
  */
 class ACE_Export ACE_Sig_Guard
 {
