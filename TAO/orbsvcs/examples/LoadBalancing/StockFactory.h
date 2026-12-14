@@ -11,7 +11,7 @@ class StockFactory
 public:
   StockFactory (CORBA::ORB_ptr orb, int number);
 
-  Test::Stock_ptr get_stock (const char *symbol);
+  Test::Stock_ptr get_stock (char const *symbol);
 
   virtual void shutdown ();
 

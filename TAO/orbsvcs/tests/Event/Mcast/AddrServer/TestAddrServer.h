@@ -8,13 +8,13 @@
 
 class TestAddrServer_i : public POA_RtecUDPAdmin::AddrServer {
 public:
-  TestAddrServer_i (const ACE_INET_Addr& addr,
-                    const ACE_INET_Addr& addr6);
+  TestAddrServer_i (ACE_INET_Addr const& addr,
+                    ACE_INET_Addr const& addr6);
 
   virtual void get_addr (const RtecEventComm::EventHeader& header,
                          RtecUDPAdmin::UDP_Addr& address);
 
-  virtual void get_address (const RtecEventComm::EventHeader& header,
+  virtual void get_address (RtecEventComm::EventHeader const& header,
                                RtecUDPAdmin::UDP_Address_out addr6);
 
 private:

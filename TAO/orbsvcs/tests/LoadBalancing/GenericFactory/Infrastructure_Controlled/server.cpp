@@ -5,8 +5,8 @@
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
-  const char *location1 = "MyLocation 1";
-  const char *location2 = "MyLocation 2";
+  char const *location1 = "MyLocation 1";
+  char const *location2 = "MyLocation 2";
 
   LB_server lb_server (argc, argv);
 

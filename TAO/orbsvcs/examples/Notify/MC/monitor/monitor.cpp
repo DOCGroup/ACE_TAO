@@ -3,7 +3,7 @@
 
 #include "orbsvcs/Notify/MonitorControl/NotificationServiceMCC.h"
 
-static const ACE_TCHAR* monitor_ior = 0;
+static ACE_TCHAR const* monitor_ior = 0;
 static const char* shutdown_cmd = "shutdown";
 static const char* rm_consumer = "remove_consumer";
 static const char* rm_supplier = "remove_supplier";
@@ -48,7 +48,7 @@ sorter (const void* a, const void* b)
 bool
 process_command (CosNotification::NotificationServiceMonitorControl_ptr nsm,
                  char* buf,
-                 const char* command)
+                 char const* command)
 {
   if (ACE_OS::strstr (buf, command) == buf)
     {
@@ -89,7 +89,7 @@ process_command (CosNotification::NotificationServiceMonitorControl_ptr nsm,
                   nsm->remove_supplieradmin (start);
                 }
             }
-          catch (const CORBA::Exception& ex)
+          catch (CORBA::Exception const& ex)
             {
               ACE_OS::strcat (buf, ": ");
               ex._tao_print_exception (buf);
@@ -205,9 +205,9 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
                   ACE_DEBUG ((LM_DEBUG, "Statistic names\n"));
 
                   // It's much easier to read once it's sorted
-                  const char** narray = 0;
+                  char const** narray = 0;
                   ACE_NEW_THROW_EX (narray,
-                                    const char* [length],
+                                    char const* [length],
                                     CORBA::NO_MEMORY ());
 
                   for (CORBA::ULong i = 0; i < length; ++i)
@@ -217,7 +217,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
                   ACE_OS::qsort (narray,
                                  length,
-                                 sizeof (const char*),
+                                 sizeof (char const*),
                                  sorter);
 
                   for (CORBA::ULong i = 0; i < length; ++i)
@@ -227,7 +227,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
                   delete [] narray;
                 }
-              catch (const CORBA::Exception& ex)
+              catch (CORBA::Exception const& ex)
                 {
                   ex._tao_print_exception ("names: ");
                 }
@@ -281,7 +281,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
                       ACE_DEBUG ((LM_DEBUG, "\n"));
                     }
                 }
-              catch (const CORBA::Exception& ex)
+              catch (CORBA::Exception const& ex)
                 {
                   ACE_OS::strcat (rl, ": ");
                   ex._tao_print_exception (rl);
@@ -291,12 +291,12 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::UserException& ex)
+  catch (CORBA::UserException const& ex)
     {
       ex._tao_print_exception ("Notification Service Monitor: ");
       ++status;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Notification Service Monitor: ");
       ++status;

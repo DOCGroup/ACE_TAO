@@ -14,19 +14,19 @@ TAO_Notify_EventTypeSeq::TAO_Notify_EventTypeSeq ()
 {
 }
 
-TAO_Notify_EventTypeSeq::TAO_Notify_EventTypeSeq (const CosNotification::EventTypeSeq& event_type_seq)
+TAO_Notify_EventTypeSeq::TAO_Notify_EventTypeSeq (CosNotification::EventTypeSeq const& event_type_seq)
 {
   this->insert_seq (event_type_seq);
 }
 
 TAO_Notify_EventTypeSeq &
-TAO_Notify_EventTypeSeq::operator = (const TAO_Notify_EventTypeSeq & rhs)
+TAO_Notify_EventTypeSeq::operator = (TAO_Notify_EventTypeSeq const & rhs)
 {
   ACE_Unbounded_Set <TAO_Notify_EventType>::operator = (rhs);
   return *this;
 }
 
-TAO_Notify_EventTypeSeq::TAO_Notify_EventTypeSeq (const TAO_Notify_EventTypeSeq & rhs)
+TAO_Notify_EventTypeSeq::TAO_Notify_EventTypeSeq (TAO_Notify_EventTypeSeq const & rhs)
   : TAO_Notify_Object ()
   , TAO_Notify::Topology_Savable ()
   , ACE_Unbounded_Set <TAO_Notify_EventType> (rhs)
@@ -52,7 +52,7 @@ void
 TAO_Notify_EventTypeSeq::populate_no_special (CosNotification::EventTypeSeq& event_type_seq) const
 {
   // If the special exists in us, don't include it.
-  const TAO_Notify_EventType& special = TAO_Notify_EventType::special ();
+  TAO_Notify_EventType const& special = TAO_Notify_EventType::special ();
 
   if (this->find (special) == 0)
     {
@@ -74,7 +74,7 @@ TAO_Notify_EventTypeSeq::populate_no_special (CosNotification::EventTypeSeq& eve
 }
 
 void
-TAO_Notify_EventTypeSeq::insert_seq (const CosNotification::EventTypeSeq& event_type_seq)
+TAO_Notify_EventTypeSeq::insert_seq (CosNotification::EventTypeSeq const& event_type_seq)
 {
   TAO_Notify_EventType event_type;
 
@@ -86,7 +86,7 @@ TAO_Notify_EventTypeSeq::insert_seq (const CosNotification::EventTypeSeq& event_
 }
 
 void
-TAO_Notify_EventTypeSeq::remove_seq (const CosNotification::EventTypeSeq& event_type_seq)
+TAO_Notify_EventTypeSeq::remove_seq (CosNotification::EventTypeSeq const& event_type_seq)
 {
   TAO_Notify_EventType event_type;
 
@@ -98,7 +98,7 @@ TAO_Notify_EventTypeSeq::remove_seq (const CosNotification::EventTypeSeq& event_
 }
 
 void
-TAO_Notify_EventTypeSeq::insert_seq (const TAO_Notify_EventTypeSeq& event_type_seq)
+TAO_Notify_EventTypeSeq::insert_seq (TAO_Notify_EventTypeSeq const& event_type_seq)
 {
   TAO_Notify_EventTypeSeq::CONST_ITERATOR iter (event_type_seq);
 
@@ -109,7 +109,7 @@ TAO_Notify_EventTypeSeq::insert_seq (const TAO_Notify_EventTypeSeq& event_type_s
 }
 
 void
-TAO_Notify_EventTypeSeq::remove_seq (const TAO_Notify_EventTypeSeq& event_type_seq)
+TAO_Notify_EventTypeSeq::remove_seq (TAO_Notify_EventTypeSeq const& event_type_seq)
 {
   TAO_Notify_EventTypeSeq::CONST_ITERATOR iter (event_type_seq);
 
@@ -122,7 +122,7 @@ TAO_Notify_EventTypeSeq::remove_seq (const TAO_Notify_EventTypeSeq& event_type_s
 void
 TAO_Notify_EventTypeSeq::add_and_remove (TAO_Notify_EventTypeSeq& seq_added, TAO_Notify_EventTypeSeq& seq_remove)
 {
-  const TAO_Notify_EventType& special = TAO_Notify_EventType::special ();
+  TAO_Notify_EventType const& special = TAO_Notify_EventType::special ();
 
   if (this->find (special) == 0) // If this object has the special type.
     {
@@ -223,7 +223,7 @@ TAO_Notify_EventTypeSeq::add_and_remove (TAO_Notify_EventTypeSeq& seq_added, TAO
 }
 
 void
-TAO_Notify_EventTypeSeq::intersection (const TAO_Notify_EventTypeSeq& rhs, const TAO_Notify_EventTypeSeq& lhs)
+TAO_Notify_EventTypeSeq::intersection (TAO_Notify_EventTypeSeq const& rhs, TAO_Notify_EventTypeSeq const& lhs)
 {
   // linear search.
   TAO_Notify_EventTypeSeq::CONST_ITERATOR rhs_iter (rhs);
@@ -285,8 +285,8 @@ TAO_Notify_EventTypeSeq::save_persistent (TAO_Notify::Topology_Saver& saver)
 }
 
 TAO_Notify::Topology_Object*
-TAO_Notify_EventTypeSeq::load_child (const ACE_CString &type, CORBA::Long id,
-  const TAO_Notify::NVPList& attrs)
+TAO_Notify_EventTypeSeq::load_child (ACE_CString const &type, CORBA::Long id,
+  TAO_Notify::NVPList const& attrs)
 {
   ACE_UNUSED_ARG (id);
   TAO_Notify::Topology_Object *result = this;

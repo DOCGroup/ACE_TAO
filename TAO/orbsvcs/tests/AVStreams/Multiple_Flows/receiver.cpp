@@ -13,7 +13,7 @@ using RECEIVER = ACE_Unmanaged_Singleton<Receiver, ACE_Null_Mutex>;
 
 
 int
-Receiver_StreamEndPoint::get_callback (const char *flow_name,
+Receiver_StreamEndPoint::get_callback (char const *flow_name,
                                        TAO_AV_Callback *&callback)
 {
   Receiver_Callback *callback_ = nullptr;
@@ -30,7 +30,7 @@ Receiver_StreamEndPoint::get_callback (const char *flow_name,
 
 
 int
-Receiver_StreamEndPoint::set_protocol_object (const char * flowname,
+Receiver_StreamEndPoint::set_protocol_object (char const * flowname,
                                               TAO_AV_Protocol_Object *object)
 {
   // Set the sender protocol object corresponding to the transport
@@ -72,7 +72,7 @@ Receiver_Callback::flowname (const char* flow_name)
 int
 Receiver_Callback::receive_frame (ACE_Message_Block *frame,
                                   TAO_AV_frame_info *,
-                                  const ACE_Addr &)
+                                  ACE_Addr const &)
 {
   //
   // Upcall from the AVStreams when there is data to be received from
@@ -264,7 +264,7 @@ ACE_TMAIN (int argc,
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("receiver::init");
       return -1;

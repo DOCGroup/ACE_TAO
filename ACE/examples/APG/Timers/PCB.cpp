@@ -9,11 +9,11 @@ PCB::PCB() : count_(0)
 
 PCB::~PCB() = default;
 
-int PCB::handleEvent (const void *arg)
+int PCB::handleEvent (void const *arg)
 {
   ACE_TRACE ("PCB::handleEvent");
 
-  const int *val = static_cast<const int*> (arg);
+  int const *val = static_cast<int const*> (arg);
   ACE_ASSERT ((*val) == timerID_);
 
   ACE_UNUSED_ARG (val);

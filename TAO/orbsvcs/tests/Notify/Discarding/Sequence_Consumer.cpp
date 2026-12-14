@@ -16,7 +16,7 @@
 // Data Section
 // ******************************************************************
 
-static const ACE_TCHAR *ior = ACE_TEXT ("file://supplier.ior");
+static ACE_TCHAR const *ior = ACE_TEXT ("file://supplier.ior");
 static CORBA::Short discard_policy = CosNotification::AnyOrder;
 static int sent = 40;
 static Notify_Sequence_Push_Consumer* consumer_1 = 0;
@@ -47,7 +47,7 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
 
     case 'd':
       {
-        const ACE_TCHAR* discard = get_opts.optarg;
+        ACE_TCHAR const* discard = get_opts.optarg;
         if (ACE_OS::strcmp (discard, ACE_TEXT ("fifo")) == 0)
         {
           discard_policy = CosNotification::FifoOrder;
@@ -164,7 +164,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     sig->done ();
   }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
   {
     e._tao_print_exception ("Error: ");
     status = 1;

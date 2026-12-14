@@ -59,7 +59,7 @@ TAO_EC_Priority_Dispatching::activate ()
                                  1, // threads
                                  RtecScheduler::OPERATION);
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           // Ignore exceptions..
         }
@@ -102,7 +102,7 @@ TAO_EC_Priority_Dispatching::shutdown ()
 void
 TAO_EC_Priority_Dispatching::push (TAO_EC_ProxyPushSupplier* proxy,
                                    RtecEventComm::PushConsumer_ptr consumer,
-                                   const RtecEventComm::EventSet& event,
+                                   RtecEventComm::EventSet const& event,
                                    TAO_EC_QOS_Info& qos_info)
 {
   RtecEventComm::EventSet event_copy = event;

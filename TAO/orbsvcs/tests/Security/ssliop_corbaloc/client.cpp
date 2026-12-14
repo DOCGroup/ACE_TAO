@@ -224,7 +224,7 @@ CosNaming_Client::init (int argc, ACE_TCHAR **argv)
 
       return this->naming_client_.init (orb.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("init");
       // and return -1 below . . .
@@ -256,7 +256,7 @@ MT_Test::svc ()
       name_service =
         CosNaming::NamingContext::_narrow (name_service_obj.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Unexpected exception in MT test setup");
@@ -274,12 +274,12 @@ MT_Test::svc ()
       ACE_DEBUG ((LM_DEBUG,
                   "Bound name OK in thread %t\n"));
     }
-  catch (const CosNaming::NamingContext::AlreadyBound&)
+  catch (CosNaming::NamingContext::AlreadyBound const&)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Unable to bind in thread %t\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Unexpected exception in MT test bind");
@@ -304,12 +304,12 @@ MT_Test::svc ()
                         "Resolved name OK in thread %t\n"));
         }
     }
-  catch (const CosNaming::NamingContext::NotFound&)
+  catch (CosNaming::NamingContext::NotFound const&)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Unable to resolve in thread %t\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Unexpected exception in MT test resolve");
@@ -323,12 +323,12 @@ MT_Test::svc ()
       ACE_DEBUG ((LM_DEBUG,
                   "Unbound name OK in thread %t\n"));
     }
-  catch (const CosNaming::NamingContext::NotFound&)
+  catch (CosNaming::NamingContext::NotFound const&)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Unable to unbind in thread %t\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Unexpected exception in MT test unbind");
@@ -369,7 +369,7 @@ MT_Test::execute (TAO_Naming_Client &root_context)
       name_service_ior_ =
         orb_->object_to_string (context.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Unexpected exception while instantiating dummy");
@@ -430,7 +430,7 @@ Simple_Test::execute (TAO_Naming_Client &root_context)
       ACE_DEBUG ((LM_DEBUG,
                   "Unbound name OK\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Unexpected exception in Simple test");
@@ -545,7 +545,7 @@ Tree_Test::execute (TAO_Naming_Client &root_context)
                           -1);
     }
 
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Unexpected exception in Tree test");
@@ -598,7 +598,7 @@ Exceptions_Test::execute (TAO_Naming_Client &root_context)
       not_found_test2 (root_context);
       not_found_test3 (root_context);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Unexpected exception in Exceptions test");
@@ -619,12 +619,12 @@ Exceptions_Test::invalid_name_test (TAO_Naming_Client &root_context)
       root_context->resolve (test_name);
       ACE_DEBUG ((LM_DEBUG, "Invalid name test failed\n"));
     }
-  catch (const CosNaming::NamingContext::InvalidName&)
+  catch (CosNaming::NamingContext::InvalidName const&)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "InvalidName exception works properly\n"));
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       ACE_DEBUG ((LM_DEBUG, "Invalid name test failed\n"));
       throw;
@@ -647,12 +647,12 @@ Exceptions_Test::already_bound_test (TAO_Naming_Client &root_context)
                           obj.in ());
       ACE_DEBUG ((LM_DEBUG, "Already bound (case 1) test failed\n"));
     }
-  catch (const CosNaming::NamingContext::AlreadyBound&)
+  catch (CosNaming::NamingContext::AlreadyBound const&)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "AlreadyBound exception (case 1) works properly\n"));
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       ACE_DEBUG ((LM_DEBUG, "Already bound (case 1) test failed\n"));
       throw;
@@ -677,12 +677,12 @@ Exceptions_Test::already_bound_test2 (TAO_Naming_Client &root_context)
                           obj.in ());
       ACE_DEBUG ((LM_DEBUG, "Already bound (case 2) test failed\n"));
     }
-  catch (const CosNaming::NamingContext::AlreadyBound&)
+  catch (CosNaming::NamingContext::AlreadyBound const&)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "AlreadyBound  exception (case 2) works properly\n"));
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       ACE_DEBUG ((LM_DEBUG, "Already bound (case 2) test failed\n"));
       throw;
@@ -703,7 +703,7 @@ Exceptions_Test::not_found_test (TAO_Naming_Client &root_context)
       root_context->unbind (test_name);
       ACE_DEBUG ((LM_DEBUG, "Not found test failed\n"));
     }
-  catch (const CosNaming::NamingContext::NotFound& ex)
+  catch (CosNaming::NamingContext::NotFound const& ex)
     {
       if (ex.why == CosNaming::NamingContext::missing_node &&
           ex.rest_of_name.length () == 1
@@ -716,7 +716,7 @@ Exceptions_Test::not_found_test (TAO_Naming_Client &root_context)
                     "NotFound  exception (case 1)"
                     " - parameters aren't set correctly\n"));
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       ACE_DEBUG ((LM_DEBUG, "Not found test failed\n"));
       throw;
@@ -737,7 +737,7 @@ Exceptions_Test::not_found_test2 (TAO_Naming_Client &root_context)
       root_context->unbind (test_name);
       ACE_DEBUG ((LM_DEBUG, "Unbind test failed\n"));
     }
-  catch (const CosNaming::NamingContext::NotFound& ex)
+  catch (CosNaming::NamingContext::NotFound const& ex)
     {
       if (ex.why == CosNaming::NamingContext::missing_node
           && ex.rest_of_name.length () == 2
@@ -752,7 +752,7 @@ Exceptions_Test::not_found_test2 (TAO_Naming_Client &root_context)
                     "NotFound  exception (case 2)"
                     " - parameters aren't set correctly\n"));
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       ACE_DEBUG ((LM_DEBUG, "Unbind test failed\n"));
       throw;
@@ -774,7 +774,7 @@ Exceptions_Test::not_found_test3 (TAO_Naming_Client &root_context)
       root_context->unbind (test_name);
       ACE_DEBUG ((LM_DEBUG, "Not found (case 3) test failed - no exception was thrown\n"));
     }
-  catch (const CosNaming::NamingContext::NotFound& ex)
+  catch (CosNaming::NamingContext::NotFound const& ex)
     {
       if (ex.why == CosNaming::NamingContext::not_context
           && ex.rest_of_name.length () == 2
@@ -789,7 +789,7 @@ Exceptions_Test::not_found_test3 (TAO_Naming_Client &root_context)
                     "NotFound  exception (case 3)"
                     " - parameters aren't set correctly\n"));
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       ACE_DEBUG ((LM_DEBUG, "Not found (case 3) test failed\n"));
       throw;
@@ -877,7 +877,7 @@ Iterator_Test::execute (TAO_Naming_Client &root_context)
                           -1);
       iter->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Unexpected exception in Iterator test");
@@ -917,7 +917,7 @@ Destroy_Test::execute (TAO_Naming_Client &root_context)
       not_exist_test (my_context);
     }
 
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Unexpected exception in Destroy test");
@@ -935,7 +935,7 @@ Destroy_Test::not_empty_test (CosNaming::NamingContext_var &ref)
       ref->destroy ();
     }
 
-  catch (const CosNaming::NamingContext::NotEmpty&)
+  catch (CosNaming::NamingContext::NotEmpty const&)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "NotEmpty exception works properly\n"));
@@ -950,7 +950,7 @@ Destroy_Test::not_exist_test (CosNaming::NamingContext_var &ref)
       ref->destroy ();
     }
 
-  catch (const CORBA::OBJECT_NOT_EXIST&)
+  catch (CORBA::OBJECT_NOT_EXIST const&)
     {
       ACE_DEBUG ((LM_DEBUG,
                   "Destroy works properly\n"));
@@ -998,7 +998,7 @@ Persistent_Test_Begin::execute (TAO_Naming_Client &root_context)
 
       ACE_DEBUG ((LM_DEBUG, "Persistent Naming test (part 1) OK.\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Unexpected exception in Persistent Test (part 1)");
@@ -1009,7 +1009,7 @@ Persistent_Test_Begin::execute (TAO_Naming_Client &root_context)
 }
 
 Persistent_Test_End::Persistent_Test_End (CORBA::ORB_ptr orb,
-                                          const ACE_TCHAR *ior)
+                                          ACE_TCHAR const *ior)
   : orb_ (orb),
     ior_ (ior)
 {
@@ -1058,7 +1058,7 @@ Persistent_Test_End::execute (TAO_Naming_Client &root_context)
       if (obj2->_is_equivalent (obj.in ()))
         ACE_DEBUG ((LM_DEBUG, "Persistent Naming test (part 2) OK.\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Unexpected exception in Persistent Test (part 2)");

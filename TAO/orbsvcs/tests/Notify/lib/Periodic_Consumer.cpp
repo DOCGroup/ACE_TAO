@@ -39,7 +39,7 @@ TAO_Notify_Tests_Periodic_Consumer::init_state (ACE_Arg_Shifter& arg_shifter)
   if (TAO_Notify_Tests_StructuredPushConsumer::init_state (arg_shifter) == -1)
     return -1;
 
-  const ACE_TCHAR *current_arg = 0;
+  ACE_TCHAR const *current_arg = 0;
 
   while (arg_shifter.is_anything_left ())
     {
@@ -70,7 +70,7 @@ TAO_Notify_Tests_Periodic_Consumer::init_state (ACE_Arg_Shifter& arg_shifter)
 }
 
 void
-TAO_Notify_Tests_Periodic_Consumer::handle_start_event (const CosNotification::PropertySeq& prop_seq)
+TAO_Notify_Tests_Periodic_Consumer::handle_start_event (CosNotification::PropertySeq const& prop_seq)
 {
   if (TAO_debug_level > 0)
     ACE_DEBUG ((LM_DEBUG, "(%P, %t)Consumer %s received inital (-1)th event\n", this->name_.c_str ()));
@@ -107,7 +107,7 @@ TAO_Notify_Tests_Periodic_Consumer::handle_start_event (const CosNotification::P
 }
 
 void
-TAO_Notify_Tests_Periodic_Consumer::check_priority (const CosNotification::PropertySeq& prop_seq)
+TAO_Notify_Tests_Periodic_Consumer::check_priority (CosNotification::PropertySeq const& prop_seq)
 {
   // Check if the event carries a Priority.
   int event_has_priority_set = 0;
@@ -162,12 +162,12 @@ TAO_Notify_Tests_Periodic_Consumer::check_priority (const CosNotification::Prope
 }
 
 void
-TAO_Notify_Tests_Periodic_Consumer::push_structured_event (const CosNotification::StructuredEvent & notification)
+TAO_Notify_Tests_Periodic_Consumer::push_structured_event (CosNotification::StructuredEvent const & notification)
 {
   ACE_GUARD_THROW_EX (TAO_SYNCH_MUTEX, ace_mon, this->lock_,
                       CORBA::INTERNAL ());
 
-  const CosNotification::PropertySeq& prop_seq =
+  CosNotification::PropertySeq const& prop_seq =
     notification.header.variable_header;
 
   if (this->count_ == -2)

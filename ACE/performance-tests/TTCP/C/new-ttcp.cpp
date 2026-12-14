@@ -597,7 +597,7 @@ send_n (const void *buf, int len)
   int n;
 
   for (bytes_written = 0; bytes_written < len; bytes_written += n)
-    if ((n = write (connection_descriptor, (const char *) buf + bytes_written,
+    if ((n = write (connection_descriptor, (char const *) buf + bytes_written,
          len - bytes_written)) == -1)
       return -1;
 

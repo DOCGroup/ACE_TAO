@@ -127,8 +127,8 @@ Peer_Handler<PEER_STREAM>::stdio ()
 }
 
 template <typename PEER_STREAM> int
-Peer_Handler<PEER_STREAM>::handle_timeout (const ACE_Time_Value &,
-                                       const void *)
+Peer_Handler<PEER_STREAM>::handle_timeout (ACE_Time_Value const &,
+                                       void const *)
 {
   ACE_ERROR ((LM_ERROR, ACE_TEXT ("Connect timedout. ")));
   return this->close ();
@@ -229,7 +229,7 @@ IPC_Client<SVC_HANDLER, PEER_CONNECTOR>::init (int argc, ACE_TCHAR *argv[])
   // initialization.
   this->inherited::open (ACE_Reactor::instance ());
 
-  const ACE_TCHAR *r_addr = argc > 1 ? argv[1] :
+  ACE_TCHAR const *r_addr = argc > 1 ? argv[1] :
     ACE_SERVER_ADDRESS (ACE_DEFAULT_SERVER_HOST,
                         ACE_DEFAULT_SERVER_PORT_STR);
   ACE_Time_Value timeout (argc > 2

@@ -6,8 +6,8 @@
 #include "tao/AnyTypeCode/Any.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *server_ior = ACE_TEXT("file://server.ior");
-const ACE_TCHAR *admin_ior = ACE_TEXT("file://admin.ior");
+ACE_TCHAR const *server_ior = ACE_TEXT("file://server.ior");
+ACE_TCHAR const *admin_ior = ACE_TEXT("file://admin.ior");
 int iterations = 20;
 
 int run_message_count_test = 0;
@@ -227,7 +227,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught in client:");
       return 1;
@@ -238,7 +238,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
 int
 configure_policies (CORBA::ORB_ptr orb,
-                    const TAO::BufferingConstraint &buffering_constraint,
+                    TAO::BufferingConstraint const &buffering_constraint,
                     Test::AMI_Buffering_ptr ami_buffering,
                     Test::AMI_Buffering_out flusher)
 {

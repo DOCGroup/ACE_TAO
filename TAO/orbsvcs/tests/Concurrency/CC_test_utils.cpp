@@ -51,7 +51,7 @@ CC_TestUtils::create_lock_set ()
                            "null lock set objref returned by factory\n"),
                           0);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("CC_Client::create_lock_set");
       return 0;

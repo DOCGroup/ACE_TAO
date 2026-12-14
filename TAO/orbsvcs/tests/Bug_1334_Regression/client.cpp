@@ -21,12 +21,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
                 return 1;
              }
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           return 1;
         }
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
        return 2;
     }

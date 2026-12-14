@@ -49,8 +49,8 @@ Server_i::parse_args (int argc,
 // The IORs obtained are written into files for further use.
 
 int
-Server_i::write_iors_to_file (const char *first_ior,
-                              const char *second_ior)
+Server_i::write_iors_to_file (char const *first_ior,
+                              char const *second_ior)
 {
   // No filename was specified; simply return
   if (ior_output_file_ == 0)
@@ -127,7 +127,7 @@ Server_i::init (int argc, ACE_TCHAR **argv)
       // Get the POAManager of RootPOA
       poa_manager_ = root_poa_->the_POAManager ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Server_i:init_poa ()");
       return 1;
@@ -141,7 +141,7 @@ Server_i::init (int argc, ACE_TCHAR **argv)
 // Servant Locator would be used by the Servant Manager.
 
 PortableServer::POA_ptr
-Server_i::create_poa (const char *name,
+Server_i::create_poa (char const *name,
                       int servant_retention_policy)
 {
   PortableServer::POA_ptr my_poa = 0;
@@ -194,7 +194,7 @@ Server_i::create_poa (const char *name,
           policy->destroy ();
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Server_i:create_poa ()");
       return 0;
@@ -241,7 +241,7 @@ Server_i::create_activator (PortableServer::POA_var first_poa)
       first_test_ = first_poa->create_reference_with_id (first_test_oid.in (),
                                                         "IDL:test:1.0");
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Server_i:create_activator ()");
       return 1;
@@ -287,7 +287,7 @@ Server_i::create_locator (PortableServer::POA_var second_poa)
         (second_test_oid.in (),
          "IDL:test:1.0");
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Server_i:create_locator ()");
       return 1;
@@ -334,7 +334,7 @@ Server_i::run ()
 
       orb_->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Server_i:run ()");
       return 1;

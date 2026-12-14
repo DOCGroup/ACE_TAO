@@ -60,7 +60,7 @@ TAO::HTIOP::Acceptor::~Acceptor ()
 // TODO =
 //    2) For V1.[1,2] there are tagged components
 int
-TAO::HTIOP::Acceptor::create_profile (const TAO::ObjectKey &object_key,
+TAO::HTIOP::Acceptor::create_profile (TAO::ObjectKey const &object_key,
                                     TAO_MProfile &mprofile,
                                     CORBA::Short priority)
 {
@@ -84,7 +84,7 @@ TAO::HTIOP::Acceptor::create_profile (const TAO::ObjectKey &object_key,
 }
 
 int
-TAO::HTIOP::Acceptor::create_new_profile (const TAO::ObjectKey &object_key,
+TAO::HTIOP::Acceptor::create_new_profile (TAO::ObjectKey const &object_key,
                                         TAO_MProfile &mprofile,
                                         CORBA::Short priority)
 {
@@ -134,7 +134,7 @@ TAO::HTIOP::Acceptor::create_new_profile (const TAO::ObjectKey &object_key,
 }
 
 int
-TAO::HTIOP::Acceptor::create_shared_profile (const TAO::ObjectKey &object_key,
+TAO::HTIOP::Acceptor::create_shared_profile (TAO::ObjectKey const &object_key,
                                            TAO_MProfile &mprofile,
                                            CORBA::Short priority)
 {
@@ -210,10 +210,10 @@ TAO::HTIOP::Acceptor::create_shared_profile (const TAO::ObjectKey &object_key,
 }
 
 int
-TAO::HTIOP::Acceptor::is_collocated (const TAO_Endpoint *endpoint)
+TAO::HTIOP::Acceptor::is_collocated (TAO_Endpoint const *endpoint)
 {
-  const TAO::HTIOP::Endpoint *endp =
-    dynamic_cast<const TAO::HTIOP::Endpoint *> (endpoint);
+  TAO::HTIOP::Endpoint const *endp =
+    dynamic_cast<TAO::HTIOP::Endpoint const *> (endpoint);
 
   // Make sure the dynamically cast pointer is valid.
   if (endp == nullptr)
@@ -255,8 +255,8 @@ TAO::HTIOP::Acceptor::open (TAO_ORB_Core *orb_core,
                           ACE_Reactor *reactor,
                           int major,
                           int minor,
-                          const char *address,
-                          const char *options)
+                          char const *address,
+                          char const *options)
 {
   this->orb_core_ = orb_core;
 
@@ -305,9 +305,9 @@ TAO::HTIOP::Acceptor::open (TAO_ORB_Core *orb_core,
   // us can be a ACE::HTBP::Outside_Addr which is of the form
   // host:port:token. The last :token has to be taken into
   // consideration.
-  const char *port_separator_loc = ACE_OS::strchr (address, ':');
+  char const *port_separator_loc = ACE_OS::strchr (address, ':');
 
-  const char *specified_hostname = nullptr;
+  char const *specified_hostname = nullptr;
   char tmp_host[MAXHOSTNAMELEN + 1];
 
   if (port_separator_loc == address)
@@ -409,7 +409,7 @@ TAO::HTIOP::Acceptor::open_default (TAO_ORB_Core *orb_core,
                                     ACE_Reactor *reactor,
                                     int major,
                                     int minor,
-                                    const char *options)
+                                    char const *options)
 {
   this->orb_core_ = orb_core;
 
@@ -477,7 +477,7 @@ TAO::HTIOP::Acceptor::open_default (TAO_ORB_Core *orb_core,
 }
 
 int
-TAO::HTIOP::Acceptor::open_i (const ACE::HTBP::Addr& addr,
+TAO::HTIOP::Acceptor::open_i (ACE::HTBP::Addr const& addr,
                             ACE_Reactor *reactor)
 {
   ACE_NEW_RETURN (this->creation_strategy_,
@@ -555,7 +555,7 @@ int
 TAO::HTIOP::Acceptor::hostname (TAO_ORB_Core *orb_core,
                               ACE_INET_Addr &addr,
                               char *&host,
-                              const char *specified_hostname)
+                              char const *specified_hostname)
 {
   if (orb_core->orb_params ()->use_dotted_decimal_addresses ())
     {
@@ -593,7 +593,7 @@ TAO::HTIOP::Acceptor::dotted_decimal_address (ACE_INET_Addr &addr,
                                             char *&host)
 {
   int result = 0;
-  const char *tmp = nullptr;
+  char const *tmp = nullptr;
 
   // If the IP address in the INET_Addr is the INADDR_ANY address,
   // then force the actual IP address to be used by initializing a new
@@ -804,7 +804,7 @@ TAO::HTIOP::Acceptor::object_key (IOP::TaggedProfile &profile,
 
 
 int
-TAO::HTIOP::Acceptor::parse_options (const char *str)
+TAO::HTIOP::Acceptor::parse_options (char const *str)
 {
   if (str == nullptr)
     return 0;  // No options to parse.  Not a problem.

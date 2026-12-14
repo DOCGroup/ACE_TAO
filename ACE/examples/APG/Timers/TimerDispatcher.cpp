@@ -29,8 +29,8 @@ void Timer_Dispatcher::wait_for_event ()
 long
 Timer_Dispatcher::schedule (ACE_Event_Handler *cb,
                             void *arg,
-                            const ACE_Time_Value &abs_time,
-                            const ACE_Time_Value &interval)
+                            ACE_Time_Value const &abs_time,
+                            ACE_Time_Value const &interval)
 {
   ACE_TRACE ("Timer_Dispatcher::schedule_timer");
 
@@ -58,7 +58,7 @@ void Timer_Dispatcher::set (ACE_Timer_Queue *timer_queue)
 
 int
 Timer_Dispatcher::reset_interval (long timer_id,
-                                  const ACE_Time_Value &interval)
+                                  ACE_Time_Value const &interval)
 {
   ACE_TRACE ("Timer_Dispatcher::reset_interval");
 

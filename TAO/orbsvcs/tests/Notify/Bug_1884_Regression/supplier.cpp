@@ -6,8 +6,8 @@ namespace CosNotifyCommImpl{
   public:
     void disconnect_structured_push_supplier()
     {};
-    void subscription_change( const CosNotification::EventTypeSeq&,
-      const CosNotification::EventTypeSeq&)
+    void subscription_change( CosNotification::EventTypeSeq const&,
+      CosNotification::EventTypeSeq const&)
     {};
   };
 }
@@ -56,7 +56,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       proxyCon_obj = sa->obtain_notification_push_consumer(ctype, proxy_id);
     }
-    catch(const CosNotifyChannelAdmin::AdminLimitExceeded&)
+    catch(CosNotifyChannelAdmin::AdminLimitExceeded const&)
     {
       std::cerr << "CosNotifyChannelAdmin::AdminLimitExceeded Exception!" << std::endl;
       throw;
@@ -70,12 +70,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     {
       ppc->connect_structured_push_supplier(sps.in());
     }
-    catch (const CosEventChannelAdmin::AlreadyConnected&)
+    catch (CosEventChannelAdmin::AlreadyConnected const&)
     {
       std::cerr << "CosEventChannelAdmin::AlreadyConnected" << std::endl;
       throw;
     }
-    catch (const CORBA::SystemException& se)
+    catch (CORBA::SystemException const& se)
     {
       std::cerr << "System exception occurred during connect: " <<
         se << std::endl;
@@ -108,13 +108,13 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     try{
       ppc->push_structured_event(event);
     }
-    catch (const CORBA::SystemException& se)
+    catch (CORBA::SystemException const& se)
     {
       std::cerr << "System exception occurred during push: "
         << se << std::endl;
       throw;
     }
-    catch (const CORBA::Exception&)
+    catch (CORBA::Exception const&)
     {
       std::cerr << "Unknown exception occurred during push" << std::endl;
       throw;
@@ -131,7 +131,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     orb->shutdown();
     ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Supplier done.\n")));
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("Supplier: ");
     return 1;

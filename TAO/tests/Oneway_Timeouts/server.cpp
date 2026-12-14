@@ -18,7 +18,7 @@ int elapsed_max = 0;
 int elapsed_min = 0;
 int first_min = 0;
 int first_max = 0;
-const ACE_TCHAR *server_ior = ACE_TEXT ("test.ior");
+ACE_TCHAR const *server_ior = ACE_TEXT ("test.ior");
 
 class Tester_i
   : public virtual POA_Tester
@@ -119,7 +119,7 @@ public:
     return id;
   }
 
-  int handle_timeout (const ACE_Time_Value &, const void *)
+  int handle_timeout (ACE_Time_Value const &, void const *)
   {
     this->orb_->shutdown (false);
     return 0;
@@ -242,7 +242,7 @@ namespace {
     return true;
   }
 
-  void WriteIOR (const char *ior)
+  void WriteIOR (char const *ior)
   {
     ofstream out (ACE_TEXT_ALWAYS_CHAR (server_ior));
     out << ior;
@@ -312,7 +312,7 @@ int ACE_TMAIN (int ac, ACE_TCHAR *av[])
 
       return 0;
     }
-  catch (const CORBA::Exception &ex)
+  catch (CORBA::Exception const &ex)
     {
       ex._tao_print_exception ("server:");
     }

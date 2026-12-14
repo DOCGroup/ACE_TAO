@@ -60,7 +60,7 @@ Logger_Client::init (int argc, ACE_TCHAR *argv[])
                            "instances.\n"),
                           -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("init");
       return -1;
@@ -162,7 +162,7 @@ Logger_Client::init_loggers ()
                         "\nResolution succeeded."));
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("init_loggers");
       return -1;
@@ -251,7 +251,7 @@ Logger_Client::run ()
       this->logger_2_->log_twoway (rec4);
     }
 
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("run");
     }
@@ -291,7 +291,7 @@ Logger_Client::parse_args ()
 void
 Logger_Client::init_record (Logger::Log_Record &newrec,
                             Logger::Log_Priority lp,
-                            const char *msg)
+                            char const *msg)
 {
   // Copy the message data into newrec.
   newrec.msg_data = CORBA::string_dup (msg);

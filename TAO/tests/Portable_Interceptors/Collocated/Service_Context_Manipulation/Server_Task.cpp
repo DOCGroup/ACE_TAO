@@ -77,7 +77,7 @@ Server_Task::svc ()
 
      this->sorb_->destroy ();
    }
- catch (const CORBA::Exception& ex)
+ catch (CORBA::Exception const& ex)
    {
      ex._tao_print_exception ("Exception caught in server task:");
      return 1;

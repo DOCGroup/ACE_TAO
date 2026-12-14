@@ -150,17 +150,17 @@ test_no_implicit_activation (
       Test_var myservant =
           myhello._this ();
     }
-  catch (const PortableServer::POA::WrongPolicy& )
+  catch (PortableServer::POA::WrongPolicy const& )
     {
       succeed = true;
     }
-  catch (const PortableServer::POA::ServantNotActive& )
+  catch (PortableServer::POA::ServantNotActive const& )
     {
       // This is now the case when looking at the corba spec, raised
       // an issue 10522 about this
       succeed = true;
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
 
@@ -203,7 +203,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       test_no_implicit_activation (root_poa.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught a CORBA exception\n");
       return 1;

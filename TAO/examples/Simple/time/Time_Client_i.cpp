@@ -16,7 +16,7 @@ Time_Client_i::~Time_Client_i ()
 }
 
 int
-Time_Client_i::run (const char *name,
+Time_Client_i::run (char const *name,
                     int argc,
                     ACE_TCHAR *argv[])
 {
@@ -48,7 +48,7 @@ Time_Client_i::run (const char *name,
       if (client_.do_shutdown () == 1)
         client_->shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("\tException");
       return -1;

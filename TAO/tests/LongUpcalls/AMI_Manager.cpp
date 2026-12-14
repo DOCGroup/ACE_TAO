@@ -14,7 +14,7 @@ validate_connection (Test::Controller_ptr controller)
       controller->_is_a ("Not_an_IDL_Type");
 #endif
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
 }
@@ -118,7 +118,7 @@ Worker::svc ()
             break;
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception in svc() method\n");
     }
@@ -149,7 +149,7 @@ Controller_Handler::worker_started_excep
     {
       h->raise_exception ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Controller_Handler exception raised in"" worker_started");
@@ -171,7 +171,7 @@ Controller_Handler::worker_finished_excep
     {
       h->raise_exception ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Controller_Handler exception raised in"" worker_finished");

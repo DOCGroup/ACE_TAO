@@ -30,19 +30,19 @@ public:
 
   /// Returns true if the Generic Factory is able to forward a request
   /// for creating an object described by the <factory_key>.
-  CORBA::Boolean supports (const CosLifeCycle::Key &factory_key);
+  CORBA::Boolean supports (CosLifeCycle::Key const &factory_key);
 
   /**
    * Returns an object reference to a newly created object, though the
    * Generic Factory itself cannot create objects, it will forward the
    * request to a more concrete Factory.
    */
-  CORBA::Object_ptr create_object (const CosLifeCycle::Key &factory_key,
-                                   const CosLifeCycle::Criteria &the_criteria);
+  CORBA::Object_ptr create_object (CosLifeCycle::Key const &factory_key,
+                                   CosLifeCycle::Criteria const &the_criteria);
 
 private:
   /// a helper to get the proper naming context.
-  CosNaming::NamingContext_ptr get_naming_context (const CosLifeCycle::Key &factory_key);
+  CosNaming::NamingContext_ptr get_naming_context (CosLifeCycle::Key const &factory_key);
 
   /// debug level (0 = quiet, 1 = default, informative, 2+ = noisy);
   int debug_level_;

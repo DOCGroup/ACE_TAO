@@ -43,7 +43,7 @@ ACE::HTBP::Session::remove_session (ACE::HTBP::Session *s)
 }
 
 int
-ACE::HTBP::Session::find_session (const ACE::HTBP::Session_Id_t &sid, ACE::HTBP::Session *&out)
+ACE::HTBP::Session::find_session (ACE::HTBP::Session_Id_t const &sid, ACE::HTBP::Session *&out)
 {
   ACE::HTBP::Session::Map_Entry *e = 0;
   if (session_map_.find (sid,e) == -1)
@@ -76,8 +76,8 @@ ACE::HTBP::Session::Session ()
   ACE_NEW (outbound_, ACE::HTBP::Channel (this));
 }
 
-ACE::HTBP::Session::Session (const ACE::HTBP::Addr &peer,
-                             const ACE::HTBP::Addr &local,
+ACE::HTBP::Session::Session (ACE::HTBP::Addr const &peer,
+                             ACE::HTBP::Addr const &local,
                              ACE_UINT32 sid,
                              ACE_INET_Addr *proxy,
                              bool take_proxy)
@@ -100,7 +100,7 @@ ACE::HTBP::Session::Session (const ACE::HTBP::Addr &peer,
   ACE_NEW (outbound_,ACE::HTBP::Channel (this));
 }
 
-ACE::HTBP::Session::Session (const ACE::HTBP::Session_Id_t &id,
+ACE::HTBP::Session::Session (ACE::HTBP::Session_Id_t const &id,
                              ACE_INET_Addr *proxy,
                              bool take_proxy)
   : proxy_addr_ (proxy),

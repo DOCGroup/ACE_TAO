@@ -34,8 +34,8 @@ ACE_Name_Space_Map<ALLOCATOR>::close (ALLOCATOR *alloc)
 }
 
 template <class ALLOCATOR> int
-ACE_Name_Space_Map<ALLOCATOR>::bind (const ACE_NS_String &ext_id,
-                                     const ACE_NS_Internal &int_id,
+ACE_Name_Space_Map<ALLOCATOR>::bind (ACE_NS_String const &ext_id,
+                                     ACE_NS_Internal const &int_id,
                                      ALLOCATOR *alloc)
 {
   ACE_TRACE ("ACE_Name_Space_Map::bind");
@@ -46,7 +46,7 @@ ACE_Name_Space_Map<ALLOCATOR>::bind (const ACE_NS_String &ext_id,
 }
 
 template <class ALLOCATOR> int
-ACE_Name_Space_Map<ALLOCATOR>::unbind (const ACE_NS_String &ext_id,
+ACE_Name_Space_Map<ALLOCATOR>::unbind (ACE_NS_String const &ext_id,
                                        ACE_NS_Internal &int_id,
                                        ALLOCATOR *alloc)
 {
@@ -58,8 +58,8 @@ ACE_Name_Space_Map<ALLOCATOR>::unbind (const ACE_NS_String &ext_id,
 }
 
 template <class ALLOCATOR> int
-ACE_Name_Space_Map<ALLOCATOR>::rebind (const ACE_NS_String &ext_id,
-                                       const ACE_NS_Internal &int_id,
+ACE_Name_Space_Map<ALLOCATOR>::rebind (ACE_NS_String const &ext_id,
+                                       ACE_NS_Internal const &int_id,
                                        ACE_NS_String &old_ext_id,
                                        ACE_NS_Internal &old_int_id,
                                        ALLOCATOR *alloc)
@@ -72,7 +72,7 @@ ACE_Name_Space_Map<ALLOCATOR>::rebind (const ACE_NS_String &ext_id,
 }
 
 template <class ALLOCATOR> int
-ACE_Name_Space_Map<ALLOCATOR>::find (const ACE_NS_String &ext_id,
+ACE_Name_Space_Map<ALLOCATOR>::find (ACE_NS_String const &ext_id,
                                      ACE_NS_Internal &int_id,
                                      ALLOCATOR *alloc)
 {
@@ -113,9 +113,9 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::remap (EXCEPTION_POINTERS *ep)
 
 template <ACE_MEM_POOL_1, class ACE_LOCK> int
 ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::shared_bind (
-  const ACE_NS_WString &name,
-  const ACE_NS_WString &value,
-  const char *type,
+  ACE_NS_WString const &name,
+  ACE_NS_WString const &value,
+  char const *type,
   int rebind)
 {
   // Note that we *must* use structured exception handling here
@@ -134,16 +134,16 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::shared_bind (
 
 template <ACE_MEM_POOL_1, class ACE_LOCK> int
 ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::shared_bind_i (
-  const ACE_NS_WString &name,
-  const ACE_NS_WString &value,
-  const char *type,
+  ACE_NS_WString const &name,
+  ACE_NS_WString const &value,
+  char const *type,
   int rebind)
 {
   ACE_TRACE ("ACE_Local_Name_Space::shared_bind_i");
-  const size_t name_len = (name.length () + 1) * sizeof (ACE_WCHAR_T);
-  const size_t value_len = (value.length () + 1) * sizeof (ACE_WCHAR_T);
-  const size_t type_len = ACE_OS::strlen (type) + 1;
-  const size_t total_len = name_len + value_len + type_len;
+  size_t const name_len = (name.length () + 1) * sizeof (ACE_WCHAR_T);
+  size_t const value_len = (value.length () + 1) * sizeof (ACE_WCHAR_T);
+  size_t const type_len = ACE_OS::strlen (type) + 1;
+  size_t const total_len = name_len + value_len + type_len;
   char *ptr = (char *) this->allocator_->malloc (total_len);
 
   if (ptr == nullptr)
@@ -217,7 +217,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::shared_bind_i (
 
 template <ACE_MEM_POOL_1, class ACE_LOCK> int
 ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::unbind (
-  const ACE_NS_WString &name)
+  ACE_NS_WString const &name)
 {
   // Note that we *must* use structured exception handling here
   // because (1) we may need to commit virtual memory pages and (2)
@@ -235,7 +235,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::unbind (
 
 template <ACE_MEM_POOL_1, class ACE_LOCK> int
 ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::unbind_i (
-  const ACE_NS_WString &name)
+  ACE_NS_WString const &name)
 {
   ACE_TRACE ("ACE_Local_Name_Space::unbind_i");
 
@@ -257,9 +257,9 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::unbind_i (
 
 template <ACE_MEM_POOL_1, class ACE_LOCK> int
 ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::bind (
-  const ACE_NS_WString &name,
-  const ACE_NS_WString &value,
-  const char *type)
+  ACE_NS_WString const &name,
+  ACE_NS_WString const &value,
+  char const *type)
 {
   ACE_TRACE ("ACE_Local_Name_Space::bind");
   ACE_WRITE_GUARD_RETURN (ACE_LOCK, ace_mon, *this->lock_, -1);
@@ -269,9 +269,9 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::bind (
 
 template <ACE_MEM_POOL_1, class ACE_LOCK> int
 ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::rebind (
-  const ACE_NS_WString &name,
-  const ACE_NS_WString &value,
-  const char *type)
+  ACE_NS_WString const &name,
+  ACE_NS_WString const &value,
+  char const *type)
 {
   ACE_TRACE ("ACE_Local_Name_Space::rebind");
   ACE_WRITE_GUARD_RETURN (ACE_LOCK, ace_mon, *this->lock_, -1);
@@ -281,7 +281,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::rebind (
 
 template <ACE_MEM_POOL_1, class ACE_LOCK> int
 ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::resolve (
-  const ACE_NS_WString &name,
+  ACE_NS_WString const &name,
   ACE_NS_WString &value,
   char *&type)
 {
@@ -302,7 +302,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::resolve (
 
 template <ACE_MEM_POOL_1, class ACE_LOCK> int
 ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::resolve_i (
-  const ACE_NS_WString &name,
+  ACE_NS_WString const &name,
   ACE_NS_WString &value,
   char *&type)
 {
@@ -326,7 +326,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::resolve_i (
 
   // Gets type and then the actual reprsentation which is a
   // ACE_WCHAR_T
-  const char *temp = ns_internal.type ();
+  char const *temp = ns_internal.type ();
 
   size_t len = ACE_OS::strlen (ns_internal.type ());
   // Makes a copy here. Caller needs to call delete to free up
@@ -415,8 +415,8 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::create_manager_i ()
 {
   ACE_TRACE ("ACE_Local_Name_Space::create_manager_i");
   // Get directory name
-  const ACE_TCHAR *dir = this->name_options_->namespace_dir ();
-  const ACE_TCHAR *database = this->name_options_->database ();
+  ACE_TCHAR const *dir = this->name_options_->namespace_dir ();
+  ACE_TCHAR const *database = this->name_options_->database ();
 
   // Use process name as the file name.
   size_t len = ACE_OS::strlen (dir);
@@ -437,7 +437,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::create_manager_i ()
 
   ACE_TCHAR lock_name_for_local_name_space [MAXNAMELEN + MAXPATHLEN];
   ACE_TCHAR lock_name_for_backing_store [MAXPATHLEN + MAXNAMELEN];
-  const ACE_TCHAR *postfix = database;
+  ACE_TCHAR const *postfix = database;
 
   size_t length = sizeof lock_name_for_local_name_space / sizeof (ACE_TCHAR);
   ACE_OS::strsncpy (lock_name_for_local_name_space,
@@ -546,7 +546,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::create_manager_i ()
 template <ACE_MEM_POOL_1, class ACE_LOCK> int
 ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_names_i (
   ACE_WSTRING_SET &set,
-  const ACE_NS_WString &pattern)
+  ACE_NS_WString const &pattern)
 {
   ACE_TRACE ("ACE_Local_Name_Space::list_names_i");
   ACE_READ_GUARD_RETURN (ACE_LOCK, ace_mon, *this->lock_, -1);
@@ -580,7 +580,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_names_i (
 template <ACE_MEM_POOL_1, class ACE_LOCK> int
 ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_values_i (
   ACE_WSTRING_SET &set,
-  const ACE_NS_WString &pattern)
+  ACE_NS_WString const &pattern)
 {
   ACE_TRACE ("ACE_Local_Name_Space::list_values_i");
   ACE_READ_GUARD_RETURN (ACE_LOCK, ace_mon, *this->lock_, -1);
@@ -614,7 +614,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_values_i (
 template <ACE_MEM_POOL_1, class ACE_LOCK> int
 ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_types_i (
   ACE_WSTRING_SET &set,
-  const ACE_NS_WString &pattern)
+  ACE_NS_WString const &pattern)
 {
   ACE_TRACE ("ACE_Local_Name_Space::list_types_i");
   ACE_READ_GUARD_RETURN (ACE_LOCK, ace_mon, *this->lock_, -1);
@@ -650,7 +650,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_types_i (
        map_iterator.advance ())
     {
       // Get the type
-      const char *type = map_entry->int_id_.type ();
+      char const *type = map_entry->int_id_.type ();
 
       // Everything matches the wildcard.
       if (ACE_OS::strcmp ("", pattern_rep) == 0
@@ -689,7 +689,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_types_i (
 template <ACE_MEM_POOL_1, class ACE_LOCK> int
 ACE_Local_Name_Space <ACE_MEM_POOL_2, ACE_LOCK>::list_name_entries_i (
   ACE_BINDING_SET &set,
-  const ACE_NS_WString &pattern)
+  ACE_NS_WString const &pattern)
 {
   ACE_TRACE ("ACE_Local_Name_Space::list_name_entries_i");
   ACE_READ_GUARD_RETURN (ACE_LOCK, ace_mon, *this->lock_, -1);
@@ -718,7 +718,7 @@ ACE_Local_Name_Space <ACE_MEM_POOL_2, ACE_LOCK>::list_name_entries_i (
 template <ACE_MEM_POOL_1, class ACE_LOCK> int
 ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_value_entries_i (
   ACE_BINDING_SET &set,
-  const ACE_NS_WString &pattern)
+  ACE_NS_WString const &pattern)
 {
   ACE_TRACE ("ACE_Local_Name_Space::list_value_entries_i");
   ACE_READ_GUARD_RETURN (ACE_LOCK, ace_mon, *this->lock_, -1);
@@ -746,7 +746,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_value_entries_i (
 template <ACE_MEM_POOL_1, class ACE_LOCK> int
 ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_type_entries_i (
   ACE_BINDING_SET &set,
-  const ACE_NS_WString &pattern)
+  ACE_NS_WString const &pattern)
 {
   ACE_TRACE ("ACE_Local_Name_Space::list_type_entries_i");
   ACE_READ_GUARD_RETURN (ACE_LOCK, ace_mon, *this->lock_, -1);
@@ -776,7 +776,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_type_entries_i (
        map_iterator.advance ())
     {
       // Get the type.
-      const char *type = map_entry->int_id_.type ();
+      char const *type = map_entry->int_id_.type ();
 
       if (ACE_OS::strcmp ("", pattern_rep) == 0 // Everything matches
                                                 // the wildcard.
@@ -824,7 +824,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::dump_i () const
       char *key = map_entry->ext_id_.char_rep ();
       char *value = map_entry->int_id_.value ().char_rep ();
 #if !defined (ACE_NLOGGING)
-      const char *type = map_entry->int_id_.type ();
+      char const *type = map_entry->int_id_.type ();
 #endif /* ! ACE_NLOGGING */
 
       ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("key=%C\nvalue=%C\ntype=%C\n"),
@@ -846,7 +846,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::dump_i () const
 template <ACE_MEM_POOL_1, class ACE_LOCK> int
 ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_names (
   ACE_WSTRING_SET &set,
-  const ACE_NS_WString &pattern)
+  ACE_NS_WString const &pattern)
 {
   // Note that we *must* use structured exception handling here
   // because (1) we may need to commit virtual memory pages and (2)
@@ -865,7 +865,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_names (
 template <ACE_MEM_POOL_1, class ACE_LOCK> int
 ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_values (
   ACE_WSTRING_SET &set,
-  const ACE_NS_WString &pattern)
+  ACE_NS_WString const &pattern)
 {
   // Note that we *must* use structured exception handling here
   // because (1) we may need to commit virtual memory pages and (2)
@@ -884,7 +884,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_values (
 template <ACE_MEM_POOL_1, class ACE_LOCK> int
 ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_types (
   ACE_WSTRING_SET &set,
-  const ACE_NS_WString &pattern)
+  ACE_NS_WString const &pattern)
 {
   // Note that we *must* use structured exception handling here
   // because (1) we may need to commit virtual memory pages and (2)
@@ -903,7 +903,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_types (
 template <ACE_MEM_POOL_1, class ACE_LOCK> int
 ACE_Local_Name_Space <ACE_MEM_POOL_2, ACE_LOCK>::list_name_entries (
   ACE_BINDING_SET &set,
-  const ACE_NS_WString &pattern)
+  ACE_NS_WString const &pattern)
 {
   // Note that we *must* use structured exception handling here
   // because (1) we may need to commit virtual memory pages and (2)
@@ -922,7 +922,7 @@ ACE_Local_Name_Space <ACE_MEM_POOL_2, ACE_LOCK>::list_name_entries (
 template <ACE_MEM_POOL_1, class ACE_LOCK> int
 ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_value_entries (
   ACE_BINDING_SET &set,
-  const ACE_NS_WString &pattern)
+  ACE_NS_WString const &pattern)
 {
   // Note that we *must* use structured exception handling here
   // because (1) we may need to commit virtual memory pages and (2)
@@ -941,7 +941,7 @@ ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_value_entries (
 template <ACE_MEM_POOL_1, class ACE_LOCK> int
 ACE_Local_Name_Space<ACE_MEM_POOL_2, ACE_LOCK>::list_type_entries (
   ACE_BINDING_SET &set,
-  const ACE_NS_WString &pattern)
+  ACE_NS_WString const &pattern)
 {
   // Note that we *must* use structured exception handling here
   // because (1) we may need to commit virtual memory pages and (2)

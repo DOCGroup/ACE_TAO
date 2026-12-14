@@ -32,11 +32,11 @@ Quoter_Generic_Factory_Server::~Quoter_Generic_Factory_Server ()
       if (!CORBA::is_nil (this->quoterNamingContext_var_.in ()))
         this->quoterNamingContext_var_->unbind (generic_Factory_Name);
     }
-  catch (const CORBA::SystemException& sysex)
+  catch (CORBA::SystemException const& sysex)
     {
       sysex._tao_print_exception ("System Exception");
     }
-  catch (const CORBA::UserException& userex)
+  catch (CORBA::UserException const& userex)
     {
       userex._tao_print_exception ("User Exception");
     }
@@ -46,7 +46,7 @@ int
 Quoter_Generic_Factory_Server::init (int argc,
                                      ACE_TCHAR *argv[])
 {
-  const char *exception_message = "Null Message";
+  char const *exception_message = "Null Message";
 
   try
     {
@@ -182,7 +182,7 @@ Quoter_Generic_Factory_Server::init (int argc,
       }
 
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ACE_ERROR ((LM_ERROR, "Quoter_Generic_Factory_Server::init - %C\n", exception_message));
       ex._tao_print_exception (
@@ -261,12 +261,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           quoter_Generic_Factory_Server.run ();
         }
     }
-  catch (const CORBA::SystemException& sysex)
+  catch (CORBA::SystemException const& sysex)
     {
       sysex._tao_print_exception ("System Exception");
       return -1;
     }
-  catch (const CORBA::UserException& userex)
+  catch (CORBA::UserException const& userex)
     {
       userex._tao_print_exception ("User Exception");
       return -1;

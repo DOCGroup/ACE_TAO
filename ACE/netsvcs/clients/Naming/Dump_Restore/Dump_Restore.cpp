@@ -249,7 +249,7 @@ Dump_Restore::set_node_local ()
 }
 
 int
-Dump_Restore::set_host (const ACE_TCHAR *hostname,
+Dump_Restore::set_host (ACE_TCHAR const *hostname,
                         int port)
 {
   // Set Name Options

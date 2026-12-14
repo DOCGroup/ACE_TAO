@@ -12,8 +12,8 @@ CORBA::Short TEST_HOUR = 12;
 CORBA::Short TEST_MINUTE = 59;
 CORBA::Short TEST_SECOND = 59;
 
-Client_Task::Client_Task (const ACE_TCHAR *ior,
-                          const ACE_TCHAR *simple_test_ior,
+Client_Task::Client_Task (ACE_TCHAR const *ior,
+                          ACE_TCHAR const *simple_test_ior,
                           CORBA::ORB_ptr corb,
                           ACE_Thread_Manager *thr_mgr)
   : ACE_Task_Base (thr_mgr)
@@ -204,7 +204,7 @@ Client_Task::svc ()
 
       req->send_oneway ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       error_count_ ++;
       ex._tao_print_exception ("Exception caught:");

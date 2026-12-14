@@ -32,11 +32,11 @@ test_get_servant_manager (PortableServer::POA_ptr poa)
 
       ACE_UNUSED_ARG (servant_manager);
     }
-  catch (const PortableServer::POA::WrongPolicy& )
+  catch (PortableServer::POA::WrongPolicy const& )
     {
       succeed = true;
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
 
@@ -57,11 +57,11 @@ test_set_servant_manager (PortableServer::POA_ptr poa)
       // exception
       poa->set_servant_manager (PortableServer::ServantManager::_nil());
     }
-  catch (const PortableServer::POA::WrongPolicy& )
+  catch (PortableServer::POA::WrongPolicy const& )
     {
       succeed = true;
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
 
@@ -85,11 +85,11 @@ test_get_servant_with_no_set (PortableServer::POA_ptr poa)
 
       ACE_UNUSED_ARG (servant);
     }
-  catch (const PortableServer::POA::NoServant& )
+  catch (PortableServer::POA::NoServant const& )
     {
       succeed = true;
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
     }
 
@@ -238,7 +238,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Destroy the ORB.
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

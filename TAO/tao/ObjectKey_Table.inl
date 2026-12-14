@@ -4,7 +4,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
 int
-TAO::ObjectKey_Table::bind (const TAO::ObjectKey &key,
+TAO::ObjectKey_Table::bind (TAO::ObjectKey const &key,
                             TAO::Refcounted_ObjectKey *&key_new)
 
 {

@@ -9,7 +9,7 @@
 #include "ace/INET_Addr.h"
 #include "ace/SOCK_Dgram.h"
 
-int send_unicast (const ACE_INET_Addr &to)
+int send_unicast (ACE_INET_Addr const &to)
 {
   const char *message = "this is the message!\n";
   ACE_INET_Addr my_addr (static_cast<u_short> (10101));
@@ -49,7 +49,7 @@ static void show_codgram ()
   char buff[BUFSIZ];
   size_t buflen = sizeof (buff);
   // Exclude 3
-  const ACE_TCHAR *peer = ACE_TEXT ("other_host:8042");
+  ACE_TCHAR const *peer = ACE_TEXT ("other_host:8042");
   ACE_INET_Addr peer_addr (peer);
   ACE_SOCK_CODgram udp;
   if (0 != udp.open (peer_addr))

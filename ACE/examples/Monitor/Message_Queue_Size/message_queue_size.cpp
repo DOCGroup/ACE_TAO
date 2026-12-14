@@ -76,7 +76,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
   /// The message string is 11 bytes long so the message queue will
   /// grow and shrink in 11-byte increments.
   ACE_Message_Block *mb = nullptr;
-  const char *msg = "Hidely Ho!";
+  char const *msg = "Hidely Ho!";
 
   /// Run the monitor checker in a separate thread.
   Monitor_Checker monitor_checker (&monitored_queue);

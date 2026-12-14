@@ -34,7 +34,7 @@ Locator_Repository::shutdown ()
 int
 Locator_Repository::init (PortableServer::POA_ptr root_poa,
                           PortableServer::POA_ptr imr_poa,
-                          const char* this_ior)
+                          char const* this_ior)
 {
   this->imr_ior_ = this_ior;
   int err = init_repo(imr_poa);
@@ -143,7 +143,7 @@ Locator_Repository::recover_ior ()
     }
 
   // Load the IOR from the specified file if it is available.
-  const ACE_TString& combined_ior_file = this->opts_.ior_filename ();
+  ACE_TString const& combined_ior_file = this->opts_.ior_filename ();
 
   // Check if the file exists. If not, then return 1 indicating
   // we cannot recover our state.
@@ -163,7 +163,7 @@ Locator_Repository::recover_ior ()
         this->imr_ior_ = this->orb_->object_to_string (combined_obj.in ());
       }
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("ImR: Attempting to read combined_ior for ImR_Locator\n");
       return -1;
@@ -191,7 +191,7 @@ Locator_Repository::recover_ior ()
 }
 
 int
-Locator_Repository::setup_multicast (ACE_Reactor* reactor, const char* ior)
+Locator_Repository::setup_multicast (ACE_Reactor* reactor, char const* ior)
 {
   ACE_ASSERT (reactor != nullptr);
 #if defined (ACE_HAS_IP_MULTICAST)
@@ -216,7 +216,7 @@ Locator_Repository::setup_multicast (ACE_Reactor* reactor, const char* ior)
       if (port == 0)
         {
           // Check environment var. for multicast port.
-          const char* port_number = ACE_OS::getenv ("ImplRepoServicePort");
+          char const* port_number = ACE_OS::getenv ("ImplRepoServicePort");
 
           if (port_number != nullptr)
             port = static_cast<CORBA::UShort> (ACE_OS::atoi (port_number));
@@ -263,7 +263,7 @@ Locator_Repository::multicast() const
 }
 
 ACE_CString
-Locator_Repository::lcase (const ACE_CString& s)
+Locator_Repository::lcase (ACE_CString const& s)
 {
   ACE_CString ret(s);
   for (size_t i = 0; i < ret.length (); ++i)
@@ -274,8 +274,8 @@ Locator_Repository::lcase (const ACE_CString& s)
 }
 
 int
-Locator_Repository::unregister_if_address_reused (const ACE_CString& fqname,
-                                                  const char* partial_ior,
+Locator_Repository::unregister_if_address_reused (ACE_CString const& fqname,
+                                                  char const* partial_ior,
                                                   ImR_Locator_i* imr_locator)
 
 {
@@ -346,7 +346,7 @@ Locator_Repository::unregister_if_address_reused (const ACE_CString& fqname,
 
 int
 Locator_Repository::add_server
-  (const ACE_CString& fqname,
+  (ACE_CString const& fqname,
    const ImplementationRepository::StartupOptions & options)
 {
   Server_Info *si = nullptr;
@@ -364,9 +364,9 @@ Locator_Repository::add_server
 
 int
 Locator_Repository::add_server
-  (const ACE_CString& fqname,
-   const ACE_CString& partial_ior,
-   const ACE_CString& ior,
+  (ACE_CString const& fqname,
+   ACE_CString const& partial_ior,
+   ACE_CString const& ior,
    ImplementationRepository::ServerObject_ptr srvobj)
 {
   Server_Info *si = nullptr;
@@ -400,9 +400,9 @@ Locator_Repository::add_server_i (Server_Info *si)
 }
 
 int
-Locator_Repository::add_activator (const ACE_CString& name,
-                        const CORBA::Long token,
-                        const ACE_CString& ior,
+Locator_Repository::add_activator (ACE_CString const& name,
+                        CORBA::Long const token,
+                        ACE_CString const& ior,
                         ImplementationRepository::Activator_ptr act)
 {
   int err = sync_load ();
@@ -435,13 +435,13 @@ Locator_Repository::update_activator (const Activator_Info_Ptr& info)
 }
 
 void
-Locator_Repository::notify_remote_access (const char *,
+Locator_Repository::notify_remote_access (char const *,
                                           ImplementationRepository::AAM_Status)
 {
 }
 
 Server_Info_Ptr
-Locator_Repository::find_by_poa (const ACE_CString & name)
+Locator_Repository::find_by_poa (ACE_CString const & name)
 {
   Locator_Repository::SIMap::ENTRY* sientry = nullptr;
   Locator_Repository::SIMap::ITERATOR siit (servers ());
@@ -457,7 +457,7 @@ Locator_Repository::find_by_poa (const ACE_CString & name)
 }
 
 Server_Info_Ptr
-Locator_Repository::get_active_server (const ACE_CString& name, int pid)
+Locator_Repository::get_active_server (ACE_CString const& name, int pid)
 {
   sync_load ();
   ACE_CString key;
@@ -517,7 +517,7 @@ Locator_Repository::get_active_server (const ACE_CString& name, int pid)
 }
 
 int
-Locator_Repository::remove_server (const ACE_CString& name,
+Locator_Repository::remove_server (ACE_CString const& name,
                                    ImR_Locator_i* imr_locator)
 {
   int const err = sync_load ();
@@ -571,7 +571,7 @@ Locator_Repository::remove_server (const ACE_CString& name,
 
 int
 Locator_Repository::link_peers (Server_Info_Ptr base,
-                                const CORBA::StringSeq p)
+                                CORBA::StringSeq const p)
 {
   sync_load ();
   CORBA::ULong const len = base->peers.length();
@@ -597,7 +597,7 @@ Locator_Repository::link_peers (Server_Info_Ptr base,
 // -------------------------------------------------------------------------------------
 
 Activator_Info_Ptr
-Locator_Repository::get_activator (const ACE_CString& name)
+Locator_Repository::get_activator (ACE_CString const& name)
 {
   sync_load ();
 
@@ -607,14 +607,14 @@ Locator_Repository::get_activator (const ACE_CString& name)
 }
 
 bool
-Locator_Repository::has_activator (const ACE_CString& name)
+Locator_Repository::has_activator (ACE_CString const& name)
 {
   Activator_Info_Ptr activator (nullptr);
   return activators().find (lcase (name), activator) == 0;
 }
 
 int
-Locator_Repository::remove_activator (const ACE_CString& name)
+Locator_Repository::remove_activator (ACE_CString const& name)
 {
   int const err = sync_load ();
   if (err != 0)
@@ -690,7 +690,7 @@ No_Backing_Store::No_Backing_Store (const Options& opts,
 
 No_Backing_Store::~No_Backing_Store () = default;
 
-const ACE_TCHAR*
+ACE_TCHAR const*
 No_Backing_Store::repo_mode () const
 {
   return ACE_TEXT ("Disabled");
@@ -718,7 +718,7 @@ No_Backing_Store::persistent_update (const Activator_Info_Ptr& , bool )
 }
 
 int
-No_Backing_Store::persistent_remove (const ACE_CString& , bool )
+No_Backing_Store::persistent_remove (ACE_CString const& , bool )
 {
   // nothing more to do for no backing store remove
   return 0;

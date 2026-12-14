@@ -30,7 +30,7 @@ ACE_Async_Timer_Queue_Adapter<TQ, TYPE>::timer_queue ()
 
 template <class TQ, class TYPE> int
 ACE_Async_Timer_Queue_Adapter<TQ, TYPE>::cancel (long timer_id,
-                                           const void **act)
+                                           void const **act)
 {
   // Block designated signals.
   ACE_Sig_Guard sg (&this->mask_);
@@ -69,9 +69,9 @@ ACE_Async_Timer_Queue_Adapter<TQ, TYPE>::schedule_ualarm ()
 
 template <class TQ, class TYPE> long
 ACE_Async_Timer_Queue_Adapter<TQ, TYPE>::schedule (TYPE eh,
-                                             const void *act,
-                                             const ACE_Time_Value &future_time,
-                                             const ACE_Time_Value &interval)
+                                             void const *act,
+                                             ACE_Time_Value const &future_time,
+                                             ACE_Time_Value const &interval)
 {
   ACE_UNUSED_ARG (act);
   ACE_UNUSED_ARG (interval);
@@ -194,9 +194,9 @@ ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::mutex ()
 template<class TQ, class TYPE> long
 ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::schedule
     (TYPE handler,
-     const void *act,
-     const ACE_Time_Value &future_time,
-     const ACE_Time_Value &interval)
+     void const *act,
+     ACE_Time_Value const &future_time,
+     ACE_Time_Value const &interval)
 {
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mutex_, -1);
 
@@ -207,7 +207,7 @@ ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::schedule
 
 template<class TQ, class TYPE> int
 ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::cancel (long timer_id,
-                                            const void **act)
+                                            void const **act)
 {
   ACE_GUARD_RETURN (ACE_SYNCH_RECURSIVE_MUTEX, guard, this->mutex_, -1);
 
@@ -306,7 +306,7 @@ ACE_Thread_Timer_Queue_Adapter<TQ, TYPE>::activate (long flags,
                                               void *stack[],
                                               size_t stack_size[],
                                               ACE_thread_t thread_ids[],
-                                              const char* thr_name[])
+                                              char const* thr_name[])
 {
   // Make sure to set this flag in case we were deactivated earlier.
   this->active_ = true;

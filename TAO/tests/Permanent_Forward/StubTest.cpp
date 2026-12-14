@@ -28,12 +28,12 @@
 #endif
 
 static bool
-is_endpoint (TAO_Profile *profile, const char *host, unsigned short port)
+is_endpoint (TAO_Profile *profile, char const *host, unsigned short port)
   {
     TAO_IIOP_Profile *iiop = dynamic_cast<TAO_IIOP_Profile*> (profile);
     TAO_Endpoint *endpoint = iiop->endpoint ();
     TAO_IIOP_Endpoint *iiop_endpoint = dynamic_cast<TAO_IIOP_Endpoint*> (endpoint);
-    const char     * endpoint_host = iiop_endpoint->host();
+    char const     * endpoint_host = iiop_endpoint->host();
     unsigned short   endpoint_port = iiop_endpoint->port();
 
     bool const retval =
@@ -49,13 +49,13 @@ equal_endpoint (TAO_Profile *profile, TAO_Profile *other)
     TAO_IIOP_Profile *iiop = dynamic_cast<TAO_IIOP_Profile*> (profile);
     TAO_Endpoint *endpoint = iiop->endpoint ();
     TAO_IIOP_Endpoint *iiop_endpoint = dynamic_cast<TAO_IIOP_Endpoint*> (endpoint);
-    const char     * endpoint_host = iiop_endpoint->host();
+    char const     * endpoint_host = iiop_endpoint->host();
     unsigned short   endpoint_port = iiop_endpoint->port();
 
     TAO_IIOP_Profile *other_iiop = dynamic_cast<TAO_IIOP_Profile*> (other);
     TAO_Endpoint *other_endpoint = other_iiop->endpoint ();
     TAO_IIOP_Endpoint *other_iiop_endpoint = dynamic_cast<TAO_IIOP_Endpoint*> (other_endpoint);
-    const char     * other_endpoint_host = other_iiop_endpoint->host();
+    char const     * other_endpoint_host = other_iiop_endpoint->host();
     unsigned short   other_endpoint_port = other_iiop_endpoint->port();
 
     bool const retval =
@@ -328,12 +328,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       test_forward_permanent (orb.in());
       test_forward_permanent_mix (orb.in());
     }
-  catch (const CORBA::SystemException& sysex)
+  catch (CORBA::SystemException const& sysex)
     {
       sysex._tao_print_exception ("Unexpected system Exception!!\n");
       return -1;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Unexpected CORBA Exception!\n");
       return -1;

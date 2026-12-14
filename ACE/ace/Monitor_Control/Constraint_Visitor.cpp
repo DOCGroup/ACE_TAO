@@ -14,7 +14,7 @@ namespace ACE
   namespace Monitor_Control
   {
     Constraint_Visitor::Constraint_Visitor (
-      const Monitor_Control_Types::Data& data)
+      Monitor_Control_Types::Data const& data)
       : data_ (data)
     {}
 

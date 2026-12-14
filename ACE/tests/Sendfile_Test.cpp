@@ -76,8 +76,8 @@ client (void *arg)
   for (i = 0; i < sizeof buffer; ++i)
     buffer[i] = static_cast<u_char> (i);
 
-  const ACE_TCHAR file[] = ACE_TEXT ("Sendfile_Test_File");
-  static const size_t file_sz = sizeof (file) / sizeof (file[0]);
+  ACE_TCHAR const file[] = ACE_TEXT ("Sendfile_Test_File");
+  static size_t const file_sz = sizeof (file) / sizeof (file[0]);
   ACE_TCHAR test_file[MAXPATHLEN + 1];
   ACE_HANDLE in_fd = ACE_INVALID_HANDLE;
   if (ACE::get_temp_dir (test_file, MAXPATHLEN - file_sz) == -1

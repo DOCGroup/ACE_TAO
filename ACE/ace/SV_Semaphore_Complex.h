@@ -62,7 +62,7 @@ public:
                             int initial_value = 1,
                             u_short nsems = 1,
                             mode_t perms = ACE_DEFAULT_FILE_PERMS);
-  ACE_SV_Semaphore_Complex (const char *name,
+  ACE_SV_Semaphore_Complex (char const *name,
                             short create = ACE_SV_Semaphore_Complex::ACE_CREATE,
                             int initial_value = 1,
                             u_short nsems = 1,
@@ -71,7 +71,7 @@ public:
 
   /// Open or create an array of SV_Semaphores.  We return 0 if all is
   /// OK, else -1.
-  int open (const char *name,
+  int open (char const *name,
             short flags = ACE_SV_Semaphore_Simple::ACE_CREATE,
             int initial_value = 1,
             u_short nsems = 1,

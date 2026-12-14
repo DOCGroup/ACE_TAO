@@ -20,7 +20,7 @@ public:
   Receiver ();
 
   // = The skeleton methods
-  virtual void receive_data (const Test::Message &message);
+  virtual void receive_data (Test::Message const &message);
 
   virtual void done ();
 
