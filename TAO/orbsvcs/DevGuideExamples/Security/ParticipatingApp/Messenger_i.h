@@ -38,4 +38,4 @@ protected:
   SSLIOP::Current_var ssliop_current_;
 };
 
-#endif /* MESSENGERI_H_  */
+#endif /* MESSENGERI_H_ */

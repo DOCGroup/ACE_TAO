@@ -50,10 +50,10 @@ protected:
   virtual int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
                             ACE_Reactor_Mask = 0);
 
-  // Pointer to the output handler.
+  /// Pointer to the output handler.
   AC_Output_Handler *output_handler_;
 
-  // Keep track of connected client handles.
+  /// Keep track of connected client handles.
   ACE_Handle_Set connected_clients_;
 };
 

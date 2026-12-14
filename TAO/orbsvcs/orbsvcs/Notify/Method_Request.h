@@ -33,7 +33,6 @@ class TAO_Notify_Method_Request_Queueable;
 class TAO_Notify_Serv_Export TAO_Notify_Method_Request
 {
 public:
-  /// Destructor.
   virtual ~TAO_Notify_Method_Request ();
 
   /// Execute the Request

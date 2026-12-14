@@ -141,5 +141,4 @@ AMH_Servant::end_test (Test::AMH_RoundtripResponseHandler_ptr _tao_rh)
     }
 }
 
-
-//Global Footnote: This whole class seems to be thread-safe (and look ma, no locks! :)
+// Global Footnote: This whole class seems to be thread-safe (and look ma, no locks! :)

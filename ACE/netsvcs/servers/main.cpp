@@ -156,8 +156,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               ACE_Reactor::instance ()->remove_handler (sig_set);
             }
 
-          // Destructors of ACE_Service_Object_Ptr's automagically
-          // call fini().
+          // Scope exit calls fini() and deletes each service.
         }
     }
   else // Use dynamic linking.

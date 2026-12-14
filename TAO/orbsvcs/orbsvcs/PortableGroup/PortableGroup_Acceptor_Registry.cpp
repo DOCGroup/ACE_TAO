@@ -45,10 +45,6 @@ TAO_PortableGroup_Acceptor_Registry::open (const TAO_Profile* profile,
       TAO_ProtocolFactorySetItor end =
         orb_core.protocol_factories ()->end ();
 
-      // int found = 0;
-      // If usable protocol (factory) is found then this will be
-      // set equal to 1.
-
       for (TAO_ProtocolFactorySetItor factory =
              orb_core.protocol_factories ()->begin ();
            factory != end;

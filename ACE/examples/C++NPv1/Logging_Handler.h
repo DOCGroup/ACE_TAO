@@ -42,11 +42,11 @@ public:
   // Returns length of record written on success, or -1 on failure.
   int write_log_record (ACE_Message_Block *log_record);
 
-  // Log one record by calling <recv_log_record> and
-  // <write_log_record>.  Returns 0 on success and -1 on failure.
+  /// Log one record by calling @c recv_log_record and
+  /// @c write_log_record.  Returns 0 on success and -1 on failure.
   int log_record ();
 
-  // Accessor method.
+  /// Accessor method.
   ACE_SOCK_Stream &peer () { return logging_peer_; }
 };
 

@@ -43,10 +43,8 @@ class TAO_ORB_Core;
 class TAO_Export TAO_Resume_Handle
 {
 public:
-  /// Constructor.
   TAO_Resume_Handle (TAO_ORB_Core *orb_core = nullptr,
                      ACE_HANDLE h = ACE_INVALID_HANDLE);
-  /// Destructor
   ~TAO_Resume_Handle ();
 
   enum TAO_Handle_Resume_Flag
@@ -59,7 +57,6 @@ public:
   /// Allow the users of this class to change the underlying flag.
   void set_flag (TAO_Handle_Resume_Flag fl);
 
-  /// Assignment operator
   TAO_Resume_Handle &operator= (const TAO_Resume_Handle &rhs);
 
   /// Resume the handle in the reactor only if the ORB uses a TP

@@ -56,19 +56,14 @@ namespace TAO
         CounterT messages_received () override;
 
         ::TimeBase::TimeT open_since () override;
-        //@}
 
       protected:
-        /**
-         * Some helper methods
-         */
-        //@{
-        /// A (strategy) method used to obtain the transport ptr
+      /// A (strategy) method used to obtain the transport pointer.
         const TAO_Transport* transport () const;
 
-        /// A Stats instance. If protocol is unavailable (0) or the
-        /// TAO_HAS_TRANSPORT_CURRENT macro is defined as anything but
-        /// 1, a single static instance will be used.
+      /// A Stats instance. If protocol is unavailable (0) or the
+      /// TAO_HAS_TRANSPORT_CURRENT macro is defined as anything but
+      /// 1, a single static instance will be used.
         const TAO::Transport::Stats* transport_stats () const;
         //@}
 
@@ -88,7 +83,7 @@ namespace TAO
         // The ORB (core) that owes us.
         TAO_ORB_Core* core_;
 
-        // The ORB's TSS slot id for the Transport ptr
+      /// The ORB's TSS slot id for the Transport pointer.
         size_t tss_slot_id_;
       };
   }

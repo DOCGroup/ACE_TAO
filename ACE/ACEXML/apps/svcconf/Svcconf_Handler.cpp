@@ -560,7 +560,7 @@ ACEXML_Svcconf_Handler::get_stream_id (ACEXML_Attributes *alist)
           }
         else
           {
-            // build the error message
+              // build the error message
             ACE_TString msg (ACE_TEXT ("Invalid stream attribute '"));
             msg += ACE_TString (alist->getQName (i));
             msg += ACE_TString (ACE_TEXT ("' for entity '"));
@@ -585,7 +585,7 @@ ACEXML_Svcconf_Handler::get_id (ACEXML_Attributes *alist)
           }
         else
           {
-            // build the error message
+              // build the error message
             ACE_TString msg (ACE_TEXT ("Invalid attribute '"));
             msg += ACE_TString (alist->getQName (i));
             msg += ACE_TString (ACE_TEXT ("', expecting 'id'"));

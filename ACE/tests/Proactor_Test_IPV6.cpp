@@ -255,7 +255,7 @@ MyTask::create_proactor (ProactorType type_proactor, size_t max_op)
 
 #endif // (ACE_WIN32)
 
-  // always delete implementation  1 , not  !(proactor_impl == 0)
+  // Always delete the implementation, even when it is nullptr.
   ACE_NEW_RETURN (this->proactor_,
                   ACE_Proactor (proactor_impl, 1 ),
                   -1);

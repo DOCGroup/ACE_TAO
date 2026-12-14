@@ -1,15 +1,8 @@
-//============================================================================
-//
-//  =FILENAME
-//     Collocation_Test.h
-//
-//  =DESCRIPTION
-//     Server class to perform testing of TAO's collocation mechanism.
-//
-//  =AUTHOR
-//     Nanbor Wang
-//
-//=============================================================================
+/**
+ * @file Coll_Tester.cpp
+ * @brief Implements the collocation test.
+ * @author Nanbor Wang
+ */
 
 #include "Coll_Tester.h"
 #include "Smart_Proxy_Impl.h"

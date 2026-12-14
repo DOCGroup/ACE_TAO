@@ -39,10 +39,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Strategies_Export TAO_SHMIOP_Acceptor : public TAO_Acceptor
 {
 public:
-  /// Constructor.
   TAO_SHMIOP_Acceptor ();
 
-  /// Destructor.
   ~TAO_SHMIOP_Acceptor ();
 
   using TAO_SHMIOP_BASE_ACCEPTOR = TAO_Strategy_Acceptor<TAO_SHMIOP_Connection_Handler, ACE_MEM_ACCEPTOR>;
@@ -55,7 +53,7 @@ public:
    *
    * Please check the documentation in Transport_Acceptor.h for details.
    */
-  //@{
+  /// @{
   int open (TAO_ORB_Core *orb_core,
                     ACE_Reactor *reactor,
                     int version_major,
@@ -77,7 +75,7 @@ public:
 
   int object_key (IOP::TaggedProfile &profile,
                   TAO::ObjectKey &key) override;
-  //@}
+  /// @}
 
   /// Set the MMAP options the MEM_Stream this acceptor creates will
   /// use.

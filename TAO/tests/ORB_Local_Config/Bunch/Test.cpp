@@ -66,7 +66,7 @@ testCompatibility (int , ACE_TCHAR *[])
   return 0;
 }
 
-// @brief Test commandline processing
+/// @brief Test command line processing
 
 int
 testCommandLineDirectives (int , ACE_TCHAR *[])
@@ -104,10 +104,10 @@ testCommandLineDirectives (int , ACE_TCHAR *[])
   return 0;
 }
 
-// @brief Test the helper components used to implement the temporary
-// substitution of the repository currently used as "global" for the
-// sake of registering static services, which are dependent on a dynamic
-// service
+/// @brief Test the helper components used to implement the temporary
+/// substitution of the repository currently used as "global" for the
+/// sake of registering static services, which are dependent on a dynamic
+/// service
 
 int
 testTSSGestalt (int , ACE_TCHAR *[])
@@ -146,7 +146,7 @@ testTSSGestalt (int , ACE_TCHAR *[])
   return 0;
 }
 
-// @brief the main driver
+/// @brief The main driver.
 
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])

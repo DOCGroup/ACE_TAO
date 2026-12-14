@@ -119,7 +119,7 @@ Manager::make_merged_iors ()
   this->object_primary_ =
     this->orb_->string_to_object (first_ior);
 
-  //Second server
+  // Second server
   this->object_secondary_ =
     this->orb_->string_to_object (second_ior);
 

@@ -71,8 +71,6 @@ namespace CORBA
     /// Return the repository ID of the Exception.
     char const* _rep_id () const override;
 
-    // = TAO specific extension.
-
     /// This class has a specific typecode.
     CORBA::TypeCode_ptr _tao_type () const override;
 
@@ -81,7 +79,7 @@ namespace CORBA
     CORBA::Any *exception_ {};
   };
 
-  // The CORBA::UnknownUserException TypeCode.
+  /// The CORBA::UnknownUserException TypeCode.
   extern TAO_DynamicInterface_Export TypeCode_ptr const _tc_UnknownUserException;
 } // End CORBA namespace.
 

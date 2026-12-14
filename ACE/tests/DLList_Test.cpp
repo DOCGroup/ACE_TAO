@@ -1,14 +1,10 @@
-
-//=============================================================================
 /**
  *  @file    DLList_Test.cpp
  *
- *    This test illustrates the use of <ACE_DLList>.
+ *    This test illustrates the use of @c ACE_DLList.
  *
  *  @author James Hu <jxh@cs.wustl.edu> and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/Containers.h"
