@@ -14,7 +14,6 @@
 class Client_Task : public ACE_Task_Base
 {
 public:
-  /// Constructor
   Client_Task (ACE_TCHAR const *input,
                CORBA::ORB_ptr corb,
                ACE_Thread_Manager *thr_mgr);
@@ -27,6 +26,7 @@ public:
   int svc () override;
 
 private:
+  /// Borrowed from the main thread; argv and the default literal outlive this task.
   ACE_TCHAR const *input_;
 
   CORBA::ORB_var corb_;

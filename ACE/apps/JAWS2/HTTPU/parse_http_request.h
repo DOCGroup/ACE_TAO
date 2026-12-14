@@ -29,8 +29,8 @@ public:
 
   enum { HTTPU_OK, NO_MEMORY, BAD_REQUEST, NOT_IMPLEMENTED };
 
+  /// Return HTTPU_OK on success or an error code.
   int error () const;
-  // 0 -> ok
 
   void dump ();
 

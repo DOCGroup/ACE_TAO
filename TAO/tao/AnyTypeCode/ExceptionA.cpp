@@ -14,7 +14,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Specializations for CORBA::Exception Any operators.
+/// Specializations for CORBA::Exception Any operators.
 namespace TAO
 {
   template<>
@@ -78,7 +78,7 @@ namespace TAO
 
 namespace CORBA
 {
-// Insertion of CORBA::Exception - copying.
+/// Inserts a copy of a CORBA::Exception into an Any.
 void
 operator<<= (CORBA::Any &any, const CORBA::Exception &exception)
 {
@@ -89,7 +89,7 @@ operator<<= (CORBA::Any &any, const CORBA::Exception &exception)
       exception);
 }
 
-// Insertion of CORBA::Exception - non-copying.
+/// Insertion of CORBA::Exception - non-copying.
 void
 operator<<= (CORBA::Any &any, CORBA::Exception *exception)
 {

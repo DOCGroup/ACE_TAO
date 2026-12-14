@@ -14,6 +14,7 @@
 #pragma warning(disable:4250)
 #endif /* _MSC_VER */
 
+/// Server-side echo interceptor used for visual checks.
 class ForwardTest_Request_Interceptor
   : public virtual PortableInterceptor::ServerRequestInterceptor
 

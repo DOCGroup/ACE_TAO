@@ -1,22 +1,18 @@
-// ========================================================================
-//
-// = FILE
-//     Program to test the property services.
-//
-// = DESCRIPTION
-//     Here all the objects are at one address space. See the
-//     client.cpp and server.cpp to see property calls on remote
-//     objects.
-//
-// = AUTHOR
-//     Alexander Babu Arulanthu <alex@cs.wustl.edu>
-//
-// ========================================================================
+/**
+ * @file main.cpp
+ * @brief Tests the Property Service.
+ *
+ * The objects in this test run in one address space. The client and server
+ * examples demonstrate property calls on remote objects.
+ *
+ * @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
+ */
 
 #include "orbsvcs/CosPropertyS.h"
 #include "orbsvcs/Property/CosPropertyService_i.h"
 
-
+/// Groups tests for the `PropertySet` interface. Each test method exercises
+/// one or more of its operations.
 class TAO_PropertySet_Tester
 {
   // = TITLE
@@ -38,35 +34,31 @@ public:
   // Destructor.
 
   int test_define_property ();
-  // Defines a char,a short, a long, a float and a string property.
 
+  /// Gets the number of properties currently defined in the PropertySet.
   int test_get_number_of_properties ();
-  // Gets the number of properties currently defined in the PropertySet.
 
+  /// Deletes the named property.
   int test_delete_property (const char *property_name);
-  // Delete a given property.
 
+  /// Checks whether the char, short, and string properties are defined.
   int test_is_property_defined ();
-  // Check the following properties are defined or
-  // no. "char_property", "short_property" and a "string_property".
 
+  /// Gets and prints the float and string property values.
   int test_get_property_value ();
-  // Get the "float_property" and "string_property" and print them
-  // out.
 
+  /// Deletes the char, short, long, and string properties.
   int test_delete_properties ();
-  // Delete char, short,long, and string properties.
 
+  /// Deletes all properties.
   int test_delete_all_properties ();
-  // Delete all the properties.
 
+  /// Defines a sequence of char, short, long, float, and string properties.
   int test_define_properties ();
-  // Define a sequence of properties. a char, a short, a long, a float
-  // and a string.
 
 private:
+  /// The PropertySet under test.
   TAO_PropertySet property_set_;
-  // The PropertySet.
 };
 
 class TAO_PropertyNamesIterator_Tester
@@ -86,12 +78,11 @@ public:
   // Destructor.
 
   int test_next_one ();
-  // Test next one method. Iterate thru all the names in the
-  // PropertySet and print them out.
 
+  /// Tests resetting the iterator.
   int test_reset ();
-  // Test the reset method.
 
+  /// Tests retrieving the next `n` names.
   int test_next_n (size_t n);
   // Test the next_n method.
 private:
@@ -439,8 +430,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                                 argv,
                                                 "internet");
 
-      // = Checking PropertySet interface.
-
       ACE_DEBUG ((LM_DEBUG,
                   "\nTAO_PropertySet Testing\n"));
       TAO_PropertySet_Tester propertyset_tester;
@@ -486,8 +475,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       // Test the number of properties and print it out.
       propertyset_tester.test_get_number_of_properties ();
-
-      // = Checking the PropertyNamesIterator interface.
 
       ACE_DEBUG ((LM_DEBUG,
                   "\nTAO_PropertyNamesIterator Testing\n"));

@@ -328,8 +328,8 @@ ACE_SSL_SOCK_Stream::close ()
       return 0;  // SSL_SOCK_Stream was never opened.
     }
 
-  // SSL_shutdown() returns 1 on successful shutdown of the SSL
-  // connection, not 0.
+  // Zero means our close notification was sent; one means both peers
+  // completed shutdown. Neither requires another call before closing.
   int const status = ::SSL_shutdown (this->ssl_.get ());
 
   switch (::SSL_get_error (this->ssl_.get (), status))

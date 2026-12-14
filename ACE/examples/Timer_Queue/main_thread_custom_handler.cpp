@@ -1,4 +1,3 @@
-//=============================================================================
 /**
  *  @file    main_thread_custom_handler.cpp
  *
@@ -7,10 +6,9 @@
  *    threads.
  *    It also uses custom event handlers for timer events.
  *
- *  @author Douglas Schmidt      <d.schmidt@vanderbilt.edu> && Sergio Flores-Gaitan <sergio@cs.wustl.edu>  && Alon Diamant         <diamant.alon@gmail.com>
+ *  @author Douglas Schmidt <d.schmidt@vanderbilt.edu>, Sergio Flores-Gaitan
+ *          <sergio@cs.wustl.edu>, and Alon Diamant <diamant.alon@gmail.com>
  */
-//=============================================================================
-
 
 #include "ace/OS_main.h"
 #include "Driver.h"

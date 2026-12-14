@@ -64,7 +64,7 @@ public:
   /// Dump the state of this object.
   void dump () const;
 
-  // Declare the dynamic allocation hooks.
+  /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
   /// Pointer to the argument.
@@ -198,7 +198,7 @@ public:
    *
    * These methods access the argument vector contained in this object.
    */
-  //@{
+  /// @{
   /**
    * Returns the specified element of the current argument vector.
    *
@@ -226,12 +226,12 @@ public:
    */
   const CHAR_TYPE *buf ();
 
-  //@}
+  /// @}
 
   /// Dump the state of this object.
   void dump () const;
 
-  // Declare the dynamic allocation hooks.
+  /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
   /**

@@ -1,14 +1,13 @@
-// ============================================================================
 /**
  *  @file Proactor_Scatter_Gather_Test.cpp
  *
  *  The test runs on a single thread, and involves a single Sender,
  *  two Receivers and a single Writer.  The Sender async-reads
- *  (scattered) from a file into chunks of <page size>.  It
+ *  (scattered) from a file into chunks of @a page size.  It
  *  async-sends (gathered) the odd chunks to the first receiver over a
  *  stream, and the even chunks to the second receiver over a
  *  different stream.  The receivers async-read (scattered) from the
- *  socket streams into chunks in size of <page size>, and convey the
+ *  socket streams into chunks in size of @a page size, and convey the
  *  data to the Writer.  The Writer reconstructs the file using
  *  async-write (gathered).  Then, the reconstructed file is compared
  *  to the original file to determine test success. So, It covers both
@@ -22,7 +21,6 @@
  *  Proactor_Test.cpp.
  *
  *  @author Edan Ayal <edanayal@yahoo.com> */
-// ============================================================================
 
 #include "test_config.h"
 
@@ -283,7 +281,7 @@ public:
   //FUZZ: enable check_for_lack_ACE_OS
 
 protected:
-  /// This is called by the framework when asynchronous <read> operation from the
+  /// This is called by the framework when asynchronous read operation from the
   /// socket completes.
   virtual void handle_read_stream (const ACE_Asynch_Read_Stream::Result &result);
 
@@ -332,7 +330,7 @@ public:
   void on_delete_receiver ();
 
 protected:
-  /// This is called by the framework when an asynchronous <write> to the file
+  /// This is called by the framework when an asynchronous write to the file
   /// completes.
   virtual void handle_write_file (const ACE_Asynch_Write_File::Result &result);
 

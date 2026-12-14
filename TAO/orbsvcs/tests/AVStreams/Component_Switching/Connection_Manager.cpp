@@ -358,9 +358,6 @@ Connection_Manager::connect_to_sender ()
   // Since senders terminate the streams, we don't need the streamctrl
   // for these.
   //
-  // this->streamctrls_.bind (flowname,
-  //                          streamctrl_object);
-
   // Initialize the  QoS
   AVStreams::streamQoS_var the_qos (new AVStreams::streamQoS);
 

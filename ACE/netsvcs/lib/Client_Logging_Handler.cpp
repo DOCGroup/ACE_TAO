@@ -451,29 +451,27 @@ protected:
 
 private:
   int parse_args (int argc, ACE_TCHAR *argv[]);
-  // Parse svc.conf arguments.
 
+  /// Host where the logging server is located.
   const ACE_TCHAR *server_host_;
-  // Host where the logging server is located.
 
+  /// Port number where the logging server is listening for connections.
   u_short server_port_;
-  // Port number where the logging server is listening for
-  // connections.
 
+  /// Address to connect to the server logging daemon.
   ACE_INET_Addr server_addr_;
-  // Address to connect to the server logging daemon.
 
+  /// Local IP/port number to use for the connection to the server logging
+  /// daemon.
   ACE_INET_Addr local_addr_;
-  // Local IP/port number to use for the connection to the server logging
-  // daemon.
 
+  /// Communication endpoint where the client logging daemon listens for
+  /// connections from clients.
   const ACE_TCHAR *logger_key_;
-  // Communication endpoint where the client logging daemon will
-  // listen for connections from clients.
 
+  /// Singleton handler that receives messages from clients and forwards
+  /// them to the server.
   ACE_Client_Logging_Handler *handler_;
-  // Pointer to the singleton handler that receives messages from
-  // clients and forwards to the server.
 };
 
 int

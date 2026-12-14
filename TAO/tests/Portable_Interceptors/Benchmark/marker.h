@@ -22,9 +22,8 @@ class Marker
 
  private:
   ACE_Throughput_Stats throughput_method_ready_;
-  // Keep throughput statistics on a per-thread basis
+  /// Per-thread throughput statistics for the authenticate method.
   ACE_Throughput_Stats throughput_method_authenticate_;
-  // Keep throughput statistics on a per-thread basis
+  /// Per-thread throughput statistics for the update_records method.
   ACE_Throughput_Stats throughput_method_update_records_;
-  // Keep throughput statistics on a per-thread basis
 };

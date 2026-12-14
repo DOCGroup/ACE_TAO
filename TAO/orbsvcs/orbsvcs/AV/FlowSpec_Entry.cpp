@@ -500,7 +500,6 @@ TAO_Forward_FlowSpec_Entry::TAO_Forward_FlowSpec_Entry (const char *flowname,
 {
 }
 
-// constructor to construct the entry from the arguments.
 TAO_Forward_FlowSpec_Entry::TAO_Forward_FlowSpec_Entry (const char *flowname,
                                                         const char *direction,
                                                         const char *format_name ,
@@ -828,7 +827,6 @@ TAO_Reverse_FlowSpec_Entry::TAO_Reverse_FlowSpec_Entry (const char *flowname,
 {
 }
 
-// constructor to construct an entry from the arguments.
 TAO_Reverse_FlowSpec_Entry::TAO_Reverse_FlowSpec_Entry (const char *flowname,
                                                         const char *direction,
                                                         const char *format_name ,

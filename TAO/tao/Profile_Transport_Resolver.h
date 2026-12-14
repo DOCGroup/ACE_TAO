@@ -58,7 +58,6 @@ namespace TAO
   class TAO_Export Profile_Transport_Resolver
   {
   public:
-    /// Constructor
     /**
      * With @a block we tell whether this resolved should always deliver
      * a connection by blocking or unblock before the connection is
@@ -82,7 +81,7 @@ namespace TAO
      */
     void resolve (ACE_Time_Value *val);
 
-    //@{
+    /// @{
     /**
      * @name Accessors and mutators for this class. The following methods
      * are used by the clients of this class to access strategies and
@@ -114,7 +113,7 @@ namespace TAO
     /// Accessor to indicate whether we should block while
     /// establishing a connection.
     bool blocked_connect () const;
-    //@}
+    /// @}
 
     /// Signal to let the resolver know that the transport has been
     /// released back to the cache.

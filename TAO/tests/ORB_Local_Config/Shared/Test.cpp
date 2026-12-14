@@ -6,9 +6,7 @@
 
 #include "Service_Configuration_Per_ORB.h"
 
-// @brief All default-constructor-created Service Config instabces referr to the
-// The One Global Configuration
-
+/// Tests service visibility when a gestalt uses the process-global repository.
 int
 testReusingGlobals (int , ACE_TCHAR *[])
 {

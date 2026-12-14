@@ -64,7 +64,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       server->hello(3);
 
 #if (TAO_HAS_MINIMUM_CORBA == 0)
-      // Testing the _non_existent function
+        // Test the _non_existent function.
       ACE_DEBUG ((LM_DEBUG, "Testing _non_existent()\n"));
       CORBA::Boolean ne =
         server->_non_existent();

@@ -12,15 +12,13 @@
 
 class Thread_Handler : public ACE_Event_Handler
 {
-  // = TITLE
-  //   Illustrate how the ACE_Reactor's thread-safe event notification
-  //   mechanism works.
-  //
-  // = DESCRIPTION
-  //   Handle timeouts in the main thread via the ACE_Reactor and I/O
-  //   events in a separate thread.  Just before the separate I/O
-  //   thread exits it notifies the ACE_Reactor in the main thread
-  //   using the ACE_Reactor's notification mechanism.
+  /**
+   * @brief Illustrates the ACE_Reactor thread-safe notification mechanism.
+   *
+   * Timeouts are handled in the main thread and I/O events in a separate
+   * thread. Before the I/O thread exits, it notifies the main thread's
+   * ACE_Reactor.
+   */
 public:
   Thread_Handler (long delay,
                   long interval,
@@ -48,8 +46,8 @@ public:
   // Handle timeout events in the main thread.
 
   int handle_input (ACE_HANDLE) override;
-  // General notification messages to the Reactor.
 
+  /// Performs notifications.
   virtual int notify (ACE_Time_Value *tv = nullptr);
   // Perform notifications.
 

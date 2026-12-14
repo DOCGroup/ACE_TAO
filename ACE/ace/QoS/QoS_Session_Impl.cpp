@@ -230,7 +230,7 @@ ACE_RAPI_Session::ACE_RAPI_Session ()
            ACE_INET_Addr ("0"));
 }
 
-// Open a RAPI QoS session [dest IP, dest port, Protocol ID].
+/// Open a RAPI QoS session [dest IP, dest port, Protocol ID].
 int
 ACE_RAPI_Session::open (ACE_INET_Addr dest_addr,
                         ACE_Protocol_ID protocol_id)
@@ -267,7 +267,7 @@ ACE_RAPI_Session::open (ACE_INET_Addr dest_addr,
   return 0;
 }
 
-// Close the RAPI QoS Session.
+/// Close the RAPI QoS Session.
 int
 ACE_RAPI_Session::close ()
 {
@@ -285,14 +285,14 @@ ACE_RAPI_Session::close ()
   return 0;
 }
 
-//Get the most recent RSVP event that occurred
+/// Returns the most recent QoS event.
 ACE_QoS_Session::RSVP_Event_Type
 ACE_RAPI_Session::rsvp_event_type ()
 {
   return this->rsvp_event_type_;
 }
 
-//Set the most recent RSVP event that occurred
+/// Sets the most recent QoS event.
 void
 ACE_RAPI_Session::rsvp_event_type (ACE_QoS_Session::RSVP_Event_Type event_type)
 {
@@ -317,7 +317,7 @@ ACE_RAPI_Session::qos (ACE_SOCK * /* socket */,
   return 0;
 }
 
-// Set sending QoS for this RAPI session.
+/// Set sending QoS for this RAPI session.
 int
 ACE_RAPI_Session::sending_qos (const ACE_QoS &ace_qos)
 {
@@ -419,7 +419,7 @@ ACE_RAPI_Session::sending_qos (const ACE_QoS &ace_qos)
   return 0;
 }
 
-// Set receiving QoS for this RAPI session.
+/// Set receiving QoS for this RAPI session.
 int
 ACE_RAPI_Session::receiving_qos (const ACE_QoS &ace_qos)
 {
@@ -534,10 +534,9 @@ ACE_RAPI_Session::update_qos ()
   return 0;
 }
 
-// Construct a simplified RAPI Sender TSpec object
-// from an ACE_Flow_Spec. Note the form of the TSpec is
-// simplified as against the full bodied IntServ version.
-
+/// Construct a simplified RAPI Sender TSpec object
+/// from an ACE_Flow_Spec. Note the form of the TSpec is
+/// simplified as against the full bodied IntServ version.
 rapi_tspec_t *
 ACE_RAPI_Session::init_tspec_simplified (const ACE_Flow_Spec &flow_spec)
 {
@@ -564,11 +563,9 @@ ACE_RAPI_Session::init_tspec_simplified (const ACE_Flow_Spec &flow_spec)
   return (t_spec);
 }
 
-
-// Construct a simplified RAPI flowspec object from ACE_Flow_Spec.
-// Note the form of the FlowSpec is simplified as against the
-// full bodied IntServ version.
-
+/// Construct a simplified RAPI flowspec object from ACE_Flow_Spec.
+/// @note The form of the FlowSpec is simplified as against the
+/// full bodied IntServ version.
 rapi_flowspec_t *
 ACE_RAPI_Session::init_flowspec_simplified(const ACE_Flow_Spec &flow_spec)
 {
@@ -629,7 +626,7 @@ ACE_GQoS_Session::ACE_GQoS_Session ()
   ACE_TRACE ("ACE_GQoS_Session::ACE_GQoS_Session");
 }
 
-// Open a GQoS session [dest IP, dest port, Protocol ID].
+/// Open a GQoS session [dest IP, dest port, Protocol ID].
 int
 ACE_GQoS_Session::open (ACE_INET_Addr dest_addr,
                         ACE_Protocol_ID protocol_id)
@@ -642,7 +639,7 @@ ACE_GQoS_Session::open (ACE_INET_Addr dest_addr,
   return 0;
 }
 
-// Close the GQoS Session.
+/// Close the GQoS Session.
 int
 ACE_GQoS_Session::close ()
 {
@@ -650,7 +647,7 @@ ACE_GQoS_Session::close ()
   return 0;
 }
 
-// Set the QoS for this GQoS session.
+/// Set the QoS for this GQoS session.
 int
 ACE_GQoS_Session::qos (ACE_SOCK *socket,
                        ACE_QoS_Manager *qos_manager,
@@ -693,14 +690,14 @@ ACE_GQoS_Session::update_qos ()
   return 0;
 }
 
-//Get the most recent RSVP event that occurred
+/// Returns the most recent QoS event.
 ACE_QoS_Session::RSVP_Event_Type
 ACE_GQoS_Session::rsvp_event_type ()
 {
   return this->rsvp_event_type_;
 }
 
-//Set the most recent RSVP event that occurred
+/// Sets the most recent QoS event.
 void
 ACE_GQoS_Session::rsvp_event_type (ACE_QoS_Session::RSVP_Event_Type event_type)
 {
