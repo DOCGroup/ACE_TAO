@@ -109,13 +109,13 @@ Ping_Pong::handle_input (ACE_HANDLE)
 
   if (n != (ssize_t) this->buflen_)
     ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("(%P|%t) reading [%d] %p\n"),
+                       ACE_TEXT ("(%P|%t) reading [%H] %p\n"),
                        handle_,
                        ACE_TEXT ("read")),
                       -1);
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) reading <%d> (%d) [%d] = %C\n"),
+              ACE_TEXT ("(%P|%t) reading <%H> (%d) [%d] = %C\n"),
               this->handle_,
               *(int *) this->buf_,
               *(int *) (this->buf_ + sizeof (int)),
@@ -126,7 +126,7 @@ Ping_Pong::handle_input (ACE_HANDLE)
                          this->buflen_);
   if (n == -1)
     ACE_ERROR_RETURN ((LM_ERROR,
-                       ACE_TEXT ("[%d] %p\n"),
+                       ACE_TEXT ("[%H] %p\n"),
                        handle_,
                        ACE_TEXT ("read")),
                       -1);
@@ -134,7 +134,7 @@ Ping_Pong::handle_input (ACE_HANDLE)
   char *buf = this->buf_ + (2 * sizeof (int));
 
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("(%P|%t) reading <%d> = %*C\n"),
+              ACE_TEXT ("(%P|%t) reading <%H> = %*C\n"),
               this->handle_,
               n,
               buf));
@@ -157,7 +157,7 @@ Ping_Pong::handle_output (ACE_HANDLE)
   else
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) writing <%d> [%d]\n"),
+                  ACE_TEXT ("(%P|%t) writing <%H> [%d]\n"),
                   this->handle_,
                   this->pid_));
       return 0;
@@ -170,7 +170,7 @@ Ping_Pong::handle_output (ACE_HANDLE)
   else
     {
       ACE_DEBUG ((LM_DEBUG,
-                  ACE_TEXT ("(%P|%t) writing <%d>\n"),
+                  ACE_TEXT ("(%P|%t) writing <%H>\n"),
                   this->handle_));
       return 0;
     }

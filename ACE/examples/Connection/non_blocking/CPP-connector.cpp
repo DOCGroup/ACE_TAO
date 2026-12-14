@@ -23,7 +23,7 @@ template <typename PEER_STREAM> int
 Peer_Handler<PEER_STREAM>::open (void *)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("activating %d\n"),
+              ACE_TEXT ("activating %H\n"),
               this->peer ().get_handle ()));
   this->action_ = &Peer_Handler<PEER_STREAM>::connected;
 
@@ -165,7 +165,7 @@ Peer_Handler<PEER_STREAM>::handle_close (ACE_HANDLE h,
                                      ACE_Reactor_Mask mask)
 {
   ACE_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("closing down handle %d with mask %d\n"),
+              ACE_TEXT ("closing down handle %H with mask %d\n"),
               h,
               mask));
 

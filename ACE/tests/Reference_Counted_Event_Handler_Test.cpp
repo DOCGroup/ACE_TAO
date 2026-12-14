@@ -170,7 +170,7 @@ Reference_Counted_Event_Handler::handle_close (ACE_HANDLE handle,
                                                ACE_Reactor_Mask masks)
 {
   ACE_DEBUG ((LM_DEBUG,
-              "Reference_Counted_Event_Handler::handle_close() called with handle = %d and masks = %d. "
+              "Reference_Counted_Event_Handler::handle_close() called with handle = %H and masks = %d. "
               "Reference count is %d\n",
               handle,
               masks,
@@ -583,7 +583,7 @@ Simple_Event_Handler::handle_close (ACE_HANDLE handle,
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Simple_Event_Handler::handle_close() called with ")
-              ACE_TEXT ("handle = %d and masks = %d with close count = %d.\n"),
+              ACE_TEXT ("handle = %H and masks = %d with close count = %d.\n"),
               handle,
               masks,
               --this->close_count_));
@@ -843,7 +843,7 @@ Closed_In_Upcall_Event_Handler::handle_close (ACE_HANDLE handle,
 {
   ACE_DEBUG ((LM_DEBUG,
               ACE_TEXT ("Closed_In_Upcall_Event_Handler::handle_close() ")
-              ACE_TEXT ("called with handle = %d and masks = %d. ")
+              ACE_TEXT ("called with handle = %H and masks = %d. ")
               ACE_TEXT ("Reference count is %d\n"),
               handle,
               masks,
