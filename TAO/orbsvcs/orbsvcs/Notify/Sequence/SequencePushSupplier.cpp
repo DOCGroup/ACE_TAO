@@ -36,9 +36,9 @@ TAO_Notify_SequencePushSupplier::get_ior () const
   try
   {
     CORBA::String_var ior = orb->object_to_string(this->push_supplier_.in());
-    result = static_cast<const char*> (ior.in ());
+    result = static_cast<char const*> (ior.in ());
   }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
   {
     result.fast_clear();
   }

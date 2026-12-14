@@ -22,7 +22,7 @@ Marker::accumulate_into (ACE_Throughput_Stats &throughput,
 }
 
 void
-Marker::dump_stats (const ACE_TCHAR* msg,
+Marker::dump_stats (ACE_TCHAR const* msg,
                     ACE_High_Res_Timer::global_scale_factor_type gsf,
                     int which_method)
 {

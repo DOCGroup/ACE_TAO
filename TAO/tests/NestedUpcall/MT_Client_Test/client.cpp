@@ -156,7 +156,7 @@ MT_Client::run ()
                                        0);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("MT_Client:run");
       return -1;
@@ -241,7 +241,7 @@ MT_Client::init (int argc, ACE_TCHAR **argv,
 
       poa_manager->activate ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("MT_Client::init");
       return -1;
@@ -322,7 +322,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb_manager.fini ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("main");
     }

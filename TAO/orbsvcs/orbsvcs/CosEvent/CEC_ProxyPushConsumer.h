@@ -44,7 +44,7 @@ public:
   using _var_type = CosEventChannelAdmin::ProxyPushConsumer_var;
 
   TAO_CEC_ProxyPushConsumer (TAO_CEC_EventChannel* event_channel,
-                             const ACE_Time_Value &timeout);
+                             ACE_Time_Value const &timeout);
 
   ~TAO_CEC_ProxyPushConsumer () override;
 

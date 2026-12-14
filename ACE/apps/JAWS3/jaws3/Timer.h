@@ -20,7 +20,7 @@ public:
 
   /// Schedules a timer to expire at the current time plus delta.
   virtual void schedule_timer ( long *timer_id
-                              , const ACE_Time_Value &delta
+                              , ACE_Time_Value const &delta
                               , JAWS_Event_Completer *completer
                               , void *act = 0
                               ) = 0;
@@ -28,7 +28,7 @@ public:
 
   /// Schedules a timer to expire at tv.
   virtual void schedule_absolute_timer ( long *timer_id
-                                       , const ACE_Time_Value &tv
+                                       , ACE_Time_Value const &tv
                                        , JAWS_Event_Completer *completer
                                        , void *act = 0
                                        ) = 0;
@@ -37,7 +37,7 @@ public:
   /// Schedules a timer at the current time plus interval, then repeats it
   /// after each interval.
   virtual void schedule_interval_timer ( long *timer_id
-                                       , const ACE_Time_Value &interval
+                                       , ACE_Time_Value const &interval
                                        , JAWS_Event_Completer *completer
                                        , void *act = 0
                                        ) = 0;
@@ -60,19 +60,19 @@ public:
   }
 
   void schedule_timer ( long *timer_id
-                      , const ACE_Time_Value &delta
+                      , ACE_Time_Value const &delta
                       , JAWS_Event_Completer *completer
                       , void *act = 0
                       );
 
   void schedule_absolute_timer ( long *timer_id
-                               , const ACE_Time_Value &tv
+                               , ACE_Time_Value const &tv
                                , JAWS_Event_Completer *completer
                                , void *act = 0
                                );
 
   void schedule_interval_timer ( long *timer_id
-                               , const ACE_Time_Value &interval
+                               , ACE_Time_Value const &interval
                                , JAWS_Event_Completer *completer
                                , void *act = 0
                                );

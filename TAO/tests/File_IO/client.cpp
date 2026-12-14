@@ -79,7 +79,7 @@ validate_connection (CORBA::Object_ptr object)
         {
           object->_non_existent ();
         }
-      catch (const CORBA::TRANSIENT& )
+      catch (CORBA::TRANSIENT const& )
         {
           // Ignore...
         }
@@ -125,7 +125,7 @@ MTTEST (void *args)
       // close the file
       fd->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught in main");
       return 0;
@@ -178,7 +178,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
       ACE_Thread_Manager::instance()->wait();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught in main");
       return -1;

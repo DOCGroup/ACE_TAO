@@ -39,7 +39,7 @@ public:
   static void usage();           // operator help message
 
 private:
-  set(const set&);
+  set(set const&);
 
   UdpAddress address_;
   Pdu pdu_;                                // construct a request Pdu
@@ -223,7 +223,7 @@ int set::run()
        " SET SAMPLE PROGRAM \nOID: " << oid_.to_string() << "\n";
    target_.get_address(address_); // target updates port used
    int rc;
-   const char *name = address_.resolve_hostname(rc);
+   char const *name = address_.resolve_hostname(rc);
 
    cout << "Device: " << address_ << " ";
 
@@ -251,7 +251,7 @@ int set::run()
      }
    }
    else {
-    const char *ptr = snmp_.error_string();
+    char const *ptr = snmp_.error_string();
     cout << "ASNMP:ERROR: set command failed reason: " << ptr << endl;
   }
   cout << "ASNMP:INFO:command completed normally.\n"<< endl;

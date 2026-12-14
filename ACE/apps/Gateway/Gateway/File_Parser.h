@@ -45,7 +45,7 @@ public:
   virtual ~File_Parser ();
 
   // = Open and Close the file specified
-  int open (const ACE_TCHAR filename[]);
+  int open (ACE_TCHAR const filename[]);
   int close ();
 
   /// Pure virtual hook for subclasses to fill in an entry using the

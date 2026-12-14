@@ -29,7 +29,7 @@ public:
     ::A::FollowUp_out follow_up);
 
   virtual void report (
-    const char * msg);
+    char const * msg);
 
   void shutdown ();
 
@@ -59,8 +59,8 @@ public:
 
   void set_reply_handler (A::AMI_TestHandler_ptr rh);
 
-  virtual int handle_timeout (const ACE_Time_Value &tv,
-                              const void *arg);
+  virtual int handle_timeout (ACE_Time_Value const &tv,
+                              void const *arg);
 
   virtual int handle_exception (ACE_HANDLE fc = ACE_INVALID_HANDLE);
 

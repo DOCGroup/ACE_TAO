@@ -18,7 +18,7 @@
 // Data Section
 
 static TAO_Notify_Tests_SequencePushSupplier* supplier_1 = 0;
-static const ACE_TCHAR* ior_output_file = ACE_TEXT ("supplier.ior");
+static ACE_TCHAR const* ior_output_file = ACE_TEXT ("supplier.ior");
 
 // Subroutine Section
 
@@ -193,7 +193,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
           ec->destroy ();
         }
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
   {
     e._tao_print_exception ("Error: ");
     status = 1;

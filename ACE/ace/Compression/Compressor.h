@@ -60,7 +60,7 @@ public:
     * for the possibility that a reduced compressed length
     * is not possible.
     */
-  virtual ACE_UINT64 compress(const void *in_ptr,
+  virtual ACE_UINT64 compress(void const *in_ptr,
                               ACE_UINT64 in_len,
                               void *out_ptr,
                               ACE_UINT64 max_out_len) = 0;
@@ -73,7 +73,7 @@ public:
     * otherwise the return value will indicate the resultant
     * @a out_ptr decompressed buffer length.
     */
-  virtual ACE_UINT64 decompress(const void *in_ptr,
+  virtual ACE_UINT64 decompress(void const *in_ptr,
                                 ACE_UINT64 in_len,
                                 void *out_ptr,
                                 ACE_UINT64 max_out_len) = 0;

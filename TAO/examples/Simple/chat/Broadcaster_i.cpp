@@ -10,7 +10,7 @@
 #include "Broadcaster_i.h"
 
 bool
-Broadcaster_i::Receiver_Data::operator == (const Broadcaster_i::Receiver_Data &receiver_data) const
+Broadcaster_i::Receiver_Data::operator == (Broadcaster_i::Receiver_Data const &receiver_data) const
 {
   // The <_is_equivalent> function checks if the _var and _ptr objects
   // are the same.  NOTE: this call might not behave well on other
@@ -23,7 +23,7 @@ Broadcaster_i::Receiver_Data::operator == (const Broadcaster_i::Receiver_Data &r
 
 void
 Broadcaster_i::add (Receiver_ptr receiver,
-                    const char *nickname)
+                    char const *nickname)
 {
   Broadcaster_i::Receiver_Data receiver_data;
 
@@ -45,7 +45,7 @@ Broadcaster_i::add (Receiver_ptr receiver,
     {
       this->broadcast (broadcast_string.fast_rep ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Broadcaster_i::broadcast failed.\t\n");
     }
@@ -88,7 +88,7 @@ Broadcaster_i::remove (Receiver_ptr receiver)
 
 void
 Broadcaster_i::say (Receiver_ptr receiver,
-                    const char *text)
+                    char const *text)
 {
   try
     {
@@ -113,14 +113,14 @@ Broadcaster_i::say (Receiver_ptr receiver,
 
       this->broadcast (broadcast_string.fast_rep ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Broadcaster_i::say\t\n");
     }
 }
 
 void
-Broadcaster_i::broadcast (const char *text)
+Broadcaster_i::broadcast (char const *text)
 {
   // Broadcast the message to all registered clients.
 
@@ -132,7 +132,7 @@ Broadcaster_i::broadcast (const char *text)
         {
           (*iter).receiver_->message (text);
         }
-      catch (const CORBA::Exception& ex)
+      catch (CORBA::Exception const& ex)
         {
           ex._tao_print_exception ("Failed to send a message\n");
         }

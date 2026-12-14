@@ -61,7 +61,7 @@ using ACE_stat = struct stat;
 namespace ACE_OS
 {
   ACE_NAMESPACE_INLINE_FUNCTION
-  ACE_HANDLE creat (const ACE_TCHAR *filename,
+  ACE_HANDLE creat (ACE_TCHAR const *filename,
                     mode_t mode);
 
   /// @name A set of wrappers for low-level file operations.
@@ -72,7 +72,7 @@ namespace ACE_OS
   ACE_OFF_T filesize (ACE_HANDLE handle);
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  ACE_OFF_T filesize (const ACE_TCHAR *handle);
+  ACE_OFF_T filesize (ACE_TCHAR const *handle);
   /// @}
 
   ACE_NAMESPACE_INLINE_FUNCTION
@@ -80,7 +80,7 @@ namespace ACE_OS
              ACE_stat *);
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  int lstat (const char *,
+  int lstat (char const *,
              ACE_stat *);
 
 #if defined (ACE_HAS_WCHAR)
@@ -90,7 +90,7 @@ namespace ACE_OS
 #endif /* ACE_HAS_WCHAR */
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  int mkdir (const char *path,
+  int mkdir (char const *path,
              mode_t mode = ACE_DEFAULT_DIR_PERMS);
 
 #if defined (ACE_HAS_WCHAR)
@@ -100,11 +100,11 @@ namespace ACE_OS
 #endif /* ACE_HAS_WCHAR */
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  int mkfifo (const ACE_TCHAR *file,
+  int mkfifo (ACE_TCHAR const *file,
               mode_t mode = ACE_DEFAULT_FILE_PERMS);
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  int stat (const char *file, ACE_stat *);
+  int stat (char const *file, ACE_stat *);
 
 #if defined (ACE_HAS_WCHAR)
   ACE_NAMESPACE_INLINE_FUNCTION

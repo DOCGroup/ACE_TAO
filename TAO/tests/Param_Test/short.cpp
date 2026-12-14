@@ -20,7 +20,7 @@ Test_Short::~Test_Short ()
   this->opname_ = 0;
 }
 
-const char *
+char const *
 Test_Short::opname () const
 {
   return this->opname_;
@@ -78,7 +78,7 @@ Test_Short::run_sii_test (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Short::run_sii_test\n");
     }

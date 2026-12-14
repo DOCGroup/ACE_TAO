@@ -40,7 +40,7 @@ ACE_Stack_Trace::ACE_Stack_Trace (ssize_t starting_frame_offset, size_t num_fram
   this->generate_trace (starting_frame_offset, num_frames);
 }
 
-const char*
+char const*
 ACE_Stack_Trace::c_str () const
 {
   return &this->buf_[0];
@@ -71,8 +71,8 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset, size_t num_frame
 void
 ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset, size_t num_frames)
 {
-  const size_t MAX_FRAMES = 128;
-  const ssize_t INITIAL_FRAME = 3;
+  size_t const MAX_FRAMES = 128;
+  ssize_t const INITIAL_FRAME = 3;
 
   void* stack[MAX_FRAMES];
   size_t stack_size = 0;
@@ -176,8 +176,8 @@ void
 ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
                                  size_t num_frames)
 {
-  const size_t MAX_FRAMES = 128;
-  const ssize_t INITIAL_FRAME = 3;
+  size_t const MAX_FRAMES = 128;
+  ssize_t const INITIAL_FRAME = 3;
 
   if (num_frames == 0)
     num_frames = MAX_FRAMES;
@@ -213,8 +213,8 @@ void
 ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
                                  size_t num_frames)
 {
-  const size_t MAX_FRAMES = 128;
-  const ssize_t INITIAL_FRAME = 2;
+  size_t const MAX_FRAMES = 128;
+  ssize_t const INITIAL_FRAME = 2;
 
   if (num_frames == 0) num_frames = MAX_FRAMES;
   size_t starting_frame =
@@ -259,7 +259,7 @@ ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
           //Hopefully a future version of VxWorks will have a system call
           //for an RTP to query its own symbols, but this is not possible now.
           //An enhancement request has been filed under WIND00123307.
-          const char *fnName = "(no symbols)";
+          char const *fnName = "(no symbols)";
 
           static constexpr int N_ARGS = 12;
           ACE_VX_USR_ARG_T buf[N_ARGS];
@@ -570,8 +570,8 @@ void
 ACE_Stack_Trace::generate_trace (ssize_t starting_frame_offset,
                                  size_t num_frames)
 {
-  const size_t MAX_FRAMES = 128;
-  const ssize_t INITIAL_FRAME = 3;
+  size_t const MAX_FRAMES = 128;
+  ssize_t const INITIAL_FRAME = 3;
 
   if (num_frames == 0)
     num_frames = MAX_FRAMES;

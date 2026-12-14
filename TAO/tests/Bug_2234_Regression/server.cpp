@@ -90,7 +90,7 @@ public:
   }
 
   char *TestString(
-    const char *a,
+    char const *a,
     CORBA::String_out b,
     char *&c
  )
@@ -134,7 +134,7 @@ public:
   }
 
   Test::MyNonVarStruct TestNonVarStruct(
-    const Test::MyNonVarStruct &a,
+    Test::MyNonVarStruct const &a,
     Test::MyNonVarStruct_out b,
     Test::MyNonVarStruct &c
  )
@@ -169,7 +169,7 @@ public:
   }
 
   Test::MyVarStruct *TestVarStruct(
-    const Test::MyVarStruct &a,
+    Test::MyVarStruct const &a,
     Test::MyVarStruct_out b,
     Test::MyVarStruct &c
  )
@@ -230,7 +230,7 @@ public:
   }
 
   Test::MyNonVarUnion TestNonVarUnion(
-    const Test::MyNonVarUnion &a,
+    Test::MyNonVarUnion const &a,
     Test::MyNonVarUnion_out b,
     Test::MyNonVarUnion &c)
   {
@@ -274,7 +274,7 @@ public:
   }
 
   Test::MyVarUnion *TestVarUnion(
-    const Test::MyVarUnion &a,
+    Test::MyVarUnion const &a,
     Test::MyVarUnion_out b,
     Test::MyVarUnion &c
  )
@@ -321,7 +321,7 @@ public:
   }
 
   Test::MySeqOfLong *TestSeqOfLong (
-    const Test::MySeqOfLong &a,
+    Test::MySeqOfLong const &a,
     Test::MySeqOfLong_out b,
     Test::MySeqOfLong &c
  )
@@ -369,7 +369,7 @@ public:
   }
 
   CORBA::Any *TestAny(
-    const CORBA::Any &a,
+    CORBA::Any const &a,
     CORBA::Any_out b,
     CORBA::Any &c
  )
@@ -423,7 +423,7 @@ public:
   }
 
   Test::MyArray_slice *TestArray(
-    const Test::MyArray a,
+    Test::MyArray const a,
     Test::MyArray_out b,
     Test::MyArray c)
   {
@@ -530,16 +530,16 @@ public:
   }
   // Note this helper only deals with the types inserted into
   // the any that we defined for this test.
-  static void display_any( const CORBA::Any &arg )
+  static void display_any( CORBA::Any const &arg )
   {
-    const CORBA::Any           *holding;
-    const Test::MyVarStruct    *vS;
-    const Test::MyNonVarStruct *fS;
-    const char                 *pString;
+    CORBA::Any const           *holding;
+    Test::MyVarStruct const    *vS;
+    Test::MyNonVarStruct const *fS;
+    char const                 *pString;
     CORBA::Long                theLong;
-    const Test::MyVarUnion     *vU;
-    const Test::MyNonVarUnion  *fU;
-    const Test::MySeqOfLong    *sL;
+    Test::MyVarUnion const     *vU;
+    Test::MyNonVarUnion const  *fU;
+    Test::MySeqOfLong const    *sL;
     Test::MyArray_forany       arr;
     CORBA::Object_var          obj;
 
@@ -797,12 +797,12 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     orb->destroy( );
   }
-  catch (const CORBA::SystemException& exception)
+  catch (CORBA::SystemException const& exception)
   {
     exception._tao_print_exception ("CORBA::SystemException: ");
     return -1;
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("CORBA::Exception: ");
     return -1;

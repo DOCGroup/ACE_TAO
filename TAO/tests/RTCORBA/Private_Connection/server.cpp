@@ -40,8 +40,8 @@ Test_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-const ACE_TCHAR *ior_output_file1 = ACE_TEXT("test1.ior");
-const ACE_TCHAR *ior_output_file2 = ACE_TEXT("test2.ior");
+ACE_TCHAR const *ior_output_file1 = ACE_TEXT("test1.ior");
+ACE_TCHAR const *ior_output_file2 = ACE_TEXT("test2.ior");
 
 /// Parses command-line arguments.
 int
@@ -76,7 +76,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
 }
 
 int
-check_for_nil (CORBA::Object_ptr obj, const char *msg)
+check_for_nil (CORBA::Object_ptr obj, char const *msg)
 {
   if (CORBA::is_nil (obj))
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -91,7 +91,7 @@ int
 create_object (PortableServer::POA_ptr poa,
                CORBA::ORB_ptr orb,
                Test_i *server_impl,
-               const ACE_TCHAR *filename)
+               ACE_TCHAR const *filename)
 {
   // Register with poa.
   PortableServer::ObjectId_var id =
@@ -175,7 +175,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Server ORB event loop finished\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Unexpected exception caught in Private_Connection test server:");

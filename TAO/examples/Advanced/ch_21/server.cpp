@@ -25,13 +25,13 @@ const unsigned int           DeviceLocator_impl::MAX_EQ_SIZE = 100;
 #if 0   // This inserter is not needed for TAO.
 
 static ostream &
-operator<< (ostream & os, const CORBA::Exception & e)
+operator<< (ostream & os, CORBA::Exception const & e)
 {
     CORBA::Any tmp;
     tmp <<= e;
 
     CORBA::TypeCode_var tc = tmp.type ();
-    const char * p = tc->name ();
+    char const * p = tc->name ();
     if (*p != '\0')
         os << p;
     else
@@ -57,7 +57,7 @@ static CCS::Thermometer_ptr make_dref (PortableServer::POA_ptr poa, CCS::AssetTy
     // the repository ID.
     char buf[32];
     assert (ICP_get (anum, "model", buf, sizeof (buf)) == 0);
-    const char * rep_id = ACE_OS::strcmp (buf, "Sens-A-Temp") == 0
+    char const * rep_id = ACE_OS::strcmp (buf, "Sens-A-Temp") == 0
                             ? "IDL:acme.com/CCS/Thermometer:1.0"
                             : "IDL:acme.com/CCS/Thermostat:1.0";
 
@@ -108,7 +108,7 @@ get_loc ()
 
 void
 Thermometer_impl::
-set_loc (const char * loc)
+set_loc (char const * loc)
 {
     assert (ICP_set (m_anum, "location", loc) == 0);
 }
@@ -191,7 +191,7 @@ Thermometer_impl::remove ()
 // IDL location attribute modifier.
 
 void
-Thermometer_impl::location (const char *loc)
+Thermometer_impl::location (char const *loc)
 {
     set_loc (loc);
 }
@@ -302,7 +302,7 @@ Controller_impl::exists (CCS::AssetType anum)
 }
 
 Controller_impl::
-Controller_impl (PortableServer::POA_ptr poa, const char * asset_file)
+Controller_impl (PortableServer::POA_ptr poa, char const * asset_file)
            : m_poa (PortableServer::POA::_duplicate (poa)),
              m_asset_file (asset_file)
 {
@@ -347,7 +347,7 @@ Controller_impl::
 }
 
 CCS::Thermometer_ptr
-Controller_impl::create_thermometer (CCS::AssetType anum, const char * loc)
+Controller_impl::create_thermometer (CCS::AssetType anum, char const * loc)
 {
     {
     ACE_GUARD (ACE_Mutex, ace_mon, m_assets_mutex);
@@ -369,7 +369,7 @@ CCS::Thermostat_ptr
 Controller_impl::
 create_thermostat (
     CCS::AssetType      anum,
-    const char*     loc,
+    char const*     loc,
     CCS::TempType       temp)
 {
   {
@@ -442,7 +442,7 @@ Controller_impl::list ()
 void
 Controller_impl::
 change (
-    const CCS::Controller::ThermostatSeq &  tlist,
+    CCS::Controller::ThermostatSeq const &  tlist,
     CORBA::Short                            delta
 )
 {
@@ -462,7 +462,7 @@ change (
         try {
             tlist[i]->set_nominal (tnom);
         }
-        catch (const CCS::Thermostat::BadTemp &bt) {
+        catch (CCS::Thermostat::BadTemp const &bt) {
             // If the update failed because the temperature
             // is out of range, we add the thermostat's info
             // to the errors sequence.
@@ -513,7 +513,7 @@ find (CCS::Controller::SearchSeq & slist)
                 slist[i].device = make_dref (m_poa.in (), num);
         } else {
             // Search for model or location string.
-            const char *search_str;
+            char const *search_str;
             if (sc == CCS::Controller::LOCATION)
                 search_str = slist[i].key.loc ();
             else
@@ -560,9 +560,9 @@ DeviceLocator_impl (Controller_impl * ctrl) : m_ctrl (ctrl)
 PortableServer::Servant
 DeviceLocator_impl::
 preinvoke (
-    const PortableServer::ObjectId & oid,
+    PortableServer::ObjectId const & oid,
     PortableServer::POA_ptr          /* poa */ ,
-    const char *                     operation,
+    char const *                     operation,
     void * &                         /* cookie */
 )
 {
@@ -570,7 +570,7 @@ preinvoke (
     CORBA::String_var oid_string;
     try {
         oid_string = PortableServer::ObjectId_to_string (oid);
-    } catch (const CORBA::BAD_PARAM &) {
+    } catch (CORBA::BAD_PARAM const &) {
         throw CORBA::OBJECT_NOT_EXIST ();
     }
 
@@ -701,7 +701,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         // Accept requests
         orb->run ();
     }
-    catch (const CORBA::Exception & e) {
+    catch (CORBA::Exception const & e) {
         std::cerr << "Uncaught CORBA exception: "
                   << e
                   << std::endl;

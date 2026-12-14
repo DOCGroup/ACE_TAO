@@ -15,7 +15,7 @@ MessengerHandler::~MessengerHandler ()
 
 void MessengerHandler::send_message (
    CORBA::Boolean ami_return_val,
-   const char * message,
+   char const * message,
    CORBA::Long time
    )
 {
@@ -23,7 +23,7 @@ void MessengerHandler::send_message (
   {
     time_ = time;
     time_t t = time_;
-    const ACE_TCHAR * time_str = ACE_OS::ctime(&t);
+    ACE_TCHAR const * time_str = ACE_OS::ctime(&t);
     if (time_str != 0) {
       std::cout << std::endl << "Message sent at " <<
         ACE_TEXT_ALWAYS_CHAR (time_str) << std::endl;
@@ -45,7 +45,7 @@ void MessengerHandler::send_message_excep (Messaging::ExceptionHolder* excep_hol
   {
     excep_holder->raise_exception();
   }
-  catch(const CORBA::Exception& ex)
+  catch(CORBA::Exception const& ex)
   {
     std::cerr << "A CORBA Exception was thrown: " << ex << std::endl;
   }

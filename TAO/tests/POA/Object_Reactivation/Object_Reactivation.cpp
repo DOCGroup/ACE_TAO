@@ -89,8 +89,8 @@ public:
              ACE_Auto_Event &event,
              PortableServer::POA_ptr poa,
              PortableServer::Servant servant,
-             const ACE_CString &task_id,
-             const PortableServer::ObjectId &id);
+             ACE_CString const &task_id,
+             PortableServer::ObjectId const &id);
   int svc ();
 
 private:
@@ -106,8 +106,8 @@ Activator::Activator (test_ptr t,
                       ACE_Auto_Event &event,
                       PortableServer::POA_ptr poa,
                       PortableServer::Servant servant,
-                      const ACE_CString &task_id,
-                      const PortableServer::ObjectId &id)
+                      ACE_CString const &task_id,
+                      PortableServer::ObjectId const &id)
   : test_ (test::_duplicate (t)),
     event_ (event),
     poa_ (PortableServer::POA::_duplicate (poa)),
@@ -146,7 +146,7 @@ Activator::svc ()
       if (debug)
         ACE_DEBUG ((LM_DEBUG, "(%t) Activation complete\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Activator::svc");
       return -1;
@@ -176,7 +176,7 @@ Deactivator::svc ()
     {
       this->test_->deactivate_self ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Deactivator::svc");
       return -1;
@@ -270,7 +270,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

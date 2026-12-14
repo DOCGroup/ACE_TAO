@@ -50,7 +50,7 @@ public:
   void dump_stats (ACE_TCHAR* msg, int dump_samples);
 
   /// Get the name of the proxy
-  const char* proxy_name ();
+  char const* proxy_name ();
 
 protected:
   /// svc method.

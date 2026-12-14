@@ -4,7 +4,7 @@
 #include "ace/SString.h"
 #include "orbsvcs/SecurityC.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 const char *cert_file = "cacert.pem";
 
 void
@@ -48,7 +48,7 @@ null_cipher_test (CORBA::ORB_ptr orb,
       // This invocation should result in a CORBA::NO_PERMISSION exception.
       server->shutdown ();
     }
-  catch (const CORBA::NO_PERMISSION&)
+  catch (CORBA::NO_PERMISSION const&)
     {
       ACE_DEBUG ((LM_INFO,
                   "(%P|%t) Received CORBA::NO_PERMISSION from "
@@ -100,7 +100,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return 1;

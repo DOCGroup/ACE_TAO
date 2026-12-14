@@ -76,8 +76,8 @@ static ACE_TCHAR sampfile[30];
 class Client : public ACE_Event_Handler
 {
 public:
-  Client (const ACE_INET_Addr &addr,
-          const ACE_INET_Addr &remote_addr);
+  Client (ACE_INET_Addr const &addr,
+          ACE_INET_Addr const &remote_addr);
 
   virtual ~Client ();
 
@@ -89,7 +89,7 @@ public:
 
   //FUZZ: disable check_for_lack_ACE_OS
   /// Send the <buf> to the server.
-  int send (const char *buf, size_t len);
+  int send (char const *buf, size_t len);
   //FUZZ: enable check_for_lack_ACE_OS
 
   /// Wait for the response.
@@ -111,12 +111,12 @@ private:
   ACE_INET_Addr remote_addr_;
 
   Client () = delete;
-  Client (const Client &) = delete;
-  Client &operator= (const Client &) = delete;
+  Client (Client const &) = delete;
+  Client &operator= (Client const &) = delete;
 };
 
-Client::Client (const ACE_INET_Addr &addr,
-                const ACE_INET_Addr &remote_addr)
+Client::Client (ACE_INET_Addr const &addr,
+                ACE_INET_Addr const &remote_addr)
   : endpoint_ (addr),
     remote_addr_ (remote_addr)
 {
@@ -170,7 +170,7 @@ Client::handle_close (ACE_HANDLE,
 }
 
 int
-Client::send (const char *buf, size_t len)
+Client::send (char const *buf, size_t len)
 {
   return this->endpoint_.send (buf, len, remote_addr_);
 }
@@ -442,8 +442,8 @@ Client::run ()
 int
 Client::shutdown ()
 {
-  const char buf = 'S';
-  const int n = endpoint_.send (&buf, 1u, remote_addr_);
+  char const buf = 'S';
+  int const n = endpoint_.send (&buf, 1u, remote_addr_);
 
   if (use_reactor)
     {
@@ -460,7 +460,7 @@ Client::shutdown ()
 class Server : public ACE_Event_Handler
 {
 public:
-  Server (const ACE_INET_Addr &addr);
+  Server (ACE_INET_Addr const &addr);
 
   virtual ~Server ();
 
@@ -475,11 +475,11 @@ private:
   ACE_SOCK_Dgram endpoint_;
 
   Server () = delete;
-  Server (const Server &) = delete;
-  Server &operator= (const Server &) = delete;
+  Server (Server const &) = delete;
+  Server &operator= (Server const &) = delete;
 };
 
-Server::Server (const ACE_INET_Addr &addr)
+Server::Server (ACE_INET_Addr const &addr)
   :  endpoint_ (addr)
 {
   if (use_reactor)

@@ -9,9 +9,9 @@ Messenger_Locator_i::Messenger_Locator_i()
 }
 
 PortableServer::Servant
-Messenger_Locator_i::preinvoke (const PortableServer::ObjectId &oid,
+Messenger_Locator_i::preinvoke (PortableServer::ObjectId const &oid,
                                            PortableServer::POA_ptr,
-                                           const char *,
+                                           char const *,
                                            void * & cookie )
 {
   // Get the ObjectId in string format.
@@ -36,9 +36,9 @@ Messenger_Locator_i::preinvoke (const PortableServer::ObjectId &oid,
 }
 
 void
-Messenger_Locator_i::postinvoke (const PortableServer::ObjectId &,
+Messenger_Locator_i::postinvoke (PortableServer::ObjectId const &,
                                  PortableServer::POA_ptr,
-                                 const char *,
+                                 char const *,
                                  void * cookie,
                                  PortableServer::Servant servant)
 {

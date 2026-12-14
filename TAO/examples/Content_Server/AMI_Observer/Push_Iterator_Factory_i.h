@@ -36,7 +36,7 @@ public:
    * a time.  The returned metadata reports information about the @a pathname.
    */
   Web_Server::Metadata_Type *register_callback
-    (const char *pathname,
+    (char const *pathname,
      Web_Server::Callback_ptr client_callback);
 
   /// Set the file modification date in the metadata structure.

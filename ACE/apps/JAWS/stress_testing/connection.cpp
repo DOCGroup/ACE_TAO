@@ -65,12 +65,12 @@ int connection::read(void *buffer, size_t maxlen, unsigned int timeout_seconds) 
   return stream_.recv(buffer, maxlen);
 }
 
-int connection::write(const void *buffer, size_t maxlen, unsigned int timeout_seconds) {
+int connection::write(void const *buffer, size_t maxlen, unsigned int timeout_seconds) {
   ACE_UNUSED_ARG (timeout_seconds);
   return stream_.send(buffer, maxlen);
 }
 
-int connection::write_n(const void *buffer, size_t len, unsigned int timeout_seconds) {
+int connection::write_n(void const *buffer, size_t len, unsigned int timeout_seconds) {
   ACE_UNUSED_ARG (timeout_seconds);
   if(stream_.send_n(buffer, len) == -1)
     ACE_ERROR_RETURN((LM_ERROR, "Write failed for %s", buffer),1);

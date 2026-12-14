@@ -6,7 +6,7 @@
 
 #include "Identity_i.h"
 
-Identity_i::Identity_i (const char *name)
+Identity_i::Identity_i (char const *name)
   : name_ (name)
 {
 }

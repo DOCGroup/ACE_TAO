@@ -27,7 +27,7 @@ class FactoryDriver
 {
  public:
   /// Constructor.
-  FactoryDriver (const ACE_TCHAR* factory = ACE_TEXT("CosEC_Factory"));
+  FactoryDriver (ACE_TCHAR const* factory = ACE_TEXT("CosEC_Factory"));
 
   ~FactoryDriver () = default;
 
@@ -45,7 +45,7 @@ class FactoryDriver
   const ACE_TCHAR *factoryName_;
 
   /// The name of the Child POA.
-  const char* child_poa_name_;
+  char const* child_poa_name_;
 
   /// The ORB that we use.
   CORBA::ORB_var orb_;

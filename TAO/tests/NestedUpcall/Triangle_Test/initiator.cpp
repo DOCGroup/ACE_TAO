@@ -179,12 +179,12 @@ Initiator_Server::init (int argc,
 
       this->orb_manager_.activate_poa_manager ();
     }
-  catch (const CORBA::SystemException& sysex)
+  catch (CORBA::SystemException const& sysex)
     {
       sysex._tao_print_exception ("System Exception");
       return -1;
     }
-  catch (const CORBA::UserException& userex)
+  catch (CORBA::UserException const& userex)
     {
       userex._tao_print_exception ("User Exception");
       return -1;
@@ -224,12 +224,12 @@ Initiator_Server::run ()
                   "Initiator_Server::run: Returned from invoke "
                   "foo on Object A\n"));
     }
-  catch (const CORBA::SystemException& sysex)
+  catch (CORBA::SystemException const& sysex)
     {
       sysex._tao_print_exception ("System Exception");
       return -1;
     }
-  catch (const CORBA::UserException& userex)
+  catch (CORBA::UserException const& userex)
     {
       userex._tao_print_exception ("User Exception");
       return -1;
@@ -281,12 +281,12 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           initiator_Server.run ();
         }
     }
-  catch (const CORBA::SystemException& sysex)
+  catch (CORBA::SystemException const& sysex)
     {
       sysex._tao_print_exception ("System Exception");
       return -1;
     }
-  catch (const CORBA::UserException& userex)
+  catch (CORBA::UserException const& userex)
     {
       userex._tao_print_exception ("User Exception");
       return -1;

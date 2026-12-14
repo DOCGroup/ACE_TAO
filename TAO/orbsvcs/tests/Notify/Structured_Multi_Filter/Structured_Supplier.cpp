@@ -13,7 +13,7 @@
 #include "ace/OS_NS_unistd.h"
 #include <memory>
 
-static const ACE_TCHAR *ior_output_file = ACE_TEXT ("supplier.ior");
+static ACE_TCHAR const *ior_output_file = ACE_TEXT ("supplier.ior");
 static bool useFilters = false;
 static Notify_Push_Supplier* supplier = 0;
 static bool use_or_operator = false;
@@ -146,7 +146,7 @@ send_event (int id)
 
     supplier->send_event (event);
   }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
   {
     e._tao_print_exception ("\nError: Supplier: ");
   }

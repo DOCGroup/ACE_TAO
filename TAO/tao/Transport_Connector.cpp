@@ -77,12 +77,12 @@ TAO_Connector::~TAO_Connector ()
 }
 
 TAO_Profile *
-TAO_Connector::corbaloc_scan (const char *str, size_t &len)
+TAO_Connector::corbaloc_scan (char const *str, size_t &len)
 {
   if (this->check_prefix (str) != 0)
     return nullptr;
-  const char *comma_pos = std::strchr (str,',');
-  const char *slash_pos = std::strchr (str,'/');
+  char const *comma_pos = std::strchr (str,',');
+  char const *slash_pos = std::strchr (str,'/');
   if (comma_pos == nullptr && slash_pos == nullptr)
     {
       len = std::strlen (str);
@@ -94,7 +94,7 @@ TAO_Connector::corbaloc_scan (const char *str, size_t &len)
 }
 
 int
-TAO_Connector::make_mprofile (const char *string, TAO_MProfile &mprofile)
+TAO_Connector::make_mprofile (char const *string, TAO_MProfile &mprofile)
 {
   // This method utilizes the "Template Method" design pattern to
   // parse the given URL style IOR for the protocol being used
@@ -153,7 +153,7 @@ TAO_Connector::make_mprofile (const char *string, TAO_MProfile &mprofile)
     }
 
   // Find the object key
-  const ACE_CString::size_type objkey_index =
+  ACE_CString::size_type const objkey_index =
     ior.find (this->object_key_delimiter (), ior_index);
 
   if (objkey_index == 0 || objkey_index == ACE_CString::npos)
@@ -1062,7 +1062,7 @@ TAO_Connector::check_connection_closure (
       if (!closed)
         {
           // Check if the handler has been opened.
-          const bool open = connection_handler->is_open ();
+          bool const open = connection_handler->is_open ();
 
           // Some other thread was able to open the handler even
           // though wait failed for this thread.

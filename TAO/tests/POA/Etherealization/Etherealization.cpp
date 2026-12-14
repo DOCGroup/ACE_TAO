@@ -40,10 +40,10 @@ public:
 class Servant_Activator : public PortableServer::ServantActivator
 {
 public:
-  PortableServer::Servant incarnate (const PortableServer::ObjectId &oid,
+  PortableServer::Servant incarnate (PortableServer::ObjectId const &oid,
                                      PortableServer::POA_ptr poa);
 
-  void etherealize (const PortableServer::ObjectId &oid,
+  void etherealize (PortableServer::ObjectId const &oid,
                     PortableServer::POA_ptr adapter,
                     PortableServer::Servant servant,
                     CORBA::Boolean cleanup_in_progress,
@@ -51,7 +51,7 @@ public:
 };
 
 PortableServer::Servant
-Servant_Activator::incarnate (const PortableServer::ObjectId &id,
+Servant_Activator::incarnate (PortableServer::ObjectId const &id,
                               PortableServer::POA_ptr)
 {
   CORBA::String_var object_name =
@@ -70,7 +70,7 @@ Servant_Activator::incarnate (const PortableServer::ObjectId &id,
 
 
 void
-Servant_Activator::etherealize (const PortableServer::ObjectId &id,
+Servant_Activator::etherealize (PortableServer::ObjectId const &id,
                                 PortableServer::POA_ptr ,
                                 PortableServer::Servant servant,
                                 CORBA::Boolean,
@@ -210,7 +210,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception caught");
       return -1;

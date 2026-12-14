@@ -20,7 +20,7 @@ public:
 
   /// Test method.
   void method (CORBA::ULong work,
-               const char *iteration);
+               char const *iteration);
 
   /// Our POA.
   PortableServer::POA_ptr _default_POA ();

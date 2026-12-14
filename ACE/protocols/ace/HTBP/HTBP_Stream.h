@@ -100,22 +100,22 @@ namespace ACE
       ssize_t recv (void *buf,
                     size_t n,
                     int flags,
-                    const ACE_Time_Value *timeout = 0) const;
+                    ACE_Time_Value const *timeout = 0) const;
 
       /// Recv an @a n byte buffer from the connected socket.
       ssize_t recv (void *buf,
                     size_t n,
-                    const ACE_Time_Value *timeout = 0) const;
+                    ACE_Time_Value const *timeout = 0) const;
 
       /// Recv an @c iovec of size @a n from the connected socket.
       ssize_t recvv (iovec iov[],
                      int n,
-                     const ACE_Time_Value *timeout = 0) const;
+                     ACE_Time_Value const *timeout = 0) const;
 
       /// Same as above.  Deprecated.
       ssize_t recv (iovec iov[],
                     size_t n,
-                    const ACE_Time_Value *timeout = 0) const;
+                    ACE_Time_Value const *timeout = 0) const;
 
       /**
        * Allows a client to read from a socket without having to
@@ -127,7 +127,7 @@ namespace ACE
        * io_vec->iov_base.
        */
       ssize_t recvv (iovec *io_vec,
-                     const ACE_Time_Value *timeout = 0) const;
+                     ACE_Time_Value const *timeout = 0) const;
 
       /// Recv @a n bytes via Win32 @c ReadFile using overlapped I/O.
       ssize_t recv (void *buf,
@@ -138,17 +138,17 @@ namespace ACE
       ssize_t send (const void *buf,
                     size_t n,
                     int flags,
-                    const ACE_Time_Value *timeout = 0) const;
+                    ACE_Time_Value const *timeout = 0) const;
 
       /// Send an @a n byte buffer to the connected socket.
       ssize_t send (const void *buf,
                     size_t n,
-                    const ACE_Time_Value *timeout = 0) const;
+                    ACE_Time_Value const *timeout = 0) const;
 
       /// Send an @c iovec of size @a n to the connected socket.
       ssize_t sendv (const iovec iov[],
                      int n,
-                     const ACE_Time_Value *timeout = 0) const;
+                     ACE_Time_Value const *timeout = 0) const;
 
       /// Send @a n bytes via Win32 @c WriteFile using overlapped I/O.
       ssize_t send (const void *buf,
@@ -160,21 +160,21 @@ namespace ACE
       ssize_t recv_n (void *buf,
                       size_t len,
                       int flags,
-                      const ACE_Time_Value *timeout = 0,
+                      ACE_Time_Value const *timeout = 0,
                       size_t *bytes_transferred = 0) const;
 
       /// Try to recv exactly @a len bytes into @a buf from the
       /// connected socket.
       ssize_t recv_n (void *buf,
                       size_t len,
-                      const ACE_Time_Value *timeout = 0,
+                      ACE_Time_Value const *timeout = 0,
                       size_t *bytes_transferred = 0) const;
 
       /// Receive an @c iovec of size @a iovcnt from the connected
       /// socket.
       ssize_t recvv_n (iovec iov[],
                        int iovcnt,
-                       const ACE_Time_Value *timeout = 0,
+                       ACE_Time_Value const *timeout = 0,
                        size_t *bytes_transferred = 0) const;
 
       /// Try to send exactly @a len bytes from @a buf to the connection
@@ -182,14 +182,14 @@ namespace ACE
       ssize_t send_n (const void *buf,
                       size_t len,
                       int flags,
-                      const ACE_Time_Value *timeout = 0,
+                      ACE_Time_Value const *timeout = 0,
                       size_t *bytes_transferred = 0) const;
 
       /// Try to send exactly @a len bytes from @a buf to the connected
       /// socket.
       ssize_t send_n (const void *buf,
                       size_t len,
-                      const ACE_Time_Value *timeout = 0,
+                      ACE_Time_Value const *timeout = 0,
                       size_t *bytes_transferred = 0) const;
 
       /// Send all the @a message_blocks chained through their @c next
@@ -197,13 +197,13 @@ namespace ACE
       /// gather-write operation to reduce the domain-crossing
       /// penalty.
       ssize_t send_n (const ACE_Message_Block *message_block,
-                      const ACE_Time_Value *timeout = 0,
+                      ACE_Time_Value const *timeout = 0,
                       size_t *bytes_transferred = 0) const;
 
       /// Send an @c iovec of size @a iovcnt to the connected socket.
       ssize_t sendv_n (const iovec iov[],
                        int iovcnt,
-                       const ACE_Time_Value *timeout = 0,
+                       ACE_Time_Value const *timeout = 0,
                        size_t *bytes_transferred = 0) const;
 
       /// @}

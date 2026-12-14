@@ -48,7 +48,7 @@ public:
 
   /// Accessor methods for the flowname of the callback.
   ACE_CString &flowname ();
-  void flowname (const ACE_CString &flowname);
+  void flowname (ACE_CString const &flowname);
 
 private:
   //// Keeping a count of the incoming frames.
@@ -69,7 +69,7 @@ class Receiver_StreamEndPoint : public TAO_Server_StreamEndPoint
 {
 public:
   /// Create a receiver application callback.
-  int get_callback (const char *flowname,
+  int get_callback (char const *flowname,
                     TAO_AV_Callback *&callback) override;
 
   /// Validate a connection request from a distributor.

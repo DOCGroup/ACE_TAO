@@ -82,7 +82,7 @@ Server<Servant>::test_for_ins (char const *ior)
 
       adapter->bind (ACE_TEXT_ALWAYS_CHAR (this->ins_), ior);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("ERROR: test_for_ins failed\n");
       return -1;
@@ -151,7 +151,7 @@ Server<Servant>::init (char const *servant_name,
           ACE_OS::fclose (fh);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("\tException in activation of POA");
       return -1;
@@ -305,7 +305,7 @@ Client<ServerInterface>::init (char const *,
                            ACE_TEXT ("no ior or naming options  specified\n")),
                           -1);
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Client_i::init");
       return -1;

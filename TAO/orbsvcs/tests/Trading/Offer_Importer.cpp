@@ -49,7 +49,7 @@ TAO_Offer_Importer::perform_directed_queries ()
       if (this->verbose_)
         {
           ACE_DEBUG ((LM_DEBUG, "Getting link information for %C\n",
-                      static_cast<const char*> (link_name_seq[0u])));
+                      static_cast<char const*> (link_name_seq[0u])));
         }
 
       CosTrading::Link::LinkInfo_var link_info =
@@ -76,8 +76,8 @@ TAO_Offer_Importer::perform_directed_queries ()
                 CosTrading::TraderName::allocbuf (2);
 
               ACE_DEBUG ((LM_DEBUG, "*** Query through %C to destination %C.\n",
-                          static_cast<const char*> (link_name_seq[0u]),
-                          static_cast<const char*> (link_name_seq2[i])));
+                          static_cast<char const*> (link_name_seq[0u]),
+                          static_cast<char const*> (link_name_seq2[i])));
 
               trader_name[0] = CORBA::string_dup (link_name_seq[0u]);
               trader_name[1] = CORBA::string_dup (link_name_seq2[i]);
@@ -103,7 +103,7 @@ TAO_Offer_Importer::perform_directed_queries ()
 
 void
 TAO_Offer_Importer::perform_queries_with_policies (
-    const TAO_Policy_Creator& policies
+    TAO_Policy_Creator const& policies
   )
 {
   try
@@ -191,14 +191,14 @@ TAO_Offer_Importer::perform_queries_with_policies (
 
               for (int length = limits_applied->length (), j = 0; j < length; j++)
                 {
-                  const char *policy_name = (*limits_applied.ptr())[j];
+                  char const *policy_name = (*limits_applied.ptr())[j];
                   ACE_DEBUG ((LM_DEBUG, "%C\n",
                               static_cast<const char*> (policy_name)));
                 }
             }
         }
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
     {
       e._tao_print_exception ("TAO_Offer_Importer::perform_queries_with_policies");
       throw;
@@ -206,7 +206,7 @@ TAO_Offer_Importer::perform_queries_with_policies (
 }
 
 void
-TAO_Offer_Importer::display_results (const CosTrading::OfferSeq& offer_seq,
+TAO_Offer_Importer::display_results (CosTrading::OfferSeq const& offer_seq,
                                      CosTrading::OfferIterator_ptr offer_iterator) const
 {
   try
@@ -264,7 +264,7 @@ TAO_Offer_Importer::display_results (const CosTrading::OfferSeq& offer_seq,
           offer_iterator->destroy ();
         }
     }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
     {
       e._tao_print_exception ("TAO_Offer_Importer::display_results");
       throw;

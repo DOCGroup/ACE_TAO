@@ -106,7 +106,7 @@ public:
    *         UTF-8 string if it succeeds or one of the error STATUS
    *         otherwise.
    */
-  static int utf82ucs4 (const ACEXML_UTF8 *src,
+  static int utf82ucs4 (ACEXML_UTF8 const *src,
                         size_t len,
                         ACEXML_UCS4 &dst);
 
@@ -118,7 +118,7 @@ public:
    *         UTF-16 string if it succeeds or one of the error STATUS
    *         otherwise.
    */
-  static int utf162ucs4 (const ACEXML_UTF16 *src,
+  static int utf162ucs4 (ACEXML_UTF16 const *src,
                         size_t len,
                         ACEXML_UCS4 &dst);
   /// @}
@@ -140,7 +140,7 @@ public:
    *         UTF-8 string if it succeeds or one of the error STATUS
    *         otherwise.
    */
-  static int utf8s2utf16s (const ACEXML_UTF8 *src,
+  static int utf8s2utf16s (ACEXML_UTF8 const *src,
                            ACEXML_UTF16 *dst,
                            size_t len);
 
@@ -153,7 +153,7 @@ public:
    *         UTF-8 string if it succeeds or one of the error STATUS
    *         otherwise.
    */
-  static int utf16s2utf8s (const ACEXML_UTF16 *src,
+  static int utf16s2utf8s (ACEXML_UTF16 const *src,
                            ACEXML_UTF8 *dst,
                            size_t len);
   /// @}

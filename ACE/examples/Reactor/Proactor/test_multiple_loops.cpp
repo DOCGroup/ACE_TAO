@@ -30,8 +30,8 @@ public:
     }
 
   // This is called by the Proactor. This is declared in ACE_Handler.
-  virtual void handle_time_out (const ACE_Time_Value &tv,
-                                const void *arg)
+  virtual void handle_time_out (ACE_Time_Value const &tv,
+                                void const *arg)
     {
       // Print out when timeouts occur.
       ACE_DEBUG ((LM_DEBUG, "(%t) %d timeout occurred for %s @ %d.\n",
@@ -48,8 +48,8 @@ public:
     }
 
   // This method is declared in ACE_Event_Handler.
-  virtual int handle_timeout (const ACE_Time_Value &tv,
-                              const void *arg)
+  virtual int handle_timeout (ACE_Time_Value const &tv,
+                              void const *arg)
     {
       this->handle_time_out (tv, arg);
       return 0;

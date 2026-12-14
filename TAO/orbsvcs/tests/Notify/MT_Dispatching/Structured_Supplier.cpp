@@ -21,7 +21,7 @@ static const unsigned int supplier_max = 32;
 static TAO_Notify_Tests_StructuredPushSupplier* suppliers[supplier_max] = {0};
 static unsigned int supplier_count = 1;
 static int event_count = 1;
-static const ACE_TCHAR *ior_output_file = ACE_TEXT ("supplier.ior");
+static ACE_TCHAR const *ior_output_file = ACE_TEXT ("supplier.ior");
 
 // Subroutine Section
 class sig_i : public POA_sig
@@ -140,7 +140,7 @@ SendEvent (int id)
       suppliers[i]->send_event (event);
     }
   }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
   {
     e._tao_print_exception ("Error: ");
   }
@@ -233,7 +233,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
     return 0;
   }
-  catch (const CORBA::Exception& e)
+  catch (CORBA::Exception const& e)
   {
     e._tao_print_exception ("Error: ");
   }

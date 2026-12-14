@@ -24,7 +24,7 @@ Test_Long_Sequence::~Test_Long_Sequence ()
   this->opname_ = 0;
 }
 
-const char *
+char const *
 Test_Long_Sequence::opname () const
 {
   return this->opname_;
@@ -41,7 +41,7 @@ Test_Long_Sequence::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  const CORBA::LongSeq *tmp = 0;
+  CORBA::LongSeq const *tmp = 0;
   req->return_value () >>= tmp;
   this->ret_ = CORBA::LongSeq (*tmp);
 
@@ -98,7 +98,7 @@ Test_Long_Sequence::run_sii_test (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Long_Sequence::run_sii_test\n");
     }

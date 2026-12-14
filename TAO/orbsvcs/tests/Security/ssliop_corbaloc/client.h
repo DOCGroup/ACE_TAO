@@ -252,7 +252,7 @@ public:
   /// Constructor.  Takes in an orb pointer and the ior received from
   /// @c Persistent_Test_Begin.
   Persistent_Test_End (CORBA::ORB_ptr orb,
-                       const ACE_TCHAR * ior);
+                       ACE_TCHAR const * ior);
 
   /// Destructor.
   virtual ~Persistent_Test_End ();

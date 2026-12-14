@@ -57,7 +57,7 @@ namespace TAO
     }
 
     /// Constructor. Makes a copy of p.
-    inline String_var (const character_type *p) : ptr_ (s_traits::duplicate (p))
+    inline String_var (character_type const *p) : ptr_ (s_traits::duplicate (p))
     {
     }
 
@@ -78,7 +78,7 @@ namespace TAO
     }
 
     /// Assignment to a char const *.  Makes a copy.
-    inline String_var &operator= (const character_type *p)
+    inline String_var &operator= (character_type const *p)
     {
       String_var <charT> tmp (p);
       std::swap (this->ptr_, tmp.ptr_);
@@ -99,7 +99,7 @@ namespace TAO
     }
 
     /// Only read privileges.
-    inline operator const character_type *() const
+    inline operator character_type const *() const
     {
       return this->ptr_;
     }
@@ -119,7 +119,7 @@ namespace TAO
     }
 
     /// For in parameter.
-    inline const character_type *in () const
+    inline character_type const *in () const
     {
       return this->ptr_;
     }
@@ -184,7 +184,7 @@ namespace TAO
     }
 
     /// Copy constructor.
-    inline String_out (const String_out<charT> &s) : ptr_ (s.ptr_)
+    inline String_out (String_out<charT> const &s) : ptr_ (s.ptr_)
     {
     }
 
@@ -203,7 +203,7 @@ namespace TAO
     }
 
     /// Assignment from a constant char*.
-    inline String_out& operator= (const character_type* p)
+    inline String_out& operator= (character_type const* p)
     {
       this->ptr_ = s_traits::duplicate (p);
       return *this;
@@ -226,7 +226,7 @@ namespace TAO
     character_type *&ptr_;
 
     // Assignment from _var disallowed
-    void operator= (const typename s_traits::string_var &);
+    void operator= (typename s_traits::string_var const &);
   };
 
   /**
@@ -257,7 +257,7 @@ namespace CORBA
 # if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
 
 TAO_Export ostream &
-operator<< (ostream &, const CORBA::String_var &);
+operator<< (ostream &, CORBA::String_var const &);
 TAO_Export istream &
 operator>> (istream &, CORBA::String_var &);
 TAO_Export ostream &
@@ -267,7 +267,7 @@ operator>> (istream &, CORBA::String_out &);
 
 #  ifndef ACE_HAS_CPP20
 TAO_Export ostream &
-operator<< (ostream &, const CORBA::WString_var &);
+operator<< (ostream &, CORBA::WString_var const &);
 TAO_Export istream &
 operator>> (istream &, CORBA::WString_var &);
 TAO_Export ostream &

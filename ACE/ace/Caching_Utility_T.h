@@ -46,9 +46,9 @@ public:
   /// Destructor.
   ~ACE_Pair_Caching_Utility ();
 
-  ACE_Pair_Caching_Utility (const ACE_Pair_Caching_Utility &) = delete;
+  ACE_Pair_Caching_Utility (ACE_Pair_Caching_Utility const &) = delete;
   ACE_Pair_Caching_Utility (ACE_Pair_Caching_Utility &&) = delete;
-  ACE_Pair_Caching_Utility &operator= (const ACE_Pair_Caching_Utility &) = delete;
+  ACE_Pair_Caching_Utility &operator= (ACE_Pair_Caching_Utility const &) = delete;
   ACE_Pair_Caching_Utility &operator= (ACE_Pair_Caching_Utility &&) = delete;
 
   /**
@@ -99,9 +99,9 @@ public:
   /// Destructor.
   ~ACE_Recyclable_Handler_Caching_Utility ();
 
-  ACE_Recyclable_Handler_Caching_Utility (const ACE_Recyclable_Handler_Caching_Utility &) = delete;
+  ACE_Recyclable_Handler_Caching_Utility (ACE_Recyclable_Handler_Caching_Utility const &) = delete;
   ACE_Recyclable_Handler_Caching_Utility (ACE_Recyclable_Handler_Caching_Utility &&) = delete;
-  ACE_Recyclable_Handler_Caching_Utility &operator= (const ACE_Recyclable_Handler_Caching_Utility &) = delete;
+  ACE_Recyclable_Handler_Caching_Utility &operator= (ACE_Recyclable_Handler_Caching_Utility const &) = delete;
   ACE_Recyclable_Handler_Caching_Utility &operator= (ACE_Recyclable_Handler_Caching_Utility &&) = delete;
 
   /**
@@ -154,9 +154,9 @@ public:
   /// Destructor.
   ~ACE_Refcounted_Recyclable_Handler_Caching_Utility ();
 
-  ACE_Refcounted_Recyclable_Handler_Caching_Utility (const ACE_Refcounted_Recyclable_Handler_Caching_Utility &) = delete;
+  ACE_Refcounted_Recyclable_Handler_Caching_Utility (ACE_Refcounted_Recyclable_Handler_Caching_Utility const &) = delete;
   ACE_Refcounted_Recyclable_Handler_Caching_Utility (ACE_Refcounted_Recyclable_Handler_Caching_Utility &&) = delete;
-  ACE_Refcounted_Recyclable_Handler_Caching_Utility &operator= (const ACE_Refcounted_Recyclable_Handler_Caching_Utility &) = delete;
+  ACE_Refcounted_Recyclable_Handler_Caching_Utility &operator= (ACE_Refcounted_Recyclable_Handler_Caching_Utility const &) = delete;
   ACE_Refcounted_Recyclable_Handler_Caching_Utility &operator= (ACE_Refcounted_Recyclable_Handler_Caching_Utility &&) = delete;
 
   /**
@@ -212,9 +212,9 @@ public:
   ACE_Handler_Caching_Utility (ACE_Cleanup_Strategy<KEY, VALUE, CONTAINER> *cleanup_strategy = nullptr,
                                bool delete_cleanup_strategy = false);
 
-  ACE_Handler_Caching_Utility (const ACE_Handler_Caching_Utility &) = delete;
+  ACE_Handler_Caching_Utility (ACE_Handler_Caching_Utility const &) = delete;
   ACE_Handler_Caching_Utility (ACE_Handler_Caching_Utility &&) = delete;
-  ACE_Handler_Caching_Utility &operator= (const ACE_Handler_Caching_Utility &) = delete;
+  ACE_Handler_Caching_Utility &operator= (ACE_Handler_Caching_Utility const &) = delete;
   ACE_Handler_Caching_Utility &operator= (ACE_Handler_Caching_Utility &&) = delete;
 
   /// Destructor.
@@ -270,9 +270,9 @@ public:
   ACE_Null_Caching_Utility (ACE_Cleanup_Strategy<KEY, VALUE, CONTAINER> *cleanup_strategy = nullptr,
                             bool delete_cleanup_strategy = false);
 
-  ACE_Null_Caching_Utility (const ACE_Null_Caching_Utility &) = delete;
+  ACE_Null_Caching_Utility (ACE_Null_Caching_Utility const &) = delete;
   ACE_Null_Caching_Utility (ACE_Null_Caching_Utility &&) = delete;
-  ACE_Null_Caching_Utility &operator= (const ACE_Null_Caching_Utility &) = delete;
+  ACE_Null_Caching_Utility &operator= (ACE_Null_Caching_Utility const &) = delete;
   ACE_Null_Caching_Utility &operator= (ACE_Null_Caching_Utility &&) = delete;
 
   /// Destructor.

@@ -20,7 +20,7 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 class AddrServer : public POA_RtecUDPAdmin::AddrServer
 {
 public:
-  AddrServer (const ACE_INET_Addr &addr);
+  AddrServer (ACE_INET_Addr const &addr);
   // Constructor
 
   // = The RtecUDPAdmin::AddrServer methods

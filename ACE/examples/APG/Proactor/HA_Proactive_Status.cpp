@@ -45,7 +45,7 @@ HA_Proactive_Service::open (ACE_HANDLE h, ACE_Message_Block&)
 // Listing 2 code/ch08
 void
 HA_Proactive_Service::handle_read_stream
-  (const ACE_Asynch_Read_Stream::Result &result)
+  (ACE_Asynch_Read_Stream::Result const &result)
 {
   ACE_Message_Block &mb = result.message_block ();
   if (!result.success () || result.bytes_transferred () == 0)
@@ -76,7 +76,7 @@ HA_Proactive_Service::handle_read_stream
 // Listing 3 code/ch08
 void
 HA_Proactive_Service::handle_write_stream
-(const ACE_Asynch_Write_Stream::Result &result)
+(ACE_Asynch_Write_Stream::Result const &result)
 {
   result.message_block ().release ();
   return;
@@ -89,9 +89,9 @@ HA_Proactive_Service::handle_write_stream
 #if defined (ACE_WIN32)
 int
 HA_Proactive_Acceptor::validate_connection
-(const ACE_Asynch_Accept::Result&,
- const ACE_INET_Addr&,
- const ACE_INET_Addr&)
+(ACE_Asynch_Accept::Result const&,
+ ACE_INET_Addr const&,
+ ACE_INET_Addr const&)
 {
   return 0;
 }
@@ -100,9 +100,9 @@ HA_Proactive_Acceptor::validate_connection
 // Listing 4 code/ch08
 int
 HA_Proactive_Acceptor::validate_connection (
-   const ACE_Asynch_Accept::Result&,
-   const ACE_INET_Addr& remote,
-   const ACE_INET_Addr& local)
+   ACE_Asynch_Accept::Result const&,
+   ACE_INET_Addr const& remote,
+   ACE_INET_Addr const& local)
 {
   struct in_addr *remote_addr =
     reinterpret_cast<struct in_addr*> (remote.get_addr ());

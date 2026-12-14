@@ -28,7 +28,7 @@ class TAO_Offer_Iterator
   : public virtual POA_CosTrading::OfferIterator
 {
 public:
-  TAO_Offer_Iterator (const TAO_Property_Filter& property_filter);
+  TAO_Offer_Iterator (TAO_Property_Filter const& property_filter);
 
   ~TAO_Offer_Iterator () override;
 
@@ -44,7 +44,7 @@ public:
   /// Add an offer to the collection of offers the iterator will
   /// iterate over.
   virtual void add_offer (CosTrading::OfferId offer_id,
-                          const CosTrading::Offer* offer) = 0;
+                          CosTrading::Offer const* offer) = 0;
 
   virtual CORBA::ULong max_left () = 0;
 
@@ -93,7 +93,7 @@ class TAO_Query_Only_Offer_Iterator
   : public TAO_Offer_Iterator
 {
 public:
-  TAO_Query_Only_Offer_Iterator (const TAO_Property_Filter& pfilter);
+  TAO_Query_Only_Offer_Iterator (TAO_Property_Filter const& pfilter);
 
   ~TAO_Query_Only_Offer_Iterator () override;
 

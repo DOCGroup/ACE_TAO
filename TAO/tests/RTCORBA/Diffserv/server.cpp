@@ -75,7 +75,7 @@ void
 create_object (PortableServer::POA_ptr poa,
                CORBA::ORB_ptr orb,
                PortableServer::Servant servant,
-               const ACE_TCHAR *filename)
+               ACE_TCHAR const *filename)
 {
   // Register with poa.
   PortableServer::ObjectId_var id =
@@ -192,7 +192,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG, "Server ORB event loop finished\n\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Unexpected exception caught:");
       return -1;

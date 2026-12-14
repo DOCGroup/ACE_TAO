@@ -24,7 +24,7 @@ public:
 
   // = The Simple_Server methods.
   void set (Test::Index i,
-            const Test::OctetSeq& seq,
+            Test::OctetSeq const& seq,
             CORBA::Double verification_token,
             CORBA::Double_out returned_token);
 

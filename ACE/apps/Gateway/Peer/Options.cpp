@@ -89,7 +89,7 @@ Options::supplier_connector_port () const
   return this->supplier_connector_port_;
 }
 
-const ACE_TCHAR *
+ACE_TCHAR const *
 Options::connector_host () const
 {
   return this->connector_host_;

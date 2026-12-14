@@ -101,7 +101,7 @@ Test_Client_Module::init (int argc, ACE_TCHAR *argv[])
                             1);
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Test_Client_Module::init"));
 
@@ -173,7 +173,7 @@ Test_Client_Module::svc ()
       // the ORB.
       (void) this->test_.out ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Test_Client_Module::svc"));
       return -1;

@@ -44,7 +44,7 @@ class ServerRequestInterceptor
 {
 public:
   /// Constructor.
-  ServerRequestInterceptor (const char * orb_id,
+  ServerRequestInterceptor (char const * orb_id,
                             PortableServer::Current_ptr poa_current);
 
   /**

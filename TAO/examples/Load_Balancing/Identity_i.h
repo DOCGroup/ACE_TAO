@@ -15,7 +15,7 @@ class Identity_i :
 {
 public:
   /// Constructor - initializes the name of this object.
-  Identity_i (const char *name);
+  Identity_i (char const *name);
 
   /// Destructor.
   ~Identity_i ();

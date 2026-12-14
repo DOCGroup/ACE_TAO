@@ -20,7 +20,7 @@ Test_Fixed_Struct::~Test_Fixed_Struct ()
   this->opname_ = 0;
 }
 
-const char *
+char const *
 Test_Fixed_Struct::opname () const
 {
   return this->opname_;
@@ -36,7 +36,7 @@ Test_Fixed_Struct::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  const Param_Test::Fixed_Struct *tmp = 0;
+  Param_Test::Fixed_Struct const *tmp = 0;
   req->return_value () >>= tmp;
   this->ret_ = *tmp;
 
@@ -95,7 +95,7 @@ Test_Fixed_Struct::run_sii_test (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Fixed_Struct::run_sii_test\n");
     }

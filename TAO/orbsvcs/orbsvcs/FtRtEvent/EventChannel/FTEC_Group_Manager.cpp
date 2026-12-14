@@ -11,8 +11,8 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-int find_by_location(const FTRT::ManagerInfoList& list,
-                const FTRT::Location & location)
+int find_by_location(FTRT::ManagerInfoList const& list,
+                FTRT::Location const & location)
 {
     unsigned i;
     for (i = 0; i < list.length(); ++i) {
@@ -63,7 +63,7 @@ CORBA::Boolean TAO_FTEC_Group_Manager::start (
 
 
 void TAO_FTEC_Group_Manager::create_group (
-    const FTRT::ManagerInfoList & info_list,
+    FTRT::ManagerInfoList const & info_list,
     CORBA::ULong object_group_ref_version)
 {
   TAO_FTRTEC::Log(1, ACE_TEXT("create_group\n"));
@@ -99,7 +99,7 @@ void TAO_FTEC_Group_Manager::create_group (
 }
 
 void TAO_FTEC_Group_Manager::join_group (
-    const FTRT::ManagerInfo & info)
+    FTRT::ManagerInfo const & info)
 {
   TAO_FTRTEC::Log(1, ACE_TEXT("join group\n"));
   if (impl_->my_position == 0) {
@@ -110,11 +110,11 @@ void TAO_FTEC_Group_Manager::join_group (
 }
 
 void TAO_FTEC_Group_Manager::add_member (
-    const FTRT::ManagerInfo & info,
+    FTRT::ManagerInfo const & info,
     CORBA::ULong object_group_ref_version)
 {
   TAO_FTRTEC::Log(1, ACE_TEXT("add_member location = <%s>\n"),
-    (const char*)info.the_location[0].id);
+    (char const*)info.the_location[0].id);
 
   std::unique_ptr<TAO_FTEC_Group_Manager_Impl> new_impl(new TAO_FTEC_Group_Manager_Impl);
 
@@ -141,7 +141,7 @@ void TAO_FTEC_Group_Manager::add_member (
     try{
       FTRTEC::Replication_Service::instance()->add_member(info, object_group_ref_version);
     }
-    catch (const CORBA::Exception&){
+    catch (CORBA::Exception const&){
       // Unable to send request to all the successors.
       // Now this node become the last replica of the object group.
       // update the info list again
@@ -237,7 +237,7 @@ void remove_item(SEQ & seq, int position)
 }
 
 void TAO_FTEC_Group_Manager::replica_crashed (
-    const FTRT::Location & location)
+    FTRT::Location const & location)
 {
   TAO_FTRTEC::Log(1, ACE_TEXT("TAO_FTEC_Group_Manager::replica_crashed\n"));
   FTRTEC::Replication_Service* svc = FTRTEC::Replication_Service::instance();
@@ -246,7 +246,7 @@ void TAO_FTEC_Group_Manager::replica_crashed (
 }
 
 void TAO_FTEC_Group_Manager::remove_member (
-    const FTRT::Location & crashed_location,
+    FTRT::Location const & crashed_location,
     CORBA::ULong object_group_ref_version)
 {
   // find my position of this EventChannel in the group
@@ -314,7 +314,7 @@ void TAO_FTEC_Group_Manager::connection_closed()
 
       return;
     }
-    catch (const CORBA::Exception&){
+    catch (CORBA::Exception const&){
     }
   }
 
@@ -322,7 +322,7 @@ void TAO_FTEC_Group_Manager::connection_closed()
     remove_member(crashed_location,
                   IOGR_Maker::instance()->increment_ref_version());
   }
-  catch (const CORBA::Exception&){
+  catch (CORBA::Exception const&){
   }
 
 }

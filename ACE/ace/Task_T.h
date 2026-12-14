@@ -117,7 +117,7 @@ public: // Should be protected:
 
   /// Return the name of the enclosing Module if there's one associated
   /// with the Task, else returns nullptr.
-  const ACE_TCHAR *name () const;
+  ACE_TCHAR const *name () const;
 
   /// @name Stream relationships
   /// @{

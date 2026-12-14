@@ -45,7 +45,7 @@ public:
   TAO_PriorityModelPolicy (RTCORBA::PriorityModel priority_model,
                            RTCORBA::Priority server_priority);
 
-  TAO_PriorityModelPolicy (const TAO_PriorityModelPolicy &rhs);
+  TAO_PriorityModelPolicy (TAO_PriorityModelPolicy const &rhs);
 
   /**
    * Accessor for the @c priority_model_ attribute.  This method is
@@ -79,7 +79,7 @@ public:
 
   /// Helper method for the implementation of
   /// CORBA::ORB::create_policy.
-  static CORBA::Policy_ptr create (const CORBA::Any &val);
+  static CORBA::Policy_ptr create (CORBA::Any const &val);
 
 protected:
   /// Protected destructor to enforce proper memory management of this
@@ -111,7 +111,7 @@ class TAO_RTCORBA_Export TAO_ThreadpoolPolicy
 public:
   explicit TAO_ThreadpoolPolicy (RTCORBA::ThreadpoolId id);
 
-  TAO_ThreadpoolPolicy (const TAO_ThreadpoolPolicy &rhs);
+  TAO_ThreadpoolPolicy (TAO_ThreadpoolPolicy const &rhs);
 
   RTCORBA::ThreadpoolId threadpool () override;
 
@@ -129,7 +129,7 @@ public:
 
   /// Helper method for the implementation of
   /// CORBA::ORB::create_policy.
-  static CORBA::Policy_ptr create (const CORBA::Any &val);
+  static CORBA::Policy_ptr create (CORBA::Any const &val);
 
 protected:
   /// Protected destructor to enforce proper memory management of this
@@ -157,7 +157,7 @@ class TAO_RTCORBA_Export TAO_PrivateConnectionPolicy
 public:
   TAO_PrivateConnectionPolicy () = default;
 
-  TAO_PrivateConnectionPolicy (const TAO_PrivateConnectionPolicy &rhs);
+  TAO_PrivateConnectionPolicy (TAO_PrivateConnectionPolicy const &rhs);
 
   CORBA::PolicyType policy_type () override;
 
@@ -173,7 +173,7 @@ public:
 
   /// Helper method for the implementation of
   /// CORBA::ORB::create_policy.
-  static CORBA::Policy_ptr create (const CORBA::Any &val);
+  static CORBA::Policy_ptr create (CORBA::Any const &val);
 
 protected:
   /// Protected destructor to enforce proper memory management of this
@@ -199,7 +199,7 @@ class TAO_RTCORBA_Export TAO_PriorityBandedConnectionPolicy
 public:
   explicit TAO_PriorityBandedConnectionPolicy (RTCORBA::PriorityBands const &bands);
 
-  TAO_PriorityBandedConnectionPolicy (const TAO_PriorityBandedConnectionPolicy &rhs);
+  TAO_PriorityBandedConnectionPolicy (TAO_PriorityBandedConnectionPolicy const &rhs);
 
   /**
    * Accessor to the underlying priority bands of the policy (does not
@@ -234,7 +234,7 @@ public:
 
   /// Helper method for the implementation of
   /// CORBA::ORB::create_policy.
-  static CORBA::Policy_ptr create (const CORBA::Any &val);
+  static CORBA::Policy_ptr create (CORBA::Any const &val);
 
 protected:
   /// Protected destructor to enforce proper memory management of this
@@ -266,7 +266,7 @@ class TAO_RTCORBA_Export TAO_ServerProtocolPolicy
 public:
   explicit TAO_ServerProtocolPolicy (RTCORBA::ProtocolList const &protocols);
 
-  TAO_ServerProtocolPolicy (const TAO_ServerProtocolPolicy &rhs);
+  TAO_ServerProtocolPolicy (TAO_ServerProtocolPolicy const &rhs);
 
   /**
    * Accessor to the underlying protocols list of the policy (does not
@@ -291,7 +291,7 @@ public:
 
   /// Helper method for the implementation of
   /// CORBA::ORB::create_policy.
-  static CORBA::Policy_ptr create (const CORBA::Any &val);
+  static CORBA::Policy_ptr create (CORBA::Any const &val);
 
 protected:
   /// Protected destructor to enforce proper memory management of this
@@ -318,7 +318,7 @@ class TAO_RTCORBA_Export TAO_ClientProtocolPolicy
 public:
   explicit TAO_ClientProtocolPolicy (RTCORBA::ProtocolList const &protocols);
 
-  TAO_ClientProtocolPolicy (const TAO_ClientProtocolPolicy &rhs);
+  TAO_ClientProtocolPolicy (TAO_ClientProtocolPolicy const &rhs);
 
   /**
    * Accessor to the underlying protocols list of the policy (does not
@@ -349,7 +349,7 @@ public:
 
   /// Helper method for the implementation of
   /// CORBA::ORB::create_policy.
-  static CORBA::Policy_ptr create (const CORBA::Any &val);
+  static CORBA::Policy_ptr create (CORBA::Any const &val);
 
 protected:
   /// Protected destructor to enforce proper memory management of this
@@ -501,8 +501,8 @@ public:
                                         CORBA::Boolean dont_route,
                                         CORBA::Boolean no_delay,
                                         CORBA::Long preallocate_buffer_size,
-                                        const char *mmap_filename,
-                                        const char *mmap_lockname);
+                                        char const *mmap_filename,
+                                        char const *mmap_lockname);
 
   /// @name IDL interface methods
   /// @{
@@ -534,11 +534,11 @@ public:
 
   char *mmap_filename () override;
 
-  void mmap_filename (const char *mmap_filename) override;
+  void mmap_filename (char const *mmap_filename) override;
 
   char *mmap_lockname () override;
 
-  void mmap_lockname (const char *mmap_lockname) override;
+  void mmap_lockname (char const *mmap_lockname) override;
   /// @}
 
   /**

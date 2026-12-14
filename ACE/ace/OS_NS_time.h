@@ -185,7 +185,7 @@ namespace ACE_OS
                    time_t t0);
 
   ACE_NAMESPACE_INLINE_FUNCTION
-  ACE_hrtime_t gethrtime (const ACE_HRTimer_Op = ACE_HRTIMER_GETTIME);
+  ACE_hrtime_t gethrtime (ACE_HRTimer_Op const = ACE_HRTIMER_GETTIME);
 
   ACE_NAMESPACE_INLINE_FUNCTION
   struct tm *gmtime (const time_t *clock);
@@ -233,7 +233,7 @@ namespace ACE_OS
   ACE_NAMESPACE_INLINE_FUNCTION
   size_t strftime (char *s,
                    size_t maxsize,
-                   const char *format,
+                   char const *format,
                    const struct tm *timeptr)
     ACE_GCC_FORMAT_ATTRIBUTE (strftime, 3, 0);
 
@@ -243,18 +243,18 @@ namespace ACE_OS
    * @note The struct @a tm will always be set to zero.
    */
   ACE_NAMESPACE_INLINE_FUNCTION
-  char *strptime (const char *buf,
-                  const char *format,
+  char *strptime (char const *buf,
+                  char const *format,
                   struct tm *tm);
 
 #if defined (ACE_LACKS_STRPTIME)
   extern ACE_Export
-  char *strptime_emulation (const char *buf,
-                            const char *format,
+  char *strptime_emulation (char const *buf,
+                            char const *format,
                             struct tm *tm);
 
   extern ACE_Export
-  int strptime_getnum (const char *buf, int *num, int *bi,
+  int strptime_getnum (char const *buf, int *num, int *bi,
                        int *fi, int min, int max);
 #endif /* ACE_LACKS_STRPTIME  */
 

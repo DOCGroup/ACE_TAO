@@ -23,7 +23,7 @@ ACE_Config_Scheduler::~ACE_Config_Scheduler ()
 }
 
 RtecScheduler::handle_t
-ACE_Config_Scheduler::create (const char * entry_point)
+ACE_Config_Scheduler::create (char const * entry_point)
 {
   using RT_Info_ptr = RtecScheduler::RT_Info*;
 
@@ -72,7 +72,7 @@ ACE_Config_Scheduler::create (const char * entry_point)
 }
 
 RtecScheduler::handle_t
-ACE_Config_Scheduler::lookup (const char * entry_point)
+ACE_Config_Scheduler::lookup (char const * entry_point)
 {
   RtecScheduler::RT_Info* rt_info = nullptr;
   switch (impl->get_rt_info (entry_point, rt_info))
@@ -164,7 +164,7 @@ void ACE_Config_Scheduler::priority (RtecScheduler::handle_t handle,
     }
 }
 
-void ACE_Config_Scheduler::entry_point_priority (const char * entry_point,
+void ACE_Config_Scheduler::entry_point_priority (char const * entry_point,
                                                  RtecScheduler::OS_Priority& priority,
                                                  RtecScheduler::Preemption_Subpriority_t& p_subpriority,
                                                  RtecScheduler::Preemption_Priority_t& p_priority)
@@ -233,7 +233,7 @@ void ACE_Config_Scheduler::compute_scheduling (CORBA::Long minimum_priority,
   // anomaly severity.
   RtecScheduler::Anomaly_Severity severity = RtecScheduler::ANOMALY_NONE;
   RtecScheduler::Scheduling_Anomaly **anomaly = nullptr;
-  const char *anomaly_severity_msg = "NONE";
+  char const *anomaly_severity_msg = "NONE";
   CORBA::ULong anomaly_index = 0;
   CORBA::ULong anomaly_set_size =
                     static_cast<CORBA::ULong> (anomaly_set.size ());
@@ -471,14 +471,14 @@ void ACE_Config_Scheduler::reset (RtecScheduler::handle_t,
 
 /// Sets characteristics of the RT_Infos corresponding to the passed handles.
 /// Tuples are added in the case of existing and/or multiple definitions.
-void ACE_Config_Scheduler::set_seq (const RtecScheduler::RT_Info_Set&)
+void ACE_Config_Scheduler::set_seq (RtecScheduler::RT_Info_Set const&)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
 
 /// Resets characteristics of the RT_Infos corresponding to the passed handles.
 /// Tuples are replaced in the case of existing and/or multiple definitions.
-void ACE_Config_Scheduler::reset_seq (const RtecScheduler::RT_Info_Set&)
+void ACE_Config_Scheduler::reset_seq (RtecScheduler::RT_Info_Set const&)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
@@ -486,7 +486,7 @@ void ACE_Config_Scheduler::reset_seq (const RtecScheduler::RT_Info_Set&)
 /// Replaces all RT_Infos, resetting characteristics of the RT_Infos
 /// corresponding to the passed handles. All other RT_Infos are reset to
 /// their uninitialized values, as they were just after the create call.
-void ACE_Config_Scheduler::replace_seq (const RtecScheduler::RT_Info_Set&)
+void ACE_Config_Scheduler::replace_seq (RtecScheduler::RT_Info_Set const&)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
@@ -511,7 +511,7 @@ void ACE_Config_Scheduler::set_dependency_enable_state (RtecScheduler::handle_t,
 }
 
 /// Sets the enable state of a sequence of dependencies.
-void ACE_Config_Scheduler::set_dependency_enable_state_seq (const RtecScheduler::Dependency_Set &)
+void ACE_Config_Scheduler::set_dependency_enable_state_seq (RtecScheduler::Dependency_Set const &)
 {
   throw CORBA::NO_IMPLEMENT ();
 }
@@ -525,7 +525,7 @@ void ACE_Config_Scheduler::set_rt_info_enable_state (RtecScheduler::handle_t,
 
 /// Enables or disables a sequence of RT_Infos.
 void ACE_Config_Scheduler::set_rt_info_enable_state_seq (
-                  const RtecScheduler::RT_Info_Enable_State_Pair_Set &)
+                  RtecScheduler::RT_Info_Enable_State_Pair_Set const &)
 {
   throw CORBA::NO_IMPLEMENT ();
 }

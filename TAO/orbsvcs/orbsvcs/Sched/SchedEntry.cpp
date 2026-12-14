@@ -194,13 +194,13 @@ Task_Entry::disjunctive_merge (Dependency_Type dt,
               ORBSVCS_DEBUG ((LM_DEBUG,
                           "Warning: an operation identified by "
                           "\"%s\" has unresolved remote dependencies.\n",
-                          (const char*) this->rt_info ()->entry_point));
+                          (char const*) this->rt_info ()->entry_point));
 
               // Record entry point in list of unresolved remote
               // dependencies
               ACE_OS::sprintf (string_buffer,
                                "// %s\n",
-                               (const char*) this->rt_info ()->entry_point);
+                               (char const*) this->rt_info ()->entry_point);
               unresolved_remotes +=
                 ACE_CString (string_buffer);
             }
@@ -217,13 +217,13 @@ Task_Entry::disjunctive_merge (Dependency_Type dt,
               ORBSVCS_DEBUG ((LM_DEBUG,
                           "Warning: an operation identified by "
                           "\"%s\" has unresolved local dependencies.\n",
-                          (const char*) this->rt_info ()->entry_point));
+                          (char const*) this->rt_info ()->entry_point));
 
               // Record entry point in list of unresolved local
               // dependencies
               ACE_OS::sprintf (string_buffer,
                                "// %s\n",
-                               (const char*) this->rt_info ()->entry_point);
+                               (char const*) this->rt_info ()->entry_point);
               unresolved_locals +=
                 ACE_CString (string_buffer);
             }
@@ -291,13 +291,13 @@ Task_Entry::conjunctive_merge (Dependency_Type dt,
               ORBSVCS_DEBUG ((LM_DEBUG,
                           "Warning: an operation identified by "
                           "\"%s\" has unresolved remote dependencies.\n",
-                          (const char*) this->rt_info ()->entry_point));
+                          (char const*) this->rt_info ()->entry_point));
 
               // Record entry point in list of unresolved remote
               // dependencies
               ACE_OS::sprintf (string_buffer,
                                "// %s\n",
-                               (const char*) this->rt_info ()->entry_point);
+                               (char const*) this->rt_info ()->entry_point);
               unresolved_remotes +=
                 ACE_CString (string_buffer);
             }
@@ -314,12 +314,12 @@ Task_Entry::conjunctive_merge (Dependency_Type dt,
               ORBSVCS_DEBUG ((LM_DEBUG,
                           "Warning: an operation identified by "
                           "\"%s\" has unresolved local dependencies.\n",
-                          (const char*) this->rt_info ()->entry_point));
+                          (char const*) this->rt_info ()->entry_point));
 
               // Record entry point in list of unresolved local dependencies
               ACE_OS::sprintf (string_buffer,
                                "// %s\n",
-                               (const char*) this->rt_info ()->entry_point);
+                               (char const*) this->rt_info ()->entry_point);
               unresolved_locals +=
                 ACE_CString (string_buffer);
             }
@@ -638,7 +638,7 @@ Dispatch_Entry::Dispatch_Entry (Time arrival,
   dispatch_id_ = next_id_++;
 }
 
-Dispatch_Entry::Dispatch_Entry (const Dispatch_Entry &d)
+Dispatch_Entry::Dispatch_Entry (Dispatch_Entry const &d)
   : priority_ (d.priority_),
     OS_priority_ (d.OS_priority_),
     dynamic_subpriority_ (d.dynamic_subpriority_),
@@ -653,7 +653,7 @@ Dispatch_Entry::Dispatch_Entry (const Dispatch_Entry &d)
 }
 
 bool
-Dispatch_Entry::operator < (const Dispatch_Entry &d) const
+Dispatch_Entry::operator < (Dispatch_Entry const &d) const
 {
   // for positioning in the ordered dispatch multiset
 
@@ -690,7 +690,7 @@ Dispatch_Entry_Link::Dispatch_Entry_Link (Dispatch_Entry &d)
 {
 }
 
-Dispatch_Entry_Link::Dispatch_Entry_Link (const Dispatch_Entry_Link &d)
+Dispatch_Entry_Link::Dispatch_Entry_Link (Dispatch_Entry_Link const &d)
   : dispatch_entry_ (d.dispatch_entry_)
 {
 }

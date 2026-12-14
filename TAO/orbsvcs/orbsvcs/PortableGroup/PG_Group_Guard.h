@@ -43,7 +43,7 @@ public:
   TAO_PG_Group_Guard (TAO_PG_GenericFactory & generic_factory,
                       TAO_PG_Factory_Set & factory_set,
                       TAO_PG_ObjectGroupManager & group_manager,
-                      const PortableServer::ObjectId & oid);
+                      PortableServer::ObjectId const & oid);
 
   ~TAO_PG_Group_Guard ();
 
@@ -66,7 +66,7 @@ private:
   /// Reference to the ObjectId that is the map key necessary to
   /// unbind the corresponding object group map entry from the map
   /// upon destruction.
-  const PortableServer::ObjectId & oid_;
+  PortableServer::ObjectId const & oid_;
 
   /// Flag that dictates whether or not the destructor will perform
   /// cleanup.

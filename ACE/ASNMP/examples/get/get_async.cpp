@@ -40,7 +40,7 @@ public:
   virtual void result(Snmp * r, int rc);
 
 private:
-  getapp(const getapp&);
+  getapp(getapp const&);
 
   UdpAddress address_;
   Pdu pdu_;                                // construct a request Pdu
@@ -153,7 +153,7 @@ int getapp::run()
        " GET SAMPLE PROGRAM \nOID: " << oid_.to_string() << "\n";
    target_.get_address(address_); // target updates port used
    int rc;
-   const char *name = address_.resolve_hostname(rc);
+   char const *name = address_.resolve_hostname(rc);
 
    cout << "Device: " << address_ << " ";
 
@@ -166,7 +166,7 @@ int getapp::run()
          community_.to_string() << " ]"<< endl;
 
    if (snmp_.get( pdu_, target_, this) != SNMP_CLASS_SUCCESS) {
-    const char *ptr = snmp_.error_string();
+    char const *ptr = snmp_.error_string();
     cout << "ASNMP:ERROR: get command failed reason: " << ptr << endl;
    } else {
        ACE_Reactor::instance()->run_reactor_event_loop();
@@ -179,7 +179,7 @@ void getapp::result(Snmp *, int rc)
     Vb vb;
     if (rc < 0)
     {
-      const char *ptr = snmp_.error_string();
+      char const *ptr = snmp_.error_string();
       cout << "ASNMP:ERROR: get command failed reason: " << ptr << endl;
     }
     else

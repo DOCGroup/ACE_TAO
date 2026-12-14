@@ -14,7 +14,7 @@ namespace TAO
   }
 
   template <typename TRANSPORT_TYPE> ACE_INLINE
-  Cache_IntId_T<TRANSPORT_TYPE>::Cache_IntId_T (const Cache_IntId_T &rhs)
+  Cache_IntId_T<TRANSPORT_TYPE>::Cache_IntId_T (Cache_IntId_T const &rhs)
     : transport_ (nullptr),
       recycle_state_ (ENTRY_UNKNOWN),
       is_connected_ (false)
@@ -23,13 +23,13 @@ namespace TAO
   }
 
   template <typename TRANSPORT_TYPE> ACE_INLINE bool
-  Cache_IntId_T<TRANSPORT_TYPE>::operator== (const Cache_IntId_T &rhs) const
+  Cache_IntId_T<TRANSPORT_TYPE>::operator== (Cache_IntId_T const &rhs) const
   {
     return (this->transport_ == rhs.transport_);
   }
 
   template <typename TRANSPORT_TYPE> ACE_INLINE bool
-  Cache_IntId_T<TRANSPORT_TYPE>::operator!= (const Cache_IntId_T &rhs) const
+  Cache_IntId_T<TRANSPORT_TYPE>::operator!= (Cache_IntId_T const &rhs) const
   {
     return (this->transport_ != rhs.transport_);
   }
@@ -78,7 +78,7 @@ namespace TAO
     return val;
   }
 
-  template <typename TRANSPORT_TYPE> ACE_INLINE const char *
+  template <typename TRANSPORT_TYPE> ACE_INLINE char const *
   Cache_IntId_T<TRANSPORT_TYPE>::state_name (Cache_Entries_State st)
   {
 #define TAO_CACHE_INTID_ENTRY(X) case X: return #X
@@ -121,7 +121,7 @@ namespace TAO
 
   template <typename TRANSPORT_DESCRIPTOR_TYPE> ACE_INLINE
   Cache_ExtId_T<TRANSPORT_DESCRIPTOR_TYPE> &
-  Cache_ExtId_T<TRANSPORT_DESCRIPTOR_TYPE>::operator= (const Cache_ExtId_T &rhs)
+  Cache_ExtId_T<TRANSPORT_DESCRIPTOR_TYPE>::operator= (Cache_ExtId_T const &rhs)
   {
     if (this != &rhs)
       {
@@ -144,7 +144,7 @@ namespace TAO
   }
 
   template <typename TRANSPORT_DESCRIPTOR_TYPE> ACE_INLINE
-  Cache_ExtId_T<TRANSPORT_DESCRIPTOR_TYPE>::Cache_ExtId_T (const Cache_ExtId_T &rhs)
+  Cache_ExtId_T<TRANSPORT_DESCRIPTOR_TYPE>::Cache_ExtId_T (Cache_ExtId_T const &rhs)
     : transport_property_ (0),
       is_delete_ (false),
       index_ (0)
@@ -153,14 +153,14 @@ namespace TAO
   }
 
   template <typename TRANSPORT_DESCRIPTOR_TYPE> ACE_INLINE bool
-  Cache_ExtId_T<TRANSPORT_DESCRIPTOR_TYPE>::operator== (const Cache_ExtId_T &rhs) const
+  Cache_ExtId_T<TRANSPORT_DESCRIPTOR_TYPE>::operator== (Cache_ExtId_T const &rhs) const
   {
     return (this->transport_property_->is_equivalent (rhs.transport_property_) &&
             this->index_ == rhs.index_);
   }
 
   template <typename TRANSPORT_DESCRIPTOR_TYPE> ACE_INLINE bool
-  Cache_ExtId_T<TRANSPORT_DESCRIPTOR_TYPE>::operator!= (const Cache_ExtId_T &rhs) const
+  Cache_ExtId_T<TRANSPORT_DESCRIPTOR_TYPE>::operator!= (Cache_ExtId_T const &rhs) const
   {
     if (this->transport_property_->is_equivalent (rhs.transport_property_) &&
         this->index_ == rhs.index_)

@@ -16,7 +16,7 @@ ACE_Message_Block * m1;
 ACE_Message_Block * m2;
 ACE_Message_Block * m3;
 
-void dump (const char * msg)
+void dump (char const * msg)
 {
   ACE_DEBUG ((LM_INFO,
               "%C\n"

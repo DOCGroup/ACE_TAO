@@ -170,7 +170,7 @@ Log_Msg_impl::Log_Msg_impl ()
 {
 }
 
-Log_Msg_impl::Log_Msg_impl (CORBA::Short u, const char *m)
+Log_Msg_impl::Log_Msg_impl (CORBA::Short u, char const *m)
 {
   this->urgency (u);
   this->message (CORBA::string_dup (m));

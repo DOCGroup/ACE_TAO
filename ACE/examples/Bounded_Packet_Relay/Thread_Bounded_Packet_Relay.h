@@ -270,7 +270,7 @@ public:
   using ACTION = int (Send_Handler::*) (void *);
 
   Send_Handler (u_long send_count,
-                const ACE_Time_Value &duration,
+                ACE_Time_Value const &duration,
                 Bounded_Packet_Relay &relay,
                 Thread_Timer_Queue &queue,
                 Thread_Bounded_Packet_Relay_Driver &driver);
@@ -279,8 +279,8 @@ public:
   virtual ~Send_Handler ();
 
   /// Call back hook.
-  virtual int handle_timeout (const ACE_Time_Value &current_time,
-                              const void *arg);
+  virtual int handle_timeout (ACE_Time_Value const &current_time,
+                              void const *arg);
 
   /// Cancellation hook.
   virtual int cancelled ();
@@ -321,8 +321,8 @@ public:
   virtual ~Termination_Handler ();
 
   /// Call back hook.
-  virtual int handle_timeout (const ACE_Time_Value &current_time,
-                              const void *arg);
+  virtual int handle_timeout (ACE_Time_Value const &current_time,
+                              void const *arg);
 
   /// Cancellation hook.
   virtual int cancelled ();

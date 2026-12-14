@@ -44,7 +44,7 @@ public:
    * factory, and hasn't been destroyed, a @c duplicate_group
    * exception is thrown.
    */
-  Load_Balancer::Object_Group_ptr make_round_robin (const char * id);
+  Load_Balancer::Object_Group_ptr make_round_robin (char const * id);
 
   /**
    * Creates an @c Object_Group that resolves requests for arbitrary
@@ -53,14 +53,14 @@ public:
    * factory, and hasn't been destroyed, a @c duplicate_group
    * exception is thrown.
    */
-  Load_Balancer::Object_Group_ptr make_random (const char * id);
+  Load_Balancer::Object_Group_ptr make_random (char const * id);
 
   /**
    * Locates and returns an @c Object_Group by its @c Group_ID.   If
    * no @c Object_Group has @c Group_ID of @c id, throw a
    * @c no_such_group exception.
    */
-  Load_Balancer::Object_Group_ptr resolve (const char * id);
+  Load_Balancer::Object_Group_ptr resolve (char const * id);
 
   /**
    * Lists all round robin @c Object_Group instances created
@@ -100,7 +100,7 @@ private:
    * set to true and round robin @c Object_Group if it is false.
    */
   Load_Balancer::Object_Group_ptr make_group (int random,
-                                              const char * id);
+                                              char const * id);
 
   /**
    * This function factors out common code in @c random_groups and
@@ -134,7 +134,7 @@ class Object_Group_i : public virtual POA_Load_Balancer::Object_Group
 {
 public:
   /// Constructor.
-  Object_Group_i (const char * id,
+  Object_Group_i (char const * id,
                   Object_Group_Factory_i * my_factory);
 
   /// Destructor.
@@ -151,14 +151,14 @@ public:
    * group already contains a member with the same @c Member_ID, a
    * @c duplicate_member exceptions is thrown.
    */
-  void bind (const Load_Balancer::Member & member);
+  void bind (Load_Balancer::Member const & member);
 
   /**
    * Removes a member with the specified @c Member_ID from the
    * @c Object_Group.  If none of the group's members have a
    * Member_ID of @c id, @c no_such_member exception is thrown.
    */
-  void unbind (const char * id);
+  void unbind (char const * id);
 
   /**
    * Returns a member object from this @c Object_Group in accordance with
@@ -173,7 +173,7 @@ public:
    * @c Object_Group contains no members with the specified
    * @c Member_ID, @c no_such_member exception is thrown.
    */
-  CORBA::Object_ptr resolve_with_id (const char * id);
+  CORBA::Object_ptr resolve_with_id (char const * id);
 
   /// Return a sequence of @c Member_ID values for all members.
   Load_Balancer::Member_ID_List * members ();
@@ -228,7 +228,7 @@ class Random_Object_Group : public Object_Group_i
 {
 public:
   /// Constructor.
-  Random_Object_Group (const char *id,
+  Random_Object_Group (char const *id,
                        Object_Group_Factory_i *my_factory);
 
   /// Destructor.
@@ -257,7 +257,7 @@ class RR_Object_Group: public Object_Group_i
 {
 public:
   /// Constructor.
-  RR_Object_Group (const char *id,
+  RR_Object_Group (char const *id,
                    Object_Group_Factory_i *my_factory);
 
   /// Destructor.
@@ -268,7 +268,7 @@ public:
    * Object_Group_i to make sure @c resolve
    * works correctly.
    */
-  void unbind (const char * id);
+  void unbind (char const * id);
 
   /// Returns a member object from this @c Object_Group in accordance with
   /// the "round robin" load balancing policy.

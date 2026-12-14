@@ -14,7 +14,7 @@ public:
   /// PushConsumer methods.
   /// @{
   /// Logs each event.  Initiates shutdown after receiving 100 events.
-  virtual void push (const RtecEventComm::EventSet &events);
+  virtual void push (RtecEventComm::EventSet const &events);
   /// No-op.
   virtual void disconnect_push_consumer ();
   //@}
@@ -41,7 +41,7 @@ EC_Consumer::EC_Consumer (CORBA::ORB_var orb,
 }
 
 void
-EC_Consumer::push (const RtecEventComm::EventSet &events)
+EC_Consumer::push (RtecEventComm::EventSet const &events)
 {
   for (CORBA::ULong i = 0; i < events.length (); ++i)
     {
@@ -74,7 +74,7 @@ EC_Consumer::disconnect ()
 
 ////////////////////////////////////////////////////////////
 int
-check_for_nil (CORBA::Object_ptr obj, const char *message)
+check_for_nil (CORBA::Object_ptr obj, char const *message)
 {
   if (CORBA::is_nil (obj))
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -155,7 +155,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Receive events from EC.
       orb->run ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception in Consumer:");
       return 1;

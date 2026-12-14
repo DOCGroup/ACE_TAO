@@ -46,13 +46,13 @@ public:
   Dispatch_Entry_Link (Dispatch_Entry &d);
 
     /// Copy constructor.
-  Dispatch_Entry_Link (const Dispatch_Entry_Link &d);
+  Dispatch_Entry_Link (Dispatch_Entry_Link const &d);
 
     /// Destructor.
   ~Dispatch_Entry_Link ();
 
     /// Less than comparison operator.
-  bool operator < (const Dispatch_Entry_Link &d) const;
+  bool operator < (Dispatch_Entry_Link const &d) const;
 
   /// Accessor for reference to the dispatch entry.
   Dispatch_Entry &dispatch_entry () const;
@@ -339,7 +339,7 @@ public:
                   Task_Entry &task_entry,
                   Dispatch_Entry *original_dispatch = 0);
 
-  Dispatch_Entry (const Dispatch_Entry &d);
+  Dispatch_Entry (Dispatch_Entry const &d);
 
   /// id accessor
   Dispatch_Id dispatch_id () const;
@@ -372,7 +372,7 @@ public:
   /// LT comparator
   ///  TBD - make this a global comparison operator
   ///  instead of a class member function
-  bool operator < (const Dispatch_Entry &d) const;
+  bool operator < (Dispatch_Entry const &d) const;
 
   /// accessor for pointer to original dispatch
   Dispatch_Entry *original_dispatch ();
@@ -555,7 +555,7 @@ public:
   TimeLine_Entry *prev () const;
   void prev (TimeLine_Entry *);
 
-  bool operator < (const TimeLine_Entry&) const;
+  bool operator < (TimeLine_Entry const&) const;
 
 private:
   // the dispatch entry to which the time slice corresponds
@@ -593,7 +593,7 @@ public:
   TimeLine_Entry &entry () const;
 
   /// comparison operator
-  bool operator < (const TimeLine_Entry_Link&) const;
+  bool operator < (TimeLine_Entry_Link const&) const;
 
 private:
   /// the underlying entry

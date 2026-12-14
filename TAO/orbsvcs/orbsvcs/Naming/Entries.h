@@ -40,12 +40,12 @@ public:
   TAO_IntId (CORBA::Object_ptr obj,
             CosNaming::BindingType type /* = CosNaming::nobject */);
 
-  TAO_IntId (const TAO_IntId & rhs);
+  TAO_IntId (TAO_IntId const & rhs);
 
   ~TAO_IntId ();
 
   /// Assignment operator (does copy memory).
-  void operator= (const TAO_IntId & rhs);
+  void operator= (TAO_IntId const & rhs);
 
   /// Object reference to be stored in a Transient Naming Context.
   CORBA::Object_ptr ref_;
@@ -71,10 +71,10 @@ class TAO_Naming_Serv_Export TAO_ExtId
 public:
   TAO_ExtId ();
 
-  TAO_ExtId (const char *id,
-            const char *kind);
+  TAO_ExtId (char const *id,
+            char const *kind);
 
-  TAO_ExtId (const TAO_ExtId & rhs);
+  TAO_ExtId (TAO_ExtId const & rhs);
 
   ~TAO_ExtId ();
 
@@ -82,13 +82,13 @@ public:
   /// @{
 
   /// Assignment operator (does copy memory).
-  void operator= (const TAO_ExtId & rhs);
+  void operator= (TAO_ExtId const & rhs);
 
   /// Equality comparison operator (must match both id_ and kind_).
-  bool operator== (const TAO_ExtId &rhs) const;
+  bool operator== (TAO_ExtId const &rhs) const;
 
   /// Inequality comparison operator.
-  bool operator!= (const TAO_ExtId &rhs) const;
+  bool operator!= (TAO_ExtId const &rhs) const;
 
   /// @c hash function is required in order for this class to be usable by
   /// ACE_Hash_Map_Manager.
@@ -108,10 +108,10 @@ public:
   /// @{
 
   /// Return id_ in a char const * format.
-  const char * id ();
+  char const * id ();
 
   /// Return kind_ in a char const * format.
-  const char * kind ();
+  char const * kind ();
   /// @}
 };
 

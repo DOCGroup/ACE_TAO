@@ -45,7 +45,7 @@ TAO_Notify_StructuredProxyPushConsumer::connect_structured_push_supplier (CosNot
 }
 
 void
-TAO_Notify_StructuredProxyPushConsumer::push_structured_event (const CosNotification::StructuredEvent & notification)
+TAO_Notify_StructuredProxyPushConsumer::push_structured_event (CosNotification::StructuredEvent const & notification)
 {
   // Check if we should proceed at all.
   if (this->admin_properties().reject_new_events () == 1
@@ -69,7 +69,7 @@ TAO_Notify_StructuredProxyPushConsumer::disconnect_structured_push_consumer ()
   this->send_deletion_change ();
 }
 
-const char *
+char const *
 TAO_Notify_StructuredProxyPushConsumer::get_proxy_type_name () const
 {
   return "structured_proxy_push_consumer";
@@ -93,7 +93,7 @@ TAO_Notify_StructuredProxyPushConsumer::validate ()
 }
 
 void
-TAO_Notify_StructuredProxyPushConsumer::load_attrs (const TAO_Notify::NVPList& attrs)
+TAO_Notify_StructuredProxyPushConsumer::load_attrs (TAO_Notify::NVPList const& attrs)
 {
   SuperClass::load_attrs(attrs);
   ACE_CString ior;
@@ -114,7 +114,7 @@ TAO_Notify_StructuredProxyPushConsumer::load_attrs (const TAO_Notify::NVPList& a
       this->connect_structured_push_supplier(ps.in());
       this->updates_off_ = save_updates;
     }
-    catch (const CORBA::Exception&)
+    catch (CORBA::Exception const&)
     {
       // if we can't reconnect to peer, tough...
     }

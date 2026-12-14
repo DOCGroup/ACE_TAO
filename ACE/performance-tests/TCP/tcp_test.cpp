@@ -84,7 +84,7 @@ usage ()
 class Client : public ACE_Event_Handler
 {
 public:
-  Client (const ACE_INET_Addr &remote_addr);
+  Client (ACE_INET_Addr const &remote_addr);
 
   virtual ~Client ();
 
@@ -96,7 +96,7 @@ public:
 
   //FUZZ: disable check_for_lack_ACE_OS
   /// Send the <buf> to the server.
-  int send (const char *buf, size_t len);
+  int send (char const *buf, size_t len);
   //FUZZ: enable check_for_lack_ACE_OS
 
   /// Wait for the response.
@@ -118,11 +118,11 @@ private:
   ACE_INET_Addr remote_addr_;
 
   Client () = delete;
-  Client (const Client &) = delete;
-  Client &operator= (const Client &) = delete;
+  Client (Client const &) = delete;
+  Client &operator= (Client const &) = delete;
 };
 
-Client::Client (const ACE_INET_Addr &remote_addr)
+Client::Client (ACE_INET_Addr const &remote_addr)
   : remote_addr_ (remote_addr)
 {
   ACE_SOCK_Connector connector;
@@ -181,7 +181,7 @@ Client::handle_close (ACE_HANDLE,
 }
 
 int
-Client::send (const char *buf, size_t len)
+Client::send (char const *buf, size_t len)
 {
   return this->endpoint_.send (buf, len);
 }
@@ -262,7 +262,7 @@ Client::run ()
 int
 Client::shutdown ()
 {
-  const char buf = 'S';
+  char const buf = 'S';
   int n = this->endpoint_.send (&buf, 1u);
 
   if (use_reactor)
@@ -280,7 +280,7 @@ Client::shutdown ()
 class Server : public ACE_Event_Handler
 {
 public:
-  Server (const ACE_INET_Addr &addr);
+  Server (ACE_INET_Addr const &addr);
 
   virtual ~Server ();
 
@@ -295,11 +295,11 @@ private:
   ACE_SOCK_Stream endpoint_;
 
   Server () = delete;
-  Server (const Server &) = delete;
-  Server &operator= (const Server &) = delete;
+  Server (Server const &) = delete;
+  Server &operator= (Server const &) = delete;
 };
 
-Server::Server (const ACE_INET_Addr &addr)
+Server::Server (ACE_INET_Addr const &addr)
 {
   ACE_SOCK_Acceptor acceptor;
 

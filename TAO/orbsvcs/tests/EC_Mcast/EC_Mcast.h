@@ -62,7 +62,7 @@ public:
   ~ECM_Federation ();
   // Dtor
 
-  const char* name () const;
+  char const* name () const;
   // The name of the federation....
 
   /// Returns the multicast port used to receive messages.
@@ -72,7 +72,7 @@ public:
   int supplier_types () const;
   // The number of different event types published by this federation.
 
-  const char* supplier_name (CORBA::ULong i) const;
+  char const* supplier_name (CORBA::ULong i) const;
   // The name (mcast addr in A.B.C.D format) of the event type <i>
 
   CORBA::ULong supplier_ipaddr (CORBA::ULong i) const;
@@ -81,7 +81,7 @@ public:
   int consumer_types () const;
   // The number of different event types consumed by this federation.
 
-  const char* consumer_name (CORBA::ULong i) const;
+  char const* consumer_name (CORBA::ULong i) const;
   // The name (mcast addr in A.B.C.D format) of the event type <i>
 
   CORBA::ULong consumer_ipaddr (CORBA::ULong i) const;
@@ -136,7 +136,7 @@ class ECM_Supplier : public POA_RtecEventComm::PushSupplier
 public:
   ECM_Supplier (ECM_Local_Federation* federation);
 
-  void open (const char* name,
+  void open (char const* name,
              RtecEventChannelAdmin::EventChannel_ptr event_channel);
 
   /// Disconnects from the Event Channel.
@@ -150,7 +150,7 @@ public:
   RtecEventComm::EventSourceID supplier_id () const;
 
   /// Handles callbacks for the consumer role.
-  void push (const RtecEventComm::EventSet& events);
+  void push (RtecEventComm::EventSet const& events);
   void disconnect_push_consumer ();
 
   /// Receives disconnect callbacks for the supplier role.
@@ -179,7 +179,7 @@ class ECM_Consumer : public POA_RtecEventComm::PushConsumer
 public:
   ECM_Consumer (ECM_Local_Federation* federation);
 
-  void open (const char* name,
+  void open (char const* name,
              RtecEventChannelAdmin::EventChannel_ptr event_channel,
              unsigned int *seed);
 
@@ -230,10 +230,10 @@ public:
 
   /// Called when the consumer receives an event.
   void consumer_push (ACE_hrtime_t arrival,
-                      const RtecEventComm::EventSet& event);
+                      RtecEventComm::EventSet const& event);
 
   /// Returns the federation description.
-  const ECM_Federation *federation () const;
+  ECM_Federation const *federation () const;
 
   /// Connects the UDP receiver to the Event Channel.
   void open_receiver (RtecEventChannelAdmin::EventChannel_ptr ec,
@@ -252,13 +252,13 @@ public:
   // that we actually publish.
 
   // = Delegate on the federation description
-  const char* name () const;
+  char const* name () const;
   CORBA::UShort mcast_port () const;
   int supplier_types () const;
-  const char* supplier_name (CORBA::ULong i) const;
+  char const* supplier_name (CORBA::ULong i) const;
   CORBA::ULong supplier_ipaddr (CORBA::ULong i) const;
   int consumer_types () const;
-  const char* consumer_name (CORBA::ULong i) const;
+  char const* consumer_name (CORBA::ULong i) const;
   CORBA::ULong consumer_ipaddr (CORBA::ULong i) const;
 
 private:
@@ -392,11 +392,11 @@ private:
   // parse the command line arguments
 
   int parse_name_list (FILE* file, int n, char** names,
-                       const char* error_msg);
+                       char const* error_msg);
 
   /// Skips blank characters in the file.
   int skip_blanks (FILE* file,
-                   const char* error_msg);
+                   char const* error_msg);
   // skip the blanks in the file.
 
   /// Dumps results to standard output.

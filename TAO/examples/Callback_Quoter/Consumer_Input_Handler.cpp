@@ -96,7 +96,7 @@ Consumer_Input_Handler::register_consumer ()
       // @@ Up to this point..
       ACE_DEBUG ((LM_DEBUG, "Registration done!\n"));
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (
         "Consumer_Input_Handler::register_consumer()\n");
@@ -150,7 +150,7 @@ Consumer_Input_Handler::quit_consumer_process ()
         }
       this->consumer_handler_->consumer_servant_->shutdown ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       // There would be an exception only if there is a communication
       // failure between the notifier and consumer. On catching the
@@ -161,7 +161,7 @@ Consumer_Input_Handler::quit_consumer_process ()
         {
           this->consumer_handler_->consumer_servant_->shutdown ();
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
         }
 

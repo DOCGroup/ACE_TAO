@@ -10,7 +10,7 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
 
-const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
+ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -86,7 +86,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                           Smart_Test_Proxy::fake_ior ().c_str ()));
             }
         }
-      catch (const CORBA::MARSHAL& ex)
+      catch (CORBA::MARSHAL const& ex)
         {
           status = 1;
           ex._tao_print_exception ("Unexpected MARSHAL exception:");
@@ -104,7 +104,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Client-side exception:");
       status = 1;

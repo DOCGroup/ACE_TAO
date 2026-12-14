@@ -26,7 +26,7 @@ public:
 
   // = SequencePushConsumer methods
   virtual void push_structured_events (
-        const CosNotification::EventBatch & notifications);
+        CosNotification::EventBatch const & notifications);
 
 protected:
   Sequence* test_client_;

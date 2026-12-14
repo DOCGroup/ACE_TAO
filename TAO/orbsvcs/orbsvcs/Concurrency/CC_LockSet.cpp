@@ -15,7 +15,7 @@ CC_LockSet::CC_LockSet ()
     {
       this->Init ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("CC_LockSet::CC_LockSet ()");
     }
@@ -29,7 +29,7 @@ CC_LockSet::CC_LockSet (CosConcurrencyControl::LockSet_ptr )
     {
       this->Init ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("CC_LockSet::CC_LockSet (...)");
     }

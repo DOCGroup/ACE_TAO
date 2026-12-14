@@ -27,27 +27,27 @@ public:
 #if defined (ACE_USES_WCHAR)
 
   /// @return 1 if @a c matches the XML BaseChar production, otherwise 0.
-  static int isBasechar_i (const ACEXML_Char c);
+  static int isBasechar_i (ACEXML_Char const c);
 
   /// @return 1 if @a c matches the XML Ideographic production, otherwise 0.
-  static int isIdeographic_i (const ACEXML_Char c);
+  static int isIdeographic_i (ACEXML_Char const c);
 
   /// @return 1 if @a c matches the XML CombiningChar production, otherwise 0.
-  static int isCombiningchar_i (const ACEXML_Char c);
+  static int isCombiningchar_i (ACEXML_Char const c);
 
   /// @return 1 if @a c matches the XML Digit production, otherwise 0.
-  static int isDigit_i (const ACEXML_Char c);
+  static int isDigit_i (ACEXML_Char const c);
 
   /// @return 1 if @a c matches the XML Extender production, otherwise 0.
-  static int isExtender_i (const ACEXML_Char c);
+  static int isExtender_i (ACEXML_Char const c);
 
 #endif /* ACE_USES_WCHAR */
 
-  static const ACEXML_Char base_char_table_[256];
+  static ACEXML_Char const base_char_table_[256];
 
-  static const ACEXML_Char* predef_ent_[];
+  static ACEXML_Char const* predef_ent_[];
 
-  static const ACEXML_Char* predef_val_[];
+  static ACEXML_Char const* predef_val_[];
 
   /// Enum describing the position in a document when a reference occurs.
   enum ReferenceState {

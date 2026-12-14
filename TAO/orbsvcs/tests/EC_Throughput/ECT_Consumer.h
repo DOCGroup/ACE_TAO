@@ -29,7 +29,7 @@ public:
                  int stall_length = 0);
 
   void connect (RtecScheduler::Scheduler_ptr scheduler,
-                const char* name,
+                char const* name,
                 int type_start,
                 int type_count,
                 RtecEventChannelAdmin::EventChannel_ptr ec);
@@ -37,14 +37,14 @@ public:
   void disconnect ();
 
   /// Print this consumer's throughput statistics.
-  void dump_results (const ACE_TCHAR* name,
+  void dump_results (ACE_TCHAR const* name,
                      ACE_Basic_Stats::scale_factor_type global_scale_factor);
 
   /// Add this consumer's measurements to aggregate statistics.
   void accumulate (ACE_Throughput_Stats& stats) const;
 
   /// Process a batch of received events.
-  void push (const RtecEventComm::EventSet& events) override;
+  void push (RtecEventComm::EventSet const& events) override;
   void disconnect_push_consumer () override;
 
 private:

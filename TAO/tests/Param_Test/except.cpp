@@ -24,7 +24,7 @@ Test_Exception::~Test_Exception ()
   this->opname_ = 0;
 }
 
-const char *
+char const *
 Test_Exception::opname () const
 {
   return this->opname_;
@@ -60,12 +60,12 @@ Test_Exception::dii_req_invoke (CORBA::Request_ptr req)
     }
   catch (CORBA::UnknownUserException& user_ex)
     {
-      const Param_Test::Ooops* oops = 0;
-      const Param_Test::BadBoy* bad_boy = 0;
+      Param_Test::Ooops const* oops = 0;
+      Param_Test::BadBoy const* bad_boy = 0;
 
       if (user_ex.exception () >>= oops)
         {
-          const char *reason = oops->reason.in ();
+          char const *reason = oops->reason.in ();
           CORBA::ULong mod_value = oops->input;
 
           if (TAO_debug_level > 0)
@@ -108,7 +108,7 @@ Test_Exception::dii_req_invoke (CORBA::Request_ptr req)
     }
   // Catch the SystemException type CORBA::NO_MEMORY thrown by the
   // server to test the system exception.
-  catch (const CORBA::NO_MEMORY&)
+  catch (CORBA::NO_MEMORY const&)
     {
       // 'NO_MEMORY' system exception should be caught here. This
       // happens when the IN arg == 2.
@@ -160,7 +160,7 @@ Test_Exception::dii_req_invoke (CORBA::Request_ptr req)
             }
         }
     }
-  catch (const CORBA::UNKNOWN&)
+  catch (CORBA::UNKNOWN const&)
     {
       // 'BadBoy' should be caught here. This happens when the IN arg == 3.
       // Otherwise we don't set the other arg values so the validity
@@ -242,7 +242,7 @@ Test_Exception::run_sii_test (Param_Test_ptr objref)
     }
   catch (const Param_Test::Ooops& ex)
     {
-      const char *reason = ex.reason.in ();
+      char const *reason = ex.reason.in ();
 
       if (reason == 0)
         {
@@ -275,7 +275,7 @@ Test_Exception::run_sii_test (Param_Test_ptr objref)
       this->ret_ = this->in_ * 4;
       return 0;
     }
-  catch (const CORBA::NO_MEMORY& ex)
+  catch (CORBA::NO_MEMORY const& ex)
     {
       // 'SystemException' should be caught here, 'CORBA::NO_MEMORY'
       // system exception is thrown by the servant when the
@@ -316,7 +316,7 @@ Test_Exception::run_sii_test (Param_Test_ptr objref)
       this->ret_ = this->in_ * 4;
       return 0;
     }
-  catch (const CORBA::UNKNOWN& ex)
+  catch (CORBA::UNKNOWN const& ex)
     {
       // 'BadBoy' should be caught here, since generated code for
       // Param_Test::test_exception() knows nothing about it.

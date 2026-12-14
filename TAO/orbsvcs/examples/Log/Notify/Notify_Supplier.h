@@ -72,7 +72,7 @@ class Filter_StructuredPushSupplier
   /// Disconnects from the supplier.
   void disconnect ();
 
-  virtual void send_event (const CosNotification::StructuredEvent& event);
+  virtual void send_event (CosNotification::StructuredEvent const& event);
   // Send one event.
 
 protected:
@@ -89,8 +89,8 @@ protected:
 
   // = NotifySubscribe
   virtual void subscription_change (
-        const CosNotification::EventTypeSeq & added,
-        const CosNotification::EventTypeSeq & removed);
+        CosNotification::EventTypeSeq const & added,
+        CosNotification::EventTypeSeq const & removed);
 
   // = StructuredPushSupplier method
   virtual void disconnect_structured_push_supplier ();

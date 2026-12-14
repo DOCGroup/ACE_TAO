@@ -6,7 +6,7 @@
 #include "tao/RTCORBA/RTCORBA.h"
 #include "ace/Get_Opt.h"
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("Messenger.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT ("Messenger.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -66,7 +66,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     mgr->activate();
 
     // Create the thread-pool
-    const CORBA::Short increment = get_increment();
+    CORBA::Short const increment = get_increment();
     RTCORBA::ThreadpoolLanes lanes(get_total_lanes());
     lanes.length(get_total_lanes());
     std::cout << "Creating " << get_total_lanes() << " lane"
@@ -120,7 +120,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     orb->run();
     orb->destroy();
   }
-  catch(const CORBA::Exception& ex) {
+  catch(CORBA::Exception const& ex) {
     std::cerr << "Caught CORBA exception: " << ex << std::endl;
     return 1;
   }

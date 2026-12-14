@@ -43,7 +43,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 
       while (arg_shifter.is_anything_left ())
         {
-          const ACE_TCHAR *arg = arg_shifter.get_current ();
+          ACE_TCHAR const *arg = arg_shifter.get_current ();
 
           if (ACE_OS::strcasecmp (arg, ACE_TEXT("-suppliers")) == 0)
             {
@@ -51,7 +51,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 
               if (arg_shifter.is_parameter_next ())
                 {
-                  const ACE_TCHAR* opt = arg_shifter.get_current ();
+                  ACE_TCHAR const* opt = arg_shifter.get_current ();
                   int n = ACE_OS::atoi (opt);
                   if (n >= 1)
                     this->nsuppliers_ = n;
@@ -64,7 +64,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 
               if (arg_shifter.is_parameter_next ())
                 {
-                  const ACE_TCHAR* opt = arg_shifter.get_current ();
+                  ACE_TCHAR const* opt = arg_shifter.get_current ();
                   int n = ACE_OS::atoi (opt);
                   if (n >= 1)
                     this->nconsumers_ = n;
@@ -77,7 +77,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 
               if (arg_shifter.is_parameter_next ())
                 {
-                  const ACE_TCHAR* opt = arg_shifter.get_current ();
+                  ACE_TCHAR const* opt = arg_shifter.get_current ();
                   int n = ACE_OS::atoi (opt);
                   if (n >= 0)
                     this->max_recursion_ = n;
@@ -183,7 +183,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 
       orb->destroy ();
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Random");
       return 1;
@@ -192,7 +192,7 @@ RND_Driver::run (int argc, ACE_TCHAR *argv[])
 }
 
 void
-RND_Driver::timer (const CORBA::Any &e)
+RND_Driver::timer (CORBA::Any const &e)
 {
   int r = ACE_OS::rand ();
   if (r < 0)
@@ -269,7 +269,7 @@ RND_Driver::timer (const CORBA::Any &e)
 }
 
 void
-RND_Driver::event (const CORBA::Any &e)
+RND_Driver::event (CORBA::Any const &e)
 {
   this->timer (e);
 }
@@ -306,7 +306,7 @@ RND_Consumer::disconnect ()
 }
 
 void
-RND_Consumer::push (const CORBA::Any &event)
+RND_Consumer::push (CORBA::Any const &event)
 {
   this->driver_->event (event);
 }
@@ -400,7 +400,7 @@ RND_Supplier::svc ()
 
           this->push_new_event ();
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
         }
       if (i * 100 / niterations >= percent)

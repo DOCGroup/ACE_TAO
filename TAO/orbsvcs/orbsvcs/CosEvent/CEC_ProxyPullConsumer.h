@@ -43,7 +43,7 @@ public:
   using _var_type = CosEventChannelAdmin::ProxyPullConsumer_var;
 
   TAO_CEC_ProxyPullConsumer (TAO_CEC_EventChannel* event_channel,
-                             const ACE_Time_Value &timeout);
+                             ACE_Time_Value const &timeout);
 
   ~TAO_CEC_ProxyPullConsumer () override;
 

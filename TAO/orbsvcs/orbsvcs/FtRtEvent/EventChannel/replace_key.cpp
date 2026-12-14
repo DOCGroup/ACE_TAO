@@ -11,15 +11,15 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 void replace_key(char* ior, char* end_ior,
-                 const TAO::ObjectKey& oldkey,
-                 const TAO::ObjectKey& newkey)
+                 TAO::ObjectKey const& oldkey,
+                 TAO::ObjectKey const& newkey)
 {
   size_t keylen = oldkey.length();
   ACE_ASSERT(keylen == newkey.length());
 
   char* pos = ior;
-  const char* oldkey_begin = (const char*)oldkey.get_buffer();
-  const char* oldkey_end = oldkey_begin + keylen;
+  char const* oldkey_begin = (char const*)oldkey.get_buffer();
+  char const* oldkey_end = oldkey_begin + keylen;
 
   while ((pos = std::search(pos, end_ior,oldkey_begin, oldkey_end)) != end_ior) {
     ACE_OS::memcpy(pos, newkey.get_buffer(), keylen);

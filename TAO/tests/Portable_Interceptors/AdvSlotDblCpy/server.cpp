@@ -16,7 +16,7 @@ using namespace CORBA;
 using namespace PortableServer;
 using namespace PortableInterceptor;
 
-const ACE_TCHAR *ior_output_file = ACE_TEXT ("test.ior");
+ACE_TCHAR const *ior_output_file = ACE_TEXT ("test.ior");
 
 int
 parse_args (int argc, ACE_TCHAR *argv[])
@@ -52,15 +52,15 @@ namespace
   CORBA::Long getMySlot(
     PortableInterceptor::ServerRequestInfo_ptr ri,
     PortableInterceptor::Current_ptr pi_current,
-    const char *location,
-    const CORBA::Long correctTSCvalue,
-    const CORBA::Long correctRSCvalue)
+    char const *location,
+    CORBA::Long const correctTSCvalue,
+    CORBA::Long const correctRSCvalue)
   {
     CORBA::Long number= 0;
     CORBA::String_var
       op= ri->operation ();
 
-    const bool correctOperation=
+    bool const correctOperation=
       (0 == ACE_OS::strcmp( op.in (), "invoke_me" ));
 
     if (correctOperation)
@@ -140,11 +140,11 @@ namespace
   void getAndSetMySlot(
     PortableInterceptor::ServerRequestInfo_ptr ri,
     PortableInterceptor::Current_ptr pi_current,
-    const char *location,
-    const CORBA::Long correctTSCvalue,
-    const CORBA::Long correctRSCvalue)
+    char const *location,
+    CORBA::Long const correctTSCvalue,
+    CORBA::Long const correctRSCvalue)
   {
-    const CORBA::Long number=
+    CORBA::Long const number=
       getMySlot(
         ri,
         pi_current,

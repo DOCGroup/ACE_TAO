@@ -13,7 +13,7 @@ namespace Test
   {
   public:
     // = The skeleton methods
-    virtual void send_stuff (const char* str,
+    virtual void send_stuff (char const* str,
                              CORBA::Boolean flag)
     {
       ACE_DEBUG ((LM_DEBUG,

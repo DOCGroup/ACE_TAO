@@ -65,7 +65,7 @@ public:
 
   /// Subscribe the @c Consumer_Dispatch_Set to receive events that
   /// match @c Event_Key.
-  int subscribe (const Event_Key &event_addr,
+  int subscribe (Event_Key const &event_addr,
                  Consumer_Dispatch_Set *cds);
 
   /// Pass @a mb to the Event Channel so it can forward it to Consumers.
@@ -96,8 +96,8 @@ private:
 
   /// Periodically callback to perform timer-based performance
   /// profiling.
-  virtual int handle_timeout (const ACE_Time_Value &,
-                              const void *arg);
+  virtual int handle_timeout (ACE_Time_Value const &,
+                              void const *arg);
 
   /// Used to establish the connections actively.
   Connection_Handler_Connector connector_;

@@ -10,7 +10,7 @@ TestBroadcaster::~TestBroadcaster() noexcept
   {
     disconnect();
   } /* end of try */
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("TestBroadcaster::~TestBroadcaster: ");
   }
@@ -51,7 +51,7 @@ bool TestBroadcaster::connect(
     mv_sequenceProxyPushConsumer->connect_sequence_push_supplier(
       CosNotifyComm::SequencePushSupplier::_nil());
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("TestBroadcaster::connect: ");
     return false;
@@ -112,7 +112,7 @@ bool TestBroadcaster::sendData()
 
     mv_sequenceProxyPushConsumer->push_structured_events(events);
   }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
   {
     ex._tao_print_exception ("TestBroadcaster::sendEvents: ");
     return false;

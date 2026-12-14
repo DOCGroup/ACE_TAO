@@ -22,7 +22,7 @@ public:
   // = The test interface methods.
   void method (CORBA::ULong request_number,
                CORBA::Long start_time,
-               const test::data &,
+               test::data const &,
                CORBA::ULong work);
 
   void flush ();

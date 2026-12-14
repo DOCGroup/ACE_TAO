@@ -40,8 +40,8 @@ public:
   int handle_output (ACE_HANDLE) override;
   // Print data from main thread.
 
-  int handle_timeout (const ACE_Time_Value &,
-                              const void *) override;
+  int handle_timeout (ACE_Time_Value const &,
+                              void const *) override;
   // Handle timeout events in the main thread.
 
   /// Handles general notification messages to the Reactor.
@@ -285,7 +285,7 @@ Thread_Handler::handle_signal (int signum, siginfo_t *, ucontext_t *)
 }
 
 int
-Thread_Handler::handle_timeout (const ACE_Time_Value &time, const void *)
+Thread_Handler::handle_timeout (ACE_Time_Value const &time, void const *)
 {
   ACE_DEBUG ((LM_DEBUG,
               "(%t) received timeout at (%u, %u), iterations = %d\n",

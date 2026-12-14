@@ -4,9 +4,9 @@
 
 int ACE_TMAIN (int, ACE_TCHAR *[])
 {
-  const ACEXML_Char* test = ACE_TEXT("http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd");
+  ACEXML_Char const* test = ACE_TEXT("http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd");
 
-  const ACEXML_Char* simple = ACE_TEXT("http://www.w3.org/TR/xhtml1/DTD/xhtml-lat1.ent");
+  ACEXML_Char const* simple = ACE_TEXT("http://www.w3.org/TR/xhtml1/DTD/xhtml-lat1.ent");
 
   ACEXML_HttpCharStream first;
   ACEXML_HttpCharStream second;

@@ -17,7 +17,7 @@ class  Messenger_i : public virtual POA_Messenger
   virtual ~Messenger_i ();
 
 
-  virtual void send_message (const CORBA::OctetSeq & user_name);
+  virtual void send_message (CORBA::OctetSeq const & user_name);
 };
 
 #endif /* MESSENGERI_H_  */

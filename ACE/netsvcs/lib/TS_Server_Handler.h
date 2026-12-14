@@ -74,7 +74,7 @@ protected:
   virtual int handle_input (ACE_HANDLE);
 
   /// Enable clients to limit the amount of time they wait.
-  virtual int handle_timeout (const ACE_Time_Value &tv, const void *arg);
+  virtual int handle_timeout (ACE_Time_Value const &tv, void const *arg);
 
 private:
   /// Cache request from the client.

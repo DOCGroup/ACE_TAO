@@ -34,7 +34,7 @@ Quoter_Stock_Factory_i::get_stock (char const *symbol)
     } else if (ACE_OS::strcmp (symbol, "MSFT") == 0) {
       return Quoter::Stock::_duplicate (ref2_.in ());
     }
-  } catch (const CORBA::Exception & e) {
+  } catch (CORBA::Exception const & e) {
     std::cerr << "CORBA exception raised: " << e << std::endl;
   }
   std::cerr << "Invalid_Stock_Symbol: " << symbol << std::endl ;

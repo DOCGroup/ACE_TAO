@@ -36,7 +36,7 @@ public:
    * get a servant.
    */
   using SERVANT_FACTORY = PortableServer::Servant
-           (*) (const PortableServer::ObjectId &oid,
+           (*) (PortableServer::ObjectId const &oid,
                                PortableServer::POA_ptr poa,
                                CORBA::ORB_ptr orb);
 
@@ -46,15 +46,15 @@ public:
    * the servant.
    */
   using SERVANT_GARBAGE_COLLECTOR = void
-          (*) (const PortableServer::ObjectId &oid,
+          (*) (PortableServer::ObjectId const &oid,
                                         PortableServer::POA_ptr,
                                         PortableServer::Servant servant);
 
   /// Initialization.
   ServantActivator (CORBA::ORB_ptr orb,
-                    const ACE_TCHAR *dllname,
-                    const ACE_TCHAR *factory_function,
-                    const ACE_TCHAR *garbage_collection_function);
+                    ACE_TCHAR const *dllname,
+                    ACE_TCHAR const *factory_function,
+                    ACE_TCHAR const *garbage_collection_function);
 
   /**
    * This method is invoked by a POA with USE_SERVANT_MANAGER and
@@ -67,7 +67,7 @@ public:
    * Servant Activator or the Servant Locator interface is invoked
    * respectively.
    */
-  virtual PortableServer::Servant incarnate (const PortableServer::ObjectId &oid,
+  virtual PortableServer::Servant incarnate (PortableServer::ObjectId const &oid,
                                              PortableServer::POA_ptr poa);
 
   /**
@@ -78,7 +78,7 @@ public:
    * the ServantActivator invokes this method which will destroy the
    * servant associated with the object.
    */
-  virtual void etherealize (const PortableServer::ObjectId &oid,
+  virtual void etherealize (PortableServer::ObjectId const &oid,
                             PortableServer::POA_ptr adapter,
                             PortableServer::Servant servant,
                             CORBA::Boolean cleanup_in_progress,

@@ -40,7 +40,7 @@ ACEXML_XMLFilterImpl::parse (ACEXML_InputSource *input)
 }
 
 void
-ACEXML_XMLFilterImpl::parse (const ACEXML_Char *systemId)
+ACEXML_XMLFilterImpl::parse (ACEXML_Char const *systemId)
 {
   if (this->setupParser () < 0)
     {
@@ -51,7 +51,7 @@ ACEXML_XMLFilterImpl::parse (const ACEXML_Char *systemId)
 }
 
 int
-ACEXML_XMLFilterImpl::getFeature (const ACEXML_Char *name)
+ACEXML_XMLFilterImpl::getFeature (ACEXML_Char const *name)
 {
   if (this->parent_ != 0)
     return this->parent_->getFeature (name);
@@ -60,7 +60,7 @@ ACEXML_XMLFilterImpl::getFeature (const ACEXML_Char *name)
 }
 
 void *
-ACEXML_XMLFilterImpl::getProperty (const ACEXML_Char *name)
+ACEXML_XMLFilterImpl::getProperty (ACEXML_Char const *name)
 {
   if (this->parent_ != 0)
     return this->parent_->getProperty (name);
@@ -69,7 +69,7 @@ ACEXML_XMLFilterImpl::getProperty (const ACEXML_Char *name)
 }
 
 void
-ACEXML_XMLFilterImpl::setFeature (const ACEXML_Char *name, int boolean_value)
+ACEXML_XMLFilterImpl::setFeature (ACEXML_Char const *name, int boolean_value)
 {
   if (this->parent_ != 0)
     {
@@ -82,7 +82,7 @@ ACEXML_XMLFilterImpl::setFeature (const ACEXML_Char *name, int boolean_value)
 }
 
 void
-ACEXML_XMLFilterImpl::setProperty (const ACEXML_Char *name, void *value)
+ACEXML_XMLFilterImpl::setProperty (ACEXML_Char const *name, void *value)
 {
   if (this->parent_ != 0)
     {
@@ -107,7 +107,7 @@ ACEXML_XMLFilterImpl::setParent (ACEXML_XMLReader *parent)
 }
 
 void
-ACEXML_XMLFilterImpl::characters (const ACEXML_Char *ch,
+ACEXML_XMLFilterImpl::characters (ACEXML_Char const *ch,
                                   size_t start,
                                   size_t length)
 {
@@ -123,9 +123,9 @@ ACEXML_XMLFilterImpl::endDocument ()
 }
 
 void
-ACEXML_XMLFilterImpl::endElement (const ACEXML_Char *namespaceURI,
-                                  const ACEXML_Char *localName,
-                                  const ACEXML_Char *qName)
+ACEXML_XMLFilterImpl::endElement (ACEXML_Char const *namespaceURI,
+                                  ACEXML_Char const *localName,
+                                  ACEXML_Char const *qName)
 {
   if (this->contentHandler_ != 0)
     this->contentHandler_->endElement (namespaceURI,
@@ -134,14 +134,14 @@ ACEXML_XMLFilterImpl::endElement (const ACEXML_Char *namespaceURI,
 }
 
 void
-ACEXML_XMLFilterImpl::endPrefixMapping (const ACEXML_Char *prefix)
+ACEXML_XMLFilterImpl::endPrefixMapping (ACEXML_Char const *prefix)
 {
   if (this->contentHandler_ != 0)
     this->contentHandler_->endPrefixMapping (prefix);
 }
 
 void
-ACEXML_XMLFilterImpl::ignorableWhitespace (const ACEXML_Char *ch,
+ACEXML_XMLFilterImpl::ignorableWhitespace (ACEXML_Char const *ch,
                                            int start,
                                            int length)
 {
@@ -152,8 +152,8 @@ ACEXML_XMLFilterImpl::ignorableWhitespace (const ACEXML_Char *ch,
 }
 
 void
-ACEXML_XMLFilterImpl::processingInstruction (const ACEXML_Char *target,
-                                             const ACEXML_Char *data)
+ACEXML_XMLFilterImpl::processingInstruction (ACEXML_Char const *target,
+                                             ACEXML_Char const *data)
 {
   if (this->contentHandler_ != 0)
     this->contentHandler_->processingInstruction (target,
@@ -168,7 +168,7 @@ ACEXML_XMLFilterImpl::setDocumentLocator (ACEXML_Locator *locator)
 }
 
 void
-ACEXML_XMLFilterImpl::skippedEntity (const ACEXML_Char *name)
+ACEXML_XMLFilterImpl::skippedEntity (ACEXML_Char const *name)
 {
   if (this->contentHandler_ != 0)
     this->contentHandler_->skippedEntity (name);
@@ -182,9 +182,9 @@ ACEXML_XMLFilterImpl::startDocument ()
 }
 
 void
-ACEXML_XMLFilterImpl::startElement (const ACEXML_Char *namespaceURI,
-                                    const ACEXML_Char *localName,
-                                    const ACEXML_Char *qName,
+ACEXML_XMLFilterImpl::startElement (ACEXML_Char const *namespaceURI,
+                                    ACEXML_Char const *localName,
+                                    ACEXML_Char const *qName,
                                     ACEXML_Attributes *atts)
 {
   if (this->contentHandler_ != 0)
@@ -195,8 +195,8 @@ ACEXML_XMLFilterImpl::startElement (const ACEXML_Char *namespaceURI,
 }
 
 void
-ACEXML_XMLFilterImpl::startPrefixMapping (const ACEXML_Char *prefix,
-                                          const ACEXML_Char *uri)
+ACEXML_XMLFilterImpl::startPrefixMapping (ACEXML_Char const *prefix,
+                                          ACEXML_Char const *uri)
 {
   if (this->contentHandler_ != 0)
     this->contentHandler_->startPrefixMapping (prefix,
@@ -204,9 +204,9 @@ ACEXML_XMLFilterImpl::startPrefixMapping (const ACEXML_Char *prefix,
 }
 
 void
-ACEXML_XMLFilterImpl::notationDecl (const ACEXML_Char *name,
-                                    const ACEXML_Char *publicId,
-                                    const ACEXML_Char *systemId)
+ACEXML_XMLFilterImpl::notationDecl (ACEXML_Char const *name,
+                                    ACEXML_Char const *publicId,
+                                    ACEXML_Char const *systemId)
 {
   if (this->dtdHandler_ != 0)
     this->dtdHandler_->notationDecl (name,
@@ -215,10 +215,10 @@ ACEXML_XMLFilterImpl::notationDecl (const ACEXML_Char *name,
 }
 
 void
-ACEXML_XMLFilterImpl::unparsedEntityDecl (const ACEXML_Char *name,
-                                          const ACEXML_Char *publicId,
-                                          const ACEXML_Char *systemId,
-                                          const ACEXML_Char *notationName)
+ACEXML_XMLFilterImpl::unparsedEntityDecl (ACEXML_Char const *name,
+                                          ACEXML_Char const *publicId,
+                                          ACEXML_Char const *systemId,
+                                          ACEXML_Char const *notationName)
 {
   if (this->dtdHandler_ != 0)
     this->dtdHandler_->unparsedEntityDecl (name,
@@ -228,8 +228,8 @@ ACEXML_XMLFilterImpl::unparsedEntityDecl (const ACEXML_Char *name,
 }
 
 ACEXML_InputSource *
-ACEXML_XMLFilterImpl::resolveEntity (const ACEXML_Char *publicId,
-                                     const ACEXML_Char *systemId)
+ACEXML_XMLFilterImpl::resolveEntity (ACEXML_Char const *publicId,
+                                     ACEXML_Char const *systemId)
 {
   if (this->entityResolver_ != 0)
     return this->entityResolver_->resolveEntity (publicId,

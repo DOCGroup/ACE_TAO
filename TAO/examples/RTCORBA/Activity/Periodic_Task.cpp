@@ -25,7 +25,7 @@ Periodic_Task::~Periodic_Task ()
 int
 Periodic_Task::init_task (ACE_Arg_Shifter& arg_shifter)
 {
-  const ACE_TCHAR *current_arg = 0;
+  ACE_TCHAR const *current_arg = 0;
 
   while (arg_shifter.is_anything_left ())
     {
@@ -85,7 +85,7 @@ Periodic_Task::init_task (ACE_Arg_Shifter& arg_shifter)
   return 0;
 }
 
-const char*
+char const*
 Periodic_Task::job ()
 {
   return name_.c_str ();

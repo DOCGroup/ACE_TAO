@@ -15,7 +15,7 @@ public:
   Test_DynSequence (CORBA::ORB_var orb, int debug);
   ~Test_DynSequence ();
 
-  const char* test_name () const;
+  char const* test_name () const;
 
   int run_test ();
 

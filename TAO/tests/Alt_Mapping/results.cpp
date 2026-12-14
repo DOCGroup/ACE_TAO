@@ -91,7 +91,7 @@ Results::print_stats ()
 }
 
 void
-Results::print_exception (const char * /* call_name */)
+Results::print_exception (char const * /* call_name */)
 {
   //ACE_PRINT_EXCEPTION (call_name);
 }

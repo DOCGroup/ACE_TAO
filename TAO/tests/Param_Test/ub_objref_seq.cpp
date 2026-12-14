@@ -9,7 +9,7 @@
 
 //               Test_ObjRef_Sequence
 
-static const char *Coffee_Flavor [] = {
+static char const *Coffee_Flavor [] = {
   "Italian Roast",
   "Irish Creme",
   "Costa Rican",
@@ -34,7 +34,7 @@ Test_ObjRef_Sequence::~Test_ObjRef_Sequence ()
   // (rather than pointers to objects)
 }
 
-const char *
+char const *
 Test_ObjRef_Sequence::opname () const
 {
   return this->opname_;
@@ -51,7 +51,7 @@ Test_ObjRef_Sequence::dii_req_invoke (CORBA::Request *req)
 
   req->invoke ();
 
-  const Param_Test::Coffee_Mix *tmp = 0;
+  Param_Test::Coffee_Mix const *tmp = 0;
   req->return_value () >>= tmp;
   this->ret_ = new Param_Test::Coffee_Mix (*tmp);
 
@@ -99,7 +99,7 @@ Test_ObjRef_Sequence::init_parameters (Param_Test_ptr objref)
 
         return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_ObjRef_Sequence::init_parameters\n");
     }
@@ -128,7 +128,7 @@ Test_ObjRef_Sequence::run_sii_test (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_ObjRef_Sequence::run_sii_test\n");
     }
@@ -151,7 +151,7 @@ Test_ObjRef_Sequence::check_validity ()
 
       return 1;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_ObjRef_Sequence::check_validity");
     }
@@ -232,7 +232,7 @@ Test_ObjRef_Sequence::compare (const Param_Test::Coffee_Mix &s1,
 
       return 1; // success
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_ObjRef_Sequence::compare");
     }

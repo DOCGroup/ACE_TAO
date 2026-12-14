@@ -25,7 +25,7 @@ class TAO_RTEC_COSEC_Export TAO_CosEC_ProxyPushSupplier_i :
 {
 public:
   /// Constructor.
-  TAO_CosEC_ProxyPushSupplier_i (const RtecEventChannelAdmin::ConsumerQOS &qos,
+  TAO_CosEC_ProxyPushSupplier_i (RtecEventChannelAdmin::ConsumerQOS const &qos,
                                  RtecEventChannelAdmin::ProxyPushSupplier_ptr pps);
 
   /// Destructor.
@@ -43,7 +43,7 @@ private:
   int connected ();
 
   /// The ConsumerQOS specified by the user of this class.
-  const RtecEventChannelAdmin::ConsumerQOS &qos_;
+  RtecEventChannelAdmin::ConsumerQOS const &qos_;
 
   /// The Rtec ProxyPushSupplier specified by the user of this class.
   RtecEventChannelAdmin::ProxyPushSupplier_var pps_;

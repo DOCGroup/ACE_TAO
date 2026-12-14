@@ -25,7 +25,7 @@ Test_DynUnion::~Test_DynUnion ()
   this->test_name_ = 0;
 }
 
-const char*
+char const*
 Test_DynUnion::test_name () const
 {
   return this->test_name_;
@@ -365,7 +365,7 @@ Test_DynUnion::run_test ()
 
           s_out3 = ftc2->get_typecode ();
         }
-      catch (const CORBA::TypeCode::BadKind& )
+      catch (CORBA::TypeCode::BadKind const& )
         {
           // Failed to create
         }
@@ -510,7 +510,7 @@ Test_DynUnion::run_test ()
 
       // if we get here the create_dyn_any worked.
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("test_dynunion::run_test");
       ++this->error_count_;

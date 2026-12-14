@@ -33,7 +33,7 @@ public:
                                  ::VBstring *& p2,
                                  ::VBstring_out p3);
 
-  virtual char * string_op2 (const char * p1,
+  virtual char * string_op2 (char const * p1,
                              char *& p2,
                              CORBA::String_out p3);
 
@@ -41,7 +41,7 @@ public:
                                  ::VBseqlong *& p2,
                                  ::VBseqlong_out p3);
 
-  virtual void seq_op2 (const ::TDseqlong & p1,
+  virtual void seq_op2 (::TDseqlong const & p1,
                         ::TDseqlong & p2,
                         ::TDseqlong_out p3);
 
@@ -50,7 +50,7 @@ public:
                                           ::VBfixed_struct1 *& p2,
                                           ::VBfixed_struct1_out p3);
 
-  virtual void struct_op2 (const ::Fixed_Struct1 & p1,
+  virtual void struct_op2 (::Fixed_Struct1 const & p1,
                            ::Fixed_Struct1 & p2,
                            ::Fixed_Struct1_out p3);
 
@@ -59,7 +59,7 @@ public:
                                              ::VBvariable_struct1_out p3);
 
 
-  virtual void struct_op4 (const ::Variable_Struct1 & p1,
+  virtual void struct_op4 (::Variable_Struct1 const & p1,
                            ::Variable_Struct1 & p2,
                            ::Variable_Struct1_out p3);
 
@@ -68,7 +68,7 @@ public:
                                      ::VBlongarray_out p3);
 
 
-  virtual void array_op2 (const ::LongArray p1,
+  virtual void array_op2 (::LongArray const p1,
                           ::LongArray p2,
                           ::LongArray_out p3);
 
@@ -76,7 +76,7 @@ public:
                                        ::VBstringarray *& p2,
                                        ::VBstringarray_out p3);
 
-  virtual void array_op4 (const ::StringArray p1,
+  virtual void array_op4 (::StringArray const p1,
                           ::StringArray p2,
                           ::StringArray_out p3);
 
@@ -84,7 +84,7 @@ public:
                                         ::VBfixed_union1 *& p2,
                                         ::VBfixed_union1_out p3);
 
-  virtual void union_op2 (const ::Fixed_Union1 & p1,
+  virtual void union_op2 (::Fixed_Union1 const & p1,
                           ::Fixed_Union1 & p2,
                           ::Fixed_Union1_out p3);
 
@@ -92,7 +92,7 @@ public:
                                            ::VBvariable_union1 *& p2,
                                            ::VBvariable_union1_out p3);
 
-  virtual void union_op4 (const ::Variable_Union1 & p1,
+  virtual void union_op4 (::Variable_Union1 const & p1,
                           ::Variable_Union1 & p2,
                           ::Variable_Union1_out p3);
 

@@ -44,7 +44,7 @@ public:
   int create_object_group ();
 
   /// Register a servant with the object group.
-  int register_servant (Basic *servant, const char *loc);
+  int register_servant (Basic *servant, char const *loc);
 
   /// obtain the name service facade
   TAO_Naming_Client& name_svc ();

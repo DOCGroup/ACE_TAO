@@ -63,7 +63,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
           ACE_DEBUG ((LM_DEBUG, "Test passed !!\n"));
         }
-      catch (const CORBA::SystemException& marshal)
+      catch (CORBA::SystemException const& marshal)
         {
           ACE_DEBUG ((LM_ERROR, "Test Failed - Regression. "
                       "Sending UIPMC object ref to server failed with:\n"));
@@ -73,7 +73,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       server->shutdown ();
     }
-  catch(const CORBA::SystemException& e)
+  catch(CORBA::SystemException const& e)
     {
         e._tao_print_exception ("Unexpected exception - not a regression.\n");
         result = 1;

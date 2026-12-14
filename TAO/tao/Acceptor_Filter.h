@@ -45,7 +45,7 @@ public:
    * Populate @a mprofile with profiles. Profiles are created for
    * selected acceptors (endpoints) in @a acceptors.
    */
-  virtual int fill_profile (const TAO::ObjectKey &object_key,
+  virtual int fill_profile (TAO::ObjectKey const &object_key,
                             TAO_MProfile &mprofile,
                             TAO_Acceptor **acceptors_begin,
                             TAO_Acceptor **acceptors_end,

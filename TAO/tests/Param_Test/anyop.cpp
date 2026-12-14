@@ -178,7 +178,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             *i <<= CORBA::Short (123);
             any <<= *i;
 
-            const CORBA::Any *o;
+            CORBA::Any const *o;
             CORBA::Short oo;
 
             if (!(any >>= o)
@@ -208,7 +208,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             const char i[] = "123";
             any <<= i;
 
-            const char *o;
+            char const *o;
 
             if (!(any >>= o)
                 || ACE_OS::strcmp (i, o) != 0)
@@ -235,7 +235,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
             i->d = 3.1416;
 
             any <<= *i;
-            const Param_Test::Fixed_Struct *o = 0;
+            Param_Test::Fixed_Struct const *o = 0;
 
             if (!(any >>= o)
                 || o->l != i->l
@@ -283,7 +283,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               }
 
             any <<= *i;
-            const CORBA::LongSeq *o = 0;
+            CORBA::LongSeq const *o = 0;
 
             if (!(any >>= o)
                 || (*i)[0] != (*o)[0]
@@ -309,7 +309,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           }
         }
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("IDL Types");
       return 1;

@@ -39,7 +39,7 @@ public:
   static void usage();           // operator help message
 
 private:
-  getapp(const getapp&);
+  getapp(getapp const&);
 
   UdpAddress address_;
   Pdu pdu_;                                // construct a request Pdu
@@ -152,7 +152,7 @@ int getapp::run()
        " GET SAMPLE PROGRAM \nOID: " << oid_.to_string() << "\n";
    target_.get_address(address_); // target updates port used
    int rc;
-   const char *name = address_.resolve_hostname(rc);
+   char const *name = address_.resolve_hostname(rc);
 
    cout << "Device: " << address_ << " ";
 
@@ -180,7 +180,7 @@ int getapp::run()
      }
    }
    else {
-    const char *ptr = snmp_.error_string();
+    char const *ptr = snmp_.error_string();
     cout << "ASNMP:ERROR: get command failed reason: " << ptr << endl;
   }
 

@@ -14,7 +14,7 @@ Secure_Vault_i::ready ()
 }
 
 void
-Secure_Vault_i::authenticate (const char * user)
+Secure_Vault_i::authenticate (char const * user)
 {
   if (ACE_OS::strcmp (user, "root") != 0)
     throw Test_Interceptors::Invalid ();
@@ -22,7 +22,7 @@ Secure_Vault_i::authenticate (const char * user)
 
 CORBA::Long
 Secure_Vault_i::update_records (CORBA::Long,
-                const Test_Interceptors::Secure_Vault::Record &)
+                Test_Interceptors::Secure_Vault::Record const &)
 {
 return 1;
 }

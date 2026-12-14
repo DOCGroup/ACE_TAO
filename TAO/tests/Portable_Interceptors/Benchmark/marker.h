@@ -10,7 +10,7 @@ class Marker
                         int which_method) const;
   // Accumulate the throughput statistics into <throughput>
 
-  void dump_stats (const ACE_TCHAR* msg,
+  void dump_stats (ACE_TCHAR const* msg,
                    ACE_High_Res_Timer::global_scale_factor_type gsf,
                    int which_method);
   // Print stats

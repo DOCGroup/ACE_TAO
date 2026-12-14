@@ -41,7 +41,7 @@ private:
   int set_node_local ();
 
   /// Selects the NET_LOCAL naming context for a host and port.
-  int set_host (const ACE_TCHAR *hostname,
+  int set_host (ACE_TCHAR const *hostname,
                 int port);
 
   /// Exits the application gracefully.

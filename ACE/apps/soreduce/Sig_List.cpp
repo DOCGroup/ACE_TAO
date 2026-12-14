@@ -24,7 +24,7 @@ Sig_List::~Sig_List ()
 }
 
 void
-Sig_List::add (const ACE_CString &s)
+Sig_List::add (ACE_CString const &s)
 {
   if (this->index_of (s) != -1)
     return;
@@ -48,7 +48,7 @@ Sig_List::add (const ACE_CString &s)
 }
 
 void
-Sig_List::add (const Sig_List &other)
+Sig_List::add (Sig_List const &other)
 {
   if (capacity_ < size_ + other.capacity_) {
     int ncap = size_ + other.capacity_ + 50;
@@ -105,7 +105,7 @@ Sig_List::remove_current ()
 }
 
 int
-Sig_List::index_of (const Signature *s)
+Sig_List::index_of (Signature const *s)
 {
   for (int i = 0; i < size_; i++)
     if (array_[i] && array_[i]->name() == s->name()) {
@@ -116,7 +116,7 @@ Sig_List::index_of (const Signature *s)
 }
 
 int
-Sig_List::index_of (const ACE_CString &s)
+Sig_List::index_of (ACE_CString const &s)
 {
   for (int i = 0; i < size_; i++)
     if (array_[i] && array_[i]->name() == s) {
@@ -126,7 +126,7 @@ Sig_List::index_of (const ACE_CString &s)
 }
 
 
-const Signature *
+Signature const *
 Sig_List::first()
 {
   for (index_ = 0; index_ < size_; index_++)
@@ -135,7 +135,7 @@ Sig_List::first()
   return 0;
 }
 
-const Signature *
+Signature const *
 Sig_List::next()
 {
   for (++index_; index_ < size_; index_++)

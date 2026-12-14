@@ -82,7 +82,7 @@ public:
   ~ACE_Arg_Shifter_T ();
 
   /// Get the current head of the vector.
-  const CHAR_TYPE *get_current () const;
+  CHAR_TYPE const *get_current () const;
 
   /**
    * If the @a flag matches the current_arg of arg shifter

@@ -49,7 +49,7 @@ public:
   enum Sync_Mode { Jump, Adjust };
 
   /// Default constructor.
-  ACE_System_Time (const ACE_TCHAR *poolname = nullptr);
+  ACE_System_Time (ACE_TCHAR const *poolname = nullptr);
 
   ~ACE_System_Time ();
 

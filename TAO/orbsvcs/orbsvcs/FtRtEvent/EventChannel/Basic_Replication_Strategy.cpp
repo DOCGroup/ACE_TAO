@@ -46,14 +46,14 @@ Basic_Replication_Strategy::check_validity()
 }
 
 void twoway_set_update(FtRtecEventChannelAdmin::EventChannel_var successor,
-                       const FTRT::State& state)
+                       FTRT::State const& state)
 {
   bool finished = true;
   do {
     try{
       successor->set_update(state);
     }
-    catch (const CORBA::COMM_FAILURE& ex){
+    catch (CORBA::COMM_FAILURE const& ex){
       if (ex.minor() == 6)   finished = false;
       else
         throw;
@@ -63,9 +63,9 @@ void twoway_set_update(FtRtecEventChannelAdmin::EventChannel_var successor,
 
 void
 Basic_Replication_Strategy::replicate_request(
-  const FTRT::State& state,
+  FTRT::State const& state,
   RollbackOperation rollback,
-  const FtRtecEventChannelAdmin::ObjectId& oid)
+  FtRtecEventChannelAdmin::ObjectId const& oid)
 {
   ACE_UNUSED_ARG(rollback);
   ACE_UNUSED_ARG(oid);
@@ -91,7 +91,7 @@ Basic_Replication_Strategy::replicate_request(
       try{
         successor->oneway_set_update(state);
       }
-      catch (const CORBA::Exception&){
+      catch (CORBA::Exception const&){
       }
     }
   }
@@ -102,7 +102,7 @@ Basic_Replication_Strategy::replicate_request(
 }
 
 void
-Basic_Replication_Strategy::add_member(const FTRT::ManagerInfo & info,
+Basic_Replication_Strategy::add_member(FTRT::ManagerInfo const & info,
                                        CORBA::ULong object_group_ref_version)
 {
   FtRtecEventChannelAdmin::EventChannel_var successor = GroupInfoPublisher::instance()->successor();
@@ -111,7 +111,7 @@ Basic_Replication_Strategy::add_member(const FTRT::ManagerInfo & info,
     try{
       successor->add_member(info, object_group_ref_version);
     }
-    catch (const CORBA::COMM_FAILURE& ex){
+    catch (CORBA::COMM_FAILURE const& ex){
       if (ex.minor() == 6) finished = false;
       else throw;
     }

@@ -34,7 +34,7 @@ public:
 
   // = The RtecEventComm::PushConsumer methods
 
-  virtual void push (const RtecEventComm::EventSet& events);
+  virtual void push (RtecEventComm::EventSet const& events);
   virtual void disconnect_push_consumer ();
   // The skeleton methods.
 

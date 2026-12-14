@@ -59,7 +59,7 @@ Vault_Server_Request_Interceptor::receive_request (
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
-      const Test_Interceptors::Secure_Vault::Record *record = 0;
+      Test_Interceptors::Secure_Vault::Record const *record = 0;
       CORBA::Long id;
       CORBA::ULong i = 0;  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
@@ -192,7 +192,7 @@ Vault_Server_Request_Dynamic_Interceptor::receive_request (
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
-      const char *user;
+      char const *user;
       CORBA::ULong i = 0;  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.
       paramlist[i].argument >>= user;
@@ -203,7 +203,7 @@ Vault_Server_Request_Dynamic_Interceptor::receive_request (
       Dynamic::ParameterList_var paramlist =
         ri->arguments ();
 
-      const Test_Interceptors::Secure_Vault::Record *record = 0;
+      Test_Interceptors::Secure_Vault::Record const *record = 0;
       CORBA::Long id;
       CORBA::ULong i = 0;  // index -- explicitly used to avoid
                            // overloaded operator ambiguity.

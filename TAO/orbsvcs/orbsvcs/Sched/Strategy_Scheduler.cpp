@@ -601,8 +601,8 @@ ACE_Scheduler_Strategy::~ACE_Scheduler_Strategy ()
 
 int
 ACE_Scheduler_Strategy::sort_comp
-  (const Dispatch_Entry &first_entry,
-   const Dispatch_Entry &second_entry)
+  (Dispatch_Entry const &first_entry,
+   Dispatch_Entry const &second_entry)
 {
   // Order first by the priority ordering.
   int result = priority_comp (first_entry, second_entry);
@@ -627,8 +627,8 @@ ACE_Scheduler_Strategy::sort_comp
 
 int
 ACE_Scheduler_Strategy::static_subpriority_comp (
-  const Dispatch_Entry &first_entry,
-  const Dispatch_Entry &second_entry)
+  Dispatch_Entry const &first_entry,
+  Dispatch_Entry const &second_entry)
 {
   // Order first by importance assigned to underlying RT_Info (descending).
   if (first_entry.task_entry ().rt_info ()->importance   >
@@ -700,8 +700,8 @@ ACE_MUF_Scheduler_Strategy::instance ()
 /// 1 if the second Dispatch_Entry is greater in the order.
 
 int
-ACE_MUF_Scheduler_Strategy::priority_comp (const Dispatch_Entry &first_entry,
-                                           const Dispatch_Entry &second_entry)
+ACE_MUF_Scheduler_Strategy::priority_comp (Dispatch_Entry const &first_entry,
+                                           Dispatch_Entry const &second_entry)
 {
   // Order by criticality (descending).
   if (first_entry.task_entry ().rt_info ()->criticality   >
@@ -767,8 +767,8 @@ ACE_MUF_Scheduler_Strategy::dynamic_subpriority (Dispatch_Entry &entry,
 
 int
 ACE_MUF_Scheduler_Strategy::dynamic_subpriority_comp
-  (const Dispatch_Entry &first_entry,
-   const Dispatch_Entry &second_entry)
+  (Dispatch_Entry const &first_entry,
+   Dispatch_Entry const &second_entry)
 {
   // Order by descending dynamic priority according to ascending laxity.
   u_long laxity1 =
@@ -816,7 +816,7 @@ ACE_MUF_Scheduler_Strategy::minimum_critical_priority ()
 /// Provides the dispatching queue type for the given dispatch entry.
 
 ACE_DynScheduler::Dispatching_Type
-ACE_MUF_Scheduler_Strategy::dispatch_type (const Dispatch_Entry & /* entry */)
+ACE_MUF_Scheduler_Strategy::dispatch_type (Dispatch_Entry const & /* entry */)
 {
   return RtecScheduler::LAXITY_DISPATCHING;
 }
@@ -852,8 +852,8 @@ ACE_RMS_Scheduler_Strategy::instance ()
 /// or 1 if the second Dispatch_Entry is greater in the order.
 
 int
-ACE_RMS_Scheduler_Strategy::priority_comp (const Dispatch_Entry &first_entry,
-                                           const Dispatch_Entry &second_entry)
+ACE_RMS_Scheduler_Strategy::priority_comp (Dispatch_Entry const &first_entry,
+                                           Dispatch_Entry const &second_entry)
 {
   // compare by decreasing dispatch period
   if ((first_entry.deadline () - first_entry.arrival ())    <
@@ -912,8 +912,8 @@ ACE_RMS_Scheduler_Strategy::dynamic_subpriority (
 
 int
 ACE_RMS_Scheduler_Strategy::dynamic_subpriority_comp
-  (const Dispatch_Entry & /* first_entry */,
-   const Dispatch_Entry & /* second_entry */)
+  (Dispatch_Entry const & /* first_entry */,
+   Dispatch_Entry const & /* second_entry */)
 {
   return 0;
 }
@@ -941,7 +941,7 @@ ACE_RMS_Scheduler_Strategy::minimum_critical_priority ()
 /// Provide the dispatching queue type for the given dispatch entry.
 
 ACE_DynScheduler::Dispatching_Type
-ACE_RMS_Scheduler_Strategy::dispatch_type (const Dispatch_Entry & /* entry */)
+ACE_RMS_Scheduler_Strategy::dispatch_type (Dispatch_Entry const & /* entry */)
 {
   return RtecScheduler::STATIC_DISPATCHING;
 }
@@ -975,8 +975,8 @@ ACE_MLF_Scheduler_Strategy::instance ()
 /// static priority under MLF.
 
 int
-ACE_MLF_Scheduler_Strategy::priority_comp (const Dispatch_Entry & /* first_entry */,
-                                           const Dispatch_Entry & /* second_entry */)
+ACE_MLF_Scheduler_Strategy::priority_comp (Dispatch_Entry const & /* first_entry */,
+                                           Dispatch_Entry const & /* second_entry */)
 {
   return 0;
 }
@@ -1026,8 +1026,8 @@ ACE_MLF_Scheduler_Strategy::dynamic_subpriority (Dispatch_Entry &entry,
 
 int
 ACE_MLF_Scheduler_Strategy::dynamic_subpriority_comp
-  (const Dispatch_Entry &first_entry,
-   const Dispatch_Entry &second_entry)
+  (Dispatch_Entry const &first_entry,
+   Dispatch_Entry const &second_entry)
 {
   // Order by descending dynamic priority according to ascending laxity.
   u_long laxity1 =
@@ -1067,7 +1067,7 @@ ACE_MLF_Scheduler_Strategy::sort_function (void *arg1, void *arg2)
 // = Provides the dispatching queue type for the given dispatch entry.
 
 ACE_DynScheduler::Dispatching_Type
-ACE_MLF_Scheduler_Strategy::dispatch_type (const Dispatch_Entry & /* entry */)
+ACE_MLF_Scheduler_Strategy::dispatch_type (Dispatch_Entry const & /* entry */)
 {
   return RtecScheduler::LAXITY_DISPATCHING;
 }
@@ -1101,8 +1101,8 @@ ACE_EDF_Scheduler_Strategy::instance ()
 /// equivalent static priority under EDF.
 
 int
-ACE_EDF_Scheduler_Strategy::priority_comp (const Dispatch_Entry & /* first_entry */,
-                                           const Dispatch_Entry & /* second_entry */)
+ACE_EDF_Scheduler_Strategy::priority_comp (Dispatch_Entry const & /* first_entry */,
+                                           Dispatch_Entry const & /* second_entry */)
 {
   return 0;
 }
@@ -1152,8 +1152,8 @@ ACE_EDF_Scheduler_Strategy::dynamic_subpriority (Dispatch_Entry &entry,
 
 int
 ACE_EDF_Scheduler_Strategy::dynamic_subpriority_comp
-  (const Dispatch_Entry &first_entry,
-   const Dispatch_Entry &second_entry)
+  (Dispatch_Entry const &first_entry,
+   Dispatch_Entry const &second_entry)
 {
   // Order by dispatchable interval (ascending).
   if (first_entry.deadline () - first_entry.arrival () <
@@ -1186,7 +1186,7 @@ ACE_EDF_Scheduler_Strategy::sort_function (void *arg1, void *arg2)
 // = Provides the dispatching queue type for the given dispatch entry.
 
 ACE_DynScheduler::Dispatching_Type
-ACE_EDF_Scheduler_Strategy::dispatch_type (const Dispatch_Entry & /* entry */)
+ACE_EDF_Scheduler_Strategy::dispatch_type (Dispatch_Entry const & /* entry */)
 {
   return RtecScheduler::DEADLINE_DISPATCHING;
 }
@@ -1224,8 +1224,8 @@ ACE_Criticality_Scheduler_Strategy::instance ()
 
 int
 ACE_Criticality_Scheduler_Strategy::priority_comp (
-    const Dispatch_Entry &first_entry,
-    const Dispatch_Entry &second_entry)
+    Dispatch_Entry const &first_entry,
+    Dispatch_Entry const &second_entry)
 {
   // Order by criticality (descending).
   if (first_entry.task_entry ().rt_info ()->criticality   >
@@ -1284,8 +1284,8 @@ ACE_Criticality_Scheduler_Strategy::dynamic_subpriority (
 
 int
 ACE_Criticality_Scheduler_Strategy::dynamic_subpriority_comp
-  (const Dispatch_Entry & /* first_entry */,
-   const Dispatch_Entry & /* second_entry */)
+  (Dispatch_Entry const & /* first_entry */,
+   Dispatch_Entry const & /* second_entry */)
 {
   return 0;
 }
@@ -1314,7 +1314,7 @@ ACE_Criticality_Scheduler_Strategy::minimum_critical_priority ()
 
 ACE_DynScheduler::Dispatching_Type
 ACE_Criticality_Scheduler_Strategy::dispatch_type (
-  const Dispatch_Entry & /* entry */)
+  Dispatch_Entry const & /* entry */)
 {
   return RtecScheduler::STATIC_DISPATCHING;
 }

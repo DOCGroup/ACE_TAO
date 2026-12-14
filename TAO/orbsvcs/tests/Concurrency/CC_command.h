@@ -36,7 +36,7 @@ class CC_Command
   /// Function to look up the lock set we are operating on, or if the
   /// name is "" return the global lock set variable
   CosConcurrencyControl::LockSet_var
-    GetLockSet (const char *lock_set_name);
+    GetLockSet (char const *lock_set_name);
 
   /// Default constructor. We do not want instances of this class
   CC_Command();
@@ -71,7 +71,7 @@ class CC_Start_Cmd : public CC_Command
 {
  public:
   /// Constructor
-  CC_Start_Cmd (const char *config_file_name);
+  CC_Start_Cmd (char const *config_file_name);
 
   /// Destructor
   ~CC_Start_Cmd() override;
@@ -98,7 +98,7 @@ class CC_CreateLockSet_Cmd : public CC_Command
 {
  public:
   /// Constructor
-  CC_CreateLockSet_Cmd (const char *lock_set_name);
+  CC_CreateLockSet_Cmd (char const *lock_set_name);
 
   /// Destructor
   ~CC_CreateLockSet_Cmd () override;
@@ -124,7 +124,7 @@ class CC_Lock_Cmd:public CC_Command
 {
  public:
   /// Constructor.
-  CC_Lock_Cmd(const char *lock_set_name,
+  CC_Lock_Cmd(char const *lock_set_name,
               CosConcurrencyControl::lock_mode mode);
 
   /// Destructor
@@ -154,7 +154,7 @@ class CC_UnLock_Cmd:public CC_Command
 {
  public:
   /// Constructor.
-  CC_UnLock_Cmd(const char *lock_set_name,
+  CC_UnLock_Cmd(char const *lock_set_name,
                 CosConcurrencyControl::lock_mode mode);
 
   /// Destructor
@@ -187,7 +187,7 @@ class CC_TryLock_Cmd:public CC_Command
 {
  public:
   /// Constructor
-  CC_TryLock_Cmd(const char *lock_set_name,
+  CC_TryLock_Cmd(char const *lock_set_name,
                  CosConcurrencyControl::lock_mode mode);
 
   /// Destructor
@@ -220,7 +220,7 @@ class CC_ChangeMode_Cmd:public CC_Command
 {
  public:
   /// Constructor
-  CC_ChangeMode_Cmd (const char *lock_set_name,
+  CC_ChangeMode_Cmd (char const *lock_set_name,
                      CosConcurrencyControl::lock_mode held_mode,
                      CosConcurrencyControl::lock_mode new_mode);
 
@@ -309,7 +309,7 @@ class CC_Wait_Cmd:public CC_Command
 {
  public:
   /// Constructor.
-  CC_Wait_Cmd (const char *prompt);
+  CC_Wait_Cmd (char const *prompt);
 
   /// Destructor.
   ~CC_Wait_Cmd() override;
@@ -335,7 +335,7 @@ class CC_Excep_Cmd : public CC_Command
 {
  public:
   /// Constructor.
-  CC_Excep_Cmd (const char *excep);
+  CC_Excep_Cmd (char const *excep);
 
   /// Destructor.
   ~CC_Excep_Cmd() override;
@@ -387,7 +387,7 @@ class CC_Print_Cmd: public CC_Command
 {
 public:
   /// Constructor.
-  CC_Print_Cmd (const char *message);
+  CC_Print_Cmd (char const *message);
 
   /// Destructor.
   ~CC_Print_Cmd() override;
@@ -413,7 +413,7 @@ class CC_Lookup_Cmd:public CC_Command
 {
 public:
   /// Constructor
-  CC_Lookup_Cmd (const char *lock_set_name);
+  CC_Lookup_Cmd (char const *lock_set_name);
 
   /// Destructor
   ~CC_Lookup_Cmd() override;

@@ -85,7 +85,7 @@ ACE_Module<ACE_SYNCH_USE, TIME_POLICY>::link (ACE_Module<ACE_SYNCH_USE, TIME_POL
 }
 
 template <ACE_SYNCH_DECL, class TIME_POLICY> int
-ACE_Module<ACE_SYNCH_USE, TIME_POLICY>::open (const ACE_TCHAR *module_name,
+ACE_Module<ACE_SYNCH_USE, TIME_POLICY>::open (ACE_TCHAR const *module_name,
                                  ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *writer_q,
                                  ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *reader_q,
                                  void *arg,
@@ -182,7 +182,7 @@ ACE_Module<ACE_SYNCH_USE, TIME_POLICY>::~ACE_Module ()
 }
 
 template <ACE_SYNCH_DECL, class TIME_POLICY>
-ACE_Module<ACE_SYNCH_USE, TIME_POLICY>::ACE_Module (const ACE_TCHAR *module_name,
+ACE_Module<ACE_SYNCH_USE, TIME_POLICY>::ACE_Module (ACE_TCHAR const *module_name,
                                        ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *writer_q,
                                        ACE_Task<ACE_SYNCH_USE, TIME_POLICY> *reader_q,
                                        void *args,

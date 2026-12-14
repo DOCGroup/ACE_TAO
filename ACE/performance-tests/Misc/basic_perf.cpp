@@ -95,8 +95,8 @@ private:
   Basic_Test ();
 
   // Force construction of independent instances by prohibiting copying.
-  Basic_Test (const Basic_Test &);
-  Basic_Test &operator= (const Basic_Test &);
+  Basic_Test (Basic_Test const &);
+  Basic_Test &operator= (Basic_Test const &);
 };
 
 Basic_Test::Basic_Test (ACE_High_Res_Timer &timer,
@@ -150,8 +150,8 @@ private:
   Empty_Iteration_Test ();
 
   // Force construction of independent instances by prohibiting copying.
-  Empty_Iteration_Test (const Empty_Iteration_Test &);
-  Empty_Iteration_Test &operator= (const Empty_Iteration_Test &);
+  Empty_Iteration_Test (Empty_Iteration_Test const &);
+  Empty_Iteration_Test &operator= (Empty_Iteration_Test const &);
 };
 
 void
@@ -187,8 +187,8 @@ private:
   Inline_Call_Test ();
 
   // Force construction of independent instances by prohibiting copying.
-  Inline_Call_Test (const Inline_Call_Test &);
-  Inline_Call_Test &operator= (const Inline_Call_Test &);
+  Inline_Call_Test (Inline_Call_Test const &);
+  Inline_Call_Test &operator= (Inline_Call_Test const &);
 };
 
 void
@@ -222,8 +222,8 @@ private:
   Noninline_Call_Test ();
 
   // Force construction of independent instances by prohibiting copying.
-  Noninline_Call_Test (const Noninline_Call_Test &);
-  Noninline_Call_Test &operator= (const Noninline_Call_Test &);
+  Noninline_Call_Test (Noninline_Call_Test const &);
+  Noninline_Call_Test &operator= (Noninline_Call_Test const &);
 };
 
 void
@@ -257,8 +257,8 @@ private:
   Inline_Member_Call_Test ();
 
   // Force construction of independent instances by prohibiting copying.
-  Inline_Member_Call_Test (const Inline_Member_Call_Test &);
-  Inline_Member_Call_Test &operator= (const Inline_Member_Call_Test &);
+  Inline_Member_Call_Test (Inline_Member_Call_Test const &);
+  Inline_Member_Call_Test &operator= (Inline_Member_Call_Test const &);
 };
 
 void
@@ -292,8 +292,8 @@ private:
   Noninline_Member_Call_Test ();
 
   // Force construction of independent instances by prohibiting copying.
-  Noninline_Member_Call_Test (const Noninline_Member_Call_Test &);
-  Noninline_Member_Call_Test &operator= (const Noninline_Member_Call_Test &);
+  Noninline_Member_Call_Test (Noninline_Member_Call_Test const &);
+  Noninline_Member_Call_Test &operator= (Noninline_Member_Call_Test const &);
 };
 
 void
@@ -365,9 +365,9 @@ private:
 
   // Force construction of independent instances by prohibiting copying.
   Noninline_Member_With_Virtual_Call_Test
-    (const Noninline_Member_With_Virtual_Call_Test &);
+    (Noninline_Member_With_Virtual_Call_Test const &);
   Noninline_Member_With_Virtual_Call_Test &operator=
-    (const Noninline_Member_With_Virtual_Call_Test &);
+    (Noninline_Member_With_Virtual_Call_Test const &);
 };
 
 void
@@ -440,8 +440,8 @@ private:
   Virtual_Member_Call_Test ();
 
   // Force construction of independent instances by prohibiting copying.
-  Virtual_Member_Call_Test (const Virtual_Member_Call_Test &);
-  Virtual_Member_Call_Test &operator= (const Virtual_Member_Call_Test &);
+  Virtual_Member_Call_Test (Virtual_Member_Call_Test const &);
+  Virtual_Member_Call_Test &operator= (Virtual_Member_Call_Test const &);
 };
 
 void

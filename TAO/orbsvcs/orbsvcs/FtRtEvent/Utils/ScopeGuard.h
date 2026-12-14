@@ -120,7 +120,7 @@ protected:
   {
   }
   F fun_;
-  const P1 p1_;
+  P1 const p1_;
 };
 
 template <typename F, typename P1>
@@ -150,8 +150,8 @@ protected:
   {
   }
   F fun_;
-  const P1 p1_;
-  const P2 p2_;
+  P1 const p1_;
+  P2 const p2_;
 };
 
 template <typename F, typename P1, typename P2>
@@ -181,9 +181,9 @@ protected:
   {
   }
   F fun_;
-  const P1 p1_;
-  const P2 p2_;
-  const P3 p3_;
+  P1 const p1_;
+  P2 const p2_;
+  P3 const p3_;
 };
 
 template <typename F, typename P1, typename P2, typename P3>
@@ -242,7 +242,7 @@ protected:
     : obj_(obj), memFun_(memFun), p1_(p1) {}
   Obj& obj_;
   MemFun memFun_;
-  const P1 p1_;
+  P1 const p1_;
 };
 
 template <class Obj, typename MemFun, typename P1>
@@ -272,8 +272,8 @@ protected:
     : obj_(obj), memFun_(memFun), p1_(p1), p2_(p2) {}
   Obj& obj_;
   MemFun memFun_;
-  const P1 p1_;
-  const P2 p2_;
+  P1 const p1_;
+  P2 const p2_;
 };
 
 template <class Obj, typename MemFun, typename P1, typename P2>

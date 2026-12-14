@@ -50,10 +50,10 @@ public:
 
 protected:
   /// Constructor
-  TAO_Notify_Method_Request_Lookup (const TAO_Notify_Event * event, TAO_Notify_ProxyConsumer * proxy);
+  TAO_Notify_Method_Request_Lookup (TAO_Notify_Event const * event, TAO_Notify_ProxyConsumer * proxy);
 
   /// Constructor
-  TAO_Notify_Method_Request_Lookup (const TAO_Notify::Delivery_Request_Ptr& delivery, TAO_Notify_ProxyConsumer * proxy);
+  TAO_Notify_Method_Request_Lookup (TAO_Notify::Delivery_Request_Ptr const& delivery, TAO_Notify_ProxyConsumer * proxy);
 
   /// Execute the dispatch operation.
   int execute_i ();
@@ -78,7 +78,7 @@ class TAO_Notify_Serv_Export TAO_Notify_Method_Request_Lookup_Queueable
 public:
   /// Constructor from event
   TAO_Notify_Method_Request_Lookup_Queueable (
-    const TAO_Notify_Event::Ptr& event,
+    TAO_Notify_Event::Ptr const& event,
     TAO_Notify_ProxyConsumer * proxy_consumer);
 
   /// Constructor from delivery request
@@ -108,7 +108,7 @@ class TAO_Notify_Serv_Export TAO_Notify_Method_Request_Lookup_No_Copy
 {
 public:
   TAO_Notify_Method_Request_Lookup_No_Copy (
-    const TAO_Notify_Event* event,
+    TAO_Notify_Event const* event,
     TAO_Notify_ProxyConsumer* proxy_consumer);
 
   /// Destructor

@@ -41,7 +41,7 @@ public:
    * Activator or the Servant Locator interface is invoked
    * respectively.
    */
-  virtual PortableServer::Servant incarnate (const PortableServer::ObjectId &oid,
+  virtual PortableServer::Servant incarnate (PortableServer::ObjectId const &oid,
                                              PortableServer::POA_ptr poa);
 
   /**
@@ -52,7 +52,7 @@ public:
    * the ServantActivator invokes this method which will destroy the
    * servant associated with the object.
    */
-  virtual void etherealize (const PortableServer::ObjectId &oid,
+  virtual void etherealize (PortableServer::ObjectId const &oid,
                             PortableServer::POA_ptr adapter,
                             PortableServer::Servant servant,
                             CORBA::Boolean cleanup_in_progress,
@@ -60,8 +60,8 @@ public:
 
   /// Returns an ObjectId when given a DLL name and the factory
   /// function in the DLL that will create an appropriate Servant.
-  PortableServer::ObjectId_var create_dll_object_id (const char *dllname,
-                                                     const char *factory_function);
+  PortableServer::ObjectId_var create_dll_object_id (char const *dllname,
+                                                     char const *factory_function);
 
 private:
   /**

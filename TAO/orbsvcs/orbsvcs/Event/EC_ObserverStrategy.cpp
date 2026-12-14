@@ -160,7 +160,7 @@ TAO_EC_Basic_ObserverStrategy::supplier_qos_update (
         {
           copy[i]->update_supplier (s_qos);
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           // Ignore exceptions, we must isolate other observers from
           // failures on this one.
@@ -202,7 +202,7 @@ TAO_EC_Basic_ObserverStrategy::consumer_qos_update (
         {
           copy[i]->update_consumer (c_qos);
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           // Ignore exceptions, we must isolate other observers from
           // failures on this one.
@@ -280,19 +280,19 @@ TAO_EC_Reactive_ObserverStrategy::supplier_qos_update (
         {
           entry.observer->update_supplier (s_qos);
         }
-      catch (const CORBA::OBJECT_NOT_EXIST&)
+      catch (CORBA::OBJECT_NOT_EXIST const&)
         {
           // Exception occurred while updating observer, so remove it from the
           // observer list
           this->observer_not_exists (entry);
         }
-      catch (const CORBA::TRANSIENT&)
+      catch (CORBA::TRANSIENT const&)
         {
           // Exception occurred while updating observer, so remove it from the
           // observer list
           this->observer_not_exists (entry);
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           // Ignore all exceptions
         }
@@ -322,19 +322,19 @@ TAO_EC_Reactive_ObserverStrategy::consumer_qos_update (
         {
           entry.observer->update_consumer (c_qos);
         }
-      catch (const CORBA::OBJECT_NOT_EXIST&)
+      catch (CORBA::OBJECT_NOT_EXIST const&)
         {
           // Exception occurred while updating observer, so remove it from the
           // observer list
           this->observer_not_exists (entry);
         }
-      catch (const CORBA::TRANSIENT&)
+      catch (CORBA::TRANSIENT const&)
         {
           // Exception occurred while updating observer, so remove it from the
           // observer list
           this->observer_not_exists (entry);
         }
-      catch (const CORBA::Exception&)
+      catch (CORBA::Exception const&)
         {
           // Ignore all exceptions
         }
@@ -372,7 +372,7 @@ TAO_EC_Reactive_ObserverStrategy::observer_not_exists (Observer_Entry& observer)
     {
       this->remove_observer(observer.handle);
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       // Ignore exceptions
     }
@@ -381,13 +381,13 @@ TAO_EC_Reactive_ObserverStrategy::observer_not_exists (Observer_Entry& observer)
 void
 TAO_EC_Accumulate_Supplier_Headers::work (TAO_EC_ProxyPushSupplier *supplier)
 {
-  const RtecEventChannelAdmin::ConsumerQOS& sub =
+  RtecEventChannelAdmin::ConsumerQOS const& sub =
     supplier->subscriptions ();
   if (sub.is_gateway)
     return;
   for (CORBA::ULong j = 0; j < sub.dependencies.length (); ++j)
     {
-      const RtecEventComm::Event& event =
+      RtecEventComm::Event const& event =
         sub.dependencies[j].event;
       RtecEventComm::EventType type = event.header.type;
 
@@ -400,13 +400,13 @@ TAO_EC_Accumulate_Supplier_Headers::work (TAO_EC_ProxyPushSupplier *supplier)
 void
 TAO_EC_Accumulate_Consumer_Headers::work (TAO_EC_ProxyPushConsumer *consumer)
 {
-  const RtecEventChannelAdmin::SupplierQOS& pub =
+  RtecEventChannelAdmin::SupplierQOS const& pub =
     consumer->publications ();
   if (pub.is_gateway)
     return;
   for (CORBA::ULong j = 0; j < pub.publications.length (); ++j)
     {
-      const RtecEventComm::Event& event =
+      RtecEventComm::Event const& event =
         pub.publications[j].event;
       RtecEventComm::EventType type = event.header.type;
 

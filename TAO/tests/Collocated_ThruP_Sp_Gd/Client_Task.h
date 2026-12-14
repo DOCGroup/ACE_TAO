@@ -13,7 +13,7 @@
 class Client_Task : public ACE_Task_Base
 {
 public:
-  Client_Task (const ACE_TCHAR *input,
+  Client_Task (ACE_TCHAR const *input,
                CORBA::ORB_ptr corb,
                ACE_Thread_Manager *thr_mgr);
 

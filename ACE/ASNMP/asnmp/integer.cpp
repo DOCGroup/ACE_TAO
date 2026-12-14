@@ -25,7 +25,7 @@
 #include "ace/OS_NS_stdio.h"
 
 // constructor with value
-SnmpUInt32::SnmpUInt32 (const unsigned long i)
+SnmpUInt32::SnmpUInt32 (unsigned long const i)
 {
   smival.value.uNumber=i;
   smival.syntax = sNMP_SYNTAX_UINT32;
@@ -33,7 +33,7 @@ SnmpUInt32::SnmpUInt32 (const unsigned long i)
 }
 
 // copy constructor
-SnmpUInt32::SnmpUInt32( const SnmpUInt32 &c)
+SnmpUInt32::SnmpUInt32( SnmpUInt32 const &c)
   : SnmpSyntax (c)
 {
   smival.value.uNumber=c.smival.value.uNumber;
@@ -92,7 +92,7 @@ SnmpSyntax& SnmpUInt32::operator=( SnmpSyntax &in_val)
 }
 
 // overloaded assignment
-SnmpUInt32& SnmpUInt32::operator=( const SnmpUInt32 &uli)
+SnmpUInt32& SnmpUInt32::operator=( SnmpUInt32 const &uli)
 {
   this->smival.value.uNumber = uli.smival.value.uNumber; return *this;
 }
@@ -110,7 +110,7 @@ SnmpSyntax* SnmpUInt32::clone() const
 }
 
 // ASCII format return
-const char * SnmpUInt32::to_string()
+char const * SnmpUInt32::to_string()
 {
   ACE_OS::sprintf(output_buffer, "%d", (int) (this->smival.value.uNumber));
   return output_buffer;
@@ -118,7 +118,7 @@ const char * SnmpUInt32::to_string()
 
 //  INT 32 Implementation
 
-SnmpInt32::SnmpInt32 (const long i)
+SnmpInt32::SnmpInt32 (long const i)
 {
   smival.value.sNumber=i;
   smival.syntax = sNMP_SYNTAX_INT32;
@@ -126,7 +126,7 @@ SnmpInt32::SnmpInt32 (const long i)
 }
 
 // constructor with value
-SnmpInt32::SnmpInt32 (const SnmpInt32 &c)
+SnmpInt32::SnmpInt32 (SnmpInt32 const &c)
   : SnmpSyntax (c)
 {
   smival.value.sNumber=c.smival.value.sNumber;
@@ -152,7 +152,7 @@ int SnmpInt32::valid() const
 }
 
 // overloaded assignment
-SnmpInt32& SnmpInt32::operator=( const long i)
+SnmpInt32& SnmpInt32::operator=( long const i)
 {
   this->smival.value.sNumber = (unsigned long) i;
   valid_flag = 1;
@@ -160,7 +160,7 @@ SnmpInt32& SnmpInt32::operator=( const long i)
 }
 
 // overloaded assignment
-SnmpInt32& SnmpInt32::operator=( const SnmpInt32 &uli)
+SnmpInt32& SnmpInt32::operator=( SnmpInt32 const &uli)
 {
   this->smival.value.sNumber = uli.smival.value.sNumber;
   valid_flag = 1;
@@ -206,7 +206,7 @@ SnmpSyntax* SnmpInt32::clone() const
 
 // ASCII format return
 
-const char *SnmpInt32::to_string()
+char const *SnmpInt32::to_string()
 {
   ACE_OS::sprintf(output_buffer, "%d", (int) (long) this->smival.value.sNumber);
   return output_buffer;

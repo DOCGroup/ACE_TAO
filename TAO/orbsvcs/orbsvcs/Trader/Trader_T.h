@@ -96,7 +96,7 @@ class TAO_Trader_Components :
   public virtual IF
 {
 public:
-  TAO_Trader_Components (const TAO_Trading_Components_i& comps);
+  TAO_Trader_Components (TAO_Trading_Components_i const& comps);
 
   /// @name CosTrading::TraderComponents operations
   /// @{
@@ -122,7 +122,7 @@ public:
   /// @}
 
 private:
-  const TAO_Trading_Components_i& comps_;
+  TAO_Trading_Components_i const& comps_;
 
   TAO_Trader_Components (TAO_Trader_Components const&) = delete;
   TAO_Trader_Components& operator= (TAO_Trader_Components const&) = delete;
@@ -147,7 +147,7 @@ public:
   CosTrading::TypeRepository_ptr type_repos () override;
 
 private:
-  const TAO_Support_Attributes_i& attrs_;
+  TAO_Support_Attributes_i const& attrs_;
 
   TAO_Support_Attributes (TAO_Support_Attributes const&) = delete;
   TAO_Support_Attributes& operator= (TAO_Support_Attributes const&) = delete;
@@ -192,7 +192,7 @@ public:
   CosTrading::FollowOption max_follow_policy () override;
 
 private:
-  const TAO_Import_Attributes_i& attrs_;
+  TAO_Import_Attributes_i const& attrs_;
 
   TAO_Import_Attributes (TAO_Import_Attributes const&) = delete;
   TAO_Import_Attributes& operator= (TAO_Import_Attributes const&) = delete;
@@ -234,7 +234,7 @@ public:
   /// Calls the correct method on dyn_seq to extract the element type, then
   /// uses the appropriate form of equals comparison.
   int operator () (TAO_DynSequence_i& dyn_any,
-                   const ELEMENT_TYPE& element);
+                   ELEMENT_TYPE const& element);
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

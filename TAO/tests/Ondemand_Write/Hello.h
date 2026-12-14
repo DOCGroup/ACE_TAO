@@ -16,9 +16,9 @@ public:
   // = The skeleton methods
   virtual char * get_string (
     ::CORBA::Long valuea,
-    const char * inputa,
+    char const * inputa,
     ::CORBA::Long valueb,
-    const char * inputb);
+    char const * inputb);
 
   virtual void shutdown ();
 

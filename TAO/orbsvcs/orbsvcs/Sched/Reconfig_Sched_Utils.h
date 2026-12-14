@@ -35,14 +35,14 @@ struct TAO_RTSched_Export TAO_RT_Info_Ex
 {
   TAO_RT_Info_Ex ();
 
-  TAO_RT_Info_Ex (const RtecScheduler::RT_Info &);
+  TAO_RT_Info_Ex (RtecScheduler::RT_Info const &);
   // Constructor from an RT_Info
   // (also serves as a copy constructor).
 
   virtual ~TAO_RT_Info_Ex ();
   // Destructor.
 
-  void operator = (const RtecScheduler::RT_Info &);
+  void operator = (RtecScheduler::RT_Info const &);
 
   /// Resets output data members to initial values and removes tuples
   /// corresponding to the reset flags.
@@ -71,17 +71,17 @@ struct TAO_RTSched_Export TAO_RT_Info_Tuple
   TAO_RT_Info_Tuple ();
   // Default Constructor.
 
-  TAO_RT_Info_Tuple (const RtecScheduler::RT_Info &);
+  TAO_RT_Info_Tuple (RtecScheduler::RT_Info const &);
   // Constructor from an RT_Info.
   // (also serves as a copy constructor).
 
   virtual ~TAO_RT_Info_Tuple ();
   // Destructor.
 
-  void operator = (const RtecScheduler::RT_Info &);
+  void operator = (RtecScheduler::RT_Info const &);
   // Assignment operator with an RT_Info on the RHS.
 
-  bool operator < (const TAO_RT_Info_Tuple &t);
+  bool operator < (TAO_RT_Info_Tuple const &t);
   // Less-than comparison operator: orders tuples by ascending rate (descending period).
 
   u_long rate_index;
@@ -448,14 +448,14 @@ class TAO_RTSched_Export TAO_Reconfig_Sched_Strategy_Base
 public:
   /// Ordering function to compare the DFS finish times of
   /// two RT_Info_Tuples
-  static int comp_tuple_finish_times (const void *first, const void *second);
+  static int comp_tuple_finish_times (void const *first, void const *second);
 
   /**
    * Ordering function to compare the DFS finish times of
    * two task entries, so qsort orders these in topological
    * order, with the higher times *first*.
    */
-  static int comp_entry_finish_times (const void *first, const void *second);
+  static int comp_entry_finish_times (void const *first, void const *second);
 
   /// Determines whether or not an entry is critical, based on
   /// operation characteristics.  returns 1 if critical, 0 if not
@@ -495,7 +495,7 @@ public:
    * -1 if the first one is higher, 0 if they're the same, and 1 if
    * the second one is higher.
    */
-  static int total_priority_comp (const void *, const void *);
+  static int total_priority_comp (void const *, void const *);
 
   /**
    * Ordering function used to qsort an array of RT_Info_Tuple
@@ -503,7 +503,7 @@ public:
    * -1 if the first one is higher, 0 if they're the same, and 1 if
    * the second one is higher.
    */
-  static int total_admission_comp (const void *, const void *);
+  static int total_admission_comp (void const *, void const *);
 
   /// Compares two entries by priority alone.  Returns -1 if the
   /// first one is higher, 0 if they're the same, and 1 if the second one is higher.
@@ -552,7 +552,7 @@ public:
    * -1 if the first one is higher, 0 if they're the same, and 1 if
    * the second one is higher.
    */
-  static int total_priority_comp (const void *, const void *);
+  static int total_priority_comp (void const *, void const *);
 
   /**
    * Ordering function used to qsort an array of RT_Info_Tuple
@@ -560,7 +560,7 @@ public:
    * -1 if the first one is higher, 0 if they're the same, and 1 if
    * the second one is higher.
    */
-  static int total_admission_comp (const void *, const void *);
+  static int total_admission_comp (void const *, void const *);
 
   /// Compares two entries by criticality alone.  Returns -1 if the
   /// first one is higher, 0 if they're the same, and 1 if the second one is higher.
@@ -624,7 +624,7 @@ public:
    * -1 if the first one is higher, 0 if they're the same, and 1 if
    * the second one is higher.
    */
-  static int total_priority_comp (const void *, const void *);
+  static int total_priority_comp (void const *, void const *);
 
   /**
    * Ordering function used to qsort an array of RT_Info_Tuple
@@ -632,7 +632,7 @@ public:
    * -1 if the first one is higher, 0 if they're the same, and 1 if
    * the second one is higher.
    */
-  static int total_admission_comp (const void *, const void *);
+  static int total_admission_comp (void const *, void const *);
 
   /// Compares two entries by criticality alone.  Returns -1 if the
   /// first one is higher, 0 if they're the same, and 1 if the second one is higher.

@@ -294,19 +294,19 @@ Subscribe_StructuredPushConsumer::disconnect ()
 
 void
 Subscribe_StructuredPushConsumer::offer_change
-   (const CosNotification::EventTypeSeq & /*added*/,
-    const CosNotification::EventTypeSeq & /*removed*/)
+   (CosNotification::EventTypeSeq const & /*added*/,
+    CosNotification::EventTypeSeq const & /*removed*/)
 {
 }
 
 void
 Subscribe_StructuredPushConsumer::push_structured_event
-   (const CosNotification::StructuredEvent & notification)
+   (CosNotification::StructuredEvent const & notification)
 {
-  const char* domain_name =
+  char const* domain_name =
     notification.header.fixed_header.event_type.domain_name;
 
-  const char* type_name =
+  char const* type_name =
     notification.header.fixed_header.event_type.type_name;
 
   bool found = false;
@@ -379,14 +379,14 @@ Subscribe_StructuredPushSupplier::disconnect ()
 
 void
 Subscribe_StructuredPushSupplier::subscription_change
-   (const CosNotification::EventTypeSeq & /*added*/,
-    const CosNotification::EventTypeSeq & /*removed */)
+   (CosNotification::EventTypeSeq const & /*added*/,
+    CosNotification::EventTypeSeq const & /*removed */)
 {
 }
 
 void
 Subscribe_StructuredPushSupplier::send_event
-   (const CosNotification::StructuredEvent& event)
+   (CosNotification::StructuredEvent const& event)
 {
   ACE_ASSERT (!CORBA::is_nil (this->proxy_consumer_.in ()));
 

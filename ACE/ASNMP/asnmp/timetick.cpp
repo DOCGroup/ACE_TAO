@@ -24,13 +24,13 @@
 #include "ace/OS_NS_stdio.h"
 
 // constructor with a value
-TimeTicks::TimeTicks( const unsigned long i):SnmpUInt32(i)
+TimeTicks::TimeTicks( unsigned long const i):SnmpUInt32(i)
 {
   smival.syntax = sNMP_SYNTAX_TIMETICKS;
 }
 
 // copy constructor
-TimeTicks::TimeTicks( const TimeTicks &t)
+TimeTicks::TimeTicks( TimeTicks const &t)
   : SnmpUInt32 (t)
 {
   smival.value.uNumber = t.smival.value.uNumber;
@@ -61,7 +61,7 @@ TimeTicks& TimeTicks::operator=( const unsigned long int i)
 }
 
 // overloaded assignment from TimeTicks
-TimeTicks& TimeTicks::operator=( const TimeTicks &uli)
+TimeTicks& TimeTicks::operator=( TimeTicks const &uli)
 {
  this->smival.value.uNumber = uli.smival.value.uNumber; return *this;
 }
@@ -96,7 +96,7 @@ TimeTicks::operator unsigned long()
 }
 
 /// Return the ASCII representation.
-const char * TimeTicks::to_string()
+char const * TimeTicks::to_string()
   /* Should do something nicer like days:hours:minutes... */
 {
   unsigned long tt, hseconds, seconds, minutes, hours, days;

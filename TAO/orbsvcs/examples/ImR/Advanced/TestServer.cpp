@@ -22,7 +22,7 @@ using std::string;
 // Does this function already exist?
 // Is there a path class?
 
-string normalizePath(const string& dir, char delim = '/', bool toLower = false);
+string normalizePath(string const& dir, char delim = '/', bool toLower = false);
 string getWorkingPath(char delim = '/', bool toLower = false);
 
 string deleteLeaf(const string& dir)
@@ -39,7 +39,7 @@ string getWorkingPath(char delim, bool toLower)
   return normalizePath(buffer, delim, toLower);
 }
 
-string normalizePath(const string& dir, char delim, bool toLower)
+string normalizePath(string const& dir, char delim, bool toLower)
 {
   if (dir.empty ())
     {
@@ -223,21 +223,21 @@ int TestServer::parseCommands (int argc, ACE_TCHAR *argv[])
 
     case 't':
       {
-        const ACE_TCHAR* opt = get_opts.opt_arg();
+        ACE_TCHAR const* opt = get_opts.opt_arg();
         useIORTable_ = (opt && opt[0] != '0');
         break;
       }
 
     case 'q':
       {
-        const ACE_TCHAR* opt = get_opts.opt_arg();
+        ACE_TCHAR const* opt = get_opts.opt_arg();
         retryQuery_ = (opt && opt[0] != '0');
         break;
       }
 
     case 'o':
       {
-        const ACE_TCHAR* opt = get_opts.opt_arg();
+        ACE_TCHAR const* opt = get_opts.opt_arg();
         writeIORFile_ = (opt && opt[0] != '0');
         break;
       }
@@ -328,7 +328,7 @@ bool TestServer::verifyEnvironment() const
   // Check env vars
   for (string::size_type i = 0; i < expectedEnv_.size(); i++)
   {
-    const char* realValue = ACE_OS::getenv(expectedEnv_[i].first.c_str()) ;
+    char const* realValue = ACE_OS::getenv(expectedEnv_[i].first.c_str()) ;
     if (realValue == 0)
     {
       ACE_DEBUG((LM_DEBUG, "Error, env variable '%C' not found\n",

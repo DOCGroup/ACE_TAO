@@ -39,7 +39,7 @@ public:
    * ServantActivator or ServantLocator interfaces. The
    * Pass true for RETAIN and false for NON_RETAIN.
    */
-  PortableServer::POA_ptr create_poa (const char* name,
+  PortableServer::POA_ptr create_poa (char const* name,
                                       int servant_retention_policy);
 
   /// A ServantActivator object is created and initialised.
@@ -56,8 +56,8 @@ private:
   int parse_args (int argc, ACE_TCHAR **argv);
 
   /// The IORs are written to a file for future use.
-  int write_iors_to_file (const char *first_ior,
-                          const char *second_ior);
+  int write_iors_to_file (char const *first_ior,
+                          char const *second_ior);
 
   /// Default ior file.
   ACE_TCHAR *ior_output_file_;

@@ -20,13 +20,13 @@ class Server_Events : public ACE_Event_Handler
 {
 public:
   Server_Events (u_short port,
-                 const char *mcast_addr,
+                 char const *mcast_addr,
                  long time_interval = 0);
   ~Server_Events ();
 
   virtual int handle_input (ACE_HANDLE fd);
-  virtual int handle_timeout (const ACE_Time_Value &tv,
-                              const void *arg);
+  virtual int handle_timeout (ACE_Time_Value const &tv,
+                              void const *arg);
 
   virtual ACE_HANDLE get_handle () const;
 
@@ -72,7 +72,7 @@ Server_Events::wait_time ()
 }
 
 Server_Events::Server_Events (u_short port,
-                              const char *mcast_addr,
+                              char const *mcast_addr,
                               long time_interval)
   : initialized_ (0),
     count_ (1),
@@ -125,8 +125,8 @@ Server_Events::~Server_Events ()
 }
 
 int
-Server_Events::handle_timeout (const ACE_Time_Value &,
-                               const void *arg)
+Server_Events::handle_timeout (ACE_Time_Value const &,
+                               void const *arg)
 {
   ACE_DEBUG ((LM_DEBUG, "\t%d timeout%s occurred for %s.\n",
               this->count_,

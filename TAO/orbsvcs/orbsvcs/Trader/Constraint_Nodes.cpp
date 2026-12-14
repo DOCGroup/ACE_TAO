@@ -260,7 +260,7 @@ TAO_Unary_Constraint::operand ()
 }
 
 TAO_Property_Constraint::
-TAO_Property_Constraint (const char* name)
+TAO_Property_Constraint (char const* name)
   : name_ (CORBA::string_dup (name))
 {
 }
@@ -282,7 +282,7 @@ TAO_Property_Constraint::expr_type () const
   return TAO_IDENT;
 }
 
-const char*
+char const*
 TAO_Property_Constraint::name () const
 {
   return name_;
@@ -294,7 +294,7 @@ TAO_Literal_Constraint::TAO_Literal_Constraint ()
 }
 
 TAO_Literal_Constraint::
-TAO_Literal_Constraint (const TAO_Literal_Constraint& lit)
+TAO_Literal_Constraint (TAO_Literal_Constraint const& lit)
   : TAO_Constraint(),
     type_ (TAO_UNKNOWN)
 {
@@ -313,7 +313,7 @@ TAO_Literal_Constraint (CORBA::Any* any)
     {
       corba_type = type->kind ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       // @@ Seth: Don't know what else to do.  Make sure we can tell
       // when this constructor fails.
@@ -375,7 +375,7 @@ TAO_Literal_Constraint (CORBA::Any* any)
     break;
     case TAO_STRING:
       {
-        const char* s;
+        char const* s;
         any_ref >>= s;
         this->op_.str_ = CORBA::string_dup (s);
       }
@@ -409,7 +409,7 @@ TAO_Literal_Constraint::TAO_Literal_Constraint (CORBA::Double doub)
   this->op_.double_ = doub;
 }
 
-TAO_Literal_Constraint::TAO_Literal_Constraint (const char* str)
+TAO_Literal_Constraint::TAO_Literal_Constraint (char const* str)
   : type_ (TAO_STRING)
 {
   this->op_.str_ = CORBA::string_dup (str);
@@ -428,7 +428,7 @@ TAO_Literal_Constraint::accept (TAO_Constraint_Visitor* visitor)
 }
 
 void
-TAO_Literal_Constraint::operator= (const TAO_Literal_Constraint& co)
+TAO_Literal_Constraint::operator= (TAO_Literal_Constraint const& co)
 {
   this->copy (co);
 }
@@ -495,12 +495,12 @@ TAO_Literal_Constraint::operator CORBA::Double () const
   return return_value;
 }
 
-TAO_Literal_Constraint::operator const char* () const
+TAO_Literal_Constraint::operator char const* () const
 {
   return (this->type_ == TAO_STRING) ? this->op_.str_ : nullptr;
 }
 
-TAO_Literal_Constraint::operator const CORBA::Any* () const
+TAO_Literal_Constraint::operator CORBA::Any const* () const
 {
   return (this->type_ == TAO_SEQUENCE) ? this->op_.any_ : nullptr;
 }
@@ -515,7 +515,7 @@ TAO_Literal_Constraint::comparable_type (CORBA::TypeCode_ptr type)
     {
       kind = type->kind ();
     }
-  catch (const CORBA::Exception&)
+  catch (CORBA::Exception const&)
     {
       return return_value;
     }
@@ -555,7 +555,7 @@ TAO_Literal_Constraint::comparable_type (CORBA::TypeCode_ptr type)
             kind = typecode->kind ();
             ;
           }
-        catch (const CORBA::Exception&)
+        catch (CORBA::Exception const&)
           {
             return return_value;
           }
@@ -573,8 +573,8 @@ TAO_Literal_Constraint::comparable_type (CORBA::TypeCode_ptr type)
 }
 
 bool
-operator== (const TAO_Literal_Constraint& left,
-            const TAO_Literal_Constraint& right)
+operator== (TAO_Literal_Constraint const& left,
+            TAO_Literal_Constraint const& right)
 {
   bool return_value = false;
   TAO_Expression_Type widest_type =
@@ -583,7 +583,7 @@ operator== (const TAO_Literal_Constraint& left,
   switch (widest_type)
     {
     case TAO_STRING:
-      return_value = (ACE_OS::strcmp ((const char*) left, (const char*) right) == 0);
+      return_value = (ACE_OS::strcmp ((char const*) left, (char const*) right) == 0);
       break;
     case TAO_DOUBLE:
       return_value = ACE::is_equal ((CORBA::Double) left, (CORBA::Double) right);
@@ -606,8 +606,8 @@ operator== (const TAO_Literal_Constraint& left,
 
 
 bool
-operator< (const TAO_Literal_Constraint& left,
-           const TAO_Literal_Constraint& right)
+operator< (TAO_Literal_Constraint const& left,
+           TAO_Literal_Constraint const& right)
 {
   bool return_value = false;
   TAO_Expression_Type widest_type =
@@ -616,7 +616,7 @@ operator< (const TAO_Literal_Constraint& left,
   switch (widest_type)
     {
     case TAO_STRING:
-      return_value = (ACE_OS::strcmp ((const char*) left, (const char*) right) < 0);
+      return_value = (ACE_OS::strcmp ((char const*) left, (char const*) right) < 0);
       break;
     case TAO_DOUBLE:
       return_value = (CORBA::Double) left < (CORBA::Double) right;
@@ -638,8 +638,8 @@ operator< (const TAO_Literal_Constraint& left,
 }
 
 bool
-operator> (const TAO_Literal_Constraint& left,
-           const TAO_Literal_Constraint& right)
+operator> (TAO_Literal_Constraint const& left,
+           TAO_Literal_Constraint const& right)
 {
   bool return_value = false;
   TAO_Expression_Type widest_type =
@@ -648,7 +648,7 @@ operator> (const TAO_Literal_Constraint& left,
   switch (widest_type)
     {
     case TAO_STRING:
-      return_value = (ACE_OS::strcmp ((const char*) left, (const char*) right) > 0);
+      return_value = (ACE_OS::strcmp ((char const*) left, (char const*) right) > 0);
       break;
     case TAO_DOUBLE:
       return_value = (CORBA::Double) left > (CORBA::Double) right;
@@ -667,27 +667,27 @@ operator> (const TAO_Literal_Constraint& left,
 }
 
 bool
-operator== (CORBA::Double left, const TAO_Literal_Constraint& right)
+operator== (CORBA::Double left, TAO_Literal_Constraint const& right)
 {
   return ACE::is_equal (left, (CORBA::Double) right);
 }
 
 bool
-operator== (const TAO::String_Manager& left,
-            const TAO_Literal_Constraint& right)
+operator== (TAO::String_Manager const& left,
+            TAO_Literal_Constraint const& right)
 {
   bool result = false;
 
-  if (static_cast<const char*> (right) != nullptr)
-    result = ACE_OS::strcmp ((const char*) left,
-                             (const char*) right) == 0;
+  if (static_cast<char const*> (right) != nullptr)
+    result = ACE_OS::strcmp ((char const*) left,
+                             (char const*) right) == 0;
   return result;
 }
 
 
 TAO_Literal_Constraint
-operator+ (const TAO_Literal_Constraint& left,
-           const TAO_Literal_Constraint& right)
+operator+ (TAO_Literal_Constraint const& left,
+           TAO_Literal_Constraint const& right)
 {
   TAO_Expression_Type widest_type =
     TAO_Literal_Constraint::widest_type (left, right);
@@ -717,8 +717,8 @@ operator+ (const TAO_Literal_Constraint& left,
 }
 
 TAO_Literal_Constraint
-operator- (const TAO_Literal_Constraint& left,
-           const TAO_Literal_Constraint& right)
+operator- (TAO_Literal_Constraint const& left,
+           TAO_Literal_Constraint const& right)
 {
   TAO_Expression_Type widest_type =
     TAO_Literal_Constraint::widest_type (left, right);
@@ -748,8 +748,8 @@ operator- (const TAO_Literal_Constraint& left,
 }
 
 TAO_Literal_Constraint
-operator* (const TAO_Literal_Constraint& left,
-           const TAO_Literal_Constraint& right)
+operator* (TAO_Literal_Constraint const& left,
+           TAO_Literal_Constraint const& right)
 {
   TAO_Expression_Type widest_type =
     TAO_Literal_Constraint::widest_type (left, right);
@@ -779,8 +779,8 @@ operator* (const TAO_Literal_Constraint& left,
 }
 
 TAO_Literal_Constraint
-operator/ (const TAO_Literal_Constraint& left,
-           const TAO_Literal_Constraint& right)
+operator/ (TAO_Literal_Constraint const& left,
+           TAO_Literal_Constraint const& right)
 {
   TAO_Expression_Type widest_type =
     TAO_Literal_Constraint::widest_type (left, right);
@@ -819,7 +819,7 @@ operator/ (const TAO_Literal_Constraint& left,
 }
 
 TAO_Literal_Constraint
-operator- (const TAO_Literal_Constraint& operand)
+operator- (TAO_Literal_Constraint const& operand)
 {
   switch (operand.expr_type ())
     {
@@ -845,8 +845,8 @@ operator- (const TAO_Literal_Constraint& operand)
 }
 
 TAO_Expression_Type
-TAO_Literal_Constraint::widest_type (const TAO_Literal_Constraint& left,
-                                     const TAO_Literal_Constraint& right)
+TAO_Literal_Constraint::widest_type (TAO_Literal_Constraint const& left,
+                                     TAO_Literal_Constraint const& right)
 {
   TAO_Expression_Type left_type = left.expr_type (),
     right_type = right.expr_type (),
@@ -864,7 +864,7 @@ TAO_Literal_Constraint::widest_type (const TAO_Literal_Constraint& left,
 }
 
 void
-TAO_Literal_Constraint::copy (const TAO_Literal_Constraint& lit)
+TAO_Literal_Constraint::copy (TAO_Literal_Constraint const& lit)
 {
   if (this->type_ == TAO_STRING)
     CORBA::string_free (this->op_.str_);

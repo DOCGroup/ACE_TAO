@@ -39,7 +39,7 @@ namespace ACE
             protected:
               virtual int read_from_stream (char_type* buffer, std::streamsize length);
 
-              virtual int write_to_stream (const char_type* buffer, std::streamsize length);
+              virtual int write_to_stream (char_type const* buffer, std::streamsize length);
 
             private:
               std::streamsize length_;
@@ -69,7 +69,7 @@ namespace ACE
             protected:
               virtual int read_from_stream (char_type* buffer, std::streamsize length);
 
-              virtual int write_to_stream (const char_type* buffer, std::streamsize length);
+              virtual int write_to_stream (char_type const* buffer, std::streamsize length);
 
               int getc ();
 

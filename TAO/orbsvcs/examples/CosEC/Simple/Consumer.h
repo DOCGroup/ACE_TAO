@@ -30,7 +30,7 @@ public:
   /// @name CosEventComm::PushConsumer operations
   /// @{
   /// The skeleton methods.
-  virtual void push (const CORBA::Any &event);
+  virtual void push (CORBA::Any const &event);
   virtual void disconnect_push_consumer ();
   /// @}
 

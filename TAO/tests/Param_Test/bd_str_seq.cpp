@@ -24,7 +24,7 @@ Test_Bounded_String_Sequence::~Test_Bounded_String_Sequence ()
   this->opname_ = 0;
 }
 
-const char *
+char const *
 Test_Bounded_String_Sequence::opname () const
 {
   return this->opname_;
@@ -59,7 +59,7 @@ Test_Bounded_String_Sequence::dii_req_invoke (CORBA::Request *req)
 int
 Test_Bounded_String_Sequence::init_parameters (Param_Test_ptr)
 {
-  const char *choiceList[] =
+  char const *choiceList[] =
   {
     "one",
     "two",
@@ -102,7 +102,7 @@ Test_Bounded_String_Sequence::run_sii_test (Param_Test_ptr objref)
 
       return 0;
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Test_Bounded_String_Sequence::run_sii_test\n");
     }
@@ -149,7 +149,7 @@ Test_Bounded_String_Sequence::print_values ()
                   "Element #%d\n"
                   "in : %C\n",
                   i,
-                  this->in_[i]? (const char *)this->in_[i]:"<nul>"));
+                  this->in_[i]? (char const *)this->in_[i]:"<nul>"));
     }
   if (!this->in_.ptr ())
     ACE_DEBUG ((LM_DEBUG, "\nin sequence is NUL\n"));
@@ -160,7 +160,7 @@ Test_Bounded_String_Sequence::print_values ()
                   "Element #%d\n"
                   "in : %C\n",
                   i,
-                  (this->inout_[i]? (const char *)this->inout_[i]:"<nul>")));
+                  (this->inout_[i]? (char const *)this->inout_[i]:"<nul>")));
     }
   if (!this->inout_.ptr ())
     ACE_DEBUG ((LM_DEBUG, "\ninout sequence is NUL\n"));
@@ -171,7 +171,7 @@ Test_Bounded_String_Sequence::print_values ()
                   "Element #%d\n"
                   "in : %C\n",
                   i,
-                  (this->out_[i]? (const char *)this->out_[i]:"<nul>")));
+                  (this->out_[i]? (char const *)this->out_[i]:"<nul>")));
     }
   if (!this->out_.ptr ())
     ACE_DEBUG ((LM_DEBUG, "\nout sequence is NUL\n"));
@@ -182,7 +182,7 @@ Test_Bounded_String_Sequence::print_values ()
                   "Element #%d\n"
                   "in : %C\n",
                   i,
-                  (this->ret_[i]? (const char *)this->ret_[i]:"<nul>")));
+                  (this->ret_[i]? (char const *)this->ret_[i]:"<nul>")));
     }
   if (!this->ret_.ptr ())
     ACE_DEBUG ((LM_DEBUG, "\nin sequence is NUL\n"));
