@@ -17,9 +17,7 @@ Standard_Event_Persistence::Standard_Event_Persistence ()
 {
 }
 
-Standard_Event_Persistence::~Standard_Event_Persistence ()
-{
-}
+Standard_Event_Persistence::~Standard_Event_Persistence () = default;
 
 // get the current factory, creating it if necessary
 Event_Persistence_Factory *

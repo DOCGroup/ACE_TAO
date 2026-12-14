@@ -18,9 +18,7 @@ namespace ACE
       {
       }
 
-    SessionFactoryRegistry::~SessionFactoryRegistry ()
-      {
-      }
+    SessionFactoryRegistry::~SessionFactoryRegistry () = default;
 
     void SessionFactoryRegistry::register_session_factory (
         const ACE_CString& scheme,
@@ -49,18 +47,14 @@ namespace ACE
       {
       }
 
-    SessionHolder::~SessionHolder()
-      {
-      }
+    SessionHolder::~SessionHolder() = default;
 
     SessionFactory_Impl::SessionHolder_Impl::SessionHolder_Impl ()
       : session_ (true)
       {
       }
 
-    SessionFactory_Impl::SessionHolder_Impl::~SessionHolder_Impl()
-      {
-      }
+    SessionFactory_Impl::SessionHolder_Impl::~SessionHolder_Impl() = default;
 
     SessionBase& SessionFactory_Impl::SessionHolder_Impl::session ()
       {
@@ -79,9 +73,7 @@ namespace ACE
         SessionFactoryRegistry::instance ().register_session_factory (URL::protocol (), this);
       }
 
-    SessionFactory_Impl::~SessionFactory_Impl ()
-      {
-      }
+    SessionFactory_Impl::~SessionFactory_Impl () = default;
 
     ACE::INet::ConnectionHolder*
     SessionFactory_Impl::create_connection (
@@ -134,9 +126,7 @@ namespace ACE
       {
       }
 
-    ClientRequestHandler::HttpConnectionKey::~HttpConnectionKey()
-      {
-      }
+    ClientRequestHandler::HttpConnectionKey::~HttpConnectionKey() = default;
 
     u_long ClientRequestHandler::HttpConnectionKey::hash () const
       {

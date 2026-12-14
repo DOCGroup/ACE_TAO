@@ -96,9 +96,7 @@ private:
     CORBA::Long retention_id_;
   };
 
-  typedef
-  Log<RecordId, CORBA::OctetSeq_var>
-  Log_;
+  using Log_ = Log<RecordId, CORBA::OctetSeq_var>;
 
   Log_ log_;
   CORBA::ORB_var orb_;

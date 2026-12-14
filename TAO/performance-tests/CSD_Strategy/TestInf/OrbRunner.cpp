@@ -10,9 +10,7 @@ OrbRunner::OrbRunner(CORBA::ORB_ptr orb, unsigned num_orb_threads)
 }
 
 
-OrbRunner::~OrbRunner()
-{
-}
+OrbRunner::~OrbRunner() = default;
 
 
 void

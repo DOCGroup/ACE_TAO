@@ -68,7 +68,7 @@ private:
   int opt_startup;
 };
 
-typedef ACE_Singleton<Options, ACE_Mutex> OPTIONS;
+using OPTIONS = ACE_Singleton<Options, ACE_Mutex>;
 
 Options::Options ()
   : opt_setargs (0),

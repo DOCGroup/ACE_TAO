@@ -18,9 +18,7 @@ TAO_Notify_AdminProperties::TAO_Notify_AdminProperties ()
 {
 }
 
-TAO_Notify_AdminProperties::~TAO_Notify_AdminProperties ()
-{
-}
+TAO_Notify_AdminProperties::~TAO_Notify_AdminProperties () = default;
 
 int
 TAO_Notify_AdminProperties::init (const CosNotification::PropertySeq& prop_seq)
