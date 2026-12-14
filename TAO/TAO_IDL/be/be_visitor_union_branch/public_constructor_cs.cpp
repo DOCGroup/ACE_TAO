@@ -1,15 +1,12 @@
 /**
  *  @file public_constructor_cs.cpp
- *  @brief Visitor generating code for Union Branch for the constructor operator
+ *  @brief Generates branch initialization for the default constructor in the client stub.
  *  @author Johnny Willemsen
  */
 
 #include "union_branch.h"
 
 #include <string>
-
-//  visitor for union_branch in the client stubs file generating the code for
-//  the copy ctor and assignment operator
 
 be_visitor_union_branch_public_constructor_cs::
 be_visitor_union_branch_public_constructor_cs (be_visitor_context *ctx)
@@ -20,7 +17,6 @@ be_visitor_union_branch_public_constructor_cs (be_visitor_context *ctx)
 be_visitor_union_branch_public_constructor_cs::
 ~be_visitor_union_branch_public_constructor_cs () = default;
 
-// visit the union_branch node
 int
 be_visitor_union_branch_public_constructor_cs::visit_union_branch (
     be_union_branch *node)

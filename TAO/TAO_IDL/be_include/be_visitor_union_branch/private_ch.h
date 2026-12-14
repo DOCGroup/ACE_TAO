@@ -1,10 +1,6 @@
 /**
  *  @file private_ch.h
- *
- *   @brief Visitor for the Union class.
- *   This one generates code for private part of the union class for the union
- *   members in the client header.
- *
+ *  @brief Generates private storage declarations for union branches in the client header.
  *  @author Aniruddha Gokhale
  */
 
@@ -13,12 +9,7 @@
 
 /**
  * @class be_visitor_union_branch_private_ch
- *
- * @brief be_visitor_union_branch_private_ch
- *
- * This is a concrete visitor for the be_union_branch node for the client
- * header. This generates the code for the private section of the "union"
- * class
+ * @brief Generates private storage declarations for union branches in the client header.
  */
 class be_visitor_union_branch_private_ch : public be_visitor_decl
 {
@@ -31,6 +22,7 @@ public:
   be_visitor_union_branch_private_ch &operator= (be_visitor_union_branch_private_ch const &) = delete;
   be_visitor_union_branch_private_ch &operator= (be_visitor_union_branch_private_ch &&) = delete;
 
+  /// Declare the storage for @a node.
   int visit_union_branch (be_union_branch *node) override;
 
   int visit_array (be_array *node) override;

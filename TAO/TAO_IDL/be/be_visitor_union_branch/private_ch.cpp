@@ -1,15 +1,10 @@
 /**
  *  @file private_ch.cpp
- *
- *  @brief Visitor generating code for Union branch for the private part of the
- *  class.
- *
+ *  @brief Generates private storage declarations for union branches in the client header.
  *  @author Aniruddha Gokhale
  */
 
 #include "union_branch.h"
-
-//  visitor for union_branch in the client header generating the private information
 
 be_visitor_union_branch_private_ch::be_visitor_union_branch_private_ch (
     be_visitor_context *ctx
@@ -20,7 +15,6 @@ be_visitor_union_branch_private_ch::be_visitor_union_branch_private_ch (
 
 be_visitor_union_branch_private_ch::~be_visitor_union_branch_private_ch () = default;
 
-// Visit the union_branch node.
 int
 be_visitor_union_branch_private_ch::visit_union_branch (be_union_branch *node)
 {

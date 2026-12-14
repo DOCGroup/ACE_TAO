@@ -1,10 +1,6 @@
 /**
  *  @file public_ci.h
- *
- *   @brief Visitor for the Union class.
- *   This one generates code for public part of the union class for the union
- *   members in the client inline.
- *
+ *  @brief Generates inline definitions of the union branch accessors.
  *  @author Aniruddha Gokhale
  */
 
@@ -13,11 +9,7 @@
 
 /**
  * @class be_visitor_union_branch_public_ci
- *
- * @brief be_visitor_union_branch_public_ci
- *
- * This visitor is used to generate the accessors for the members of the
- * union
+ * @brief Generates inline definitions of the union branch accessors.
  */
 class be_visitor_union_branch_public_ci : public be_visitor_decl
 {
@@ -30,6 +22,7 @@ public:
   be_visitor_union_branch_public_ci &operator= (be_visitor_union_branch_public_ci const &) = delete;
   be_visitor_union_branch_public_ci &operator= (be_visitor_union_branch_public_ci &&) = delete;
 
+  /// Define the inline accessors for @a node.
   int visit_union_branch (be_union_branch *node) override;
 
   int visit_array (be_array *node) override;

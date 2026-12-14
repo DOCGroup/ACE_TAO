@@ -1,10 +1,6 @@
 /**
  *  @file public_reset_cs.h
- *
- *   @brief Visitor for the Union class.
- *   This one generates code for the reset method of the union class
- *   for the union members in the client stubs.
- *
+ *  @brief Emits a case in the client stub that releases the active union branch during @c _reset().
  *  @author Aniruddha Gokhale
  */
 
@@ -13,11 +9,7 @@
 
 /**
  * @class be_visitor_union_branch_public_reset_cs
- *
- * @brief be_visitor_union_branch_public_reset_cs
- *
- * This is used to generate the body of the resetment operator and the
- * copy constructor of the union class
+ * @brief Emits a case in the client stub that releases the active union branch during @c _reset().
  */
 class be_visitor_union_branch_public_reset_cs : public be_visitor_decl
 {
@@ -32,8 +24,10 @@ public:
   be_visitor_union_branch_public_reset_cs &operator= (
     be_visitor_union_branch_public_reset_cs &&) = delete;
 
+  /// Emit the reset switch case for @a node.
   int visit_union_branch (be_union_branch *node) override;
 
+  /// @return true if the branch type requires cleanup when the union is reset.
   static bool requires_reset (be_type *node);
 
   int visit_array (be_array *node) override;
