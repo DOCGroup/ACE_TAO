@@ -26,9 +26,10 @@
   derivatives based upon this software code base.
 ============================================================================*/
 
-/// @name Positive ASNMP error return codes.
+/** @name SNMP protocol error status codes
+ * RFC 1905 status values returned by Pdu::get_error_status(), including zero for success.
+ */
 /// @{
-/// RFC 1905 error status values returned by Pdu::get_error_status().
 #define SNMP_ERROR_SUCCESS           0   // Success Status
 #define SNMP_ERROR_TOO_BIG           1   // Pdu encoding too big
 #define SNMP_ERROR_NO_SUCH_NAME      2   // No such VB name, see error index

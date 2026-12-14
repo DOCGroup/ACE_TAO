@@ -27,44 +27,19 @@ class ACEXML_PARSER_Export ACEXML_ParserInt
 public:
 #if defined (ACE_USES_WCHAR)
 
-  /**
-   * Check if a character @a c is a BaseChar. This method checks for the
-   * complete set of characters allowed when WCHAR support is enabled.
-   *
-   * @retval true if @a c is a valid XML Character, false otherwise.
-   */
+  /// @return 1 if @a c matches the XML BaseChar production, otherwise 0.
   static int isBasechar_i (const ACEXML_Char c);
 
-  /**
-   * Check if a character @a c is a Ideographic. This method checks for the
-   * complete set of characters allowed when WCHAR support is enabled.
-   *
-   * @retval true if @a c is a valid XML Character, false otherwise.
-   */
+  /// @return 1 if @a c matches the XML Ideographic production, otherwise 0.
   static int isIdeographic_i (const ACEXML_Char c);
 
-  /**
-   * Check if a character @a c is a CombiningChar. This method checks for the
-   * complete set of characters allowed when WCHAR support is enabled.
-   *
-   * @retval true if @a c is a valid XML Character, false otherwise.
-   */
+  /// @return 1 if @a c matches the XML CombiningChar production, otherwise 0.
   static int isCombiningchar_i (const ACEXML_Char c);
 
-  /**
-   * Check if a character @a c is a Digit. This method checks for the
-   * complete set of characters allowed when WCHAR support is enabled.
-   *
-   * @retval true if @a c is a valid XML Character, false otherwise.
-   */
+  /// @return 1 if @a c matches the XML Digit production, otherwise 0.
   static int isDigit_i (const ACEXML_Char c);
 
-  /**
-   * Check if a character @a c is an Extender. This method checks for the
-   * complete set of characters allowed when WCHAR support is enabled.
-   *
-   * @retval true if @a c is a valid XML Character, false otherwise.
-   */
+  /// @return 1 if @a c matches the XML Extender production, otherwise 0.
   static int isExtender_i (const ACEXML_Char c);
 
 #endif /* ACE_USES_WCHAR */

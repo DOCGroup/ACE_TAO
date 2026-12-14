@@ -402,7 +402,6 @@ protected:
    *  Parse the version string in an XML Prolog section.
    *
    *  @param str String containing the version number if successful.
-   *  @return 0 if the string was read successfully, 0 otherwise.
    */
   int parse_version (ACEXML_Char*& str);
 
@@ -415,15 +414,15 @@ protected:
    *  Parse the encoding name in an XML Prolog section.
    *
    *  @param str String containing the encoding name if successful.
-   *  @return 0 if the string was read successfully, 0 otherwise.
+   *  @return 0 on success, -1 if the literal is invalid.
    */
   int parse_encname (ACEXML_Char*& str);
 
   /**
    *  Parse a SDDecl string.
    *
-   *  @param str String containing the encoding name if successful.
-   *  @return 0 if the string was read successfully, -1 otherwise.
+   *  @param str String containing the standalone declaration value on success.
+   *  @return 0 on success, -1 if the declaration is invalid.
    */
   int parse_sddecl (ACEXML_Char*& str);
 
@@ -455,7 +454,7 @@ protected:
    *  Parse a SystemLiteral.
    *
    *  @param str String containing the SystemLiteral if successful.
-   *  @return 0 if the string was read successfully, 0 otherwise.
+   *  @return 0 on success, -1 if the literal is invalid.
    */
   int parse_system_literal (ACEXML_Char*& str);
 
@@ -463,85 +462,41 @@ protected:
    *  Parse a PubidLiteral.
    *
    *  @param str String containing the PubidLiteral if successful.
-   *  @return 0 if the string was read successfully, 0 otherwise.
+   *  @return 0 on success, -1 if the literal is invalid.
    */
   int parse_pubid_literal (ACEXML_Char*& str);
 
-  /**
-   * Check if a character @a c is a whitespace.
-   *
-   * @retval true if @a c is a valid white space character, false otherwise.
-   */
+  /// @return 1 if @a c is XML whitespace, otherwise 0.
   int is_whitespace (const ACEXML_Char c) const;
 
-  /**
-   * Check if a character @a c is a valid Char.
-   *
-   * @retval true if @a c is a valid character, false otherwise.
-   */
+  /// @return 1 if @a c is an XML character, otherwise 0.
   int isChar (ACEXML_UCS4 c) const;
 
-  /**
-   * Check if a character @a c is a valid CharRef character.
-   *
-   * @retval true if @a c is a valid character reference character, false otherwise.
-   */
+  /// @return 1 if @a c is a hexadecimal letter (A-F or a-f), otherwise 0.
   int isCharRef (const ACEXML_Char c) const;
 
-  /**
-   * Check if a character @a c is a BaseChar.
-   *
-   * @retval true if @a c is a valid BaseChar character, false otherwise.
-   */
+  /// @return 1 if @a c matches the XML BaseChar production, otherwise 0.
   int isBasechar (const ACEXML_Char c) const;
 
-  /**
-   * Check if a character @a c is a Ideographic.
-   *
-   * @retval true if @a c is a valid Ideographic character, false otherwise.
-   */
+  /// @return 1 if @a c matches the XML Ideographic production, otherwise 0.
   int isIdeographic (const ACEXML_Char c) const;
 
-  /**
-   * Check if a character @a c is a CombiningChar.
-   *
-   * @retval true if @a c is a valid CombiningChar character, false otherwise.
-   */
+  /// @return 1 if @a c matches the XML CombiningChar production, otherwise 0.
   int isCombiningchar (const ACEXML_Char c) const;
 
-  /**
-   * Check if a character @a c is a Digit.
-   *
-   * @retval true if @a c is a valid Digit character, false otherwise.
-   */
+  /// @return 1 if @a c matches the XML Digit production, otherwise 0.
   int isDigit (const ACEXML_Char c) const;
 
-  /**
-   * Check if a character @a c is an Extender.
-   *
-   * @retval true if @a c is a valid Extender character, false otherwise.
-   */
+  /// @return 1 if @a c matches the XML Extender production, otherwise 0.
   int isExtender (const ACEXML_Char c) const;
 
-  /**
-   * Check if a character @a c is a Letter.
-   *
-   * @retval true if @a c is a valid Letter character, false otherwise.
-   */
+  /// @return 1 if @a c matches the XML Letter production, otherwise 0.
   int isLetter (const ACEXML_Char c) const;
 
-  /**
-   * Check if a character is an acceptable NameChar.
-   *
-   * @retval true if @a c is a valid NameChar character, false otherwise.
-   */
+  /// @return 1 if @a c matches the XML NameChar production, otherwise 0.
   int isNameChar (const ACEXML_Char c) const;
 
-  /**
-   * Check if a character is a PubidChar.
-   *
-   * @retval true if @a c is a valid PubidChar character, false otherwise.
-   */
+  /// @return 1 if @a c matches the XML PubidChar production, otherwise 0.
   int isPubidChar (const ACEXML_Char c) const;
 
   /// Get a character.
@@ -598,11 +553,7 @@ private:
    */
   int get_quoted_string (ACEXML_Char *&str);
 
-  /**
-   * Check if a character @a c is a Digit.
-   *
-   * @retval true if @a c is a valid Digit character, false otherwise.
-   */
+  /// @return 1 if @a c is an ASCII decimal digit, otherwise 0.
   int isNormalDigit (const ACEXML_Char c) const;
 
   /**
