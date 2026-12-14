@@ -26,7 +26,7 @@ Peer_Handler::~Peer_Handler () = default;
 int
 Peer_Handler::open (void *)
 {
-  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("activating %d\n"), this->get_handle ()));
+  ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("activating %H\n"), this->get_handle ()));
 
   // If iterations_ has not been set, read from stdin.
   if (iterations_ == 0)

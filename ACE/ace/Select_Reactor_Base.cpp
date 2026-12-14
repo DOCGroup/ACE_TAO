@@ -463,16 +463,10 @@ ACE_Select_Reactor_Handler_Repository::dump () const
 #if defined (ACE_HAS_DUMP)
   ACE_TRACE ("ACE_Select_Reactor_Handler_Repository::dump");
 
-# ifdef ACE_SELECT_REACTOR_BASE_USES_HASH_MAP
-#  define ACE_HANDLE_FORMAT_SPECIFIER ACE_TEXT("%@")
-# else
-#  define ACE_HANDLE_FORMAT_SPECIFIER ACE_TEXT("%d")
-# endif  /* ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */
-
   ACELIB_DEBUG ((LM_DEBUG, ACE_BEGIN_DUMP, this));
 # ifndef ACE_SELECT_REACTOR_BASE_USES_HASH_MAP
   ACELIB_DEBUG ((LM_DEBUG,
-              ACE_TEXT ("max_handlep1_ = %d\n"),
+              ACE_TEXT ("max_handlep1_ = %H\n"),
               this->max_handlep1_));
 # endif  /* !ACE_SELECT_REACTOR_BASE_USES_HASH_MAP */
   ACELIB_DEBUG ((LM_DEBUG,  ACE_TEXT ("[")));
@@ -484,9 +478,7 @@ ACE_Select_Reactor_Handler_Repository::dump () const
        iter.advance ())
     ACELIB_DEBUG ((LM_DEBUG,
                 ACE_TEXT (" (event_handler = %@,")
-                ACE_TEXT (" event_handler->handle_ = ")
-                ACE_HANDLE_FORMAT_SPECIFIER
-                ACE_TEXT ("\n"),
+                ACE_TEXT (" event_handler->handle_ = %H\n"),
                 event_handler,
                 event_handler->get_handle ()));
 
