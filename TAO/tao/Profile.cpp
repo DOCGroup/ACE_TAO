@@ -75,7 +75,6 @@ TAO_Profile::add_tagged_component (const IOP::TaggedComponent &component)
 
   this->verify_profile_version ();
 
-
   // Add the given tagged component to this profile.
   //
   // Note that multiple tagged profiles with the same tag value may be

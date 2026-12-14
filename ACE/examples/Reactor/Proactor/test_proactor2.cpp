@@ -611,7 +611,6 @@ Sender::handle_read_stream (const ACE_Asynch_Read_Stream::Result &result)
   }
 }
 
-
 static int
 parse_args (int argc, ACE_TCHAR *argv[])
 {

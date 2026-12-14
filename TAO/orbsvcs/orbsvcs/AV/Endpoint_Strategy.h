@@ -137,7 +137,6 @@ protected:
   int get_stream_endpoint () override;
 };
 
-
 /**
  * @class TAO_AV_Endpoint_Process_Strategy_B
  * @brief Process-based strategy to create "B" type endpoints

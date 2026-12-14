@@ -35,7 +35,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 using TAO_EndpointSet = ACE_Unbounded_Queue<ACE_CString>;
 using TAO_EndpointSetIterator = ACE_Unbounded_Queue_Const_Iterator<ACE_CString>;
 
-
 /**
  * @class TAO_ORB_Parameters
  *

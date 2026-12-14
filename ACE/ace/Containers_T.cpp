@@ -79,7 +79,6 @@ ACE_Bounded_Stack<T>::~ACE_Bounded_Stack ()
   delete [] this->stack_;
 }
 
-
 ACE_ALLOC_HOOK_DEFINE_Tcs(ACE_Fixed_Stack)
 
 template <class T, size_t ACE_SIZE> void
@@ -127,7 +126,6 @@ ACE_Fixed_Stack<T, ACE_SIZE>::~ACE_Fixed_Stack ()
 {
   ACE_TRACE ("ACE_Fixed_Stack<T, ACE_SIZE>::~ACE_Fixed_Stack");
 }
-
 
 ACE_ALLOC_HOOK_DEFINE_Tc(ACE_Unbounded_Stack)
 

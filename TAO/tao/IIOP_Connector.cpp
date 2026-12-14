@@ -34,7 +34,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 //#define INDUCE_BUG_2654_C
 //#define INDUCE_BUG_2654_D
 
-
 /**
  * @class TAO_Event_Handler_Array_var
  *

@@ -2285,7 +2285,6 @@ void GenAddress::to_octet(OctetStr& octet) const
   address->to_octet(octet);
 }
 
-
 DecNetAddress::DecNetAddress( const char *inaddr): Address()
 {
   if (ACE_OS::strlen(inaddr) == 0) {

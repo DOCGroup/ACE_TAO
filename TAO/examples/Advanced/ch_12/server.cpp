@@ -175,7 +175,6 @@ Thermometer_impl::location (const char *loc)
   set_loc (loc);
 }
 
-
 // Helper function to get a thermostat's nominal temperature.
 
 CCS::TempType

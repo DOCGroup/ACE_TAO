@@ -72,7 +72,6 @@ private:
   int write_ior_to_file (CORBA::String_var ior);
 };
 
-
 //
 int parse_args (int argc, ACE_TCHAR *argv[])
 {

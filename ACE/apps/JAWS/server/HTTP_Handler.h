@@ -179,7 +179,6 @@ public:
                              JAWS_IO &io);
 };
 
-
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO)
 /**
  * @class Asynch_HTTP_Handler_Factory

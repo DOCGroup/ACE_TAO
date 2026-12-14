@@ -662,7 +662,6 @@ protected:
   /// Dump the state of an object.
   void dump_i () const;
 
-
   /// Reference to the ACE_RB_Tree over which we're iterating.
   const ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK> *tree_;
 

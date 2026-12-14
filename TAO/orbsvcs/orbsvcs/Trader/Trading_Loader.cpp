@@ -16,7 +16,6 @@
 // AUTHORS
 //   Priyanka Gontla <pgontla@ece.uci.edu>
 
-
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Trader/Trading_Loader.h"

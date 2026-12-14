@@ -67,7 +67,6 @@ private:
   ACE_Based_Pointer_Repository (const ACE_Based_Pointer_Repository &) = delete;
 };
 
-
 /// Declare a process wide singleton
 ACE_SINGLETON_DECLARE (ACE_Singleton, ACE_Based_Pointer_Repository, ACE_SYNCH_RW_MUTEX)
 

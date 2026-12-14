@@ -5,7 +5,6 @@
 #include "ace/OS_NS_string.h"
 #include "Sig_List.h"
 
-
 Sig_List::Sig_List (int cap)
   : size_(0),
     capacity_(cap),

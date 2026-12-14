@@ -149,7 +149,6 @@ RTCP_BYE_Packet::RTCP_BYE_Packet(char* buffer, int *len)
   this->packet_data_ = 0;
 }
 
-
 RTCP_BYE_Packet::~RTCP_BYE_Packet()
 {
   if (this->ssrc_list_)
@@ -157,7 +156,6 @@ RTCP_BYE_Packet::~RTCP_BYE_Packet()
   if (this->packet_data_)
     delete []this->packet_data_;
 }
-
 
 unsigned int
 RTCP_BYE_Packet::packet_size()
@@ -180,7 +178,6 @@ RTCP_BYE_Packet::ssrc_list(ACE_UINT32 **ssrc_list, unsigned char &length)
   *ssrc_list = this->ssrc_list_;
   length = this->ssrc_list_length_;
 }
-
 
 const char *
 RTCP_BYE_Packet::reason ()
@@ -325,7 +322,6 @@ RTCP_RR_Packet::RTCP_RR_Packet (char* buffer,
   this->packet_data_ = 0;
 }
 
-
 RTCP_RR_Packet::~RTCP_RR_Packet()
 {
   RR_Block *prev;
@@ -343,7 +339,6 @@ RTCP_RR_Packet::~RTCP_RR_Packet()
   if (this->packet_data_)
     delete []this->packet_data_;
 }
-
 
 unsigned int
 RTCP_RR_Packet::packet_size()
@@ -538,7 +533,6 @@ RTCP_SDES_Packet::RTCP_SDES_Packet(char* buffer, int *len):
   this->packet_data_ = 0;
 }
 
-
 RTCP_SDES_Packet::~RTCP_SDES_Packet()
 {
   sdesChunk_t *cp; // pointer to chunk
@@ -574,7 +568,6 @@ RTCP_SDES_Packet::~RTCP_SDES_Packet()
   if (this->packet_data_)
     delete []this->packet_data_;
 }
-
 
 void
 RTCP_SDES_Packet::add_chunk(ACE_UINT32 ssrc)
@@ -1050,7 +1043,6 @@ RTCP_SR_Packet::RTCP_SR_Packet (char* buffer,
   this->packet_data_ = 0;
 }
 
-
 RTCP_SR_Packet::~RTCP_SR_Packet()
 {
   RR_Block *prev;
@@ -1068,7 +1060,6 @@ RTCP_SR_Packet::~RTCP_SR_Packet()
   if (this->packet_data_)
     delete []this->packet_data_;
 }
-
 
 unsigned int RTCP_SR_Packet::packet_size ()
 {

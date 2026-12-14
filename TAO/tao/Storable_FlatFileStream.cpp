@@ -668,7 +668,6 @@ TAO::Storable_FlatFileStream::throw_on_write_error (Storable_State state)
     }
 }
 
-
 TAO::Storable_FlatFileFactory::Storable_FlatFileFactory(const ACE_CString & directory,
                                                         bool use_backup,
                                                         bool retry_on_ebadf)
