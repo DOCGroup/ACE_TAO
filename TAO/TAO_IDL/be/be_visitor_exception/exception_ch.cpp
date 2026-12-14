@@ -1,7 +1,7 @@
 /**
  *  @file exception_ch.cpp
  *
- *  Visitor generating code for Exception in the client header
+ *  @brief Generates client header declarations for IDL exceptions.
  *
  *  @author Aniruddha Gokhale
  */
