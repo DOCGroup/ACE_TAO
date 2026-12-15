@@ -9,7 +9,7 @@ struct Foo_i : Foo
     ++s_count_;
   }
 
-  ~Foo_i ()
+  ~Foo_i () override
   {
     --s_count_;
   }

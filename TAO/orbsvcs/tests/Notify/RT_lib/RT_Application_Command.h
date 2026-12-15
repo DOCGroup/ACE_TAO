@@ -26,9 +26,9 @@ public:
   TAO_Notify_Tests_RT_Application_Command ();
 
   /// Destructor
-  ~TAO_Notify_Tests_RT_Application_Command ();
+  ~TAO_Notify_Tests_RT_Application_Command () override;
 
-  virtual void handle_init ();
+  void handle_init () override;
 };
 
 #include /**/ "ace/post.h"

@@ -9,7 +9,7 @@ class MIF_DT_Creator: public DT_Creator
 public:
   MIF_DT_Creator ();
 
-  virtual CORBA::Policy_ptr sched_param (int importance);
+  CORBA::Policy_ptr sched_param (int importance) override;
 
   //virtual Task* task ();
   virtual Thread_Task* create_thr_task (int importance,
@@ -19,11 +19,11 @@ public:
                                         int dist,
                                         char *job_name);
 
-  virtual void yield (time_t suspend_time,
-                      Thread_Task* task);
+  void yield (time_t suspend_time,
+              Thread_Task* task) override;
 
-  virtual void wait ();
-  virtual int total_load ();
+  void wait () override;
+  int total_load () override;
 };
 
 ACE_STATIC_SVC_DECLARE (MIF_DT_Creator)

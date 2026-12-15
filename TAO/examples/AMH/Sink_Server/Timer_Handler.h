@@ -16,11 +16,11 @@ public:
   Timer_Handler (Test::AMH_RoundtripResponseHandler_ptr rh,
                  Test::Timestamp send_time);
 
-  virtual int handle_timeout (ACE_Time_Value const &,
-                              void const *);
+  int handle_timeout (ACE_Time_Value const &,
+                      void const *) override;
 
-  virtual int handle_close (ACE_HANDLE handle,
-                            ACE_Reactor_Mask mask);
+  int handle_close (ACE_HANDLE handle,
+                    ACE_Reactor_Mask mask) override;
 
 private:
   // Store the RH and the parameter that we send back to the client.

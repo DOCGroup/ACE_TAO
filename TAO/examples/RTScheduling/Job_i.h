@@ -26,7 +26,7 @@ class RTSCHEDTESTLIB_Export Job_i : public POA_Job
   /// Constructor
   Job_i (DT_Creator* dt_creator);
 
-  ~Job_i ();
+  ~Job_i () override;
 
   /// Init the state of this object.
   int init (ACE_Arg_Shifter& arg_shifter);
@@ -36,15 +36,15 @@ class RTSCHEDTESTLIB_Export Job_i : public POA_Job
   ACE_CString const& poa ();
 
   /// = inteface Job method implementation.
-  virtual void work (CORBA::ULong work,
-         CORBA::Short importance);
+  void work (CORBA::ULong work,
+         CORBA::Short importance) override;
 
   virtual void post_work (int guid,
         int importance);
 
   void dump_stats ();
 
-  virtual void shutdown ();
+  void shutdown () override;
 
   int guid ();
 

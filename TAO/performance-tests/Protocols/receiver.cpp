@@ -59,33 +59,33 @@ public:
   test_i (CORBA::ORB_ptr orb,
           PortableServer::POA_ptr poa);
 
-  ~test_i ();
+  ~test_i () override;
 
   void start_test (CORBA::Long session_id,
                    char const *protocol,
                    CORBA::ULong invocation_rate,
                    CORBA::ULong message_size,
-                   CORBA::ULong iterations);
+                   CORBA::ULong iterations) override;
 
-  void end_test ();
+  void end_test () override;
 
-  void oneway_sync ();
+  void oneway_sync () override;
 
-  void twoway_sync ();
+  void twoway_sync () override;
 
   void oneway_method (CORBA::Long session_id,
                       CORBA::ULong iteration,
-                      ::test::octets const &payload);
+                      ::test::octets const &payload) override;
 
   void twoway_method (CORBA::Long &session_id,
                       CORBA::ULong &iteration,
-                      ::test::octets &payload);
+                      ::test::octets &payload) override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  void shutdown ();
+  void shutdown () override;
   //FUZZ: enable check_for_lack_ACE_OS
 
-  PortableServer::POA_ptr _default_POA ();
+  PortableServer::POA_ptr _default_POA () override;
 
 private:
   CORBA::ORB_var orb_;

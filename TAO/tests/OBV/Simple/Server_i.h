@@ -19,11 +19,11 @@ public:
   Checkpoint_i ();
 
   /// Destructor.
-  ~Checkpoint_i ();
+  ~Checkpoint_i () override;
 
-  virtual void put_event (Event * e);
+  void put_event (Event * e) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
   /// Set the ORB pointer.
   void orb (CORBA::ORB_ptr o);

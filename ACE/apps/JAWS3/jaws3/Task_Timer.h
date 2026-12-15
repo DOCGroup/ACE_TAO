@@ -38,7 +38,7 @@ public:
                                , void *act = 0
                                );
 
-  void cancel_timer (long timer_id);
+  void cancel_timer (long timer_id) override;
   // NOTE: Cancelling the timer causes handle_close to be called, but
   // not handle_timeout (of couse, I mean in the ACE_Event_Handler that
   // is being used as the timer helper).

@@ -78,16 +78,16 @@ namespace ACE
                                        u_short port);
                     virtual ~INetConnectionKey ();
 
-                    virtual u_long hash () const;
+                    u_long hash () const override;
 
-                    virtual ConnectionKey* duplicate () const;
+                    ConnectionKey* duplicate () const override;
 
                     ACE_CString const& host () const;
 
                     u_short port () const;
 
                   protected:
-                    virtual bool equal (ConnectionKey const& key) const;
+                    bool equal (ConnectionKey const& key) const override;
 
                   private:
                     ACE_CString host_;

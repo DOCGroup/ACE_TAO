@@ -101,33 +101,33 @@ public:
 
   ACE_MT_MEM_IO ();
 
-  virtual ~ACE_MT_MEM_IO ();
+  ~ACE_MT_MEM_IO () override;
 
   /**
    * Initialize the MEM_SAP object.
    */
-  virtual int init (ACE_HANDLE handle,
-                    ACE_TCHAR const *name,
-                    MALLOC_OPTIONS *options);
+  int init (ACE_HANDLE handle,
+            ACE_TCHAR const *name,
+            MALLOC_OPTIONS *options) override;
 
-  int fini ();
+  int fini () override;
 
   /**
    * Fetch location of next available data into @c recv_buffer_.
    * As this operation read the address of the data off the socket
    * using ACE::recv, @a timeout only applies to ACE::recv.
    */
-  virtual ssize_t recv_buf (ACE_MEM_SAP_Node *&buf,
-                            int flags,
-                            ACE_Time_Value const *timeout);
+  ssize_t recv_buf (ACE_MEM_SAP_Node *&buf,
+                    int flags,
+                    ACE_Time_Value const *timeout) override;
 
   /**
    * Wait to to @a timeout amount of time to send @a buf.  If @c send
    * times out a -1 is returned with @c errno == ETIME.  If it succeeds
    * the number of bytes sent is returned.  */
-  virtual ssize_t send_buf (ACE_MEM_SAP_Node *buf,
-                            int flags,
-                            ACE_Time_Value const *timeout);
+  ssize_t send_buf (ACE_MEM_SAP_Node *buf,
+                    int flags,
+                    ACE_Time_Value const *timeout) override;
 
 private:
   Channel recv_channel_;

@@ -49,9 +49,9 @@ public:
                     Web_Server::Callback_ptr callback);
 
   /// The callback for this reply handler.
-  virtual void next_chunk ();
+  void next_chunk () override;
 
-  virtual void next_chunk_excep (::Messaging::ExceptionHolder *);
+  void next_chunk_excep (::Messaging::ExceptionHolder *) override;
 
   /// Activate this Reply Handler and begin sending file chunks asynchronously.
   void run ();
@@ -59,7 +59,7 @@ public:
 private:
   /// Destructor (private to ensure that Callback_Handler is allocated
   /// on the heap).
-  ~Callback_Handler ();
+  ~Callback_Handler () override;
 
   /// Open the file to be uploaded to the client callback.
   void open_file ();

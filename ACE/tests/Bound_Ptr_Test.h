@@ -44,10 +44,10 @@ public:
   Scheduler ();
 
   /// Initializer.
-  virtual int open (void *args = 0);
+  int open (void *args = 0) override;
 
   /// Terminator.
-  virtual int close (u_long flags = 0);
+  int close (u_long flags = 0) override;
 
   virtual ~Scheduler ();
 
@@ -60,7 +60,7 @@ public:
 protected:
   /// Runs the Scheduler's event loop, which dequeues method requests
   /// and dispatches them.
-  virtual int svc ();
+  int svc () override;
 
 private:
   // = These are the <Scheduler> implementation details.

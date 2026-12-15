@@ -11,12 +11,12 @@ public:
                  CORBA::ORB_ptr orb);
 
   void CreateExtra (CORBA::ULong length,
-                    ServerSequence_out seq);
+                    ServerSequence_out seq) override;
 
-  void DeleteExtra (ServerSequence const &seq);
+  void DeleteExtra (ServerSequence const &seq) override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  void shutdown ();
+  void shutdown () override;
   //FUZZ: enable check_for_lack_ACE_OS
 
 private:

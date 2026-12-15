@@ -10,9 +10,9 @@ class bogus
 {
 public:
   bogus ();
-  virtual ~bogus ();
+  ~bogus () override;
 
-  virtual void noop ();
+  void noop () override;
 };
 
 #include /**/ "ace/post.h"

@@ -36,10 +36,10 @@ public:
   Airplane_i ();
 
   /// Destructor
-  ~Airplane_i ();
+  ~Airplane_i () override;
 
   /// Returns a random plane.
-  virtual char *get_plane ();
+  char *get_plane () override;
 };
 
 #endif /* AIRPLANE_I_H */

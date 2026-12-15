@@ -73,7 +73,7 @@ namespace TAO
 
       /// Only used when the handler is turned into an active object by
       /// calling @c activate.  This serves as the event loop in such cases.
-      virtual int svc ();
+      int svc () override;
       /// @}
 #endif /* 0 */
 
@@ -96,8 +96,8 @@ namespace TAO
       ///Set the Diff-Serv codepoint if the Policy dicates the setting of
       ///Network Priority This method is a no-op, but implemented to
       ///satisfy the base class interface.
-      int set_dscp_codepoint (CORBA::Boolean set_network_priority);
-      int set_dscp_codepoint (CORBA::Long dscp);
+      int set_dscp_codepoint (CORBA::Boolean set_network_priority) override;
+      int set_dscp_codepoint (CORBA::Long dscp) override;
 
       /// @name TAO_Connection_Handler overloads
       /// @{

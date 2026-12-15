@@ -54,7 +54,7 @@ public:
                 int niterations);
 
   /// The thread entry point.
-  virtual int svc ();
+  int svc () override;
 
 private:
   void perform_iteration (unsigned int *seed,

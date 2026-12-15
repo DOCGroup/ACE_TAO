@@ -27,13 +27,13 @@ public:
   ~PP_Test_i ();
 
   /// Test a oneway call.
-  virtual void send_oneway ();
+  void send_oneway () override;
 
   /// Test a twoway call.
-  virtual void send_void ();
+  void send_void () override;
 
   /// Shutdown routine.
-  virtual void shutdown ();
+  void shutdown () override;
 
 protected:
   /// Keep a pointer to the ORB so we can shut it down.
@@ -57,7 +57,7 @@ public:
   ~Pluggable_Test_Factory_i ();
 
   /// Make a Pluggable Test object.
-  virtual Pluggable_Test_ptr make_pluggable_test ();
+  Pluggable_Test_ptr make_pluggable_test () override;
 
 private:
   PP_Test_i my_pluggable_test_;

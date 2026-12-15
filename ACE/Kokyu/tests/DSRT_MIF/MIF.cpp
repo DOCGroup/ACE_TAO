@@ -56,7 +56,7 @@ public:
      exec_duration_ (exec_duration)
   {}
 
-  int svc ();
+  int svc () override;
 
  private:
   ACE_Barrier& barrier_;

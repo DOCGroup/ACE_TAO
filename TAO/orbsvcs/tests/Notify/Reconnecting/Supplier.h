@@ -17,29 +17,29 @@ class Supplier_Main;
 
 class StructuredPushSupplier_i : public virtual POA_CosNotifyComm::StructuredPushSupplier
 {
-  virtual void subscription_change (
+  void subscription_change (
       CosNotification::EventTypeSeq const & added,
-      CosNotification::EventTypeSeq const & removed);
+      CosNotification::EventTypeSeq const & removed) override;
 
-  virtual void disconnect_structured_push_supplier ();
+  void disconnect_structured_push_supplier () override;
 };
 
 class SequencePushSupplier_i : public virtual POA_CosNotifyComm::SequencePushSupplier
 {
-  virtual void subscription_change (
+  void subscription_change (
       CosNotification::EventTypeSeq const & added,
-      CosNotification::EventTypeSeq const & removed);
+      CosNotification::EventTypeSeq const & removed) override;
 
-  virtual void disconnect_sequence_push_supplier ();
+  void disconnect_sequence_push_supplier () override;
 };
 
 class AnyPushSupplier_i : public virtual POA_CosNotifyComm::PushSupplier
 {
-  virtual void subscription_change (
+  void subscription_change (
       const CosNotification::EventTypeSeq & added,
-      const CosNotification::EventTypeSeq & removed);
+      const CosNotification::EventTypeSeq & removed) override;
 
-  virtual void disconnect_push_supplier ();
+  void disconnect_push_supplier () override;
 };
 
 class ReconnectionCallback_i : public virtual POA_NotifyExt::ReconnectionCallback
@@ -47,7 +47,7 @@ class ReconnectionCallback_i : public virtual POA_NotifyExt::ReconnectionCallbac
 public:
   ReconnectionCallback_i (Supplier_Main & supplier_main);
 
-  virtual ~ReconnectionCallback_i ();
+  ~ReconnectionCallback_i () override;
 
   void init (
     PortableServer::POA_ptr poa,
@@ -57,9 +57,9 @@ public:
 
   size_t reconnect_count () const;
 
-  virtual void reconnect (CORBA::Object_ptr reconnection);
+  void reconnect (CORBA::Object_ptr reconnection) override;
 
-  virtual CORBA::Boolean is_alive ();
+  CORBA::Boolean is_alive () override;
 
 private:
   Supplier_Main & supplier_main_;

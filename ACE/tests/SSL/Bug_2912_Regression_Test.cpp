@@ -95,7 +95,7 @@ using Client_Proactor_Singleton = ACE_Singleton<Client_Proactor, ACE_SYNCH_RECUR
 class Client_Proactor_Task : public ACE_Task_Base
 {
 public:
-  virtual int svc ();
+  int svc () override;
 };
 
 using Client_Proactor_Task_Singleton = ACE_Singleton<Client_Proactor_Task, ACE_SYNCH_RECURSIVE_MUTEX>;
@@ -122,7 +122,7 @@ using Server_Proactor_Singleton = ACE_Singleton<Server_Proactor, ACE_SYNCH_RECUR
 class Server_Proactor_Task : public ACE_Task_Base
 {
 public:
-  virtual int svc ();
+  int svc () override;
 };
 
 using Server_Proactor_Task_Singleton = ACE_Singleton<Server_Proactor_Task, ACE_SYNCH_RECURSIVE_MUTEX>;
@@ -237,19 +237,19 @@ class Server_Service_Handler : public ACE_Service_Handler
 public:
   Server_Service_Handler ();
 
-  virtual ~Server_Service_Handler ();
+  ~Server_Service_Handler () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  virtual void open (ACE_HANDLE h, ACE_Message_Block&);
+  void open (ACE_HANDLE h, ACE_Message_Block&) override;
   //FUZZ: enable check_for_lack_ACE_OS
 
-  virtual void handle_read_stream (
-    const ACE_Asynch_Read_Stream::Result &result);
+  void handle_read_stream (
+    const ACE_Asynch_Read_Stream::Result &result) override;
 
-  virtual void handle_write_stream (
-    const ACE_Asynch_Write_Stream::Result &result);
+  void handle_write_stream (
+    const ACE_Asynch_Write_Stream::Result &result) override;
 
-  virtual void handle_wakeup ();
+  void handle_wakeup () override;
 
   void cancel_and_close ();
 
@@ -540,20 +540,20 @@ class Acceptor : public ACE_Asynch_Acceptor<Server_Service_Handler>
 public:
   Acceptor ();
 
-  virtual ~Acceptor ();
+  ~Acceptor () override;
 
-  virtual int cancel ();
+  int cancel () override;
 
   virtual int validate_connection (const ACE_Asynch_Accept::Result& result,
     const ACE_INET_Addr &remote, const ACE_INET_Addr& local);
 
-  virtual Server_Service_Handler *make_handler ();
+  Server_Service_Handler *make_handler () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
   virtual int accept (size_t bytes_to_read = 0, const void *act = 0);
   //FUZZ: enable check_for_lack_ACE_OS
 
-  virtual void handle_accept (const ACE_Asynch_Accept::Result &result);
+  void handle_accept (const ACE_Asynch_Accept::Result &result) override;
 
   int safe_to_delete () const;
 
@@ -673,19 +673,19 @@ class Client_Service_Handler : public ACE_Service_Handler
 public:
   Client_Service_Handler ();
 
-  virtual ~Client_Service_Handler ();
+  ~Client_Service_Handler () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  virtual void open (ACE_HANDLE h, ACE_Message_Block&);
+  void open (ACE_HANDLE h, ACE_Message_Block&) override;
   //FUZZ: enable check_for_lack_ACE_OS
 
-  virtual void handle_read_stream (
-    const ACE_Asynch_Read_Stream::Result &result);
+  void handle_read_stream (
+    const ACE_Asynch_Read_Stream::Result &result) override;
 
-  virtual void handle_write_stream (
-    const ACE_Asynch_Write_Stream::Result &result);
+  void handle_write_stream (
+    const ACE_Asynch_Write_Stream::Result &result) override;
 
-  virtual void handle_wakeup ();
+  void handle_wakeup () override;
 
   void cancel_and_close ();
 
@@ -1016,7 +1016,7 @@ class Connector : public ACE_Asynch_Connector<Client_Service_Handler>
 public:
   Connector ();
 
-  virtual ~Connector ();
+  ~Connector () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
   virtual int connect (
@@ -1027,19 +1027,19 @@ public:
     const void *act = 0);
   //FUZZ: enable check_for_lack_ACE_OS
 
-  virtual int validate_connection (
+  int validate_connection (
     const ACE_Asynch_Connect::Result& result,
     const ACE_INET_Addr &remote,
-    const ACE_INET_Addr& local);
+    const ACE_INET_Addr& local) override;
 
   int safe_to_delete () const;
 
   void prepare_for_connection (Client_Service_Handler *service_handler);
 
 protected:
-  virtual void handle_connect (const ACE_Asynch_Connect::Result &result);
+  void handle_connect (const ACE_Asynch_Connect::Result &result) override;
 
-  virtual Client_Service_Handler* make_handler ();
+  Client_Service_Handler* make_handler () override;
 
   mutable ACE_SYNCH_RECURSIVE_MUTEX  mtx_;
   Client_Service_Handler *service_handler_;

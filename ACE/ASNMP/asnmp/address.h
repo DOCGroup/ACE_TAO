@@ -92,7 +92,7 @@ class  ASNMP_Export Address: public  SnmpSyntax
 {
 public:
    /// allow destruction of derived classes
-   virtual ~Address();
+   ~Address() override;
 
    /// overloaded equivlence operator, are two addresses equal?
    friend ASNMP_Export bool operator==( Address const &lhs,Address const &rhs);
@@ -134,28 +134,28 @@ public:
    virtual operator char const *() const = 0;
 
   /// verify the is the address object constructed ok
-  virtual int valid() const;
+  int valid() const override;
 
   /// return a suitable buffer to contain the address
   virtual void to_octet(OctetStr& octet) const = 0;
 
   /// (pure virtual) syntax type
-  virtual SmiUINT32 get_syntax() = 0;
+  SmiUINT32 get_syntax() override = 0;
 
   /// for non const [], allows reading and writing
   unsigned char& operator[]( const int position);
 
   /// get a printable ASCII value
-  virtual char const *to_string() = 0;
+  char const *to_string() override = 0;
 
   /// create a new instance of this Value
-  virtual SnmpSyntax *clone() const = 0;
+  SnmpSyntax *clone() const override = 0;
 
   /// return the type of address
   virtual addr_type get_type() const = 0;
 
   /// overloaded assignment operator
-  virtual SnmpSyntax& operator=( SnmpSyntax &val) = 0;
+  SnmpSyntax& operator=( SnmpSyntax &val) override = 0;
 
   /// return a hash key
   virtual unsigned int hashFunction() const { return 0;};
@@ -198,10 +198,10 @@ public:
   IpAddress( GenAddress const &genaddr);
 
   /// destructor (ensure that SnmpSyntax::~SnmpSyntax() is overridden)
-  ~IpAddress();
+  ~IpAddress() override;
 
   /// copy an instance of this Value
-  SnmpSyntax& operator=( SnmpSyntax &val);
+  SnmpSyntax& operator=( SnmpSyntax &val) override;
 
   /// assignment to another IpAddress object overloaded
   IpAddress& operator=( IpAddress const &ipaddress);
@@ -209,14 +209,14 @@ public:
   // TODO: add ability to set addr given long
 
   /// create a new instance of this Value
-  SnmpSyntax *clone() const;
+  SnmpSyntax *clone() const override;
 
   /// return the DNS Fully Qualified Domain Name (host.domain)
   /// on failure returns dotted_quad string
   char const *resolve_hostname(int& was_found);
 
   /// return string representation of object (dotted quad returned)
-  virtual char const *to_string() ;
+  char const *to_string() override;
 
   /// const char * operator overloaded for streaming output
   virtual operator char const *() const;
@@ -226,10 +226,10 @@ public:
   void mask( IpAddress const& ipaddr);
 
   /// return the type
-  virtual addr_type get_type() const;
+  addr_type get_type() const override;
 
   /// syntax type
-  virtual SmiUINT32 get_syntax();
+  SmiUINT32 get_syntax() override;
 
   /// is this the loopback address? 127.0.0.1/loopback/1.0.0.127.in-addr.arpa
   int is_loopback() const;
@@ -244,7 +244,7 @@ public:
   int is_private() const;
 
   /// convert address into octet string format in network byte order
-  virtual void to_octet(OctetStr& octet) const;
+  void to_octet(OctetStr& octet) const override;
 
 protected:
   char output_buffer[MAX_DISPLAY_SZ];           // output buffer
@@ -257,11 +257,11 @@ protected:
 
   /// redefined parse address
   /// specific to IP addresses
-  virtual int parse_address( char const *inaddr);
+  int parse_address( char const *inaddr) override;
 
   /// redefined format output
   /// specific to IP addresses
-  virtual void format_output();
+  void format_output() override;
 
   /// parse a dotted string
   int parse_dotted_ipstring( char const *inaddr);
@@ -333,22 +333,22 @@ public:
   UdpAddress( IpAddress const &ipaddr);
 
   /// destructor
-  ~UdpAddress();
+  ~UdpAddress() override;
 
   /// syntax type
-  SmiUINT32 get_syntax();
+  SmiUINT32 get_syntax() override;
 
   /// copy an instance of this Value
-  SnmpSyntax& operator=( SnmpSyntax &val);
+  SnmpSyntax& operator=( SnmpSyntax &val) override;
 
   /// assignment to another IpAddress object overloaded
   UdpAddress& operator=( UdpAddress const &udpaddr);
 
   /// create a new instance of this Value
-  SnmpSyntax *clone() const;
+  SnmpSyntax *clone() const override;
 
   /// output in the form of address:port
-  virtual char const *to_string() ;
+  char const *to_string() override;
 
   /// const char * operator overloaded for streaming output
   virtual operator char const *() const;
@@ -360,7 +360,7 @@ public:
   unsigned short get_port() const;
 
   /// return the type
-  virtual addr_type get_type() const;
+  addr_type get_type() const override;
 
 protected:
   /// output buffer
@@ -368,11 +368,11 @@ protected:
 
   /// redefined parse address
   /// specific to IP addresses
-  virtual int parse_address( char const *inaddr);
+  int parse_address( char const *inaddr) override;
 
   /// redefined format output
   /// specific to IP addresses
-  virtual void format_output();
+  void format_output() override;
 };
 /**
  * @class MacAddress
@@ -394,44 +394,44 @@ public:
   MacAddress( GenAddress const &genaddr);
 
   /// destructor
-  ~MacAddress();
+  ~MacAddress() override;
 
   /// syntax type
-  SmiUINT32 get_syntax();
+  SmiUINT32 get_syntax() override;
 
   /// copy an instance of this Value
-  SnmpSyntax& operator=( SnmpSyntax &val);
+  SnmpSyntax& operator=( SnmpSyntax &val) override;
 
   /// assignment to another IpAddress object overloaded
   MacAddress& operator=( MacAddress const &macaddress);
 
   /// create a new instance of this Value
-  SnmpSyntax *clone() const;
+  SnmpSyntax *clone() const override;
 
   /// create a string to internal class storage representing object
-  virtual char const *to_string();
+  char const *to_string() override;
 
   /// const char * operator overloaded for streaming output
   virtual operator char const *() const;
 
   /// return the type
-  virtual addr_type get_type() const;
+  addr_type get_type() const override;
 
   /// return a hash key
-  unsigned int hashFunction() const;
+  unsigned int hashFunction() const override;
 
   /// return byte array of the mac address
-  virtual void to_octet(OctetStr& octet) const;
+  void to_octet(OctetStr& octet) const override;
 
 protected:
   /// output buffer containing string representation of object
   char output_buffer[MAX_DISPLAY_SZ];
 
   /// redefined parse address for macs
-  virtual int parse_address( char const *inaddr);
+  int parse_address( char const *inaddr) override;
 
   /// redefined format output for MACs
-  virtual void format_output();
+  void format_output() override;
 };
 /**
  * @class NetbiosAddress
@@ -454,9 +454,9 @@ public:
    /// construct with a GenAddress
    NetbiosAddress( GenAddress const& genaddr);
 
-   ~NetbiosAddress();
+   ~NetbiosAddress() override;
 
-   virtual char const *to_string();
+   char const *to_string() override;
 
    NetbiosAddress& operator=( NetbiosAddress const &nbaddr);
 
@@ -470,25 +470,25 @@ public:
    virtual operator char const *() const;
 
    /// syntax type
-   virtual SmiUINT32 get_syntax();
+   SmiUINT32 get_syntax() override;
 
    /// copy an instance of this Value
-   SnmpSyntax& operator=( SnmpSyntax &val);
+   SnmpSyntax& operator=( SnmpSyntax &val) override;
 
    /// create a new instance of this Value
-   SnmpSyntax *clone() const;
+   SnmpSyntax *clone() const override;
 
    /// output byte buffer containing netbios name
-   virtual void to_octet(OctetStr& octet) const;
+   void to_octet(OctetStr& octet) const override;
 
 protected:
   void InitNBAddr(char const *inaddr);
   char output_buffer[MAX_DISPLAY_SZ];
 
   /// output buffer to hold string representation
-  virtual void format_output();
-  virtual int parse_address( char const  *inaddr);
-  virtual addr_type get_type() const;
+  void format_output() override;
+  int parse_address( char const  *inaddr) override;
+  addr_type get_type() const override;
 };
 /**
  * @class DecNetAddress
@@ -508,31 +508,31 @@ public:
   /// construct with a GenAddress
   DecNetAddress( GenAddress const& genaddr);
 
-  ~DecNetAddress();
+  ~DecNetAddress() override;
 
-  virtual char const *to_string();
+  char const *to_string() override;
 
   DecNetAddress& operator=( DecNetAddress const &decaddr);
 
   /// convert address into octet string format 2 bytes of decnet address
-  virtual void to_octet(OctetStr& octet) const;
+  void to_octet(OctetStr& octet) const override;
 
   /// const char * operator overloaded for streaming output
   virtual operator char const *() const;
 
   /// syntax type
-  virtual SmiUINT32 get_syntax();
+  SmiUINT32 get_syntax() override;
 
   /// copy an instance of this Value
-  SnmpSyntax& operator=( SnmpSyntax &val);
+  SnmpSyntax& operator=( SnmpSyntax &val) override;
 
   /// create a new instance of this Value
-  SnmpSyntax *clone() const;
+  SnmpSyntax *clone() const override;
 
 protected:
-  virtual int parse_address( char const *inaddr);
-  virtual addr_type get_type() const;
-  virtual void format_output();
+  int parse_address( char const *inaddr) override;
+  addr_type get_type() const override;
+  void format_output() override;
   char output_buffer[MAX_DISPLAY_SZ];
 };
 /**
@@ -553,14 +553,14 @@ public:
   /// construct with a GenAddress
   AppleTalkAddress( GenAddress const& genaddr);
 
-  ~AppleTalkAddress();
+  ~AppleTalkAddress() override;
 
-  virtual char const *to_string();
+  char const *to_string() override;
 
   AppleTalkAddress& operator=( AppleTalkAddress const &atkaddr);
 
   /// convert address into octet string format 3 bytes of atk address
-  virtual void to_octet(OctetStr& octet) const;
+  void to_octet(OctetStr& octet) const override;
 
   /// get the host part of the address
   char get_host_address() const;
@@ -578,18 +578,18 @@ public:
   virtual operator char const *() const;
 
   /// syntax type
-  virtual SmiUINT32 get_syntax();
+  SmiUINT32 get_syntax() override;
 
   /// copy an instance of this Value
-  SnmpSyntax& operator=( SnmpSyntax &val);
+  SnmpSyntax& operator=( SnmpSyntax &val) override;
 
   /// create a new instance of this Value
-  SnmpSyntax *clone() const;
+  SnmpSyntax *clone() const override;
 
 private:
-  virtual int parse_address( char const *inaddr);
-  virtual addr_type get_type() const;
-  virtual void format_output();
+  int parse_address( char const *inaddr) override;
+  addr_type get_type() const override;
+  void format_output() override;
   char output_buffer[MAX_DISPLAY_SZ];
 };
 /**
@@ -611,13 +611,13 @@ public:
   IpxAddress( GenAddress const &genaddr);
 
   /// destructor
-  ~IpxAddress();
+  ~IpxAddress() override;
 
   /// syntax type
-  virtual SmiUINT32 get_syntax();
+  SmiUINT32 get_syntax() override;
 
   /// copy an instance of this Value
-  SnmpSyntax& operator=( SnmpSyntax &val);
+  SnmpSyntax& operator=( SnmpSyntax &val) override;
 
   /// assignment to another IpxAddress object overloaded
   IpxAddress& operator=( IpxAddress const &ipxaddress);
@@ -626,19 +626,19 @@ public:
   int get_hostid( MacAddress& mac);
 
   /// create a new instance of this Value
-  SnmpSyntax *clone() const;
+  SnmpSyntax *clone() const override;
 
   /// create string represtation of object value
-  virtual char const *to_string();
+  char const *to_string() override;
 
   /// const char * operator overloaded for streaming output
   virtual operator char const *() const;
 
   /// return the type
-  virtual addr_type get_type() const;
+  addr_type get_type() const override;
 
   /// return byte sequence containing ipx address
-  virtual void to_octet(OctetStr& octet) const;
+  void to_octet(OctetStr& octet) const override;
 
 protected:
   /// ipx format separator {:,/}
@@ -648,11 +648,11 @@ protected:
   char output_buffer[MAX_DISPLAY_SZ];
 
   /// redefined parse address for ipx strings
-  virtual int parse_address( char const  *inaddr);
+  int parse_address( char const  *inaddr) override;
 
   /// redefined format output for ipx strings
   /// uses same separator as when constructed
-  virtual void format_output();
+  void format_output() override;
 };
 /**
  * @class IpxSockAddress
@@ -676,19 +676,19 @@ public:
   IpxSockAddress( IpxAddress const &ipxaddr);
 
   /// destructor
-  ~IpxSockAddress();
+  ~IpxSockAddress() override;
 
   /// syntax type
-  virtual SmiUINT32 get_syntax();
+  SmiUINT32 get_syntax() override;
 
   /// copy an instance of this Value
-  SnmpSyntax& operator=( SnmpSyntax &val);
+  SnmpSyntax& operator=( SnmpSyntax &val) override;
 
   /// assignment to another IpxAddress object overloaded
   IpxSockAddress& operator=( IpxSockAddress const &ipxaddr);
 
   /// create a new instance of this Value
-  SnmpSyntax *clone() const;
+  SnmpSyntax *clone() const override;
 
   /// set the socket number
   void set_socket( const unsigned short s);
@@ -697,24 +697,24 @@ public:
   unsigned short get_socket() const;
 
   /// create string representation of object value
-  virtual char const *to_string();
+  char const *to_string() override;
 
   /// const char * operator overloaded for streaming output
   virtual operator char const *() const;
 
   /// return the type
-  virtual addr_type get_type() const;
+  addr_type get_type() const override;
 
 protected:
   /// output buffer to hold string representation of object
   char output_buffer[MAX_DISPLAY_SZ];
 
   /// redefined parse address for ipx strings
-  virtual int parse_address( char const  *inaddr);
+  int parse_address( char const  *inaddr) override;
 
   /// redefined format output
   /// specific to IP addresses
-  virtual void format_output();
+  void format_output() override;
 };
 /**
  * @class GenAddress
@@ -735,31 +735,31 @@ public:
   GenAddress( GenAddress const &addr);
 
   /// destructor
-  ~GenAddress();
+  ~GenAddress() override;
 
   /// get the snmp syntax of the contained address
-  SmiUINT32 get_syntax();
+  SmiUINT32 get_syntax() override;
 
   /// create a new instance of this Value
-  SnmpSyntax *clone() const;
+  SnmpSyntax *clone() const override;
 
   /// assignment of a GenAddress
   GenAddress& operator=( GenAddress const &addr);
 
   /// copy an instance of this Value
-  SnmpSyntax& operator=( SnmpSyntax &val);
+  SnmpSyntax& operator=( SnmpSyntax &val) override;
 
   /// string representation of object value
-  virtual char const *to_string();
+  char const *to_string() override;
 
   /// const char * operator overloaded for streaming output
   virtual operator char const *() const;
 
   /// return the type
-  virtual addr_type get_type() const;
+  addr_type get_type() const override;
 
   /// return the address as a octet sequence
-  virtual void to_octet(OctetStr& octet) const;
+  void to_octet(OctetStr& octet) const override;
 
 protected:
   /// pointer to a a concrete address
@@ -769,10 +769,10 @@ protected:
   char output_buffer[MAX_DISPLAY_SZ];
 
   /// redefined parse address for macs
-  virtual int parse_address( char const *addr);
+  int parse_address( char const *addr) override;
 
   /// format output for a generic address
-  virtual void format_output();
+  void format_output() override;
 
   /// initialize smi data structure
   void init_smi();

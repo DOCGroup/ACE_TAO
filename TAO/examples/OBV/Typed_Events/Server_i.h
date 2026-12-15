@@ -17,17 +17,17 @@ public:
   Checkpoint_i ();
 
   /// Destructor.
-  ~Checkpoint_i ();
+  ~Checkpoint_i () override;
 
   virtual void put_event (
         Event * e
   );
 
-  virtual Event_List * get_critical_events (
-  );
+  Event_List * get_critical_events (
+  ) override;
 
   /// Shutdown the server.
-  virtual void shutdown ();
+  void shutdown () override;
 
   /// Set the ORB pointer.
   void orb (CORBA::ORB_ptr o);

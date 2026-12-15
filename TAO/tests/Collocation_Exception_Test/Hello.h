@@ -19,15 +19,15 @@ public:
          ACE_thread_t thr_id);
 
   // = The skeleton methods
-  virtual char * get_string ();
+  char * get_string () override;
 
-  virtual void system_exception_test ();
+  void system_exception_test () override;
 
-  virtual void user_exception_expected ();
+  void user_exception_expected () override;
 
-  virtual void user_exception_not_expected ();
+  void user_exception_not_expected () override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   void throw_internal_b ();

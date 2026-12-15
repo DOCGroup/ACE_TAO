@@ -8,7 +8,7 @@ class corbaname_Status_i : public POA_corbaname::Status {
 public:
   corbaname_Status_i ();
 
-  CORBA::Boolean print_status ();
+  CORBA::Boolean print_status () override;
 };
 
 #endif /* STATUS_I_H */

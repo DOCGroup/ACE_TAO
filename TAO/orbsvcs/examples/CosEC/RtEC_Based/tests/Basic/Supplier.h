@@ -38,7 +38,7 @@ public:
   void send_event (CORBA::Any const &data);
 
   /// The POA_CosEventComm::PushSupplier method.
-  virtual void disconnect_push_supplier ();
+  void disconnect_push_supplier () override;
 
 private:
   /// We talk to the EC using this proxy.

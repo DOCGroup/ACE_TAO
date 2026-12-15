@@ -38,10 +38,10 @@ namespace ACE
     public:
       Filter_Factory ();
 
-      ~Filter_Factory ();
+      ~Filter_Factory () override;
 
       /// Initialization hook.
-      virtual int init (int argc, ACE_TCHAR *argv[]);
+      int init (int argc, ACE_TCHAR *argv[]) override;
 
       //
       static Filter *get_filter (int inside);

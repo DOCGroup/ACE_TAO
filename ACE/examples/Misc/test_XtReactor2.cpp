@@ -13,9 +13,9 @@
 class Stdin : public ACE_Event_Handler
 {
 public:
-  ACE_HANDLE get_handle () const { return ACE_STDIN; }
+  ACE_HANDLE get_handle () const override { return ACE_STDIN; }
 
-  int handle_input (ACE_HANDLE)
+  int handle_input (ACE_HANDLE) override
   {
     char c;
     if (ACE_OS::read (ACE_STDIN, &c, 1)==1)
@@ -26,7 +26,7 @@ public:
   }
 
   int handle_timeout (ACE_Time_Value const &tv,
-                      void const *)
+                      void const *) override
   {
     ACE_DEBUG ((LM_DEBUG,
                 "Timeout! %f\n",

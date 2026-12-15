@@ -27,8 +27,8 @@ class JAWS_Export JAWS_Pipeline : public JAWS_Pipeline_Task
 public:
   JAWS_Pipeline ();
 
-  virtual int open (void * = 0);
-  virtual int close (u_long = 0);
+  int open (void * = 0) override;
+  int close (u_long = 0) override;
 };
 
 #endif /* !defined (JAWS_PIPELINE_H) */

@@ -19,11 +19,11 @@ class CSD_TP_Foo_C_Export Foo_C_cust_op4 : public TAO::CSD::TP_Custom_Request_Op
 {
 public:
   Foo_C_cust_op4(Foo_C_i* servant, long arg);
-  virtual ~Foo_C_cust_op4();
+  ~Foo_C_cust_op4() override;
 
 protected:
-  virtual void execute_i();
-  virtual void cancel_i();
+  void execute_i() override;
+  void cancel_i() override;
 
 private:
   long arg_;

@@ -19,26 +19,26 @@ class PushSupplier_impl :
 {
 public:
   PushSupplier_impl(CORBA::ORB_ptr orb);
-  ~PushSupplier_impl();
+  ~PushSupplier_impl() override;
 
   int init(RtecEventChannelAdmin::EventChannel_ptr);
 
-    virtual void  disconnect_push_supplier ();
+    void  disconnect_push_supplier () override;
 private:
   class ReactorTask : public ACE_Task_Base
   {
   public:
     // ctor
     ReactorTask(ACE_Event_Handler* handler) : reactor_(0), handler_(handler){}
-    virtual int svc ();
+    int svc () override;
     // The thread entry point.
 
     ACE_Reactor* reactor_;
     ACE_Event_Handler* handler_;
   };
 
-    virtual int handle_timeout (ACE_Time_Value const &current_time,
-                              void const *act = 0);
+  int handle_timeout (ACE_Time_Value const &current_time,
+                    void const *act = 0) override;
   CORBA::ORB_var orb_;
   CORBA::ULong seq_no_;
   ReactorTask reactor_task_;

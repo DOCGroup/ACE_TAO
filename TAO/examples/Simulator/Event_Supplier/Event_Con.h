@@ -40,7 +40,7 @@ public:
                      char const *my_name);
 
   /// The channel is disconnecting.
-  virtual void disconnect_push_consumer ();
+  void disconnect_push_consumer () override;
 
   // = (not protected to allow short-circuiting) protected:
   /**
@@ -49,7 +49,7 @@ public:
    * disconnects from the channel.  This operation remains public to
    * allow short-circuiting.
    */
-  virtual void push (RtecEventComm::EventSet const &events);
+  void push (RtecEventComm::EventSet const &events) override;
 
 protected:
   /// Disconnect from the Event Service.

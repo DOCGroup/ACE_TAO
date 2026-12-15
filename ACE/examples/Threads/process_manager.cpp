@@ -20,6 +20,7 @@
 #include "ace/Service_Config.h"
 #include "ace/Thread_Manager.h"
 #include "ace/Process_Manager.h"
+#include "ace/Reactor.h"
 #include "ace/Get_Opt.h"
 
 class ExitHandler : public ACE_Event_Handler
@@ -28,12 +29,12 @@ public:
   ExitHandler (char const *name);
 
   /// Called when object is removed from the <ACE_Reactor>.
-  virtual ~ExitHandler ();
-  virtual int handle_exit (ACE_Process *proc);
-  virtual int handle_timeout (ACE_Time_Value const &tv,
-                              void const *arg = 0);
-  virtual int handle_close (ACE_HANDLE handle,
-                            ACE_Reactor_Mask close_mask);
+  ~ExitHandler () override;
+  int handle_exit (ACE_Process *proc) override;
+  int handle_timeout (ACE_Time_Value const &tv,
+                      void const *arg = 0) override;
+  int handle_close (ACE_HANDLE handle,
+                    ACE_Reactor_Mask close_mask) override;
 private:
   char const *name_;
 };

@@ -19,7 +19,7 @@ public:
   Session_Task (Session *session);
 
   /// Thread entry point
-  int svc ();
+  int svc () override;
 
 private:
   /// Reference to the test interface

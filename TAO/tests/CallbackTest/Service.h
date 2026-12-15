@@ -20,7 +20,7 @@ public:
   void dump_results ();
 
   // = The skeleton methods
-  virtual void run_test (Test::Callback_ptr callback);
+  void run_test (Test::Callback_ptr callback) override;
 
 private:
   /// Call the are_you_there callback multiple times.

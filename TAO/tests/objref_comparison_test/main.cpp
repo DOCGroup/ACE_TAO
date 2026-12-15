@@ -23,7 +23,7 @@
 class Foo_Impl : public virtual POA_foo
 {
 public:
-  CORBA::Boolean match_references ();
+  CORBA::Boolean match_references () override;
 
   CORBA::String_var ior_from_main_;
   ACE_Equal_To<const char*> equal_func;
@@ -51,7 +51,7 @@ public:
   }
   virtual ~Server_Task ();
 
-  virtual int svc ();
+  int svc () override;
 private:
   CORBA::ORB_var orb_;
 };

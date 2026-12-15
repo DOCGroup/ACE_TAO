@@ -35,7 +35,7 @@ public:
   ACEXML_ZipCharStream ();
 
   /// Destructor
-  virtual ~ACEXML_ZipCharStream ();
+  ~ACEXML_ZipCharStream () override;
 
   /// Open a file.
   int open (ACEXML_Char const *name);
@@ -44,23 +44,23 @@ public:
    * Returns the available ACEXML_Char in the buffer.  -1
    * if the object is not initialized properly.
    */
-  virtual int available ();
+  int available () override;
 
   /**
    * Close this stream and release all resources used by it.
    */
-  virtual int close ();
+  int close () override;
 
   /**
    * Read the next ACEXML_Char.  Return -1 if we are not able to
    * return an ACEXML_Char, 0 if EOF is reached, or 1 if succeed.
    */
-  virtual int get (ACEXML_Char& ch);
+  int get (ACEXML_Char& ch) override;
 
   /**
    * Read the next batch of ACEXML_Char strings
    */
-  virtual int read (ACEXML_Char *str, size_t len);
+  int read (ACEXML_Char *str, size_t len) override;
 
   /**
    *  Determine the encoding of the file.
@@ -71,22 +71,22 @@ public:
    * Peek the next ACEXML_Char in the CharStream.  Return the
    * character if success, -1 if EOF is reached.
    */
-  virtual int peek ();
+  int peek () override;
 
   /**
    *  Resets the file pointer to the beginning of the stream.
    */
-  virtual void rewind ();
+  void rewind () override;
 
   /*
    * Get the character encoding for a byte stream or URI.
    */
-  virtual ACEXML_Char const *getEncoding ();
+  ACEXML_Char const *getEncoding () override;
 
   /*
    * Get the systemId for the underlying CharStream
    */
-  virtual ACEXML_Char const* getSystemId ();
+  ACEXML_Char const* getSystemId () override;
 
 protected:
   /** Read the next character as a normal character. Return -1 if EOF is

@@ -17,12 +17,12 @@ public:
   Test_i (Terminator &terminator);
 
   //Destructor
-  virtual ~Test_i ();
+  ~Test_i () override;
 
-  virtual CORBA::Boolean send_message (
+  CORBA::Boolean send_message (
     char const * user_name,
     char const * subject,
-    char *& message);
+    char *& message) override;
 
 private:
   int message_count_;

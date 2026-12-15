@@ -23,11 +23,11 @@ public:
   AIO_Input_Handler (AIO_CLD_Acceptor *acc = 0)
     : acceptor_ (acc), mblk_ (0) {}
 
-  virtual ~AIO_Input_Handler ();
+  ~AIO_Input_Handler () override;
 
   // Called by ACE_Asynch_Acceptor when a client connects.
-  virtual void open (ACE_HANDLE new_handle,
-                     ACE_Message_Block &message_block);
+  void open (ACE_HANDLE new_handle,
+             ACE_Message_Block &message_block) override;
 
 protected:
   /// Length of the CDR header.
@@ -39,8 +39,8 @@ protected:
   ACE_Asynch_Read_Stream reader_;
 
   // Handle input from logging clients.
-  virtual void handle_read_stream
-    (ACE_Asynch_Read_Stream::Result const &result);
+  void handle_read_stream
+    (ACE_Asynch_Read_Stream::Result const &result) override;
 };
 
 
@@ -50,18 +50,18 @@ class AIO_Output_Handler
 public:
   AIO_Output_Handler () : can_write_ (0) {}
 
-  virtual ~AIO_Output_Handler ();
+  ~AIO_Output_Handler () override;
 
   // Entry point into the <AIO_Output_Handler>.
-  virtual int put (ACE_Message_Block *, ACE_Time_Value * = 0);
+  int put (ACE_Message_Block *, ACE_Time_Value * = 0) override;
 
   // Hook method called when server connection is established.
-  virtual void open (ACE_HANDLE new_handle,
-                     ACE_Message_Block &message_block);
+  void open (ACE_HANDLE new_handle,
+             ACE_Message_Block &message_block) override;
 
   // A trivial implementation that is needed to suppress compile
   // warnings/errors.
-  virtual int open (void *args)
+  int open (void *args) override
   {
     return ACE_Task<ACE_NULL_SYNCH>::open (args);
   }
@@ -77,12 +77,12 @@ protected:
   void start_write (ACE_Message_Block *mblk = 0);
 
   // Handle disconnects from the logging server.
-  virtual void handle_read_stream
-    (ACE_Asynch_Read_Stream::Result const &result);
+  void handle_read_stream
+    (ACE_Asynch_Read_Stream::Result const &result) override;
 
   // Handle completed write to logging server.
-  virtual void handle_write_stream
-    (ACE_Asynch_Write_Stream::Result const &result);
+  void handle_write_stream
+    (ACE_Asynch_Write_Stream::Result const &result) override;
 };
 
 using OUTPUT_HANDLER = ACE_Unmanaged_Singleton<AIO_Output_Handler, ACE_Null_Mutex>;
@@ -98,7 +98,7 @@ public:
   { open (); }
 
   // Destructor frees the SSL resources.
-  virtual ~AIO_CLD_Connector () {
+  ~AIO_CLD_Connector () override {
     SSL_free (ssl_);
     SSL_CTX_free (ssl_ctx_);
     proactor ()->cancel_timer (*this);
@@ -106,20 +106,20 @@ public:
 
   // Hook method to detect failure and validate peer before
   // opening handler.
-  virtual int validate_connection
+  int validate_connection
     (ACE_Asynch_Connect::Result const& result,
-     ACE_INET_Addr const &remote, ACE_INET_Addr const& local);
+     ACE_INET_Addr const &remote, ACE_INET_Addr const& local) override;
 
   /// Re-establish a connection to the logging server.
   int reconnect () { return connect (remote_addr_); }
 
 protected:
   // Hook method called on timer expiration - retry connect
-  virtual void handle_time_out
-    (ACE_Time_Value const&, void const *);
+  void handle_time_out
+    (ACE_Time_Value const&, void const *) override;
 
   // Template method to create a new handler
-  virtual AIO_Output_Handler *make_handler ()
+  AIO_Output_Handler *make_handler () override
     { return OUTPUT_HANDLER::instance (); }
 
   /// Address at which logging server listens for connections.

@@ -18,12 +18,12 @@ class JAWS_Cached_Allocator : public ACE_New_Allocator
 public:
   JAWS_Cached_Allocator (size_t n_chunks = JAWS_DEFAULT_ALLOCATOR_CHUNKS);
 
-  ~JAWS_Cached_Allocator ();
+  ~JAWS_Cached_Allocator () override;
 
-  void* malloc (size_t);
+  void* malloc (size_t) override;
 
   /// Returns a chunk of memory to the free store.
-  void free (void *);
+  void free (void *) override;
   // return a chunk of memory back to free store.
 
 protected:
@@ -54,12 +54,12 @@ class JAWS_TSS_Cached_Allocator : public ACE_New_Allocator
 public:
   JAWS_TSS_Cached_Allocator (size_t n_chunks = JAWS_DEFAULT_ALLOCATOR_CHUNKS);
 
-  ~JAWS_TSS_Cached_Allocator ();
+  ~JAWS_TSS_Cached_Allocator () override;
 
-  void * malloc (size_t);
+  void * malloc (size_t) override;
 
   /// Returns a chunk of memory to the free store.
-  void free (void *);
+  void free (void *) override;
   // return a chunk of memory back to free store.
 
 protected:

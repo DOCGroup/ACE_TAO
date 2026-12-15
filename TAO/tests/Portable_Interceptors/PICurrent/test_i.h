@@ -30,21 +30,21 @@ public:
           CORBA::ORB_ptr orb);
 
   /// Destructor.
-  ~test_i ();
+  ~test_i () override;
 
   /// Main servant test method.
-  virtual void invoke_me ();
+  void invoke_me () override;
 
   /// No-op method used so that a client request interceptor will be
   /// invoked when invoking this method from the above invoke_me()
   /// method.  Say that 10 times fast. :-)
-  virtual void invoke_you ();
+  void invoke_you () override;
 
   /// Test just a set slot
-  virtual void invoke_we ();
+  void invoke_we () override;
 
   /// Shutdown the ORB.
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   /// Reference to the PICurrent object.

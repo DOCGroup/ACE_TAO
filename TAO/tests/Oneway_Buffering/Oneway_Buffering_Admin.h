@@ -14,15 +14,15 @@ public:
   Oneway_Buffering_Admin (CORBA::ORB_ptr orb);
 
   // = The skeleton methods
-  virtual CORBA::ULong request_count (CORBA::ULong expected_request_count);
+  CORBA::ULong request_count (CORBA::ULong expected_request_count) override;
 
-  virtual CORBA::ULong bytes_received_count (CORBA::ULong expected_bytes_received_count);
+  CORBA::ULong bytes_received_count (CORBA::ULong expected_bytes_received_count) override;
 
-  virtual void request_received (CORBA::ULong payload_length);
+  void request_received (CORBA::ULong payload_length) override;
 
-  virtual void flush ();
+  void flush () override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   /// Use an ORB reference to shutdown the application.

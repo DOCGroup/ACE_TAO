@@ -29,7 +29,7 @@ public:
 
   virtual void run_test () = 0;
 
-  virtual int svc ()
+  int svc () override
   {
     this->barrier_->wait ();
     try
@@ -66,7 +66,7 @@ public:
   {
   }
 
-  virtual void run_test ()
+  void run_test () override
   {
     for (int i = 0; i != this->iterations_; ++i)
       {
@@ -115,7 +115,7 @@ public:
     this->stopped_ = 1;
   }
 
-  virtual void run_test ()
+  void run_test () override
   {
     for (;;)
       {

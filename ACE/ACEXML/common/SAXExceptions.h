@@ -37,25 +37,25 @@ public:
   ACEXML_SAXException (ACEXML_SAXException const &ex);
 
   /// Destructor.
-  virtual ~ACEXML_SAXException ();
+  ~ACEXML_SAXException () override;
 
   /// Throw the exception.
-  virtual void _raise ();
+  void _raise () override;
 
   /// Static narrow operation.
   static ACEXML_SAXException* _downcast (ACEXML_Exception* ex);
 
   /// Return the name of the exception.
-  virtual ACEXML_Char const *id () const;
+  ACEXML_Char const *id () const override;
 
   /// Return the extra message accompanying the exception.
   ACEXML_Char const *message () const;
 
-  virtual ACEXML_Exception *duplicate () const;
+  ACEXML_Exception *duplicate () const override;
 
-  virtual int is_a (ACEXML_Char const *name);
+  int is_a (ACEXML_Char const *name) override;
 
-  virtual void print () const;
+  void print () const override;
 
 protected:
   static ACEXML_Char const * exception_name_;
@@ -85,21 +85,21 @@ public:
   ACEXML_SAXNotSupportedException (ACEXML_Char const* msg);
 
   /// Destructor.
-  virtual ~ACEXML_SAXNotSupportedException ();
+  ~ACEXML_SAXNotSupportedException () override;
 
   /// Throw the exception.
-  virtual void _raise ();
+  void _raise () override;
 
   /// Static narrow operation.
   static ACEXML_SAXNotSupportedException* _downcast (ACEXML_Exception* ex);
 
-  virtual ACEXML_Char const *id () const;
+  ACEXML_Char const *id () const override;
 
-  virtual ACEXML_Exception *duplicate () const;
+  ACEXML_Exception *duplicate () const override;
 
-  virtual int is_a (ACEXML_Char const *name);
+  int is_a (ACEXML_Char const *name) override;
 
-  virtual void print () const;
+  void print () const override;
 
 protected:
   static ACEXML_Char const exception_name_[];
@@ -126,21 +126,21 @@ public:
   ACEXML_SAXNotRecognizedException& operator= (ACEXML_SAXNotRecognizedException const &ex);
 
   /// Destructor.
-  virtual ~ACEXML_SAXNotRecognizedException ();
+  ~ACEXML_SAXNotRecognizedException () override;
 
   /// Throw the exception.
-  virtual void _raise ();
+  void _raise () override;
 
   /// Static narrow operation.
   static ACEXML_SAXNotRecognizedException* _downcast (ACEXML_Exception* ex);
 
-  virtual ACEXML_Char const *id () const;
+  ACEXML_Char const *id () const override;
 
-  virtual ACEXML_Exception *duplicate () const;
+  ACEXML_Exception *duplicate () const override;
 
-  virtual int is_a (ACEXML_Char const *name);
+  int is_a (ACEXML_Char const *name) override;
 
-  virtual void print () const;
+  void print () const override;
 
 protected:
   static ACEXML_Char const exception_name_[];
@@ -167,21 +167,21 @@ public:
   ACEXML_SAXParseException& operator= (ACEXML_SAXParseException const &ex);
 
   /// Destructor.
-  virtual ~ACEXML_SAXParseException ();
+  ~ACEXML_SAXParseException () override;
 
   /// Throw the exception.
-  virtual void _raise ();
+  void _raise () override;
 
   /// Static narrow operation.
   static ACEXML_SAXParseException* _downcast (ACEXML_Exception* ex);
 
-  virtual ACEXML_Char const *id () const;
+  ACEXML_Char const *id () const override;
 
-  virtual ACEXML_Exception *duplicate () const;
+  ACEXML_Exception *duplicate () const override;
 
-  virtual int is_a (ACEXML_Char const *name);
+  int is_a (ACEXML_Char const *name) override;
 
-  virtual void print () const;
+  void print () const override;
 
 protected:
   static ACEXML_Char const exception_name_[];

@@ -25,27 +25,27 @@ public:
   Logger_i (const char* name);
 
   /// destructor
-  virtual ~Logger_i ();
+  ~Logger_i () override;
 
   /// Writes the <log_rec> to the standard output.
-  virtual void log (const Logger::Log_Record &log_rec);
+  void log (const Logger::Log_Record &log_rec) override;
 
   /// Writes the @a log_rec to the standard output with the given
   /// verbosity level
-  virtual void logv (Logger::Log_Record const &log_rec,
-                     Logger::Verbosity_Level verbosity);
+  void logv (Logger::Log_Record const &log_rec,
+             Logger::Verbosity_Level verbosity) override;
 
   /// Writes the <log_rec> to the standard output.
-  virtual void log_twoway (Logger::Log_Record const &log_rec);
+  void log_twoway (Logger::Log_Record const &log_rec) override;
 
   /// Writes the @a log_rec to the standard output with the given
   /// verbosity level
-  virtual void logv_twoway (Logger::Log_Record const &log_rec,
-                            Logger::Verbosity_Level verbosity);
+  void logv_twoway (Logger::Log_Record const &log_rec,
+                    Logger::Verbosity_Level verbosity) override;
 
   /// Sets the verbosity level. Valid values are {VERBOSE, VERBOSE_LITE
   ///  and SILENT}. Defaults to VERBOSE
-   void verbosity (Logger::Verbosity_Level level);
+   void verbosity (Logger::Verbosity_Level level) override;
 
 private:
   /// Converts the IDL defined <Log_Priority> enum type to the
@@ -79,14 +79,14 @@ public:
   Logger_Factory_i ();
 
   /// Destructor.
-  ~Logger_Factory_i ();
+  ~Logger_Factory_i () override;
 
   /**
    * This function returns a logger with name @a name. If @a name is
    * unique, a new logger is created; else, a previously created
    * logger of name @a name is returned
    */
-  virtual Logger_ptr make_logger (char const *name);
+  Logger_ptr make_logger (char const *name) override;
 
 private:
   /**

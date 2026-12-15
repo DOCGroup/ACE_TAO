@@ -51,9 +51,9 @@ public:
    */
   /// @{
   /// Return the name of this Requestinterceptor.
-  virtual char * name ();
+  char * name () override;
 
-  virtual void destroy ();
+  void destroy () override;
   //@}
 
 protected:
