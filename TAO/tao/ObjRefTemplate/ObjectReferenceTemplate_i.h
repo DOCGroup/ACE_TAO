@@ -1,13 +1,11 @@
-//=============================================================================
 /**
  * @file ObjectReferenceTemplate_i.h
  *
- * This is the implementation of the
+ * @brief This is the implementation of the
  * PortableInterceptor::ObjectReferenceTemplate ValueType.
  *
  * @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
 
 #ifndef TAO_OBJECT_REFERENCE_TEMPLATE_I_H
 #define TAO_OBJECT_REFERENCE_TEMPLATE_I_H
@@ -85,7 +83,6 @@ namespace TAO
     //@}
 
   protected:
-    /// Destructor
     /**
      * Protected destructor to enforce proper memory management via
      * reference counting.

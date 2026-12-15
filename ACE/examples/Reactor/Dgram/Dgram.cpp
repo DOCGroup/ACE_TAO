@@ -1,5 +1,5 @@
 /// @file Dgram.cpp
-/// Exercise the @c ACE_SOCK_Dgram wrapper along with the @c ACE_Reactor.
+/// @brief Exercise the @c ACE_SOCK_Dgram wrapper along with the @c ACE_Reactor.
 /// This test simply ping-pongs datagrams back and forth between the
 /// peer1 and peer2 processes. This test can be run in two ways:
 ///

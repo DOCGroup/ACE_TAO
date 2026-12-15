@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    be_visitor_typedef.h
- *
- *  Concrete visitor for the Typedef class
- *
+ *  @file be_visitor_typedef.h
+ *  @brief Concrete visitor for the Typedef class
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_TYPEDEF_H
 #define TAO_BE_VISITOR_TYPEDEF_H

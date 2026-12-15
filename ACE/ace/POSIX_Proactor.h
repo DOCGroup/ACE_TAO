@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file    POSIX_Proactor.h
- *
+ *  @file POSIX_Proactor.h
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  *  @author Tim Harrison <harrison@cs.wustl.edu>
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  *  @author Roger Tragin <r.tragin@computer.org>
  *  @author Alexander Libman <alibman@baltimore.com>
  */
-//=============================================================================
 
 #ifndef ACE_POSIX_PROACTOR_H
 #define ACE_POSIX_PROACTOR_H
@@ -444,8 +441,7 @@ protected:
   /// Process the internal results queue
   int process_result_queue ();
 
-
-  /// This class takes care of doing <accept> when we use
+  /// This class takes care of doing @c accept when we use
   /// AIO_CONTROL_BLOCKS strategy.
   ACE_AIOCB_Notify_Pipe_Manager *aiocb_notify_pipe_manager_;
 

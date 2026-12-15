@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    be_visitor_home.h
- *
- *  Concrete visitor for the Home class
- *
+ *  @file be_visitor_home.h
+ *  @brief Concrete visitor for the Home class
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_HOME_H
 #define TAO_BE_VISITOR_HOME_H

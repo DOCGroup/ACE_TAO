@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   EndpointPolicy_i.h
- *
+ *  @file EndpointPolicy_i.h
  *  @author  Yan Dai <dai_y@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef TAO_ENDPOINTPOLICY_I_H
 #define TAO_ENDPOINTPOLICY_I_H
@@ -27,7 +23,6 @@
 #endif /* _MSC_VER */
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
 
 /**
  * @class TAO_EndpointPolicy_i
@@ -52,8 +47,6 @@ public:
 
   /// Returns a copy of this policy.
   virtual TAO_EndpointPolicy_i *clone () const;
-
-  // = The EndpointPolicy::Policy methods
 
   CORBA::PolicyType policy_type () override;
 

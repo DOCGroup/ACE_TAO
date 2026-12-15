@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file     default_client.h
- *
+ *  @file default_client.h
  *  @author  Chris Cleeland
  */
-//=============================================================================
-
 
 #ifndef TAO_DEFAULT_CLIENT_H
 #define TAO_DEFAULT_CLIENT_H

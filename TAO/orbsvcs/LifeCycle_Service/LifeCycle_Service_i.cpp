@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    LifeCycle_Service_i.cpp
- *
- *  The implementation of a LifeCycle Service GenericFactory.
- *
+ *  @file LifeCycle_Service_i.cpp
+ *  @brief The implementation of a LifeCycle Service GenericFactory.
  *  @author Michael Kircher (mk1@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #include "orbsvcs/Log_Macros.h"
 #include "ace/Get_Opt.h"
@@ -17,7 +11,6 @@
 
 #include "LifeCycle_Service_i.h"
 
-// Constructor
 Life_Cycle_Service_i::Life_Cycle_Service_i (int debug_level)
   : factory_trader_ptr_ (nullptr),
     debug_level_ (debug_level)
@@ -72,7 +65,6 @@ Life_Cycle_Service_i::create_object (CosLifeCycle::Key const & factory_key,
 
       // Now we have a proper reference to a Generic Factory
       // the create_object call will be forwarded to this factory
-
 
       // Check if it is a valid Generic Factory reference
       if (CORBA::is_nil (genericFactoryObj_ptr))

@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Object_Adapter.h
- *
+ *  @file Object_Adapter.h
  *  @author Irfan Pyarali
  */
-//=============================================================================
-
 #ifndef TAO_OBJECT_ADAPTER_H
 #define TAO_OBJECT_ADAPTER_H
 
@@ -81,7 +77,6 @@ public:
   TAO_Object_Adapter (TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters const &creation_parameters,
                       TAO_ORB_Core &orb_core);
 
-  /// Destructor.
   ~TAO_Object_Adapter ();
 
   int dispatch_servant (TAO::ObjectKey const &key,

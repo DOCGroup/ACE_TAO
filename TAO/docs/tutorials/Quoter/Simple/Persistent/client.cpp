@@ -1,5 +1,3 @@
-
-// Include the generated names....
 #include "QuoterC.h"
 #include "ace/streams.h"
 

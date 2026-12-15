@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    server.cpp
- *
- *  Server-side driver program
- *
+ *  @file server.cpp
+ *  @brief Server-side driver program
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "demux_test_server.h"
 #include "tao/debug.h"

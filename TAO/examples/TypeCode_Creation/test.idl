@@ -1,5 +1,5 @@
 /**
- *  @file     test.idl
+ *  @file test.idl
  */
 
 interface iface {};

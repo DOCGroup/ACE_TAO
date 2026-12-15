@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    component_ami_rh_ex_base.cpp
+ *  @file component_ami_rh_ex_base.cpp
  *
- *  Base class visitor generating code for AMI4CCM reply handler impl\
+ *  @brief Base class visitor generating code for AMI4CCM reply handler impl\
  *  visitors.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "component.h"
 
@@ -158,8 +155,6 @@ be_visitor_component_ami_rh_ex_base::gen_attr_op (
 
   return 0;
 }
-
-// ======================================================
 
 Exec_ReplyHandler_Op_Attr_Generator::Exec_ReplyHandler_Op_Attr_Generator (
     be_visitor_scope * visitor)

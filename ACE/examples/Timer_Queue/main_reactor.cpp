@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    main_reactor.cpp
+ *  @file main_reactor.cpp
  *
- *    Implements an reactive timer queue.
+ *    @brief Implements an reactive timer queue.
  *    This code exercises the Timer_Queue_Test_Driver class using
  *    a reactor.
  *
  *  @author Douglas Schmidt <d.schmidt@vanderbilt.edu> && Sergio Flores-Gaitan <sergio@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "ace/OS_main.h"
 #include "Reactor_Timer_Queue_Test.h"

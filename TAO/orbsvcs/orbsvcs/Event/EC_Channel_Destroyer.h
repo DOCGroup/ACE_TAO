@@ -1,6 +1,5 @@
 /**
  * @file EC_Channel_Destroyer.h
- *
  * @author Marina Spivak <marina@atdesk.com>
  */
 #ifndef EC_CHANNEL_DESTROYER__H_

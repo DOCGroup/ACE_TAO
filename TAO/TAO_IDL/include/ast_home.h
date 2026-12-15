@@ -27,11 +27,11 @@ public:
 
   ~AST_Home () override;
 
-  // Extend lookup to the base home.
+  /// Extend lookup to the base home.
   AST_Decl *look_in_inherited (UTL_ScopedName *e,
                                        bool full_def_only) override;
 
-  // Extend lookup to the supported interfaces.
+  /// Extend lookup to the supported interfaces.
   AST_Decl *look_in_supported (UTL_ScopedName *e,
                                bool full_def_only) override;
 
@@ -52,13 +52,10 @@ public:
 
   AST_Type *primary_key () const;
 
-  // Cleanup function.
   void destroy () override;
 
-  // AST Dumping.
   void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Visiting.
   int ast_accept (ast_visitor *visitor) override;
 
   static AST_Decl::NodeType const NT;

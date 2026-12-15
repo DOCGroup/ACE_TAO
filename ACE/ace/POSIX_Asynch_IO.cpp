@@ -132,8 +132,6 @@ ACE_POSIX_Asynch_Result::ACE_POSIX_Asynch_Result
   // subclasses.
 }
 
-// ****************************************************************
-
 int
 ACE_POSIX_Asynch_Operation::open (ACE_Handler::Proxy_Ptr const &handler_proxy,
                                   ACE_HANDLE handle,
@@ -201,8 +199,6 @@ ACE_POSIX_Asynch_Operation::ACE_POSIX_Asynch_Operation (ACE_POSIX_Proactor *posi
 {
 }
 
-// *********************************************************************
-
 size_t
 ACE_POSIX_Asynch_Read_Stream_Result::bytes_to_read () const
 {
@@ -267,8 +263,6 @@ ACE_POSIX_Asynch_Read_Stream_Result::complete (size_t bytes_transferred,
 
 ACE_POSIX_Asynch_Read_Stream_Result::~ACE_POSIX_Asynch_Read_Stream_Result () = default;
 
-// ************************************************************
-
 ACE_POSIX_Asynch_Read_Stream::ACE_POSIX_Asynch_Read_Stream (ACE_POSIX_Proactor  *posix_proactor)
   : ACE_POSIX_Asynch_Operation (posix_proactor)
 {
@@ -313,8 +307,6 @@ ACE_POSIX_Asynch_Read_Stream::read (ACE_Message_Block &message_block,
 }
 
 ACE_POSIX_Asynch_Read_Stream::~ACE_POSIX_Asynch_Read_Stream () = default;
-
-// *********************************************************************
 
 size_t
 ACE_POSIX_Asynch_Write_Stream_Result::bytes_to_write () const
@@ -381,8 +373,6 @@ ACE_POSIX_Asynch_Write_Stream_Result::complete (size_t bytes_transferred,
 
 ACE_POSIX_Asynch_Write_Stream_Result::~ACE_POSIX_Asynch_Write_Stream_Result () = default;
 
-// *********************************************************************
-
 ACE_POSIX_Asynch_Write_Stream::ACE_POSIX_Asynch_Write_Stream (ACE_POSIX_Proactor *posix_proactor)
   : ACE_POSIX_Asynch_Operation (posix_proactor)
 {
@@ -427,8 +417,6 @@ ACE_POSIX_Asynch_Write_Stream::write (ACE_Message_Block &message_block,
 }
 
 ACE_POSIX_Asynch_Write_Stream::~ACE_POSIX_Asynch_Write_Stream () = default;
-
-// *********************************************************************
 
 ACE_POSIX_Asynch_Read_File_Result::ACE_POSIX_Asynch_Read_File_Result
   (ACE_Handler::Proxy_Ptr const &handler_proxy,
@@ -485,8 +473,6 @@ ACE_POSIX_Asynch_Read_File_Result::complete (size_t bytes_transferred,
 }
 
 ACE_POSIX_Asynch_Read_File_Result::~ACE_POSIX_Asynch_Read_File_Result () = default;
-
-// *********************************************************************
 
 ACE_POSIX_Asynch_Read_File::ACE_POSIX_Asynch_Read_File (ACE_POSIX_Proactor *posix_proactor)
   : ACE_POSIX_Asynch_Read_Stream (posix_proactor)
@@ -551,8 +537,6 @@ ACE_POSIX_Asynch_Read_File::read (ACE_Message_Block &message_block,
                                              signal_number);
 }
 
-// ************************************************************
-
 ACE_POSIX_Asynch_Write_File_Result::ACE_POSIX_Asynch_Write_File_Result
   (ACE_Handler::Proxy_Ptr const &handler_proxy,
    ACE_HANDLE handle,
@@ -608,8 +592,6 @@ ACE_POSIX_Asynch_Write_File_Result::complete (size_t bytes_transferred,
 }
 
 ACE_POSIX_Asynch_Write_File_Result::~ACE_POSIX_Asynch_Write_File_Result  () = default;
-
-// *********************************************************************
 
 ACE_POSIX_Asynch_Write_File::ACE_POSIX_Asynch_Write_File (ACE_POSIX_Proactor *posix_proactor)
   : ACE_POSIX_Asynch_Write_Stream (posix_proactor)
@@ -673,9 +655,6 @@ ACE_POSIX_Asynch_Write_File::write (ACE_Message_Block &message_block,
                                                      priority,
                                                      signal_number);
 }
-
-// *********************************************************************
-
 
 size_t
 ACE_POSIX_Asynch_Accept_Result::bytes_to_read () const
@@ -746,8 +725,6 @@ ACE_POSIX_Asynch_Accept_Result::complete (size_t bytes_transferred,
 }
 
 ACE_POSIX_Asynch_Accept_Result::~ACE_POSIX_Asynch_Accept_Result () = default;
-
-// *********************************************************************
 
 ACE_POSIX_Asynch_Accept::ACE_POSIX_Asynch_Accept (ACE_POSIX_Proactor * posix_proactor)
   : ACE_POSIX_Asynch_Operation (posix_proactor),
@@ -1106,8 +1083,6 @@ ACE_POSIX_Asynch_Accept::handle_input (ACE_HANDLE /* fd */)
   return 0;
 }
 
-// *********************************************************************
-
 ACE_HANDLE
 ACE_POSIX_Asynch_Connect_Result::connect_handle () const
 {
@@ -1156,8 +1131,6 @@ ACE_POSIX_Asynch_Connect_Result::complete (size_t bytes_transferred,
 }
 
 ACE_POSIX_Asynch_Connect_Result::~ACE_POSIX_Asynch_Connect_Result () = default;
-
-// *********************************************************************
 
 ACE_POSIX_Asynch_Connect::ACE_POSIX_Asynch_Connect (ACE_POSIX_Proactor * posix_proactor)
   : ACE_POSIX_Asynch_Operation (posix_proactor),
@@ -1565,8 +1538,6 @@ ACE_POSIX_Asynch_Connect::handle_close (ACE_HANDLE fd, ACE_Reactor_Mask)
   return 0;
 }
 
-// *********************************************************************
-
 ACE_HANDLE
 ACE_POSIX_Asynch_Transmit_File_Result::socket () const
 {
@@ -1667,8 +1638,6 @@ ACE_POSIX_Asynch_Transmit_File_Result::complete (size_t bytes_transferred,
 
 ACE_POSIX_Asynch_Transmit_File_Result::~ACE_POSIX_Asynch_Transmit_File_Result () = default;
 
-// *********************************************************************
-
 /**
  * @class ACE_POSIX_Asynch_Transmit_Handler
  *
@@ -1743,8 +1712,6 @@ protected:
   ACE_POSIX_Asynch_Write_Stream ws_;
 };
 
-// ************************************************************
-
 ACE_POSIX_Asynch_Transmit_Handler::ACE_POSIX_Asynch_Transmit_Handler
       (ACE_POSIX_Proactor *posix_proactor,
        ACE_POSIX_Asynch_Transmit_File_Result *result)
@@ -1767,7 +1734,6 @@ ACE_POSIX_Asynch_Transmit_Handler::ACE_POSIX_Asynch_Transmit_Handler
   file_size_ = ACE_OS::filesize (this->result_->file ());
 }
 
-// Destructor.
 ACE_POSIX_Asynch_Transmit_Handler::~ACE_POSIX_Asynch_Transmit_Handler ()
 {
   delete result_;
@@ -1860,7 +1826,6 @@ ACE_POSIX_Asynch_Transmit_Handler::handle_write_stream (ACE_Asynch_Write_Stream:
                            this->result_->priority (),
                            this->result_->signal_number ()) == -1)
         {
-          // @@ Handle this error.
           ACELIB_ERROR ((LM_ERROR,
                       "Asynch_Transmit_Handler:write_stream failed\n"));
           return;
@@ -1908,7 +1873,6 @@ ACE_POSIX_Asynch_Transmit_Handler::handle_write_stream (ACE_Asynch_Write_Stream:
       break;
 
     default:
-      // @@ Handle this error.
       ACELIB_ERROR ((LM_ERROR,
                   "Error:ACE_Asynch_Transmit_Handler::handle_write_stream::Unexpected act\n"));
     }
@@ -1948,7 +1912,6 @@ ACE_POSIX_Asynch_Transmit_Handler::handle_read_file (ACE_Asynch_Read_File::Resul
                        this->result_->priority (),
                        this->result_->signal_number ()) == -1)
     {
-      // @@ Handle this error.
       ACELIB_ERROR ((LM_ERROR,
                   "Error:ACE_Asynch_Transmit_File : write to the stream failed\n"));
       return;
@@ -1994,8 +1957,6 @@ ACE_POSIX_Asynch_Transmit_Handler::initiate_read_file ()
       return 0;
     }
 }
-
-// *********************************************************************
 
 ACE_POSIX_Asynch_Transmit_File::ACE_POSIX_Asynch_Transmit_File (ACE_POSIX_Proactor *posix_proactor)
   : ACE_POSIX_Asynch_Operation (posix_proactor)
@@ -2076,7 +2037,6 @@ ACE_POSIX_Asynch_Transmit_File::transmit_file (ACE_HANDLE file,
 
 ACE_POSIX_Asynch_Transmit_File::~ACE_POSIX_Asynch_Transmit_File () = default;
 
-// *********************************************************************
 size_t
 ACE_POSIX_Asynch_Read_Dgram_Result::bytes_to_read () const
 {
@@ -2185,7 +2145,6 @@ ACE_POSIX_Asynch_Read_Dgram_Result::~ACE_POSIX_Asynch_Read_Dgram_Result ()
   delete this->remote_address_;
 }
 
-//***************************************************************************
 size_t
 ACE_POSIX_Asynch_Write_Dgram_Result::bytes_to_write () const
 {
@@ -2263,7 +2222,6 @@ ACE_POSIX_Asynch_Write_Dgram_Result::complete (size_t bytes_transferred,
 
 ACE_POSIX_Asynch_Write_Dgram_Result::~ACE_POSIX_Asynch_Write_Dgram_Result () = default;
 
-/***************************************************************************/
 ACE_POSIX_Asynch_Read_Dgram::~ACE_POSIX_Asynch_Read_Dgram () = default;
 
 ssize_t
@@ -2303,8 +2261,6 @@ ACE_POSIX_Asynch_Read_Dgram::ACE_POSIX_Asynch_Read_Dgram (ACE_POSIX_Proactor *po
   : ACE_POSIX_Asynch_Operation (posix_proactor)
 {
 }
-
-//***************************************************************************
 
 ACE_POSIX_Asynch_Write_Dgram::~ACE_POSIX_Asynch_Write_Dgram () = default;
 

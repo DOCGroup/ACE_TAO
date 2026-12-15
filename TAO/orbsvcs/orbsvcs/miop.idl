@@ -1,7 +1,7 @@
 /**
- *  @file   miop.idl
+ *  @file miop.idl
  *
- * This file contains MIOP packet and profile information from
+ * @brief This file contains MIOP packet and profile information from
  * the MIOP specification.
  */
 

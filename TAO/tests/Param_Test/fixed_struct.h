@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    fixed_struct.h
- *
- *   Tests fixed size structs
- *
+ *  @file fixed_struct.h
+ *   @brief Tests fixed size structs
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_FIXED_STRUCT_H
 #define PARAM_TEST_FIXED_STRUCT_H
@@ -19,7 +13,6 @@
 class Test_Fixed_Struct
 {
 public:
-  /// ctor
   Test_Fixed_Struct ();
 
   /// dtor

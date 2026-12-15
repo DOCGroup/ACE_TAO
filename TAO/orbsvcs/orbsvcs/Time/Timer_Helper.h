@@ -1,8 +1,7 @@
-//=============================================================================
 /**
  * @file Timer_Helper.h
  *
- * This class is registered with the Reactor and extends from the
+ * @brief This class is registered with the Reactor and extends from the
  * event handler.It is a friend of the TAO_Time_Service_Clerk and
  * helps to update the clerk's notion of globally synchronized
  * time. This class obviates the need for multiple inheritance in
@@ -10,8 +9,6 @@
  *
  * @author Vishal Kachroo  <vishal@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TIMER_HELPER_H
 #define TIMER_HELPER_H

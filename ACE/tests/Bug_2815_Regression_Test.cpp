@@ -1,7 +1,7 @@
 /**
  * @file Bug_2815_Regression_Test.cpp
  *
- * Verify that the notification queue can be used with large numbers
+ * @brief Verify that the notification queue can be used with large numbers
  * of event handlers.
  *
  * Normally the ACE_Reactor uses a pipe to implement the notify()
@@ -452,8 +452,6 @@ invariant_failed()
 {
   // Just a good place to set a breakpoint
 }
-
-// ============================================
 
 One_Shot_Handler::One_Shot_Handler(
   Driver * master_handler,

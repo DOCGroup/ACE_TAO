@@ -1,6 +1,5 @@
 /**
- *  @file   EC_Null_Scheduling.h
- *
+ *  @file EC_Null_Scheduling.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -30,7 +29,6 @@ class TAO_RTEvent_Serv_Export TAO_EC_Null_Scheduling
   : public TAO_EC_Scheduling_Strategy
 {
 public:
-  /// Constructor.
   TAO_EC_Null_Scheduling ();
 
   // Read EC_Scheduling_Strategy.h for more details

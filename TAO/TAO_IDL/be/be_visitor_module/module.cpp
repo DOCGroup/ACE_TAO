@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    module.cpp
- *
- *  Generic visitor generating code for Module
- *
+ *  @file module.cpp
+ *  @brief Generic visitor generating code for Module
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "module.h"
 

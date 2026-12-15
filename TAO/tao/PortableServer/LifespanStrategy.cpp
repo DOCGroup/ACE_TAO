@@ -1,5 +1,5 @@
 /**
- *  @file    LifespanStrategy.cpp
+ *  @file LifespanStrategy.cpp
  */
 #include "tao/PortableServer/LifespanStrategy.h"
 

@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    IIOP_SSL_Connector.h
- *
- *  IIOP specific connector processing -- SSL aware version
- *
+ *  @file IIOP_SSL_Connector.h
+ *  @brief IIOP specific connector processing -- SSL aware version
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_IIOP_SSL_CONNECTOR_H
 #define TAO_IIOP_SSL_CONNECTOR_H
@@ -39,7 +34,6 @@ namespace TAO
   class IIOP_SSL_Connector : public TAO_IIOP_Connector
   {
   public:
-    /// Constructor.
     IIOP_SSL_Connector ();
 
     /// Destructor.

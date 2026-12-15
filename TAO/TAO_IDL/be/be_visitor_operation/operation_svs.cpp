@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    operation_svs.cpp
- *
- *  Visitor generating code for Operation in the CIAO servants file.
- *
+ *  @file operation_svs.cpp
+ *  @brief Visitor generating code for Operation in the CIAO servants file.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "operation.h"
 #include "be_visitor_operation/operation_svs.h"

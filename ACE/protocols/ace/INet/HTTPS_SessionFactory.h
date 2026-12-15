@@ -1,6 +1,5 @@
 /**
  * @file HTTPS_SessionFactory.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

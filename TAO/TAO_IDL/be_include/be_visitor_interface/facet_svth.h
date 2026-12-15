@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    facet_svth.h
+ *  @file facet_svth.h
  *
- *  Concrete visitor for the Interface node.
+ *  @brief Concrete visitor for the Interface node.
  *  This provides for code generation for the facet servant
  *  class declaration
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef _BE_COMPONENT_FACET_SVH_H_
 #define _BE_COMPONENT_FACET_SVH_H_
@@ -16,9 +14,7 @@
 /**
  * @class be_visitor_facet_svth
  *
- * @brief be_visitor_facet_svth
- *
- * This is a concrete visitor to generate the facet servant decl
+ * @brief This is a concrete visitor to generate the facet servant decl
  * for a component.
  */
 class be_visitor_facet_svth : public be_visitor_interface

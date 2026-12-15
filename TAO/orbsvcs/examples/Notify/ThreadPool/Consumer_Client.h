@@ -1,6 +1,5 @@
 /**
  *  @file Consumer_Client.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 

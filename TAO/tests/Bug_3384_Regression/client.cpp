@@ -189,8 +189,6 @@ ACE_TMAIN (int argc, ACE_TCHAR * argv[])
   return result;
 }
 
-// ****************************************************************
-
 Worker::Worker (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
 {

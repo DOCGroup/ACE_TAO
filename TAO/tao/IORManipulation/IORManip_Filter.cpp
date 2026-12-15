@@ -57,7 +57,6 @@ TAO_IORManip_Filter::sanitize (CORBA::Object_ptr object,
 
   CORBA::Object_var new_obj = temp_obj;
 
-
   // Clean up in case of errors.
   if (CORBA::is_nil (new_obj.in ()))
     {

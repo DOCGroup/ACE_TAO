@@ -1,7 +1,7 @@
 /**
- *  @file   corbafwd.h
+ *  @file corbafwd.h
  *
- * Forward declare the basic types used in the ORB
+ * @brief Forward declare the basic types used in the ORB
  * implementation. Regular users of the ORB should only include
  * tao/corba.h (generally through the stub/skeleton headers), but the
  * implementation of the ORB itself should include this file.  That

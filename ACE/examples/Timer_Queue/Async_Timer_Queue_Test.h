@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file    Async_Timer_Queue_Test.h
+ *  @file Async_Timer_Queue_Test.h
  *
- *    This test exercises the @c ACE_Asynch_Timer_Queue_Adapter
+ *    @brief This test exercises the @c ACE_Asynch_Timer_Queue_Adapter
  *    using an @c ACE_Timer_Heap.
  *
  *  @author Douglas C. Schmidt and Sergio Flores-Gaitan
  */
-//=============================================================================
-
 
 #ifndef _ASYNC_TIMER_QUEUE_TEST_H_
 #define _ASYNC_TIMER_QUEUE_TEST_H_

@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Event_Utilities.h
- *
+ *  @file Event_Utilities.h
  *  @author Tim Harrison (harrison@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef ACE_EVENT_UTILITIES_H
 #define ACE_EVENT_UTILITIES_H
@@ -200,15 +196,13 @@ private:
   int designator_set_;
 
   /**
-   * If not zero this is a user-provided function used to initialize
+   * If not nullptr this is a user-provided function used to initialize
    * the events.  When the event contains unions this is required to
    * avoid marshaling and demarshaling of default initialized unions
    * that (AFAIK) is not CORBA compliant.
    */
   TAO_EC_Event_Initializer event_initializer_;
 };
-
-// ************************************************************
 
 class TAO_RTEvent_Export ACE_SupplierQOS_Factory
 {

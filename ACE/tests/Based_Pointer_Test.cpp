@@ -1,8 +1,6 @@
 /**
- *  @file    Based_Pointer_Test.cpp
- *
- *  This test check the Based_Pointer and Based_Pointer_repository classes.
- *
+ *  @file Based_Pointer_Test.cpp
+ *  @brief This test check the Based_Pointer and Based_Pointer_repository classes.
  *  @author Steve Williams (steve at telxio)
  */
 

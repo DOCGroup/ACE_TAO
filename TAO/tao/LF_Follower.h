@@ -1,10 +1,7 @@
-//=============================================================================
 /**
  *  @file LF_Follower.h
- *
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
-//=============================================================================
 
 #ifndef TAO_LF_FOLLOWER_H
 #define TAO_LF_FOLLOWER_H
@@ -44,7 +41,6 @@ public:
   /// Constructor
   TAO_LF_Follower (TAO_Leader_Follower &leader_follower);
 
-  /// Destructor
   ~TAO_LF_Follower ();
 
   /// Access the leader follower that owns this follower

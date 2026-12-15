@@ -1,16 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    server_A.cpp
+ *  @file server_A.cpp
  *
- *  This class implements a simple server for the
+ *  @brief This class implements a simple server for the
  *  Nested Upcalls - Triangle test.
  *
  *  @author Michael Kircher
  */
-//=============================================================================
-
-
 #include "server_A.h"
 #include "tao/debug.h"
 #include "ace/OS_NS_stdio.h"

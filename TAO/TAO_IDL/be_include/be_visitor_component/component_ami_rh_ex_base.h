@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    component_ami_rh_ex_base.h
+ *  @file component_ami_rh_ex_base.h
  *
- *  Base class visitor for the AMI4CCM reply handler
+ *  @brief Base class visitor for the AMI4CCM reply handler
  *  implementation concrete visitors.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef _BE_COMPONENT_AMI_RH_EX_BASE_H_
 #define _BE_COMPONENT_AMI_RH_EX_BASE_H_
@@ -45,8 +43,6 @@ protected:
   std::string class_name_;
   std::string base_class_name_;
 };
-
-// ======================================================
 
 /// Worker class passed to traverse_inheritance_graph(),
 /// collects operations and attributes.

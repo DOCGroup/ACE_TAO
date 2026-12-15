@@ -1,7 +1,7 @@
 /**
- *  @file    Naming_Service.h
+ *  @file Naming_Service.h
  *
- *    This class implements the functionality of a Naming_Service in
+ *    @brief This class implements the functionality of a Naming_Service in
  *    a stand-alone process.
  *
  *  @author Nagarajan Surendran (naga@cs.wustl.edu) Marina Spivak <marina@cs.wustl.edu>

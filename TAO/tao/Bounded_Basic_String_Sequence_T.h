@@ -2,9 +2,7 @@
 #define guard_bounded_basic_string_sequence_hpp
 /**
  * @file
- *
  * @brief Implement bounded sequences for strings and wide-strings.
- *
  * @author Carlos O'Ryan
  */
 #include "tao/Bounded_Reference_Allocation_Traits_T.h"

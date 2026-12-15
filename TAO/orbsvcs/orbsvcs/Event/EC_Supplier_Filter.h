@@ -1,6 +1,5 @@
 /**
- *  @file   EC_Supplier_Filter.h
- *
+ *  @file EC_Supplier_Filter.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -111,8 +110,6 @@ public:
   virtual CORBA::ULong _incr_refcnt () = 0;
   virtual CORBA::ULong _decr_refcnt () = 0;
 };
-
-// ****************************************************************
 
 class TAO_EC_Filter_Worker : public TAO_ESF_Worker<TAO_EC_ProxyPushSupplier>
 {

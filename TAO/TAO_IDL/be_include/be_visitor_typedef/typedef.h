@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    typedef.h
+ *  @file typedef.h
  *
- *  Concrete visitor for the Typedef class
+ *  @brief Concrete visitor for the Typedef class
  *  This provides the generic visitors for the Typedef class.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_TYPEDEF_TYPEDEF_H_
 #define _BE_VISITOR_TYPEDEF_TYPEDEF_H_
@@ -15,9 +13,7 @@
 /**
  * @class be_visitor_typedef
  *
- * @brief be_visitor_typedef
- *
- * This is a concrete visitor for typedef that abstracts all common tasks
+ * @brief This is a concrete visitor for typedef that abstracts all common tasks
  */
 class be_visitor_typedef : public be_visitor_decl
 {

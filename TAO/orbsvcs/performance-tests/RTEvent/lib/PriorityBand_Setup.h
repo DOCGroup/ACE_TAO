@@ -1,6 +1,5 @@
 /**
  * @file PriorityBand_Setup.h
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 

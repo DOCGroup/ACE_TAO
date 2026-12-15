@@ -150,7 +150,7 @@ DT_Test::svc ()
     {
       dt_creator_->create_distributable_threads (current_.in ());
     }
-  catch (const CORBA::Exception& ex)
+  catch (CORBA::Exception const & ex)
     {
       ex._tao_print_exception ("Caught exception:");
       return -1;

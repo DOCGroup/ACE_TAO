@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Gadget_Part_Impl.cpp
- *
+ *  @file Gadget_Part_Impl.cpp
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
-//=============================================================================
 
 #include "Gadget_Part_Impl.h"
 #include "ace/ACE.h"
@@ -38,7 +35,7 @@ void Gadget_Part_Impl::remove_from_owner ()
   // Need to guarantee the existence of the owner for the duration of this call.
   Gadget_var owner = owner_;
 
-  // Weak pointers are automatically set to NULL if the object they refer to
+  // Weak pointers are automatically set to nullptr if the object they refer to
   // is deleted. We can use this fact to check that our owner still exists.
   if (owner == 0)
     return;

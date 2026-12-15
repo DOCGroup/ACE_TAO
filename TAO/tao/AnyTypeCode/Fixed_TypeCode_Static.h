@@ -1,8 +1,6 @@
 /**
- *  @file    Fixed_TypeCode_Static.h
- *
- *  Header file for static @c CORBA::tk_fixed @c CORBA::TypeCodes.
- *
+ *  @file Fixed_TypeCode_Static.h
+ *  @brief Header file for static @c CORBA::tk_fixed @c CORBA::TypeCodes.
  *  @author Johnny Willemsen <jwillemsen@remedy.nl>
  */
 

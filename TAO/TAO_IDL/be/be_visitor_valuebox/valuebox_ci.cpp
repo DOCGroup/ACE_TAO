@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    valuebox_ci.cpp
- *
- *  Visitor generating code for valueboxes in the client inline file
- *
+ *  @file valuebox_ci.cpp
+ *  @brief Visitor generating code for valueboxes in the client inline file
  *  @author Gary Maxey
  */
-//=============================================================================
 
 #include "valuebox.h"
 #include "valuebox_type_name.h"

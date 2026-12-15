@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    TypeCodeFactory_Loader.cpp
- *
+ *  @file TypeCodeFactory_Loader.cpp
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "tao/TypeCodeFactory/TypeCodeFactory_Loader.h"
 #include "tao/TypeCodeFactory/TypeCodeFactory_i.h"

@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    IFR_Service_Utils_T.h
- *
- *  Template methods useful to IFR Service.
- *
+ *  @file IFR_Service_Utils_T.h
+ *  @brief Template methods useful to IFR Service.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_IFR_SERVICE_UTILS_T_H
 #define TAO_IFR_SERVICE_UTILS_T_H

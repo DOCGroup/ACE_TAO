@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    be_visitor_component_scope.cpp
- *
- *  Abstract visitor providing ancestor scope visitation.
- *
+ *  @file be_visitor_component_scope.cpp
+ *  @brief Abstract visitor providing ancestor scope visitation.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "be_visitor_component_scope.h"
 #include "be_visitor_context.h"

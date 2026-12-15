@@ -1,8 +1,6 @@
 /**
- *  @file    os_setjmp.h
- *
- *  stack environment declarations
- *
+ *  @file os_setjmp.h
+ *  @brief stack environment declarations
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

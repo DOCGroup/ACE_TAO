@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file  alias_typecode.cpp
- *
- *  Alias (typedef) TypeCode generation visitor.
- *
+ *  @file alias_typecode.cpp
+ *  @brief Alias (typedef) TypeCode generation visitor.
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #include "typecode.h"
 

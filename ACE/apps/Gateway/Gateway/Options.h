@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Options.h
- *
+ *  @file Options.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef OPTIONS_H
 #define OPTIONS_H

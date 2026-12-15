@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    FT_Notifier_i.h
+ *  @file FT_Notifier_i.h
  *
- *  This file is part of Fault Tolerant CORBA.
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  This file declares the Fault_Notifier_i class.
  *  A FaultNotifer is a subset of a notification channel.  It allows interested
  *  parties to subscribe to fault notifications.  The most likely interested party
@@ -10,7 +9,6 @@
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_FT_NOTIFIER_I_H_
 #define TAO_FT_NOTIFIER_I_H_
@@ -43,11 +41,7 @@ namespace TAO
      */
     FT_FaultNotifier_i ();
 
-    /**
-     * Virtual destructor.
-     */
     ~FT_FaultNotifier_i () override;
-
 
     /**
      * Parse command line arguments.
@@ -59,7 +53,7 @@ namespace TAO
 
     /**
      * Initialize this object.
-     * @param orbManager our ORB -- we keep var to it.
+     * @param orb The ORB.
      * @return zero for success; nonzero is process return code for failure.
      */
     int init (CORBA::ORB_ptr orb);
@@ -117,8 +111,6 @@ namespace TAO
 
     void _remove_ref () override;
 
-    /////////////////////////
-    // Implementation methods
   private:
     FT_FaultNotifier_i (FT_FaultNotifier_i const &) = delete;
     FT_FaultNotifier_i (FT_FaultNotifier_i &&) = delete;
@@ -130,8 +122,6 @@ namespace TAO
      */
     int write_ior ();
 
-    ///////////////
-    // Data Members
   private:
     /**
      * The orb
@@ -147,7 +137,6 @@ namespace TAO
      * The CORBA object id assigned to this object.
      */
     PortableServer::ObjectId_var object_id_;
-
 
     /**
      * IOR of this object as assigned by orb.

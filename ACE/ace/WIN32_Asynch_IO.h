@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    WIN32_Asynch_IO.h
+ *  @file WIN32_Asynch_IO.h
  *
- *  These classes only works on Win32 platforms.
+ *  @brief These classes only works on Win32 platforms.
  *
  *  The implementation of ACE_Asynch_Transmit_File,
  *  ACE_Asynch_Accept, and ACE_Asynch_Connect are only supported if
@@ -14,7 +13,6 @@
  *  @author Roger Tragin <r.tragin@computer.org>
  *  @author Alexander Libman <alibman@ihug.com.au>
  */
-//=============================================================================
 
 #ifndef ACE_WIN32_ASYNCH_IO_H
 #define ACE_WIN32_ASYNCH_IO_H
@@ -1216,7 +1214,6 @@ protected:
   ACE_HANDLE  connect_handle_;
 };
 
-
 /**
  * @class ACE_WIN32_Asynch_Connect
  */
@@ -1229,7 +1226,6 @@ public:
   /// Constructor.
   ACE_WIN32_Asynch_Connect (ACE_WIN32_Proactor * win32_proactor);
 
-  /// Destructor.
   virtual ~ACE_WIN32_Asynch_Connect ();
 
  /**

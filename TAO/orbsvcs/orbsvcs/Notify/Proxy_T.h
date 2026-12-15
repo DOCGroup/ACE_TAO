@@ -1,6 +1,5 @@
 /**
  *  @file Proxy_T.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -31,7 +30,6 @@ template <class SERVANT_TYPE>
 class TAO_Notify_Proxy_T : public SERVANT_TYPE, public virtual TAO_Notify_Proxy
 {
 public:
-  /// Constructor
   TAO_Notify_Proxy_T ();
 
   /// Destructor
@@ -44,6 +42,8 @@ public:
   virtual void _add_ref ();
   virtual void _remove_ref ();
 
+  /// SERVANT_TYPE may be a CosEvent servant without these Notify operations.
+  /// Retain virtual here so both servant families can instantiate this template.
   virtual void validate_event_qos (
     CosNotification::QoSProperties const & required_qos,
     CosNotification::NamedPropertyRangeSeq_out available_qos

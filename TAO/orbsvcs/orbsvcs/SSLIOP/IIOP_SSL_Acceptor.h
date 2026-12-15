@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    IIOP_SSL_Acceptor.h
- *
- *  SSL-aware IIOP specific acceptor processing
- *
+ *  @file IIOP_SSL_Acceptor.h
+ *  @brief SSL-aware IIOP specific acceptor processing
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_IIOP_SSL_ACCEPTOR_H
 #define TAO_IIOP_SSL_ACCEPTOR_H
@@ -48,13 +43,12 @@ namespace TAO
     /// Constructor.
     IIOP_SSL_Acceptor ();
 
-    /// Destructor.
     ~IIOP_SSL_Acceptor () override;
 
     int close () override;
 
   private:
-    /// The concrete acceptor, as a pointer to it's base class.
+    /// The concrete acceptor, as a pointer to its base class.
     TAO_IIOP_SSL_BASE_ACCEPTOR base_acceptor_;
 
     /**

@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    be_helper.cpp
- *
- * Provides helper classes to print generated code to the output
- *
+ *  @file be_helper.cpp
+ * @brief Provides helper classes to print generated code to the output
  *  @author Aniruddha Gokhale Improvements by Carlos O'Ryan
  */
-//=============================================================================
 
 #include "be_helper.h"
 #include "be_codegen.h"

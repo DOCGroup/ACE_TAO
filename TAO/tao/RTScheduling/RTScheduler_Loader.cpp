@@ -72,8 +72,6 @@ TAO_RTScheduler_Loader::init (int, ACE_TCHAR* [])
   return 0;
 }
 
-/////////////////////////////////////////////////////////////////////
-
 ACE_FACTORY_DEFINE (TAO_RTScheduler, TAO_RTScheduler_Loader)
 ACE_STATIC_SVC_DEFINE (TAO_RTScheduler_Loader,
                        ACE_TEXT ("RTScheduler_Loader"),

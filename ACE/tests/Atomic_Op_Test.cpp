@@ -1,17 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    Atomic_Op_Test.cpp
+ *  @file Atomic_Op_Test.cpp
  *
- *    This is a simple test of the Atomic Operations Class in ACE.
+ *    @brief This is a simple test of the Atomic Operations Class in ACE.
  *    On platforms like Win32, ACE uses template specialization to
  *    use native implementations provided by the OS to accelarate
  *    these operations.
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 
@@ -21,7 +17,6 @@
 #include "ace/OS_NS_sys_time.h"
 #include "ace/Barrier.h"
 #include "ace/Task.h"
-
 
 /*
  * Exchange_Test tests the exchange() operation in ACE_Atomic_Op. It runs

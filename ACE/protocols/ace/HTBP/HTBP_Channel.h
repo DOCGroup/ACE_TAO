@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    HTBP_Channel.h
- *
+ *  @file HTBP_Channel.h
  *  @author Phil Mesnier, Priyanka Gontla
  */
-//=============================================================================
 
 #ifndef ACE_HTBP_CHANNEL_H
 #define ACE_HTBP_CHANNEL_H
@@ -83,7 +80,6 @@ namespace ACE
       Channel (ACE_SOCK_Stream &s);
       Channel (ACE_HANDLE h);
 
-      /// Destructor.
       ~Channel ();
 
       enum State {
@@ -171,7 +167,9 @@ namespace ACE
        */
       int close ();
 
-      // = Meta-type info
+      /// @}
+      /// @name Meta-type info
+      /// @{
       using PEER_ADDR = ACE_INET_Addr;
 
       /// Dump the state of an object.

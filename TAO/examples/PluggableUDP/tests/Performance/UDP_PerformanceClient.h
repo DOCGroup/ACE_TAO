@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    UDP_PerformanceClient.h
- *
- *  This class implements the client functionality of the UDP test.
- *
+ *  @file UDP_PerformanceClient.h
+ *  @brief This class implements the client functionality of the UDP test.
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
-
 
 #ifndef UDP_PERFORMANCECLIENT_H
 #define UDP_PERFORMANCECLIENT_H
@@ -22,14 +17,7 @@
 class UDP_PerformanceClient
   : public ACE_Task_Base
 {
-  // = TITLE
-  //    UDP Client interface subclass.
-  //
-  // = DESCRIPTION
-  //    This class wrapps the client functionality into one class
-  //
 public:
-  /// Constructor
   UDP_PerformanceClient (CORBA::ORB_ptr orb,
                          UDP_ptr udp,
                          UDP_i *udpHandler,

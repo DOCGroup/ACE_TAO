@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    direct_proxy_impl_ss.h
+ *  @file direct_proxy_impl_ss.h
  *
- *  Visitor that takes care of generation the implementation
+ *  @brief Visitor that takes care of generation the implementation
  *  for the direct proxy implementation.
  *
  *  @author Angelo Corsaro
  */
-//=============================================================================
 
 #ifndef BE_DIRECT_PROXY_IMPL_SS_H_
 #define BE_DIRECT_PROXY_IMPL_SS_H_

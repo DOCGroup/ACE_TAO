@@ -1,15 +1,13 @@
-//=============================================================================
 /**
- *  @file    ast_visitor_tmpl_module_inst.h
+ *  @file ast_visitor_tmpl_module_inst.h
  *
- *  This visitor creates nodes resulting
+ *  @brief This visitor creates nodes resulting
  *  from the instantiation of a template module, or from a
  *  reference to one inside another, and adds these nodes
  *  to the AST.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef TAO_AST_VISITOR_TMPL_MODULE_INST_H
 #define TAO_AST_VISITOR_TMPL_MODULE_INST_H
@@ -100,10 +98,10 @@ protected:
   AST_Template_Module_Inst *tmi_ {};
 
 private:
-  // If arg is a param holder, return the matching template arg,
-  // otherwise return arg unchanged. If the arg is declared in
-  // the scope of a template module, the returned node will be a
-  // copy created in the scope of the template module instantiation.
+  /// If arg is a param holder, return the matching template arg,
+  /// otherwise return arg unchanged. If the arg is declared in
+  /// the scope of a template module, the returned node will be a
+  /// copy created in the scope of the template module instantiation.
   AST_Decl *reify_type (AST_Decl *d);
 
   // Utility method used for attributes and operations.

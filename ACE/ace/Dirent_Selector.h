@@ -1,8 +1,6 @@
 /**
- *  @file    Dirent_Selector.h
- *
- *  Define a portable C++ interface to the @c ACE_OS::scandir method.
- *
+ *  @file Dirent_Selector.h
+ *  @brief Define a portable C++ interface to the @c ACE_OS::scandir method.
  *  @author Rich Newman <RNewman@directv.com>
  */
 
@@ -30,10 +28,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_Dirent_Selector
 {
 public:
-  /// Constructor
   ACE_Dirent_Selector () = default;
 
-  /// Destructor.
   virtual ~ACE_Dirent_Selector ();
 
   /// Return the length of the list of matching directory entries.

@@ -1,5 +1,3 @@
-// Signal router.
-
 #ifndef _EVENT_ANALYZER_H
 #define _EVENT_ANALYZER_H
 
@@ -14,6 +12,7 @@
 
 #if defined (ACE_HAS_THREADS)
 
+/// Signal router.
 class Event_Analyzer : public ACE_Task<ACE_MT_SYNCH>
 {
 public:

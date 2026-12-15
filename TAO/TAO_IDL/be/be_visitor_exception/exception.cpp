@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    exception.cpp
- *
- *  Generic visitor generating code for Exceptions.
- *
+ *  @file exception.cpp
+ *  @brief Generic visitor generating code for Exceptions.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "exception.h"
 
@@ -19,7 +14,6 @@ be_visitor_exception::be_visitor_exception (be_visitor_context *ctx)
 
 be_visitor_exception::~be_visitor_exception () = default;
 
-// Visit the Exception node and its scope.
 int
 be_visitor_exception::visit_exception (be_exception *)
 {

@@ -1,13 +1,9 @@
-//=============================================================================
 /**
- *  @file     GIOP_Message_Version.h
- *
- *   GIOP Version utility class definition
- *
+ *  @file GIOP_Message_Version.h
+ *   @brief GIOP Version utility class definition
  *  @author  Chris Cleeland <cleeland@cs.wustl.edu>
  *  @author  Carlos O' Ryan <coryan@uci.edu>
  */
-//=============================================================================
 
 #ifndef TAO_GIOP_MESSAGE_VERSION_H
 #define TAO_GIOP_MESSAGE_VERSION_H

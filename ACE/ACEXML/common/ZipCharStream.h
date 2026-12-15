@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    ZipCharStream.h
- *
+ *  @file ZipCharStream.h
  *  @author Krishnakumar B <kitty@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef _ACEXML_ZIPCHARSTREAM_H_
 #define _ACEXML_ZIPCHARSTREAM_H_
@@ -35,7 +32,6 @@
 class ACEXML_Export ACEXML_ZipCharStream : public ACEXML_CharStream
 {
 public:
-  /// Default constructor.
   ACEXML_ZipCharStream ();
 
   /// Destructor
@@ -70,7 +66,6 @@ public:
    *  Determine the encoding of the file.
    */
   virtual int determine_encoding ();
-
 
   /**
    * Peek the next ACEXML_Char in the CharStream.  Return the

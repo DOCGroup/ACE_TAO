@@ -134,9 +134,7 @@ ACE_Filecache_Handle::size () const
     return this->file_->size ();
 }
 
-// ------------------
 // ACE_Filecache_Hash
-// ------------------
 
 #define ACE_Filecache_Hash \
         ACE_Hash_Map_Manager_Ex<ACE_TCHAR const *, ACE_Filecache_Object *, ACE_Hash<ACE_TCHAR const *>, ACE_Equal_To<ACE_TCHAR const *>, ACE_Null_Mutex>
@@ -202,7 +200,6 @@ ACE_Filecache_Hash::equal (ACE_TCHAR const *const &id1,
 
 // -------------
 // ACE_Filecache
-// -------------
 
 ACE_Filecache *
 ACE_Filecache::instance ()

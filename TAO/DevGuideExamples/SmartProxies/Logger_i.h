@@ -16,8 +16,10 @@ public:
   virtual ~Logger_i ();
 private:
   ofstream log_file;      // Output file stream to which messages are logged.
-  time_t log_time;        // Needed for creating a time stamp.
-  ACE_TString log_time_string;  // The time stamp string.
+  /// Needed for creating a time stamp.
+  time_t log_time;
+  /// The time stamp string.
+  ACE_TString log_time_string;
 
 virtual CORBA::Boolean log_message (char const * message);
 };

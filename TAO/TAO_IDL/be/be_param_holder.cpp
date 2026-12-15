@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    be_param_holder.cpp
+ *  @file be_param_holder.cpp
  *
- *  Place holder referenced by AST_Field (or subclass)
+ *  @brief Place holder referenced by AST_Field (or subclass)
  *  representing a corresponding template parameter in IDL.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "be_param_holder.h"
 #include "be_visitor.h"

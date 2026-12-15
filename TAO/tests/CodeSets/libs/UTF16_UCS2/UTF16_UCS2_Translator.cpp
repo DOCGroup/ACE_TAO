@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    UTF16_UCS2_Translator.cpp
+ *  @file UTF16_UCS2_Translator.cpp
  *
- *  Defines the arrays required to convert between UCS-2, a 2 byte wide char
+ *  @brief Defines the arrays required to convert between UCS-2, a 2 byte wide char
  *  codeset, and UCS-16, aka unicode, a 2-byte codeset. As a bit-pattern
  *  these two should be identical, with the exception that UCS-2 cannot
  *  certain characters that UTF16 can, using escape codepoints.
@@ -19,12 +18,10 @@
  *
  *  @author Iliyan Jeliazkov <jeliazkov_i@ociweb.com> Byron Harris <harrisb@ociweb.com>
  */
-//=============================================================================
 
 #include "UTF16_UCS2_Translator.h"
 #include "tao/debug.h"
 #include "ace/Log_Msg.h"
-// ****************************************************************
 
 using ACE_UTF16_T = ACE_CDR::UShort;
 static const size_t ACE_UTF16_CODEPOINT_SIZE = sizeof (ACE_UTF16_T);
@@ -244,7 +241,7 @@ UTF16_UCS2_Translator::write_wstring (ACE_OutputCDR & cdr,
   if (static_cast <ACE_CDR::Short> (this->major_version(cdr)) == 1
       && static_cast <ACE_CDR::Short> (this->minor_version(cdr)) == 2)
     {
-      if (len == 0) // for zero length strings, only write a length of
+      if (len == 0)
                     // zero.
         return this->write_4(cdr, &len);
 

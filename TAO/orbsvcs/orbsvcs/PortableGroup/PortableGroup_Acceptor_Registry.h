@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file     PortableGroup_Acceptor_Registry.h
- *
- *  Registry for dynamically created acceptors.
- *
+ *  @file PortableGroup_Acceptor_Registry.h
+ *  @brief Registry for dynamically created acceptors.
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_PORTABLEGROUP_ACCEPTOR_REGISTRY_H
 #define TAO_PORTABLEGROUP_ACCEPTOR_REGISTRY_H
@@ -60,10 +56,8 @@ public:
     int cnt;
   };
 
-  ///  Default constructor.
   TAO_PortableGroup_Acceptor_Registry () = default;
 
-  ///  Default destructor.
   ~TAO_PortableGroup_Acceptor_Registry ();
 
   /// Open an acceptor based on a tagged profile.

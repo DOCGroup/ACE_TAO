@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    XML_Topology_Factory.h
- *
+ *  @file XML_Topology_Factory.h
  *  @author Jonathan Pollack <pollack_j@ociweb.com>
  */
-//=============================================================================
 
 #ifndef XML_TOPOLOGY_FACTORY_H
 #define XML_TOPOLOGY_FACTORY_H
@@ -48,7 +45,6 @@ namespace TAO_Notify
   class TAO_Notify_Persist_Export XML_Topology_Factory : public Topology_Factory
   {
   public:
-    /// The constructor.
     XML_Topology_Factory ();
     virtual ~XML_Topology_Factory ();
 

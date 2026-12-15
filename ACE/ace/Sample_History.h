@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Sample_History.h
- *
+ *  @file Sample_History.h
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef ACE_SAMPLE_HISTORY_H
 #define ACE_SAMPLE_HISTORY_H
@@ -36,14 +32,12 @@ public:
    using scale_factor_type = ACE_UINT64;
 #endif
 
-  /// Constructor
   /**
    * The number of samples is pre-allocated, and cannot changes once
    * the class is initialized.
    */
   ACE_Sample_History (size_t max_samples);
 
-  /// Destructor
   ~ACE_Sample_History ();
 
   /// Record one sample.

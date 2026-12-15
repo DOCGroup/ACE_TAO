@@ -71,7 +71,6 @@ JAWS_Header_Data::header_type (int type)
   this->header_type_ = type;
 }
 
-
 // Header Table
 
 JAWS_Headers::JAWS_Headers ()

@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Timer_Wheel_T.h
- *
+ *  @file Timer_Wheel_T.h
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef ACE_TIMER_WHEEL_T_H
 #define ACE_TIMER_WHEEL_T_H
@@ -51,10 +48,10 @@ public:
   /// Positions the iterator at the next node in the Timer Queue
   virtual void next ();
 
-  /// Returns true when there are no more nodes in the sequence
+  /// @return true when the iterator has reached the end of the sequence.
   virtual bool isdone () const;
 
-  /// Returns the node at the current position in the sequence
+  /// @return The current timer node, or nullptr at the end of the sequence.
   virtual ACE_Timer_Node_T<TYPE>* item ();
 
 protected:

@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file    Reactor_Timer_Queue_Test.h
+ *  @file Reactor_Timer_Queue_Test.h
  *
- *  This code is an implementation of a test driver for a reactor based
+ *  @brief This code is an implementation of a test driver for a reactor based
  *  timer queue.
  *
  *  @author Nanbor Wang <nw1@cs.wustl.edu> and Sergio Flores-Gaitan <sergio@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef _REACTOR_TIMER_QUEUE_TEST_H_
 #define _REACTOR_TIMER_QUEUE_TEST_H_
@@ -60,7 +57,8 @@ public:
    */
   int done ();
 
-  // = Hook methods to be called from <Reactor_Timer_Queue_Test_Driver>
+  /// @name Hook methods called from Reactor_Timer_Queue_Test_Driver
+  /// @{
 
   /// Schedule a timer.  The (void *) will be mapped to the delay
   /// parameter for the timer queue schedule method.
@@ -76,6 +74,7 @@ public:
   /// Processes the request to exit the timer queue application.
   /// argument is ignored.
   int shutdown_timer (void *argument);
+  /// @}
 
 private:
   /// Keep a pointer to the timer queue we are using so we can traverse
@@ -119,8 +118,8 @@ public:
 
   /**
    * Sets the timer queue that the REACTOR will use; registers the
-   * stdin input handler with the REACTOR and sets the <Command>s that
-   * the <Timer_Queue_Test_Driver> will execute().
+   * stdin input handler with the REACTOR and sets the @c Commands that
+   * the @c Timer_Queue_Test_Driver will execute().
    */
   virtual int init ();
 

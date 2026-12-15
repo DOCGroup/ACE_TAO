@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    executor_exs_attr_init.cpp
+ *  @file executor_exs_attr_init.cpp
  *
- *  Visitor generating code in the exec impl source for
+ *  @brief Visitor generating code in the exec impl source for
  *  the initialization of attribute members in the constructor.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "component.h"
 

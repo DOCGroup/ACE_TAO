@@ -1,21 +1,16 @@
-
-//=============================================================================
 /**
- *  @file    cdr_op_cs.cpp
+ *  @file cdr_op_cs.cpp
  *
- *  Visitor for code generation of Sequences for the CDR operators
+ *  @brief Visitor for code generation of Sequences for the CDR operators
  *  in the client stubs.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "sequence.h"
 
-// ***************************************************************************
 // Sequence visitor for generating CDR operator declarations in the client
 // stubs file.
-// ***************************************************************************
 
 be_visitor_sequence_cdr_op_cs::be_visitor_sequence_cdr_op_cs (
     be_visitor_context *ctx

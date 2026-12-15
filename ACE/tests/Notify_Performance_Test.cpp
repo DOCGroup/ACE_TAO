@@ -1,15 +1,13 @@
-//=============================================================================
 /**
- *  @file    Notify_Performance_Test.cpp
+ *  @file Notify_Performance_Test.cpp
  *
- *  This test is used to time the notification mechanisms of the
+ *  @brief This test is used to time the notification mechanisms of the
  *  ACE_Reactors. Both the WFMO_Reactor and Select_Reactor can be
  *  tested. The notify() mechanism can also be tested with or
  *  without data.
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
 
 #include <utility>
 

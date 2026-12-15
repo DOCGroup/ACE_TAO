@@ -1,8 +1,6 @@
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
-/************************************************************************/
 // Methods for ACE_EH_Dispatch_Info
-/************************************************************************/
 
 ACE_INLINE
 ACE_EH_Dispatch_Info::ACE_EH_Dispatch_Info () :
@@ -45,9 +43,7 @@ ACE_EH_Dispatch_Info::dispatch () const
   return this->dispatch_;
 }
 
-/************************************************************************/
 // Methods for ACE_TP_Token_Guard
-/************************************************************************/
 
 ACE_INLINE
 ACE_TP_Token_Guard::ACE_TP_Token_Guard (ACE_Select_Reactor_Token &token)
@@ -84,10 +80,7 @@ ACE_TP_Token_Guard::is_owner ()
   return this->owner_;
 }
 
-
-/************************************************************************/
 // Methods for ACE_TP_Reactor
-/************************************************************************/
 
 ACE_INLINE void
 ACE_TP_Reactor::no_op_sleep_hook (void *)

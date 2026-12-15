@@ -1,7 +1,7 @@
 /**
- * @file    id_map.hpp
+ * @file id_map.hpp
  *
- * This file contains the ID_Map class which links XML IDREF objects to their
+ * @brief This file contains the ID_Map class which links XML IDREF objects to their
  * XML ID counterparts. In the output files, this means that an
  * @c IDREF_name_ptr() call returns a pointer to the identified object.
  *

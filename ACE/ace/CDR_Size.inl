@@ -30,7 +30,6 @@ ACE_SizeCDR::total_length () const
   return this->size_;
 }
 
-
 // Encode the CDR stream.
 
 ACE_INLINE ACE_CDR::Boolean
@@ -306,10 +305,6 @@ ACE_SizeCDR::write_longdouble_array (ACE_CDR::LongDouble const* x,
                             ACE_CDR::LONGDOUBLE_ALIGN,
                             length);
 }
-
-
-// ****************************************************************
-
 
 ACE_INLINE ACE_CDR::Boolean
 operator<< (ACE_SizeCDR &ss, ACE_CDR::Char x)

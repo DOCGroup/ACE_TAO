@@ -1,15 +1,13 @@
-//=============================================================================
 /**
- *  @file    Thread_Timer_Queue_Custom_Handler_Test.h
+ *  @file Thread_Timer_Queue_Custom_Handler_Test.h
  *
- *  This code exercises the @c ACE_Thread_Timer_Queue_Adapter using
+ *  @brief This code exercises the @c ACE_Thread_Timer_Queue_Adapter using
  *  an @c ACE_Timer_Heap_T. It also demonstrates using a custom handler for
  *  timer events.
  *
- *  @author Carlos O'Ryan <coryan@cs.wustl.edu> and Sergio Flores-Gaitan <sergio@cs.wustl.edu> and Alon Diamant <diamant.alon@gmail.com>
+ *  @author Carlos O'Ryan <coryan@cs.wustl.edu>, Sergio Flores-Gaitan
+ *          <sergio@cs.wustl.edu>, and Alon Diamant <diamant.alon@gmail.com>
  */
-//=============================================================================
-
 
 #ifndef _THREAD_TIMER_QUEUE_TEST_H_
 #define _THREAD_TIMER_QUEUE_TEST_H_
@@ -57,7 +55,8 @@ public:
   /// This method runs the event loop in the new thread.
   virtual int svc ();
 
-  // = Some helper methods.
+  /// @name Helper methods
+  /// @{
 
   /// Add a new timer to expire in @a seconds more.
   int add_timer (void *);
@@ -73,6 +72,7 @@ public:
 
   /// Dump the state of the timer queue.
   void dump ();
+  /// @}
 
 private:
   /// The timer queue implementation.

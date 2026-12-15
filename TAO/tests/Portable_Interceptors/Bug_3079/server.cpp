@@ -53,7 +53,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       Server_ORBInitializer *temp_initializer = 0;
       ACE_NEW_RETURN (temp_initializer,
                       Server_ORBInitializer,
-                      -1);  // No exceptions yet!
+                      -1);
       PortableInterceptor::ORBInitializer_var orb_initializer =
         temp_initializer;
 

@@ -1,10 +1,7 @@
-//==========================================================================
 /**
- *  @file    Thread_Mutex.h
- *
+ *  @file Thread_Mutex.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//==========================================================================
 
 #ifndef ACE_THREAD_MUTEX_H
 #define ACE_THREAD_MUTEX_H
@@ -33,8 +30,8 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
  * process).
  *
  * This implementation is optimized for locking threads that are
- * in the same process.  It maps to <CRITICAL_SECTION>s on NT
- * and <ACE_mutex_t> with <type> set to <USYNC_THREAD> on UNIX.
+ * in the same process.  It maps to @c CRITICAL_SECTIONs on NT
+ * and @c ACE_mutex_t with @c type set to @c USYNC_THREAD on UNIX.
  * ACE_Thread_Mutex is recursive on some platforms (like
  * Win32). However, on most platforms it is not
  * recursive.  To be totally safe and portable, developers

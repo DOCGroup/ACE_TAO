@@ -1,21 +1,17 @@
-//=============================================================================
 /**
- *  @file    valuetype_obv_ch.cpp
+ *  @file valuetype_obv_ch.cpp
  *
- *  Visitor generating code for Valuetypes in the client header
+ *  @brief Visitor generating code for Valuetypes in the client header
  *  OBV_ class
  *  (see C++ mapping OMG 20.17)
  *
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de>
  *  @author based on interface_ch.cpp from Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "valuetype.h"
 
-// ******************************************************
 // Valuetype visitor for client header
-// ******************************************************
 
 be_visitor_valuetype_obv_ch::be_visitor_valuetype_obv_ch (
     be_visitor_context *ctx

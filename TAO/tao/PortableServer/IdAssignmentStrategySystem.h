@@ -1,6 +1,5 @@
 /**
  *  @file IdAssignmentStrategySystem.h
- *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 #ifndef TAO_IDASSIGNMENTSTRATEGYSYSTEM_H

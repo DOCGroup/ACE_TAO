@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Reactor_Performance_Test.h
+ *  @file Reactor_Performance_Test.h
  *
- *  This file includes template class definitions for the
+ *  @brief This file includes template class definitions for the
  *  Reactor_Performance_Test.cpp program.
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu> and Steve Huston <shuston@riverace.com>
  */
-//=============================================================================
-
 
 #ifndef ACE_TESTS_REACTOR_PERFORMANCE_TEST_H
 #define ACE_TESTS_REACTOR_PERFORMANCE_TEST_H

@@ -1,7 +1,7 @@
 /**
- *  @file    Task_Test.cpp
+ *  @file Task_Test.cpp
  *
- *    This test program illustrates how the ACE barrier
+ *    @brief This test program illustrates how the ACE barrier
  *    synchronization mechanisms work in conjunction with the
  *    @c ACE_Task and the @c ACE_Thread_Manager.  This also illustrates
  *    how the @c ACE_Thread_Hook mechanism works.

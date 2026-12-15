@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    ami_handler_reply_stub_operation_cs.cpp
- *
- *  Visitor generating code for Operation in the stubs file.
- *
+ *  @file ami_handler_reply_stub_operation_cs.cpp
+ *  @brief Visitor generating code for Operation in the stubs file.
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "operation.h"
 

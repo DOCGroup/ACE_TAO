@@ -1,6 +1,5 @@
 /**
  * @file URLBase.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 
@@ -186,7 +185,6 @@ namespace ACE
               ACE_CString host_;
               u_short port_;
           };
-
 
         /**
         * @class ACE_INet_URL_INetAuthBase

@@ -1,6 +1,5 @@
 /**
- *  @file   Codeset_Translator_Base.h
- *
+ *  @file Codeset_Translator_Base.h
  *  @author   Phil Mesnier <mesnier_p@ociweb.com>
  */
 
@@ -28,8 +27,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_InputCDR;
 class TAO_OutputCDR;
-
-// ****************************************************************
 
 /**
  * @class TAO_Codeset_Translator_Base

@@ -1,7 +1,6 @@
 /**
  * @file CodeSetContext.pidl
- *
- * This file is used to generate CodeSetContextC.*
+ * @brief This file is used to generate CodeSetContextC.*
  */
 
 #ifndef TAO_CORBA_CODESETCONTEXT_PIDL

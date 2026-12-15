@@ -207,7 +207,6 @@ typedef struct page_list {
     int                 port_number[MAXNUMOFFILES];
 }page_list_t;
 
-
 /* shared variables */
 extern THREAD FILE *debugfile;
 extern int debug;

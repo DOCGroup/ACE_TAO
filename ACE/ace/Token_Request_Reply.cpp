@@ -125,10 +125,6 @@ ACE_Token_Request::dump () const
 #endif /* ACE_HAS_DUMP */
 }
 
-// ************************************************************
-// ************************************************************
-// ************************************************************
-
 // Create a ACE_Token_Reply message.
 
 ACE_Token_Reply::ACE_Token_Reply () // Type of reply.

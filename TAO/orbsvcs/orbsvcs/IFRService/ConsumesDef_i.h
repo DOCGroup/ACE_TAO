@@ -1,8 +1,6 @@
 /**
- *  @file    ConsumesDef_i.h
- *
- *  ConsumesDef servant class.
- *
+ *  @file ConsumesDef_i.h
+ *  @brief ConsumesDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file    Identity_Server.h
+ *  @file Identity_Server.h
  *
- *  Driver for identity server, which is used to test/demonstrate
+ *  @brief Driver for identity server, which is used to test/demonstrate
  *  the functionality of the Load Balancing service.
  *
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef IDENTITY_SERVER_H_
 #define IDENTITY_SERVER_H_

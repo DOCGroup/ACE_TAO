@@ -1,16 +1,13 @@
-//=============================================================================
 /**
- *  @file    Concurrency_Utils.h
+ *  @file Concurrency_Utils.h
  *
- *    This class implements a Concurrency Server wrapper class which
+ *    @brief This class implements a Concurrency Server wrapper class which
  *    holds a number of lock sets.  The server must run in the
  *    thread per request concurrency model in order to let the
  *    clients block on the semaphores.
  *
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef _CONCURRENCY_SERVER_H
 #define _CONCURRENCY_SERVER_H

@@ -1,24 +1,15 @@
-
-//=============================================================================
 /**
- *  @file    ub_struct_seq.h
- *
- *   Tests unbounded struct sequence
- *
+ *  @file ub_struct_seq.h
+ *   @brief Tests unbounded struct sequence
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef ALT_MAPPING_TEST_UNBOUNED_STRUCT_SEQUENCE_H
 #define ALT_MAPPING_TEST_UNBOUNED_STRUCT_SEQUENCE_H
 
 #include "alt_mappingC.h"
 
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
-//           test unbounded sequence of structs
-// =*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*
-
+/// Tests an unbounded sequence of structs.
 class Test_Unbounded_Struct_Sequence
 {
 public:

@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    ExceptionList.h
+ *  @file ExceptionList.h
  *
- *  This file defines the ExceptionList datatype used in
+ *  @brief This file defines the ExceptionList datatype used in
  *  dynamic invocations.
  *
  *  @author  Copyright 1994-1995 by Sun Microsystems Inc.
  */
-//=============================================================================
 
 #ifndef TAO_CORBA_EXCEPTIONLIST_H
 #define TAO_CORBA_EXCEPTIONLIST_H
@@ -50,14 +48,12 @@ namespace CORBA
   class TAO_DynamicInterface_Export ExceptionList
   {
   public:
-    /// Constructor.
     ExceptionList () = default;
 
     /// Constructor - initialize given a length and an array of
     /// TypeCodes.
     ExceptionList (CORBA::ULong len, CORBA::TypeCode_ptr *tc_list);
 
-    /// Destructor.
     ~ExceptionList ();
 
     /// Return the number of elements.

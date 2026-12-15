@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file   Factory_Trader.cpp
+ *  @file Factory_Trader.cpp
  *
- * A colocated instance of the Trading Service, only part of
+ * @brief A colocated instance of the Trading Service, only part of
  * the functionality provided is used. This class serves
  * as Wrapper around the Trading Service and provides
  * smaller interfaces.
@@ -11,8 +9,6 @@
  *
  *  @author Michael Kircher  (mk1@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #include "orbsvcs/Log_Macros.h"
 #include "Factory_Trader.h"

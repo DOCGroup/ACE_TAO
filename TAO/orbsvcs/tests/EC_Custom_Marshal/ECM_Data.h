@@ -1,11 +1,7 @@
-//
-// ============================================================================
-//
-// = DESCRIPTION
-//   Simple C++ data to show how custom marshalling can be used for
-//   non-IDL types.
-//
-// ============================================================================
+/**
+ * @file ECM_Data.h
+ * @brief Data types used to demonstrate custom marshaling of non-IDL data.
+ */
 
 #ifndef ECM_DATA_H
 #define ECM_DATA_H

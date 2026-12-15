@@ -1,6 +1,5 @@
 /**
  *  @file Policy_Creator_T.h
- *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

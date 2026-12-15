@@ -48,7 +48,6 @@ MainFrame::MainFrame(const wxString& title, const wxPoint& pos, const wxSize& si
                   wxTR_EDIT_LABELS | wxTR_HAS_BUTTONS | wxTR_LINES_AT_ROOT);
   m_pTreeCtrl->SetpListCtrl(m_pListCtrl);
 
-
   // Setup splitter
   m_pSplitter->SplitVertically(m_pTreeCtrl, m_pListCtrl);
   m_pSplitter->SetMinimumPaneSize(100);
@@ -95,7 +94,6 @@ MainFrame* MainFrame::Instance()
   assert(m_pInstance);
   return m_pInstance;
 }
-
 
 // event handlers
 

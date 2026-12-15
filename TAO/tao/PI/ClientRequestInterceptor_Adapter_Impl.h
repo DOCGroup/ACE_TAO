@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    ClientRequestInterceptor_Adapter_Impl.h
+ *  @file ClientRequestInterceptor_Adapter_Impl.h
  *
- *   This file an adapter class to simplify the support of
+ *   @brief This file an adapter class to simplify the support of
  *   interceptors.
  *
  *  @author  Nanbor Wang <nanbor@cs.wustl.edu>
@@ -10,7 +9,6 @@
  *  @author  Kirthika Parameswaran  <kirthika@cs.wustl.edu>
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
 
 #ifndef TAO_CLIENT_REQUEST_INTERCEPTOR_ADAPTER_IMPL_H
 #define TAO_CLIENT_REQUEST_INTERCEPTOR_ADAPTER_IMPL_H

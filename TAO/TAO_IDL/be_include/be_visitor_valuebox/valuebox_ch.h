@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    valuebox_ch.h
+ *  @file valuebox_ch.h
  *
- *  Concrete visitor for the Valuebox node.
+ *  @brief Concrete visitor for the Valuebox node.
  *  This provides code generation for valueboxes in the client header.
  *
  *  @author Gary Maxey
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_VALUEBOX_CH_H_
 #define _BE_VISITOR_VALUEBOX_CH_H_
@@ -17,9 +15,7 @@
 /**
  * @class be_visitor_valuebox_ch
  *
- * @brief be_visitor_valuebox_ch
- *
- * This is a concrete visitor to generate the client header for valuebox
+ * @brief This is a concrete visitor to generate the client header for valuebox
  */
 class be_visitor_valuebox_ch : public be_visitor_valuebox
 {

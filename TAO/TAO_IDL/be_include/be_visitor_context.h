@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    be_visitor_context.h
+ *  @file be_visitor_context.h
  *
- *  This class serves to provide all the necessary context information to the
+ *  @brief This class serves to provide all the necessary context information to the
  *  visitor as it generates code. This may include the scope inside which the
  *  code is generated, the output file that is being used, and others. This
  *  context information will be passed to the abstract/concrete visitor
@@ -10,7 +9,6 @@
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_CONTEXT_H
 #define TAO_BE_VISITOR_CONTEXT_H

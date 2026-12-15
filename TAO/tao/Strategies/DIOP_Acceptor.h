@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    DIOP_Acceptor.h
- *
- *  DIOP specific acceptor processing
- *
+ *  @file DIOP_Acceptor.h
+ *  @brief DIOP specific acceptor processing
  *  @author  Michael Kircher
  */
-//=============================================================================
-
 
 #ifndef TAO_DIOP_ACCEPTOR_H
 #define TAO_DIOP_ACCEPTOR_H

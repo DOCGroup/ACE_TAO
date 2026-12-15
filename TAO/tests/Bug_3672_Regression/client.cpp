@@ -1,14 +1,9 @@
-
-//=============================================================================
 /**
- *  @file    client.cpp
- *
- *  A client which uses the AMI callback model.
- *
+ *  @file client.cpp
+ *  @brief A client which uses the AMI callback model.
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
 
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
@@ -61,7 +56,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   // Indicates successful parsing of the command line
   return 0;
 }
-
 
 /**
  * @class Client
@@ -278,8 +272,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   return parameter_corruption;
 }
-
-// ****************************************************************
 
 void
 Client::clear ()

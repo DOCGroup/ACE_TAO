@@ -1,9 +1,7 @@
 /**
- *  @file   be_visitor_xplicit_pre_proc.cpp
- *
+ *  @file be_visitor_xplicit_pre_proc.cpp
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "be_visitor_xplicit_pre_proc.h"
 #include "be_home.h"

@@ -59,7 +59,6 @@ TAO_Log_i::init ()
   this->thresholds_ = thresholds.in ();
   this->reset_capacity_alarm_threshold ();
 
-
   // fetch the log QoS from the log record store
   DsLogAdmin::QoSList_var qos =
     this->recordstore_->get_log_qos ();
@@ -67,14 +66,12 @@ TAO_Log_i::init ()
   // initialize the internal representation.
   this->reset_log_qos (qos.in ());
 
-
   // fetch the week mask from the log record store
   DsLogAdmin::WeekMask_var week_mask =
     this->recordstore_->get_week_mask ();
 
   // initialize the internal representation
   this->reset_week_mask (week_mask.in ());
-
 
   // fetch the maximum record life from the log record store
   CORBA::ULong max_record_life =

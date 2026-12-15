@@ -76,7 +76,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       poa_manager->activate ();
 
-
       // Let the client perform the test in a separate thread
 
 

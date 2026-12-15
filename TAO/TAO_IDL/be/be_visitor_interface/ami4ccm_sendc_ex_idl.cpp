@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    ami4ccm_sendc_ex_idl.cpp
- *
- *  Visitor generating code for AMI4CCM Interfaces in the executor IDL
- *
+ *  @file ami4ccm_sendc_ex_idl.cpp
+ *  @brief Visitor generating code for AMI4CCM Interfaces in the executor IDL
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "interface.h"
 

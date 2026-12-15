@@ -1,7 +1,7 @@
 /**
- *  @file    FTAPP_Analyzer_Main.cpp
+ *  @file FTAPP_Analyzer_Main.cpp
  *
- *  This file is part of Fault Tolerant CORBA.
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  This file provides the main routine for a stub FaultAnalyzer
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>

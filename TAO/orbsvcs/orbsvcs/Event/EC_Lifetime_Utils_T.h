@@ -1,10 +1,9 @@
 /**
- *  @file   EC_Lifetime_Utils_T.h
- *
+ *  @file EC_Lifetime_Utils_T.h
  *  @author Jody Hagins (jody@atdesk.com)
  *  @author Marina Spivak (marina@atdesk.com)
  *
- *  This file is a temporary place for general CORBA application
+ *  @brief This file is a temporary place for general CORBA application
  *  utility classes.  These classes will be moved out from the EC
  *  library and into TAO or will be replaced by other TAO classes with
  *  similar functionality.
@@ -32,9 +31,6 @@ void activate (T & obj_ref,
                PortableServer::POA_ptr poa,
                PortableServer::ServantBase * servant,
                TAO_EC_Object_Deactivator & object_deactivator);
-
-
-//***************************************************************************
 
 /**
  * @class TAO_EC_Auto_Command<COMMAND>
@@ -67,9 +63,6 @@ private:
   T command_;
   bool allow_command_;
 };
-
-
-//***************************************************************************
 
 template <class T>
 class TAO_EC_Shutdown_Command

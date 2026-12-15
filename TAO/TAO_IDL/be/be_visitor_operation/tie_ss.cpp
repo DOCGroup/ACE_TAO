@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    tie_ss.cpp
- *
- *  Visitor generating code for operations for the TIE class.
- *
+ *  @file tie_ss.cpp
+ *  @brief Visitor generating code for operations for the TIE class.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "operation.h"
 

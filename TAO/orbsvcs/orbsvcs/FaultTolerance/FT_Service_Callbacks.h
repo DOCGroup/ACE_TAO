@@ -1,12 +1,8 @@
-//=============================================================================
 /**
  * @file FT_Service_Callbacks.h
- *
- * A concrete FT service callback implementation
- *
+ * @brief A concrete FT service callback implementation
  * @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_FT_CALLBACKS_H
 #define TAO_FT_CALLBACKS_H
@@ -42,7 +38,6 @@ public:
   /// Constructor
   TAO_FT_Service_Callbacks (TAO_ORB_Core *);
 
-  /// Dtor
   ~TAO_FT_Service_Callbacks () override;
 
   /// Select the profile from MProfile as the needs of the services

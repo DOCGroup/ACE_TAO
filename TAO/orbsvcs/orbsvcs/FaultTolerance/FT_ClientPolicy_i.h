@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   FT_ClientPolicy_i.h
- *
+ *  @file FT_ClientPolicy_i.h
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_FT_CLIENTPOLICY_I_H
 #define TAO_FT_CLIENTPOLICY_I_H
@@ -74,7 +70,6 @@ private:
   /// The attribute
   TimeBase::TimeT request_duration_;
 };
-
 
 /**
  * @class TAO_FT_Heart_Beat_Policy

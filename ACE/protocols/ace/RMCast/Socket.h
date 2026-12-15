@@ -34,7 +34,6 @@ namespace ACE_RMCast
     virtual void
     send (void const* buf, size_t s);
 
-
     // Block if message is not available. Upon successful completion
     // return the next message. Otherwise return -1 and errno set to
     // indicate the error. ENOENT indicates that the sender does not
@@ -45,7 +44,6 @@ namespace ACE_RMCast
 
     virtual ssize_t
     recv (void* buf, size_t s, ACE_INET_Addr& from);
-
 
     // Block for up to <timeout> until message is available. Upon
     // successful completion return the next message. Otherwise
@@ -62,7 +60,6 @@ namespace ACE_RMCast
           ACE_Time_Value const& timeout,
           ACE_INET_Addr& from);
 
-
     // Block if message is not available. Upon successful completion
     // return the size of the next message. Otherwise return -1 and
     // errno set to indicate the error. ENOENT indicates that the
@@ -70,7 +67,6 @@ namespace ACE_RMCast
     //
     virtual ssize_t
     size ();
-
 
     // Block for up to <timeout> until message is available. Upon
     // successful completion return the size of the next message.

@@ -1,21 +1,16 @@
-
-//=============================================================================
 /**
- *  @file    any_op_cs.cpp
+ *  @file any_op_cs.cpp
  *
- *  Visitor generating code for Any operators for valueboxes in the stubs
+ *  @brief Visitor generating code for Any operators for valueboxes in the stubs
  *  file.
  *
  *  @author Gary Maxey
  */
-//=============================================================================
 
 #include "valuebox.h"
 
-// ***************************************************************************
 // Valuebox visitor for generating Any operator declarations in the client
 // stubs file
-// ***************************************************************************
 
 be_visitor_valuebox_any_op_cs::be_visitor_valuebox_any_op_cs (
     be_visitor_context *ctx

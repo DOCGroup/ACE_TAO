@@ -1,11 +1,8 @@
-//=============================================================================
 /**
- *  @file    Any_Impl.h
- *
+ *  @file Any_Impl.h
  *  @author Carlos O'Ryan
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef TAO_ANY_IMPL_H
 #define TAO_ANY_IMPL_H

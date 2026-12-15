@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    union.cpp
- *
- *  Generic visitor generating code for Unions
- *
+ *  @file union.cpp
+ *  @brief Generic visitor generating code for Unions
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "union.h"
 

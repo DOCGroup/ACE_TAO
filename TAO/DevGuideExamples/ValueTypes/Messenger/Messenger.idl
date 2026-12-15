@@ -1,5 +1,5 @@
 /// @file Messenger.idl
-/// Modified to make use of ValueTypes
+/// @brief Modified to make use of ValueTypes
 
 /// Demonstrates how ValueTypes can let you make wrapper classes
 /// that make sequences easier to work with, and can simplify

@@ -1,7 +1,7 @@
 /**
- *  @file   CEC_Defaults.h
+ *  @file CEC_Defaults.h
  *
- * In this file we set the compile time defaults for the event
+ * @brief In this file we set the compile time defaults for the event
  * channel.
  *
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)

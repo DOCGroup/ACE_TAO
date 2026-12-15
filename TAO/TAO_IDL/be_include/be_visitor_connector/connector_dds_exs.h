@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    connector_dds_exs.h
+ *  @file connector_dds_exs.h
  *
- *  Concrete visitor for the DDS Connector node.
+ *  @brief Concrete visitor for the DDS Connector node.
  *  This provides for code generation in the exec impl source.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef _BE_CONNECTOR_CONNECTOR_DDS_EXS_H_
 #define _BE_CONNECTOR_CONNECTOR_DDS_EXS_H_

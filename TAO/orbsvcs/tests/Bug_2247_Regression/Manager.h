@@ -20,20 +20,23 @@ public:
   Manager &operator= (Manager const &) = delete;
   Manager &operator= (Manager &&) = delete;
 
+  /// Initializes the ORB and POA.
   void init (int argc,
              ACE_TCHAR *argv[]);
 
   // Initialize the ORB, POA etc.
 
+  /// Merges the IORs from the configured servers.
   int make_merged_iors ();
-  // Merges the different IORS
 
+  /// Sets the properties for the profiles.
   int set_properties ();
   // Sets the properties for the profiles
 
   int run ();
   // Run the  ORB event loop..
 
+  /// Writes the merged IOR to a file.
   int write_to_file ();
   // Write the merged IOR to a file
 

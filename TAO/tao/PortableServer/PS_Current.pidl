@@ -1,6 +1,5 @@
 /**
  * @file PS_Current.pidl
- *
  * @brief PIDL source for the PortableServer module.
  */
 

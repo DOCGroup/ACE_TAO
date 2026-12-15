@@ -26,7 +26,6 @@ public:
   // ctor.
 
   ~Echo_Client_Request_Interceptor () override = default;
-  // dtor.
 
   Echo_Client_Request_Interceptor (Echo_Client_Request_Interceptor const &) = delete;
   Echo_Client_Request_Interceptor &operator= (Echo_Client_Request_Interceptor const &) = delete;

@@ -1,15 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    manual.cpp
- *
- *  Allows manual operations on local and remote tokens.
- *
+ *  @file manual.cpp
+ *  @brief Allows manual operations on local and remote tokens.
  *  @author Tim Harrison
  */
-//=============================================================================
-
-
 #include "ace/Get_Opt.h"
 #include "ace/Local_Tokens.h"
 #include "ace/Remote_Tokens.h"

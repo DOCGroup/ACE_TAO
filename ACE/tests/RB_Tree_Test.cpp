@@ -1,7 +1,7 @@
 /**
- *  @file    RB_Tree_Test.cpp
+ *  @file RB_Tree_Test.cpp
  *
- *  This is a test to verify and illustrate the use of the
+ *  @brief This is a test to verify and illustrate the use of the
  *  @c ACE_RB_Tree @c ACE_RB_Tree_Iterator and
  *  @c ACE_RB_Tree_Reverse_Iterator classes.  Two different key and
  *  item types are used in order to demonstrate specialization of
@@ -498,8 +498,6 @@ run_main (int, ACE_TCHAR *[])
   return 0;
 }
 
-// Constructor.
-
 template <class EXT_ID, class INT_ID, class COMPARE_KEYS, class ACE_LOCK>
 ACE_RB_Tree_Test<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::ACE_RB_Tree_Test
   (int entry_count,
@@ -537,7 +535,6 @@ ACE_RB_Tree_Test<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::run_test ()
   test_tree_deletion ();
   test_post_deletion_iteration ();
 }
-
 
 // Tests stable and deprecated insertion interfaces.
 
@@ -641,7 +638,6 @@ ACE_RB_Tree_Test<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::test_post_insertion_it
   ++stable_rev_iter_;
   ++deprecated_fwd_iter_;
   ++deprecated_rev_iter_;
-
 
   // Make sure each item in each tree has been visited
   if (stable_fwd_iter_.done () != 1)

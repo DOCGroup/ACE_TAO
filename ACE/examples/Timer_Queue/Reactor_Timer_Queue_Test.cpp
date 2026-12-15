@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
-*  @file    Reactor_Timer_Queue_Test.cpp
- *
- *  This example tests the timer queue mechanism of ACE_Reactor.
- *
+*  @file Reactor_Timer_Queue_Test.cpp
+ *  @brief This example tests the timer queue mechanism of ACE_Reactor.
  *  @author Nanbor Wang <nw1@cs.wustl.edu> and Sergio Flores-Gaitan <sergio@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/OS_NS_sys_time.h"
 #include "ace/Thread_Manager.h"

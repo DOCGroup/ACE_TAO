@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    widget_test.cpp
- *
+ *  @file widget_test.cpp
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
-//=============================================================================
 
 #include "ace/OS_main.h"
 #include "Widget.h"

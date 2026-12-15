@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    cdr_op_cs.cpp
- *
- *  Visitor generating code for CDR operators for exceptions
- *
+ *  @file cdr_op_cs.cpp
+ *  @brief Visitor generating code for CDR operators for exceptions
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "exception.h"
 

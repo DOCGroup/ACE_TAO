@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    gatewayd.cpp
+ *  @file gatewayd.cpp
  *
- *  Driver for the gateway daemon (gatewayd).  Note that this is
+ *  @brief Driver for the gateway daemon (gatewayd).  Note that this is
  *  completely generic code due to the Service Configurator
  *  framework!
  *
  *  @author Douglas C. Schmidt
  */
-//=============================================================================
 
 #include "ace/OS_NS_unistd.h"
 #include "ace/Service_Config.h"

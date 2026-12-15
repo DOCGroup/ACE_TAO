@@ -1,6 +1,5 @@
 /**
  *  @file Peer.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -36,7 +35,6 @@ public:
   /// Constructor
   TAO_Notify_Peer ();
 
-  /// Destructor
   virtual ~TAO_Notify_Peer ();
 
   /// This method sigantures deliberately match the RefCounting methods

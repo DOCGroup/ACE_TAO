@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    be_decl.cpp
+ *  @file be_decl.cpp
  *
- *  Extension of class AST_Decl that provides additional means for C++
+ *  @brief Extension of class AST_Decl that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "be_decl.h"
 #include "be_scope.h"
@@ -494,7 +491,6 @@ be_decl::ami4ccm_ex_idl_gen ()
   return this->ami4ccm_ex_idl_gen_;
 }
 
-// Set the flag indicating that code generation is done.
 void
 be_decl::cli_hdr_gen (bool val)
 {
@@ -758,8 +754,6 @@ be_decl::ami4ccm_ex_idl_gen (bool val)
 {
   this->ami4ccm_ex_idl_gen_ = val;
 }
-
-//==========================================
 
 int
 be_decl::accept (be_visitor *visitor)

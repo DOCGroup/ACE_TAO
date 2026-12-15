@@ -24,8 +24,6 @@ namespace ACE
       , last_ (0.0)
     {}
 
-    //=============================================================
-
     Monitor_Control_Types::Constraint::Constraint (Constraint const& rhs)
       : expr (rhs.expr),
         control_action (rhs.control_action)

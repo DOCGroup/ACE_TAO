@@ -88,8 +88,6 @@ TAO_EC_Queue::is_full_i ()
   return static_cast<size_t> (this->cur_count_) > this->high_water_mark_;
 }
 
-// ****************************************************************
-
 int
 TAO_EC_Dispatching_Task::svc ()
 {
@@ -178,21 +176,15 @@ TAO_EC_Dispatching_Task::push (TAO_EC_ProxyPushSupplier *proxy,
   this->putq (mb);
 }
 
-// ****************************************************************
-
 TAO_EC_Dispatch_Command::~TAO_EC_Dispatch_Command ()
 {
 }
-
-// ****************************************************************
 
 int
 TAO_EC_Shutdown_Task_Command::execute ()
 {
   return -1;
 }
-
-// ****************************************************************
 
 TAO_EC_Push_Command::~TAO_EC_Push_Command ()
 {

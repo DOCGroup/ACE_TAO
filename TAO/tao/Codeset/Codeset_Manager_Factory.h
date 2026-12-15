@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Codeset_Manager_Factory.h
- *
+ *  @file Codeset_Manager_Factory.h
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_CODESET_MANAGER_FACTORY_H
 #define TAO_CODESET_MANAGER_FACTORY_H
@@ -20,9 +16,6 @@
 
 #include "ace/Service_Config.h"
 #include "tao/Codeset_Manager_Factory_Base.h"
-
-
-// ****************************************************************
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

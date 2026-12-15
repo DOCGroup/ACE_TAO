@@ -1,15 +1,11 @@
-//=============================================================================
 /**
  * @file Message_Queue_Test_Ex.h
- *
- * Define class needed for generating templates.
- *
+ * @brief Define class needed for generating templates.
  * @author Michael Vitlo <mvitalo@sprynet.com>
  * @author Irfan Pyarali <irfan@cs.wustl.edu>
  * @author David L. Levine <levine@cs.wustl.edu>
  * @author Guy Peleg <guy.peleg@amdocs.com>
  */
-//=============================================================================
 
 #ifndef ACE_TESTS_MESSAGE_QUEUE_TEST_EX_H
 #define ACE_TESTS_MESSAGE_QUEUE_TEST_EX_H

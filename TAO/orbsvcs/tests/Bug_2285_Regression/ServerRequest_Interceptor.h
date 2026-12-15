@@ -1,6 +1,3 @@
-//=============================================================================
-//=============================================================================
-
 #ifndef TAO249_SERVER_REQUEST_INTERCEPTOR_H
 #define TAO249_SERVER_REQUEST_INTERCEPTOR_H
 
@@ -31,16 +28,14 @@ TAO249_ServerRequest_Interceptor &operator= (TAO249_ServerRequest_Interceptor &&
 /// Destructor.
 ~TAO249_ServerRequest_Interceptor () override;
 
-/**
- * @name Methods Required by the Server Request Interceptor
- * Interface
- *
- * These are methods that must be implemented since they are pure
- * virtual in the abstract base class.  They are the canonical
- * methods required for all server request interceptors.
- */
-/// @{
-/// Return the name of this ServerRequestinterceptor.
+  /**
+   * @name Methods Required by the Server Request Interceptor Interface
+   *
+   * These methods implement the pure virtual ServerRequestInterceptor
+   * operations.
+   */
+  /// @{
+  /// Return the name of this server request interceptor.
 char * name () override;
 
 void destroy () override;

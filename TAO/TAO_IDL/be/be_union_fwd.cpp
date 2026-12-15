@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    be_union_fwd.cpp
+ *  @file be_union_fwd.cpp
  *
- *  Extension of class AST_UnionFwd that provides additional means for C++
+ *  @brief Extension of class AST_UnionFwd that provides additional means for C++
  *  mapping of a union.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "be_union_fwd.h"
 #include "be_visitor.h"

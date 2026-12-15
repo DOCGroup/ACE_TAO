@@ -17,8 +17,6 @@
 #include <algorithm>
 #include <chrono>
 
-// *********************************************************************
-
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**
@@ -46,7 +44,6 @@ public:
                          u_long error = 0) override;
 };
 
-// *********************************************************************
 ACE_POSIX_Proactor::ACE_POSIX_Proactor ()
   :  os_id_ (ACE_OS_UNDEFINED)
 {
@@ -1660,9 +1657,6 @@ ACE_POSIX_AIOCB_Proactor::cancel_aiocb (ACE_POSIX_Asynch_Result * result)
     return 2;
 }
 
-
-// *********************************************************************
-
 #if defined(ACE_HAS_POSIX_REALTIME_SIGNALS)
 
 ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor (size_t max_aio_operations)
@@ -1697,10 +1691,8 @@ ACE_POSIX_SIG_Proactor::ACE_POSIX_SIG_Proactor (const sigset_t signal_set,
   :  ACE_POSIX_AIOCB_Proactor (max_aio_operations,
                                ACE_POSIX_Proactor::PROACTOR_SIG)
 {
-  // = Keep <Signal_set> with the Proactor, mask all the signals and
-  //   setup signal actions for the signals in the <signal_set>.
-
-  // = Keep <signal_set> with the Proactor.
+  // Keep the signal set with the Proactor, mask its signals, and set
+  // up the process signal actions.
 
   // Empty the signal set first.
   if (sigemptyset (&this->RT_completion_signals_) == -1)
@@ -2008,7 +2000,7 @@ ACE_POSIX_SIG_Proactor::handle_events_i (ACE_Time_Value const *timeout)
         if (asynch_result == nullptr)
           break;
 
-        // Call the application code.
+          // Call the application code.
         this->application_specific_code (asynch_result,
                                          transfer_count,
                                          nullptr,             // No completion key.
@@ -2030,8 +2022,6 @@ ACE_POSIX_SIG_Proactor::handle_events_i (ACE_Time_Value const *timeout)
 }
 
 #endif /* ACE_HAS_POSIX_REALTIME_SIGNALS */
-
-// *********************************************************************
 
 ACE_POSIX_Asynch_Timer::ACE_POSIX_Asynch_Timer
   (ACE_Handler::Proxy_Ptr const &handler_proxy,
@@ -2056,9 +2046,6 @@ ACE_POSIX_Asynch_Timer::complete (size_t       /* bytes_transferred */,
   if (handler != nullptr)
     handler->handle_time_out (this->time_, this->act ());
 }
-
-
-// *********************************************************************
 
 ACE_POSIX_Wakeup_Completion::ACE_POSIX_Wakeup_Completion
   (ACE_Handler::Proxy_Ptr const &handler_proxy,

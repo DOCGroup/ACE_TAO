@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    field_cs.h
+ *  @file field_cs.h
  *
- *   Visitor for the Valuetype class.
+ *   @brief Visitor for the Valuetype class.
  *   This one generates code for accessor and modifier functions of
  *   valuetype state members (in the stub file).
  *
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de> derived from be_visitor_union_branch/public_ci.h
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_VALUETYPE_FIELD_CS_H_
 #define _BE_VISITOR_VALUETYPE_FIELD_CS_H_
@@ -18,9 +16,7 @@
 /**
  * @class be_visitor_valuetype_field_cs
  *
- * @brief be_visitor_valuetype_field_cs
- *
- * This visitor is used to generate the accessors and modifiers
+ * @brief This visitor is used to generate the accessors and modifiers
  * for the members of valuetype
  */
 class be_visitor_valuetype_field_cs : public be_visitor_decl

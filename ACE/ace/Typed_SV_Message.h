@@ -1,11 +1,7 @@
-//==========================================================================
 /**
- *  @file    Typed_SV_Message.h
- *
+ *  @file Typed_SV_Message.h
  *  @author Doug Schmidt
  */
-//==========================================================================
-
 
 #ifndef ACE_TYPED_SV_MESSAGE_H
 #define ACE_TYPED_SV_MESSAGE_H

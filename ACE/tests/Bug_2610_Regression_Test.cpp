@@ -1,7 +1,7 @@
 /**
  * @file Bug_2610_Regression_Test.cpp
  *
- * Reproduces the problems reported in bug 2610:
+ * @brief Reproduces the problems reported in bug 2610:
  *   https://github.com/DOCGroup/bugzilla/issues/2610
  *
  * @author Milan Cvetkovic <milan.cvetkovic@mpathix.com>

@@ -1,21 +1,16 @@
-
-//=============================================================================
 /**
- *  @file    cdr_op.cpp
+ *  @file cdr_op.cpp
  *
- *  Visitor generating code for the CDR operators for types defined
+ *  @brief Visitor generating code for the CDR operators for types defined
  *  in Root's scope.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "root.h"
 
-// ***************************************************************************
 // Root visitor for generating CDR operator declarations in the client header
 // and stub
-// ***************************************************************************
 
 be_visitor_root_cdr_op::be_visitor_root_cdr_op (be_visitor_context *ctx)
   : be_visitor_root (ctx)

@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    root_ss.cpp
- *
- *  Visitor generating code for the Root in the server skeletons file
- *
+ *  @file root_ss.cpp
+ *  @brief Visitor generating code for the Root in the server skeletons file
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "root.h"
 

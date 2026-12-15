@@ -1,6 +1,5 @@
 /**
- *  @file   ESF_Proxy_Admin.h
- *
+ *  @file ESF_Proxy_Admin.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  *  http://doc.ece.uci.edu/~coryan/EC/index.html
@@ -119,7 +118,6 @@ private:
   Collection *collection_;
 };
 
-// ****************************************************************
 template <class COUNTED>
 class TAO_ESF_RefCountedRef
 {

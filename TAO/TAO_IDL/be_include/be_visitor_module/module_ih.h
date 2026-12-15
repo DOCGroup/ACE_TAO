@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    module_ih.h
+ *  @file module_ih.h
  *
- *  Concrete visitor for the Module class
+ *  @brief Concrete visitor for the Module class
  *  This provides code generation for the module in the implementation header.
  *
  *  @author Yamuna Krishnamurthy (yamuna@cs.wustl.edu)
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_MODULE_MODULE_IH_H_
 #define _BE_VISITOR_MODULE_MODULE_IH_H_
@@ -15,9 +13,7 @@
 /**
  * @class be_visitor_module_ih
  *
- * @brief be_visitor_module_ih
- *
- * This is a concrete visitor to generate the implementation header for module
+ * @brief This is a concrete visitor to generate the implementation header for module
  */
 class be_visitor_module_ih : public be_visitor_module
 {

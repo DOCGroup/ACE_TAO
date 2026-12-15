@@ -1,5 +1,5 @@
 /**
- *  @file    Messaging_Loader.h
+ *  @file Messaging_Loader.h
  */
 
 #ifndef TAO_MESSAGING_LOADER_H

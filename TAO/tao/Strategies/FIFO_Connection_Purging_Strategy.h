@@ -1,10 +1,7 @@
-// ================================================================
 /**
- *  @file   FIFO_Connection_Purging_Strategy.h
- *
+ *  @file FIFO_Connection_Purging_Strategy.h
  *  @author Chad Elliott (elliott_c@ociweb.com)
  */
-// ================================================================
 
 #ifndef TAO_FIFO_PURGING_STRATEGY_H
 #define TAO_FIFO_PURGING_STRATEGY_H
@@ -16,8 +13,6 @@
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
-
-// ****************************************************************
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -35,7 +30,6 @@ class TAO_Strategies_Export TAO_FIFO_Connection_Purging_Strategy:
                             public TAO_Connection_Purging_Strategy
 {
 public:
-  /// The constructor
   explicit TAO_FIFO_Connection_Purging_Strategy (int cache_maximum);
 
   /// Called when accessing an item from the cache

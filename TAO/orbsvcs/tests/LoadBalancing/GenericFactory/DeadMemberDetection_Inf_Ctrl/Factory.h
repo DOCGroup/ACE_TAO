@@ -42,7 +42,7 @@ private:
   /// The factory creation id.
   CORBA::ULong fcid_;
 
-  /// Table that maps FactoryCreationId to Factory_Node
+  /// Tracks the FactoryCreationIds managed by this factory.
   Factory_Map factory_map_;
 
   /// The object id of the servant we are creating.

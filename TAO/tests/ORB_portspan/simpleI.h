@@ -14,7 +14,6 @@ public:
   //Constructor
   simple_i ();
 
-  //Destructor
   ~simple_i () override = default;
 
   void test () override;

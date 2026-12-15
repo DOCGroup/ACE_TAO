@@ -2,9 +2,7 @@
 #define guard_bounded_array_sequence_hpp
 /**
  * @file
- *
  * @brief Implement unbounded sequences for arrays.
- *
  * @author Carlos O'Ryan
  */
 #include "tao/Bounded_Array_Allocation_Traits_T.h"

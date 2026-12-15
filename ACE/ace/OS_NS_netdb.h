@@ -1,12 +1,9 @@
-//=============================================================================
 /**
- *  @file   OS_NS_netdb.h
- *
+ *  @file OS_NS_netdb.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Jesper S. M|ller<stophph@diku.dk>
  *  @author and a cast of thousands...
  */
-//=============================================================================
 
 #ifndef ACE_OS_NS_NETDB_H
 #define ACE_OS_NS_NETDB_H

@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    Functor_T.h
+ *  @file Functor_T.h
  *
- *   Templatized classes for implementing function objects that are
+ *   @brief Templatized classes for implementing function objects that are
  *   used in various places in ACE.  There are currently two major
  *   categories of function objects in ACE: GOF Command Pattern
  *   objects, and STL-style functors for comparison of container
@@ -18,8 +17,6 @@
  *  @author and on STL-style functor implementations originally done by
  *  @author Irfan Pyarali  <irfan@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef ACE_FUNCTOR_T_H
 #define ACE_FUNCTOR_T_H

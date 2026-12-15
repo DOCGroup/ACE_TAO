@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    TypeCodeFactory_i.h
- *
+ *  @file TypeCodeFactory_i.h
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_TYPECODEFACTORY_I_H
 #define TAO_TYPECODEFACTORY_I_H

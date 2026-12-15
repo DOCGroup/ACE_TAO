@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    valuetype.cpp
- *
- *  Visitor generating code for Valuetypes. This is a generic visitor.
- *
+ *  @file valuetype.cpp
+ *  @brief Visitor generating code for Valuetypes. This is a generic visitor.
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de> based on interface.cpp from Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "valuetype.h"
 

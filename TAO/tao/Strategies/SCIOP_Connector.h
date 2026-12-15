@@ -1,13 +1,9 @@
-//=============================================================================
 /**
- *  @file    SCIOP_Connector.h
- *
- *  SCIOP specific connector processing
- *
+ *  @file SCIOP_Connector.h
+ *  @brief SCIOP specific connector processing
  *  @author  Jason Cohen, Lockheed Martin ATL  <jcohen@atl.lmco.com>
  *  @author  Keith O'Hara, Lockheed Martin ATL
  */
-//=============================================================================
 
 #ifndef TAO_SCIOP_CONNECTOR_H
 #define TAO_SCIOP_CONNECTOR_H
@@ -31,8 +27,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_SCIOP_Endpoint;
 
-// ****************************************************************
-
 /**
  * @class TAO_SCIOP_Connector
  *
@@ -45,14 +39,14 @@ class TAO_SCIOP_Endpoint;
 class TAO_Strategies_Export TAO_SCIOP_Connector : public TAO_Connector
 {
 public:
-  /// Constructor.
   TAO_SCIOP_Connector ();
 
   /// Destructor.
   ~TAO_SCIOP_Connector () override;
 
-  // = The TAO_Connector methods, please check the documentation on
-  // Transport_Connector.h
+  /// @name TAO_Connector methods
+  /// See Transport_Connector.h for their documentation.
+  /// @{
   int open (TAO_ORB_Core *orb_core) override;
   int close () override;
   TAO_Profile *create_profile (TAO_InputCDR &cdr) override;
@@ -60,6 +54,7 @@ public:
   int check_prefix (char const *endpoint) override;
 
   char object_key_delimiter () const override;
+  /// @}
 
 public:
   using TAO_SCIOP_CONNECT_CONCURRENCY_STRATEGY =

@@ -1,12 +1,8 @@
-// ===================================================================
 /**
- *  @file   SHMIOP_Acceptor.h
- *
+ *  @file SHMIOP_Acceptor.h
  *  @brief  SHMIOP specific acceptor processing
- *
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-// ===================================================================
 
 #ifndef TAO_SHMIOP_ACCEPTOR_H
 #define TAO_SHMIOP_ACCEPTOR_H

@@ -1,16 +1,13 @@
-//=============================================================================
 /**
- *  @file    Object_Proxy_Broker.h
+ *  @file Object_Proxy_Broker.h
  *
- *  This files contains the abstract class for the CORBA Object
+ *  @brief This files contains the abstract class for the CORBA Object
  *  proxy brokers.
  *
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  *  Modified by
  *  @author Balachandran Natarajan <bala@dre.vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_OBJECT_PROXY_BROKER_H
 #define TAO_OBJECT_PROXY_BROKER_H

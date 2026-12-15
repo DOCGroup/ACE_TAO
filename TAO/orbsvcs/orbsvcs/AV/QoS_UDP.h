@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   QoS_UDP.h
- *
+ *  @file QoS_UDP.h
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_AV_QOS_UDP_H
 #define TAO_AV_QOS_UDP_H

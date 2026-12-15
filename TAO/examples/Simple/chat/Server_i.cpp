@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    Server_i.cpp
- *
- *  Implementation of the Chat Server_i class.
- *
+ *  @file Server_i.cpp
+ *  @brief Implementation of the Chat Server_i class.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "Server_i.h"
 #include "ace/Get_Opt.h"

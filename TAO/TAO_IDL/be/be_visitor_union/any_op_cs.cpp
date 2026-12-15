@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    any_op_cs.cpp
- *
- *  Visitor generating code for Any operators for Union.
- *
+ *  @file any_op_cs.cpp
+ *  @brief Visitor generating code for Any operators for Union.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "union.h"
 

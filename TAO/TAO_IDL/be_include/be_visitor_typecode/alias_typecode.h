@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file  alias_typecode.h
- *
- *  Alias (typedef) TypeCode generation visitor.
- *
+ *  @file alias_typecode.h
+ *  @brief Alias (typedef) TypeCode generation visitor.
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_ALIAS_TYPECODE_H
 #define TAO_BE_VISITOR_ALIAS_TYPECODE_H

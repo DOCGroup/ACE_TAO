@@ -12,7 +12,6 @@
 
 #include "testS.h"
 
-
 /// Implement a Task to run the client as a thread
 class Client_Task : public ACE_Task_Base
 {

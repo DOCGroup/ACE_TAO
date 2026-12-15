@@ -1,6 +1,5 @@
 /**
  *  @file EventType.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -32,13 +31,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Notify_Serv_Export TAO_Notify_EventType : public TAO_Notify::Topology_Savable
 {
 public:
-  /// Constructor
   TAO_Notify_EventType ();
   TAO_Notify_EventType (char const* domain_name, char const* type_name);
   TAO_Notify_EventType (CosNotification::EventType const& event_type);
   // Constructor
 
-  /// Destructor
   virtual ~TAO_Notify_EventType ();
 
   /// hash value

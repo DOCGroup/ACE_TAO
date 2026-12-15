@@ -1,21 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    typecode.cpp
- *
- *  tests typecodes
- *
+ *  @file typecode.cpp
+ *  @brief tests typecodes
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "helper.h"
 #include "typecode.h"
 
-// ************************************************************************
 //               Test_TypeCode
-// ************************************************************************
 
 Test_TypeCode::Test_TypeCode ()
   : opname_ (CORBA::string_dup ("test_typecode"))

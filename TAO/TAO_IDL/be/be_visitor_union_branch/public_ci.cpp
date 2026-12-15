@@ -1,21 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    public_ci.cpp
- *
- *  Visitor generating code for Union Branch in the client inline file.
- *
+ *  @file public_ci.cpp
+ *  @brief Generates inline definitions of the union branch accessors.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "union_branch.h"
 
 #include <string>
-
-// *****************************************************
-//  Visitor for union_branch in the client inline file.
-// *****************************************************
 
 be_visitor_union_branch_public_ci::be_visitor_union_branch_public_ci (
     be_visitor_context *ctx
@@ -51,7 +42,6 @@ be_visitor_union_branch_public_ci::emit_getter_validation (
   return 0;
 }
 
-// visit the union_branch node
 int
 be_visitor_union_branch_public_ci::visit_union_branch (be_union_branch *node)
 {
@@ -79,8 +69,6 @@ be_visitor_union_branch_public_ci::visit_union_branch (be_union_branch *node)
 
   return 0;
 }
-
-// Visit operations on all possible data types that a union_branch can be.
 
 int
 be_visitor_union_branch_public_ci::visit_array (be_array *node)

@@ -1,7 +1,7 @@
 /**
- *  @file    test.idl
+ *  @file test.idl
  *
- *  The basis for this file is the IDL file in TAO/tests/Param_Test
+ *  @brief The basis for this file is the IDL file in TAO/tests/Param_Test
  *  but modified slightly for testing the performance of Any
  *  insertion and extraction operators. Not every IDL type in this
  *  file is tested yet.

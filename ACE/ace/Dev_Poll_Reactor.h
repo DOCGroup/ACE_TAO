@@ -1,13 +1,8 @@
-// =========================================================================
 /**
- *  @file    Dev_Poll_Reactor.h
- *
- *  @c /dev/poll (or Linux @c sys_epoll) based Reactor implementation.
- *
+ *  @file Dev_Poll_Reactor.h
+ *  @brief @c /dev/poll (or Linux @c sys_epoll) based Reactor implementation.
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-// =========================================================================
-
 
 #ifndef ACE_DEV_POLL_REACTOR_H
 #define ACE_DEV_POLL_REACTOR_H
@@ -48,8 +43,6 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 // Forward declarations
 class ACE_Sig_Handler;
 class ACE_Dev_Poll_Reactor;
-
-// ---------------------------------------------------------------------
 
 /**
  * @class ACE_Dev_Poll_Reactor_Notify
@@ -203,8 +196,6 @@ protected:
 #endif /* ACE_HAS_REACTOR_NOTIFICATION_QUEUE */
 };
 
-// ---------------------------------------------------------------------
-
 /**
  * @class ACE_Dev_Poll_Reactor
  *
@@ -290,8 +281,6 @@ class ACE_Export ACE_Dev_Poll_Reactor : public ACE_Reactor_Impl
   };
 
 
-  // ---------------------------------------------------------------------
-
   /**
    * @class Handler_Repository
    *
@@ -330,7 +319,6 @@ class ACE_Export ACE_Dev_Poll_Reactor : public ACE_Reactor_Impl
     /// Return a pointer to the Event_Tuple associated with @a handle.
     /// If there is none associated, returns 0 and sets errno.
     Event_Tuple *find (ACE_HANDLE handle);
-
 
     /// Bind the ACE_Event_Handler to the @c ACE_HANDLE with the
     /// appropriate ACE_Reactor_Mask settings.
@@ -605,8 +593,8 @@ public:
 
   /**
    * Removes all handles in @a handle_set.  If @a mask ==
-   * ACE_Event_Handler::DONT_CALL then the <handle_close> method of
-   * the associated <event_handler>s is not invoked.
+   * ACE_Event_Handler::DONT_CALL then the @c handle_close method of
+   * the associated @c event_handlers is not invoked.
    */
   int remove_handler (ACE_Handle_Set const &handle_set,
                               ACE_Reactor_Mask mask) override;
@@ -1153,7 +1141,6 @@ protected:
   };
 };
 
-
 /**
  * @class ACE_Dev_Poll_Handler_Guard
  *
@@ -1168,7 +1155,6 @@ protected:
 class ACE_Dev_Poll_Handler_Guard
 {
 public:
-  /// Constructor
   /**
    * The constructor checks to see if @a eh is a reference-counted handler and
    * remember that for later. If @a eh is reference counted, its reference
@@ -1179,7 +1165,6 @@ public:
    */
   ACE_Dev_Poll_Handler_Guard (ACE_Event_Handler *eh, bool do_incr = true);
 
-  /// Destructor
   /**
    * The destructor decrements the reference count on the event
    * handler corresponding to the given handle.
