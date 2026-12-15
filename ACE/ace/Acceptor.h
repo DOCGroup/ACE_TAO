@@ -348,11 +348,11 @@ public:
    * @retval 0  Success
    * @retval -1 Failure, @c errno contains an error code.
    */
-  virtual int open (typename PEER_ACCEPTOR::PEER_ADDR const &local_addr,
-                    ACE_Reactor *reactor,
-                    int flags = 0,
-                    int use_select = ACE_DEFAULT_ACCEPTOR_USE_SELECT,
-                    int reuse_addr = 1);
+  int open (typename PEER_ACCEPTOR::PEER_ADDR const &local_addr,
+            ACE_Reactor *reactor,
+            int flags = 0,
+            int use_select = ACE_DEFAULT_ACCEPTOR_USE_SELECT,
+            int reuse_addr = 1) override;
 
   /**
    * Initialize the appropriate strategies for creation, passive

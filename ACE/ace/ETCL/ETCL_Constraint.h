@@ -75,7 +75,7 @@ public:
   /// Visitor accept method.
   int accept (ETCL_Constraint_Visitor* visitor) override;
 
-  virtual Literal_Type expr_type () const;
+  Literal_Type expr_type () const;
 
   /// Assignment operator.
   void operator= (const ETCL_Literal_Constraint& co);
