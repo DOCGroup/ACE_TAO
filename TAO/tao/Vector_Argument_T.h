@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Vector_Argument_T.h
- *
+ *  @file Vector_Argument_T.h
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef TAO_VECTOR_ARGUMENT_T_H
 #define TAO_VECTOR_ARGUMENT_T_H

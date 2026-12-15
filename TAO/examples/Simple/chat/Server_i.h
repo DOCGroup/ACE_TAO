@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    Server_i.h
- *
- *  Definition of the Chat Server_i class.
- *
+ *  @file Server_i.h
+ *  @brief Definition of the Chat Server_i class.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef SERVER_I_H
 #define SERVER_I_H
@@ -25,7 +20,6 @@
 class Server_i
 {
 public:
-  /// Constructor.
   Server_i ();
 
   /// Destructor.

@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    server.cpp
- *
- *  Explicit creation of servants.
- *
+ *  @file server.cpp
+ *  @brief Explicit creation of servants.
  *  @author Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 #include "ace/SString.h"

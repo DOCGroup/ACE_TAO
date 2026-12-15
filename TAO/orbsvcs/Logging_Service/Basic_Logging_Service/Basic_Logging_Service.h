@@ -1,13 +1,11 @@
-// ============================================================================
 /**
- *  @file   Basic_Logging_Service.h
+ *  @file Basic_Logging_Service.h
  *
- *  Front End of the Telecom Log Service
+ *  @brief Front End of the Telecom Log Service
  *  Basic_Logging_Service
  *
  *  @author D A Hanvey (d.hanvey@qub.ac.uk)
  */
-// ============================================================================
 
 #ifndef BASIC_LOGGING_SERVICE_H
 #define BASIC_LOGGING_SERVICE_H
@@ -17,14 +15,10 @@
 #include "orbsvcs/DsLogAdminC.h"
 #include "orbsvcs/Log/BasicLogFactory_i.h"
 
+/// Implements the Basic Telecom Log Service.
 class Basic_Logging_Service
   : public ACE_Task_Base
 {
-  // = TITLE
-  //   Basic_Logging_Service
-  //
-  // = DESCRIPTION
-  //   Implementation of the Telecom Log Service
 
 public:
   Basic_Logging_Service ();
@@ -42,39 +36,44 @@ public:
   // Initializes the Telecom Log Service.
   // Returns 0 on success, -1 on error.
 
+  /// Runs the Telecom Log Service.
+  /// @return 0 on success, -1 on error.
   int run ();
   // Run the Telecom Log Service.
   // Returns 0 on success, -1 on error.
 
+  /// Shuts down the Telecom Log Service.
   void shutdown ();
   // Shutdown the Telecom Log Service.
   // Returns 0 on success, -1 on error.
 
 protected:
+  /// Initializes the ORB.
   void init_ORB (int & argc, ACE_TCHAR * argv []);
-  // initialize the ORB.
 
+  /// Parses the command-line arguments.
   int parse_args (int argc, ACE_TCHAR * argv []);
   // Parses the command line arguments.
 
+  /// Resolves the naming service.
   void resolve_naming_service ();
-  // Resolve the naming service.
 
+  /// Runs worker threads.
   int svc () override;
-  // Run worker threads.
 
   // = Data members
   TAO_BasicLogFactory_i basic_log_factory_;
-  // The Basic Log Factory.
 
+  /// The ORB used by this service.
   CORBA::ORB_var orb_;
   // The ORB that we use.
 
+  /// The root POA.
   PortableServer::POA_var poa_;
   // Reference to the root poa.
 
+  /// A naming context.
   CosNaming::NamingContext_var naming_;
-  // A naming context.
 
   ACE_CString service_name_;
   // The name we use to bind with the NameService

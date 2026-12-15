@@ -1,13 +1,11 @@
-//=============================================================================
 /**
  * @file Server_ORBInitializer.h
  *
- * Implementation header for the PortableInterceptor::ForwardRequest
+ * @brief Implementation header for the PortableInterceptor::ForwardRequest
  * exception test server side ORB initializer.
  *
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #ifndef TAO_SERVER_ORB_INITIALIZER_H
 #define TAO_SERVER_ORB_INITIALIZER_H

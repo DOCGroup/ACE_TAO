@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    SchedEntry.inl
- *
+ *  @file SchedEntry.inl
  *  @author Chris Gill
  */
-//=============================================================================
-
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -83,7 +79,7 @@ Task_Entry::is_thread_delineator (int i)
   is_thread_delineator_ = i;
 }
 
-// Gets the flag indicating whether node is a thread delineator.
+/// Gets the flag indicating whether the node is a thread delineator.
 
 ACE_INLINE int
 Task_Entry::is_thread_delineator () const
@@ -99,7 +95,7 @@ Task_Entry::has_unresolved_remote_dependencies (int i)
   has_unresolved_remote_dependencies_ = i;
 }
 
-// Gets the flag indicating whether node has unresolved remote dependencies.
+/// Gets the flag indicating whether the node has unresolved remote dependencies.
 
 ACE_INLINE int
 Task_Entry::has_unresolved_remote_dependencies () const
@@ -115,7 +111,7 @@ Task_Entry::has_unresolved_local_dependencies (int i)
   has_unresolved_local_dependencies_ = i;
 }
 
-// Gets the flag indicating whether node has unresolved local dependencies.
+/// Gets a flag indicating whether the node has unresolved local dependencies.
 
 ACE_INLINE int
 Task_Entry::has_unresolved_local_dependencies () const

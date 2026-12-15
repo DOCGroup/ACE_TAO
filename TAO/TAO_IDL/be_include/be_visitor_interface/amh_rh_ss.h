@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file   amh_rh_ss.h
+ *  @file amh_rh_ss.h
  *
- *  Specialized visitor for AMH-ResponseHandler that generates code for the
+ *  @brief Specialized visitor for AMH-ResponseHandler that generates code for the
  *  RH in the skeleton source file
  *
  *  @author Mayur Deshpande <mayur@ics.uci.edu>
  */
-//=============================================================================
 
 #ifndef AMH_RH_INTERFACE_SS_H
 #define AMH_RH_INTERFACE_SS_H

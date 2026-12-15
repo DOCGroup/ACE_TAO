@@ -1,15 +1,13 @@
-//=============================================================================
 /**
- *  @file    RT_Stub_Factory.h
+ *  @file RT_Stub_Factory.h
  *
- *   Defines the a factory interface for creating Stubs.
+ *   @brief Defines the a factory interface for creating Stubs.
  *   This class creates the default stub, that is used in
  *   plain CORBA.
  *
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  *  @author  Frank Hunleth <fhunleth@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_RT_STUB_FACTORY_H_
 #define TAO_RT_STUB_FACTORY_H_

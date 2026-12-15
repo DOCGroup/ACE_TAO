@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   Random.h
- *
+ *  @file Random.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef EC_RANDOM_H
 #define EC_RANDOM_H
@@ -56,10 +52,6 @@ RND_Consumer::RND_Consumer (RND_Driver *driver)
 {
 }
 
-// ****************************************************************
-
-// ****************************************************************
-
 /// Simple supplier object
 class RND_Supplier
   : public POA_CosEventComm::PushSupplier
@@ -93,8 +85,6 @@ inline
 RND_Supplier::RND_Supplier ()
 {
 }
-
-// ****************************************************************
 
 class RND_Driver
 {

@@ -1,10 +1,7 @@
-//=============================================================================
 /**
  *  @file Queued_Data.h
- *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_QUEUED_DATA_H
 #define TAO_QUEUED_DATA_H
@@ -43,13 +40,11 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Export TAO_Queued_Data
 {
 public:
-  /// Default Constructor
   TAO_Queued_Data (ACE_Allocator *alloc = nullptr);
 
   /// Constructor.
   TAO_Queued_Data (ACE_Message_Block *mb, ACE_Allocator *alloc = nullptr);
 
-  /// Copy constructor.
   TAO_Queued_Data (TAO_Queued_Data const &qd);
 
   /// Creation of a node in the queue.

@@ -1,18 +1,16 @@
-//=============================================================================
 /**
- *  @file    PG_Property_Set.h
+ *  @file PG_Property_Set.h
  *
- *  This file declares classes to help manage the Properties
+ *  @brief This file declares classes to help manage the Properties
  *  defined in the Portable Object Group.
  *
- *  Note: this started as a simple helper class to make decoding sets of properties
+ *  @note This started as a simple helper class to make decoding sets of properties
  *  easier, but expanded to provide more general support for managing sets of properties.
  *
  *  A more appropriate name would be PG_Properties_Set.  Maybe this can be changed someday.
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 #ifndef TAO_PG_PROPERTY_SET
 #define TAO_PG_PROPERTY_SET
 #include /**/ "ace/pre.h"
@@ -133,8 +131,6 @@ namespace TAO
      */
     void export_properties(PortableGroup::Properties & property_set) const;
 
-    /////////////////////////
-    // Implementation Methods
  private:
     /**
      * populate a ValueMap with the properties known to this decoder

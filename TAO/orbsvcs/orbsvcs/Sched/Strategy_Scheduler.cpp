@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Strategy_Scheduler.cpp
- *
+ *  @file Strategy_Scheduler.cpp
  *  @author Chris Gill
  */
-//=============================================================================
-
 
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Sched/Strategy_Scheduler.h"
@@ -570,13 +566,8 @@ ACE_Strategy_Scheduler::schedule_timeline_entry (
   return status;
 }
 
-
-////////////////////////////////////////////////////////////////////
-// class template ACE_Strategy_Scheduler_Factory member functions //
-////////////////////////////////////////////////////////////////////
-
-// = Constructs and returns a scheduler strategized with
-//   an instance of the the parameterized strategy type.
+/// Constructs and returns a scheduler strategized with
+/// an instance of the the parameterized strategy type.
 
 template <class STRATEGY> ACE_Strategy_Scheduler *
 ACE_Strategy_Scheduler_Factory<STRATEGY>::create (RtecScheduler::Preemption_Priority_t minimum_critical_priority)
@@ -740,9 +731,6 @@ ACE_MUF_Scheduler_Strategy::sort (Dispatch_Entry **dispatch_entries, u_int size)
                  (COMP_FUNC) ACE_MUF_Scheduler_Strategy::sort_function);
 }
 
-
-// = Default constructor.
-
 ACE_MUF_Scheduler_Strategy::ACE_MUF_Scheduler_Strategy (
   ACE_DynScheduler::Preemption_Priority minimum_critical_priority)
   :ACE_Scheduler_Strategy (minimum_critical_priority)
@@ -896,9 +884,6 @@ ACE_RMS_Scheduler_Strategy::sort (
                  (COMP_FUNC) ACE_RMS_Scheduler_Strategy::sort_function);
 }
 
-
-// = Default constructor.
-
 ACE_RMS_Scheduler_Strategy::ACE_RMS_Scheduler_Strategy (
   ACE_DynScheduler::Preemption_Priority minimum_critical_priority)
   :ACE_Scheduler_Strategy (minimum_critical_priority)
@@ -1007,9 +992,6 @@ ACE_MLF_Scheduler_Strategy::sort (
                  sizeof (Dispatch_Entry *),
                  (COMP_FUNC) ACE_MLF_Scheduler_Strategy::sort_function);
 }
-
-
-// = Default constructor.
 
 ACE_MLF_Scheduler_Strategy::ACE_MLF_Scheduler_Strategy (
   ACE_DynScheduler::Preemption_Priority /* minimum_critical_priority */)
@@ -1136,9 +1118,6 @@ ACE_EDF_Scheduler_Strategy::sort (
                  sizeof (Dispatch_Entry *),
                  (COMP_FUNC) ACE_EDF_Scheduler_Strategy::sort_function);
 }
-
-
-// = Default constructor.
 
 ACE_EDF_Scheduler_Strategy::ACE_EDF_Scheduler_Strategy (
   ACE_DynScheduler::Preemption_Priority /* minimum_critical_priority */)
@@ -1276,9 +1255,6 @@ ACE_Criticality_Scheduler_Strategy::sort (
                  sizeof (Dispatch_Entry *),
                  (COMP_FUNC) ACE_Criticality_Scheduler_Strategy::sort_function);
 }
-
-
-// = Default constructor.
 
 ACE_Criticality_Scheduler_Strategy::ACE_Criticality_Scheduler_Strategy (
   ACE_DynScheduler::Preemption_Priority minimum_critical_priority)

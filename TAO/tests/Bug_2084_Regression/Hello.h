@@ -18,6 +18,7 @@ public:
   Hello (Hello &&) = delete;
   Hello &operator= (Hello &&) = delete;
 
+  /// Returns a CORBA-allocated string; the generated mapping transfers it to the caller.
   char *get_string (::Test::ThreadId caller_threadid) override;
 
   void shutdown () override;

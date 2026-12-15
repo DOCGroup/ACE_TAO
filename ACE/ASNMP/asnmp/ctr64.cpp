@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file     ctr64.cpp
- *
- *  Implementation for Counter64 ( 64 bit counter class).
- *
+ *  @file ctr64.cpp
+ *  @brief Implementation for Counter64 ( 64 bit counter class).
  *  @author Peter E MellquistMichael R MacFaden  mrm@cisco.com - rework & ACE port
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996
@@ -30,7 +25,6 @@
 
 #define MAX32 4294967295u
 
-//-----------[ syntax type ]----------------------------------------------
 SmiUINT32 Counter64::get_syntax()
 {
   return sNMP_SYNTAX_CNTR64;
@@ -110,7 +104,6 @@ Counter64& Counter64::assign( long double ld)
    return  *this;
 }
 
-//----------------[ general Value = operator ]---------------------
 SnmpSyntax& Counter64::operator=( SnmpSyntax &val)
 {
   // protect against assignment from itself
@@ -175,7 +168,6 @@ SnmpSyntax* Counter64::clone() const
   return ( SnmpSyntax *) new Counter64(*this);
 }
 
-//----------------[ Counter64::valid() ]-------------------------------------
 int Counter64::valid() const
 {
   return 1;

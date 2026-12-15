@@ -1,6 +1,5 @@
 /**
- *  @file   ESF_Copy_On_Read.h
- *
+ *  @file ESF_Copy_On_Read.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  *  http://doc.ece.uci.edu/~coryan/EC/index.html
@@ -19,8 +18,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 template<class Target> class TAO_ESF_Worker;
 
-// ****************************************************************
-
 /**
  * @class TAO_ESF_Copy_On_Read
  *
@@ -33,7 +30,6 @@ template<class PROXY, class COLLECTION, class ITERATOR, class ACE_LOCK>
 class TAO_ESF_Copy_On_Read : public TAO_ESF_Proxy_Collection<PROXY>
 {
 public:
-  /// Constructors
   TAO_ESF_Copy_On_Read ();
   TAO_ESF_Copy_On_Read (COLLECTION const &collection);
 

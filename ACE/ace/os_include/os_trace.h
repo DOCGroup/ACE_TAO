@@ -1,8 +1,6 @@
 /**
- *  @file    os_trace.h
- *
- *  tracing
- *
+ *  @file os_trace.h
+ *  @brief tracing
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

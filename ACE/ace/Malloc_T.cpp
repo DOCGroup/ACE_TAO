@@ -1021,8 +1021,6 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::unbind (char const *name)
   return this->unbind (name, temp);
 }
 
-/*****************************************************************************/
-
 template <class ACE_LOCK> ACE_LOCK *
 ACE_Malloc_Lock_Adapter_T<ACE_LOCK>::operator () (ACE_TCHAR const *name)
 {
@@ -1035,8 +1033,6 @@ ACE_Malloc_Lock_Adapter_T<ACE_LOCK>::operator () (ACE_TCHAR const *name)
                     0);
   return p;
 }
-
-/*****************************************************************************/
 
 template <ACE_MEM_POOL_1, class ACE_LOCK, class ACE_CB> void
 ACE_Malloc_LIFO_Iterator_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::dump () const

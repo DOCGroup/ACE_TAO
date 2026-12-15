@@ -1,6 +1,5 @@
 /**
  * @file MQX_Filesystem.h
- *
  * @author Frederick Hornsey <hornseyf@objectcomputing.com>
  */
 

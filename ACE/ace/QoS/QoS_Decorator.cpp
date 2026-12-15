@@ -16,7 +16,6 @@ ACE_QoS_Decorator_Base::ACE_QoS_Decorator_Base (ACE_Event_Handler
 {
 }
 
-// Destructor.
 ACE_QoS_Decorator_Base::~ACE_QoS_Decorator_Base () = default;
 
 /// Forward the call to ACE_Event_Handler component.
@@ -122,7 +121,6 @@ ACE_QoS_Event_Handler::ACE_QoS_Event_Handler (ACE_QoS_Decorator_Base
 {
 }
 
-// Destructor.
 ACE_QoS_Event_Handler::~ACE_QoS_Event_Handler () = default;
 
 /// Set the QoS session.

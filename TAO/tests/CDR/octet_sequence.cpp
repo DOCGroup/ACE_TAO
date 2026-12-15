@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file   octet_sequence.cpp
+ *  @file octet_sequence.cpp
  *
- * Verifies that reference counting is performed correctly for octet
+ * @brief Verifies that reference counting is performed correctly for octet
  * sequence marshaling.
  *
  *  @author Dave Meyer (dmeyer@std.saic.com)Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #include "ace/Log_Msg.h"
 

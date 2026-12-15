@@ -1,12 +1,8 @@
-// ============================================================================
 /**
- *  @file   Event_Supplier.h
- *
- *  An example of using the Event_Logging_Service.
- *
+ *  @file Event_Supplier.h
+ *  @brief An example of using the Event_Logging_Service.
  *  @author D A Hanvey (d.hanvey@qub.ac.uk)
  */
-// ============================================================================
 
 #ifndef EVENT_SUPPLIER_H
 #define EVENT_SUPPLIER_H
@@ -19,14 +15,13 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
+/**
+ * @brief Simple supplier object.
+ *
+ * This class is a supplier of events.
+ */
 class Supplier : public POA_CosEventComm::PushSupplier
 {
-  // = TITLE
-  //   Simple supplier object
-  //
-  // = DESCRIPTION
-  //   This class is a supplier of events.
-  //
 public:
   Supplier ();
   // Constructor

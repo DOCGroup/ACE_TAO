@@ -1,6 +1,5 @@
 /**
- *  @file    Timer_Queue.h
- *
+ *  @file Timer_Queue.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */

@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Mem_Map_Stream.h
- *
+ *  @file Mem_Map_Stream.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef _MEM_MAP_STREAM_H
 #define _MEM_MAP_STREAM_H
@@ -163,8 +159,6 @@ private:
    * EOF, else 0.
    */
   int grow_file_and_remap ();
-
-  //ACE_SOCK_Stream stream_;
 
   /**
    * Connection to peer. The granularity is at the Svc_Handler level.

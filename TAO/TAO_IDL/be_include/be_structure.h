@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    be_structure.h
+ *  @file be_structure.h
  *
- *  Extension of class AST_Structure that provides additional means for C++
+ *  @brief Extension of class AST_Structure that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef BE_STRUCTURE_H
 #define BE_STRUCTURE_H

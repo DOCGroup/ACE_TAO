@@ -18,11 +18,9 @@ public:
   virtual void shutdown ();
 
 private:
+  /// The ORB used to shut down the application.
   CORBA::ORB_var orb_;
-  // The ORB, to shutdown
 };
-
-// ****************************************************************
 
 class Worker : public ACE_Task_Base
 {
@@ -36,6 +34,7 @@ public:
   // The service method
 
 private:
+  /// Controller to report worker progress.
   Test::Controller_var controller_;
 
   /// Number of milliseconds to run.
@@ -45,15 +44,12 @@ private:
   CORBA::ORB_var orb_;
 };
 
-// ****************************************************************
-
 class Controller_Handler
   :  public virtual POA_Test::AMI_ControllerHandler
 {
 public:
   Controller_Handler (TAO_SYNCH_MUTEX *mutex,
                       int *pending_replies);
-  // Constructor
 
   virtual void worker_started ();
   virtual void worker_started_excep (::Messaging::ExceptionHolder*);

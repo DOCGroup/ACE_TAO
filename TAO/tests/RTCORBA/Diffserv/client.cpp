@@ -117,7 +117,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
         ior = get_opts.opt_arg ();
         break;
 
-        // number of itarations
+        // number of iterations
       case 'n':
         iterations = ACE_OS::atoi (get_opts.opt_arg ());
         break;

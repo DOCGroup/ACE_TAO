@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    Synch_Reply_Dispatcher.h
- *
- *  Dispatch the reply appropriately.
- *
+ *  @file Synch_Reply_Dispatcher.h
+ *  @brief Dispatch the reply appropriately.
  *  @author  Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_SYNCH_REPLY_DISPATCHER_H
 #define TAO_SYNCH_REPLY_DISPATCHER_H
@@ -45,7 +41,6 @@ public:
   TAO_Synch_Reply_Dispatcher (TAO_ORB_Core *orb_core,
                               IOP::ServiceContextList &sc);
 
-  /// Destructor.
   ~TAO_Synch_Reply_Dispatcher () override;
 
   /// Return the reply CDR.

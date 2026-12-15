@@ -1,8 +1,6 @@
 /**
- *  @file    RecursDef_i.h
- *
- *  StructDef & UnionDef support class.
- *
+ *  @file RecursDef_i.h
+ *  @brief StructDef & UnionDef support class.
  *  @author Simon Massey <sma@prismtech.com>
  */
 

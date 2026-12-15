@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    connector_ami_exs.h
+ *  @file connector_ami_exs.h
  *
- *  Concrete connector_ami_exs for the AMI4CCM Connector node.
+ *  @brief Concrete connector_ami_exs for the AMI4CCM Connector node.
  *  This provides for code generation in the exec impl source
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef _BE_CONNECTOR_CONNECTOR_AMI_EXS_H_
 #define _BE_CONNECTOR_CONNECTOR_AMI_EXS_H_

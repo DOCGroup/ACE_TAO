@@ -800,7 +800,6 @@ TAO_Connector::wait_for_connection_completion (
                               transport->id (), result));
                 }
 
-
               // There are three possibilities when wait() returns: (a)
               // connection succeeded; (b) connection failed; (c) wait()
               // failed because of some other error.  It is easy to deal with

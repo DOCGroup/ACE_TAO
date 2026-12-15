@@ -14,9 +14,6 @@
 template <typename PEER_STREAM>
 class Svc_Handler : public ACE_Svc_Handler <PEER_STREAM, ACE_NULL_SYNCH>
 {
-  // = TITLE
-  //     This class does the work once the <ACE_Oneshot_Acceptor> has
-  //     accepted a connection.
 public:
   Svc_Handler (ACE_Reactor *r);
 
@@ -36,6 +33,7 @@ private:
   using SVC_HANDLER = ACE_Svc_Handler<PEER_STREAM, ACE_NULL_SYNCH>;
 };
 
+/// Illustrates the ACE_Oneshot_Acceptor interface.
 template <typename SVC_HANDLER, typename PEER_ACCEPTOR>
 class IPC_Server : public ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>
 {
@@ -62,11 +60,11 @@ public:
   // Close down the server.
 
   virtual int svc ();
-  // Run the interative service.
 
 private:
   using inherited = ACE_Oneshot_Acceptor<SVC_HANDLER, PEER_ACCEPTOR>;
 
+  /// Address of this server.
   typename PEER_ACCEPTOR::PEER_ADDR server_addr_;
 
   /// Options used by this server.

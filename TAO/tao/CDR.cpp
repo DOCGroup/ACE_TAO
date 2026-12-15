@@ -256,9 +256,6 @@ TAO_OutputCDR::offset (char* pos)
   return offset;
 }
 
-
-// ****************************************************************
-
 TAO_InputCDR::TAO_InputCDR (TAO_OutputCDR const& rhs,
                             ACE_Allocator* buffer_allocator,
                             ACE_Allocator* data_block_allocator,

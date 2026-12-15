@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   CEC_ConsumerAdmin.h
- *
+ *  @file CEC_ConsumerAdmin.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_CEC_CONSUMERADMIN_H
 #define TAO_CEC_CONSUMERADMIN_H
@@ -54,7 +50,6 @@ public:
    */
   TAO_CEC_ConsumerAdmin (TAO_CEC_EventChannel* event_channel);
 
-  /// Destructor...
   ~TAO_CEC_ConsumerAdmin () override = default;
 
   TAO_CEC_ConsumerAdmin (TAO_CEC_ConsumerAdmin const &) = delete;
@@ -111,8 +106,6 @@ private:
                       CosEventChannelAdmin::ProxyPullSupplier> pull_admin_;
 };
 
-// ****************************************************************
-
 class TAO_CEC_Propagate_Event_Push : public TAO_ESF_Worker<TAO_CEC_ProxyPushSupplier>
 {
 public:
@@ -129,8 +122,6 @@ private:
   /// The event
   CORBA::Any event_;
 };
-
-// ****************************************************************
 
 class TAO_CEC_Propagate_Event_Pull : public TAO_ESF_Worker<TAO_CEC_ProxyPullSupplier>
 {

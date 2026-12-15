@@ -1,7 +1,6 @@
 #include "Client_i.h"
 #include "ace/Log_Msg.h"
 
-
 // This function runs the Time Service client test.
 
 int

@@ -118,6 +118,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // The reactor retains the scheduled reference until timer cancellation.
       Client_Timer * task = new Client_Timer (orb->orb_core()->reactor());
       task->activate ();
+      // Release the caller's initial reference after scheduling.
       task->remove_reference ();
 
       orb->run ();

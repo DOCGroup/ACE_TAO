@@ -1,22 +1,17 @@
-
-//=============================================================================
 /**
- *  @file    argument_marshal.h
+ *  @file argument_marshal.h
  *
- *  Visitor for generating code for IDL operations. This is a visitor for
+ *  @brief Visitor for generating code for IDL operations. This is a visitor for
  *  passing arguments to the CDR operators in a compiled marshaling
  *  stub/skeleton
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_OPERATION_ARGUMENT_MARSHAL_H_
 #define _BE_VISITOR_OPERATION_ARGUMENT_MARSHAL_H_
 
-// ************************************************************
 // generic operation visitor for docall, upcall, pre/post
-// ************************************************************
 
 /**
  * This is a visitor to generate a variable declaration of an operation
@@ -52,14 +47,10 @@ private:
   LAST_ARG_PRINTED last_arg_printed_;
 };
 
-// ****************************************************************
-
 /**
  * @class be_visitor_args_decl
  *
- * @brief be_visitor_compiled_args_decl
- *
- * This is a visitor to generate variables declarations in the
+ * @brief This is a visitor to generate variables declarations in the
  * compiled marshaling stubs.
  */
 class be_visitor_args_decl : public be_visitor_scope

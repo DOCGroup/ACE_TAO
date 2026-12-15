@@ -2,9 +2,7 @@
 #define guard_unbounded_valuetype_sequence_hpp
 /**
  * @file
- *
  * @brief Implement unbounded sequences for value types.
- *
  * @author Carlos O'Ryan
  */
 #include "Unbounded_Valuetype_Allocation_Traits_T.h"

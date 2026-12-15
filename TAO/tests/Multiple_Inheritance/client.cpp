@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file     client.cpp
- *
- *    A client program for the Multiple Inheritance module
- *
+ *  @file client.cpp
+ *    @brief A client program for the Multiple Inheritance module
  *  @author  Irfan Pyarali
  */
-//=============================================================================
 
 
 #include "ace/Get_Opt.h"
@@ -97,13 +93,10 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       CORBA::String_var string;
 
-      // Narrow the object reference
       A_var a = A::_narrow (object.in ());
 
-      // Narrow the object reference
       intB_var b = intB::_narrow (a.in ());
 
-      // Narrow the object reference
       C_var c = C::_narrow (a.in ());
 
       D_var d = D::_narrow (c.in ());

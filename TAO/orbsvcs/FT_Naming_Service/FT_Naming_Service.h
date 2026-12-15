@@ -1,21 +1,17 @@
-//==========================================================================
 /**
- *  @file    FT_Naming_Service.h
+ *  @file FT_Naming_Service.h
  *
- *    This class provides an override for the Naming_Service class factory
+ *    @brief This class provides an override for the Naming_Service class factory
  *    method: create_naming_server ()
  *
  *  @author Kevin Stanley <stanleyk@ociweb.com>
  */
-//==========================================================================
-
 
 #ifndef TAO_FT_NAMING_SERVICE_H
 #define TAO_FT_NAMING_SERVICE_H
 
 #include "tao/ORB.h"
 #include "orbsvcs/Naming/FaultTolerant/FT_Naming_Server.h"
-
 
 /**
  * @class TAO_FT_Naming_Service

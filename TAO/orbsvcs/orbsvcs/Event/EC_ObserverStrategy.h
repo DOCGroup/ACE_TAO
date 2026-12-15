@@ -1,6 +1,5 @@
 /**
- *  @file   EC_ObserverStrategy.h
- *
+ *  @file EC_ObserverStrategy.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *  @author Johnny Willemsen (jwillemsen@remedy.nl)
  *  @author Kees van Marle (kvmarle@remedy.nl)
@@ -75,8 +74,6 @@ public:
   virtual void disconnected (TAO_EC_ProxyPushSupplier*) = 0;
 };
 
-// ****************************************************************
-
 /**
  * @class TAO_EC_Null_ObserverStrategy
  *
@@ -88,7 +85,6 @@ public:
 class TAO_RTEvent_Serv_Export TAO_EC_Null_ObserverStrategy : public TAO_EC_ObserverStrategy
 {
 public:
-  /// Constructor
   TAO_EC_Null_ObserverStrategy ();
 
   // = The TAO_EC_ObserverStrategy methods.
@@ -101,8 +97,6 @@ public:
   virtual void connected (TAO_EC_ProxyPushSupplier*) override;
   virtual void disconnected (TAO_EC_ProxyPushSupplier*) override;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_EC_Basic_ObserverStrategy
@@ -123,7 +117,6 @@ class TAO_RTEvent_Serv_Export TAO_EC_Basic_ObserverStrategy :
   public TAO_EC_ObserverStrategy
 {
 public:
-  /// Constructor
   TAO_EC_Basic_ObserverStrategy (TAO_EC_Event_Channel_Base* ec,
                                  ACE_Lock* lock);
 
@@ -215,8 +208,6 @@ protected:
   Observer_Map observers_;
 };
 
-// ****************************************************************
-
 /**
  * @class TAO_EC_Reactive_ObserverStrategy
  *
@@ -237,7 +228,6 @@ class TAO_RTEvent_Serv_Export TAO_EC_Reactive_ObserverStrategy :
   public TAO_EC_Basic_ObserverStrategy
 {
 public:
-  /// Constructor
   TAO_EC_Reactive_ObserverStrategy (TAO_EC_Event_Channel_Base* ec,
                                     ACE_Lock* lock);
 
@@ -265,8 +255,6 @@ protected:
   /// @}
 };
 
-// ****************************************************************
-
 class TAO_EC_Accumulate_Supplier_Headers :
   public TAO_ESF_Worker<TAO_EC_ProxyPushSupplier>
 {
@@ -279,8 +267,6 @@ public:
 private:
   TAO_EC_Basic_ObserverStrategy::Headers &headers_;
 };
-
-// ****************************************************************
 
 class TAO_EC_Accumulate_Consumer_Headers :
   public TAO_ESF_Worker<TAO_EC_ProxyPushConsumer>

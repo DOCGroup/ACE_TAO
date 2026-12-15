@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    test_dynany.cpp
- *
- *  Implementation of the basic test for simple DynAnys
- *
+ *  @file test_dynany.cpp
+ *  @brief Implementation of the basic test for simple DynAnys
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "tao/AnyTypeCode/AnyTypeCode_methods.h"
 #include "tao/AnyTypeCode/Any_Unknown_IDL_Type.h"
@@ -727,7 +723,6 @@ Test_DynAny::run_test ()
       in7 <<= data.m_shortseq1;
       DynamicAny::DynAny_var fa7 =
         dynany_factory->create_dyn_any (in7);
-
 
       // is equal to identical sequence, not self
       good = good && fa4->equal(fa7.in ());

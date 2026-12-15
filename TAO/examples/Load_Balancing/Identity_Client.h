@@ -1,15 +1,12 @@
-//=============================================================================
 /**
- *  @file    Identity_Client.h
+ *  @file Identity_Client.h
  *
- *  Code for Identity_Client, which is used in conjunction with
+ *  @brief Code for Identity_Client, which is used in conjunction with
  *  Identity_Server to test/demonstrate the functionality of the
  *  Load Balancing service.
  *
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef IDENTITY_CLIENT_H_
 #define IDENTITY_CLIENT_H_
@@ -66,9 +63,9 @@ private:
   size_t number_of_invocations_;
 
   /**
-   * Flag indicating which <Object_Group> to use to obtain references
-   * to <Identity> objects.  Random group should be used if the flag
-   * is set to 1, and round robin group otherwise.  Round robin is the
+   * Flag indicating which @c Object_Group to use to obtain references
+   * to @c Identity objects.  Random group should be used if the flag
+   * is true, and round robin group otherwise.  Round robin is the
    * default.
    */
   size_t use_random_;

@@ -1,10 +1,7 @@
-//=============================================================================
 /**
  *  @file LF_Follower_Auto_Ptr.h
- *
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
-//=============================================================================
 
 #ifndef TAO_LF_FOLLOWER_AUTO_PTR_H
 #define TAO_LF_FOLLOWER_AUTO_PTR_H
@@ -33,7 +30,6 @@ public:
   /// Constructor
   TAO_LF_Follower_Auto_Ptr (TAO_Leader_Follower &);
 
-  /// Destructor
   ~TAO_LF_Follower_Auto_Ptr ();
 
   /// Implement the smart pointer methods

@@ -1,13 +1,9 @@
-//=============================================================================
 /**
- *  @file   CEC_TypedProxyPushConsumer.h
- *
+ *  @file CEC_TypedProxyPushConsumer.h
  *  @author Jon Astle (jon@astle45.fsnet.co.uk)
  *
  *  Based on the untyped version by Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_CEC_TYPEDPROXYPUSHCONSUMER_H_
 #define TAO_CEC_TYPEDPROXYPUSHCONSUMER_H_
@@ -39,7 +35,6 @@ public:
       TAO_CEC_TypedEventChannel* typed_event_channel,
       ACE_Time_Value const &timeout);
 
-  /// Destructor
   ~TAO_CEC_TypedProxyPushConsumer () override;
 
   /// Activate in the POA
@@ -140,8 +135,6 @@ private:
   /// Store the default POA.
   PortableServer::POA_var default_POA_;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_CEC_TypedProxyPushConsumer_Guard

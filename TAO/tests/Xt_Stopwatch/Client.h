@@ -1,13 +1,7 @@
-
-//=============================================================================
 /**
- *  @file   Client.h
- *
+ *  @file Client.h
  *  @author Balachandran  Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
-
 #ifndef CLIENT_H
 #define CLIENT_H
 

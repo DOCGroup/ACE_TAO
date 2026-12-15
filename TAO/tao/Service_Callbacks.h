@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    Service_Callbacks.h
+ *  @file Service_Callbacks.h
  *
- * This is a generic interface that would be used to override many
+ * @brief This is a generic interface that would be used to override many
  * of the default functionalities that the ORB provides by the
  * services if they have been loaded in to the ORB_Core
  *
  *  @author Bala Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_SERVICE_CALLBACK_H
 #define TAO_SERVICE_CALLBACK_H

@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    test_aiocb.cpp
+ *  @file test_aiocb.cpp
  *
- *  Checkout $ACE_ROOT/examples/Reactor/Proactor/test_aiocb_ace.cpp,
+ *  @brief Checkout $ACE_ROOT/examples/Reactor/Proactor/test_aiocb_ace.cpp,
  *  which is the ACE'ified version of this program.
  *
  * = COMPILE and RUN
@@ -12,8 +10,6 @@
  *
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
-//=============================================================================
-
 
 //FUZZ: disable check_for_lack_ACE_OS
 //FUZZ: disable check_for_improper_main_declaration
@@ -42,7 +38,6 @@ public:
   /// Doing the testing stuff.
   int do_aio ();
 
-  /// Destructor.
   ~Test_Aio ();
 private:
   /// Output file descriptor.

@@ -98,7 +98,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                             1);
         }
 
-
       // It should be possible to extract to a base type
       OBV_AnyTest::VB_var vb1;
       ACE_NEW_RETURN (vb1.inout (), OBV_OBV_AnyTest::VB, 1);
@@ -119,7 +118,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                              "(%P|%t) client - base extraction test failed.\n"),
                             1);
         }
-
 
       // Now do remote test
 

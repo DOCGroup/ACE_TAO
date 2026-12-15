@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    SystemExceptionA.h
- *
- *  SystemException Any operator and typecode decls.
- *
+ *  @file SystemExceptionA.h
+ *  @brief SystemException Any operator and typecode decls.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_SYSTEMEXCEPTIONA_H
 #define TAO_SYSTEMEXCEPTIONA_H

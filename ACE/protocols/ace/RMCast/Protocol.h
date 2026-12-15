@@ -228,7 +228,6 @@ namespace ACE_RMCast
     return ss;
   }
 
-
   //
   //
   //
@@ -438,7 +437,6 @@ namespace ACE_RMCast
     Address address_;
   };
 
-
   //
   //
   //
@@ -520,7 +518,6 @@ namespace ACE_RMCast
   private:
     Address address_;
   };
-
 
   //
   //
@@ -653,7 +650,6 @@ namespace ACE_RMCast
     size_t capacity_;
   };
 
-
   //
   //
   //
@@ -721,7 +717,6 @@ namespace ACE_RMCast
   private:
     u64 n_;
   };
-
 
   //
   //
@@ -1082,7 +1077,6 @@ namespace ACE_RMCast
     Map map_;
   };
 
-
   //
   //
   //
@@ -1136,7 +1130,6 @@ namespace ACE_RMCast
     {
     }
   };
-
 
   //
   //

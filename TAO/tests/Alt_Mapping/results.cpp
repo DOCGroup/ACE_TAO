@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    results.cpp
- *
- *  Printing the results
- *
+ *  @file results.cpp
+ *  @brief Printing the results
  *  @author Jeff Parsons
  */
-//=============================================================================
-
 
 #include "results.h"
 #include "tao/debug.h"

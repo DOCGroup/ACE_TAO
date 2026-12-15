@@ -1,8 +1,7 @@
-//=============================================================================
 /**
-*  @file    TAO_Server_Request.h
+*  @file TAO_Server_Request.h
 *
-*  Header file for CORBA's Server Skeleton Interface's
+*  @brief Header file for CORBA's Server Skeleton Interface's
 *  "Server Request" type.
 *
 *
@@ -10,7 +9,6 @@
 * @author Chris Cleeland
 * @author Aniruddha Gokhale
 */
-//=============================================================================
 
 #ifndef TAO_SERVER_REQUEST_H
 #define TAO_SERVER_REQUEST_H
@@ -119,7 +117,6 @@ public:
                      TAO_Operation_Details & details,
                      CORBA::Object_ptr target);
 
-  /// Destructor.
   ~TAO_ServerRequest ();
 
   /**

@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    CC_naming_service.cpp
+ *  @file CC_naming_service.cpp
  *
- *    This class implements the naming services necessary to test the
+ *    @brief This class implements the naming services necessary to test the
  *    concurrency service
  *
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "CC_naming_service.h"
 #include "ace/OS_NS_string.h"

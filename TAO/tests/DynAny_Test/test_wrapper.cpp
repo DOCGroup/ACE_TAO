@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    test_wrapper.cpp
- *
- *  This file contains the implementation of the DynAny basic test manager
- *
+ *  @file test_wrapper.cpp
+ *  @brief This file contains the implementation of the DynAny basic test manager
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #if !defined (TEST_WRAPPER_CPP)
 #define TEST_WRAPPER_CPP

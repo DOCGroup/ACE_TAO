@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file     target.cpp
- *
- * Target class defines target SNMP agents.
- *
+ *  @file target.cpp
+ * @brief Target class defines target SNMP agents.
  *  @author Peter E MellquistMichael R MacFaden  mrm@cisco.com - rework & ACE port
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996
@@ -28,9 +23,6 @@
 #include "asnmp/target.h"
 #include "ace/OS_NS_stdio.h"
 
-//----------------------------------------------------------------------
-//--------[ Class default values ]----------------------
-//----------------------------------------------------------------------
 u_long SnmpTarget::default_timeout_ = DEF_TIMEOUT;
 int SnmpTarget::default_retries_ = DEF_RETRIES;
 u_long SnmpTarget::default_max_pdu_size_ = DEF_MAX_SNMP_PACKET;
@@ -54,7 +46,7 @@ int SnmpTarget::valid() const
   return validity_;
 }
 
-// allow destruction of derived classes
+/// Allow destruction of derived classes.
 SnmpTarget::~SnmpTarget() = default;
 
 // set the timeout
@@ -190,7 +182,6 @@ UdpTarget::UdpTarget(UdpAddress const& udp) : udp_address_(udp)
 
 // - copy constructor can be synthesised by compiler
 
-//-----------[ UdpTarget::~UdpTarget() ]--------------------------------
 UdpTarget::~UdpTarget() = default;
 
 //-----------[ UdpTarget::clone() ]--------------------------------

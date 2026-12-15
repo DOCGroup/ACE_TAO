@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Target_Test.cpp
+ *  @file Target_Test.cpp
  *
- *  Test all the member functions of the Target class.
+ *  @brief Test all the member functions of the Target class.
  *  Not sure if this object is really required or not in the new framework
  *
  *  @author Michael R. MacFaden <mrm@cisco.com>
  */
-//=============================================================================
-
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 Copyright 1997 Cisco Systems, Inc.
@@ -83,7 +79,6 @@ static void TestSnmpTarget()
   ACE_ASSERT(rd.valid() == 1);
   ACE_ASSERT(wr.valid() == 1);
 
-  // constructor and get tests
   UdpAddress ga;
   ACE_ASSERT(ga.valid() == 0);
 
@@ -121,9 +116,9 @@ static void TestSnmpTarget()
   delete c5;
 
 // these are not supported yet
-//   ACE_ASSERT(c5 == c5);
+//   ACE_TEST_ASSERT(c5 == c5);
 //   c5 = c2;
-//  ACE_ASSERT(c5 == c2);
+//  ACE_TEST_ASSERT(c5 == c2);
 }
 
 int

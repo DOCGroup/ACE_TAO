@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    CSD_Framework_Loader.h
- *
- *   Header file for loading CSD framework service objects.
- *
+ *  @file CSD_Framework_Loader.h
+ *   @brief Header file for loading CSD framework service objects.
  *  @author Yan Dai (dai_y@ociweb.com)
  */
-//=============================================================================
 
 #ifndef TAO_CSD_FRAMEWORK_LOADER_H
 #define TAO_CSD_FRAMEWORK_LOADER_H
@@ -37,7 +33,6 @@ class TAO_CSD_FW_Export TAO_CSD_Framework_Loader : public ACE_Service_Object
  public:
   TAO_CSD_Framework_Loader () = default;
 
-  /// Destructor.
   ~TAO_CSD_Framework_Loader () override;
 
   /// Used to force the initialization of the ORB code.

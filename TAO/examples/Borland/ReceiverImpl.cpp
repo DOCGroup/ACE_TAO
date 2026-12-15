@@ -1,4 +1,3 @@
-//---------------------------------------------------------------------------
 #include "pch.h"
 #pragma hdrstop
 #include "ChatClientWnd.h"
@@ -26,9 +25,7 @@ void TReceiverImplementation::shutdown ()
   // Instruct the ORB to shutdown.
   orb_->shutdown (false);
 }
-//---------------------------------------------------------------------------
 void TReceiverImplementation::orb (CORBA::ORB_ptr o)
 {
   orb_ = CORBA::ORB::_duplicate (o);
 }
-//---------------------------------------------------------------------------

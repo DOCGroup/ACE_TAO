@@ -107,13 +107,11 @@ public:
 
   bool full_def_seen ();
 
-  // Cleanup function.
   void destroy () override;
 
   // AST Dumping.
   void dump (ACE_OSTREAM_TYPE &) override;
 
-  // Visiting.
   int ast_accept (ast_visitor *visitor) override;
 
   /// Whether this declaration is a forward-declared type.

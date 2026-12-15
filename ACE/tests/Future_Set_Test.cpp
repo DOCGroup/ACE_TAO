@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    Future_Set_Test.cpp
+ *  @file Future_Set_Test.cpp
  *
- *  This example tests the ACE Future Set and illustrates an
+ *  @brief This example tests the ACE Future Set and illustrates an
  *  implementation of the Active Object pattern, which is available
  *  at <http://www.dre.vanderbilt.edu/~schmidt/PDF/Act-Obj.pdf>.  The
  *  Active Object itself is very simple -- it determines if numbers
@@ -13,7 +11,6 @@
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Per Andersson <pera@ipso.se> and Johnny Tucker <jtucker@infoglide.com>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/OS_NS_string.h"
@@ -437,7 +434,6 @@ run_main (int, ACE_TCHAR *[])
       fsetd.insert (fresultd);
       fsetname.insert (fname);
     }
-
 
   // See if the result is available...
 

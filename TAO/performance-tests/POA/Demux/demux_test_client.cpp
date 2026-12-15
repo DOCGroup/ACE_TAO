@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    demux_test_client.cpp
- *
+ *  @file demux_test_client.cpp
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "demux_test_client.h"
 #include "tao/debug.h"
@@ -13,7 +9,6 @@
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_string.h"
 
-// Constructor
 Demux_Test_Client::Demux_Test_Client ()
   : argc_ (0),
     argv_ (0),
@@ -313,7 +308,7 @@ Demux_Test_Client::run_linear_test ()
           {
             start = ACE_OS::gethrtime ();
 
-            // invoke the method
+                // invoke the method
             this->op_db_[l].op_ (this->demux_test_[j * k].in ());
 
             end = ACE_OS::gethrtime ();

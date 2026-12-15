@@ -1,11 +1,7 @@
-//=============================================================================
 /**
  *  @file CSD_Object_Adapter.h
- *
  *  @author Yan Dai (dai_y@ociweb.com)
  */
-//=============================================================================
-
 
 #ifndef TAO_CSD_OBJECT_ADAPTER_H
 #define TAO_CSD_OBJECT_ADAPTER_H
@@ -36,7 +32,6 @@ public:
   TAO_CSD_Object_Adapter (TAO_Server_Strategy_Factory::Active_Object_Map_Creation_Parameters const &creation_parameters,
                           TAO_ORB_Core &orb_core);
 
-  /// Destructor
   ~TAO_CSD_Object_Adapter () override;
 
   /// Hand the request to the Service_Dispatching_Strategy_Proxy for

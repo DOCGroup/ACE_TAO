@@ -7,7 +7,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   try
     {
-      client.init (argc, argv); //Init the Client
+      client.init (argc, argv);
 
       client.run ();
     }

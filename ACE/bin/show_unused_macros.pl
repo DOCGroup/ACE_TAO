@@ -2,33 +2,25 @@ eval '(exit $?0)' && eval 'exec perl -w -S $0 ${1+"$@"}'
     & eval 'exec perl -w -S $0 $argv:q'
     if 0;
 
-# ************************************************************
 # Description   : Find macros in specified config files that
 #                 are not referenced in other config files,
 #                 but are referenced in the rest of the source
 #                 files.
 # Author        : Chad Elliott
 # Create Date   : 12/22/2004
-# ************************************************************
 
-# ************************************************************
 # Pragmas
-# ************************************************************
 
 use strict;
 use Cwd;
 use FileHandle;
 use File::Basename;
 
-# ************************************************************
 # Data Section
-# ************************************************************
 
 my($in_comment) = undef;
 
-# ************************************************************
 # Subroutine Section
-# ************************************************************
 
 sub getline {
   my($fh)   = shift;
@@ -121,9 +113,7 @@ sub usageAndExit {
 }
 
 
-# ************************************************************
 # Main Section
-# ************************************************************
 
 my(@files) = ();
 my(@dirs)  = ('.', 'os_include', 'os_include/sys',

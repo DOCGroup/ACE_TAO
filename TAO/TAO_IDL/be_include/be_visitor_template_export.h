@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    be_visitor_template_export.h
+ *  @file be_visitor_template_export.h
  *
- *  This visitor generates an explicit export of a sequence's
+ *  @brief This visitor generates an explicit export of a sequence's
  *  template base class. It is conditionally launched by a
  *  command line option and is motivated by a bug in Visual
  *  Studio C++ (.NET 2002, .NET 2003, and Express 2005), documented in
@@ -10,7 +9,6 @@
  *
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_TEMPLATE_EXPORT_H
 #define TAO_BE_VISITOR_TEMPLATE_EXPORT_H
@@ -22,9 +20,7 @@ class AST_Interface;
 /**
  * @class be_visitor_template_export
  *
- * @brief be_visitor_template_export
- *
- * Generates sequence template base class export instantiation.
+ * @brief Generates sequence template base class export instantiation.
  */
 class be_visitor_template_export : public be_visitor_scope
 {

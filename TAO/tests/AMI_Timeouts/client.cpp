@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    client.cpp
- *
- *  A client, which uses the AMI callback model and timeouts.
- *
+ *  @file client.cpp
+ *  @brief A client, which uses the AMI callback model and timeouts.
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
 
 #include "timeout_client.h"
 

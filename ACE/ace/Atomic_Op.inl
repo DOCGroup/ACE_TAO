@@ -522,7 +522,6 @@ ACE_Atomic_Op<ACE_Thread_Mutex, unsigned long>::operator= (ACE_Atomic_Op<ACE_Thr
   return *this;
 }
 
-
 // The long long intrinsics are not available on PPC
 #if !defined (__powerpc__)
 ACE_INLINE

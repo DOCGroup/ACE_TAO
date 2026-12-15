@@ -71,6 +71,7 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 // External functions for the IDL compiler driver program.
 extern std::vector<std::string> DRV_files;
 
+/// Parse the IDL compiler command-line arguments.
 extern void DRV_parse_args (long, char **);
 extern void DRV_usage ();
 extern void DRV_pre_proc (std::string const& myfile);

@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file     timetick.cpp
- *
- * Class implentation for SMI Timeticks class.
- *
+ *  @file timetick.cpp
+ * @brief Class implentation for SMI Timeticks class.
  *  @author Peter E MellquistMichael R MacFaden  mrm@cisco.com - rework & ACE port
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996

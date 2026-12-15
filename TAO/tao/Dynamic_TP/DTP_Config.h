@@ -1,12 +1,8 @@
-//=============================================================================
 /**
  *  @file
- *
- *   Header file for Loading DynamicTP Configurations.
- *
+ *   @brief Header file for Loading DynamicTP Configurations.
  *  @author
  */
-//=============================================================================
 
 #ifndef TAO_DYNAMIC_TP_CONFIG_H
 #define TAO_DYNAMIC_TP_CONFIG_H
@@ -37,7 +33,8 @@ struct TAO_Dynamic_TP_Export TAO_DTP_Definition
   /// -1 means no limit.
   int max_threads_ {-1};
   size_t stack_size_ {ACE_DEFAULT_THREAD_STACKSIZE};
-  ACE_Time_Value timeout_ {60, 0};   // default to 60 seconds
+  /// Default timeout is 60 seconds.
+  ACE_Time_Value timeout_ {60, 0};
   int queue_depth_ {};
 
   // Create explicit constructor to eliminate issues with non-initialized struct values.
@@ -93,7 +90,7 @@ public:
   ~TAO_DTP_Config () override;
 
   /// Read a definition parameter set from the supplied args.
-  /// There must be a -TPName argument, which, if replicated will cause the set to be ignored, unless -TPOverwrite is also set
+  /// A repeated -TPName is ignored unless -TPOverwrite is also set.
   /// constriants: min threads <= initial threads <= max_threads.
   /// defaults: min threads = initial = max = 5
   /// default lifespan = infinite

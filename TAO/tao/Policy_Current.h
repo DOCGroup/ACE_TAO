@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file   Policy_Current.h
- *
- * An implementation for the CORBA::PolicyCurrent interface.
- *
+ *  @file Policy_Current.h
+ * @brief An implementation for the CORBA::PolicyCurrent interface.
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_POLICY_CURRENT_H
 #define TAO_POLICY_CURRENT_H

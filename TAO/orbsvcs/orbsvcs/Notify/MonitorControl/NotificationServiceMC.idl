@@ -1,8 +1,6 @@
 /**
  * @file NotificationServiceMC.idl
- *
  * @brief Define the Monitor/Control interface
- *
  * @author Chad Elliott <elliott_c@ociweb.com>
  */
 

@@ -1,8 +1,6 @@
 /**
- *  @file    os_fcntl.h
- *
- *  file control options
- *
+ *  @file os_fcntl.h
+ *  @brief file control options
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

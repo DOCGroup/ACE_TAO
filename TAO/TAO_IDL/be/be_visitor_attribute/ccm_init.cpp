@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    ccm_init.cpp
+ *  @file ccm_init.cpp
  *
- *  Visitor for generation of code for CIAO component or home
+ *  @brief Visitor for generation of code for CIAO component or home
  *  attribute initialization
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "attribute.h"
 

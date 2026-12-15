@@ -1,9 +1,6 @@
 /**
- *  @file    Web_Server.idl
- *
- *   IDL schema definition for Web server interface.
- *
- *
+ *  @file Web_Server.idl
+ *   @brief IDL schema definition for Web server interface.
  *  @author  Priyanka Gontla <pgontla@ece.uci.edu>
  */
 

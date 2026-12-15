@@ -1,14 +1,9 @@
-//=============================================================================
 /**
- *  @file    SSLIOP_Acceptor.h
- *
- *  IIOP/SSL specific acceptor processing
- *
+ *  @file SSLIOP_Acceptor.h
+ *  @brief IIOP/SSL specific acceptor processing
  *  @author Carlos O'Ryan <coryan@uci.edu>
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SSLIOP_ACCEPTOR_H
 #define TAO_SSLIOP_ACCEPTOR_H

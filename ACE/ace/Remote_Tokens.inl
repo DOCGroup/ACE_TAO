@@ -17,8 +17,6 @@ ACE_Remote_Mutex::ACE_Remote_Mutex (ACE_TCHAR const *token_name,
   this->open (token_name, ignore_deadlock, debug);
 }
 
-// ************************************************************
-
 ACE_INLINE
 ACE_Remote_RLock::ACE_Remote_RLock (ACE_TCHAR const *token_name,
                                     int ignore_deadlock,
@@ -27,8 +25,6 @@ ACE_Remote_RLock::ACE_Remote_RLock (ACE_TCHAR const *token_name,
   ACE_TRACE ("ACE_Remote_RLock::ACE_Remote_RLock");
   this->open (token_name, ignore_deadlock, debug);
 }
-
-// ************************************************************
 
 ACE_INLINE
 ACE_Remote_WLock::ACE_Remote_WLock (ACE_TCHAR const *token_name,

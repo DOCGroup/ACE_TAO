@@ -55,6 +55,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       if (parse_args (argc, argv) != 0)
         return 1;
 
+      // Keep the stack servant alive until the POA is destroyed below.
       Simple_Server_i server_impl (orb.in ());
 
       PortableServer::ObjectId_var id =

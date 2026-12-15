@@ -1,6 +1,4 @@
-// ******************************************************************
 // Include Section
-// ******************************************************************
 
 #include "ace/Get_Opt.h"
 
@@ -13,9 +11,7 @@
 
 #include "Notify_Test_Client.h"
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
 static const ACE_TCHAR *ior = ACE_TEXT ("file://supplier.ior");
 static CORBA::Boolean filter = 0;
@@ -25,9 +21,7 @@ static unsigned int expected = 100;  // 100 sets of 10
 
 #define GRAMMAR "TCL"
 
-// ******************************************************************
 // Subroutine Section
-// ******************************************************************
 
 class Consumer_Client : public Notify_Test_Client
 {
@@ -135,9 +129,7 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
     }
 }
 
-// ******************************************************************
 // Main Section
-// ******************************************************************
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

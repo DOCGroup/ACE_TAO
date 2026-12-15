@@ -1,11 +1,8 @@
-//=============================================================================
 /**
- *  @file   Resource_Factory.h
- *
+ *  @file Resource_Factory.h
  *  @author Chris Cleeland
  *  @author Carlos O'Ryan
  */
-//=============================================================================
 
 #ifndef TAO_RESOURCE_FACTORY_H
 #define TAO_RESOURCE_FACTORY_H
@@ -44,8 +41,6 @@ class TAO_LF_Strategy;
 class TAO_Codeset_Manager;
 class TAO_GIOP_Fragmentation_Strategy;
 class TAO_Transport;
-
-// ****************************************************************
 
 class TAO_Export TAO_Protocol_Item
 {
@@ -90,8 +85,6 @@ private:
 using TAO_ProtocolFactorySet = ACE_Unbounded_Set<TAO_Protocol_Item*>;
 
 using TAO_ProtocolFactorySetItor = ACE_Unbounded_Set_Iterator<TAO_Protocol_Item*>;
-
-// ****************************************************************
 
 /**
  * @class TAO_Resource_Factory

@@ -523,10 +523,10 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::resize_i (ACE_UINT32 new_size)
 
 #if defined (ACE_HAS_LAZY_MAP_MANAGER)
 
-      // Even though this slot is initially free, we need the <free_>
-      // flag to be zero so that we don't have to set it when the slot
-      // is moved to the occupied list.  In addition, this flag has no
-      // meaning while this slot is in the free list.
+          // Even though this slot is initially free, we need the <free_>
+          // flag to be zero so that we don't have to set it when the slot
+          // is moved to the occupied list.  In addition, this flag has no
+          // meaning while this slot is in the free list.
       temp[i].free_ = false;
 
 #endif /* ACE_HAS_LAZY_MAP_MANAGER */

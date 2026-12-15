@@ -1,8 +1,6 @@
 /**
  * @file TC_IIOP.idl
- *
  * @brief Defines the TAO::Transport::IIOP::Current interface
- *
  * @author Iliyan Jeliazkov <iliyan@ociweb.com>
  */
 

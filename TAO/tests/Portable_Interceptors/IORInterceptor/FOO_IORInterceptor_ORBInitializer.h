@@ -1,13 +1,11 @@
-//=============================================================================
 /**
  * @file FOO_IORInterceptor_ORBInitializer.h
  *
- * Implementation header for the "FOO" IOR test interceptor ORB
+ * @brief Implementation header for the "FOO" IOR test interceptor ORB
  * initializer.
  *
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #ifndef FOO_IOR_INTERCEPTOR_ORB_INITIALIZER_H
 #define FOO_IOR_INTERCEPTOR_ORB_INITIALIZER_H

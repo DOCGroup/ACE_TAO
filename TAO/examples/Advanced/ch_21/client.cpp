@@ -1,14 +1,10 @@
-
-//=============================================================================
 /**
- *  @file    client.cpp
- *
+ *  @file client.cpp
  *  @author Source code used in TAO has been modified and adapted from the code provided in the book
  *  @author "Advanced CORBA Programming with C++" by MichiHenning and Steve Vinoski. Copyright 1999. Addison-Wesley
  *  @author Reading
  *  @author MA.Modified for TAO by Mike Moran <mm4@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "CCSC.h"        // ORB-specific
 #include <ace/streams.h>
@@ -42,8 +38,6 @@ operator<<(ostream & os, CORBA::Exception const & e)
 
 #endif
 
-//----------------------------------------------------------------
-
 // Show the details for a thermometer or thermostat.
 
 static std::ostream &
@@ -74,8 +68,6 @@ operator<<(std::ostream &os, CCS::Thermometer_ptr t)
     return os;
 }
 
-//----------------------------------------------------------------
-
 // Show the information in a BtData struct.
 
 static std::ostream &
@@ -88,8 +80,6 @@ operator<<(std::ostream &os, CCS::Thermostat::BtData const &btd)
     os << "\terror_msg    : " << btd.error_msg << std::endl;
     return os;
 }
-
-//----------------------------------------------------------------
 
 // Loop over the sequence of records in an EChange exception and
 // show the details of each record.
@@ -106,8 +96,6 @@ operator<<(std::ostream &os, CCS::Controller::EChange const &ec)
 }
 
 #endif
-
-//----------------------------------------------------------------
 
 // Change the temperature of a thermostat.
 
@@ -131,8 +119,6 @@ set_temp(CCS::Thermostat_ptr tmstat, CCS::TempType new_temp)
         std::cerr << bt.details << std::endl;             // Overloaded <<
     }
 }
-
-//----------------------------------------------------------------
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])

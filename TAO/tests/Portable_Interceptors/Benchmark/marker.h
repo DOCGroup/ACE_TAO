@@ -15,12 +15,14 @@ class Marker
                    int which_method);
   // Print stats
 
+  /// Get a sample.
   void sample (ACE_hrtime_t throughput_diff,
                ACE_hrtime_t latency_diff,
                int which_method);
   // get the sample.
 
  private:
+  /// Per-thread throughput statistics for the ready method.
   ACE_Throughput_Stats throughput_method_ready_;
   /// Per-thread throughput statistics for the authenticate method.
   ACE_Throughput_Stats throughput_method_authenticate_;

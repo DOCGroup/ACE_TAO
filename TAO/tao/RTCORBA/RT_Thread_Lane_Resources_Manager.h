@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    RT_Thread_Lane_Resources_Manager.h
- *
+ *  @file RT_Thread_Lane_Resources_Manager.h
  *  @author  Irfan Pyarali
  */
-// ===================================================================
 
 #ifndef TAO_RT_THREAD_LANE_RESOURCES_MANAGER_H
 #define TAO_RT_THREAD_LANE_RESOURCES_MANAGER_H

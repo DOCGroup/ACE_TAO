@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    POA_Current_Impl.h
- *
+ *  @file POA_Current_Impl.h
  *  @author Irfan Pyarali
  */
-//=============================================================================
-
 #ifndef TAO_POA_CURRENT_IMPL_H
 #define TAO_POA_CURRENT_IMPL_H
 

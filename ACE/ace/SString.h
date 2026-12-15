@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    SString.h
- *
+ *  @file SString.h
  *  @author Douglas C. Schmidt (d.schmidt@vanderbilt.edu)
  */
-//=============================================================================
 
 #ifndef ACE_SSTRING_H
 #define ACE_SSTRING_H
@@ -252,8 +249,6 @@ using ACE_TString = ACE_WString;
 #else /* ACE_USES_WCHAR */
 using ACE_TString = ACE_CString;
 #endif /* ACE_USES_WCHAR */
-
-// ****************************************************************
 
 /**
  * @class ACE_Auto_String_Free

@@ -1,15 +1,12 @@
-//=============================================================================
 /**
- *  @file    Token_Request_Reply.h
+ *  @file Token_Request_Reply.h
  *
- *   Define the format used to exchange messages between the
+ *   @brief Define the format used to exchange messages between the
  *   ACE_Token Server and its clients.
  *
  *  @author Douglas C. Schmidt (d.schmidt@vanderbilt.edu)
  *  @author Tim Harrison (harrison@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef ACE_TOKEN_REQUEST_REPLY_H
 #define ACE_TOKEN_REQUEST_REPLY_H

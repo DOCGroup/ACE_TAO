@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    root_ex_idl.cpp
- *
- *  Visitor generating code for Root in the CIAO executor IDL
- *
+ *  @file root_ex_idl.cpp
+ *  @brief Visitor generating code for Root in the CIAO executor IDL
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "root.h"
 

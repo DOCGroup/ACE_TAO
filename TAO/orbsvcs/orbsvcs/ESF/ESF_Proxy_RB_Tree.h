@@ -1,6 +1,5 @@
 /**
- *  @file   ESF_Proxy_RB_Tree.h
- *
+ *  @file ESF_Proxy_RB_Tree.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  *  http://doc.ece.uci.edu/~coryan/EC/index.html
@@ -41,8 +40,6 @@ public:
 private:
   Implementation impl_;
 };
-
-// ****************************************************************
 
 /// Concrete Proxy collection based on ACE_RB_Tree
 /**

@@ -1,8 +1,6 @@
 /**
  * @file IFR_Service_Loader.cpp
- *
  * @brief Loads the IFR Service dynamically.
- *
  * @author Jaiganesh Balasubramanian <jai@doc.ece.uci.edu>
  * @author Priyanka Gontla <pgontla@ece.uci.edu>
  */

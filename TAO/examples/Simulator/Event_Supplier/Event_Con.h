@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    Event_Con.h
- *
+ *  @file Event_Con.h
  *  @author originally David Levine (levine@cs.wustl.edu) and Tim Harrison (harrison@cs.wustl.edu) modified Michael Kircher (mk1@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef EVENT_CON_H
 #define EVENT_CON_H
@@ -35,7 +30,7 @@ public:
   Demo_Consumer ();
 
   /**
-   * Uses the name server to obtain a reference to the <supplier_name>
+   * Uses the name server to obtain a reference to the supplier
    * and registers with channel to receive notifications from the
    * supplier.  Also registers to receive shutdown messages from the
    * supplier.  Stores @a my_name for printing out messages.  Returns 0
@@ -51,7 +46,8 @@ public:
   /**
    * If the @c events[0] is a notification, prints out the data from
    * the supplier.  If its a shutdown message, the consumer
-   * disconnects from the channel.
+   * disconnects from the channel.  This operation remains public to
+   * allow short-circuiting.
    */
   virtual void push (RtecEventComm::EventSet const &events);
 

@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    Abandoned.cpp
- *
- *  Tests the WFMO_Reactor's ability to handle abandoned mutexes.
- *
+ *  @file Abandoned.cpp
+ *  @brief Tests the WFMO_Reactor's ability to handle abandoned mutexes.
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "ace/OS_main.h"
 

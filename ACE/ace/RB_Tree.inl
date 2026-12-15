@@ -415,10 +415,9 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::find (EXT_ID const &ext_id,
   return this->find_i (ext_id, entry);
 }
 
-
-// Unbind (remove) the <ext_id> from the tree.  Don't return the
-// <int_id> to the caller (this is useful for collections where the
-// <int_id>s are *not* dynamically allocated...).
+/// Unbind (remove) the @c ext_id from the tree.  Don't return the
+/// @c int_id to the caller (this is useful for collections where the
+/// @c int_ids are *not* dynamically allocated...).
 
 template <class EXT_ID, class INT_ID, class COMPARE_KEYS, class ACE_LOCK>
 ACE_INLINE int
@@ -660,7 +659,6 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::current_size () const
   return current_size_;
 }
 
-
 ///////////////////////////////////////////////////////////////////////
 // template class                                                    //
 // ACE_RB_Tree_Iterator_Base<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK> //
@@ -771,7 +769,6 @@ ACE_RB_Tree_Iterator_Base<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::reverse_i ()
 
   return node_ ? 1 : 0;
 }
-
 
 //////////////////////////////////////////////////////////////////
 // template class                                               //
@@ -962,7 +959,6 @@ ACE_RB_Tree_Iterator<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::is_done ()
   ACE_TRACE ("ACE_RB_Tree_Iterator<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::is_done");
   return this->node_ ? 0 : 1;
 }
-
 
 //////////////////////////////////////////////////////////////////////////
 // template class                                                       //

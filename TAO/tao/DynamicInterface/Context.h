@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    Context.h
- *
- *  Header file for CORBA Context class.
- *
+ *  @file Context.h
+ *  @brief Header file for CORBA Context class.
  *  @author  Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_CONTEXT_H
 #define TAO_CONTEXT_H
@@ -74,9 +70,11 @@ namespace CORBA
     static Context *_duplicate (Context*);
     static Context *_nil ();
 
-    // = Reference counting.
+    /// @name Reference counting
+    /// @{
     CORBA::ULong _incr_refcount ();
     CORBA::ULong _decr_refcount ();
+    /// @}
 
     /// These specification-required operations throw CORBA::NO_IMPLEMENT.
 
@@ -118,14 +116,12 @@ namespace CORBA
   class TAO_DynamicInterface_Export ContextList
   {
   public:
-    /// Constructor.
     ContextList () = default;
 
     /// Constructor - initialize given a length and an array of
     /// strings.
     ContextList (CORBA::ULong len, char **ctx_list);
 
-    /// Destructor.
     ~ContextList ();
 
     /// Return the number of elements.

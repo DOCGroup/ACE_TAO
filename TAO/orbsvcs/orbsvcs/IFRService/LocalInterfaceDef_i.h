@@ -1,8 +1,6 @@
 /**
- *  @file    LocalInterfaceDef_i.h
- *
- *  LocalInterfaceDef servant class.
- *
+ *  @file LocalInterfaceDef_i.h
+ *  @brief LocalInterfaceDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

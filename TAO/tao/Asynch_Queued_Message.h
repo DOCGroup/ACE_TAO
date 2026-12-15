@@ -1,10 +1,7 @@
-//=============================================================================
 /**
  *  @file Asynch_Queued_Message.h
- *
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
-//=============================================================================
 
 #ifndef TAO_ASYNCH_QUEUED_MESSAGE_H
 #define TAO_ASYNCH_QUEUED_MESSAGE_H
@@ -57,8 +54,6 @@ public:
                              ACE_Allocator *alloc,
                              bool is_heap_allocated);
 
-
-  /// Destructor
   ~TAO_Asynch_Queued_Message () override;
 
   /**
@@ -78,7 +73,6 @@ public:
   /// @}
 
 protected:
-  /// Constructor
   /**
    * @param buf The buffer that needs to be sent on the wire. The
    *            buffer will be owned by this class. The buffer will be
@@ -87,12 +81,14 @@ protected:
    *
    * @param oc The ORB Core
    *
-   * @param size The size of the buffer <buf> that is being handed
+   * @param size The size of the buffer @a buf that is being handed
    *             over.
    *
    * @param abs_timeout The time after which this  message should be expired.
    *
-   * @param alloc Allocator used for creating <this> object.
+   * @param alloc Allocator used for creating @c this object.
+   *
+   * @param is_heap_allocated Whether this object was allocated from the heap.
    */
   TAO_Asynch_Queued_Message (char *buf,
                              TAO_ORB_Core *oc,

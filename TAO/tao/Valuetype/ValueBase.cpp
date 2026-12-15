@@ -41,8 +41,6 @@ CORBA::remove_ref (CORBA::ValueBase *val)
     }
 }
 
-// ***********************************************************************
-
 TAO_ChunkInfo::TAO_ChunkInfo (CORBA::Boolean do_chunking,
                               CORBA::Long init_level)
   : chunking_(do_chunking),

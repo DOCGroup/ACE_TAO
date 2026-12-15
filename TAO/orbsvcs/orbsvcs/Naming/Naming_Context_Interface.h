@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file   Naming_Context_Interface.h
- *
+ *  @file Naming_Context_Interface.h
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_NAMING_CONTEXT_INTERFACE_H
 #define TAO_NAMING_CONTEXT_INTERFACE_H
@@ -46,7 +43,6 @@ public:
   /// Constructor.  Initializes <impl_> with a concrete implementation.
   TAO_Naming_Context (TAO_Naming_Context_Impl *impl);
 
-  /// Destructor.
   ~TAO_Naming_Context () override;
 
   // = CosNaming::NamingContext idl interface methods.
@@ -54,7 +50,7 @@ public:
   /**
    * Create a binding for name @c n and object @c obj in the naming
    * context.  Compound names are treated as follows: ctx->bind (<c1;
-   * c2; c3; cn>, obj) = (ctx->resolve (<c1; c2; cn-1>))->bind (<cn>,
+   * c2; c3; cn>, obj) = (ctx->resolve (<c1; c2; cn-1>))->bind (@c cn,
    * obj) if the there already exists a binding for the specified
    * name, @c AlreadyBound exception is thrown.  Naming contexts should
    * be bound using @c bind_context and @c rebind_context in order to
@@ -91,7 +87,7 @@ public:
   /**
    * Return object reference that is bound to the name.  Compound name
    * resolve is defined as follows: ctx->resolve (<c1; c2; cn>) =
-   * ctx->resolve (<c1; c2 cn-1>)->resolve (<cn>) The naming service
+   * ctx->resolve (<c1; c2 cn-1>)->resolve (@c cn) The naming service
    * does not return the type of the object.  Clients are responsible
    * for "narrowing" the object to the appropriate type.
    */
@@ -100,7 +96,7 @@ public:
   /**
    * Remove the name binding from the context.  When compound names
    * are used, unbind is defined as follows: ctx->unbind (<c1; c2;
-   * cn>) = (ctx->resolve (<c1; c2; cn-1>))->unbind (<cn>)
+   * cn>) = (ctx->resolve (<c1; c2; cn-1>))->unbind (@c cn)
    */
   void unbind (CosNaming::Name const &n) override;
 
@@ -124,9 +120,9 @@ public:
   /**
    * Delete the naming context.  The user should take care to @c unbind any
    * bindings in which the given context is bound to some names, to
-   * avoid dangling references when invoking <destroy> operation.
-   * NOTE: <destroy> is a no-op on the root context.
-   * NOTE: after <destroy> is invoked on a Naming Context, all
+   * avoid dangling references when invoking @c destroy operation.
+   * @note @c destroy is a no-op on the root context.
+   * @note After @c destroy is invoked on a Naming Context, all
    * BindingIterators associated with that Naming Context are also destroyed.
    */
   void destroy () override;
@@ -240,7 +236,6 @@ protected:
 class TAO_Naming_Serv_Export TAO_Naming_Context_Impl
 {
 public:
-  /// Destructor.
   virtual ~TAO_Naming_Context_Impl ();
 
   // = CosNaming::NamingContext idl interface methods.
@@ -248,7 +243,7 @@ public:
   /**
    * Create a binding for name @c n and object @c obj in the naming
    * context.  Compound names are treated as follows: ctx->bind (<c1;
-   * c2; c3; cn>, obj) = (ctx->resolve (<c1; c2; cn-1>))->bind (<cn>,
+   * c2; c3; cn>, obj) = (ctx->resolve (<c1; c2; cn-1>))->bind (@c cn,
    * obj) if the there already exists a binding for the specified
    * name, @c AlreadyBound exception is thrown.  Naming contexts should
    * be bound using @c bind_context and @c rebind_context in order to
@@ -285,7 +280,7 @@ public:
   /**
    * Return object reference that is bound to the name.  Compound name
    * resolve is defined as follows: ctx->resolve (<c1; c2; cn>) =
-   * ctx->resolve (<c1; c2 cn-1>)->resolve (<cn>) The naming service
+   * ctx->resolve (<c1; c2 cn-1>)->resolve (@c cn) The naming service
    * does not return the type of the object.  Clients are responsible
    * for "narrowing" the object to the appropriate type.
    */
@@ -294,7 +289,7 @@ public:
   /**
    * Remove the name binding from the context.  When compound names
    * are used, unbind is defined as follows: ctx->unbind (<c1; c2;
-   * cn>) = (ctx->resolve (<c1; c2; cn-1>))->unbind (<cn>)
+   * cn>) = (ctx->resolve (<c1; c2; cn-1>))->unbind (@c cn)
    */
   virtual void unbind (CosNaming::Name const &n) = 0;
 
@@ -316,9 +311,9 @@ public:
   /**
    * Delete the naming context.  The user should take care to @c unbind any
    * bindings in which the given context is bound to some names, to
-   * avoid dangling references when invoking <destroy> operation.
-   * NOTE: <destroy> is a no-op on the root context.
-   * NOTE: after <destroy> is invoked on a Naming Context, all
+   * avoid dangling references when invoking @c destroy operation.
+   * @note @c destroy is a no-op on the root context.
+   * @note After @c destroy is invoked on a Naming Context, all
    * BindingIterators associated with that Naming Context are also destroyed.
    */
   virtual void destroy () = 0;

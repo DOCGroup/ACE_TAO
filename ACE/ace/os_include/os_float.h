@@ -1,8 +1,6 @@
 /**
- *  @file    os_float.h
- *
- *  floating types
- *
+ *  @file os_float.h
+ *  @brief floating types
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

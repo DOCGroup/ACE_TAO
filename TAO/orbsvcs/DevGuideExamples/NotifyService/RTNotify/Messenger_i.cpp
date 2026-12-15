@@ -125,7 +125,6 @@ CORBA::Boolean Messenger_i::send_message (
 
   event.header.fixed_header.event_type.domain_name =
     CORBA::string_dup ("OCI_TAO");
-  // string
   event.header.fixed_header.event_type.type_name =
     CORBA::string_dup ("examples");
   event.header.fixed_header.event_name =

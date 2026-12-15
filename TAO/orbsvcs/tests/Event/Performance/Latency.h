@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   Latency.h
- *
+ *  @file Latency.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef EC_LATENCY_H
 #define EC_LATENCY_H
@@ -26,7 +22,6 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 class EC_Latency_Consumer : public POA_RtecEventComm::PushConsumer
 {
 public:
-  /// Constructor
   EC_Latency_Consumer (ACE_Sample_History *history,
                        TAO_SYNCH_MUTEX *mutex,
                        int message_count);
@@ -48,8 +43,6 @@ private:
   int remaining_messages_;
 };
 
-// ****************************************************************
-
 class EC_Latency_Supplier : public POA_RtecEventComm::PushSupplier
 {
 public:
@@ -59,13 +52,10 @@ public:
   virtual void disconnect_push_supplier ();
 };
 
-// ****************************************************************
-
 /// Send events in another thread
 class Task : public ACE_Task_Base
 {
 public:
-  /// Constructor
   Task (RtecEventChannelAdmin::ProxyPushConsumer_ptr consumer,
         int iterations);
 

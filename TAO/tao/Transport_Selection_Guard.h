@@ -1,10 +1,7 @@
-// ===================================================================
 /**
- *  @file   Transport_Selection_Guard.h
- *
+ *  @file Transport_Selection_Guard.h
  *  @author Iliyan Jeliazkov <iliyan@ociweb.com>
  */
-// ===================================================================
 
 #ifndef TAO_TRANSPORT_SELECTION_GUARD_H
 #define TAO_TRANSPORT_SELECTION_GUARD_H
@@ -61,7 +58,6 @@ namespace TAO
     /// Ctor
     Transport_Selection_Guard (TAO_Transport* t);
 
-    /// Dtor
     ~Transport_Selection_Guard ();
 
     /// getter

@@ -1,9 +1,6 @@
 /**
- *  @file    test.idl
- *
- *  IDL description of the TypeCode alignment Test interface for valuetypes
- *
- *
+ *  @file test.idl
+ *  @brief IDL description of the TypeCode alignment Test interface for valuetypes
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

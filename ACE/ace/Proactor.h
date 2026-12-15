@@ -1,13 +1,10 @@
-//=============================================================================
 /**
- *  @file    Proactor.h
- *
+ *  @file Proactor.h
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  *  @author Tim Harrison <harrison@cs.wustl.edu>
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  *  @author Alexander Libman <alibman@ihug.com.au>
  */
-//=============================================================================
 
 #ifndef ACE_PROACTOR_H
 #define ACE_PROACTOR_H
@@ -151,7 +148,6 @@ public:
                 bool delete_implementation = false,
                 ACE_Proactor_Timer_Queue *tq = nullptr);
 
-  /// Destruction.
   ~ACE_Proactor ();
 
   /// Get pointer to a process-wide ACE_Proactor.  @a threads should
@@ -261,7 +257,6 @@ public:
   /// Resets the @c ACE_Proactor::end_event_loop_ static so that the
   /// @c run_event_loop method can be restarted.
   int proactor_reset_event_loop ();
-
 
   /// This method adds the @a handle to the I/O completion port. This
   /// function is a no-op function for Unix systems and returns 0;

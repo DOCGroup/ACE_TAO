@@ -90,7 +90,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       vt_graph_factory->_remove_ref ();
 
-
       /* Check return values for register_value_factory */
 
       Supports_Test::Node_init * node_factory2 = 0;
@@ -177,8 +176,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
 
       my_test->finish ();
-
-      /* Shut down */
 
       orb->destroy ();
 

@@ -1,10 +1,7 @@
-// ============================================================================
 /**
- *  @file  sfp.h
- *
+ *  @file sfp.h
  *  @author  Nagarajan Surendran <naga@cs.wustl.edu>
  */
-// ============================================================================
 
 #ifndef TAO_AV_SFP_H
 #define TAO_AV_SFP_H
@@ -231,7 +228,6 @@ public:
   // We should add a sfp options parameter.
 
   ~TAO_SFP_Object () override;
-  // Dtor
 
   int handle_input () override = 0;
   virtual int send_frame (ACE_Message_Block *frame,

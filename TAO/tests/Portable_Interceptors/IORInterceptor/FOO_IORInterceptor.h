@@ -1,12 +1,8 @@
-//=============================================================================
 /**
  * @file FOO_IORInterceptor.h
- *
- * Implementation header for the "FOO" IOR test interceptor.
- *
+ * @brief Implementation header for the "FOO" IOR test interceptor.
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #ifndef FOO_IOR_INTERCEPTOR_H
 #define FOO_IOR_INTERCEPTOR_H

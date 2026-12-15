@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Receiver_QoS_Event_Handler.cpp
- *
+ *  @file Receiver_QoS_Event_Handler.cpp
  *  @author Vishal Kachroo <vishal@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "Receiver_QoS_Event_Handler.h"
 #include "ace/Log_Msg.h"
@@ -125,7 +121,6 @@ Receiver_QoS_Event_Handler::handle_qos (ACE_HANDLE fd)
               ace_get_qos.sending_flowspec ()->max_sdu_size (),
               ace_get_qos.receiving_flowspec ()->minimum_policed_size (),
               ace_get_qos.sending_flowspec ()->minimum_policed_size ()));
-
 
   //
   // create a dynamic flow spec on each callback to test QoS retransmits

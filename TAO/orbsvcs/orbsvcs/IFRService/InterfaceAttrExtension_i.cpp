@@ -9,8 +9,6 @@
 #include "ace/SString.h"
 #include <deque>
 
-// =====================================================================
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 TAO_InterfaceAttrExtension_i::TAO_InterfaceAttrExtension_i (

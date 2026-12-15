@@ -74,6 +74,12 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 // Forward declare active iterator for UTL_List.
 class  UTL_ListActiveIterator;
 
+/**
+ * @brief General singly linked list.
+ *
+ * @note The type-unsafe cast from UTL_List to subclasses requires single
+ * public inheritance; multiple or virtual inheritance is not supported.
+ */
 class TAO_IDL_FE_Export UTL_List
 {
 public:
@@ -92,14 +98,14 @@ public:
   // Copy the list starting at "this".
   virtual UTL_List *copy ();
 
-  // Get next list.
+  /// Get next list.
   UTL_List *tail ();
   UTL_List const *tail () const;
 
-  // Set next list
+  /// Set next list
   void set_tail (UTL_List *l);
 
-  // How long is this list?
+  /// How long is this list?
   size_t length () const;
 
   // Cleanup.

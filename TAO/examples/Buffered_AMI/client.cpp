@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file     client.cpp
- *
- *   This is a client that uses buffered AMI calls.
- *
+ *  @file client.cpp
+ *   @brief This is a client that uses buffered AMI calls.
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "testS.h"
 #include "tao/Messaging/Messaging.h"
@@ -148,7 +142,7 @@ parse_args (int argc, ACE_TCHAR **argv)
   if (!invoke_ami_style)
     received_all_replies = 1;
 
-  // Message count must be a multiple of iterations; otherwise we'll
+  // Iterations must be a multiple of message count; otherwise we'll
   // have some unsent messages left in the buffered queue.  Even
   // though we can explicitly flush the queue, I am being lazy and
   // forcing the user to give the right numbers.

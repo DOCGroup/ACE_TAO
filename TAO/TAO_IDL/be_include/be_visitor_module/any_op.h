@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    any_op.h
+ *  @file any_op.h
  *
- *  Concrete visitor for the Module class
+ *  @brief Concrete visitor for the Module class
  *  This one provides visitors to generate the Any operators for elements in
  *  the Module's scope.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_MODULE_ANY_OP_H_
 #define _BE_VISITOR_MODULE_ANY_OP_H_
@@ -16,9 +14,7 @@
 /**
  * @class be_visitor_module_any_op
  *
- * @brief be_visitor_module_any_op
- *
- * This is a concrete visitor for module that generates the Any operator
+ * @brief This is a concrete visitor for module that generates the Any operator
  * declarations and implementations
  */
 class be_visitor_module_any_op : public be_visitor_module

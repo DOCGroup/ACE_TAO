@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Reactor_Impl.h
- *
+ *  @file Reactor_Impl.h
  *  @author Irfan Pyarali
  */
-//=============================================================================
-
 
 #ifndef ACE_REACTOR_IMPL_H
 #define ACE_REACTOR_IMPL_H

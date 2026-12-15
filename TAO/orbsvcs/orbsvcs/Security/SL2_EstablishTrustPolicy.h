@@ -1,11 +1,7 @@
-// ===================================================================
 /**
- *  @file   SL2_EstablishTrustPolicy.h
- *
+ *  @file SL2_EstablishTrustPolicy.h
  *  @author Ossama Othman <ossama@uci.edu>
  */
-// ===================================================================
-
 
 #ifndef TAO_ESTABLISH_TRUST_POLICY_H
 #define TAO_ESTABLISH_TRUST_POLICY_H
@@ -70,7 +66,6 @@ namespace TAO
       ::Security::EstablishTrust trust () override;
 
     protected:
-      /// Destructor
       /**
        * Protected destructor to enforce proper memory management
        * through the reference counting mechanism.

@@ -1,11 +1,7 @@
-//==========================================================================
 /**
- *  @file    MEM_Addr.h
- *
+ *  @file MEM_Addr.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//==========================================================================
-
 
 #ifndef ACE_MEM_ADDR_H
 #define ACE_MEM_ADDR_H
@@ -32,7 +28,6 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Export ACE_MEM_Addr : public ACE_Addr
 {
 public:
-  /// Default constructor.
   ACE_MEM_Addr ();
 
   /// Copy constructor.
@@ -47,7 +42,6 @@ public:
   /// Creates an ACE_MEM_Addr from a @a port_name.
   explicit ACE_MEM_Addr (ACE_TCHAR const port_name[]);
 
-  /// Default dtor.
   ~ACE_MEM_Addr () override = default;
 
   /// Default initialization routine.

@@ -19,7 +19,6 @@
 class ECMcastTests_Export Gateway_EC
 {
 public:
-  /// Constructor.
   Gateway_EC ();
 
   /// Run the server.

@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file   Policy_Manager.h
- *
- * An implementation for the CORBA::PolicyManager interface.
- *
+ *  @file Policy_Manager.h
+ * @brief An implementation for the CORBA::PolicyManager interface.
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_POLICY_MANAGER_H
 #define TAO_POLICY_MANAGER_H

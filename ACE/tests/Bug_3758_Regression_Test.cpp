@@ -1,5 +1,5 @@
 /// @file Bug_3758_Regression_Test.cpp
-/// This simple test exercises ACE_OS::fileno.
+/// @brief This simple test exercises ACE_OS::fileno.
 ///
 /// @author Olli Savia <ops@iki.fi>
 

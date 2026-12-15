@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    DLL_Manager.h
- *
+ *  @file DLL_Manager.h
  *  @author Don Hinton <dhinton@ieee.org>
  */
-//=============================================================================
 
 #ifndef ACE_DLL_MANAGER_H
 #define ACE_DLL_MANAGER_H

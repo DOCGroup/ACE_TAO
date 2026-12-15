@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Locator.h
- *
+ *  @file Locator.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef _ACEXML_LOCATOR_H_
 #define _ACEXML_LOCATOR_H_

@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    upcall_ss.h
+ *  @file upcall_ss.h
  *
- *  Visitors for generation of code for Arguments. This generates the
+ *  @brief Visitors for generation of code for Arguments. This generates the
  *  passing of arguments to the upcall.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_ARGUMENT_UPCALL_SS_H_
 #define _BE_VISITOR_ARGUMENT_UPCALL_SS_H_
@@ -16,9 +13,7 @@
 /**
  * @class be_visitor_args_upcall_ss
  *
- * @brief be_visitor_args_upcall_ss
- *
- * Visitor for passing argument to the upcall
+ * @brief Visitor for passing argument to the upcall
  */
 class be_visitor_args_upcall_ss : public be_visitor_args
 {

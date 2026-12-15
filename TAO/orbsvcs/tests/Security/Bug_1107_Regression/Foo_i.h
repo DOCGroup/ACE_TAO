@@ -1,12 +1,8 @@
-//=============================================================================
 /**
  * @file Foo_i.h
- *
- * Implementation header for the Bug_1107_Regression test.
- *
+ * @brief Implementation header for the Bug_1107_Regression test.
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #ifndef SECURE_INVOCATION_FOO_I_H
 #define SECURE_INVOCATION_FOO_I_H
@@ -17,7 +13,6 @@
 class Foo_i : public virtual POA_Foo::Bar
 {
 public:
-  /// Constructor.
   Foo_i (CORBA::ORB_ptr,
          SecurityLevel3::SecurityCurrent_ptr current);
 

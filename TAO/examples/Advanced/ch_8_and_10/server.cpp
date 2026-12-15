@@ -1,14 +1,10 @@
-
-//=============================================================================
 /**
- *  @file    server.cpp
- *
+ *  @file server.cpp
  *  @author Source code used in TAO has been modified and adapted from the codeprovided in the book
  *  @author "Advanced CORBA Programming with C++" by MichiHenning and Steve Vinoski. Copyright 1999. Addison-Wesley
  *  @author Reading
  *  @author MA.Modified for TAO by Mike Moran <mm4@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include    "server.h"
@@ -90,8 +86,6 @@ set_loc (char const * loc)
     assert (result == 0);
 }
 
-// Constructor.
-
 Thermometer_impl::
 Thermometer_impl (
     CCS::AssetType      anum,
@@ -156,8 +150,6 @@ Thermometer_impl::location (char const * loc)
 {
     set_loc (loc);
 }
-
-//----------------------------------------------------------------
 
 // Helper function to get a thermostat's nominal temperature.
 
@@ -238,8 +230,6 @@ set_nominal (CCS::TempType new_temp)
 {
     return set_nominal_temp (new_temp);
 }
-
-//----------------------------------------------------------------
 
 // Helper function for thermometers and thermostats to
 // add themselves to the m_assets map.
@@ -387,8 +377,6 @@ find (CCS::Controller::SearchSeq & slist)
     }
     std::cerr << "end" << std::endl;
 }
-
-//----------------------------------------------------------------
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])

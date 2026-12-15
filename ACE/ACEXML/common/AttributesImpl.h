@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    AttributesImpl.h
- *
+ *  @file AttributesImpl.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef ACEXML_ATTRIBUTESIMPL_H
 #define ACEXML_ATTRIBUTESIMPL_H
@@ -170,7 +166,6 @@ public:
    * value.  (It will repack the array.)
    */
   virtual int removeAttribute (size_t index);
-
 
   /**
    * Look up the index of an attribute by XML 1.0 qualified name.

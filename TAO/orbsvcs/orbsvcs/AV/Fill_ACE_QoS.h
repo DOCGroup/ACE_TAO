@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Fill_ACE_QoS.h
- *
+ *  @file Fill_ACE_QoS.h
  *  @author Vishal Kachroo <vishal@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef FILL_ACE_QOS_H
 #define FILL_ACE_QOS_H
@@ -69,7 +65,7 @@ private:
   // while the receivers set the sending qos to this.
   ACE_Flow_Spec *default_traffic_;
 
-  // A list of flowspecs indexed by the flowspec name.
+  /// Flow specs indexed by flow spec name.
   FLOW_SPEC_HASH_MAP flow_spec_map_;
 };
 

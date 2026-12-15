@@ -1,6 +1,5 @@
 /**
  * @file Security_PolicyFactory.h
- *
  * @author Ossama Othman <ossama@uci.edu>
  */
 

@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    typecode_defn.h
+ *  @file typecode_defn.h
  *
- *  Concrete visitor for the generation of TypeCodes.
+ *  @brief Concrete visitor for the generation of TypeCodes.
  *  This one generates the definitions.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_TYPECODE_TYPECODE_DEFN_H_
 #define _BE_VISITOR_TYPECODE_TYPECODE_DEFN_H_
@@ -25,9 +23,7 @@ class be_interface_fwd;
 /**
  * @class be_visitor_typecode_defn
  *
- * @brief be_visitor_typecode_defn
- *
- * This is a concrete visitor for generating TypeCode definitions
+ * @brief This is a concrete visitor for generating TypeCode definitions
  */
 class be_visitor_typecode_defn : public be_visitor_scope
 {

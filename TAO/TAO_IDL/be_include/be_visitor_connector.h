@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    be_visitor_connector.h
- *
- *  Concrete visitors for the Connector
- *
+ *  @file be_visitor_connector.h
+ *  @brief Concrete visitors for the Connector
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_CONNECTOR_H
 #define TAO_BE_VISITOR_CONNECTOR_H

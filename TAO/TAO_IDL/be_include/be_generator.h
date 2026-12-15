@@ -77,8 +77,8 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 class TAO_IDL_BE_Export be_generator : public AST_Generator
 {
 public:
-  // Create a node representing a module which is the root of an AST made
-  // up of BE nodes.
+  /// Create a node representing a module which is the root of an AST made
+  /// up of BE nodes.
   AST_Root *create_root (UTL_ScopedName *n) override;
 
   AST_PredefinedType *create_predefined_type (
@@ -100,7 +100,7 @@ public:
                                                   bool is_local,
                                                   bool is_abstract) override;
 
-  // Create a node representing a boxed value type
+  /// Create a node representing a boxed value type
   AST_ValueBox *create_valuebox (UTL_ScopedName *n,
                                          AST_Type *boxed_type) override;
 
@@ -274,13 +274,13 @@ public:
                                        bool is_local,
                                        bool is_abstract) override;
 
-  // Create a node representing a native
+  /// Create a node representing a native
   AST_Native *create_native (UTL_ScopedName *n) override;
 
-  // Create a node representing a OBV or home factory construct
+  /// Create a node representing a OBV or home factory construct
   AST_Factory *create_factory (UTL_ScopedName *n) override;
 
-  // Create a node representing an home finder construct.
+  /// Create a node representing an home finder construct.
   AST_Finder *create_finder (UTL_ScopedName *n) override;
 
   AST_PortType *create_porttype (UTL_ScopedName *n) override;

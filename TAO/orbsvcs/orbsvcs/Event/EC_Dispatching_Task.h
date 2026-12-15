@@ -1,6 +1,5 @@
 /**
- *  @file   EC_Dispatching_Task.h
- *
+ *  @file EC_Dispatching_Task.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -42,7 +41,7 @@ public:
     SILENTLY_DISCARD = -1
   };
 
-  // Called when
+  /// Called when the dispatch queue is full.
   virtual int queue_full_action (TAO_EC_Dispatching_Task *task,
                                  TAO_EC_ProxyPushSupplier *proxy,
                                  RtecEventComm::PushConsumer_ptr consumer,
@@ -122,8 +121,6 @@ private:
   TAO_EC_Queue_Full_Service_Object* queue_full_service_object_;
 };
 
-// ****************************************************************
-
 class TAO_RTEvent_Serv_Export TAO_EC_Dispatch_Command : public ACE_Message_Block
 {
 public:
@@ -141,24 +138,18 @@ public:
   virtual int execute () = 0;
 };
 
-// ****************************************************************
-
 class TAO_RTEvent_Serv_Export TAO_EC_Shutdown_Task_Command : public TAO_EC_Dispatch_Command
 {
 public:
-  /// Constructor
   TAO_EC_Shutdown_Task_Command (ACE_Allocator *mb_allocator = nullptr);
 
   /// Command callback
   virtual int execute () override;
 };
 
-// ****************************************************************
-
 class TAO_RTEvent_Serv_Export TAO_EC_Push_Command : public TAO_EC_Dispatch_Command
 {
 public:
-  /// Constructor
   TAO_EC_Push_Command (TAO_EC_ProxyPushSupplier* proxy,
                        RtecEventComm::PushConsumer_ptr consumer,
                        RtecEventComm::EventSet& event,

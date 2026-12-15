@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    Service_Config_DLL.cpp
+ *  @file Service_Config_DLL.cpp
  *
- *  This file is related to, and used with, Service_Config_Test. It's
+ *  @brief This file is related to, and used with, Service_Config_Test. It's
  *  used when testing the reentrance/thread-safety of the
  *  Service Configurator, in addition to testing the Service
  *  Configurator's ability to handle nested processing of Service
@@ -10,7 +9,6 @@
  *
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #include "Service_Config_DLL.h"
 #include "ace/Service_Config.h"
@@ -127,8 +125,6 @@ Service_Config_DLL::svc ()
 // The same class (Service_Config_DLL) is used to implement each of the
 // Service Objects whose service descriptors are defined below.
 
-// -----------------------------------------------------------------
-
 ACE_STATIC_SVC_DEFINE (Test_Object_1,
                        ACE_TEXT ("Test_Object_1"),
                        ACE_SVC_OBJ_T,
@@ -136,8 +132,6 @@ ACE_STATIC_SVC_DEFINE (Test_Object_1,
                        ACE_Service_Type::DELETE_THIS
                        | ACE_Service_Type::DELETE_OBJ,
                        0)
-
-// -----------------------------------------------------------------
 
 ACE_STATIC_SVC_DEFINE (Test_Object_2,
                        ACE_TEXT ("Test_Object_2"),
@@ -147,8 +141,6 @@ ACE_STATIC_SVC_DEFINE (Test_Object_2,
                        | ACE_Service_Type::DELETE_OBJ,
                        0)
 
-// -----------------------------------------------------------------
-
 ACE_STATIC_SVC_DEFINE (Test_Object_3,
                        ACE_TEXT ("Test_Object_3"),
                        ACE_SVC_OBJ_T,
@@ -156,8 +148,6 @@ ACE_STATIC_SVC_DEFINE (Test_Object_3,
                        ACE_Service_Type::DELETE_THIS
                        | ACE_Service_Type::DELETE_OBJ,
                        0)
-
-// -----------------------------------------------------------------
 
 ACE_STATIC_SVC_DEFINE (Test_Object_4,
                        ACE_TEXT ("Test_Object_4"),
@@ -167,8 +157,6 @@ ACE_STATIC_SVC_DEFINE (Test_Object_4,
                        | ACE_Service_Type::DELETE_OBJ,
                        0)
 
-// -----------------------------------------------------------------
-
 ACE_STATIC_SVC_DEFINE (Test_Object_5,
                        ACE_TEXT ("Test_Object_5"),
                        ACE_SVC_OBJ_T,
@@ -176,8 +164,6 @@ ACE_STATIC_SVC_DEFINE (Test_Object_5,
                        ACE_Service_Type::DELETE_THIS
                        | ACE_Service_Type::DELETE_OBJ,
                        0)
-
-// -----------------------------------------------------------------
 
 ACE_STATIC_SVC_DEFINE (Test_Object_6,
                        ACE_TEXT ("Test_Object_6"),
@@ -187,8 +173,6 @@ ACE_STATIC_SVC_DEFINE (Test_Object_6,
                        | ACE_Service_Type::DELETE_OBJ,
                        0)
 
-// -----------------------------------------------------------------
-
 ACE_STATIC_SVC_DEFINE (Final_Object,
                        ACE_TEXT ("Final_Object"),
                        ACE_SVC_OBJ_T,
@@ -196,8 +180,6 @@ ACE_STATIC_SVC_DEFINE (Final_Object,
                        ACE_Service_Type::DELETE_THIS
                        | ACE_Service_Type::DELETE_OBJ,
                        0)
-
-// -----------------------------------------------------------------
 
 ACE_STATIC_SVC_DEFINE (Test_Object_1_More,
                        ACE_TEXT ("Test_Object_1_More"),
@@ -207,8 +189,6 @@ ACE_STATIC_SVC_DEFINE (Test_Object_1_More,
                        | ACE_Service_Type::DELETE_OBJ,
                        0)
 
-// -----------------------------------------------------------------
-
 ACE_STATIC_SVC_DEFINE (Test_Object_2_More,
                        ACE_TEXT ("Test_Object_2_More"),
                        ACE_SVC_OBJ_T,
@@ -216,9 +196,6 @@ ACE_STATIC_SVC_DEFINE (Test_Object_2_More,
                        ACE_Service_Type::DELETE_THIS
                        | ACE_Service_Type::DELETE_OBJ,
                        0)
-
-
-// -----------------------------------------------------------------
 
 // Same factory is used for all service descriptors defined above.
 ACE_FACTORY_DEFINE (Service_Config_DLL, Service_Config_DLL)

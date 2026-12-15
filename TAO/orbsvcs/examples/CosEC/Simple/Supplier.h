@@ -1,12 +1,7 @@
-//=============================================================================
 /**
- *  @file   Supplier.h
- *
+ *  @file Supplier.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
-
 #ifndef SUPPLIER_H
 #define SUPPLIER_H
 
@@ -31,8 +26,6 @@ public:
 
   /// Run the test
   int run (int argc, ACE_TCHAR* argv[]);
-
-  // = The CosEventComm::PushSupplier methods
 
   /// The skeleton methods.
   virtual void disconnect_push_supplier ();

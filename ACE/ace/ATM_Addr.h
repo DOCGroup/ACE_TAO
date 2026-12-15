@@ -1,10 +1,7 @@
-//==========================================================================
 /**
- *  @file    ATM_Addr.h
- *
+ *  @file ATM_Addr.h
  *  @author Joe Hoffert <joeh@cs.wustl.edu>
  */
-//==========================================================================
 
 #ifndef ACE_ATM_ADDR_H
 #define ACE_ATM_ADDR_H

@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file   Load_Balancer_i.h
- *
- *  Defines classes that implement interfaces in Load_Balancer.idl
- *
+ *  @file Load_Balancer_i.h
+ *  @brief Defines classes that implement interfaces in Load_Balancer.idl
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef LOAD_BALANCER_I_H_
 #define LOAD_BALANCER_I_H_
@@ -23,20 +18,16 @@
 #pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
+/**
+ * @brief Implements the Load_Balancer::Object_Group_Factory IDL interface.
+ *
+ * The factory uses two hash maps to associate group IDs with the object
+ * groups it creates. One holds random-selection groups and the other holds
+ * round-robin groups.
+ */
 class  Object_Group_Factory_i :
   public virtual POA_Load_Balancer::Object_Group_Factory
 {
-  // = TITLE
-  //    This class implements Load_Balancer::Object_Group_Factory idl
-  //    interface.
-  //
-  // = DESCRIPTION
-  //    This implementation uses two <ACE_Hash_Map_Manager>s
-  //    to store <Group_ID> to <Object_Group> associations for all
-  //    load balancing groups created by this factory (one map keeps
-  //    track of all random groups, and the other keeps track of all
-  //    round robin groups).
-  //
 public:
   /// Constructor.
   Object_Group_Factory_i ();
@@ -72,10 +63,10 @@ public:
   Load_Balancer::Object_Group_ptr resolve (char const * id);
 
   /**
-   * Lists all the round robin <Object_Group>s which were created
+   * Lists all round robin @c Object_Group instances created
    * by this factory, and haven't been destroyed yet, i.e., return
-   * a sequence of <Group_ID>s of all existing round robin
-   * <Object_Group>s created by this factory.
+   * a sequence of @c Group_ID values of all existing round robin
+   * @c Object_Group instances created by this factory.
    */
   Load_Balancer::Group_List * round_robin_groups ();
 
@@ -92,11 +83,11 @@ public:
   /**
    * This method is invoked by an @c Object_Group with group id @c id when it
    * is being destroyed.  The method removes entry corresponding to
-   * group <id> from <random_groups_> if <random> is 1 or from
-   * <rr_groups_> if <random> is 0.  This recycles <id>, allowing it
-   * to be used for new <Object_Group>, and prevents the destroyed
-   * group from being included in lists returned from <random_groups>
-   * and <round_robin_groups> methods.
+   * group @c id from @c random_groups_ if @c random is true or from
+   * @c rr_groups_ if @c random is false.  This recycles @c id, allowing it
+   * to be used for new @c Object_Group, and prevents the destroyed
+   * group from being included in lists returned from @c random_groups
+   * and @c round_robin_groups methods.
    */
   void remove_group (const ACE_CString &id, int random);
 
@@ -104,18 +95,18 @@ private:
   // = Helper methods.
 
   /**
-   * This function factors out common code in <make_round_robin> and
-   * <make_random>.  Creates a random <Object_Group> if <random> parameter is
-   * set to 1 and round robin <Object_Group> if it is 0.
+   * This function factors out common code in @c make_round_robin and
+   * @c make_random.  Creates a random @c Object_Group if @c random parameter is
+   * set to true and round robin @c Object_Group if it is false.
    */
   Load_Balancer::Object_Group_ptr make_group (int random,
                                               char const * id);
 
   /**
-   * This function factors out common code in <random_groups> and
-   * <round_robin_groups>.  Returns a sequence of its random
-   * groups if <random> parameter is set to 1 and a sequence of its
-   * round robin groups if it is 0.
+   * This function factors out common code in @c random_groups and
+   * @c round_robin_groups.  Returns a sequence of its random
+   * groups if @c random parameter is set to true and a sequence of its
+   * round robin groups if it is false.
    */
   Load_Balancer::Group_List * list_groups (int random);
 
@@ -123,13 +114,21 @@ private:
   /// <Object_Group> references.
   using HASH_MAP = ACE_Hash_Map_Manager<ACE_CString, Load_Balancer::Object_Group_var, ACE_Null_Mutex>;
 
-  /// Map containing all random <Object_Group>s created by this factory.
+  /// Map containing all random @c Object_Group instances created by this factory.
   HASH_MAP random_groups_;
 
   /// Map containing all round robin @c Object_Group instances created by this factory.
   HASH_MAP rr_groups_;
 };
 
+/**
+ * Partially implements the Load_Balancer::Object_Group interface.
+ *
+ * resolve() is the only abstract method. Subclasses define it to implement
+ * a load-balancing policy; other methods can be overridden as needed. This
+ * class factors out code shared by Object_Group implementations with
+ * different policies.
+ */
 class Object_Group_i : public virtual POA_Load_Balancer::Object_Group
 
 {
@@ -265,13 +264,13 @@ public:
   ~RR_Object_Group ();
 
   /**
-   * We need to override the implementation of <unbind> from
-   * Object_Group_i to make sure <resolve>
+   * We need to override the implementation of @c unbind from
+   * Object_Group_i to make sure @c resolve
    * works correctly.
    */
   void unbind (char const * id);
 
-  /// Returns a member object from this <Object_Group> in accordance with
+  /// Returns a member object from this @c Object_Group in accordance with
   /// the "round robin" load balancing policy.
   CORBA::Object_ptr resolve ();
 

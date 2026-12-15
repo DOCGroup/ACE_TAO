@@ -1,8 +1,6 @@
 /**
- *  @file    os_utime.h
- *
- *  access and modification times structure
- *
+ *  @file os_utime.h
+ *  @brief access and modification times structure
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

@@ -1,8 +1,6 @@
 /**
- *  @file    Bound_Ptr_Test.h
- *
- *  Define class needed for generating templates.
- *
+ *  @file Bound_Ptr_Test.h
+ *  @brief Define class needed for generating templates.
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
 
@@ -43,7 +41,6 @@ class Scheduler : public ACE_Task<ACE_SYNCH>
   friend class Method_Request_print;
   friend class Method_Request_end;
 public:
-  /// Constructor.
   Scheduler ();
 
   /// Initializer.
@@ -52,15 +49,16 @@ public:
   /// Terminator.
   virtual int close (u_long flags = 0);
 
-  /// Destructor.
   virtual ~Scheduler ();
 
-  // = These methods are part of the Active Object Proxy interface.
+  /// @name Active Object proxy methods
+  /// @{
   void print (Printer_var &printer);
   void end ();
+  /// @}
 
 protected:
-  /// Runs the Scheduler's event loop, which dequeues <Method_Requests>
+  /// Runs the Scheduler's event loop, which dequeues method requests
   /// and dispatches them.
   virtual int svc ();
 

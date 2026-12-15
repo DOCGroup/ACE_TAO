@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    home.h
- *
- *  Visitors for generation of code for a component home.
- *
+ *  @file home.h
+ *  @brief Visitors for generation of code for a component home.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "ace/Log_Msg.h"
 

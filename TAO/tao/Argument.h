@@ -1,6 +1,5 @@
 /**
- *  @file    Argument.h
- *
+ *  @file Argument.h
  *  @author Jeff Parsons
  *  @author Carlos O'Ryan
  */

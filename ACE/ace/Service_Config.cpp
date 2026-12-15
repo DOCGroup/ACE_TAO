@@ -331,7 +331,6 @@ ACE_Service_Config::insert (ACE_Static_Svc_Descriptor* stsd)
   return ACE_Service_Config::instance ()->insert (stsd);
 }
 
-
 // Totally remove <svc_name> from the daemon by removing it from the
 // ACE_Reactor, and unlinking it if necessary.
 int
@@ -501,7 +500,6 @@ ACE_Service_Config::create_service_type_impl (ACE_TCHAR const *name,
   return stp;
 }
 
-
 // Signal handling API to trigger dynamic reconfiguration.
 void
 ACE_Service_Config::handle_signal (int sig, siginfo_t *, ucontext_t *)
@@ -581,8 +579,6 @@ ACE_Service_Config::~ACE_Service_Config ()
 {
   ACE_TRACE ("ACE_Service_Config::~ACE_Service_Config");
 }
-
-// ************************************************************
 
 /* static */
 int

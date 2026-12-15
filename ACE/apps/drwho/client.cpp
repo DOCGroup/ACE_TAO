@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    client.cpp
- *
- *  Client driver program for drwho.
- *
+ *  @file client.cpp
+ *  @brief Client driver program for drwho.
  *  @author Douglas C. Schmidt
  */
-//=============================================================================
-
 
 #include "ace/Log_Msg.h"
 

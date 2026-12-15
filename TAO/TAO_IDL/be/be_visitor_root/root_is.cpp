@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    root_is.cpp
- *
- *  Visitor generating code for the Root in the implementation skeletons file
- *
+ *  @file root_is.cpp
+ *  @brief Visitor generating code for the Root in the implementation skeletons file
  *  @author Yamuna Krishnamurthy (yamuna@cs.wustl.edu)
  */
-//=============================================================================
 
 #include "root.h"
 

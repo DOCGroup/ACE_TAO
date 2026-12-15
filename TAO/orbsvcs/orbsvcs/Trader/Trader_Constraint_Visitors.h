@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Trader_Constraint_Visitors.h
- *
+ *  @file Trader_Constraint_Visitors.h
  *  @author Seth Widoff <sbw1@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_TRADER_CONSTRAINT_VISITOR_H
 #define TAO_TRADER_CONSTRAINT_VISITOR_H
@@ -33,7 +29,6 @@ class TAO_Trading_Serv_Export TAO_Trader_Constraint_Validator
   TAO_Trader_Constraint_Validator (CosTradingRepos::ServiceTypeRepository::TypeStruct const&
                                    type_struct);
 
-  /// Desctructor.
   ~TAO_Trader_Constraint_Validator () override;
 };
 

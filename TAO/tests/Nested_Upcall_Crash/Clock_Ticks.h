@@ -2,7 +2,6 @@
 #define Clock_Ticks__h_
 /**
  * @file Clock_Ticks.h
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
 

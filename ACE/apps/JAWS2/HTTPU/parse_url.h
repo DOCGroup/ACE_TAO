@@ -3,6 +3,12 @@
 
 #include "HTTPU/http_export.h"
 
+/**
+ * Parses an HTTP or FTP URL.
+ *
+ * The caller distinguishes a missing username from an empty one, and likewise
+ * for a password. If the hostname is missing or empty, host() returns null.
+ */
 class HTTPU_Export HTTP_Parse_URL
 {
   // CAVEAT:

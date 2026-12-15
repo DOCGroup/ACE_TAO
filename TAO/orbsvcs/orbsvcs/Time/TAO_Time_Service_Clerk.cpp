@@ -9,7 +9,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Constructor.
 TAO_Time_Service_Clerk::TAO_Time_Service_Clerk (int timer_value,
                                                 int timer_value_usecs,
                                                 IORS const & servers)
@@ -77,8 +76,7 @@ TAO_Time_Service_Clerk::new_universal_time (TimeBase::TimeT time,
   return uto->_this ();
 }
 
-// This creates a new UTO given a time in the UtcT form.
-
+/// Creates a new UTO from a UtcT value.
 CosTime::UTO_ptr
 TAO_Time_Service_Clerk::uto_from_utc (TimeBase::UtcT const & utc)
 {

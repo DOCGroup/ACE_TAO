@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Strategy_Scheduler.h
- *
+ *  @file Strategy_Scheduler.h
  *  @author Chris Gill
  */
-//=============================================================================
-
 
 #ifndef STRATEGY_SCHEDULER_H
 #define STRATEGY_SCHEDULER_H
@@ -28,7 +24,6 @@ class ACE_Scheduler_Strategy;
  */
 class TAO_RTSched_Export ACE_Strategy_Scheduler : public ACE_DynScheduler
 {
-// public interface
 public:
     /// = Constructor.
   ACE_Strategy_Scheduler (ACE_Scheduler_Strategy &strategy);
@@ -36,8 +31,8 @@ public:
     /// = Virtual destructor.
   ~ACE_Strategy_Scheduler () override;
 
-    /// = Assigns priorities to the sorted dispatch schedule,
-    ///   according to the strategy's priority comparison operator.
+  /// Assigns priorities to the sorted dispatch schedule,
+  ///   according to the strategy's priority comparison operator.
   status_t assign_priorities (
     Dispatch_Entry **dispatches, u_int count,
     ACE_Unbounded_Set<RtecScheduler::Scheduling_Anomaly *> &anomaly_set);
@@ -166,7 +161,6 @@ protected:
   ACE_DynScheduler::Preemption_Priority minimum_critical_priority_;
 };
 
-
 /**
  * @class ACE_MUF_Scheduler_Strategy
  *
@@ -238,7 +232,6 @@ private:
   static ACE_MUF_Scheduler_Strategy *instance_;
 };
 
-
 /**
  * @class ACE_RMS_Scheduler_Strategy
  *
@@ -301,7 +294,6 @@ private:
     /// = Instance of the strategy.
   static ACE_RMS_Scheduler_Strategy *instance_;
 };
-
 
 /**
  * @class ACE_MLF_Scheduler_Strategy
@@ -366,7 +358,6 @@ private:
     /// = Instance of the strategy
   static ACE_MLF_Scheduler_Strategy *instance_;
 };
-
 
 /**
  * @class ACE_EDF_Scheduler_Strategy
@@ -434,7 +425,6 @@ private:
     /// = Instance of the strategy.
   static ACE_EDF_Scheduler_Strategy *instance_;
 };
-
 
 /**
  * @class ACE_Criticality_Scheduler_Strategy

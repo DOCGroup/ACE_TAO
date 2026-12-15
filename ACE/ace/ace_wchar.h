@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    ace_wchar.h
- *
+ *  @file ace_wchar.h
  *  @author Darrell Brunsch <brunsch@uci.edu>
  */
-//=============================================================================
 
 #ifndef ACE_WCHAR_H
 #define ACE_WCHAR_H

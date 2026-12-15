@@ -1,8 +1,6 @@
 /**
- *  @file    TypedefDef_i.h
- *
- *  TypedefDef servant class.
- *
+ *  @file TypedefDef_i.h
+ *  @brief TypedefDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

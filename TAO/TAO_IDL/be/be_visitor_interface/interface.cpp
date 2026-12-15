@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    interface.cpp
- *
- *  Visitor generating code for Interfaces. This is a generic visitor.
- *
+ *  @file interface.cpp
+ *  @brief Visitor generating code for Interfaces. This is a generic visitor.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "interface.h"
 

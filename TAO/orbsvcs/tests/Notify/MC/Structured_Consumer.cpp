@@ -1,7 +1,3 @@
-// ******************************************************************
-// Include Section
-// ******************************************************************
-
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_stdio.h"
@@ -11,9 +7,7 @@
 
 #include "Notify_Test_Client.h"
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
 static ACE_TCHAR const *ior = ACE_TEXT ("file://test_monitor.ior");
 static ACE_TCHAR const *ready_output_file = ACE_TEXT ("ready.txt");
@@ -100,10 +94,6 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
   consumer_1->init (client->root_poa ());
   consumer_1->_connect (admin);
 }
-
-// ******************************************************************
-// Main Section
-// ******************************************************************
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

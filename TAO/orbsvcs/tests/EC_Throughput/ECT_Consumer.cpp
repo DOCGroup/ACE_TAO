@@ -134,7 +134,7 @@ Test_Consumer::push (RtecEventComm::EventSet const& events)
                   this->recv_count_));
     }
 
-  // ACE_DEBUG ((LM_DEBUG, "%d event(s)\n", events.length ()));
+  // ACE_DEBUG ((LM_DEBUG, "%u event(s)\n", events.length ()));
 
   for (u_int i = 0; i < events.length (); ++i)
     {

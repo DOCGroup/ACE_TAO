@@ -1,7 +1,7 @@
 /**
- *  @file    Async_Timer_Queue_Test.cpp
+ *  @file Async_Timer_Queue_Test.cpp
  *
- *    This test exercises the @c ACE_Asynch_Timer_Queue_Adapter
+ *    @brief This test exercises the @c ACE_Asynch_Timer_Queue_Adapter
  *    using an @c ACE_Timer_Heap.
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu> and Sergio Flores-Gaitan <sergio@cs.wustl.edu>
@@ -29,7 +29,7 @@ Async_Timer_Handler::handle_timeout (ACE_Time_Value const &tv,
               tv.usec (),
               arg));
 
-  // Commit suicide!
+  // Timer callbacks own and delete their one-shot handler.
   delete this;
   return 0;
 }

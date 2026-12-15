@@ -1,13 +1,11 @@
-// ============================================================================
 /**
- *  @file   Notify_Consumer.h
+ *  @file Notify_Consumer.h
  *
- *  An example of using the Notify_Logging_Service.
+ *  @brief An example of using the Notify_Logging_Service.
  *  The Notify_Consumer consumes log-generated events.
  *
  *  @author D A Hanvey (d.hanvey@qub.ac.uk)
  */
-// ============================================================================
 
 #ifndef NOTIFY_CONSUMER_H
 #define NOTIFY_CONSUMER_H
@@ -28,12 +26,6 @@
 class Consumer
   : public POA_CosNotifyComm::PushConsumer
 {
-  // = TITLE
-  //   Simple consumer object
-  //
-  // = DESCRIPTION
-  //   This class is a consumer of log generated events.
-  //
 public:
   Consumer ();
   // Constructor
@@ -62,7 +54,7 @@ private:
   CORBA::ULong event_count_;
   // Keep track of the number of events received.
 
-  // = Data Members
+  /// The ORB used by this consumer.
   CORBA::ORB_var orb_;
 
   /// Handle to the name service.

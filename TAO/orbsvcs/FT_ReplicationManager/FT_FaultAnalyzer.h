@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    FT_FaultAnalyzer.h
- *
- *  This file is part of TAO's implementation of Fault Tolerant CORBA.
- *
+ *  @file FT_FaultAnalyzer.h
+ *  @brief This file is part of TAO's implementation of Fault Tolerant CORBA.
  *  @author Steve Totten <totten_s@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef FT_FAULT_ANALYZER_H_
 #define FT_FAULT_ANALYZER_H_
@@ -38,9 +33,6 @@ namespace TAO
     */
     FT_FaultAnalyzer ();
 
-    /**
-    * Destructor.
-    */
     virtual ~FT_FaultAnalyzer ();
 
   public:
@@ -60,12 +52,9 @@ namespace TAO
     virtual int analyze_fault_event (
       CosNotification::StructuredEvent const & event) = 0;
 
-    ////////////////////
-    // Forbidden methods
   private:
     /// Copy constructor.
     FT_FaultAnalyzer (FT_FaultAnalyzer const &) = delete;
-    /// Assignment operator.
     FT_FaultAnalyzer (FT_FaultAnalyzer &&) = delete;
     FT_FaultAnalyzer & operator= (FT_FaultAnalyzer const &) = delete;
     FT_FaultAnalyzer & operator= (FT_FaultAnalyzer &&) = delete;

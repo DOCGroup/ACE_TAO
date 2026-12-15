@@ -202,6 +202,7 @@ class TAO_TTest_Export TT_Parse_Args
   int quiet () const;
   // True if the tests should supress all but the most essential output.
 
+  /// Explicit IOR supplied by the user, or null if none was supplied.
   char* ior () const;
   // Not null if the test user supplied an explicit ior.
 

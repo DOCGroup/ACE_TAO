@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    ast_visitor_context.h
+ *  @file ast_visitor_context.h
  *
- *  This class serves to provide the necessary context information to the
+ *  @brief This class serves to provide the necessary context information to the
  *  visitor as it generates code. This may include the scope inside which the
  *  code is generated, the output file that is being used, and others. This
  *  context information will be passed to the abstract/concrete visitor
@@ -10,7 +9,6 @@
  *
  *  @author Jeff Parsons & Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef AST_VISITOR_CONTEXT_H
 #define AST_VISITOR_CONTEXT_H

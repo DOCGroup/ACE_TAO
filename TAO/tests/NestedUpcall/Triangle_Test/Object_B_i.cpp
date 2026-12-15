@@ -1,16 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Object_B_i.cpp
+ *  @file Object_B_i.cpp
  *
- *  This class implements the Object B  of the
+ *  @brief This class implements the Object B  of the
  *  Nested Upcalls - Triangle test.
  *
  *  @author Michael Kircher
  */
-//=============================================================================
-
-
 #include "tao/Exception.h"
 #include "Object_B_i.h"
 #include "ace/OS_NS_unistd.h"

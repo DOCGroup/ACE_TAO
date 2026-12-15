@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    SOCK_Dgram_Bcast_Test.cpp
+ *  @file SOCK_Dgram_Bcast_Test.cpp
  *
- *   This simple broadcast test is intended to check if ACE is capable
+ *   @brief This simple broadcast test is intended to check if ACE is capable
  *   of sending and receiving broadcasts. In single host environment most
  *   errors related to invalid broadcast initialization will not manifest
  *   themself, because usually broadcast on localhost interface works
@@ -13,8 +12,6 @@
  *
  *  @author Marek Brudka (mbrudka@elka.pw.edu.pl)
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/OS_NS_string.h"

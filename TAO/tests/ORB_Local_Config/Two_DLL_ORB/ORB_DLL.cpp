@@ -11,7 +11,6 @@ Abstract_Worker::Abstract_Worker (ACE_TCHAR const *s)
 {
 }
 
-//
 Abstract_Worker::~Abstract_Worker () = default;
 
 //
@@ -22,10 +21,8 @@ Service_Config_ORB_DLL::Service_Config_ORB_DLL ()
 {
 }
 
-//
 Service_Config_ORB_DLL::~Service_Config_ORB_DLL () = default;
 
-//
 int
 Service_Config_ORB_DLL::init (int argc, ACE_TCHAR *argv[])
 {

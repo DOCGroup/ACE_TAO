@@ -1,6 +1,5 @@
 /**
- *  @file   EC_Busy_Lock.h
- *
+ *  @file EC_Busy_Lock.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -30,8 +29,9 @@ public:
   /// Constructor
   TAO_EC_Busy_Lock_Adapter (Adaptee* adaptee);
 
-  // = The ACE_Lock methods, please check $ACE_ROOT/ace/Synch.h for
-  // details.
+  /// @name ACE_Lock methods
+  /// @{
+  /// See $ACE_ROOT/ace/Synch.h for details.
 
   int remove ();
   int acquire ();
@@ -42,6 +42,7 @@ public:
   int tryacquire_read ();
   int tryacquire_write ();
 
+  /// @}
 private:
   Adaptee* adaptee_;
 };

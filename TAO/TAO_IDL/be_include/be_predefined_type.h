@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    be_predefined_type.h
+ *  @file be_predefined_type.h
  *
- *  Extension of class AST_PredefinedType that provides additional means for C++
+ *  @brief Extension of class AST_PredefinedType that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_PREDEFINED_TYPE_H
 #define _BE_PREDEFINED_TYPE_H

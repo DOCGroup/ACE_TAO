@@ -10,7 +10,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 namespace TAO
 {
-// ****************************************************************
 
   #if (TAO_HAS_BUFFERING_CONSTRAINT_POLICY == 1)
 
@@ -149,8 +148,6 @@ namespace TAO
     return ACE_Time_Value (ACE_U64_TO_U32 (seconds),
                            ACE_U64_TO_U32 (microseconds));
   }
-
-// ****************************************************************
 
   bool
   Delayed_Transport_Queueing_Strategy::must_queue (bool queue_empty) const

@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    Process_Manager_Test.cpp
+ *  @file Process_Manager_Test.cpp
  *
- *    This program tests the various methods provided by
+ *    @brief This program tests the various methods provided by
  *    @c ACE_Process_Manager.  It illustrates both the explicit @a wait
  *    functions and the Reactor-style auto-reaping.  There's an
  *    Exit_Handler class that can print out (in Debug mode) when a
@@ -15,7 +13,6 @@
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu> and Dave Madden <dhm@mersenne.com>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/SString.h"
@@ -359,7 +356,6 @@ run_main (int argc, ACE_TCHAR *argv[])
 
   ACE_exitcode exitcode;
 
-  // --------------------------------------------------
   // wait for a specific PID
   pid_t child1 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"),
                               mgr,
@@ -384,7 +380,6 @@ run_main (int argc, ACE_TCHAR *argv[])
                 child1,
                 exitcode));
 
-  // --------------------------------------------------
   // wait for a specific PID; another should finish first
   pid_t child2 = spawn_child (argc > 0 ? argv[0] : ACE_TEXT ("Process_Manager_Test"),
                               mgr,
@@ -433,7 +428,6 @@ run_main (int argc, ACE_TCHAR *argv[])
                 result,
                 exitcode));
 
-  // --------------------------------------------------
   // Try the timed wait functions
 
   // This one shouldn't timeout:
@@ -567,7 +561,6 @@ run_main (int argc, ACE_TCHAR *argv[])
 #endif /* ACE_HAS_THREADS */
 
 #if defined ACE_WIN32 || !defined ACE_LACKS_UNIX_SIGNALS
-  // --------------------------------------------------
   // Finally, try the reactor stuff...
   mgr.open (ACE_Process_Manager::DEFAULT_SIZE,
             ACE_Reactor::instance ());

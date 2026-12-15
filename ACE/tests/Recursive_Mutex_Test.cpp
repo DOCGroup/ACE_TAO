@@ -1,16 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    Recursive_Mutex_Test.cpp
+ *  @file Recursive_Mutex_Test.cpp
  *
- *    This test program verifies the functionality of the ACE_OS
+ *    @brief This test program verifies the functionality of the ACE_OS
  *    implementation of recursive mutexes on Win32 and Posix
  *    pthreads.
  *
  *  @author Prashant Jain <pjain@cs.wustl.edu> and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/Get_Opt.h"

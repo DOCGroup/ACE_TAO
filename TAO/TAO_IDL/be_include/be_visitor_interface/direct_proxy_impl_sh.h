@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    direct_proxy_impl_sh.h
+ *  @file direct_proxy_impl_sh.h
  *
- *   Concrete visitor for the Interface node. This
+ *   @brief Concrete visitor for the Interface node. This
  *   visitor handle the generation of the proxy
  *   implementations Direct clas.
  *
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef BE_DIRECT_PROXY_IMPL_SH_H_
 #define BE_DIRECT_PROXY_IMPL_SH_H_

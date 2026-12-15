@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   CEC_DynamicImplementation.h
- *
+ *  @file CEC_DynamicImplementation.h
  *  @author Jon Astle (jon@astle45.fsnet.co.uk)
  */
-//=============================================================================
-
 
 #ifndef TAO_CEC_DYNAMICIMPLEMENTATION_H
 #define TAO_CEC_DYNAMICIMPLEMENTATION_H
@@ -27,12 +23,10 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_CEC_DynamicImplementationServer : public TAO_DynamicImplementation
 {
 public:
-  /// Constructor
   TAO_CEC_DynamicImplementationServer (PortableServer::POA_ptr poa,
                                        TAO_CEC_TypedProxyPushConsumer *typed_pp_consumer,
                                        TAO_CEC_TypedEventChannel *typed_event_channel);
 
-  /// Destructor
   ~TAO_CEC_DynamicImplementationServer () override = default;
 
   // = The DynamicImplementation methods.

@@ -9,7 +9,6 @@
 
 #include "ace/OS_NS_string.h"
 
-
 /* cfront 1.2 defines "c_plusplus" instead of "__cplusplus" */
 #ifdef c_plusplus
 #ifndef __cplusplus
@@ -203,7 +202,6 @@ static ACE_CC_YY_BUFFER_STATE ace_cc_yy_current_buffer = 0;
  * "scanner state".
  */
 #define ACE_CC_YY_CURRENT_BUFFER ace_cc_yy_current_buffer
-
 
 /* ace_cc_yy_hold_char holds the character lost when ace_cc_yytext is formed. */
 static char ace_cc_yy_hold_char;
@@ -438,11 +436,9 @@ static char *ace_cc_yy_last_accepting_cpos;
 #define ACE_CC_YY_RESTORE_ACE_CC_YY_MORE_OFFSET
 char *ace_cc_yytext;
 #define INITIAL 0
-//=============================================================================
 /**
  * This is the lex file for the concurrency service script language.
  */
-//=============================================================================
 
 #define ACE_CC_YY_NO_UNPUT 1
 #define ACE_CC_YY_NO_INPUT 1
@@ -935,7 +931,6 @@ case ACE_CC_YY_STATE_EOF(INITIAL):
     } /* end of scanning one token */
   } /* end of ace_cc_yylex */
 
-
 /* ace_cc_yy_get_next_buffer - try to read in a new buffer
  *
  * Returns a code representing an action:
@@ -1073,7 +1068,6 @@ static int ace_cc_yy_get_next_buffer()
   return ret_val;
   }
 
-
 /* ace_cc_yy_get_previous_state - get the state just before the EOB char was reached */
 
 static ace_cc_yy_state_type ace_cc_yy_get_previous_state()
@@ -1103,7 +1097,6 @@ static ace_cc_yy_state_type ace_cc_yy_get_previous_state()
 
   return ace_cc_yy_current_state;
   }
-
 
 /* ace_cc_yy_try_NUL_trans - try to make a transition on the NUL character
  *
@@ -1589,7 +1582,6 @@ char msg[];
   ACE_OS::exit( ACE_CC_YY_EXIT_FAILURE );
   }
 
-
 /* Redefine ace_cc_yyless() so it works in section 3 code. */
 
 #undef ace_cc_yyless
@@ -1604,7 +1596,6 @@ char msg[];
     ace_cc_yyleng = n; \
     } \
   while ( 0 )
-
 
 /* Internal utility routines. */
 

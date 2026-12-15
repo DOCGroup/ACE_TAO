@@ -2536,7 +2536,7 @@ bool ACE_Log_Formatter::process_conversion ()
 
     case 'd': case 'i': case 'o': case 'u': case 'x': case 'X': // <- ints
     case 'e': case 'E': case 'f': case 'F': case 'g': case 'G': // <- doubles
-    case 'c': case 's': // <- char / const char*
+    case 'c': case 's': // <- char / char const *
       *this->fp_++ = this->in_prog_;
       *this->fp_ = 0;
       return false;
@@ -3171,8 +3171,6 @@ ACE_Log_Msg::log_priority_enabled (ACE_Log_Priority log_priority,
 #endif /* ACE_USES_WCHAR */
 
 #endif /* ACE_LACKS_VA_FUNCTIONS */
-
-// ****************************************************************
 
 void
 ACE_Log_Msg::init_hook (ACE_OS_Log_Msg_Attributes &attributes

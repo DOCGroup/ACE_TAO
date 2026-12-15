@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    be_enum_val.h
+ *  @file be_enum_val.h
  *
- *  Extension of class AST_EnumVal that provides additional means for C++
+ *  @brief Extension of class AST_EnumVal that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef BE_ENUM_VAL_H
 #define BE_ENUM_VAL_H

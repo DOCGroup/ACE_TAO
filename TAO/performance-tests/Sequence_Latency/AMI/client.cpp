@@ -338,9 +338,6 @@ void test_longlong_seq (Test::Roundtrip_ptr roundtrip,
                                          niterations);
 }
 
-
-// Main function starts below
-
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {

@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    client.cpp
- *
- *  A client which uses the AMI callback model.
+ *  @file client.cpp
+ *  @brief A client which uses the AMI callback model.
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
@@ -73,8 +68,6 @@ public:
   Worker (Worker &&) = delete;
   Worker &operator= (Worker const &) = delete;
   Worker &operator= (Worker &&) = delete;
-  // ctor
-
   int svc () override;
   // The thread entry point.
 
@@ -82,7 +75,6 @@ private:
   CORBA::ORB_var orb_;
   // The orb
 };
-
 
 /**
  * @class Client
@@ -320,8 +312,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   return parameter_corruption;
 }
-
-// ****************************************************************
 
 Client::Client (A::AMI_Test_ptr server,
                 int niterations,

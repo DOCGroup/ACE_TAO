@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    Regular_POA.h
- *
- *  Header file for CORBA's ORB type.
- *
+ *  @file Regular_POA.h
+ *  @brief Header file for CORBA's ORB type.
  *  @author  Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_REGULAR_POA_H
 #define TAO_REGULAR_POA_H
@@ -63,8 +59,6 @@ protected:
 TAO_END_VERSIONED_NAMESPACE_DECL
 
 #endif
-
-// ****************************************************************
 
 #if defined (__ACE_INLINE__)
 # include "tao/PortableServer/Regular_POA.inl"

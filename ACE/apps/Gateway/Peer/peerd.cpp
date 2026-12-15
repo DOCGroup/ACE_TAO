@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    peerd.cpp
+ *  @file peerd.cpp
  *
- *  Driver for the peer daemon (peerd).  Note that this is
+ *  @brief Driver for the peer daemon (peerd).  Note that this is
  *  completely generic code due to the Service Configurator
  *  framework!
  *
  *  @author Douglas C. Schmidt
  */
-//=============================================================================
 
 #include "ace/OS_NS_unistd.h"
 #include "Peer.h"

@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file  value_typecode.h
- *
- *  Structure TypeCode generation visitor.
- *
+ *  @file value_typecode.h
+ *  @brief Structure TypeCode generation visitor.
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_VALUE_TYPECODE_H
 #define TAO_BE_VISITOR_VALUE_TYPECODE_H

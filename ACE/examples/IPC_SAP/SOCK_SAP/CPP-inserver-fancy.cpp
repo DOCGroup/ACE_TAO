@@ -1,7 +1,7 @@
 /**
  * @file CPP-inserver-fancy.cpp
  *
- * Tests ACE_SOCK_Acceptor, ACE_SOCK_Stream, and ACE_Svc_Handler. On
+ * @brief Tests ACE_SOCK_Acceptor, ACE_SOCK_Stream, and ACE_Svc_Handler. On
  * threaded platforms, it uses a thread-per-connection model; otherwise,
  * it uses a single-threaded iterative server model.
  */
@@ -17,10 +17,10 @@
 
 #include "CPP-inserver-fancy.h"
 
-
 // Forward declaration.
 class Handler;
 
+/// Creates handlers for the one-way and two-way protocols.
 class Handler_Factory
 {
 public:
@@ -74,8 +74,11 @@ public:
 
 protected:
   Handler (ACE_HANDLE handle);
-  // Constructor.
 
+  /**
+   * Reads the header and allocates a buffer for the subclass run() methods.
+   * This factors out code shared by all handler protocols.
+   */
   int parse_header_and_allocate_buffer (char *&buf,
                                         ACE_INT32 *len);
 
@@ -87,6 +90,7 @@ protected:
   virtual int svc ();
   // Template method entry point into the handler task.
 
+  /// Prints the handler statistics.
   virtual void print_results ();
 
   /// Total number of bytes received.
@@ -102,23 +106,19 @@ protected:
 /// Implements the two-way protocol.
 class Twoway_Handler : public Handler
 {
-  // = TITLE
-  //   Performs the twoway protocol.
 public:
   Twoway_Handler (ACE_HANDLE handle);
-  // Constructor.
 
 private:
   virtual int run ();
   // Template Method hook called by <svc>.
 };
 
+/// Handles the one-way protocol on an accepted connection.
 class Oneway_Handler : public Handler
 {
-  // = TITLE
 public:
   Oneway_Handler (ACE_HANDLE handle);
-  // Constructor.
 
 private:
   virtual int run ();
@@ -184,7 +184,6 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-// Options Singleton.
 using OPTIONS = ACE_Singleton<Options, ACE_SYNCH_RECURSIVE_MUTEX>;
 
 Handler::Handler (ACE_HANDLE handle)

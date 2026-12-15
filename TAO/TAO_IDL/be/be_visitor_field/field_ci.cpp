@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    field_ci.cpp
- *
- *  Visitor generating code for Field in the client inline file
- *
+ *  @file field_ci.cpp
+ *  @brief Visitor generating code for Field in the client inline file
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "field.h"
 #include "be_visitor_array/array_ci.h"
@@ -49,8 +44,6 @@ be_visitor_field_ci::visit_field (be_field *node)
 
   return 0;
 }
-
-// Visit operations on all possible data types  that a field can be
 
 int
 be_visitor_field_ci::visit_array (be_array *node)

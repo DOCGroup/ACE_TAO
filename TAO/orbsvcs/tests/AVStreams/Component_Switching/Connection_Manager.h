@@ -1,16 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    Connection_Manager.h
+ *  @file Connection_Manager.h
  *
- *  This is a helper class that allows the senders bind to multiple
+ *  @brief This is a helper class that allows the senders bind to multiple
  *  receivers and receivers to bind to senders. It also lets the
  *  senders and receivers disconnect streams.
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef CONNECTION_MANAGER_H
 #define CONNECTION_MANAGER_H

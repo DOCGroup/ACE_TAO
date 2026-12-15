@@ -1,8 +1,7 @@
-//=============================================================================
 /**
-*  @file   be_visitor_amh_pre_proc.h
+*  @file be_visitor_amh_pre_proc.h
 *
-*  This visitor creates for AMH implied IDL constructs for the ResponseHandler,
+*  @brief This visitor creates for AMH implied IDL constructs for the ResponseHandler,
 *  the appropriate AST
 *  (Abstract Syntax Tree) node, sets the corresponding interface or operation
 *  strategy on it and enters the node into the AST.
@@ -11,7 +10,6 @@
 *  @author Mayur Deshpande <mayur@ics.uci.edu>
 *  @author Carlos O'Ryan   <coryan@uci.edu>
 */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_AMH_PRE_PROC_H
 #define TAO_BE_VISITOR_AMH_PRE_PROC_H

@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    High_Res_Timer_Test.cpp
- *
- *  Simple test of ACE_High_Res_Timer.
- *
+ *  @file High_Res_Timer_Test.cpp
+ *  @brief Simple test of ACE_High_Res_Timer.
  *  @author David L. Levine <levine@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/Log_Msg.h"

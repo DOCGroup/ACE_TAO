@@ -1,13 +1,10 @@
-//=============================================================================
 /**
- *  @file    Token.h
- *
+ *  @file Token.h
  *  @author Original author
  *  @author Karl-Heinz Dorn (kdorn@erlh.siemens.de)
  *  @author Ported to ACE by
  *  @author Douglas C. Schmidt (d.schmidt@vanderbilt.edu)
  */
-//=============================================================================
 
 #ifndef ACE_TOKEN_H
 #define ACE_TOKEN_H

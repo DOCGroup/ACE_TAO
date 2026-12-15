@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    valuetype_ch.h
+ *  @file valuetype_ch.h
  *
- *  Concrete visitor for the Valuetype node.
+ *  @brief Concrete visitor for the Valuetype node.
  *  This one provides code generation for valuetypes in the (client) header.
  *
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de>
  *  @author based on code from Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VALUETYPE_VALUETYPE_CH_H_
 #define _BE_VALUETYPE_VALUETYPE_CH_H_
@@ -19,9 +17,7 @@
 /**
  * @class be_visitor_valuetype_ch
  *
- * @brief be_visitor_valuetype_ch
- *
- * This is a concrete visitor to generate the client header for valuetype
+ * @brief This is a concrete visitor to generate the client header for valuetype
  */
 class be_visitor_valuetype_ch : public be_visitor_valuetype
 {

@@ -43,8 +43,6 @@ TAO_EC_Dispatching_Task ()
 {}
 #endif
 
-// ****************************************************************
-
 ACE_INLINE
 TAO_EC_Dispatch_Command::TAO_EC_Dispatch_Command (ACE_Allocator *mb_allocator)
   :  ACE_Message_Block (mb_allocator)
@@ -60,16 +58,12 @@ TAO_EC_Dispatch_Command::TAO_EC_Dispatch_Command (ACE_Data_Block *data_block,
 {
 }
 
-// ****************************************************************
-
 ACE_INLINE
 TAO_EC_Shutdown_Task_Command::
     TAO_EC_Shutdown_Task_Command (ACE_Allocator *mb_allocator)
   :  TAO_EC_Dispatch_Command (mb_allocator)
 {
 }
-
-// ****************************************************************
 
 ACE_INLINE
 TAO_EC_Push_Command::TAO_EC_Push_Command (

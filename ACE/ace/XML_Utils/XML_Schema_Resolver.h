@@ -1,8 +1,7 @@
 /**
  * @file XML_Schema_Resolver.h
  * @author Will Otte <wotte@dre.vanderbilt.edu>
- *
- * Resolves schema locations.
+ * @brief Resolves schema locations.
  */
 
 #ifndef ACE_XML_SCHEMA_RESOLVER_H

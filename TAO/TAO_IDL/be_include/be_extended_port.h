@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    be_extended_port.h
- *
- *  Extension of class AST_Extended_Port for C++ code generation.
- *
+ *  @file be_extended_port.h
+ *  @brief Extension of class AST_Extended_Port for C++ code generation.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef BE_EXTENDED_PORT_H
 #define BE_EXTENDED_PORT_H

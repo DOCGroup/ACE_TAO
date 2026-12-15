@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Adapter.h
- *
+ *  @file Adapter.h
  *  @author Carlos O'Ryan (coryan@uci.edu)
  */
-//=============================================================================
 
 #ifndef TAO_ADAPTER_H
 #define TAO_ADAPTER_H
