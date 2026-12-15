@@ -30,7 +30,7 @@ public:
   JAWS_Pipeline ();
   // ACE_Task hooks
 
-  virtual int open (void * = 0);
+  int open (void * = 0) override;
   int close (u_long = 0) override;
 };
 

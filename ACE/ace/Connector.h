@@ -501,13 +501,13 @@ protected:
    * SVC_HANDLER.  The default behavior delegates to the
    * @c PEER_CONNECTOR::connect in the @c Connect_Strategy.
    */
-  virtual int connect_svc_handler (SVC_HANDLER *&sh,
-                                   typename PEER_CONNECTOR::PEER_ADDR const &remote_addr,
-                                   ACE_Time_Value *timeout,
-                                   typename PEER_CONNECTOR::PEER_ADDR const &local_addr,
-                                   int reuse_addr,
-                                   int flags,
-                                   int perms);
+  int connect_svc_handler (SVC_HANDLER *&sh,
+                           typename PEER_CONNECTOR::PEER_ADDR const &remote_addr,
+                           ACE_Time_Value *timeout,
+                           typename PEER_CONNECTOR::PEER_ADDR const &local_addr,
+                           int reuse_addr,
+                           int flags,
+                           int perms) override;
 
   /**
    * Bridge method for connecting the new connection into the
@@ -519,14 +519,14 @@ protected:
    * the internal locks in the Connect_Strategy, while saving a TSS
    * copy in @a sh_copy, usually located in the stack.
    */
-  virtual int connect_svc_handler (SVC_HANDLER *&sh,
-                                   SVC_HANDLER *&sh_copy,
-                                   typename PEER_CONNECTOR::PEER_ADDR const &remote_addr,
-                                   ACE_Time_Value *timeout,
-                                   typename PEER_CONNECTOR::PEER_ADDR const &local_addr,
-                                   int reuse_addr,
-                                   int flags,
-                                   int perms);
+  int connect_svc_handler (SVC_HANDLER *&sh,
+                           SVC_HANDLER *&sh_copy,
+                           typename PEER_CONNECTOR::PEER_ADDR const &remote_addr,
+                           ACE_Time_Value *timeout,
+                           typename PEER_CONNECTOR::PEER_ADDR const &local_addr,
+                           int reuse_addr,
+                           int flags,
+                           int perms) override;
 
   /**
    * Bridge method for activating a SVC_HANDLER with the appropriate

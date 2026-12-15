@@ -17,9 +17,9 @@
 class Event_Analyzer : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
-  virtual int open (void *a = 0);
+  int open (void *a = 0) override;
   int close (u_long flags = 0) override;
-  virtual int put (ACE_Message_Block *msg, ACE_Time_Value * = 0);
+  int put (ACE_Message_Block *msg, ACE_Time_Value * = 0) override;
 
   // Dynamic linking hooks.
   int init (int argc, ACE_TCHAR *argv[]) override;

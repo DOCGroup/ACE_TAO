@@ -47,13 +47,13 @@ public:
 protected:
   // = ACE_Task hooks.
 
-  virtual int open (void *a = 0);
+  int open (void *a = 0) override;
   // Called by the Stream to initialize the router.
 
   int close (u_long flags = 0) override;
   // Called by the Stream to shutdown the router.
 
-  virtual int put (ACE_Message_Block *msg, ACE_Time_Value * = 0);
+  int put (ACE_Message_Block *msg, ACE_Time_Value * = 0) override;
   // Called by the <SUPPLIER_HANDLER> to pass a message to the Router.
   // The Router queues up this message, which is then processed in the
   // <svc> method in a separate thread.

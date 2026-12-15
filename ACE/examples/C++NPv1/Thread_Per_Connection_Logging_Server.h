@@ -23,13 +23,13 @@ private:
 
 protected:
   int handle_connections () override;
-  virtual int handle_data (ACE_SOCK_Stream * = 0);
+  int handle_data (ACE_SOCK_Stream * = 0) override;
 
 public:
   // Template Method that runs logging server's event loop. Need to
   // reimplement this here because the threads spawned from handle_connections
   // call handle_data; therefore, this method must not.
-  virtual int run (int argc, char *argv[]) {
+  int run (int argc, char *argv[]) override {
     if (open (argc > 1 ? atoi (argv[1]) : 0) == -1)
       return -1;
 

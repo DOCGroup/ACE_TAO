@@ -51,7 +51,7 @@ public:
   int byte_count ();
 
   /// Activate this instance of the <ACE_Blob_Handler>
-  virtual int open (void * = 0);
+  int open (void * = 0) override;
 
   /// Close down the Blob
   int close (u_long flags = 0) override;

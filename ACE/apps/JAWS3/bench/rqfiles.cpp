@@ -110,7 +110,7 @@ public:
     return 0;
   }
 
-  int handle_close (ACE_HANDLE, ACE_Reactor_Mask)
+  int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override
   {
     delete this;
     return 0;

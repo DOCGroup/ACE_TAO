@@ -115,9 +115,9 @@ public:
 
   ~JAWS_Synch_IO () override;
 
-  virtual void accept (JAWS_IO_Handler *ioh,
-                       ACE_Message_Block *mb = 0,
-                       unsigned int size = 0);
+  void accept (JAWS_IO_Handler *ioh,
+               ACE_Message_Block *mb = 0,
+               unsigned int size = 0) override;
 
   void read (JAWS_IO_Handler *ioh,
                      ACE_Message_Block *mb,
@@ -174,9 +174,9 @@ public:
 
   ~JAWS_Asynch_IO () override;
 
-  virtual void accept (JAWS_IO_Handler *ioh,
-                       ACE_Message_Block *mb = 0,
-                       unsigned int size = 0);
+  void accept (JAWS_IO_Handler *ioh,
+               ACE_Message_Block *mb = 0,
+               unsigned int size = 0) override;
 
   void read (JAWS_IO_Handler *ioh,
                      ACE_Message_Block *mb,

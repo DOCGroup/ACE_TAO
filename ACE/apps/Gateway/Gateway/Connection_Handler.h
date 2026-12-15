@@ -45,7 +45,7 @@ public:
 
   /// Initialize and activate a single-threaded <Connection_Handler>
   /// (called by <ACE_Connector::handle_output>).
-  virtual int open (void * = 0);
+  int open (void * = 0) override;
 
   // = The current state of the Connection_Handler.
   enum State

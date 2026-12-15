@@ -30,7 +30,7 @@ public:
   JAWS_Concurrency_Base ();
   ~JAWS_Concurrency_Base () override;
 
-  virtual int put (ACE_Message_Block *mb, ACE_Time_Value *tv = 0);
+  int put (ACE_Message_Block *mb, ACE_Time_Value *tv = 0) override;
   int svc () override;
 
   virtual int svc_loop (JAWS_Data_Block *db);
@@ -98,7 +98,7 @@ public:
   virtual int make (long flags, int maxthreads);
   // Initiate the thread_per task
 
-  virtual int put (ACE_Message_Block *mb, ACE_Time_Value *tv = 0);
+  int put (ACE_Message_Block *mb, ACE_Time_Value *tv = 0) override;
 
   int svc_loop (JAWS_Data_Block *db) override;
   // a single iteration

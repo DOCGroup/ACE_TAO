@@ -46,17 +46,17 @@ public:
   /**
    * Set the attribute type.
    */
-  virtual int setAttType (const ATT_TYPE type);
+  int setAttType (const ATT_TYPE type) override;
 
   /**
    * Insert an element for NOTATION or ENUMERATION type attribute.
    */
-  virtual int insertList (ACEXML_Char const *Name);
+  int insertList (ACEXML_Char const *Name) override;
 
   /**
    * Set default attribute declaration.
    */
-  virtual int setDefault (const DEFAULT_DECL def, ACEXML_Char const *value);
+  int setDefault (const DEFAULT_DECL def, ACEXML_Char const *value) override;
 
   /**
    * Check validity of the current attribute definition being built.

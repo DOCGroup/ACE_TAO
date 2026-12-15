@@ -21,7 +21,7 @@ public:
   int open (void *) override; // Initialization hook method.
 
   // Entry point into the <AC_Output_Handler>.
-  virtual int put (ACE_Message_Block *, ACE_Time_Value * = 0);
+  int put (ACE_Message_Block *, ACE_Time_Value * = 0) override;
 
 protected:
   AC_CLD_Connector *connector_;

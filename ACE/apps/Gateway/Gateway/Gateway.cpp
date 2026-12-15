@@ -39,7 +39,7 @@ protected:
   int handle_input (ACE_HANDLE) override;
 
   // Shut down the Gateway when a signal arrives.
-  int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0);
+  int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0) override;
 
   // The Event Channel routes events from Supplier(s) to Consumer(s)
   // using <Supplier_Handler> and <Consumer_Handler> objects.

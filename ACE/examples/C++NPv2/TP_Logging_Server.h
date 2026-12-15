@@ -19,11 +19,11 @@ class TP_Logging_Task : public ACE_Task<ACE_SYNCH> {
 public:
   enum { MAX_THREADS = 4 };
 
-  virtual int open (void * = 0)
+  int open (void * = 0) override
   { return activate (THR_NEW_LWP, MAX_THREADS); }
 
-  virtual int put (ACE_Message_Block *mblk,
-                   ACE_Time_Value *timeout = 0)
+  int put (ACE_Message_Block *mblk,
+           ACE_Time_Value *timeout = 0) override
   { return putq (mblk, timeout); }
 
   int svc () override;

@@ -117,7 +117,7 @@ namespace TAO
 
     void minimum_populate () override;
 
-    virtual int has_member_at (PortableGroup::Location const & location );
+    int has_member_at (PortableGroup::Location const & location ) override;
 
     void distribute (int value) override;
 

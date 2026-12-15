@@ -24,8 +24,8 @@ public:
   // = Hook methods inherited from the <ACE_Event_Handler>.
   ACE_HANDLE get_handle () const override;
   int handle_input (ACE_HANDLE handle) override;
-  virtual int handle_timeout (const ACE_Time_Value & tv,
-                              const void *arg = 0);
+  int handle_timeout (const ACE_Time_Value & tv,
+                      const void *arg = 0) override;
   int handle_close (ACE_HANDLE handle,
                             ACE_Reactor_Mask close_mask) override;
 

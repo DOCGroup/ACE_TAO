@@ -61,8 +61,8 @@ public:
 
   void shutdown () override;
 
-  virtual int handle_timeout (ACE_Time_Value const &current_time,
-                              void const *act = 0);
+  int handle_timeout (ACE_Time_Value const &current_time,
+                      void const *act = 0) override;
 
 private:
   /// The ORB

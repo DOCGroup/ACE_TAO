@@ -703,7 +703,7 @@ public:
   ACE_Iterator_Impl<T> *clone () const override;
 
   /// Comparison.
-  virtual int compare (ACE_Iterator_Impl<T> const &rhs) const;
+  int compare (ACE_Iterator_Impl<T> const &rhs) const override;
 
   /// Dereference.
   T dereference () const override;
@@ -746,7 +746,7 @@ public:
   ACE_Reverse_Iterator_Impl<T> *clone () const override;
 
   /// Comparison.
-  virtual int compare (ACE_Reverse_Iterator_Impl<T> const &rhs) const;
+  int compare (ACE_Reverse_Iterator_Impl<T> const &rhs) const override;
 
   /// Dereference.
   T dereference () const override;
@@ -947,12 +947,12 @@ protected:
   // = STL styled iterator factory functions.
 
   /// Return forward iterator.
-  virtual ACE_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *begin_impl ();
-  virtual ACE_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *end_impl ();
+  ACE_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *begin_impl () override;
+  ACE_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *end_impl () override;
 
   /// Return reverse iterator.
-  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rbegin_impl ();
-  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rend_impl ();
+  ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rbegin_impl () override;
+  ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rend_impl () override;
 
 private:
   // = Disallow these operations.
@@ -984,7 +984,7 @@ public:
   ACE_Iterator_Impl<T> *clone () const override;
 
   /// Comparison.
-  virtual int compare (ACE_Iterator_Impl<T> const &rhs) const;
+  int compare (ACE_Iterator_Impl<T> const &rhs) const override;
 
   /// Dereference.
   T dereference () const override;
@@ -1027,7 +1027,7 @@ public:
   ACE_Reverse_Iterator_Impl<T> *clone () const override;
 
   /// Comparison.
-  virtual int compare (ACE_Reverse_Iterator_Impl<T> const &rhs) const;
+  int compare (ACE_Reverse_Iterator_Impl<T> const &rhs) const override;
 
   /// Dereference.
   T dereference () const override;
@@ -1220,12 +1220,12 @@ protected:
   // = STL styled iterator factory functions.
 
   /// Return forward iterator.
-  virtual ACE_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *begin_impl ();
-  virtual ACE_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *end_impl ();
+  ACE_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *begin_impl () override;
+  ACE_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *end_impl () override;
 
   /// Return reverse iterator.
-  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rbegin_impl ();
-  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rend_impl ();
+  ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rbegin_impl () override;
+  ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rend_impl () override;
 
 private:
   // = Disallow these operations.
@@ -1257,7 +1257,7 @@ public:
   ACE_Iterator_Impl<T> *clone () const override;
 
   /// Comparison.
-  virtual int compare (ACE_Iterator_Impl<T> const &rhs) const;
+  int compare (ACE_Iterator_Impl<T> const &rhs) const override;
 
   /// Dereference.
   T dereference () const override;
@@ -1300,7 +1300,7 @@ public:
   ACE_Reverse_Iterator_Impl<T> *clone () const override;
 
   /// Comparison.
-  virtual int compare (ACE_Reverse_Iterator_Impl<T> const &rhs) const;
+  int compare (ACE_Reverse_Iterator_Impl<T> const &rhs) const override;
 
   /// Dereference.
   T dereference () const override;
@@ -1493,12 +1493,12 @@ protected:
   // = STL styled iterator factory functions.
 
   /// Return forward iterator.
-  virtual ACE_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *begin_impl ();
-  virtual ACE_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *end_impl ();
+  ACE_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *begin_impl () override;
+  ACE_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *end_impl () override;
 
   /// Return reverse iterator.
-  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rbegin_impl ();
-  virtual ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rend_impl ();
+  ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rbegin_impl () override;
+  ACE_Reverse_Iterator_Impl<ACE_Reference_Pair<KEY const, VALUE> > *rend_impl () override;
 
 private:
   // = Disallow these operations.

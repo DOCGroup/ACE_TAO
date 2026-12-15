@@ -21,7 +21,7 @@ class ClientService :
   using super = ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>;
 
 public:
-  int open (void * = 0);
+  int open (void * = 0) override;
 
   // Called when input is available from the client.
   int handle_input (ACE_HANDLE fd = ACE_INVALID_HANDLE) override;

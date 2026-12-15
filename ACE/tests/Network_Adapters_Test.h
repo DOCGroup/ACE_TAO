@@ -102,8 +102,8 @@ public:
    * set in open () not expired).  If yes, calls for dispatch_echo_checks (),
    * if not returns -1 to initiate clean-up.
    */
-  virtual int handle_timeout (ACE_Time_Value const & tv,
-                              void const * arg = 0);
+  int handle_timeout (ACE_Time_Value const & tv,
+                      void const * arg = 0) override;
 
   /// Makes clean-up
   int handle_close (ACE_HANDLE handle,
@@ -177,10 +177,10 @@ public:
   int handle_input (ACE_HANDLE) override;
 
   // Dispatches handle_input () notification.
-  virtual int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0);
+  int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0) override;
 
-  virtual int handle_timeout (ACE_Time_Value const & current_time,
-                              void const * act = 0);
+  int handle_timeout (ACE_Time_Value const & current_time,
+                      void const * act = 0) override;
 
   /// Register handler with us for stopping.
   virtual int register_handler (ACE_Event_Handler * handler);
@@ -223,8 +223,8 @@ public:
                             ACE_Reactor_Mask close_mask) override;
 
   // dispatches a new echo-checks series
-  virtual int handle_timeout (ACE_Time_Value const & current_time,
-                              void const * act = 0);
+  int handle_timeout (ACE_Time_Value const & current_time,
+                      void const * act = 0) override;
 
 private:
   /// an instance of a handler

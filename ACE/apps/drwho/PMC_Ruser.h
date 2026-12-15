@@ -26,7 +26,7 @@ public:
 protected:
   char *handle_protocol_entries (char const *cp,
                                  char const *host_name,
-                                 char const * = 0);
+                                 char const * = 0) override;
   Protocol_Record *insert_protocol_info (Protocol_Record &protocol_record) override;
   int encode (char *packet, int &total_bytes) override;
   int decode (char *packet, int &total_bytes) override;

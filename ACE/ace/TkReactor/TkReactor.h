@@ -72,9 +72,9 @@ public:
                                     ACE_Time_Value const &interval) override;
   int cancel_timer (ACE_Event_Handler *handler,
                             int dont_call_handle_close = 1) override;
-  virtual int cancel_timer (long timer_id,
-                            void const **arg = 0,
-                            int dont_call_handle_close = 1);
+  int cancel_timer (long timer_id,
+                    void const **arg = 0,
+                    int dont_call_handle_close = 1) override;
 
 protected:
   // = Register timers/handles with Tk.

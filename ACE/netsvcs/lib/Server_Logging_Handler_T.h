@@ -193,7 +193,7 @@ public:
   ACE_Thr_Server_Logging_Handler (ACE_Thread_Manager * = 0);
   ACE_Thr_Server_Logging_Handler (ACE_Thread_Manager *,
                                   LOG_MESSAGE_RECEIVER const &receiver);
-  virtual int open (void * = 0);
+  int open (void * = 0) override;
   int svc () override;
 };
 

@@ -33,7 +33,7 @@ public:
   int open (void *) override;
 
   /// Prepare for recycling.
-  virtual int recycle (void * = 0);
+  int recycle (void * = 0) override;
 
   /// Send data to server.
   void send_data ();

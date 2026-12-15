@@ -33,11 +33,11 @@ public:
   TAO_Notify_ProxyConsumer_T ();
 
   /// Destructor
-  ~TAO_Notify_ProxyConsumer_T () override;
+  virtual ~TAO_Notify_ProxyConsumer_T ();
 
   /// Notification of subscriptions set at the admin.
-  void admin_types_changed (CosNotification::EventTypeSeq const & added,
-                                    CosNotification::EventTypeSeq const & removed) override;
+  virtual void admin_types_changed (CosNotification::EventTypeSeq const & added,
+                                    CosNotification::EventTypeSeq const & removed);
 
   virtual CosNotifyChannelAdmin::SupplierAdmin_ptr MyAdmin ();
 

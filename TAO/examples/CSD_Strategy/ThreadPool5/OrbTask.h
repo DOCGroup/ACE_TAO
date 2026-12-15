@@ -18,7 +18,7 @@ public:
   OrbTask(CORBA::ORB_ptr orb, unsigned num_threads = 1);
   ~OrbTask() override = default;
 
-  virtual int open(void* x = 0);
+  int open(void* x = 0) override;
   int svc() override;
   int close(u_long) override;
 

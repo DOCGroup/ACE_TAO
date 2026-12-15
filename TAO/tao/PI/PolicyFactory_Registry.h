@@ -74,7 +74,7 @@ public:
 
   /// Check if a @c PolicyFactory corresponding to the given type,
   /// exists.
-  bool factory_exists (CORBA::PolicyType & type) const;
+  bool factory_exists (CORBA::PolicyType & type) const override;
 
 private:
   /// The table that maps policy type to policy factory.

@@ -33,11 +33,11 @@ public:
 
   /// Add a new part to the widget. The widget takes ownership of the part
   /// object.
-  virtual void add_part (Widget_Part *part);
+  void add_part (Widget_Part *part) override;
 
   /// Remove a random part from the widget. Ownership of the part is returned
   /// to the caller.
-  virtual Widget_Part *remove_part ();
+  Widget_Part *remove_part () override;
 
   /// Ask the widget to print information about the parts that it contains.
   void list_parts () override;

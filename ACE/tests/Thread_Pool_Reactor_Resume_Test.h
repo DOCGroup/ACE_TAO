@@ -35,7 +35,7 @@ public:
   /// Dtor..
   ~Request_Handler ();
 
-  virtual int open (void * = 0);
+  int open (void * = 0) override;
 
 protected:
   int handle_input (ACE_HANDLE fd = ACE_INVALID_HANDLE) override;

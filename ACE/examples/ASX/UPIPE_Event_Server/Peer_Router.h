@@ -44,13 +44,13 @@ class Peer_Handler : public ACE_Svc_Handler<ACE_UPIPE_STREAM, ACE_MT_SYNCH>
 public:
   Peer_Handler (ACE_Thread_Manager * = 0);
 
-  virtual int open (void * = 0);
+  int open (void * = 0) override;
   // Called by the ACE_Acceptor::handle_input() to activate this object.
 
   int handle_input (ACE_HANDLE) override;
   // Receive input from the peer..
 
-  virtual int put (ACE_Message_Block *, ACE_Time_Value *tv = 0);
+  int put (ACE_Message_Block *, ACE_Time_Value *tv = 0) override;
   // Send output to a peer.
 
 protected:

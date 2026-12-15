@@ -54,7 +54,7 @@ namespace ACE
               virtual ~StreamHandler ();
 
               /// Activate the connection
-              virtual int open (void * = 0);
+              int open (void * = 0) override;
 
               /// Close the connection
               int close (u_long flags = 0) override;

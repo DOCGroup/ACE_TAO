@@ -50,7 +50,7 @@ public:
   ~AIO_Output_Handler () override;
 
   // Entry point into the <AIO_Output_Handler>.
-  virtual int put (ACE_Message_Block *, ACE_Time_Value * = 0);
+  int put (ACE_Message_Block *, ACE_Time_Value * = 0) override;
 
   // Hook method called when server connection is established.
   void open (ACE_HANDLE new_handle,

@@ -28,7 +28,7 @@ public:
   Client () : notifier_ (0, this, ACE_Event_Handler::WRITE_MASK)
       {}
 
-  virtual int open (void * = 0);
+  int open (void * = 0) override;
 
   // Called when input is available from the client.
   int handle_input (ACE_HANDLE fd = ACE_INVALID_HANDLE) override;
@@ -37,8 +37,8 @@ public:
   int handle_output (ACE_HANDLE fd = ACE_INVALID_HANDLE) override;
 
   // Called when a timer expires.
-  virtual int handle_timeout (ACE_Time_Value const &current_time,
-                              void const *act = 0);
+  int handle_timeout (ACE_Time_Value const &current_time,
+                      void const *act = 0) override;
 
 private:
   enum { ITERATIONS = 5 };

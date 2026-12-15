@@ -30,7 +30,7 @@ public:
   void print_info () override;
 
   /// Ask the part to remove itself from the widget that contains it.
-  virtual void remove_from_owner ();
+  void remove_from_owner () override;
 
 private:
   /// The widget that contains this part.

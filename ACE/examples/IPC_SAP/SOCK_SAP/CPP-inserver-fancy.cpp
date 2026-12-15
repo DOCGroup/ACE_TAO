@@ -65,7 +65,7 @@ class Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>
 
 public:
   //FUZZ: disable check_for_lack_ACE_OS
-  virtual int open (void * = 0);
+  int open (void * = 0) override;
   // Generic initialization method.
 
   int close (u_long) override;

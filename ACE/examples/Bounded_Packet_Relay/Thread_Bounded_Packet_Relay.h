@@ -119,7 +119,7 @@ public:
   // = Command Accessible Entry Points
 
   /// Consumes and possibly prints out the passed message.
-  virtual int write_output_message (void *message);
+  int write_output_message (void *message) override;
 
   /**
    * Modifies device settings based on passed pointer to a u_long.

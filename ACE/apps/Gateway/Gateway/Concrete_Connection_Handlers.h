@@ -66,8 +66,8 @@ public:
   Consumer_Handler (Connection_Config_Info const &);
 
   /// Send an event to a Consumer (may be queued if necessary).
-  virtual int put (ACE_Message_Block *event,
-                   ACE_Time_Value * = 0);
+  int put (ACE_Message_Block *event,
+           ACE_Time_Value * = 0) override;
 
 protected:
   /// Finish sending event when flow control conditions abate.
@@ -98,7 +98,7 @@ public:
   int open (void *) override;
 
   /// Send a message to a peer.
-  virtual int put (ACE_Message_Block *, ACE_Time_Value * = 0);
+  int put (ACE_Message_Block *, ACE_Time_Value * = 0) override;
 
 protected:
   /// Called when Peer shutdown unexpectedly.

@@ -56,7 +56,7 @@ public:
   // = ACE_Task hooks
   int open (void *a = nullptr) override;
   int close (u_long flags = 0) override;
-  virtual int put (ACE_Message_Block *msg, ACE_Time_Value * = 0);
+  int put (ACE_Message_Block *msg, ACE_Time_Value * = 0) override;
   int svc () override;
 
   // = Dynamic linking hooks

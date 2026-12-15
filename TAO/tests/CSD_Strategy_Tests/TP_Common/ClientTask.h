@@ -23,7 +23,7 @@ public:
 
   void add_engine(ClientEngine* engine);
 
-  virtual int open(void* arg = 0);
+  int open(void* arg = 0) override;
   int svc() override;
   int close(u_long) override;
 

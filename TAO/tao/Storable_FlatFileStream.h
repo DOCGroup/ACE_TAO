@@ -68,8 +68,8 @@ namespace TAO
     /// Returns 0 on success, otherwise EOF
     int sync () override;
 
-    virtual Storable_Base& operator << (const ACE_CString&);
-    virtual Storable_Base& operator >> (ACE_CString&);
+    Storable_Base& operator << (const ACE_CString&) override;
+    Storable_Base& operator >> (ACE_CString&) override;
     Storable_Base& operator << (ACE_UINT32 ) override;
     Storable_Base& operator >> (ACE_UINT32 &) override;
     Storable_Base& operator << (ACE_UINT64 ) override;
@@ -79,7 +79,7 @@ namespace TAO
     Storable_Base& operator << (ACE_INT64 ) override;
     Storable_Base& operator >> (ACE_INT64 &) override;
 
-    virtual Storable_Base& operator << (TAO_OutputCDR const & cdr);
+    Storable_Base& operator << (TAO_OutputCDR const & cdr) override;
 
     size_t write (size_t size, char const * bytes) override;
 

@@ -13,7 +13,7 @@ public:
   BasicTask () : inherited()
   { }
 
-  virtual int open (void * = 0)
+  int open (void * = 0) override
   {
     ACE_DEBUG ((LM_DEBUG,
                 ACE_TEXT ("BasicTask::open() starting ")

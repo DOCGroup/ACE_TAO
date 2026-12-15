@@ -138,7 +138,7 @@ public:
 
   ACE_Thread_ID const& thread_id (Worker *worker);
 
-  virtual int return_to_work (Worker *worker)
+  int return_to_work (Worker *worker) override
   {
     ACE_GUARD_RETURN (ACE_Thread_Mutex,
                       worker_mon, this->workers_lock_, -1);

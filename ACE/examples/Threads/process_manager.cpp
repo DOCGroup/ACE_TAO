@@ -24,6 +24,7 @@
 #include "ace/Service_Config.h"
 #include "ace/Thread_Manager.h"
 #include "ace/Process_Manager.h"
+#include "ace/Reactor.h"
 #include "ace/Get_Opt.h"
 
 class ExitHandler : public ACE_Event_Handler
@@ -34,8 +35,8 @@ public:
   /// Called when object is removed from the <ACE_Reactor>.
   ~ExitHandler () override;
   int handle_exit (ACE_Process *proc) override;
-  virtual int handle_timeout (ACE_Time_Value const &tv,
-                              void const *arg = 0);
+  int handle_timeout (ACE_Time_Value const &tv,
+                      void const *arg = 0) override;
   int handle_close (ACE_HANDLE handle,
                             ACE_Reactor_Mask close_mask) override;
 private:

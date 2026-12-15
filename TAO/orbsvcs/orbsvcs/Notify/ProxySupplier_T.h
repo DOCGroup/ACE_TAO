@@ -32,11 +32,11 @@ public:
   TAO_Notify_ProxySupplier_T ();
 
   /// Destructor
-  ~TAO_Notify_ProxySupplier_T () override;
+  virtual ~TAO_Notify_ProxySupplier_T ();
 
   /// Notification of subscriptions set at the admin.
-  void admin_types_changed (CosNotification::EventTypeSeq const & added,
-                                    CosNotification::EventTypeSeq const & removed) override;
+  virtual void admin_types_changed (CosNotification::EventTypeSeq const & added,
+                                    CosNotification::EventTypeSeq const & removed);
 
   /// @name POA_Notify_Internal event-forwarding methods
   /// @{

@@ -61,7 +61,7 @@ public:
 
   /// Activate this instance of the @c ACE_Name_Handler (called by the
   /// @c ACE_Strategy_Acceptor).
-  virtual int open (void * = 0);
+  int open (void * = 0) override;
 
 protected:
   // = Helper routines for the operations exported to clients.

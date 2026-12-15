@@ -39,9 +39,9 @@ public:
 
 protected:
   // ACE_Task hooks..
-  virtual int open (void *a = 0);
+  int open (void *a = 0) override;
   int close (u_long flags = 0) override;
-  virtual int put (ACE_Message_Block *msg, ACE_Time_Value * = 0);
+  int put (ACE_Message_Block *msg, ACE_Time_Value * = 0) override;
   int svc () override;
 
   // Dynamic linking hooks inherited from Peer_Router.

@@ -91,8 +91,8 @@ public:
   int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0);
 
   /// Called when timer expires.
-  virtual int handle_timeout (ACE_Time_Value const &tv,
-                              void const *arg = 0);
+  int handle_timeout (ACE_Time_Value const &tv,
+                      void const *arg = 0) override;
 
   /// Task event loop.
   int svc () override;

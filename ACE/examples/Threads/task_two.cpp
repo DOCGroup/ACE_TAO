@@ -30,7 +30,7 @@ class Task_Test : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
   //FUZZ: disable check_for_lack_ACE_OS
-  virtual int open (void *args = 0);
+  int open (void *args = 0) override;
   int close (u_long flags = 0) override;
   //FUZZ: enable check_for_lack_ACE_OS
 

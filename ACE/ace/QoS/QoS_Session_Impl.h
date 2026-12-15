@@ -42,8 +42,8 @@ public:
   static int rsvp_error;
 
   /// Open a RAPI QoS session [dest IP, dest port, Protocol ID].
-  virtual int open (ACE_INET_Addr dest_addr,
-                    ACE_Protocol_ID protocol_id);
+  int open (ACE_INET_Addr dest_addr,
+            ACE_Protocol_ID protocol_id) override;
 
   /// Close the RAPI QoS Session.
   int close () override;
@@ -77,13 +77,13 @@ public:
   ACE_End_Point_Type flags () const override;
 
   /// Set methods for the flags_.
-  virtual void flags (const ACE_End_Point_Type flags);
+  void flags (const ACE_End_Point_Type flags) override;
 
   /// Get the RAPI session id.
   int session_id () const override;
 
   /// Set the RAPI session id.
-  virtual void session_id (const int session_id);
+  void session_id (const int session_id) override;
 
   /// Get the RAPI file descriptor for RSVP events.
   ACE_HANDLE rsvp_events_handle () override;
@@ -92,7 +92,7 @@ public:
   void  rsvp_event_type (RSVP_Event_Type event_type) override;
 
   ///Get the RAPI event that last occurred
-  virtual RSVP_Event_Type rsvp_event_type ();
+  RSVP_Event_Type rsvp_event_type () override;
 
   /// Get the destination address for this RAPI session.
   ACE_INET_Addr dest_addr () const override;
@@ -104,7 +104,7 @@ public:
   u_short source_port () const override;
 
   /// Set the source port for this session.
-  virtual void source_port (const u_short &source_port);
+  void source_port (const u_short &source_port) override;
 
   //Set the source host
   ACE_INET_Addr* source_addr () const override;
@@ -113,7 +113,7 @@ public:
   void source_addr (ACE_INET_Addr* source_addr) override;
 
   /// RAPI version. Returned value = 100 * major-version + minor-version.
-  virtual int version ();
+  int version () override;
 
   /// The factory is a friend so it can create this object through
   /// the only private constructor.
@@ -164,8 +164,8 @@ public:
   static int GQoS_session_id;
 
   /// Open a GQoS session [dest IP, dest port, Protocol ID].
-  virtual int open (ACE_INET_Addr dest_addr,
-                    ACE_Protocol_ID protocol_id);
+  int open (ACE_INET_Addr dest_addr,
+            ACE_Protocol_ID protocol_id) override;
 
   /// Close the GQoS Session.
   int close () override;
@@ -194,7 +194,7 @@ public:
 
   /// Get/Set methods for the flags_.
   ACE_End_Point_Type flags () const override;
-  virtual void flags (const ACE_End_Point_Type flags);
+  void flags (const ACE_End_Point_Type flags) override;
 
   /// Get the destination address for this GQoS session.
   ACE_INET_Addr dest_addr () const override;
@@ -206,7 +206,7 @@ public:
   u_short source_port () const override;
 
   /// Set the source port for this session.
-  virtual void source_port (const u_short &source_port);
+  void source_port (const u_short &source_port) override;
 
   //Set the source host
   ACE_INET_Addr* source_addr () const override;
@@ -218,7 +218,7 @@ public:
   int session_id () const override;
 
   /// Set the GQoS session id.
-  virtual void session_id (const int session_id);
+  void session_id (const int session_id) override;
 
   /// Get the file descriptor of the underlying socket.
   ACE_HANDLE rsvp_events_handle () override;
@@ -226,11 +226,11 @@ public:
   void  rsvp_event_type (RSVP_Event_Type event_type) override;
   ///Set the RAPI event that last occurred
 
-  virtual RSVP_Event_Type rsvp_event_type ();
+  RSVP_Event_Type rsvp_event_type () override;
   ///Get the RAPI event that last occurred
 
   /// GQoS version.
-  virtual int version ();
+  int version () override;
 
   /// The factory is a friend so it can create this object through
   /// the only private constructor.

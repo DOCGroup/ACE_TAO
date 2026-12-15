@@ -14,7 +14,7 @@ class RT_Thread_Per_Connection_Logging_Server :
 {
 protected:
   int open (u_short port) override;
-  virtual int handle_data (ACE_SOCK_Stream * = 0);
+  int handle_data (ACE_SOCK_Stream * = 0) override;
 };
 
 #endif /* _RT_THREAD_PER_CONNECTION_LOGGING_SERVER_H */

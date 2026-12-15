@@ -77,14 +77,14 @@ public:
 
   /// Initialize the handler when called by
   /// <ACE_Acceptor::handle_input>.
-  virtual int open (void * = 0);
+  int open (void * = 0) override;
 
   /// Receive and process peer events.
   int handle_input (ACE_HANDLE) override;
 
   /// Send a event to a gateway (may be queued if necessary due to flow
   /// control).
-  virtual int put (ACE_Message_Block *, ACE_Time_Value *tv = 0);
+  int put (ACE_Message_Block *, ACE_Time_Value *tv = 0) override;
 
   /// Finish sending a event when flow control conditions abate.
   int handle_output (ACE_HANDLE) override;

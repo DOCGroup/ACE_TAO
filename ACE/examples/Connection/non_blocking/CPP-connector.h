@@ -23,7 +23,7 @@ class Peer_Handler : public ACE_Svc_Handler<PEER_STREAM, ACE_SYNCH>
 public:
   Peer_Handler (ACE_Reactor *r = 0);
 
-  virtual int open (void * = 0);
+  int open (void * = 0) override;
   // Activate the handler when connection is established.
 
   int close (u_long flags = 0) override;
@@ -34,9 +34,9 @@ public:
   int handle_input (ACE_HANDLE) override;
   int handle_close (ACE_HANDLE,
                             ACE_Reactor_Mask mask) override;
-  virtual int handle_signal (int signum,
-                             siginfo_t * = 0,
-                             ucontext_t * = 0);
+  int handle_signal (int signum,
+                     siginfo_t * = 0,
+                     ucontext_t * = 0) override;
   int handle_timeout (ACE_Time_Value const &time,
                               void const *) override;
 protected:

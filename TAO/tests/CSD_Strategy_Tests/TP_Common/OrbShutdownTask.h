@@ -21,7 +21,7 @@ public:
 
   void orb(CORBA::ORB_ptr orb);
 
-  virtual int open(void*);
+  int open(void*) override;
   int svc() override;
   int close(u_long) override;
 

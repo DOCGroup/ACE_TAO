@@ -47,7 +47,7 @@ public:
   Scheduler ();
 
   /// Initializer.
-  virtual int open (void *args = 0);
+  int open (void *args = 0) override;
 
   /// Terminator.
   int close (u_long flags = 0) override;
