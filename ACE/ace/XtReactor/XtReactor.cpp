@@ -282,7 +282,7 @@ ACE_XtReactor::synchronize_XtInput(ACE_HANDLE handle)
   // resulting mask is used to find out which XtInput mask we need.
 
   // Find existing handler in linked list.
-  ACE_XtReactorID **XtID = std::addressof ((this->ids_));
+  ACE_XtReactorID **XtID = std::addressof (this->ids_);
 
   while (*XtID && (*XtID)->handle_ != handle)
     XtID = &((*XtID)->next_);
@@ -312,7 +312,7 @@ ACE_XtReactor::synchronize_XtInput(ACE_HANDLE handle)
       tmp->next_ = this->ids_;
       tmp->handle_ = handle;
       this->ids_ = tmp;
-      XtID = std::addressof ((this->ids_));
+      XtID = std::addressof (this->ids_);
     }
 
   // Finally, add input handler.

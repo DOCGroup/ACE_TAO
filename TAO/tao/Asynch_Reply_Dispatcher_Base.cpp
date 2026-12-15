@@ -4,9 +4,9 @@
 #include "tao/debug.h"
 #include "tao/Transport.h"
 
+#include <memory>
 #if !defined (__ACE_INLINE__)
 #include "tao/Asynch_Reply_Dispatcher_Base.inl"
-#include <memory>
 #endif /* __ACE_INLINE__ */
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

@@ -17,19 +17,19 @@ HTTP_Request::~HTTP_Request ()
 ACE_INLINE Parse_HTTP_Request *
 HTTP_Request::request_line ()
 {
-  return std::addressof ((this->request_));
+  return std::addressof (this->request_);
 }
 
 ACE_INLINE Parse_HTTP_Request const *
 HTTP_Request::request_line () const
 {
-  return std::addressof ((this->request_));
+  return std::addressof (this->request_);
 }
 
 ACE_INLINE HTTP_Parse_URL *
 HTTP_Request::url ()
 {
-  return std::addressof ((this->url_));
+  return std::addressof (this->url_);
 }
 
 ACE_INLINE void

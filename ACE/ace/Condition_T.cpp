@@ -14,10 +14,10 @@
 # include "ace/Malloc_Base.h"
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
+#include <memory>
 #if !defined (__ACE_INLINE__)
 #include "ace/Condition_T.inl"
 #include "ace/Time_Value.h"
-#include <memory>
 #endif /* __ACE_INLINE__ */
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

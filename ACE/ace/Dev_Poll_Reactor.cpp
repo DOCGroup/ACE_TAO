@@ -518,7 +518,7 @@ ACE_Dev_Poll_Reactor::Handler_Repository::find (ACE_HANDLE handle)
       return nullptr;
     }
 
-  tuple = std::addressof ((this->handlers_[handle]));
+  tuple = std::addressof (this->handlers_[handle]);
   if (tuple->event_handler == nullptr)
     {
       errno = ENOENT;

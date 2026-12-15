@@ -6,9 +6,9 @@
 
 #include "ace/Log_Category.h"
 #include "ace/Condition_Attributes.h"
+#include <memory>
 #if defined (ACE_HAS_ALLOC_HOOKS)
 # include "ace/Malloc_Base.h"
-#include <memory>
 #endif /* ACE_HAS_ALLOC_HOOKS */
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL

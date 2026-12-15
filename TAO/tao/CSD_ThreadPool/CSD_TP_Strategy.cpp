@@ -55,7 +55,7 @@ TAO::CSD::TP_Strategy::poa_activated_event_i(TAO_ORB_Core& orb_core)
 {
   this->task_.thr_mgr(orb_core.thr_mgr());
   // Activates the worker threads, and waits until all have been started.
-  return (this->task_.open(std::addressof ((this->num_threads_))) == 0);
+  return (this->task_.open(std::addressof (this->num_threads_)) == 0);
 }
 
 void

@@ -2,9 +2,9 @@
 #include "tao/ORB_Core.h"
 #include "tao/Refcounted_ObjectKey.h"
 
+#include <memory>
 #if !defined (__ACE_INLINE__)
 # include "tao/ObjectKey_Table.inl"
-#include <memory>
 #endif /* ! __ACE_INLINE__ */
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL

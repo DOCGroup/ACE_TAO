@@ -10,6 +10,7 @@
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
 
+#include <memory>
 #ifndef CACHED_CONNECT_TEST
 #define CACHED_CONNECT_TEST
 
@@ -29,7 +30,6 @@
 #include "ace/Caching_Utility_T.h"
 #include "ace/Cached_Connect_Strategy_T.h"
 #include "ace/Handle_Gobbler.h"
-#include <memory>
 
 #if defined(_MSC_VER)
 #pragma warning(disable:4503)

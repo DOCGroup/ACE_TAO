@@ -1,9 +1,9 @@
 #include "tao/Service_Context.h"
 #include "tao/CDR.h"
 
+#include <memory>
 #if !defined (__ACE_INLINE__)
 # include "tao/Service_Context.inl"
-#include <memory>
 #endif /* ! __ACE_INLINE__ */
 
 #include "ace/OS_NS_string.h"

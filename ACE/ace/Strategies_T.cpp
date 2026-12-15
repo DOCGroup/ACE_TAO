@@ -1216,7 +1216,7 @@ ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>::find (
       if (addr.subject () != search_addr.subject ())
         continue;
 
-      entry = std::addressof ((*iterator));
+      entry = std::addressof (*iterator);
       return 0;
     }
 

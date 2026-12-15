@@ -518,7 +518,7 @@ ACE_Map_Manager<EXT_ID, INT_ID, ACE_LOCK>::resize_i (ACE_UINT32 new_size)
       // Call the constructor for each element in the array using
       // operator placement new.  Note that this requires a default
       // constructor for <EXT_ID> and <INT_ID>.
-      new (std::addressof ((temp[i]))) ENTRY;
+      new (std::addressof (temp[i])) ENTRY;
       temp[i].next (i + 1);
       temp[i].prev (i - 1);
 

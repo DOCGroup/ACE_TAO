@@ -41,7 +41,7 @@ HTTP_Base::line () const
 ACE_INLINE HTTP_Headers *
 HTTP_Base::http_headers ()
 {
-  return std::addressof ((this->info_));
+  return std::addressof (this->info_);
 }
 
 ACE_INLINE JAWS_Headers *

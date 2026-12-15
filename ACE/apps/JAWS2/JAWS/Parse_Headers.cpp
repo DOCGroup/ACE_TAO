@@ -299,7 +299,7 @@ JAWS_Header_Info::dump ()
 JAWS_Headers *
 JAWS_Header_Info::table ()
 {
-  return std::addressof ((this->table_));
+  return std::addressof (this->table_);
 }
 
 void

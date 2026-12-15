@@ -17,5 +17,5 @@ HTTP_Response::~HTTP_Response ()
 ACE_INLINE Parse_HTTP_Response *
 HTTP_Response::response_line ()
 {
-  return std::addressof ((this->response_));
+  return std::addressof (this->response_);
 }

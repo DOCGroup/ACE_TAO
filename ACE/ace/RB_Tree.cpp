@@ -646,7 +646,7 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::insert_i (EXT_ID const &k, 
               // If the node was successfully inserted, set its
               // parent, rebalance the tree, color the root black, and
               // return a pointer to the inserted item.
-              INT_ID *item = std::addressof ((current->right ()->item ()));
+              INT_ID *item = std::addressof (current->right ()->item ());
               current->right ()->parent (current);
               RB_rebalance (current->right ());
               root_->color (ACE_RB_Tree_Node_Base::BLACK);

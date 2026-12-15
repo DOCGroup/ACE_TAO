@@ -47,12 +47,12 @@ TAO::ServerRequestInfo::request_id ()
   if (sizeof (this) == 4)       // 32 bit address
     id = static_cast <CORBA::ULong> (
                      reinterpret_cast <ptrdiff_t>
-                                      (std::addressof ((this->server_request_))));
+                                      (std::addressof (this->server_request_)));
 
   else if (sizeof (this) == 8)  // 64 bit address -- use lower 32 bits
     id = static_cast <CORBA::ULong> (
                      reinterpret_cast <ptrdiff_t>
-                               (std::addressof ((this->server_request_))) & 0xFFFFFFFFu);
+                               (std::addressof (this->server_request_)) & 0xFFFFFFFFu);
 
   else
     // @@ Rather than fallback on the GIOP request ID, we should use

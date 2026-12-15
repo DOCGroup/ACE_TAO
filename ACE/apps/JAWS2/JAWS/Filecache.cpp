@@ -82,7 +82,7 @@ JAWS_Cached_FILE::~JAWS_Cached_FILE ()
 ACE_FILE_IO *
 JAWS_Cached_FILE::file ()
 {
-  return std::addressof ((this->file_));
+  return std::addressof (this->file_);
 }
 
 ACE_Mem_Map *
