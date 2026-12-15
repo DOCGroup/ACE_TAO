@@ -1,8 +1,6 @@
 /**
- *  @file   ATLAS.idl
- *
- *  IDL for Authorization Token Layer Acquisition Service (ATLAS).
- *
+ *  @file ATLAS.idl
+ *  @brief IDL for Authorization Token Layer Acquisition Service (ATLAS).
  *  @author Object Management Group
  */
 

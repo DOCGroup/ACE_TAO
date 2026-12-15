@@ -1,8 +1,6 @@
 /**
- *  @file    typedef_ch.cpp
- *
- *  Visitor generating code for Typedef in the client header
- *
+ *  @file typedef_ch.cpp
+ *  @brief Visitor generating code for Typedef in the client header
  *  @author Aniruddha Gokhale
  */
 
@@ -10,9 +8,7 @@
 
 #include <string>
 
-// ******************************************************
 // Typedef visitor for client header
-// ******************************************************
 
 be_visitor_typedef_ch::be_visitor_typedef_ch (be_visitor_context *ctx)
   : be_visitor_typedef (ctx)

@@ -20,7 +20,7 @@ Server::Server (int , ACE_TCHAR* argv[])
     ACE_ARGV args_2 (argv);
 
     /*
-      for (int my_count = 0; my_count < args_1.argc(); my_count++) {
+      for (int my_count = 0; my_count < args_1.argc(); ++my_count) {
       ACE_DEBUG ((LM_DEBUG, "<%d, %s> ", my_count, (args_1.argv())[my_count]));
       }
       ACE_DEBUG ((LM_DEBUG, "\n"));

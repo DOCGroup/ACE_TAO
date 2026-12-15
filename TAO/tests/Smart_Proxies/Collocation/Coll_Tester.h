@@ -1,15 +1,8 @@
-//============================================================================
-//
-//  =FILENAME
-//     Collocation_Test.h
-//
-//  =DESCRIPTION
-//     Server class to perform testing of TAO's collocation mechanism.
-//
-//  =AUTHOR
-//     Nanbor Wang
-//
-//=============================================================================
+/**
+ * @file Coll_Tester.h
+ * @brief Tests TAO's collocation mechanism.
+ * @author Nanbor Wang
+ */
 
 #if !defined (TAO_COLLOCATION_TEST_H)
 #define TAO_COLLOCATION_TEST_H
@@ -32,11 +25,11 @@ public:
   int parse_args (int argc, ACE_TCHAR *argv[]);
   // Parse the test specific arguments.
 
+  /// Narrow the object reference to the diamond interfaces and test calls.
   int test_narrow ();
 
   /// Run the collocation test.
   int run ();
-  // Run the test.
 
 private:
   CORBA::ORB_var orb_;

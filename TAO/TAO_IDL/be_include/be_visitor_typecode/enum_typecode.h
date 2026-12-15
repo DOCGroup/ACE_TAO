@@ -1,8 +1,6 @@
 /**
- *  @file  enum_typecode.h
- *
- *  Enumeration TypeCode generation visitor.
- *
+ *  @file enum_typecode.h
+ *  @brief Enumeration TypeCode generation visitor.
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

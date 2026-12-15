@@ -1,6 +1,5 @@
 /**
  * @file IOR_Table_Impl.cpp
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 

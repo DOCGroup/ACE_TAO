@@ -1,7 +1,7 @@
 /**
- *  @file    cdr_op.cpp
+ *  @file cdr_op.cpp
  *
- *  Visitor generating code for the CDR operators for types defined in Module's
+ *  @brief Visitor generating code for the CDR operators for types defined in Module's
  *  scope.
  *
  *  @author Aniruddha Gokhale

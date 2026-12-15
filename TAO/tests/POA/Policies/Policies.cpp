@@ -1,16 +1,12 @@
-
-//=============================================================================
 /**
- *  @file     Policies.cpp
+ *  @file Policies.cpp
  *
- *   This program tests the construction of POA policies, both
+ *   @brief This program tests the construction of POA policies, both
  *   through the generic ORB::create_policy interface and the
  *   PortableServer specific interfaces.
  *
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "tao/ORB.h"
 #include "tao/AnyTypeCode/Any.h"

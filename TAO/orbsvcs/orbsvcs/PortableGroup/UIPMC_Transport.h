@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file     UIPMC_Transport.h
- *
+ *  @file UIPMC_Transport.h
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_UIPMC_TRANSPORT_H
 #define TAO_UIPMC_TRANSPORT_H
@@ -37,11 +34,9 @@ class TAO_UIPMC_Connection_Handler;
 class TAO_PortableGroup_Export TAO_UIPMC_Transport : public TAO_Transport
 {
 public:
-  /// Constructor.
   TAO_UIPMC_Transport (TAO_UIPMC_Connection_Handler *handler,
                        TAO_ORB_Core *orb_core);
 
-  /// Default destructor.
   ~TAO_UIPMC_Transport () override = default;
 
 protected:

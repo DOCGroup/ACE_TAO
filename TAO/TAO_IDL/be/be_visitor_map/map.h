@@ -1,8 +1,6 @@
 /**
- *  @file    map.h
- *
- *  Visitors for generation of code for Map
- *
+ *  @file map.h
+ *  @brief Visitors for generation of code for Map
  *  @author Tyler Mayoff
  */
 

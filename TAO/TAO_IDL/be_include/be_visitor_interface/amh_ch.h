@@ -1,7 +1,7 @@
 /**
- *  @file    amh_ch.h
+ *  @file amh_ch.h
  *
- *  Concrete visitor for the AMH-RH Interface node.
+ *  @brief Concrete visitor for the AMH-RH Interface node.
  *  This one provides code generation for interfaces in the client
  *  header.
  *
@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_amh_interface_ch
  *
- * @brief be_visitor_amh_interface_ch
- *
- * This is a concrete visitor to generate the client header for
+ * @brief This is a concrete visitor to generate the client header for
  * AMH interface
  */
 class be_visitor_amh_interface_ch : public be_visitor_interface

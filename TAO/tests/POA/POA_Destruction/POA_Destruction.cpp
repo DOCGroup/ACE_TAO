@@ -1,16 +1,11 @@
-
-//=============================================================================
 /**
- *  @file     POA_Destruction.cpp
+ *  @file POA_Destruction.cpp
  *
- *   This program tests the destruction of a POA while there is an
+ *   @brief This program tests the destruction of a POA while there is an
  *   upcall in progress.
  *
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
-
 #include "testS.h"
 
 class test_i : public POA_test

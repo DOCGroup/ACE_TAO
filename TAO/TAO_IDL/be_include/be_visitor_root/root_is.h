@@ -1,7 +1,7 @@
 /**
- *  @file    root_is.h
+ *  @file root_is.h
  *
- *  Concrete visitor for the Root class
+ *  @brief Concrete visitor for the Root class
  *  This one provides code generation for elements of the Root node in the
  *  implementation skeletons.
  *
@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_root_is
  *
- * @brief be_visitor_root_is
- *
- * This is a concrete visitor to generate the implementation skeletons for root
+ * @brief This is a concrete visitor to generate the implementation skeletons for root
  */
 class be_visitor_root_is : public be_visitor_root
 {

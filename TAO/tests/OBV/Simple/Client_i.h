@@ -1,15 +1,12 @@
-//=============================================================================
 /**
- *  @file    Client_i.h
+ *  @file Client_i.h
  *
- *  This class is a template for a CORBA client.
+ *  @brief This class is a template for a CORBA client.
  *  run () sends some valuetypes to a server and
  *  gets back a list of valuetypes.
  *
  *  @author Torsten Kuepperbased on the echo examplefrom code from Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef ECHO_CLIENT_I_H
 #define ECHO_CLIENT_I_H

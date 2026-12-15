@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    params.h
- *
+ *  @file params.h
  *  @author Chris Cleeland
  */
-//=============================================================================
 
 #ifndef TAO_PARAMS_H
 #define TAO_PARAMS_H
@@ -37,8 +34,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 //    footprint by using this container.
 using TAO_EndpointSet = ACE_Unbounded_Queue<ACE_CString>;
 using TAO_EndpointSetIterator = ACE_Unbounded_Queue_Const_Iterator<ACE_CString>;
-
-// -------------------------------------------------------------------
 
 /**
  * @class TAO_ORB_Parameters
@@ -500,7 +495,6 @@ private:
    * poa_factory_name_ dynamically.
    */
   ACE_TString poa_factory_directive_;
-
 
   /**
    * Do we need forward invocation to next avaiable profile upon

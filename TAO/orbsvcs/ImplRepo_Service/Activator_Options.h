@@ -1,8 +1,6 @@
 /**
- *  @file   Activator_Options.h
- *
+ *  @file Activator_Options.h
  *  @brief  Definition of the Options class for the Implementation Repository.
- *
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
 

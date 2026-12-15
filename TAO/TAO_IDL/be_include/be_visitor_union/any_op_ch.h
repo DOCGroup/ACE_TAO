@@ -1,7 +1,7 @@
 /**
- *  @file    any_op_ch.h
+ *  @file any_op_ch.h
  *
- *   Visitor for the Union class.
+ *   @brief Visitor for the Union class.
  *   This one generates code for the Any operators for the Union in the client
  *   header.
  *
@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_union_any_op_ch
  *
- * @brief be_visitor_union_any_op_ch
- *
- * This is a concrete visitor for union that generates the Any operator
+ * @brief This is a concrete visitor for union that generates the Any operator
  * declarations
  */
 class be_visitor_union_any_op_ch : public be_visitor_union

@@ -1,16 +1,12 @@
 /**
- *  @file    buffer_type.cpp
- *
- *  Visitor generating code for the internal buffer type of the Sequence node
- *
+ *  @file buffer_type.cpp
+ *  @brief Visitor generating code for the internal buffer type of the Sequence node
  *  @author Aniruddha Gokhale
  */
 
 #include "sequence.h"
 
-// ****************************************************************
 // We have to generate the buffer type in the constructor
-// ****************************************************************
 
 be_visitor_sequence_buffer_type::be_visitor_sequence_buffer_type (
     be_visitor_context *ctx

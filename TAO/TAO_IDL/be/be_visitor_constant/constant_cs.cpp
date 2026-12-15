@@ -1,8 +1,6 @@
 /**
- *  @file    constant_cs.cpp
- *
- *  Visitor for code generation of Constant code in the client stubs file.
- *
+ *  @file constant_cs.cpp
+ *  @brief Visitor for code generation of Constant code in the client stubs file.
  *  @author Aniruddha Gokhale
  */
 
@@ -15,7 +13,6 @@ be_visitor_constant_cs::be_visitor_constant_cs (be_visitor_context *ctx)
 
 be_visitor_constant_cs::~be_visitor_constant_cs () = default;
 
-// visit the Constant_cs node and its scope
 int
 be_visitor_constant_cs::visit_constant (be_constant *node)
 {

@@ -1,7 +1,7 @@
 /**
  * @file idl_features.h
  *
- * Get information about what IDL features the IDL compiler has, similarly to
+ * @brief Get information about what IDL features the IDL compiler has, similarly to
  * the "version" standard header in C++.
  *
  * In C++ it can be used like this if you want to be compatible with older

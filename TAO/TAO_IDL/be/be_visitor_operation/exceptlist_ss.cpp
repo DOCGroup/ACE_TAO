@@ -1,7 +1,7 @@
 /**
- *  @file    exceptlist_ss.cpp
+ *  @file exceptlist_ss.cpp
  *
- *  Visitor generating code for the list of exceptions that an operation
+ *  @brief Visitor generating code for the list of exceptions that an operation
  *  raises (skeleton/server side).
  *
  *  @author Ossama Othman
@@ -9,9 +9,7 @@
 
 #include "operation.h"
 
-// ****************************************************************************
 // visitor to generate the exception list for operations (skeleton/server_side)
-// ****************************************************************************
 
 be_visitor_operation_exceptlist_ss::be_visitor_operation_exceptlist_ss (
     be_visitor_context *ctx

@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    URL_Properties.h
- *
+ *  @file URL_Properties.h
  *  @author Nanbor Wang
  */
-//=============================================================================
-
 
 #ifndef ACE_URL_PROPERTIES_H
 #define ACE_URL_PROPERTIES_H
@@ -130,8 +126,8 @@ protected:
   ACE_WString value_;
 } ;
 
+/// Sequence of URL properties.
 using ACE_URL_Property_Seq = ACE_Array<ACE_URL_Property>;
-// type of URL_Property collections.
 
 /**
  * @class ACE_URL_Offer
@@ -207,6 +203,7 @@ protected:
   ACE_URL_Property_Seq prop_;
 };
 
+/// Sequence of URL offers.
 using ACE_URL_Offer_Seq = ACE_Array<ACE_URL_Offer>;
 // type of URL offer collections.
 

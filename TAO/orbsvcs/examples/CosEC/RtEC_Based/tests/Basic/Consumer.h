@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file   Consumer.h
- *
+ *  @file Consumer.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
- *
- * Defines a simple Push Consumer.
+ * @brief Defines a simple Push Consumer.
  */
-//=============================================================================
-
 
 #ifndef COSECCONSUMER_H_
 #define COSECCONSUMER_H_

@@ -1,8 +1,6 @@
 /**
- *  @file    module.h
- *
- *  Visitors for generation of code for Module
- *
+ *  @file module.h
+ *  @brief Visitors for generation of code for Module
  *  @author Aniruddha Gokhale
  */
 

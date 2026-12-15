@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    FT_ReplicationManager.h
- *
- *  This file is part of Fault Tolerant CORBA.
- *
+ *  @file FT_ReplicationManager.h
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  @author Curt Hibbs <hibbs_c@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef FT_REPLICATION_MANAGER_H_
 #define FT_REPLICATION_MANAGER_H_
@@ -122,7 +117,6 @@ namespace TAO
      */
     int idle (int & result);
 
-
     /**
      * Identify this fault detector factory.
      * @return a string to identify this object for logging/console message purposes.
@@ -135,7 +129,6 @@ namespace TAO
      * @return String identifying the type id associated with the ObjectGroup.
      */
     char * type_id (PortableGroup::ObjectGroup_ptr object_group);
-
 
   //////////////////////
   // CORBA interface(s)
@@ -334,8 +327,6 @@ namespace TAO
 
     /// @}
 
-    /////////////////////////
-    // Implementation methods
   private:
     /**
      * Write this factory's IOR to a file
@@ -354,8 +345,6 @@ namespace TAO
     FT_ReplicationManager & operator= (FT_ReplicationManager const &) = delete;
     FT_ReplicationManager & operator= (FT_ReplicationManager &&) = delete;
 
-    ///////////////
-    // Data Members
   private:
     /// The orb
     CORBA::ORB_var orb_;

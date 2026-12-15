@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file   Endpoint_Strategy.cpp
- *
+ *  @file Endpoint_Strategy.cpp
  *  @author Sumedh Mungee <sumedh@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Log_Macros.h"
@@ -17,16 +14,13 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// ----------------------------------------------------------------------
 // TAO_AV_Endpoint_Strategy
-// ----------------------------------------------------------------------
 
 // Constructor
 TAO_AV_Endpoint_Strategy::TAO_AV_Endpoint_Strategy ()
 {
 }
 
-// Destructor.
 TAO_AV_Endpoint_Strategy::~TAO_AV_Endpoint_Strategy () = default;
 
 // The base class defines the "failure" case, so that unless the
@@ -65,7 +59,6 @@ TAO_AV_Endpoint_Process_Strategy::TAO_AV_Endpoint_Process_Strategy (ACE_Process_
                     sizeof this->host_);
 }
 
-// Destructor.
 TAO_AV_Endpoint_Process_Strategy::~TAO_AV_Endpoint_Process_Strategy () = default;
 
 // Spawns the process, and waits for it to finish booting.
@@ -229,7 +222,6 @@ TAO_AV_Endpoint_Process_Strategy_A::TAO_AV_Endpoint_Process_Strategy_A (ACE_Proc
 {
 }
 
-// Destructor
 TAO_AV_Endpoint_Process_Strategy_A::~TAO_AV_Endpoint_Process_Strategy_A () = default;
 
 // the "A" type endpoint creator
@@ -300,7 +292,6 @@ TAO_AV_Endpoint_Process_Strategy_B::TAO_AV_Endpoint_Process_Strategy_B (ACE_Proc
 {
 }
 
-// Destructor
 TAO_AV_Endpoint_Process_Strategy_B::~TAO_AV_Endpoint_Process_Strategy_B () = default;
 
 // Creates and returns a "B" type endpoint

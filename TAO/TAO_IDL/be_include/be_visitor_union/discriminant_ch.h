@@ -1,7 +1,7 @@
 /**
- *  @file    discriminant_ch.h
+ *  @file discriminant_ch.h
  *
- *   Visitor for the Union class.
+ *   @brief Visitor for the Union class.
  *   This one generates code for the discriminant of the Union in the client
  *   header.
  *
@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_union_discriminant_ch
  *
- * @brief be_visitor_union_discriminant_ch
- *
- * This is a concrete visitor to generate the client header for union
+ * @brief This is a concrete visitor to generate the client header for union
  * discriminant
  */
 class be_visitor_union_discriminant_ch : public be_visitor_decl

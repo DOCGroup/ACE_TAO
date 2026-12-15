@@ -1,7 +1,7 @@
 /**
- *  @file    exception_cs.h
+ *  @file exception_cs.h
  *
- *  Visitor for Exceptions.
+ *  @brief Visitor for Exceptions.
  *  For code generation in client stubs.
  *
  *  @author Aniruddha Gokhale
@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_exception_cs
  *
- * @brief be_visitor_exception_cs
- *
- * This is a concrete visitor to generate the client stubs for exception
+ * @brief This is a concrete visitor to generate the client stubs for exception
  */
 class be_visitor_exception_cs : public be_visitor_exception
 {
@@ -27,6 +25,7 @@ public:
   be_visitor_exception_cs &operator= (be_visitor_exception_cs const &) = delete;
   be_visitor_exception_cs &operator= (be_visitor_exception_cs &&) = delete;
 
+  /// Visit the exception declaration.
   int visit_exception (be_exception *node) override;
 };
 

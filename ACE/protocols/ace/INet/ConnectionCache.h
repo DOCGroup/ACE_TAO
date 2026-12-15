@@ -1,6 +1,5 @@
 /**
  * @file ConnectionCache.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 
@@ -91,7 +90,6 @@ namespace ACE
               ConnectionHolder ();
           };
 
-
         /**
         * @class ACE_INet_ConnectionFactory
         *
@@ -110,7 +108,6 @@ namespace ACE
               virtual ConnectionHolder* create_connection (
                   ConnectionKey const& key) const = 0;
           };
-
 
         /**
         * @class ACE_INet_ConnectionCacheValue
@@ -160,7 +157,6 @@ namespace ACE
               connection_type* connection_;
           };
 
-
         /**
         * @class ACE_INet_ConnectionCache
         *
@@ -187,7 +183,6 @@ namespace ACE
               /// Constructor
               ConnectionCache(size_t size = ACE_DEFAULT_MAP_SIZE);
 
-              /// Destructor
               ~ConnectionCache ();
 
               /// Claim a connection from the cache.

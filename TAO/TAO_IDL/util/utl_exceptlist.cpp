@@ -83,7 +83,6 @@ UTL_ExceptList::UTL_ExceptList (AST_Type *s,
 {
 }
 
-// Get list item.
 AST_Type *
 UTL_ExceptList::head ()
 {

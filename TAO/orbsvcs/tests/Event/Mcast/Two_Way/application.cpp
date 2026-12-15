@@ -26,7 +26,7 @@ int destroy_ec_flag = 0;
  * @brief A simple application for testing federation of Event
  *        Channels via multicast.
  *
- *        NOTE: Contains platform-specific code (event data), i.e.,
+ *        @note Contains platform-specific code (event data), i.e.,
  *              might not work cross-platform.
  *
  * This class acts both as a receiver and a supplier of HEARTBEAT events
@@ -39,7 +39,6 @@ class Heartbeat_Application :
   public TAO_EC_Deactivated_Object
 {
 public:
-  /// Constructor.
   Heartbeat_Application ();
 
   /// Destructor.
@@ -151,7 +150,6 @@ private:
   /// Manages our connection to Consumer Proxy.
   Consumer_Proxy_Disconnect consumer_proxy_disconnect_;
 };
-// **************************************************************************
 
 Heartbeat_Application::Timeout_Handler::
 Timeout_Handler (Heartbeat_Application* r)
@@ -166,8 +164,6 @@ handle_timeout (ACE_Time_Value const& tv,
 {
   return this->receiver_->handle_timeout (tv, act);
 }
-
-// **************************************************************************
 
 Heartbeat_Application::Heartbeat_Application ()
   : initialized_ (0)

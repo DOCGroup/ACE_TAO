@@ -19,13 +19,10 @@ public:
   // Data Accessors.
   AST_Type            *boxed_type () const;
 
-  // AST Dumping.
   void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Visiting.
   int ast_accept (ast_visitor *visitor) override;
 
-  // Cleanup.
   void destroy () override;
 
   static AST_Decl::NodeType const NT;

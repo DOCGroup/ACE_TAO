@@ -1,8 +1,8 @@
 /**
- *  @file    Object_Manager_Flipping_Test.cpp
+ *  @file Object_Manager_Flipping_Test.cpp
  *
 
- *  Tests the basic function of the ACE_Service_Config in scenarios
+ *  @brief Tests the basic function of the ACE_Service_Config in scenarios
  *  where the ACE_Object_Manager is being
  *  flipped. i.e. @c ACE::init and @c ACE::fini() are called in sequence
  *  (which can occur with loading DLLs).  More specifically we test
@@ -69,7 +69,6 @@ int run_main (int, ACE_TCHAR *[])
     ACE_TEST_ASSERT (!p0->is_opened ());
 
     ACE_END_TEST;
-
 
     // ACE::fini() destroys the SC (unmanaged) singleton ...
     // Next time we ask for one, it will be a different instance.

@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    main.cpp
+ *  @file main.cpp
  *
- *   This program implements a Web crawler that can be configured to
+ *   @brief This program implements a Web crawler that can be configured to
  *   apply various strategies to URLs that it visits.
  *
  *  @author Doug Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #include "ace/OS_main.h"
 #include "ace/Signal.h"

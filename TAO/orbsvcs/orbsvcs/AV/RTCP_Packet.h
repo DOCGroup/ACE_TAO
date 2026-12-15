@@ -46,7 +46,6 @@ public:
   /// Constructor for incoming RTCP packets.
   RTCP_Packet(char *buffer);
 
-  /// Destructor
   virtual ~RTCP_Packet();
   RTCP_Packet (RTCP_Packet const &) = delete;
   RTCP_Packet &operator= (RTCP_Packet const &) = delete;
@@ -184,7 +183,6 @@ public:
   /// Constructor for outgoing receiver reports.
   RTCP_RR_Packet (ACE_UINT32 ssrc, RR_Block *blocks);
 
-  /// Destructor.
   ~RTCP_RR_Packet () override;
   RTCP_RR_Packet (RTCP_RR_Packet const &) = delete;
   RTCP_RR_Packet &operator= (RTCP_RR_Packet const &) = delete;
@@ -367,7 +365,6 @@ public:
                  ACE_UINT32 octetsSent,
                  RR_Block *rrBlocks);
 
-  /// Destructor
   ~RTCP_SR_Packet () override;
   RTCP_SR_Packet (RTCP_SR_Packet const &) = delete;
   RTCP_SR_Packet &operator= (RTCP_SR_Packet const &) = delete;

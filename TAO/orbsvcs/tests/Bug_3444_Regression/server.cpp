@@ -77,7 +77,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
           PortableServer::ObjectId_var id =
             root_poa->create_id_for_reference (ref.in ());
 
-          // activate object
           root_poa->activate_object_with_id (id.in (),
                                              server_obj);
 

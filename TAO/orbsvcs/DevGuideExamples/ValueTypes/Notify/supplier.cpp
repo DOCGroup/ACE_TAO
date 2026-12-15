@@ -130,7 +130,6 @@ public:
     // this should never be called. The notify service uses this to allow its
     // clients to disconnect gracefully.
     std::cout << "disconnect_push_supplier()." << std::endl;
-    //ACE_ASSERT(false);
   }
 
   bool push_next_event() {

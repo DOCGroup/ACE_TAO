@@ -1,8 +1,6 @@
 /**
- *  @file    interface_sh.cpp
- *
- *  Visitor generating code for Interfaces in the server header
- *
+ *  @file interface_sh.cpp
+ *  @brief Visitor generating code for Interfaces in the server header
  *  @author Aniruddha Gokhale
  */
 

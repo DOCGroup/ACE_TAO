@@ -1,7 +1,7 @@
 /**
- *  @file    root_exs.cpp
+ *  @file root_exs.cpp
  *
- *  Visitor generating code for Root in the CIAO
+ *  @brief Visitor generating code for Root in the CIAO
  *  exec impl source
  *
  *  @author Jeff Parsons

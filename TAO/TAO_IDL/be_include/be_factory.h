@@ -1,7 +1,7 @@
 /**
- *  @file    be_factory.h
+ *  @file be_factory.h
  *
- *  Extension of class AST_Factory that provides additional means for C++
+ *  @brief Extension of class AST_Factory that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
@@ -34,7 +34,7 @@ public:
   // Visiting.
   int accept (be_visitor *visitor) override;
 
-  // Add an argument to the scope.
+  /// Add an argument to the scope.
   AST_Argument *be_add_argument (AST_Argument *arg) override;
 };
 

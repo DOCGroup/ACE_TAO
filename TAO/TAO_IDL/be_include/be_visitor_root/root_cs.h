@@ -1,7 +1,7 @@
 /**
- *  @file    root_cs.h
+ *  @file root_cs.h
  *
- *  Concrete visitor for the Root class
+ *  @brief Concrete visitor for the Root class
  *  This one provides code generation for elements of the Root node in the
  *  client stubs.
  *
@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_root_cs
  *
- * @brief be_visitor_root_cs
- *
- * This is a concrete visitor to generate the client
+ * @brief This is a concrete visitor to generate the client
  * stubs for root
  */
 class be_visitor_root_cs : public be_visitor_root

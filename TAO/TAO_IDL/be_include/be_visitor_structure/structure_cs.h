@@ -1,7 +1,7 @@
 /**
- *  @file    structure_cs.h
+ *  @file structure_cs.h
  *
- *  Concrete visitor for the Structure class
+ *  @brief Concrete visitor for the Structure class
  *  This one provides code generation for the structure in the client stubs.
  *
  *  @author Aniruddha Gokhale
@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_structure_cs
  *
- * @brief be_visitor_structure_cs
- *
- * This is a concrete visitor to generate the client stubs for structure
+ * @brief This is a concrete visitor to generate the client stubs for structure
  */
 class be_visitor_structure_cs : public be_visitor_structure
 {

@@ -1,8 +1,6 @@
 /**
- *  @file    typecode_defn.cpp
- *
- *  Visitor generating code for TypeCode definitions for types.
- *
+ *  @file typecode_defn.cpp
+ *  @brief Visitor generating code for TypeCode definitions for types.
  *  @author Aniruddha Gokhale
  */
 
@@ -11,9 +9,7 @@
 
 #include <utility>
 
-// ******************************************************
 // TypeCode Definitions
-// ******************************************************
 
 be_visitor_typecode_defn::be_visitor_typecode_defn (be_visitor_context * ctx)
     : be_visitor_scope (ctx)

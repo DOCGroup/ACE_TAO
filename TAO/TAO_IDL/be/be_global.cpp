@@ -1,8 +1,6 @@
 /**
- *  @file    be_global.cpp
- *
- *  Stores global data specific to the compiler back end.
- *
+ *  @file be_global.cpp
+ *  @brief Stores global data specific to the compiler back end.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 
@@ -1004,14 +1002,12 @@ BE_GlobalData::anyops_versioning_end () const
   return this->anyops_versioning_end_;
 }
 
-// Set the client_hdr_ending.
 void
 BE_GlobalData::client_hdr_ending (std::string const& s)
 {
   this->client_hdr_ending_ = s;
 }
 
-// Get the client_hdr_ending.
 std::string const&
 BE_GlobalData::client_hdr_ending () const
 {
@@ -1030,7 +1026,6 @@ BE_GlobalData::client_inline_ending () const
   return this->client_inline_ending_;
 }
 
-// Set the client_stub_ending.
 void
 BE_GlobalData::client_stub_ending (std::string const& s)
 {

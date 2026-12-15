@@ -1,17 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    Chrono_Test.cpp
+ *  @file Chrono_Test.cpp
  *
- *  This is a test of the usage of 'std::chrono' throughout ACE
+ *  @brief This is a test of the usage of 'std::chrono' throughout ACE
  *  The following items are tested:
  *  - ACE_Time_Value
  *
  *
  *  @author Marcel Smit <msmit@remedy.nl>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/OS_NS_unistd.h"

@@ -284,7 +284,7 @@ public:
   AST_ExprValue *check_and_coerce (ExprType t,
                                    AST_Decl *d);
 
-  // Evaluate then store value inside this AST_Expression.
+  /// Evaluate then store value inside this AST_Expression.
   void evaluate (EvalKind ek);
 
   /// @name Compare two AST_Expressions

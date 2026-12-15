@@ -99,7 +99,7 @@ protected:
   virtual ~COMMON_Base ();
 
 public:
-  // A no-op, overridden in the child classes.
+  /// Release resources owned by the node. The base implementation does nothing.
   virtual void destroy ();
 
   // Accessor needs to get overridden for a few types.
@@ -206,7 +206,6 @@ public:
 
   ~AST_Decl () override;
 
-  // Cleanup method.
   void destroy () override;
 
   // If this decl has been found, some types need to be
@@ -302,18 +301,18 @@ public:
   // the corresponding forward declaration classes.
   virtual bool is_defined ();
 
-  // AST Dumping.
+  /// Write the declaration to @a o.
   virtual void dump (ACE_OSTREAM_TYPE &o);
 
-  // Visiting.
+  /// Dispatch this declaration to @a visitor and return its result.
   virtual int ast_accept (ast_visitor *visitor);
 
   // Other operations
 
-  // Return TRUE if "this" has "s" as an ancestor.
+  /// @return true if @a s is an ancestor of this declaration.
   bool has_ancestor (AST_Decl const *s) const;
 
-  // Return TRUE if "this" is a child of "s".
+  /// @return true if this declaration is a child of @a s.
   bool is_child (AST_Decl *s) const;
 
   /// Whether this declaration is inside a nested scope.

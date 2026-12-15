@@ -1,7 +1,7 @@
 /**
- *  @file    marshal_cs.h
+ *  @file marshal_cs.h
  *
- *  Concrete visitor for valuetypes.
+ *  @brief Concrete visitor for valuetypes.
  *  This one provides code generation for marshalling.
  *
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de>
@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_valuetype_marshal_cs
  *
- * @brief be_visitor_valuetype_marshal_cs
- *
- * This is a concrete visitor for interface that generates the CDR operator
+ * @brief This is a concrete visitor for interface that generates the CDR operator
  * declarations
  */
 class be_visitor_valuetype_marshal_cs : public be_visitor_scope

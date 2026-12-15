@@ -1,7 +1,7 @@
 /**
- *  @file    vardecl_ss.h
+ *  @file vardecl_ss.h
  *
- *  Visitors for generation of code for Arguments. This generates the
+ *  @brief Visitors for generation of code for Arguments. This generates the
  *  variable declartion for the argument in the server-sde skeleton
  *
  *  @author Aniruddha Gokhale
@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_args_vardecl_ss
  *
- * @brief be_visitor_args_vardecl_ss
- *
- * Visitor for variable declaration for argument
+ * @brief Visitor for variable declaration for argument
  */
 class be_visitor_args_vardecl_ss : public be_visitor_args
 {

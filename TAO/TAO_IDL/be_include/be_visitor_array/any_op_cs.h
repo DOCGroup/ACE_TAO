@@ -1,7 +1,7 @@
 /**
- *  @file    any_op_cs.h
+ *  @file any_op_cs.h
  *
- *  Visitors for generation of code for Arrays in client stubs. This one
+ *  @brief Visitors for generation of code for Arrays in client stubs. This one
  *  generates the Any operators.
  *
  *  @author Aniruddha Gokhale
@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_array_any_op_cs
  *
- * @brief be_visitor_array_any_op_cs
- *
- * This is a concrete visitor for array that generates the Any operator
+ * @brief This is a concrete visitor for array that generates the Any operator
  * implementations
  */
 class be_visitor_array_any_op_cs : public be_visitor_decl

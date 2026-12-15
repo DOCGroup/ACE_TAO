@@ -1,7 +1,7 @@
 /**
- *  @file    ctor_assign.h
+ *  @file ctor_assign.h
  *
- *  Visitor for Exceptions.
+ *  @brief Visitor for Exceptions.
  *  For code generation for the special constructor and assignment operator
  *  for exceptions.
  *

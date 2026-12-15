@@ -1,7 +1,7 @@
 /**
- *  @file    Future_Stress_Test.cpp
+ *  @file Future_Stress_Test.cpp
  *
- *  This example tests the ACE Future set() and get() operations in
+ *  @brief This example tests the ACE Future set() and get() operations in
  *  multithreaded environment and concurrent access.
  *
  *  Usage: Future_Stress_Test [-t @a duration in seconds]

@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file     server.cpp
- *
- *   Server to test the Servant Activator and Servant Locator for a POA.
- *
+ *  @file server.cpp
+ *   @brief Server to test the Servant Activator and Servant Locator for a POA.
  *  @author  Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/streams.h"
 #include "ace/Get_Opt.h"

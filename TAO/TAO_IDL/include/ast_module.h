@@ -88,26 +88,24 @@ public:
 
   ~AST_Module () override;
 
-  // Cleanup function.
   void destroy () override;
 
-  // AST Dumping.
   void dump (ACE_OSTREAM_TYPE &o) override;
 
   // Involved in OBV_ namespace generation.
   void set_has_nested_valuetype ();
   bool has_nested_valuetype ();
 
-  // Allows adding an interface at a later point.
-  // The interface i is inserted after interface ix, if
-  // ix is not null.
+  /// Allows adding an interface at a later point.
+  /// The interface i is inserted after interface ix, if
+  /// ix is not null.
   int be_add_interface (AST_Interface *i,
                         AST_Interface *ix = nullptr);
 
   // Allows adding a valuetype at a later point.
 
-  // Has this node been referenced here already?
-  // Override of method in UTL_Scope.
+  /// Has this node been referenced here already?
+  /// Override of method in UTL_Scope.
   bool referenced (AST_Decl *e,
                    Identifier *id = nullptr) override;
 
@@ -125,7 +123,6 @@ public:
                                bool full_def_only,
                                AST_Decl *&final_parent_decl);
 
-  // Visiting.
   int ast_accept (ast_visitor *visitor) override;
 
   // Accessors for the member.
@@ -136,14 +133,14 @@ public:
   AST_Template_Module_Ref *from_ref () const;
   void from_ref (AST_Template_Module_Ref *node);
 
-  // Override that looks in previous openings.
+  /// Override that looks in previous openings.
   AST_Decl *special_lookup (UTL_ScopedName *e,
                                     bool full_def_only,
                                     AST_Decl *&final_parent_decl) override;
 
-  // We actually want to match the LAST module found in
-  // the scope being searched not the FIRST one in the
-  // list.
+  /// We actually want to match the LAST module found in
+  /// the scope being searched not the FIRST one in the
+  /// list.
   AST_Decl *adjust_found (bool ignore_fwd, bool full_def_only) override;
 
   // Scope Management Protocol
@@ -202,10 +199,10 @@ public:
   AST_Annotation_Decl *fe_add_annotation_decl (
     AST_Annotation_Decl *annotation_decl) override;
 
-  // Reset the last_in_same_parent_scope_ member to ourself
-  // (called by AST_Root::destroy on the CORBA module containing
-  // the basic types, since it isn't destroyed between processing
-  // multiple IDL files.
+  /// Reset the last_in_same_parent_scope_ member to ourself
+  /// (called by AST_Root::destroy on the CORBA module containing
+  /// the basic types, since it isn't destroyed between processing
+  /// multiple IDL files.
   void reset_last_in_same_parent_scope ();
 
   bool annotatable () const override { return true; }

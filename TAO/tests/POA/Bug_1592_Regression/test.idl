@@ -1,7 +1,7 @@
 /**
  * @file test.idl
  *
- * Simple IDL file to test  PortableInterceptor / ServantLocator
+ * @brief Simple IDL file to test  PortableInterceptor / ServantLocator
  * support.
  *
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>

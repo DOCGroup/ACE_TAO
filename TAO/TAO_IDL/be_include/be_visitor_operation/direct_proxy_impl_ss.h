@@ -1,7 +1,7 @@
 /**
- *  @file    direct_proxy_impl_ss.h
+ *  @file direct_proxy_impl_ss.h
  *
- *  Visitor that generates the code for the operation
+ *  @brief Visitor that generates the code for the operation
  *  in the Direct Proxy Implementation.
  *
  *  @author Angelo Corsaro
@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_operation_direct_proxy_impl_ss
  *
- * @brief be_visitor_operation_direct_proxy_impl_ss
- *
- * This visitor generates the code for the
+ * @brief This visitor generates the code for the
  * operation of the Direct Proxy Implementation.
  */
 class be_visitor_operation_direct_proxy_impl_ss : public be_visitor_operation

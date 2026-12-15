@@ -93,13 +93,10 @@ public:
   UTL_ExceptList *get_get_exceptions () const;
   UTL_ExceptList *get_set_exceptions () const;
 
-  // AST Dumping.
   void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Visiting.
   int ast_accept (ast_visitor *visitor) override;
 
-  // Cleanup.
   void destroy () override;
 
   // Methods to add exceptions directly, used when copying node.

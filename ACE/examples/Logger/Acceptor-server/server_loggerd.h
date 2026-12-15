@@ -7,10 +7,9 @@
 #include "ace/Svc_Handler.h"
 #include "ace/os_include/os_netdb.h"
 
+/// Keeps track of the options.
 class Options
 {
-  // = TITLE
-  //     Keeps track of the options.
 public:
   void parse_args (int argc, ACE_TCHAR *argv[]);
   u_short port ();
@@ -20,16 +19,14 @@ private:
   // Port number;
 };
 
-
+/**
+ * @brief Receives messages from remote clients.
+ *
+ * This class demonstrates how to receive messages from remote clients using
+ * the notification mechanisms in the ACE_Reactor. It also illustrates how
+ * to use the ACE_Reactor timer mechanisms.
+ */
 class Logging_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>
-// = TITLE
-//     Receive client message from the remote clients.
-//
-// = DESCRIPTION
-//     This class demonstrates how to receive messages from remote
-//     clients using the notification mechanisms in the
-//     <ACE_Reactor>.  In addition, it also illustrates how to
-//     utilize the <ACE_Reactor> timer mechanisms, as well.
 {
 public:
   Logging_Handler ();

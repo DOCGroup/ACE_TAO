@@ -1,7 +1,7 @@
 /**
- *  @file    interface.h
+ *  @file interface.h
  *
- *  Concrete visitor for the Interface node.
+ *  @brief Concrete visitor for the Interface node.
  *  This one provides the generic visitor for interfaces from which others
  *  will inherit.
  *
@@ -25,9 +25,7 @@ class AST_Operation;
 /**
  * @class be_visitor_interface
  *
- * @brief be_visitor_interface
- *
- * This is a concrete visitor for interface that abstracts
+ * @brief This is a concrete visitor for interface that abstracts
  * all common tasks.
  */
 class be_visitor_interface : public be_visitor_scope

@@ -1,10 +1,6 @@
 /**
- *  @file    public_assign_cs.h
- *
- *   Visitor for the Union class.
- *   This one generates code for the assignment operator of the union class
- *   for the union members in the client stubs.
- *
+ *  @file public_assign_cs.h
+ *  @brief Generates the client stub code that copies the active union branch.
  *  @author Aniruddha Gokhale
  */
 
@@ -13,11 +9,7 @@
 
 /**
  * @class be_visitor_union_branch_public_assign_cs
- *
- * @brief be_visitor_union_branch_public_assign_cs
- *
- * This is used to generate the body of the assignment operator and the
- * copy constructor of the union class
+ * @brief Generates the client stub code that copies the active union branch.
  */
 class be_visitor_union_branch_public_assign_cs
   : public be_visitor_decl
@@ -33,6 +25,7 @@ public:
   be_visitor_union_branch_public_assign_cs &operator= (
     be_visitor_union_branch_public_assign_cs &&) = delete;
 
+  /// Emit the switch case that copies @a node.
   int visit_union_branch (be_union_branch *node) override;
 
   int visit_array (be_array *node) override;

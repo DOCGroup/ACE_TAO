@@ -2,9 +2,7 @@ eval '(exit $?0)' && eval 'exec perl -S $0 ${1+"$@"}'
     & eval 'exec perl -S $0 $argv:q'
     if 0;
 
-# ******************************************************************
 # Pragma Section
-# ******************************************************************
 
 use lib "$ENV{ACE_ROOT}/bin";
 use PerlACE::TestTarget;
@@ -26,9 +24,7 @@ $sup->AddLibPath ('../lib');
 $con->AddLibPath ('../lib');
 
 
-# ******************************************************************
 # Data Section
-# ******************************************************************
 
 my $eventType = '-any'; # your choice of -any -structured or -sequence
 my $notify_port = $nfs->RandomPort ();
@@ -78,9 +74,7 @@ $nfs->DeleteFile ($save_001);
 $nfs->DeleteFile ($eventpersist);
 $sup->DeleteFile ($supplier_pause);
 
-# ******************************************************************
 # Main Section
-# ******************************************************************
 
 my $verbose = "";
 my $discon  = "";

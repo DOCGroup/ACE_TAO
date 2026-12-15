@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    HTBP_Addr.h
- *
+ *  @file HTBP_Addr.h
  *  @author Phil Mesnier
  */
-//=============================================================================
 
 #ifndef ACE_HTBP_ADDR_H
 #define ACE_HTBP_ADDR_H
@@ -57,7 +54,6 @@ namespace ACE
             char const host_name[],
             int address_family = AF_UNSPEC);
 
-      /// Destructor
       ~Addr () override = default;
 
       int set (u_short port,

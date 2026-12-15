@@ -1,7 +1,7 @@
 /**
- *  @file    map_cs.h
+ *  @file map_cs.h
  *
- *  Concrete visitor for the Map class
+ *  @brief Concrete visitor for the Map class
  *  This one provides code generation for the Map node in the client
  *  stubs.
  *
@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_map_cs
  *
- * @brief be_visitor_map_cs
- *
- * This is a concrete visitor to generate the client stubs for
+ * @brief This is a concrete visitor to generate the client stubs for
  * maps
  */
 class TAO_OutStream;

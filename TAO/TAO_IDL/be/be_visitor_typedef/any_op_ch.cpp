@@ -1,16 +1,12 @@
 /**
- *  @file    any_op_ch.cpp
- *
- *  Visitor generating code for Any operators of a Typedef node
- *
+ *  @file any_op_ch.cpp
+ *  @brief Visitor generating code for Any operators of a Typedef node
  *  @author Aniruddha Gokhale
  */
 
 #include "typedef.h"
 
-// ***************************************************************************
 // Typedef visitor for generating Any operator declarations in the client header
-// ***************************************************************************
 
 be_visitor_typedef_any_op_ch::be_visitor_typedef_any_op_ch (
     be_visitor_context *ctx)

@@ -21,6 +21,7 @@ HA_Proactive_Service::open (ACE_HANDLE h, ACE_Message_Block&)
     {
       ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"),
                   ACE_TEXT ("HA_Proactive_Service open")));
+      // The acceptor transfers the newly created service to this callback.
       delete this;
       return;
     }

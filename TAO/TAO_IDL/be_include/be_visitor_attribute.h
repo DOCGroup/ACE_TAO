@@ -1,8 +1,6 @@
 /**
- *  @file    be_visitor_attribute.h
- *
- *  Concrete visitor for the Attribute class
- *
+ *  @file be_visitor_attribute.h
+ *  @brief Concrete visitor for the Attribute class
  *  @author Aniruddha Gokhale
  */
 

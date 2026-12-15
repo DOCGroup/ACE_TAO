@@ -1,8 +1,6 @@
 /**
- *  @file    valuebox.h
- *
- *  Concrete visitor for the Valuebox node.
- *
+ *  @file valuebox.h
+ *  @brief Concrete visitor for the Valuebox node.
  *  @author Gary Maxey
  */
 
@@ -12,9 +10,7 @@
 /**
  * @class be_visitor_valuebox
  *
- * @brief be_visitor_valuebox
- *
- * This is a concrete visitor to generate code for valueboxes.
+ * @brief This is a concrete visitor to generate code for valueboxes.
  */
 class be_visitor_valuebox : public be_visitor_decl
 {

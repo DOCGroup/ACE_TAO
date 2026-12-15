@@ -75,7 +75,7 @@ public:
   UTL_NameList (UTL_ScopedName *s,
                 UTL_NameList *cdr);
 
-  // Get list item.
+  /// Get list item.
   UTL_ScopedName *head ();
   UTL_ScopedName const *head () const;
 

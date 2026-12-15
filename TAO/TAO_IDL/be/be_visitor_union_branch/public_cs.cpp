@@ -1,16 +1,10 @@
 /**
- *  @file    public_cs.cpp
- *
- *  Visitor generating code for Union Branch in the client stubs
- *
+ *  @file public_cs.cpp
+ *  @brief Generates client stub definitions for types declared within a union branch.
  *  @author Aniruddha Gokhale
  */
 
 #include "union_branch.h"
-
-// **********************************************
-//  Visitor for union_branch in the client stubs file.
-// **********************************************
 
 be_visitor_union_branch_public_cs::be_visitor_union_branch_public_cs (
     be_visitor_context *ctx

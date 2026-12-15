@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Gauge_Test.cpp
+ *  @file Gauge_Test.cpp
  *
- *  Test all the member functions of the Guage class. An Object
+ *  @brief Test all the member functions of the Guage class. An Object
  *  representing an ASN.1 Counter SMI GUAGE SYNTAX.
  *
  *  @author Michael R. MacFaden <mrm@cisco.com>
  */
-//=============================================================================
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 Copyright 1997 Cisco Systems, Inc.
@@ -64,7 +61,6 @@ TestGuage ()
    unsigned short us = 10;
    short si = static_cast<short> (65535);
 
-   // constructors
    Gauge32 g1;
    ACE_ASSERT(g1 == def);
    Gauge32 g2(l);

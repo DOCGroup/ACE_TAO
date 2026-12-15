@@ -110,8 +110,6 @@ RTCP_BYE_Packet::RTCP_BYE_Packet(ACE_UINT32 *ssrc_list,
   this->packet_data_ = 0;
 }
 
-//==============================================================================
-
 RTCP_BYE_Packet::RTCP_BYE_Packet(char* buffer, int *len)
                  : RTCP_Packet(buffer)
 {
@@ -151,8 +149,6 @@ RTCP_BYE_Packet::RTCP_BYE_Packet(char* buffer, int *len)
   this->packet_data_ = 0;
 }
 
-//==============================================================================
-
 RTCP_BYE_Packet::~RTCP_BYE_Packet()
 {
   if (this->ssrc_list_)
@@ -160,8 +156,6 @@ RTCP_BYE_Packet::~RTCP_BYE_Packet()
   if (this->packet_data_)
     delete []this->packet_data_;
 }
-
-//==============================================================================
 
 unsigned int
 RTCP_BYE_Packet::packet_size()
@@ -178,16 +172,12 @@ RTCP_BYE_Packet::packet_size()
   return size;
 }
 
-//==============================================================================
-
 void
 RTCP_BYE_Packet::ssrc_list(ACE_UINT32 **ssrc_list, unsigned char &length)
 {
   *ssrc_list = this->ssrc_list_;
   length = this->ssrc_list_length_;
 }
-
-//==============================================================================
 
 char const *
 RTCP_BYE_Packet::reason ()
@@ -196,8 +186,6 @@ RTCP_BYE_Packet::reason ()
 
   return reason.c_str();
 }
-
-//==============================================================================
 
 void
 RTCP_BYE_Packet::build_packet()
@@ -284,8 +272,6 @@ RTCP_RR_Packet::RTCP_RR_Packet(ACE_UINT32 ssrc, RR_Block *blocks)
   this->packet_data_ = 0;
 }
 
-//==============================================================================
-
 RTCP_RR_Packet::RTCP_RR_Packet (char* buffer,
                                 int *len)
   :RTCP_Packet (buffer)
@@ -336,8 +322,6 @@ RTCP_RR_Packet::RTCP_RR_Packet (char* buffer,
   this->packet_data_ = 0;
 }
 
-//==============================================================================
-
 RTCP_RR_Packet::~RTCP_RR_Packet()
 {
   RR_Block *prev;
@@ -356,16 +340,12 @@ RTCP_RR_Packet::~RTCP_RR_Packet()
     delete []this->packet_data_;
 }
 
-//==============================================================================
-
 unsigned int
 RTCP_RR_Packet::packet_size()
 {
     ACE_UINT16 size = static_cast<ACE_UINT16> ((2+this->chd_.count_*6) * 4);
     return size;
 }
-
-//==============================================================================
 
 void
 RTCP_RR_Packet::build_packet()
@@ -453,8 +433,6 @@ RTCP_SDES_Packet::RTCP_SDES_Packet() :
   this->num_chunks_ = 0;
 //  this->num_items_ = 0;
 }
-
-//==============================================================================
 
 RTCP_SDES_Packet::RTCP_SDES_Packet(char* buffer, int *len):
                    RTCP_Packet (buffer)
@@ -555,8 +533,6 @@ RTCP_SDES_Packet::RTCP_SDES_Packet(char* buffer, int *len):
   this->packet_data_ = 0;
 }
 
-//==============================================================================
-
 RTCP_SDES_Packet::~RTCP_SDES_Packet()
 {
   sdesChunk_t *cp; // pointer to chunk
@@ -593,8 +569,6 @@ RTCP_SDES_Packet::~RTCP_SDES_Packet()
     delete []this->packet_data_;
 }
 
-//==============================================================================
-
 void
 RTCP_SDES_Packet::add_chunk(ACE_UINT32 ssrc)
 {
@@ -624,8 +598,6 @@ RTCP_SDES_Packet::add_chunk(ACE_UINT32 ssrc)
   cp->ssrc_ = ssrc;    // store the source
   chd_.count_++;       // increment the source count
 }
-
-//==============================================================================
 
 void
 RTCP_SDES_Packet::add_item (ACE_UINT32 ssrc,
@@ -693,8 +665,6 @@ RTCP_SDES_Packet::add_item (ACE_UINT32 ssrc,
 
   ACE_OS::memcpy(ip->info_.standard_.data_, data, length);
 }
-
-//==============================================================================
 
 void
 RTCP_SDES_Packet::add_priv_item (ACE_UINT32 ssrc,
@@ -769,8 +739,6 @@ RTCP_SDES_Packet::add_priv_item (ACE_UINT32 ssrc,
   ACE_OS::memcpy(ip->info_.priv_.data_, data, dataLength);
 }
 
-//==============================================================================
-
 unsigned int
 RTCP_SDES_Packet::packet_size()
 {
@@ -807,8 +775,6 @@ RTCP_SDES_Packet::packet_size()
 
   return size;
 }
-
-//==============================================================================
 
 void
 RTCP_SDES_Packet::build_packet()
@@ -1017,8 +983,6 @@ RTCP_SR_Packet::RTCP_SR_Packet(ACE_UINT32 ssrc,
   this->packet_data_ = 0;
 }
 
-//==============================================================================
-
 RTCP_SR_Packet::RTCP_SR_Packet (char* buffer,
                                 int *len)
                 : RTCP_Packet (buffer)
@@ -1079,8 +1043,6 @@ RTCP_SR_Packet::RTCP_SR_Packet (char* buffer,
   this->packet_data_ = 0;
 }
 
-//==============================================================================
-
 RTCP_SR_Packet::~RTCP_SR_Packet()
 {
   RR_Block *prev;
@@ -1099,8 +1061,6 @@ RTCP_SR_Packet::~RTCP_SR_Packet()
     delete []this->packet_data_;
 }
 
-//==============================================================================
-
 unsigned int RTCP_SR_Packet::packet_size ()
 {
   ACE_UINT16 size  = static_cast<ACE_UINT16> ((2+chd_.count_*6) * 4); // + profile specific extensions ?
@@ -1108,8 +1068,6 @@ unsigned int RTCP_SR_Packet::packet_size ()
 
   return size;
 }
-
-//==============================================================================
 
 void RTCP_SR_Packet::build_packet()
 {

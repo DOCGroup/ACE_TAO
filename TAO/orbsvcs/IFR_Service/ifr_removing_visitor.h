@@ -1,8 +1,6 @@
 /**
- *  @file    ifr_removing_visitor.h
- *
- *  Header file for class ifr_removing_visitor.
- *
+ *  @file ifr_removing_visitor.h
+ *  @brief Header file for class ifr_removing_visitor.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

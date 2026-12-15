@@ -49,8 +49,6 @@ AMI_Manager::shutdown ()
   this->orb_->shutdown (false);
 }
 
-// ****************************************************************
-
 Worker::Worker (ACE_Thread_Manager *thr_mgr,
                 Test::Controller_ptr controller,
                 CORBA::Long milliseconds,
@@ -124,8 +122,6 @@ Worker::svc ()
     }
   return 0;
 }
-
-// ****************************************************************
 
 Controller_Handler::Controller_Handler (TAO_SYNCH_MUTEX *mutex,
                                         int *pending_replies)

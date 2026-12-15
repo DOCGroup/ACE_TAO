@@ -1,8 +1,6 @@
 /**
- *  @file    component_fwd_ch.cpp
- *
- *  Visitor generating code for Component_Fwd node in the client header.
- *
+ *  @file component_fwd_ch.cpp
+ *  @brief Visitor generating code for Component_Fwd node in the client header.
  *  @author Jeff Parsons
  */
 
@@ -16,7 +14,6 @@ be_visitor_component_fwd_ch::be_visitor_component_fwd_ch (
 
 be_visitor_component_fwd_ch::~be_visitor_component_fwd_ch () = default;
 
-// Visit the component_fwd_ch node and its scope.
 int
 be_visitor_component_fwd_ch::visit_component_fwd (be_component_fwd *node)
 {

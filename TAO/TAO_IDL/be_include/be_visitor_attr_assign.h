@@ -1,8 +1,6 @@
 /**
- *  @file    be_visitor_attr_assign.h
- *
- *  Encapsulation of rules for component attribute assignment.
- *
+ *  @file be_visitor_attr_assign.h
+ *  @brief Encapsulation of rules for component attribute assignment.
  *  @author Jeff Parsons
  */
 
@@ -18,9 +16,7 @@ class TAO_OutStream;
 /**
  * @class be_visitor_attr_assign
  *
- * @brief be_visitor_attr_assign
- *
- * Contains overloaded methods that generate assignment
+ * @brief Contains overloaded methods that generate assignment
  * statements in component attribute set operations.
  */
 class be_visitor_attr_assign : public be_visitor_decl

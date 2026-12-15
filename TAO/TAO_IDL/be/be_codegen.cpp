@@ -1,8 +1,6 @@
 /**
- *  @file    be_codegen.cpp
- *
- * Code generation
- *
+ *  @file be_codegen.cpp
+ * @brief Code generation
  *  @author Aniruddha Gokhale
  */
 
@@ -86,7 +84,6 @@ TAO_CodeGen::downcase (std::string const& str)
   return downcase_str;
 }
 
-// Set the client header stream.
 int
 TAO_CodeGen::start_client_header (std::string const &fname)
 {
@@ -284,14 +281,12 @@ TAO_CodeGen::start_client_header (std::string const &fname)
   return 0;
 }
 
-// Get the client header stream.
 TAO_OutStream *
 TAO_CodeGen::client_header ()
 {
   return this->client_header_.get ();
 }
 
-// Set the client stub stream.
 int
 TAO_CodeGen::start_client_stubs (std::string const &fname)
 {
@@ -329,14 +324,12 @@ TAO_CodeGen::start_client_stubs (std::string const &fname)
   return 0;
 }
 
-// Get the client stubs stream.
 TAO_OutStream *
 TAO_CodeGen::client_stubs ()
 {
   return this->client_stubs_.get ();
 }
 
-// Set the client inline stream.
 int
 TAO_CodeGen::start_client_inline (std::string const &fname)
 {
@@ -360,14 +353,12 @@ TAO_CodeGen::start_client_inline (std::string const &fname)
   return 0;
 }
 
-// Get the client inline stream.
 TAO_OutStream *
 TAO_CodeGen::client_inline ()
 {
   return this->client_inline_.get ();
 }
 
-// Set the server header stream.
 int
 TAO_CodeGen::start_server_header (std::string const &fname)
 {
@@ -471,7 +462,6 @@ TAO_CodeGen::start_server_header (std::string const &fname)
   return 0;
 }
 
-// Get the server header stream.
 TAO_OutStream *
 TAO_CodeGen::server_header ()
 {
@@ -528,7 +518,6 @@ TAO_CodeGen::server_template_header ()
   return this->server_template_header_.get ();
 }
 
-// Set the server skeletons stream.
 int
 TAO_CodeGen::start_server_skeletons (std::string const &fname)
 {
@@ -577,7 +566,6 @@ TAO_CodeGen::start_server_skeletons (std::string const &fname)
   return 0;
 }
 
-// Get the server skeletons stream.
 TAO_OutStream *
 TAO_CodeGen::server_skeletons ()
 {
@@ -623,7 +611,6 @@ TAO_CodeGen::start_server_template_skeletons (std::string const &fname)
   return 0;
 }
 
-// Get the server template skeletons stream.
 TAO_OutStream *
 TAO_CodeGen::server_template_skeletons ()
 {
@@ -1437,14 +1424,12 @@ TAO_CodeGen::start_implementation_header (std::string const &fname)
   return 0;
 }
 
-// Get the implementation header stream.
 TAO_OutStream *
 TAO_CodeGen::implementation_header ()
 {
   return this->implementation_header_.get ();
 }
 
-// Set the implementation skeleton stream.
 int
 TAO_CodeGen::start_implementation_skeleton (std::string const &fname)
 {

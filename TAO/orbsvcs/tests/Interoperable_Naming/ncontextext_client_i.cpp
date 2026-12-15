@@ -1,16 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    ncontextext_client_i.cpp
+ *  @file ncontextext_client_i.cpp
  *
- *  This class implements a simple CORBA client which
+ *  @brief This class implements a simple CORBA client which
  *  converts a Name to a string and viceversa, forms a IIOPNAME
  *  url address and can resolve a stringified name.
  *
  *  @author Priyanka Gontla <pgontla@ece.uci.edu>
  */
-//=============================================================================
-
 
 #include "ncontextext_client_i.h"
 #include "tao/debug.h"
@@ -169,7 +165,6 @@ NContextExt_Client_i::run ()
       // Narrow
       Web_Server::Iterator_Factory_var factory =
         Web_Server::Iterator_Factory::_narrow (factory_object.in ());
-
 
       // Create bindings
       CosNaming::BindingIterator_var iter;

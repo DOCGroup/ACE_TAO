@@ -138,9 +138,6 @@ AST_Module::dump (ACE_OSTREAM_TYPE &o)
   this->dump_i (o, "}");
 }
 
-// We actually want to match the LAST module found in
-// the scope being searched not the FIRST one in the
-// list.
 AST_Decl *
 AST_Module::adjust_found (
   bool /*ignore_fwd*/,

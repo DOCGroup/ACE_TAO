@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    File_Manager.h
- *
+ *  @file File_Manager.h
  *  @author Douglas C. Schmidt
  */
-//=============================================================================
-
 
 #ifndef _FILE_MANAGER_H
 #define _FILE_MANAGER_H

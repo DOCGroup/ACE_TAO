@@ -1,8 +1,6 @@
 /**
- *  @file    os_dirent.h
- *
- *  format of directory entries
- *
+ *  @file os_dirent.h
+ *  @brief format of directory entries
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

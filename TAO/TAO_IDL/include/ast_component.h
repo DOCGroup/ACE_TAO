@@ -54,13 +54,11 @@ public:
                                     bool full_def_only,
                                     AST_Decl *&final_parent_decl) override;
 
-  // Cleanup function.
   void destroy () override;
 
   // AST Dumping.
   void dump (ACE_OSTREAM_TYPE &) override;
 
-  // Visiting.
   int ast_accept (ast_visitor *visitor) override;
 
   static AST_Decl::NodeType const NT;

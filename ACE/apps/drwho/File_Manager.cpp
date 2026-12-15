@@ -156,7 +156,7 @@ File_Manager::open_friends_file (char const *filename)
       {
         this->number_of_friends++;
 
-        // Skip consecutive newlines.
+          // Skip consecutive newlines.
         while (cp[-1] == '\n')
           --cp;
       }

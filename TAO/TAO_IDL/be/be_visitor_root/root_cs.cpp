@@ -1,8 +1,6 @@
 /**
- *  @file    root_cs.cpp
- *
- *  Visitor generating code for Root in the client stubs file.
- *
+ *  @file root_cs.cpp
+ *  @brief Visitor generating code for Root in the client stubs file.
  *  @author Aniruddha Gokhale
  */
 

@@ -1,7 +1,7 @@
 /**
- *  @file    tie_ss.h
+ *  @file tie_ss.h
  *
- *  Concrete visitor for the Interface node.
+ *  @brief Concrete visitor for the Interface node.
  *  This one provides the code generation for TIE classes
  *
  *  @author Aniruddha Gokhale
@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_interface_tie_ss
  *
- * @brief be_visitor_interface_tie_ss
- *
- * This is a concrete visitor to generate the server skeleton for operations
+ * @brief This is a concrete visitor to generate the server skeleton for operations
  * of the TIE class
  */
 class be_visitor_interface_tie_ss : public be_visitor_interface

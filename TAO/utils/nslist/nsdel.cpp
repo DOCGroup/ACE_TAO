@@ -1,16 +1,10 @@
-
-//=============================================================================
 /**
- *  @file    nsdel.cpp
- *
- *  Naming Service del utility
- *
+ *  @file nsdel.cpp
+ *  @brief Naming Service del utility
  *  @author  Carlos O'Ryan <coryan@uci.edu>  enhanced Jan 15
  *  @author 2001 Paul Caffrey <denginere@hotmail.com>  redone   Jun 21
  *  @author 2006 Simon Massey <sma@prismtech.com>
  */
-//=============================================================================
-
 
 #include "orbsvcs/CosNamingC.h"
 #include "orbsvcs/Time_Utilities.h"
@@ -24,10 +18,8 @@
 #include "ace/OS_NS_ctype.h"
 #include "ace/Argv_Type_Converter.h"
 
-//============================================================================
 namespace
 {
-  //==========================================================================
   CORBA::Object_ptr
   set_rtt(CORBA::ORB_ptr orb, CORBA::Object_ptr obj, ACE_Time_Value const& rtt)
   {

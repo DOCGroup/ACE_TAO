@@ -1,7 +1,7 @@
 /**
- *  @file    CosLifeCycle.idl
+ *  @file CosLifeCycle.idl
  *
- *  Described in CORBAservices: Common Object Services Specification,
+ *  @brief Described in CORBAservices: Common Object Services Specification,
  *  chapter 6.
  *  The life cycle service description can be downloaded from:
  *    ftp://www.omg.org/pub/docs/formal/97-12-13.pdf

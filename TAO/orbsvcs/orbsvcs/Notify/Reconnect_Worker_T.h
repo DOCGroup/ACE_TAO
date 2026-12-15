@@ -1,10 +1,7 @@
-//=============================================================================
 /**
-*  @file    Reconnect_Worker_T.h
-*
+*  @file Reconnect_Worker_T.h
 *  @author Jonathan Pollack <pollack_j@ociweb.com>
 */
-//=============================================================================
 
 #ifndef RECONNECT_WORKER_H
 #define RECONNECT_WORKER_H
@@ -27,7 +24,6 @@ namespace TAO_Notify
   class Reconnect_Worker : public TAO_ESF_Worker<TOPOOBJ>
   {
   public:
-    /// Constructor
     Reconnect_Worker();
 
     /// Override virtual ESF_Worker method

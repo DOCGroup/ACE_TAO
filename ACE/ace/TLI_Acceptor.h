@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    TLI_Acceptor.h
- *
+ *  @file TLI_Acceptor.h
  *  @author Doug Schmidt
  */
-//=============================================================================
-
 
 #ifndef ACE_TLI_ACCEPTOR_H
 #define ACE_TLI_ACCEPTOR_H

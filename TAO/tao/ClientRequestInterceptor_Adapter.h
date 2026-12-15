@@ -1,15 +1,13 @@
-//=============================================================================
 /**
- *  @file    ClientRequestInterceptor_Adapter.h
+ *  @file ClientRequestInterceptor_Adapter.h
  *
- *   This file an adapter class to simplify the support of
+ *   @brief This file an adapter class to simplify the support of
  *   interceptors.
  *
  *  @author  Nanbor Wang <nanbor@cs.wustl.edu>
  *  @author  Ossama Othman <ossama@uci.edu>
  *  @author  Kirthika Parameswaran  <kirthika@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_CLIENT_REQUEST_INTERCEPTOR_ADAPTER_H
 #define TAO_CLIENT_REQUEST_INTERCEPTOR_ADAPTER_H

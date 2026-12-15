@@ -1,8 +1,6 @@
 /**
- *  @file    FT_NamingManager.idl
- *
- *  This file is part of Fault Tolerant Naming Service.
- *
+ *  @file FT_NamingManager.idl
+ *  @brief This file is part of Fault Tolerant Naming Service.
  *  @author Kevin Stanley <stanleyk@ociweb.com>
  */
 

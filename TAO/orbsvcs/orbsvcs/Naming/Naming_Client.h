@@ -1,15 +1,10 @@
-//=============================================================================
 /**
- *  @file    Naming_Client.h
- *
- *    Implement wrappers useful to Naming Service clients.
- *
+ *  @file Naming_Client.h
+ *    @brief Implement wrappers useful to Naming Service clients.
  *  @author Nagarajan Surendran (naga@cs.wustl.edu)
  *  @author Matt Braun <mjb2@cs.wustl.edu>
  *  @author and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>.
  */
-//=============================================================================
-
 
 #ifndef TAO_NAMING_CLIENT_H
 #define TAO_NAMING_CLIENT_H

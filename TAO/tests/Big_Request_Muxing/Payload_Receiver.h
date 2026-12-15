@@ -6,9 +6,7 @@
 #include "TestS.h"
 
 /// Implement the Test::Payload_Receiver interface
-/**
- * Simply print count how many bytes were received.
- */
+/// Counts received payload messages.
 class Payload_Receiver
   : public virtual POA_Test::Payload_Receiver
 {

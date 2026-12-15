@@ -1,20 +1,16 @@
-//=============================================================================
 /**
- *  @file    Prerun_State_Changes.cpp
+ *  @file Prerun_State_Changes.cpp
  *
- *  Tests the Reactor's ability to handle state changes before
+ *  @brief Tests the Reactor's ability to handle state changes before
  *  getting a chance to run.
  *
  *  @author Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "ace/Reactor.h"
 #include "ace/OS_main.h"
 #include "ace/OS_NS_sys_socket.h"
 #include "ace/Log_Msg.h"
-
 
 /**
  * @class Event_Handler
@@ -40,6 +36,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
 {
   ACE_HANDLE handle = ACE_OS::socket (PF_INET, SOCK_STREAM, 0);
 
+  // The reactor may still own this registration during process teardown.
   Event_Handler *event_handler = new Event_Handler;
 
   int result = ACE_Reactor::instance ()->register_handler (handle,

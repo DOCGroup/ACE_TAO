@@ -1,7 +1,7 @@
 /**
- *  @file    union_cs.h
+ *  @file union_cs.h
  *
- *   Visitor for the Union class.
+ *   @brief Visitor for the Union class.
  *   This one generates code in the client stubs.
  *
  *  @author Aniruddha Gokhale
@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_union_cs
  *
- * @brief be_visitor_union_cs
- *
- * This is a concrete visitor to generate the client stubs for union
+ * @brief This is a concrete visitor to generate the client stubs for union
  */
 class be_visitor_union_cs : public be_visitor_union
 {

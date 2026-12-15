@@ -1,8 +1,6 @@
 /**
- *  @file    home_ex_idl.cpp
- *
- *  Visitor generating code for Homes in the CIAO executor IDL.
- *
+ *  @file home_ex_idl.cpp
+ *  @brief Visitor generating code for Homes in the CIAO executor IDL.
  *  @author Jeff Parsons
  */
 

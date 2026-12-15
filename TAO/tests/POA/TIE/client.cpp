@@ -1,15 +1,8 @@
-
-//=============================================================================
 /**
- *  @file     client.cpp
- *
- *   This is a simple client implementation.
- *
+ *  @file client.cpp
+ *   @brief This is a simple client implementation.
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
-
 #include "ace/streams.h"
 #include "ace/Get_Opt.h"
 #include "ace/Profile_Timer.h"

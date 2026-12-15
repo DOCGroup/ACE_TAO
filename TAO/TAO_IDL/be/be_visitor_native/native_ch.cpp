@@ -1,8 +1,6 @@
 /**
- *  @file    native_ch.cpp
- *
- *  Visitor generating code for Native in the client header
- *
+ *  @file native_ch.cpp
+ *  @brief Visitor generating code for Native in the client header
  *  @author Johnny Willemsen
  */
 
@@ -12,10 +10,8 @@
 
 #include <string>
 
-// ********************************************************************
 // Visitor implementation for the Native type
 // This one for the client header file
-// ********************************************************************
 
 be_visitor_native_ch::be_visitor_native_ch (be_visitor_context *ctx)
   : be_visitor_scope (ctx)

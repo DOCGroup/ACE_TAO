@@ -1,7 +1,7 @@
 /**
- *  @file    be_visitor_component_scope.h
+ *  @file be_visitor_component_scope.h
  *
- *  Base class for visitors that need to visit the scope of a
+ *  @brief Base class for visitors that need to visit the scope of a
  *  component and its ancestors, if any.
  *
  *  @author Jeff Parsons
@@ -19,9 +19,7 @@
 /**
  * @class be_visitor_component_scope
  *
- * @brief be_visitor_component_scope
- *
- * This is an abstract visitor providing a scope visitation
+ * @brief This is an abstract visitor providing a scope visitation
  * method that traverses the base component recursively.
  */
 class be_visitor_component_scope : public be_visitor_scope

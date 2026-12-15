@@ -1,7 +1,7 @@
 /**
- *  @file    cdr_op_cs.h
+ *  @file cdr_op_cs.h
  *
- *  Concrete visitor for valueboxes.
+ *  @brief Concrete visitor for valueboxes.
  *  This one provides code generation for the CDR operators.
  *
  *  @author Gary Maxey
@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_valuebox_cdr_op_cs
  *
- * @brief be_visitor_valuebox_cdr_op_cs
- *
- * This is a concrete visitor for valuebox that generates the CDR operator
+ * @brief This is a concrete visitor for valuebox that generates the CDR operator
  * implementations
  */
 class be_visitor_valuebox_cdr_op_cs : public be_visitor_valuebox

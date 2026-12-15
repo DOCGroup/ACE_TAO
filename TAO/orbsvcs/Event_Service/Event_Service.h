@@ -1,8 +1,6 @@
-// ============================================================================
 /**
  * @file Event_Service.h
- *
- * The TAO event service implementation.
+ * @brief The TAO event service implementation.
  */
 #ifndef EC_EVENT_SERVICE_H
 #define EC_EVENT_SERVICE_H

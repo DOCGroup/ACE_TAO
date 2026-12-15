@@ -1,7 +1,7 @@
 /**
- *  @file    root_cns.h
+ *  @file root_cns.h
  *
- *  Concrete visitor for the Root class
+ *  @brief Concrete visitor for the Root class
  *  This one provides code generation for elements of the Root node in the
  *  CIAO connector impl source.
  *
@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_root_cns
  *
- * @brief be_visitor_root_cns
- *
- * This is a concrete visitor to generate the CIAO connector
+ * @brief This is a concrete visitor to generate the CIAO connector
  * header for root
  */
 class be_visitor_root_cns : public be_visitor_root

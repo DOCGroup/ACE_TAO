@@ -165,7 +165,6 @@ TimeStamp_Protocol_Object::send_frame (char const* buf,
   return 0;
 }
 
-/// end the stream.
 int
 TimeStamp_Protocol_Object::destroy ()
 {

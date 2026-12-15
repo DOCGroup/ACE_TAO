@@ -1,8 +1,6 @@
 /**
- *  @file    constant.h
- *
- *  Visitors for generation of code for Constant
- *
+ *  @file constant.h
+ *  @brief Visitors for generation of code for Constant
  *  @author Aniruddha Gokhale
  */
 

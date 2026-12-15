@@ -1,7 +1,7 @@
 /**
- *  @file    valuetype_init_arglist_ch.h
+ *  @file valuetype_init_arglist_ch.h
  *
- *  Visitor for generating code for OBV factory. This generates the
+ *  @brief Visitor for generating code for OBV factory. This generates the
  *  operation signature.
  *
  *  @author Boris Kolpackov <bosk@ipmce.ru>
@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_valuetype_init_arglist_ch
  *
- * @brief be_visitor_valuetype_init_arglist_ch
- *
- * This is a visitor to generate factory argument list
+ * @brief This is a visitor to generate factory argument list
  */
 class be_visitor_valuetype_init_arglist_ch : public be_visitor_scope
 {

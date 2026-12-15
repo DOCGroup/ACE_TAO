@@ -1,7 +1,7 @@
 /**
- *  @file    root_svs.h
+ *  @file root_svs.h
  *
- *  Concrete visitor for the Root class
+ *  @brief Concrete visitor for the Root class
  *  This one provides code generation for elements of the Root node in the
  *  CIAO servant source.
  *
@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_root_svs
  *
- * @brief be_visitor_root_svs
- *
- * This is a concrete visitor to generate the CIAO servant
+ * @brief This is a concrete visitor to generate the CIAO servant
  * source for root
  */
 class be_visitor_root_svs : public be_visitor_root

@@ -1,15 +1,8 @@
-
-//=============================================================================
 /**
- *  @file     test_i.cpp
- *
- *   This is a simple test servant implementation
- *
+ *  @file test_i.cpp
+ *   @brief This is a simple test servant implementation
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
-
 #include "test_i.h"
 
 Tie_i::Tie_i (CORBA::Long value)

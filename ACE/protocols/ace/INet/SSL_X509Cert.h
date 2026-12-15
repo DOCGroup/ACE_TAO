@@ -1,6 +1,5 @@
 /**
  * @file SSL_X509Cert.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

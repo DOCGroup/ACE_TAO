@@ -1,7 +1,7 @@
 /**
- *  @file    typedef_cs.h
+ *  @file typedef_cs.h
  *
- *  Concrete visitor for the Typedef class
+ *  @brief Concrete visitor for the Typedef class
  *  This provides the code generation for the Typedef class in the client
  *  stubs.
  *
@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_typedef_cs
  *
- * @brief be_visitor_typedef_cs
- *
- * This is a concrete visitor to generate the client source for typedef
+ * @brief This is a concrete visitor to generate the client source for typedef
  */
 class be_visitor_typedef_cs : public be_visitor_typedef
 {

@@ -29,9 +29,6 @@ RT_Endpoint_Selector_Factory::get_selector ()
   return this->rt_invocation_endpoint_selector_;
 }
 
-
-// ****************************************************************
-
 ACE_STATIC_SVC_DEFINE (RT_Endpoint_Selector_Factory,
                        ACE_TEXT ("RT_Endpoint_Selector_Factory"),
                        ACE_SVC_OBJ_T,

@@ -1,8 +1,6 @@
 /**
- *  @file    interface_is.cpp
- *
- *  Visitor generating code for Interfaces in the implementation skeletons file.
- *
+ *  @file interface_is.cpp
+ *  @brief Visitor generating code for Interfaces in the implementation skeletons file.
  *  @author Yamuna Krishnamurthy (yamuna@cs.wustl.edu)
  */
 

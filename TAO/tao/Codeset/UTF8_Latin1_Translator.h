@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    UTF8_Latin1_Translator.h
- *
+ *  @file UTF8_Latin1_Translator.h
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
 
 #ifndef UTF8_LATIN1_TRANSLATOR_H
 #define UTF8_LATIN1_TRANSLATOR_H
@@ -19,8 +16,6 @@
 #include "tao/Codeset/codeset_export.h"
 #include "tao/Versioned_Namespace.h"
 #include "ace/CDR_Stream.h"
-
-// ****************************************************************
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 

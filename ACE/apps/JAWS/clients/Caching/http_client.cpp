@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    http_client.cpp
+ *  @file http_client.cpp
  *
- *  This is a very simple client.  It accepts URLs from a prompt, and
+ *  @brief This is a very simple client.  It accepts URLs from a prompt, and
  *  will try to fetch them.  Also accepts shell escapes.
  *
  *  @author James Hu
  */
-//=============================================================================
-
 
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"

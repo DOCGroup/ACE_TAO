@@ -1,8 +1,6 @@
 /**
- *  @file    be_visitor_xplicit_pre_proc.h
- *
- *  This visitor creates the explicit home interface
- *
+ *  @file be_visitor_xplicit_pre_proc.h
+ *  @brief This visitor creates the explicit home interface
  *  @author Jeff Parsons
  */
 
@@ -14,9 +12,7 @@
 /**
  * @class be_visitor_xplicit_pre_proc
  *
- * @brief be_visitor_xplicit_pre_proc
- *
- * Adds home explicit implied IDL code to the AST.
+ * @brief Adds home explicit implied IDL code to the AST.
  */
 class be_visitor_xplicit_pre_proc : public be_visitor_ccm_pre_proc
 {

@@ -1,6 +1,5 @@
 /**
  *  @file Worker_Task.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -38,7 +37,6 @@ class TAO_Notify_Serv_Export TAO_Notify_Worker_Task : public TAO_Notify_Refcount
 public:
   using Ptr = TAO_Notify_Refcountable_Guard_T< TAO_Notify_Worker_Task >;
 
-  /// Constructor
   TAO_Notify_Worker_Task ();
 
   /// Update QoS Properties.

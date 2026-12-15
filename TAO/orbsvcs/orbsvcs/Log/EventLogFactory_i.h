@@ -1,13 +1,9 @@
-//=============================================================================
 /**
- *  @file   EventLogFactory_i.h
- *
- *  Implementation of the DsEventLogAdmin::EventLogFactory interface.
- *
+ *  @file EventLogFactory_i.h
+ *  @brief Implementation of the DsEventLogAdmin::EventLogFactory interface.
  *  @author Rob Ruff <rruff@scires.com>
  *  @author David A. Hanvey <d.hanvey@qub.ac.uk>
  */
-//=============================================================================
 
 #ifndef TAO_TLS_EVENTLOGFACTORY_I_H
 #define TAO_TLS_EVENTLOGFACTORY_I_H

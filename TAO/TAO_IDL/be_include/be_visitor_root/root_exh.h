@@ -1,7 +1,7 @@
 /**
- *  @file    root_exh.h
+ *  @file root_exh.h
  *
- *  Concrete visitor for the Root class
+ *  @brief Concrete visitor for the Root class
  *  This one provides code generation for elements of the Root node in the
  *  CIAO exec impl header.
  *
@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_root_exh
  *
- * @brief be_visitor_root_exh
- *
- * This is a concrete visitor to generate the CIAO executor
+ * @brief This is a concrete visitor to generate the CIAO executor
  * header for root
  */
 class be_visitor_root_exh : public be_visitor_root

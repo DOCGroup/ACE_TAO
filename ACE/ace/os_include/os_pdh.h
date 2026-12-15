@@ -1,8 +1,6 @@
 /**
- *  @file    os_pdh.h
- *
- *  definitions for the windows pdh API
- *
+ *  @file os_pdh.h
+ *  @brief definitions for the windows pdh API
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

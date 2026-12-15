@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Bug_2434_Regression_Test.cpp
+ *  @file Bug_2434_Regression_Test.cpp
  *
- *    This is a simple test of ACE_Time_Value.  No command line arguments
+ *    @brief This is a simple test of ACE_Time_Value.  No command line arguments
  *    are needed to run the test.
  *
  *  @author Prashant Jain <pjain@cs.wustl.edu> and David Levine <levine@cs.wustl.edu>
  */
-//=============================================================================
 
 // Note, for this test the config.h file *must* come first!
 #include "ace/config-all.h"

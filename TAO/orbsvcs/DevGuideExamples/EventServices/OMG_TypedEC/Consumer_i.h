@@ -4,7 +4,7 @@
 #ifndef _Consumer_i_h_
 #define _Consumer_i_h_
 
-#include "orbsvcs/CosTypedEventCommS.h"// for POA_CosTypedEventComm::TypedPushConsumer
+#include "orbsvcs/CosTypedEventCommS.h" // for POA_CosTypedEventComm::TypedPushConsumer
 
 class Consumer_i
 : public virtual POA_CosTypedEventComm::TypedPushConsumer

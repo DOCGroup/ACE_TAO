@@ -1,8 +1,6 @@
 /**
- *  @file    os_local.h
- *
- *  category macros
- *
+ *  @file os_local.h
+ *  @brief category macros
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

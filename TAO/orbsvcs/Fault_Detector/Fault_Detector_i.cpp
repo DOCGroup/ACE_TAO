@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    Fault_Detector_i.cpp
+ *  @file Fault_Detector_i.cpp
  *
- *  This file is part of Fault Tolerant CORBA.
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  This file implements the Fault_Detector_i class as declared in Fault_Detector_i.h.
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 #include "orbsvcs/Log_Macros.h"
 #include "Fault_Detector_i.h"
 #include "FT_FaultDetectorFactory_i.h"
@@ -19,7 +17,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 // Fault_Detector_i static data
 
 ACE_Time_Value TAO::Fault_Detector_i::sleep_time_(1,0);
-
 
 /////////////////////////////////////////
 // Fault_Detector_i public static methods
@@ -179,7 +176,6 @@ void TAO::Fault_Detector_i::notify()
       ));
   }
 }
-
 
 /////////////////////////////////////////////////////////
 // Fault_Detector_i private static implementation methods

@@ -53,6 +53,7 @@ public:
     // Handles the _is_a call
 
   protected:
+    /// ORB (auto) pointer
     CORBA::ORB_var orb_;
 
     /// Default POA
@@ -85,11 +86,11 @@ public:
     // Returns the default POA for this servant.
 
   protected:
+    /// ORB (auto) pointer
     CORBA::ORB_var orb_;
 
     /// Default POA
     PortableServer::POA_var poa_;
-    // Default POA
 
     Entry common_servant_;
   };

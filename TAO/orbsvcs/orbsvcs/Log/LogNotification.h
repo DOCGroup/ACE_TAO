@@ -1,8 +1,6 @@
 /**
- *  @file   LogNotification.h
- *
- *  Implementation of the DsLogAdmin::LogNotification interface.
- *
+ *  @file LogNotification.h
+ *  @brief Implementation of the DsLogAdmin::LogNotification interface.
  *  @author D A Hanvey <d.hanvey@qub.ac.uk>
  */
 

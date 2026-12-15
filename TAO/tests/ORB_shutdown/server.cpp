@@ -49,7 +49,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_Time_Value tv (10,
                          0);
 
-      // Just run the ORB for a minute..
+      // Just run the ORB for ten seconds.
       orb->run (tv);
 
       ACE_DEBUG ((LM_DEBUG,

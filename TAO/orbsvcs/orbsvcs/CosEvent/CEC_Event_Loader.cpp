@@ -1,8 +1,6 @@
 /**
  * @file CEC_Event_Loader.cpp
- *
  * @brief Loads the Event Service dynamically.
- *
  * @author Priyanka Gontla <pgontla@ece.uci.edu>
  * @author Carlos O'Ryan <coryan@uci.edu>
  * @author Jon Astle <jon@astle45.fsnet.co.uk>
@@ -67,7 +65,6 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
 {
   try
     {
-      // ****************************************************************
 
       // @@ Some ideas for improvement (not that you have to implement
       // them):
@@ -164,8 +161,6 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
             }
         }
 
-      // ***************************************************************
-
       // POA initialization and activation ...
       CORBA::Object_var object =
         orb->resolve_initial_references ("RootPOA");
@@ -174,9 +169,6 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
       PortableServer::POAManager_var poa_manager =
         poa->the_POAManager ();
       poa_manager->activate ();
-
-
-      // ****************************************************************
 
       // Control the event loop
       this->terminate_flag_ = 0;
@@ -228,8 +220,6 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
             }
         }
 
-      // ****************************************************************
-
       this->channel_name_.length (1);
 
       if (this->bind_to_naming_service_)
@@ -262,7 +252,6 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
         {
           // If Typed EC, initialize the IFR, then create and activate the typed event service
 
-          // ****************************************************************
           // IFR initialization
           if (TAO_debug_level >= 10)
             {
@@ -355,8 +344,6 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
                 }
             }
 
-          // ****************************************************************
-
           this->channel_name_.length (1);
 
           if (this->bind_to_naming_service_)
@@ -385,7 +372,6 @@ TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
         }
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 
-      // ****************************************************************
     }
   catch (CORBA::Exception const& ex)
     {

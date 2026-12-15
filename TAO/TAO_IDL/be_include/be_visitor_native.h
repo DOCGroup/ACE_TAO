@@ -1,8 +1,6 @@
 /**
- *  @file    be_visitor_native.h
- *
- *  Concrete visitor for the native class
- *
+ *  @file be_visitor_native.h
+ *  @brief Concrete visitor for the native class
  *  @author Johnny Willemsen
  */
 

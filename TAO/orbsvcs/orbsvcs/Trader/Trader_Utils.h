@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Trader_Utils.h
- *
+ *  @file Trader_Utils.h
  *  @author Seth Widoff <sbw1@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_TRADER_UTILS_H
 #define TAO_TRADER_UTILS_H
@@ -161,7 +157,6 @@ private:
   TAO_Property_Evaluator_By_Name& operator= (TAO_Property_Evaluator_By_Name&&) = delete;
 
   /// The instance of the above mapping for the offer provided in the
-  /// constructor.
   TAO_Lookup_Table table_;
 };
 
@@ -264,75 +259,66 @@ public:
 
   ~TAO_Policies ();
 
+  /// The "search_card" policy indicates to the trader the maximum
+  /// number of offers it should consider when looking for type
+  /// conformance and constraint expression match. The lesser of this
+  /// value and the trader's max_search_card attribute is used by the
+  /// trader. If this policy is not specified, then the value of the
+  /// trader's def_search_card attribute is used.
+
   CORBA::ULong search_card () const;
 
-  // BEGIN SPEC
-  // The "search_card" policy indicates to the trader the maximum
-  // number of offers it should consider when looking for type
-  // conformance and constraint expression match. The lesser of this
-  // value and the trader's max_search_card attribute is used by the
-  // trader. If this policy is not specified, then the value of the
-  // trader's def_search_card attribute is used.
-  // END SPEC
+  /// The "match_card" policy indicates to the trader the maximum
+  /// number of matching offers to which the preference specification
+  /// should be applied. The lesser of this value and the trader's
+  /// max_match_card attribute is used by the trader. If this policy is
+  /// not specified, then the value of the trader's def_match_card
+  /// attribute is used.
 
   CORBA::ULong match_card () const;
 
-  // BEGIN SPEC
-  // The "match_card" policy indicates to the trader the maximum
-  // number of matching offers to which the preference specification
-  // should be applied. The lesser of this value and the trader's
-  // max_match_card attribute is used by the trader. If this policy is
-  // not specified, then the value of the trader's def_match_card
-  // attribute is used.
-  // END SPEC
+  /// The "return_card" policy indicates to the trader the maximum
+  /// number of matching offers to return as a result of this
+  /// query. The lesser of this value and the trader's max_return_card
+  /// attribute is used by the trader. If this policy is not specified,
+  /// then the value of the trader's def_return_card attribute is
+  /// used.
 
   CORBA::ULong return_card () const;
 
-  // BEGIN SPEC
-  // The "return_card" policy indicates to the trader the maximum
-  // number of matching offers to return as a result of this
-  // query. The lesser of this value and the trader's max_return_card
-  // attribute is used by the trader. If this policy is not specified,
-  // then the value of the trader's def_return_card attribute is
-  // used.
-  // END SPEC
-
-  // = Offer consideration policies
+  /// The "use_modifiable_properties" policy indicates whether the
+  /// trader should consider offers which have modifiable properties
+  /// when constructing the set of offers to which type conformance and
+  /// constraint processing should be applied. If the value of this
+  /// policy is TRUE, then such offers will be included; if FALSE, they
+  /// will not. If this policy is not specified, such offers will be
+  /// included.
 
   CORBA::Boolean use_modifiable_properties () const;
 
-  // BEGIN SPEC
-  // The "use_modifiable_properties" policy indicates whether the
-  // trader should consider offers which have modifiable properties
-  // when constructing the set of offers to which type conformance and
-  // constraint processing should be applied. If the value of this
-  // policy is TRUE, then such offers will be included; if FALSE, they
-  // will not. If this policy is not specified, such offers will be
-  // included.
-  // END SPEC
+  /// The "use_dynamic_properties" policy indicates whether the trader
+  /// should consider offers which have dynamic properties when
+  /// constructing the set of offers to which type conformance and
+  /// constraint processing should be applied. If the value of this
+  /// policy is TRUE, then such offers will be included; if FALSE, they
+  /// will not. If this policy is not specified, such offers will be
+  /// included.
 
   CORBA::Boolean use_dynamic_properties () const;
 
-  // BEGIN SPEC
-  // The "use_dynamic_properties" policy indicates whether the trader
-  // should consider offers which have dynamic properties when
-  // constructing the set of offers to which type conformance and
-  // constraint processing should be applied. If the value of this
-  // policy is TRUE, then such offers will be included; if FALSE, they
-  // will not. If this policy is not specified, such offers will be
-  // included.
-  // END SPEC
+  /// The "use_proxy_offers" policy indicates whether the trader should
+  /// consider proxy offers when constructing the set of offers to
+  /// which type conformance and constraint processing should be
+  /// applied. If the value of this policy is TRUE, then such offers
+  /// will be included; if FALSE, they will not. If this policy is not
+  /// specified, such offers will be included.
 
   CORBA::Boolean use_proxy_offers () const;
 
-  // BEGIN SPEC
-  // The "use_proxy_offers" policy indicates whether the trader should
-  // consider proxy offers when constructing the set of offers to
-  // which type conformance and constraint processing should be
-  // applied. If the value of this policy is TRUE, then such offers
-  // will be included; if FALSE, they will not. If this policy is not
-  // specified, such offers will be included.
-  // END SPEC
+  /// The "exact_type_match" policy indicates to the trader whether the
+  /// importer's service type must exactly match an offer's service
+  /// type; if not (and by default), then any offer of a type
+  /// conformant to the importer's service type is considered.
 
   CORBA::Boolean exact_type_match () const;
 
@@ -458,21 +444,20 @@ public:
 
   // = Routines to set policies.
 
+  /// @name Query cardinalities
+  /// @note The specification implies that these limits apply to all offers
+  /// on linked traders. Since a trader cannot return the number of offers it
+  /// searched or matched to the calling trader, limits apply per trader.
+  /// @{
   /// Set the maximum number of offers searched for the query.
   void search_card (CORBA::ULong scard);
 
-  /// Set the maximum number of offers searched for the query.
+  /// Set the maximum number of offers matched for the query.
   void match_card (CORBA::ULong mcard);
 
-  /// Set the maximum number of offers rerturned for the query.
+  /// Set the maximum number of offers returned for the query.
   void return_card (CORBA::ULong rcard);
-
-  // A note about cardinalities: The spec implies that these
-  // cardinalities apply to the global office space, that is, all
-  // offers on all linked traders. However, there's no mechanism for
-  // one trader to return to the calling trader the number of offers
-  // searched or matched. Thus, these cardinalities are applied on a
-  // per-trader basis.
+  /// @}
 
   /// Consider offers with modifiable properties.
   void use_modifiable_properties (CORBA::Boolean mod_props);
@@ -485,7 +470,7 @@ public:
 
   /// Designate a trader at which to begin the query.
   void starting_trader (CosTrading::TraderName const& name); // Copy
-  void starting_trader (CosTrading::TraderName* name); // Own
+  void starting_trader (CosTrading::TraderName* name);
 
   /// Specify under what conditions a federated query is appropriate.
   void link_follow_rule (CosTrading::FollowOption follow_option);
@@ -637,7 +622,6 @@ public:
   /// match_card.
   void matched_offer ();
 
-  // = Return the limits applied.
   /**
    * BEGIN SPEC
    * If any cardinality or other limits were applied by one or more

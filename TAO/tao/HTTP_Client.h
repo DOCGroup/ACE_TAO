@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file    HTTP_Client.h
+ *  @file HTTP_Client.h
  *
- *   This is the HTTP_Client class, which is the API for doing file
+ *   @brief This is the HTTP_Client class, which is the API for doing file
  *   uploads/downloads.
  *
  *  @author Stoyan Paunov
  */
-//=============================================================================
-
 
 #ifndef TAO_HTTP_CLIENT_H
 #define TAO_HTTP_CLIENT_H

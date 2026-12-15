@@ -1,14 +1,10 @@
-//=============================================================================
 /**
- *  @file   Global_Macros.h
- *
+ *  @file Global_Macros.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Jesper S. M|ller<stophph@diku.dk>
  *  @author and a cast of thousands...
- *
- *  This one is split from the famous OS.h
+ *  @brief This one is split from the famous OS.h
  */
-//=============================================================================
 
 #ifndef ACE_GLOBAL_MACROS_H
 #define ACE_GLOBAL_MACROS_H
@@ -64,8 +60,6 @@
 // noexcept(false) specification to specify that the operation can
 // throw an exception
 #define ACE_NOEXCEPT_FALSE noexcept(false)
-
-// ----------------------------------------------------------------
 
 // FUZZ: disable check_for_ACE_Guard
 
@@ -159,8 +153,6 @@
 #endif /* !ACE_READ_GUARD_RETURN */
 // FUZZ: enable check_for_ACE_Guard
 
-// ----------------------------------------------------------------
-
 #if defined(ACE_UNEXPECTED_RETURNS)
 
 /* Using ACE_UNEXPECTED_RETURNS is ill-advised because, in many cases,
@@ -189,8 +181,6 @@
   } while (0)
 
 #endif
-
-// ----------------------------------------------------------------
 
 # define ACE_DES_NOFREE(POINTER,CLASS) \
    do { \
@@ -381,7 +371,6 @@
             } \
         } \
      while (0)
-/*******************************************************************/
 
 /// Service Objects, i.e., objects dynamically loaded via the service
 /// configurator, must provide a destructor function with the
@@ -535,7 +524,6 @@ static ACE_Static_Svc_##SERVICE_CLASS ace_static_svc_##SERVICE_CLASS;
 
 #define ACE_MAKE_SVC_CONFIG_FACTORY_NAME(VERSIONED_NAMESPACE,SERVICE_CLASS) ACE_MAKE_SVC_CONFIG_FUNCTION_NAME(_make,VERSIONED_NAMESPACE,SERVICE_CLASS)
 #define ACE_MAKE_SVC_CONFIG_GOBBLER_NAME(VERSIONED_NAMESPACE,SERVICE_CLASS) ACE_MAKE_SVC_CONFIG_FUNCTION_NAME(_gobble,VERSIONED_NAMESPACE,SERVICE_CLASS)
-
 
 /// Declare the factory method used to create dynamically loadable
 /// services.

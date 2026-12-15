@@ -1,7 +1,7 @@
 /**
- *  @file    sequence_cs.h
+ *  @file sequence_cs.h
  *
- *  Concrete visitor for the Sequence class
+ *  @brief Concrete visitor for the Sequence class
  *  This one provides code generation for the Sequence node in the client
  *  stubs.
  *
@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_sequence_cs
  *
- * @brief be_visitor_sequence_cs
- *
- * This is a concrete visitor to generate the client stubs for
+ * @brief This is a concrete visitor to generate the client stubs for
  * sequences
  */
 class TAO_OutStream;

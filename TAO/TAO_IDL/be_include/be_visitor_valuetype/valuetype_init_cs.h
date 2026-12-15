@@ -1,10 +1,6 @@
 /**
- *  @file    valuetype_init_cs.h
- *
- *  Concrete visitor for the Valuetype node.
- *  This one provides code generation for valuetype factory
- *  in the (client) source.
- *
+ *  @file valuetype_init_cs.h
+ *  @brief Generates valuetype factory definitions in client stubs.
  *  @author Boris Kolpackov <bosk@ipmce.ru>
  */
 
@@ -14,10 +10,7 @@
 /**
  * @class be_visitor_valuetype_init_cs
  *
- * @brief be_visitor_valuetype_init_cs
- *
- * This is a concrete visitor to generate valuetype factory in
- * the client header
+ * @brief Generates valuetype factory definitions in the client stub.
  */
 class be_visitor_valuetype_init_cs : public be_visitor_valuetype_init
 {

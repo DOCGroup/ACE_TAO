@@ -1,8 +1,6 @@
 /**
- *  @file    operation_ss.cpp
- *
- *  Visitor generating code for Operation in the server skeleton
- *
+ *  @file operation_ss.cpp
+ *  @brief Visitor generating code for Operation in the server skeleton
  *  @author Aniruddha Gokhale
  */
 

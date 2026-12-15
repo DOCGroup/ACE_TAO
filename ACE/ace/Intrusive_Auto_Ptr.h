@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    Intrusive_Auto_Ptr.h
- *
+ *  @file Intrusive_Auto_Ptr.h
  *  @author Iliyan Jeliazkov <iliyan@ociweb.com>
- *
  *  @note Modeled on http://www.boost.org/boost/intrusive_ptr.hpp
  */
-//=============================================================================
 
 #ifndef ACE_INTRUSIVE_AUTO_PTR_H
 #define ACE_INTRUSIVE_AUTO_PTR_H

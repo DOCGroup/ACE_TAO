@@ -1,7 +1,7 @@
 /**
- *  @file    context_svts.cpp
+ *  @file context_svts.cpp
  *
- *  Visitor generating code for a context class in the
+ *  @brief Visitor generating code for a context class in the
  *  servant source.
  *
  *  @author Jeff Parsons

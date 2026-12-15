@@ -697,7 +697,6 @@ TAO::SSLIOP::Connector::ssliop_connect (
               return nullptr;
             }
 
-
           // At this point, the connection has be successfully connected.
           // #REFCOUNT# is one.
           if (TAO_debug_level > 2)

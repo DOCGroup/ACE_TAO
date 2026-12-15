@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    Consumer_Input_Handler.h
- *
- *  Definition of the Callback_Qouter Consumer Client class, Consumer_Input_Handler.
- *
+ *  @file Consumer_Input_Handler.h
+ *  @brief Definition of the Callback_Qouter Consumer Client class, Consumer_Input_Handler.
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef CONSUMER_INPUT_HANDLER_H
 #define CONSUMER_INPUT_HANDLER_H
@@ -73,7 +68,6 @@ enum
   };
 
 protected:
-  /// Destructor.
   ~Consumer_Input_Handler () = default;
 
 private:

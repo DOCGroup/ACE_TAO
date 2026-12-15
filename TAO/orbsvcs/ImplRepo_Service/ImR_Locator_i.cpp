@@ -1834,8 +1834,6 @@ ImR_SyncResponseHandler::wait_for_result ()
   return this->result_._retn();
 }
 
-//---------------------------------------------------------------------------
-
 ImR_Loc_ResponseHandler::ImR_Loc_ResponseHandler
 (Loc_Operation_Id opid,
  ImplementationRepository::AMH_AdministrationResponseHandler_ptr rh)

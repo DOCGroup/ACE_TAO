@@ -1,6 +1,5 @@
 /**
  * @file Auto_Disconnect.inl
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 #include "ace/CORBA_macros.h"

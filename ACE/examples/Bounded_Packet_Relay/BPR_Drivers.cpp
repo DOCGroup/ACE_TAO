@@ -1,7 +1,7 @@
 /**
- *  @file    BPR_Drivers.cpp
+ *  @file BPR_Drivers.cpp
  *
- *  This code builds an abstraction to factor out common code for
+ *  @brief This code builds an abstraction to factor out common code for
  *  the different implementations of the Timer_Queue.
  *
  *  @author Chris Gill <cdgill@cs.wustl.edu> and Douglas C. Schmidt
@@ -13,9 +13,6 @@
 #include "ace/OS_NS_sys_time.h"
 #include "BPR_Drivers.h"
 
-
-// Constructor.
-
 Input_Device_Wrapper_Base::Input_Device_Wrapper_Base (ACE_Thread_Manager *input_task_mgr)
   : ACE_Task_Base (input_task_mgr),
     send_input_msg_cmd_ (nullptr),
@@ -24,8 +21,6 @@ Input_Device_Wrapper_Base::Input_Device_Wrapper_Base (ACE_Thread_Manager *input_
     send_count_ (0)
 {
 }
-
-// Destructor.
 
 Input_Device_Wrapper_Base::~Input_Device_Wrapper_Base () = default;
 
@@ -195,8 +190,6 @@ Bounded_Packet_Relay::Bounded_Packet_Relay (ACE_Thread_Manager *input_task_mgr,
   if (input_task_mgr_ == nullptr)
     input_task_mgr_ = ACE_Thread_Manager::instance ();
 }
-
-// Destructor.
 
 Bounded_Packet_Relay::~Bounded_Packet_Relay ()
 {
@@ -455,7 +448,6 @@ Bounded_Packet_Relay::queue_hwm ()
   return queue_lwm_;
 }
 
-
 // Set high water mark for relay queue.
 
 void
@@ -479,7 +471,6 @@ Bounded_Packet_Relay::queue_lwm (ACE_UINT32 lwm)
 {
   queue_lwm_ = lwm;
 }
-
 
 // Returns string corresponding to current status.
 

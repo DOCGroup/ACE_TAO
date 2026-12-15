@@ -49,7 +49,6 @@ ServerAdmin_i::shutdown ()
   orb->shutdown();
 }
 
-// Implementation skeleton constructor
 ArrayTest_i::ArrayTest_i ()
   :longArray_ (LongArray_alloc()),
    ulongArray_ (ULongArray_alloc()),

@@ -1,7 +1,7 @@
 /**
- *  @file    home_ex_idl.h
+ *  @file home_ex_idl.h
  *
- *  Concrete visitor for the Home node.
+ *  @brief Concrete visitor for the Home node.
  *  Provides code generation for homes in the CIAO executor IDL
  *
  *  @author Jeff Parsons
@@ -15,9 +15,7 @@
 /**
  * @class be_visitor_home_ex_idl
  *
- * @brief be_visitor_home_ex_idl
- *
- * This is a concrete visitor to generate the
+ * @brief This is a concrete visitor to generate the
  * CIAO executor IDL for home.
  */
 class be_visitor_home_ex_idl : public be_visitor_scope

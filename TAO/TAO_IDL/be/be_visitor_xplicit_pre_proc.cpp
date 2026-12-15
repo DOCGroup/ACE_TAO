@@ -1,6 +1,5 @@
 /**
- *  @file   be_visitor_xplicit_pre_proc.cpp
- *
+ *  @file be_visitor_xplicit_pre_proc.cpp
  *  @author Jeff Parsons
  */
 

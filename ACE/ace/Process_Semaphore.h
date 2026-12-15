@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    Process_Semaphore.h
+ *  @file Process_Semaphore.h
  *
- *   Wrapper for Dijkstra style general semaphores that work
+ *   @brief Wrapper for Dijkstra style general semaphores that work
  *   across processes.
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_PROCESS_SEMAPHORE_H
 #define ACE_PROCESS_SEMAPHORE_H
@@ -126,8 +124,6 @@ protected:
   ACE_SV_Semaphore_Complex lock_;
 #endif /* ACE_WIN32 || ACE_HAS_POSIX_SEM */
 };
-
-/*****************************************************************************/
 
 template <class T> class ACE_Malloc_Lock_Adapter_T;
 

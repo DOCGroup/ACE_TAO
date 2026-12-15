@@ -162,13 +162,10 @@ public:
   AST_Interface *ami4ccm_uses () const;
   void ami4ccm_uses (AST_Interface *implied);
 
-  // Cleanup function.
   void destroy () override;
 
-  // AST Dumping.
   void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Visiting.
   int ast_accept (ast_visitor *visitor) override;
 
   static AST_Decl::NodeType const NT;

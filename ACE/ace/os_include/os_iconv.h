@@ -1,8 +1,6 @@
 /**
- *  @file    os_iconv.h
- *
- *  codeset conversion facility
- *
+ *  @file os_iconv.h
+ *  @brief codeset conversion facility
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

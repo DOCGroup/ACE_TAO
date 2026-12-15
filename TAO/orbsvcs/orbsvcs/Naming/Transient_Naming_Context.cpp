@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file   Transient_Naming_Context.cpp
- *
+ *  @file Transient_Naming_Context.cpp
  *  @author Marina Spivak <marina@cs.wustl.edu> and Sergio Flores-Gaitan <sergio@cs.wustl.edu>
  */
-//=============================================================================
 
 #include <memory>
 #include "orbsvcs/Naming/Transient_Naming_Context.h"

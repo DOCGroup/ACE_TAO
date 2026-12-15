@@ -1,8 +1,6 @@
 /**
- *  @file    interface_cs.cpp
- *
- *  Visitor generating code for Interfaces in the client stubs file.
- *
+ *  @file interface_cs.cpp
+ *  @brief Visitor generating code for Interfaces in the client stubs file.
  *  @author Aniruddha Gokhale
  */
 

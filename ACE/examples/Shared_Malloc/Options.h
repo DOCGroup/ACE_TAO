@@ -8,9 +8,11 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
+/// Options singleton.
 class Options
 {
 public:
+  /// Returns the singleton.
   static Options *instance ();
 
   /// Parses the command-line arguments.
@@ -38,8 +40,8 @@ private:
   static Options *instance_;
   // Singleton.
 
+  /// Prints usage information and exits.
   void print_usage_and_die ();
-  // Explain usage and exit.
 
   char program_name_[MAXPATHLEN];
   // Name of the program.

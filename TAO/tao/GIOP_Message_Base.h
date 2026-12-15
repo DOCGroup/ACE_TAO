@@ -1,11 +1,8 @@
-// ===================================================================
 /**
  *  @file GIOP_Message_Base.h
- *
  *  @author Initially Copyrighted by Sun Microsystems Inc., 1994-1995,
  *  @author modified by Balachandran Natarajan <bala@cs.wustl.edu>
  */
-// ===================================================================
 
 #ifndef TAO_GIOP_MESSAGE_BASE_H
 #define TAO_GIOP_MESSAGE_BASE_H
@@ -261,13 +258,15 @@ protected:
    * These attributes are only used when fragmenting outgoing GIOP
    * requests and replies.
    */
-  //@{
+  /// @{
+
   /// Strategy that sends data currently marshaled into this
   /// TAO_OutputCDR stream if necessary.
   TAO_GIOP_Fragmentation_Strategy* fragmentation_strategy_;
 
   /// Buffer where the request is placed.
   TAO_OutputCDR out_stream_;
+  /// @}
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

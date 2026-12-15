@@ -1,7 +1,7 @@
 /**
-*  @file   amh_sh.cpp
+*  @file amh_sh.cpp
 *
-*  Specialized interface visitor for AMH generates code that is
+*  @brief Specialized interface visitor for AMH generates code that is
 *  specific to AMH interfaces.
 *
 *  @author Darrell Brunsch <brunsch@cs.wustl.edu>

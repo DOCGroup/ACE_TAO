@@ -1,7 +1,7 @@
 /**
- *  @file    Semaphore_Test.cpp
+ *  @file Semaphore_Test.cpp
  *
- *  This test verifies the functionality of the @c ACE_Thread_Semaphore
+ *  @brief This test verifies the functionality of the @c ACE_Thread_Semaphore
  *  implementation.
  *
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>

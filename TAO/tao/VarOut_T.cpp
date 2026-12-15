@@ -15,8 +15,6 @@ TAO_Var_Base_T<T>::TAO_Var_Base_T (TAO_Var_Base_T<T> const & p)
 {
 }
 
-// *************************************************************
-
 template<typename T>
 TAO_Fixed_Var_T<T> &
 TAO_Fixed_Var_T<T>::operator= (TAO_Fixed_Var_T<T> const & p)
@@ -47,8 +45,6 @@ TAO_Fixed_Var_T<T>::operator= (T const & p)
 
   return *this;
 }
-
-// *************************************************************
 
 template<typename T>
 TAO_Var_Var_T<T> &

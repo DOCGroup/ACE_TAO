@@ -35,8 +35,6 @@ TAO_CEC_ProxyPushConsumer::supplier (CosEventComm::PushSupplier_ptr supplier)
   this->supplier_i (supplier);
 }
 
-// ****************************************************************
-
 ACE_INLINE bool
 TAO_CEC_ProxyPushConsumer_Guard::locked () const
 {

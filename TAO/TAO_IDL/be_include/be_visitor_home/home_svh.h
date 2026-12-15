@@ -1,7 +1,7 @@
 /**
- *  @file    home_svh.h
+ *  @file home_svh.h
  *
- *  Concrete visitor for the Home node.
+ *  @brief Concrete visitor for the Home node.
  *  This provides for code generation in the servant header
  *
  *  @author Jeff Parsons
@@ -15,9 +15,7 @@
 /**
  * @class be_visitor_home_svh
  *
- * @brief be_visitor_home_svh
- *
- * This is a concrete visitor to generate the servant header for component.
+ * @brief This is a concrete visitor to generate the servant header for component.
  */
 class be_visitor_home_svh : public be_visitor_scope
 {

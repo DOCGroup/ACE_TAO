@@ -1,8 +1,6 @@
 /**
- *  @file    ifr_adding_visitor_exception.h
- *
- *  Header file for class ifr_adding_visitor_exception.
- *
+ *  @file ifr_adding_visitor_exception.h
+ *  @brief Header file for class ifr_adding_visitor_exception.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

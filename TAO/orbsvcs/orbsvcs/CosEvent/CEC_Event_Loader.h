@@ -1,8 +1,6 @@
 /**
  * @file CEC_Event_Loader.h
- *
- * Define a class to dynamically load the COS Event Service.
- *
+ * @brief Define a class to dynamically load the COS Event Service.
  * @author Priyanka Gontla <pgontla@ece.uci.edu>
  */
 
@@ -38,7 +36,6 @@ public:
   /// Constructor
   TAO_CEC_Event_Loader ();
 
-  /// Destructor
   ~TAO_CEC_Event_Loader () override = default;
 
   /// @{

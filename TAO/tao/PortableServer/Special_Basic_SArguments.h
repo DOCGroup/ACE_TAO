@@ -1,6 +1,5 @@
 /**
- *  @file    Special_Basic_SArguments.h
- *
+ *  @file Special_Basic_SArguments.h
  *  @author Jeff Parsons
  *  @author Carlos O'Ryan
  */

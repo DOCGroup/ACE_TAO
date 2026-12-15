@@ -1,7 +1,7 @@
 /**
- *  @file    cdr_op_cs.h
+ *  @file cdr_op_cs.h
  *
- *  The array's own CDR operators are generated in the .i file, but if the
+ *  @brief The array's own CDR operators are generated in the .i file, but if the
  *  array contains an anonymous sequence, those CDR operators will not
  *  get generated on their own, and, since the sequence may contain a
  *  recursive type, they must also be generated in the .cpp file. That is
@@ -16,9 +16,7 @@
 /**
  * @class be_visitor_array_cdr_op_cs
  *
- * @brief be_visitor_array_cdr_op_cs
- *
- * This is a concrete visitor for array that generates the CDR operator
+ * @brief This is a concrete visitor for array that generates the CDR operator
  * implementations for the array's element type, if that type is
  * an anonymous sequence.
  */

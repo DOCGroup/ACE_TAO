@@ -1,6 +1,5 @@
 /**
  *  @file Routing_Slip.h
- *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
 
@@ -92,8 +91,6 @@ public:
   /// \param filter should consumer-based filtering be applied?
   void dispatch (TAO_Notify_ProxySupplier * proxy_supplier, bool filter);
 
-
-  /////////////////////////////////////////
   /// \brief Wait until the event/routing_slip has
   /// been saved at least once.
   void wait_persist ();

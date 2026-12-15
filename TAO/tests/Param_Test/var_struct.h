@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    var_struct.h
- *
- *   Tests variable sized structures
- *
+ *  @file var_struct.h
+ *   @brief Tests variable sized structures
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_VAR_STRUCT_H
 #define PARAM_TEST_VAR_STRUCT_H
@@ -20,7 +14,6 @@
 class Test_Var_Struct
 {
 public:
-  /// ctor
   Test_Var_Struct ();
 
   /// dtor

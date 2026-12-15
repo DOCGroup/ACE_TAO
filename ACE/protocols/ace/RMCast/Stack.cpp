@@ -32,7 +32,6 @@ namespace ACE_RMCast
     out_ = 0;
   }
 
-
   // In_Element
   //
 

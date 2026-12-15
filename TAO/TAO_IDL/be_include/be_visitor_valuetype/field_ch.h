@@ -1,7 +1,7 @@
 /**
- *  @file    field_ch.h
+ *  @file field_ch.h
  *
- *  Visitor generating code for valuetype fields in the valuetype class
+ *  @brief Visitor generating code for valuetype fields in the valuetype class
  *  (header).
  *
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de> derived from be_visitor_union_branch/public_ch.h
@@ -15,9 +15,7 @@
 /**
  * @class be_visitor_valuetype_field_ch
  *
- * @brief be_visitor_field_ch
- *
- * Visitor generating code for valuetype fields in the valuetype class
+ * @brief Visitor generating code for valuetype fields in the valuetype class
  * (header).
  */
 class be_visitor_valuetype_field_ch : public be_visitor_decl

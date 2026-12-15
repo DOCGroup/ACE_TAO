@@ -1,8 +1,6 @@
 /**
- *  @file  struct_typecode.h
- *
- *  Structure TypeCode generation visitor.
- *
+ *  @file struct_typecode.h
+ *  @brief Structure TypeCode generation visitor.
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

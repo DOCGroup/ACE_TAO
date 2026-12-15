@@ -1,5 +1,5 @@
 /// @file UDP.idl
-/// Defines operations to request the current time from another
+/// @brief Defines operations to request the current time from another
 /// machine and shut down the server.
 interface UDP
 {

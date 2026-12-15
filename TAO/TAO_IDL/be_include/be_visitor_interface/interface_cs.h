@@ -1,7 +1,7 @@
 /**
- *  @file    interface_cs.h
+ *  @file interface_cs.h
  *
- *  Concrete visitor for the Interface node.
+ *  @brief Concrete visitor for the Interface node.
  *  This one provides code generation for interfaces in the client stubs.
  *
  *  @author Aniruddha Gokhale
@@ -15,9 +15,7 @@
 /**
  * @class be_visitor_interface_cs
  *
- * @brief be_visitor_interface_cs
- *
- * This is a concrete visitor to generate the client stubs for interface
+ * @brief This is a concrete visitor to generate the client stubs for interface
  */
 class be_visitor_interface_cs : public be_visitor_interface
 {

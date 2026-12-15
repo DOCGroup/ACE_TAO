@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    Monotonic_Task_Test.cpp
+ *  @file Monotonic_Task_Test.cpp
  *
- *    This is a test that verifies the time policy features of the
+ *    @brief This is a test that verifies the time policy features of the
  *    ACE_Task template.
  *    A template instantiation based on the ACE_Monotonic_Time_Policy
  *    is used to demonstrate the ability for making the task message queue
@@ -14,8 +12,6 @@
  *
  *  @author Martin Corino <mcorino@remedy.nl>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/Reactor.h"

@@ -1,7 +1,7 @@
 /**
- *  @file    any_op_cs.h
+ *  @file any_op_cs.h
  *
- *  Concrete visitor for the valuebox node.
+ *  @brief Concrete visitor for the valuebox node.
  *  This one provides code generation for the Any operators
  *
  *  @author Gary Maxey
@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_valuebox_any_op_cs
  *
- * @brief be_visitor_valuebox_any_op_cs
- *
- * This is a concrete visitor for valuebox that generates the Any
+ * @brief This is a concrete visitor for valuebox that generates the Any
  * operator implementations
  */
 class be_visitor_valuebox_any_op_cs : public be_visitor_valuebox

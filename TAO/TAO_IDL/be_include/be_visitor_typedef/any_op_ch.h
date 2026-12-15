@@ -1,7 +1,7 @@
 /**
- *  @file    any_op_ch.h
+ *  @file any_op_ch.h
  *
- *  Concrete visitor for the Typedef class
+ *  @brief Concrete visitor for the Typedef class
  *  This provides the code generation for the Any operators of the Typedef
  *  class in the client header.
  *
@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_typedef_any_op_ch
  *
- * @brief be_visitor_typedef_any_op_ch
- *
- * This is a concrete visitor for typedef that generates the Any operator
+ * @brief This is a concrete visitor for typedef that generates the Any operator
  * declarations and implementations
  */
 class be_visitor_typedef_any_op_ch : public be_visitor_typedef

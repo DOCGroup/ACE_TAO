@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file    Process_Strategy_Test.h
+ *  @file Process_Strategy_Test.h
  *
- *  This file contains the definition of Counting_Service and
+ *  @brief This file contains the definition of Counting_Service and
  *  Options.
  *
  *  @author Doug Schmidt <d.schmidt@vanderbilt.edu> and Kevin Boyle <kboyle@sanwafp.com>
  */
-//=============================================================================
-
 
 #ifndef ACE_TESTS_PROCESS_STRATEGY_TEST_H
 #define ACE_TESTS_PROCESS_STRATEGY_TEST_H
@@ -49,12 +46,14 @@ protected:
   /// Handle the THREAD case.
   virtual int svc ();
 
-  // = Operations corresponding to requests from the client.
+  /// @name Operations corresponding to client requests
+  /// @{
   /// Execute the read operation on the file.
   int read ();
 
   /// Execute the increment operation on the file.
   int inc ();
+  /// @}
 
   // = Hooks called by <Reactor> and <Strategy_Acceptor>.
 
@@ -69,13 +68,11 @@ protected:
 class Process_Strategy : public ACE_Process_Strategy<Counting_Service>
 {
 public:
-  // Constructor
   Process_Strategy (size_t n_processes = 1,
                     ACE_Event_Handler *acceptor = 0,
                     ACE_Reactor * = 0,
                     int flags = 0);
 
-  // Destructor
   ~Process_Strategy ();
 
   // Overwrite the process creation method to include connection
@@ -92,10 +89,8 @@ public:
 class Options : public ACE_Event_Handler
 {
 public:
-  /// Constructor.
   Options ();
 
-  /// Destructor.
   ~Options ();
 
   /// Read command-line arguments and initialize options.
@@ -108,9 +103,11 @@ public:
     THREAD    // Run the test as in separate threads.
   };
 
-  // = Get/set concurrency type.
+  /// @name Get and set the concurrency type
+  /// @{
   Concurrency_Type concurrency_type ();
   void concurrency_type (Concurrency_Type);
+  /// @}
 
   /// Returns the file lock.
   ACE_File_Lock &file_lock ();

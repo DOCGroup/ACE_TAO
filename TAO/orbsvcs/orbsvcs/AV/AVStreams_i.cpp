@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file   AVStreams_i.cpp
- *
+ *  @file AVStreams_i.cpp
  *  @author Sumedh Mungee <sumedh@cs.wustl.edu> Nagarajan Surendran <naga@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include "orbsvcs/Log_Macros.h"
@@ -25,9 +22,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-//------------------------------------------------------------
 // TAO_AV_Qos
-//------------------------------------------------------------
 
 TAO_AV_QoS::TAO_AV_QoS ()
 {
@@ -44,8 +39,6 @@ TAO_AV_QoS::convert (AVStreams::streamQoS &/*network_qos*/)
   return -1;
 }
 
-
-// ----------------------------------------------------------------------
 // AV_Null_MediaCtrl
 // ----------------------------------------------------------------------
 AV_Null_MediaCtrl::AV_Null_MediaCtrl ()
@@ -54,17 +47,12 @@ AV_Null_MediaCtrl::AV_Null_MediaCtrl ()
 
 AV_Null_MediaCtrl::~AV_Null_MediaCtrl () = default;
 
-
-// ----------------------------------------------------------------------
 // TAO_Basic_StreamCtrl
-// ----------------------------------------------------------------------
 
-// Constructor
 TAO_Basic_StreamCtrl::TAO_Basic_StreamCtrl ()
   :flow_count_ (0)
 {
 }
-
 
 // Stop the transfer of data of the stream
 // Empty the_spec means apply operation to all flows
@@ -288,9 +276,7 @@ TAO_Basic_StreamCtrl::set_flow_connection (char const *flow_name,
 
 TAO_Basic_StreamCtrl::~TAO_Basic_StreamCtrl () = default;
 
-// ----------------------------------------------------------------------
 // TAO_Negotiator
-// ----------------------------------------------------------------------
 
 CORBA::Boolean
 TAO_Negotiator::negotiate (AVStreams::Negotiator_ptr /* remote_negotiator */,
@@ -301,9 +287,7 @@ TAO_Negotiator::negotiate (AVStreams::Negotiator_ptr /* remote_negotiator */,
   return 0;
 }
 
-// ----------------------------------------------------------------------
 // MMDevice_Map_Hash_Key
-// ----------------------------------------------------------------------
 
 const int MMDevice_Map_Hash_Key::hash_maximum_ = 10000;
 
@@ -388,9 +372,7 @@ MMDevice_Map_Hash_Key::hash ()  const
   return result;
 }
 
-// ----------------------------------------------------------------------
 // TAO_StreamCtrl
-// ----------------------------------------------------------------------
 
 TAO_StreamCtrl::TAO_StreamCtrl ()
   :mcastconfigif_ (nullptr),
@@ -848,7 +830,6 @@ TAO_StreamCtrl::bind_devs (AVStreams::MMDevice_ptr a_party,
                                        the_qos,
                                        the_flows);
 
-
               // Now connect the streams together. This will
               // establish the connection
               CORBA::Boolean result  =
@@ -1281,9 +1262,7 @@ TAO_StreamCtrl::modify_QoS (AVStreams::streamQoS &new_qos,
   return 1;
 }
 
-// ----------------------------------------------------------------------
 // TAO_MCastConfigIf
-// ----------------------------------------------------------------------
 
 TAO_MCastConfigIf::TAO_MCastConfigIf ()
   :peer_list_iterator_ (peer_list_)
@@ -1412,9 +1391,7 @@ TAO_MCastConfigIf::in_flowSpec (AVStreams::flowSpec const& flow_spec, char const
   return 0;
 }
 
-// ----------------------------------------------------------------------
 // TAO_Base_StreamEndPoint
-// ----------------------------------------------------------------------
 
 TAO_Base_StreamEndPoint::TAO_Base_StreamEndPoint ()
   : protocol_object_set_ (0)
@@ -2336,7 +2313,6 @@ TAO_StreamEndPoint::set_negotiator (AVStreams::Negotiator_ptr new_negotiator)
     }
 }
 
-
 // Sets the public key used for this streamendpoint.
 void
 TAO_StreamEndPoint::set_key (char const *flow_name,
@@ -2404,10 +2380,7 @@ TAO_StreamEndPoint::~TAO_StreamEndPoint ()
     }
 }
 
-
-// ----------------------------------------------------------------------
 // TAO_StreamEndPoint_A
-// ----------------------------------------------------------------------
 
 TAO_StreamEndPoint_A::TAO_StreamEndPoint_A ()
 {
@@ -2605,9 +2578,7 @@ TAO_StreamEndPoint_A::disconnect_leaf (AVStreams::StreamEndPoint_B_ptr /* the_ep
 
 TAO_StreamEndPoint_A::~TAO_StreamEndPoint_A () = default;
 
-// ----------------------------------------------------------------------
 // TAO_StreamEndPoint_B
-// ----------------------------------------------------------------------
 
 TAO_StreamEndPoint_B::TAO_StreamEndPoint_B ()
 {
@@ -2733,9 +2704,7 @@ TAO_StreamEndPoint_B::multiconnect (AVStreams::streamQoS &stream_qos,
 
 TAO_StreamEndPoint_B::~TAO_StreamEndPoint_B () = default;
 
-// ----------------------------------------------------------------------
 // TAO_VDev
-// ----------------------------------------------------------------------
 
 TAO_VDev::TAO_VDev ()
 {
@@ -2907,10 +2876,7 @@ TAO_VDev::modify_QoS (AVStreams::streamQoS &the_qos,
 
 TAO_VDev::~TAO_VDev () = default;
 
-// ----------------------------------------------------------------------
 // TAO_MMDevice
-// ----------------------------------------------------------------------
-
 
 TAO_MMDevice::TAO_MMDevice (TAO_AV_Endpoint_Strategy *endpoint_strategy)
   : endpoint_strategy_ (endpoint_strategy),
@@ -3188,7 +3154,6 @@ TAO_MMDevice::create_B (AVStreams::StreamCtrl_ptr streamctrl,
   return sep_b;
 }
 
-
 // destroys the streamendpoint and the Vdev.
 void
 TAO_MMDevice::destroy (AVStreams::StreamEndPoint_ptr /* the_ep */,
@@ -3254,7 +3219,6 @@ TAO_MMDevice::add_fdev (CORBA::Object_ptr fdev_obj)
       flow_name =
         this->add_fdev_i (fdev.in ());
     }
-
 
   // Add it to the sequence of flowNames supported.
   // put the flowname and the fdev in a hashtable.
@@ -3329,11 +3293,8 @@ TAO_MMDevice::~TAO_MMDevice ()
   delete this->stream_ctrl_;
 }
 
-//------------------------------------------------------------------
 // TAO_FlowConnection
-//------------------------------------------------------------------
 
-// default constructor.
 TAO_FlowConnection::TAO_FlowConnection ()
   :fp_name_ (CORBA::string_dup ("")),
    ip_multicast_ (0),
@@ -3797,9 +3758,7 @@ TAO_FlowConnection::drop (AVStreams::FlowEndPoint_ptr target)
   return 0;
 }
 
-// -----------------------------------------------------------------
 // TAO_FlowEndPoint
-// -----------------------------------------------------------------
 
 //default constructor.
 TAO_FlowEndPoint::TAO_FlowEndPoint ()
@@ -4391,10 +4350,7 @@ TAO_FlowProducer::set_source_id (CORBA::Long source_id)
   this->source_id_ = source_id;
 }
 
-// ------------------------------------------------------------
 // TAO_FlowConsumer
-// ------------------------------------------------------------
-
 
 // default constructor.
 TAO_FlowConsumer::TAO_FlowConsumer ()
@@ -4453,7 +4409,6 @@ TAO_FlowConsumer::connect_to_peer (AVStreams::QoS & the_qos,
                                   use_flow_protocol);
 }
 
-//------------------------------------------------------------
 // TAO_Tokenizer
 //------------------------------------------------------------
 TAO_Tokenizer::TAO_Tokenizer (char const *string, char delimiter)

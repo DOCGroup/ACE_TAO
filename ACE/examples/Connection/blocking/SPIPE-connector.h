@@ -56,14 +56,13 @@ public:
   // Destroy the IPC client.
 
   virtual int svc ();
-  // Run the svc.
 
   virtual int handle_close (ACE_HANDLE, ACE_Reactor_Mask);
   // Report connection errors.
 
 private:
+  /// Parse command-line arguments.
   int parse_args (int argc, ACE_TCHAR *argv[]);
-  // Parse command-line arguments.
 
   int iterations_;
   // Number of times to send a buffer.
@@ -71,6 +70,8 @@ private:
   ACE_TCHAR rendezvous_[MAXPATHLEN + 1];
   // Meeting place for pipe.
 
+  /// Keeps track of when we shut down due to receipt of the SIGINT
+  /// signal.
   ACE_Sig_Adapter done_handler_;
   // Keeps track of when we shut down due to receipt of the SIGINT
   // signal.

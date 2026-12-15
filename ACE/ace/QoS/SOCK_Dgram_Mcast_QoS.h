@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    SOCK_Dgram_Mcast_QoS.h
- *
+ *  @file SOCK_Dgram_Mcast_QoS.h
  *  @author Vishal Kachroo <vishal@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef ACE_SOCK_DGRAM_MCAST_QOS_H
 #define ACE_SOCK_DGRAM_MCAST_QOS_H
@@ -25,11 +21,15 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
  *
  * @brief Defines the member functions for the ACE QoS enabled socket
  * wrapper for UDP/IP multicast.
+ *
+ * @note There is no public @c open() method, so this class cannot be used
+ * until it subscribes to a multicast group. To send without listening,
+ * use @c ACE_SOCK_Dgram or @c ACE_SOCK_CODgram instead.
  */
 class ACE_QoS_Export ACE_SOCK_Dgram_Mcast_QoS : public ACE_SOCK_Dgram_Mcast
 {
 public:
-  /// Ctor, has same defaults as ACE_SOCK_Dgram_Mcast
+  /// Uses the same default options as ACE_SOCK_Dgram_Mcast.
   ACE_SOCK_Dgram_Mcast_QoS (options opts = DEFOPTS);
 
   // Note that there is no public <open> method.  Therefore, this
@@ -45,22 +45,22 @@ public:
    * This is a QoS-enabled method for joining a multicast group, which
    * passes @a qos_params via @c ACE_OS::join_leaf(). The network
    * interface device driver is instructed to accept datagrams with
-   * <mcast_addr> multicast addresses.  If the socket has already been
-   * opened, <subscribe> closes the socket and opens a new socket
-   * bound to the <mcast_addr>. The session object specifies the QoS
+   * @a mcast_addr multicast addresses. If the socket has already been
+   * opened, @c subscribe() closes the socket and opens a new socket
+   * bound to @a mcast_addr. The session object specifies the QoS
    * session that the socket wants to subscribe to. A socket may
    * subscribe to multiple QoS sessions by calling this method multiple
    * times with different session objects.
    *
-   * The <net_if> interface is hardware specific, e.g., use "netstat
-   * -i" to find whether your interface is, such as "le0" or something
-   * else.  If net_if == 0, <subscribe> uses the default mcast
+   * The @a net_if interface is hardware specific, e.g., use "netstat
+   * -i" to find the interface name, such as "le0". If @a net_if is
+   * @c nullptr, @c subscribe() uses the default multicast
    * interface.  Returns: -1 if the call fails.
    *
-   * Note that some platforms, such as pSoS, support only number, not
-   * names, for network interfaces.  For these platforms, just give
-   * these numbers in alphanumeric form and <subscribe> will convert
-   * them into numbers via <ACE_OS::atoi>.
+   * @note Some platforms, such as pSoS, support only number, not
+   * names, for network interfaces. For these platforms, give the numbers
+   * in alphanumeric form and @c subscribe() converts them via
+   * @c ACE_OS::atoi().
    */
   int subscribe (ACE_INET_Addr const &mcast_addr,
                  ACE_QoS_Params const &qos_params,

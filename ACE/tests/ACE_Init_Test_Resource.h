@@ -1,8 +1,6 @@
 /**
- *  @file    ACE_Init_Test_Resource.h
- *
- * Header file for the ACE_INIT_TEST application.
- *
+ *  @file ACE_Init_Test_Resource.h
+ * @brief Header file for the ACE_INIT_TEST application.
  *  @author Steve Huston <shuston@riverace.com>
  */
 

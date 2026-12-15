@@ -1,7 +1,7 @@
 /**
- *  @file    any_op_ch.h
+ *  @file any_op_ch.h
  *
- *  Concrete visitor for the Sequence class
+ *  @brief Concrete visitor for the Sequence class
  *  This one provides code generation for the Any operators for the Sequence
  *  node in the client header.
  *
@@ -14,9 +14,7 @@
 /**
  * @class be_visitor_sequence_any_op_ch
  *
- * @brief be_visitor_sequence_any_op_ch
- *
- * This is a concrete visitor for sequence that generates the Any operator
+ * @brief This is a concrete visitor for sequence that generates the Any operator
  * declarations
  */
 class be_visitor_sequence_any_op_ch : public be_visitor_decl

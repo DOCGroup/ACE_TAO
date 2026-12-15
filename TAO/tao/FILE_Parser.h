@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   FILE_Parser.h
- *
+ *  @file FILE_Parser.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_FILE_PARSER_H
 #define TAO_FILE_PARSER_H

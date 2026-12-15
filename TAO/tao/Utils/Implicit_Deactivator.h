@@ -1,6 +1,5 @@
 /**
  * @file Implicit_Deactivator.h
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
 

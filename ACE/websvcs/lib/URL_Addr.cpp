@@ -145,8 +145,6 @@ ACE_URL_Addr::known_scheme (const ACE_TCHAR *url)
   return 0;
 }
 
-// ****************************************************************
-
 ACE_URL_Addr_Visitor::~ACE_URL_Addr_Visitor () = default;
 
 int
@@ -172,8 +170,6 @@ ACE_URL_Addr_Visitor::visit (ACE_Mailto_Addr*)
 {
   return 0;
 }
-
-// ****************************************************************
 
 ACE_HTTP_Addr::ACE_HTTP_Addr ()
   :  hostname_ (0),
@@ -551,8 +547,6 @@ ACE_HTTP_Addr::accept (ACE_URL_Addr_Visitor *visitor)
   return visitor->visit (this);
 }
 
-// ****************************************************************
-
 ACE_FTP_Addr::ACE_FTP_Addr ()
   :  user_ (0),
      password_ (0),
@@ -790,8 +784,6 @@ ACE_FTP_Addr::accept (ACE_URL_Addr_Visitor* visitor)
 {
   return visitor->visit (this);
 }
-
-// ****************************************************************
 
 ACE_Mailto_Addr::ACE_Mailto_Addr ()
   :  user_ (0),

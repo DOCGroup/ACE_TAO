@@ -1,16 +1,12 @@
 /**
- *  @file    sequence_cs.cpp
- *
- *  Visitor generating code for Sequences in the client stubs file
- *
+ *  @file sequence_cs.cpp
+ *  @brief Visitor generating code for Sequences in the client stubs file
  *  @author Aniruddha Gokhale
  */
 
 #include "sequence.h"
 
-// ************************************************************
 // Root visitor for client stub class
-// ************************************************************
 
 be_visitor_sequence_cs::be_visitor_sequence_cs (be_visitor_context *ctx)
   : be_visitor_decl (ctx)

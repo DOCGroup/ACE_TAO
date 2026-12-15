@@ -2,9 +2,7 @@
 #define valuetype_traits_base_hpp
 /**
  * @file
- *
  * @brief Base class for the valuetype traits.
- *
  * @author Carlos O'Ryan
  */
 

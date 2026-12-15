@@ -1,8 +1,6 @@
 /**
- *  @file    cdr_op_ch.cpp
- *
- *  Visitor generating CDR operator declarator for union_branch in the client header
- *
+ *  @file cdr_op_ch.cpp
+ *  @brief Visitor generating CDR operator declarator for union_branch in the client header
  *  @author Aniruddha Gokhale
  */
 
@@ -43,8 +41,6 @@ be_visitor_union_branch_cdr_op_ch::visit_union_branch (be_union_branch *node)
 
   return 0;
 }
-
-// Visit operations on all possible data types that a union_branch can be.
 
 int
 be_visitor_union_branch_cdr_op_ch::visit_array (be_array *node)

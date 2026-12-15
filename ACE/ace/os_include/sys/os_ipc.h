@@ -1,8 +1,6 @@
 /**
- *  @file    os_ipc.h
- *
- *  XSI interprocess communication access structure
- *
+ *  @file os_ipc.h
+ *  @brief XSI interprocess communication access structure
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

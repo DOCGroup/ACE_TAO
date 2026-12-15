@@ -1,23 +1,18 @@
 /**
- *  @file    structure_ci.cpp
- *
- *  Visitor generating code for Structure in the inline file.
- *
+ *  @file structure_ci.cpp
+ *  @brief Visitor generating code for Structure in the inline file.
  *  @author Aniruddha Gokhale
  */
 
 #include "structure.h"
 
-// ******************************************************
 // for client inline
-// ******************************************************
 
 be_visitor_structure_ci::be_visitor_structure_ci (be_visitor_context *ctx)
   : be_visitor_structure (ctx)
 {
 }
 
-// visit the Structure node and its scope
 int be_visitor_structure_ci::visit_structure (be_structure *node)
 {
   if (node->cli_inline_gen () || node->imported ())

@@ -1,16 +1,10 @@
 /**
- *  @file    public_ch.cpp
- *
- *  Visitor generating code for Union_branch in the public part.
- *
+ *  @file public_ch.cpp
+ *  @brief Generates public union branch declarations in the client header.
  *  @author Aniruddha Gokhale
  */
 
 #include "union_branch.h"
-
-// **********************************************
-//  Visitor for union_branch in the client header file.
-// **********************************************
 
 be_visitor_union_branch_public_ch::be_visitor_union_branch_public_ch (
     be_visitor_context *ctx
@@ -49,8 +43,6 @@ be_visitor_union_branch_public_ch::visit_union_branch (be_union_branch *node)
 
   return 0;
 }
-
-// Visit operations on all possible data types  that a union_branch can be.
 
 int
 be_visitor_union_branch_public_ch::visit_array (be_array *node)

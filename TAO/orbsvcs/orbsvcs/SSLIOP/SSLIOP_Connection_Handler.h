@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    SSLIOP_Connection_Handler.h
- *
+ *  @file SSLIOP_Connection_Handler.h
  *  @author  Carlos O'Ryan <coryan@uci.edu>
  *  @author  Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SSLIOP_CONNECTION_HANDLER_H
 #define TAO_SSLIOP_CONNECTION_HANDLER_H
@@ -53,7 +49,6 @@ namespace TAO
       /// Constructor.
       Connection_Handler (TAO_ORB_Core *orb_core);
 
-      /// Destructor.
       ~Connection_Handler () override;
 
       /**
@@ -118,8 +113,6 @@ namespace TAO
       /// access to the low-level management methods).
       TAO::SSLIOP::Current_var current_;
     };
-
-    // ****************************************************************
 
     /**
      * @class State_Guard

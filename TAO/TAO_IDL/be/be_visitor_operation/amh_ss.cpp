@@ -1,8 +1,6 @@
 /**
-*  @file   amh_ss.cpp
-*
-*  Creates code for AMH operations.
-*
+*  @file amh_ss.cpp
+*  @brief Creates code for AMH operations.
 *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
 */
 

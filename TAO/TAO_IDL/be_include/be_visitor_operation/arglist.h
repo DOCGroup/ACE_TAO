@@ -1,7 +1,7 @@
 /**
- *  @file    arglist.h
+ *  @file arglist.h
  *
- *  Visitor for generating code for IDL operations. This generates the
+ *  @brief Visitor for generating code for IDL operations. This generates the
  *  operation signature.
  *
  *  @author Aniruddha Gokhale
@@ -10,16 +10,12 @@
 #ifndef _BE_VISITOR_OPERATION_ARGLIST_H_
 #define _BE_VISITOR_OPERATION_ARGLIST_H_
 
-// ******************************************************************************
 // Operation visitor for argument list - generates parameters in the signature
-// ******************************************************************************
 
 /**
  * @class be_visitor_operation_arglist
  *
- * @brief be_visitor_operaion_arglist
- *
- * This is a visitor to generate operation argument list
+ * @brief This is a visitor to generate operation argument list
  */
 class be_visitor_operation_arglist : public be_visitor_operation
 {

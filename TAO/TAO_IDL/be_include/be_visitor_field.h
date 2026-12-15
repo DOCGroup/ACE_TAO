@@ -1,8 +1,6 @@
 /**
- *  @file    be_visitor_field.h
- *
- *  Concrete visitor for the base "BE_Field" node
- *
+ *  @file be_visitor_field.h
+ *  @brief Concrete visitor for the base "BE_Field" node
  *  @author Aniruddha Gokhale
  */
 

@@ -1,6 +1,5 @@
 /**
- *  @file    Obstack.h
- *
+ *  @file Obstack.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

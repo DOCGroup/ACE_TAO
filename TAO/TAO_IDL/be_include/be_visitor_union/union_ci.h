@@ -1,7 +1,7 @@
 /**
- *  @file    union_ci.h
+ *  @file union_ci.h
  *
- *   Visitor for the Union class.
+ *   @brief Visitor for the Union class.
  *   This one generates code in the client inline file.
  *
  *  @author Aniruddha Gokhale
@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_union_ci
  *
- * @brief be_visitor_union_ci
- *
- * This is a concrete visitor to generate the client inline for union
+ * @brief This is a concrete visitor to generate the client inline for union
  */
 class be_visitor_union_ci : public be_visitor_union
 {

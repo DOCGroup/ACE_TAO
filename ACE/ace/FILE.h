@@ -1,6 +1,5 @@
 /**
- *  @file    FILE.h
- *
+ *  @file FILE.h
  *  @author Gerhard Lenzer
  */
 

@@ -1,8 +1,6 @@
 /**
- *  @file    operation_sh.cpp
- *
- *  Visitor generating code for Operation in the server header
- *
+ *  @file operation_sh.cpp
+ *  @brief Visitor generating code for Operation in the server header
  *  @author Aniruddha Gokhale
  */
 

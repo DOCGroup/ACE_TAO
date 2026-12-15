@@ -1,8 +1,6 @@
 /**
- *  @file    be_visitor_component.h
- *
- *  Concrete visitors for the Component class
- *
+ *  @file be_visitor_component.h
+ *  @brief Concrete visitors for the Component class
  *  @author Jeff Parsons
  */
 

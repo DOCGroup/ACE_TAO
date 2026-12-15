@@ -1,7 +1,7 @@
 /**
- *  @file    facet_ami_exs.h
+ *  @file facet_ami_exs.h
  *
- *  This provides code generation for facets in the AMI connector
+ *  @brief This provides code generation for facets in the AMI connector
  *  impl source
  *
  *  @author Jeff Parsons

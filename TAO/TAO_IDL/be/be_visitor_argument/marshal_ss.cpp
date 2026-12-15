@@ -1,7 +1,7 @@
 /**
- *  @file    marshal_ss.cpp
+ *  @file marshal_ss.cpp
  *
- *  Visitor that generates code that passes the argument variable to the
+ *  @brief Visitor that generates code that passes the argument variable to the
  *  marshal operations.
  *
  *  @author Aniruddha Gokhale
@@ -9,10 +9,8 @@
 
 #include "argument.h"
 
-// ************************************************************************
 // Visitor to generate code for passing argument to the marshal/demarshal
 // routines
-// ************************************************************************
 
 be_visitor_args_marshal_ss::
 be_visitor_args_marshal_ss (be_visitor_context *ctx)

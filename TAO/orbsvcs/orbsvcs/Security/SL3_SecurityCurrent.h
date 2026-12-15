@@ -1,11 +1,7 @@
-//=============================================================================
 /**
  * @file SL3_SecurityCurrent.h
- *
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SL3_SECURITY_CURRENT_H
 #define TAO_SL3_SECURITY_CURRENT_H
@@ -77,7 +73,6 @@ namespace TAO
       size_t tss_slot () const;
 
     protected:
-      /// Destructor
       /**
        * Protected destructor to enforce proper memory management
        * through the reference counting mechanism.

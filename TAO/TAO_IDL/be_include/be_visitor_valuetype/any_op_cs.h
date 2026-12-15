@@ -1,7 +1,7 @@
 /**
- *  @file    any_op_cs.h
+ *  @file any_op_cs.h
  *
- *  Concrete visitor for the valuetype node.
+ *  @brief Concrete visitor for the valuetype node.
  *  This one provides code generation for the Any operators
  *
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
@@ -13,9 +13,7 @@
 /**
  * @class be_visitor_valuetype_any_op_cs
  *
- * @brief be_visitor_valuetype_any_op_cs
- *
- * This is a concrete visitor for valuetype that generates the Any
+ * @brief This is a concrete visitor for valuetype that generates the Any
  * operator implementations
  */
 class be_visitor_valuetype_any_op_cs : public be_visitor_valuetype

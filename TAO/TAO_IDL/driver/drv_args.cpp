@@ -173,7 +173,6 @@ DRV_usage ()
   idl_global->parse_args_exit (1); \
   return;
 
-// Parse arguments on command line
 void
 DRV_parse_args (long ac, char **av)
 {

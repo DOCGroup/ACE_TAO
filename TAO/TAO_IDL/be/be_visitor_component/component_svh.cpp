@@ -1,8 +1,6 @@
 /**
- *  @file    component_svh.cpp
- *
- *  Visitor generating code for Components in the servant header.
- *
+ *  @file component_svh.cpp
+ *  @brief Visitor generating code for Components in the servant header.
  *  @author Jeff Parsons
  */
 

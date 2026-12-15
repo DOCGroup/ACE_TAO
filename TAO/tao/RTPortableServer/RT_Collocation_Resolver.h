@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    RT_Collocation_Resolver.h
- *
+ *  @file RT_Collocation_Resolver.h
  *  @author  Irfan Pyarali
  */
-// ===================================================================
 
 #ifndef TAO_RT_COLLOCATION_RESOLVER_H
 #define TAO_RT_COLLOCATION_RESOLVER_H

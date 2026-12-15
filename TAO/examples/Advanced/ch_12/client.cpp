@@ -1,15 +1,10 @@
-
-//=============================================================================
 /**
- *  @file    client.cpp
- *
+ *  @file client.cpp
  *  @author Source code used in TAO has been modified and adapted from thecode provided in the book
  *  @author "Advanced CORBA Programming with C++"by Michi Henning and Steve Vinoski. Copyright1999. Addison-Wesley
  *  @author Reading
  *  @author MA.  Used with permission ofAddison-Wesley.Modified for TAO by Mike Moran <mm4@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "CCSC.h"        // ORB-specific
 #include <ace/streams.h>

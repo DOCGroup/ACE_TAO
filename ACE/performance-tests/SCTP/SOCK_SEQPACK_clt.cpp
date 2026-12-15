@@ -63,7 +63,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
     return 1;
   }
 
-
   // Create the address that we want the client to connect to
   ACE_INET_Addr serverAddr(Options_Manager::server_port,
                            Options_Manager::server_host);
@@ -258,7 +257,6 @@ ACE_SCTP::HIST runUnmarshalledOctetTest(ACE_CDR::Octet *buf, size_t seqLen, ACE_
        static_cast<double> (ACE_UINT64_DBLCAST_ADAPTER(startTime)))
 
       / microsec_clock_scale_factor;
-
 
     // record the message latency in the histogram
     ACE_SCTP::record(messageLatency_usec, aceStream_hist);

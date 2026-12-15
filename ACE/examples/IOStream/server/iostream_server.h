@@ -24,14 +24,6 @@ using ACE_SOCK_IOStream = ACE_IOStream<ACE_SOCK_Stream>;
  * uses the iostream characteristics of its peer.
  */
 class Handler : public ACE_Svc_Handler<ACE_SOCK_IOStream, ACE_NULL_SYNCH>
-  // = TITLE
-  //     Extend the <ACE_Svc_Handler> template to do our bidding.
-  //
-  // = DESCRIPTION
-  //     Create an <ACE_Svc_Handler> object based on our
-  //     iostream/SOCK_Stream hybrid.  All of this is fairly standard
-  //     until we get to the <handle_input> where we begin using the
-  //     iostream characteristics of the peer.
 {
 public:
   Handler ();

@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    Wchar_IBM1047_ISO8859_Translator.h
+ *  @file Wchar_IBM1047_ISO8859_Translator.h
  *
- *  Declares the arrays required to convert between IBM1047 (aka EBCDIC)  and ISO8859 (aka
+ *  @brief Declares the arrays required to convert between IBM1047 (aka EBCDIC)  and ISO8859 (aka
  *  Latin/1).
  *
  *  @author Jim Rogers (jrogers@viasoft.com)
  */
-//=============================================================================
 
 #ifndef WCHAR_IBM1047_ISO8859_TRANSLATOR_H
 #define WCHAR_IBM1047_ISO8859_TRANSLATOR_H
@@ -24,8 +22,6 @@
 
 extern IBM1047_ISO8859_Export ACE_CDR::WChar Wchar_to_IBM1047[257];
 extern IBM1047_ISO8859_Export ACE_CDR::WChar Wchar_from_IBM1047[257];
-
-// ****************************************************************
 
 /**
  * @class WIBM1047_ISO8859

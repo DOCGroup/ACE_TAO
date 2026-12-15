@@ -24,20 +24,19 @@ public:
                   long interval,
                   size_t n_threads,
                   size_t max_iterations);
-  // Constructor.
 
   Thread_Handler (size_t id,
                   size_t max_iterations);
 
   ~Thread_Handler () override;
-  // Destructor.
 
   int handle_signal (int signum, siginfo_t * = nullptr, ucontext_t * = nullptr) override;
-  // Handle signals.
 
+  /// Prints data from the main thread.
   int handle_exception (ACE_HANDLE) override;
   // Print data from main thread.
 
+  /// Prints data from the main thread.
   int handle_output (ACE_HANDLE) override;
   // Print data from main thread.
 
@@ -45,16 +44,18 @@ public:
                               void const *) override;
   // Handle timeout events in the main thread.
 
+  /// Handles general notification messages to the Reactor.
   int handle_input (ACE_HANDLE) override;
 
   /// Performs notifications.
   virtual int notify (ACE_Time_Value *tv = nullptr);
-  // Perform notifications.
 
+  /// Handles I/O events in a separate thread.
   virtual int svc ();
   // Handle I/O events in a separate threads.
 
 private:
+  /// Bridges the C thread API to the C++ thread entry point.
   static void *svc_run (void *);
   // Glues C++ to C thread library functions.
 
@@ -63,15 +64,17 @@ private:
 
   size_t iterations_;
 
+  /// Shutdown flag.
   static sig_atomic_t shutdown_;
-  // Shutting down.
 
-  // = Timing variables.
-  // Delay factor for timer-driven I/O.
+  /// @name Timing variables
+  /// @{
+  /// Delay factor for timer-driven I/O.
   static ACE_Time_Value delay_;
 
-  // Interval factor for Event_Handler timer.
+  /// Interval factor for the Event_Handler timer.
   static ACE_Time_Value interval_;
+  /// @}
 };
 
 // Shutdown flag.

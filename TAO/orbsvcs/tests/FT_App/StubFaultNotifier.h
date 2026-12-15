@@ -27,14 +27,8 @@ class  StubFaultNotifier : public virtual POA_FT::FaultNotifier
   //////////////////////
   // non-CORBA interface
 public:
-  /**
-   * Default constructor.
-   */
   StubFaultNotifier ();
 
-  /**
-   * Virtual destructor.
-   */
   virtual ~StubFaultNotifier ();
 
   /**
@@ -68,7 +62,6 @@ public:
 ::PortableServer::POA_ptr _default_POA ();
 
   PortableServer::ObjectId objectId()const;
-
 
   /**
    * Clean house for process shut down.

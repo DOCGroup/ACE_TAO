@@ -1,15 +1,12 @@
-//=============================================================================
 /**
- *  @file    Removals.cpp
+ *  @file Removals.cpp
  *
- *  Tests the Reactor's ability to handle simultaneous events.  If
+ *  @brief Tests the Reactor's ability to handle simultaneous events.  If
  *  you pass anything on the command-line, then each handler
  *  requests to be removed from the Reactor after each event.
  *
  *  @author Tim Harrison Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "ace/OS_main.h"
 
@@ -18,7 +15,6 @@
 #include "ace/Reactor.h"
 #include "ace/Service_Config.h"
 #include "ace/Event.h"
-
 
 /**
  * @class Event_Handler

@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Framework_Component_T.h
- *
+ *  @file Framework_Component_T.h
  *  @author Don Hinton <dhinton@ieee.org>
  */
-//=============================================================================
 
 #ifndef ACE_FRAMEWORK_COMPONENT_T_H
 #define ACE_FRAMEWORK_COMPONENT_T_H
@@ -37,7 +34,6 @@ public:
   /// Constructor.
   ACE_Framework_Component_T (Concrete *concrete);
 
-  /// Destructor.
   ~ACE_Framework_Component_T () override;
 
   /// Close the contained singleton.

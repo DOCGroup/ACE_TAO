@@ -1,11 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    test_mutex.cpp
- *
+ *  @file test_mutex.cpp
  *  @author Tim Harrison
  */
-//=============================================================================
 
 #include "ace/Get_Opt.h"
 #include "ace/Local_Tokens.h"
@@ -47,8 +43,6 @@ run_test (void *)
           ACE_ERROR ((LM_ERROR, "(%t) %p release failed\n","test_mutex"));
           return (void *) -1;
         }
-
-//      mutex->release ();
     }
 
   return 0;
@@ -76,7 +70,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
           server_port = ACE_OS::atoi (get_opt.opt_arg ());
           remote_mutexes = 1;
           break;
-        case 'n':  // specify the port on which the server is running
+        case 'n':
           iterations = ACE_OS::atoi (get_opt.opt_arg ());
           break;
         case 'u':

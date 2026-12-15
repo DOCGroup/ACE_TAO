@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    URL_Visitor.h
- *
+ *  @file URL_Visitor.h
  *  @author Douglas C.Schmidt <d.schmidt@vanderbilt.edu> Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef _URL_VISITOR_H
 #define _URL_VISITOR_H
@@ -63,7 +59,6 @@ protected:
 class HTTP_Header_Processing_Strategy : public URL_Processing_Strategy
 {
 public:
-  /// Constructor.
   HTTP_Header_Processing_Strategy (URL &,
                                    URL_Iterator &);
 
@@ -82,7 +77,6 @@ public:
 class HTML_Body_Validation_Strategy : public URL_Processing_Strategy
 {
 public:
-  /// Constructor.
   HTML_Body_Validation_Strategy (URL &,
                                  URL_Iterator &,
                                  URL_Validation_Visitor &);
@@ -109,7 +103,6 @@ private:
 class URL_Download_Strategy : public URL_Processing_Strategy
 {
 public:
-  /// Constructor.
   URL_Download_Strategy (URL &,
                          URL_Iterator &);
 
@@ -127,7 +120,6 @@ class URL_Visitation_Strategy_Factory
 public:
   URL_Visitation_Strategy_Factory (URL *);
 
-  /// Destructor.
   virtual ~URL_Visitation_Strategy_Factory ();
 
   /// @name Factory methods
@@ -191,7 +183,6 @@ public:
 class URL_Validation_Visitation_Strategy_Factory : public URL_Visitation_Strategy_Factory
 {
 public:
-  /// Constructor.
   URL_Validation_Visitation_Strategy_Factory (URL *,
                                               URL_Validation_Visitor &);
 
@@ -330,7 +321,6 @@ protected:
   CACHING_STRATEGY caching_strategy_;
 };
 
-
 /**
  * @class URL_Download_Visitor
  *
@@ -361,7 +351,7 @@ protected:
 };
 
 /**
- * @class Auto_Destroyer
+ * @class Destroy_Deleter
  *
  * @brief Simple class that ensures the @c destroy method is called on our
  * <URL_*> objects when they go out of scope.

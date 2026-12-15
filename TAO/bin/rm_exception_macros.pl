@@ -2,7 +2,6 @@ eval '(exit $?0)' && eval 'exec perl -w -S $0 ${1+"$@"}'
     & eval 'exec perl -w -S $0 $argv:q'
     if 0;
 
-# ******************************************************************
 #      Author: Chad Elliott
 #        Date: 1/24/2007
 # Description: This script attempts to remove the ACE related exception
@@ -10,19 +9,14 @@ eval '(exit $?0)' && eval 'exec perl -w -S $0 ${1+"$@"}'
 #              is not perfect, but does handle a large number of cases.
 #              You may need to hand edit files after running this
 #              script.
-# ******************************************************************
 
-# ******************************************************************
 # Pragma Section
-# ******************************************************************
 
 use strict;
 use FileHandle;
 use File::Basename;
 
-# ******************************************************************
 # Data Section
-# ******************************************************************
 
 my(%macros) = ('ACE_ENV_TYPE'                  => 'CORBA::Environment',
                'ACE_TRY_ENV'                   => '_ACE_CORBA_Environment_variable',
@@ -59,9 +53,7 @@ my(%macros) = ('ACE_ENV_TYPE'                  => 'CORBA::Environment',
               );
 my(@keys)   = sort { length($b) <=> length($a) } keys %macros;
 
-# ******************************************************************
 # Subroutine Section
-# ******************************************************************
 
 sub process_file {
   my($file)   = shift;
@@ -286,9 +278,7 @@ sub usageAndExit {
   exit(0);
 }
 
-# ******************************************************************
 # Main Section
-# ******************************************************************
 
 my($status) = 0;
 

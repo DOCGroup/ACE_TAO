@@ -1,8 +1,6 @@
 /**
- *  @file    PrimitiveDef_i.h
- *
- *  PrimitiveDef servant class.
- *
+ *  @file PrimitiveDef_i.h
+ *  @brief PrimitiveDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

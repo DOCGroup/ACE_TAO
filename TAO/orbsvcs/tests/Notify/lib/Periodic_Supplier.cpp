@@ -259,7 +259,7 @@ TAO_Notify_Tests_Periodic_Supplier::handle_svc ()
           this->total_deadlines_missed_ += missed;
 
           /* Start -- "Immediate run if last call missed deadline" */
-          if (missed > 0) // if we missed
+          if (missed > 0)
             continue;
 
           long sleep_time = period_ - elapsed_microseconds;

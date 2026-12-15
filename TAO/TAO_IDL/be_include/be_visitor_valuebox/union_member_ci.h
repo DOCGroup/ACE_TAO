@@ -1,7 +1,7 @@
 /**
- *  @file    union_member_ci.h
+ *  @file union_member_ci.h
  *
- *   Visitor for the Valuebox class.
+ *   @brief Visitor for the Valuebox class.
  *   This one generates code for accessor and modifier functions of
  *   union members.
  *
@@ -16,9 +16,7 @@
 /**
  * @class be_visitor_valuebox_union_member_ci
  *
- * @brief be_visitor_valuebox_union_member_ci
- *
- * This visitor is used to generate the accessors and modifiers
+ * @brief This visitor is used to generate the accessors and modifiers
  * for valuebox union members.
  */
 class be_visitor_valuebox_union_member_ci : public be_visitor_decl

@@ -1,7 +1,7 @@
 /**
- *  @file    context_ex_idl.h
+ *  @file context_ex_idl.h
  *
- *  Provides code generation for the context class
+ *  @brief Provides code generation for the context class
  *  in the CIAO executor IDL.
  *
  *  @author Jeff Parsons

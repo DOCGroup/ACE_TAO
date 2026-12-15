@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Task_Ex_T.h
- *
+ *  @file Task_Ex_T.h
  *  @author Kobi Cohen-Arazi <kobi-co@barak-online.net>
  */
-//=============================================================================
 
 #ifndef ACE_TASK_EX_T_H
 #define ACE_TASK_EX_T_H

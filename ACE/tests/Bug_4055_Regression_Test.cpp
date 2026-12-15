@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Bug_4055_Regression_Test.cpp
- *
+ *  @file Bug_4055_Regression_Test.cpp
  *  @author Johnny Willemsen  (jwillemsen@remedy.nl)
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/Reactor.h"

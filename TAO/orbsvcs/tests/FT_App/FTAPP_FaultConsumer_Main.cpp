@@ -1,7 +1,7 @@
 /**
- *  @file    FTAPP_FaultConsumer_Main.cpp
+ *  @file FTAPP_FaultConsumer_Main.cpp
  *
- *  This file is part of Fault Tolerant CORBA.
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  This file provides the main routine for a stub FaultConsumer.
  *
  *  @author Steve Totten <totten_s@ociweb.com>

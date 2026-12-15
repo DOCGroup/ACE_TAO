@@ -1,6 +1,5 @@
 /**
- *  @file    Gadget_Part.cpp
- *
+ *  @file Gadget_Part.cpp
  *  @author Christopher Kohlhoff <chris@kohlhoff.com>
  */
 

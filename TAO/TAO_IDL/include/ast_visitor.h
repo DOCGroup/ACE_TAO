@@ -1,8 +1,6 @@
 /**
- *  @file    ast_visitor.h
- *
- *  The abstract AST visitor base class.
- *
+ *  @file ast_visitor.h
+ *  @brief The abstract AST visitor base class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

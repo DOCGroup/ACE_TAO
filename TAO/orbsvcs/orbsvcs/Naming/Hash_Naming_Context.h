@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   Hash_Naming_Context.h
- *
+ *  @file Hash_Naming_Context.h
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_HASH_NAMING_CONTEXT_H
 #define TAO_HASH_NAMING_CONTEXT_H
@@ -43,7 +39,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Naming_Serv_Export TAO_Bindings_Map
 {
 public:
-  /// Destructor.
   virtual ~TAO_Bindings_Map ();
 
   /// Return current number of entries (name bindings) in the
@@ -78,9 +73,9 @@ public:
   /**
    * Find the binding containing @a id and @a kind in the table, and
    * pass binding's type and object back to the caller by reference.
-   * Return 0 on success and -1 on failure.   Note: a 'duplicated' object
-   * reference is assigned to @a obj, so the caller is responsible for
-   * its deallocation.
+   * Return 0 on success and -1 on failure.
+   * @note A duplicated object reference is assigned to @a obj, so the caller
+   * is responsible for its deallocation.
    */
   virtual int find (char const * id,
                     char const * kind,
@@ -105,14 +100,12 @@ public:
 class TAO_Naming_Serv_Export TAO_Hash_Naming_Context :public TAO_Naming_Context_Impl
 {
 public:
-  /// Constructor.
   TAO_Hash_Naming_Context (PortableServer::POA_ptr poa,
                            char const *poa_id);
 
   /// Set our interface_ pointer.
   void interface (TAO_Naming_Context *i);
 
-  /// Destructor.
   ~TAO_Hash_Naming_Context () override;
 
   // = Accessors.
@@ -133,7 +126,7 @@ public:
   /**
    * Create a binding for name @a n and object @a obj in the naming
    * context.  Compound names are treated as follows: ctx->bind (<c1;
-   * c2; c3; cn>, obj) = (ctx->resolve (<c1; c2; cn-1>))->bind (<cn>,
+   * c2; c3; cn>, obj) = (ctx->resolve (<c1; c2; cn-1>))->bind (@c cn,
    * obj) if the there already exists a binding for the specified
    * name, @c AlreadyBound exception is thrown.  Naming contexts should
    * be bound using @c bind_context and @c rebind_context in order to
@@ -170,7 +163,7 @@ public:
   /**
    * Return object reference that is bound to the name.  Compound name
    * resolve is defined as follows: ctx->resolve (<c1; c2; cn>) =
-   * ctx->resolve (<c1; c2 cn-1>)->resolve (<cn>) The naming service
+   * ctx->resolve (<c1; c2 cn-1>)->resolve (@c cn) The naming service
    * does not return the type of the object.  Clients are responsible
    * for "narrowing" the object to the appropriate type.
    */
@@ -179,7 +172,7 @@ public:
   /**
    * Remove the name binding from the context.  When compound names
    * are used, unbind is defined as follows: ctx->unbind (<c1; c2;
-   * cn>) = (ctx->resolve (<c1; c2; cn-1>))->unbind (<cn>)
+   * cn>) = (ctx->resolve (<c1; c2; cn-1>))->unbind (@c cn)
    */
   void unbind (CosNaming::Name const &n) override;
 
@@ -194,9 +187,9 @@ public:
   /**
    * Delete the naming context.  The user should take care to @c unbind any
    * bindings in which the given context is bound to some names, to
-   * avoid dangling references when invoking <destroy> operation.
-   * NOTE: <destroy> is a no-op on the root context.
-   * NOTE: after <destroy> is invoked on a Naming Context, all
+   * avoid dangling references when invoking @c destroy operation.
+   * @note @c destroy is a no-op on the root context.
+   * @note After @c destroy is invoked on a Naming Context, all
    * BindingIterators associated with that Naming Context are also destroyed.
    */
   void destroy () override;
@@ -248,9 +241,9 @@ protected:
   PortableServer::POA_var poa_;
 
   /**
-   * ID with which we are registered with <poa_>.
-   * Note, if <poa_id_> is equivalent to TAO_ROOT_NAMING_CONTEXT, then this Naming Context
-   * is the root Naming Context for the server, i.e., it is un<destroy>able.
+   * ID with which we are registered with @c poa_.
+   * @note If @c poa_id_ is equivalent to TAO_ROOT_NAMING_CONTEXT, then this Naming Context
+   * is the root Naming Context for the server, i.e., it is un@c destroyable.
    */
   ACE_CString poa_id_;
 };

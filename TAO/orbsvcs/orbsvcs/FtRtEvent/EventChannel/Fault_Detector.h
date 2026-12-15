@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file   Fault_Detector.h
- *
+ *  @file Fault_Detector.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 
 #ifndef FAULT_DETECTOR_H
 #define FAULT_DETECTOR_H
@@ -49,7 +46,6 @@ protected:
   class ReactorTask : public ACE_Task_Base
   {
   public:
-    // ctor
     ReactorTask();
     int svc () override;
     ACE_Reactor reactor_;

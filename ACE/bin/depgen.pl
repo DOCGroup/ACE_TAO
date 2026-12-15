@@ -3,16 +3,12 @@ eval '(exit $?0)' && eval 'exec perl -w -S $0 ${1+"$@"}'
     & eval 'exec perl -w -S $0 $argv:q'
     if 0;
 
-# ************************************************************
 # Description   : Generate dependencies for GNU Make and NMake.
 # Author        : Chad Elliott
 # Create Date   : 5/06/2002
 #
-# ************************************************************
 
-# ************************************************************
 # Pragma Section
-# ************************************************************
 
 use strict;
 use FindBin;
@@ -47,9 +43,7 @@ if (! -d "$mpcpath/modules/Depgen") {
 
 require Driver;
 
-# ************************************************************
 # Main Section
-# ************************************************************
 
 my($driver) = new Driver('UNIX=gnu',
                          'automatic=ACE_ROOT,TAO_ROOT,' .

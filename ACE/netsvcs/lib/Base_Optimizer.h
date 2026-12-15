@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Base_Optimizer.h
- *
+ *  @file Base_Optimizer.h
  *  @author Per Andersson.
  */
-//=============================================================================
 
 #ifndef BASE_OPTIMIZER_H
 #define BASE_OPTIMIZER_H

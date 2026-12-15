@@ -1,11 +1,8 @@
-//=============================================================================
 /**
- *  @file   LB_server.h
- *
+ *  @file LB_server.h
  *  @author Jaiganesh Balasubramanian <jai@doc.ece.uci.edu>
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 
 #include "orbsvcs/FT_NamingManagerC.h"
@@ -23,7 +20,6 @@ class Basic;
  *
  * @brief Encapsulate the test in class.
  *
- * TODO:  Fix description
  * This is a class used to retrieve the NamingManager reference and
  * create the Object Group.  Servants add themselves to the object
  * group and the object group reference is published to the clients.
@@ -33,13 +29,12 @@ class Basic;
 class LB_server
 {
 public:
-  /// Constructor
   LB_server (int argc, ACE_TCHAR **argv);
 
   /// destroys NamingManager, ORB and POA.
   int destroy ();
 
-  /// start the ORB.
+  /// Start the ORB and connect to the naming services.
   int start_orb_and_poa ();
 
   /// Get the NamingManager Interface.

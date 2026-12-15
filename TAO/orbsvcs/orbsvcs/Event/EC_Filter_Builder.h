@@ -1,6 +1,5 @@
 /**
- *  @file   EC_Filter_Builder.h
- *
+ *  @file EC_Filter_Builder.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -50,8 +49,6 @@ public:
              RtecEventChannelAdmin::ConsumerQOS& qos) const = 0;
 };
 
-// ****************************************************************
-
 /**
  * @class TAO_EC_Null_Filter_Builder
  *
@@ -62,20 +59,19 @@ public:
 class TAO_RTEvent_Serv_Export TAO_EC_Null_Filter_Builder : public TAO_EC_Filter_Builder
 {
 public:
-  /// constructor.
   TAO_EC_Null_Filter_Builder ();
 
   /// destructor...
   virtual ~TAO_EC_Null_Filter_Builder () override;
 
-  // = The TAO_EC_Filter_Builder methods...
+  /// @name The TAO_EC_Filter_Builder methods
+  /// @{
   TAO_EC_Filter* build (TAO_EC_ProxyPushSupplier *supplier,
                         RtecEventChannelAdmin::ConsumerQOS& qos) const override;
+  /// @}
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
-// ****************************************************************
 
 #if defined (__ACE_INLINE__)
 #include "orbsvcs/Event/EC_Filter_Builder.inl"

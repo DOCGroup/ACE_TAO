@@ -16,6 +16,7 @@ struct Tester_Args
     : tester_barrier_ (tb),
       n_iterations_ (i) {}
 
+  /// Synchronizes each iteration across all test threads.
   ACE_Barrier &tester_barrier_;
 
   /// Number of iterations to run.

@@ -1,7 +1,7 @@
 /**
- *  @file    be_sequence.cpp
+ *  @file be_sequence.cpp
  *
- *  Extension of class AST_Sequence that provides additional means for C++
+ *  @brief Extension of class AST_Sequence that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems

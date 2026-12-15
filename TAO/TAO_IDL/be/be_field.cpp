@@ -1,7 +1,7 @@
 /**
- *  @file    be_field.cpp
+ *  @file be_field.cpp
  *
- *  Extension of class AST_Field that provides additional means for C++
+ *  @brief Extension of class AST_Field that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems

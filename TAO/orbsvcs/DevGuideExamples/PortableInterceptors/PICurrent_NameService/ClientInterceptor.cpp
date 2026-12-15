@@ -81,7 +81,6 @@ ClientInterceptor::send_request (
   // Add this context to the service context list.
   ri->add_request_service_context (sc, false);
 
-  // reset recursion test
   flag <<= 0;
   pic->set_slot(slot,flag);
 }

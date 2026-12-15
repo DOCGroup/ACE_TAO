@@ -1,8 +1,6 @@
 /**
- *  @file    root_svh.cpp
- *
- *  Visitor generating code for Root in the CIAO servant header
- *
+ *  @file root_svh.cpp
+ *  @brief Visitor generating code for Root in the CIAO servant header
  *  @author Jeff Parsons
  */
 

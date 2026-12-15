@@ -1,8 +1,6 @@
 /**
- *  @file    be_util.h
- *
- *  Static helper methods used by multiple visitors.
- *
+ *  @file be_util.h
+ *  @brief Static helper methods used by multiple visitors.
  *  @author Jeff Parsons
  */
 

@@ -13,8 +13,6 @@
 #include "ace/SString.inl"
 #endif /* __ACE_INLINE__ */
 
-// ************************************************************
-
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 #if !defined (ACE_LACKS_IOSTREAM_TOTALLY)
@@ -50,8 +48,6 @@ operator<< (ACE_OSTREAM_TYPE &os, ACE_SString const &ss)
   return os;
 }
 #endif /* !ACE_LACKS_IOSTREAM_TOTALLY */
-
-// *****************************************************************
 
 char *
 ACE_NS_WString::char_rep () const
@@ -158,8 +154,6 @@ ACE_NS_WString::ACE_NS_WString (ACE_UINT16 const *s,
 }
 #endif /* ACE_WSTRING_HAS_USHORT_SUPPORT */
 
-// *****************************************************************
-
 ACE_SString::size_type const ACE_SString::npos =
   ACE_Numeric_Limits<ACE_SString::size_type>::max ();
 
@@ -188,8 +182,6 @@ ACE_SString::ACE_SString (ACE_SString const &s)
                   this->len_);
   this->rep_[this->len_] = '\0';
 }
-
-// Default constructor.
 
 ACE_SString::ACE_SString (ACE_Allocator *alloc)
   : allocator_ (alloc),
@@ -332,8 +324,6 @@ ACE_SString::substring (size_type offset,
 
   return ACE_SString (&rep_[offset], count, this->allocator_);
 }
-
-// ************************************************************
 
 #if defined (ACE_HAS_EXPLICIT_STATIC_TEMPLATE_MEMBER_INSTANTIATION)
 template char ACE_String_Base<char>::NULL_String_;

@@ -87,7 +87,7 @@ public:
   UTL_DeclList &operator= (UTL_DeclList &&) = delete;
   ~UTL_DeclList () override;
 
-  // Get element
+  /// Get element
   FE_Declarator *head ();
   FE_Declarator const *head () const;
 

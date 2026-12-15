@@ -1,8 +1,6 @@
 /**
- *  @file    interface_ci.cpp
- *
- *  Visitor generating code for Interfaces in the client inline file
- *
+ *  @file interface_ci.cpp
+ *  @brief Visitor generating code for Interfaces in the client inline file
  *  @author Aniruddha Gokhale
  */
 

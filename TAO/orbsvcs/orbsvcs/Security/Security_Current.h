@@ -1,10 +1,7 @@
-// ===================================================================
 /**
- *  @file   Security_Current.h
- *
+ *  @file Security_Current.h
  *  @author Ossama Othman <ossama@uci.edu>
  */
-// ===================================================================
 
 #ifndef TAO_SECURITY_CURRENT_H
 #define TAO_SECURITY_CURRENT_H
@@ -81,7 +78,6 @@ public:
   size_t tss_slot () const;
 
 protected:
-  /// Destructor
   /// Protected to force allocation on the heap.
   ~TAO_Security_Current () override;
 

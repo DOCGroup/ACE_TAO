@@ -1,10 +1,7 @@
-//==========================================================================
 /**
- *  @file    Event_Base.h
- *
+ *  @file Event_Base.h
  *  @author Martin Corino <mcorino@remedy.nl>
  */
-//==========================================================================
 
 #ifndef ACE_EVENT_BASE_H
 #define ACE_EVENT_BASE_H
@@ -107,7 +104,6 @@ public:
 protected:
   /// Only derived classes allowed to construct event.
   ACE_Event_Base ();
-
 
   /// The underlying handle.
   ACE_event_t handle_;

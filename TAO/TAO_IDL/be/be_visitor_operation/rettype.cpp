@@ -1,17 +1,13 @@
 /**
- *  @file    rettype.cpp
- *
- *  Visitor generating code for return type of the Operation node
- *
+ *  @file rettype.cpp
+ *  @brief Visitor generating code for return type of the Operation node
  *  @author Aniruddha Gokhale
  */
 
 #include "operation.h"
 
-// ****************************************************************************
 // Operation visitor for return types. This generates the mapping for a return
 // type in an operation signature
-// ****************************************************************************
 
 be_visitor_operation_rettype::be_visitor_operation_rettype (be_visitor_context
                                                             *ctx)
