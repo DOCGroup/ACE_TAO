@@ -1,4 +1,5 @@
 #include "orbsvcs/Trader/Trader_Utils.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -7,7 +8,7 @@ bool
 operator== (CORBA::String_var const & lhs,
             CORBA::String_var const & rhs)
 {
-  return (ACE_OS::strcmp (lhs.in (), rhs.in ()) == 0);
+  return (std::strcmp (lhs.in (), rhs.in ()) == 0);
 }
 
 TAO_Policy_Creator::TAO_Policy_Creator (int num_policies)
@@ -538,7 +539,7 @@ TAO_Policies::TAO_Policies (TAO_Trader_Base& trader,
 
       // Match the name of the policy, and insert its value into the
       // vector.
-      if (index == -1 || ACE_OS::strcmp (POLICY_NAMES[index], pol_name) != 0)
+      if (index == -1 || std::strcmp (POLICY_NAMES[index], pol_name) != 0)
         throw CosTrading::Lookup::IllegalPolicyName (pol_name);
       else if (this->policies_[index] != 0)
         throw CosTrading::DuplicatePolicyName (pol_name);
@@ -834,8 +835,7 @@ copy_in_follow_option (CosTrading::PolicySeq& policy_seq,
 
   CORBA::ULong i = 0;
   for (i = 0; i < policy_seq.length (); i++)
-    if (ACE_OS::strcmp (policy_seq[i].name,
-                        POLICY_NAMES[LINK_FOLLOW_RULE]) == 0)
+    if (std::strcmp (policy_seq[i].name, POLICY_NAMES[LINK_FOLLOW_RULE]) == 0)
       {
         policy_seq[i].value <<= follow_option;
         break;

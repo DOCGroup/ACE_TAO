@@ -1,4 +1,5 @@
 #include "ace/Get_Opt.h"
+#include <cstring>
 #include "ace/Monitor_Point_Registry.h"
 
 #include "orbsvcs/Notify/MonitorControl/NotificationServiceMCC.h"
@@ -175,9 +176,7 @@ MonitorTestInterface_i::consumer_stats_check()
               slashcount += 1;
               if(slashcount == 3)
               {
-                isConsumerQueueSize = 0 == ACE_OS::strcmp(
-                  &name[nCh + 1],
-                  NotifyMonitoringExt::EventChannelQueueSize);
+                isConsumerQueueSize = 0 == std::strcmp(&name[nCh + 1], NotifyMonitoringExt::EventChannelQueueSize);
               }
             }
         }

@@ -1,5 +1,6 @@
 
 #include "Client_Task.h"
+#include <cstring>
 #include "TestC.h"
 
 Client_Task::Client_Task (const ACE_TCHAR *ior,
@@ -36,7 +37,7 @@ Client_Task::svc ()
       CORBA::String_var the_string =
         hello->get_string ();
 
-      if (ACE_OS::strcmp (the_string.in (), "Hello there!") != 0)
+      if (std::strcmp (the_string.in (), "Hello there!") != 0)
         {
           ACE_ERROR ((LM_ERROR, "(%P|%t) - Error, incorrect string returned <%C>\n",
                       the_string.in ()));

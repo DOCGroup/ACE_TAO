@@ -1,4 +1,5 @@
 #include "ace/config-lite.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/Get_Opt.h"
 
@@ -155,12 +156,12 @@ JAWS_Server::parse_args (int argc, ACE_TCHAR *argv[])
         this->port_ = ACE_OS::atoi (getopt.opt_arg ());
         break;
       case 'c':
-        if (ACE_OS::strcmp (getopt.opt_arg (), "PER_REQUEST") == 0)
+        if (std::strcmp (getopt.opt_arg (), "PER_REQUEST") == 0)
           this->concurrency_ = 1;
         else this->concurrency_ = 0;
         break;
       case 'd':
-        if (ACE_OS::strcmp (getopt.opt_arg (), "ASYNCH") == 0)
+        if (std::strcmp (getopt.opt_arg (), "ASYNCH") == 0)
           this->dispatch_ = 1;
         else this->dispatch_ = 0;
         break;
@@ -171,11 +172,11 @@ JAWS_Server::parse_args (int argc, ACE_TCHAR *argv[])
         this->maxthreads_ = ACE_OS::atoi (getopt.opt_arg ());
         break;
       case 'f':
-        if (ACE_OS::strcmp (getopt.opt_arg (), "THR_BOUND") == 0)
+        if (std::strcmp (getopt.opt_arg (), "THR_BOUND") == 0)
           this->flags_ |= THR_BOUND;
-        else if (ACE_OS::strcmp (getopt.opt_arg (), "THR_DAEMON") == 0)
+        else if (std::strcmp (getopt.opt_arg (), "THR_DAEMON") == 0)
           this->flags_ |= THR_DAEMON;
-        else if (ACE_OS::strcmp (getopt.opt_arg (), "THR_DETACHED") == 0)
+        else if (std::strcmp (getopt.opt_arg (), "THR_DETACHED") == 0)
           this->flags_ |= THR_DETACHED;
         break;
       case 'r':

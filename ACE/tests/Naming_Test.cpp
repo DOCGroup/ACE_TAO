@@ -9,6 +9,7 @@
  */
 
 #include "test_config.h"
+#include <cstring>
 #include "randomize.h"
 #include "ace/Lib_Find.h"
 #include "ace/SString.h"
@@ -183,7 +184,7 @@ test_find (ACE_Naming_Context &ns_context, int sign, int result)
 
           if (type_out)
             {
-              ACE_TEST_ASSERT (ACE_OS::strcmp (type_out, temp_type) == 0);
+              ACE_TEST_ASSERT (std::strcmp (type_out, temp_type) == 0);
               delete[] type_out;
             }
         }

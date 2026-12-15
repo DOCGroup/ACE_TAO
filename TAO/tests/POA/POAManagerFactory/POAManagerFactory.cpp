@@ -9,6 +9,7 @@
  */
 
 #include "tao/ORB.h"
+#include <cstring>
 #include "tao/AnyTypeCode/Any.h"
 #include "tao/PortableServer/PortableServer.h"
 #include "tao/PI_Server/PI_Server.h"
@@ -198,11 +199,11 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           pretest = fail;
 
           PortableServer::POAManager_ptr const tmp_pm = managers[i];
-          if ((ACE_OS::strcmp (name.in (), "RootPOAManager") == 0
+          if ((std::strcmp (name.in (), "RootPOAManager") == 0
             && tmp_pm == root_poa_manager.in ())
-            || (ACE_OS::strcmp (name.in (), "POAManager1") == 0
+            || (std::strcmp (name.in (), "POAManager1") == 0
             && tmp_pm == poa_manager_1.in ())
-            || (ACE_OS::strcmp (name.in (), poa_manager_2_name.in ()) == 0
+            || (std::strcmp (name.in (), poa_manager_2_name.in ()) == 0
             && tmp_pm == poa_manager_2.in ()))
             {
               if (verbose)
@@ -230,7 +231,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
         CORBA::String_var name = manager->get_id ();
 
-        VERIFY_CONDITION ((ACE_OS::strcmp (name.in (), "POAManager1") == 0
+        VERIFY_CONDITION ((std::strcmp (name.in (), "POAManager1") == 0
                  && manager.in () == poa_manager_1.in ()));
 
         if (verbose)

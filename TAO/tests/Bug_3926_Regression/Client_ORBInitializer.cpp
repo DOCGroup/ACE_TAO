@@ -1,4 +1,5 @@
 #include "Client_ORBInitializer.h"
+#include <cstring>
 
 #if TAO_HAS_INTERCEPTORS == 1
 
@@ -25,7 +26,7 @@ Client_ORBInitializer::post_init (
   // Extract the last forward reference from the argument list.
   CORBA::ULong args_len = args->length ();
   for (CORBA::ULong i = 0; i < args_len; ++i)
-    if (ACE_OS::strcmp ("-k", args[i]) == 0
+    if (std::strcmp ("-k", args[i]) == 0
         && i < (args_len - 1))
       forward_str = args[i + 1];
 
