@@ -6,6 +6,7 @@
  */
 
 #include "TestC.h"
+#include <cstring>
 #include "test_objectS.h"
 #include "orbsvcs/CosNamingC.h"
 #include "orbsvcs/FT_NamingManagerC.h"
@@ -1424,7 +1425,7 @@ do_persistence_objectgroup_test (
                            loc[0].id.in(),
                            the_string.in ()));
 
-              if ( ACE_OS::strcmp (the_string.in (), loc[0].id.in()) != 0 ) {
+              if ( std::strcmp (the_string.in (), loc[0].id.in()) != 0 ) {
                 ACE_ERROR_RETURN ((LM_ERROR,
                                    ACE_TEXT ("ERROR: object group member at %C reports %C\n\n"),
                                    loc[0].id.in(),

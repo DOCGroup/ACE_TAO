@@ -5,6 +5,7 @@
  */
 
 #include "da_testsC.h"
+#include <cstring>
 #include "test_dynunion.h"
 #include "data.h"
 #include "analyzer.h"
@@ -86,7 +87,7 @@ Test_DynUnion::run_test ()
       multi_label._d (2);
 
       if (multi_label._d () != 2
-          || ACE_OS::strcmp (multi_label.value (), data.m_string1) != 0)
+          || std::strcmp (multi_label.value (), data.m_string1) != 0)
         {
           ACE_ERROR ((LM_ERROR,
                       "ERROR: valid discriminator for the same union member was rejected\n"));
@@ -106,7 +107,7 @@ Test_DynUnion::run_test ()
         }
 
       if (multi_label._d () != 2
-          || ACE_OS::strcmp (multi_label.value (), data.m_string1) != 0)
+          || std::strcmp (multi_label.value (), data.m_string1) != 0)
         {
           ACE_ERROR ((LM_ERROR,
                       "ERROR: invalid discriminator modified the union\n"));
@@ -432,7 +433,7 @@ Test_DynUnion::run_test ()
       CORBA::Boolean const equal_tc3 =
         data.m_typecode1->equal (tc3.in ());
 
-      if (!ACE_OS::strcmp (m_nm.in (), "tc")
+      if (!std::strcmp (m_nm.in (), "tc")
           && tk == CORBA::tk_TypeCode
           && equal_tc3)
         {

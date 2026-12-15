@@ -5,6 +5,7 @@
 
 
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/AV/AVStreams_i.h"
 #include "orbsvcs/AV/sfp.h"
@@ -1578,8 +1579,7 @@ TAO_StreamEndPoint::connect (AVStreams::StreamEndPoint_ptr responder,
           for (u_int i=0;i<peer_protocols.length ();i++)
             {
               for (u_int j=0;j<this->protocols_.length ();j++)
-                if (ACE_OS::strcmp (peer_protocols [i],
-                                    this->protocols_[j]) == 0)
+                if (std::strcmp (peer_protocols [i], this->protocols_[j]) == 0)
                   {
                       // we'll agree upon the first protocol that matches.
                     this->protocol_ = CORBA::string_dup (peer_protocols [i]);
@@ -1730,7 +1730,7 @@ TAO_StreamEndPoint::stop (AVStreams::flowSpec const &flow_spec)
             {
               TAO_Forward_FlowSpec_Entry entry;
               entry.parse (flow_spec[i]);
-              if (ACE_OS::strcmp ((*begin)->flowname (), entry.flowname ()) == 0)
+              if (std::strcmp ((*begin)->flowname (), entry.flowname ()) == 0)
                {
                  TAO_FlowSpec_Entry *entry = *begin;
                  //                  (*begin)->protocol_object ()->stop ();
@@ -1778,7 +1778,7 @@ TAO_StreamEndPoint::start (AVStreams::flowSpec const &flow_spec)
                forward_begin != end; ++forward_begin)
             {
               TAO_FlowSpec_Entry *entry = *forward_begin;
-              if (ACE_OS::strcmp (entry->flowname (), flow_spec [i]) == 0)
+              if (std::strcmp (entry->flowname (), flow_spec [i]) == 0)
                 {
                   //                  entry->protocol_object ()->start ();
                   if (entry->handler () != nullptr)
@@ -1797,7 +1797,7 @@ TAO_StreamEndPoint::start (AVStreams::flowSpec const &flow_spec)
                reverse_begin != end; ++reverse_begin)
             {
               TAO_FlowSpec_Entry *entry = *reverse_begin;
-              if (ACE_OS::strcmp (entry->flowname (), flow_spec [i]) == 0)
+              if (std::strcmp (entry->flowname (), flow_spec [i]) == 0)
                 {
                   //                  entry->protocol_object ()->start ();
                   if (entry->handler () != nullptr)
@@ -1897,7 +1897,7 @@ TAO_StreamEndPoint::destroy (AVStreams::flowSpec const &flow_spec)
               {
                 TAO_FlowSpec_Entry *entry = *begin;
                 TAO_Tokenizer flow_name (flow_spec [i], '\\');
-                if (ACE_OS::strcmp (entry->flowname (), flow_name[0]) == 0)
+                if (std::strcmp (entry->flowname (), flow_name[0]) == 0)
                   {
                     if (entry->protocol_object ())
                       {
@@ -1914,7 +1914,7 @@ TAO_StreamEndPoint::destroy (AVStreams::flowSpec const &flow_spec)
               {
                 TAO_FlowSpec_Entry *entry = *begin;
                 TAO_Tokenizer flow_name (flow_spec [i], '\\');
-                if (ACE_OS::strcmp (entry->flowname (), flow_name[0]) == 0)
+                if (std::strcmp (entry->flowname (), flow_name[0]) == 0)
                   {
                     if (entry->protocol_object ())
                       {
@@ -2162,7 +2162,7 @@ TAO_StreamEndPoint::set_FPStatus (AVStreams::flowSpec const &/*the_spec*/,
                                   char const *fp_name,
                                   CORBA::Any const &fp_settings)
 {
-  if (ACE_OS::strcmp (fp_name, "SFP1.0") != 0)
+  if (std::strcmp (fp_name, "SFP1.0") != 0)
     return;
   fp_settings >>= this->sfp_status_;
   // @@Naga: We should call set_FPStatus on all the protocol objects.
@@ -2279,7 +2279,7 @@ TAO_StreamEndPoint::remove_fep (char const *flow_name)
       AVStreams::flowSpec new_flows (this->flows_.length ());
       new_flows.length(this->flows_.length ());
       for (u_int i=0, j=0 ; i <this->flows_.length (); i++)
-        if (ACE_OS::strcmp (flow_name, this->flows_[i]) != 0)
+        if (std::strcmp (flow_name, this->flows_[i]) != 0)
           new_flows[j++] = this->flows_[i];
 
       CORBA::Any flows;
@@ -2460,7 +2460,7 @@ TAO_StreamEndPoint_A::multiconnect (AVStreams::streamQoS &stream_qos,
                           this->streamctrl_->set_flow_connection (forward_entry->flowname (),
                                                                   flow_connection.in ());
                         }
-                      if (ACE_OS::strcmp (forward_entry->flow_protocol_str (), "") != 0)
+                      if (std::strcmp (forward_entry->flow_protocol_str (), "") != 0)
                         {
                           CORBA::Any fp_settings;
                           flow_connection->use_flow_protocol (forward_entry->flow_protocol_str (),
@@ -3272,7 +3272,7 @@ TAO_MMDevice::remove_fdev (char const *flow_name)
 
       AVStreams::flowSpec new_flows (this->flows_.length ());
       for (u_int i=0, j=0 ; i <this->flows_.length (); i++)
-        if (ACE_OS::strcmp (flow_name, this->flows_[i]) != 0)
+        if (std::strcmp (flow_name, this->flows_[i]) != 0)
           new_flows[j++] = this->flows_[i];
 
       CORBA::Any flows;
@@ -4006,8 +4006,7 @@ TAO_FlowEndPoint::is_fep_compatible (AVStreams::FlowEndPoint_ptr peer_fep)
       format_ptr = peer_fep->get_property_value ("Format");
       format_ptr.in () >>= temp_format;
       peer_format = CORBA::string_dup (temp_format);
-      if (ACE_OS::strcmp (my_format.in (),
-                          peer_format.in ()) != 0)
+      if (std::strcmp (my_format.in (), peer_format.in ()) != 0)
         return 0;
 
       // since formats are same, check for a common protocol
@@ -4036,7 +4035,7 @@ TAO_FlowEndPoint::is_fep_compatible (AVStreams::FlowEndPoint_ptr peer_fep)
               CORBA::String_var peer_protocol_string;
               my_protocol_string = CORBA::string_dup (my_protocol_spec[i]);
               peer_protocol_string = CORBA::string_dup (peer_protocol_spec[j]);
-              if (ACE_OS::strcmp (my_protocol_string.in (), peer_protocol_string.in ()) == 0)
+              if (std::strcmp (my_protocol_string.in (), peer_protocol_string.in ()) == 0)
                 {
                   protocol_match = 1;
                   break;
@@ -4119,7 +4118,7 @@ TAO_FlowEndPoint::go_to_listen_i (TAO_FlowSpec_Entry::Role role,
           CORBA::String_var peer_protocol_string;
           my_protocol_string = CORBA::string_dup (my_protocol_spec[i]);
           peer_protocol_string = CORBA::string_dup (peer_protocol_spec[j]);
-          if (ACE_OS::strcmp (my_protocol_string.in (), peer_protocol_string.in ()) == 0)
+          if (std::strcmp (my_protocol_string.in (), peer_protocol_string.in ()) == 0)
             {
               listen_protocol = my_protocol_string;
               protocol_match = 1;

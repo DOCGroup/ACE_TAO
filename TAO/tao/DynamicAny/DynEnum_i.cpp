@@ -1,4 +1,5 @@
 #include "tao/AnyTypeCode/TypeCode.h"
+#include <cstring>
 #include "tao/AnyTypeCode/Any_Unknown_IDL_Type.h"
 #include "tao/AnyTypeCode/AnyTypeCode_methods.h"
 #include "tao/DynamicAny/DynEnum_i.h"
@@ -114,7 +115,7 @@ TAO_DynEnum_i::set_as_string (char const* value_as_string)
     {
       temp = ct.in ()->member_name (i);
 
-      if (!ACE_OS::strcmp (value_as_string, temp))
+      if (!std::strcmp (value_as_string, temp))
         {
           break;
         }

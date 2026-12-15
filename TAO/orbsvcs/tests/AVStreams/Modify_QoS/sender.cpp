@@ -1,4 +1,5 @@
 #include "sender.h"
+#include <cstring>
 #include "tao/debug.h"
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"
@@ -44,7 +45,7 @@ Sender_StreamEndPoint::modify_QoS (AVStreams::streamQoS &new_qos,
   if (new_qos.length () != 0)
     {
       // Check which qos parameter has changed.
-      if (ACE_OS::strcmp (new_qos [0].QoSParams [0].property_name, "video_frame_rate") == 0)
+      if (std::strcmp (new_qos [0].QoSParams [0].property_name, "video_frame_rate") == 0)
         {
           // The video frame rate for this flow has changed.
 
