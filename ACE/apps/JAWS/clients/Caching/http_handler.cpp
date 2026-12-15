@@ -4,6 +4,7 @@
  */
 
 #include "ace/OS_NS_stdio.h"
+#include <cstring>
 #include "ace/OS_NS_string.h"
 #include "ace/Filecache.h"
 #include "http_handler.h"
@@ -79,7 +80,7 @@ HTTP_Handler::svc ()
 
           if (count < 2)
             continue;
-          done = ACE_OS::strcmp (buf + count - 4, "\n\n") == 0;
+          done = std::strcmp (buf + count - 4, "\n\n") == 0;
 
           if (done)
             break;
@@ -87,7 +88,7 @@ HTTP_Handler::svc ()
           if (count < 4)
             continue;
 
-          done = ACE_OS::strcmp (buf + count - 4, "\r\n\r\n") == 0;
+          done = std::strcmp (buf + count - 4, "\r\n\r\n") == 0;
 
           if (done)
             break;

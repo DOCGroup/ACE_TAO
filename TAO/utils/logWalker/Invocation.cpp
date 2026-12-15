@@ -1,4 +1,5 @@
 #include "Invocation.h"
+#include <cstring>
 #include "GIOP_Buffer.h"
 #include "PeerProcess.h"
 #include "PeerObject.h"
@@ -471,7 +472,7 @@ Invocation::dump_special_details (ostream &strm, size_t indent, const char *opna
   if (this->repl_octets_ != 0 && this->repl_octets_->has_octets())
     rstat = this->repl_octets_->reply_status();
   int opid = 0;
-  if (ACE_OS::strcmp (opname, "_is_a") == 0)
+  if (std::strcmp (opname, "_is_a") == 0)
     {
       opid = 1;
       ACE_InputCDR &giop_cdr = this->req_octets_->payload();
@@ -489,12 +490,12 @@ Invocation::dump_special_details (ostream &strm, size_t indent, const char *opna
           strm << "expected type parse failed";
         }
     }
-  else if (ACE_OS::strcmp (opname, "_get_MyID") == 0)
+  else if (std::strcmp (opname, "_get_MyID") == 0)
     {
       opid = 2;
     }
-  else if (ACE_OS::strcmp (opname, "resolve_str") == 0 ||
-           ACE_OS::strcmp (opname, "get_object_group_ref_from_name") == 0)
+  else if (std::strcmp (opname, "resolve_str") == 0 ||
+           std::strcmp (opname, "get_object_group_ref_from_name") == 0)
     {
       opid = 3;
       ACE_InputCDR &giop_cdr = this->req_octets_->payload();
@@ -508,10 +509,10 @@ Invocation::dump_special_details (ostream &strm, size_t indent, const char *opna
           strm << "name (len = " << len << ") " << cdr.rd_ptr();
         }
     }
-  else if (ACE_OS::strcmp (opname, "resolve") == 0 ||
-           ACE_OS::strcmp (opname, "bind") == 0 ||
-           ACE_OS::strcmp (opname, "rebind") == 0 ||
-           ACE_OS::strcmp (opname, "bind_new_context") == 0
+  else if (std::strcmp (opname, "resolve") == 0 ||
+           std::strcmp (opname, "bind") == 0 ||
+           std::strcmp (opname, "rebind") == 0 ||
+           std::strcmp (opname, "bind_new_context") == 0
            )
     {
       opid = 3;
@@ -551,17 +552,17 @@ Invocation::dump_special_details (ostream &strm, size_t indent, const char *opna
             }
         }
     }
-  else if (ACE_OS::strcmp (opname, "register_activator") == 0 ||
-           ACE_OS::strcmp (opname, "unregister_activator") == 0 ||
-           ACE_OS::strcmp (opname, "notify_child_death") == 0 ||
-           ACE_OS::strcmp (opname, "start_server") == 0 ||
-           ACE_OS::strcmp (opname, "wait_for_startup") == 0 ||
-           ACE_OS::strcmp (opname, "activate_server") == 0 ||
-           ACE_OS::strcmp (opname, "add_or_update_server") == 0 ||
-           ACE_OS::strcmp (opname, "shutdown_server") == 0 ||
-           ACE_OS::strcmp (opname, "server_is_running") == 0 ||
-           ACE_OS::strcmp (opname, "server_is_shutting_down") == 0 ||
-           ACE_OS::strcmp (opname, "find") == 0)
+  else if (std::strcmp (opname, "register_activator") == 0 ||
+           std::strcmp (opname, "unregister_activator") == 0 ||
+           std::strcmp (opname, "notify_child_death") == 0 ||
+           std::strcmp (opname, "start_server") == 0 ||
+           std::strcmp (opname, "wait_for_startup") == 0 ||
+           std::strcmp (opname, "activate_server") == 0 ||
+           std::strcmp (opname, "add_or_update_server") == 0 ||
+           std::strcmp (opname, "shutdown_server") == 0 ||
+           std::strcmp (opname, "server_is_running") == 0 ||
+           std::strcmp (opname, "server_is_shutting_down") == 0 ||
+           std::strcmp (opname, "find") == 0)
     {
       ACE_InputCDR &giop_cdr = this->req_octets_->payload();
       ACE_InputCDR cdr (giop_cdr.rd_ptr(),
@@ -573,9 +574,9 @@ Invocation::dump_special_details (ostream &strm, size_t indent, const char *opna
           this->new_line (strm, indent, 8, true, false);
           if (this->repl_octets_ == 0)
             strm << "<nrf> ";
-          else if (ACE_OS::strcmp (opname, "server_is_running") == 0)
+          else if (std::strcmp (opname, "server_is_running") == 0)
             strm << "<sir> ";
-          else if (ACE_OS::strcmp (opname, "server_is_shutting_down") == 0)
+          else if (std::strcmp (opname, "server_is_shutting_down") == 0)
             strm << "<ssd> ";
           strm << "name ( len = " << len << ") " << cdr.rd_ptr();
         }

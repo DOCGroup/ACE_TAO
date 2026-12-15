@@ -1,4 +1,5 @@
 #include "ace/Get_Opt.h"
+#include <cstring>
 #include "ace/ACE.h"
 #include "testC.h"
 #include "ace/OS_NS_time.h"
@@ -80,7 +81,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       CORBA::String_var repository_id =
         server->_repository_id ();
 
-      if (ACE_OS::strcmp (repository_id.in (), "IDL:Test/Database:1.0") != 0)
+      if (std::strcmp (repository_id.in (), "IDL:Test/Database:1.0") != 0)
         {
           ACE_ERROR_RETURN ((LM_ERROR,
                              "Repository id is wrong <%C>\n",

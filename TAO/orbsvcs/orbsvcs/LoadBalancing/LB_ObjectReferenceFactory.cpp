@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/LoadBalancing/LB_ObjectReferenceFactory.h"
 #include "tao/debug.h"
 #include "ace/SString.h"
@@ -222,7 +223,7 @@ TAO_LB_ObjectReferenceFactory::load_managed_object (char const * repository_id,
 
   CORBA::ULong const len = this->repository_ids_.length ();
   for (i = 0; i < len; ++i)
-    if (ACE_OS::strcmp (this->repository_ids_[i], repository_id) == 0)
+    if (std::strcmp (this->repository_ids_[i], repository_id) == 0)
       return true;
 
   return false;

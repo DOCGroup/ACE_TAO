@@ -1,4 +1,5 @@
 #include "ace/Monitor_Control/CPU_Load_Monitor.h"
+#include <cstring>
 
 #if defined (ACE_HAS_MONITOR_FRAMEWORK) && (ACE_HAS_MONITOR_FRAMEWORK == 1)
 
@@ -131,7 +132,7 @@ namespace ACE
               continue;
             }
 
-          if (ACE_OS::strcmp (item, "cpu") == 0)
+          if (std::strcmp (item, "cpu") == 0)
             {
               sscanf (arg,
                       "%lu %lu %lu %lu",

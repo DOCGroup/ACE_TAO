@@ -1,4 +1,5 @@
 #include "tao/AnyTypeCode/TypeCode.h"
+#include <cstring>
 #include "tao/AnyTypeCode/DynamicC.h"
 
 #include "tao/DynamicInterface/DII_Invocation.h"
@@ -106,7 +107,7 @@ namespace TAO
 
           char const* xid = tc->id ();
 
-          if (ACE_OS::strcmp (buf.in (), xid) != 0)
+          if (std::strcmp (buf.in (), xid) != 0)
             {
               continue;
             }

@@ -1,4 +1,5 @@
 #include "tao/PortableServer/Servant_Base.h"
+#include <cstring>
 #include "tao/PortableServer/Root_POA.h"
 #include "tao/PortableServer/Operation_Table.h"
 #include "tao/PortableServer/POA_Current_Impl.h"
@@ -368,7 +369,7 @@ CORBA::Boolean
 TAO_ServantBase::_is_a (char const *logical_type_id)
 {
   static char const id[] = "IDL:omg.org/CORBA/Object:1.0";
-  return ACE_OS::strcmp (logical_type_id, id) == 0;
+  return std::strcmp (logical_type_id, id) == 0;
 }
 
 #if (TAO_HAS_MINIMUM_CORBA == 0)

@@ -8,6 +8,7 @@
  */
 
 #include "DualEC_Sup.h"
+#include <cstring>
 #include "NavWeapC.h"
 
 #include "orbsvcs/Event_Utilities.h"
@@ -767,8 +768,8 @@ DualEC_Supplier::load_schedule_data ()
                     }
 
 
-                  if ((ACE_OS::strcmp(data.operation_name, "high_20") == 0) ||
-                      (ACE_OS::strcmp(data.operation_name, "low_20") == 0))
+                  if ((std::strcmp(data.operation_name, "high_20") == 0) ||
+                      (std::strcmp(data.operation_name, "low_20") == 0))
                     {
                       ACE_NEW (weap, Weapons);
                       if (weap == 0)

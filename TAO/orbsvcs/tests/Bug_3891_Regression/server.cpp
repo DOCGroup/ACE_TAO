@@ -1,4 +1,5 @@
 #include "TestS.h"
+#include <cstring>
 #include "tao/Stub.h"
 #include "ace/OS_NS_string.h"
 #ifdef TAO_AS_STATIC_LIBS
@@ -55,8 +56,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       CORBA::Object_var obj = poa->id_to_reference (id.in ());
 
       if (!obj->_stubobj ()->type_id.in () ||
-          ACE_OS::strcmp (obj->_stubobj ()->type_id.in (),
-                          hello_impl->_repository_id ()))
+          std::strcmp (obj->_stubobj ()->type_id.in (), hello_impl->_repository_id ()))
         {
           ACE_ERROR_RETURN ((LM_ERROR, "ERROR: type_id is incorrect\n"), 1);
         }
