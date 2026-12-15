@@ -46,7 +46,6 @@
 
 #include "ace/Service_Config.h"
 
-
 #define RTP_PT_BVC              22      /* Berkeley video codec */
 
 /* RTP standard content encodings for video */
@@ -89,7 +88,6 @@
 #define RTP_M   0x0080  /* Marker: significant event <e.g. frame boundary> */
 #define RTP_P   0x2000  /* Padding is present */
 #define RTP_X   0x1000  /* Extension Header is present */
-
 
 #define RTCP_PT_SR      200     /* sender report */
 #define RTCP_PT_RR      201     /* receiver report */

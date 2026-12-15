@@ -90,7 +90,6 @@ TAO_Notify_ProxyPushConsumer::validate ()
   }
 }
 
-
 void
 TAO_Notify_ProxyPushConsumer::load_attrs (TAO_Notify::NVPList const& attrs)
 {
@@ -129,6 +128,5 @@ TAO_Notify_ProxyPushConsumer::configure(
   // presently nothing to do here.
   // this method was added to support NotificationMC
 }
-
 
 TAO_END_VERSIONED_NAMESPACE_DECL

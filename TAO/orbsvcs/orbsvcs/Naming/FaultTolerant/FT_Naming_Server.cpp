@@ -19,7 +19,6 @@
 #include "orbsvcs/Naming/Persistent_Context_Index.h"
 #include "orbsvcs/Naming/Naming_Context_Interface.h"
 
-
 #include "ace/Arg_Shifter.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
@@ -48,7 +47,6 @@ ACE_TCHAR const* primary_replica_ior_filename =
 
 ACE_TCHAR const* backup_replica_ior_filename =
   ACE_TEXT ("ns_replica_backup.ior");
-
 
 TAO_FTNS_Notifier::TAO_FTNS_Notifier (TAO_FT_Naming_Server &owner, bool iors)
   : owner_ (owner),
@@ -166,7 +164,6 @@ TAO_FT_Naming_Server::update_iors (FT_Naming::ReplicaInfo const & iors )
   }
   this->orb_->orb_core ()->reactor ()->notify (&this->ior_notifier_);
 }
-
 
 int
 TAO_FT_Naming_Server::init_with_orb (int argc,
@@ -406,7 +403,6 @@ TAO_FT_Naming_Server::no_replica ()
       this->recover_iors ();
     }
 }
-
 
 int
 TAO_FT_Naming_Server::parse_args (int argc,

@@ -71,7 +71,6 @@ TAO::CSD::Strategy_Base::dispatch_request
     }
 }
 
-
 ACE_INLINE
 bool
 TAO::CSD::Strategy_Base::poa_activated_event(TAO_ORB_Core& orb_core)

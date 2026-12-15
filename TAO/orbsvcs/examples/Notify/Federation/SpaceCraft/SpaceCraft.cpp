@@ -11,7 +11,6 @@
 #include "orbsvcs/Notify/Service.h"
 #include "orbsvcs/Notify/CosNotify_Initializer.h" // NS static link helper.
 
-
 #include "Gate/Gate.h"
 
 #include <iostream>
@@ -52,7 +51,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
     poa_manager->activate ();
 
-
     // Initialize Notification Service.
     //
     TAO_Notify_Service* ns = TAO_Notify_Service::load_default ();
@@ -63,7 +61,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   "Notification Service not found! check svc.conf\n"));
       return -1;
     }
-
 
     ns->init_service (orb.in ());
 

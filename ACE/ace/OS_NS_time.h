@@ -282,7 +282,6 @@ ACE_END_VERSIONED_NAMESPACE_DECL
 #  define ACE_GETHRTIME_NAME ACE_gethrtime
 #endif  /* ACE_HAS_VERSIONED_NAMESPACE == 1 */
 
-
 #if defined (ACE_HAS_INLINED_OSCALLS)
 #  if defined (ACE_INLINE)
 #    undef ACE_INLINE

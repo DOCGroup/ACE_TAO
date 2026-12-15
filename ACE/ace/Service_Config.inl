@@ -26,7 +26,6 @@ ACE_Service_Config::open (ACE_TCHAR const program_name[],
                           ignore_debug_flag);
 }
 
-
 ACE_INLINE int
 ACE_Service_Config::open (int argc,
                           ACE_TCHAR *argv[],

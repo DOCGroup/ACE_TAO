@@ -98,7 +98,6 @@ RedGreen_Test::destroy_ec ()
     }
 }
 
-
 void
 RedGreen_Test::init (int argc,
                      ACE_TCHAR *argv [])
@@ -324,7 +323,6 @@ RedGreen_Test::send_events ()
       this->supplier_->send_event (green_event);
     }
 }
-
 
 void
 RedGreen_Test::dump_results ()

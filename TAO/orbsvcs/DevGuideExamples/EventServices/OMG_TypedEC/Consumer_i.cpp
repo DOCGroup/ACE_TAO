@@ -11,7 +11,6 @@ Consumer_i::Consumer_i(CORBA::ORB_ptr orb,
 {
 }
 
-
 CORBA::Object_ptr
 Consumer_i::get_typed_consumer ()
 {

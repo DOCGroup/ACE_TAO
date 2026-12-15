@@ -88,7 +88,6 @@ public:
   int init (int argc,
             ACE_TCHAR *argv[]);
 
-
 protected:
   /// The Naming Service Client.
   TAO_Naming_Client naming_client_;

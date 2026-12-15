@@ -1,4 +1,3 @@
-
 #include "QuoterC.h"
 #include <orbsvcs/CosNamingC.h>
 #include "ace/streams.h"

@@ -41,5 +41,4 @@ private:
   Client<Checkpoint, Checkpoint_var> checkpoint;
 };
 
-
 #endif /* TIME_CLIENT_I_H */

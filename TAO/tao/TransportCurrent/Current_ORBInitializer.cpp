@@ -20,7 +20,6 @@ namespace TAO
     {
     }
 
-
     template <typename Impl>
     TAO::Transport::Current_ptr
     Current_ORBInitializer<Impl>::make_current_instance (TAO_ORB_Core* core,

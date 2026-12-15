@@ -1,5 +1,3 @@
-
-
 #ifndef VB_CLS_
 #define VB_CLS_
 /**

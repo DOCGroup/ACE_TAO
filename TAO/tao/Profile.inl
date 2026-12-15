@@ -79,6 +79,4 @@ TAO_Profile::_decr_refcnt ()
   return count;
 }
 
-
-
 TAO_END_VERSIONED_NAMESPACE_DECL

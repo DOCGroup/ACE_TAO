@@ -11,7 +11,6 @@
 
 using SENDER = ACE_Unmanaged_Singleton<Sender, ACE_Null_Mutex>;
 
-
 int
 Sender_StreamEndPoint::get_callback (char const *,
                                      TAO_AV_Callback *&callback)

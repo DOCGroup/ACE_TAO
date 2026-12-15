@@ -20,7 +20,6 @@ Simple_Server_i::remote_call ()
   return this->val_++;
 }
 
-
 void
 Simple_Server_i::shutdown ()
 {

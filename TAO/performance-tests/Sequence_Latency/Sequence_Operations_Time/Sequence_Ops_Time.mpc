@@ -5,7 +5,6 @@ project(*idl): taoidldefaults {
   custom_only = 1
 }
 
-
 project(*Test): taoexe {
   after += *idl
   exename = test

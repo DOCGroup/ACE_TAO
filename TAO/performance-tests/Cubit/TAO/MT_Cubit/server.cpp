@@ -357,7 +357,6 @@ Server::start_servants ()
   return 0;
 }
 
-
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {

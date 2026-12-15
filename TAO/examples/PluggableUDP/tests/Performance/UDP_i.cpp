@@ -121,7 +121,6 @@ UDP_i::shutdown ()
     }
 }
 
-
 ACE_UINT32
 UDP_i::getWrongMessagesCount ()
 {
@@ -130,7 +129,6 @@ UDP_i::getWrongMessagesCount ()
 
   return tmp;
 }
-
 
 ACE_UINT32
 UDP_i::getMessagesCount ()

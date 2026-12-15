@@ -30,7 +30,6 @@ Quoter_Generic_Factory_i::supports (CosLifeCycle::Key const &)
   return 0;
 }
 
-
 CosNaming::NamingContext_ptr
 Quoter_Generic_Factory_i::get_naming_context (CosLifeCycle::Key const &factory_key)
 {
@@ -70,7 +69,6 @@ Quoter_Generic_Factory_i::get_naming_context (CosLifeCycle::Key const &factory_k
     }
   return quoterNamingContext_var._retn ();
 }
-
 
 CORBA::Object_ptr
 Quoter_Generic_Factory_i::create_object (CosLifeCycle::Key const &factory_key,

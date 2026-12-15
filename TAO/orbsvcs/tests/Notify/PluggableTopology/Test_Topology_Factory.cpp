@@ -19,5 +19,4 @@ Test_Topology_Factory::create_loader ()
   return 0;
 }
 
-
 ACE_FACTORY_DEFINE (PLUGTOP, Test_Topology_Factory)

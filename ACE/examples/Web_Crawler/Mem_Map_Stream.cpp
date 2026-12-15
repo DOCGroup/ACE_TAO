@@ -4,7 +4,6 @@
 #include "Options.h"
 #include "Mem_Map_Stream.h"
 
-
 ACE_SOCK_Stream &
 Mem_Map_Stream::stream ()
 {
@@ -130,7 +129,6 @@ Mem_Map_Stream::svc_handler ()
 {
   return this->svc_handler_;
 }
-
 
 int
 Mem_Map_Stream::open (STRAT_CONNECTOR *connector,

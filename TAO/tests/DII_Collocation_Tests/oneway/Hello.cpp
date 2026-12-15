@@ -66,7 +66,6 @@ Hello::test_unbounded_string_arg(char const* message)
   }
 }
 
-
 void
 Hello::test_bounded_string_arg(char const* message)
 {
@@ -79,7 +78,6 @@ Hello::test_bounded_string_arg(char const* message)
     ERROR_COUNT ("Hello::test_bounded_string_arg")
   }
 }
-
 
 void
 Hello::test_fixed_array_arg(::Test::Fixed_Array const message)
@@ -95,7 +93,6 @@ Hello::test_fixed_array_arg(::Test::Fixed_Array const message)
   }
 }
 
-
 void
 Hello::test_bounded_var_size_arg(::Test::Bounded_Var_Size_Arg const& message)
 {
@@ -106,7 +103,6 @@ Hello::test_bounded_var_size_arg(::Test::Bounded_Var_Size_Arg const& message)
     ERROR_COUNT ("Hello::test_bounded_var_size_arg")
 }
 
-
 void
 Hello::test_unbounded_var_size_arg(::Test::Unbounded_Var_Size_Arg const& message)
 {
@@ -116,7 +112,6 @@ Hello::test_unbounded_var_size_arg(::Test::Unbounded_Var_Size_Arg const& message
   if (ACE_OS::strncmp (message.get_buffer (), TEST_STR, ACE_OS::strlen (TEST_STR)) != 0)
     ERROR_COUNT ("Hello::test_unbounded_var_size_arg")
 }
-
 
 void
 Hello::test_fixed_size_arg(::Test::TimeOfDay const& t)
@@ -132,7 +127,6 @@ Hello::test_fixed_size_arg(::Test::TimeOfDay const& t)
     ERROR_COUNT ("Hello::test_fixed_size_arg")
 }
 
-
 void
 Hello::test_var_array_arg(Test::Var_Array const messages)
 {
@@ -146,7 +140,6 @@ Hello::test_var_array_arg(Test::Var_Array const messages)
   }
 }
 
-
 void
 Hello::test_special_basic_arg(CORBA::Char value)
 {
@@ -156,7 +149,6 @@ Hello::test_special_basic_arg(CORBA::Char value)
   if (value != TEST_SPECIAL_VALUE)
     ERROR_COUNT ("Hello::test_special_basic_arg")
 }
-
 
 void Hello::test_objref_arg (
     ::Test::Simple_Test_ptr test
@@ -337,5 +329,3 @@ CORBA::ULong Hello::error_count () const
 {
   return error_count_;
 }
-
-

@@ -213,7 +213,6 @@ AdminProperties::create_channel(bool reject)
     CORBA::string_dup (CosNotification::MaxQueueLength);
   this->initial_admin_[0].value <<= this->max_queue_length_;
 
-
   this->initial_admin_[1].name =
     CORBA::string_dup (CosNotification::MaxSuppliers);
   this->initial_admin_[1].value <<= this->max_suppliers_;
@@ -221,7 +220,6 @@ AdminProperties::create_channel(bool reject)
   this->initial_admin_[2].name =
     CORBA::string_dup (CosNotification::MaxConsumers);
   this->initial_admin_[2].value <<= this->max_consumers_;
-
 
   this->initial_admin_[3].name =
     CORBA::string_dup (CosNotification::RejectNewEvents);
@@ -232,7 +230,6 @@ AdminProperties::create_channel(bool reject)
                                                id);
 
   ACE_ASSERT (!CORBA::is_nil (ec_.in ()));
-
 
   CosNotifyChannelAdmin::AdminID adminid;
 

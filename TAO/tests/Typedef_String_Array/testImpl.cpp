@@ -23,7 +23,6 @@ TestImpl::TestImpl (CORBA::ORB_ptr orb)
 {
 }
 
-
 void
 TestImpl::get_strings (ArrayOfString_out strings)
 {

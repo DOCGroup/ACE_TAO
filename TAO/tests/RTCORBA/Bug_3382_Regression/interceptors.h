@@ -54,7 +54,6 @@ private:
   CORBA::ORB_var orb_;
 };
 
-
 #if defined(_MSC_VER)
 #pragma warning(pop)
 #endif /* _MSC_VER */

@@ -12,7 +12,6 @@
 #include "RMCast_Export.h"
 #include "Parameters.h"
 
-
 namespace ACE_RMCast
 {
   class Socket_Impl;
@@ -88,6 +87,5 @@ namespace ACE_RMCast
     std::unique_ptr<Socket_Impl> impl_;
   };
 }
-
 
 #endif  // ACE_RMCAST_SOCKET_H

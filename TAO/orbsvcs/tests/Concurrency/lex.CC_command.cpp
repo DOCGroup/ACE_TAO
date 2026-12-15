@@ -16,7 +16,6 @@
 #endif
 #endif
 
-
 #ifdef __cplusplus
 
 #include /**/ <stdlib.h>
@@ -51,7 +50,6 @@
 #else
 #define ace_cc_yyconst
 #endif
-
 
 #ifdef ACE_CC_YY_USE_PROTOS
 #define ACE_CC_YY_PROTO(proto) proto
@@ -137,7 +135,6 @@ extern FILE *ace_cc_yyin, *ace_cc_yyout;
  */
 typedef unsigned int ace_cc_yy_size_t;
 
-
 struct ace_cc_yy_buffer_state
 {
   FILE *ace_cc_yy_input_file;
@@ -208,7 +205,6 @@ static char ace_cc_yy_hold_char;
 
 static int ace_cc_yy_n_chars;   /* number of characters read into ace_cc_yy_ch_buf */
 
-
 int ace_cc_yyleng;
 
 /* Points to current character in buffer. */
@@ -259,7 +255,6 @@ static void ace_cc_yy_flex_free ACE_CC_YY_PROTO(( void * ));
   }
 
 #define ACE_CC_YY_AT_BOL() (ace_cc_yy_current_buffer->ace_cc_yy_at_bol)
-
 
 #define ACE_CC_YY_SKIP_ACE_CC_YYWRAP
 typedef unsigned char ACE_CC_YY_CHAR;
@@ -604,8 +599,6 @@ ACE_CC_YY_DECL
   char *ace_cc_yy_cp = 0, *ace_cc_yy_bp = 0;
   int ace_cc_yy_act;
 
-
-
   if ( ace_cc_yy_init )
     {
     ace_cc_yy_init = 0;
@@ -677,9 +670,7 @@ ace_cc_yy_find_action:
 
     ACE_CC_YY_DO_BEFORE_ACTION;
 
-
 do_action:  /* This label is used only to access EOF actions. */
-
 
     switch ( ace_cc_yy_act )
   { /* beginning of action switch */
@@ -1132,7 +1123,6 @@ ace_cc_yy_state_type ace_cc_yy_current_state;
   return ace_cc_yy_is_jam ? 0 : ace_cc_yy_current_state;
   }
 
-
 #ifndef ACE_CC_YY_NO_UNPUT
 #ifdef ACE_CC_YY_USE_PROTOS
 static void ace_cc_yyunput( int c, char *ace_cc_yy_bp )
@@ -1169,7 +1159,6 @@ char *ace_cc_yy_bp;
     }
 
   *--ace_cc_yy_cp = (char) c;
-
 
   ace_cc_yytext_ptr = ace_cc_yy_bp;
   ace_cc_yy_hold_char = *ace_cc_yy_cp;
@@ -1252,7 +1241,6 @@ static int input()
   }
 #endif /* ! ACE_CC_YY_NO_INPUT */
 
-
 #ifdef ACE_CC_YY_USE_PROTOS
 void ace_cc_yyrestart( FILE *input_file )
 #else
@@ -1266,7 +1254,6 @@ FILE *input_file;
   ace_cc_yy_init_buffer( ace_cc_yy_current_buffer, input_file );
   ace_cc_yy_load_buffer_state();
   }
-
 
 #ifdef ACE_CC_YY_USE_PROTOS
 void ace_cc_yy_switch_to_buffer( ACE_CC_YY_BUFFER_STATE new_buffer )
@@ -1299,7 +1286,6 @@ ACE_CC_YY_BUFFER_STATE new_buffer;
 #endif
   }
 
-
 #ifdef ACE_CC_YY_USE_PROTOS
 void ace_cc_yy_load_buffer_state()
 #else
@@ -1311,7 +1297,6 @@ void ace_cc_yy_load_buffer_state()
   ace_cc_yyin = ace_cc_yy_current_buffer->ace_cc_yy_input_file;
   ace_cc_yy_hold_char = *ace_cc_yy_c_buf_p;
   }
-
 
 #ifdef ACE_CC_YY_USE_PROTOS
 ACE_CC_YY_BUFFER_STATE ace_cc_yy_create_buffer( FILE *file, int size )
@@ -1343,7 +1328,6 @@ int size;
   return b;
   }
 
-
 #ifdef ACE_CC_YY_USE_PROTOS
 void ace_cc_yy_delete_buffer( ACE_CC_YY_BUFFER_STATE b )
 #else
@@ -1363,7 +1347,6 @@ ACE_CC_YY_BUFFER_STATE b;
   ace_cc_yy_flex_free( (void *) b );
   }
 
-
 #ifdef ACE_CC_YY_USE_PROTOS
 void ace_cc_yy_init_buffer( ACE_CC_YY_BUFFER_STATE b, FILE *file )
 #else
@@ -1371,7 +1354,6 @@ void ace_cc_yy_init_buffer( b, file )
 ACE_CC_YY_BUFFER_STATE b;
 FILE *file;
 #endif
-
 
   {
   ace_cc_yy_flush_buffer( b );
@@ -1389,7 +1371,6 @@ FILE *file;
 #endif
 #endif
   }
-
 
 #ifdef ACE_CC_YY_USE_PROTOS
 void ace_cc_yy_flush_buffer( ACE_CC_YY_BUFFER_STATE b )
@@ -1458,7 +1439,6 @@ ace_cc_yy_size_t size;
   }
 #endif
 
-
 #ifndef ACE_CC_YY_NO_SCAN_STRING
 #ifdef ACE_CC_YY_USE_PROTOS
 ACE_CC_YY_BUFFER_STATE ace_cc_yy_scan_string( ace_cc_yyconst char *ace_cc_yy_str )
@@ -1474,7 +1454,6 @@ ace_cc_yyconst char *ace_cc_yy_str;
   return ace_cc_yy_scan_bytes( ace_cc_yy_str, len );
   }
 #endif
-
 
 #ifndef ACE_CC_YY_NO_SCAN_BYTES
 #ifdef ACE_CC_YY_USE_PROTOS
@@ -1514,7 +1493,6 @@ int len;
   }
 #endif
 
-
 #ifndef ACE_CC_YY_NO_PUSH_STATE
 #ifdef ACE_CC_YY_USE_PROTOS
 static void ace_cc_yy_push_state( int new_state )
@@ -1548,7 +1526,6 @@ int new_state;
   }
 #endif
 
-
 #ifndef ACE_CC_YY_NO_POP_STATE
 static void ace_cc_yy_pop_state()
   {
@@ -1558,7 +1535,6 @@ static void ace_cc_yy_pop_state()
   BEGIN(ace_cc_yy_start_stack[ace_cc_yy_start_stack_ptr]);
   }
 #endif
-
 
 #ifndef ACE_CC_YY_NO_TOP_STATE
 static int ace_cc_yy_top_state()
@@ -1630,7 +1606,6 @@ ace_cc_yyconst char *s;
   return n;
   }
 #endif
-
 
 #ifdef ACE_CC_YY_USE_PROTOS
 static void *ace_cc_yy_flex_alloc( ace_cc_yy_size_t size )

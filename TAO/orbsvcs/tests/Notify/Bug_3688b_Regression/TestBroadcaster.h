@@ -32,5 +32,4 @@ class bug3688_Export TestBroadcaster
     CosNotifyChannelAdmin::SequenceProxyPushConsumer_var mv_sequenceProxyPushConsumer;
 }; /* end of TestBroadcaster */
 
-
 #endif /* testBroadcaster_h */

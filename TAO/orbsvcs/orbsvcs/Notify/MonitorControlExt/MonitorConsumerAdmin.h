@@ -60,7 +60,6 @@ public:
     CosNotifyChannelAdmin::ClientType ctype,
     CosNotifyChannelAdmin::ProxyID_out proxy_id) override;
 
-
   TAO_MonitorEventChannel* get_ec () const;
 
   ACE_CString const & stat_name () const;

@@ -35,7 +35,6 @@ int ace_yyparse ();
 #endif
 #endif /* ! YYPARSE_PARAM */
 
-
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 #if (ACE_USES_CLASSIC_SVC_CONF == 1)
@@ -93,7 +92,6 @@ ace_create_service_type (ACE_TCHAR const *,
                          void *,
                          unsigned int,
                          ACE_Service_Object_Exterminator = nullptr);
-
 
 ACE_END_VERSIONED_NAMESPACE_DECL
 

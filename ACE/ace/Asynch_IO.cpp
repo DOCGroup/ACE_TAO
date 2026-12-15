@@ -755,7 +755,6 @@ ACE_Asynch_Connect::Result::connect_handle () const
   return this->implementation ()->connect_handle ();
 }
 
-
 ACE_Asynch_Connect_Result_Impl *
 ACE_Asynch_Connect::Result::implementation () const
 {

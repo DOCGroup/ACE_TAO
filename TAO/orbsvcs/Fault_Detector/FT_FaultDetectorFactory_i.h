@@ -25,7 +25,6 @@
 #include <orbsvcs/FT_ReplicationManagerC.h>
 #include <ace/Thread_Manager.h>
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /////////////////////

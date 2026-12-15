@@ -25,7 +25,6 @@ class TAO_Network_Priority_Mapping_Manager;
 class TAO_Network_Priority_Mapping_Manager_var;
 using TAO_Network_Priority_Mapping_Manager_ptr = TAO_Network_Priority_Mapping_Manager *;
 
-
 namespace RTCORBA
 {
 }

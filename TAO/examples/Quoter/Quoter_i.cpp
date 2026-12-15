@@ -217,7 +217,6 @@ Quoter_i::copy (CosLifeCycle::FactoryFinder_ptr there,
       throw CosLifeCycle::NoFactory ();
     }
 
-
   return lifeCycleObject_ptr;
 }
 

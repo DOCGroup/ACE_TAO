@@ -227,7 +227,6 @@ test_long_seq (Test::Roundtrip_ptr roundtrip)
   return 0;
 }
 
-
 int
 test_short_seq (Test::Roundtrip_ptr roundtrip)
 {

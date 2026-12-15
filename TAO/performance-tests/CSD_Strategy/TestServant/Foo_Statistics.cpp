@@ -24,20 +24,17 @@ Foo_Statistics::init(unsigned num_clients, unsigned num_loops)
   this->num_loops_   = num_loops;
 }
 
-
 void
 Foo_Statistics::expected(unsigned op_num, unsigned count)
 {
   this->expected_[op_num-1] = count * this->num_clients_ * this->num_loops_;
 }
 
-
 void
 Foo_Statistics::actual(unsigned op_num, unsigned count)
 {
   this->actual_[op_num-1] += count;
 }
-
 
 bool
 Foo_Statistics::actual_vs_expected()
@@ -56,7 +53,6 @@ Foo_Statistics::actual_vs_expected()
 
   return true;
 }
-
 
 unsigned
 Foo_Statistics::total() const

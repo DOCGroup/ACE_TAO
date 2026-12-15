@@ -113,7 +113,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
 
-
       CORBA::PolicyList policies (4);
       policies.length (4);
 
@@ -226,7 +225,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       CORBA::String_var first_test_ior =
         orb->object_to_string (first_test.in ());
-
 
       CORBA::String_var second_test_ior =
         orb->object_to_string (second_test.in ());

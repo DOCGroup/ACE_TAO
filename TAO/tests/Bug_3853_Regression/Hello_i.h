@@ -1,4 +1,3 @@
-
 #ifndef HELLO_I_H
 #define HELLO_I_H
 
@@ -28,7 +27,6 @@ public:
 private:
   CORBA::ORB_var orb_;
 };
-
 
 #endif /* HELLO_I_H  */
 

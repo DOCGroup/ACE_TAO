@@ -84,7 +84,6 @@ private:
   JAWS_IO_SOCK_Acceptor acceptor_;
 };
 
-
 class JAWS_Export JAWS_IO_Asynch_Acceptor : public JAWS_IO_Acceptor
 {
 public:

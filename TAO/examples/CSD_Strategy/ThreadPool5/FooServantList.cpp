@@ -128,7 +128,6 @@ FooServantList::create_and_activate(CORBA::ORB_ptr orb,
     }
 }
 
-
 void
 FooServantList::client_done()
 {
@@ -155,7 +154,6 @@ FooServantList::collocated_client () const
 {
   return collocated_client_;
 }
-
 
 void
 FooServantList::deactivate_servant ()

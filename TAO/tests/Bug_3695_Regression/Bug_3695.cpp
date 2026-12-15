@@ -42,7 +42,6 @@ private:
   TAO_IIOP_Profile *const pro_;
 };
 
-
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   CORBA::ORB_var orb = CORBA::ORB_init (argc, argv);

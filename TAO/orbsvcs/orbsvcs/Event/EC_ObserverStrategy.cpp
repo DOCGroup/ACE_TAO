@@ -85,7 +85,6 @@ TAO_EC_Basic_ObserverStrategy::append_observer (
   return this->handle_generator_;
 }
 
-
 void
 TAO_EC_Basic_ObserverStrategy::remove_observer (
        RtecEventChannelAdmin::Observer_Handle handle)

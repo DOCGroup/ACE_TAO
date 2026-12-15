@@ -7,7 +7,6 @@
 #define TAO_AV_TRANSPORT_H
 #include /**/ "ace/pre.h"
 
-
 #include "orbsvcs/AV/FlowSpec_Entry.h"
 #include "orbsvcs/AV/AV_Core.h"
 

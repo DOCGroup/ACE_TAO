@@ -53,7 +53,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 ACE_THR_FUNC_RETURN
 test_server (void *arg)
 {

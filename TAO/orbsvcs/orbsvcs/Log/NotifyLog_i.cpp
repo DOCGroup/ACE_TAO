@@ -72,7 +72,6 @@ TAO_NotifyLog_i::copy_with_id (DsLogAdmin::LogId id)
   return log._retn ();
 }
 
-
 void
 TAO_NotifyLog_i::destroy ()
 {

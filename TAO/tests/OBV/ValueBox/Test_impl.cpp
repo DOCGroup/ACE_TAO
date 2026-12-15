@@ -69,7 +69,6 @@ Test_impl::basic_op3 (::CORBA::Long p1, ::CORBA::Long& p2,
   return p1 * 3;
 }
 
-
 VBstring *
 Test_impl::string_op1 (::VBstring * p1,
                        ::VBstring *& p2,
@@ -215,7 +214,6 @@ Test_impl::struct_op3 (::VBvariable_struct1 * p1,
   return retval;
 }
 
-
 void
 Test_impl::struct_op4 (::Variable_Struct1 const & p1,
                        ::Variable_Struct1 & p2,
@@ -229,7 +227,6 @@ Test_impl::struct_op4 (::Variable_Struct1 const & p1,
   p2.l *=  3;
   rotate_string ((CORBA::Char *)p2.str.in());
 }
-
 
 ::VBlongarray *
 Test_impl::array_op1 (::VBlongarray * p1,
@@ -273,7 +270,6 @@ Test_impl::array_op2 (::LongArray const p1,
       p3[i] = p1[i];
     }
 }
-
 
 ::VBstringarray *
 Test_impl::array_op3 (::VBstringarray * p1,
@@ -325,7 +321,6 @@ Test_impl::array_op4 (::StringArray const p1,
 
   p3 = sa;
 }
-
 
 ::VBfixed_union1 *
 Test_impl::union_op1 (::VBfixed_union1 * p1,
@@ -471,7 +466,6 @@ Test_impl::union_op4 (::Variable_Union1 const & p1,
       break;
     }
 }
-
 
 void
 Test_impl::shutdown ()

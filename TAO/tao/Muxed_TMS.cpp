@@ -159,7 +159,6 @@ TAO_Muxed_TMS::dispatch_reply (TAO_Pluggable_Reply_Params &params)
       result = 0;
     }
 
-
   return result;
 }
 

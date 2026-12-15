@@ -119,5 +119,4 @@ private:
   pool_t *pool_t_;
 };
 
-
 #endif /* GRID_I_H */

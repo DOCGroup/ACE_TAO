@@ -12,7 +12,6 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_main.h"
 
-
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO) || defined (ACE_HAS_AIO_CALLS)
   // This only works on Win32 platforms and on Unix platforms supporting
   // POSIX aio calls.
@@ -71,7 +70,6 @@ private:
   // File size
 };
 
-
 Simple_Tester::Simple_Tester ()
   : input_file_ (ACE_INVALID_HANDLE),
     dump_file_ (ACE_INVALID_HANDLE)
@@ -83,7 +81,6 @@ Simple_Tester::~Simple_Tester ()
   ACE_OS::close (this->input_file_);
   ACE_OS::close (this->dump_file_);
 }
-
 
 int
 Simple_Tester::open ()
@@ -120,7 +117,6 @@ Simple_Tester::open ()
 
   return 0;
 }
-
 
 int
 Simple_Tester::initiate_read_file ()

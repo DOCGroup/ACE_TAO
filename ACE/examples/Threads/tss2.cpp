@@ -165,7 +165,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
 ACE_SINGLETON_TEMPLATE_INSTANTIATE(ACE_TSS_Singleton, TSS_Data, ACE_SYNCH_MUTEX);
 
-
 #else
 
 int

@@ -108,7 +108,6 @@ int Logging_Handler::write_log_record (ACE_Message_Block *mblk)
   return ACE_Utils::truncate_cast<int> (mblk->total_length ());
 }
 
-
 int Logging_Handler::log_record ()
 {
   ACE_Message_Block *mblk = nullptr;

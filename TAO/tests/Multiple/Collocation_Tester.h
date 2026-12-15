@@ -20,7 +20,6 @@ struct Quote
   static const char *bottom;
 };
 
-
 class Collocation_Tester
 {
 public:

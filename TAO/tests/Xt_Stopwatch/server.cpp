@@ -56,7 +56,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   Stopwatch_display stopwatch (toplevel);
 
-
   try
     {
       CORBA::ORB_var orb =

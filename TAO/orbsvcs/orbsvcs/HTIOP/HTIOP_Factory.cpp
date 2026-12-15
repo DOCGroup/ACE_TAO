@@ -138,7 +138,6 @@ TAO::HTIOP::Protocol_Factory::requires_explicit_endpoint () const
   return 0;
 }
 
-
 TAO_END_VERSIONED_NAMESPACE_DECL
 
 ACE_STATIC_SVC_DEFINE (TAO_HTIOP_Protocol_Factory,

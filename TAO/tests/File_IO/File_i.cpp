@@ -68,7 +68,6 @@ FileImpl::System::open (char const *file_name,
   File::Descriptor_var fd =
     File::Descriptor::_narrow (obj.in ());
 
-
   return fd._retn ();
 }
 

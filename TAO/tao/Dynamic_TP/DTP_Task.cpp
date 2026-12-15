@@ -416,7 +416,6 @@ TAO_DTP_Task::svc ()
   return 0;
 }
 
-
 int
 TAO_DTP_Task::close (u_long flag)
 {
@@ -464,7 +463,6 @@ TAO_DTP_Task::close (u_long flag)
   }
   return 0;
 }
-
 
 void
 TAO_DTP_Task::set_init_pool_threads (size_t thr_count)

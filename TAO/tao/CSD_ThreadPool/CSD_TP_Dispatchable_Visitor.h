@@ -62,7 +62,6 @@ namespace TAO
       /// was located.
       TP_Request* request();
 
-
     private:
       /// A handle to the located request.
       TP_Request_Handle request_;
