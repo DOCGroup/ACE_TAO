@@ -2,9 +2,7 @@
 #define guard_vector_anyop
 /**
  * @file
- *
  * @brief CORBA::Any insertion/extraction for std::vector
- *
  * @author Jeff Parsons
  */
 

@@ -92,7 +92,6 @@ UTL_ExprList::Expression_Deleter::operator() (AST_Expression *expression) const
     }
 }
 
-// Get list item.
 AST_Expression *
 UTL_ExprList::head ()
 {

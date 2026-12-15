@@ -36,7 +36,6 @@ Iterator_Factory_i::get_iterator (char const *pathname,
         throw Web_Server::Error_Result (500);
     }
 
-
   // Activate the Content_Iterator object.
   Web_Server::Content_Iterator_var iterator =
     iterator_servant->_this ();
@@ -50,7 +49,7 @@ Iterator_Factory_i::get_iterator (char const *pathname,
 
   if (this->modification_date (&file_status,
                                metadata) != 0)
-    // HTTP 1.1 "Internal Server Error.
+      // HTTP 1.1 "Internal Server Error.
     throw Web_Server::Error_Result (500);
 
   if (this->content_type (pathname,
@@ -58,7 +57,7 @@ Iterator_Factory_i::get_iterator (char const *pathname,
     // HTTP 1.1 "Internal Server Error.
     throw Web_Server::Error_Result (500);
 
-  contents = iterator._retn (); // Make a copy
+  contents = iterator._retn ();
 }
 
 int

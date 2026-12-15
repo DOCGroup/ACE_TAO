@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    valuetype_init_ch.cpp
+ *  @file valuetype_init_ch.cpp
  *
- *  Visitor generating code for Valuetypes factory in the client header
+ *  @brief Visitor generating code for Valuetypes factory in the client header
  *  (see IDL to C++ mapping). Based on ptc/00-01-02.
  *
  *  @author Boris Kolpackov <bosk@ipmce.ru>
  */
-//=============================================================================
 
 #include "valuetype.h"
 

@@ -14,7 +14,7 @@ ACE_TCHAR const *ior2_file = 0;
 int
 parse_args (int argc, ACE_TCHAR *argv[])
 {
-  if (argc != 5)  // foo -o IOR_1 -o IOR_2
+  if (argc != 5)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Wrong number of arguments.\n"),
                       -1);

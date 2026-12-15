@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file   Smart_Proxies.h
+ *  @file Smart_Proxies.h
  *
- * This file contains a base class for the generated smart proxy classes
+ * @brief This file contains a base class for the generated smart proxy classes
  * It's purpose is to hold the pointer to the real proxy
  *
  *  @author Brian Wallis <brian.wallis@ot.com.au>
  */
-//=============================================================================
 
 #ifndef TAO_SMARTPROXIES_H
 #define TAO_SMARTPROXIES_H
@@ -35,11 +33,9 @@ class TAO_SmartProxies_Export TAO_Smart_Proxy_Base
   : public ::CORBA::LocalObject
 {
 public:
-  /// Destructor
   ~TAO_Smart_Proxy_Base () override;
 
 protected:
-  /// Constructor.
   TAO_Smart_Proxy_Base () = default;
 
   /// Constructor.

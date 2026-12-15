@@ -356,7 +356,6 @@ Clerk_i::register_clerk ()
       char clerk_mc_name[MAXHOSTNAMELEN];
       ACE_OS::hostname (host_name, MAXHOSTNAMELEN);
 
-      //CosNaming::Name clerk_name (clerk_context_name);
       CosNaming::Name clerk_name;
       clerk_name.length (2);
 

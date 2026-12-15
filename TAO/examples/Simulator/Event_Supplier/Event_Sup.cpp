@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    Event_Sup.cpp
- *
- * Event Supplier for the flight simulator
- *
+ *  @file Event_Sup.cpp
+ * @brief Event Supplier for the flight simulator
  *  @author originally David Levine (levine@cs.wustl.edu) and Tim Harrison (harrison@cs.wustl.edu) modified Michael Kircher (mk1@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #include "Event_Sup.h"
 #include "NavWeapC.h"
@@ -269,7 +263,6 @@ Event_Supplier::insert_event_data (CORBA::Any &data,
         navigation_.computation_time = (*sched_data)->computation_time;
         navigation_.update_data =      0;
 
-
         // because the scheduler data does not supply these values
         navigation_.utilization = (double) (20.0 + ACE_OS::rand() % 10);
         navigation_.overhead = (double) (ACE_OS::rand() % 10);
@@ -358,7 +351,6 @@ Event_Supplier::insert_event_data (CORBA::Any &data,
   }
 }
 
-
 // Function get_options.
 
 unsigned int
@@ -435,7 +427,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       orb_Manager.init (argc,
                         argv);
-
 
       // Create the demo supplier.
       Event_Supplier *event_Supplier_ptr;

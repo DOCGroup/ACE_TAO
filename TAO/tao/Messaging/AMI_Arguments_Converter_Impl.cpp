@@ -114,8 +114,6 @@ TAO_AMI_Arguments_Converter_Impl::handle_corba_exception (
     reply_dispatcher ()->dispatch_reply (params);
 }
 
-// *********************************************************************
-
 // Initialization and registration of dynamic service object.
 
 int

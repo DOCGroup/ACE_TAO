@@ -1,8 +1,6 @@
 /**
- *  @file    RW_Process_Mutex_Test.cpp
- *
- *  Tests an @c ACE_RW_Process_Mutex shared between multiple child processes.
- *
+ *  @file RW_Process_Mutex_Test.cpp
+ *  @brief Tests an @c ACE_RW_Process_Mutex shared between multiple child processes.
  *  @author Steve Huston <shuston@riverace.com>
  */
 
@@ -17,7 +15,6 @@
 #include "ace/Time_Value.h"
 #include "ace/OS_NS_sys_time.h"
 #include "ace/OS_NS_unistd.h"
-
 
 // The parent process is number -1. Writer is 0; Readers are 1-3.
 static int child_nr = -1;
@@ -118,7 +115,6 @@ Child::any_overlaps (Child const &other) const
     }
   return overlap;
 }
-
 
 // Explain usage and exit.
 static void

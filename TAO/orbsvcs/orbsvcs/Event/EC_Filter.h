@@ -1,6 +1,5 @@
 /**
- *  @file   EC_Filter.h
- *
+ *  @file EC_Filter.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -48,7 +47,6 @@ class TAO_EC_QOS_Info;
 class TAO_RTEvent_Serv_Export TAO_EC_Filter
 {
 public:
-  /// constructor...
   TAO_EC_Filter ();
 
   /// destructor...
@@ -151,8 +149,6 @@ private:
   TAO_EC_Filter* parent_;
 };
 
-// ****************************************************************
-
 /**
  * @class TAO_EC_Null_Filter
  *
@@ -169,7 +165,6 @@ private:
 class TAO_RTEvent_Serv_Export TAO_EC_Null_Filter : public TAO_EC_Filter
 {
 public:
-  /// Constructor.
   TAO_EC_Null_Filter ();
 
   // = The TAO_EC_Filter methods, please check the documentation in
@@ -189,16 +184,12 @@ public:
                                 TAO_EC_QOS_Info const &qos_info) override;
 };
 
-// ****************************************************************
-
 // @@ Add more types of filters like:
 // - Events in a sequence.
 // - Events in a sequence with timeouts.
 // - Conjunction with timeout [as opposed to disjunction of
 //     conjunction and a timeout]
 // - etc.
-
-// ****************************************************************
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 

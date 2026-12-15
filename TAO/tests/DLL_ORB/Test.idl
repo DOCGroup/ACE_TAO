@@ -1,8 +1,6 @@
 /**
  * @file Test.idl
- *
- * "Test" IDL interface for the DLL_ORB test.
- *
+ * @brief "Test" IDL interface for the DLL_ORB test.
  * @author Ossama Othman <ossama@uci.edu>
  */
 

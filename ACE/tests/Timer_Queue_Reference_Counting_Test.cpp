@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Timer_Queue_Reference_Counting_Test.cpp
+ *  @file Timer_Queue_Reference_Counting_Test.cpp
  *
- *  This test is used to check reference counting of the Event
+ *  @brief This test is used to check reference counting of the Event
  *  Handler when it interacts with Timer Queues.
  *
  *  @author Irfan Pyarali <irfan@oomworks.com>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/Get_Opt.h"

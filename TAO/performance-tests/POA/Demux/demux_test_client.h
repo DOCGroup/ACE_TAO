@@ -1,16 +1,11 @@
 #ifndef TAO_DEMUX_TEST_CLIENT_H
 #define TAO_DEMUX_TEST_CLIENT_H
 
-//=============================================================================
 /**
- *  @file    demux_test_client.h
- *
- *  Definition of the client-side demux_test class
- *
+ *  @file demux_test_client.h
+ *  @brief Definition of the client-side demux_test class
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
-
 
 // FUZZ: disable check_for_math_include
 
@@ -39,7 +34,6 @@ public:
     OP_PTR op_;
   };
 
-  /// CTOR
   Demux_Test_Client ();
 
   /// DTOR

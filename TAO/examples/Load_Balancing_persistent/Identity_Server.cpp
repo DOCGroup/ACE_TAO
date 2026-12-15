@@ -78,7 +78,6 @@ Identity_Server::init (int argc,
                                                    this->orb_manager_.poa_manager (),
                                                    policies);
 
-
       // Destroy policy objects
       for (CORBA::ULong i = 0;
            i < policies.length ();
@@ -138,7 +137,6 @@ Identity_Server::register_groups ()
       ACE_DEBUG ((LM_DEBUG,
                   "(%N | %l) <Unbind> harmless here\n"));
     }
-
 
   // We want to make two groups Random & Round Robin.
   Load_Balancer::Object_Group_var random_group =

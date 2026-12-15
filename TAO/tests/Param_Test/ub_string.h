@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    ub_string.h
- *
- *   Tests unbounded string
- *
+ *  @file ub_string.h
+ *   @brief Tests unbounded string
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef PARAM_TEST_UNBOUNDED_STRING_H
 #define PARAM_TEST_UNBOUNDED_STRING_H
@@ -18,7 +13,6 @@
 class Test_Unbounded_String
 {
 public:
-  /// ctor
   Test_Unbounded_String ();
 
   /// dtor

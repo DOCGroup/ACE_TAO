@@ -1,14 +1,10 @@
-
-//=============================================================================
 /**
- *  @file     client.cpp
+ *  @file client.cpp
  *
  *   See README.
  *
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 #include "ace/Read_Buffer.h"

@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    multdim_array.h
- *
- *   Tests multi dimensional array
- *
+ *  @file multdim_array.h
+ *   @brief Tests multi dimensional array
  *  @author Bala
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_MULTDIM_ARRAY_H
 #define PARAM_TEST_MULTDIM_ARRAY_H
@@ -19,7 +13,6 @@
 class Test_Multdim_Array
 {
 public:
-  /// ctor
   Test_Multdim_Array ();
 
   /// dtor

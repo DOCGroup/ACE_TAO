@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    be_visitor_argument.h
+ *  @file be_visitor_argument.h
  *
- *  Visitors for generation of code for Arguments. These are used for the
+ *  @brief Visitors for generation of code for Arguments. These are used for the
  *  interpretive styled stubs and skeletons
  *
  *  @author Aniruddha Gokhale and Carlos O'Ryan
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_ARGUMENT_H
 #define _BE_VISITOR_ARGUMENT_H

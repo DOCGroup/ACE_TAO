@@ -1,6 +1,5 @@
 /**
- *  @file   EC_MT_Dispatching.h
- *
+ *  @file EC_MT_Dispatching.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -35,7 +34,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RTEvent_Serv_Export TAO_EC_MT_Dispatching : public TAO_EC_Dispatching
 {
 public:
-  /// Constructor
   /// It will create @a nthreads servicing threads...
   TAO_EC_MT_Dispatching (int nthreads,
                          int thread_creation_flags,

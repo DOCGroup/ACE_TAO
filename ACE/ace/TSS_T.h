@@ -1,10 +1,7 @@
-//==========================================================================
 /**
- *  @file    TSS_T.h
- *
+ *  @file TSS_T.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//==========================================================================
 
 #ifndef ACE_TSS_T_H
 #define ACE_TSS_T_H

@@ -16,6 +16,7 @@ public:
       UNBIND,
       REBIND
     };
+  /// Initializes name options and the naming context.
   Dump_Restore (int argc, ACE_TCHAR *argv[]);
   // Initialize name options and naming context
 
@@ -30,6 +31,7 @@ private:
   ACE_TCHAR hostname_[MAXHOSTNAMELEN + 1];
   // Cache the hostname and port number for remote case
 
+  /// Displays the user menu.
   void display_menu ();
 
   /// Selects the PROC_LOCAL naming context.
@@ -44,7 +46,6 @@ private:
 
   /// Exits the application gracefully.
   int quit ();
-  // Gracefully exit.
 
   int populate (Dump_Restore::Operation_Type op);
 

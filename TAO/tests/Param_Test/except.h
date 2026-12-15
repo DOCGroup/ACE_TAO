@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file   except.h
- *
- * Tests system and user exceptions
- *
+ *  @file except.h
+ * @brief Tests system and user exceptions
  *  @author Carlos O'Ryan
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_EXCEPTION_H
 #define PARAM_TEST_EXCEPTION_H
@@ -18,7 +12,6 @@
 class Test_Exception
 {
 public:
-  /// ctor
   Test_Exception ();
 
   /// dtor

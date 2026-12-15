@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file   Service_Type_Repository.h
- *
+ *  @file Service_Type_Repository.h
  *  @author Marina Spivak <marina@cs.wustl.edu>
  *  @author Seth Widoff <sbw1@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SERVICE_TYPE_REPOSITORY_H
 #define TAO_SERVICE_TYPE_REPOSITORY_H
@@ -189,6 +185,7 @@ private:
     CORBA::Boolean has_subtypes_;
   };
 
+  /// Store property values because inherited property sequences are temporary.
   using Prop_Map = ACE_Hash_Map_Manager_Ex<CORBA::String_var,
                                            CosTradingRepos::ServiceTypeRepository::PropStruct*,
                                            ACE_Hash<CORBA::String_var>,

@@ -1,15 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    server.cpp
- *
- *  In this example,
- *
+ *  @file server.cpp
+ *  @brief In this example,
  *  @author Irfan Pyarali
  */
-//=============================================================================
-
-
 #include "ace/streams.h"
 #include "ace/SString.h"
 #include "test_i.h"

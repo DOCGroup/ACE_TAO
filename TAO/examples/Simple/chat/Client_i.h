@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    Client_i.h
- *
- *  Definition of the Chat Client class, Client_i.
- *
+ *  @file Client_i.h
+ *  @brief Definition of the Chat Client class, Client_i.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef CLIENT_I_H
 #define CLIENT_I_H
@@ -37,7 +32,6 @@
 class Client_i : public ACE_Event_Handler
 {
 public:
-  /// Constructor.
   Client_i ();
 
   /// Initialize the client communication with the server.

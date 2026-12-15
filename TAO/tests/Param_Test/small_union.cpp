@@ -1,21 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    small_union.cpp
- *
- *  tests Small_Unions
- *
+ *  @file small_union.cpp
+ *  @brief tests Small_Unions
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "helper.h"
 #include "small_union.h"
 
-// ************************************************************************
 //               Test_Small_Union
-// ************************************************************************
 
 size_t Test_Small_Union::counter = 0;
 

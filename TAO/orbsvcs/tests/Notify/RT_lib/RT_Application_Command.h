@@ -1,6 +1,5 @@
 /**
  *  @file RT_Application_Command.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -24,7 +23,6 @@
 class TAO_RT_NOTIFY_TEST_Export TAO_Notify_Tests_RT_Application_Command : public TAO_Notify_Tests_Application_Command
 {
 public:
-  /// Constructor
   TAO_Notify_Tests_RT_Application_Command ();
 
   /// Destructor

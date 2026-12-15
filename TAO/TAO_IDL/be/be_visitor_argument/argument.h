@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    argument.h
- *
- *  Visitors for generation of code for Argument
- *
+ *  @file argument.h
+ *  @brief Visitors for generation of code for Argument
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "be_visitor_argument.h"
 #include "be_visitor_context.h"

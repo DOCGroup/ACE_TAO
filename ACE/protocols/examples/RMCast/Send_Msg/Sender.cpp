@@ -35,8 +35,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
       socket.send (&msg, sizeof (msg));
     }
 
-    // Keep running in case retransmissions are needed.
-    //
+  // Keep running in case retransmissions are needed.
     ACE_OS::sleep (ACE_Time_Value (50, 0));
 
     return 0;

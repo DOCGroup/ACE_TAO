@@ -1,12 +1,7 @@
-//=============================================================================
 /**
  *  @file IOR_Table_Impl.h
- *
  *  @author Carlos O'Ryan (coryan@uci.edu)
  */
-//=============================================================================
-
-
 #ifndef TAO_IOR_TABLE_IMPL_H
 #define TAO_IOR_TABLE_IMPL_H
 

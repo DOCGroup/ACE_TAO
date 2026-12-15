@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    DualEC_Sup.h
+ *  @file DualEC_Sup.h
  *
- * Event supplier for visualization of scheduling behavior, using
+ * @brief Event supplier for visualization of scheduling behavior, using
  * arrival and dispatch data logged by an EC dispatch command object
  *
  *  @author Chris Gill (cdgill@cs.wustl.edu) Adapted from the orginal DOVE simulation event supplier written by Michael Kircher (mk1@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef DUALEC_SUP_H
 #define DUALEC_SUP_H
@@ -35,7 +31,6 @@ struct Schedule_Viewer_Data
   u_long completion_time;
   u_long computation_time;
 };
-
 
 /**
  * @class DualEC_Supplier

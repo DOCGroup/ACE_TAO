@@ -1,11 +1,8 @@
-//=============================================================================
 /**
- *  @file   LB_Factory_Server.h
- *
+ *  @file LB_Factory_Server.h
  *  @author Jaiganesh Balasubramanian <jai@doc.ece.uci.edu>
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 
 #include "orbsvcs/CosLoadBalancingC.h"
@@ -26,7 +23,6 @@
 class LB_Factory_Server
 {
 public:
-  /// Constructor
   LB_Factory_Server (int argc, ACE_TCHAR ** argv);
 
   /// destroys LoadManager, ORB and POA.

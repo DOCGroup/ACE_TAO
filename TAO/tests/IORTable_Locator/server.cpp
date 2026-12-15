@@ -8,7 +8,6 @@
 
 CORBA::String_var testIOR;
 
-//*************************************************************************
 class Task
   : public virtual IORTable::Locator,
     public virtual CORBA::LocalObject

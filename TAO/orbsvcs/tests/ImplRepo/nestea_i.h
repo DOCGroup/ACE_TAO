@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    nestea_i.h
- *
- *  This class is an implementation of the Nestea Bookshelf interface.
- *
+ *  @file nestea_i.h
+ *  @brief This class is an implementation of the Nestea Bookshelf interface.
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #if !defined (NESTEA_I_H)
 #define NESTEA_I_H

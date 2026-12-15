@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file   FlReactor_Test.cpp
+ *  @file FlReactor_Test.cpp
  *
- * A simple test that ilustrates the integration of the fast-light
+ * @brief A simple test that ilustrates the integration of the fast-light
  * toolkit (http://fltk.easysw.org/) with ACE, it uses FL to create
  * an OpenGL window and display a polygon, it uses ACE to open an
  * acceptor. Every time there is a connection the number of polygons
@@ -11,8 +10,6 @@
  *
  *  @author Carlos O'Ryan <coryan@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 

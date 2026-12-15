@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file     IIOPEndpointValue_i.h
- *
- *  Implementation of the IIOP-Specific endpoint policy value
- *
+ *  @file IIOPEndpointValue_i.h
+ *  @brief Implementation of the IIOP-Specific endpoint policy value
  *  @author  Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
 
 #ifndef _TAO_IIOP_ENDPOINT_VALUE_I_H_
 #define _TAO_IIOP_ENDPOINT_VALUE_I_H_

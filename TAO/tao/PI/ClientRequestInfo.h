@@ -1,13 +1,11 @@
-//=============================================================================
 /**
  * @file ClientRequestInfo.h
  *
- * This is the implementation of the
+ * @brief This is the implementation of the
  * PortableInterceptor::ClientRequestInfo interface.
  *
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #ifndef TAO_CLIENT_REQUEST_INFO_H
 #define TAO_CLIENT_REQUEST_INFO_H

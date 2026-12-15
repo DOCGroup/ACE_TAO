@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file     ORB_Table.h
- *
+ *  @file ORB_Table.h
  *  @author Ossama Othman
  *  @author Carlos O'Ryan
  */
-//=============================================================================
-
 
 #ifndef TAO_ORB_TABLE_H
 #define TAO_ORB_TABLE_H
@@ -140,8 +136,6 @@ namespace TAO
     ::TAO_ORB_Core * first_orb_ {};
   };
 
-  // -----------------------------------------------
-
   /**
    * @class ORB_Table_Ref_Counter
    *
@@ -158,10 +152,8 @@ namespace TAO
     /// Constructor.
     ORB_Core_Ref_Counter (::TAO_ORB_Core * core);
 
-    /// Destructor.
     ~ORB_Core_Ref_Counter ();
 
-    /// Copy constructor.
     ORB_Core_Ref_Counter (ORB_Core_Ref_Counter const & rhs);
 
     /// Assignment operator.

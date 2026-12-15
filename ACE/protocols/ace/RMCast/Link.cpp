@@ -276,7 +276,7 @@ namespace ACE_RMCast
         if (!((is >> id) && (is >> size))) break;
 
         //cerr << 6 << "reading profile with id " << id << " "
-        //     << size << " bytes long" << endl;
+        //     << profile_size << " bytes long" << endl;
 
         Profile::Header hdr (id, size);
 

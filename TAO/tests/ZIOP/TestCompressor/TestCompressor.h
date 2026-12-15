@@ -1,13 +1,10 @@
-// ===================================================================
 /**
- *  @file   TestCompressor.h
+ *  @file TestCompressor.h
  *
  *  See http://www.zlib.net/manual.html for the zlib interface itself
  *
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-// ===================================================================
-
 #ifndef TAO_TESTCOMPRESSOR_H
 #define TAO_TESTCOMPRESSOR_H
 

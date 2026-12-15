@@ -1,5 +1,5 @@
 /**
- *  @file    RequestProcessingStrategy.cpp
+ *  @file RequestProcessingStrategy.cpp
  */
 #include "tao/PortableServer/RequestProcessingStrategy.h"
 

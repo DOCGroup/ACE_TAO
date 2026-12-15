@@ -1,15 +1,11 @@
-//=============================================================================
 /**
- *  @file   CEC_Reactive_ConsumerControl.h
- *
+ *  @file CEC_Reactive_ConsumerControl.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
- * More details can be found in:
+ * @brief More details can be found in:
  *
  * http://doc.ece.uci.edu/~coryan/EC/
  */
-//=============================================================================
-
 
 #ifndef TAO_CEC_REACTIVE_CONSUMERCONTROL_H
 #define TAO_CEC_REACTIVE_CONSUMERCONTROL_H
@@ -170,8 +166,6 @@ private:
 #endif /* TAO_HAS_CORBA_MESSAGING */
 };
 
-// ****************************************************************
-
 class TAO_CEC_Ping_Push_Consumer
   : public TAO_ESF_Worker<TAO_CEC_ProxyPushSupplier>
 {
@@ -188,8 +182,6 @@ public:
 private:
   TAO_CEC_ConsumerControl *control_;
 };
-
-// ****************************************************************
 
 class TAO_CEC_Ping_Pull_Consumer
   : public TAO_ESF_Worker<TAO_CEC_ProxyPullSupplier>

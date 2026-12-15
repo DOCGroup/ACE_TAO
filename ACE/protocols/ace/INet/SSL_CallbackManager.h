@@ -1,6 +1,5 @@
 /**
  * @file SSL_CallbackManager.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

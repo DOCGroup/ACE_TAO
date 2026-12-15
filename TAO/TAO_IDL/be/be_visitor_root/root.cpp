@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    root.cpp
- *
- *  Visitor generating code for the Root node. This is a generic visitor.
- *
+ *  @file root.cpp
+ *  @brief Visitor generating code for the Root node. This is a generic visitor.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "root.h"
 

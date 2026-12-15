@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    client.cpp
- *
- *  client side main program
- *
+ *  @file client.cpp
+ *  @brief client side main program
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "demux_test_client.h"
 #include "tao/debug.h"

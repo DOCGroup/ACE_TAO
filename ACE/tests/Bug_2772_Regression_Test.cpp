@@ -1,5 +1,5 @@
 /// @file Bug_2772_Regression_Test.cpp
-/// Test bug 2772 regression
+/// @brief Test bug 2772 regression
 ///
 /// @author Johnny Willemsen
 
@@ -108,7 +108,6 @@ void ThreadTest::workerThread()
       ACE_DEBUG ((LM_DEBUG,
                   ACE_TEXT ("%t Thread finished double acquire.\n")));
     }
-
 
    // Wait for the STOP condition to occur
    m_stopCondition.wait();

@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    DynFixed_i.h
- *
+ *  @file DynFixed_i.h
  *  @author Johnny Willemsen <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
 #ifndef TAO_DYNFIXED_I_H
 #define TAO_DYNFIXED_I_H
 #include /**/ "ace/pre.h"
@@ -38,7 +34,6 @@ class TAO_DynamicAny_Export TAO_DynFixed_i
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   explicit TAO_DynFixed_i (CORBA::Boolean allow_truncation = true);
 
   /// Initialize from an Any or a TypeCode.

@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Locator_Request_Reply.h
- *
+ *  @file Locator_Request_Reply.h
  *  @author Nanbor Wang
  */
-//=============================================================================
-
 
 #ifndef ACE_LOCATOR_REQUEST_REPLY_H
 #define ACE_LOCATOR_REQUEST_REPLY_H
@@ -24,7 +20,6 @@
 class ACE_Svc_Export ACE_URL_Locator_Request
 {
 public:
-  /// Default ctor.
   ACE_URL_Locator_Request ();
 
   ~ACE_URL_Locator_Request ();

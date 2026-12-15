@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    wchar_reference.cpp
+ *  @file wchar_reference.cpp
  *
- *  C++ reference data for testing interoperability with wchars. This is
+ *  @brief C++ reference data for testing interoperability with wchars. This is
  *  linked into both clients and servers so that both sides have common
  *  values for testing what is received or sent.
  *
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
 
 #include "wchar_reference.h"
 #include "ace/Log_Msg.h"

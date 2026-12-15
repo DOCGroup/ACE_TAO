@@ -116,7 +116,6 @@ Receiver::init (int,
   name [0].id =
     CORBA::string_dup ("Receiver");
 
-  // Initialize the naming services
   if (this->naming_client_.init (TAO_AV_CORE::instance ()->orb ()) != 0)
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Unable to initialize "

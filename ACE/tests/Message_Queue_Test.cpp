@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    Message_Queue_Test.cpp
+ *  @file Message_Queue_Test.cpp
  *
- *    This is:
+ *    @brief This is:
  *    0) a test that ensures key ACE_Message_Queue features are
  *       working properly, including timeouts and priorities
  *    1) a simple test of the ACE_Message_Queue that illustrates how to
@@ -18,8 +16,6 @@
  *  @author David L. Levine <levine@cs.wustl.edu>
  *  @author and Douglas C. Schmidt <schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/Atomic_Op.h"
@@ -57,6 +53,7 @@ static ACE_High_Res_Timer *timer = nullptr;
 #if defined (ACE_HAS_THREADS)
 using SYNCH_QUEUE = ACE_Message_Queue<ACE_MT_SYNCH>;
 
+/// Container for queue data shared by the multithreaded performance test.
 struct Queue_Wrapper
 {
   /// Queue used by the sender and receiver.

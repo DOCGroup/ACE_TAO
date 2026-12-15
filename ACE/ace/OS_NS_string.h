@@ -1,12 +1,9 @@
-//=============================================================================
 /**
- *  @file   OS_NS_string.h
- *
+ *  @file OS_NS_string.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Jesper S. M|ller<stophph@diku.dk>
  *  @author and a cast of thousands...
  */
-//=============================================================================
 
 #ifndef ACE_OS_NS_STRING_H
 #define ACE_OS_NS_STRING_H
@@ -170,7 +167,6 @@ namespace ACE_OS {
   extern ACE_Export
   char *strerror_emulation (int errnum);
 #endif /* ACE_LACKS_STRERROR */
-
 
   /// Returns a string describing the signal number passed in the
   /// argument @a signum. If the supplied signal number is out of range,

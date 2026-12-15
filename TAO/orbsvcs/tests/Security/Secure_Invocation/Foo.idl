@@ -1,8 +1,6 @@
 /**
  * @file Foo.idl
- *
- * IDL for the Secure_Invocation test.
- *
+ * @brief IDL for the Secure_Invocation test.
  * @author Ossama Othman <ossama@uci.edu>
  */
 

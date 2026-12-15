@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    tc.cpp
+ *  @file tc.cpp
  *
- * Verify that the basic typecodes are able to interpret their CDR
+ * @brief Verify that the basic typecodes are able to interpret their CDR
  * buffers.
  *
  *  @author Carlos O'Ryan
  */
-//=============================================================================
-
 
 #include "tao/AnyTypeCode/TypeCode.h"
 #include "tao/AnyTypeCode/TypeCode_Constants.h"

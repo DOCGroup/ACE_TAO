@@ -3,9 +3,7 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// *************************************************************
 // Inline operations for class TAO_RTScheduler_Manager_var
-// *************************************************************
 
 ACE_INLINE
 TAO_RTScheduler_Manager_var::TAO_RTScheduler_Manager_var ()
@@ -197,7 +195,6 @@ TAO_RTScheduler_Manager_out::operator-> ()
   return this->ptr_;
 }
 
-///////////////////////////////////////////////////////////////////////////
 ACE_INLINE
 TAO_RTScheduler_Manager::TAO_RTScheduler_Manager (TAO_ORB_Core* orb)
   : orb_ (orb)

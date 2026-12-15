@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    operation_exs.cpp
- *
- *  Visitor generating code for Operation in the CIAO executor file.
- *
+ *  @file operation_exs.cpp
+ *  @brief Visitor generating code for Operation in the CIAO executor file.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "operation.h"
 

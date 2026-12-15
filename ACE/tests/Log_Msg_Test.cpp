@@ -1,7 +1,7 @@
 /**
- *  @file    Log_Msg_Test.cpp
+ *  @file Log_Msg_Test.cpp
  *
- *   This program tests the @c ACE_Log_Msg class in various ways and
+ *   @brief This program tests the @c ACE_Log_Msg class in various ways and
  *   also illustrates many of the features of the @c ACE_Log_Msg For
  *   instance, this program tests the @c ACE_Log_Msg abstraction wrt
  *   writing to stderr and to a file.  It also tests writing to user
@@ -569,7 +569,6 @@ test_ostream ()
 
   return 0;
 }
-
 
 // For testing the format specifiers, a class is defined as a callback
 // mechanism. It will get the formatted messages and check them for

@@ -1,12 +1,7 @@
-//
-// ============================================================================
-//
-// = DESCRIPTION
-//   This test to measure how many events per minute can the EC
-//   process, it also serves as an example how how to encode complex
-//   data types in a octet sequence.
-//
-// ============================================================================
+/**
+ * @file ECT_Consumer_Driver.h
+ * @brief Driver for the remote Event Channel throughput consumer.
+ */
 
 #ifndef ECT_CONSUMER_DRIVER_H
 #define ECT_CONSUMER_DRIVER_H
@@ -23,13 +18,9 @@
 #include "ace/Task.h"
 #include "ace/High_Res_Timer.h"
 
+/// Connects consumers to a remote event channel and reports throughput.
 class ECT_Consumer_Driver : public ECT_Driver
 {
-  //
-  // = TITLE
-  //
-  // = DESCRIPTION
-  //
 public:
   ECT_Consumer_Driver ();
   ~ECT_Consumer_Driver () override;
@@ -40,7 +31,6 @@ public:
   };
 
   int run (int argc, ACE_TCHAR* argv[]);
-  // Execute the test.
 
   void shutdown_consumer (void* consumer_cookie) override;
   // Callback method for consumers, each consumer will call this
@@ -48,6 +38,7 @@ public:
   // suppliers.
 
 private:
+  /// Parse test-specific command-line options.
   int parse_args (int argc, ACE_TCHAR* argv[]);
 
   /// Connect and disconnect all configured consumers.
@@ -57,7 +48,6 @@ private:
 
   /// Print per-consumer and aggregate throughput results.
   void dump_results ();
-  // Print out the results
 
 private:
   Test_Consumer* consumers_[ECT_Consumer_Driver::MAX_CONSUMERS];

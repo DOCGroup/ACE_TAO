@@ -207,7 +207,6 @@ ACE_Metrics_Cache<ACE_LOCK, ALLOCATOR>::reset_base_statistics ()
     }
 }
 
-
 // Flips the supplier and consumer positions.
 
 template <class ACE_LOCK, class ALLOCATOR>

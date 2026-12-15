@@ -1,6 +1,5 @@
 /**
- *  @file    Handle_Gobbler.h
- *
+ *  @file Handle_Gobbler.h
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */

@@ -1,8 +1,6 @@
 /**
- *  @file    os_search.h
- *
- *  search tables
- *
+ *  @file os_search.h
+ *  @brief search tables
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

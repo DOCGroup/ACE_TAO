@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    facet_exs.h
- *
- *  This provides code generation for facets in the exec impl source.
- *
+ *  @file facet_exs.h
+ *  @brief This provides code generation for facets in the exec impl source.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef _BE_COMPONENT_FACET_EXS_H_
 #define _BE_COMPONENT_FACET_EXS_H_

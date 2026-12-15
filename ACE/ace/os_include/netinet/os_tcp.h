@@ -1,8 +1,6 @@
 /**
- *  @file    os_tcp.h
- *
- *  definitions for the Internet Transmission Control Protocol (TCP)
- *
+ *  @file os_tcp.h
+ *  @brief definitions for the Internet Transmission Control Protocol (TCP)
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

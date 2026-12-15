@@ -1,13 +1,10 @@
-//=============================================================================
 /**
- *  @file   Activator_NT_Service.cpp
- *
+ *  @file Activator_NT_Service.cpp
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  *  @author John Tucker <jtucker@infoglide.com>
  *  @author Mike Vitalo <mvitalo@infoglide.com>
  */
-//=============================================================================
 
 #include "Activator_NT_Service.h"
 
@@ -54,7 +51,6 @@ Activator_NT_Service::handle_exception (ACE_HANDLE)
 {
   return 0;
 }
-
 
 /**
  * We do almost the same thing as we do in run_standalone () except that

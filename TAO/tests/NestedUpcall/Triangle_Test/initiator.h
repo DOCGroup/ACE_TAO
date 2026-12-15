@@ -1,16 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    initiator.h
+ *  @file initiator.h
  *
- *    This class implements a simple server for the
+ *    @brief This class implements a simple server for the
  *    Nested Upcalls - Triangle test
  *
  *  @author Michael Kircher
  */
-//=============================================================================
-
-
 #ifndef _TRIANGLE_TEST_INITITATOR_SERVER_H
 #define _TRIANGLE_TEST_INITITATOR_SERVER_H
 
@@ -37,7 +32,6 @@ public:
   /// Default constructor
   Initiator_Server ();
 
-  /// Destructor
   ~Initiator_Server ();
 
   /// read in the IOR's for the two objects A and B

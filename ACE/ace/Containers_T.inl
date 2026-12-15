@@ -59,8 +59,6 @@ ACE_Bounded_Stack<T>::size () const
   return this->size_;
 }
 
-//----------------------------------------
-
 template <class T, size_t ACE_SIZE> ACE_INLINE int
 ACE_Fixed_Stack<T, ACE_SIZE>::is_empty () const
 {
@@ -255,8 +253,6 @@ ACE_Ordered_MultiSet<T>::size () const
   return this->cur_size_;
 }
 
-// ****************************************************************
-
 template <class T> ACE_INLINE
 ACE_Array<T>::ACE_Array (size_t size,
                          ACE_Allocator *alloc)
@@ -298,11 +294,6 @@ ACE_Array<T>::operator!= (ACE_Array<T> const &s) const
 {
   return !(*this == s);
 }
-
-// ****************************************************************
-
-
-// ****************************************************************
 
 template <class T> ACE_INLINE void
 ACE_DLList<T>::operator= (ACE_DLList<T> const &l)

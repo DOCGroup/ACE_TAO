@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    root_ci.cpp
- *
- *  Visitor generating code for the Root in the client inline
- *
+ *  @file root_ci.cpp
+ *  @brief Visitor generating code for the Root in the client inline
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "root.h"
 

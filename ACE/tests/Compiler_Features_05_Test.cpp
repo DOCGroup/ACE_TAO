@@ -1,7 +1,7 @@
 /**
  * @file
  *
- * This program checks if the compiler / platform supports the
+ * @brief This program checks if the compiler / platform supports the
  * std::queue container.  The motivation for this test was a discussion
  * on the development mailing queue, and the documentation was captured
  * in:

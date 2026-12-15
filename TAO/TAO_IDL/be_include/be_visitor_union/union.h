@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    union.h
+ *  @file union.h
  *
- *   Visitor for the Union class.
+ *   @brief Visitor for the Union class.
  *   This one is a generic visitor.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_UNION_UNION_H_
 #define _BE_VISITOR_UNION_UNION_H_
@@ -15,9 +13,7 @@
 /**
  * @class be_visitor_union
  *
- * @brief be_visitor_union
- *
- * This is the base visitor for union
+ * @brief This is the base visitor for union
  */
 class be_visitor_union : public be_visitor_scope
 {

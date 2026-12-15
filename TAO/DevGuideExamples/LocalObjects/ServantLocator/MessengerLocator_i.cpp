@@ -22,7 +22,7 @@ Messenger_Locator_i::preinvoke (PortableServer::ObjectId const &oid,
   // Check if the ObjectId is valid.
   ACE_CString cstr(oid_str.in());
   if (cstr == "Messenger") {
-    // Create the required servant
+      // Create the required servant.
     PortableServer::ServantBase_var servant = new Messenger_i ();
 
     // Set a flag so that we know to delete it in postinvoke().

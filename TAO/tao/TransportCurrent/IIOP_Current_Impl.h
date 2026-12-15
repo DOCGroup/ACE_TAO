@@ -1,8 +1,6 @@
 /**
  * @file IIOP_Current_Impl.h
- *
  * @brief Provide implementation for the IIOPTraits interface
- *
  * @author Iliyan Jeliazkov <iliyan@ociweb.com>
  */
 

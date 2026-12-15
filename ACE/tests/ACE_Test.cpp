@@ -1,5 +1,5 @@
 /// @file ACE_Test.cpp
-/// This simple test exercises and illustrates use of ACE value-added
+/// @brief This simple test exercises and illustrates use of ACE value-added
 /// functions.
 ///
 /// @author Steve Huston <shuston@riverace.com>

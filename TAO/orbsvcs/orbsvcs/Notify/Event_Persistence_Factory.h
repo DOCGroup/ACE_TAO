@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    Event_Persistence_Factory.h
- *
- *  A factory class that creates a Routing_Slip_Persistence_Manager.
- *
+ *  @file Event_Persistence_Factory.h
+ *  @brief A factory class that creates a Routing_Slip_Persistence_Manager.
  *  @author Jonathan Pollack <pollack_j@ociweb.com>
  */
-//=============================================================================
 
 #ifndef EVENT_PERSISTENCE_FACTORY_H
 #define EVENT_PERSISTENCE_FACTORY_H

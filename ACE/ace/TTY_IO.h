@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    TTY_IO.h
- *
+ *  @file TTY_IO.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_TTY_IO_H
 #define ACE_TTY_IO_H

@@ -123,7 +123,6 @@ Grid_i::destroy ( )
   for (int i = 0; i < height_; i++)
     this->pool_t_->free (array_[i]);
 
-  //  delete [] array_;
   this->pool_t_->free (array_);
 
   ACE_DEBUG ((LM_DEBUG,

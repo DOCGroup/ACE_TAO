@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    exception_ch.h
+ *  @file exception_ch.h
  *
- *  Visitor for Exceptions.
+ *  @brief Visitor for Exceptions.
  *  For code generation in client header
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_EXCEPTION_EXCEPTION_CH_H_
 #define _BE_VISITOR_EXCEPTION_EXCEPTION_CH_H_
@@ -15,9 +13,7 @@
 /**
  * @class be_visitor_exception_ch
  *
- * @brief be_visitor_exception_ch
- *
- * This is a concrete visitor to generate the client header for exception
+ * @brief This is a concrete visitor to generate the client header for exception
  */
 class be_visitor_exception_ch : public be_visitor_exception
 {
@@ -29,6 +25,7 @@ public:
   be_visitor_exception_ch &operator= (be_visitor_exception_ch const &) = delete;
   be_visitor_exception_ch &operator= (be_visitor_exception_ch &&) = delete;
 
+  /// Visit the exception declaration.
   int visit_exception (be_exception *node) override;
 };
 

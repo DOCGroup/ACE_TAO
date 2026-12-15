@@ -1,12 +1,9 @@
-//=============================================================================
 /**
- *  @file   OS_NS_stdlib.h
- *
+ *  @file OS_NS_stdlib.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Jesper S. M|ller<stophph@diku.dk>
  *  @author and a cast of thousands...
  */
-//=============================================================================
 
 #ifndef ACE_OS_NS_STDLIB_H
 # define ACE_OS_NS_STDLIB_H

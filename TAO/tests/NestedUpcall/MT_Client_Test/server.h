@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    server.h
+ *  @file server.h
  *
- *    This class implements a simple server for the
+ *    @brief This class implements a simple server for the
  *    Nested Upcalls - MT Client test
  *
  *  @author Michael Kircher
  */
-//=============================================================================
-
 
 #ifndef MT_CLIENT_TEST_MT_OBJECT_SERVER_H
 #define MT_CLIENT_TEST_MT_OBJECT_SERVER_H

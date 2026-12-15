@@ -1,8 +1,7 @@
-//=============================================================================
 /**
  * @file LocalObject.h
  *
- * Header file for CORBA's base "LocalObject" type.
+ * @brief Header file for CORBA's base "LocalObject" type.
  *
  * A "LocalObject" is an entity that can be the target of a local
  * invocation.  See the CORBA Component Model specification for
@@ -10,8 +9,6 @@
  *
  * @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_CORBA_LOCALOBJECT_H
 #define TAO_CORBA_LOCALOBJECT_H

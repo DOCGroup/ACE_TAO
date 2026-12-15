@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   Connect.h
- *
+ *  @file Connect.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef EC_CONNECT_H
 #define EC_CONNECT_H
@@ -75,8 +71,6 @@ private:
   int order_;
 };
 
-// ****************************************************************
-
 class ECC_Consumer : public EC_Consumer
 {
 public:
@@ -95,8 +89,6 @@ public:
 private:
   ACE_Throughput_Stats connect_time_;
 };
-
-// ****************************************************************
 
 class ECC_Supplier : public EC_Supplier
 {

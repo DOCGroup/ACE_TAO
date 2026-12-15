@@ -1,8 +1,6 @@
 /**
- *  @file    TypeCode_Value_Field.h
- *
- *  Header file for @c TAO::TypeCode::Value_Field type.
- *
+ *  @file TypeCode_Value_Field.h
+ *  @brief Header file for @c TAO::TypeCode::Value_Field type.
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

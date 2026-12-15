@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    any_op_cs.h
+ *  @file any_op_cs.h
  *
- *  Visitor for Exceptions.
+ *  @brief Visitor for Exceptions.
  *  For code generation of Any operator in client stubs
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_EXCEPTION_ANY_OP_CS_H_
 #define _BE_VISITOR_EXCEPTION_ANY_OP_CS_H_
@@ -15,9 +13,7 @@
 /**
  * @class be_visitor_exception_any_op_cs
  *
- * @brief be_visitor_exception_any_op_cs
- *
- * This is a concrete visitor for exception that generates the Any operator
+ * @brief This is a concrete visitor for exception that generates the Any operator
  * implementations
  */
 class be_visitor_exception_any_op_cs : public be_visitor_scope

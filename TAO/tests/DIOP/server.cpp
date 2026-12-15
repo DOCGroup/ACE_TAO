@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    server.cpp
- *
- *  Implementation of the server running the UDP object.
- *
+ *  @file server.cpp
+ *  @brief Implementation of the server running the UDP object.
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
-
 
 #include "UDP_i.h"
 

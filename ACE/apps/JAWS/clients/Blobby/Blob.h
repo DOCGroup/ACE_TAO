@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file    Blob.h
+ *  @file Blob.h
  *
- *   This is the ACE_Blob class, which is the API for doing file
+ *   @brief This is the ACE_Blob class, which is the API for doing file
  *   uploads/downloads.
  *
  *  @author Prashant Jain and Sumedh Mungee
  */
-//=============================================================================
-
 
 #ifndef ACE_BLOB_H
 #define ACE_BLOB_H
@@ -32,10 +29,10 @@
  * @brief Blob is intended to provide application API to
  * classes that wish to do network i/o at a very
  * high level of abstraction.
- * = This class provides the ability to retrieve data from
- * the network, of specified length and offset, and potentially
- * use any protocol "under the hood" to do so. It currently
- * uses HTTP. See Blob_Handler also.
+ *
+ * This class retrieves data of a specified length and offset over the
+ * network. It can use any protocol internally; currently it uses HTTP.
+ * See also ACE_Blob_Handler.
  */
 class ACE_Blob
 {
@@ -48,7 +45,6 @@ public:
   int open (ACE_TCHAR const *filename,
             ACE_TCHAR const *hostname = ACE_DEFAULT_SERVER_HOST,
             u_short port = 80);
-
 
   /**
    * starts a connection, and reads a file from the server,

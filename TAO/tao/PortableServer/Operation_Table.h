@@ -1,6 +1,5 @@
 /**
- *  @file    Operation_Table.h
- *
+ *  @file Operation_Table.h
  *  @author Aniruddha Gokhale
  */
 #ifndef TAO_OPTABLE_H

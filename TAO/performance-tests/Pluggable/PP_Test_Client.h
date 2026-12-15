@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    PP_Test_Client.h
+ *  @file PP_Test_Client.h
  *
- *    This class implements some basic no-op twoway and oneway requests
+ *    @brief This class implements some basic no-op twoway and oneway requests
  *    to time the latency of the pluggable protocol implementation.
  *
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef _PP_TEST_CLIENT_H
 #define _PP_TEST_CLIENT_H

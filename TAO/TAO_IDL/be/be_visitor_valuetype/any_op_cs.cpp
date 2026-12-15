@@ -1,20 +1,16 @@
-//=============================================================================
 /**
- *  @file    any_op_cs.cpp
+ *  @file any_op_cs.cpp
  *
- *  Visitor generating code for Any operators for valuetypes in the stubs
+ *  @brief Visitor generating code for Any operators for valuetypes in the stubs
  *  file.
  *
  *  @author Jeff Parsons <parsons@cs.wustl.edu> Boris Kolpackov <bosk@ipmce.ru>
  */
-//=============================================================================
 
 #include "valuetype.h"
 
-// ***************************************************************************
 // Valuetype visitor for generating Any operator declarations in the client
 // stubs file
-// ***************************************************************************
 
 be_visitor_valuetype_any_op_cs::be_visitor_valuetype_any_op_cs (
     be_visitor_context *ctx

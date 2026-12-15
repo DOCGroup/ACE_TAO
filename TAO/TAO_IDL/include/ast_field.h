@@ -70,6 +70,14 @@ trademarks or registered trademarks of Sun Microsystems, Inc.
 
 class AST_Type;
 
+/**
+ * @brief Represents a field in a structure, exception or union.
+ *
+ * Also serves as a base for attributes and operation arguments.
+ *
+ * @note The constructor accepting a node type supports derived field types;
+ * the other type constructor is used for fields declared directly.
+ */
 class TAO_IDL_FE_Export AST_Field : public virtual AST_Decl
 {
 public:
@@ -117,18 +125,15 @@ public:
   // Are we or do we contain a wstring?
   int contains_wstring () override;
 
-  // Determine this bit of state after we have
-  // be added to our aggregate type and before
-  // we are destroyed.
+  /// Determine this bit of state after we have
+  /// be added to our aggregate type and before
+  /// we are destroyed.
   void set_recursive_flag ();
 
-  // AST Dumping.
   void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Visiting.
   int ast_accept (ast_visitor *visitor) override;
 
-  // Cleanup.
   void destroy () override;
 
   static AST_Decl::NodeType const NT;

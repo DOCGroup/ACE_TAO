@@ -1,6 +1,5 @@
 /**
  * @file ORB_Shutdown.cpp
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 #include "ORB_Shutdown.h"

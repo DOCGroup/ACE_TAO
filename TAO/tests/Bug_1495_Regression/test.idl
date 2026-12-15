@@ -1,9 +1,6 @@
 /**
- *  @file    test.idl
- *
- * Simple IDL file to test regression of bug 1495
- *
- *
+ *  @file test.idl
+ * @brief Simple IDL file to test regression of bug 1495
  *  @author Will Otte <wotte@dre.vanderbilt.edu>
  */
 

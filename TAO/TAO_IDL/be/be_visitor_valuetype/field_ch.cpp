@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    field_ch.cpp
+ *  @file field_ch.cpp
  *
- *  Visitor generating the accessor and modifier declarations
+ *  @brief Visitor generating the accessor and modifier declarations
  *  for valuetype fields in the valuetype class (header).
  *
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de>
  *   derived from be_visitor_union_branch/public_ch.cpp
  */
-//=============================================================================
 
 #include "valuetype.h"
 
@@ -53,8 +50,6 @@ be_visitor_valuetype_field_ch::visit_field (be_field *node)
 
   return 0;
 }
-
-// Visit operations on all possible data types (valuetype state member).
 
 int
 be_visitor_valuetype_field_ch::visit_array (be_array *node)

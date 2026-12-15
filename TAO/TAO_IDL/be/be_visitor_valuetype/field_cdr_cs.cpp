@@ -1,21 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    field_cdr_cs.cpp
- *
- *  Visitor generating code for Field in the client stubs file.
- *
+ *  @file field_cdr_cs.cpp
+ *  @brief Visitor generating code for Field in the client stubs file.
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de> derived from be_visitor_field/cdr_op_cs.cpp
  */
-//=============================================================================
 
 #include "valuetype.h"
 
 #include <string>
-
-// **********************************************
-//  Visitor for field in the client inline file.
-// **********************************************
 
 be_visitor_valuetype_field_cdr_cs::be_visitor_valuetype_field_cdr_cs (
     be_visitor_context *ctx
@@ -860,8 +851,6 @@ be_visitor_valuetype_field_cdr_cs::visit_union (be_union *node)
 
   return 0;
 }
-
-// ****************************************************************
 
 be_visitor_valuetype_field_cdr_decl::be_visitor_valuetype_field_cdr_decl (
     be_visitor_context *ctx

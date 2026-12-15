@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    QtReactor_Test.cpp
+ *  @file QtReactor_Test.cpp
  *
- *  Simple test of QtReactor. Test is intended to verify if QtReactor
+ *  @brief Simple test of QtReactor. Test is intended to verify if QtReactor
  *  correctly cooperates with Qt event loop in typical application. Test
  *  creates a number of timers which send datagrams. These datagrams are
  *  expected by datagram_handlers registered in reactor. Test asynchronously
@@ -28,8 +27,6 @@
  *
  *  @author Marek Brudka <mbrudka@elka.pw.edu.pl>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 
@@ -77,7 +74,6 @@ void QTestApplication::exec (int msec)
   }
   inherited::exec ();
 }
-
 
 // maximum time for testing QtReactor (msec)
 const int TotalTestTime = 8000;
@@ -521,7 +517,6 @@ int TCPConnectionHandler::totalSent () const
   return totalSent_;
 }
 
-
 /*
    HandlersRegister class implementation
 */
@@ -802,7 +797,6 @@ int HandlersRegister::analyzeTCP () const
 
   return result;
 }
-
 
 /*
    TCPAcceptorHandler class implementation

@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    FT_ReplicationManager.cpp
+ *  @file FT_ReplicationManager.cpp
  *
- *  This file is part of Fault Tolerant CORBA.
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  This file implements the FT_ReplicationManager class as declared in
  *  FT_Replication_Manager.h.
  *
  *  @author Curt Hibbs <hibbs_c@ociweb.com>
  */
-//=============================================================================
 #include "orbsvcs/Log_Macros.h"
 #include "FT_ReplicationManager.h"
 #include "FT_Property_Validator.h"
@@ -149,7 +147,6 @@ int TAO::FT_ReplicationManager::init (CORBA::ORB_ptr orb)
     TAO_OBJID_ROOTPOA);
   this->poa_ = PortableServer::POA::_narrow (
     poa_obj.in ());
-
 
   // initialize the FactoryRegistry
   this->factory_registry_.init (this->orb_.in (), this->poa_.in ());
@@ -318,7 +315,6 @@ int TAO::FT_ReplicationManager::idle (int & result)
   return this->quit_;
 }
 
-
 //public
 int TAO::FT_ReplicationManager::fini ()
 {
@@ -426,7 +422,6 @@ TAO::FT_ReplicationManager::register_fault_notifier_i (
   }
 }
 
-
 // Returns the reference of the Fault Notifier.
 //CORBA
 FT::FaultNotifier_ptr
@@ -438,7 +433,6 @@ TAO::FT_ReplicationManager::get_fault_notifier ()
   }
   return FT::FaultNotifier::_duplicate (this->fault_notifier_.in ());
 }
-
 
 // TAO-specific find factory registry
 //CORBA
@@ -569,7 +563,6 @@ TAO::FT_ReplicationManager::get_properties (
   return result._retn();
 }
 
-
 //////////////////////////////////////////////////////
 // FT::FTObjectGroupManager methods
 
@@ -632,7 +625,6 @@ TAO::FT_ReplicationManager::create_member (
   }
   return result._retn();
 }
-
 
 //CORBA
 PortableGroup::ObjectGroup_ptr
@@ -832,7 +824,6 @@ TAO::FT_ReplicationManager::get_member_ref (
   }
   return result._retn();
 }
-
 
 //////////////////////////////////////////////////////
 // PortableGroup::GenericFactory methods

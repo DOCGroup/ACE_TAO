@@ -1,7 +1,7 @@
 /**
- *  @file    Thread_Pool_Reactor_SSL_Test.cpp
+ *  @file Thread_Pool_Reactor_SSL_Test.cpp
  *
- *    This program is a torture test of threaded SSL usage. It
+ *    @brief This program is a torture test of threaded SSL usage. It
  *    is based on the tests/Thread_Pool_Reactor_Test and adds
  *    SSL stuff submitted by Robert Handl <robert.handl@ehpt.com>.
  *    It starts by spawning several server threads waiting to handle

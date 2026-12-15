@@ -1,15 +1,13 @@
-//=============================================================================
 /**
- *  @file    be_visitor_ccm_pre_proc.h
+ *  @file be_visitor_ccm_pre_proc.h
  *
- *  This visitor creates for components the appropriate AST
+ *  @brief This visitor creates for components the appropriate AST
  *  (Abstract Syntax Tree) nodes, corresponding to provides, uses,
  *  emits, publishes and consumes declarations,
  *  and adds the nodes to the AST.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_CCM_PRE_PROC_H
 #define TAO_BE_VISITOR_CCM_PRE_PROC_H
@@ -27,9 +25,7 @@ class UTL_ExceptList;
 /**
  * @class be_visitor_ccm_pre_proc
  *
- * @brief be_visitor_ccm_pre_proc
- *
- * Adds CCM implied IDL code to the AST.
+ * @brief Adds CCM implied IDL code to the AST.
  */
 class be_visitor_ccm_pre_proc : public be_visitor_component_scope
 {

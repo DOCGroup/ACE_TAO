@@ -1,15 +1,10 @@
-
-//=============================================================================
 /**
- *  @file    Reactor_Fairness_Test.cpp
- *
- *  This test is used to time the dispatching mechanisms of the
- *  <ACE_Reactor>s. Both the <ACE_WFMO_Reactor> and
- *  <ACE_Select_Reactor> can be tested.
- *
+ *  @file Reactor_Fairness_Test.cpp
+ *  @brief This test is used to time the dispatching mechanisms of the
+ *  @c ACE_Reactors. Both the @c ACE_WFMO_Reactor and
+ *  @c ACE_Select_Reactor can be tested.
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "Reactor_Fairness_Test.h"

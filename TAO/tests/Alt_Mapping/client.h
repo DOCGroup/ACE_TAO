@@ -1,15 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    client.h
- *
- *  Header file for the Alt_Mapping_Test client application.
- *
+ *  @file client.h
+ *  @brief Header file for the Alt_Mapping_Test client application.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
-
-
 #ifndef ALT_MAPPING_CLIENT_H
 #define ALT_MAPPING_CLIENT_H
 
@@ -34,12 +27,14 @@ class Alt_Mapping_Client
 public:
   using TEST_OBJECT = T;
 
-  // = Constructor and destructor.
+  /// @name Construction and destruction
+  /// @{
   Alt_Mapping_Client (CORBA::ORB_ptr orb,
                      Alt_Mapping_ptr objref,
                      T *);
 
   ~Alt_Mapping_Client ();
+  /// @}
 
   /// run the SII test
   int run_sii_test ();

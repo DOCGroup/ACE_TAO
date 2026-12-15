@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    be_constant.cpp
+ *  @file be_constant.cpp
  *
- *  Extension of class AST_Constant that provides additional means for C++
+ *  @brief Extension of class AST_Constant that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "be_constant.h"
 #include "be_visitor.h"

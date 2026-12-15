@@ -1,6 +1,5 @@
 /**
  * @file Async_Table_Adapter.cpp
- *
  * @author Phil Mesnier <mesnier_p@ociweb.com>
  */
 
@@ -94,8 +93,6 @@ TAO_Async_Table_Adapter::find_object (IORTable::Locate_ResponseHandler rh,
       rh->raise_excep (IORTable::NotFound ());
     }
 }
-
-// ****************************************************************
 
 TAO_Adapter*
 TAO_Async_Table_Adapter_Factory::create (TAO_ORB_Core *oc)

@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file     Iterator_Factory_i.h
- *
- *   Header file for the Web_Server::Iterator_Factory implementation.
- *
+ *  @file Iterator_Factory_i.h
+ *   @brief Header file for the Web_Server::Iterator_Factory implementation.
  *  @author  Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef ITERATOR_FACTORY_I_H
 #define ITERATOR_FACTORY_I_H

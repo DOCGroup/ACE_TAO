@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    be_util.h
- *
- *  Static helper methods used by multiple visitors.
- *
+ *  @file be_util.h
+ *  @brief Static helper methods used by multiple visitors.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef TAO_BE_UTIL_H
 #define TAO_BE_UTIL_H

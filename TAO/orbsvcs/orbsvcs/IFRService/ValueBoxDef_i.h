@@ -1,8 +1,6 @@
 /**
- *  @file    ValueBoxDef_i.h
- *
- *  ValueBoxDef servant class.
- *
+ *  @file ValueBoxDef_i.h
+ *  @brief ValueBoxDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

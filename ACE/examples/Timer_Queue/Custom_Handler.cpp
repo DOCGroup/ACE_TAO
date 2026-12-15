@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file    Custom_Handler.cpp
+ *  @file Custom_Handler.cpp
  *
- *  This is a custom event handler to be used with the thread timer queue
+ *  @brief This is a custom event handler to be used with the thread timer queue
  *  adapter, and its appropriate upcall.
  *
  *  @author Alon Diamant <diamant.alon@gmail.com
  */
-//=============================================================================
-
 
 #include "Custom_Handler.h"
 #include "ace/OS_NS_stdio.h"

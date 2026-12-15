@@ -2,7 +2,6 @@
 #define ORB_Task__h_
 /**
  * @file ORB_Task.h
- *
  * @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 #include "tao/ORB.h"

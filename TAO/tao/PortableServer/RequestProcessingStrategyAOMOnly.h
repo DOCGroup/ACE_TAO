@@ -1,6 +1,5 @@
 /**
  *  @file RequestProcessingStrategyAOMOnly.h
- *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 #ifndef TAO_REQUESTPROCESSINGSTRATEGYAOMONLY_H

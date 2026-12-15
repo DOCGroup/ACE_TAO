@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Codeset_IBM1047.cpp
+ *  @file Codeset_IBM1047.cpp
  *
- *  Defines the arrays required to convert between ISO8859 (aka
+ *  @brief Defines the arrays required to convert between ISO8859 (aka
  *  Latin/1) and IBM1047 (aka EBCDIC).
  *
  *  @author Jim Rogers (jrogers@viasoft.com)
  */
-//=============================================================================
-
 
 #include "ace/Codeset_IBM1047.h"
 
@@ -201,8 +197,6 @@ ACE_IBM1047_ISO8859::write_char_array (ACE_OutputCDR& out,
   this->good_bit(out, 0);
   return 0;
 }
-
-// ****************************************************************
 
 ACE_CDR::ULong
 ACE_ISO8859_IBM1047::ncs ()

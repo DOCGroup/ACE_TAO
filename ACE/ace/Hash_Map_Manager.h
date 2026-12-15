@@ -1,8 +1,6 @@
 /**
- *  @file    Hash_Map_Manager.h
- *
- *  Backward compatibility header.
- *
+ *  @file Hash_Map_Manager.h
+ *  @brief Backward compatibility header.
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
 

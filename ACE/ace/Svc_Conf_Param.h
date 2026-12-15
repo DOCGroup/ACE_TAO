@@ -1,13 +1,9 @@
-//=============================================================================
 /**
- *  @file    Svc_Conf_Param.h
- *
+ *  @file Svc_Conf_Param.h
  *  @author Iliyan Jeliazkov <iliyan@ociweb.com>
  *  @author Based on code originally found in Svc_Conf.h by Doug
             Schmidt and Ossama Othman.
  */
-//=============================================================================
-
 
 #ifndef ACE_SVC_CONF_PARAM_H
 #define ACE_SVC_CONF_PARAM_H
@@ -116,7 +112,6 @@ public:
   /// A reference to the configuration
   ACE_Service_Gestalt *config;
 };
-
 
 // Parameter that is passed down to the yyparse() function, and
 // eventually to yylex().

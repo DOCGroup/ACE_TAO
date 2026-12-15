@@ -1,9 +1,7 @@
 /**
- *  @file   Gateway.h
- *
+ *  @file Gateway.h
  *  @author Johnny Willemsen  (jwillemsen@remedy.nl)
- *
- *  IIOP Gateway
+ *  @brief IIOP Gateway
  */
 #ifndef GATEWAY_H
 #define GATEWAY_H

@@ -1,14 +1,12 @@
-//=============================================================================
 /**
  * @file Gateway_i.h
  *
- * Implementation header used for forwarding the requests from the
+ * @brief Implementation header used for forwarding the requests from the
  * gateway to the server and reply to the client
  *
  * @author Carlos O'Ryan <coryan@uci.edu>
  * @author Priyanka Gontla <gontla_p@ociweb.com>
  */
-//=============================================================================
 
 #ifndef GATEWAY_I_H
 #define GATEWAY_I_H

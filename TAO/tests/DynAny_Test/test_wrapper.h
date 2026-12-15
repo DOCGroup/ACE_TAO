@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    test_wrapper.h
- *
- *  Header file for the DynAny basic test manager
- *
+ *  @file test_wrapper.h
+ *  @brief Header file for the DynAny basic test manager
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #if !defined (TEST_WRAPPER_H)
 #define TEST_WRAPPER_H

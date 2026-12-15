@@ -1,8 +1,6 @@
 /**
- *  @file    ValueMemberDef_i.h
- *
- *  ValueMemberDef servant class.
- *
+ *  @file ValueMemberDef_i.h
+ *  @brief ValueMemberDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    small_union.h
- *
- *   Tests Anys
- *
+ *  @file small_union.h
+ *   @brief Tests Anys
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_SMALL_UNION_H
 #define PARAM_TEST_SMALL_UNION_H
@@ -19,7 +13,6 @@
 class Test_Small_Union
 {
 public:
-  /// ctor
   Test_Small_Union ();
 
   /// dtor

@@ -1,6 +1,5 @@
 /**
  *  @file LF_CH_Event.h
- *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
 

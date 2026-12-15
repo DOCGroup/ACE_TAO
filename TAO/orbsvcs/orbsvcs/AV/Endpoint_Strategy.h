@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   Endpoint_Strategy.h
- *
+ *  @file Endpoint_Strategy.h
  *  @author Sumedh Mungee <sumedh@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_AV_ENDPOINT_STRATEGY_H
 #define TAO_AV_ENDPOINT_STRATEGY_H
@@ -63,7 +59,6 @@ protected:
   AVStreams::VDev_var vdev_;
 };
 
-// ----------------------------------------------------------------------
 /**
  * @class TAO_AV_Endpoint_Process_Strategy
  * @brief Process-based strategy for creating endpoints.
@@ -77,7 +72,6 @@ public:
   /// for the process to be created
   TAO_AV_Endpoint_Process_Strategy (ACE_Process_Options *process_options);
 
-  /// Destructor.
   ~TAO_AV_Endpoint_Process_Strategy () override;
   TAO_AV_Endpoint_Process_Strategy (TAO_AV_Endpoint_Process_Strategy const &) = delete;
   TAO_AV_Endpoint_Process_Strategy &operator= (TAO_AV_Endpoint_Process_Strategy const &) = delete;
@@ -117,8 +111,6 @@ protected:
 };
 
 
-// ----------------------------------------------------------------------
-
 /**
  * @class TAO_AV_Endpoint_Process_Strategy_A
  * @brief Process-based strategy to create "A" type endpoints
@@ -130,7 +122,6 @@ public:
   /// Constructor
   TAO_AV_Endpoint_Process_Strategy_A (ACE_Process_Options *process_options);
 
-  /// Destructor.
   ~TAO_AV_Endpoint_Process_Strategy_A () override;
   TAO_AV_Endpoint_Process_Strategy_A (TAO_AV_Endpoint_Process_Strategy_A const &) = delete;
   TAO_AV_Endpoint_Process_Strategy_A &operator= (TAO_AV_Endpoint_Process_Strategy_A const &) = delete;
@@ -146,8 +137,6 @@ protected:
   int get_stream_endpoint () override;
 };
 
-// ----------------------------------------------------------------------
-
 /**
  * @class TAO_AV_Endpoint_Process_Strategy_B
  * @brief Process-based strategy to create "B" type endpoints
@@ -159,7 +148,6 @@ public:
   /// Constructor
   TAO_AV_Endpoint_Process_Strategy_B (ACE_Process_Options *process_options);
 
-  /// Destructor.
   ~TAO_AV_Endpoint_Process_Strategy_B () override;
   TAO_AV_Endpoint_Process_Strategy_B (TAO_AV_Endpoint_Process_Strategy_B const &) = delete;
   TAO_AV_Endpoint_Process_Strategy_B &operator= (TAO_AV_Endpoint_Process_Strategy_B const &) = delete;
@@ -170,7 +158,6 @@ protected:
   /// Creates a "B" type stream endpoint, and a vdev
   int create_B (AVStreams::StreamEndPoint_B_ptr &stream_endpoint,
                 AVStreams::VDev_ptr &vdev) override;
-
 
   /// Gets the object reference of the "B" type streamendpoint.
   int get_stream_endpoint () override;

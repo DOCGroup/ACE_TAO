@@ -1,9 +1,6 @@
 /**
- *  @file    old_sequence.idl
- *
- *  Tests of sequence IDL constructs
- *
- *
+ *  @file old_sequence.idl
+ *  @brief Tests of sequence IDL constructs
  *  @author Andy Gokhale <gokhale@dre.vanderbilt.edu>
  */
 

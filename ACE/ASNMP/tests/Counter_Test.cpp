@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Counter_Test.cpp
+ *  @file Counter_Test.cpp
  *
- *  Test all the member functions of the Counter class. An Object
+ *  @brief Test all the member functions of the Counter class. An Object
  *  representing an ASN.1 Counter SMI COUNTER SYNTAX.
  *
  *  @author Michael R. MacFaden <mrm@cisco.com>
  */
-//=============================================================================
 
 /*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
 Copyright 1997 Cisco Systems, Inc.
@@ -68,7 +65,6 @@ static void  TestCounter()
    unsigned short us = 10;
    short si = static_cast<short> (65535);
 
-   // constructors
    Counter32 c1;
    ACE_ASSERT(c1 == def);
    Counter32 c2(l);

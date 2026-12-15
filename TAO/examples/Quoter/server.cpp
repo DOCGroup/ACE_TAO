@@ -1,14 +1,8 @@
-//=============================================================================
 /**
- *  @file    server.cpp
- *
- *  The Server for the Quoter Factory
- *
+ *  @file server.cpp
+ *  @brief The Server for the Quoter Factory
  *  @author Darrell Brunsch (brunsch@cs.wustl.edu) Michael Kircher (mk1@cs.wustl.edu)
  */
-//=============================================================================
-
-
 #include "server.h"
 #include "tao/ORB_Core.h"
 
@@ -45,11 +39,9 @@ Quoter_Server::parse_args ()
                           1);
       }
 
-
   // Indicates successful parsing of command line.
   return 0;
 }
-
 
 //Initialize the Quoter Server
 
@@ -135,7 +127,6 @@ Quoter_Server::init (int argc,
 
   return this->init_naming_service ();
 }
-
 
 // Initialization of Naming Service and register IDL_Quoter Context
 // and Quoter_factory object.

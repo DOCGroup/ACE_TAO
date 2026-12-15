@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file     File_i.cpp
+ *  @file File_i.cpp
  *
- *    Implementation of the File IDL module and the interfaces
+ *    @brief Implementation of the File IDL module and the interfaces
  *    Descriptor and System in it.
  *
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "File_i.h"
 #include "ace/OS_NS_stdio.h"

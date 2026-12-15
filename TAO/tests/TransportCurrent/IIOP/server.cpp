@@ -60,8 +60,6 @@ private:
   CORBA::ORB_var orb_;
 };
 
-
-/// Ctor
 Worker::Worker (CORBA::ORB_ptr orb)
   : orb_ (CORBA::ORB::_duplicate (orb))
 {
@@ -82,7 +80,6 @@ Worker::svc ()
     }
   return 0;
 }
-
 
 /// Main driver
 

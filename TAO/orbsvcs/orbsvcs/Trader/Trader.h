@@ -1,13 +1,9 @@
-//=============================================================================
 /**
  * @file Trader.h
- *
  * @author Marina Spivak <marina@cs.wustl.edu>
  * @author Seth Widoff <sbw1@cs.wustl.edu>
  * @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_TRADER_BASE_H
 #define TAO_TRADER_BASE_H
@@ -36,9 +32,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 // Forward Declaration.
 class TAO_Trader_Base;
 
-  // *************************************************************
   // TAO_Trader_Factory
-  // *************************************************************
 
 /**
  * @class TAO_Trader_Factory
@@ -109,9 +103,7 @@ private:
   CosTrading::FollowOption max_follow_policy_;
 };
 
-  // *************************************************************
   // Attribute Classes
-  // *************************************************************
 
 /**
  * @class TAO_Lockable
@@ -135,7 +127,6 @@ protected:
   TAO_Lockable () = default;
 };
 
-
 /**
  * @class TAO_Support_Attributes_i
  *
@@ -151,7 +142,8 @@ public:
   TAO_Support_Attributes_i (TAO_Lockable &locker);
   ~TAO_Support_Attributes_i ();
 
-  // = Accessor methods.
+  /// @name Trading service property accessors
+  /// @{
   CORBA::Boolean supports_modifiable_properties () const;
   void supports_modifiable_properties (CORBA::Boolean);
 
@@ -165,6 +157,7 @@ public:
   void type_repos (CosTrading::TypeRepository_ptr);
 
   CosTradingRepos::ServiceTypeRepository_ptr service_type_repos () const;
+  /// @}
 
 private:
   /// A reference to the trader (needed for obtaining the lock.)
@@ -327,7 +320,7 @@ private:
  * @brief Set/get methods for references to various
  * interfaces of the trader.
  *
- * Note, this class is for use in local address space only and is NOT a
+ * @note This class is for use in local address space only and is NOT a
  * direct implementation of IDL methods. (Implementation of
  * IDL methods in CosTrading::Trader_Components would need
  * add a _duplicate call for each get method).
@@ -388,9 +381,7 @@ private:
   TAO_Trading_Components_i& operator= (TAO_Trading_Components_i&&) = delete;
 };
 
-  // *************************************************************
   // TAO_Trader_Base
-  // *************************************************************
 
 /**
  * @class TAO_Trader_Base
@@ -484,7 +475,6 @@ protected:
   TAO_Trader_Base (TAO_Trader_Base&&) = delete;
   TAO_Trader_Base& operator= (TAO_Trader_Base&&) = delete;
 };
-
 
 // Helpful typedefs
 // Should probably be private to TAO_Offer_Database, but g++ has a

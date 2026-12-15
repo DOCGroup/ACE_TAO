@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    FT_Creator.h
+ *  @file FT_Creator.h
  *
- *  This file is part of Fault Tolerant CORBA.
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  Main wrapped around TAO_Object_Group_Creator
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 
 #ifndef FT_CREATOR_H
 #define FT_CREATOR_H

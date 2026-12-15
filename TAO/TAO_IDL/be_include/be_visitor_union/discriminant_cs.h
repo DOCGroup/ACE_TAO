@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    discriminant_cs.h
+ *  @file discriminant_cs.h
  *
- *   Visitor for the Union class.
+ *   @brief Visitor for the Union class.
  *   This one generates code for the discriminant of the Union in the client
  *   stubs.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_UNION_DISCRIMINANT_CS_H_
 #define _BE_VISITOR_UNION_DISCRIMINANT_CS_H_
@@ -16,9 +14,7 @@
 /**
  * @class be_visitor_union_discriminant_cs
  *
- * @brief be_visitor_union_discriminant_cs
- *
- * This is a concrete visitor to generate the client stubs for union
+ * @brief This is a concrete visitor to generate the client stubs for union
  * discriminant
  */
 class be_visitor_union_discriminant_cs : public be_visitor_decl

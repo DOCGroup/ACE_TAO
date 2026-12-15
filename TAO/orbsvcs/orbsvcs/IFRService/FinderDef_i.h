@@ -1,8 +1,6 @@
 /**
- *  @file    FinderDef_i.h
- *
- *  FinderDef servant class.
- *
+ *  @file FinderDef_i.h
+ *  @brief FinderDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

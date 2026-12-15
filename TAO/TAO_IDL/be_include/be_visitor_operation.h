@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    be_visitor_operation.h
- *
- *  Concrete visitor for the Operation class
- *
+ *  @file be_visitor_operation.h
+ *  @brief Concrete visitor for the Operation class
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_OPERATION_H
 #define TAO_BE_VISITOR_OPERATION_H

@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    InputSource.h
- *
+ *  @file InputSource.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef _ACEXML_INPUTSOURCE_H_
 #define _ACEXML_INPUTSOURCE_H_
@@ -49,9 +46,6 @@
 class ACEXML_Export ACEXML_InputSource
 {
 public:
-  /**
-   * Default constructor.
-   */
   ACEXML_InputSource ();
 
   ACEXML_InputSource (ACEXML_InputSource const &) = delete;
@@ -71,9 +65,6 @@ public:
    */
   ACEXML_InputSource (ACEXML_Char const *systemId);
 
-  /**
-   * Default destructor.
-   */
   virtual ~ACEXML_InputSource ();
 
   /**

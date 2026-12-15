@@ -1,6 +1,5 @@
 /**
  * @file AuthenticationBase.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

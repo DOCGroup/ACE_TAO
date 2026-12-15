@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file   SSLIOP_EVP_PKEY.h
- *
+ *  @file SSLIOP_EVP_PKEY.h
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_SSLIOP_EVP_PKEY_H
 #define TAO_SSLIOP_EVP_PKEY_H

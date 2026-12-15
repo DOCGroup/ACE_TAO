@@ -73,7 +73,6 @@ Task_Stats::dump_samples (ACE_TCHAR const *file_name, ACE_TCHAR const *msg)
   int val_2;
   ACE_UINT64 x;
 
-  // dump the samples recorded.
   for (size_t i = 0; i < this->samples_count_; ++i)
     {
       x = this->thr_run_time_[i];

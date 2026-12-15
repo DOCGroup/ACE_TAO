@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   CEC_Dispatching.h
- *
+ *  @file CEC_Dispatching.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_CEC_DISPATCHING_H
 #define TAO_CEC_DISPATCHING_H
@@ -67,8 +63,6 @@ public:
                               TAO_CEC_TypedEvent &typed_event) = 0;
 #endif /* TAO_HAS_TYPED_EVENT_CHANNEL */
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_CEC_Reactive_Dispatching

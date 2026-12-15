@@ -1,11 +1,8 @@
-//==========================================================================
 /**
- *  @file    Get_Opt.h
- *
+ *  @file Get_Opt.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Don Hinton <dhinton@gmx.net> (added long option support)
  */
-//==========================================================================
 
 #ifndef ACE_GET_OPT_H
 #define ACE_GET_OPT_H
@@ -192,7 +189,6 @@ public:
                int ordering = PERMUTE_ARGS,
                int long_only = 0);
 #endif
-  /// Default dtor.
   ~ACE_Get_Opt ();
 
   /**

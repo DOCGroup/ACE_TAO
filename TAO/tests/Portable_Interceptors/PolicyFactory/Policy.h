@@ -1,12 +1,8 @@
-//=============================================================================
 /**
  * @file Policy.h
- *
- * Implementation header for the test Policy.
- *
+ * @brief Implementation header for the test Policy.
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef POLICY_H
 #define POLICY_H
@@ -40,7 +36,6 @@ public:
   virtual void destroy ();
 
 protected:
-  /// Destructor.
   /**
    * Protected destructor to enforce proper memory management through
    * the reference counting mechanism.

@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    Recursive_Condition_Test.cpp
+ *  @file Recursive_Condition_Test.cpp
  *
- *    This test program validates the functionality of the
+ *    @brief This test program validates the functionality of the
  *    ACE_Condition<ACE_Recursive_Thread_Mutex> template
  *    specialization.
  *
  *  @author Stephen Howard <stephen.e.howard@lmco.com> and Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/OS_NS_unistd.h"

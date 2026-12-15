@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    valuetype_init_arglist_ch.cpp
+ *  @file valuetype_init_arglist_ch.cpp
  *
- *  Visitor generating code for the parameter list of the OBV factory
+ *  @brief Visitor generating code for the parameter list of the OBV factory
  *  signature.
  *
  *  @author Boris Kolpackov <bosk@ipmce.ru>
  */
-//=============================================================================
 
 #include "valuetype.h"
 

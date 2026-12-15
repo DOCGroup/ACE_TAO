@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    Receiver_i.cpp
- *
- *  Implements the Receiver_i class, which is used by the chat client.
- *
+ *  @file Receiver_i.cpp
+ *  @brief Implements the Receiver_i class, which is used by the chat client.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "Receiver_i.h"
 

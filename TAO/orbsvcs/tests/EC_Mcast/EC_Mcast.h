@@ -1,5 +1,5 @@
 /// @file EC_Mcast.h
-/// Test communication between UDP Event Channels using multicast.
+/// @brief Test communication between UDP Event Channels using multicast.
 ///
 /// The test reads a configuration file describing the events received by
 /// each federation. Each process is given its local federations on the
@@ -41,19 +41,14 @@
 
 class ECM_Driver;
 
+/// Configuration and addresses for a federation in the test.
+/// A federation is an application distributed across processes. Its possible
+/// publications and subscriptions are known in advance, though the active
+/// publications and subscriptions may change dynamically. A federation may
+/// run in multiple processes, and a process may participate in multiple
+/// federations.
 class ECM_Federation
 {
-  // = DESCRIPTION
-  //   The test reads a configuration file where it obtains the data
-  //   about each "federation". A federation is some application,
-  //   distributed over several processes.  The potential set of
-  //   publications and the potential set of subscriptions is known
-  //   beforehand, but the actual publications (or subscriptions) may
-  //   change dynamically.
-  //   As stated above the federation may be present in more than one
-  //   process, but also a process may participate in more than one
-  //   federation.
-  //
 public:
   ECM_Federation (char* name,
                   CORBA::UShort mcast_port,
@@ -70,6 +65,7 @@ public:
   char const* name () const;
   // The name of the federation....
 
+  /// Returns the multicast port used to receive messages.
   CORBA::UShort mcast_port () const;
   // The port used by this federation to receive mcast messages.
 
@@ -91,6 +87,7 @@ public:
   CORBA::ULong consumer_ipaddr (CORBA::ULong i) const;
   // The ipaddr (in host byte order) of the event type <i>
 
+  /// Connects the UDP sender to the Event Channel.
   void open (TAO_ECG_UDP_Out_Endpoint *endoint,
              RtecEventChannelAdmin::EventChannel_ptr ec);
 
@@ -98,6 +95,7 @@ public:
   void close ();
   // Close the UDP sender, disconnect from the EC
 
+  /// Returns the sender's local address.
   int sender_local_addr (ACE_INET_Addr& addr);
 
   /// Returns the address server that maps event headers (type, source) to
@@ -118,6 +116,7 @@ private:
   char** consumer_names_;
   CORBA::ULong* consumer_ipaddr_;
 
+  /// Sender servant.
   PortableServer::Servant_var<TAO_ECG_UDP_Sender> sender_;
 
   /// Resolves event headers (type, source) to UDP addresses (IP address,
@@ -129,19 +128,11 @@ private:
 
 class ECM_Local_Federation;
 
+/// Helper that simulates an application acting as an event supplier.
+/// It receives Event Channel timeout events and delegates to
+/// ECM_Local_Federation, which may reconfigure subscriptions or send events.
 class ECM_Supplier : public POA_RtecEventComm::PushSupplier
 {
-  //
-  // = TITLE
-  //   Helper class to simulate an application acting as an event
-  //   supplier.
-  //
-  // = DESCRIPTION
-  //   This class connects as a consumer for timeouts in the EC. On
-  //   every timeout it delegates on the ECM_Local_Federation class,
-  //   usually this results in some reconfiguration and/or some events
-  //   sent.
-  //
 public:
   ECM_Supplier (ECM_Local_Federation* federation);
 
@@ -181,16 +172,10 @@ private:
   RtecEventChannelAdmin::ProxyPushSupplier_var supplier_proxy_;
 };
 
+/// Helper that simulates an application acting as an event consumer.
+/// The Event Channel delegates received events to ECM_Local_Federation.
 class ECM_Consumer : public POA_RtecEventComm::PushConsumer
 {
-  //
-  // = TITLE
-  //   Helper class to simulate an application acting as an event
-  //   consumer.
-  //
-  // = DESCRIPTION
-  //   This class connects as an event consumer to the EC.  The events
-  //   are actually handled by the ECM_Local_Federation.
 public:
   ECM_Consumer (ECM_Local_Federation* federation);
 
@@ -222,10 +207,6 @@ private:
 /// Represents a federation running in this process.
 class ECM_Local_Federation
 {
-  // = DESCRIPTION
-  //   This class is used to represent a federation that is actually
-  //   running in this process.
-  //
 public:
   ECM_Local_Federation (ECM_Federation *federation,
                         ECM_Driver *driver);
@@ -233,6 +214,7 @@ public:
   ~ECM_Local_Federation ();
   // Destructor
 
+  /// Connects the supplier and consumer.
   void open (int event_count,
              RtecEventChannelAdmin::EventChannel_ptr event_channel);
 
@@ -313,10 +295,13 @@ private:
   // The last time we changed our publication list, we don't change it
   // too often.
 
+  /// Last time the publication changed, to avoid changing it too often.
   ACE_Time_Value last_subscription_change_;
   // The last time we changed our publication, so we don't change too
   // often.
 
+  /// Reads events and pushes them into the Event Channel; it can receive
+  /// events from multiple Event Handlers.
   PortableServer::Servant_var<TAO_ECG_UDP_Receiver> receiver_;
   // This object reads the events and pushes them into the EC. Notice
   // that it can receive events from multiple Event Handlers.
@@ -329,9 +314,11 @@ private:
   // @@ TODO Eventually we may need several of this objects to handle
   // OS limitations on the number of multicast groups per socket.
 
+  /// Seed for the random number generator.
   unsigned int seed_;
   // The seed for a random number generator.
 
+  /// Average period between subscription changes, in microseconds.
   CORBA::ULong subscription_change_period_;
   // The (average) period between subscription changes, in usecs
 
@@ -342,27 +329,18 @@ private:
   // The events we are actually subscribed to.
 };
 
+/// Demonstrates the UDP Gateways and their companion classes.
+/// The test runs several processes, each with an Event Channel and multiple
+/// colocated consumers and suppliers. The Event Channels communicate using
+/// multicast. The test exercises multicast, dynamic QoS changes for the UDP
+/// receiver and sender, and efficient use of operating-system resources.
 class ECM_Driver
 {
-  //
-  // = TITLE
-  //   Demonstrate the use of the UDP Gateways.
-  //
-  // = DESCRIPTION
-  //   This class is design to exercise several features of the UDP
-  //   Gateways and its companion classes.
-  //   We create a set of processes, each running one EC, with
-  //   multiple consumers and suppliers colocated with the EC.
-  //   The ECs communicate among themselves using multicast.
-  //   The test thus show how to use multicast, change the local
-  //   ECG_UDP_Receiver and ECG_UDP_Sender QoS specifications
-  //   dynamically, how to economically use the OS resources to
-  //   receive and send multicast messages, etc.
-  //
 public:
   ECM_Driver ();
 
   enum {
+    /// Maximum number of events to send on each federation.
     MAX_EVENTS = 1024,
 
     /// Maximum number of federations running on one process.
@@ -405,9 +383,11 @@ private:
   int shutdown ();
   // Called when the main thread.
 
+  /// Parses command-line arguments.
   int parse_args (int argc, ACE_TCHAR* argv[]);
   // parse the command line arguments
 
+  /// Parses the configuration file.
   int parse_config_file ();
   // parse the command line arguments
 
@@ -419,6 +399,7 @@ private:
                    char const* error_msg);
   // skip the blanks in the file.
 
+  /// Dumps results to standard output.
   void dump_results ();
   // Dump the results to the standard output.
 

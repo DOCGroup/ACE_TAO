@@ -1,16 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    test_proactor.cpp
+ *  @file test_proactor.cpp
  *
- *  This program illustrates how the @c ACE_Proactor can be used to
+ *  @brief This program illustrates how the @c ACE_Proactor can be used to
  *  implement an application that does various asynchronous
  *  operations.
  *
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/OS_NS_string.h"
 #include "ace/OS_main.h"
@@ -38,7 +34,6 @@
   // POSIX aio calls.
 
 #include "test_proactor.h"
-
 
 // Host that we're connecting to.
 static ACE_TCHAR *host = nullptr;

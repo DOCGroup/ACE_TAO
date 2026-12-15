@@ -247,6 +247,8 @@ Client::test_oneway_timeout (bool flood)
   ACE_OS::memset (msg,'A',5999999);
   msg[5999999] = 0;
 
+  // Keep the full payload when adding a scope name to its beginning.
+
   test_obj_->dummy_two_way (); // connection establishment
 
   ACE_Time_Value tv (0);

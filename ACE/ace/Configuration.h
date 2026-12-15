@@ -1,10 +1,8 @@
-//=============================================================================
 /**
- *  @file    Configuration.h
- *
+ *  @file Configuration.h
  *  @author Chris Hafey <chafey@stentor.com>
  *
- *  The ACE configuration API provides a portable abstraction for
+ *  @brief The ACE configuration API provides a portable abstraction for
  *  program configuration similar to the Microsoft Windows registry.
  *  The API supports a tree based hierarchy of configuration sections.  Each
  *  section contains other sections or values.  Values may contain string,
@@ -20,7 +18,6 @@
  *
  *  @todo Templatize this class with an ACE_LOCK to provide thread safety
  */
-//=============================================================================
 
 #ifndef ACE_CONFIGURATION_H
 #define ACE_CONFIGURATION_H
@@ -93,7 +90,6 @@ class ACE_Export ACE_Configuration_Section_Key
 {
   friend class ACE_Configuration;
 public:
-  /// Default constructor.
   ACE_Configuration_Section_Key () = default;
 
   /// Constructor that initializes to a pointer to a concrete internal key.
@@ -140,7 +136,6 @@ public:
     INVALID
   };
 
-  /// Destructor
   virtual ~ACE_Configuration () = default;
 
   /// Obtain a reference to the root section of this configuration.
@@ -374,7 +369,6 @@ public:
   static ACE_TCHAR NULL_String_;
 
 protected:
-  /// Default ctor
   ACE_Configuration ();
 
   /// Resolves the internal key from a section key
@@ -451,7 +445,6 @@ public:
   explicit ACE_Configuration_Win32Registry (HKEY hKey,
                                             u_long security_access = KEY_ALL_ACCESS);
 
-  /// Destructor
   virtual ~ACE_Configuration_Win32Registry () = default;
 
   virtual int open_section (ACE_Configuration_Section_Key const& base,
@@ -558,7 +551,6 @@ public:
   /// Copy ctor
   ACE_Configuration_ExtId (ACE_Configuration_ExtId const& rhs);
 
-  /// destructor
   ~ACE_Configuration_ExtId () = default;
 
   /// Assignment operator
@@ -599,7 +591,6 @@ using SUBSECTION_HASH = ACE_Hash_Map_Manager_Ex<ACE_Configuration_ExtId, int, AC
 class ACE_Export ACE_Configuration_Value_IntId
 {
 public:
-  /// Default constructor
   ACE_Configuration_Value_IntId ();
 
   /// String constructor, takes ownership of string
@@ -614,10 +605,8 @@ public:
   /// Copy ctor
   ACE_Configuration_Value_IntId (ACE_Configuration_Value_IntId const& rhs);
 
-  /// Destructor
   ~ACE_Configuration_Value_IntId () = default;
 
-  /// Assignment operator
   ACE_Configuration_Value_IntId& operator= (
     ACE_Configuration_Value_IntId const& rhs);
 
@@ -653,7 +642,6 @@ using VALUE_ENTRY = VALUE_HASH::ENTRY;
 class ACE_Export ACE_Configuration_Section_IntId
 {
 public:
-  /// Default ctor
   ACE_Configuration_Section_IntId ();
 
   /// Named ctor
@@ -663,10 +651,8 @@ public:
   /// Copy ctor
   ACE_Configuration_Section_IntId (ACE_Configuration_Section_IntId const& rhs);
 
-  /// Destructor
   ~ACE_Configuration_Section_IntId () = default;
 
-  /// Assignment operator
   ACE_Configuration_Section_IntId& operator= (
     ACE_Configuration_Section_IntId const& rhs);
 
@@ -739,10 +725,8 @@ protected:
 class ACE_Export ACE_Configuration_Heap : public ACE_Configuration
 {
 public:
-  /// Default ctor
   ACE_Configuration_Heap ();
 
-  /// Destructor
   ~ACE_Configuration_Heap () override;
 
   /**

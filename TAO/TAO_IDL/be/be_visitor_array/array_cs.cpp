@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    array_cs.cpp
- *
- *  Visitor for code generation of Arrays in the client stubs
- *
+ *  @file array_cs.cpp
+ *  @brief Visitor for code generation of Arrays in the client stubs
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "array.h"
 

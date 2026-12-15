@@ -1,9 +1,9 @@
 #ifndef SMIDEF_
 #define SMIDEF_
 /**
- *  @file    smi.h
+ *  @file smi.h
  *
- * Address class definition. Encapsulates various network
+ * @brief Address class definition. Encapsulates various network
  * addresses into easy to use, safe and portable classes.
  */
 

@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    TypeCodeFactory_Adapter.h
- *
+ *  @file TypeCodeFactory_Adapter.h
  *  @author  Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_TYPECODEFACTORY_ADAPTER_H
 #define TAO_TYPECODEFACTORY_ADAPTER_H
@@ -48,7 +45,6 @@ namespace TAO
     template<typename StringType, typename TypeCodeType> struct Value_Field;
   }
 }
-
 
 /**
  * @class TAO_TypeCodeFactory_Adapter

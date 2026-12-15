@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    be_null_return_emitter.h
+ *  @file be_null_return_emitter.h
  *
- *  Emits 'return x;' for all CORBA types and ACE-supported
+ *  @brief Emits 'return x;' for all CORBA types and ACE-supported
  *  platforms.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef TAO_BE_NULL_RETURN_EMITTER_H
 #define TAO_BE_NULL_RETURN_EMITTER_H

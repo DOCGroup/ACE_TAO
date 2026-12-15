@@ -4,8 +4,6 @@
 #include "ace/OS_NS_unistd.h"
 #include "tao/debug.h"
 
-/***************************************************************************/
-
 AdminProperties_Task::AdminProperties_Task ()
   : supplier_ (0)
   , client_ (0)
@@ -94,7 +92,6 @@ AdminProperties_Task::svc ()
 
 return 0;
 }
-/***************************************************************************/
 
 AdminProperties_StructuredPushConsumer::AdminProperties_StructuredPushConsumer (AdminProperties* client)
   : client_ (client)
@@ -117,8 +114,6 @@ AdminProperties_StructuredPushConsumer::push_structured_event (CosNotification::
   if (TAO_debug_level)
     ACE_DEBUG ((LM_DEBUG, "\nConsumer %x received event %d\n", this, events_received_.value ()));
 }
-
-/***************************************************************************/
 
 AdminProperties::AdminProperties ()
   : max_queue_length_ (10),
@@ -428,8 +423,6 @@ AdminProperties::create_consumers ()
           "\nError: Exception in connecting consumer\n");
     }
 }
-
-/***************************************************************************/
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])

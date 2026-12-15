@@ -130,7 +130,6 @@ UTL_List::copy ()
   return retval;
 }
 
-// Get next list.
 UTL_List *
 UTL_List::tail ()
 {
@@ -143,7 +142,6 @@ UTL_List::tail () const
   return pd_cdr_data;
 }
 
-// Set next list.
 void
 UTL_List::set_tail (UTL_List *l)
 {

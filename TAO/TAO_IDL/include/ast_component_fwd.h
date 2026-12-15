@@ -16,13 +16,11 @@ public:
 
   ~AST_ComponentFwd () override;
 
-  // Cleanup function.
   void destroy () override;
 
   // AST Dumping.
   void dump (ACE_OSTREAM_TYPE &) override;
 
-  // Visiting.
   int ast_accept (ast_visitor *visitor) override;
 
   // Is this decl a forward declared type (Yes)

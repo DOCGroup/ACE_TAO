@@ -1,9 +1,7 @@
 /**
- *  @file   EC_Thread_Flags.h
- *
+ *  @file EC_Thread_Flags.h
  *  @author Chris Cleeland <cleeland@ociweb.com>
- *
- *  Encapsulate flags that can be used for creating threads.
+ *  @brief Encapsulate flags that can be used for creating threads.
  */
 
 #ifndef TAO_EC_THREAD_FLAGS_H
@@ -59,7 +57,7 @@ public:
 
     \sa TAO_EC_Thread_Flags::supported_flags
 
-    \note The \a sched value only gets set if the scheduler is specified using symbols.
+    @note The \a sched value only gets set if the scheduler is specified using symbols.
   */
   TAO_EC_Thread_Flags const& operator= (char const* symbolic_flags)
     { this->parse_symbols(symbolic_flags); return *this; }

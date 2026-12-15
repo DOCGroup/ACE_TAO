@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    local_server.h
+ *  @file local_server.h
  *
- *   This class implements a simple server for the
+ *   @brief This class implements a simple server for the
  *   Nested Upcalls - MT Client test
  *
  *  @author Michael Kircher
  */
-//=============================================================================
 
 #ifndef MT_CLIENT_TEST_MT_SERVER_H
 #define MT_CLIENT_TEST_MT_SERVER_H
@@ -40,7 +37,6 @@ public:
   /// Default constructor
   MT_Server ();
 
-  /// Destructor
   ~MT_Server ();
 
   /// Initialize the MT_Server state - parsing arguments and ...
@@ -88,7 +84,6 @@ private:
   /// IOR of our servant.
   CORBA::String_var str_;
 };
-
 
 /**
  * @class MT_Server_Task

@@ -1,8 +1,6 @@
 /**
- *  @file     client.cpp
- *
- *    A client program for the Database IDL module
- *
+ *  @file client.cpp
+ *    @brief A client program for the Database IDL module
  *  @author Irfan Pyarali
  */
 
@@ -158,10 +156,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         Database::Employee::_narrow (entry.in ());
 
       /*
-       *
-       *  NOT IMPLEMENTED YET
-       *
-       *
+       * NOT IMPLEMENTED YET
        */
 
 #if 0

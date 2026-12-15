@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    connector_dds_exh.cpp
- *
- *  Visitor generating code for DDS Connectors in the exec impl header.
- *
+ *  @file connector_dds_exh.cpp
+ *  @brief Visitor generating code for DDS Connectors in the exec impl header.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "connector.h"
 

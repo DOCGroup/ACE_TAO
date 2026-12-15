@@ -1,18 +1,13 @@
-//=============================================================================
 /**
- *  @file    demux_test_server.cpp
- *
+ *  @file demux_test_server.cpp
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "demux_test_server.h"
 #include "tao/debug.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
 
-// Constructor
 Demux_Test_Server::Demux_Test_Server ()
   : argc_ (0),
     argv_ (0),
@@ -133,7 +128,6 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
           policies[0] =
             this->root_poa_->create_id_assignment_policy (PortableServer::SYSTEM_ID);
         }
-
 
       // Choose the LifeSpan Policy. Default is PERSISTENT.
       if (this->use_transient_poas_)

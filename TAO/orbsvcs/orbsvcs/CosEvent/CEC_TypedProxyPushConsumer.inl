@@ -6,8 +6,6 @@ TAO_CEC_TypedProxyPushConsumer::is_connected_i () const
   return this->connected_;
 }
 
-// ****************************************************************
-
 ACE_INLINE int
 TAO_CEC_TypedProxyPushConsumer_Guard::locked () const
 {

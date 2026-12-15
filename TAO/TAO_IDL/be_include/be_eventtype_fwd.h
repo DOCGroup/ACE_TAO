@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    be_eventtype_fwd.h
+ *  @file be_eventtype_fwd.h
  *
- *  Extension of class AST_EventType_Fwd that provides additional
+ *  @brief Extension of class AST_EventType_Fwd that provides additional
  *  means for C++ mapping of an eventtype.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef BE_EVENTTYPE_FWD_H
 #define BE_EVENTTYPE_FWD_H

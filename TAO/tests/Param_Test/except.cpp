@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file   except.cpp
- *
- * tests exception
- *
+ *  @file except.cpp
+ * @brief tests exception
  *  @author Carlos O'Ryan
  */
-//=============================================================================
-
 
 #include "helper.h"
 #include "except.h"
@@ -16,9 +10,7 @@
 
 #include "tao/DynamicInterface/Unknown_User_Exception.h"
 
-// ************************************************************************
 //               Test_Exception
-// ************************************************************************
 
 Test_Exception::Test_Exception ()
   : opname_ (CORBA::string_dup ("test_exception")),

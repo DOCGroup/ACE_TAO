@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Server_Worker.h
- *
+ *  @file Server_Worker.h
  *  @author Anand Krishnan
  */
-//=============================================================================
 
 #ifndef MT_SSLIOP_SERVER_WORKER_H
 #define MT_SSLIOP_SERVER_WORKER_H

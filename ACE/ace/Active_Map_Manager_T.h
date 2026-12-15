@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Active_Map_Manager_T.h
- *
+ *  @file Active_Map_Manager_T.h
  *  @author Irfan Pyarali
  */
-//=============================================================================
 
 #ifndef ACE_ACTIVE_MAP_MANAGER_T_H
 #define ACE_ACTIVE_MAP_MANAGER_T_H
@@ -34,7 +31,8 @@ template <class T>
 class ACE_Active_Map_Manager : public ACE_Map_Manager<ACE_Active_Map_Manager_Key, T, ACE_Null_Mutex>
 {
 public:
-  // = Traits.
+  /// @name Traits
+  /// @{
   using key_type = ACE_Active_Map_Manager_Key;
   using mapped_type = T;
 
@@ -45,6 +43,7 @@ public:
   using entry = ENTRY;
   using iterator = ITERATOR;
   using reverse_iterator = REVERSE_ITERATOR;
+  /// @}
 
   /// Initialize a Active_Map_Manager with the ACE_DEFAULT_MAP_SIZE.
   ACE_Active_Map_Manager (ACE_Allocator *alloc = nullptr);
@@ -78,8 +77,10 @@ public:
    * Reserves a slot in the internal structure and returns the key and
    * a pointer to the value.  User should place their @a value into
    * @a internal_value.  This method is useful in reducing the number
-   * of copies required in some cases.  Note that @a internal_value is
-   * only a temporary pointer and will change when the map resizes.
+   * of copies required in some cases.
+   *
+   * @note @a internal_value is only a temporary pointer and will change
+   * when the map resizes.
    * Therefore, the user should use the pointer immediately and not
    * hold on to it.
    */
@@ -119,17 +120,14 @@ public:
 
   /**
    * Locate @a value associated with @a key.  The value is returned via
-   * @a internal_value and hence a copy is saved.  Note that
-   * @a internal_value is only a temporary pointer and will change when
+   * @a internal_value and hence a copy is saved.
+   *
+   * @note @a internal_value is only a temporary pointer and will change when
    * the map resizes.  Therefore, the user should use the pointer
    * immediately and not hold on to it.
    */
   int find (ACE_Active_Map_Manager_Key const &key,
             T *&internal_value) const;
-
-  // Creates a key.  User should place their @a value into
-  // <*internal_value>.  This method is useful in reducing the number
-  // of copies required in some cases.
 
   /// Remove @a key from the map.
   int unbind (ACE_Active_Map_Manager_Key const &key);
@@ -141,8 +139,9 @@ public:
 
   /**
    * Locate @a value associated with @a key.  The value is returned via
-   * @a internal_value and hence a copy is saved.  Note that
-   * @a internal_value is only a temporary pointer and will change when
+   * @a internal_value and hence a copy is saved.
+   *
+   * @note @a internal_value is only a temporary pointer and will change when
    * the map resizes or when this slot is reused.  Therefore, the user
    * should use the pointer immediately and not hold on to it.
    */
@@ -161,7 +160,8 @@ public:
   /// Dump the state of an object.
   void dump () const;
 
-  // = STL styled iterator factory functions.
+  /// @name STL styled iterator factory functions
+  /// @{
 
   /// Return forward iterator.
   ACE_Map_Iterator<ACE_Active_Map_Manager_Key, T, ACE_Null_Mutex> begin ();
@@ -170,6 +170,7 @@ public:
   /// Return reverse iterator.
   ACE_Map_Reverse_Iterator<ACE_Active_Map_Manager_Key, T, ACE_Null_Mutex> rbegin ();
   ACE_Map_Reverse_Iterator<ACE_Active_Map_Manager_Key, T, ACE_Null_Mutex> rend ();
+  /// @}
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;

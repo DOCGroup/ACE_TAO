@@ -95,7 +95,6 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
           qos [0].QoSParams [0].property_name = CORBA::string_dup ("video_frame_rate");
           qos [0].QoSParams [0].property_value <<= (CORBA::Short) 30;
 
-
           // Initiate the modifying of the qos for the flows.
           this->streamctrl_->modify_QoS (qos, flow_spec);
 

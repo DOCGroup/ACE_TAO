@@ -42,7 +42,7 @@ public:
       {
         ACE_OS::sleep (1);
 
-        /// Query each monitor for its data every 2 seconds, and call the
+        /// Query the monitor for its data every second, and call the
         /// appropriate display function.
         for (int i = 0; i < 10; ++i)
           {

@@ -2,8 +2,6 @@
 
 constexpr size_t BIG_LENGTH = 4 * 1024;
 
-// Constructor.
-
 Echo_i::Echo_i (CORBA::ORB_ptr o)
    : orb_(o)
 {
@@ -17,6 +15,7 @@ Echo_i::return_list ()
 
   {
     Echo::List *tmp {};
+    // ACE_NEW_RETURN assigns into this pointer before transfer to the CORBA _var.
     ACE_NEW_RETURN (tmp,
                     Echo::List (2),
                     {});
@@ -43,6 +42,7 @@ Echo_i::return_wlist ()
 
   {
     Echo::WList *tmp {};
+    // ACE_NEW_RETURN assigns into this pointer before transfer to the CORBA _var.
     ACE_NEW_RETURN (tmp,
                     Echo::WList (2),
                     {});

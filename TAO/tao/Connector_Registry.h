@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    Connector_Registry.h
- *
- *  Interface for the TAO Connector Registry
- *
+ *  @file Connector_Registry.h
+ *  @brief Interface for the TAO Connector Registry
  *  @author  Fred Kuhns <fredk@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_CONNECTOR_REGISTRY_H
 #define TAO_CONNECTOR_REGISTRY_H
@@ -48,7 +44,6 @@ using TAO_ConnectorSetIterator = TAO_Connector**;
 class TAO_Export TAO_Connector_Registry
 {
 public:
-  ///  Default constructor.
   TAO_Connector_Registry ();
 
   ~TAO_Connector_Registry ();

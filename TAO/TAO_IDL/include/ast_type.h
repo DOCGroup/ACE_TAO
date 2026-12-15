@@ -95,16 +95,16 @@ public:
 
   ~AST_Type () override;
 
-  // Determine if we are involved in some kind of limited recursion.
-  // Most types cannot be involved except structs and unions.
-  // The head element of the list the possibly recursed type we are checking for.
-  // If the list is empty, we are trying to determine this for ourselves.
+  /// Determine if we are involved in some kind of limited recursion.
+  /// Most types cannot be involved except structs and unions.
+  /// The head element of the list the possibly recursed type we are checking for.
+  /// If the list is empty, we are trying to determine this for ourselves.
   virtual bool in_recursion (std::vector<AST_Type *> &list);
 
-  // Set the size type.
+  /// Set the size type.
   virtual void size_type (SIZE_TYPE);
 
-  // Return our size type.
+  /// Return our size type.
   virtual SIZE_TYPE size_type ();
 
   // Accessors/mutators for the private members.
@@ -135,10 +135,8 @@ public:
   // union, array, typedef, and interface.
   virtual bool legal_for_primary_key () const;
 
-  // Visiting.
   int ast_accept (ast_visitor *visitor) override;
 
-  // Cleanup.
   void destroy () override;
 
 protected:
@@ -149,7 +147,7 @@ protected:
     recursive
   };
 
-  // Determine our size type and set it if it is unknown.
+  /// Determine our size type and set it if it is unknown.
   virtual int compute_size_type ();
 
   // Type name of a node used when generating declarations.

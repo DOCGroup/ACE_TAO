@@ -1,13 +1,9 @@
-//=============================================================================
 /**
- *  @file    Name_Handler.h
- *
+ *  @file Name_Handler.h
  *  @author Prashant Jain
  *  @author Gerhard Lenzer
  *  @author and Douglas C. Schmidt
  */
-//=============================================================================
-
 
 #ifndef ACE_NAME_HANDLER_H
 #define ACE_NAME_HANDLER_H
@@ -34,8 +30,8 @@ template class ACE_Svc_Export ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>;
 /**
  * @class ACE_Name_Handler
  *
- * @brief Product object created by <ACE_Name_Acceptor>.  An
- * @c ACE_Name_Handler exchanges messages with a @c ACE_Name_Proxy
+ * @brief Product object created by @c ACE_Name_Acceptor.  An
+ * @c ACE_Name_Handler exchanges messages with an @c ACE_Name_Proxy
  * object on the client-side.
  *
  * This class is the main workhorse of the @c ACE_Name_Server.  It
@@ -59,7 +55,7 @@ public:
   /// Default constructor.
   ACE_Name_Handler (ACE_Thread_Manager * = 0);
 
-  /// Activate this instance of the @c ACE_Name_Handler (called by the
+  /// Activate this instance of @c ACE_Name_Handler (called by the
   /// @c ACE_Strategy_Acceptor).
   virtual int open (void * = 0);
 
@@ -95,7 +91,6 @@ protected:
   /// arrive.
   virtual int handle_input (ACE_HANDLE);
 
-  // = Timer hook.
   /// Enable clients to limit the amount of time they wait for a name.
   virtual int handle_timeout (ACE_Time_Value const &tv, void const *arg);
 
@@ -108,10 +103,14 @@ private:
 
   struct LIST_ENTRY
   {
+    /// A member function pointer that performs the appropriate
+    /// operation (e.g., LIST_NAMES, LIST_VALUES, or LIST_TYPES).
     LIST_OP operation_;
     // A member function pointer that performs the appropriate
     // operation (e.g., LIST_NAMES, LIST_VALUES, or LIST_TYPES).
 
+    /// A member function pointer that serves as a factory to create a
+    /// request that is passed back to the client.
     REQUEST request_factory_;
     // A member function pointer that serves as a factory to create a
     // request that is passed back to the client.

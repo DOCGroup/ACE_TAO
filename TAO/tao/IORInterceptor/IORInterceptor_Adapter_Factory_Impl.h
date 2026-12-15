@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    IORInterceptor_Adapter_Factory_Impl.h
- *
+ *  @file IORInterceptor_Adapter_Factory_Impl.h
  *  @author  George Edwards <g.edwards@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_IORINTERCEPTOR_ADAPTER_FACTORY_IMPL_H
 #define TAO_IORINTERCEPTOR_ADAPTER_FACTORY_IMPL_H

@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    nslist.cpp
+ *  @file nslist.cpp
  *
- *  Naming Service listing utility
+ *  @brief Naming Service listing utility
  *
  *  @author  Thomas Lockhart, NASA/JPL <Thomas.Lockhart@jpl.nasa.gov>
  *  @date 1999-06-03
  *  Enhanced 21 Jun, 2006 Simon Massey <sma@prismtech.com>
  */
-//=============================================================================
 
 #include "ace/SString.h"
 #include "orbsvcs/CosNamingC.h"
@@ -27,7 +25,6 @@
 #include "ace/Argv_Type_Converter.h"
 #include "ace/OS_NS_ctype.h"
 
-//============================================================================
 namespace
 {
   CORBA::ORB_var orb;
@@ -53,7 +50,6 @@ namespace
 
   CORBA::Object_ptr set_rtt(CORBA::Object_ptr obj);
 
-  //==========================================================================
   class NestedNamingContexts
   {
   public:
@@ -106,7 +102,6 @@ namespace
   };
   NestedNamingContexts const *NestedNamingContexts::pBottom= 0;
 
-  //==========================================================================
   void
   get_tag_name (CORBA::ULong tag, ACE_CString& tag_string)
   {
@@ -130,7 +125,6 @@ namespace
       }
   }
 
-  //==========================================================================
   void
   display_endpoint_info (CORBA::Object_ptr obj, size_t const level)
   {
@@ -180,7 +174,6 @@ namespace
     ACE_DEBUG ((LM_DEBUG, " Endpoint: %C\n", buf));
   }
 
-  //==========================================================================
   // Display NS entries from a finite list.
   void
   show_chunk (const CosNaming::NamingContext_ptr nc,
@@ -299,7 +292,6 @@ namespace
       }
   }
 
-  //==========================================================================
   void
   list_context (const CosNaming::NamingContext_ptr nc,
                 size_t level,
@@ -329,7 +321,6 @@ namespace
     NestedNamingContexts::remove ();
   }
 
-  //==========================================================================
   CORBA::Object_ptr
   set_rtt(CORBA::Object_ptr obj)
   {
@@ -358,7 +349,6 @@ namespace
   }
 } // end of local unnamed namespace
 
-//============================================================================
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

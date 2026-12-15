@@ -1,6 +1,5 @@
 /**
  * @file IOS_util.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

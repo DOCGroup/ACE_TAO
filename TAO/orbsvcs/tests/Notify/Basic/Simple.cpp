@@ -3,9 +3,6 @@
 #include "tao/debug.h"
 #include "Simple.h"
 
-
-//***************************************************************************
-
 Event_AnyPushConsumer::Event_AnyPushConsumer (Simple_Test *test_client)
   : test_client_ (test_client)
 {
@@ -25,16 +22,12 @@ Event_AnyPushConsumer::push (CORBA::Any const & data)
   this->test_client_->on_event_received ();
 }
 
-//***************************************************************************
-
 Event_AnyPushSupplier::Event_AnyPushSupplier (Simple_Test* test_client)
   : test_client_ (test_client)
 {
 }
 
 Event_AnyPushSupplier::~Event_AnyPushSupplier () = default;
-
-//***************************************************************************
 
 Simple_Test::Simple_Test ()
   : event_count_ (5)
@@ -196,8 +189,6 @@ Simple_Test::check_results ()
       return 1;
     }
 }
-
-//***************************************************************************
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])

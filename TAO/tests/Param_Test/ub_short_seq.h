@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    ub_short_seq.h
- *
- *   Tests unbounded short sequence
- *
+ *  @file ub_short_seq.h
+ *   @brief Tests unbounded short sequence
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_UNBOUNDED_SHORT_SEQUENCE_H
 #define PARAM_TEST_UNBOUNDED_SHORT_SEQUENCE_H
@@ -20,7 +14,6 @@
 class Test_Short_Sequence
 {
 public:
-  /// ctor
   Test_Short_Sequence ();
 
   /// dtor

@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    ast_visitor_context.cpp
- *
- *   Maintains the context information for visitors
- *
+ *  @file ast_visitor_context.cpp
+ *   @brief Maintains the context information for visitors
  *  @author Jeff Parsons & Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "ast_visitor_context.h"
 

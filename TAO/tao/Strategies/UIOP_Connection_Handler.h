@@ -1,6 +1,5 @@
 /**
- *  @file   UIOP_Connection_Handler.h
- *
+ *  @file UIOP_Connection_Handler.h
  *  @author Originally by Ossama Othman <ossama@ece.uci.edu> as
  *   UIOP_Connect.h
  *  @author modified by Balachandran Natarajan <bala@cs.wustl.edu>

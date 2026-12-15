@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    ub_long_seq.h
- *
- *   Tests unbounded long sequences
- *
+ *  @file ub_long_seq.h
+ *   @brief Tests unbounded long sequences
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_UNBOUNDED_LONG_SEQUENCE_H
 #define PARAM_TEST_UNBOUNDED_LONG_SEQUENCE_H
@@ -20,7 +14,6 @@
 class Test_Long_Sequence
 {
 public:
-  /// ctor
   Test_Long_Sequence ();
 
   /// dtor

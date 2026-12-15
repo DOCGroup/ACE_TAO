@@ -1,7 +1,7 @@
 /**
  * @file Bug_1890_Regression_Test.cpp
  *
- * Reproduces the problems reported in bug 1890
+ * @brief Reproduces the problems reported in bug 1890
  *   https://github.com/DOCGroup/bugzilla/issues/1890
  *
  * @author Carlos O'Ryan <coryan@atdesk.com>

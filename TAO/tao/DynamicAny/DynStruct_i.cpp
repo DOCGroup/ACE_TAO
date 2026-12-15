@@ -50,7 +50,6 @@ TAO_DynStruct_i::init (CORBA::Any const& any)
   this->set_from_any (any);
 }
 
-
 // This code is common to from_any() and the init() overload that takes
 // an Any argument.
 void
@@ -157,9 +156,6 @@ TAO_DynStruct_i::init (CORBA::TypeCode_ptr tc)
           this->allow_truncation_);
     }
 }
-
-// ****************************************************************
-
 TAO_DynStruct_i *
 TAO_DynStruct_i::_narrow (CORBA::Object_ptr _tao_objref)
 {
@@ -170,9 +166,6 @@ TAO_DynStruct_i::_narrow (CORBA::Object_ptr _tao_objref)
 
   return dynamic_cast<TAO_DynStruct_i *> (_tao_objref);
 }
-
-// ****************************************************************
-
 DynamicAny::FieldName
 TAO_DynStruct_i::current_member_name ()
 {
@@ -413,9 +406,6 @@ TAO_DynStruct_i::set_members_as_dyn_any (
 
   this->current_position_ = length ? 0 : -1;
 }
-
-// ****************************************************************
-
 void
 TAO_DynStruct_i::from_any (CORBA::Any const& any)
 {

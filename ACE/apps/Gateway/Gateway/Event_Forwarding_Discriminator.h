@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Event_Forwarding_Discriminator.h
- *
+ *  @file Event_Forwarding_Discriminator.h
  *  @author Doug Schmidt
  */
-//=============================================================================
-
 
 #ifndef _CONSUMER_MAP_H
 #define _CONSUMER_MAP_H

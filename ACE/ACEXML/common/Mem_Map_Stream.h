@@ -1,5 +1,4 @@
-/** @file   Mem_Map_Stream.h
- *
+/** @file Mem_Map_Stream.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Krishnakumar B <kitty@cs.wustl.edu>
  */
@@ -164,7 +163,7 @@ private:
   char *recv_pos_;
 
   /**
-   *  Pointer to the address where the next <get_char> method will
+   *  Pointer to the address where the next @c get_char() call will
    *  start.
    */
   char *get_pos_;
