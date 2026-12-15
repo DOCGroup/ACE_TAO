@@ -98,6 +98,7 @@ Sender::bind_to_receiver ()
 
   this->receiver_mmdevice_ =
     AVStreams::MMDevice::_narrow (receiver_mmdevice_obj.in ());
+
   if (CORBA::is_nil (this->receiver_mmdevice_.in ()))
     ACE_ERROR_RETURN ((LM_ERROR,
                        "Could not resolve Receiver_MMdevice in Naming service\n"),

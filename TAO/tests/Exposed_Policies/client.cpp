@@ -32,5 +32,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ex._tao_print_exception ("CORBA Exception Raised");
       ++status;
     }
+
   return status;
 }

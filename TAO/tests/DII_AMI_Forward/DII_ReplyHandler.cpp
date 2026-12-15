@@ -37,6 +37,7 @@ DII_ReplyHandler::handle_response (TAO_InputCDR &incoming)
       ACE_ERROR ((LM_ERROR,
                   "DII_Reply_Handler::handle_response Unknown Exception\n"));
     }
+
 }
 
 void
@@ -76,6 +77,7 @@ DII_ReplyHandler::handle_excep (TAO_InputCDR &incoming,
                       "Got system exception: %C, minor = %d, completed = %d\n",
                       id.in(), minor, completion));
         }
+
     }
   else
     {

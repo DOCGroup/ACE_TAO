@@ -28,6 +28,7 @@ int
 TAO::Utils::Server_Main<SERVANT>::run (int argc, ACE_TCHAR *argv[]) const
 {
   int result {};
+
   try
   {
     // Initialize the orb

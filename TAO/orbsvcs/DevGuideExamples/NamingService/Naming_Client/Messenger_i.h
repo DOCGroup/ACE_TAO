@@ -31,4 +31,5 @@ public:
                                char const * subject,
                                char *& message) override;
 };
+
 #endif /* MESSENGERI_H_ */

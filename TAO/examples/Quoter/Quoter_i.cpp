@@ -216,6 +216,7 @@ Quoter_i::copy (CosLifeCycle::FactoryFinder_ptr there,
       // Report a NoFactory exception back to the caller
       throw CosLifeCycle::NoFactory ();
     }
+
   return lifeCycleObject_ptr;
 }
 

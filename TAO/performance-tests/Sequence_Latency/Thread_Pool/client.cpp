@@ -91,6 +91,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         ACE_ERROR ((LM_ERROR,
                     "client (%P|%t): sched_params failed\n"));
     }
+
   try
     {
       CORBA::ORB_var orb =

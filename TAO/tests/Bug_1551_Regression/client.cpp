@@ -76,6 +76,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       poa_manager->activate ();
 
       // Let the client perform the test in a separate thread
+
       Client_Task client (hello.in (),
                           orb.in (),
                           ACE_Thread_Manager::instance ());

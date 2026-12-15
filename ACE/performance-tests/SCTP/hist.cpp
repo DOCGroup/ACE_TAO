@@ -303,5 +303,6 @@ double histfloor (double x) {
 #else
   return static_cast<double> (static_cast<long long> (x));
 #endif
+
 }
 }

@@ -135,6 +135,7 @@ testORBInitializer_Registry (int , ACE_TCHAR *[])
       return -1;
     }
 #endif
+
 #if !defined (TAO_AS_STATIC_LIBS)
       // In case we build shared, try to load the PI Client library, in a
       // static build we just can't do this, so don't try it, lower layers

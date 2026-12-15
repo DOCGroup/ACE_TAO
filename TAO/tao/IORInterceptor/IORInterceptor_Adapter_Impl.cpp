@@ -99,6 +99,7 @@ TAO_IORInterceptor_Adapter_Impl::establish_components (TAO_Root_POA * poa)
   // prevent the user from peforming "illegal" operations.
   tao_info->invalidate ();
 }
+
 void
 TAO_IORInterceptor_Adapter_Impl::components_established (
   PortableInterceptor::IORInfo_ptr info)

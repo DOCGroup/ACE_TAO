@@ -1,6 +1,7 @@
 #include "orbsvcs/CosNotifyChannelAdminC.h"
 #include "orbsvcs/CosNotifyCommC.h"
 #include "orbsvcs/CosNamingC.h"
+
 #include "EventSequenceConsumer_i.h"
 #include <iostream>
 

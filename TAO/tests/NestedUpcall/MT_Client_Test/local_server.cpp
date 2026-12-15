@@ -254,6 +254,7 @@ MT_Server::run_ORB_briefly ()
                 root_poa->activate_object (&mT_Object_i_);
 
               CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
+
               MT_Object_var tmp =
                 MT_Object::_narrow (object_act.in ());
 

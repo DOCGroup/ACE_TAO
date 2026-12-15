@@ -73,6 +73,7 @@ Basic::remove_member ()
     {
       ex._tao_print_exception ("Exception caught while destroying member\n");
     }
+
 }
 
 void

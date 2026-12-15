@@ -32,6 +32,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'k':
         ior1 = get_opts.opt_arg ();
         break;
+
       case 'l':
         ior2 = get_opts.opt_arg ();
         break;

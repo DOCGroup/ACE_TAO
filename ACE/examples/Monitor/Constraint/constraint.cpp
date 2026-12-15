@@ -1,6 +1,8 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/Monitor_Control_Action.h"
+
 #include "ace/Monitor_Control/Monitor_Control.h"
+
 #include "examples/Monitor/MC_Test_Utilities.h"
 
 #if defined (ACE_HAS_MONITOR_FRAMEWORK) && (ACE_HAS_MONITOR_FRAMEWORK == 1)
@@ -68,6 +70,7 @@ int
 ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
 {
 #if defined (ACE_HAS_MONITOR_FRAMEWORK) && (ACE_HAS_MONITOR_FRAMEWORK == 1)
+
   /// Set the timer for # of threads check at 2 sec.
   Monitor_Base *bytes_monitor =
     create_os_monitor<BYTES_RECEIVED_MONITOR> (nullptr, ACE_Time_Value (2));

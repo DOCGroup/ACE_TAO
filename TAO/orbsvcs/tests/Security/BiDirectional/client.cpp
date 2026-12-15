@@ -2,6 +2,7 @@
 #include "test_i.h"
 #include "tao/BiDir_GIOP/BiDirGIOP.h"
 #include "tao/AnyTypeCode/Any.h"
+
 #include "tao/ORB_Core.h"
 #include "tao/Transport_Cache_Manager.h"
 #include "tao/Thread_Lane_Resources.h"
@@ -25,6 +26,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'k':
         ior = get_opts.opt_arg ();
         break;
+
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -168,6 +170,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
 
       root_poa->destroy (true, true);
+
       orb->destroy ();
     }
   catch (CORBA::Exception const& ex)

@@ -148,6 +148,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
         }
 
       lb_server.orb ()->run ();
+
       ACE_DEBUG ((LM_DEBUG, "(%P|%t)%T server - event loop finished\n"));
 
       if (lb_server.destroy () == -1)

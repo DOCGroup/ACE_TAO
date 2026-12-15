@@ -112,12 +112,14 @@ Server<Servant>::init (char const *servant_name,
                            str.in ());
           ACE_OS::fclose (this->ior_output_file_);
         }
+
     }
   catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("Exception in activation of POA");
       return -1;
     }
+
   return 0;
 }
 
@@ -226,6 +228,7 @@ Client<InterfaceObj, Var>::init (char const *name,
 {
   this->argc_ = argc;
   this->argv_ = argv;
+
   try
     {
       // Retrieve the ORB.

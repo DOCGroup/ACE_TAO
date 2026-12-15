@@ -75,4 +75,5 @@ TAO_AMH_Locate_ResponseHandler::_interface_repository_id () const
 {
   return nullptr;
 }
+
 TAO_END_VERSIONED_NAMESPACE_DECL

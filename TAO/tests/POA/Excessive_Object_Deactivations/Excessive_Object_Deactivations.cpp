@@ -87,6 +87,7 @@ test_object_deactivation (PortableServer::POA_ptr poa,
   // Make sure an exception was raised and it was of the correct
   // type.
   ACE_ASSERT (expected_exception_raised);
+
   poa->activate_object_with_id (id,
                                 &servant);
 

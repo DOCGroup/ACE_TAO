@@ -49,6 +49,7 @@ TAO_ESF_Proxy_RB_Tree<PROXY>::reconnected (PROXY *proxy)
       proxy->_decr_refcnt ();
       return;
     }
+
   if (r == -1)
     {
       proxy->_decr_refcnt ();

@@ -57,6 +57,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                              ior),
                             1);
         }
+
       server->test_method ();
       result = 0;
 

@@ -94,6 +94,7 @@ public:
   void union_op4 (::Variable_Union1 const & p1,
                   ::Variable_Union1 & p2,
                   ::Variable_Union1_out p3) override;
+
   void shutdown () override;
 
 private:

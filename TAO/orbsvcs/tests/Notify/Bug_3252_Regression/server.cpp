@@ -217,5 +217,6 @@ ACE_TMAIN(int, ACE_TCHAR **argv)
       return result;
     }
   ACE_DEBUG ((LM_INFO, ACE_TEXT ("serviceConfig.close done\n")));
+
   return 0;
 }

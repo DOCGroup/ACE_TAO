@@ -16,6 +16,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'o':
         ior_output_file = get_opts.opt_arg ();
         break;
+
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,

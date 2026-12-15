@@ -136,6 +136,7 @@ ST_AMH_Server::cleanup ()
     {
       ex._tao_print_exception ("Exception caught:");
     }
+
 }
 
 int

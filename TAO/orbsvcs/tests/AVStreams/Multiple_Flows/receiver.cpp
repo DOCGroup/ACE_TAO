@@ -268,6 +268,7 @@ ACE_TMAIN (int argc,
       ex._tao_print_exception ("receiver::init");
       return -1;
     }
+
   RECEIVER::close ();  // Explicitly finalize the Unmanaged_Singleton.
 
   return 0;

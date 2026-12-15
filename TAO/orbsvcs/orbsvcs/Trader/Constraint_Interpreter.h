@@ -57,6 +57,7 @@ public:
   /// @note The original documentation expects these methods to be thread safe.
   /// @{
   CORBA::Boolean evaluate (CosTrading::Offer* offer);
+
   CORBA::Boolean evaluate (TAO_Constraint_Evaluator& evaluator);
   /// @}
 };

@@ -58,6 +58,7 @@ Options::parse_args (int argc, ACE_TCHAR *argv[])
       ACE_DEBUG ((LM_DEBUG,
                   "%s -h hostname -f filename -[r/w] [-p port] [-l length] [-o offset] [-d]\n",
                   argv[0]));
+
       ACE_OS::exit (1);
     }
 

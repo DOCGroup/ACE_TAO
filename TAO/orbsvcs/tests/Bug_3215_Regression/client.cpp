@@ -81,6 +81,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
         }
 
       hello->shutdown ();
+
       orb->destroy ();
     }
   catch (CORBA::Exception const& ex)

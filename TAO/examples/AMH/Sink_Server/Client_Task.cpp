@@ -127,6 +127,7 @@ Client_Task::run_test ()
     {
       return 0;
     }
+
   // High resolution timer calibration
   ACE_High_Res_Timer::global_scale_factor_type gsf =
     ACE_High_Res_Timer::global_scale_factor ();

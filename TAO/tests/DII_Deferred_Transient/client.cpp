@@ -79,6 +79,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
           req = obj->_request ("get_string");
           req->set_return_type (CORBA::_tc_string);
+
           req->send_deferred ();
               // Discard reply.
 

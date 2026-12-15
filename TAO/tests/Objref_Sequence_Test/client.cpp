@@ -96,7 +96,9 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) Call delete on the server\n"));
+
       server->DeleteExtra (vServers.in ());
+
       ACE_DEBUG ((LM_DEBUG,
                   "(%P|%t) Calling shutdown\n"));
       server->shutdown ();
@@ -105,5 +107,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     {
       ex._tao_print_exception ("");
     }
+
   return 0;
 }

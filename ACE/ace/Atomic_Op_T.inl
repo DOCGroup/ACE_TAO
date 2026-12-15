@@ -332,4 +332,5 @@ ACE_Atomic_Op<ACE_LOCK, TYPE>::value_i ()
 {
   return this->impl_.value_i ();
 }
+
 ACE_END_VERSIONED_NAMESPACE_DECL

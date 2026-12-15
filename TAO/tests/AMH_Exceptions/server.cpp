@@ -131,6 +131,7 @@ ST_AMH_Server::~ST_AMH_Server ()
     {
       ex._tao_print_exception ("Exception caught:");
     }
+
 }
 
 int

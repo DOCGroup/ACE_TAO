@@ -122,11 +122,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception ("ERROR");
+
       return -1;
     }
 
   ACE_DEBUG ((LM_DEBUG,
               "\n"
               "SSLIOP Big_Request test passed.\n"));
+
   return 0;
 }

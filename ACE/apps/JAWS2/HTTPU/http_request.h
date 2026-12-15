@@ -41,6 +41,7 @@ private:
   Parse_HTTP_Request request_;
   HTTP_Parse_URL url_;
 };
+
 #if defined (ACE_HAS_INLINED_OSCALLS)
 #   if defined (ACE_INLINE)
 #     undef ACE_INLINE

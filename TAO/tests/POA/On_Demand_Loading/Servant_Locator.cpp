@@ -23,6 +23,7 @@ ServantLocator_i::preinvoke (PortableServer::ObjectId const &oid,
                              PortableServer::ServantLocator::Cookie &cookie)
 {
   // Convert ObjectID to String.
+
   CORBA::String_var s =
     PortableServer::ObjectId_to_string (oid);
 

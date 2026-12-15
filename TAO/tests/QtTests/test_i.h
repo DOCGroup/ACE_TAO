@@ -18,6 +18,7 @@
  */
 class LCD_Display_imp : public QObject,
                         public POA_LCD_Display
+
 {
   /**
    * = TITLE

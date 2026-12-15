@@ -254,6 +254,7 @@ TAO_DTP_Config::parse_bool (int &curarg,
     return result;
 
   value = num != 0;
+
   return 1;
 }
 

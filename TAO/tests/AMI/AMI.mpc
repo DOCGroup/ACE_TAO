@@ -4,6 +4,7 @@ project(*idl): taoidldefaults, ami {
   }
   custom_only = 1
 }
+
 project(*Server): taoserver, messaging, ami {
   after += *idl
   Source_Files {
@@ -15,6 +16,7 @@ project(*Server): taoserver, messaging, ami {
   IDL_Files {
   }
 }
+
 project(*Client): messaging, taoserver, ami {
   exename = client
   after += *idl

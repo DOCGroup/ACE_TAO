@@ -21,6 +21,7 @@ Roundtrip::invoke (CORBA::ServerRequest_ptr request,
   if (std::strcmp ("shutdown", request->operation ()) == 0)
     {
       this->orb_->shutdown (false);
+
       return;
     }
 

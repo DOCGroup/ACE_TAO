@@ -1,5 +1,6 @@
 #include "Notify_StructuredPushSupplier.h"
 #include "goS.h"
+
 #include "Notify_Test_Client.h"
 
 #include "orbsvcs/CosNotifyChannelAdminS.h"
@@ -148,6 +149,7 @@ SendEvent (int id)
   event.header.fixed_header.event_type.domain_name = CORBA::string_dup ("a");
   event.header.fixed_header.event_type.type_name = CORBA::string_dup ("b");
   event.header.fixed_header.event_name = CORBA::string_dup ("test");
+
   event.header.variable_header.length (3);
   event.header.variable_header[0].name = CORBA::string_dup ("id");
   event.header.variable_header[0].value <<= (CORBA::Long) id;

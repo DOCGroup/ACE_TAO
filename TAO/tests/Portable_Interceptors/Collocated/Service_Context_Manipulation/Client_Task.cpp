@@ -7,6 +7,7 @@ Client_Task::Client_Task (const ACE_TCHAR *ior,
   : ACE_Task_Base (thr_mgr)
     , input_ (ior)
     , corb_ (CORBA::ORB::_duplicate (corb))
+
 {
 }
 
@@ -48,6 +49,7 @@ void
 Client_Task::run_test (Test_Interceptors::Visual_ptr server)
 {
   server->normal (10);
+
   server->nothing ();
 
   try

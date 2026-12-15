@@ -50,6 +50,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     PortableServer::POAManager_var poa_manager (root_poa->the_POAManager ());
 
     poa_manager->activate ();
+
     // Initialize Notification Service.
     //
     TAO_Notify_Service* ns = TAO_Notify_Service::load_default ();
@@ -60,6 +61,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   "Notification Service not found! check svc.conf\n"));
       return -1;
     }
+
     ns->init_service (orb.in ());
 
     // Create the channel factory.

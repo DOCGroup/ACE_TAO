@@ -22,6 +22,7 @@ void Country_i::update_population (char const * country,
 
 CORBA::Object_ptr
 Country_i::get_typed_consumer ()
+
 {
   //Add your implementation here
   ACE_DEBUG ((LM_DEBUG, "Country_i::get_typed_consumer called...\n"));
@@ -40,6 +41,7 @@ Country_i::push (CORBA::Any const & /* data */)
 
 void
 Country_i::disconnect_push_consumer ()
+
 {
   //Add your implementation here
   ACE_DEBUG ((LM_DEBUG, "Country_i::disconnect_push_consumer called...\n"));

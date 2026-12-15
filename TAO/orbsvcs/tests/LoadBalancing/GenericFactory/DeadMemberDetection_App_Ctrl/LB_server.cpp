@@ -1,5 +1,6 @@
 #include "LB_server.h"
 #include "Basic.h"
+
 #include "TestC.h"
 #include "ace/OS_NS_stdio.h"
 
@@ -92,6 +93,7 @@ LB_server::start_orb_and_poa ()
 
       PortableServer::POAManager_var poa_manager =
         this->root_poa_->the_POAManager ();
+
       poa_manager->activate ();
 
       CORBA::Object_var obj =
@@ -126,6 +128,7 @@ LB_server::create_object_group ()
 
       PortableGroup::Property &property = criteria[0];
       property.nam.length (1);
+
       property.nam[0].id =
         CORBA::string_dup ("org.omg.PortableGroup.MembershipStyle");
 

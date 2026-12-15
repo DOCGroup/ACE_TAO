@@ -21,6 +21,7 @@ public:
     , task_ (t)
   {
   }
+
   ~Test_i () override = default;
 
   char *get_string () override

@@ -26,10 +26,12 @@ Notify_Push_Supplier::_connect (
 
       CosNotifyFilter::ConstraintExpSeq constraint_list (1);
       constraint_list.length (1);
+
       constraint_list[0].event_types.length (0);
       constraint_list[0].constraint_expr = CORBA::string_dup ("group != 0");
 
       CosNotifyFilter::ConstraintInfoSeq_var cons_info = filter->add_constraints (constraint_list);
+
       proxyconsumer->add_filter (filter.in ());
     }
 

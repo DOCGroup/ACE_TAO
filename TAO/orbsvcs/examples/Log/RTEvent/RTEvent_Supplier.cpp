@@ -73,6 +73,7 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
 
       this->naming_context_ =
         CosNaming::NamingContext::_narrow (naming_obj.in ());
+
       CosNaming::Name name (1);
       name.length (1);
       name[0].id = CORBA::string_dup (EVENT_TLS_LOG_FACTORY_NAME);
@@ -102,6 +103,7 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
                                           max_size,
                                           threshold,
                                           logid);
+
       ACE_DEBUG ((LM_DEBUG,
                   "Create returned logid = %d\n",logid));
 
@@ -125,6 +127,7 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
       h0.source = 1;                      // first free event source
 
       this->consumer_->connect_push_supplier (supplier.in (), qos);
+
       // Create some fake log events.
       // Push the events...
       ACE_Time_Value sleep_time (0, 10000); // 10 milliseconds

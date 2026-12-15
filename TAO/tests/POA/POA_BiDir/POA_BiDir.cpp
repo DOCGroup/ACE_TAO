@@ -8,7 +8,9 @@
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
 #include "tao/PortableServer/PortableServer.h"
+
 #include "tao/BiDir_GIOP/BiDirGIOP.h"
+
 #include "tao/AnyTypeCode/Any.h"
 #include "tao/ORB.h"
 

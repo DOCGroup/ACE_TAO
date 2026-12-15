@@ -19,6 +19,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
       case 'k':
         ior = get_opts.opt_arg ();
         break;
+
       case '?':
       default:
         ACE_ERROR_RETURN ((LM_ERROR,
@@ -108,6 +109,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Set the server's callback and invoke the test request.
       //
       server_obj->set_client (client_ref.in ());
+
       server_obj->test_request ("first secure callback to client");
 
       server_obj->set_client (client_ref.in ());
@@ -116,11 +118,13 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       server_obj->shutdown ();
 
       poa->destroy (true, true);
+
       orb->destroy ();
     }
   catch (CORBA::Exception const& ex)
     {
       ex._tao_print_exception (ACE_TEXT ("Caught exception\n"));
+
       return -1;
     }
 

@@ -152,6 +152,7 @@ create_object (RTPortableServer::POA_ptr poa,
                ACE_TCHAR const *filename)
 {
   PortableServer::ObjectId_var id;
+
   if (priority > -1)
     id = poa->activate_object_with_priority (server_impl,
                                              priority);
@@ -267,6 +268,7 @@ Task::svc ()
 
       poa_manager->activate ();
       this->orb_->run ();
+
       ACE_DEBUG ((LM_DEBUG, "Server ORB event loop finished\n\n"));
     }
   catch (CORBA::Exception const& ex)

@@ -24,6 +24,7 @@
 #include "ace/OS_NS_unistd.h"
 
 #include "tao/ORB_Core.h"
+
 #include "tao/debug.h"
 #include "tao/default_ports.h"
 #include "tao/Storable_FlatFileStream.h"
@@ -77,6 +78,7 @@ TAO_FT_Naming_Server::TAO_FT_Naming_Server ()
     u_infos_(),
     ior_lock_(),
     info_lock_()
+
 {
 }
 

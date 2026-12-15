@@ -73,6 +73,7 @@ int kill_server = 0;
 int data_set = 0;
 
 #if defined (ACE_HAS_WCHAR) || defined (ACE_HAS_XPG4_MULTIBYTE_CHAR)
+
 wchar_reference ref;
 
 void

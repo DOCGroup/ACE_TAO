@@ -47,6 +47,7 @@ public:
 
         thread_monitor->remove_ref ();
       }
+
     return 0;
   }
 };

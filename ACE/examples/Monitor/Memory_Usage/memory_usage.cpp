@@ -37,6 +37,7 @@ public:
 
         memory_monitor->remove_ref ();
       }
+
     return 0;
   }
 };
@@ -47,6 +48,7 @@ int
 ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
 {
 #if defined (ACE_HAS_MONITOR_FRAMEWORK) && (ACE_HAS_MONITOR_FRAMEWORK == 1)
+
   /// Set the timer for memory usage check at 2 sec.
   Monitor_Base *memory_usage_monitor =
     create_os_monitor<MEMORY_USAGE_MONITOR> (nullptr, ACE_Time_Value (2));

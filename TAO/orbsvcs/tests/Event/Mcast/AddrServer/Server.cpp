@@ -26,6 +26,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
               if (argv[i+1] != 0)
                 ior_file_name = argv[++i];
             }
+
         }
 
       // Get the POA

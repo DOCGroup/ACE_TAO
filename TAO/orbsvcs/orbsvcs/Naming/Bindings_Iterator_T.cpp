@@ -18,6 +18,7 @@ TAO_Bindings_Iterator<ITERATOR, TABLE_ENTRY>::TAO_Bindings_Iterator (
     context_ (context),
     hash_iter_ (hash_iter),
     poa_ (PortableServer::POA::_duplicate (poa))
+
 {
 }
 

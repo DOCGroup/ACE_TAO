@@ -38,6 +38,7 @@ TAO_Notify_SequenceProxyPushSupplier::connect_sequence_push_consumer (CosNotifyC
 
 void
 TAO_Notify_SequenceProxyPushSupplier::disconnect_sequence_push_supplier ()
+
 {
   TAO_Notify_SequenceProxyPushSupplier::Ptr guard( this );
   this->destroy ();

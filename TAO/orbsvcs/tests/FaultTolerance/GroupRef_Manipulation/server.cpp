@@ -121,6 +121,7 @@ void test_colocal (ForwardRequestTest::test_ptr server)
         }
 
       number += retval;
+
       ACE_DEBUG ((LM_INFO,
                   "CLIENT: Number %d .\n",
                   number));

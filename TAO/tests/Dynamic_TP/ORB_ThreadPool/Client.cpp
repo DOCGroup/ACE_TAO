@@ -16,6 +16,7 @@ private:
 MT_Requestor::MT_Requestor (Test::Middle_ptr m, CORBA::Short sec)
   : middle_ (Test::Middle::_duplicate (m)),
     seconds_ (sec)
+
 {
 }
 

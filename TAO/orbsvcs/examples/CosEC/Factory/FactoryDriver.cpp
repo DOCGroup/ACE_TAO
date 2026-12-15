@@ -68,6 +68,7 @@ FactoryDriver::start (int argc, ACE_TCHAR *argv [])
 
       PortableServer::POAManager_var poa_manager =
         root_poa_->the_POAManager ();
+
       poa_manager->activate ();
 
       // Initialization of the naming service.

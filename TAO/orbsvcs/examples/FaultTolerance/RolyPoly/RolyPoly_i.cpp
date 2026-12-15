@@ -39,6 +39,7 @@ RolyPoly_i::number (char *&str)
   str = CORBA::string_dup ("Greetings from RolyPoly.");
 
   ++this->number_;
+
   // Preppare state update.
   //
 

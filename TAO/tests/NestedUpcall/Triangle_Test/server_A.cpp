@@ -76,6 +76,7 @@ Object_A_Server::init (int argc,
                        str.in ());
       ACE_OS::fclose (this->ior_output_file_);
     }
+
   return 0;
 }
 
