@@ -400,11 +400,15 @@ protected:
    *  Parse the version string in an XML Prolog section.
    *
    *  @param str String containing the version number if successful.
+   *  @return 0 on success, -1 if the version string is invalid.
    */
   int parse_version (ACEXML_Char*& str);
 
   /**
    *  Parse the version number in a VersionInfo declaration.
+   *
+   *  @param str String containing the version number if successful.
+   *  @return 0 on success, -1 if the version number is invalid.
    */
   int parse_version_num (ACEXML_Char*& str);
 

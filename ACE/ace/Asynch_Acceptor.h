@@ -163,8 +163,8 @@ public:
    * Template method for deciding whether to reissue accept.
    *
    * This hook method is called after each accept completes to decide if
-   * another accept should be initiated. If the method returns true, another
-   * accept is initiated.
+   * another accept should be initiated. If the method returns a non-zero
+   * value, another accept is initiated.
    *
    * The default implementation always returns the value passed as the
    * @c open() method's @a reissue_accept argument. That value can also

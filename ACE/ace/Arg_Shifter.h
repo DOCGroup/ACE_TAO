@@ -168,11 +168,11 @@ public:
   /// Returns the number of args left to see in the vector.
   int is_anything_left () const;
 
-  /// Returns true if there's a next item in the vector and it begins with
+  /// Returns 1 if there's a next item in the vector and it begins with
   /// '-'.
   int is_option_next () const;
 
-  /// Returns true if there's a next item in the vector and it doesn't
+  /// Returns 1 if there's a next item in the vector and it doesn't
   /// begin with '-'.
   int is_parameter_next () const;
 

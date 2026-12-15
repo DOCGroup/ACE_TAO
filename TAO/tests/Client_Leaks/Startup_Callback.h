@@ -13,7 +13,7 @@ public:
   /// Constructor
   Startup_Callback ();
 
-  /// Return true if the process has started already
+  /// Return 1 if the process has started already
   /**
    * If the process has started then @c the_process returns the object
    * reference for the new process

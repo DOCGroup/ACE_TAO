@@ -266,6 +266,7 @@ protected:
 
   /// Buffer where the request is placed.
   TAO_OutputCDR out_stream_;
+  /// @}
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

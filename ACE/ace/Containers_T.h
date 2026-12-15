@@ -129,13 +129,13 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns true if the container is empty.
+  /// Returns 1 if the container is empty, 0 otherwise.
   /**
    * Performs constant time check to determine if the stack is empty.
    */
   int is_empty () const;
 
-  /// Returns true if the container is full.
+  /// Returns 1 if the container is full, 0 otherwise.
   /**
    * Performs constant time check to determine if the stack is at capacity.
    */
@@ -257,13 +257,13 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns true if the container is empty.
+  /// Returns 1 if the container is empty, 0 otherwise.
   /**
    * Performs constant time check to see if stack is empty.
    */
   int is_empty () const;
 
-  /// Returns true if the container is full.
+  /// Returns 1 if the container is full, 0 otherwise.
   /**
    * Performs constant time check to see if stack is full.
    */
@@ -429,13 +429,13 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns true if the container is empty.
+  /// Returns 1 if the container is empty, 0 otherwise.
   /**
    * Constant time check to see if the stack is empty.
    */
   int is_empty () const;
 
-  /// Returns true if the container is full.
+  /// Returns 1 if the container is full, 0 otherwise.
   /**
    * Always resturns 0 since the stack is unbounded.
    */
@@ -857,15 +857,15 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns true if the container is empty.
+  /// Returns 1 if the container is empty, 0 otherwise.
   /**
    * Performs constant time check to determine if the list is empty.
    */
   int is_empty () const;
 
-  /// The list is unbounded, so this always returns false.
+  /// The list is unbounded, so this always returns 0.
   /**
-   * Since the list is unbounded, the method simply returns false.
+   * Since the list is unbounded, the method simply returns 0.
    */
   int is_full () const;
   /// @}
@@ -935,10 +935,10 @@ public:
    * Constant time removal of an item from the list using it's address.
    */
   int remove (T *n);
+  /// @}
 
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
-  /// @}
 protected:
   /// Delete all the nodes in the list.
   /**
@@ -1418,13 +1418,13 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns true if the container is empty.
+  /// Returns 1 if the container is empty, 0 otherwise.
   /**
    * Performs constant time check to determine if a set is empty.
    */
   int is_empty () const;
 
-  /// Returns true if the container is full.
+  /// Returns 1 if the container is full, 0 otherwise.
   /**
    * Performs a constant time check to see if the set is full.
    */
@@ -1620,14 +1620,14 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns true if the container is empty.
+  /// Returns 1 if the container is empty, 0 otherwise.
   /**
    * A constant time check is performed to determine if the Bounded_Set is
    * empty.
    */
   int is_empty () const;
 
-  /// Returns true if the container is full.
+  /// Returns 1 if the container is full, 0 otherwise.
   /**
    * Performs a constant time check to determine if the Bounded_Set is at
    * capacity.
@@ -1823,7 +1823,7 @@ public:
   /// @name Check boundary conditions
   /// @{
 
-  /// Returns true if the container is empty.
+  /// Returns 1 if the container is empty, 0 otherwise.
   /**
    * Constant time check to determine if the set is empty.
    */
