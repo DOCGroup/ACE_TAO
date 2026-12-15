@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file     DIOP_Profile.h
- *
- *   DIOP profile specific processing
- *
+ *  @file DIOP_Profile.h
+ *   @brief DIOP profile specific processing
  *  @author  Michael Kircher
  */
-//=============================================================================
-
 
 #ifndef TAO_DIOP_PROFILE_H
 #define TAO_DIOP_PROFILE_H
@@ -66,7 +61,6 @@ public:
 
   /// Destructor is to be called only through @c _decr_refcnt.
   ~TAO_DIOP_Profile ();
-
 
   /// Template methods. Please tao/Profile.h for documentation.
   char *to_string () const override;

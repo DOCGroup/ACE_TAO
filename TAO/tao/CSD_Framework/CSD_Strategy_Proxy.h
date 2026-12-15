@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    CSD_Strategy_Proxy.h
- *
+ *  @file CSD_Strategy_Proxy.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_SERVANT_DISPATCHING_STRATEGY_PROXY_H
 #define TAO_SERVANT_DISPATCHING_STRATEGY_PROXY_H
@@ -66,7 +63,6 @@ namespace TAO
       /// the smart pointer to the custom dispatching strategy object).
       void dispatch_request(TAO_ServerRequest& server_request,
                             TAO::Portable_Server::Servant_Upcall& upcall);
-
 
       /// Event - The POA has been (or is being) activated.
       bool poa_activated_event(TAO_ORB_Core& orb_core);

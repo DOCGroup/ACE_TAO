@@ -1,6 +1,5 @@
 /**
- *  @file   EC_Per_Supplier_Filter.h
- *
+ *  @file EC_Per_Supplier_Filter.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -78,8 +77,6 @@ private:
   /// Locking
   TAO_SYNCH_MUTEX lock_;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_EC_Per_Supplier_Filter_Builder

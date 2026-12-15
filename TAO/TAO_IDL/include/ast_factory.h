@@ -81,6 +81,7 @@ public:
 
   ~AST_Factory () override;
 
+  /// Return the exception list.
   UTL_ExceptList *exceptions () const;
 
   /// Return the exception count.
@@ -93,13 +94,10 @@ public:
   /// should not be generated.
   virtual bool has_native ();
 
-  // AST Dumping.
   void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Cleanup function.
   void destroy () override;
 
-  // Visiting.
   int ast_accept (ast_visitor *visitor) override;
 
   // Method to add exceptions.

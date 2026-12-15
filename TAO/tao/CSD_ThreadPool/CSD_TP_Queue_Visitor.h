@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    CSD_TP_Queue_Visitor.h
- *
+ *  @file CSD_TP_Queue_Visitor.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
-
 #ifndef TAO_CSD_TP_QUEUE_VISITOR_H
 #define TAO_CSD_TP_QUEUE_VISITOR_H
 
@@ -26,7 +22,6 @@ namespace TAO
   namespace CSD
   {
     class TP_Request;
-
 
     /**
      * @class TP_Queue_Visitor
@@ -53,7 +48,6 @@ namespace TAO
       virtual bool visit_request(TP_Request* request, bool& remove_flag) = 0;
 
     protected:
-      /// Default Constructor.
       TP_Queue_Visitor() = default;
     };
   }

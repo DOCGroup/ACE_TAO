@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    FT_ReplicaFactory_i.cpp
- *
- *  This file is part of Fault Tolerant CORBA.
- *
+ *  @file FT_ReplicaFactory_i.cpp
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 #include "FT_ReplicaFactory_i.h"
 #include "FT_TestReplica_i.h"
 #include "ace/Get_Opt.h"

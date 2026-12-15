@@ -1,16 +1,13 @@
-//=============================================================================
 /**
- *  @file    Name_Request_Reply.h
+ *  @file Name_Request_Reply.h
  *
- *   Define the format used to exchange messages between the
+ *   @brief Define the format used to exchange messages between the
  *   ACE_Name Server and its clients.
  *
  *  @author Gerhard Lenzer
  *  @author Douglas C. Schmidt
  *  @author Prashant Jain
  */
-//=============================================================================
-
 
 #ifndef ACE_NAME_REQUEST_REPLY_H
 #define ACE_NAME_REQUEST_REPLY_H

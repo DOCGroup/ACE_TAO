@@ -1,21 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    var_struct.cpp
- *
- *  test variable sized structures
- *
+ *  @file var_struct.cpp
+ *  @brief test variable sized structures
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "helper.h"
 #include "var_struct.h"
 
-// ************************************************************************
 //               Test_Var_Struct
-// ************************************************************************
 
 Test_Var_Struct::Test_Var_Struct ()
   : opname_ (CORBA::string_dup ("test_var_struct")),

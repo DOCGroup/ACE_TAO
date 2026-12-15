@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file   anyop.cpp
+ *  @file anyop.cpp
  *
- * Modified from anyop.cpp in Param_Test to benchmark Any insertion and
+ * @brief Modified from anyop.cpp in Param_Test to benchmark Any insertion and
  * extraction operators for various IDL types.
  *
  *  @author Carlos O'Ryan Jeff Parsons
  */
-//=============================================================================
-
 
 #include "testC.h"
 #include "tao/debug.h"

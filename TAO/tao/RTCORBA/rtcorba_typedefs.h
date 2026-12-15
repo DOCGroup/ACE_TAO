@@ -1,8 +1,6 @@
 /**
  *  @file rtcorba_typedefs.h
- *
- *  TAO specific typedef's moved away from the generated code.
- *
+ *  @brief TAO specific typedef's moved away from the generated code.
  *  @author Balachandran Natarajan <bala@dre.vanderbilt.edu>
  */
 

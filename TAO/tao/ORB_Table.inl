@@ -35,8 +35,6 @@ TAO::ORB_Table::lock ()
   return this->lock_;
 }
 
-// ****************************************************************
-
 ACE_INLINE
 TAO::ORB_Core_Ref_Counter::ORB_Core_Ref_Counter ()
   : core_ (0)

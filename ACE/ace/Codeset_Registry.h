@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file   Codeset_Registry.h
+ *  @file Codeset_Registry.h
  *
- * ACE wrapper around access functions for the OSF's DCE codeset registry
+ * @brief ACE wrapper around access functions for the OSF's DCE codeset registry
  * access functions
  *
  * For environments that intrinsically support the DCE defined access functions,
@@ -16,7 +15,6 @@
  *
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
 
 #ifndef ACE_CODESET_REGISTRY_H
 #define ACE_CODESET_REGISTRY_H

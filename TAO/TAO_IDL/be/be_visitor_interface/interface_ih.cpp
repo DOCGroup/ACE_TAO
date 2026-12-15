@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    interface_ih.cpp
- *
- *  Visitor generating code for Interfaces in the implementation header
- *
+ *  @file interface_ih.cpp
+ *  @brief Visitor generating code for Interfaces in the implementation header
  *  @author Yamuna Krishnamurthy (yamuna@cs.wustl.edu)
  */
-//=============================================================================
 
 #include "interface.h"
 

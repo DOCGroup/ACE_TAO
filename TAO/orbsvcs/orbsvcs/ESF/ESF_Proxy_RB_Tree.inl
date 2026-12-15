@@ -42,8 +42,6 @@ TAO_ESF_Proxy_RB_Tree_Iterator<PROXY>::operator *()
   return (*this->impl_).key ();
 }
 
-// ****************************************************************
-
 template<class PROXY> ACE_INLINE TAO_ESF_Proxy_RB_Tree_Iterator<PROXY>
 TAO_ESF_Proxy_RB_Tree<PROXY>::begin ()
 {

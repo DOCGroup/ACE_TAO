@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    be_component_fwd.h
+ *  @file be_component_fwd.h
  *
- *  Extension of class AST_ComponentFwd that provides additional
+ *  @brief Extension of class AST_ComponentFwd that provides additional
  *  means for C++ mapping of a forward declared component.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef BE_COMPONENT_FWD_H
 #define BE_COMPONENT_FWD_H

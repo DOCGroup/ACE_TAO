@@ -1,20 +1,13 @@
-
-//=============================================================================
 /**
- *  @file   CC_LockSet.cpp
- *
+ *  @file CC_LockSet.cpp
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Concurrency/CC_LockSet.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
-
-// Default constructor.
 
 CC_LockSet::CC_LockSet ()
 {

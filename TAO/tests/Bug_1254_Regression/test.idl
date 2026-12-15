@@ -1,7 +1,7 @@
 /**
  * @file test.idl
  *
- * "test" IDL interface for the CORBA_MARSHALL exception with sequence<octed>
+ * @brief "test" IDL interface for the CORBA_MARSHALL exception with sequence<octed>
  * as inout parameters (bug#1254).
  *
  * @author Kees van Marle <kvmarle@ermedy.nl>

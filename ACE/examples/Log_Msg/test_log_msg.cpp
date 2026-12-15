@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    test_log_msg.cpp
+ *  @file test_log_msg.cpp
  *
- *   This program tests the ACE_Log_Msg abstraction and demontrates
+ *   @brief This program tests the ACE_Log_Msg abstraction and demontrates
  *   several common use cases.
  *
  *  @author Douglas Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #include "ace/OS_main.h"
 

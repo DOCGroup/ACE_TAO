@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    Registration.cpp
+ *  @file Registration.cpp
  *
- *  This test application tests a wide range of registration,
+ *  @brief This test application tests a wide range of registration,
  *  suspension, resumption, and removal of events from Reactor.
  *
  *  The application initially registers two events with Reactor. A
@@ -22,7 +21,6 @@
  *
  *  @author Irfan Pyarali
  */
-//=============================================================================
 
 #include "ace/OS_main.h"
 

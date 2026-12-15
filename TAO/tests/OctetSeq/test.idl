@@ -1,9 +1,6 @@
 /**
- *  @file    test.idl
- *
- * Simple IDL file to test octet sequences.
- *
- *
+ *  @file test.idl
+ * @brief Simple IDL file to test octet sequences.
  *  @author Carlos O'Ryan <coryan@cs.wustl.edu>
  */
 module Test

@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    Policy_Validator.h
+ *  @file Policy_Validator.h
  *
- *  This file contains the declaration for the POA policy validator
+ *  @brief This file contains the declaration for the POA policy validator
  *  interface.
  *
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  *  @author  Frank Hunleth  <fhuntleth@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_POLICY_VALIDATOR_H
 #define TAO_POLICY_VALIDATOR_H
@@ -51,7 +49,6 @@ public:
   /// Constructor.
   TAO_Policy_Validator (TAO_ORB_Core &orb_core);
 
-  /// Destructor.
   virtual ~TAO_Policy_Validator ();
 
   /**

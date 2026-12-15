@@ -1,14 +1,10 @@
-
-//=============================================================================
 /**
- *  @file    server.cpp
- *
+ *  @file server.cpp
  *  @author Source code used in TAO has been modified and adapted from the codeprovided in the book
  *  @author "Advanced CORBA Programming with C++" by MichiHenning and Steve Vinoski. Copyright 1999. Addison-Wesley
  *  @author Reading
  *  @author MA.Modified for TAO by Mike Moran <mm4@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include <ace/streams.h>
@@ -44,8 +40,6 @@ operator<< (ostream & os, CORBA::Exception const & e)
 }
 
 #endif
-
-//----------------------------------------------------------------
 
 // Helper function to create object references.
 
@@ -202,8 +196,6 @@ Thermometer_impl::location (char const *loc)
     set_loc (loc);
 }
 
-//----------------------------------------------------------------
-
 // Helper function to get a thermostat's nominal temperature.
 
 CCS::TempType
@@ -283,8 +275,6 @@ Thermostat_impl::set_nominal (CCS::TempType new_temp)
     return set_nominal_temp (new_temp);
 }
 
-//----------------------------------------------------------------
-
 // Helper function to add an entry to the asset map.
 
 void
@@ -330,8 +320,6 @@ Controller_impl (PortableServer::POA_ptr poa, char const * asset_file)
     //    throw 0;
     // }
 }
-
-// Destructor
 
 Controller_impl::
 ~Controller_impl ()
@@ -563,8 +551,6 @@ find (CCS::Controller::SearchSeq & slist)
     }
 }
 
-//----------------------------------------------------------------
-
 DeviceLocator_impl::
 DeviceLocator_impl (Controller_impl * ctrl) : m_ctrl (ctrl)
 {
@@ -644,8 +630,6 @@ preinvoke (
 
     return servant;
 }
-
-//----------------------------------------------------------------
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])

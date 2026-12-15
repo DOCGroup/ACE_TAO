@@ -44,8 +44,6 @@ ACE_DLL::ACE_DLL (ACE_DLL const &rhs)
     this->error ()));
 }
 
-// Assignment operator
-
 ACE_DLL &
 ACE_DLL::operator= (ACE_DLL const &rhs)
 {
@@ -62,7 +60,6 @@ ACE_DLL::operator= (ACE_DLL const &rhs)
 
   return *this;
 }
-
 
 // If the library name and the opening mode are specified than on
 // object creation the library is implicitly opened.

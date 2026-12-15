@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file  enum_typecode.cpp
- *
- *  Enumeration TypeCode generation visitor.
- *
+ *  @file enum_typecode.cpp
+ *  @brief Enumeration TypeCode generation visitor.
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #include "typecode.h"
 #include "utl_scope.h"

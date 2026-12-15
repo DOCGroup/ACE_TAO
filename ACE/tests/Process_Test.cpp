@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    Process_Test.cpp
- *
- *  Tests ACE_Process file handle inheritance for UNIX-like systems
- *
+ *  @file Process_Test.cpp
+ *  @brief Tests ACE_Process file handle inheritance for UNIX-like systems
  *  @author Christian Fromme <kaner@strace.org>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/Process.h"

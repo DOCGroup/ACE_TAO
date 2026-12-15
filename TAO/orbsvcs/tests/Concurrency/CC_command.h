@@ -1,17 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    CC_command.h
+ *  @file CC_command.h
  *
- *    This file implements the command possible to execute on the
+ *    @brief This file implements the command possible to execute on the
  *    concurrency service's lock set interface. The file also contains
  *    an implementation of a command list used by the command parser to
  *    store the commands to be executed.
  *
  *  @author Torben Worm <tworm@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "orbsvcs/CosConcurrencyControlC.h"
 
@@ -31,7 +27,6 @@
 class CC_Command
 {
  public:
-  /// Destructor
   virtual ~CC_Command();
 
   /// Abstract execute method
@@ -251,7 +246,7 @@ private:
 };
 
 /**
- * @class CC_Sleep_Cmd:public
+ * @class CC_Sleep_Cmd
  *
  * @brief Defines a class for the sleep command
  *
@@ -406,7 +401,7 @@ private:
 };
 
 /**
- * @class CC_Lookup_Cmd:public
+ * @class CC_Lookup_Cmd
  *
  * @brief Defines a class for the lookup command.
  *
@@ -479,7 +474,6 @@ class CC_CommandElem
 class CC_CommandList
 {
  public:
-  /// Constructor.
   CC_CommandList();
 
   /// Destructor.

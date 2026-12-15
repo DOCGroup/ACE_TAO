@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file   RT_ORB.h
- *
+ *  @file RT_ORB.h
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_RT_ORB_H
 #define TAO_RT_ORB_H
@@ -71,7 +68,6 @@ private:
   TAO_SYNCH_MUTEX lock_;
 #endif /* TAO_HAS_NAMED_RT_MUTEXES == 1 */
 };
-
 
 /**
  * @class TAO_RT_ORB

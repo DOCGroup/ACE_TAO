@@ -1,6 +1,5 @@
 /**
  *  @file Property_T.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -79,8 +78,6 @@ protected:
   CORBA::Boolean valid_;
 };
 
-
-/*******************************************************************************/
 /**
  * @class TAO_Notify_Property_T
  *
@@ -105,7 +102,6 @@ public:
   int set (CosNotification::PropertyValue const &value);
 };
 
-/*******************************************************************************/
 /**
  * @class TAO_Notify_StructProperty_T
  *

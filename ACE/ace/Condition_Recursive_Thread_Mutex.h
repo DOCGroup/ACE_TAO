@@ -1,10 +1,7 @@
-//==========================================================================
 /**
- *  @file    Condition_Recursive_Thread_Mutex.h
- *
+ *  @file Condition_Recursive_Thread_Mutex.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//==========================================================================
 
 #ifndef ACE_CONDITION_RECURSIVE_THREAD_MUTEX_H
 #define ACE_CONDITION_RECURSIVE_THREAD_MUTEX_H

@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    upcall_command_ss.h
+ *  @file upcall_command_ss.h
  *
- *  Visitor that generates operation-specific TAO::Upcall_Command
+ *  @brief Visitor that generates operation-specific TAO::Upcall_Command
  *  objects in skeletons.
  *
  *  @author Ossama Othman
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_OPERATION_UPCALL_COMMAND_SS_H_
 #define _BE_VISITOR_OPERATION_UPCALL_COMMAND_SS_H_

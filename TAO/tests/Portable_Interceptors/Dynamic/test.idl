@@ -1,8 +1,6 @@
 /**
- *  @file   test.idl
- *
- *  Simple IDL file to test portable interceptor support.
- *
+ *  @file test.idl
+ *  @brief Simple IDL file to test portable interceptor support.
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */

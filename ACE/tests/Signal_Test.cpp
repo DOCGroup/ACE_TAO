@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    Signal_Test.cpp
+ *  @file Signal_Test.cpp
  *
- *    This program tests the signal handling capabilities of ACE on
+ *    @brief This program tests the signal handling capabilities of ACE on
  *    various OS platforms that support sending signals between
  *    processes.
  *
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/Thread_Manager.h"

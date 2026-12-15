@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    FIFO_Send_Msg.h
- *
+ *  @file FIFO_Send_Msg.h
  *  @author Doug Schmidt
  */
-//=============================================================================
-
 
 #ifndef ACE_FIFO_SEND_MSG_H
 #define ACE_FIFO_SEND_MSG_H

@@ -16,8 +16,6 @@ TAO_ESF_Connected_Command<Target,Object>::execute (void* /*arg*/)
   return 0;
 }
 
-// ****************************************************************
-
 template<class Target, class Object> int
 TAO_ESF_Reconnected_Command<Target,Object>::execute (void* /*arg*/)
 {
@@ -25,16 +23,12 @@ TAO_ESF_Reconnected_Command<Target,Object>::execute (void* /*arg*/)
   return 0;
 }
 
-// ****************************************************************
-
 template<class Target, class Object> int
 TAO_ESF_Disconnected_Command<Target,Object>::execute (void* /*arg*/)
 {
   this->target_->disconnected_i (this->object_);
   return 0;
 }
-
-// ****************************************************************
 
 template<class Target> int
 TAO_ESF_Shutdown_Command<Target>::execute (void* /*arg*/)

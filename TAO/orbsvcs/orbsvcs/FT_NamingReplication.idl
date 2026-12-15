@@ -1,8 +1,8 @@
 /**
- *  @file    FT_NamingReplication.idl
+ *  @file FT_NamingReplication.idl
  *
  *
- *  This file is part of Fault Tolerant Naming Service in support of
+ *  @brief This file is part of Fault Tolerant Naming Service in support of
  *  replication between redundant servers.
  *
  *  @author Kevin Stanley <stanleyk@ociweb.com>

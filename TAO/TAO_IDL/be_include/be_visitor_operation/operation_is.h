@@ -1,27 +1,18 @@
-
-//=============================================================================
 /**
- *  @file    operation_is.h
- *
- *  Visitor for generating code for IDL operations in implementation skeleton
- *
+ *  @file operation_is.h
+ *  @brief Visitor for generating code for IDL operations in implementation skeleton
  *  @author Yamuna Krishnamurthy (yamuna@cs.wustl.edu)
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_OPERATION_OPERATION_IS_CPP_
 #define _BE_VISITOR_OPERATION_OPERATION_IS_CPP_
 
-// ************************************************************
 // Operation visitor for implementation skeleton
-// ************************************************************
 
 /**
  * @class be_visitor_operation_is
  *
- * @brief be_visitor_operation_is
- *
- * This is a concrete visitor to generate the implementation skeleton for operation
+ * @brief This is a concrete visitor to generate the implementation skeleton for operation
  */
 class be_visitor_operation_is : public be_visitor_operation
 {

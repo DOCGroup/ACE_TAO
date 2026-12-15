@@ -1,8 +1,6 @@
 /**
  * @file XML_Helper.h
- *
  * @brief Some helper functions for XML
- *
  * @author Bala Natarajan <bala@dre.vanderbilt.edu>
  * @author William R. Otte <wotte@dre.vanderbilt.edu>
  */

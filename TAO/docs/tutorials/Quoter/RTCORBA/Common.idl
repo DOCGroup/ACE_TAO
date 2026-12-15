@@ -5,7 +5,7 @@
  * @author Douglas C. Schmidt <schmidt@dre.vanderbilt.edu>
 
  *
- * Contains common IDL definitions in the Publish/Subscribe Real-time CORBA
+ * @brief Contains common IDL definitions in the Publish/Subscribe Real-time CORBA
  * Stock Quoter Service.
  */
 

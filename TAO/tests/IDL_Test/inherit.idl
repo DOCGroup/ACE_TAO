@@ -1,9 +1,6 @@
 /**
- *  @file    inherit.idl
- *
- *  Tests of interface inheritance in IDL constructs
- *
- *
+ *  @file inherit.idl
+ *  @brief Tests of interface inheritance in IDL constructs
  *  @author Andy Gokhale <gokhale@dre.vanderbilt.edu>
  */
 

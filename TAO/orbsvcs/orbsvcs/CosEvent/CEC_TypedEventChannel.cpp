@@ -16,7 +16,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Implementation skeleton constructor
 TAO_CEC_TypedEventChannel::
 TAO_CEC_TypedEventChannel (TAO_CEC_TypedEventChannel_Attributes const& attr,
                            TAO_CEC_Factory* factory,
@@ -234,7 +233,6 @@ TAO_CEC_TypedEventChannel::clear_ifr_cache ()
 
   return result;
 }
-
 
 // The function performs a lookup_id of the passed interface in the IFR,
 // and then obtains the FullInterfaceDescription.

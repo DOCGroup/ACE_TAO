@@ -1,7 +1,7 @@
 /**
  * @file test.idl
  *
- * Simple IDL file to test PortableInterceptor::ForwardRequest
+ * @brief Simple IDL file to test PortableInterceptor::ForwardRequest
  * support.
  *
  * @author Ossama Othman <ossama@uci.edu>

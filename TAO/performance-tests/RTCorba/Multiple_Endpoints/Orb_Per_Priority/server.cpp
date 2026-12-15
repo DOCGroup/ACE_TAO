@@ -8,20 +8,15 @@
 #include "ace/Sched_Params.h"
 #include "ace/OS_NS_errno.h"
 
+/// Runs a server thread with its own ORB.
 class Server : public ACE_Task_Base
 {
-  // = TITLE
-  //   Run the server thread, which will create its own orb.
-  //
-  // = DESCRIPTION
-  //   Use the ACE_Task_Base class to run the server threads.
-  //
 public:
   Server ();
   // ctor
 
+  /// Sets the server and thread attributes.
   void set (Test_i *server, int priority, int argc, ACE_TCHAR *argv[]);
-  // Set the test attributes.
 
   // = The ACE_Task_Base methods....
   virtual int svc ();
@@ -36,8 +31,6 @@ private:
   int argc_;
   ACE_TCHAR *argv_[256];
 };
-
-// ****************************************************************
 
 int nthreads = 0;
 const int MAX_THREADS = 128;
@@ -165,8 +158,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   return 0;
 }
-
-// ****************************************************************
 
 Server::Server ()
 {

@@ -53,6 +53,7 @@ private:
   ACE_Thread_Strategy<Server_Service> thr_strategy_;
 };
 
+/// Connects a Client_Service with a Server.
 class Client : public ACE_Connector <Client_Service, ACE_UPIPE_CONNECTOR>
 {
   // = TITLE

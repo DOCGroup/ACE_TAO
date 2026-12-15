@@ -52,7 +52,7 @@ private:
   /// Return 1 if all the work in this session has been completed
   int more_work () const;
 
-  /// Make sure that all threads have connections avaiable to the
+  /// Make sure that all threads have connections available to the
   /// other sessions.
   void validate_connections ();
 

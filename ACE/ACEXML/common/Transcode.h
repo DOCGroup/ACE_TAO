@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    Transcode.h
+ *  @file Transcode.h
  *
- * This file declares functions to convert char string among different
+ * @brief This file declares functions to convert char string among different
  * unicode encoding (utf8, utf16, utf32)
  *
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef _ACEXML_TRANSCODE_H_
 #define _ACEXML_TRANSCODE_H_
@@ -56,7 +54,7 @@ public:
                          ACEXML_UTF8 *dst,
                          size_t len);
 
-  /*
+  /**
    * Convert a UCS-4 character into a string in UTF-8 encoding.
    *
    * @return number of characters the function uses to store the
@@ -67,7 +65,7 @@ public:
                         ACEXML_UTF8 *dst,
                         size_t len);
 
-  /*
+  /**
    * Convert a UCS-4 character into a string in UTF-16 encoding.
    *
    * @return number of characters the function uses to store the
@@ -78,7 +76,7 @@ public:
                          ACEXML_UTF16 *dst,
                          size_t len);
 
-  /*
+  /**
    * Convert a UTF-16 surrogate character pair into a string in UTF-8 encoding.
    *
    * @return number of characters the function uses to store the
@@ -90,7 +88,7 @@ public:
                              ACEXML_UTF8 *dst,
                              size_t len);
 
-  /*
+  /**
    * Convert a UTF-16 surrogate character pair into a UCS-4 character.
    *
    * @return SUCCESS if it succeeds or one of the error STATUS
@@ -100,7 +98,7 @@ public:
                              ACEXML_UTF16 low,
                              ACEXML_UCS4 &dst);
 
-  /*
+  /**
    * Convert the first UNICODE character in a UTF-8 character string
    * into a UCS-4 character.
    *
@@ -112,7 +110,7 @@ public:
                         size_t len,
                         ACEXML_UCS4 &dst);
 
-  /*
+  /**
    * Convert the first UNICODE character in a UTF-16 character string
    * into a UCS-4 character.
    *

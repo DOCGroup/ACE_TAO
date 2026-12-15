@@ -1,16 +1,13 @@
-//=============================================================================
 /**
- *  @file    Name_Proxy.h
+ *  @file Name_Proxy.h
  *
- *  Proxy for dealing with remote server process managing NET_LOCAL
+ *  @brief Proxy for dealing with remote server process managing NET_LOCAL
  *  Name_Bindings.
  *
  *  @author Gerhard Lenzer
  *  @author Douglas C. Schmidt
  *  @author Prashant Jain
  */
-//=============================================================================
-
 
 #ifndef ACE_NAME_PROXY_H
 #define ACE_NAME_PROXY_H

@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    valuetype.h
- *
- *  Concrete visitor for the Valuetype class
- *
+ *  @file valuetype.h
+ *  @brief Concrete visitor for the Valuetype class
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de>
  */
-//=============================================================================
 
 #include "utl_identifier.h"
 #include "utl_exceptlist.h"

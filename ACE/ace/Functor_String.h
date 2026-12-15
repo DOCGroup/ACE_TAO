@@ -1,14 +1,12 @@
-//==========================================================================
 /**
- *  @file    Functor_String.h
+ *  @file Functor_String.h
  *
- *   Class template specializations for ACE_*String types implementing
+ *   @brief Class template specializations for ACE_*String types implementing
  *   function objects that are used in  various places in ATC. They
  *   could be placed in Functor.h. But we don't want to couple string
  *   types to the rest of ACE+TAO. Hence they are placed in a separate
  *   file.
  */
-//==========================================================================
 #ifndef ACE_FUNCTOR_STRING_H
 #define ACE_FUNCTOR_STRING_H
 #include /**/ "ace/pre.h"
@@ -47,7 +45,6 @@ public:
                    ACE_CString const &rhs) const;
 };
 
-
 /**
  * @brief Function object for hashing a ACE_CString
  */
@@ -58,7 +55,6 @@ public:
   /// Calls ACE::hash_pjw
   unsigned long operator () (ACE_CString const &lhs) const;
 };
-
 
 /**
  * @brief Function object for determining whether the first const string
@@ -85,7 +81,6 @@ public:
                    std::string const &rhs) const;
 };
 
-
 /**
  * @brief Function object for hashing a std::string
  */
@@ -96,7 +91,6 @@ public:
   /// Calls ACE::hash_pjw
   unsigned long operator () (std::string const &lhs) const;
 };
-
 
 /**
  * @brief Function object for determining whether the first const string
@@ -125,7 +119,6 @@ public:
   int operator () (ACE_WString const &lhs,
                    ACE_WString const &rhs) const;
 };
-
 
 /**
  * @brief Function object for hashing a ACE_WString

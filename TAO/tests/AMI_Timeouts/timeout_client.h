@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    timeout_client.h
- *
- *  Tests timeouts with AMI.
- *
+ *  @file timeout_client.h
+ *  @brief Tests timeouts with AMI.
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
 
 #include "ace/Task.h"
 #include "timeout_i.h"

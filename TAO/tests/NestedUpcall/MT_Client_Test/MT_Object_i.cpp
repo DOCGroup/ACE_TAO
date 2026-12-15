@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    MT_Object_i.cpp
+ *  @file MT_Object_i.cpp
  *
- *  This class implements the Object A  of the
+ *  @brief This class implements the Object A  of the
  *  Nested Upcalls - MT Client test.
  *
  *  @author Michael Kircher
  */
-//=============================================================================
 
 #include "MT_Object_i.h"
 

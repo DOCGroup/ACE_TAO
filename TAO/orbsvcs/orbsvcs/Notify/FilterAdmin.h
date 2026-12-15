@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   FilterAdmin.h
- *
+ *  @file FilterAdmin.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef NOTIFY_FILTERADMIN_H
 
@@ -36,7 +32,6 @@ class TAO_Notify_Serv_Export TAO_Notify_FilterAdmin
   : public TAO_Notify::Topology_Object
 {
  public:
-  /// Constructor
   TAO_Notify_FilterAdmin ();
 
   /// Destructor
@@ -59,7 +54,6 @@ class TAO_Notify_Serv_Export TAO_Notify_FilterAdmin
   virtual CosNotifyFilter::FilterIDSeq * get_all_filters ();
 
   virtual void remove_all_filters ();
-
 
   // TAO_Notify::Topology_Object
 

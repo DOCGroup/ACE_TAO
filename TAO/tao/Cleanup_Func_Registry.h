@@ -1,10 +1,7 @@
-// ===================================================================
 /**
- *  @file   Cleanup_Func_Registry.h
- *
+ *  @file Cleanup_Func_Registry.h
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-// ===================================================================
 
 #ifndef TAO_CLEANUP_FUNC_REGISTRY_H
 #define TAO_CLEANUP_FUNC_REGISTRY_H
@@ -58,7 +55,7 @@ private:
   TAO_Cleanup_Func_Registry (TAO_Cleanup_Func_Registry const &) = delete;
   TAO_Cleanup_Func_Registry &operator= (TAO_Cleanup_Func_Registry const &) = delete;
 
-  /// Array of registered cleanup functions.  The number of
+  /// Vector of registered cleanup functions.  The number of
   /// registered cleanup functions should be the same as the number
   /// of registered thread-specific objects in the ORB Core TSS
   /// resources.

@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    be_visitor_member_type_decl.h
- *
- *  Encapsulation of rules for declaring C++ class members
- *
+ *  @file be_visitor_member_type_decl.h
+ *  @brief Encapsulation of rules for declaring C++ class members
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef BE_VISITOR_MEMBER_TYPE_DECL_H
 #define BE_VISITOR_MEMBER_TYPE_DECL_H
@@ -18,9 +14,7 @@ class TAO_OutStream;
 /**
  * @class be_visitor_member_type_decl
  *
- * @brief be_visitor_member_type_decl
- *
- * Contains overloaded methods that generate declarations of
+ * @brief Contains overloaded methods that generate declarations of
  * CORBA typenames for C++ class members.
  */
 class be_visitor_member_type_decl : public be_visitor_decl

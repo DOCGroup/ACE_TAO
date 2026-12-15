@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    True_RefCount_Policy.h
+ *  @file True_RefCount_Policy.h
  *
- *  Header file for TAO's true reference count policy (unrelated to
+ *  @brief Header file for TAO's true reference count policy (unrelated to
  *  CORBA policies).
  *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_TRUE_REFCOUNT_POLICY_H
 #define TAO_TRUE_REFCOUNT_POLICY_H

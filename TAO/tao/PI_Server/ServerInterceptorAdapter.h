@@ -1,7 +1,7 @@
 /**
- *  @file    ServerInterceptorAdapter.h
+ *  @file ServerInterceptorAdapter.h
  *
- *   This file contains a helper class to simplify the support of
+ *   @brief This file contains a helper class to simplify the support of
  *   interceptors in TAO_IDL generated skeletons.
  *
  *  @author  Nanbor Wang <nanbor@cs.wustl.edu>
@@ -153,6 +153,7 @@ namespace TAO
 
     TAO::PICurrent_Impl *allocate_pi_current () override;
 
+    /// Releases the PICurrent implementation returned by allocate_pi_current().
     void deallocate_pi_current (TAO::PICurrent_Impl *picurrent) override;
 
     void execute_command (

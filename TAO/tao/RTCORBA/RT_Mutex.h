@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   RT_Mutex.h
- *
+ *  @file RT_Mutex.h
  *  @author Frank Hunleth <fhunleth@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_RT_MUTEX_H
 #define TAO_RT_MUTEX_H
@@ -81,7 +77,6 @@ protected:
 class TAO_RTCORBA_Export TAO_Named_RT_Mutex : public TAO_RT_Mutex
 {
 public:
-  /// Constructor.
   explicit TAO_Named_RT_Mutex (char const *name);
 
   /// Returns the name of the mutex.

@@ -1,6 +1,5 @@
 /**
- *  @file   EC_Supplier_Filter_Builder.h
- *
+ *  @file EC_Supplier_Filter_Builder.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -54,8 +53,6 @@ public:
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL
-
-// ****************************************************************
 
 #include /**/ "ace/post.h"
 

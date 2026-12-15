@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    cdr_op_ch.h
+ *  @file cdr_op_ch.h
  *
- *  Visitors for generation of code for Arrays in client header. This one
+ *  @brief Visitors for generation of code for Arrays in client header. This one
  *  generates the CDR operators.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_ARRAY_CDR_OP_CH_H_
 #define _BE_VISITOR_ARRAY_CDR_OP_CH_H_
@@ -16,9 +13,7 @@
 /**
  * @class be_visitor_array_cdr_op_ch
  *
- * @brief be_visitor_array_cdr_op_ch
- *
- * This is a concrete visitor for array that generates the CDR operator
+ * @brief This is a concrete visitor for array that generates the CDR operator
  * declarations
  */
 class be_visitor_array_cdr_op_ch : public be_visitor_decl

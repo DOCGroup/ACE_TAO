@@ -1,12 +1,8 @@
-//=============================================================================
 /**
  * @file FT_ClientService_Activate.h
- *
- * A concrete implementation of a service callback
- *
+ * @brief A concrete implementation of a service callback
  * @author Bala Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_FT_CLIENTACTIVATE_H
 #define TAO_FT_CLIENTACTIVATE_H
@@ -40,7 +36,6 @@ class TAO_FT_ClientORB_Export TAO_FT_ClientService_Activate : public TAO_Service
 public:
   TAO_FT_ClientService_Activate ();
 
-  /// The destructor
   ~TAO_FT_ClientService_Activate () override;
 
   /**

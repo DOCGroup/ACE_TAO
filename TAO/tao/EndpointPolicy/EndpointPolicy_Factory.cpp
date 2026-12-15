@@ -56,7 +56,6 @@ TAO_EndpointPolicy_Factory::create_policy (
             }
         }
 
-
       // The endpoint list in the value is validated to ensure that
       // at least one endpoint in the list matches an endpoint the
       // ORB is listening on.

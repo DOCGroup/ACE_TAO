@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Time_Value_T.h
- *
+ *  @file Time_Value_T.h
  *  @author Martin Corino <mcorino@remedy.nl>
  */
-//=============================================================================
 
 #ifndef ACE_TIME_VALUE_T_H
 #define ACE_TIME_VALUE_T_H

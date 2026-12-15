@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file     Iterator_Handler.h
+ *  @file Iterator_Handler.h
  *
- *   Header file for the Web_Server::AMI_Content_IteratorHandler
+ *   @brief Header file for the Web_Server::AMI_Content_IteratorHandler
  *   implementation.
  *
  *  @author  Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef ITERATOR_HANDLER_H
 #define ITERATOR_HANDLER_H
@@ -21,6 +18,11 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
+/// Handles asynchronous replies from the Content_Iterator on the server.
+///
+/// After handling each reply, this handler makes another asynchronous request
+/// to the Content_Iterator. This keeps data chunks in order and uses
+/// asynchronous method invocations.
 class Iterator_Handler
   : public virtual POA_Web_Server::AMI_Content_IteratorHandler
 {

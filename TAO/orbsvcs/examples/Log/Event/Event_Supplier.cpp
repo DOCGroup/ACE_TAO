@@ -17,8 +17,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return supplier.run (argc, argv);
 }
 
-// ****************************************************************
-
 Supplier::Supplier ()
 {
 }
@@ -63,7 +61,6 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
         DsEventLogAdmin::EventLogFactory::_narrow (obj.in ());
 
       ACE_ASSERT (!CORBA::is_nil (this->event_log_factory_.in ()));
-
 
       // create a log..
 
@@ -154,7 +151,6 @@ Supplier::run (int argc, ACE_TCHAR* argv[])
       this->consumer_->disconnect_push_consumer ();
 
       // Destroy the EC....
-      //event_channel->destroy ();
       event_log->destroy ();
 
       // Deactivate this object...

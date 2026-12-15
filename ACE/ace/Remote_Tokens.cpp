@@ -22,8 +22,6 @@ using ACE_Token_Connections = ACE_Singleton<ACE_TSS_Connection, ACE_TSS_CONNECTI
 // Initialize the statics from ACE_TSS_Connection;
 ACE_INET_Addr ACE_TSS_Connection::server_address_;
 
-// ************************************************************
-
 void
 ACE_TSS_Connection::set_server_address (ACE_INET_Addr const &server_address)
 {

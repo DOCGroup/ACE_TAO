@@ -1,6 +1,5 @@
 /**
  *  @file LifespanStrategyTransient.h
- *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 #ifndef TAO_LIFESPANSTRATEGYTRANSIENT_H

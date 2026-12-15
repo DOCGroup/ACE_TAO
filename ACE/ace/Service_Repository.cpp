@@ -106,7 +106,6 @@ ACE_Service_Repository::ACE_Service_Repository (size_t size)
   ACE_TRACE ("ACE_Service_Repository::ACE_Service_Repository");
 }
 
-
 /// Finalize (call fini() and possibly delete) all the services.
 
 int
@@ -202,7 +201,6 @@ ACE_Service_Repository::fini ()
   return (retval == 0) ? 0 : -1;
 }
 
-
 /// Close down all the services.
 int
 ACE_Service_Repository::close ()
@@ -261,12 +259,13 @@ ACE_Service_Repository::~ACE_Service_Repository ()
   this->close ();
 }
 
-/// Locate an entry with @a name in the table.  If @a ignore_suspended is
+/// Locate an entry with @a service_name in the table. If @a ignore_suspended is
 /// set then only consider services marked as resumed.  If the caller
 /// wants the located entry, pass back a pointer to the located entry
-/// via @a srp.  If @a name is not found -1 is returned.  If @a name is
-/// found, but it is suspended and the caller wants to ignore suspended
-/// services a -2 is returned.  Must be called with locks held.
+/// via @a srp.  If @a service_name is not found -1 is returned. If
+/// @a service_name is found, but it is suspended and the caller wants to
+/// ignore suspended services a -2 is returned. Must be called with locks
+/// held.
 int
 ACE_Service_Repository::find_i (ACE_TCHAR const name[],
                                 size_t &slot,
@@ -307,7 +306,6 @@ ACE_Service_Repository::find_i (ACE_TCHAR const name[],
 
   return -1;
 }
-
 
 /// @brief Relocate (a static) service to another DLL.
 ///
@@ -440,7 +438,7 @@ ACE_Service_Repository::insert (ACE_Service_Type const *sr)
                 sr->active ()));
 #endif
 
-  // If necessary, delete but outside the lock. (s may be 0, but
+  // If necessary, delete outside the lock. (s may be nullptr, but
   // that's okay, too)
   delete s;
 

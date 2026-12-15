@@ -95,8 +95,7 @@ ACE_Token_Manager::get_token (ACE_Token_Proxy *proxy,
   if (proxy->token_ != 0)
     proxy->token_->inc_reference ();
 
-  // We may be returning proxy->token_ == 0 if new failed, caller must
-  // check.
+  // The caller must check proxy->token_ because creation or insertion may fail.
 }
 
 // 0. check_deadlock (TOKEN)

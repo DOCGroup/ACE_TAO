@@ -1,14 +1,9 @@
-//=============================================================================
 /**
-  *  @file   diffserv_test.cpp
-  *
-  *
-  *
+  *  @file diffserv_test.cpp
   *  @author Craig Rodrigues <crodrigu@bbn.com>
   *  @brief  Send UDP packets to a destination host and port.
   *          Change the Diffserv field to various values.
   */
-//=============================================================================
 
 #include "ace/Log_Msg.h"
 #include "ace/SOCK_CODgram.h"

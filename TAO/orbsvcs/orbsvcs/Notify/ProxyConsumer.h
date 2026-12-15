@@ -1,6 +1,5 @@
 /**
  *  @file ProxyConsumer.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -35,7 +34,6 @@ class TAO_Notify_Serv_Export TAO_Notify_ProxyConsumer
 {
 public:
   using Ptr = TAO_Notify_Refcountable_Guard_T<TAO_Notify_ProxyConsumer>;
-  /// Constructor
   TAO_Notify_ProxyConsumer ();
 
   /// Destructor
@@ -80,12 +78,14 @@ private:
   /// Is this part of a reliable channel
   bool supports_reliable_events () const;
 
-  ///= Data Members.
+  /// @name Data members
+  /// @{
   /// The SA parent.
   TAO_Notify_SupplierAdmin::Ptr supplier_admin_;
 
   /// The Supplier that we're connect to.
   std::unique_ptr<TAO_Notify_Supplier> supplier_;
+  /// @}
 
   /// Access our Peer.
   virtual TAO_Notify_Peer* peer ();

@@ -1,6 +1,5 @@
 /**
  * @file FT_Property_Validator.h
- *
  * @author Curt Hibbs <hibbs_c@ociweb.com>
  */
 

@@ -1,8 +1,6 @@
 /**
  *  @file POA_Cached_Policies.h
- *
- *   POA
- *
+ *   @brief POA
  *  @author  Irfan Pyarali
  */
 #ifndef TAO_POA_CACHED_POLICIES_H

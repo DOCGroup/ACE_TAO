@@ -1,11 +1,8 @@
-//=============================================================================
 /**
- *  @file    Stub.h
- *
+ *  @file Stub.h
  *  @author  Portions Copyright 1994-1995 by Sun Microsystems Inc.
  *  @author  Portions Copyright 1997-2002 by Washington University
  */
-//=============================================================================
 
 #ifndef TAO_STUB_H
 #define TAO_STUB_H
@@ -101,9 +98,11 @@ public:
             TAO_MProfile const &profiles,
             TAO_ORB_Core *orb_core);
 
-  // = Memory management.
+  /// @name Reference counting
+  /// @{
   void _incr_refcnt ();
   void _decr_refcnt ();
+  /// @}
 
   /// Return the Profile lock. This lock can be used at places where
   /// profiles need to be edited.

@@ -26,8 +26,6 @@ Simple_Server_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-// ****************************************************************
-
 Simple_Window::Simple_Window (int x, int y,
                               int w, int h,
                               char const* l)

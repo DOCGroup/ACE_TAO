@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Thread_Attrs_Test.cpp
+ *  @file Thread_Attrs_Test.cpp
  *
- *   This test program ensures that attributes set on a thread via the
+ *   @brief This test program ensures that attributes set on a thread via the
  *   ACE_Task/ACE_Thread_Manager are honored.
  *
  *  @author Steve Huston <shuston@riverace.com>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/Task.h"
@@ -116,7 +113,6 @@ Cancel_Check::open (void *)
                       -1);
   return 0;
 }
-
 
 /**
  * @class Stack_Size_Check

@@ -1,8 +1,6 @@
 /**
- *  @file    TypeCode_CDR_Extraction.h
- *
- *  Header file for TAO TypeCode CDR extraction operations.
- *
+ *  @file TypeCode_CDR_Extraction.h
+ *  @brief Header file for TAO TypeCode CDR extraction operations.
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    be_codegen.h
- *
- * The Code generator class
- *
+ *  @file be_codegen.h
+ * @brief The Code generator class
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef TAO_BE_CODEGEN_H
 #define TAO_BE_CODEGEN_H

@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    childbirth_time.cpp
+ *  @file childbirth_time.cpp
  *
- * This program is used to measure various child-creation mechanisms
+ * @brief This program is used to measure various child-creation mechanisms
  * on various platforms.  By default, the program measure the time
  * to 'fork' a new process using ACE_Process.spawn ().  Other tests
  * are possible as described below.   James Hu provides the idea to
@@ -15,7 +14,7 @@
  *                multiply_factor * (100 iterations,) which is
  *                equivalent to -n 10.
  *
- *        -l ###: Specify MULTIPLY_FACTOR.  Default is 10.
+ *        -l ###: Specify the multiply factor.  Default is 10.
  *
  *           *-p: Measure the performance of forking a child process
  *                and exec an "empty" program.  This test uses
@@ -47,7 +46,6 @@
  *
  *  @author   Nanbor Wang
  */
-//=============================================================================
 
 // Process Creation profiling
 #include "ace/OS_NS_unistd.h"

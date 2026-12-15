@@ -1,14 +1,12 @@
-//=============================================================================
 /**
-*  @file   be_visitor_traits.cpp
+*  @file be_visitor_traits.cpp
 *
-*  This visitor generates template specializations for traits of various
+*  @brief This visitor generates template specializations for traits of various
 *  kinds for IDL declarations. These specialized template classes are then
 *  used in other template classes in the ORB.
 *
 *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
 */
-//=============================================================================
 
 #include "be_visitor_traits.h"
 #include "be_visitor_context.h"

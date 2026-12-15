@@ -1,17 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    POA_BiDir.cpp
+ *  @file POA_BiDir.cpp
  *
- *  This program is an extension of $TAO_ROOT/example/POA/NewPOA. In
+ *  @brief This program is an extension of $TAO_ROOT/example/POA/NewPOA. In
  *  the many POA's created this example adds a BiDirGIOP policy to
  *  one of the POA's.
  *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
-
 #include "tao/PortableServer/PortableServer.h"
 
 #include "tao/BiDir_GIOP/BiDirGIOP.h"
@@ -119,7 +114,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       bidir_policy[0] =
         orb->create_policy (BiDirPolicy::BIDIRECTIONAL_POLICY_TYPE,
                             pol);
-
 
       // Creating thirdPOA.
       name = "thirdPOA";

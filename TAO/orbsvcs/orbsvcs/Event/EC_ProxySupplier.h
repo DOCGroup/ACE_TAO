@@ -1,6 +1,5 @@
 /**
- *  @file   EC_ProxySupplier.h
- *
+ *  @file EC_ProxySupplier.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -57,10 +56,8 @@ public:
   using _var_type = RtecEventChannelAdmin::ProxyPushSupplier_var;
   using _ptr_type = RtecEventChannelAdmin::ProxyPushSupplier_ptr;
 
-  /// Constructor...
   TAO_EC_ProxyPushSupplier (TAO_EC_Event_Channel_Base* event_channel, int validate_connection);
 
-  /// Destructor...
   virtual ~TAO_EC_ProxyPushSupplier ();
 
   /// Activate in the POA

@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    TypeCodeFactory_Adapter_Impl.h
- *
+ *  @file TypeCodeFactory_Adapter_Impl.h
  *  @author  Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_TYPECODEFACTORY_ADAPTER_IMPL_H
 #define TAO_TYPECODEFACTORY_ADAPTER_IMPL_H

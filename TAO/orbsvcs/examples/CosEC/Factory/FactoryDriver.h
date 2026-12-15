@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    FactoryDriver.h
- *
- *  This class implements the Factory driver.
- *
+ *  @file FactoryDriver.h
+ *  @brief This class implements the Factory driver.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_FACTORYDRIVER_H
 #define TAO_FACTORYDRIVER_H
@@ -34,7 +29,6 @@ class FactoryDriver
   /// Constructor.
   FactoryDriver (ACE_TCHAR const* factory = ACE_TEXT("CosEC_Factory"));
 
-  /// Destructor.
   ~FactoryDriver () = default;
 
   /// Start the driver.

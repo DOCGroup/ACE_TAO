@@ -21,7 +21,6 @@ void EchoEventConsumer_i::push(RtecEventComm::EventSet const& events)
   // Loop through the events, looking for shutdown events.
   for (u_int i = 0; i < events.length (); ++i)
     {
-      //ACE_OS::printf(".");
       // Extract event data from the any.
       char const* eventData {};
       std::ostringstream out;

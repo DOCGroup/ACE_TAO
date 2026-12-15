@@ -61,7 +61,7 @@ public:
   const Options *opts () const;
 
   static int debug ();
-  // Note : See the IDL for descriptions of the operations.
+  /// See the IDL for descriptions of the operations.
 
   /// Activator->Locator
 
@@ -248,8 +248,6 @@ private:
   } shutdown_handler_;
 };
 
-//----------------------------------------------------------------------------
-
 class SyncListener : public LiveListener
 {
  public:
@@ -269,7 +267,6 @@ class SyncListener : public LiveListener
   bool callback_;
 };
 
-//----------------------------------------------------------------------------
 /*
  * @class ImR_Loc_ResponseHandler
  *
@@ -294,7 +291,6 @@ private:
   CORBA::ORB_var orb_;
 };
 
-//----------------------------------------------------------------------------
 /*
  * @class ImR_Loc_ResponseHandler
  *

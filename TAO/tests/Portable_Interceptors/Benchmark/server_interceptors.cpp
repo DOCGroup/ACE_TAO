@@ -97,7 +97,6 @@ Vault_Server_Request_Interceptor::send_other (
   // Do Nothing
 }
 
-
 //////////////////////////////////  Context /////////////////////////
 
 Vault_Server_Request_Context_Interceptor::Vault_Server_Request_Context_Interceptor ()

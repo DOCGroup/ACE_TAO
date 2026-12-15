@@ -1,7 +1,7 @@
 /**
  * @file CPP-inserver-fancy.h
  *
- * Defines the CPP-inserver-fancy Options class. IBM's C++ template
+ * @brief Defines the CPP-inserver-fancy Options class. IBM's C++ template
  * auto-instantiator requires this class to be in a separate file.
  */
 

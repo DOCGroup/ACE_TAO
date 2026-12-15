@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    home_svs.h
+ *  @file home_svs.h
  *
- *  Concrete visitor for the Home node.
+ *  @brief Concrete visitor for the Home node.
  *  This provides for code generation in the servant source
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #ifndef _BE_HOME_HOME_SVS_H_
 #define _BE_HOME_HOME_SVS_H_
@@ -17,9 +15,7 @@
 /**
  * @class be_visitor_home_svs
  *
- * @brief be_visitor_home_svs
- *
- * This is a concrete visitor to generate the servant
+ * @brief This is a concrete visitor to generate the servant
  * source for a comopnent home.
  */
 class be_visitor_home_svs : public be_visitor_scope

@@ -122,7 +122,7 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
   ACE_DEBUG((LM_DEBUG,
              "(%P|%t) ServerApp is ready.\n"));
 
-  // If the num_orb_threads_ is exactly one, then just use the current
+  // If num_orb_threads is exactly one, then just use the current
   // (mainline) thread to run the ORB event loop.
   if (this->num_orb_threads_ == 1)
     {
@@ -132,8 +132,8 @@ ServerApp::run (int argc, ACE_TCHAR* argv[])
     }
   else
     {
-      // The num_orb_threads_ is greater than 1, so we will use an OrbTask
-      // (active object) to run the ORB event loop in (num_orb_threads_ - 1)
+      // num_orb_threads is greater than 1, so we will use an OrbTask
+      // (active object) to run the ORB event loop in (num_orb_threads - 1)
       // threads.  We use the current (mainline) thread as the other thread
       // running the ORB event loop.
       OrbTask orb_task(orb.in(), this->num_orb_threads_ - 1);

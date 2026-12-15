@@ -1,6 +1,5 @@
 /**
- *  @file     ValueBase.h
- *
+ *  @file ValueBase.h
  *  @author  Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de>
  */
 

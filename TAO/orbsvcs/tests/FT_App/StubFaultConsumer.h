@@ -12,7 +12,6 @@
 
 #include "ace/SString.h"
 
-
 //////////////////////
 // Forward references
 
@@ -26,14 +25,8 @@ class StubFaultConsumer
   : public virtual POA_CosNotifyComm::StructuredPushConsumer
 {
 public:
-  /**
-   * Default constructor.
-   */
   StubFaultConsumer ();
 
-  /**
-   * virtual destructor.
-   */
   virtual ~StubFaultConsumer ();
 
 
@@ -82,8 +75,8 @@ public:
 
    virtual void disconnect_structured_push_consumer();
 
-  ////////////////////
-  // Forbidden methods
+  /// @name Disabled operations
+  /// @{
 private:
   StubFaultConsumer (StubFaultConsumer const & rhs);
   StubFaultConsumer & operator = (StubFaultConsumer const & rhs);
@@ -109,7 +102,6 @@ private:
    */
   PortableServer::ObjectId_var object_id_;
 
-
   /**
    * A human-readable string to distinguish this from other FaultConsumers.
    */
@@ -131,6 +123,7 @@ private:
   ::FT::FaultNotifier::ConsumerId consumer_id_;
 
   size_t notifications_;
+  /// @}
 };
 
 #include /**/ <ace/post.h>

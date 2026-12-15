@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    Binary_Search.h
- *
- *  Defines a binary search abstraction for friend records.
- *
+ *  @file Binary_Search.h
+ *  @brief Defines a binary search abstraction for friend records.
  *  @author Douglas C. Schmidt
  */
-//=============================================================================
-
 
 #ifndef _BINARY_SEARCH_H
 #define _BINARY_SEARCH_H

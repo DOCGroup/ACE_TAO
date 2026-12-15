@@ -1,14 +1,10 @@
-//=============================================================================
 /**
- *  @file    IIOP_Connector.h
- *
- *  IIOP specific connector processing
- *
+ *  @file IIOP_Connector.h
+ *  @brief IIOP specific connector processing
  *  @author Fred Kuhns <fredk@cs.wustl.edu>
  *  @author Ossama Othman <ossama@uci.edu>
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_IIOP_CONNECTOR_H
 #define TAO_IIOP_CONNECTOR_H
@@ -33,8 +29,6 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_IIOP_Endpoint;
-
-// ****************************************************************
 
 /**
  * @class TAO_IIOP_Connector
@@ -119,7 +113,6 @@ private:
                                       TAO::Profile_Transport_Resolver *r,
                                       TAO_LF_Multi_Event *mev,
                                       ACE_Time_Value *timeout = nullptr);
-
 
   /// Return the remote endpoint, a helper function
   TAO_IIOP_Endpoint *remote_endpoint (TAO_Endpoint *ep);

@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    DTP_POA_Loader.h
- *
- *   Header file for Loading DynamicTP.
- *
+ *  @file DTP_POA_Loader.h
+ *   @brief Header file for Loading DynamicTP.
  *  @author  Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_DYNAMIC_TP_POA_LOADER_H
 #define TAO_DYNAMIC_TP_POA_LOADER_H

@@ -1,8 +1,6 @@
 /**
- *  @file    os_inet.h
- *
- *  definitions for internet operations
- *
+ *  @file os_inet.h
+ *  @brief definitions for internet operations
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

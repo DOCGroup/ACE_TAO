@@ -1,13 +1,7 @@
-
-//=============================================================================
 /**
- *  @file   ami_test_i.h
- *
+ *  @file ami_test_i.h
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
-
 #ifndef TAO_AMI_TEST_I_H
 #define TAO_AMI_TEST_I_H
 

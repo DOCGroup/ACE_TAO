@@ -1,8 +1,7 @@
-// ================================================================
 /**
  *  @file TAO_Ext.pidl
  *
- *  This file contains extensions to the TAO-specific idl interfaces
+ *  @brief This file contains extensions to the TAO-specific idl interfaces
  *  (not part of CORBA  2.6) defined in $TAO_ROOT/tao
  *
  *  The steps to regenerate the code are as follows:
@@ -20,7 +19,6 @@
  *
  *   The generated files are ready to use
  */
-// ================================================================
 
 #ifndef TAO_TAO_EXT_IDL
 #define TAO_TAO_EXT_IDL

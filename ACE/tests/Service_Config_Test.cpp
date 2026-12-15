@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    Service_Config_Test.cpp
+ *  @file Service_Config_Test.cpp
  *
- *  This is a simple test to make sure the ACE Service Configurator
+ *  @brief This is a simple test to make sure the ACE Service Configurator
  *  framework is working correctly.
  *
  *  @author David Levine <levine@cs.wustl.edu>
  *  @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/OS_NS_stdio.h"
@@ -346,7 +344,6 @@ testLoadingServiceConfFile (int argc, ACE_TCHAR *argv[])
   ACE_Thread_Manager::instance ()->wait ();
 }
 
-
 // Loading and unloading the ACE logger service should not smash singletons.
 void
 testUnloadingACELoggingStrategy (int, ACE_TCHAR *[])
@@ -572,7 +569,6 @@ testrepository (int, ACE_TCHAR *[])
     }
 }
 
-// @brief ??
 void
 testOrderlyInstantiation (int , ACE_TCHAR *[])
 {

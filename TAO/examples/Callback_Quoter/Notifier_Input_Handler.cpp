@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    Notifier_Input_Handler.cpp
- *
- *  Implementation of the callback quoter Notifier_Input_Handler class.
- *
+ *  @file Notifier_Input_Handler.cpp
+ *  @brief Implementation of the callback quoter Notifier_Input_Handler class.
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "Notifier_Input_Handler.h"
 #include "tao/debug.h"
@@ -24,7 +20,6 @@ Notifier_Input_Handler::Notifier_Input_Handler ()
 {
 }
 
-// Destructor.
 Notifier_Input_Handler::~Notifier_Input_Handler ()
 {
    // Make sure to cleanup the STDIN handler.

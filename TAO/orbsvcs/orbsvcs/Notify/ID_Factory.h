@@ -1,6 +1,5 @@
 /**
  *  @file ID_Factory.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -29,10 +28,8 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_Notify_Serv_Export TAO_Notify_ID_Factory
 {
 public:
-  /// Constructor
   TAO_Notify_ID_Factory ();
 
-  /// Destructor
   ~TAO_Notify_ID_Factory ();
 
   TAO_Notify_Object::ID id ();

@@ -1,6 +1,5 @@
 /**
- *  @file   OS_NS_ctype.h
- *
+ *  @file OS_NS_ctype.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Jesper S. M|ller<stophph@diku.dk>
  *  @author and a cast of thousands...

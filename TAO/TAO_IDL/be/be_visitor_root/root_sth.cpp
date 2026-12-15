@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    root_sth.cpp
- *
- *  Visitor generating code for Root in the server template header
- *
+ *  @file root_sth.cpp
+ *  @brief Visitor generating code for Root in the server template header
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "root.h"
 

@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    PG_Object_Group_Storable.h
- *
- * Contains declaration for class PG_Object_Group_Storable.
- *
+ *  @file PG_Object_Group_Storable.h
+ * @brief Contains declaration for class PG_Object_Group_Storable.
  *  @author Byron Harris <harrisb@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_PG_OBJECT_GROUP_STORABLE_H_
 #define TAO_PG_OBJECT_GROUP_STORABLE_H_
@@ -17,7 +13,6 @@
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 #pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
-
 
 /////////////////////////////////
 // Includes needed by this header

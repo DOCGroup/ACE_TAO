@@ -1,8 +1,6 @@
 /**
- *  @file    DLL_Test_Impl.cpp
- *
- *  This test illustrates the use of @c ACE_DLL wrapper class.
- *
+ *  @file DLL_Test_Impl.cpp
+ *  @brief This test illustrates the use of @c ACE_DLL wrapper class.
  *  @author Kirthika Parameswaran  <kirthika@cs.wustl.edu>
  */
 
@@ -101,8 +99,6 @@ public:
 
 static Static_Constructor_Test the_instance;
 
-// --------------------------------------------------------
-
 Child::Child ()
 {
 }
@@ -168,8 +164,6 @@ Child::test ()
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("testing exceptions finished\n")));
 }
-
-// --------------------------------------------------------
 
 // Test dynamic cast
 extern "C" ACE_Svc_Export int

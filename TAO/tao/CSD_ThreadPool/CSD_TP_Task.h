@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    CSD_TP_Task.h
- *
+ *  @file CSD_TP_Task.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
-
 #ifndef TAO_CSD_TP_TASK_H
 #define TAO_CSD_TP_TASK_H
 
@@ -73,7 +69,6 @@ namespace TAO
     class TAO_CSD_TP_Export TP_Task : public ACE_Task_Base
     {
     public:
-      /// Default Constructor.
       TP_Task();
 
       /// Virtual Destructor.

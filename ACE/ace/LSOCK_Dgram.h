@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    LSOCK_Dgram.h
- *
+ *  @file LSOCK_Dgram.h
  *  @author Doug Schmidt
  */
-//=============================================================================
-
 
 #ifndef ACE_LOCAL_SOCK_DGRAM_H
 #define ACE_LOCAL_SOCK_DGRAM_H

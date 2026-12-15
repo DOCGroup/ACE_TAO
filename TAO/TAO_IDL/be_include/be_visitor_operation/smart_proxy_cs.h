@@ -1,26 +1,18 @@
-//=============================================================================
 /**
- *  @file    smart_proxy_cs.h
- *
- *  Visitor for generating code for IDL operations in client stubs
- *
+ *  @file smart_proxy_cs.h
+ *  @brief Visitor for generating code for IDL operations in client stubs
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_OPERATION_OPERATION_SMART_PROXY_CS_H_
 #define _BE_VISITOR_OPERATION_OPERATION_SMART_PROXY_CS_H_
 
-// ************************************************************
 // Operation visitor for client stubs
-// ************************************************************
 
 /**
  * @class be_visitor_operation_smart_proxy_cs
  *
- * @brief be_visitor_operation_smart_proxy_cs
- *
- * This is a concrete visitor to generate the client stubs for operation
+ * @brief This is a concrete visitor to generate the client stubs for operation
  */
 class be_visitor_operation_smart_proxy_cs : public be_visitor_operation
 {

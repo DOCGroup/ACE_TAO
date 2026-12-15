@@ -7,8 +7,6 @@
 # include "ace/CDR_Stream.inl"
 #endif /* ! __ACE_INLINE__ */
 
-// ****************************************************************
-
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 size_t ACE_OutputCDR::wchar_maxbytes_ = sizeof (ACE_CDR::WChar);
@@ -1059,8 +1057,6 @@ ACE_OutputCDR::unregister_monitor ()
 }
 
 #endif /* ACE_HAS_MONITOR_POINTS==1 */
-
-// ****************************************************************
 
 ACE_InputCDR::ACE_InputCDR (char const *buf,
                             size_t bufsiz,
@@ -2361,8 +2357,6 @@ ACE_InputCDR::unregister_monitor ()
 
 #endif /* ACE_HAS_MONITOR_POINTS==1 */
 
-// --------------------------------------------------------------
-
 ACE_CDR::Boolean
 ACE_Char_Codeset_Translator::read_string (ACE_InputCDR &cdr,
                                           std::string &x)
@@ -2373,8 +2367,6 @@ ACE_Char_Codeset_Translator::read_string (ACE_InputCDR &cdr,
   ACE::strdelete (buf);
   return marshal_flag;
 }
-
-// --------------------------------------------------------------
 
 #if !defined(ACE_LACKS_STD_WSTRING)
 ACE_CDR::Boolean
@@ -2388,8 +2380,6 @@ ACE_WChar_Codeset_Translator::read_wstring (ACE_InputCDR &cdr,
   return marshal_flag;
 }
 #endif
-
-// --------------------------------------------------------------
 
 ACE_CDR::Boolean
 operator<< (ACE_OutputCDR &os, ACE_CString const &x)

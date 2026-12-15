@@ -154,7 +154,6 @@ Sender::init (int argc,
                       -1);
 
 
-  // Initialize the  QoS
   AVStreams::streamQoS_var the_qos (new AVStreams::streamQoS);
 
   // Create the forward flow specification to describe the flow.
@@ -368,7 +367,7 @@ ACE_TMAIN (int argc,
       return -1;
     }
 
-  SENDER::close ();  // Explicitly finalize the Unmanaged_Singleton.
+  SENDER::close ();
 
   return 0;
 }

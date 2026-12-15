@@ -1,11 +1,7 @@
-//
-// ============================================================================
-//
-// = DESCRIPTION
-//   This is a helper class for the throughput tests of the Event
-//   Channel.
-//
-// ============================================================================
+/**
+ * @file ECT_Supplier.h
+ * @brief Event Channel throughput test supplier task.
+ */
 
 #ifndef ECT_SUPPLIER_H
 #define ECT_SUPPLIER_H
@@ -21,14 +17,9 @@
 #include "orbsvcs/RtecSchedulerC.h"
 #include "ace/Task.h"
 
+/// Generates event bursts and records supplier-side throughput.
 class Test_Supplier : public ACE_Task<ACE_SYNCH>
 {
-  //
-  // = TITLE
-  //   Simplifies the supplier task startup.
-  //
-  // = DESCRIPTION
-  //
 public:
   Test_Supplier (ECT_Driver *driver);
 
@@ -46,11 +37,11 @@ public:
                 RtecEventChannelAdmin::EventChannel_ptr ec);
   /// Disconnect from the event channel and deactivate the servant.
   void disconnect ();
-  // Disconnect from the EC.
 
   virtual void disconnect_push_supplier ();
   // The methods in the skeleton.
 
+  /// Return the event source ID assigned to this supplier.
   RtecEventComm::EventSourceID supplier_id () const;
 
   /// Return the proxy used to send events to the channel.
@@ -74,13 +65,16 @@ private:
   RtecEventComm::EventSourceID supplier_id_;
   // We generate an id based on the name....
 
+  /// Proxy used to send events to the event channel.
   RtecEventChannelAdmin::ProxyPushConsumer_var consumer_proxy_;
   // We talk to the EC (as a supplier) using this proxy.
 
+  /// Adapter that forwards supplier disconnection callbacks.
   ACE_PushSupplier_Adapter<Test_Supplier> supplier_;
   // We also connect to the EC as a consumer so we can receive the
   // timeout events.
 
+  /// Accumulated supplier-side throughput measurements.
   ACE_Throughput_Stats throughput_;
   // Measure the elapsed time spent while sending the events.
 

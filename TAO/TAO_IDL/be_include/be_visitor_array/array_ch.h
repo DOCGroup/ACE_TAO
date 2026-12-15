@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    array_ch.h
- *
- *  Visitors for generation of code for Arrays in client header.
- *
+ *  @file array_ch.h
+ *  @brief Visitors for generation of code for Arrays in client header.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_ARRAY_CH_H_
 #define _BE_VISITOR_ARRAY_CH_H_
@@ -15,9 +10,7 @@
 /**
  * @class be_visitor_array_ch
  *
- * @brief be_visitor_array_ch
- *
- * Code to be generated for arrays in the client header file
+ * @brief Code to be generated for arrays in the client header file
  */
 class be_visitor_array_ch : public be_visitor_array
 {

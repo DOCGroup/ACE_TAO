@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    HTBP_Filter.h
- *
+ *  @file HTBP_Filter.h
  *  @author Phil Mesnier
  */
-//=============================================================================
 
 #ifndef ACE_HTBP_FILTER_H
 #define ACE_HTBP_FILTER_H

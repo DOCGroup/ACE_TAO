@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file   Multi_Priority_Mapping.h
- *
- * Declares a priority mapping to support cross platform communication.
- *
+ *  @file Multi_Priority_Mapping.h
+ * @brief Declares a priority mapping to support cross platform communication.
  *  @author Brian Mendel (brian.r.mendel@boeing.com)
  */
-//=============================================================================
-
 
 #ifndef TAO_MULTI_PRIORITY_MAPPING_H
 #define TAO_MULTI_PRIORITY_MAPPING_H
@@ -54,7 +49,6 @@ public:
                               int priorities_contiguous = 1,
                               int policy = ACE_SCHED_FIFO);
 
-  /// The destructor
   ~TAO_Multi_Priority_Mapping () override = default;
 
   CORBA::Boolean

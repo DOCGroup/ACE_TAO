@@ -1,8 +1,6 @@
 /**
- *  @file    WstringDef_i.h
- *
- *  WstringDef servant class.
- *
+ *  @file WstringDef_i.h
+ *  @brief WstringDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

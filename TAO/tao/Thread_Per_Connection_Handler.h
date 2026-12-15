@@ -1,13 +1,11 @@
-//=============================================================================
 /**
  *  @file Thread_Per_Connection_Handler.h
  *
- *  Definition of a connection handler for the thread-per-connection
+ *  @brief Definition of a connection handler for the thread-per-connection
  *  strategy.
  *
  *  @author  Balachandran Natarajan <bala@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_THREAD_PER_CONNECTION_HANDLER_H
 #define TAO_THREAD_PER_CONNECTION_HANDLER_H

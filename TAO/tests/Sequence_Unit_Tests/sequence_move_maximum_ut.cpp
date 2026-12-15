@@ -1,6 +1,5 @@
 /**
  * @file
- *
  * @brief Test that moving sequences preserves their maximum value.
  */
 #include "mock_array.hpp"

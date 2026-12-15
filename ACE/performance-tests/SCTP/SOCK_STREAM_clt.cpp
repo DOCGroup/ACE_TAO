@@ -67,7 +67,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR **argv){
     return 1;
   }
 
-
   // Create the address that we want the client to connect to
   ACE_INET_Addr serverAddr(Options_Manager::server_port,
                            Options_Manager::server_host);

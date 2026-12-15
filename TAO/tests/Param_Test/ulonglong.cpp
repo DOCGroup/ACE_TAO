@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    ulonglong.cpp
- *
- *  tests 64 bit longs
- *
+ *  @file ulonglong.cpp
+ *  @brief tests 64 bit longs
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "helper.h"
 #include "ulonglong.h"

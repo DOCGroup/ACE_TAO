@@ -14,7 +14,6 @@ class Factory
   : public virtual POA_PortableGroup::GenericFactory
 {
 public:
-  /// Constructor
   Factory ();
   /// creates a Test::Simple servant reference.
   /// This reference is then passed as a FactoryInfos property

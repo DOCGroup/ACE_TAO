@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file     Acceptor_Impl.cpp
- *
+ *  @file Acceptor_Impl.cpp
  *  @author  Carlos O'Ryan <coryan@uci.edu>  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_ACCEPTOR_IMPL_CPP
 #define TAO_ACCEPTOR_IMPL_CPP
@@ -212,7 +208,6 @@ TAO_Accept_Strategy<SVC_HANDLER, ACE_PEER_ACCEPTOR_2>::accept_svc_handler (SVC_H
 
   return result;
 }
-
 
 /////////////////////////////////////////////////////////////////////
 

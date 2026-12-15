@@ -1,6 +1,5 @@
 /**
- *  @file    ServerRequestInterceptor_Factory_Impl.h
- *
+ *  @file ServerRequestInterceptor_Factory_Impl.h
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

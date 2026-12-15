@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    ctor.h
+ *  @file ctor.h
  *
- *  Visitor for Exceptions.
+ *  @brief Visitor for Exceptions.
  *  For code generation for the special constructor for exceptions
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_EXCEPTION_CTOR_H_
 #define _BE_VISITOR_EXCEPTION_CTOR_H_

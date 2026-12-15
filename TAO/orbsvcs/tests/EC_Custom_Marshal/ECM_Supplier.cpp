@@ -26,8 +26,6 @@ ECMS_Driver::ECMS_Driver ()
 {
 }
 
-// ****************************************************************
-
 int
 ECMS_Driver::run (int argc, ACE_TCHAR* argv[])
 {

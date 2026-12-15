@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Future_Set.h
- *
+ *  @file Future_Set.h
  *  @author John Tucker <jtucker@infoglide.com>
  */
-//=============================================================================
 
 #ifndef ACE_FUTURE_SET_H
 #define ACE_FUTURE_SET_H
@@ -48,11 +45,10 @@ public:
   ACE_Future_Set &operator= (ACE_Future_Set const &) = delete;
   ACE_Future_Set &operator= (ACE_Future_Set &&) = delete;
 
-  /// Destructor.
   ~ACE_Future_Set ();
 
   /**
-   * Return 1 if their are no ACE_Future objects left on its queue and
+   * Return 1 if there are no ACE_Future objects left on its queue and
    * 0 otherwise.
    *
    * When an ACE_Future_Set has no ACE_Future>subjects to observe it is
@@ -73,10 +69,8 @@ public:
   int insert (ACE_Future<T> &future);
 
   /**
-   * Wait up to @a tv time to get the @a value.  Note that @a tv must be
-   * specified in absolute time rather than relative time.); get the
-   * next ACE_Future that is readable.  If @a tv = 0, the will block
-   * forever.
+   * Wait for the next readable ACE_Future. If @a tv is nullptr, block
+   * indefinitely.
    *
    * If a readable future becomes available, then the input
    * ACE_Future object param will be assigned with it and 1 will
@@ -86,6 +80,8 @@ public:
    * When a readable ACE_Future object is retrieved via the
    * ACE_Future_Set::next_readable() method, the ACE_Future_Set will
    * remove that ACE_Future object from its list of subjects.
+   *
+   * @note @a tv must specify an absolute time rather than a relative time.
    */
   int next_readable (ACE_Future<T> &result,
                      ACE_Time_Value *tv = nullptr);

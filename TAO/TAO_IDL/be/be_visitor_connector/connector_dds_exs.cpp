@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    connector_dds_exs.cpp
- *
- *  Visitor generating code for Connectors in the exec impl source.
- *
+ *  @file connector_dds_exs.cpp
+ *  @brief Visitor generating code for Connectors in the exec impl source.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "connector.h"
 #include "ast_typedef.h"

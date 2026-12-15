@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Wait_On_Read.h
- *
+ *  @file Wait_On_Read.h
  *  @author  Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_WAIT_ON_READ_H
 #define TAO_WAIT_ON_READ_H
@@ -30,7 +27,6 @@ public:
   /// Constructor.
   explicit TAO_Wait_On_Read (TAO_Transport *transport);
 
-  /// Destructor.
   ~TAO_Wait_On_Read () override = default;
 
   /// @copydoc TAO_Wait_Strategy::sending_request()

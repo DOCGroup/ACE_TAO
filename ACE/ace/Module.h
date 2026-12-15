@@ -1,10 +1,7 @@
-//==========================================================================
 /**
- *  @file    Module.h
- *
+ *  @file Module.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//==========================================================================
 
 #ifndef ACE_MODULE_H
 #define ACE_MODULE_H

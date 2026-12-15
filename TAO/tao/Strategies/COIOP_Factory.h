@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   COIOP_Factory.h
- *
+ *  @file COIOP_Factory.h
  *  @author  Johnny Willemsen <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
 
 #ifndef TAO_COIOP_FACTORY_H
 #define TAO_COIOP_FACTORY_H
@@ -33,10 +29,8 @@ class TAO_Strategies_Export TAO_COIOP_Protocol_Factory
   : public TAO_Protocol_Factory
 {
 public:
-  /// Constructor.
   TAO_COIOP_Protocol_Factory ();
 
-  /// Destructor.
   ~TAO_COIOP_Protocol_Factory () override = default;
 
   /// Dynamic linking hook

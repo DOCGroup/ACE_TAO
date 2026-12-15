@@ -1,14 +1,11 @@
-//=============================================================================
 /**
  *
- *  @file    SOCK_SEQPACK_Association.h
- *
+ *  @file SOCK_SEQPACK_Association.h
  *  @author  Patrick J. Lardieri <plardier@atl.lmco.com>
  *  @author  Gaurav Naik, Lockheed Martin ATL
  *  @author  based on SOCK_Stream
  *            by Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_SOCK_SEQPACK_ASSOCIATION_H
 #define ACE_SOCK_SEQPACK_ASSOCIATION_H
@@ -73,15 +70,15 @@ class ACE_Message_Block;
 class ACE_Export ACE_SOCK_SEQPACK_Association : public ACE_SOCK_IO
 {
 public:
-  // Initialization and termination methods.
-  /// Constructor.
+  /// @name Initialization and termination
+  /// @{
   ACE_SOCK_SEQPACK_Association ();
 
   /// Constructor (sets the underlying ACE_HANDLE with <h>).
   ACE_SOCK_SEQPACK_Association (ACE_HANDLE h);
 
-  /// Destructor.
   ~ACE_SOCK_SEQPACK_Association ();
+  /// @}
 
   /**
    * Return local endpoint addresses in the referenced array of
@@ -101,7 +98,8 @@ public:
    */
   int get_remote_addrs (ACE_INET_Addr *addrs, size_t &size) const;
 
-  // = I/O functions.
+  /// @name Data transfer
+  /// @{
 
   /// Try to recv exactly @a len bytes into @a buf from the connected socket.
   ssize_t recv_n (void *buf,
@@ -147,6 +145,7 @@ public:
                    int iovcnt,
                    ACE_Time_Value const *timeout = nullptr,
                    size_t *bytes_transferred = nullptr) const;
+  /// @}
 
   // = Send/receive ``urgent'' data (see TCP specs...).
   ssize_t send_urg (void const *ptr,
@@ -157,7 +156,8 @@ public:
                     size_t len = sizeof (char),
                     ACE_Time_Value const *timeout = nullptr) const;
 
-  // = Selectively close endpoints.
+  /// @name Endpoint shutdown
+  /// @{
   /// Close down the reader.
   int close_reader ();
 
@@ -175,8 +175,9 @@ public:
    * in draft-ietf-tsvwg-sctpsocket-09 7.1.4.
    */
   int abort ();
+  /// @}
 
-  // = Meta-type info
+  /// Peer address type.
   using PEER_ADDR = ACE_Multihomed_INET_Addr;
 
   /// Dump the state of an object.

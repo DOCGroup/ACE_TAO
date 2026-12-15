@@ -18,13 +18,10 @@
 #include "ace/Reactor.h"
 
 
-//***************************************************************//
 extern "C" void handler (int)
 {
   ACE_Service_Config::reconfig_occurred (1);
 }
-
-//***************************************************************//
 
 Activity::Activity ()
   :builder_ (0),

@@ -1,8 +1,8 @@
 #include "TestCaseC.h"
 
 /**
-* This test does not run - successful compile and link == successful test.
-*/
+ * This test exercises generated slice allocation, duplication, and free APIs.
+ */
 int
 ACE_TMAIN(int, ACE_TCHAR *[])
 {

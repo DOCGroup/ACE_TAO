@@ -11,6 +11,7 @@ DllOrb::DllOrb ()
 {
 }
 
+// Keep the out-of-line destructor symbol for the exported service class.
 DllOrb::~DllOrb () = default;
 
 int

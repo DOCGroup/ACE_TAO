@@ -1,18 +1,11 @@
-
-//=============================================================================
 /**
- *  @file     address.cpp
+ *  @file address.cpp
  *
- *  The Vb class is an encapsulation of the snmp variable binding.
- * This module contains the class definition for the variable binding (VB)
- * class. The VB class is an encapsulation of a SNMP VB. A VB object is
- * composed of one SNMP++ Oid and one SMI value. The Vb class utilizes Oid
- * objects and thus requires the Oid class. To use this class,
- * set oid, value then call valid() to be sure object was constructed correctly.
+ * @brief This module implements the Address class and its concrete network address
+ * types used by ASNMP.
  *
  *  @author Peter E MellquistMichael R MacFaden  mrm@cisco.com - rework & ACE port
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996
@@ -39,16 +32,12 @@
 #include "ace/OS_NS_ctype.h"
 #include "ace/OS_Memory.h"
 
-//=================================================================
 //======== Abstract Address Class Implementation ==================
-//=================================================================
 
 // allow destruction of derived classes
 Address::~Address() = default;
 
-
-//-----------------------------------------------------------------
-// is the address object valid?
+/// Return whether the address object is valid.
 int Address::valid() const
 {
   return valid_flag;
@@ -70,7 +59,6 @@ void Address::trim_white_space( char * ptr)
 }
 
 //TM: this is not used nor needed, remove?
-//-----[ element access ]----------------------------------------------
 unsigned char& Address::operator[]( const int position)
 {
   if ( position < MAX_ADDR_SZ)
@@ -204,12 +192,6 @@ bool operator<=( Address const &lhs,char const *rhs)
     return false;
 }
 
-
-//=====================================================================
-//============ IPAddress Implementation ===============================
-//=====================================================================
-
-//-----------[ syntax type ]----------------------------------------------
 SmiUINT32 IpAddress::get_syntax()
 {
   return sNMP_SYNTAX_IPADDR;
@@ -330,7 +312,6 @@ int IpAddress::is_private() const
   return 0;
 }
 
-
 // convert address into octet string format in network byte order
 void IpAddress::to_octet(OctetStr& octet) const
 {
@@ -347,7 +328,6 @@ int IpAddress::is_broadcast() const
   return 0;
 }
 
-//-----[ IP Address general = operator ]-------------------------------
 SnmpSyntax& IpAddress::operator=( SnmpSyntax &val)
 {
   // protect against assignment from itself
@@ -604,7 +584,6 @@ char const * IpAddress::to_string()
   return (char *)output_buffer;
 }
 
-//----[ IP address format output ]------------------------------------
 void IpAddress::format_output()
 {
   // if valid format else null it
@@ -615,13 +594,11 @@ void IpAddress::format_output()
     output_buffer[0] = 0;
 }
 
-//------[ return the type ]----------------------------------
 addr_type IpAddress::get_type() const
 {
   return type_ip;
 }
 
-//-----------------------------------------------------------------
 // logically and two IPaddresses and
 // return the new one
 void IpAddress::mask( IpAddress const& ipaddr)
@@ -636,9 +613,7 @@ void IpAddress::mask( IpAddress const& ipaddr)
 
 }
 
-//=======================================================================
 //========== DNS Iterator Implementation ================================
-//=======================================================================
 
 
 Address_Iter::Address_Iter (char const *hostname)
@@ -710,9 +685,7 @@ int Address_Iter::query_dns(char const *hostname)
   return loc_errno;
 }
 
-//=======================================================================
 //========== Udp Address Implementation =================================
-//=======================================================================
 
 //-----------[ syntax type ]----------------------------------------------
 SmiUINT32 UdpAddress::get_syntax()
@@ -894,7 +867,6 @@ SnmpSyntax *UdpAddress::clone() const
   return (SnmpSyntax *) new UdpAddress(*this);
 }
 
-//--------[ set the port number ]---------------------------------------
 void UdpAddress::set_port( const unsigned short p)
 {
   unsigned short port_nbo = htons(p);
@@ -902,7 +874,6 @@ void UdpAddress::set_port( const unsigned short p)
   format_output();
 }
 
-//---------[ get the port number ]--------------------------------------
 unsigned short UdpAddress::get_port() const
 {
   if (valid_flag) {
@@ -914,7 +885,6 @@ unsigned short UdpAddress::get_port() const
     return 0;                   // don't use uninitialized memory
 }
 
-//------[ return the type ]--------------------------------------------
 addr_type UdpAddress::get_type() const
 {
   return type_udp;
@@ -943,11 +913,6 @@ void UdpAddress::format_output()
   else
     output_buffer[0] = 0;
 }
-
-
-//=======================================================================
-//=========== Netbios Address Implementation ============================
-//=======================================================================
 
 void NetbiosAddress::format_output()
 {
@@ -1250,7 +1215,6 @@ IpxAddress& IpxAddress::operator=( IpxAddress const &ipxaddress)
   return *this;
 }
 
-
 // create a new instance of this Value
 SnmpSyntax *IpxAddress::clone() const
 {
@@ -1289,7 +1253,6 @@ int IpxAddress::parse_address( char const *inaddr)
   char temp[30];    // don't destroy original
   char unsigned *tmp;
   size_t z, tmplen;
-
 
   // save the orginal source
   if (!inaddr || (ACE_OS::strlen( inaddr) >(sizeof(temp)-1))) return 0;
@@ -1409,8 +1372,6 @@ char const * IpxAddress::to_string()
   return (char *)output_buffer;
 }
 
-
-//----[ IPX address format output ]-------------------------------------
 void IpxAddress::format_output()
 {
   if ( valid_flag)
@@ -1424,7 +1385,6 @@ void IpxAddress::format_output()
   else
     output_buffer[0] = 0;
 }
-
 
 // get the host id portion of an ipx address
 int IpxAddress::get_hostid( MacAddress& mac)
@@ -1448,8 +1408,6 @@ int IpxAddress::get_hostid( MacAddress& mac)
       return 0;
 }
 
-
-//------[ return the type ]----------------------------------
 addr_type IpxAddress::get_type() const
 {
   return type_ipx;
@@ -1657,15 +1615,12 @@ int IpxSockAddress::parse_address( char const *inaddr)
    return IpxAddress::parse_address( buffer);
 }
 
-
-//-------------[ set the socket number ]----------------------------------
 void IpxSockAddress::set_socket( const unsigned short s)
 {
   unsigned short sock_nbo = htons(s);
   ACE_OS::memcpy(&address_buffer[IPXLEN], &sock_nbo, 2);
 }
 
-//--------------[ get the socket number ]---------------------------------
 unsigned short IpxSockAddress::get_socket() const
 {
   if (valid_flag)
@@ -1678,7 +1633,6 @@ unsigned short IpxSockAddress::get_socket() const
     return 0; // don't use uninitialized memory
 }
 
-//------[ return the type ]----------------------------------------------
 addr_type IpxSockAddress::get_type() const
 {
   return type_ipxsock;
@@ -1751,7 +1705,6 @@ MacAddress::MacAddress( GenAddress const &genaddr)
 //-----[ destructor ]--------------------------------------------------
 MacAddress::~MacAddress() = default;
 
-//---------[ MacAddress clone ]-------------------------------------------
 SnmpSyntax *MacAddress::clone() const
 {
   return (SnmpSyntax *) new MacAddress(*this);
@@ -1771,8 +1724,6 @@ MacAddress& MacAddress::operator=( MacAddress const &macaddress)
   return *this;
 }
 
-
-//-----[ MAC Address general = operator ]---------------------------------
 SnmpSyntax& MacAddress::operator=( SnmpSyntax &val)
 {
   // protect against assignment from itself
@@ -1814,7 +1765,6 @@ int MacAddress::parse_address( char const *inaddr)
   char temp[MAXHOSTNAMELEN +1];    // don't destroy original
   char unsigned *tmp;
   size_t z;
-
 
   // save the orginal source
   if ( !inaddr || (ACE_OS::strlen( inaddr) > 30)) return 0;
@@ -1888,7 +1838,6 @@ char const * MacAddress::to_string()
   return (char *)output_buffer;
 }
 
-//----[ MAC address format output ]---------------------------------
 void MacAddress::format_output()
 {
   if ( valid_flag)
@@ -1899,7 +1848,6 @@ void MacAddress::format_output()
     output_buffer[0] = 0;
 }
 
-//------[ return the type ]----------------------------------
 addr_type MacAddress::get_type() const
 {
   return type_mac;
@@ -1918,9 +1866,7 @@ void MacAddress::to_octet(OctetStr& octet) const
    octet.set_data( smival.value.string.ptr, smival.value.string.len);
 }
 
-//========================================================================
 //========== Generic Address Implementation ==============================
-//========================================================================
 
 //-----------[ get the syntax]----------------------------------------------
 SmiUINT32 GenAddress::get_syntax()
@@ -2114,7 +2060,6 @@ SnmpSyntax& GenAddress::operator=( SnmpSyntax &val)
 
   if (val.valid())  {
     switch ( val.get_syntax() ) {
-      //-----[ ip address case ]-------------
       // BOK: this case shouldn't be needed since there is an explicit
       // GenAddr=Address assignment that will override this assignment.
       // Left here for posterity.
@@ -2194,7 +2139,6 @@ SnmpSyntax& GenAddress::operator=( SnmpSyntax &val)
   format_output();
   return *this;
 }
-
 
 // redefined parse address for macs
 // TODO: Add netbios, appletalk, and decnet addresses here
@@ -2324,7 +2268,6 @@ void GenAddress::format_output()
   output_buffer[0] = '\0';
 }
 
-//------[ return the type ]----------------------------------
 addr_type GenAddress::get_type() const
 {
   if (!valid())
@@ -2341,10 +2284,6 @@ void GenAddress::to_octet(OctetStr& octet) const
 
   address->to_octet(octet);
 }
-
-//------------------------------------------------------------------------
-//---------[ DecNet Address Class ]---------------------------------------
-//------------------------------------------------------------------------
 
 DecNetAddress::DecNetAddress( char const *inaddr): Address()
 {

@@ -200,7 +200,6 @@ TAO_FTEC_Event_Channel_Impl::factory()
   return static_cast<TAO_FTEC_Basic_Factory*> (TAO_EC_Event_Channel_Base::factory());
 }
 
-
 /// Start the internal threads (if any), etc.
 /// After this call the EC can be used.
 void
@@ -218,8 +217,6 @@ TAO_FTEC_Event_Channel_Impl::activate_object (
   consumer_admin()->activate(consumer_admin_oid);
 }
 
-
-// = The RtecEventChannelAdmin::EventChannel methods...
 /// The default implementation is:
 ///    this->consumer_admin ()->_this ();
 RtecEventChannelAdmin::ConsumerAdmin_ptr
@@ -229,7 +226,6 @@ TAO_FTEC_Event_Channel_Impl::for_consumers ()
   obj = IOGR_Maker::instance()->forge_iogr(obj.in());
   return RtecEventChannelAdmin::ConsumerAdmin::_narrow(obj.in());
 }
-
 
 /// The default implementation is:
 ///    this->supplier_admin ()->_this ();

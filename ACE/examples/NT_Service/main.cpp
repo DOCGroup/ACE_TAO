@@ -1,16 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    main.cpp
+ *  @file main.cpp
  *
- *  This is the main program - it just hands control off to the
+ *  @brief This is the main program - it just hands control off to the
  *  process instance to figure out what to do.  This program only
  *  runs on Win32.
  *
  *  @author Gonzalo Diethelm <gonzo@cs.wustl.edu> and Steve Huston <shuston@riverace.com>
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 #include "ace/Init_ACE.h"

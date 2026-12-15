@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    FT_FaultEventDescriptor.cpp
+ *  @file FT_FaultEventDescriptor.cpp
  *
- *  This file is part of TAO's implementation of Fault Tolerant CORBA.
+ *  @brief This file is part of TAO's implementation of Fault Tolerant CORBA.
  *  This file provides the implementation of the
  *  TAO::FT_FaultEventDescriptor structure.  The
  *  TAO::FT_FaultEventDescriptor is a helper type used during
@@ -10,7 +9,6 @@
  *
  *  @author Steve Totten <totten_s@ociweb.com>
  */
-//=============================================================================
 
 #include "orbsvcs/Log_Macros.h"
 #include "FT_FaultEventDescriptor.h"
@@ -19,7 +17,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Default constructor.
 TAO::FT_FaultEventDescriptor::FT_FaultEventDescriptor ()
   : all_at_location_failed (0)
   , all_of_type_at_location_failed (0)

@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    Scheduling_Service.h
+ *  @file Scheduling_Service.h
  *
- *    This class implements the functionality of a Scheduling Service in
+ *    @brief This class implements the functionality of a Scheduling Service in
  *    a stand-alone process.
  *
  *  @author   Chris Gill (cdgill@cs.wustl.edu) Based on the original
@@ -11,8 +10,6 @@
  *  @author  and on the Naming Service program implementation by Marina Spivak
  *  (marina@cs.wustl.edu) and Nagarajan Surendran (naga@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_SCHEDULING_SERVICE_H
 #define TAO_SCHEDULING_SERVICE_H

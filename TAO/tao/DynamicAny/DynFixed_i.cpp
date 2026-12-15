@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    DynFixed_i.cpp
- *
+ *  @file DynFixed_i.cpp
  *  @author Johnny Willemsen <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
 #include "tao/AnyTypeCode/TypeCode.h"
 #include "tao/AnyTypeCode/Any_Unknown_IDL_Type.h"
 #include "tao/AnyTypeCode/AnyTypeCode_methods.h"

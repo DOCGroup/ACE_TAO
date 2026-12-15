@@ -1,7 +1,7 @@
 /**
- * @file   Current_Test.idl
+ * @file Current_Test.idl
  *
- * Simple IDL file to test TAO::TranspotCurrent
+ * @brief Simple IDL file to test TAO::TranspotCurrent
  * support.
  *
  * @author  Iliyan Jeliazkov <iliyan@ociweb.com>

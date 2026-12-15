@@ -1,8 +1,6 @@
-//=============================================================================
 /**
- *  @file   LogActivator.h
+ *  @file LogActivator.h
  */
-//=============================================================================
 
 #ifndef TAO_TLS_LOGACTIVATOR_H
 #define TAO_TLS_LOGACTIVATOR_H

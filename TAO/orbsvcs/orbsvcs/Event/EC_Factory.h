@@ -1,6 +1,5 @@
 /**
- *  @file   EC_Factory.h
- *
+ *  @file EC_Factory.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -65,7 +64,6 @@ using TAO_EC_ProxyPushSupplier_Collection = TAO_ESF_Proxy_Collection<TAO_EC_Prox
 class TAO_RTEvent_Serv_Export TAO_EC_Factory : public ACE_Service_Object
 {
 public:
-  /// destructor...
   TAO_EC_Factory ();
   virtual ~TAO_EC_Factory ();
 

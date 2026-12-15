@@ -1,8 +1,6 @@
 /**
- *  @file    os_if.h
- *
- *  sockets local interfaces
- *
+ *  @file os_if.h
+ *  @brief sockets local interfaces
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

@@ -1,12 +1,9 @@
-//=============================================================================
 /**
- *  @file   Hash_LogStore.h
- *
+ *  @file Hash_LogStore.h
  *  @author Matthew Braun <mjb2@cs.wustl.edu>
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  *  @author David A. Hanvey <d.hanvey@qub.ac.uk>
  */
-//=============================================================================
 
 #ifndef TAO_TLS_HASH_LOGSTORE_H
 #define TAO_TLS_HASH_LOGSTORE_H
@@ -41,9 +38,7 @@ public:
   /// Constructor.
   TAO_Hash_LogStore (TAO_LogMgr_i * mgr);
 
-  /// Destructor.
   ~TAO_Hash_LogStore () override;
-
 
   /// Lists all logs created by the log factory.
   DsLogAdmin::LogList *list_logs () override;

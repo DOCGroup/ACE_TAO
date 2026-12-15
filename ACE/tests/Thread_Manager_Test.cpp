@@ -1,7 +1,7 @@
 /**
- *  @file    Thread_Manager_Test.cpp
+ *  @file Thread_Manager_Test.cpp
  *
- *    This program tests the group management mechanisms provided by
+ *    @brief This program tests the group management mechanisms provided by
  *    the @c ACE_Thread_Manager, including the group signal handling,
  *    group suspension and resumption, and cooperative thread
  *    cancellation mechanisms.
@@ -184,7 +184,6 @@ ThrMgr_Task::svc ()
     }
   return 0;
 }
-
 
 // This function tests the task-based record keeping functions.
 static int

@@ -1,28 +1,20 @@
-//=============================================================================
 /**
- *  @file    operation.h
- *
- *  Visitor for generating code for IDL operations in client stubs
- *
+ *  @file operation.h
+ *  @brief Visitor for generating code for IDL operations in client stubs
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_OPERATION_OPERATION_H_
 #define _BE_VISITOR_OPERATION_OPERATION_H_
 
 #include <string>
 
-// ************************************************************
 // Generic Operation visitor with some helper methods
-// ************************************************************
 
 /**
  * @class be_visitor_operation
  *
- * @brief be_visitor_operation
- *
- * This is a base helper visitor for operation node
+ * @brief This is a base helper visitor for operation node
  */
 class be_visitor_operation : public be_visitor_scope
 {

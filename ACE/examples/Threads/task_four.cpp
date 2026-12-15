@@ -46,10 +46,12 @@ public:
                 size_t n_tasks,
                 size_t n_threads,
                 size_t n_iterations);
+  /// Creates n_tasks and waits for them to finish.
   int svc () override;
   // creats <n_tasks> and wait for them to finish
 
 private:
+  /// Number of tasks to start.
   size_t n_tasks_;
   /// Number of threads per task.
   size_t n_threads_;
@@ -66,7 +68,7 @@ public:
   int svc () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
-  // Does a small work...
+  /// Performs a small amount of work when activated.
   int open (void * = nullptr) override;
   //FUZZ: enable check_for_lack_ACE_OS
 

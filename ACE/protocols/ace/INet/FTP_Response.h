@@ -1,6 +1,5 @@
 /**
  * @file FTP_Response.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

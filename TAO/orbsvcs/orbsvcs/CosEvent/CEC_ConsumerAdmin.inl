@@ -14,15 +14,11 @@ TAO_CEC_ConsumerAdmin::
   this->pull_admin_.for_each (worker);
 }
 
-// ****************************************************************
-
 ACE_INLINE
 TAO_CEC_Propagate_Event_Push::TAO_CEC_Propagate_Event_Push (CORBA::Any const& event)
   :  event_ (event)
 {
 }
-
-// ****************************************************************
 
 ACE_INLINE
 TAO_CEC_Propagate_Event_Pull::TAO_CEC_Propagate_Event_Pull (CORBA::Any const& event)

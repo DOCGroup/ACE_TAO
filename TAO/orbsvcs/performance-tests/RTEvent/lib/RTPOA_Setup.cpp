@@ -1,6 +1,5 @@
 /**
  * @file RTPOA_Setup.cpp
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 

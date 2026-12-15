@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    PG_Properties_Encoder.cpp
+ *  @file PG_Properties_Encoder.cpp
  *
- *  This file implements classes to help manage the Properties
+ *  @brief This file implements classes to help manage the Properties
  *  defined in the Portable Object Group.
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 #include "orbsvcs/PortableGroup/PG_Properties_Encoder.h"
 
 #if ! defined (__ACE_INLINE__)

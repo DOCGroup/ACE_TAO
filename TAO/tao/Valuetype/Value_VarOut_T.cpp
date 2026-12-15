@@ -120,8 +120,6 @@ TAO_Value_Var_T<T>::ptr () const
   return this->ptr_;
 }
 
-// *************************************************************
-
 template <typename T>
 TAO_Value_Out_T<T>::TAO_Value_Out_T (T *& p)
   : ptr_ (p)

@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    typedef.h
- *
- *  Visitors for generation of code for Typedef
- *
+ *  @file typedef.h
+ *  @brief Visitors for generation of code for Typedef
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "be_array.h"
 #include "be_enum.h"

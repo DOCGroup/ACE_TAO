@@ -4,7 +4,7 @@
 # @file make_release.py
 # @author William R. Otte <wotte@dre.vanderbilt.edu>
 #
-# Packaging script for ACE/TAO
+# @brief Packaging script for ACE/TAO
 #
 # Requires Python 3.4+
 

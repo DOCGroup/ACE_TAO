@@ -1,19 +1,10 @@
-
-//=============================================================================
 /**
- *  @file    invoke_cs.cpp
- *
- *  Visitor generating the code that passes arguments to the CDR operators
- *
+ *  @file invoke_cs.cpp
+ *  @brief Visitor generating the code that passes arguments to the CDR operators
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "argument.h"
-
-// ****************************************************************************
-// visitor for arguments passing to the CDR operators.
-// ****************************************************************************
 
 be_visitor_args_invoke_cs::
 be_visitor_args_invoke_cs (be_visitor_context *ctx)

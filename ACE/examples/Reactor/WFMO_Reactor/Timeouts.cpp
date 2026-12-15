@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    Timeouts.cpp
+ *  @file Timeouts.cpp
  *
- *  This example application shows how to write Reactor event
+ *  @brief This example application shows how to write Reactor event
  *  loops that handle events for some fixed amount of time.
  *
  *  Run this example (without arguments) to see the timers
@@ -12,8 +11,6 @@
  *
  *  @author Tim Harrison Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "ace/Reactor.h"
 #include "ace/Service_Config.h"

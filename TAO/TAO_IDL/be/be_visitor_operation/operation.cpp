@@ -1,21 +1,14 @@
-
-//=============================================================================
 /**
- *  @file    operation.cpp
- *
- *  Visitor generating code for Operation in the stubs file.
- *
+ *  @file operation.cpp
+ *  @brief Visitor generating code for Operation in the stubs file.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "operation.h"
 
 #include <string>
 
-// ************************************************************
 // Generic Operation visitor
-// ************************************************************
 
 be_visitor_operation::be_visitor_operation (be_visitor_context *ctx)
   : be_visitor_scope (ctx)

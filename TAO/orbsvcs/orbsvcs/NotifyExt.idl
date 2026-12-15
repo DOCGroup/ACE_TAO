@@ -1,8 +1,6 @@
 /**
  * @file NotifyExt.idl
- *
  * @brief Additional interfaces for QoS properties to Notify.
- *
  * @author Pradeep Gore <pradeep@oomworks.com>
  */
 

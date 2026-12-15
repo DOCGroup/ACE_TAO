@@ -2,9 +2,7 @@
 #define guard_testing_string_traits_hpp
 /**
  * @file
- *
  * @brief Specialize the string traits so they can be used in testing.
- *
  * @author Carlos O'Ryan
  */
 

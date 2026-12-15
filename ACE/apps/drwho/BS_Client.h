@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    BS_Client.h
- *
+ *  @file BS_Client.h
  *  @author Douglas C. Schmidt
  */
-//=============================================================================
-
 
 #ifndef _BS_CLIENT_H
 #define _BS_CLIENT_H
@@ -20,8 +16,6 @@
 class BS_Client : public Binary_Search
 {
 public:
-  // = Initialization.
-  /// Constructor.
   BS_Client ();
 
   /**

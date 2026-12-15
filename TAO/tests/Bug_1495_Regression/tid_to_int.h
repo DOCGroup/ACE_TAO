@@ -1,7 +1,7 @@
 /**
  * @file tid_to_int.h
  *
- * Convert an ACE_thread_t to an integer in a way that doesn't rely
+ * @brief Convert an ACE_thread_t to an integer in a way that doesn't rely
  * heavily on platform-specific configuration.
  *
  * @author Ossama Othman

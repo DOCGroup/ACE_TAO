@@ -551,7 +551,6 @@ Client::init_orb ()
   ACE_DEBUG ((LM_DEBUG,
               "I'm thread %t\n"));
 
-
   // Convert the argv vector into a string.
   ACE_ARGV tmp_args (this->argv_);
   ACE_TCHAR tmp_buf[BUFSIZ];

@@ -1,5 +1,5 @@
-// Listens to multicast address.  After first message received, will
-// listen for 5 more seconds.  Prints Mbits/sec received from client.
+/// Listens to a multicast address. After the first message, it listens for
+/// five more seconds and prints Mbits/sec received from the client.
 
 #include "ace/OS_main.h"
 #include "ace/OS_NS_unistd.h"
@@ -18,19 +18,16 @@ static ACE_TCHAR const *INTERFACE = nullptr;
 static const char *MCAST_ADDR = ACE_DEFAULT_MULTICAST_ADDR;
 static const u_short UDP_PORT = ACE_DEFAULT_MULTICAST_PORT;
 
+/// Handles both multicast and stdin events.
 class Handler : public ACE_Event_Handler
 {
-  // = TITLE
-  //     Handle both multicast and stdin events.
 public:
   Handler (u_short udp_port,
            char const *ip_addr,
            ACE_TCHAR const *a_interface,
            ACE_Reactor & );
-  // Constructor.
 
   ~Handler () override;
-  // Destructor.
 
   // Event demuxer hooks.
   int handle_input (ACE_HANDLE) override;
@@ -39,11 +36,11 @@ public:
   ACE_HANDLE get_handle () const override;
 
 private:
+  /// Multicast wrapper.
   ACE_SOCK_Dgram_Mcast mcast_;
-  // Multicast wrapper.
 
+  /// Address to multicast to.
   ACE_INET_Addr sockmc_addr_;
-  // Address to multicast to.
 };
 
 ACE_HANDLE

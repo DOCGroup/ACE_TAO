@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Default_Thread_Lane_Resources_Manager.h
- *
+ *  @file Default_Thread_Lane_Resources_Manager.h
  *  @author  Irfan Pyarali
  */
-// ===================================================================
 
 #ifndef TAO_DEFAULT_THREAD_LANE_RESOURCES_MANAGER_H
 #define TAO_DEFAULT_THREAD_LANE_RESOURCES_MANAGER_H
@@ -36,7 +33,6 @@ public:
   /// Constructor.
   TAO_Default_Thread_Lane_Resources_Manager (TAO_ORB_Core &orb_core);
 
-  /// Destructor.
   ~TAO_Default_Thread_Lane_Resources_Manager () override;
 
   /// Finalize resources.

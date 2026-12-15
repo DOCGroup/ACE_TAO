@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    server.cpp
- *
- *  Implementation of the server running the Timeout object.
- *
+ *  @file server.cpp
+ *  @brief Implementation of the server running the Timeout object.
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
-
 
 #include "timeout_client.h"
 #include "tao/debug.h"

@@ -1,12 +1,9 @@
-//=============================================================================
 /**
- *  @file   OS_NS_sys_select.h
- *
+ *  @file OS_NS_sys_select.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Jesper S. M|ller<stophph@diku.dk>
  *  @author and a cast of thousands...
  */
-//=============================================================================
 
 #ifndef ACE_OS_NS_SYS_SELECT_H
 # define ACE_OS_NS_SYS_SELECT_H

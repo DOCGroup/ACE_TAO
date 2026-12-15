@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    bd_array_seq.h
- *
- *   Tests bounded array sequence
- *
+ *  @file bd_array_seq.h
+ *   @brief Tests bounded array sequence
  *  @author   Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_BOUNDED_ARRAY_SEQUENCE_H
 #define PARAM_TEST_BOUNDED_ARRAY_SEQUENCE_H
@@ -20,7 +14,6 @@
 class Test_Bounded_Array_Sequence
 {
 public:
-  /// ctor
   Test_Bounded_Array_Sequence ();
 
   /// dtor

@@ -1,6 +1,5 @@
 /**
- *  @file   Kokyu_defs.h
- *
+ *  @file Kokyu_defs.h
  *  @author Venkita Subramonian (venkita@cs.wustl.edu)
  */
 
@@ -131,9 +130,7 @@ namespace Kokyu
 
     void destroy ();
   protected:
-    /// Destructor
-    // only inheritance is possible and object should be on heap,
-    // since object could be handed over to a different thread.
+    /// Commands are heap allocated because they can be handed to another thread.
     virtual ~Dispatch_Command ();
 
   private:
@@ -169,7 +166,7 @@ namespace Kokyu
 
     DSRT_ConfigInfo ();
   };
-} //end of namespace
+}
 
 //to satisfy ACE_Array<ConfigInfo>
 ACE_INLINE bool operator != (Kokyu::ConfigInfo const& lhs, Kokyu::ConfigInfo const& rhs);
