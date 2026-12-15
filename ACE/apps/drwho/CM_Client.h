@@ -27,13 +27,13 @@ public:
   CM_Client ();
 
   /// Destructor.
-  virtual ~CM_Client ();
+  ~CM_Client () override;
 
-  virtual int mux (char *packet, int &packet_length)   = 0;
-  virtual int demux (char *packet, int &packet_length) = 0;
-  virtual int open (short port_number);
-  virtual int receive (int timeout = 0);
-  virtual int send ();
+  int mux (char *packet, int &packet_length) override   = 0;
+  int demux (char *packet, int &packet_length) override = 0;
+  int open (short port_number) override;
+  int receive (int timeout = 0) override;
+  int send () override;
 
 private:
   ACE_Handle_Set read_fd_;

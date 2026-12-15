@@ -22,7 +22,7 @@ public:
                 CORBA::ULong request_pass_count);
 
   /// Return the number assigned to this object.
-  virtual CORBA::Short collocated_call ();
+  CORBA::Short collocated_call () override;
 
 private:
   /// Id of this instance.

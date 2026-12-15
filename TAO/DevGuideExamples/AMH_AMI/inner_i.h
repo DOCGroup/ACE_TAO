@@ -21,7 +21,7 @@ public:
   Inner_i (int d);
 
   // will either return a string after a brief delay, or crash
-  virtual char * answer (const char *question);
+  char * answer (const char *question) override;
 
 private:
   int divisor_;

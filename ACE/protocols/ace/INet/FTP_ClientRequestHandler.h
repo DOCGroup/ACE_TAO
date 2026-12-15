@@ -48,7 +48,7 @@ namespace ACE
           {
             public:
               ClientRequestHandler (bool passive_mode = true);
-              virtual ~ClientRequestHandler ();
+              ~ClientRequestHandler () override;
 
               bool uses_passive_mode () const;
 
@@ -58,21 +58,21 @@ namespace ACE
 
               u_short uses_active_port () const;
 
-              virtual Request& request ();
+              Request& request () override;
 
-              virtual Request const& request () const;
+              Request const& request () const override;
 
-              virtual Response& response ();
+              Response& response () override;
 
-              virtual Response const& response () const;
+              Response const& response () const override;
 
               std::ostream& request_stream ();
 
-              virtual std::istream& response_stream ();
+              std::istream& response_stream () override;
 
-              virtual bool is_response_ok () const;
+              bool is_response_ok () const override;
 
-              virtual std::istream& handle_open_request (ACE::INet::URL_Base const& url);
+              std::istream& handle_open_request (ACE::INet::URL_Base const& url) override;
 
               virtual std::istream& handle_get_request (URL const& url, bool binary=true);
 /*
@@ -90,7 +90,7 @@ namespace ACE
               using connection_type = typename Session_T<ACE_SYNCH>::connection_type;
               using stream_type = ACE::IOS::Sock_IOStreamBase<ACE_SYNCH>;
 
-              virtual void on_eof ();
+              void on_eof () override;
 
               class Authentication
                 : public ACE::INet::AuthenticationBase
@@ -100,19 +100,19 @@ namespace ACE
                                     ACE_CString& user,
                                     ACE_CString& pw);
 
-                    virtual ~Authentication ();
+                    ~Authentication () override;
 
-                    virtual ACE_CString const& scheme () const;
+                    ACE_CString const& scheme () const override;
 
-                    virtual ACE_CString const& realm () const;
+                    ACE_CString const& realm () const override;
 
-                    virtual ACE_CString const& user () const;
+                    ACE_CString const& user () const override;
 
-                    virtual void user (ACE_CString const& usr);
+                    void user (ACE_CString const& usr) override;
 
-                    virtual ACE_CString const& password () const;
+                    ACE_CString const& password () const override;
 
-                    virtual void password (ACE_CString const& pw);
+                    void password (ACE_CString const& pw) override;
 
                   private:
                     ACE_CString const& realm_;
@@ -127,7 +127,7 @@ namespace ACE
                     using session_type = Session_T<ACE_SYNCH>;
 
                     SessionHolder ();
-                    virtual ~SessionHolder();
+                    ~SessionHolder() override;
 
                     session_type& operator *();
                     session_type* operator ->();
@@ -141,10 +141,10 @@ namespace ACE
                 {
                   public:
                     SessionFactory ();
-                    virtual ~SessionFactory ();
+                    ~SessionFactory () override;
 
-                    virtual ACE::INet::ConnectionHolder* create_connection (
-                        ACE::INet::ConnectionKey const& key) const;
+                    ACE::INet::ConnectionHolder* create_connection (
+                        ACE::INet::ConnectionKey const& key) const override;
                 };
 
               SessionHolder& session ();

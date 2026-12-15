@@ -15,13 +15,13 @@ public:
   /// Test method.
   CORBA::Long method (CORBA::Long client_id,
                       CORBA::Long iteration,
-                      CORBA::Long_out thread_count);
+                      CORBA::Long_out thread_count) override;
 
   /// Shutdown the server.
-  void shutdown ();
+  void shutdown () override;
 
   /// Our POA.
-  PortableServer::POA_ptr _default_POA ();
+  PortableServer::POA_ptr _default_POA () override;
 
 private:
   /// ORB.

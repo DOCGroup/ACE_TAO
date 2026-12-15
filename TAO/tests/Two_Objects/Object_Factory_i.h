@@ -15,9 +15,9 @@ public:
   Object_Factory_i (CORBA::ORB_ptr orb,
                     CORBA::ULong len);
 
-  Two_Objects_Test::First_ptr create_first ();
+  Two_Objects_Test::First_ptr create_first () override;
 
-  Two_Objects_Test::Second_ptr create_second ();
+  Two_Objects_Test::Second_ptr create_second () override;
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

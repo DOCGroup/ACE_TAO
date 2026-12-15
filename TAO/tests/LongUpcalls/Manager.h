@@ -13,10 +13,10 @@ public:
   // Constructor
 
   // = The skeleton methods
-  virtual void start_workers (CORBA::Short worker_count,
-                              CORBA::Long milliseconds,
-                              Test::Controller_ptr controller);
-  virtual void shutdown ();
+  void start_workers (CORBA::Short worker_count,
+                      CORBA::Long milliseconds,
+                      Test::Controller_ptr controller) override;
+  void shutdown () override;
 
 private:
   /// The ORB used to shut down the application.
@@ -30,7 +30,7 @@ public:
           Test::Controller_ptr controller,
           CORBA::Long milliseconds);
 
-  virtual int svc ();
+  int svc () override;
   // The service method
 
 private:

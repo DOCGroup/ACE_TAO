@@ -32,41 +32,41 @@ public:
 
   ACEXML_Debug_Attribute_Builder (ACEXML_Debug_Attribute_Builder const &rhs);
 
-  virtual ~ACEXML_Debug_Attribute_Builder ();
+  ~ACEXML_Debug_Attribute_Builder () override;
 
   /**
    * Specify the name of the attribute.
    */
-  virtual int setName (ACEXML_Char const *n);
-  virtual ACEXML_Char const *getName ();
+  int setName (ACEXML_Char const *n) override;
+  ACEXML_Char const *getName () override;
 
   /**
    * Set the attribute type.
    */
-  virtual int setAttType (const ATT_TYPE type);
+  int setAttType (const ATT_TYPE type) override;
 
   /**
    * Insert an element for NOTATION or ENUMERATION type attribute.
    */
-  virtual int insertList (ACEXML_Char const *Name);
+  int insertList (ACEXML_Char const *Name) override;
 
   /**
    * Set default attribute declaration.
    */
-  virtual int setDefault (const DEFAULT_DECL def, ACEXML_Char const *value);
+  int setDefault (const DEFAULT_DECL def, ACEXML_Char const *value) override;
 
   /**
    * Check validity of the current attribute definition being built.
    *
    * @retval 0 if the attribute is not a valid combo.
    */
-  virtual int validAttr ();
+  int validAttr () override;
 
 
   /**
    * Dump the content of the attribute definition.
    */
-  virtual void dump ();
+  void dump () override;
 private:
   /// Attribute name.
   ACEXML_String name_;
@@ -115,7 +115,7 @@ class ACEXML_DEBUG_DTD_MANAGER_Export ACEXML_Debug_Attributes_Builder
 public:
   ACEXML_Debug_Attributes_Builder ();
 
-  virtual ~ACEXML_Debug_Attributes_Builder ();
+  ~ACEXML_Debug_Attributes_Builder () override;
 
   /**
    * Set the element name that the attribute builder applies.
@@ -130,7 +130,7 @@ public:
   /**
    * Acquire an Attribute_Builder.
    */
-  virtual ACEXML_Attribute_Def_Builder *getAttribute_Def_Builder ();
+  ACEXML_Attribute_Def_Builder *getAttribute_Def_Builder () override;
 
   /**
    * Add a definition for one attribute.
@@ -141,7 +141,7 @@ public:
   /**
    * Dump the content of the attribute definition.
    */
-  virtual void dump ();
+  void dump () override;
 protected:
   /// The name of the element type these attributes applied.
   ACEXML_String element_name_;

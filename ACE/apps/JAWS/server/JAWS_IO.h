@@ -127,29 +127,29 @@ class JAWS_Synch_IO : public JAWS_IO
 public:
   JAWS_Synch_IO ();
 
-  ~JAWS_Synch_IO ();
+  ~JAWS_Synch_IO () override;
 
-  virtual void handle (ACE_HANDLE h);
-  virtual ACE_HANDLE handle () const;
+  void handle (ACE_HANDLE h) override;
+  ACE_HANDLE handle () const override;
 
-  void read (ACE_Message_Block& mb, int size);
+  void read (ACE_Message_Block& mb, int size) override;
 
   void transmit_file (char const *filename,
                       char const *header,
                       int header_size,
                       char const *trailer,
-                      int trailer_size);
+                      int trailer_size) override;
 
   void receive_file (char const *filename,
                      void *initial_data,
                      int initial_data_length,
-                     int entire_length);
+                     int entire_length) override;
 
   void send_confirmation_message (char const *buffer,
-                                  int length);
+                                  int length) override;
 
   void send_error_message (char const *buffer,
-                           int length);
+                           int length) override;
 
 protected:
   virtual void send_message (char const *buffer,
@@ -171,29 +171,29 @@ class JAWS_Asynch_IO : public JAWS_IO, public ACE_Handler
 public:
   JAWS_Asynch_IO ();
 
-  ~JAWS_Asynch_IO ();
+  ~JAWS_Asynch_IO () override;
 
-  virtual void handle (ACE_HANDLE h) { ACE_Handler::handle (h); };
-  virtual ACE_HANDLE handle () const { return ACE_Handler::handle (); };
+  void handle (ACE_HANDLE h) override { ACE_Handler::handle (h); };
+  ACE_HANDLE handle () const override { return ACE_Handler::handle (); };
 
-  void read (ACE_Message_Block& mb, int size);
+  void read (ACE_Message_Block& mb, int size) override;
 
   void transmit_file (char const *filename,
                       char const *header,
                       int header_size,
                       char const *trailer,
-                      int trailer_size);
+                      int trailer_size) override;
 
   void receive_file (char const *filename,
                      void *initial_data,
                      int initial_data_length,
-                     int entire_length);
+                     int entire_length) override;
 
   void send_confirmation_message (char const *buffer,
-                                  int length);
+                                  int length) override;
 
   void send_error_message (char const *buffer,
-                           int length);
+                           int length) override;
 
 protected:
   enum Message_Types
@@ -208,15 +208,15 @@ protected:
 
   /// This method will be called when an asynchronous read completes on
   /// a stream.
-  virtual void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result);
+  void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result) override;
 
   /// This method will be called when an asynchronous write completes
   /// on a stream.
-  virtual void handle_write_stream (ACE_Asynch_Write_Stream::Result const &result);
+  void handle_write_stream (ACE_Asynch_Write_Stream::Result const &result) override;
 
   /// This method will be called when an asynchronous transmit file
   /// completes.
-  virtual void handle_transmit_file (ACE_Asynch_Transmit_File::Result const &result);
+  void handle_transmit_file (ACE_Asynch_Transmit_File::Result const &result) override;
 };
 
 #endif /* ACE_HAS_WIN32_OVERLAPPED_IO */
@@ -240,29 +240,29 @@ class JAWS_Synch_IO_No_Cache : public JAWS_IO
 public:
   JAWS_Synch_IO_No_Cache ();
 
-  ~JAWS_Synch_IO_No_Cache ();
+  ~JAWS_Synch_IO_No_Cache () override;
 
-  virtual void handle (ACE_HANDLE h);
-  virtual ACE_HANDLE handle () const;
+  void handle (ACE_HANDLE h) override;
+  ACE_HANDLE handle () const override;
 
-  void read (ACE_Message_Block& mb, int size);
+  void read (ACE_Message_Block& mb, int size) override;
 
   void transmit_file (char const *filename,
                       char const *header,
                       int header_size,
                       char const *trailer,
-                      int trailer_size);
+                      int trailer_size) override;
 
   void receive_file (char const *filename,
                      void *initial_data,
                      int initial_data_length,
-                     int entire_length);
+                     int entire_length) override;
 
   void send_confirmation_message (char const *buffer,
-                                  int length);
+                                  int length) override;
 
   void send_error_message (char const *buffer,
-                           int length);
+                           int length) override;
 
 protected:
   virtual void send_message (char const *buffer, int length);

@@ -23,11 +23,11 @@ public:
   Messenger_i(CORBA::ORB_ptr orb);
 
   //Destructor
-  virtual ~Messenger_i();
+  ~Messenger_i() override;
 
-  virtual CORBA::Boolean send_message(const char* user_name,
-                                      const char* subject,
-                                      char*& message);
+  CORBA::Boolean send_message(const char* user_name,
+                              const char* subject,
+                              char*& message) override;
 
 private:
   RTCORBA::Current_var rt_current_;

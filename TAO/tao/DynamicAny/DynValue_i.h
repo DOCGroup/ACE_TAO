@@ -33,7 +33,7 @@ public:
   explicit TAO_DynValue_i (CORBA::Boolean allow_truncation = true);
 
   /// Destructor.
-  ~TAO_DynValue_i () = default;
+  ~TAO_DynValue_i () override = default;
 
   /// Initialize using an Any.
   void init (CORBA::Any const& any);

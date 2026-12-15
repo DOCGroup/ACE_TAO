@@ -33,7 +33,7 @@ public:
   TAO_Notify_Proxy_T ();
 
   /// Destructor
-  ~TAO_Notify_Proxy_T ();
+  virtual ~TAO_Notify_Proxy_T ();
 
   /// Return this proxy as a servant.
   virtual PortableServer::Servant servant ();

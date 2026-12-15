@@ -44,17 +44,17 @@ public FP_Scheduling::SegmentSchedulingParameterPolicy,
      FP_Segment_Sched_Param_Policy (FP_Segment_Sched_Param_Policy const &rhs);
 
      FP_Scheduling::SegmentSchedulingParameter value (
-      );
+      ) override;
 
      void value (
         FP_Scheduling::SegmentSchedulingParameter const & value
-      );
+      ) override;
 
-     virtual CORBA::Policy_ptr copy ();
+     CORBA::Policy_ptr copy () override;
 
-     virtual CORBA::PolicyType policy_type ();
+     CORBA::PolicyType policy_type () override;
 
-     virtual void destroy ();
+     void destroy () override;
 
  private:
   FP_Scheduling::SegmentSchedulingParameter value_;
@@ -74,71 +74,71 @@ public ::CORBA::LocalObject
 
   void shutdown ();
 
-  virtual FP_Scheduling::SegmentSchedulingParameterPolicy_ptr
+  FP_Scheduling::SegmentSchedulingParameterPolicy_ptr
     create_segment_scheduling_parameter (
         FP_Scheduling::SegmentSchedulingParameter const & value
-      );
+      ) override;
 
-  virtual void begin_new_scheduling_segment (RTScheduling::Current::IdType const & guid,
-                                             char const * name,
-                                             CORBA::Policy_ptr sched_param,
-                                             CORBA::Policy_ptr implicit_sched_param);
+  void begin_new_scheduling_segment (RTScheduling::Current::IdType const & guid,
+                                     char const * name,
+                                     CORBA::Policy_ptr sched_param,
+                                     CORBA::Policy_ptr implicit_sched_param) override;
 
-  virtual void begin_nested_scheduling_segment (RTScheduling::Current::IdType const & guid,
-                                                char const * name,
-                                                CORBA::Policy_ptr sched_param,
-                                                CORBA::Policy_ptr implicit_sched_param);
+  void begin_nested_scheduling_segment (RTScheduling::Current::IdType const & guid,
+                                        char const * name,
+                                        CORBA::Policy_ptr sched_param,
+                                        CORBA::Policy_ptr implicit_sched_param) override;
 
-  virtual void update_scheduling_segment (RTScheduling::Current::IdType const & guid,
-                                          char const * name,
-                                          CORBA::Policy_ptr sched_param,
-                                          CORBA::Policy_ptr implicit_sched_param);
+  void update_scheduling_segment (RTScheduling::Current::IdType const & guid,
+                                  char const * name,
+                                  CORBA::Policy_ptr sched_param,
+                                  CORBA::Policy_ptr implicit_sched_param) override;
 
-  virtual void end_scheduling_segment (RTScheduling::Current::IdType const & guid,
-                                       char const * name);
+  void end_scheduling_segment (RTScheduling::Current::IdType const & guid,
+                               char const * name) override;
 
-  virtual void end_nested_scheduling_segment (RTScheduling::Current::IdType const & guid,
-                                              char const * name,
-                                              CORBA::Policy_ptr outer_sched_param);
+  void end_nested_scheduling_segment (RTScheduling::Current::IdType const & guid,
+                                      char const * name,
+                                      CORBA::Policy_ptr outer_sched_param) override;
 
-  virtual void send_request (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void send_request (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  virtual void receive_request (PortableInterceptor::ServerRequestInfo_ptr ri,
-                                RTScheduling::Current::IdType_out guid,
-                                CORBA::String_out name,
-                                CORBA::Policy_out sched_param,
-                                CORBA::Policy_out implicit_sched_param);
+  void receive_request (PortableInterceptor::ServerRequestInfo_ptr ri,
+                        RTScheduling::Current::IdType_out guid,
+                        CORBA::String_out name,
+                        CORBA::Policy_out sched_param,
+                        CORBA::Policy_out implicit_sched_param) override;
 
-  virtual void send_reply (PortableInterceptor::ServerRequestInfo_ptr ri);
+  void send_reply (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  virtual void send_poll (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void send_poll (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  virtual void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri);
+  void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  virtual void send_other (PortableInterceptor::ServerRequestInfo_ptr ri);
+  void send_other (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  virtual void receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  virtual void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void receive_exception (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  virtual void receive_other (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void receive_other (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  virtual void cancel (RTScheduling::Current::IdType const & guid);
+  void cancel (RTScheduling::Current::IdType const & guid) override;
 
-  virtual CORBA::PolicyList * scheduling_policies ();
+  CORBA::PolicyList * scheduling_policies () override;
 
-  virtual void scheduling_policies (CORBA::PolicyList const & scheduling_policies);
+  void scheduling_policies (CORBA::PolicyList const & scheduling_policies) override;
 
-  virtual CORBA::PolicyList * poa_policies ();
+  CORBA::PolicyList * poa_policies () override;
 
-  virtual char * scheduling_discipline_name ();
+  char * scheduling_discipline_name () override;
 
-  virtual RTScheduling::ResourceManager_ptr create_resource_manager (char const * name,
-                                                                     CORBA::Policy_ptr scheduling_parameter);
+  RTScheduling::ResourceManager_ptr create_resource_manager (char const * name,
+                                                             CORBA::Policy_ptr scheduling_parameter) override;
 
-  virtual void set_scheduling_parameter (PortableServer::Servant & resource,
-                                         char const * name,
-                                         CORBA::Policy_ptr scheduling_parameter);
+  void set_scheduling_parameter (PortableServer::Servant & resource,
+                                 char const * name,
+                                 CORBA::Policy_ptr scheduling_parameter) override;
 
  private:
   CORBA::ORB_var orb_;

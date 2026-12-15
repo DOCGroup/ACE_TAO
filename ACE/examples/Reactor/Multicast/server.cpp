@@ -22,13 +22,13 @@ public:
   Server_Events (u_short port,
                  char const *mcast_addr,
                  long time_interval = 0);
-  ~Server_Events ();
+  ~Server_Events () override;
 
-  virtual int handle_input (ACE_HANDLE fd);
-  virtual int handle_timeout (ACE_Time_Value const &tv,
-                              void const *arg);
+  int handle_input (ACE_HANDLE fd) override;
+  int handle_timeout (ACE_Time_Value const &tv,
+                      void const *arg) override;
 
-  virtual ACE_HANDLE get_handle () const;
+  ACE_HANDLE get_handle () const override;
 
   ACE_Time_Value *wait_time ();
 

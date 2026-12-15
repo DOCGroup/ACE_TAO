@@ -15,7 +15,7 @@ public:
   /// Constructor.
   Foo_i (CORBA::ORB_ptr);
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   /// Reference to the ORB.

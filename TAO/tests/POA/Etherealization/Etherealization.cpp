@@ -13,11 +13,11 @@
 class test_i : public POA_test
 {
 public:
-  void method ()
+  void method () override
   {
   }
 
-  ~test_i ()
+  ~test_i () override
   {
     ACE_DEBUG ((LM_DEBUG, "~test_i called\n"));
   }
@@ -27,11 +27,11 @@ class test_i_with_reference_counting :
   public virtual POA_test
 {
 public:
-  void method ()
+  void method () override
   {
   }
 
-  ~test_i_with_reference_counting ()
+  ~test_i_with_reference_counting () override
   {
     ACE_DEBUG ((LM_DEBUG, "~test_i_with_reference_counting called\n"));
   }
@@ -41,13 +41,13 @@ class Servant_Activator : public PortableServer::ServantActivator
 {
 public:
   PortableServer::Servant incarnate (PortableServer::ObjectId const &oid,
-                                     PortableServer::POA_ptr poa);
+                                     PortableServer::POA_ptr poa) override;
 
   void etherealize (PortableServer::ObjectId const &oid,
                     PortableServer::POA_ptr adapter,
                     PortableServer::Servant servant,
                     CORBA::Boolean cleanup_in_progress,
-                    CORBA::Boolean remaining_activations);
+                    CORBA::Boolean remaining_activations) override;
 };
 
 PortableServer::Servant

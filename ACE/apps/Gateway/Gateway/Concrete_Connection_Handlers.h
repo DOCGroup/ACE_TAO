@@ -30,7 +30,7 @@ protected:
   /// These methods are upcalls from the framework and are protected.
 
   /// Receive and process peer events.
-  virtual int handle_input (ACE_HANDLE = ACE_INVALID_HANDLE);
+  int handle_input (ACE_HANDLE = ACE_INVALID_HANDLE) override;
 
   /// Receive an event from a Supplier.
   virtual int recv (ACE_Message_Block *&);
@@ -63,12 +63,12 @@ public:
   Consumer_Handler (Connection_Config_Info const &);
 
   /// Send an event to a Consumer (may be queued if necessary).
-  virtual int put (ACE_Message_Block *event,
-                   ACE_Time_Value * = 0);
+  int put (ACE_Message_Block *event,
+           ACE_Time_Value * = 0) override;
 
 protected:
   /// Finish sending event when flow control conditions abate.
-  virtual int handle_output (ACE_HANDLE);
+  int handle_output (ACE_HANDLE) override;
 
   /// Perform a non-blocking put().
   int nonblk_put (ACE_Message_Block *mb);
@@ -77,7 +77,7 @@ protected:
   virtual ssize_t send (ACE_Message_Block *);
 
   /// Receive and process shutdowns from a Consumer.
-  virtual int handle_input (ACE_HANDLE);
+  int handle_input (ACE_HANDLE) override;
 };
 
 /**
@@ -92,17 +92,17 @@ public:
 
   /// Initialize the threaded Consumer_Handler object and spawn a new
   /// thread.
-  virtual int open (void *);
+  int open (void *) override;
 
   /// Send a message to a peer.
-  virtual int put (ACE_Message_Block *, ACE_Time_Value * = 0);
+  int put (ACE_Message_Block *, ACE_Time_Value * = 0) override;
 
 protected:
   /// Called when Peer shutdown unexpectedly.
-  virtual int handle_input (ACE_HANDLE);
+  int handle_input (ACE_HANDLE) override;
 
   /// Transmit peer messages.
-  virtual int svc ();
+  int svc () override;
 
   /**
    * When thread started, connection become blocked, so no need to use
@@ -111,8 +111,8 @@ protected:
    * not. If yes, handle_close do nothing, otherwise, it call parent
    * handle_close().
    */
-  virtual int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
-                            ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK);
+  int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
+                    ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override;
 
 private:
   /// If the controlling is in thread's svc() or not.
@@ -130,7 +130,7 @@ public:
   Thr_Supplier_Handler (Connection_Config_Info const &pci);
 
   /// Initialize the object and spawn a new thread.
-  virtual int open (void *);
+  int open (void *) override;
 
 protected:
   /**
@@ -140,11 +140,11 @@ protected:
    * not. If yes, handle_close do nothing, otherwise, it call parent
    * handle_close().
    */
-  virtual int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
-                            ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK);
+  int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
+                    ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override;
 
   /// Transmit peer messages.
-  virtual int svc ();
+  int svc () override;
 
 private:
   /// If the controlling is in thread's svc() or not.

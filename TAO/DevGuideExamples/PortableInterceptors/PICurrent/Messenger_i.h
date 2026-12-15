@@ -21,14 +21,14 @@ public:
   Messenger_i ();
 
   //Destructor
-  virtual ~Messenger_i ();
+  ~Messenger_i () override;
 
-  virtual CORBA::Boolean send_message (
+  CORBA::Boolean send_message (
     const char * user_name,
     const char * subject,
-    char *& message);
+    char *& message) override;
 
-  virtual char * get_time ();
+  char * get_time () override;
 };
 
 #endif /* MESSENGERI_H_  */

@@ -29,7 +29,7 @@ public:
     //          int sleep_time);
   // ctor
 
-  virtual int svc ();
+  int svc () override;
   // The thread entry point.
 
 private:

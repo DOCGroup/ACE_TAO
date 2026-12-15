@@ -10,7 +10,7 @@ public:
   Test_i (CORBA::ORB_ptr orb);
 
   /// Destructor
-  ~Test_i ();
+  ~Test_i () override;
 
   /// A method
   void test_method () override;

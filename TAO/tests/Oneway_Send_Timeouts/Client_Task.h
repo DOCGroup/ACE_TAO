@@ -13,7 +13,7 @@ public:
     : args_ (args)
   {}
 
-  virtual int svc ()
+  int svc () override
   {
     ACE_ARGV my_args (args_.c_str ());
 

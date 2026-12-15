@@ -19,14 +19,14 @@ class StructuredPushConsumer_i : public virtual POA_CosNotifyComm::StructuredPus
 {
 public:
   StructuredPushConsumer_i ();
-  virtual void offer_change (
+  void offer_change (
       CosNotification::EventTypeSeq const & added,
-      CosNotification::EventTypeSeq const & removed);
+      CosNotification::EventTypeSeq const & removed) override;
 
-  virtual void push_structured_event (
-        CosNotification::StructuredEvent const & notification);
+  void push_structured_event (
+        CosNotification::StructuredEvent const & notification) override;
 
-  virtual void disconnect_structured_push_consumer ();
+  void disconnect_structured_push_consumer () override;
 
   size_t received () const;
   void set_expectations (size_t expecte, size_t fail, size_t serial_number, bool verbose);
@@ -53,14 +53,14 @@ class SequencePushConsumer_i : public virtual POA_CosNotifyComm::SequencePushCon
 {
 public:
   SequencePushConsumer_i ();
-  virtual void offer_change (
+  void offer_change (
       const CosNotification::EventTypeSeq & added,
-      const CosNotification::EventTypeSeq & removed);
+      const CosNotification::EventTypeSeq & removed) override;
 
-  virtual void push_structured_events (
-        const CosNotification::EventBatch & notifications);
+  void push_structured_events (
+        const CosNotification::EventBatch & notifications) override;
 
-  virtual void disconnect_sequence_push_consumer ();
+  void disconnect_sequence_push_consumer () override;
 
   size_t received () const;
   void set_expectations (size_t expecte, size_t fail, size_t serial_number, bool verbose);
@@ -88,13 +88,13 @@ class AnyPushConsumer_i : public virtual POA_CosNotifyComm::PushConsumer
 public:
   AnyPushConsumer_i ();
 
-  virtual void offer_change (
+  void offer_change (
       CosNotification::EventTypeSeq const & added,
-      CosNotification::EventTypeSeq const & removed);
+      CosNotification::EventTypeSeq const & removed) override;
 
-  virtual void push (CORBA::Any const & data);
+  void push (CORBA::Any const & data) override;
 
-  virtual void disconnect_push_consumer ();
+  void disconnect_push_consumer () override;
 
   size_t received () const;
   void set_expectations (size_t expecte, size_t fail, size_t serial_number, bool verbose);
@@ -122,7 +122,7 @@ class ReconnectionCallback_i : public virtual POA_NotifyExt::ReconnectionCallbac
 public:
   ReconnectionCallback_i (Consumer_Main & consumer_main);
 
-  virtual ~ReconnectionCallback_i ();
+  ~ReconnectionCallback_i () override;
 
   void init (
     PortableServer::POA_ptr poa,
@@ -132,9 +132,9 @@ public:
 
   size_t reconnect_count () const;
 
-  virtual void reconnect (CORBA::Object_ptr reconnection);
+  void reconnect (CORBA::Object_ptr reconnection) override;
 
-  virtual CORBA::Boolean is_alive ();
+  CORBA::Boolean is_alive () override;
 
 private:
   Consumer_Main & consumer_main_;

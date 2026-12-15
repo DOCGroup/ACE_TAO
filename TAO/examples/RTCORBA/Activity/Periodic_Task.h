@@ -28,7 +28,7 @@ class Periodic_Task : public ACE_Task <ACE_SYNCH>
 {
  public:
   Periodic_Task ();
-  ~Periodic_Task ();
+  ~Periodic_Task () override;
 
   /// Init the state of this object.
   int init_task (ACE_Arg_Shifter& arg_shifter);

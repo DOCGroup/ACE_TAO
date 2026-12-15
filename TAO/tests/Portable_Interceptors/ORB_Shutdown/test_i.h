@@ -26,13 +26,13 @@ public:
   test_i (CORBA::ORB_ptr orb);
 
   /// Destructor.
-  ~test_i ();
+  ~test_i () override;
 
   /// Say hello.
-  virtual void hello ();
+  void hello () override;
 
   /// Shutdown the ORB.
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   /// Pseudo-reference to the ORB.

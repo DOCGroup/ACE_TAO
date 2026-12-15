@@ -20,7 +20,7 @@ public:
     }
   };
 
-  virtual int svc ()
+  int svc () override
   {
     if (CORBA::is_nil (orb_.in ()) == 0)
     {

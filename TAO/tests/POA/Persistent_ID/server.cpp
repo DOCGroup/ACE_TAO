@@ -17,17 +17,17 @@ public:
   test_i (CORBA::ORB_ptr orb_ptr,
           PortableServer::POA_ptr poa);
 
-  void method ();
+  void method () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
   ///FUZZ: enable check_for_lack_ACE_OS
-  void shutdown ();
+  void shutdown () override;
 
-  test_ptr create_POA ();
+  test_ptr create_POA () override;
 
-  void destroy_POA ();
+  void destroy_POA () override;
 
-  PortableServer::POA_ptr _default_POA ();
+  PortableServer::POA_ptr _default_POA () override;
 
 protected:
   CORBA::ORB_var orb_;

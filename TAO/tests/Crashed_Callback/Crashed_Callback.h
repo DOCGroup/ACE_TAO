@@ -14,11 +14,11 @@ public:
   Crashed_Callback ();
 
   // = The skeleton methods
-  virtual CORBA::Boolean are_you_there ();
+  CORBA::Boolean are_you_there () override;
 
-  virtual void crash_now_please ();
+  void crash_now_please () override;
 
-  virtual void test_oneway ();
+  void test_oneway () override;
 };
 
 #include /**/ "ace/post.h"

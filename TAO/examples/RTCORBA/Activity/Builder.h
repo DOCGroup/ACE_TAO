@@ -31,11 +31,11 @@ class Builder : public ACE_Service_Object
 {
  public:
   Builder ();
-  ~Builder ();
+  ~Builder () override;
 
   /// = Service_Object virtual method overloads.
-  virtual int init (int argc, ACE_TCHAR *argv[]);
-  virtual int fini ();
+  int init (int argc, ACE_TCHAR *argv[]) override;
+  int fini () override;
 
   /// = List access
   int poa_list (POA_LIST& poa_list);

@@ -10,17 +10,17 @@ public:
   MessengerHandler (CORBA::ORB_ptr orb);
 
   //Destructor
-  virtual ~MessengerHandler ();
+  ~MessengerHandler () override;
 
-virtual void send_message (
+void send_message (
     CORBA::Boolean ami_return_val,
     char const * message,
     CORBA::Long time
-  );
+  ) override;
 
-virtual void send_message_excep (
+void send_message_excep (
     Messaging::ExceptionHolder * excep_holder
-  );
+  ) override;
 
 
   int message_was_sent()

@@ -26,7 +26,7 @@ public:
   TAO_Notify_Lanes_Supplier_Client (TAO_Notify_ORB_Objects& orb_objects);
 
   /// Destructor
-  ~TAO_Notify_Lanes_Supplier_Client ();
+  ~TAO_Notify_Lanes_Supplier_Client () override;
 
   /// Init
   void initialize ();
@@ -38,7 +38,7 @@ public:
   int parse_args (int argc, ACE_TCHAR *argv[]);
 
   /// The thread entry point.
-  virtual int svc ();
+  int svc () override;
 
 protected:
   /// Create an EC

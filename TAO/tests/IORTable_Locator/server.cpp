@@ -15,7 +15,7 @@ class Task
 public:
   Task (CORBA::ORB_ptr orb);
 
-  char * locate (char const *);
+  char * locate (char const *) override;
 
 private:
   CORBA::ORB_var orb_;

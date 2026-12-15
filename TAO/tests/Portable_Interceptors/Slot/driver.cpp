@@ -9,13 +9,13 @@ class ORB_Initializer : public virtual PortableInterceptor::ORBInitializer,
                         public virtual ::CORBA::LocalObject
 {
 public:
-  virtual void
-  pre_init (PortableInterceptor::ORBInitInfo_ptr)
+  void
+  pre_init (PortableInterceptor::ORBInitInfo_ptr) override
   {
   }
 
-  virtual void
-  post_init (PortableInterceptor::ORBInitInfo_ptr info)
+  void
+  post_init (PortableInterceptor::ORBInitInfo_ptr info) override
   {
     slot_id = info->allocate_slot_id ();
     ACE_DEBUG ((LM_DEBUG, "Allocated slot with id %d.\n", slot_id));

@@ -33,7 +33,7 @@ public:
   Object_Group_Factory_i ();
 
   /// Destructor.
-  ~Object_Group_Factory_i ();
+  ~Object_Group_Factory_i () override;
 
   // = Load_Balancer::Object_Group_Factory idl methods.
 
@@ -44,7 +44,7 @@ public:
    * factory, and hasn't been destroyed, a @c duplicate_group
    * exception is thrown.
    */
-  Load_Balancer::Object_Group_ptr make_round_robin (char const * id);
+  Load_Balancer::Object_Group_ptr make_round_robin (char const * id) override;
 
   /**
    * Creates an @c Object_Group that resolves requests for arbitrary
@@ -53,14 +53,14 @@ public:
    * factory, and hasn't been destroyed, a @c duplicate_group
    * exception is thrown.
    */
-  Load_Balancer::Object_Group_ptr make_random (char const * id);
+  Load_Balancer::Object_Group_ptr make_random (char const * id) override;
 
   /**
    * Locates and returns an @c Object_Group by its @c Group_ID.   If
    * no @c Object_Group has @c Group_ID of @c id, throw a
    * @c no_such_group exception.
    */
-  Load_Balancer::Object_Group_ptr resolve (char const * id);
+  Load_Balancer::Object_Group_ptr resolve (char const * id) override;
 
   /**
    * Lists all round robin @c Object_Group instances created
@@ -68,7 +68,7 @@ public:
    * a sequence of @c Group_ID values of all existing round robin
    * @c Object_Group instances created by this factory.
    */
-  Load_Balancer::Group_List * round_robin_groups ();
+  Load_Balancer::Group_List * round_robin_groups () override;
 
   /**
    * Lists all random @c Object_Group instances created
@@ -76,7 +76,7 @@ public:
    * a sequence of @c Group_ID values of all existing random
    * @c Object_Group instances created by this factory.
    */
-  Load_Balancer::Group_List * random_groups ();
+  Load_Balancer::Group_List * random_groups () override;
 
   // = Implementation detail methods.
 
@@ -138,12 +138,12 @@ public:
                   Object_Group_Factory_i * my_factory);
 
   /// Destructor.
-  ~Object_Group_i ();
+  ~Object_Group_i () override;
 
   // = Load_Balancer::Object_Group idl methods.
 
   /// Get group's id.
-  char * id ();
+  char * id () override;
 
   /**
    * Adds a new @c member to the @c Object_Group.  Note that each
@@ -151,14 +151,14 @@ public:
    * group already contains a member with the same @c Member_ID, a
    * @c duplicate_member exceptions is thrown.
    */
-  void bind (Load_Balancer::Member const & member);
+  void bind (Load_Balancer::Member const & member) override;
 
   /**
    * Removes a member with the specified @c Member_ID from the
    * @c Object_Group.  If none of the group's members have a
    * Member_ID of @c id, @c no_such_member exception is thrown.
    */
-  void unbind (char const * id);
+  void unbind (char const * id) override;
 
   /**
    * Returns a member object from this @c Object_Group in accordance with
@@ -166,17 +166,17 @@ public:
    * ``round robin.''  If the group contains no members, @c no_such_member
    * exception is thrown.
    */
-  CORBA::Object_ptr resolve () = 0;
+  CORBA::Object_ptr resolve () override = 0;
 
   /**
    * Returns an object with the specified @c Member_ID.  If this
    * @c Object_Group contains no members with the specified
    * @c Member_ID, @c no_such_member exception is thrown.
    */
-  CORBA::Object_ptr resolve_with_id (char const * id);
+  CORBA::Object_ptr resolve_with_id (char const * id) override;
 
   /// Return a sequence of @c Member_ID values for all members.
-  Load_Balancer::Member_ID_List * members ();
+  Load_Balancer::Member_ID_List * members () override;
 
   /**
    * Cleanup the resources associated with this @c Object_Group.
@@ -184,7 +184,7 @@ public:
    * @c id should become available.  @c Object_Group_Factory
    * should no longer list this @c Object_Group.
    */
-  void destroy ();
+  void destroy () override;
 
 protected:
   /// Typedefs for ease of use.
@@ -232,11 +232,11 @@ public:
                        Object_Group_Factory_i *my_factory);
 
   /// Destructor.
-  ~Random_Object_Group ();
+  ~Random_Object_Group () override;
 
   /// Returns a member object from this @c Object_Group in accordance with
   /// the "random" load balancing policy.
-  CORBA::Object_ptr resolve ();
+  CORBA::Object_ptr resolve () override;
 
   /**
    * Cleanup the resources associated with this @c Object_Group.
@@ -244,7 +244,7 @@ public:
    * @c id should become available.  @c Object_Group_Factory
    * should no longer list this @c Object_Group.
    */
-  void destroy ();
+  void destroy () override;
 };
 
 /**
@@ -261,18 +261,18 @@ public:
                    Object_Group_Factory_i *my_factory);
 
   /// Destructor.
-  ~RR_Object_Group ();
+  ~RR_Object_Group () override;
 
   /**
    * We need to override the implementation of @c unbind from
    * Object_Group_i to make sure @c resolve
    * works correctly.
    */
-  void unbind (char const * id);
+  void unbind (char const * id) override;
 
   /// Returns a member object from this @c Object_Group in accordance with
   /// the "round robin" load balancing policy.
-  CORBA::Object_ptr resolve ();
+  CORBA::Object_ptr resolve () override;
 
   /**
    * Cleanup the resources associated with this @c Object_Group.
@@ -280,7 +280,7 @@ public:
    * @c id should become available.  @c Object_Group_Factory
    * should no longer list this @c Object_Group.
    */
-  void destroy ();
+  void destroy () override;
 
 private:
   /// Index into the Object_Group_i::member_id_list_: keeps track of

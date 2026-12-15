@@ -18,13 +18,13 @@ class PLUGTOP_Export Test_Saver : public TAO_Notify::Topology_Saver
 public:
   Test_Saver();
 
-   virtual bool begin_object (CORBA::Long id,
+   bool begin_object (CORBA::Long id,
       ACE_CString const &type,
       TAO_Notify::NVPList const& attrs,
-      bool changed);
+      bool changed) override;
 
-    virtual void end_object (CORBA::Long id,
-      ACE_CString const &type);
+    void end_object (CORBA::Long id,
+      ACE_CString const &type) override;
 };
 
 

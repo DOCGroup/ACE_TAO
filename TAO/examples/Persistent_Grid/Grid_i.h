@@ -30,14 +30,14 @@ public:
   ~Grid_Factory_i ();
 
   /// This function creates and returns a <Grid>.
-  virtual Grid_ptr make_grid (CORBA::Short,
-                              CORBA::Short);
+  Grid_ptr make_grid (CORBA::Short,
+                      CORBA::Short) override;
 
   /// Shutdown the server.
-  virtual void shutdown ();
+  void shutdown () override;
 
   /// Do a clean up of the memory map
-  virtual void cleanup ( );
+  void cleanup ( ) override;
 
   /// Set the ORB pointer.
   void orb (CORBA::ORB_ptr o);
@@ -76,31 +76,31 @@ public:
   Grid_i (CORBA::Short, CORBA::Short, pool_t *);
 
   /// Destructor
-  ~Grid_i ();
+  ~Grid_i () override;
 
   /// Returns the width of the grid
-  virtual CORBA::Short width ();
+  CORBA::Short width () override;
 
   /// Returns the height of the grid
-  virtual CORBA::Short height ();
+  CORBA::Short height () override;
 
   /// Sets the width of the grid.
-  virtual void width (CORBA::Short);
+  void width (CORBA::Short) override;
 
   /// Sets the height of the grid.
-  virtual void height (CORBA::Short);
+  void height (CORBA::Short) override;
 
   /// Sets the grid value.
-  virtual void set (CORBA::Short,
-                    CORBA::Short,
-                    CORBA::Long);
+  void set (CORBA::Short,
+            CORBA::Short,
+            CORBA::Long) override;
 
   /// Gets the grid value.
-  virtual CORBA::Long get (CORBA::Short,
-                           CORBA::Short);
+  CORBA::Long get (CORBA::Short,
+                   CORBA::Short) override;
 
   /// Destroy the grid.
-  virtual void destroy ();
+  void destroy () override;
 
   /// Set a pointer to the pool
   void set_pool (pool_t *);

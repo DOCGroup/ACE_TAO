@@ -27,14 +27,14 @@ public:
   ServantActivator (CORBA::ORB_ptr orb,
                     CORBA::Object_ptr forward_to);
 
-  virtual PortableServer::Servant incarnate (PortableServer::ObjectId const & oid,
-                                             PortableServer::POA_ptr adapter);
+  PortableServer::Servant incarnate (PortableServer::ObjectId const & oid,
+                                     PortableServer::POA_ptr adapter) override;
 
-  virtual void etherealize (PortableServer::ObjectId const & oid,
-                            PortableServer::POA_ptr adapter,
-                            PortableServer::Servant serv,
-                            CORBA::Boolean cleanup_in_progress,
-                            CORBA::Boolean remaining_activations);
+  void etherealize (PortableServer::ObjectId const & oid,
+                    PortableServer::POA_ptr adapter,
+                    PortableServer::Servant serv,
+                    CORBA::Boolean cleanup_in_progress,
+                    CORBA::Boolean remaining_activations) override;
 
   /// Object should be forwarded from now on.
   void forward_requests ();

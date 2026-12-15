@@ -20,7 +20,7 @@ class Alt_Resource_Factory_Export My_Resource_Factory
 {
 public:
   /// Return the @c ACE_Reactor that will be utilized by the ORB.
-  virtual ACE_Reactor *get_reactor ();
+  ACE_Reactor *get_reactor () override;
 };
 
 ACE_FACTORY_DECLARE (Alt_Resource_Factory, My_Resource_Factory)
@@ -35,13 +35,13 @@ class ACE_Svc_Export DLL_ORB : public ACE_Task_Base
 {
 public:
   /// Initialize the @c TAO_ORB_Manager.
-  virtual int init (int argc, ACE_TCHAR *argv[]);
+  int init (int argc, ACE_TCHAR *argv[]) override;
 
   /// Shutdown the @c TAO_ORB_Manager.
-  virtual int fini ();
+  int fini () override;
 
   /// Concurrency hook.
-  virtual int svc ();
+  int svc () override;
 
 public:
   /// ORB pseudo-reference.
@@ -68,7 +68,7 @@ public:
   Time_Date_Servant ();
 
   /// Initialize the @c Time_Date servant.
-  virtual int init (int argc, ACE_TCHAR *argv[]);
+  int init (int argc, ACE_TCHAR *argv[]) override;
 
   /// Parse the "command-line" arguments.
   int parse_args (int argc, ACE_TCHAR *argv[]);

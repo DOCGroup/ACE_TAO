@@ -41,8 +41,8 @@ public:
   TAO_ECG_Reconnect_ConsumerEC_Control_Adapter (TAO_ECG_Reconnect_ConsumerEC_Control *adaptee);
 
   // = Documented in ACE_Event_Handler.
-  virtual int handle_timeout (ACE_Time_Value const &tv,
-                              void const *arg = nullptr);
+  int handle_timeout (ACE_Time_Value const &tv,
+                      void const *arg = nullptr) override;
 
 private:
   /// The adapted object
@@ -84,8 +84,8 @@ public:
   virtual int activate () override;
   virtual int shutdown () override;
   virtual void event_channel_not_exist (TAO_EC_Gateway_IIOP *gateway) override;
-  virtual void system_exception (TAO_EC_Gateway_IIOP *gateway,
-                                 CORBA::SystemException &);
+  void system_exception (TAO_EC_Gateway_IIOP *gateway,
+                         CORBA::SystemException &) override;
 
 private:
   /// Check if the consumers still exists.  It is a helper method for

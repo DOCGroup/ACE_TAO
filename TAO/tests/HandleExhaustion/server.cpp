@@ -17,11 +17,11 @@ public:
   {
   }
 
-  void simple ()
+  void simple () override
   {
   }
 
-  void shutdown ()
+  void shutdown () override
   {
     this->orb_->shutdown ();
   }
