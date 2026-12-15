@@ -26,6 +26,7 @@
 
 
 #include "tao/RTCORBA/RTCORBA.h"
+#include <cstring>
 #include "tao/CDR.h"
 #include "ace/OS_NS_string.h"
 
@@ -142,18 +143,9 @@ RTCORBA::ProtocolProperties::_tao_release (ProtocolProperties_ptr obj)
 RTCORBA::ProtocolProperties::_is_a (char const *value)
 {
   if (
-      !ACE_OS::strcmp (
-          value,
-          "IDL:omg.org/RTCORBA/ProtocolProperties:1.0"
-        ) ||
-      !ACE_OS::strcmp (
-          value,
-          "IDL:omg.org/CORBA/LocalObject:1.0"
-        ) ||
-      !ACE_OS::strcmp (
-          value,
-          "IDL:omg.org/CORBA/Object:1.0"
-        )
+      !std::strcmp (value, "IDL:omg.org/RTCORBA/ProtocolProperties:1.0") ||
+      !std::strcmp (value, "IDL:omg.org/CORBA/LocalObject:1.0") ||
+      !std::strcmp (value, "IDL:omg.org/CORBA/Object:1.0")
     )
     {
       return true; // success using local knowledge

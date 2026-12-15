@@ -1,4 +1,5 @@
 #include "Client_Request_Interceptor.h"
+#include <cstring>
 #include "testC.h"
 #include "ace/Log_Msg.h"
 
@@ -61,8 +62,7 @@ Client_Request_Interceptor::receive_exception (
               "Client_Request_Interceptor::receive_exception (%s)\n",
               ri->received_exception_id ()));
 
-  if (ACE_OS::strcmp (ri->received_exception_id (),
-                      "IDL:omg.org/CORBA/TRANSIENT:1.0") == 0)
+  if (std::strcmp (ri->received_exception_id (), "IDL:omg.org/CORBA/TRANSIENT:1.0") == 0)
     {
       interceptor_invoked = true;
     }

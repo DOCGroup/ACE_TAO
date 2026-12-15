@@ -1,4 +1,5 @@
 #include "Consumer.h"
+#include <cstring>
 #include "orbsvcs/RtecEventChannelAdminS.h"
 #include "orbsvcs/Event_Service_Constants.h"
 
@@ -89,7 +90,7 @@ Consumer::push (RtecEventComm::EventSet const& events)
             {
               ACE_DEBUG ((LM_DEBUG, "Consumer (%P|%t): Received message <%d>: %C\n",
                           events[i].header.source, test_data->data ()));
-              if (ACE_OS::strcmp (test_data->data (), "ACE/TAO/CIAO") != 0)
+              if (std::strcmp (test_data->data (), "ACE/TAO/CIAO") != 0)
                 {
                   ACE_ERROR ((LM_ERROR, "Consumer (%P|%t): ERROR received not expected message\n"));
                 }
@@ -106,7 +107,7 @@ Consumer::push (RtecEventComm::EventSet const& events)
             {
               ACE_DEBUG ((LM_DEBUG, "Consumer (%P|%t): Received message <%d>: %C\n",
                                     events[i].header.source, mystring));
-              if (ACE_OS::strcmp (mystring, "ACE/TAO/CIAO") != 0)
+              if (std::strcmp (mystring, "ACE/TAO/CIAO") != 0)
                 {
                   ACE_ERROR ((LM_ERROR, "Consumer (%P|%t): ERROR received not expected message\n"));
                 }

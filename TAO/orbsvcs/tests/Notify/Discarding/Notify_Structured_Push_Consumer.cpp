@@ -1,4 +1,5 @@
 #include "ace/OS_NS_unistd.h"
+#include <cstring>
 #include "Notify_Structured_Push_Consumer.h"
 #include "Notify_Test_Client.h"
 #include "common.h"
@@ -67,7 +68,7 @@ Notify_Structured_Push_Consumer::push_structured_event (
       ACE_TEXT ("many events received (%d).\n"), this->count_));
   }
 
-  ACE_ASSERT(ACE_OS::strcmp(event.header.variable_header[0].name.in(), "Id") == 0);
+  ACE_ASSERT(std::strcmp(event.header.variable_header[0].name.in(), "Id") == 0);
   CORBA::Any v = event.header.variable_header[0].value;
   CORBA::Long id = 0;
   v >>= id;

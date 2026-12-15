@@ -1,4 +1,5 @@
 #include "Offer_Importer.h"
+#include <cstring>
 
 TAO_Offer_Importer::TAO_Offer_Importer (CosTrading::Lookup_ptr lookup_if,
                                         CORBA::Boolean verbose)
@@ -66,7 +67,7 @@ TAO_Offer_Importer::perform_directed_queries ()
           CORBA::ULong length = link_name_seq2->length ();
           for (i = 0; i < length; i++)
             {
-              if (ACE_OS::strcmp (link_name_seq2[i], "Bootstrap") != 0)
+              if (std::strcmp (link_name_seq2[i], "Bootstrap") != 0)
                 break;
             }
 

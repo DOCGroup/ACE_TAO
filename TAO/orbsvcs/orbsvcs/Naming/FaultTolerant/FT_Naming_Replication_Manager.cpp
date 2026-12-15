@@ -5,6 +5,7 @@
  */
 
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/Naming/FaultTolerant/FT_Naming_Replication_Manager.h"
 #include "orbsvcs/Naming/FaultTolerant/FT_Naming_Server.h"
 #include "tao/ORB_Core.h"
@@ -300,8 +301,7 @@ TAO_FT_Naming_Replication_Manager::send_context_update (const ACE_CString & name
   for (CORBA::Long i = len -1; !found && i >= 0; i--)
     {
       if (this->to_send_[i]._d() == FT_Naming::ctx_name &&
-          ACE_OS::strcmp (this->to_send_[i].ctx().context_name,
-                          name.c_str()) == 0)
+          std::strcmp (this->to_send_[i].ctx().context_name, name.c_str()) == 0)
         {
           found = true;
           FT_Naming::ChangeType pending = this->to_send_[i].ctx().change_type;

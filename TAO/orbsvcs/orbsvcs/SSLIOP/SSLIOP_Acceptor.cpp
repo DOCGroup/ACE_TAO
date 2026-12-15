@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/SSLIOP/SSLIOP_Acceptor.h"
 #include "orbsvcs/SSLIOP/SSLIOP_Profile.h"
 
@@ -342,7 +343,7 @@ TAO::SSLIOP::Acceptor::is_collocated (TAO_Endpoint const *endpoint)
   for (size_t i = 0; i < this->endpoint_count_; ++i)
     {
       if (iiop->port () == this->addrs_[i].get_port_number ()
-          && ACE_OS::strcmp (iiop->host (), this->hosts_[i]) == 0)
+          && std::strcmp (iiop->host (), this->hosts_[i]) == 0)
         return 1;
     }
 
@@ -595,7 +596,7 @@ TAO::SSLIOP::Acceptor::parse_options_i (int &argc, ACE_CString ** argv)
                              value.c_str ()),
                             -1);
         }
-      else if (ACE_OS::strcmp (name.c_str (), "ssl_port") == 0)
+      else if (std::strcmp (name.c_str (), "ssl_port") == 0)
         {
           int ssl_port = ACE_OS::atoi (value.c_str ());
 

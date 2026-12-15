@@ -1,4 +1,5 @@
 #include "Client_Request_Interceptor.h"
+#include <cstring>
 #include "testC.h"
 
 #include "tao/AnyTypeCode/TypeCode.h"
@@ -24,7 +25,7 @@ Client_Request_Interceptor::send_request (
               "%C.send_request",
               this->name_.in ()));
 
-  if (ACE_OS::strcmp ("CLIENT B", this->name_.in ()) == 0)
+  if (std::strcmp ("CLIENT B", this->name_.in ()) == 0)
     {
       // Determine which test scenario we are in
       Dynamic::ParameterList_var paramlist =
@@ -97,7 +98,7 @@ Client_Request_Interceptor::receive_reply (
               "%C.receive_reply",
               this->name_.in ()));
 
-  if (ACE_OS::strcmp ("CLIENT B", this->name_.in ()) == 0)
+  if (std::strcmp ("CLIENT B", this->name_.in ()) == 0)
     {
       // Determine which test scenario we are in
       Dynamic::ParameterList_var paramlist =
@@ -151,7 +152,7 @@ Client_Request_Interceptor::receive_exception (
               "%C.receive_exception",
               this->name_.in ()));
 
-  if (ACE_OS::strcmp ("CLIENT B", this->name_.in ()) == 0)
+  if (std::strcmp ("CLIENT B", this->name_.in ()) == 0)
     {
       // Determine which test scenario we are in
       Dynamic::ParameterList_var paramlist =
@@ -175,7 +176,7 @@ Client_Request_Interceptor::receive_exception (
 
               id = tc->id ();
 
-              if (ACE_OS::strcmp (id, "IDL:Test/X:1.0") == 0)
+              if (std::strcmp (id, "IDL:Test/X:1.0") == 0)
                 {
                   // We can only throw a CORBA::SystemException or a
                   // PortableInteceptor::ForwardRequest exception due
@@ -234,5 +235,5 @@ Client_Request_Interceptor::client_side_test (
 {
   CORBA::String_var op = info->operation ();
 
-  return ACE_OS::strcmp (op.in (), "client_test") == 0 ? 1 : 0;
+  return std::strcmp (op.in (), "client_test") == 0 ? 1 : 0;
 }

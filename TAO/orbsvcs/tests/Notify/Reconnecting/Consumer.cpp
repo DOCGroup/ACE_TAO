@@ -1,4 +1,5 @@
 #include "Consumer.h"
+#include <cstring>
 #include "tao/debug.h"
 #include "tao/PortableServer/PortableServerC.h"
 #include "tao/TimeBaseC.h"
@@ -152,7 +153,7 @@ StructuredPushConsumer_i::push_structured_event (
   }
   if (notification.filterable_data.length () > 0)
   {
-    if (0 == ACE_OS::strcmp (notification.filterable_data[0].name, "serial_number"))
+    if (0 == std::strcmp (notification.filterable_data[0].name, "serial_number"))
     {
       CORBA::Any const & data = notification.filterable_data[0].value;
 
@@ -178,8 +179,8 @@ StructuredPushConsumer_i::push_structured_event (
         ));
     }
   }
-  else if (0 == ACE_OS::strcmp (notification.header.fixed_header.event_type.type_name, "%ANY") &&
-           0 == ACE_OS::strcmp (notification.header.fixed_header.event_type.domain_name, ""))
+  else if (0 == std::strcmp (notification.header.fixed_header.event_type.type_name, "%ANY") &&
+           0 == std::strcmp (notification.header.fixed_header.event_type.domain_name, ""))
   {
     CORBA::Any const * any;
     if (notification.remainder_of_body >>= any)
@@ -377,7 +378,7 @@ SequencePushConsumer_i::push_structured_events (
     CosNotification::StructuredEvent const & notification = notifications[nevent];
     if (notification.filterable_data.length () > 0)
     {
-      if (0 == ACE_OS::strcmp (notification.filterable_data[0].name, "serial_number"))
+      if (0 == std::strcmp (notification.filterable_data[0].name, "serial_number"))
       {
         CORBA::Any const & data = notification.filterable_data[0].value;
 
@@ -403,8 +404,8 @@ SequencePushConsumer_i::push_structured_events (
           ));
       }
     }
-    else if (0 == ACE_OS::strcmp (notification.header.fixed_header.event_type.type_name, "%ANY") &&
-             0 == ACE_OS::strcmp (notification.header.fixed_header.event_type.domain_name, ""))
+    else if (0 == std::strcmp (notification.header.fixed_header.event_type.type_name, "%ANY") &&
+             0 == std::strcmp (notification.header.fixed_header.event_type.domain_name, ""))
     {
       CORBA::ULong seq = 0;
       if (notification.remainder_of_body >>= seq)
@@ -588,7 +589,7 @@ AnyPushConsumer_i::push (
     {
       if (notification->filterable_data.length () > 0)
       {
-        if (0 == ACE_OS::strcmp (notification->filterable_data[0].name, "serial_number"))
+        if (0 == std::strcmp (notification->filterable_data[0].name, "serial_number"))
         {
           CORBA::Any const & data = notification->filterable_data[0].value;
 

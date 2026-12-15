@@ -1,4 +1,5 @@
 #include "orbsvcs/Trader/Constraint_Visitors.h"
+#include <cstring>
 #include "orbsvcs/Trader/Constraint_Nodes.h"
 #include "orbsvcs/Trader/Interpreter_Utils_T.h"
 #include "orbsvcs/Trader/Constraint_Tokens.h"
@@ -752,7 +753,7 @@ operator () (TAO_DynSequence_i& dyn_any,
   try
     {
       CORBA::String_var value = dyn_any.get_string ();
-      return_value = (ACE_OS::strcmp (value.in(), element) == 0);
+      return_value = (std::strcmp (value.in(), element) == 0);
     }
   catch (CORBA::Exception const&){}
   return return_value;

@@ -4,6 +4,7 @@
  */
 
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Property/CosPropertyService_i.h"
 #include "ace/ACE.h"
@@ -34,8 +35,7 @@ CosProperty_Hash_Key::CosProperty_Hash_Key (CosProperty_Hash_Key const & src)
 bool
 CosProperty_Hash_Key::operator == (CosProperty_Hash_Key const & hash_key) const
 {
-  return (ACE_OS::strcmp (this->pname_,
-                          hash_key.pname_) == 0);
+  return (std::strcmp (this->pname_, hash_key.pname_) == 0);
 }
 
 u_long
@@ -507,8 +507,7 @@ TAO_PropertySet::is_property_allowed (char const *property_name)
   for (CORBA::ULong ni = 0;
        ni < this->allowed_property_names_.length ();
        ni++)
-    if (ACE_OS::strcmp ((const char *) this->allowed_property_names_[ni],
-                        property_name) == 0)
+    if (std::strcmp ((const char *) this->allowed_property_names_[ni], property_name) == 0)
       return 1;
 
   // Name not found in the sequence.

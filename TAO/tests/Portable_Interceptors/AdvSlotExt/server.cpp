@@ -1,5 +1,6 @@
 // author    : Boris Kolpackov <boris@kolpackov.net>
 #include "tao/LocalObject.h"
+#include <cstring>
 #include "tao/ORBInitializer_Registry.h"
 
 #include "tao/PI/PI.h"
@@ -147,7 +148,7 @@ public:
   {
     CORBA::String_var op = ri->operation ();
 
-    if (ACE_OS::strcmp (op.in (), "number") != 0)
+    if (std::strcmp (op.in (), "number") != 0)
       return; // Don't mess with PICurrent if not invoking test method.
 
     Any_var state (ri->get_slot (slot_id));

@@ -8,6 +8,7 @@
  */
 
 #include "tao/ORB.h"
+#include <cstring>
 #include "tao/debug.h"
 #include "tao/CDR.h"
 #include "tao/AnyTypeCode/Any.h"
@@ -253,7 +254,7 @@ test_get (TAO_InputCDR &cdr, CDR_Test_Types const &test_types)
                            "read_string2[%d] failed\n",
                            i),
                           1);
-      if (ACE_OS::strcmp (xstr, test_types.str) != 0)
+      if (std::strcmp (xstr, test_types.str) != 0)
         ACE_ERROR_RETURN ((LM_ERROR,
                            "string[%d] differs\n",
                            i),
