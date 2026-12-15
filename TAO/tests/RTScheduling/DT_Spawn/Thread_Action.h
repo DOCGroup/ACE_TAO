@@ -19,7 +19,7 @@ public RTScheduling::ThreadAction
  public:
   Test_Thread_Action ();
 
-  virtual void _cxx_do (CORBA::VoidData data);
+  void _cxx_do (CORBA::VoidData data) override;
 };
 
 #endif /*Thread_Action_H*/

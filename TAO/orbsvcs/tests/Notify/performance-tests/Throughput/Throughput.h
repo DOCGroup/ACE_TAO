@@ -36,7 +36,7 @@ public:
   void orb (CORBA::ORB_ptr orb);
 
   /// The thread entry point.
-  virtual int svc ();
+  int svc () override;
 
   int done_;
 
@@ -55,8 +55,8 @@ public:
   Throughput_StructuredPushConsumer (Notify_Throughput *test_client);
 
   // = StructuredPushSupplier methods
-  virtual void push_structured_event (
-        const CosNotification::StructuredEvent & notification);
+  void push_structured_event (
+        const CosNotification::StructuredEvent & notification) override;
 
   /// Accumulate the throughput statistics into <throughput>
   void accumulate_into (ACE_Throughput_Stats &throughput) const;
@@ -90,10 +90,10 @@ public:
   Throughput_StructuredPushSupplier (Notify_Throughput * test_client);
 
   /// Destructor.
-  virtual ~Throughput_StructuredPushSupplier ();
+  ~Throughput_StructuredPushSupplier () override;
 
   // = The ACE_Task_Base methods....
-  virtual int svc ();
+  int svc () override;
 
   /// Accumulate the throughput statistics into <throughput>
   void accumulate_into (ACE_Throughput_Stats &throughput) const;
@@ -121,12 +121,12 @@ public:
   /// @name Initialization and termination
   /// @{
   Notify_Throughput ();
-  virtual ~Notify_Throughput ();
+  ~Notify_Throughput () override;
 
-  int parse_args(int argc, ACE_TCHAR *argv[]) ;
+  int parse_args(int argc, ACE_TCHAR *argv[]) override;
 
   /// initialization.
-  int init (int argc, ACE_TCHAR *argv []);
+  int init (int argc, ACE_TCHAR *argv []) override;
 
   /// Run the test.
   void run_test ();

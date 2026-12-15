@@ -30,17 +30,17 @@ public:
   TAO_Notify_Tests_RT_POA_Command ();
 
   /// Destructor
-  ~TAO_Notify_Tests_RT_POA_Command ();
+  ~TAO_Notify_Tests_RT_POA_Command () override;
 
   /// Parse args and populate options.
   /// The arg_shifter options are read in the following manner: -Create <name> -PriorityModel <CLIENT|SERVER> <priority> -Lanes <count> (-Lane <priority> ,<static_threads> <dynamic_threads>)* -Bands <count> (-Band <low> <high>)*
-  virtual void init (ACE_Arg_Shifter& arg_shifter);
+  void init (ACE_Arg_Shifter& arg_shifter) override;
 
   /// Execute the command.
-  virtual void execute_i ();
+  void execute_i () override;
 
   /// Get the command name.
-  virtual char const* get_name ();
+  char const* get_name () override;
   static char const* name ();
 
 protected:

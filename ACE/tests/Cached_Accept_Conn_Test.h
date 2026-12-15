@@ -22,8 +22,8 @@ class Client_Svc_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNC
 {
 public:
   Client_Svc_Handler (ACE_Thread_Manager *t = 0);
-  int open (void *v = 0);
-  int close (u_long flags = 0);
+  int open (void *v = 0) override;
+  int close (u_long flags = 0) override;
 };
 
 class Server_Svc_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>
@@ -87,7 +87,7 @@ public:
    * CONNECTION CACHE are removed.
    */
   int open (ACE_PEER_ACCEPTOR_ADDR const &local_addr,
-            bool restart = false);
+            bool restart = false) override;
 
   /**
    * The default behavior delegates to the @a accept method of the
@@ -95,7 +95,7 @@ public:
    * of file descriptors. If so, the CONNECTION CACHE is purged of
    * some idle svc_handlers.
    */
-  int accept_svc_handler (SVC_HANDLER *svc_handler);
+  int accept_svc_handler (SVC_HANDLER *svc_handler) override;
 
 protected:
   using ACCEPT_STRATEGY_BASE = ACE_Accept_Strategy<SVC_HANDLER, ACE_PEER_ACCEPTOR_2>;

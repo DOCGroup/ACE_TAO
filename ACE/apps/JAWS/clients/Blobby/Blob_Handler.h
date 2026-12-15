@@ -48,12 +48,12 @@ public:
   int byte_count ();
 
   /// Activate this instance of the <ACE_Blob_Handler>
-  virtual int open (void * = 0);
+  int open (void * = 0) override;
 
   /// Close down the Blob
-  virtual int close (u_long flags = 0);
+  int close (u_long flags = 0) override;
 
-  ~ACE_Blob_Handler ();
+  ~ACE_Blob_Handler () override;
 
 protected:
   virtual int send_request ();
@@ -85,8 +85,8 @@ public:
                    char const *request_suffix = "HTTP/1.0\r\n\r\n");
 
 private:
-  int send_request ();
-  int receive_reply ();
+  int send_request () override;
+  int receive_reply () override;
   char const *request_prefix_;
   char const *request_suffix_;
 };
@@ -102,8 +102,8 @@ public:
                    char const *request_suffix = "HTTP/1.0\nContent-length:");
 
 private:
-  int send_request ();
-  int receive_reply ();
+  int send_request () override;
+  int receive_reply () override;
   char const *request_prefix_;
   char const *request_suffix_;
 };

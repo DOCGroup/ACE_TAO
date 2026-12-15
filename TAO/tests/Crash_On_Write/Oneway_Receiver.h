@@ -14,7 +14,7 @@ public:
   Oneway_Receiver ();
 
   // = The skeleton methods
-  virtual void receive_oneway ();
+  void receive_oneway () override;
 };
 
 #include /**/ "ace/post.h"

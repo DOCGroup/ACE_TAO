@@ -100,7 +100,7 @@ public:
   /// FTRT::GroupManager Interfaces
   /// These are used for inter-replica communications
 
-  void set_state (FTRT::State const & s);
+  void set_state (FTRT::State const & s) override;
 
   void set_update (FTRT::State const & s) override;
 

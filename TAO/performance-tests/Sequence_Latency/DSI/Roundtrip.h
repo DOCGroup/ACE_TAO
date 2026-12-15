@@ -21,10 +21,10 @@ public:
   Roundtrip (CORBA::ORB_ptr orb);
 
   // = The DSI methods
-  virtual void invoke (CORBA::ServerRequest_ptr request);
-  virtual CORBA::RepositoryId _primary_interface (
+  void invoke (CORBA::ServerRequest_ptr request) override;
+  CORBA::RepositoryId _primary_interface (
       PortableServer::ObjectId const &oid,
-      PortableServer::POA_ptr poa);
+      PortableServer::POA_ptr poa) override;
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

@@ -55,7 +55,7 @@ public:
   Client (Simple_Server_ptr server, int niterations);
   // ctor
 
-  virtual int svc ();
+  int svc () override;
   // The thread entry point.
 
 private:

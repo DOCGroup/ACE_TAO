@@ -58,7 +58,7 @@ public:
                      CORBA::UShort port,
                      CORBA::Short priority);
 
-  ~TAO_SCIOP_Endpoint () = default;
+  ~TAO_SCIOP_Endpoint () override = default;
 
   /// @name TAO_Endpoint methods
   /// Please check the documentation in Endpoint.h for details.

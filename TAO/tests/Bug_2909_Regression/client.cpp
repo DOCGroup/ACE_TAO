@@ -143,7 +143,7 @@ public:
       ++request_;
     }
 
-  ~Handler () = default;
+  ~Handler () override = default;
 private:
   int request_ {};
 };

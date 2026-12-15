@@ -39,11 +39,11 @@ public:
 
   /// = The IOR_Parser methods, please read the documentation in
   ///   IOR_Parser.h
-  virtual bool match_prefix (char const *ior_string) const;
+  bool match_prefix (char const *ior_string) const override;
 
   /// Parse the ior-string that is passed.
-  virtual CORBA::Object_ptr parse_string (char const *ior,
-                                          CORBA::ORB_ptr orb);
+  CORBA::Object_ptr parse_string (char const *ior,
+                                  CORBA::ORB_ptr orb) override;
 
 private:
   CORBA::Object_ptr multicast_to_service (char const *service_name,

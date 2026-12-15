@@ -28,7 +28,7 @@ public:
                 "Event_Handler created\n"));
   }
 
-  ~Event_Handler ()
+  ~Event_Handler () override
   {
     ACE_DEBUG ((LM_DEBUG,
                 "Event_Handler destroyed\n"));

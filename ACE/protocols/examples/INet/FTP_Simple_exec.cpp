@@ -71,7 +71,7 @@ class My_Authenticator
     My_Authenticator () {}
     ~My_Authenticator () {}
 
-    virtual bool authenticate(ACE::INet::AuthenticationBase& auth) const
+    bool authenticate(ACE::INet::AuthenticationBase& auth) const override
       {
         if (!password.empty ()) auth.password (password);
         if (do_login)
@@ -99,28 +99,28 @@ class My_FTP_RequestHandler
 {
   public:
     My_FTP_RequestHandler () : read_length_ (0) {}
-    virtual ~My_FTP_RequestHandler () {}
+    ~My_FTP_RequestHandler () override {}
 
   protected:
-    virtual void handle_request_error (ACE::FTP::URL const& url)
+    void handle_request_error (ACE::FTP::URL const& url) override
       {
         std::cout << "ERROR" << std::endl;
         std::cerr << "Failed to handle download for " << url.to_string ().c_str () << std::endl;
       }
 
-    virtual void handle_connection_error (ACE::FTP::URL const& url)
+    void handle_connection_error (ACE::FTP::URL const& url) override
       {
         std::cout << "ERROR" << std::endl;
         std::cerr << "Failed to set up connection for " << url.to_string ().c_str () << std::endl;
       }
 
-    virtual void after_read (char_type const* /*buffer*/, int length_read)
+    void after_read (char_type const* /*buffer*/, int length_read) override
       {
         this->read_length_ += length_read;
         std::cout << "\r [" << this->read_length_ << "/???]";
       }
 
-    virtual void on_eof ()
+    void on_eof () override
       {
         ACE::FTP::ClientRequestHandler::on_eof ();
         std::cout << std::endl;

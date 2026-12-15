@@ -24,7 +24,7 @@ protected:
   /// Keep track of handles marked as active by @c select.
   ACE_Handle_Set active_handles_;
 
-  virtual int open (u_short logger_port) {
+  int open (u_short logger_port) override {
     Iterative_Logging_Server::open (logger_port);
     if (master_handle_set_.set_bit_checked (acceptor ().get_handle ()) == -1)
       {
@@ -34,12 +34,12 @@ protected:
     return 0;
   }
 
-  virtual int wait_for_multiple_events () {
+  int wait_for_multiple_events () override {
     active_handles_ = master_handle_set_;
     return ACE::select (active_handles_.select_width (), active_handles_);
   }
 
-  virtual int handle_connections () {
+  int handle_connections () override {
     int const is_acceptor_set =
       active_handles_.is_set_checked (acceptor ().get_handle ());
     if (is_acceptor_set == -1)
@@ -66,7 +66,7 @@ protected:
     return 0;
   }
 
-  virtual int handle_data (ACE_SOCK_Stream *) {
+  int handle_data (ACE_SOCK_Stream *) override {
     ACE_Handle_Set_Iterator peer_iterator (active_handles_);
 
     for (ACE_HANDLE handle;

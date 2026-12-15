@@ -97,13 +97,13 @@ public:
 
   /////////////////////////////////////////
   // CORBA interface GenericFactory methods
-  virtual CORBA::Object_ptr create_object (
+  CORBA::Object_ptr create_object (
     char const * type_id,
     PortableGroup::Criteria const & the_criteria,
-    PortableGroup::GenericFactory::FactoryCreationId_out factory_creation_id);
+    PortableGroup::GenericFactory::FactoryCreationId_out factory_creation_id) override;
 
-  virtual void delete_object (
-    PortableGroup::GenericFactory::FactoryCreationId const & factory_creation_id);
+  void delete_object (
+    PortableGroup::GenericFactory::FactoryCreationId const & factory_creation_id) override;
 
   //////////////////////////////////////////
   // CORBA interface PullMonitorable methods

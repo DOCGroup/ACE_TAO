@@ -18,8 +18,8 @@ public:
   Test_Topology_Factory ();
   /////////////////////////////////////////////////
   // override virtual methods from Topology_Factory
-  virtual TAO_Notify::Topology_Saver* create_saver ();
-  virtual TAO_Notify::Topology_Loader* create_loader ();
+  TAO_Notify::Topology_Saver* create_saver () override;
+  TAO_Notify::Topology_Loader* create_loader () override;
 };
 
 ACE_FACTORY_DECLARE (PLUGTOP, Test_Topology_Factory)

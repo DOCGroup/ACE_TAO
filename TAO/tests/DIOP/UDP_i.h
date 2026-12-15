@@ -32,14 +32,14 @@ public:
   UDP_i (CORBA::ORB_ptr o);
 
   /// Destructor
-  ~UDP_i ();
+  ~UDP_i () override;
 
-  virtual void invoke (char const *client_name,
-                       UDP_ptr udpHandler,
-                       CORBA::Long request_id);
+  void invoke (char const *client_name,
+               UDP_ptr udpHandler,
+               CORBA::Long request_id) override;
 
   /// Shutdown the server.
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   /// ORB pointer.

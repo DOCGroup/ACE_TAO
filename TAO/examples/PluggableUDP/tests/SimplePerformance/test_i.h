@@ -22,13 +22,13 @@ public:
   Simple_Server_i (CORBA::ORB_ptr orb);
 
   // = The Simple_Server methods.
-  void sendCharSeq (Char_Seq const & charSeq);
+  void sendCharSeq (Char_Seq const & charSeq) override;
 
-  void sendOctetSeq (Octet_Seq const & octetSeq);
+  void sendOctetSeq (Octet_Seq const & octetSeq) override;
 
-  CORBA::Long get_number (CORBA::Long num);
+  CORBA::Long get_number (CORBA::Long num) override;
 
-  void shutdown ();
+  void shutdown () override;
 
 private:
   CORBA::ORB_var orb_;

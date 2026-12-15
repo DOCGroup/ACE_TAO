@@ -28,7 +28,7 @@ public:
   int run (int argc, ACE_TCHAR* argv[]);
 
   /// The skeleton methods.
-  virtual void disconnect_push_supplier ();
+  void disconnect_push_supplier () override;
 
 private:
 };

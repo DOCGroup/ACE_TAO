@@ -41,7 +41,7 @@ namespace ACE
     public:
       Constraint_Interpreter () = default;
 
-      virtual ~Constraint_Interpreter () = default;
+      ~Constraint_Interpreter () override = default;
 
       /**
        * This method builds an expression tree representing the

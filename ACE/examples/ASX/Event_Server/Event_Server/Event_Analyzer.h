@@ -20,18 +20,18 @@
 class Event_Analyzer : public ACE_Task<ACE_SYNCH>
 {
 public:
-  virtual int open (void *a = 0);
-  virtual int close (u_long flags = 0);
+  int open (void *a = 0) override;
+  int close (u_long flags = 0) override;
 
-  virtual int put (ACE_Message_Block *msg,
-                   ACE_Time_Value * = 0);
+  int put (ACE_Message_Block *msg,
+           ACE_Time_Value * = 0) override;
   // Entry point into this task.
 
   // Dynamic linking hooks (not used).
-  virtual int init (int argc, ACE_TCHAR *argv[]);
-  virtual int fini ();
-  virtual int info (ACE_TCHAR **info_string,
-                    size_t length) const;
+  int init (int argc, ACE_TCHAR *argv[]) override;
+  int fini () override;
+  int info (ACE_TCHAR **info_string,
+            size_t length) const override;
 private:
   /// Process watermark control messages.
   virtual int control (ACE_Message_Block *);

@@ -33,33 +33,33 @@ public:
   TAO_Notify_StructuredEvent_No_Copy (CosNotification::StructuredEvent const& notification);
 
   /// Destructor
-  virtual ~TAO_Notify_StructuredEvent_No_Copy ();
+  ~TAO_Notify_StructuredEvent_No_Copy () override;
 
   /// marshal this event into a CDR buffer (for persistence)
-  virtual void marshal (TAO_OutputCDR & cdr) const;
+  void marshal (TAO_OutputCDR & cdr) const override;
 
-  CORBA::Boolean do_match (CosNotifyFilter::Filter_ptr filter) const;
+  CORBA::Boolean do_match (CosNotifyFilter::Filter_ptr filter) const override;
 
   /// Convert to CosNotification::Structured type
-  virtual void convert (CosNotification::StructuredEvent& notification) const;
+  void convert (CosNotification::StructuredEvent& notification) const override;
 
   /// Get the event type.
-  virtual TAO_Notify_EventType const& type () const;
+  TAO_Notify_EventType const& type () const override;
 
   /// Push event to consumer
-  virtual void push (TAO_Notify_Consumer* consumer) const;
+  void push (TAO_Notify_Consumer* consumer) const override;
 
   /// Push event to the Event_Forwarder interface
-  virtual void push (Event_Forwarder::StructuredProxyPushSupplier_ptr forwarder) const;
+  void push (Event_Forwarder::StructuredProxyPushSupplier_ptr forwarder) const override;
 
   /// Push event to the Event_Forwarder interface
-  virtual void push_no_filtering (Event_Forwarder::StructuredProxyPushSupplier_ptr forwarder) const;
+  void push_no_filtering (Event_Forwarder::StructuredProxyPushSupplier_ptr forwarder) const override;
 
   /// Push event to the Event_Forwarder interface
-  virtual void push (Event_Forwarder::ProxyPushSupplier_ptr forwarder) const;
+  void push (Event_Forwarder::ProxyPushSupplier_ptr forwarder) const override;
 
   /// Push event to the Event_Forwarder interface
-  virtual void push_no_filtering (Event_Forwarder::ProxyPushSupplier_ptr forwarder) const;
+  void push_no_filtering (Event_Forwarder::ProxyPushSupplier_ptr forwarder) const override;
 
   /// unmarshal this event from a CDR buffer (for persistence)
   /// \return the new event, or nullptr if this is the wrong type of event.
@@ -67,7 +67,7 @@ public:
 
 protected:
   /// returns a copy of this event allocated on the heap
-  virtual TAO_Notify_Event * copy () const;
+  TAO_Notify_Event * copy () const override;
 
   /// Structured Event
   CosNotification::StructuredEvent const* notification_;
@@ -88,7 +88,7 @@ public:
   TAO_Notify_StructuredEvent (CosNotification::StructuredEvent const& notification);
 
   /// Destructor
-  virtual ~TAO_Notify_StructuredEvent ();
+  ~TAO_Notify_StructuredEvent () override;
 
 
 protected:

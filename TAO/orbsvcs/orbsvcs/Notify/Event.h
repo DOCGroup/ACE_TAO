@@ -50,7 +50,7 @@ public:
   TAO_Notify_Event &operator= (TAO_Notify_Event &&) = delete;
 
   /// Destructor
-  virtual ~TAO_Notify_Event ();
+  ~TAO_Notify_Event () override;
 
   /// Translate Any to Structured
   static void translate (CORBA::Any const& any, CosNotification::StructuredEvent& notification);
@@ -125,7 +125,7 @@ private:
   /// Return a pointer to a copy of this event on the heap
   virtual TAO_Notify_Event* copy () const = 0;
 
-  virtual void release ();
+  void release () override;
 
   mutable Ptr clone_;
   bool        is_on_heap_;

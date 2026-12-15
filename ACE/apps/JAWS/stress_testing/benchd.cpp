@@ -35,10 +35,10 @@ public:
                  char const *ip_addr,
                  char const *interface_,
                  ACE_Reactor &reactor);
-  ~Handle_Events ();
+  ~Handle_Events () override;
 
-  virtual int handle_input (ACE_HANDLE);
-  virtual int handle_close (ACE_HANDLE, ACE_Reactor_Mask);
+  int handle_input (ACE_HANDLE) override;
+  int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
 
 private:
   int serve (char *buf);

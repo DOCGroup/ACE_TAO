@@ -22,12 +22,12 @@
 class TestSupplier
 : public POA_CosNotifyComm::StructuredPushSupplier
 {
-  virtual void disconnect_structured_push_supplier()
+  void disconnect_structured_push_supplier() override
   {
   }
 
-  virtual void subscription_change( CosNotification::EventTypeSeq const&,
-                                    CosNotification::EventTypeSeq const&)
+  void subscription_change( CosNotification::EventTypeSeq const&,
+                                    CosNotification::EventTypeSeq const&) override
   {
   }
 };
@@ -35,15 +35,15 @@ class TestSupplier
 class TestConsumer
 : public POA_CosNotifyComm::StructuredPushConsumer
 {
-  virtual void disconnect_structured_push_consumer()
+  void disconnect_structured_push_consumer() override
   {
   }
 
-  virtual void offer_change( CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&)
+  void offer_change( CosNotification::EventTypeSeq const&, CosNotification::EventTypeSeq const&) override
   {
   }
 
-  virtual void push_structured_event(CosNotification::StructuredEvent const&)
+  void push_structured_event(CosNotification::StructuredEvent const&) override
   {
   }
 };

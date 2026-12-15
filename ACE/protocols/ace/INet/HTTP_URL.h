@@ -36,21 +36,21 @@ namespace ACE
               URL ();
               URL (ACE_CString const& url_string);
               URL (URL const& url);
-              virtual ~URL ();
+              ~URL () override;
 
               URL& operator =(URL const& url);
 
-              virtual ACE_CString const& get_scheme () const;
+              ACE_CString const& get_scheme () const override;
 
-              virtual ACE_CString const& get_query () const;
+              ACE_CString const& get_query () const override;
 
-              virtual ACE_CString const& get_fragment () const;
+              ACE_CString const& get_fragment () const override;
 
               virtual ACE_CString get_request_uri () const;
 
-              virtual void set_query (ACE_CString const& query);
+              void set_query (ACE_CString const& query) override;
 
-              virtual void set_fragment (ACE_CString const& fargment);
+              void set_fragment (ACE_CString const& fargment) override;
 
               void set_proxy (ACE_CString const& proxy_host, u_short proxy_port = HTTP_PROXY_PORT);
 
@@ -60,9 +60,9 @@ namespace ACE
 
               bool has_proxy () const;
 
-              virtual ACE_CString to_string () const;
+              ACE_CString to_string () const override;
 
-              virtual u_short default_port () const;
+              u_short default_port () const override;
 
               static char const* PROTOCOL;
 
@@ -77,7 +77,7 @@ namespace ACE
             protected:
               URL (u_short port);
 
-              virtual ACE::INet::ClientRequestHandler* create_default_request_handler () const;
+              ACE::INet::ClientRequestHandler* create_default_request_handler () const override;
 
             private:
               ACE_CString query_;
@@ -91,9 +91,9 @@ namespace ACE
                 {
                   public:
                     Factory ();
-                    virtual ~Factory ();
-                    virtual ACE_CString const& protocol ();
-                    virtual ACE::INet::URL_Base* create_from_string (ACE_CString const& url_string);
+                    ~Factory () override;
+                    ACE_CString const& protocol () override;
+                    ACE::INet::URL_Base* create_from_string (ACE_CString const& url_string) override;
                 };
 
               using TURLFactorySingleton = ACE_Singleton<Factory, ACE_Null_Mutex>;

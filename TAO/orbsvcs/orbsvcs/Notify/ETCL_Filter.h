@@ -36,24 +36,24 @@ public:
   friend class TAO_Notify_ETCL_Filter;
 
   TAO_Notify_Constraint_Expr ();
-  virtual ~TAO_Notify_Constraint_Expr ();
+  ~TAO_Notify_Constraint_Expr () override;
 
   void save_persistent (
-    TAO_Notify::Topology_Saver& saver);
+    TAO_Notify::Topology_Saver& saver) override;
 
 
   void load_attrs(
-    TAO_Notify::NVPList const& attrs);
+    TAO_Notify::NVPList const& attrs) override;
 
   TAO_Notify::Topology_Object* load_child (
     ACE_CString const &type,
     CORBA::Long id,
-    TAO_Notify::NVPList const& attrs);
+    TAO_Notify::NVPList const& attrs) override;
 
 
 private:
   /// Release this object.
-  virtual void release ();
+  void release () override;
 
   /// Constraint expression associated with the interpreter.
   CosNotifyFilter::ConstraintExp constr_expr;
@@ -77,44 +77,44 @@ public:
                           TAO_Notify_Object::ID const& id);
 
   /// Destructor
-  virtual ~TAO_Notify_ETCL_Filter ();
+  ~TAO_Notify_ETCL_Filter () override;
 
-  virtual void save_persistent (TAO_Notify::Topology_Saver& saver);
-  void load_attrs(TAO_Notify::NVPList const& attrs);
+  void save_persistent (TAO_Notify::Topology_Saver& saver) override;
+  void load_attrs(TAO_Notify::NVPList const& attrs) override;
   TAO_Notify::Topology_Object* load_child (ACE_CString const &type,
-    CORBA::Long id, TAO_Notify::NVPList const& attrs);
+    CORBA::Long id, TAO_Notify::NVPList const& attrs) override;
 
 protected:
-  virtual char * constraint_grammar ();
+  char * constraint_grammar () override;
 
-  virtual CosNotifyFilter::ConstraintInfoSeq * add_constraints (CosNotifyFilter::ConstraintExpSeq const & constraint_list);
+  CosNotifyFilter::ConstraintInfoSeq * add_constraints (CosNotifyFilter::ConstraintExpSeq const & constraint_list) override;
 
-  virtual void modify_constraints (CosNotifyFilter::ConstraintIDSeq const & del_list,
-                                   CosNotifyFilter::ConstraintInfoSeq const & modify_list);
+  void modify_constraints (CosNotifyFilter::ConstraintIDSeq const & del_list,
+                           CosNotifyFilter::ConstraintInfoSeq const & modify_list) override;
 
-  virtual CosNotifyFilter::ConstraintInfoSeq * get_constraints (CosNotifyFilter::ConstraintIDSeq const & id_list);
+  CosNotifyFilter::ConstraintInfoSeq * get_constraints (CosNotifyFilter::ConstraintIDSeq const & id_list) override;
 
-  virtual CosNotifyFilter::ConstraintInfoSeq * get_all_constraints ();
+  CosNotifyFilter::ConstraintInfoSeq * get_all_constraints () override;
 
-  virtual void remove_all_constraints ();
+  void remove_all_constraints () override;
 
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual CORBA::Boolean match (CORBA::Any const & filterable_data);
+  CORBA::Boolean match (CORBA::Any const & filterable_data) override;
 
-  virtual CORBA::Boolean match_structured (CosNotification::StructuredEvent const & filterable_data);
+  CORBA::Boolean match_structured (CosNotification::StructuredEvent const & filterable_data) override;
 
-  virtual CORBA::Boolean match_typed (CosNotification::PropertySeq const & filterable_data);
+  CORBA::Boolean match_typed (CosNotification::PropertySeq const & filterable_data) override;
 
-  virtual CosNotifyFilter::CallbackID attach_callback (CosNotifyComm::NotifySubscribe_ptr callback);
+  CosNotifyFilter::CallbackID attach_callback (CosNotifyComm::NotifySubscribe_ptr callback) override;
 
-  virtual void detach_callback (CosNotifyFilter::CallbackID callback);
+  void detach_callback (CosNotifyFilter::CallbackID callback) override;
 
-  virtual CosNotifyFilter::CallbackIDSeq * get_callbacks ();
+  CosNotifyFilter::CallbackIDSeq * get_callbacks () override;
 
 private:
   /// Release this object.
-  virtual void release ();
+  void release () override;
 
   void add_constraints_i (CosNotifyFilter::ConstraintInfoSeq const& constraint_info_seq);
   void add_constraint_i (CosNotifyFilter::ConstraintInfo const& constraint,

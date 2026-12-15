@@ -31,23 +31,23 @@ public:
 
 protected:
   // = ACE_Task hooks.
-  virtual int open (void *a = 0);
+  int open (void *a = 0) override;
   // Called by the Stream to initialize the router.
 
-  virtual int close (u_long flags = 0);
+  int close (u_long flags = 0) override;
   // Called by the Stream to shutdown the router.
 
-  virtual int put (ACE_Message_Block *msg, ACE_Time_Value * = 0);
+  int put (ACE_Message_Block *msg, ACE_Time_Value * = 0) override;
   // Called by the <Peer_Handler> to pass a message to the
   // <Consumer_Router>.  The <Consumer_Router> queues up this message,
   // which is then processed in the <svc> method in a separate thread.
 
-  virtual int svc ();
+  int svc () override;
   // Runs in a separate thread to dequeue messages and pass them up
   // the stream.
 
   // = Dynamic linking hooks.
-  virtual int info (ACE_TCHAR **info_string, size_t length) const;
+  int info (ACE_TCHAR **info_string, size_t length) const override;
   // Returns information about this service.
 };
 

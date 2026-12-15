@@ -18,18 +18,18 @@ class AMH_Servant
 public:
   AMH_Servant (CORBA::ORB_ptr orb);
 
-  virtual ~AMH_Servant ();
+  ~AMH_Servant () override;
 
   /// parse arguments from command line for sleep time
   virtual int parse_args (int &argc, ACE_TCHAR **argv);
 
   // = The skeleton methods
-  virtual void start_test (Test::AMH_RoundtripResponseHandler_ptr _tao_rh);
+  void start_test (Test::AMH_RoundtripResponseHandler_ptr _tao_rh) override;
 
-  virtual void end_test (Test::AMH_RoundtripResponseHandler_ptr _tao_rh);
+  void end_test (Test::AMH_RoundtripResponseHandler_ptr _tao_rh) override;
 
-  virtual void test_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
-                            Test::Timestamp send_time);
+  void test_method (Test::AMH_RoundtripResponseHandler_ptr _tao_rh,
+                    Test::Timestamp send_time) override;
 
 protected:
   ACE_Reactor *reactor_;

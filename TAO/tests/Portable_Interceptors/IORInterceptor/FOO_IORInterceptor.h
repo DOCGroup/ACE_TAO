@@ -50,25 +50,25 @@ public:
    */
   /// @{
   /// Return the name of this IORInterceptor.
-  virtual char * name ();
+  char * name () override;
 
   /// Cleanup resources acquired by this IORInterceptor.
-  virtual void destroy ();
+  void destroy () override;
 
   /// Add the tagged components to the IOR.
-  virtual void establish_components (
-      PortableInterceptor::IORInfo_ptr info);
+  void establish_components (
+      PortableInterceptor::IORInfo_ptr info) override;
 
-  virtual void components_established (
-      PortableInterceptor::IORInfo_ptr info);
+  void components_established (
+      PortableInterceptor::IORInfo_ptr info) override;
 
-  virtual void adapter_manager_state_changed (
+  void adapter_manager_state_changed (
       char const * id,
-      PortableInterceptor::AdapterState state);
+      PortableInterceptor::AdapterState state) override;
 
-  virtual void adapter_state_changed (
+  void adapter_state_changed (
       PortableInterceptor::ObjectReferenceTemplateSeq const & templates,
-      PortableInterceptor::AdapterState state);
+      PortableInterceptor::AdapterState state) override;
 
   /// @}
 

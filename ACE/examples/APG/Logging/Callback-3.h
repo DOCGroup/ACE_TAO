@@ -28,7 +28,7 @@ public:
         }
     }
 
-  virtual ~Callback ()
+  ~Callback () override
     {
       if (this->logger_)
         {
@@ -37,7 +37,7 @@ public:
       delete this->logger_;
     }
 
-  void log (ACE_Log_Record &log_record)
+  void log (ACE_Log_Record &log_record) override
     {
       if (!this->logger_)
         {

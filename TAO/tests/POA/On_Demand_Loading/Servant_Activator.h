@@ -41,8 +41,8 @@ public:
    * Activator or the Servant Locator interface is invoked
    * respectively.
    */
-  virtual PortableServer::Servant incarnate (PortableServer::ObjectId const &oid,
-                                             PortableServer::POA_ptr poa);
+  PortableServer::Servant incarnate (PortableServer::ObjectId const &oid,
+                                     PortableServer::POA_ptr poa) override;
 
   /**
    * This method is invoked whenever a test servant is
@@ -52,11 +52,11 @@ public:
    * the ServantActivator invokes this method which will destroy the
    * servant associated with the object.
    */
-  virtual void etherealize (PortableServer::ObjectId const &oid,
-                            PortableServer::POA_ptr adapter,
-                            PortableServer::Servant servant,
-                            CORBA::Boolean cleanup_in_progress,
-                            CORBA::Boolean remaining_activations);
+  void etherealize (PortableServer::ObjectId const &oid,
+                    PortableServer::POA_ptr adapter,
+                    PortableServer::Servant servant,
+                    CORBA::Boolean cleanup_in_progress,
+                    CORBA::Boolean remaining_activations) override;
 
   /// Returns an ObjectId when given a DLL name and the factory
   /// function in the DLL that will create an appropriate Servant.

@@ -170,17 +170,17 @@ class Locator_Export PingReceiver :
 {
  public:
   PingReceiver (LiveEntry * entry, PortableServer::POA_ptr poa);
-  virtual ~PingReceiver ();
+  ~PingReceiver () override;
 
   /// Called by the entry if it is no longer interested in the result of
   /// a ping.
   void cancel ();
 
   /// Called when an anticipated ping reply is received
-  void ping ();
+  void ping () override;
 
   /// Called when an anticipated ping raises an exception
-  void ping_excep (Messaging::ExceptionHolder * excep_holder);
+  void ping_excep (Messaging::ExceptionHolder * excep_holder) override;
 
  private:
   PortableServer::POA_var poa_;
@@ -241,13 +241,13 @@ class Locator_Export LiveCheck : public ACE_Event_Handler
   friend class LC_TimeoutGuard;
 
   LiveCheck ();
-  ~LiveCheck ();
+  ~LiveCheck () override;
 
   void init (CORBA::ORB_ptr orb,
              ACE_Time_Value const &interval);
   void shutdown ();
   int handle_timeout (ACE_Time_Value const &current_time,
-                      void const *act = nullptr);
+                      void const *act = nullptr) override;
   bool has_server (char const *server);
   void add_server (char const *server,
                    bool may_ping,

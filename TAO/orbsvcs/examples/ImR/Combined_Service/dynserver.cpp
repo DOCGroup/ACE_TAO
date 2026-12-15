@@ -43,7 +43,7 @@ public:
       this->wait();
     }
   }
-  virtual int svc()
+  int svc() override
   {
     orb_->run();
     orb_ = ORB::_nil();

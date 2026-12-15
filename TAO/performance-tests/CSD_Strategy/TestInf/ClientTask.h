@@ -21,9 +21,9 @@ public:
   void add_engine(ClientEngine* engine);
   void num_loops(unsigned num_loops);
 
-  virtual int open(void* arg = 0);
-  virtual int svc();
-  virtual int close(u_long);
+  int open(void* arg = 0) override;
+  int svc() override;
+  int close(u_long) override;
 
   unsigned failure_count() const;
 
