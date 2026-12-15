@@ -19,7 +19,7 @@ public:
    ~Test_i () override;
 
    /// Try and create a persistant POA
-   int try_and_create_POA ();
+   int try_and_create_POA () override;
 
    void shutdown () override;
 

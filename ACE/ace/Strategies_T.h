@@ -134,11 +134,11 @@ public:
                           ACE_Thread_Manager * = nullptr);
   int open (SVC_HANDLER *,
             ACE_Thread_Manager * = nullptr);
-  virtual ~ACE_Singleton_Strategy ();
+  ~ACE_Singleton_Strategy () override;
 
   /// Create a Singleton SVC_HANDLER by always returning the same
   /// SVC_HANDLER.  Returns -1 on failure, else 0.
-  virtual int make_svc_handler (SVC_HANDLER *&);
+  int make_svc_handler (SVC_HANDLER *&) override;
 
   /// Dump the state of an object.
   void dump () const;
@@ -188,7 +188,7 @@ public:
 
   /// Create a SVC_HANDLER by dynamically linking it from a DLL.
   /// Returns -1 on failure, else 0.
-  virtual int make_svc_handler (SVC_HANDLER *&);
+  int make_svc_handler (SVC_HANDLER *&) override;
 
   /// Dump the state of an object.
   void dump () const;
@@ -291,13 +291,13 @@ public:
                     int flags = 0);
 
   /// Destructor.
-  virtual ~ACE_Reactive_Strategy ();
+  ~ACE_Reactive_Strategy () override;
 
   // = Factory method.
   /// Activate the @a svc_handler by registering it with the <Reactor>
   /// and then calling it's <open> hook.
-  virtual int activate_svc_handler (SVC_HANDLER *svc_handler,
-                                    void *arg = nullptr);
+  int activate_svc_handler (SVC_HANDLER *svc_handler,
+                            void *arg = nullptr) override;
 
   /// Dump the state of an object.
   void dump () const;
@@ -350,7 +350,7 @@ public:
                     int n_threads = 1,
                     int flags = 0);
 
-  virtual ~ACE_Thread_Strategy ();
+  ~ACE_Thread_Strategy () override;
 
   /**
    * Activate the @a svc_handler with an appropriate concurrency
@@ -358,8 +358,8 @@ public:
    * its @c open method and then calling its @c activate method to turn
    * it into an active object.
    */
-  virtual int activate_svc_handler (SVC_HANDLER *svc_handler,
-                                    void *arg = nullptr);
+  int activate_svc_handler (SVC_HANDLER *svc_handler,
+                            void *arg = nullptr) override;
 
   /// Dump the state of an object.
   void dump () const;
@@ -413,7 +413,7 @@ public:
                     ACE_Reactor * = nullptr,
                     int avoid_zombies = 0);
 
-  virtual ~ACE_Process_Strategy ();
+  ~ACE_Process_Strategy () override;
 
   /**
    * Activate the @a svc_handler with an appropriate concurrency
@@ -421,8 +421,8 @@ public:
    * and then calling the @c open() method of the SVC_HANDLER in the
    * child.
    */
-  virtual int activate_svc_handler (SVC_HANDLER *svc_handler,
-                                    void *arg = nullptr);
+  int activate_svc_handler (SVC_HANDLER *svc_handler,
+                            void *arg = nullptr) override;
 
   /// Dump the state of an object.
   void dump () const;
@@ -636,13 +636,13 @@ public:
   // = Scheduling methods
 
   /// Suspend hook.
-  virtual int suspend ();
+  int suspend () override;
 
   /// Resume hook.
-  virtual int resume ();
+  int resume () override;
 
   /// Dump the state of the object.
-  virtual void dump () const;
+  void dump () const override;
 
 protected:
   /// Reactor
@@ -672,13 +672,13 @@ public:
   // = Scheduling methods
 
   /// Suspend hook.
-  virtual int suspend ();
+  int suspend () override;
 
   /// Resume hook.
-  virtual int resume ();
+  int resume () override;
 
   /// Dump the state of the object.
-  virtual void dump () const;
+  void dump () const override;
 
 protected:
   /// Thread Manager
@@ -704,7 +704,7 @@ public:
   using base_type = ACE_Creation_Strategy<SVC_HANDLER>;
 
   /// This is a no-op.
-  virtual int make_svc_handler (SVC_HANDLER *&);
+  int make_svc_handler (SVC_HANDLER *&) override;
 };
 
 /**
@@ -727,8 +727,8 @@ public:
   using base_type = ACE_Concurrency_Strategy<SVC_HANDLER>;
 
   /// This is a no-op.
-  virtual int activate_svc_handler (SVC_HANDLER *svc_handler,
-                                    void *arg = nullptr);
+  int activate_svc_handler (SVC_HANDLER *svc_handler,
+                            void *arg = nullptr) override;
 };
 
 template <class T>

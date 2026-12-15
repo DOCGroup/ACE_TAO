@@ -53,7 +53,7 @@ public:
               Thread_Timer_Queue_Custom_Handler_Test &timer_queue_driver);
 
   /// This method runs the event loop in the new thread.
-  virtual int svc ();
+  int svc () override;
 
   /// @name Helper methods
   /// @{
@@ -100,11 +100,11 @@ class ACE_Svc_Export Thread_Timer_Queue_Custom_Handler_Test : public Timer_Queue
 {
 public:
   Thread_Timer_Queue_Custom_Handler_Test ();
-  ~Thread_Timer_Queue_Custom_Handler_Test ();
+  ~Thread_Timer_Queue_Custom_Handler_Test () override;
 
-  virtual int display_menu ();
-  virtual int init ();
-  virtual int run_test ();
+  int display_menu () override;
+  int init () override;
+  int run_test () override;
 
 private:
   /// Subclassed from ACE_Task.

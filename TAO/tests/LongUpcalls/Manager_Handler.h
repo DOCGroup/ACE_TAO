@@ -13,8 +13,8 @@ public:
                    Test::Controller_ptr controller);
 
   // = The skeleton methods
-  virtual void start_workers ();
-  virtual void start_workers_excep (::Messaging::ExceptionHolder *holder);
+  void start_workers () override;
+  void start_workers_excep (::Messaging::ExceptionHolder *holder) override;
 
 private:
   /// Manager used to reissue the request from the upcall context.

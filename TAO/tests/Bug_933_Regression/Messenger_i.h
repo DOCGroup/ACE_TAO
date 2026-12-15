@@ -15,9 +15,9 @@ public:
 
   virtual ~Messenger_i ();
 
-  virtual void send_message (const CORBA::OctetSeq & user_name);
+  void send_message (const CORBA::OctetSeq & user_name) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 private:
   /// Use an ORB reference to convert strings to objects and shutdown
   /// the application.

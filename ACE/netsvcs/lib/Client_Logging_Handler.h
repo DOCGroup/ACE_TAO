@@ -52,22 +52,22 @@ public:
 
   /// Activate this instance of the ACE_Client_Logging_Handler
   /// (called by the ACE_Client_Logging_Acceptor).
-  virtual int open (void * = 0);
+  int open (void * = 0) override;
 
   /// Return the handle of the IPC endpoint.
-  virtual ACE_HANDLE get_handle () const;
+  ACE_HANDLE get_handle () const override;
 
   /// Called when object is removed from the ACE_Reactor.
-  virtual int close (u_long);
+  int close (u_long) override;
 
 private:
   /// Handle SIGPIPE.
-  virtual int handle_signal (int signum,
-                             siginfo_t *,
-                             ucontext_t *);
+  int handle_signal (int signum,
+                     siginfo_t *,
+                     ucontext_t *) override;
 
   /// Receive logging records from applications.
-  virtual int handle_input (ACE_HANDLE);
+  int handle_input (ACE_HANDLE) override;
 
   /**
    * Receive logging records from applications.  This is necessary to
@@ -75,10 +75,10 @@ private:
    * data easily due to its overly simple interface...  This just
    * calls handle_input().
    */
-  virtual int handle_exception (ACE_HANDLE);
+  int handle_exception (ACE_HANDLE) override;
 
   /// Called back when it's ok to send.
-  virtual int handle_output (ACE_HANDLE);
+  int handle_output (ACE_HANDLE) override;
 
   /// Send the @a log_record to the logging server.
   int send (ACE_Log_Record &log_record);

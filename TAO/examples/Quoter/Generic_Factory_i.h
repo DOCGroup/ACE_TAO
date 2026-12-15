@@ -20,11 +20,11 @@ class Quoter_Generic_Factory_i : public POA_Stock::Quoter_Generic_Factory
 {
 public:
   Quoter_Generic_Factory_i (int debug_level = 1);
-  ~Quoter_Generic_Factory_i ();
+  ~Quoter_Generic_Factory_i () override;
 
   /// Returns true if the Generic Factory is able to forward a request
   /// for creating an object described by the <factory_key>.
-  CORBA::Boolean supports (CosLifeCycle::Key const &factory_key);
+  CORBA::Boolean supports (CosLifeCycle::Key const &factory_key) override;
 
   /**
    * Returns an object reference to a newly created object, though the
@@ -32,7 +32,7 @@ public:
    * request to a more concrete Factory.
    */
   CORBA::Object_ptr create_object (CosLifeCycle::Key const &factory_key,
-                                   CosLifeCycle::Criteria const &the_criteria);
+                                   CosLifeCycle::Criteria const &the_criteria) override;
 
 private:
   /// a helper to get the proper naming context.

@@ -22,11 +22,11 @@ public:
   Stopwatch_imp (CORBA::ORB_ptr, Timer_imp *);
 
   // = The Simple_Server methods.
-  void start ();
+  void start () override;
 
-  void stop ();
+  void stop () override;
 
-  void shutdown ();
+  void shutdown () override;
 
 private:
   /// The ORB

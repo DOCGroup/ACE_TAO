@@ -17,11 +17,11 @@ public:
   int shutdown_received ();
 
   // = The skeleton methods
-  virtual Test::Process_ptr create_new_process ();
+  Test::Process_ptr create_new_process () override;
 
-  virtual void noop ();
+  void noop () override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

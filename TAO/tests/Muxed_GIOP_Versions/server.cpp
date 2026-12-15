@@ -67,7 +67,7 @@ public:
   Worker (CORBA::ORB_ptr orb);
 
   /// The thread entry point.
-  virtual int svc ();
+  int svc () override;
 
 private:
   /// The orb
@@ -85,7 +85,7 @@ public:
   SelfClient (CORBA::ORB_ptr orb, Simple_Server_ptr server, int niterations);
   // ctor
 
-  virtual int svc ();
+  int svc () override;
   // The thread entry point.
 
 private:

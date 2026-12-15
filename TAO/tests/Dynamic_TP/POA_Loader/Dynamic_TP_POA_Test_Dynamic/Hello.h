@@ -14,11 +14,11 @@ public:
   Hello (CORBA::ORB_ptr orb);
 
   // = The skeleton methods
-  virtual CORBA::Short sleep_sec ();
-  virtual void sleep_sec (CORBA::Short sleep_sec);
-  virtual char * get_string (CORBA::Long);
+  CORBA::Short sleep_sec () override;
+  void sleep_sec (CORBA::Short sleep_sec) override;
+  char * get_string (CORBA::Long) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

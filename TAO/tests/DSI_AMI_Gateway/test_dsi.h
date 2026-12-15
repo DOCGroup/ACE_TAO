@@ -29,20 +29,20 @@ public:
   /**
    * Turns around and calls invoke, but using AMH style handler
    */
-  virtual void _dispatch (TAO_ServerRequest &request,
-                          TAO::Portable_Server::Servant_Upcall *context);
+  void _dispatch (TAO_ServerRequest &request,
+                  TAO::Portable_Server::Servant_Upcall *context) override;
 
   // we need this because it is a pure virtual method in
   // its parent class
-  virtual void invoke (CORBA::ServerRequest_ptr request);
+  void invoke (CORBA::ServerRequest_ptr request) override;
   virtual void invoke (CORBA::ServerRequest_ptr request,
                        TAO_AMH_DSI_Response_Handler_ptr rh);
 
-  virtual CORBA::RepositoryId _primary_interface (
+  CORBA::RepositoryId _primary_interface (
       PortableServer::ObjectId const &oid,
-      PortableServer::POA_ptr poa);
+      PortableServer::POA_ptr poa) override;
 
-  virtual PortableServer::POA_ptr _default_POA ();
+  PortableServer::POA_ptr _default_POA () override;
 
 private:
   /// The ORB.

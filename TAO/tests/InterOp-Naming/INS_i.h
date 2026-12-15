@@ -16,10 +16,10 @@ public:
   INS_i ();
 
   /// Destructor.
-  ~INS_i ();
+  ~INS_i () override;
 
   /// test the INS.
-  char * test_ins ();
+  char * test_ins () override;
 
   /// Set the ORB pointer.
   void orb (CORBA::ORB_ptr o);

@@ -45,13 +45,13 @@ public:
   void disconnect ();
 
   /// push the event to the consumer.
-  virtual void push (CORBA::Any const &data);
+  void push (CORBA::Any const &data) override;
 
   /// disconnect the consumer from the EC.
-  virtual void disconnect_push_consumer ();
+  void disconnect_push_consumer () override;
 
   /// Parse the command line options.
-  virtual int parse_args (int argc, ACE_TCHAR *argv []);
+  int parse_args (int argc, ACE_TCHAR *argv []) override;
 
 private:
   /// We talk to the EC using this proxy.

@@ -40,7 +40,7 @@ public:
   TAO_Notify_Admin ();
 
   /// Destructor
-  virtual ~TAO_Notify_Admin ();
+  ~TAO_Notify_Admin () override;
 
   /// Init
   void init (TAO_Notify::Topology_Parent * parent);
@@ -69,21 +69,21 @@ public:
   TAO_Notify_EventChannel * event_channel () const;
 
   /// Shutdown
-  virtual int shutdown ();
+  int shutdown () override;
 
-  virtual void save_persistent (TAO_Notify::Topology_Saver& saver);
-  virtual TAO_Notify::Topology_Object* load_child (ACE_CString const &type,
-    CORBA::Long id, TAO_Notify::NVPList const& attrs);
-  virtual void reconnect ();
+  void save_persistent (TAO_Notify::Topology_Saver& saver) override;
+  TAO_Notify::Topology_Object* load_child (ACE_CString const &type,
+    CORBA::Long id, TAO_Notify::NVPList const& attrs) override;
+  void reconnect () override;
 
   virtual void validate ();
 
   void set_default (bool is_default);
   bool is_default () const;
-  virtual void load_attrs(TAO_Notify::NVPList const& attrs);
+  void load_attrs(TAO_Notify::NVPList const& attrs) override;
 
 protected:
-  void save_attrs (TAO_Notify::NVPList& attrs);
+  void save_attrs (TAO_Notify::NVPList& attrs) override;
   virtual char const * get_admin_type_name () const = 0;
 
   using TAO_Notify_Proxy_Container = TAO_Notify_Container_T<TAO_Notify_Proxy>;

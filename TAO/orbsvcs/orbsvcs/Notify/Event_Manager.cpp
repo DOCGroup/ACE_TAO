@@ -24,7 +24,7 @@ public:
   TAO_Notify_ProxyConsumer_Update_Worker (TAO_Notify_EventTypeSeq const& added, TAO_Notify_EventTypeSeq const& removed);
 
 protected:
-  void work (TAO_Notify_ProxyConsumer* proxy);
+  void work (TAO_Notify_ProxyConsumer* proxy) override;
 
   TAO_Notify_EventTypeSeq const& added_;
   TAO_Notify_EventTypeSeq const& removed_;
@@ -41,7 +41,7 @@ public:
   TAO_Notify_ProxySupplier_Update_Worker (TAO_Notify_EventTypeSeq const& added, TAO_Notify_EventTypeSeq const& removed);
 
 protected:
-  void work (TAO_Notify_ProxySupplier* proxy);
+  void work (TAO_Notify_ProxySupplier* proxy) override;
 
   TAO_Notify_EventTypeSeq const& added_;
   TAO_Notify_EventTypeSeq const& removed_;

@@ -26,7 +26,7 @@ public:
   {
   }
 
-  virtual bool execute (char const* command)
+  bool execute (char const* command) override
   {
     if (ACE_OS::strcmp (command, TAO_NS_CONTROL_REMOVE_CONSUMERADMIN) == 0)
       {

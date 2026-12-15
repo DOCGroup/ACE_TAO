@@ -11,7 +11,7 @@ class TestClient : public ACE_Task_Base, public ACE_Capabilities
 public:
   TestClient (CORBA::ORB_ptr orb, int argc, ACE_TCHAR *argv[]);
 
-  virtual ~TestClient();
+  ~TestClient() override;
 
   void run();
 
@@ -19,7 +19,7 @@ private:
   int parseCommands (int argc, ACE_TCHAR *argv[]);
   void buildIORList();
   void pause(int milliseconds);
-  virtual int svc();
+  int svc() override;
 
   CORBA::ORB_var     orb_;
   std::vector<ACE_TString> iors_;

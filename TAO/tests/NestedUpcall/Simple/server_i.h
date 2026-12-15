@@ -6,12 +6,12 @@ public:
   server_i (int quiet,
             CORBA::ORB_ptr orb);
 
-  void ping (CORBA::UShort time_to_live);
+  void ping (CORBA::UShort time_to_live) override;
 
   void start (client_ptr c,
-              CORBA::UShort time_to_live);
+              CORBA::UShort time_to_live) override;
 
-  void shutdown ();
+  void shutdown () override;
 
 private:
   int quiet_;

@@ -9,7 +9,7 @@ class corbaloc_Status_i : public POA_corbaloc::Status
 public:
   corbaloc_Status_i ();
 
-  CORBA::Boolean print_status ();
+  CORBA::Boolean print_status () override;
 
   void set_name (const char *name) { server_name_ = name; }
 

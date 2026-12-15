@@ -19,16 +19,16 @@ struct bug3688_Export TestListener
     std::string const & rc_channelIor,
     std::string const & rc_filterExpression = "");
 
-  ~TestListener();
+  ~TestListener() override;
 
-  virtual void push_structured_event (
-    CosNotification::StructuredEvent const & notification);
+  void push_structured_event (
+    CosNotification::StructuredEvent const & notification) override;
 
-  virtual void disconnect_structured_push_consumer ();
+  void disconnect_structured_push_consumer () override;
 
-  virtual void offer_change(
+  void offer_change(
     CosNotification::EventTypeSeq const & added,
-    CosNotification::EventTypeSeq const & removed);
+    CosNotification::EventTypeSeq const & removed) override;
 
   PortableServer::POA_var mv_rootPOA;
   PortableServer::ObjectId_var mv_oid;

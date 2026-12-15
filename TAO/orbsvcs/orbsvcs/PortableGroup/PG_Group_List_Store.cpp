@@ -21,21 +21,21 @@ namespace TAO
     PG_Group_List_Store_File_Guard (PG_Group_List_Store & list_store,
                                     Method_Type method_type);
 
-    ~PG_Group_List_Store_File_Guard () noexcept(false);
+    ~PG_Group_List_Store_File_Guard () noexcept(false) override;
 
-    virtual void set_object_last_changed (time_t const & time);
+    void set_object_last_changed (time_t const & time) override;
 
-    virtual time_t get_object_last_changed ();
+    time_t get_object_last_changed () override;
 
-    virtual bool object_obsolete ();
+    bool object_obsolete () override;
 
-    virtual void mark_object_current ();
+    void mark_object_current () override;
 
-    virtual int load_from_stream ();
+    int load_from_stream () override;
 
-    virtual bool is_loaded_from_stream ();
+    bool is_loaded_from_stream () override;
 
-    virtual TAO::Storable_Base * create_stream (char const * mode);
+    TAO::Storable_Base * create_stream (char const * mode) override;
 
 private:
     PG_Group_List_Store & list_store_;

@@ -21,9 +21,9 @@ public:
   Simple_Server_i (CORBA::ORB_ptr orb);
 
   // = The Simple_Server methods.
-  CORBA::Long test_method (CORBA::Long x);
+  CORBA::Long test_method (CORBA::Long x) override;
 
-  void shutdown ();
+  void shutdown () override;
 
 private:
   /// The ORB

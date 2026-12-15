@@ -16,14 +16,14 @@ public:
           RTCORBA::Priority high_priority);
 
   /// Initialize the server.
-  void initialize (CORBA::ULong total_iterations);
+  void initialize (CORBA::ULong total_iterations) override;
 
   /// Test method.
   void method (CORBA::ULong work,
-               char const *iteration);
+               char const *iteration) override;
 
   /// Our POA.
-  PortableServer::POA_ptr _default_POA ();
+  PortableServer::POA_ptr _default_POA () override;
 
   /// Work (burn CPU).
   void work (CORBA::ULong work);

@@ -38,10 +38,10 @@ public:
   void disconnect ();
 
   /// push the event to the consumer.
-  virtual void push (CORBA::Any const &data);
+  void push (CORBA::Any const &data) override;
 
   /// disconnect the consumer from the EC.
-  virtual void disconnect_push_consumer ();
+  void disconnect_push_consumer () override;
 
 private:
   /// The orb that we as using.

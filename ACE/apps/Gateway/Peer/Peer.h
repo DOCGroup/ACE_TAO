@@ -70,29 +70,29 @@ public:
   Peer_Handler ();
 
   /// Shutdown the Peer.
-  ~Peer_Handler ();
+  ~Peer_Handler () override;
 
   /// Initialize the handler when called by
   /// <ACE_Acceptor::handle_input>.
-  virtual int open (void * = 0);
+  int open (void * = 0) override;
 
   /// Receive and process peer events.
-  virtual int handle_input (ACE_HANDLE);
+  int handle_input (ACE_HANDLE) override;
 
   /// Send a event to a gateway (may be queued if necessary due to flow
   /// control).
-  virtual int put (ACE_Message_Block *, ACE_Time_Value *tv = 0);
+  int put (ACE_Message_Block *, ACE_Time_Value *tv = 0) override;
 
   /// Finish sending a event when flow control conditions abate.
-  virtual int handle_output (ACE_HANDLE);
+  int handle_output (ACE_HANDLE) override;
 
   /// Periodically send events via <ACE_Reactor> timer mechanism.
-  virtual int handle_timeout (ACE_Time_Value const &,
-                              void const *arg);
+  int handle_timeout (ACE_Time_Value const &,
+                      void const *arg) override;
 
   /// Perform object termination.
-  virtual int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
-                            ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK);
+  int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
+                    ACE_Reactor_Mask = ACE_Event_Handler::ALL_EVENTS_MASK) override;
 
 protected:
   using inherited = ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>;
@@ -165,10 +165,10 @@ public:
   int start (u_short);
 
   /// Terminate the <Peer_Acceptor>.
-  int close ();
+  int close () override;
 
   /// Factory method that creates a <Peer_Handler> just once.
-  virtual int make_svc_handler (Peer_Handler *&);
+  int make_svc_handler (Peer_Handler *&) override;
 
 private:
   /// Factor out common code for initializing the @c Peer_Acceptor.
@@ -229,16 +229,16 @@ public:
   // = Dynamic initialization and termination hooks from <ACE_Service_Object>.
 
   /// Initialize the acceptor and connector.
-  virtual int init (int argc, ACE_TCHAR *argv[]);
+  int init (int argc, ACE_TCHAR *argv[]) override;
 
   /// Perform termination activities.
-  virtual int fini ();
+  int fini () override;
 
   /// Return info about this service.
-  virtual int info (ACE_TCHAR **, size_t) const;
+  int info (ACE_TCHAR **, size_t) const override;
 
   /// Handle various signals (e.g., SIGPIPE, SIGINT, and SIGQUIT).
-  virtual int handle_signal (int signum, siginfo_t *, ucontext_t *);
+  int handle_signal (int signum, siginfo_t *, ucontext_t *) override;
 
 private:
   /// Pointer to an instance of our @c Peer_Acceptor that's used to

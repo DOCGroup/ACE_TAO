@@ -31,12 +31,12 @@ public:
   Messenger_i ();
 
   //Destructor
-  virtual ~Messenger_i ();
+  ~Messenger_i () override;
 
-  virtual CORBA::Boolean send_message (
+  CORBA::Boolean send_message (
     char const * user_name,
     char const * subject,
-    char *& message);
+    char *& message) override;
 };
 
 

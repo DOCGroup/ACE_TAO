@@ -35,13 +35,13 @@ public:
   ///   according to the strategy's priority comparison operator.
   status_t assign_priorities (
     Dispatch_Entry **dispatches, u_int count,
-    ACE_Unbounded_Set<RtecScheduler::Scheduling_Anomaly *> &anomaly_set);
+    ACE_Unbounded_Set<RtecScheduler::Scheduling_Anomaly *> &anomaly_set) override;
 
   /// Assigns dynamic and static sub-priorities to the sorted dispatch
   ///   schedule, according to the strategy's subpriority comparisons.
   status_t assign_subpriorities (
     Dispatch_Entry **dispatches, u_int count,
-    ACE_Unbounded_Set<RtecScheduler::Scheduling_Anomaly *> &anomaly_set);
+    ACE_Unbounded_Set<RtecScheduler::Scheduling_Anomaly *> &anomaly_set) override;
 
   /// Determine the minimum critical priority number.
   Preemption_Priority minimum_critical_priority () override;

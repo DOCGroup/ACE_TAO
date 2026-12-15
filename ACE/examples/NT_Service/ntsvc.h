@@ -24,18 +24,18 @@ class Service : public ACE_NT_Service
 public:
   Service ();
 
-  ~Service ();
+  ~Service () override;
 
   /// We override @c handle_control() because it handles stop requests
   /// privately.
-  virtual void handle_control (DWORD control_code);
+  void handle_control (DWORD control_code) override;
 
   /// We override @c handle_exception() so a 'stop' control code can pop
   /// the reactor off of its wait.
-  virtual int  handle_exception (ACE_HANDLE h);
+  int  handle_exception (ACE_HANDLE h) override;
 
   /// This is a virtual method inherited from ACE_NT_Service.
-  virtual int svc ();
+  int svc () override;
 
   /// Where the real work is done:
   virtual int handle_timeout (ACE_Time_Value const& tv,

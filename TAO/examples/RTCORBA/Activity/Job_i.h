@@ -29,9 +29,9 @@ class Job_i : public POA_Job
   ACE_CString const& poa ();
 
   /// = inteface Job method implementation.
-  virtual void work (CORBA::ULong work);
+  void work (CORBA::ULong work) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
  protected:
   /// The name of this Job
   ACE_CString job_name_;

@@ -56,7 +56,7 @@ class ACE_Recyclable_Handler_Cleanup_Strategy : public ACE_Cleanup_Strategy<KEY,
 {
 public:
   /// The method which will do the cleanup of the entry in the container.
-  virtual int cleanup (CONTAINER &container, KEY *key, VALUE *value);
+  int cleanup (CONTAINER &container, KEY *key, VALUE *value) override;
 };
 
 //////////////////////////////////////////////////////////////////////
@@ -78,7 +78,7 @@ class ACE_Refcounted_Recyclable_Handler_Cleanup_Strategy : public ACE_Cleanup_St
 {
 public:
   /// The method which will do the cleanup of the entry in the container.
-  virtual int cleanup (CONTAINER &container, KEY *key, VALUE *value);
+  int cleanup (CONTAINER &container, KEY *key, VALUE *value) override;
 };
 
 //////////////////////////////////////////////////////////////////////
@@ -100,7 +100,7 @@ class ACE_Handler_Cleanup_Strategy : public ACE_Cleanup_Strategy<KEY, VALUE, CON
 {
 public:
   /// The method which will do the cleanup of the entry in the container.
-  virtual int cleanup (CONTAINER &container, KEY *key, VALUE *value);
+  int cleanup (CONTAINER &container, KEY *key, VALUE *value) override;
 };
 
 //////////////////////////////////////////////////////////////////////
@@ -119,7 +119,7 @@ class ACE_Null_Cleanup_Strategy : public ACE_Cleanup_Strategy<KEY, VALUE, CONTAI
 {
 public:
   /// The dummy cleanup method.
-  virtual int cleanup (CONTAINER &container, KEY *key, VALUE *value);
+  int cleanup (CONTAINER &container, KEY *key, VALUE *value) override;
 };
 
 ACE_END_VERSIONED_NAMESPACE_DECL

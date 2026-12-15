@@ -147,7 +147,7 @@ class Peer_Handler : public MT_TASK, public ACE_Handler
 {
 public:
   Peer_Handler (int argc, ACE_TCHAR *argv[]);
-  ~Peer_Handler ();
+  ~Peer_Handler () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
   /**
@@ -164,34 +164,34 @@ public:
    * out the message and reinitiate a read.  Otherwise, fail.  In both
    * cases, delete the message sent.
    */
-  virtual void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result);
+  void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result) override;
 
   /**
    * This method will be called when an asynchronous write completes on a strea_m.
    * One of our asynchronous writes to the remote peer has completed.
    * Make sure it succeeded and then delete the message.
    */
-  virtual void handle_write_stream (ACE_Asynch_Write_Stream::Result const &result);
+  void handle_write_stream (ACE_Asynch_Write_Stream::Result const &result) override;
 
   /**
    * Get the I/O handle used by this handler. This method will be
    * called by the ACE_Asynch_* classes when an ACE_INVALID_HANDLE is
    * passed to @c open().
    */
-  virtual ACE_HANDLE handle () const;
+  ACE_HANDLE handle () const override;
 
   /// Set the ACE_HANDLE value for this Handler.
   void handle (ACE_HANDLE);
 
   /// We've been removed from the Reactor.
-  virtual int handle_close (ACE_HANDLE, ACE_Reactor_Mask);
+  int handle_close (ACE_HANDLE, ACE_Reactor_Mask) override;
 
   /**
    * Called when output events should start.  Note that this is
    * automatically invoked by the
    * @c ACE_Reactor_Notification_Strategy.
    */
-  virtual int handle_output (ACE_HANDLE fd);
+  int handle_output (ACE_HANDLE fd) override;
 
 private:
   /// Socket that we have connected to the server.
@@ -236,13 +236,13 @@ public:
 
   /// Shut down.
   ///FUZZ: enable check_for_lack_ACE_OS
-  virtual int close (u_long = 0);
+  int close (u_long = 0) override;
 
   /// Thread runs here as an active object.
-  int svc ();
+  int svc () override;
 
   int handle_close (ACE_HANDLE,
-                    ACE_Reactor_Mask);
+                    ACE_Reactor_Mask) override;
 
 private:
   /// Handle a ^C.  (Do nothing, this just illustrates how we can catch
@@ -254,7 +254,7 @@ private:
 
   /// The STDIN thread has exited.  This means the user hit ^C.  We can
   /// end the event loop.
-  virtual int handle_signal (int index, siginfo_t *, ucontext_t *);
+  int handle_signal (int index, siginfo_t *, ucontext_t *) override;
 
   /// Send all input to ph_.
   MT_TASK &ph_;

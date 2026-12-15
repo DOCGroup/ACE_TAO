@@ -28,10 +28,10 @@ class JAWS_Export JAWS_Concurrency_Base : public ACE_Task<ACE_SYNCH>
 {
 public:
   JAWS_Concurrency_Base ();
-  ~JAWS_Concurrency_Base ();
+  ~JAWS_Concurrency_Base () override;
 
-  virtual int put (ACE_Message_Block *mb, ACE_Time_Value *tv = 0);
-  virtual int svc ();
+  int put (ACE_Message_Block *mb, ACE_Time_Value *tv = 0) override;
+  int svc () override;
 
   /// Run the service loop; thread-pool workers loop indefinitely, while
   /// thread-per-request workers process one request.
@@ -90,12 +90,12 @@ public:
   /// Start the thread-per-request task.
   virtual int make (long flags, int maxthreads);
 
-  virtual int put (ACE_Message_Block *mb, ACE_Time_Value *tv = 0);
+  int put (ACE_Message_Block *mb, ACE_Time_Value *tv = 0) override;
 
-  virtual int svc_loop (JAWS_Data_Block *db);
+  int svc_loop (JAWS_Data_Block *db) override;
   // a single iteration
 
-  virtual int activate_hook ();
+  int activate_hook () override;
   // callback for IO_Handler when accept completes
 
 private:

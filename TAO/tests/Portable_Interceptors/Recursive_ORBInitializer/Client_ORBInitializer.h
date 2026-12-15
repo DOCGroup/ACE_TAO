@@ -26,9 +26,9 @@ public:
   /// Constructor
   Client_ORBInitializer (Client_ORBInitializer *second);
 
-  virtual void pre_init (PortableInterceptor::ORBInitInfo_ptr info);
+  void pre_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
-  virtual void post_init (PortableInterceptor::ORBInitInfo_ptr info);
+  void post_init (PortableInterceptor::ORBInitInfo_ptr info) override;
 
   int pre_init_called;
   int post_init_called;
