@@ -1,4 +1,5 @@
 #include "Supplier.h"
+#include <cstring>
 #include "orbsvcs/CosNotifyChannelAdminC.h"
 #include "tao/debug.h"
 #include "tao/PortableServer/PortableServerC.h"
@@ -427,7 +428,7 @@ Supplier_Main::load_ids()
       char * nb = eb + 1;
       if (eb == 0)
       {
-        eb = pb + ACE_OS::strlen (pb);
+        eb = pb + std::strlen (pb);
         nb = eb;
       }
       *eb = 0;

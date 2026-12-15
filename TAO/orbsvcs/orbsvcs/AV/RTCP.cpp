@@ -33,6 +33,7 @@
  */
 
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/AV/ntp-time.h"
 #include "orbsvcs/AV/RTCP.h"
@@ -663,7 +664,7 @@ TAO_AV_RTCP_Callback::send_report (int bye)
 
   sdes.add_item (my_ssrc,
                  RTCP_SDES_CNAME,
-                 static_cast<unsigned char> (ACE_OS::strlen(this->output_.cname())),
+                 static_cast<unsigned char> (std::strlen(this->output_.cname())),
                  this->output_.cname());
   if (bye)
     {

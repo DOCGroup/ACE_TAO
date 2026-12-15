@@ -3,6 +3,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_ctype.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -295,7 +296,7 @@ namespace
 {
   int write_string (char const *string, FILE *stream)
   {
-    size_t const count = ACE_OS::strlen (string);
+    size_t const count = std::strlen (string);
     return (ACE_OS::fwrite (string, 1, count, stream) < count) ? -1 : 0;
   }
 }

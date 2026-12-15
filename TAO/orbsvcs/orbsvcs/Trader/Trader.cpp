@@ -4,6 +4,7 @@
 #include "ace/RW_Thread_Mutex.h"
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_ctype.h"
 
 // The following #include is needed only for the instantiation pragmas.
@@ -77,7 +78,7 @@ TAO_Trader_Base::is_valid_property_name (char const* ident)
   if (ident == nullptr)
     return return_value;
 
-  size_t length = ACE_OS::strlen (ident);
+  size_t length = std::strlen (ident);
   if (length >= 1 && ACE_OS::ace_isalpha (ident[0]))
     {
       return_value = true;
@@ -119,7 +120,7 @@ TAO_Trader_Base::is_valid_identifier_name (char const* ident)
       }
 
     size_t length =
-      pos ? static_cast<size_t>(pos - ident) : ACE_OS::strlen (ident);
+      pos ? static_cast<size_t>(pos - ident) : std::strlen (ident);
 
     if (length >= 1 && ACE_OS::ace_isalpha (ident[0]))
       {

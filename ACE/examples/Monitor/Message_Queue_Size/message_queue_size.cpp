@@ -1,4 +1,5 @@
 #include "ace/OS_NS_unistd.h"
+#include <cstring>
 
 #include "ace/Monitor_Control/Monitor_Control.h"
 
@@ -90,7 +91,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
       /// 4 of them.
       if (i < 6)
         {
-          mb = new ACE_Message_Block (ACE_OS::strlen (msg) + 1);
+          mb = new ACE_Message_Block (std::strlen (msg) + 1);
           mb->copy (msg);
           monitored_queue.enqueue_tail (mb);
         }

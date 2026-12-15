@@ -37,7 +37,7 @@ CORBA::Object_ptr EventChannelFactory_i::create_object (
 
     while ((id_str = read_buf.read (' ')) != nullptr &&
       (prog = read_buf.read ('\n')) != nullptr) {
-        id_str[strlen(id_str)-1] = '\0';
+        id_str[std::strlen(id_str)-1] = '\0';
         if (std::strcmp(id_str, type_id) == 0) {
           return create_process(prog, the_criteria, factory_creation_id);
       }

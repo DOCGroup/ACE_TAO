@@ -10,6 +10,7 @@
 
 #include "test_config.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_unistd.h"
 #include "ace/Reactor.h"
 #include "ace/TP_Reactor.h"
@@ -216,7 +217,7 @@ test_reactor_upcall (ACE_Reactor &reactor)
   data_message.type_ =
     Message::DATA;
   data_message.size_ =
-    ACE_OS::strlen (message);
+    std::strlen (message);
   ACE_OS::strcpy (data_message.data_, message);
 
   // Send in three pieces because the struct members may not be adjacent

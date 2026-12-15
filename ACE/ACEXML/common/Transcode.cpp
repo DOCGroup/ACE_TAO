@@ -1,5 +1,6 @@
 #include "ACEXML/common/Transcode.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/Truncate.h"
 
 int
@@ -259,7 +260,7 @@ ACEXML_Transcoder::utf8s2utf16s (ACEXML_UTF8 const *src,
       return ACEXML_INVALID_ARGS;
     }
 
-  size_t src_len = ACE_OS::strlen (src) + 1;
+  size_t src_len = std::strlen (src) + 1;
 
   size_t total_len = 0;
   int forward;

@@ -5,6 +5,7 @@
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_NS_sys_utsname.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_netdb.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_time.h"
@@ -59,7 +60,7 @@ Log_Wrapper::log_message (Log_Priority type, char *message)
   // but the receiver isn't looking at the time, so who cares?
   this->log_msg_.time = (long) ACE_OS::time (0);
   this->log_msg_.msg_length =
-    ACE_Utils::truncate_cast<ACE_INT32> (ACE_OS::strlen (message) + 1);
+    ACE_Utils::truncate_cast<ACE_INT32> (std::strlen (message) + 1);
   this->log_msg_.sequence_number = ACE_HTONL(sequence_number_);
 
   iovec iovp[2];

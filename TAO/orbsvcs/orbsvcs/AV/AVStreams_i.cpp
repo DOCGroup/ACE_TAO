@@ -1383,7 +1383,7 @@ TAO_MCastConfigIf::set_dev_params (char const * flowName,
 int
 TAO_MCastConfigIf::in_flowSpec (AVStreams::flowSpec const& flow_spec, char const *flow_name)
 {
-  size_t len = ACE_OS::strlen (flow_name);
+  size_t len = std::strlen (flow_name);
   for (CORBA::ULong i = 0; i < flow_spec.length (); i++)
     if (ACE_OS::strncmp (flow_spec[i], flow_name, len) == 0)
       {
@@ -4132,7 +4132,7 @@ TAO_FlowEndPoint::go_to_listen_i (TAO_FlowSpec_Entry::Role role,
     ORBSVCS_ERROR_RETURN ((LM_ERROR, "TAO_FlowEndPoint::go_to_listen failed: no protoocol match\n"), 0);
 
   for (u_int j=0;j<this->protocol_addresses_.length ();j++)
-    if (ACE_OS::strncmp (this->protocol_addresses_ [j], listen_protocol.in (), ACE_OS::strlen (listen_protocol.in ())) == 0)
+    if (ACE_OS::strncmp (this->protocol_addresses_ [j], listen_protocol.in (), std::strlen (listen_protocol.in ())) == 0)
       {
         // Now listen on that protocol.
         TAO_Forward_FlowSpec_Entry *entry;

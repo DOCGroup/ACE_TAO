@@ -1,4 +1,5 @@
 #include "Server_Task.h"
+#include <cstring>
 #include "Servant_Activator.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/Manual_Event.h"
@@ -21,7 +22,7 @@ write_iors_to_file (char const *first_ior)
   ACE_OS::fclose (output_file);
 
   if (result <= 0
-      || static_cast<size_t> (result) != ACE_OS::strlen (first_ior))
+      || static_cast<size_t> (result) != std::strlen (first_ior))
     ACE_ERROR_RETURN ((LM_ERROR,
                        "ACE_OS::fprintf failed while writing %C to %s\n",
                        first_ior,

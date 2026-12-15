@@ -4,6 +4,7 @@
  */
 
 #include "ClientTask.h"
+#include <cstring>
 #include "ace/SString.h"
 #include "ace/OS_NS_unistd.h"
 
@@ -140,7 +141,7 @@ ClientTask::svc()
       char* buffer2 = CORBA::string_dup ("UNBOUNDED VAR SIZE CHAR");
       Unbounded_Var_Size_var ub_var_size_string = new Unbounded_Var_Size(100);
       ub_var_size_string->replace (ub_var_size_string->maximum (),
-                                   ACE_OS::strlen (buffer2) + 1,
+                                   std::strlen (buffer2) + 1,
                                    buffer2,
                                    true);
       this->foo_->test_unbounded_var_size_arg (ub_var_size_string.in ());

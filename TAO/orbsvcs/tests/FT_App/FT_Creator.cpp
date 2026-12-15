@@ -8,6 +8,7 @@
  */
 
 #include "FT_Creator.h"
+#include <cstring>
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
 #include <orbsvcs/PortableGroup/PG_Properties_Encoder.h>
@@ -193,7 +194,7 @@ int FTAPP::FT_Creator::run ()
       if (iogr_file != 0)
       {
         char const * siogr = static_cast<char const *> (iogr.in ());
-        ACE_OS::fwrite (siogr, 1, ACE_OS::strlen(siogr), iogr_file);
+        ACE_OS::fwrite (siogr, 1, std::strlen(siogr), iogr_file);
         ACE_OS::fclose (iogr_file);
       }
       else

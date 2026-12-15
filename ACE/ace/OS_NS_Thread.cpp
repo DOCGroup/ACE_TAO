@@ -1,4 +1,5 @@
 #include "ace/OS_NS_Thread.h"
+#include <cstring>
 
 #if !defined (ACE_HAS_INLINED_OSCALLS)
 # include "ace/OS_NS_Thread.inl"
@@ -4817,7 +4818,7 @@ add_to_argv (ACE_VX_USR_ARG_T& argc, char** argv, int max_args, char* string)
 {
   char indouble   = 0;
   size_t previous = 0;
-  size_t length   = ACE_OS::strlen (string);
+  size_t length   = std::strlen (string);
 
   if (length > 0)
     {

@@ -5,6 +5,7 @@
  */
 
 #include "ace/Get_Opt.h"
+#include <cstring>
 #include "ace/SString.h"
 #include "testS.h"
 #include "ace/OS_NS_stdio.h"
@@ -180,7 +181,7 @@ write_ior_to_file (char const *ior)
   result = ACE_OS::fprintf (output_file,
                             "%s",
                             ior);
-  if (result != ACE_OS::strlen (ior))
+  if (result != std::strlen (ior))
     ACE_ERROR_RETURN ((LM_ERROR,
                        "ACE_OS::fprintf failed while writing %C to %s\n",
                        ior,

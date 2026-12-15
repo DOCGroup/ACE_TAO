@@ -1,4 +1,5 @@
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -123,7 +124,7 @@ ACE_SizeCDR::write_string (ACE_CDR::Char const *x)
   if (x != 0)
     {
       ACE_CDR::ULong const len =
-        static_cast<ACE_CDR::ULong> (ACE_OS::strlen (x));
+        static_cast<ACE_CDR::ULong> (std::strlen (x));
       return this->write_string (len, x);
     }
   return this->write_string (0, 0);
@@ -458,7 +459,7 @@ operator<< (ACE_SizeCDR &ss, ACE_OutputCDR::from_string x)
 
   if (x.val_ != 0)
     {
-      len = static_cast<ACE_CDR::ULong> (ACE_OS::strlen (x.val_));
+      len = static_cast<ACE_CDR::ULong> (std::strlen (x.val_));
     }
 
   ss.write_string (len, x.val_);

@@ -3,6 +3,7 @@
 #include "tao/RTPortableServer/RTPortableServer.h"
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 #include "../check_supported_priorities.cpp"
 
@@ -134,7 +135,7 @@ write_iors_to_file (CORBA::Object_ptr object,
                      "%s",
                      ior.in ());
 
-  ACE_ASSERT (result == ACE_OS::strlen (ior.in ()));
+  ACE_ASSERT (result == std::strlen (ior.in ()));
   ACE_UNUSED_ARG (result);
 
   ACE_OS::fclose (file);

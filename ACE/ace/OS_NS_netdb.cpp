@@ -447,7 +447,7 @@ ACE_OS::getnameinfo_emulation (const sockaddr *saddr, ACE_SOCKET_LEN saddr_len,
   if (hp == 0 || hp->h_name == 0)
     return EAI_NONAME;
 
-  if (ACE_OS::strlen (hp->h_name) >= size_t (host_len))
+  if (std::strlen (hp->h_name) >= size_t (host_len))
     {
       if (host_len > 0)
         {

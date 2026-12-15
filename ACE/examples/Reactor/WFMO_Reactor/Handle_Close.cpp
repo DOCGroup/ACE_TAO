@@ -10,6 +10,7 @@
  */
 
 #include "ace/Get_Opt.h"
+#include <cstring>
 #include "ace/Reactor.h"
 #include "ace/WFMO_Reactor.h"
 #include "ace/Select_Reactor.h"
@@ -35,7 +36,7 @@ void
 write_to_pipe (ACE_Pipe &pipe)
 {
   char const *data = "hello";
-  size_t len = ACE_OS::strlen (data);
+  size_t len = std::strlen (data);
 
   ssize_t result = ACE::send (pipe.write_handle (),
                               data,

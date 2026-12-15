@@ -42,6 +42,7 @@
 #include "ace/Thread_Manager.h"
 #include "ace/High_Res_Timer.h"
 #include "ace/Sched_Params.h"
+#include <cstring>
 
 #if defined (VXWORKS) || defined (INTEGRITY)
 # include "ace/OS_NS_string.h"
@@ -161,7 +162,7 @@ order_consumer (void *args)
     ACE_TEST_ASSERT (*expected == *mb->rd_ptr ());
   }
 
-  ACE_TEST_ASSERT (local_count == ACE_OS::strlen (receipt_order));
+  ACE_TEST_ASSERT (local_count == std::strlen (receipt_order));
   ACE_TEST_ASSERT (local_count == expected_count);
   return 0;
 }
@@ -221,18 +222,18 @@ run_order_test (ACE_Message_Queue<ACE_SYNCH>* msg_queue,
                 char const *receipt_order)
 {
   u_int i;
-  u_int array_size = ACE_OS::strlen (send_order);
+  u_int array_size = std::strlen (send_order);
 
   ACE_TEST_ASSERT (msg_queue != 0);
   ACE_TEST_ASSERT (send_order != 0);
   ACE_TEST_ASSERT (receipt_order != 0);
-  ACE_TEST_ASSERT (ACE_OS::strlen (send_order) == ACE_OS::strlen (receipt_order));
+  ACE_TEST_ASSERT (std::strlen (send_order) == std::strlen (receipt_order));
 
   ArgStruct supplier_args, consumer_args;
 
   supplier_args.queue_ = msg_queue;
   supplier_args.order_string_ = send_order;
-  supplier_args.expected_count_ = ACE_OS::strlen (send_order);
+  supplier_args.expected_count_ = std::strlen (send_order);
 
   // Allocate message blocks, fill in pointer array, set static
   // information.
@@ -259,7 +260,7 @@ run_order_test (ACE_Message_Queue<ACE_SYNCH>* msg_queue,
 
   consumer_args.queue_ = msg_queue;
   consumer_args.order_string_ = receipt_order;
-  consumer_args.expected_count_ = ACE_OS::strlen (receipt_order);
+  consumer_args.expected_count_ = std::strlen (receipt_order);
   consumer_args.array_ = 0;
 
   // Construct pending and late absolute deadline times.

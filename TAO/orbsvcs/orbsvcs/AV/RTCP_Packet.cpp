@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/AV/RTCP_Packet.h"
 #include "orbsvcs/AV/RTP.h"
@@ -95,7 +96,7 @@ RTCP_BYE_Packet::RTCP_BYE_Packet(ACE_UINT32 *ssrc_list,
   ACE_OS::memset(this->reason_, 0, sizeof(this->reason_));
   if (text)
     {
-      size_t text_length = ACE_OS::strlen(text);
+      size_t text_length = std::strlen(text);
       ACE_OS::memcpy(this->reason_, text, text_length);
       this->reason_length_ = static_cast<unsigned char> (text_length);
     }

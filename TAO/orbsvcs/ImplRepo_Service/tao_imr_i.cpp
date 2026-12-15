@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "tao_imr_i.h"
 
 #include "tao/PortableServer/PortableServer.h"
@@ -214,7 +215,7 @@ TAO_IMR_Op::display_server_information (const ImplementationRepository::ServerIn
   ORBSVCS_DEBUG ((LM_DEBUG, "  Activator: %C\n", info.startup.activator.in ()));
 
   ORBSVCS_DEBUG ((LM_DEBUG, "  Command Line: "));
-  if (ACE_OS::strlen(info.startup.command_line.in ()) <= ACE_MAXLOGMSGLEN)
+  if (std::strlen(info.startup.command_line.in ()) <= ACE_MAXLOGMSGLEN)
     {
        ORBSVCS_DEBUG ((LM_DEBUG, "%C", info.startup.command_line.in ()));
     }
@@ -224,7 +225,7 @@ TAO_IMR_Op::display_server_information (const ImplementationRepository::ServerIn
        while (*cl)
          {
             char tmp = 0;
-            size_t len = ACE_OS::strlen(cl);
+            size_t len = std::strlen(cl);
             if (len > ACE_MAXLOGMSGLEN)
               {
                  len = ACE_MAXLOGMSGLEN;
@@ -250,7 +251,7 @@ TAO_IMR_Op::display_server_information (const ImplementationRepository::ServerIn
   if (info.startup.activation == ImplementationRepository::PER_CLIENT)
     ORBSVCS_DEBUG ((LM_DEBUG,
                 "  No running info available for PER_CLIENT mode\n"));
-  else if (ACE_OS::strlen (info.partial_ior.in ()) > 0)
+  else if (std::strlen (info.partial_ior.in ()) > 0)
     ORBSVCS_DEBUG ((LM_DEBUG,
                 "  Running at endpoint: %C\n",
                 info.partial_ior.in ()));
@@ -1185,7 +1186,7 @@ TAO_IMR_Op_List::run ()
           ImplementationRepository::ServerInformation_var si;
 
           this->imr_->find (this->server_name_.c_str (), si);
-          if (ACE_OS::strlen (si->server.in()) > 0)
+          if (std::strlen (si->server.in()) > 0)
             {
               this->verbose_server_information_ = 1;
               this->display_server_information (si.in ());

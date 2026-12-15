@@ -2,6 +2,7 @@
 // Main program for a PushSupplier of Echo events.
 
 #include "EchoEventSupplier_i.h"
+#include <cstring>
 #include "SimpleAddressServer.h"
 
 #include "orbsvcs/RtecEventCommC.h"
@@ -229,7 +230,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 #else
     // Use the octet sequence payload instead
     char *tmpstr = const_cast<char *>(ACE_TEXT_ALWAYS_CHAR (ecname));
-    size_t len = ACE_OS::strlen(tmpstr) +1;
+    size_t len = std::strlen(tmpstr) +1;
     event[0].data.payload.replace (
       len,
       len,

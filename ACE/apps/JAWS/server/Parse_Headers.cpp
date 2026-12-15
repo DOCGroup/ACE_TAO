@@ -2,6 +2,7 @@
 
 #include "Parse_Headers.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/OS_NS_strings.h"
 #include "ace/OS_NS_stdlib.h"
 #include "ace/OS_NS_ctype.h"
@@ -64,7 +65,7 @@ Headers::parse_header_line (char * const header_line)
     }
 
   // Write back the unused portion of the input.
-  ACE_OS::memmove (header_line, ptr, ACE_OS::strlen(ptr) + 1);
+  ACE_OS::memmove (header_line, ptr, std::strlen(ptr) + 1);
 }
 
 int
@@ -88,7 +89,7 @@ Headers::complete_header_line (char *const header_line)
 
   if (ptr == header_line)
     {
-      ACE_OS::memmove (ptr, ptr+offset, ACE_OS::strlen (ptr + offset) + 1);
+      ACE_OS::memmove (ptr, ptr+offset, std::strlen (ptr + offset) + 1);
       this->done_ = 1;
       ACE_DEBUG ((LM_DEBUG, "  (%t) no more headers\n"));
       return 0;
@@ -100,7 +101,7 @@ Headers::complete_header_line (char *const header_line)
         {
         case ' ':
         case '\t':
-          ACE_OS::memmove (ptr, ptr+offset, ACE_OS::strlen (ptr + offset) + 1);
+          ACE_OS::memmove (ptr, ptr+offset, std::strlen (ptr + offset) + 1);
           break;
 
         case '\n':

@@ -7,6 +7,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 #include "ace/TMCast/Group.hpp"
 
@@ -61,7 +62,7 @@ ACE_TMAIN (int argc, ACE_TCHAR* argv[])
 
         try
         {
-          group.send (buffer, ACE_OS::strlen (buffer) + 1);
+          group.send (buffer, std::strlen (buffer) + 1);
         }
         catch (ACE_TMCast::Group::Aborted const&)
         {

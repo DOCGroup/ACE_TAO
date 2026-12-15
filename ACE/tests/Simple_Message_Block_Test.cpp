@@ -14,6 +14,7 @@
 #include "ace/Synch_Traits.h"
 #include "ace/Lock_Adapter_T.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 #include "ace/Thread_Mutex.h"
 
 
@@ -167,25 +168,25 @@ run_main (int, ACE_TCHAR *[])
     // Checks failure of copy when "virtual" allocation (using mark)
     // is too small
     char message[]="abcdefghijklmnop";
-    ACE_Message_Block mb1 (ACE_OS::strlen (message) + 1);
-    ACE_Message_Block mb2 (ACE_OS::strlen (message) + 1);
+    ACE_Message_Block mb1 (std::strlen (message) + 1);
+    ACE_Message_Block mb2 (std::strlen (message) + 1);
 
     // Resize mb2 so that we mark for use less than the allocated buffer
-    if (mb2.size (ACE_OS::strlen (message) + 1 - 10) == -1)
+    if (mb2.size (std::strlen (message) + 1 - 10) == -1)
       {
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) Resize test failed ..\n")));
       }
 
     // We expect this to succeed
-    if (mb1.copy (message, ACE_OS::strlen (message) + 1) == -1)
+    if (mb1.copy (message, std::strlen (message) + 1) == -1)
       {
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) Copy test failed ..\n")));
       }
 
     // We expect this to fail
-    if (mb2.copy (message, ACE_OS::strlen (message) + 1) != -1)
+    if (mb2.copy (message, std::strlen (message) + 1) != -1)
       {
         ACE_ERROR ((LM_ERROR,
                     ACE_TEXT ("(%P|%t) Copy test succeeded when it should have failed ..\n")));

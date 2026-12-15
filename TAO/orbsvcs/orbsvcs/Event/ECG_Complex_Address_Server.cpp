@@ -1,4 +1,5 @@
 #include "orbsvcs/Log_Macros.h"
+#include <cstring>
 #include "orbsvcs/Event/ECG_Complex_Address_Server.h"
 #include "ace/SString.h"
 #include "ace/streams.h"
@@ -60,7 +61,7 @@ TAO_ECG_Complex_Address_Server::init (char const *arg)
       else
         {
           // This must be the last entry in the mapping.
-          len = ACE_OS::strlen (data);
+          len = std::strlen (data);
           mcast_string.set (data, len, true);
           data += len;
         }
@@ -78,7 +79,7 @@ TAO_ECG_Complex_Address_Server::add_entry (char const * key,
                                            char const * mcast_addr)
 {
   // Check whether this is the default mcast address.
-  if (ACE_OS::strlen (key) == 1
+  if (std::strlen (key) == 1
       && *key == '*')
     {
       if (this->default_addr_.set (mcast_addr) == -1)

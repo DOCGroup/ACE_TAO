@@ -225,7 +225,7 @@ IpAddress::IpAddress( char const *inaddr): Address()
   smival.value.string.len = IPV4LEN;
   smival.value.string.ptr = address_buffer;
 
-  if (ACE_OS::strlen(inaddr) == 0) {
+  if (std::strlen(inaddr) == 0) {
     valid_flag = 0;
     iv_friendly_name_[0] = 0;
     iv_friendly_name_status_ = 0;
@@ -404,11 +404,11 @@ int IpAddress::parse_dotted_ipstring( char const *inaddr)
   // check len, an ip can never be bigger than 15
   // 123456789012345
   // XXX.XXX.XXX.XXX
-  if ( !inaddr || (ACE_OS::strlen( inaddr) > 30))
+  if ( !inaddr || (std::strlen( inaddr) > 30))
     return 0;
   ACE_OS::strcpy( temp, inaddr);
   trim_white_space( temp);
-  if ( ACE_OS::strlen( temp) > 15)
+  if ( std::strlen( temp) > 15)
     return 0;
 
   // must only have three dots
@@ -709,7 +709,7 @@ UdpAddress::UdpAddress( UdpAddress const  &udpaddr):IpAddress(udpaddr)
 // default constructor with a dotted string
 UdpAddress::UdpAddress( char const *inaddr):IpAddress()
 {
-  if (ACE_OS::strlen(inaddr) == 0) {
+  if (std::strlen(inaddr) == 0) {
     // Inherits IP Address attributes
     // Always initialize (override) what type this object is
     smival.syntax = sNMP_SYNTAX_OCTETS;
@@ -836,7 +836,7 @@ int UdpAddress::parse_address( char const *inaddr)
   char buffer[MAXHOSTNAMELEN +1];
 
   unsigned short port = 0;
-  if (inaddr && (ACE_OS::strlen( inaddr)< MAXHOSTNAMELEN +1))
+  if (inaddr && (std::strlen( inaddr)< MAXHOSTNAMELEN +1))
     ACE_OS::strcpy( buffer, inaddr);
   else {
     valid_flag = 0;
@@ -925,7 +925,7 @@ void NetbiosAddress::format_output()
 
 void NetbiosAddress::InitNBAddr(char const *inaddr)
 {
-  if (ACE_OS::strlen(inaddr) == 0) {
+  if (std::strlen(inaddr) == 0) {
     // always initialize SMI info
     smival.syntax = sNMP_SYNTAX_OCTETS;
     smival.value.string.len = NETBIOSLEN;
@@ -963,7 +963,7 @@ NetbiosAddress::NetbiosAddress( char const *inaddr,  nb_service svc)
 // and doubt IBM would use this class anyway
 int NetbiosAddress::parse_address(char const *address)
 {
-  if (ACE_OS::strlen(address) > NETBIOSLEN)
+  if (std::strlen(address) > NETBIOSLEN)
       return 0; // invalid
 
   if (ACE_OS::strncmp(address, "IBM", 3) == 0)
@@ -1108,7 +1108,7 @@ SmiUINT32 IpxAddress::get_syntax()
 //----------[ default constructor with a string arg ]---------------------------
 IpxAddress::IpxAddress( char const  *inaddr):Address( )
 {
-  if (ACE_OS::strlen(inaddr) == 0) {
+  if (std::strlen(inaddr) == 0) {
     // always initialize SMI info
     smival.syntax = sNMP_SYNTAX_OCTETS;
     smival.value.string.len = IPXLEN;
@@ -1256,10 +1256,10 @@ int IpxAddress::parse_address( char const *inaddr)
   size_t z, tmplen;
 
   // save the orginal source
-  if (!inaddr || (ACE_OS::strlen( inaddr) >(sizeof(temp)-1))) return 0;
+  if (!inaddr || (std::strlen( inaddr) >(sizeof(temp)-1))) return 0;
   ACE_OS::strcpy( temp, inaddr);
   trim_white_space( temp);
-  tmplen = ACE_OS::strlen(temp);
+  tmplen = std::strlen(temp);
 
   // bad total length check
   // 123456789012345678901
@@ -1300,11 +1300,11 @@ int IpxAddress::parse_address( char const *inaddr)
   str1= ( unsigned char *) temp;
 
   // check len of the network portion
-  if ( ACE_OS::strlen((char *) str1) != 8)
+  if ( std::strlen((char *) str1) != 8)
      return 0;
 
   // check len of mac portion
-  if ( ACE_OS::strlen( (char *) str2) != 12)
+  if ( std::strlen( (char *) str2) != 12)
     return 0;
 
   // ok we like then lens, make sure that all chars are 0-f
@@ -1440,7 +1440,7 @@ IpxSockAddress::IpxSockAddress( IpxSockAddress const &ipxaddr):IpxAddress(ipxadd
 //---------------[ default construct a IpxSockAddress ]--------------
 IpxSockAddress::IpxSockAddress( char const *inaddr):IpxAddress()
 {
-  if (ACE_OS::strlen(inaddr) == 0) {
+  if (std::strlen(inaddr) == 0) {
     // always initialize SMI info
     smival.syntax = sNMP_SYNTAX_OCTETS;
     smival.value.string.len = IPXSOCKLEN;
@@ -1592,7 +1592,7 @@ int IpxSockAddress::parse_address( char const *inaddr)
    char buffer[MAXHOSTNAMELEN +1];
    unsigned short socketid=0;
 
-   if (inaddr && (ACE_OS::strlen( inaddr)< MAXHOSTNAMELEN))
+   if (inaddr && (std::strlen( inaddr)< MAXHOSTNAMELEN))
      ACE_OS::strcpy( buffer, inaddr);
    else
    {
@@ -1661,7 +1661,7 @@ MacAddress::MacAddress(MacAddress const &macaddr)
 //---------[ constructor with a string argument ]-------------------------
 MacAddress::MacAddress( char const  *inaddr):Address( )
 {
-  if (ACE_OS::strlen(inaddr) == 0) {
+  if (std::strlen(inaddr) == 0) {
      // always initialize SMI info
     smival.syntax = sNMP_SYNTAX_OCTETS;
     smival.value.string.len = MACLEN;
@@ -1768,12 +1768,12 @@ int MacAddress::parse_address( char const *inaddr)
   size_t z;
 
   // save the orginal source
-  if ( !inaddr || (ACE_OS::strlen( inaddr) > 30)) return 0;
+  if ( !inaddr || (std::strlen( inaddr) > 30)) return 0;
   ACE_OS::strcpy( temp, inaddr);
   trim_white_space( temp);
 
   // bad total length check
-  if ( ACE_OS::strlen(temp) != 17)
+  if ( std::strlen(temp) != 17)
      return 0;
 
   // check for colons
@@ -1796,7 +1796,7 @@ int MacAddress::parse_address( char const *inaddr)
   temp[i] = 0;
 
   // convert to lower
-  for(z=0;z<ACE_OS::strlen(temp);z++)
+  for(z=0;z<std::strlen(temp);z++)
     temp[z] = ACE_OS::ace_tolower( temp[z]);
 
 
@@ -1896,7 +1896,7 @@ GenAddress::GenAddress( char const  *addr): address(0)
   //      will work.
   init_smi();
 
-  if (addr && ACE_OS::strlen(addr) == 0) {
+  if (addr && std::strlen(addr) == 0) {
     format_output();
     return;
   }
@@ -2211,7 +2211,7 @@ int GenAddress::parse_address( char const *addr)
     }
 
     // guess by length of argument the type of address
-    switch  (ACE_OS::strlen(addr)) {
+    switch  (std::strlen(addr)) {
     case NETBIOSLEN:
         ACE_NEW_RETURN(address, NetbiosAddress( addr), -1);
         valid_flag = address->valid();
@@ -2288,7 +2288,7 @@ void GenAddress::to_octet(OctetStr& octet) const
 
 DecNetAddress::DecNetAddress( char const *inaddr): Address()
 {
-  if (ACE_OS::strlen(inaddr) == 0) {
+  if (std::strlen(inaddr) == 0) {
     // always initialize SMI info
     smival.syntax = sNMP_SYNTAX_OCTETS;
     smival.value.string.len = DECNETLEN;
@@ -2407,7 +2407,7 @@ void DecNetAddress::format_output()
 
 int DecNetAddress::parse_address( char const *address)
 {
- if (ACE_OS::strlen(address) > DECNETLEN)
+ if (std::strlen(address) > DECNETLEN)
       return 0; // invalid
 
   ACE_OS::memset(address_buffer, 0, DECNETLEN);
@@ -2423,7 +2423,7 @@ int DecNetAddress::parse_address( char const *address)
 
 AppleTalkAddress::AppleTalkAddress( char const *inaddr): Address()
 {
-  if (ACE_OS::strlen(inaddr) == 0) {
+  if (std::strlen(inaddr) == 0) {
     // always initialize SMI info
     smival.syntax = sNMP_SYNTAX_OCTETS;
     smival.value.string.len = APPLETKLEN;
@@ -2541,7 +2541,7 @@ void AppleTalkAddress::format_output()
 
 int AppleTalkAddress::parse_address( char const *address)
 {
- if (ACE_OS::strlen(address) > APPLETKLEN)
+ if (std::strlen(address) > APPLETKLEN)
       return 0; // invalid
 
   ACE_OS::memset(address_buffer, 0, APPLETKLEN);

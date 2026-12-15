@@ -862,7 +862,7 @@ ACE_Malloc_T<ACE_MEM_POOL_2, ACE_LOCK, ACE_CB>::shared_bind (char const *name,
   ACE_ALLOCATOR_RETURN (new_node,
                         (NAME_NODE *)
                         this->shared_malloc (sizeof (NAME_NODE) +
-                                             ACE_OS::strlen (name) + 1),
+                                             std::strlen (name) + 1),
                         -1);
   char *name_ptr = (char *) (new_node + 1);
 

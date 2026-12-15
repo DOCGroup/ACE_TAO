@@ -1,4 +1,5 @@
 #include "server_i.h"
+#include <cstring>
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 
@@ -56,7 +57,7 @@ write_ior_to_file (char const *ior)
                             "%s",
                             ior);
   if (result < 0 ||
-      static_cast<size_t> (result) != ACE_OS::strlen (ior))
+      static_cast<size_t> (result) != std::strlen (ior))
     ACE_ERROR_RETURN ((LM_ERROR,
                        "ACE_OS::fprintf failed while writing %C to %s\n",
                        ior,

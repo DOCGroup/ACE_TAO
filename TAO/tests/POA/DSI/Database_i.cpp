@@ -319,7 +319,7 @@ DatabaseImpl::Employee::name (char const* name)
   DATABASE::instance ()->free (this->name_);
 
   this->name_ =
-    (char *) DATABASE::instance ()->malloc (ACE_OS::strlen (name) + 1);
+    (char *) DATABASE::instance ()->malloc (std::strlen (name) + 1);
 
   ACE_OS::strcpy (this->name_,
                   name);

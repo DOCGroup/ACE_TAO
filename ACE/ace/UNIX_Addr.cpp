@@ -1,4 +1,5 @@
 #include "ace/UNIX_Addr.h"
+#include <cstring>
 #include <algorithm>
 
 #if !defined (ACE_LACKS_UNIX_DOMAIN_SOCKETS)
@@ -41,7 +42,7 @@ ACE_UNIX_Addr::string_to_addr (char const addr[])
   ACE_OS::strsncpy (this->unix_addr_.sun_path, addr,
                     sizeof this->unix_addr_.sun_path);
 
-  size_t const len = ACE_OS::strlen (this->unix_addr_.sun_path);
+  size_t const len = std::strlen (this->unix_addr_.sun_path);
 #if defined (ACE_LINUX)
   if (*this->unix_addr_.sun_path == '@') // abstract path
     {
@@ -170,7 +171,7 @@ ACE_UNIX_Addr::set (char const rendezvous_point[])
                            rendezvous_point,
                            sizeof this->unix_addr_.sun_path);
 
-  size_t const len = ACE_OS::strlen (this->unix_addr_.sun_path);
+  size_t const len = std::strlen (this->unix_addr_.sun_path);
 #if defined (ACE_LINUX)
   if (*this->unix_addr_.sun_path == '@') // abstract path
     {

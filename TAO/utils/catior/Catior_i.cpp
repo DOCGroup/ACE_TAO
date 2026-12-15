@@ -6,6 +6,7 @@
  */
 
 #include "Catior_i.h"
+#include <cstring>
 #include "tao/Messaging_PolicyValueC.h"
 #include "tao/Messaging/Messaging_TypesC.h"
 #include "tao/ZIOP/ZIOP.h"
@@ -178,7 +179,7 @@ Catior_i::catior (char const * str)
   // Unhex the bytes, and make a CDR deencapsulation stream from the
   // resulting data.
 
-  ACE_Message_Block mb (ACE_OS::strlen (str)  / 2 + 1
+  ACE_Message_Block mb (std::strlen (str)  / 2 + 1
                         + ACE_CDR::MAX_ALIGNMENT);
   ACE_CDR::mb_align (&mb);
 

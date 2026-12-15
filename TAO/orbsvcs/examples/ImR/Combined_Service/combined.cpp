@@ -7,6 +7,7 @@
 #include "ace/Service_Config.h"
 #include "ace/streams.h"
 #include "ace/OS_NS_string.h"
+#include <cstring>
 
 
 using namespace CORBA;
@@ -24,7 +25,7 @@ public:
   CORBA::Long process_directive(char const* s) override
   {
     ACE_ASSERT(s != 0);
-    ACE_ASSERT(ACE_OS::strlen(s) > 0);
+    ACE_ASSERT(std::strlen(s) > 0);
     return asc_.process_directive(ACE_TEXT_CHAR_TO_TCHAR(s));
   }
 
