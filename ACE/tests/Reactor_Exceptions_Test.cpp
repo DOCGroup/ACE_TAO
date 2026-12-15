@@ -13,6 +13,7 @@
 #include "ace/INET_Addr.h"
 #include "ace/Thread_Manager.h"
 #include "ace/Select_Reactor.h"
+#include <memory>
 
 // Just need a simple exception class.
 class Except {};
@@ -129,7 +130,7 @@ run_main (int argc, ACE_TCHAR *argv[])
   ACE_INET_Addr remote_addr (port, ACE_LOCALHOST, PF_INET);
   ACE_Reactor reactor (new My_Reactor, true);
 
-  ACE_Reactor::instance (&reactor);
+  ACE_Reactor::instance (std::addressof (reactor));
   ACE_Thread_Manager *thr_mgr = ACE_Thread_Manager::instance ();
 
   {
@@ -138,7 +139,7 @@ run_main (int argc, ACE_TCHAR *argv[])
     My_Handler handler (local_addr);
 
     if (ACE_Reactor::instance ()->register_handler
-        (&handler,
+        (std::addressof (handler),
          ACE_Event_Handler::READ_MASK) == -1)
       ACE_ERROR_RETURN ((LM_ERROR,
                          ACE_TEXT ("%p\n"),

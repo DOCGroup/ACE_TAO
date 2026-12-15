@@ -10,6 +10,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
 #include "TestC.h"
+#include <memory>
 
 ACE_TCHAR const *udp_mcast_address =
     ACE_TEXT (ACE_DEFAULT_MULTICAST_ADDR) ACE_TEXT(":10001");
@@ -155,7 +156,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // To receive events we need to setup an event handler:
       PortableServer::Servant_var<TAO_ECG_UDP_Receiver> receiver =
         TAO_ECG_UDP_Receiver::create();
-      TAO_ECG_Mcast_EH mcast_eh (&(*receiver));
+      TAO_ECG_Mcast_EH mcast_eh (std::addressof ((*receiver)));
 
       // The event handler uses the ORB reactor to wait for multicast
       // traffic:
@@ -268,7 +269,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
           ec_impl._default_POA ();
         // Get the Object Id used for the servant..
         PortableServer::ObjectId_var oid =
-          poa->servant_to_id (&ec_impl);
+          poa->servant_to_id (std::addressof (ec_impl));
         // Deactivate the object
         poa->deactivate_object (oid.in ());
       }

@@ -2,6 +2,7 @@
 
 #include "Group.hpp"
 #include <cstring>
+#include <memory>
 
 #include <typeinfo>
 
@@ -81,8 +82,8 @@ namespace ACE_TMCast
       if (ACE_OS::thr_create (&thread_thunk,
                               this,
                               THR_JOINABLE,
-                              &unused,
-                              &thread_) != 0) ACE_OS::abort ();
+                              std::addressof (unused),
+                              std::addressof (thread_)) != 0) ACE_OS::abort ();
     }
 
     virtual ~Scheduler ()
@@ -131,7 +132,7 @@ namespace ACE_TMCast
 
           while (true)
           {
-            cond_.wait (&sync_schedule);
+            cond_.wait (std::addressof (sync_schedule));
 
             // "Loop of Fairness"
 

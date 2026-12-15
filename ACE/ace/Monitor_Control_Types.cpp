@@ -1,4 +1,5 @@
 #include "ace/Monitor_Control_Types.h"
+#include <memory>
 
 #if defined (ACE_HAS_MONITOR_FRAMEWORK) && (ACE_HAS_MONITOR_FRAMEWORK == 1)
 
@@ -45,7 +46,7 @@ namespace ACE
     Monitor_Control_Types::Constraint&
     Monitor_Control_Types::Constraint::operator= (Constraint const& rhs)
     {
-      if (this != &rhs)
+      if (this != std::addressof (rhs))
         {
           if (this->control_action != nullptr)
             {

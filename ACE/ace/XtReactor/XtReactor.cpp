@@ -2,6 +2,7 @@
 
 #include "ace/SOCK_Acceptor.h"
 #include "ace/SOCK_Connector.h"
+#include <memory>
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -152,7 +153,7 @@ ACE_XtReactor::XtWaitForMultipleEvents (int width,
                       temp_set.rd_mask_,
                       temp_set.wr_mask_,
                       temp_set.ex_mask_,
-                      &ACE_Time_Value::zero) == -1)
+                      std::addressof (ACE_Time_Value::zero)) == -1)
     return -1; // Bad file arguments...
 
   // Instead of waiting using <select>, just use the Xt mechanism to
@@ -170,7 +171,7 @@ ACE_XtReactor::XtWaitForMultipleEvents (int width,
                          wait_set.rd_mask_,
                          wait_set.wr_mask_,
                          wait_set.ex_mask_,
-                         &ACE_Time_Value::zero);
+                         std::addressof (ACE_Time_Value::zero));
 }
 
 XtAppContext
@@ -281,7 +282,7 @@ ACE_XtReactor::synchronize_XtInput(ACE_HANDLE handle)
   // resulting mask is used to find out which XtInput mask we need.
 
   // Find existing handler in linked list.
-  ACE_XtReactorID **XtID = &(this->ids_);
+  ACE_XtReactorID **XtID = std::addressof ((this->ids_));
 
   while (*XtID && (*XtID)->handle_ != handle)
     XtID = &((*XtID)->next_);
@@ -311,7 +312,7 @@ ACE_XtReactor::synchronize_XtInput(ACE_HANDLE handle)
       tmp->next_ = this->ids_;
       tmp->handle_ = handle;
       this->ids_ = tmp;
-      XtID = &(this->ids_);
+      XtID = std::addressof ((this->ids_));
     }
 
   // Finally, add input handler.

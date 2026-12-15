@@ -13,6 +13,7 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_unistd.h"
 #include "ace/os_include/os_netdb.h"
+#include <memory>
 
 
 #if defined (ACE_HAS_IP_MULTICAST)
@@ -218,7 +219,7 @@ ACE_TMAIN (int, ACE_TCHAR *[])
   // Instance of the ACE_Reactor.
   ACE_Reactor reactor;
 
-  if (reactor.register_handler (&server_events,
+  if (reactor.register_handler (std::addressof (server_events),
                                 ACE_Event_Handler::READ_MASK) == -1)
     ACE_ERROR ((LM_ERROR,
                 "%p\n%a",

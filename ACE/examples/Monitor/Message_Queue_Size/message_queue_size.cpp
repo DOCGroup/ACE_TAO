@@ -3,6 +3,7 @@
 #include "ace/Monitor_Control/Monitor_Control.h"
 
 #include "examples/Monitor/MC_Test_Utilities.h"
+#include <memory>
 
 #if defined (ACE_HAS_MONITOR_FRAMEWORK) && (ACE_HAS_MONITOR_FRAMEWORK == 1)
 
@@ -79,7 +80,7 @@ ACE_TMAIN (int /* argc */, ACE_TCHAR * /* argv */ [])
   char const *msg = "Hidely Ho!";
 
   /// Run the monitor checker in a separate thread.
-  Monitor_Checker monitor_checker (&monitored_queue);
+  Monitor_Checker monitor_checker (std::addressof (monitored_queue));
   monitor_checker.activate ();
 
   for (int i = 0; i < 10; ++i)

@@ -9,6 +9,7 @@
 #include "ace/Truncate.h"
 #include "ace/OS_NS_unistd.h"
 #include "SPIPE-connector.h"
+#include <memory>
 
 static void
 end_reactor_event_loop (int, siginfo_t *, ucontext_t *)
@@ -149,7 +150,7 @@ IPC_Client::init (int argc, ACE_TCHAR *argv[])
   // Handle signals through the ACE_Reactor.
   else if (ACE_Reactor::instance ()->register_handler
            (SIGINT,
-            &this->done_handler_) == -1)
+            std::addressof (this->done_handler_)) == -1)
     return -1;
 
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("Opening %s\n"), rendezvous_));

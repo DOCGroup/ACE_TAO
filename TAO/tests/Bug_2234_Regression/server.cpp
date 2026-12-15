@@ -18,6 +18,7 @@
 #include "tao/ORBInitializer_Registry.h"
 #include "tao/PortableServer/Root_POA.h"
 #include "tao/LocalObject.h"
+#include <memory>
 
 const ACE_TCHAR *ior_output_file = ACE_TEXT ("test.ior");
 
@@ -782,7 +783,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     FooImpl
       phooey;
     PortableServer::ObjectId_var
-      phooeyId= rootPOA->activate_object( &phooey );
+      phooeyId= rootPOA->activate_object( std::addressof (phooey) );
     CORBA::Object_var
       phooeyObj= rootPOA->id_to_reference( phooeyId.in() );
     CORBA::String_var

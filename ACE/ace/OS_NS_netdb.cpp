@@ -1,5 +1,6 @@
 #include "ace/OS_NS_netdb.h"
 #include <cstring>
+#include <memory>
 
 #if !defined (ACE_HAS_INLINED_OSCALLS)
 # include "ace/OS_NS_netdb.inl"
@@ -398,7 +399,7 @@ ACE_OS::getaddrinfo_emulation (char const *name, addrinfo **result)
       (*result)[i].ai_addrlen = sizeof (sockaddr_in);
       (*result)[i].ai_addr = (sockaddr *) addr_storage + i;
       (*result)[i].ai_addr->sa_family = AF_INET;
-      ACE_OS::memcpy (&addr_storage[i].sin_addr, host->h_addr_list[i],
+      ACE_OS::memcpy (std::addressof (addr_storage[i].sin_addr), host->h_addr_list[i],
                       (std::min) (size_t (host->h_length), sizeof (in_addr)));
       if (i < n - 1)
         (*result)[i].ai_next = (*result) + i + 1;

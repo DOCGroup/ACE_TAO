@@ -2,6 +2,7 @@
 #define ACE_RB_TREE_CPP
 
 #include "ace/Global_Macros.h"
+#include <memory>
 #include "ace/RB_Tree.h"
 #include "ace/SString.h"
 
@@ -104,7 +105,7 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::operator = (ACE_RB_Tree<EXT
   ACE_TRACE ("ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::operator =");
   ACE_WRITE_GUARD (ACE_LOCK, ace_mon, this->lock_);
 
-  if (this != &rbt)
+  if (this != std::addressof (rbt))
     {
       // Clear out the existing tree.
       close_i ();
@@ -614,7 +615,7 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::insert_i (EXT_ID const &k, 
     {
       // If the keys match, just return a pointer to the node's item.
       if (result == EXACT)
-        return &current->item ();
+        return std::addressof (current->item ());
 
       // Otherwise if we're to the left of the insertion point, insert
       // into the right subtree.
@@ -645,7 +646,7 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::insert_i (EXT_ID const &k, 
               // If the node was successfully inserted, set its
               // parent, rebalance the tree, color the root black, and
               // return a pointer to the inserted item.
-              INT_ID *item = &(current->right ()->item ());
+              INT_ID *item = std::addressof ((current->right ()->item ()));
               current->right ()->parent (current);
               RB_rebalance (current->right ());
               root_->color (ACE_RB_Tree_Node_Base::BLACK);
@@ -679,7 +680,7 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::insert_i (EXT_ID const &k, 
               // If the node was successfully inserted, set its
               // parent, rebalance the tree, color the root black, and
               // return a pointer to the inserted item.
-              INT_ID *item = &current->left ()->item ();
+              INT_ID *item = std::addressof (current->left ()->item ());
               current->left ()->parent (current);
               RB_rebalance (current->left ());
               root_->color (ACE_RB_Tree_Node_Base::BLACK);
@@ -700,7 +701,7 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::insert_i (EXT_ID const &k, 
          0);
       this->root_->color (ACE_RB_Tree_Node_Base::BLACK);
       ++current_size_;
-      return &this->root_->item ();
+      return std::addressof (this->root_->item ());
     }
 }
 
@@ -1089,7 +1090,7 @@ ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::remove_i (ACE_RB_Tree_Node<
 
 template <class EXT_ID, class INT_ID, class COMPARE_KEYS, class ACE_LOCK>
 ACE_RB_Tree_Iterator_Base<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::ACE_RB_Tree_Iterator_Base (ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK> const &tree, int set_first)
-  : tree_ (&tree), node_ (0)
+  : tree_ (std::addressof (tree)), node_ (0)
 {
   ACE_TRACE ("ACE_RB_Tree_Iterator_Base<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::ACE_RB_Tree_Iterator_Base (ACE_RB_Tree, int)");
 
@@ -1102,7 +1103,7 @@ ACE_RB_Tree_Iterator_Base<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::ACE_RB_Tree_I
 
 template <class EXT_ID, class INT_ID, class COMPARE_KEYS, class ACE_LOCK>
 ACE_RB_Tree_Iterator_Base<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::ACE_RB_Tree_Iterator_Base (ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK> const &tree, ACE_RB_Tree_Node<EXT_ID, INT_ID>* entry)
-  : tree_ (&tree), node_ (0)
+  : tree_ (std::addressof (tree)), node_ (0)
 {
   ACE_TRACE ("ACE_RB_Tree_Iterator_Base(const ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK> &tree, ACE_RB_Tree_Node<EXT_ID, INT_ID>* entry)");
   node_ = entry;
@@ -1110,7 +1111,7 @@ ACE_RB_Tree_Iterator_Base<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::ACE_RB_Tree_I
 
 template <class EXT_ID, class INT_ID, class COMPARE_KEYS, class ACE_LOCK>
 ACE_RB_Tree_Iterator_Base<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::ACE_RB_Tree_Iterator_Base (EXT_ID const& key,ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK> &tree)
-   : tree_ (&tree), node_ (0)
+   : tree_ (std::addressof (tree)), node_ (0)
 {
   ACE_TRACE("ACE_RB_Tree_Iterator_Base (ACE_RB_Tree<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK> &tree, const EXT_ID& key)");
   ACE_RB_Tree_Node<EXT_ID, INT_ID>* entry = nullptr;
@@ -1130,7 +1131,7 @@ template <class EXT_ID, class INT_ID, class COMPARE_KEYS, class ACE_LOCK> void
 ACE_RB_Tree_Iterator_Base<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::operator= (ACE_RB_Tree_Iterator_Base<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK> const &iter)
 {
   ACE_TRACE ("ACE_RB_Tree_Iterator_Base<EXT_ID, INT_ID, COMPARE_KEYS, ACE_LOCK>::operator=");
-  if (this != &iter)
+  if (this != std::addressof (iter))
     {
       tree_ = iter.tree_;
       node_ = iter.node_;

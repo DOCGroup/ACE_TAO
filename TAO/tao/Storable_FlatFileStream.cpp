@@ -66,7 +66,7 @@ namespace
         return;
       }
 
-    switch (sscanf (buf, format, &i))
+    switch (sscanf (buf, format, std::addressof (i)))
       {
       case 0:
         state = TAO::Storable_Base::badbit;
@@ -184,7 +184,7 @@ TAO::Storable_FlatFileStream::open()
     flags |= O_CREAT;
 
 #ifndef ACE_WIN32
-  if( ACE_OS::flock_init (&filelock_, flags,
+  if( ACE_OS::flock_init (std::addressof (filelock_), flags,
                           ACE_TEXT_CHAR_TO_TCHAR (file_.c_str()), 0666) != 0 )
     TAOLIB_ERROR_RETURN ((LM_ERROR,
                           ACE_TEXT ("(%P|%t) Storable_FFS::open ")
@@ -230,7 +230,7 @@ TAO::Storable_FlatFileStream::close()
 {
   ACE_OS::fflush(fl_);
 #ifndef ACE_WIN32
-  ACE_OS::flock_destroy (&filelock_, 0);
+  ACE_OS::flock_destroy (std::addressof (filelock_), 0);
 #endif
   ACE_OS::fclose (fl_);
                          // we still need to destroy the FILE*
@@ -259,8 +259,8 @@ TAO::Storable_FlatFileStream::flock (int whence, int start, int len)
         this->reopen();
       retry = true;
       result = shared ?
-        ACE_OS::flock_rdlock(&filelock_, whence, start, len) :
-        ACE_OS::flock_wrlock(&filelock_, whence, start, len);
+        ACE_OS::flock_rdlock(std::addressof (filelock_), whence, start, len) :
+        ACE_OS::flock_wrlock(std::addressof (filelock_), whence, start, len);
       if (result != 0)
         {
           if (TAO_debug_level > 0)
@@ -301,7 +301,7 @@ TAO::Storable_FlatFileStream::funlock (int whence, int start, int len)
       if (retry)
         this->reopen();
       retry = true;
-      result = ACE_OS::flock_unlock(&filelock_, whence, start, len);
+      result = ACE_OS::flock_unlock(std::addressof (filelock_), whence, start, len);
       if (result != 0)
         {
           if (TAO_debug_level > 0)
@@ -342,7 +342,7 @@ TAO::Storable_FlatFileStream::last_changed ()
           retry = true;
 
           ACE_stat st;
-          result = ACE_OS::fstat (filelock_.handle_, &st);
+          result = ACE_OS::fstat (filelock_.handle_, std::addressof (st));
           if (result == 0)
             mtime = st.st_mtime;
           else
@@ -363,7 +363,7 @@ TAO::Storable_FlatFileStream::last_changed ()
   else
     {
       ACE_stat st;
-      result = ACE_OS::stat (file_.c_str (), &st);
+      result = ACE_OS::stat (file_.c_str (), std::addressof (st));
       if (result == 0)
         mtime = st.st_mtime;
     }
@@ -417,7 +417,7 @@ TAO::Storable_FlatFileStream::operator >> (ACE_CString& str)
   ACE_CString::size_type const max_buf_len =
     ACE_Numeric_Limits<ACE_CString::size_type>::max ();
   int const max_int = ACE_Numeric_Limits<int>::max ();
-  switch (fscanf(fl_, "%d\n", &bufSize))
+  switch (fscanf(fl_, "%d\n", std::addressof (bufSize)))
     {
     case 0:
       this->throw_on_read_error (badbit);

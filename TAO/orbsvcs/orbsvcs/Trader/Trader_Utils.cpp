@@ -1,5 +1,6 @@
 #include "orbsvcs/Trader/Trader_Utils.h"
 #include <cstring>
+#include <memory>
 #include "ace/OS_NS_string.h"
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -415,7 +416,7 @@ TAO_Property_Evaluator_By_Name::get_property (char const* property_name)
   CORBA::String_var prop_name (property_name);
 
   if (this->table_.find (prop_name, index) == 0)
-    property = (CosTrading::Property *) &this->props_[index];
+    property = (CosTrading::Property *) std::addressof (this->props_[index]);
 
   return property;
 }
@@ -1008,7 +1009,7 @@ TAO_Offer_Modifier (char const* type_name,
     {
       CORBA::String_var prop_name =
         static_cast<char const*> (prop_seq[i].name);
-      this->props_.bind (prop_name, &prop_seq[i]);
+      this->props_.bind (prop_name, std::addressof (prop_seq[i]));
     }
 }
 
@@ -1134,7 +1135,7 @@ TAO_Offer_Modifier::affect_change (CosTrading::PropertySeq const& modifies)
       CORBA::String_var prop_name = modifies[i].name.in ();
 
       CosTrading::Property* prop =
-        const_cast<CosTrading::Property*> (&modifies[i]);
+        const_cast<CosTrading::Property*> (std::addressof (modifies[i]));
       if (this->props_.bind (prop_name, prop, entry) == 1)
         // We need to rebind here.
         entry->int_id_ = prop;
@@ -1386,7 +1387,7 @@ TAO_Property_Filter::filter_offer (CosTrading::Offer* source,
       for (CORBA::ULong i = 0; i < length; i++)
         {
           if (this->policy_ == CosTrading::Lookup::all)
-            prop_queue.enqueue_tail (&s_props[i]);
+            prop_queue.enqueue_tail (std::addressof (s_props[i]));
           else
             {
               char const* p_name = s_props[i].name;
@@ -1394,7 +1395,7 @@ TAO_Property_Filter::filter_offer (CosTrading::Offer* source,
 
               // Save those property that match.
               if (this->props_.find (prop_name) == 0)
-                prop_queue.enqueue_tail (&s_props[i]);
+                prop_queue.enqueue_tail (std::addressof (s_props[i]));
             }
         }
 

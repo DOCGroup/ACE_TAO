@@ -6,6 +6,7 @@
 #include <ace/Synch.h>
 #include <ace/SOCK_Dgram_Mcast.h>
 #include <ace/Refcounted_Auto_Ptr.h>
+#include <memory>
 
 
 #include "Messaging.hpp"
@@ -23,7 +24,7 @@ namespace ACE_TMCast
               size_t size)
         : size_ (size)
     {
-      ACE_OS::memcpy (&header_, header, sizeof (Protocol::MessageHeader));
+      ACE_OS::memcpy (std::addressof (header_), header, sizeof (Protocol::MessageHeader));
       ACE_OS::memcpy (payload_, payload, size_);
     }
 
@@ -66,8 +67,8 @@ namespace ACE_TMCast
       if (ACE_OS::thr_create (&thread_thunk,
                               this,
                               THR_JOINABLE,
-                              &unused,
-                              &thread_) != 0) ACE_OS::abort ();
+                              std::addressof (unused),
+                              std::addressof (thread_)) != 0) ACE_OS::abort ();
     }
 
     ~LinkListener ()
@@ -121,7 +122,7 @@ namespace ACE_TMCast
                                   Protocol::MAX_MESSAGE_SIZE,
                                   junk,
                                   0,
-                                  &timeout);
+                                  std::addressof (timeout));
 
           if (n != -1)
           {

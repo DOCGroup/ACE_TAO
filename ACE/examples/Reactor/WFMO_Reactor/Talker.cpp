@@ -133,6 +133,7 @@
 #include "ace/Service_Config.h"
 #include "ace/Task.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 
 using MT_TASK = ACE_Task<ACE_MT_SYNCH>;
@@ -274,7 +275,7 @@ Peer_Handler::Peer_Handler (int argc, ACE_TCHAR *argv[])
   // This code sets up the message to notify us when a new message is
   // added to the queue.  Actually, the queue notifies Reactor which
   // then notifies us.
-  this->msg_queue ()->notification_strategy (&this->strategy_);
+  this->msg_queue ()->notification_strategy (std::addressof (this->strategy_));
 
   ACE_Get_Opt get_opt (argc, argv, ACE_TEXT("h:p:"));
   int c;
@@ -417,7 +418,7 @@ Peer_Handler::handle_output (ACE_HANDLE)
   ACE_Time_Value tv (ACE_Time_Value::zero);
 
   // Forward the message to the remote peer receiver.
-  if (this->getq (mb, &tv) != -1)
+  if (this->getq (mb, std::addressof (tv)) != -1)
     {
       if (this->wr_stream_.write (*mb,
                                   mb->length ()) == -1)
@@ -547,9 +548,9 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   // Create specific proactor
   ACE_WIN32_Proactor win32_proactor (0, 1);
   // Get the interface proactor
-  ACE_Proactor proactor (&win32_proactor);
+  ACE_Proactor proactor (std::addressof (win32_proactor));
   // Put it as the instance.
-  ACE_Proactor::instance (&proactor);
+  ACE_Proactor::instance (std::addressof (proactor));
 
   // Open handler for remote peer communications this will run from
   // the main thread.

@@ -1,5 +1,6 @@
 #include "Database_i.h"
 #include <cstring>
+#include <memory>
 
 #include "tao/DynamicInterface/Server_Request.h"
 
@@ -118,7 +119,7 @@ DatabaseImpl::Agent::Agent (CORBA::ORB_ptr orb,
     common_servant_ (orb,
                      poa)
 {
-  this->poa_->set_servant (&this->common_servant_);
+  this->poa_->set_servant (std::addressof (this->common_servant_));
 }
 
 DatabaseImpl::Agent::~Agent ()

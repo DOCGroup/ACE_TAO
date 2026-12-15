@@ -14,6 +14,7 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_ctype.h"
 #include <cstring>
+#include <memory>
 
 static char const prefix_[] = "uiop";
 
@@ -77,7 +78,7 @@ TAO_UIOP_Profile::~TAO_UIOP_Profile ()
 TAO_Endpoint*
 TAO_UIOP_Profile::endpoint ()
 {
-  return &this->endpoint_;
+  return std::addressof (this->endpoint_);
 }
 
 CORBA::ULong
@@ -178,8 +179,8 @@ TAO_UIOP_Profile::do_is_equivalent (TAO_Profile const *other_profile)
     return false;
 
   // Check endpoints equivalence.
-  TAO_UIOP_Endpoint const *other_endp = &op->endpoint_;
-  for (TAO_UIOP_Endpoint *endp = &this->endpoint_;
+  TAO_UIOP_Endpoint const *other_endp = std::addressof (op->endpoint_);
+  for (TAO_UIOP_Endpoint *endp = std::addressof (this->endpoint_);
        endp != nullptr;
        endp = endp->next_)
     {
@@ -197,7 +198,7 @@ TAO_UIOP_Profile::hash (CORBA::ULong max)
 {
   // Get the hashvalue for all endpoints.
   CORBA::ULong hashval = 0;
-  for (TAO_UIOP_Endpoint *endp = &this->endpoint_;
+  for (TAO_UIOP_Endpoint *endp = std::addressof (this->endpoint_);
        endp != nullptr;
        endp = endp->next_)
     {
@@ -344,7 +345,7 @@ TAO_UIOP_Profile::encode_endpoints ()
   TAO_UIOPEndpointSequence endpoints;
   endpoints.length (this->count_);
 
-  TAO_UIOP_Endpoint *endpoint = &this->endpoint_;
+  TAO_UIOP_Endpoint *endpoint = std::addressof (this->endpoint_);
   for (size_t i = 0;
        i < this->count_;
        ++i)

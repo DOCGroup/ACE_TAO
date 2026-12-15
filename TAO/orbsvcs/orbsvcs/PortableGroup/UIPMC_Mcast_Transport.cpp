@@ -11,6 +11,7 @@
 #include "tao/debug.h"
 #include "tao/GIOP_Message_Base.h"
 #include "tao/Resume_Handle.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -525,7 +526,7 @@ TAO_UIPMC_Mcast_Transport::handle_input (
         this->orb_core_->input_cdr_msgblock_allocator ());
 
       // Align the message block.
-      ACE_CDR::mb_align (&message_block);
+      ACE_CDR::mb_align (std::addressof (message_block));
 
       complete->copy_data (message_block.wr_ptr ());
 
@@ -533,7 +534,7 @@ TAO_UIPMC_Mcast_Transport::handle_input (
       message_block.wr_ptr (complete->data_length ());
 
       // Make a node of the message block.
-      TAO_Queued_Data qd (&message_block);
+      TAO_Queued_Data qd (std::addressof (message_block));
       size_t mesg_length = 0;
 
       // Parse the incoming message for validity. The check needs to be

@@ -16,6 +16,7 @@
 
 #include "orbsvcs/Log_Macros.h"
 #include <cstring>
+#include <memory>
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Trader/Trading_Loader.h"
 
@@ -404,7 +405,7 @@ TAO_Trading_Loader::init_multicast_server ()
     }
 
   // Register event handler for the ior multicast.
-  if (reactor->register_handler (&this->ior_multicast_,
+  if (reactor->register_handler (std::addressof (this->ior_multicast_),
                                  ACE_Event_Handler::READ_MASK) == -1)
     ORBSVCS_DEBUG ((LM_DEBUG,
                 "cannot register Event handler\n"));

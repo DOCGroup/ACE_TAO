@@ -9,6 +9,7 @@
 
 #include "testS.h"
 #include <cstring>
+#include <memory>
 #include "ace/Task.h"
 #include "ace/Auto_Event.h"
 #include "tao/PortableServer/ServantLocatorC.h"
@@ -120,7 +121,7 @@ Servant_Locator::preinvoke (PortableServer::ObjectId const &oid,
               "(%t) Ending Servant_Locator::preinvoke for %C servant\n",
               name.in ()));
 
-  return &this->servant_;
+  return std::addressof (this->servant_);
 }
 
 void

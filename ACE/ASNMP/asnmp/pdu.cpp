@@ -24,6 +24,7 @@
 =====================================================================*/
 
 #include "asnmp/snmp.h"
+#include <memory>
 #include "asnmp/pdu.h"       // include Pdu class definition
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_stdio.h"
@@ -87,7 +88,7 @@ Pdu::~Pdu()
 //=====================[ assignment to another Pdu object overloaded ]===
 Pdu& Pdu::operator=( Pdu const &pdu)
 {
-   if (this == &pdu)
+   if (this == std::addressof (pdu))
      return *this;
 
    int z;   // looping variable

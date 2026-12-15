@@ -2,6 +2,7 @@
 #include "tao/debug.h"
 #include "ace/Get_Opt.h"
 #include "ace/High_Res_Timer.h"
+#include <memory>
 
 ACE_High_Res_Timer last_frame_sent_time;
 // The time taken for sending a frmae and preparing for the next frame
@@ -23,7 +24,7 @@ FTP_Client_StreamEndPoint::get_callback (char const *,
 {
   // Create and return the clienmt application callback and return to the AVStreams
   // for further upcalls.
-  callback = &this->callback_;
+  callback = std::addressof (this->callback_);
   return 0;
 }
 
@@ -36,7 +37,7 @@ FTP_Client_StreamEndPoint::set_protocol_object (char const *,
 }
 
 Client::Client ()
-  :client_mmdevice_ (&endpoint_strategy_),
+  :client_mmdevice_ (std::addressof (endpoint_strategy_)),
    count_ (0),
    address_ (nullptr),
    peer_addr_str_ (nullptr),

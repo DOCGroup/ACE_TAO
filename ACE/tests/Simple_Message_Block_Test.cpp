@@ -15,6 +15,7 @@
 #include "ace/Lock_Adapter_T.h"
 #include "ace/OS_NS_string.h"
 #include "ace/Thread_Mutex.h"
+#include <memory>
 
 
 int
@@ -40,7 +41,7 @@ run_main (int, ACE_TCHAR *[])
     ACE_Message_Block mb1 (1024);
     ACE_Message_Block mb2 (1024);
 
-    mb1.cont (&mb2);
+    mb1.cont (std::addressof (mb2));
   }
 
   {
@@ -58,7 +59,7 @@ run_main (int, ACE_TCHAR *[])
   // Same set of tests but with locking_strategy set.
   {
     ACE_Lock_Adapter <ACE_SYNCH_MUTEX> mutex;
-    ACE_Lock *lock = &mutex;
+    ACE_Lock *lock = std::addressof (mutex);
 
     {
       // Checks normal stack deletes.
@@ -82,7 +83,7 @@ run_main (int, ACE_TCHAR *[])
 
       mb1.locking_strategy (lock);
 
-      mb1.cont (&mb2);
+      mb1.cont (std::addressof (mb2));
     }
 
     {
@@ -109,7 +110,7 @@ run_main (int, ACE_TCHAR *[])
       mb1.locking_strategy (lock);
       mb2.locking_strategy (lock);
 
-      mb1.cont (&mb2);
+      mb1.cont (std::addressof (mb2));
     }
 
     {
@@ -156,8 +157,8 @@ run_main (int, ACE_TCHAR *[])
     ACE_NEW_RETURN (mb1, ACE_Message_Block (1024), -1);
     ACE_NEW_RETURN (mb2, ACE_Message_Block (1024), -1);
 
-    mb1->locking_strategy (&lock1);
-    mb2->locking_strategy (&lock2);
+    mb1->locking_strategy (std::addressof (lock1));
+    mb2->locking_strategy (std::addressof (lock2));
 
     mb1->cont (mb2);
     mb1->release ();

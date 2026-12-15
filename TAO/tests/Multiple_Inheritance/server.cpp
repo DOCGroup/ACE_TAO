@@ -1,4 +1,5 @@
 #include "ace/Get_Opt.h"
+#include <memory>
 #include "Multiple_Inheritance_i.h"
 #include "tao/Utils/ORB_Manager.h"
 #include "ace/OS_NS_stdio.h"
@@ -56,7 +57,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       CORBA::String_var ior =
         orb_manager.activate_under_child_poa ("my_object",
-                                              &servant);
+                                              std::addressof (servant));
 
       ACE_DEBUG ((LM_DEBUG, "%C\n",
                   ior.in ()));

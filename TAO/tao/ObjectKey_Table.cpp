@@ -4,6 +4,7 @@
 
 #if !defined (__ACE_INLINE__)
 # include "tao/ObjectKey_Table.inl"
+#include <memory>
 #endif /* ! __ACE_INLINE__ */
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -55,7 +56,7 @@ TAO::ObjectKey_Table::destroy ()
           TABLE::ENTRY &ent = (*start);
 
           ent.item ()->decr_refcount ();
-          this->table_.unbind (&ent);
+          this->table_.unbind (std::addressof (ent));
         }
     }
 

@@ -29,6 +29,7 @@
 #include "ace/Caching_Utility_T.h"
 #include "ace/Cached_Connect_Strategy_T.h"
 #include "ace/Handle_Gobbler.h"
+#include <memory>
 
 #if defined(_MSC_VER)
 #pragma warning(disable:4503)
@@ -276,7 +277,7 @@ test_connection_management (CACHING_STRATEGY &caching_strategy)
       if (-1 == cached_connect (strategy_connector, server_addr))
         ACE_ERROR ((LM_ERROR, ACE_TEXT ("%p\n"), ACE_TEXT ("cached_connect")));
 
-      if (-1 == server (&acceptor))
+      if (-1 == server (std::addressof (acceptor)))
         out_of_sockets_handler ();
     }
 }

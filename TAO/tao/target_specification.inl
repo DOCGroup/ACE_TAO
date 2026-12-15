@@ -1,4 +1,5 @@
 //
+#include <memory>
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 ACE_INLINE
@@ -30,7 +31,7 @@ TAO_Target_Specification::target_specifier (IOP::TaggedProfile &profile)
 
 {
   this->specifier_ = TAO_Target_Specification::Profile_Addr;
-  this->u_.profile_ = const_cast<IOP::TaggedProfile *> (&profile);
+  this->u_.profile_ = const_cast<IOP::TaggedProfile *> (std::addressof (profile));
 
 }
 

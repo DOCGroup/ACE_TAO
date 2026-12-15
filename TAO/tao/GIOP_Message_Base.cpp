@@ -12,6 +12,7 @@
 #include "tao/SystemException.h"
 #include "tao/ZIOP_Adapter.h"
 #include <algorithm>
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -619,7 +620,7 @@ TAO_GIOP_Message_Base::process_request_message (TAO_Transport *transport,
   // lock, we need to set things like this -- put stuff in TSS here
   // and transfer to global memory when we get flow controlled. We
   // need to work on the message block to get it right!
-  TAO_OutputCDR output (&out_db,
+  TAO_OutputCDR output (std::addressof (out_db),
                         TAO_ENCAP_BYTE_ORDER,
                         this->orb_core_->input_cdr_msgblock_allocator (),
                         this->orb_core_->orb_params ()->cdr_memcpy_tradeoff (),
@@ -693,7 +694,7 @@ TAO_GIOP_Message_Base::process_request_message (TAO_Transport *transport,
                           qd->giop_version ().minor_version (),
                           this->orb_core_);
 
-  transport->assign_translators(&input_cdr,&output);
+  transport->assign_translators(std::addressof (input_cdr),std::addressof (output));
 
   // We know we have some request message. Check whether it is a
   // GIOP_REQUEST or GIOP_LOCATE_REQUEST to take action.
@@ -841,7 +842,7 @@ TAO_GIOP_Message_Base::process_reply_message (
   if (retval == -1)
     return retval;
 
-  params.input_cdr_ = &input_cdr;
+  params.input_cdr_ = std::addressof (input_cdr);
   params.transport_->assign_translators (params.input_cdr_, nullptr);
 
   retval = params.transport_->tms ()->dispatch_reply (params);
@@ -961,7 +962,7 @@ TAO_GIOP_Message_Base::process_request (
       if (csm)
         {
           csm->process_service_context (request);
-          transport->assign_translators (&cdr, &output);
+          transport->assign_translators (std::addressof (cdr), std::addressof (output));
         }
 
       request_id = request.request_id ();
@@ -994,7 +995,7 @@ TAO_GIOP_Message_Base::process_request (
 
           // Send back the reply service context.
           reply_params.service_context_notowned (
-            &request.reply_service_info ());
+            std::addressof (request.reply_service_info ()));
 
           output.message_attributes (request_id,
                                      nullptr,
@@ -1045,8 +1046,8 @@ TAO_GIOP_Message_Base::process_request (
           result = this->send_reply_exception (transport,
                                                output,
                                                request_id,
-                                               &request.reply_service_info (),
-                                               &ex);
+                                               std::addressof (request.reply_service_info ()),
+                                               std::addressof (ex));
           if (result == -1)
             {
               if (TAO_debug_level > 0)
@@ -1100,7 +1101,7 @@ TAO_GIOP_Message_Base::process_request (
           if (this->send_reply_exception (transport,
                                           output,
                                           request_id,
-                                          &request.reply_service_info (),
+                                          std::addressof (request.reply_service_info ()),
                                           &exception) == -1
               && TAO_debug_level > 0)
             {
@@ -1325,12 +1326,12 @@ TAO_GIOP_Message_Base::send_error (TAO_Transport *transport)
                              nullptr,
                              ACE_Message_Block::DONT_DELETE,
                              nullptr);
-  ACE_Message_Block message_block(&data_block,
+  ACE_Message_Block message_block(std::addressof (data_block),
                                   ACE_Message_Block::DONT_DELETE);
   message_block.wr_ptr (TAO_GIOP_MESSAGE_HEADER_LEN);
 
   size_t bt;
-  int const result = transport->send_message_block_chain (&message_block, bt);
+  int const result = transport->send_message_block_chain (std::addressof (message_block), bt);
   if (result == -1)
     {
       if (TAO_debug_level > 0)
@@ -1354,15 +1355,15 @@ TAO_GIOP_Message_Base::get_parser (
         case 0:
           return
             const_cast<TAO_GIOP_Message_Generator_Parser_10 *> (
-                                     &this->tao_giop_impl_.tao_giop_10);
+                                     std::addressof (this->tao_giop_impl_.tao_giop_10));
         case 1:
           return
             const_cast<TAO_GIOP_Message_Generator_Parser_11 *> (
-                                     &this->tao_giop_impl_.tao_giop_11);
+                                     std::addressof (this->tao_giop_impl_.tao_giop_11));
         case 2:
           return
             const_cast<TAO_GIOP_Message_Generator_Parser_12 *> (
-                                     &this->tao_giop_impl_.tao_giop_12);
+                                     std::addressof (this->tao_giop_impl_.tao_giop_12));
         default:
           throw ::CORBA::INTERNAL (0, CORBA::COMPLETED_NO);
         }
@@ -1427,12 +1428,12 @@ TAO_GIOP_Message_Base::
                              nullptr,
                              ACE_Message_Block::DONT_DELETE,
                              nullptr);
-  ACE_Message_Block message_block (&data_block,
+  ACE_Message_Block message_block (std::addressof (data_block),
                                   ACE_Message_Block::DONT_DELETE);
   message_block.wr_ptr (TAO_GIOP_MESSAGE_HEADER_LEN);
 
   size_t bt;
-  int const result = transport->send_message_block_chain (&message_block, bt);
+  int const result = transport->send_message_block_chain (std::addressof (message_block), bt);
   if (result == -1)
     {
       if (TAO_debug_level > 0)

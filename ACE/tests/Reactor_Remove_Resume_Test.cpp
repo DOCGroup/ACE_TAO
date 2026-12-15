@@ -280,7 +280,7 @@ send_data (ACE_HANDLE write_handle)
     ACE::send_n (write_handle,
                  foo,
                  len,
-                 &timeout, // timeout
+                 std::addressof (timeout), // timeout
                  &bytes_transferred);
 
   if (result == -1
@@ -302,7 +302,7 @@ handle_events (ACE_Reactor & reactor,
   ACE_Time_Value timeout (2);
 
   // Only one event handler should have been dispatched.
-  if (reactor.handle_events (&timeout) != 1)
+  if (reactor.handle_events (std::addressof (timeout)) != 1)
     {
       ACE_ERROR ((LM_ERROR,
                   ACE_TEXT ("Initial event dispatch failed\n")));
@@ -315,7 +315,7 @@ handle_events (ACE_Reactor & reactor,
       // dispatch the newly registered event handler.  No events
       // should be dispatched.
       timeout.sec (2);
-      int const result = reactor.handle_events (&timeout);
+      int const result = reactor.handle_events (std::addressof (timeout));
 
 
       if (result > 0)
@@ -398,7 +398,7 @@ struct Run_Test
 
         ACE_Pipe the_pipe;
         if (the_pipe.open () != 0
-            || register_handler (&reactor,
+            || register_handler (std::addressof (reactor),
                                  the_pipe.read_handle (),
                                  okay_to_close,
                                  suspension_test) != 0

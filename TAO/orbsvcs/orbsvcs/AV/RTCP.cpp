@@ -45,6 +45,7 @@
 #include "ace/OS_NS_time.h"
 #include "ace/OS_NS_strings.h"
 #include "ace/Truncate.h"
+#include <memory>
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -69,7 +70,7 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
         case RTCP_PT_SR:
           {
             RTCP_SR_Packet sr(&buf_ptr[length-more],
-                              &more);
+                              std::addressof (more));
 
             if (!sr.is_valid(first_rtcp_packet))
               ORBSVCS_DEBUG ((LM_DEBUG,
@@ -80,11 +81,11 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
               {
                 ACE_NEW_RETURN (c,
                                 RTCP_Channel_In (sr.ssrc (),
-                                                 &peer_address),
+                                                 std::addressof (peer_address)),
                                 -1);
                 this->inputs_.bind (sr.ssrc (), c);
               }
-            c->updateStatistics (&sr);
+            c->updateStatistics (std::addressof (sr));
 
             if (TAO_debug_level > 0)
               sr.dump ();
@@ -93,7 +94,7 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
         case RTCP_PT_RR:
           {
             RTCP_RR_Packet rr(&buf_ptr[length-more],
-                              &more);
+                              std::addressof (more));
 
             if (!rr.is_valid(first_rtcp_packet))
               ORBSVCS_DEBUG ((LM_DEBUG,
@@ -104,12 +105,12 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
               {
                 ACE_NEW_RETURN (c,
                                 RTCP_Channel_In (rr.ssrc (),
-                                                 &peer_address),
+                                                 std::addressof (peer_address)),
                                 -1);
                 this->inputs_.bind (rr.ssrc (), c);
               }
 
-            c->updateStatistics (&rr);
+            c->updateStatistics (std::addressof (rr));
 
             if (TAO_debug_level > 0)
               rr.dump ();
@@ -118,7 +119,7 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
         case RTCP_PT_SDES:
           {
             RTCP_SDES_Packet sdes (&buf_ptr[length-more],
-                                   &more);
+                                   std::addressof (more));
 
             if (!sdes.is_valid(first_rtcp_packet))
               ORBSVCS_DEBUG ((LM_DEBUG,
@@ -132,7 +133,7 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
         case RTCP_PT_BYE:
           {
             RTCP_BYE_Packet bye (&buf_ptr[length-more],
-                                 &more);
+                                 std::addressof (more));
 
             if (!bye.is_valid(first_rtcp_packet))
               ORBSVCS_DEBUG ((LM_DEBUG,
@@ -143,7 +144,7 @@ TAO_AV_RTCP_Callback::receive_control_frame (ACE_Message_Block *data,
             ACE_UINT32 *ssrc_list;
             unsigned char length;
 
-            bye.ssrc_list(&ssrc_list, length);
+            bye.ssrc_list(std::addressof (ssrc_list), length);
 
             for (int i=0; i<length; i++)
               {
@@ -201,7 +202,7 @@ TAO_AV_RTCP::alloc_srcid (ACE_UINT32 addr)
   s.uid = ACE_OS::getuid();
   s.gid = ACE_OS::getgid();
 
-  unsigned char *string_val = (unsigned char *) &s;
+  unsigned char *string_val = (unsigned char *) std::addressof (s);
   int length = sizeof(s);
 
   MD5_CTX context;
@@ -213,9 +214,9 @@ TAO_AV_RTCP::alloc_srcid (ACE_UINT32 addr)
   ACE_UINT32 r;
   int i;
 
-  MD5Init (&context);
-  MD5Update (&context, string_val, length);
-  MD5Final ((unsigned char*)&digest, &context);
+  MD5Init (std::addressof (context));
+  MD5Update (std::addressof (context), string_val, length);
+  MD5Final ((unsigned char*)&digest, std::addressof (context));
   r=0;
   for (i=0; i<3; i++)
     r ^= digest.x[i];
@@ -397,7 +398,7 @@ TAO_AV_RTCP_Object::handle_input ()
     }
   data.wr_ptr (n);
   ACE_Addr *peer_addr = this->transport_->get_peer_addr ();
-  this->callback_->receive_control_frame (&data,*peer_addr);
+  this->callback_->receive_control_frame (std::addressof (data),*peer_addr);
   return 0;
 }
 
@@ -427,11 +428,11 @@ TAO_AV_RTCP_Object::send_frame (char const*,
 TAO_AV_RTCP_Object::TAO_AV_RTCP_Object (TAO_AV_Callback *client_cb,
                                         TAO_AV_RTCP_Callback *&rtcp_cb,
                                         TAO_AV_Transport *transport)
-  : TAO_AV_Protocol_Object (&rtcp_cb_, transport)
+  : TAO_AV_Protocol_Object (std::addressof (rtcp_cb_), transport)
   , client_cb_ (client_cb)
   , ssrc_ (0)
 {
-  rtcp_cb = &this->rtcp_cb_;
+  rtcp_cb = std::addressof (this->rtcp_cb_);
 }
 
 TAO_AV_RTCP_Object::~TAO_AV_RTCP_Object () = default;
@@ -687,10 +688,10 @@ TAO_AV_RTCP_Callback::send_report (int bye)
   ACE_UINT16 cp_length;
   ACE_UINT16 sdes_length;
   ACE_UINT16 bye_length = 0;
-  cp->get_packet_data (&cp_ptr, cp_length);
-  sdes.get_packet_data (&sdes_ptr, sdes_length);
+  cp->get_packet_data (std::addressof (cp_ptr), cp_length);
+  sdes.get_packet_data (std::addressof (sdes_ptr), sdes_length);
   if (bye_packet)
-    bye_packet->get_packet_data(&bye_ptr, bye_length);
+    bye_packet->get_packet_data(std::addressof (bye_ptr), bye_length);
 
   ACE_Message_Block mb (cp_length + sdes_length + bye_length);
 
@@ -705,7 +706,7 @@ TAO_AV_RTCP_Callback::send_report (int bye)
     }
 
   // send the report
-  this->protocol_object_->send_frame (&mb);
+  this->protocol_object_->send_frame (std::addressof (mb));
 
   this->packet_size_ = cp_length + sdes_length + bye_length;
 
@@ -752,7 +753,7 @@ TAO_AV_RTCP_Callback::get_timeout (ACE_Time_Value *&tv,
                                          rtcp_bw,                  // rtcp_bw
                                          this->output_.active (),  // we_sent
                                          this->packet_size_,       // packet_size
-                                         &this->avg_rtcp_size_,    // avg_rtcp_size
+                                         std::addressof (this->avg_rtcp_size_),    // avg_rtcp_size
                                          this->is_initial_timeout_);  // initial)
 
   this->is_initial_timeout_ = 0;
@@ -783,13 +784,13 @@ TAO_AV_RTCP_Callback::receive_frame (ACE_Message_Block *frame,
     {
       ACE_NEW_RETURN (c,
                       RTCP_Channel_In (packet.ssrc(),
-                                       &peer_address),
+                                       std::addressof (peer_address)),
                       -1);
 
       this->inputs_.bind (packet.ssrc(), c);
     }
 
-  c->recv_rtp_packet (frame, &peer_address);
+  c->recv_rtp_packet (frame, std::addressof (peer_address));
   return 0;
 }
 
@@ -797,7 +798,7 @@ int
 TAO_AV_RTCP_Callback::send_frame (ACE_Message_Block *frame)
 {
   RTP_Packet packet (frame->rd_ptr(), static_cast<int> (frame->length()));
-  this->output_.updateStatistics (&packet);
+  this->output_.updateStatistics (std::addressof (packet));
 
   return 0;
 }

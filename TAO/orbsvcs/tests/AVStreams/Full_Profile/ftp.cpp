@@ -1,4 +1,5 @@
 #include "ftp.h"
+#include <memory>
 
 
 FTP_Client_Callback::FTP_Client_Callback ()
@@ -193,7 +194,7 @@ Client::address ()
 TAO_StreamCtrl*
 Client::streamctrl ()
 {
-  return &this->streamctrl_;
+  return std::addressof (this->streamctrl_);
 }
 
 Client::Client ()
@@ -277,10 +278,10 @@ Client::run ()
                                         "USER_DEFINED",
                                         flow_protocol_str,
                                         this->protocol_,
-                                        &addr);
+                                        std::addressof (addr));
 
       ACE_INET_Addr peer_addr (this->peer_addr_.c_str ());
-      entry.set_peer_addr (&peer_addr);
+      entry.set_peer_addr (std::addressof (peer_addr));
 
       flow_spec [0] = CORBA::string_dup (entry.entry_to_string ());
 

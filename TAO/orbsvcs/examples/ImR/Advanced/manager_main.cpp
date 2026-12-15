@@ -1,6 +1,7 @@
 #include "Manager_i.h"
 
 #include <ace/Get_Opt.h>
+#include <memory>
 #include <ace/streams.h>
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
@@ -37,7 +38,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
     PortableServer::POAManager_var mgr = poa->the_POAManager();
 
     Manager_i servant(retryCount);
-    PortableServer::ObjectId_var oid = poa->activate_object(&servant);
+    PortableServer::ObjectId_var oid = poa->activate_object(std::addressof (servant));
     obj = poa->id_to_reference(oid.in());
     {
       CORBA::String_var ior = orb->object_to_string(obj.in());

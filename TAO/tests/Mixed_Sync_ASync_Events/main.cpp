@@ -10,6 +10,7 @@
 #include "ace/OS_NS_stdio.h"
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 const ACE_TCHAR *ior_output_file = 0;
 const ACE_TCHAR *input_ior = 0;
@@ -93,7 +94,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                  max_count,
                                  mode_flag);
       PortableServer::ObjectId_var id =
-        root_poa->activate_object (&test_i_rh_srv);
+        root_poa->activate_object (std::addressof (test_i_rh_srv));
 
       CORBA::Object_var object = root_poa->id_to_reference (id.in ());
 
@@ -105,7 +106,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // create and activate test servant
       Test_i test_i_srv (orb.in (), rh.in (), mode_flag);
 
-      id = root_poa->activate_object (&test_i_srv);
+      id = root_poa->activate_object (std::addressof (test_i_srv));
 
       object = root_poa->id_to_reference (id.in ());
 

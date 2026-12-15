@@ -3,6 +3,7 @@
 #include "ace/Get_Opt.h"
 #include <ace/Task.h>
 #include "ace/OS_NS_unistd.h"
+#include <memory>
 
 ACE_TCHAR const *ior_input_file = ACE_TEXT ("file://serverA.ior");
 int test_duration_sec = 15;
@@ -136,7 +137,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     task.activate (THR_NEW_LWP | THR_JOINABLE, 1, 1);
 
     ACE_Time_Value tv(test_duration_sec);
-    orb->run (&tv);
+    orb->run (std::addressof (tv));
 
     task.wait ();
 

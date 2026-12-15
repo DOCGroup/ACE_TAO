@@ -3,6 +3,7 @@
 
 #if !defined (__ACE_INLINE__)
 # include "tao/Service_Context.inl"
+#include <memory>
 #endif /* ! __ACE_INLINE__ */
 
 #include "ace/OS_NS_string.h"
@@ -161,7 +162,7 @@ TAO_Service_Context::get_context (IOP::ServiceId id,
     {
       if (id == this->service_context_[i].context_id)
         {
-          *context = &this->service_context_[i];
+          *context = std::addressof (this->service_context_[i]);
           return 1;
         }
     }

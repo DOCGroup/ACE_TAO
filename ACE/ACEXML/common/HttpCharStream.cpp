@@ -6,6 +6,7 @@
 
 #include "ACEXML/common/HttpCharStream.h"
 #include "ACEXML/common/Encoding.h"
+#include <memory>
 
 /* Header FSM states. */
 static const int HDST_LINE1_PROTOCOL = 0;
@@ -290,7 +291,7 @@ ACEXML_HttpCharStream::send_request ()
   ACE_Time_Value tv (ACE_DEFAULT_TIMEOUT);
 
   // Send the command to the connected server.
-  int retval = static_cast<int> (this->stream_->send_n (command, bytes, &tv));
+  int retval = static_cast<int> (this->stream_->send_n (command, bytes, std::addressof (tv)));
   if (retval <= 0)
     return -1;
   return retval;

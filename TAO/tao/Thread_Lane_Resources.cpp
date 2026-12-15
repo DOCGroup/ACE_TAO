@@ -10,6 +10,7 @@
 #include "tao/Transport_Descriptor_Interface.h"
 
 #include "ace/Reactor.h"
+#include <memory>
 
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
@@ -126,7 +127,7 @@ TAO_Thread_Lane_Resources::connector_registry ()
                 CORBA::COMPLETED_NO);
             }
 
-          if (connector_registry->open (&this->orb_core_) != 0)
+          if (connector_registry->open (std::addressof (this->orb_core_)) != 0)
             {
               throw ::CORBA::INITIALIZE (
                 CORBA::SystemException::_tao_minor_code (
@@ -160,7 +161,7 @@ TAO_Thread_Lane_Resources::leader_follower ()
         {
           // Create a new Leader Follower object.
           ACE_NEW_RETURN (this->leader_follower_,
-                          TAO_Leader_Follower (&this->orb_core_,
+                          TAO_Leader_Follower (std::addressof (this->orb_core_),
                                                this->new_leader_generator_),
                           *this->leader_follower_);
         }
@@ -339,7 +340,7 @@ TAO_Thread_Lane_Resources::open_acceptor_registry (TAO_EndpointSet const &endpoi
   TAO_Acceptor_Registry &ar = this->acceptor_registry ();
 
   // Open it.
-  return ar.open (&this->orb_core_,
+  return ar.open (std::addressof (this->orb_core_),
                   this->leader_follower ().reactor (),
                   endpoint_set,
                   ignore_address);

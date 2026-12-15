@@ -6,6 +6,7 @@
 #include "tao/Transport_Cache_Manager_T.h"
 #include "tao/ORB.h"
 #include "tao/ORB_Core.h"
+#include <memory>
 
 class mock_transport;
 class mock_tdi;
@@ -44,7 +45,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Cache all transports in the cache
       for (i = 0; i < transport_max; i++)
         {
-          my_cache.cache_transport (&mytdi[i], &mytransport[i]);
+          my_cache.cache_transport (std::addressof (mytdi[i]), std::addressof (mytransport[i]));
           mytransport[i].purging_order (i);
         }
 

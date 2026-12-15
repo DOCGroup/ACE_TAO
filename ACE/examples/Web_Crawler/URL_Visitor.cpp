@@ -1,4 +1,5 @@
 #include "ace/OS_NS_string.h"
+#include <memory>
 #include "ace/Truncate.h"
 #include "URL_Visitor.h"
 #include "Command_Processor.h"
@@ -167,7 +168,7 @@ HTML_Body_Validation_Strategy::execute ()
           HTTP_URL *http_url;
           ACE_NEW_RETURN (http_url,
                           HTTP_URL (**url_addr_ptr,
-                                    dynamic_cast<HTTP_URL *> (&this->url_)),
+                                    dynamic_cast<HTTP_URL *> (std::addressof (this->url_))),
                           0);
           URL_Command *url_command;
           ACE_NEW_RETURN (url_command,
@@ -239,9 +240,9 @@ URL_Validation_Visitor::URL_Validation_Visitor ()
            CACHED_CONNECT_STRATEGY (this->caching_strategy_));
   ACE_NEW (this->strat_connector_,
            STRATEGY_CONNECTOR(nullptr,
-                           &creation_strategy_,
+                           std::addressof (creation_strategy_),
                            caching_connect_strategy_,
-                           &activation_strategy_));
+                           std::addressof (activation_strategy_)));
   if (strat_connector_ == nullptr)
     ACE_ERROR ((LM_ERROR,
                 "%p %s\n"
@@ -316,7 +317,7 @@ URL_Validation_Visitor::make_visitation_strategy_factory (URL &url)
     {
       URL_Visitation_Strategy_Factory *vs;
       ACE_NEW_RETURN (vs,
-                      URL_Validation_Visitation_Strategy_Factory (&url,
+                      URL_Validation_Visitation_Strategy_Factory (std::addressof (url),
                                                                   *this),
                       nullptr);
       return vs;
@@ -485,7 +486,7 @@ URL_Download_Visitor::make_visitation_strategy_factory (URL &url)
   // HTTP URL.
   URL_Visitation_Strategy_Factory *vs;
   ACE_NEW_RETURN (vs,
-                  URL_Download_Visitation_Strategy_Factory (&url),
+                  URL_Download_Visitation_Strategy_Factory (std::addressof (url)),
                   nullptr);
   return vs;
 }

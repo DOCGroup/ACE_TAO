@@ -7,6 +7,7 @@
 #include "ace/OS_NS_string.h"
 #include "ace/OS_NS_sys_time.h"
 #include "Client.h"
+#include <memory>
 
 // Listing 2 code/ch07
 int Client::open (void *p)
@@ -15,7 +16,7 @@ int Client::open (void *p)
   if (super::open (p) == -1)
     return -1;
   this->notifier_.reactor (this->reactor ());
-  this->msg_queue ()->notification_strategy (&this->notifier_);
+  this->msg_queue ()->notification_strategy (std::addressof (this->notifier_));
   this->iterations_ = 0;
   return this->reactor ()->schedule_timer
     (this, nullptr, ACE_Time_Value::zero, iter_delay);

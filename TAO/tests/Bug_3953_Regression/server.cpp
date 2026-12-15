@@ -3,6 +3,7 @@
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 #include "tao/Messaging/Messaging.h"
+#include <memory>
 
 static int quiet = 0;
 // The test is quiet...
@@ -156,7 +157,7 @@ ACE_TMAIN (int argc, ACE_TCHAR **argv)
                                orb.in ());
 
       PortableServer::ObjectId_var id =
-        root_poa->activate_object (&server_servant);
+        root_poa->activate_object (std::addressof (server_servant));
 
       CORBA::Object_var object_act = root_poa->id_to_reference (id.in ());
 

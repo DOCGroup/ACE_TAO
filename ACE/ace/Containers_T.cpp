@@ -2,6 +2,7 @@
 #define ACE_CONTAINERS_T_CPP
 
 #include "ace/Log_Category.h"
+#include <memory>
 #include "ace/Malloc_Base.h"
 #include "ace/OS_Memory.h"
 
@@ -56,7 +57,7 @@ ACE_Bounded_Stack<T>::operator= (ACE_Bounded_Stack<T> const &s)
 {
   ACE_TRACE ("ACE_Bounded_Stack<T>::operator=");
 
-  if (&s != this)
+  if (std::addressof (s) != this)
     {
       if (this->size_ < s.size_)
         {
@@ -112,7 +113,7 @@ ACE_Fixed_Stack<T, ACE_SIZE>::operator= (ACE_Fixed_Stack<T, ACE_SIZE> const &s)
 {
   ACE_TRACE ("ACE_Fixed_Stack<T, ACE_SIZE>::operator=");
 
-  if (&s != this)
+  if (std::addressof (s) != this)
     {
       this->top_ = s.top_;
 
@@ -217,7 +218,7 @@ ACE_Unbounded_Stack<T>::operator= (ACE_Unbounded_Stack<T> const &s)
 {
   //  ACE_TRACE ("ACE_Unbounded_Stack<T>::operator=");
 
-  if (this != &s)
+  if (this != std::addressof (s))
     {
       this->delete_all_nodes ();
       this->copy_all_nodes (s);
@@ -336,7 +337,7 @@ ACE_ALLOC_HOOK_DEFINE_Tc(ACE_Double_Linked_List_Iterator_Base)
 
 template <class T>
 ACE_Double_Linked_List_Iterator_Base<T>::ACE_Double_Linked_List_Iterator_Base (ACE_Double_Linked_List<T> const &dll)
-  : current_ (0), dllist_ (&dll)
+  : current_ (0), dllist_ (std::addressof (dll))
 {
   // Do nothing
 }
@@ -380,7 +381,7 @@ template <class T> void
 ACE_Double_Linked_List_Iterator_Base<T>::reset (ACE_Double_Linked_List<T> &dll)
 {
   current_ = 0;
-  dllist_ = &dll;
+  dllist_ = std::addressof (dll);
 }
 
  template <class T> int
@@ -657,7 +658,7 @@ ACE_Double_Linked_List<T>::ACE_Double_Linked_List (ACE_Double_Linked_List<T> con
 template <class T> void
 ACE_Double_Linked_List<T>::operator= (ACE_Double_Linked_List<T> const &cx)
 {
-  if (this != &cx)
+  if (this != std::addressof (cx))
     {
       this->delete_nodes ();
       this->copy_nodes (cx);
@@ -878,7 +879,7 @@ ACE_Fixed_Set<T, ACE_SIZE>::operator= (ACE_Fixed_Set<T, ACE_SIZE> const &fs)
 {
   ACE_TRACE ("ACE_Fixed_Set<T>::operator=");
 
-  if (this != &fs)
+  if (this != std::addressof (fs))
     {
       this->cur_size_ = fs.cur_size_;
 
@@ -1046,7 +1047,7 @@ ACE_Fixed_Set_Iterator_Base<T, ACE_SIZE>::next_i (T *&item)
       {
         if (this->s_.search_structure_[this->next_].is_free_ == 0)
           {
-            item = &this->s_.search_structure_[this->next_].item_;
+            item = std::addressof (this->s_.search_structure_[this->next_].item_);
             this->advance ();
             return 1;
           }
@@ -1087,7 +1088,7 @@ ACE_Fixed_Set_Iterator<T, ACE_SIZE>::remove (T *&item)
 
   if (this->s_.search_structure_[this->next_].is_free_ == 0)
     {
-      item = &this->s_.search_structure_[this->next_].item_;
+      item = std::addressof (this->s_.search_structure_[this->next_].item_);
       this->s_.remove (*item);
       --(this->iterated_items_);
       return 1;
@@ -1102,7 +1103,7 @@ ACE_Fixed_Set_Iterator<T, ACE_SIZE>::operator* ()
   T *retv = nullptr;
 
   if (this->s_.search_structure_[this->next_].is_free_ == 0)
-    retv = &this->s_.search_structure_[this->next_].item_;
+    retv = std::addressof (this->s_.search_structure_[this->next_].item_);
 
   ACE_ASSERT (retv != 0);
 
@@ -1140,7 +1141,7 @@ ACE_Fixed_Set_Const_Iterator<T, ACE_SIZE>::operator* () const
   T const *retv = nullptr;
 
   if (this->s_.search_structure_[this->next_].is_free_ == 0)
-    retv = &this->s_.search_structure_[this->next_].item_;
+    retv = std::addressof (this->s_.search_structure_[this->next_].item_);
 
   ACE_ASSERT (retv != 0);
 
@@ -1204,7 +1205,7 @@ ACE_Bounded_Set<T>::operator= (ACE_Bounded_Set<T> const &bs)
 {
   ACE_TRACE ("ACE_Bounded_Set<T>::operator=");
 
-  if (this != &bs)
+  if (this != std::addressof (bs))
     {
       if (this->max_size_ < bs.cur_size_)
         {
@@ -1368,7 +1369,7 @@ ACE_Bounded_Set_Iterator<T>::next (T *&item)
   ACE_TRACE ("ACE_Bounded_Set_Iterator<T>::next");
   if (static_cast<size_t> (this->next_) < this->s_.cur_size_)
     {
-      item = &this->s_.search_structure_[this->next_].item_;
+      item = std::addressof (this->s_.search_structure_[this->next_].item_);
       return 1;
     }
   else
@@ -1431,7 +1432,7 @@ ACE_Unbounded_Stack_Iterator<T>::next (T *&item)
     return 0;
   else
     {
-      item = &this->current_->item_;
+      item = std::addressof (this->current_->item_);
       return 1;
     }
 }
@@ -1479,7 +1480,7 @@ ACE_Ordered_MultiSet<T>::operator= (ACE_Ordered_MultiSet<T> const &us)
 {
   ACE_TRACE ("ACE_Ordered_MultiSet<T>::operator=");
 
-  if (this != &us)
+  if (this != std::addressof (us))
     {
       this->delete_nodes ();
       this->copy_nodes (us);
@@ -1745,7 +1746,7 @@ ACE_Ordered_MultiSet_Iterator<T>::next (T *&item) const
   // ACE_TRACE ("ACE_Ordered_MultiSet_Iterator<T>::next");
   if (this->current_)
     {
-      item = &this->current_->item_;
+      item = std::addressof (this->current_->item_);
       return 1;
     }
 
@@ -1814,7 +1815,7 @@ ACE_DLList<T>::delete_tail ()
 template <class T> bool
 ACE_Array<T>::operator== (ACE_Array<T> const &s) const
 {
-  if (this == &s)
+  if (this == std::addressof (s))
     return true;
   else if (this->size () != s.size ())
     return false;

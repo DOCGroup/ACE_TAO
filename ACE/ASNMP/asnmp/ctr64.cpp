@@ -21,6 +21,7 @@
 =====================================================================*/
 
 #include "asnmp/ctr64.h"
+#include <memory>
 #include "ace/OS_NS_stdio.h"
 
 #define MAX32 4294967295u
@@ -107,7 +108,7 @@ Counter64& Counter64::assign( long double ld)
 SnmpSyntax& Counter64::operator=( SnmpSyntax &val)
 {
   // protect against assignment from itself
-  if ( this == &val )
+  if ( this == std::addressof (val) )
       return *this;
 
   smival.value.hNumber.lopart = 0;      // pessimsitic - assume no mapping

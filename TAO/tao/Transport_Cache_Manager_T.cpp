@@ -8,6 +8,7 @@
 #include "ace/ACE.h"
 #include "ace/Reactor.h"
 #include "ace/Lock_Adapter_T.h"
+#include <memory>
 #include <vector>
 
 #if !defined (__ACE_INLINE__)
@@ -84,7 +85,7 @@ namespace TAO
       {
         ACE_Time_Value const interval (this->idle_scan_interval_);
         this->idle_scan_timer_id_ = this->reactor_.schedule_timer (
-          &this->idle_scanner_, nullptr, interval, interval);
+          std::addressof (this->idle_scanner_), nullptr, interval, interval);
         if (this->idle_scan_timer_id_ == -1)
           {
             if (TAO_debug_level > 0)
@@ -203,7 +204,7 @@ namespace TAO
       for (HASH_MAP_ITER iter = this->cache_map_.begin ();
            iter != this->cache_map_.end ();)
         {
-          HASH_MAP_ENTRY * const entry = &(*iter);
+          HASH_MAP_ENTRY * const entry = std::addressof ((*iter));
           transport_type * const transport = entry->int_id_.transport ();
           ++iter;
 
@@ -906,7 +907,7 @@ namespace TAO
 
             for (int i = 0; i < current_size; ++i)
               {
-                sorted_set[i] = &(*iter);
+                sorted_set[i] = std::addressof ((*iter));
                 ++iter;
               }
 
