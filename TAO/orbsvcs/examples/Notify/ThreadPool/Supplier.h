@@ -51,15 +51,15 @@ protected:
   virtual void send_event (CosNotification::StructuredEvent const& event);
 
   /// Destructor
-  virtual ~TAO_Notify_ThreadPool_Supplier ();
+  ~TAO_Notify_ThreadPool_Supplier () override;
 
   // = NotifySubscribe
-  virtual void subscription_change (
+  void subscription_change (
         CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const & removed);
+        CosNotification::EventTypeSeq const & removed) override;
 
   // = StructuredPushSupplier method
-  virtual void disconnect_structured_push_supplier ();
+  void disconnect_structured_push_supplier () override;
   /// = Data members
 
   /// ORB Objects.

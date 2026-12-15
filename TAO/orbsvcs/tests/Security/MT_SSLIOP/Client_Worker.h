@@ -30,7 +30,7 @@ public:
                  int niterations);
 
   /// thread entry point
-  virtual int svc ();
+  int svc () override;
 
 private:
   /// Validate the connection

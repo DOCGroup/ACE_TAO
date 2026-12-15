@@ -14,11 +14,11 @@ public:
   Callback (CORBA::ORB_ptr orb);
 
   // = The skeleton methods
-  virtual CORBA::Boolean are_you_there (CORBA::String_out answer);
+  CORBA::Boolean are_you_there (CORBA::String_out answer) override;
 
-  virtual void test_oneway ();
+  void test_oneway () override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 private:
   /// Use an ORB reference to shutdown the application.
   CORBA::ORB_var orb_;

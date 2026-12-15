@@ -19,11 +19,11 @@ class JAWS_EC_AH_Adapter : public ACE_Handler
 public:
   static JAWS_EC_AH_Adapter * make (JAWS_Event_Completer *);
 
-  void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result);
+  void handle_read_stream (ACE_Asynch_Read_Stream::Result const &result) override;
 
-  void handle_write_stream (ACE_Asynch_Write_Stream::Result const &result);
+  void handle_write_stream (ACE_Asynch_Write_Stream::Result const &result) override;
 
-  void handle_transmit_file (ACE_Asynch_Transmit_File::Result const &result);
+  void handle_transmit_file (ACE_Asynch_Transmit_File::Result const &result) override;
 
 private:
   JAWS_EC_AH_Adapter (JAWS_Event_Completer *completer)

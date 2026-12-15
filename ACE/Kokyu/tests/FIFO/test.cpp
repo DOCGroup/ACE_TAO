@@ -16,7 +16,7 @@ public:
     :Kokyu::Dispatch_Command(1),id_(i)
   {
   }
-  int execute ();
+  int execute () override;
 
 private:
   int id_;

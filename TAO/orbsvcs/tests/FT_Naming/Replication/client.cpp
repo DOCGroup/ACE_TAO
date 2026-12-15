@@ -26,13 +26,13 @@ public:
   My_Test_Object (CORBA::Short id = 0);
   // Constructor.
 
-  ~My_Test_Object ();
+  ~My_Test_Object () override;
 
   /// Sets the object ID.
-  void id (CORBA::Short id);
+  void id (CORBA::Short id) override;
 
   /// Gets the object ID.
-  CORBA::Short id ();
+  CORBA::Short id () override;
   // Gets id.
 
 private:

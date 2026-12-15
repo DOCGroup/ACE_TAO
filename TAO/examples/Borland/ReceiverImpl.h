@@ -8,14 +8,14 @@ public:
   TReceiverImplementation (;
 
   /// Destructor.
-  ~TReceiverImplementation ();
+  ~TReceiverImplementation () override;
 
-  virtual void message (char const* msg);
+  void message (char const* msg) override;
 
   /// Called when the chat server is going away.  The client
   /// implementation should shutdown the chat client in response to
   /// this.
-  virtual void shutdown ();
+  void shutdown () override;
 
   /// Set the ORB pointer.
   void orb (CORBA::ORB_ptr o);

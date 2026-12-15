@@ -22,10 +22,10 @@ public:
   TAO_CosEC_PushSupplierWrapper (CosEventComm::PushSupplier_ptr supplier);
   // Constructor.
 
-  ~TAO_CosEC_PushSupplierWrapper () = default;
+  ~TAO_CosEC_PushSupplierWrapper () override = default;
   // Destructor.
 
-  virtual void disconnect_push_supplier ();
+  void disconnect_push_supplier () override;
   // Disconnects the push supplier.
 
 private:

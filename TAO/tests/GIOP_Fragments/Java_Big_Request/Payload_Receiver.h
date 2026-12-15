@@ -17,9 +17,9 @@ public:
   Payload_Receiver (CORBA::ORB_ptr orb);
 
   // = The skeleton methods
-  virtual void more_data (Test::Payload const &payload);
+  void more_data (Test::Payload const &payload) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
   int get_count () const;
 

@@ -55,7 +55,7 @@ using Ptr = TAO_Notify_Refcountable_Guard_T< TAO_Notify_Consumer >;
   TAO_Notify_Consumer (TAO_Notify_ProxySupplier* proxy);
 
   /// Destructor
-  virtual ~TAO_Notify_Consumer ();
+  ~TAO_Notify_Consumer () override;
 
   /// This method sigantures deliberately match the RefCounting methods required for ESF Proxy
   CORBA::ULong _incr_refcnt ();
@@ -65,7 +65,7 @@ using Ptr = TAO_Notify_Refcountable_Guard_T< TAO_Notify_Consumer >;
   TAO_Notify_ProxySupplier* proxy_supplier ();
 
   /// Access Base Proxy.
-  virtual TAO_Notify_Proxy* proxy ();
+  TAO_Notify_Proxy* proxy () override;
 
   /// Dispatch Event to consumer
   void deliver (TAO_Notify_Method_Request_Event * request);
@@ -95,14 +95,14 @@ using Ptr = TAO_Notify_Refcountable_Guard_T< TAO_Notify_Consumer >;
   void resume ();
 
   /// Shutdown the consumer
-  virtual void shutdown ();
+  void shutdown () override;
 
   /// On reconnect we need to move events from the old consumer
   /// to the new one
   virtual void reconnect_from_consumer (TAO_Notify_Consumer* old_consumer) = 0;
 
   /// Override, Peer::qos_changed
-  virtual void qos_changed (TAO_Notify_QoSProperties const& qos_properties);
+  void qos_changed (TAO_Notify_QoSProperties const& qos_properties) override;
 
   /// Take the pending queue from the rhs, cancel it's timer and
   /// schedule our timer.  The caller should have locked the proxy lock
@@ -152,15 +152,15 @@ protected:
     TAO_Notify_Method_Request_Event * request);
 
   // Dispatch updates
-  virtual void dispatch_updates_i (CosNotification::EventTypeSeq const& added,
-                                   CosNotification::EventTypeSeq const& removed);
+  void dispatch_updates_i (CosNotification::EventTypeSeq const& added,
+                           CosNotification::EventTypeSeq const& removed) override;
 
   /// Get the shared Proxy Lock
   TAO_SYNCH_MUTEX* proxy_lock ();
 
 protected:
-  virtual int handle_timeout (ACE_Time_Value const& current_time,
-                              void const* act = nullptr);
+  int handle_timeout (ACE_Time_Value const& current_time,
+                      void const* act = nullptr) override;
 
 
   /// Schedule timer

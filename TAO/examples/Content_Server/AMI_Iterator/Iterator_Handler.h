@@ -34,17 +34,17 @@ public:
   /// name of the file being retrieved from the web server.
   Iterator_Handler ();
 
-  virtual void next_chunk (CORBA::Boolean pending_data,
-                   Web_Server::Chunk_Type const & chunk);
+  void next_chunk (CORBA::Boolean pending_data,
+                   Web_Server::Chunk_Type const & chunk) override;
 
-  virtual void next_chunk_excep (
-      ::Messaging::ExceptionHolder *)
+  void next_chunk_excep (
+      ::Messaging::ExceptionHolder *) override
     {}
 
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual void destroy_excep (
-      ::Messaging::ExceptionHolder *)
+  void destroy_excep (
+      ::Messaging::ExceptionHolder *) override
     {}
 
   /**
@@ -60,7 +60,7 @@ public:
 private:
   /// Destructor (private to ensure that Iterator_Handler is allocated
   /// on the heap).
-  ~Iterator_Handler ();
+  ~Iterator_Handler () override;
 
   /// Initialize the Content Iterator used to retrieve the file.
   void initialize_content_iterator (char const *pathname,

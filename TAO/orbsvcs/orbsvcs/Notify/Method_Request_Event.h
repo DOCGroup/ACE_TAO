@@ -78,7 +78,7 @@ public:
     TAO_Notify::Delivery_Request_Ptr & request);
 
   /// Destructor
-  virtual ~TAO_Notify_Method_Request_Event_Queueable ();
+  ~TAO_Notify_Method_Request_Event_Queueable () override;
 
   /// satisfy the pure virtual method.  Should never be called.
   int execute () override;

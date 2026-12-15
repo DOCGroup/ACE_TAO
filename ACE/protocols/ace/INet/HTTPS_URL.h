@@ -36,15 +36,15 @@ namespace ACE
               URL ();
               URL (ACE_CString const& url_string);
               URL (URL const& url);
-              virtual ~URL ();
+              ~URL () override;
 
               URL& operator =(URL const& url);
 
-              virtual ACE_CString const& get_scheme () const;
+              ACE_CString const& get_scheme () const override;
 
-              virtual ACE_CString get_request_uri () const;
+              ACE_CString get_request_uri () const override;
 
-              virtual u_short default_port () const;
+              u_short default_port () const override;
 
               static char const* PROTOCOL;
 
@@ -56,7 +56,7 @@ namespace ACE
               };
 
             protected:
-              virtual ACE::INet::ClientRequestHandler* create_default_request_handler () const;
+              ACE::INet::ClientRequestHandler* create_default_request_handler () const override;
 
             private:
               class Factory
@@ -64,9 +64,9 @@ namespace ACE
                 {
                   public:
                     Factory ();
-                    virtual ~Factory ();
-                    virtual ACE_CString const& protocol ();
-                    virtual ACE::INet::URL_Base* create_from_string (ACE_CString const& url_string);
+                    ~Factory () override;
+                    ACE_CString const& protocol () override;
+                    ACE::INet::URL_Base* create_from_string (ACE_CString const& url_string) override;
                 };
 
               using TURLFactorySingleton = ACE_Singleton<Factory, ACE_Null_Mutex>;

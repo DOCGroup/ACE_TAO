@@ -31,7 +31,7 @@ public:
   TAO_Notify_ProxyConsumer_T ();
 
   /// Destructor
-  ~TAO_Notify_ProxyConsumer_T ();
+  virtual ~TAO_Notify_ProxyConsumer_T ();
 
   /// Notification of subscriptions set at the admin.
   virtual void admin_types_changed (CosNotification::EventTypeSeq const & added,

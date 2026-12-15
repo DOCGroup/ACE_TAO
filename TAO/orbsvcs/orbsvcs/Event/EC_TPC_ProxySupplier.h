@@ -31,9 +31,9 @@ public:
        map in the dispatcher class. */
 
   // = The RtecEventChannelAdmin::ProxyPushSupplier methods...
-  virtual void connect_push_consumer (
+  void connect_push_consumer (
                 RtecEventComm::PushConsumer_ptr push_consumer,
-                RtecEventChannelAdmin::ConsumerQOS const &qos);
+                RtecEventChannelAdmin::ConsumerQOS const &qos) override;
 
   virtual void disconnect_push_supplier () override;
 

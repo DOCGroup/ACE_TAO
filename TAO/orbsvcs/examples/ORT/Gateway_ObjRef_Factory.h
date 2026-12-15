@@ -17,11 +17,11 @@ public:
     Gateway::Object_Factory_ptr gateway_object_factory,
     PortableInterceptor::ObjectReferenceFactory *old_factory);
 
-  virtual ::CORBA::ValueBase *_copy_value ();
+  ::CORBA::ValueBase *_copy_value () override;
 
-  virtual CORBA::Object_ptr make_object (
+  CORBA::Object_ptr make_object (
       char const *repository_id,
-      PortableInterceptor::ObjectId const &id);
+      PortableInterceptor::ObjectId const &id) override;
 
 private:
   Gateway::Object_Factory_var gateway_object_factory_;

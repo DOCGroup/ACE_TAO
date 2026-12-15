@@ -34,15 +34,15 @@ public:
   TAO_Notify_Timer_Queue ();
 
   /// Destructor
-  virtual ~TAO_Notify_Timer_Queue ();
+  ~TAO_Notify_Timer_Queue () override;
 
   /// Schedule a timer
-  virtual long schedule_timer (ACE_Event_Handler *handler,
-                               ACE_Time_Value const &delay_time,
-                               ACE_Time_Value const &interval);
+  long schedule_timer (ACE_Event_Handler *handler,
+                       ACE_Time_Value const &delay_time,
+                       ACE_Time_Value const &interval) override;
 
   /// Cancel Timer
-  virtual int cancel_timer (long timer_id);
+  int cancel_timer (long timer_id) override;
 
   /// Get the native impl.
   ACE_Timer_Queue& impl ();
@@ -53,7 +53,7 @@ protected:
 
 private:
   /// Release
-  virtual void release ();
+  void release () override;
 };
 
 TAO_END_VERSIONED_NAMESPACE_DECL

@@ -50,9 +50,9 @@ public:
   INS_Locator (ImR_Locator_i& loc);
 
   /// Locate the appropriate IOR.
-  char* locate (char const *object_key);
+  char* locate (char const *object_key) override;
   void async_locate (::IORTable::Locate_ResponseHandler handler,
-                     char const *object_key);
+                     char const *object_key) override;
 
 private:
   ImR_Locator_i& imr_locator_;

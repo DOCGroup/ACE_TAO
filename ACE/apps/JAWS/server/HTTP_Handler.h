@@ -58,7 +58,7 @@ protected:
                 HTTP_Handler_Factory &factory);
 
   /// Destructor
-  virtual ~HTTP_Handler ();
+  ~HTTP_Handler () override;
 
   /// This method is called by the framework when there is a timeout.
   virtual void timeout ();
@@ -79,15 +79,15 @@ protected:
 protected:
   // = Completion methods inherited from <JAWS_IO_Handler>.
 
-  virtual void read_complete (ACE_Message_Block &data);
-  virtual void read_error ();
-  virtual void transmit_file_complete ();
-  virtual void transmit_file_error (int result);
-  virtual void receive_file_complete ();
-  virtual void receive_file_error (int result);
-  virtual void write_error ();
-  virtual void confirmation_message_complete ();
-  virtual void error_message_complete ();
+  void read_complete (ACE_Message_Block &data) override;
+  void read_error () override;
+  void transmit_file_complete () override;
+  void transmit_file_error (int result) override;
+  void receive_file_complete () override;
+  void receive_file_error (int result) override;
+  void write_error () override;
+  void confirmation_message_complete () override;
+  void error_message_complete () override;
 
 public:
   enum
@@ -147,7 +147,7 @@ class Synch_HTTP_Handler_Factory : public HTTP_Handler_Factory
 {
 public:
   /// This creates a new HTTP_Handler
-  HTTP_Handler *create_http_handler ();
+  HTTP_Handler *create_http_handler () override;
 
   /**
    * The HTTP handler will call this method from HTTP_Handler::done to
@@ -155,7 +155,7 @@ public:
    * the protocol
    */
   void destroy_http_handler (HTTP_Handler &handler,
-                             JAWS_IO &io);
+                             JAWS_IO &io) override;
 };
 
 /**
@@ -168,7 +168,7 @@ class No_Cache_Synch_HTTP_Handler_Factory : public HTTP_Handler_Factory
 {
 public:
   /// This creates a new HTTP_Handler
-  HTTP_Handler *create_http_handler ();
+  HTTP_Handler *create_http_handler () override;
 
   /**
    * The HTTP handler will call this method from HTTP_Handler::done to
@@ -176,7 +176,7 @@ public:
    * the protocol
    */
   void destroy_http_handler (HTTP_Handler &handler,
-                             JAWS_IO &io);
+                             JAWS_IO &io) override;
 };
 
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO)
@@ -195,7 +195,7 @@ public:
    * the protocol
    */
   void destroy_http_handler (HTTP_Handler &handler,
-                             JAWS_IO &io);
+                             JAWS_IO &io) override;
 
   /**
    * @c open() is called by @c ACE_Asynch_Acceptor to initialize a new
@@ -204,8 +204,8 @@ public:
    *
    * This will act as a creation point for new handlers.
    */
-  virtual void open (ACE_HANDLE handle,
-                     ACE_Message_Block &message_block);
+  void open (ACE_HANDLE handle,
+             ACE_Message_Block &message_block) override;
 
 private:
   /**
@@ -213,7 +213,7 @@ private:
    * handlers. New handlers can only be created by the framework when
    * new client connections arrive.
    */
-  HTTP_Handler *create_http_handler ();
+  HTTP_Handler *create_http_handler () override;
 };
 #endif /* ACE_HAS_WIN32_OVERLAPPED_IO */
 #endif /* HTTP_HANDLER_H */

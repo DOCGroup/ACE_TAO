@@ -54,8 +54,8 @@ public:
   {
   }
 
-  virtual Short
-  number ()
+  Short
+  number () override
   {
     // Prepare state update.
     //
@@ -73,8 +73,8 @@ public:
   }
 
   //FUZZ: disable check_for_lack_ACE_OS
-  virtual void
-  shutdown ()
+  void
+  shutdown () override
   {
     ACE_DEBUG ((LM_DEBUG, "Server is shutting down.\n"));
     this->orb_->shutdown (false);
@@ -95,31 +95,31 @@ public:
   {
   }
 
-  virtual char*
-  name ()
+  char*
+  name () override
   {
     return string_dup ("ReplicaController");
   }
 
-  virtual void
-  destroy ()
+  void
+  destroy () override
   {
   }
 
 #if TAO_HAS_EXTENDED_FT_INTERCEPTORS == 1
-  virtual void
-  tao_ft_interception_point (ServerRequestInfo_ptr, OctetSeq_out)
+  void
+  tao_ft_interception_point (ServerRequestInfo_ptr, OctetSeq_out) override
   {
   }
 #endif /*TAO_HAS_EXTENDED_FT_INTERCEPTORS*/
 
-  virtual void
-  receive_request_service_contexts (ServerRequestInfo_ptr)
+  void
+  receive_request_service_contexts (ServerRequestInfo_ptr) override
   {
   }
 
-  virtual void
-  receive_request (ServerRequestInfo_ptr ri)
+  void
+  receive_request (ServerRequestInfo_ptr ri) override
   {
     Any state;
     CORBA::Long number = 5;
@@ -142,8 +142,8 @@ public:
       ACE_ERROR ((LM_ERROR, "ERROR: State value is incorrectly %d.\n", n));
   }
 
-  virtual void
-  send_reply (ServerRequestInfo_ptr ri)
+  void
+  send_reply (ServerRequestInfo_ptr ri) override
   {
     CORBA::String_var op = ri->operation ();
 
@@ -160,13 +160,13 @@ public:
       ACE_ERROR ((LM_ERROR, "ERROR: State value is incorrectly %d.\n", n));
   }
 
-  virtual void
-  send_exception (ServerRequestInfo_ptr)
+  void
+  send_exception (ServerRequestInfo_ptr) override
   {
   }
 
-  virtual void
-  send_other (ServerRequestInfo_ptr)
+  void
+  send_other (ServerRequestInfo_ptr) override
   {
   }
   PortableInterceptor::Current_var pi_current_;
@@ -177,13 +177,13 @@ class ORB_Initializer : public virtual ORBInitializer,
                         public virtual ::CORBA::LocalObject
 {
 public:
-  virtual void
-  pre_init (ORBInitInfo_ptr)
+  void
+  pre_init (ORBInitInfo_ptr) override
   {
   }
 
-  virtual void
-  post_init (ORBInitInfo_ptr info)
+  void
+  post_init (ORBInitInfo_ptr info) override
   {
     slot_id = info->allocate_slot_id ();
     ACE_DEBUG ((LM_DEBUG, "Allocated slot with id %d.\n", slot_id));

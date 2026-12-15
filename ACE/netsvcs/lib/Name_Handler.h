@@ -57,7 +57,7 @@ public:
 
   /// Activate this instance of @c ACE_Name_Handler (called by the
   /// @c ACE_Strategy_Acceptor).
-  virtual int open (void * = 0);
+  int open (void * = 0) override;
 
 protected:
   // = Helper routines for the operations exported to clients.
@@ -85,14 +85,14 @@ protected:
 
   // = Demultiplexing hooks.
   /// Return the underlying <ACE_HANDLE>.
-  virtual ACE_HANDLE get_handle () const;
+  ACE_HANDLE get_handle () const override;
 
   /// Callback method invoked by the @c ACE_Reactor when client events
   /// arrive.
-  virtual int handle_input (ACE_HANDLE);
+  int handle_input (ACE_HANDLE) override;
 
   /// Enable clients to limit the amount of time they wait for a name.
-  virtual int handle_timeout (ACE_Time_Value const &tv, void const *arg);
+  int handle_timeout (ACE_Time_Value const &tv, void const *arg) override;
 
   /// Ensure dynamic allocation...
   ~ACE_Name_Handler ();
@@ -182,7 +182,7 @@ class ACE_Name_Acceptor : public ACE_Strategy_Acceptor<ACE_Name_Handler, ACE_SOC
 {
 public:
   /// Dynamic linking hook.
-  virtual int init (int argc, ACE_TCHAR *argv[]);
+  int init (int argc, ACE_TCHAR *argv[]) override;
 
   /// Parse svc.conf arguments.
   int parse_args (int argc, ACE_TCHAR *argv[]);

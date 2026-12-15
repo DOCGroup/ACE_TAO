@@ -13,10 +13,9 @@ public:
   Test_Simple_Test_i ();
 
   //Destructor
-  virtual ~Test_Simple_Test_i ();
+  ~Test_Simple_Test_i () override;
 
-  virtual
-  void test_method (::CORBA::ULong & error_count);
+  void test_method (::CORBA::ULong & error_count) override;
 };
 
 /// Implement the Test::Hello interface
@@ -28,22 +27,18 @@ public:
          ACE_thread_t thr_id);
 
   // = The skeleton methods
-  virtual
   void test_basic_arg (
       ::CORBA::Long basic,
-      ::CORBA::Long_out x);
+      ::CORBA::Long_out x) override;
 
-  virtual
-  void test_unbounded_string_arg (char const * message);
+  void test_unbounded_string_arg (char const * message) override;
 
-  virtual
   void test_unbounded_string_arg_out (
       char const * message,
-      ::CORBA::String_out out_message);
+      ::CORBA::String_out out_message) override;
 
-  virtual
   void test_bounded_string_arg (
-      char const * message);
+      char const * message) override;
 
   virtual
   void test_fixed_array_arg (
@@ -53,31 +48,24 @@ public:
   void test_var_array_arg (
       ::Test::Var_Array const messages);
 
-  virtual
   void test_bounded_var_size_arg (
-      ::Test::Bounded_Var_Size_Arg const & message);
+      ::Test::Bounded_Var_Size_Arg const & message) override;
 
-  virtual
   void test_unbounded_var_size_arg (
-      ::Test::Unbounded_Var_Size_Arg const & message);
+      ::Test::Unbounded_Var_Size_Arg const & message) override;
 
-  virtual
-  void test_fixed_size_arg (::Test::TimeOfDay const & t);
+  void test_fixed_size_arg (::Test::TimeOfDay const & t) override;
 
-  virtual
-  void test_special_basic_arg (::CORBA::Char value);
+  void test_special_basic_arg (::CORBA::Char value) override;
 
-  virtual
-  void test_objref_arg (::Test::Simple_Test_ptr test);
+  void test_objref_arg (::Test::Simple_Test_ptr test) override;
 
-  virtual
-  void test_object_arg (::CORBA::Object_ptr o);
+  void test_object_arg (::CORBA::Object_ptr o) override;
 
-  virtual
   void test_args_1 (
       ::CORBA::Object_ptr arg1,
       ::CORBA::Char arg2,
-      ::Test::Simple_Test_ptr arg3);
+      ::Test::Simple_Test_ptr arg3) override;
 
   virtual
   void test_args_2 (
@@ -92,7 +80,7 @@ public:
       ::Test::Unbounded_Var_Size_Arg const & arg3,
       ::Test::Var_Array const arg4);
 
-  virtual char * get_string ();
+  char * get_string () override;
 
   virtual
   char * test_unbounded_string (
@@ -100,7 +88,7 @@ public:
       char *& s2,
       CORBA::String_out s3);
 
-  virtual void shutdown ();
+  void shutdown () override;
 
   CORBA::ULong error_count () const;
 

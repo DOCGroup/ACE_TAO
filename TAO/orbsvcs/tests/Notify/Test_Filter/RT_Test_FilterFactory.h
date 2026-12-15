@@ -35,27 +35,27 @@ public:
   TAO_Notify_Tests_RT_Test_FilterFactory ();
 
   /// Destructor
-  ~TAO_Notify_Tests_RT_Test_FilterFactory ();
+  ~TAO_Notify_Tests_RT_Test_FilterFactory () override;
 
   ///= TAO_Notify_Tests_FilterFactory methods.
 
-  virtual CosNotifyFilter::FilterFactory_ptr create (PortableServer::POA_ptr filter_poa);
-  virtual void destroy ();
+  CosNotifyFilter::FilterFactory_ptr create (PortableServer::POA_ptr filter_poa) override;
+  void destroy () override;
 
   ///= CosNotifyFilter::FilterFactory methods
 
-  virtual CosNotifyFilter::Filter_ptr create_filter (char const * constraint_grammar);
+  CosNotifyFilter::Filter_ptr create_filter (char const * constraint_grammar) override;
 
-  virtual CosNotifyFilter::MappingFilter_ptr create_mapping_filter (char const * constraint_grammar,
-                                                                    CORBA::Any const & default_value);
+  CosNotifyFilter::MappingFilter_ptr create_mapping_filter (char const * constraint_grammar,
+                                                            CORBA::Any const & default_value) override;
 
-  virtual TAO_Notify_Object::ID get_filter_id (CosNotifyFilter::Filter_ptr filter);
-  virtual CosNotifyFilter::Filter_ptr get_filter (TAO_Notify_Object::ID const& id);
-  virtual void save_persistent (TAO_Notify::Topology_Saver& saver);
+  TAO_Notify_Object::ID get_filter_id (CosNotifyFilter::Filter_ptr filter) override;
+  CosNotifyFilter::Filter_ptr get_filter (TAO_Notify_Object::ID const& id) override;
+  void save_persistent (TAO_Notify::Topology_Saver& saver) override;
 
 protected:
   /// Release this object.
-  virtual void release ();
+  void release () override;
 
   /// The POA in which to activate the Filters.
   PortableServer::POA_var filter_poa_;

@@ -22,9 +22,9 @@ public:
 
   /// @name Test operations
   /// @{
-  void test_method (CORBA::Long id);
+  void test_method (CORBA::Long id) override;
 
-  void shutdown (const char *orb_id);
+  void shutdown (const char *orb_id) override;
   /// @}
 };
 

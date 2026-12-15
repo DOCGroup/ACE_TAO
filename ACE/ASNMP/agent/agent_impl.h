@@ -17,17 +17,17 @@ class agent_impl : public sagent
 {
 public:
   agent_impl(unsigned short port, char const *rd, char const *wr);
-  virtual ~agent_impl();
+  ~agent_impl() override;
 
   /// retrieve data from a peer agent for a given list of oid values
-  virtual int handle_get( Pdu &pdu, UdpTarget &target);
+  int handle_get( Pdu &pdu, UdpTarget &target) override;
 
   /// retrieve data lexically adjacent to the oids specified in the pdu
   /// from the peer agent
-  virtual int handle_get_next( Pdu &pdu, UdpTarget &target);
+  int handle_get_next( Pdu &pdu, UdpTarget &target) override;
 
   /// set data in the agent from the list of oids in the pdu
-  virtual int handle_set( Pdu &pdu, UdpTarget &target);
+  int handle_set( Pdu &pdu, UdpTarget &target) override;
 
   /// main loop here using a reactor object
   int process_requests();

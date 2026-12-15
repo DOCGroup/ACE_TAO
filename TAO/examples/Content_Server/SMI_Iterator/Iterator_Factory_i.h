@@ -37,9 +37,9 @@ public:
    * at a time.  The @a metadata reports information about the
    * @a contents.
    */
-  virtual void get_iterator (char const *pathname,
-                             Web_Server::Content_Iterator_out contents,
-                             Web_Server::Metadata_Type_out metadata);
+  void get_iterator (char const *pathname,
+                     Web_Server::Content_Iterator_out contents,
+                     Web_Server::Metadata_Type_out metadata) override;
 
   /// Set the file modification date in the metadata structure.
   int modification_date (ACE_stat *file_status,

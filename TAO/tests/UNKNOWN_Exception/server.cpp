@@ -18,14 +18,14 @@ class test_i :
 public:
   test_i (CORBA::ORB_ptr orb);
 
-  void normal_method ();
+  void normal_method () override;
 
-  void unknown_exception_in_method ();
+  void unknown_exception_in_method () override;
 
-  void unknown_exception_during_deactivation ();
+  void unknown_exception_during_deactivation () override;
 
-  void _add_ref ();
-  void _remove_ref ();
+  void _add_ref () override;
+  void _remove_ref () override;
 
   CORBA::ORB_var orb_;
 
@@ -105,9 +105,9 @@ class test_factory_i :
 public:
   test_factory_i (CORBA::ORB_ptr orb);
 
-  test_ptr create_test ();
+  test_ptr create_test () override;
 
-  void shutdown ();
+  void shutdown () override;
 
   CORBA::ORB_var orb_;
 };

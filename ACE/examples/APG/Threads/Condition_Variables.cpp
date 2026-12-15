@@ -42,7 +42,7 @@ public:
     : rep_(rep), waitCond_(wait), mutex_(mutex)
   { }
 
-  virtual int svc ();
+  int svc () override;
 
 private:
   HA_Device_Repository &rep_;

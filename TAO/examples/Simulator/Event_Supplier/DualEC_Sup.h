@@ -73,7 +73,7 @@ private:
  */
   class Terminator : public POA_NavWeapTerminator
   {
-    void shutdown ();
+    void shutdown () override;
   };
 
   /// Run the orb event loop.

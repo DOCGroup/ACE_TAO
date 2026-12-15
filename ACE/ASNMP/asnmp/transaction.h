@@ -46,8 +46,8 @@ public:
 
   /// called by reactor when data is ready to be read in from OS memory
   /// used for resend in asynchronous run()
-  virtual int handle_input (ACE_HANDLE fd);
-  virtual int handle_timeout (ACE_Time_Value const &, void const *);
+  int handle_input (ACE_HANDLE fd) override;
+  int handle_timeout (ACE_Time_Value const &, void const *) override;
 
   /// transmit buffer command to network...
   int send();
@@ -57,7 +57,7 @@ public:
   ACE_INET_Addr const& get_from_addr() const;
 
   /// Return session_ handle.
-  ACE_HANDLE get_handle () const;
+  ACE_HANDLE get_handle () const override;
 
 private:
   /// disallow copy construction

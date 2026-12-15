@@ -19,7 +19,7 @@ public:
                ACE_Time_Value const &running_time);
 
   /// Thread entry point
-  int svc ();
+  int svc () override;
 
 private:
   /// Reference to the ORB

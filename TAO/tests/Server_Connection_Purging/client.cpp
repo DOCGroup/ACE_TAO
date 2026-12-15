@@ -43,9 +43,9 @@ parse_args (int argc, ACE_TCHAR *argv[])
 class Purging_Handler : public ACE_Event_Handler
 {
 public:
-  virtual int handle_input (ACE_HANDLE h);
-  virtual int handle_close (ACE_HANDLE h,
-                            ACE_Reactor_Mask m);
+  int handle_input (ACE_HANDLE h) override;
+  int handle_close (ACE_HANDLE h,
+                    ACE_Reactor_Mask m) override;
 };
 
 int

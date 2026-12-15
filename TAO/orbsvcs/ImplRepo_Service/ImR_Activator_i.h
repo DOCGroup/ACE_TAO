@@ -86,13 +86,13 @@ public:
   void start_server (char const* name,
                      char const* cmdline,
                      char const* dir,
-                     const ImplementationRepository::EnvironmentList & env);
+                     const ImplementationRepository::EnvironmentList & env) override;
 
-  CORBA::Boolean kill_server (char const* name, CORBA::Long pid, CORBA::Short signum);
+  CORBA::Boolean kill_server (char const* name, CORBA::Long pid, CORBA::Short signum) override;
 
-  CORBA::Boolean still_alive (CORBA::Long pid);
+  CORBA::Boolean still_alive (CORBA::Long pid) override;
 
-  void shutdown();
+  void shutdown() override;
 
   /// Initialize the Server state - parsing arguments and waiting.
   int init (Activator_Options& opts);
@@ -100,7 +100,7 @@ public:
   /// Cleans up any state created by init*.
   int fini ();
 
-  int handle_timeout (ACE_Time_Value const &, void const *tok);
+  int handle_timeout (ACE_Time_Value const &, void const *tok) override;
 
   /// Runs the orb.
   int run ();
@@ -115,7 +115,7 @@ private:
 
   // Handles the death of the child processes of the ImR_Activator.
   // Informs the ImR_Locator too.
-  int handle_exit (ACE_Process * process);
+  int handle_exit (ACE_Process * process) override;
   int handle_exit_i (pid_t pid);
 
   bool still_running_i (char const *name, pid_t& pid);

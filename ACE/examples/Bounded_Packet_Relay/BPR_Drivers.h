@@ -181,7 +181,7 @@ public:
   Input_Device_Wrapper_Base (ACE_Thread_Manager *input_task_mgr);
 
   /// Destructor.
-  virtual ~Input_Device_Wrapper_Base ();
+  ~Input_Device_Wrapper_Base () override;
 
   /// Sets send input message command in the input device driver
   /// object.
@@ -201,7 +201,7 @@ public:
   int request_stop ();
 
   /// This method runs the input device loop in the new thread.
-  virtual int svc ();
+  int svc () override;
 
   /// Provides an abstract interface to allow modifying device
   /// settings.

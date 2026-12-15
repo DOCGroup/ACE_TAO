@@ -20,7 +20,7 @@ public:
   void _connect (CosNotifyChannelAdmin::ConsumerAdmin_ptr consumer_admin);
 
 protected:
-  void push_structured_events (CosNotification::EventBatch const&);
+  void push_structured_events (CosNotification::EventBatch const&) override;
 
   CORBA::Long count_;
   Notify_Test_Client& client_;

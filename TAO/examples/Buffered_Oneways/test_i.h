@@ -20,9 +20,9 @@ public:
   test_i (CORBA::ORB_ptr orb);
 
   // = The test interface methods.
-  void method (CORBA::ULong request_number);
+  void method (CORBA::ULong request_number) override;
 
-  void shutdown ();
+  void shutdown () override;
 
 private:
   /// The ORB.

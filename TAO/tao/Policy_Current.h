@@ -40,12 +40,12 @@ public:
 
   // = The CORBA::PolicyManager operations
 
-  virtual CORBA::PolicyList * get_policy_overrides (
-        CORBA::PolicyTypeSeq const & ts);
+  CORBA::PolicyList * get_policy_overrides (
+        CORBA::PolicyTypeSeq const & ts) override;
 
-  virtual void set_policy_overrides (
+  void set_policy_overrides (
         CORBA::PolicyList const & policies,
-        CORBA::SetOverrideType set_add);
+        CORBA::SetOverrideType set_add) override;
 
   // = Set and get the implementation.
   TAO_Policy_Current_Impl &implementation () const;

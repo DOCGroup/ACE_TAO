@@ -148,18 +148,18 @@ protected:
 
   // = Methods
   /// Destructor
-  virtual ~Filter_StructuredPushConsumer ();
+  ~Filter_StructuredPushConsumer () override;
 
   // = NotifyPublish method
-    virtual void offer_change (
+    void offer_change (
         CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const & removed);
+        CosNotification::EventTypeSeq const & removed) override;
 
   // = StructuredPushSupplier methods
-  virtual void push_structured_event (
-        CosNotification::StructuredEvent const & notification);
+  void push_structured_event (
+        CosNotification::StructuredEvent const & notification) override;
 
-  virtual void disconnect_structured_push_consumer ();
+  void disconnect_structured_push_consumer () override;
 };
 
 /**
@@ -194,15 +194,15 @@ protected:
 
   // = Protected Methods
   /// Destructor
-  virtual ~Filter_StructuredPushSupplier ();
+  ~Filter_StructuredPushSupplier () override;
 
   // = NotifySubscribe
-  virtual void subscription_change (
+  void subscription_change (
         CosNotification::EventTypeSeq const & added,
-        CosNotification::EventTypeSeq const & removed);
+        CosNotification::EventTypeSeq const & removed) override;
 
   // = StructuredPushSupplier method
-  virtual void disconnect_structured_push_supplier ();
+  void disconnect_structured_push_supplier () override;
 };
 
 #endif /* NOTIFY_FILTER_CLIENT_H */

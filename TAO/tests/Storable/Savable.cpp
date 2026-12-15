@@ -12,17 +12,17 @@ class Savable_File_Guard: public TAO::Storable_File_Guard
 public:
   Savable_File_Guard (Savable & savable, Method_Type method_type);
 
-  ~Savable_File_Guard ();
+  ~Savable_File_Guard () override;
 
-  virtual void set_object_last_changed (time_t const & time);
+  void set_object_last_changed (time_t const & time) override;
 
-  virtual time_t get_object_last_changed ();
+  time_t get_object_last_changed () override;
 
-  virtual int load_from_stream ();
+  int load_from_stream () override;
 
-  virtual bool is_loaded_from_stream ();
+  bool is_loaded_from_stream () override;
 
-  virtual TAO::Storable_Base * create_stream (char const * mode);
+  TAO::Storable_Base * create_stream (char const * mode) override;
 
 private:
   Savable & savable_;

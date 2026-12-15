@@ -63,7 +63,7 @@ public:
                                    URL_Iterator &);
 
   /// Perform the strategy for processing an HTTP header.
-  virtual int execute ();
+  int execute () override;
 };
 
 /**
@@ -86,7 +86,7 @@ public:
    * iterates over the HTML file and recursively visits embedded links
    * to process them, as well.
    */
-  virtual int execute ();
+  int execute () override;
 
 private:
   /// This is the context of the visit.
@@ -107,7 +107,7 @@ public:
                          URL_Iterator &);
 
   /// Perform the strategy for downloading a URL to a temporary file.
-  virtual int execute ();
+  int execute () override;
 };
 
 /**
@@ -160,19 +160,19 @@ public:
 
   // = Factory Methods.
   /// Factory Method that makes an <HTTP_Header_Iterator>.
-  virtual URL_Iterator *make_header_iterator ();
+  URL_Iterator *make_header_iterator () override;
 
   /// Factory Method that makes an <HTML_Body_Iterator>.
-  virtual URL_Iterator *make_body_iterator ();
+  URL_Iterator *make_body_iterator () override;
 
   /// Factory Method that makes the header processing strategy.
-  virtual URL_Processing_Strategy *make_header_strategy (URL_Iterator &);
+  URL_Processing_Strategy *make_header_strategy (URL_Iterator &) override;
 
   /// Factory Method that makes the body processing strategy .
-  virtual URL_Processing_Strategy *make_body_strategy (URL_Iterator &);
+  URL_Processing_Strategy *make_body_strategy (URL_Iterator &) override;
 
   /// Close down the resources.
-  virtual int destroy ();
+  int destroy () override;
 };
 
 /**
@@ -188,19 +188,19 @@ public:
 
   // = Factory Methods.
   /// Factory Method that makes an <HTTP_Header_Iterator>.
-  virtual URL_Iterator *make_header_iterator ();
+  URL_Iterator *make_header_iterator () override;
 
   /// Factory Method that makes an <HTML_Body_Iterator>.
-  virtual URL_Iterator *make_body_iterator ();
+  URL_Iterator *make_body_iterator () override;
 
   /// Factory Method that makes the header processing strategy.
-  virtual URL_Processing_Strategy *make_header_strategy (URL_Iterator &);
+  URL_Processing_Strategy *make_header_strategy (URL_Iterator &) override;
 
   /// Factory Method that makes the body processing strategy .
-  virtual URL_Processing_Strategy *make_body_strategy (URL_Iterator &);
+  URL_Processing_Strategy *make_body_strategy (URL_Iterator &) override;
 
   /// Close down the resources.
-  virtual int destroy ();
+  int destroy () override;
 
 private:
   /// Context of the visitor.
@@ -284,14 +284,14 @@ public:
    * is enabled then @c visit recursively checks each link embedded in
    * the HTML page.
    */
-  virtual int visit (HTTP_URL &http_url);
+  int visit (HTTP_URL &http_url) override;
 
   // @@
   // virtual int visit (FTP_URL &http_url);
 
   /// Cleanup the resources.
   URL_Validation_Visitor ();
-  virtual int destroy ();
+  int destroy () override;
 
   /// Returns a reference to the URL cache.
   URL_CACHE &url_cache ();
@@ -299,8 +299,8 @@ public:
 protected:
   /// Factory Method that makes a
   /// <URL_Validation_Visitation_Strategy_Factory>.
-  virtual ~URL_Validation_Visitor ();
-  virtual URL_Visitation_Strategy_Factory *make_visitation_strategy_factory (URL &);
+  ~URL_Validation_Visitor () override;
+  URL_Visitation_Strategy_Factory *make_visitation_strategy_factory (URL &) override;
 
   /// Cache the status of URLs we've already validated.
   URL_CACHE url_cache_;
@@ -337,17 +337,17 @@ public:
    * is enabled then @c visit recursively checks each link embedded in
    * the HTML page.
    */
-  virtual int visit (HTTP_URL &http_url);
+  int visit (HTTP_URL &http_url) override;
 
   // @@
   // virtual int visit (FTP_URL &http_url);
 
   /// Cleanup the resources.
-  virtual int destroy ();
+  int destroy () override;
 
 protected:
   /// Factory Method that makes a <URL_Download_Visitation_Strategy_Factory>.
-  URL_Visitation_Strategy_Factory *make_visitation_strategy_factory (URL &);
+  URL_Visitation_Strategy_Factory *make_visitation_strategy_factory (URL &) override;
 };
 
 /**

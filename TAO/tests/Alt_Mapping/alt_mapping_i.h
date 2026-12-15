@@ -20,7 +20,7 @@ class Alt_Mapping_i : public POA_Alt_Mapping
 public:
   Alt_Mapping_i (CORBA::ORB_ptr orb);
 
-  ~Alt_Mapping_i ();
+  ~Alt_Mapping_i () override;
   Alt_Mapping_i (Alt_Mapping_i const &) = delete;
   Alt_Mapping_i &operator= (Alt_Mapping_i const &) = delete;
   Alt_Mapping_i (Alt_Mapping_i &&) = delete;
