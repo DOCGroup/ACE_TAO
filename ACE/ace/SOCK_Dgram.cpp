@@ -676,12 +676,18 @@ ACE_SOCK_Dgram::make_multicast_ifaddr (ip_mreq *ret_mreq,
               if (ACE_OS::strcmp (ACE_TEXT_ALWAYS_CHAR (net_if), pAddrs->AdapterName) == 0 ||
                   ACE_OS::strcmp (ACE_TEXT_ALWAYS_WCHAR (net_if), pAddrs->FriendlyName) == 0)
                 {
-                  PIP_ADAPTER_UNICAST_ADDRESS pUnicast = pAddrs->FirstUnicastAddress;
-                  LPSOCKADDR sa = pUnicast->Address.lpSockaddr;
-                  if (sa->sa_family == AF_INET)
+                  // An adapter without an address (for example a
+                  // disconnected one) has no unicast address list.
+                  for (PIP_ADAPTER_UNICAST_ADDRESS pUnicast = pAddrs->FirstUnicastAddress;
+                       pUnicast && set_result == -1;
+                       pUnicast = pUnicast->Next)
                     {
-                      void const *addr = &(((sockaddr_in *)sa)->sin_addr);
-                      set_result = interface_addr.set_address ((char const*) addr, 4, 0);
+                      LPSOCKADDR sa = pUnicast->Address.lpSockaddr;
+                      if (sa && sa->sa_family == AF_INET)
+                        {
+                          void const *addr = &(((sockaddr_in *)sa)->sin_addr);
+                          set_result = interface_addr.set_address ((char const*) addr, 4, 0);
+                        }
                     }
                 }
               pAddrs = pAddrs->Next;
