@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    POAManager.h
- *
- *   POAManager
- *
+ *  @file POAManager.h
+ *   @brief POAManager
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
 #ifndef TAO_POAMANAGER_H
 #define TAO_POAMANAGER_H
 #include /**/ "ace/pre.h"

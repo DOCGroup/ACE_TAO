@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file     varbase.h
- *
- *   Contains a base class for the object _var classes.
- *
+ *  @file varbase.h
+ *   @brief Contains a base class for the object _var classes.
  *  @author  Jeff Parsons.
  */
-//=============================================================================
 
 #ifndef TAO_VARBASE_H
 #define TAO_VARBASE_H

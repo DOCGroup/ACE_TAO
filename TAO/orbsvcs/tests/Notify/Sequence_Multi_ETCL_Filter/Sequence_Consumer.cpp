@@ -1,6 +1,4 @@
-// ******************************************************************
 // Include Section
-// ******************************************************************
 
 #include "ace/Get_Opt.h"
 #include "ace/OS_NS_unistd.h"
@@ -12,17 +10,13 @@
 
 #include "Notify_Test_Client.h"
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
 static ACE_TCHAR const *ior = ACE_TEXT ("file://supplier.ior");
 static unsigned int low = 32;
 static unsigned int high = 32;
 
-// ******************************************************************
 // Subroutine Section
-// ******************************************************************
 
 class Consumer_Client : public Notify_Test_Client
 {
@@ -122,9 +116,7 @@ create_consumers (CosNotifyChannelAdmin::ConsumerAdmin_ptr admin,
   consumer_1->_connect (admin);
 }
 
-// ******************************************************************
 // Main Section
-// ******************************************************************
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

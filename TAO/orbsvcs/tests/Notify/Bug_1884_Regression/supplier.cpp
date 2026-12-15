@@ -82,7 +82,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       throw;
     }
 
-
     //Demo::demo_send_heart_beat(ppc);
     //Send a Demo Notification
 

@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file   FTEC_Event_Channel.h
- *
+ *  @file FTEC_Event_Channel.h
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
 #ifndef FTEC_EVENT_CHANNEL_H
 #define FTEC_EVENT_CHANNEL_H
 
@@ -58,7 +55,6 @@ public:
    * becomes the primary of the object group.
    */
   void set_listener(TAO_FTEC_Become_Primary_Listener* listener);
-
 
   /// RtecEventChannelAdmin::EventChannel Interface
 

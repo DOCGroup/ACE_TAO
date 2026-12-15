@@ -5,10 +5,8 @@ Test_impl::Test_impl (CORBA::ORB_ptr orb)
 {
 }
 
-//***************************************************************************
 // Rotate characters in string, last character becomes the first and
 // all others are shifted to the right.
-//***************************************************************************
 void rotate_string(char *s)
 {
    unsigned char c;

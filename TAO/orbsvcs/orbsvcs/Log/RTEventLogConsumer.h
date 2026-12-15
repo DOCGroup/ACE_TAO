@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file   RTEventLogConsumer.h
+ *  @file RTEventLogConsumer.h
  *
- *  The RTEventLogConsumer connects to the RTEventLog and logs the events
+ *  @brief The RTEventLogConsumer connects to the RTEventLog and logs the events
  *  that are pushed to the RTEventLog.
  *
  *  @author David A. Hanvey <d.hanvey@qub.ac.uk>
  */
-//=============================================================================
 
 #ifndef TAO_TLS_RTEVENTLOGCONSUMER_H
 #define TAO_TLS_RTEVENTLOGCONSUMER_H
@@ -55,7 +53,6 @@ public:
   /// Constructor.
   TAO_Rtec_LogConsumer (TAO_RTEventLog_i * log);
 
-  /// Destructor.
   ~TAO_Rtec_LogConsumer () override;
 
   /// Connect to RTEventLog.

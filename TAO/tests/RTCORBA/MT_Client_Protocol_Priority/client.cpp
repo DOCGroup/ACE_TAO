@@ -30,14 +30,13 @@ private:
   Test_ptr server_;
   // The server.
 
+  /// Protocol identifier for ClientProtocolPolicy.
   CORBA::ULong protocol_type_;
-  // Protocol for ClientProtocolPolicy.
 
   ACE_Barrier *synchronizer_;
   // Mechanism for synchronization with other worker threads.
 };
 
-// ****************************************************************
 ACE_TCHAR const *ior = ACE_TEXT("file://test.ior");
 int iterations = 100;
 CORBA::Short priority1 = -1;
@@ -331,8 +330,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   return 0;
 }
-
-// ****************************************************************
 
 Worker_Thread::Worker_Thread (CORBA::ORB_ptr orb,
                               Test_ptr server,

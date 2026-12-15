@@ -1,6 +1,5 @@
 /**
  *  @file Consumer_T.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -48,10 +47,8 @@ class TAO_Notify_Tests_Consumer_T : public TAO_Notify_Tests_Peer_T <Consumer_Tra
   using Admin_Ext_Traits_PTR = typename Admin_Ext_Traits::PTR;
 
 public:
-  /// Constructor
   TAO_Notify_Tests_Consumer_T ();
 
-  /// Destructor
   ~TAO_Notify_Tests_Consumer_T ();
 
   /// For backward compatibility. Use @c get_proxy() instead.

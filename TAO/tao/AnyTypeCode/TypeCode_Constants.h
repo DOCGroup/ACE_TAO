@@ -1,7 +1,7 @@
 /**
- *  @file   TypeCode_Constants.h
+ *  @file TypeCode_Constants.h
  *
- *  Declare the @c TypeCode constants available to the ORB and user
+ *  @brief Declare the @c TypeCode constants available to the ORB and user
  *  applications.
  *
  *  @author Jeff Parsons

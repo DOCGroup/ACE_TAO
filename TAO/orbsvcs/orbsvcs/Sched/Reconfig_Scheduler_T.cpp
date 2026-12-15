@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Reconfig_Scheduler_T.cpp
- *
+ *  @file Reconfig_Scheduler_T.cpp
  *  @author  Chris Gill <cdgill@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_RECONFIG_SCHEDULER_T_C
 #define TAO_RECONFIG_SCHEDULER_T_C
@@ -543,7 +539,6 @@ set (::RtecScheduler::handle_t handle,
                cached_time, period, importance, quantum,
                threads, info_type);
 
-
   // Update stability flags.  For now, just mark everything as unstable.
   // @@ TODO - revisit this and see if we can efficiently detect when
   //           changes do not affect stability of various aspects.
@@ -608,7 +603,6 @@ reset (RtecScheduler::handle_t handle,
   this->set_i (rt_info_ptr, criticality, time, typical_time,
                cached_time, period, importance, quantum,
                threads, info_type);
-
 
   // Update stability flags.  For now, just mark everything as unstable.
   // @@ TODO - revisit this and see if we can efficiently detect when
@@ -1618,7 +1612,6 @@ set_i (TAO_RT_Info_Ex *rt_info,
       throw RtecScheduler::INTERNAL ();
     }
 
-
   // Set the base RT_Info to have the attributes of the latest values.
   rt_info->criticality = criticality;
   rt_info->worst_case_execution_time = time;
@@ -1653,7 +1646,6 @@ set_i (TAO_RT_Info_Ex *rt_info,
           ACE_NEW_THROW_EX (tuple_ptr,
                             TAO_RT_Info_Tuple (*rt_info),
                             CORBA::NO_MEMORY ());
-
 
           // Make sure the new tuple is cleaned up if we exit abruptly.
           std::unique_ptr<TAO_RT_Info_Tuple> tuple_auto_ptr (tuple_ptr);
@@ -2266,7 +2258,6 @@ perform_admission_i ()
         }
     }
 
-
   // Store the values accumulated by the visitor.
   this->noncritical_utilization_ =
     admit_visitor.total_noncritical_utilization ();
@@ -2759,7 +2750,7 @@ TAO_Reconfig_Scheduler<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::
 compute_utilization_i ()
 {
   TAO_RSE_Utilization_Visitor<RECONFIG_SCHED_STRATEGY> util_visitor;
-  for (int i = 0; i < this->rt_info_count_; ++i)
+  for (int i {}; i < this->rt_info_count_; ++i)
     {
       if (util_visitor.visit (* (entry_ptr_array_ [i])) < 0)
         {
@@ -2774,8 +2765,7 @@ compute_utilization_i ()
     util_visitor.critical_utilization ();
 }
 
-
-// Static helper method to give an RT_Info some reasonable default values.
+/// Static helper method to give an RT_Info some reasonable default values.
 
 template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK> void
 TAO_Reconfig_Scheduler<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::init_rt_info (RtecScheduler::RT_Info &rt_info)

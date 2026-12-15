@@ -1,16 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    server.cpp
+ *  @file server.cpp
  *
- * This directory contains an example that illustrates how the ACE
+ * @brief This directory contains an example that illustrates how the ACE
  * Service Configurator can dynamically configure an ORB and its
  * servants from a svc.conf file.
  *
  *  @author Doug Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #include "ace/Service_Config.h"
 #include "ace/Reactor.h"

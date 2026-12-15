@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    DTP_POA_Strategy.h
- *
+ *  @file DTP_POA_Strategy.h
  *  @author  Marc Neeley <neeleym@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_DYNAMIC_TP_POA_STRATEGY_H
 #define TAO_DYNAMIC_TP_POA_STRATEGY_H
@@ -44,7 +41,6 @@ namespace TAO
   }
 }
 
-
 /**
  * @class TAO_DTP_POA_Strategy
  *
@@ -54,7 +50,6 @@ class TAO_Dynamic_TP_Export TAO_DTP_POA_Strategy:
   public TAO::CSD::Strategy_Base
 {
  public:
-  /// Constructors.
   /// This constructor supports situations where dynamic instantiation
   /// of a thread pool for POAs is initiated from a svc.conf file.
   /// A configuration name is passed in such that the object can
@@ -192,7 +187,6 @@ class TAO_Dynamic_TP_Export TAO_DTP_POA_Strategy:
   /// queue, and the worker threads service the queued requests
   /// by performing the actual servant request dispatching logic.
   TAO_DTP_Task dtp_task_;
-
 
   /// This boolean is used to determine if the configuration has
   /// been sent in from an application or, if false, needs to be

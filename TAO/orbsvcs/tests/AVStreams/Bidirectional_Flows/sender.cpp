@@ -106,7 +106,7 @@ Sender::shutdown ()
 {
   try
   {
-    // File reading is complete, destroy the stream.
+      // File reading is complete, destroy the stream.
     AVStreams::flowSpec stop_spec;
     this->streamctrl_->destroy (stop_spec);
 

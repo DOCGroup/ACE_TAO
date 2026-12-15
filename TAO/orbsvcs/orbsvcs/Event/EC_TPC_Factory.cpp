@@ -73,8 +73,6 @@ TAO_EC_TPC_Factory::init (int argc, ACE_TCHAR* argv[])
   return TAO_EC_Default_Factory::init (argc, argv);
 }
 
-// ****************************************************************
-
 TAO_EC_Dispatching*
 TAO_EC_TPC_Factory::create_dispatching (TAO_EC_Event_Channel_Base *)
 {
@@ -112,8 +110,6 @@ TAO_EC_TPC_Factory::create_proxy_push_consumer (TAO_EC_Event_Channel_Base *ec)
 
 TAO_END_VERSIONED_NAMESPACE_DECL
 
-// ****************************************************************
-
 ACE_STATIC_SVC_DEFINE (TAO_EC_TPC_Factory,
                        ACE_TEXT ("EC_Factory"),
                        ACE_SVC_OBJ_T,
@@ -121,6 +117,4 @@ ACE_STATIC_SVC_DEFINE (TAO_EC_TPC_Factory,
                        ACE_Service_Type::DELETE_THIS | ACE_Service_Type::DELETE_OBJ,
                        0)
 ACE_FACTORY_DEFINE (TAO_RTEvent_Serv, TAO_EC_TPC_Factory)
-
-// ****************************************************************
 

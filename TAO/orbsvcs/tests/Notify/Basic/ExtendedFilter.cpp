@@ -229,8 +229,6 @@ ExtendedFilter::create_EC ()
   ACE_ASSERT (!CORBA::is_nil (ec_.in ()));
 }
 
-//***************************************************************************
-
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {

@@ -1,6 +1,5 @@
 /**
- *  @file     AbstractBase_T.h
- *
+ *  @file AbstractBase_T.h
  *  @author  Balachandran Natarajan <bala@dre.vanderbilt.edu>
  */
 

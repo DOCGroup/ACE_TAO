@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    cdr_op_ch.cpp
+ *  @file cdr_op_ch.cpp
  *
- *  Visitor generating code for CDR operators for forward declared
+ *  @brief Visitor generating code for CDR operators for forward declared
  *  interfaces. This uses compiled marshaling.
  *
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "interface_fwd.h"
 

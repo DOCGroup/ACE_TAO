@@ -1,14 +1,10 @@
-//=============================================================================
 /**
- *  @file    ORB.h
- *
- *  Header file for CORBA's ORB type.
- *
+ *  @file ORB.h
+ *  @brief Header file for CORBA's ORB type.
  *  @author DOC Center - Washington University at St. Louis
  *  @author DOC Group - Vanderbilt University
  *  @author DOC Laboratory - University of California at Irvine
  */
-//=============================================================================
 
 #ifndef TAO_ORB_H
 #define TAO_ORB_H
@@ -56,8 +52,6 @@ class TAO_Stub;
 class TAO_Valuetype_Adapter;
 class TAO_Acceptor_Filter;
 class TAO_ORB_Core;
-
-// ****************************************************************
 
 namespace CORBA
 {

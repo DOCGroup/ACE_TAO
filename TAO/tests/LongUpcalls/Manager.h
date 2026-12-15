@@ -19,11 +19,9 @@ public:
   void shutdown () override;
 
 private:
+  /// The ORB used to shut down the application.
   CORBA::ORB_var orb_;
-  // The ORB, to shutdown
 };
-
-// ****************************************************************
 
 class Worker : public ACE_Task_Base
 {
@@ -36,11 +34,11 @@ public:
   // The service method
 
 private:
+  /// Controller to report worker progress.
   Test::Controller_var controller_;
 
   /// Number of milliseconds to run.
   CORBA::Long milliseconds_;
-  // The number of milliseconds.
 };
 
 #endif /* LONGUPCALLS_MANAGER_H */

@@ -10,6 +10,7 @@ public:
   Controller ();
   // Constructor
 
+  /// Print the results and any errors.
   void dump_results ();
   // Print out the results and any errors
 

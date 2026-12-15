@@ -20,16 +20,6 @@
 class TeraSS_Service_Handler
   : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>
   , public JAWS_Protocol_Handler
-// = TITLE
-//     The Small Server service handler.
-//
-// = DESCRIPTION
-//     This class is responsible for initializing the JAWS_Protocol_Handler
-//     with the correct state and data so that the Small Server can
-//     be properly serviced by the underlying framework.
-//
-//     This class should perhaps be factored out into a template so that
-//     there is less programming effort.
 {
 public:
   TeraSS_Service_Handler ();

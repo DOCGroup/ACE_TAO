@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file    MEM_Stream_Test.h
+ *  @file MEM_Stream_Test.h
  *
- * This file has the class definitions needed for template generation in
+ * @brief This file has the class definitions needed for template generation in
  * MEM_Stream_Test.cpp.
  *
  *  @author Steve Huston <shuston@riverace.com>
  */
-//=============================================================================
-
 
 #ifndef ACE_TESTS_MEM_STREAM_TEST_H
 #define ACE_TESTS_MEM_STREAM_TEST_H

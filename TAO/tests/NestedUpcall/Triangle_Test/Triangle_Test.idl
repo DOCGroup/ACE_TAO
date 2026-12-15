@@ -1,9 +1,6 @@
 /**
- *  @file    Triangle_Test.idl
- *
- *  An example of how nested upcalls work/fail?
- *
- *
+ *  @file Triangle_Test.idl
+ *  @brief An example of how nested upcalls work/fail?
  *  @author Michael Kircher
  */
 

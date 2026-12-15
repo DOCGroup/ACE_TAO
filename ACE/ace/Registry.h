@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Registry.h
- *
+ *  @file Registry.h
  *  @author Irfan Pyarali (irfan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef ACE_REGISTRY_H
 #define ACE_REGISTRY_H

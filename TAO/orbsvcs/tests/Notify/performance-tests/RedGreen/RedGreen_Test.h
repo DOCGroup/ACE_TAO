@@ -1,15 +1,11 @@
-//=============================================================================
 /**
- *  @file   RedGreen_Test.h
+ *  @file RedGreen_Test.h
  *
- * Performance test to show improvement in Notify performance by picking the
+ * @brief Performance test to show improvement in Notify performance by picking the
  * correcting configuration.
  *
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
-
 #ifndef NOTIFY_RedGreen_Test_CLIENT_H
 #define NOTIFY_RedGreen_Test_CLIENT_H
 
@@ -161,12 +157,6 @@ class RedGreen_Test
 class RedGreen_Test_StructuredPushConsumer
   : public POA_CosNotifyComm::StructuredPushConsumer
 {
-  // = TITLE
-  //   RedGreen_Test_StructuredPushConsumer
-  //
-  // = DESCRIPTION
-  //   Consumer for the RedGreen_Test example.
-  //
 public:
   /// Constructor.
   RedGreen_Test_StructuredPushConsumer (RedGreen_Test* RedGreen_Test);
@@ -223,8 +213,6 @@ protected:
   void disconnect_structured_push_consumer () override;
 };
 
-/*****************************************************************/
-
 class SlowConsumer : public RedGreen_Test_StructuredPushConsumer
 {
 public:
@@ -238,12 +226,6 @@ public:
 class RedGreen_Test_StructuredPushSupplier
   : public POA_CosNotifyComm::StructuredPushSupplier
 {
-  // = TITLE
-  //   RedGreen_Test_StructuredPushSupplier
-  //
-  // = DESCRIPTION
-  //   Supplier for the RedGreen_Test example.
-  //
 public:
   /// Constructor.
   RedGreen_Test_StructuredPushSupplier ();
@@ -288,8 +270,6 @@ protected:
   // = StructuredPushSupplier method
   void disconnect_structured_push_supplier () override;
 };
-
-/*****************************************************************/
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    JAWS_IO.h
- *
+ *  @file JAWS_IO.h
  *  @author James Hu
  */
-//=============================================================================
-
 
 #ifndef JAWS_IO_H
 #define JAWS_IO_H
@@ -23,7 +19,6 @@ class ACE_Message_Block;
 ACE_END_VERSIONED_NAMESPACE_DECL
 
 class JAWS_IO_Handler;
-
 
 /**
  * @class JAWS_IO
@@ -274,8 +269,6 @@ protected:
 
   ACE_HANDLE handle_;
 };
-
-//-------------------
 
 #endif /* JAWS_IO_H */
 

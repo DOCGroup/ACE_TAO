@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    client.cpp
- *
- *  This is the client for the UDP simple performance test.
- *
+ *  @file client.cpp
+ *  @brief This is the client for the UDP simple performance test.
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
-
 
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
@@ -58,14 +52,11 @@ ACE_UINT32 SIZE_BLOCK= 256;
 /**
  * @class Client
  *
- * @brief Run the client thread
- *
- * Use the ACE_Task_Base class to run the client threads.
+ * @brief Run the client benchmark.
  */
 class Client
 {
 public:
-  /// ctor
   Client (Simple_Server_ptr server, ACE_UINT32 niterations);
 
   virtual ~Client () {};
@@ -130,9 +121,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
   return 0;
 }
-
-
-// ****************************************************************
 
 Client::Client (Simple_Server_ptr server,
                 ACE_UINT32 niterations)

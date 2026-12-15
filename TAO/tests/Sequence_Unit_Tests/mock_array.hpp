@@ -3,9 +3,7 @@
 #include /**/ "ace/pre.h"
 /**
  * @file
- *
  * @brief Mock an IDL-generated array
- *
  * @author Carlos O'Ryan
  */
 #include "testing_counters.hpp"

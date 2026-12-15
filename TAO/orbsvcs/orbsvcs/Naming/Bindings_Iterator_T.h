@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file   Bindings_Iterator_T.h
- *
+ *  @file Bindings_Iterator_T.h
  *  @author Marina Spivak <marina@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_BINDINGS_ITERATOR_T_H
 #define TAO_BINDINGS_ITERATOR_T_H
@@ -28,7 +25,7 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
  * underlying data structures supporting
  * ACE_Hash_Map_Manager/Iterator - like interfaces).
  *
- * Instances of <TAO_Bindings_Iterator>s affect reference counts
+ * Instances of @c TAO_Bindings_Iterators affect reference counts
  * of corresponding Naming Contexts. Reference count on a
  * Naming Context is incremented by one for a lifetime of each
  * instance of @c TAO_Bindings_Iterator created for that
@@ -45,7 +42,8 @@ template <class ITERATOR, class TABLE_ENTRY>
 class TAO_Bindings_Iterator : public virtual POA_CosNaming::BindingIterator
 {
 public:
-  // = Intialization and termination methods.
+  /// @name Initialization and termination methods
+  /// @{
   /**
    * Constructor expects a pointer to a
    * dynamically allocated hash map iterator (destructor
@@ -55,13 +53,14 @@ public:
                          ITERATOR *hash_iter,
                          PortableServer::POA_ptr poa);
 
-  /// Destructor.
   ~TAO_Bindings_Iterator () override;
 
   /// Returns the Default POA of this Servant object
   PortableServer::POA_ptr _default_POA () override;
 
-  // = Idl methods.
+  /// @}
+  /// @name Idl methods
+  /// @{
 
   /// This operation passes back the next unseen binding.  True is
   /// returned if a binding is passed back, and false is returned otherwise.
@@ -78,7 +77,9 @@ public:
   /// This operation destroys the iterator.
   void destroy () override;
 
-  // = Helper method.
+  /// @}
+  /// @name Helper method
+  /// @{
 
   /**
    * Helper function used by TAO_*_Naming_Context and
@@ -88,6 +89,7 @@ public:
    */
   static int populate_binding (TABLE_ENTRY *hash_entry, CosNaming::Binding &b);
 
+  /// @}
 private:
   TAO_Bindings_Iterator (TAO_Bindings_Iterator const &) = delete;
   TAO_Bindings_Iterator (TAO_Bindings_Iterator &&) = delete;

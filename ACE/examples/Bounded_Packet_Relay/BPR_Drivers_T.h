@@ -1,15 +1,15 @@
-//=============================================================================
 /**
- *  @file    BPR_Drivers_T.h
+ *  @file BPR_Drivers_T.h
  *
- *  This code factors out common class templates for use in
+ *  @brief This code factors out common class templates for use in
  *  the different possible implementations of the Timer_Queue
  *  based bounded packet relay example.
  *
- *  @author Chris Gill           <cdgill@cs.wustl.edu>  and Douglas C. Schmidt   <d.schmidt@vanderbilt.edu> Based on the Timer Queue Test example written by Carlos O'Ryan        <coryan@cs.wustl.edu>  and Douglas C. Schmidt   <d.schmidt@vanderbilt.edu> and Sergio Flores-Gaitan <sergio@cs.wustl.edu>
+ *  @author Chris Gill <cdgill@cs.wustl.edu> and Douglas C. Schmidt
+ *          <d.schmidt@vanderbilt.edu>. Based on Timer Queue Test by Carlos O'Ryan
+ *          <coryan@cs.wustl.edu>, Douglas C. Schmidt <d.schmidt@vanderbilt.edu>,
+ *          and Sergio Flores-Gaitan <sergio@cs.wustl.edu>.
  */
-//=============================================================================
-
 
 #ifndef _BPR_DRIVERS_T_H_
 #define _BPR_DRIVERS_T_H_

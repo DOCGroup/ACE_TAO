@@ -1,6 +1,5 @@
 /**
  * @file BidirStreamBuffer.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 
@@ -56,7 +55,6 @@ namespace ACE
               using openmode = typename ios_type::openmode;
               using interceptor_type = StreamInterceptorBase<char_type, char_traits>;
 
-              /// Constructor
               BasicBidirStreamBuffer (STREAM_HANDLER* sh, std::streamsize bufsz, openmode mode);
 
               /// Destructor
@@ -90,6 +88,7 @@ namespace ACE
               std::unique_ptr<char_type[]> read_buffer_;
               std::unique_ptr<char_type[]> write_buffer_;
               openmode        mode_;
+              /// Stream retained with the handler's ACE reference count.
               STREAM_HANDLER *stream_;
               interceptor_type* interceptor_;
 

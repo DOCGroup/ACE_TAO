@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   Supplier.h
- *
+ *  @file Supplier.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef SUPPLIER_H
 #define SUPPLIER_H

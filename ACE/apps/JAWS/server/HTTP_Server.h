@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    HTTP_Server.h
- *
+ *  @file HTTP_Server.h
  *  @author James Hu
  */
-//=============================================================================
-
 
 #ifndef HTTP_SERVER_H
 #define HTTP_SERVER_H
@@ -85,7 +81,7 @@ private:
  * @brief Used to implement Synch Thread Pool
  *
  * Describe this and the others below.
- * NOTE: this class was modified to make caching disabling possible
+ * @note This class was modified to make caching disabling possible
  */
 class Synch_Thread_Pool_Task : public ACE_Task<ACE_NULL_SYNCH>
 {

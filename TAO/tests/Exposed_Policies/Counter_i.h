@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    Counter_i.h
- *
- *   This class implements the Counter IDL interface.
- *
+ *  @file Counter_i.h
+ *   @brief This class implements the Counter IDL interface.
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef COUNTER_I_H_
 #define COUNTER_I_H_

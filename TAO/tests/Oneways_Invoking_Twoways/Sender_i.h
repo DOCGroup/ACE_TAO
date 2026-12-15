@@ -1,10 +1,7 @@
-// ===================================================================
 /**
- *  @file   Sender_i.h
- *
+ *  @file Sender_i.h
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  **/
-// ===================================================================
 
 #ifndef TAO_TESTS_ONEWAYS_INVOKING_TWOWAYS_SENDER_I_H
 #define TAO_TESTS_ONEWAYS_INVOKING_TWOWAYS_SENDER_I_H
@@ -22,7 +19,6 @@ class Sender_i
   : public virtual POA_Test::Sender
 {
 public:
-  /// Constructor
   Sender_i (CORBA::ORB_ptr orb,
             CORBA::ULong no);
 

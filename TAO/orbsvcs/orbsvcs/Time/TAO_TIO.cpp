@@ -2,7 +2,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-// Constructor.
 TAO_TIO::TAO_TIO (TimeBase::TimeT lower,
                   TimeBase::TimeT upper)
 {

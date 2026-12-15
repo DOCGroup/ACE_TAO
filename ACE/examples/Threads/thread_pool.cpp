@@ -25,15 +25,16 @@ static int n_iterations = 100;
 // Controls whether the input is generated "manually" or automatically.
 static int manual = 0;
 
+/// Defines a thread pool abstraction based on ACE_Task.
 class Thread_Pool : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
+  /// Activates n_threads worker threads in the pool.
   Thread_Pool (ACE_Thread_Manager *thr_mgr,
                int n_threads);
   // Constructor activates <n_threads> in the thread pool.
 
   ~Thread_Pool () override;
-  // Destructor...
 
   int svc () override;
 
@@ -44,8 +45,8 @@ public:
 
 private:
   //FUZZ: disable check_for_lack_ACE_OS
+  /// Closes a worker task.
   int close (u_long) override;
-  // Close hook.
   //FUZZ: enable check_for_lack_ACE_OS
 };
 

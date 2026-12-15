@@ -1,14 +1,10 @@
-//=============================================================================
 /**
- *  @file   EventChannel_i.h
- *
+ *  @file EventChannel_i.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  *
- * This has the implementation of the
+ * @brief This has the implementation of the
  * CosEventChannelAdmin::EventChannel interface.
  */
-//=============================================================================
-
 
 #ifndef EVENTCHANNEL_I_H
 #define EVENTCHANNEL_I_H
@@ -28,18 +24,7 @@
 class TAO_RTEC_COSEC_Export TAO_CosEC_EventChannel_i :
   public virtual POA_CosEventChannelAdmin::EventChannel
 {
-  // = TITLE
-  //   class TAO_CosEC_EventChannel_i implements the standard Cos EventChannel
-  //   interface.
-  //
-  // = DESCRIPTION
-  //   This Cos EventChannel implementation is based on TAO's
-  //   Real-time Event Channel.  This TAO_CosEC_EventChannel_i implementation
-  //   delegates all its responsibility to corresponding objects from
-  //   the real-time implementation.
-  //
 public:
-  /// Constructor.
   TAO_CosEC_EventChannel_i ();
 
   /// Destructor.
@@ -62,7 +47,7 @@ public:
   /// Destroys this Event Channel object.
   void destroy () override;
 
-  /// destroys this Event Channel object and <delete>s this object.
+  /// Destroys this Event Channel object and deletes it.
   void shutdown ();
 
 private:

@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    CSD_TP_Custom_Request_Operation.h
- *
+ *  @file CSD_TP_Custom_Request_Operation.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
-
 #ifndef TAO_CSD_TP_CUSTOM_REQUEST_OPERATION_H
 #define TAO_CSD_TP_CUSTOM_REQUEST_OPERATION_H
 
@@ -31,7 +27,6 @@ namespace TAO
     class TP_Custom_Request_Operation;
     using TP_Custom_Request_Operation_Handle =
       TAO_Intrusive_Ref_Count_Handle<TP_Custom_Request_Operation>;
-
 
     /**
      * @class TP_Custom_Request_Operation
@@ -65,7 +60,6 @@ namespace TAO
       PortableServer::Servant servant();
 
     protected:
-      /// Constructor.
       explicit TP_Custom_Request_Operation(PortableServer::Servant servant);
 
       virtual void execute_i() = 0;

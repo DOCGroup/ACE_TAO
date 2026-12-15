@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    XML_Loader.h
- *
- *  A topology saver class that outputs XML.
- *
+ *  @file XML_Loader.h
+ *  @brief A topology saver class that outputs XML.
  *  @author Jonathan Pollack <pollack_j@ociweb.com>
  */
-//=============================================================================
 
 #ifndef XML_LOADER_H
 #define XML_LOADER_H
@@ -33,7 +29,6 @@ namespace TAO_Notify
 class XML_Loader : public ACEXML_DefaultHandler , public Topology_Loader
 {
 public:
-  /// The constructor.
   XML_Loader ();
 
   ~XML_Loader () override;

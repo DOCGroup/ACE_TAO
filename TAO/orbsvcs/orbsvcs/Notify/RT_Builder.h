@@ -1,6 +1,5 @@
 /**
  *  @file RT_Builder.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -26,7 +25,6 @@ TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 class TAO_RT_Notify_Export TAO_Notify_RT_Builder : public TAO_Notify_Builder
 {
 public:
-  /// Constructor
   TAO_Notify_RT_Builder ();
 
   /// Destructor

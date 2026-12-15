@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    client.h
- *
- *  Test for multithreaded client using one global ORB (and Reactor)
- *
+ *  @file client.h
+ *  @brief Test for multithreaded client using one global ORB (and Reactor)
  *  @author Michael Kircher
  */
-//=============================================================================
 
 #ifndef MT_CLIENT_H
 #define MT_CLIENT_H

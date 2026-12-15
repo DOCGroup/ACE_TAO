@@ -1,21 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    ub_string.cpp
- *
- *  tests unbounded strings
- *
+ *  @file ub_string.cpp
+ *  @brief tests unbounded strings
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "helper.h"
 #include "ub_string.h"
 
-// ************************************************************************
 //               Test_Unbounded_String
-// ************************************************************************
 
 Test_Unbounded_String::Test_Unbounded_String ()
   : opname_ (CORBA::string_dup ("test_unbounded_string"))

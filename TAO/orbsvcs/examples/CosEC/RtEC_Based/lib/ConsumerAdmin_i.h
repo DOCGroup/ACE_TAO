@@ -1,14 +1,10 @@
-//=============================================================================
 /**
- *  @file   ConsumerAdmin_i.h
- *
+ *  @file ConsumerAdmin_i.h
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  *
- * This has the implementation of the
+ * @brief This has the implementation of the
  * CosEventChannelAdmin::ConsumerAdmin interface.
  */
-//=============================================================================
-
 
 #ifndef CONSUMERADMIN_I_H
 #define CONSUMERADMIN_I_H
@@ -25,14 +21,7 @@
 class TAO_RTEC_COSEC_Export TAO_CosEC_ConsumerAdmin_i :
   public virtual POA_CosEventChannelAdmin::ConsumerAdmin
 {
-  // = TITLE
-  //   class TAO_CosEC_ConsumerAdmin_i implements the ConsumerAdmin interface.
-  //
-  // = DESCRIPTION
-  //   This implementation of the ConsumerAdmin uses the
-  //   RtecEventChannelAdmin::ConsumerAdmin.
 public:
-  /// Constructor.
   TAO_CosEC_ConsumerAdmin_i ();
 
   /// Destructor.

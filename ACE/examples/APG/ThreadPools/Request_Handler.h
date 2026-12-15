@@ -13,6 +13,7 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Thread_Manager;
 ACE_END_VERSIONED_NAMESPACE_DECL
 
+/// This class is the Svc_Handler used by Acceptor.
 class Request_Handler : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_MT_SYNCH>
   {
     // = TITLE

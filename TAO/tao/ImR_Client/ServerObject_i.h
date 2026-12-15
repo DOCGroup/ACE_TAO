@@ -1,11 +1,8 @@
-//=============================================================================
 /**
- *  @file    ServerObject_i.h
- *
+ *  @file ServerObject_i.h
  *  @author  Darrell Brunsch
  *  @author  Irfan Pyarali
  */
-// ===================================================================
 
 #ifndef TAO_SERVEROBJECT_I_H
 #define TAO_SERVEROBJECT_I_H
@@ -36,7 +33,6 @@ class TAO_IMR_Client_Export ServerObject_i
   : public POA_ImplementationRepository::ServerObject
 {
 public:
-  /// Constructor.
   ServerObject_i (CORBA::ORB_ptr orb, PortableServer::POA_ptr poa);
 
   /// Ping method.

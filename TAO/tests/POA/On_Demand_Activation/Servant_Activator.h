@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file     Servant_Activator.h
- *
- *   Defines a ServantActivator class.
- *
+ *  @file Servant_Activator.h
+ *   @brief Defines a ServantActivator class.
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "tao/PortableServer/PortableServer.h"
 #include "tao/PortableServer/ServantActivatorC.h"

@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    field_cs.h
+ *  @file field_cs.h
  *
- *  Concrete visitor for the base "BE_Field" node
+ *  @brief Concrete visitor for the base "BE_Field" node
  *  This generates code for structure members in the client stubs.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_FIELD_CS_H_
 #define _BE_VISITOR_FIELD_CS_H_
@@ -15,9 +13,7 @@
 /**
  * @class be_visitor_field_cs
  *
- * @brief be_visitor_field_cs
- *
- * This is a concrete visitor for the be_field node for the client stubs
+ * @brief This is a concrete visitor for the be_field node for the client stubs
  * file
  */
 class be_visitor_field_cs : public be_visitor_decl

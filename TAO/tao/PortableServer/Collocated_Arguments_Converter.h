@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    Collocated_Arguments_Converter.h
- *
+ *  @file Collocated_Arguments_Converter.h
  *  @author  Yan Dai <dai_y@ociweb.com>
  *  @author  Johnny Willemsen <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
-
 #ifndef TAO_COLLOCATED_ARGUMENTS_CONVERTER_H
 #define TAO_COLLOCATED_ARGUMENTS_CONVERTER_H
 

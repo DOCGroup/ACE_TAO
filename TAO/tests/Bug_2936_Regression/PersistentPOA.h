@@ -11,10 +11,8 @@
 class bug2936_Export PersistentPoa : public ACE_Service_Object
 {
 public:
-  /// Default constructor.
   PersistentPoa () = default;
 
-  /// Destructor.
   ~PersistentPoa () noexcept override;
 
 protected:

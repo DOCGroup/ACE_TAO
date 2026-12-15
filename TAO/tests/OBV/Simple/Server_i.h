@@ -1,7 +1,7 @@
 /**
- *  @file    Server_i.h
+ *  @file Server_i.h
  *
- *  This class implements the Event_Types IDL interface.
+ *  @brief This class implements the Event_Types IDL interface.
  *
  *  @author Torsten Kuepper derived from the Echo example
  *  TAO/example/Simple/echo of Kirthika Parameswaran <kirthika@cs.wustl.edu>

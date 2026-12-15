@@ -1,9 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    Missing_Svc_Conf_Test.cpp
+ *  @file Missing_Svc_Conf_Test.cpp
  *
- *  A test to ensure that service_config::open() returns -1 if it is
+ *  @brief A test to ensure that service_config::open() returns -1 if it is
  *  fully defaulted, but no default svc.conf file exists. The first
  *  test verifies that open returns -1 with errno ENOENT. A second
  *  test ensures that service_config::open() returns 0 when any
@@ -17,7 +15,6 @@
  *
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
 
 #include "ace/Service_Config.h"
 #include "ace/OS_NS_fcntl.h"

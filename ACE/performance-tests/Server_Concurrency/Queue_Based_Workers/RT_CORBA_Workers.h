@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    RT_CORBA_Workers.h
+ *  @file RT_CORBA_Workers.h
  *
- *   The Workes test modified to suit RTCORBA tests. The  original
+ *   @brief The Workes test modified to suit RTCORBA tests. The  original
  *   Workers has too many things that doesnt get what we are looking
  *   for (read it as just confusing enough). Hence a new test.
  *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef PERF_TEST_RT_CORBA_WORKERS_H
 #define PERF_TEST_RT_CORBA_WORKERS_H
 #include /**/ "ace/pre.h"
@@ -30,7 +28,6 @@ enum DEBUGGING_RANGE
 
 using Message_Queue = ACE_Message_Queue<ACE_MT_SYNCH>;
 
-/**************************************************************/
 /**
  * @class Synchronisers
  *
@@ -68,8 +65,6 @@ private:
   ACE_Manual_Event event_;
 };
 
-
-/**************************************************************/
 /**
  * @class Input_Task
  *
@@ -91,7 +86,6 @@ private:
   Synchronisers &synch_;
 };
 
-/**************************************************************/
 /**
  * @class Output_Task
  *
@@ -102,7 +96,6 @@ private:
 class Output_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
-  /// Ctor
   Output_Task (Message_Queue *mq,
               Synchronisers &synch);
 
@@ -117,8 +110,6 @@ private:
   Synchronisers &synch_;
 };
 
-
-/**************************************************************/
 /**
  * @class Synchronisers
  *
@@ -129,7 +120,6 @@ private:
 class Worker_Task : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
-  /// Ctor
   Worker_Task (Message_Queue *mq,
                Synchronisers &synch);
 

@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    client.cpp
+ *  @file client.cpp
  *
- *  This file contains the implementation of the client-side of the
+ *  @brief This file contains the implementation of the client-side of the
  *  Alt_Mapping application.
  *
  *  @author   Jeff Parsons
  */
-//=============================================================================
-
 
 #ifndef CLIENT_CPP
 #define CLIENT_CPP
@@ -18,7 +14,6 @@
 #include "results.h"
 #include "client.h"
 
-// Constructor.p
 template <class T>
 Alt_Mapping_Client<T>::Alt_Mapping_Client (CORBA::ORB_ptr orb,
                                            Alt_Mapping_ptr objref,
@@ -66,7 +61,6 @@ Alt_Mapping_Client<T>::run_sii_test ()
                          opname),
                         -1);
     }
-
 
   // Make the calls in a loop.
   for (i = 0; i < opt->loop_count (); i++)

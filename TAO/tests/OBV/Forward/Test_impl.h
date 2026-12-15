@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file   Test_impl.h
- *
+ *  @file Test_impl.h
  *  @author Boris Kolpackov <bosk@ipmce.ru>
  */
-//=============================================================================
-
 
 #ifndef TAO_TEST_IMPL_H
 #define TAO_TEST_IMPL_H

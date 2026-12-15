@@ -1,6 +1,5 @@
 /**
  * @file Null_Mutex_Guard_Test.cpp
- *
  * @brief Checks const guards with ACE_Null_Mutex.
  */
 

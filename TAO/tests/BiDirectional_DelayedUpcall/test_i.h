@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file   test_i.h
- *
+ *  @file test_i.h
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_BIDIRECTIONAL_TEST_I_H
 #define TAO_BIDIRECTIONAL_TEST_I_H
@@ -25,7 +20,6 @@
 class Callback_i : public virtual POA_Callback
 {
 public:
-  /// ctor
   Callback_i (CORBA::ORB_ptr orb, Simple_Server_ptr srv);
 
   /// Safe way to shutdown
@@ -51,7 +45,6 @@ private:
 class Simple_Server_i : public virtual POA_Simple_Server, public virtual ACE_Event_Handler
 {
 public:
-  /// ctor
   Simple_Server_i (CORBA::ORB_ptr orb, int no_iterations);
 
   // = The Simple_Server methods.

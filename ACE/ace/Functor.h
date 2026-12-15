@@ -1,8 +1,7 @@
-//==========================================================================
 /**
- *  @file    Functor.h
+ *  @file Functor.h
  *
- *   Non-templatized classes and class template specializations for
+ *   @brief Non-templatized classes and class template specializations for
  *   implementing function objects that are used in  various places
  *   in ACE.  There are currently two major categories of function
  *   objects in ACE: GoF Command Pattern objects, and STL-style
@@ -20,8 +19,6 @@
  *  @author and on STL-style functor implementations originally done by
  *  @author Irfan Pyarali  <irfan@cs.wustl.edu>
  */
-//==========================================================================
-
 
 #ifndef ACE_FUNCTOR_H
 #define ACE_FUNCTOR_H

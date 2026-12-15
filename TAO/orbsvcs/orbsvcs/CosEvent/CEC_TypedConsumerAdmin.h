@@ -1,13 +1,9 @@
-//=============================================================================
 /**
- *  @file   CEC_TypedConsumerAdmin.h
- *
+ *  @file CEC_TypedConsumerAdmin.h
  *  @author Jon Astle (jon@astle45.fsnet.co.uk)
  *
  *  Based on the untyped version by Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef TAO_CEC_TYPEDCONSUMERADMIN_H_
 #define TAO_CEC_TYPEDCONSUMERADMIN_H_
@@ -37,7 +33,6 @@ public:
   // Constructor
   TAO_CEC_TypedConsumerAdmin (TAO_CEC_TypedEventChannel* typed_event_channel);
 
-  // Destructor
   ~TAO_CEC_TypedConsumerAdmin () override = default;
 
   /// For each elements call <worker->work()>.
@@ -93,8 +88,6 @@ private:
                       TAO_CEC_ProxyPushSupplier,
                       CosEventChannelAdmin::ProxyPushSupplier> typed_push_admin_;
 };
-
-// ****************************************************************
 
 class TAO_CEC_Propagate_Typed_Event : public TAO_ESF_Worker<TAO_CEC_ProxyPushSupplier>
 {

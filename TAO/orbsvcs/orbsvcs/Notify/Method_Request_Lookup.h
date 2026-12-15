@@ -1,6 +1,5 @@
 /**
  *  @file Method_Request_Lookup.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 #ifndef TAO_Notify_LOOKUP_METHOD_REQUEST_H
@@ -67,8 +66,6 @@ protected:
   TAO_Notify_ProxyConsumer* proxy_consumer_;
 };
 
-/***************************************************************/
-
 /**
  * @class TAO_Notify_Method_Request_Lookup_Queueable
  *
@@ -100,8 +97,6 @@ private:
   TAO_Notify_ProxyConsumer::Ptr proxy_guard_;
 };
 
-/*****************************************************************************************************************************/
-
 /**
  * @class TAO_Notify_Method_Request_Lookup_No_Copy
  *
@@ -112,7 +107,6 @@ class TAO_Notify_Serv_Export TAO_Notify_Method_Request_Lookup_No_Copy
   , public TAO_Notify_Method_Request
 {
 public:
-  /// Constructor
   TAO_Notify_Method_Request_Lookup_No_Copy (
     TAO_Notify_Event const* event,
     TAO_Notify_ProxyConsumer* proxy_consumer);

@@ -1,7 +1,6 @@
 /**
- *  @file    notifier.h
- *
- *  This class implements notifier  driver for the Publish/Subscribe example
+ *  @file notifier.h
+ *  @brief This class implements notifier  driver for the Publish/Subscribe example
  */
 
  /**
@@ -14,7 +13,6 @@
 class Notifier : public ACE_Event_Handler
 {
  public:
-  /// Constructor.
   Notifier (int argc, ACE_TCHAR *argv[]);
 
   /// Destructor.

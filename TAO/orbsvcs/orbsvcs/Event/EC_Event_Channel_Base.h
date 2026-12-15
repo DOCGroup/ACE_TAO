@@ -1,6 +1,5 @@
 /**
- *  @file   EC_Event_Channel_Base.h
- *
+ *  @file EC_Event_Channel_Base.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *  @author Marina Spivak (marina@atdesk.com)
  *  @author Jason Smith (jason@atdesk.com)
@@ -65,7 +64,7 @@ public:
   int supplier_reconnect;
 
   /**
-   * It not zero the event channel will send disconnect callbacks when
+   * If true, the event channel sends disconnect callbacks when
    * a disconnect method is called on a Proxy.  In other words, if a
    * consumer calls disconnect_push_supplier() on its proxy the EC
    * will invoke disconnect_push_consumer() on the consumer.  A
@@ -107,7 +106,6 @@ class TAO_RTEvent_Serv_Export TAO_EC_Event_Channel_Base
   : public POA_RtecEventChannelAdmin::EventChannel
 {
 public:
-  /// destructor
   virtual ~TAO_EC_Event_Channel_Base ();
 
   /// Start the internal threads (if any), etc.
@@ -151,7 +149,8 @@ public:
   TAO_EC_ConsumerControl *consumer_control () const;
   TAO_EC_SupplierControl *supplier_control () const;
 
-  // = The factory methods, they delegate on the EC_Factory.
+  /// @name The factory methods, they delegate on the EC_Factory
+  /// @{
   /// Create and destroy a ProxyPushSupplier
   void create_proxy (TAO_EC_ProxyPushSupplier*&);
   void destroy_proxy (TAO_EC_ProxyPushSupplier*);
@@ -160,12 +159,10 @@ public:
   void create_proxy (TAO_EC_ProxyPushConsumer*&);
   void destroy_proxy (TAO_EC_ProxyPushConsumer*);
 
-
   /// Create and destroy a the collections used to store
   /// ProxyPushSuppliers
   void create_proxy_collection (TAO_EC_ProxyPushSupplier_Collection*&);
   void destroy_proxy_collection (TAO_EC_ProxyPushSupplier_Collection*);
-
 
   /// Create and destroy a the collections used to store
   /// ProxyPushConsumers
@@ -211,7 +208,9 @@ public:
   /// Obtain the scheduler, the user must release
   CORBA::Object_ptr scheduler ();
 
-  // = The RtecEventChannelAdmin::EventChannel methods...
+  /// @}
+  /// @name The RtecEventChannelAdmin::EventChannel methods
+  /// @{
   /// The default implementation is:
   ///    this->consumer_admin ()->_this ();
   RtecEventChannelAdmin::ConsumerAdmin_ptr
@@ -233,6 +232,7 @@ public:
   /// Return 1 if the event channel is already destroyed.
   int destroyed ();
 
+  /// @}
 protected:
   /**
    * Constructor

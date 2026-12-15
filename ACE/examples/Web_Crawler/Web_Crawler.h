@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Web_Crawler.h
- *
+ *  @file Web_Crawler.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef _WEB_CRAWLER_H
 #define _WEB_CRAWLER_H
@@ -32,10 +28,8 @@ class URL_Visitor_Factory;
 class Web_Crawler
 {
 public:
-  /// Constructor.
   Web_Crawler ();
 
-  /// Destructor.
   ~Web_Crawler ();
 
   /// Parses the command-line options and initializes the

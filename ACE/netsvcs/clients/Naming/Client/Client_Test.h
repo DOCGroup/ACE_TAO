@@ -13,14 +13,15 @@ public:
   int open ();
   // Cache reactor and then register self with reactor
 
+  /// Closes things down and frees resources.
   int close ();
   // Close things down and free up resources.
 
   int handle_input (ACE_HANDLE handle) override;
   // Handle user entered commands
 
+  /// Prints the available name options.
   void list_options ();
-  // Print name options
 
   int bind (const char *key,
             const char *value,
@@ -60,12 +61,14 @@ private:
   ACE_Name_Options *name_options_;
   // Name Options associated with the Naming Context
 
+  /// Displays the user menu.
   void display_menu ();
-  // Display user menu
 
+  /// Selects the PROC_LOCAL naming context.
   int set_proc_local ();
   // Set options to use PROC_LOCAL naming context
 
+  /// Selects the NODE_LOCAL naming context.
   int set_node_local ();
   // Set options to use NODE_LOCAL naming context
 

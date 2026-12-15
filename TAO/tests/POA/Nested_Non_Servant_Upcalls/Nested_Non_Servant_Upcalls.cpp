@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file     Nested_Non_Servant_Upcalls.cpp
+ *  @file Nested_Non_Servant_Upcalls.cpp
  *
- *   This program tests that nested non-servant upcalls are handled
+ *   @brief This program tests that nested non-servant upcalls are handled
  *   correctly.
  *
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "testS.h"
 #include "ace/Task.h"

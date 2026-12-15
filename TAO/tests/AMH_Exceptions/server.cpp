@@ -4,7 +4,6 @@
 #include "TestS.h"
 #include "tao/ORB_Core.h"
 
-/***************************/
 /*** Servant Declaration ***/
 
 class ST_AMH_Servant
@@ -28,8 +27,6 @@ protected:
   CORBA::ORB_var orb_;
 };
 
-
-/***************************/
 /*** Servant Definition ***/
 
 ST_AMH_Servant::ST_AMH_Servant (CORBA::ORB_ptr orb)

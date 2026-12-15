@@ -1,7 +1,6 @@
 /**
  * @file Current.pidl
- *
- * This file is used to generate CurrentC.*
+ * @brief This file is used to generate CurrentC.*
  */
 
 #ifndef TAO_CURRENT_PIDL

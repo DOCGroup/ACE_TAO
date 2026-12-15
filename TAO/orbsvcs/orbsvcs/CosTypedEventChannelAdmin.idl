@@ -1,5 +1,5 @@
 /**
-*  @file  CosTypedEventChannelAdmin.idl
+*  @file CosTypedEventChannelAdmin.idl
 *
 *  @brief Part of the Event Service
 *          See https://www.omg.org/spec/EVNT

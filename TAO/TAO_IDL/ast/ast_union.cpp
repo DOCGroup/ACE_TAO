@@ -685,7 +685,6 @@ AST_Union::compute_default_value ()
 
 // Private  operations.
 
-// Compute the default index.
 int
 AST_Union::compute_default_index ()
 {

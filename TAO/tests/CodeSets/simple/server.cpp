@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    server.cpp
- *
- *  A simple server to demonstrate the use of codeset translation
- *
+ *  @file server.cpp
+ *  @brief A simple server to demonstrate the use of codeset translation
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
 
 // IDL generated header
 #include "simpleS.h"
@@ -45,9 +41,7 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-// ------------------------------------------------------------
 // Servant for associated CORBA object
-// ------------------------------------------------------------
 class SimpleImpl : public POA_simple
 {
 public:
@@ -95,9 +89,7 @@ private:
   CORBA::ORB_var orb_;
 };
 
-// ------------------------------------------------------------
 // Main routine
-// ------------------------------------------------------------
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try

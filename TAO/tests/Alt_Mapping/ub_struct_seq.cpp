@@ -1,21 +1,13 @@
-
-//=============================================================================
 /**
- *  @file    ub_struct_seq.cpp
- *
- *  tests unbounded struct sequences
- *
+ *  @file ub_struct_seq.cpp
+ *  @brief tests unbounded struct sequences
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "helper.h"
 #include "ub_struct_seq.h"
 
-// ************************************************************************
 //               Test_Struct_Sequence
-// ************************************************************************
 
 Test_Unbounded_Struct_Sequence::Test_Unbounded_Struct_Sequence (
   void)

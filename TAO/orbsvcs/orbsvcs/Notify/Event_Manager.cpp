@@ -13,8 +13,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-/*****************************************************************************/
-
 /**
  * @class TAO_Notify_ProxyConsumer_Update_Worker
  *
@@ -32,8 +30,6 @@ protected:
   TAO_Notify_EventTypeSeq const& removed_;
 };
 
-/********************************************************************************/
-
 /**
  * @class TAO_Notify_ProxySupplier_Update_Worker
  *
@@ -50,8 +46,6 @@ protected:
   TAO_Notify_EventTypeSeq const& added_;
   TAO_Notify_EventTypeSeq const& removed_;
 };
-
-/********************************************************************************/
 
 TAO_Notify_Event_Manager::TAO_Notify_Event_Manager ()
 {
@@ -254,8 +248,6 @@ TAO_Notify_Event_Manager::subscription_types () const
   return this->consumer_map_->event_types ();
 }
 
-/********************************************************************************/
-
 TAO_Notify_ProxyConsumer_Update_Worker::TAO_Notify_ProxyConsumer_Update_Worker (TAO_Notify_EventTypeSeq const& added, TAO_Notify_EventTypeSeq const& removed)
   :added_ (added), removed_ (removed)
 {
@@ -267,8 +259,6 @@ TAO_Notify_ProxyConsumer_Update_Worker::work (TAO_Notify_ProxyConsumer* proxy)
   proxy->types_changed (added_, removed_);
 }
 
-/*****************************************************************************/
-
 TAO_Notify_ProxySupplier_Update_Worker::TAO_Notify_ProxySupplier_Update_Worker (TAO_Notify_EventTypeSeq const& added, TAO_Notify_EventTypeSeq const& removed)
   :added_ (added), removed_ (removed)
 {
@@ -279,7 +269,5 @@ TAO_Notify_ProxySupplier_Update_Worker::work (TAO_Notify_ProxySupplier* proxy)
 {
   proxy->types_changed (added_, removed_);
 }
-
-/*****************************************************************************/
 
 TAO_END_VERSIONED_NAMESPACE_DECL

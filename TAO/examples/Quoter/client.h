@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    client.h
- *
- *  Contains classes that do the work of the client side of the Quoter Test
- *
+ *  @file client.h
+ *  @brief Contains classes that do the work of the client side of the Quoter Test
  *  @author Darrell Brunsch
  */
-//=============================================================================
 
 #ifndef QUOTER_CLIENT_H
 #define QUOTER_CLIENT_H

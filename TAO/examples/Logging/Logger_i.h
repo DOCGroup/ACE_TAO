@@ -1,13 +1,9 @@
-//=============================================================================
 /**
- *  @file   Logger_i.h
- *
+ *  @file Logger_i.h
  *  @author Marina Spivak <marina@cs.wustl.edu>
  *  @author Sergio Flores-Gaitan <sergio@cs.wustl.edu>
  *  @author and Matthew Braun <mjb2@cec.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_ORBSVCS_LOGGER_I_H
 #define TAO_ORBSVCS_LOGGER_I_H
@@ -34,7 +30,7 @@ public:
   /// Writes the <log_rec> to the standard output.
   void log (const Logger::Log_Record &log_rec) override;
 
-  /// Writes the <log_rec> to the standard output with the given
+  /// Writes the @a log_rec to the standard output with the given
   /// verbosity level
   void logv (Logger::Log_Record const &log_rec,
                      Logger::Verbosity_Level verbosity) override;

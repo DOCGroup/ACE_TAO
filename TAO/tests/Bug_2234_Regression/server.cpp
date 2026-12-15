@@ -89,8 +89,6 @@ public:
     return static_cast<CORBA::Long>( 7);
   }
 
-  //-----------------------------------------------------------
-
   char *TestString(
     char const *a,
     CORBA::String_out b,
@@ -135,8 +133,6 @@ public:
     return CORBA::string_dup("7");
   }
 
-  //-----------------------------------------------------------
-
   Test::MyNonVarStruct TestNonVarStruct(
     Test::MyNonVarStruct const &a,
     Test::MyNonVarStruct_out b,
@@ -171,8 +167,6 @@ public:
     b= newval._retn();
     return newret;
   }
-
-  //-----------------------------------------------------------
 
   Test::MyVarStruct *TestVarStruct(
     Test::MyVarStruct const &a,
@@ -235,8 +229,6 @@ public:
     return newret._retn();
   }
 
-  //-----------------------------------------------------------
-
   Test::MyNonVarUnion TestNonVarUnion(
     Test::MyNonVarUnion const &a,
     Test::MyNonVarUnion_out b,
@@ -280,8 +272,6 @@ public:
     b= newval._retn();
     return newret;
   }
-
-  //-----------------------------------------------------------
 
   Test::MyVarUnion *TestVarUnion(
     Test::MyVarUnion const &a,
@@ -330,8 +320,6 @@ public:
     return newret._retn();
   }
 
-  //-----------------------------------------------------------
-
   Test::MySeqOfLong *TestSeqOfLong (
     Test::MySeqOfLong const &a,
     Test::MySeqOfLong_out b,
@@ -379,8 +367,6 @@ public:
     b= newval._retn();
     return newret._retn();
   }
-
-  //-----------------------------------------------------------
 
   CORBA::Any *TestAny(
     CORBA::Any const &a,
@@ -435,8 +421,6 @@ public:
     b= newval._retn();
     return newret._retn();
   }
-
-  //-----------------------------------------------------------
 
   Test::MyArray_slice *TestArray(
     Test::MyArray const a,
@@ -503,8 +487,6 @@ public:
     ret[idx][0] = 21;
     return ret._retn ();
   }
-
-  //-----------------------------------------------------------
 
   CORBA::Object_ptr TestObject(
     CORBA::Object_ptr a,

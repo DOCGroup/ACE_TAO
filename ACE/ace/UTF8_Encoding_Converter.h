@@ -1,13 +1,11 @@
-//=========================================================================
 /**
  * @file UTF8_Encoding_Converter.h
  *
- * This class contains declarations for methods that convert between
+ * @brief This class contains declarations for methods that convert between
  * UTF-8 and the native ACE_TCHAR representation.
  *
  * @author Chad Elliott <elliott_c@ociweb.com>
  */
-//=========================================================================
 
 #ifndef ACE_UTF8_ENCODING_CONVERTER_H
 #define ACE_UTF8_ENCODING_CONVERTER_H

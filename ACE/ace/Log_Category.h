@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Log_Category.h
- *
+ *  @file Log_Category.h
  *  @author Huang-Ming Huang <huangh@ociweb.com>
  */
-//=============================================================================
 
 #ifndef ACE_LOG_CATEGORY_H
 #define ACE_LOG_CATEGORY_H
@@ -133,7 +130,6 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class ACE_Log_Msg;
 class ACE_Log_Category;
-
 
 /**
  * @class ACE_Log_Category_TSS

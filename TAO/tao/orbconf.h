@@ -1,14 +1,10 @@
-//=============================================================================
 /**
- *  @file     orbconf.h
- *
- *  Build configuration file.
- *
+ *  @file orbconf.h
+ *  @brief Build configuration file.
  *  @author  Copyright 1995 by Sun Microsystems, Inc.
  *  @author  Chris Cleeland
  *  @author  Douglas C. Schmidt
  */
-//=============================================================================
 
 #ifndef TAO_ORBCONF_H
 #define TAO_ORBCONF_H
@@ -536,7 +532,6 @@ size_t const TAO_DEFAULT_VALUE_FACTORY_TABLE_SIZE = 128;
 #  endif  /* TAO_HAS_CORBA_MESSAGING == 1 &&
              TAO_DISABLE_CORBA_MESSAGING_POLICIES == 0 */
 #endif  /* !TAO_HAS_CONNECTION_TIMEOUT_POLICY */
-
 
 // To explicitly disable ROUTING_POLICY support uncomment the following
 // #define TAO_HAS_ROUTING_POLICY 0

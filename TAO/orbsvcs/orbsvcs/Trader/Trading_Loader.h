@@ -29,7 +29,6 @@ public:
   /// Constructor
   TAO_Trading_Loader ();
 
-  /// Destructor
   ~TAO_Trading_Loader () = default;
 
   /// Called by the Service Configurator framework to initialize the

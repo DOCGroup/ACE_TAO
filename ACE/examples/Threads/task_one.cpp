@@ -25,6 +25,7 @@ public:
   // for all other threads to complete this iteration.
 
 private:
+  /// Synchronizes the worker threads on each iteration.
   ACE_Barrier barrier_;
 
   /// Number of iterations to run.

@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file    server.h
+ *  @file server.h
  *
- *  Implements the Quoter_Server class which handles the initialization of
+ *  @brief Implements the Quoter_Server class which handles the initialization of
  *  the quoter implementations.
  *
  *  @author Darrell Brunsch (brunsch@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef QUOTER_SERVER_H
 #define QUOTER_SERVER_H
@@ -31,7 +28,7 @@
  *
  * @brief Defines a Quoter Server class that implements the functionality
  * of a server process as an object.
- * =DESCRIPTION
+ *
  * The interface is quite simple. A server program has to call
  * init to initialize the quoter_server's state and then call run
  * to run the orb.
@@ -42,7 +39,6 @@ public:
   /// Default constructor
   Quoter_Server ();
 
-  /// Destructor
   ~Quoter_Server ();
 
   /// Initialize the Quoter_Server state - parsing arguments and ...

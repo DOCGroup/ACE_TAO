@@ -1,11 +1,8 @@
-//=============================================================================
 /**
- *  @file    ETCL_Constraint.h
- *
+ *  @file ETCL_Constraint.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *  @author Jeff Parsons (j.parsons@vanderbilt.edu)
  */
-//=============================================================================
 
 #ifndef ACE_ETCL_CONSTRAINT_H
 #define ACE_ETCL_CONSTRAINT_H
@@ -31,7 +28,6 @@ class ETCL_Constraint_Visitor;
 class ACE_ETCL_Export ETCL_Constraint
 {
 public:
-  /// Constructor and destructor
   ETCL_Constraint () = default;
   virtual ~ETCL_Constraint () = default;
 
@@ -50,8 +46,6 @@ protected:
     ACE_ETCL_UNKNOWN
   };
 };
-
-// ****************************************************************
 
 class ACE_ETCL_Export ETCL_Literal_Constraint
   : public ETCL_Constraint
@@ -80,7 +74,6 @@ public:
   /// Assignment operator.
   void operator= (const ETCL_Literal_Constraint& co);
 
-  // Conversion routines.
   operator ACE_CDR::Boolean () const;
   operator ACE_CDR::ULong () const;
   operator ACE_CDR::Long () const;
@@ -149,8 +142,6 @@ protected:
   Literal_Type type_;
 };
 
-// ****************************************************************
-
 class ACE_ETCL_Export ETCL_Identifier : public ETCL_Constraint
 {
 public:
@@ -166,8 +157,6 @@ private:
   /// The value
   ACE_CString string_;
 };
-
-// ****************************************************************
 
 class ACE_ETCL_Export ETCL_Union_Value : public ETCL_Constraint
 {

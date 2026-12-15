@@ -1,16 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    server_B.h
+ *  @file server_B.h
  *
- *    This class implements a simple server for the
+ *    @brief This class implements a simple server for the
  *    Nested Upcalls - Triangle test
  *
  *  @author Michael Kircher
  */
-//=============================================================================
-
-
 #ifndef _TRIANGLE_TEST_OBJECT_B_SERVER_H
 #define _TRIANGLE_TEST_OBJECT_B_SERVER_H
 

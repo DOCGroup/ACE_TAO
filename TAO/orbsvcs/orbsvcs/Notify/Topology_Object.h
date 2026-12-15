@@ -1,10 +1,7 @@
-//=============================================================================
 /**
-*  @file    Topology_Object.h
-*
+*  @file Topology_Object.h
 *  @author Jonathan Pollack <pollack_j@ociweb.com>
 */
-//=============================================================================
 
 #ifndef TOPOLOGY_OBJECT_H
 #define TOPOLOGY_OBJECT_H
@@ -52,7 +49,6 @@ namespace TAO_Notify
   class TAO_Notify_Serv_Export Topology_Savable
   {
    public:
-    /// Destructor.
     virtual ~Topology_Savable ();
 
     /// Save our state to a Topology_Saver.
@@ -62,6 +58,7 @@ namespace TAO_Notify
     /// saver to use.  In turn, we must call this function on all of our
     /// children.
     /// The implementation should look like:
+    /// @code
     ///   bool change = this->self_changed_;
     ///   this->self_changed_ = false;
     ///   this->children_changed_ = false;
@@ -81,7 +78,8 @@ namespace TAO_Notify
     ///       saver.delete_child(child_type, child_id);
     ///     }
     ///     saver.end_object(this->id(), type);
-    ///   )
+    ///   }
+    /// @endcode
     virtual void save_persistent (Topology_Saver& saver) = 0;
 
     /// Re-establish connections that we had before a shutdown.
@@ -104,13 +102,12 @@ namespace TAO_Notify
     public virtual Topology_Savable
   {
   public:
-    /// The constructor.
     Topology_Object ();
 
     /// The destructor.
     ~Topology_Object () override;
 
-    /// Init this object with data from <rhs>.
+    /// Init this object with data from @a topology_parent.
     virtual void initialize (Topology_Parent* topology_parent);
 
     /// \brief Create a child of the appropriate type and return it.

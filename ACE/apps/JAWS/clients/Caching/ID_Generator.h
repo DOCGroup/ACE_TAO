@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    ID_Generator.h
- *
+ *  @file ID_Generator.h
  *  @author Nanbor Wang
  */
-//=============================================================================
-
 
 #ifndef ACE_ID_GENERATOR_H
 #define ACE_ID_GENERATOR_h

@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    Vector_Test.cpp
- *
- *   This is a simple test of the ACE_Vector class and its iterators.
- *
+ *  @file Vector_Test.cpp
+ *   @brief This is a simple test of the ACE_Vector class and its iterators.
  *  @author Gonzalo A. Diethelm <gonzalo.diethelm@aditiva.com> and Karl-Heinz Wind <wind@itq.de>
  */
-//=============================================================================
 
 #include <algorithm>
 

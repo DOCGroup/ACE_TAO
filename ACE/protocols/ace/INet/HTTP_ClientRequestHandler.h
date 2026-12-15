@@ -1,6 +1,5 @@
 /**
  * @file HTTP_ClientRequestHandler.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

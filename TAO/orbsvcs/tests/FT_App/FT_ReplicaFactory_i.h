@@ -1,15 +1,13 @@
-//=============================================================================
 /**
- *  @file    FT_ReplicaFactory_i.h
+ *  @file FT_ReplicaFactory_i.h
  *
- *  This file is part of Fault Tolerant CORBA.
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  It declares the implementation of ReplicaFactory which
  *  creates and manages replicas as an agent for
  *  the ReplicationManager as defined in the FT CORBA specification.
  *
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 
 #ifndef FT_REPLICAFACTORY_H_
 #define FT_REPLICAFACTORY_H_
@@ -48,14 +46,8 @@ class  FT_ReplicaFactory_i
   //////////////////////
   // non-CORBA interface
 public:
-  /**
-   * Default constructor.
-   */
   FT_ReplicaFactory_i ();
 
-  /**
-   * Virtual destructor.
-   */
   virtual ~FT_ReplicaFactory_i ();
 
   /**
@@ -80,7 +72,6 @@ public:
   int fini ();
 
   int idle(int & result);
-
 
   /**
    * Identify this replica factory.
@@ -196,7 +187,6 @@ private:
    */
 
   ::FT::ReplicationManager_var replication_manager_;
-
 
   /**
    * The factory registry IOR

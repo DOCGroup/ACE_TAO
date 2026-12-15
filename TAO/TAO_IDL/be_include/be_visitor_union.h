@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    be_visitor_union.h
- *
- *  Concrete visitor for the Union class
- *
+ *  @file be_visitor_union.h
+ *  @brief Concrete visitor for the Union class
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_UNION_H
 #define TAO_BE_VISITOR_UNION_H

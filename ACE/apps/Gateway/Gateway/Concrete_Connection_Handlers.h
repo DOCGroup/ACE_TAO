@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file    Concrete_Connection_Handlers.h
+ *  @file Concrete_Connection_Handlers.h
  *
- *  These are all the subclasses of Connection_Handler that define the
+ *  @brief These are all the subclasses of Connection_Handler that define the
  *  appropriate threaded/reactive Consumer/Supplier behavior.
  *
  *  @author Doug Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef CONCRETE_CONNECTION_HANDLER
 #define CONCRETE_CONNECTION_HANDLER
@@ -30,7 +27,7 @@ public:
   Supplier_Handler (Connection_Config_Info const &);
 
 protected:
-  // = All the following methods are upcalls, so they can be protected.
+  /// These methods are upcalls from the framework and are protected.
 
   /// Receive and process peer events.
   int handle_input (ACE_HANDLE = ACE_INVALID_HANDLE) override;

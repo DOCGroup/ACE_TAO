@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Connection_Handler_Acceptor.h
- *
+ *  @file Connection_Handler_Acceptor.h
  *  @author Doug Schmidt
  */
-//=============================================================================
 
 #ifndef _CONNECTION_HANDLER_ACCEPTOR
 #define _CONNECTION_HANDLER_ACCEPTOR
@@ -31,7 +28,6 @@ class Event_Channel;
 class Connection_Handler_Acceptor : public ACE_Acceptor<Connection_Handler, ACE_SOCK_ACCEPTOR>
 {
 public:
-  /// Constructor.
   Connection_Handler_Acceptor (Event_Channel &,
                                char connection_role);
 

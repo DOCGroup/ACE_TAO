@@ -1,6 +1,5 @@
 /**
  *  @file ProxySupplier.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -36,7 +35,6 @@ class TAO_Notify_Serv_Export TAO_Notify_ProxySupplier : public virtual TAO_Notif
 
 public:
   using Ptr = TAO_Notify_Refcountable_Guard_T<TAO_Notify_ProxySupplier>;
-  /// Constructor
   TAO_Notify_ProxySupplier ();
 
   /// Destructor
@@ -76,12 +74,14 @@ public:
   TAO_Notify_ConsumerAdmin& consumer_admin ();
 
 private:
-  ///= Data Members.
+  /// @name Data members
+  /// @{
   /// The CA parent.
   TAO_Notify_ConsumerAdmin::Ptr consumer_admin_;
 
   /// The Consumer that we're connect to.
   TAO_Notify_Consumer::Ptr consumer_;
+  /// @}
 
   /// Access our Peer.
   TAO_Notify_Peer* peer () override;

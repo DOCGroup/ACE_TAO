@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    array.h
- *
- *  Visitors for generation of code for Array
- *
+ *  @file array.h
+ *  @brief Visitors for generation of code for Array
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "be_enum.h"
 #include "be_type.h"

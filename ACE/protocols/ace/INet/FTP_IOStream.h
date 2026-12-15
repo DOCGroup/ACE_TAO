@@ -1,6 +1,5 @@
 /**
  * @file FTP_IOStream.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 
@@ -56,7 +55,6 @@ namespace ACE
             private:
               std::iostream * stream_;
           };
-
 
         /**
         * @class ACE_FTP_IOS

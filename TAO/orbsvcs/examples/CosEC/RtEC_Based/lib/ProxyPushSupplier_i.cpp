@@ -19,13 +19,6 @@
 class TAO_CosEC_PushConsumerWrapper :
   public POA_RtecEventComm::PushConsumer
 {
-  // = TITLE
-  //   Wrapper class for the Rtec PushConsumer.
-  //
-  // = DESCRIPTION
-  //   The Rtec ProxyPushSupplier uses a Rtec PushConsumer.  This
-  //   class wraps the Cos PushConsumer to make it look like a Rtec
-  //   PushConsumer.
 public:
   TAO_CosEC_PushConsumerWrapper (CosEventComm::PushConsumer_ptr consumer);
   // Constructor.
@@ -40,6 +33,7 @@ public:
   // Disconnects the consumer from the event channel.
 
 private:
+  /// The Cos PushConsumer being proxied.
   CosEventComm::PushConsumer_var consumer_;
 };
 

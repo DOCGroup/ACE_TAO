@@ -1,6 +1,5 @@
 /**
- *  @file    ErrorHandler.h
- *
+ *  @file ErrorHandler.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
 #ifndef _ACEXML_ERRORHANDLER_H_

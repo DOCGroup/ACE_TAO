@@ -61,7 +61,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   test_profile->add_endpoint (new TAO_IIOP_Endpoint (addr3, 0));
   test_profile->encode_alternate_endpoints ();
 
-
   // 2. Marshal and demarshal it
 
   TAO_OutputCDR stream;
@@ -72,7 +71,6 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   in_stream.skip_octet (); // byte order
   IIOP_Profile_var test_profile2 (new TAO_IIOP_Profile (orb_core));
   test_profile2->decode (in_stream);
-
 
   // 3. The result of demarshalling should be equivalent to the original
 

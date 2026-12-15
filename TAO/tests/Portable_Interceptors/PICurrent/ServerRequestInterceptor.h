@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- * @file    ServerRequestInterceptor.h
+ * @file ServerRequestInterceptor.h
  *
- * Implementation header for the server request interceptor for the
+ * @brief Implementation header for the server request interceptor for the
  * PortableInterceptor::Current test.
  *
  * @author  Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #ifndef SERVER_REQUEST_INTERCEPTOR_H
 #define SERVER_REQUEST_INTERCEPTOR_H
@@ -40,7 +38,6 @@ class ServerRequestInterceptor
     public virtual ::CORBA::LocalObject
 {
 public:
-  /// Constructor.
   ServerRequestInterceptor (PortableInterceptor::SlotId id,
                             PortableInterceptor::Current_ptr pi_current);
 

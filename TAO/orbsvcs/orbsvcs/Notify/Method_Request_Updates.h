@@ -1,6 +1,5 @@
 /**
  *  @file Method_Request_Updates.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -46,8 +45,6 @@ public:
   /// Execute the Request
   int execute () override;
 };
-
-/*****************************************************************************/
 
 using TAO_Notify_Method_Request_Updates_No_Copy_Base =
   TAO_Notify_Method_Request_Updates_T<TAO_Notify_EventTypeSeq const&,

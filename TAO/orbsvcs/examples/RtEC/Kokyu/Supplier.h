@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   Supplier.h
- *
+ *  @file Supplier.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef SUPPLIER_H
 #define SUPPLIER_H
@@ -33,7 +29,6 @@
 class Supplier : public POA_RtecEventComm::PushSupplier
 {
 public:
-  /// Constructor
   Supplier (RtecEventComm::EventSourceID id,
             RtecEventChannelAdmin::ProxyPushConsumer_ptr const consumer_proxy);
 

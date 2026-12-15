@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file     Servant_Locator.h
+ *  @file Servant_Locator.h
  *
- *   Defines a ServantLocator_i class , used with a POA having
+ *   @brief Defines a ServantLocator_i class , used with a POA having
  *   a NON_RETAIN policy.
  *
  *  @author  Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef SERVANT_LOCATOR_H
 #define SERVANT_LOCATOR_H
@@ -29,14 +27,6 @@ class ServantLocator_i :
   public virtual ::CORBA::LocalObject
 
 {
-  // = TITLE
-  //   This class is used by a POA with USE_SERVANT_MANAGER and
-  //   NON_RETAIN policy.
-  //
-  // = DESCRIPTION
-  //   This class defines the Servant Locator interface of the Servant
-  //   Manager. It is invoked when the POA has an USE_SERVANT_MANAGER
-  //   policy and a servant_retention policy of NON_RETAIN type.
 public:
   /// Constructor.
   ServantLocator_i (CORBA::ORB_ptr orb);

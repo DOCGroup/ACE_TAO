@@ -40,5 +40,4 @@ StructuredEventConsumer_i::offer_change(
         CosNotification::EventTypeSeq const &
       )
 {
-  //Noop
 }

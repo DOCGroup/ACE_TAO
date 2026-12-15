@@ -30,10 +30,13 @@ public:
                      ACE_Message_Block &message_block) override;
 
 protected:
-  enum { LOG_HEADER_SIZE = 8 };   // Length of CDR header
-  AIO_CLD_Acceptor *acceptor_;    // Our creator
+  /// Length of the CDR header.
+  enum { LOG_HEADER_SIZE = 8 };
+  /// Acceptor that created this handler.
+  AIO_CLD_Acceptor *acceptor_;
   ACE_Message_Block *mblk_;       // Block to receive log record
-  ACE_Asynch_Read_Stream reader_; // Async read factory
+  /// Asynchronous read factory.
+  ACE_Asynch_Read_Stream reader_;
 
   // Handle input from logging clients.
   void handle_read_stream
@@ -64,8 +67,10 @@ public:
   }
 
 protected:
-  ACE_Asynch_Read_Stream  reader_;   // Detects connection loss
-  ACE_Asynch_Write_Stream writer_;   // Sends to server
+  /// Detects connection loss.
+  ACE_Asynch_Read_Stream  reader_;
+  /// Sends to the server.
+  ACE_Asynch_Write_Stream writer_;
   int can_write_;    // Safe to begin send a log record?
 
   // Initiate the send of a log record
@@ -88,7 +93,6 @@ class AIO_CLD_Connector
 public:
   enum { INITIAL_RETRY_DELAY = 3, MAX_RETRY_DELAY = 60 };
 
-  // Constructor.
   AIO_CLD_Connector ()
     : retry_delay_ (INITIAL_RETRY_DELAY), ssl_ctx_ (0), ssl_ (0)
   { open (); }

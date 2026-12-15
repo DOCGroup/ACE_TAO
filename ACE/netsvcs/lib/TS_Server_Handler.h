@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    TS_Server_Handler.h
- *
+ *  @file TS_Server_Handler.h
  *  @author Prashant Jain
  */
-//=============================================================================
-
 
 #ifndef ACE_TS_SERVER_HANDLER_H
 #define ACE_TS_SERVER_HANDLER_H
@@ -45,14 +41,18 @@ protected:
   /// Must be allocated dynamically.
   ~ACE_TS_Server_Handler ();
 
-  // = Helper routines for the operations exported to clients.
+  /// @name Helper routines for the operations exported to clients.
+  /// @{
 
   /// Give up waiting (e.g., when a timeout occurs or a client shuts
   /// down unexpectedly).
   virtual int abandon ();
 
-  // = Low level routines for framing requests, dispatching
-  // operations, and returning replies.
+  /// @}
+
+  /// @name Low-level routines for framing requests, dispatching operations,
+  /// and returning replies.
+  /// @{
 
   /// Receive, frame, and decode the client's request.
   virtual int recv_request ();
@@ -63,6 +63,7 @@ protected:
 
   /// Special kind of reply
   virtual int send_request (ACE_Time_Request &);
+  /// @}
 
   // = Demultiplexing hooks.
   /// Return the underlying <ACE_HANDLE>.
@@ -72,7 +73,6 @@ protected:
   /// arrive.
   int handle_input (ACE_HANDLE) override;
 
-  // = Timer hook.
   /// Enable clients to limit the amount of time they wait.
   int handle_timeout (ACE_Time_Value const &tv, void const *arg) override;
 

@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    FT_Notifier_i.cpp
- *
- *  This file is part of Fault Tolerant CORBA.
- *
+ *  @file FT_Notifier_i.cpp
+ *  @brief This file is part of Fault Tolerant CORBA.
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 
 #include "orbsvcs/Log_Macros.h"
 #include "FT_Notifier_i.h"
@@ -118,7 +114,6 @@ int TAO::FT_FaultNotifier_i::idle(int &result)
 
 ////////////////////////////////////////////
 // FT_FaultNotifier_i private methods
-
 
 // TODO: find this a common home
 int TAO::FT_FaultNotifier_i::write_ior()
@@ -285,7 +280,6 @@ int TAO::FT_FaultNotifier_i::init (CORBA::ORB_ptr orb )
     this->poa_->id_to_reference (object_id_.in ());
 
   this->ior_ = this->orb_->object_to_string (this_obj.in ());
-
 
   ////////////////////////////////////////////////
   // Register with coresident Notification Channel

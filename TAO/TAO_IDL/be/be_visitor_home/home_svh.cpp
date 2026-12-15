@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    home_svh.cpp
- *
- *  Visitor generating code for Homes in the servant header.
- *
+ *  @file home_svh.cpp
+ *  @brief Visitor generating code for Homes in the servant header.
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "home.h"
 

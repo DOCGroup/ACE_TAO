@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Barrier_Test.cpp
+ *  @file Barrier_Test.cpp
  *
- *   This program illustrates how the ACE barrier synchronization
+ *   @brief This program illustrates how the ACE barrier synchronization
  *   mechanisms work.
  *
  *  @author Prashant Jain <pjain@cs.wustl.edu> and Doug Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #include "test_config.h"
 #include "ace/Barrier.h"
@@ -25,6 +21,7 @@ struct Tester_Args
     : tester_barrier_ (tb),
     n_iterations_ (i) {}
 
+  /// Reference to the tester barrier controlling each thread iteration.
   ACE_Barrier &tester_barrier_;
 
   /// Number of iterations to run.

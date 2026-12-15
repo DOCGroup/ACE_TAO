@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   FT_Storable_Naming_Context.h
- *
- *
+ *  @file FT_Storable_Naming_Context.h
  *  @author Kevin Stanley <stanleyk@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_FT_STORABLE_NAMING_CONTEXT_H
 #define TAO_FT_STORABLE_NAMING_CONTEXT_H
@@ -45,7 +41,6 @@ public:
                                   TAO_Storable_Naming_Context_Factory *cxt_factory,
                                   TAO::Storable_Factory *factory);
 
-  /// Destructor.
   ~TAO_FT_Storable_Naming_Context () override = default;
 
   /**

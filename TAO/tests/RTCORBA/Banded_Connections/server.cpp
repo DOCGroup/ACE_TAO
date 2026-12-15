@@ -109,8 +109,6 @@ Test_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-//*************************************************************************
-
 ACE_TCHAR const *bands_file = ACE_TEXT("bands");
 ACE_TCHAR const *ior_output_file1 = ACE_TEXT("test1.ior");
 ACE_TCHAR const *ior_output_file2 = ACE_TEXT("test2.ior");

@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Constraint_Nodes.h
- *
+ *  @file Constraint_Nodes.h
  *  @author Seth Widoff <sbw1@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_CONSTRAINT_NODES_H
 #define TAO_CONSTRAINT_NODES_H
@@ -229,7 +225,6 @@ public:
   /// Copy constructor
   TAO_Literal_Constraint (TAO_Literal_Constraint const& lit);
 
-  /// Destructor.
   ~TAO_Literal_Constraint () override;
 
   /// Visitor accept methods.
@@ -314,6 +309,7 @@ public:
   /// Private copy method.
   void copy (TAO_Literal_Constraint const& co);
 
+  /// Union of the possible literal types.
   union
   {
     char* str_;

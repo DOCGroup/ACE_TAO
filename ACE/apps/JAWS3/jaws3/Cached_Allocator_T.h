@@ -14,13 +14,6 @@
 /// @c n_chunks chunks, each sized for @c T.
 template <class T, class ACE_LOCK>
 class JAWS_Cached_Allocator : public ACE_New_Allocator
-// = TITLE
-//   Create a cached memory pool with <n_chunks> chunks each with
-//   sizeof (<TYPE>) size.
-//
-// = DESCRIPTION
-//   This class enables caching of dynamically allocated,
-//   fixed-sized classes.
 {
 public:
   JAWS_Cached_Allocator (size_t n_chunks = JAWS_DEFAULT_ALLOCATOR_CHUNKS);
@@ -57,13 +50,6 @@ private:
 /// pool of @c n_chunks chunks, each sized for @c T.
 template <class T>
 class JAWS_TSS_Cached_Allocator : public ACE_New_Allocator
-// = TITLE
-//   Create a thread specific cached memory pool with <n_chunks>
-//   chunks each with sizeof (<TYPE>) size.
-//
-// = DESCRIPTION
-//   This class enables caching of dynamically allocated,
-//   fixed-sized classes.
 {
 public:
   JAWS_TSS_Cached_Allocator (size_t n_chunks = JAWS_DEFAULT_ALLOCATOR_CHUNKS);

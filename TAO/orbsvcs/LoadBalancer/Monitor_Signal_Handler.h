@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- * @file   Monitor_Signal_Handler.h
- *
+ * @file Monitor_Signal_Handler.h
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_LB_MONITOR_SIGNAL_HANDLER_H
 #define TAO_LB_MONITOR_SIGNAL_HANDLER_H
@@ -17,7 +13,6 @@
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
 #include "orbsvcs/CosLoadBalancingC.h"
-
 
 /**
  * @class TAO_LB_Monitor_Signal_Handler

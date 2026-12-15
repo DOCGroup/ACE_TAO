@@ -1,13 +1,9 @@
-//=============================================================================
 /**
- *  @file    main.cpp
- *
- *  Implementation of the server.
- *
+ *  @file main.cpp
+ *  @brief Implementation of the server.
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
 
 #include "tao/ORB.h"
 #include "tao/ORB_Core.h"

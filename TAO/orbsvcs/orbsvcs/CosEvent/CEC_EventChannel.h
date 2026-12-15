@@ -1,14 +1,10 @@
-//=============================================================================
 /**
- *  @file   CEC_EventChannel.h
- *
+ *  @file CEC_EventChannel.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
- * A new implementation of the COS Event Channel.
+ * @brief A new implementation of the COS Event Channel.
  * This version does not rely on the RTEC in its implementation.
  */
-//=============================================================================
-
 
 #ifndef TAO_CEC_EVENTCHANNEL_H
 #define TAO_CEC_EVENTCHANNEL_H
@@ -123,7 +119,6 @@ public:
                         TAO_CEC_Factory *factory = nullptr,
                         int own_factory = 0);
 
-  /// destructor
   ~TAO_CEC_EventChannel () override;
 
   TAO_CEC_EventChannel (TAO_CEC_EventChannel const &) = delete;
@@ -228,7 +223,9 @@ public:
   /// disconnected by the client
   int disconnect_callbacks () const;
 
-  // = The CosEventChannelAdmin::EventChannel methods...
+  /// @}
+  /// @name The CosEventChannelAdmin::EventChannel methods
+  /// @{
   /// The default implementation is:
   ///    this->consumer_admin ()->_this (env);
   CosEventChannelAdmin::ConsumerAdmin_ptr for_consumers () override;

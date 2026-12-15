@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    Network_Events.cpp
+ *  @file Network_Events.cpp
  *
- *  This application tests Reactor to make sure that it responds
+ *  @brief This application tests Reactor to make sure that it responds
  *  correctly to different kinds of network events.
  *
  *  The test starts off by creating a Network_Listener, that listens
@@ -20,8 +19,6 @@
  *
  *  @author Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "ace/Reactor.h"
 #include "ace/WFMO_Reactor.h"
@@ -108,8 +105,6 @@ Network_Handler::handle_close (ACE_HANDLE handle,
 class Network_Listener : public ACE_Event_Handler
 {
 public:
-  /// Default constructor
-  /// Default constructor
   Network_Listener ();
   ~Network_Listener () override;
 

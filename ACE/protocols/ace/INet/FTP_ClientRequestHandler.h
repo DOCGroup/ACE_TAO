@@ -1,6 +1,5 @@
 /**
  * @file FTP_ClientRequestHandler.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

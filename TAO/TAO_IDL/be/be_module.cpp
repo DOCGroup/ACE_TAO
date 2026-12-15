@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    be_module.cpp
+ *  @file be_module.cpp
  *
- *  Extension of class AST_Module that provides additional means for C++
+ *  @brief Extension of class AST_Module that provides additional means for C++
  *  mapping of a module
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "be_module.h"
 #include "be_visitor.h"

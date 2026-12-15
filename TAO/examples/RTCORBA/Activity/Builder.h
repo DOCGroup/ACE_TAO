@@ -1,12 +1,8 @@
-//=============================================================================
 /**
  *  @file Builder.h
- *
- *  The builder creates Tasks, Jobs, POAs.
- *
+ *  @brief The builder creates Tasks, Jobs, POAs.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef BUILDER_H
 #define BUILDER_H
 

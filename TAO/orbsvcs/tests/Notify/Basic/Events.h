@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file   Events.h
+ *  @file Events.h
  *
- * Test to check if events are received by all 3 types of consumers.
+ * @brief Test to check if events are received by all 3 types of consumers.
  * This is intended to be a simple test without any filters with default subscription (all events).
  *
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef NOTIFY_TESTS_EventS_H
 #define NOTIFY_TESTS_EventS_H
@@ -38,8 +35,6 @@ protected:
   Events * test_client_;
 };
 
-/***************************************************************************/
-
 class Event_StructuredPushSupplier : public TAO_Notify_Tests_StructuredPushSupplier
 {
 public:
@@ -52,8 +47,6 @@ public:
 protected:
   Events* test_client_;
 };
-
-/***************************************************************************/
 
 class Events : public Notify_Test_Client
 {
@@ -113,8 +106,6 @@ private:
   friend class Event_StructuredPushSupplier;
   friend class Event_StructuredPushConsumer;
 };
-
-/***************************************************************************/
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

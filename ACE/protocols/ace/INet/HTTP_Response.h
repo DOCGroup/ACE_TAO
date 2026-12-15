@@ -1,6 +1,5 @@
 /**
  * @file HTTP_Response.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 
@@ -37,7 +36,6 @@ namespace ACE
           : public ACE::INet::Response, public Header
           {
             public:
-              /// Constructor
               Response();
 
               Response(Status const& status);

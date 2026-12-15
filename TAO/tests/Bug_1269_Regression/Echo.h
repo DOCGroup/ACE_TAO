@@ -2,7 +2,6 @@
 #define Echo__h_
 /**
  * @file Echo.h
- *
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */
 #include "TestS.h"

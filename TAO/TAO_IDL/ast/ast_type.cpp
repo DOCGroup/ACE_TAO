@@ -90,7 +90,6 @@ AST_Type::~AST_Type ()
 
 // Public operations.
 
-// Return our size type.
 AST_Type::SIZE_TYPE
 AST_Type::size_type ()
 {

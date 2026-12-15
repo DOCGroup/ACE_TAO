@@ -32,7 +32,6 @@ class DllOrb_Export DllOrb
 
     int fini () override;
 
-  // protected types and methods
   protected:
     int svc () override;
 

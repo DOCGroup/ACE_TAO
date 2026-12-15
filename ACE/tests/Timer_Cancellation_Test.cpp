@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    Timer_Cancellation_Test.cpp
- *
- *  A test to ensure the timer cancellation works correctly.
- *
+ *  @file Timer_Cancellation_Test.cpp
+ *  @brief A test to ensure the timer cancellation works correctly.
  *  @author Irfan Pyarali <irfan@oomworks.com>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/OS_NS_unistd.h"

@@ -14,8 +14,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   return consumer.run (argc, argv);
 }
 
-// ****************************************************************
-
 Consumer::Consumer ()
   : event_count_ (0)
 {
@@ -79,7 +77,6 @@ Consumer::run (int argc, ACE_TCHAR* argv[])
 
       this->event_log_factory_ =
         RTEventLogAdmin::EventLogFactory::_narrow (obj.in ());
-
 
       // The canonical protocol to connect to the EC
 

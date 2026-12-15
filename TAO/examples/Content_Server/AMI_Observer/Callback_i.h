@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file     Callback_i.h
- *
- *   Header file for the Web_Server::Callback implementation.
- *
+ *  @file Callback_i.h
+ *   @brief Header file for the Web_Server::Callback implementation.
  *  @author  Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef CALLBACK_I_H
 #define CALLBACK_I_H

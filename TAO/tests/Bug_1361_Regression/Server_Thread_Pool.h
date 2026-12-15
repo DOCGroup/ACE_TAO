@@ -3,11 +3,11 @@
 
 #include "TestC.h"
 
+/// Implements a server thread pool using ACE_Task.
 class Thread_Pool : public ACE_Task<ACE_SYNCH>
 {
-  // = TITLE
-  //   Defines a thread pool abstraction based on the <ACE_Task>.
 public:
+  /// Activates `n_threads` worker threads in the pool.
   Thread_Pool (CORBA::ORB_ptr orb,
                ACE_Thread_Manager *thr_mgr,
                int n_threads);

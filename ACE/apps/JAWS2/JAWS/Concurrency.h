@@ -33,6 +33,8 @@ public:
   int put (ACE_Message_Block *mb, ACE_Time_Value *tv = 0) override;
   int svc () override;
 
+  /// Run the service loop; thread-pool workers loop indefinitely, while
+  /// thread-per-request workers process one request.
   virtual int svc_loop (JAWS_Data_Block *db);
 
   /// Follow the pipeline tasks to process the data block.
@@ -51,14 +53,11 @@ protected:
   ACE_SYNCH_MUTEX lock_;
 };
 
+/**
+ * Routes completed I/O to the appropriate concurrency mechanism.
+ * JAWS_IO_Handler uses the dispatcher to find a thread for completed I/O.
+ */
 class JAWS_Export JAWS_Dispatcher
-  // = TITLE
-  //     The class that is responsible to delivering events to the
-  //     appropriate concurrency mechanism.
-  //
-  // = DESCRIPTION
-  //     JAWS_IO_Handler calls into the dispatcher so that the completed
-  //     IO can find a thread to take care of it.
 {
 public:
   JAWS_Dispatcher ();
@@ -86,17 +85,10 @@ private:
 
 /// Runs each request on a separate worker thread.
 class JAWS_Export JAWS_Thread_Per_Task : public JAWS_Concurrency_Base
-  // = TITLE
-  //     Used to implement Thread Per Request Concurrency Strategy
-  //
-  // = DESCRIPTION
-  //     As each new message arrives from the queue, a new thread is
-  //     spawned to handle it.  This is done by overloading put to call
-  //     activate.
 {
 public:
+  /// Start the thread-per-request task.
   virtual int make (long flags, int maxthreads);
-  // Initiate the thread_per task
 
   int put (ACE_Message_Block *mb, ACE_Time_Value *tv = 0) override;
 

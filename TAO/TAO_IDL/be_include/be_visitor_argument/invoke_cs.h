@@ -1,14 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    invoke_cs.h
+ *  @file invoke_cs.h
  *
- *  Visitors for generation of code for Arguments for passing the arguments
+ *  @brief Visitors for generation of code for Arguments for passing the arguments
  *  to the CDR << and >> operators
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_ARGUMENT_INVOKE_CS_H_
 #define _BE_VISITOR_ARGUMENT_INVOKE_CS_H_
@@ -16,9 +13,7 @@
 /**
  * @class be_visitor_args_invoke_cs
  *
- * @brief be_visitor_args_invoke_cs
- *
- * Code to be generated when making the invocation
+ * @brief Code to be generated when making the invocation
  */
 class be_visitor_args_invoke_cs : public be_visitor_args
 {

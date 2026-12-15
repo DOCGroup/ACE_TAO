@@ -1,8 +1,6 @@
 /**
- *  @file    StructDef_i.h
- *
- *  StructDef servant class.
- *
+ *  @file StructDef_i.h
+ *  @brief StructDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file   Notify_Push_Consumer.h
- *
- * A structured push consumer implementation.
- *
+ *  @file Notify_Push_Consumer.h
+ * @brief A structured push consumer implementation.
  *  @author Chip Jones <jones_c@ociweb.com>
  */
-//=============================================================================
 
 #ifndef NOTIFY_PUSH_CONSUMER_H
 #define NOTIFY_PUSH_CONSUMER_H

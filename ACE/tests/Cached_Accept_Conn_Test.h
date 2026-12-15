@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    Cached_Accept_Conn_Test.h
- *
- *  Define class needed for generating templates.
- *
+ *  @file Cached_Accept_Conn_Test.h
+ *  @brief Define class needed for generating templates.
  *  @author Kirthika Parameswaran  <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef ACE_TESTS_CACHED_ACCEPT_CONN_TEST_H
 #define ACE_TESTS_CACHED_ACCEPT_CONN_TEST_H

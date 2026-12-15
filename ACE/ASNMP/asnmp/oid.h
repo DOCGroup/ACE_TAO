@@ -2,11 +2,10 @@
 
 #ifndef OID_CLS_
 #define OID_CLS_
-//=============================================================================
 /**
- *  @file    oid.h
+ *  @file oid.h
  *
- * This class is fully contained and does not rely on or any other
+ * @brief This class is fully contained and does not rely on or any other
  * SNMP libraries. This class is portable across any platform
  * which supports C++. Ported to ACE by Mike MacFaden mrm@cisco.com
  * and modified for MT. Some API cleanup: collapse constructors,
@@ -15,7 +14,6 @@
  *
  *  @author Peter E Mellquist
  */
-//=============================================================================
 
 /*===================================================================
   Copyright (c) 1996
@@ -33,7 +31,6 @@
   derivatives based upon this software code base.
 =====================================================================*/
 
-//----------[ extern C libraries Needed ]---------------------------------
 #include "ace/config-all.h"
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -59,7 +56,6 @@ public:
   /// constructor from raw form
   Oid(unsigned long const *raw_oid, size_t oid_len);
 
-  /// destructor
   ~Oid();
 
   /// syntax type

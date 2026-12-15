@@ -1,11 +1,8 @@
-//=============================================================================
 /**
- *  @file   AVStreams_i.h
- *
+ *  @file AVStreams_i.h
  *  @author Sumedh Mungee <sumedh@cs.wustl.edu>
  *  @author Nagarajan Surendran <naga@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef AVSTREAMS_I_H
 #define AVSTREAMS_I_H
@@ -120,7 +117,6 @@ public:
 protected:
   ~TAO_Basic_StreamCtrl () override;
 
-
   /// The Virtual Devices for this stream
   AVStreams::VDev_var vdev_a_;
   AVStreams::VDev_var vdev_b_;
@@ -159,7 +155,6 @@ class TAO_MCastConfigIf;
 class TAO_AV_Export MMDevice_Map_Hash_Key
 {
 public:
-  /// default constructor.
   MMDevice_Map_Hash_Key ();
 
   /// constructor.
@@ -168,7 +163,6 @@ public:
   /// copy constructor.
   MMDevice_Map_Hash_Key (MMDevice_Map_Hash_Key const&);
 
-  /// destructor.
   ~MMDevice_Map_Hash_Key ();
 
   /// operator== needed by  ACE_Hash_Map_Manager.
@@ -364,7 +358,6 @@ protected:
 
   ACE_Hash_Map_Manager<ACE_CString,AVStreams::QoS,ACE_Null_Mutex> qos_map_;
 };
-
 
 // Forward declarations.
 class TAO_AV_TCP_Flow_Handler;
@@ -710,7 +703,6 @@ class TAO_AV_Export TAO_MMDevice
    public virtual TAO_PropertySet
 {
 public:
-  /// Constructor
   enum MMDevice_Type {MMDEVICE_A = 0,MMDEVICE_B = 1};
   TAO_MMDevice (TAO_AV_Endpoint_Strategy *endpoint_strategy_);
   TAO_MMDevice (TAO_MMDevice const &) = delete;
@@ -919,7 +911,6 @@ public:
   /// unlock the flow endpoint for subsequent use.
   void unlock () override;
 
-
   /// destroy this flow.
   void destroy () override;
 
@@ -965,7 +956,6 @@ public:
   CORBA::Boolean set_Mcast_peer (AVStreams::FlowConnection_ptr the_fc,
                                  AVStreams::MCastConfigIf_ptr a_mcastconfigif,
                                  AVStreams::QoS &the_qos) override;
-
 
   /**
    * This should be implemented in both the FlowProducer and consumer and hence is

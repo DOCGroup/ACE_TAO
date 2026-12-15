@@ -1,6 +1,5 @@
 /**
  * @file StockNameConsumer_i.h
- *
  * @author Shanshan Jiang <shanshan.jiang@vanderbilt.edu>
  * @author William R. Otte <wotte@dre.vanderbilt.edu>
  * @author Douglas C. Schmidt <schmidt@dre.vanderbilt.edu>

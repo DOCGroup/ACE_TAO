@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   Control.h
- *
+ *  @file Control.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef EC_CONTROL_H
 #define EC_CONTROL_H

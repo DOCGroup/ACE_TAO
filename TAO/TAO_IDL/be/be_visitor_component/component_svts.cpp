@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    component_svts.cpp
- *
- *  Visitor generating code for Components in the templated servant source.
- *
+ *  @file component_svts.cpp
+ *  @brief Visitor generating code for Components in the templated servant source.
  *  @author Marcel Smit
  */
-//=============================================================================
 
 #include "component.h"
 

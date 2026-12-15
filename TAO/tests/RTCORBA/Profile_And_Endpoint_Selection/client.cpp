@@ -1,15 +1,8 @@
-
-//=============================================================================
 /**
- *  @file     client.cpp
- *
- *   This is a client implementation.
- *
+ *  @file client.cpp
+ *   @brief This is a client implementation.
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
-
 #include "ace/Get_Opt.h"
 #include "ace/Task.h"
 #include "tao/ORB_Core.h"

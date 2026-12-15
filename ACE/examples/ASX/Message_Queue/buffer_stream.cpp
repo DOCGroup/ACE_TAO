@@ -24,9 +24,11 @@ using MT_Stream = ACE_Stream<ACE_MT_SYNCH>;
 using MT_Module = ACE_Module<ACE_MT_SYNCH>;
 using MT_Task = ACE_Task<ACE_MT_SYNCH>;
 
+/**
+ * @class Common_Task
+ * @brief Provides methods shared by the producer and consumer tasks.
+ */
 class Common_Task : public MT_Task
-  // = TITLE
-  //   Methods that are common to the producer and consumer.
 {
 public:
   Common_Task () {}
@@ -38,8 +40,7 @@ public:
   //FUZZ: enable check_for_lack_ACE_OS
 };
 
-// Define the Producer interface.
-
+/// Reads standard input and passes messages to the consumer.
 class Producer : public Common_Task
 {
 public:
@@ -49,9 +50,11 @@ public:
   int svc () override;
 };
 
+/**
+ * @class Consumer
+ * @brief Queues output from the producer and writes it to standard output.
+ */
 class Consumer : public Common_Task
-  // = TITLE
-  //    Define the Consumer interface.
 {
 public:
   Consumer () {}
@@ -68,6 +71,10 @@ private:
   ACE_Time_Value timeout_;
 };
 
+/**
+ * @class Filter
+ * @brief Prepends a line number to each input line.
+ */
 class Filter : public MT_Task
   // = TITLE
   //    Defines a Filter that prepends a line number in front of each

@@ -207,7 +207,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       return 1;
     }
 
-
     // Activate the root POA.
     //
     CORBA::Object_var obj (
@@ -218,7 +217,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     PortableServer::POAManager_var poa_manager (root_poa->the_POAManager ());
 
     poa_manager->activate ();
-
 
     // Initialize Notification Service.
     //
@@ -244,7 +242,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                   "Unable to create channel factory\n"));
       return 1;
     }
-
 
     // Create the channel.
     //

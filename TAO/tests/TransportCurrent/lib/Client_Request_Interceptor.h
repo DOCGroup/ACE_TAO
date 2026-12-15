@@ -1,13 +1,11 @@
-//=============================================================================
 /**
  * @file Client_Request_Interceptor.h
  *
- * Implementation header for the client request interceptor for the
+ * @brief Implementation header for the client request interceptor for the
  * Transport::Current test.
  *
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #ifndef CLIENT_REQUEST_INTERCEPTOR_H
 #define CLIENT_REQUEST_INTERCEPTOR_H
@@ -30,7 +28,6 @@ namespace Test
   /// A metod doing the actual testing, so we could change it for the
   /// different traits implementations
   using TEST = int (*) (CORBA::ORB_ptr);
-
 
   /**
    * @class Client_Request_Interceptor

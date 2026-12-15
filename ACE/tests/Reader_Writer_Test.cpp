@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    Reader_Writer_Test.cpp
+ *  @file Reader_Writer_Test.cpp
  *
- *    This test program verifies the functionality of the ACE_OS
+ *    @brief This test program verifies the functionality of the ACE_OS
  *    implementation of readers/writer locks on Win32 and Posix
  *    pthreads.
  *
  *  @author Prashant Jain <pjain@cs.wustl.edu> and Doug C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #include "test_config.h"
 #include "ace/Thread.h"

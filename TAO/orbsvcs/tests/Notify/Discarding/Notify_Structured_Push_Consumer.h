@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file   Notify_Structured_Push_Consumer.h
- *
- * A structured push consumer implementation.
- *
+ *  @file Notify_Structured_Push_Consumer.h
+ * @brief A structured push consumer implementation.
  *  @author Chad Elliott <elliott_c@ociweb.com>
  */
-//=============================================================================
 
 #ifndef TAO_NOTIFY_STRUCTURED_PUSH_CONSUMER_H
 #define TAO_NOTIFY_STRUCTURED_PUSH_CONSUMER_H

@@ -1,6 +1,5 @@
 /**
  * @file Peer_Base.h
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 
@@ -26,7 +25,6 @@ class TAO_RTEC_Perf_Export Peer_Base
  : public virtual POA_Federated_Test::Peer
 {
 public:
-  /// Constructor
   Peer_Base (CORBA::ORB_ptr orb,
              RTServer_Setup &rtserver_setup);
 

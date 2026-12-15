@@ -1,8 +1,6 @@
 /**
- *  @file    os_fenv.h
- *
- *  floating-point environment
- *
+ *  @file os_fenv.h
+ *  @brief floating-point environment
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

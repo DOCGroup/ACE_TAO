@@ -1,15 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    udp_test.cpp
- *
- *  Measures UDP round-trip performance.
- *
+ *  @file udp_test.cpp
+ *  @brief Measures UDP round-trip performance.
  *  @author Fred Kuhns and David L. Levine
  */
-//=============================================================================
-
-
 #include "ace/OS_main.h"
 #include "ace/Reactor.h"
 #include "ace/SOCK_Dgram.h"

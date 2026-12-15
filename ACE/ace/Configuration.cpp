@@ -1947,7 +1947,6 @@ ACE_Configuration_Heap::get_integer_value (ACE_Configuration_Section_Key const& 
       return -1;    // section does not exist
     }
 
-
   // See if it exists first
   ACE_Configuration_ExtId VExtId (t_name);
   ACE_Configuration_Value_IntId VIntId;

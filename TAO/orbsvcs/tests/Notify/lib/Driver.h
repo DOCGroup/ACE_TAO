@@ -1,6 +1,5 @@
 /**
  *  @file Driver.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -47,7 +46,6 @@ private:
   TAO_Notify_Tests_Command_Builder* cmd_builder_;
 };
 
-
 /**
  * Run a server thread
  *
@@ -57,7 +55,6 @@ class TAO_Notify_Tests_ORB_Run_Worker : public ACE_Task_Base
 {
 public:
   TAO_Notify_Tests_ORB_Run_Worker ();
-  // ctor
 
   void orb (CORBA::ORB_ptr orb);
 
@@ -75,7 +72,6 @@ private:
   ACE_Time_Value run_period_;
 };
 
-
 /**
  * @class TAO_Notify_Tests_Driver
  *
@@ -86,7 +82,6 @@ class TAO_NOTIFY_TEST_Export TAO_Notify_Tests_Driver : public TAO_Notify_Tests_D
 public:
   TAO_Notify_Tests_Driver ();
 
-  /// Destructor
   ~TAO_Notify_Tests_Driver ();
 
   /// Init

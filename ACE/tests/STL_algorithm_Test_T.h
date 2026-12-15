@@ -1,8 +1,6 @@
 /**
- *  @file    STL_algorithm_Test_T.h
- *
- *  Test ACE containers compatibility with STL @a algorithm header.
- *
+ *  @file STL_algorithm_Test_T.h
+ *  @brief Test ACE containers compatibility with STL @a algorithm header.
  *  @author  James H. Hill <j.hill@vanderbilt.edu>
  */
 

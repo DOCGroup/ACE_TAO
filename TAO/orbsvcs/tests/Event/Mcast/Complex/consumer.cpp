@@ -8,7 +8,6 @@ class EC_Consumer:
   public POA_RtecEventComm::PushConsumer
 {
 public:
-  /// Constructor.
   EC_Consumer (CORBA::ORB_var orb,
                RtecEventChannelAdmin::EventChannel_var ec);
 

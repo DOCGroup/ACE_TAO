@@ -55,8 +55,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-/*****************************************************/
-
 /**
  * Run a server thread
  *
@@ -75,8 +73,6 @@ private:
   /// The orb
   CORBA::ORB_var orb_;
 };
-
-/*****************************************************/
 
 /**
  * Run a client thread
@@ -109,7 +105,6 @@ private:
   TAO_SYNCH_MUTEX mutex_;
 };
 
-/***************************************************/
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
@@ -200,8 +195,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-// ****************************************************************
-
 Worker::Worker (CORBA::ORB_ptr orb)
   :  orb_ (CORBA::ORB::_duplicate (orb))
 {
@@ -220,8 +213,6 @@ Worker::svc ()
     }
   return 0;
 }
-
-// ****************************************************************
 
 SelfClient::SelfClient (CORBA::ORB_ptr orb, Simple_Server_ptr server,
                 int niterations)

@@ -1,7 +1,7 @@
 /**
- *  @file    Multithreading.cpp
+ *  @file Multithreading.cpp
  *
- *  This application tests multiple threads simultaneously calling
+ *  @brief This application tests multiple threads simultaneously calling
  *  Reactor::handle_events(). It also shows how different threads
  *  can update the state of Reactor by registering and removing
  *  Event_Handlers.
@@ -76,7 +76,6 @@ parse_args (int argc, ACE_TCHAR **argv)
 class Task_Handler : public ACE_Task<ACE_NULL_SYNCH>
 {
 public:
-  /// Constructor.
   Task_Handler (size_t number_of_handles,
                 size_t concurrent_threads);
 

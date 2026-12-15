@@ -1,8 +1,6 @@
 /**
- *  @file    AttributeDef_i.h
- *
- *  AttributeDef servant class.
- *
+ *  @file AttributeDef_i.h
+ *  @brief AttributeDef servant class.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
 

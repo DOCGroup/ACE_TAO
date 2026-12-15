@@ -1,15 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Reactor_Fairness_Test.h
+ *  @file Reactor_Fairness_Test.h
  *
- *  This file includes template class definitions for the
+ *  @brief This file includes template class definitions for the
  *  Reactor_Fairness_Test.cpp program.
  *
  *  @author Steve Huston <shuston@riverace.com>
  */
-//=============================================================================
-
 
 #ifndef ACE_TESTS_REACTOR_FAIRNESS_TEST_H
 #define ACE_TESTS_REACTOR_FAIRNESS_TEST_H

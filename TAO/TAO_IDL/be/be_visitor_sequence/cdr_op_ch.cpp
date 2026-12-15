@@ -1,20 +1,15 @@
-
-//=============================================================================
 /**
- *  @file    cdr_op_ch.cpp
+ *  @file cdr_op_ch.cpp
  *
- *  Visitor generating code for CDR operators for sequences. This uses
+ *  @brief Visitor generating code for CDR operators for sequences. This uses
  *  compiled marshaling.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "sequence.h"
 
-// ***************************************************************************
 // Sequence visitor for generating CDR operator declarations in the client header
-// ***************************************************************************
 
 be_visitor_sequence_cdr_op_ch::be_visitor_sequence_cdr_op_ch (
     be_visitor_context *ctx

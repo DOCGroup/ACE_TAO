@@ -11,11 +11,9 @@
 class JAWS_IO;
 class JAWS_Event_Completer;
 
-
+/// I/O interface for the implementation classes on the right-hand side of
+/// the Bridge pattern.
 class JAWS_Export JAWS_IO_Impl
-// = TITLE
-//     IO inteface for the implementation classes on the RHS of the
-//     Bridge Pattern.
 {
 public:
   virtual ~JAWS_IO_Impl () {}

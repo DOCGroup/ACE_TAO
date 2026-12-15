@@ -1,14 +1,12 @@
-// ============================================================================
 /**
  *  @file Proactor_File_Test.cpp
  *
- *  This program illustrates how the ACE_Proactor can be used to
+ *  @brief This program illustrates how the ACE_Proactor can be used to
  *  implement an application that does asynchronous file IO
  *  operations.
  *
  *  @author Martin Corino <mcorino@remedy.nl>
  */
-// ============================================================================
 
 #include "test_config.h"
 
@@ -37,7 +35,6 @@
 #include "ace/Proactor.h"
 #include "ace/Asynch_Connector.h"
 #include "ace/Time_Value.h"
-
 
 // How long are our fake serial I/O frames?
 #define FILE_FRAME_SIZE 16

@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file  struct_typecode.cpp
- *
- *  Structure TypeCode generation visitor.
- *
+ *  @file struct_typecode.cpp
+ *  @brief Structure TypeCode generation visitor.
  *  @author  Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #include "typecode.h"
 

@@ -337,7 +337,6 @@ Session::dump ()
     delete strm;
 }
 
-
 // iterate over the collection of host processes to associate peer
 // processes via endpoints.
 void

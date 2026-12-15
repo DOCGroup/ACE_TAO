@@ -1,7 +1,7 @@
 /**
- *  @file   RT_Invocation_Endpoint_Selectors.h
+ *  @file RT_Invocation_Endpoint_Selectors.h
  *
- * Strategies for selecting profile/endpoint from an IOR for making an
+ * @brief Strategies for selecting profile/endpoint from an IOR for making an
  * invocation.
  *
  *  @author Priyanka Gontla <pgontla@ece.uci.edu>

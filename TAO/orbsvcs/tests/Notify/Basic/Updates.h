@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file   Updates.h
+ *  @file Updates.h
  *
- * Test to check if @c offer_change() and @c subscription_change() messages are
+ * @brief Test to check if @c offer_change() and @c subscription_change() messages are
  * received correctly.
  *
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef NOTIFY_TESTS_UPDATES_H
 #define NOTIFY_TESTS_UPDATES_H
@@ -38,8 +35,6 @@ protected:
   Updates * test_client_;
 };
 
-/***************************************************************************/
-
 class Updates_StructuredPushSupplier : public TAO_Notify_Tests_StructuredPushSupplier
 {
 public:
@@ -57,8 +52,6 @@ public:
 protected:
   Updates* test_client_;
 };
-
-/***************************************************************************/
 
 class Updates : public Notify_Test_Client
 {
@@ -105,7 +98,7 @@ protected:
   int added_count_;
 
   /// Count of removed updates received
-  /// Check if these are equal to <update_count_> at the end of the test.
+  /// Check at the end of the test that this equals @c update_count_.
   int removed_count_;
 
   /// The one channel that we create using the factory.
@@ -127,8 +120,6 @@ private:
   friend class Updates_StructuredPushSupplier;
   friend class Updates_StructuredPushConsumer;
 };
-
-/***************************************************************************/
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

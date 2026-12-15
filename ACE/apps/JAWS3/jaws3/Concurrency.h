@@ -23,7 +23,6 @@ public:
   int svc () override;
 };
 
-
 // Include the templates here.
 #include "jaws3/Concurrency_T.h"
 

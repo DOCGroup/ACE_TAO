@@ -1,6 +1,4 @@
-/*
- * A RecordingDevice that listens to a socket and collects text.
- */
+/// A RecordingDevice that listens to a socket and collects text.
 
 #ifndef RECORDING_DEVICE_TEXT_H
 #define RECORDING_DEVICE_TEXT_H

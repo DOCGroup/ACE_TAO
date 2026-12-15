@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    be_global.h
- *
- *  Header file for class containing compiler back end global data.
- *
+ *  @file be_global.h
+ *  @brief Header file for class containing compiler back end global data.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef _BE_GLOBAL_H
 #define _BE_GLOBAL_H

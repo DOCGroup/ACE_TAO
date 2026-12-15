@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    bd_short_seq.h
- *
- *   Tests bounded short sequence
- *
+ *  @file bd_short_seq.h
+ *   @brief Tests bounded short sequence
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #ifndef PARAM_TEST_BOUNDED_SHORT_SEQUENCE_H
 #define PARAM_TEST_BOUNDED_SHORT_SEQUENCE_H
@@ -20,7 +14,6 @@
 class Test_Bounded_Short_Sequence
 {
 public:
-  /// ctor
   Test_Bounded_Short_Sequence ();
 
   /// dtor

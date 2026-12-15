@@ -1,6 +1,5 @@
 /**
- *  @file   EC_Timeout_Generator.h
- *
+ *  @file EC_Timeout_Generator.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  *
  * Based on previous work by Tim Harrison (harrison@cs.wustl.edu) and
@@ -62,8 +61,6 @@ public:
   virtual int cancel_timer (TAO_EC_QOS_Info const& info,
                             int id) = 0;
 };
-
-// ****************************************************************
 
 /**
  * @class TAO_EC_Timeout_Adapter

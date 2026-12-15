@@ -20,6 +20,7 @@ public:
   HTTP_Response ();
   ~HTTP_Response () override;
 
+  /// Return the parsed response line.
   Parse_HTTP_Response *response_line ();
   // Returns the parsed response line.
 

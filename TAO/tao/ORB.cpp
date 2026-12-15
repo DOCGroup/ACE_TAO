@@ -913,8 +913,6 @@ CORBA::ORB::resolve_initial_references (char const *name,
     }
 #endif
 
-  // -----------------------------------------------------------------
-
   if (CORBA::is_nil (result.in ()))
     {
       // Search the object reference table.  This search must occur before
@@ -925,8 +923,6 @@ CORBA::ORB::resolve_initial_references (char const *name,
 
   if (!CORBA::is_nil (result.in ()))
     return result._retn ();
-
-  // -----------------------------------------------------------------
 
   // Check ORBInitRef options.
 

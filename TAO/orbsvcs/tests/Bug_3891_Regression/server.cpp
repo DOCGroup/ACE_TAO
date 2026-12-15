@@ -44,6 +44,7 @@ int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 
       Hello *hello_impl = nullptr;
       ACE_NEW_RETURN (hello_impl, Hello, 1);
+      // ServantBase_var adopts the initial reference returned by ACE_NEW_RETURN.
       PortableServer::ServantBase_var owner_transfer (hello_impl);
 
       PortableServer::ObjectId_var id =

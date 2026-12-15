@@ -1,11 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    Basic_Stats.h
- *
+ *  @file Basic_Stats.h
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
-//=============================================================================
 
 #ifndef ACE_BASIC_STATS_H
 #define ACE_BASIC_STATS_H

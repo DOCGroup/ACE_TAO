@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    ClientApp.h
- *
+ *  @file ClientApp.h
  *  @author  Tim Bradley <bradley_t@ociweb.com>
  */
-//=============================================================================
 #ifndef CLIENTAPP_H
 #define CLIENTAPP_H
 

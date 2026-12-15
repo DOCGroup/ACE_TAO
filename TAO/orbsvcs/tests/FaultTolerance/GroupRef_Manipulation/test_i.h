@@ -1,10 +1,7 @@
-//=============================================================================
 /**
  * @file test_i.h
- *
  * @author Balachandran Natarajan <bala@dre.vanderbilt.edu>
  */
-//=============================================================================
 #ifndef TEST_I_H
 #define TEST_I_H
 
@@ -20,7 +17,6 @@
 class test_i : public virtual POA_ForwardRequestTest::test
 {
 public:
-  /// Constructor.
   test_i (CORBA::Short num,
           CORBA::ORB_ptr orb);
 

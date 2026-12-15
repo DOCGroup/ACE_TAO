@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- * @file    test_i.h
+ * @file test_i.h
  *
- * Implementation header for the "test" IDL interface for the
+ * @brief Implementation header for the "test" IDL interface for the
  * PortableInterceptor::Current test.
  *
  * @author  Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #ifndef TEST_I_H
 #define TEST_I_H
@@ -27,7 +25,6 @@
 class test_i : public virtual POA_PICurrentTest::test
 {
 public:
-  /// Constructor.
   test_i (PortableInterceptor::Current_ptr current,
           PortableInterceptor::SlotId id,
           CORBA::ORB_ptr orb);

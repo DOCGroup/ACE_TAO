@@ -74,8 +74,6 @@ ACE_Object_Manager_Base::shutting_down_i ()
   return object_manager_state_ > OBJ_MAN_INITIALIZED;
 }
 
-/*****************************************************************************/
-
 extern "C"
 void
 ACE_OS_Object_Manager_Internal_Exit_Hook ()
@@ -451,8 +449,6 @@ ACE_OS_Object_Manager::shutting_down ()
     ? instance_->shutting_down_i ()
     : true;
 }
-
-/*****************************************************************************/
 
 #if !defined (ACE_HAS_NONSTATIC_OBJECT_MANAGER)
 /**

@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file    Policy_Verifier.h
+ *  @file Policy_Verifier.h
  *
- *   This class verifies that the policy are correctly embedded
+ *   @brief This class verifies that the policy are correctly embedded
  *   in the IOR.
  *
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef POLICY_VERIFIER_H_
 #define POLICY_VERIFIER_H_

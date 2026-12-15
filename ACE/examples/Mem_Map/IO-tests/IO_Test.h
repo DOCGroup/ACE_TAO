@@ -1,4 +1,4 @@
-/* Class hierarchy for the File I/O tests. */
+/// Class hierarchy for the file I/O tests.
 
 #include "ace/Profile_Timer.h"
 
@@ -15,7 +15,6 @@ public:
   IO_Test (char const *name,
            ACE_Profile_Timer &tm);
 
-  // Destructor.
   virtual ~IO_Test ();
 
   // Return the name of the test

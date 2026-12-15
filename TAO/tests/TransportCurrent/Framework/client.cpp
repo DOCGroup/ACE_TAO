@@ -61,7 +61,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 /// A helper class to encapsulate a task
 
 class Worker : public ACE_Task_Base
@@ -81,9 +80,6 @@ private:
   int use_dii_too_;
 };
 
-
-/// Ctor
-
 Worker::Worker (Test::Transport::CurrentTest_ptr server,
                 int niterations,
                 int use_dii_too)
@@ -92,7 +88,6 @@ Worker::Worker (Test::Transport::CurrentTest_ptr server,
   , use_dii_too_ (use_dii_too)
 {
 }
-
 
 /// Test referencing the TC data *inside* the context of a client-side
 /// interceptor
@@ -139,7 +134,6 @@ Worker::svc ()
     }
   return 0;
 }
-
 
 /// The main driver
 int

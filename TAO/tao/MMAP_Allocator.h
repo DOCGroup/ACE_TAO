@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    MMAP_Allocator.h
- *
+ *  @file MMAP_Allocator.h
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TAO_MMAP_ALLOCATOR_H
 #define TAO_MMAP_ALLOCATOR_H

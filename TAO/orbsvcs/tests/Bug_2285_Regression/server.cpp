@@ -57,7 +57,6 @@ make_iogr (char const* domain_id, CORBA::ULongLong group_id, CORBA::ULong group_
   ft_tag_component.component_version.minor = (CORBA::Octet) 0;
 
   // Domain id
-  //const char *id = "iogr_testing";
   ft_tag_component.group_domain_id = domain_id;
 
   // Object group id
@@ -94,6 +93,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (temp_initializer,
                       Server_ORBInitializer,
                       -1);  // No exceptions yet!
+      // The ORBInitializer_var adopts the ACE_NEW_RETURN allocation.
       PortableInterceptor::ORBInitializer_var orb_initializer =
         temp_initializer;
 
@@ -145,6 +145,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (hello_impl,
                       Hello (orb.in (), Test::Hello::_nil ()),
                       1);
+      // ServantBase_var adopts the initial reference returned by ACE_NEW_RETURN.
       PortableServer::ServantBase_var owner (hello_impl);
 
       PortableServer::ObjectId_var server_id =

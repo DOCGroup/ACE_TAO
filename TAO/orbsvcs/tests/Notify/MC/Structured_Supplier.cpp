@@ -7,18 +7,14 @@
 #include "Notify_StructuredPushSupplier.h"
 #include "Notify_Test_Client.h"
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
 static TAO_Notify_Tests_StructuredPushSupplier* supplier_1 = 0;
 static int max_events = 2000;
 static ACE_TCHAR const *ior_output_file = ACE_TEXT ("supplier.ior");
 static ACE_TCHAR const *ior = ACE_TEXT ("file://test_monitor.ior");
 
-// ******************************************************************
 // Subroutine Section
-// ******************************************************************
 
 class Supplier_Client : public Notify_Test_Client
 {
@@ -119,11 +115,6 @@ create_suppliers (CosNotifyChannelAdmin::SupplierAdmin_ptr admin,
 
   supplier_1->offer_change (added, removed);
 }
-
-
-// ******************************************************************
-// Main Section
-// ******************************************************************
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

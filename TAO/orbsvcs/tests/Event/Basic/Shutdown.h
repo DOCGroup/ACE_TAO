@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   Shutdown.h
- *
+ *  @file Shutdown.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef EC_SHUTDOWN_H
 #define EC_SHUTDOWN_H
@@ -28,7 +24,6 @@
 class EC_Shutdown : public EC_Driver
 {
 public:
-  /// Constructor
   EC_Shutdown ();
 
   // = The EC_Driver methods

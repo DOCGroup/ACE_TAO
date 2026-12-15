@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file     Callback_Handler.h
+ *  @file Callback_Handler.h
  *
- *   Header file for the Web_Server::AMI_CallbackHandler
+ *   @brief Header file for the Web_Server::AMI_CallbackHandler
  *   implementation.
  *
  *  @author  Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef CALLBACK_HANDLER_H
 #define CALLBACK_HANDLER_H
@@ -56,12 +53,7 @@ public:
 
   void next_chunk_excep (::Messaging::ExceptionHolder *) override;
 
-  /**
-   * Activate and run this Reply Handler.  The contents (not the
-   * pointer itself) of the <request_count> parameter will be
-   * incremented when file retrieval begins, and decremented when file
-   * retrieval completes.
-   */
+  /// Activate this Reply Handler and begin sending file chunks asynchronously.
   void run ();
 
 private:

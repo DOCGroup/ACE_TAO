@@ -1,10 +1,7 @@
-// ===================================================================
 /**
- *  @file   Connector_Impl.h
- *
+ *  @file Connector_Impl.h
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-// ===================================================================
 
 #ifndef TAO_CONNECTOR_IMPL_H
 #define TAO_CONNECTOR_IMPL_H
@@ -53,7 +50,6 @@ private:
   /// Pointer to the ORB_Core on which we are activated
   TAO_ORB_Core * const orb_core_;
 };
-
 
 /**
  * @class TAO_Connect_Concurrency_Strategy

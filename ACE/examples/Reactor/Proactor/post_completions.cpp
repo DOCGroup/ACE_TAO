@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file     post_completions.cpp
+ *  @file post_completions.cpp
  *
- *  This program demonstrates how to post fake completions to The
+ *  @brief This program demonstrates how to post fake completions to The
  *  Proactor. It also shows the how to specify the particular
  *  real-time signals to post completions. The Real-time signal
  *  based completion strategy is implemented with
@@ -21,8 +20,6 @@
  *
  *  @author  Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/OS_NS_unistd.h"
 #include "ace/OS_main.h"
@@ -129,7 +126,6 @@ class My_Task: public ACE_Task <ACE_NULL_SYNCH>
 public:
   My_Task () = default;
 
-  /// Destructor.
   ~My_Task () override = default;
 
   //FUZZ: disable check_for_lack_ACE_OS

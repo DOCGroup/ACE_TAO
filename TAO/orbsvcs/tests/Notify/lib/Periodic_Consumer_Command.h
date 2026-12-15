@@ -1,6 +1,5 @@
 /**
  *  @file Periodic_Consumer_Command.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -28,10 +27,8 @@ class TAO_Notify_Tests_Periodic_Consumer;
 class TAO_NOTIFY_TEST_Export TAO_Notify_Tests_Periodic_Consumer_Command : public TAO_Notify_Tests_Command
 {
 public:
-  /// Constructor
   TAO_Notify_Tests_Periodic_Consumer_Command ();
 
-  /// Destructor
   ~TAO_Notify_Tests_Periodic_Consumer_Command ();
 
   /// Parse args and populate options.

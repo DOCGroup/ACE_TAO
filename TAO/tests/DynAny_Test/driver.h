@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    driver.h
- *
- *  Header file for the driver program.
- *
+ *  @file driver.h
+ *  @brief Header file for the driver program.
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #if !defined (DRIVER_H)
 #define DRIVER_H

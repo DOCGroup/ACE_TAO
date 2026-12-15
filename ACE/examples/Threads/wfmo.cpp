@@ -68,9 +68,8 @@ WFMO_Test::svc ()
         }
 
       // semaphore_count_ will be displayed by the "main" thread.
-      // It's value must be 2.  Note that although this is a shared
-      // resource it's not protected via a mutex because the ++
-      // operation on Intel is atomic.
+      // It's value must be 2. The atomic counter protects this shared
+      // resource without a separate mutex.
 
       semaphore_count_++;
       ACE_DEBUG ((LM_DEBUG,

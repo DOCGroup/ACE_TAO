@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file   Notify_SequencePushSupplier.h
+ *  @file Notify_SequencePushSupplier.h
  *
- * This class is to be used by clients of the Notification Service
+ * @brief This class is to be used by clients of the Notification Service
  * to implement Sequence Push Suppliers.
  *
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_NOTIFY_SEQUENCEPUSHSUPPLIER_H
 #define TAO_NOTIFY_SEQUENCEPUSHSUPPLIER_H

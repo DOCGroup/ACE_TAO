@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file   test_i.h
- *
+ *  @file test_i.h
  *  @author Carlos O'Ryan
  */
-//=============================================================================
-
 
 #ifndef TAO_OCTETSEQ_TEST_I_H
 #define TAO_OCTETSEQ_TEST_I_H
@@ -21,7 +16,6 @@
 class Database_i : public POA_Test::Database
 {
 public:
-  /// ctor
   Database_i (CORBA::ORB_ptr orb,
               Test::Index max_range);
 

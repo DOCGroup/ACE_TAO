@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file   Profile.h
- *
+ *  @file Profile.h
  *  @author Fred Kuhns <fredk@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_PROFILE_H
 #define TAO_PROFILE_H
@@ -204,7 +201,6 @@ public:
    */
   virtual TAO_Endpoint *endpoint () = 0;
 
-
   /**
    * Return a pointer to this profile's endpoint.  If the most derived
    * profile type uses an endpoint that is a type that does not derive
@@ -382,7 +378,7 @@ private:
   /// A lock that protects creation of the tagged profile
   TAO_SYNCH_MUTEX tagged_profile_lock_;
 
-  /// Having (tagged_profile_ != 0) doesn't mean yet that
+  /// Having a non-null tagged_profile_ doesn't mean yet that
   /// tagged_profile_ building is finished.
   bool tagged_profile_created_;
 };

@@ -1,13 +1,9 @@
-//=============================================================================
 /**
- *  @file    Util_Thread.h
- *
+ *  @file Util_Thread.h
  *  @author Andy Gokhale
  *  @author Sumedh Mungee
  *  @author Sergio Flores-Gaitan and Nagarajan Surendran.
  */
-//=============================================================================
-
 
 #ifndef UTIL_THREAD_H
 #define UTIL_THREAD_H
@@ -22,7 +18,6 @@
 class Util_Thread : public ACE_Task<ACE_NULL_SYNCH>
 {
 public:
-  /// Constructor.
   Util_Thread (Task_State *,
                ACE_Thread_Manager *thr_mgr);
 

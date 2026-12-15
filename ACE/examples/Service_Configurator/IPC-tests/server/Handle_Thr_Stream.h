@@ -13,6 +13,9 @@
 #if defined (ACE_HAS_THREADS)
 
 template <class SVC_HANDLER, ACE_PEER_ACCEPTOR_1>
+/**
+ * @brief Creates SVC_HANDLER objects and runs them with ACE_Thread_Strategy.
+ */
 class Handle_Thr_Acceptor : public ACE_Strategy_Acceptor<SVC_HANDLER, ACE_PEER_ACCEPTOR_2>
   // = TITLE
   //   This factory creates new <SVC_HANDLERS> and runs them with the
@@ -28,21 +31,22 @@ public:
   int fini () override;
 
 private:
+  /// Thread manager.
   ACE_Thread_Manager thr_mgr_;
-  // Thread manager.
 
+  /// Threading strategy.
   ACE_Thread_Strategy<SVC_HANDLER> thr_strategy_;
-  // Threading strategy.
 
   int thr_flags_;
   // Threading flags.
 };
 
 template <ACE_PEER_STREAM_1>
+/**
+ * @brief Interacts with clients on separate threads and handles remote
+ * TCP/IP connections.
+ */
 class CLI_Stream : public ACE_Svc_Handler<ACE_PEER_STREAM_2, ACE_MT_SYNCH>
-  // = TITLE
-  //   This class interacts with the client, running in a separate
-  //   thread and handles connections from remote TCP/IP connections.
 {
 public:
   CLI_Stream (ACE_Thread_Manager * = 0);

@@ -1,6 +1,5 @@
 /**
  * @file EC_Destroyer.h
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 

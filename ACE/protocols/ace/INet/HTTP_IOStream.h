@@ -1,6 +1,5 @@
 /**
  * @file HTTP_IOStream.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 
@@ -64,7 +63,6 @@ namespace ACE
               std::iostream & stream_;
               policy_type * policy_;
           };
-
 
         /**
         * @class ACE_HTTP_IOS

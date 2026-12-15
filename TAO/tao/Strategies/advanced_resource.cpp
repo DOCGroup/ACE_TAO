@@ -107,7 +107,6 @@ TAO_Advanced_Resource_Factory::init (int argc, ACE_TCHAR **argv)
     }
   this->options_processed_ = 1;
 
-
   // If the default resource factory exists, then disable it.
   // This causes any directives for the "Resource_Factory" to
   // report warnings.
@@ -650,9 +649,6 @@ TAO_Advanced_Resource_Factory::report_unsupported_error (ACE_TCHAR const *option
                  option_name));
 }
 
-
-// ****************************************************************
-
 ACE_STATIC_SVC_DEFINE (TAO_Advanced_Resource_Factory,
                        ACE_TEXT ("Advanced_Resource_Factory"),
                        ACE_SVC_OBJ_T,
@@ -661,5 +657,4 @@ ACE_STATIC_SVC_DEFINE (TAO_Advanced_Resource_Factory,
                        0)
 ACE_FACTORY_DEFINE (TAO_Strategies, TAO_Advanced_Resource_Factory)
 
-// ****************************************************************
 TAO_END_VERSIONED_NAMESPACE_DECL

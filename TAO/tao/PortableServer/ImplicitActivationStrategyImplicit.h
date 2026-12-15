@@ -1,6 +1,5 @@
 /**
  *  @file ImplicitActivationStrategyImplicit.h
- *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 #ifndef TAO_IMPLICITACTIVATIONSTRATEGYIMPLICIT_H

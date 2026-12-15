@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file    Codeset_IBM1047.h
+ *  @file Codeset_IBM1047.h
  *
- *  Declares the arrays required to convert between ISO8859 (aka
+ *  @brief Declares the arrays required to convert between ISO8859 (aka
  *  Latin/1) and IBM1047 (aka EBCDIC).
  *
  *  @author Jim Rogers (jrogers@viasoft.com)
  */
-//=============================================================================
-
 
 #ifndef ACE_CODESET_IMB1047_H
 #define ACE_CODESET_IMB1047_H
@@ -25,8 +22,6 @@
 #include "ace/CDR_Stream.h"
 
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
-
-// ****************************************************************
 
 /**
  * @class ACE_IBM1047_ISO8859
@@ -85,7 +80,6 @@ public:
 class ACE_Export ACE_ISO8859_IBM1047 : public ACE_Char_Codeset_Translator
 {
 public:
-  /// A do nothing constructor.
   ACE_ISO8859_IBM1047 () = default;
 
   /// Virtual destruction

@@ -1,11 +1,9 @@
 /**
- *  @file   Default_Constants.h
- *
+ *  @file Default_Constants.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Jesper S. M|ller<stophph@diku.dk>
  *  @author and a cast of thousands...
- *
- *  This one is split from the famous OS.h
+ *  @brief This one is split from the famous OS.h
  */
 
 #ifndef ACE_DEFAULT_CONSTANTS_H

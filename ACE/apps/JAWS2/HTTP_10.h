@@ -51,6 +51,7 @@ private:
 
 // Helpers
 
+/// Static functions to enhance the lives of HTTP programmers everywhere.
 class JAWS_HTTP_10_Helper
 // Static functions to enhance the lives of HTTP programmers everywhere.
 {

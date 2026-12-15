@@ -1,11 +1,8 @@
-//==========================================================================
 /**
- *  @file    Dynamic.h
- *
+ *  @file Dynamic.h
  *  @author Doug Schmidt
  *  @author Irfan Pyarali.
  */
-//==========================================================================
 
 #ifndef ACE_DYNAMIC_H
 #define ACE_DYNAMIC_H

@@ -11,18 +11,14 @@
 #include "ace/OS_NS_errno.h"
 #include "ace/OS_NS_unistd.h"
 
+/// Runs client threads and collects their throughput statistics.
 class Client : public ACE_Task_Base
 {
-  // = TITLE
-  //   Run the client thread
-  //
-  // = DESCRIPTION
-  //   Use the ACE_Task_Base class to run the client threads.
-  //
 public:
   Client ();
   // ctor
 
+  /// Sets the test attributes.
   void set (Test_ptr server,
             int niterations,
             int id,
@@ -35,7 +31,6 @@ public:
 
   /// Outputs the accumulated statistics.
   void dump_stats (const ACE_TCHAR* msg, ACE_High_Res_Timer::global_scale_factor_type gsf);
-  // Output the accumulated statistics.
 
   // = The ACE_Task_Base methods....
   int svc () override;
@@ -43,6 +38,7 @@ public:
 private:
   CORBA::ORB_ptr orb_;
 
+  /// Server reference used for invocations.
   Test_var server_;
 
   /// Number of iterations for this client thread.
@@ -58,8 +54,6 @@ private:
   ACE_Barrier *before_connection_;
   ACE_Barrier *after_connection_;
 };
-
-// ****************************************************************
 
 const ACE_TCHAR *ior = ACE_TEXT("file://test.ior");
 int nthreads = 0;
@@ -227,8 +221,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
   return 0;
 }
-
-// ****************************************************************
 
 Client::Client ()
 {

@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file   test_i.h
- *
+ *  @file test_i.h
  *  @author Carlos O'Ryan
  */
-//=============================================================================
-
 
 #ifndef TAO_FAILURE_TEST_I_H
 #define TAO_FAILURE_TEST_I_H
@@ -17,13 +12,6 @@
 class Callback_i
   : public virtual POA_Callback
 {
-  // = TITLE
-  //   A callback object to shutdown the "client"
-  //
-  // = DESCRIPTION
-  //   To test that the server can tolerate client crashes the server
-  //   receives a callback object.
-  //
 public:
   /// ctor
   Callback_i (CORBA::ORB_ptr orb);
@@ -49,7 +37,8 @@ public:
   /// ctor
   Simple_Server_i (CORBA::ORB_ptr orb);
 
-  // = The Simple_Server methods.
+  /// @name Simple_Server operations
+  /// @{
   CORBA::Long test_method (CORBA::Boolean do_callback,
                            CORBA::Boolean is_clean,
                            Callback_ptr callback) override;
@@ -57,6 +46,7 @@ public:
   void shutdown_now (CORBA::Boolean is_clean) override;
 
   void shutdown () override;
+  /// @}
 
 private:
   /// The ORB
@@ -73,11 +63,11 @@ private:
 class Middle_i : public virtual POA_Simple_Server
 {
 public:
-  /// ctor
   Middle_i (CORBA::ORB_ptr orb,
             Simple_Server_ptr server);
 
-  // = The Simple_Server methods.
+  /// @name Simple_Server operations
+  /// @{
   CORBA::Long test_method (CORBA::Boolean do_callback,
                            CORBA::Boolean is_clean,
                            Callback_ptr callback) override;
@@ -85,6 +75,7 @@ public:
   void shutdown_now (CORBA::Boolean is_clean) override;
 
   void shutdown () override;
+  /// @}
 
 private:
   /// The ORB

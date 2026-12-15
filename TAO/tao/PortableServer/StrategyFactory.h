@@ -1,11 +1,7 @@
-//=============================================================================
 /**
  *  @file StrategyFactory.h
- *
  *  @author  Johnny Willemsen  <jwillemsen@remedy.nl>
  */
-//=============================================================================
-
 #ifndef TAO_PORTABLESERVER_STRATEGYFACTORY_H
 #define TAO_PORTABLESERVER_STRATEGYFACTORY_H
 

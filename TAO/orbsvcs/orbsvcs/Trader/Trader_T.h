@@ -1,13 +1,9 @@
-//=============================================================================
 /**
  * @file Trader_T.h
- *
  * @author Marina Spivak <marina@cs.wustl.edu>
  * @author Seth Widoff <sbw1@cs.wustl.edu>
  * @author Irfan Pyarali <irfan@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_TRADER_H
 #define TAO_TRADER_H
@@ -18,9 +14,7 @@
 #include "ace/Containers.h"
 #include "ace/Lock_Adapter_T.h"
 
-// *************************************************************
 // TAO_Trader
-// *************************************************************
 
 #if defined(_MSC_VER)
 #pragma warning(push)
@@ -67,7 +61,6 @@ public:
    */
   TAO_Trader (Trader_Components components = LOOKUP);
 
-  /// Destructor.
   ~TAO_Trader () override;
 
   /// Accessor for the structure with all the service offers.
@@ -96,9 +89,7 @@ private:
   TAO_Trader& operator= (TAO_Trader&&) = delete;
 };
 
-  // *************************************************************
   // Template Attribute Classes
-  // *************************************************************
 
 template <class IF>
 class TAO_Trader_Components :
@@ -107,7 +98,8 @@ class TAO_Trader_Components :
 public:
   TAO_Trader_Components (TAO_Trading_Components_i const& comps);
 
-  // = CosTrading::TraderComponents methods.
+  /// @name CosTrading::TraderComponents operations
+  /// @{
   /// Returns an object reference to the Lookup interface of the trader.
   /// Returns nil if the trader does not support Lookup interface.
   CosTrading::Lookup_ptr lookup_if () override;
@@ -127,6 +119,7 @@ public:
   /// Returns object reference for the Admin interface of the trader.
   /// Returns nil if the trader does not support Admin interface.
   CosTrading::Admin_ptr admin_if () override;
+  /// @}
 
 private:
   TAO_Trading_Components_i const& comps_;
@@ -170,6 +163,8 @@ public:
 
   // = CosTrading::ImportAttributes methods.
 
+  /// Search cardinality determines the maximum number of offers searched
+  /// before not considering other offers.
   CORBA::ULong def_search_card () override;
 
   CORBA::ULong max_search_card () override;
@@ -223,9 +218,7 @@ private:
   TAO_Link_Attributes& operator= (TAO_Link_Attributes&&) = delete;
 };
 
-  // *************************************************************
   // TAO_Sequence_Extracter
-  // *************************************************************
 
 /**
  * @class TAO_Element_Equal

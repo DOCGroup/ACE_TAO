@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    receiver.h
+ *  @file receiver.h
  *
- *  This application receives data from a AV sender and writes it to
+ *  @brief This application receives data from a AV sender and writes it to
  *  a file.
  *
  *  @author Yamuna Krishnamurthy <yamuna@cs.wustl.edu>
  */
-//=============================================================================
 
 
 #include "orbsvcs/Naming/Naming_Client.h"
@@ -43,13 +41,7 @@ private:
   int frame_count_;
 };
 
-/**
- * @class Receiver_StreamEndPoint
- *
- * @brief Application defined stream endpoint object.
- *
- * AVStreams calls this class during connection setup.
- */
+/// Server stream endpoint providing the application callback.
 class Receiver_StreamEndPoint : public TAO_Server_StreamEndPoint
 {
 public:
@@ -58,7 +50,6 @@ public:
                     TAO_AV_Callback *&callback) override;
 
 private:
-  /// Receiver application callback.
   Receiver_Callback callback_;
 };
 

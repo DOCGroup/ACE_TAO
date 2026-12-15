@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Event_Channel.h
- *
+ *  @file Event_Channel.h
  *  @author Doug Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
-
 
 #ifndef ACE_EVENT_CHANNEL
 #define ACE_EVENT_CHANNEL
@@ -40,7 +36,8 @@ public:
   /// Close down the Channel.
   virtual int close (u_long = 0);
 
-  // = Proxy management methods.
+  /// @name Proxy management methods
+  /// @{
   /**
    * Initiate the connection of the @c Connection_Handler to its peer.
    * Second paratemer is used for thread connection-handler which will
@@ -64,14 +61,14 @@ public:
   /// Locate the @c Connection_Handler with @a connection_id.
   int find_proxy (ACE_INT32 connection_id,
                   Connection_Handler *&);
+  /// @}
 
   /// Subscribe the @c Consumer_Dispatch_Set to receive events that
   /// match @c Event_Key.
   int subscribe (Event_Key const &event_addr,
                  Consumer_Dispatch_Set *cds);
 
-  // = Event processing entry point.
-  /// Pass <mb> to the Event Channel so it can forward it to Consumers.
+  /// Pass @a mb to the Event Channel so it can forward it to Consumers.
   virtual int put (ACE_Message_Block *mb,
                    ACE_Time_Value * = 0);
 

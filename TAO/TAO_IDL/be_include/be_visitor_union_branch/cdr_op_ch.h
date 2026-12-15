@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    cdr_op_ch.h
+ *  @file cdr_op_ch.h
  *
- *  Concrete visitor for the base "BE_Union_Branch" node
+ *  @brief Concrete visitor for the base "BE_Union_Branch" node
  *  This generates code for structure members in the client header.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_UNION_BRANCH_CDR_OP_CH_H_
 #define _BE_VISITOR_UNION_BRANCH_CDR_OP_CH_H_
@@ -15,9 +13,7 @@
 /**
  * @class be_visitor_union_branch_cdr_op_ch
  *
- * @brief be_visitor_cdr_op_ch
- *
- * This is a concrete visitor for the be_union_branch node for the client header.
+ * @brief This is a concrete visitor for the be_union_branch node for the client header.
  */
 class be_visitor_union_branch_cdr_op_ch : public be_visitor_decl
 {

@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file   NotifyLogFactory_i.h
- *
- *  Implements the Factory for NotifyLog Objects.
- *
+ *  @file NotifyLogFactory_i.h
+ *  @brief Implements the Factory for NotifyLog Objects.
  *  @author David A. Hanvey <d.hanvey@qub.ac.uk>
  */
-//=============================================================================
 
 #ifndef TAO_TLS_NOTIFYLOGFACTORY_I_H
 #define TAO_TLS_NOTIFYLOGFACTORY_I_H
@@ -51,7 +47,6 @@ public:
   /// Constructor.
   TAO_NotifyLogFactory_i (CosNotifyChannelAdmin::EventChannelFactory_ptr ecf);
 
-  /// Destructor.
   ~TAO_NotifyLogFactory_i () override;
   /// @}
 

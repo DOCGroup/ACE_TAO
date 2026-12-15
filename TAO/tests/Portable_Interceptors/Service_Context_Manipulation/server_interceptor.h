@@ -23,7 +23,6 @@ class Echo_Server_Request_Interceptor
   // = Server-side echo interceptor.  For checking interceptor visually only.
 public:
   Echo_Server_Request_Interceptor ();
-  // cotr.
 
   ~Echo_Server_Request_Interceptor () override;
   // dotr.

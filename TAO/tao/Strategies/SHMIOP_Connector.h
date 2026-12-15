@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    SHMIOP_Connector.h
- *
- *  SHMIOP specific connector processing
- *
+ *  @file SHMIOP_Connector.h
+ *  @brief SHMIOP specific connector processing
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_SHMIOP_CONNECTOR_H
 #define TAO_SHMIOP_CONNECTOR_H
@@ -32,8 +27,6 @@
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_SHMIOP_Endpoint;
-
-// ****************************************************************
 
 /**
  * @class TAO_SHMIOP_Connector

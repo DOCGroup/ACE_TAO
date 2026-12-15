@@ -1,9 +1,6 @@
 /**
- *  @file    old_struct.idl
- *
- *  Tests of struct IDL constructs
- *
- *
+ *  @file old_struct.idl
+ *  @brief Tests of struct IDL constructs
  *  @author Andy Gokhale <gokhale@dre.vanderbilt.edu>
  */
 

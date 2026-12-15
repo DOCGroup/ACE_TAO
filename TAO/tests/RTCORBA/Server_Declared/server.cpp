@@ -66,8 +66,6 @@ Test_i::shutdown ()
   this->orb_->shutdown (false);
 }
 
-//*************************************************************************
-
 const ACE_TCHAR *ior_output_file1 = ACE_TEXT("test1.ior");
 const ACE_TCHAR *ior_output_file2 = ACE_TEXT("test2.ior");
 CORBA::Short poa_priority = -1;
@@ -153,7 +151,6 @@ create_object (RTPortableServer::POA_ptr poa,
                CORBA::Short priority,
                ACE_TCHAR const *filename)
 {
-  // Register with poa.
   PortableServer::ObjectId_var id;
 
   if (priority > -1)
@@ -252,7 +249,6 @@ Task::svc ()
       if (check_for_nil (rt_poa.in (), "RTPOA") == -1)
         return -1;
 
-      // Servant.
       Test_i server_impl (this->orb_.in ());
 
       // Create object 1 (it will inherit POA's priority).
@@ -270,10 +266,7 @@ Task::svc ()
       if (result == -1)
         return -1;
 
-      // Activate POA manager.
       poa_manager->activate ();
-
-      // Start ORB event loop.
       this->orb_->run ();
 
       ACE_DEBUG ((LM_DEBUG, "Server ORB event loop finished\n\n"));

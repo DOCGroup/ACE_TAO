@@ -1,6 +1,5 @@
 /**
  * @file Servant_var.h
- *
  * @author Jody Hagins <jody@atdesk.com>
  * @author Carlos O'Ryan <coryan@atdesk.com>
  */

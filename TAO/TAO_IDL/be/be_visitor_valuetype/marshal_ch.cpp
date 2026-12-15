@@ -1,20 +1,15 @@
-
-//=============================================================================
 /**
- *  @file    marshal_ch.cpp
+ *  @file marshal_ch.cpp
  *
- *  Concrete visitor for valuetypes.
+ *  @brief Concrete visitor for valuetypes.
  *  This one provides code generation for marshalling.
  *
  *  @author Torsten Kuepper  <kuepper2@lfa.uni-wuppertal.de> based on code from Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "valuetype.h"
 
-// ***************************************************************************
 // Structure visitor for generating  declarations
-// ***************************************************************************
 
 be_visitor_valuetype_marshal_ch::be_visitor_valuetype_marshal_ch (
     be_visitor_context *ctx

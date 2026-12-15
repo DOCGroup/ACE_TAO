@@ -1,7 +1,7 @@
 /**
- *  @file    Proactor_Test.h
+ *  @file Proactor_Test.h
  *
- *  Define class needed for generating templates. IBM C++ requires this to
+ *  @brief Define class needed for generating templates. IBM C++ requires this to
  *  be in its own file for auto template instantiation.
  *
  *  @author Alexander Libman <alibman@baltimore.com>
@@ -39,8 +39,8 @@ public:
   void cancel ();
 
 protected:
-  //// This is called when asynchronous <read> operation from the
-  //// socket completes.
+  /// This is called when the asynchronous @c read operation from the
+  /// socket completes.
   /**
    * @name AIO callback handling
    *
@@ -77,9 +77,7 @@ private:
   int total_r_;
 };
 
-// *******************************************
 //   Client
-// *******************************************
 
 class Client : public ACE_Service_Handler
 {

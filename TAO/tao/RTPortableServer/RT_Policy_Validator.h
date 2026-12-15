@@ -1,13 +1,9 @@
-//=============================================================================
 /**
- *  @file    RT_Policy_Validator.h
- *
- *  This file contains the declaration for the RTCORBA policy validator.
- *
+ *  @file RT_Policy_Validator.h
+ *  @brief This file contains the declaration for the RTCORBA policy validator.
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  *  @author  Frank Hunleth  <fhuntleth@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef TAO_RT_POLICY_VALIDATOR_H_
 #define TAO_RT_POLICY_VALIDATOR_H_
@@ -39,7 +35,6 @@ public:
   /// Constructor.
   TAO_POA_RT_Policy_Validator (TAO_ORB_Core &orb_core);
 
-  /// Destructor.
   ~TAO_POA_RT_Policy_Validator () override = default;
 
   static RTCORBA::ServerProtocolPolicy_ptr server_protocol_policy_from_thread_pool (TAO_Thread_Pool *thread_pool,

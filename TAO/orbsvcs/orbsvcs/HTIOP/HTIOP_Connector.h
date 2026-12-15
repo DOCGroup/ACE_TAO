@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    HTIOP_Connector.h
- *
- *  HTIOP specific connector processing
- *
+ *  @file HTIOP_Connector.h
+ *  @brief HTIOP specific connector processing
  *  @author Priyanka Gontla <gontla_p@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef HTIOP_CONNECTOR_H
 #define HTIOP_CONNECTOR_H
@@ -35,8 +30,6 @@ namespace ACE
   }
 }
 ACE_END_VERSIONED_NAMESPACE_DECL
-
-// ****************************************************************
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
@@ -67,11 +60,9 @@ namespace TAO
       /// Constructor.
       Connector (ACE::HTBP::Environment *ht_env);
 
-      /// Destructor.
       ~Connector () override;
 
       /// @}
-
 
       /// The TAO_Connector methods, please check the documentation on
       /// Transport_Connector.h
@@ -94,7 +85,6 @@ namespace TAO
       TAO_Transport *make_connection (TAO::Profile_Transport_Resolver *r,
                                       TAO_Transport_Descriptor_Interface &desc,
                                       ACE_Time_Value *timeout = nullptr) override;
-
 
       /// More TAO_Connector methods, please check the documentation on
       /// Transport_Connector.h

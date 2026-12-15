@@ -12,10 +12,8 @@ class  Test_Dummy_i
   : public virtual POA_Test::Dummy
 {
 public:
-  // Constructor
   Test_Dummy_i ();
 
-  // Destructor
   virtual ~Test_Dummy_i ();
 
   char * getMessage () override;
@@ -25,10 +23,8 @@ class  Test_Time_i
   : public virtual POA_Test::Time
 {
 public:
-  // Constructor
   Test_Time_i ();
 
-  // Destructor
   virtual ~Test_Time_i ();
 
   ::CORBA::Long current_time () override;

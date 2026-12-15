@@ -51,7 +51,7 @@ Consumer_Client::parse_args (int argc, ACE_TCHAR *argv[])
         "usage:  %s -n <num events> -k <ior> [-f]\n", argv [0]), -1);
   }
 
-  return 0; // successful parse
+  return 0;
 }
 
 static void

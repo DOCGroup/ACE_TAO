@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Element_Tree.h
- *
+ *  @file Element_Tree.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef _ACEXML_ELEMENT_TREE_H_
 #define _ACEXML_ELEMENT_TREE_H_
 
@@ -30,14 +27,13 @@ public:
   /// Default constructor.
   ACEXML_Element_Tree_Node ();
 
-  /// Destructor
   virtual ~ACEXML_Element_Tree_Node ();
 
   /// Accessor for next element in chain
   ACEXML_Element_Tree_Node *next ();
   void next (ACEXML_Element_Tree_Node *n);
 
-  /// Displaying the content.
+  /// Display the content.
   virtual void dump () = 0;
 
   ACE_ALLOC_HOOK_DECLARE;
@@ -94,7 +90,6 @@ public:
     CHOICE
   } LIST_TYPE;
 
-  /// Default constructor.
   ACEXML_Element_Tree_List_Node ();
 
   /// Destructor.

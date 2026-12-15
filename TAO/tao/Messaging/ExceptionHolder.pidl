@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file   ExceptionHolder.pidl
+ *  @file ExceptionHolder.pidl
  *
- *   tao_idl
+ *   @brief tao_idl
  *        -o orig -Gp -Gd -GA -SS
  *        -Wb,export_macro=TAO_Messaging_Export
  *        -Wb,export_include=messaging_export.h
@@ -10,7 +9,6 @@
  *        -Wb,post_include="ace/post.h" -I$(TAO_ROOT)
  *        ExceptionHolder.pidl
  */
-//=============================================================================
 
 #ifndef TAO_MESSAGING_EXCEPTIONHOLDER_PIDL
 #define TAO_MESSAGING_EXCEPTIONHOLDER_PIDL

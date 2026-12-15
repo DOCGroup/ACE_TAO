@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   BCast.h
- *
+ *  @file BCast.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef EC_BCAST_H
 #define EC_BCAST_H
@@ -24,7 +20,6 @@
 class EC_BCast : public EC_Driver
 {
 public:
-  /// Constructor
   EC_BCast ();
 
   // = The EC_Driver methods

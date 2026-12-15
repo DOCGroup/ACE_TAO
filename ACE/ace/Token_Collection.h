@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    Token_Collection.h
+ *  @file Token_Collection.h
  *
- *  The ACE_Token class offers methods for acquiring, renewing,
+ *  @brief The ACE_Token class offers methods for acquiring, renewing,
  *  and releasing a synchronization token on a per-token basis.  The
  *  ACE_Token_Collection offers an interface for performing
  *  operations on groups of tokens as a whole, or on a single token
@@ -13,7 +12,6 @@
  *  @author Douglas C. Schmidt (d.schmidt@vanderbilt.edu)
  *  @author Tim Harrison (harrison@cs.wustl.edu)
  */
-//=============================================================================
 
 #ifndef ACE_TOKEN_COLLECTION_H
 #define ACE_TOKEN_COLLECTION_H
@@ -68,14 +66,15 @@ public:
   /**
    * Insert a Token into the collection.  All ACE_Token type
    * operations performed on the collection will also be performed on
-   * the new_proxy until it is removed.  Note that no operations
-   * performed prior to the insertion will be performed.  Returns: 0
+   * the new_proxy until it is removed. Returns: 0
    * on success, -1 on failure with @c errno == problem.  If a token
    * proxy already exists in the collection with the same name, the
-   * insertion will fail.  Also, <token> is copied.  Note that during
-   * the copy, client_id's are *not* inherited.  The client ID of the
+   * insertion will fail. Also, @a token is copied.
+   *
+   * @note Operations performed before insertion are not performed on the
+   * new proxy. During the copy, client IDs are *not* inherited. The client ID of the
    * thread using the collection will be used.  Client ID's can be
-   * changed explicity on each proxy using is_member.
+   * changed explicitly on each proxy using is_member.
    */
   int insert (ACE_Token_Proxy &token);
 
@@ -93,8 +92,7 @@ public:
 
   /**
    * Is the specified token in the collection?
-   * 1, yes.
-   * 0, no.
+   * Returns 1 when the specified token is in the collection, 0 otherwise.
    */
   int is_member (ACE_Token_Proxy const &token);
 
@@ -118,7 +116,7 @@ public:
    * value, etc.  Returns: 0 on success, -1 on failure with @c errno ==
    * problem.  If and error or deadlock occurs for one of the tokens,
    * all the tokens will be released and the method will return -1.
-   * Note that returning on detection of deadlock prevents livelock
+   * @note Returning on detection of deadlock prevents livelock
    * between competing collections.  If a collection returns after
    * detecting deadlock, it is the application's responsibility to not
    * to blindly loop on the collection::acquire operation.  In other

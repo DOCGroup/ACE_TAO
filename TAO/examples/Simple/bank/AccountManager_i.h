@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    AccountManager_i.h
- *
- *  This class implements the Bank::AccountManager IDL interface.
- *
+ *  @file AccountManager_i.h
+ *  @brief This class implements the Bank::AccountManager IDL interface.
  *  @author Vishal Kachroo  <vishal@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef ACCOUNTMANAGER_I_H
 #define ACCOUNTMANAGER_I_H

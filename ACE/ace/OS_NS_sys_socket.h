@@ -1,12 +1,9 @@
-//=============================================================================
 /**
- *  @file   OS_NS_sys_socket.h
- *
+ *  @file OS_NS_sys_socket.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  *  @author Jesper S. M|ller<stophph@diku.dk>
  *  @author and a cast of thousands...
  */
-//=============================================================================
 
 #ifndef ACE_OS_NS_SYS_SOCKET_H
 # define ACE_OS_NS_SYS_SOCKET_H

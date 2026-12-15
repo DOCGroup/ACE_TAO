@@ -4,14 +4,16 @@
 #include "ace/SOCK_Stream.h"
 #include "ace/Svc_Handler.h"
 
-// Generate and receives messages from the event server.
-//
-// This class is both a consumer and supplier of events, i.e.,
-// it's a ``transceiver.''
+/**
+ * @class Event_Transceiver
+ * @brief Sends and receives messages through the event server.
+ *
+ * This class acts as both a consumer and supplier of events.
+ */
 class Event_Transceiver : public ACE_Svc_Handler<ACE_SOCK_STREAM, ACE_NULL_SYNCH>
 {
 public:
-  // Performs the actual initialization.
+  /// Perform the actual initialization.
   Event_Transceiver (int argc, ACE_TCHAR *argv[]);
 
   // No-op constructor (required by the <ACE_Connector>).
@@ -35,7 +37,7 @@ private:
   // Reads data from socket and writes to ACE_STDOUT.
   int receiver ();
 
-  // Writes data from ACE_STDIN to socket.
+  /// Write data from ACE_STDIN to the socket.
   int transmitter ();
 
   /// Parse the command-line arguments.

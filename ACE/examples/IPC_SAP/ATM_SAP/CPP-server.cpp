@@ -29,7 +29,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
   addr.set_selector( selector );
   ACE_OS::printf( "ATM_Server: selector changed to %d\n", addr.get_selector());
 
-
   // Create a server, reuse the addr.
   ACE_ATM_Acceptor  peer_acceptor;
   ACE_ATM_Params    params;

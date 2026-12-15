@@ -1,11 +1,8 @@
-//=============================================================================
 /**
- *  @file   Refcountable_T.h
- *
+ *  @file Refcountable_T.h
  * @author Doug Schmidt
  * @author Johnny Willemsen
  */
-//=============================================================================
 #ifndef ACE_REFCOUNTABLE_T_H
 #define ACE_REFCOUNTABLE_T_H
 #include /**/ "ace/pre.h"
@@ -26,7 +23,6 @@ template <class ACE_LOCK>
 class ACE_Refcountable_T
 {
 public:
-  /// Destructor.
   virtual ~ACE_Refcountable_T () = default;
 
   /// Increment refcount

@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    discriminant_ci.cpp
- *
- *  Visitor generating code for discriminant of the union.
- *
+ *  @file discriminant_ci.cpp
+ *  @brief Visitor generating code for discriminant of the union.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "union.h"
 

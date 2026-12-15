@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Acceptor.h
- *
+ *  @file Acceptor.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_ACCEPTOR_H
 #define ACE_ACCEPTOR_H
@@ -207,7 +204,8 @@ protected:
    */
   virtual int activate_svc_handler (SVC_HANDLER *svc_handler);
 
-  // = Demultiplexing hooks.
+  /// @name Demultiplexing hooks
+  /// @{
   /// Perform termination activities when {this} is removed from the
   /// {reactor}.
   int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
@@ -216,8 +214,10 @@ protected:
   /// Accepts all pending connections from clients, and creates and
   /// activates SVC_HANDLERs.
   int handle_input (ACE_HANDLE) override;
+  /// @}
 
-  // = Dynamic linking hooks.
+  /// @name Dynamic linking hooks
+  /// @{
   /// Default version does no work and returns -1.  Must be overloaded
   /// by application developer to do anything meaningful.
   int init (int argc, ACE_TCHAR *argv[]) override;
@@ -227,14 +227,17 @@ protected:
 
   /// Default version returns address info in {buf}.
   int info (ACE_TCHAR **buf, size_t) const override;
+  /// @}
 
 public:
-  // = Service management hooks.
+  /// @name Service management hooks
+  /// @{
   /// This method calls {Reactor::suspend}.
   int suspend () override;
 
   /// This method calls {Reactor::resume}.
   int resume () override;
+  /// @}
 
 protected:
   /// Concrete factory for accepting connections from clients...
@@ -389,8 +392,8 @@ public:
   /// Declare the dynamic allocation hooks.
   ACE_ALLOC_HOOK_DECLARE;
 
-  // = Service management hooks.
-
+  /// @name Service management hooks
+  /// @{
   /// This method delegates to the {Scheduling_Strategy}'s {suspend}
   /// method.
   int suspend () override;
@@ -398,6 +401,7 @@ public:
   /// This method delegates to the {Scheduling_Strategy}'s {resume}
   /// method.
   int resume () override;
+  /// @}
 
 protected:
   /// Calls {handle_close} when dynamically unlinked.
@@ -441,7 +445,8 @@ protected:
    */
   int activate_svc_handler (SVC_HANDLER *svc_handler) override;
 
-  // = Demultiplexing hooks.
+  /// @name Demultiplexing hooks
+  /// @{
   /// Perform termination activities when {this} is removed from the
   /// {Reactor}.
   int handle_close (ACE_HANDLE = ACE_INVALID_HANDLE,
@@ -449,6 +454,7 @@ protected:
 
   /// Handle SIGINT.
   int handle_signal (int signum, siginfo_t *, ucontext_t *) override;
+  /// @}
 
   // = These data members are "logically private" but are put in the
   // protected part in case subclasses want to access them.
@@ -535,7 +541,6 @@ public:
   using handler_type = SVC_HANDLER;
   using stream_type = typename SVC_HANDLER::stream_type;
 
-  /// Constructor.
   ACE_Oneshot_Acceptor ();
 
   /**
@@ -611,7 +616,8 @@ protected:
                      bool restart,
                      bool reset_new_handle);
 
-  // = Demultiplexing hooks.
+  /// @name Demultiplexing hooks
+  /// @{
   /// Returns the listening acceptor's {ACE_HANDLE}.
   ACE_HANDLE get_handle () const override;
 
@@ -627,8 +633,10 @@ protected:
   /// Called when an acceptor times out...
   int handle_timeout (ACE_Time_Value const &tv,
                               void const *arg) override;
+  /// @}
 
-  // = Dynamic linking hooks.
+  /// @name Dynamic linking hooks
+  /// @{
   /// Default version does no work and returns -1.  Must be overloaded
   /// by application developer to do anything meaningful.
   int init (int argc, ACE_TCHAR *argv[]) override;
@@ -639,8 +647,10 @@ protected:
 
   /// Default version returns address info in {buf}.
   int info (ACE_TCHAR **, size_t) const override;
+  /// @}
 
-  // = Service management hooks.
+  /// @name Service management hooks
+  /// @{
   /// Default version does no work and returns -1.  Must be overloaded
   /// by application developer to do anything meaningful.
   int suspend () override;
@@ -648,6 +658,7 @@ protected:
   /// Default version does no work and returns -1.  Must be overloaded
   /// by application developer to do anything meaningful.
   int resume () override;
+  /// @}
 
 private:
   /**

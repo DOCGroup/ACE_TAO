@@ -51,11 +51,10 @@ public:
   // Close down the server.
 
   virtual int svc ();
-  // Run the interative service.
 
 private:
+  /// Parse command-line arguments.
   int parse_args (int argc, ACE_TCHAR *argv[]);
-  // Parse command-line arguments.
 
   int n_threads_;
   // Size of thread pool to use.

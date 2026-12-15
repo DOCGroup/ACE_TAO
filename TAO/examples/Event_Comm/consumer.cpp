@@ -11,7 +11,6 @@ class Consumer : public ACE_Event_Handler, public ShutdownCallback
 {
 public:
   Consumer () = default;
-  // Constructor.
 
   ~Consumer () override = default;
   // Destructor.

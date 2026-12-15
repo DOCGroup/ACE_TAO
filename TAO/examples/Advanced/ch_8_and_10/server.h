@@ -1,16 +1,10 @@
-//=============================================================================
 /**
- *  @file    server.h
- *
+ *  @file server.h
  *  @author Source code used in TAO has been modified and adapted from the codeprovided in the book
  *  @author "Advanced CORBA Programming with C++" by MichiHenning and Steve Vinoski. Copyright 1999. Addison-Wesley
  *  @author Reading
  *  @author MA.Modified for TAO by Mike Moran <mm4@cs.wustl.edu>
  */
-//=============================================================================
-
-
-
 
 #ifndef server_HH_
 #define server_HH_
@@ -37,7 +31,8 @@ public:
     Thermometer_impl(CCS::AssetType anum, char const * location);
     ~Thermometer_impl() override;
 
-    static Controller_impl *    m_ctrl; // My controller
+    /// Controller for this example.
+    static Controller_impl *    m_ctrl;
 
 protected:
     CCS::AssetType const        m_anum; // My asset number
@@ -62,7 +57,6 @@ public:
     CCS::TempType get_nominal() override;
     CCS::TempType set_nominal(CCS::TempType new_temp) override;
 
-    // Constructor and destructor
     Thermostat_impl(
         CCS::AssetType  anum,
         char const *    location,

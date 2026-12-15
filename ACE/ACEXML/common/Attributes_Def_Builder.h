@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Attributes_Def_Builder.h
- *
+ *  @file Attributes_Def_Builder.h
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef _ACEXML_ATTRIBUTES_DEF_BUILDER_H_
 #define _ACEXML_ATTRIBUTES_DEF_BUILDER_H_
 
@@ -129,7 +126,6 @@ public:
    * Add a definition for one attribute.
    */
   virtual int insertAttribute (ACEXML_Attribute_Def_Builder *def) = 0;
-
 
   /**
    * Dump the content of the attribute definition.

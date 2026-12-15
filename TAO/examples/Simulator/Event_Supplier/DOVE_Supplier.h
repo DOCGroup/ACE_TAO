@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    DOVE_Supplier.h
- *
- *  A wrapper around the event service initialization and marshalling.
- *
+ *  @file DOVE_Supplier.h
+ *  @brief A wrapper around the event service initialization and marshalling.
  *  @author Michael Kircher (mk1@cs.wustl.edu) Chris Gill (cdgill@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #include "orbsvcs/RtecEventChannelAdminC.h"
 
@@ -30,7 +24,6 @@
 class DOVE_Supplier
 {
 public:
-  /// Constructor.
   DOVE_Supplier ();
 
   /// Destructor.
@@ -115,10 +108,12 @@ private:
   int connection_count_;
   int current_connection_index_;
 
-  // = ORB, ORB Services adminstration references.
+  /// @name ORB and ORB Services references
+  /// @{
   CosNaming::NamingContext_var namingContext_var_;
   PortableServer::POA_var root_POA_var_;
   PortableServer::POAManager_var poa_manager_;
+  /// @}
 
   Internal_DOVE_Supplier* internal_DOVE_Supplier_ptr_;
 

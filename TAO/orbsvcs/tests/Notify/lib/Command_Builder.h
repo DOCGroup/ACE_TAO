@@ -1,6 +1,5 @@
 /**
  *  @file Command_Builder.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -33,7 +32,6 @@ class TAO_Notify_Tests_Command;
 class TAO_NOTIFY_TEST_Export TAO_Notify_Tests_Command_Builder : public ACE_Service_Object
 {
 public:
-  /// Constructor
   TAO_Notify_Tests_Command_Builder ();
 
   /// Destructor
@@ -46,7 +44,7 @@ public:
   /// Register the factory against the name of the factory.
   void _register (ACE_CString command_factory_name, TAO_Notify_Tests_Command_Factory* command_factory);
 
-  /// Execute the <start_command_>.
+  /// Execute @c start_command_.
   void execute ();
 
 protected:

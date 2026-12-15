@@ -1,6 +1,5 @@
 /**
  *  @file PI_ORBInitializer.h
- *
  *  @author Tim Bradley <bradley_t@ociweb.com>
  */
 

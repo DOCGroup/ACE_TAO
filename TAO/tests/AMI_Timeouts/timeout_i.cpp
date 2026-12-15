@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    timeout_i.cpp
- *
- *  Implements the timeout CORBA Object and its reply handler.
- *
+ *  @file timeout_i.cpp
+ *  @brief Implements the timeout CORBA Object and its reply handler.
  *  @author Michael Kircher <Michael.Kircher@mchp.siemens.de>
  */
-//=============================================================================
 
 #include "timeout_i.h"
 #include "ace/OS_NS_unistd.h"

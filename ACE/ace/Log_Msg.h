@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Log_Msg.h
- *
+ *  @file Log_Msg.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_LOG_MSG_H
 #define ACE_LOG_MSG_H
@@ -172,8 +169,6 @@ ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 class ACE_Log_Msg_Callback;
 class ACE_Log_Msg_Backend;
 
-// ****************************************************************
-
 #define ACE_LOG_MSG ACE_Log_Msg::instance ()
 
 // Forward declaration
@@ -291,7 +286,8 @@ public:
             u_long options_flags = ACE_DEFAULT_LOG_FLAGS,
             ACE_TCHAR const *logger_key = nullptr);
 
-  // = Set/get the options flags.
+  /// @name Options flag accessors
+  /// @{
 
   /**
    * Enable the bits in the logger's options flags.
@@ -307,6 +303,7 @@ public:
    * Return the bits in the logger's options flags.
    */
   u_long flags ();
+  /// @}
 
   /** @name Allow apps to acquire and release internal synchronization
    *        lock
@@ -327,8 +324,9 @@ public:
   /// @c program_name_ variables.
   void sync (ACE_TCHAR const *program_name);
 
-  // = Set/get methods.  Note that these are non-static and thus will
-  // be thread-specific.
+  /// @name Thread-specific accessors
+  /// These accessors are non-static and thread-specific.
+  /// @{
 
   /// Set the result of the operation status (by convention, -1 means
   /// error).
@@ -442,6 +440,7 @@ public:
 
   /// Query tracing status on a per-thread basis...
   bool tracing_enabled () const;
+  /// @}
 
   using MASK_TYPE = enum
   {
@@ -449,7 +448,8 @@ public:
     THREAD = 1
   };
 
-  // = Get/set the priority mask.
+  /// @name Priority mask accessors
+  /// @{
   /// Get the current ACE_Log_Priority mask.
   u_long priority_mask (MASK_TYPE = THREAD);
 
@@ -476,6 +476,7 @@ public:
                             wchar_t const *,
                             ...);
 #endif /* ACE_USES_WCHAR */
+  /// @}
 
   /// Optimize reading of the pid (avoids a system call if the value is
   /// cached...).
@@ -527,7 +528,7 @@ public:
    *  - 'm': return the message corresponding to errno value, e.g., as
    *         done by strerror()
    *  - 'N': print file name where the error occurred.
-   *  - 'n': print the name of the program (or "<unknown>" if not set)
+   *  - 'n': print the name of the program (or "&lt;unknown&gt;" if not set)
    *  - 'o': print as an octal number
    *  - 'P': print out the current process id
    *  - 'p': print out the appropriate errno message from sys_errlist,
@@ -690,7 +691,9 @@ private:
   /// Always timestamp?
   int timestamp_;
 
-  // = The following fields are *not* kept in thread-specific storage.
+  /// @name Process-wide state
+  /// These fields are not kept in thread-specific storage.
+  /// @{
 
   // We only want one instance for the entire process!
 
@@ -724,6 +727,7 @@ private:
    * Priority mask to use for each new instance
    */
   static u_long default_priority_mask_;
+  /// @}
 
   /// Anonymous struct since there will only be one instance.  This
   /// struct keeps information stored away in case we actually end up
@@ -765,7 +769,7 @@ class ACE_Time_Value;
 /// logger->log((LM_FOO, "fmt_str", arg1, arg2)).  Due to the extra set of
 /// parens, the various overloaded comma operators below take the place of the
 /// varargs function.  The first operator called is the non-member
-/// operator,(ACE_Log_Priority, const char*) which returns an ACE_Log_Formatter
+/// operator,(ACE_Log_Priority, char const *) which returns an ACE_Log_Formatter
 /// object.  The subsequent comma operators (for the actual variable args) are
 /// members of the ACE_Log_Formatter class.
 class ACE_Export ACE_Log_Formatter

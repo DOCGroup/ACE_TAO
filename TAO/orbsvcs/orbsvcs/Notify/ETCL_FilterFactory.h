@@ -1,6 +1,5 @@
 /**
  *  @file ETCL_FilterFactory.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -40,7 +39,6 @@ class TAO_Notify_Serv_Export TAO_Notify_ETCL_FilterFactory :
   public virtual TAO_Notify_FilterFactory
 {
 public:
-  /// Constructor
   TAO_Notify_ETCL_FilterFactory ();
 
   /// Destructor

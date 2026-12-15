@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    Thread_Exit.h
- *
+ *  @file Thread_Exit.h
  *  @author Carlos O'Ryan <coryan@uci.edu>
  */
-//=============================================================================
-
 
 #ifndef ACE_THREAD_EXIT_H
 #define ACE_THREAD_EXIT_H

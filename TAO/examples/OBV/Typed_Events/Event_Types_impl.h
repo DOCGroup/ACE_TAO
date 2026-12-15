@@ -292,6 +292,7 @@ class Event_List_Iterator
 
   void init (Event_List *list);
 
+  /// Get pointer to the current event.
   Event *next ();
 
   /// Sets the Event_var argument to the current event.
@@ -421,11 +422,11 @@ class Criterion_List_Iterator
 
   void init (Criterion_List *list);
 
+  /// Get pointer to the current Criterion.
   Criterion *next ();
 
   /// Walks one Criterion ahead.
   void advance ();
-  // Walks one Criterion ahead.
 
  private:
   Event_List_Iterator iterator_;

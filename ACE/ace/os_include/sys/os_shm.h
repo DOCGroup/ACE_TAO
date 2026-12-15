@@ -1,8 +1,6 @@
 /**
- *  @file    os_shm.h
- *
- *  XSI shared memory facility
- *
+ *  @file os_shm.h
+ *  @brief XSI shared memory facility
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

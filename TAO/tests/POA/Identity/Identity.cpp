@@ -1,16 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Identity.cpp
+ *  @file Identity.cpp
  *
- *  This program demonstrates and tests how to move between id,
+ *  @brief This program demonstrates and tests how to move between id,
  *  reference, and servants.
  *
  *  @author Irfan Pyarali
  */
-//=============================================================================
-
-
 #include "testS.h"
 #include "tao/ORB_Core.h"
 #include "tao/Server_Strategy_Factory.h"

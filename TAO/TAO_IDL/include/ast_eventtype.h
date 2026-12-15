@@ -25,13 +25,10 @@ public:
 
   ~AST_EventType () override;
 
-  // Cleanup function.
   void destroy () override;
 
-  // AST Dumping.
   void dump (ACE_OSTREAM_TYPE &o) override;
 
-  // Visiting.
   int ast_accept (ast_visitor *visitor) override;
 
   static AST_Decl::NodeType const NT;

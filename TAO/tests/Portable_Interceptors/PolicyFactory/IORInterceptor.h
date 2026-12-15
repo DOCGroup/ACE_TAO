@@ -1,12 +1,8 @@
-//=============================================================================
 /**
  * @file IORInterceptor.h
- *
- * Implementation header for the IOR test interceptor.
- *
+ * @brief Implementation header for the IOR test interceptor.
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef IOR_INTERCEPTOR_H
 #define IOR_INTERCEPTOR_H
@@ -64,7 +60,6 @@ public:
   //@}
 
 protected:
-  /// Destructor.
   /**
    * Protected destructor to enforce proper memory management through
    * the reference counting mechanism.

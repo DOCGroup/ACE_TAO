@@ -1,6 +1,5 @@
 /**
  *  @file MC_Notify_Service.h
- *
  *  @author Chad Elliott <elliott_c@ociweb.com>
  */
 

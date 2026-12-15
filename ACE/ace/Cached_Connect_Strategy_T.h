@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Cached_Connect_Strategy_T.h
- *
+ *  @file Cached_Connect_Strategy_T.h
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef CACHED_CONNECT_STRATEGY_T_H
 #define CACHED_CONNECT_STRATEGY_T_H
@@ -45,7 +42,6 @@ class ACE_Cached_Connect_Strategy_Ex
  : public ACE_Cached_Connect_Strategy<SVC_HANDLER, ACE_PEER_CONNECTOR_2, MUTEX>
 {
 public:
-  /// Constructor
   ACE_Cached_Connect_Strategy_Ex (
     CACHING_STRATEGY &caching_s,
     ACE_Creation_Strategy<SVC_HANDLER> *cre_s = nullptr,
@@ -108,7 +104,8 @@ protected:
   int cleanup_hint_i (void const *recycling_act,
                               void **act_holder) override;
 
-  // = Helpers
+  /// @name Connection helpers
+  /// @{
   int check_hint_i (SVC_HANDLER *&sh,
                     ACE_PEER_CONNECTOR_ADDR const &remote_addr,
                     ACE_Time_Value *timeout,
@@ -154,6 +151,7 @@ protected:
                               bool reuse_addr,
                               int flags,
                               int perms);
+  /// @}
 
   /// Table that maintains the cache of connected SVC_HANDLERs.
   CONNECTION_CACHE connection_cache_;
@@ -190,7 +188,7 @@ class ACE_Bounded_Cached_Connect_Strategy
 {
    using CCSEBASE = ACCSE<SVC_HANDLER, _ACE_PEER_CONNECTOR, CACHING_STRATEGY, ATTRIBUTES, MUTEX>;
 
-  // = Typedefs for managing the map
+  /// Typedef for managing the map.
   using REFCOUNTED_HASH_RECYCLABLE_ADDRESS = ARHR<typename _ACE_PEER_CONNECTOR::PEER_ADDR>;
 
 public:

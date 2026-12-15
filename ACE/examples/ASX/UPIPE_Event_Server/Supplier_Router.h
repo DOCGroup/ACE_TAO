@@ -32,6 +32,7 @@ public:
   int open (void *) override;
 };
 
+/// The interface between a supplier and an Event Service ACE_Stream.
 class Supplier_Router : public SUPPLIER_ROUTER
 {
 public:

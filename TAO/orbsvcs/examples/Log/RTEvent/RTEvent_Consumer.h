@@ -1,13 +1,11 @@
-// ============================================================================
 /**
- *  @file   RTEvent_Consumer.h
+ *  @file RTEvent_Consumer.h
  *
- *  An example of using the RTEvent_Logging_Service.
+ *  @brief An example of using the RTEvent_Logging_Service.
  *  The RTEvent_Consumer consumes log-generated events.
  *
  *  @author D A Hanvey (d.hanvey@qub.ac.uk)
  */
-// ============================================================================
 
 #ifndef RTEVENT_CONSUMER_H
 #define RTEVENT_CONSUMER_H
@@ -20,15 +18,13 @@
 # pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
 
+/**
+ * @brief Simple consumer of events.
+ *
+ * Registers for one event type.
+ */
 class Consumer : public POA_RtecEventComm::PushConsumer
 {
-  // = TITLE
-  //   Simple consumer object
-  //
-  // = DESCRIPTION
-  //   This class is a consumer of events.
-  //   It simply registers for one event type.
-  //
 public:
   Consumer ();
   // Constructor
@@ -50,6 +46,7 @@ private:
   // The orb, just a pointer because the ORB does not outlive the
   // run() method...
 
+  /// Handle to the name service.
   CosNaming::NamingContext_var naming_context_;
 
   /// The Event Log Factory that generates the events to be consumed.

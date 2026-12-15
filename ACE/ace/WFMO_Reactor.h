@@ -1,12 +1,9 @@
-//=============================================================================
 /**
- *  @file    WFMO_Reactor.h
- *
+ *  @file WFMO_Reactor.h
  *  @author Irfan Pyarali <irfan@cs.wustl.edu>
  *  @author Tim Harrison <harrison@cs.wustl.edu>
  *  @author Doug Schmidt <d.schmidt@vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef ACE_WFMO_REACTOR_H
 #define ACE_WFMO_REACTOR_H

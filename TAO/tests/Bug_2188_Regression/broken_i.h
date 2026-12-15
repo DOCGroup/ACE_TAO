@@ -48,6 +48,7 @@ private:
 class  ArrayTest_i : public virtual POA_ArrayTest
 {
 private:
+  /// These slices are allocated and released with their generated *_alloc/*_free functions.
   LongArray_slice * longArray_;
   ULongArray_slice *  ulongArray_;
   StringArray_slice * stringArray_;
@@ -65,7 +66,6 @@ private:
 
   CORBA::Char char_;
 public:
-  //Constructor
   ArrayTest_i ();
 
   //Destructor

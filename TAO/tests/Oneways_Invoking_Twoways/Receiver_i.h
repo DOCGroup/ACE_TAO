@@ -1,10 +1,7 @@
-// ===================================================================
 /**
- *  @file   Receiver_i.h
- *
+ *  @file Receiver_i.h
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  **/
-// ===================================================================
 
 #ifndef TAO_TESTS_ONEWAYS_INVOKING_TWOWAYS_RECEIVER_I_H
 #define TAO_TESTS_ONEWAYS_INVOKING_TWOWAYS_RECEIVER_I_H
@@ -21,7 +18,6 @@ class Receiver_i
   : public virtual POA_Test::Receiver
 {
 public:
-  /// Constructor
   Receiver_i (CORBA::ORB_ptr orb,
               Test::Sender_ptr sender,
               CORBA::ULong iter);

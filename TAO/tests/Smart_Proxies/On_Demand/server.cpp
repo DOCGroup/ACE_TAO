@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file     server.cpp
- *
- *   This is the server program that tests TAO's Smart Proxy extension.
- *
+ *  @file server.cpp
+ *   @brief This is the server program that tests TAO's Smart Proxy extension.
  *  @author  Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "testS.h"
 #include "ace/Get_Opt.h"
@@ -97,7 +91,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       PortableServer::POA_var root_poa =
         PortableServer::POA::_narrow (object.in ());
-
 
       // Get the POAManager of the RootPOA.
       PortableServer::POAManager_var poa_manager =

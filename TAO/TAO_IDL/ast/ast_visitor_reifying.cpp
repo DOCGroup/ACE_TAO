@@ -1,9 +1,7 @@
 /**
- *  @file   ast_visitor_reifying.cpp
- *
+ *  @file ast_visitor_reifying.cpp
  *  @author Jeff Parsons
  */
-//=============================================================================
 
 #include "ast_visitor_reifying.h"
 

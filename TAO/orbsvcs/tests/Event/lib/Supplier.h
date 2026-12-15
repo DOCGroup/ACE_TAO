@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   Supplier.h
- *
+ *  @file Supplier.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef EC_SUPPLIER_H
 #define EC_SUPPLIER_H
@@ -134,8 +130,6 @@ private:
   /// Cache the object reference to speed up connect/disconnect calls
   RtecEventComm::PushSupplier_var myself_;
 };
-
-// ****************************************************************
 
 /**
  * @class EC_Supplier_Task

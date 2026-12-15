@@ -1,16 +1,11 @@
-
-//=============================================================================
 /**
- *  @file    Object_A_i.cpp
+ *  @file Object_A_i.cpp
  *
- *  This class implements the Object A  of the
+ *  @brief This class implements the Object A  of the
  *  Nested Upcalls - Triangle test.
  *
  *  @author Michael Kircher
  */
-//=============================================================================
-
-
 #include "Object_A_i.h"
 #include "tao/ORB_Core.h"
 #include "ace/Reactor.h"

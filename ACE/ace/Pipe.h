@@ -1,10 +1,7 @@
-//==========================================================================
 /**
- *  @file    Pipe.h
- *
+ *  @file Pipe.h
  *  @author Douglas C. Schmidt <d.schmidt@vanderbilt.edu>
  */
-//==========================================================================
 
 #ifndef ACE_PIPE_H
 #define ACE_PIPE_H

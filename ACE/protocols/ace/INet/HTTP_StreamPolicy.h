@@ -1,6 +1,5 @@
 /**
  * @file HTTP_StreamPolicy.h
- *
  * @author Martin Corino <mcorino@remedy.nl>
  */
 

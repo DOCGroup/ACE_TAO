@@ -1,7 +1,7 @@
 /**
- *  @file    Functor.cpp
+ *  @file Functor.cpp
  *
- *  Non-inlinable method definitions for non-templatized classes
+ *  @brief Non-inlinable method definitions for non-templatized classes
  *  and template specializations implementing the GOF Command Pattern,
  *  and STL-style functors.
  *

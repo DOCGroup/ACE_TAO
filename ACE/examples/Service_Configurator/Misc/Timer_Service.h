@@ -9,11 +9,10 @@
 #include "ace/Service_Object.h"
 
 
+/// Demonstrates a timer service that can be configured statically.
 class ACE_Svc_Export Timer_Service_1 : public ACE_Service_Object
 {
-  // = TITLE
-  //   Demonstrates a simple timer service that can be configured
-  //   statically.
+  /// Demonstrates a simple timer service that can be configured statically.
 public:
   Timer_Service_1 ();
   // Default constructor.

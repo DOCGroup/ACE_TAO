@@ -1,8 +1,6 @@
 /**
- *  @file    os_tar.h
- *
- *  extended tar definitions
- *
+ *  @file os_tar.h
+ *  @brief extended tar definitions
  *  @author Don Hinton <dhinton@dresystems.com>
  *  @author This code was originally in various places including ace/OS.h.
  */

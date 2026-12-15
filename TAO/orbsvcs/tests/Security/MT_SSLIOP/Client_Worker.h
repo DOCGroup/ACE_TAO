@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file   Client_Worker.h
- *
+ *  @file Client_Worker.h
  *  @author Anand Krishnan
  */
-//=============================================================================
-
 
 #ifndef MT_SSLIOP_CLIENT_WORKER_H
 #define MT_SSLIOP_CLIENT_WORKER_H
@@ -20,7 +15,6 @@
 
 #include "testC.h"
 
-
 /**
  * @class Client_Worker
  *
@@ -31,7 +25,6 @@
 class Client_Worker : public ACE_Task_Base
 {
 public:
-  /// ctor
   Client_Worker (Simple_Server_ptr server,
                  Another_One_ptr another,
                  int niterations);

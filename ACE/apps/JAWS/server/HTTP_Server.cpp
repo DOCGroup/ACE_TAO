@@ -297,7 +297,6 @@ Thread_Per_Request_Task::Thread_Per_Request_Task (ACE_HANDLE handle,
 {
 }
 
-
 // HEY!  Add a method to the thread_manager to return total number of
 // threads managed in all the tasks.
 

@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    typecode.h
- *
- *  Visitors for generation of code for TypeCodes for various types
- *
+ *  @file typecode.h
+ *  @brief Visitors for generation of code for TypeCodes for various types
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "be_visitor_typecode.h"
 #include "be_visitor_context.h"

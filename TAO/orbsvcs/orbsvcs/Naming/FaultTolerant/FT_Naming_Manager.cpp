@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- * @file   FT_Naming_Manager.cpp
- *
- *
+ * @file FT_Naming_Manager.cpp
  * @author Kevin Stanley <stanleyk@ociweb.com>
  */
-//=============================================================================
 
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Naming/FaultTolerant/FT_Naming_Manager.h"

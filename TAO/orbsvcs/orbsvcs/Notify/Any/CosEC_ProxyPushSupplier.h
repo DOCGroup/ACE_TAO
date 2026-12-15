@@ -1,6 +1,5 @@
 /**
  *  @file CosEC_ProxyPushSupplier.h
- *
  *  @author Pradeep Gore <pradeep@oomworks.com>
  */
 
@@ -41,7 +40,6 @@ class TAO_Notify_Serv_Export TAO_Notify_CosEC_ProxyPushSupplier
 {
   friend class TAO_Notify_Builder;
 public:
-  /// Constructor
   TAO_Notify_CosEC_ProxyPushSupplier ();
 
   /// Destructor

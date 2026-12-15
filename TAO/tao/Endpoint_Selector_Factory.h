@@ -1,7 +1,7 @@
 /**
- *  @file   Endpoint_Selector_Factory.h
+ *  @file Endpoint_Selector_Factory.h
  *
- * Strategies for selecting profile/endpoint from an IOR for making an
+ * @brief Strategies for selecting profile/endpoint from an IOR for making an
  * invocation.
  *
  *  @author Marina Spivak <marina@cs.wustl.edu>
@@ -30,8 +30,6 @@ namespace CORBA
 }
 
 class TAO_Invocation_Endpoint_Selector;
-
-// ****************************************************************
 
 /**
  * @class TAO_Endpoint_Selector_Factory

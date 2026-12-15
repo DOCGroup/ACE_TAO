@@ -1,11 +1,8 @@
-//=============================================================================
 /**
- * @file  Storable_FlatFileStream.h
- *
+ * @file Storable_FlatFileStream.h
  * @author Marina Spivak <marina@cs.wustl.edu>
  * @author Byron Harris <harrisb@ociweb.com>
  */
-//=============================================================================
 
 #ifndef STORABLE_FLATFILESTREAM_H
 #define STORABLE_FLATFILESTREAM_H

@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    BS_Server.h
- *
- *  Provides the server's binary search lookup table abstraction.
- *
+ *  @file BS_Server.h
+ *  @brief Provides the server's binary search lookup table abstraction.
  *  @author Douglas C. Schmidt
  */
-//=============================================================================
-
 
 #ifndef _BS_SERVER_H
 #define _BS_SERVER_H

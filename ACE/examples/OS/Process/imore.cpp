@@ -1,8 +1,7 @@
-//=============================================================================
 /**
- *  @file    imore.cpp (imore stands for indirect more.)
+ *  @file imore.cpp (imore stands for indirect more.)
  *
- *  This program demonstrates how to redirect stdout of a parent
+ *  @brief This program demonstrates how to redirect stdout of a parent
  *  process to the stdin of its child process using either unnamed pipe
  *  or named pipes to relay data to subprocess which runs "more" to
  *  display data on the screen.  Run imore to see how to use this
@@ -13,8 +12,6 @@
  *
  *  @author Nanbor Wang <nanbor@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "ace/OS_NS_stdio.h"
 #include "ace/OS_NS_errno.h"

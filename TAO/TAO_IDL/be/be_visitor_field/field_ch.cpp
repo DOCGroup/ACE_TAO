@@ -1,23 +1,14 @@
-
-//=============================================================================
 /**
- *  @file    field_ch.cpp
- *
- *  Visitor generating code for Field node in the client header
- *
+ *  @file field_ch.cpp
+ *  @brief Visitor generating code for Field node in the client header
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "field.h"
 #include "be_visitor_enum/enum_ch.h"
 #include "be_visitor_sequence/sequence_ch.h"
 #include "be_visitor_map/map_ch.h"
 #include "nr_extern.h"
-
-// **********************************************
-//  Visitor for field in the client header file.
-// **********************************************
 
 be_visitor_field_ch::be_visitor_field_ch (be_visitor_context *ctx)
   : be_visitor_decl (ctx)
@@ -61,8 +52,6 @@ be_visitor_field_ch::visit_field (be_field *node)
 
   return 0;
 }
-
-// Visit operations on all possible data types  that a field can be.
 
 int
 be_visitor_field_ch::visit_array (be_array *node)

@@ -1,19 +1,12 @@
-
-//=============================================================================
 /**
- *  @file   test_i.h
- *
+ *  @file test_i.h
  *  @author Bala
  */
-//=============================================================================
-
-
 #ifndef SERVER_TEST_I_H
 #define SERVER_TEST_I_H
 
 #include "testS.h"
 #include "timer.h"
-
 
 /**
  * @class Stopwatch_imp

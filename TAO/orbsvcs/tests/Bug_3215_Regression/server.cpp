@@ -59,7 +59,6 @@ make_iogr (char const* domain_id, CORBA::ULongLong group_id, CORBA::ULong group_
   ft_tag_component.component_version.minor = (CORBA::Octet) 0;
 
   // Domain id
-  //const char *id = "iogr_testing";
   ft_tag_component.group_domain_id = domain_id;
 
   // Object group id
@@ -146,6 +145,7 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ACE_NEW_RETURN (hello_impl,
                       Hello (orb.in (), Test::Hello::_nil ()),
                       1);
+      // ServantBase_var adopts the servant's initial reference.
       PortableServer::ServantBase_var holder (hello_impl);
 
       PortableServer::ObjectId_var server_id =

@@ -1,10 +1,7 @@
-//====================================================================
 /**
- *  @file    Service_Gestalt.h
- *
+ *  @file Service_Gestalt.h
  *  @author Iliyan Jeliazkov <iliyan@ociweb.com>
  */
-//====================================================================
 
 #ifndef ACE_SERVICE_GESTALT_H
 #define ACE_SERVICE_GESTALT_H
@@ -456,7 +453,6 @@ protected:
   static void intrusive_add_ref (ACE_Service_Gestalt*);
   static void intrusive_remove_ref (ACE_Service_Gestalt*);
 }; /* class ACE_Service_Gestalt */
-
 
 /**
  * @class ACE_Service_Type_Dynamic_Guard

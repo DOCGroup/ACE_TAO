@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    module.h
- *
- *  Visitors for generation of code for Module
- *
+ *  @file module.h
+ *  @brief Visitors for generation of code for Module
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "be_module.h"
 #include "be_constant.h"

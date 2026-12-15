@@ -1,8 +1,6 @@
 /**
- *  @file    ExtAttributeDef_i.h
- *
- *  ExtAttributeDef_i servant class.
- *
+ *  @file ExtAttributeDef_i.h
+ *  @brief ExtAttributeDef_i servant class.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

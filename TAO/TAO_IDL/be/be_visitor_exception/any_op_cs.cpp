@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    any_op_cs.cpp
- *
- *  Visitor generating code for the Any operators for Exceptions.
- *
+ *  @file any_op_cs.cpp
+ *  @brief Visitor generating code for the Any operators for Exceptions.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "exception.h"
 

@@ -200,7 +200,7 @@ Client_i::read_ior (ACE_TCHAR *filename)
   return 0;
 }
 
-// Parses the command line arguments and returns an error status.
+/// Parses the command-line arguments.
 
 int
 Client_i::parse_args ()

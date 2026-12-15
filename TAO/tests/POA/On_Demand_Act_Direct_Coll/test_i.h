@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file     test_i.h
- *
- *   Defines test_i class for the test interface
- *
+ *  @file test_i.h
+ *   @brief Defines test_i class for the test interface
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
 
 #include "testS.h"
 

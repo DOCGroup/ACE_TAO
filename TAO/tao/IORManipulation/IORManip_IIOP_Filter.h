@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file    IORManip_IIOP_Filter.h
- *
+ *  @file IORManip_IIOP_Filter.h
  *  @author Chad Elliott <elliott_c@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef TAO_IORMANIP_IIOP_FILTER_H
 #define TAO_IORMANIP_IIOP_FILTER_H
@@ -41,10 +36,8 @@ public:
     CORBA::UShort port_ {};
   };
 
-  /// Constructor.
   TAO_IORManip_IIOP_Filter ();
 
-  /// Destructor.
   ~TAO_IORManip_IIOP_Filter () override;
 
   /// Compares the profile to the profile info.

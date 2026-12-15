@@ -31,6 +31,7 @@ public:
   int open (void *) override;
 };
 
+/// The interface between one or more consumers and an Event Server ACE_Stream.
 class Consumer_Router : public CONSUMER_ROUTER
 {
 public:

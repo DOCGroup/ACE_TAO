@@ -1,8 +1,7 @@
-// ============================================================================
 /**
  *  @file Test_Output.cpp
  *
- *   This file factors out common macros and other utilities used by the
+ *   @brief This file factors out common macros and other utilities used by the
  *   ACE automated regression tests.
  *
  *  @author Prashant Jain <pjain@cs.wustl.edu>
@@ -10,7 +9,6 @@
  *  @author David Levine <levine@cs.wustl.edu>
  *  @author Don Hinton <dhinton@dresystems.com>
  */
-// ============================================================================
 
 #include "../test_config.h"
 #include "ace/OS_NS_stdio.h"

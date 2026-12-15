@@ -6,7 +6,6 @@ TestBroadcaster::TestBroadcaster()
 
 TestBroadcaster::~TestBroadcaster() noexcept
 {
-  // ensure nothrow guarantee
   try
   {
     disconnect();

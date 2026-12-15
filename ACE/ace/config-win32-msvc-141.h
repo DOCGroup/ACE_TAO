@@ -1,5 +1,5 @@
 /**
- *  @file   config-win32-msvc-141.h
+ *  @file config-win32-msvc-141.h
  *
  *  @brief  Microsoft Visual C++ 14.1 configuration file.
  *

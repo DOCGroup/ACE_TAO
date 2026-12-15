@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    test_i.cpp
- *
- *  Implementation of the Test interface.
+ *  @file test_i.cpp
+ *  @brief Implementation of the Test interface.
  */
-//=============================================================================
 
 #include "test_i.h"
 #include "tao/debug.h"

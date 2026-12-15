@@ -1,14 +1,8 @@
-//=============================================================================
 /**
- *  @file     test_i.h
- *
- *   Defines implementation classes for the interfaces
- *
+ *  @file test_i.h
+ *   @brief Defines implementation classes for the interfaces
  *  @author  Irfan Pyarali
  */
-//=============================================================================
-
-
 #include "testS.h"
 
 class Tie_i
@@ -20,7 +14,6 @@ public:
   /// Destructor.
   virtual ~Tie_i ();
 
-  // Simple doit method
   virtual CORBA::Long doit ();
 
 protected:

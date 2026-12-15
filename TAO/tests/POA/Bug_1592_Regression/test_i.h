@@ -1,13 +1,11 @@
-//=============================================================================
 /**
  * @file test_i.h
  *
- * Implementation header for the "test" IDL interface for the
+ * @brief Implementation header for the "test" IDL interface for the
  * "PortableInterceptor / ServantLocator" test.
  *
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
-//=============================================================================
 
 #ifndef TEST_I_H
 #define TEST_I_H

@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    argument_invoke.h
+ *  @file argument_invoke.h
  *
- *  Visitor for generating code for IDL operations. This is a visitor for
+ *  @brief Visitor for generating code for IDL operations. This is a visitor for
  *  passing arguments to the CDR operators in a compiled marshaling
  *  stub/skeleton
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef _BE_VISITOR_OPERATION_ARGUMENT_INVOKE_H_
 #define _BE_VISITOR_OPERATION_ARGUMENT_INVOKE_H_

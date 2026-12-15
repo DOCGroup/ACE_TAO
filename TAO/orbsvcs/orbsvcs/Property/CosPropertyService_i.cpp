@@ -1,12 +1,7 @@
-
-//=============================================================================
 /**
- *  @file   CosPropertyService_i.cpp
- *
+ *  @file CosPropertyService_i.cpp
  *  @author Alexander Babu Arulanthu <alex@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #include "orbsvcs/Log_Macros.h"
 #include "orbsvcs/Log_Macros.h"
@@ -54,8 +49,6 @@ CosProperty_Hash_Key::hash () const
 CosProperty_Hash_Key::~CosProperty_Hash_Key ()
 = default;
 
-//======================================================================
-
 CosProperty_Hash_Value::CosProperty_Hash_Value () = default;
 
 CosProperty_Hash_Value::CosProperty_Hash_Value (CORBA::Any const & any,
@@ -73,8 +66,6 @@ CosProperty_Hash_Value::CosProperty_Hash_Value (CosProperty_Hash_Value const & s
 
 CosProperty_Hash_Value::~CosProperty_Hash_Value ()
 = default;
-
-//======================================================================
 
 // Constructor.
 TAO_PropertySetFactory::TAO_PropertySetFactory () = default;
@@ -193,7 +184,6 @@ TAO_PropertySetFactory::create_initial_propertyset (
   return propset_ptr;
 }
 
-// Destructor.
 TAO_PropertySetDefFactory::~TAO_PropertySetDefFactory ()
 {
   // Release all the new'ed products.
@@ -202,8 +192,6 @@ TAO_PropertySetDefFactory::~TAO_PropertySetDefFactory ()
        pi++)
     delete this->propertysetdef_products_[pi];
 }
-
-//======================================================================
 
 // Constrctor.
 TAO_PropertySetDefFactory::TAO_PropertySetDefFactory () = default;
@@ -317,8 +305,6 @@ TAO_PropertySetDefFactory::create_initial_propertysetdef (
 
   return propsetdef_ptr;
 }
-
-//======================================================================
 
 // Makes default sized hash_table_. All the sequences are set the max
 // length as 0.
@@ -1020,7 +1006,6 @@ TAO_PropertySet::is_property_defined (char const *property_name)
     return 0;
 }
 
-
 // Makes default sized hash_table_.
 
 TAO_PropertySetDef::TAO_PropertySetDef () = default;
@@ -1575,8 +1560,6 @@ TAO_PropertyNamesIterator::destroy ()
 
   poa->deactivate_object (id.in ());
 }
-
-//======================================================================
 
 TAO_PropertiesIterator::TAO_PropertiesIterator (TAO_PropertySet &property_set)
   : iterator_ (property_set.hash_table_)

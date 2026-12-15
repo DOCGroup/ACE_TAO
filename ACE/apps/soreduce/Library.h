@@ -16,10 +16,11 @@
 // FUZZ: disable check_for_streams_include
 #include "ace/streams.h"
 
-// The MPC generator class serves as the base class used to output the
-// custom mpc files used to build the subsetted libraries.
-// The base class will make libACE_subset.so
-
+/**
+ * @brief Generates MPC files for subset libraries.
+ *
+ * The base class generates a project for libACE_subset.so.
+ */
 class MPC_Generator
 {
 public:
@@ -61,8 +62,12 @@ protected:
   void write_projectinfo() override;
 };
 
-// Generates makefiles for libs dependant on TAO.  This has a problem when
-// building libraries in the orbsvcs tree.
+/**
+ * @brief Generates MPC files for libraries that depend on TAO.
+ *
+ * The generated projects need special handling for libraries in the orbsvcs
+ * tree.
+ */
 class MPC_TAO_Dep_Lib : public MPC_TAO_Lib
 {
 public:
@@ -73,8 +78,12 @@ protected:
   void write_projectinfo() override;
 };
 
-//----------------------------------------------------------------------------
-
+/**
+ * @brief Models a shared library and the object modules it contains.
+ *
+ * It resolves undefined references by loading required modules and generates
+ * an MPC project to build a reduced library.
+ */
 class Library
 {
 public:
@@ -98,7 +107,7 @@ public:
   // set the path to find the .so files
   void set_path (const ACE_TCHAR *p );
 
-  // Load the actual .so files from the path.
+  /// Loads the object modules from the library path.
   void load_modules();
 
   // returns the library name

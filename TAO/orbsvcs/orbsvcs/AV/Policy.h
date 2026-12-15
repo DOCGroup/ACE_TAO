@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   Policy.h
- *
+ *  @file Policy.h
  *  @author Nagarajan Surendran <naga@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_AV_POLICY_H
 #define TAO_AV_POLICY_H

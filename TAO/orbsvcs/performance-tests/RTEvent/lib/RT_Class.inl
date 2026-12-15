@@ -1,6 +1,5 @@
 /**
  * @file RT_Class.inl
- *
  * @author Carlos O'Ryan <coryan@uci.edu>
  */
 

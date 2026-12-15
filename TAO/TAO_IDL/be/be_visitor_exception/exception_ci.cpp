@@ -1,13 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    exception_ci.cpp
- *
- *  Visitor generating code for Exception in the inline file.
- *
+ *  @file exception_ci.cpp
+ *  @brief Visitor generating code for Exception in the inline file.
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "exception.h"
 
@@ -18,7 +13,6 @@ be_visitor_exception_ci::be_visitor_exception_ci (be_visitor_context *ctx)
 
 be_visitor_exception_ci::~be_visitor_exception_ci () = default;
 
-// visit the Exception node and its scope
 int be_visitor_exception_ci::visit_exception (be_exception *node)
 {
   if (node->cli_inline_gen () || node->imported ())

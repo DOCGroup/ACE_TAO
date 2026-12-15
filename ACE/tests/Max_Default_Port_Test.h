@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    Max_Default_Port_Test.h
- *
- *   This is a test to verify ACE_MAX_DEFAULT_PORT is correct.
- *
+ *  @file Max_Default_Port_Test.h
+ *   @brief This is a test to verify ACE_MAX_DEFAULT_PORT is correct.
  *  @author Chanaka Liyanaarachchi <chanaka@ociweb.com>
  */
-//=============================================================================
-
 
 #ifndef ACE_TESTS_MAX_DEFAULT_PORT_TEST
 #define ACE_TESTS_MAX_DEFAULT_PORT_TEST

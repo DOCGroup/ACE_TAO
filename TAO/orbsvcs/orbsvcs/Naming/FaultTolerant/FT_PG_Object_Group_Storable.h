@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    FT_PG_Object_Group_Storable.h
- *
- *
- * Contains declaration for class FT_PG_Object_Group_Storable.
- *
+ *  @file FT_PG_Object_Group_Storable.h
+ * @brief Contains declaration for class FT_PG_Object_Group_Storable.
  *  @author Byron Harris <harrisb@ociweb.com>
  */
-//=============================================================================
 
 #ifndef FT_TAO_PG_OBJECT_GROUP_STORABLE_H_
 #define FT_TAO_PG_OBJECT_GROUP_STORABLE_H_
@@ -18,7 +13,6 @@
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
 #pragma once
 #endif /* ACE_LACKS_PRAGMA_ONCE */
-
 
 /////////////////////////////////
 // Includes needed by this header
@@ -68,7 +62,6 @@ namespace TAO
       TAO::Storable_Factory & storable_factory,
       TAO_FT_Naming_Replication_Manager *replicator);
 
-    /// Destructor
     ~FT_PG_Object_Group_Storable () override = default;
 
   public:

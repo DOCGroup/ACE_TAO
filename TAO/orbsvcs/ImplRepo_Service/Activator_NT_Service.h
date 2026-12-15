@@ -1,13 +1,10 @@
-//=============================================================================
 /**
- *  @file   Activator_NT_Service.h
- *
+ *  @file Activator_NT_Service.h
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  *  @author Jeff Parsons <parsons@cs.wustl.edu>
  *  @author John Tucker <jtucker@infoglide.com>
  *  @author Mike Vitalo <mvitalo@infoglide.com>
  */
-//=============================================================================
 
 #ifndef Activator_NT_Service_H
 #define Activator_NT_Service_H

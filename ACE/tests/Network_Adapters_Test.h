@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    Network_Adapters_Test.h
- *
- *  Definitions for Network_Adapters_Test.cpp.
- *
+ *  @file Network_Adapters_Test.h
+ *  @brief Definitions for Network_Adapters_Test.cpp.
  *  @author Robert S. Iakobashvili <roberti@go-WLAN.com> <coroberti@walla.co.il> Gonzalo A. Diethelm <gonzalo.diethelm@aditiva.com> made aceing
  */
-//=============================================================================
-
 
 #ifndef ACE_NETWORK_ADAPTERS_TEST_H
 #define ACE_NETWORK_ADAPTERS_TEST_H
@@ -160,10 +155,8 @@ public:
   using counter_sig = long;
 #endif
 
-  // Constructor.
   Stop_Handler (ACE_Reactor * const reactor = ACE_Reactor::instance ());
 
-  // Destructor.
   virtual ~Stop_Handler ();
 
   /// Initialization. Registers this for SIGINT, SIGTERM and SIGQUIT.
@@ -202,7 +195,6 @@ private:
 
   ACE_Sig_Set registered_signals_;
 };
-
 
 /*
  * TODO comment

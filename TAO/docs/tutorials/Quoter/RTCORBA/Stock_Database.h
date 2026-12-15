@@ -26,18 +26,15 @@ template <typename CALLBACK_TYPE>
 class Stock_Database : public ACE_Task_Base
 {
 public:
-  /// Default constructor
   /// Initializes the stock database with MSFT, IBM, and INTEL.
   /// @param the rate at which to perform updates
   Stock_Database (u_int rate = 1);
 
-  /// Constructor.
   /// @param file The name of a file to read initial stocks and values from.
   Stock_Database (const char *file, u_int rate = 1);
 
   using Init_Map = std::map<std::string, unsigned int>;
 
-  /// Constructor
   /// @param stockmap  A map containing stocks and initial values.  An initial value
   /// of 0 will be assigned a random start value.
   Stock_Database (Init_Map const &stockmap, u_int rate = 0);

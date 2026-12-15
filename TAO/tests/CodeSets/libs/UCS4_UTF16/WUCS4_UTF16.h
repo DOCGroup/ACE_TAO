@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    WUCS4_UTF16.h
- *
+ *  @file WUCS4_UTF16.h
  *  @author Phil Mesnier <mesnier_p@ociweb.com>
  */
-//=============================================================================
 
 #ifndef WUCS4_UTF16_H
 #define WUCS4_UTF16_H
@@ -19,8 +16,6 @@
 #include "ace/CDR_Stream.h"
 #include "WUCS4_UTF16_export.h"
 
-// ****************************************************************
-
 /**
  * @class WUCS4_UTF16
  *
@@ -33,7 +28,6 @@
 class UCS4_UTF16_Export WUCS4_UTF16 : public ACE_WChar_Codeset_Translator
 {
 public:
-  /// A do nothing constructor.
   WUCS4_UTF16 ();
 
   /// Virtual destruction

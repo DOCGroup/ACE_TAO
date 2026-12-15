@@ -1,8 +1,6 @@
 /**
- *  @file    os_byteswap.h
- *
- *  Byteswap methods
- *
+ *  @file os_byteswap.h
+ *  @brief Byteswap methods
  *  @author Johnny Willemsen  <jwillemsen@remedy.nl>
  */
 

@@ -1,13 +1,11 @@
-// ============================================================================
 /**
- *  @file   RTEvent_Logging_Service.h
+ *  @file RTEvent_Logging_Service.h
  *
- *  Front End of the Telecom Log Service
+ *  @brief Front End of the Telecom Log Service
  *  RTEvent_Logging_Service
  *
  *  @author D A Hanvey (d.hanvey@qub.ac.uk)
  */
-// ============================================================================
 
 #ifndef RTEVENT_LOGGING_SERVICE_H
 #define RTEVENT_LOGGING_SERVICE_H
@@ -16,14 +14,10 @@
 #include "orbsvcs/CosNamingC.h"
 #include "orbsvcs/Log/RTEventLogFactory_i.h"
 
+/// Implements the Telecom Log Service using the real-time Event Service.
 class RTEvent_Logging_Service
   : public ACE_Task_Base
 {
-  // = TITLE
-  //   RTEvent_Logging_Service
-  //
-  // = DESCRIPTION
-  //   Implementation of the Telecom Log Service
 
 public:
   RTEvent_Logging_Service ();
@@ -59,7 +53,6 @@ protected:
 
   /// Runs worker threads.
   int svc () override;
-  // Run worker threads.
 
 private:
   // = Data members

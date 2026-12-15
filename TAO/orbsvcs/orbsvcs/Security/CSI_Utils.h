@@ -1,6 +1,5 @@
 /**
  * @file CSI_Utils.h
- *
  * @author Ossama Othman <ossama@dre.vanderbilt.edu>
  */
 

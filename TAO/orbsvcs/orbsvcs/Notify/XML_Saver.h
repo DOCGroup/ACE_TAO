@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    XML_Saver.h
- *
+ *  @file XML_Saver.h
  *  @author Jonathan Pollack <pollack_j@ociweb.com>
  */
-//=============================================================================
 
 #ifndef XML_SAVER_H
 #define XML_SAVER_H

@@ -1,13 +1,11 @@
-//=============================================================================
 /**
- *  @file    TAO_Singleton_Manager.h
+ *  @file TAO_Singleton_Manager.h
  *
- *   Header file for the TAO-specific Singleton Manager.  Based
+ *   @brief Header file for the TAO-specific Singleton Manager.  Based
  *   entirely on ace/Object_Manager.{h,inl,cpp}.
  *
  *  @author  Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #ifndef TAO_SINGLETON_MANAGER_H
 #define TAO_SINGLETON_MANAGER_H

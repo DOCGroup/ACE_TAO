@@ -339,7 +339,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     catch (CosNaming::NamingContext::NotFound const&)
       {
         // Not on replica --- as it should be.
-        if (retried)  // Was found on the retry
+        if (retried)
           ACE_ERROR ((LM_ERROR,
                       "Was removed after short wait.\n"));
       }
@@ -401,7 +401,7 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     catch (CosNaming::NamingContext::NotFound const&)
       {
         // Not on replica --- as it should be.
-        if (retried)  // Was found on the retry
+        if (retried)
           ACE_ERROR ((LM_ERROR,
                       ACE_TEXT("Was removed after short wait.\n")));
       }
@@ -574,7 +574,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
   }
 
   // TODO: Cleanup namespace
-
 
   // TODO: Create object groups and bind them. Check the replica.
 

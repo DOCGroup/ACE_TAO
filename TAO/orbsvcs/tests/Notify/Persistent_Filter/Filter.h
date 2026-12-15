@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file   Filter.h
- *
- * Class to demo structured event filtering.
- *
+ *  @file Filter.h
+ * @brief Class to demo structured event filtering.
  *  @author Pradeep Gore <pradeep@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef NOTIFY_FILTER_CLIENT_H
 #define NOTIFY_FILTER_CLIENT_H
@@ -152,7 +147,6 @@ class FilterClient
   /// @}
 };
 
-/*****************************************************************/
 /**
  * @class Filter_StructuredPushConsumer
  *
@@ -203,8 +197,6 @@ protected:
   void disconnect_structured_push_consumer () override;
 };
 
-/*****************************************************************/
-
  /**
   * @class Filter_StructuredPushSupplier
   *
@@ -250,8 +242,6 @@ protected:
   // = StructuredPushSupplier method
   void disconnect_structured_push_supplier () override;
 };
-
-/***************************************************************************/
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

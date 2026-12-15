@@ -1,21 +1,16 @@
-
-//=============================================================================
 /**
- *  @file    argument_invoke.cpp
+ *  @file argument_invoke.cpp
  *
- *  Visitor to pass arguments to the CDR operators. This one helps in
+ *  @brief Visitor to pass arguments to the CDR operators. This one helps in
  *  generating the && and the , at the right place. This one is for the
  *  client stub side.
  *
  *  @author Aniruddha Gokhale
  */
-//=============================================================================
 
 #include "operation.h"
 
-// ************************************************************
 // operation visitor to handle the passing of arguments to the CDR operators
-// ************************************************************
 
 be_visitor_operation_argument_invoke::be_visitor_operation_argument_invoke (
     be_visitor_context

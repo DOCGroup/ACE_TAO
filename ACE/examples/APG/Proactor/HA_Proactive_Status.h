@@ -14,6 +14,7 @@
 
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO) || defined (ACE_HAS_AIO_CALLS)
 
+// The acceptor creates each service; callbacks destroy it on terminal errors.
 class HA_Proactive_Service : public ACE_Service_Handler
 {
 public:

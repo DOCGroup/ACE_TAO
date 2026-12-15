@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    FT_TestReplica_i.h
- *
- *  This file declares an implementation of CORBA interface TestReplica.
- *
+ *  @file FT_TestReplica_i.h
+ *  @brief This file declares an implementation of CORBA interface TestReplica.
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 //
 #ifndef FT_TESTREPLICA_I_H_
 #define FT_TESTREPLICA_I_H_

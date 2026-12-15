@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file    TS_Clerk_Handler.h
- *
+ *  @file TS_Clerk_Handler.h
  *  @author Prashant Jain
  */
-//=============================================================================
-
 
 #ifndef ACE_TS_CLERK_HANDLER_H
 #define ACE_TS_CLERK_HANDLER_H
@@ -70,11 +66,16 @@ public:
   // = Set/get the current state
   enum State
   {
-    IDLE = 1,      // Prior to initialization.
-    CONNECTING,    // During connection establishment.
-    ESTABLISHED,   // Connection is established and active.
-    DISCONNECTING, // In the process of disconnecting.
-    FAILED         // Connection has failed.
+    /// Prior to initialization.
+    IDLE = 1,
+    /// During connection establishment.
+    CONNECTING,
+    /// Connection is established and active.
+    ESTABLISHED,
+    /// In the process of disconnecting.
+    DISCONNECTING,
+    /// Connection has failed.
+    FAILED
   };
 
   // = Set/get the current state.
@@ -124,6 +125,7 @@ protected:
 
   enum
     {
+      /// 5 minutes is the maximum timeout.
       MAX_RETRY_TIMEOUT = 300
       // 5 minutes is the maximum timeout.
     };
@@ -176,7 +178,6 @@ private:
 class ACE_TS_Clerk_Processor : public ACE_Connector <ACE_TS_Clerk_Handler, ACE_SOCK_CONNECTOR>
 {
 public:
-  /// Default constructor
   ACE_TS_Clerk_Processor ();
 
   /// Query servers for time periodically (timeout value)
@@ -224,8 +225,10 @@ private:
 
   struct System_Time
     {
-      time_t *delta_time_;       // Diff between system time and local time
-      time_t *last_local_time_;  // Last local time
+      /// Difference between system time and local time.
+      time_t *delta_time_;
+      /// Last local time.
+      time_t *last_local_time_;
     };
 
   /// Clerk system time containing pointers to entries in shared memory

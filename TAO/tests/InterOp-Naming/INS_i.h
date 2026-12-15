@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file    INS_i.h
- *
- *  This class implements the INS interface.
- *
+ *  @file INS_i.h
+ *  @brief This class implements the INS interface.
  *  @author Vishal Kachroo <vishal@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef INS_I_H
 #define INS_I_H

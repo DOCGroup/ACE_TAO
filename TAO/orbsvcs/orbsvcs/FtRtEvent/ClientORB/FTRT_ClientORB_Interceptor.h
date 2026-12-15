@@ -1,11 +1,7 @@
-//=============================================================================
 /**
  *  @file FTRT_ClientORB_Interceptor.h
- *
  *  @author Huang-Ming Huang <hh1@cse.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef TAO_FTRT_CLIENTORB_INTERCEPTOR_H
 #define TAO_FTRT_CLIENTORB_INTERCEPTOR_H
@@ -39,7 +35,6 @@ public:
   /// ctor.
   FTRT_ClientORB_Interceptor (CORBA::Long transaction_depth);
 
-  /// dtor.
   ~FTRT_ClientORB_Interceptor () override = default;
 
   /// Canonical name of the interceptor.

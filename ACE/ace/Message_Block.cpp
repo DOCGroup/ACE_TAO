@@ -46,7 +46,6 @@ enum
   ACE_DATA_BLOCK_CLONE_LEAVE
 };
 
-
 // Setup Timeprobes
 ACE_TIMEPROBE_EVENT_DESCRIPTIONS (ACE_MB_Timeprobe_Description,
                                   ACE_MESSAGE_BLOCK_INIT_I_ENTER);

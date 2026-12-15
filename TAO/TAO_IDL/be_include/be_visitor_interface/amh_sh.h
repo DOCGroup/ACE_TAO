@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file   amh_sh.h
- *
- *  Specialized interface visitor for AMH
- *
+ *  @file amh_sh.h
+ *  @brief Specialized interface visitor for AMH
  *  @author Darrell Brunsch <brunsch@cs.wustl.edu>
  */
-//=============================================================================
 
 #ifndef AMH_SH_H_
 #define AMH_SH_H_

@@ -2,9 +2,7 @@
 #define object_reference_traits_base_hpp
 /**
  * @file
- *
  * @brief Base class for the object reference traits.
- *
  * @author Carlos O'Ryan
  */
 

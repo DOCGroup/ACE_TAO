@@ -1,8 +1,6 @@
 /**
- *  @file    ExtInterfaceDef_i.h
- *
- *  ExtInterfaceDef_i servant class.
- *
+ *  @file ExtInterfaceDef_i.h
+ *  @brief ExtInterfaceDef_i servant class.
  *  @author Jeff Parsons <j.parsons@vanderbilt.edu>
  */
 

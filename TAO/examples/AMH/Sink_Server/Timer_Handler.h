@@ -1,8 +1,6 @@
 /**
- *  @file  Timer_Handler.h
- *
+ *  @file Timer_Handler.h
  *  @brief  Fires servant upcall after a specified period of delay
- *
  *  @author Mayur Deshpande <mayur@ics.uci.edu>
  */
 

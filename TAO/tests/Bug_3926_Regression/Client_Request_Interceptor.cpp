@@ -36,7 +36,7 @@ Client_Request_Interceptor::send_request (
   CORBA::Boolean response_expected =
     ri->response_expected ();
 
-  if (!response_expected)   // A one-way request.
+  if (!response_expected)
     return;
 
   // Request 1 -- non-forwarded

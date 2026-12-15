@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    smart_proxy_ch.h
+ *  @file smart_proxy_ch.h
  *
- *  Concrete visitor for the Interface node.
+ *  @brief Concrete visitor for the Interface node.
  *  This provides code generation for smart proxy classes for an
  *  interface in the client header.
  *
  *  @author Kirthika Parameswaran
  */
-//=============================================================================
 
 #ifndef _BE_INTERFACE_SMART_PROXY_CH_H_
 #define _BE_INTERFACE_SMART_PROXY_CH_H_

@@ -1,14 +1,11 @@
-//=============================================================================
 /**
- *  @file    Policy_Tester.h
+ *  @file Policy_Tester.h
  *
- *   This class verifies that the policy are correctly embedded
+ *   @brief This class verifies that the policy are correctly embedded
  *   in the IOR.
  *
  *  @author  Angelo Corsaro <corsaro@cs.wustl.edu>
  */
-//=============================================================================
-
 
 #ifndef POLICY_TESTER_H_
 #define POLICY_TESTER_H_
@@ -24,7 +21,6 @@
 class Policy_Tester
 {
 public:
-  // Ctor/Dtor.
   Policy_Tester () = default;
   ~Policy_Tester () = default;
 

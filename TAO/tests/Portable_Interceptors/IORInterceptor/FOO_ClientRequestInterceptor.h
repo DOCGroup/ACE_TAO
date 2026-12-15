@@ -1,13 +1,11 @@
-//=============================================================================
 /**
  * @file FOO_ClientRequestInterceptor.h
  *
- * Implementation header for the "FOO" client request test
+ * @brief Implementation header for the "FOO" client request test
  * interceptor.
  *
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #ifndef FOO_CLIENT_REQUEST_INTERCEPTOR_H
 #define FOO_CLIENT_REQUEST_INTERCEPTOR_H

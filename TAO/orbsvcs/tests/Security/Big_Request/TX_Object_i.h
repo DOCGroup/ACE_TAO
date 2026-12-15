@@ -1,13 +1,9 @@
-//=============================================================================
 /**
  * @file TX_Object_i.h
- *
- * Header for the SSLIOP Big_Request test server implementation.
- *
+ * @brief Header for the SSLIOP Big_Request test server implementation.
  * @author Andrew Finnell
  * @author Ossama Othman <ossama@uci.edu>
  */
-//=============================================================================
 
 #ifndef TX_OBJECT_I_H
 #define TX_OBJECT_I_H
@@ -24,7 +20,6 @@ public:
   // Constructor
   TX_Object_i (CORBA::ORB_ptr orb);
 
-  // Destructor
   ~TX_Object_i () override = default;
 
   void send (DataSeq const & data) override;

@@ -199,7 +199,6 @@ TAO::Security::ORBInitializer::register_policy_factories (
   type = SecurityLevel3::ObjectCredentialsPolicyType;
   info->register_policy_factory (type, this->policy_factory_.in ());
 
-  // ----------------------------------------------------------------
 }
 
 TAO_END_VERSIONED_NAMESPACE_DECL

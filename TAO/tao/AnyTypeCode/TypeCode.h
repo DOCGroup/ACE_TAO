@@ -1,14 +1,12 @@
-//=============================================================================
 /**
- *  @file    TypeCode.h
+ *  @file TypeCode.h
  *
- *  Header file the @c CORBA::TypeCode class.
+ *  @brief Header file the @c CORBA::TypeCode class.
  *
  *  @author Ossama Othman <ossama@dre.vanderbilt.edu>
  *  @author DOC group at Vanderbilt University, Washington University
  *          and the University of California at Irvine.
  */
-//=============================================================================
 
 #ifndef TAO_TYPECODE_H
 #define TAO_TYPECODE_H
@@ -65,7 +63,6 @@ namespace CORBA
     class TAO_AnyTypeCode_Export Bounds : public UserException
     {
     public:
-      /// Constructor.
       Bounds ();
 
       static Bounds * _downcast (CORBA::Exception * ex);

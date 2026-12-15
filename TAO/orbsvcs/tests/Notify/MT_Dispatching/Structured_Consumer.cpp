@@ -1,6 +1,4 @@
-// ******************************************************************
 // Include Section
-// ******************************************************************
 
 #include "ace/Get_Opt.h"
 
@@ -12,18 +10,14 @@
 
 #include "Notify_Test_Client.h"
 
-// ******************************************************************
 // Data Section
-// ******************************************************************
 
 static Notify_Structured_Push_Consumer* consumers[1024] = {0};
 static ACE_TCHAR const *ior = ACE_TEXT ("file://supplier.ior");
 static unsigned int consumer_count = 1;
 static unsigned int expected = 1;
 
-// ******************************************************************
 // Subroutine Section
-// ******************************************************************
 
 class Consumer_Client : public Notify_Test_Client
 {
@@ -112,9 +106,7 @@ disconnect_consumers ()
   }
 }
 
-// ******************************************************************
 // Main Section
-// ******************************************************************
 
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

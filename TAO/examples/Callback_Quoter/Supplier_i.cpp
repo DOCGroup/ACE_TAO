@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    Supplier_i.cpp
- *
- *  Implementation of the Supplier class.
- *
+ *  @file Supplier_i.cpp
+ *  @brief Implementation of the Supplier class.
  *  @author Kirthika Parameswaran <kirthika@cs.wustl.edu>
  */
-//=============================================================================
 
 #include "Supplier_i.h"
 #include "tao/debug.h"

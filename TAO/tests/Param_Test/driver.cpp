@@ -1,14 +1,8 @@
-
-//=============================================================================
 /**
- *  @file    driver.cpp
- *
- *  Driver program
- *
+ *  @file driver.cpp
+ *  @brief Driver program
  *  @author   Aniruddha Gokhale
  */
-//=============================================================================
-
 
 #include "client.h"
 #include "driver.h"

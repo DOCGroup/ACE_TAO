@@ -1,8 +1,6 @@
-//=============================================================================
 /**
- *  @file    Adapter_Activator.h
+ *  @file Adapter_Activator.h
  */
-//=============================================================================
 
 #ifndef TAO_ADAPTER_ACTIVATOR_H
 #define TAO_ADAPTER_ACTIVATOR_H

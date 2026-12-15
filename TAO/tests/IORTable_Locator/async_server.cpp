@@ -13,7 +13,6 @@ CORBA::String_var testIOR;
 ACE_CString ior_table_name = "IORTable";
 bool use_async_locator = false;
 
-//*************************************************************************
 class AsyncLocatorTask
   : public virtual IORTable::AsyncLocator,
     public virtual CORBA::LocalObject
@@ -57,7 +56,6 @@ AsyncLocatorTask::AsyncLocatorTask (CORBA::ORB_ptr orb)
 {
 }
 
-//*************************************************************************
 class SyncLocatorTask
   : public virtual IORTable::Locator,
     public virtual CORBA::LocalObject

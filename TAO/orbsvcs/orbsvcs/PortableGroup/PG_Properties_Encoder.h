@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    PG_Properties_Encoder.h
- *
- *  This file declares a class to help manage PortableGroup::Properties
- *
+ *  @file PG_Properties_Encoder.h
+ *  @brief This file declares a class to help manage PortableGroup::Properties
  *  @author Dale Wilson <wilson_d@ociweb.com>
  */
-//=============================================================================
 #ifndef TAO_PG_PROPERTIES_ENCODER_H
 #define TAO_PG_PROPERTIES_ENCODER_H
 
@@ -61,7 +57,6 @@ namespace TAO_PG
      */
     Properties_Encoder ();
 
-    /// standard destructor
     ~Properties_Encoder () = default;
 
     /**

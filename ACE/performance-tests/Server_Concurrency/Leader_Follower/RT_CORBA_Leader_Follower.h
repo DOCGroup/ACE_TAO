@@ -1,15 +1,13 @@
-//=============================================================================
 /**
- *  @file    RT_CORBA_Leader_Follower.h
+ *  @file RT_CORBA_Leader_Follower.h
  *
- *   The leader follower test modified to suit RTCORBA tests. The
+ *   @brief The leader follower test modified to suit RTCORBA tests. The
  *   original  leader follower test has too many things that doesnt
  *   get what we are looking for (read it as just confusing enough)
  *   . Hence a new test.
  *
  *  @author Balachandran Natarajan <bala@cs.wustl.edu>
  */
-//=============================================================================
 #ifndef PERF_TEST_RT_CORBA_LEADER_FOLLOWER_H
 #define PERF_TEST_RT_CORBA_LEADER_FOLLOWER_H
 #include /**/ "ace/pre.h"
@@ -29,7 +27,6 @@ enum DEBUGGING_RANGE
   DEBUG_NONE = 0,
   DEBUG
 };
-
 
 /**
  * @class Synchronisers
@@ -61,7 +58,6 @@ private:
   /// A manual event
   ACE_Manual_Event event_;
 };
-
 
 /**
  * @class Leader_Follower_Task

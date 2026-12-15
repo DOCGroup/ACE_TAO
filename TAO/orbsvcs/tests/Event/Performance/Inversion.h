@@ -1,11 +1,7 @@
-//=============================================================================
 /**
- *  @file   Inversion.h
- *
+ *  @file Inversion.h
  *  @author Carlos O'Ryan (coryan@cs.wustl.edu)
  */
-//=============================================================================
-
 
 #ifndef EC_INVERSION_H
 #define EC_INVERSION_H

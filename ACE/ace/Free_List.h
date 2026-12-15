@@ -1,10 +1,7 @@
-//=============================================================================
 /**
- *  @file    Free_List.h
- *
+ *  @file Free_List.h
  *  @author Darrell Brunsch (brunsch@cs.wustl.edu)
  */
-//=============================================================================
 
 #ifndef ACE_FREE_LIST_H
 #define ACE_FREE_LIST_H

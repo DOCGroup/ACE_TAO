@@ -1,15 +1,12 @@
-
-//=============================================================================
 /**
- *  @file    be_operation.h
+ *  @file be_operation.h
  *
- *  Extension of class AST_Operation that provides additional means for C++
+ *  @brief Extension of class AST_Operation that provides additional means for C++
  *  mapping.
  *
  *  @author Copyright 1994-1995 by Sun Microsystems
  *  @author Inc. and Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef BE_OPERATION_H
 #define BE_OPERATION_H

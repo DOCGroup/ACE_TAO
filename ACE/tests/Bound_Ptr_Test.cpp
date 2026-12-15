@@ -1,7 +1,7 @@
 /**
- *  @file    Bound_Ptr_Test.cpp
+ *  @file Bound_Ptr_Test.cpp
  *
- *  This example tests the @c ACE_Strong_Bound_Ptr and
+ *  @brief This example tests the @c ACE_Strong_Bound_Ptr and
  *  @c ACE_Weak_Bound_Ptr and illustrates how they may be dispersed
  *  between multiple threads using an implementation of the Active
  *  Object pattern, which is available in the POSA2 book
@@ -327,8 +327,6 @@ run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Bound_Ptr_Test"));
 
-
-  // =========================================================================
   // The following test uses the ACE_Strong_Bound_Ptr in a single
   // thread of control, hence we use the ACE_Null_Mutex
 
@@ -416,7 +414,6 @@ run_main (int, ACE_TCHAR *[])
 
 #if defined (ACE_HAS_THREADS)
 
-  // =========================================================================
   // The following test uses the ACE_Strong_Bound_Ptr in multiple
   // threads of control.
 

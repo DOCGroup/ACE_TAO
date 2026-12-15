@@ -1,13 +1,8 @@
-//=============================================================================
 /**
- *  @file     DIOP_Endpoint.h
- *
- *   DIOP implementation of PP Framework Endpoint interface.
- *
+ *  @file DIOP_Endpoint.h
+ *   @brief DIOP implementation of PP Framework Endpoint interface.
  *  @author  Michael Kircher
  */
-//=============================================================================
-
 
 #ifndef TAO_DIOP_ENDPOINT_H
 #define TAO_DIOP_ENDPOINT_H

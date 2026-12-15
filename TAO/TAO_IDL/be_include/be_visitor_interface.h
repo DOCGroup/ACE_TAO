@@ -1,12 +1,8 @@
-//=============================================================================
 /**
- *  @file    be_visitor_interface.h
- *
- *  Concrete visitor for the Interface class
- *
+ *  @file be_visitor_interface.h
+ *  @brief Concrete visitor for the Interface class
  *  @author Carlos O'Ryan and Aniruddha Gokhale
  */
-//=============================================================================
 
 #ifndef TAO_BE_VISITOR_INTERFACE_H
 #define TAO_BE_VISITOR_INTERFACE_H
