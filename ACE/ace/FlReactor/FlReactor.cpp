@@ -161,7 +161,6 @@ ACE_FlReactor::fl_timeout_proc (void* reactor)
   self->reset_timeout ();
 }
 
-
 int
 ACE_FlReactor::register_handler_i (ACE_HANDLE handle,
                                    ACE_Event_Handler *handler,

@@ -39,5 +39,4 @@ private:
   int debug_;
 };
 
-
 #endif // ANALYZER_H

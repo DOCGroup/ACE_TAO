@@ -1,6 +1,5 @@
 #include "Name.h"
 
-
 #define TAO_Notify_Tests_DECLARE_NAME(target, name) \
 char const* const TAO_Notify_Tests_Name::target = name;
 

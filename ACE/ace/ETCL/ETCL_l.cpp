@@ -52,7 +52,6 @@
 #define yyconst
 #endif
 
-
 #ifdef YY_USE_PROTOS
 #define YY_PROTO(proto) proto
 #else
@@ -139,7 +138,6 @@ extern FILE *yyin, *yyout;
  */
 typedef unsigned int yy_size_t;
 
-
 struct yy_buffer_state
 {
   FILE *yy_input_file;
@@ -210,7 +208,6 @@ static char yy_hold_char;
 
 static int yy_n_chars;    /* number of characters read into yy_ch_buf */
 
-
 int yyleng;
 
 /* Points to current character in buffer. */
@@ -258,7 +255,6 @@ static void yy_flex_free YY_PROTO(( void * ));
   }
 
 #define YY_AT_BOL() (yy_current_buffer->yy_at_bol)
-
 
 typedef unsigned char YY_CHAR;
 FILE *yyin = (FILE *) 0, *yyout = (FILE *) 0;
@@ -690,9 +686,7 @@ yy_find_action:
 
     YY_DO_BEFORE_ACTION;
 
-
 do_action:  /* This label is used only to access EOF actions. */
-
 
     switch ( yy_act )
   { /* beginning of action switch */
@@ -1308,7 +1302,6 @@ char *yy_bp;
 
   *--yy_cp = (char) c;
 
-
   yytext_ptr = yy_bp;
   yy_hold_char = *yy_cp;
   yy_c_buf_p = yy_cp;
@@ -1384,7 +1377,6 @@ static int input()
   *yy_c_buf_p = '\0'; /* preserve yytext */
   yy_hold_char = *++yy_c_buf_p;
 
-
   return c;
   }
 #endif /* YY_NO_INPUT */
@@ -1393,7 +1385,6 @@ void yyflush_current_buffer ()
 {
   YY_FLUSH_BUFFER;
 }
-
 
 #ifdef YY_USE_PROTOS
 void yyrestart( FILE *input_file )
@@ -1408,7 +1399,6 @@ FILE *input_file;
   yy_init_buffer( yy_current_buffer, input_file );
   yy_load_buffer_state();
   }
-
 
 #ifdef YY_USE_PROTOS
 void yy_switch_to_buffer( YY_BUFFER_STATE new_buffer )
@@ -1439,7 +1429,6 @@ YY_BUFFER_STATE new_buffer;
   yy_did_buffer_switch_on_eof = 1;
   }
 
-
 #ifdef YY_USE_PROTOS
 void yy_load_buffer_state()
 #else
@@ -1451,7 +1440,6 @@ void yy_load_buffer_state()
   yyin = yy_current_buffer->yy_input_file;
   yy_hold_char = *yy_c_buf_p;
   }
-
 
 #ifdef YY_USE_PROTOS
 YY_BUFFER_STATE yy_create_buffer( FILE *file, int size )
@@ -1483,7 +1471,6 @@ int size;
   return b;
   }
 
-
 #ifdef YY_USE_PROTOS
 void yy_delete_buffer( YY_BUFFER_STATE b )
 #else
@@ -1503,7 +1490,6 @@ YY_BUFFER_STATE b;
   yy_flex_free( (void *) b );
   }
 
-
 #ifdef YY_USE_PROTOS
 void yy_init_buffer( YY_BUFFER_STATE b, FILE *file )
 #else
@@ -1511,7 +1497,6 @@ void yy_init_buffer( b, file )
 YY_BUFFER_STATE b;
 FILE *file;
 #endif
-
 
   {
   yy_flush_buffer( b );
@@ -1521,7 +1506,6 @@ FILE *file;
 
   b->yy_is_interactive = file ? (ACE_OS::isatty( ACE_OS::fileno(file) ) > 0) : 0;
   }
-
 
 #ifdef YY_USE_PROTOS
 void yy_flush_buffer( YY_BUFFER_STATE b )
@@ -1590,7 +1574,6 @@ yy_size_t size;
   }
 #endif
 
-
 #ifndef YY_NO_SCAN_STRING
 #ifdef YY_USE_PROTOS
 YY_BUFFER_STATE yy_scan_string( yyconst char *yy_str )
@@ -1606,7 +1589,6 @@ yyconst char *yy_str;
   return yy_scan_bytes( yy_str, len );
   }
 #endif
-
 
 #ifndef YY_NO_SCAN_BYTES
 #ifdef YY_USE_PROTOS
@@ -1646,7 +1628,6 @@ int len;
   }
 #endif
 
-
 #ifndef YY_NO_PUSH_STATE
 #ifdef YY_USE_PROTOS
 static void yy_push_state( int new_state )
@@ -1680,7 +1661,6 @@ int new_state;
   }
 #endif
 
-
 #ifndef YY_NO_POP_STATE
 static void yy_pop_state()
   {
@@ -1690,7 +1670,6 @@ static void yy_pop_state()
   BEGIN(yy_start_stack[yy_start_stack_ptr]);
   }
 #endif
-
 
 #ifndef YY_NO_TOP_STATE
 static int yy_top_state()
@@ -1763,7 +1742,6 @@ yyconst char *s;
   }
 #endif
 
-
 #ifdef YY_USE_PROTOS
 static void *yy_flex_alloc( yy_size_t size )
 #else
@@ -1810,7 +1788,6 @@ int main()
   }
 #endif
 //#line 122 "ETCL/ETCL.ll"
-
 
 const char*
 extract_string(char* str)

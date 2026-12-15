@@ -219,5 +219,4 @@ MT_Priority::grain ()
   return this->grain_;
 }
 
-
 ACE_SINGLETON_TEMPLATE_INSTANTIATE(ACE_Singleton, Globals,  ACE_Null_Mutex);

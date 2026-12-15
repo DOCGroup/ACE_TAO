@@ -141,7 +141,6 @@ public:
           return -1;
         }
 
-
       return 0;
     }
 
@@ -197,7 +196,6 @@ public:
           ex._tao_print_exception ("Exception caught in thread:");
           return -1;
         }
-
 
       return 0;
     }
@@ -270,7 +268,6 @@ ACE_TMAIN (int argc, ACE_TCHAR *argv[])
       ex._tao_print_exception ("Exception caught:");
       return -1;
     }
-
 
   return 0;
 }

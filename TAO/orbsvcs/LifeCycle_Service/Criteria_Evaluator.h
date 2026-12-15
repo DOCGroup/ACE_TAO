@@ -41,7 +41,3 @@ private:
 
 #endif /* CRITERIA_EVALUATOR_H */
 
-
-
-
-

@@ -143,7 +143,6 @@ TAO_AV_Endpoint_Reactive_Strategy <T_StreamEndpoint, T_VDev, T_MediaCtrl>::activ
 
       anyval <<= media_ctrl_obj_.in();
 
-
      this->vdev_->define_property ("Related_MediaCtrl",
                                    anyval);
     }
@@ -626,7 +625,6 @@ TAO_AV_Child_Process<T_StreamEndpoint, T_VDev, T_MediaCtrl>::make_mediactrl (T_M
                   -1);
   return 0;
 }
-
 
 template <class T_StreamEndpoint, class T_VDev , class T_MediaCtrl>
 int

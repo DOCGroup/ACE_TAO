@@ -30,5 +30,4 @@ private:
   Terminator& terminator_;
 };
 
-
 #endif /* TESTI_H_  */

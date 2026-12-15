@@ -88,5 +88,4 @@ private:
   wchar_reference ref_;
 };
 
-
 #endif /* INTEROP_WCHAR_I_H_ */

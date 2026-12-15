@@ -1094,7 +1094,6 @@ void ACE_POSIX_Asynch_Connect_Result::connect_handle (ACE_HANDLE handle)
   this->aio_fildes = handle;
 }
 
-
 ACE_POSIX_Asynch_Connect_Result::ACE_POSIX_Asynch_Connect_Result
   (ACE_Handler::Proxy_Ptr const &handler_proxy,
    ACE_HANDLE connect_handle,
@@ -1510,7 +1509,6 @@ ACE_POSIX_Asynch_Connect::handle_output (ACE_HANDLE fd)
   post_result (result, proactor);
   return 0;
 }
-
 
 int
 ACE_POSIX_Asynch_Connect::handle_close (ACE_HANDLE fd, ACE_Reactor_Mask)
@@ -2065,7 +2063,6 @@ ACE_POSIX_Asynch_Read_Dgram_Result::saddr () const
   return (sockaddr *) this->remote_address_->get_addr ();
 }
 
-
 int
 ACE_POSIX_Asynch_Read_Dgram_Result::flags () const
 {
@@ -2162,7 +2159,6 @@ ACE_POSIX_Asynch_Write_Dgram_Result::handle () const
 {
   return this->handle_;
 }
-
 
 ACE_Message_Block*
 ACE_POSIX_Asynch_Write_Dgram_Result::message_block () const

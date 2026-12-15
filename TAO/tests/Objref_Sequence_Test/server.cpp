@@ -66,7 +66,6 @@ ServerServant::CreateExtra (CORBA::ULong len,
               "(%P|%t) Returned from CreateExtra ()\n"));
 }
 
-
 void
 ServerServant::DeleteExtra (ServerSequence const &seq)
 {

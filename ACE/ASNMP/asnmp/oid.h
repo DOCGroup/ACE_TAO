@@ -1,5 +1,3 @@
-
-
 #ifndef OID_CLS_
 #define OID_CLS_
 /**
@@ -119,7 +117,6 @@ public:
    * returns 1 , >
    */
   int left_comparison( const unsigned long n, Oid const &o) const;
-
 
   /**
    * compare the n rightmost bytes (right-to-left)

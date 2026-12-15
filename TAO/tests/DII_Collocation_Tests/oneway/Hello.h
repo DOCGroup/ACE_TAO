@@ -1,4 +1,3 @@
-
 #ifndef HELLO_H
 #define HELLO_H
 #include /**/ "ace/pre.h"
@@ -90,7 +89,6 @@ private:
 
   CORBA::ULong error_count_;
 };
-
 
 #include /**/ "ace/post.h"
 #endif /* HELLO_H */

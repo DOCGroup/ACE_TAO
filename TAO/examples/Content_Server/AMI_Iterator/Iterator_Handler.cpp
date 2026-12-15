@@ -73,7 +73,6 @@ Iterator_Handler::destroy ()
   this->deactivate ();
 }
 
-
 void
 Iterator_Handler::run (int *request_count,
                        char const *pathname,
@@ -137,7 +136,6 @@ Iterator_Handler::deactivate ()
   // Now deactivate the iterator object.
   poa->deactivate_object (oid.in ());
 }
-
 
 int
 Iterator_Handler::get_viewer (char *viewer,

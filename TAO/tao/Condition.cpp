@@ -37,7 +37,6 @@ TAO_Condition<MUTEX>::TAO_Condition ()
            TAO_SYNCH_CONDITION (*this->mutex_));
 }
 
-
 template <class MUTEX>
 TAO_Condition<MUTEX>::~TAO_Condition ()
 {

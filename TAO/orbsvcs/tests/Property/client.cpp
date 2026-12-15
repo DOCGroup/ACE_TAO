@@ -137,7 +137,6 @@ Client::test_define_property ()
   propsetdef_->define_property ("float_property",
                                 anyval);
 
-
   // Prepare a String and "define" that in the PropertySet.
   CORBA::String_var strvar (CORBA::string_dup ("Test_String"));
   anyval <<= strvar.in ();
@@ -145,7 +144,6 @@ Client::test_define_property ()
   anyval >>= newstr;
   propsetdef_->define_property ("string_property",
                                 anyval);
-
 
   return 0;
 }
@@ -590,7 +588,6 @@ Client::test_define_property_with_mode ()
   propsetdef_->define_property_with_mode ("long_property",
                                           anyval,
                                           CosPropertyService::fixed_normal);
-
 
   // Prepare a Float and "define" that in the PropertySet.
   CORBA::Float f = 3.14F;

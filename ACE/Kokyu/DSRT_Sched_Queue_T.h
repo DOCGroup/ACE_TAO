@@ -152,7 +152,6 @@ namespace Kokyu
                   More_Eligible_Comparator,
                   ACE_SYNCH_NULL_MUTEX>;
 
-
     using RB_Tree_Dispatch_Item_Node =
       ACE_RB_Tree_Node<DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits>,
                        DSRT_Dispatch_Item_var<DSRT_Scheduler_Traits>>;

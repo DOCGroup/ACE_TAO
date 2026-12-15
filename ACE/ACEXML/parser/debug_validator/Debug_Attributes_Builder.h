@@ -62,7 +62,6 @@ public:
    */
   int validAttr () override;
 
-
   /**
    * Dump the content of the attribute definition.
    */
@@ -149,7 +148,6 @@ protected:
   /// Collection of attributes.
   ACEXML_ATT_MAP attributes_;
 };
-
 
 #include /**/ "ace/post.h"
 

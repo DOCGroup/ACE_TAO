@@ -54,7 +54,6 @@ ACEXML_Entity_Manager::reset ()
   return 0;
 }
 
-
 ACEXML_INLINE size_t
 ACEXML_Entity_Manager::size () const
 {

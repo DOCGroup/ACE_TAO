@@ -29,7 +29,6 @@ class CSD_PT_TestInf_Export AppShutdown
     OrbShutdownTask orb_shutdown_task_;
 };
 
-
 #define TheAppShutdown AppShutdown::instance()
 
 #endif

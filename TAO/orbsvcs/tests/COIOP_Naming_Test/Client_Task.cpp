@@ -1,8 +1,6 @@
-
 #include "Client_Task.h"
 #include "tao/ORB_Core.h"
 #include "TestC.h"
-
 
 Client_Task::Client_Task (CosNaming::NamingContext_ptr root_context,
                           CORBA::ORB_ptr corb,

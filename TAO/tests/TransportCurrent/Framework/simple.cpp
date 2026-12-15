@@ -19,11 +19,9 @@ testCurrentORBInitializer (int argc, ACE_TCHAR *argv[])
     ACE_ERROR_RETURN ((LM_ERROR,
                        ACE_TEXT ("Unable to get the Transport Current\n")), -1);
 
-
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("testCurrentORBInitializer: OK\n")));
   return 0;
 }
-
 
 int
 testCurrentLoader (int, char *[])
@@ -68,7 +66,6 @@ testCurrentLoader (int, char *[])
   ACE_DEBUG ((LM_DEBUG, ACE_TEXT ("testCurrentLoader: OK\n")));
   return 0;
 }
-
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])

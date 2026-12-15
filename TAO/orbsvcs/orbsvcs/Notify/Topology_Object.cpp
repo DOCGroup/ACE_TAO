@@ -47,7 +47,6 @@ namespace TAO_Notify
     return this->topology_parent_;
   }
 
-
   Topology_Object *
   Topology_Object::load_child (ACE_CString const & /*type*/,
     CORBA::Long /* id */,

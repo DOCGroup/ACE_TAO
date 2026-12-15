@@ -34,7 +34,6 @@ private:
   bool* close_called_;
 };
 
-
 int Close_Handler::close(u_long )
 {
   ACE_DEBUG ((LM_DEBUG,"Close_Handler::close \n"));

@@ -111,7 +111,6 @@ TAO_ORB_Core::object_is_nil (CORBA::Object_ptr obj)
   return retval;
 }
 
-
 ACE_INLINE TAO_Service_Callbacks::Profile_Equivalence
 TAO_ORB_Core::is_profile_equivalent (TAO_Profile const *this_p,
                                      TAO_Profile const *that_p)

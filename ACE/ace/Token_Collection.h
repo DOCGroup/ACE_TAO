@@ -154,7 +154,6 @@ public:
              ACE_Synch_Options &options =
              ACE_Synch_Options::defaults) override;
 
-
   /// Renew the token corresponding to @a token_name.  The other
   /// parameters are passed to <token>::renew.
   virtual int renew (ACE_TCHAR const *token_name,

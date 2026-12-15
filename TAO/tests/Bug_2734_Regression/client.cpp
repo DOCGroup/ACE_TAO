@@ -80,7 +80,6 @@ send_echo (TO_TYPE ctype, CORBA::ORB_ptr orb,
     }
 }
 
-
 int ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {
   try

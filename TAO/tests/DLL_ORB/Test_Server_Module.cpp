@@ -200,7 +200,6 @@ Test_Server_Module::svc ()
   return 0;
 }
 
-
 ACE_STATIC_SVC_DEFINE (Test_Server_Module,
                        ACE_TEXT ("Test_Server_Module"),
                        ACE_SVC_OBJ_T,

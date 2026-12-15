@@ -15,7 +15,6 @@
 
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
-
 using TAO_EC_Event_Initializer = void (*) (RtecEventComm::Event&);
 
 /**

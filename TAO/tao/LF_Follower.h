@@ -20,7 +20,6 @@
 #include "ace/Synch_Traits.h"
 #include "ace/Intrusive_List_Node.h"
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 class TAO_Leader_Follower;

@@ -19,7 +19,6 @@
  * - capture traces with different numbers of skipped frames
  */
 
-
 struct SomeException
 {
   static const ssize_t SKIP = 1; //@TODO: #ifdef this for MACOSX which needs 2

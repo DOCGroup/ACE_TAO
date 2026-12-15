@@ -53,7 +53,6 @@ public:
    */
   int fini ();
 
-
   size_t notifications() const;
 
   /// @name Disabled operations

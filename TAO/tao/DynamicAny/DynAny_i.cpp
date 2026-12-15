@@ -749,7 +749,6 @@ TAO_DynAny_i::equal (DynamicAny::DynAny_ptr rhs)
               }
               break;
 
-
             case CORBA::tk_longdouble:
               {
                 CORBA::LongDoubleSeq_var lvalues(this->get_longdouble_seq());
@@ -798,7 +797,6 @@ TAO_DynAny_i::destroy ()
       this->destroyed_ = true;
     }
 }
-
 
 DynamicAny::DynAny_ptr
 TAO_DynAny_i::current_component ()

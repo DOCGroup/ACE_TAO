@@ -79,7 +79,6 @@ private:
   ACE_OFF_T min_bytes_ {10 * 1024};
 };
 
-
 ACE_STATIC_SVC_DECLARE (TAO_SHMIOP_Protocol_Factory)
 ACE_FACTORY_DECLARE (TAO_Strategies, TAO_SHMIOP_Protocol_Factory)
 

@@ -48,7 +48,6 @@ public:
   /// Install the timeout handler
   virtual long schedule_timer (CORBA::ULong , ACE_Time_Value const &) = 0;
 
-
   /// A helper method that can be used by the subclasses
   /**
    * The semantics of this helper method needs careful attention. A

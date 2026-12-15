@@ -59,7 +59,6 @@ int run_main (int, ACE_TCHAR *[])
 {
   ACE_START_TEST (ACE_TEXT ("Intrusive_Auto_Ptr_Test"));
 
-
   One *theone (new One(0));
 
   {

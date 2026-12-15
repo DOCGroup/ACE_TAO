@@ -66,7 +66,6 @@ public:
     PROACTOR_CB     = 4
   };
 
-
   enum SystemType  // open for future extention
   {
     ACE_OS_UNDEFINED= 0x0000,
@@ -319,7 +318,6 @@ class ACE_Export ACE_POSIX_AIOCB_Proactor : public ACE_POSIX_Proactor
   friend class ACE_POSIX_Asynch_Operation;
   friend class ACE_POSIX_Asynch_Accept;
   friend class ACE_POSIX_Asynch_Connect;
-
 
 public:
   /// Constructor defines max number asynchronous operations
@@ -596,7 +594,6 @@ protected:
    */
   sigset_t RT_completion_signals_;
 };
-
 
 #endif /* ACE_HAS_POSIX_REALTIME_SIGNALS */
 

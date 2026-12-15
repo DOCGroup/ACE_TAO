@@ -19,7 +19,6 @@
 #include "ace/Null_Mutex.h"
 #include "ace/OS_NS_unistd.h"
 
-
 static int debug = 0;
 static char const *one_second_timeout = "one second timeout";
 static char const *two_second_timeout = "two second timeout";

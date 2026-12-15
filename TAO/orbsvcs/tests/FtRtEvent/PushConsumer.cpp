@@ -8,7 +8,6 @@ PushConsumer_impl::PushConsumer_impl(CORBA::ORB_ptr orb)
 {
 }
 
-
 void
 PushConsumer_impl::push (RtecEventComm::EventSet const & event)
 {
@@ -22,7 +21,6 @@ PushConsumer_impl::push (RtecEventComm::EventSet const & event)
     ACE_OS::printf("Received data : %d,  single trip time = %d usec\n", x, static_cast<int> (elaps/10));
   }
 }
-
 
 void
 PushConsumer_impl::disconnect_push_consumer ()

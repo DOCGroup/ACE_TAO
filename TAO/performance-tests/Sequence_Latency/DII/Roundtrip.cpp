@@ -40,7 +40,6 @@ Roundtrip::test_double_method (Test::double_load const &,
   return send_time;
 }
 
-
 Test::Timestamp
 Roundtrip::test_short_method (Test::short_load const &,
                               Test::Timestamp send_time)

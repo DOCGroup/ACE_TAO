@@ -109,5 +109,4 @@ private:
   TAO_ORB_Manager* orb_manager_ptr_;
 };
 
-
 #endif /* MT_CLIENT_TEST_MT_SERVER_H */

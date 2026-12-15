@@ -836,7 +836,6 @@ ACE_Object_Manager::fini ()
   return 0;
 }
 
-
 #if !defined (ACE_HAS_NONSTATIC_OBJECT_MANAGER)
 /**
  * @class ACE_Object_Manager_Manager

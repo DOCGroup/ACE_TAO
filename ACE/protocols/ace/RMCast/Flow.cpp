@@ -73,7 +73,6 @@ namespace ACE_RMCast
 
         l.release ();
 
-
         timespec time;
         time.tv_sec = 0;
         time.tv_nsec = static_cast<unsigned long> (dev * 500000.0);

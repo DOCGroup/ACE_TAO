@@ -1,10 +1,8 @@
-
 #ifndef JAWS_BUILD_DLL
 #define JAWS_BUILD_DLL
 #endif /*JAWS_BUILD_DLL*/
 
 #include "jaws3/Datagram.h"
-
 
 JAWS_Datagram::JAWS_Datagram (JAWS_Datagram_Impl *impl)
   : impl_ (impl)

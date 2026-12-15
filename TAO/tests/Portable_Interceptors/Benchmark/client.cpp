@@ -42,7 +42,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 void
 run_test (Test_Interceptors::Secure_Vault_ptr server)
 {
@@ -139,7 +138,6 @@ run_test (Test_Interceptors::Secure_Vault_ptr server)
 
   marker.dump_stats (ACE_TEXT ("update records  method  "), gsf, 3);
 }
-
 
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])

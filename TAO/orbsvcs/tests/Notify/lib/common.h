@@ -17,7 +17,6 @@
 
 #include "orbsvcs/CosNotifyChannelAdminS.h"
 
-
 TAO_NOTIFY_TEST_Export
 char const* Any_String (CORBA::Any const& any);
 

@@ -615,7 +615,6 @@ TAO_AV_RTP_Object::send_frame (char const*,
   return 0;
 }
 
-
 TAO_AV_RTP_Object::TAO_AV_RTP_Object (TAO_AV_Callback *callback,
                                       TAO_AV_Transport *transport)
   : TAO_AV_Protocol_Object (callback, transport)

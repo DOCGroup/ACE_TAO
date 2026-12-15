@@ -1206,7 +1206,6 @@ private:
   /// Caller must hold the owning transport cache manager's lock.
   bool is_idle ();
 
-
 private:
   /// Our messaging object.
   TAO_GIOP_Message_Base *messaging_object_;

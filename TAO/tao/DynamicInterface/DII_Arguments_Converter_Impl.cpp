@@ -141,7 +141,6 @@ TAO_DII_Arguments_Converter_Impl::Initializer ()
     ace_svc_desc_TAO_DII_Arguments_Converter_Impl);
 }
 
-
 TAO_END_VERSIONED_NAMESPACE_DECL
 
 ACE_STATIC_SVC_DEFINE (

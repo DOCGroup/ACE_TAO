@@ -419,7 +419,6 @@ TAO_Trading_Loader::init_multicast_server ()
   return 0;
 }
 
-
 int
 TAO_Trading_Loader::parse_args (int &argc, ACE_TCHAR *argv [])
 {

@@ -114,7 +114,6 @@ Test_DynArray::run_test ()
 
       ftc1->from_any (in_any2);
 
-
       analyzer.analyze (ftc1.in ());
 
       CORBA::Any_var out_any1 =

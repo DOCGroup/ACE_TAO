@@ -74,7 +74,6 @@ public:
   /// @brief Convert relative TimeBase::TimeT to a ACE_Time_Value.
   static ACE_Time_Value to_Time_Value (TimeBase::TimeT const &rhs);
 
-
   /// @brief Convert absolute ACE_Time_Value to a TimeBase::TimeT
   static void Absolute_Time_Value_to_TimeT (TimeBase::TimeT &lhs,
                                             ACE_Time_Value const &rhs);

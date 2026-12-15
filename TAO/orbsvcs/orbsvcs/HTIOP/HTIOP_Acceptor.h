@@ -159,7 +159,6 @@ namespace TAO
                                  TAO_MProfile &mprofile,
                                  CORBA::Short priority);
 
-
     protected:
       /// Array of ACE::HTBP::Addr instances, each one corresponding to a
       /// given network interface.

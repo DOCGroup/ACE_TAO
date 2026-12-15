@@ -39,5 +39,4 @@ private:
   JAWS_Default_Dispatch_Policy policy_;
 };
 
-
 #endif /* !defined (JAWS_SERVER_H) */

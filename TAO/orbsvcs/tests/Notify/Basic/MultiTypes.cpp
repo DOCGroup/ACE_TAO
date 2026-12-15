@@ -155,7 +155,6 @@ MultiTypes::init (int argc,
 
   any_consumer_->connect (this->consumer_admin_.in ());
 
-
   sequence_consumer_->init (root_poa_.in ());
 
   sequence_consumer_->connect (this->consumer_admin_.in ());

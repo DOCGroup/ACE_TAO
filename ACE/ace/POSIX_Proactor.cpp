@@ -143,7 +143,6 @@ ACE_POSIX_Proactor::create_asynch_read_stream_result
   return implementation;
 }
 
-
 ACE_Asynch_Write_Stream_Impl *
 ACE_POSIX_Proactor::create_asynch_write_stream ()
 {
@@ -178,7 +177,6 @@ ACE_POSIX_Proactor::create_asynch_write_stream_result
                   nullptr);
   return implementation;
 }
-
 
 ACE_Asynch_Read_File_Impl *
 ACE_POSIX_Proactor::create_asynch_read_file ()
@@ -219,7 +217,6 @@ ACE_POSIX_Proactor::create_asynch_read_file_result
   return implementation;
 }
 
-
 ACE_Asynch_Write_File_Impl *
 ACE_POSIX_Proactor::create_asynch_write_file ()
 {
@@ -258,7 +255,6 @@ ACE_POSIX_Proactor::create_asynch_write_file_result
                   nullptr);
   return implementation;
 }
-
 
 ACE_Asynch_Read_Dgram_Impl *
 ACE_POSIX_Proactor::create_asynch_read_dgram ()
@@ -300,7 +296,6 @@ ACE_POSIX_Proactor::create_asynch_read_dgram_result
   return implementation;
 }
 
-
 ACE_Asynch_Write_Dgram_Impl *
 ACE_POSIX_Proactor::create_asynch_write_dgram ()
 {
@@ -340,7 +335,6 @@ ACE_POSIX_Proactor::create_asynch_write_dgram_result
   return implementation;
 }
 
-
 ACE_Asynch_Accept_Impl *
 ACE_POSIX_Proactor::create_asynch_accept ()
 {
@@ -379,7 +373,6 @@ ACE_POSIX_Proactor::create_asynch_accept_result
   return implementation;
 }
 
-
 ACE_Asynch_Connect_Impl *
 ACE_POSIX_Proactor::create_asynch_connect ()
 {
@@ -411,7 +404,6 @@ ACE_POSIX_Proactor::create_asynch_connect_result
                   nullptr);
   return implementation;
 }
-
 
 ACE_Asynch_Transmit_File_Impl *
 ACE_POSIX_Proactor::create_asynch_transmit_file ()
@@ -804,7 +796,6 @@ ACE_POSIX_AIOCB_Proactor::get_impl_type ()
   return PROACTOR_AIOCB;
 }
 
-
 int
 ACE_POSIX_AIOCB_Proactor::close ()
 {
@@ -902,7 +893,6 @@ int ACE_POSIX_AIOCB_Proactor::delete_result_aiocb_list ()
 
           char * op = (aiocb_list_[ai]->aio_lio_opcode == LIO_WRITE )?
             "WRITE":"READ" ;
-
 
           ACELIB_ERROR ((LM_ERROR,
                       ACE_TEXT("slot=%d op=%s status=%d xfercnt=%d %s\n"),
@@ -1320,7 +1310,6 @@ ACE_POSIX_AIOCB_Proactor::find_completed_aio_i (int &error_status, size_t &trans
   return asynch_result;
 }
 
-
 int
 ACE_POSIX_AIOCB_Proactor::start_aio (ACE_POSIX_Asynch_Result *result,
                                      ACE_POSIX_Proactor::Opcode op)
@@ -1501,7 +1490,6 @@ ACE_POSIX_AIOCB_Proactor::start_aio_i (ACE_POSIX_Asynch_Result *result)
 
   return ret_val;
 }
-
 
 int
 ACE_POSIX_AIOCB_Proactor::start_deferred_aio ()
@@ -1883,7 +1871,6 @@ ACE_POSIX_SIG_Proactor::setup_signal_handler (int signal_number) const
 #endif
   return 0;
 }
-
 
 int
 ACE_POSIX_SIG_Proactor::block_signals () const

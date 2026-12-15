@@ -7,9 +7,7 @@
 
 #include "Stopwatch_display.h"
 
-
 #include <Xm/Xm.h>
-
 
 class Timer_imp
 {
@@ -57,6 +55,5 @@ class Timer_imp
   /// Required by Xt functions
   XtAppContext app_;
 };
-
 
 #endif /* TIMER_H */

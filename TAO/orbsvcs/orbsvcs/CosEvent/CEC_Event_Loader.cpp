@@ -57,7 +57,6 @@ TAO_CEC_Event_Loader::init (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 CORBA::Object_ptr
 TAO_CEC_Event_Loader::create_object (CORBA::ORB_ptr orb,
                                      int argc,

@@ -476,7 +476,6 @@ namespace CORBA
   };
 }  // End namespace CORBA
 
-
 TAO_AnyTypeCode_Export CORBA::Boolean
 operator<< (TAO_OutputCDR & cdr, CORBA::TypeCode_ptr const tc);
 

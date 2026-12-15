@@ -74,7 +74,6 @@ Test_ULongLong::run_sii_test (Param_Test_ptr objref)
                                            this->inout_,
                                            this->out_);
 
-
       return 0;
     }
   catch (CORBA::Exception const& ex)

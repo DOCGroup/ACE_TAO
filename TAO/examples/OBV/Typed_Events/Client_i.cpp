@@ -65,7 +65,6 @@ Checkpoint_Client_i::run (char const *name,
       l_e->do_print ();
       checkpoint->put_event (l_e);
 
-
       ACE_DEBUG ((LM_DEBUG, "\nNow getting the alarms:\n"));
 
       Event_List_var list (checkpoint->get_critical_events ());

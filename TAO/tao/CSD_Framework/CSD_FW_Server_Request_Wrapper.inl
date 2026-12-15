@@ -9,7 +9,6 @@ TAO::CSD::FW_Server_Request_Wrapper::FW_Server_Request_Wrapper
 {
 }
 
-
 ACE_INLINE
 void
 TAO::CSD::FW_Server_Request_Wrapper::clone()
@@ -23,7 +22,6 @@ TAO::CSD::FW_Server_Request_Wrapper::clone()
       this->is_clone_ = true;
     }
 }
-
 
 ACE_INLINE
 void

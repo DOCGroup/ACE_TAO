@@ -32,7 +32,6 @@ public:
   /// The thread entry point.
   int svc () override;
 
-
 private:
   /// The ORB
   CORBA::ORB_var orb_;

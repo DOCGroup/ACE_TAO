@@ -9,7 +9,6 @@
 #include "jaws3/Protocol_Handler.h"
 #include "jaws3/Options.h"
 
-
 JAWS_TPR_Concurrency::JAWS_TPR_Concurrency ()
   : getting_ (0)
   , shutdown_task_ (0)

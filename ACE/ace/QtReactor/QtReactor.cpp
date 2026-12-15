@@ -484,7 +484,6 @@ int ACE_QtReactor::remove_handler_i (ACE_HANDLE handle ,
   return result;
 }
 
-
 int
 ACE_QtReactor::remove_handler_i (ACE_Handle_Set const &handles,
                                  ACE_Reactor_Mask  mask)
@@ -527,7 +526,6 @@ ACE_QtReactor::reset_timeout ()
   }
 
 }
-
 
 long
 ACE_QtReactor::schedule_timer (ACE_Event_Handler *handler,
