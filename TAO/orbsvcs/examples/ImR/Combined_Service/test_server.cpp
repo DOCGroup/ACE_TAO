@@ -18,9 +18,9 @@ public:
   test_i () : n_(0)
   {
   }
-  virtual ~test_i () {
+  ~test_i () override {
   }
-  virtual CORBA::Long get ()
+  CORBA::Long get () override
   {
     ACE_DEBUG((LM_DEBUG, "dynserver: get() %d\n", ++n_));
     return n_;

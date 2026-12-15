@@ -9,12 +9,12 @@
 class ACE_Svc_Export Baseline_Base_Test : public Baseline_Test_Base
 {
 public:
-  virtual int acquire ();
-  virtual int release ();
+  int acquire () override;
+  int release () override;
   // These two method are used to test try_acquire performance.
 
-  virtual int test_acquire_release ();
-  virtual int test_try_lock ();
+  int test_acquire_release () override;
+  int test_try_lock () override;
   // Real test methods.
 };
 

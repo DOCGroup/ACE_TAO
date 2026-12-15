@@ -56,7 +56,7 @@ public:
    * memory-mapped file.  Returns 0 when all items have been seen,
    * else 1.
    */
-  virtual int next (ACE_CString &url);
+  int next (ACE_CString &url) override;
 
 private:
   /// HTTP URL that we're iterating over.
@@ -79,7 +79,7 @@ public:
    * memory-mapped file header.  Returns 0 when we've reached the end
    * of the header.  seen, else 1.
    */
-  virtual int next (ACE_CString &line);
+  int next (ACE_CString &line) override;
 
 private:
   /// HTTP URL that we're iterating over.
@@ -108,7 +108,7 @@ public:
    * <buffer.size> <= @c BUFSIZ .  Returns 0 when we've reached the end
    * of the header, else 1.
    */
-  virtual int next (ACE_CString &buffer);
+  int next (ACE_CString &buffer) override;
 
 private:
   /// HTTP URL that we're iterating over.

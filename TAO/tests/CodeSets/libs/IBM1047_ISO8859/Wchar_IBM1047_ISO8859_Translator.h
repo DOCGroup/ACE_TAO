@@ -39,23 +39,23 @@ public:
   WIBM1047_ISO8859 ();
 
   /// Virtual destruction
-  virtual ~WIBM1047_ISO8859 ();
+  ~WIBM1047_ISO8859 () override;
 
   // = Documented in $ACE_ROOT/ace/CDR_Stream.h
-  virtual ACE_CDR::Boolean read_wchar (ACE_InputCDR &, ACE_CDR::WChar &);
-  virtual ACE_CDR::Boolean read_wstring (ACE_InputCDR &, ACE_CDR::WChar *&);
-  virtual ACE_CDR::Boolean read_wchar_array (ACE_InputCDR &,
+  ACE_CDR::Boolean read_wchar (ACE_InputCDR &, ACE_CDR::WChar &) override;
+  ACE_CDR::Boolean read_wstring (ACE_InputCDR &, ACE_CDR::WChar *&) override;
+  ACE_CDR::Boolean read_wchar_array (ACE_InputCDR &,
                                             ACE_CDR::WChar *,
-                                            ACE_CDR::ULong);
-  virtual ACE_CDR::Boolean write_wchar (ACE_OutputCDR &, ACE_CDR::WChar);
-  virtual ACE_CDR::Boolean write_wstring (ACE_OutputCDR &,
+                                            ACE_CDR::ULong) override;
+  ACE_CDR::Boolean write_wchar (ACE_OutputCDR &, ACE_CDR::WChar) override;
+  ACE_CDR::Boolean write_wstring (ACE_OutputCDR &,
                                          ACE_CDR::ULong,
-                                         ACE_CDR::WChar const *);
-  virtual ACE_CDR::Boolean write_wchar_array (ACE_OutputCDR &,
+                                         ACE_CDR::WChar const *) override;
+  ACE_CDR::Boolean write_wchar_array (ACE_OutputCDR &,
                                              ACE_CDR::WChar const *,
-                                             ACE_CDR::ULong);
-  virtual ACE_CDR::ULong ncs () {return 0x10020417;}
-  virtual ACE_CDR::ULong tcs () {return 0x00010001;}
+                                             ACE_CDR::ULong) override;
+  ACE_CDR::ULong ncs () override {return 0x10020417;}
+  ACE_CDR::ULong tcs () override {return 0x00010001;}
 };
 
 #include /**/ "ace/post.h"

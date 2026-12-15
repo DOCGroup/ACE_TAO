@@ -34,19 +34,19 @@ public:
     ~Descriptor ();
 
     /// Returns the default POA of this object
-    PortableServer::POA_ptr _default_POA ();
+    PortableServer::POA_ptr _default_POA () override;
 
     /// write buffer to File corresponding to this Descriptor
-    virtual CORBA::Long write (File::Descriptor::DataBuffer const &buffer);
+    CORBA::Long write (File::Descriptor::DataBuffer const &buffer) override;
 
-    virtual File::Descriptor::DataBuffer *read (CORBA::Long num_bytes);
+    File::Descriptor::DataBuffer *read (CORBA::Long num_bytes) override;
 
     /// seek to the offset in file from whence
-    virtual CORBA::ULong lseek (CORBA::ULong offset,
-                                CORBA::Long whence);
+    CORBA::ULong lseek (CORBA::ULong offset,
+                        CORBA::Long whence) override;
 
     /// closes the file corresponding to the requested ObjectID
-    virtual void destroy ();
+    void destroy () override;
 
   private:
     /// Extracts the ACE_HANDLE from the objectID
@@ -72,14 +72,14 @@ public:
     ~System ();
 
     ///Returns the default POA of this object
-    PortableServer::POA_ptr _default_POA ();
+    PortableServer::POA_ptr _default_POA () override;
 
     /// Opens a file ,creates a Descriptor reference with the
     /// ACE_HANDLE and returns that reference
     File::Descriptor_ptr open (char const *file_name,
-                               CORBA::Long flags);
+                               CORBA::Long flags) override;
 
-    void shutdown ();
+    void shutdown () override;
   private:
     CORBA::ORB_var orb_;
 

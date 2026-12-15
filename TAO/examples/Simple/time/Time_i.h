@@ -25,13 +25,13 @@ public:
   Time_i ();
 
   /// Destructor
-  virtual ~Time_i ();
+  ~Time_i () override;
 
   /// Return the current time/date on the server
-  virtual CORBA::Long current_time ();
+  CORBA::Long current_time () override;
 
   /// Shutdown the server.
-  virtual void shutdown ();
+  void shutdown () override;
 
   /// Set the ORB pointer.
   void orb (CORBA::ORB_ptr o);

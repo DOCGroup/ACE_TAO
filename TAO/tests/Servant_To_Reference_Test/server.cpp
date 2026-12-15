@@ -19,7 +19,7 @@ public:
   {
   }
 
-  int svc ();
+  int svc () override;
 
 private:
   PortableServer::POA_var p_;

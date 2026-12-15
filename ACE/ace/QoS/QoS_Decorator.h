@@ -43,16 +43,16 @@ public:
   ACE_QoS_Decorator_Base (ACE_Event_Handler *event_handler);
 
   /// Destructor.
-  ~ACE_QoS_Decorator_Base ();
+  ~ACE_QoS_Decorator_Base () override;
 
   /// Forwards the request to its event_handler_ component.
-  virtual ACE_HANDLE get_handle () const;
+  ACE_HANDLE get_handle () const override;
 
   /// Forwards the request to its event_handler_ component.
-  virtual int handle_input (ACE_HANDLE fd);
+  int handle_input (ACE_HANDLE fd) override;
 
   /// Forwards the request to its event_handler_ component.
-  virtual int handle_qos (ACE_HANDLE fd);
+  int handle_qos (ACE_HANDLE fd) override;
 
 private:
   /// The event handler that is decorated by this class.
@@ -72,13 +72,13 @@ private:
 class ACE_QoS_Export ACE_QoS_Event_Handler : public ACE_Event_Handler
 {
   /// Destructor.
-  ~ACE_QoS_Event_Handler ();
+  ~ACE_QoS_Event_Handler () override;
 
   /// Returns the RAPI file descriptor for receiving QoS events.
-  virtual ACE_HANDLE get_handle () const;
+  ACE_HANDLE get_handle () const override;
 
   /// Calls the base class handle_input ().
-  virtual int handle_input (ACE_HANDLE fd);
+  int handle_input (ACE_HANDLE fd) override;
 
   /// Sets the QoS session.
   void qos_session (ACE_QoS_Session *qos_session);
@@ -121,16 +121,16 @@ public:
                      ACE_Reactor *reactor = ACE_Reactor::instance ());
 
   /// Destructor.
-  ~ACE_QoS_Decorator ();
+  ~ACE_QoS_Decorator () override;
 
   /// Calls the base class get_handle ().
-  virtual ACE_HANDLE get_handle () const;
+  ACE_HANDLE get_handle () const override;
 
   /// Calls the base class handle_input ().
-  virtual int handle_input (ACE_HANDLE fd);
+  int handle_input (ACE_HANDLE fd) override;
 
   /// Calls the base class handle_qos ().
-  virtual int handle_qos (ACE_HANDLE fd);
+  int handle_qos (ACE_HANDLE fd) override;
 
   /// This method registers the QoS Event Handler with the Reactor
   /// to receive RAPI events.

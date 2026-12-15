@@ -23,14 +23,14 @@ public:
   bool is_done () const;
 
   // = The skeleton methods
-  virtual CORBA::Boolean get_data (CORBA::ULong size,
-                                   Test::Payload_out payload);
+  CORBA::Boolean get_data (CORBA::ULong size,
+                           Test::Payload_out payload) override;
 
-  virtual CORBA::Long get_event_count ();
+  CORBA::Long get_event_count () override;
 
-  virtual void ping ();
+  void ping () override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   TAO_SYNCH_MUTEX mutex_;

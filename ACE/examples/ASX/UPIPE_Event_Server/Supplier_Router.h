@@ -29,7 +29,7 @@ class Supplier_Handler
 {
 public:
   Supplier_Handler (ACE_Thread_Manager *tm = 0);
-  virtual int open (void *);
+  int open (void *) override;
 };
 
 /// The interface between a supplier and an Event Service ACE_Stream.
@@ -40,13 +40,13 @@ public:
 
 protected:
   // ACE_Task hooks..
-  virtual int open (void *a = 0);
-  virtual int close (u_long flags = 0);
-  virtual int put (ACE_Message_Block *msg, ACE_Time_Value * = 0);
-  virtual int svc ();
+  int open (void *a = 0) override;
+  int close (u_long flags = 0) override;
+  int put (ACE_Message_Block *msg, ACE_Time_Value * = 0) override;
+  int svc () override;
 
   // Dynamic linking hooks inherited from Peer_Router.
-  virtual int info (ACE_TCHAR **info_string, size_t length) const;
+  int info (ACE_TCHAR **info_string, size_t length) const override;
 };
 
 #endif /* ACE_HAS_THREADS */

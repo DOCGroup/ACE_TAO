@@ -12,7 +12,7 @@ class SML_Server : public SM_Server
 {
 public:
   SML_Server ();
-  virtual ~SML_Server ();
+  ~SML_Server () override;
 };
 
 #endif /* _SML_SERVER_H */

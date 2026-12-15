@@ -59,14 +59,14 @@ public:
                    ACE_Thread_Manager* thr_manager = 0);
 
 
-  ~Dispatcher_Task ();
+  ~Dispatcher_Task () override;
   int initialize();
 
   int enqueue (Dispatch_Command const* cmd,
            QoSDescriptor const& qos_info);
 
   /// Process the events in the queue.
-  int svc ();
+  int svc () override;
 
   ConfigInfo const& get_curr_config_info() const;
   Priority_t preemption_priority() const;

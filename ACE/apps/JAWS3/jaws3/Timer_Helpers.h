@@ -22,10 +22,10 @@ public:
   {
   }
 
-  int handle_timeout (ACE_Time_Value const &tv, void const *act);
+  int handle_timeout (ACE_Time_Value const &tv, void const *act) override;
 
   /// Called directly when timer is canceled.
-  int handle_close (ACE_HANDLE h, ACE_Reactor_Mask m);
+  int handle_close (ACE_HANDLE h, ACE_Reactor_Mask m) override;
 
 private:
   JAWS_Event_Completer *completer_;

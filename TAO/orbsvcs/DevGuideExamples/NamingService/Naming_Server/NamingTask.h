@@ -8,7 +8,7 @@ class NamingTask : public ACE_Task<ACE_MT_SYNCH>
 {
 public:
   NamingTask (int argc, ACE_TCHAR** argv);
-  virtual int svc();
+  int svc() override;
   void waitInit ();
   void end();
 

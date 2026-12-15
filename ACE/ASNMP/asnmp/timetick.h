@@ -47,19 +47,19 @@ public:
   TimeTicks( TimeTicks const &t);
 
   /// destructor
-  ~TimeTicks();
+  ~TimeTicks() override;
 
   /// syntax type
-  SmiUINT32 get_syntax();
+  SmiUINT32 get_syntax() override;
 
   /// get a printable ASCII value
-  char const *to_string();
+  char const *to_string() override;
 
   /// create a new instance of this Value
-  SnmpSyntax *clone() const;
+  SnmpSyntax *clone() const override;
 
   /// copy an instance of this Value
-  SnmpSyntax& operator=(SnmpSyntax &val);
+  SnmpSyntax& operator=(SnmpSyntax &val) override;
 
   /// overloaded assignment
   TimeTicks& operator=( TimeTicks const &uli);

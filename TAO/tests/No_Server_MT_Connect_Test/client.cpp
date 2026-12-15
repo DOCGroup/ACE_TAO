@@ -52,7 +52,7 @@ public:
 
 
   /// The thread entry point.
-  virtual int svc ();
+  int svc () override;
 
 private:
   Simple_Server_var server_;

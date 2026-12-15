@@ -33,20 +33,20 @@ public:
   public:
     Entry (CORBA::ORB_ptr orb,
            PortableServer::POA_ptr poa);
-    ~Entry ();
+    ~Entry () override;
 
-    virtual void invoke (CORBA::ServerRequest_ptr request);
+    void invoke (CORBA::ServerRequest_ptr request) override;
     // The invoke() method receives requests issued to any CORBA
     // object incarnated by the DSI servant and performs the
     // processing necessary to execute the request.
 
-    virtual CORBA::RepositoryId _primary_interface (PortableServer::ObjectId const &oid,
-                                                    PortableServer::POA_ptr poa);
+    CORBA::RepositoryId _primary_interface (PortableServer::ObjectId const &oid,
+                                            PortableServer::POA_ptr poa) override;
     // The _primary_interface() method receives an ObjectId value and
     // a POA_ptr as input parameters and returns a valid RepositoryId
     // representing the most-derived interface for that oid.
 
-    virtual PortableServer::POA_ptr _default_POA ();
+    PortableServer::POA_ptr _default_POA () override;
     // Returns the default POA for this servant.
 
     virtual void is_a (CORBA::ServerRequest_ptr request);
@@ -68,21 +68,21 @@ public:
   public:
     Agent (CORBA::ORB_ptr orb,
            PortableServer::POA_ptr poa);
-    ~Agent ();
+    ~Agent () override;
 
-    virtual Database::Entry_ptr create_entry (char const *key,
-                                              char const *entry_type,
-                                              const Database::NVPairSequence &initial_attributes);
+    Database::Entry_ptr create_entry (char const *key,
+                                      char const *entry_type,
+                                      const Database::NVPairSequence &initial_attributes) override;
 
-    virtual Database::Entry_ptr find_entry (char const *key,
-                                            char const *entry_type);
+    Database::Entry_ptr find_entry (char const *key,
+                                    char const *entry_type) override;
 
-    virtual void destroy_entry (const char *key,
-                                const char *entry_type);
+    void destroy_entry (const char *key,
+                        const char *entry_type) override;
 
-    virtual void shutdown ();
+    void shutdown () override;
 
-    virtual PortableServer::POA_ptr _default_POA ();
+    PortableServer::POA_ptr _default_POA () override;
     // Returns the default POA for this servant.
 
   protected:

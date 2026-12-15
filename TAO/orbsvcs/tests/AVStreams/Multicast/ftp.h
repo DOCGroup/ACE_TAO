@@ -54,7 +54,7 @@ public:
                               Client *client_ptr);
   // constructor . The orb manager is needed for the TAO_AV_Endpoint_Reactive_Strategy_A.
 
-  virtual int make_stream_endpoint (FTP_Client_StreamEndPoint *& endpoint);
+  int make_stream_endpoint (FTP_Client_StreamEndPoint *& endpoint) override;
   // hook to make our streamendpoint taking a Client pointer
 private:
   Client *client_;

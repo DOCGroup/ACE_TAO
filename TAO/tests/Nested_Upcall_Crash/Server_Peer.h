@@ -17,9 +17,9 @@ public:
 
   void callme(Test::Peer_ptr callback,
               CORBA::ULong max_depth,
-              Test::Payload const & extra_data);
-  void crash();
-  void noop();
+              Test::Payload const & extra_data) override;
+  void crash() override;
+  void noop() override;
 
 private:
   unsigned int seed_;

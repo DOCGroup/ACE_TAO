@@ -44,7 +44,7 @@ public:
 
 protected:
   // Service handler factory method.
-  virtual AIO_Input_Handler *make_handler ();
+  AIO_Input_Handler *make_handler () override;
 
   // Set of all connected clients
   ACE_Unbounded_Set<AIO_Input_Handler *> clients_;
@@ -61,9 +61,9 @@ protected:
 
 public:
   // Service Configurator hook methods.
-  virtual int init (int argc, ACE_TCHAR *argv[]);
-  virtual int fini ();
-  virtual int svc ();
+  int init (int argc, ACE_TCHAR *argv[]) override;
+  int fini () override;
+  int svc () override;
 };
 
 AIO_Output_Handler::~AIO_Output_Handler () {
@@ -328,8 +328,8 @@ int AIO_Client_Logging_Daemon::svc () {
 class AIO_Client_Logging_Daemon : public ACE_Task<ACE_NULL_SYNCH> {
 public:
   // Service Configurator hook methods.
-  virtual int init (int, ACE_TCHAR *[]);
-  virtual int fini ();
+  int init (int, ACE_TCHAR *[]) override;
+  int fini () override;
 };
 
 int AIO_Client_Logging_Daemon::init (int, ACE_TCHAR *[]) {

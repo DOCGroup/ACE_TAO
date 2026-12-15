@@ -18,10 +18,10 @@ public:
   Roundtrip (CORBA::ORB_ptr orb);
 
   // = The skeleton methods
-  virtual Test::Timestamp test_method (Test::Timestamp send_time,
-                                       Test::number cl_number);
+  Test::Timestamp test_method (Test::Timestamp send_time,
+                               Test::number cl_number) override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   /// Use an ORB reference to convert strings to objects and shutdown

@@ -80,21 +80,21 @@ public:
                 size_t concurrent_threads);
 
   /// Destructor.
-  ~Task_Handler ();
+  ~Task_Handler () override;
 
   /// Called when object is removed from the ACE_Reactor
-  virtual int handle_close (ACE_HANDLE handle,
-                            ACE_Reactor_Mask close_mask);
+  int handle_close (ACE_HANDLE handle,
+                    ACE_Reactor_Mask close_mask) override;
 
   /// Handle events being signaled by the main thread.
-  int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0);
+  int handle_signal (int signum, siginfo_t * = 0, ucontext_t * = 0) override;
 
   /// Called when timer expires.
-  virtual int handle_timeout (ACE_Time_Value const &tv,
-                              void const *arg = 0);
+  int handle_timeout (ACE_Time_Value const &tv,
+                      void const *arg = 0) override;
 
   /// Task event loop.
-  int svc ();
+  int svc () override;
 
   //FUZZ: disable check_for_lack_ACE_OS
   /// Signal an event.

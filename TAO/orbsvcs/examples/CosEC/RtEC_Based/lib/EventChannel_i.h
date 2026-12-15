@@ -28,7 +28,7 @@ public:
   TAO_CosEC_EventChannel_i ();
 
   /// Destructor.
-  ~TAO_CosEC_EventChannel_i () = default;
+  ~TAO_CosEC_EventChannel_i () override = default;
 
   /// Activates the ConsumerAdmin and SupplierAdmin servants.  Returns
   /// -1 on error, 0 on success.
@@ -38,14 +38,14 @@ public:
 
   /// The for_consumers method will return the same ConsumerAdmin_ptr
   /// everytime its called.
-  virtual CosEventChannelAdmin::ConsumerAdmin_ptr for_consumers ();
+  CosEventChannelAdmin::ConsumerAdmin_ptr for_consumers () override;
 
   /// The for_suppliers method will return the same SupplierAdmin_ptr
   /// everytime its called.
-  virtual CosEventChannelAdmin::SupplierAdmin_ptr for_suppliers ();
+  CosEventChannelAdmin::SupplierAdmin_ptr for_suppliers () override;
 
   /// Destroys this Event Channel object.
-  virtual void destroy ();
+  void destroy () override;
 
   /// Destroys this Event Channel object and deletes it.
   void shutdown ();

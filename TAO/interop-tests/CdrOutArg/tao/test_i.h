@@ -18,9 +18,9 @@ class CDR_Out_Arg_i : public POA_Interop::CDR_Out_Arg
 public:
   CDR_Out_Arg_i (CORBA::ORB_ptr orb);
 
-  void get_out (CORBA::Long_out arg);
+  void get_out (CORBA::Long_out arg) override;
 
-  void shutdown ();
+  void shutdown () override;
 
 private:
   /// The ORB pseudo-reference (for shutdown).

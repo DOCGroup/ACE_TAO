@@ -13,16 +13,15 @@ class  Messenger_i
 public:
   Messenger_i (CORBA::ORB_ptr orb, long instance);
 
-  virtual ~Messenger_i ();
+  ~Messenger_i () override;
 
-  virtual
   CORBA::Long send_message (
       ::CORBA::Long thread,
       ::CORBA::Long iter,
       ::CORBA::Long obj,
-      ::CORBA::Long req);
+      ::CORBA::Long req) override;
 
-  virtual void shutdownOrb ();
+  void shutdownOrb () override;
 
   bool acknowledgeHit();
 

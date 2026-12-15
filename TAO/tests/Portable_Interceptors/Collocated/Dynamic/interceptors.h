@@ -26,26 +26,26 @@ class Echo_Client_Request_Interceptor
 public:
   Echo_Client_Request_Interceptor ();
   // ctor.
-  virtual ~Echo_Client_Request_Interceptor ();
+  ~Echo_Client_Request_Interceptor () override;
   // dtor.
 
-  virtual char * name ();
+  char * name () override;
   // Canonical name of the interceptor.
 
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual void send_poll (
-      PortableInterceptor::ClientRequestInfo_ptr);
+  void send_poll (
+      PortableInterceptor::ClientRequestInfo_ptr) override;
 
-  virtual void send_request (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void send_request (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  virtual void receive_other (
-        PortableInterceptor::ClientRequestInfo_ptr);
+  void receive_other (
+        PortableInterceptor::ClientRequestInfo_ptr) override;
 
-  virtual void receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri);
+  void receive_reply (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
-  virtual void receive_exception (
-      PortableInterceptor::ClientRequestInfo_ptr ri);
+  void receive_exception (
+      PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
   // Some identifiers that are used for error checking
   static CORBA::ULong client_interceptor_check_;
@@ -62,24 +62,24 @@ class Echo_Server_Request_Interceptor
 public:
   Echo_Server_Request_Interceptor ();
   // cotr.
-  ~Echo_Server_Request_Interceptor ();
+  ~Echo_Server_Request_Interceptor () override;
   // dotr.
 
-  virtual char * name ();
+  char * name () override;
   // Canonical name of the interceptor.
 
-  virtual void destroy ();
+  void destroy () override;
 
-  virtual void receive_request_service_contexts (
-        PortableInterceptor::ServerRequestInfo_ptr);
+  void receive_request_service_contexts (
+        PortableInterceptor::ServerRequestInfo_ptr) override;
 
-  virtual void receive_request (PortableInterceptor::ServerRequestInfo_ptr ri);
+  void receive_request (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  virtual void send_reply (PortableInterceptor::ServerRequestInfo_ptr ri);
+  void send_reply (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  virtual void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri);
+  void send_exception (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
-  virtual void send_other (PortableInterceptor::ServerRequestInfo_ptr);
+  void send_other (PortableInterceptor::ServerRequestInfo_ptr) override;
 
   // Some identifiers that are used for error checking
   static CORBA::ULong server_interceptor_check_;

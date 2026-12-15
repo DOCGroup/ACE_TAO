@@ -17,25 +17,25 @@ ACE_Time_Value ping_end (0,0);
 class SharedIntfCB : public POA_Test_Idl::AMI_SharedIntfHandler
 {
 public:
-  void ping ()
+  void ping () override
   {
     ACE_DEBUG ((LM_DEBUG, "ping returned\n"));
     ping_end = ping_end.now ();
   }
 
-  void ping_excep (::Messaging::ExceptionHolder * )
+  void ping_excep (::Messaging::ExceptionHolder * ) override
   {
     ACE_DEBUG ((LM_DEBUG, "exception caught on ping req\n"));
     ping_end = ping_end.now ();
   }
 
-  void do_upcall ()
+  void do_upcall () override
   {
     ACE_DEBUG ((LM_DEBUG, "upcall returned\n"));
     upcall_end = upcall_end.now ();
   }
 
-  void do_upcall_excep (::Messaging::ExceptionHolder * excep )
+  void do_upcall_excep (::Messaging::ExceptionHolder * excep ) override
   {
     try
       {

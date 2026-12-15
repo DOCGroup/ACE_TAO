@@ -35,7 +35,7 @@ public:
   TAO_Notify_Constraint_Interpreter ();
 
   /// Destructor
-  virtual ~TAO_Notify_Constraint_Interpreter ();
+  ~TAO_Notify_Constraint_Interpreter () override;
 
   /**
    * This method builds an expression tree representing the

@@ -19,7 +19,7 @@ public:
                CORBA::Boolean exception);
 
   /// Thread entry point
-  int svc ();
+  int svc () override;
 
 private:
   ACE_TCHAR const *input_;

@@ -36,29 +36,29 @@ public:
   EC_Connect ();
 
   // = The EC_Driver methods
-  virtual int parse_args (int& argc, ACE_TCHAR* argv[]);
-  virtual void print_usage ();
-  virtual void print_args () const;
+  int parse_args (int& argc, ACE_TCHAR* argv[]) override;
+  void print_usage () override;
+  void print_args () const override;
 
   /// Don't run the suppliers, just test connect and disconnect calls.
-  void execute_test ();
+  void execute_test () override;
 
-  virtual void dump_results ();
+  void dump_results () override;
 
-  virtual void connect_consumer (
+  void connect_consumer (
     RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin,
-    int i);
-  virtual void connect_supplier (
+    int i) override;
+  void connect_supplier (
     RtecEventChannelAdmin::SupplierAdmin_ptr supplier_admin,
-    int i);
-  virtual void disconnect_consumers ();
-  virtual void disconnect_suppliers ();
+    int i) override;
+  void disconnect_consumers () override;
+  void disconnect_suppliers () override;
 
-  virtual EC_Consumer* allocate_consumer (int i);
-  virtual EC_Supplier* allocate_supplier (int i);
+  EC_Consumer* allocate_consumer (int i) override;
+  EC_Supplier* allocate_supplier (int i) override;
 
-  virtual void connect_clients ();
-  virtual void disconnect_clients ();
+  void connect_clients () override;
+  void disconnect_clients () override;
 
 private:
   ACE_hrtime_t start_time_;
@@ -76,15 +76,15 @@ class ECC_Consumer : public EC_Consumer
 public:
   ECC_Consumer (EC_Driver *driver, void* cookie);
 
-  virtual void connect (
+  void connect (
       RtecEventChannelAdmin::ConsumerAdmin_ptr consumer_admin,
       RtecEventChannelAdmin::ConsumerQOS const& qos,
-      int shutdown_event_type);
-  virtual void connect (
+      int shutdown_event_type) override;
+  void connect (
       RtecEventChannelAdmin::ConsumerQOS const& qos,
-      int shutdown_event_type);
-  virtual void dump_results (ACE_TCHAR const* name,
-                             ACE_High_Res_Timer::global_scale_factor_type global_scale_factor);
+      int shutdown_event_type) override;
+  void dump_results (ACE_TCHAR const* name,
+                     ACE_High_Res_Timer::global_scale_factor_type global_scale_factor) override;
 
 private:
   ACE_Throughput_Stats connect_time_;
@@ -95,15 +95,15 @@ class ECC_Supplier : public EC_Supplier
 public:
   ECC_Supplier (EC_Driver *driver, void* cookie);
 
-  virtual void connect (
+  void connect (
         RtecEventChannelAdmin::SupplierAdmin_ptr supplier_admin,
         RtecEventChannelAdmin::SupplierQOS const& qos,
-        int shutdown_event_type);
-  virtual void connect (
+        int shutdown_event_type) override;
+  void connect (
       RtecEventChannelAdmin::SupplierQOS const& qos,
-      int shutdown_event_type);
-  virtual void dump_results (ACE_TCHAR const* name,
-                             ACE_High_Res_Timer::global_scale_factor_type global_scale_factor);
+      int shutdown_event_type) override;
+  void dump_results (ACE_TCHAR const* name,
+                     ACE_High_Res_Timer::global_scale_factor_type global_scale_factor) override;
 
 private:
   ACE_Throughput_Stats connect_time_;

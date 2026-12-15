@@ -8,8 +8,8 @@ class Smart_Messenger_Proxy_Factory : public TAO_Messenger_Default_Proxy_Factory
 {
   public:
     Smart_Messenger_Proxy_Factory(CORBA::ORB_ptr orb);
-    virtual Messenger_ptr create_proxy (
-      Messenger_ptr proxy);
+    Messenger_ptr create_proxy (
+      Messenger_ptr proxy) override;
   private:
     Logger_var logger_;
 };
@@ -19,10 +19,10 @@ class Smart_Messenger_Proxy : public TAO_Messenger_Smart_Proxy_Base
 {
   public:
     Smart_Messenger_Proxy(Messenger_ptr proxy, Logger_ptr logger);
-    virtual CORBA::Boolean send_message(
+    CORBA::Boolean send_message(
       char const * user_name,
       char const * subject,
-      char *& message);
+      char *& message) override;
   private:
     Logger_var logger_;
 };

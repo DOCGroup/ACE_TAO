@@ -24,16 +24,16 @@ class DllOrb_Export DllOrb
     DllOrb (int nthreads = 1);
 
     /// Destructor.
-    ~DllOrb () noexcept;
+    ~DllOrb () noexcept override;
 
     CORBA::ORB_ptr orb () const;
 
-    virtual int init (int argc, ACE_TCHAR *argv[]);
+    int init (int argc, ACE_TCHAR *argv[]) override;
 
-    virtual int fini ();
+    int fini () override;
 
   protected:
-    virtual int svc ();
+    int svc () override;
 
   // private methods and instance variables
   private:

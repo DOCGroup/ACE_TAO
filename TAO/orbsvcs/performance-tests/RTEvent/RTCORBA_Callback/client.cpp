@@ -35,7 +35,7 @@ public:
 
   virtual void run_test () = 0;
 
-  virtual int svc ()
+  int svc () override
   {
     this->the_barrier_->wait ();
     try
@@ -71,7 +71,7 @@ public:
   {
   }
 
-  virtual void run_test ()
+  void run_test () override
   {
     Test::Callback_var cb =
       callback->_this ();
@@ -131,7 +131,7 @@ public:
     this->stopped_ = 1;
   }
 
-  virtual void run_test ()
+  void run_test () override
   {
     Test::Callback_var cb =
       callback->_this ();

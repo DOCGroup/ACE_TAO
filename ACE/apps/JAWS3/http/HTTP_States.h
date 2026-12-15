@@ -26,7 +26,7 @@ public:                                                          \
                                                                  \
 private:                                                         \
                                                                  \
-  int service (JAWS_Event_Completer *ec, void *d)                \
+  int service (JAWS_Event_Completer *ec, void *d) override                \
   {                                                              \
     JAWS_HTTP_Data *hd = static_cast<JAWS_HTTP_Data *> (d);  \
     return this->service (ec, hd);                               \

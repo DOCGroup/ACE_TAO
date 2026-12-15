@@ -13,9 +13,9 @@ class SML_Client : public SM_Client
 {
 public:
   SML_Client ();
-  virtual ~SML_Client ();
-  virtual int receive (int timeout = 0);
-  virtual int send ();
+  ~SML_Client () override;
+  int receive (int timeout = 0) override;
+  int send () override;
 
 private:
   SML_Server sml_server;

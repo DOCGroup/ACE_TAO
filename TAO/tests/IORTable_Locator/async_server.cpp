@@ -20,8 +20,8 @@ class AsyncLocatorTask
 public:
   AsyncLocatorTask (CORBA::ORB_ptr orb);
 
-  void async_locate (IORTable::Locate_ResponseHandler rh, char const *);
-  char * locate (char const *);
+  void async_locate (IORTable::Locate_ResponseHandler rh, char const *) override;
+  char * locate (char const *) override;
 
 private:
   CORBA::ORB_var orb_;
@@ -63,7 +63,7 @@ class SyncLocatorTask
 public:
   SyncLocatorTask (CORBA::ORB_ptr orb);
 
-  char * locate (char const *);
+  char * locate (char const *) override;
 
 private:
   CORBA::ORB_var orb_;

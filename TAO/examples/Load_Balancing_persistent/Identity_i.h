@@ -19,14 +19,14 @@ public:
               PortableServer::POA_ptr poa);
 
   /// Destructor.
-  ~Identity_i ();
+  ~Identity_i () override;
 
   /// Returns the name of this object.
-  virtual void get_name (CORBA::String_out name);
+  void get_name (CORBA::String_out name) override;
 
   /// Method for the POA that will return the persistent POA_ptr stored
   /// in here..
-  PortableServer::POA_ptr _default_POA ();
+  PortableServer::POA_ptr _default_POA () override;
 
 private:
   /// Stores the name of this object.

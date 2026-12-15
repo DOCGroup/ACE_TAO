@@ -12,10 +12,10 @@ public:
   // Constructor
 
   // = The skeleton methods
-  virtual void start_workers (CORBA::Short worker_count,
-                              CORBA::Long milliseconds,
-                              Test::Controller_ptr controller);
-  virtual void shutdown ();
+  void start_workers (CORBA::Short worker_count,
+                      CORBA::Long milliseconds,
+                      Test::Controller_ptr controller) override;
+  void shutdown () override;
 
 private:
   /// The ORB used to shut down the application.
@@ -30,7 +30,7 @@ public:
           CORBA::Long milliseconds,
           CORBA::ORB_ptr orb);
 
-  virtual int svc ();
+  int svc () override;
   // The service method
 
 private:
@@ -51,9 +51,9 @@ public:
   Controller_Handler (TAO_SYNCH_MUTEX *mutex,
                       int *pending_replies);
 
-  virtual void worker_started ();
+  void worker_started () override;
   virtual void worker_started_excep (::Messaging::ExceptionHolder*);
-  virtual void worker_finished ();
+  void worker_finished () override;
   virtual void worker_finished_excep (::Messaging::ExceptionHolder*);
 
 private:

@@ -27,7 +27,7 @@ class DynServer_Export DynServer_Loader : public TAO_Object_Loader
 {
 public:
   DynServer_Loader() = default;
-  ~DynServer_Loader ();
+  ~DynServer_Loader () override;
 
   // spawns a thread to run an internal orb which has activated
   // a single DynServer servant.

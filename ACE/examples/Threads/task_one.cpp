@@ -20,7 +20,7 @@ public:
                 int n_threads,
                 int n_iterations);
 
-  virtual int svc ();
+  int svc () override;
   // Iterate <n_iterations> time printing off a message and "waiting"
   // for all other threads to complete this iteration.
 

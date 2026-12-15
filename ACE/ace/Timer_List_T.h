@@ -35,19 +35,19 @@ public:
   ACE_Timer_List_Iterator_T (List& lst);
 
   /// Destructor.
-  virtual ~ACE_Timer_List_Iterator_T ();
+  ~ACE_Timer_List_Iterator_T () override;
 
   /// Positions the iterator at the earliest node in the Timer Queue
-  virtual void first ();
+  void first () override;
 
   /// Positions the iterator at the next node in the Timer Queue
-  virtual void next ();
+  void next () override;
 
   /// Returns true when there are no more nodes in the sequence
-  virtual bool isdone () const;
+  bool isdone () const override;
 
   /// Returns the node at the current position in the sequence
-  virtual ACE_Timer_Node_T<TYPE> *item ();
+  ACE_Timer_Node_T<TYPE> *item () override;
 
 protected:
   /// Pointer to the ACE_Timer_List that we are iterating over.
@@ -99,14 +99,14 @@ public:
                     TIME_POLICY const & time_policy = TIME_POLICY());
 
   /// Destructor
-  virtual ~ACE_Timer_List_T ();
+  ~ACE_Timer_List_T () override;
 
   /// True if queue is empty, else false.
-  virtual bool is_empty () const;
+  bool is_empty () const override;
 
   /// Returns the time of the earlier node in the ACE_Timer_List.
   /// Must be called on a non-empty queue.
-  virtual ACE_Time_Value const& earliest_time () const;
+  ACE_Time_Value const& earliest_time () const override;
 
   /**
    * Resets the interval of the timer represented by @a timer_id to
@@ -115,16 +115,16 @@ public:
    * ACE_Time_Value::zero, the timer will become a non-rescheduling
    * timer.  Returns 0 if successful, -1 if not.
    */
-  virtual int reset_interval (long timer_id,
-                              ACE_Time_Value const& interval);
+  int reset_interval (long timer_id,
+                      ACE_Time_Value const& interval) override;
 
   /**
    * Cancel all timers associated with @a type.  If @a dont_call_handle_close
    * is 0 then the @a functor will be invoked.  Returns the number of timers
    * cancelled.
    */
-  virtual int cancel (TYPE const& type,
-                      int dont_call_handle_close = 1);
+  int cancel (TYPE const& type,
+              int dont_call_handle_close = 1) override;
 
   /**
    * Cancel the single timer that matches the @a timer_id value (which
@@ -135,30 +135,30 @@ public:
    * 0 then the @c functor will be invoked.  Returns 1 if cancellation
    * succeeded and 0 if the @a timer_id wasn't found.
    */
-  virtual int cancel (long timer_id,
-                      void const** act = nullptr,
-                      int dont_call_handle_close = 1);
+  int cancel (long timer_id,
+              void const** act = nullptr,
+              int dont_call_handle_close = 1) override;
 
   /**
    * Destroy timer queue. Cancels all timers.
    */
-  virtual int close ();
+  int close () override;
 
   /// Returns a pointer to this ACE_Timer_Queue's iterator.
-  virtual ACE_Timer_Queue_Iterator_T<TYPE>& iter ();
+  ACE_Timer_Queue_Iterator_T<TYPE>& iter () override;
 
   /// Removes the earliest node from the queue and returns it
-  virtual ACE_Timer_Node_T<TYPE>* remove_first ();
+  ACE_Timer_Node_T<TYPE>* remove_first () override;
 
   /// Dump the state of an object.
-  virtual void dump () const;
+  void dump () const override;
 
   /// Reschedule an "interval" ACE_Timer_Node_T.  This should be private
   /// but for now it needs to be public for <ACE_Timer_Hash_T>
-  virtual void reschedule (ACE_Timer_Node_T<TYPE> *);
+  void reschedule (ACE_Timer_Node_T<TYPE> *) override;
 
   /// Reads the earliest node from the queue and returns it.
-  virtual ACE_Timer_Node_T<TYPE>* get_first ();
+  ACE_Timer_Node_T<TYPE>* get_first () override;
 
 private:
   /**
@@ -176,10 +176,10 @@ private:
    * wrong timer.  Returns -1 on failure (which is guaranteed never to
    * be a valid @c timer_id).
    */
-  virtual long schedule_i (TYPE const& type,
-                           void const* act,
-                           ACE_Time_Value const& future_time,
-                           ACE_Time_Value const& interval);
+  long schedule_i (TYPE const& type,
+                   void const* act,
+                   ACE_Time_Value const& future_time,
+                   ACE_Time_Value const& interval) override;
 
   void schedule_i(ACE_Timer_Node_T<TYPE>* n, ACE_Time_Value const& exp);
 

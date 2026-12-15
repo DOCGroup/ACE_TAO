@@ -139,17 +139,17 @@ private:
 private:
   // NotifyPublish interface.
   //
-  virtual void
+  void
   offer_change (EventTypeSeq const&,
-                EventTypeSeq const&)
+                EventTypeSeq const&) override
   {
     // We don't care.
   }
 
   // StructuredPushSupplier interface.
   //
-  virtual void
-  push_structured_event (StructuredEvent const& e)
+  void
+  push_structured_event (StructuredEvent const& e) override
   {
     // Extract space_craft_name and agent_name.
     //
@@ -172,8 +172,8 @@ private:
   }
 
 
-  virtual void
-  disconnect_structured_push_consumer ()
+  void
+  disconnect_structured_push_consumer () override
   {
     // We don't care.
   }

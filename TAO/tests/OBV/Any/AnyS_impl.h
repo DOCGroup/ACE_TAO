@@ -22,11 +22,11 @@ public:
   /// ctor
   Test_impl (CORBA::ORB_ptr orb);
 
-  virtual CORBA::Any * get_something (CORBA::Boolean need_vb);
+  CORBA::Any * get_something (CORBA::Boolean need_vb) override;
 
-  virtual OBV_AnyTest::VB * get_vb ();
+  OBV_AnyTest::VB * get_vb () override;
 
-  virtual void shutdown ();
+  void shutdown () override;
 
 private:
   /// The ORB

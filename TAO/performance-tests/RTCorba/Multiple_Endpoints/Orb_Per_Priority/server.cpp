@@ -19,7 +19,7 @@ public:
   void set (Test_i *server, int priority, int argc, ACE_TCHAR *argv[]);
 
   // = The ACE_Task_Base methods....
-  virtual int svc ();
+  int svc () override;
 
 private:
   Test_i *server_;

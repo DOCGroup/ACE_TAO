@@ -17,7 +17,7 @@ public:
               ACE_Time_Value const &running_time);
 
   /// Thread entry point
-  int svc ();
+  int svc () override;
 
 private:
   /// Total running time for each thread
