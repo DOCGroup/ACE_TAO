@@ -89,7 +89,6 @@ JAWS_IO_Synch_Acceptor::get_handle ()
   return this->acceptor_.get_handle ();
 }
 
-
 JAWS_IO_Asynch_Acceptor::JAWS_IO_Asynch_Acceptor ()
 #if defined (ACE_HAS_WIN32_OVERLAPPED_IO) || defined (ACE_HAS_AIO_CALLS)
   : acceptor_ (*(new ACE_Asynch_Acceptor<JAWS_Asynch_Handler>)),
@@ -177,7 +176,6 @@ JAWS_IO_Asynch_Acceptor::get_handle ()
   return ACE_INVALID_HANDLE;
 #endif /* ACE_HAS_WIN32_OVERLAPPED_IO || ACE_HAS_AIO_CALLS */
 }
-
 
 void
 JAWS_IO_Asynch_Acceptor::close ()

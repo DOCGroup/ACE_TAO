@@ -387,7 +387,6 @@ ACE_RAPI_Session::sending_qos (ACE_QoS const &ace_qos)
 
   // Set the Sender TSpec for this QoS session.
 
-
   int result = rapi_sender(this->session_id_,
                            0,
                            (sockaddr *) this->src_addr_->get_addr (),
@@ -452,7 +451,6 @@ ACE_RAPI_Session::receiving_qos (ACE_QoS const &ace_qos)
 
       return 0;
     }
-
 
   rapi_flowspec_t *flow_spec = init_flowspec_simplified (*receiving_flowspec);
 

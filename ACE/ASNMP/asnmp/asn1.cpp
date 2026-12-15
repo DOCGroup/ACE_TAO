@@ -1065,7 +1065,6 @@ void cmu_snmp::add_var(struct snmp_pdu *pdu,
       }
       break;
 
-
     case sNMP_SYNTAX_TIMETICKS:
     case sNMP_SYNTAX_CNTR32:
     case sNMP_SYNTAX_GAUGE32:

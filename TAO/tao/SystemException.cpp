@@ -525,7 +525,6 @@ CORBA::SystemException::_tao_get_omg_exception_description (
       "Priority range too restricted for ORB." // 1
     };
 
-
   static char const *INV_OBJREF_TABLE[] =
     {
       "wchar Code Set support not specified.", // 1

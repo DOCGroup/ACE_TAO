@@ -5,7 +5,6 @@
 #include "TestServant/FooS.h"
 #include "Foo_Statistics.h"
 
-
 class CSD_PT_TestServant_Export Foo_i : public virtual POA_Foo
 {
   public:

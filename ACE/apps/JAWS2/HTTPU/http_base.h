@@ -65,7 +65,6 @@ protected:
   ACE_Message_Block payload_;
 };
 
-
 #if defined (ACE_HAS_INLINED_OSCALLS)
 #   if defined (ACE_INLINE)
 #     undef ACE_INLINE

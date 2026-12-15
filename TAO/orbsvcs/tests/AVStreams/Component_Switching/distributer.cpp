@@ -144,7 +144,6 @@ Distributer_Receiver_Callback::flowname (ACE_CString const &flowname)
   this->flowname_ = flowname;
 }
 
-
 int
 Distributer_Receiver_Callback::receive_frame (ACE_Message_Block *frame,
                                               TAO_AV_frame_info *,
@@ -248,7 +247,6 @@ Distributer::stream_destroyed ()
     this->done_ = true;
 }
 
-
 Connection_Manager &
 Distributer::connection_manager ()
 {
@@ -280,7 +278,6 @@ Distributer::parse_args (int argc,
     }
   return 0;
 }
-
 
 int
 Distributer::init (int argc,

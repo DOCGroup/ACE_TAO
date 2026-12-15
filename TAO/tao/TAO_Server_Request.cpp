@@ -219,7 +219,6 @@ TAO_ServerRequest::reply_service_context ()
     }
 }
 
-
 void
 TAO_ServerRequest::init_reply ()
 {

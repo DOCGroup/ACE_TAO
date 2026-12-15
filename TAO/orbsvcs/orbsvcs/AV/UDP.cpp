@@ -680,7 +680,6 @@ TAO_AV_UDP_Connector::connect (TAO_FlowSpec_Entry *entry,
                           local_control_addr->addr_to_string (buf, BUFSIZ);
                         }
 
-
                       if (entry->control_address () == nullptr)
                         {
                           ACE_NEW_RETURN (this->control_inet_address_,

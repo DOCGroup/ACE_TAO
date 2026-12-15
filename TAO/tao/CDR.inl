@@ -197,7 +197,6 @@ TAO_InputCDR::TAO_InputCDR (ACE_Data_Block *data,
 {
 }
 
-
 ACE_INLINE
 TAO_InputCDR::TAO_InputCDR (ACE_Data_Block *data,
                             ACE_Message_Block::Message_Flags flag,
@@ -217,7 +216,6 @@ TAO_InputCDR::TAO_InputCDR (ACE_Data_Block *data,
     orb_core_ (orb_core)
 {
 }
-
 
 ACE_INLINE
 TAO_InputCDR::TAO_InputCDR (TAO_InputCDR const& rhs,
@@ -257,7 +255,6 @@ TAO_InputCDR::TAO_InputCDR (ACE_InputCDR::Transfer_Contents rhs,
 {
 }
 
-
 ACE_INLINE
 TAO_InputCDR::~TAO_InputCDR ()
 {
@@ -268,7 +265,6 @@ TAO_InputCDR::orb_core () const
 {
   return this->orb_core_;
 }
-
 
 ACE_INLINE TAO_InputCDR::Repo_Id_Map_Handle&
 TAO_InputCDR::get_repo_id_map ()

@@ -92,5 +92,4 @@ private:
   int use_transient_poas_;
 };
 
-
 #endif /* DOORS_DEMUX_TEST_SERVER_H */

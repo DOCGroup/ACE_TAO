@@ -611,7 +611,6 @@ protected:
   void set_obj_ref_factory (
     PortableInterceptor::ObjectReferenceFactory *current_factory);
 
-
   TAO_Servant_Location locate_servant_i (PortableServer::ObjectId const &id,
                                          PortableServer::Servant &servant);
 

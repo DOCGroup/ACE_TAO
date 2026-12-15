@@ -59,7 +59,6 @@ Simple_Server_i::callback_object (Callback_ptr callback
   this->callback_ = Callback::_duplicate (callback);
 }
 
-
 void
 Simple_Server_i::shutdown ()
 {

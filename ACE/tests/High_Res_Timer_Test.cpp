@@ -86,7 +86,6 @@ time_interval (ACE_Time_Value const &interval,
   return measured;
 }
 
-
 static u_int const intervals[] =
   {0, 1, 10, 100, 1000, 10000, 100000, 1000000, 4000000}; /*usec*/
 

@@ -42,5 +42,4 @@ private:
   CORBA::Long yadda_;
 };
 
-
 #endif /* TAO_AMI_TEST_I_H */

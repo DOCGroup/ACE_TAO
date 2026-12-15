@@ -76,7 +76,6 @@ private:
   int expirations_;
 };
 
-
 Time_Handler::Time_Handler ()
   : timer_id_ (-1)
 {

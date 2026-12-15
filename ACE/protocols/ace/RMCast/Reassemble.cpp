@@ -63,7 +63,6 @@ namespace ACE_RMCast
 
           new_data->size (new_data->size () + data->size ());
 
-
           if (part->num () == part->of ())
           {
             // Reassembly is complete.

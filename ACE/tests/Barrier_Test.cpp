@@ -11,7 +11,6 @@
 #include "ace/Barrier.h"
 #include "ace/Thread_Manager.h"
 
-
 #if defined (ACE_HAS_THREADS)
 
 /// Arguments passed to each test thread.

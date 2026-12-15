@@ -7,7 +7,6 @@
 #ifndef MT_AMH_SERVER_H
 #define MT_AMH_SERVER_H
 
-
 #include "Base_Server.h"
 #include "ace/Task.h"
 

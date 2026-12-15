@@ -119,7 +119,6 @@ Life_Cycle_Service_Server::init (int argc,
   return 0;
 }
 
-
 int
 Life_Cycle_Service_Server::run ()
 {

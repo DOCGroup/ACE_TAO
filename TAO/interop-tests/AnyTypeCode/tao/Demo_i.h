@@ -48,5 +48,4 @@ public:
   void shutdown () override;
 };
 
-
 #endif /* DEMOI_H_  */

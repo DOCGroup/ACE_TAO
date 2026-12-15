@@ -74,7 +74,6 @@ TAO_Notify_SequenceProxyPushSupplier::validate ()
   }
 }
 
-
 void
 TAO_Notify_SequenceProxyPushSupplier::load_attrs (TAO_Notify::NVPList const& attrs)
 {

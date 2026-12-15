@@ -54,7 +54,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Create a consumer, intialize its RT_Info structures, and
       // connnect to the event channel....
 
-
       {
         // Let's say that the execution time for event 2 is 1
         // milliseconds...

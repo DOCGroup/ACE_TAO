@@ -62,7 +62,6 @@ ACE_Runtime_Scheduler::get (RtecScheduler::handle_t handle)
                     RtecScheduler::RT_Info,
                     CORBA::NO_MEMORY ());
 
-
   info->entry_point = rt_info_[handle - 1].entry_point;
   info->handle = rt_info_[handle - 1].handle;
   info->worst_case_execution_time = rt_info_[handle - 1].worst_case_execution_time;
@@ -119,7 +118,6 @@ ACE_Runtime_Scheduler::set (::RtecScheduler::handle_t handle,
   // TODO: throw something here.
 }
 
-
 void
 ACE_Runtime_Scheduler::reset (RtecScheduler::handle_t handle,
                               RtecScheduler::Criticality_t criticality,
@@ -136,7 +134,6 @@ ACE_Runtime_Scheduler::reset (RtecScheduler::handle_t handle,
   this->set (handle, criticality, time, typical_time, cached_time,
              period, importance, quantum, threads, info_type );
 }
-
 
 void
 ACE_Runtime_Scheduler::set_seq (RtecScheduler::RT_Info_Set const& infos)
@@ -175,7 +172,6 @@ ACE_Runtime_Scheduler::replace_seq (RtecScheduler::RT_Info_Set const& infos)
                  infos[i].info_type);
     }
 }
-
 
 void
 ACE_Runtime_Scheduler::reset_seq (RtecScheduler::RT_Info_Set const& infos)
@@ -289,7 +285,6 @@ ACE_Runtime_Scheduler::set_rt_info_enable_state (RtecScheduler::handle_t handle,
   if (handle <= 0 || handle > entry_count_)
     throw RtecScheduler::UNKNOWN_TASK ();
 }
-
 
 void ACE_Runtime_Scheduler::set_dependency_enable_state_seq (RtecScheduler::Dependency_Set const & dependencies)
   // This method sets the enable state of a sequence of dependencies.
@@ -417,7 +412,6 @@ ACE_Runtime_Scheduler::last_scheduled_priority ()
   else
     return (RtecScheduler::Preemption_Priority_t) (config_count_ - 1);
 }
-
 
 void
 ACE_Runtime_Scheduler::get_config_infos (RtecScheduler::Config_Info_Set_out /*configs */)

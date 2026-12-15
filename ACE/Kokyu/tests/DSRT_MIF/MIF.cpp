@@ -41,7 +41,6 @@ struct mif_scheduler_traits
   };
 };
 
-
 class MyTask : public ACE_Task_Base
 {
 public:

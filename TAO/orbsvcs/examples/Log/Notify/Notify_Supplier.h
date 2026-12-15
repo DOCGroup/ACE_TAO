@@ -12,7 +12,6 @@
 #include "orbsvcs/CosNamingC.h"
 #include "orbsvcs/CosNotifyCommS.h"
 
-
 class Filter_StructuredPushSupplier;
 
 #if !defined (ACE_LACKS_PRAGMA_ONCE)
@@ -95,6 +94,5 @@ protected:
   // = StructuredPushSupplier method
   void disconnect_structured_push_supplier () override;
 };
-
 
 #endif /* NOTIFY_SUPPLIER_H */

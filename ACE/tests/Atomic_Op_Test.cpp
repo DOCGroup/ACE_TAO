@@ -69,7 +69,6 @@ Exchange_Tester<T>::svc ()
   return 0;
 }
 
-
 template <typename TYPE, typename dummy>
 int test (ACE_TCHAR const* type, int iterations)
 {

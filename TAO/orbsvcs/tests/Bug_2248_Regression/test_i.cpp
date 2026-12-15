@@ -27,7 +27,6 @@ Simple_Server_i::remote_call ()
   return CORBA::string_dup (buf);
 }
 
-
 char *
 Simple_Server_i::shutdown (char const * key)
 {

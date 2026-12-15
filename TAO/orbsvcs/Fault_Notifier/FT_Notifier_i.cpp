@@ -42,7 +42,6 @@
   }                           \
   return /* value goes here */
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 // Implementation skeleton constructor
@@ -192,7 +191,6 @@ PortableServer::POA_ptr TAO::FT_FaultNotifier_i::_default_POA ()
   return this->poa_.in();
 }
 
-
 void TAO::FT_FaultNotifier_i::_remove_ref ()
 {
   notify_channel_->destroy();
@@ -256,7 +254,6 @@ int TAO::FT_FaultNotifier_i::init (CORBA::ORB_ptr orb )
   // Get the POA object.
   this->poa_ =
     PortableServer::POA::_narrow (poa_object.in ());
-
 
   if (CORBA::is_nil(this->poa_.in ()))
   {

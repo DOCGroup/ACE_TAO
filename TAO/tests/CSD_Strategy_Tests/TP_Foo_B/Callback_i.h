@@ -5,7 +5,6 @@
 #include "CallbackS.h"
 #include "Foo_B_Statistics.h"
 
-
 class CSD_TP_Foo_B_Export Callback_i
                               : public virtual POA_Callback
 {
@@ -22,6 +21,5 @@ class CSD_TP_Foo_B_Export Callback_i
   private:
      unsigned num_callbacks_;
 };
-
 
 #endif

@@ -109,5 +109,4 @@ TAO_Notify_ProxyPushSupplier::configure(
   // this method was added to support NotificationMC
 }
 
-
 TAO_END_VERSIONED_NAMESPACE_DECL

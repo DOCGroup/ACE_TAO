@@ -6,7 +6,6 @@
  * thread for the Bug1492_Regression test.
  */
 
-
 #ifndef BUG1492_REGRESSION_CLIENT_TASK_H
 #define BUG1492_REGRESSION_CLIENT_TASK_H
 
@@ -38,7 +37,6 @@ private:
   /// Client ORB.
   CORBA::ORB_var corb_;
 };
-
 
 #include /**/ "ace/post.h"
 #endif /* BUG1492_REGRESSION_CLIENT_TASK_H */

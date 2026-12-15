@@ -230,7 +230,6 @@ TAO_UIOP_Profile::add_endpoint (TAO_UIOP_Endpoint *endp)
   this->count_++;
 }
 
-
 char *
 TAO_UIOP_Profile::to_string () const
 {

@@ -98,7 +98,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
       // Create a consumer, intialize its RT_Info structures, and
       // connnect to the event channel....
 
-
       {
         ACE_ConsumerQOS_Factory consumer_qos;
         consumer_qos.start_disjunction_group (1);

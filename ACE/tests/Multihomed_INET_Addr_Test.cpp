@@ -182,7 +182,6 @@ int run_main (int, ACE_TCHAR *[])
 
     /**** Test set (u_short, const char[], int, int, const char *([]), size_t) ****/
 
-
     addr.set(port,
              primary_dotted_decimal,
              1,

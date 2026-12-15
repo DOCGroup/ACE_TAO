@@ -763,7 +763,6 @@ namespace ACE_RMCast
         sns_.push_back (sn);
       }
 
-
       address_ = Address (port, addr);
     }
 
@@ -808,7 +807,6 @@ namespace ACE_RMCast
     {
       return address_;
     }
-
 
     iterator
     begin () /* const */
@@ -1216,7 +1214,6 @@ namespace ACE_RMCast
       ss << of_;
       ss << total_size_;
     }
-
 
   private:
     u32 num_;

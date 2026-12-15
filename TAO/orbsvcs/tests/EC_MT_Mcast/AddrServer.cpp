@@ -32,7 +32,6 @@ AddrServer::get_addr (RtecEventComm::EventHeader const&,
   addr = this->addr_.v4_addr();
 }
 
-
 void
 AddrServer::get_address (RtecEventComm::EventHeader const&,
                          RtecUDPAdmin::UDP_Address_out addr)

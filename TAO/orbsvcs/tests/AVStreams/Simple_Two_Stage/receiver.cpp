@@ -56,7 +56,6 @@ Receiver_Callback::receive_frame (ACE_Message_Block *frame,
       start_time = ACE_OS::gettimeofday ();
     }
 
-
   while (frame != nullptr)
     {
       // Write the received data to the file.
@@ -187,7 +186,6 @@ Receiver::init (int,
 
   return 0;
 }
-
 
 int
 parse_args (int argc,

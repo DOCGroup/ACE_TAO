@@ -7,7 +7,6 @@
 
 class FooServantList;
 
-
 class Foo_i : public virtual POA_Foo
 {
   public:
@@ -86,6 +85,5 @@ class Foo_i : public virtual POA_Foo
     AtomicBool      active_;
     Callback_var    callback_;
 };
-
 
 #endif

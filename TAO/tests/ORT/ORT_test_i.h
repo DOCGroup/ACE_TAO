@@ -12,7 +12,6 @@
 
 #include "ORT_testS.h"
 
-
 class ORT_test_i : public virtual POA_ObjectReferenceTemplate::ORT_test
 {
 public:
@@ -25,6 +24,5 @@ public:
 private:
   CORBA::ORB_var orb_;
 };
-
 
 #endif  /* ORT_TEST_I_H */

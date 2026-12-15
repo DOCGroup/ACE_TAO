@@ -16,7 +16,6 @@
  * Rob McCool
  */
 
-
 #ifndef HTTPD_UTIL_H
 #define HTTPD_UTIL_H
 

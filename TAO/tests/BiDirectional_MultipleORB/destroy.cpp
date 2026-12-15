@@ -9,7 +9,6 @@
 #include "tao/AnyTypeCode/Any.h"
 #include "tao/BiDir_GIOP/BiDirGIOP.h"
 
-
 int
 test_with_bidir_poa (int argc,
                      ACE_TCHAR **argv,
@@ -29,7 +28,6 @@ test_with_bidir_poa (int argc,
 
       PortableServer::POAManager_var poa_manager =
         root_poa->the_POAManager ();
-
 
       CORBA::PolicyList policies (1);
       policies.length (1);
@@ -57,7 +55,6 @@ test_with_bidir_poa (int argc,
         }
 
       poa_manager->activate ();
-
 
       root_poa->destroy (true, true);
 

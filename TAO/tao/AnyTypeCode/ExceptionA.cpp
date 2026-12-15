@@ -100,5 +100,4 @@ operator<<= (CORBA::Any &any, CORBA::Exception *exception)
 
 }
 
-
 TAO_END_VERSIONED_NAMESPACE_DECL

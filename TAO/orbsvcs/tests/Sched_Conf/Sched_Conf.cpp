@@ -415,7 +415,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
                                          ACE_SCOPE_THREAD),
          infos.out (), deps.out (), configs.out (), anomalies.out ());
 
-
       ACE_Scheduler_Factory::dump_schedule (infos.in (),
                                             deps.in (),
                                             configs.in (),

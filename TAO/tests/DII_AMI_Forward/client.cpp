@@ -91,7 +91,6 @@ int do_shutdown_test (CORBA::Object_var &server)
   return 0;
 }
 
-
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {

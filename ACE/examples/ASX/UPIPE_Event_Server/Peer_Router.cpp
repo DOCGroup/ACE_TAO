@@ -8,7 +8,6 @@
 #include "Peer_Router.h"
 #include "Options.h"
 
-
 #if defined (ACE_HAS_THREADS)
 
 // Define some short-hand macros to deal with long templates

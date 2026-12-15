@@ -110,7 +110,6 @@ ACEXML_ZipCharStream::close ()
   return 0;
 }
 
-
 int
 ACEXML_ZipCharStream::getchar_i (char& ch)
 {
@@ -179,7 +178,6 @@ ACEXML_ZipCharStream::get (ACEXML_Char& ch)
   return this->getchar_i (ch);
 #endif /* ACE_USES_WCHAR */
 }
-
 
 int
 ACEXML_ZipCharStream::peek ()

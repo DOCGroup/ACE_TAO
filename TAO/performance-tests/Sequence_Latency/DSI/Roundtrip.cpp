@@ -1,4 +1,3 @@
-
 #include "TestC.h"
 #include <cstring>
 #include "tao/AnyTypeCode/TypeCode_Constants.h"

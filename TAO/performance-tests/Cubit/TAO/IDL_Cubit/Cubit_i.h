@@ -79,10 +79,8 @@ public:
   /// Shutdown routine.
   void shutdown () override;
 
-
   /// A ping. Please see the idl file for details.
   void ping () override;
-
 
   /// Set default poa.
   void set_default_poa (PortableServer::POA_ptr poa);

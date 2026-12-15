@@ -27,6 +27,5 @@ public:
       ACE_CString const &type) override;
 };
 
-
 #include /**/ "ace/post.h"
 #endif /* TEST_SAVER_H */

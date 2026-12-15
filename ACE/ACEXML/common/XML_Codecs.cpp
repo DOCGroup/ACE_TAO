@@ -41,7 +41,6 @@ ACEXML_Base64::encode (ACEXML_Char const* input,
   return result;
 }
 
-
 ACEXML_Char*
 ACEXML_Base64::decode (ACEXML_Char const* input,
                        size_t* output_len)

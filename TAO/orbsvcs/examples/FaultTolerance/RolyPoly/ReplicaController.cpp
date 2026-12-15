@@ -61,7 +61,6 @@ associate_state (CORBA::ORB_ptr orb, CORBA::Any const& state)
       PortableInterceptor::Current::_narrow (
         pic_obj.in ());
 
-
     pic->set_slot (state_slot_id (), state);
   }
   catch (CORBA::Exception const& ex)
@@ -155,7 +154,6 @@ listener ()
                   client_id.in (),
                   retention_id));
 
-
       RecordId rid (client_id.in (), retention_id);
 
       CORBA::OctetSeq_var tmp (new CORBA::OctetSeq (reply));
@@ -197,7 +195,6 @@ resolve_poa (PortableInterceptor::AdapterName const&)
   //@@ Assume for now it's a root poa.
   return PortableServer::POA::_duplicate (root_poa_.in ());
 }
-
 
 ACE_THR_FUNC_RETURN ReplicaController::
 listener_thunk (void* p)
@@ -255,7 +252,6 @@ ReplicaController::send_reply (
 {
   FT::FTRequestServiceContext_var ftr (
     extract_context (ri));
-
 
   ACE_DEBUG ((LM_DEBUG,
               "(%P|%t) Sending reply for %s with rid %i\n",
@@ -407,7 +403,6 @@ ReplicaController::send_reply (
   //
   if (crash_point == 2 && ftr->retention_id > 2) ACE_OS::exit (1);
 }
-
 
 namespace
 {

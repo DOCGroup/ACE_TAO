@@ -90,7 +90,6 @@ TimeoutClient::initialize ()
   return 0;
 }
 
-
 void
 TimeoutClient::send (CORBA::Boolean async,
                      unsigned long local_timeout,
@@ -186,7 +185,6 @@ TimeoutClient::send (CORBA::Boolean async,
     ACE_DEBUG ((LM_DEBUG,
                 " .. done\n"));
 }
-
 
 int
 TimeoutClient::synch_test ()

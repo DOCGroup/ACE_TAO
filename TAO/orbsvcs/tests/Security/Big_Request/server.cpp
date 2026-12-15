@@ -64,7 +64,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 int
 ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 {
@@ -135,7 +134,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
       return -1;
     }
-
 
   return 0;
 }

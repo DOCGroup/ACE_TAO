@@ -177,7 +177,6 @@ Client::Client ()
 {
 }
 
-
 int
 Client::bind_to_server (char const *name)
 {

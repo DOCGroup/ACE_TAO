@@ -116,7 +116,6 @@ Thread_Task::svc ()
                                                 sched_param,
                                                 implicit_sched_param);
 
-
       RTScheduling::Current::NameList_var segment_name_list =
         this->current_->current_scheduling_segment_names ();
 

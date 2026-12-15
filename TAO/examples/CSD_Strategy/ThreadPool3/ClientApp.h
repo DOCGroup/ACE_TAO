@@ -5,7 +5,6 @@
 #include "ace/CORBA_macros.h"
 #include "tao/Environment.h"
 
-
 class ClientApp
 {
   public:

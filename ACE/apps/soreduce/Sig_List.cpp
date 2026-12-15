@@ -125,7 +125,6 @@ Sig_List::index_of (ACE_CString const &s)
   return -1;
 }
 
-
 Signature const *
 Sig_List::first()
 {

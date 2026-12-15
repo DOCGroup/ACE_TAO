@@ -1,7 +1,6 @@
 #include "EventChannel_Command.h"
 #include "ace/Log_Msg.h"
 
-
 #include "LookupManager.h"
 #include "Name.h"
 #include "Options_Parser.h"

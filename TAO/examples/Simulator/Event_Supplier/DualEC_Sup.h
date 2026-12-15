@@ -64,7 +64,6 @@ public:
   /// Load the scheduling information into memory
   void load_schedule_data ();
 
-
 private:
 /**
  * @class Terminator

@@ -18,7 +18,6 @@
 #include "ACE_QoS_Export.h"
 #include "QoS_Session.h"
 
-
 ACE_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**

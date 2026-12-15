@@ -82,7 +82,6 @@ TAO_Profile::add_tagged_component (IOP::TaggedComponent const &component)
   this->tagged_components_.set_component (component);
 }
 
-
 TAO_Endpoint *
 TAO_Profile::base_endpoint ()
 {
@@ -102,7 +101,6 @@ TAO_Profile::_key () const
     }
   return key;
 }
-
 
 int
 TAO_Profile::encode (TAO_OutputCDR &stream) const
@@ -314,7 +312,6 @@ TAO_Profile::set_tagged_components (TAO_OutputCDR &out_cdr)
   // TaggedComponents.
   tagged_components_.set_component (tagged_component);
 }
-
 
 void
 TAO_Profile::policies (CORBA::PolicyList *policy_list)
