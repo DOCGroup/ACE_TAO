@@ -48,27 +48,27 @@ public:
 
   /// Set characteristics of the RT_Info corresponding to the passed handle.
   void set (::RtecScheduler::handle_t handle,
-                    ::RtecScheduler::Criticality_t criticality,
-                    ::RtecScheduler::Time time,
-                    ::RtecScheduler::Time typical_time,
-                    ::RtecScheduler::Time cached_time,
-                    ::RtecScheduler::Period_t period,
-                    ::RtecScheduler::Importance_t importance,
-                    ::RtecScheduler::Quantum_t quantum,
-                    ::RtecScheduler::Threads_t threads,
-                    ::RtecScheduler::Info_Type_t info_type) override;
+            ::RtecScheduler::Criticality_t criticality,
+            ::RtecScheduler::Time time,
+            ::RtecScheduler::Time typical_time,
+            ::RtecScheduler::Time cached_time,
+            ::RtecScheduler::Period_t period,
+            ::RtecScheduler::Importance_t importance,
+            ::RtecScheduler::Quantum_t quantum,
+            ::RtecScheduler::Threads_t threads,
+            ::RtecScheduler::Info_Type_t info_type) override;
 
   /// Reset characteristics of the RT_Info corresponding to the passed handle.
   void reset (RtecScheduler::handle_t handle,
-                      RtecScheduler::Criticality_t criticality,
-                      RtecScheduler::Time time,
-                      RtecScheduler::Time typical_time,
-                      RtecScheduler::Time cached_time,
-                      RtecScheduler::Period_t period,
-                      RtecScheduler::Importance_t importance,
-                      RtecScheduler::Quantum_t quantum,
-                      RtecScheduler::Threads_t threads,
-                      RtecScheduler::Info_Type_t info_type) override;
+              RtecScheduler::Criticality_t criticality,
+              RtecScheduler::Time time,
+              RtecScheduler::Time typical_time,
+              RtecScheduler::Time cached_time,
+              RtecScheduler::Period_t period,
+              RtecScheduler::Importance_t importance,
+              RtecScheduler::Quantum_t quantum,
+              RtecScheduler::Threads_t threads,
+              RtecScheduler::Info_Type_t info_type) override;
 
   /// Set characteristics of the RT_Infos corresponding to the passed handles.
   /// Tuples are added in the case of existing and/or multiple definitions.
@@ -99,24 +99,24 @@ public:
   /// In the config run scheduler, this method registers a dependency between
   /// two RT_Infos.  In the run time scheduler, this is a no-op.
   void add_dependency (RtecScheduler::handle_t handle,
-                               RtecScheduler::handle_t dependency,
-                               CORBA::Long number_of_calls,
-                               RtecScheduler::Dependency_Type_t dependency_type) override;
+                       RtecScheduler::handle_t dependency,
+                       CORBA::Long number_of_calls,
+                       RtecScheduler::Dependency_Type_t dependency_type) override;
 
   /// In the reconfig scheduler, this method removes a dependency between
   /// two RT_Infos.  In the run time scheduler, this is a no-op.
   void remove_dependency (RtecScheduler::handle_t handle,
-                                  RtecScheduler::handle_t dependency,
-                                  CORBA::Long number_of_calls,
-                                  RtecScheduler::Dependency_Type_t dependency_type) override;
+                          RtecScheduler::handle_t dependency,
+                          CORBA::Long number_of_calls,
+                          RtecScheduler::Dependency_Type_t dependency_type) override;
 
   /// In the reconfig scheduler, this method (re)enabes a dependency between
   /// two RT_Infos.  In the run time scheduler, this is a no-op.
   void set_dependency_enable_state (RtecScheduler::handle_t handle,
-                                            RtecScheduler::handle_t dependency,
-                                            CORBA::Long number_of_calls,
-                                            RtecScheduler::Dependency_Type_t dependency_type,
-                                            RtecScheduler::Dependency_Enabled_Type_t enabled) override;
+                                    RtecScheduler::handle_t dependency,
+                                    CORBA::Long number_of_calls,
+                                    RtecScheduler::Dependency_Type_t dependency_type,
+                                    RtecScheduler::Dependency_Enabled_Type_t enabled) override;
 
   /// In the reconfig scheduler, enables or disables an RT_Info.
   /// In the run time scheduler, this is a no-op.
@@ -137,16 +137,16 @@ public:
    * this is a no-op.
    */
   void compute_scheduling (CORBA::Long minimum_priority,
-                                   CORBA::Long maximum_priority,
-                                   RtecScheduler::RT_Info_Set_out infos,
-                                   RtecScheduler::Dependency_Set_out deps,
-                                   RtecScheduler::Config_Info_Set_out configs,
-                                   RtecScheduler::Scheduling_Anomaly_Set_out anomalies) override;
+                           CORBA::Long maximum_priority,
+                           RtecScheduler::RT_Info_Set_out infos,
+                           RtecScheduler::Dependency_Set_out deps,
+                           RtecScheduler::Config_Info_Set_out configs,
+                           RtecScheduler::Scheduling_Anomaly_Set_out anomalies) override;
 
   /// Recomputes the scheduling priorities, etc.
   void recompute_scheduling (CORBA::Long minimum_priority,
-                                     CORBA::Long maximum_priority,
-                                     RtecScheduler::Scheduling_Anomaly_Set_out anomalies) override;
+                             CORBA::Long maximum_priority,
+                             RtecScheduler::Scheduling_Anomaly_Set_out anomalies) override;
 
   /// Returns the set of rt_infos, with their assigned priorities (as
   /// of the last schedule re-computation).
@@ -162,8 +162,8 @@ public:
 
   /// Provides the thread priority and queue type for the given priority level.
   void dispatch_configuration (RtecScheduler::Preemption_Priority_t p_priority,
-                                       RtecScheduler::OS_Priority& o_priority,
-                                       RtecScheduler::Dispatching_Type_t & d_type) override;
+                               RtecScheduler::OS_Priority& o_priority,
+                               RtecScheduler::Dispatching_Type_t & d_type) override;
 
   /**
    * Returns the last priority number assigned to an operation in the

@@ -50,7 +50,7 @@ public:
 
   /// Sets the verbosity level. Valid values are {VERBOSE, VERBOSE_LITE
   ///  and SILENT}. Defaults to VERBOSE
-  void verbosity (Logger::Verbosity_Level level) override;
+   void verbosity (Logger::Verbosity_Level level) override;
 
 private:
   /// Converts the IDL defined @c Log_Priority enum type to the

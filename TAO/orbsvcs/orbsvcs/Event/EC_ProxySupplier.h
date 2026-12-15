@@ -138,7 +138,7 @@ public:
   CORBA::ULong max_event_size () const override;
   int can_match (RtecEventComm::EventHeader const &header) const override;
   int add_dependencies (RtecEventComm::EventHeader const &header,
-                                TAO_EC_QOS_Info const &qos_info) override;
+                        TAO_EC_QOS_Info const &qos_info) override;
 
   /// @}
 protected:

@@ -19,7 +19,7 @@ public:
   void receive_request (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
   void receive_request_service_contexts (
-    PortableInterceptor::ServerRequestInfo_ptr ri) override;
+                                         PortableInterceptor::ServerRequestInfo_ptr ri) override;
 
   void send_reply (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 

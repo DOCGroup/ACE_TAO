@@ -52,8 +52,8 @@ public:
   /// @}
 
   /// Set the scheduling service attribute
-  void initialize_ec_impl ();
-  void cleanup_ec ();
+  void initialize_ec_impl () override;
+  void cleanup_ec () override;
   void modify_attributes (TAO_EC_Event_Channel_Attributes& attr) override;
 
   /// Don't run the suppliers, just compute the schedule.

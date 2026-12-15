@@ -74,7 +74,7 @@ namespace TAO
 
       /// Only used when the handler is turned into an active object by
       /// calling @c activate.  This serves as the event loop in such cases.
-      virtual int svc ();
+      int svc () override;
       /// @}
 #endif /* 0 */
 

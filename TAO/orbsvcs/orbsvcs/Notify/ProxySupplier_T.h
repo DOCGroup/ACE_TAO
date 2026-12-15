@@ -34,11 +34,11 @@ public:
   TAO_Notify_ProxySupplier_T &operator= (TAO_Notify_ProxySupplier_T const &) = delete;
   TAO_Notify_ProxySupplier_T &operator= (TAO_Notify_ProxySupplier_T &&) = delete;
 
-  ~TAO_Notify_ProxySupplier_T () override = default;
+  virtual ~TAO_Notify_ProxySupplier_T () = default;
 
   /// Notification of subscriptions set at the admin.
-  void admin_types_changed (CosNotification::EventTypeSeq const &added,
-                            CosNotification::EventTypeSeq const &removed) override;
+  virtual void admin_types_changed (CosNotification::EventTypeSeq const &added,
+                            CosNotification::EventTypeSeq const &removed);
 
   /// @name POA_Notify_Internal event-forwarding methods
   /// @{

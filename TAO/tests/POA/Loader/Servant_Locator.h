@@ -83,10 +83,10 @@ public:
    * this method is invoked per client request.
    */
   void postinvoke (PortableServer::ObjectId const &oid,
-                           PortableServer::POA_ptr adapter,
-                           char const *operation,
-                           PortableServer::ServantLocator::Cookie the_cookie,
-                           PortableServer::Servant the_servant) override;
+                   PortableServer::POA_ptr adapter,
+                   char const *operation,
+                   PortableServer::ServantLocator::Cookie the_cookie,
+                   PortableServer::Servant the_servant) override;
 
 private:
   /// The ACE_DLL object which performs the task of loading the dll

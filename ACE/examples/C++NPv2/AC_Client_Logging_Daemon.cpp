@@ -73,7 +73,7 @@ public:
   //FUZZ: disable check_for_lack_ACE_OS
   // Initialize the Connector.
   int open (ACE_Reactor *r = ACE_Reactor::instance (),
-            int flags = 0) override;
+                    int flags = 0) override;
   //FUZZ: enable check_for_lack_ACE_OS
 
   // Re-establish a connection to the logging server.

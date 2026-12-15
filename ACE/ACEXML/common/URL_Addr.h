@@ -46,17 +46,12 @@ public:
    *  @a address it is assumed to be an IP address, with the port number
    *  @c ACE_DEFAULT_HTTP_PORT.
    */
+  int string_to_addr (char const* address,
+                      int address_family = AF_UNSPEC) override;
+
 #if defined (ACE_USES_WCHAR)
   virtual int string_to_addr (ACEXML_Char const* address,
                               int address_family = AF_UNSPEC);
-#else
-  int string_to_addr (ACEXML_Char const* address,
-                      int address_family = AF_UNSPEC) override;
-#endif
-
-#if defined (ACE_USES_WCHAR)
-  int string_to_addr (char const* addresss,
-                      int address_family = AF_UNSPEC) override;
 #endif
 
   /**

@@ -63,8 +63,8 @@ public:
 private:
   /// Handle SIGPIPE.
   int handle_signal (int signum,
-                             siginfo_t *,
-                             ucontext_t *) override;
+                     siginfo_t *,
+                     ucontext_t *) override;
 
   /// Receive logging records from applications.
   int handle_input (ACE_HANDLE) override;

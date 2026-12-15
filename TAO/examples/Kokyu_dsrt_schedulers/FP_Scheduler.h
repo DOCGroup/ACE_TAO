@@ -101,10 +101,10 @@ public ::CORBA::LocalObject
   void send_request (PortableInterceptor::ClientRequestInfo_ptr ri) override;
 
   void receive_request (PortableInterceptor::ServerRequestInfo_ptr ri,
-                                RTScheduling::Current::IdType_out guid,
-                                CORBA::String_out name,
-                                CORBA::Policy_out sched_param,
-                                CORBA::Policy_out implicit_sched_param) override;
+                        RTScheduling::Current::IdType_out guid,
+                        CORBA::String_out name,
+                        CORBA::Policy_out sched_param,
+                        CORBA::Policy_out implicit_sched_param) override;
 
   void send_reply (PortableInterceptor::ServerRequestInfo_ptr ri) override;
 

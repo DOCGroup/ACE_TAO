@@ -31,14 +31,14 @@ class TAO_Notify_Proxy_T : public SERVANT_TYPE, public virtual TAO_Notify_Proxy
 public:
   TAO_Notify_Proxy_T ();
 
-  ~TAO_Notify_Proxy_T () override;
+  virtual ~TAO_Notify_Proxy_T ();
 
   /// Return this proxy as a servant.
   virtual PortableServer::Servant servant ();
 
   /// ServantBase refcount methods.
-  void _add_ref () override;
-  void _remove_ref () override;
+  virtual void _add_ref ();
+  virtual void _remove_ref ();
 
   /// SERVANT_TYPE may be a CosEvent servant without these Notify operations.
   /// Retain virtual here so both servant families can instantiate this template.

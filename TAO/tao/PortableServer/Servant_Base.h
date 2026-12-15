@@ -111,7 +111,7 @@ public:
 #if !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
   CORBA::InterfaceDef_ptr _get_interface () override;
 #else
-  CORBA::InterfaceDef_ptr _get_interface ();
+  virtual CORBA::InterfaceDef_ptr _get_interface ();
 #endif
 
 #if !defined (CORBA_E_COMPACT) && !defined (CORBA_E_MICRO)
@@ -140,13 +140,13 @@ public:
   /// Please see documentation in tao/Abstract_Servant_Base.h for
   /// details.
   int _find (char const *opname,
-                     TAO_Skeleton &skelfunc,
-                     size_t const length = 0) override;
+             TAO_Skeleton &skelfunc,
+             size_t const length = 0) override;
 
   int _find (char const *opname,
-                     TAO_Collocated_Skeleton &skelfunc,
-                     TAO::Collocation_Strategy st,
-                     size_t const length = 0) override;
+             TAO_Collocated_Skeleton &skelfunc,
+             TAO::Collocation_Strategy st,
+             size_t const length = 0) override;
 
   /// Get this interface's repository id (TAO specific).
   char const *_interface_repository_id () const override = 0;
