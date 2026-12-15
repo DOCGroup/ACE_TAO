@@ -942,7 +942,6 @@ run_main (int argc, ACE_TCHAR *argv[])
   delete timer;
   timer = nullptr;
 
-
   ACE_END_TEST;
   return status;
 }

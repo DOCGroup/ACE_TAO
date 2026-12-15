@@ -123,7 +123,6 @@ client_i::loop (CORBA::ULong event_loop_depth,
               event_loop_depth,
               event_loop_iterations));
 
-
   try
     {
       this->remote_partner_->loop (self_.in (),

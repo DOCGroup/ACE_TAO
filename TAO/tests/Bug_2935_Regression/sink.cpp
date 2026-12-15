@@ -46,7 +46,6 @@ bool parse_args (int &argc, ACE_TCHAR *argv[])
   return true;
 }
 
-
 int
 ACE_TMAIN (int argc, ACE_TCHAR *argv[])
 {

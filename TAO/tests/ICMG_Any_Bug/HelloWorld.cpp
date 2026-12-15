@@ -1,4 +1,3 @@
-
 #include "HelloWorld.h"
 
 HelloWorld::HelloWorld ()

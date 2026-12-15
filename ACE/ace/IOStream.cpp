@@ -74,7 +74,6 @@
   // OK
   // invokes myiostream::operator>> (int&) returning myiostream&
 
-
   foo >> i >> s;
   // OK
   // Because you provided operator>> (int&) in class myiostream, that

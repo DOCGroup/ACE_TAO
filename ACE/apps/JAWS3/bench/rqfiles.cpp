@@ -62,7 +62,6 @@ public:
 
 using HTTP_Sink_Connector = ACE_Connector<HTTP_Sink_Svc_Handler, ACE_SOCK_CONNECTOR>;
 
-
 class HTTP_Make_Request_Event_Handler
   : public ACE_Event_Handler
 {

@@ -357,7 +357,6 @@ Param_Test_i::test_bounded_struct_sequence (const Param_Test::Bounded_StructSeq 
   return ret;
 }
 
-
 Param_Test::PathSpec *
 Param_Test_i::test_unbounded_struct_sequence (const Param_Test::PathSpec & s1,
                                               Param_Test::PathSpec & s2,
@@ -366,7 +365,6 @@ Param_Test_i::test_unbounded_struct_sequence (const Param_Test::PathSpec & s1,
   Param_Test::PathSpec
     *ret = new Param_Test::PathSpec,
     *out = new Param_Test::PathSpec;
-
 
   Param_Test::PathSpec_var rPathSpec = new Param_Test::PathSpec;
   rPathSpec->length(2);
@@ -458,7 +456,6 @@ Param_Test_i::test_coffe_mix (const Param_Test::Coffee_Mix & s1,
     }
 #endif /* 0 */
 
-
   s2 = s1;
   *out = s1;
   *ret = s1;
@@ -498,7 +495,6 @@ Param_Test_i::test_bounded_coffe_mix (const Param_Test::Bounded_Coffee_Mix & s1,
                   c->_interface_repository_id ()));
     }
 #endif /* 0 */
-
 
   s2 = s1;
   *out = s1;
@@ -687,7 +683,6 @@ Param_Test_i::test_any (CORBA::Any const &a1,
   a2 = a1;
   a3 = new CORBA::Any (a1);
   ret = new CORBA::Any (a1);
-
 
   if (TAO_debug_level > 0)
     {

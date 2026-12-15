@@ -35,7 +35,6 @@ TAO_Notify_Method_Request_Event::complete ()
   }
 }
 
-
 unsigned long
 TAO_Notify_Method_Request_Event::sequence ()
 {

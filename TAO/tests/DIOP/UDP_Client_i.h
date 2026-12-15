@@ -42,5 +42,4 @@ private:
   ACE_UINT32 iterations_;
 };
 
-
 #endif /* UDP_CLIENT_I_H */

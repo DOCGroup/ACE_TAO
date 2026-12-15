@@ -272,7 +272,6 @@ Demux_Test_Server::init (int argc, ACE_TCHAR *argv [])
                   // Get Object reference for demux_test_i impl object.
                   CORBA::Object_var demux_var = demux_test_i_ptr->_this ();
 
-
                   CORBA::String_var ior = this->orb_->object_to_string
                     (demux_var.in ());
 

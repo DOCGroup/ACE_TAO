@@ -48,7 +48,6 @@ public:
                             ACEXML_Char const *qName) = 0;
 };
 
-
 #include /**/ "ace/post.h"
 
 #endif /* _ACEXML_VALIDATOR_H_ */

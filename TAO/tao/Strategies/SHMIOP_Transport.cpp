@@ -116,7 +116,6 @@ TAO_SHMIOP_Transport::handle_input (TAO_Resume_Handle &rh,
   // messages, compensate shrink due to alignment
   char buf [TAO_MAXBUFSIZE + ACE_CDR::MAX_ALIGNMENT];
 
-
 #if defined (ACE_INITIALIZE_MEMORY_BEFORE_USE)
   (void) ACE_OS::memset (buf,
                          '\0',
@@ -258,7 +257,6 @@ TAO_SHMIOP_Transport::handle_input (TAO_Resume_Handle &rh,
 
   return 0;
 }
-
 
 int
 TAO_SHMIOP_Transport::send_request (TAO_Stub *stub,

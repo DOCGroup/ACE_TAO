@@ -31,7 +31,6 @@ parse_args (int argc, ACE_TCHAR *argv[])
   return 0;
 }
 
-
 class ThreadPool : public ACE_Task_Base
 {
 public:

@@ -132,7 +132,6 @@ ACE_OS_Exit_Info::remove (void *object)
   return false;
 }
 
-
 void
 ACE_OS_Exit_Info::call_hooks ()
 {

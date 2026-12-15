@@ -8,7 +8,6 @@ Object_Factory_i::Object_Factory_i (CORBA::ORB_ptr orb,
 {
 }
 
-
 CORBA::Object_ptr
 Object_Factory_i::create_object (char const *interface_repository_id,
                                  CORBA::Object_ptr gatewayed_object)

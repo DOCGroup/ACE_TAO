@@ -205,7 +205,6 @@ TAO_Monitor::get_monitor_data (
     }
 }
 
-
 ::Monitor::NameList *
 Monitor_Impl::clear_statistics (::Monitor::NameList const & names)
 {

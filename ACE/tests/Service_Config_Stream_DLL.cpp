@@ -2,7 +2,6 @@
 #include "ace/Service_Repository.h"
 #include "ace/Service_Types.h"
 
-
 int
 Test_Task::open (void *)
 {

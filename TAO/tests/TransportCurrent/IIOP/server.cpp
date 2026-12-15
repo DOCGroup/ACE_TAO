@@ -101,7 +101,6 @@ server_main (int argc,
 
       PortableInterceptor::register_orb_initializer (orb_initializer.in ());
 
-
       CORBA::ORB_var orb = CORBA::ORB_init (argc,
                                             argv,
                                             "test_orb");

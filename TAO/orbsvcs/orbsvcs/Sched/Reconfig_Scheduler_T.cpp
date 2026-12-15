@@ -614,7 +614,6 @@ reset (RtecScheduler::handle_t handle,
   return;
 }
 
-
 template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK>
 void
 TAO_Reconfig_Scheduler<RECONFIG_SCHED_STRATEGY, ACE_LOCK>::
@@ -669,7 +668,6 @@ set_seq (RtecScheduler::RT_Info_Set const& infos)
 
   return;
 }
-
 
 template <class RECONFIG_SCHED_STRATEGY, class ACE_LOCK>
 void

@@ -202,7 +202,6 @@ int FT_TestReplica_i::init (CORBA::ORB_var & orb, ACE_TCHAR const* file_persiste
   this->poa_ =
     PortableServer::POA::_narrow (poa_object.in ());
 
-
   if (CORBA::is_nil(this->poa_.in ()))
   {
     ACE_ERROR_RETURN ((LM_ERROR,
@@ -403,7 +402,6 @@ void FT_TestReplica_i::request_quit()
 {
   this->death_pending_ = FT_TEST::TestReplica::WHILE_IDLE;
 }
-
 
 void FT_TestReplica_i::store(long counter)
 {

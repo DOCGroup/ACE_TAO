@@ -2133,7 +2133,6 @@ ACE_Thread_Manager::thread_all_list (ACE_thread_t thread_list[],
   return ACE_Utils::truncate_cast<ssize_t> (thread_count);
 }
 
-
 int
 ACE_Thread_Manager::thr_state (ACE_thread_t id,
                                ACE_UINT32& state)

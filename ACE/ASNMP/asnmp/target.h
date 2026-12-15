@@ -1,5 +1,3 @@
-
-
 #ifndef TARGET_
 #define TARGET_
 /**

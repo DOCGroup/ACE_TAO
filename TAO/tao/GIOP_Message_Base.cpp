@@ -44,7 +44,6 @@ TAO_GIOP_Message_Base::TAO_GIOP_Message_Base (TAO_ORB_Core *orb_core,
 #endif /* TAO_HAS_MONITOR_POINTS==1 */
 }
 
-
 TAO_GIOP_Message_Base::~TAO_GIOP_Message_Base ()
 {
 #if defined (TAO_HAS_MONITOR_POINTS) && (TAO_HAS_MONITOR_POINTS == 1)
@@ -1131,7 +1130,6 @@ TAO_GIOP_Message_Base::process_request (
 
   return 0;
 }
-
 
 int
 TAO_GIOP_Message_Base::process_locate_request (TAO_Transport *transport,

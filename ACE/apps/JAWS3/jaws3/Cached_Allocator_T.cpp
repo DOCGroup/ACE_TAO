@@ -90,7 +90,6 @@ JAWS_Cached_Allocator<T, ACE_LOCK>::free (void *ptr)
   this->free_list_.add ((ACE_Cached_Mem_Pool_Node<T> *) ptr);
 }
 
-
 template <class T> JAWS_Cached_Allocator<T, ACE_SYNCH_NULL_MUTEX> *
 JAWS_TSS_Cached_Allocator<T>::ts_allocator ()
 {
@@ -133,6 +132,5 @@ JAWS_TSS_Cached_Allocator<T>::free (void *ptr)
 {
   this->ts_allocator ()->free (ptr);
 }
-
 
 #endif /* JAWS_CACHED_ALLOCATOR_T_CPP */

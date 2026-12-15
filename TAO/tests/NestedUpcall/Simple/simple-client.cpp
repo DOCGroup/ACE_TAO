@@ -153,7 +153,6 @@ ACT_TMAIN (int argc, ACE_TCHAR **argv)
 
       client_tasks.svc ();
 
-
       if (shutdown_server)
         {
           server->shutdown ();

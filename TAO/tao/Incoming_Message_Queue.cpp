@@ -25,7 +25,6 @@ TAO_Incoming_Message_Queue::~TAO_Incoming_Message_Queue ()
     }
 }
 
-
 TAO_Queued_Data *
 TAO_Incoming_Message_Queue::dequeue_head ()
 {

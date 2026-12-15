@@ -82,7 +82,6 @@ MainFrame::MainFrame(const wxString& title, const wxPoint& pos, const wxSize& si
 #endif // wxUSE_STATUSBAR
 }
 
-
 MainFrame::~MainFrame()
 {
   delete m_pConfig;
@@ -102,7 +101,6 @@ void MainFrame::OnSize(wxSizeEvent& event)
   wxLayoutAlgorithm layout;
   layout.LayoutFrame(this, m_pListCtrl);
 }
-
 
 void MainFrame::OnQuit(wxCommandEvent& WXUNUSED(event))
 {

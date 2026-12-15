@@ -46,7 +46,6 @@ Connection_Manager::load_ep_addr (char const* file_name)
           break;
         }
 
-
       if (TAO_debug_level > 0)
         ACE_DEBUG ((LM_DEBUG,
                     "%C\n",

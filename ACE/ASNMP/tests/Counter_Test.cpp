@@ -112,7 +112,6 @@ static void  TestCounter()
 #endif /*ACE_WIN32*/
 }
 
-
 int
 ACE_TMAIN (int, ACE_TCHAR *[])
 {

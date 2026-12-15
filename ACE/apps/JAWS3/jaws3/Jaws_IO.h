@@ -7,7 +7,6 @@
 
 #include "jaws3/Export.h"
 
-
 class JAWS_IO;
 class JAWS_Event_Completer;
 
@@ -65,7 +64,6 @@ public:
                         , ACE_Message_Block *trailer = 0
                         ) = 0;
 };
-
 
 class JAWS_Export JAWS_IO
 {

@@ -212,5 +212,4 @@ TAO_Network_Priority_Mapping_Manager::mapping (RTCORBA::NetworkPriorityMapping *
   this->mapping_ = mapping;
 }
 
-
 TAO_END_VERSIONED_NAMESPACE_DECL

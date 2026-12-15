@@ -28,5 +28,4 @@ virtual CORBA::Boolean send_message (
   );
 };
 
-
 #endif /* MESSENGERI_H_  */

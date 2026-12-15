@@ -90,4 +90,3 @@ Basic::exit ()
 
   ACE_OS::exit (0);
 }
-

@@ -658,7 +658,6 @@ TAO_IIOP_Connector::complete_connection (int result,
       return nullptr;
     }
 
-
 #if defined (INDUCE_BUG_2654_D)
   // at this point the connection handler's close connection will manage
   // purging the entry from the cache so we are fine there.

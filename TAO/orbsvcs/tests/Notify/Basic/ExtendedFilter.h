@@ -16,7 +16,6 @@
 #pragma warning(disable:4250)
 #endif /* _MSC_VER */
 
-
 class ExtendedFilter : public Notify_Test_Client
 {
 public:

@@ -124,7 +124,6 @@ private:
   ACEXML_Char   peek_;
 };
 
-
 #include /**/ "ace/post.h"
 
 #endif /* _ACEXML_FILECHARSTREAM_H_ */

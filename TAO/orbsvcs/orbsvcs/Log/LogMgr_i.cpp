@@ -43,7 +43,6 @@ TAO_LogMgr_i::init (CORBA::ORB_ptr orb,
                                                  policies);
   }
 
-
   {
     TAO::Utils::PolicyList_Destroyer policies(2);
 
@@ -151,13 +150,11 @@ TAO_LogMgr_i::list_logs ()
   return this->logstore_->list_logs ();
 }
 
-
 DsLogAdmin::LogIdList*
 TAO_LogMgr_i::list_logs_by_id ()
 {
   return this->logstore_->list_logs_by_id ();
 }
-
 
 DsLogAdmin::Log_ptr
 TAO_LogMgr_i::find_log (DsLogAdmin::LogId id)
@@ -165,20 +162,17 @@ TAO_LogMgr_i::find_log (DsLogAdmin::LogId id)
   return this->logstore_->find_log (id);
 }
 
-
 TAO_LogRecordStore *
 TAO_LogMgr_i::get_log_record_store (DsLogAdmin::LogId id)
 {
   return this->logstore_->get_log_record_store (id);
 }
 
-
 bool
 TAO_LogMgr_i::exists (DsLogAdmin::LogId id)
 {
   return this->logstore_->exists (id);
 }
-
 
 int
 TAO_LogMgr_i::remove (DsLogAdmin::LogId id)

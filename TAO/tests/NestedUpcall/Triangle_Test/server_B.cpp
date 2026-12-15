@@ -80,7 +80,6 @@ Object_B_Server::init (int argc,
   return 0;
 }
 
-
 int
 Object_B_Server::run ()
 {

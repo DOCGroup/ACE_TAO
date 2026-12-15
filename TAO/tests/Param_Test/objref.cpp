@@ -250,7 +250,6 @@ Test_ObjRef::print_values ()
       return;
     }
 
-
   ACE_DEBUG ((LM_DEBUG,
               "\n=*=*=*=*=*=*"
               "in = %C, "

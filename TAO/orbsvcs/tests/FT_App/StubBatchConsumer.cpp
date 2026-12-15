@@ -7,9 +7,7 @@ StubBatchConsumer::StubBatchConsumer ()
 {
 }
 
-
 StubBatchConsumer::~StubBatchConsumer () = default;
-
 
 int StubBatchConsumer::parse_args (int argc, ACE_TCHAR * argv[])
 {
@@ -19,7 +17,6 @@ int StubBatchConsumer::parse_args (int argc, ACE_TCHAR * argv[])
   // No options for now
   return optionError;
 }
-
 
 ::PortableServer::POA_ptr StubBatchConsumer::_default_POA ()
 {
@@ -52,7 +49,6 @@ int StubBatchConsumer::init (CORBA::ORB_ptr orb, ::FT::FaultNotifier_var & notif
 
   // Get the POA .
   this->poa_ = PortableServer::POA::_narrow (poa_object.in ());
-
 
   if (CORBA::is_nil(this->poa_.in ()))
   {
@@ -99,7 +95,6 @@ void StubBatchConsumer::fini ()
 {
   this->notifier_->disconnect_consumer(this->consumer_id_);
 }
-
 
 int StubBatchConsumer::idle(int & result)
 {

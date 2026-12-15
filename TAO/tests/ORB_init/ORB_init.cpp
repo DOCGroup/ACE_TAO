@@ -157,7 +157,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
     {
       ex._tao_print_exception ("Caught unexpected exception:");
 
-
       ACE_DEBUG ((LM_ERROR,
                   "\n"
                   "ORB_init test failed.\n"));

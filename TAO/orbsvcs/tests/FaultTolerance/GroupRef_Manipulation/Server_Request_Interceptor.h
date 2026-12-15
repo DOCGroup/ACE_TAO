@@ -47,7 +47,6 @@ public:
   /// Reset to initial state, like counter etc, keeps the object-references
   void reset () override;
 
-
   /**
    * @name Methods Required by the Server Request Interceptor
    * Interface

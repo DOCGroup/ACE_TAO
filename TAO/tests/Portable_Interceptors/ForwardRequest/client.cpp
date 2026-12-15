@@ -103,7 +103,6 @@ ACE_TMAIN(int argc, ACE_TCHAR *argv[])
 
           number = server->number ();
 
-
           ACE_DEBUG ((LM_INFO,
                       "CLIENT: Request %d handled by object %d.\n",
                       i,

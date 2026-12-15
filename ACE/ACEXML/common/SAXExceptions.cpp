@@ -109,7 +109,6 @@ ACEXML_SAXNotSupportedException::ACEXML_SAXNotSupportedException (ACEXML_Char co
 
 ACEXML_SAXNotSupportedException::~ACEXML_SAXNotSupportedException () = default;
 
-
 ACEXML_Exception *
 ACEXML_SAXNotSupportedException::duplicate () const
 {

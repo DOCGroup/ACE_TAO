@@ -302,7 +302,6 @@ TAO_GIOP_Message_Generator_Parser_12::parse_request_header (
   return hdr_status ? 0 : -1;
 }
 
-
 int
 TAO_GIOP_Message_Generator_Parser_12::parse_locate_header (
     TAO_GIOP_Locate_Request_Header &request)
@@ -377,13 +376,11 @@ TAO_GIOP_Message_Generator_Parser_12::parse_locate_reply (
   return 0;
 }
 
-
 CORBA::Octet
 TAO_GIOP_Message_Generator_Parser_12::major_version () const
 {
   return static_cast<CORBA::Octet> (1);
 }
-
 
 CORBA::Octet
 TAO_GIOP_Message_Generator_Parser_12::minor_version () const

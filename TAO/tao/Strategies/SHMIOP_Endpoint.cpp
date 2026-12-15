@@ -155,7 +155,6 @@ TAO_SHMIOP_Endpoint::duplicate ()
   return endpoint;
 }
 
-
 CORBA::Boolean
 TAO_SHMIOP_Endpoint::is_equivalent (TAO_Endpoint const *other_endpoint)
 {

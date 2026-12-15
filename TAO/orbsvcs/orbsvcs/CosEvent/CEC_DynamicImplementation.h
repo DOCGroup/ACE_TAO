@@ -12,7 +12,6 @@
 #include "tao/DynamicInterface/Dynamic_Implementation.h"
 #include "tao/ORB.h"
 
-
 TAO_BEGIN_VERSIONED_NAMESPACE_DECL
 
 /**

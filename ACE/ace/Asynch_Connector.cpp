@@ -216,7 +216,6 @@ ACE_Asynch_Connector<HANDLER>::parse_address (ACE_Asynch_Connect::Result const &
   return;
 }
 
-
 template <class HANDLER> ACE_Asynch_Connect &
 ACE_Asynch_Connector<HANDLER>::asynch_connect ()
 {
